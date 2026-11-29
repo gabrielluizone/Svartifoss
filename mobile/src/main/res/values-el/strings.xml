@@ -799,48 +799,30 @@
     <string name="setting_wear_color_treatment">Επεξεργασία χρώματος ρολογιού</string>
     <string name="setting_wear_normal_color">Κανονικό χρώμα</string>
     <string name="setting_wear_normal_color_description">Επιλέξτε το ενιαίο χρώμα που χρησιμοποιείται από τόνους τίτλου, πρόοδο, ένταση, πάνελ και χρωματισμό μίνι κουμπιών σε λειτουργία Κανονικό</string>
-    <string-array name="wear_color_treatment_entries">
-        <item>Κανονικό (επιλεγμένο χρώμα)</item>
-        <item>Αποκορεσμένο (απαλό χρώμα άλμπουμ)</item>
-        <item>Expressive (πλήρης παλέτα άλμπουμ)</item>
-        <item>Συμπληρωματικό (άλμπουμ + αντίθετο)</item>
-        <item>Τριαδικό (τρεις αποχρώσεις άλμπουμ)</item>
-        <item>Ανάλογο (γειτονικές αποχρώσεις)</item>
-        <item>Μονόχρωμο (μία απόχρωση, τρεις τόνοι)</item>
-        <item>Διχρωμία (δύο χρώματα άλμπουμ)</item>
-    </string-array>
-    <string-array name="wear_component_color_treatment_entries">
-        <item>Ακολούθηση επεξεργασίας ρολογιού</item>
-        <item>Κανονικό (επιλεγμένο χρώμα)</item>
-        <item>Αποκορεσμένο (απαλό χρώμα άλμπουμ)</item>
-        <item>Expressive (πλήρης παλέτα άλμπουμ)</item>
-        <item>Συμπληρωματικό (άλμπουμ + αντίθετο)</item>
-        <item>Τριαδικό (τρεις αποχρώσεις άλμπουμ)</item>
-        <item>Ανάλογο (γειτονικές αποχρώσεις)</item>
-        <item>Μονόχρωμο (μία απόχρωση, τρεις τόνοι)</item>
-        <item>Διχρωμία (δύο χρώματα άλμπουμ)</item>
-    </string-array>
-    <string-array name="wear_component_color_treatment_values">
-        <item>follow</item>
-        <item>normal</item>
-        <item>desaturated</item>
-        <item>expressive</item>
-        <item>complementary</item>
-        <item>triadic</item>
-        <item>analogous</item>
-        <item>monochrome</item>
-        <item>duotone</item>
-    </string-array>
-    <string-array name="wear_color_treatment_values">
-        <item>normal</item>
-        <item>desaturated</item>
-        <item>expressive</item>
-        <item>complementary</item>
-        <item>triadic</item>
-        <item>analogous</item>
-        <item>monochrome</item>
-        <item>duotone</item>
-    </string-array>
+    <string name="wear_color_treatment_name_follow">Ακολούθηση επεξεργασίας ρολογιού</string>
+    <string name="wear_color_treatment_name_normal">Κανονικό</string>
+    <string name="wear_color_treatment_name_desaturated">Απαλό χρώμα άλμπουμ</string>
+    <string name="wear_color_treatment_name_expressive">Παλέτα άλμπουμ</string>
+    <string name="wear_color_treatment_name_complementary">Συμπληρωματικό</string>
+    <string name="wear_color_treatment_name_triadic">Τριαδικό</string>
+    <string name="wear_color_treatment_name_analogous">Ανάλογο</string>
+    <string name="wear_color_treatment_name_monochrome">Μονόχρωμο</string>
+    <string name="wear_color_treatment_name_duotone">Διχρωμία</string>
+    <string name="wear_color_treatment_description_normal">Ένα επιλεγμένο χρώμα παντού</string>
+    <string name="wear_color_treatment_description_desaturated">Τα χρώματα του εξωφύλλου, πιο απαλά και πιο φωτεινά</string>
+    <string name="wear_color_treatment_description_material_you">Τα χρώματα του προγράμματος αναπαραγωγής του Android</string>
+    <string name="wear_color_treatment_description_expressive">Τα χρώματα του εξωφύλλου όπως είναι</string>
+    <string name="wear_color_treatment_description_complementary">Το αντίθετο του χρώματος του εξωφύλλου</string>
+    <string name="wear_color_treatment_description_triadic">Τρία χρώματα σε ίσες αποστάσεις στον χρωματικό τροχό</string>
+    <string name="wear_color_treatment_description_analogous">Το χρώμα του εξωφύλλου και τα γειτονικά του</string>
+    <string name="wear_color_treatment_description_monochrome">Το χρώμα του εξωφύλλου σε τρεις τόνους</string>
+    <string name="wear_color_treatment_description_duotone">Δύο διαφορετικά χρώματα από το εξώφυλλο</string>
+    <string name="wear_color_treatment_name_vivid">Ζωηρό</string>
+    <string name="wear_color_treatment_name_true_color">Πραγματικό χρώμα</string>
+    <string name="wear_color_treatment_name_subtle">Διακριτικό</string>
+    <string name="wear_color_treatment_description_vivid">Το χρώμα του εξωφύλλου σε πλήρη ένταση</string>
+    <string name="wear_color_treatment_description_true_color">Το ίδιο το χρώμα του εξωφύλλου, όσο βαθύ είναι</string>
+    <string name="wear_color_treatment_description_subtle">Σχεδόν γκρι, με μια νότα από το χρώμα του εξωφύλλου</string>
     <string-array name="wear_volume_layout_entries">
         <item>Τόξο άκρου (αριστερά)</item>
         <item>Τόξο άκρου (ψηλό)</item>

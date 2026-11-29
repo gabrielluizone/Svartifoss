@@ -909,7 +909,7 @@
             android:layout="@layout/pref_item" />
 
         <com.matejdro.wearutils.preferences.compat.SwitchPreferenceEx
-            android:defaultValue="false"
+            android:defaultValue="true"
             android:key="wear_title_adaptive_contrast"
             android:icon="@drawable/ic_contrast"
             android:title="@string/setting_wear_title_adaptive_contrast"
@@ -1166,7 +1166,7 @@
             android:layout="@layout/pref_item" />
 
         <com.matejdro.wearutils.preferences.compat.SwitchPreferenceEx
-            android:defaultValue="false"
+            android:defaultValue="true"
             android:key="wear_artist_adaptive_contrast"
             android:icon="@drawable/ic_contrast"
             android:title="@string/setting_wear_artist_adaptive_contrast"
@@ -1330,7 +1330,7 @@
         <!-- Mirrors the artist line's switch, and only bites while the colour mode is Album: that
              is the one clock colour derived from the artwork rather than chosen by the user. -->
         <com.matejdro.wearutils.preferences.compat.SwitchPreferenceEx
-            android:defaultValue="false"
+            android:defaultValue="true"
             android:key="wear_clock_adaptive_contrast"
             android:icon="@drawable/ic_contrast"
             android:title="@string/setting_wear_clock_adaptive_contrast"

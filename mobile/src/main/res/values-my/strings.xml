@@ -1173,27 +1173,30 @@
     <string name="setting_wear_normal_color_description">Normal mode တွင် title accents၊ progress၊ volume၊ panels နှင့် mini-button chrome အတွက် သုံးမည့် အရောင်တစ်ရောင်ကို ရွေးပါ</string>
     <string name="setting_wear_normal_color_multi">အရောင် palette သုံးရန်</string>
     <string name="setting_wear_normal_color_multi_description">ဖွင့်ထားပါက မျက်နှာပြင်သည် အဓိကအရောင်တစ်ရောင်နှင့် အထောက်အကူ tone နှစ်ရောင် သုံးသည်။ ပိတ်ထားပါက နေရာတိုင်းတွင် အရောင်တစ်ရောင်တည်း — album ၏ ကိုယ်ပိုင်အရောင် သို့မဟုတ် သင်ရွေးထားသောအရောင် — ကို သုံးသည်။</string>
-    <string-array name="wear_color_treatment_entries">
-        <item>ပုံမှန် (ရွေးထားသောအရောင်)</item>
-        <item>အရောင်လျှော့ (နူးညံ့သော album အရောင်)</item>
-        <item>Expressive (album palette အပြည့်)</item>
-        <item>Complementary (album + ဆန့်ကျင်)</item>
-        <item>Triadic (album hue သုံးရောင်)</item>
-        <item>Analogous (အနီးစပ် hue များ)</item>
-        <item>Monochrome (hue တစ်ရောင်၊ tone သုံးမျိုး)</item>
-        <item>Duotone (album အရောင်နှစ်ရောင်)</item>
-    </string-array>
-    <string-array name="wear_component_color_treatment_entries">
-        <item>နာရီ treatment အတိုင်း လိုက်နာရန်</item>
-        <item>ပုံမှန် (ရွေးထားသောအရောင်)</item>
-        <item>အရောင်လျှော့ (နူးညံ့သော album အရောင်)</item>
-        <item>Expressive (album palette အပြည့်)</item>
-        <item>Complementary (album + ဆန့်ကျင်)</item>
-        <item>Triadic (album hue သုံးရောင်)</item>
-        <item>Analogous (အနီးစပ် hue များ)</item>
-        <item>Monochrome (hue တစ်ရောင်၊ tone သုံးမျိုး)</item>
-        <item>Duotone (album အရောင်နှစ်ရောင်)</item>
-    </string-array>
+    <string name="wear_color_treatment_name_follow">နာရီ၏ အရောင်ပြုပြင်မှုအတိုင်း</string>
+    <string name="wear_color_treatment_name_normal">ပုံမှန်</string>
+    <string name="wear_color_treatment_name_desaturated">နူးညံ့သော အယ်လ်ဘမ်အရောင်</string>
+    <string name="wear_color_treatment_name_expressive">အယ်လ်ဘမ် အရောင်စုံ</string>
+    <string name="wear_color_treatment_name_complementary">ဖြည့်စွက်အရောင်</string>
+    <string name="wear_color_treatment_name_triadic">သုံးရောင်ညီ</string>
+    <string name="wear_color_treatment_name_analogous">နီးစပ်အရောင်</string>
+    <string name="wear_color_treatment_name_monochrome">တစ်ရောင်တည်း</string>
+    <string name="wear_color_treatment_name_duotone">နှစ်ရောင်</string>
+    <string name="wear_color_treatment_description_normal">ရွေးထားသော အရောင်တစ်ရောင်ကို နေရာတိုင်းတွင်</string>
+    <string name="wear_color_treatment_description_desaturated">အဖုံးအရောင်များ ပိုနူးညံ့ ပိုလင်း</string>
+    <string name="wear_color_treatment_description_material_you">Android မီဒီယာပလေယာ၏ အရောင်များ</string>
+    <string name="wear_color_treatment_description_expressive">အဖုံးအရောင်များ မူလအတိုင်း</string>
+    <string name="wear_color_treatment_description_complementary">အဖုံးအရောင်၏ ဆန့်ကျင်ဘက်အရောင်</string>
+    <string name="wear_color_treatment_description_triadic">အရောင်စက်ဝိုင်းပေါ်တွင် အကွာအဝေးတူ အရောင်သုံးရောင်</string>
+    <string name="wear_color_treatment_description_analogous">အဖုံးအရောင်နှင့် ၎င်း၏ အနီးအရောင်များ</string>
+    <string name="wear_color_treatment_description_monochrome">အဖုံးအရောင်ကို အဆင့်သုံးမျိုးဖြင့်</string>
+    <string name="wear_color_treatment_description_duotone">အဖုံးမှ မတူသော အရောင်နှစ်ရောင်</string>
+    <string name="wear_color_treatment_name_vivid">တောက်ပ</string>
+    <string name="wear_color_treatment_name_true_color">မူလအရောင်</string>
+    <string name="wear_color_treatment_name_subtle">နုနယ်</string>
+    <string name="wear_color_treatment_description_vivid">အဖုံးအရောင်ကို အပြည့်အဝ တောက်ပစွာ</string>
+    <string name="wear_color_treatment_description_true_color">အဖုံး၏ မူလအရောင်ကို ၎င်း၏ အနက်အတိုင်း</string>
+    <string name="wear_color_treatment_description_subtle">မီးခိုးရောင်နီးပါး၊ အဖုံးအရောင် အနည်းငယ်ပါ</string>
     <string name="setting_wear_title_font_weight">ခေါင်းစဉ် weight</string>
     <string name="setting_wear_title_font_italic">ခေါင်းစဉ် italic</string>
     <string name="setting_wear_title_font_scale">ခေါင်းစဉ်အရွယ်</string>

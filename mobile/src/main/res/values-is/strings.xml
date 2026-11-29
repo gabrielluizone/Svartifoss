@@ -855,48 +855,30 @@
     <string name="setting_wear_normal_color_description">Veldu staka litinn sem er notaður fyrir áherslur titils, framvindu, hljóðstyrk, spjöld og ramma smáhnappa í Venjulegum ham</string>
     <string name="setting_wear_normal_color_multi">Nota litatöflu</string>
     <string name="setting_wear_normal_color_multi_description">Á, skjárinn notar aðallit auk tveggja stuðningstóna. Af, einn stakur litur er notaður alls staðar — litur plötunnar sjálfrar, eða sá sem þú valdir.</string>
-    <string-array name="wear_color_treatment_entries">
-        <item>Venjulegt (valinn litur)</item>
-        <item>Afmettað (mjúkur plötulitur)</item>
-        <item>Expressive (öll litatafla plötu)</item>
-        <item>Kompliment (plata + andstæða)</item>
-        <item>Þríhliða (þrír litblæir plötu)</item>
-        <item>Áþekkt (nálægir litblæir)</item>
-        <item>Einlitt (einn litblær, þrír tónar)</item>
-        <item>Tvílitt (tveir litir plötu)</item>
-    </string-array>
-    <string-array name="wear_component_color_treatment_entries">
-        <item>Fylgja meðferð úrs</item>
-        <item>Venjulegt (valinn litur)</item>
-        <item>Afmettað (mjúkur plötulitur)</item>
-        <item>Expressive (öll litatafla plötu)</item>
-        <item>Kompliment (plata + andstæða)</item>
-        <item>Þríhliða (þrír litblæir plötu)</item>
-        <item>Áþekkt (nálægir litblæir)</item>
-        <item>Einlitt (einn litblær, þrír tónar)</item>
-        <item>Tvílitt (tveir litir plötu)</item>
-    </string-array>
-    <string-array name="wear_component_color_treatment_values">
-        <item>follow</item>
-        <item>normal</item>
-        <item>desaturated</item>
-        <item>expressive</item>
-        <item>complementary</item>
-        <item>triadic</item>
-        <item>analogous</item>
-        <item>monochrome</item>
-        <item>duotone</item>
-    </string-array>
-    <string-array name="wear_color_treatment_values">
-        <item>normal</item>
-        <item>desaturated</item>
-        <item>expressive</item>
-        <item>complementary</item>
-        <item>triadic</item>
-        <item>analogous</item>
-        <item>monochrome</item>
-        <item>duotone</item>
-    </string-array>
+    <string name="wear_color_treatment_name_follow">Fylgja meðferð úrs</string>
+    <string name="wear_color_treatment_name_normal">Venjulegt</string>
+    <string name="wear_color_treatment_name_desaturated">Mjúkur plötulitur</string>
+    <string name="wear_color_treatment_name_expressive">Litatafla plötu</string>
+    <string name="wear_color_treatment_name_complementary">Fyllilitir</string>
+    <string name="wear_color_treatment_name_triadic">Þríhliða</string>
+    <string name="wear_color_treatment_name_analogous">Áþekkt</string>
+    <string name="wear_color_treatment_name_monochrome">Einlitt</string>
+    <string name="wear_color_treatment_name_duotone">Tvílitt</string>
+    <string name="wear_color_treatment_description_normal">Einn valinn litur alls staðar</string>
+    <string name="wear_color_treatment_description_desaturated">Litir umslagsins, mýkri og ljósari</string>
+    <string name="wear_color_treatment_description_material_you">Litir margmiðlunarspilara Android</string>
+    <string name="wear_color_treatment_description_expressive">Litir umslagsins eins og þeir eru</string>
+    <string name="wear_color_treatment_description_complementary">Andstæða litar umslagsins</string>
+    <string name="wear_color_treatment_description_triadic">Þrír litir með jöfnu bili á litahjólinu</string>
+    <string name="wear_color_treatment_description_analogous">Litur umslagsins og nágrannar hans</string>
+    <string name="wear_color_treatment_description_monochrome">Litur umslagsins í þremur tónum</string>
+    <string name="wear_color_treatment_description_duotone">Tveir ólíkir litir úr umslaginu</string>
+    <string name="wear_color_treatment_name_vivid">Skært</string>
+    <string name="wear_color_treatment_name_true_color">Sannur litur</string>
+    <string name="wear_color_treatment_name_subtle">Látlaust</string>
+    <string name="wear_color_treatment_description_vivid">Litur umslagsins af fullum krafti</string>
+    <string name="wear_color_treatment_description_true_color">Eigin litur umslagsins, jafn djúpur og hann er</string>
+    <string name="wear_color_treatment_description_subtle">Næstum grátt, með keim af lit umslagsins</string>
     <string name="setting_wear_title_font_weight">Leturþykkt titils</string>
     <string name="setting_wear_title_font_italic">Skáletraður titill</string>
     <string name="setting_wear_title_font_scale">Stærð titils</string>

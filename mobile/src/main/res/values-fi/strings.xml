@@ -893,48 +893,30 @@
     <string name="setting_wear_normal_color_description">Valitse yksi väri, jota käytetään Normaali-tilassa otsikon korostuksiin, edistymiseen, äänenvoimakkuuteen, paneeleihin ja minipainikkeiden kehyksiin</string>
     <string name="setting_wear_normal_color_multi">Käytä väripalettia</string>
     <string name="setting_wear_normal_color_multi_description">Kun käytössä, näyttö käyttää pääväriä ja kahta tukisävyä. Pois käytöstä kaikkialla käytetään yhtä väriä — albumin omaa väriä tai valitsemaasi.</string>
-    <string-array name="wear_color_treatment_entries">
-        <item>Normaali (valittu väri)</item>
-        <item>Desaturoitu (pehmeä albumiväri)</item>
-        <item>Ilmeikäs (koko albumipaletti)</item>
-        <item>Vastaväri (albumi + vastaväri)</item>
-        <item>Triadinen (kolme albumisävyä)</item>
-        <item>Analoginen (vierekkäiset sävyt)</item>
-        <item>Yksivärinen (yksi sävy, kolme astetta)</item>
-        <item>Duotone (kaksi albumiväriä)</item>
-    </string-array>
-    <string-array name="wear_component_color_treatment_entries">
-        <item>Seuraa kellon käsittelyä</item>
-        <item>Normaali (valittu väri)</item>
-        <item>Desaturoitu (pehmeä albumiväri)</item>
-        <item>Ilmeikäs (koko albumipaletti)</item>
-        <item>Vastaväri (albumi + vastaväri)</item>
-        <item>Triadinen (kolme albumisävyä)</item>
-        <item>Analoginen (vierekkäiset sävyt)</item>
-        <item>Yksivärinen (yksi sävy, kolme astetta)</item>
-        <item>Duotone (kaksi albumiväriä)</item>
-    </string-array>
-    <string-array name="wear_component_color_treatment_values">
-        <item>follow</item>
-        <item>normal</item>
-        <item>desaturated</item>
-        <item>expressive</item>
-        <item>complementary</item>
-        <item>triadic</item>
-        <item>analogous</item>
-        <item>monochrome</item>
-        <item>duotone</item>
-    </string-array>
-    <string-array name="wear_color_treatment_values">
-        <item>normal</item>
-        <item>desaturated</item>
-        <item>expressive</item>
-        <item>complementary</item>
-        <item>triadic</item>
-        <item>analogous</item>
-        <item>monochrome</item>
-        <item>duotone</item>
-    </string-array>
+    <string name="wear_color_treatment_name_follow">Seuraa kellon käsittelyä</string>
+    <string name="wear_color_treatment_name_normal">Normaali</string>
+    <string name="wear_color_treatment_name_desaturated">Pehmeä albumiväri</string>
+    <string name="wear_color_treatment_name_expressive">Albumipaletti</string>
+    <string name="wear_color_treatment_name_complementary">Vastaväri</string>
+    <string name="wear_color_treatment_name_triadic">Triadinen</string>
+    <string name="wear_color_treatment_name_analogous">Analoginen</string>
+    <string name="wear_color_treatment_name_monochrome">Yksivärinen</string>
+    <string name="wear_color_treatment_name_duotone">Duotone</string>
+    <string name="wear_color_treatment_description_normal">Yksi valittu väri kaikkialla</string>
+    <string name="wear_color_treatment_description_desaturated">Kannen värit pehmeämpinä ja vaaleampina</string>
+    <string name="wear_color_treatment_description_material_you">Androidin mediasoittimen värit</string>
+    <string name="wear_color_treatment_description_expressive">Kannen värit sellaisinaan</string>
+    <string name="wear_color_treatment_description_complementary">Kannen värin vastaväri</string>
+    <string name="wear_color_treatment_description_triadic">Kolme tasavälein sijoitettua väriä väriympyrällä</string>
+    <string name="wear_color_treatment_description_analogous">Kannen väri ja sen naapurit</string>
+    <string name="wear_color_treatment_description_monochrome">Kannen väri kolmena sävynä</string>
+    <string name="wear_color_treatment_description_duotone">Kaksi eri väriä kannesta</string>
+    <string name="wear_color_treatment_name_vivid">Kirkas</string>
+    <string name="wear_color_treatment_name_true_color">Aito väri</string>
+    <string name="wear_color_treatment_name_subtle">Hillitty</string>
+    <string name="wear_color_treatment_description_vivid">Kannen väri täydellä voimalla</string>
+    <string name="wear_color_treatment_description_true_color">Kannen oma väri yhtä syvänä kuin se on</string>
+    <string name="wear_color_treatment_description_subtle">Lähes harmaa, ripaus kannen väriä</string>
     <string name="setting_wear_title_font_weight">Otsikon vahvuus</string>
     <string name="setting_wear_title_font_italic">Kursivoitu otsikko</string>
     <string name="setting_wear_title_font_scale">Otsikon koko</string>

@@ -206,7 +206,9 @@ class MenuActivity : ComponentActivity() {
                 themeAccent,
                 PanelAppearanceResolver.albumToneFallback(themeAccent, .42f),
                 PanelAppearanceResolver.albumToneFallback(themeAccent, .68f))
-        val seed = AlbumPaletteCache.get(art, source)
+        val needSeed = prefs != null && appearance != null &&
+                PanelAppearanceResolver.materialSeedNeeded(prefs, appearance)
+        val seed = AlbumPaletteCache.get(art, source, needSeed)
         fun resolve(raw: PanelTriad): Color = Color(
                 if (prefs != null && appearance != null) {
                     PanelAppearanceResolver.globalTriad(prefs, appearance, raw, themeAccent).primary
@@ -218,7 +220,7 @@ class MenuActivity : ComponentActivity() {
         }
         LaunchedEffect(art, prefs, appearance, source, themeAccent) {
             if (seed != null || art == null) return@LaunchedEffect
-            PanelAppearanceResolver.albumTriad(art, source, themeAccent) { triad ->
+            PanelAppearanceResolver.albumTriad(art, source, themeAccent, needSeed) { triad ->
                 accent = resolve(triad)
             }
         }

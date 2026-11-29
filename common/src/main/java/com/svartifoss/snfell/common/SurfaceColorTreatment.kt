@@ -1,5 +1,7 @@
 package com.svartifoss.snfell.common
 
+import com.svartifoss.snfell.common.color.SchemeVariant
+
 /**
  * Color-treatment vocabulary shared by the phone preview and the watch renderer.
  *
@@ -7,11 +9,25 @@ package com.svartifoss.snfell.common
  * deliberately understands the previous Colors-page values so a watch can render a setting sent
  * by an older phone before that phone has had a chance to run its migration.
  *
- * The harmony cases ([COMPLEMENTARY]..[DUOTONE]) derive a *related* set of colours instead of
- * repeating one album swatch; their math lives in [ColorHarmony] and is applied for both sides by
- * [SurfacePaletteResolver]. An older watch that receives one of these values from a newer phone
- * parses it as the [default] (Expressive for the face-wide setting), which is the closest
- * album-derived look - so a mixed-version pair degrades instead of failing.
+ * Two engines sit behind these values, and which one a treatment uses is [materialVariant]:
+ *
+ *  - **The Material engine** - [MATERIAL_YOU], Android's other styles ([VIVID], [TRUE_COLOR],
+ *    [SUBTLE]) and the five harmonies ([COMPLEMENTARY]..[DUOTONE]). One seed from the
+ *    cover, chosen the way Android chooses it, tonal palettes in HCT, every role at a fixed tone
+ *    ([com.svartifoss.snfell.common.color.AlbumColorScheme]). The same element is equally light on
+ *    every album and a grey cover stays grey; the treatments differ in which hues they pick and how
+ *    colourful they let them be ([TRUE_COLOR] keeps the cover's own tone, [VIVID] reads a deeper
+ *    one where more colour fits). The harmonies used
+ *    to be HSL rotations, which is what made them look loud on one cover and murky on the next;
+ *    their names and ideas are unchanged.
+ *  - **The classic engine** - [EXPRESSIVE] (shown as "Album palette") and [DESATURATED] ("Soft album
+ *    color"). The cover's own Palette swatches as found, or softened, moved around in HSL. This is
+ *    the app's original look, kept exactly as it was, including the quirk that a colourless cover
+ *    is given a colour (see [ColorHarmony.promoteNeutralAccent]). Expressive is the default.
+ *
+ * [NORMAL] is neither: one colour the user picked. An older watch that receives a value it does not
+ * know parses it as the [fromPreference] default (Expressive for the face-wide setting), the
+ * closest album-derived look - so a mixed-version pair degrades instead of failing.
  */
 enum class SurfaceColorTreatment {
     FOLLOW,
@@ -22,45 +38,71 @@ enum class SurfaceColorTreatment {
     TRIADIC,
     ANALOGOUS,
     MONOCHROME,
-    DUOTONE;
+    DUOTONE,
+
+    /**
+     * The colours Android's media player would give this cover: Material's Content scheme built
+     * from the seed Android would pick, every role at a fixed tone. A grey cover stays grey and
+     * the same element is equally light on every album. Stored as `material_you`.
+     */
+    MATERIAL_YOU,
+
+    /** Material's Vibrant - the cover's hue at the most colour each tone can hold. Stored as
+     *  `vivid`. */
+    VIVID,
+
+    /** Material's Fidelity - the cover's own colour at its own depth, kept legible. Stored as
+     *  `true_color`. */
+    TRUE_COLOR,
+
+    /** Material's Neutral - almost grey, with a hint of the cover's hue. Stored as `subtle` (the
+     *  value `neutral` is an old alias of [NORMAL], so it cannot be reused). */
+    SUBTLE;
 
     /** True when this treatment builds its palette from the album art rather than a fixed color. */
     val isAlbumDerived: Boolean
         get() = this != NORMAL && this != FOLLOW
 
     /**
-     * How far this treatment turns the *whole* triad, primary included, in degrees.
-     *
-     * The harmonies used to anchor the primary to the album's own hue and rotate only the companion
-     * slots. That is invisible on the many surfaces which paint the primary and nothing else - the
-     * Note face paints exactly one colour - so Triadic, Complementary and Analogous rendered
-     * pixel-identical to Expressive there, while the phone's picker showed three distinct swatches
-     * for each. Turning all three slots together keeps every harmony's internal angles intact (the
-     * same trick `wear_color_hue_shift` uses) while making the choice legible on the accent itself.
-     *
-     * Two treatments stay at zero, for reasons that are not oversights:
-     *  - [MONOCHROME] is also the fallback every harmony degrades to on near-neutral artwork, where
-     *    rotation is meaningless - see [ColorHarmony.monochromeTonal].
-     *  - [DUOTONE]'s slots are two colours that genuinely appear in the cover; rotating them would
-     *    substitute invented hues and defeat the one thing that treatment is for. It reads as
-     *    distinct through its companion slots instead.
-     *
-     * Near-grey artwork is unaffected throughout: the rotation runs through
-     * [ColorHarmony.hueShifted], which returns a neutral source untouched rather than inventing a
-     * tint the cover never had.
+     * The Material scheme this treatment is drawn with, or null for the classic engine (and for
+     * Normal and Follow) - see the class doc.
      */
-    val primaryRotationDegrees: Float
+    val materialVariant: SchemeVariant?
         get() = when (this) {
-            COMPLEMENTARY -> ColorHarmony.COMPLEMENTARY_ROTATION
-            TRIADIC -> ColorHarmony.TRIADIC_SECOND_ROTATION
-            ANALOGOUS -> ColorHarmony.ANALOGOUS_ROTATION
-            else -> 0f
+            MATERIAL_YOU -> SchemeVariant.CONTENT
+            VIVID -> SchemeVariant.VIBRANT
+            TRUE_COLOR -> SchemeVariant.FIDELITY
+            SUBTLE -> SchemeVariant.NEUTRAL
+            COMPLEMENTARY -> SchemeVariant.COMPLEMENTARY
+            TRIADIC -> SchemeVariant.TRIADIC
+            ANALOGOUS -> SchemeVariant.ANALOGOUS
+            MONOCHROME -> SchemeVariant.MONOCHROME
+            DUOTONE -> SchemeVariant.DUOTONE
+            FOLLOW, NORMAL, DESATURATED, EXPRESSIVE -> null
         }
 
     fun resolveAgainst(global: SurfaceColorTreatment): SurfaceColorTreatment =
             if (this == FOLLOW) global.takeUnless { it == FOLLOW } ?: EXPRESSIVE else this
 
     companion object {
+        /** The stored value of [MATERIAL_YOU]. */
+        const val MATERIAL_YOU_VALUE = "material_you"
+
+        /** The stored values of Android's other Material styles. */
+        const val VIVID_VALUE = "vivid"
+        const val TRUE_COLOR_VALUE = "true_color"
+        const val SUBTLE_VALUE = "subtle"
+
+        /**
+         * Whether any of [values] - the stored face-wide and per-element treatment settings -
+         * selects a treatment drawn by the Material engine, and so reads the cover's Material seed.
+         * The seed costs a quantization pass of its own, so extraction only runs it when something
+         * on screen will read it. A per-element "follow" adds nothing: the face-wide value, which
+         * is in the list too, answers for it.
+         */
+        fun needsMaterialSeed(values: Iterable<String?>): Boolean =
+                values.any { fromPreference(it?.trim()).materialVariant != null }
+
         fun fromPreference(
                 value: String?,
                 legacyDesaturated: Boolean = false,
@@ -75,6 +117,10 @@ enum class SurfaceColorTreatment {
             "analogous" -> ANALOGOUS
             "monochrome" -> MONOCHROME
             "duotone" -> DUOTONE
+            MATERIAL_YOU_VALUE -> MATERIAL_YOU
+            VIVID_VALUE -> VIVID
+            TRUE_COLOR_VALUE -> TRUE_COLOR
+            SUBTLE_VALUE -> SUBTLE
             "album" -> if (legacyDesaturated) DESATURATED else EXPRESSIVE
             else -> default
         }

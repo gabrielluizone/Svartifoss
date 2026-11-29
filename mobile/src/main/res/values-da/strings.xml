@@ -893,48 +893,30 @@
     <string name="setting_wear_normal_color_description">Vælg den ene farve, der bruges til titelaccent, fremdrift, lydstyrke, paneler og miniknap-krom i Normal tilstand</string>
     <string name="setting_wear_normal_color_multi">Brug en farvepalet</string>
     <string name="setting_wear_normal_color_multi_description">Når den er slået til, bruger skærmen en hovedfarve plus to støttetoner. Når den er slået fra, bruges én enkelt farve overalt — albummets egen farve eller den, du valgte.</string>
-    <string-array name="wear_color_treatment_entries">
-        <item>Normal (valgt farve)</item>
-        <item>Dæmpet (blød albumfarve)</item>
-        <item>Ekspressiv (fuld albumpalet)</item>
-        <item>Komplementær (album + modsat)</item>
-        <item>Triadisk (tre albumtoner)</item>
-        <item>Analog (nabo-nuancer)</item>
-        <item>Monokrom (én nuance, tre toner)</item>
-        <item>Duotone (to albumfarver)</item>
-    </string-array>
-    <string-array name="wear_component_color_treatment_entries">
-        <item>Følg urets behandling</item>
-        <item>Normal (valgt farve)</item>
-        <item>Dæmpet (blød albumfarve)</item>
-        <item>Ekspressiv (fuld albumpalet)</item>
-        <item>Komplementær (album + modsat)</item>
-        <item>Triadisk (tre albumtoner)</item>
-        <item>Analog (nabo-nuancer)</item>
-        <item>Monokrom (én nuance, tre toner)</item>
-        <item>Duotone (to albumfarver)</item>
-    </string-array>
-    <string-array name="wear_component_color_treatment_values">
-        <item>follow</item>
-        <item>normal</item>
-        <item>desaturated</item>
-        <item>expressive</item>
-        <item>complementary</item>
-        <item>triadic</item>
-        <item>analogous</item>
-        <item>monochrome</item>
-        <item>duotone</item>
-    </string-array>
-    <string-array name="wear_color_treatment_values">
-        <item>normal</item>
-        <item>desaturated</item>
-        <item>expressive</item>
-        <item>complementary</item>
-        <item>triadic</item>
-        <item>analogous</item>
-        <item>monochrome</item>
-        <item>duotone</item>
-    </string-array>
+    <string name="wear_color_treatment_name_follow">Følg urets behandling</string>
+    <string name="wear_color_treatment_name_normal">Normal</string>
+    <string name="wear_color_treatment_name_desaturated">Blød albumfarve</string>
+    <string name="wear_color_treatment_name_expressive">Albumpalet</string>
+    <string name="wear_color_treatment_name_complementary">Komplementær</string>
+    <string name="wear_color_treatment_name_triadic">Triadisk</string>
+    <string name="wear_color_treatment_name_analogous">Analog</string>
+    <string name="wear_color_treatment_name_monochrome">Monokrom</string>
+    <string name="wear_color_treatment_name_duotone">Duotone</string>
+    <string name="wear_color_treatment_description_normal">Én valgt farve overalt</string>
+    <string name="wear_color_treatment_description_desaturated">Coverets farver, blødere og lysere</string>
+    <string name="wear_color_treatment_description_material_you">Farverne fra Androids medieafspiller</string>
+    <string name="wear_color_treatment_description_expressive">Coverets farver, som de er</string>
+    <string name="wear_color_treatment_description_complementary">Det modsatte af coverets farve</string>
+    <string name="wear_color_treatment_description_triadic">Tre farver med lige stor afstand på farvehjulet</string>
+    <string name="wear_color_treatment_description_analogous">Coverets farve og dens naboer</string>
+    <string name="wear_color_treatment_description_monochrome">Coverets farve i tre toner</string>
+    <string name="wear_color_treatment_description_duotone">To forskellige farver fra coveret</string>
+    <string name="wear_color_treatment_name_vivid">Livlig</string>
+    <string name="wear_color_treatment_name_true_color">Ægte farve</string>
+    <string name="wear_color_treatment_name_subtle">Diskret</string>
+    <string name="wear_color_treatment_description_vivid">Coverets farve i fuld styrke</string>
+    <string name="wear_color_treatment_description_true_color">Coverets egen farve, lige så dyb som den er</string>
+    <string name="wear_color_treatment_description_subtle">Næsten grå, med et strejf af coverets farve</string>
     <string name="setting_wear_title_font_weight">Titelvægt</string>
     <string name="setting_wear_title_font_italic">Kursiv titel</string>
     <string name="setting_wear_title_font_scale">Titelstørrelse</string>

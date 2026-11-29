@@ -82,13 +82,16 @@ fun rememberScreenBackdrop(
                 PanelAppearanceResolver.albumToneFallback(themeAccent, .42f),
                 PanelAppearanceResolver.albumToneFallback(themeAccent, .68f))
     }
-    val seed = AlbumPaletteCache.get(albumArt, accentSource)
+    val needSeed = remember(prefs, appearanceContext) {
+        PanelAppearanceResolver.materialSeedNeeded(prefs, appearanceContext)
+    }
+    val seed = AlbumPaletteCache.get(albumArt, accentSource, needSeed)
     var rawTriad by remember(albumArt, accentSource) {
         mutableStateOf(seed ?: fallbackTriad)
     }
     LaunchedEffect(albumArt, accentSource) {
         if (seed != null) return@LaunchedEffect
-        PanelAppearanceResolver.albumTriad(albumArt, accentSource, themeAccent) { raw ->
+        PanelAppearanceResolver.albumTriad(albumArt, accentSource, themeAccent, needSeed) { raw ->
             rawTriad = raw
         }
     }

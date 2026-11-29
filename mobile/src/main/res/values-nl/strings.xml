@@ -804,48 +804,30 @@
     <string name="setting_wear_color_treatment">Kleurbehandeling horloge</string>
     <string name="setting_wear_normal_color">Normale kleur</string>
     <string name="setting_wear_normal_color_description">Kies de ene kleur die wordt gebruikt door titelaccenten, voortgang, volume, panelen en miniknopchroom in modus Normaal</string>
-    <string-array name="wear_color_treatment_entries">
-        <item>Normaal (gekozen kleur)</item>
-        <item>Ontsatureerd (zachte albumkleur)</item>
-        <item>Expressive (volledig albumpalet)</item>
-        <item>Complementair (album + tegenkleur)</item>
-        <item>Triadisch (drie albumtinten)</item>
-        <item>Analoog (naburige tinten)</item>
-        <item>Monochroom (één tint, drie tonen)</item>
-        <item>Duotoon (twee albumkleuren)</item>
-    </string-array>
-    <string-array name="wear_component_color_treatment_entries">
-        <item>Horlogebehandeling volgen</item>
-        <item>Normaal (gekozen kleur)</item>
-        <item>Ontsatureerd (zachte albumkleur)</item>
-        <item>Expressive (volledig albumpalet)</item>
-        <item>Complementair (album + tegenkleur)</item>
-        <item>Triadisch (drie albumtinten)</item>
-        <item>Analoog (naburige tinten)</item>
-        <item>Monochroom (één tint, drie tonen)</item>
-        <item>Duotoon (twee albumkleuren)</item>
-    </string-array>
-    <string-array name="wear_component_color_treatment_values">
-        <item>follow</item>
-        <item>normal</item>
-        <item>desaturated</item>
-        <item>expressive</item>
-        <item>complementary</item>
-        <item>triadic</item>
-        <item>analogous</item>
-        <item>monochrome</item>
-        <item>duotone</item>
-    </string-array>
-    <string-array name="wear_color_treatment_values">
-        <item>normal</item>
-        <item>desaturated</item>
-        <item>expressive</item>
-        <item>complementary</item>
-        <item>triadic</item>
-        <item>analogous</item>
-        <item>monochrome</item>
-        <item>duotone</item>
-    </string-array>
+    <string name="wear_color_treatment_name_follow">Horlogebehandeling volgen</string>
+    <string name="wear_color_treatment_name_normal">Normaal</string>
+    <string name="wear_color_treatment_name_desaturated">Zachte albumkleur</string>
+    <string name="wear_color_treatment_name_expressive">Albumpalet</string>
+    <string name="wear_color_treatment_name_complementary">Complementair</string>
+    <string name="wear_color_treatment_name_triadic">Triadisch</string>
+    <string name="wear_color_treatment_name_analogous">Analoog</string>
+    <string name="wear_color_treatment_name_monochrome">Monochroom</string>
+    <string name="wear_color_treatment_name_duotone">Duotoon</string>
+    <string name="wear_color_treatment_description_normal">Eén gekozen kleur overal</string>
+    <string name="wear_color_treatment_description_desaturated">De kleuren van de hoes, zachter en lichter</string>
+    <string name="wear_color_treatment_description_material_you">De kleuren van de mediaspeler van Android</string>
+    <string name="wear_color_treatment_description_expressive">De kleuren van de hoes zoals ze zijn</string>
+    <string name="wear_color_treatment_description_complementary">Het tegenovergestelde van de hoeskleur</string>
+    <string name="wear_color_treatment_description_triadic">Drie kleuren op gelijke afstand op de kleurencirkel</string>
+    <string name="wear_color_treatment_description_analogous">De hoeskleur en haar buren</string>
+    <string name="wear_color_treatment_description_monochrome">De hoeskleur in drie tinten</string>
+    <string name="wear_color_treatment_description_duotone">Twee verschillende kleuren uit de hoes</string>
+    <string name="wear_color_treatment_name_vivid">Levendig</string>
+    <string name="wear_color_treatment_name_true_color">Echte kleur</string>
+    <string name="wear_color_treatment_name_subtle">Subtiel</string>
+    <string name="wear_color_treatment_description_vivid">De hoeskleur op volle sterkte</string>
+    <string name="wear_color_treatment_description_true_color">De eigen kleur van de hoes, zo diep als hij is</string>
+    <string name="wear_color_treatment_description_subtle">Bijna grijs, met een vleugje hoeskleur</string>
     <string-array name="wear_volume_layout_entries">
         <item>Randboog (links)</item>
         <item>Randboog (hoog)</item>

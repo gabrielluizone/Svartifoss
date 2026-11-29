@@ -922,6 +922,9 @@ class WatchFaceFragment : Fragment() {
     internal fun currentAlbumAccents(): Triple<Int, Int, Int> =
             preview?.currentAlbumAccents() ?: Triple(NEUTRAL_ACCENT, NEUTRAL_ACCENT, NEUTRAL_ACCENT)
 
+    /** The live cover's Material seed, for the Material You swatches; null with no live cover. */
+    internal fun currentMaterialSeed(): Int? = preview?.currentMaterialSeed()
+
     private fun tintNavigation() {
         val activity = activity as? MainActivity ?: return
         activity.applyAccentToView(binding.watchTabs)

@@ -914,48 +914,30 @@ Ha ezt tapasztalja, bekapcsolhatja ezt az opciót, hogy ambient módban teljesen
     <string name="setting_wear_normal_color_description">Válassza ki a Normál módban a címkiemelésekhez, előrehaladáshoz, hangerőhöz, panelekhez és minigomb-díszítéshez használt egyetlen színt</string>
     <string name="setting_wear_normal_color_multi">Színpaletta használata</string>
     <string name="setting_wear_normal_color_multi_description">Bekapcsolva a képernyő egy főszínt és két kiegészítő árnyalatot használ. Kikapcsolva mindenhol egyetlen szín jelenik meg — az album saját színe vagy az Ön által választott.</string>
-    <string-array name="wear_color_treatment_entries">
-        <item>Normál (kiválasztott szín)</item>
-        <item>Telítetlen (lágy albumszín)</item>
-        <item>Expressive (teljes albumpaletta)</item>
-        <item>Komplementer (album + ellentétes)</item>
-        <item>Triádikus (három albumárnyalat)</item>
-        <item>Analóg (szomszédos árnyalatok)</item>
-        <item>Monokróm (egy árnyalat, három tónus)</item>
-        <item>Duotone (két albumszín)</item>
-    </string-array>
-    <string-array name="wear_component_color_treatment_entries">
-        <item>Óra kezelésének követése</item>
-        <item>Normál (kiválasztott szín)</item>
-        <item>Telítetlen (lágy albumszín)</item>
-        <item>Expressive (teljes albumpaletta)</item>
-        <item>Komplementer (album + ellentétes)</item>
-        <item>Triádikus (három albumárnyalat)</item>
-        <item>Analóg (szomszédos árnyalatok)</item>
-        <item>Monokróm (egy árnyalat, három tónus)</item>
-        <item>Duotone (két albumszín)</item>
-    </string-array>
-    <string-array name="wear_component_color_treatment_values">
-        <item>follow</item>
-        <item>normal</item>
-        <item>desaturated</item>
-        <item>expressive</item>
-        <item>complementary</item>
-        <item>triadic</item>
-        <item>analogous</item>
-        <item>monochrome</item>
-        <item>duotone</item>
-    </string-array>
-    <string-array name="wear_color_treatment_values">
-        <item>normal</item>
-        <item>desaturated</item>
-        <item>expressive</item>
-        <item>complementary</item>
-        <item>triadic</item>
-        <item>analogous</item>
-        <item>monochrome</item>
-        <item>duotone</item>
-    </string-array>
+    <string name="wear_color_treatment_name_follow">Óra kezelésének követése</string>
+    <string name="wear_color_treatment_name_normal">Normál</string>
+    <string name="wear_color_treatment_name_desaturated">Lágy albumszín</string>
+    <string name="wear_color_treatment_name_expressive">Albumpaletta</string>
+    <string name="wear_color_treatment_name_complementary">Komplementer</string>
+    <string name="wear_color_treatment_name_triadic">Triádikus</string>
+    <string name="wear_color_treatment_name_analogous">Analóg</string>
+    <string name="wear_color_treatment_name_monochrome">Monokróm</string>
+    <string name="wear_color_treatment_name_duotone">Duotone</string>
+    <string name="wear_color_treatment_description_normal">Egyetlen választott szín mindenhol</string>
+    <string name="wear_color_treatment_description_desaturated">A borító színei lágyabban és világosabban</string>
+    <string name="wear_color_treatment_description_material_you">Az Android médialejátszójának színei</string>
+    <string name="wear_color_treatment_description_expressive">A borító színei úgy, ahogy vannak</string>
+    <string name="wear_color_treatment_description_complementary">A borító színének ellentéte</string>
+    <string name="wear_color_treatment_description_triadic">Három egyenletesen elosztott szín a színkörön</string>
+    <string name="wear_color_treatment_description_analogous">A borító színe és szomszédai</string>
+    <string name="wear_color_treatment_description_monochrome">A borító színe három tónusban</string>
+    <string name="wear_color_treatment_description_duotone">Két különböző szín a borítóról</string>
+    <string name="wear_color_treatment_name_vivid">Élénk</string>
+    <string name="wear_color_treatment_name_true_color">Valódi szín</string>
+    <string name="wear_color_treatment_name_subtle">Visszafogott</string>
+    <string name="wear_color_treatment_description_vivid">A borító színe teljes erejével</string>
+    <string name="wear_color_treatment_description_true_color">A borító saját színe, olyan mélyen, amilyen</string>
+    <string name="wear_color_treatment_description_subtle">Szinte szürke, a borító színének egy árnyalatával</string>
     <string name="setting_wear_title_font_weight">Cím vastagsága</string>
     <string name="setting_wear_title_font_italic">Dőlt cím</string>
     <string name="setting_wear_title_font_scale">Cím mérete</string>

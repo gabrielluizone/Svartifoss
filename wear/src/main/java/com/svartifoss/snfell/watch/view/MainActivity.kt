@@ -81,7 +81,6 @@ import androidx.lifecycle.Observer
 import androidx.lifecycle.coroutineScope
 import androidx.lifecycle.flowWithLifecycle
 import androidx.lifecycle.lifecycleScope
-import androidx.palette.graphics.Palette
 import androidx.preference.PreferenceManager
 import androidx.wear.ambient.AmbientLifecycleObserver
 import androidx.wear.input.RemoteInputIntentHelper
@@ -96,6 +95,8 @@ import com.svartifoss.snfell.common.AlbumFillSlot
 import com.svartifoss.snfell.common.CenterButton
 import com.svartifoss.snfell.common.DoublePinchGesture
 import com.svartifoss.snfell.common.AdaptiveTextContrast
+import com.svartifoss.snfell.common.color.BackdropBand
+import com.svartifoss.snfell.common.color.Legibility
 import com.svartifoss.snfell.common.CommPaths
 import com.svartifoss.snfell.common.CustomLists
 import com.svartifoss.snfell.common.AodArtTreatment
@@ -115,6 +116,7 @@ import com.svartifoss.snfell.common.MiscPreferences
 import com.svartifoss.snfell.common.OverlayBackdrop
 import com.svartifoss.snfell.common.OverlayBackdropResolver
 import com.svartifoss.snfell.common.PaletteTransforms
+import com.svartifoss.snfell.common.QuickPanelInk
 import com.svartifoss.snfell.common.PlaybackSpeeds
 import com.svartifoss.snfell.common.PlayerBackgroundStyle
 import com.svartifoss.snfell.common.PlayerShadingIntensity
@@ -156,8 +158,6 @@ import com.svartifoss.snfell.common.SplitPanelStyle
 import com.svartifoss.snfell.common.AlbumAccentSource
 import com.svartifoss.snfell.common.AlbumArtFilter
 import com.svartifoss.snfell.common.AlbumArtMotion
-import com.svartifoss.snfell.common.SwatchInfo
-import com.svartifoss.snfell.common.selectPrimaryAccent
 import com.svartifoss.snfell.common.ColorModifier
 import com.svartifoss.snfell.common.SurfaceColorTreatment
 import com.svartifoss.snfell.common.SurfacePaletteResolver
@@ -202,10 +202,10 @@ import com.svartifoss.snfell.watch.view.shortcut.ShortcutDetailActivity
 import com.svartifoss.snfell.watch.view.shortcut.ShortcutDetailUi
 import com.svartifoss.snfell.watch.view.queue.QueueActivity
 import com.svartifoss.snfell.watch.view.panel.AlbumPaletteCache
+import com.svartifoss.snfell.watch.view.panel.AlbumPaletteExtraction
 import com.svartifoss.snfell.watch.view.panel.PanelAppearanceResolver
 import com.svartifoss.snfell.watch.theme.watchUiTypeface
 import com.svartifoss.snfell.watch.view.panel.PanelReadout
-import com.svartifoss.snfell.watch.view.panel.PanelTriad
 import com.svartifoss.snfell.watch.view.panel.QuickPanelBlockViews
 import com.svartifoss.snfell.watch.view.panel.QuickPanelFavorite
 import com.svartifoss.snfell.watch.view.panel.QuickPanelHost
@@ -219,7 +219,6 @@ import com.svartifoss.snfell.watch.model.Notification
 import com.svartifoss.snfell.watch.theme.WatchTheme
 import com.svartifoss.snfell.watch.theme.watchFontTypeface
 import com.svartifoss.snfell.watch.theme.flexTypeface
-import com.svartifoss.snfell.watch.theme.selectAlbumCompanionColors
 import com.svartifoss.snfell.common.AppLocales
 import com.svartifoss.snfell.watch.util.StandardActionTitles
 import com.svartifoss.snfell.watch.util.applyKeepScreenOnPreference
@@ -315,6 +314,12 @@ class MainActivity : WearCompanionWatchActivity(),
         FourWayTouchLayout.UserActionListener {
 
     companion object {
+        /** Side of the picture [composedBackdrop] measures the text bands on. */
+        private const val COMPOSED_BACKDROP_PX = 48
+
+        /** Side the cover is drawn at, then stretched back, to stand in for a blur. */
+        private const val BLUR_PROXY_PX = 8
+
         const val EXTRA_OPEN_VOICE_SEARCH = "OpenVoiceSearch"
         const val EXTRA_OPEN_LYRICS = "OpenLyrics"
 
@@ -484,7 +489,7 @@ class MainActivity : WearCompanionWatchActivity(),
     /**
      * The background stack as the user composed it, colours not yet resolved.
      *
-     * Kept unresolved because album colour lands asynchronously (Palette.generate is a callback),
+     * Kept unresolved because album colour lands asynchronously (extraction runs off the main thread),
      * so anything derived from the accent has to be recomputed inside applyAccentColor rather than
      * captured when the preferences were read - the rule the awake clock was fixed by.
      */
@@ -720,6 +725,14 @@ class MainActivity : WearCompanionWatchActivity(),
     private var rawAccentColor: Int = 0
     private var rawSecondaryAccentColor: Int = 0
     private var rawTertiaryAccentColor: Int = 0
+
+    /**
+     * The cover's Material seed, extracted alongside the raw palette when a Material You treatment
+     * will read it ([PanelAppearanceResolver.materialSeedNeeded]); null otherwise, and whenever the
+     * accent is not album-derived. Kept beside the raw colours so a preference change re-derives
+     * from it without extracting again.
+     */
+    private var rawMaterialSeed: Int? = null
     private var currentAccentColor: Int = 0
     /** Additional quantized colours taken from real album-art pixels. Multi-colour surfaces use
      * these instead of manufacturing a complementary/opposite hue from [currentAccentColor]. */
@@ -2328,6 +2341,7 @@ class MainActivity : WearCompanionWatchActivity(),
         if (!wearDynamicAccentEnabled) {
             paletteGeneration++
             lastPaletteArt = null
+            rawMaterialSeed = null
             applyAccentColor(
                     defaultSeekBarColor,
                     albumToneFallback(defaultSeekBarColor, .42f),
@@ -2340,6 +2354,7 @@ class MainActivity : WearCompanionWatchActivity(),
         if (art == null) {
             paletteGeneration++
             lastPaletteArt = null
+            rawMaterialSeed = null
             applyAccentColor(
                     defaultSeekBarColor,
                     albumToneFallback(defaultSeekBarColor, .42f),
@@ -2349,58 +2364,35 @@ class MainActivity : WearCompanionWatchActivity(),
             )
             return
         }
-        if (art === lastPaletteArt && albumAccentSource == lastPaletteAccentSource) {
+        // A seed is only extracted when a Material You treatment reads it, so switching to one
+        // while the same cover plays has to extract again rather than reuse the earlier answer.
+        val needSeed = PanelAppearanceResolver.materialSeedNeeded(preferences, appearanceContext)
+        if (art === lastPaletteArt && albumAccentSource == lastPaletteAccentSource &&
+                (!needSeed || rawMaterialSeed != null)) {
             return
         }
         lastPaletteArt = art
         lastPaletteAccentSource = albumAccentSource
 
         val generation = ++paletteGeneration
-        Palette.from(art).generate { palette ->
+        // Palette swatches are quantized pixels from the cover; the shared extraction trusts the
+        // vibrant swatch only when it covers a meaningful share of the artwork, so a tiny
+        // high-contrast detail does not turn a mostly-blue cover's UI red while the blurred
+        // background stays blue - see AlbumPaletteExtraction.
+        AlbumPaletteExtraction.extractAsync(
+                art, albumAccentSource, needSeed, defaultSeekBarColor) { triad ->
             if (generation != paletteGeneration || art !== lastPaletteArt) {
-                return@generate
+                return@extractAsync
             }
-            val preferredColors = palette?.let { p ->
-                listOfNotNull(
-                        p.getVibrantSwatch(),
-                        p.getMutedSwatch(),
-                        p.getLightVibrantSwatch(),
-                        p.getDarkVibrantSwatch(),
-                        p.getLightMutedSwatch(),
-                        p.getDarkMutedSwatch(),
-                        p.dominantSwatch
-                ).map { it.rgb }.distinct()
-            }.orEmpty()
-            // Palette swatches are quantized pixels from the cover. Only trust the vibrant swatch
-            // when it covers a meaningful share of the artwork, so a tiny high-contrast detail does
-            // not turn a mostly-blue cover's UI red while the blurred background stays blue.
-            val swatchInfos = palette?.swatches.orEmpty()
-                    .map { SwatchInfo(it.rgb, it.population) }
-            val primary = selectPrimaryAccent(
-                    palette?.getVibrantSwatch()?.let { SwatchInfo(it.rgb, it.population) },
-                    swatchInfos,
-                    albumAccentSource
-            ) ?: preferredColors.firstOrNull() ?: defaultSeekBarColor
-            val realAlbumColors = swatchInfos
-                    .sortedByDescending { it.population }
-                    .map { it.rgb }
-            // Named tonal swatches first (they're chosen by Palette specifically to be distinct
-            // from each other), population-ranked raw swatches only as a fallback - two of the
-            // most-populous swatches are often near-duplicate shades of the same dominant hue,
-            // which used to make Expressive collapse into Original's single-hue look far more
-            // often than a genuinely monochromatic cover would justify.
-            val companions = selectAlbumCompanionColors(primary, preferredColors + realAlbumColors)
-            val secondary = companions.secondary ?: albumToneFallback(primary, .42f)
-            val tertiary = companions.tertiary ?: albumToneFallback(primary, .68f)
-
             // Published for the dedicated Volume and Progress screens, which are separate
             // Activities and used to re-extract this same cover from scratch - so opening one
             // showed the fallback accent for a moment before snapping to the album's colour. The
             // two extractions agree exactly (down to the fallback), so handing this one over is
             // not an approximation of theirs, it is the same answer computed once.
-            AlbumPaletteCache.put(
-                    art, albumAccentSource, PanelTriad(primary, secondary, tertiary))
-            applyAccentColor(primary, secondary, tertiary, art = art, publishArt = true)
+            AlbumPaletteCache.put(art, albumAccentSource, triad)
+            rawMaterialSeed = triad.materialSeed
+            applyAccentColor(
+                    triad.primary, triad.secondary, triad.tertiary, art = art, publishArt = true)
         }
     }
 
@@ -2444,7 +2436,7 @@ class MainActivity : WearCompanionWatchActivity(),
                 ?: defaultSeekBarColor
         val triad = SurfacePaletteResolver.derive(
                 treatment, modifier, rawPrimary, rawSecondary, rawTertiary, fixed,
-                colorHueShift, normalColorMulti)
+                colorHueShift, normalColorMulti, rawMaterialSeed)
         return SurfacePalette(
                 triad.primary,
                 triad.secondary,
@@ -2467,8 +2459,11 @@ class MainActivity : WearCompanionWatchActivity(),
         val base = WatchTheme.accentForText(
                 artistAccentColor.takeIf { it != 0 } ?: defaultSeekBarColor)
         if (!artistAdaptiveContrast) return base
-        val background = artistBandLuminance() ?: return base
-        return AdaptiveTextContrast.adapt(base, background)
+        // A face that paints its own ground under the line (Split's panel) is not measured on the
+        // shared backdrop: the cover that band reads is hidden behind the panel there.
+        if (screenFace in BackgroundLayerStack.SELF_BACKDROP_FACES) return base
+        val band = artistBand() ?: return base
+        return AdaptiveTextContrast.adapt(base, band, Legibility.TEXT)
     }
 
     /**
@@ -2482,8 +2477,10 @@ class MainActivity : WearCompanionWatchActivity(),
         val base = titleAccentColor.takeIf { it != 0 } ?: return null
         val lifted = WatchTheme.accentForText(base)
         if (!titleAdaptiveContrast) return lifted
-        val background = titleBandLuminance() ?: return lifted
-        return AdaptiveTextContrast.adapt(lifted, background)
+        if (screenFace in BackgroundLayerStack.SELF_BACKDROP_FACES) return lifted
+        // Large text: WCAG asks 3:1 of a title set this size, where the artist line needs 4.5:1.
+        val band = titleBand() ?: return lifted
+        return AdaptiveTextContrast.adapt(lifted, band, Legibility.GLYPH)
     }
 
     private fun applyAccentColor(
@@ -2512,7 +2509,8 @@ class MainActivity : WearCompanionWatchActivity(),
                 sourceTertiary,
                 parseHexColorOrNull(normalColor) ?: defaultSeekBarColor,
                 colorHueShift,
-                normalColorMulti)
+                normalColorMulti,
+                rawMaterialSeed)
         currentAccentColor = globalTriad.primary
         currentSecondaryAccentColor = globalTriad.secondary
         currentTertiaryAccentColor = globalTriad.tertiary
@@ -2666,7 +2664,7 @@ class MainActivity : WearCompanionWatchActivity(),
         } else {
             // The awake clock is the one album-derived element resolved *outside* this function
             // (resolveClockColor reads currentAccentColor, which is only assigned above), and the
-            // art-change path calls applyClockAppearance immediately - while Palette.generate is
+            // art-change path calls applyClockAppearance immediately - while the palette extraction is
             // still running. So the clock was painted from the *previous* cover's accent and
             // nothing brought it back: it stayed one track behind until some unrelated preference
             // change happened to refresh it. AOD already had this covered by the branch above.
@@ -5735,26 +5733,38 @@ class MainActivity : WearCompanionWatchActivity(),
      * of these treatments is a user choice now - so the whole stack has to be one drawing.
      */
     private fun applyPlayerBackground() {
-        // The idle screen is its own presentation - a centred column, not a player - so an
-        // authored backdrop behind it was always suppressed. The shading was not, because it used
-        // to live on a separate View, and it is what keeps "Nothing playing" readable over the
-        // last cover. Keeping only the shading layers preserves both halves of that.
-        val layers = resolvedBackgroundLayers().let { resolved ->
-            if (binding.idleStateGroup.visibility == View.VISIBLE) {
-                resolved.filterIsInstance<ResolvedBackgroundLayer.Shade>()
-            } else {
-                resolved
-            }
-        }
-        binding.playerBackground.background = PlayerBackgroundDrawable(
-                layers = layers,
-                primary = currentAccentColor.takeIf { it != 0 } ?: defaultSeekBarColor,
-                secondary = resolvedSecondaryAccent(),
-                tertiary = resolvedTertiaryAccent(),
-                materialSurface = currentAccentColor.takeIf { it != 0 } ?: defaultSeekBarColor,
-                materialSurfaceSoftened = colorTreatment == "desaturated",
-                density = resources.displayMetrics.density)
+        binding.playerBackground.background = playerBackgroundDrawable(
+                playerBackgroundLayers(), resources.displayMetrics.density)
     }
+
+    /**
+     * The layers the player's backdrop draws right now.
+     *
+     * The idle screen is its own presentation - a centred column, not a player - so an authored
+     * backdrop behind it was always suppressed. The shading was not, because it used to live on a
+     * separate View, and it is what keeps "Nothing playing" readable over the last cover. Keeping
+     * only the shading layers preserves both halves of that.
+     */
+    private fun playerBackgroundLayers(): List<ResolvedBackgroundLayer> =
+            resolvedBackgroundLayers().let { resolved ->
+                if (binding.idleStateGroup.visibility == View.VISIBLE) {
+                    resolved.filterIsInstance<ResolvedBackgroundLayer.Shade>()
+                } else {
+                    resolved
+                }
+            }
+
+    private fun playerBackgroundDrawable(
+            layers: List<ResolvedBackgroundLayer>,
+            density: Float
+    ): PlayerBackgroundDrawable = PlayerBackgroundDrawable(
+            layers = layers,
+            primary = currentAccentColor.takeIf { it != 0 } ?: defaultSeekBarColor,
+            secondary = resolvedSecondaryAccent(),
+            tertiary = resolvedTertiaryAccent(),
+            materialSurface = currentAccentColor.takeIf { it != 0 } ?: defaultSeekBarColor,
+            materialSurfaceSoftened = colorTreatment == "desaturated",
+            density = density)
 
     /** Keep the bezel scrubber inert whenever another full-screen surface owns input. Merely
      * fading the ring to alpha=0 is insufficient because an invisible View remains hit-testable. */
@@ -6401,13 +6411,10 @@ class MainActivity : WearCompanionWatchActivity(),
      * WEAR_CLOCK_* prefs. Consumed by the Classic View clock and, via the face state, by the
      * Compose [FaceClock] - so both always agree.
      *
-     * "dynamic" samples only the small artwork region *under* the clock (top-centre), never the
-     * whole cover, and picks white on a dark region or black on a light one. It is a best-effort
-     * proxy: it reads the raw album bitmap rather than the blurred/shaded pixels finally drawn, so
-     * a heavily dimmed light cover can still read as "light" - but a background style that puts no
-     * artwork on screen at all is no longer treated as though it did (see
-     * [sampleBackdropLuminance]). The fixed colour modes are there for anyone who wants a
-     * guaranteed result.
+     * "dynamic" samples only the strip *under* the clock (top-centre), never the whole cover, and
+     * picks whichever of white and black reads better over that strip's worst part. It reads the
+     * composed backdrop - the cover with its filter and every shading layer over it - so a dimmed
+     * light cover is measured as the dark band it is on screen (see [composedBackdrop]).
      */
     private fun resolveClockColor(): Int {
         val base = when (clockColorMode) {
@@ -6420,7 +6427,7 @@ class MainActivity : WearCompanionWatchActivity(),
                             ?: currentAccentColor.takeIf { it != 0 }
                             ?: defaultSeekBarColor)
             "custom" -> parseHexColorOrNull(clockCustomColor) ?: Color.WHITE
-            "dynamic" -> if (clockAreaIsLight()) Color.BLACK else Color.WHITE
+            "dynamic" -> dynamicClockInk()
             else -> Color.WHITE
         }
         val alpha = (clockOpacity.coerceIn(10, 100) / 100f * 255f).roundToInt()
@@ -6428,39 +6435,44 @@ class MainActivity : WearCompanionWatchActivity(),
     }
 
     /**
-     * Whether the artwork region directly under the top-centre clock is light enough that black
-     * text would read better than white. Samples a small horizontal strip near the top of
-     * [latestAlbumArt] (roughly where the clock sits on a round screen) and thresholds its average
-     * luminance. Falls back to "dark" (→ white clock) when there is no artwork.
+     * The clock's black-or-white ink in "dynamic" mode: whichever reads better over the strip it
+     * sits on, judged on that strip's worst part rather than on a fixed luminance cut. White by
+     * default when nothing can be measured. See [Legibility.inkOver].
      */
-    private fun clockAreaIsLight(): Boolean =
-            clockBandLuminance()?.let { it > 0.55f } ?: false
+    private fun dynamicClockInk(): Int =
+            clockBand()?.let(Legibility::inkOver) ?: Color.WHITE
 
-    /** The strip the top-centre clock sits on - the same band [clockAreaIsLight] thresholds, kept
-     *  as a raw value so the contrast correction can use it too. */
-    private fun clockBandLuminance(): Float? = sampleBackdropLuminance(0.35f, 0.65f, 0.02f, 0.15f)
+    /** The strip the top-centre clock sits on. */
+    private fun clockBand(): BackdropBand? = sampleBackdropBand(0.35f, 0.65f, 0.02f, 0.15f)
 
     /**
-     * [sampleArtLuminance] against what the screen is *actually* showing.
+     * What is behind a band of the player, measured on what the screen actually shows.
      *
-     * Every band below is measured to decide whether text will read against it, and a background
-     * style that hides the artwork means the answer has nothing to do with the cover - see
-     * [AdaptiveTextContrast.backdropLuminance], which is shared with the phone preview so the two
-     * cannot answer differently.
+     * Every band below is measured to decide whether text will read against it. A background style
+     * that hides the artwork answers with the field it paints instead - see
+     * [AdaptiveTextContrast.backdropBand], shared with the phone preview so the two cannot answer
+     * differently - and otherwise the band is read off [composedBackdrop].
      */
-    private fun sampleBackdropLuminance(
+    private fun sampleBackdropBand(
             leftFraction: Float,
             rightFraction: Float,
             topFraction: Float,
             bottomFraction: Float
-    ): Float? = AdaptiveTextContrast.backdropLuminance(
+    ): BackdropBand? = AdaptiveTextContrast.backdropBand(
             playerBackgroundStyle,
-            artworkBandLuminance = {
-                sampleArtLuminance(leftFraction, rightFraction, topFraction, bottomFraction)
-            },
             flatFillLuminance = { slot ->
                 AdaptiveTextContrast.relativeLuminance(flatAlbumFillColor(slot))
-            })
+            }) {
+        val composed = composedBackdrop()
+        val samples = FloatArray(BackdropBand.COLUMNS * BackdropBand.ROWS)
+        var count = 0
+        BackdropBand.forEachSamplePoint(leftFraction, rightFraction, topFraction, bottomFraction) { x, y ->
+            val px = (x * composed.width).toInt().coerceIn(0, composed.width - 1)
+            val py = (y * composed.height).toInt().coerceIn(0, composed.height - 1)
+            samples[count++] = AdaptiveTextContrast.relativeLuminance(composed.getPixel(px, py))
+        }
+        BackdropBand.of(samples, count)
+    }
 
     /** The colour a flat album fill paints, from the same triad every other surface reads. */
     private fun flatAlbumFillColor(slot: AlbumFillSlot): Int = PaletteTransforms.tonalSurface(
@@ -6473,68 +6485,95 @@ class MainActivity : WearCompanionWatchActivity(),
             PaletteTransforms.FACE_MIN_SAT,
             PaletteTransforms.FACE_MAX_SAT)
 
-    /** The album-derived clock colour, lifted or darkened away from the artwork under the clock
-     *  when the user asked for it. Hue and saturation are untouched, so it still reads as the
-     *  album's colour rather than as white - see [AdaptiveTextContrast]. */
+    /** The album-derived clock colour, lifted or darkened away from what is under the clock when
+     *  the user asked for it. Hue and chroma are untouched, so it still reads as the album's colour
+     *  rather than as white - see [AdaptiveTextContrast]. */
     private fun adaptedClockAlbumColor(base: Int): Int {
         if (!clockAdaptiveContrast) return base
-        val background = clockBandLuminance() ?: return base
-        return AdaptiveTextContrast.adapt(base, background)
+        val band = clockBand() ?: return base
+        return AdaptiveTextContrast.adapt(base, band, Legibility.TEXT)
     }
 
+    private var composedBackdropCache: Bitmap? = null
+    private var composedBackdropKey: List<Any?>? = null
+
     /**
-     * Average luminance of the artwork inside a rectangle given as fractions of the bitmap, or null
-     * when there is no artwork to measure.
+     * A small picture of the player's backdrop as the screen composes it: the cover with its filter
+     * (and a blur approximated by drawing it smaller first), then every wash, shading and floor
+     * layer over it, in the stack's order.
      *
-     * Samples a 5x3 grid rather than every pixel - plenty for an average, and cheap enough to run
-     * on every art change. Extracted from [clockAreaIsLight] so the artist line can measure its own
-     * band: the whole point of both is that a *local* region decides legibility, and averaging the
-     * full cover would wash out exactly the contrast being tested for.
+     * This is what the text corrections measure, and the cover alone is the wrong thing to measure.
+     * The shading exists precisely to make text legible, so leaving it out turned the correction
+     * against it: a bright cover under the default bottom fade measured as light, and the artist
+     * line was darkened onto a band the screen actually showed as dark. A downscale is enough - a
+     * band is read as a percentile of a few dozen points, not pixel by pixel.
+     *
+     * Rebuilt only when something it draws changes; the bitmap is reused.
      */
-    private fun sampleArtLuminance(
-            leftFraction: Float,
-            rightFraction: Float,
-            topFraction: Float,
-            bottomFraction: Float
-    ): Float? {
-        val art = latestAlbumArt ?: return null
-        val w = art.width
-        val h = art.height
-        if (w <= 0 || h <= 0) return null
-        val left = (w * leftFraction).toInt().coerceIn(0, w - 1)
-        val right = (w * rightFraction).toInt().coerceIn(left + 1, w)
-        val top = (h * topFraction).toInt().coerceIn(0, h - 1)
-        val bottom = (h * bottomFraction).toInt().coerceIn(top + 1, h)
-        var luminanceSum = 0.0
-        var samples = 0
-        val cols = 5
-        val rows = 3
-        for (cx in 0 until cols) {
-            for (cy in 0 until rows) {
-                val x = left + (right - left) * cx / (cols - 1).coerceAtLeast(1)
-                val y = top + (bottom - top) * cy / (rows - 1).coerceAtLeast(1)
-                luminanceSum += ColorUtils.calculateLuminance(
-                        art.getPixel(x.coerceIn(0, w - 1), y.coerceIn(0, h - 1)))
-                samples++
+    private fun composedBackdrop(): Bitmap {
+        val art = latestAlbumArt?.takeIf { !it.isRecycled }
+        val layers = playerBackgroundLayers()
+        val filter = resolveAlbumArtFilter(albumArtFilter, playerBackgroundStyle)
+        val blurred = blurAlbumArtBackground || playerBackgroundStyle.blurredArtwork
+        val key = listOf(
+                art?.let { System.identityHashCode(it) }, art?.generationId, albumArtHidden,
+                playerBackgroundStyle, filter, blurred, layers, currentAccentColor,
+                resolvedSecondaryAccent(), resolvedTertiaryAccent(), colorTreatment)
+        composedBackdropCache?.takeIf { !it.isRecycled && key == composedBackdropKey }?.let {
+            return it
+        }
+        val size = COMPOSED_BACKDROP_PX
+        val bitmap = composedBackdropCache?.takeIf { !it.isRecycled }
+                ?: Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888)
+        bitmap.eraseColor(Color.BLACK)
+        val canvas = Canvas(bitmap)
+        if (art != null && !albumArtHidden && !playerBackgroundStyle.hidesArtwork) {
+            val paint = android.graphics.Paint(android.graphics.Paint.FILTER_BITMAP_FLAG).apply {
+                colorFilter = filter.androidColorFilter
+            }
+            val source = centerCropSource(art.width, art.height)
+            if (blurred) {
+                // A blur keeps each region's average and loses its detail, which is what drawing
+                // the cover a few pixels wide and stretching it back does.
+                val small = Bitmap.createBitmap(BLUR_PROXY_PX, BLUR_PROXY_PX, Bitmap.Config.ARGB_8888)
+                Canvas(small).drawBitmap(art, source, Rect(0, 0, BLUR_PROXY_PX, BLUR_PROXY_PX), paint)
+                canvas.drawBitmap(small, null, Rect(0, 0, size, size),
+                        android.graphics.Paint(android.graphics.Paint.FILTER_BITMAP_FLAG))
+                small.recycle()
+            } else {
+                canvas.drawBitmap(art, source, Rect(0, 0, size, size), paint)
             }
         }
-        return if (samples > 0) (luminanceSum / samples).toFloat() else null
+        val screen = resources.displayMetrics.widthPixels.coerceAtLeast(1)
+        playerBackgroundDrawable(layers, resources.displayMetrics.density * size / screen).apply {
+            setBounds(0, 0, size, size)
+        }.draw(canvas)
+        composedBackdropCache = bitmap
+        composedBackdropKey = key
+        return bitmap
+    }
+
+    /** The square, centred part of a [width] x [height] picture that a centre crop shows. */
+    private fun centerCropSource(width: Int, height: Int): Rect {
+        val side = minOf(width, height)
+        val left = (width - side) / 2
+        val top = (height - side) / 2
+        return Rect(left, top, left + side, top + side)
     }
 
     /**
-     * Luminance behind the artist line, for [MiscPreferences.WEAR_ARTIST_ADAPTIVE_CONTRAST].
+     * What is behind the artist line, for [MiscPreferences.WEAR_ARTIST_ADAPTIVE_CONTRAST].
      *
      * The band is wide (10%-90%) and sits low (68%-84%), which is where every face puts the artist
      * relative to a full-bleed cover. It is an approximation - each face places the line slightly
-     * differently and the shading/background styles alter what is actually behind it - but it is a
-     * far better predictor than the cover's overall accent, which is what the line used before.
+     * differently - but it is measured on the composed backdrop, so the shading under the line is
+     * part of the answer.
      */
-    private fun artistBandLuminance(): Float? =
-            sampleBackdropLuminance(0.10f, 0.90f, 0.68f, 0.84f)
+    private fun artistBand(): BackdropBand? = sampleBackdropBand(0.10f, 0.90f, 0.68f, 0.84f)
 
     /** The band the title sits on - directly above the artist's, since the title is the taller
      *  line of the pair on every face. */
-    private fun titleBandLuminance(): Float? = sampleBackdropLuminance(0.10f, 0.90f, 0.54f, 0.70f)
+    private fun titleBand(): BackdropBand? = sampleBackdropBand(0.10f, 0.90f, 0.54f, 0.70f)
 
     /**
      * The resolved shadow for one element, or null when it draws nothing.
@@ -8622,9 +8661,16 @@ class MainActivity : WearCompanionWatchActivity(),
         }
     }
 
-    /** Text/icon colour for the Up Next pill, contrasting with [upNextPillBackground]. Delegates to
-     *  the quick-panel tint in "follow" mode. */
-    private fun upNextPillTint(): Int = when (upNextPillStyle) {
+    /** Text/icon colour for the Up Next pill, contrasting with [upNextPillBackground] - and, for
+     *  the translucent and outline styles, with the backdrop showing through it. Delegates to the
+     *  quick-panel tint in "follow" mode. */
+    private fun upNextPillTint(): Int {
+        val designed = designedUpNextPillTint()
+        if (upNextPillStyle == "follow" || upNextPillStyle == "gradient_album") return designed
+        return QuickPanelInk.legible(designed, upNextPillFillColor(), quickPanelBackdropColor())
+    }
+
+    private fun designedUpNextPillTint(): Int = when (upNextPillStyle) {
         "follow" -> quickPanelInactiveTint()
         "white", "white_blur" -> LIGHT_PANEL_ON
         "translucent", "transparent", "outline_album", "glass_album", "neon_outline" -> Color.WHITE
@@ -8639,107 +8685,70 @@ class MainActivity : WearCompanionWatchActivity(),
 
     /** The awake player pill's text colour, resolved from the same style as the quick-panel pill.
      *  "follow" uses white here (the pill sits over the player art, not the panel backdrop). */
-    private fun awakeUpNextPillTint(): Int =
-            if (upNextPillStyle == "follow") Color.WHITE else upNextPillTint()
+    private fun awakeUpNextPillTint(): Int {
+        val designed = if (upNextPillStyle == "follow") Color.WHITE else designedUpNextPillTint()
+        // This pill sits over the player's own backdrop, not the quick panel's, so it is measured
+        // there - its fill over the band at the foot of the screen where it rests.
+        val band = sampleBackdropBand(0.25f, 0.75f, 0.80f, 0.92f) ?: return designed
+        return Legibility.overFill(designed, upNextPillFillColor(), band, Legibility.GLYPH)
+    }
 
     /** Representative colour of the surface the quick panel's free-floating title/artist text sits
      *  on - the full-screen overlay backdrop, NOT the button capsules. Mirrors the drawables built
      *  in [applyOverlayBackdrop] (for gradients, the accent-toned stop, which is what sits behind
      *  the centered text). Used for contrast decisions so the metadata text auto-flips light/dark
      *  with the backdrop instead of following the capsule chrome tint. */
-    private fun quickPanelBackdropColor(): Int {
+    private fun quickPanelBackdropColor(): Int = QuickPanelInk.backdropCentreTone(
+            OverlayBackdropResolver.resolveSurface(
+                    quickPanelBackdropStyle, overlayBackdropStyle, quickPanelStyle),
+            resolvedQuickPanelAccent(),
+            resolvedQuickPanelSecondaryAccent(),
+            resolvedQuickPanelTertiaryAccent())
+
+    /**
+     * The fill a quick-panel row or inactive slot puts behind its glyph and label, per
+     * [quickPanelStyle], or null for the gradient styles (their stops are all dark by design and
+     * their ink is fixed white). Mirrors the colours [quickPanelRowBackground] paints; translucent
+     * ones are composited over the backdrop by [QuickPanelInk.legible].
+     */
+    private fun quickPanelRowFill(): Int? {
         val accent = resolvedQuickPanelAccent()
-        return when (OverlayBackdropResolver.resolveSurface(
-                quickPanelBackdropStyle, overlayBackdropStyle, quickPanelStyle)) {
-            OverlayBackdrop.ACRYLIC, OverlayBackdrop.SOLID_ALBUM ->
-                PaletteTransforms.tonalSurface(
-                        accent, .22f, PaletteTransforms.FACE_MIN_SAT, PaletteTransforms.FACE_MAX_SAT)
-            OverlayBackdrop.GRADIENT -> tonalSurface(accent, .42f)
-            OverlayBackdrop.DUOTONE -> tonalSurface(accent, .30f)
-            OverlayBackdrop.PRISM -> tonalSurface(accent, .42f)
-            OverlayBackdrop.SOLID_SECONDARY -> tonalSurface(
-                    resolvedQuickPanelSecondaryAccent(), .24f)
-            OverlayBackdrop.SOLID_TERTIARY -> tonalSurface(
-                    resolvedQuickPanelTertiaryAccent(), .24f)
-            OverlayBackdrop.MESH, OverlayBackdrop.AURORA, OverlayBackdrop.SPLIT,
-            OverlayBackdrop.BANDS -> tonalSurface(accent, .34f)
-            OverlayBackdrop.SPOTLIGHT -> tonalSurface(accent, .62f)
-            OverlayBackdrop.VIGNETTE -> tonalSurface(accent, .24f)
-            OverlayBackdrop.HALO -> tonalSurface(accent, .34f)
-            OverlayBackdrop.MIDNIGHT, OverlayBackdrop.SMOKE -> Color.BLACK
-            OverlayBackdrop.SUNRISE -> 0xFFFF8B70.toInt()
-            OverlayBackdrop.DEEP_OCEAN -> 0xFF075D73.toInt()
-            OverlayBackdrop.NEBULA -> tonalSurface(accent, .30f)
-            OverlayBackdrop.EMBER -> 0xFFC44536.toInt()
-            OverlayBackdrop.TIDELINE -> 0xFF07516A.toInt()
-            OverlayBackdrop.BIOLUMINESCENCE -> 0xFF0A6A62.toInt()
-            OverlayBackdrop.IRIDESCENT -> 0xFF4A2F72.toInt()
-            OverlayBackdrop.GRAPHITE, OverlayBackdrop.CINEMA -> Color.BLACK
-            OverlayBackdrop.ORBIT -> tonalSurface(accent, .24f)
-            OverlayBackdrop.HORIZON -> tonalSurface(accent, .52f)
-            OverlayBackdrop.INK_WASH -> tonalSurface(accent, .22f)
-            OverlayBackdrop.BLOSSOM -> 0xFF542047.toInt()
-            OverlayBackdrop.FJORD -> 0xFF0A5960.toInt()
-            // Carried over from the player catalogue. Each is the tone the *centre* of the panel
-            // actually lands on, which is what this contrast decision needs: Rose's bloom sits low
-            // and right, so the centre is on its plum base, and Monolith's slab is on the left.
-            OverlayBackdrop.DUSK -> tonalSurface(resolvedQuickPanelTertiaryAccent(), .17f)
-            OverlayBackdrop.ICE -> 0xFF1B4A78.toInt()
-            OverlayBackdrop.ROSE -> 0xFF1B0810.toInt()
-            OverlayBackdrop.PAPER -> 0xFF241F17.toInt()
-            OverlayBackdrop.MONOLITH -> 0xFF060608.toInt()
-            // Lantern's lamp and Noir's well both sit under the centred text, so those are the
-            // tones the text is actually read against; Mirage and Bloom keep their glows at the
-            // edges by design, which leaves their dark base in the middle.
-            OverlayBackdrop.LANTERN -> tonalSurface(resolvedQuickPanelTertiaryAccent(), .12f)
-            OverlayBackdrop.NOIR -> 0xFF141414.toInt()
-            OverlayBackdrop.VELVET -> 0xFF120B16.toInt()
-            OverlayBackdrop.MIRAGE -> 0xFF0A0A0E.toInt()
-            OverlayBackdrop.BLOOM -> 0xFF0B0B0F.toInt()
-            // Cloud's third cloud and Liquid's middle pool both sit near the centre, so those are
-            // album tones; Nocturne's glow is high and right and Tidal's middle wave crosses the
-            // centre but is a stroke rather than a field, so both leave their dark base there.
-            OverlayBackdrop.CLOUD -> tonalSurface(resolvedQuickPanelTertiaryAccent(), .30f)
-            OverlayBackdrop.LIQUID -> tonalSurface(resolvedQuickPanelSecondaryAccent(), .42f)
-            OverlayBackdrop.NOCTURNE -> 0xFF070B25.toInt()
-            OverlayBackdrop.TIDAL -> 0xFF08080B.toInt()
-            // Corona and Crescent keep their colour at the rim by design, so the centre - where
-            // this text sits - is their dark field. Vinyl's glow does reach it.
-            OverlayBackdrop.VINYL -> tonalSurface(accent, .28f)
-            OverlayBackdrop.CORONA -> 0xFF08080B.toInt()
-            OverlayBackdrop.CRESCENT -> 0xFF07070A.toInt()
-            OverlayBackdrop.GRID -> tonalSurface(resolvedQuickPanelTertiaryAccent(), .10f)
-            // The pale veil is the surface here, not the hairline rim.
-            OverlayBackdrop.GLASS_VEIL -> 0xFF3A3A3A.toInt()
-            // Material's container and Poster's cleared middle both put an album tone under the
-            // centred text; Studio's light has fallen off by the middle and Spectrum's band there
-            // is its darker second stop.
-            OverlayBackdrop.MATERIAL -> tonalSurface(accent, .26f)
-            OverlayBackdrop.POSTER -> tonalSurface(accent, .22f)
-            OverlayBackdrop.STUDIO -> tonalSurface(resolvedQuickPanelSecondaryAccent(), .16f)
-            OverlayBackdrop.SPECTRUM -> tonalSurface(resolvedQuickPanelTertiaryAccent(), .14f)
-            // The centre of the Expressive wash, where this text sits, is well inside the vignette
-            // and reads as a dark album tone rather than as black.
-            OverlayBackdrop.EXPRESSIVE, OverlayBackdrop.EXPRESSIVE_NO_BLUR ->
-                PaletteTransforms.tonalSurface(accent, .30f, .30f, .90f)
-            // Black, like the other translucent panes: this is the colour blended *behind* the
-            // backdrop, and tinting it would double up with the pane's own album tint.
-            OverlayBackdrop.LIQUID_GLASS,
-            OverlayBackdrop.TRANSPARENT, OverlayBackdrop.GLASS,
-            OverlayBackdrop.SOLID_BLACK, OverlayBackdrop.FOLLOW_STYLE ->
-                Color.BLACK
-            // Dark bases with only thin lines/dots over them, like Graphite/Cinema above.
-            OverlayBackdrop.DOT_MATRIX, OverlayBackdrop.SCANLINES,
-            OverlayBackdrop.RADAR, OverlayBackdrop.CONTOUR -> Color.BLACK
-            // No single colour is "the" facet under the text - it depends on the grid cell the
-            // centre happens to land in. The middle of the tone band the facets are drawn from is
-            // the honest answer for a contrast decision, which does not need to be exact.
-            OverlayBackdrop.FACETED -> tonalSurface(accent, .22f)
+        return when (quickPanelStyle) {
+            "glass_white" -> 0xB3FFFFFF.toInt()
+            "glass_tonal" -> ColorUtils.setAlphaComponent(expressiveSurface(accent), 0xB3)
+            "minimal", "neon", "outline", "terminal", "outline_album" -> Color.TRANSPARENT
+            "material" -> materialSurfaceColor
+            "tonal", "soft" -> expressiveSurface(accent)
+            "light" -> LIGHT_PANEL_SURFACE
+            "mono" -> MONO_PANEL_SURFACE
+            "outline_glass_white" -> 0x80FFFFFF.toInt()
+            "duotone" -> tonalSurface(resolvedQuickPanelSecondaryAccent())
+            "contrast" -> Color.BLACK
+            "frost" -> 0x33FFFFFF
+            "ghost", "ink", "dot" -> 0x0DFFFFFF
+            "mist" -> 0x14FFFFFF
+            "slab" -> SLAB_SURFACE
+            "bubble" -> expressiveSurface(resolvedQuickPanelSecondaryAccent())
+            "rail" -> tonalSurface(accent, .18f)
+            "glass_dark" -> 0x9905090F.toInt()
+            "gradient", "prism", "chrome", "holo", "sunset" -> null
+            else -> ContextCompat.getColor(this, R.color.glass_surface_fill)
         }
     }
 
-    /** Icon/text colour for the inactive quick-panel chrome, per [quickPanelStyle]. */
-    private fun quickPanelInactiveTint(): Int = when (quickPanelStyle) {
+    /**
+     * Icon/text colour for the inactive quick-panel chrome: the style's own ink, kept legible on
+     * the row it actually sits on - its fill over the backdrop ([QuickPanelInk.legible]). Every
+     * style keeps its look where its ink reads; a white glyph on a near-clear capsule over a light
+     * backdrop (Spotlight, Horizon, a pale cover's Gradient) is darkened until it does.
+     */
+    private fun quickPanelInactiveTint(): Int {
+        val designed = designedQuickPanelInactiveTint()
+        val fill = quickPanelRowFill() ?: return designed
+        return QuickPanelInk.legible(designed, fill, quickPanelBackdropColor())
+    }
+
+    private fun designedQuickPanelInactiveTint(): Int = when (quickPanelStyle) {
         "light", "glass_white", "outline_glass_white" -> LIGHT_PANEL_ON
         "neon" -> resolvedQuickPanelAccent()
         "terminal" -> TERMINAL_GREEN

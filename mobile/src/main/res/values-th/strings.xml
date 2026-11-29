@@ -891,48 +891,30 @@
     <string name="setting_wear_normal_color_description">เลือกสีเดียวที่ใช้กับสีเน้นชื่อเพลง ความคืบหน้า ระดับเสียง แผง และกรอบปุ่มขนาดเล็กในโหมดปกติ</string>
     <string name="setting_wear_normal_color_multi">ใช้พาเลตสี</string>
     <string name="setting_wear_normal_color_multi_description">เมื่อเปิด หน้าจอจะใช้สีหลักพร้อมสีเสริมสองโทน เมื่อปิด จะใช้สีเดียวทุกที่ — สีของอัลบั้มเองหรือสีที่คุณเลือก</string>
-    <string-array name="wear_color_treatment_entries">
-        <item>ปกติ (สีที่เลือก)</item>
-        <item>ลดความอิ่มตัว (สีอัลบั้มนุ่ม)</item>
-        <item>เอ็กซ์เพรสซีฟ (พาเล็ตอัลบั้มเต็ม)</item>
-        <item>สีคู่ตรงข้าม (อัลบั้ม + สีตรงข้าม)</item>
-        <item>ไตรแอด (สามเฉดสีอัลบั้ม)</item>
-        <item>สีใกล้เคียง (เฉดสีข้างเคียง)</item>
-        <item>โมโนโครม (หนึ่งเฉดสี สามโทน)</item>
-        <item>ดูโอโทน (สองสีอัลบั้ม)</item>
-    </string-array>
-    <string-array name="wear_component_color_treatment_entries">
-        <item>ตามการปรับของนาฬิกา</item>
-        <item>ปกติ (สีที่เลือก)</item>
-        <item>ลดความอิ่มตัว (สีอัลบั้มนุ่ม)</item>
-        <item>เอ็กซ์เพรสซีฟ (พาเล็ตอัลบั้มเต็ม)</item>
-        <item>สีคู่ตรงข้าม (อัลบั้ม + สีตรงข้าม)</item>
-        <item>ไตรแอด (สามเฉดสีอัลบั้ม)</item>
-        <item>สีใกล้เคียง (เฉดสีข้างเคียง)</item>
-        <item>โมโนโครม (หนึ่งเฉดสี สามโทน)</item>
-        <item>ดูโอโทน (สองสีอัลบั้ม)</item>
-    </string-array>
-    <string-array name="wear_component_color_treatment_values">
-        <item>follow</item>
-        <item>normal</item>
-        <item>desaturated</item>
-        <item>expressive</item>
-        <item>complementary</item>
-        <item>triadic</item>
-        <item>analogous</item>
-        <item>monochrome</item>
-        <item>duotone</item>
-    </string-array>
-    <string-array name="wear_color_treatment_values">
-        <item>normal</item>
-        <item>desaturated</item>
-        <item>expressive</item>
-        <item>complementary</item>
-        <item>triadic</item>
-        <item>analogous</item>
-        <item>monochrome</item>
-        <item>duotone</item>
-    </string-array>
+    <string name="wear_color_treatment_name_follow">ตามการปรับของนาฬิกา</string>
+    <string name="wear_color_treatment_name_normal">ปกติ</string>
+    <string name="wear_color_treatment_name_desaturated">สีอัลบั้มนุ่ม</string>
+    <string name="wear_color_treatment_name_expressive">พาเล็ตอัลบั้ม</string>
+    <string name="wear_color_treatment_name_complementary">สีคู่ตรงข้าม</string>
+    <string name="wear_color_treatment_name_triadic">ไตรแอด</string>
+    <string name="wear_color_treatment_name_analogous">สีใกล้เคียง</string>
+    <string name="wear_color_treatment_name_monochrome">โมโนโครม</string>
+    <string name="wear_color_treatment_name_duotone">ดูโอโทน</string>
+    <string name="wear_color_treatment_description_normal">สีที่เลือกไว้สีเดียว ใช้ทุกที่</string>
+    <string name="wear_color_treatment_description_desaturated">สีจากปก นุ่มและสว่างขึ้น</string>
+    <string name="wear_color_treatment_description_material_you">สีของเครื่องเล่นสื่อของ Android</string>
+    <string name="wear_color_treatment_description_expressive">สีจากปกตามจริง</string>
+    <string name="wear_color_treatment_description_complementary">สีตรงข้ามกับสีของปก</string>
+    <string name="wear_color_treatment_description_triadic">สามสีที่ห่างเท่ากันบนวงล้อสี</string>
+    <string name="wear_color_treatment_description_analogous">สีของปกและสีข้างเคียง</string>
+    <string name="wear_color_treatment_description_monochrome">สีของปกในสามโทน</string>
+    <string name="wear_color_treatment_description_duotone">สองสีที่ต่างกันจากปก</string>
+    <string name="wear_color_treatment_name_vivid">สดใส</string>
+    <string name="wear_color_treatment_name_true_color">สีแท้</string>
+    <string name="wear_color_treatment_name_subtle">แผ่วเบา</string>
+    <string name="wear_color_treatment_description_vivid">สีของปกอย่างเต็มที่</string>
+    <string name="wear_color_treatment_description_true_color">สีของปกเอง ลึกตามจริง</string>
+    <string name="wear_color_treatment_description_subtle">เกือบเป็นสีเทา มีสีของปกแฝงอยู่เล็กน้อย</string>
     <string name="setting_wear_title_font_weight">น้ำหนักชื่อเพลง</string>
     <string name="setting_wear_title_font_italic">ชื่อเพลงตัวเอียง</string>
     <string name="setting_wear_title_font_scale">ขนาดชื่อเพลง</string>

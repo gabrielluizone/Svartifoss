@@ -44,52 +44,88 @@
                 android:textSize="12sp"
                 android:textStyle="bold" />
 
-            <!-- The palette the whole page works from, shown as the three slots the treatment
-                 actually resolves to rather than as a name to pick blind. -->
-            <LinearLayout
-                android:id="@+id/color_editor_palette_preview"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:layout_marginBottom="2dp"
-                android:importantForAccessibility="no"
-                android:orientation="horizontal">
-
-                <ImageView
-                    android:id="@+id/color_editor_swatch_primary"
-                    android:layout_width="22dp"
-                    android:layout_height="22dp"
-                    android:src="@drawable/color_dot_circle"
-                    tools:ignore="ContentDescription" />
-
-                <ImageView
-                    android:id="@+id/color_editor_swatch_secondary"
-                    android:layout_width="22dp"
-                    android:layout_height="22dp"
-                    android:layout_marginStart="6dp"
-                    android:src="@drawable/color_dot_circle"
-                    tools:ignore="ContentDescription" />
-
-                <ImageView
-                    android:id="@+id/color_editor_swatch_tertiary"
-                    android:layout_width="22dp"
-                    android:layout_height="22dp"
-                    android:layout_marginStart="6dp"
-                    android:src="@drawable/color_dot_circle"
-                    tools:ignore="ContentDescription" />
-
-            </LinearLayout>
-
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/color_editor_treatment_button"
-                style="@style/LyraGestureButton"
+            <!-- The treatment the whole page works from: its colours for the cover playing now, as
+                 one disc (main colour on top, the two companions below), its name and what it
+                 does. Tapping opens the picker, which shows the watch with each option. -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/color_editor_treatment_row"
                 android:layout_width="match_parent"
-                android:layout_height="48dp"
-                android:layout_marginTop="6dp"
-                android:ellipsize="end"
-                android:maxLines="1"
-                app:icon="@drawable/ic_colors"
-                tools:text="Expressive" />
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:layout_marginBottom="4dp"
+                android:clickable="true"
+                android:focusable="true"
+                app:cardBackgroundColor="@android:color/transparent"
+                app:cardCornerRadius="12dp"
+                app:cardElevation="0dp"
+                app:rippleColor="@color/lyra_ripple"
+                app:strokeColor="@color/lyra_divider"
+                app:strokeWidth="1dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:minHeight="64dp"
+                    android:orientation="horizontal"
+                    android:paddingStart="12dp"
+                    android:paddingTop="10dp"
+                    android:paddingEnd="8dp"
+                    android:paddingBottom="10dp">
+
+                    <ImageView
+                        android:id="@+id/color_editor_treatment_swatch"
+                        android:layout_width="40dp"
+                        android:layout_height="40dp"
+                        android:importantForAccessibility="no" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="14dp"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:id="@+id/color_editor_treatment_name"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:ellipsize="end"
+                            android:fontFamily="@font/google_sans"
+                            android:includeFontPadding="false"
+                            android:maxLines="1"
+                            android:textColor="@color/lyra_on_surface"
+                            android:textSize="16sp"
+                            tools:text="Material You" />
+
+                        <TextView
+                            android:id="@+id/color_editor_treatment_description"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="3dp"
+                            android:ellipsize="end"
+                            android:fontFamily="@font/google_sans"
+                            android:includeFontPadding="false"
+                            android:lineSpacingMultiplier="1.1"
+                            android:maxLines="2"
+                            android:textColor="@color/lyra_text_secondary"
+                            android:textSize="13sp"
+                            tools:text="The colors of Android's media player" />
+
+                    </LinearLayout>
+
+                    <ImageView
+                        android:id="@+id/color_editor_treatment_chevron"
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:layout_marginStart="8dp"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_chevron_right"
+                        android:tint="@color/lyra_text_secondary" />
+
+                </LinearLayout>
+
+            </com.google.android.material.card.MaterialCardView>
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/color_editor_normal_color_button"

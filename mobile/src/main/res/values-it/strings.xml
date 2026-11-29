@@ -799,48 +799,30 @@
     <string name="setting_wear_color_treatment">Trattamento colore orologio</string>
     <string name="setting_wear_normal_color">Colore normale</string>
     <string name="setting_wear_normal_color_description">Scegli l\'unico colore usato dagli accenti del titolo, progresso, volume, pannelli e cromature dei mini pulsanti in modalità Normale</string>
-    <string-array name="wear_color_treatment_entries">
-        <item>Normale (colore scelto)</item>
-        <item>Desaturato (colore album morbido)</item>
-        <item>Expressive (tavolozza album completa)</item>
-        <item>Complementare (album + opposto)</item>
-        <item>Triadico (tre tonalità dell\'album)</item>
-        <item>Analogo (tonalità vicine)</item>
-        <item>Monocromatico (una tonalità, tre toni)</item>
-        <item>Duotone (due colori dell\'album)</item>
-    </string-array>
-    <string-array name="wear_component_color_treatment_entries">
-        <item>Segui trattamento orologio</item>
-        <item>Normale (colore scelto)</item>
-        <item>Desaturato (colore album morbido)</item>
-        <item>Expressive (tavolozza album completa)</item>
-        <item>Complementare (album + opposto)</item>
-        <item>Triadico (tre tonalità dell\'album)</item>
-        <item>Analogo (tonalità vicine)</item>
-        <item>Monocromatico (una tonalità, tre toni)</item>
-        <item>Duotone (due colori dell\'album)</item>
-    </string-array>
-    <string-array name="wear_component_color_treatment_values">
-        <item>follow</item>
-        <item>normal</item>
-        <item>desaturated</item>
-        <item>expressive</item>
-        <item>complementary</item>
-        <item>triadic</item>
-        <item>analogous</item>
-        <item>monochrome</item>
-        <item>duotone</item>
-    </string-array>
-    <string-array name="wear_color_treatment_values">
-        <item>normal</item>
-        <item>desaturated</item>
-        <item>expressive</item>
-        <item>complementary</item>
-        <item>triadic</item>
-        <item>analogous</item>
-        <item>monochrome</item>
-        <item>duotone</item>
-    </string-array>
+    <string name="wear_color_treatment_name_follow">Segui trattamento orologio</string>
+    <string name="wear_color_treatment_name_normal">Normale</string>
+    <string name="wear_color_treatment_name_desaturated">Colore album morbido</string>
+    <string name="wear_color_treatment_name_expressive">Tavolozza dell’album</string>
+    <string name="wear_color_treatment_name_complementary">Complementare</string>
+    <string name="wear_color_treatment_name_triadic">Triadico</string>
+    <string name="wear_color_treatment_name_analogous">Analogo</string>
+    <string name="wear_color_treatment_name_monochrome">Monocromatico</string>
+    <string name="wear_color_treatment_name_duotone">Duotone</string>
+    <string name="wear_color_treatment_description_normal">Un solo colore scelto, ovunque</string>
+    <string name="wear_color_treatment_description_desaturated">I colori della copertina, più morbidi e più chiari</string>
+    <string name="wear_color_treatment_description_material_you">I colori del lettore multimediale di Android</string>
+    <string name="wear_color_treatment_description_expressive">I colori della copertina così come sono</string>
+    <string name="wear_color_treatment_description_complementary">L’opposto del colore della copertina</string>
+    <string name="wear_color_treatment_description_triadic">Tre colori equidistanti sulla ruota dei colori</string>
+    <string name="wear_color_treatment_description_analogous">Il colore della copertina e i suoi vicini</string>
+    <string name="wear_color_treatment_description_monochrome">Il colore della copertina in tre toni</string>
+    <string name="wear_color_treatment_description_duotone">Due colori diversi dalla copertina</string>
+    <string name="wear_color_treatment_name_vivid">Vivido</string>
+    <string name="wear_color_treatment_name_true_color">Colore fedele</string>
+    <string name="wear_color_treatment_name_subtle">Discreto</string>
+    <string name="wear_color_treatment_description_vivid">Il colore della copertina in tutta la sua forza</string>
+    <string name="wear_color_treatment_description_true_color">Il colore della copertina, profondo quanto è davvero</string>
+    <string name="wear_color_treatment_description_subtle">Quasi grigio, con un tocco del colore della copertina</string>
     <string-array name="wear_volume_layout_entries">
         <item>Arco ai bordi (sinistra)</item>
         <item>Arco ai bordi (alto)</item>

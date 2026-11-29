@@ -912,48 +912,30 @@ Svartifoss хабарландыруларыңыздың мазмұнын ешқ�
     <string name="setting_wear_normal_color_description">Normal режимінде атау екпіні, прогресс, дыбыс, панельдер және шағын түйме жиектері үшін қолданылатын бір түсті таңдаңыз</string>
     <string name="setting_wear_normal_color_multi">Түстер палитрасын пайдалану</string>
     <string name="setting_wear_normal_color_multi_description">Қосулы болса, экран негізгі түс пен екі қосымша реңкті қолданады. Өшірулі болса, барлық жерде бір ғана түс қолданылады — альбомның өз түсі немесе сіз таңдаған түс.</string>
-    <string-array name="wear_color_treatment_entries">
-        <item>Қалыпты (таңдалған түс)</item>
-        <item>Қанықтығы төмен (жұмсақ альбом түсі)</item>
-        <item>Expressive (толық альбом палитрасы)</item>
-        <item>Қосымша (альбом + қарама-қарсы)</item>
-        <item>Үштік (үш альбом реңкі)</item>
-        <item>Ұқсас (көршілес реңктер)</item>
-        <item>Монохром (бір реңк, үш тон)</item>
-        <item>Дуотон (екі альбом түсі)</item>
-    </string-array>
-    <string-array name="wear_component_color_treatment_entries">
-        <item>Сағат өңдеуін қолдану</item>
-        <item>Қалыпты (таңдалған түс)</item>
-        <item>Қанықтығы төмен (жұмсақ альбом түсі)</item>
-        <item>Expressive (толық альбом палитрасы)</item>
-        <item>Қосымша (альбом + қарама-қарсы)</item>
-        <item>Үштік (үш альбом реңкі)</item>
-        <item>Ұқсас (көршілес реңктер)</item>
-        <item>Монохром (бір реңк, үш тон)</item>
-        <item>Дуотон (екі альбом түсі)</item>
-    </string-array>
-    <string-array name="wear_component_color_treatment_values">
-        <item>follow</item>
-        <item>normal</item>
-        <item>desaturated</item>
-        <item>expressive</item>
-        <item>complementary</item>
-        <item>triadic</item>
-        <item>analogous</item>
-        <item>monochrome</item>
-        <item>duotone</item>
-    </string-array>
-    <string-array name="wear_color_treatment_values">
-        <item>normal</item>
-        <item>desaturated</item>
-        <item>expressive</item>
-        <item>complementary</item>
-        <item>triadic</item>
-        <item>analogous</item>
-        <item>monochrome</item>
-        <item>duotone</item>
-    </string-array>
+    <string name="wear_color_treatment_name_follow">Сағат өңдеуін қолдану</string>
+    <string name="wear_color_treatment_name_normal">Қалыпты</string>
+    <string name="wear_color_treatment_name_desaturated">Жұмсақ альбом түсі</string>
+    <string name="wear_color_treatment_name_expressive">Альбом палитрасы</string>
+    <string name="wear_color_treatment_name_complementary">Қосымша</string>
+    <string name="wear_color_treatment_name_triadic">Үштік</string>
+    <string name="wear_color_treatment_name_analogous">Ұқсас</string>
+    <string name="wear_color_treatment_name_monochrome">Монохром</string>
+    <string name="wear_color_treatment_name_duotone">Дуотон</string>
+    <string name="wear_color_treatment_description_normal">Барлық жерде бір таңдалған түс</string>
+    <string name="wear_color_treatment_description_desaturated">Мұқаба түстері, жұмсағырақ әрі ашығырақ</string>
+    <string name="wear_color_treatment_description_material_you">Android медиа ойнатқышының түстері</string>
+    <string name="wear_color_treatment_description_expressive">Мұқаба түстері сол қалпында</string>
+    <string name="wear_color_treatment_description_complementary">Мұқаба түсіне қарама-қарсы түс</string>
+    <string name="wear_color_treatment_description_triadic">Түс шеңберінде бірдей қашықтықтағы үш түс</string>
+    <string name="wear_color_treatment_description_analogous">Мұқаба түсі және оның көршілері</string>
+    <string name="wear_color_treatment_description_monochrome">Мұқаба түсі үш тонда</string>
+    <string name="wear_color_treatment_description_duotone">Мұқабадағы екі түрлі түс</string>
+    <string name="wear_color_treatment_name_vivid">Қанық</string>
+    <string name="wear_color_treatment_name_true_color">Шынайы түс</string>
+    <string name="wear_color_treatment_name_subtle">Нәзік</string>
+    <string name="wear_color_treatment_description_vivid">Мұқаба түсі толық күшімен</string>
+    <string name="wear_color_treatment_description_true_color">Мұқабаның өз түсі, нақты тереңдігімен</string>
+    <string name="wear_color_treatment_description_subtle">Сұрға жақын, мұқаба түсінің аздаған реңкімен</string>
     <string name="setting_wear_title_font_weight">Атау қалыңдығы</string>
     <string name="setting_wear_title_font_italic">Көлбеу атау</string>
     <string name="setting_wear_title_font_scale">Атау өлшемі</string>

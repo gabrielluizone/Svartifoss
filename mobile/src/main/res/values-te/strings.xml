@@ -1173,27 +1173,30 @@
     <string name="setting_wear_normal_color_description">Normal mode లో title accents, progress, volume, panels మరియు mini-button chrome కోసం ఉపయోగించే ఒక్క రంగును ఎంచుకోండి</string>
     <string name="setting_wear_normal_color_multi">రంగు palette ను ఉపయోగించు</string>
     <string name="setting_wear_normal_color_multi_description">ఆన్‌లో ఉంటే స్క్రీన్ ఒక ప్రధాన రంగు మరియు రెండు సహాయక tones ను ఉపయోగిస్తుంది. ఆఫ్‌లో ఉంటే అన్నిచోట్ల ఒక్క రంగే ఉపయోగిస్తుంది — album యొక్క రంగు లేదా మీరు ఎంచుకున్నది.</string>
-    <string-array name="wear_color_treatment_entries">
-        <item>సాధారణ (ఎంచుకున్న రంగు)</item>
-        <item>డీసాచ్యురేటెడ్ (మృదువైన album రంగు)</item>
-        <item>Expressive (పూర్తి album palette)</item>
-        <item>Complementary (album + వ్యతిరేకం)</item>
-        <item>Triadic (మూడు album hues)</item>
-        <item>Analogous (పక్కపక్కన ఉన్న hues)</item>
-        <item>Monochrome (ఒక hue, మూడు tones)</item>
-        <item>Duotone (రెండు album రంగులు)</item>
-    </string-array>
-    <string-array name="wear_component_color_treatment_entries">
-        <item>గడియారం treatment ను అనుసరించు</item>
-        <item>సాధారణ (ఎంచుకున్న రంగు)</item>
-        <item>డీసాచ్యురేటెడ్ (మృదువైన album రంగు)</item>
-        <item>Expressive (పూర్తి album palette)</item>
-        <item>Complementary (album + వ్యతిరేకం)</item>
-        <item>Triadic (మూడు album hues)</item>
-        <item>Analogous (పక్కపక్కన ఉన్న hues)</item>
-        <item>Monochrome (ఒక hue, మూడు tones)</item>
-        <item>Duotone (రెండు album రంగులు)</item>
-    </string-array>
+    <string name="wear_color_treatment_name_follow">గడియారం రంగు విధానాన్ని అనుసరించు</string>
+    <string name="wear_color_treatment_name_normal">సాధారణ</string>
+    <string name="wear_color_treatment_name_desaturated">మృదువైన ఆల్బమ్ రంగు</string>
+    <string name="wear_color_treatment_name_expressive">ఆల్బమ్ రంగుల పాలెట్</string>
+    <string name="wear_color_treatment_name_complementary">పూరక రంగు</string>
+    <string name="wear_color_treatment_name_triadic">త్రివర్ణం</string>
+    <string name="wear_color_treatment_name_analogous">సమీప రంగులు</string>
+    <string name="wear_color_treatment_name_monochrome">ఏకవర్ణం</string>
+    <string name="wear_color_treatment_name_duotone">ద్వివర్ణం</string>
+    <string name="wear_color_treatment_description_normal">ఎంచుకున్న ఒకే రంగు, అన్ని చోట్ల</string>
+    <string name="wear_color_treatment_description_desaturated">కవర్ రంగులు, మరింత మృదువుగా, లేతగా</string>
+    <string name="wear_color_treatment_description_material_you">Android మీడియా ప్లేయర్ రంగులు</string>
+    <string name="wear_color_treatment_description_expressive">కవర్ రంగులు ఉన్నవి ఉన్నట్లుగా</string>
+    <string name="wear_color_treatment_description_complementary">కవర్ రంగుకు వ్యతిరేక రంగు</string>
+    <string name="wear_color_treatment_description_triadic">రంగుల చక్రంపై సమాన దూరంలో మూడు రంగులు</string>
+    <string name="wear_color_treatment_description_analogous">కవర్ రంగు, దాని పక్క రంగులు</string>
+    <string name="wear_color_treatment_description_monochrome">కవర్ రంగు మూడు టోన్లలో</string>
+    <string name="wear_color_treatment_description_duotone">కవర్ నుండి రెండు వేర్వేరు రంగులు</string>
+    <string name="wear_color_treatment_name_vivid">ప్రకాశవంతం</string>
+    <string name="wear_color_treatment_name_true_color">అసలు రంగు</string>
+    <string name="wear_color_treatment_name_subtle">సున్నితం</string>
+    <string name="wear_color_treatment_description_vivid">కవర్ రంగు పూర్తి తీవ్రతతో</string>
+    <string name="wear_color_treatment_description_true_color">కవర్ సొంత రంగు, దాని లోతుతో</string>
+    <string name="wear_color_treatment_description_subtle">దాదాపు బూడిద రంగు, కవర్ రంగు స్వల్ప ఛాయతో</string>
     <string name="setting_wear_title_font_weight">శీర్షిక బరువు</string>
     <string name="setting_wear_title_font_italic">ఇటాలిక్ శీర్షిక</string>
     <string name="setting_wear_title_font_scale">శీర్షిక పరిమాణం</string>

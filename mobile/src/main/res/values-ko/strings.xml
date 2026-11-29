@@ -891,48 +891,30 @@
     <string name="setting_wear_normal_color_description">일반 모드에서 제목 강조, 진행률, 볼륨, 패널 및 미니 버튼 장식에 사용할 단일 색상을 선택합니다</string>
     <string name="setting_wear_normal_color_multi">색상 팔레트 사용</string>
     <string name="setting_wear_normal_color_multi_description">켜면 화면에서 기본 색상과 두 가지 보조 색조를 사용합니다. 끄면 앨범 고유 색상 또는 선택한 색상 하나만 모든 곳에서 사용합니다.</string>
-    <string-array name="wear_color_treatment_entries">
-        <item>보통(선택한 색상)</item>
-        <item>채도 낮춤(부드러운 앨범 색상)</item>
-        <item>익스프레시브(전체 앨범 팔레트)</item>
-        <item>보색(앨범 + 반대색)</item>
-        <item>트라이어딕(앨범의 세 색조)</item>
-        <item>유사색(인접 색조)</item>
-        <item>모노크롬(한 색조, 세 톤)</item>
-        <item>듀오톤(앨범 두 색상)</item>
-    </string-array>
-    <string-array name="wear_component_color_treatment_entries">
-        <item>시계 처리 따르기</item>
-        <item>보통(선택한 색상)</item>
-        <item>채도 낮춤(부드러운 앨범 색상)</item>
-        <item>익스프레시브(전체 앨범 팔레트)</item>
-        <item>보색(앨범 + 반대색)</item>
-        <item>트라이어딕(앨범의 세 색조)</item>
-        <item>유사색(인접 색조)</item>
-        <item>모노크롬(한 색조, 세 톤)</item>
-        <item>듀오톤(앨범 두 색상)</item>
-    </string-array>
-    <string-array name="wear_component_color_treatment_values">
-        <item>follow</item>
-        <item>normal</item>
-        <item>desaturated</item>
-        <item>expressive</item>
-        <item>complementary</item>
-        <item>triadic</item>
-        <item>analogous</item>
-        <item>monochrome</item>
-        <item>duotone</item>
-    </string-array>
-    <string-array name="wear_color_treatment_values">
-        <item>normal</item>
-        <item>desaturated</item>
-        <item>expressive</item>
-        <item>complementary</item>
-        <item>triadic</item>
-        <item>analogous</item>
-        <item>monochrome</item>
-        <item>duotone</item>
-    </string-array>
+    <string name="wear_color_treatment_name_follow">시계 처리 따르기</string>
+    <string name="wear_color_treatment_name_normal">보통</string>
+    <string name="wear_color_treatment_name_desaturated">부드러운 앨범 색상</string>
+    <string name="wear_color_treatment_name_expressive">앨범 팔레트</string>
+    <string name="wear_color_treatment_name_complementary">보색</string>
+    <string name="wear_color_treatment_name_triadic">트라이어딕</string>
+    <string name="wear_color_treatment_name_analogous">유사색</string>
+    <string name="wear_color_treatment_name_monochrome">모노크롬</string>
+    <string name="wear_color_treatment_name_duotone">듀오톤</string>
+    <string name="wear_color_treatment_description_normal">선택한 한 가지 색상을 모든 곳에 사용</string>
+    <string name="wear_color_treatment_description_desaturated">커버 색상을 더 부드럽고 밝게</string>
+    <string name="wear_color_treatment_description_material_you">Android 미디어 플레이어의 색상</string>
+    <string name="wear_color_treatment_description_expressive">커버 색상 그대로</string>
+    <string name="wear_color_treatment_description_complementary">커버 색상의 반대색</string>
+    <string name="wear_color_treatment_description_triadic">색상환에서 같은 간격의 세 가지 색상</string>
+    <string name="wear_color_treatment_description_analogous">커버 색상과 이웃한 색상</string>
+    <string name="wear_color_treatment_description_monochrome">커버 색상의 세 가지 톤</string>
+    <string name="wear_color_treatment_description_duotone">커버의 서로 다른 두 색상</string>
+    <string name="wear_color_treatment_name_vivid">선명함</string>
+    <string name="wear_color_treatment_name_true_color">본연의 색</string>
+    <string name="wear_color_treatment_name_subtle">은은함</string>
+    <string name="wear_color_treatment_description_vivid">커버 색상을 가장 선명하게</string>
+    <string name="wear_color_treatment_description_true_color">커버 본연의 색을 그 깊이 그대로</string>
+    <string name="wear_color_treatment_description_subtle">거의 회색에 커버 색상이 살짝</string>
     <string name="setting_wear_title_font_weight">제목 굵기</string>
     <string name="setting_wear_title_font_italic">제목 기울임꼴</string>
     <string name="setting_wear_title_font_scale">제목 크기</string>

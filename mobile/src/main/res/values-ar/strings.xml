@@ -922,48 +922,30 @@ Svartifoss — أعمدة بازلت سوداء
     <string name="setting_wear_normal_color_description">اختر اللون الواحد المستخدم لتمييز العنوان والتقدم ومستوى الصوت واللوحات وحواف الأزرار المصغّرة في الوضع العادي</string>
     <string name="setting_wear_normal_color_multi">استخدام لوحة ألوان</string>
     <string name="setting_wear_normal_color_multi_description">عند التفعيل، تستخدم الشاشة لونًا رئيسيًا ودرجتين داعمتين. عند الإيقاف، يُستخدم لون واحد في كل مكان — لون الألبوم نفسه أو اللون الذي اخترته.</string>
-    <string-array name="wear_color_treatment_entries">
-        <item>عادي (اللون المختار)</item>
-        <item>منخفض التشبع (لون ألبوم ناعم)</item>
-        <item>تعبيري (لوحة الألبوم الكاملة)</item>
-        <item>مكمّل (الألبوم + المقابل)</item>
-        <item>ثلاثي (ثلاث درجات من الألبوم)</item>
-        <item>متجاور (درجات متقاربة)</item>
-        <item>أحادي اللون (درجة واحدة، ثلاث نغمات)</item>
-        <item>ثنائي اللون (لونان من الألبوم)</item>
-    </string-array>
-    <string-array name="wear_component_color_treatment_entries">
-        <item>اتباع معالجة ألوان الساعة</item>
-        <item>عادي (اللون المختار)</item>
-        <item>منخفض التشبع (لون ألبوم ناعم)</item>
-        <item>تعبيري (لوحة الألبوم الكاملة)</item>
-        <item>مكمّل (الألبوم + المقابل)</item>
-        <item>ثلاثي (ثلاث درجات من الألبوم)</item>
-        <item>متجاور (درجات متقاربة)</item>
-        <item>أحادي اللون (درجة واحدة، ثلاث نغمات)</item>
-        <item>ثنائي اللون (لونان من الألبوم)</item>
-    </string-array>
-    <string-array name="wear_component_color_treatment_values">
-        <item>follow</item>
-        <item>normal</item>
-        <item>desaturated</item>
-        <item>expressive</item>
-        <item>complementary</item>
-        <item>triadic</item>
-        <item>analogous</item>
-        <item>monochrome</item>
-        <item>duotone</item>
-    </string-array>
-    <string-array name="wear_color_treatment_values">
-        <item>normal</item>
-        <item>desaturated</item>
-        <item>expressive</item>
-        <item>complementary</item>
-        <item>triadic</item>
-        <item>analogous</item>
-        <item>monochrome</item>
-        <item>duotone</item>
-    </string-array>
+    <string name="wear_color_treatment_name_follow">اتباع معالجة ألوان الساعة</string>
+    <string name="wear_color_treatment_name_normal">عادي</string>
+    <string name="wear_color_treatment_name_desaturated">لون ألبوم ناعم</string>
+    <string name="wear_color_treatment_name_expressive">لوحة ألوان الألبوم</string>
+    <string name="wear_color_treatment_name_complementary">مكمّل</string>
+    <string name="wear_color_treatment_name_triadic">ثلاثي</string>
+    <string name="wear_color_treatment_name_analogous">متجاور</string>
+    <string name="wear_color_treatment_name_monochrome">أحادي اللون</string>
+    <string name="wear_color_treatment_name_duotone">ثنائي اللون</string>
+    <string name="wear_color_treatment_description_normal">لون واحد مختار في كل مكان</string>
+    <string name="wear_color_treatment_description_desaturated">ألوان الغلاف، أهدأ وأفتح</string>
+    <string name="wear_color_treatment_description_material_you">ألوان مشغّل الوسائط في Android</string>
+    <string name="wear_color_treatment_description_expressive">ألوان الغلاف كما هي</string>
+    <string name="wear_color_treatment_description_complementary">عكس لون الغلاف</string>
+    <string name="wear_color_treatment_description_triadic">ثلاثة ألوان متباعدة بالتساوي على عجلة الألوان</string>
+    <string name="wear_color_treatment_description_analogous">لون الغلاف والألوان المجاورة له</string>
+    <string name="wear_color_treatment_description_monochrome">لون الغلاف بثلاث درجات</string>
+    <string name="wear_color_treatment_description_duotone">لونان مختلفان من الغلاف</string>
+    <string name="wear_color_treatment_name_vivid">زاهٍ</string>
+    <string name="wear_color_treatment_name_true_color">اللون الحقيقي</string>
+    <string name="wear_color_treatment_name_subtle">خافت</string>
+    <string name="wear_color_treatment_description_vivid">لون الغلاف بكامل قوته</string>
+    <string name="wear_color_treatment_description_true_color">لون الغلاف الأصلي، بعمقه الحقيقي</string>
+    <string name="wear_color_treatment_description_subtle">رمادي تقريبًا، مع لمسة من لون الغلاف</string>
     <string name="setting_wear_title_font_weight">وزن العنوان</string>
     <string name="setting_wear_title_font_italic">عنوان مائل</string>
     <string name="setting_wear_title_font_scale">حجم العنوان</string>

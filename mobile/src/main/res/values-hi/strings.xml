@@ -914,48 +914,30 @@ Svartifoss कभी भी आपके नोटिफ़िकेशन क�
     <string name="setting_wear_normal_color_description">Normal mode में शीर्षक एक्सेंट, प्रगति, वॉल्यूम, पैनल और मिनी-बटन क्रोम के लिए इस्तेमाल होने वाला एक रंग चुनें</string>
     <string name="setting_wear_normal_color_multi">रंग पैलेट इस्तेमाल करें</string>
     <string name="setting_wear_normal_color_multi_description">चालू होने पर स्क्रीन एक मुख्य रंग और दो सहायक टोन इस्तेमाल करती है। बंद होने पर हर जगह एक ही रंग इस्तेमाल होता है — एल्बम का अपना रंग या आपका चुना हुआ रंग।</string>
-    <string-array name="wear_color_treatment_entries">
-        <item>सामान्य (चुना रंग)</item>
-        <item>कम संतृप्त (नरम एल्बम रंग)</item>
-        <item>Expressive (पूरा एल्बम पैलेट)</item>
-        <item>Complementary (एल्बम + विपरीत)</item>
-        <item>Triadic (तीन एल्बम hue)</item>
-        <item>Analogous (पास-पास की hue)</item>
-        <item>Monochrome (एक hue, तीन टोन)</item>
-        <item>Duotone (दो एल्बम रंग)</item>
-    </string-array>
-    <string-array name="wear_component_color_treatment_entries">
-        <item>वॉच treatment के अनुसार</item>
-        <item>सामान्य (चुना रंग)</item>
-        <item>कम संतृप्त (नरम एल्बम रंग)</item>
-        <item>Expressive (पूरा एल्बम पैलेट)</item>
-        <item>Complementary (एल्बम + विपरीत)</item>
-        <item>Triadic (तीन एल्बम hue)</item>
-        <item>Analogous (पास-पास की hue)</item>
-        <item>Monochrome (एक hue, तीन टोन)</item>
-        <item>Duotone (दो एल्बम रंग)</item>
-    </string-array>
-    <string-array name="wear_component_color_treatment_values">
-        <item>follow</item>
-        <item>normal</item>
-        <item>desaturated</item>
-        <item>expressive</item>
-        <item>complementary</item>
-        <item>triadic</item>
-        <item>analogous</item>
-        <item>monochrome</item>
-        <item>duotone</item>
-    </string-array>
-    <string-array name="wear_color_treatment_values">
-        <item>normal</item>
-        <item>desaturated</item>
-        <item>expressive</item>
-        <item>complementary</item>
-        <item>triadic</item>
-        <item>analogous</item>
-        <item>monochrome</item>
-        <item>duotone</item>
-    </string-array>
+    <string name="wear_color_treatment_name_follow">वॉच के कलर ट्रीटमेंट के अनुसार</string>
+    <string name="wear_color_treatment_name_normal">सामान्य</string>
+    <string name="wear_color_treatment_name_desaturated">नरम एल्बम रंग</string>
+    <string name="wear_color_treatment_name_expressive">एल्बम पैलेट</string>
+    <string name="wear_color_treatment_name_complementary">पूरक</string>
+    <string name="wear_color_treatment_name_triadic">त्रिक</string>
+    <string name="wear_color_treatment_name_analogous">समीपवर्ती</string>
+    <string name="wear_color_treatment_name_monochrome">एकरंगी</string>
+    <string name="wear_color_treatment_name_duotone">दोरंगी</string>
+    <string name="wear_color_treatment_description_normal">एक चुना हुआ रंग, हर जगह</string>
+    <string name="wear_color_treatment_description_desaturated">कवर के रंग, ज़्यादा नरम और हल्के</string>
+    <string name="wear_color_treatment_description_material_you">Android मीडिया प्लेयर के रंग</string>
+    <string name="wear_color_treatment_description_expressive">कवर के रंग, जैसे हैं वैसे</string>
+    <string name="wear_color_treatment_description_complementary">कवर के रंग का उल्टा रंग</string>
+    <string name="wear_color_treatment_description_triadic">रंग-चक्र पर बराबर दूरी वाले तीन रंग</string>
+    <string name="wear_color_treatment_description_analogous">कवर का रंग और उसके पास के रंग</string>
+    <string name="wear_color_treatment_description_monochrome">कवर का रंग तीन टोन में</string>
+    <string name="wear_color_treatment_description_duotone">कवर के दो अलग-अलग रंग</string>
+    <string name="wear_color_treatment_name_vivid">चटकीला</string>
+    <string name="wear_color_treatment_name_true_color">असली रंग</string>
+    <string name="wear_color_treatment_name_subtle">हल्का</string>
+    <string name="wear_color_treatment_description_vivid">कवर का रंग पूरी तीव्रता में</string>
+    <string name="wear_color_treatment_description_true_color">कवर का अपना रंग, जितना गहरा है उतना ही</string>
+    <string name="wear_color_treatment_description_subtle">लगभग धूसर, कवर के रंग की हल्की झलक के साथ</string>
     <string name="setting_wear_title_font_weight">शीर्षक वज़न</string>
     <string name="setting_wear_title_font_italic">इटैलिक शीर्षक</string>
     <string name="setting_wear_title_font_scale">शीर्षक आकार</string>

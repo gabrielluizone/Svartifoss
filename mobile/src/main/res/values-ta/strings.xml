@@ -1173,27 +1173,30 @@
     <string name="setting_wear_normal_color_description">Normal mode-இல் title accents, progress, volume, panels மற்றும் mini-button chrome-க்கு பயன்படுத்தும் ஒரே நிறத்தைத் தேர்ந்தெடுக்கவும்</string>
     <string name="setting_wear_normal_color_multi">ஒரு நிற palette-ஐப் பயன்படுத்து</string>
     <string name="setting_wear_normal_color_multi_description">இயக்கப்பட்டால் திரை ஒரு முக்கிய நிறத்துடன் இரண்டு துணை tones பயன்படுத்தும். முடக்கப்பட்டால் எல்லா இடங்களிலும் ஒரே நிறம் பயன்படுத்தப்படும் — album-இன் சொந்த நிறம் அல்லது நீங்கள் தேர்ந்தெடுத்தது.</string>
-    <string-array name="wear_color_treatment_entries">
-        <item>சாதாரண (தேர்ந்தெடுத்த நிறம்)</item>
-        <item>நிறச்சத்து குறைந்தது (மென்மையான album நிறம்)</item>
-        <item>Expressive (முழு album palette)</item>
-        <item>Complementary (album + எதிர் நிறம்)</item>
-        <item>Triadic (மூன்று album சாயல்கள்)</item>
-        <item>Analogous (அண்டை நிறச்சாயல்கள்)</item>
-        <item>Monochrome (ஒரு hue, மூன்று tones)</item>
-        <item>Duotone (இரண்டு album நிறங்கள்)</item>
-    </string-array>
-    <string-array name="wear_component_color_treatment_entries">
-        <item>கடிகார treatment-ஐப் பின்பற்று</item>
-        <item>சாதாரண (தேர்ந்தெடுத்த நிறம்)</item>
-        <item>நிறச்சத்து குறைந்தது (மென்மையான album நிறம்)</item>
-        <item>Expressive (முழு album palette)</item>
-        <item>Complementary (album + எதிர் நிறம்)</item>
-        <item>Triadic (மூன்று album சாயல்கள்)</item>
-        <item>Analogous (அண்டை நிறச்சாயல்கள்)</item>
-        <item>Monochrome (ஒரு hue, மூன்று tones)</item>
-        <item>Duotone (இரண்டு album நிறங்கள்)</item>
-    </string-array>
+    <string name="wear_color_treatment_name_follow">கடிகாரத்தின் நிற முறையைப் பின்பற்று</string>
+    <string name="wear_color_treatment_name_normal">சாதாரண</string>
+    <string name="wear_color_treatment_name_desaturated">மென்மையான ஆல்பம் நிறம்</string>
+    <string name="wear_color_treatment_name_expressive">ஆல்பம் வண்ணத்தட்டு</string>
+    <string name="wear_color_treatment_name_complementary">நிரப்பு நிறம்</string>
+    <string name="wear_color_treatment_name_triadic">மூவண்ணம்</string>
+    <string name="wear_color_treatment_name_analogous">அண்டை நிறங்கள்</string>
+    <string name="wear_color_treatment_name_monochrome">ஒற்றை நிறம்</string>
+    <string name="wear_color_treatment_name_duotone">இருவண்ணம்</string>
+    <string name="wear_color_treatment_description_normal">தேர்ந்தெடுத்த ஒரே நிறம், எல்லா இடத்திலும்</string>
+    <string name="wear_color_treatment_description_desaturated">அட்டையின் நிறங்கள், மேலும் மென்மையாகவும் வெளிர்வாகவும்</string>
+    <string name="wear_color_treatment_description_material_you">Android மீடியா பிளேயரின் நிறங்கள்</string>
+    <string name="wear_color_treatment_description_expressive">அட்டையின் நிறங்கள் அப்படியே</string>
+    <string name="wear_color_treatment_description_complementary">அட்டை நிறத்தின் எதிர் நிறம்</string>
+    <string name="wear_color_treatment_description_triadic">வண்ணச் சக்கரத்தில் சம இடைவெளியில் மூன்று நிறங்கள்</string>
+    <string name="wear_color_treatment_description_analogous">அட்டையின் நிறமும் அதன் அருகிலுள்ள நிறங்களும்</string>
+    <string name="wear_color_treatment_description_monochrome">அட்டையின் நிறம் மூன்று சாயல்களில்</string>
+    <string name="wear_color_treatment_description_duotone">அட்டையிலிருந்து இரண்டு வேறுபட்ட நிறங்கள்</string>
+    <string name="wear_color_treatment_name_vivid">பளிச்சிடும்</string>
+    <string name="wear_color_treatment_name_true_color">உண்மையான நிறம்</string>
+    <string name="wear_color_treatment_name_subtle">மென்மை</string>
+    <string name="wear_color_treatment_description_vivid">அட்டையின் நிறம் முழு வலிமையுடன்</string>
+    <string name="wear_color_treatment_description_true_color">அட்டையின் சொந்த நிறம், அதன் ஆழத்துடன்</string>
+    <string name="wear_color_treatment_description_subtle">கிட்டத்தட்ட சாம்பல், அட்டையின் நிறத்தின் லேசான சாயலுடன்</string>
     <string name="setting_wear_title_font_weight">தலைப்பு எடை</string>
     <string name="setting_wear_title_font_italic">சாய்வு தலைப்பு</string>
     <string name="setting_wear_title_font_scale">தலைப்பு அளவு</string>

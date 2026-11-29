@@ -893,48 +893,30 @@
     <string name="setting_wear_normal_color_description">স্বাভাবিক মোডে শিরোনামের অ্যাকসেন্ট, অগ্রগতি, ভলিউম, প্যানেল ও মিনি-বাটনের সাজসজ্জায় ব্যবহৃত একক রং বেছে নিন</string>
     <string name="setting_wear_normal_color_multi">রঙের প্যালেট ব্যবহার করুন</string>
     <string name="setting_wear_normal_color_multi_description">চালু থাকলে স্ক্রিনে একটি প্রধান রং ও দুটি সহায়ক টোন ব্যবহৃত হয়। বন্ধ থাকলে সর্বত্র একটিই রং ব্যবহৃত হয় — অ্যালবামের নিজস্ব রং বা আপনার বেছে নেওয়া রং।</string>
-    <string-array name="wear_color_treatment_entries">
-        <item>স্বাভাবিক (নির্বাচিত রঙ)</item>
-        <item>ডিস্যাচুরেটেড (নরম অ্যালবাম রঙ)</item>
-        <item>এক্সপ্রেসিভ (পূর্ণ অ্যালবাম প্যালেট)</item>
-        <item>পরিপূরক (অ্যালবাম + বিপরীত রঙ)</item>
-        <item>ট্রায়াডিক (তিন অ্যালবাম হিউ)</item>
-        <item>অ্যানালগাস (পাশাপাশি হিউ)</item>
-        <item>মনোক্রোম (এক হিউ, তিন টোন)</item>
-        <item>ডুয়োটোন (দুই অ্যালবাম রঙ)</item>
-    </string-array>
-    <string-array name="wear_component_color_treatment_entries">
-        <item>ঘড়ির ট্রিটমেন্ট অনুসরণ করুন</item>
-        <item>স্বাভাবিক (নির্বাচিত রঙ)</item>
-        <item>ডিস্যাচুরেটেড (নরম অ্যালবাম রঙ)</item>
-        <item>এক্সপ্রেসিভ (পূর্ণ অ্যালবাম প্যালেট)</item>
-        <item>পরিপূরক (অ্যালবাম + বিপরীত রঙ)</item>
-        <item>ট্রায়াডিক (তিন অ্যালবাম হিউ)</item>
-        <item>অ্যানালগাস (পাশাপাশি হিউ)</item>
-        <item>মনোক্রোম (এক হিউ, তিন টোন)</item>
-        <item>ডুয়োটোন (দুই অ্যালবাম রঙ)</item>
-    </string-array>
-    <string-array name="wear_component_color_treatment_values">
-        <item>follow</item>
-        <item>normal</item>
-        <item>desaturated</item>
-        <item>expressive</item>
-        <item>complementary</item>
-        <item>triadic</item>
-        <item>analogous</item>
-        <item>monochrome</item>
-        <item>duotone</item>
-    </string-array>
-    <string-array name="wear_color_treatment_values">
-        <item>normal</item>
-        <item>desaturated</item>
-        <item>expressive</item>
-        <item>complementary</item>
-        <item>triadic</item>
-        <item>analogous</item>
-        <item>monochrome</item>
-        <item>duotone</item>
-    </string-array>
+    <string name="wear_color_treatment_name_follow">ঘড়ির কালার ট্রিটমেন্ট অনুসরণ করুন</string>
+    <string name="wear_color_treatment_name_normal">স্বাভাবিক</string>
+    <string name="wear_color_treatment_name_desaturated">নরম অ্যালবাম রঙ</string>
+    <string name="wear_color_treatment_name_expressive">অ্যালবাম প্যালেট</string>
+    <string name="wear_color_treatment_name_complementary">পরিপূরক</string>
+    <string name="wear_color_treatment_name_triadic">ট্রায়াডিক</string>
+    <string name="wear_color_treatment_name_analogous">অ্যানালগাস</string>
+    <string name="wear_color_treatment_name_monochrome">মনোক্রোম</string>
+    <string name="wear_color_treatment_name_duotone">ডুয়োটোন</string>
+    <string name="wear_color_treatment_description_normal">বেছে নেওয়া একটি রঙ, সব জায়গায়</string>
+    <string name="wear_color_treatment_description_desaturated">কভারের রং, আরও নরম ও উজ্জ্বল</string>
+    <string name="wear_color_treatment_description_material_you">Android মিডিয়া প্লেয়ারের রং</string>
+    <string name="wear_color_treatment_description_expressive">কভারের রং যেমন আছে তেমন</string>
+    <string name="wear_color_treatment_description_complementary">কভারের রঙের বিপরীত রং</string>
+    <string name="wear_color_treatment_description_triadic">রঙের চাকায় সমান দূরত্বে তিনটি রং</string>
+    <string name="wear_color_treatment_description_analogous">কভারের রং ও তার পাশের রংগুলো</string>
+    <string name="wear_color_treatment_description_monochrome">কভারের রং তিনটি টোনে</string>
+    <string name="wear_color_treatment_description_duotone">কভার থেকে দুটি আলাদা রং</string>
+    <string name="wear_color_treatment_name_vivid">উজ্জ্বল</string>
+    <string name="wear_color_treatment_name_true_color">আসল রং</string>
+    <string name="wear_color_treatment_name_subtle">মৃদু</string>
+    <string name="wear_color_treatment_description_vivid">পূর্ণ শক্তিতে কভারের রং</string>
+    <string name="wear_color_treatment_description_true_color">কভারের নিজস্ব রং, যতটা গাঢ় ঠিক ততটাই</string>
+    <string name="wear_color_treatment_description_subtle">প্রায় ধূসর, কভারের রঙের হালকা ছোঁয়া সহ</string>
     <string name="setting_wear_title_font_weight">শিরোনামের ওজন</string>
     <string name="setting_wear_title_font_italic">ইটালিক শিরোনাম</string>
     <string name="setting_wear_title_font_scale">শিরোনামের আকার</string>

@@ -914,48 +914,30 @@ Om du upplever detta kan du aktivera alternativet för att helt inaktivera dubbe
     <string name="setting_wear_normal_color_description">Välj den enda färg som används för titelaccenter, förlopp, volym, paneler och miniknapparnas detaljer i Normalläge</string>
     <string name="setting_wear_normal_color_multi">Använd en färgpalett</string>
     <string name="setting_wear_normal_color_multi_description">När detta är på använder skärmen en huvudfärg plus två stödtoner. När det är av används en enda färg överallt — albumets egen färg eller den du valde.</string>
-    <string-array name="wear_color_treatment_entries">
-        <item>Normal (vald färg)</item>
-        <item>Nedtonad (mjuk albumfärg)</item>
-        <item>Expressive (hela albumpaletten)</item>
-        <item>Komplementär (album + motsats)</item>
-        <item>Triadisk (tre albumtoner)</item>
-        <item>Analog (närliggande toner)</item>
-        <item>Monokrom (en ton, tre nyanser)</item>
-        <item>Duotone (två albumfärger)</item>
-    </string-array>
-    <string-array name="wear_component_color_treatment_entries">
-        <item>Följ klockans behandling</item>
-        <item>Normal (vald färg)</item>
-        <item>Nedtonad (mjuk albumfärg)</item>
-        <item>Expressive (hela albumpaletten)</item>
-        <item>Komplementär (album + motsats)</item>
-        <item>Triadisk (tre albumtoner)</item>
-        <item>Analog (närliggande toner)</item>
-        <item>Monokrom (en ton, tre nyanser)</item>
-        <item>Duotone (två albumfärger)</item>
-    </string-array>
-    <string-array name="wear_component_color_treatment_values">
-        <item>follow</item>
-        <item>normal</item>
-        <item>desaturated</item>
-        <item>expressive</item>
-        <item>complementary</item>
-        <item>triadic</item>
-        <item>analogous</item>
-        <item>monochrome</item>
-        <item>duotone</item>
-    </string-array>
-    <string-array name="wear_color_treatment_values">
-        <item>normal</item>
-        <item>desaturated</item>
-        <item>expressive</item>
-        <item>complementary</item>
-        <item>triadic</item>
-        <item>analogous</item>
-        <item>monochrome</item>
-        <item>duotone</item>
-    </string-array>
+    <string name="wear_color_treatment_name_follow">Följ klockans behandling</string>
+    <string name="wear_color_treatment_name_normal">Normal</string>
+    <string name="wear_color_treatment_name_desaturated">Mjuk albumfärg</string>
+    <string name="wear_color_treatment_name_expressive">Albumpalett</string>
+    <string name="wear_color_treatment_name_complementary">Komplementär</string>
+    <string name="wear_color_treatment_name_triadic">Triadisk</string>
+    <string name="wear_color_treatment_name_analogous">Analog</string>
+    <string name="wear_color_treatment_name_monochrome">Monokrom</string>
+    <string name="wear_color_treatment_name_duotone">Duotone</string>
+    <string name="wear_color_treatment_description_normal">En vald färg överallt</string>
+    <string name="wear_color_treatment_description_desaturated">Omslagets färger, mjukare och ljusare</string>
+    <string name="wear_color_treatment_description_material_you">Färgerna i Androids mediespelare</string>
+    <string name="wear_color_treatment_description_expressive">Omslagets färger som de är</string>
+    <string name="wear_color_treatment_description_complementary">Motsatsen till omslagets färg</string>
+    <string name="wear_color_treatment_description_triadic">Tre färger jämnt fördelade på färghjulet</string>
+    <string name="wear_color_treatment_description_analogous">Omslagets färg och dess grannar</string>
+    <string name="wear_color_treatment_description_monochrome">Omslagets färg i tre toner</string>
+    <string name="wear_color_treatment_description_duotone">Två olika färger från omslaget</string>
+    <string name="wear_color_treatment_name_vivid">Livfull</string>
+    <string name="wear_color_treatment_name_true_color">Äkta färg</string>
+    <string name="wear_color_treatment_name_subtle">Diskret</string>
+    <string name="wear_color_treatment_description_vivid">Omslagets färg i full styrka</string>
+    <string name="wear_color_treatment_description_true_color">Omslagets egen färg, lika djup som den är</string>
+    <string name="wear_color_treatment_description_subtle">Nästan grå, med en antydan av omslagets färg</string>
     <string name="setting_wear_title_font_weight">Titelvikt</string>
     <string name="setting_wear_title_font_italic">Kursiv titel</string>
     <string name="setting_wear_title_font_scale">Titelstorlek</string>

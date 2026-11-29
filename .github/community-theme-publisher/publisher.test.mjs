@@ -14,8 +14,11 @@ import {
     defaultSettingsForFace,
     isOriginalityApplicableSetting,
     MINIMUM_APP_VERSION,
+    minimumAppVersionForSettings,
+    PUBLISHED_APP_VERSIONS,
     SETTING_KEYS,
     SETTING_TYPES,
+    VALUE_MINIMUM_APP_VERSIONS,
 } from "./schema.mjs";
 import { FieldValue } from "firebase-admin/firestore";
 import {
@@ -567,6 +570,43 @@ test("the published vocabulary is pinned to the app version that can read it", (
         { settings: SETTING_KEYS.length, minimumAppVersion: MINIMUM_APP_VERSION },
         { settings: 200, minimumAppVersion: "4.3" },
     );
+});
+
+/**
+ * A theme that uses a value an older app's constraints do not know cannot be installed there, so
+ * it is published under the version that ships the value and the gallery says so instead of
+ * offering an install that fails. Themes that leave the new values unused keep the vocabulary's
+ * own minimum and stay installable everywhere they were.
+ */
+test("a theme using a 4.4.2 colour treatment asks for 4.4.2, the others keep the minimum", () => {
+    assert.equal(minimumAppVersionForSettings(allSettings()), MINIMUM_APP_VERSION);
+    for (const value of ["material_you", "vivid", "true_color", "subtle"]) {
+        const document = approvedDocument();
+        const profile = JSON.parse(document.data.profileJson);
+        profile.settings.wear_color_treatment.value = value;
+        document.data.profileJson = JSON.stringify(profile);
+        document.data.settingsDigest = canonicalSettingsDigest(profile.baseFace, profile.settings);
+        const candidate = validateApprovedDocument(document);
+        assert.equal(candidate.publicProfile.minimumAppVersion, "4.4.2", value);
+        assert.equal(candidate.summary.minimumAppVersion, "4.4.2", value);
+    }
+    const document = approvedDocument();
+    const profile = JSON.parse(document.data.profileJson);
+    profile.settings.wear_artist_color_mode.value = "vivid";
+    document.data.profileJson = JSON.stringify(profile);
+    document.data.settingsDigest = canonicalSettingsDigest(profile.baseFace, profile.settings);
+    assert.equal(validateApprovedDocument(document).publicProfile.minimumAppVersion, "4.4.2");
+});
+
+test("every per-value version names values the vocabulary really has", () => {
+    for (const [version, sets] of Object.entries(VALUE_MINIMUM_APP_VERSIONS)) {
+        assert.ok(PUBLISHED_APP_VERSIONS.includes(version), version);
+        for (const [setName, values] of Object.entries(sets)) {
+            const known = COMMUNITY_THEME_CONSTRAINTS.valueSets[setName];
+            assert.ok(Array.isArray(known), `${setName} is a value set`);
+            for (const value of values) assert.ok(known.includes(value), `${setName} has ${value}`);
+        }
+    }
 });
 
 test("a complete approved intake creates a preview-free public profile", () => {
@@ -1258,6 +1298,54 @@ test("a trusted partial Phase-1 profile can use its segregated legacy-read vocab
         logger: { log() {}, warn() {} },
     });
     assert.equal(result.plans.length, 0);
+});
+
+/**
+ * The reverse drift the per-value versions exist for: a catalogue profile claiming an app older
+ * than a value it holds would be offered to that app and fail on install, so it stops the run.
+ */
+test("a catalogue profile cannot claim an app older than its own values", async (t) => {
+    const root = await temporaryCatalogue(t);
+    const legacy = {
+        schemaVersion: 1,
+        id: SECOND_ID,
+        name: "Legacy poster",
+        author: "Svartifoss",
+        baseFace: "poster",
+        createdAt: 1_787_594_181_000,
+        updatedAt: 1_787_594_181_000,
+        revision: 1,
+        minimumAppVersion: "4.3",
+        publishedAt: "2026-08-24T00:00:00Z",
+        settings: {
+            wear_color_treatment: { type: "string", value: "material_you" },
+        },
+    };
+    await writeFile(join(root, "docs", "themes", `${SECOND_ID}.json`), `${JSON.stringify(legacy, null, 2)}\n`);
+    await writeFile(join(root, "docs", "themes", "index.json"), `${JSON.stringify({
+        schemaVersion: 1,
+        generatedAt: "2026-08-24T00:00:00Z",
+        themes: [{
+            id: legacy.id,
+            name: legacy.name,
+            author: legacy.author,
+            baseFace: legacy.baseFace,
+            revision: legacy.revision,
+            schemaVersion: legacy.schemaVersion,
+            minimumAppVersion: legacy.minimumAppVersion,
+            publishedAt: legacy.publishedAt,
+        }],
+    }, null, 2)}\n`);
+
+    await assert.rejects(
+        publishApprovedThemes({
+            firestore: fakeFirestore([]),
+            root,
+            now: new Date("2026-08-25T12:00:00Z"),
+            logger: { log() {}, warn() {} },
+        }),
+        (error) => error instanceof ValidationError && error.code === "invalid-catalogue-profile",
+    );
 });
 
 test("the applicability contract excludes only the corrected face-specific controls", () => {

@@ -19,6 +19,18 @@
         <license>Apache Software License 2.0</license>
     </notice>
     <notice>
+        <name>Material Color Utilities</name>
+        <url>https://github.com/material-foundation/material-color-utilities</url>
+        <copyright>Copyright 2021 Google LLC</copyright>
+        <license>Apache Software License 2.0</license>
+    </notice>
+    <notice>
+        <name>Android Open Source Project (media controls colour scheme)</name>
+        <url>https://source.android.com/</url>
+        <copyright>Copyright (C) 2021 The Android Open Source Project</copyright>
+        <license>Apache Software License 2.0</license>
+    </notice>
+    <notice>
         <name>Special Elite</name>
         <url>https://github.com/google/fonts/tree/main/apache/specialelite</url>
         <copyright>Copyright (c) 2010 by Brian J. Bonislawsky DBA Astigmatic (AOETI)</copyright>

@@ -436,13 +436,17 @@ object MiscPreferences {
      * Lifts or darkens the artist line's album-derived colour until it separates from the artwork
      * *behind that line* - see [AdaptiveTextContrast].
      *
-     * Off by default and deliberately a switch rather than another colour-treatment case: it is a
-     * legibility correction applied *after* whatever treatment produced the colour, so it composes
-     * with all of them (and with a hand-picked custom colour) instead of competing for the one
-     * treatment slot. A user who tuned a palette by hand keeps exactly what they chose.
+     * Deliberately a switch rather than another colour-treatment case: it is a legibility
+     * correction applied *after* whatever treatment produced the colour, so it composes with all of
+     * them (and with a hand-picked custom colour) instead of competing for the one treatment slot.
+     *
+     * On by default since 4.4.2, when the correction became a real contrast ratio measured on the
+     * composed backdrop: a colour that already reads is returned exactly as chosen, so the default
+     * only ever changes a line that would otherwise be hard to read, and turning it off keeps any
+     * colour exactly as picked. Saved and published themes carry their own value and are unchanged.
      */
     val WEAR_ARTIST_ADAPTIVE_CONTRAST: PreferenceDefinition<Boolean> =
-            SimplePreferenceDefinition("wear_artist_adaptive_contrast", false)
+            SimplePreferenceDefinition("wear_artist_adaptive_contrast", true)
 
     /**
      * Colour treatment for the track title, or [TITLE_COLOR_FACE_DEFAULT] to leave each face's own
@@ -466,11 +470,11 @@ object MiscPreferences {
     /** [WEAR_ARTIST_ADAPTIVE_CONTRAST] for the title. Meaningless while the title keeps the face's
      *  own colour, which is not derived from the artwork - see [WEAR_TITLE_COLOR_MODE]. */
     val WEAR_TITLE_ADAPTIVE_CONTRAST: PreferenceDefinition<Boolean> =
-            SimplePreferenceDefinition("wear_title_adaptive_contrast", false)
+            SimplePreferenceDefinition("wear_title_adaptive_contrast", true)
 
     /**
-     * [WEAR_ARTIST_ADAPTIVE_CONTRAST] for the clock, and deliberately the same shape: off by
-     * default, applied after the colour is resolved.
+     * [WEAR_ARTIST_ADAPTIVE_CONTRAST] for the clock, and deliberately the same shape: on by
+     * default since 4.4.2, applied after the colour is resolved.
      *
      * Only meaningful while [WEAR_CLOCK_COLOR_MODE] is "album", which is the one mode whose colour
      * is *derived* rather than chosen. Correcting "white", a hand-picked "custom" colour, or
@@ -478,7 +482,7 @@ object MiscPreferences {
      * decision the user made rather than rescuing one the album made for them.
      */
     val WEAR_CLOCK_ADAPTIVE_CONTRAST: PreferenceDefinition<Boolean> =
-            SimplePreferenceDefinition("wear_clock_adaptive_contrast", false)
+            SimplePreferenceDefinition("wear_clock_adaptive_contrast", true)
 
     /**
      * Whether the Solid progress ring blends the treatment's companion colours into a sweep, or

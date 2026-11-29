@@ -9,7 +9,6 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontVariation
 import androidx.compose.ui.text.font.FontWeight
 import androidx.core.content.res.ResourcesCompat
-import androidx.core.graphics.ColorUtils
 import com.svartifoss.snfell.R
 import com.svartifoss.snfell.common.FaceScopedPreferences
 import com.svartifoss.snfell.common.DeviceLocalAppearance
@@ -45,18 +44,12 @@ object WatchTheme {
     /** Secondary/subtitle text color on dark surfaces. */
     const val TEXT_SECONDARY = 0xFFB0B0B0.toInt()
 
-    private const val TEXT_ACCENT_MIN_LIGHTNESS = 0.62f
-
     /**
      * Adapts a raw palette [color] for use as *text* on the dark background: raises lightness so
-     * it reads as a soft accent instead of vanishing into black.
+     * it reads as a soft accent instead of vanishing into black. The formula lives in
+     * [PaletteTransforms.textAccent], shared with the phone preview.
      */
-    fun accentForText(color: Int): Int {
-        val hsl = FloatArray(3)
-        ColorUtils.colorToHSL(color, hsl)
-        hsl[2] = hsl[2].coerceAtLeast(TEXT_ACCENT_MIN_LIGHTNESS)
-        return ColorUtils.HSLToColor(hsl)
-    }
+    fun accentForText(color: Int): Int = PaletteTransforms.textAccent(color)
 
     /**
      * Adapts a raw palette [color] for use as a *filled surface carrying black text* (queue

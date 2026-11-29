@@ -46,7 +46,6 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.core.graphics.ColorUtils
 import androidx.wear.compose.foundation.lazy.ScalingLazyColumn
 import androidx.wear.compose.foundation.lazy.rememberScalingLazyListState
 import androidx.wear.compose.foundation.rotary.RotaryScrollableDefaults
@@ -54,6 +53,7 @@ import androidx.wear.compose.material3.SwipeToDismissBox
 import androidx.wear.compose.material3.Text
 import com.svartifoss.snfell.R
 import com.svartifoss.snfell.common.PaletteTransforms
+import com.svartifoss.snfell.common.color.Legibility
 import com.svartifoss.snfell.watch.input.PinchCalibrationTimeline.Kind
 import com.svartifoss.snfell.watch.theme.GoogleSansFamily
 import com.svartifoss.snfell.watch.theme.WatchTheme
@@ -104,7 +104,7 @@ internal data class CalibrationColors(
                     accent = Color(accent),
                     secondary = Color(WatchTheme.accentForText(secondary)),
                     container = Color(PaletteTransforms.sameHueTone(primary, .16f)),
-                    onAccent = if (ColorUtils.calculateLuminance(accent) > .45) Color.Black else Color.White)
+                    onAccent = if (Legibility.prefersDarkInk(accent)) Color.Black else Color.White)
         }
     }
 }

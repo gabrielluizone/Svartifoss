@@ -893,48 +893,30 @@
     <string name="setting_wear_normal_color_description">Изберете единствения цвят, използван в Нормален режим за акценти на заглавието, напредък, сила на звука, панели и оформяне на минибутоните</string>
     <string name="setting_wear_normal_color_multi">Използване на цветова палитра</string>
     <string name="setting_wear_normal_color_multi_description">Когато е включено, екранът използва основен цвят плюс два допълващи тона. Когато е изключено, навсякъде се използва един цвят — собственото оцветяване на албума или избраният от вас цвят.</string>
-    <string-array name="wear_color_treatment_entries">
-        <item>Нормално (избран цвят)</item>
-        <item>Намалена наситеност (мек цвят на албума)</item>
-        <item>Експресивно (пълна палитра на албума)</item>
-        <item>Допълващи се (албум + противоположен)</item>
-        <item>Триадично (три нюанса от албума)</item>
-        <item>Аналогично (съседни нюанси)</item>
-        <item>Монохромно (един нюанс, три тона)</item>
-        <item>Двуцветно (два цвята от албума)</item>
-    </string-array>
-    <string-array name="wear_component_color_treatment_entries">
-        <item>Следвай обработката на часовника</item>
-        <item>Нормално (избран цвят)</item>
-        <item>Намалена наситеност (мек цвят на албума)</item>
-        <item>Експресивно (пълна палитра на албума)</item>
-        <item>Допълващи се (албум + противоположен)</item>
-        <item>Триадично (три нюанса от албума)</item>
-        <item>Аналогично (съседни нюанси)</item>
-        <item>Монохромно (един нюанс, три тона)</item>
-        <item>Двуцветно (два цвята от албума)</item>
-    </string-array>
-    <string-array name="wear_component_color_treatment_values">
-        <item>follow</item>
-        <item>normal</item>
-        <item>desaturated</item>
-        <item>expressive</item>
-        <item>complementary</item>
-        <item>triadic</item>
-        <item>analogous</item>
-        <item>monochrome</item>
-        <item>duotone</item>
-    </string-array>
-    <string-array name="wear_color_treatment_values">
-        <item>normal</item>
-        <item>desaturated</item>
-        <item>expressive</item>
-        <item>complementary</item>
-        <item>triadic</item>
-        <item>analogous</item>
-        <item>monochrome</item>
-        <item>duotone</item>
-    </string-array>
+    <string name="wear_color_treatment_name_follow">Следвай обработката на часовника</string>
+    <string name="wear_color_treatment_name_normal">Нормално</string>
+    <string name="wear_color_treatment_name_desaturated">Мек цвят на албума</string>
+    <string name="wear_color_treatment_name_expressive">Палитра на албума</string>
+    <string name="wear_color_treatment_name_complementary">Допълващи се</string>
+    <string name="wear_color_treatment_name_triadic">Триадично</string>
+    <string name="wear_color_treatment_name_analogous">Аналогично</string>
+    <string name="wear_color_treatment_name_monochrome">Монохромно</string>
+    <string name="wear_color_treatment_name_duotone">Двуцветно</string>
+    <string name="wear_color_treatment_description_normal">Един избран цвят навсякъде</string>
+    <string name="wear_color_treatment_description_desaturated">Цветовете на обложката, по-меки и по-светли</string>
+    <string name="wear_color_treatment_description_material_you">Цветовете на медийния плейър на Android</string>
+    <string name="wear_color_treatment_description_expressive">Цветовете на обложката такива, каквито са</string>
+    <string name="wear_color_treatment_description_complementary">Противоположният на цвета на обложката</string>
+    <string name="wear_color_treatment_description_triadic">Три цвята на равни разстояния по цветовото колело</string>
+    <string name="wear_color_treatment_description_analogous">Цветът на обложката и съседните му</string>
+    <string name="wear_color_treatment_description_monochrome">Цветът на обложката в три тона</string>
+    <string name="wear_color_treatment_description_duotone">Два различни цвята от обложката</string>
+    <string name="wear_color_treatment_name_vivid">Наситено</string>
+    <string name="wear_color_treatment_name_true_color">Истински цвят</string>
+    <string name="wear_color_treatment_name_subtle">Деликатно</string>
+    <string name="wear_color_treatment_description_vivid">Цветът на обложката с пълна сила</string>
+    <string name="wear_color_treatment_description_true_color">Собственият цвят на обложката, толкова дълбок, колкото е</string>
+    <string name="wear_color_treatment_description_subtle">Почти сиво, с нюанс от цвета на обложката</string>
     <string name="setting_wear_title_font_weight">Тегло на заглавието</string>
     <string name="setting_wear_title_font_italic">Курсивно заглавие</string>
     <string name="setting_wear_title_font_scale">Размер на заглавието</string>

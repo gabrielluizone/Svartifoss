@@ -800,48 +800,30 @@
     <string name="setting_wear_color_treatment">Farbbehandlung der Uhr</string>
     <string name="setting_wear_normal_color">Normale Farbe</string>
     <string name="setting_wear_normal_color_description">Wähle die eine Farbe, die im Normal-Modus von Titelakzenten, Fortschritt, Lautstärke, Panels und Mini-Tasten-Chrom genutzt wird</string>
-    <string-array name="wear_color_treatment_entries">
-        <item>Normal (gewählte Farbe)</item>
-        <item>Entsättigt (sanfte Album-Farbe)</item>
-        <item>Expressive (volle Album-Palette)</item>
-        <item>Komplementär (Album + Gegenfarbe)</item>
-        <item>Triadisch (drei Album-Farbtöne)</item>
-        <item>Analog (benachbarte Farbtöne)</item>
-        <item>Monochrom (ein Farbton, drei Stufen)</item>
-        <item>Duoton (zwei Album-Farben)</item>
-    </string-array>
-    <string-array name="wear_component_color_treatment_entries">
-        <item>Uhr-Behandlung folgen</item>
-        <item>Normal (gewählte Farbe)</item>
-        <item>Entsättigt (sanfte Album-Farbe)</item>
-        <item>Expressive (volle Album-Palette)</item>
-        <item>Komplementär (Album + Gegenfarbe)</item>
-        <item>Triadisch (drei Album-Farbtöne)</item>
-        <item>Analog (benachbarte Farbtöne)</item>
-        <item>Monochrom (ein Farbton, drei Stufen)</item>
-        <item>Duoton (zwei Album-Farben)</item>
-    </string-array>
-    <string-array name="wear_component_color_treatment_values">
-        <item>follow</item>
-        <item>normal</item>
-        <item>desaturated</item>
-        <item>expressive</item>
-        <item>complementary</item>
-        <item>triadic</item>
-        <item>analogous</item>
-        <item>monochrome</item>
-        <item>duotone</item>
-    </string-array>
-    <string-array name="wear_color_treatment_values">
-        <item>normal</item>
-        <item>desaturated</item>
-        <item>expressive</item>
-        <item>complementary</item>
-        <item>triadic</item>
-        <item>analogous</item>
-        <item>monochrome</item>
-        <item>duotone</item>
-    </string-array>
+    <string name="wear_color_treatment_name_follow">Uhr-Behandlung folgen</string>
+    <string name="wear_color_treatment_name_normal">Normal</string>
+    <string name="wear_color_treatment_name_desaturated">Sanfte Album-Farbe</string>
+    <string name="wear_color_treatment_name_expressive">Album-Palette</string>
+    <string name="wear_color_treatment_name_complementary">Komplementär</string>
+    <string name="wear_color_treatment_name_triadic">Triadisch</string>
+    <string name="wear_color_treatment_name_analogous">Analog</string>
+    <string name="wear_color_treatment_name_monochrome">Monochrom</string>
+    <string name="wear_color_treatment_name_duotone">Duoton</string>
+    <string name="wear_color_treatment_description_normal">Eine gewählte Farbe für alles</string>
+    <string name="wear_color_treatment_description_desaturated">Die Farben des Covers, sanfter und heller</string>
+    <string name="wear_color_treatment_description_material_you">Die Farben des Android-Mediaplayers</string>
+    <string name="wear_color_treatment_description_expressive">Die Farben des Covers, wie sie sind</string>
+    <string name="wear_color_treatment_description_complementary">Das Gegenteil der Cover-Farbe</string>
+    <string name="wear_color_treatment_description_triadic">Drei gleichmäßig verteilte Farben im Farbkreis</string>
+    <string name="wear_color_treatment_description_analogous">Die Cover-Farbe und ihre Nachbarn</string>
+    <string name="wear_color_treatment_description_monochrome">Die Cover-Farbe in drei Tönen</string>
+    <string name="wear_color_treatment_description_duotone">Zwei verschiedene Farben aus dem Cover</string>
+    <string name="wear_color_treatment_name_vivid">Leuchtend</string>
+    <string name="wear_color_treatment_name_true_color">Echte Farbe</string>
+    <string name="wear_color_treatment_name_subtle">Dezent</string>
+    <string name="wear_color_treatment_description_vivid">Die Cover-Farbe in voller Stärke</string>
+    <string name="wear_color_treatment_description_true_color">Die eigene Farbe des Covers, so tief, wie sie ist</string>
+    <string name="wear_color_treatment_description_subtle">Fast grau, mit einem Hauch der Cover-Farbe</string>
     <string-array name="wear_volume_layout_entries">
         <item>Rand-Bogen (links)</item>
         <item>Rand-Bogen (hoch)</item>

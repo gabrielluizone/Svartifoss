@@ -891,48 +891,30 @@
     <string name="setting_wear_normal_color_description">Pilih satu warna yang digunakan dalam mod Normal untuk aksen tajuk, kemajuan, kelantangan, panel dan kemasan butang mini</string>
     <string name="setting_wear_normal_color_multi">Gunakan palet warna</string>
     <string name="setting_wear_normal_color_multi_description">Apabila dihidupkan, skrin menggunakan warna utama bersama dua tona sokongan. Apabila dimatikan, satu warna sahaja digunakan di mana-mana — warna album sendiri atau warna yang anda pilih.</string>
-    <string-array name="wear_color_treatment_entries">
-        <item>Normal (warna dipilih)</item>
-        <item>Dinyahtepu (warna album lembut)</item>
-        <item>Ekspresif (palet album penuh)</item>
-        <item>Pelengkap (album + warna bertentangan)</item>
-        <item>Triadik (tiga rona album)</item>
-        <item>Analog (rona bersebelahan)</item>
-        <item>Monokrom (satu rona, tiga tona)</item>
-        <item>Duotona (dua warna album)</item>
-    </string-array>
-    <string-array name="wear_component_color_treatment_entries">
-        <item>Ikut rawatan jam</item>
-        <item>Normal (warna dipilih)</item>
-        <item>Dinyahtepu (warna album lembut)</item>
-        <item>Ekspresif (palet album penuh)</item>
-        <item>Pelengkap (album + warna bertentangan)</item>
-        <item>Triadik (tiga rona album)</item>
-        <item>Analog (rona bersebelahan)</item>
-        <item>Monokrom (satu rona, tiga tona)</item>
-        <item>Duotona (dua warna album)</item>
-    </string-array>
-    <string-array name="wear_component_color_treatment_values">
-        <item>follow</item>
-        <item>normal</item>
-        <item>desaturated</item>
-        <item>expressive</item>
-        <item>complementary</item>
-        <item>triadic</item>
-        <item>analogous</item>
-        <item>monochrome</item>
-        <item>duotone</item>
-    </string-array>
-    <string-array name="wear_color_treatment_values">
-        <item>normal</item>
-        <item>desaturated</item>
-        <item>expressive</item>
-        <item>complementary</item>
-        <item>triadic</item>
-        <item>analogous</item>
-        <item>monochrome</item>
-        <item>duotone</item>
-    </string-array>
+    <string name="wear_color_treatment_name_follow">Ikut rawatan jam</string>
+    <string name="wear_color_treatment_name_normal">Normal</string>
+    <string name="wear_color_treatment_name_desaturated">Warna album lembut</string>
+    <string name="wear_color_treatment_name_expressive">Palet album</string>
+    <string name="wear_color_treatment_name_complementary">Pelengkap</string>
+    <string name="wear_color_treatment_name_triadic">Triadik</string>
+    <string name="wear_color_treatment_name_analogous">Analog</string>
+    <string name="wear_color_treatment_name_monochrome">Monokrom</string>
+    <string name="wear_color_treatment_name_duotone">Duotona</string>
+    <string name="wear_color_treatment_description_normal">Satu warna pilihan, di semua tempat</string>
+    <string name="wear_color_treatment_description_desaturated">Warna kulit album, lebih lembut dan cerah</string>
+    <string name="wear_color_treatment_description_material_you">Warna pemain media Android</string>
+    <string name="wear_color_treatment_description_expressive">Warna kulit album seadanya</string>
+    <string name="wear_color_treatment_description_complementary">Lawan warna kulit album</string>
+    <string name="wear_color_treatment_description_triadic">Tiga warna dengan jarak sama pada roda warna</string>
+    <string name="wear_color_treatment_description_analogous">Warna kulit album dan warna jirannya</string>
+    <string name="wear_color_treatment_description_monochrome">Warna kulit album dalam tiga tona</string>
+    <string name="wear_color_treatment_description_duotone">Dua warna berbeza daripada kulit album</string>
+    <string name="wear_color_treatment_name_vivid">Terang</string>
+    <string name="wear_color_treatment_name_true_color">Warna sebenar</string>
+    <string name="wear_color_treatment_name_subtle">Lembut</string>
+    <string name="wear_color_treatment_description_vivid">Warna kulit album pada kekuatan penuh</string>
+    <string name="wear_color_treatment_description_true_color">Warna asli kulit album, sedalam warnanya</string>
+    <string name="wear_color_treatment_description_subtle">Hampir kelabu, dengan sedikit warna kulit album</string>
     <string name="setting_wear_title_font_weight">Ketebalan tajuk</string>
     <string name="setting_wear_title_font_italic">Tajuk condong</string>
     <string name="setting_wear_title_font_scale">Saiz tajuk</string>

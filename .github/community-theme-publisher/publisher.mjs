@@ -7,12 +7,15 @@ import { getAuth } from "firebase-admin/auth";
 import { FieldValue, Timestamp, getFirestore } from "firebase-admin/firestore";
 import {
     ALLOWED_BASE_FACES,
+    appVersionRequiredByValues,
+    compareAppVersions,
     defaultSettingsForFace,
     MAX_PROFILE_JSON_BYTES,
     MAX_PUBLIC_TEXT_LENGTH,
     MAX_SETTING_TEXT_LENGTH,
     maxSettingTextLength,
     MINIMUM_APP_VERSION,
+    minimumAppVersionForSettings,
     PUBLISHED_APP_VERSIONS,
     PROFILE_REVISION,
     PROFILE_SCHEMA_VERSION,
@@ -494,9 +497,16 @@ function validatePublishedProfileInternal(rawProfile, { requireCompleteSettings 
     // PUBLISHED_APP_VERSIONS.
     const minimumAppVersion = profile.minimumAppVersion;
     if (requireCompleteSettings
-            ? minimumAppVersion !== MINIMUM_APP_VERSION
+            ? minimumAppVersion !== minimumAppVersionForSettings(profile.settings)
             : !PUBLISHED_APP_VERSIONS.includes(minimumAppVersion)) {
         fail("unexpected-minimum-app-version");
+    }
+    // A catalogue profile may predate the current vocabulary, but it may never claim an app older
+    // than the values it holds can be read by - that is the install failure the per-value versions
+    // exist to prevent.
+    const requiredByValues = appVersionRequiredByValues(profile.settings);
+    if (requiredByValues !== null && compareAppVersions(minimumAppVersion, requiredByValues) < 0) {
+        fail("minimum-app-version-below-its-values");
     }
     const publishedAt = assertPublicationTimestamp(profile.publishedAt, "invalid-published-at");
     return {
@@ -780,7 +790,7 @@ function buildPublishedProfile(profile, author, publishedAt, screenshots = []) {
         createdAt: profile.createdAt,
         updatedAt: profile.updatedAt,
         revision: PROFILE_REVISION,
-        minimumAppVersion: MINIMUM_APP_VERSION,
+        minimumAppVersion: minimumAppVersionForSettings(profile.settings),
         publishedAt,
         ...(screenshots.length > 0 ? { screenshots: [...screenshots] } : {}),
         settings: profile.settings,
@@ -878,7 +888,9 @@ export function validateApprovedDocument({ id, data, publishedAt, screenshots = 
         settingsDigest: expectedDigest,
         changedSettings,
         publicProfile,
-        summary: buildIndexEntry(profile, author, canonicalPublishedAt, 0, expectedDigest),
+        summary: buildIndexEntry(
+            profile, author, canonicalPublishedAt, 0, expectedDigest, 0,
+            publicProfile.minimumAppVersion),
     };
 }
 

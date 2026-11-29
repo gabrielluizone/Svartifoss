@@ -65,6 +65,7 @@ import com.svartifoss.snfell.common.QueueShape
 import com.svartifoss.snfell.common.CoverCorners
 import com.svartifoss.snfell.common.QueueRouteColors
 import com.svartifoss.snfell.common.QueueRowSkins
+import com.svartifoss.snfell.common.QuickPanelInk
 import com.svartifoss.snfell.common.QueueRowSkin
 import com.svartifoss.snfell.common.QueueRowOutline
 import com.svartifoss.snfell.common.QueueRowLayout
@@ -97,6 +98,10 @@ import com.svartifoss.snfell.common.AlbumArtFilter
 import com.svartifoss.snfell.common.ColorHarmony
 import com.svartifoss.snfell.common.SwatchInfo
 import com.svartifoss.snfell.common.selectPrimaryAccent
+import com.svartifoss.snfell.common.color.AlbumSeedExtraction
+import com.svartifoss.snfell.common.color.BackdropBand
+import com.svartifoss.snfell.common.color.Legibility
+import com.svartifoss.snfell.common.color.SchemeProvenance
 import com.svartifoss.snfell.common.AccentFloorStyle
 import com.svartifoss.snfell.common.BackgroundLayer
 import com.svartifoss.snfell.common.BackgroundLayerColor
@@ -182,6 +187,12 @@ class WatchPreviewView @JvmOverloads constructor(
     )
 
     private companion object {
+        /** The quick-panel styles whose rows are gradients with a fixed white ink. */
+        val QUICK_GRADIENT_STYLES = setOf("gradient", "prism", "chrome", "holo", "sunset")
+
+        /** Side of the picture [composedBackdrop] measures the text bands on, as on the watch. */
+        const val COMPOSED_BACKDROP_PX = 48
+
         /** The sample covers and everything derived from them, shared by every preview in the
          *  process (the gallery's cards are all one size) - see [SharedArtworkCache]. */
         val sampleArtwork = SharedArtworkCache<SampleArtKey, Bitmap> { !it.isRecycled }
@@ -568,6 +579,16 @@ class WatchPreviewView @JvmOverloads constructor(
     /** The accent source [extractLiveAccent] last ran with, so a changed source invalidates the
      *  per-bitmap cache the same way the watch's `lastPaletteAccentSource` does. */
     private var liveAccentSource: String? = null
+
+    /**
+     * The live cover's Material seed, and the track artwork it belongs to ([nowPlayingSource], the
+     * bitmap the phone handed in, whatever crop of it was read). Extracted only while a Material
+     * You treatment is selected somewhere ([materialSeedWanted]) or the treatment picker asks
+     * ([currentMaterialSeed]) - it is a quantization pass of its own, run here on the main thread
+     * like the Palette pass beside it.
+     */
+    private var liveMaterialSeed: Int? = null
+    private var liveMaterialSeedFor: Bitmap? = null
     /** Per-element typography, mirroring what the watch resolves through WatchTypography. */
     private var titleTypographySpec = WatchTypography.IDENTITY_TEXT
     private var clockTypographySpec = WatchTypography.IDENTITY_TEXT
@@ -1682,12 +1703,12 @@ class WatchPreviewView @JvmOverloads constructor(
         titleColorMode = readString(
                 "wear_title_color_mode", MiscPreferences.TITLE_COLOR_FACE_DEFAULT)
         titleCustomColor = readString("wear_title_custom_color", "")
-        titleAdaptiveContrast = readBoolean("wear_title_adaptive_contrast", false)
+        titleAdaptiveContrast = readBoolean("wear_title_adaptive_contrast", MiscPreferences.WEAR_TITLE_ADAPTIVE_CONTRAST.defaultValue)
         artistMode = readString("wear_artist_color_mode", "follow")
         artistCustom = readString("wear_artist_custom_color", "")
         artistDesaturated = readBoolean("wear_artist_desaturated", false)
-        artistAdaptiveContrast = readBoolean("wear_artist_adaptive_contrast", false)
-        clockAdaptiveContrast = readBoolean("wear_clock_adaptive_contrast", false)
+        artistAdaptiveContrast = readBoolean("wear_artist_adaptive_contrast", MiscPreferences.WEAR_ARTIST_ADAPTIVE_CONTRAST.defaultValue)
+        clockAdaptiveContrast = readBoolean("wear_clock_adaptive_contrast", MiscPreferences.WEAR_CLOCK_ADAPTIVE_CONTRAST.defaultValue)
         carouselCardShape = readString("wear_carousel_card_shape", "rounded")
         noteCoverShape = readString("wear_note_cover_shape", "circle")
         noteShowCover = readBoolean("wear_note_show_cover", true)
@@ -1828,8 +1849,60 @@ class WatchPreviewView @JvmOverloads constructor(
         // the previous source picked, which is exactly the setting the user is watching.
         if (!usesSyntheticGalleryMedia() && albumAccentSource != liveAccentSource) {
             extractLiveAccent(liveArt ?: nowPlayingSource)
+        } else if (!usesSyntheticGalleryMedia()) {
+            // Switching to Material You on the same cover needs the seed nobody extracted yet.
+            updateLiveMaterialSeed(liveArt ?: nowPlayingSource)
         }
         invalidate()
+    }
+
+    /** Whether any colour setting selects a treatment the Material engine draws, with the accent
+     *  source on Balanced - mirrors the watch's `PanelAppearanceResolver.materialSeedNeeded`. */
+    private fun materialSeedWanted(): Boolean = seedSourceIsBalanced() &&
+            SurfaceColorTreatment.needsMaterialSeed(listOf(
+                    colorTreatment, titleColorMode, artistMode, progressMode, volumeColorMode,
+                    quickPanelColorMode, lyricsColorMode, queueColorMode))
+
+    /** "Most vibrant" asks for Palette's vibrant swatch instead of Android's choice of colour, so
+     *  the Material engine builds from [rawAlbumAccent] and no seed is read. */
+    private fun seedSourceIsBalanced(): Boolean =
+            AlbumAccentSource.fromPreference(albumAccentSource) == AlbumAccentSource.BALANCED
+
+    private fun updateLiveMaterialSeed(art: Bitmap?) {
+        if (art == null) {
+            liveMaterialSeed = null
+            liveMaterialSeedFor = null
+            return
+        }
+        if (!materialSeedWanted()) return
+        readLiveMaterialSeed(art)
+    }
+
+    /** Reads the seed from [art] unless the current track's has been read already. */
+    private fun readLiveMaterialSeed(art: Bitmap): Int? {
+        val track = nowPlayingSource ?: art
+        if (track !== liveMaterialSeedFor || liveMaterialSeed == null) {
+            liveMaterialSeedFor = track
+            liveMaterialSeed = AlbumSeedExtraction.seedOf(art)
+        }
+        return liveMaterialSeed
+    }
+
+    /** The seed the Material You treatment reads; null for the sample media, which seeds from
+     *  [rawAlbumAccent] the way the watch does when no seed was extracted. */
+    private fun rawMaterialSeed(): Int? =
+            if (usesSyntheticGalleryMedia() || liveAccent == null || !seedSourceIsBalanced()) null
+            else liveMaterialSeed?.takeIf { liveMaterialSeedFor === (nowPlayingSource ?: liveArt) }
+
+    /**
+     * The live cover's Material seed for the treatment picker, read now if nothing needed it
+     * before - the picker draws a Material You row whatever is currently selected. Null with no
+     * live cover.
+     */
+    fun currentMaterialSeed(): Int? {
+        if (usesSyntheticGalleryMedia() || liveAccent == null || !seedSourceIsBalanced()) return null
+        val art = liveArt ?: nowPlayingSource ?: return null
+        return readLiveMaterialSeed(art)
     }
 
     /**
@@ -2001,6 +2074,7 @@ class WatchPreviewView @JvmOverloads constructor(
         liveSecondaryAccent = null
         liveTertiaryAccent = null
         liveAccentSource = albumAccentSource
+        updateLiveMaterialSeed(art)
         art?.let { bitmap ->
             val p = Palette.from(bitmap).generate()
             val preferredColors = listOfNotNull(
@@ -2410,7 +2484,8 @@ class WatchPreviewView @JvmOverloads constructor(
             rawTertiaryAccent(),
             parseHexOrNull(normalColor) ?: ACCENT_NEUTRAL,
             colorHueShift,
-            normalColorMulti)
+            normalColorMulti,
+            rawMaterialSeed())
 
     private fun albumAccent(): Int = globalTriad().primary
 
@@ -2435,13 +2510,8 @@ class WatchPreviewView @JvmOverloads constructor(
 
     private fun albumTertiaryAccent(): Int = globalTriad().tertiary
 
-    private fun sameHueTone(color: Int, lightness: Float): Int {
-        val hsl = FloatArray(3)
-        ColorUtils.colorToHSL(color, hsl)
-        hsl[1] = hsl[1].coerceIn(.25f, .82f)
-        hsl[2] = lightness
-        return ColorUtils.HSLToColor(hsl)
-    }
+    private fun sameHueTone(color: Int, lightness: Float): Int =
+            PaletteTransforms.sameHueTone(color, lightness)
 
     private fun displayTitle(): String {
         if (!showTrackTitle) return ""
@@ -3106,7 +3176,8 @@ class WatchPreviewView @JvmOverloads constructor(
                 rawTertiaryAccent(),
                 fixed,
                 colorHueShift,
-                normalColorMulti)
+                normalColorMulti,
+                rawMaterialSeed())
     }
 
     private fun resolveTint(
@@ -3160,12 +3231,7 @@ class WatchPreviewView @JvmOverloads constructor(
             resolveTertiaryTint(quickPanelColorMode, quickPanelCustomColor, false)
 
     /** WatchTheme.accentForText: lift lightness so accents read on the dark screen. */
-    private fun accentForText(color: Int): Int {
-        val hsl = FloatArray(3)
-        ColorUtils.colorToHSL(color, hsl)
-        hsl[2] = hsl[2].coerceAtLeast(0.62f)
-        return ColorUtils.HSLToColor(hsl)
-    }
+    private fun accentForText(color: Int): Int = PaletteTransforms.textAccent(color)
 
     /** Mirrors the watch's `artistColorChosen`: an artist colour the user picked, not "follow". */
     private fun artistColorChosen(): Boolean = artistMode != "follow"
@@ -3181,8 +3247,10 @@ class WatchPreviewView @JvmOverloads constructor(
         val base = accentForText(
                 resolveTint(artistMode, artistCustom, artistDesaturated, artistColorModifier))
         if (!artistAdaptiveContrast) return base
-        val background = artistBandLuminance() ?: return base
-        return AdaptiveTextContrast.adapt(base, background)
+        // Mirrors the watch: Split's panel, not the shared backdrop, is under its artist line.
+        if (face in BackgroundLayerStack.SELF_BACKDROP_FACES) return base
+        val band = artistBand() ?: return base
+        return AdaptiveTextContrast.adapt(base, band, Legibility.TEXT)
     }
 
     /**
@@ -3197,42 +3265,49 @@ class WatchPreviewView @JvmOverloads constructor(
         val base = accentForText(
                 resolveTint(titleColorMode, titleCustomColor, false, titleColorModifier))
         if (!titleAdaptiveContrast) return base
-        val background = titleBandLuminance() ?: return base
-        return AdaptiveTextContrast.adapt(base, background)
+        if (face in BackgroundLayerStack.SELF_BACKDROP_FACES) return base
+        // Large text: 3:1, as on the watch's resolvedTitleTextColor.
+        val band = titleBand() ?: return base
+        return AdaptiveTextContrast.adapt(base, band, Legibility.GLYPH)
     }
 
-    /** The band the title sits on, matching the watch's `titleBandLuminance`. */
-    private fun titleBandLuminance(): Float? = sampleBackdropLuminance(0.10f, 0.90f, 0.54f, 0.70f)
+    /** The band the title sits on, matching the watch's `titleBand`. */
+    private fun titleBand(): BackdropBand? = sampleBackdropBand(0.10f, 0.90f, 0.54f, 0.70f)
 
     /**
-     * Luminance of the artwork behind the artist line. Same band as the watch's
-     * `artistBandLuminance` (10%-90% wide, 68%-84% down) so the preview predicts the same
-     * correction the watch will apply.
+     * What is behind the artist line. Same band as the watch's `artistBand` (10%-90% wide,
+     * 68%-84% down) so the preview predicts the same correction the watch will apply.
      */
-    private fun artistBandLuminance(): Float? = sampleBackdropLuminance(0.10f, 0.90f, 0.68f, 0.84f)
+    private fun artistBand(): BackdropBand? = sampleBackdropBand(0.10f, 0.90f, 0.68f, 0.84f)
 
-    /** The strip the top-centre clock sits on, matching the watch's `clockBandLuminance`. */
-    private fun clockBandLuminance(): Float? = sampleBackdropLuminance(0.35f, 0.65f, 0.02f, 0.15f)
+    /** The strip the top-centre clock sits on, matching the watch's `clockBand`. */
+    private fun clockBand(): BackdropBand? = sampleBackdropBand(0.35f, 0.65f, 0.02f, 0.15f)
 
     /**
-     * [sampleArtLuminance] against what the miniature is *actually* drawing, mirroring the watch's
-     * `sampleBackdropLuminance` through the shared
-     * [AdaptiveTextContrast.backdropLuminance] - a background style that hides the artwork paints
-     * a black field, and measuring the cover there answers about a picture neither renderer shows.
+     * [composedBackdrop] read over a band, mirroring the watch's `sampleBackdropBand` through the
+     * shared [AdaptiveTextContrast.backdropBand] and [BackdropBand.forEachSamplePoint] - the same
+     * points of the same band, so the two answer alike over a busy cover.
      */
-    private fun sampleBackdropLuminance(
+    private fun sampleBackdropBand(
             leftFraction: Float,
             rightFraction: Float,
             topFraction: Float,
             bottomFraction: Float
-    ): Float? = AdaptiveTextContrast.backdropLuminance(
+    ): BackdropBand? = AdaptiveTextContrast.backdropBand(
             PlayerBackgroundStyle.fromPreference(artStyle),
-            artworkBandLuminance = {
-                sampleArtLuminance(leftFraction, rightFraction, topFraction, bottomFraction)
-            },
             flatFillLuminance = { slot ->
                 AdaptiveTextContrast.relativeLuminance(flatAlbumFillColor(slot))
-            })
+            }) {
+        val composed = composedBackdrop() ?: return@backdropBand null
+        val samples = FloatArray(BackdropBand.COLUMNS * BackdropBand.ROWS)
+        var count = 0
+        BackdropBand.forEachSamplePoint(leftFraction, rightFraction, topFraction, bottomFraction) { x, y ->
+            val px = (x * composed.width).toInt().coerceIn(0, composed.width - 1)
+            val py = (y * composed.height).toInt().coerceIn(0, composed.height - 1)
+            samples[count++] = AdaptiveTextContrast.relativeLuminance(composed.getPixel(px, py))
+        }
+        BackdropBand.of(samples, count)
+    }
 
     /** Mirrors `MainActivity.flatAlbumFillColor`. */
     private fun flatAlbumFillColor(slot: AlbumFillSlot): Int = PaletteTransforms.tonalSurface(
@@ -3245,39 +3320,56 @@ class WatchPreviewView @JvmOverloads constructor(
             PaletteTransforms.FACE_MIN_SAT,
             PaletteTransforms.FACE_MAX_SAT)
 
+    private var composedBackdropCache: Bitmap? = null
+    private var composedBackdropKey: List<Any?>? = null
+
     /**
-     * Average luminance of the shown artwork inside a rectangle given as fractions of the bitmap.
+     * A small picture of the miniature's backdrop - the artwork as drawn and every background
+     * layer over it - mirroring the watch's `MainActivity.composedBackdrop`, which is what the
+     * text corrections measure there. Drawn with this view's own backdrop functions, so the
+     * picture measured is the picture shown.
      *
-     * One sampler for the artist band, the clock band and the clock's light/dark test, mirroring
-     * the watch's identically-named helper - these were three near-identical copies, which is
-     * exactly how the preview and the watch drift apart on where they measure.
+     * Those functions share this view's Paints, and a text colour can be asked for in the middle
+     * of a face's drawing, between a Paint being set up and used; the Paints are therefore put back
+     * exactly as they were. Rebuilt only when something it draws changes.
      */
-    private fun sampleArtLuminance(
-            leftFraction: Float,
-            rightFraction: Float,
-            topFraction: Float,
-            bottomFraction: Float
-    ): Float? {
-        val art = displayedArt() ?: return null
-        val w = art.width
-        val h = art.height
-        if (w <= 0 || h <= 0) return null
-        val left = (w * leftFraction).toInt().coerceIn(0, w - 1)
-        val right = (w * rightFraction).toInt().coerceIn(left + 1, w)
-        val top = (h * topFraction).toInt().coerceIn(0, h - 1)
-        val bottom = (h * bottomFraction).toInt().coerceIn(top + 1, h)
-        var sum = 0.0
-        var n = 0
-        for (cx in 0 until 5) {
-            for (cy in 0 until 3) {
-                val px = left + (right - left) * cx / 4
-                val py = top + (bottom - top) * cy / 2
-                sum += ColorUtils.calculateLuminance(
-                        art.getPixel(px.coerceIn(0, w - 1), py.coerceIn(0, h - 1)))
-                n++
-            }
+    private fun composedBackdrop(): Bitmap? {
+        if (deviceWidthDp <= 0f || deviceHeightDp <= 0f) return null
+        val w = COMPOSED_BACKDROP_PX
+        val h = (w * (deviceHeightDp / deviceWidthDp).coerceIn(0.5f, 2f)).roundToInt().coerceAtLeast(1)
+        val key = listOf(
+                displayedArt()?.let { System.identityHashCode(it) },
+                displayedBlurredArt()?.let { System.identityHashCode(it) },
+                artStyle, artFilter, focusedPreference, backgroundLayers,
+                albumAccent(), albumSecondaryAccent(), albumTertiaryAccent(), w, h, deviceRound)
+        composedBackdropCache?.takeIf { !it.isRecycled && key == composedBackdropKey }?.let {
+            return it
         }
-        return if (n > 0) (sum / n).toFloat() else null
+        val bitmap = composedBackdropCache
+                ?.takeIf { !it.isRecycled && it.width == w && it.height == h }
+                ?: Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
+        bitmap.eraseColor(Color.BLACK)
+        val canvas = Canvas(bitmap)
+        val scale = w / deviceWidthDp
+        val bounds = RectF(0f, 0f, w.toFloat(), h.toFloat())
+        val geometry = PreviewGeometry(
+                bounds = bounds,
+                cx = bounds.centerX(),
+                cy = bounds.centerY(),
+                radius = min(w, h) / 2f,
+                dpScale = scale,
+                round = deviceRound != false)
+        val paints = listOf(fillPaint, strokePaint, bitmapPaint, textPaint)
+        val saved = paints.map { Paint(it) }
+        try {
+            drawPlayerBackdrop(canvas, geometry) { value -> value * scale }
+            drawBackgroundLayers(canvas, geometry)
+        } finally {
+            paints.forEachIndexed { index, paint -> paint.set(saved[index]) }
+        }
+        composedBackdropCache = bitmap
+        composedBackdropKey = key
+        return bitmap
     }
 
     private fun tonal(accent: Int, lightness: Float, minSat: Float, maxSat: Float): Int =
@@ -3571,23 +3663,20 @@ class WatchPreviewView @JvmOverloads constructor(
     }
 
     /**
-     * An accent-floor layer's colour, mirroring the watch's own `layerFloorColor`.
+     * An accent-floor layer's colour, mirroring the watch's own `layerFloorColor` exactly.
      *
-     * The [AdaptiveTextContrast] lift is the miniature's own and predates the stack: this canvas
-     * has no artwork luminance to measure at drawing time, so it resolves the floor against black.
-     * Kept exactly as it was rather than aligned to the watch here, since that difference is about
-     * colour and this change is about order.
+     * It used to be lifted here against black, a correction the watch never applied - so a floor
+     * set to Black previewed as a grey glow, and a deep album colour as a lighter one, than the
+     * wrist showed.
      */
-    private fun layerFloorColor(layer: BackgroundLayer): Int = AdaptiveTextContrast.adapt(
-            when (layer.effectiveColor) {
-                BackgroundLayerColor.SECONDARY -> albumSecondaryAccent()
-                BackgroundLayerColor.TERTIARY -> albumTertiaryAccent()
-                BackgroundLayerColor.DESATURATED ->
-                    PaletteTransforms.softenedAlbumAccent(albumAccent())
-                BackgroundLayerColor.BLACK -> Color.BLACK
-                BackgroundLayerColor.CUSTOM -> parseHexOrNull(layer.customColor) ?: albumAccent()
-                else -> albumAccent()
-            }, 0f)
+    private fun layerFloorColor(layer: BackgroundLayer): Int = when (layer.effectiveColor) {
+        BackgroundLayerColor.SECONDARY -> albumSecondaryAccent()
+        BackgroundLayerColor.TERTIARY -> albumTertiaryAccent()
+        BackgroundLayerColor.DESATURATED -> PaletteTransforms.softenedAlbumAccent(albumAccent())
+        BackgroundLayerColor.BLACK -> Color.BLACK
+        BackgroundLayerColor.CUSTOM -> parseHexOrNull(layer.customColor) ?: albumAccent()
+        else -> albumAccent()
+    }
 
     /** Mirrors Wear's Compose/native independent background renderers. */
     private fun drawPlayerBackgroundTreatment(
@@ -8546,11 +8635,9 @@ class WatchPreviewView @JvmOverloads constructor(
             drawQuickPanelBlocks(canvas, geometry, dp, blocks)
             return
         }
-        val metadataColor = when (quickPanelStyle) {
-            "light" -> 0xFF111111.toInt()
-            "terminal" -> TERMINAL_GREEN
-            else -> Color.WHITE
-        }
+        // The title and artist sit on the backdrop itself, not on a capsule, so they flip black or
+        // white with it - MainActivity's panelMetadataTint on the watch.
+        val metadataColor = Legibility.ink(quickPanelBackdropTone())
 
         // Dense spatial layouts stand alone and Hero/Column/Split keep one metadata line,
         // MainActivity.applyQuickPanelLayout on the watch.
@@ -9189,6 +9276,14 @@ class WatchPreviewView @JvmOverloads constructor(
         if (upNextPillStyle == "follow") {
             return quickSkin(quickPanelStyle, active = false, row = true, accent = accent)
         }
+        val designed = designedUpNextRowSkin(accent)
+        // Mirrors the watch's upNextPillTint: the pill's ink on its fill over the panel backdrop.
+        if (upNextPillStyle == "gradient_album") return designed
+        return designed.copy(onColor = QuickPanelInk.legible(
+                designed.onColor, designed.fill, quickPanelBackdropTone()))
+    }
+
+    private fun designedUpNextRowSkin(accent: Int): PreviewSkin {
         val corner = quickPanelRowCornerDp(quickPanelStyle)
         return when (upNextPillStyle) {
             "transparent" -> PreviewSkin(fill = Color.TRANSPARENT, onColor = Color.WHITE, cornerDp = corner)
@@ -9224,6 +9319,14 @@ class WatchPreviewView @JvmOverloads constructor(
     /** The awake player Up Next pill's fill + text, from the shared Up Next pill style (mirrors
      *  MainActivity.upNextPillFillColor / awakeUpNextPillTint). */
     private fun awakePillColors(): Pair<Int, Int> {
+        val (fill, designed) = designedAwakePillColors()
+        // Mirrors the watch's awakeUpNextPillTint: measured over the player's own backdrop at the
+        // foot of the screen, where the pill rests.
+        val band = sampleBackdropBand(0.25f, 0.75f, 0.80f, 0.92f) ?: return fill to designed
+        return fill to Legibility.overFill(designed, fill, band, Legibility.GLYPH)
+    }
+
+    private fun designedAwakePillColors(): Pair<Int, Int> {
         val accent = albumAccent()
         return when (upNextPillStyle) {
             "transparent" -> Color.TRANSPARENT to Color.WHITE
@@ -9243,6 +9346,14 @@ class WatchPreviewView @JvmOverloads constructor(
             else -> ColorUtils.setAlphaComponent(accent, 0x38) to Color.WHITE
         }
     }
+
+    /** Mirrors the watch's `quickPanelBackdropColor`, through the same shared table. */
+    private fun quickPanelBackdropTone(): Int = QuickPanelInk.backdropCentreTone(
+            OverlayBackdropResolver.resolveSurface(
+                    quickPanelBackdropStyle, overlayBackdropStyle, quickPanelStyle),
+            quickPanelAccent(),
+            quickPanelSecondaryAccent(),
+            quickPanelTertiaryAccent())
 
     private fun quickSkin(
             style: String,
@@ -9328,7 +9439,11 @@ class WatchPreviewView @JvmOverloads constructor(
             )
         }
 
-        return when (style) {
+        // An inactive skin's ink is kept legible on its fill over the panel's backdrop - mirroring
+        // the watch's quickPanelInactiveTint through the shared QuickPanelInk. The gradient styles
+        // keep their fixed white, as on the watch; an active one returned above already chose its
+        // ink for its own fill.
+        val designed = when (style) {
             "glass_white" -> PreviewSkin(
                     fill = 0xB3FFFFFF.toInt(), onColor = LIGHT_ON, cornerDp = corner)
             "glass_tonal" -> {
@@ -9438,6 +9553,9 @@ class WatchPreviewView @JvmOverloads constructor(
             }
             else -> PreviewSkin(fill = 0xB3161619.toInt(), cornerDp = corner)
         }
+        if (style in QUICK_GRADIENT_STYLES) return designed
+        return designed.copy(onColor = QuickPanelInk.legible(
+                designed.onColor, designed.fill, quickPanelBackdropTone()))
     }
 
     private fun quickPanelRowCornerDp(style: String): Float = when (style) {
@@ -11546,30 +11664,26 @@ class WatchPreviewView @JvmOverloads constructor(
     }
 
     /** Mirrors MainActivity.resolveClockColor: opacity-baked ARGB from the color-mode pref, with
-     *  dynamic sampling the top-centre strip of the shown art (not the whole cover). */
+     *  dynamic choosing black or white over the top-centre strip of the composed backdrop. */
     private fun resolveClockColor(): Int {
         val base = when (clockColorMode) {
             // Only the album colour is corrected - it is the one derived rather than chosen.
             // Mirrors MainActivity.adaptedClockAlbumColor.
             "album" -> clockAlbumAccent().let { base ->
-                val background = clockBandLuminance()
-                if (clockAdaptiveContrast && background != null) {
-                    AdaptiveTextContrast.adapt(base, background)
+                val band = clockBand()
+                if (clockAdaptiveContrast && band != null) {
+                    AdaptiveTextContrast.adapt(base, band, Legibility.TEXT)
                 } else {
                     base
                 }
             }
             "custom" -> parseHexOrNull(clockCustomColor) ?: Color.WHITE
-            "dynamic" -> if (clockAreaIsLight()) Color.BLACK else Color.WHITE
+            "dynamic" -> clockBand()?.let(Legibility::inkOver) ?: Color.WHITE
             else -> Color.WHITE
         }
         val alpha = (clockOpacity.coerceIn(10, 100) / 100f * 255f).toInt()
         return ColorUtils.setAlphaComponent(base, alpha)
     }
-
-    /** Whether the artwork region under the top-centre clock is light (→ black clock). Samples the
-     *  same top strip the watch does; falls back to dark (→ white clock) with no artwork. */
-    private fun clockAreaIsLight(): Boolean = clockBandLuminance()?.let { it > 0.55 } ?: false
 
     private fun drawSmallClock(
             canvas: Canvas,
@@ -13979,7 +14093,8 @@ class WatchPreviewView @JvmOverloads constructor(
 
         val accent = albumAccent()
         val backdropHidesArt = PlayerBackgroundStyle.fromPreference(artStyle).hidesArtwork
-        val backdropIsDark = backdropHidesArt || !AdaptiveTextContrast.prefersDarkText(accent)
+        val backdropIsDark = backdropHidesArt ||
+                !AdaptiveTextContrast.prefersDarkText(SchemeProvenance.coverColorOf(accent))
         // Mirrors NoteFace.noteTitleColor: on a dark backdrop the title takes the palette's
         // tertiary slot so a second colour is visible on a face that paints one line, unless that
         // slot is too close in hue to the artist's colour to read as a second colour. Through

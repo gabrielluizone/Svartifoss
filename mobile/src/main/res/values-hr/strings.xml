@@ -895,48 +895,30 @@
     <string name="setting_wear_normal_color_description">Odaberite jednu boju koja se u Normalnom načinu koristi za naglaske naslova, napredak, glasnoću, ploče i obrube mini gumba</string>
     <string name="setting_wear_normal_color_multi">Koristi paletu boja</string>
     <string name="setting_wear_normal_color_multi_description">Kada je uključeno, zaslon koristi glavnu boju i dva pomoćna tona. Kada je isključeno, svugdje se koristi jedna boja — boja samog albuma ili ona koju ste odabrali.</string>
-    <string-array name="wear_color_treatment_entries">
-        <item>Normalno (odabrana boja)</item>
-        <item>Desaturirano (meka boja albuma)</item>
-        <item>Ekspresivno (puna paleta albuma)</item>
-        <item>Komplementarno (album + suprotna)</item>
-        <item>Trijadno (tri nijanse albuma)</item>
-        <item>Analogno (susjedne nijanse)</item>
-        <item>Monokromatski (jedna nijansa, tri tona)</item>
-        <item>Dvotonski (dvije boje albuma)</item>
-    </string-array>
-    <string-array name="wear_component_color_treatment_entries">
-        <item>Prati obradu sata</item>
-        <item>Normalno (odabrana boja)</item>
-        <item>Desaturirano (meka boja albuma)</item>
-        <item>Ekspresivno (puna paleta albuma)</item>
-        <item>Komplementarno (album + suprotna)</item>
-        <item>Trijadno (tri nijanse albuma)</item>
-        <item>Analogno (susjedne nijanse)</item>
-        <item>Monokromatski (jedna nijansa, tri tona)</item>
-        <item>Dvotonski (dvije boje albuma)</item>
-    </string-array>
-    <string-array name="wear_component_color_treatment_values">
-        <item>follow</item>
-        <item>normal</item>
-        <item>desaturated</item>
-        <item>expressive</item>
-        <item>complementary</item>
-        <item>triadic</item>
-        <item>analogous</item>
-        <item>monochrome</item>
-        <item>duotone</item>
-    </string-array>
-    <string-array name="wear_color_treatment_values">
-        <item>normal</item>
-        <item>desaturated</item>
-        <item>expressive</item>
-        <item>complementary</item>
-        <item>triadic</item>
-        <item>analogous</item>
-        <item>monochrome</item>
-        <item>duotone</item>
-    </string-array>
+    <string name="wear_color_treatment_name_follow">Prati obradu sata</string>
+    <string name="wear_color_treatment_name_normal">Normalno</string>
+    <string name="wear_color_treatment_name_desaturated">Meka boja albuma</string>
+    <string name="wear_color_treatment_name_expressive">Paleta albuma</string>
+    <string name="wear_color_treatment_name_complementary">Komplementarno</string>
+    <string name="wear_color_treatment_name_triadic">Trijadno</string>
+    <string name="wear_color_treatment_name_analogous">Analogno</string>
+    <string name="wear_color_treatment_name_monochrome">Monokromatski</string>
+    <string name="wear_color_treatment_name_duotone">Dvotonski</string>
+    <string name="wear_color_treatment_description_normal">Jedna odabrana boja, posvuda</string>
+    <string name="wear_color_treatment_description_desaturated">Boje omota, mekše i svjetlije</string>
+    <string name="wear_color_treatment_description_material_you">Boje Androidova medijskog playera</string>
+    <string name="wear_color_treatment_description_expressive">Boje omota kakve jesu</string>
+    <string name="wear_color_treatment_description_complementary">Suprotna boja od boje omota</string>
+    <string name="wear_color_treatment_description_triadic">Tri boje jednako raspoređene po krugu boja</string>
+    <string name="wear_color_treatment_description_analogous">Boja omota i njezine susjedne boje</string>
+    <string name="wear_color_treatment_description_monochrome">Boja omota u tri tona</string>
+    <string name="wear_color_treatment_description_duotone">Dvije različite boje s omota</string>
+    <string name="wear_color_treatment_name_vivid">Jarki</string>
+    <string name="wear_color_treatment_name_true_color">Prava boja</string>
+    <string name="wear_color_treatment_name_subtle">Suptilan</string>
+    <string name="wear_color_treatment_description_vivid">Boja omota punom snagom</string>
+    <string name="wear_color_treatment_description_true_color">Vlastita boja omota, duboka kakva jest</string>
+    <string name="wear_color_treatment_description_subtle">Gotovo siva, s naznakom boje omota</string>
     <string name="setting_wear_title_font_weight">Težina naslova</string>
     <string name="setting_wear_title_font_italic">Kurzivni naslov</string>
     <string name="setting_wear_title_font_scale">Veličina naslova</string>

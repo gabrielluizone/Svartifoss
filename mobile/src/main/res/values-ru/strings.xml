@@ -803,48 +803,30 @@
     <string name="setting_wear_color_treatment">Цветовая обработка часов</string>
     <string name="setting_wear_normal_color">Обычный цвет</string>
     <string name="setting_wear_normal_color_description">Выберите единый цвет, используемый акцентами заголовка, прогрессом, громкостью, панелями и хромом мини-кнопок в режиме Обычный</string>
-    <string-array name="wear_color_treatment_entries">
-        <item>Обычный (выбранный цвет)</item>
-        <item>Приглушённый (мягкий цвет альбома)</item>
-        <item>Expressive (полная палитра альбома)</item>
-        <item>Комплементарная (альбом + противоположный)</item>
-        <item>Триада (три оттенка альбома)</item>
-        <item>Аналогичная (соседние оттенки)</item>
-        <item>Монохромная (один оттенок, три тона)</item>
-        <item>Дуотон (два цвета альбома)</item>
-    </string-array>
-    <string-array name="wear_component_color_treatment_entries">
-        <item>Как в обработке часов</item>
-        <item>Обычный (выбранный цвет)</item>
-        <item>Приглушённый (мягкий цвет альбома)</item>
-        <item>Expressive (полная палитра альбома)</item>
-        <item>Комплементарная (альбом + противоположный)</item>
-        <item>Триада (три оттенка альбома)</item>
-        <item>Аналогичная (соседние оттенки)</item>
-        <item>Монохромная (один оттенок, три тона)</item>
-        <item>Дуотон (два цвета альбома)</item>
-    </string-array>
-    <string-array name="wear_component_color_treatment_values">
-        <item>follow</item>
-        <item>normal</item>
-        <item>desaturated</item>
-        <item>expressive</item>
-        <item>complementary</item>
-        <item>triadic</item>
-        <item>analogous</item>
-        <item>monochrome</item>
-        <item>duotone</item>
-    </string-array>
-    <string-array name="wear_color_treatment_values">
-        <item>normal</item>
-        <item>desaturated</item>
-        <item>expressive</item>
-        <item>complementary</item>
-        <item>triadic</item>
-        <item>analogous</item>
-        <item>monochrome</item>
-        <item>duotone</item>
-    </string-array>
+    <string name="wear_color_treatment_name_follow">Как в обработке часов</string>
+    <string name="wear_color_treatment_name_normal">Обычный</string>
+    <string name="wear_color_treatment_name_desaturated">Мягкий цвет альбома</string>
+    <string name="wear_color_treatment_name_expressive">Палитра альбома</string>
+    <string name="wear_color_treatment_name_complementary">Комплементарная</string>
+    <string name="wear_color_treatment_name_triadic">Триада</string>
+    <string name="wear_color_treatment_name_analogous">Аналогичная</string>
+    <string name="wear_color_treatment_name_monochrome">Монохромная</string>
+    <string name="wear_color_treatment_name_duotone">Дуотон</string>
+    <string name="wear_color_treatment_description_normal">Один выбранный цвет везде</string>
+    <string name="wear_color_treatment_description_desaturated">Цвета обложки, мягче и светлее</string>
+    <string name="wear_color_treatment_description_material_you">Цвета медиаплеера Android</string>
+    <string name="wear_color_treatment_description_expressive">Цвета обложки как есть</string>
+    <string name="wear_color_treatment_description_complementary">Противоположность цвету обложки</string>
+    <string name="wear_color_treatment_description_triadic">Три цвета на равном расстоянии по цветовому кругу</string>
+    <string name="wear_color_treatment_description_analogous">Цвет обложки и соседние с ним</string>
+    <string name="wear_color_treatment_description_monochrome">Цвет обложки в трёх тонах</string>
+    <string name="wear_color_treatment_description_duotone">Два разных цвета с обложки</string>
+    <string name="wear_color_treatment_name_vivid">Яркая</string>
+    <string name="wear_color_treatment_name_true_color">Истинный цвет</string>
+    <string name="wear_color_treatment_name_subtle">Приглушённая</string>
+    <string name="wear_color_treatment_description_vivid">Цвет обложки в полную силу</string>
+    <string name="wear_color_treatment_description_true_color">Собственный цвет обложки во всей его глубине</string>
+    <string name="wear_color_treatment_description_subtle">Почти серый, с оттенком цвета обложки</string>
     <string-array name="wear_volume_layout_entries">
         <item>Дуга по краю (слева)</item>
         <item>Дуга по краю (высокая)</item>

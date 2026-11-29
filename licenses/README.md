@@ -22,3 +22,7 @@ tracks; `BundledFontAttributionTest` covers attribution for the whole catalog).
 The license permits embedding and redistribution with the app. It does not permit selling a font
 by itself, and the font license remains separate from the GPL-3.0 license that covers Svartifoss
 source code.
+
+# Ported source code
+
+`material-color-utilities/LICENSE` (Apache License 2.0) covers the Kotlin port of Google's [Material Color Utilities](https://github.com/material-foundation/material-color-utilities) - HCT, tonal palettes, colour temperature and the Celebi quantizer - and of the Android Open Source Project's media-controls seed scoring (`ColorScheme.getSeedColors`, same license), all under `common/src/main/java/com/svartifoss/snfell/common/color/`. Each ported file keeps its upstream copyright header, and both projects are credited in the phone app's open-source license dialog (`mobile/src/main/res/raw/notices.xml`).

@@ -1,7 +1,6 @@
 package com.svartifoss.snfell.common
 
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -33,12 +32,17 @@ class TitleColorDefaultTest {
         assertTrue(MiscPreferences.TITLE_COLOR_FACE_DEFAULT != "follow")
     }
 
-    /** Adaptive contrast stays opt-in, matching the artist's and the clock's. */
+    /**
+     * The three contrast corrections share one default, and since 4.4.2 it is on: the correction
+     * reaches a real contrast ratio on the composed backdrop and leaves a colour that already reads
+     * exactly as chosen, so on by default only ever rescues an unreadable line. Turned off, a
+     * colour is kept as picked; saved and published themes carry their own value.
+     */
     @Test
-    fun theContrastCorrectionIsOptInLikeItsSiblings() {
-        assertFalse(MiscPreferences.WEAR_TITLE_ADAPTIVE_CONTRAST.defaultValue)
-        assertFalse(MiscPreferences.WEAR_ARTIST_ADAPTIVE_CONTRAST.defaultValue)
-        assertFalse(MiscPreferences.WEAR_CLOCK_ADAPTIVE_CONTRAST.defaultValue)
+    fun theContrastCorrectionIsOnByDefaultLikeItsSiblings() {
+        assertTrue(MiscPreferences.WEAR_TITLE_ADAPTIVE_CONTRAST.defaultValue)
+        assertTrue(MiscPreferences.WEAR_ARTIST_ADAPTIVE_CONTRAST.defaultValue)
+        assertTrue(MiscPreferences.WEAR_CLOCK_ADAPTIVE_CONTRAST.defaultValue)
     }
 
     /**

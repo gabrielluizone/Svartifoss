@@ -801,48 +801,30 @@
     <string name="setting_wear_color_treatment">Tratament culoare ceas</string>
     <string name="setting_wear_normal_color">Culoare normală</string>
     <string name="setting_wear_normal_color_description">Alegeți culoarea unică folosită de accentele titlului, progres, volum, panouri și cromul mini butoanelor în modul Normal</string>
-    <string-array name="wear_color_treatment_entries">
-        <item>Normal (culoare aleasă)</item>
-        <item>Desaturat (culoare album blândă)</item>
-        <item>Expressive (paletă completă a albumului)</item>
-        <item>Complementar (album + opus)</item>
-        <item>Triadic (trei nuanțe din album)</item>
-        <item>Analog (nuanțe vecine)</item>
-        <item>Monocrom (o nuanță, trei tonuri)</item>
-        <item>Duoton (două culori din album)</item>
-    </string-array>
-    <string-array name="wear_component_color_treatment_entries">
-        <item>Urmează tratamentul ceasului</item>
-        <item>Normal (culoare aleasă)</item>
-        <item>Desaturat (culoare album blândă)</item>
-        <item>Expressive (paletă completă a albumului)</item>
-        <item>Complementar (album + opus)</item>
-        <item>Triadic (trei nuanțe din album)</item>
-        <item>Analog (nuanțe vecine)</item>
-        <item>Monocrom (o nuanță, trei tonuri)</item>
-        <item>Duoton (două culori din album)</item>
-    </string-array>
-    <string-array name="wear_component_color_treatment_values">
-        <item>follow</item>
-        <item>normal</item>
-        <item>desaturated</item>
-        <item>expressive</item>
-        <item>complementary</item>
-        <item>triadic</item>
-        <item>analogous</item>
-        <item>monochrome</item>
-        <item>duotone</item>
-    </string-array>
-    <string-array name="wear_color_treatment_values">
-        <item>normal</item>
-        <item>desaturated</item>
-        <item>expressive</item>
-        <item>complementary</item>
-        <item>triadic</item>
-        <item>analogous</item>
-        <item>monochrome</item>
-        <item>duotone</item>
-    </string-array>
+    <string name="wear_color_treatment_name_follow">Urmează tratamentul ceasului</string>
+    <string name="wear_color_treatment_name_normal">Normal</string>
+    <string name="wear_color_treatment_name_desaturated">Culoare album blândă</string>
+    <string name="wear_color_treatment_name_expressive">Paleta albumului</string>
+    <string name="wear_color_treatment_name_complementary">Complementar</string>
+    <string name="wear_color_treatment_name_triadic">Triadic</string>
+    <string name="wear_color_treatment_name_analogous">Analog</string>
+    <string name="wear_color_treatment_name_monochrome">Monocrom</string>
+    <string name="wear_color_treatment_name_duotone">Duoton</string>
+    <string name="wear_color_treatment_description_normal">O singură culoare aleasă, peste tot</string>
+    <string name="wear_color_treatment_description_desaturated">Culorile copertei, mai blânde și mai deschise</string>
+    <string name="wear_color_treatment_description_material_you">Culorile playerului media Android</string>
+    <string name="wear_color_treatment_description_expressive">Culorile copertei așa cum sunt</string>
+    <string name="wear_color_treatment_description_complementary">Opusul culorii copertei</string>
+    <string name="wear_color_treatment_description_triadic">Trei culori egal distanțate pe cercul cromatic</string>
+    <string name="wear_color_treatment_description_analogous">Culoarea copertei și vecinele ei</string>
+    <string name="wear_color_treatment_description_monochrome">Culoarea copertei în trei tonuri</string>
+    <string name="wear_color_treatment_description_duotone">Două culori diferite de pe copertă</string>
+    <string name="wear_color_treatment_name_vivid">Intens</string>
+    <string name="wear_color_treatment_name_true_color">Culoare fidelă</string>
+    <string name="wear_color_treatment_name_subtle">Discret</string>
+    <string name="wear_color_treatment_description_vivid">Culoarea copertei la intensitate maximă</string>
+    <string name="wear_color_treatment_description_true_color">Culoarea proprie a copertei, atât de profundă cât este</string>
+    <string name="wear_color_treatment_description_subtle">Aproape gri, cu o urmă din culoarea copertei</string>
     <string-array name="wear_volume_layout_entries">
         <item>Arc de margine (stânga)</item>
         <item>Arc de margine (înalt)</item>

@@ -895,48 +895,30 @@
     <string name="setting_wear_normal_color_description">בחר צבע יחיד המשמש במצב רגיל להדגשות הכותרת, התקדמות, עוצמת קול, לוחות ועיטורי כפתורים קטנים</string>
     <string name="setting_wear_normal_color_multi">השתמש בפלטת צבעים</string>
     <string name="setting_wear_normal_color_multi_description">כאשר מופעל, המסך משתמש בצבע ראשי ועוד שני גוונים תומכים. כאשר כבוי, נעשה שימוש בצבע יחיד בכל מקום — צבע האלבום עצמו או הצבע שבחרת.</string>
-    <string-array name="wear_color_treatment_entries">
-        <item>רגיל (הצבע שנבחר)</item>
-        <item>דהוי (צבע אלבום רך)</item>
-        <item>אקספרסיבי (פלטת אלבום מלאה)</item>
-        <item>משלים (אלבום + צבע נגדי)</item>
-        <item>טריאדי (שלושה גווני אלבום)</item>
-        <item>אנלוגי (גוונים סמוכים)</item>
-        <item>מונוכרומטי (גוון אחד, שלושה טונים)</item>
-        <item>דו-גוני (שני צבעי אלבום)</item>
-    </string-array>
-    <string-array name="wear_component_color_treatment_entries">
-        <item>לפי עיבוד השעון</item>
-        <item>רגיל (הצבע שנבחר)</item>
-        <item>דהוי (צבע אלבום רך)</item>
-        <item>אקספרסיבי (פלטת אלבום מלאה)</item>
-        <item>משלים (אלבום + צבע נגדי)</item>
-        <item>טריאדי (שלושה גווני אלבום)</item>
-        <item>אנלוגי (גוונים סמוכים)</item>
-        <item>מונוכרומטי (גוון אחד, שלושה טונים)</item>
-        <item>דו-גוני (שני צבעי אלבום)</item>
-    </string-array>
-    <string-array name="wear_component_color_treatment_values">
-        <item>follow</item>
-        <item>normal</item>
-        <item>desaturated</item>
-        <item>expressive</item>
-        <item>complementary</item>
-        <item>triadic</item>
-        <item>analogous</item>
-        <item>monochrome</item>
-        <item>duotone</item>
-    </string-array>
-    <string-array name="wear_color_treatment_values">
-        <item>normal</item>
-        <item>desaturated</item>
-        <item>expressive</item>
-        <item>complementary</item>
-        <item>triadic</item>
-        <item>analogous</item>
-        <item>monochrome</item>
-        <item>duotone</item>
-    </string-array>
+    <string name="wear_color_treatment_name_follow">לפי עיבוד השעון</string>
+    <string name="wear_color_treatment_name_normal">רגיל</string>
+    <string name="wear_color_treatment_name_desaturated">צבע אלבום רך</string>
+    <string name="wear_color_treatment_name_expressive">פלטת האלבום</string>
+    <string name="wear_color_treatment_name_complementary">משלים</string>
+    <string name="wear_color_treatment_name_triadic">טריאדי</string>
+    <string name="wear_color_treatment_name_analogous">אנלוגי</string>
+    <string name="wear_color_treatment_name_monochrome">מונוכרומטי</string>
+    <string name="wear_color_treatment_name_duotone">דו-גוני</string>
+    <string name="wear_color_treatment_description_normal">צבע אחד שנבחר, בכל מקום</string>
+    <string name="wear_color_treatment_description_desaturated">צבעי העטיפה, רכים ובהירים יותר</string>
+    <string name="wear_color_treatment_description_material_you">הצבעים של נגן המדיה של Android</string>
+    <string name="wear_color_treatment_description_expressive">צבעי העטיפה כפי שהם</string>
+    <string name="wear_color_treatment_description_complementary">הצבע ההפוך לצבע העטיפה</string>
+    <string name="wear_color_treatment_description_triadic">שלושה צבעים במרווחים שווים על גלגל הצבעים</string>
+    <string name="wear_color_treatment_description_analogous">צבע העטיפה והצבעים הסמוכים לו</string>
+    <string name="wear_color_treatment_description_monochrome">צבע העטיפה בשלושה גוונים</string>
+    <string name="wear_color_treatment_description_duotone">שני צבעים שונים מהעטיפה</string>
+    <string name="wear_color_treatment_name_vivid">עז</string>
+    <string name="wear_color_treatment_name_true_color">צבע אמיתי</string>
+    <string name="wear_color_treatment_name_subtle">עדין</string>
+    <string name="wear_color_treatment_description_vivid">צבע העטיפה במלוא העוצמה</string>
+    <string name="wear_color_treatment_description_true_color">הצבע של העטיפה עצמה, בעומק האמיתי שלו</string>
+    <string name="wear_color_treatment_description_subtle">כמעט אפור, עם נגיעה מצבע העטיפה</string>
     <string name="setting_wear_title_font_weight">משקל כותרת</string>
     <string name="setting_wear_title_font_italic">כותרת נטויה</string>
     <string name="setting_wear_title_font_scale">גודל כותרת</string>

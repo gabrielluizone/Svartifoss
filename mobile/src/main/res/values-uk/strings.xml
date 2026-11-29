@@ -897,48 +897,30 @@
     <string name="setting_wear_normal_color_description">Виберіть один колір для акцентів назви, прогресу, гучності, панелей і оформлення мінікнопок у звичайному режимі</string>
     <string name="setting_wear_normal_color_multi">Використовувати палітру кольорів</string>
     <string name="setting_wear_normal_color_multi_description">Якщо ввімкнено, екран використовує основний колір і два допоміжні відтінки. Якщо вимкнено, всюди використовується один колір — власний колір альбому або вибраний вами.</string>
-    <string-array name="wear_color_treatment_entries">
-        <item>Звичайний (вибраний колір)</item>
-        <item>Приглушений (м’який колір альбому)</item>
-        <item>Виразний (повна палітра альбому)</item>
-        <item>Комплементарний (альбом + протилежний)</item>
-        <item>Тріадний (три відтінки альбому)</item>
-        <item>Аналогічний (сусідні відтінки)</item>
-        <item>Монохромний (один відтінок, три тони)</item>
-        <item>Двотоновий (два кольори альбому)</item>
-    </string-array>
-    <string-array name="wear_component_color_treatment_entries">
-        <item>Відповідно до обробки годинника</item>
-        <item>Звичайний (вибраний колір)</item>
-        <item>Приглушений (м’який колір альбому)</item>
-        <item>Виразний (повна палітра альбому)</item>
-        <item>Комплементарний (альбом + протилежний)</item>
-        <item>Тріадний (три відтінки альбому)</item>
-        <item>Аналогічний (сусідні відтінки)</item>
-        <item>Монохромний (один відтінок, три тони)</item>
-        <item>Двотоновий (два кольори альбому)</item>
-    </string-array>
-    <string-array name="wear_component_color_treatment_values">
-        <item>follow</item>
-        <item>normal</item>
-        <item>desaturated</item>
-        <item>expressive</item>
-        <item>complementary</item>
-        <item>triadic</item>
-        <item>analogous</item>
-        <item>monochrome</item>
-        <item>duotone</item>
-    </string-array>
-    <string-array name="wear_color_treatment_values">
-        <item>normal</item>
-        <item>desaturated</item>
-        <item>expressive</item>
-        <item>complementary</item>
-        <item>triadic</item>
-        <item>analogous</item>
-        <item>monochrome</item>
-        <item>duotone</item>
-    </string-array>
+    <string name="wear_color_treatment_name_follow">Відповідно до обробки годинника</string>
+    <string name="wear_color_treatment_name_normal">Звичайний</string>
+    <string name="wear_color_treatment_name_desaturated">М’який колір альбому</string>
+    <string name="wear_color_treatment_name_expressive">Палітра альбому</string>
+    <string name="wear_color_treatment_name_complementary">Комплементарний</string>
+    <string name="wear_color_treatment_name_triadic">Тріадний</string>
+    <string name="wear_color_treatment_name_analogous">Аналогічний</string>
+    <string name="wear_color_treatment_name_monochrome">Монохромний</string>
+    <string name="wear_color_treatment_name_duotone">Двотоновий</string>
+    <string name="wear_color_treatment_description_normal">Один вибраний колір усюди</string>
+    <string name="wear_color_treatment_description_desaturated">Кольори обкладинки, м’якші й світліші</string>
+    <string name="wear_color_treatment_description_material_you">Кольори медіаплеєра Android</string>
+    <string name="wear_color_treatment_description_expressive">Кольори обкладинки як є</string>
+    <string name="wear_color_treatment_description_complementary">Протилежність кольору обкладинки</string>
+    <string name="wear_color_treatment_description_triadic">Три кольори на однаковій відстані на колірному колі</string>
+    <string name="wear_color_treatment_description_analogous">Колір обкладинки та сусідні з ним</string>
+    <string name="wear_color_treatment_description_monochrome">Колір обкладинки у трьох тонах</string>
+    <string name="wear_color_treatment_description_duotone">Два різні кольори з обкладинки</string>
+    <string name="wear_color_treatment_name_vivid">Яскравий</string>
+    <string name="wear_color_treatment_name_true_color">Справжній колір</string>
+    <string name="wear_color_treatment_name_subtle">Стриманий</string>
+    <string name="wear_color_treatment_description_vivid">Колір обкладинки на повну силу</string>
+    <string name="wear_color_treatment_description_true_color">Власний колір обкладинки в усій його глибині</string>
+    <string name="wear_color_treatment_description_subtle">Майже сірий, з відтінком кольору обкладинки</string>
     <string name="setting_wear_title_font_weight">Насиченість назви</string>
     <string name="setting_wear_title_font_italic">Курсивна назва</string>
     <string name="setting_wear_title_font_scale">Розмір назви</string>

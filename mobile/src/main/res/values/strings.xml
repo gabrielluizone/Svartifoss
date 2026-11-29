@@ -1156,32 +1156,73 @@
     <string name="setting_wear_normal_color_description">Choose the single color used by title accents, progress, volume, panels and mini-button chrome in Normal mode</string>
     <string name="setting_wear_normal_color_multi">Use a colour palette</string>
     <string name="setting_wear_normal_color_multi_description">On, the screen uses a main colour plus two supporting tones. Off, one single colour is used everywhere — the album\'s own colour, or the one you picked.</string>
+    <string name="wear_color_treatment_name_follow">Follow watch treatment</string>
+    <string name="wear_color_treatment_name_normal">Normal</string>
+    <string name="wear_color_treatment_name_desaturated">Soft album color</string>
+    <string name="wear_color_treatment_name_expressive">Album palette</string>
+    <string name="wear_color_treatment_name_complementary">Complementary</string>
+    <string name="wear_color_treatment_name_triadic">Triadic</string>
+    <string name="wear_color_treatment_name_analogous">Analogous</string>
+    <string name="wear_color_treatment_name_monochrome">Monochrome</string>
+    <string name="wear_color_treatment_name_duotone">Duotone</string>
+    <string name="wear_color_treatment_name_material_you" translatable="false">Material You</string>
+    <string name="wear_color_treatment_description_normal">A single chosen color, used everywhere</string>
+    <string name="wear_color_treatment_description_desaturated">The cover’s colors, softer and lighter</string>
+    <string name="wear_color_treatment_description_material_you">The colors of Android’s media player</string>
+    <string name="wear_color_treatment_description_expressive">The cover’s colors as they are</string>
+    <string name="wear_color_treatment_description_complementary">The opposite of the cover’s color</string>
+    <string name="wear_color_treatment_description_triadic">Three colors evenly spaced around the color wheel</string>
+    <string name="wear_color_treatment_description_analogous">The cover’s color and its neighbors</string>
+    <string name="wear_color_treatment_description_monochrome">The cover’s color in three tones</string>
+    <string name="wear_color_treatment_description_duotone">Two different colors from the cover</string>
+    <string name="wear_color_treatment_name_vivid">Vivid</string>
+    <string name="wear_color_treatment_name_true_color">True color</string>
+    <string name="wear_color_treatment_name_subtle">Subtle</string>
+    <string name="wear_color_treatment_description_vivid">The cover’s color at full strength</string>
+    <string name="wear_color_treatment_description_true_color">The cover’s own color, as deep as it is</string>
+    <string name="wear_color_treatment_description_subtle">Almost gray, with a hint of the cover’s color</string>
+    <!-- The order is the picker's: Normal, the soft classic, Material You, the classic album
+         palette, Android's other Material styles (Vivid, True color, Subtle), then the
+         harmonies. Values are stored, never renamed; labels live in the strings
+         above so no locale carries a copy of these arrays to fall out of step with them. -->
     <string-array name="wear_color_treatment_entries">
-        <item>Normal (chosen color)</item>
-        <item>Desaturated (soft album color)</item>
-        <item>Expressive (full album palette)</item>
-        <item>Complementary (album + opposite)</item>
-        <item>Triadic (three album hues)</item>
-        <item>Analogous (neighboring hues)</item>
-        <item>Monochrome (one hue, three tones)</item>
-        <item>Duotone (two album colors)</item>
+        <item>@string/wear_color_treatment_name_normal</item>
+        <item>@string/wear_color_treatment_name_desaturated</item>
+        <item>@string/wear_color_treatment_name_material_you</item>
+        <item>@string/wear_color_treatment_name_expressive</item>
+        <item>@string/wear_color_treatment_name_vivid</item>
+        <item>@string/wear_color_treatment_name_true_color</item>
+        <item>@string/wear_color_treatment_name_subtle</item>
+        <item>@string/wear_color_treatment_name_complementary</item>
+        <item>@string/wear_color_treatment_name_triadic</item>
+        <item>@string/wear_color_treatment_name_analogous</item>
+        <item>@string/wear_color_treatment_name_monochrome</item>
+        <item>@string/wear_color_treatment_name_duotone</item>
     </string-array>
     <string-array name="wear_component_color_treatment_entries">
-        <item>Follow watch treatment</item>
-        <item>Normal (chosen color)</item>
-        <item>Desaturated (soft album color)</item>
-        <item>Expressive (full album palette)</item>
-        <item>Complementary (album + opposite)</item>
-        <item>Triadic (three album hues)</item>
-        <item>Analogous (neighboring hues)</item>
-        <item>Monochrome (one hue, three tones)</item>
-        <item>Duotone (two album colors)</item>
+        <item>@string/wear_color_treatment_name_follow</item>
+        <item>@string/wear_color_treatment_name_normal</item>
+        <item>@string/wear_color_treatment_name_desaturated</item>
+        <item>@string/wear_color_treatment_name_material_you</item>
+        <item>@string/wear_color_treatment_name_expressive</item>
+        <item>@string/wear_color_treatment_name_vivid</item>
+        <item>@string/wear_color_treatment_name_true_color</item>
+        <item>@string/wear_color_treatment_name_subtle</item>
+        <item>@string/wear_color_treatment_name_complementary</item>
+        <item>@string/wear_color_treatment_name_triadic</item>
+        <item>@string/wear_color_treatment_name_analogous</item>
+        <item>@string/wear_color_treatment_name_monochrome</item>
+        <item>@string/wear_color_treatment_name_duotone</item>
     </string-array>
     <string-array name="wear_component_color_treatment_values">
         <item>follow</item>
         <item>normal</item>
         <item>desaturated</item>
+        <item>material_you</item>
         <item>expressive</item>
+        <item>vivid</item>
+        <item>true_color</item>
+        <item>subtle</item>
         <item>complementary</item>
         <item>triadic</item>
         <item>analogous</item>
@@ -1191,7 +1232,11 @@
     <string-array name="wear_color_treatment_values">
         <item>normal</item>
         <item>desaturated</item>
+        <item>material_you</item>
         <item>expressive</item>
+        <item>vivid</item>
+        <item>true_color</item>
+        <item>subtle</item>
         <item>complementary</item>
         <item>triadic</item>
         <item>analogous</item>

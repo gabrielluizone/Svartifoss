@@ -799,48 +799,30 @@
     <string name="setting_wear_color_treatment">پردازش رنگ ساعت</string>
     <string name="setting_wear_normal_color">رنگ عادی</string>
     <string name="setting_wear_normal_color_description">رنگ واحد استفاده‌شده توسط تأکیدهای عنوان، پیشرفت، صدا، پنل‌ها و ظاهر دکمه‌های کوچک در حالت عادی را انتخاب کنید</string>
-    <string-array name="wear_color_treatment_entries">
-        <item>عادی (رنگ انتخاب‌شده)</item>
-        <item>کم‌رنگ‌شده (رنگ نرم آلبوم)</item>
-        <item>Expressive (پالت کامل آلبوم)</item>
-        <item>مکمل (آلبوم + مقابل)</item>
-        <item>سه‌گانه (سه رنگ‌مایه آلبوم)</item>
-        <item>مشابه (رنگ‌مایه‌های مجاور)</item>
-        <item>تک‌رنگ (یک رنگ‌مایه، سه تن)</item>
-        <item>دورنگ (دو رنگ آلبوم)</item>
-    </string-array>
-    <string-array name="wear_component_color_treatment_entries">
-        <item>پیروی از پردازش ساعت</item>
-        <item>عادی (رنگ انتخاب‌شده)</item>
-        <item>کم‌رنگ‌شده (رنگ نرم آلبوم)</item>
-        <item>Expressive (پالت کامل آلبوم)</item>
-        <item>مکمل (آلبوم + مقابل)</item>
-        <item>سه‌گانه (سه رنگ‌مایه آلبوم)</item>
-        <item>مشابه (رنگ‌مایه‌های مجاور)</item>
-        <item>تک‌رنگ (یک رنگ‌مایه، سه تن)</item>
-        <item>دورنگ (دو رنگ آلبوم)</item>
-    </string-array>
-    <string-array name="wear_component_color_treatment_values">
-        <item>follow</item>
-        <item>normal</item>
-        <item>desaturated</item>
-        <item>expressive</item>
-        <item>complementary</item>
-        <item>triadic</item>
-        <item>analogous</item>
-        <item>monochrome</item>
-        <item>duotone</item>
-    </string-array>
-    <string-array name="wear_color_treatment_values">
-        <item>normal</item>
-        <item>desaturated</item>
-        <item>expressive</item>
-        <item>complementary</item>
-        <item>triadic</item>
-        <item>analogous</item>
-        <item>monochrome</item>
-        <item>duotone</item>
-    </string-array>
+    <string name="wear_color_treatment_name_follow">پیروی از پردازش ساعت</string>
+    <string name="wear_color_treatment_name_normal">عادی</string>
+    <string name="wear_color_treatment_name_desaturated">رنگ نرم آلبوم</string>
+    <string name="wear_color_treatment_name_expressive">پالت آلبوم</string>
+    <string name="wear_color_treatment_name_complementary">مکمل</string>
+    <string name="wear_color_treatment_name_triadic">سه‌گانه</string>
+    <string name="wear_color_treatment_name_analogous">مشابه</string>
+    <string name="wear_color_treatment_name_monochrome">تک‌رنگ</string>
+    <string name="wear_color_treatment_name_duotone">دورنگ</string>
+    <string name="wear_color_treatment_description_normal">یک رنگ انتخاب‌شده، در همه‌جا</string>
+    <string name="wear_color_treatment_description_desaturated">رنگ‌های جلد، نرم‌تر و روشن‌تر</string>
+    <string name="wear_color_treatment_description_material_you">رنگ‌های پخش‌کنندهٔ رسانهٔ Android</string>
+    <string name="wear_color_treatment_description_expressive">رنگ‌های جلد همان‌طور که هستند</string>
+    <string name="wear_color_treatment_description_complementary">متضاد رنگ جلد</string>
+    <string name="wear_color_treatment_description_triadic">سه رنگ با فاصلهٔ برابر روی چرخهٔ رنگ</string>
+    <string name="wear_color_treatment_description_analogous">رنگ جلد و رنگ‌های همسایه‌اش</string>
+    <string name="wear_color_treatment_description_monochrome">رنگ جلد در سه تن</string>
+    <string name="wear_color_treatment_description_duotone">دو رنگ متفاوت از جلد</string>
+    <string name="wear_color_treatment_name_vivid">زنده</string>
+    <string name="wear_color_treatment_name_true_color">رنگ واقعی</string>
+    <string name="wear_color_treatment_name_subtle">ملایم</string>
+    <string name="wear_color_treatment_description_vivid">رنگ جلد با تمام قدرت</string>
+    <string name="wear_color_treatment_description_true_color">رنگ خود جلد، به همان عمقی که هست</string>
+    <string name="wear_color_treatment_description_subtle">تقریباً خاکستری، با ته‌رنگی از رنگ جلد</string>
     <string-array name="wear_volume_layout_entries">
         <item>قوس لبه (چپ)</item>
         <item>قوس لبه (بلند)</item>

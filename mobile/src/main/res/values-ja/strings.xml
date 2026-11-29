@@ -891,48 +891,30 @@
     <string name="setting_wear_normal_color_description">通常モードでタイトルのアクセント、進捗、音量、パネル、ミニボタンの装飾に使用する単一色を選択します</string>
     <string name="setting_wear_normal_color_multi">カラーパレットを使用</string>
     <string name="setting_wear_normal_color_multi_description">オンにすると、画面はメインカラーと2つの補助色を使用します。オフでは、アルバム固有の色または選択した色の1色だけをすべての場所で使用します。</string>
-    <string-array name="wear_color_treatment_entries">
-        <item>通常（選択した色）</item>
-        <item>彩度を下げる（柔らかなアルバム色）</item>
-        <item>エクスプレッシブ（アルバム全体のパレット）</item>
-        <item>補色（アルバム色＋反対色）</item>
-        <item>トライアド（アルバムの3色相）</item>
-        <item>類似色（隣接する色相）</item>
-        <item>モノクロ（1色相、3トーン）</item>
-        <item>デュオトーン（アルバム2色）</item>
-    </string-array>
-    <string-array name="wear_component_color_treatment_entries">
-        <item>ウォッチの処理に従う</item>
-        <item>通常（選択した色）</item>
-        <item>彩度を下げる（柔らかなアルバム色）</item>
-        <item>エクスプレッシブ（アルバム全体のパレット）</item>
-        <item>補色（アルバム色＋反対色）</item>
-        <item>トライアド（アルバムの3色相）</item>
-        <item>類似色（隣接する色相）</item>
-        <item>モノクロ（1色相、3トーン）</item>
-        <item>デュオトーン（アルバム2色）</item>
-    </string-array>
-    <string-array name="wear_component_color_treatment_values">
-        <item>follow</item>
-        <item>normal</item>
-        <item>desaturated</item>
-        <item>expressive</item>
-        <item>complementary</item>
-        <item>triadic</item>
-        <item>analogous</item>
-        <item>monochrome</item>
-        <item>duotone</item>
-    </string-array>
-    <string-array name="wear_color_treatment_values">
-        <item>normal</item>
-        <item>desaturated</item>
-        <item>expressive</item>
-        <item>complementary</item>
-        <item>triadic</item>
-        <item>analogous</item>
-        <item>monochrome</item>
-        <item>duotone</item>
-    </string-array>
+    <string name="wear_color_treatment_name_follow">ウォッチの処理に従う</string>
+    <string name="wear_color_treatment_name_normal">通常</string>
+    <string name="wear_color_treatment_name_desaturated">柔らかなアルバム色</string>
+    <string name="wear_color_treatment_name_expressive">アルバムのパレット</string>
+    <string name="wear_color_treatment_name_complementary">補色</string>
+    <string name="wear_color_treatment_name_triadic">トライアド</string>
+    <string name="wear_color_treatment_name_analogous">類似色</string>
+    <string name="wear_color_treatment_name_monochrome">モノクロ</string>
+    <string name="wear_color_treatment_name_duotone">デュオトーン</string>
+    <string name="wear_color_treatment_description_normal">選んだ1色をすべてに使用</string>
+    <string name="wear_color_treatment_description_desaturated">カバーの色をより柔らかく明るく</string>
+    <string name="wear_color_treatment_description_material_you">Android のメディアプレーヤーの配色</string>
+    <string name="wear_color_treatment_description_expressive">カバーの色をそのまま使用</string>
+    <string name="wear_color_treatment_description_complementary">カバーの色の反対色</string>
+    <string name="wear_color_treatment_description_triadic">色相環上で等間隔の3色</string>
+    <string name="wear_color_treatment_description_analogous">カバーの色とその隣の色</string>
+    <string name="wear_color_treatment_description_monochrome">カバーの色の3つのトーン</string>
+    <string name="wear_color_treatment_description_duotone">カバーから取った異なる2色</string>
+    <string name="wear_color_treatment_name_vivid">鮮やか</string>
+    <string name="wear_color_treatment_name_true_color">本来の色</string>
+    <string name="wear_color_treatment_name_subtle">控えめ</string>
+    <string name="wear_color_treatment_description_vivid">カバーの色を最大限の鮮やかさで</string>
+    <string name="wear_color_treatment_description_true_color">カバー本来の色を、その深みのまま</string>
+    <string name="wear_color_treatment_description_subtle">ほぼグレーに、カバーの色をほんのり</string>
     <string name="setting_wear_title_font_weight">タイトルの太さ</string>
     <string name="setting_wear_title_font_italic">タイトルを斜体にする</string>
     <string name="setting_wear_title_font_scale">タイトルサイズ</string>

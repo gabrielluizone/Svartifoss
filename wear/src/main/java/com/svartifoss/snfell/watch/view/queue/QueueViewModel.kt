@@ -2,11 +2,9 @@ package com.svartifoss.snfell.watch.view.queue
 
 import android.content.Context
 import android.graphics.Bitmap
-import androidx.core.graphics.ColorUtils
 import androidx.lifecycle.MediatorLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import androidx.palette.graphics.Palette
 import androidx.preference.PreferenceManager
 import com.svartifoss.snfell.common.AlbumAccentSource
 import com.svartifoss.snfell.common.AlbumArtSource
@@ -14,15 +12,14 @@ import com.svartifoss.snfell.common.CustomLists
 import com.svartifoss.snfell.common.QueuePosition
 import com.svartifoss.snfell.common.FaceScopedPreferences
 import com.svartifoss.snfell.common.MiscPreferences
+import com.svartifoss.snfell.common.PaletteTransforms
 import com.svartifoss.snfell.common.QueuePaging
-import com.svartifoss.snfell.common.SwatchInfo
 import com.svartifoss.snfell.common.ThemeAppearance
-import com.svartifoss.snfell.common.selectPrimaryAccent
 import com.svartifoss.snfell.watch.communication.CustomListWithBitmaps
 import com.svartifoss.snfell.watch.communication.PhoneConnection
 import com.svartifoss.snfell.watch.theme.WatchTheme
-import com.svartifoss.snfell.watch.theme.selectAlbumCompanionColors
 import com.svartifoss.snfell.watch.view.panel.AlbumPaletteCache
+import com.svartifoss.snfell.watch.view.panel.AlbumPaletteExtraction
 import com.svartifoss.snfell.watch.view.panel.PanelAppearanceResolver
 import com.svartifoss.snfell.watch.view.panel.PanelTriad
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -67,6 +64,11 @@ class QueueViewModel @Inject constructor(
             PanelAppearanceResolver.albumToneFallback(DEFAULT_QUEUE_ACCENT, .42f),
             PanelAppearanceResolver.albumToneFallback(DEFAULT_QUEUE_ACCENT, .68f))
 
+    /** Whether a Material You treatment will read the cover's Material seed - see
+     *  [PanelAppearanceResolver.materialSeedNeeded]. */
+    private val needMaterialSeed: Boolean =
+            PanelAppearanceResolver.materialSeedNeeded(prefs, appearanceContext)
+
     private val albumAccentSource: AlbumAccentSource = AlbumAccentSource.fromPreference(
             FaceScopedPreferences.getString(
                     prefs,
@@ -97,7 +99,7 @@ class QueueViewModel @Inject constructor(
      * for LiveData to dispatch the same Bitmap on the next main-loop turn.
      */
     private val cachedAccentTriad = AlbumPaletteCache
-            .get(artwork.value, albumAccentSource)
+            .get(artwork.value, albumAccentSource, needMaterialSeed)
             ?.let(::resolveAccent)
 
     private var latestList: CustomListWithBitmaps? = null
@@ -168,36 +170,18 @@ class QueueViewModel @Inject constructor(
 
     private fun deriveAccent(bitmap: Bitmap) {
         // The player has almost always extracted this very Bitmap already - see AlbumPaletteCache.
-        AlbumPaletteCache.get(bitmap, albumAccentSource)?.let { publishAccent(it); return }
+        AlbumPaletteCache.get(bitmap, albumAccentSource, needMaterialSeed)?.let {
+            publishAccent(it)
+            return
+        }
         viewModelScope.launch(Dispatchers.Default) {
-            val palette = Palette.from(bitmap).generate()
-            val preferredColors = listOfNotNull(
-                    palette.vibrantSwatch,
-                    palette.mutedSwatch,
-                    palette.lightVibrantSwatch,
-                    palette.darkVibrantSwatch,
-                    palette.lightMutedSwatch,
-                    palette.darkMutedSwatch,
-                    palette.dominantSwatch
-            ).map { it.rgb }.distinct()
-            // The shared selector, honouring the user's album-accent choice. This screen used to
+            // The shared extraction, honouring the user's album-accent choice. This screen used to
             // take the first named swatch outright, which is a fourth opinion about a question
             // AlbumAccentSelection exists to answer once: on a cover whose vibrant swatch is a
             // lens flare, the queue went red while the player stayed blue.
-            val primary = selectPrimaryAccent(
-                    palette.vibrantSwatch?.let { SwatchInfo(it.rgb, it.population) },
-                    palette.swatches.map { SwatchInfo(it.rgb, it.population) },
-                    albumAccentSource) ?: DEFAULT_QUEUE_ACCENT
-            val rankedAlbumColors = palette.swatches
-                    .sortedByDescending { it.population }
-                    .map { it.rgb }
-            // Named tonal swatches first, population-ranked raw swatches only as a fallback - see
-            // MainActivity.kt's palette extraction for why.
-            val companions = selectAlbumCompanionColors(primary, preferredColors + rankedAlbumColors)
-            val raw = PanelTriad(
-                    primary,
-                    companions.secondary ?: sameHueTone(primary, .42f),
-                    companions.tertiary ?: sameHueTone(primary, .68f))
+            val raw = AlbumPaletteExtraction.extract(
+                    bitmap, albumAccentSource, needMaterialSeed, DEFAULT_QUEUE_ACCENT)
+                    ?: return@launch
             AlbumPaletteCache.put(bitmap, albumAccentSource, raw)
             publishAccent(raw)
         }
@@ -228,13 +212,8 @@ class QueueViewModel @Inject constructor(
     }
 
     /** Monochromatic covers still get two readable tones without fabricating another hue. */
-    private fun sameHueTone(color: Int, lightness: Float): Int {
-        val hsl = FloatArray(3)
-        ColorUtils.colorToHSL(color, hsl)
-        hsl[1] = hsl[1].coerceIn(.25f, .82f)
-        hsl[2] = lightness
-        return ColorUtils.HSLToColor(hsl)
-    }
+    private fun sameHueTone(color: Int, lightness: Float): Int =
+            PaletteTransforms.sameHueTone(color, lightness)
 
     /**
      * Whether the phone is holding queue entries it hasn't sent yet, so the list should offer to

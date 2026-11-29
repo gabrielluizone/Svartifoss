@@ -5,83 +5,85 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import com.svartifoss.snfell.common.color.BackdropBand
+import com.svartifoss.snfell.common.color.Legibility
 
 /**
- * Pins the pure decision in [AdaptiveTextContrast]. The HSL round-trip in `adapt` delegates to
- * androidx ColorUtils and is exercised by the renderers, matching how [PaletteTransforms] is
- * tested.
+ * Pins [AdaptiveTextContrast], which is now pure end to end: the tone correction is
+ * [Legibility]'s, so `adapt` itself is tested rather than only the decision behind it.
  */
 class AdaptiveTextContrastTest {
 
     /** The case the feature exists for: a dark accent on a dark cover was unreadable. */
     @Test
     fun aDarkColourOnADarkBackgroundIsLifted() {
-        val adapted = AdaptiveTextContrast.adaptedLightness(lightness = 0.18f, backgroundLuminance = 0.06f)
-        assertTrue("expected a lift, got $adapted", adapted > 0.18f)
-        assertTrue(AdaptiveTextContrast.isLegibleAgainst(adapted, 0.06f))
+        val navy = 0xFF14213D.toInt()
+        val adapted = AdaptiveTextContrast.adapt(navy, 0.06f)
+        assertTrue(AdaptiveTextContrast.relativeLuminance(adapted) > 0.06f)
+        assertTrue(Legibility.ratioToLuminance(adapted, 0.06) >= AdaptiveTextContrast.TEXT_RATIO - 0.01)
     }
 
     /** The mirror case, which a fixed lightness floor could never handle. */
     @Test
     fun aPaleColourOnAPaleBackgroundIsDarkened() {
-        val adapted = AdaptiveTextContrast.adaptedLightness(lightness = 0.88f, backgroundLuminance = 0.92f)
-        assertTrue("expected a darkening, got $adapted", adapted < 0.88f)
-        assertTrue(AdaptiveTextContrast.isLegibleAgainst(adapted, 0.92f))
+        val pale = 0xFFE8E4C9.toInt()
+        val adapted = AdaptiveTextContrast.adapt(pale, 0.92f)
+        assertTrue(AdaptiveTextContrast.relativeLuminance(adapted) < 0.92f)
+        assertTrue(Legibility.ratioToLuminance(adapted, 0.92) >= AdaptiveTextContrast.TEXT_RATIO - 0.01)
     }
 
     /**
-     * The most important guarantee: a colour that already reads is returned untouched, so turning
-     * this on does not flatten every well-chosen accent into the same two lightnesses.
+     * The most important guarantee: a colour that already reads is returned untouched, so having
+     * this on does not flatten every well-chosen accent into the same two tones.
      */
     @Test
     fun anAlreadyLegibleColourIsLeftAlone() {
-        assertEquals(0.82f, AdaptiveTextContrast.adaptedLightness(0.82f, 0.05f), 1e-6f)
-        assertEquals(0.12f, AdaptiveTextContrast.adaptedLightness(0.12f, 0.95f), 1e-6f)
-        assertTrue(AdaptiveTextContrast.isLegibleAgainst(0.82f, 0.05f))
-        assertTrue(AdaptiveTextContrast.isLegibleAgainst(0.12f, 0.95f))
+        val lightAccent = 0xFFD0BCFF.toInt()
+        val darkAccent = 0xFF21005D.toInt()
+        assertEquals(lightAccent, AdaptiveTextContrast.adapt(lightAccent, 0.05f))
+        assertEquals(darkAccent, AdaptiveTextContrast.adapt(darkAccent, 0.95f))
+        assertTrue(AdaptiveTextContrast.isLegibleOver(lightAccent, BackdropBand.uniform(0.05f)))
+        assertTrue(AdaptiveTextContrast.isLegibleOver(darkAccent, BackdropBand.uniform(0.95f)))
     }
 
     @Test
     fun anIllegibleColourIsReportedAsSuch() {
-        assertFalse(AdaptiveTextContrast.isLegibleAgainst(0.18f, 0.06f))
-        assertFalse(AdaptiveTextContrast.isLegibleAgainst(0.88f, 0.92f))
+        assertFalse(AdaptiveTextContrast.isLegibleOver(0xFF14213D.toInt(), BackdropBand.uniform(0.06f)))
+        assertFalse(AdaptiveTextContrast.isLegibleOver(0xFFE8E4C9.toInt(), BackdropBand.uniform(0.92f)))
     }
 
-    /** Never pure black or white - the line has to stay recognisably the album's colour. */
+    /**
+     * The regression this rewrite is for. The old rule moved HSL lightness 0.42 away from the
+     * measured luminance, and for a yellow over a pale band that "cleared" it while reading 1.6:1.
+     */
     @Test
-    fun theResultStaysInsideTheLegibleBand() {
-        val onBlack = AdaptiveTextContrast.adaptedLightness(0f, 0f)
-        val onWhite = AdaptiveTextContrast.adaptedLightness(1f, 1f)
-        assertTrue(onBlack <= AdaptiveTextContrast.MAX_LIGHTNESS)
-        assertTrue(onWhite >= AdaptiveTextContrast.MIN_LIGHTNESS)
-        assertTrue(onBlack > 0f)
-        assertTrue(onWhite < 1f)
+    fun aYellowOverAPaleBandIsReallyDarkened() {
+        val yellow = 0xFFC2C200.toInt()
+        val adapted = AdaptiveTextContrast.adapt(yellow, 0.80f)
+        assertTrue(Legibility.ratioToLuminance(adapted, 0.80) >= AdaptiveTextContrast.TEXT_RATIO - 0.01)
     }
 
-    /** A background luminance from a corrupt/foreign source must not produce a NaN lightness. */
+    /** A background luminance from a corrupt/foreign source must not escape the colour range. */
     @Test
     fun outOfRangeInputsClampInsteadOfEscaping() {
-        val low = AdaptiveTextContrast.adaptedLightness(-2f, -3f)
-        val high = AdaptiveTextContrast.adaptedLightness(5f, 7f)
-        assertTrue(low in AdaptiveTextContrast.MIN_LIGHTNESS..AdaptiveTextContrast.MAX_LIGHTNESS)
-        assertTrue(high in AdaptiveTextContrast.MIN_LIGHTNESS..AdaptiveTextContrast.MAX_LIGHTNESS)
+        val low = AdaptiveTextContrast.adapt(0xFF336699.toInt(), -3f)
+        val high = AdaptiveTextContrast.adapt(0xFF336699.toInt(), 7f)
+        assertTrue(Legibility.ratioToLuminance(low, 0.0) >= AdaptiveTextContrast.TEXT_RATIO - 0.01)
+        assertTrue(Legibility.ratioToLuminance(high, 1.0) >= AdaptiveTextContrast.TEXT_RATIO - 0.01)
     }
 
-    /** Monotonic: a darker background never asks for darker text. */
+    /** Monotonic: a darker background never asks for darker light text. */
     @Test
     fun aDarkerBackgroundNeverAsksForDarkerText() {
-        var previous = AdaptiveTextContrast.adaptedLightness(0.5f, 0f)
-        var background = 0.05f
-        while (background < PIVOT_LIMIT) {
-            val current = AdaptiveTextContrast.adaptedLightness(0.5f, background)
+        val accent = 0xFF5A6B7C.toInt()
+        var previous = AdaptiveTextContrast.relativeLuminance(AdaptiveTextContrast.adapt(accent, 0f))
+        var background = 0.01f
+        while (background < 0.15f) {
+            val current = AdaptiveTextContrast.relativeLuminance(AdaptiveTextContrast.adapt(accent, background))
             assertTrue("regressed at background=$background", current >= previous - 1e-6f)
             previous = current
-            background += 0.05f
+            background += 0.01f
         }
-    }
-
-    private companion object {
-        const val PIVOT_LIMIT = AdaptiveTextContrast.PIVOT
     }
 
     // --- prefersDarkText: the solid-panel decision, see relativeLuminance ---
@@ -183,16 +185,31 @@ class AdaptiveTextContrastTest {
      */
     @Test
     fun `a pale cover behind a hidden backdrop lifts rather than darkens`() {
-        val onArtwork = AdaptiveTextContrast.adaptedLightness(
-                lightness = 0.55f,
-                backgroundLuminance = AdaptiveTextContrast.backdropLuminance(
-                        PlayerBackgroundStyle.COVER) { 0.82f }!!)
-        val onBlack = AdaptiveTextContrast.adaptedLightness(
-                lightness = 0.55f,
-                backgroundLuminance = AdaptiveTextContrast.backdropLuminance(
-                        PlayerBackgroundStyle.HIDDEN) { 0.82f }!!)
-        assertTrue("expected a darkening over pale artwork, got $onArtwork", onArtwork < 0.55f)
-        assertTrue("expected no darkening on black, got $onBlack", onBlack >= 0.55f)
-        assertTrue(AdaptiveTextContrast.isLegibleAgainst(onBlack, 0f))
+        val accent = 0xFF7A6A55.toInt()
+        val onArtwork = AdaptiveTextContrast.adapt(accent, AdaptiveTextContrast.backdropBand(
+                PlayerBackgroundStyle.COVER) { BackdropBand.uniform(0.82f) }!!)
+        val onBlack = AdaptiveTextContrast.adapt(accent, AdaptiveTextContrast.backdropBand(
+                PlayerBackgroundStyle.HIDDEN) { BackdropBand.uniform(0.82f) }!!)
+        assertTrue(
+                "expected a darkening over pale artwork",
+                AdaptiveTextContrast.relativeLuminance(onArtwork) <
+                        AdaptiveTextContrast.relativeLuminance(accent))
+        assertTrue(
+                "expected no darkening on black",
+                AdaptiveTextContrast.relativeLuminance(onBlack) >=
+                        AdaptiveTextContrast.relativeLuminance(accent))
+        assertTrue(Legibility.ratioToLuminance(onBlack, 0.0) >= AdaptiveTextContrast.TEXT_RATIO - 0.01)
+    }
+
+    @Test
+    fun `a hidden backdrop is a uniform band of its painted field`() {
+        var sampled = false
+        val band = AdaptiveTextContrast.backdropBand(PlayerBackgroundStyle.HIDDEN) {
+            sampled = true
+            BackdropBand.uniform(0.82f)
+        }!!
+        assertFalse(sampled)
+        assertTrue(band.isUniform)
+        assertEquals(AdaptiveTextContrast.HIDDEN_BACKDROP_LUMINANCE, band.mean, 1e-6f)
     }
 }

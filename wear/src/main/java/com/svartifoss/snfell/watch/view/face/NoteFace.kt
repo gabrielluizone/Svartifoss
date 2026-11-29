@@ -32,6 +32,7 @@ import com.svartifoss.snfell.common.ColorHarmony
 import com.svartifoss.snfell.common.CoverShape
 import com.svartifoss.snfell.common.RoundScreenText
 import com.svartifoss.snfell.common.TextBlockPosition
+import com.svartifoss.snfell.common.color.SchemeProvenance
 import com.svartifoss.snfell.watch.theme.WatchTheme
 import com.svartifoss.snfell.watch.view.compose.FaceClock
 
@@ -303,10 +304,11 @@ private const val NOTE_MAX_LINES = FaceGeometry.Note.MAX_LINES
  * too close to the artist's colour to read as a second colour, the same
  * [ColorHarmony.MIN_DUOTONE_HUE_GAP] gate the progress ring's gradient uses.
  *
- * **The slot is not legible as it arrives.** Only the harmony treatments build their companions at
- * [ColorHarmony.TERTIARY_LIGHTNESS]; Expressive and Desaturated pass the cover's *raw* swatches
- * through, whose lightness is whatever the artwork happened to contain - and on a dark album that
- * is near-black, which put the title one shade off invisible against this face's black backdrop.
+ * **The slot is not legible as it arrives.** The Material engine's treatments build their
+ * companions at an accent tone; the classic ones (Album palette, Soft album color) pass the cover's
+ * *raw* swatches through, whose lightness is whatever the artwork happened to contain - and on a
+ * dark album that is near-black, which put the title one shade off invisible against this face's
+ * black backdrop.
  * So it goes through [WatchTheme.accentForText], the same lightness floor every other album-derived
  * text on the watch is held to. Hue and saturation survive, so the line still reads as a colour out
  * of the cover rather than as white.
@@ -315,8 +317,10 @@ private const val NOTE_MAX_LINES = FaceGeometry.Note.MAX_LINES
  */
 @Composable
 private fun noteTitleColor(state: NowPlayingFaceState): Color {
+    // The cover's own colour, not the accent: a Material treatment puts every accent at the same
+    // tone, which would have read every cover as light and darkened the title on a dark one.
     val backdropIsDark = state.albumArtHidden ||
-            !AdaptiveTextContrast.prefersDarkText(state.accentColor)
+            !AdaptiveTextContrast.prefersDarkText(SchemeProvenance.coverColorOf(state.accentColor))
     if (!backdropIsDark) return titleTextColor(state, Color.Black.copy(alpha = .87f))
     val companion = state.tertiaryAccentColor
             .takeIf {

@@ -713,20 +713,9 @@ class MainActivity : WearCompanionPhoneActivity(),
         // Obsolete: Handled by playFabRunnable debounce
     }
 
-    private fun contrastIconColor(bgColor: Int): android.content.res.ColorStateList {
-        // Dark theme + desaturated accents: adjustColorForContrast floors the accent's lightness
-        // at 0.65, so every possible FAB background is light - but its luminance can still land
-        // just under the 0.35 threshold below (saturated blues/reds), picking a WHITE icon on a
-        // light pill. Skip the heuristic and always use the dark icon in that combination.
-        val prefs = PreferenceManager.getDefaultSharedPreferences(this)
-        if (isDarkThemeActive() && prefs.getBoolean("desaturated_color", true)) {
-            return android.content.res.ColorStateList.valueOf(android.graphics.Color.BLACK)
-        }
-
-        val luminance = androidx.core.graphics.ColorUtils.calculateLuminance(bgColor)
-        val iconColor = if (luminance > 0.35) android.graphics.Color.BLACK else android.graphics.Color.WHITE
-        return android.content.res.ColorStateList.valueOf(iconColor)
-    }
+    /** Black or white for an icon on the accent-filled FAB, whichever reads better on it. */
+    private fun contrastIconColor(bgColor: Int): android.content.res.ColorStateList =
+            android.content.res.ColorStateList.valueOf(LyraAccent.foregroundFor(bgColor))
 
     private fun applyAccentColor(color: Int) {
         // Persist the accent actually being displayed so standalone dialog activities
@@ -1294,31 +1283,8 @@ class MainActivity : WearCompanionPhoneActivity(),
      */
     fun currentAccentTextColor(): Int = accentTextColor(currentAccentColor())
 
-    private fun accentTextColor(accent: Int): Int {
-        val background = ContextCompat.getColor(this, R.color.lyra_background)
-        val opaqueAccent = ColorUtils.setAlphaComponent(accent, 255)
-        if (ColorUtils.calculateContrast(opaqueAccent, background) >= 4.5) {
-            return opaqueAccent
-        }
-
-        val target = if (ColorUtils.calculateLuminance(background) > 0.5) {
-            android.graphics.Color.BLACK
-        } else {
-            android.graphics.Color.WHITE
-        }
-        var low = 0f
-        var high = 1f
-        repeat(12) {
-            val amount = (low + high) / 2f
-            val candidate = ColorUtils.blendARGB(opaqueAccent, target, amount)
-            if (ColorUtils.calculateContrast(candidate, background) >= 4.5) {
-                high = amount
-            } else {
-                low = amount
-            }
-        }
-        return ColorUtils.blendARGB(opaqueAccent, target, high)
-    }
+    private fun accentTextColor(accent: Int): Int = LyraAccent.contrastSafe(
+            accent, ContextCompat.getColor(this, R.color.lyra_background), minimumContrast = 4.5)
 
     private fun applyAccentColorToViewTree(view: View, color: Int) {
         // Complex controls with stateful foreground/background pairs must recolor themselves as a

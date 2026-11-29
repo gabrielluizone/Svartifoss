@@ -9,6 +9,7 @@ import androidx.core.content.ContextCompat
 import androidx.core.graphics.ColorUtils
 import androidx.preference.PreferenceManager
 import com.svartifoss.snfell.R
+import com.svartifoss.snfell.common.color.Legibility
 import kotlin.math.pow
 import kotlin.math.roundToInt
 
@@ -101,35 +102,22 @@ internal object LyraContrast {
     const val BLACK: Int = -0x1000000
     const val WHITE: Int = -0x1
 
+    /**
+     * [rawAccent] at the nearest tone that reaches [minimumContrast] on [background], keeping its
+     * hue and chroma ([Legibility.on]) - the same correction the watch applies. It used to blend
+     * towards black or white in RGB, which reached the ratio by washing the colour out: a light
+     * album accent on the light theme came back as a muddy grey-brown rather than a deeper version
+     * of itself.
+     */
     fun contrastSafe(rawAccent: Int, background: Int, minimumContrast: Double): Int {
         require(minimumContrast in 1.0..21.0)
         val accent = opaque(rawAccent)
         val opaqueBackground = opaque(background)
         if (contrastRatio(accent, opaqueBackground) >= minimumContrast) return accent
-
-        val target = foregroundFor(opaqueBackground)
-        var low = 0f
-        var high = 1f
-        repeat(12) {
-            val amount = (low + high) / 2f
-            if (contrastRatio(blend(accent, target, amount), opaqueBackground) >= minimumContrast) {
-                high = amount
-            } else {
-                low = amount
-            }
-        }
-        return blend(accent, target, high)
+        return opaque(Legibility.on(accent, opaqueBackground, minimumContrast))
     }
 
-    fun foregroundFor(background: Int): Int {
-        val opaqueBackground = opaque(background)
-        return if (contrastRatio(BLACK, opaqueBackground) >=
-                contrastRatio(WHITE, opaqueBackground)) {
-            BLACK
-        } else {
-            WHITE
-        }
-    }
+    fun foregroundFor(background: Int): Int = Legibility.ink(opaque(background))
 
     fun contrastRatio(foreground: Int, background: Int): Double {
         val first = relativeLuminance(opaque(foreground))
@@ -155,15 +143,4 @@ internal object LyraContrast {
         }
     }
 
-    private fun blend(from: Int, to: Int, amount: Float): Int {
-        fun component(shift: Int): Int {
-            val start = (from ushr shift) and 0xff
-            val end = (to ushr shift) and 0xff
-            return (start + (end - start) * amount).roundToInt().coerceIn(0, 255)
-        }
-        return BLACK or
-                (component(16) shl 16) or
-                (component(8) shl 8) or
-                component(0)
-    }
 }

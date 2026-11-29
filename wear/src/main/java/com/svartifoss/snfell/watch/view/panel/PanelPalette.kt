@@ -30,8 +30,8 @@ import java.lang.ref.WeakReference
  * One entry, because the question is always about the cover playing right now. The Bitmap is held
  * weakly: a stale entry must never be the reason a cover cannot be collected on a watch.
  *
- * Deliberately not thread-safe. `Palette.generate` answers on the main thread and every reader is
- * a main-thread composition; synchronising would only hide a caller that wandered off.
+ * Deliberately not thread-safe. Extraction answers on the main thread and every reader is a
+ * main-thread composition; synchronising would only hide a caller that wandered off.
  */
 object AlbumPaletteCache {
 
@@ -46,9 +46,16 @@ object AlbumPaletteCache {
      * the primary, so the same cover legitimately has two different answers - the same reason
      * `MainActivity`'s own extraction guard carries `lastPaletteAccentSource`.
      */
-    fun get(art: Bitmap?, source: AlbumAccentSource): PanelTriad? {
+    fun get(
+            art: Bitmap?,
+            source: AlbumAccentSource,
+            needMaterialSeed: Boolean = false
+    ): PanelTriad? {
         if (art == null || art.isRecycled) return null
         if (artRef?.get() !== art || cachedSource != source) return null
+        // An answer extracted before anything asked for the Material seed is not an answer to a
+        // caller that needs one: the treatment would quietly seed from the Palette accent instead.
+        if (needMaterialSeed && cachedTriad?.materialSeed == null) return null
         return cachedTriad
     }
 
@@ -97,7 +104,10 @@ fun rememberPanelPalette(
                 PanelAppearanceResolver.albumToneFallback(themeAccent, .42f),
                 PanelAppearanceResolver.albumToneFallback(themeAccent, .68f))
     }
-    val seed = AlbumPaletteCache.get(albumArt, accentSource)
+    val needSeed = remember(prefs, appearanceContext) {
+        PanelAppearanceResolver.materialSeedNeeded(prefs, appearanceContext)
+    }
+    val seed = AlbumPaletteCache.get(albumArt, accentSource, needSeed)
 
     /** The album's own colours before any treatment - what the backdrop derives from. */
     var rawTriad by remember(albumArt, accentSource) {
@@ -116,7 +126,7 @@ fun rememberPanelPalette(
     LaunchedEffect(albumArt, accentSource) {
         // Already seeded above; asking again would re-run Palette for an answer we are showing.
         if (seed != null) return@LaunchedEffect
-        PanelAppearanceResolver.albumTriad(albumArt, accentSource, themeAccent) { raw ->
+        PanelAppearanceResolver.albumTriad(albumArt, accentSource, themeAccent, needSeed) { raw ->
             rawTriad = raw
             triad = PanelAppearanceResolver.surfaceTriad(
                     prefs, appearanceContext, surface, raw, themeAccent)

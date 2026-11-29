@@ -797,48 +797,30 @@
     <string name="setting_wear_color_treatment">Perlakuan warna jam tangan</string>
     <string name="setting_wear_normal_color">Warna normal</string>
     <string name="setting_wear_normal_color_description">Pilih warna tunggal yang digunakan oleh aksen judul, kemajuan, volume, panel, dan chrome tombol mini dalam mode Normal</string>
-    <string-array name="wear_color_treatment_entries">
-        <item>Normal (warna pilihan)</item>
-        <item>Desaturasi (warna album lembut)</item>
-        <item>Expressive (palet album penuh)</item>
-        <item>Komplementer (album + kebalikan)</item>
-        <item>Triadik (tiga rona album)</item>
-        <item>Analog (rona bertetangga)</item>
-        <item>Monokrom (satu rona, tiga nada)</item>
-        <item>Duoton (dua warna album)</item>
-    </string-array>
-    <string-array name="wear_component_color_treatment_entries">
-        <item>Ikuti perlakuan jam tangan</item>
-        <item>Normal (warna pilihan)</item>
-        <item>Desaturasi (warna album lembut)</item>
-        <item>Expressive (palet album penuh)</item>
-        <item>Komplementer (album + kebalikan)</item>
-        <item>Triadik (tiga rona album)</item>
-        <item>Analog (rona bertetangga)</item>
-        <item>Monokrom (satu rona, tiga nada)</item>
-        <item>Duoton (dua warna album)</item>
-    </string-array>
-    <string-array name="wear_component_color_treatment_values">
-        <item>follow</item>
-        <item>normal</item>
-        <item>desaturated</item>
-        <item>expressive</item>
-        <item>complementary</item>
-        <item>triadic</item>
-        <item>analogous</item>
-        <item>monochrome</item>
-        <item>duotone</item>
-    </string-array>
-    <string-array name="wear_color_treatment_values">
-        <item>normal</item>
-        <item>desaturated</item>
-        <item>expressive</item>
-        <item>complementary</item>
-        <item>triadic</item>
-        <item>analogous</item>
-        <item>monochrome</item>
-        <item>duotone</item>
-    </string-array>
+    <string name="wear_color_treatment_name_follow">Ikuti perlakuan jam tangan</string>
+    <string name="wear_color_treatment_name_normal">Normal</string>
+    <string name="wear_color_treatment_name_desaturated">Warna album lembut</string>
+    <string name="wear_color_treatment_name_expressive">Palet album</string>
+    <string name="wear_color_treatment_name_complementary">Komplementer</string>
+    <string name="wear_color_treatment_name_triadic">Triadik</string>
+    <string name="wear_color_treatment_name_analogous">Analog</string>
+    <string name="wear_color_treatment_name_monochrome">Monokrom</string>
+    <string name="wear_color_treatment_name_duotone">Duoton</string>
+    <string name="wear_color_treatment_description_normal">Satu warna pilihan, di mana saja</string>
+    <string name="wear_color_treatment_description_desaturated">Warna sampul, lebih lembut dan lebih terang</string>
+    <string name="wear_color_treatment_description_material_you">Warna pemutar media Android</string>
+    <string name="wear_color_treatment_description_expressive">Warna sampul apa adanya</string>
+    <string name="wear_color_treatment_description_complementary">Kebalikan dari warna sampul</string>
+    <string name="wear_color_treatment_description_triadic">Tiga warna berjarak sama di roda warna</string>
+    <string name="wear_color_treatment_description_analogous">Warna sampul dan warna tetangganya</string>
+    <string name="wear_color_treatment_description_monochrome">Warna sampul dalam tiga nada</string>
+    <string name="wear_color_treatment_description_duotone">Dua warna berbeda dari sampul</string>
+    <string name="wear_color_treatment_name_vivid">Menyala</string>
+    <string name="wear_color_treatment_name_true_color">Warna asli</string>
+    <string name="wear_color_treatment_name_subtle">Samar</string>
+    <string name="wear_color_treatment_description_vivid">Warna sampul dengan kekuatan penuh</string>
+    <string name="wear_color_treatment_description_true_color">Warna asli sampul, sepekat aslinya</string>
+    <string name="wear_color_treatment_description_subtle">Hampir abu-abu, dengan sedikit warna sampul</string>
     <string-array name="wear_volume_layout_entries">
         <item>Busur tepi (kiri)</item>
         <item>Busur tepi (tinggi)</item>

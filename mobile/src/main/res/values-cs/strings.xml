@@ -918,48 +918,30 @@ Pokud se s tím setkáváte, můžete touto možností dvojité stisknutí v amb
     <string name="setting_wear_normal_color_description">Zvolte jednu barvu používanou v režimu Normální pro akcenty názvu, průběh, hlasitost, panely a vzhled mini tlačítek</string>
     <string name="setting_wear_normal_color_multi">Použít barevnou paletu</string>
     <string name="setting_wear_normal_color_multi_description">Když je zapnuto, obrazovka používá hlavní barvu a dva podpůrné odstíny. Když je vypnuto, všude se používá jediná barva — vlastní barva alba nebo ta, kterou jste vybrali.</string>
-    <string-array name="wear_color_treatment_entries">
-        <item>Normální (zvolená barva)</item>
-        <item>Odsycená (jemná barva alba)</item>
-        <item>Expressive (celá paleta alba)</item>
-        <item>Doplňková (album + protilehlá)</item>
-        <item>Triadická (tři odstíny alba)</item>
-        <item>Analogická (sousední odstíny)</item>
-        <item>Monochromatická (jeden odstín, tři tóny)</item>
-        <item>Duotone (dvě barvy alba)</item>
-    </string-array>
-    <string-array name="wear_component_color_treatment_entries">
-        <item>Podle úpravy hodinek</item>
-        <item>Normální (zvolená barva)</item>
-        <item>Odsycená (jemná barva alba)</item>
-        <item>Expressive (celá paleta alba)</item>
-        <item>Doplňková (album + protilehlá)</item>
-        <item>Triadická (tři odstíny alba)</item>
-        <item>Analogická (sousední odstíny)</item>
-        <item>Monochromatická (jeden odstín, tři tóny)</item>
-        <item>Duotone (dvě barvy alba)</item>
-    </string-array>
-    <string-array name="wear_component_color_treatment_values">
-        <item>follow</item>
-        <item>normal</item>
-        <item>desaturated</item>
-        <item>expressive</item>
-        <item>complementary</item>
-        <item>triadic</item>
-        <item>analogous</item>
-        <item>monochrome</item>
-        <item>duotone</item>
-    </string-array>
-    <string-array name="wear_color_treatment_values">
-        <item>normal</item>
-        <item>desaturated</item>
-        <item>expressive</item>
-        <item>complementary</item>
-        <item>triadic</item>
-        <item>analogous</item>
-        <item>monochrome</item>
-        <item>duotone</item>
-    </string-array>
+    <string name="wear_color_treatment_name_follow">Podle úpravy hodinek</string>
+    <string name="wear_color_treatment_name_normal">Normální</string>
+    <string name="wear_color_treatment_name_desaturated">Jemná barva alba</string>
+    <string name="wear_color_treatment_name_expressive">Paleta alba</string>
+    <string name="wear_color_treatment_name_complementary">Doplňková</string>
+    <string name="wear_color_treatment_name_triadic">Triadická</string>
+    <string name="wear_color_treatment_name_analogous">Analogická</string>
+    <string name="wear_color_treatment_name_monochrome">Monochromatická</string>
+    <string name="wear_color_treatment_name_duotone">Duotone</string>
+    <string name="wear_color_treatment_description_normal">Jedna zvolená barva všude</string>
+    <string name="wear_color_treatment_description_desaturated">Barvy obalu, jemnější a světlejší</string>
+    <string name="wear_color_treatment_description_material_you">Barvy přehrávače médií v Androidu</string>
+    <string name="wear_color_treatment_description_expressive">Barvy obalu tak, jak jsou</string>
+    <string name="wear_color_treatment_description_complementary">Opak barvy obalu</string>
+    <string name="wear_color_treatment_description_triadic">Tři barvy rovnoměrně rozložené na barevném kruhu</string>
+    <string name="wear_color_treatment_description_analogous">Barva obalu a její sousední barvy</string>
+    <string name="wear_color_treatment_description_monochrome">Barva obalu ve třech tónech</string>
+    <string name="wear_color_treatment_description_duotone">Dvě různé barvy z obalu</string>
+    <string name="wear_color_treatment_name_vivid">Sytá</string>
+    <string name="wear_color_treatment_name_true_color">Věrná barva</string>
+    <string name="wear_color_treatment_name_subtle">Jemná</string>
+    <string name="wear_color_treatment_description_vivid">Barva obalu v plné síle</string>
+    <string name="wear_color_treatment_description_true_color">Vlastní barva obalu v její skutečné hloubce</string>
+    <string name="wear_color_treatment_description_subtle">Téměř šedá, s náznakem barvy obalu</string>
     <string name="setting_wear_title_font_weight">Tloušťka názvu</string>
     <string name="setting_wear_title_font_italic">Název kurzívou</string>
     <string name="setting_wear_title_font_scale">Velikost názvu</string>

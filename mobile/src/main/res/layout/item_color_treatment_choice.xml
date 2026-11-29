@@ -1,57 +1,60 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- One row of the ColorTreatmentPreference dialog: the option name plus three small swatches
-     (primary/secondary/tertiary) showing what that option's colors actually resolve to, so the
-     difference between e.g. Original and Expressive is visible without leaving the dialog. -->
+<!-- One row of the ColorTreatmentPreference dialog: the treatment's three colours as one disc (main
+     colour on top, the two companions below, as Android's wallpaper-colour options show a palette),
+     its name, and one line saying what it does. The selected row is filled with the accent in code,
+     so the highlight follows the colour on screen. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:orientation="horizontal"
+    android:layout_marginTop="2dp"
+    android:layout_marginBottom="2dp"
     android:gravity="center_vertical"
-    android:minHeight="52dp"
-    android:paddingStart="24dp"
-    android:paddingEnd="20dp"
-    android:paddingTop="4dp"
-    android:paddingBottom="4dp">
+    android:minHeight="64dp"
+    android:orientation="horizontal"
+    android:paddingStart="12dp"
+    android:paddingTop="8dp"
+    android:paddingEnd="12dp"
+    android:paddingBottom="8dp">
 
-    <TextView
-        android:id="@+id/choice_title"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_weight="1"
-        android:includeFontPadding="false"
-        android:textSize="16sp"
-        android:ellipsize="end"
-        android:maxLines="1"
-        android:fontFamily="@font/google_sans"
-        android:textColor="@color/lyra_on_surface" />
+    <ImageView
+        android:id="@+id/choice_swatch"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:importantForAccessibility="no" />
 
     <LinearLayout
-        android:layout_width="wrap_content"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:layout_marginStart="12dp"
-        android:layout_marginEnd="14dp"
-        android:importantForAccessibility="no">
+        android:layout_marginStart="16dp"
+        android:layout_weight="1"
+        android:orientation="vertical">
 
-        <ImageView
-            android:id="@+id/swatch_primary"
-            android:layout_width="14dp"
-            android:layout_height="14dp"
-            android:src="@drawable/color_dot_circle" />
+        <TextView
+            android:id="@+id/choice_title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:fontFamily="@font/google_sans"
+            android:includeFontPadding="false"
+            android:maxLines="1"
+            android:textColor="@color/lyra_on_surface"
+            android:textSize="16sp"
+            tools:text="Material You" />
 
-        <ImageView
-            android:id="@+id/swatch_secondary"
-            android:layout_width="14dp"
-            android:layout_height="14dp"
-            android:layout_marginStart="5dp"
-            android:src="@drawable/color_dot_circle" />
-
-        <ImageView
-            android:id="@+id/swatch_tertiary"
-            android:layout_width="14dp"
-            android:layout_height="14dp"
-            android:layout_marginStart="5dp"
-            android:src="@drawable/color_dot_circle" />
+        <TextView
+            android:id="@+id/choice_description"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="3dp"
+            android:ellipsize="end"
+            android:fontFamily="@font/google_sans"
+            android:includeFontPadding="false"
+            android:lineSpacingMultiplier="1.1"
+            android:maxLines="2"
+            android:textColor="@color/lyra_text_secondary"
+            android:textSize="13sp"
+            tools:text="The colors of Android's media player" />
 
     </LinearLayout>
 
@@ -59,7 +62,8 @@
         android:id="@+id/choice_check"
         android:layout_width="22dp"
         android:layout_height="22dp"
-        android:src="@drawable/ic_check_circle"
-        android:importantForAccessibility="no" />
+        android:layout_marginStart="12dp"
+        android:importantForAccessibility="no"
+        android:src="@drawable/ic_check_circle" />
 
 </LinearLayout>

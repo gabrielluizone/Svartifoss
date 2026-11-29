@@ -114,7 +114,8 @@ class ShortcutDetailActivity : ComponentActivity() {
         val themeAccent = PanelAppearanceResolver.parseHexColorOrNull(
                 Preferences.getString(prefs, MiscPreferences.WEAR_PHONE_ACCENT_COLOR))
                 ?: getColor(R.color.theme_accent)
-        val rawTriad = AlbumPaletteCache.get(phoneConnection.albumArt.value, accentSource)
+        val needSeed = PanelAppearanceResolver.materialSeedNeeded(prefs, appearance)
+        val rawTriad = AlbumPaletteCache.get(phoneConnection.albumArt.value, accentSource, needSeed)
                 ?: PanelTriad(
                         themeAccent,
                         PanelAppearanceResolver.albumToneFallback(themeAccent, .42f),
@@ -129,7 +130,8 @@ class ShortcutDetailActivity : ComponentActivity() {
             val playingArt by phoneConnection.albumArt.observeAsState()
             var displayedFallbackAccent by remember { mutableStateOf(Color(fallbackAccent)) }
             LaunchedEffect(playingArt, accentSource) {
-                PanelAppearanceResolver.albumTriad(playingArt, accentSource, themeAccent) { triad ->
+                PanelAppearanceResolver.albumTriad(
+                        playingArt, accentSource, themeAccent, needSeed) { triad ->
                     displayedFallbackAccent = Color(PanelAppearanceResolver.globalTriad(
                             prefs, appearance, triad, themeAccent).primary)
                 }

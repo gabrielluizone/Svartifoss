@@ -1173,27 +1173,30 @@
     <string name="setting_wear_normal_color_description">Normal mode मध्ये title accents, progress, volume, panels आणि mini-button chrome साठी वापरणारा एकच रंग निवडा</string>
     <string name="setting_wear_normal_color_multi">रंग palette वापरा</string>
     <string name="setting_wear_normal_color_multi_description">चालू असताना स्क्रीन एक मुख्य रंग आणि दोन पूरक टोन वापरते. बंद असताना सर्वत्र एकच रंग वापरला जातो — अल्बमचा स्वतःचा रंग किंवा तुम्ही निवडलेला.</string>
-    <string-array name="wear_color_treatment_entries">
-        <item>सामान्य (निवडलेला रंग)</item>
-        <item>असंतृप्त (मऊ अल्बम रंग)</item>
-        <item>Expressive (पूर्ण अल्बम palette)</item>
-        <item>पूरक (अल्बम + विरुद्ध)</item>
-        <item>Triadic (तीन अल्बम छटा)</item>
-        <item>Analogous (शेजारच्या छटा)</item>
-        <item>Monochrome (एक छटा, तीन टोन)</item>
-        <item>Duotone (दोन अल्बम रंग)</item>
-    </string-array>
-    <string-array name="wear_component_color_treatment_entries">
-        <item>घड्याळाच्या treatment चे अनुसरण करा</item>
-        <item>सामान्य (निवडलेला रंग)</item>
-        <item>असंतृप्त (मऊ अल्बम रंग)</item>
-        <item>Expressive (पूर्ण अल्बम palette)</item>
-        <item>पूरक (अल्बम + विरुद्ध)</item>
-        <item>Triadic (तीन अल्बम छटा)</item>
-        <item>Analogous (शेजारच्या छटा)</item>
-        <item>Monochrome (एक छटा, तीन टोन)</item>
-        <item>Duotone (दोन अल्बम रंग)</item>
-    </string-array>
+    <string name="wear_color_treatment_name_follow">घड्याळाच्या कलर ट्रीटमेंटचे अनुसरण करा</string>
+    <string name="wear_color_treatment_name_normal">सामान्य</string>
+    <string name="wear_color_treatment_name_desaturated">मऊ अल्बम रंग</string>
+    <string name="wear_color_treatment_name_expressive">अल्बम पॅलेट</string>
+    <string name="wear_color_treatment_name_complementary">पूरक</string>
+    <string name="wear_color_treatment_name_triadic">त्रिक</string>
+    <string name="wear_color_treatment_name_analogous">समीप</string>
+    <string name="wear_color_treatment_name_monochrome">एकरंगी</string>
+    <string name="wear_color_treatment_name_duotone">दुरंगी</string>
+    <string name="wear_color_treatment_description_normal">एक निवडलेला रंग, सगळीकडे</string>
+    <string name="wear_color_treatment_description_desaturated">कव्हरचे रंग, अधिक मऊ आणि फिकट</string>
+    <string name="wear_color_treatment_description_material_you">Android मीडिया प्लेअरचे रंग</string>
+    <string name="wear_color_treatment_description_expressive">कव्हरचे रंग जसे आहेत तसे</string>
+    <string name="wear_color_treatment_description_complementary">कव्हरच्या रंगाचा विरुद्ध रंग</string>
+    <string name="wear_color_treatment_description_triadic">रंगचक्रावर समान अंतरावरील तीन रंग</string>
+    <string name="wear_color_treatment_description_analogous">कव्हरचा रंग आणि त्याचे शेजारी रंग</string>
+    <string name="wear_color_treatment_description_monochrome">कव्हरचा रंग तीन छटांमध्ये</string>
+    <string name="wear_color_treatment_description_duotone">कव्हरमधील दोन वेगवेगळे रंग</string>
+    <string name="wear_color_treatment_name_vivid">ठळक</string>
+    <string name="wear_color_treatment_name_true_color">खरा रंग</string>
+    <string name="wear_color_treatment_name_subtle">सौम्य</string>
+    <string name="wear_color_treatment_description_vivid">कव्हरचा रंग पूर्ण तीव्रतेने</string>
+    <string name="wear_color_treatment_description_true_color">कव्हरचा स्वतःचा रंग, जितका गडद आहे तितकाच</string>
+    <string name="wear_color_treatment_description_subtle">जवळजवळ राखाडी, कव्हरच्या रंगाच्या हलक्या छटेसह</string>
     <string name="setting_wear_title_font_weight">शीर्षक वजन</string>
     <string name="setting_wear_title_font_italic">तिरपे शीर्षक</string>
     <string name="setting_wear_title_font_scale">शीर्षक आकार</string>

@@ -797,48 +797,30 @@
     <string name="setting_wear_color_treatment">手表颜色处理方式</string>
     <string name="setting_wear_normal_color">普通颜色</string>
     <string name="setting_wear_normal_color_description">选择「普通」模式下标题强调色、进度、音量、面板和迷你按钮外观所使用的单一颜色</string>
-    <string-array name="wear_color_treatment_entries">
-        <item>普通（所选颜色）</item>
-        <item>去饱和（柔和专辑色）</item>
-        <item>Expressive（完整专辑调色板）</item>
-        <item>互补色（专辑 + 对比色）</item>
-        <item>三色（专辑三种色相）</item>
-        <item>邻近色（相邻色相）</item>
-        <item>单色（一种色相，三个色调）</item>
-        <item>双色调（专辑两种颜色）</item>
-    </string-array>
-    <string-array name="wear_component_color_treatment_entries">
-        <item>跟随手表处理方式</item>
-        <item>普通（所选颜色）</item>
-        <item>去饱和（柔和专辑色）</item>
-        <item>Expressive（完整专辑调色板）</item>
-        <item>互补色（专辑 + 对比色）</item>
-        <item>三色（专辑三种色相）</item>
-        <item>邻近色（相邻色相）</item>
-        <item>单色（一种色相，三个色调）</item>
-        <item>双色调（专辑两种颜色）</item>
-    </string-array>
-    <string-array name="wear_component_color_treatment_values">
-        <item>follow</item>
-        <item>normal</item>
-        <item>desaturated</item>
-        <item>expressive</item>
-        <item>complementary</item>
-        <item>triadic</item>
-        <item>analogous</item>
-        <item>monochrome</item>
-        <item>duotone</item>
-    </string-array>
-    <string-array name="wear_color_treatment_values">
-        <item>normal</item>
-        <item>desaturated</item>
-        <item>expressive</item>
-        <item>complementary</item>
-        <item>triadic</item>
-        <item>analogous</item>
-        <item>monochrome</item>
-        <item>duotone</item>
-    </string-array>
+    <string name="wear_color_treatment_name_follow">跟随手表处理方式</string>
+    <string name="wear_color_treatment_name_normal">普通</string>
+    <string name="wear_color_treatment_name_desaturated">柔和专辑色</string>
+    <string name="wear_color_treatment_name_expressive">专辑调色板</string>
+    <string name="wear_color_treatment_name_complementary">互补色</string>
+    <string name="wear_color_treatment_name_triadic">三色</string>
+    <string name="wear_color_treatment_name_analogous">邻近色</string>
+    <string name="wear_color_treatment_name_monochrome">单色</string>
+    <string name="wear_color_treatment_name_duotone">双色调</string>
+    <string name="wear_color_treatment_description_normal">所选的一种颜色，用于所有地方</string>
+    <string name="wear_color_treatment_description_desaturated">封面颜色，更柔和、更明亮</string>
+    <string name="wear_color_treatment_description_material_you">Android 媒体播放器的配色</string>
+    <string name="wear_color_treatment_description_expressive">封面本来的颜色</string>
+    <string name="wear_color_treatment_description_complementary">封面颜色的对比色</string>
+    <string name="wear_color_treatment_description_triadic">色轮上等距分布的三种颜色</string>
+    <string name="wear_color_treatment_description_analogous">封面颜色及其相邻色</string>
+    <string name="wear_color_treatment_description_monochrome">封面颜色的三个色调</string>
+    <string name="wear_color_treatment_description_duotone">封面中两种不同的颜色</string>
+    <string name="wear_color_treatment_name_vivid">鲜艳</string>
+    <string name="wear_color_treatment_name_true_color">真实色彩</string>
+    <string name="wear_color_treatment_name_subtle">淡雅</string>
+    <string name="wear_color_treatment_description_vivid">以最饱满的方式呈现封面颜色</string>
+    <string name="wear_color_treatment_description_true_color">封面本来的颜色，保留其原有深度</string>
+    <string name="wear_color_treatment_description_subtle">近乎灰色，带一点封面的颜色</string>
     <string-array name="wear_volume_layout_entries">
         <item>边缘弧（左）</item>
         <item>边缘弧（高）</item>

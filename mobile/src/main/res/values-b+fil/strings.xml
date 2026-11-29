@@ -914,48 +914,30 @@ Kung nararanasan mo ito, maaari mong i-enable ang opsyong ito para tuluyang i-di
     <string name="setting_wear_normal_color_description">Piliin ang iisang kulay na ginagamit ng title accents, progress, volume, panels at mini-button chrome sa Normal mode</string>
     <string name="setting_wear_normal_color_multi">Gumamit ng color palette</string>
     <string name="setting_wear_normal_color_multi_description">Kapag on, gumagamit ang screen ng main color at dalawang supporting tone. Kapag off, iisang kulay ang ginagamit sa lahat — sariling kulay ng album o ang pinili mo.</string>
-    <string-array name="wear_color_treatment_entries">
-        <item>Normal (piniling kulay)</item>
-        <item>Desaturated (malambot na album color)</item>
-        <item>Expressive (buong album palette)</item>
-        <item>Complementary (album + kabaligtaran)</item>
-        <item>Triadic (tatlong album hue)</item>
-        <item>Analogous (magkakatabing hue)</item>
-        <item>Monochrome (isang hue, tatlong tone)</item>
-        <item>Duotone (dalawang album color)</item>
-    </string-array>
-    <string-array name="wear_component_color_treatment_entries">
-        <item>Sundin ang watch treatment</item>
-        <item>Normal (piniling kulay)</item>
-        <item>Desaturated (malambot na album color)</item>
-        <item>Expressive (buong album palette)</item>
-        <item>Complementary (album + kabaligtaran)</item>
-        <item>Triadic (tatlong album hue)</item>
-        <item>Analogous (magkakatabing hue)</item>
-        <item>Monochrome (isang hue, tatlong tone)</item>
-        <item>Duotone (dalawang album color)</item>
-    </string-array>
-    <string-array name="wear_component_color_treatment_values">
-        <item>follow</item>
-        <item>normal</item>
-        <item>desaturated</item>
-        <item>expressive</item>
-        <item>complementary</item>
-        <item>triadic</item>
-        <item>analogous</item>
-        <item>monochrome</item>
-        <item>duotone</item>
-    </string-array>
-    <string-array name="wear_color_treatment_values">
-        <item>normal</item>
-        <item>desaturated</item>
-        <item>expressive</item>
-        <item>complementary</item>
-        <item>triadic</item>
-        <item>analogous</item>
-        <item>monochrome</item>
-        <item>duotone</item>
-    </string-array>
+    <string name="wear_color_treatment_name_follow">Sundin ang color treatment ng relo</string>
+    <string name="wear_color_treatment_name_normal">Normal</string>
+    <string name="wear_color_treatment_name_desaturated">Malambot na kulay ng album</string>
+    <string name="wear_color_treatment_name_expressive">Palette ng album</string>
+    <string name="wear_color_treatment_name_complementary">Komplementaryo</string>
+    <string name="wear_color_treatment_name_triadic">Triadic</string>
+    <string name="wear_color_treatment_name_analogous">Analogous</string>
+    <string name="wear_color_treatment_name_monochrome">Monochrome</string>
+    <string name="wear_color_treatment_name_duotone">Duotone</string>
+    <string name="wear_color_treatment_description_normal">Isang piniling kulay, saanman</string>
+    <string name="wear_color_treatment_description_desaturated">Mga kulay ng cover, mas malambot at mas maliwanag</string>
+    <string name="wear_color_treatment_description_material_you">Ang mga kulay ng media player ng Android</string>
+    <string name="wear_color_treatment_description_expressive">Ang mga kulay ng cover kung ano sila</string>
+    <string name="wear_color_treatment_description_complementary">Ang kabaligtaran ng kulay ng cover</string>
+    <string name="wear_color_treatment_description_triadic">Tatlong kulay na pantay ang layo sa color wheel</string>
+    <string name="wear_color_treatment_description_analogous">Ang kulay ng cover at ang mga katabi nito</string>
+    <string name="wear_color_treatment_description_monochrome">Ang kulay ng cover sa tatlong tono</string>
+    <string name="wear_color_treatment_description_duotone">Dalawang magkaibang kulay mula sa cover</string>
+    <string name="wear_color_treatment_name_vivid">Matingkad</string>
+    <string name="wear_color_treatment_name_true_color">Tunay na kulay</string>
+    <string name="wear_color_treatment_name_subtle">Banayad</string>
+    <string name="wear_color_treatment_description_vivid">Ang kulay ng cover sa buong lakas</string>
+    <string name="wear_color_treatment_description_true_color">Ang sariling kulay ng cover, kasinlalim nito</string>
+    <string name="wear_color_treatment_description_subtle">Halos kulay abo, may bahid ng kulay ng cover</string>
     <string name="setting_wear_title_font_weight">Weight ng title</string>
     <string name="setting_wear_title_font_italic">Italic na title</string>
     <string name="setting_wear_title_font_scale">Laki ng title</string>

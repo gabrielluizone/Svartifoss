@@ -895,48 +895,30 @@
     <string name="setting_wear_normal_color_description">Изаберите једну боју која се у Нормалном режиму користи за акценте наслова, напредак, јачину звука, панеле и украсе мини дугмади</string>
     <string name="setting_wear_normal_color_multi">Користи палету боја</string>
     <string name="setting_wear_normal_color_multi_description">Када је укључено, екран користи главну боју и два помоћна тона. Када је искључено, свуда се користи једна боја — боја самог албума или она коју сте изабрали.</string>
-    <string-array name="wear_color_treatment_entries">
-        <item>Нормално (изабрана боја)</item>
-        <item>Незасићено (мека боја албума)</item>
-        <item>Експресивно (цела палета албума)</item>
-        <item>Комплементарно (албум + супротна)</item>
-        <item>Тријадно (три нијансе албума)</item>
-        <item>Аналогно (суседне нијансе)</item>
-        <item>Монохроматски (једна нијанса, три тона)</item>
-        <item>Двотонско (две боје албума)</item>
-    </string-array>
-    <string-array name="wear_component_color_treatment_entries">
-        <item>Прати обраду сата</item>
-        <item>Нормално (изабрана боја)</item>
-        <item>Незасићено (мека боја албума)</item>
-        <item>Експресивно (цела палета албума)</item>
-        <item>Комплементарно (албум + супротна)</item>
-        <item>Тријадно (три нијансе албума)</item>
-        <item>Аналогно (суседне нијансе)</item>
-        <item>Монохроматски (једна нијанса, три тона)</item>
-        <item>Двотонско (две боје албума)</item>
-    </string-array>
-    <string-array name="wear_component_color_treatment_values">
-        <item>follow</item>
-        <item>normal</item>
-        <item>desaturated</item>
-        <item>expressive</item>
-        <item>complementary</item>
-        <item>triadic</item>
-        <item>analogous</item>
-        <item>monochrome</item>
-        <item>duotone</item>
-    </string-array>
-    <string-array name="wear_color_treatment_values">
-        <item>normal</item>
-        <item>desaturated</item>
-        <item>expressive</item>
-        <item>complementary</item>
-        <item>triadic</item>
-        <item>analogous</item>
-        <item>monochrome</item>
-        <item>duotone</item>
-    </string-array>
+    <string name="wear_color_treatment_name_follow">Прати обраду сата</string>
+    <string name="wear_color_treatment_name_normal">Нормално</string>
+    <string name="wear_color_treatment_name_desaturated">Мека боја албума</string>
+    <string name="wear_color_treatment_name_expressive">Палета албума</string>
+    <string name="wear_color_treatment_name_complementary">Комплементарно</string>
+    <string name="wear_color_treatment_name_triadic">Тријадно</string>
+    <string name="wear_color_treatment_name_analogous">Аналогно</string>
+    <string name="wear_color_treatment_name_monochrome">Монохроматски</string>
+    <string name="wear_color_treatment_name_duotone">Двотонско</string>
+    <string name="wear_color_treatment_description_normal">Једна изабрана боја, свуда</string>
+    <string name="wear_color_treatment_description_desaturated">Боје омота, мекше и светлије</string>
+    <string name="wear_color_treatment_description_material_you">Боје Android медија плејера</string>
+    <string name="wear_color_treatment_description_expressive">Боје омота какве јесу</string>
+    <string name="wear_color_treatment_description_complementary">Супротност боје омота</string>
+    <string name="wear_color_treatment_description_triadic">Три боје на једнаком растојању на кругу боја</string>
+    <string name="wear_color_treatment_description_analogous">Боја омота и њене суседне боје</string>
+    <string name="wear_color_treatment_description_monochrome">Боја омота у три тона</string>
+    <string name="wear_color_treatment_description_duotone">Две различите боје са омота</string>
+    <string name="wear_color_treatment_name_vivid">Јарки</string>
+    <string name="wear_color_treatment_name_true_color">Права боја</string>
+    <string name="wear_color_treatment_name_subtle">Суптилан</string>
+    <string name="wear_color_treatment_description_vivid">Боја омота пуном снагом</string>
+    <string name="wear_color_treatment_description_true_color">Сопствена боја омота, дубока колико јесте</string>
+    <string name="wear_color_treatment_description_subtle">Скоро сива, са примесом боје омота</string>
     <string name="setting_wear_title_font_weight">Тежина наслова</string>
     <string name="setting_wear_title_font_italic">Курзивни наслов</string>
     <string name="setting_wear_title_font_scale">Величина наслова</string>

@@ -8,7 +8,6 @@ import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.Observer
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import androidx.palette.graphics.Palette
 import androidx.preference.PreferenceManager
 import com.svartifoss.snfell.common.AdaptiveTextContrast
 import com.svartifoss.snfell.common.AlbumAccentSource
@@ -17,14 +16,12 @@ import com.svartifoss.snfell.common.FaceScopedPreferences
 import com.svartifoss.snfell.common.LyricLine
 import com.svartifoss.snfell.common.MiscPreferences
 import com.svartifoss.snfell.common.SurfaceColorTreatment
-import com.svartifoss.snfell.common.SwatchInfo
 import com.svartifoss.snfell.common.ThemeAppearance
-import com.svartifoss.snfell.common.selectPrimaryAccent
 import com.svartifoss.snfell.proto.MusicState
 import com.svartifoss.snfell.watch.communication.PhoneConnection
 import com.svartifoss.snfell.watch.theme.WatchTheme
-import com.svartifoss.snfell.watch.theme.selectAlbumCompanionColors
 import com.svartifoss.snfell.watch.view.panel.AlbumPaletteCache
+import com.svartifoss.snfell.watch.view.panel.AlbumPaletteExtraction
 import com.svartifoss.snfell.watch.view.panel.PanelAppearanceResolver
 import com.svartifoss.snfell.watch.view.panel.PanelTriad
 import com.matejdro.wearutils.lifecycle.Resource
@@ -105,6 +102,11 @@ class LyricsViewModel @Inject constructor(
      * for one visit, so re-reading them per frame would buy nothing.
      */
     private val appearanceContext = ThemeAppearance.resolve(prefs)
+
+    /** Whether a Material You treatment will read the cover's Material seed - see
+     *  [PanelAppearanceResolver.materialSeedNeeded]. */
+    private val needMaterialSeed: Boolean =
+            PanelAppearanceResolver.materialSeedNeeded(prefs, appearanceContext)
 
     private val albumAccentSource: AlbumAccentSource = AlbumAccentSource.fromPreference(
             FaceScopedPreferences.getString(
@@ -245,40 +247,16 @@ class LyricsViewModel @Inject constructor(
         // The player has almost always extracted this very Bitmap already. Reusing its answer is
         // not only cheaper, it is what puts the right colour on the *first* frame - see
         // AlbumPaletteCache, which exists for the same flash on the Volume and Progress screens.
-        AlbumPaletteCache.get(bitmap, albumAccentSource)?.let { cached ->
+        AlbumPaletteCache.get(bitmap, albumAccentSource, needMaterialSeed)?.let { cached ->
             publishAccent(cached)
             return
         }
         viewModelScope.launch(Dispatchers.Default) {
-            val palette = Palette.from(bitmap).generate()
-            val swatches = palette.swatches.map { SwatchInfo(it.rgb, it.population) }
-            // The shared selector, honouring the user's album-accent choice, so this screen picks
-            // the same colour the player does rather than a fourth opinion of its own.
-            val primary = selectPrimaryAccent(
-                    palette.vibrantSwatch?.let { SwatchInfo(it.rgb, it.population) },
-                    swatches,
-                    albumAccentSource)
-            // null means the cover carried no colour information; keep whatever is showing.
-            if (primary == null) return@launch
-            // Named tonal swatches first, population-ranked raw swatches only as a fallback -
-            // the ordering MainActivity and the queue both use.
-            val ranked = listOfNotNull(
-                    palette.vibrantSwatch,
-                    palette.mutedSwatch,
-                    palette.lightVibrantSwatch,
-                    palette.darkVibrantSwatch,
-                    palette.lightMutedSwatch,
-                    palette.darkMutedSwatch,
-                    palette.dominantSwatch
-            ).map { it.rgb } +
-                    swatches.sortedByDescending { it.population }.map { it.rgb }
-            val companions = selectAlbumCompanionColors(primary, ranked)
-            val raw = PanelTriad(
-                    primary,
-                    companions.secondary
-                            ?: PanelAppearanceResolver.albumToneFallback(primary, .42f),
-                    companions.tertiary
-                            ?: PanelAppearanceResolver.albumToneFallback(primary, .68f))
+            // The shared extraction, honouring the user's album-accent choice, so this screen picks
+            // the same colour the player does rather than a fourth opinion of its own. Null means
+            // the cover carried no colour information; keep whatever is showing.
+            val raw = AlbumPaletteExtraction.extract(bitmap, albumAccentSource, needMaterialSeed)
+                    ?: return@launch
             AlbumPaletteCache.put(bitmap, albumAccentSource, raw)
             postAccent(raw)
         }

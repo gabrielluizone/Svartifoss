@@ -21,7 +21,78 @@ export const MINIMUM_APP_VERSION = "4.3";
  * MINIMUM_APP_VERSION; add the old value here whenever that constant moves, or every theme
  * published before the move fails validation and the whole publishing run stops.
  */
-export const PUBLISHED_APP_VERSIONS = Object.freeze(["4.0", MINIMUM_APP_VERSION]);
+export const PUBLISHED_APP_VERSIONS = Object.freeze([
+    "4.0",
+    MINIMUM_APP_VERSION,
+    ...Object.keys(valueMinimumAppVersions()),
+]);
+
+/**
+ * Values a picker gained after MINIMUM_APP_VERSION, by the first app version that can read them.
+ *
+ * A new *setting* moves MINIMUM_APP_VERSION, because every published profile is materialized with
+ * every setting. A new *value* of an existing setting does not: a theme that leaves it unused
+ * installs on every app the vocabulary already reached. A theme that uses one does not install on
+ * an older app at all - that app's own copy of the constraints refuses the unknown value and the
+ * install fails, after the gallery has offered it - so such a theme is published under the version
+ * that ships the value (minimumAppVersionForSettings), and the gallery says "requires a newer app"
+ * instead. Keyed by version, then by the constraints asset's value-set names.
+ */
+export const VALUE_MINIMUM_APP_VERSIONS = valueMinimumAppVersions();
+
+function valueMinimumAppVersions() {
+    const colourTreatments442 = Object.freeze(["material_you", "vivid", "true_color", "subtle"]);
+    return Object.freeze({
+        "4.4.2": Object.freeze({
+            colorTreatment: colourTreatments442,
+            componentColorTreatment: colourTreatments442,
+            titleColorMode: colourTreatments442,
+        }),
+    });
+}
+
+/** Dotted numeric app versions compared part by part ("4.4.2" > "4.4" > "4.3"). */
+export function compareAppVersions(a, b) {
+    const left = String(a).split(".").map((part) => Number.parseInt(part, 10) || 0);
+    const right = String(b).split(".").map((part) => Number.parseInt(part, 10) || 0);
+    for (let index = 0; index < Math.max(left.length, right.length); index += 1) {
+        const difference = (left[index] ?? 0) - (right[index] ?? 0);
+        if (difference !== 0) return Math.sign(difference);
+    }
+    return 0;
+}
+
+/**
+ * The newest app version that introduced a value [settings] uses, or null when it uses none of
+ * the values listed in VALUE_MINIMUM_APP_VERSIONS.
+ */
+export function appVersionRequiredByValues(settings) {
+    let version = null;
+    if (typeof settings !== "object" || settings === null) return version;
+    for (const [key, setting] of Object.entries(settings)) {
+        const valueSet = COMMUNITY_THEME_CONSTRAINTS.settings[key]?.valueSet;
+        if (typeof valueSet !== "string") continue;
+        const value = setting?.value;
+        for (const [candidate, sets] of Object.entries(VALUE_MINIMUM_APP_VERSIONS)) {
+            if ((sets[valueSet] ?? []).includes(value) &&
+                    (version === null || compareAppVersions(candidate, version) > 0)) {
+                version = candidate;
+            }
+        }
+    }
+    return version;
+}
+
+/**
+ * The least app version that can install a newly published profile holding [settings]:
+ * MINIMUM_APP_VERSION, or the version that introduced a value it uses if that is newer.
+ */
+export function minimumAppVersionForSettings(settings) {
+    const required = appVersionRequiredByValues(settings);
+    return required !== null && compareAppVersions(required, MINIMUM_APP_VERSION) > 0
+        ? required
+        : MINIMUM_APP_VERSION;
+}
 
 export const MAX_PUBLIC_TEXT_LENGTH = 48;
 export const MAX_SETTING_TEXT_LENGTH = 128;
@@ -725,7 +796,7 @@ const DEFAULT_VALUES = Object.freeze({
     wear_aod_show_track_info: true,
     wear_aod_show_transport: true,
     wear_aod_style: "follow",
-    wear_artist_adaptive_contrast: false,
+    wear_artist_adaptive_contrast: true,
     wear_artist_color_mode: "follow",
     wear_artist_color_modifier: "follow",
     wear_artist_custom_color: "",
@@ -748,7 +819,7 @@ const DEFAULT_VALUES = Object.freeze({
     wear_chat_cover_shape: "circle",
     wear_chat_show_cover: true,
     wear_classic_icons_visible: true,
-    wear_clock_adaptive_contrast: false,
+    wear_clock_adaptive_contrast: true,
     wear_clock_color_mode: "white",
     wear_clock_color_modifier: "follow",
     wear_clock_custom_color: "",
@@ -865,7 +936,7 @@ const DEFAULT_VALUES = Object.freeze({
     wear_source_icon_opacity: 100,
     wear_source_icon_scale: 100,
     wear_split_panel: "blur",
-    wear_title_adaptive_contrast: false,
+    wear_title_adaptive_contrast: true,
     wear_title_color_mode: "face",
     wear_title_color_modifier: "follow",
     wear_title_custom_color: "",

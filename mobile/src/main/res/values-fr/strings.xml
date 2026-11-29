@@ -914,48 +914,30 @@ Si cela vous arrive, vous pouvez activer cette option pour désactiver complète
     <string name="setting_wear_normal_color_description">Choisissez la couleur unique utilisée par les accents du titre, la progression, le volume, les panneaux et l’habillage des mini-boutons en mode Normal</string>
     <string name="setting_wear_normal_color_multi">Utiliser une palette de couleurs</string>
     <string name="setting_wear_normal_color_multi_description">Lorsqu’elle est activée, l’écran utilise une couleur principale et deux tons complémentaires. Lorsqu’elle est désactivée, une seule couleur est utilisée partout — celle de l’album ou celle que vous avez choisie.</string>
-    <string-array name="wear_color_treatment_entries">
-        <item>Normal (couleur choisie)</item>
-        <item>Désaturé (couleur douce de l’album)</item>
-        <item>Expressif (palette complète de l’album)</item>
-        <item>Complémentaire (album + opposée)</item>
-        <item>Triadique (trois teintes de l’album)</item>
-        <item>Analogue (teintes voisines)</item>
-        <item>Monochrome (une teinte, trois tons)</item>
-        <item>Duotone (deux couleurs de l’album)</item>
-    </string-array>
-    <string-array name="wear_component_color_treatment_entries">
-        <item>Suivre le traitement de la montre</item>
-        <item>Normal (couleur choisie)</item>
-        <item>Désaturé (couleur douce de l’album)</item>
-        <item>Expressif (palette complète de l’album)</item>
-        <item>Complémentaire (album + opposée)</item>
-        <item>Triadique (trois teintes de l’album)</item>
-        <item>Analogue (teintes voisines)</item>
-        <item>Monochrome (une teinte, trois tons)</item>
-        <item>Duotone (deux couleurs de l’album)</item>
-    </string-array>
-    <string-array name="wear_component_color_treatment_values">
-        <item>follow</item>
-        <item>normal</item>
-        <item>desaturated</item>
-        <item>expressive</item>
-        <item>complementary</item>
-        <item>triadic</item>
-        <item>analogous</item>
-        <item>monochrome</item>
-        <item>duotone</item>
-    </string-array>
-    <string-array name="wear_color_treatment_values">
-        <item>normal</item>
-        <item>desaturated</item>
-        <item>expressive</item>
-        <item>complementary</item>
-        <item>triadic</item>
-        <item>analogous</item>
-        <item>monochrome</item>
-        <item>duotone</item>
-    </string-array>
+    <string name="wear_color_treatment_name_follow">Suivre le traitement de la montre</string>
+    <string name="wear_color_treatment_name_normal">Normal</string>
+    <string name="wear_color_treatment_name_desaturated">Couleur douce de l’album</string>
+    <string name="wear_color_treatment_name_expressive">Palette de l’album</string>
+    <string name="wear_color_treatment_name_complementary">Complémentaire</string>
+    <string name="wear_color_treatment_name_triadic">Triadique</string>
+    <string name="wear_color_treatment_name_analogous">Analogue</string>
+    <string name="wear_color_treatment_name_monochrome">Monochrome</string>
+    <string name="wear_color_treatment_name_duotone">Duotone</string>
+    <string name="wear_color_treatment_description_normal">Une seule couleur choisie, partout</string>
+    <string name="wear_color_treatment_description_desaturated">Les couleurs de la pochette, plus douces et plus claires</string>
+    <string name="wear_color_treatment_description_material_you">Les couleurs du lecteur multimédia d’Android</string>
+    <string name="wear_color_treatment_description_expressive">Les couleurs de la pochette telles quelles</string>
+    <string name="wear_color_treatment_description_complementary">L’opposé de la couleur de la pochette</string>
+    <string name="wear_color_treatment_description_triadic">Trois couleurs régulièrement espacées sur le cercle chromatique</string>
+    <string name="wear_color_treatment_description_analogous">La couleur de la pochette et ses voisines</string>
+    <string name="wear_color_treatment_description_monochrome">La couleur de la pochette en trois tons</string>
+    <string name="wear_color_treatment_description_duotone">Deux couleurs différentes de la pochette</string>
+    <string name="wear_color_treatment_name_vivid">Vif</string>
+    <string name="wear_color_treatment_name_true_color">Couleur fidèle</string>
+    <string name="wear_color_treatment_name_subtle">Subtil</string>
+    <string name="wear_color_treatment_description_vivid">La couleur de la pochette dans toute sa force</string>
+    <string name="wear_color_treatment_description_true_color">La couleur propre de la pochette, aussi profonde qu’elle l’est</string>
+    <string name="wear_color_treatment_description_subtle">Presque gris, avec une touche de la couleur de la pochette</string>
     <string name="setting_wear_title_font_weight">Graisse du titre</string>
     <string name="setting_wear_title_font_italic">Titre en italique</string>
     <string name="setting_wear_title_font_scale">Taille du titre</string>

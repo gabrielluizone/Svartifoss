@@ -912,48 +912,30 @@ Nếu gặp tình trạng này, bạn có thể bật tùy chọn để tắt ho
     <string name="setting_wear_normal_color_description">Chọn một màu duy nhất dùng cho màu nhấn tiêu đề, tiến trình, âm lượng, bảng và phần trang trí nút mini ở chế độ Bình thường</string>
     <string name="setting_wear_normal_color_multi">Dùng bảng màu</string>
     <string name="setting_wear_normal_color_multi_description">Khi bật, màn hình dùng một màu chính cộng hai tông hỗ trợ. Khi tắt, một màu duy nhất được dùng khắp nơi — màu riêng của album hoặc màu bạn chọn.</string>
-    <string-array name="wear_color_treatment_entries">
-        <item>Bình thường (màu đã chọn)</item>
-        <item>Giảm bão hòa (màu album dịu)</item>
-        <item>Biểu cảm (toàn bộ bảng màu album)</item>
-        <item>Bổ sung (album + màu đối diện)</item>
-        <item>Bộ ba (ba sắc album)</item>
-        <item>Tương đồng (các sắc liền kề)</item>
-        <item>Đơn sắc (một sắc, ba tông)</item>
-        <item>Duotone (hai màu album)</item>
-    </string-array>
-    <string-array name="wear_component_color_treatment_entries">
-        <item>Theo xử lý đồng hồ</item>
-        <item>Bình thường (màu đã chọn)</item>
-        <item>Giảm bão hòa (màu album dịu)</item>
-        <item>Biểu cảm (toàn bộ bảng màu album)</item>
-        <item>Bổ sung (album + màu đối diện)</item>
-        <item>Bộ ba (ba sắc album)</item>
-        <item>Tương đồng (các sắc liền kề)</item>
-        <item>Đơn sắc (một sắc, ba tông)</item>
-        <item>Duotone (hai màu album)</item>
-    </string-array>
-    <string-array name="wear_component_color_treatment_values">
-        <item>follow</item>
-        <item>normal</item>
-        <item>desaturated</item>
-        <item>expressive</item>
-        <item>complementary</item>
-        <item>triadic</item>
-        <item>analogous</item>
-        <item>monochrome</item>
-        <item>duotone</item>
-    </string-array>
-    <string-array name="wear_color_treatment_values">
-        <item>normal</item>
-        <item>desaturated</item>
-        <item>expressive</item>
-        <item>complementary</item>
-        <item>triadic</item>
-        <item>analogous</item>
-        <item>monochrome</item>
-        <item>duotone</item>
-    </string-array>
+    <string name="wear_color_treatment_name_follow">Theo xử lý đồng hồ</string>
+    <string name="wear_color_treatment_name_normal">Bình thường</string>
+    <string name="wear_color_treatment_name_desaturated">Màu album dịu</string>
+    <string name="wear_color_treatment_name_expressive">Bảng màu album</string>
+    <string name="wear_color_treatment_name_complementary">Bổ sung</string>
+    <string name="wear_color_treatment_name_triadic">Bộ ba</string>
+    <string name="wear_color_treatment_name_analogous">Tương đồng</string>
+    <string name="wear_color_treatment_name_monochrome">Đơn sắc</string>
+    <string name="wear_color_treatment_name_duotone">Duotone</string>
+    <string name="wear_color_treatment_description_normal">Một màu được chọn, dùng ở mọi nơi</string>
+    <string name="wear_color_treatment_description_desaturated">Màu của bìa, dịu và sáng hơn</string>
+    <string name="wear_color_treatment_description_material_you">Màu của trình phát đa phương tiện Android</string>
+    <string name="wear_color_treatment_description_expressive">Màu của bìa giữ nguyên</string>
+    <string name="wear_color_treatment_description_complementary">Màu đối lập với màu bìa</string>
+    <string name="wear_color_treatment_description_triadic">Ba màu cách đều trên bánh xe màu</string>
+    <string name="wear_color_treatment_description_analogous">Màu bìa và các màu lân cận</string>
+    <string name="wear_color_treatment_description_monochrome">Màu bìa với ba tông</string>
+    <string name="wear_color_treatment_description_duotone">Hai màu khác nhau từ bìa</string>
+    <string name="wear_color_treatment_name_vivid">Rực rỡ</string>
+    <string name="wear_color_treatment_name_true_color">Màu thật</string>
+    <string name="wear_color_treatment_name_subtle">Tinh tế</string>
+    <string name="wear_color_treatment_description_vivid">Màu bìa ở mức mạnh nhất</string>
+    <string name="wear_color_treatment_description_true_color">Màu của chính bìa, đậm đúng như vốn có</string>
+    <string name="wear_color_treatment_description_subtle">Gần như xám, phảng phất màu của bìa</string>
     <string name="setting_wear_title_font_weight">Độ đậm tiêu đề</string>
     <string name="setting_wear_title_font_italic">Tiêu đề nghiêng</string>
     <string name="setting_wear_title_font_scale">Kích thước tiêu đề</string>

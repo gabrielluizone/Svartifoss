@@ -1,7 +1,9 @@
 package com.svartifoss.snfell.common
 
+import com.svartifoss.snfell.common.color.SchemeVariant
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -87,32 +89,45 @@ class SurfaceColorTreatmentTest {
     }
 
     @Test
-    fun rotatingHarmoniesTurnTheirPrimaryByTheirOwnSignatureAngle() {
-        // The bug this pins: with the primary anchored to the album hue, every harmony rendered
-        // identically to Expressive on any surface that paints only the primary - which is most of
-        // them, and all of the Note face. Each rotating harmony must turn by the same angle that
-        // names it, or the accent stops matching the treatment the user picked.
-        assertEquals(ColorHarmony.COMPLEMENTARY_ROTATION,
-                SurfaceColorTreatment.COMPLEMENTARY.primaryRotationDegrees, 1e-4f)
-        assertEquals(ColorHarmony.TRIADIC_SECOND_ROTATION,
-                SurfaceColorTreatment.TRIADIC.primaryRotationDegrees, 1e-4f)
-        assertEquals(ColorHarmony.ANALOGOUS_ROTATION,
-                SurfaceColorTreatment.ANALOGOUS.primaryRotationDegrees, 1e-4f)
+    fun materialYouAndTheHarmoniesAreDrawnByTheMaterialEngine() {
+        // Each of these must reach AlbumColorScheme with its own variant: one that fell back to the
+        // classic engine would paint the HSL colours again, loud on one cover and dark on the next.
+        val expected = mapOf(
+                SurfaceColorTreatment.MATERIAL_YOU to SchemeVariant.CONTENT,
+                SurfaceColorTreatment.COMPLEMENTARY to SchemeVariant.COMPLEMENTARY,
+                SurfaceColorTreatment.TRIADIC to SchemeVariant.TRIADIC,
+                SurfaceColorTreatment.ANALOGOUS to SchemeVariant.ANALOGOUS,
+                SurfaceColorTreatment.MONOCHROME to SchemeVariant.MONOCHROME,
+                SurfaceColorTreatment.DUOTONE to SchemeVariant.DUOTONE)
+        expected.forEach { (treatment, variant) ->
+            assertEquals("$treatment", variant, treatment.materialVariant)
+        }
     }
 
     @Test
-    fun treatmentsThatMustNotInventAHueDoNotRotate() {
-        // Monochrome is every harmony's near-neutral fallback, and Duotone's slots are two colours
-        // that genuinely appear in the cover - rotating either substitutes a hue the artwork never
-        // had. Expressive/Desaturated report the album's own colours, and Normal/Follow are not
-        // album-derived at all, so none of them may drift either.
+    fun theClassicTreatmentsKeepTheClassicEngine() {
+        // Album palette (expressive, the default) and Soft album color (desaturated) are the app's
+        // original look and must render exactly as they always did; Normal and Follow are not
+        // album-derived at all.
         for (treatment in listOf(
-                SurfaceColorTreatment.MONOCHROME, SurfaceColorTreatment.DUOTONE,
                 SurfaceColorTreatment.EXPRESSIVE, SurfaceColorTreatment.DESATURATED,
                 SurfaceColorTreatment.NORMAL, SurfaceColorTreatment.FOLLOW)) {
-            assertEquals("$treatment must not rotate its primary",
-                    0f, treatment.primaryRotationDegrees, 1e-4f)
+            assertNull("$treatment", treatment.materialVariant)
         }
+    }
+
+    @Test
+    fun onlyTheMaterialEngineAsksForTheCoversSeed() {
+        // The seed is a quantization pass of its own; asking for it on the classic engine would
+        // spend it on every cover for nothing, and not asking for it on a harmony would build the
+        // harmony from Palette's swatch instead of Android's choice.
+        for (value in listOf("material_you", "complementary", "triadic", "analogous",
+                "monochrome", "duotone")) {
+            assertTrue(value, SurfaceColorTreatment.needsMaterialSeed(listOf("follow", value)))
+        }
+        assertTrue(SurfaceColorTreatment.needsMaterialSeed(listOf(" triadic ")))
+        assertFalse(SurfaceColorTreatment.needsMaterialSeed(
+                listOf("expressive", "desaturated", "normal", "follow", "face", null, "")))
     }
 
     @Test

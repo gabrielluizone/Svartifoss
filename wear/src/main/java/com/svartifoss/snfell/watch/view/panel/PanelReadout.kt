@@ -20,6 +20,7 @@ import androidx.annotation.DrawableRes
 import androidx.appcompat.content.res.AppCompatResources
 import androidx.core.graphics.ColorUtils
 import com.svartifoss.snfell.R
+import com.svartifoss.snfell.common.color.Legibility
 import com.svartifoss.snfell.common.PaletteTransforms
 import com.svartifoss.snfell.common.PhoneAudioBlock
 import com.svartifoss.snfell.common.R as commonR
@@ -54,12 +55,7 @@ object PanelReadout {
      * medium-light pills (e.g. the expressive face's tonal surfaces, ~0.45 luminance but visually
      * light) where dark ink is clearly more legible.
      */
-    fun contrastingIconColor(backgroundColor: Int): Int {
-        val lum = ColorUtils.calculateLuminance(backgroundColor)
-        val contrastWithWhite = 1.05 / (lum + 0.05)
-        val contrastWithBlack = (lum + 0.05) / 0.05
-        return if (contrastWithBlack >= contrastWithWhite) Color.BLACK else Color.WHITE
-    }
+    fun contrastingIconColor(backgroundColor: Int): Int = Legibility.ink(backgroundColor)
 
     fun apply(
             text: TextView,

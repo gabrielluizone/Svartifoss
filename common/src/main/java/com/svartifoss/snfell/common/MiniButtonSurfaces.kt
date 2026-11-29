@@ -1,6 +1,7 @@
 package com.svartifoss.snfell.common
 
 import androidx.core.graphics.ColorUtils
+import com.svartifoss.snfell.common.color.Legibility
 
 /**
  * The colour half of a mini button's look, decoded from `screen_buttons_bg_style`.
@@ -157,12 +158,7 @@ object MiniButtonSurfaces {
      * white icons on medium-light pills such as the Expressive tonal surfaces, which measure
      * around 0.45 but read as light.
      */
-    fun contrastingIconColor(background: Int): Int {
-        val luminance = AdaptiveTextContrast.relativeLuminance(background)
-        val againstWhite = 1.05f / (luminance + 0.05f)
-        val againstBlack = (luminance + 0.05f) / 0.05f
-        return if (againstBlack >= againstWhite) BLACK else WHITE
-    }
+    fun contrastingIconColor(background: Int): Int = Legibility.ink(background)
 
     /** Lifts a dark colour to a lightness that survives being drawn as a 2dp hairline. */
     private fun glow(base: Int): Int {
@@ -180,5 +176,4 @@ object MiniButtonSurfaces {
             (a shl 24) or (r shl 16) or (g shl 8) or b
 
     private const val WHITE = 0xFFFFFFFF.toInt()
-    private const val BLACK = 0xFF000000.toInt()
 }

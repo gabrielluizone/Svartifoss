@@ -985,48 +985,30 @@
     <string name="setting_wear_color_treatment">Tratamento de cores do relógio</string>
     <string name="setting_wear_normal_color">Cor normal</string>
     <string name="setting_wear_normal_color_description">Escolha a única cor usada nos destaques, progresso, volume, painéis e mini botões no modo Normal</string>
-    <string-array name="wear_color_treatment_entries">
-        <item>Normal (cor escolhida)</item>
-        <item>Dessaturada (cor suave do álbum)</item>
-        <item>Expressiva (paleta completa do álbum)</item>
-        <item>Complementar (álbum + oposta)</item>
-        <item>Tríade (três matizes do álbum)</item>
-        <item>Análoga (matizes vizinhos)</item>
-        <item>Monocromática (um matiz, três tons)</item>
-        <item>Duotone (duas cores do álbum)</item>
-    </string-array>
-    <string-array name="wear_component_color_treatment_entries">
-        <item>Seguir tratamento do relógio</item>
-        <item>Normal (cor escolhida)</item>
-        <item>Dessaturada (cor suave do álbum)</item>
-        <item>Expressiva (paleta completa do álbum)</item>
-        <item>Complementar (álbum + oposta)</item>
-        <item>Tríade (três matizes do álbum)</item>
-        <item>Análoga (matizes vizinhos)</item>
-        <item>Monocromática (um matiz, três tons)</item>
-        <item>Duotone (duas cores do álbum)</item>
-    </string-array>
-    <string-array name="wear_component_color_treatment_values">
-        <item>follow</item>
-        <item>normal</item>
-        <item>desaturated</item>
-        <item>expressive</item>
-        <item>complementary</item>
-        <item>triadic</item>
-        <item>analogous</item>
-        <item>monochrome</item>
-        <item>duotone</item>
-    </string-array>
-    <string-array name="wear_color_treatment_values">
-        <item>normal</item>
-        <item>desaturated</item>
-        <item>expressive</item>
-        <item>complementary</item>
-        <item>triadic</item>
-        <item>analogous</item>
-        <item>monochrome</item>
-        <item>duotone</item>
-    </string-array>
+    <string name="wear_color_treatment_name_follow">Seguir tratamento do relógio</string>
+    <string name="wear_color_treatment_name_normal">Normal</string>
+    <string name="wear_color_treatment_name_desaturated">Cor suave do álbum</string>
+    <string name="wear_color_treatment_name_expressive">Paleta do álbum</string>
+    <string name="wear_color_treatment_name_complementary">Complementar</string>
+    <string name="wear_color_treatment_name_triadic">Tríade</string>
+    <string name="wear_color_treatment_name_analogous">Análoga</string>
+    <string name="wear_color_treatment_name_monochrome">Monocromática</string>
+    <string name="wear_color_treatment_name_duotone">Duotone</string>
+    <string name="wear_color_treatment_description_normal">Uma única cor escolhida, em tudo</string>
+    <string name="wear_color_treatment_description_desaturated">As cores da capa, mais suaves e claras</string>
+    <string name="wear_color_treatment_description_material_you">As cores do player de mídia do Android</string>
+    <string name="wear_color_treatment_description_expressive">As cores da capa como são</string>
+    <string name="wear_color_treatment_description_complementary">O oposto da cor da capa</string>
+    <string name="wear_color_treatment_description_triadic">Três cores igualmente espaçadas no círculo cromático</string>
+    <string name="wear_color_treatment_description_analogous">A cor da capa e suas vizinhas</string>
+    <string name="wear_color_treatment_description_monochrome">A cor da capa em três tons</string>
+    <string name="wear_color_treatment_description_duotone">Duas cores diferentes da capa</string>
+    <string name="wear_color_treatment_name_vivid">Vívida</string>
+    <string name="wear_color_treatment_name_true_color">Cor fiel</string>
+    <string name="wear_color_treatment_name_subtle">Sutil</string>
+    <string name="wear_color_treatment_description_vivid">A cor da capa com toda a força</string>
+    <string name="wear_color_treatment_description_true_color">A própria cor da capa, tão profunda quanto é</string>
+    <string name="wear_color_treatment_description_subtle">Quase cinza, com um toque da cor da capa</string>
     <string-array name="wear_volume_layout_entries">
         <item>Arco na borda (esquerda)</item>
         <item>Arco na borda (alongado)</item>

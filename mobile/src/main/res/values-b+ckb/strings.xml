@@ -1173,27 +1173,30 @@
     <string name="setting_wear_normal_color_description">یەک ڕەنگ هەڵبژێرە بۆ title accents، progress، volume، panels و mini-button chrome لە Normal mode</string>
     <string name="setting_wear_normal_color_multi">Palette ـی ڕەنگ بەکاربهێنە</string>
     <string name="setting_wear_normal_color_multi_description">کاتێک چالاکە، شاشە یەک ڕەنگی سەرەکی لەگەڵ دوو تۆنی پشتگیر بەکاردەهێنێت. کاتێک ناچالاکە، یەک ڕەنگ لە هەموو شوێنێک بەکاردێت — ڕەنگی خۆی ئەلبوم یان ئەوەی تۆ هەڵتبژاردووە.</string>
-    <string-array name="wear_color_treatment_entries">
-        <item>ئاسایی (ڕەنگی هەڵبژێردراو)</item>
-        <item>کەمڕەنگ (ڕەنگی نەرمەکەی ئەلبوم)</item>
-        <item>Expressive (palette ـی تەواوی ئەلبوم)</item>
-        <item>Complementary (ئەلبوم + پێچەوانە)</item>
-        <item>Triadic (سێ hue ـی ئەلبوم)</item>
-        <item>Analogous (hue ـە دراوسێکان)</item>
-        <item>Monochrome (یەک hue، سێ tone)</item>
-        <item>Duotone (دوو ڕەنگی ئەلبوم)</item>
-    </string-array>
-    <string-array name="wear_component_color_treatment_entries">
-        <item>شوێن treatment ـی کاتژمێر بکەوە</item>
-        <item>ئاسایی (ڕەنگی هەڵبژێردراو)</item>
-        <item>کەمڕەنگ (ڕەنگی نەرمەکەی ئەلبوم)</item>
-        <item>Expressive (palette ـی تەواوی ئەلبوم)</item>
-        <item>Complementary (ئەلبوم + پێچەوانە)</item>
-        <item>Triadic (سێ hue ـی ئەلبوم)</item>
-        <item>Analogous (hue ـە دراوسێکان)</item>
-        <item>Monochrome (یەک hue، سێ tone)</item>
-        <item>Duotone (دوو ڕەنگی ئەلبوم)</item>
-    </string-array>
+    <string name="wear_color_treatment_name_follow">شوێن ڕەنگکاریی کاتژمێر بکەوە</string>
+    <string name="wear_color_treatment_name_normal">ئاسایی</string>
+    <string name="wear_color_treatment_name_desaturated">ڕەنگی نەرمی ئەلبوم</string>
+    <string name="wear_color_treatment_name_expressive">پالێتی ئەلبوم</string>
+    <string name="wear_color_treatment_name_complementary">تەواوکەر</string>
+    <string name="wear_color_treatment_name_triadic">سێیانی</string>
+    <string name="wear_color_treatment_name_analogous">هاوشێوە</string>
+    <string name="wear_color_treatment_name_monochrome">یەک ڕەنگ</string>
+    <string name="wear_color_treatment_name_duotone">دوو ڕەنگ</string>
+    <string name="wear_color_treatment_description_normal">یەک ڕەنگی هەڵبژێردراو لە هەموو شوێنێک</string>
+    <string name="wear_color_treatment_description_desaturated">ڕەنگەکانی بەرگ، نەرمتر و کاڵتر</string>
+    <string name="wear_color_treatment_description_material_you">ڕەنگەکانی لێدەری میدیای Android</string>
+    <string name="wear_color_treatment_description_expressive">ڕەنگەکانی بەرگ وەک خۆیان</string>
+    <string name="wear_color_treatment_description_complementary">پێچەوانەی ڕەنگی بەرگ</string>
+    <string name="wear_color_treatment_description_triadic">سێ ڕەنگ بە دووریی یەکسان لەسەر بازنەی ڕەنگ</string>
+    <string name="wear_color_treatment_description_analogous">ڕەنگی بەرگ و ڕەنگە دراوسێکانی</string>
+    <string name="wear_color_treatment_description_monochrome">ڕەنگی بەرگ بە سێ پلە</string>
+    <string name="wear_color_treatment_description_duotone">دوو ڕەنگی جیاواز لە بەرگەوە</string>
+    <string name="wear_color_treatment_name_vivid">گەش</string>
+    <string name="wear_color_treatment_name_true_color">ڕەنگی ڕاستەقینە</string>
+    <string name="wear_color_treatment_name_subtle">کاڵ</string>
+    <string name="wear_color_treatment_description_vivid">ڕەنگی بەرگ بە تەواوی هێزەوە</string>
+    <string name="wear_color_treatment_description_true_color">ڕەنگی خودی بەرگ، بە قووڵیی ڕاستەقینەی خۆی</string>
+    <string name="wear_color_treatment_description_subtle">نزیکەی خۆڵەمێشی، لەگەڵ کەمێک لە ڕەنگی بەرگ</string>
     <string name="setting_wear_title_font_weight">کێشی ناونیشان</string>
     <string name="setting_wear_title_font_italic">ناونیشانی italic</string>
     <string name="setting_wear_title_font_scale">قەبارەی ناونیشان</string>

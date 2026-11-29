@@ -1,6 +1,7 @@
 package com.svartifoss.snfell.common
 
 import androidx.core.graphics.ColorUtils
+import com.svartifoss.snfell.common.color.Legibility
 import kotlin.math.roundToInt
 
 /** How a queue row is filled. Transparent is a [Solid] of `0`. */
@@ -96,6 +97,9 @@ object QueueRowSkins {
     private const val BLACK = 0xFF000000.toInt()
     private const val TRANSPARENT = 0
 
+    /** What a transparent row shows through to: the queue screen's black. */
+    private const val QUEUE_GROUND = BLACK
+
     /**
      * The skin of one row of style [token], for the playing entry or any other ([isPlaying]),
      * from the queue's resolved [accent] and its two companions.
@@ -120,7 +124,7 @@ object QueueRowSkins {
                     onColor = WHITE)
         }
         val onLit = if (isPlaying) BLACK else WHITE
-        return when (style.token) {
+        val designed = when (style.token) {
             "minimal" -> QueueRowSkin(
                     fill = QueueRowFill.Solid(TRANSPARENT),
                     onColor = if (isPlaying) accent else WHITE,
@@ -314,6 +318,25 @@ object QueueRowSkins {
                     fill = QueueRowFill.Solid(if (isPlaying) lit else IDLE_SURFACE),
                     onColor = onLit)
         }
+        return designed.copy(onColor = legibleOnColor(designed))
+    }
+
+    /**
+     * The row's text colour, kept legible on the fill it actually sits on.
+     *
+     * Every style picks its ink for the fill it expects, and most of them are right. The ones that
+     * write in the album's colour cannot know which colour that will be: under Album palette a dark
+     * cover gives a dark accent, and Minimal, Material, Neon and Outline then set the playing
+     * title in it on a black row. A transparent or translucent fill is measured over the queue's
+     * own black ground, and a gradient end to end ([Legibility.onGradient]). A colour that already
+     * reads is returned exactly, so no style's look moves where it was legible.
+     */
+    private fun legibleOnColor(skin: QueueRowSkin): Int {
+        val grounds = when (val fill = skin.fill) {
+            is QueueRowFill.Solid -> listOf(Legibility.composite(fill.color, QUEUE_GROUND))
+            is QueueRowFill.Gradient -> fill.colors.map { Legibility.composite(it, QUEUE_GROUND) }
+        }
+        return Legibility.onGradient(skin.onColor, grounds, Legibility.TEXT)
     }
 
     /**

@@ -912,48 +912,30 @@ Bunu yaşıyorsanız ortam modunda çift tıklamaları tamamen devre dışı bı
     <string name="setting_wear_normal_color_description">Normal modda başlık vurguları, ilerleme, ses, paneller ve mini düğme kaplaması için kullanılan tek rengi seçin</string>
     <string name="setting_wear_normal_color_multi">Renk paleti kullan</string>
     <string name="setting_wear_normal_color_multi_description">Açıkken ekran bir ana renk ve iki destek tonunu kullanır. Kapalıyken her yerde tek bir renk kullanılır — albümün kendi rengi veya seçtiğiniz renk.</string>
-    <string-array name="wear_color_treatment_entries">
-        <item>Normal (seçilen renk)</item>
-        <item>Doygunluğu azaltılmış (yumuşak albüm rengi)</item>
-        <item>Etkileyici (tam albüm paleti)</item>
-        <item>Tamamlayıcı (albüm + karşıt)</item>
-        <item>Üçlü (üç albüm tonu)</item>
-        <item>Benzer (komşu tonlar)</item>
-        <item>Tek renk (bir ton, üç değer)</item>
-        <item>Duotone (iki albüm rengi)</item>
-    </string-array>
-    <string-array name="wear_component_color_treatment_entries">
-        <item>Saat işlemesini izle</item>
-        <item>Normal (seçilen renk)</item>
-        <item>Doygunluğu azaltılmış (yumuşak albüm rengi)</item>
-        <item>Etkileyici (tam albüm paleti)</item>
-        <item>Tamamlayıcı (albüm + karşıt)</item>
-        <item>Üçlü (üç albüm tonu)</item>
-        <item>Benzer (komşu tonlar)</item>
-        <item>Tek renk (bir ton, üç değer)</item>
-        <item>Duotone (iki albüm rengi)</item>
-    </string-array>
-    <string-array name="wear_component_color_treatment_values">
-        <item>follow</item>
-        <item>normal</item>
-        <item>desaturated</item>
-        <item>expressive</item>
-        <item>complementary</item>
-        <item>triadic</item>
-        <item>analogous</item>
-        <item>monochrome</item>
-        <item>duotone</item>
-    </string-array>
-    <string-array name="wear_color_treatment_values">
-        <item>normal</item>
-        <item>desaturated</item>
-        <item>expressive</item>
-        <item>complementary</item>
-        <item>triadic</item>
-        <item>analogous</item>
-        <item>monochrome</item>
-        <item>duotone</item>
-    </string-array>
+    <string name="wear_color_treatment_name_follow">Saat işlemesini izle</string>
+    <string name="wear_color_treatment_name_normal">Normal</string>
+    <string name="wear_color_treatment_name_desaturated">Yumuşak albüm rengi</string>
+    <string name="wear_color_treatment_name_expressive">Albüm paleti</string>
+    <string name="wear_color_treatment_name_complementary">Tamamlayıcı</string>
+    <string name="wear_color_treatment_name_triadic">Üçlü</string>
+    <string name="wear_color_treatment_name_analogous">Benzer</string>
+    <string name="wear_color_treatment_name_monochrome">Tek renk</string>
+    <string name="wear_color_treatment_name_duotone">Duotone</string>
+    <string name="wear_color_treatment_description_normal">Her yerde seçilen tek bir renk</string>
+    <string name="wear_color_treatment_description_desaturated">Kapağın renkleri, daha yumuşak ve açık</string>
+    <string name="wear_color_treatment_description_material_you">Android medya oynatıcısının renkleri</string>
+    <string name="wear_color_treatment_description_expressive">Kapağın renkleri olduğu gibi</string>
+    <string name="wear_color_treatment_description_complementary">Kapak renginin karşıtı</string>
+    <string name="wear_color_treatment_description_triadic">Renk çarkında eşit aralıklı üç renk</string>
+    <string name="wear_color_treatment_description_analogous">Kapak rengi ve komşuları</string>
+    <string name="wear_color_treatment_description_monochrome">Kapak rengi üç tonda</string>
+    <string name="wear_color_treatment_description_duotone">Kapaktan iki farklı renk</string>
+    <string name="wear_color_treatment_name_vivid">Canlı</string>
+    <string name="wear_color_treatment_name_true_color">Gerçek renk</string>
+    <string name="wear_color_treatment_name_subtle">Hafif</string>
+    <string name="wear_color_treatment_description_vivid">Kapak rengi tüm gücüyle</string>
+    <string name="wear_color_treatment_description_true_color">Kapağın kendi rengi, olduğu kadar koyu</string>
+    <string name="wear_color_treatment_description_subtle">Neredeyse gri, kapak renginden bir iz ile</string>
     <string name="setting_wear_title_font_weight">Başlık kalınlığı</string>
     <string name="setting_wear_title_font_italic">İtalik başlık</string>
     <string name="setting_wear_title_font_scale">Başlık boyutu</string>

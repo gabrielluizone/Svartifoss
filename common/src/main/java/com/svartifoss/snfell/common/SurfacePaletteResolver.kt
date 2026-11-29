@@ -1,5 +1,8 @@
 package com.svartifoss.snfell.common
 
+import com.svartifoss.snfell.common.color.AlbumColorScheme
+import com.svartifoss.snfell.common.color.SchemeVariant
+
 /**
  * The single place a [SurfaceColorTreatment] plus a [ColorModifier] turn into the three colours a
  * surface actually paints with.
@@ -9,6 +12,10 @@ package com.svartifoss.snfell.common
  * that happened to agree. Adding five more cases to both is precisely the drift this module exists
  * to prevent (the same argument [PaletteTransforms] records), so both sides now call [derive] and
  * keep only their own plumbing: reading preferences, and painting the result.
+ *
+ * [derive] has two paths, one per engine ([SurfaceColorTreatment.materialVariant]): the Material
+ * one hands the seed to [AlbumColorScheme] and is pure; the classic one works on the Palette
+ * swatches in HSL and goes through androidx ColorUtils.
  */
 object SurfacePaletteResolver {
 
@@ -21,12 +28,11 @@ object SurfacePaletteResolver {
      *   real artwork colour, so passing a synthesized value there would defeat the treatment.
      * @param fixedColor the user's Normal colour, already resolved through its fallback chain.
      * @param hueShiftDegrees turns the whole derived palette around the hue wheel, *including the
-     *   primary*. Every treatment deliberately anchors its primary to the album's own hue (only the
-     *   companion slots rotate), so without this the main accent never changes no matter which
-     *   treatment is picked - this is the control that varies it, while keeping the harmony's
-     *   internal angles intact because all three slots turn together. Skipped for
-     *   [SurfaceColorTreatment.NORMAL]: that colour is one the user picked by hand, so rotating it
-     *   would silently render a different colour than the one shown in the picker.
+     *   primary*, so a harmony keeps its internal angles - on the Material engine by turning the
+     *   seed in CAM16 before the scheme is built, on the classic engine by turning each slot in
+     *   HSL. Skipped for [SurfaceColorTreatment.NORMAL]: that colour is one the user picked by
+     *   hand, so rotating it would silently render a different colour than the one shown in the
+     *   picker.
      * @param multiColor whether the surface gets a palette at all. When false every slot is the
      *   primary, so the screen paints one colour - the album's own under an album-derived
      *   treatment, the picked one under [SurfaceColorTreatment.NORMAL]. Applied *last*, after the
@@ -35,6 +41,14 @@ object SurfacePaletteResolver {
      *   turning the palette off does not silently change the main colour as well as removing the
      *   companions. Historical key name (`wear_normal_color_multi`) - it began as a Normal-only
      *   switch, kept so existing values and backups migrate losslessly.
+     * @param materialSeed the cover's Material seed ([com.svartifoss.snfell.common.color.MaterialSeed]),
+     *   read only by the treatments the Material engine draws
+     *   ([SurfaceColorTreatment.materialVariant]). Null when nothing extracted one - no cover, a
+     *   caller that has not been taught to, or an album accent source of "most vibrant", which
+     *   asks for Palette's vibrant swatch instead of Android's choice - in which case [rawPrimary]
+     *   stands in: a different choice of colour, but still a Material scheme with every role at
+     *   its tone and a grey left grey. [rawSecondary] and [rawTertiary] are also the candidates a
+     *   duotone picks its second colour from.
      */
     fun derive(
             treatment: SurfaceColorTreatment,
@@ -44,8 +58,28 @@ object SurfacePaletteResolver {
             rawTertiary: Int,
             fixedColor: Int,
             hueShiftDegrees: Float = 0f,
-            multiColor: Boolean = true
+            multiColor: Boolean = true,
+            materialSeed: Int? = null
     ): ColorHarmony.Triad {
+        // First, and before the neutral promotion below, because promotion is precisely what the
+        // Material engine refuses: it is the step that gives a grey cover a hue. Everything here
+        // is CAM16/HCT and pure, so this branch is the part of derive a JVM test can run.
+        treatment.materialVariant?.let { variant ->
+            val scheme = AlbumColorScheme.forVariant(
+                    variant,
+                    materialSeed ?: rawPrimary,
+                    hueShiftDegrees,
+                    modifier,
+                    pairCandidates = if (variant == SchemeVariant.DUOTONE) {
+                        intArrayOf(rawPrimary, rawSecondary, rawTertiary)
+                    } else {
+                        null
+                    })
+            return flatten(
+                    ColorHarmony.Triad(scheme.primary, scheme.secondary, scheme.tertiary),
+                    multiColor)
+        }
+
         // Promoted before anything reads them, and this is the only place it happens. A cover with
         // no colour hands every downstream transform an undefined hue, which each of them then
         // clamps to a saturation of its own choosing - the artist line got none, the quick panel a
@@ -78,22 +112,22 @@ object SurfacePaletteResolver {
             SurfaceColorTreatment.FOLLOW ->
                 ColorHarmony.Triad(rawPrimary, rawSecondary, rawTertiary)
 
-            SurfaceColorTreatment.COMPLEMENTARY -> ColorHarmony.complementary(rawPrimary)
-            SurfaceColorTreatment.TRIADIC -> ColorHarmony.triadic(rawPrimary)
-            SurfaceColorTreatment.ANALOGOUS -> ColorHarmony.analogous(rawPrimary)
-            SurfaceColorTreatment.MONOCHROME -> ColorHarmony.monochromeTonal(rawPrimary)
-            SurfaceColorTreatment.DUOTONE -> ColorHarmony.duotone(rawPrimary, rawSecondary)
+            // The Material engine's treatments are answered above, before promotion; listed so this
+            // `when` stays exhaustive.
+            SurfaceColorTreatment.COMPLEMENTARY,
+            SurfaceColorTreatment.TRIADIC,
+            SurfaceColorTreatment.ANALOGOUS,
+            SurfaceColorTreatment.MONOCHROME,
+            SurfaceColorTreatment.DUOTONE,
+            SurfaceColorTreatment.MATERIAL_YOU,
+            SurfaceColorTreatment.VIVID,
+            SurfaceColorTreatment.TRUE_COLOR,
+            SurfaceColorTreatment.SUBTLE ->
+                ColorHarmony.Triad(rawPrimary, rawSecondary, rawTertiary)
         }
 
-        // A hand-picked Normal colour is never turned - see the hueShiftDegrees doc. The
-        // treatment's own rotation rides on the same pass as the user's shift, so a harmony turns
-        // as one rigid triad and keeps its internal angles - see
-        // SurfaceColorTreatment.primaryRotationDegrees for why the primary turns at all.
-        val shift = if (treatment.isAlbumDerived) {
-            hueShiftDegrees + treatment.primaryRotationDegrees
-        } else {
-            0f
-        }
+        // A hand-picked Normal colour is never turned - see the hueShiftDegrees doc.
+        val shift = if (treatment.isAlbumDerived) hueShiftDegrees else 0f
         val shifted = if (shift == 0f) base else ColorHarmony.Triad(
                 ColorHarmony.hueShifted(base.primary, shift),
                 ColorHarmony.hueShifted(base.secondary, shift),

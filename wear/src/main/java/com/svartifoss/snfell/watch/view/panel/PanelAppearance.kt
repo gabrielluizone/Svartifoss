@@ -3,8 +3,6 @@ package com.svartifoss.snfell.watch.view.panel
 import android.content.SharedPreferences
 import android.graphics.Bitmap
 import android.graphics.Color
-import androidx.core.graphics.ColorUtils
-import androidx.palette.graphics.Palette
 import com.matejdro.wearutils.preferences.definition.PreferenceDefinition
 import com.matejdro.wearutils.preferences.definition.Preferences
 import com.svartifoss.snfell.common.AccentFloorStyle
@@ -31,13 +29,23 @@ import com.svartifoss.snfell.common.AlbumArtFilter
 import com.svartifoss.snfell.common.resolveAlbumArtFilter
 import com.svartifoss.snfell.common.SurfaceColorTreatment
 import com.svartifoss.snfell.common.SurfacePaletteResolver
-import com.svartifoss.snfell.common.SwatchInfo
 import com.svartifoss.snfell.common.ThemeAppearance
-import com.svartifoss.snfell.common.selectPrimaryAccent
-import com.svartifoss.snfell.watch.theme.selectAlbumCompanionColors
 
-/** Primary/secondary/tertiary for one panel surface, after every colour setting has been applied. */
-data class PanelTriad(val primary: Int, val secondary: Int, val tertiary: Int)
+/**
+ * Primary/secondary/tertiary for one panel surface, after every colour setting has been applied -
+ * or, for a raw album triad, the cover's colours before any.
+ *
+ * [materialSeed] only ever rides on a raw album triad: the colour Android's media controls would
+ * seed their scheme from ([com.svartifoss.snfell.common.color.MaterialSeed]), extracted only when
+ * a Material You treatment will read it. Null on every derived triad and whenever it was not asked
+ * for, which the resolver reads as "seed from the primary".
+ */
+data class PanelTriad(
+        val primary: Int,
+        val secondary: Int,
+        val tertiary: Int,
+        val materialSeed: Int? = null
+)
 
 /** Which panel a screen is drawing. The two differ only in which colour-mode and style keys they
  *  read, which is exactly the distinction the settings screen makes under *Panels*. */
@@ -144,13 +152,8 @@ object PanelAppearanceResolver {
 
     /** Same-hue fallback for monochromatic covers/static accents. It varies only luminance and
      * saturation, never inventing a second hue that was absent from the artwork. */
-    fun albumToneFallback(color: Int, lightness: Float): Int {
-        val hsl = FloatArray(3)
-        ColorUtils.colorToHSL(color, hsl)
-        hsl[1] = hsl[1].coerceIn(.25f, .82f)
-        hsl[2] = lightness
-        return ColorUtils.HSLToColor(hsl)
-    }
+    fun albumToneFallback(color: Int, lightness: Float): Int =
+            PaletteTransforms.sameHueTone(color, lightness)
 
     /** parseColor throws StringIndexOutOfBounds (not IllegalArgument) on an empty string - and
      *  empty is every custom-color preference's "not picked yet" default. */
@@ -202,7 +205,7 @@ object PanelAppearanceResolver {
     /**
      * The raw album triad, before any colour treatment.
      *
-     * Answers via [onResolved] rather than returning, because `Palette.generate` is a callback -
+     * Answers via [onResolved] rather than returning, because extraction runs off the main thread -
      * but [AlbumPaletteCache] means the common case answers *synchronously*, before this function
      * returns, since the player has almost always already extracted this exact cover. Callers that
      * can seed their state from the cache should do so ([rememberPanelPalette]); this remains the
@@ -212,52 +215,46 @@ object PanelAppearanceResolver {
             art: Bitmap?,
             source: AlbumAccentSource,
             fallback: Int,
+            withMaterialSeed: Boolean = false,
             onResolved: (PanelTriad) -> Unit
     ) {
         if (art == null || art.isRecycled) {
-            onResolved(PanelTriad(
-                    fallback,
-                    albumToneFallback(fallback, .42f),
-                    albumToneFallback(fallback, .68f)))
+            onResolved(AlbumPaletteExtraction.fallbackTriad(fallback))
             return
         }
-        AlbumPaletteCache.get(art, source)?.let {
+        AlbumPaletteCache.get(art, source, withMaterialSeed)?.let {
             onResolved(it)
             return
         }
-        Palette.from(art).generate { palette ->
-            // Named tonal swatches first (Palette picks them to be distinct from each other),
-            // population-ranked raw swatches only as a fallback - the ordering
-            // `MainActivity.updateAccentFromArt` settled on and for the same reason.
-            val preferredColors = palette?.let { p ->
-                listOfNotNull(
-                        p.getVibrantSwatch(),
-                        p.getMutedSwatch(),
-                        p.getLightVibrantSwatch(),
-                        p.getDarkVibrantSwatch(),
-                        p.getLightMutedSwatch(),
-                        p.getDarkMutedSwatch(),
-                        p.dominantSwatch
-                ).map { it.rgb }.distinct()
-            }.orEmpty()
-            val swatchInfos = palette?.swatches.orEmpty()
-                    .map { SwatchInfo(it.rgb, it.population) }
-            val primary = selectPrimaryAccent(
-                    palette?.getVibrantSwatch()?.let { SwatchInfo(it.rgb, it.population) },
-                    swatchInfos,
-                    source
-            ) ?: preferredColors.firstOrNull() ?: fallback
-            val ranked = swatchInfos.sortedByDescending { it.population }.map { it.rgb }
-            val companions = selectAlbumCompanionColors(primary, preferredColors + ranked)
-            val triad = PanelTriad(
-                    primary,
-                    companions.secondary ?: albumToneFallback(primary, .42f),
-                    companions.tertiary ?: albumToneFallback(primary, .68f))
+        AlbumPaletteExtraction.extractAsync(art, source, withMaterialSeed, fallback) { triad ->
             // Shared, so the *next* screen to open on this cover paints it on its first frame.
             AlbumPaletteCache.put(art, source, triad)
             onResolved(triad)
         }
     }
+
+    /**
+     * Whether any colour setting on this face selects a treatment the Material engine draws -
+     * Material You or a harmony, face-wide or on any element - and so whether a cover's Material
+     * seed is worth extracting.
+     *
+     * Not with the album accent source set to "most vibrant": that setting decides which colour
+     * the cover *is* for every treatment, and asks for Palette's vibrant swatch rather than the
+     * colour Android would choose, so the Material engine builds from that swatch (the raw
+     * primary) and the seed would be computed for nothing. Mirrored by the phone preview's
+     * `materialSeedWanted`.
+     */
+    fun materialSeedNeeded(prefs: SharedPreferences, context: AppearanceContext): Boolean =
+            accentSource(prefs, context) == AlbumAccentSource.BALANCED &&
+            SurfaceColorTreatment.needsMaterialSeed(listOf(
+                    colorTreatmentPreference(prefs, context),
+                    faceString(prefs, context, MiscPreferences.WEAR_TITLE_COLOR_MODE),
+                    faceString(prefs, context, MiscPreferences.WEAR_ARTIST_COLOR_MODE),
+                    faceString(prefs, context, MiscPreferences.WEAR_PROGRESS_COLOR_MODE),
+                    faceString(prefs, context, MiscPreferences.WEAR_VOLUME_COLOR_MODE),
+                    faceString(prefs, context, MiscPreferences.WEAR_QUICK_PANEL_COLOR_MODE),
+                    faceString(prefs, context, MiscPreferences.WEAR_QUEUE_COLOR_MODE),
+                    faceString(prefs, context, MiscPreferences.WEAR_LYRICS_COLOR_MODE)))
 
     /**
      * Applies the colour settings for [surface] to a raw album [triad].
@@ -332,7 +329,8 @@ object PanelAppearanceResolver {
                 FaceScopedPreferences.getInt(
                         prefs, MiscPreferences.WEAR_COLOR_HUE_SHIFT, context).toFloat(),
                 FaceScopedPreferences.getBoolean(
-                        prefs, MiscPreferences.WEAR_NORMAL_COLOR_MULTI, context))
+                        prefs, MiscPreferences.WEAR_NORMAL_COLOR_MULTI, context),
+                triad.materialSeed)
         return PanelTriad(derived.primary, derived.secondary, derived.tertiary)
     }
 
@@ -429,7 +427,8 @@ object PanelAppearanceResolver {
                 FaceScopedPreferences.getInt(
                         prefs, MiscPreferences.WEAR_COLOR_HUE_SHIFT, context).toFloat(),
                 FaceScopedPreferences.getBoolean(
-                        prefs, MiscPreferences.WEAR_NORMAL_COLOR_MULTI, context))
+                        prefs, MiscPreferences.WEAR_NORMAL_COLOR_MULTI, context),
+                triad.materialSeed)
         return PanelTriad(derived.primary, derived.secondary, derived.tertiary)
     }
 

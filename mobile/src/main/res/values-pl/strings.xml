@@ -897,48 +897,30 @@
     <string name="setting_wear_normal_color_description">Wybierz jeden kolor używany w trybie Normalnym dla akcentów tytułu, postępu, głośności, paneli i obramowań miniprzycisków</string>
     <string name="setting_wear_normal_color_multi">Używaj palety kolorów</string>
     <string name="setting_wear_normal_color_multi_description">Po włączeniu ekran używa koloru głównego i dwóch tonów pomocniczych. Po wyłączeniu wszędzie używany jest jeden kolor — własny kolor albumu albo wybrany przez Ciebie.</string>
-    <string-array name="wear_color_treatment_entries">
-        <item>Normalny (wybrany kolor)</item>
-        <item>Przygaszony (miękki kolor albumu)</item>
-        <item>Ekspresyjny (pełna paleta albumu)</item>
-        <item>Dopełniający (album + kolor przeciwny)</item>
-        <item>Triadyczny (trzy barwy albumu)</item>
-        <item>Analogiczny (sąsiednie barwy)</item>
-        <item>Monochromatyczny (jedna barwa, trzy tony)</item>
-        <item>Duotone (dwa kolory albumu)</item>
-    </string-array>
-    <string-array name="wear_component_color_treatment_entries">
-        <item>Zgodnie z obróbką zegarka</item>
-        <item>Normalny (wybrany kolor)</item>
-        <item>Przygaszony (miękki kolor albumu)</item>
-        <item>Ekspresyjny (pełna paleta albumu)</item>
-        <item>Dopełniający (album + kolor przeciwny)</item>
-        <item>Triadyczny (trzy barwy albumu)</item>
-        <item>Analogiczny (sąsiednie barwy)</item>
-        <item>Monochromatyczny (jedna barwa, trzy tony)</item>
-        <item>Duotone (dwa kolory albumu)</item>
-    </string-array>
-    <string-array name="wear_component_color_treatment_values">
-        <item>follow</item>
-        <item>normal</item>
-        <item>desaturated</item>
-        <item>expressive</item>
-        <item>complementary</item>
-        <item>triadic</item>
-        <item>analogous</item>
-        <item>monochrome</item>
-        <item>duotone</item>
-    </string-array>
-    <string-array name="wear_color_treatment_values">
-        <item>normal</item>
-        <item>desaturated</item>
-        <item>expressive</item>
-        <item>complementary</item>
-        <item>triadic</item>
-        <item>analogous</item>
-        <item>monochrome</item>
-        <item>duotone</item>
-    </string-array>
+    <string name="wear_color_treatment_name_follow">Zgodnie z obróbką zegarka</string>
+    <string name="wear_color_treatment_name_normal">Normalny</string>
+    <string name="wear_color_treatment_name_desaturated">Miękki kolor albumu</string>
+    <string name="wear_color_treatment_name_expressive">Paleta albumu</string>
+    <string name="wear_color_treatment_name_complementary">Dopełniający</string>
+    <string name="wear_color_treatment_name_triadic">Triadyczny</string>
+    <string name="wear_color_treatment_name_analogous">Analogiczny</string>
+    <string name="wear_color_treatment_name_monochrome">Monochromatyczny</string>
+    <string name="wear_color_treatment_name_duotone">Duotone</string>
+    <string name="wear_color_treatment_description_normal">Jeden wybrany kolor wszędzie</string>
+    <string name="wear_color_treatment_description_desaturated">Kolory okładki, łagodniejsze i jaśniejsze</string>
+    <string name="wear_color_treatment_description_material_you">Kolory odtwarzacza multimediów Androida</string>
+    <string name="wear_color_treatment_description_expressive">Kolory okładki takie, jakie są</string>
+    <string name="wear_color_treatment_description_complementary">Przeciwieństwo koloru okładki</string>
+    <string name="wear_color_treatment_description_triadic">Trzy kolory rozmieszczone równo na kole barw</string>
+    <string name="wear_color_treatment_description_analogous">Kolor okładki i jego sąsiedzi</string>
+    <string name="wear_color_treatment_description_monochrome">Kolor okładki w trzech tonach</string>
+    <string name="wear_color_treatment_description_duotone">Dwa różne kolory z okładki</string>
+    <string name="wear_color_treatment_name_vivid">Żywy</string>
+    <string name="wear_color_treatment_name_true_color">Prawdziwy kolor</string>
+    <string name="wear_color_treatment_name_subtle">Subtelny</string>
+    <string name="wear_color_treatment_description_vivid">Kolor okładki w pełnej sile</string>
+    <string name="wear_color_treatment_description_true_color">Własny kolor okładki, tak głęboki, jaki jest</string>
+    <string name="wear_color_treatment_description_subtle">Prawie szary, z nutą koloru okładki</string>
     <string name="setting_wear_title_font_weight">Grubość tytułu</string>
     <string name="setting_wear_title_font_italic">Kursywa tytułu</string>
     <string name="setting_wear_title_font_scale">Rozmiar tytułu</string>

@@ -5,6 +5,7 @@ import android.content.Intent
 import android.content.SharedPreferences
 import android.content.res.ColorStateList
 import android.graphics.Color
+import android.graphics.Bitmap
 import android.graphics.Typeface
 import android.os.Bundle
 import android.provider.DocumentsContract
@@ -84,6 +85,8 @@ import androidx.core.content.res.ResourcesCompat
 import com.svartifoss.snfell.view.LyraAccent
 import com.svartifoss.snfell.view.applyLyraDialogStyling
 import com.svartifoss.snfell.view.settings.ColorTreatmentPreference
+import com.svartifoss.snfell.view.settings.ColorTreatmentCatalog
+import com.svartifoss.snfell.view.settings.TreatmentSwatchDrawable
 import com.svartifoss.snfell.view.settings.TransportGlyphPreference
 import com.svartifoss.snfell.view.settings.FaceScopedPreferenceDataStore
 import com.svartifoss.snfell.view.settings.HexColorDotPreference
@@ -1621,7 +1624,7 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
             focusColorTarget(colorTarget)
         }
 
-        root.findViewById<MaterialButton>(R.id.color_editor_treatment_button).setOnClickListener {
+        root.findViewById<View>(R.id.color_editor_treatment_row).setOnClickListener {
             openPreferenceDialog(MiscPreferences.WEAR_COLOR_TREATMENT.key)
         }
         root.findViewById<MaterialButton>(R.id.color_editor_accent_source_button)
@@ -1662,9 +1665,6 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
                 MiscPreferences.WEAR_COLOR_TREATMENT.defaultValue)
 
         bindColorChoiceButton(
-                root.findViewById(R.id.color_editor_treatment_button),
-                MiscPreferences.WEAR_COLOR_TREATMENT.key)
-        bindColorChoiceButton(
                 root.findViewById(R.id.color_editor_accent_source_button),
                 MiscPreferences.WEAR_ALBUM_ACCENT_SOURCE.key)
         bindColorChoiceButton(
@@ -1681,16 +1681,28 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
                 MiscPreferences.WEAR_COLOR_HUE_SHIFT.key, hueButton.text)
 
         // The palette the page works from, resolved through the same `common` resolver the watch
-        // and the preview use - so these three dots cannot promise colours the watch renders
-        // differently, and a treatment added later shows up here untouched.
+        // and the preview use - so this disc cannot promise colours the watch renders differently,
+        // and a treatment added later shows up here untouched. Named and described as the picker
+        // describes it, so the card says what the treatment does, not only what it is called.
         val globalTriad = resolveEditorTriad(treatment, customColorKey = null)
-        listOf(
-                R.id.color_editor_swatch_primary to globalTriad.first,
-                R.id.color_editor_swatch_secondary to globalTriad.second,
-                R.id.color_editor_swatch_tertiary to globalTriad.third
-        ).forEach { (id, color) ->
-            root.findViewById<ImageView>(id).imageTintList = ColorStateList.valueOf(color)
+        root.findViewById<ImageView>(R.id.color_editor_treatment_swatch).setImageDrawable(
+                TreatmentSwatchDrawable(
+                        globalTriad.first,
+                        globalTriad.second,
+                        globalTriad.third,
+                        ContextCompat.getColor(requireContext(), R.color.lyra_divider),
+                        resources.displayMetrics.density))
+        val treatmentName = choiceLabel(MiscPreferences.WEAR_COLOR_TREATMENT.key, treatment)
+        val treatmentDescription = ColorTreatmentCatalog.descriptionFor(treatment)?.let(::getString)
+        root.findViewById<TextView>(R.id.color_editor_treatment_name).text = treatmentName
+        root.findViewById<TextView>(R.id.color_editor_treatment_description).apply {
+            text = treatmentDescription
+            isVisible = !treatmentDescription.isNullOrEmpty()
         }
+        root.findViewById<View>(R.id.color_editor_treatment_row).contentDescription =
+                buildPreferenceDescription(
+                        MiscPreferences.WEAR_COLOR_TREATMENT.key,
+                        listOfNotNull(treatmentName, treatmentDescription).joinToString(", "))
 
         // The picker belongs to Normal alone: every other treatment derives its colour from the
         // artwork and has nothing for a picker to set. Mirrors updateUnifiedColorTreatmentVisibility.
@@ -1905,7 +1917,8 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
                         MiscPreferences.WEAR_COLOR_HUE_SHIFT.defaultValue).toFloat(),
                 store.getBoolean(
                         MiscPreferences.WEAR_NORMAL_COLOR_MULTI.key,
-                        MiscPreferences.WEAR_NORMAL_COLOR_MULTI.defaultValue))
+                        MiscPreferences.WEAR_NORMAL_COLOR_MULTI.defaultValue),
+                (parentFragment as? WatchFaceFragment)?.currentMaterialSeed())
         // Verbatim. The resolver promotes a colourless accent before deriving, so these dots are
         // the colours the watch resolves - there is no second correction to apply here, and a
         // swatch rule sitting at this end could only ever match one of the surfaces.
@@ -2003,7 +2016,6 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
         // _mode_button and _custom_color_button are deliberately absent - tintColorButtonIcon
         // already tints their dot to the colour it names.
         listOf(
-                R.id.color_editor_treatment_button,
                 R.id.color_editor_tone_button,
                 R.id.color_editor_opacity_button
         ).forEach { id -> root.findViewById<MaterialButton>(id)?.iconTint = neutralForegrounds }
@@ -2072,7 +2084,7 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
 
     private fun colorControlIdFor(target: ColorSearchTarget): Int = when (target.control) {
         ColorControl.ACCENT_SOURCE -> R.id.color_editor_accent_source_button
-        ColorControl.TREATMENT -> R.id.color_editor_treatment_button
+        ColorControl.TREATMENT -> R.id.color_editor_treatment_row
         ColorControl.MODIFIER -> R.id.color_editor_modifier_button
         ColorControl.HUE_SHIFT -> R.id.color_editor_hue_shift_button
         ColorControl.GLOBAL_COLOR -> R.id.color_editor_normal_color_button
@@ -3153,6 +3165,7 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
     private fun refreshColorTreatmentSwatches(pref: ColorTreatmentPreference) {
         pref.albumAccents = (parentFragment as? WatchFaceFragment)?.currentAlbumAccents()
                 ?: Triple(DEFAULT_SWATCH_COLOR, DEFAULT_SWATCH_COLOR, DEFAULT_SWATCH_COLOR)
+        pref.albumMaterialSeed = (parentFragment as? WatchFaceFragment)?.currentMaterialSeed()
         pref.globalTreatmentValue = readStringPreference("wear_color_treatment", "expressive")
         pref.colorModifierValue = readStringPreference("wear_color_modifier", "none")
         pref.colorHueShiftValue = store.getString("wear_color_hue_shift", null)?.toIntOrNull() ?: 0
@@ -3162,6 +3175,17 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
         val normalHex = targetCustomHex ?: store.getString("wear_normal_color", null)
         pref.normalPreviewColor = parseHexOrDefault(normalHex)
         pref.normalColorMulti = store.getBoolean("wear_normal_color_multi", true)
+        // The user's own watch at the top of the dialog, drawn with the tapped option by the same
+        // renderer the style grids use - so comparing two treatments needs no trip out of the
+        // dialog and back. Without it the dialog commits on tap, as it did before it had a picture.
+        pref.previewRenderer = (parentFragment as? WatchFaceFragment)?.choicePictures()?.let { pictures ->
+            object : ColorTreatmentPreference.PreviewRenderer {
+                override fun render(key: String, value: String, onDrawn: (Bitmap) -> Unit) =
+                        pictures.requestChoice(key, value, onDrawn = onDrawn)
+
+                override fun cancel() = pictures.cancelChoices()
+            }
+        }
     }
 
     override fun onResume() {
