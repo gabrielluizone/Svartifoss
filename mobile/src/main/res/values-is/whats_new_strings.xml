@@ -1,10 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="whats_new_item_home">Á flipanum „%1$s“ sýnir ný heimasíða þemu þín sem myndir, með flýtistillingum.</string>
-    <string name="whats_new_item_pickers">Stílvalið sýnir nú þitt eigið úr í stað nafnalista.</string>
-    <string name="whats_new_item_notification">Tilkynning Svartifoss er með hnappinn „%1$s“ og sýnir næsta lag.</string>
-    <string name="whats_new_item_songs">Spilunarlisti í YouTube Music sýnir lögin sín á flýtileiðaskjá úrsins.</string>
-    <string name="whats_new_item_icons">Þrjú ný forritstákn: %1$s, %2$s og %3$s.</string>
-    <string name="whats_new_item_quick_panel">Flýtiborðið getur notað eigin hnappa spilandi forrits fyrir líkar við, handahófskennda spilun og endurtekningu.</string>
-    <string name="whats_new_item_fixes">Lagað: flýtileiðir sem ræstu ranga tónlist og langir titlar sem fóru yfir stýringarnar.</string>
+    <string name="whats_new_item_treatments">Fjórar nýjar litameðferðir: %1$s, %2$s, %3$s og %4$s.</string>
+    <string name="whats_new_item_readable">Texti og tákn laga sig að umslaginu fyrir aftan þau og eru læsileg á ljósum og dökkum umslögum.</string>
+    <string name="whats_new_item_picker">Valið á litameðferð sýnir þitt eigið úr með hverjum valkosti áður en þú velur.</string>
+    <string name="whats_new_item_harmonies">%1$s, %2$s og hinar samhljómanirnar líta vel út á öllum umslögum og grátt umslag helst grátt.</string>
 </resources>

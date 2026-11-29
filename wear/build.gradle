@@ -23,7 +23,7 @@ android {
         minSdkVersion 26
         targetSdkVersion 35
         versionCode 197
-        versionName "4.4.1"
+        versionName "4.4.2"
     }
     buildTypes {
         release {

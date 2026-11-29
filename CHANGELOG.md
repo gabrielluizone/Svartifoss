@@ -1,5 +1,29 @@
 # Changelog
 
+## 4.4.2
+
+### Added
+
+- **A Material You colour treatment.** Colours the watch the way Android's own media player does: the colour is picked from the cover the way Android picks it and every element always has the same lightness, so a grey cover stays grey and no album comes out too strong or too dark. It is the third option, under Soft album color.
+
+- **Three more of Android's colour styles: Vivid, True color and Subtle.** Vivid gives every cover its most intense colour, True color keeps the cover's own depth (a deep red stays red, not pink), and Subtle is almost grey with a hint of the cover.
+
+### Changed
+
+- **Text adapts to what is behind it, on by default.** The artist line, the clock and a coloured title now reach a real contrast against the cover as it is drawn, shading included; a colour that already reads is left exactly as chosen, and the switches can still be turned off.
+
+- **The colour treatment picker shows your watch.** Each option has its colours, its name and what it does, and tapping one shows your own watch with it before you press OK.
+- **Clearer names.** "Expressive" is now "Album palette" and "Desaturated" is "Soft album color", which is what they are; both look exactly as before.
+- **Complementary, Triadic, Analogous, Monochrome and Duotone were rebuilt** on the same rules as Material You: every colour is as light on one cover as on the next, and a grey cover stays grey. Themes that use them will look a little different.
+- **"Most vibrant" album accent now applies to Material You and the harmonies too.**
+- **The watch's face picker and its Tiles use the player's colours**, following the colour treatment like the rest of the watch.
+
+### Fixed
+
+- **White text on light colours, and dark text on dark ones.** The Tiles, the quick panel, the Up Next pill, the queue, the clock's automatic colour and the phone app's buttons each had their own rule for light or dark ink, and several gave light colours white text; they now share one, and album colours are corrected without losing their hue.
+
+- **The preview's floor glow matches the watch**: a Black floor no longer previews as grey.
+
 ## 4.4.1
 
 ### Changed

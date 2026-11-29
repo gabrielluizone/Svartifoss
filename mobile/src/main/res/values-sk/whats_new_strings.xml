@@ -1,10 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="whats_new_item_home">Na karte „%1$s“ nová domovská stránka zobrazuje vaše motívy ako obrázky s rýchlymi úpravami.</string>
-    <string name="whats_new_item_pickers">Výber štýlu teraz zobrazuje vaše vlastné hodinky namiesto zoznamu názvov.</string>
-    <string name="whats_new_item_notification">Upozornenie Svartifoss má tlačidlo „%1$s“ a zobrazuje ďalšiu skladbu.</string>
-    <string name="whats_new_item_songs">Zoznam skladieb z YouTube Music vypíše svoje skladby na obrazovke odkazu v hodinkách.</string>
-    <string name="whats_new_item_icons">Tri nové ikony aplikácie: %1$s, %2$s a %3$s.</string>
-    <string name="whats_new_item_quick_panel">Rýchly panel môže používať vlastné tlačidlá Páči sa mi, Náhodne a Opakovať z prehrávajúcej aplikácie.</string>
-    <string name="whats_new_item_fixes">Opravené: odkazy, ktoré spúšťali nesprávnu hudbu, a dlhé názvy zasahujúce do ovládacích prvkov.</string>
+    <string name="whats_new_item_treatments">Štyri nové farebné úpravy: %1$s, %2$s, %3$s a %4$s.</string>
+    <string name="whats_new_item_readable">Text a ikony sa prispôsobujú obalu za nimi, takže zostávajú čitateľné na svetlých aj tmavých obaloch.</string>
+    <string name="whats_new_item_picker">Výber farebnej úpravy ukáže s každou možnosťou vaše vlastné hodinky, skôr než si vyberiete.</string>
+    <string name="whats_new_item_harmonies">%1$s, %2$s a ďalšie harmónie vyzerajú vyvážene na každom obale a sivý obal zostane sivý.</string>
 </resources>

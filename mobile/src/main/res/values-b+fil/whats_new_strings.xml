@@ -1,10 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="whats_new_item_home">Sa tab na “%1$s”, may bagong Home page na nagpapakita ng iyong mga theme bilang mga larawan, kasama ang mabilisang pag-aayos.</string>
-    <string name="whats_new_item_pickers">Ipinapakita na ng mga style picker ang mismong relo mo sa halip na listahan ng mga pangalan.</string>
-    <string name="whats_new_item_notification">May button na “%1$s” ang notification ng Svartifoss at ipinapakita nito ang susunod na track.</string>
-    <string name="whats_new_item_songs">Inililista ng isang playlist ng YouTube Music ang mga kanta nito sa shortcut screen ng relo.</string>
-    <string name="whats_new_item_icons">Tatlong bagong icon ng app: %1$s, %2$s at %3$s.</string>
-    <string name="whats_new_item_quick_panel">Magagamit na ng quick panel ang sariling like, shuffle at repeat na mga button ng app na nagpapatugtog.</string>
-    <string name="whats_new_item_fixes">Naayos: mga shortcut na nagpapatugtog ng maling musika, at mahahabang pamagat na sumasagi sa mga kontrol.</string>
+    <string name="whats_new_item_treatments">Apat na bagong color treatment: %1$s, %2$s, %3$s at %4$s.</string>
+    <string name="whats_new_item_readable">Umaangkop ang teksto at mga icon sa cover sa likod nila, kaya nababasa pa rin sa maliwanag at madilim na artwork.</string>
+    <string name="whats_new_item_picker">Ipinapakita ng tagapili ng color treatment ang sarili mong relo sa bawat opsyon bago ka pumili.</string>
+    <string name="whats_new_item_harmonies">Balanse ang %1$s, %2$s at iba pang harmony sa bawat cover, at nananatiling kulay abo ang kulay-abong cover.</string>
 </resources>

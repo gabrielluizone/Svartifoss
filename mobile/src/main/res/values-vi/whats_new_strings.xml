@@ -1,10 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="whats_new_item_home">Trong tab “%1$s”, trang Chủ mới hiển thị các chủ đề của bạn dưới dạng hình ảnh, kèm điều chỉnh nhanh.</string>
-    <string name="whats_new_item_pickers">Bộ chọn kiểu giờ đây hiển thị chính chiếc đồng hồ của bạn thay vì danh sách tên.</string>
-    <string name="whats_new_item_notification">Thông báo của Svartifoss có nút “%1$s” và hiển thị bài tiếp theo.</string>
-    <string name="whats_new_item_songs">Danh sách phát YouTube Music liệt kê các bài hát trên màn hình lối tắt của đồng hồ.</string>
-    <string name="whats_new_item_icons">Ba biểu tượng ứng dụng mới: %1$s, %2$s và %3$s.</string>
-    <string name="whats_new_item_quick_panel">Bảng nhanh có thể dùng các nút thích, trộn bài và lặp lại của chính ứng dụng đang phát.</string>
-    <string name="whats_new_item_fixes">Đã sửa: lối tắt phát nhầm nhạc và tiêu đề dài đè lên các nút điều khiển.</string>
+    <string name="whats_new_item_treatments">Bốn kiểu xử lý màu mới: %1$s, %2$s, %3$s và %4$s.</string>
+    <string name="whats_new_item_readable">Chữ và biểu tượng thích ứng với bìa phía sau, nên vẫn dễ đọc trên bìa sáng lẫn bìa tối.</string>
+    <string name="whats_new_item_picker">Bộ chọn xử lý màu hiển thị chính đồng hồ của bạn với từng tùy chọn trước khi bạn chọn.</string>
+    <string name="whats_new_item_harmonies">%1$s, %2$s và các phối màu hài hòa khác trông cân bằng trên mọi bìa, và bìa xám vẫn giữ màu xám.</string>
 </resources>

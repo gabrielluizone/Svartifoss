@@ -42,7 +42,7 @@ object WhatsNewPrompt {
      * The first build that carries the notes below. An update from anything older shows them; an
      * update from this one onwards, or a fresh install, does not.
      */
-    const val FIRST_RELEASE_WITH_NOTES = 95L
+    const val FIRST_RELEASE_WITH_NOTES = 97L
 
     private const val PREFS = "whats_new"
     private const val KEY_LAST_SEEN_VERSION_CODE = "last_seen_version_code"
@@ -112,23 +112,24 @@ object WhatsNewPrompt {
         null
     }
 
-    /** The notes the screen lists, in order, already in the app's language. */
+    /**
+     * The notes the screen lists, in order, already in the app's language. 4.4.2 is the colour
+     * update; the treatment names are the picker's own strings, so a note cannot call one
+     * differently from the screen it describes.
+     */
     internal fun items(context: Context): List<Item> = listOf(
-            Item(R.drawable.ic_watch,
-                    context.getString(R.string.whats_new_item_home, context.getString(R.string.nav_watch_face))),
-            Item(R.drawable.ic_palette, context.getString(R.string.whats_new_item_pickers)),
-            Item(R.drawable.ic_bell,
+            Item(R.drawable.ic_palette,
                     context.getString(
-                            R.string.whats_new_item_notification,
-                            // Queue since 4.4.1, where it took the Themes button's place.
-                            context.getString(R.string.quick_tool_queue))),
-            Item(R.drawable.ic_playlist_play, context.getString(R.string.whats_new_item_songs)),
-            Item(R.drawable.ic_apps,
+                            R.string.whats_new_item_treatments,
+                            context.getString(R.string.wear_color_treatment_name_material_you),
+                            context.getString(R.string.wear_color_treatment_name_vivid),
+                            context.getString(R.string.wear_color_treatment_name_true_color),
+                            context.getString(R.string.wear_color_treatment_name_subtle))),
+            Item(R.drawable.ic_contrast, context.getString(R.string.whats_new_item_readable)),
+            Item(R.drawable.ic_watch, context.getString(R.string.whats_new_item_picker)),
+            Item(R.drawable.ic_colors,
                     context.getString(
-                            R.string.whats_new_item_icons,
-                            context.getString(R.string.app_icon_style_coral),
-                            context.getString(R.string.app_icon_style_ocean),
-                            context.getString(R.string.app_icon_style_violet))),
-            Item(R.drawable.ic_bolt, context.getString(R.string.whats_new_item_quick_panel)),
-            Item(R.drawable.ic_build, context.getString(R.string.whats_new_item_fixes)))
+                            R.string.whats_new_item_harmonies,
+                            context.getString(R.string.wear_color_treatment_name_complementary),
+                            context.getString(R.string.wear_color_treatment_name_triadic))))
 }
