@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-11-23T14:57:07.221Z",
+  "generatedAt": "2026-11-30T15:46:15.194Z",
   "themes": [
     {
       "id": "4c36f4e1-9e62-4a1a-94b7-ac357550868a",
@@ -52,7 +52,7 @@
       "publishedAt": "2026-09-21T03:00:29.510Z",
       "likes": 2,
       "settingsDigest": "sha256:ee672b58672655b04118def4a3be5213dfb0e5fd7619d1530e96ac098d38dae7",
-      "installs": 2
+      "installs": 3
     },
     {
       "id": "d91d74e0-9d3b-4423-97af-72faa1fcbfcb",
@@ -65,7 +65,7 @@
       "publishedAt": "2026-09-17T09:31:28.609Z",
       "likes": 2,
       "settingsDigest": "sha256:fc2ed8ca457f9bbd4b87fec2500e7a97f0ca323dc52fe209278187b0fef21dfb",
-      "installs": 4
+      "installs": 5
     },
     {
       "id": "567a2bdd-11e4-4a0f-8ddc-031c5db3905a",
@@ -129,7 +129,7 @@
       "minimumAppVersion": "4.0",
       "publishedAt": "2026-08-24T00:00:00Z",
       "likes": 1,
-      "settingsDigest": "sha256:27c9cae8c7c1ce70c3ed176fcf8de0b606e4bc47d0459ab206669bf7f974c405",
+      "settingsDigest": "sha256:39232bdca5b7f46d169cce0b8dc7a9c86a6ceaf6d9f601593dd8cedbaf07ed30",
       "installs": 4
     },
     {
@@ -142,7 +142,7 @@
       "minimumAppVersion": "4.0",
       "publishedAt": "2026-08-24T00:00:00Z",
       "likes": 1,
-      "settingsDigest": "sha256:04f6a5b8cfdcd3e062674f204ac06303f7200dddb580c9ed40a1a5332f8709e6",
+      "settingsDigest": "sha256:db4d3b304cb6669af8187975793d4cb8aaf61fbfccc3fab6d729cbbeb514b1da",
       "installs": 10
     },
     {
@@ -155,7 +155,7 @@
       "minimumAppVersion": "4.0",
       "publishedAt": "2026-08-24T00:00:00Z",
       "likes": 0,
-      "settingsDigest": "sha256:86b9d566fab952cbbbab052d9cff27a0d9dd4851a7738c27fca5d37d9f7e3f63",
+      "settingsDigest": "sha256:5741e0e7650274321757c327073c6d4fecef446e69b09dd4497b2634336dfa98",
       "installs": 5
     },
     {
@@ -168,7 +168,7 @@
       "minimumAppVersion": "4.0",
       "publishedAt": "2026-08-24T00:00:00Z",
       "likes": 0,
-      "settingsDigest": "sha256:eda0f152d5abbb3b0f936e42ff295768e4ddea4177ededf5ab126513aa1cf3a3",
+      "settingsDigest": "sha256:e4850d972590d91f1d3d13de493f0dfa9d101f0aed1e1ed2d77bc7a7288f67c4",
       "installs": 5
     }
   ]
