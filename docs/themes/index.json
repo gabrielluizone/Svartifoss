@@ -1,7 +1,20 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-11-30T15:46:15.194Z",
+  "generatedAt": "2026-12-01T22:51:33.483Z",
   "themes": [
+    {
+      "id": "d2526016-fece-4049-9faf-7697696e5250",
+      "name": "Minimal",
+      "author": "Hh",
+      "baseFace": "poster",
+      "revision": 1,
+      "schemaVersion": 1,
+      "minimumAppVersion": "4.3",
+      "publishedAt": "2026-12-01T22:51:33.483Z",
+      "likes": 0,
+      "settingsDigest": "sha256:7b715cd1ad337898e92e9d4ff01163fbd444022ca3daf1088666614ae44ecfeb",
+      "installs": 0
+    },
     {
       "id": "4c36f4e1-9e62-4a1a-94b7-ac357550868a",
       "name": "Free Me",
@@ -26,7 +39,7 @@
       "publishedAt": "2026-10-29T10:57:53.121Z",
       "likes": 0,
       "settingsDigest": "sha256:113739edfab64a7fd993f97f1ff97c8a78e42582b032485f29d04fd125a410a8",
-      "installs": 2
+      "installs": 3
     },
     {
       "id": "e4208a70-bde6-4219-bdb4-e6d7c6ef0ef2",
