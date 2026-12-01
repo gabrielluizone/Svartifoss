@@ -80,6 +80,7 @@ import com.svartifoss.snfell.proto.ShortcutPlayMode
 import com.svartifoss.snfell.watch.theme.LocalWatchUiFontFamily
 import com.svartifoss.snfell.watch.theme.WatchTheme
 import com.svartifoss.snfell.watch.view.compose.CurvedClock
+import com.svartifoss.snfell.watch.view.compose.CurvedScrollIndicator
 import com.svartifoss.snfell.watch.view.compose.LoadingBars
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -282,6 +283,11 @@ fun ShortcutDetailContent(
         // of scroll starts carrying the title towards the clock, and the two must not overlap.
         val clockVisible by remember { derivedStateOf { !listState.canScrollBackward } }
         CurvedClock(visible = clockVisible, fontWeight = FontWeight.Bold)
+
+        // A scrolling page says so, the way the queue and the menu do (Wear OS quality guideline
+        // WO-V8). This was the one scrolling screen without it, and the one Google's review
+        // scrolled when it rejected 4.4.2 for a missing scroll bar.
+        CurvedScrollIndicator(listState)
     }
 }
 

@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Changed
+
+- **The watch shows a scroll bar while the shortcut screen and the lyrics scroll**, as the queue and the menu already did, and the "phone app missing" notice now shows the system's when its text scrolls. Google's Wear OS review asks for one on every scrolling screen, and it turned 4.4.2's watch app down because the shortcut screen had none.
+
 ## 4.4.2
 
 ### Added

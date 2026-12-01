@@ -1,4 +1,8 @@
 New in 4.4.2
 • Four new color treatments: Material You, Vivid, True color and Subtle
-• The color picker shows your own watch with each option before you choose
-• Text and icons adapt to the cover behind them, so they stay readable on light and dark artwork
+• The color picker previews each option on your own watch
+• Text and icons adapt to the cover, readable on light and dark artwork
+Also from 4.4.1
+• Queue button on the notification: see what plays next, search it, use the player's own buttons
+• The notification shows the next track's cover and its place in the queue
+• Fixed: the watch app closing on its own while music played

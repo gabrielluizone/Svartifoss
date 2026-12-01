@@ -15,7 +15,9 @@
      has, and the content scrolls in a ScrollView as a floor under it - a translated sentence or a
      large font scale then costs a scroll instead of the button. The English text is written to fit
      a small round watch without scrolling at all, which is the case that matters: nothing on this
-     screen says "scroll". -->
+     screen says "scroll". When it does scroll it shows the platform's scroll bar (on a round watch
+     a curved one, only while the content moves): Wear OS quality guideline WO-V8 asks every
+     scrollable view for one, and this one first said "none". -->
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
@@ -35,7 +37,7 @@
             android:focusable="true"
             android:paddingTop="20dp"
             android:paddingBottom="20dp"
-            android:scrollbars="none"
+            android:scrollbars="vertical"
             app:boxedEdges="left|right">
 
             <!-- Takes the crown, which scrolls a focused ScrollView. -->

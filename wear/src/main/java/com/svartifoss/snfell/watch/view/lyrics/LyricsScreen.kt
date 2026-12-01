@@ -54,6 +54,7 @@ import com.svartifoss.snfell.common.LyricLine
 import com.svartifoss.snfell.common.LyricsParser
 import com.svartifoss.snfell.common.MusicGlyphs
 import com.svartifoss.snfell.watch.theme.LocalWatchUiFontFamily
+import com.svartifoss.snfell.watch.view.compose.CurvedScrollIndicator
 import com.svartifoss.snfell.watch.view.compose.KaraokeLyricLine
 import com.svartifoss.snfell.watch.view.compose.LoadingBars
 import com.svartifoss.snfell.watch.view.compose.rememberLyricText
@@ -221,44 +222,52 @@ private fun SyncedLyrics(
         }
     }
 
-    ScalingLazyColumn(
-            state = listState,
-            modifier = Modifier.fillMaxSize(),
-            contentPadding = PaddingValues(horizontal = 18.dp, vertical = BAND_PADDING_DP.dp),
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(LINE_SPACING_DP.dp),
-            // Passed explicitly, and never null: the overload without it is a deprecated
-            // compatibility shim whose legacy touch path stops plain swipes scrolling at all -
-            // the same trap QueueScreen and MenuScreen document. Ambient delivers no input, so
-            // there is nothing to suppress there.
-            rotaryScrollableBehavior =
-                    RotaryScrollableDefaults.behavior(scrollableState = listState)
-    ) {
-        itemsIndexed(lines) { index, line ->
-            LyricRow(
-                    line = line,
-                    isCurrent = index == currentIndex,
-                    // Both sides, not just the next one: the trio is the point - see
-                    // INACTIVE_ALPHA. Guarded on currentIndex being real, or with no current line
-                    // (before the first lyric) index -1 would light row 0 as a neighbour.
-                    isNeighbour = currentIndex >= 0 &&
-                            (index == currentIndex - 1 || index == currentIndex + 1),
-                    accentColor = accentColor,
-                    ambient = ambient,
-                    fontFamily = fontFamily,
-                    onSeek = { onSeekToLine(line) },
-                    positionMs = positionMs,
-                    // Shared with the Verse face, which draws the same bar under its own current
-                    // line - see LyricsParser.lineProgress.
-                    lineProgress = if (index == currentIndex) {
-                        LyricsParser.lineProgress(lines, index, positionMs, durationMs)
-                    } else {
-                        0f
-                    },
-                    // The word-level renderer needs the same end-of-line boundary the progress
-                    // bar above already resolves, or the line's last word would run out at a
-                    // different moment than the hairline beneath it does.
-                    lineEndMs = LyricsParser.lineEnd(lines, index, durationMs) ?: positionMs)
+    Box(Modifier.fillMaxSize()) {
+        ScalingLazyColumn(
+                state = listState,
+                modifier = Modifier.fillMaxSize(),
+                contentPadding = PaddingValues(horizontal = 18.dp, vertical = BAND_PADDING_DP.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(LINE_SPACING_DP.dp),
+                // Passed explicitly, and never null: the overload without it is a deprecated
+                // compatibility shim whose legacy touch path stops plain swipes scrolling at all -
+                // the same trap QueueScreen and MenuScreen document. Ambient delivers no input, so
+                // there is nothing to suppress there.
+                rotaryScrollableBehavior =
+                        RotaryScrollableDefaults.behavior(scrollableState = listState)
+        ) {
+            itemsIndexed(lines) { index, line ->
+                LyricRow(
+                        line = line,
+                        isCurrent = index == currentIndex,
+                        // Both sides, not just the next one: the trio is the point - see
+                        // INACTIVE_ALPHA. Guarded on currentIndex being real, or with no current line
+                        // (before the first lyric) index -1 would light row 0 as a neighbour.
+                        isNeighbour = currentIndex >= 0 &&
+                                (index == currentIndex - 1 || index == currentIndex + 1),
+                        accentColor = accentColor,
+                        ambient = ambient,
+                        fontFamily = fontFamily,
+                        onSeek = { onSeekToLine(line) },
+                        positionMs = positionMs,
+                        // Shared with the Verse face, which draws the same bar under its own current
+                        // line - see LyricsParser.lineProgress.
+                        lineProgress = if (index == currentIndex) {
+                            LyricsParser.lineProgress(lines, index, positionMs, durationMs)
+                        } else {
+                            0f
+                        },
+                        // The word-level renderer needs the same end-of-line boundary the progress
+                        // bar above already resolves, or the line's last word would run out at a
+                        // different moment than the hairline beneath it does.
+                        lineEndMs = LyricsParser.lineEnd(lines, index, durationMs) ?: positionMs)
+            }
+        }
+        // Wear OS quality guideline WO-V8: a scrolling view shows its scroll bar while the
+        // user scrolls it. Not in ambient: nothing can be scrolled by hand there, and the
+        // always-on panel must not light a decoration for the automatic scroll between lines.
+        if (!ambient) {
+            CurvedScrollIndicator(listState)
         }
     }
 }
@@ -417,37 +426,44 @@ private fun LyricRow(
 private fun PlainLyrics(text: String, ambient: Boolean, fontFamily: FontFamily) {
     val scrollState = rememberScrollState()
     val focusRequester = remember { FocusRequester() }
-    Column(
-            modifier = Modifier
-                    .fillMaxSize()
-                    // requestFocusOnHierarchyActive, not the older rememberActiveFocusRequester:
-                    // that one is deprecated, and this project has already been caught once taking
-                    // a deprecated Wear rotary API at face value - the ScalingLazyColumn overload
-                    // without an explicit behaviour, whose legacy touch path stopped plain swipes
-                    // scrolling at all (see the note on the synced view above).
-                    //
-                    // Order matters and the requester is attached only once: this node is itself a
-                    // FocusRequesterModifierNode, so it focuses the next focus target in the chain
-                    // - which is the one rotaryScrollable adds. Adding a second .focusRequester()
-                    // here would bind the same requester to two nodes and make "which one gets
-                    // focused" a coin toss.
-                    .requestFocusOnHierarchyActive()
-                    .rotaryScrollable(
-                            RotaryScrollableDefaults.behavior(scrollableState = scrollState),
-                            focusRequester = focusRequester)
-                    .verticalScroll(scrollState)
-                    .padding(horizontal = 20.dp, vertical = 52.dp),
-            horizontalAlignment = Alignment.CenterHorizontally
-    ) {
-        val plainColor = Color.White.copy(alpha = if (ambient) 0.6f else 0.86f)
-        Text(
-                text = rememberLyricText(text),
-                color = plainColor,
-                fontFamily = fontFamily,
-                inlineContent = svartifossNoteContent(plainColor),
-                fontSize = 15.sp,
-                textAlign = TextAlign.Center)
-        Box(Modifier.height(20.dp))
+    Box(Modifier.fillMaxSize()) {
+        Column(
+                modifier = Modifier
+                        .fillMaxSize()
+                        // requestFocusOnHierarchyActive, not the older rememberActiveFocusRequester:
+                        // that one is deprecated, and this project has already been caught once taking
+                        // a deprecated Wear rotary API at face value - the ScalingLazyColumn overload
+                        // without an explicit behaviour, whose legacy touch path stopped plain swipes
+                        // scrolling at all (see the note on the synced view above).
+                        //
+                        // Order matters and the requester is attached only once: this node is itself a
+                        // FocusRequesterModifierNode, so it focuses the next focus target in the chain
+                        // - which is the one rotaryScrollable adds. Adding a second .focusRequester()
+                        // here would bind the same requester to two nodes and make "which one gets
+                        // focused" a coin toss.
+                        .requestFocusOnHierarchyActive()
+                        .rotaryScrollable(
+                                RotaryScrollableDefaults.behavior(scrollableState = scrollState),
+                                focusRequester = focusRequester)
+                        .verticalScroll(scrollState)
+                        .padding(horizontal = 20.dp, vertical = 52.dp),
+                horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+            val plainColor = Color.White.copy(alpha = if (ambient) 0.6f else 0.86f)
+            Text(
+                    text = rememberLyricText(text),
+                    color = plainColor,
+                    fontFamily = fontFamily,
+                    inlineContent = svartifossNoteContent(plainColor),
+                    fontSize = 15.sp,
+                    textAlign = TextAlign.Center)
+            Box(Modifier.height(20.dp))
+        }
+        // Wear OS quality guideline WO-V8: a scrolling view shows its scroll bar while the
+        // user scrolls it. Not in ambient, where nothing can be scrolled by hand.
+        if (!ambient) {
+            CurvedScrollIndicator(scrollState)
+        }
     }
 }
 

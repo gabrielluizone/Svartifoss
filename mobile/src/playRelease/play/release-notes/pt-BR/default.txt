@@ -1,4 +1,8 @@
 Novidades do 4.4.2
 • Quatro novos tratamentos de cor: Material You, Vívida, Cor fiel e Sutil
-• O seletor de cor mostra o seu relógio com cada opção antes de você escolher
-• Textos e ícones se adaptam à capa atrás deles e continuam legíveis em capas claras e escuras
+• O seletor mostra cada opção no seu relógio antes de escolher
+• Textos e ícones se adaptam à capa e ficam legíveis em capas claras e escuras
+Também do 4.4.1
+• Botão Fila na notificação: veja o que toca a seguir, busque nela e use os botões do player
+• A notificação mostra a capa da próxima faixa e sua posição na fila
+• Corrigido: app do relógio fechando sozinho durante a música

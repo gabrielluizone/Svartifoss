@@ -3,6 +3,7 @@ package com.svartifoss.snfell.watch.view.compose
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.fillMaxSize
@@ -187,9 +188,46 @@ private const val FACE_CLOCK_SP = FaceGeometry.Classic.CLOCK_SP
  */
 @Composable
 internal fun BoxScope.CurvedScrollIndicator(listState: ScalingLazyListState) {
+    CurvedScrollIndicatorArc(scrolling = listState.isScrollInProgress) {
+        val total = listState.layoutInfo.totalItemsCount
+        if (total <= 1) {
+            null
+        } else {
+            (listState.centerItemIndex.toFloat() / (total - 1)).coerceIn(0f, 1f)
+        }
+    }
+}
+
+/**
+ * The same indicator for a plain `verticalScroll` column, which has no list state to read.
+ *
+ * Wear OS quality guideline WO-V8 asks every scrollable view to show its scroll bar while the user
+ * scrolls, and Google's review checks it on whichever screen it happens to scroll - 4.4.2 was
+ * rejected for the shortcut screen lacking one. Hence one of these on every scrolling surface, and
+ * `ScrollIndicatorContractTest` to keep it that way.
+ */
+@Composable
+internal fun BoxScope.CurvedScrollIndicator(scrollState: ScrollState) {
+    CurvedScrollIndicatorArc(scrolling = scrollState.isScrollInProgress) {
+        val end = scrollState.maxValue
+        // Int.MAX_VALUE until the first measure: with no range yet there is nothing to show.
+        if (end <= 0 || end == Int.MAX_VALUE) {
+            null
+        } else {
+            (scrollState.value.toFloat() / end).coerceIn(0f, 1f)
+        }
+    }
+}
+
+/**
+ * The drawing both overloads share. [fraction] is how far along the scroll is (0 to 1), or null
+ * when there is nothing to indicate; it is read inside the draw lambda, never in composition.
+ */
+@Composable
+private fun CurvedScrollIndicatorArc(scrolling: Boolean, fraction: () -> Float?) {
     var active by remember { mutableStateOf(false) }
-    LaunchedEffect(listState.isScrollInProgress) {
-        if (listState.isScrollInProgress) {
+    LaunchedEffect(scrolling) {
+        if (scrolling) {
             active = true
         } else {
             delay(1200L)
@@ -212,10 +250,7 @@ internal fun BoxScope.CurvedScrollIndicator(listState: ScalingLazyListState) {
         val alpha = alphaState.value
         if (alpha <= 0.01f) return@Canvas
 
-        val total = listState.layoutInfo.totalItemsCount
-        if (total <= 1) return@Canvas
-
-        val scrollFraction = (listState.centerItemIndex.toFloat() / (total - 1)).coerceIn(0f, 1f)
+        val scrollFraction = fraction() ?: return@Canvas
 
         val stroke = 4.dp.toPx()
         val inset = stroke / 2f + 2.dp.toPx()
