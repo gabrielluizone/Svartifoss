@@ -4,4 +4,5 @@
     <string name="whats_new_item_readable">Text a ikony se přizpůsobují obalu za nimi, takže zůstávají čitelné na světlých i tmavých obalech.</string>
     <string name="whats_new_item_picker">Výběr barevné úpravy ukáže s každou možností vaše vlastní hodinky, než si vyberete.</string>
     <string name="whats_new_item_harmonies">%1$s, %2$s a další harmonie vypadají vyváženě na každém obalu a šedý obal zůstane šedý.</string>
+    <string name="whats_new_item_notification">Oznámení Svartifoss má tlačítko „%1$s“ a ukazuje další skladbu.</string>
 </resources>

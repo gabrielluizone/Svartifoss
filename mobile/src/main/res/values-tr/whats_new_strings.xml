@@ -4,4 +4,5 @@
     <string name="whats_new_item_readable">Metin ve simgeler arkalarındaki kapağa uyum sağlar, böylece açık ve koyu kapaklarda okunabilir kalır.</string>
     <string name="whats_new_item_picker">Renk işlemi seçici, seçmeden önce her seçeneği kendi saatinizde gösterir.</string>
     <string name="whats_new_item_harmonies">%1$s, %2$s ve diğer uyumlar her kapakta dengeli görünür ve gri bir kapak gri kalır.</string>
+    <string name="whats_new_item_notification">Svartifoss bildiriminde “%1$s” düğmesi var ve sonraki parçayı gösteriyor.</string>
 </resources>

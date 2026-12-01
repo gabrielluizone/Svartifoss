@@ -116,6 +116,10 @@ object WhatsNewPrompt {
      * The notes the screen lists, in order, already in the app's language. 4.4.2 is the colour
      * update; the treatment names are the picker's own strings, so a note cannot call one
      * differently from the screen it describes.
+     *
+     * The last note is 4.4.1's. On Google Play 4.4.1 never reached anyone - 4.4.2 was sent over it
+     * while it was in review - so a Play user moves from 4.4 straight to this build and would
+     * otherwise never hear that the notification's Themes button, which 4.4 announced, became Queue.
      */
     internal fun items(context: Context): List<Item> = listOf(
             Item(R.drawable.ic_palette,
@@ -131,5 +135,9 @@ object WhatsNewPrompt {
                     context.getString(
                             R.string.whats_new_item_harmonies,
                             context.getString(R.string.wear_color_treatment_name_complementary),
-                            context.getString(R.string.wear_color_treatment_name_triadic))))
+                            context.getString(R.string.wear_color_treatment_name_triadic))),
+            Item(R.drawable.ic_bell,
+                    context.getString(
+                            R.string.whats_new_item_notification,
+                            context.getString(R.string.quick_tool_queue))))
 }

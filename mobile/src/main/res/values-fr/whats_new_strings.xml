@@ -4,4 +4,5 @@
     <string name="whats_new_item_readable">Le texte et les icônes s’adaptent à la pochette derrière eux et restent lisibles sur les pochettes claires et sombres.</string>
     <string name="whats_new_item_picker">Le sélecteur de traitement de couleur montre votre propre montre avec chaque option avant de choisir.</string>
     <string name="whats_new_item_harmonies">%1$s, %2$s et les autres harmonies sont équilibrées sur chaque pochette, et une pochette grise reste grise.</string>
+    <string name="whats_new_item_notification">La notification de Svartifoss a un bouton « %1$s » et affiche le titre suivant.</string>
 </resources>

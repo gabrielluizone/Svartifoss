@@ -4,4 +4,5 @@
     <string name="whats_new_item_readable">Text und Symbole passen sich dem Cover dahinter an und bleiben auf hellen und dunklen Covern lesbar.</string>
     <string name="whats_new_item_picker">Die Auswahl der Farbbehandlung zeigt deine eigene Uhr mit jeder Option, bevor du wählst.</string>
     <string name="whats_new_item_harmonies">%1$s, %2$s und die anderen Harmonien wirken auf jedem Cover ausgewogen, und ein graues Cover bleibt grau.</string>
+    <string name="whats_new_item_notification">Die Svartifoss-Benachrichtigung hat eine „%1$s“-Taste und zeigt den nächsten Titel.</string>
 </resources>

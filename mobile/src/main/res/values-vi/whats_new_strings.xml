@@ -4,4 +4,5 @@
     <string name="whats_new_item_readable">Chữ và biểu tượng thích ứng với bìa phía sau, nên vẫn dễ đọc trên bìa sáng lẫn bìa tối.</string>
     <string name="whats_new_item_picker">Bộ chọn xử lý màu hiển thị chính đồng hồ của bạn với từng tùy chọn trước khi bạn chọn.</string>
     <string name="whats_new_item_harmonies">%1$s, %2$s và các phối màu hài hòa khác trông cân bằng trên mọi bìa, và bìa xám vẫn giữ màu xám.</string>
+    <string name="whats_new_item_notification">Thông báo của Svartifoss có nút “%1$s” và hiển thị bài tiếp theo.</string>
 </resources>

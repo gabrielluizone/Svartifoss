@@ -4,4 +4,5 @@
     <string name="whats_new_item_readable">मजकूर आणि आयकॉन मागील कव्हरनुसार जुळवून घेतात, त्यामुळे फिकट आणि गडद कव्हरवर वाचता येतात.</string>
     <string name="whats_new_item_picker">रंग ट्रीटमेंट निवडक निवडण्यापूर्वी प्रत्येक पर्यायासह तुमचे स्वतःचे घड्याळ दाखवतो.</string>
     <string name="whats_new_item_harmonies">%1$s, %2$s आणि इतर हार्मनी प्रत्येक कव्हरवर संतुलित दिसतात, आणि राखाडी कव्हर राखाडीच राहते.</string>
+    <string name="whats_new_item_notification">Svartifoss च्या सूचनेत “%1$s” बटण आहे आणि ती पुढचा ट्रॅक दाखवते.</string>
 </resources>

@@ -4,4 +4,5 @@
     <string name="whats_new_item_readable">文字とアイコンが背後のカバーに合わせて変わり、明るいカバーでも暗いカバーでも読みやすくなりました。</string>
     <string name="whats_new_item_picker">カラー処理の選択画面で、選ぶ前に各オプションをあなたのウォッチで確認できます。</string>
     <string name="whats_new_item_harmonies">%1$s、%2$s などのハーモニーはどのカバーでもバランスよく、グレーのカバーはグレーのままです。</string>
+    <string name="whats_new_item_notification">Svartifoss の通知に「%1$s」ボタンが付き、次の曲も表示されます。</string>
 </resources>

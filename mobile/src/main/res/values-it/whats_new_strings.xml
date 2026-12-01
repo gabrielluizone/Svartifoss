@@ -4,4 +4,5 @@
     <string name="whats_new_item_readable">Testo e icone si adattano alla copertina dietro di loro e restano leggibili su copertine chiare e scure.</string>
     <string name="whats_new_item_picker">Il selettore del trattamento del colore mostra il tuo orologio con ogni opzione prima di scegliere.</string>
     <string name="whats_new_item_harmonies">%1$s, %2$s e le altre armonie appaiono equilibrate su ogni copertina, e una copertina grigia resta grigia.</string>
+    <string name="whats_new_item_notification">La notifica di Svartifoss ha un pulsante “%1$s” e mostra il brano successivo.</string>
 </resources>

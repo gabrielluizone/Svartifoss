@@ -4,4 +4,5 @@
     <string name="whats_new_item_readable">লেখা ও আইকন পেছনের কভারের সঙ্গে মানিয়ে নেয়, তাই হালকা ও গাঢ় কভারে পড়া যায়।</string>
     <string name="whats_new_item_picker">রঙের ট্রিটমেন্ট বাছাইকারী বেছে নেওয়ার আগে প্রতিটি বিকল্পে আপনার নিজের ঘড়ি দেখায়।</string>
     <string name="whats_new_item_harmonies">%1$s, %2$s ও অন্যান্য হারমোনি প্রতিটি কভারে ভারসাম্যপূর্ণ দেখায়, আর ধূসর কভার ধূসরই থাকে।</string>
+    <string name="whats_new_item_notification">Svartifoss-এর নোটিফিকেশনে এখন একটি “%1$s” বোতাম আছে এবং এটি পরের ট্র্যাক দেখায়।</string>
 </resources>

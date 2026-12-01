@@ -4,4 +4,5 @@
     <string name="whats_new_item_readable">ข้อความและไอคอนปรับตามปกที่อยู่ด้านหลัง จึงอ่านได้ชัดทั้งบนปกสว่างและปกมืด</string>
     <string name="whats_new_item_picker">ตัวเลือกการปรับแต่งสีจะแสดงนาฬิกาของคุณเองในแต่ละตัวเลือกก่อนที่คุณจะเลือก</string>
     <string name="whats_new_item_harmonies">%1$s, %2$s และฮาร์โมนีอื่นๆ ดูสมดุลบนทุกปก และปกสีเทายังคงเป็นสีเทา</string>
+    <string name="whats_new_item_notification">การแจ้งเตือนของ Svartifoss มีปุ่ม “%1$s” และแสดงแทร็กถัดไป</string>
 </resources>

@@ -4,4 +4,5 @@
     <string name="whats_new_item_readable">دەق و ئایکۆنەکان لەگەڵ بەرگی پشتیان دەگونجێن، بۆیە لەسەر بەرگی ڕووناک و تاریک خوێندراو دەمێننەوە.</string>
     <string name="whats_new_item_picker">هەڵبژێری چارەسەری ڕەنگ کاتژمێرەکەی خۆت لەگەڵ هەر هەڵبژاردەیەک پیشان دەدات پێش ئەوەی هەڵیبژێریت.</string>
     <string name="whats_new_item_harmonies">%1$s، %2$s و هاوئاهەنگییەکانی تر لەسەر هەموو بەرگێک هاوسەنگ دەردەکەون، و بەرگی خۆڵەمێشی خۆڵەمێشی دەمێنێتەوە.</string>
+    <string name="whats_new_item_notification">ئاگادارکردنەوەی Svartifoss دوگمەی “%1$s”ی هەیە و گۆرانی دواتر پیشان دەدات.</string>
 </resources>

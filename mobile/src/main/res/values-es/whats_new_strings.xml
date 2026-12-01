@@ -4,4 +4,5 @@
     <string name="whats_new_item_readable">El texto y los iconos se adaptan a la portada que tienen detrás y siguen legibles en portadas claras y oscuras.</string>
     <string name="whats_new_item_picker">El selector de tratamiento de color muestra tu propio reloj con cada opción antes de elegir.</string>
     <string name="whats_new_item_harmonies">%1$s, %2$s y las demás armonías se ven equilibradas en cada portada, y una portada gris sigue gris.</string>
+    <string name="whats_new_item_notification">La notificación de Svartifoss tiene un botón “%1$s” y muestra la siguiente canción.</string>
 </resources>

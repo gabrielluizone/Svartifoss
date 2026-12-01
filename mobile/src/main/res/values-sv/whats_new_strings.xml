@@ -4,4 +4,5 @@
     <string name="whats_new_item_readable">Text och ikoner anpassar sig efter omslaget bakom dem och förblir läsbara på ljusa och mörka omslag.</string>
     <string name="whats_new_item_picker">Väljaren för färgbehandling visar din egen klocka med varje alternativ innan du väljer.</string>
     <string name="whats_new_item_harmonies">%1$s, %2$s och de andra harmonierna ser balanserade ut på alla omslag, och ett grått omslag förblir grått.</string>
+    <string name="whats_new_item_notification">Svartifoss-aviseringen har en ”%1$s”-knapp och visar nästa låt.</string>
 </resources>

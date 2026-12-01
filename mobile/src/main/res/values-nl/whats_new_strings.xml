@@ -4,4 +4,5 @@
     <string name="whats_new_item_readable">Tekst en pictogrammen passen zich aan de hoes erachter aan en blijven leesbaar op lichte en donkere hoezen.</string>
     <string name="whats_new_item_picker">De keuze voor kleurbehandeling toont je eigen horloge met elke optie voordat je kiest.</string>
     <string name="whats_new_item_harmonies">%1$s, %2$s en de andere harmonieën zien er op elke hoes evenwichtig uit, en een grijze hoes blijft grijs.</string>
+    <string name="whats_new_item_notification">De melding van Svartifoss heeft een knop “%1$s” en toont het volgende nummer.</string>
 </resources>

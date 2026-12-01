@@ -4,4 +4,5 @@
     <string name="whats_new_item_readable">Textos e ícones adaptam-se à capa atrás deles e continuam legíveis em capas claras e escuras.</string>
     <string name="whats_new_item_picker">O seletor de tratamento de cor mostra o seu próprio relógio com cada opção antes de escolher.</string>
     <string name="whats_new_item_harmonies">%1$s, %2$s e as outras harmonias ficam equilibradas em qualquer capa, e uma capa cinzenta continua cinzenta.</string>
+    <string name="whats_new_item_notification">A notificação do Svartifoss tem um botão “%1$s” e mostra a faixa seguinte.</string>
 </resources>
