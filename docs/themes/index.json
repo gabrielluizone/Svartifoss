@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-06T13:42:45.332Z",
+  "generatedAt": "2026-12-12T19:51:08.938Z",
   "themes": [
     {
       "id": "d2526016-fece-4049-9faf-7697696e5250",
@@ -52,7 +52,7 @@
       "publishedAt": "2026-10-29T10:57:53.121Z",
       "likes": 0,
       "settingsDigest": "sha256:0fe541e6a58aa7d6a59b96349d105e3b78494f341f20301a9f9c02b021cffa98",
-      "installs": 3
+      "installs": 4
     },
     {
       "id": "502e5e8a-23ef-414a-8eac-4a8b853572c6",
@@ -78,7 +78,7 @@
       "publishedAt": "2026-09-17T09:31:28.609Z",
       "likes": 2,
       "settingsDigest": "sha256:fc2ed8ca457f9bbd4b87fec2500e7a97f0ca323dc52fe209278187b0fef21dfb",
-      "installs": 5
+      "installs": 6
     },
     {
       "id": "567a2bdd-11e4-4a0f-8ddc-031c5db3905a",
@@ -91,7 +91,7 @@
       "publishedAt": "2026-09-06T19:52:46.982Z",
       "likes": 0,
       "settingsDigest": "sha256:bd8235f1f2e91293a6f7b1a52bd7610272cfcf5331b01dc7c4cb1c232552dcf3",
-      "installs": 15
+      "installs": 16
     },
     {
       "id": "634ec24e-c4f6-4a00-a582-a268ddf56f9b",
@@ -156,7 +156,7 @@
       "publishedAt": "2026-08-24T00:00:00Z",
       "likes": 1,
       "settingsDigest": "sha256:db4d3b304cb6669af8187975793d4cb8aaf61fbfccc3fab6d729cbbeb514b1da",
-      "installs": 10
+      "installs": 11
     },
     {
       "id": "3f038d6e-c0e1-49e5-91e3-70a13ce3dbac",
@@ -169,7 +169,7 @@
       "publishedAt": "2026-08-24T00:00:00Z",
       "likes": 0,
       "settingsDigest": "sha256:5741e0e7650274321757c327073c6d4fecef446e69b09dd4497b2634336dfa98",
-      "installs": 5
+      "installs": 6
     },
     {
       "id": "5de63f5e-d61e-426a-9269-27d9e3ddd24a",
