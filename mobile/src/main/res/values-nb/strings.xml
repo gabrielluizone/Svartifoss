@@ -2079,7 +2079,7 @@ Når Vibration Center får klokken til å vibrere, viser Svartifoss en popup med
         <item>Spør hver gang</item>
     </string-array>
     <string name="setting_persistent_notification">Administrer varselet \"Svartifoss aktiv\"</string>
-    <string name="setting_persistent_notification_description">Åpner Android-innstillingene for dette varselet — demp det, skjul det fra låseskjermen eller juster det på annen måte. Det kan ikke slås helt av: Android krever et vedvarende varsel mens bakgrunnstjenesten som kommuniserer med klokken kjører.</string>
+    <string name="setting_persistent_notification_description">Varselet på telefonen forsvinner noen sekunder etter at du setter avspillingen på pause eller stopper den. Åpner Android-innstillingene for dette varselet.</string>
     <string name="setting_notification_access">Tilgang til medievarsler</string>
     <string name="setting_notification_access_enabled">Tillatt · Trykk for å se gjennom Android-innstillingene</string>
     <string name="setting_notification_access_disabled">Ikke tillatt · Kreves for mediehandlinger i varsler og filtre for automatisk start</string>

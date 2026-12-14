@@ -1,8 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="whats_new_item_treatments">Fyra nya färgbehandlingar: %1$s, %2$s, %3$s och %4$s.</string>
-    <string name="whats_new_item_readable">Text och ikoner anpassar sig efter omslaget bakom dem och förblir läsbara på ljusa och mörka omslag.</string>
-    <string name="whats_new_item_picker">Väljaren för färgbehandling visar din egen klocka med varje alternativ innan du väljer.</string>
-    <string name="whats_new_item_harmonies">%1$s, %2$s och de andra harmonierna ser balanserade ut på alla omslag, och ett grått omslag förblir grått.</string>
-    <string name="whats_new_item_notification">Svartifoss-aviseringen har en ”%1$s”-knapp och visar nästa låt.</string>
+    <string name="whats_new_item_notification">Aviseringen på telefonen försvinner några sekunder efter att du pausar eller stoppar uppspelningen.</string>
+    <string name="whats_new_item_paused_hold">Välj hur länge genvägen ska visas på urtavlan efter paus i inställningarna för automatisering.</string>
 </resources>

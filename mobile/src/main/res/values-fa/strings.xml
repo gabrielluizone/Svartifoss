@@ -1664,7 +1664,7 @@
     <string name="setting_queue_remote_artwork_short_description">برنامه‌های استریم (کلاینت‌های YouTube Music، Echo Music…) جلدهای صف را به‌صورت پیوند منتشر می‌کنند، نه تصویر، پس این گزینه آن‌ها را دانلود و ذخیره‌سازی موقت می‌کند. برای نگه داشتن صف کاملاً آفلاین آن را خاموش کنید — آن ردیف‌ها دیگر هیچ جلدی نشان نمی‌دهند.</string>
     <string name="setting_queue_remote_artwork_description">پخش‌کننده‌های استریم جلدهای صف را به‌صورت پیوند منتشر می‌کنند، نه تصویر. هرکدام یک‌بار دانلود و روی این گوشی ذخیرهٔ موقت می‌شوند تا در صف روی ساعت نمایش داده شوند. فقط همان نشانی وب جلدی که پخش‌کننده از قبل منتشر کرده درخواست می‌شود — بدون حساب کاربری یا داده‌های شخصی. به‌طور پیش‌فرض فعال است؛ برای نگه داشتن صف کاملاً آفلاین آن را خاموش کنید.</string>
     <string name="setting_persistent_notification">مدیریت اعلان «Svartifoss فعال است»</string>
-    <string name="setting_persistent_notification_description">تنظیمات اندروید این اعلان را باز می‌کند — آن را بی‌صدا کنید، از صفحهٔ قفل پنهانش کنید یا به‌گونه‌ای دیگر تنظیمش کنید. نمی‌توان آن را کاملاً خاموش کرد: تا زمانی که سرویس پس‌زمینه‌ای که با ساعت شما گفتگو می‌کند در حال اجراست، اندروید به یک اعلان دائمی نیاز دارد.</string>
+    <string name="setting_persistent_notification_description">اعلان گوشی چند ثانیه پس از مکث یا توقف پخش ناپدید می‌شود. تنظیمات اندروید این اعلان را باز می‌کند.</string>
     <string name="update_install_notification_title">به‌روزرسانی Svartifoss</string>
     <string name="update_install_notification_tap">برای نصب نسخهٔ جدید ضربه بزنید</string>
     <string name="update_install_notification_failed">نصب ناموفق بود. نصب از Svartifoss را در تنظیمات مجاز کنید و دوباره تلاش کنید.</string>

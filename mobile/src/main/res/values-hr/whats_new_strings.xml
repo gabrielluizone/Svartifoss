@@ -1,8 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="whats_new_item_treatments">Četiri nove obrade boja: %1$s, %2$s, %3$s i %4$s.</string>
-    <string name="whats_new_item_readable">Tekst i ikone prilagođavaju se omotu iza sebe pa ostaju čitljivi na svijetlim i tamnim omotima.</string>
-    <string name="whats_new_item_picker">Odabir obrade boja prikazuje vaš vlastiti sat sa svakom opcijom prije nego što odaberete.</string>
-    <string name="whats_new_item_harmonies">%1$s, %2$s i ostale harmonije izgledaju uravnoteženo na svakom omotu, a sivi omot ostaje siv.</string>
-    <string name="whats_new_item_notification">Obavijest Svartifossa ima gumb „%1$s“ i prikazuje sljedeću pjesmu.</string>
+    <string name="whats_new_item_notification">Obavijest na telefonu nestaje nekoliko sekundi nakon pauziranja ili zaustavljanja reprodukcije.</string>
+    <string name="whats_new_item_paused_hold">U postavkama automatizacije odaberite koliko dugo prečac ostaje na brojčaniku nakon pauziranja.</string>
 </resources>

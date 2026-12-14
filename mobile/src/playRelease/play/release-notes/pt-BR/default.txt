@@ -1,8 +1,7 @@
-Novidades do 4.4.2
-• Quatro novos tratamentos de cor: Material You, Vívida, Cor fiel e Sutil
-• O seletor mostra cada opção no seu relógio antes de escolher
-• Textos e ícones se adaptam à capa e ficam legíveis em capas claras e escuras
-Também do 4.4.1
-• Botão Fila na notificação: veja o que toca a seguir, busque nela e use os botões do player
-• A notificação mostra a capa da próxima faixa e sua posição na fila
-• Corrigido: app do relógio fechando sozinho durante a música
+4.4.3 — Até eu cansei do “Svartifoss ativo”
+
+A notificação agora leva 3 segundos pra ir embora. Eu levei várias versões pra resolver isso.
+
+• Ela some quando você pausa ou encerra a reprodução e fica nas trocas rápidas de faixa.
+• Os 30 minutos valem só para o atalho no relógio. Agora dá pra mudar esse tempo em Configurações → Automação, mesmo durante uma pausa.
+• “Abrir quando nada estiver tocando” voltou a mostrar as opções.

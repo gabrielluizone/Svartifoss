@@ -2079,7 +2079,7 @@ När Vibration Center får klockan att vibrera visar Svartifoss en popup med avi
         <item>Fråga varje gång</item>
     </string-array>
     <string name="setting_persistent_notification">Hantera aviseringen \"Svartifoss aktiv\"</string>
-    <string name="setting_persistent_notification_description">Öppnar Android-inställningarna för den här aviseringen — stäng av ljudet, dölj den från låsskärmen eller justera den på annat sätt. Den kan inte stängas av helt: Android kräver en pågående avisering medan bakgrundstjänsten som kommunicerar med klockan körs.</string>
+    <string name="setting_persistent_notification_description">Aviseringen på telefonen försvinner några sekunder efter att du pausar eller stoppar uppspelningen. Öppnar Android-inställningarna för den här aviseringen.</string>
     <string name="setting_notification_access">Åtkomst till medieaviseringar</string>
     <string name="setting_notification_access_enabled">Tillåtet · Tryck för att granska Android-inställningar</string>
     <string name="setting_notification_access_disabled">Inte tillåtet · Krävs för medieåtgärder i aviseringar och filter för automatisk start</string>

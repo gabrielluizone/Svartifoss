@@ -2091,7 +2091,7 @@ Svartifoss — أعمدة بازلت سوداء
         <item>السؤال في كل مرة</item>
     </string-array>
     <string name="setting_persistent_notification">إدارة إشعار \"Svartifoss نشط\"</string>
-    <string name="setting_persistent_notification_description">يفتح إعدادات Android لهذا الإشعار — يمكنك كتمه أو إخفاءه من شاشة القفل أو ضبطه بطرق أخرى. لا يمكن إيقافه تمامًا: يطلب Android إشعارًا مستمرًا أثناء تشغيل خدمة الخلفية التي تتواصل مع ساعتك.</string>
+    <string name="setting_persistent_notification_description">يختفي إشعار الهاتف بعد بضع ثوانٍ من إيقاف التشغيل مؤقتًا أو إنهائه. يفتح إعدادات Android لهذا الإشعار.</string>
     <string name="setting_notification_access">الوصول إلى إشعارات الوسائط</string>
     <string name="setting_notification_access_enabled">مسموح · انقر لمراجعة إعدادات Android</string>
     <string name="setting_notification_access_disabled">غير مسموح · مطلوب لإجراءات وسائط الإشعارات وفلاتر التشغيل التلقائي</string>

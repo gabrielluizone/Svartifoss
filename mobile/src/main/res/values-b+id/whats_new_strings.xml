@@ -1,8 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="whats_new_item_treatments">Empat perlakuan warna baru: %1$s, %2$s, %3$s, dan %4$s.</string>
-    <string name="whats_new_item_readable">Teks dan ikon menyesuaikan dengan sampul di belakangnya, jadi tetap terbaca pada sampul terang maupun gelap.</string>
-    <string name="whats_new_item_picker">Pemilih perlakuan warna menampilkan jam tangan Anda sendiri dengan setiap opsi sebelum Anda memilih.</string>
-    <string name="whats_new_item_harmonies">%1$s, %2$s, dan harmoni lainnya tampak seimbang di setiap sampul, dan sampul abu-abu tetap abu-abu.</string>
-    <string name="whats_new_item_notification">Notifikasi Svartifoss memiliki tombol “%1$s” dan menampilkan lagu berikutnya.</string>
+    <string name="whats_new_item_notification">Notifikasi ponsel menghilang beberapa detik setelah pemutaran dijeda atau dihentikan.</string>
+    <string name="whats_new_item_paused_hold">Di setelan otomatisasi, pilih berapa lama pintasan tetap terlihat di tampilan jam setelah dijeda.</string>
 </resources>

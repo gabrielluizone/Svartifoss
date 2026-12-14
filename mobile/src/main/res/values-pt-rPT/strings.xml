@@ -1715,8 +1715,8 @@
     <string name="notification_access_banner_summary">Toca para a conceder — o controlo de reprodução mantém-se inativo até o fazeres</string>
     <string name="preview_chat_today">Hoje</string>
     <string name="quick_panel_link_summary">Toca duas vezes no centro do ecrã do relógio para o abrir. Toca aqui para escolher o que tem e por que ordem.</string>
-    <string name="setting_persistent_notification">Gerir a notificação \"Svartifoss ativo\"</string>
-    <string name="setting_persistent_notification_description">Abre as definições do Android para esta notificação — silencia-a, oculta-a do ecrã de bloqueio ou ajusta-a de outra forma. Não pode ser totalmente desativada: o Android exige uma notificação permanente enquanto o serviço em segundo plano que comunica com o teu relógio estiver em execução.</string>
+    <string name="setting_persistent_notification">Notificação de reprodução no telemóvel</string>
+    <string name="setting_persistent_notification_description">Desaparece poucos segundos depois de fazeres uma pausa ou parares a reprodução. Toca para ajustar o som e a visibilidade no ecrã de bloqueio do Android.</string>
     <string name="setting_queue_local_artwork">Capas da fila a partir da tua biblioteca</string>
     <string name="setting_queue_local_artwork_denied">Acesso aos multimédia negado. Ativa-o nas definições do Android para mostrar capas locais da fila.</string>
     <string name="setting_queue_local_artwork_description">Os leitores de música locais publicam as capas da fila como referências da biblioteca. Concede acesso aos multimédia para que possam ser mostradas na fila do relógio. Isto não envolve qualquer acesso à internet.</string>
@@ -1764,8 +1764,8 @@
     <string name="setting_wear_idle_auto_open">Abrir quando nada está a tocar</string>
     <string name="setting_wear_idle_auto_open_description">Salta diretamente para este ecrã quando abres a aplicação do relógio sem música a tocar.</string>
     <string name="setting_wear_idle_button_action">Botão de nada a tocar</string>
-    <string name="setting_wear_paused_hold">Manter a aplicação ativa após pausar</string>
-    <string name="setting_wear_paused_hold_description">Durante quanto tempo a aplicação do relógio se mantém acessível a partir do mostrador depois de pausares, para poderes retomar levantando o pulso em vez de a reabrires. Definições mais longas mantêm um serviço em segundo plano em execução.</string>
+    <string name="setting_wear_paused_hold">Atalho no relógio após a pausa</string>
+    <string name="setting_wear_paused_hold_description">Escolhe quanto tempo o atalho fica no mostrador. A notificação do telemóvel desaparece automaticamente.</string>
     <string name="setting_wear_progress_gradient">Misturar a paleta no anel</string>
     <string name="setting_wear_progress_gradient_description">Com um tratamento de cor de vários matizes (Complementar, Tríade, Análoga, Duotone), o anel sólido esbate-se pelas três cores. Desativa isto para um anel de uma só cor, mantendo a paleta do álbum em tudo o resto.</string>
     <string name="setting_wear_rotary_action">Coroa rotativa / aro</string>
@@ -1824,7 +1824,7 @@
     <string name="wear_paused_hold_30">30 minutos</string>
     <string name="wear_paused_hold_5">5 minutos</string>
     <string name="wear_paused_hold_60">1 hora</string>
-    <string name="wear_paused_hold_always">Até a reprodução terminar</string>
+    <string name="wear_paused_hold_always">Até o leitor terminar a sessão</string>
     <string name="wear_paused_hold_off">Não manter</string>
     <string name="wear_rotary_action_off">Não fazer nada</string>
     <string name="wear_rotary_action_seek">Avançar/recuar na faixa</string>

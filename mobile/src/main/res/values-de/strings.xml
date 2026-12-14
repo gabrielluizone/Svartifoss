@@ -1555,7 +1555,7 @@
     <string name="preview_chat_today">Heute</string>
     <string name="quick_panel_link_summary">Doppeltippe die Mitte des Uhrenbildschirms, um es zu öffnen. Tippe hier, um seine vier Plätze unter Aktionen einzurichten.</string>
     <string name="setting_persistent_notification">Benachrichtigung „Svartifoss aktiv“ verwalten</string>
-    <string name="setting_persistent_notification_description">Öffnet die Android-Einstellungen dieser Benachrichtigung — stummschalten, vom Sperrbildschirm ausblenden oder anderweitig anpassen. Sie kann nicht vollständig deaktiviert werden: Android verlangt eine laufende Benachrichtigung, solange der Hintergrunddienst läuft, der mit deiner Uhr kommuniziert.</string>
+    <string name="setting_persistent_notification_description">Die Benachrichtigung auf dem Smartphone verschwindet wenige Sekunden nach dem Pausieren oder Beenden der Wiedergabe. Öffnet die Android-Einstellungen dieser Benachrichtigung.</string>
     <string name="setting_queue_local_artwork">Warteschlangen-Cover aus deiner Bibliothek</string>
     <string name="setting_queue_local_artwork_denied">Medienzugriff verweigert. Aktiviere ihn in den Android-Einstellungen, um lokale Warteschlangen-Cover anzuzeigen.</string>
     <string name="setting_queue_local_artwork_description">Lokale Musik-Player veröffentlichen Warteschlangen-Cover als Bibliotheksverweise. Gewähre Medienzugriff, damit sie in der Uhr-Warteschlange angezeigt werden können. Dabei ist kein Internetzugriff nötig.</string>

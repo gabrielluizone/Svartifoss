@@ -1,8 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="whats_new_item_treatments">새로운 색상 처리 4가지: %1$s, %2$s, %3$s, %4$s.</string>
-    <string name="whats_new_item_readable">텍스트와 아이콘이 뒤쪽 커버에 맞춰 바뀌어 밝은 커버와 어두운 커버 모두에서 잘 읽힙니다.</string>
-    <string name="whats_new_item_picker">색상 처리 선택기에서 고르기 전에 각 옵션을 내 워치로 미리 볼 수 있습니다.</string>
-    <string name="whats_new_item_harmonies">%1$s, %2$s 등 조화 처리가 모든 커버에서 균형 있게 보이며, 회색 커버는 회색으로 유지됩니다.</string>
-    <string name="whats_new_item_notification">Svartifoss 알림에 “%1$s” 버튼이 생기고 다음 곡이 표시됩니다.</string>
+    <string name="whats_new_item_notification">재생을 일시중지하거나 중지하면 몇 초 후 휴대전화 알림이 사라집니다.</string>
+    <string name="whats_new_item_paused_hold">자동화 설정에서 일시중지 후 시계 화면에 바로가기를 표시할 시간을 선택하세요.</string>
 </resources>

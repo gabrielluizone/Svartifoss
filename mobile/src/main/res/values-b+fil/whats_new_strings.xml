@@ -1,8 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="whats_new_item_treatments">Apat na bagong color treatment: %1$s, %2$s, %3$s at %4$s.</string>
-    <string name="whats_new_item_readable">Umaangkop ang teksto at mga icon sa cover sa likod nila, kaya nababasa pa rin sa maliwanag at madilim na artwork.</string>
-    <string name="whats_new_item_picker">Ipinapakita ng tagapili ng color treatment ang sarili mong relo sa bawat opsyon bago ka pumili.</string>
-    <string name="whats_new_item_harmonies">Balanse ang %1$s, %2$s at iba pang harmony sa bawat cover, at nananatiling kulay abo ang kulay-abong cover.</string>
-    <string name="whats_new_item_notification">May button na “%1$s” ang notification ng Svartifoss at ipinapakita nito ang susunod na track.</string>
+    <string name="whats_new_item_notification">Kusang nawawala ang notification sa telepono ilang segundo matapos mong i-pause o ihinto ang pag-play.</string>
+    <string name="whats_new_item_paused_hold">Sa mga setting ng automation, piliin kung gaano katagal makikita ang shortcut sa watch face pagkatapos mag-pause.</string>
 </resources>

@@ -1,8 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="whats_new_item_treatments">أربع معالجات ألوان جديدة: %1$s و%2$s و%3$s و%4$s.</string>
-    <string name="whats_new_item_readable">تتكيّف النصوص والأيقونات مع الغلاف خلفها، فتبقى مقروءة على الأغلفة الفاتحة والداكنة.</string>
-    <string name="whats_new_item_picker">يعرض منتقي معالجة الألوان ساعتك أنت مع كل خيار قبل أن تختار.</string>
-    <string name="whats_new_item_harmonies">تبدو %1$s و%2$s وبقية التناسقات متوازنة على كل غلاف، ويبقى الغلاف الرمادي رماديًا.</string>
-    <string name="whats_new_item_notification">يحتوي إشعار Svartifoss على زر “%1$s” ويعرض المقطع التالي.</string>
+    <string name="whats_new_item_notification">يختفي إشعار الهاتف بعد بضع ثوانٍ من إيقاف التشغيل مؤقتًا أو إنهائه.</string>
+    <string name="whats_new_item_paused_hold">اختر مدة بقاء الاختصار على واجهة الساعة بعد الإيقاف المؤقت من إعدادات الأتمتة.</string>
 </resources>

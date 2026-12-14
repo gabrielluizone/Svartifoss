@@ -1,8 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="whats_new_item_treatments">நான்கு புதிய நிற சிகிச்சைகள்: %1$s, %2$s, %3$s மற்றும் %4$s.</string>
-    <string name="whats_new_item_readable">உரையும் ஐகான்களும் பின்னால் உள்ள அட்டைக்கு ஏற்ப மாறுவதால், வெளிர் மற்றும் அடர் அட்டைகளில் படிக்க எளிதாக இருக்கும்.</string>
-    <string name="whats_new_item_picker">நிற சிகிச்சை தேர்வி, நீங்கள் தேர்வு செய்வதற்கு முன் ஒவ்வொரு விருப்பத்துடனும் உங்கள் சொந்த கடிகாரத்தைக் காட்டும்.</string>
-    <string name="whats_new_item_harmonies">%1$s, %2$s மற்றும் பிற இணக்கங்கள் ஒவ்வொரு அட்டையிலும் சமநிலையாகத் தெரிகின்றன, சாம்பல் அட்டை சாம்பலாகவே இருக்கும்.</string>
-    <string name="whats_new_item_notification">Svartifoss அறிவிப்பில் “%1$s” பொத்தான் உள்ளது; அது அடுத்த பாடலையும் காட்டுகிறது.</string>
+    <string name="whats_new_item_notification">இயக்கத்தை இடைநிறுத்தியோ நிறுத்தியோ சில நொடிகளில் மொபைல் அறிவிப்பு மறைந்துவிடும்.</string>
+    <string name="whats_new_item_paused_hold">இடைநிறுத்திய பிறகு வாட்ச் முகப்பில் குறுக்குவழி எவ்வளவு நேரம் தெரிய வேண்டும் என்பதைத் தானியங்கு அமைப்புகளில் தேர்வு செய்யவும்.</string>
 </resources>

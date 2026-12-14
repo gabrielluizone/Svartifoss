@@ -2059,7 +2059,7 @@
         <item>לשאול בכל פעם</item>
     </string-array>
     <string name="setting_persistent_notification">נהל את ההתראה \"Svartifoss פעילה\"</string>
-    <string name="setting_persistent_notification_description">פותח את הגדרות Android של ההתראה הזו — ניתן להשתיק, להסתיר ממסך הנעילה או לשנות אותה אחרת. אי אפשר לכבות אותה לחלוטין: Android דורש התראה מתמשכת בזמן ששירות הרקע שמדבר עם השעון פועל.</string>
+    <string name="setting_persistent_notification_description">ההתראה בטלפון נעלמת כמה שניות אחרי השהיית ההפעלה או עצירתה. פותח את הגדרות Android של ההתראה הזו.</string>
     <string name="setting_notification_access">גישה להתראות מדיה</string>
     <string name="setting_notification_access_enabled">מותר · הקש כדי לבדוק את הגדרות Android</string>
     <string name="setting_notification_access_disabled">לא מותר · נדרש לפעולות מדיה בהתראות ולמסנני הפעלה אוטומטית</string>

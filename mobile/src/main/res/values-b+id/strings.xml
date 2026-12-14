@@ -1549,7 +1549,7 @@
     <string name="preview_chat_today">Hari ini</string>
     <string name="quick_panel_link_summary">Ketuk dua kali di tengah layar jam tangan untuk membukanya. Ketuk di sini untuk mengatur empat slotnya di Aksi.</string>
     <string name="setting_persistent_notification">Kelola notifikasi \"Svartifoss aktif\"</string>
-    <string name="setting_persistent_notification_description">Membuka pengaturan Android untuk notifikasi ini — bisukan, sembunyikan dari layar kunci, atau sesuaikan lainnya. Tidak dapat dinonaktifkan sepenuhnya: Android mewajibkan notifikasi yang berjalan selama layanan latar belakang yang berkomunikasi dengan jam tangan Anda masih aktif.</string>
+    <string name="setting_persistent_notification_description">Notifikasi ponsel menghilang beberapa detik setelah pemutaran dijeda atau dihentikan. Membuka pengaturan Android untuk notifikasi ini.</string>
     <string name="setting_queue_local_artwork">Sampul antrean dari pustaka Anda</string>
     <string name="setting_queue_local_artwork_denied">Akses media ditolak. Aktifkan di pengaturan Android untuk menampilkan sampul antrean lokal.</string>
     <string name="setting_queue_local_artwork_description">Pemutar musik lokal menerbitkan sampul antrean sebagai referensi pustaka. Berikan akses media agar dapat ditampilkan di antrean jam tangan. Ini tidak melibatkan akses internet.</string>

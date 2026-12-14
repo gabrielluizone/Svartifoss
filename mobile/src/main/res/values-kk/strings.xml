@@ -2076,7 +2076,7 @@ Vibration Center сағатты дірілдеткен сайын, Svartifoss х
         <item>Әр жолы сұрау</item>
     </string-array>
     <string name="setting_persistent_notification">\"Svartifoss белсенді\" хабарландыруын басқару</string>
-    <string name="setting_persistent_notification_description">Осы хабарландырудың Android баптауларын ашады — дыбысын өшіруге, құлып экранынан жасыруға немесе басқаша реттеуге болады. Толығымен өшіруге болмайды: сағатыңызбен сөйлесетін фондық қызмет жұмыс істеп тұрғанда Android тұрақты хабарландыруды талап етеді.</string>
+    <string name="setting_persistent_notification_description">Ойнатуды кідірткеннен немесе тоқтатқаннан кейін бірнеше секундтан соң телефондағы хабарландыру жоғалады. Осы хабарландырудың Android баптауларын ашады.</string>
     <string name="setting_notification_access">Медиа хабарландыруларына рұқсат</string>
     <string name="setting_notification_access_enabled">Рұқсат етілген · Android баптауларын қарау үшін түртіңіз</string>
     <string name="setting_notification_access_disabled">Рұқсат етілмеген · Хабарландыру медиа әрекеттері және автоматты іске қосу сүзгілері үшін қажет</string>

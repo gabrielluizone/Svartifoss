@@ -2079,7 +2079,7 @@ Amikor a Vibration Center megrezegteti az órát, a Svartifoss felugró ablakban
         <item>Mindig kérdezzen</item>
     </string-array>
     <string name="setting_persistent_notification">A \"Svartifoss aktív\" értesítés kezelése</string>
-    <string name="setting_persistent_notification_description">Megnyitja ennek az értesítésnek az Android-beállításait — némíthatja, elrejtheti a zárolási képernyőről vagy más módon módosíthatja. Teljesen nem kapcsolható ki: az Android folyamatos értesítést igényel, amíg az órával kommunikáló háttérszolgáltatás fut.</string>
+    <string name="setting_persistent_notification_description">A telefonos értesítés néhány másodperccel a lejátszás szüneteltetése vagy leállítása után eltűnik. Megnyitja ennek az értesítésnek az Android-beállításait.</string>
     <string name="setting_notification_access">Médiaértesítés-hozzáférés</string>
     <string name="setting_notification_access_enabled">Engedélyezve · Koppintson az Android-beállítások áttekintéséhez</string>
     <string name="setting_notification_access_disabled">Nincs engedélyezve · Szükséges az értesítési médiaműveletekhez és automatikus indítási szűrőkhöz</string>

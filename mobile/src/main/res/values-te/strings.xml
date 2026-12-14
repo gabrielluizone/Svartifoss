@@ -2024,7 +2024,7 @@
         <item>ప్రతిసారి అడుగు</item>
     </string-array>
     <string name="setting_persistent_notification">\"Svartifoss active\" నోటిఫికేషన్‌ను నిర్వహించండి</string>
-    <string name="setting_persistent_notification_description">ఈ నోటిఫికేషన్ Android సెట్టింగ్స్‌ను తెరుస్తుంది — mute చేయండి, lock screen నుండి దాచండి లేదా ఇతరంగా సర్దుబాటు చేయండి. పూర్తిగా ఆఫ్ చేయలేరు: వాచ్‌తో మాట్లాడే background service నడుస్తున్నప్పుడు Android ongoing notification అవసరం.</string>
+    <string name="setting_persistent_notification_description">ప్లేబ్యాక్‌ను పాజ్ చేసినా లేదా ఆపివేసినా కొన్ని సెకన్లలో ఫోన్ నోటిఫికేషన్ అదృశ్యమవుతుంది. ఈ నోటిఫికేషన్ Android సెట్టింగ్స్‌ను తెరుస్తుంది.</string>
     <string name="setting_notification_access">మీడియా నోటిఫికేషన్ యాక్సెస్</string>
     <string name="setting_notification_access_enabled">అనుమతించబడింది · Android సెట్టింగ్స్‌ను సమీక్షించడానికి ట్యాప్ చేయండి</string>
     <string name="setting_notification_access_disabled">అనుమతి లేదు · నోటిఫికేషన్ media actions మరియు automatic launch filters కోసం అవసరం</string>

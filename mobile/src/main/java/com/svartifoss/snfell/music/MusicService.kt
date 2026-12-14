@@ -27,7 +27,6 @@ import android.os.Build
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
-import android.os.Message
 import android.app.SearchManager
 import android.content.ActivityNotFoundException
 import android.preference.PreferenceManager
@@ -150,10 +149,6 @@ data class TrackHistoryEntry(val artist: String, val title: String)
 class MusicService : LifecycleService(), MessageClient.OnMessageReceivedListener {
     companion object {
         const val ACTION_START_FROM_WATCH = "START_FROM_WATCH"
-        const val ACTION_NOTIFICATION_SERVICE_ACTIVATED = "NOTIFICATION_SERVICE_ACTIVATED"
-
-        private const val MESSAGE_STOP_SELF = 0
-        private val ACK_TIMEOUT_MS = TimeUnit.MINUTES.toMillis(3)
 
         /** How long after a volume command the phone is read back - see checkVolumeLanded. Long
          *  enough for the audio service to have applied (or held) it. */
@@ -277,8 +272,25 @@ class MusicService : LifecycleService(), MessageClient.OnMessageReceivedListener
         private const val NOTIFICATION_ID_PERSISTENT = 1
         private const val NOTIFICATION_ID_SERVICE_ERROR = 2
 
-        var active = false
-            private set
+        private var runningService: WeakReference<MusicService>? = null
+        val active: Boolean get() = runningService?.get() != null
+
+        /** The notification listener connects in this process, even when no watch needs us. */
+        internal fun onNotificationAccessGranted(context: Context) {
+            NotificationManagerCompat.from(context).cancel(NOTIFICATION_ID_SERVICE_ERROR)
+            Handler(Looper.getMainLooper()).post {
+                runningService?.get()?.mediaSessionProvider?.activate()
+            }
+        }
+
+        internal fun ensurePlaybackChannel(context: Context) {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                context.getSystemService(NotificationManager::class.java).createNotificationChannel(
+                        NotificationChannel(KEY_NOTIFICATION_CHANNEL,
+                                context.getString(commonR.string.music_control),
+                                NotificationManager.IMPORTANCE_MIN))
+            }
+        }
 
         // Monotonic sequence stamped on every DATA_MUSIC_STATE put (MusicState.seq). Wall-clock
         // seeded and process-lifetime so it keeps increasing across MusicService re-creation and
@@ -335,8 +347,6 @@ class MusicService : LifecycleService(), MessageClient.OnMessageReceivedListener
     lateinit var musicServiceComponentFactory: MusicServiceSubComponent.Factory
 
     private lateinit var actionHandlers: Map<Class<*>, ActionHandler<*>>
-
-    private var ackTimeoutHandler = AckTimeoutHandler(WeakReference(this))
 
     /**
      * The sleep timer set from the watch's quick panel. Held here rather than on the watch because
@@ -507,11 +517,9 @@ class MusicService : LifecycleService(), MessageClient.OnMessageReceivedListener
     /** The large icon last posted, compared alongside [shownNotificationContent]. */
     private var shownNotificationCover: Bitmap? = null
 
-    /**
-     * True from a successful promotion until the notification is removed. Gates every update, so a
-     * state that lands after Stop cannot put a notification back for a service that is stopping.
-     */
-    private var persistentNotificationShown = false
+    private val notificationLifetime by lazy {
+        PlaybackNotificationLifetime(lifecycleScope, ::postForegroundNotification, ::removeServiceNotifications)
+    }
 
     /**
      * The cover currently shown on the watch's now-playing screen, or null when there is none.
@@ -809,7 +817,7 @@ class MusicService : LifecycleService(), MessageClient.OnMessageReceivedListener
             return
         }
 
-        active = true
+        runningService = WeakReference(this)
         lifecycleScope.launch {
             // The media-session LiveData activates at STARTED. Draining during onCreate would
             // consume a cold-start transport command while currentMediaController is still null.
@@ -819,33 +827,16 @@ class MusicService : LifecycleService(), MessageClient.OnMessageReceivedListener
     }
 
 
-    /**
-     * Shows the persistent notification as the service's foreground notification, saying what
-     * [currentNotificationContent] says now.
-     *
-     * Must be called for **every** `startForegroundService()` aimed at this service, not only on
-     * creation. A start aimed at an already-created service does not run [onCreate], so nothing
-     * answered the promotion contract and the system killed the process with
-     * ForegroundServiceDidNotStartInTimeException - reported from both background callers
-     * (WatchListenerService on a watch command, NotificationService on listener rebind at boot).
-     * The wear-side service guards the identical pattern in its own onStartCommand.
-     *
-     * Idempotent: re-posting the same notification id is free, and the pending intents use
-     * FLAG_UPDATE_CURRENT. Returns false when the OS refused the promotion, in which case the
-     * service has already stopped itself.
-     */
+    /** Each startForegroundService call needs an answer, even if playback has not started yet. */
     private fun promoteToForeground(): Boolean {
+        if (notificationLifetime.start(notificationState?.playing == true)) return true
+        stopSelf()
+        return false
+    }
+
+    /** A refused *resume* has no start deadline. The existing watch connection can still work. */
+    private fun postForegroundNotification(): Boolean {
         val content = currentNotificationContent()
-        // ServiceCompat passes the FGS type on API 29+ (required on API 34+) and is a no-op arg
-        // on older versions, so this stays correct across the minSdk 23.. range.
-        //
-        // onCreate can run after a background startForegroundService() (WatchListenerService /
-        // NotificationService). On API 31+ the promotion to foreground can still be refused with
-        // ForegroundServiceStartNotAllowedException (an IllegalStateException) when the OS considers
-        // us fully backgrounded. Catch it and stop the service rather than crash: letting onCreate
-        // throw kills the process, and swallowing it while staying alive gets us killed later for
-        // "did not call startForeground()". stopSelf() satisfies the start-timeout contract cleanly;
-        // control resumes the next time the app is foregrounded or the phone starts playing.
         try {
             ServiceCompat.startForeground(
                     this,
@@ -854,13 +845,11 @@ class MusicService : LifecycleService(), MessageClient.OnMessageReceivedListener
                     ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PLAYBACK
             )
         } catch (e: IllegalStateException) {
-            Timber.w(e, "Could not promote MusicService to foreground from background; stopping")
-            stopSelf()
+            Timber.w(e, "Could not promote MusicService to foreground")
             return false
         }
         shownNotificationContent = content
         shownNotificationCover = coverFor(content)
-        persistentNotificationShown = true
         return true
     }
 
@@ -904,7 +893,7 @@ class MusicService : LifecycleService(), MessageClient.OnMessageReceivedListener
                         .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK),
                 PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
 
-        createNotificationChannel()
+        ensurePlaybackChannel(this)
 
         // What the shade says: the track playing on the title line, and the track after it on the
         // line beneath (or the artist, when there is no next track). Expanded, the artist and the
@@ -946,6 +935,8 @@ class MusicService : LifecycleService(), MessageClient.OnMessageReceivedListener
                 .setShowWhen(false)
                 // Every track change updates this notification, and an update must never sound.
                 .setOnlyAlertOnce(true)
+                .setSilent(true)
+                .setLocalOnly(true)
                 // The lock screen gets the generic line, as a notification's private content does.
                 .setPublicVersion(NotificationCompat.Builder(this, KEY_NOTIFICATION_CHANNEL)
                         .setContentTitle(getString(commonR.string.music_control_active))
@@ -990,23 +981,10 @@ class MusicService : LifecycleService(), MessageClient.OnMessageReceivedListener
      * cannot bring the notification back for a service that is going away.
      */
     private fun refreshPersistentNotification() {
-        if (!persistentNotificationShown) return
+        if (!notificationLifetime.visible || notificationState?.playing != true) return
         val content = currentNotificationContent()
-        val cover = coverFor(content)
-        if (content == shownNotificationContent && cover === shownNotificationCover) return
-        shownNotificationContent = content
-        shownNotificationCover = cover
-        try {
-            // Already in the foreground, so this only replaces the text of the notification it shows.
-            ServiceCompat.startForeground(
-                    this,
-                    NOTIFICATION_ID_PERSISTENT,
-                    buildPersistentNotification(content),
-                    ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PLAYBACK
-            )
-        } catch (e: IllegalStateException) {
-            Timber.w(e, "Could not update the persistent notification")
-        }
+        if (content == shownNotificationContent && coverFor(content) === shownNotificationCover) return
+        postForegroundNotification()
     }
 
     /**
@@ -1115,7 +1093,7 @@ class MusicService : LifecycleService(), MessageClient.OnMessageReceivedListener
             // a service that no longer existed. Sent before the teardown below because Force stop
             // kills this process outright.
             val watchNotified = notifyWatchOfShutdown(force = action == ACTION_FORCE_STOP)
-            removeServiceNotifications()
+            notificationLifetime.stop()
             if (action == ACTION_FORCE_STOP) {
                 // "Force stop" ends the whole app, not just this service. Unbind the notification
                 // listener first so the system doesn't restart the process for it right away
@@ -1124,8 +1102,7 @@ class MusicService : LifecycleService(), MessageClient.OnMessageReceivedListener
                     // Straight at the connected listener instance: it lives in this same process,
                     // so this takes effect immediately. The startService route only reaches it if
                     // our own onStartCommand runs before the kill, a race this path regularly
-                    // loses - and losing it means the system rebinds the listener, revives the
-                    // process and posts the persistent notification all over again.
+                    // loses, letting the system rebind the listener and revive the process.
                     try {
                         if (!NotificationService.requestUnbindNow()) {
                             startService(Intent(this, NotificationService::class.java)
@@ -1163,50 +1140,20 @@ class MusicService : LifecycleService(), MessageClient.OnMessageReceivedListener
         // startForegroundService() must be answered with startForeground() even when the answer is
         // "and now stop" - otherwise the process is killed for missing the deadline, which is
         // exactly the crash this guards. onCreate only covers the run that created the service.
-        promoteToForeground()
+        if (!promoteToForeground()) return Service.START_NOT_STICKY
 
         if (action == ACTION_START_FROM_WATCH) {
             startedFromWatch = true
         } else if (!startedFromWatch) {
-            // ACTION_STOP_SELF used to share this branch; it returns above now, so what is left is
-            // the real case here - a start that is not from the watch and has no business keeping
-            // a service alive that only exists to serve one.
-            //
-            // `stopSelf(startId)`, never the bare `stopSelf()`: it stops only if this was the
-            // latest start. When the process comes up cold on a watch command, the notification
-            // listener the system rebinds at that same moment asks for a start of its own, and it
-            // usually gets in first. Both starts are then delivered back to back, so a bare stop
-            // issued here tore the service down right after the watch's start had run - with the
-            // command it had just taken (a shortcut's whole playback attempt) cancelled along with
-            // it, and nothing to say so: the first press after the app had been killed did
-            // nothing. A phone that kills background apps is in that state all the time.
+            // A stale start or sticky restart cannot take down a newer watch start.
             stopSelf(startId)
             return Service.START_NOT_STICKY
-        } else if (action == ACTION_NOTIFICATION_SERVICE_ACTIVATED) {
-            mediaSessionProvider.activate()
-            NotificationManagerCompat.from(this).cancel(NOTIFICATION_ID_SERVICE_ERROR)
         }
 
         super.onStartCommand(intent, flags, startId)
         return Service.START_STICKY
     }
 
-    /**
-     * Detaches this service from the foreground and clears its persistent notification.
-     *
-     * Explicit rather than implicit: teardown normally removes a foreground notification for free,
-     * but only when the service is actually destroyed in an orderly way. The force-stop path kills
-     * the process outright, and `stopForeground` alone is not enough either - it detaches the
-     * notification from the service without necessarily cancelling it, which is precisely how a
-     * "Music control active" entry outlives the app that posted it. Cancelling by id afterwards is
-     * unconditional and idempotent, so calling this when nothing is posted costs nothing.
-     *
-     * Deliberately leaves [NOTIFICATION_ID_SERVICE_ERROR] alone. That one is not a status readout
-     * but a standing prompt to grant notification access, and this service stopping is the *normal*
-     * consequence of not having it - clearing it here would delete the only route back to the
-     * setting at exactly the moment it is needed. It has its own lifecycle: it is cancelled when
-     * access is actually granted (see ACTION_NOTIFICATION_SERVICE_ACTIVATED).
-     */
     /**
      * Tells the watch to shut down too, returning the job so "Force stop" can wait for it.
      *
@@ -1234,10 +1181,10 @@ class MusicService : LifecycleService(), MessageClient.OnMessageReceivedListener
         }
     }
 
+    /** Keep the separate notification-access prompt until access is actually granted. */
     private fun removeServiceNotifications() {
-        // Before anything that can throw: once this runs, no later state may post the notification again.
-        persistentNotificationShown = false
         shownNotificationContent = null
+        shownNotificationCover = null
         try {
             ServiceCompat.stopForeground(this, ServiceCompat.STOP_FOREGROUND_REMOVE)
             NotificationManagerCompat.from(this).cancel(NOTIFICATION_ID_PERSISTENT)
@@ -1253,7 +1200,7 @@ class MusicService : LifecycleService(), MessageClient.OnMessageReceivedListener
         // The ordinary stop path ("Stop", an idle timeout, the system reclaiming us) goes through
         // here rather than through the force-stop branch, and gets the same guarantee: nothing this
         // service posted is left in the shade once it is gone.
-        removeServiceNotifications()
+        notificationLifetime.stop()
 
         try {
             messageClient.removeListener(this)
@@ -1261,7 +1208,6 @@ class MusicService : LifecycleService(), MessageClient.OnMessageReceivedListener
             Timber.w(e, "Failed to remove Wearable message client listener")
         }
 
-        ackTimeoutHandler.removeCallbacksAndMessages(null)
         queueRefreshHandler.removeCallbacksAndMessages(null)
         // A timer with no service to act on it would fire into nothing.
         sleepTimer.release()
@@ -1283,7 +1229,7 @@ class MusicService : LifecycleService(), MessageClient.OnMessageReceivedListener
         recentTracksHandler.removeCallbacks(publishRecentTracks)
         cancelPacedTransmit()
 
-        active = false
+        if (runningService?.get() === this) runningService = null
 
         super.onDestroy()
     }
@@ -1296,6 +1242,9 @@ class MusicService : LifecycleService(), MessageClient.OnMessageReceivedListener
                 buildMusicStateAndTransmit(null, trigger)
             }
             it.status == Resource.Status.ERROR -> {
+                currentMediaController = null
+                notificationState = null
+                notificationLifetime.playbackChanged(false)
                 transmitError(it.message ?: "")
 
                 if (it.message == getString(R.string.error_notification_access)) {
@@ -1333,8 +1282,6 @@ class MusicService : LifecycleService(), MessageClient.OnMessageReceivedListener
         lifecycleScope.launchWithPlayServicesErrorHandling(this) {
             dataClient.putDataItem(putDataRequest).await()
         }
-
-        startTimeout()
     }
 
     private fun updateVolume(newVolume: Float) {
@@ -2203,6 +2150,7 @@ class MusicService : LifecycleService(), MessageClient.OnMessageReceivedListener
         // The shade follows the player as it is now, not as it was last transmitted: the dedupe and
         // pacing below can hold a state back, and the notification must not wait for the watch.
         notificationState = musicState
+        notificationLifetime.playbackChanged(musicState.playing)
         refreshPersistentNotification()
 
         // Before the dedupe below, deliberately: a timer waiting for the end of the track needs
@@ -2897,7 +2845,6 @@ class MusicService : LifecycleService(), MessageClient.OnMessageReceivedListener
             putDataRequest.setUrgent()
 
             putCurrentMusicState(putDataRequest, mySequence)
-            if (transmitSequence == mySequence) startTimeout()
         }
     }
 
@@ -3002,7 +2949,7 @@ class MusicService : LifecycleService(), MessageClient.OnMessageReceivedListener
                 notificationManagerIntent,
                 PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
 
-        createNotificationChannel()
+        createErrorChannel()
         val notificationBuilder = NotificationCompat.Builder(this, KEY_NOTIFICATION_CHANNEL_ERRORS)
                 .setContentTitle(getString(R.string.notification_access_notification_title))
                 .setContentText(getString(R.string.notification_access_notification_title_description))
@@ -4862,6 +4809,7 @@ class MusicService : LifecycleService(), MessageClient.OnMessageReceivedListener
     private fun executeWatchCommand(event: WatchCommand) {
         Timber.d("Message %s", event.path)
 
+        if (event.path == CommPaths.MESSAGE_ACK) return
         if (event.path != CommPaths.MESSAGE_WATCH_CLOSED) {
             // Anything else arriving is the watch app alive again, so the pending "stop when the
             // music does" no longer applies - the watch owns this service's lifetime once more.
@@ -4879,9 +4827,6 @@ class MusicService : LifecycleService(), MessageClient.OnMessageReceivedListener
                 } else {
                     stopSelf()
                 }
-            }
-            CommPaths.MESSAGE_ACK -> {
-                ackTimeoutHandler.removeMessages(MESSAGE_STOP_SELF)
             }
             CommPaths.MESSAGE_CHANGE_VOLUME -> {
                 updateVolume(FloatPacker.unpackFloat(event.data))
@@ -4929,8 +4874,6 @@ class MusicService : LifecycleService(), MessageClient.OnMessageReceivedListener
                 executeMenuAction(ByteBuffer.wrap(event.data).int)
             }
             CommPaths.MESSAGE_WATCH_OPENED -> {
-
-                ackTimeoutHandler.removeMessages(MESSAGE_STOP_SELF)
                 buildMusicStateAndTransmit(currentMediaController, "watch app opened")
             }
             CommPaths.MESSAGE_WATCH_CLOSED_MANUALLY -> {
@@ -4976,36 +4919,17 @@ class MusicService : LifecycleService(), MessageClient.OnMessageReceivedListener
     }
 
     @TargetApi(Build.VERSION_CODES.O)
-    private fun createNotificationChannel() {
+    private fun createErrorChannel() {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) {
             return
         }
 
         val notificationManager = getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
 
-
-        val persistentChannel = NotificationChannel(KEY_NOTIFICATION_CHANNEL,
-                getString(commonR.string.music_control),
-                NotificationManager.IMPORTANCE_MIN)
-        notificationManager.createNotificationChannel(persistentChannel)
-
         val errorChannel = NotificationChannel(KEY_NOTIFICATION_CHANNEL_ERRORS,
                 getString(R.string.error_notifications),
                 NotificationManager.IMPORTANCE_DEFAULT)
         notificationManager.createNotificationChannel(errorChannel)
-    }
-
-    private fun startTimeout() {
-        ackTimeoutHandler.removeMessages(MESSAGE_STOP_SELF)
-    }
-
-    private class AckTimeoutHandler(val service: WeakReference<MusicService>) : Handler(Looper.getMainLooper()) {
-        override fun handleMessage(msg: Message) {
-            if (msg.what == MESSAGE_STOP_SELF) {
-                Timber.d("TIMEOUT!")
-                service.get()?.stopSelf()
-            }
-        }
     }
 
     /**

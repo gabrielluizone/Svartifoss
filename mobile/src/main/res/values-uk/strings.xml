@@ -2062,7 +2062,7 @@
         <item>Запитувати щоразу</item>
     </string-array>
     <string name="setting_persistent_notification">Керувати сповіщенням «Svartifoss активний»</string>
-    <string name="setting_persistent_notification_description">Відкриває налаштування Android для цього сповіщення — можна вимкнути звук, приховати з екрана блокування або змінити інші параметри. Повністю вимкнути його не можна: Android вимагає постійне сповіщення, доки працює фонова служба зв’язку з годинником.</string>
+    <string name="setting_persistent_notification_description">Сповіщення на телефоні зникає за кілька секунд після паузи або зупинки відтворення. Відкриває налаштування Android для цього сповіщення.</string>
     <string name="setting_notification_access">Доступ до медіасповіщень</string>
     <string name="setting_notification_access_enabled">Дозволено · Торкніться, щоб переглянути налаштування Android</string>
     <string name="setting_notification_access_disabled">Не дозволено · Потрібно для медіадій у сповіщеннях і фільтрів автозапуску</string>

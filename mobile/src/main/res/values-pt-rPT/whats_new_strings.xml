@@ -1,8 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="whats_new_item_treatments">Quatro novos tratamentos de cor: %1$s, %2$s, %3$s e %4$s.</string>
-    <string name="whats_new_item_readable">Textos e ícones adaptam-se à capa atrás deles e continuam legíveis em capas claras e escuras.</string>
-    <string name="whats_new_item_picker">O seletor de tratamento de cor mostra o seu próprio relógio com cada opção antes de escolher.</string>
-    <string name="whats_new_item_harmonies">%1$s, %2$s e as outras harmonias ficam equilibradas em qualquer capa, e uma capa cinzenta continua cinzenta.</string>
-    <string name="whats_new_item_notification">A notificação do Svartifoss tem um botão “%1$s” e mostra a faixa seguinte.</string>
+    <string name="whats_new_item_notification">A notificação do telemóvel desaparece poucos segundos depois de pausares ou parares a reprodução.</string>
+    <string name="whats_new_item_paused_hold">Em Definições → Automatização, escolhe quanto tempo o atalho fica no mostrador do relógio após a pausa.</string>
 </resources>

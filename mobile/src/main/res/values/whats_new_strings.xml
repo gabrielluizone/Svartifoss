@@ -1,8 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="whats_new_item_treatments">Four new color treatments: %1$s, %2$s, %3$s and %4$s.</string>
-    <string name="whats_new_item_readable">Text and icons adapt to the cover behind them, so they stay readable on light and dark artwork.</string>
-    <string name="whats_new_item_picker">The color treatment picker shows your own watch with each option before you choose.</string>
-    <string name="whats_new_item_harmonies">%1$s, %2$s and the other harmonies look balanced on every cover, and a gray cover stays gray.</string>
-    <string name="whats_new_item_notification">The Svartifoss notification has a “%1$s” button and shows the next track.</string>
+    <string name="whats_new_item_notification">The phone notification disappears a few seconds after you pause or stop playback.</string>
+    <string name="whats_new_item_paused_hold">Choose how long the watch face shortcut stays visible after you pause in Settings → Automation.</string>
 </resources>

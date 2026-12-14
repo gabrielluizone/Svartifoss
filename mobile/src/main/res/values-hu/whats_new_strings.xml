@@ -1,8 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="whats_new_item_treatments">Négy új színkezelés: %1$s, %2$s, %3$s és %4$s.</string>
-    <string name="whats_new_item_readable">A szöveg és az ikonok alkalmazkodnak a mögöttük lévő borítóhoz, így világos és sötét borítón is olvashatók maradnak.</string>
-    <string name="whats_new_item_picker">A színkezelés-választó minden lehetőséggel a saját órádat mutatja, mielőtt választanál.</string>
-    <string name="whats_new_item_harmonies">%1$s, %2$s és a többi harmónia minden borítón kiegyensúlyozott, a szürke borító pedig szürke marad.</string>
-    <string name="whats_new_item_notification">A Svartifoss értesítésének van egy „%1$s” gombja, és megmutatja a következő számot.</string>
+    <string name="whats_new_item_notification">A telefonos értesítés néhány másodperccel a lejátszás szüneteltetése vagy leállítása után eltűnik.</string>
+    <string name="whats_new_item_paused_hold">Az automatizálási beállításokban kiválaszthatod, hogy szüneteltetés után meddig maradjon a parancsikon a számlapon.</string>
 </resources>

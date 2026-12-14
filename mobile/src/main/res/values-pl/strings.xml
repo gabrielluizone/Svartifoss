@@ -2062,7 +2062,7 @@
         <item>Pytaj za każdym razem</item>
     </string-array>
     <string name="setting_persistent_notification">Zarządzaj powiadomieniem „Svartifoss aktywny”</string>
-    <string name="setting_persistent_notification_description">Otwiera ustawienia Androida dla tego powiadomienia — możesz je wyciszyć, ukryć na ekranie blokady lub dostosować w inny sposób. Nie można go całkowicie wyłączyć: Android wymaga stałego powiadomienia podczas działania usługi w tle komunikującej się z zegarkiem.</string>
+    <string name="setting_persistent_notification_description">Powiadomienie na telefonie znika kilka sekund po wstrzymaniu lub zatrzymaniu odtwarzania. Otwiera ustawienia Androida dla tego powiadomienia.</string>
     <string name="setting_notification_access">Dostęp do powiadomień multimediów</string>
     <string name="setting_notification_access_enabled">Dozwolone · Dotknij, aby sprawdzić ustawienia Androida</string>
     <string name="setting_notification_access_disabled">Niedozwolone · Wymagane do działań multimediów w powiadomieniach i filtrów automatycznego uruchamiania</string>

@@ -1,8 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="whats_new_item_treatments">Τέσσερις νέες επεξεργασίες χρώματος: %1$s, %2$s, %3$s και %4$s.</string>
-    <string name="whats_new_item_readable">Το κείμενο και τα εικονίδια προσαρμόζονται στο εξώφυλλο πίσω τους και μένουν ευανάγνωστα σε φωτεινά και σκούρα εξώφυλλα.</string>
-    <string name="whats_new_item_picker">Η επιλογή επεξεργασίας χρώματος δείχνει το δικό σας ρολόι με κάθε επιλογή πριν διαλέξετε.</string>
-    <string name="whats_new_item_harmonies">Τα %1$s, %2$s και οι άλλες αρμονίες δείχνουν ισορροπημένα σε κάθε εξώφυλλο, και ένα γκρι εξώφυλλο μένει γκρι.</string>
-    <string name="whats_new_item_notification">Η ειδοποίηση του Svartifoss έχει κουμπί «%1$s» και δείχνει το επόμενο κομμάτι.</string>
+    <string name="whats_new_item_notification">Η ειδοποίηση στο τηλέφωνο εξαφανίζεται λίγα δευτερόλεπτα μετά την παύση ή τη διακοπή της αναπαραγωγής.</string>
+    <string name="whats_new_item_paused_hold">Στις ρυθμίσεις αυτοματισμού, επιλέξτε πόσο θα παραμένει η συντόμευση στην πρόσοψη του ρολογιού μετά την παύση.</string>
 </resources>

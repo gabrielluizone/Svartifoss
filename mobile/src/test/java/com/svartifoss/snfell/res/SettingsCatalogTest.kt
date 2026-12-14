@@ -41,6 +41,19 @@ class SettingsCatalogTest {
     }
 
     @Test
+    fun androidListPreferencesLeaveRoomForTheirChoices() {
+        // AlertDialog shows the message in place of the list when both are supplied.
+        val xml = listOf(File("src/main/res/xml/settings.xml"), File("mobile/src/main/res/xml/settings.xml"))
+                .first { it.exists() }.readText()
+        val lists = Regex("""<ListPreference\s[^>]*>""").findAll(xml).map { it.value }.toList()
+        for (key in listOf("wear_paused_hold", "wear_idle_auto_open")) {
+            val list = lists.single { it.contains("android:key=\"$key\"") }
+            assertTrue("The message hides $key choices", "dialogMessage" !in list)
+            assertTrue("No choices for $key", "android:entries=" in list && "android:entryValues=" in list)
+        }
+    }
+
+    @Test
     fun everySettingsCategoryIsAccountedFor() =
             assertCatalogMatchesXml(
                     xml = "settings.xml",

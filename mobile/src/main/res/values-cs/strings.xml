@@ -2085,7 +2085,7 @@ Kdykoli Vibration Center zavibruje hodinkami, Svartifoss zobrazí vyskakovací o
         <item>Vždy se zeptat</item>
     </string-array>
     <string name="setting_persistent_notification">Spravovat oznámení \"Svartifoss aktivní\"</string>
-    <string name="setting_persistent_notification_description">Otevře nastavení tohoto oznámení v Androidu — můžete jej ztlumit, skrýt na zamčené obrazovce nebo jinak upravit. Nelze jej úplně vypnout: Android vyžaduje trvalé oznámení, když běží služba na pozadí komunikující s hodinkami.</string>
+    <string name="setting_persistent_notification_description">Oznámení na telefonu zmizí pár sekund po pozastavení nebo zastavení přehrávání. Otevře nastavení tohoto oznámení v Androidu.</string>
     <string name="setting_notification_access">Přístup k mediálním oznámením</string>
     <string name="setting_notification_access_enabled">Povoleno · Klepnutím zkontrolujete nastavení Androidu</string>
     <string name="setting_notification_access_disabled">Nepovoleno · Vyžadováno pro mediální akce oznámení a filtry automatického spuštění</string>

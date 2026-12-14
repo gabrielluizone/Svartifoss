@@ -2056,7 +2056,7 @@
         <item>প্রতিবার জিজ্ঞাসা করুন</item>
     </string-array>
     <string name="setting_persistent_notification">Svartifoss সক্রিয় নোটিফিকেশন পরিচালনা করুন</string>
-    <string name="setting_persistent_notification_description">এই নোটিফিকেশনের Android সেটিংস খোলে — মিউট, লক স্ক্রিন থেকে লুকানো বা অন্যভাবে সামঞ্জস্য করা যায়। পুরোপুরি বন্ধ করা যায় না: ঘড়ির সঙ্গে যোগাযোগকারী ব্যাকগ্রাউন্ড সার্ভিস চললে Android চলমান নোটিফিকেশন বাধ্যতামূলক করে।</string>
+    <string name="setting_persistent_notification_description">প্লেব্যাক বিরতি দিলে বা থামালে কয়েক সেকেন্ড পর ফোনের বিজ্ঞপ্তি চলে যায়। এই নোটিফিকেশনের Android সেটিংস খোলে।</string>
     <string name="setting_notification_access">মিডিয়া নোটিফিকেশন অ্যাকসেস</string>
     <string name="setting_notification_access_enabled">অনুমোদিত · Android সেটিংস দেখতে ট্যাপ করুন</string>
     <string name="setting_notification_access_disabled">অনুমোদিত নয় · নোটিফিকেশনের মিডিয়া অ্যাকশন ও স্বয়ংক্রিয় চালু ফিল্টারের জন্য প্রয়োজন</string>

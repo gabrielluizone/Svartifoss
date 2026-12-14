@@ -2053,7 +2053,7 @@
         <item>Tanya setiap kali</item>
     </string-array>
     <string name="setting_persistent_notification">Urus pemberitahuan \"Svartifoss aktif\"</string>
-    <string name="setting_persistent_notification_description">Membuka tetapan Android untuk pemberitahuan ini — senyapkannya, sembunyikan daripada skrin kunci atau laraskan dengan cara lain. Ia tidak boleh dimatikan sepenuhnya: Android memerlukan pemberitahuan berterusan semasa perkhidmatan latar yang berkomunikasi dengan jam sedang berjalan.</string>
+    <string name="setting_persistent_notification_description">Pemberitahuan telefon hilang beberapa saat selepas anda menjeda atau menghentikan main balik. Membuka tetapan Android untuk pemberitahuan ini.</string>
     <string name="setting_notification_access">Akses pemberitahuan media</string>
     <string name="setting_notification_access_enabled">Dibenarkan · Ketik untuk semak tetapan Android</string>
     <string name="setting_notification_access_disabled">Tidak dibenarkan · Diperlukan untuk tindakan media pemberitahuan dan penapis pelancaran automatik</string>

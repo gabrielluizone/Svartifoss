@@ -2024,7 +2024,7 @@
         <item>ஒவ்வொரு முறையும் கேள்</item>
     </string-array>
     <string name="setting_persistent_notification">\"Svartifoss active\" அறிவிப்பை நிர்வகி</string>
-    <string name="setting_persistent_notification_description">இந்த notification-இன் Android settings-ஐத் திறக்கும் — mute செய்யலாம், lock screen-இல் மறைக்கலாம் அல்லது வேறு மாற்றங்களைச் செய்யலாம். முழுமையாக முடக்க முடியாது: watch-உடன் பேசும் background service இயங்கும் போது Android ongoing notification ஒன்றைத் தேவைப்படுத்துகிறது.</string>
+    <string name="setting_persistent_notification_description">இயக்கத்தை இடைநிறுத்தியோ நிறுத்தியோ சில நொடிகளில் மொபைல் அறிவிப்பு மறைந்துவிடும். இந்த notification-இன் Android settings-ஐத் திறக்கும்.</string>
     <string name="setting_notification_access">Media notification அணுகல்</string>
     <string name="setting_notification_access_enabled">அனுமதிக்கப்பட்டது · Android settings-ஐப் பார்க்க தட்டவும்</string>
     <string name="setting_notification_access_disabled">அனுமதி இல்லை · Notification media actions மற்றும் automatic launch filters-க்கு தேவை</string>

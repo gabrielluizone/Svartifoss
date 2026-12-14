@@ -40,7 +40,7 @@ class ShortcutPlaybackContractTest {
     fun aStartThatIsNotFromTheWatchStopsTheServiceOnlyIfItIsTheLatestStart() {
         val onStart = functionBody("onStartCommand")
         val branch = onStart.substringAfter("} else if (!startedFromWatch) {", "")
-                .substringBefore("} else if (action == ACTION_NOTIFICATION_SERVICE_ACTIVATED)")
+                .substringBefore("super.onStartCommand(")
         assertTrue("the branch for a start that is not from the watch was not found", branch.isNotEmpty())
         val code = branch.lines().filterNot { it.trim().startsWith("//") }.joinToString("\n")
         assertTrue("it must stop with stopSelf(startId), which leaves a newer start alone",

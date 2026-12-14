@@ -2024,7 +2024,7 @@
         <item>هەر جارێک بپرسە</item>
     </string-array>
     <string name="setting_persistent_notification">ئاگادارکردنەوەی \"Svartifoss active\" بەڕێوەببە</string>
-    <string name="setting_persistent_notification_description">ڕێکخستنەکانی Android ـی ئەم ئاگادارکردنەوەیە دەکاتەوە — mute ی بکە، لە lock screen بیشارەوە یان ڕێکی بخە. بە تەواوی ناکرێت ناچالاک بکرێت: Android پێویستی بە ongoing notification هەیە کاتێک background service ـەکەی قسەکردن لەگەڵ کاتژمێر کاردەکات.</string>
+    <string name="setting_persistent_notification_description">ئاگادارکردنەوەی مۆبایل چەند چرکەیەک دوای وەستاندنی کاتی یان کۆتایی پێهێنانی لێدان ون دەبێت. ڕێکخستنەکانی Android ـی ئەم ئاگادارکردنەوەیە دەکاتەوە.</string>
     <string name="setting_notification_access">دەستگەیشتنی media notification</string>
     <string name="setting_notification_access_enabled">ڕێگەپێدراوە · بۆ پشکنینی ڕێکخستنەکانی Android لێبدە</string>
     <string name="setting_notification_access_disabled">ڕێگەپێنەدراوە · بۆ notification media actions و automatic launch filters پێویستە</string>

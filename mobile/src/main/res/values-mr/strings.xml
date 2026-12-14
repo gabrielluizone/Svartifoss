@@ -2024,7 +2024,7 @@
         <item>प्रत्येक वेळी विचारा</item>
     </string-array>
     <string name="setting_persistent_notification">\"Svartifoss active\" सूचना व्यवस्थापित करा</string>
-    <string name="setting_persistent_notification_description">या सूचनेची Android सेटिंग्ज उघडते — mute करा, lock screen वरून लपवा किंवा इतर बदल करा. पूर्णपणे बंद करता येत नाही: घड्याळाशी संवाद करणारी background service चालू असताना Android ला ongoing notification आवश्यक असते.</string>
+    <string name="setting_persistent_notification_description">प्लेबॅकला विराम दिल्यावर किंवा तो थांबवल्यावर काही सेकंदांत फोनवरील सूचना नाहीशी होते. या सूचनेची Android सेटिंग्ज उघडते.</string>
     <string name="setting_notification_access">मीडिया सूचना प्रवेश</string>
     <string name="setting_notification_access_enabled">परवानगी दिली · Android सेटिंग्ज तपासण्यासाठी टॅप करा</string>
     <string name="setting_notification_access_disabled">परवानगी नाही · सूचना media actions आणि automatic launch filters साठी आवश्यक</string>

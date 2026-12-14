@@ -1,8 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="whats_new_item_treatments">నాలుగు కొత్త రంగు ట్రీట్‌మెంట్‌లు: %1$s, %2$s, %3$s మరియు %4$s.</string>
-    <string name="whats_new_item_readable">టెక్స్ట్, ఐకాన్‌లు వెనుక ఉన్న కవర్‌కు అనుగుణంగా మారతాయి, కాబట్టి లేత మరియు ముదురు కవర్‌లపై చదవగలిగేలా ఉంటాయి.</string>
-    <string name="whats_new_item_picker">రంగు ట్రీట్‌మెంట్ ఎంపికదారు మీరు ఎంచుకునే ముందు ప్రతి ఎంపికతో మీ సొంత వాచ్‌ను చూపిస్తుంది.</string>
-    <string name="whats_new_item_harmonies">%1$s, %2$s మరియు ఇతర హార్మనీలు ప్రతి కవర్‌పై సమతుల్యంగా కనిపిస్తాయి, బూడిద రంగు కవర్ బూడిద రంగులోనే ఉంటుంది.</string>
-    <string name="whats_new_item_notification">Svartifoss నోటిఫికేషన్‌లో “%1$s” బటన్ ఉంది, ఇది తదుపరి ట్రాక్‌ను కూడా చూపుతుంది.</string>
+    <string name="whats_new_item_notification">ప్లేబ్యాక్‌ను పాజ్ చేసినా లేదా ఆపివేసినా కొన్ని సెకన్లలో ఫోన్ నోటిఫికేషన్ అదృశ్యమవుతుంది.</string>
+    <string name="whats_new_item_paused_hold">పాజ్ చేసిన తర్వాత వాచ్ ఫేస్‌పై షార్ట్‌కట్ ఎంతసేపు కనిపించాలో ఆటోమేషన్ సెట్టింగ్‌లలో ఎంచుకోండి.</string>
 </resources>

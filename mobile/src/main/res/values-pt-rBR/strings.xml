@@ -1618,8 +1618,8 @@
     </plurals>
     <string name="streaming_app_routes_picker_description">Aparecem apps que podem abrir o link e também players de mídia instalados.</string>
     <string name="streaming_route_automatic">Automático (app detectado)</string>
-    <string name="setting_persistent_notification">Gerenciar a notificação "Svartifoss ativo"</string>
-    <string name="setting_persistent_notification_description">Abre as configurações do Android para esta notificação — silencie-a, oculte-a da tela de bloqueio ou ajuste-a de outra forma. Ela não pode ser desativada por completo: o Android exige uma notificação contínua enquanto o serviço em segundo plano que se comunica com seu relógio estiver em execução.</string>
+    <string name="setting_persistent_notification">Notificação de reprodução no celular</string>
+    <string name="setting_persistent_notification_description">Some alguns segundos depois que a reprodução pausa ou termina. Toque para ajustar o som e a exibição na tela de bloqueio pelo Android.</string>
     <string name="setting_notification_access">Acesso às notificações de mídia</string>
     <string name="setting_notification_access_enabled">Permitido · Toque para revisar nas configurações do Android</string>
     <string name="setting_notification_access_disabled">Não permitido · Necessário para ações da notificação de mídia e filtros de abertura automática</string>
@@ -1876,14 +1876,14 @@
     <string name="setting_wear_color_hue_shift">Rotação de cor</string>
     <string name="setting_wear_color_hue_shift_description">Gira a paleta do álbum ao redor do círculo cromático, em graus (0–359). Todo tratamento mantém sua cor principal no matiz original do álbum, então é isso que este ajuste varia. 0 usa a cor do álbum como está; uma cor Normal fixa nunca é alterada.</string>
 
-    <string name="setting_wear_paused_hold">Manter app ativo após pausar</string>
-    <string name="setting_wear_paused_hold_description">Por quanto tempo o app do relógio continua acessível pelo mostrador depois que você pausa, para retomar só levantando o pulso em vez de reabrir o app. Configurações mais longas mantêm um serviço em segundo plano em execução.</string>
+    <string name="setting_wear_paused_hold">Atalho no relógio após a pausa</string>
+    <string name="setting_wear_paused_hold_description">Escolha por quanto tempo o atalho fica no mostrador. A notificação do celular some automaticamente.</string>
     <string name="wear_paused_hold_off">Não manter</string>
     <string name="wear_paused_hold_5">5 minutos</string>
     <string name="wear_paused_hold_15">15 minutos</string>
     <string name="wear_paused_hold_30">30 minutos</string>
     <string name="wear_paused_hold_60">1 hora</string>
-    <string name="wear_paused_hold_always">Até o fim da reprodução</string>
+    <string name="wear_paused_hold_always">Até o player encerrar a sessão</string>
 
     <string name="setting_wear_idle_button_action">Botão em \"Nada tocando\"</string>
     <string name="setting_wear_idle_auto_open">Abrir quando nada estiver tocando</string>

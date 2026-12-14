@@ -1,8 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="whats_new_item_treatments">Patru tratamente noi de culoare: %1$s, %2$s, %3$s și %4$s.</string>
-    <string name="whats_new_item_readable">Textul și pictogramele se adaptează la coperta din spatele lor și rămân lizibile pe coperte deschise și închise.</string>
-    <string name="whats_new_item_picker">Selectorul tratamentului de culoare îți arată propriul ceas cu fiecare opțiune înainte să alegi.</string>
-    <string name="whats_new_item_harmonies">%1$s, %2$s și celelalte armonii arată echilibrat pe orice copertă, iar o copertă gri rămâne gri.</string>
-    <string name="whats_new_item_notification">Notificarea Svartifoss are un buton „%1$s” și arată melodia următoare.</string>
+    <string name="whats_new_item_notification">Notificarea de pe telefon dispare la câteva secunde după ce întrerupi sau oprești redarea.</string>
+    <string name="whats_new_item_paused_hold">În setările de automatizare, alege cât timp rămâne vizibilă comanda rapidă pe cadran după o pauză.</string>
 </resources>

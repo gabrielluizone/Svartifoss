@@ -2,9 +2,18 @@
 
 ## Unreleased
 
+## 4.4.3
+
+Even I got tired of “Svartifoss active”. The notification now takes three seconds to go away. It took me several releases to fix it.
+
+### Fixed
+
+- **The phone notification goes away on its own.** Pause, stop or close the player and the notification clears after three seconds, even if the watch stays open. Short gaps between songs leave the controls in place. Reconnecting notification access no longer flashes “Svartifoss active”.
+- **The pause duration picker works again.** In Settings → Automation, choose how long the shortcut stays on the watch face. Changes apply during a pause. The default stays at 30 minutes and has no effect on the phone notification. The “Open when nothing is playing” picker also shows its options again.
+
 ### Changed
 
-- **The watch shows a scroll bar while the shortcut screen and the lyrics scroll**, as the queue and the menu already did, and the "phone app missing" notice now shows the system's when its text scrolls. Google's Wear OS review asks for one on every scrolling screen, and it turned 4.4.2's watch app down because the shortcut screen had none.
+- **The watch shows a scroll bar** when you scroll through lyrics, shortcut details or the notice asking you to install the phone app.
 
 ## 4.4.2
 

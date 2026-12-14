@@ -1,8 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="whats_new_item_treatments">Четири нови обработки на цветовете: %1$s, %2$s, %3$s и %4$s.</string>
-    <string name="whats_new_item_readable">Текстът и иконите се приспособяват към обложката зад тях и остават четими върху светли и тъмни обложки.</string>
-    <string name="whats_new_item_picker">Изборът на обработка на цветовете показва вашия часовник с всяка опция, преди да изберете.</string>
-    <string name="whats_new_item_harmonies">%1$s, %2$s и другите хармонии изглеждат балансирано на всяка обложка, а сивата обложка остава сива.</string>
-    <string name="whats_new_item_notification">Известието на Svartifoss има бутон „%1$s“ и показва следващата песен.</string>
+    <string name="whats_new_item_notification">Известието на телефона изчезва няколко секунди след пауза или спиране на възпроизвеждането.</string>
+    <string name="whats_new_item_paused_hold">В настройките за автоматизация изберете колко време след пауза да се вижда прекият път на циферблата.</string>
 </resources>

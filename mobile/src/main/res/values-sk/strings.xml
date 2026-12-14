@@ -2062,7 +2062,7 @@
         <item>Vždy sa opýtať</item>
     </string-array>
     <string name="setting_persistent_notification">Spravovať upozornenie „Svartifoss aktívny“</string>
-    <string name="setting_persistent_notification_description">Otvorí nastavenia Androidu pre toto upozornenie — môžete ho stlmiť, skryť z uzamknutej obrazovky alebo inak upraviť. Nedá sa úplne vypnúť: Android vyžaduje trvalé upozornenie, kým beží služba na pozadí komunikujúca s hodinkami.</string>
+    <string name="setting_persistent_notification_description">Upozornenie v telefóne zmizne niekoľko sekúnd po pozastavení alebo zastavení prehrávania. Otvorí nastavenia Androidu pre toto upozornenie.</string>
     <string name="setting_notification_access">Prístup k mediálnym upozorneniam</string>
     <string name="setting_notification_access_enabled">Povolené · Klepnutím skontrolujte nastavenia Androidu</string>
     <string name="setting_notification_access_disabled">Nepovolené · Vyžaduje sa pre mediálne akcie v upozorneniach a filtre automatického spustenia</string>

@@ -457,13 +457,10 @@ class MiscSettingsFragment : PreferenceFragmentCompatEx() {
 
         findPreference<Preference>("persistent_notification_settings")?.onPreferenceClickListener =
             Preference.OnPreferenceClickListener {
-                // The "Svartifoss active" notification can't be turned off from inside the app -
-                // it belongs to MusicService, a foreground service, and Android requires an
-                // ongoing notification for as long as one is running. This deep-links to that
-                // channel's own system settings page instead, same pattern as notification_access
-                // above, so the user can still mute/hide it themselves. Per-channel settings only
-                // exist on API 26+; older versions fall back to the app's notification settings.
                 val intent = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                    // The listener no longer starts the music service just to announce access.
+                    // Settings can therefore be opened before the very first playback.
+                    MusicService.ensurePlaybackChannel(requireContext())
                     Intent(Settings.ACTION_CHANNEL_NOTIFICATION_SETTINGS)
                             .putExtra(Settings.EXTRA_APP_PACKAGE, requireContext().packageName)
                             .putExtra(Settings.EXTRA_CHANNEL_ID, MusicService.KEY_NOTIFICATION_CHANNEL)
@@ -649,6 +646,18 @@ class MiscSettingsFragment : PreferenceFragmentCompatEx() {
 
     private fun initAutomationSection() {
         migrateOldAutoStartSetting()
+
+        // AndroidX shows a dialog message in place of the single-choice list. Keep the
+        // explanation beside the chosen value so all options remain reachable.
+        fun describeList(key: String, description: Int) {
+            findPreference<ListPreference>(key)?.summaryProvider =
+                    Preference.SummaryProvider<ListPreference> { preference ->
+                        listOfNotNull(preference.entry, preference.context.getString(description))
+                                .joinToString("\n")
+                    }
+        }
+        describeList(MiscPreferences.WEAR_PAUSED_HOLD.key, R.string.setting_wear_paused_hold_description)
+        describeList(MiscPreferences.WEAR_IDLE_AUTO_OPEN.key, R.string.setting_wear_idle_auto_open_description)
 
         findPreference<Preference>("auto_start_apps_blacklist")?.isEnabled =
                 Preferences.getEnum(preferenceManager.sharedPreferences, MiscPreferences.AUTO_START_MODE) != AutoStartMode.OFF

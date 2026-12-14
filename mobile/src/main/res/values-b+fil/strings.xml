@@ -2079,7 +2079,7 @@ Tuwing pina-vibrate ng Vibration Center ang relo, magpapakita ang Svartifoss ng 
         <item>Magtanong bawat pagkakataon</item>
     </string-array>
     <string name="setting_persistent_notification">Pamahalaan ang \"Aktibo ang Svartifoss\" notification</string>
-    <string name="setting_persistent_notification_description">Binubuksan ang Android settings ng notification na ito — i-mute, itago sa lock screen, o ayusin pa. Hindi ito maaaring tuluyang i-off: nangangailangan ang Android ng tuloy-tuloy na notification habang tumatakbo ang background service na nakikipag-ugnayan sa relo mo.</string>
+    <string name="setting_persistent_notification_description">Kusang nawawala ang notification sa telepono ilang segundo matapos mong i-pause o ihinto ang pag-play. Binubuksan ang Android settings ng notification na ito.</string>
     <string name="setting_notification_access">Access sa media notification</string>
     <string name="setting_notification_access_enabled">Allowed · I-tap para tingnan ang Android settings</string>
     <string name="setting_notification_access_disabled">Not allowed · Kailangan para sa notification media actions at automatic launch filters</string>

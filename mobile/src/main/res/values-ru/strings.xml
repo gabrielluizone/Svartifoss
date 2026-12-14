@@ -1674,7 +1674,7 @@
     <string name="setting_queue_remote_artwork_short_description">Стриминговые приложения (клиенты YouTube Music, Echo Music…) публикуют обложки очереди как ссылки, а не изображения, поэтому здесь они скачиваются и кэшируются. Отключите, чтобы очередь оставалась полностью офлайн — тогда в этих строках не будет обложек вовсе.</string>
     <string name="setting_queue_remote_artwork_description">Стриминговые плееры публикуют обложки очереди как ссылки, а не изображения. Каждая скачивается один раз и кэшируется на этом телефоне, чтобы показываться в очереди на часах. Запрашивается только URL обложки, уже опубликованный плеером — никаких учётных записей или личных данных. Включено по умолчанию; отключите, чтобы очередь оставалась полностью офлайн.</string>
     <string name="setting_persistent_notification">Управление уведомлением «Svartifoss активен»</string>
-    <string name="setting_persistent_notification_description">Открывает настройки Android для этого уведомления — отключите звук, скройте его с экрана блокировки или измените иначе. Полностью отключить нельзя: Android требует постоянное уведомление, пока работает фоновая служба, взаимодействующая с вашими часами.</string>
+    <string name="setting_persistent_notification_description">Уведомление на телефоне исчезает через несколько секунд после паузы или остановки воспроизведения. Открывает настройки Android для этого уведомления.</string>
     <string name="update_install_notification_title">Обновление Svartifoss</string>
     <string name="update_install_notification_tap">Нажмите, чтобы установить новую версию</string>
     <string name="update_install_notification_failed">Не удалось установить. Разрешите установку из Svartifoss в настройках и попробуйте снова.</string>

@@ -9,12 +9,12 @@ import android.content.Intent
 import android.content.pm.ServiceInfo
 import android.os.Build
 import android.os.IBinder
+import android.os.SystemClock
 import androidx.core.app.NotificationCompat
 import androidx.core.app.ServiceCompat
 import androidx.lifecycle.LifecycleService
 import androidx.lifecycle.asFlow
 import androidx.lifecycle.lifecycleScope
-import androidx.preference.PreferenceManager
 import androidx.wear.ongoing.OngoingActivity
 import androidx.wear.ongoing.Status
 import com.matejdro.wearutils.preferences.definition.Preferences
@@ -22,6 +22,7 @@ import com.svartifoss.snfell.R
 import com.svartifoss.snfell.common.MiscPreferences
 import com.svartifoss.snfell.common.displayArtist
 import com.svartifoss.snfell.common.PausedHoldPolicy
+import com.svartifoss.snfell.watch.config.PreferencesBus
 import com.svartifoss.snfell.watch.view.MainActivity
 import com.svartifoss.snfell.watch.util.WatchLanguage
 import dagger.hilt.android.AndroidEntryPoint
@@ -68,6 +69,25 @@ internal fun resolveServiceHold(
     else -> ServiceHold.IDLE
 }
 
+/** Recalculate an edited hold from the original pause, even when changing from "always". */
+internal class PausedTrackTimeout {
+    private var pausedSince: Long? = null
+
+    fun remainingMs(hold: ServiceHold, durationMs: Long, nowMs: Long): Long? {
+        if (hold != ServiceHold.PAUSED_TRACK) {
+            pausedSince = null
+            return if (hold == ServiceHold.IDLE) SERVICE_TIMEOUT else null
+        }
+
+        val start = pausedSince ?: nowMs.also { pausedSince = it }
+        return when (durationMs) {
+            PausedHoldPolicy.FOREVER -> null
+            PausedHoldPolicy.NO_HOLD -> SERVICE_TIMEOUT
+            else -> (durationMs - (nowMs - start)).coerceAtLeast(0L)
+        }
+    }
+}
+
 @AndroidEntryPoint
 class WatchMusicService : LifecycleService() {
     @Inject
@@ -82,6 +102,7 @@ class WatchMusicService : LifecycleService() {
     private var lastGlanceableFingerprint: String? = null
 
     private var foregroundActive = false
+    private var hideWhileIdle = false
     private var lastOngoingTrackText: String? = null
 
     override fun onCreate() {
@@ -124,47 +145,24 @@ class WatchMusicService : LifecycleService() {
             val uiOpenFlow = uiFlow.subscriptionCount
                     .map { it > 0 }
 
-            val musicPlayingFlow = phoneConnection.musicState.asFlow()
-                    .map { it.data?.playing == true }
+            val pausedHold = PreferencesBus.asFlow().map { prefs ->
+                PausedHoldPolicy.holdMillis(Preferences.getString(prefs, MiscPreferences.WEAR_PAUSED_HOLD))
+            }.distinctUntilChanged()
 
-            // A paused track still counts as "there is a session to come back to" - see
-            // [resolveServiceHold]. An error state carries its message in the title field, so it
-            // is deliberately not a track.
-            val hasTrackFlow = phoneConnection.musicState.asFlow()
-                    .map { resource ->
-                        resource.data?.let { !it.error && it.title.isNotBlank() } == true
-                    }
-
-            combine(uiOpenFlow, musicPlayingFlow, hasTrackFlow) { uiOpen, musicPlaying, hasTrack ->
-                Timber.d("Service state UI open: %s Music playing: %s Has track: %s",
-                        uiOpen, musicPlaying, hasTrack)
-                resolveServiceHold(uiOpen, musicPlaying, hasTrack)
+            val timeout = PausedTrackTimeout()
+            combine(uiOpenFlow, phoneConnection.musicState.asFlow(), pausedHold) { uiOpen, resource, duration ->
+                // Read playing and title from one snapshot. An error message is not a track.
+                val state = resource.data?.takeUnless { it.error }
+                val hold = resolveServiceHold(uiOpen, state?.playing == true, !state?.title.isNullOrBlank())
+                hold to if (hold == ServiceHold.PAUSED_TRACK) duration else PausedHoldPolicy.NO_HOLD
+            }.distinctUntilChanged().collect { (hold, duration) ->
+                serviceTimeoutJob?.cancel()
+                val remaining = timeout.remainingMs(hold, duration, SystemClock.elapsedRealtime())
+                hideWhileIdle = hold == ServiceHold.IDLE ||
+                        (hold == ServiceHold.PAUSED_TRACK && duration == PausedHoldPolicy.NO_HOLD)
+                if (hideWhileIdle) removeWearNotification() else createWearNotification()
+                if (remaining != null) startTimeout(remaining)
             }
-                    .distinctUntilChanged()
-                    .collect { hold ->
-                        serviceTimeoutJob?.cancel()
-
-                        when (hold) {
-                            ServiceHold.ACTIVE -> createWearNotification()
-                            ServiceHold.PAUSED_TRACK -> {
-                                // Deliberately keeps the foreground notification up. The
-                                // OngoingActivity chip it carries and the proxy MediaSession are
-                                // the only two ways back into a paused session once the screen
-                                // has turned off, so tearing them down here is what made the app
-                                // disappear from the watch face during an ordinary pause.
-                                createWearNotification()
-                                when (val hold = pausedHoldMillis()) {
-                                    PausedHoldPolicy.FOREVER -> Unit
-                                    PausedHoldPolicy.NO_HOLD -> startTimeout(SERVICE_TIMEOUT)
-                                    else -> startTimeout(hold)
-                                }
-                            }
-                            ServiceHold.IDLE -> {
-                                removeWearNotification()
-                                startTimeout(SERVICE_TIMEOUT)
-                            }
-                        }
-                    }
         }
     }
 
@@ -176,9 +174,9 @@ class WatchMusicService : LifecycleService() {
         // the service was already running, and especially when it was running *demoted* (after
         // removeWearNotification()). Missing it crashes with
         // "Context.startForegroundService() did not then call Service.startForeground()".
-        // createWearNotification() is idempotent, so re-posting is safe; if the service is
-        // actually idle, the pending timeout still stops it and removes the notification.
+        // A duplicate start while idle must not bring back a dismissed chip.
         createWearNotification()
+        if (hideWhileIdle) removeWearNotification()
 
         return result
     }
@@ -274,9 +272,6 @@ class WatchMusicService : LifecycleService() {
 
         ongoingActivityBuilder.build().apply(this)
 
-        foregroundActive = true
-        lastOngoingTrackText = trackText
-
         // ServiceCompat passes the FGS type on API 29+ (required on API 34+) and is a no-op
         // arg on older versions, so this stays correct across the minSdk 25..34 range.
         //
@@ -293,6 +288,8 @@ class WatchMusicService : LifecycleService() {
                     notificationBuilder.build(),
                     ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PLAYBACK
             )
+            foregroundActive = true
+            lastOngoingTrackText = trackText
         } catch (e: IllegalStateException) {
             Timber.w(e, "Could not promote WatchMusicService to foreground from background")
         }
@@ -303,16 +300,6 @@ class WatchMusicService : LifecycleService() {
         lastOngoingTrackText = null
         stopForeground(true)
     }
-
-    /**
-     * Read at each transition rather than cached: the preference arrives from the phone over the
-     * Data Layer at arbitrary times, and a service that latched the value at creation would keep
-     * honouring the old setting for its whole (possibly very long) lifetime.
-     */
-    private fun pausedHoldMillis(): Long = PausedHoldPolicy.holdMillis(
-            Preferences.getString(
-                    PreferenceManager.getDefaultSharedPreferences(this),
-                    MiscPreferences.WEAR_PAUSED_HOLD))
 
     private fun startTimeout(delayMs: Long) {
         serviceTimeoutJob = lifecycleScope.launch {

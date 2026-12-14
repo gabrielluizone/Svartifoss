@@ -2056,7 +2056,7 @@
         <item>Kysy joka kerta</item>
     </string-array>
     <string name="setting_persistent_notification">Hallitse \"Svartifoss aktiivinen\" -ilmoitusta</string>
-    <string name="setting_persistent_notification_description">Avaa tämän ilmoituksen Android-asetukset — voit mykistää sen, piilottaa lukitusnäytöltä tai säätää muuten. Sitä ei voi poistaa kokonaan käytöstä: Android vaatii jatkuvan ilmoituksen, kun kellon kanssa viestivä taustapalvelu on käynnissä.</string>
+    <string name="setting_persistent_notification_description">Puhelimen ilmoitus katoaa muutaman sekunnin kuluttua toiston keskeyttämisestä tai lopettamisesta. Avaa tämän ilmoituksen Android-asetukset.</string>
     <string name="setting_notification_access">Mediailmoitusten käyttöoikeus</string>
     <string name="setting_notification_access_enabled">Sallittu · Napauta tarkistaaksesi Android-asetukset</string>
     <string name="setting_notification_access_disabled">Ei sallittu · Tarvitaan ilmoitusten mediatoimintoihin ja automaattisiin käynnistyssuodattimiin</string>

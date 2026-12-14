@@ -2053,7 +2053,7 @@
         <item>ถามทุกครั้ง</item>
     </string-array>
     <string name="setting_persistent_notification">จัดการการแจ้งเตือน \"Svartifoss ทำงานอยู่\"</string>
-    <string name="setting_persistent_notification_description">เปิดการตั้งค่า Android ของการแจ้งเตือนนี้ — ปิดเสียง ซ่อนจากหน้าจอล็อก หรือปรับอย่างอื่นได้ ไม่สามารถปิดทั้งหมดได้: Android กำหนดให้มีการแจ้งเตือนต่อเนื่องขณะบริการเบื้องหลังที่สื่อสารกับนาฬิกาทำงาน</string>
+    <string name="setting_persistent_notification_description">การแจ้งเตือนในโทรศัพท์จะหายไปไม่กี่วินาทีหลังจากหยุดเล่นชั่วคราวหรือหยุดเล่น เปิดการตั้งค่า Android ของการแจ้งเตือนนี้</string>
     <string name="setting_notification_access">การเข้าถึงการแจ้งเตือนสื่อ</string>
     <string name="setting_notification_access_enabled">อนุญาตแล้ว · แตะเพื่อตรวจสอบการตั้งค่า Android</string>
     <string name="setting_notification_access_disabled">ไม่ได้รับอนุญาต · จำเป็นสำหรับการทำงานสื่อในการแจ้งเตือนและตัวกรองเปิดอัตโนมัติ</string>

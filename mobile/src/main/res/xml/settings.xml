@@ -504,8 +504,7 @@
             android:key="wear_paused_hold"
             android:icon="@drawable/action_play_pause"
             android:title="@string/setting_wear_paused_hold"
-            android:dialogMessage="@string/setting_wear_paused_hold_description"
-            android:summary="%s"
+            android:widgetLayout="@layout/pref_widget_chevron"
             android:entries="@array/wear_paused_hold_entries"
             android:entryValues="@array/wear_paused_hold_values"
             android:layout="@layout/pref_item" />
@@ -544,8 +543,7 @@
             android:key="wear_idle_auto_open"
             android:icon="@drawable/ic_playlist_play"
             android:title="@string/setting_wear_idle_auto_open"
-            android:dialogMessage="@string/setting_wear_idle_auto_open_description"
-            android:summary="%s"
+            android:widgetLayout="@layout/pref_widget_chevron"
             android:entries="@array/wear_idle_auto_open_entries"
             android:entryValues="@array/wear_idle_auto_open_values"
             android:layout="@layout/pref_item" />

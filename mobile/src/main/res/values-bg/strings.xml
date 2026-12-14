@@ -2056,7 +2056,7 @@
         <item>Питай всеки път</item>
     </string-array>
     <string name="setting_persistent_notification">Управление на известието „Svartifoss е активен“</string>
-    <string name="setting_persistent_notification_description">Отваря настройките на Android за това известие — можете да го заглушите, скриете от заключения екран или да го настроите по друг начин. Не може да се изключи напълно: Android изисква постоянно известие, докато работи фоновата услуга, която комуникира с часовника.</string>
+    <string name="setting_persistent_notification_description">Известието на телефона изчезва няколко секунди след пауза или спиране на възпроизвеждането. Отваря настройките на Android за това известие.</string>
     <string name="setting_notification_access">Достъп до медийни известия</string>
     <string name="setting_notification_access_enabled">Разрешено · Докоснете за преглед на настройките на Android</string>
     <string name="setting_notification_access_disabled">Не е разрешено · Изисква се за медийни действия в известията и филтри за автоматично стартиране</string>

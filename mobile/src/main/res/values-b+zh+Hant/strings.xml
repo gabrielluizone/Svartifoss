@@ -2053,7 +2053,7 @@
         <item>每次詢問</item>
     </string-array>
     <string name="setting_persistent_notification">管理「Svartifoss 使用中」通知</string>
-    <string name="setting_persistent_notification_description">開啟此通知的 Android 設定 — 可將其靜音、從鎖定畫面隱藏或進行其他調整。無法完全關閉：與手錶通訊的背景服務運作時，Android 要求顯示持續通知。</string>
+    <string name="setting_persistent_notification_description">暫停或停止播放幾秒後，手機通知會自動消失。 開啟此通知的 Android 設定。</string>
     <string name="setting_notification_access">媒體通知存取權</string>
     <string name="setting_notification_access_enabled">已允許 · 點按以檢視 Android 設定</string>
     <string name="setting_notification_access_disabled">未允許 · 通知媒體動作與自動啟動篩選器需要此權限</string>

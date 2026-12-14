@@ -47,10 +47,8 @@ data class QueueSpot(val number: Int, val total: Int)
  * What the persistent notification says while the service runs: the track that is playing, and the
  * track after it when that can be relied on.
  *
- * The notification used to read "Svartifoss active" and nothing else. It is the one notification the
- * app keeps up all the time and never dismisses, so it now says what is playing and what is coming
- * next, which is what a glance at the shade is for. The generic title stays for the case where no
- * track is known.
+ * [PlaybackNotificationLifetime] decides when the phone shows this. A missing title is
+ * independent of playback, for example on a radio stream without metadata.
  *
  * [playing] is null when no track is known. [upNext] is null whenever the queue's next track would not
  * be what plays after this one - see [compose].

@@ -42,7 +42,7 @@ object WhatsNewPrompt {
      * The first build that carries the notes below. An update from anything older shows them; an
      * update from this one onwards, or a fresh install, does not.
      */
-    const val FIRST_RELEASE_WITH_NOTES = 97L
+    const val FIRST_RELEASE_WITH_NOTES = 100L
 
     private const val PREFS = "whats_new"
     private const val KEY_LAST_SEEN_VERSION_CODE = "last_seen_version_code"
@@ -112,32 +112,7 @@ object WhatsNewPrompt {
         null
     }
 
-    /**
-     * The notes the screen lists, in order, already in the app's language. 4.4.2 is the colour
-     * update; the treatment names are the picker's own strings, so a note cannot call one
-     * differently from the screen it describes.
-     *
-     * The last note is 4.4.1's. On Google Play 4.4.1 never reached anyone - 4.4.2 was sent over it
-     * while it was in review - so a Play user moves from 4.4 straight to this build and would
-     * otherwise never hear that the notification's Themes button, which 4.4 announced, became Queue.
-     */
     internal fun items(context: Context): List<Item> = listOf(
-            Item(R.drawable.ic_palette,
-                    context.getString(
-                            R.string.whats_new_item_treatments,
-                            context.getString(R.string.wear_color_treatment_name_material_you),
-                            context.getString(R.string.wear_color_treatment_name_vivid),
-                            context.getString(R.string.wear_color_treatment_name_true_color),
-                            context.getString(R.string.wear_color_treatment_name_subtle))),
-            Item(R.drawable.ic_contrast, context.getString(R.string.whats_new_item_readable)),
-            Item(R.drawable.ic_watch, context.getString(R.string.whats_new_item_picker)),
-            Item(R.drawable.ic_colors,
-                    context.getString(
-                            R.string.whats_new_item_harmonies,
-                            context.getString(R.string.wear_color_treatment_name_complementary),
-                            context.getString(R.string.wear_color_treatment_name_triadic))),
-            Item(R.drawable.ic_bell,
-                    context.getString(
-                            R.string.whats_new_item_notification,
-                            context.getString(R.string.quick_tool_queue))))
+            Item(R.drawable.ic_bell, context.getString(R.string.whats_new_item_notification)),
+            Item(R.drawable.ic_watch, context.getString(R.string.whats_new_item_paused_hold)))
 }

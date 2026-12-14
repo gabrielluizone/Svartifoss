@@ -1586,14 +1586,14 @@
         <item>slab</item>
     </string-array>
 
-    <string name="setting_wear_paused_hold">Keep app active after pausing</string>
-    <string name="setting_wear_paused_hold_description">How long the watch app stays reachable from the watch face after you pause, so you can resume by raising your wrist instead of reopening it. Longer settings keep a background service running.</string>
+    <string name="setting_wear_paused_hold">Watch face shortcut after pausing</string>
+    <string name="setting_wear_paused_hold_description">Choose how long the shortcut stays on your watch face. The phone notification hides automatically.</string>
     <string name="wear_paused_hold_off">Don\'t keep it</string>
     <string name="wear_paused_hold_5">5 minutes</string>
     <string name="wear_paused_hold_15">15 minutes</string>
     <string name="wear_paused_hold_30">30 minutes</string>
     <string name="wear_paused_hold_60">1 hour</string>
-    <string name="wear_paused_hold_always">Until playback ends</string>
+    <string name="wear_paused_hold_always">Until the player closes the session</string>
 
     <string name="setting_wear_idle_button_action">Nothing playing button</string>
     <string name="setting_wear_idle_auto_open">Open when nothing is playing</string>
@@ -2800,8 +2800,8 @@
     </plurals>
     <string name="streaming_app_routes_picker_description">Apps that can open the link, plus installed media players, are shown.</string>
     <string name="streaming_route_automatic">Automatic (detected app)</string>
-    <string name="setting_persistent_notification">Manage the \"Svartifoss active\" notification</string>
-    <string name="setting_persistent_notification_description">Opens this notification\'s Android settings — mute it, hide it from the lock screen, or otherwise adjust it. It can\'t be turned off entirely: Android requires an ongoing notification while the background service that talks to your watch is running.</string>
+    <string name="setting_persistent_notification">Playback notification on phone</string>
+    <string name="setting_persistent_notification_description">Hides a few seconds after playback pauses or stops. Tap to adjust sound and lock screen visibility in Android.</string>
     <string name="setting_notification_access">Media notification access</string>
     <string name="setting_notification_access_enabled">Allowed · Tap to review Android settings</string>
     <string name="setting_notification_access_disabled">Not allowed · Required for notification media actions and automatic launch filters</string>

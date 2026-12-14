@@ -1,8 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="whats_new_item_treatments">Bốn kiểu xử lý màu mới: %1$s, %2$s, %3$s và %4$s.</string>
-    <string name="whats_new_item_readable">Chữ và biểu tượng thích ứng với bìa phía sau, nên vẫn dễ đọc trên bìa sáng lẫn bìa tối.</string>
-    <string name="whats_new_item_picker">Bộ chọn xử lý màu hiển thị chính đồng hồ của bạn với từng tùy chọn trước khi bạn chọn.</string>
-    <string name="whats_new_item_harmonies">%1$s, %2$s và các phối màu hài hòa khác trông cân bằng trên mọi bìa, và bìa xám vẫn giữ màu xám.</string>
-    <string name="whats_new_item_notification">Thông báo của Svartifoss có nút “%1$s” và hiển thị bài tiếp theo.</string>
+    <string name="whats_new_item_notification">Thông báo trên điện thoại sẽ biến mất vài giây sau khi bạn tạm dừng hoặc dừng phát.</string>
+    <string name="whats_new_item_paused_hold">Trong phần cài đặt tự động hóa, hãy chọn thời gian hiển thị lối tắt trên mặt đồng hồ sau khi tạm dừng.</string>
 </resources>

@@ -1,8 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="whats_new_item_treatments">Vier nieuwe kleurbehandelingen: %1$s, %2$s, %3$s en %4$s.</string>
-    <string name="whats_new_item_readable">Tekst en pictogrammen passen zich aan de hoes erachter aan en blijven leesbaar op lichte en donkere hoezen.</string>
-    <string name="whats_new_item_picker">De keuze voor kleurbehandeling toont je eigen horloge met elke optie voordat je kiest.</string>
-    <string name="whats_new_item_harmonies">%1$s, %2$s en de andere harmonieën zien er op elke hoes evenwichtig uit, en een grijze hoes blijft grijs.</string>
-    <string name="whats_new_item_notification">De melding van Svartifoss heeft een knop “%1$s” en toont het volgende nummer.</string>
+    <string name="whats_new_item_notification">De melding op je telefoon verdwijnt een paar seconden nadat je het afspelen pauzeert of stopt.</string>
+    <string name="whats_new_item_paused_hold">Kies in de automatiseringsinstellingen hoelang de snelkoppeling na het pauzeren op de wijzerplaat blijft staan.</string>
 </resources>

@@ -1,8 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="whats_new_item_treatments">Fjórar nýjar litameðferðir: %1$s, %2$s, %3$s og %4$s.</string>
-    <string name="whats_new_item_readable">Texti og tákn laga sig að umslaginu fyrir aftan þau og eru læsileg á ljósum og dökkum umslögum.</string>
-    <string name="whats_new_item_picker">Valið á litameðferð sýnir þitt eigið úr með hverjum valkosti áður en þú velur.</string>
-    <string name="whats_new_item_harmonies">%1$s, %2$s og hinar samhljómanirnar líta vel út á öllum umslögum og grátt umslag helst grátt.</string>
-    <string name="whats_new_item_notification">Tilkynning Svartifoss er með hnappinn „%1$s“ og sýnir næsta lag.</string>
+    <string name="whats_new_item_notification">Tilkynningin í símanum hverfur nokkrum sekúndum eftir að þú gerir hlé á spilun eða stöðvar hana.</string>
+    <string name="whats_new_item_paused_hold">Í sjálfvirknistillingum geturðu valið hversu lengi flýtileiðin sést á úrskífunni eftir að gert er hlé.</string>
 </resources>

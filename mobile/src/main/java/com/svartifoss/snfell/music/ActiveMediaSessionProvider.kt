@@ -277,7 +277,9 @@ class ActiveMediaSessionProvider @Inject constructor(private val context: Contex
     private fun isCurrentControllerActive(): Boolean {
         val currentController = currentController ?: return false
 
-        return getActiveSessions().any { it.packageName == currentController.packageName }
+        // A sibling session (for example a media browser) can outlive the playback session.
+        // Keeping the dead controller here would also keep its last "playing" notification.
+        return getActiveSessions().any { it.sessionToken == currentController.sessionToken }
     }
 
     private fun removeCurrentController() {

@@ -2076,7 +2076,7 @@ Mỗi khi Vibration Center làm đồng hồ rung, Svartifoss sẽ hiển thị 
         <item>Hỏi mỗi lần</item>
     </string-array>
     <string name="setting_persistent_notification">Quản lý thông báo “Svartifoss đang hoạt động”</string>
-    <string name="setting_persistent_notification_description">Mở cài đặt Android của thông báo này — tắt tiếng, ẩn khỏi màn hình khóa hoặc điều chỉnh theo cách khác. Không thể tắt hoàn toàn: Android yêu cầu thông báo đang diễn ra khi dịch vụ nền giao tiếp với đồng hồ đang chạy.</string>
+    <string name="setting_persistent_notification_description">Thông báo trên điện thoại sẽ biến mất vài giây sau khi bạn tạm dừng hoặc dừng phát. Mở cài đặt Android của thông báo này.</string>
     <string name="setting_notification_access">Quyền truy cập thông báo phương tiện</string>
     <string name="setting_notification_access_enabled">Đã cho phép · Nhấn để xem cài đặt Android</string>
     <string name="setting_notification_access_disabled">Chưa cho phép · Bắt buộc cho hành động phương tiện trong thông báo và bộ lọc tự khởi động</string>

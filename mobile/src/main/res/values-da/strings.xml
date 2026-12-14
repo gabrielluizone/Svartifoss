@@ -2056,7 +2056,7 @@
         <item>Spørg hver gang</item>
     </string-array>
     <string name="setting_persistent_notification">Administrer notifikationen \"Svartifoss aktiv\"</string>
-    <string name="setting_persistent_notification_description">Åbner Android-indstillingerne for denne notifikation — slå lyden fra, skjul den fra låseskærmen eller juster den på andre måder. Den kan ikke slås helt fra: Android kræver en vedvarende notifikation, mens baggrundstjenesten, der taler med dit ur, kører.</string>
+    <string name="setting_persistent_notification_description">Notifikationen på telefonen forsvinder få sekunder efter, at du sætter afspilningen på pause eller stopper den. Åbner Android-indstillingerne for denne notifikation.</string>
     <string name="setting_notification_access">Adgang til medienotifikationer</string>
     <string name="setting_notification_access_enabled">Tilladt · Tryk for at gennemgå Android-indstillinger</string>
     <string name="setting_notification_access_disabled">Ikke tilladt · Påkrævet til mediehandlinger i notifikationer og automatiske startfiltre</string>

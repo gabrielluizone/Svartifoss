@@ -1,6 +1,8 @@
 package com.svartifoss.snfell.watch.communication
 
+import com.svartifoss.snfell.common.PausedHoldPolicy
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
 import org.junit.Test
 
 class ServiceHoldTest {
@@ -38,5 +40,25 @@ class ServiceHoldTest {
     fun `open ui on the idle screen still counts as active`() {
         assertEquals(ServiceHold.ACTIVE, resolveServiceHold(
                 uiOpen = true, musicPlaying = false, hasTrack = false))
+    }
+
+    @Test
+    fun changingTheHoldWhilePausedCountsTimeAlreadySpentPaused() {
+        val timer = PausedTrackTimeout()
+        val paused = ServiceHold.PAUSED_TRACK
+        assertNull(timer.remainingMs(paused, PausedHoldPolicy.FOREVER, 1_000))
+        assertEquals(240_000L, timer.remainingMs(paused, 300_000, 61_000))
+        assertEquals(0L, timer.remainingMs(paused, 300_000, 401_000))
+    }
+
+    @Test
+    fun resumingResetsThePauseClockAndNoHoldUsesTheIdleTimeout() {
+        val timer = PausedTrackTimeout()
+        val paused = ServiceHold.PAUSED_TRACK
+        assertEquals(300_000L, timer.remainingMs(paused, 300_000, 0))
+        assertNull(timer.remainingMs(ServiceHold.ACTIVE, 0, 30_000))
+        assertEquals(300_000L, timer.remainingMs(paused, 300_000, 31_000))
+        assertEquals(timer.remainingMs(ServiceHold.IDLE, 0, 40_000),
+                timer.remainingMs(paused, PausedHoldPolicy.NO_HOLD, 40_000))
     }
 }

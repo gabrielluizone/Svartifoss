@@ -2059,7 +2059,7 @@
         <item>Pitaj svaki put</item>
     </string-array>
     <string name="setting_persistent_notification">Upravljaj obaviješću „Svartifoss je aktivan“</string>
-    <string name="setting_persistent_notification_description">Otvara Android postavke za ovu obavijest — možete je utišati, sakriti sa zaključanog zaslona ili drukčije prilagoditi. Ne može se potpuno isključiti: Android zahtijeva stalnu obavijest dok radi pozadinska usluga koja komunicira sa satom.</string>
+    <string name="setting_persistent_notification_description">Obavijest na telefonu nestaje nekoliko sekundi nakon pauziranja ili zaustavljanja reprodukcije. Otvara Android postavke za ovu obavijest.</string>
     <string name="setting_notification_access">Pristup medijskim obavijestima</string>
     <string name="setting_notification_access_enabled">Dopušteno · Dodirnite za pregled Android postavki</string>
     <string name="setting_notification_access_disabled">Nije dopušteno · Potrebno za medijske radnje u obavijestima i filtre automatskog pokretanja</string>

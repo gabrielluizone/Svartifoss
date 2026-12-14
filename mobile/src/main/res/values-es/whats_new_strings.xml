@@ -1,8 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="whats_new_item_treatments">Cuatro nuevos tratamientos de color: %1$s, %2$s, %3$s y %4$s.</string>
-    <string name="whats_new_item_readable">El texto y los iconos se adaptan a la portada que tienen detrás y siguen legibles en portadas claras y oscuras.</string>
-    <string name="whats_new_item_picker">El selector de tratamiento de color muestra tu propio reloj con cada opción antes de elegir.</string>
-    <string name="whats_new_item_harmonies">%1$s, %2$s y las demás armonías se ven equilibradas en cada portada, y una portada gris sigue gris.</string>
-    <string name="whats_new_item_notification">La notificación de Svartifoss tiene un botón “%1$s” y muestra la siguiente canción.</string>
+    <string name="whats_new_item_notification">La notificación del teléfono desaparece unos segundos después de pausar o detener la reproducción.</string>
+    <string name="whats_new_item_paused_hold">En los ajustes de automatización, elige cuánto tiempo se muestra el acceso directo en la esfera del reloj tras la pausa.</string>
 </resources>

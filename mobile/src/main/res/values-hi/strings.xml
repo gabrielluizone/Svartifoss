@@ -2079,7 +2079,7 @@ Svartifoss कभी भी आपके नोटिफ़िकेशन क�
         <item>हर बार पूछें</item>
     </string-array>
     <string name="setting_persistent_notification">\"Svartifoss सक्रिय है\" नोटिफ़िकेशन प्रबंधित करें</string>
-    <string name="setting_persistent_notification_description">इस नोटिफ़िकेशन की Android सेटिंग खोलता है — इसे म्यूट करें, लॉक स्क्रीन से छिपाएँ या अन्य तरह से समायोजित करें। इसे पूरी तरह बंद नहीं किया जा सकता: आपकी घड़ी से बात करने वाली बैकग्राउंड सेवा चलने के दौरान Android को लगातार नोटिफ़िकेशन चाहिए।</string>
+    <string name="setting_persistent_notification_description">चलाना रोकने या थोड़ी देर के लिए पॉज़ करने के कुछ सेकंड बाद फ़ोन की सूचना हट जाती है। इस नोटिफ़िकेशन की Android सेटिंग खोलता है।</string>
     <string name="setting_notification_access">मीडिया नोटिफ़िकेशन एक्सेस</string>
     <string name="setting_notification_access_enabled">अनुमति है · Android सेटिंग देखने के लिए टैप करें</string>
     <string name="setting_notification_access_disabled">अनुमति नहीं · नोटिफ़िकेशन मीडिया ऐक्शन और ऑटोमैटिक लॉन्च फ़िल्टर के लिए आवश्यक</string>

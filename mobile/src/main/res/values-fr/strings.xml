@@ -2079,7 +2079,7 @@ Chaque fois que Vibration Center fait vibrer la montre, Svartifoss affiche une f
         <item>Demander à chaque fois</item>
     </string-array>
     <string name="setting_persistent_notification">Gérer la notification « Svartifoss active »</string>
-    <string name="setting_persistent_notification_description">Ouvre les paramètres Android de cette notification — mettez-la en sourdine, masquez-la sur l’écran de verrouillage ou ajustez-la autrement. Elle ne peut pas être entièrement désactivée : Android exige une notification persistante tant que le service en arrière-plan qui communique avec votre montre est actif.</string>
+    <string name="setting_persistent_notification_description">La notification du téléphone disparaît quelques secondes après la mise en pause ou l’arrêt de la lecture. Ouvre les paramètres Android de cette notification.</string>
     <string name="setting_notification_access">Accès aux notifications multimédias</string>
     <string name="setting_notification_access_enabled">Autorisé · Touchez pour consulter les paramètres Android</string>
     <string name="setting_notification_access_disabled">Non autorisé · Requis pour les actions multimédias des notifications et les filtres de lancement automatique</string>

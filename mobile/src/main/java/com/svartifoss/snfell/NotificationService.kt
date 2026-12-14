@@ -11,7 +11,6 @@ import android.preference.PreferenceManager
 import android.provider.Settings
 import android.service.notification.NotificationListenerService
 import android.service.notification.StatusBarNotification
-import androidx.core.content.ContextCompat
 import androidx.lifecycle.Observer
 import com.google.android.gms.wearable.MessageClient
 import com.google.android.gms.wearable.NodeClient
@@ -80,19 +79,9 @@ class NotificationService : NotificationListenerService() {
 
         Timber.d("Listener connected")
 
-        val musicServiceNotifyIntent = Intent(this, MusicService::class.java)
-        musicServiceNotifyIntent.action = MusicService.ACTION_NOTIFICATION_SERVICE_ACTIVATED
-        // MusicService calls startForeground() shortly after being started, and this callback
-        // fires from the system with no foreground UI - typically at boot / listener rebind, when
-        // the app is fully backgrounded. On API 31+ startForegroundService() can then be refused
-        // with ForegroundServiceStartNotAllowedException (an IllegalStateException); swallow it so
-        // the notification listener doesn't crash. The next media notification (or a watch command
-        // via WatchListenerService) starts the service once the app is allowed to again.
-        try {
-            ContextCompat.startForegroundService(this, musicServiceNotifyIntent)
-        } catch (e: IllegalStateException) {
-            Timber.w(e, "Could not start MusicService from background")
-        }
+        // A listener rebind alone is not playback. Starting a foreground service just to
+        // report access used to post a generic notification even on an idle phone at boot.
+        MusicService.onNotificationAccessGranted(this)
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N && !shouldRun()) {
             //Running notification service is not needed for this app to run, it only needs to be enabled.
@@ -247,8 +236,7 @@ class NotificationService : NotificationListenerService() {
          * Exists for the force-stop path, which kills the process moments later. The
          * [ACTION_UNBIND_SERVICE] route goes through `startService`, so it only lands if our own
          * process survives long enough to deliver a message to itself - a race that path regularly
-         * loses, and losing it means the system rebinds the listener, revives the process and posts
-         * the persistent notification all over again.
+         * loses, and losing it means the system rebinds the listener and revives the process.
          *
          * Deliberately not `NotificationListenerService.requestUnbind(ComponentName)`: that static
          * overload only exists from API 35, while the instance method has been there since 24. It

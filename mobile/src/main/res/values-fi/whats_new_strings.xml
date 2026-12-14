@@ -1,8 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="whats_new_item_treatments">Neljä uutta värikäsittelyä: %1$s, %2$s, %3$s ja %4$s.</string>
-    <string name="whats_new_item_readable">Teksti ja kuvakkeet mukautuvat takanaan olevaan kanteen ja pysyvät luettavina vaaleilla ja tummilla kansilla.</string>
-    <string name="whats_new_item_picker">Värikäsittelyn valitsin näyttää oman kellosi jokaisella vaihtoehdolla ennen valintaa.</string>
-    <string name="whats_new_item_harmonies">%1$s, %2$s ja muut harmoniat näyttävät tasapainoisilta jokaisella kannella, ja harmaa kansi pysyy harmaana.</string>
-    <string name="whats_new_item_notification">Svartifossin ilmoituksessa on ”%1$s”-painike, ja se näyttää seuraavan kappaleen.</string>
+    <string name="whats_new_item_notification">Puhelimen ilmoitus katoaa muutaman sekunnin kuluttua toiston keskeyttämisestä tai lopettamisesta.</string>
+    <string name="whats_new_item_paused_hold">Valitse automaatioasetuksissa, kuinka kauan pikakuvake näkyy kellotaulussa keskeytyksen jälkeen.</string>
 </resources>
