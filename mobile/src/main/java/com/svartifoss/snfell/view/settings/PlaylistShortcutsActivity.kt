@@ -57,6 +57,8 @@ import com.svartifoss.snfell.music.StreamingService
 import com.svartifoss.snfell.music.StreamingContentType
 import com.svartifoss.snfell.music.StreamingShortcutLinks
 import com.svartifoss.snfell.view.LyraAccent
+import com.svartifoss.snfell.view.lookup.OnlineLookup
+import com.svartifoss.snfell.view.lookup.OnlineLookupOffer
 import com.svartifoss.snfell.view.styleAsBetaBadge
 
 /**
@@ -129,7 +131,7 @@ class PlaylistShortcutsActivity : AppCompatActivity(), RecyclerViewDragDropManag
                 ColorStateList.valueOf(accentForeground)
         findViewById<TextView>(R.id.beta_badge).styleAsBetaBadge()
         findViewById<View>(R.id.button_back).setOnClickListener { finish() }
-        findViewById<View>(R.id.button_reload_covers).setOnClickListener { reloadAllArtwork() }
+        findViewById<View>(R.id.button_reload_covers).setOnClickListener { onReloadCovers() }
         findViewById<MaterialButton>(R.id.button_paste).apply {
             setOnClickListener { pasteShortcutFromClipboard() }
             backgroundTintList = ColorStateList.valueOf(
@@ -171,8 +173,8 @@ class PlaylistShortcutsActivity : AppCompatActivity(), RecyclerViewDragDropManag
 
     override fun onResume() {
         super.onResume()
-        // The reload button's visibility depends on the Settings toggle, which may have changed
-        // while this screen was backgrounded.
+        // The offer to fetch covers depends on the Settings toggle, which may have changed while
+        // this screen was backgrounded.
         updateEmptyState()
         // Downloads any missing thumbnails (once) - covers returning here after enabling the
         // toggle in Settings, and shortcuts added on a previous run before it was on.
@@ -765,11 +767,29 @@ class PlaylistShortcutsActivity : AppCompatActivity(), RecyclerViewDragDropManag
             listSummary.text = resources.getQuantityString(
                     R.plurals.playlist_shortcuts_summary, shortcuts.size, shortcuts.size)
         }
+        // Offered with the lookup off as well: it asks first then, so a person who said "Not now"
+        // still has a way to the real covers from the screen that is missing them.
         findViewById<View>(R.id.button_reload_covers).visibility =
-                if (!empty && com.svartifoss.snfell.music.ShortcutArtworkFetcher.isEnabled(this))
-                    View.VISIBLE
-                else
-                    View.GONE
+                if (empty) View.GONE else View.VISIBLE
+        val offering = OnlineLookupOffer.bindCard(
+                findViewById(R.id.online_lookup_offer),
+                OnlineLookup.SHORTCUT_DETAILS,
+                useful = !empty) { turnedOn ->
+            updateEmptyState()
+            if (turnedOn) refreshArtwork()
+        }
+        findViewById<View>(R.id.intro_card).visibility = if (offering) View.GONE else View.VISIBLE
+    }
+
+    private fun onReloadCovers() {
+        if (OnlineLookup.SHORTCUT_DETAILS.isOn(this)) {
+            reloadAllArtwork()
+            return
+        }
+        OnlineLookupOffer.ask(this, OnlineLookup.SHORTCUT_DETAILS) {
+            updateEmptyState()
+            reloadAllArtwork()
+        }
     }
 
     /** Force-refetches every saved shortcut's cover, bypassing the "already cached" skip -

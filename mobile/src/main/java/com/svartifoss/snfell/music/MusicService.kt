@@ -75,6 +75,7 @@ import com.svartifoss.snfell.common.PlaybackPositionEstimate
 import com.svartifoss.snfell.common.PlayerBackgroundStyle
 import com.svartifoss.snfell.common.AppearanceContext
 import com.svartifoss.snfell.common.ThemeAppearance
+import com.svartifoss.snfell.common.TrackMetadataFields
 import com.svartifoss.snfell.common.logging.logSummary
 import com.svartifoss.snfell.common.actions.StandardActions
 import com.svartifoss.snfell.common.buttonconfig.ButtonInfo
@@ -479,6 +480,10 @@ class MusicService : LifecycleService(), MessageClient.OnMessageReceivedListener
                 coverFallback.invalidate()
                 buildMusicStateAndTransmit(currentMediaController, "online artwork setting")
             }
+        } else if (key == MiscPreferences.METADATA_LOOKUP_ENABLED.key) {
+            // The watch asks once per track, so without this the rows a person has just switched on
+            // would only arrive with the next song.
+            queueRefreshHandler.post { answerLastMetadataRequestAgain() }
         }
     }
 
@@ -3971,6 +3976,7 @@ class MusicService : LifecycleService(), MessageClient.OnMessageReceivedListener
      * and a confident table describing the previous song is worse than none.
      */
     private fun sendTrackMetadataToWatch(request: TrackMetadata) {
+        lastMetadataRequest = request
         lifecycleScope.launch {
             val probeFile = QueueArtworkResolver.hasMediaPermission(this@MusicService)
             // On IO: probing the file opens it with a metadata retriever and an extractor, which
@@ -4023,6 +4029,21 @@ class MusicService : LifecycleService(), MessageClient.OnMessageReceivedListener
                     }
                     .build())
         }
+    }
+
+    /** What the watch last asked for, for [answerLastMetadataRequestAgain]. */
+    private var lastMetadataRequest: TrackMetadata? = null
+
+    /**
+     * Repeats the last answer once the online lookup is switched on, so the table already on the
+     * watch gains its missing rows. Only while the Metadata face is the one in use: the watch asked
+     * from it, but may have moved on since, and no other face is worth a request.
+     */
+    private fun answerLastMetadataRequestAgain() {
+        val request = lastMetadataRequest ?: return
+        if (!Preferences.getBoolean(preferences, MiscPreferences.METADATA_LOOKUP_ENABLED) ||
+                ThemeAppearance.resolve(preferences).baseFace != TrackMetadataFields.FACE) return
+        sendTrackMetadataToWatch(request)
     }
 
     /** Title and artist only, trimmed and case-insensitive: the two fields both sides are certain

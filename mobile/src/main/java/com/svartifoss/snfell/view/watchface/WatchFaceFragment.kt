@@ -29,6 +29,7 @@ import android.view.ViewConfiguration
 import android.view.ViewGroup
 import android.widget.Toast
 import androidx.activity.OnBackPressedCallback
+import androidx.appcompat.app.AlertDialog
 import androidx.fragment.app.Fragment
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.content.ContextCompat
@@ -56,6 +57,7 @@ import com.svartifoss.snfell.music.CustomArtworkSource
 import com.svartifoss.snfell.music.OnlineArtworkFetcher
 import com.svartifoss.snfell.common.FaceScopedPreferences
 import com.svartifoss.snfell.common.ThemeAppearance
+import com.svartifoss.snfell.common.TrackMetadataFields
 import com.svartifoss.snfell.databinding.FragmentWatchFaceBinding
 import com.svartifoss.snfell.config.WatchInfoProvider
 import com.svartifoss.snfell.config.WatchInfoWithIcons
@@ -64,6 +66,8 @@ import com.svartifoss.snfell.music.isPlaying
 import com.svartifoss.snfell.notifications.AppGlyphStore
 import com.svartifoss.snfell.view.LyraAccent
 import com.svartifoss.snfell.view.TitledActivity
+import com.svartifoss.snfell.view.lookup.OnlineLookup
+import com.svartifoss.snfell.view.lookup.OnlineLookupOffer
 import com.svartifoss.snfell.view.mainactivity.MainActivity
 import com.svartifoss.snfell.view.settings.FaceScopedPreferenceDataStore
 import com.svartifoss.snfell.view.settings.SectionNavigationItem
@@ -289,6 +293,9 @@ class WatchFaceFragment : Fragment() {
 
     /** The theme's name under the preview, read when the theme changes rather than per touch. */
     private var captionThemeName: String = ""
+
+    /** The question [offerTrackDetailsLookup] asks, while it is on screen. */
+    private var trackDetailsQuestion: AlertDialog? = null
 
     /**
      * Re-reads the active theme after something outside this tab changed it.
@@ -795,7 +802,8 @@ class WatchFaceFragment : Fragment() {
     private fun refreshCaptionName() {
         if (_binding == null || !isAdded) return
         val prefs = defaultPrefs
-        captionThemeName = when (val appearance = ThemeAppearance.resolve(prefs)) {
+        val appearance = ThemeAppearance.resolve(prefs)
+        captionThemeName = when (appearance) {
             is AppearanceContext.Custom ->
                 themeRepository.activeProfile(prefs)?.name
                         ?: getString(R.string.watch_theme_unknown_name)
@@ -803,6 +811,26 @@ class WatchFaceFragment : Fragment() {
                 WatchThemeRepository.displayNameForFace(requireContext(), appearance.baseFace)
         }
         renderCaption()
+        offerTrackDetailsLookup(appearance.baseFace)
+    }
+
+    /**
+     * Asks, once, whether the online lookup may fill in the Metadata layout.
+     *
+     * The layout draws a row for what it knows and nothing for what it does not, so with the lookup
+     * off there is simply no label and no release date, and nothing on the watch says why. Asked
+     * from here because this runs for every way the layout can arrive: picked on Home or on the
+     * Player page, applied with a theme or from the gallery, or chosen on the watch and seen the
+     * next time this tab opens. The switch itself stays on the Player page, under the table's chips.
+     */
+    private fun offerTrackDetailsLookup(face: String) {
+        val context = context ?: return
+        if (face != TrackMetadataFields.FACE || trackDetailsQuestion?.isShowing == true ||
+                !OnlineLookup.TRACK_DETAILS.isOffered(context)) return
+        trackDetailsQuestion = OnlineLookupOffer.ask(context, OnlineLookup.TRACK_DETAILS) {
+            childFragmentManager.fragments.filterIsInstance<WatchFacePrefsFragment>()
+                    .forEach { it.onTrackDetailsLookupChanged() }
+        }
     }
 
     /**
@@ -1246,6 +1274,9 @@ class WatchFaceFragment : Fragment() {
         // The dialog holds a view that would outlive this fragment's view tree, and it is fed by
         // the ticker being torn down here, so it cannot be left standing.
         fullScreenPreview = null
+        // Unanswered, so it is asked again when the tab is rebuilt.
+        trackDetailsQuestion?.dismiss()
+        trackDetailsQuestion = null
         tickHandler.removeCallbacks(playbackTick)
         tickHandler.removeCallbacks(activeThumbnailRefresh)
         binding.root.removeOnLayoutChangeListener(previewLayoutListener)

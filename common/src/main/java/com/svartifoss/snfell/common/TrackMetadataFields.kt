@@ -18,6 +18,9 @@ import java.util.Locale
  */
 object TrackMetadataFields {
 
+    /** The one face that draws these rows, and so the only one anything is looked up for. */
+    const val FACE = "metadata"
+
     /**
      * A block of rows that can be turned off as a unit.
      *

@@ -72,7 +72,19 @@
 
     </LinearLayout>
 
+    <!-- Takes the introduction's place while it is up: with shortcuts already saved, what they
+         are missing is the more useful thing to read, and both together would leave the list no
+         room on a short screen. -->
+    <include
+        android:id="@+id/online_lookup_offer"
+        layout="@layout/view_online_lookup_offer"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:visibility="gone" />
+
     <com.google.android.material.card.MaterialCardView
+        android:id="@+id/intro_card"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="4dp"

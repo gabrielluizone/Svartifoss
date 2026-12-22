@@ -38,6 +38,8 @@ import com.svartifoss.snfell.music.StreamingService
 import com.svartifoss.snfell.music.StreamingShortcutLinks
 import com.svartifoss.snfell.view.LyraAccent
 import com.svartifoss.snfell.view.MusicLoadingBarsView
+import com.svartifoss.snfell.view.lookup.OnlineLookup
+import com.svartifoss.snfell.view.lookup.OnlineLookupOffer
 import com.matejdro.wearutils.preferences.definition.Preferences
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -73,6 +75,8 @@ import kotlinx.coroutines.withTimeoutOrNull
  *
  * The name lookup is a network request, so it keeps the app's opt-in stance: it runs by itself only
  * when the user has turned on online shortcut artwork, and otherwise waits for a tap on "Get name".
+ * Until the person has answered it once, an offer to turn the lookup on stands under that button,
+ * since nothing else here would say that the names and covers can fill themselves in.
  */
 class StreamingLinkSheet(
         private val context: Context,
@@ -123,6 +127,7 @@ class StreamingLinkSheet(
     private lateinit var lookupBars: MusicLoadingBarsView
     private lateinit var lookupButton: MaterialButton
     private lateinit var lookupStatus: TextView
+    private lateinit var lookupOffer: View
     private lateinit var shuffleHint: TextView
     private lateinit var addButton: MaterialButton
     private lateinit var statusView: TextView
@@ -201,6 +206,7 @@ class StreamingLinkSheet(
         lookupBars = view.findViewById(R.id.sheet_lookup_bars)
         lookupButton = view.findViewById(R.id.sheet_lookup_button)
         lookupStatus = view.findViewById(R.id.sheet_lookup_status)
+        lookupOffer = view.findViewById(R.id.sheet_lookup_offer)
         shuffleHint = view.findViewById(R.id.sheet_shuffle_hint)
         addButton = view.findViewById(R.id.sheet_add)
         statusView = view.findViewById(R.id.sheet_status)
@@ -313,6 +319,7 @@ class StreamingLinkSheet(
         val usable = raw.isNotBlank() && StreamingShortcutLinks.isSafeLink(candidate)
         currentLink = candidate.takeIf { usable }
         lookupJob?.cancel()
+        updateLookupOffer()
 
         if (!usable) {
             detectedView.visibility = View.GONE
@@ -356,6 +363,16 @@ class StreamingLinkSheet(
             }
             ShortcutArtworkFetcher.isEnabled(context) -> startLookup(link, debounce = true)
             else -> showLookup(bars = false, button = true, status = null)
+        }
+    }
+
+    /** Offers the lookup for good, while the link in the field is one it could answer for. */
+    private fun updateLookupOffer() {
+        OnlineLookupOffer.bindCard(
+                lookupOffer,
+                OnlineLookup.SHORTCUT_DETAILS,
+                useful = currentLink?.let(ShortcutArtworkFetcher::supportsLookup) == true) { turnedOn ->
+            if (turnedOn) currentLink?.let(::refreshLookup)
         }
     }
 

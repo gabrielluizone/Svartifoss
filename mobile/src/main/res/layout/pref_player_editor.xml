@@ -107,15 +107,15 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:paddingStart="12dp"
             android:paddingTop="10dp"
-            android:paddingEnd="12dp"
-            android:paddingBottom="12dp">
+            android:paddingBottom="8dp">
 
             <TextView
                 android:id="@+id/player_editor_details_heading"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
+                android:layout_marginEnd="12dp"
                 android:fontFamily="@font/google_sans"
                 android:includeFontPadding="false"
                 android:text="@string/category_wf_metadata"
@@ -128,9 +128,19 @@
                 android:id="@+id/player_editor_detail_chips"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
                 android:layout_marginTop="6dp"
+                android:layout_marginEnd="12dp"
                 app:chipSpacingHorizontal="8dp"
                 app:chipSpacingVertical="2dp" />
+
+            <!-- Where the rows the player never publishes come from: the online lookup's own
+                 switch, here because this is the table it fills in. -->
+            <LinearLayout
+                android:id="@+id/player_editor_detail_rows"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical" />
 
         </LinearLayout>
 

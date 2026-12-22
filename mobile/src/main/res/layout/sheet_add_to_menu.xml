@@ -280,6 +280,18 @@
 
         </LinearLayout>
 
+        <!-- With the lookup switched off the button above asks once, for the name alone. This is
+             where to allow it for good, covers included. -->
+        <include
+            android:id="@+id/sheet_lookup_offer"
+            layout="@layout/view_online_lookup_offer"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:layout_marginBottom="4dp"
+            android:visibility="gone"
+            tools:visibility="visible" />
+
         <!-- Where the old "Play shuffled" checkbox stood. Shuffle is chosen on the watch now, at
              the moment of playing, so this only says where the choice went. -->
         <TextView

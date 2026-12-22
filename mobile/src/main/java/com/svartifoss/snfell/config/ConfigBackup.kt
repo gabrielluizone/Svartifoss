@@ -12,6 +12,7 @@ import com.svartifoss.snfell.music.ShortcutArtworkStore
 import com.svartifoss.snfell.notifications.AppGlyphStore
 import com.svartifoss.snfell.util.BundleFileSerialization
 import com.svartifoss.snfell.util.BundleJson
+import com.svartifoss.snfell.view.lookup.OnlineLookup
 import com.svartifoss.snfell.view.watchface.theme.WatchThemeRepository
 import org.json.JSONArray
 import org.json.JSONObject
@@ -127,7 +128,7 @@ object ConfigBackup {
             "update_last_seen_version_code",
             GlobalActionConfig.hardwarePendingKey(playing = true),
             GlobalActionConfig.hardwarePendingKey(playing = false)
-    )
+    ) + OnlineLookup.entries.map { it.answeredKey }
 
     private data class AssetStore(
             val jsonKey: String,

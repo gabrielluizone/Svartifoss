@@ -6,6 +6,7 @@
 
 - **New installs open on Expressive.** The first screen on the watch now shows play and pause, the track buttons, the progress ring and three quick buttons. It used to be Studio with its controls hidden. Taps also vibrate from the start.
 - **New installs start with controls that fit the phone and the watch.** The watch's side buttons work right away, and the music apps on your phone fill the actions menu and the buttons shown while nothing plays. The left and right edges change tracks, the top opens the queue and the bottom opens the lyrics, whether or not music is playing. An existing setup is not touched.
+- **The app offers its online lookups where they help.** They stay off until you say yes. When you add a streaming link or open Streaming shortcuts, a card offers to get the names and covers, and choosing the Metadata layout offers to fill in the details your player leaves out. Each one says what is sent and to whom, and asks once. The switch for track details is now also under Watch → Player, and turning it on updates the song already on the watch.
 - **The first-run tips on the watch name your own controls.** They describe what each edge and swipe does today, in three pages instead of four, and explain why the watch asks to send notifications before it does. The guide on the phone was corrected too.
 
 ### Fixed

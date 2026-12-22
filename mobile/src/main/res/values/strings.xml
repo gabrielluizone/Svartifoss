@@ -2772,6 +2772,15 @@
     <string name="playlist_shortcuts_empty">No streaming shortcuts yet — add them in the phone app settings</string>
     <string name="setting_playlist_shortcuts">Streaming shortcuts</string>
     <string name="setting_playlist_shortcuts_description">Open share links from the watch in YouTube Music, Spotify and other streaming apps</string>
+    <!-- The question each online lookup that ships switched off is offered with, in the place where
+         its result would appear. The message always says what is sent and to whom. -->
+    <string name="online_lookup_turn_on">Turn on</string>
+    <string name="online_lookup_not_now">Not now</string>
+    <string name="online_lookup_shortcuts_title">Get names and covers online?</string>
+    <string name="online_lookup_shortcuts_message">Svartifoss can ask the service a link belongs to (Spotify, YouTube, SoundCloud or Deezer) for its name and cover, and for the songs of a YouTube playlist. Only the public link is sent. You can change this later under Settings, Apps.</string>
+    <string name="online_lookup_tracks_title">Look up missing track details?</string>
+    <string name="online_lookup_tracks_message">The Metadata layout shows what the playing app publishes. Svartifoss can ask MusicBrainz, a free public database, for the rest, such as the label, release date and genre. Only the track and artist names are sent. You can change this later under Settings, Apps.</string>
+    <string name="online_lookup_tracks_row">Adds details such as the label, release date and genre from MusicBrainz. Only the track and artist names are sent.</string>
     <string name="setting_shortcut_artwork">Fetch shortcut names and artwork online</string>
     <string name="setting_shortcut_artwork_description">Look up each saved link’s name, cover and public creator or description from the service’s preview data. Details appear on the shortcut screen; the thumbnail is shown on the phone list, watch menu and assigned buttons. Each is fetched once, and only the public share link is sent. Off by default: with it off, “Get name from link” makes the same request only when you tap it. On the watch’s shortcut screen, YouTube Music playlists and albums also list their songs, looked up through YouTube; with it off, only when you tap “See songs”.</string>
     <string name="setting_queue_local_artwork">Queue covers from your library</string>

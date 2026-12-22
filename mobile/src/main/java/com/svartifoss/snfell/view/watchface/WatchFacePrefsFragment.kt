@@ -92,6 +92,7 @@ import androidx.core.content.ContextCompat
 import androidx.core.content.res.ResourcesCompat
 import com.svartifoss.snfell.view.LyraAccent
 import com.svartifoss.snfell.view.applyLyraDialogStyling
+import com.svartifoss.snfell.view.lookup.OnlineLookup
 import com.svartifoss.snfell.view.settings.ColorTreatmentPreference
 import com.svartifoss.snfell.view.settings.ColorTreatmentCatalog
 import com.svartifoss.snfell.view.settings.TreatmentSwatchDrawable
@@ -2638,6 +2639,9 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
         playerEditor?.refresh()
     }
 
+    /** The online lookup for track details was switched on from the tab around this page. */
+    internal fun onTrackDetailsLookupChanged() = refreshPlayerEditor()
+
     private fun bindPlayerEditor(root: View) {
         root.setTag(R.id.tag_handles_accent_locally, true)
         root.disableScrollbarsInSubtree()
@@ -2712,6 +2716,8 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
         val details = PlayerEditorModel.visibleIn(PlayerSlot.DETAIL, face)
         root.findViewById<View>(R.id.player_editor_details_card).isVisible = details.isNotEmpty()
         renderPlayerChips(root.findViewById(R.id.player_editor_detail_chips), details)
+        renderTrackDetailsLookup(
+                root.findViewById(R.id.player_editor_detail_rows), details.isNotEmpty(), rowColors)
 
         renderPlayerRows(
                 root.findViewById(R.id.player_editor_behaviour_rows),
@@ -2756,6 +2762,32 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
                             checked = store.getBoolean(spec.key, toggle.defaultValue),
                             onToggle = { checked -> commitPlayerBoolean(spec.key, checked) }))
         }
+    }
+
+    /**
+     * The switch for the online lookup that fills in what the player did not publish, under the
+     * chips of the table it fills in.
+     *
+     * The setting is not one of this page's: it belongs to Settings -> Apps with the other lookups
+     * and is the same for every layout, so it is read and written there rather than through a
+     * Preference of this screen. It is repeated here because this is the only place its effect can
+     * be seen, and a table without a label or a release date does not say that it could have them.
+     */
+    private fun renderTrackDetailsLookup(
+            container: LinearLayout,
+            shown: Boolean,
+            colors: EditorRowColors
+    ) {
+        container.removeAllViews()
+        container.isVisible = shown
+        if (!shown) return
+        val context = container.context
+        container.addView(EditorSettingRow.inflate(container, colors).bindToggle(
+                key = OnlineLookup.TRACK_DETAILS.enabledKey,
+                titleText = getString(R.string.setting_metadata_lookup),
+                descriptionText = getString(R.string.online_lookup_tracks_row),
+                checked = OnlineLookup.TRACK_DETAILS.isOn(context),
+                onToggle = { on -> OnlineLookup.TRACK_DETAILS.set(context, on) }).view)
     }
 
     /**

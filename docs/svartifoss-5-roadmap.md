@@ -40,7 +40,7 @@ Order is by what the person installing the app gains, then by risk.
 | # | Work | Status |
 | --- | --- | --- |
 | A1 | Online lookups off in the shipped defaults, kept out of the defaults exporter, and pinned by a test | done |
-| A2 | Tell the user where an online lookup would help and let them turn it on there (shortcut names and covers, track details) | to do |
+| A2 | Tell the user where an online lookup would help and let them turn it on there (shortcut names and covers, track details) | done, not seen on a device |
 | A3 | Language splits off in both Play bundles, so the in-app language picker always finds its strings | to do |
 | A4 | Guide on the phone and first-run hints on the watch describe the mapping that ships | done, hints not seen on a watch |
 | A5 | No text under 10 sp on the watch, and mini buttons with a 48 dp touch target | to do |
@@ -88,7 +88,7 @@ Order is by what the person installing the app gains, then by risk.
 | --- | --- | --- |
 | F1 | Translation pass over the 44 locales | last |
 | F2 | Wear review checklist (below) on a 192 dp and a 227 dp round screen | last |
-| F3 | Privacy policy, Data safety form and store texts match the shipped behaviour | last |
+| F3 | Privacy policy, Data safety form and store texts match the shipped behaviour. The policy describes the published app, so the in-app offers of A2 go into it with 5.0 and not before | last |
 
 ## What the review found
 
