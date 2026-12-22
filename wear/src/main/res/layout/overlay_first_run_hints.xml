@@ -7,8 +7,8 @@
      content was boxed to the display's inscribed square, about 136dp tall, and the title, the
      counter and a 48dp button row took 84dp of it, leaving 52dp for a page that needs five lines.
      So only the left and right edges are boxed; the vertical padding keeps the title and the buttons
-     inside the glass instead of leaving a square's worth of margin all round. And each page sizes
-     its own text to the room left (autoSize), so a longer translation gets smaller type rather than
+     inside the glass instead of leaving a square's worth of margin all round. And the page sizes
+     its text to the room left (autoSize), so a longer translation gets smaller type rather than
      being cut off at the bottom of the page. The ceiling is in sp, so the user's font size still
      applies while there is room; the floor is in dp, because an sp floor grows with the font size
      and a large one left the pages cut off again (checked at a 1.3 scale). -->
@@ -53,73 +53,28 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="2dp"
-                android:accessibilityLiveRegion="polite"
                 android:includeFontPadding="false"
                 android:textColor="#B3FFFFFF"
                 android:textSize="10sp"
-                tools:text="1 / 4" />
+                tools:text="1 / 3" />
 
-            <!-- The pages take whatever the header and the buttons leave. Each is one TextView
-                 that shrinks (never below 9sp) until its whole text fits, centred in that room. -->
-            <ViewFlipper
-                android:id="@+id/first_run_hints_pages"
+            <!-- The page takes whatever the header and the buttons leave, and shrinks its text
+                 until all of it fits. One view for every page: MainActivity sets its text. -->
+            <TextView
+                android:id="@+id/first_run_hints_text"
                 android:layout_width="match_parent"
                 android:layout_height="0dp"
                 android:layout_weight="1"
-                android:measureAllChildren="true">
-
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:autoSizeMaxTextSize="12sp"
-                    android:autoSizeMinTextSize="9dp"
-                    android:autoSizeStepGranularity="0.5dp"
-                    android:autoSizeTextType="uniform"
-                    android:gravity="center"
-                    android:includeFontPadding="false"
-                    android:lineSpacingExtra="2dp"
-                    android:text="@string/hint_center"
-                    android:textColor="@color/white" />
-
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:autoSizeMaxTextSize="12sp"
-                    android:autoSizeMinTextSize="9dp"
-                    android:autoSizeStepGranularity="0.5dp"
-                    android:autoSizeTextType="uniform"
-                    android:gravity="center"
-                    android:includeFontPadding="false"
-                    android:lineSpacingExtra="2dp"
-                    android:text="@string/hint_edges"
-                    android:textColor="@color/white" />
-
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:autoSizeMaxTextSize="12sp"
-                    android:autoSizeMinTextSize="9dp"
-                    android:autoSizeStepGranularity="0.5dp"
-                    android:autoSizeTextType="uniform"
-                    android:gravity="center"
-                    android:includeFontPadding="false"
-                    android:lineSpacingExtra="2dp"
-                    android:text="@string/hint_swipe_up"
-                    android:textColor="@color/white" />
-
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:autoSizeMaxTextSize="12sp"
-                    android:autoSizeMinTextSize="9dp"
-                    android:autoSizeStepGranularity="0.5dp"
-                    android:autoSizeTextType="uniform"
-                    android:gravity="center"
-                    android:includeFontPadding="false"
-                    android:lineSpacingExtra="2dp"
-                    android:text="@string/hint_crown"
-                    android:textColor="@color/white" />
-            </ViewFlipper>
+                android:accessibilityLiveRegion="polite"
+                android:autoSizeMaxTextSize="12sp"
+                android:autoSizeMinTextSize="9dp"
+                android:autoSizeStepGranularity="0.5dp"
+                android:autoSizeTextType="uniform"
+                android:gravity="center"
+                android:includeFontPadding="false"
+                android:lineSpacingExtra="2dp"
+                android:textColor="@color/white"
+                tools:text="Left: Previous track\nRight: Next track\nTop: Queue\nBottom: Lyrics" />
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -138,7 +93,7 @@
                     android:includeFontPadding="false"
                     android:text="@string/back_button"
                     android:textColor="#CCFFFFFF"
-                    android:textSize="11sp"
+                    android:textSize="12sp"
                     android:textStyle="bold"
                     android:visibility="invisible" />
 
@@ -154,7 +109,7 @@
                     android:includeFontPadding="false"
                     android:text="@string/hint_next"
                     android:textColor="@color/white"
-                    android:textSize="11sp"
+                    android:textSize="12sp"
                     android:textStyle="bold" />
             </LinearLayout>
         </LinearLayout>

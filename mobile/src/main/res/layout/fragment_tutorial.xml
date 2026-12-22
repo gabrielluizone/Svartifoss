@@ -72,6 +72,11 @@
             layout="@layout/item_tutorial_card"
             android:id="@+id/card_taps" />
 
+        <!-- Mini buttons, which the first layout shows -->
+        <include
+            layout="@layout/item_tutorial_card"
+            android:id="@+id/card_mini_buttons" />
+
         <!-- Single/double/long press -->
         <include
             layout="@layout/item_tutorial_card"

@@ -106,10 +106,6 @@
 
     <!-- One-time gesture hints overlay shown on first launch -->
     <string name="hint_title">Kako koristiti</string>
-    <string name="hint_edges">Dodirnite gore, dolje, lijevo ili desno — svaka zona pokreće dodijeljenu radnju</string>
-    <string name="hint_center">Sredina — reprodukcija/pauza\nDvostruki dodir — brze radnje\nDugi pritisak — odabir brojčanika (podesivo)</string>
-    <string name="hint_swipe_up">Prijeđite prema gore — izbornik radnji\nDolje ili lijevo — dodijeljene radnje\nDesno od ruba — izlaz</string>
-    <string name="hint_crown">Krunica — glasnoća ili premotavanje\nBočni gumbi — dodijeljene radnje\nPrilagodite sve u Kontrolama i Satu na telefonu</string>
     <string name="hint_next">Dalje</string>
     <string name="hint_dismiss">Gotovo</string>
 

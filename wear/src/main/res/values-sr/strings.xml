@@ -106,10 +106,6 @@
 
     <!-- One-time gesture hints overlay shown on first launch -->
     <string name="hint_title">Како се користи</string>
-    <string name="hint_edges">Додирните горе, доле, лево или десно — свака зона покреће додељену радњу</string>
-    <string name="hint_center">Центар — репродукција/пауза\nДвоструки додир — брзе радње\nДуги притисак — избор бројчаника (подесиво)</string>
-    <string name="hint_swipe_up">Превуците нагоре — мени радњи\nДоле или лево — додељене радње\nДесно од ивице — излаз</string>
-    <string name="hint_crown">Круница — јачина звука или премотавање\nБочна дугмад — додељене радње\nПрилагодите све у Контролама и Сату на телефону</string>
     <string name="hint_next">Даље</string>
     <string name="hint_dismiss">Готово</string>
 

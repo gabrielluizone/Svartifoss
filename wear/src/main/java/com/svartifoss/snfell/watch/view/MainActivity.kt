@@ -475,6 +475,7 @@ class MainActivity : WearCompanionWatchActivity(),
     // True while the lesson is open; also brings it back after ambient temporarily hides it.
     private var firstRunHintsPending = false
     private var firstRunHintsPage = 0
+    private var firstRunHintsPages = emptyList<String>()
     private var dimAlbumArt: Boolean = false
     private var albumArtStyle: String = "cover"
     private var albumArtFilter: String = "none"
@@ -1327,8 +1328,6 @@ class MainActivity : WearCompanionWatchActivity(),
         lifecycle.addObserver(ambientObserver)
         vibrator = getSystemService(Context.VIBRATOR_SERVICE) as Vibrator
 
-        maybeRequestNotificationPermission()
-
         stemButtonsManager = StemButtonsManager(WatchInfoSender.getAvailableButtonsOnWatch(this), stemButtonListener, lifecycleScope)
 
         viewModel.albumArt.observe(this, albumArtObserver)
@@ -1382,6 +1381,9 @@ class MainActivity : WearCompanionWatchActivity(),
         onBackPressedDispatcher.addCallback(this, firstRunHintsBackCallback)
 
         setupFirstRunHints()
+        // On a new install the lesson says what the permission is for and asks when it closes, so
+        // the system's question never covers it.
+        if (!firstRunHintsPending) maybeRequestNotificationPermission()
 
         handleVoiceSearchIntent(intent)
     }
@@ -1493,14 +1495,18 @@ class MainActivity : WearCompanionWatchActivity(),
         // WatchMusicService posts an OngoingActivity notification, so request it once to preserve
         // the pre-33 behavior of that notification simply showing. If the user denies it, the
         // service still runs - only the notification is suppressed, same as a manual denial.
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
-                checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU && !mayPostNotifications()) {
             requestPermissions(
                     arrayOf(Manifest.permission.POST_NOTIFICATIONS),
                     REQUEST_CODE_POST_NOTIFICATIONS
             )
         }
     }
+
+    private fun mayPostNotifications(): Boolean =
+            Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU ||
+                    checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) ==
+                    PackageManager.PERMISSION_GRANTED
 
     private var touchGuide: GradientDrawable? = null
     private val clearCenterGuide = Runnable {
@@ -3636,6 +3642,7 @@ class MainActivity : WearCompanionWatchActivity(),
         if (isQuickActionsPanelShowing()) {
             configureQuickPanelButtons()
         }
+        writeFirstRunHints()
     }
 
     private fun quickPanelViews() = listOf(
@@ -5534,6 +5541,7 @@ class MainActivity : WearCompanionWatchActivity(),
         )
         centerLongPressAction = CenterLongPressAction.resolve(
                 Preferences.getString(preferences, MiscPreferences.WEAR_CENTER_LONG_PRESS))
+        writeFirstRunHints()
         colorTreatment = resolveColorTreatmentPreference()
         normalColor = resolveNormalColorPreference()
         // Plain faceBool now that the key is in SCOPED_KEYS: the four-step resolution ends at the
@@ -6446,14 +6454,13 @@ class MainActivity : WearCompanionWatchActivity(),
             if (firstRunHintsPage > 0) showFirstRunHintsPage(firstRunHintsPage - 1)
         }
         binding.firstRunHints.firstRunHintsNext.setOnClickListener {
-            val lastPage = binding.firstRunHints.firstRunHintsPages.childCount - 1
-            if (firstRunHintsPage == lastPage) {
+            if (firstRunHintsPage == firstRunHintsPages.lastIndex) {
                 closeFirstRunHints(completed = true)
             } else {
                 showFirstRunHintsPage(firstRunHintsPage + 1)
             }
         }
-        showFirstRunHintsPage(0)
+        writeFirstRunHints()
 
         // Slight delay so the sheet fades in over a settled screen instead of fighting the
         // activity's own entrance transition. It blocks input from the moment it turns VISIBLE.
@@ -6462,18 +6469,40 @@ class MainActivity : WearCompanionWatchActivity(),
         hints.animate().alpha(1f).setStartDelay(400).setDuration(300).start()
     }
 
+    /**
+     * Writes the pages from the controls assigned right now and shows the current one again. The
+     * phone can deliver the controls while the lesson is open, and usually does on a new install.
+     */
+    private fun writeFirstRunHints() {
+        if (!firstRunHintsPending) return
+        val config = viewModel.currentButtonConfig.value
+        val hints = FirstRunHints(
+                text = { id, name -> if (name == null) getString(id) else getString(id, name) },
+                assignment = { control ->
+                    config?.getAction(control)?.let {
+                        FirstRunHints.Assignment(
+                                it.key, it.title ?: StandardActionTitles.get(this, it.key))
+                    }
+                })
+        firstRunHintsPages = buildList {
+            add(hints.center(centerLongPressAction))
+            add(hints.edges())
+            add(hints.swipes())
+            if (!mayPostNotifications()) add(getString(R.string.hint_notifications))
+        }
+        showFirstRunHintsPage(firstRunHintsPage)
+    }
+
     private fun showFirstRunHintsPage(page: Int) {
-        val pages = binding.firstRunHints.firstRunHintsPages
-        firstRunHintsPage = page.coerceIn(0, pages.childCount - 1)
-        pages.displayedChild = firstRunHintsPage
-        binding.firstRunHints.firstRunHintsProgress.text =
-                "${firstRunHintsPage + 1} / ${pages.childCount}"
-        binding.firstRunHints.firstRunHintsBack.visibility =
+        firstRunHintsPage = page.coerceIn(firstRunHintsPages.indices)
+        val hints = binding.firstRunHints
+        hints.firstRunHintsText.text = firstRunHintsPages[firstRunHintsPage]
+        hints.firstRunHintsProgress.text = "${firstRunHintsPage + 1} / ${firstRunHintsPages.size}"
+        hints.firstRunHintsBack.visibility =
                 if (firstRunHintsPage == 0) View.INVISIBLE else View.VISIBLE
-        binding.firstRunHints.firstRunHintsNext.setText(
-                if (firstRunHintsPage == pages.childCount - 1) R.string.hint_dismiss
-                else R.string.hint_next
-        )
+        // The system's question follows the last page when there is one to ask.
+        val isEnd = firstRunHintsPage == firstRunHintsPages.lastIndex && mayPostNotifications()
+        hints.firstRunHintsNext.setText(if (isEnd) R.string.hint_dismiss else R.string.hint_next)
     }
 
     /** Closes the lesson. Only reaching the explicit final action persists completion. */
@@ -6501,6 +6530,8 @@ class MainActivity : WearCompanionWatchActivity(),
                     if (!firstRunHintsPending) hints.visibility = View.GONE
                 }
                 .start()
+
+        if (completed) maybeRequestNotificationPermission()
     }
 
     private fun localUiPrefs(): SharedPreferences =

@@ -78,10 +78,6 @@
     <string name="face_picker_section_custom">ကျွန်ုပ်၏ themes</string>
     <string name="face_picker_custom_base">%1$s ကို အခြေခံသည်</string>
     <string name="hint_title">အသုံးပြုပုံ</string>
-    <string name="hint_edges">အပေါ်၊ အောက်၊ ဘယ် သို့မဟုတ် ညာကိုနှိပ်ပါ — zone တစ်ခုစီက သတ်မှတ်ထားသော action ကို လုပ်မည်</string>
-    <string name="hint_center">အလယ် — ဖွင့်ရန် / ခေတ္တရပ်ရန်\nနှစ်ချက်နှိပ် — အမြန်လုပ်ဆောင်ချက်များ\nကြာကြာဖိ — Watch face (ပြင်ဆင်နိုင်သည်)</string>
-    <string name="hint_swipe_up">အပေါ် swipe — actions menu\nအောက် သို့မဟုတ် ဘယ် — သတ်မှတ်ထားသော actions\nအစွန်းမှ ညာသို့ — ထွက်ရန်</string>
-    <string name="hint_crown">လှည့်နိုင်သော crown — volume သို့မဟုတ် seek\nSide buttons — သတ်မှတ်ထားသော လုပ်ဆောင်ချက်များ\nဖုန်းပေါ် ထိန်းချုပ်မှုများ နှင့် နာရီ တွင် အားလုံးကို စိတ်ကြိုက်ပြင်ပါ</string>
     <string name="hint_next">နောက်တစ်ခု</string>
     <string name="hint_dismiss">ပြီးပြီ</string>
     <string name="action_name_play">ဖွင့်ရန်</string>

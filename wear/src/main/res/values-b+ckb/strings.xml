@@ -78,10 +78,6 @@
     <string name="face_picker_section_custom">theme ـەکانی من</string>
     <string name="face_picker_custom_base">لەسەر بنەمای %1$s</string>
     <string name="hint_title">چۆن بەکاریبهێنیت</string>
-    <string name="hint_edges">سەرەوە، خوارەوە، چەپ یان ڕاست لێبدە — هەر zone ـێک کرداری دیاریکراوی خۆی جێبەجێ دەکات</string>
-    <string name="hint_center">ناوەڕاست — پخش بکە / وەستانی کاتی\nدووجار لێدان — کردارە خێراکان\nگرتنی درێژ — ڕووخساری کاتژمێر (دەکرێت ڕێکبخرێت)</string>
-    <string name="hint_swipe_up">swipe بۆ سەرەوە — actions menu\nخوارەوە یان چەپ — actions ـە دیاریکراوەکان\nلە لێوارەوە بۆ ڕاست — دەرچوون</string>
-    <string name="hint_crown">crown ـی سووڕاو — volume یان seek\nدوگمەکانی تەنیشت — کردارەکان ـە دیاریکراوەکان\nهەموو شت لە کۆنترۆڵەکان و کاتژمێر لەسەر مۆبایل ساز بکە</string>
     <string name="hint_next">دواتر</string>
     <string name="hint_dismiss">تەواو</string>
     <string name="action_name_play">پخش بکە</string>

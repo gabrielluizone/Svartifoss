@@ -106,10 +106,6 @@
 
     <!-- One-time gesture hints overlay shown on first launch -->
     <string name="hint_title">কীভাবে ব্যবহার করবেন</string>
-    <string name="hint_edges">উপরে, নিচে, বামে বা ডানে ট্যাপ করুন — প্রতিটি জোন তার নির্ধারিত অ্যাকশন চালায়</string>
-    <string name="hint_center">মাঝখান — প্লে/পজ\nডাবল-ট্যাপ — কুইক অ্যাকশন\nদীর্ঘক্ষণ চাপ — ওয়াচফেস পিকার (কনফিগারযোগ্য)</string>
-    <string name="hint_swipe_up">উপরে সোয়াইপ — অ্যাকশন মেনু\nনিচে বা বামে — নির্ধারিত অ্যাকশন\nপ্রান্ত থেকে ডানে — বের হন</string>
-    <string name="hint_crown">ক্রাউন — ভলিউম বা সিক\nপাশের বোতাম — নির্ধারিত অ্যাকশন\nফোনের নিয়ন্ত্রণ ও ঘড়ি থেকে সবকিছু কাস্টমাইজ করুন</string>
     <string name="hint_next">পরবর্তী</string>
     <string name="hint_dismiss">সম্পন্ন</string>
 

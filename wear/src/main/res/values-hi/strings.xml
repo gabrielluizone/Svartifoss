@@ -106,16 +106,6 @@
 
     <!-- One-time gesture hints overlay shown on first launch -->
     <string name="hint_title">कैसे उपयोग करें</string>
-    <string name="hint_edges">ऊपर, नीचे, बाएँ या दाएँ टैप करें — हर ज़ोन उसे दिया गया ऐक्शन चलाता है</string>
-    <string name="hint_center">बीच — चलाएँ/रोकें
-डबल-टैप — क्विक ऐक्शन
-लंबा दबाएँ — फ़ेस पिकर (कॉन्फ़िगर किया जा सकता है)</string>
-    <string name="hint_swipe_up">ऊपर स्वाइप — ऐक्शन मेन्यू
-नीचे या बाएँ — दिए गए ऐक्शन
-किनारे से दाएँ — बाहर निकलें</string>
-    <string name="hint_crown">क्राउन — वॉल्यूम या सीक
-साइड बटन — दिए गए ऐक्शन
-फ़ोन पर Controls और Watch में सब कुछ कस्टमाइज़ करें</string>
     <string name="hint_next">अगला</string>
     <string name="hint_dismiss">हो गया</string>
 

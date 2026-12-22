@@ -78,10 +78,6 @@
     <string name="face_picker_section_custom">என் themes</string>
     <string name="face_picker_custom_base">%1$s அடிப்படையில்</string>
     <string name="hint_title">எப்படி பயன்படுத்துவது</string>
-    <string name="hint_edges">மேல், கீழ், இடது அல்லது வலது தட்டவும் — ஒவ்வொரு zone-மும் ஒதுக்கப்பட்ட செயலை இயக்கும்</string>
-    <string name="hint_center">மையம் — இயக்கு / இடைநிறுத்து\nஇருமுறை தட்டு — விரைவு செயல்கள்\nநீண்ட அழுத்தம் — கடிகார முகப்பு (அமைக்கக்கூடியது)</string>
-    <string name="hint_swipe_up">மேலே swipe — actions menu\nகீழே அல்லது இடது — ஒதுக்கப்பட்ட actions\nவிளிம்பிலிருந்து வலது — வெளியேறு</string>
-    <string name="hint_crown">குறுமுனை சுழற்சி — volume அல்லது seek\nSide buttons — ஒதுக்கப்பட்ட செயல்கள்\nPhone-இல் கட்டுப்பாடுகள் மற்றும் கடிகாரம் மூலம் அனைத்தையும் தனிப்பயனாக்கவும்</string>
     <string name="hint_next">அடுத்து</string>
     <string name="hint_dismiss">முடிந்தது</string>
     <string name="action_name_play">இயக்கு</string>

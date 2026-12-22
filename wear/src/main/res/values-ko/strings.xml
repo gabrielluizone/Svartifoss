@@ -106,10 +106,6 @@
 
     <!-- One-time gesture hints overlay shown on first launch -->
     <string name="hint_title">사용 방법</string>
-    <string name="hint_edges">위, 아래, 왼쪽 또는 오른쪽 탭 — 각 영역에 지정된 작업 실행</string>
-    <string name="hint_center">중앙 — 재생/일시정지\n두 번 탭 — 빠른 작업\n길게 누르기 — 페이스 선택기(설정 가능)</string>
-    <string name="hint_swipe_up">위로 스와이프 — 작업 메뉴\n아래 또는 왼쪽 — 지정된 작업\n오른쪽 가장자리에서 오른쪽으로 — 종료</string>
-    <string name="hint_crown">크라운 — 볼륨 또는 탐색\n측면 버튼 — 지정된 작업\n휴대전화의 컨트롤 및 시계에서 모두 사용자 지정</string>
     <string name="hint_next">다음</string>
     <string name="hint_dismiss">완료</string>
 

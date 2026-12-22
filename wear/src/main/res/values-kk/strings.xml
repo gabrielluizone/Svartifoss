@@ -106,16 +106,6 @@
 
     <!-- One-time gesture hints overlay shown on first launch -->
     <string name="hint_title">Қолдану жолы</string>
-    <string name="hint_edges">Жоғары, төмен, сол немесе оң жақты түртіңіз — әр аймақ өзіне тағайындалған әрекетті орындайды</string>
-    <string name="hint_center">Орта — ойнату/кідірту
-Екі рет түрту — жылдам әрекеттер
-Ұзақ басу — циферблат таңдағышы (баптауға болады)</string>
-    <string name="hint_swipe_up">Жоғары сырғыту — әрекеттер мәзірі
-Төмен немесе солға — тағайындалған әрекеттер
-Жиектен оңға — шығу</string>
-    <string name="hint_crown">Тәж — дыбыс деңгейі немесе трек бойынша жылжу
-Бүйірлік түймелер — тағайындалған әрекеттер
-Барлығын телефондағы Controls және Watch бөлімдерінен баптаңыз</string>
     <string name="hint_next">Келесі</string>
     <string name="hint_dismiss">Дайын</string>
 

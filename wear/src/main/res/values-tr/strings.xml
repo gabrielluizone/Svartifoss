@@ -106,10 +106,6 @@
 
     <!-- One-time gesture hints overlay shown on first launch -->
     <string name="hint_title">Nasıl kullanılır</string>
-    <string name="hint_edges">Üst, alt, sol veya sağa dokun — her bölge kendi atanmış eylemini çalıştırır</string>
-    <string name="hint_center">Orta — oynat/duraklat\nÇift dokunuş — hızlı işlemler\nUzun basış — kadran seçici (yapılandırılabilir)</string>
-    <string name="hint_swipe_up">Yukarı kaydır — işlemler menüsü\nAşağı veya sol — atanmış eylemler\nKenardan sağa — çıkış</string>
-    <string name="hint_crown">Taç — ses veya sarma\nYan düğmeler — atanmış eylemler\nHer şeyi telefonunda Kontroller ve Saat bölümlerinden özelleştir</string>
     <string name="hint_next">İleri</string>
     <string name="hint_dismiss">Bitti</string>
 

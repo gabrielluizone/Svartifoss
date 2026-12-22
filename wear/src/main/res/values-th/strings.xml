@@ -106,10 +106,6 @@
 
     <!-- One-time gesture hints overlay shown on first launch -->
     <string name="hint_title">วิธีใช้</string>
-    <string name="hint_edges">แตะด้านบน ล่าง ซ้าย หรือขวา — แต่ละโซนจะเรียกการทำงานที่กำหนดไว้</string>
-    <string name="hint_center">ตรงกลาง — เล่น/หยุดชั่วคราว\nแตะสองครั้ง — การทำงานด่วน\nกดค้าง — ตัวเลือกหน้าปัด (กำหนดได้)</string>
-    <string name="hint_swipe_up">ปัดขึ้น — เมนูการทำงาน\nลงหรือซ้าย — การทำงานที่กำหนด\nปัดขวาจากขอบ — ออก</string>
-    <string name="hint_crown">เม็ดมะยม — ระดับเสียงหรือเลื่อนตำแหน่ง\nปุ่มด้านข้าง — การทำงานที่กำหนด\nปรับแต่งทุกอย่างในส่วนการควบคุมและนาฬิกาบนโทรศัพท์</string>
     <string name="hint_next">ถัดไป</string>
     <string name="hint_dismiss">เสร็จสิ้น</string>
 

@@ -124,25 +124,28 @@
     <string name="tutorial_intro">Svartifoss turns your watch into a remote for the music playing on your phone. Here\'s everything you can do from your wrist.</string>
 
     <string name="tutorial_taps_title">Tap the screen zones</string>
-    <string name="tutorial_taps_desc">The watch screen is split into four zones — top, bottom, left and right. Tapping a zone runs the action you assigned to it. By default the left zone plays or pauses, the right skips to the next track, and the top and bottom change the volume.</string>
+    <string name="tutorial_taps_desc">The watch screen has four zones: top, bottom, left and right. Each one runs the action you assign to it. Out of the box, left and right change tracks and a double tap on them jumps 10 seconds, the top opens the queue and the bottom opens the lyrics.</string>
+
+    <string name="tutorial_mini_buttons_title">Small buttons on the player</string>
+    <string name="tutorial_mini_buttons_desc">Three small buttons sit at the bottom of the player. They open the queue, the lyrics and the quick panel, and your music apps while nothing is playing. Each can have one action for a tap and another for a long press.</string>
 
     <string name="tutorial_quick_panel_title">Quick actions panel</string>
-    <string name="tutorial_quick_panel_desc">Double-tap the centre of the now-playing screen to open a panel of four slots — three round buttons and one wide row beneath them. Left alone, the slots mirror the buttons the playing app puts in its own notification, so you get its real like, shuffle and repeat controls. Assign any action to a slot, or set it to \"None\" to hide it, under Actions on the phone.</string>
+    <string name="tutorial_quick_panel_desc">Double-tap the center of the player to open a panel with three round buttons and an Up Next row. The buttons come from the app that is playing, so you get its real like, shuffle and repeat. To choose them yourself, set Quick actions to \"Configured buttons\" under Watch → Panels. You can also add blocks there, such as volume, skipping, a sleep timer or your favorite actions.</string>
     <string name="tutorial_gestures_title">Single, double &amp; long press</string>
     <string name="tutorial_gestures_desc">The four edge zones each support separate single, double and long-press actions. The center\'s single tap is also configurable; its double-tap always opens Quick actions, while its long-press opens the face picker, queue, or nothing according to Settings → Behavior.</string>
 
     <string name="tutorial_buttons_title">Physical buttons</string>
-    <string name="tutorial_buttons_desc">If your watch has side buttons, you can assign single, double and long-press actions to them too. They keep working even when the screen is off.</string>
+    <string name="tutorial_buttons_desc">If your watch has a side button to spare, it plays and pauses. With two, the first one skips to the next track. Give each its own single, double and long-press actions in Controls. They also work on the always-on screen.</string>
 
     <string name="tutorial_rotary_title">Rotating crown</string>
-    <string name="tutorial_rotary_desc">Choose whether the rotating crown or bezel changes volume, seeks through the track, or does nothing under Settings → Behavior → Rotary crown / bezel. On watches that expose crown turns as buttons, assign them in Controls instead.</string>
+    <string name="tutorial_rotary_desc">Turning the crown or bezel changes the volume. It can seek through the track or do nothing instead: choose under Settings → Behavior → Rotary crown / bezel. If your bezel turns in steps, you can also give each direction its own action in Controls.</string>
 
-    <string name="tutorial_swipe_up_title">Swipe up, down, left &amp; right</string>
-    <string name="tutorial_swipe_up_desc">Swipe up, down or left on the now-playing screen can each be configured to open anything — the actions menu, the playback queue, skip tracks, your playlists, and more. Configure each one in Controls, choosing Music playing or No playback. By default, swiping up opens the actions menu and the others do nothing until you assign them. Swipe right is left alone — that\'s the universal Wear OS gesture to exit the app.</string>
+    <string name="tutorial_swipe_up_title">Swipe up, down and left</string>
+    <string name="tutorial_swipe_up_desc">On the player, swipe up for the actions menu, down for the volume and left for the progress screen. Each swipe can run something else: choose it in Controls, under Music playing or No playback. Swiping right is how you leave any app on the watch, so it stays as it is.</string>
     <string name="tutorial_shortcuts_title">Streaming shortcuts</string>
-    <string name="tutorial_shortcuts_desc">Save a link to a track, album, mix or playlist from Spotify, YouTube Music, Apple Music, TIDAL, Deezer, Amazon Music or SoundCloud, then assign it to any button, gesture or panel slot. The quickest way in is to share the link straight to Svartifoss from the streaming app; you can also paste a copied link or type one in. No account or login is needed — the watch asks the phone to start playback, so a shortcut plays instead of just opening the app.</string>
+    <string name="tutorial_shortcuts_desc">Save a link to a track, album, mix or playlist from Spotify, YouTube Music, Apple Music, TIDAL, Deezer, Amazon Music or SoundCloud, then assign it to any button, gesture or panel slot. The quickest way in is to share the link straight to Svartifoss from the streaming app; you can also paste a copied link or type one in. No account or login is needed: the watch asks the phone to start the music. Most apps play it right away. A few, such as Spotify on a free account, only open it.</string>
     <string name="tutorial_yt_music_title">YouTube Music shortcuts</string>
-    <string name="tutorial_yt_music_desc">Assign \"Play liked songs\", \"Play liked songs, shuffled\" or \"My playlists\" to any button, gesture or swipe to jump straight into your music without touching the phone. \"Search history\" remembers your recent searches on the watch — press and hold one to delete it.</string>
+    <string name="tutorial_yt_music_desc">Assign \"Liked Music\", \"Liked Music, shuffled\" or \"Streaming shortcuts\" to any button, gesture or swipe to jump straight into your music without touching the phone. \"Search history\" remembers your recent searches on the watch. Press and hold one to delete it.</string>
 
     <string name="tutorial_exit_title">Swipe to exit</string>
     <string name="tutorial_exit_desc">Swipe from the left edge to leave the player. It can pause playback automatically when you exit — enable it in Settings.</string>

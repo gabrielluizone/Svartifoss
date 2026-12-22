@@ -106,10 +106,6 @@
 
     <!-- One-time gesture hints overlay shown on first launch -->
     <string name="hint_title">Comment l’utiliser</string>
-    <string name="hint_edges">Touchez en haut, en bas, à gauche ou à droite — chaque zone exécute son action assignée</string>
-    <string name="hint_center">Centre — lecture/pause\nDouble tape — actions rapides\nAppui long — sélecteur de cadran (configurable)</string>
-    <string name="hint_swipe_up">Glissement vers le haut — menu des actions\nVers le bas ou la gauche — actions assignées\nDepuis le bord vers la droite — quitter</string>
-    <string name="hint_crown">Couronne — volume ou position\nBoutons latéraux — Actions assignées\nPersonnalisez tout dans Commandes et Montre sur votre téléphone</string>
     <string name="hint_next">Suivant</string>
     <string name="hint_dismiss">Terminé</string>
 

@@ -106,10 +106,6 @@
 
     <!-- One-time gesture hints overlay shown on first launch -->
     <string name="hint_title">Cách sử dụng</string>
-    <string name="hint_edges">Nhấn vào trên, dưới, trái hoặc phải — mỗi vùng sẽ thực hiện thao tác đã gán</string>
-    <string name="hint_center">Giữa màn hình — phát/tạm dừng\nNhấn đúp — thao tác nhanh\nNhấn giữ — chọn mặt đồng hồ (có thể tùy chỉnh)</string>
-    <string name="hint_swipe_up">Vuốt lên — menu thao tác\nVuốt xuống hoặc sang trái — thao tác đã gán\nVuốt từ mép sang phải — thoát</string>
-    <string name="hint_crown">Núm xoay — âm lượng hoặc tua bài\nNút bên hông — thao tác đã gán\nTùy chỉnh mọi thứ trong mục Điều khiển và Đồng hồ trên điện thoại của bạn</string>
     <string name="hint_next">Tiếp theo</string>
     <string name="hint_dismiss">Xong</string>
 

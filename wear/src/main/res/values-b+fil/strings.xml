@@ -106,16 +106,6 @@
 
     <!-- One-time gesture hints overlay shown on first launch -->
     <string name="hint_title">Paano gamitin</string>
-    <string name="hint_edges">I-tap ang itaas, ibaba, kaliwa, o kanan — gagawin ng bawat zone ang nakatalagang action dito</string>
-    <string name="hint_center">Gitna — I-play / I-pause
-Double-tap — quick actions
-Long-press — face picker (nako-configure)</string>
-    <string name="hint_swipe_up">Mag-swipe pataas — actions menu
-Pababa o pakaliwa — mga nakatalagang action
-Pakanan mula sa gilid — lumabas</string>
-    <string name="hint_crown">Umiikot na crown — volume o seek
-Mga side button — mga nakatalagang action
-I-customize ang lahat sa Controls at Watch sa phone mo</string>
     <string name="hint_next">Susunod</string>
     <string name="hint_dismiss">Tapos na</string>
 

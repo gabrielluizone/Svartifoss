@@ -106,10 +106,6 @@
 
     <!-- One-time gesture hints overlay shown on first launch -->
     <string name="hint_title">Як користуватися</string>
-    <string name="hint_edges">Торкніться зверху, знизу, ліворуч або праворуч — кожна зона виконує призначену дію</string>
-    <string name="hint_center">Центр — відтворення/пауза\nПодвійний дотик — швидкі дії\nДовге натискання — вибір циферблата (налаштовується)</string>
-    <string name="hint_swipe_up">Проведіть угору — меню дій\nУниз або ліворуч — призначені дії\nПраворуч від краю — вихід</string>
-    <string name="hint_crown">Коронка — гучність або перемотування\nБічні кнопки — призначені дії\nНалаштуйте все в розділах «Керування» і «Годинник» на телефоні</string>
     <string name="hint_next">Далі</string>
     <string name="hint_dismiss">Готово</string>
 

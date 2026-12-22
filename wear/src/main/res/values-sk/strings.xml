@@ -106,10 +106,6 @@
 
     <!-- One-time gesture hints overlay shown on first launch -->
     <string name="hint_title">Ako používať</string>
-    <string name="hint_edges">Ťuknite hore, dole, vľavo alebo vpravo — každá zóna spustí priradenú akciu</string>
-    <string name="hint_center">Stred — prehrávanie/pozastavenie\nDvojité ťuknutie — rýchle akcie\nDlhé podržanie — výber ciferníka (konfigurovateľné)</string>
-    <string name="hint_swipe_up">Potiahnite nahor — ponuka akcií\nDole alebo vľavo — priradené akcie\nDoprava od okraja — ukončiť</string>
-    <string name="hint_crown">Korunka — hlasitosť alebo posúvanie\nBočné tlačidlá — priradené akcie\nVšetko prispôsobíte v častiach Ovládanie a Hodinky v telefóne</string>
     <string name="hint_next">Ďalej</string>
     <string name="hint_dismiss">Hotovo</string>
 

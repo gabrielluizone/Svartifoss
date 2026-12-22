@@ -106,10 +106,6 @@
 
     <!-- One-time gesture hints overlay shown on first launch -->
     <string name="hint_title">Jak używać</string>
-    <string name="hint_edges">Dotknij góry, dołu, lewej lub prawej strony — każda strefa uruchamia przypisaną akcję</string>
-    <string name="hint_center">Środek — odtwarzanie/pauza\nPodwójne dotknięcie — szybkie akcje\nDługie przytrzymanie — wybór tarczy (konfigurowalne)</string>
-    <string name="hint_swipe_up">Przesuń w górę — menu akcji\nW dół lub w lewo — przypisane akcje\nW prawo od krawędzi — wyjście</string>
-    <string name="hint_crown">Koronka — głośność lub przewijanie\nPrzyciski boczne — przypisane akcje\nDostosuj wszystko w sekcjach Sterowanie i Zegarek na telefonie</string>
     <string name="hint_next">Dalej</string>
     <string name="hint_dismiss">Gotowe</string>
 

@@ -106,16 +106,6 @@
 
     <!-- One-time gesture hints overlay shown on first launch -->
     <string name="hint_title">Jak používat</string>
-    <string name="hint_edges">Klepněte nahoru, dolů, vlevo nebo vpravo — každá zóna spustí přiřazenou akci</string>
-    <string name="hint_center">Střed — přehrát/pozastavit
-Dvojité klepnutí — rychlé akce
-Dlouhé stisknutí — výběr ciferníku (lze nastavit)</string>
-    <string name="hint_swipe_up">Přejet nahoru — nabídka akcí
-Dolů nebo vlevo — přiřazené akce
-Z pravého okraje — ukončit</string>
-    <string name="hint_crown">Korunka — hlasitost nebo posun
-Boční tlačítka — přiřazené akce
-Vše si přizpůsobíte v Ovládání a Hodinky na telefonu</string>
     <string name="hint_next">Další</string>
     <string name="hint_dismiss">Hotovo</string>
 

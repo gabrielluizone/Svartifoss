@@ -144,12 +144,26 @@
     <string name="face_name_frame" translatable="false">Frame</string>
     <string name="face_name_matejdro" translatable="false">MatejDro</string>
 
-    <!-- One-time gesture hints overlay shown on first launch -->
+    <!-- The first-run lesson. Each line names what its control runs today (FirstRunHints), so the
+         slot holds an action's name: "Left: Previous track". Keep the labels short, because a line
+         has about 120dp on a small round screen. -->
     <string name="hint_title">How to use</string>
-    <string name="hint_edges">Tap top, bottom, left, or right — each zone runs its assigned action</string>
-    <string name="hint_center">Center — play/pause\nDouble-tap — quick actions\nLong-press — face picker (configurable)</string>
-    <string name="hint_swipe_up">Swipe up — actions menu\nDown or left — assigned actions\nRight from the edge — exit</string>
-    <string name="hint_crown">Crown — volume or seek\nSide buttons — assigned actions\nCustomize everything in Controls and Watch on your phone</string>
+    <string name="hint_line_center">Center: %1$s</string>
+    <string name="hint_line_double_tap">Double tap: %1$s</string>
+    <string name="hint_line_hold">Hold: %1$s</string>
+    <string name="hint_line_left">Left: %1$s</string>
+    <string name="hint_line_right">Right: %1$s</string>
+    <string name="hint_line_top">Top: %1$s</string>
+    <string name="hint_line_bottom">Bottom: %1$s</string>
+    <string name="hint_line_swipe_up">Swipe up: %1$s</string>
+    <string name="hint_line_swipe_down">Swipe down: %1$s</string>
+    <string name="hint_line_swipe_left">Swipe left: %1$s</string>
+    <string name="hint_line_swipe_right">Swipe right: %1$s</string>
+    <string name="hint_quick_actions">Quick actions</string>
+    <string name="hint_exit">Exit</string>
+    <string name="hint_edges_unassigned">Tap an edge of the screen to run the action you chose for it on your phone</string>
+    <!-- Shown right before the system asks for the permission. -->
+    <string name="hint_notifications">Allow notifications to keep a shortcut to the player on your watch face while music plays</string>
     <string name="hint_next">Next</string>
     <string name="hint_dismiss">Done</string>
 

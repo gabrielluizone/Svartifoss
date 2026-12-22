@@ -27,6 +27,7 @@ The goal of 5.0 is optimization and delivery to the person who installs the app:
   git diff 4.4.4 -- 'mobile/src/*/res/values/*.xml' 'wear/src/*/res/values/*.xml' 'common/src/*/res/values/*.xml'
   ```
 
+- When a string is removed from `values/`, remove it from the 44 locale folders in the same commit. `lintVital` treats a leftover translation (`ExtraTranslation`) as fatal too.
 - `lintVital` treats `MissingTranslation` as fatal, so a release build is expected to fail until the translation pass. Test with debug builds and leave the check on.
 - Commit each change on its own. Push only when the owner says so.
 
@@ -41,7 +42,7 @@ Order is by what the person installing the app gains, then by risk.
 | A1 | Online lookups off in the shipped defaults, kept out of the defaults exporter, and pinned by a test | done |
 | A2 | Tell the user where an online lookup would help and let them turn it on there (shortcut names and covers, track details) | to do |
 | A3 | Language splits off in both Play bundles, so the in-app language picker always finds its strings | to do |
-| A4 | Guide on the phone and first-run hints on the watch describe the mapping that ships | to do |
+| A4 | Guide on the phone and first-run hints on the watch describe the mapping that ships | done, hints not seen on a watch |
 | A5 | No text under 10 sp on the watch, and mini buttons with a 48 dp touch target | to do |
 | A6 | Unit tests on GitHub for every push | to do |
 | A7 | The user's own YouTube key out of settings backups | done |
@@ -102,7 +103,7 @@ A fresh install imports `mobile/src/main/res/raw/default_config.json` (`GlobalAc
 - **The mapping is personal** (read). The menu lists YouTube Music, Spotify, Retro Music and YouTube whether or not they are installed. No physical button is assigned, although `DefaultConfigGenerator` can read the watch's real buttons and the installed players. The generator only runs when the import fails. Fixed, see *The controls a new install gets* below.
 - **A lost controls file brought the whole file back** (read). The import ran whenever any one of the three controls and menu files was missing. A file Android can no longer decode is set aside, which an Android upgrade can do to all three at once, so an update of the phone could put every setting back to the factory ones. Fixed with B2.
 - **The exporter that writes the file would have shipped developer mode** (read), because the switches it hides behind are ordinary settings, and also the app the author opens each streaming service with. It is now a list of what may ship instead of what may not.
-- **The guide and the hints describe the generator's old mapping** (read). The guide says left plays or pauses and top and bottom change the volume; the file has previous, queue and lyrics there. The hints say swipe up opens the actions menu; it opens the progress screen. The guide also mentions four quick panel slots; there are three.
+- **The guide and the hints describe the generator's old mapping** (read). The guide says left plays or pauses and top and bottom change the volume; the file has previous, queue and lyrics there. The hints say swipe up opens the actions menu; it opens the progress screen. The guide also mentions four quick panel slots; there are three. Fixed with A4: the hints now read the assigned controls, so only the guide can still drift.
 - **The automatic contrast of 4.4.2 is off for new installs** (read). The file sets `wear_title_adaptive_contrast` to false on 23 of its 25 scopes, the artist's on 22 and the clock's on 16. The release said the three are on by default, but only an install that updated without those values stored got them, and "Reset this layout" reads the same file.
 - `auto_start_mode` is `SHOW_ICON` (code default off) and `wear_quick_panel_source` is `session` (code default manual), so the notification listener stays bound and playback on the phone always starts the watch service. That is what a customer expects from a watch remote, which is why C1 makes it cheap instead of turning it off.
 - The file is 462 KB with 4,057 preference entries, 45 of them not scoped to a face.
@@ -134,7 +135,7 @@ The stepped bezel of the Galaxy Watch Classic models was found doing nothing unl
 
 ### First run on the phone
 
-`MainActivity` asks for the notification permission in `onCreate` with no explanation, opens the notification access dialog in the first `onResume`, can show an "install the watch app" dialog a few seconds later, and lands on the Controls tab, which is a button mapping editor. Nothing checks the whole chain (access granted, watch app present, music seen on the watch). Sideloaded installs on Android 13 and later also meet "Restricted setting" when granting notification access, and the app never mentions it. On the watch, the notification permission request appears at the same moment as the four pages of hints.
+`MainActivity` asks for the notification permission in `onCreate` with no explanation, opens the notification access dialog in the first `onResume`, can show an "install the watch app" dialog a few seconds later, and lands on the Controls tab, which is a button mapping editor. Nothing checks the whole chain (access granted, watch app present, music seen on the watch). Sideloaded installs on Android 13 and later also meet "Restricted setting" when granting notification access, and the app never mentions it. On the watch, the notification permission request appears at the same moment as the four pages of hints (fixed with A4: it comes after them, with the reason).
 
 ### Language on Play installs
 
@@ -168,7 +169,7 @@ Only library rules are in the shipped baseline profile (9.8 KB on the watch, 3.5
 
 Play rejected 4.2 (WO-V15, WO-V16) and 4.4.2 (WO-V8). Still open against the [Wear app quality guidelines](https://developer.android.com/docs/quality-guidelines/wear-app-quality):
 
-- **WO-V14, font sizes:** the minimum is 10 sp for secondary text and 12 sp for essential text. `CuratedPlayerFaces.kt` draws the artist at 8 sp on Studio, Poster, Aurora, Vinyl, Halo and Eclipse and at 9 sp on Spectrum; `MetadataFace.kt` has 9 sp rows; the first-run hints use 10 and 11 sp.
+- **WO-V14, font sizes:** the minimum is 10 sp for secondary text and 12 sp for essential text. `CuratedPlayerFaces.kt` draws the artist at 8 sp on Studio, Poster, Aurora, Vinyl, Halo and Eclipse and at 9 sp on Spectrum; `MetadataFace.kt` has 9 sp rows; the first-run hints used 10 and 11 sp (12 sp since A4, except the page counter).
 - **WO-V2, touch targets:** 48 × 48 dp. The mini buttons are 46 × 38 dp (`wear/src/main/res/values/dimens.xml`).
 - Only the player and the lyrics screens handle ambient mode. The queue, menu, volume, progress, shortcut, face picker and pinch calibration screens do not.
 

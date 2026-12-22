@@ -106,10 +106,6 @@
 
     <!-- One-time gesture hints overlay shown on first launch -->
     <string name="hint_title">Πώς χρησιμοποιείται</string>
-    <string name="hint_edges">Άγγιξε πάνω, κάτω, αριστερά ή δεξιά — κάθε ζώνη εκτελεί την ενέργειά της</string>
-    <string name="hint_center">Κέντρο — αναπαραγωγή/παύση\nΔιπλό άγγιγμα — γρήγορες ενέργειες\nΠαρατεταμένο πάτημα — επιλογή πρόσοψης (διαμορφώνεται)</string>
-    <string name="hint_swipe_up">Πάνω — μενού ενεργειών\nΚάτω ή αριστερά — αντιστοιχισμένες ενέργειες\nΑπό την άκρη δεξιά — έξοδος</string>
-    <string name="hint_crown">Κορώνα — ένταση ή θέση\nΠλευρικά κουμπιά — αντιστοιχισμένες ενέργειες\nΡύθμισε τα πάντα στα Στοιχεία ελέγχου και Ρολόι στο τηλέφωνο</string>
     <string name="hint_next">Επόμενο</string>
     <string name="hint_dismiss">Τέλος</string>
 

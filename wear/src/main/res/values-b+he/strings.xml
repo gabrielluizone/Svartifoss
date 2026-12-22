@@ -106,10 +106,6 @@
 
     <!-- One-time gesture hints overlay shown on first launch -->
     <string name="hint_title">כיצד להשתמש</string>
-    <string name="hint_edges">הקש למעלה, למטה, שמאלה או ימינה — כל אזור מפעיל את הפעולה שהוקצתה לו</string>
-    <string name="hint_center">מרכז — הפעלה/השהיה\nהקשה כפולה — פעולות מהירות\nלחיצה ארוכה — בורר פני שעון (ניתן להגדרה)</string>
-    <string name="hint_swipe_up">החלק למעלה — תפריט פעולות\nלמטה או שמאלה — פעולות שהוקצו\nימינה מהקצה — יציאה</string>
-    <string name="hint_crown">כתר — עוצמת קול או דילוג\nכפתורי צד — פעולות שהוקצו\nהתאם הכול בפקדים ובשעון בטלפון</string>
     <string name="hint_next">הבא</string>
     <string name="hint_dismiss">סיום</string>
 

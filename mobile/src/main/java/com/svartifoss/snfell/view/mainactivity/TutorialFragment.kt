@@ -51,6 +51,8 @@ class TutorialFragment : Fragment() {
 
         bindCard(view, R.id.card_taps, R.drawable.ic_nav_actions,
             R.string.tutorial_taps_title, R.string.tutorial_taps_desc, accent, controlsPath)
+        bindCard(view, R.id.card_mini_buttons, R.drawable.ic_mini_buttons,
+            R.string.tutorial_mini_buttons_title, R.string.tutorial_mini_buttons_desc, accent, controlsPath)
         bindCard(view, R.id.card_quick_panel, R.drawable.ic_quick_actions,
             R.string.tutorial_quick_panel_title, R.string.tutorial_quick_panel_desc, accent, actionsPath)
         bindCard(view, R.id.card_gestures, R.drawable.ic_nav_tutorial,

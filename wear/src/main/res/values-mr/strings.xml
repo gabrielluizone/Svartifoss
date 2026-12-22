@@ -78,10 +78,6 @@
     <string name="face_picker_section_custom">माझ्या थीम्स</string>
     <string name="face_picker_custom_base">%1$s वर आधारित</string>
     <string name="hint_title">कसे वापरायचे</string>
-    <string name="hint_edges">वर, खाली, डावे किंवा उजवे टॅप करा — प्रत्येक झोन त्याला नेमलेली क्रिया चालवतो</string>
-    <string name="hint_center">मध्य — प्ले/पॉज\nदोनदा टॅप — द्रुत क्रिया\nदीर्घ दाब — घड्याळाचा चेहरा (कॉन्फिगर करता येते)</string>
-    <string name="hint_swipe_up">वर swipe — actions menu\nखाली किंवा डावे — नेमलेल्या actions\nकडेपासून उजवीकडे — बाहेर पडा</string>
-    <string name="hint_crown">क्राउन — आवाज किंवा seek\nबाजूची बटणे — नेमलेल्या क्रिया\nफोनवरील नियंत्रणे आणि घड्याळ मध्ये सर्वकाही सानुकूलित करा</string>
     <string name="hint_next">पुढे</string>
     <string name="hint_dismiss">पूर्ण</string>
     <string name="action_name_play">वाजवा</string>

@@ -106,10 +106,6 @@
 
     <!-- One-time gesture hints overlay shown on first launch -->
     <string name="hint_title">Как се използва</string>
-    <string name="hint_edges">Докоснете горе, долу, вляво или вдясно — всяка зона изпълнява зададеното ѝ действие</string>
-    <string name="hint_center">Център — пускане/пауза\nДвойно докосване — бързи действия\nПродължително натискане — избор на циферблат (настройваемо)</string>
-    <string name="hint_swipe_up">Плъзнете нагоре — меню с действия\nНадолу или наляво — зададени действия\nНадясно от ръба — изход</string>
-    <string name="hint_crown">Коронка — сила на звука или превъртане\nСтранични бутони — зададени действия\nПерсонализирайте всичко в Контроли и Часовник на телефона</string>
     <string name="hint_next">Напред</string>
     <string name="hint_dismiss">Готово</string>
 

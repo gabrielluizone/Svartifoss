@@ -106,10 +106,6 @@
 
     <!-- One-time gesture hints overlay shown on first launch -->
     <string name="hint_title">Sådan bruges det</string>
-    <string name="hint_edges">Tryk øverst, nederst, til venstre eller højre — hver zone udfører sin tildelte handling</string>
-    <string name="hint_center">Midten — afspil/pause\nDobbelttryk — hurtighandlinger\nLangt tryk — vælger til urskive (kan konfigureres)</string>
-    <string name="hint_swipe_up">Stryg op — handlingsmenu\nNed eller til venstre — tildelte handlinger\nHøjre fra kanten — afslut</string>
-    <string name="hint_crown">Krone — lydstyrke eller søgning\nSideknapper — tildelte handlinger\nTilpas alt under Kontroller og Ur på din telefon</string>
     <string name="hint_next">Næste</string>
     <string name="hint_dismiss">Færdig</string>
 

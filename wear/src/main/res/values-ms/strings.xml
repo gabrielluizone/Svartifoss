@@ -106,10 +106,6 @@
 
     <!-- One-time gesture hints overlay shown on first launch -->
     <string name="hint_title">Cara guna</string>
-    <string name="hint_edges">Ketik atas, bawah, kiri atau kanan — setiap zon menjalankan tindakan yang ditetapkan</string>
-    <string name="hint_center">Tengah — main/jeda\nKetik dua kali — Tindakan Pantas\nTekan lama — pemilih muka jam (boleh dikonfigurasi)</string>
-    <string name="hint_swipe_up">Leret ke atas — menu tindakan\nBawah atau kiri — tindakan ditetapkan\nKanan dari tepi — keluar</string>
-    <string name="hint_crown">Mahkota berputar — kelantangan atau carian\nButang sisi — tindakan ditetapkan\nSesuaikan semuanya dalam Kawalan dan Jam pada telefon anda</string>
     <string name="hint_next">Seterusnya</string>
     <string name="hint_dismiss">Selesai</string>
 

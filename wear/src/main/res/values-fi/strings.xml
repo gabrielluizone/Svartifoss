@@ -106,10 +106,6 @@
 
     <!-- One-time gesture hints overlay shown on first launch -->
     <string name="hint_title">Käyttöohje</string>
-    <string name="hint_edges">Napauta ylhäältä, alhaalta, vasemmalta tai oikealta — kukin alue suorittaa sille määritetyn toiminnon</string>
-    <string name="hint_center">Keskellä — toisto/tauko\nKaksoisnapautus — pikatoiminnot\nPitkä painallus — kellotaulun valitsin (määritettävissä)</string>
-    <string name="hint_swipe_up">Pyyhkäise ylös — toimintovalikko\nAlas tai vasemmalle — määritetyt toiminnot\nOikealle reunasta — poistu</string>
-    <string name="hint_crown">Kruunu — äänenvoimakkuus tai siirtyminen\nSivupainikkeet — määritetyt toiminnot\nMukauta kaikki puhelimen Ohjaimet- ja Kello-osioissa</string>
     <string name="hint_next">Seuraava</string>
     <string name="hint_dismiss">Valmis</string>
 

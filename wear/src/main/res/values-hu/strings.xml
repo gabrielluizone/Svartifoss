@@ -106,16 +106,6 @@
 
     <!-- One-time gesture hints overlay shown on first launch -->
     <string name="hint_title">Használat</string>
-    <string name="hint_edges">Koppintson felül, alul, balra vagy jobbra — minden zóna a hozzárendelt műveletet hajtja végre</string>
-    <string name="hint_center">Közép — lejátszás/szünet
-Dupla koppintás — gyorsműveletek
-Hosszú nyomás — óralapválasztó (beállítható)</string>
-    <string name="hint_swipe_up">Felfelé húzás — műveletmenü
-Le vagy balra — hozzárendelt műveletek
-Jobbra a széltől — kilépés</string>
-    <string name="hint_crown">Korona — hangerő vagy tekerés
-Oldalsó gombok — hozzárendelt műveletek
-Mindent személyre szabhat a telefon Vezérlők és Óra részében</string>
     <string name="hint_next">Következő</string>
     <string name="hint_dismiss">Kész</string>
 

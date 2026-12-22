@@ -106,16 +106,6 @@
 
     <!-- One-time gesture hints overlay shown on first launch -->
     <string name="hint_title">Så använder du appen</string>
-    <string name="hint_edges">Tryck upptill, nedtill, till vänster eller höger — varje zon kör sin tilldelade åtgärd</string>
-    <string name="hint_center">Mitten — spela upp/pausa
-Dubbeltryck — snabbåtgärder
-Långtryck — välj urtavla (kan konfigureras)</string>
-    <string name="hint_swipe_up">Svep uppåt — åtgärdsmeny
-Nedåt eller åt vänster — tilldelade åtgärder
-Åt höger från kanten — avsluta</string>
-    <string name="hint_crown">Krona — volym eller sökning
-Sidoknappar — tilldelade åtgärder
-Anpassa allt under Kontroller och Klocka på telefonen</string>
     <string name="hint_next">Nästa</string>
     <string name="hint_dismiss">Klar</string>
 

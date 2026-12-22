@@ -106,16 +106,6 @@
 
     <!-- One-time gesture hints overlay shown on first launch -->
     <string name="hint_title">كيفية الاستخدام</string>
-    <string name="hint_edges">انقر أعلى أو أسفل أو يسار أو يمين — كل منطقة تنفّذ الإجراء المعيّن لها</string>
-    <string name="hint_center">الوسط — تشغيل/إيقاف مؤقت
-نقرتان — إجراءات سريعة
-ضغط مطوّل — اختيار الواجهة (قابل للتخصيص)</string>
-    <string name="hint_swipe_up">اسحب لأعلى — قائمة الإجراءات
-لأسفل أو لليسار — الإجراءات المعيّنة
-من الحافة إلى اليمين — خروج</string>
-    <string name="hint_crown">التاج — مستوى الصوت أو التنقل داخل المقطع
-الأزرار الجانبية — الإجراءات المعيّنة
-خصّص كل شيء من «عناصر التحكم» و«الساعة» على هاتفك</string>
     <string name="hint_next">التالي</string>
     <string name="hint_dismiss">تم</string>
 

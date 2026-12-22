@@ -78,10 +78,6 @@
     <string name="face_picker_section_custom">నా థీమ్‌లు</string>
     <string name="face_picker_custom_base">%1$s ఆధారంగా</string>
     <string name="hint_title">ఎలా ఉపయోగించాలి</string>
-    <string name="hint_edges">పై, కింద, ఎడమ లేదా కుడి ట్యాప్ చేయండి — ప్రతి zone తనకు కేటాయించిన చర్యను నడుపుతుంది</string>
-    <string name="hint_center">మధ్య — ప్లే / పాజ్\nడబుల్ ట్యాప్ — క్విక్ యాక్షన్‌లు\nలాంగ్ ప్రెస్ — వాచ్ ఫేస్ (కాన్ఫిగర్ చేయవచ్చు)</string>
-    <string name="hint_swipe_up">పైకి swipe — actions menu\nకింద లేదా ఎడమ — కేటాయించిన actions\nఅంచు నుండి కుడికి — బయటకు వెళ్లండి</string>
-    <string name="hint_crown">తిరిగే క్రౌన్ — volume లేదా seek\nSide buttons — కేటాయించిన చర్యలు\nఫోన్‌లో నియంత్రణలు మరియు Watchలో అన్నింటినీ అనుకూలీకరించండి</string>
     <string name="hint_next">తదుపరి</string>
     <string name="hint_dismiss">పూర్తయింది</string>
     <string name="action_name_play">ప్లే</string>

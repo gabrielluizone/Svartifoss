@@ -106,10 +106,6 @@
 
     <!-- One-time gesture hints overlay shown on first launch -->
     <string name="hint_title">使い方</string>
-    <string name="hint_edges">上・下・左・右をタップ — 各ゾーンで割り当てたアクションを実行</string>
-    <string name="hint_center">中央 — 再生/一時停止\nダブルタップ — クイックアクション\n長押し — フェイス選択（設定可能）</string>
-    <string name="hint_swipe_up">上にスワイプ — アクションメニュー\n下または左 — 割り当てたアクション\n右端から右へ — 終了</string>
-    <string name="hint_crown">クラウン — 音量またはシーク\nサイドボタン — 割り当てたアクション\nスマートフォンの「コントロール」と「ウォッチ」ですべてカスタマイズ</string>
     <string name="hint_next">次へ</string>
     <string name="hint_dismiss">完了</string>
 
