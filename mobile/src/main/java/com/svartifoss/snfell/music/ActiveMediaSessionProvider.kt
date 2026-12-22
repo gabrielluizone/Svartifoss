@@ -295,7 +295,8 @@ class ActiveMediaSessionProvider @Inject constructor(private val context: Contex
             speed = state.playbackSpeed,
             actions = state.actions,
             activeQueueItemId = state.activeQueueItemId,
-            customActions = state.customActions.orEmpty().map { "${it.action}|${it.name}|${it.icon}" })
+            customActions = state.customActions?.takeIf { it.isNotEmpty() }
+                    ?.map { "${it.action}|${it.name}|${it.icon}" }.orEmpty())
 
     private val mediaCallback: MediaController.Callback
 
@@ -365,14 +366,21 @@ class ActiveMediaSessionProvider @Inject constructor(private val context: Contex
         this.idlePlayers = ArrayList()
         this.mediaCallback = object : MediaController.Callback() {
             override fun onPlaybackStateChanged(state: PlaybackState?) {
-                rememberPublished(currentController, state)
-                if (updateControllerIfNeeded("state of playing ${currentController.logLabel()}")) return
-                // Still the session playing. This used to end here, so nothing that changed
-                // *while* playing - a seek or a like on the phone, a speed change - reached the
-                // watch until something unrelated caused a retransmission. Reported now, but only
-                // when it says something new: see PlaybackReportPolicy for why not every update.
-                val snapshot = state?.let(::snapshotOf) ?: return
-                val change = PlaybackReportPolicy.changeWorthReporting(lastPlayback, snapshot)
+                val controller = currentController
+                rememberPublished(controller, state)
+                val snapshot = state?.let(::snapshotOf)
+                val change = snapshot?.let { PlaybackReportPolicy.changeWorthReporting(lastPlayback, it) }
+
+                // The session-list listener already tracks removals. A routine position sample
+                // from a known playing session needs neither getActiveSessions() nor a second
+                // playbackState IPC. Keep the player's actual sample for live streams and seeks.
+                if (controller != null && lastPlayback?.playing == true && snapshot?.playing == true &&
+                        change == null && lastSessionTokens?.contains(controller.sessionToken) == true) {
+                    lastPlayback = snapshot
+                    return
+                }
+                if (updateControllerIfNeeded("state of playing ${controller.logLabel()}")) return
+                if (snapshot == null) return
                 lastPlayback = snapshot
                 if (change != null) {
                     reportResolvedSession("playback state of ${currentController.logLabel()}: $change")

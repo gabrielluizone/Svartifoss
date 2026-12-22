@@ -26,6 +26,19 @@ class PlaybackReportPolicyTest {
     }
 
     @Test
+    fun `routine progress stays local but a pause and a track change must be reported`() {
+        var previous = playing
+        repeat(120) {
+            val sample = previous.copy(positionMs = previous.positionMs + 100,
+                    positionUpdateTimeMs = previous.positionUpdateTimeMs + 100)
+            assertFalse(PlaybackReportPolicy.worthReporting(previous, sample))
+            previous = sample
+        }
+        assertTrue(PlaybackReportPolicy.worthReporting(previous, previous.copy(playing = false)))
+        assertTrue(PlaybackReportPolicy.worthReporting(previous, previous.copy(activeQueueItemId = 8L)))
+    }
+
+    @Test
     fun `a seek made on the phone is reported`() {
         val seeked = playing.copy(positionMs = 150_000L, positionUpdateTimeMs = 1_001_000L)
 
