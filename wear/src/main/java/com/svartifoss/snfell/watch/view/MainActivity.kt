@@ -1429,6 +1429,8 @@ class MainActivity : WearCompanionWatchActivity(),
         }
         binding.expressiveFaceGestureHost.touchObserver = touchObserver
         binding.screenButtonsGestureHost.touchObserver = touchObserver
+        binding.miniButtonTouchArea.touchObserver = touchObserver
+        binding.miniButtonTouchArea.buttons = { screenButtonViews().map { it.second } }
     }
 
     override fun onNewIntent(intent: Intent) {

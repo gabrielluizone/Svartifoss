@@ -43,7 +43,7 @@ Order is by what the person installing the app gains, then by risk.
 | A2 | Tell the user where an online lookup would help and let them turn it on there (shortcut names and covers, track details) | done, not seen on a device |
 | A3 | Language splits off in both Play bundles, so the in-app language picker always finds its strings | done, not seen on a Play install |
 | A4 | Guide on the phone and first-run hints on the watch describe the mapping that ships | done, hints not seen on a watch |
-| A5 | No text under 10 sp on the watch, and mini buttons with a 48 dp touch target | texts done, not seen on a watch; touch targets to do |
+| A5 | No text under 10 sp on the watch, and mini buttons with a 48 dp touch target | done, not seen on a watch |
 | A6 | Unit tests on GitHub for every push | done, first run is the next push |
 | A7 | The user's own YouTube key out of settings backups | done |
 | A8 | Automatic text contrast on in the shipped defaults, as 4.4.2 announced | done |
@@ -170,7 +170,7 @@ Only library rules are in the shipped baseline profile (9.8 KB on the watch, 3.5
 Play rejected 4.2 (WO-V15, WO-V16) and 4.4.2 (WO-V8). Still open against the [Wear app quality guidelines](https://developer.android.com/docs/quality-guidelines/wear-app-quality):
 
 - **WO-V14, font sizes:** the minimum is 10 sp for secondary text and 12 sp for essential text. `CuratedPlayerFaces.kt` drew the artist at 8 sp on Studio, Poster, Aurora, Vinyl, Halo and Eclipse and at 9 sp on Spectrum; `MetadataFace.kt` had 9 sp rows; the pinch calibration screen went down to 7 sp; the automatic text modes shrank a title to 62% of its size whatever that was. Glance's track time, which fits itself between play and the mini buttons, went down to 4.9 sp on a 192 dp watch with three shortcuts. Fixed with A5: the floors are in `WatchTextSize` and `WatchTextFloorTest` keeps new text above them. Two cases stay under on purpose: a size the user picks below 100%, and Glance's time on a 192 dp watch when it has hours and the buttons are on the side (9 sp).
-- **WO-V2, touch targets:** 48 × 48 dp. The mini buttons are 46 × 38 dp (`wear/src/main/res/values/dimens.xml`), and smaller on a small watch.
+- **WO-V2, touch targets:** 48 × 48 dp. The mini buttons are 46 × 38 dp (`wear/src/main/res/values/dimens.xml`), and smaller on a small watch. Fixed with A5: they are drawn the same and answer to a touch within 48 dp (`MiniButtonTouchArea`), wherever the face has no control of its own.
 - Only the player and the lyrics screens handle ambient mode. The queue, menu, volume, progress, shortcut, face picker and pinch calibration screens do not.
 
 ### Where the phone's miniature is smaller than the watch

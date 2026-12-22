@@ -200,6 +200,16 @@
 
         </com.svartifoss.snfell.common.view.FourWayTouchLayout>
 
+        <!-- Grows the mini buttons' touch targets to 48dp. Its place in this order is the point:
+             above the quadrants, so a touch that just misses a button stops running theirs, and
+             below everything a face draws, so the extra room never comes out of a face's control.
+             A touch near no button falls through to FourWayTouchLayout. -->
+        <com.svartifoss.snfell.watch.view.MiniButtonTouchArea
+            android:id="@+id/mini_button_touch_area"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:importantForAccessibility="no" />
+
         <!-- Tapping the middle of the screen toggles play/pause directly, regardless of how
              the four quadrants are configured - sits above FourWayTouchLayout but is small
              enough to leave the quadrants reachable everywhere outside its bounds. -->

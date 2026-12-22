@@ -8,6 +8,7 @@
 - **New installs start with controls that fit the phone and the watch.** The watch's side buttons work right away, and the music apps on your phone fill the actions menu and the buttons shown while nothing plays. The left and right edges change tracks, the top opens the queue and the bottom opens the lyrics, whether or not music is playing. An existing setup is not touched.
 - **The app offers its online lookups where they help.** They stay off until you say yes. When you add a streaming link or open Streaming shortcuts, a card offers to get the names and covers, and choosing the Metadata layout offers to fill in the details your player leaves out. Each one says what is sent and to whom, and asks once. The switch for track details is now also under Watch → Player, and turning it on updates the song already on the watch.
 - **Small text on the watch is larger.** The artist and the track time were tiny on Poster, Studio, Aurora and a few other layouts. On a small watch, Glance draws its quick buttons slightly smaller so the time above them stays readable.
+- **The quick buttons on the player are easier to hit.** A touch right beside one now counts as that button. It used to run the action of the screen edge behind it.
 - **The first-run tips on the watch name your own controls.** They describe what each edge and swipe does today, in three pages instead of four, and explain why the watch asks to send notifications before it does. The guide on the phone was corrected too.
 
 ### Fixed
