@@ -1,4 +1,4 @@
-# Double pinch
+# Double pinch and arm gesture
 
 How the watch notices a double pinch, when it listens, what a pinch does, and what is known about how well it works. The first part describes the code as it is. The second is the evidence behind it, with dates. Nothing here is a published Mobvoi contract, and nothing here measures accuracy on a real wrist beyond the small September probe.
 
@@ -19,7 +19,7 @@ How the watch notices a double pinch, when it listens, what a pinch does, and wh
 
 ### The settings
 
-All are global, chosen in **Pinch settings** on the phone and synced to the watch.
+All are global, chosen in **Gesture settings** on the phone and synced to the watch.
 
 - **Mode** (`wear_hand_gesture_mode`): `native`, the watch's own detector and the default; `experimental`, the calibrated one instead; `combined`, both, where the first to notice the pinch runs the action. `PinchMerger` drops a report of the other detector within 900 ms, because it is the same pinch. A mode that needs a calibration and has none keeps the watch's own detector.
 - **Where it works** (`wear_pinch_scope`): `player`; `screen`, any screen of the watch and the default; `always`, with the screen off too. Only `SENSOR` can do more than the app's own screens, so the last two differ from each other only on a TicWatch.
@@ -58,6 +58,17 @@ Mobvoi's detector reports nothing while the arm hangs down. `RestingPinchDetecto
 
 It reads the wake-up variant of the accelerometer and lets the sensor collect half a second of samples before it wakes the watch, so that the processor can sleep in between. The gyroscope is left out because the TicWatch reserves no such memory for it. The action therefore comes about 0.4 to 0.9 s after the pinch. It listens while music plays and for 5 minutes after a pause, since a paused track can stay for hours. While pinching on it is off, because the repeats are heard live. `PinchMerger` allows 1.4 s instead of 0.9 s for a pinch that the watch's own detector reported as well.
 
+### The arm gesture
+
+A second gesture with an action of its own (`ArmGesture`, button code 16), for a movement of the whole arm. `wear_arm_gesture` chooses which: `twist2` (default) and `twist3`, turning the wrist to and fro, or `hammer2`, two blows in the air. It starts without an action, like the pinch. In the code it is the detector `ARM`, and everything after the report is shared with the pinch.
+
+- **Twist** reads the gyroscope's x axis, which runs along the forearm on either arm. It counts turns faster than 9 rad/s in alternating directions, each within 0.45 s of the one before: 4 for twice, 5 for three times. It answers at the last turn, and turning on does not run it again.
+- **Hammer** reads the accelerometer. Two blows above 35 m/s², 0.28 to 0.7 s apart, and no third within 0.5 s.
+
+It listens while the screen is on and follows **Where it works**. With the screen off it needs **Screen off and arm down**, and then uses the wake-up sensor in batches, with the screen on too, because the movement itself often turns the screen on and must not be cut in half. That adds up to half a second. The TicWatch promises no memory for batches of the gyroscope, so a twist may cost more battery there than a pinch.
+
+The two gestures do not conflict: the pinch detectors refuse an arm that moves, and pinches never turn or shake the arm this hard.
+
 ### The calibrated detector
 
 `ExperimentalPinchDetector` (common, pure) looks for two short knocks of the size this wrist's own taps have, close together and with quiet around them.
@@ -72,7 +83,7 @@ It reads the wake-up variant of the accelerometer and lets the sensor collect ha
 
 ### Calibrating and testing
 
-**Pinch settings** on the phone opens the screen on the watch (`/IdleMessages/OpenPinchCalibration`). Svartifoss has to be open there, because the system can refuse a screen opened from the background. The recording is a countdown, 4 s of rest, six attempts of 3 s with 2 s between them, and 6 s of arm movement (`PinchCalibrationTimeline`). Raw samples stay in memory. If the screen turns off during the arm movement with about two seconds of it recorded, the recording is used, since that part is what makes Wear OS think the wrist was lowered.
+**Gesture settings** on the phone opens the screen on the watch (`/IdleMessages/OpenPinchCalibration`). Svartifoss has to be open there, because the system can refuse a screen opened from the background. The recording is a countdown, 4 s of rest, six attempts of 3 s with 2 s between them, and 6 s of arm movement (`PinchCalibrationTimeline`). Raw samples stay in memory. If the screen turns off during the arm movement with about two seconds of it recorded, the recording is used, since that part is what makes Wear OS think the wrist was lowered.
 
 **Test without actions** counts for 20 seconds without running anything. It counts the watch's own detector, the calibrated one, or both side by side, and works without a calibration. It is the quickest way to find out which detector suits a wrist.
 
@@ -88,7 +99,7 @@ Debug builds have a receiver that only the shell can reach:
 adb shell am broadcast -n com.svartifoss.snfell/.watch.debug.SimulatedPinchReceiver --es detector sensor
 ```
 
-It enters where a detector reports a pinch, so everything after that is real: whether it counts on this screen, what it runs, and the message to the phone. `--es detector` also takes `window`, `motion` and `resting`. Every step of the real path is logged with `Double pinch:` in front, including each value of the Mobvoi sensor with its age and the time since it was switched on.
+It enters where a detector reports a pinch, so everything after that is real: whether it counts on this screen, what it runs, and the message to the phone. `--es detector` also takes `window`, `motion`, `resting` and `arm`. Every step of the real path is logged with `Double pinch:` in front, including each value of the Mobvoi sensor with its age and the time since it was switched on.
 
 ## Evidence
 
@@ -129,6 +140,25 @@ One wrist, one session, 268 seconds of both motion sensors and of `mobvoi_pinch`
 So the sensor works with the screen off, but not with the arm down. `PinchRepeatDetector` was designed on this recording: added to the watch's own detector it brings the pinches in a row from 7 to 12, and adds nothing while the arm is raised, lowered after a pinch, or moved. Its limits were chosen on the same recording that these numbers come from, so they show that it can work, not how well it works on another wrist.
 
 `RestingPinchDetector` on the same recording: 7 of 8 double pinches with the arm hanging, 8 of 8 with the wrist raised, and none in the steps with single pinches, raised arms and arm movement. It missed all six pinches made right after raising the arm, most likely because the arm had not been quiet for long enough; the watch's own detector takes those. The recording has no walking in it, and here too the limits were chosen on the data they are judged by.
+
+### A second recorded session (2026-12-22, evening)
+
+The same wrist, 485 seconds, screen off. The detectors marked "app" are `RestingPinchDetector`, `TwistDetector` and `HammerDetector` replayed over it. The pinch detector had been fixed before this recording; the limits of the two arm detectors were chosen on it.
+
+| Step | Watch's own detector | App |
+| --- | --- | --- |
+| Double pinch, wrist held in the air | 0 of 6 | 1 of 6 |
+| Double pinch, forearm level and still | 4 of 8 | 6 of 8 |
+| Double pinch, arm on the table | 3 of 8 (two of them for one attempt) | 6 of 8 |
+| Twist three times | | 8 of 8 |
+| Twist twice | | 8 of 8 |
+| Hammer twice | | 7 of 8 |
+| Typing on the phone, about 30 s | 0 | 0 |
+| Doors, drinking, clothes, 45 s | 0 | 0 |
+
+The pinches were weaker than in the first session, and with the wrist in the air the arm was moving while pinching. That is what both pinch detectors refuse. The step meant for an arm hanging down was made with the forearm level, and the step meant for walking shows almost no movement, with one false pinch in it. **Walking is therefore still untested**, for every detector.
+
+Neither arm gesture fired outside its own step in either recording. A twist is far outside of ordinary movement (12 to 27 rad/s, four to six times in alternation), so it is the more dependable gesture.
 
 ### Why it only worked in perfect conditions (November 2026)
 
