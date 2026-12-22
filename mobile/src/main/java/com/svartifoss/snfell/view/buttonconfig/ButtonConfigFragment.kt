@@ -18,6 +18,7 @@ import androidx.preference.PreferenceManager
 import com.svartifoss.snfell.R
 import com.svartifoss.snfell.actions.PhoneAction
 import com.svartifoss.snfell.common.CenterButton
+import com.svartifoss.snfell.common.ArmGesture
 import com.svartifoss.snfell.common.DoublePinchGesture
 import com.svartifoss.snfell.common.HandGestureAvailability
 import com.svartifoss.snfell.common.MiscPreferences
@@ -152,6 +153,7 @@ class ButtonConfigFragment : Fragment(), FourWayTouchLayout.UserActionListener {
         // Last, matching the screen: the hand gesture is the one input here that not every watch
         // has, so it sits after the rows every watch does have rather than between them.
         setupDoublePinchRow()
+        setupArmGestureTile()
         updateHandGestureHint()
         binding.handGesturesBeta.styleAsBetaBadge()
         binding.quickPanelLink.setOnClickListener {
@@ -195,6 +197,7 @@ class ButtonConfigFragment : Fragment(), FourWayTouchLayout.UserActionListener {
     // directions and the three on-screen mini-button slots.
     private val swipeGestureRows = mutableMapOf<Int, IconTile>()
     private var doublePinchTile: IconTile? = null
+    private var armGestureTile: IconTile? = null
     private val screenButtonRows = mutableMapOf<Int, IconTile>()
     private val physicalButtonRows = mutableMapOf<Int, PhysicalButtonRow>()
     private var currentButtonConfig: ButtonConfig? = null
@@ -254,6 +257,25 @@ class ButtonConfigFragment : Fragment(), FourWayTouchLayout.UserActionListener {
             )
         }
         doublePinchTile = IconTile(tileBinding, R.drawable.ic_plus, label, label)
+    }
+
+    /** The second gesture, beside the pinch. Which movement it is, is chosen in the settings. */
+    private fun setupArmGestureTile() {
+        val container = binding.handGestureContainer ?: return
+        val label = getString(R.string.arm_gesture)
+        val tileBinding = ItemSwipeGestureBinding.inflate(LayoutInflater.from(requireContext()), container, true)
+        tileBinding.label.text = label
+        tileBinding.root.setOnClickListener {
+            configureButton(
+                physicalButton = false,
+                buttonCode = ArmGesture.BUTTON_CODE,
+                buttonName = label,
+                supportsLongPress = false,
+                singleActionOnly = true,
+                note = getString(R.string.arm_gesture_note)
+            )
+        }
+        armGestureTile = IconTile(tileBinding, R.drawable.ic_plus, label, label)
     }
 
     // The section is offered to everyone, marked BETA (hand_gestures_beta). It used to sit behind
@@ -429,6 +451,9 @@ class ButtonConfigFragment : Fragment(), FourWayTouchLayout.UserActionListener {
         doublePinchTile?.let { tile ->
             val action = it.getScreenAction(DoublePinchGesture.buttonInfo())
             setTileIcon(tile, action)
+        }
+        armGestureTile?.let { tile ->
+            setTileIcon(tile, it.getScreenAction(ArmGesture.buttonInfo()))
         }
 
         for ((code, tile) in screenButtonRows) {

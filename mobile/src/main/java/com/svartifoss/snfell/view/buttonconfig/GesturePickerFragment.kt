@@ -25,6 +25,7 @@ import com.svartifoss.snfell.view.settings.lyraRuntimeAccent
 import com.svartifoss.snfell.actions.NullAction
 import com.svartifoss.snfell.actions.PhoneAction
 import com.svartifoss.snfell.common.CenterButton
+import com.svartifoss.snfell.common.ArmGesture
 import com.svartifoss.snfell.common.DoublePinchGesture
 import com.svartifoss.snfell.common.buttonconfig.ButtonGesture
 import com.svartifoss.snfell.common.buttonconfig.ButtonInfo
@@ -201,7 +202,7 @@ class GesturePickerFragment : DialogFragment() {
         binding.inputNote.isVisible = !note.isNullOrBlank()
 
         binding.pinchSettings.isVisible = !baseButtonInfo.physicalButton &&
-                baseButtonInfo.buttonCode == DoublePinchGesture.DOUBLE_PINCH
+                baseButtonInfo.buttonCode in setOf(DoublePinchGesture.DOUBLE_PINCH, ArmGesture.BUTTON_CODE)
         binding.pinchSettings.setOnClickListener {
             PinchSettingsDialog().show(childFragmentManager, "pinch_settings")
         }

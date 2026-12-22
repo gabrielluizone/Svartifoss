@@ -24,6 +24,7 @@ import com.google.android.gms.wearable.Wearable
 import com.google.android.material.button.MaterialButton
 import com.matejdro.wearutils.preferences.definition.Preferences
 import com.svartifoss.snfell.R
+import com.svartifoss.snfell.common.ArmGesture
 import com.svartifoss.snfell.common.CommPaths
 import com.svartifoss.snfell.common.MiscPreferences
 import com.svartifoss.snfell.common.PinchCalibration
@@ -50,6 +51,7 @@ class PinchSettingsDialog : DialogFragment() {
     private var mode = PinchMode.NATIVE
     private var scope = PinchScope.SCREEN
     private var armDown = false
+    private var armGesture = ArmGesture.TWIST_TWICE
     private var advanced = false
     private var settings = PinchDetectorSettings()
     private var openRequest: Job? = null
@@ -72,6 +74,8 @@ class PinchSettingsDialog : DialogFragment() {
                 ?: Preferences.getString(prefs, MiscPreferences.WEAR_HAND_GESTURE_MODE))
         scope = PinchScope.parse(state?.getString("scope")
                 ?: Preferences.getString(prefs, MiscPreferences.WEAR_PINCH_SCOPE))
+        armGesture = ArmGesture.parse(state?.getString("armGesture")
+                ?: Preferences.getString(prefs, MiscPreferences.WEAR_ARM_GESTURE))
         armDown = state?.getBoolean("armDown")
                 ?: Preferences.getBoolean(prefs, MiscPreferences.WEAR_PINCH_ARM_DOWN)
         advanced = state?.getBoolean("advanced") ?: false
@@ -117,6 +121,19 @@ class PinchSettingsDialog : DialogFragment() {
                 else -> PinchScope.SCREEN
             }
             renderChoices()
+        }
+        binding.armGestureGroup.check(when (armGesture) {
+            ArmGesture.TWIST_TWICE -> R.id.arm_twist_twice
+            ArmGesture.TWIST_THREE_TIMES -> R.id.arm_twist_three_times
+            ArmGesture.HAMMER_TWICE -> R.id.arm_hammer_twice
+        })
+        binding.armGestureGroup.setOnCheckedChangeListener { _, id ->
+            armGesture = when (id) {
+                R.id.arm_twist_three_times -> ArmGesture.TWIST_THREE_TIMES
+                R.id.arm_hammer_twice -> ArmGesture.HAMMER_TWICE
+                else -> ArmGesture.TWIST_TWICE
+            }
+            updateColors()
         }
         binding.armDown.isChecked = armDown
         binding.armDown.setOnCheckedChangeListener { _, checked -> armDown = checked }
@@ -228,7 +245,8 @@ class PinchSettingsDialog : DialogFragment() {
         button(binding.cancelButton)
         binding.cancelButton.setTextColor(secondary)
         listOf(binding.nativeMode, binding.experimentalMode, binding.combinedMode,
-                binding.scopePlayer, binding.scopeScreen, binding.scopeAlways).forEach { radio ->
+                binding.scopePlayer, binding.scopeScreen, binding.scopeAlways,
+                binding.armTwistTwice, binding.armTwistThreeTimes, binding.armHammerTwice).forEach { radio ->
             radio.setUseMaterialThemeColors(false)
             radio.buttonTintList = ColorStateList(arrayOf(intArrayOf(android.R.attr.state_checked), intArrayOf()),
                     intArrayOf(readable, secondary))
@@ -317,6 +335,7 @@ class PinchSettingsDialog : DialogFragment() {
                 .putString(MiscPreferences.WEAR_HAND_GESTURE_MODE.key, mode.value)
                 .putString(MiscPreferences.WEAR_PINCH_SCOPE.key, scope.value)
                 .putBoolean(MiscPreferences.WEAR_PINCH_ARM_DOWN.key, armDown)
+                .putString(MiscPreferences.WEAR_ARM_GESTURE.key, armGesture.value)
                 .also { PinchPreferences.writeSettings(it, settings) }
                 .apply()
         dismiss()
@@ -363,6 +382,7 @@ class PinchSettingsDialog : DialogFragment() {
         outState.putString("mode", mode.value)
         outState.putString("scope", scope.value)
         outState.putBoolean("armDown", armDown)
+        outState.putString("armGesture", armGesture.value)
         outState.putBoolean("advanced", advanced)
         outState.putInt("sensitivity", settings.sensitivityPercent)
         outState.putInt("gap", settings.maxPinchGapMs)

@@ -1,6 +1,6 @@
 <resources>
-    <string name="pinch_settings_title">Pinch settings</string>
-    <string name="pinch_settings_intro">How should the watch detect your gesture?</string>
+    <string name="pinch_settings_title">Gesture settings</string>
+    <string name="pinch_settings_intro">How should the watch detect the pinch?</string>
     <string name="pinch_mode_native">Watch detector</string>
     <string name="pinch_mode_experimental">Experimental detector</string>
     <string name="pinch_mode_combined">Both detectors</string>
@@ -38,7 +38,13 @@
     <string name="pinch_scope_always_description">Also works while the screen is off, with your wrist raised: a TicWatch does not notice pinches with the arm down. Uses more battery. Some watches only allow the gesture inside Svartifoss.</string>
     <string name="pinch_scope_experimental_description">The experimental detector works on every Svartifoss screen while the watch is awake. Choose Both detectors to use the gesture outside it.</string>
     <string name="pinch_arm_down">Screen off and arm down</string>
-    <string name="pinch_arm_down_description">Notices a double pinch while your arm hangs or rests and the screen is off. The action comes about a second later. Warning: this drains the watch battery faster, because the motion sensor runs all the time the screen is off and music plays, and for 5 minutes after a pause. Other movements may also run the action by accident.</string>
+    <string name="pinch_arm_down_description">Notices your gestures while your arm hangs or rests and the screen is off. The action comes about a second later. Warning: this drains the watch battery faster, because the motion sensor runs all the time the screen is off and music plays, and for 5 minutes after a pause. Other movements may also run the action by accident.</string>
+    <string name="arm_gesture">Arm gesture</string>
+    <string name="arm_gesture_note">Move your arm to run an action. Choose the movement in Gesture settings: turn your wrist to and fro, or strike the air twice.</string>
+    <string name="arm_gesture_twist_twice">Twist your wrist twice</string>
+    <string name="arm_gesture_twist_three_times">Twist your wrist three times</string>
+    <string name="arm_gesture_hammer_twice">Hammer the air twice</string>
+    <string name="arm_gesture_description">Twist quickly to and fro, like a door handle. Hammering is recognised less reliably, and a hard bump can run it. It works beside the double pinch, with an action of its own.</string>
     <string name="pinch_shared_settings">These settings apply while music is playing or paused.</string>
     <string name="pinch_settings_save">Save</string>
     <string name="pinch_gesture_note">Touch thumb and index finger together twice. To skip more songs or keep changing the volume, keep pinching.</string>
