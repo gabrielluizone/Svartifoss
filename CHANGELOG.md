@@ -4,6 +4,7 @@
 
 ### Fixed
 
+- **New installs no longer look things up online by themselves.** From 4.0 to 4.4.4 a new install started with “Fetch shortcut names and artwork online” and “Look up track details online” switched on, although the privacy policy says both are off until you turn them on. If you installed one of those versions, check the two switches under Settings → Apps.
 - **A YouTube key you paste stays on the phone.** Settings backups included it, although the setting says they never do. If you shared a backup after pasting a key, replace that key.
 
 ## 4.4.4 — KitKat Edition

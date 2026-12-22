@@ -4,6 +4,9 @@ import android.content.Context
 import android.content.SharedPreferences
 import com.svartifoss.snfell.common.FaceScopedPreferences
 import com.svartifoss.snfell.common.MiscPreferences
+import com.svartifoss.snfell.music.ShortcutArtworkFetcher
+import com.svartifoss.snfell.view.settings.ColorHistory
+import com.svartifoss.snfell.view.watchface.theme.QuickThemeSwitch
 import org.json.JSONArray
 import org.json.JSONObject
 
@@ -61,13 +64,32 @@ object DefaultConfigExport {
     /**
      * Individual keys dropped from an otherwise included section.
      *
-     * Only [MiscPreferences.APP_LANGUAGE], and it is the one entry that would be actively broken
-     * rather than merely nosy: the picker's whole point is that it *overrides* the device locale,
-     * so shipping the author's value would open the app in Portuguese on a phone set to Japanese,
-     * with nothing on screen explaining why. Left unset, [com.svartifoss.snfell.common.AppLocales]
-     * resolves to the system language, which is the right default for everyone.
+     * - [MiscPreferences.APP_LANGUAGE] overrides the device locale, so shipping the author's value
+     *   would open the app in one language on everyone's phone. Left unset,
+     *   [com.svartifoss.snfell.common.AppLocales] resolves to the system language.
+     * - The two online lookups are off until the person turns them on, and the privacy policy says
+     *   so. They reached every new install switched on from 4.0 to 4.4.4 because this file carried
+     *   the author's own choice; asking is the app's job, see the message where each would help.
+     * - The developer switches. This export sits behind them, so without the exclusion every
+     *   document it wrote would have turned them on for everyone.
+     * - What names something only the author's phone has: picked pictures, the imported font, the
+     *   apps they block from starting the watch app, the colours they reached for recently.
+     * - [MiscPreferences.WEAR_CENTER_LONG_PRESS_QUEUE] is retired; nothing reads it.
      */
-    val EXCLUDED_PREFERENCE_KEYS: Set<String> = setOf(MiscPreferences.APP_LANGUAGE.key)
+    val EXCLUDED_PREFERENCE_KEYS: Set<String> = setOf(
+            MiscPreferences.APP_LANGUAGE.key,
+            MiscPreferences.METADATA_LOOKUP_ENABLED.key,
+            ShortcutArtworkFetcher.ENABLED_KEY,
+            "developer_mode_enabled",
+            QuickThemeSwitch.SHOW_ARCHIVED_PREF,
+            MiscPreferences.WEAR_DEV_SHOW_LAYOUT_BOUNDS.key,
+            MiscPreferences.WEAR_DEV_SHOW_PLAYER_INFO.key,
+            MiscPreferences.CUSTOM_ALBUM_ART_IMAGE.key,
+            MiscPreferences.CUSTOM_ALBUM_ART_FOLDER.key,
+            MiscPreferences.USER_FONT_NAME.key,
+            MiscPreferences.AUTO_START_APP_BLACKLIST.key,
+            ColorHistory.PREFERENCE_KEY,
+            MiscPreferences.WEAR_CENTER_LONG_PRESS_QUEUE.key)
 
     /**
      * Named preference files dropped from [ConfigBackupSection.AUXILIARY_DATA].

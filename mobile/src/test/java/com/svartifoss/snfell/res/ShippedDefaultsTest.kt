@@ -1,0 +1,67 @@
+package com.svartifoss.snfell.res
+
+import com.svartifoss.snfell.common.DeviceLocalAppearance
+import com.svartifoss.snfell.common.FaceScopedPreferences
+import com.svartifoss.snfell.common.MiscPreferences
+import com.svartifoss.snfell.config.DefaultConfigExport
+import com.svartifoss.snfell.music.ShortcutArtworkFetcher
+import org.json.JSONObject
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Test
+import java.io.File
+
+/**
+ * What `res/raw/default_config.json` may say to somebody who has just installed the app.
+ *
+ * [DefaultConfigExportTest][com.svartifoss.snfell.config.DefaultConfigExportTest] pins the policy
+ * of the exporter; this reads the file that actually ships, which is also edited by hand. Between
+ * 4.0 and 4.4.4 the two disagreed with the privacy policy and nothing noticed: the file switched
+ * two online lookups on, on every new install, while the policy, the store form and the code's own
+ * defaults all said off.
+ */
+class ShippedDefaultsTest {
+
+    private val document: JSONObject by lazy {
+        val file = listOf(
+                File("src/main/res/raw/default_config.json"),
+                File("mobile/src/main/res/raw/default_config.json")
+        ).first { it.exists() }
+        JSONObject(file.readText())
+    }
+
+    private val preferences: JSONObject by lazy { document.getJSONObject("preferences") }
+
+    private fun keys(): List<String> = preferences.keys().asSequence().toList()
+
+    private fun baseKey(key: String): String =
+            key.substringBefore(FaceScopedPreferences.SCOPE_SEPARATOR)
+
+    @Test
+    fun `no online lookup is switched on for a new install`() {
+        listOf(MiscPreferences.METADATA_LOOKUP_ENABLED.key, ShortcutArtworkFetcher.ENABLED_KEY).forEach {
+            assertFalse(
+                    "$it is in default_config.json. It is off until the person turns it on, and " +
+                            "docs/privacy-policy.md says so.",
+                    preferences.has(it))
+        }
+    }
+
+    @Test
+    fun `everything in the file is something the exporter would write`() {
+        assertEquals(
+                "Keys in default_config.json that DefaultConfigExport leaves out",
+                emptyList<String>(),
+                keys().filterNot(DefaultConfigExport::shipsPreference))
+    }
+
+    @Test
+    fun `nothing in the file names a picture or a font only one phone has`() {
+        assertEquals(
+                emptyList<String>(),
+                keys().filter { key ->
+                    DeviceLocalAppearance.isDeviceLocal(
+                            baseKey(key), preferences.getJSONObject(key).get("value").toString())
+                })
+    }
+}

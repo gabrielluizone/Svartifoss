@@ -9624,10 +9624,6 @@
       "type": "string",
       "value": "18"
     },
-    "developer_mode_enabled": {
-      "type": "boolean",
-      "value": false
-    },
     "wear_lyrics_font_flex_grade@immersive": {
       "type": "string",
       "value": "0"
@@ -10335,10 +10331,6 @@
     "wear_title_text_bg_style@verse": {
       "type": "string",
       "value": "none"
-    },
-    "wear_dev_show_player_info": {
-      "type": "boolean",
-      "value": false
     },
     "wear_track_time_font_italic@verse": {
       "type": "boolean",
@@ -13128,10 +13120,6 @@
       "type": "string",
       "value": "follow"
     },
-    "dev_show_archived": {
-      "type": "boolean",
-      "value": false
-    },
     "wear_quick_panel_shortcut_cover@immersive": {
       "type": "boolean",
       "value": false
@@ -14388,10 +14376,6 @@
       "type": "boolean",
       "value": true
     },
-    "metadata_lookup_enabled": {
-      "type": "boolean",
-      "value": true
-    },
     "wear_artist_font_italic@halo": {
       "type": "boolean",
       "value": false
@@ -14419,10 +14403,6 @@
     "wear_artist_text_case@spectrum": {
       "type": "string",
       "value": "normal"
-    },
-    "streaming_shortcut_artwork": {
-      "type": "boolean",
-      "value": true
     },
     "wear_artist_font_italic@expressive": {
       "type": "boolean",
@@ -17124,10 +17104,6 @@
       "type": "string",
       "value": "black"
     },
-    "wear_dev_show_layout_bounds": {
-      "type": "boolean",
-      "value": false
-    },
     "wear_seek_layout@ribbon": {
       "type": "string",
       "value": "timeline"
@@ -18020,7 +17996,13 @@
       "assets/appGlyphs/com.zhiliaoapp.musically.png",
       "preferences/matejdro_artist_autosize_repaired_v1",
       "preferences/wear_center_long_press_queue",
-      "preferences/color_picker_recent"
+      "preferences/color_picker_recent",
+      "preferences/metadata_lookup_enabled",
+      "preferences/streaming_shortcut_artwork",
+      "preferences/developer_mode_enabled",
+      "preferences/dev_show_archived",
+      "preferences/wear_dev_show_layout_bounds",
+      "preferences/wear_dev_show_player_info"
     ]
   }
 }

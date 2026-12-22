@@ -2,6 +2,7 @@ package com.svartifoss.snfell.config
 
 import com.svartifoss.snfell.common.MatejdroArtistAutosizeMigration
 import com.svartifoss.snfell.common.MiscPreferences
+import com.svartifoss.snfell.music.ShortcutArtworkFetcher
 import org.json.JSONObject
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -70,6 +71,28 @@ class DefaultConfigExportTest {
     fun `the app language is never pinned for a new install`() {
         assertFalse(DefaultConfigExport.shipsPreference(MiscPreferences.APP_LANGUAGE.key))
         assertTrue(DefaultConfigExport.shipsPreference(MiscPreferences.WEAR_SCREEN_FACE.key))
+    }
+
+    /**
+     * The privacy policy and the store's Data safety form both say these two are off until the
+     * person turns them on. They shipped switched on for five releases, from this file alone.
+     */
+    @Test
+    fun `online lookups are never switched on for a new install`() {
+        assertFalse(DefaultConfigExport.shipsPreference(MiscPreferences.METADATA_LOOKUP_ENABLED.key))
+        assertFalse(DefaultConfigExport.shipsPreference(ShortcutArtworkFetcher.ENABLED_KEY))
+        assertFalse("the code default they fall back to",
+                MiscPreferences.METADATA_LOOKUP_ENABLED.defaultValue)
+    }
+
+    /** The export row itself is behind the developer switch, so it is always on at export time. */
+    @Test
+    fun `developer switches never ship`() {
+        listOf("developer_mode_enabled", "dev_show_archived",
+                MiscPreferences.WEAR_DEV_SHOW_LAYOUT_BOUNDS.key,
+                MiscPreferences.WEAR_DEV_SHOW_PLAYER_INFO.key).forEach {
+            assertFalse("$it must not ship as a default", DefaultConfigExport.shipsPreference(it))
+        }
     }
 
     /** Face-scoped entries are judged by the setting they hold, not by their decorated name. */

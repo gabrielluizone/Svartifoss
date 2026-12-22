@@ -38,7 +38,7 @@ Order is by what the person installing the app gains, then by risk.
 
 | # | Work | Status |
 | --- | --- | --- |
-| A1 | Online lookups off in the shipped defaults, kept out of the defaults exporter, and pinned by a test | to do |
+| A1 | Online lookups off in the shipped defaults, kept out of the defaults exporter, and pinned by a test | done |
 | A2 | Tell the user where an online lookup would help and let them turn it on there (shortcut names and covers, track details) | to do |
 | A3 | Language splits off in both Play bundles, so the in-app language picker always finds its strings | to do |
 | A4 | Guide on the phone and first-run hints on the watch describe the mapping that ships | to do |
