@@ -16,7 +16,7 @@ class ThemeAppearanceTest {
                         "classic", "expressive", "vinyl", "poster", "studio",
                         "halo", "aurora", "eclipse", "spectrum", "material", "immersive",
                         "depth", "carousel", "chat", "split", "note", "verse", "metadata",
-                        "artist", "ribbon", "frame", "matejdro"),
+                        "artist", "ribbon", "frame", "matejdro", "now_playing", "kitkat"),
                 ThemeAppearance.ALLOWED_BASE_FACES)
         assertFalse(ThemeAppearance.CUSTOM_SCOPE in ThemeAppearance.ALLOWED_BASE_FACES)
     }
@@ -140,6 +140,23 @@ class ThemeAppearanceTest {
         assertFalse(FaceScopedPreferences.getBoolean(
                 prefs, MiscPreferences.WEAR_FONT_ALL_SCREENS,
                 AppearanceContext.BuiltIn("poster")))
+    }
+
+    @Test
+    fun `authored palettes take effect before the legacy accent migration`() {
+        val prefs = MapPreferences(mapOf("wear_dynamic_accent" to false))
+        val glance = AppearanceContext.BuiltIn(TransportRow.GLANCE)
+        val kitkat = AppearanceContext.BuiltIn("kitkat")
+
+        assertTrue(FaceScopedPreferences.usesColorTreatment(prefs, glance))
+        assertTrue(FaceScopedPreferences.usesColorTreatment(prefs, kitkat))
+        assertFalse(FaceScopedPreferences.usesColorTreatment(prefs, AppearanceContext.BuiltIn("classic")))
+        assertEquals("material_you", FaceScopedPreferences.getString(prefs, MiscPreferences.WEAR_COLOR_TREATMENT, glance))
+        assertEquals("normal", FaceScopedPreferences.getString(prefs, MiscPreferences.WEAR_COLOR_TREATMENT, kitkat))
+        assertEquals("#33B5E5", FaceScopedPreferences.getString(prefs, MiscPreferences.WEAR_NORMAL_COLOR, kitkat))
+
+        val customized = MapPreferences(mapOf("wear_color_treatment@${TransportRow.GLANCE}" to "subtle"))
+        assertEquals("subtle", FaceScopedPreferences.getString(customized, MiscPreferences.WEAR_COLOR_TREATMENT, glance))
     }
 
     private class MapPreferences(values: Map<String, Any>) : SharedPreferences {

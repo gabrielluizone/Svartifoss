@@ -1,5 +1,6 @@
 package com.svartifoss.snfell.common
 
+import com.svartifoss.snfell.common.color.Legibility
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -111,6 +112,14 @@ class OverlayBackdropTest {
                 OverlayBackdrop.PRISM,
                 OverlayBackdropResolver.resolve("prism", "glass")
         )
+    }
+
+    @Test
+    fun horizonKeepsQuickActionMetadataLightEvenWithAPaleAlbum() {
+        val tone = QuickPanelInk.backdropCentreTone(OverlayBackdrop.HORIZON,
+                0xFFFFC6AA.toInt(), 0xFFFFE7D7.toInt(), 0xFFEBB0A4.toInt())
+        assertEquals(OverlayBackdrop.HORIZON_BASE_COLOR, tone)
+        assertEquals(0xFFFFFFFF.toInt(), Legibility.ink(tone))
     }
 
     @Test

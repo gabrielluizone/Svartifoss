@@ -201,6 +201,8 @@ enum class OverlayBackdrop {
     SPECTRUM;
 
     companion object {
+        const val HORIZON_BASE_COLOR = 0xFF070B12.toInt()
+
         fun fromPreference(value: String?): OverlayBackdrop = when (value) {
             "transparent" -> TRANSPARENT
             "acrylic", "blur" -> ACRYLIC

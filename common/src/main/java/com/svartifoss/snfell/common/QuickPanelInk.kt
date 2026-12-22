@@ -9,7 +9,7 @@ import com.svartifoss.snfell.common.color.Legibility
  * The panel draws over a full-screen overlay backdrop, and most of its row styles are translucent
  * capsules on top of it - so what is behind a glyph is the capsule *composited over* the backdrop,
  * not either one alone. A style's ink was chosen for the backdrop its author had in mind (dark,
- * usually), which is right until the backdrop is one of the light ones - Spotlight, Horizon, a pale
+ * usually), which is right until the backdrop is one of the light ones - Spotlight, a pale
  * album's Gradient - and a white glyph on a near-clear capsule lands on a light field.
  */
 object QuickPanelInk {
@@ -53,7 +53,8 @@ object QuickPanelInk {
         OverlayBackdrop.IRIDESCENT -> 0xFF4A2F72.toInt()
         OverlayBackdrop.GRAPHITE, OverlayBackdrop.CINEMA -> BLACK
         OverlayBackdrop.ORBIT -> PaletteTransforms.tonalSurface(accent, .24f)
-        OverlayBackdrop.HORIZON -> PaletteTransforms.tonalSurface(accent, .52f)
+        // The accent band starts below the title and is still below the centre of the panel.
+        OverlayBackdrop.HORIZON -> OverlayBackdrop.HORIZON_BASE_COLOR
         OverlayBackdrop.INK_WASH -> PaletteTransforms.tonalSurface(accent, .22f)
         OverlayBackdrop.BLOSSOM -> 0xFF542047.toInt()
         OverlayBackdrop.FJORD -> 0xFF0A5960.toInt()

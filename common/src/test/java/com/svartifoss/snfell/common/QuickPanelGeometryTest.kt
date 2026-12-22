@@ -3,8 +3,25 @@ package com.svartifoss.snfell.common
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import kotlin.math.hypot
 
 class QuickPanelGeometryTest {
+
+    @Test
+    fun `transport panel separates the actions from the next track inside the round display`() {
+        for (diameter in listOf(192f, 233f)) for (count in 1..3) for (corner in listOf(10f, 26f)) {
+            val stack = QuickPanelGeometry.transportStack(diameter, count, title = true, artist = true,
+                    nextHeight = 54f, nextCorner = corner, round = true)
+            val buttonsBottom = stack.buttonsTop + QuickPanelGeometry.STACK_BUTTON_DP
+            assertEquals(QuickPanelGeometry.STACK_NEXT_GAP_DP, stack.nextTop - buttonsBottom, .001f)
+            assertTrue(stack.buttonWidth >= 48f)
+            assertTrue(stack.nextWidth >= 115f)
+            val radius = diameter / 2f
+            val cornerX = stack.nextWidth / 2f - corner
+            val cornerY = stack.nextTop + stack.nextHeight - radius - corner
+            assertTrue(hypot(cornerX, cornerY) + corner < radius)
+        }
+    }
 
     @Test
     fun `a short tools block is sized for three chips and a full one for four`() {

@@ -271,7 +271,7 @@ enum class PlayerBackgroundStyle(
             // Ribbon and Frame author their own vivid rails/card on an OLED-black field. Keeping
             // the artwork out by default makes that composition legible, while the background
             // picker can still put a cover treatment behind either face when the user wants one.
-            "ribbon", "frame" -> HIDDEN
+            "ribbon", "frame", "now_playing" -> HIDDEN
             else -> COVER
         }
     }

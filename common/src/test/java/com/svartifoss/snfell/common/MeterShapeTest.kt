@@ -9,6 +9,18 @@ import org.junit.Test
 class MeterShapeTest {
 
     @Test
+    fun `horizontal volume controls clear the meter and the round bezel`() {
+        for (diameter in listOf(160f, 192f, 233f)) {
+            val buttonRadius = MeterShape.VOLUME_STEP_DP / 2f
+            val x = diameter * MeterShape.METER_STEP_X
+            val y = diameter * MeterShape.METER_STEP_Y
+            val trackBottom = diameter * MeterShape.METER_TRACK_Y + 11f * MeterShape.thicknessScale(180) / 2f
+            assertTrue(trackBottom < y - buttonRadius)
+            assertTrue(kotlin.math.hypot(x, y) + buttonRadius < diameter / 2f)
+        }
+    }
+
+    @Test
     fun `the wave is flat when silent and bends more as the level rises`() {
         assertEquals(0f, MeterShape.waveAmplitude(0f), 0f)
         var previous = 0f

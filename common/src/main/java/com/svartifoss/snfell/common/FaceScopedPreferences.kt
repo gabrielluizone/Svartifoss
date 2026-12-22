@@ -266,6 +266,9 @@ object FaceScopedPreferences {
             "wear_lyrics_backdrop_style",
             "wear_quick_panel_custom_color",
             "wear_screen_theme",
+            "wear_center_touch_size",
+            "wear_transport_style",
+            "wear_skip_icon",
             "wear_quadrant_tap_flash",
             "wear_seek_style",
             "wear_seek_layout",
@@ -336,6 +339,12 @@ object FaceScopedPreferences {
             prefs.contains(scopedKey(baseKey, context.baseFace)) || prefs.contains(baseKey)
         is AppearanceContext.Custom ->
             prefs.contains(scopedKey(baseKey, ThemeAppearance.CUSTOM_SCOPE))
+    }
+
+    /** A face with an authored treatment already has a baseline for the legacy accent switch. */
+    fun usesColorTreatment(prefs: SharedPreferences, context: AppearanceContext): Boolean {
+        val key = MiscPreferences.WEAR_COLOR_TREATMENT.key
+        return perFaceDefault(context.baseFace, key) != null || containsExplicitValue(prefs, key, context)
     }
 
     /** Faces whose now-playing look is built from the album-art accent. Their overlay/panel
@@ -511,9 +520,101 @@ object FaceScopedPreferences {
             MiscPreferences.WEAR_EDGE_PROGRESS_VISIBLE.key to "false"
     )
 
+    /** Glance carries the cover palette from the transport into the rounded panel surfaces. */
+    private val GLANCE_DEFAULTS = ALBUM_ACCENT_SURFACE_DEFAULTS + mapOf(
+            MiscPreferences.WEAR_COLOR_TREATMENT.key to SurfaceColorTreatment.MATERIAL_YOU_VALUE,
+            MiscPreferences.WEAR_COLOR_MODIFIER.key to "none",
+            MiscPreferences.WEAR_DYNAMIC_ACCENT.key to "true",
+            MiscPreferences.WEAR_FONT.key to WatchTypography.FLEX_FONT_KEY,
+            MiscPreferences.WEAR_FONT_ALL_SCREENS.key to "true",
+            MiscPreferences.WEAR_TITLE_FONT_WEIGHT.key to "600",
+            MiscPreferences.WEAR_ARTIST_FONT_WEIGHT.key to "450",
+            MiscPreferences.WEAR_TRACK_TIME_FONT.key to WatchTypography.FLEX_FONT_KEY,
+            MiscPreferences.WEAR_TRACK_TIME_FONT_WEIGHT.key to "550",
+            MiscPreferences.WEAR_TRACK_TIME_FONT_SCALE.key to "105",
+            MiscPreferences.WEAR_TRACK_TIME_MODE.key to ActivityVisibility.ALWAYS,
+            MiscPreferences.WEAR_ACCENT_FLOOR.key to AccentFloorStyle.SOFT.preferenceValue,
+            MiscPreferences.WEAR_TRANSPORT_STYLE.key to TransportRow.FILLED,
+            MiscPreferences.WEAR_PLAY_ICON.key to TransportGlyph.A.preferenceValue,
+            MiscPreferences.WEAR_PAUSE_ICON.key to TransportGlyph.A.preferenceValue,
+            MiscPreferences.WEAR_SKIP_ICON.key to "a",
+            MiscPreferences.WEAR_MINI_BUTTONS_MODE.key to ActivityVisibility.ALWAYS,
+            MiscPreferences.WEAR_SCREEN_BUTTONS_BG.key to "uniform_glass",
+            MiscPreferences.WEAR_SCREEN_BUTTONS_CURVE_STYLE.key to MiniButtonPlacement.ARC.value,
+            MiscPreferences.WEAR_EDGE_PROGRESS_VISIBLE.key to "false",
+            MiscPreferences.WEAR_INTERNAL_PROGRESS_VISIBLE.key to "false",
+            MiscPreferences.WEAR_SHOW_SOURCE_ICON.key to "false",
+            MiscPreferences.WEAR_ARTIST_COLOR_MODE.key to "normal",
+            MiscPreferences.WEAR_ARTIST_CUSTOM_COLOR.key to "#C4C7CB",
+            MiscPreferences.WEAR_OVERLAY_BACKDROP_STYLE.key to "horizon",
+            MiscPreferences.WEAR_QUEUE_ROW_SHAPE.key to "pill",
+            MiscPreferences.WEAR_QUEUE_COVER_SHAPE.key to "rounded",
+            MiscPreferences.WEAR_QUICK_PANEL_STYLE.key to "glass_tonal",
+            MiscPreferences.WEAR_QUICK_PANEL_LAYOUT.key to "stacked",
+            MiscPreferences.WEAR_UP_NEXT_PILL_STYLE.key to "dynamic",
+            MiscPreferences.WEAR_VOLUME_LAYOUT.key to "meter",
+            MiscPreferences.WEAR_PROGRESS_LAYOUT.key to "inset",
+            MiscPreferences.WEAR_PROGRESS_STYLE.key to "solid",
+            MiscPreferences.WEAR_PROGRESS_GRADIENT.key to "false",
+            MiscPreferences.WEAR_PROGRESS_COLOR_MODE.key to "follow",
+            MiscPreferences.WEAR_SEEK_STYLE.key to "compact_pill",
+            MiscPreferences.WEAR_SEEK_LAYOUT.key to "timeline",
+            MiscPreferences.WEAR_AOD_SHOW_ART.key to "false",
+            MiscPreferences.WEAR_AOD_COLOR_MODE.key to "album"
+    )
+
+    /** KitKat pairs full-bleed artwork and light Roboto with one Holo blue across its panels. */
+    private const val HOLO_BLUE = "#33B5E5"
+    private val KITKAT_DEFAULTS = SELF_COMPOSED_DEFAULTS + mapOf(
+            MiscPreferences.WEAR_COLOR_TREATMENT.key to "normal",
+            MiscPreferences.WEAR_NORMAL_COLOR.key to HOLO_BLUE,
+            MiscPreferences.WEAR_NORMAL_COLOR_MULTI.key to "false",
+            MiscPreferences.WEAR_COLOR_MODIFIER.key to "none",
+            MiscPreferences.WEAR_TRANSPORT_STYLE.key to TransportRow.OUTLINE,
+            MiscPreferences.WEAR_PLAY_ICON.key to TransportGlyph.D.preferenceValue,
+            MiscPreferences.WEAR_PAUSE_ICON.key to TransportGlyph.D.preferenceValue,
+            MiscPreferences.WEAR_SKIP_ICON.key to "d",
+            MiscPreferences.WEAR_FONT.key to "roboto",
+            MiscPreferences.WEAR_FONT_ALL_SCREENS.key to "true",
+            MiscPreferences.WEAR_TITLE_FONT_WEIGHT.key to "300",
+            MiscPreferences.WEAR_ARTIST_FONT_WEIGHT.key to "400",
+            MiscPreferences.WEAR_ARTIST_COLOR_MODE.key to "normal",
+            MiscPreferences.WEAR_ARTIST_CUSTOM_COLOR.key to "#DDE4E8",
+            MiscPreferences.WEAR_TRACK_TIME_FONT.key to "roboto",
+            MiscPreferences.WEAR_TRACK_TIME_FONT_WEIGHT.key to "500",
+            MiscPreferences.WEAR_TRACK_TIME_MODE.key to ActivityVisibility.ALWAYS,
+            MiscPreferences.WEAR_PROGRESS_COLOR_MODE.key to "follow",
+            MiscPreferences.WEAR_PROGRESS_CUSTOM_COLOR.key to HOLO_BLUE,
+            MiscPreferences.WEAR_PLAYER_SHADING_STYLE.key to PlayerShadingStyle.FULL_FILTER.preferenceValue,
+            MiscPreferences.ALBUM_ART_DIM_STRENGTH.key to "115",
+            MiscPreferences.ALWAYS_SHOW_TIME.key to "true",
+            MiscPreferences.WEAR_SHOW_SOURCE_ICON.key to "false",
+            MiscPreferences.WEAR_INTERNAL_PROGRESS_VISIBLE.key to "true",
+            MiscPreferences.WEAR_OVERLAY_BACKDROP_STYLE.key to "graphite",
+            MiscPreferences.WEAR_QUEUE_STYLE.key to "slab",
+            MiscPreferences.WEAR_QUEUE_ROW_SHAPE.key to "rounded",
+            MiscPreferences.WEAR_QUEUE_COVER_SHAPE.key to "square",
+            MiscPreferences.WEAR_QUICK_PANEL_STYLE.key to "slab",
+            MiscPreferences.WEAR_QUICK_PANEL_LAYOUT.key to "stacked",
+            MiscPreferences.WEAR_VOLUME_STYLE.key to "segments",
+            MiscPreferences.WEAR_VOLUME_LAYOUT.key to "meter",
+            MiscPreferences.WEAR_PROGRESS_STYLE.key to "hairline",
+            MiscPreferences.WEAR_PROGRESS_LAYOUT.key to "edge",
+            MiscPreferences.WEAR_PROGRESS_GRADIENT.key to "false",
+            MiscPreferences.WEAR_SEEK_STYLE.key to "outline_square",
+            MiscPreferences.WEAR_SEEK_LAYOUT.key to "timeline_bottom",
+            MiscPreferences.WEAR_SCREEN_BUTTONS_BG.key to "outline",
+            MiscPreferences.WEAR_SCREEN_BUTTONS_SHAPE.key to "rounded_rect_small",
+            MiscPreferences.WEAR_AOD_SHOW_ART.key to "false",
+            MiscPreferences.WEAR_AOD_COLOR_MODE.key to "custom",
+            MiscPreferences.WEAR_AOD_CUSTOM_COLOR.key to HOLO_BLUE
+    )
+
     fun perFaceDefault(face: String, baseKey: String): String? = when {
         baseKey == MiscPreferences.ALBUM_ART_STYLE.key ->
             PlayerBackgroundStyle.defaultForFace(face).preferenceValue
+        face == TransportRow.GLANCE -> GLANCE_DEFAULTS[baseKey]
+        face == "kitkat" -> KITKAT_DEFAULTS[baseKey]
         face == "artist" -> ARTIST_DEFAULTS[baseKey]
         face == "chat" -> CHAT_DEFAULTS[baseKey]
         face == "split" -> SPLIT_DEFAULTS[baseKey]

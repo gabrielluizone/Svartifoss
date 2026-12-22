@@ -84,7 +84,9 @@ object ThemeAppearance {
             "artist",
             "ribbon",
             "frame",
-            "matejdro"
+            "matejdro",
+            "now_playing",
+            "kitkat"
     )
 
     /**

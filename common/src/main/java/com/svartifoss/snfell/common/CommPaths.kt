@@ -29,6 +29,8 @@ interface CommPaths {
          * content, so the two never fight.
          */
         const val MESSAGE_MUSIC_STATE = "/Messages/MusicState"
+        // Phone editor to the visible player only. No DataItem, persistence or background wake.
+        const val MESSAGE_CENTER_TOUCH_PREVIEW = "/Messages/CenterTouchPreview"
         const val DATA_WATCH_INFO = "/WatchInfo"
         const val ASSET_WATCH_INFO_BUTTON_PREFIX = "/WatchInfo/Button"
 

@@ -1,6 +1,7 @@
 package com.svartifoss.snfell.common
 
 import kotlin.math.ceil
+import kotlin.math.sqrt
 
 /**
  * The sizes the watch's quick panel lays its composed blocks out with, in dp.
@@ -30,6 +31,52 @@ object QuickPanelGeometry {
     /** Side padding inside a pill that holds a row of chips, so the first chip's press highlight
      *  does not touch the pill's rounded edge. */
     const val PILL_PADDING_H_DP = 6f
+
+    const val STACK_TITLE_DP = 21f
+    const val STACK_ARTIST_DP = 16f
+    const val STACK_TITLE_GAP_DP = 3f
+    const val STACK_ARTIST_GAP_DP = 5f
+    const val STACK_BUTTON_DP = 48f
+    const val STACK_NEXT_GAP_DP = 8f
+    const val STACK_NEXT_SIDE_DP = 12f
+    const val STACK_NEXT_VERTICAL_DP = 6f
+
+    data class TransportStack(
+            val top: Float,
+            val buttonsTop: Float,
+            val buttonWidth: Float,
+            val buttonGap: Float,
+            val nextTop: Float,
+            val nextWidth: Float,
+            val nextHeight: Float
+    )
+
+    /** One straight action row above an Up Next card sized to the round display at its depth. */
+    fun transportStack(
+            diameter: Float, count: Int, title: Boolean, artist: Boolean,
+            nextHeight: Float, nextCorner: Float, round: Boolean
+    ): TransportStack {
+        val metadata = (if (title) STACK_TITLE_DP + STACK_TITLE_GAP_DP else 0f) +
+                (if (artist) STACK_ARTIST_DP + STACK_ARTIST_GAP_DP else 0f)
+        val buttons = if (count > 0) STACK_BUTTON_DP else 0f
+        val next = maxOf(STACK_BUTTON_DP, nextHeight)
+        val total = metadata + buttons + STACK_NEXT_GAP_DP + next
+        val top = (diameter * .87f - total).coerceIn(diameter * .08f, diameter * .15f)
+        val nextTop = top + metadata + buttons + STACK_NEXT_GAP_DP
+
+        val gap = if (diameter >= 184f) 8f else 4f
+        val buttonWidth = minOf(52f, (diameter - 8f - gap * (count - 1)) / count.coerceAtLeast(1))
+        val desiredWidth = diameter * .72f
+        val width = if (round) {
+            val radius = diameter / 2f
+            val corner = nextCorner.coerceIn(0f, next / 2f)
+            val safeRadius = radius - corner - 4f
+            val outerY = maxOf(nextTop + next - radius - corner, 0f)
+            val chord = 2f * (corner + sqrt((safeRadius * safeRadius - outerY * outerY).coerceAtLeast(0f)))
+            minOf(desiredWidth, maxOf(diameter * .54f, chord))
+        } else desiredWidth
+        return TransportStack(top, top + metadata, buttonWidth, gap, nextTop, width, next)
+    }
 
     // --- Volume ---
 

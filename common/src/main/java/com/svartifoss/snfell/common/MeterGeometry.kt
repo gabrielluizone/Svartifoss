@@ -139,6 +139,13 @@ class WavePhaseClock {
  */
 object MeterShape {
 
+    /** Positions in the horizontal volume panel, relative to the centre of the shorter side. */
+    const val METER_READOUT_Y = -.18f
+    const val METER_TRACK_Y = .045f
+    const val METER_STEP_X = .18f
+    const val METER_STEP_Y = .275f
+    const val VOLUME_STEP_DP = 52f
+
     // ---- Wave ------------------------------------------------------------------------------
 
     /**

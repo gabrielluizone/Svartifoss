@@ -70,12 +70,7 @@ object MiscPreferences {
     val APP_LANGUAGE: PreferenceDefinition<String> =
             SimplePreferenceDefinition("app_language", AppLocales.SYSTEM)
 
-    /**
-     * Launcher icon style used by the Play build (see [AppIconStyle]). The GitHub build keeps its
-     * original icon and ignores this value; keeping the key shared lets the phone's Play setting
-     * reach the watch through the ordinary preference snapshot without creating a second sync
-     * protocol.
-     */
+    /** Each device resolves the synced choice against its own build's [AppIconStyle] catalogue. */
     val APP_ICON_STYLE: PreferenceDefinition<String> =
             SimplePreferenceDefinition("app_icon_style", AppIconStyle.DEFAULT.preferenceValue)
 
@@ -638,6 +633,15 @@ object MiscPreferences {
      *  expressive face is affected — the classic face always uses the edge ring. */
     val WEAR_EXPRESSIVE_SEEK_MODE: PreferenceDefinition<String> =
             SimplePreferenceDefinition("wear_expressive_seek_mode", "central")
+
+    val WEAR_CENTER_TOUCH_SIZE: PreferenceDefinition<Int> =
+            SimplePreferenceDefinition("wear_center_touch_size", CenterTouchSize.DEFAULT)
+
+    val WEAR_TRANSPORT_STYLE: PreferenceDefinition<String> =
+            SimplePreferenceDefinition("wear_transport_style", TransportRow.FILLED)
+
+    val WEAR_SKIP_ICON: PreferenceDefinition<String> =
+            SimplePreferenceDefinition("wear_skip_icon", TransportGlyphs.FOLLOW)
 
     /** Universal interactive-player control style: default, minimal, compact, cinema, vivid,
      *  contrast, amoled, or hidden (control icons drawn fully transparent while their touch
@@ -1788,6 +1792,7 @@ object MiscPreferences {
             WEAR_TRACK_TIME_FONT_FLEX_GRADE, WEAR_TRACK_TIME_FONT_FLEX_ROUNDNESS,
             WEAR_ALBUM_ART_FADE, WEAR_SCREEN_BUTTONS_OFFSET, WEAR_SCREEN_BUTTONS_CURVE_STYLE,
             WEAR_SCREEN_BUTTONS_BG, WEAR_SCREEN_BUTTONS_OPACITY, WEAR_SCREEN_BUTTONS_SHAPE,
+            WEAR_CENTER_TOUCH_SIZE, WEAR_TRANSPORT_STYLE, WEAR_SKIP_ICON,
             WEAR_MINI_BUTTONS_MODE, WEAR_GESTURES_MODE,
             WEAR_OVERLAY_BLUR_RADIUS,
             WEAR_OVERLAY_BACKDROP_STYLE,

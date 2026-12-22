@@ -43,6 +43,7 @@ object AppearanceNumericRanges {
             "overlay_blur_radius" to 5..120,
             "screen_buttons_bottom_offset" to 42..42,
             "screen_buttons_opacity" to 0..100,
+            "wear_center_touch_size" to CenterTouchSize.range,
             "wear_aod_intensity" to 20..100,
             "wear_artist_font_flex_grade" to 0..100,
             "wear_artist_font_flex_optical_size" to 6..144,

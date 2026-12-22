@@ -1,6 +1,7 @@
 package com.svartifoss.snfell.common
 
 import androidx.annotation.DrawableRes
+import com.svartifoss.snfell.common.actions.StandardActions
 
 /**
  * The five drawings the play and pause marks can be set in (`icons/icons_4/PLAY-A..E.svg` and
@@ -53,7 +54,7 @@ object TransportGlyphs {
      */
     val FACES: Set<String> = setOf(
             "expressive", "material", "vinyl", "poster", "studio", "halo", "aurora", "eclipse",
-            "spectrum", "frame", "ribbon")
+            "spectrum", "frame", "ribbon") + TransportRow.faces
 
     /** What [face] draws for [mark] when nothing has been chosen. */
     fun designed(mark: TransportMark, face: String): TransportGlyph =
@@ -87,4 +88,29 @@ object TransportGlyphs {
     @DrawableRes
     fun drawableFor(mark: TransportMark, choice: String?, face: String): Int =
             drawable(mark, resolve(mark, choice, face))
+}
+
+/** A paired skip style applies only to real track actions, even if the user swaps sides. */
+object SkipGlyphs {
+    val faces = TransportRow.faces + setOf("expressive", "material")
+    val choices = listOf("follow", "a", "b", "c", "d")
+
+    @DrawableRes
+    fun drawable(choice: String, next: Boolean): Int = when (choice) {
+        "a" -> if (next) R.drawable.glyph_next_a else R.drawable.glyph_prev_a
+        "b" -> if (next) R.drawable.glyph_next_b else R.drawable.glyph_prev_b
+        "c" -> if (next) R.drawable.glyph_next_c else R.drawable.glyph_prev_c
+        "d" -> if (next) R.drawable.glyph_next_d else R.drawable.glyph_prev_d
+        else -> if (next) R.drawable.action_skip_next else R.drawable.action_skip_prev
+    }
+
+    fun overrideFor(choice: String, key: String?, next: Boolean): Int? {
+        if (choice == TransportGlyphs.FOLLOW || choice !in choices) return null
+        return when (key) {
+            StandardActions.ACTION_SKIP_TO_NEXT -> drawable(choice, true)
+            StandardActions.ACTION_SKIP_TO_PREV -> drawable(choice, false)
+            null -> drawable(choice, next)
+            else -> null
+        }
+    }
 }
