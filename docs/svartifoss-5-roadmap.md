@@ -1,0 +1,167 @@
+# Svartifoss 5 roadmap
+
+Written on 2026-12-22 from a read-only review of 4.4.4 (`455d6bcb`). This file holds what the review found, what the owner decided and what is done, so that none of it depends on a chat. Update the *Status* column in the same commit as the work.
+
+The goal of 5.0 is optimization and delivery to the person who installs the app: it works in the first minutes, it costs less battery, and it takes less space. Release is planned for 2027.
+
+## Decisions (owner, 2026-12-22)
+
+| Subject | Decision |
+| --- | --- |
+| Releases | No 4.5, 4.6 or other intermediate version. The next public release is 5.0. |
+| Language of the work | App text in English only (`values/`) until the end. The other 44 locales are one pass right before the launch. |
+| Online lookups | Off by default, as the privacy policy says. The app has to tell the user where the missing data would appear, with a way to turn it on, so an empty screen never looks broken. |
+| First layout | Expressive, because it shows the transport and the mini buttons. |
+| Factory actions | Generated for the device (its buttons and installed players), not the author's own mapping. |
+| Battery | Do the visibility message, the compact preference sync and the smaller fixes. Measuring first was offered and not chosen. |
+| Fonts on the watch | Keep about 12 families; the phone sends any other family in use. |
+| Modernization | Out of scope for 5.0: kapt to KSP, moving `wearutils` to Kotlin, one shared face renderer. |
+| New layouts and options | Frozen until 5.0. There are 24 layouts and about 300 settings already. |
+
+## Rules while 5.0 is in progress
+
+- New and changed app text goes in the base `values/` files only. Do not touch the locale folders, except for a new entry of a translated `<string-array>`: pickers pair entries with values by index, so every locale copy needs the entry too (English text is fine).
+- A changed English string leaves its translations stale, and nothing reports that. The list for the final pass is this diff:
+
+  ```
+  git diff 4.4.4 -- 'mobile/src/*/res/values/*.xml' 'wear/src/*/res/values/*.xml' 'common/src/*/res/values/*.xml'
+  ```
+
+- `lintVital` treats `MissingTranslation` as fatal, so a release build is expected to fail until the translation pass. Test with debug builds and leave the check on.
+- Commit each change on its own. Push only when the owner says so.
+
+## Work
+
+Order is by what the person installing the app gains, then by risk.
+
+### A. Corrections
+
+| # | Work | Status |
+| --- | --- | --- |
+| A1 | Online lookups off in the shipped defaults, kept out of the defaults exporter, and pinned by a test | to do |
+| A2 | Tell the user where an online lookup would help and let them turn it on there (shortcut names and covers, track details) | to do |
+| A3 | Language splits off in both Play bundles, so the in-app language picker always finds its strings | to do |
+| A4 | Guide on the phone and first-run hints on the watch describe the mapping that ships | to do |
+| A5 | No text under 10 sp on the watch, and mini buttons with a 48 dp touch target | to do |
+| A6 | Unit tests on GitHub for every push | to do |
+
+### B. First minutes
+
+| # | Work | Status |
+| --- | --- | --- |
+| B1 | Expressive as the first layout | to do |
+| B2 | Generated actions: the watch's real buttons, the players installed on the phone, nothing personal | to do |
+| B3 | A setup check on the phone that ends with music showing on the watch. Not a tutorial | to do |
+| B4 | Permissions asked in context, with the reason; the phone opens on a screen that explains itself | to do |
+
+### C. Battery
+
+| # | Work | Status |
+| --- | --- | --- |
+| C1 | The watch tells the phone when one of its screens is visible; with none, only the state and the playing cover travel | to do |
+| C2 | Compact preference sync | to do |
+| C3 | Shortcut icon on the watch face stops moving while the music is paused | to do |
+| C4 | Animations respect battery saver and "remove animations" | to do |
+| C5 | The phone reacts to volume settings, not to every system setting | to do |
+
+### D. Size and opening time
+
+| # | Work | Status |
+| --- | --- | --- |
+| D1 | About 12 font families on the watch, the rest sent by the phone when a theme uses them | to do |
+| D2 | A Baseline Profile of the app itself (needs a device run) | to do |
+
+### E. Larger pieces
+
+| # | Work | Status |
+| --- | --- | --- |
+| E1 | "Check my music apps" screen (`streaming-app-interop.md`, 6.5) | to do |
+| E2 | Double pinch redesign (`double-pinch-improvement-notes.md`) | to do, three open decisions there |
+| E3 | Watch target API 36, with an ambient variant for every screen that stays visible | to do |
+
+### F. Before the launch
+
+| # | Work | Status |
+| --- | --- | --- |
+| F1 | Translation pass over the 44 locales | last |
+| F2 | Wear review checklist (below) on a 192 dp and a 227 dp round screen | last |
+| F3 | Privacy policy, Data safety form and store texts match the shipped behaviour | last |
+
+## What the review found
+
+Each entry says how it was established. "Read" means the code or resource was read; "bundle" means the built 4.4.4 APK or AAB was inspected; "estimate" is arithmetic, not a measurement.
+
+### Shipped defaults
+
+A fresh install imports `mobile/src/main/res/raw/default_config.json` (`GlobalActionConfig.seedBundledDefaultConfig` calls `ConfigBackup.import`), which writes every preference in the file. The file was the author's own setup, from the time the app was a personal sideload.
+
+- **Two online lookups are on, and the policy says they are off** (read). `metadata_lookup_enabled` and `streaming_shortcut_artwork` have been `true` in that file since `2098ce9a` (4.0). The code default is `false`, and so are the published policy, `play-console-data-safety.md` and the README. Reach is limited: MusicBrainz is asked only while the Metadata face is on the watch, and the shortcut lookup needs a saved link. The shortcut switch also lets the watch's shortcut screen list a YouTube playlist's songs without asking.
+- **The first watch screen has no visible control** (read). The face is Studio with player controls, internal progress, edge progress, mini buttons and the Up Next pill all off, so only the cover, the texts and the clock are drawn. Its artist line is 8 sp.
+- **The mapping is personal** (read). The menu lists YouTube Music, Spotify, Retro Music and YouTube whether or not they are installed. No physical button is assigned, although `DefaultConfigGenerator` can read the watch's real buttons and the installed players. The generator only runs when the import fails.
+- **The guide and the hints describe the generator's old mapping** (read). The guide says left plays or pauses and top and bottom change the volume; the file has previous, queue and lyrics there. The hints say swipe up opens the actions menu; it opens the progress screen. The guide also mentions four quick panel slots; there are three.
+- `auto_start_mode` is `SHOW_ICON` (code default off) and `wear_quick_panel_source` is `session` (code default manual), so the notification listener stays bound and playback on the phone always starts the watch service. That is what a customer expects from a watch remote, which is why C1 makes it cheap instead of turning it off.
+- The file is 462 KB with 4,057 preference entries, 45 of them not scoped to a face.
+
+### First run on the phone
+
+`MainActivity` asks for the notification permission in `onCreate` with no explanation, opens the notification access dialog in the first `onResume`, can show an "install the watch app" dialog a few seconds later, and lands on the Controls tab, which is a button mapping editor. Nothing checks the whole chain (access granted, watch app present, music seen on the watch). Sideloaded installs on Android 13 and later also meet "Restricted setting" when granting notification access, and the app never mentions it. On the watch, the notification permission request appears at the same moment as the five pages of hints.
+
+### Language on Play installs
+
+Both 4.4.4 bundles have an empty `SplitsConfig` (bundle), which means Play delivers only the device's languages. The app has its own picker with 45 languages, and the watch applies the choice with `createConfigurationContext` (`WatchLanguage.kt`). A language that is not one of the device's languages has no strings installed, so it falls back to English. Not seen on a device. Turning the split off costs at most 4.24 MB compressed on the phone and 0.58 MB on the watch.
+
+### Battery
+
+What earlier investigations measured still holds: CPU during playback was 0.4% on the phone and 0.2% on the watch over 4 minutes, and pictures were 89% of what the app sent (`watch-sync-battery-investigation.md`). Battery itself was never measured on either device.
+
+- **Nothing checks whether anyone is looking** (read). On every track change the phone sends the queue with its thumbnails (urgent), up to four neighbouring covers, the backdrop when a face uses one, and the state with its cover. `MESSAGE_WATCH_OPENED` and `MESSAGE_WATCH_CLOSED` only feed the notification lifetime. The watch knows when a screen is visible (`PositionViewers`) and since 4.4.4 it does not even decode those pictures with the screen off.
+- **Preference sync is about 80 KB per phone process start and per edit** (estimate over the shipped defaults: 26 to 29 KB as a message, 52 to 57 KB as a DataItem). Compressed it is about 5.5 KB per transport, and about 2.5 KB with the active scope only.
+- **The shortcut icon on the watch face keeps its equalizer moving while paused** (read): `WatchMusicService` always sets the animated icon, and the pause hold is 30 minutes by default.
+- **No check of battery saver or of the system's animation scale** exists in the app's own frame loops (read).
+- The volume observer is registered on all of `Settings.System`, so any system setting change costs binder calls on the main thread.
+- `FileLogger` writes every level in release on both devices and flushes on the main looper.
+- The phone's `Application.onCreate` does everything on the main thread at every process start, including two full scans of the preferences.
+- `GlanceableSurfaces` asks for Tile and complication updates without knowing whether they are in use.
+
+### Size
+
+| Artifact (4.4.4, GitHub) | Total | Fonts |
+| --- | --- | --- |
+| Watch APK | 47.65 MB | 42.81 MB (90%) |
+| Phone APK | 59.21 MB | 42.81 MB (72%) |
+
+125 font files, stored uncompressed on purpose (see `memory-investigation.md`). The ten largest are 19.4 MB. In the Play bundles they are 20.72 MB compressed of 28.70 MB (watch) and 36.28 MB (phone). Only one imported font can travel to the watch today (`UserFontContract`, 2 MB cap), and that path is the starting point for D1.
+
+Only library rules are in the shipped baseline profile (9.8 KB on the watch, 3.5 KB on the phone).
+
+### Wear review risks
+
+Play rejected 4.2 (WO-V15, WO-V16) and 4.4.2 (WO-V8). Still open against the [Wear app quality guidelines](https://developer.android.com/docs/quality-guidelines/wear-app-quality):
+
+- **WO-V14, font sizes:** the minimum is 10 sp for secondary text and 12 sp for essential text. `CuratedPlayerFaces.kt` draws the artist at 8 sp on Studio, Poster, Aurora, Vinyl, Halo and Eclipse and at 9 sp on Spectrum; `MetadataFace.kt` has 9 sp rows; the first-run hints use 10 and 11 sp.
+- **WO-V2, touch targets:** 48 × 48 dp. The mini buttons are 46 × 38 dp (`wear/src/main/res/values/dimens.xml`).
+- Only the player and the lyrics screens handle ambient mode. The queue, menu, volume, progress, shortcut, face picker and pinch calibration screens do not.
+
+### Code health
+
+About 159,000 lines of Kotlin. The largest files are `WatchPreviewView.kt` (15,745 lines), the watch's `MainActivity.kt` (9,859), `WatchFacePrefsFragment.kt` (5,976) and `MusicService.kt` (5,025). `wearutils` has 62 Java files, 18 of them unused. No workflow runs the Gradle tests.
+
+## Looked at and left out
+
+- **Another language or framework.** The app is Kotlin and Compose for Wear OS exists only in Kotlin. Flutter and React Native add an engine and still need native code for Tiles, media sessions and the Data Layer. C++ or Rust would speed up the processor, which is not where the cost is.
+- **Modernization** (owner's decision): kapt to KSP, `wearutils` in Kotlin, a shared face renderer. Note for later: kapt does not work with the Kotlin support built into AGP 9, and AGP 10 removes the way to opt out of it.
+- **Wear Widgets** (Wear OS 7). Tiles stay supported; there is no reason to move for 5.0.
+- **Measuring battery on the devices first.** Offered as the first battery step and not chosen. Without it, the gain of C1 and C2 can be stated in bytes and wake-ups, not in battery percentage.
+
+## Dates and platform rules for 2027
+
+- **2027-02-15:** memory, bitmap and code metrics may start to affect visibility on Play ([Android vitals](https://developer.android.com/topic/performance/vitals)). The code rule starts at 10 MB of DEX; the phone app has about 8.5 MB.
+- **Target API on Play:** since 2026-08-31, API 36 for phones and API 35 for Wear OS ([policy](https://support.google.com/googleplay/android-developer/answer/11926878?hl=en)). API 37 in August 2027 comes from secondary reporting only. No 2027 date was found for Wear OS.
+- **Watch target 36:** on Wear OS 6 and later, an app that targets 36 stays visible in always-on mode on every screen ([always-on apps](https://developer.android.com/training/wearables/always-on)). The guide also asks apps not to shift their own pixels, which the player does today.
+- **Android 17 background audio:** `AudioManager` volume calls from the background can be ignored silently ([change](https://developer.android.com/about/versions/17/changes/bg-audio)). The app changes volume through `MediaController`, so it is probably unaffected; test with `adb shell cmd audio set-enable-hardening enable` before raising the phone's target.
+
+## Not verified
+
+- Battery use on either device, opening time and always-on behaviour. The always-on display of the test watch is off.
+- The language fallback on a real Play install.
+- The preference sync sizes on the link (they are arithmetic over the shipped defaults).
