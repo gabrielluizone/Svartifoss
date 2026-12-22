@@ -2405,7 +2405,6 @@
     <string name="hand_gestures_hint_unsupported">Jam tangan ini tidak mendukung gestur tangan, jadi tindakan yang ditetapkan di sini tidak akan pernah dijalankan.</string>
     <string name="hand_gestures_hint_disabled">Gestur tangan dimatikan di jam tangan ini. Aktifkan di Pengaturan \u2192 Gestur, pada jam tangan itu sendiri.</string>
     <string name="hand_gestures_hint_ready">Siap di jam tangan ini: cubit dua kali saat pemutar Svartifoss terbuka.</string>
-    <string name="hand_gesture_how_it_works">Cubit ibu jari dan telunjuk Anda bersamaan dua kali dengan cepat sambil pergelangan tangan terangkat. Wear OS menyebutnya tindakan utama, jadi jam tangan dari produsen lain mungkin menggunakan gestur tangan setaranya sendiri.\n\nIni hanya berjalan saat pemutar Svartifoss terbuka di jam tangan dan layar menyala \u2014 bukan dari tampilan jam, bukan di atas antrean atau menu, dan bukan pada layar selalu aktif. Tindakan yang dijalankan adalah tindakan yang ditetapkan untuk status pemutaran saat ini, jadi atur di kedua halaman Kontrol agar berfungsi dalam kedua keadaan.\n\nGestur juga harus diaktifkan di Pengaturan \u2192 Gestur milik jam tangan.</string>
     <string name="double_pinch">Cubitan ganda</string>
     <string name="icon_selection_search_hint">Cari ikon</string>
     <string name="icon_selection_search_empty">Tidak ada ikon yang cocok dengan pencarian Anda</string>

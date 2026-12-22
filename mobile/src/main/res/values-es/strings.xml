@@ -2409,7 +2409,6 @@
     <string name="hand_gestures_hint_unsupported">Este reloj no admite gestos de mano, por lo que una acción asignada aquí nunca se ejecutará.</string>
     <string name="hand_gestures_hint_disabled">Los gestos de mano están desactivados en este reloj. Actívalos en Ajustes \u2192 Gestos, en el propio reloj.</string>
     <string name="hand_gestures_hint_ready">Listo en este reloj: haz dos pellizcos mientras el reproductor de Svartifoss está abierto.</string>
-    <string name="hand_gesture_how_it_works">Junta rápidamente el pulgar y el índice dos veces con la muñeca levantada. Wear OS llama a esto la acción principal, así que un reloj de otro fabricante puede usar su propio gesto de mano equivalente.\n\nSolo funciona mientras el reproductor de Svartifoss está abierto en el reloj y la pantalla está encendida \u2014 no desde la esfera, no sobre la cola o el menú y no en la pantalla siempre activa. La acción que se ejecuta es la configurada para el estado en el que esté la reproducción en ese momento, así que configúrala en ambas páginas de Controles para que funcione en los dos estados.\n\nEl gesto también debe estar activado en los propios Ajustes \u2192 Gestos del reloj.</string>
     <string name="double_pinch">Doble pellizco</string>
     <string name="icon_selection_search_hint">Buscar iconos</string>
     <string name="icon_selection_search_empty">Ningún icono coincide con tu búsqueda</string>

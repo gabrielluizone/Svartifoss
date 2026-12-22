@@ -2410,7 +2410,6 @@
     <string name="hand_gestures_hint_unsupported">Dit horloge ondersteunt geen handgebaren, dus een hier toegewezen actie zal nooit worden uitgevoerd.</string>
     <string name="hand_gestures_hint_disabled">Handgebaren zijn op dit horloge uitgeschakeld. Schakel ze op het horloge zelf in via Instellingen \u2192 Gebaren.</string>
     <string name="hand_gestures_hint_ready">Klaar op dit horloge: knijp twee keer terwijl de Svartifoss-speler is geopend.</string>
-    <string name="hand_gesture_how_it_works">Knijp je duim en wijsvinger snel twee keer samen met je pols omhoog. Wear OS noemt dit de primaire actie, dus een horloge van een andere fabrikant kan een eigen gelijkwaardig handgebaar gebruiken.\n\nHet werkt alleen terwijl de Svartifoss-speler op het horloge is geopend en het scherm aan staat \u2014 niet vanaf de wijzerplaat, niet boven de wachtrij of het menu en niet op het always-on-scherm. De actie die wordt uitgevoerd is degene die is ingesteld voor de huidige afspeelstatus, dus stel deze op beide pagina’s met Bediening in om in beide situaties te werken.\n\nHet gebaar moet ook zijn ingeschakeld in Instellingen \u2192 Gebaren op het horloge zelf.</string>
     <string name="double_pinch">Dubbele knijpbeweging</string>
     <string name="icon_selection_search_hint">Pictogrammen zoeken</string>
     <string name="icon_selection_search_empty">Geen pictogrammen komen overeen met je zoekopdracht</string>

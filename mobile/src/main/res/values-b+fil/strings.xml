@@ -2450,7 +2450,6 @@ Tuwing pina-vibrate ng Vibration Center ang relo, magpapakita ang Svartifoss ng 
     <string name="hand_gestures_hint_unsupported">Hindi sinusuportahan ng relong ito ang mga hand gesture, kaya hindi kailanman tatakbo ang action na itinalaga rito.</string>
     <string name="hand_gestures_hint_disabled">Naka-off ang mga hand gesture sa relong ito. I-on ang mga ito sa Settings \u2192 Gestures, sa mismong relo.</string>
     <string name="hand_gestures_hint_ready">Handa sa relong ito: mag-pinch nang dalawang beses habang bukas ang Svartifoss player.</string>
-    <string name="hand_gesture_how_it_works">I-pinch nang magkasama ang hinlalaki at hintuturo nang dalawang beses, mabilis, habang nakataas ang pulsuhan. Tinatawag ito ng Wear OS na primary action, kaya maaaring gumamit ang relo ng ibang maker ng sarili nitong katumbas na hand gesture.\n\nGumagana lang ito habang bukas ang Svartifoss player sa relo at naka-on ang screen \u2014 hindi mula sa watch face, hindi sa ibabaw ng queue o menu, at hindi sa always-on display. Ang tatakbong action ay iyong nakatakda para sa kasalukuyang playback state, kaya itakda ito sa parehong Controls page para gumana sa alinmang state.\n\nKailangan ding naka-on ang gesture sa sariling Settings \u2192 Gestures ng relo.</string>
     <string name="double_pinch">Dobleng pinch</string>
     <string name="icon_selection_search_hint">Maghanap ng mga icon</string>
     <string name="icon_selection_search_empty">Walang icon na tumutugma sa search mo</string>

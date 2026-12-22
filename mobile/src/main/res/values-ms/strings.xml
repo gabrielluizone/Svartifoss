@@ -2422,7 +2422,6 @@
     <string name="hand_gestures_hint_unsupported">Jam tangan ini tidak menyokong gerak isyarat tangan, jadi tindakan yang ditetapkan di sini tidak akan pernah dijalankan.</string>
     <string name="hand_gestures_hint_disabled">Gerak isyarat tangan dimatikan pada jam tangan ini. Hidupkannya dalam Tetapan \u2192 Gerak isyarat, pada jam tangan itu sendiri.</string>
     <string name="hand_gestures_hint_ready">Sedia pada jam tangan ini: cubit dua kali semasa pemain Svartifoss dibuka.</string>
-    <string name="hand_gesture_how_it_works">Cubit ibu jari dan jari telunjuk anda bersama-sama dua kali dengan pantas sambil pergelangan tangan diangkat. Wear OS memanggilnya tindakan utama, jadi jam tangan daripada pengeluar lain mungkin menggunakan gerak isyarat tangan yang setara.\n\nIa hanya berjalan semasa pemain Svartifoss dibuka pada jam tangan dan skrin menyala \u2014 bukan dari muka jam, bukan di atas baris gilir atau menu, dan bukan pada paparan sentiasa hidup. Tindakan yang dijalankan ialah tindakan yang ditetapkan untuk keadaan main balik semasa, jadi tetapkannya pada kedua-dua halaman Kawalan supaya berfungsi dalam kedua-dua keadaan.\n\nGerak isyarat itu juga mesti dihidupkan dalam Tetapan \u2192 Gerak isyarat pada jam tangan.</string>
     <string name="double_pinch">Cubitan ganda</string>
     <string name="icon_selection_search_hint">Cari ikon</string>
     <string name="icon_selection_search_empty">Tidak ada ikon yang sepadan dengan carian anda</string>

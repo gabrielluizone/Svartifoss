@@ -266,7 +266,6 @@
     <string name="hand_gestures_hint_unsupported">Este relógio não tem suporte a gestos com a mão, então a ação definida aqui nunca vai ser executada.</string>
     <string name="hand_gestures_hint_disabled">Os gestos com a mão estão desativados neste relógio. Ative-os em Configurações \u2192 Gestos, no próprio relógio.</string>
     <string name="hand_gestures_hint_ready">Pronto neste relógio: faça a pinça duas vezes com o player do Svartifoss aberto.</string>
-    <string name="hand_gesture_how_it_works">Toque o polegar no indicador duas vezes, rapidamente, com o pulso levantado. O Wear OS chama isso de ação principal, então um relógio de outra marca pode usar o gesto equivalente dele.\n\nSó funciona com o player do Svartifoss aberto no relógio e a tela ligada \u2014 não pelo mostrador, não sobre a fila ou o menu, e não na tela sempre ativa. A ação executada é a definida para o estado em que a reprodução estiver no momento, então defina nas duas páginas de Controles para funcionar dos dois jeitos.\n\nO gesto também precisa estar ativado em Configurações \u2192 Gestos, no próprio relógio.</string>
     <string name="double_pinch">Pinça dupla</string>
 
     <string name="screen_buttons">MINI BOTÕES</string>

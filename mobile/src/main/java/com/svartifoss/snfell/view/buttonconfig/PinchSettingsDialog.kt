@@ -11,6 +11,7 @@ import android.view.View
 import android.view.ViewGroup
 import android.view.WindowManager
 import android.widget.SeekBar
+import android.widget.TextView
 import androidx.core.content.ContextCompat
 import androidx.core.view.doOnLayout
 import androidx.core.view.isVisible
@@ -27,7 +28,9 @@ import com.svartifoss.snfell.common.CommPaths
 import com.svartifoss.snfell.common.MiscPreferences
 import com.svartifoss.snfell.common.PinchCalibration
 import com.svartifoss.snfell.common.PinchDetectorSettings
+import com.svartifoss.snfell.common.PinchMode
 import com.svartifoss.snfell.common.PinchPreferences
+import com.svartifoss.snfell.common.PinchScope
 import com.svartifoss.snfell.databinding.ItemPinchSliderBinding
 import com.svartifoss.snfell.databinding.PopupPinchSettingsBinding
 import com.svartifoss.snfell.view.LyraAccent
@@ -44,7 +47,8 @@ class PinchSettingsDialog : DialogFragment() {
     private lateinit var prefs: SharedPreferences
     private var viewBinding: PopupPinchSettingsBinding? = null
     private val binding get() = viewBinding!!
-    private var experimental = false
+    private var mode = PinchMode.NATIVE
+    private var scope = PinchScope.SCREEN
     private var advanced = false
     private var settings = PinchDetectorSettings()
     private var openRequest: Job? = null
@@ -63,8 +67,10 @@ class PinchSettingsDialog : DialogFragment() {
         super.onCreate(state)
         setStyle(STYLE_NO_TITLE, R.style.AppTheme_Dialog_Short)
         prefs = PreferenceManager.getDefaultSharedPreferences(requireContext())
-        experimental = state?.getBoolean("experimental")
-                ?: (Preferences.getString(prefs, MiscPreferences.WEAR_HAND_GESTURE_MODE) == "experimental")
+        mode = PinchMode.parse(state?.getString("mode")
+                ?: Preferences.getString(prefs, MiscPreferences.WEAR_HAND_GESTURE_MODE))
+        scope = PinchScope.parse(state?.getString("scope")
+                ?: Preferences.getString(prefs, MiscPreferences.WEAR_PINCH_SCOPE))
         advanced = state?.getBoolean("advanced") ?: false
         val stored = PinchPreferences.readSettings(prefs)
         settings = PinchDetectorSettings(
@@ -83,10 +89,31 @@ class PinchSettingsDialog : DialogFragment() {
         super.onViewCreated(view, state)
         // This surface owns complete foreground/background pairs, including its selected modes.
         binding.root.setTag(R.id.tag_handles_accent_locally, true)
-        binding.modeGroup.check(if (experimental) R.id.experimental_mode else R.id.native_mode)
+        binding.modeGroup.check(when (mode) {
+            PinchMode.NATIVE -> R.id.native_mode
+            PinchMode.EXPERIMENTAL -> R.id.experimental_mode
+            PinchMode.COMBINED -> R.id.combined_mode
+        })
         binding.modeGroup.setOnCheckedChangeListener { _, id ->
-            experimental = id == R.id.experimental_mode
-            renderMode()
+            mode = when (id) {
+                R.id.experimental_mode -> PinchMode.EXPERIMENTAL
+                R.id.combined_mode -> PinchMode.COMBINED
+                else -> PinchMode.NATIVE
+            }
+            renderChoices()
+        }
+        binding.scopeGroup.check(when (scope) {
+            PinchScope.PLAYER -> R.id.scope_player
+            PinchScope.SCREEN -> R.id.scope_screen
+            PinchScope.ALWAYS -> R.id.scope_always
+        })
+        binding.scopeGroup.setOnCheckedChangeListener { _, id ->
+            scope = when (id) {
+                R.id.scope_player -> PinchScope.PLAYER
+                R.id.scope_always -> PinchScope.ALWAYS
+                else -> PinchScope.SCREEN
+            }
+            renderChoices()
         }
         bindSlider(binding.sensitivity, R.string.pinch_sensitivity_label, R.string.pinch_sensitivity_help,
                 R.string.pinch_value_percent, 50, 200, settings.sensitivityPercent) {
@@ -101,10 +128,14 @@ class PinchSettingsDialog : DialogFragment() {
             settings = settings.copy(cooldownMs = it)
         }
         binding.advancedButton.setOnClickListener { advanced = !advanced; renderAdvanced() }
-        binding.calibrateButton.setOnClickListener { openCalibration() }
+        // The same screen of the watch: it tests its own detector too, calibrated or not.
+        binding.calibrateButton.setOnClickListener {
+            openOnWatch(binding.calibrateButton, binding.connectionStatus)
+        }
+        binding.testButton.setOnClickListener { openOnWatch(binding.testButton, binding.testStatus) }
         binding.cancelButton.setOnClickListener { dismiss() }
         binding.saveButton.setOnClickListener { saveSettings() }
-        renderMode()
+        renderChoices()
         renderAdvanced()
         updateProfileState()
     }
@@ -129,10 +160,21 @@ class PinchSettingsDialog : DialogFragment() {
         })
     }
 
-    private fun renderMode() {
-        binding.experimentalContent.isVisible = experimental
-        binding.modeDescription.setText(if (experimental) R.string.pinch_experimental_description
-                else R.string.pinch_native_description)
+    private fun renderChoices() {
+        binding.nativeContent.isVisible = !mode.usesCalibration
+        binding.experimentalContent.isVisible = mode.usesCalibration
+        binding.modeDescription.setText(when (mode) {
+            PinchMode.NATIVE -> R.string.pinch_native_description
+            PinchMode.EXPERIMENTAL -> R.string.pinch_experimental_description
+            PinchMode.COMBINED -> R.string.pinch_combined_description
+        })
+        binding.scopeDescription.setText(when {
+            scope == PinchScope.PLAYER -> R.string.pinch_scope_player_description
+            // The other two promise more than this detector can do by itself.
+            mode == PinchMode.EXPERIMENTAL -> R.string.pinch_scope_experimental_description
+            scope == PinchScope.ALWAYS -> R.string.pinch_scope_always_description
+            else -> R.string.pinch_scope_screen_description
+        })
         updateColors()
         fitWindowHeight()
     }
@@ -144,9 +186,13 @@ class PinchSettingsDialog : DialogFragment() {
     }
 
     private fun updateProfileState() {
-        val calibrated = PinchCalibration.decode(
-                Preferences.getString(prefs, MiscPreferences.WEAR_PINCH_CALIBRATION)) != null
-        binding.profileState.setText(if (calibrated) R.string.pinch_profile_saved else R.string.pinch_profile_missing)
+        val stored = Preferences.getString(prefs, MiscPreferences.WEAR_PINCH_CALIBRATION)
+        val calibrated = PinchCalibration.decode(stored) != null
+        binding.profileState.setText(when {
+            calibrated -> R.string.pinch_profile_saved
+            PinchCalibration.isOutdated(stored) -> R.string.pinch_profile_outdated
+            else -> R.string.pinch_profile_missing
+        })
         binding.calibrateButton.setText(if (calibrated) R.string.pinch_recalibrate_watch else R.string.pinch_calibrate_watch)
     }
 
@@ -170,12 +216,14 @@ class PinchSettingsDialog : DialogFragment() {
                     if (filled) text else readable, 32))
         }
         binding.betaBadge.styleAsBetaBadge()
+        button(binding.testButton)
         button(binding.calibrateButton)
         button(binding.advancedButton)
         button(binding.saveButton, filled = true)
         button(binding.cancelButton)
         binding.cancelButton.setTextColor(secondary)
-        listOf(binding.nativeMode, binding.experimentalMode).forEach { radio ->
+        listOf(binding.nativeMode, binding.experimentalMode, binding.combinedMode,
+                binding.scopePlayer, binding.scopeScreen, binding.scopeAlways).forEach { radio ->
             radio.setUseMaterialThemeColors(false)
             radio.buttonTintList = ColorStateList(arrayOf(intArrayOf(android.R.attr.state_checked), intArrayOf()),
                     intArrayOf(readable, secondary))
@@ -250,25 +298,26 @@ class PinchSettingsDialog : DialogFragment() {
     private fun dp(value: Int) = (value * resources.displayMetrics.density).toInt()
 
     /**
-     * Always saves. Experimental without a calibration used to be refused here by scrolling to the
-     * profile line - which, with the body unable to scroll, made Save look like it did nothing.
-     * Saving it is safe: the watch starts no detector until a valid profile exists, and starts it
-     * by itself the moment one is saved there, so there is no second trip back to this dialog.
+     * Always saves, also a mode that still needs a calibration: refusing it looked like a button
+     * that did nothing. The watch keeps its own detector until it has a calibration, and then
+     * starts the other by itself, so there is no second trip back to this dialog.
      */
     private fun saveSettings() {
         prefs.edit()
-                .putString(MiscPreferences.WEAR_HAND_GESTURE_MODE.key, if (experimental) "experimental" else "native")
+                .putString(MiscPreferences.WEAR_HAND_GESTURE_MODE.key, mode.value)
+                .putString(MiscPreferences.WEAR_PINCH_SCOPE.key, scope.value)
                 .also { PinchPreferences.writeSettings(it, settings) }
                 .apply()
         dismiss()
     }
 
-    private fun openCalibration() {
+    private fun openOnWatch(button: MaterialButton, status: TextView) {
         if (openRequest?.isActive == true) return
         val ctx = requireContext()
-        binding.calibrateButton.isEnabled = false
-        binding.connectionStatus.isVisible = true
-        binding.connectionStatus.setText(R.string.pinch_open_sending)
+        button.isEnabled = false
+        status.isVisible = true
+        status.setText(R.string.pinch_open_sending)
+        fitWindowHeight()
         openRequest = viewLifecycleOwner.lifecycleScope.launch {
             try {
                 withTimeout(8_000) {
@@ -278,13 +327,13 @@ class PinchSettingsDialog : DialogFragment() {
                     Wearable.getMessageClient(ctx).sendMessage(node.id,
                             CommPaths.MESSAGE_OPEN_PINCH_CALIBRATION, ByteArray(0)).await()
                 }
-                binding.connectionStatus.setText(R.string.pinch_open_sent)
+                status.setText(R.string.pinch_open_sent)
             } catch (e: CancellationException) {
-                if (e is kotlinx.coroutines.TimeoutCancellationException) binding.connectionStatus.setText(R.string.pinch_open_failed)
+                if (e is kotlinx.coroutines.TimeoutCancellationException) status.setText(R.string.pinch_open_failed)
                 else throw e
             } catch (_: Exception) {
-                binding.connectionStatus.setText(R.string.pinch_open_failed)
-            } finally { viewBinding?.calibrateButton?.isEnabled = true }
+                status.setText(R.string.pinch_open_failed)
+            } finally { button.isEnabled = true }
         }
     }
 
@@ -300,7 +349,8 @@ class PinchSettingsDialog : DialogFragment() {
     }
 
     override fun onSaveInstanceState(outState: Bundle) {
-        outState.putBoolean("experimental", experimental)
+        outState.putString("mode", mode.value)
+        outState.putString("scope", scope.value)
         outState.putBoolean("advanced", advanced)
         outState.putInt("sensitivity", settings.sensitivityPercent)
         outState.putInt("gap", settings.maxPinchGapMs)

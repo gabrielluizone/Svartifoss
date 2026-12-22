@@ -2421,7 +2421,6 @@
     <string name="hand_gestures_hint_unsupported">Þetta úr styður ekki handbendingar, þannig að aðgerð sem er úthlutað hér mun aldrei keyra.</string>
     <string name="hand_gestures_hint_disabled">Slökkt er á handbendingum á þessu úri. Kveiktu á þeim á úrinu sjálfu í Stillingar \u2192 Bendingar.</string>
     <string name="hand_gestures_hint_ready">Tilbúið á þessu úri: klíptu tvisvar meðan Svartifoss-spilarinn er opinn.</string>
-    <string name="hand_gesture_how_it_works">Klíptu þumli og vísifingri hratt saman tvisvar með úlnliðinn uppi. Wear OS kallar þetta aðalaðgerðina, þannig að úr frá öðrum framleiðanda gæti notað sína eigin sambærilegu handbendingu.\n\nHún virkar aðeins meðan Svartifoss-spilarinn er opinn á úrinu og skjárinn er kveiktur \u2014 ekki af úrskífunni, ekki yfir biðröðinni eða valmyndinni og ekki á sívakandi skjá. Aðgerðin sem keyrir er sú sem er stillt fyrir það ástand sem spilunin er í þá stundina, svo stilltu hana á báðum Stýringar-síðunum til að hún virki í báðum tilvikum.\n\nBendingin þarf einnig að vera virk í Stillingar \u2192 Bendingar á úrinu sjálfu.</string>
     <string name="double_pinch">Tvöfalt klíp</string>
     <string name="icon_selection_search_hint">Leita að táknum</string>
     <string name="icon_selection_search_empty">Engin tákn passa við leitina þína</string>

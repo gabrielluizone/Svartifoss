@@ -40,7 +40,6 @@
     <string name="hand_gestures_hint_unsupported">ఈ వాచ్ హ్యాండ్ జెస్చర్‌లను మద్దతు ఇవ్వదు, కాబట్టి ఇక్కడ కేటాయించిన యాక్షన్ ఎప్పుడూ నడవదు.</string>
     <string name="hand_gestures_hint_disabled">ఈ వాచ్‌లో హ్యాండ్ జెస్చర్‌లు ఆఫ్‌లో ఉన్నాయి. వాచ్‌లోనే Settings \u2192 Gestures కు వెళ్లి వాటిని ఆన్ చేయండి.</string>
     <string name="hand_gestures_hint_ready">ఈ వాచ్‌లో సిద్ధంగా ఉంది: Svartifoss ప్లేయర్ తెరిచి ఉన్నప్పుడు రెండుసార్లు పించ్ చేయండి.</string>
-    <string name="hand_gesture_how_it_works">మీ మణికట్టును పైకి ఎత్తి, బొటనవేలు మరియు చూపుడు వేలిని త్వరగా రెండుసార్లు కలిపి పించ్ చేయండి. Wear OS దీనిని primary action అంటుంది, కాబట్టి మరొక తయారీదారు వాచ్ దానికి సమానమైన వేరే హ్యాండ్ జెస్చర్‌ను ఉపయోగించవచ్చు.\n\nవాచ్‌లో Svartifoss ప్లేయర్ తెరిచి ఉండి స్క్రీన్ ఆన్‌లో ఉన్నప్పుడు మాత్రమే ఇది పనిచేస్తుంది \u2014 వాచ్ ఫేస్ నుంచి కాదు, క్యూ లేదా మెనూ మీద కాదు, always-on display మీద కూడా కాదు. ప్రస్తుతం playback ఏ స్థితిలో ఉందో దానికి సెట్ చేసిన యాక్షన్ నడుస్తుంది; రెండు స్థితుల్లో పనిచేయాలంటే రెండు Controls పేజీల్లోనూ దాన్ని సెట్ చేయండి.\n\nవాచ్ స్వంత Settings \u2192 Gestures లో కూడా ఈ జెస్చర్ ఆన్‌లో ఉండాలి.</string>
     <string name="double_pinch">డబుల్ పించ్</string>
     <string name="icon_selection_search_hint">ఐకాన్‌లను వెతకండి</string>
     <string name="icon_selection_search_empty">మీ సెర్చ్‌కు సరిపోలే ఐకాన్‌లు లేవు</string>

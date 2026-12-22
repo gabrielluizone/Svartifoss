@@ -2437,7 +2437,6 @@
     <string name="hand_gestures_hint_unsupported">Tieto hodinky nepodporujú gestá rúk, takže akcia priradená tu sa nikdy nespustí.</string>
     <string name="hand_gestures_hint_disabled">Gestá rúk sú na týchto hodinkách vypnuté. Zapnite ich priamo v hodinkách v Nastaveniach \u2192 Gestá.</string>
     <string name="hand_gestures_hint_ready">Pripravené na týchto hodinkách: pri otvorenom prehrávači Svartifoss dvakrát spojte prsty.</string>
-    <string name="hand_gesture_how_it_works">So zdvihnutým zápästím dvakrát rýchlo spojte palec a ukazovák. Wear OS tomu hovorí primárna akcia, takže hodinky iného výrobcu môžu používať vlastné ekvivalentné gesto ruky.\n\nFunguje iba vtedy, keď je na hodinkách otvorený prehrávač Svartifoss a displej je zapnutý \u2014 nie z ciferníka, nie nad radom alebo ponukou a nie na stále zapnutom displeji. Spustí sa akcia nastavená pre aktuálny stav prehrávania, takže ju nastavte na oboch stránkach Ovládanie, aby fungovala v oboch stavoch.\n\nGesto musí byť zapnuté aj priamo v hodinkách v Nastaveniach \u2192 Gestá.</string>
     <string name="double_pinch">Dvojité sevření</string>
     <string name="icon_selection_search_hint">Hľadať ikony</string>
     <string name="icon_selection_search_empty">Vášmu vyhľadávaniu nezodpovedajú žiadne ikony</string>

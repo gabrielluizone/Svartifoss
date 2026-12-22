@@ -2422,7 +2422,6 @@
     <string name="hand_gestures_hint_unsupported">この時計はハンドジェスチャーに対応していないため、ここに割り当てたアクションは実行されません。</string>
     <string name="hand_gestures_hint_disabled">この時計ではハンドジェスチャーがオフになっています。時計本体の「設定 \u2192 ジェスチャー」でオンにしてください。</string>
     <string name="hand_gestures_hint_ready">この時計で使用可能：Svartifoss プレーヤーを開いた状態で2回ピンチしてください。</string>
-    <string name="hand_gesture_how_it_works">手首を上げた状態で、親指と人差し指を素早く2回つまみ合わせます。Wear OS ではこれをプライマリアクションと呼ぶため、別メーカーの時計では独自の同等ハンドジェスチャーを使用する場合があります。\n\nこの操作が動作するのは、時計で Svartifoss プレーヤーが開いていて画面が点灯している間だけです \u2014 ウォッチフェイスから、キューやメニューの上から、または常時表示画面からは動作しません。実行されるアクションは現在の再生状態に設定されているものなので、どちらの状態でも動作させるには両方の「コントロール」ページで設定してください。\n\nジェスチャーは時計本体の「設定 \u2192 ジェスチャー」でもオンにする必要があります。</string>
     <string name="double_pinch">ダブルピンチ</string>
     <string name="icon_selection_search_hint">アイコンを検索</string>
     <string name="icon_selection_search_empty">検索に一致するアイコンはありません</string>

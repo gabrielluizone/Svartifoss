@@ -2432,7 +2432,6 @@
     <string name="hand_gestures_hint_unsupported">השעון הזה אינו תומך במחוות יד, ולכן פעולה שתוקצה כאן לעולם לא תפעל.</string>
     <string name="hand_gestures_hint_disabled">מחוות היד כבויות בשעון הזה. הפעל אותן בשעון עצמו דרך הגדרות \u2192 מחוות.</string>
     <string name="hand_gestures_hint_ready">מוכן בשעון הזה: צבוט פעמיים כשנגן Svartifoss פתוח.</string>
-    <string name="hand_gesture_how_it_works">צבוט במהירות את האגודל והאצבע המורה פעמיים כשהפרק מורם. Wear OS קורא לזה הפעולה הראשית, ולכן שעון של יצרן אחר עשוי להשתמש במחוות יד מקבילה משלו.\n\nהמחווה פועלת רק כאשר נגן Svartifoss פתוח בשעון והמסך דולק \u2014 לא מפני השעון, לא מעל תור ההשמעה או התפריט, ולא בתצוגה הפעילה תמיד. הפעולה שמופעלת היא זו שהוגדרה למצב ההשמעה הנוכחי, לכן הגדר אותה בשני דפי הפקדים כדי שתפעל בשני המצבים.\n\nיש להפעיל את המחווה גם דרך הגדרות \u2192 מחוות בשעון עצמו.</string>
     <string name="double_pinch">צביטה כפולה</string>
     <string name="icon_selection_search_hint">חיפוש סמלים</string>
     <string name="icon_selection_search_empty">אין סמלים שתואמים לחיפוש שלך</string>

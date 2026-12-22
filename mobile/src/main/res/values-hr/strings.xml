@@ -2432,7 +2432,6 @@
     <string name="hand_gestures_hint_unsupported">Ovaj sat ne podržava geste rukom, pa se radnja dodijeljena ovdje nikada neće izvršiti.</string>
     <string name="hand_gestures_hint_disabled">Geste rukom isključene su na ovom satu. Uključite ih na samom satu u Postavke \u2192 Geste.</string>
     <string name="hand_gestures_hint_ready">Spremno na ovom satu: dvaput spojite prste dok je reproduktor Svartifoss otvoren.</string>
-    <string name="hand_gesture_how_it_works">Brzo dvaput spojite palac i kažiprst uz podignuto zapešće. Wear OS to naziva primarnom radnjom, pa sat drugog proizvođača može koristiti vlastitu odgovarajuću gestu rukom.\n\nRadi samo dok je reproduktor Svartifoss otvoren na satu i zaslon uključen \u2014 ne s brojčanika sata, ne preko reda čekanja ili izbornika i ne na uvijek uključenom zaslonu. Izvršava se radnja postavljena za trenutačno stanje reprodukcije, pa je postavite na obje stranice Kontrole kako bi radila u oba slučaja.\n\nGesta također mora biti uključena u vlastitim postavkama sata: Postavke \u2192 Geste.</string>
     <string name="double_pinch">Dvostruki stisak</string>
     <string name="icon_selection_search_hint">Pretraži ikone</string>
     <string name="icon_selection_search_empty">Nijedna ikona ne odgovara vašem pretraživanju</string>

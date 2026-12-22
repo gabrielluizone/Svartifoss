@@ -40,7 +40,6 @@
     <string name="hand_gestures_hint_unsupported">ئەم کاتژمێرە ئاماژەکانی دەست پشتگیری ناکات، بۆیە کردارێک کە لێرە دیاری کراوە هەرگیز کار ناکات.</string>
     <string name="hand_gestures_hint_disabled">ئاماژەکانی دەست لەم کاتژمێرە ناچالاکن. لەسەر خودی کاتژمێر لە Settings \u2192 Gestures چالاکیان بکە.</string>
     <string name="hand_gestures_hint_ready">لەم کاتژمێرە ئامادەیە: کاتێک پڵەیەری Svartifoss کراوەتەوە دووجار pinch بکە.</string>
-    <string name="hand_gesture_how_it_works">مچەکت بەرز بکە و پەنجە گەورە و پەنجە ئیشارەکەت دووجار بە خێرایی لەیەک نزیک بکەرەوە. Wear OS ئەمە بە primary action ناودەبات، بۆیە کاتژمێرێکی دروستکەری تر ڕەنگە ئاماژەی دەستی هاوتای خۆی بەکاربهێنێت.\n\nتەنها کاتێک کاردەکات کە پڵەیەری Svartifoss لەسەر کاتژمێر کراوەتەوە و شاشەکە چالاکە \u2014 نە لە ڕووی کاتژمێر، نە لەسەر ڕیز یان مێنیو، و نە لە always-on display. ئەو کردارە کاردەکات کە بۆ دۆخی ئێستای playback دانراوە، بۆیە بۆ کارکردن لە هەردوو دۆخدا لە هەردوو پەڕەی Controls دایبنێ.\n\nئاماژەکە دەبێت لە Settings \u2192 Gestures ی خودی کاتژمێریش چالاک بێت.</string>
     <string name="double_pinch">Double pinch</string>
     <string name="icon_selection_search_hint">گەڕان بۆ ئایکۆن</string>
     <string name="icon_selection_search_empty">هیچ ئایکۆنێک لەگەڵ گەڕانەکەت ناگونجێت</string>

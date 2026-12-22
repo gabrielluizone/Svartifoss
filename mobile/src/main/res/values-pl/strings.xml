@@ -2437,7 +2437,6 @@
     <string name="hand_gestures_hint_unsupported">Ten zegarek nie obsługuje gestów dłoni, więc przypisane tutaj działanie nigdy nie zostanie wykonane.</string>
     <string name="hand_gestures_hint_disabled">Gesty dłoni są wyłączone na tym zegarku. Włącz je bezpośrednio na zegarku w Ustawienia \u2192 Gesty.</string>
     <string name="hand_gestures_hint_ready">Gotowe na tym zegarku: złącz palce dwa razy, gdy odtwarzacz Svartifoss jest otwarty.</string>
-    <string name="hand_gesture_how_it_works">Szybko złącz dwa razy kciuk z palcem wskazującym przy uniesionym nadgarstku. Wear OS nazywa to działaniem podstawowym, dlatego zegarek innego producenta może używać własnego odpowiednika tego gestu dłoni.\n\nDziała ono tylko wtedy, gdy odtwarzacz Svartifoss jest otwarty na zegarku i ekran jest włączony \u2014 nie z poziomu tarczy zegarka, nie nad kolejką ani menu i nie na ekranie zawsze włączonym. Wykonywane działanie zależy od bieżącego stanu odtwarzania, dlatego ustaw je na obu stronach Sterowanie, aby działało w obu przypadkach.\n\nGest musi być również włączony w ustawieniach samego zegarka: Ustawienia \u2192 Gesty.</string>
     <string name="double_pinch">Podwójne uszczypnięcie</string>
     <string name="icon_selection_search_hint">Szukaj ikon</string>
     <string name="icon_selection_search_empty">Żadna ikona nie pasuje do wyszukiwania</string>

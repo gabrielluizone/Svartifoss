@@ -40,7 +40,6 @@
     <string name="hand_gestures_hint_unsupported">ဤနာရီက လက်ဟန်များကို မထောက်ပံ့သောကြောင့် ဤနေရာတွင် သတ်မှတ်ထားသော လုပ်ဆောင်ချက်သည် မည်သည့်အခါမျှ မလုပ်ပါ။</string>
     <string name="hand_gestures_hint_disabled">ဤနာရီတွင် လက်ဟန်များ ပိတ်ထားသည်။ နာရီပေါ်ရှိ Settings \u2192 Gestures တွင် ဖွင့်ပါ။</string>
     <string name="hand_gestures_hint_ready">ဤနာရီတွင် အသင့်ဖြစ်သည်: Svartifoss ပလေယာဖွင့်ထားစဉ် နှစ်ကြိမ် pinch လုပ်ပါ။</string>
-    <string name="hand_gesture_how_it_works">လက်ကောက်ဝတ်ကို မြှောက်ထားပြီး လက်မနှင့် လက်ညှိုးကို မြန်မြန် နှစ်ကြိမ် အတူ pinch လုပ်ပါ။ Wear OS က ဤအရာကို primary action ဟု ခေါ်သောကြောင့် အခြားထုတ်လုပ်သူ၏ နာရီတွင် ၎င်းနှင့်တူညီသော အခြားလက်ဟန်ကို သုံးနိုင်သည်။\n\nနာရီပေါ်တွင် Svartifoss ပလေယာ ဖွင့်ထားပြီး မျက်နှာပြင်လည်း ဖွင့်ထားသည့်အချိန်တွင်သာ အလုပ်လုပ်သည် \u2014 နာရီမျက်နှာမှ မဟုတ်၊ queue သို့မဟုတ် menu ပေါ်တွင် မဟုတ်၊ always-on display ပေါ်တွင်လည်း မဟုတ်ပါ။ လက်ရှိ playback အခြေအနေအတွက် သတ်မှတ်ထားသော လုပ်ဆောင်ချက်ကို အလုပ်လုပ်မည်ဖြစ်သောကြောင့် အခြေအနေနှစ်မျိုးစလုံးတွင် အလုပ်လုပ်စေရန် Controls စာမျက်နှာနှစ်ခုလုံးတွင် သတ်မှတ်ပါ။\n\nနာရီ၏ ကိုယ်ပိုင် Settings \u2192 Gestures တွင်လည်း ဤလက်ဟန်ကို ဖွင့်ထားရမည်။</string>
     <string name="double_pinch">နှစ်ကြိမ် pinch</string>
     <string name="icon_selection_search_hint">အိုင်ကွန် ရှာမည်</string>
     <string name="icon_selection_search_empty">သင့်ရှာဖွေမှုနှင့် ကိုက်ညီသော အိုင်ကွန် မရှိပါ</string>

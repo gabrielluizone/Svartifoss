@@ -2405,7 +2405,6 @@
     <string name="hand_gestures_hint_unsupported">此手表不支持手势，因此在这里分配的操作永远不会执行。</string>
     <string name="hand_gestures_hint_disabled">此手表上的手势已关闭。请直接在手表的“设置 \u2192 手势”中将其开启。</string>
     <string name="hand_gestures_hint_ready">此手表已就绪：Svartifoss 播放器打开时捏合两次即可。</string>
-    <string name="hand_gesture_how_it_works">抬起手腕，快速将拇指和食指捏合两次。Wear OS 将此称为主要操作，因此其他厂商的手表可能会使用自己的等效手势。\n\n它只会在手表上的 Svartifoss 播放器处于打开状态且屏幕点亮时运行 \u2014 不会从表盘触发，不会在队列或菜单上方触发，也不会在常亮显示中触发。实际执行的操作取决于当前播放状态，因此请在两个“控制”页面上都进行设置，以便在任一状态下都能使用。\n\n还必须在手表自身的“设置 \u2192 手势”中开启该手势。</string>
     <string name="double_pinch">双捏合</string>
     <string name="icon_selection_search_hint">搜索图标</string>
     <string name="icon_selection_search_empty">没有与搜索匹配的图标</string>

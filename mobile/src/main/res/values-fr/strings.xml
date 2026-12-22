@@ -2450,7 +2450,6 @@ Chaque fois que Vibration Center fait vibrer la montre, Svartifoss affiche une f
     <string name="hand_gestures_hint_unsupported">Cette montre ne prend pas en charge les gestes de la main ; une action attribuée ici ne s’exécutera donc jamais.</string>
     <string name="hand_gestures_hint_disabled">Les gestes de la main sont désactivés sur cette montre. Activez-les directement sur la montre dans Paramètres \u2192 Gestes.</string>
     <string name="hand_gestures_hint_ready">Prêt sur cette montre : pincez deux fois pendant que le lecteur Svartifoss est ouvert.</string>
-    <string name="hand_gesture_how_it_works">Pincez rapidement le pouce et l’index deux fois, poignet levé. Wear OS appelle cela l’action principale ; une montre d’un autre fabricant peut utiliser son propre geste équivalent.\n\nCela ne fonctionne que lorsque le lecteur Svartifoss est ouvert sur la montre et que l’écran est allumé \u2014 pas depuis le cadran, pas par-dessus la file d’attente ou le menu, et pas sur l’affichage permanent. L’action exécutée est celle définie pour l’état actuel de la lecture ; définissez-la donc sur les deux pages Commandes pour qu’elle fonctionne dans les deux cas.\n\nLe geste doit également être activé dans les Paramètres \u2192 Gestes de la montre elle-même.</string>
     <string name="double_pinch">Double pincement</string>
     <string name="icon_selection_search_hint">Rechercher des icônes</string>
     <string name="icon_selection_search_empty">Aucune icône ne correspond à votre recherche</string>

@@ -2410,7 +2410,6 @@
     <string name="hand_gestures_hint_unsupported">Questo orologio non supporta i gesti della mano, quindi un’azione assegnata qui non verrà mai eseguita.</string>
     <string name="hand_gestures_hint_disabled">I gesti della mano sono disattivati su questo orologio. Attivali in Impostazioni \u2192 Gesti, direttamente sull’orologio.</string>
     <string name="hand_gestures_hint_ready">Pronto su questo orologio: esegui due pizzichi mentre il player Svartifoss è aperto.</string>
-    <string name="hand_gesture_how_it_works">Unisci rapidamente pollice e indice due volte con il polso sollevato. Wear OS chiama questo gesto azione principale, quindi un orologio di un altro produttore potrebbe usare un proprio gesto equivalente.\n\nFunziona solo mentre il player Svartifoss è aperto sull’orologio e lo schermo è acceso \u2014 non dal quadrante, non sopra la coda o il menu e non sul display always-on. L’azione eseguita è quella impostata per lo stato in cui si trova la riproduzione in quel momento, quindi impostala su entrambe le pagine Controlli per farla funzionare in entrambi i casi.\n\nIl gesto deve anche essere attivato nelle Impostazioni \u2192 Gesti dell’orologio stesso.</string>
     <string name="double_pinch">Doppio pizzico</string>
     <string name="icon_selection_search_hint">Cerca icone</string>
     <string name="icon_selection_search_empty">Nessuna icona corrisponde alla ricerca</string>

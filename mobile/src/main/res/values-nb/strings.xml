@@ -2450,7 +2450,6 @@ Når Vibration Center får klokken til å vibrere, viser Svartifoss en popup med
     <string name="hand_gestures_hint_unsupported">Denne klokken støtter ikke håndbevegelser, så en handling som er tilordnet her vil aldri bli kjørt.</string>
     <string name="hand_gestures_hint_disabled">Håndbevegelser er slått av på denne klokken. Slå dem på på selve klokken under Innstillinger \u2192 Bevegelser.</string>
     <string name="hand_gestures_hint_ready">Klar på denne klokken: knip to ganger mens Svartifoss-spilleren er åpen.</string>
-    <string name="hand_gesture_how_it_works">Knip tommel og pekefinger raskt sammen to ganger med håndleddet løftet. Wear OS kaller dette den primære handlingen, så en klokke fra en annen produsent kan bruke sin egen tilsvarende håndbevegelse.\n\nDet fungerer bare mens Svartifoss-spilleren er åpen på klokken og skjermen er på \u2014 ikke fra urskiven, ikke over køen eller menyen og ikke på alltid-på-skjermen. Handlingen som kjøres er den som er satt for avspillingsstatusen akkurat nå, så sett den på begge Kontroll-sidene for at den skal fungere i begge tilstander.\n\nBevegelsen må også være slått på i klokkens egne Innstillinger \u2192 Bevegelser.</string>
     <string name="double_pinch">Dobbelt knip</string>
     <string name="icon_selection_search_hint">Søk etter ikoner</string>
     <string name="icon_selection_search_empty">Ingen ikoner samsvarer med søket ditt</string>

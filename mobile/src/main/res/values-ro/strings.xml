@@ -2415,7 +2415,6 @@
     <string name="hand_gestures_hint_unsupported">Acest ceas nu acceptă gesturi cu mâna, deci o acțiune atribuită aici nu se va executa niciodată.</string>
     <string name="hand_gestures_hint_disabled">Gesturile cu mâna sunt dezactivate pe acest ceas. Activează-le chiar pe ceas din Setări \u2192 Gesturi.</string>
     <string name="hand_gestures_hint_ready">Gata pe acest ceas: ciupește de două ori cât timp playerul Svartifoss este deschis.</string>
-    <string name="hand_gesture_how_it_works">Apropie rapid degetul mare de arătător de două ori, cu încheietura ridicată. Wear OS numește aceasta acțiunea principală, așa că un ceas de la alt producător poate folosi propriul gest echivalent.\n\nFuncționează doar cât timp playerul Svartifoss este deschis pe ceas și ecranul este aprins \u2014 nu din cadran, nu peste coadă sau meniu și nu pe afișajul permanent. Acțiunea executată este cea setată pentru starea în care se află redarea în acel moment, așa că seteaz-o pe ambele pagini de Comenzi pentru a funcționa în ambele situații.\n\nGestul trebuie, de asemenea, activat în Setări \u2192 Gesturi chiar pe ceas.</string>
     <string name="double_pinch">Ciupire dublă</string>
     <string name="icon_selection_search_hint">Caută pictograme</string>
     <string name="icon_selection_search_empty">Nicio pictogramă nu corespunde căutării tale</string>

@@ -294,13 +294,12 @@
     <string name="swipe_gesture_label_left">Left</string>
 
     <string name="hand_gestures">HAND GESTURES</string>
-    <string name="hand_gestures_hint">Available on compatible watches while Svartifoss is open.</string>
+    <string name="hand_gestures_hint">Available on compatible watches.</string>
     <string name="hand_gestures_hint_disconnected">Connect and open Svartifoss on your watch to see whether it supports hand gestures.</string>
     <string name="hand_gestures_hint_outdated">Update the watch app to see whether this watch supports hand gestures.</string>
     <string name="hand_gestures_hint_unsupported">This watch does not support hand gestures, so an action assigned here will never run.</string>
     <string name="hand_gestures_hint_disabled">Hand gestures are switched off on this watch. Turn them on in Settings \u2192 Gestures, on the watch itself.</string>
-    <string name="hand_gestures_hint_ready">Ready on this watch: pinch twice while the Svartifoss player is open.</string>
-    <string name="hand_gesture_how_it_works">Pinch your thumb and index finger together twice, quickly, with your wrist raised. Wear OS calls this the primary action, so a watch from another maker may use its own equivalent hand gesture.\n\nIt only runs while the Svartifoss player is open on the watch and the screen is on \u2014 not from the watch face, not over the queue or the menu, and not on the always-on display. The action that runs is the one set for whichever state playback is in right now, so set it on both Controls pages to have it work either way.\n\nThe gesture must also be switched on in the watch\'s own Settings \u2192 Gestures.</string>
+    <string name="hand_gestures_hint_ready">Ready on this watch: pinch your thumb and index finger together twice.</string>
     <string name="double_pinch">Double pinch</string>
 
     <string name="screen_buttons">MINI BUTTONS</string>

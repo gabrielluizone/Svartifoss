@@ -41,9 +41,19 @@
                     style="@style/PinchRadio" android:text="@string/pinch_mode_native" />
                 <com.google.android.material.radiobutton.MaterialRadioButton android:id="@+id/experimental_mode"
                     style="@style/PinchRadio" android:text="@string/pinch_mode_experimental" />
+                <com.google.android.material.radiobutton.MaterialRadioButton android:id="@+id/combined_mode"
+                    style="@style/PinchRadio" android:text="@string/pinch_mode_combined" />
             </RadioGroup>
             <TextView android:id="@+id/mode_description" style="@style/PinchBody"
                 android:layout_marginTop="8dp" android:text="@string/pinch_native_description" />
+            <LinearLayout android:id="@+id/native_content" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:orientation="vertical">
+                <com.google.android.material.button.MaterialButton android:id="@+id/test_button"
+                    style="@style/PinchButton" android:layout_marginTop="12dp"
+                    android:text="@string/pinch_test_watch" />
+                <TextView android:id="@+id/test_status" style="@style/PinchBody"
+                    android:layout_marginTop="8dp" android:accessibilityLiveRegion="polite" android:visibility="gone" />
+            </LinearLayout>
             <LinearLayout android:id="@+id/experimental_content" android:layout_width="match_parent"
                 android:layout_height="wrap_content" android:orientation="vertical" android:visibility="gone">
                 <View android:layout_width="match_parent" android:layout_height="1dp"
@@ -72,6 +82,20 @@
                     <include android:id="@+id/cooldown" layout="@layout/item_pinch_slider" />
                 </LinearLayout>
             </LinearLayout>
+            <View android:layout_width="match_parent" android:layout_height="1dp"
+                android:layout_marginVertical="20dp" android:background="@color/lyra_divider" />
+            <TextView style="@style/PinchSection" android:text="@string/pinch_scope_title" />
+            <RadioGroup android:id="@+id/scope_group" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:layout_marginTop="8dp">
+                <com.google.android.material.radiobutton.MaterialRadioButton android:id="@+id/scope_player"
+                    style="@style/PinchRadio" android:text="@string/pinch_scope_player" />
+                <com.google.android.material.radiobutton.MaterialRadioButton android:id="@+id/scope_screen"
+                    style="@style/PinchRadio" android:text="@string/pinch_scope_screen" />
+                <com.google.android.material.radiobutton.MaterialRadioButton android:id="@+id/scope_always"
+                    style="@style/PinchRadio" android:text="@string/pinch_scope_always" />
+            </RadioGroup>
+            <TextView android:id="@+id/scope_description" style="@style/PinchBody"
+                android:layout_marginTop="8dp" android:text="@string/pinch_scope_screen_description" />
             <TextView style="@style/PinchBody" android:layout_marginTop="20dp" android:textSize="13sp"
                 android:text="@string/pinch_shared_settings" />
         </LinearLayout>

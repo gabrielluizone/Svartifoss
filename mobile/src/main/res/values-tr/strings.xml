@@ -2445,7 +2445,6 @@ Vibration Center saati titrettiğinde Svartifoss bildirim metnini bir açılır 
     <string name="hand_gestures_hint_unsupported">Bu saat el hareketlerini desteklemiyor; bu nedenle buraya atanmış bir eylem hiçbir zaman çalışmaz.</string>
     <string name="hand_gestures_hint_disabled">Bu saatte el hareketleri kapalı. Saatin kendi Ayarlar \u2192 Hareketler bölümünden açın.</string>
     <string name="hand_gestures_hint_ready">Bu saatte hazır: Svartifoss oynatıcısı açıkken iki kez sıkıştırın.</string>
-    <string name="hand_gesture_how_it_works">Bileğiniz yukarıdayken başparmağınızı ve işaret parmağınızı hızlıca iki kez birleştirin. Wear OS buna birincil eylem der; başka bir üreticinin saati kendi eşdeğer el hareketini kullanabilir.\n\nYalnızca Svartifoss oynatıcısı saatte açıkken ve ekran açıkken çalışır \u2014 saat yüzünden, kuyruğun veya menünün üzerinden ya da her zaman açık ekranda çalışmaz. Çalıştırılan eylem, oynatmanın o anda bulunduğu duruma atanmış olandır; her iki durumda da çalışması için iki Kontroller sayfasında da ayarlayın.\n\nHareket ayrıca saatin kendi Ayarlar \u2192 Hareketler bölümünde etkinleştirilmiş olmalıdır.</string>
     <string name="double_pinch">Çift sıkıştırma</string>
     <string name="icon_selection_search_hint">Simgeleri ara</string>
     <string name="icon_selection_search_empty">Aramanızla eşleşen simge yok</string>

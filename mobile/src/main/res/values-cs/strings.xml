@@ -2460,7 +2460,6 @@ Kdykoli Vibration Center zavibruje hodinkami, Svartifoss zobrazí vyskakovací o
     <string name="hand_gestures_hint_unsupported">Tyto hodinky nepodporují gesta rukou, takže akce přiřazená zde se nikdy nespustí.</string>
     <string name="hand_gestures_hint_disabled">Gesta rukou jsou na těchto hodinkách vypnutá. Zapněte je přímo v hodinkách v Nastavení \u2192 Gesta.</string>
     <string name="hand_gestures_hint_ready">Připraveno na těchto hodinkách: při otevřeném přehrávači Svartifoss dvakrát sevřete prsty.</string>
-    <string name="hand_gesture_how_it_works">Se zvednutým zápěstím dvakrát rychle sevřete palec a ukazováček k sobě. Wear OS tomu říká primární akce, takže hodinky jiného výrobce mohou používat vlastní ekvivalentní gesto ruky.\n\nFunguje pouze tehdy, když je na hodinkách otevřený přehrávač Svartifoss a displej je zapnutý \u2014 ne z ciferníku, ne nad frontou nebo nabídkou a ne na stále zapnutém displeji. Spustí se akce nastavená pro aktuální stav přehrávání, takže ji nastavte na obou stránkách Ovládání, aby fungovala v obou stavech.\n\nGesto musí být zapnuté také přímo v hodinkách v Nastavení \u2192 Gesta.</string>
     <string name="double_pinch">Dvojité sevření</string>
     <string name="icon_selection_search_hint">Hledat ikony</string>
     <string name="icon_selection_search_empty">Vašemu vyhledávání neodpovídají žádné ikony</string>

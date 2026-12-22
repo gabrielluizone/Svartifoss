@@ -2450,7 +2450,6 @@ När Vibration Center får klockan att vibrera visar Svartifoss en popup med avi
     <string name="hand_gestures_hint_unsupported">Den här klockan stöder inte handgester, så en åtgärd som tilldelas här kommer aldrig att köras.</string>
     <string name="hand_gestures_hint_disabled">Handgester är avstängda på den här klockan. Slå på dem på klockan under Inställningar \u2192 Gester.</string>
     <string name="hand_gestures_hint_ready">Redo på den här klockan: nyp två gånger medan Svartifoss-spelaren är öppen.</string>
-    <string name="hand_gesture_how_it_works">Nyp ihop tumme och pekfinger snabbt två gånger med handleden upplyft. Wear OS kallar detta den primära åtgärden, så en klocka från en annan tillverkare kan använda sin egen motsvarande handgest.\n\nDen fungerar bara medan Svartifoss-spelaren är öppen på klockan och skärmen är på \u2014 inte från urtavlan, inte ovanpå kön eller menyn och inte på alltid-på-skärmen. Åtgärden som körs är den som är inställd för det uppspelningsläge som gäller just nu, så ställ in den på båda kontrollsidorna för att den ska fungera i båda lägena.\n\nGesten måste också vara aktiverad i klockans egna Inställningar \u2192 Gester.</string>
     <string name="double_pinch">Dubbel nypning</string>
     <string name="icon_selection_search_hint">Sök ikoner</string>
     <string name="icon_selection_search_empty">Inga ikoner matchar din sökning</string>

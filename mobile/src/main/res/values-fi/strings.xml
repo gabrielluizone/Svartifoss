@@ -2427,7 +2427,6 @@
     <string name="hand_gestures_hint_unsupported">Tämä kello ei tue käsieleitä, joten tähän määritettyä toimintoa ei koskaan suoriteta.</string>
     <string name="hand_gestures_hint_disabled">Käsieleet on poistettu käytöstä tässä kellossa. Ota ne käyttöön itse kellossa kohdassa Asetukset \u2192 Eleet.</string>
     <string name="hand_gestures_hint_ready">Valmis tässä kellossa: nipistä kahdesti, kun Svartifoss-soitin on avoinna.</string>
-    <string name="hand_gesture_how_it_works">Purista peukalo ja etusormi nopeasti yhteen kahdesti ranne nostettuna. Wear OS kutsuu tätä ensisijaiseksi toiminnoksi, joten toisen valmistajan kello voi käyttää omaa vastaavaa käsielettään.\n\nSe toimii vain, kun Svartifoss-soitin on avoinna kellossa ja näyttö on päällä \u2014 ei kellotaulusta, ei jonon tai valikon päällä eikä aina päällä olevassa näytössä. Suoritettava toiminto määräytyy sen mukaan, missä tilassa toisto juuri sillä hetkellä on, joten määritä se molemmilla Ohjaimet-sivuilla, jotta se toimii kummassakin tilassa.\n\nEle on myös otettava käyttöön itse kellon kohdassa Asetukset \u2192 Eleet.</string>
     <string name="double_pinch">Kaksoisnipistys</string>
     <string name="icon_selection_search_hint">Hae kuvakkeita</string>
     <string name="icon_selection_search_empty">Mikään kuvake ei vastaa hakuasi</string>

@@ -2450,7 +2450,6 @@ Amikor a Vibration Center megrezegteti az órát, a Svartifoss felugró ablakban
     <string name="hand_gestures_hint_unsupported">Ez az óra nem támogatja a kézmozdulatokat, ezért az itt hozzárendelt művelet soha nem fog lefutni.</string>
     <string name="hand_gestures_hint_disabled">A kézmozdulatok ki vannak kapcsolva ezen az órán. Kapcsold be őket magán az órán a Beállítások \u2192 Gesztusok menüben.</string>
     <string name="hand_gestures_hint_ready">Készen áll ezen az órán: csippents kétszer, miközben a Svartifoss lejátszó nyitva van.</string>
-    <string name="hand_gesture_how_it_works">Emelt csuklóval gyorsan érintsd össze kétszer a hüvelyk- és mutatóujjad. A Wear OS ezt elsődleges műveletnek nevezi, ezért egy másik gyártó órája a saját, ezzel egyenértékű kézmozdulatát használhatja.\n\nCsak akkor működik, amikor a Svartifoss lejátszó nyitva van az órán és a képernyő be van kapcsolva \u2014 nem a számlapról, nem a lejátszási sor vagy a menü felett, és nem a mindig bekapcsolt kijelzőn. Az éppen aktuális lejátszási állapothoz beállított művelet fut le, ezért állítsd be mindkét Vezérlők oldalon, hogy mindkét állapotban működjön.\n\nA gesztust az óra saját Beállítások \u2192 Gesztusok menüjében is be kell kapcsolni.</string>
     <string name="double_pinch">Dupla csippentés</string>
     <string name="icon_selection_search_hint">Ikonok keresése</string>
     <string name="icon_selection_search_empty">Egyetlen ikon sem felel meg a keresésnek</string>

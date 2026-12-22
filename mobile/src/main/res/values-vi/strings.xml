@@ -2445,7 +2445,6 @@ Mỗi khi Vibration Center làm đồng hồ rung, Svartifoss sẽ hiển thị 
     <string name="hand_gestures_hint_unsupported">Đồng hồ này không hỗ trợ cử chỉ tay, vì vậy hành động được gán ở đây sẽ không bao giờ chạy.</string>
     <string name="hand_gestures_hint_disabled">Cử chỉ tay đang tắt trên đồng hồ này. Hãy bật trong Cài đặt \u2192 Cử chỉ ngay trên đồng hồ.</string>
     <string name="hand_gestures_hint_ready">Sẵn sàng trên đồng hồ này: chụm hai lần khi trình phát Svartifoss đang mở.</string>
-    <string name="hand_gesture_how_it_works">Chụm ngón cái và ngón trỏ với nhau hai lần thật nhanh khi cổ tay đang giơ lên. Wear OS gọi đây là hành động chính, vì vậy đồng hồ của hãng khác có thể dùng cử chỉ tay tương đương của riêng họ.\n\nCử chỉ chỉ chạy khi trình phát Svartifoss đang mở trên đồng hồ và màn hình đang bật \u2014 không chạy từ mặt đồng hồ, không chạy trên hàng đợi hoặc menu, và không chạy trên màn hình luôn bật. Hành động được thực thi là hành động được đặt cho trạng thái phát hiện tại, vì vậy hãy đặt nó trên cả hai trang Điều khiển để dùng được trong cả hai trạng thái.\n\nCử chỉ cũng phải được bật trong Cài đặt \u2192 Cử chỉ của chính đồng hồ.</string>
     <string name="double_pinch">Chụm hai lần</string>
     <string name="icon_selection_search_hint">Tìm kiếm biểu tượng</string>
     <string name="icon_selection_search_empty">Không có biểu tượng nào khớp với tìm kiếm</string>

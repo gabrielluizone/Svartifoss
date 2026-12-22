@@ -2427,7 +2427,6 @@
     <string name="hand_gestures_hint_unsupported">Dette ur understøtter ikke håndbevægelser, så en handling, der tildeles her, vil aldrig blive udført.</string>
     <string name="hand_gestures_hint_disabled">Håndbevægelser er slået fra på dette ur. Slå dem til på selve uret under Indstillinger \u2192 Bevægelser.</string>
     <string name="hand_gestures_hint_ready">Klar på dette ur: knib to gange, mens Svartifoss-afspilleren er åben.</string>
-    <string name="hand_gesture_how_it_works">Knib hurtigt tommel- og pegefinger sammen to gange med håndleddet løftet. Wear OS kalder dette den primære handling, så et ur fra en anden producent kan bruge sin egen tilsvarende håndbevægelse.\n\nDet virker kun, mens Svartifoss-afspilleren er åben på uret og skærmen er tændt \u2014 ikke fra urskiven, ikke oven på køen eller menuen og ikke på always-on-skærmen. Den handling der udføres, er den som er indstillet til den aktuelle afspilningstilstand, så indstil den på begge Kontrol-sider for at få den til at virke i begge tilstande.\n\nBevægelsen skal også være slået til i urets egne Indstillinger \u2192 Bevægelser.</string>
     <string name="double_pinch">Dobbelt knib</string>
     <string name="icon_selection_search_hint">Søg efter ikoner</string>
     <string name="icon_selection_search_empty">Ingen ikoner matcher din søgning</string>

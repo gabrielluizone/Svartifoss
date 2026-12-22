@@ -2422,7 +2422,6 @@
     <string name="hand_gestures_hint_unsupported">此手錶不支援手勢，因此在這裡指派的動作永遠不會執行。</string>
     <string name="hand_gestures_hint_disabled">此手錶上的手勢已關閉。請直接在手錶的「設定 \u2192 手勢」中將其開啟。</string>
     <string name="hand_gestures_hint_ready">此手錶已就緒：Svartifoss 播放器開啟時捏合兩次即可。</string>
-    <string name="hand_gesture_how_it_works">抬起手腕，快速將拇指和食指捏合兩次。Wear OS 將此稱為主要動作，因此其他廠牌的手錶可能會使用自己的等效手勢。\n\n它只會在手錶上的 Svartifoss 播放器處於開啟狀態且螢幕亮起時執行 \u2014 不會從錶面觸發，不會在佇列或選單上方觸發，也不會在螢幕恆亮顯示中觸發。實際執行的動作取決於目前的播放狀態，因此請在兩個「控制」頁面都設定，以便在任一狀態下使用。\n\n還必須在手錶本身的「設定 \u2192 手勢」中開啟該手勢。</string>
     <string name="double_pinch">雙捏合</string>
     <string name="icon_selection_search_hint">搜尋圖示</string>
     <string name="icon_selection_search_empty">沒有與搜尋相符的圖示</string>

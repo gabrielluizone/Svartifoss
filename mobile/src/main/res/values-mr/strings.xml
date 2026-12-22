@@ -40,7 +40,6 @@
     <string name="hand_gestures_hint_unsupported">हे घड्याळ हँड जेस्चरला समर्थन देत नाही, त्यामुळे येथे नेमलेली क्रिया कधीही चालणार नाही.</string>
     <string name="hand_gestures_hint_disabled">या घड्याळावर हँड जेस्चर बंद आहेत. घड्याळावरच Settings \u2192 Gestures मध्ये ते सुरू करा.</string>
     <string name="hand_gestures_hint_ready">या घड्याळावर तयार: Svartifoss प्लेअर उघडा असताना दोनदा पिंच करा.</string>
-    <string name="hand_gesture_how_it_works">मनगट वर करून अंगठा आणि तर्जनी दोनदा पटकन एकत्र पिंच करा. Wear OS याला प्राथमिक क्रिया म्हणते, त्यामुळे दुसऱ्या उत्पादकाच्या घड्याळावर त्यास समतुल्य वेगळा हँड जेस्चर असू शकतो.\n\nहे फक्त घड्याळावर Svartifoss प्लेअर उघडा आणि स्क्रीन चालू असताना चालते \u2014 वॉच फेसवरून नाही, रांग किंवा मेनूवर नाही आणि नेहमी-चालू डिस्प्लेवर नाही. सध्या प्लेबॅक ज्या स्थितीत आहे त्यासाठी सेट केलेली क्रिया चालते, त्यामुळे दोन्ही स्थितीत काम करण्यासाठी ती दोन्ही Controls पानांवर सेट करा.\n\nघड्याळाच्या स्वतःच्या Settings \u2192 Gestures मध्येही हा जेस्चर सुरू असणे आवश्यक आहे.</string>
     <string name="double_pinch">दुहेरी पिंच</string>
     <string name="icon_selection_search_hint">आयकॉन शोधा</string>
     <string name="icon_selection_search_empty">तुमच्या शोधाशी कोणतेही आयकॉन जुळत नाहीत</string>

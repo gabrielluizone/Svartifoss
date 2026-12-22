@@ -22,6 +22,7 @@ import com.svartifoss.snfell.common.DoublePinchGesture
 import com.svartifoss.snfell.common.HandGestureAvailability
 import com.svartifoss.snfell.common.MiscPreferences
 import com.svartifoss.snfell.common.PinchCalibration
+import com.svartifoss.snfell.common.PinchMode
 import com.matejdro.wearutils.preferences.definition.Preferences
 import com.svartifoss.snfell.common.ScreenButtons
 import com.svartifoss.snfell.common.ScreenQuadrant
@@ -286,15 +287,15 @@ class ButtonConfigFragment : Fragment(), FourWayTouchLayout.UserActionListener {
     /** The section caption's summary: one line, naming the state this watch is actually in. */
     private fun updateHandGestureHint() {
         val prefs = PreferenceManager.getDefaultSharedPreferences(requireContext())
-        if (Preferences.getString(prefs, MiscPreferences.WEAR_HAND_GESTURE_MODE) == "experimental") {
-            val profile = PinchCalibration.decode(Preferences.getString(prefs, MiscPreferences.WEAR_PINCH_CALIBRATION))
-            // Uncalibrated, the watch keeps using its own detector (DoublePinchGestureController
-            // falls back to it), so the hint says that rather than implying the gesture is off.
-            binding.handGesturesHint.setText(if (profile == null) R.string.pinch_controls_uncalibrated
-                    else R.string.pinch_controls_calibrated)
-            return
-        }
-        binding.handGesturesHint.setText(handGestureStateString())
+        val mode = PinchMode.parse(Preferences.getString(prefs, MiscPreferences.WEAR_HAND_GESTURE_MODE))
+        val calibrated = PinchCalibration.decode(
+                Preferences.getString(prefs, MiscPreferences.WEAR_PINCH_CALIBRATION)) != null
+        binding.handGesturesHint.setText(when {
+            // The watch uses its own detector until there is a calibration, and this says so.
+            mode.usesCalibration && !calibrated -> R.string.pinch_controls_uncalibrated
+            mode == PinchMode.EXPERIMENTAL -> R.string.pinch_controls_calibrated
+            else -> handGestureStateString()
+        })
     }
 
     /** Keep the action window brief; availability is shown beside the Controls section. */

@@ -2411,7 +2411,6 @@
     <string name="hand_gestures_hint_unsupported">Diese Uhr unterstützt keine Handgesten. Eine hier zugewiesene Aktion wird daher nie ausgeführt.</string>
     <string name="hand_gestures_hint_disabled">Handgesten sind auf dieser Uhr ausgeschaltet. Aktiviere sie direkt auf der Uhr unter Einstellungen \u2192 Gesten.</string>
     <string name="hand_gestures_hint_ready">Auf dieser Uhr bereit: Drücke zweimal zusammen, während der Svartifoss-Player geöffnet ist.</string>
-    <string name="hand_gesture_how_it_works">Drücke Daumen und Zeigefinger bei angehobenem Handgelenk zweimal schnell zusammen. Wear OS nennt dies die primäre Aktion; eine Uhr eines anderen Herstellers kann dafür eine eigene entsprechende Handgeste verwenden.\n\nDie Geste funktioniert nur, solange der Svartifoss-Player auf der Uhr geöffnet und der Bildschirm eingeschaltet ist \u2014 nicht vom Zifferblatt aus, nicht über der Warteschlange oder dem Menü und nicht auf dem Always-on-Display. Ausgeführt wird die Aktion, die für den aktuellen Wiedergabestatus festgelegt ist. Lege sie daher auf beiden Steuerungsseiten fest, damit sie in beiden Zuständen funktioniert.\n\nDie Geste muss außerdem in den Einstellungen der Uhr unter Einstellungen \u2192 Gesten aktiviert sein.</string>
     <string name="double_pinch">Doppeltes Zusammenziehen</string>
     <string name="icon_selection_search_hint">Symbole suchen</string>
     <string name="icon_selection_search_empty">Keine Symbole entsprechen deiner Suche</string>
