@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="drawer_tip_summary">Semua ciri Svartifoss sudah tersedia untuk anda—tiada apa-apa yang dikunci. Jika mahu mengucapkan terima kasih, anda boleh memberi tip. Tip tidak membuka ciri; ia membantu saya terus menambah baik aplikasi ini.</string>
+    <string name="drawer_tip_button">Sokong pembangun</string>
+    <string name="tip_dialog_title">Beri tip</string>
+    <string name="tip_dialog_message">Semua ciri sudah tersedia untuk anda dan tip tidak mengubahnya. Ini sekadar cara untuk mengucapkan terima kasih serta membantu pembangunan seterusnya. Terima kasih!</string>
+    <string name="tip_thanks">Terima kasih banyak atas sokongan anda!</string>
+    <string name="tip_pending">Tip anda sedang menunggu pengesahan pembayaran. Terima kasih!</string>
+    <string name="tip_failed">Tip tidak dapat diselesaikan. Cuba lagi kemudian.</string>
+</resources>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="drawer_tip_summary">Du hast bereits Zugriff auf alle Funktionen von Svartifoss — nichts ist gesperrt. Wenn du trotzdem Danke sagen möchtest, kannst du ein Trinkgeld geben. Damit wird nichts freigeschaltet; es hilft mir einfach, die App weiterzuentwickeln.</string>
+    <string name="drawer_tip_button">Entwickler unterstützen</string>
+    <string name="tip_dialog_title">Trinkgeld geben</string>
+    <string name="tip_dialog_message">Alle Funktionen stehen dir bereits zur Verfügung. Ein Trinkgeld ändert daran nichts, sondern ist einfach eine Möglichkeit, Danke zu sagen und die weitere Entwicklung zu unterstützen. Vielen Dank!</string>
+    <string name="tip_thanks">Vielen Dank für deine Unterstützung!</string>
+    <string name="tip_pending">Dein Trinkgeld wartet auf die Zahlungsbestätigung. Vielen Dank!</string>
+    <string name="tip_failed">Das Trinkgeld konnte nicht abgeschlossen werden. Versuch es später noch einmal.</string>
+</resources>

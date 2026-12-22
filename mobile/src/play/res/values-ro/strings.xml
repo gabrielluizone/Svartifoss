@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="drawer_tip_summary">Ai deja acces la toate funcțiile Svartifoss — nimic nu este blocat. Dacă vrei să mulțumești, poți lăsa un bacșiș. Acesta nu deblochează nimic, ci mă ajută să continui dezvoltarea aplicației.</string>
+    <string name="drawer_tip_button">Susține dezvoltatorul</string>
+    <string name="tip_dialog_title">Lasă un bacșiș</string>
+    <string name="tip_dialog_message">Toate funcțiile sunt deja disponibile, iar bacșișul nu schimbă nimic. Este doar o modalitate de a mulțumi și de a susține dezvoltarea în continuare. Mulțumesc!</string>
+    <string name="tip_thanks">Îți mulțumesc mult pentru sprijin!</string>
+    <string name="tip_pending">Bacșișul așteaptă confirmarea plății. Mulțumesc!</string>
+    <string name="tip_failed">Bacșișul nu a putut fi finalizat. Încearcă din nou mai târziu.</string>
+</resources>

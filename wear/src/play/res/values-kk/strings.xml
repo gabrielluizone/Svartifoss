@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="no_phone_app_description">Бұл қолданбаны сағатта пайдалану үшін Svartifoss қолданбасын телефонға орнат.</string>
+    <string name="no_phone_app_button">Телефонда ашу</string>
+    <string name="github_page_opened">Телефонда ашылды</string>
+    <string name="github_page_opening_failed">Телефонда ашу мүмкін болмады</string>
+</resources>

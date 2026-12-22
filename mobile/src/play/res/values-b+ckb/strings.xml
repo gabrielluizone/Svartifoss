@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="drawer_tip_summary">هەموو تایبەتمەندییەکانی Svartifoss بەردەستن و هیچ شتێک لە ئەپەکەدا داخراو نییە. ئەگەر دەتەوێت سوپاس بکەیت، دەتوانیت بەخشینێک بکەیت. هیچ تایبەتمەندییەک ناکاتەوە، بەڵام یارمەتی بەردەوامبوونی پەرەپێدانی ئەپەکە دەدات.</string>
+    <string name="drawer_tip_button">پشتگیری لە گەشەپێدەر بکە</string>
+    <string name="tip_dialog_title">بەخشین بکە</string>
+    <string name="tip_dialog_message">هەموو تایبەتمەندییەکانت هەن و بەخشینەکە هیچ شتێک ناگۆڕێت. تەنها ڕێگایەکە بۆ سوپاسگوزاری و یارمەتیدانی ئەوەی چی دێت. سوپاس!</string>
+    <string name="tip_thanks">زۆر سوپاس بۆ پشتگیرییەکەت!</string>
+    <string name="tip_pending">بەخشینەکەت چاوەڕێی پشتڕاستکردنەوەی پارەدانە. سوپاس!</string>
+    <string name="tip_failed">بەخشینەکە نەکرا. تکایە دواتر هەوڵ بدەرەوە.</string>
+</resources>

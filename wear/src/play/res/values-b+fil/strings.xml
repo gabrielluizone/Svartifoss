@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="no_phone_app_description">I-install ang Svartifoss sa phone mo para magamit ang app na ito sa relo.</string>
+    <string name="no_phone_app_button">Buksan sa phone</string>
+    <string name="github_page_opened">Nabuksan sa phone</string>
+    <string name="github_page_opening_failed">Hindi mabuksan sa phone</string>
+</resources>

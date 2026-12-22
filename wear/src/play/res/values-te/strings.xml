@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="no_phone_app_description">వాచ్‌లో ఈ యాప్‌ను ఉపయోగించడానికి ఫోన్‌లో Svartifoss‌ను ఇన్‌స్టాల్ చేయండి.</string>
+    <string name="no_phone_app_button">ఫోన్‌లో తెరవండి</string>
+    <string name="github_page_opened">ఫోన్‌లో తెరవబడింది</string>
+    <string name="github_page_opening_failed">ఫోన్‌లో తెరవడం సాధ్యపడలేదు</string>
+</resources>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_icon_default" translatable="false">solid</string>
+    <string-array name="app_icon_style_values" translatable="false">
+        <item>solid</item>
+        <item>kitkat</item>
+    </string-array>
+    <string-array name="app_icon_style_entries">
+        <item>@string/color_picker_default</item>
+        <item>@string/app_icon_style_kitkat</item>
+    </string-array>
+</resources>

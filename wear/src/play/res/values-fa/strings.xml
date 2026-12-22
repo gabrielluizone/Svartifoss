@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="no_phone_app_description">برای استفاده از این برنامه روی ساعت، Svartifoss را روی تلفن نصب کنید.</string>
+    <string name="no_phone_app_button">باز کردن در تلفن</string>
+    <string name="github_page_opened">در تلفن باز شد</string>
+    <string name="github_page_opening_failed">باز کردن در تلفن ممکن نشد</string>
+</resources>

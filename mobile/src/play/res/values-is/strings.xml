@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="drawer_tip_summary">Allir eiginleikar Svartifoss eru nú þegar aðgengilegir — ekkert er læst. Ef þú vilt þakka fyrir þig geturðu skilið eftir þjórfé. Það opnar ekkert, heldur hjálpar mér einfaldlega að halda áfram að þróa appið.</string>
+    <string name="drawer_tip_button">Styðja þróunaraðila</string>
+    <string name="tip_dialog_title">Gefa þjórfé</string>
+    <string name="tip_dialog_message">Allir eiginleikar eru nú þegar í boði og þjórfé breytir því ekki. Þetta er einfaldlega leið til að þakka og styðja áframhaldandi þróun. Takk fyrir!</string>
+    <string name="tip_thanks">Takk kærlega fyrir stuðninginn!</string>
+    <string name="tip_pending">Beðið er eftir staðfestingu á greiðslu þjórfjárins. Takk fyrir!</string>
+    <string name="tip_failed">Ekki tókst að ljúka greiðslunni. Reyndu aftur síðar.</string>
+</resources>

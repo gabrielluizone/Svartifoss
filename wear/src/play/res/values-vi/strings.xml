@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="no_phone_app_description">Cài Svartifoss trên điện thoại để dùng ứng dụng này trên đồng hồ.</string>
+    <string name="no_phone_app_button">Mở trên điện thoại</string>
+    <string name="github_page_opened">Đã mở trên điện thoại</string>
+    <string name="github_page_opening_failed">Không thể mở trên điện thoại</string>
+</resources>

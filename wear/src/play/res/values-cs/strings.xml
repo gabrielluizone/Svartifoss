@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="no_phone_app_description">Chceš-li tuto aplikaci používat na hodinkách, nainstaluj si do telefonu Svartifoss.</string>
+    <string name="no_phone_app_button">Otevřít v telefonu</string>
+    <string name="github_page_opened">Otevřeno v telefonu</string>
+    <string name="github_page_opening_failed">V telefonu se aplikaci nepodařilo otevřít</string>
+</resources>

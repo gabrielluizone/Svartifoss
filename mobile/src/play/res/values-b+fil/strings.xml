@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="drawer_tip_summary">Kumpleto mo na ang Svartifoss—walang feature na naka-lock. Kung gusto mo pa ring magpasalamat, puwede kang magbigay ng tip. Wala itong ina-unlock; nakakatulong lang ito para maipagpatuloy ko ang pag-develop ng app.</string>
+    <string name="drawer_tip_button">Suportahan ang developer</string>
+    <string name="tip_dialog_title">Magbigay ng tip</string>
+    <string name="tip_dialog_message">Available na sa iyo ang lahat ng feature, at walang mababago rito ang tip. Paraan lang ito ng pasasalamat at tulong sa mga susunod na pagpapahusay. Salamat!</string>
+    <string name="tip_thanks">Maraming salamat sa suporta!</string>
+    <string name="tip_pending">Hinihintay ang kumpirmasyon ng bayad sa tip mo. Salamat!</string>
+    <string name="tip_failed">Hindi naiproseso ang tip. Subukan ulit mamaya.</string>
+</resources>

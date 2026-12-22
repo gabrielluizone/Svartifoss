@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="no_phone_app_description">Instaliraj Svartifoss na telefon da bi koristio ovu aplikaciju na satu.</string>
+    <string name="no_phone_app_button">Otvori na telefonu</string>
+    <string name="github_page_opened">Otvoreno na telefonu</string>
+    <string name="github_page_opening_failed">Nije moguće otvoriti na telefonu</string>
+</resources>

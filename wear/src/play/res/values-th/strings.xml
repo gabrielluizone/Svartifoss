@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="no_phone_app_description">ติดตั้ง Svartifoss ในโทรศัพท์เพื่อใช้แอปนี้บนนาฬิกา</string>
+    <string name="no_phone_app_button">เปิดในโทรศัพท์</string>
+    <string name="github_page_opened">เปิดในโทรศัพท์แล้ว</string>
+    <string name="github_page_opening_failed">เปิดในโทรศัพท์ไม่ได้</string>
+</resources>

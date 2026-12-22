@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="drawer_tip_summary">Sve funkcije Svartifossa su ti već dostupne — ništa nije zaključano. Ako želiš da se zahvališ, možeš ostaviti napojnicu. Ona ne otključava ništa, već mi samo pomaže da nastavim razvoj aplikacije.</string>
+    <string name="drawer_tip_button">Podrži programera</string>
+    <string name="tip_dialog_title">Ostavi napojnicu</string>
+    <string name="tip_dialog_message">Sve funkcije su već dostupne i napojnica to ne menja. To je samo način da se zahvališ i pomogneš dalji razvoj. Hvala!</string>
+    <string name="tip_thanks">Hvala ti puno na podršci!</string>
+    <string name="tip_pending">Čeka se potvrda plaćanja napojnice. Hvala!</string>
+    <string name="tip_failed">Napojnica nije mogla da se obradi. Pokušaj ponovo kasnije.</string>
+</resources>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="drawer_tip_summary">لقد حصلت بالفعل على كل ميزات Svartifoss؛ لا توجد ميزات مقفلة. إذا أردت شكر المطوّر، يمكنك ترك إكرامية. لن تفتح شيئًا، لكنها تساعدني على مواصلة تحسين التطبيق.</string>
+    <string name="drawer_tip_button">ادعم المطوّر</string>
+    <string name="tip_dialog_title">تقديم إكرامية</string>
+    <string name="tip_dialog_message">كل الميزات متاحة لك بالفعل، والإكرامية لا تغيّر ذلك. إنها طريقة لشكرنا والمساعدة في تمويل ما سنطوّره لاحقًا. شكرًا لك!</string>
+    <string name="tip_thanks">شكرًا جزيلًا على دعمك!</string>
+    <string name="tip_pending">بانتظار تأكيد الدفع لإتمام الإكرامية. شكرًا لك!</string>
+    <string name="tip_failed">تعذّر إتمام الإكرامية. يُرجى المحاولة لاحقًا.</string>
+</resources>

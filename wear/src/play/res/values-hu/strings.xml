@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="no_phone_app_description">Az óraalkalmazás használatához telepítsd a Svartifosst a telefonodra.</string>
+    <string name="no_phone_app_button">Megnyitás a telefonon</string>
+    <string name="github_page_opened">Megnyitva a telefonon</string>
+    <string name="github_page_opening_failed">Nem sikerült megnyitni a telefonon</string>
+</resources>

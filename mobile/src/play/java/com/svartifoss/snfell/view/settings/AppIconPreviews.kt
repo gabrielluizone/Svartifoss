@@ -14,8 +14,7 @@ import com.svartifoss.snfell.common.AppIconStyle
  *
  * Both lookups are exhaustive over [AppIconStyle] on purpose: a style added to the enum without a
  * preview does not compile, which is how a picker row with no picture is prevented rather than
- * noticed. The github build has an inert twin in `src/github`: its launcher icon is not
- * selectable, so there is nothing to preview there.
+ * noticed.
  */
 object AppIconPreviews {
 
@@ -29,6 +28,7 @@ object AppIconPreviews {
                 AppIconStyle.CORAL -> R.drawable.launcher_preview_phone_coral
                 AppIconStyle.OCEAN -> R.drawable.launcher_preview_phone_ocean
                 AppIconStyle.VIOLET -> R.drawable.launcher_preview_phone_violet
+                AppIconStyle.KITKAT -> R.drawable.launcher_preview_phone_kitkat
             })
 
     fun watch(context: Context, style: AppIconStyle): Drawable? = ContextCompat.getDrawable(
@@ -41,5 +41,6 @@ object AppIconPreviews {
                 AppIconStyle.CORAL -> R.drawable.launcher_preview_watch_coral
                 AppIconStyle.OCEAN -> R.drawable.launcher_preview_watch_ocean
                 AppIconStyle.VIOLET -> R.drawable.launcher_preview_watch_violet
+                AppIconStyle.KITKAT -> R.drawable.launcher_preview_watch_kitkat
             })
 }

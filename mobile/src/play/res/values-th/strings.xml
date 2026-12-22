@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="drawer_tip_summary">คุณใช้ฟีเจอร์ทั้งหมดของ Svartifoss ได้อยู่แล้ว ไม่มีอะไรถูกล็อก หากอยากขอบคุณ คุณสามารถให้ทิปได้ ทิปนี้ไม่ได้ปลดล็อกฟีเจอร์ แต่ช่วยให้ฉันพัฒนาแอปต่อไปได้</string>
+    <string name="drawer_tip_button">สนับสนุนนักพัฒนา</string>
+    <string name="tip_dialog_title">ให้ทิป</string>
+    <string name="tip_dialog_message">คุณใช้ฟีเจอร์ทั้งหมดได้อยู่แล้ว การให้ทิปไม่ได้เปลี่ยนแปลงสิ่งนี้ เป็นเพียงวิธีขอบคุณและช่วยสนับสนุนการพัฒนาต่อไป ขอบคุณ!</string>
+    <string name="tip_thanks">ขอบคุณมากสำหรับการสนับสนุน!</string>
+    <string name="tip_pending">กำลังรอการยืนยันการชำระเงินทิป ขอบคุณ!</string>
+    <string name="tip_failed">ทำรายการทิปไม่สำเร็จ โปรดลองอีกครั้งภายหลัง</string>
+</resources>

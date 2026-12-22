@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="no_phone_app_description">Installer Svartifoss på telefonen for å bruke denne appen på klokken.</string>
+    <string name="no_phone_app_button">Åpne på telefonen</string>
+    <string name="github_page_opened">Åpnet på telefonen</string>
+    <string name="github_page_opening_failed">Kunne ikke åpne på telefonen</string>
+</resources>

@@ -8,6 +8,7 @@ import com.svartifoss.snfell.common.CenterLongPressAction
 import com.svartifoss.snfell.common.AlbumArtSource
 import com.svartifoss.snfell.common.CoverShape
 import com.svartifoss.snfell.common.FaceScopedPreferences
+import com.svartifoss.snfell.common.LauncherIconController
 import com.svartifoss.snfell.common.MiscPreferences
 import com.svartifoss.snfell.common.MatejdroArtistAutosizeMigration
 import com.svartifoss.snfell.common.logging.ReleaseLogcatTree
@@ -89,7 +90,8 @@ class WearMusicCenter : Application(), HasAndroidInjector {
                 this,
                 PreferenceManager.getDefaultSharedPreferences(this)
                         .getString(MiscPreferences.APP_ICON_STYLE.key,
-                                MiscPreferences.APP_ICON_STYLE.defaultValue))
+                                MiscPreferences.APP_ICON_STYLE.defaultValue),
+                play = BuildConfig.FLAVOR == "play")
         // Builds that first introduced the artist-behaviour picker could materialize its generic
         // `static` default inside Matejdro's scope. Repair it before the process-lifetime sync
         // starts, otherwise that stale explicit value keeps overriding the face's smart default

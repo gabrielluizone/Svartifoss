@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="drawer_tip_summary">Všetky funkcie Svartifoss už máš k dispozícii — nič nie je zamknuté. Ak chceš poďakovať, môžeš nechať prepitné. Nič tým neodomkneš; pomôžeš mi len pokračovať vo vývoji aplikácie.</string>
+    <string name="drawer_tip_button">Podporiť vývojára</string>
+    <string name="tip_dialog_title">Nechať prepitné</string>
+    <string name="tip_dialog_message">Všetky funkcie už máš k dispozícii a prepitné na tom nič nemení. Je to len spôsob, ako poďakovať a podporiť ďalší vývoj. Ďakujem!</string>
+    <string name="tip_thanks">Ďakujem za tvoju podporu!</string>
+    <string name="tip_pending">Čaká sa na potvrdenie platby prepitného. Ďakujem!</string>
+    <string name="tip_failed">Prepitné sa nepodarilo odoslať. Skús to neskôr.</string>
+</resources>

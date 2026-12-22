@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="no_phone_app_description">بۆ بەکارهێنانی ئەم ئەپە لەسەر کاتژمێر، ئەپی Svartifoss لەسەر مۆبایل دابمەزرێنە.</string>
+    <string name="no_phone_app_button">لە مۆبایل بکەرەوە</string>
+    <string name="github_page_opened">لە مۆبایل کرایەوە</string>
+    <string name="github_page_opening_failed">لە مۆبایل نەکرایەوە</string>
+</resources>

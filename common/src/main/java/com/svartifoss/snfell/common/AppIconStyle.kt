@@ -1,7 +1,7 @@
 package com.svartifoss.snfell.common
 
 /**
- * The launcher icons the Play Store build lets the user choose between. One choice, synced from
+ * Launcher icon styles. One choice, synced from
  * the phone to the watch, so each style is really a pair of icons - the phone's and the watch's.
  *
  * - [SOLID]: the original flat background.
@@ -19,7 +19,8 @@ package com.svartifoss.snfell.common
  *   a saturated ground with a pale mark on the phone and a pale ground with a deep mark of the same
  *   hue on the watch (`launcher_coral_*`, `launcher_ocean_*`, `launcher_violet_*` in `common`).
  *
- * Every style is an `<activity-alias>` in each module's `src/play` manifest, and [aliasName] is
+ * [KITKAT] uses the red and white of the Android 4.4 Easter egg. GitHub offers it alongside
+ * the original flat icon. Play offers all the styles in this enum. [aliasName] is
  * what both launcher controllers address. The launcher only ever sees one of them enabled.
  * `AppIconStyleContractTest` pins that the enum, the manifests, the icon resources, the picker
  * arrays and the translations all list the same styles.
@@ -31,9 +32,21 @@ enum class AppIconStyle(val preferenceValue: String, val aliasName: String) {
     FEATHER("feather", ".LauncherIconFeather"),
     CORAL("coral", ".LauncherIconCoral"),
     OCEAN("ocean", ".LauncherIconOcean"),
-    VIOLET("violet", ".LauncherIconViolet");
+    VIOLET("violet", ".LauncherIconViolet"),
+    KITKAT("kitkat", ".LauncherIconKitKat");
+
+    // A separate original alias avoids inheriting a disabled Play alias during an in-place upgrade.
+    fun aliasForBuild(play: Boolean): String = if (!play && this == SOLID) ".LauncherIconOriginal" else aliasName
 
     companion object {
+        private val githubStyles = listOf(SOLID, KITKAT)
+
+        fun available(play: Boolean): List<AppIconStyle> = if (play) entries else githubStyles
+
+        /** Enforce the installed build's catalogue even for backups and mixed phone/watch pairs. */
+        fun forBuild(value: String?, play: Boolean): AppIconStyle =
+                available(play).firstOrNull { it.preferenceValue == value } ?: if (play) DEFAULT else SOLID
+
         /** What a new install, an unknown value and a missing value all resolve to. */
         val DEFAULT = GRADIENT
 
@@ -43,6 +56,6 @@ enum class AppIconStyle(val preferenceValue: String, val aliasName: String) {
          * rather than nothing.
          */
         fun fromPreference(value: String?): AppIconStyle =
-                entries.firstOrNull { it.preferenceValue == value } ?: DEFAULT
+                forBuild(value, play = true)
     }
 }

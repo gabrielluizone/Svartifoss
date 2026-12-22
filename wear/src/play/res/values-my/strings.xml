@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="no_phone_app_description">နာရီမှာ ဒီအက်ပ်ကို အသုံးပြုဖို့ ဖုန်းမှာ Svartifoss ကို ထည့်သွင်းပါ။</string>
+    <string name="no_phone_app_button">ဖုန်းမှာ ဖွင့်ရန်</string>
+    <string name="github_page_opened">ဖုန်းမှာ ဖွင့်ပြီးပါပြီ</string>
+    <string name="github_page_opening_failed">ဖုန်းမှာ ဖွင့်မရပါ</string>
+</resources>

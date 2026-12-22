@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="no_phone_app_description">घड्याळावर हे अॅप वापरण्यासाठी फोनवर Svartifoss इंस्टॉल करा.</string>
+    <string name="no_phone_app_button">फोनवर उघडा</string>
+    <string name="github_page_opened">फोनवर उघडले</string>
+    <string name="github_page_opening_failed">फोनवर उघडता आले नाही</string>
+</resources>

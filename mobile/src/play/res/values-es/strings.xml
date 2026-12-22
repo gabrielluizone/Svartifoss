@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="drawer_tip_summary">Ya tienes acceso a todas las funciones de Svartifoss; no hay nada bloqueado. Si quieres dar las gracias, puedes dejar una propina. No desbloquea nada: simplemente me ayuda a seguir mejorando la aplicación.</string>
+    <string name="drawer_tip_button">Apoyar al desarrollador</string>
+    <string name="tip_dialog_title">Dejar una propina</string>
+    <string name="tip_dialog_message">Ya tienes todas las funciones disponibles y la propina no cambia eso. Es solo una forma de dar las gracias y ayudar a que el desarrollo continúe. ¡Gracias!</string>
+    <string name="tip_thanks">¡Muchas gracias por tu apoyo!</string>
+    <string name="tip_pending">La propina está pendiente de confirmación del pago. ¡Gracias!</string>
+    <string name="tip_failed">No se pudo completar la propina. Inténtalo de nuevo más tarde.</string>
+</resources>

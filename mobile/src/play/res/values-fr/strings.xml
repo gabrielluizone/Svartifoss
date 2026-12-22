@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="drawer_tip_summary">Toutes les fonctionnalités de Svartifoss sont déjà accessibles : rien n’est verrouillé. Si tu veux quand même me remercier, tu peux laisser un pourboire. Il ne débloque rien ; il m’aide simplement à continuer de développer l’application.</string>
+    <string name="drawer_tip_button">Soutenir le développeur</string>
+    <string name="tip_dialog_title">Laisser un pourboire</string>
+    <string name="tip_dialog_message">Toutes les fonctionnalités sont déjà accessibles, et le pourboire n’y change rien. C’est simplement une façon de dire merci et d’aider à financer la suite. Merci !</string>
+    <string name="tip_thanks">Merci beaucoup pour ton soutien !</string>
+    <string name="tip_pending">Le pourboire attend la confirmation du paiement. Merci !</string>
+    <string name="tip_failed">Le pourboire n’a pas pu être effectué. Réessaie plus tard.</string>
+</resources>

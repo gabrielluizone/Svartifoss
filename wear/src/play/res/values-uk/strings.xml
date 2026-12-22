@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="no_phone_app_description">Установи Svartifoss на телефон, щоб користуватися цим застосунком на годиннику.</string>
+    <string name="no_phone_app_button">Відкрити на телефоні</string>
+    <string name="github_page_opened">Відкрито на телефоні</string>
+    <string name="github_page_opening_failed">Не вдалося відкрити на телефоні</string>
+</resources>

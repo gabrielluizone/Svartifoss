@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="no_phone_app_description">Pasang Svartifoss pada telefon untuk menggunakan aplikasi ini pada jam tangan.</string>
+    <string name="no_phone_app_button">Buka pada telefon</string>
+    <string name="github_page_opened">Dibuka pada telefon</string>
+    <string name="github_page_opening_failed">Tidak dapat dibuka pada telefon</string>
+</resources>

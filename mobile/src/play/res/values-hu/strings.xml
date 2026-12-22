@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="drawer_tip_summary">A Svartifoss minden funkciója elérhető számodra, semmi sincs zárolva. Ha szeretnéd megköszönni, adhatsz borravalót. Ez nem old fel semmit, csak segít tovább fejleszteni az alkalmazást.</string>
+    <string name="drawer_tip_button">A fejlesztő támogatása</string>
+    <string name="tip_dialog_title">Borravaló küldése</string>
+    <string name="tip_dialog_message">Minden funkció elérhető, a borravaló ezen nem változtat. Ez csak egy módja annak, hogy köszönetet mondj és segítsd a további fejlesztést. Köszönöm!</string>
+    <string name="tip_thanks">Nagyon köszönöm a támogatásodat!</string>
+    <string name="tip_pending">A borravaló fizetési megerősítésre vár. Köszönöm!</string>
+    <string name="tip_failed">A borravalót nem sikerült elküldeni. Próbáld meg később újra.</string>
+</resources>

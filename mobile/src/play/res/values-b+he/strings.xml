@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="drawer_tip_summary">כל התכונות של Svartifoss כבר זמינות לך — שום דבר באפליקציה לא נעול. אם בכל זאת תרצה לומר תודה, אפשר להשאיר טיפ. הוא לא פותח תכונות; הוא רק עוזר לי להמשיך לשפר את האפליקציה.</string>
+    <string name="drawer_tip_button">תמיכה במפתח</string>
+    <string name="tip_dialog_title">השארת טיפ</string>
+    <string name="tip_dialog_message">כל התכונות כבר זמינות לך, וטיפ לא משנה את זה. זו רק דרך לומר תודה ולעזור לממן את ההמשך. תודה!</string>
+    <string name="tip_thanks">תודה רבה על התמיכה!</string>
+    <string name="tip_pending">הטיפ ממתין לאישור התשלום. תודה!</string>
+    <string name="tip_failed">לא הצלחנו להשלים את הטיפ. נסה שוב מאוחר יותר.</string>
+</resources>

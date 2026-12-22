@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="drawer_tip_summary">Du har allerede tilgang til alle funksjonene i Svartifoss — ingenting er låst. Hvis du vil si takk, kan du gi et tips. Det låser ikke opp noe, men hjelper meg med å utvikle appen videre.</string>
+    <string name="drawer_tip_button">Støtt utvikleren</string>
+    <string name="tip_dialog_title">Gi et tips</string>
+    <string name="tip_dialog_message">Alle funksjonene er allerede tilgjengelige, og et tips endrer ikke på det. Det er bare en måte å si takk på og støtte det videre arbeidet. Takk!</string>
+    <string name="tip_thanks">Tusen takk for støtten!</string>
+    <string name="tip_pending">Tipset venter på betalingsbekreftelse. Takk!</string>
+    <string name="tip_failed">Tipset kunne ikke fullføres. Prøv igjen senere.</string>
+</resources>

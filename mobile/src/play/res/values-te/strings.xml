@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="drawer_tip_summary">Svartifoss‌లోని అన్ని ఫీచర్లు మీకు ఇప్పటికే అందుబాటులో ఉన్నాయి; ఏదీ లాక్ చేయలేదు. ధన్యవాదాలు చెప్పాలనుకుంటే టిప్ ఇవ్వవచ్చు. దాంతో కొత్త ఫీచర్లు తెరుచుకోవు; యాప్‌ను ఇంకా మెరుగుపరచడానికి నాకు తోడ్పడుతుంది.</string>
+    <string name="drawer_tip_button">డెవలపర్‌కు మద్దతు ఇవ్వండి</string>
+    <string name="tip_dialog_title">టిప్ ఇవ్వండి</string>
+    <string name="tip_dialog_message">అన్ని ఫీచర్లు ఇప్పటికే అందుబాటులో ఉన్నాయి; టిప్ ఇవ్వడం వల్ల ఏమీ మారదు. కృతజ్ఞత చెప్పి, తర్వాతి అభివృద్ధికి తోడ్పడే ఒక మార్గం ఇది. ధన్యవాదాలు!</string>
+    <string name="tip_thanks">మీ మద్దతుకు చాలా ధన్యవాదాలు!</string>
+    <string name="tip_pending">టిప్ చెల్లింపు నిర్ధారణ కోసం వేచి ఉంది. ధన్యవాదాలు!</string>
+    <string name="tip_failed">టిప్ పూర్తి కాలేదు. తర్వాత మళ్లీ ప్రయత్నించండి.</string>
+</resources>

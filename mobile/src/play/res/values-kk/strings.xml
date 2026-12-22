@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="drawer_tip_summary">Svartifoss қолданбасының барлық мүмкіндігі қолжетімді, ештеңе бұғатталмаған. Алғыс айтқың келсе, шайпұл қалдыра аласың. Ол ештеңені ашпайды, тек қолданбаны дамытуды жалғастыруыма көмектеседі.</string>
+    <string name="drawer_tip_button">Әзірлеушіге қолдау көрсету</string>
+    <string name="tip_dialog_title">Шайпұл қалдыру</string>
+    <string name="tip_dialog_message">Барлық мүмкіндік саған қолжетімді, шайпұл оны өзгертпейді. Бұл — алғыс айтып, әрі қарай дамытуға көмектесудің бір жолы. Рақмет!</string>
+    <string name="tip_thanks">Қолдауың үшін көп рақмет!</string>
+    <string name="tip_pending">Шайпұл төлемінің расталуын күтіп тұр. Рақмет!</string>
+    <string name="tip_failed">Шайпұлды төлеу мүмкін болмады. Кейінірек қайталап көр.</string>
+</resources>

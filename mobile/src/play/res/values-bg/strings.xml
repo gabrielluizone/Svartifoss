@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="drawer_tip_summary">Вече имаш достъп до всички функции на Svartifoss — нищо не е заключено. Ако искаш да благодариш, можеш да оставиш бакшиш. Той не отключва нищо, а само ми помага да продължа да развивам приложението.</string>
+    <string name="drawer_tip_button">Подкрепи разработчика</string>
+    <string name="tip_dialog_title">Остави бакшиш</string>
+    <string name="tip_dialog_message">Всички функции вече са достъпни и бакшишът не променя това. Това е просто начин да благодариш и да помогнеш за бъдещото развитие. Благодарим ти!</string>
+    <string name="tip_thanks">Благодарим ти за подкрепата!</string>
+    <string name="tip_pending">Изчаква се потвърждение на плащането. Благодарим ти!</string>
+    <string name="tip_failed">Бакшишът не беше обработен. Опитай отново по-късно.</string>
+</resources>

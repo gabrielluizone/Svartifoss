@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="drawer_tip_summary">Svartifossのすべての機能をすでに利用できます。制限されている機能はありません。応援したい場合はチップを贈れます。機能が追加されることはありませんが、アプリの開発を続ける助けになります。</string>
+    <string name="drawer_tip_button">開発者を応援</string>
+    <string name="tip_dialog_title">チップを贈る</string>
+    <string name="tip_dialog_message">すべての機能はすでに利用できます。チップを贈っても機能は変わりません。感謝を伝え、今後の開発を応援するためのものです。ありがとうございます！</string>
+    <string name="tip_thanks">応援ありがとうございます！</string>
+    <string name="tip_pending">チップの支払い確認を待っています。ありがとうございます！</string>
+    <string name="tip_failed">チップを完了できませんでした。しばらくしてからもう一度お試しください。</string>
+</resources>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="no_phone_app_description">請先在手機上安裝 Svartifoss，才能在手錶上使用此應用程式。</string>
+    <string name="no_phone_app_button">在手機上開啟</string>
+    <string name="github_page_opened">已在手機上開啟</string>
+    <string name="github_page_opening_failed">無法在手機上開啟</string>
+</resources>

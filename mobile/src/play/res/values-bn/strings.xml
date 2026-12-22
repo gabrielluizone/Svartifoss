@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="drawer_tip_summary">Svartifoss-এর সব সুবিধাই আপনার জন্য খোলা—কিছুই লক করা নেই। ধন্যবাদ জানাতে চাইলে টিপ দিতে পারেন। এতে কোনো সুবিধা আনলক হবে না; অ্যাপটির উন্নতি চালিয়ে যেতে এটি আমাকে সাহায্য করবে।</string>
+    <string name="drawer_tip_button">ডেভেলপারকে সহায়তা করুন</string>
+    <string name="tip_dialog_title">টিপ দিন</string>
+    <string name="tip_dialog_message">সব সুবিধাই আপনার জন্য আগে থেকে খোলা, টিপ দিলেও এর কোনো পরিবর্তন হবে না। এটি শুধু ধন্যবাদ জানানোর এবং পরের উন্নয়নে সাহায্য করার একটি উপায়। ধন্যবাদ!</string>
+    <string name="tip_thanks">আপনার সহায়তার জন্য অনেক ধন্যবাদ!</string>
+    <string name="tip_pending">আপনার টিপের পেমেন্ট নিশ্চিত হওয়ার অপেক্ষায় আছে। ধন্যবাদ!</string>
+    <string name="tip_failed">টিপটি সম্পন্ন করা যায়নি। পরে আবার চেষ্টা করুন।</string>
+</resources>

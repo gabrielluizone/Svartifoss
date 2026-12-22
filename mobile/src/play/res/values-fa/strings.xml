@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="drawer_tip_summary">همه قابلیت‌های Svartifoss در اختیار شماست و چیزی قفل نیست. اگر می‌خواهید تشکر کنید، می‌توانید انعام بدهید. انعام قابلیتی را باز نمی‌کند؛ فقط کمک می‌کند توسعهٔ برنامه را ادامه بدهم.</string>
+    <string name="drawer_tip_button">حمایت از توسعه‌دهنده</string>
+    <string name="tip_dialog_title">پرداخت انعام</string>
+    <string name="tip_dialog_message">همهٔ قابلیت‌ها از قبل در دسترس شما هستند و انعام چیزی را تغییر نمی‌دهد. این فقط راهی برای تشکر و کمک به ادامهٔ توسعه است. سپاسگزارم!</string>
+    <string name="tip_thanks">از حمایت شما بسیار سپاسگزارم!</string>
+    <string name="tip_pending">انعام در انتظار تأیید پرداخت است. سپاسگزارم!</string>
+    <string name="tip_failed">پرداخت انعام انجام نشد. بعداً دوباره تلاش کنید.</string>
+</resources>

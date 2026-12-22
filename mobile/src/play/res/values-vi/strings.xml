@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="drawer_tip_summary">Bạn đã có thể dùng mọi tính năng của Svartifoss, không có gì bị khóa. Nếu muốn cảm ơn, bạn có thể gửi một khoản ủng hộ. Khoản này không mở khóa tính năng nào, chỉ giúp tôi tiếp tục phát triển ứng dụng.</string>
+    <string name="drawer_tip_button">Ủng hộ nhà phát triển</string>
+    <string name="tip_dialog_title">Gửi tiền ủng hộ</string>
+    <string name="tip_dialog_message">Mọi tính năng đã có sẵn và khoản ủng hộ không làm thay đổi điều đó. Đây chỉ là cách cảm ơn và góp sức cho những cải tiến tiếp theo. Cảm ơn bạn!</string>
+    <string name="tip_thanks">Cảm ơn bạn rất nhiều vì đã ủng hộ!</string>
+    <string name="tip_pending">Khoản ủng hộ đang chờ xác nhận thanh toán. Cảm ơn bạn!</string>
+    <string name="tip_failed">Không thể hoàn tất khoản ủng hộ. Hãy thử lại sau.</string>
+</resources>

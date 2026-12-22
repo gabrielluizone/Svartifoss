@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="drawer_tip_summary">Svartifoss’un tüm özellikleri zaten kullanımına açık; kilitli hiçbir şey yok. Teşekkür etmek istersen bahşiş bırakabilirsin. Bahşiş yeni bir özellik açmaz, yalnızca uygulamayı geliştirmeye devam etmeme yardımcı olur.</string>
+    <string name="drawer_tip_button">Geliştiriciyi destekle</string>
+    <string name="tip_dialog_title">Bahşiş bırak</string>
+    <string name="tip_dialog_message">Tüm özellikler zaten kullanımına açık; bahşiş bunu değiştirmez. Sadece teşekkür etmenin ve geliştirme çalışmalarına destek olmanın bir yolu. Teşekkürler!</string>
+    <string name="tip_thanks">Desteğin için çok teşekkürler!</string>
+    <string name="tip_pending">Bahşiş ödemesinin onaylanması bekleniyor. Teşekkürler!</string>
+    <string name="tip_failed">Bahşiş tamamlanamadı. Daha sonra tekrar dene.</string>
+</resources>

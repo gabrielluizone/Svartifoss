@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="drawer_tip_summary">Все функции Svartifoss уже доступны — ничего не заблокировано. Если хотите поблагодарить, можно оставить чаевые. Они не открывают дополнительные возможности, а помогают мне дальше развивать приложение.</string>
+    <string name="drawer_tip_button">Поддержать разработчика</string>
+    <string name="tip_dialog_title">Оставить чаевые</string>
+    <string name="tip_dialog_message">Все функции уже доступны, и чаевые ничего не меняют. Это просто способ сказать спасибо и поддержать дальнейшую разработку. Спасибо!</string>
+    <string name="tip_thanks">Большое спасибо за поддержку!</string>
+    <string name="tip_pending">Ожидается подтверждение оплаты чаевых. Спасибо!</string>
+    <string name="tip_failed">Не удалось оставить чаевые. Попробуйте позже.</string>
+</resources>

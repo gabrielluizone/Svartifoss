@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="drawer_tip_summary">Sinulla on jo kaikki Svartifossin ominaisuudet käytössäsi — mitään ei ole lukittu. Jos haluat kiittää, voit jättää tipin. Se ei avaa lisäominaisuuksia, vaan auttaa minua kehittämään sovellusta edelleen.</string>
+    <string name="drawer_tip_button">Tue kehittäjää</string>
+    <string name="tip_dialog_title">Jätä tippi</string>
+    <string name="tip_dialog_message">Kaikki ominaisuudet ovat jo käytössäsi, eikä tippi muuta sitä. Se on vain tapa kiittää ja auttaa sovelluksen kehitystyötä jatkumaan. Kiitos!</string>
+    <string name="tip_thanks">Kiitos paljon tuestasi!</string>
+    <string name="tip_pending">Tippi odottaa maksun vahvistusta. Kiitos!</string>
+    <string name="tip_failed">Tipin maksaminen ei onnistunut. Yritä myöhemmin uudelleen.</string>
+</resources>

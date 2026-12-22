@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="drawer_tip_summary">Svartifoss의 모든 기능을 이미 사용할 수 있어요. 잠겨 있는 기능은 없습니다. 감사의 뜻을 전하고 싶다면 팁을 남겨 주세요. 기능이 추가되지는 않지만 앱을 계속 개선하는 데 도움이 됩니다.</string>
+    <string name="drawer_tip_button">개발자 후원하기</string>
+    <string name="tip_dialog_title">팁 보내기</string>
+    <string name="tip_dialog_message">모든 기능을 이미 사용할 수 있으며 팁을 보내도 달라지는 점은 없습니다. 감사 인사를 전하고 앞으로의 개발을 돕는 방법일 뿐이에요. 감사합니다!</string>
+    <string name="tip_thanks">후원해 주셔서 정말 감사합니다!</string>
+    <string name="tip_pending">팁 결제 확인을 기다리는 중입니다. 감사합니다!</string>
+    <string name="tip_failed">팁을 완료하지 못했어요. 나중에 다시 시도해 주세요.</string>
+</resources>

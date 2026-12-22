@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="no_phone_app_description">Installa Svartifoss sul telefono per usare questa app sull’orologio.</string>
+    <string name="no_phone_app_button">Apri sul telefono</string>
+    <string name="github_page_opened">Aperto sul telefono</string>
+    <string name="github_page_opening_failed">Impossibile aprire sul telefono</string>
+</resources>

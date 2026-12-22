@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="drawer_tip_summary">Všechny funkce Svartifoss už máš k dispozici, nic není zamčené. Pokud chceš poděkovat, můžeš přispět. Příspěvek nic neodemkne; pomůže mi jen dál aplikaci rozvíjet.</string>
+    <string name="drawer_tip_button">Podpořit vývojáře</string>
+    <string name="tip_dialog_title">Přispět</string>
+    <string name="tip_dialog_message">Všechny funkce už máš k dispozici a příspěvek na tom nic nemění. Je to jen způsob, jak poděkovat a podpořit další vývoj. Děkuji!</string>
+    <string name="tip_thanks">Moc děkuji za podporu!</string>
+    <string name="tip_pending">Čeká se na potvrzení platby příspěvku. Děkuji!</string>
+    <string name="tip_failed">Příspěvek se nepodařilo dokončit. Zkus to později.</string>
+</resources>

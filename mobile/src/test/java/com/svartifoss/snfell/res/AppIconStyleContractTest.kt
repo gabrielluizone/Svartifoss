@@ -48,7 +48,7 @@ class AppIconStyleContractTest {
     private val styles = AppIconStyle.entries
 
     private val phoneColourFiles = listOf(
-            "mobile/src/play/res/values/launcher_preview_colors.xml",
+            "mobile/src/main/res/values/launcher_preview_colors.xml",
             "mobile/src/play/res/values/colors.xml",
             "mobile/src/main/res/values/colors.xml",
             "common/src/main/res/values/colors.xml")
@@ -106,7 +106,7 @@ class AppIconStyleContractTest {
         localeDirs.sortedBy { it.name }.forEach { dir ->
             val names = xml("mobile/src/main/res/${dir.name}/strings.xml").all("string")
                     .associate { it.attr("name") to it.textContent.trim() }
-            styles.forEach { style ->
+            styles.filterNot { it == AppIconStyle.KITKAT }.forEach { style ->
                 if (names["app_icon_style_${style.preferenceValue}"].isNullOrBlank()) {
                     missing += "${dir.name}: app_icon_style_${style.preferenceValue}"
                 }
@@ -120,7 +120,11 @@ class AppIconStyleContractTest {
         val row = xml("mobile/src/main/res/xml/settings.xml").all("com.svartifoss.snfell.view.settings.AppIconStylePreference")
                 .singleOrNull { it.attr("android:key") == "app_icon_style" }
                 ?: fail("the app_icon_style row must use AppIconStylePreference so its dialog shows previews").let { error("unreachable") }
-        assertEquals(AppIconStyle.DEFAULT.preferenceValue, row.attr("android:defaultValue"))
+        assertEquals("@string/app_icon_default", row.attr("android:defaultValue"))
+        assertEquals(AppIconStyle.DEFAULT.preferenceValue, xml("mobile/src/main/res/values/arrays.xml")
+                .all("string").single { it.attr("name") == "app_icon_default" }.textContent)
+        assertEquals("KitKat · Android 4.4.4", xml("mobile/src/main/res/values/strings.xml")
+                .all("string").single { it.attr("name") == "app_icon_style_kitkat" }.textContent)
         assertEquals("@array/app_icon_style_entries", row.attr("android:entries"))
         assertEquals("@array/app_icon_style_values", row.attr("android:entryValues"))
     }
@@ -131,7 +135,7 @@ class AppIconStyleContractTest {
         // a phone with no Wearable API, which left the launcher icon unchanged after a choice. The
         // picker is the one place a person chooses, so it must apply the alias too.
         val picker = text("mobile/src/main/java/com/svartifoss/snfell/view/settings/AppIconStylePreference.kt")
-        assertTrue(picker.contains("LauncherIconController.apply(context, value)"))
+        assertTrue(picker.contains("LauncherIconController.apply(context, value, play = BuildConfig.FLAVOR == \"play\")"))
     }
 
     // ---- the manifests ----
@@ -150,7 +154,7 @@ class AppIconStyleContractTest {
                 val alias = declared.getValue(style.aliasName)
                 assertEquals("$path ${style.aliasName} must be exported or the launcher cannot start it",
                         "true", alias.attr("android:exported"))
-                assertEquals("@mipmap/ic_launcher_play_${style.preferenceValue}", alias.attr("android:icon"))
+                assertEquals("@mipmap/${style.iconName}", alias.attr("android:icon"))
                 assertEquals(alias.attr("android:icon"), alias.attr("android:roundIcon"))
                 val launcher = alias.getElementsByTagName("category")
                 assertTrue("$path ${style.aliasName} must carry the LAUNCHER category",
@@ -210,7 +214,7 @@ class AppIconStyleContractTest {
         // @null - the androidx theme it inherits fills the platform attribute with the generic
         // Android icon, so a theme that merely leaves the item out would show that robot instead of
         // the launcher icon.
-        val items = styleItems("wear/src/play/res/values-v31/styles.xml", "AppTheme.Starting")
+        val items = styleItems("wear/src/main/res/values-v31/styles.xml", "AppTheme.Starting")
         assertEquals("@null", items["android:windowSplashScreenAnimatedIcon"])
         assertFalse("an icon of the library's own here would be the one every style opens with",
                 items.containsKey("windowSplashScreenAnimatedIcon"))
@@ -224,37 +228,81 @@ class AppIconStyleContractTest {
         val base = styleItems("wear/src/main/res/values/styles.xml", "Base.AppTheme.Starting")
         assertEquals("@style/AppTheme", base["postSplashScreenTheme"])
         assertEquals("@android:color/black", base["windowSplashScreenBackground"])
-        listOf("wear/src/main/res/values/styles.xml", "wear/src/play/res/values-v31/styles.xml").forEach {
+        listOf("wear/src/main/res/values/styles.xml", "wear/src/main/res/values-v31/styles.xml").forEach {
             assertEquals("$it: AppTheme.Starting must build on the shared base",
                     "Base.AppTheme.Starting", style(it, "AppTheme.Starting").attr("parent"))
         }
     }
 
     @Test
-    fun noOtherManifestDeclaresAnAlias() {
-        listOf(
-                "mobile/src/main/AndroidManifest.xml", "mobile/src/github/AndroidManifest.xml",
-                "wear/src/main/AndroidManifest.xml", "wear/src/github/AndroidManifest.xml"
-        ).filter { exists(it) }.forEach {
-            assertFalse("$it must not declare launcher aliases: the GitHub build keeps its original launcher entry",
-                    text(it).contains("<activity-alias"))
+    fun githubOnlyPackagesOriginalAndKitKat() {
+        val path = "mobile/src/github/res/values/app_icons.xml"
+        val choices = AppIconStyle.available(play = false)
+        assertEquals(listOf("solid", "kitkat"), arrayItems(path, "app_icon_style_values"))
+        assertEquals(listOf("@string/color_picker_default", "@string/app_icon_style_kitkat"),
+                arrayItems(path, "app_icon_style_entries"))
+        assertEquals("solid", xml(path).all("string").single { it.attr("name") == "app_icon_default" }.textContent)
+        val seam = text("mobile/src/github/java/com/svartifoss/snfell/view/settings/AppIconPreviews.kt")
+        for (device in listOf("phone", "watch")) {
+            for (choice in choices) {
+                assertTrue(seam.contains("AppIconStyle.${choice.name} -> R.drawable.launcher_preview_${device}_${choice.preferenceValue}"))
+            }
+        }
+        for (module in listOf("mobile", "wear")) {
+            assertTrue(aliases("$module/src/main/AndroidManifest.xml").isEmpty())
+            val declared = aliases("$module/src/github/AndroidManifest.xml")
+            assertEquals(choices.map { it.aliasForBuild(play = false) }.toSet(), declared.keys)
+            assertEquals(setOf(".LauncherIconOriginal"), declared.filterValues { it.attr("android:enabled") == "true" }.keys)
+            assertEquals("@mipmap/ic_launcher", declared.getValue(".LauncherIconOriginal").attr("android:icon"))
+            assertEquals("@mipmap/ic_launcher_kitkat", declared.getValue(".LauncherIconKitKat").attr("android:icon"))
+            for (source in listOf("main", "github")) {
+                assertFalse(file("$module/src/$source").walkTopDown().any { it.name.startsWith("ic_launcher_play_") })
+            }
         }
     }
 
-    // ---- the icons ----
+    private val AppIconStyle.iconName: String
+        get() = if (this == AppIconStyle.KITKAT) "ic_launcher_kitkat" else "ic_launcher_play_$preferenceValue"
+
+    private fun iconPath(module: String, style: AppIconStyle, folder: String = "mipmap-anydpi-v26"): String {
+        val source = if (style == AppIconStyle.KITKAT) "main" else "play"
+        return "$module/src/$source/res/$folder/${style.iconName}.xml"
+    }
+
+    private fun foregroundPath(module: String, style: AppIconStyle) =
+            iconPath(module, style, "drawable").removeSuffix(".xml") + "_foreground.xml"
 
     @Test
     fun everyAliasIconExistsInBothResourceForms() {
-        // lint's MissingDefaultResource is fatal for a release build: a mipmap that exists only
-        // under -anydpi-v26 has no default, and the pre-26 form is what an older phone loads.
-        listOf("mobile", "wear").forEach { module ->
-            styles.forEach { style ->
-                val name = "ic_launcher_play_${style.preferenceValue}.xml"
-                assertTrue("$module is missing mipmap/$name", exists("$module/src/play/res/mipmap/$name"))
-                assertTrue("$module is missing mipmap-anydpi-v26/$name",
-                        exists("$module/src/play/res/mipmap-anydpi-v26/$name"))
+        for (module in listOf("mobile", "wear")) {
+            for (style in styles) {
+                for (folder in listOf("mipmap", "mipmap-anydpi-v26")) {
+                    val path = iconPath(module, style, folder)
+                    assertTrue("missing $path", exists(path))
+                }
+            }
+
+            val foreground = text(foregroundPath(module, AppIconStyle.KITKAT))
+            if (module == "mobile") {
+                assertFalse(foreground.contains("@drawable/ic_launcher_kitkat_plate"))
+                assertTrue(foreground.contains("@drawable/ic_launcher_kitkat_phone_oval"))
+                assertFalse(foreground.contains("android:tint"))
+            } else {
+                assertTrue(foreground.contains("@drawable/ic_launcher_kitkat_robot"))
+                assertTrue(foreground.contains("@drawable/ic_launcher_kitkat_plate"))
+                assertFalse(foreground.contains("android:tint"))
             }
         }
+        assertTrue(exists("common/src/main/res/drawable/ic_launcher_kitkat_plate.xml"))
+        assertTrue(exists("common/src/main/res/drawable-nodpi/ic_launcher_kitkat_robot.png"))
+        assertTrue(exists("mobile/src/main/res/drawable-nodpi/ic_launcher_kitkat_phone_oval.png"))
+        val phonePreview = text("mobile/src/main/res/drawable/launcher_preview_phone_kitkat.xml")
+        assertTrue(phonePreview.contains("@color/launcher_kitkat_phone_background"))
+        assertTrue(phonePreview.contains("@drawable/ic_launcher_kitkat_phone_oval"))
+        assertFalse(phonePreview.contains("@drawable/ic_launcher_kitkat_plate"))
+        val watchPreview = text("mobile/src/main/res/drawable/launcher_preview_watch_kitkat.xml")
+        assertTrue(watchPreview.contains("@drawable/ic_launcher_kitkat_plate"))
+        assertTrue(watchPreview.contains("@drawable/ic_launcher_kitkat_robot"))
     }
 
     // ---- the flat styles: the requested colours, device by device ----
@@ -300,9 +348,9 @@ class AppIconStyleContractTest {
                     watchMark = "launcher_violet_watch_mark" to "#4B3D7A"))
 
     @Test
-    fun everyStyleButTheTwoOriginalsIsCheckedAsAFlatStyle() {
+    fun everySolidMarkStyleIsCheckedAsAFlatStyle() {
         // A style missing from the table above would be covered by none of the tests below.
-        assertEquals(styles.toSet() - setOf(AppIconStyle.SOLID, AppIconStyle.GRADIENT),
+        assertEquals(styles.toSet() - setOf(AppIconStyle.SOLID, AppIconStyle.GRADIENT, AppIconStyle.KITKAT),
                 flatStyles.map { it.style }.toSet())
     }
 
@@ -337,9 +385,14 @@ class AppIconStyleContractTest {
         val icons = listOf(
                 "mobile/src/main/res/mipmap-anydpi-v26/ic_launcher.xml",
                 "mobile/src/main/res/mipmap-anydpi-v26/ic_launcher_round.xml") +
-                styles.map { "mobile/src/play/res/mipmap-anydpi-v26/ic_launcher_play_${it.preferenceValue}.xml" }
+                styles.map { iconPath("mobile", it) }
         icons.forEach { path ->
-            assertEquals("$path: monochrome layer", "@mipmap/ic_launcher_foreground",
+            val expected = if (path.endsWith("ic_launcher_kitkat.xml")) {
+                "@drawable/ic_launcher_kitkat_robot"
+            } else {
+                "@mipmap/ic_launcher_foreground"
+            }
+            assertEquals("$path: monochrome layer", expected,
                     xml(path).all("monochrome").single().attr("android:drawable"))
         }
     }
@@ -347,39 +400,36 @@ class AppIconStyleContractTest {
     @Test
     fun thePhoneFlatIconsAreTheirBackgroundWithTheirMark() {
         flatStyles.forEach { flat ->
-            val value = flat.style.preferenceValue
-            val (background, foreground) = adaptive("mobile/src/play/res/mipmap-anydpi-v26/ic_launcher_play_$value.xml")
+            val (background, foreground) = adaptive(iconPath("mobile", flat.style))
             assertEquals("${flat.style.name}: phone background", flat.phoneBackground.second, colour(phoneColourFiles, background))
-            assertEquals("@drawable/ic_launcher_play_${value}_foreground", foreground)
+            assertEquals("@drawable/${flat.style.iconName}_foreground", foreground)
             assertEquals("${flat.style.name}: phone mark", flat.phoneMark.second,
-                    colour(phoneColourFiles, tintOf("mobile/src/play/res/drawable/ic_launcher_play_${value}_foreground.xml")))
+                    colour(phoneColourFiles, tintOf(foregroundPath("mobile", flat.style))))
         }
     }
 
     @Test
     fun theWatchFlatIconsAreTheirBackgroundWithTheirMark() {
         flatStyles.forEach { flat ->
-            val value = flat.style.preferenceValue
-            val (background, foreground) = adaptive("wear/src/play/res/mipmap-anydpi-v26/ic_launcher_play_$value.xml")
+            val (background, foreground) = adaptive(iconPath("wear", flat.style))
             assertEquals("${flat.style.name}: watch background", flat.watchBackground.second, colour(watchColourFiles, background))
-            assertEquals("@drawable/ic_launcher_play_${value}_foreground", foreground)
+            assertEquals("@drawable/${flat.style.iconName}_foreground", foreground)
             assertEquals("${flat.style.name}: watch mark", flat.watchMark.second,
-                    colour(watchColourFiles, tintOf("wear/src/play/res/drawable/ic_launcher_play_${value}_foreground.xml")))
+                    colour(watchColourFiles, tintOf(foregroundPath("wear", flat.style))))
         }
     }
 
     @Test
     fun thePreAdaptiveFormsUseTheSameColoursAsTheAdaptiveOnes() {
         flatStyles.forEach { flat ->
-            val value = flat.style.preferenceValue
             mapOf("mobile" to (flat.phoneBackground.first to flat.phoneMark.first),
                     "wear" to (flat.watchBackground.first to flat.watchMark.first))
                     .forEach { (module, colours) ->
-                        val layers = xml("$module/src/play/res/mipmap/ic_launcher_play_$value.xml").all("item")
+                        val layers = xml(iconPath(module, flat.style, "mipmap")).all("item")
                         assertEquals("${flat.style.name} $module background layer", "@color/${colours.first}", layers[0].attr("android:drawable"))
                         assertEquals("${flat.style.name} $module mark layer",
-                                "@drawable/ic_launcher_play_${value}_foreground", layers[1].attr("android:drawable"))
-                        assertTrue(text("$module/src/play/res/drawable/ic_launcher_play_${value}_foreground.xml")
+                                "@drawable/${flat.style.iconName}_foreground", layers[1].attr("android:drawable"))
+                        assertTrue(text(foregroundPath(module, flat.style))
                                 .contains("@color/${colours.second}"))
                     }
         }
@@ -417,8 +467,10 @@ class AppIconStyleContractTest {
 
     // ---- the picker's previews ----
 
-    private fun previewPath(device: String, style: AppIconStyle) =
-            "mobile/src/play/res/drawable/launcher_preview_${device}_${style.preferenceValue}.xml"
+    private fun previewPath(device: String, style: AppIconStyle): String {
+        val source = if (style in AppIconStyle.available(play = false)) "main" else "play"
+        return "mobile/src/$source/res/drawable/launcher_preview_${device}_${style.preferenceValue}.xml"
+    }
 
     @Test
     fun everyStyleHasAPreviewForBothDevicesAndTheSeamNamesThem() {
@@ -445,8 +497,10 @@ class AppIconStyleContractTest {
 
     @Test
     fun thePhonePreviewsPaintWithTheColoursTheRealPhoneIconsUse() {
-        styles.forEach { style ->
-            val real = "mobile/src/play/res/mipmap-anydpi-v26/ic_launcher_play_${style.preferenceValue}.xml"
+        // KitKat's phone foreground is a complete raster badge, not the tintable shared glyph
+        // used by the other styles. Its layers are checked in everyAliasIconExistsInBothResourceForms.
+        styles.filterNot { it == AppIconStyle.KITKAT }.forEach { style ->
+            val real = iconPath("mobile", style)
             val (background, foreground) = adaptive(real)
             val expectedBackground = if (background.startsWith("@color/")) listOf(background) else {
                 // A gradient: the real icon's background is a shape with the two end colours.
@@ -458,7 +512,7 @@ class AppIconStyleContractTest {
                     expectedBackground, preview.background)
 
             val expectedTint = if (foreground.startsWith("@drawable/")) {
-                tintOf("mobile/src/play/res/drawable/${foreground.removePrefix("@drawable/")}.xml")
+                tintOf(foregroundPath("mobile", style))
             } else null
             assertEquals("${style.name}: the phone preview's mark must be tinted as the real icon's is",
                     expectedTint, preview.markTint)
@@ -467,8 +521,10 @@ class AppIconStyleContractTest {
 
     @Test
     fun theWatchPreviewsPaintWithTheColoursTheRealWatchIconsUse() {
-        styles.forEach { style ->
-            val (background, foreground) = adaptive("wear/src/play/res/mipmap-anydpi-v26/ic_launcher_play_${style.preferenceValue}.xml")
+        // KitKat's watch foreground combines a plate and the robot artwork without a tint. Its
+        // layers are checked in everyAliasIconExistsInBothResourceForms.
+        styles.filterNot { it == AppIconStyle.KITKAT }.forEach { style ->
+            val (background, foreground) = adaptive(iconPath("wear", style))
             val expected: List<String> = if (background.startsWith("@color/")) {
                 listOf(colour(watchColourFiles, background))
             } else {
@@ -482,7 +538,7 @@ class AppIconStyleContractTest {
             // Flat watch styles draw the shared dark mark untinted; the preview recolours the
             // phone's copy of it, so the colour it uses must be the mark's own.
             val expectedMark = if (foreground.startsWith("@drawable/")) {
-                colour(watchColourFiles, tintOf("wear/src/play/res/drawable/${foreground.removePrefix("@drawable/")}.xml"))
+                colour(watchColourFiles, tintOf(foregroundPath("wear", style)))
             } else darkMarkColour()
             val actualMark = colour(phoneColourFiles, preview.markTint ?: fail("no tint").let { error("unreachable") })
             // The shared mark is flat to within a few levels, not to the digit, so the preview's
@@ -629,12 +685,21 @@ class AppIconStyleContractTest {
         }
         val window = 44.0
         val inset = window * (108.0 / 72.0 - 1.0) / 2.0
-        styles.forEach { style ->
+        styles.filterNot { it == AppIconStyle.KITKAT }.forEach { style ->
             listOf("phone", "watch").forEach { device ->
                 val markItem = xml(previewPath(device, style)).all("item").last()
                 listOf("left", "top", "right", "bottom").forEach { side ->
                     assertEquals("${style.name} $device $side", "${-inset.toInt()}dp", markItem.attr("android:$side"))
                 }
+            }
+        }
+
+        // The KitKat previews use complete layered badges whose artwork already has the launcher
+        // framing. They fill the square preview without the adaptive-icon glyph inset.
+        listOf("phone", "watch").forEach { device ->
+            val markItem = xml(previewPath(device, AppIconStyle.KITKAT)).all("item").last()
+            listOf("left", "top", "right", "bottom").forEach { side ->
+                assertEquals("KitKat $device $side", "", markItem.attr("android:$side"))
             }
         }
     }

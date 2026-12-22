@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="no_phone_app_description">Bu uygulamayı saatte kullanmak için Svartifoss’u telefona yükle.</string>
+    <string name="no_phone_app_button">Telefonda aç</string>
+    <string name="github_page_opened">Telefonda açıldı</string>
+    <string name="github_page_opening_failed">Telefonda açılamadı</string>
+</resources>

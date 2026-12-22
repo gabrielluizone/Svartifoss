@@ -17,19 +17,20 @@ import androidx.core.content.ContextCompat
 import androidx.preference.ListPreference
 import androidx.preference.PreferenceDialogFragmentCompat
 import com.matejdro.wearutils.preferences.compat.PreferenceWithDialog
-import com.svartifoss.snfell.LauncherIconController
+import com.svartifoss.snfell.BuildConfig
 import com.svartifoss.snfell.R
 import com.svartifoss.snfell.common.AppIconStyle
+import com.svartifoss.snfell.common.LauncherIconController
 import com.svartifoss.snfell.view.LyraAccent
 
 /**
- * The Play build's "Launcher icon" picker: a [ListPreference] whose dialog shows each choice as the
+ * The "Launcher icon" picker: a [ListPreference] whose dialog shows each choice as the
  * two icons it produces - the phone's and the watch's - beside its name, instead of the name alone.
  *
  * The choice is one value synced to both devices, and what it means differs by device (the cream
  * style is a charcoal icon with a cream mark on the phone and the reverse on the watch), so a
  * single picture would only half answer "what will I get". The pictures come from [AppIconPreviews],
- * which has a real implementation in the Play build and an inert one in the GitHub build; this
+ * which only references the pictures packaged in the current flavor. This
  * class has no Play-only reference, so the shared settings XML can keep declaring it for both.
  *
  * Selecting a row commits immediately and closes, like every other picker on this screen. The
@@ -42,16 +43,21 @@ class AppIconStylePreference @JvmOverloads constructor(
         attrs: AttributeSet? = null
 ) : ListPreference(context, attrs), PreferenceWithDialog {
 
+    // Keep a Play selection in storage across a flavor change. Its visible fallback on GitHub
+    // must agree with the applied alias, including the checkmark and the list summary.
+    override fun findIndexOfValue(value: String?): Int = super.findIndexOfValue(
+            AppIconStyle.forBuild(value, BuildConfig.FLAVOR == "play").preferenceValue)
+
     /** Commits a chosen value through the change listener, as a stock ListPreference would. */
     fun applyChoice(value: String) {
-        if (value == this.value) return
+        if (value == this.value || entryValues.none { it.toString() == value }) return
         if (callChangeListener(value)) {
             this.value = value
             // WatchPreferenceSyncCoordinator applies the alias on every change of this key, but it
             // stops itself on a phone with no Wearable API, and whoever picks an icon should see
             // it change either way. Applying twice is harmless: the second call finds every alias
             // already in its state and changes nothing.
-            LauncherIconController.apply(context, value)
+            LauncherIconController.apply(context, value, play = BuildConfig.FLAVOR == "play")
         }
     }
 
@@ -90,7 +96,8 @@ class AppIconStylePreference @JvmOverloads constructor(
 
                     // Resolved by value, not by position: the entries array is translated and the
                     // values are the protocol identifiers the enum already owns.
-                    val style = AppIconStyle.fromPreference(values.getOrNull(position)?.toString())
+                    val style = AppIconStyle.forBuild(values.getOrNull(position)?.toString(),
+                            play = BuildConfig.FLAVOR == "play")
                     bindPreview(phone, AppIconPreviews.phone(parent.context, style))
                     bindPreview(watch, AppIconPreviews.watch(parent.context, style))
 

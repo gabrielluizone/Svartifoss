@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="drawer_tip_summary">Svartifoss मधील सर्व सुविधा तुम्हाला आधीपासून उपलब्ध आहेत—काहीही लॉक केलेले नाही. आभार मानायचे असतील, तर टिप देऊ शकता. त्यामुळे काही अनलॉक होत नाही; अॅपचा विकास सुरू ठेवण्यासाठी मदत होते.</string>
+    <string name="drawer_tip_button">डेव्हलपरला मदत करा</string>
+    <string name="tip_dialog_title">टिप द्या</string>
+    <string name="tip_dialog_message">सर्व सुविधा आधीपासून उपलब्ध आहेत; टिप दिल्याने त्यात काही बदलत नाही. आभार मानण्याचा आणि पुढील विकासाला हातभार लावण्याचा हा एक मार्ग आहे. धन्यवाद!</string>
+    <string name="tip_thanks">तुमच्या मदतीबद्दल खूप धन्यवाद!</string>
+    <string name="tip_pending">टिपच्या पेमेंटची पुष्टी होण्याची प्रतीक्षा आहे. धन्यवाद!</string>
+    <string name="tip_failed">टिप पूर्ण होऊ शकली नाही. कृपया नंतर पुन्हा प्रयत्न करा.</string>
+</resources>

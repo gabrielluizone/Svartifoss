@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="no_phone_app_description">ঘড়িতে এই অ্যাপটি ব্যবহার করতে ফোনে Svartifoss ইনস্টল করুন।</string>
+    <string name="no_phone_app_button">ফোনে খুলুন</string>
+    <string name="github_page_opened">ফোনে খোলা হয়েছে</string>
+    <string name="github_page_opening_failed">ফোনে খোলা যায়নি</string>
+</resources>

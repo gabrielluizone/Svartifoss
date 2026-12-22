@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="drawer_tip_summary">Hai già accesso a tutte le funzioni di Svartifoss: non c’è nulla di bloccato. Se vuoi ringraziarmi, puoi lasciare una mancia. Non sblocca funzioni; mi aiuta semplicemente a continuare a migliorare l’app.</string>
+    <string name="drawer_tip_button">Sostieni lo sviluppatore</string>
+    <string name="tip_dialog_title">Lascia una mancia</string>
+    <string name="tip_dialog_message">Tutte le funzioni sono già disponibili e la mancia non cambia nulla. È solo un modo per ringraziare e aiutare a sostenere i prossimi sviluppi. Grazie!</string>
+    <string name="tip_thanks">Grazie mille per il tuo sostegno!</string>
+    <string name="tip_pending">La mancia è in attesa di conferma del pagamento. Grazie!</string>
+    <string name="tip_failed">Non è stato possibile completare la mancia. Riprova più tardi.</string>
+</resources>

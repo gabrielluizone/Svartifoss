@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="no_phone_app_description">時計でこのアプリを使うには、スマートフォンにSvartifossをインストールしてください。</string>
+    <string name="no_phone_app_button">スマートフォンで開く</string>
+    <string name="github_page_opened">スマートフォンで開きました</string>
+    <string name="github_page_opening_failed">スマートフォンで開けませんでした</string>
+</resources>

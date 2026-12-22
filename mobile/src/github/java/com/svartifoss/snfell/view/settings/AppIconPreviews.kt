@@ -2,19 +2,26 @@ package com.svartifoss.snfell.view.settings
 
 import android.content.Context
 import android.graphics.drawable.Drawable
+import androidx.core.content.ContextCompat
+import com.svartifoss.snfell.R
 import com.svartifoss.snfell.common.AppIconStyle
 
-/**
- * GitHub (sideload) build: the launcher icon is not selectable, so the picker never opens and
- * there is nothing to preview. The real implementation, and the reasons it exists, live in
- * `src/play`; `src/main` only reaches this object through the picker. AppIconStyleContractTest
- * pins the split.
- */
+/** Only the original and KitKat resources are packaged for GitHub. */
 object AppIconPreviews {
 
-    @Suppress("UNUSED_PARAMETER")
-    fun phone(context: Context, style: AppIconStyle): Drawable? = null
+    fun phone(context: Context, style: AppIconStyle): Drawable? = ContextCompat.getDrawable(
+            context,
+            when (style) {
+                AppIconStyle.SOLID -> R.drawable.launcher_preview_phone_solid
+                AppIconStyle.KITKAT -> R.drawable.launcher_preview_phone_kitkat
+                else -> error("Unavailable GitHub icon: $style")
+            })
 
-    @Suppress("UNUSED_PARAMETER")
-    fun watch(context: Context, style: AppIconStyle): Drawable? = null
+    fun watch(context: Context, style: AppIconStyle): Drawable? = ContextCompat.getDrawable(
+            context,
+            when (style) {
+                AppIconStyle.SOLID -> R.drawable.launcher_preview_watch_solid
+                AppIconStyle.KITKAT -> R.drawable.launcher_preview_watch_kitkat
+                else -> error("Unavailable GitHub icon: $style")
+            })
 }

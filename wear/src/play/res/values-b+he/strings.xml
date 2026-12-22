@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="no_phone_app_description">כדי להשתמש באפליקציה הזו בשעון, התקן את Svartifoss בטלפון.</string>
+    <string name="no_phone_app_button">פתיחה בטלפון</string>
+    <string name="github_page_opened">נפתח בטלפון</string>
+    <string name="github_page_opening_failed">לא ניתן לפתוח בטלפון</string>
+</resources>

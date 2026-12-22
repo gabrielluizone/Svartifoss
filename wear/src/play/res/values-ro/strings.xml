@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="no_phone_app_description">Instalează Svartifoss pe telefon pentru a folosi această aplicație pe ceas.</string>
+    <string name="no_phone_app_button">Deschide pe telefon</string>
+    <string name="github_page_opened">Deschis pe telefon</string>
+    <string name="github_page_opening_failed">Nu s-a putut deschide pe telefon</string>
+</resources>

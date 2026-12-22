@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="no_phone_app_description">Settu Svartifoss upp í símanum til að nota þetta forrit á úrinu.</string>
+    <string name="no_phone_app_button">Opna í síma</string>
+    <string name="github_page_opened">Opnað í síma</string>
+    <string name="github_page_opening_failed">Ekki tókst að opna í síma</string>
+</resources>

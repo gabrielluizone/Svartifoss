@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="drawer_tip_summary">Svartifoss 的所有功能都已开放，没有任何功能需要解锁。如果你想表达感谢，可以随意打赏。打赏不会解锁功能，只是帮助我继续改进应用。</string>
+    <string name="drawer_tip_button">支持开发者</string>
+    <string name="tip_dialog_title">打赏</string>
+    <string name="tip_dialog_message">你已经可以使用所有功能，打赏不会改变这一点。打赏只是表达感谢、支持后续开发的一种方式。谢谢！</string>
+    <string name="tip_thanks">非常感谢你的支持！</string>
+    <string name="tip_pending">正在等待打赏付款确认。谢谢！</string>
+    <string name="tip_failed">打赏未能完成，请稍后重试。</string>
+</resources>

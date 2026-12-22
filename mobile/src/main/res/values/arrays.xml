@@ -26,7 +26,9 @@
         <item>coral</item>
         <item>ocean</item>
         <item>violet</item>
+        <item>kitkat</item>
     </string-array>
+    <string name="app_icon_default" translatable="false">gradient</string>
 
     <!-- Preference values are protocol identifiers shared with the watch. Keep them outside
          localized resources so translations cannot accidentally change the synced payload. -->

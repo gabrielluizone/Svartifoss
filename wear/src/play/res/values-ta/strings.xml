@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="no_phone_app_description">கடிகாரத்தில் இந்தச் செயலியைப் பயன்படுத்த, மொபைலில் Svartifoss-ஐ நிறுவவும்.</string>
+    <string name="no_phone_app_button">மொபைலில் திற</string>
+    <string name="github_page_opened">மொபைலில் திறக்கப்பட்டது</string>
+    <string name="github_page_opening_failed">மொபைலில் திறக்க முடியவில்லை</string>
+</resources>

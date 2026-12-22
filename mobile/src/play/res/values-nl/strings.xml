@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="drawer_tip_summary">Je hebt al toegang tot alle functies van Svartifoss; niets is vergrendeld. Wil je toch bedanken, dan kun je een fooi geven. Daarmee ontgrendel je niets, maar help je me de app verder te ontwikkelen.</string>
+    <string name="drawer_tip_button">Steun de ontwikkelaar</string>
+    <string name="tip_dialog_title">Een fooi geven</string>
+    <string name="tip_dialog_message">Alle functies zijn al beschikbaar; een fooi verandert daar niets aan. Het is gewoon een manier om te bedanken en de verdere ontwikkeling te steunen. Bedankt!</string>
+    <string name="tip_thanks">Hartelijk dank voor je steun!</string>
+    <string name="tip_pending">De fooi wacht op bevestiging van de betaling. Bedankt!</string>
+    <string name="tip_failed">De fooi kon niet worden afgerond. Probeer het later opnieuw.</string>
+</resources>

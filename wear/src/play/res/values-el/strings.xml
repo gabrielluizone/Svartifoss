@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="no_phone_app_description">Εγκατάστησε το Svartifoss στο τηλέφωνό σου για να χρησιμοποιήσεις αυτή την εφαρμογή στο ρολόι.</string>
+    <string name="no_phone_app_button">Άνοιγμα στο τηλέφωνο</string>
+    <string name="github_page_opened">Άνοιξε στο τηλέφωνο</string>
+    <string name="github_page_opening_failed">Δεν ήταν δυνατό το άνοιγμα στο τηλέφωνο</string>
+</resources>

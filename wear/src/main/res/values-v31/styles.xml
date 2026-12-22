@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- The Play build's launch theme on Android 12 and later: Wear OS 4 and up, which is every
+    <!-- The launch theme on Android 12 and later: Wear OS 4 and up, which is every
          Wear OS version that has a platform splash screen.
 
          The launcher icon is a choice here (Settings -> Appearance -> Launcher icon): the watch

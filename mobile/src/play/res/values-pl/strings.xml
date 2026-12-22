@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="drawer_tip_summary">Masz już dostęp do wszystkich funkcji Svartifoss — nic nie jest zablokowane. Jeśli chcesz podziękować, możesz zostawić napiwek. Nie odblokuje on żadnych funkcji, ale pomoże mi dalej rozwijać aplikację.</string>
+    <string name="drawer_tip_button">Wesprzyj twórcę</string>
+    <string name="tip_dialog_title">Zostaw napiwek</string>
+    <string name="tip_dialog_message">Wszystkie funkcje są już dostępne, a napiwek niczego tu nie zmieni. To po prostu sposób, by podziękować i wesprzeć dalszy rozwój. Dziękuję!</string>
+    <string name="tip_thanks">Bardzo dziękuję za wsparcie!</string>
+    <string name="tip_pending">Napiwek czeka na potwierdzenie płatności. Dziękuję!</string>
+    <string name="tip_failed">Nie udało się przekazać napiwku. Spróbuj ponownie później.</string>
+</resources>

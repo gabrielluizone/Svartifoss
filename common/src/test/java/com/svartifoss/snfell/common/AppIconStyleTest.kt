@@ -52,10 +52,22 @@ class AppIconStyleTest {
     @Test
     fun `the styles added after the original two keep the picker order`() {
         // The enum is the picker's order: the arrays pair with it by index, so a new style goes last.
-        assertEquals(listOf("solid", "gradient", "cream", "feather", "coral", "ocean", "violet"),
+        assertEquals(listOf("solid", "gradient", "cream", "feather", "coral", "ocean", "violet", "kitkat"),
                 AppIconStyle.entries.map { it.preferenceValue })
         assertEquals(".LauncherIconCream", AppIconStyle.CREAM.aliasName)
         assertEquals(".LauncherIconFeather", AppIconStyle.FEATHER.aliasName)
         assertEquals(".LauncherIconViolet", AppIconStyle.VIOLET.aliasName)
+    }
+
+    @Test
+    fun githubEnforcesItsOwnCatalogueOnRestoresAndMixedPairs() {
+        assertEquals(listOf(AppIconStyle.SOLID, AppIconStyle.KITKAT), AppIconStyle.available(play = false))
+        for (style in AppIconStyle.entries) {
+            assertEquals(style, AppIconStyle.forBuild(style.preferenceValue, play = true))
+            val expected = if (style == AppIconStyle.KITKAT) style else AppIconStyle.SOLID
+            assertEquals(expected, AppIconStyle.forBuild(style.preferenceValue, play = false))
+        }
+        assertEquals(AppIconStyle.SOLID, AppIconStyle.forBuild(null, play = false))
+        assertEquals(AppIconStyle.SOLID, AppIconStyle.forBuild("unknown", play = false))
     }
 }
