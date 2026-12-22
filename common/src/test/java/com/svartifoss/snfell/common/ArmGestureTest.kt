@@ -11,8 +11,11 @@ import org.junit.Test
 
 /** The rules, on invented movements. What they do on a wrist is in docs/ticwatch-double-pinch.md. */
 class ArmGestureTest {
-    private fun times(gesture: ArmGesture, seconds: Double, x: (Double) -> Double): List<Double> {
-        val detector = gesture.detector()
+    private fun times(gesture: ArmGesture, seconds: Double, x: (Double) -> Double): List<Double> =
+            times(gesture, seconds, ArmSensitivity.NORMAL, x)
+
+    private fun times(gesture: ArmGesture, seconds: Double, sensitivity: ArmSensitivity, x: (Double) -> Double): List<Double> {
+        val detector = gesture.detector(sensitivity)
         return (0 until (seconds * 52).toInt()).map { it / 52.0 }.filter { t ->
             detector.add((t * 1e9).toLong() + 1_000_000_000L, x(t), 0.0, 0.0)
         }
@@ -22,8 +25,8 @@ class ArmGestureTest {
     private fun twist(turns: Double, peak: Double = 18.0): (Double) -> Double =
             { t -> if (t < 1 || t > 1 + turns / 3) 0.0 else peak * sin(2 * PI * 3 * (t - 1)) }
 
-    private fun blows(vararg at: Double): (Double) -> Double =
-            { t -> 9.81 + at.sumOf { if (t < it) 0.0 else 50 * exp(-(t - it) / .05) } }
+    private fun blows(vararg at: Double, force: Double = 50.0): (Double) -> Double =
+            { t -> 9.81 + at.sumOf { if (t < it) 0.0 else force * exp(-(t - it) / .05) } }
 
     @Test
     fun `turning the wrist to and fro counts once, however long it goes on`() {
@@ -51,6 +54,21 @@ class ArmGestureTest {
         assertTrue(times(ArmGesture.HAMMER_TWICE, 5.0, blows(1.0, 1.35, 1.7, 2.05, 2.4)).isEmpty())
         assertEquals("a stop that shows as a second peak", 1,
                 times(ArmGesture.HAMMER_TWICE, 4.0, blows(1.0, 1.15, 1.45)).size)
+    }
+
+    @Test
+    fun `the sensitivity sets how strong the movement has to be`() {
+        fun recognised(gesture: ArmGesture, x: (Double) -> Double) =
+                ArmSensitivity.entries.filter { times(gesture, 4.0, it, x).size == 1 }
+        val (low, normal, high) = ArmSensitivity.entries
+        assertEquals(listOf(low, normal, high), recognised(ArmGesture.TWIST_TWICE, twist(2.0)))
+        assertEquals(listOf(normal, high), recognised(ArmGesture.TWIST_TWICE, twist(2.0, peak = 11.0)))
+        assertEquals(listOf(high), recognised(ArmGesture.TWIST_THREE_TIMES, twist(3.0, peak = 7.5)))
+        assertEquals(listOf(low, normal, high), recognised(ArmGesture.HAMMER_TWICE, blows(1.0, 1.4)))
+        assertEquals(listOf(normal, high), recognised(ArmGesture.HAMMER_TWICE, blows(1.0, 1.4, force = 28.0)))
+        assertEquals(listOf(high), recognised(ArmGesture.HAMMER_TWICE, blows(1.0, 1.4, force = 21.0)))
+        ArmSensitivity.entries.forEach { assertEquals(it, ArmSensitivity.parse(it.value)) }
+        assertEquals(normal, ArmSensitivity.parse("future"))
     }
 
     @Test

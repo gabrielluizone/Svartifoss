@@ -284,7 +284,7 @@ object PinchGestures {
             PinchDetector.MOTION -> options.calibration to options.settings
             PinchDetector.RESTING -> true
             // Not the screen: the gesture itself often turns it on, and must not be cut in half.
-            PinchDetector.ARM -> options.armGesture to options.armDown
+            PinchDetector.ARM -> Triple(options.armGesture, options.armSensitivity, options.armDown)
         }
 
         private fun open(detector: PinchDetector, key: Any) {
@@ -299,7 +299,8 @@ object PinchGestures {
                     }
                     PinchDetector.RESTING -> PinchInputs.resting(service, report)
                     PinchDetector.ARM -> PinchInputs.arm(
-                            service, options.armGesture, screenOff = options.armDown, onGesture = report)
+                            service, options.armGesture, options.armSensitivity,
+                            screenOff = options.armDown, onGesture = report)
                 }
             } catch (e: Throwable) {
                 Timber.w(e, "Double pinch: could not start listening")

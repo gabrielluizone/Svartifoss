@@ -10,6 +10,7 @@ import com.google.wear.input.GestureEvent
 import com.google.wear.input.GestureInputManager
 import com.matejdro.wearutils.preferences.definition.Preferences
 import com.svartifoss.snfell.common.ArmGesture
+import com.svartifoss.snfell.common.ArmSensitivity
 import com.svartifoss.snfell.common.ExperimentalPinchDetector
 import com.svartifoss.snfell.common.HandGestureAvailability
 import com.svartifoss.snfell.common.MiscPreferences
@@ -41,6 +42,7 @@ internal data class PinchOptions(
         val scope: PinchScope,
         val armDown: Boolean,
         val armGesture: ArmGesture,
+        val armSensitivity: ArmSensitivity,
         val calibration: PinchCalibration?,
         val settings: PinchDetectorSettings
 ) {
@@ -50,6 +52,7 @@ internal data class PinchOptions(
                 PinchScope.parse(Preferences.getString(prefs, MiscPreferences.WEAR_PINCH_SCOPE)),
                 Preferences.getBoolean(prefs, MiscPreferences.WEAR_PINCH_ARM_DOWN),
                 ArmGesture.parse(Preferences.getString(prefs, MiscPreferences.WEAR_ARM_GESTURE)),
+                ArmSensitivity.parse(Preferences.getString(prefs, MiscPreferences.WEAR_ARM_SENSITIVITY)),
                 PinchCalibration.decode(
                         Preferences.getString(prefs, MiscPreferences.WEAR_PINCH_CALIBRATION)),
                 PinchPreferences.readSettings(prefs))
@@ -165,9 +168,9 @@ internal object PinchInputs {
     }
 
     /** [screenOff] keeps it going with the screen off, at the same cost as [resting]. */
-    fun arm(context: Context, gesture: ArmGesture, screenOff: Boolean,
+    fun arm(context: Context, gesture: ArmGesture, sensitivity: ArmSensitivity, screenOff: Boolean,
             onGesture: () -> Unit): PinchRegistration? {
-        val detector = gesture.detector()
+        val detector = gesture.detector(sensitivity)
         return BatchedMotionInput.register(context, gesture.usesGyroscope, screenOff) { t, x, y, z ->
             if (detector.add(t, x, y, z)) onGesture()
         }

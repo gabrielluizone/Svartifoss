@@ -22,11 +22,11 @@ enum class ArmGesture(val value: String) {
     /** Each gesture reads one sensor: the turning of the forearm, or the blows. */
     val usesGyroscope: Boolean get() = this != HAMMER_TWICE
 
-    fun detector(): ArmGestureDetector = when (this) {
-        TWIST_TWICE -> TwistDetector(strokes = 4)
+    fun detector(sensitivity: ArmSensitivity = ArmSensitivity.NORMAL): ArmGestureDetector = when (this) {
+        TWIST_TWICE -> TwistDetector(strokes = 4, minTurn = sensitivity.minTurn)
         // Three times to and fro is six strokes, and the first or the last can be a weak one.
-        TWIST_THREE_TIMES -> TwistDetector(strokes = 5)
-        HAMMER_TWICE -> HammerDetector()
+        TWIST_THREE_TIMES -> TwistDetector(strokes = 5, minTurn = sensitivity.minTurn)
+        HAMMER_TWICE -> HammerDetector(minBlow = sensitivity.minBlow)
     }
 
     companion object {
@@ -36,6 +36,26 @@ enum class ArmGesture(val value: String) {
         fun buttonInfo() = ButtonInfo(false, BUTTON_CODE, GESTURE_SINGLE_TAP)
 
         fun parse(value: String?): ArmGesture = entries.firstOrNull { it.value == value } ?: TWIST_TWICE
+    }
+}
+
+/**
+ * How strong the movement has to be. Only the strength changes: a gentle twist and a hard one have
+ * the same rhythm, and the rhythm is what tells either from ordinary movement.
+ */
+enum class ArmSensitivity(
+        val value: String,
+        /** rad/s that a turn of the forearm has to reach. */
+        internal val minTurn: Double,
+        /** m/s², with gravity, that a blow has to reach. */
+        internal val minBlow: Double
+) {
+    LOW("low", 12.0, 40.0),
+    NORMAL("normal", 9.0, 35.0),
+    HIGH("high", 6.0, 28.0);
+
+    companion object {
+        fun parse(value: String?): ArmSensitivity = entries.firstOrNull { it.value == value } ?: NORMAL
     }
 }
 
@@ -49,7 +69,7 @@ interface ArmGestureDetector {
  * Quick turns of the forearm in alternating directions. Its axis is the watch's x axis on either
  * arm, only with the other sign. Raising the arm turns it as fast, but once and not to and fro.
  */
-internal class TwistDetector(private val strokes: Int) : ArmGestureDetector {
+internal class TwistDetector(private val strokes: Int, private val minTurn: Double) : ArmGestureDetector {
     private var direction = 0.0
     private var count = 0
     private var strokeAt = 0L
@@ -58,7 +78,7 @@ internal class TwistDetector(private val strokes: Int) : ArmGestureDetector {
     override fun add(timestampNanos: Long, x: Double, y: Double, z: Double): Boolean {
         if (timestampNanos - lastSample > MAX_SAMPLE_GAP_NANOS || timestampNanos <= lastSample) count = 0
         lastSample = timestampNanos
-        if (abs(x) < MIN_TURN) return false
+        if (abs(x) < minTurn) return false
         val running = count > 0 && timestampNanos - strokeAt <= MAX_PAUSE_NANOS
         if (running && sign(x) == direction) return false
         count = if (running) count + 1 else 1
@@ -70,14 +90,12 @@ internal class TwistDetector(private val strokes: Int) : ArmGestureDetector {
     }
 
     private companion object {
-        /** rad/s. */
-        const val MIN_TURN = 9.0
         const val MAX_PAUSE_NANOS = 450_000_000L
     }
 }
 
 /** Two hard blows and no third. One alone is a bumped arm, and more of them are clapping. */
-internal class HammerDetector : ArmGestureDetector {
+internal class HammerDetector(private val minBlow: Double) : ArmGestureDetector {
     private var striking = false
     private var blows = 0
     private var blowAt = 0L
@@ -94,7 +112,7 @@ internal class HammerDetector : ArmGestureDetector {
         val sinceBlow = timestampNanos - blowAt
         if (striking) {
             if (force < RELEASED) striking = false
-        } else if (force >= MIN_BLOW) {
+        } else if (force >= minBlow) {
             striking = true
             // Swinging and stopping the arm are often two peaks of one blow.
             if (blows > 0 && sinceBlow < SAME_BLOW_NANOS) return false
@@ -112,7 +130,6 @@ internal class HammerDetector : ArmGestureDetector {
 
     private companion object {
         /** m/s², with gravity. */
-        const val MIN_BLOW = 35.0
         const val RELEASED = 20.0
         const val SAME_BLOW_NANOS = 250_000_000L
         const val MIN_GAP_NANOS = 280_000_000L
