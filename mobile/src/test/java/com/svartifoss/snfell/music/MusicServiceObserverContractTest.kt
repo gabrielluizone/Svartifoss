@@ -80,10 +80,12 @@ class MusicServiceObserverContractTest {
 
     /**
      * Comments removed, so the note explaining where the registration lives is not read as the
-     * registration. Block comments go first; a `//` starts a comment only outside a string literal.
+     * registration. Block comments go first, leaving out an opening that follows a slash or a
+     * letter, which is an address or a MIME type in a string. A `//` starts a comment only outside
+     * a string literal.
      */
     private fun withoutComments(source: String): String =
-            source.replace(Regex("""/\*.*?\*/""", RegexOption.DOT_MATCHES_ALL), "")
+            source.replace(Regex("""(?<![/\w])/\*.*?\*/""", RegexOption.DOT_MATCHES_ALL), "")
                     .lineSequence()
                     .joinToString("\n") { line ->
                         var quotes = 0
