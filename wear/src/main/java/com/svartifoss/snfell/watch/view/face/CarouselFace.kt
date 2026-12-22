@@ -254,13 +254,7 @@ private fun CarouselFrameContent(
                         // second title line. Centred, that band bottomed out where the chord is too
                         // narrow to hold anything, which is why a wrapped title was clipped at both
                         // ends no matter how the padding was tuned.
-                        .offset(y = -screen * (.5f - RAIL_CENTER))
-                        .pointerInput(listener) {
-                            detectTapGestures(
-                                    onTap = { listener.onPlayPauseTap() },
-                                    onDoubleTap = { listener.onCenterDoubleTap() },
-                                    onLongPress = { listener.onCenterLongPress() })
-                        },
+                        .offset(y = -screen * (.5f - RAIL_CENTER)),
                 contentAlignment = Alignment.Center
         ) {
             // Painted outermost-first so each nearer card overlaps the one behind it.
@@ -284,6 +278,12 @@ private fun CarouselFrameContent(
                     drawRect(Color(state.accentColor).copy(alpha = .18f))
                 })
             }
+            CenterTouchTarget(state.centerTouchScale, Modifier.pointerInput(listener) {
+                detectTapGestures(
+                        onTap = { listener.onPlayPauseTap() },
+                        onDoubleTap = { listener.onCenterDoubleTap() },
+                        onLongPress = { listener.onCenterLongPress() })
+            })
         }
 
         Column(

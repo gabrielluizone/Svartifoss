@@ -79,6 +79,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.svartifoss.snfell.common.CenterTouchSize
 import com.svartifoss.snfell.common.PaletteTransforms
 import androidx.wear.compose.material3.Icon
 import androidx.wear.compose.material3.Text
@@ -1663,36 +1664,12 @@ private fun InteractiveFocus(
                             }
             )
         }
-        // Only this accessible 52dp core captures taps. The host's full-screen Compose bridge
+        // Only the adjustable core captures taps. The host's full-screen Compose bridge
         // observes swipes over both this core and the visual surface around it.
         if (showCoreInteraction) Box(
                 Modifier.align(Alignment.Center)
                         .offset(y = touchOffsetY)
-                        .size(52.dp)
-                        .pointerInput(listener) {
-                        detectTapGestures(
-                                onPress = {
-                                    pressed = true
-                                    try {
-                                        tryAwaitRelease()
-                                    } finally {
-                                        pressed = false
-                                    }
-                                },
-                                onTap = {
-                                    pulseNonce++
-                                    listener.onPlayPauseTap()
-                                },
-                                onDoubleTap = {
-                                    pulseNonce++
-                                    listener.onCenterDoubleTap()
-                                },
-                                onLongPress = {
-                                    pulseNonce++
-                                    listener.onCenterLongPress()
-                                }
-                        )
-                        }
+                        .size(CenterTouchSize.CURATED_DP.dp)
                         .drawBehind {
                             val fraction = pulse.value
                             if (fraction < 1f) {
@@ -1711,7 +1688,32 @@ private fun InteractiveFocus(
                                 true
                             }
                         }
-        )
+        ) {
+            CenterTouchTarget(state.centerTouchScale, Modifier.pointerInput(listener) {
+                detectTapGestures(
+                        onPress = {
+                            pressed = true
+                            try {
+                                tryAwaitRelease()
+                            } finally {
+                                pressed = false
+                            }
+                        },
+                        onTap = {
+                            pulseNonce++
+                            listener.onPlayPauseTap()
+                        },
+                        onDoubleTap = {
+                            pulseNonce++
+                            listener.onCenterDoubleTap()
+                        },
+                        onLongPress = {
+                            pulseNonce++
+                            listener.onCenterLongPress()
+                        }
+                )
+            })
+        }
     }
 }
 
@@ -2139,8 +2141,8 @@ private fun BoxScope.MaterialComposition(
             verticalAlignment = Alignment.CenterVertically
     ) {
         MaterialSideAction(
-                iconRes = commonR.drawable.action_skip_prev,
-                iconOverride = state.leftActionIcon,
+                iconRes = state.skipGlyph(false) ?: commonR.drawable.action_skip_prev,
+                iconOverride = state.leftActionIcon.takeIf { state.skipGlyph(false) == null },
                 iconOverrideTintable = state.leftActionIconTintable,
                 description = state.leftActionDescription
                         ?: stringResource(R.string.action_name_skip_prev),
@@ -2212,8 +2214,8 @@ private fun BoxScope.MaterialComposition(
         }
 
         MaterialSideAction(
-                iconRes = commonR.drawable.action_skip_next,
-                iconOverride = state.rightActionIcon,
+                iconRes = state.skipGlyph(true) ?: commonR.drawable.action_skip_next,
+                iconOverride = state.rightActionIcon.takeIf { state.skipGlyph(true) == null },
                 iconOverrideTintable = state.rightActionIconTintable,
                 description = state.rightActionDescription
                         ?: stringResource(R.string.action_name_skip_next),

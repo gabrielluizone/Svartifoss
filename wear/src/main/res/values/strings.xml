@@ -137,6 +137,8 @@
     <string name="face_name_note" translatable="false">Note</string>
     <string name="face_name_verse" translatable="false">Verse</string>
     <string name="face_name_metadata" translatable="false">Metadata</string>
+    <string name="face_name_glance" translatable="false">Glance</string>
+    <string name="face_name_kitkat" translatable="false">KitKat</string>
     <string name="face_name_artist" translatable="false">Artist</string>
     <string name="face_name_ribbon" translatable="false">Ribbon</string>
     <string name="face_name_frame" translatable="false">Frame</string>

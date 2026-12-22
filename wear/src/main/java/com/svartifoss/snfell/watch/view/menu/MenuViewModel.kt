@@ -38,7 +38,7 @@ class MenuViewModel @Inject constructor(
     val actions: LiveData<List<ButtonAction>> = actionMenuProvider.config
 
     /** Latest custom list (playlists, search results, ...) the phone pushed. */
-    val customList: LiveData<CustomListWithBitmaps> = phoneConnection.customList
+    val customList: LiveData<CustomListWithBitmaps?> = phoneConnection.customList
 
     /** Dedicated, persistent cache. The generic-list source is a compatibility fallback for a
      * phone build that still responds on the old transient path. */

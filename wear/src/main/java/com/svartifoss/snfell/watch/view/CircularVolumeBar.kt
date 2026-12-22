@@ -285,6 +285,15 @@ class CircularVolumeBar : android.view.View {
             }
         }
 
+    var centeredMeter = false
+        set(value) {
+            if (field != value) {
+                field = value
+                requestLayout()
+                invalidate()
+            }
+        }
+
     private var isDragging = false
     private var draggingArcIndex = 0
 
@@ -367,7 +376,8 @@ class CircularVolumeBar : android.view.View {
         val meterWidth = min(measuredWidth * .68f, 132f * density)
         // The slim meters take the stroke setting too, so "thicker" means the same on every layout.
         val meterHeight = 11f * density * MeterShape.thicknessScale(thickness)
-        val meterY = measuredHeight / 2f + 29f * density
+        val meterOffset = if (centeredMeter) viewSize * MeterShape.METER_TRACK_Y else 29f * density
+        val meterY = measuredHeight / 2f + meterOffset
         meterBounds.set(
                 measuredWidth / 2f - meterWidth / 2f,
                 meterY - meterHeight / 2f,

@@ -379,8 +379,8 @@ object OverlayBackdropDrawables {
         OverlayBackdrop.HORIZON -> GradientDrawable(
                 GradientDrawable.Orientation.TOP_BOTTOM,
                 intArrayOf(
-                        0xFF070B12.toInt(),
-                        0xFF070B12.toInt(),
+                        OverlayBackdrop.HORIZON_BASE_COLOR,
+                        OverlayBackdrop.HORIZON_BASE_COLOR,
                         tonalSurface(accent, .34f),
                         0xFF020204.toInt())).apply {
             // Stops rather than an even spread, so the transition sits at .72 the way the

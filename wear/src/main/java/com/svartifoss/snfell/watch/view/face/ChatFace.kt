@@ -126,7 +126,7 @@ fun ChatFace(
         // for every Compose face, so a face that wires nothing here has no working centre at all.
         // Placed under the content: the bubbles are not interactive, so taps land here, while the
         // two round actions below sit on top and take their own.
-        CenterGestureRegion(listener, size = screen * FaceGeometry.Chat.CENTER_REGION_FRACTION)
+        CenterGestureRegion(listener, touchScale = state.centerTouchScale, size = screen * FaceGeometry.Chat.CENTER_REGION_FRACTION)
 
         Column(
                 modifier = Modifier

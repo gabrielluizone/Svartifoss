@@ -23,6 +23,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.wear.compose.material3.SwipeToDismissBox
@@ -137,11 +138,13 @@ fun PanelReadoutText(
  * 64dp circle preserves a comfortable Wear touch target without stealing their taps.
  */
 @Composable
-fun PanelCenterPlayPauseTarget(onClick: () -> Unit) {
+fun PanelCenterPlayPauseTarget(
+        onClick: () -> Unit, modifier: Modifier = Modifier, size: Dp = PANEL_CENTER_TAP_SIZE
+) {
     val label = stringResource(R.string.action_name_play_pause)
     Box(
-            modifier = Modifier
-                    .size(PANEL_CENTER_TAP_SIZE)
+            modifier = modifier
+                    .size(size)
                     .clip(CircleShape)
                     .semantics { contentDescription = label }
                     .clickable(onClickLabel = label, onClick = onClick))

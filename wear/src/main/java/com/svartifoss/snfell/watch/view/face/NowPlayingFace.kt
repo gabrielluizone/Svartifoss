@@ -8,6 +8,7 @@ import androidx.compose.ui.graphics.Shadow
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
+import com.svartifoss.snfell.common.TransportRow
 import com.svartifoss.snfell.common.AccentFloorStyle
 import com.svartifoss.snfell.common.TransportGlyph
 import com.svartifoss.snfell.common.ResolvedBackgroundLayer
@@ -167,6 +168,8 @@ data class NowPlayingFaceState(
         /** Interactive player theme shared by Classic and every Compose face. Ambient rendering
          *  deliberately ignores it and continues to use the independent AOD preferences. */
         val screenTheme: ScreenTheme = ScreenTheme.DEFAULT,
+        val centerTouchScale: Float = .30f,
+        val transportStyle: String = TransportRow.FILLED,
         /** The drawings of the play and the pause mark, already resolved against the face by
          *  [TransportGlyphs] (so "follow" has become the glyph this face was designed with).
          *  Only the awake transport reads them; AOD draws its own outline glyphs. */
@@ -347,6 +350,8 @@ data class NowPlayingFaceState(
          *  button trio (queue/volume/overflow) may show it; configured mini buttons own that
          *  part of the screen otherwise. */
         val showDefaultBottomPills: Boolean = false,
+        val transportRail: TransportRow.Rail? = null,
+        val glanceTimeRows: List<TransportRow.MiniRow> = emptyList(),
         /** Actual top edge of the configured mini-button row as a fraction of screen height.
          *  Curated layouts use this instead of assuming the default offset, so a user can move
          *  the shortcuts without making the player overlap them. */
@@ -520,6 +525,9 @@ data class NowPlayingFaceState(
          *  the buttons follow the user's Controls config; null keeps the default previous/next
          *  skip icon and behaviour. Descriptions travel with the bitmaps so accessibility never
          *  announces “Previous” for a button configured as Volume, Search, etc. */
+        val skipIconChoice: String = "follow",
+        val leftActionKey: String? = null,
+        val rightActionKey: String? = null,
         val leftActionIcon: androidx.compose.ui.graphics.ImageBitmap? = null,
         val rightActionIcon: androidx.compose.ui.graphics.ImageBitmap? = null,
         val leftActionIconTintable: Boolean = true,
@@ -798,3 +806,7 @@ interface NowPlayingFaceListener {
      *  directly interactive timelines such as Spectrum; rotary seek stays host-side. */
     fun onSeek(fraction: Float)
 }
+
+internal fun NowPlayingFaceState.skipGlyph(next: Boolean): Int? =
+        com.svartifoss.snfell.common.SkipGlyphs.overrideFor(
+                skipIconChoice, if (next) rightActionKey else leftActionKey, next)

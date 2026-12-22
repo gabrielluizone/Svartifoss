@@ -182,8 +182,7 @@ object PanelAppearanceResolver {
     /** Runtime migration for a watch paired to an older phone or a config restored before the
      * rewritten Colors page has been opened - the same rule `MainActivity` applies. */
     fun colorTreatmentPreference(prefs: SharedPreferences, context: AppearanceContext): String {
-        if (FaceScopedPreferences.containsExplicitValue(
-                        prefs, MiscPreferences.WEAR_COLOR_TREATMENT.key, context)) {
+        if (FaceScopedPreferences.usesColorTreatment(prefs, context)) {
             return faceString(prefs, context, MiscPreferences.WEAR_COLOR_TREATMENT)
         }
         return if (FaceScopedPreferences.getBoolean(
@@ -195,12 +194,7 @@ object PanelAppearanceResolver {
     }
 
     fun normalColorPreference(prefs: SharedPreferences, context: AppearanceContext): String =
-            if (FaceScopedPreferences.containsExplicitValue(
-                            prefs, MiscPreferences.WEAR_NORMAL_COLOR.key, context)) {
-                faceString(prefs, context, MiscPreferences.WEAR_NORMAL_COLOR)
-            } else {
-                ""
-            }
+            faceString(prefs, context, MiscPreferences.WEAR_NORMAL_COLOR)
 
     /**
      * The raw album triad, before any colour treatment.

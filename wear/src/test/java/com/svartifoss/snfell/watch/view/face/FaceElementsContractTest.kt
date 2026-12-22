@@ -25,6 +25,8 @@ class FaceElementsContractTest {
         /** Each Compose face, as the file and the function its awake composition starts from. */
         val ENTRY_POINTS = mapOf(
                 "expressive" to ("ExpressiveFace.kt" to "ExpressiveFace"),
+                "now_playing" to ("TransportFace.kt" to "TransportFace"),
+                "kitkat" to ("TransportFace.kt" to "TransportFace"),
                 "carousel" to ("CarouselFace.kt" to "CarouselFace"),
                 "chat" to ("ChatFace.kt" to "ChatFace"),
                 "split" to ("SplitFace.kt" to "SplitFace"),

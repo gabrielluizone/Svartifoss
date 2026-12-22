@@ -78,6 +78,7 @@ fun NoteFace(
 
         CenterGestureRegion(
                 listener,
+                touchScale = state.centerTouchScale,
                 size = screen * FaceGeometry.Note.CENTER_REGION_FRACTION,
                 pulseSize = screen * FaceGeometry.Note.CENTER_PULSE_FRACTION)
 

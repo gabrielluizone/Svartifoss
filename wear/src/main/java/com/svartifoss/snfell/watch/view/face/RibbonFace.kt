@@ -80,6 +80,7 @@ fun RibbonFace(state: NowPlayingFaceState, listener: NowPlayingFaceListener) {
         // clickable, so there is nothing above for the region to swallow.
         CenterGestureRegion(
                 listener,
+                touchScale = state.centerTouchScale,
                 size = screen * .58f,
                 pulseSize = screen * .38f,
                 state = state)

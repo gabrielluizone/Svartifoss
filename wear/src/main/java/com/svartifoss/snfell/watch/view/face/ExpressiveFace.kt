@@ -67,6 +67,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.svartifoss.snfell.common.CenterTouchSize
 import com.svartifoss.snfell.common.PaletteTransforms
 import com.svartifoss.snfell.common.TrackTimeFormat
 import com.svartifoss.snfell.common.FaceGeometry
@@ -248,7 +249,7 @@ fun ExpressiveFace(state: NowPlayingFaceState, listener: NowPlayingFaceListener)
                 horizontalArrangement = Arrangement.spacedBy(metrics.spacing)
         ) {
             RoundTransportButton(
-                    iconRes = commonR.drawable.action_skip_prev,
+                    iconRes = state.skipGlyph(false) ?: commonR.drawable.action_skip_prev,
                     contentDescription = state.leftActionDescription
                             ?: stringResource(R.string.action_name_skip_prev),
                     width = metrics.side,
@@ -259,7 +260,7 @@ fun ExpressiveFace(state: NowPlayingFaceState, listener: NowPlayingFaceListener)
                     visible = state.showControls,
                     iconAlpha = expressiveIconAlpha,
                     iconScale = themeTokens.iconScale,
-                    iconOverride = state.leftActionIcon,
+                    iconOverride = state.leftActionIcon.takeIf { state.skipGlyph(false) == null },
                     iconOverrideTintable = state.leftActionIconTintable,
                     group = pressGroup,
                     slot = TransportPressLayout.PREVIOUS,
@@ -286,7 +287,7 @@ fun ExpressiveFace(state: NowPlayingFaceState, listener: NowPlayingFaceListener)
                     }
             )
             RoundTransportButton(
-                    iconRes = commonR.drawable.action_skip_next,
+                    iconRes = state.skipGlyph(true) ?: commonR.drawable.action_skip_next,
                     contentDescription = state.rightActionDescription
                             ?: stringResource(R.string.action_name_skip_next),
                     width = metrics.side,
@@ -297,7 +298,7 @@ fun ExpressiveFace(state: NowPlayingFaceState, listener: NowPlayingFaceListener)
                     visible = state.showControls,
                     iconAlpha = expressiveIconAlpha,
                     iconScale = themeTokens.iconScale,
-                    iconOverride = state.rightActionIcon,
+                    iconOverride = state.rightActionIcon.takeIf { state.skipGlyph(true) == null },
                     iconOverrideTintable = state.rightActionIconTintable,
                     group = pressGroup,
                     slot = TransportPressLayout.NEXT,
@@ -706,7 +707,7 @@ private fun expressiveMetrics(screen: Dp): ExpressiveMetrics {
             // top-to-bottom rather than side-to-side.
             sideHeight = if (large) 58.dp else 50.dp,
             cookieBox = if (large) 78.dp else 62.dp,
-            cookie = if (large) 62.dp else 48.dp,
+            cookie = CenterTouchSize.cookieDp(screen.value).dp,
             spacing = 4.dp,
             ringStroke = if (large) 4.dp else 3.dp
     )
@@ -934,18 +935,6 @@ private fun CookiePlayButton(
         Box(
                 modifier = Modifier
                         .size(cookieSize)
-                        .pointerInput(Unit) {
-                            detectTapGestures(
-                                    onPress = {
-                                        pressed = true
-                                        tryAwaitRelease()
-                                        pressed = false
-                                    },
-                                    onTap = { listener.onPlayPauseTap() },
-                                    onDoubleTap = { listener.onCenterDoubleTap() },
-                                    onLongPress = { listener.onCenterLongPress() }
-                            )
-                        }
                         .semantics(mergeDescendants = true) {
                             contentDescription = actionDescription
                             role = Role.Button
@@ -992,6 +981,18 @@ private fun CookiePlayButton(
                     playIcon = state.playIconRes(),
                     pauseIcon = state.pauseIconRes()
             )
+            CenterTouchTarget(state.centerTouchScale, Modifier.pointerInput(listener) {
+                detectTapGestures(
+                        onPress = {
+                            pressed = true
+                            tryAwaitRelease()
+                            pressed = false
+                        },
+                        onTap = { listener.onPlayPauseTap() },
+                        onDoubleTap = { listener.onCenterDoubleTap() },
+                        onLongPress = { listener.onCenterLongPress() }
+                )
+            })
         }
     }
 }

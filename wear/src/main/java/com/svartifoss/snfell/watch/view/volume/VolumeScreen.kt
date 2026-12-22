@@ -33,6 +33,7 @@ import androidx.wear.compose.material3.Icon
 import androidx.wear.compose.material3.Text
 import com.svartifoss.snfell.R
 import com.svartifoss.snfell.common.MeterShape
+import com.svartifoss.snfell.common.TransportRow
 import com.svartifoss.snfell.common.R as commonR
 import com.svartifoss.snfell.watch.view.CircularVolumeBar
 import com.svartifoss.snfell.watch.view.VolumeControlAxis
@@ -85,8 +86,15 @@ fun VolumeScreen(
         val configuration = LocalConfiguration.current
         val screenWidth = configuration.screenWidthDp.dp
         val screenHeight = configuration.screenHeightDp.dp
+        val diameter = minOf(screenWidth, screenHeight)
         val layout = VolumeLayout.fromPref(appearance.volumeLayout)
         val axis = VolumeControlAxis.forLayout(layout)
+        val centeredMeter = screenFace in TransportRow.faces && layout == VolumeLayout.METER
+        val readoutY = when {
+            centeredMeter -> diameter * MeterShape.METER_READOUT_Y
+            layout == VolumeLayout.BASALT -> MeterShape.BASALT_READOUT_SHIFT_Y_DP.dp
+            else -> 0.dp
+        }
 
         AndroidView(
                 modifier = Modifier.fillMaxSize(),
@@ -94,6 +102,7 @@ fun VolumeScreen(
                 update = { bar ->
                     bar.barStyle = VolumeStyle.fromPref(appearance.volumeStyle)
                     bar.barLayout = layout
+                    bar.centeredMeter = centeredMeter
                     bar.thickness = appearance.volumeThickness
                     bar.progressColor = appearance.triad.primary
                     bar.secondaryColor = appearance.triad.secondary
@@ -123,15 +132,16 @@ fun VolumeScreen(
                                 } else {
                                     0.dp
                                 },
-                                y = if (layout == VolumeLayout.BASALT) {
-                                    MeterShape.BASALT_READOUT_SHIFT_Y_DP.dp
-                                } else {
-                                    0.dp
-                                }),
+                                y = readoutY),
                 lightArcBehind = VolumeStyle.fromPref(appearance.volumeStyle) == VolumeStyle.LIGHT,
                 afterStyle = { PanelReadout.applyAudioBlock(it, audioBlock, percent) })
 
-        PanelCenterPlayPauseTarget(onClick = onTogglePlayPause)
+        if (centeredMeter) {
+            PanelCenterPlayPauseTarget(onClick = onTogglePlayPause,
+                    modifier = Modifier.offset(y = readoutY), size = 48.dp)
+        } else {
+            PanelCenterPlayPauseTarget(onClick = onTogglePlayPause)
+        }
 
         when (axis) {
             VolumeControlAxis.VERTICAL -> {
@@ -159,11 +169,14 @@ fun VolumeScreen(
                 }
             }
             VolumeControlAxis.HORIZONTAL -> {
+                val row = if (centeredMeter) {
+                    Modifier.offset(y = diameter * MeterShape.METER_STEP_Y)
+                            .width(diameter * (2f * MeterShape.METER_STEP_X) + BUTTON_SIZE)
+                } else {
+                    Modifier.fillMaxWidth().padding(horizontal = screenWidth * EDGE_MARGIN_FRACTION)
+                }
                 Row(
-                        modifier = Modifier
-                                .align(Alignment.Center)
-                                .fillMaxWidth()
-                                .padding(horizontal = screenWidth * EDGE_MARGIN_FRACTION),
+                        modifier = Modifier.align(Alignment.Center).then(row),
                         horizontalArrangement = Arrangement.SpaceBetween,
                         verticalAlignment = Alignment.CenterVertically
                 ) {
@@ -224,4 +237,4 @@ internal fun StepButton(
     }
 }
 
-private val BUTTON_SIZE = 52.dp
+private val BUTTON_SIZE = MeterShape.VOLUME_STEP_DP.dp

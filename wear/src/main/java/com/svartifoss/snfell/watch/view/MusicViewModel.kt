@@ -15,6 +15,7 @@ import androidx.lifecycle.viewModelScope
 import com.svartifoss.snfell.common.MiscPreferences
 import com.svartifoss.snfell.common.PlaybackPositionEstimate
 import com.svartifoss.snfell.common.PlaybackSpeeds
+import com.svartifoss.snfell.common.ScreenButtons
 import com.svartifoss.snfell.common.SleepTimerPolicy
 import com.svartifoss.snfell.common.TransportRefusal
 import com.svartifoss.snfell.watch.communication.SleepTimerReading
@@ -25,6 +26,8 @@ import com.svartifoss.snfell.watch.view.lyrics.LyricsUiState
 import com.svartifoss.snfell.common.CustomLists
 import com.svartifoss.snfell.common.actions.StandardActions
 import com.svartifoss.snfell.common.buttonconfig.ButtonInfo
+import com.svartifoss.snfell.common.buttonconfig.GESTURE_LONG_TAP
+import com.svartifoss.snfell.common.buttonconfig.GESTURE_SINGLE_TAP
 import com.svartifoss.snfell.common.buttonconfig.SpecialButtonCodes
 import com.svartifoss.snfell.proto.MusicState
 import com.svartifoss.snfell.proto.ShortcutPlayMode
@@ -89,8 +92,24 @@ class MusicViewModel @Inject constructor(
     private var closeDeadline = Long.MAX_VALUE
 
     val currentButtonConfig = MediatorLiveData<WatchActionConfigProvider>()
+    // The two configs finish loading independently, even when only one is on screen.
+    data class MiniButtonCounts(val playing: Int, val paused: Int)
+
+    val miniButtonCounts: LiveData<MiniButtonCounts> = MediatorLiveData<MiniButtonCounts>().apply {
+        fun count(config: WatchActionConfigProvider) = ScreenButtons.ALL_SLOTS.count { slot ->
+            config.isActionActive(ButtonInfo(false, slot, GESTURE_SINGLE_TAP)) ||
+                    config.isActionActive(ButtonInfo(false, slot, GESTURE_LONG_TAP))
+        }
+        fun refresh() {
+            val counts = MiniButtonCounts(count(playbackConfig), count(stoppedConfig))
+            if (counts != value) value = counts
+        }
+        addSource(playbackConfig.updateListener) { refresh() }
+        addSource(stoppedConfig.updateListener) { refresh() }
+    }
     val musicState = MediatorLiveData<Resource<MusicState>>()
-    val customList = MediatorLiveData<CustomListWithBitmaps>()
+    // A second LiveData would keep the entire queue of bitmaps after the connection evicts it.
+    val customList: LiveData<CustomListWithBitmaps?> = phoneConnection.customList
     val actionsMenuConfig = WatchActionMenuProvider(application, viewModelScope, phoneConnection.rawActionMenuConfig)
     val preferences = PreferencesBus as LiveData<SharedPreferences>
 
@@ -149,8 +168,8 @@ class MusicViewModel @Inject constructor(
      * extra wakeups.
      */
     fun setContinuousPositionTicking(enabled: Boolean) {
+        if (continuousTickingEnabled == enabled) return
         continuousTickingEnabled = enabled
-
         if (!enabled) {
             handler.removeCallbacks(positionTickRunnable)
         } else if (latestMusicState?.playing == true) {
@@ -568,6 +587,9 @@ class MusicViewModel @Inject constructor(
     fun playbackSyncDiagnostics() = phoneConnection.playbackClock.diagnostics()
 
     private fun tickPlaybackPosition() {
+        // Focus, ambient transitions and explicit refreshes can race the scheduled tick. There
+        // must only ever be one pending callback, even if two of them request a reading now.
+        handler.removeCallbacks(positionTickRunnable)
         val state = latestMusicState
         if (state != null) {
             // From the shared clock, not from a local anchor: it is the one that gets verified
@@ -1352,10 +1374,7 @@ class MusicViewModel @Inject constructor(
         // here anchored the clock at the point it was built - so by now it is already correct
         // either way. The flag survives only to tell resolvePrediction which of those happened.
         nextStateIsLocallyAnchored = false
-        handler.removeCallbacks(positionTickRunnable)
-        if (newMusicState != null) {
-            tickPlaybackPosition()
-        }
+        if (newMusicState != null) tickPlaybackPosition() else handler.removeCallbacks(positionTickRunnable)
     }
 
     private fun swapConfig(newConfig: WatchActionConfigProvider) {
@@ -1379,7 +1398,6 @@ class MusicViewModel @Inject constructor(
         phoneConnection.actionRefused.observeForever(refusalRelay)
 
         musicState.addSource(phoneConnection.musicState, musicStateListener)
-        musicState.addSource(phoneConnection.customList) { customList.value = it }
 
         // The phone's cover always wins, and its arrival is exactly the moment a predicted
         // stand-in has done its job.

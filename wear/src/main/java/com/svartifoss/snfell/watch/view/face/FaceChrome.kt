@@ -26,6 +26,7 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -41,9 +42,9 @@ import androidx.compose.foundation.shape.AbsoluteRoundedCornerShape
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.snapshotFlow
-import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -70,6 +71,10 @@ import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.ui.layout.findRootCoordinates
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.positionInRoot
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -2688,7 +2693,8 @@ internal fun TrackTimeText(
         letterSpacing: TextUnit = TextUnit.Unspecified,
         textAlign: TextAlign = TextAlign.Center,
         maxLines: Int = 1,
-        overflow: TextOverflow = TextOverflow.Clip
+        overflow: TextOverflow = TextOverflow.Clip,
+        fontFeatures: String? = null
 ) {
     Text(
             // A live stream has no time to write, and every face draws this line through here, so
@@ -2708,7 +2714,10 @@ internal fun TrackTimeText(
             textAlign = state.blockTextAlign(textAlign),
             maxLines = maxLines,
             overflow = overflow,
-            modifier = modifier
+            modifier = modifier,
+            style = LocalTextStyle.current.let {
+                if (fontFeatures == null) it else it.copy(fontFeatureSettings = fontFeatures)
+            }
     )
 }
 
@@ -2759,6 +2768,7 @@ internal fun AmbientSourceIconGlyph(state: NowPlayingFaceState, size: Dp, tint: 
 @Composable
 internal fun CenterGestureRegion(
         listener: NowPlayingFaceListener,
+        touchScale: Float,
         size: Dp,
         /** Radius the confirmation ring expands to. Defaults to the region itself; pass a smaller
          *  value when the region is much larger than the thing the user thinks they tapped. */
@@ -2800,27 +2810,6 @@ internal fun CenterGestureRegion(
                     .fillMaxSize()
                     .wrapContentSize(Alignment.Center)
                     .size(size)
-                    .pointerInput(listener) {
-                        detectTapGestures(
-                                onTap = {
-                                    pulseNonce++
-                                    // The state being *entered*, sampled before the command goes
-                                    // out: the phone's answer is a Bluetooth round trip away, and a
-                                    // confirmation that waits for it is not a confirmation.
-                                    enteringPlay = state?.playing != true
-                                    tapNonce++
-                                    listener.onPlayPauseTap()
-                                },
-                                onDoubleTap = {
-                                    pulseNonce++
-                                    listener.onCenterDoubleTap()
-                                },
-                                onLongPress = {
-                                    pulseNonce++
-                                    listener.onCenterLongPress()
-                                }
-                        )
-                    }
                     .drawBehind {
                         val fraction = pulse.value
                         if (fraction < 1f) {
@@ -2864,6 +2853,27 @@ internal fun CenterGestureRegion(
                 )
             }
         }
+        CenterTouchTarget(touchScale, Modifier.pointerInput(listener) {
+            detectTapGestures(
+                    onTap = {
+                        pulseNonce++
+                        // The state being *entered*, sampled before the command goes
+                        // out: the phone's answer is a Bluetooth round trip away, and a
+                        // confirmation that waits for it is not a confirmation.
+                        enteringPlay = state?.playing != true
+                        tapNonce++
+                        listener.onPlayPauseTap()
+                    },
+                    onDoubleTap = {
+                        pulseNonce++
+                        listener.onCenterDoubleTap()
+                    },
+                    onLongPress = {
+                        pulseNonce++
+                        listener.onCenterLongPress()
+                    }
+            )
+        })
     }
 }
 
@@ -3191,4 +3201,39 @@ private fun <T> rememberTrackTextSlide(text: T, enabled: Boolean): TrackTextSlid
         }
     }
     return TrackTextSlideState(shown, modifier)
+}
+
+/**
+ * Preserve each face's own press animation inside its button. The host's centerTapZone
+ * receives the rest of the same screen-centred circle, below all explicit controls.
+ * The outer clip keeps the animated button from intercepting its neighbours.
+ */
+@Composable
+internal fun BoxScope.CenterTouchTarget(scale: Float, gestures: Modifier) {
+    var bounds by remember { mutableStateOf(androidx.compose.ui.geometry.Rect.Zero) }
+    val configuration = androidx.compose.ui.platform.LocalViewConfiguration.current
+    val exact = remember(configuration) {
+        object : androidx.compose.ui.platform.ViewConfiguration by configuration {
+            override val minimumTouchTargetSize = androidx.compose.ui.unit.DpSize.Zero
+        }
+    }
+    androidx.compose.runtime.CompositionLocalProvider(
+            androidx.compose.ui.platform.LocalViewConfiguration provides exact) {
+        Box(Modifier.matchParentSize().clipToBounds().onGloballyPositioned { coordinates ->
+            val root = coordinates.findRootCoordinates().size
+            val origin = coordinates.positionInRoot()
+            bounds = androidx.compose.ui.geometry.Rect(-origin.x, -origin.y,
+                    root.width - origin.x, root.height - origin.y)
+        }) {
+            Box(Modifier.matchParentSize().graphicsLayer {
+                val diameter = minOf(bounds.width, bounds.height) * scale
+                scaleX = if (size.width > 0f) diameter / size.width else 0f
+                scaleY = if (size.height > 0f) diameter / size.height else 0f
+                translationX = bounds.center.x - size.width / 2
+                translationY = bounds.center.y - size.height / 2
+                shape = CircleShape
+                clip = true
+            }.then(gestures))
+        }
+    }
 }

@@ -114,9 +114,37 @@ class PhoneConnection @Inject constructor(@ApplicationContext private val contex
      * identical on screen and should.
      */
     val backdropArt = ListenableLiveData<Bitmap?>()
-    val customList = ListenableLiveData<CustomListWithBitmaps>()
-    /** Persistent cache used only by Streaming shortcuts. Queue/search data cannot overwrite it. */
-    val streamingShortcuts = ListenableLiveData<CustomListWithBitmaps>()
+    // The service observes music and album art even with the screen off. Queue and shortcut
+    // thumbnails are only used by screens, so their lifetimes follow their own observers.
+    private inner class ArtworkList(private val path: String) : ListenableLiveData<CustomListWithBitmaps?>() {
+        val artwork = VisibleArtwork<DataItem>({ scope }, CONNECTION_CLOSE_DELAY_MS, load = { item ->
+            try {
+                value = decodeCustomList(item)
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                Timber.w(e, "Could not read the list at %s", path)
+            }
+        }, release = {
+            decodedListCovers.remove(path)
+            if (value != null) value = null
+        })
+
+        override fun onActive() {
+            super.onActive()
+            artwork.setVisible(true)
+        }
+
+        override fun onInactive() {
+            super.onInactive()
+            artwork.setVisible(false)
+        }
+    }
+
+    private val lists = ArtworkList(CommPaths.DATA_CUSTOM_LIST)
+    private val shortcuts = ArtworkList(CommPaths.DATA_STREAMING_SHORTCUTS)
+    val customList: ListenableLiveData<CustomListWithBitmaps?> get() = lists
+    val streamingShortcuts: ListenableLiveData<CustomListWithBitmaps?> get() = shortcuts
 
     /**
      * Incoming phone notifications.
@@ -292,6 +320,7 @@ class PhoneConnection @Inject constructor(@ApplicationContext private val contex
         lifecycleObserver.addLiveData(albumArt)
         lifecycleObserver.addLiveData(sourceIcon)
         lifecycleObserver.addLiveData(backdropArt)
+        lifecycleObserver.addLiveData(customList)
         lifecycleObserver.addLiveData(streamingShortcuts)
     }
 
@@ -399,6 +428,9 @@ class PhoneConnection @Inject constructor(@ApplicationContext private val contex
         // held the *new* session's scope. That cancelled the reopened connection mid-start: no
         // listeners, and every later send a silent no-op, until the connection happened to be
         // closed and reopened again - which, with music playing, is not before the music stops.
+        lists.artwork.reset()
+        shortcuts.artwork.reset()
+        adjacentArtwork.reset()
         scope?.cancel()
         scope = null
 
@@ -712,24 +744,9 @@ class PhoneConnection @Inject constructor(@ApplicationContext private val contex
                     CommPaths.DATA_PLAYING_ACTION_CONFIG -> rawPlaybackConfig.postValue(it.freeze())
                     CommPaths.DATA_STOPPING_ACTION_CONFIG -> rawStoppedConfig.postValue(it.freeze())
                     CommPaths.DATA_LIST_ITEMS -> rawActionMenuConfig.postValue(it.freeze())
-                    // Caught here for the reason the neighbouring covers below are: this scope reports
-                    // a failure as an error *state*, and a list that cannot be read is no reason to
-                    // replace a working player with an error screen.
-                    CommPaths.DATA_CUSTOM_LIST -> try {
-                        customList.postValue(decodeCustomList(it.freeze()))
-                    } catch (e: CancellationException) {
-                        throw e
-                    } catch (e: Exception) {
-                        Timber.w(e, "Could not read the custom list the phone sent")
-                    }
-                    CommPaths.DATA_STREAMING_SHORTCUTS -> try {
-                        streamingShortcuts.postValue(decodeCustomList(it.freeze()))
-                    } catch (e: CancellationException) {
-                        throw e
-                    } catch (e: Exception) {
-                        Timber.w(e, "Could not read the streaming shortcuts the phone sent")
-                    }
-                    CommPaths.DATA_ADJACENT_ALBUM_ART -> takeAdjacentArtwork(it.freeze())
+                    CommPaths.DATA_CUSTOM_LIST -> lists.artwork.submit(it.freeze())
+                    CommPaths.DATA_STREAMING_SHORTCUTS -> shortcuts.artwork.submit(it.freeze())
+                    CommPaths.DATA_ADJACENT_ALBUM_ART -> adjacentArtwork.submit(it.freeze())
                 }
             }
         }
@@ -1005,8 +1022,8 @@ class PhoneConnection @Inject constructor(@ApplicationContext private val contex
      * Each entry is a decoded full-screen bitmap, which is what makes the press instant and is
      * also the reason the phone's radius stays small: these are held for as long as the track is,
      * while a screen can use them. Entries showing one picture share one bitmap, and an
-     * announcement that arrives with no screen to use it drops the list - see
-     * [PrefetchedCoverReuse] and [takeAdjacentArtwork].
+     * announcement that arrives with no screen to use it waits - see
+     * [PrefetchedCoverReuse] and [adjacentArtwork].
      */
     @Volatile
     var prefetchedNeighbourArtwork: List<PrefetchedCover> = emptyList()
@@ -1174,8 +1191,17 @@ class PhoneConnection @Inject constructor(@ApplicationContext private val contex
      */
     private val positionViewers = PositionViewers()
 
-    /** The neighbouring covers that arrived while no screen could use them - see [positionViewers]. */
-    private var pendingAdjacentArtwork: DataItem? = null
+    private val adjacentArtwork = VisibleArtwork<DataItem>({ scope }, CONNECTION_CLOSE_DELAY_MS,
+            load = { item ->
+                try {
+                    receiveAdjacentArtwork(item)
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (e: Exception) {
+                    Timber.w(e, "Could not take delivery of the neighbouring covers")
+                }
+            },
+            release = { prefetchedNeighbourArtwork = emptyList() })
 
     /** Registers [viewer] as showing (or no longer showing) something that moves with the position. */
     fun setPositionViewer(viewer: Any, showing: Boolean) =
@@ -1198,35 +1224,8 @@ class PhoneConnection @Inject constructor(@ApplicationContext private val contex
             scheduleNextPlaybackSync()
         }
 
-        if (change.firstArrived) {
-            // Decode the covers that arrived in the dark.
-            pendingAdjacentArtwork?.let { item ->
-                pendingAdjacentArtwork = null
-                scope?.launch { takeAdjacentArtwork(item) }
-            }
-        }
-    }
-
-    /** Takes delivery of the neighbouring covers now, or holds them until a screen can use them. */
-    private suspend fun takeAdjacentArtwork(dataItem: DataItem) {
-        if (!positionViewers.any) {
-            pendingAdjacentArtwork = dataItem
-            // What is held now belongs to the neighbours of a track that has stopped being the one
-            // playing, and nothing can use it before a screen comes back, which replaces it anyway.
-            // Kept, it was four full-screen bitmaps held for as long as the wrist stayed down - or
-            // for a whole paused hold with the app closed.
-            prefetchedNeighbourArtwork = emptyList()
-            return
-        }
-        try {
-            receiveAdjacentArtwork(dataItem)
-        } catch (e: CancellationException) {
-            throw e
-        } catch (e: Exception) {
-            // This scope reports a failure as an error *state*, which would replace a perfectly
-            // good player with an error screen over a cover for a track nobody has asked for yet.
-            Timber.w(e, "Could not take delivery of the neighbouring covers")
-        }
+        // Ambient is still a viewer. A stem press can change tracks even with the wrist down.
+        adjacentArtwork.setVisible(positionViewers.any)
     }
 
     private suspend fun loadPrefetchedNeighbourArtwork() {
@@ -1247,7 +1246,7 @@ class PhoneConnection @Inject constructor(@ApplicationContext private val contex
         } finally {
             dataItems.release()
         }
-        takeAdjacentArtwork(dataItem)
+        adjacentArtwork.submit(dataItem)
     }
 
     private suspend fun loadCurrentMusicState() {
@@ -1312,7 +1311,7 @@ class PhoneConnection @Inject constructor(@ApplicationContext private val contex
         } finally {
             dataItems.release()
         }
-        streamingShortcuts.postValue(decodeCustomList(dataItem))
+        shortcuts.artwork.submit(dataItem)
     }
 
     private suspend fun loadCurrentPlaybackQueue() {
@@ -1325,11 +1324,11 @@ class PhoneConnection @Inject constructor(@ApplicationContext private val contex
         } finally {
             dataItems.release()
         }
-        val decoded = decodeCustomList(dataItem)
+        val listId = CustomList.parseFrom(dataItem.data).listId
         // Search results share DATA_CUSTOM_LIST but are not a playback queue and must never be
         // presented as Up Next after a restart.
-        if (decoded.listId == CustomLists.PLAYLIST || decoded.listId == CustomLists.HISTORY) {
-            customList.postValue(decoded)
+        if (listId == CustomLists.PLAYLIST || listId == CustomLists.HISTORY) {
+            lists.artwork.submit(dataItem)
         }
     }
 

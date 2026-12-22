@@ -102,6 +102,7 @@ fun ArtistFace(state: NowPlayingFaceState, listener: NowPlayingFaceListener) {
         // but it stops clear of the bottom band the mini buttons occupy and of the four edges.
         CenterGestureRegion(
                 listener = listener,
+                touchScale = state.centerTouchScale,
                 size = screen * FaceGeometry.Artist.CENTER_REGION_FRACTION,
                 pulseSize = screen * FaceGeometry.Artist.CENTER_PULSE_FRACTION,
                 state = state)

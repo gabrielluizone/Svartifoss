@@ -4,10 +4,11 @@ import android.content.Context
 import android.content.SharedPreferences
 import androidx.preference.PreferenceManager
 import com.svartifoss.snfell.common.CommPaths
+import com.svartifoss.snfell.BuildConfig
+import com.svartifoss.snfell.common.LauncherIconController
 import com.svartifoss.snfell.common.MiscPreferences
 import com.svartifoss.snfell.common.WatchPreferenceMessage
 import com.svartifoss.snfell.common.WatchPreferenceSyncProtocol
-import com.svartifoss.snfell.watch.LauncherIconController
 import com.svartifoss.snfell.watch.config.PreferencesBus
 import timber.log.Timber
 
@@ -53,7 +54,8 @@ internal object WatchPreferenceReceiver {
         LauncherIconController.apply(
                 context,
                 prefs.getString(MiscPreferences.APP_ICON_STYLE.key,
-                        MiscPreferences.APP_ICON_STYLE.defaultValue))
+                        MiscPreferences.APP_ICON_STYLE.defaultValue),
+                play = BuildConfig.FLAVOR == "play")
     }
 
     private fun readState(context: Context, prefs: SharedPreferences): PreferenceSyncState {

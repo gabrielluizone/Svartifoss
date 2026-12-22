@@ -113,7 +113,7 @@ fun SplitFace(state: NowPlayingFaceState, listener: NowPlayingFaceListener) {
 
         // Under the badge, over the panel: the badge is a real control-free ornament, so the centre
         // gestures must not be blocked by it - nothing here is clickable.
-        CenterGestureRegion(listener, size = screen * .58f)
+        CenterGestureRegion(listener, touchScale = state.centerTouchScale, size = screen * .58f)
 
         TrackText(
                 state = state,

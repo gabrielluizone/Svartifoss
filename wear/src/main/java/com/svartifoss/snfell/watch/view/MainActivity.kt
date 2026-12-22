@@ -89,6 +89,10 @@ import com.google.android.gms.common.GoogleApiAvailability
 import com.google.android.gms.common.GooglePlayServicesRepairableException
 import com.google.android.wearable.input.RotaryEncoderHelper
 import com.svartifoss.snfell.R
+import com.google.android.gms.wearable.MessageClient
+import com.google.android.gms.wearable.Wearable
+import com.svartifoss.snfell.common.CenterTouchSize
+import com.svartifoss.snfell.common.TransportRow
 import com.svartifoss.snfell.common.ActionsMode
 import com.svartifoss.snfell.common.logging.logSummary
 import com.svartifoss.snfell.common.AlbumFillSlot
@@ -137,6 +141,7 @@ import com.svartifoss.snfell.common.FavoritesMode
 import com.svartifoss.snfell.common.QuickPanelBlock
 import com.svartifoss.snfell.common.QuickPanelBlockType
 import com.svartifoss.snfell.common.QuickPanelButtons
+import com.svartifoss.snfell.common.QuickPanelGeometry
 import com.svartifoss.snfell.common.QuickPanelStack
 import com.svartifoss.snfell.common.QuickPanelTool
 import com.svartifoss.snfell.common.CoverShape
@@ -244,6 +249,7 @@ import com.svartifoss.snfell.common.CenterLongPressAction
 import com.svartifoss.snfell.watch.view.facepicker.FacePickerActivity
 import com.svartifoss.snfell.watch.view.face.CarouselFace
 import com.svartifoss.snfell.watch.view.face.ChatFace
+import com.svartifoss.snfell.watch.view.face.TransportFace
 import com.svartifoss.snfell.watch.view.face.NoteFace
 import com.svartifoss.snfell.watch.view.face.VerseFace
 import com.svartifoss.snfell.watch.view.face.RibbonFace
@@ -684,7 +690,7 @@ class MainActivity : WearCompanionWatchActivity(),
     private val composeFaces = setOf(
             "expressive", "vinyl", "poster", "studio", "halo", "aurora", "eclipse", "spectrum",
             "material", "immersive", "depth", "carousel", "chat", "split", "note", "verse",
-            "metadata", "ribbon", "frame", "artist"
+            "metadata", "ribbon", "frame", "artist", "now_playing", "kitkat"
     )
 
     /** Mirrors [FourWayTouchLayout]'s own tap-feedback pulse at a higher z-order, drawn into
@@ -856,6 +862,7 @@ class MainActivity : WearCompanionWatchActivity(),
     /** Automatic round-safe resting margin (px) for the mini-button row, recomputed in
      *  [configureScreenButtonsGeometry]. There is no user position preference. */
     private var autoBottomMarginPx = 0
+    private var glanceMiniRow: TransportRow.MiniRow? = null
 
     /** What each of the three quick-panel button positions does. An unset [QuickPanelButtons]
      *  slot keeps the position's classic default (like/shuffle/repeat with its state ring);
@@ -981,17 +988,11 @@ class MainActivity : WearCompanionWatchActivity(),
         }
 
         override fun onMiniButtonTap(slotCode: Int) {
-            // Identical to the View row's own click listener: the face resolved nothing, it only
-            // said which slot was pressed.
-            if (viewModel.executeAction(ButtonInfo(false, slotCode, GESTURE_SINGLE_TAP))) {
-                buzz()
-            }
+            performMiniButton(slotCode, longPress = false)
         }
 
         override fun onMiniButtonLongPress(slotCode: Int) {
-            if (viewModel.executeAction(ButtonInfo(false, slotCode, GESTURE_LONG_TAP))) {
-                buzz()
-            }
+            performMiniButton(slotCode, longPress = true)
         }
 
         override fun onQueueTap() {
@@ -1107,6 +1108,8 @@ class MainActivity : WearCompanionWatchActivity(),
                 "material" -> MaterialFace(state = faceState.value, listener = expressiveFaceListener)
                 "immersive" -> ImmersiveFace(state = faceState.value, listener = expressiveFaceListener)
                 "depth" -> DepthFace(state = faceState.value, listener = expressiveFaceListener)
+                "now_playing", "kitkat" -> TransportFace(
+                        composeFaceKind.value, faceState.value, expressiveFaceListener)
                 "chat" -> ChatFace(
                         state = faceState.value,
                         listener = expressiveFaceListener,
@@ -1192,7 +1195,14 @@ class MainActivity : WearCompanionWatchActivity(),
                 return false
             }
         })
-        binding.centerTapZone.setOnTouchListener { _, event -> centerTapGestureDetector.onTouchEvent(event) }
+        // A clickable View consumes rejected downs through View.onTouchEvent. Leave the
+        // detector in charge so the four-way controls receive the corners of the square.
+        binding.centerTapZone.isClickable = false
+        binding.centerTapZone.setOnTouchListener { view, event ->
+            if (event.actionMasked == MotionEvent.ACTION_DOWN &&
+                    !CenterTouchSize.contains(event.x, event.y, view.width.toFloat())) false
+            else centerTapGestureDetector.onTouchEvent(event)
+        }
 
         // Tapping outside the panel or swiping down both remain convenient secondary dismiss
         // paths; the standard rightward back gesture is handled by quickActionsDismissFrame.
@@ -1271,19 +1281,8 @@ class MainActivity : WearCompanionWatchActivity(),
 
         for ((slotCode, slotView) in screenButtonViews()) {
             slotView.setOnTouchListener(quickActionPressFeedback)
-            slotView.setOnClickListener {
-                if (viewModel.executeAction(ButtonInfo(false, slotCode, GESTURE_SINGLE_TAP))) {
-                    buzz()
-                }
-            }
-            slotView.setOnLongClickListener {
-                if (viewModel.executeAction(ButtonInfo(false, slotCode, GESTURE_LONG_TAP))) {
-                    buzz()
-                    true
-                } else {
-                    false
-                }
-            }
+            slotView.setOnClickListener { performMiniButton(slotCode, longPress = false) }
+            slotView.setOnLongClickListener { performMiniButton(slotCode, longPress = true) }
         }
 
         // Anything that changes the vertical space available to the mini buttons - the title
@@ -1337,6 +1336,9 @@ class MainActivity : WearCompanionWatchActivity(),
         viewModel.sourceIcon.observe(this, sourceIconObserver)
         viewModel.actionIcons.observe(this, actionIconsObserver)
         viewModel.currentButtonConfig.observe(this, buttonConfigObserver)
+        viewModel.miniButtonCounts.observe(this) {
+            if (screenFace == TransportRow.GLANCE) configureScreenButtonsGeometry()
+        }
         // Preference delivery must remain active while the activity is in ambient/paused state.
         // A lifecycle-bound observer can be suspended there, making an already-received phone
         // edit appear only after the next touch wakes the activity back to STARTED. The observer
@@ -1500,8 +1502,44 @@ class MainActivity : WearCompanionWatchActivity(),
         }
     }
 
+    private var touchGuide: GradientDrawable? = null
+    private val clearCenterGuide = Runnable {
+        touchGuide?.let(binding.contentFrame.overlay::remove)
+        touchGuide = null
+    }
+
+    private fun centerDiameter(scale: Float): Int {
+        val display = resources.displayMetrics
+        return (minOf(display.widthPixels, display.heightPixels) * scale).roundToInt()
+    }
+
+    private val previewListener = MessageClient.OnMessageReceivedListener { event ->
+        if (event.path != CommPaths.MESSAGE_CENTER_TOUCH_PREVIEW || inAmbient ||
+                !lifecycle.currentState.isAtLeast(androidx.lifecycle.Lifecycle.State.STARTED)) {
+            return@OnMessageReceivedListener
+        }
+        val percent = CenterTouchSize.readPreview(screenFace, event.data)
+                ?: return@OnMessageReceivedListener
+        handler.removeCallbacks(clearCenterGuide)
+        clearCenterGuide.run()
+        if (percent == 0) return@OnMessageReceivedListener
+        val frame = binding.contentFrame
+        val diameter = centerDiameter(CenterTouchSize.scale(percent))
+        val left = (frame.width - diameter) / 2
+        val top = (frame.height - diameter) / 2
+        touchGuide = GradientDrawable().apply {
+            shape = GradientDrawable.OVAL
+            setColor(androidx.core.graphics.ColorUtils.setAlphaComponent(currentAccentColor, 70))
+            setStroke((resources.displayMetrics.density * 2f).roundToInt(), currentAccentColor)
+            setBounds(left, top, left + diameter, top + diameter)
+            frame.overlay.add(this)
+        }
+        handler.postDelayed(clearCenterGuide, CenterTouchSize.PREVIEW_MS)
+    }
+
     override fun onStart() {
         super.onStart()
+        Wearable.getMessageClient(this).addListener(previewListener)
 
         applyKeepScreenOnPreference()
         applyRecentsVisibilityPreference()
@@ -1545,6 +1583,9 @@ class MainActivity : WearCompanionWatchActivity(),
     }
 
     override fun onStop() {
+        Wearable.getMessageClient(this).removeListener(previewListener)
+        handler.removeCallbacks(clearCenterGuide)
+        clearCenterGuide.run()
         if (isFinishing) {
             viewModel.sendManualCloseMessage()
         }
@@ -3540,11 +3581,13 @@ class MainActivity : WearCompanionWatchActivity(),
         binding.iconLeft.setImageDrawable(leftSingle?.icon)
         binding.iconRight.setImageDrawable(rightSingle?.icon)
 
-        // The expressive face's side transport buttons mirror the LEFT/RIGHT quadrant actions:
+        // Side transport buttons mirror the LEFT/RIGHT quadrant actions:
         // show the configured action's icon (null falls back to the default skip glyph). The tap
         // itself is routed to the same quadrant action in the expressive listener.
         updateFaceState {
             it.copy(
+                    leftActionKey = leftSingle?.key,
+                    rightActionKey = rightSingle?.key,
                     leftActionIcon = leftSingle?.icon?.toFaceIcon(),
                     rightActionIcon = rightSingle?.icon?.toFaceIcon(),
                     leftActionIconTintable = leftSingle?.iconTintable ?: true,
@@ -4037,12 +4080,19 @@ class MainActivity : WearCompanionWatchActivity(),
      */
     private fun applyUpNextTextPadding() {
         val d = resources.displayMetrics.density
+        val compact = usesTransportQuickStack()
+        val vertical = if (compact) QuickPanelGeometry.STACK_NEXT_VERTICAL_DP else UP_NEXT_TEXT_PADDING_VERTICAL_DP
+        val start = if (compact) QuickPanelGeometry.STACK_NEXT_SIDE_DP else UP_NEXT_TEXT_PADDING_START_DP
+        val end = if (compact) QuickPanelGeometry.STACK_NEXT_SIDE_DP else UP_NEXT_TEXT_PADDING_END_DP
         binding.quickActionUpNext.setPadding(
-                (UP_NEXT_TEXT_PADDING_START_DP * d).roundToInt(),
-                (UP_NEXT_TEXT_PADDING_VERTICAL_DP * d).roundToInt(),
-                (UP_NEXT_TEXT_PADDING_END_DP * d).roundToInt(),
-                (UP_NEXT_TEXT_PADDING_VERTICAL_DP * d).roundToInt())
+                (start * d).roundToInt(),
+                (vertical * d).roundToInt(),
+                (end * d).roundToInt(),
+                (vertical * d).roundToInt())
     }
+
+    private fun usesTransportQuickStack(): Boolean = screenFace in TransportRow.faces &&
+            quickPanelLayout == "stacked" && quickPanelBlocks == null
 
     private fun onQuickPanelButtonClicked(index: Int) {
         buzz()
@@ -4149,6 +4199,40 @@ class MainActivity : WearCompanionWatchActivity(),
             }
         }
 
+        val placement = MiniButtonPlacement.fromPreference(screenButtonsCurveStyle)
+        glanceMiniRow = null
+        if (screenFace in TransportRow.faces) {
+            val metrics = resources.displayMetrics
+            val content = binding.contentFrame
+            val screenDp = minOf(content.width.takeIf { it > 0 } ?: metrics.widthPixels,
+                    content.height.takeIf { it > 0 } ?: metrics.heightPixels) / density
+            val glance = screenFace == TransportRow.GLANCE && visibleCount > 0
+            val bottomRow = if (glance && !placement.isRail) {
+                TransportRow.glanceMiniRow(screenDp, visibleCount, baseW, baseH,
+                        screenButtonsShape, placement, resources.configuration.isScreenRound)
+            } else null
+            glanceMiniRow = bottomRow
+            if (screenFace == TransportRow.GLANCE) {
+                val counts = viewModel.miniButtonCounts.value
+                val rows = TransportRow.timeRowCounts(counts?.playing ?: 0, counts?.paused ?: 0,
+                        miniButtonsMode, trackTimeMode, placement).map { count ->
+                    if (count == visibleCount && bottomRow != null) bottomRow
+                    else TransportRow.glanceMiniRow(screenDp, count, baseW, baseH,
+                            screenButtonsShape, placement, resources.configuration.isScreenRound)
+                }
+                updateFaceState { it.copy(glanceTimeRows = rows) }
+            }
+            val size = when {
+                bottomRow != null -> bottomRow.size
+                glance -> TransportRow.glanceRailMiniSize(screenDp, visibleCount, placement,
+                        TransportRow.MiniSize(baseW, baseH, gapDp), resources.configuration.isScreenRound)
+                else -> TransportRow.miniSize(screenDp, visibleCount, baseW, baseH, gapDp)
+            }
+            baseW = size.width
+            baseH = size.height
+            gapDp = size.gap
+        }
+
         val buttonWidth = (baseW * density).roundToInt()
         val buttonHeight = (baseH * density).roundToInt()
         // This is the complete visual gap between adjacent buttons. Previously both the end of
@@ -4172,13 +4256,14 @@ class MainActivity : WearCompanionWatchActivity(),
         // possible while keeping the whole row inside a round screen, so it hugs the bottom of the
         // player's space instead of floating high. repositionScreenButtonsRow then slides it up
         // only as far as it must to clear the track text.
-        val placement = MiniButtonPlacement.fromPreference(screenButtonsCurveStyle)
         val isCurved = resources.configuration.isScreenRound && placement.followsCurve
         val effectiveCount = if (isCurved) 1 else visibleButtons.size
         autoBottomMarginPx = autoRowBottomMarginPx(effectiveCount, buttonWidth, gap)
         // A rail is centred on the screen and owns its own bounds - applying the bottom-row margin
         // here would shove it off centre on the next size pass, undoing the placement.
-        if (!placement.isRail) {
+        if (glanceMiniRow != null) {
+            applyScreenButtonsRowBounds(placement)
+        } else if (!placement.isRail) {
             rowParams.bottomMargin = autoBottomMarginPx
             binding.screenButtonsRow.layoutParams = rowParams
         }
@@ -4226,6 +4311,14 @@ class MainActivity : WearCompanionWatchActivity(),
         val halfWidth = (rowWidthPx / 2f).coerceIn(0f, radius - 1f)
         val minMargin = radius - kotlin.math.sqrt(radius * radius - halfWidth * halfWidth)
         return (minMargin + 6f * density).roundToInt()
+    }
+
+    /** Shared by the View row and the buttons hosted inside a Compose face. */
+    private fun performMiniButton(slot: Int, longPress: Boolean): Boolean {
+        val gesture = if (longPress) GESTURE_LONG_TAP else GESTURE_SINGLE_TAP
+        if (!viewModel.executeAction(ButtonInfo(false, slot, gesture))) return false
+        buzz()
+        return true
     }
 
     /** Shows each configured mini-button slot with its action's icon and hides the rest; the
@@ -4313,6 +4406,10 @@ class MainActivity : WearCompanionWatchActivity(),
         updateFaceState { state ->
             state.copy(
                     showDefaultBottomPills = !active,
+                    transportRail = if (active && screenFace in TransportRow.faces) {
+                        TransportRow.rail(MiniButtonPlacement.fromPreference(screenButtonsCurveStyle),
+                                configuredMiniButtons.size)
+                    } else null,
                     // The faces read miniButtonsTopFraction to keep the track time / lower content
                     // clear of whatever occupies the bottom band. The pill takes the same band the
                     // mini-button row would (BottomCenter, padding .07, height ~.25 of the screen),
@@ -4337,6 +4434,11 @@ class MainActivity : WearCompanionWatchActivity(),
         val row = binding.screenButtonsRow
         val content = binding.contentFrame
         if (row.visibility != View.VISIBLE || row.height == 0 || content.height == 0) {
+            return
+        }
+
+        glanceMiniRow?.let { layout ->
+            applyGlanceMiniRow(layout)
             return
         }
 
@@ -4692,26 +4794,27 @@ class MainActivity : WearCompanionWatchActivity(),
     private fun applyScreenButtonsRowBounds(placement: MiniButtonPlacement) {
         val row = binding.screenButtonsRow
         val params = row.layoutParams as? FrameLayout.LayoutParams ?: return
-        val wantsFullWidth = placement.isRail ||
+        val wantsFullHeight = placement.isRail || glanceMiniRow != null
+        val wantsFullWidth = wantsFullHeight ||
                 placement.axis == MiniButtonPlacement.Axis.BOTTOM_ROW_SPREAD
         val targetWidth = if (wantsFullWidth) {
             FrameLayout.LayoutParams.MATCH_PARENT
         } else {
             FrameLayout.LayoutParams.WRAP_CONTENT
         }
-        val targetHeight = if (placement.isRail) {
+        val targetHeight = if (wantsFullHeight) {
             FrameLayout.LayoutParams.MATCH_PARENT
         } else {
             FrameLayout.LayoutParams.WRAP_CONTENT
         }
-        val targetGravity = if (placement.isRail) {
+        val targetGravity = if (wantsFullHeight) {
             Gravity.CENTER
         } else {
             Gravity.CENTER_HORIZONTAL or Gravity.BOTTOM
         }
         // A rail is centred on the screen, so the auto bottom margin that lifts a bottom row clear
         // of the bezel would only push it off-centre.
-        val targetBottomMargin = if (placement.isRail) 0 else autoBottomMarginPx
+        val targetBottomMargin = if (wantsFullHeight) 0 else autoBottomMarginPx
         if (params.width == targetWidth && params.height == targetHeight &&
                 params.gravity == targetGravity && params.bottomMargin == targetBottomMargin) {
             return
@@ -4721,12 +4824,38 @@ class MainActivity : WearCompanionWatchActivity(),
         params.gravity = targetGravity
         params.bottomMargin = targetBottomMargin
         row.layoutParams = params
-        if (placement.isRail) {
+        if (wantsFullHeight) {
             // The bottom-row pass owns these; a rail places every pill absolutely and must start
             // from an untransformed row or the offsets compound.
             row.translationY = 0f
             row.scaleX = 1f
             row.scaleY = 1f
+        }
+    }
+
+    private fun applyGlanceMiniRow(layout: TransportRow.MiniRow) {
+        val row = binding.screenButtonsRow
+        val content = binding.contentFrame
+        val density = resources.displayMetrics.density
+        val screenHeight = minOf(content.width, content.height)
+        val screenTop = (content.height - screenHeight) / 2f
+        val buttons = screenButtonViews().map { it.second }.filter { it.visibility == View.VISIBLE }
+        if (buttons.size != layout.positions.size || row.height != content.height) return
+
+        clearScreenButtonsClipping()
+        if (row.paddingTop != 0) row.setPadding(0, 0, 0, 0)
+        buttons.forEachIndexed { index, button ->
+            val position = layout.positions[index]
+            val center = layoutCenterInContent(button)
+            button.translationX = content.width / 2f + position.x * density - center.x
+            button.translationY = screenTop + position.y * density - center.y
+            button.rotation = position.rotation
+        }
+        row.alpha = screenButtonsOpacity
+        val top = (screenTop + layout.top * density) / content.height
+        updateFaceState { state ->
+            if (abs(state.miniButtonsTopFraction - top) < .002f) state
+            else state.copy(miniButtonsTopFraction = top)
         }
     }
 
@@ -4806,6 +4935,7 @@ class MainActivity : WearCompanionWatchActivity(),
         val gap = 8f * density
         val inset = 6f * density
         val round = resources.configuration.isScreenRound
+        val glance = screenFace == TransportRow.GLANCE
 
         fun place(button: ImageView, targetCenterX: Float, targetCenterY: Float) {
             val current = layoutCenterInContent(button)
@@ -4820,7 +4950,12 @@ class MainActivity : WearCompanionWatchActivity(),
             val step = group.first().height + gap
             val firstOffset = -(group.size - 1) / 2f
             group.forEachIndexed { index, button ->
-                val targetCenterY = centerY + (firstOffset + index) * step
+                val targetCenterY = centerY + if (glance) {
+                    density * TransportRow.glanceRailOffsetDp(2f * radius / density,
+                            button.height / density, gap / density, index, group.size)
+                } else {
+                    (firstOffset + index) * step
+                }
                 val dy = abs(targetCenterY - centerY).coerceAtMost(radius - 1f)
                 val halfExtent = if (round) {
                     // Clear the bezel at the pill's own corners, not at its centre line, or a tall
@@ -4906,15 +5041,19 @@ class MainActivity : WearCompanionWatchActivity(),
         val compactRow = screenFace in composeFaces
         val visibleCount = screenButtonViews().count { it.second.visibility == View.VISIBLE }
         val paddingDp = when {
-            !compactRow && visibleCount >= 3 -> 5
-            !compactRow && visibleCount == 2 -> 7
-            compactRow && screenTheme == ScreenTheme.COMPACT -> 8
-            compactRow && screenFace == "spectrum" -> 8
-            compactRow -> 7
-            screenTheme == ScreenTheme.COMPACT -> 11
-            else -> 9
+            screenFace == "kitkat" && visibleCount >= 3 -> 5f
+            !compactRow && visibleCount >= 3 -> 5f
+            !compactRow && visibleCount == 2 -> 7f
+            compactRow && screenTheme == ScreenTheme.COMPACT -> 8f
+            compactRow && screenFace == "spectrum" -> 8f
+            compactRow -> 7f
+            screenTheme == ScreenTheme.COMPACT -> 11f
+            else -> 9f
         }
-        val padding = (paddingDp * density).roundToInt()
+        val desiredPadding = (paddingDp * density).roundToInt()
+        val padding = if (screenFace == TransportRow.GLANCE && button.layoutParams.height > 0) {
+            minOf(desiredPadding, button.layoutParams.height / 5)
+        } else desiredPadding
         button.setPadding(padding, padding, padding, padding)
         // Unlike the theme's decorative quadrant icons, mini buttons are the user's own
         // explicitly configured controls - "Hidden" mutes ambient chrome, not actions the user
@@ -5445,6 +5584,16 @@ class MainActivity : WearCompanionWatchActivity(),
         screenTheme = ScreenTheme.fromPreference(
                 faceString(MiscPreferences.WEAR_SCREEN_THEME)
         )
+        val centerScale = CenterTouchSize.scale(faceInt(MiscPreferences.WEAR_CENTER_TOUCH_SIZE))
+        val centerSize = centerDiameter(centerScale)
+        binding.centerTapZone.apply {
+            if (layoutParams.width != centerSize) {
+                layoutParams = layoutParams.apply {
+                    width = centerSize
+                    height = centerSize
+                }
+            }
+        }
         quadrantTapFlashEnabled = faceBool(MiscPreferences.WEAR_QUADRANT_TAP_FLASH)
         showTrackTitle = faceBool(MiscPreferences.WEAR_SHOW_TRACK_TITLE)
         showTrackArtist = faceBool(MiscPreferences.WEAR_SHOW_TRACK_ARTIST)
@@ -5477,8 +5626,11 @@ class MainActivity : WearCompanionWatchActivity(),
         updateFaceState {
             it.copy(
                     screenTheme = effectiveFaceTheme,
+                    centerTouchScale = centerScale,
+                    transportStyle = faceString(MiscPreferences.WEAR_TRANSPORT_STYLE),
                     // Resolved here, against this face, so every face draws what the registry says
                     // and "follow" cannot mean something different on the wrist and in the preview.
+                    skipIconChoice = faceString(MiscPreferences.WEAR_SKIP_ICON),
                     playGlyph = TransportGlyphs.resolve(
                             TransportMark.PLAY, faceString(MiscPreferences.WEAR_PLAY_ICON), screenFace),
                     pauseGlyph = TransportGlyphs.resolve(
@@ -5842,7 +5994,9 @@ class MainActivity : WearCompanionWatchActivity(),
         binding.seekBar.visibility =
                 if (shouldKeepEdgeSeekView(edgeProgressVisible, edgeSeekEnabled)) View.VISIBLE else View.GONE
         updateEdgeSeekTouchState()
-        binding.centerTapZone.visibility = if (composeFace) View.GONE else View.VISIBLE
+        // This layer sits below all interactive Compose controls and above the quadrants.
+        // It handles the part of the circle outside the face's painted play button.
+        binding.centerTapZone.visibility = View.VISIBLE
         configureScreenButtonsGeometry()
         styleScreenButtons()
         syncScreenButtonsVisibility()
@@ -7048,6 +7202,7 @@ class MainActivity : WearCompanionWatchActivity(),
 
     private val ambientCallback = object : AmbientLifecycleObserver.AmbientLifecycleCallback {
                 override fun onEnterAmbient(ambientDetails: AmbientLifecycleObserver.AmbientDetails) {
+                    clearCenterGuide.run()
                     // Own ambient flag, set before anything else runs. AmbientLifecycleObserver's
                     // isAmbient is not reliably true yet inside this callback on every watch, which
                     // let the Classic source icon survive into AOD (accent-tinted, far from the
@@ -8145,11 +8300,20 @@ class MainActivity : WearCompanionWatchActivity(),
         // physical viewport edge. Its curved indicator can now hug the same bezel as QueueScreen.
         val sideInset = (8f * density).roundToInt()
         panelRoot.setPadding(sideInset, panelRoot.paddingTop, sideInset, panelRoot.paddingBottom)
-        val viewportHeight = panelRoot.height.takeIf { it > 0 }
-                ?: resources.displayMetrics.heightPixels
+        val metrics = resources.displayMetrics
+        val viewportHeight = panelRoot.height.takeIf { it > 0 } ?: metrics.heightPixels
+        val viewportWidth = panelRoot.width.takeIf { it > 0 } ?: metrics.widthPixels
+        val diameter = minOf(viewportWidth, viewportHeight)
+        val visible = quickPanelViews().filter { it.visibility == View.VISIBLE }
+        val stack = if (usesTransportQuickStack()) {
+            QuickPanelGeometry.transportStack(diameter / density, visible.size,
+                    title.visibility == View.VISIBLE, artist.visibility == View.VISIBLE,
+                    listRowHeightPx() / density, quickPanelRowCornerPx() / density,
+                    resources.configuration.isScreenRound)
+        } else null
         panel.setPadding(
                 panel.paddingLeft,
-                (viewportHeight * when (quickPanelLayout) {
+                stack?.let { (it.top * density).roundToInt() } ?: (viewportHeight * when (quickPanelLayout) {
                     "dock" -> .10f
                     "column" -> .08f
                     "orbit", "diamond", "triangle", "stair" -> .14f
@@ -8166,10 +8330,14 @@ class MainActivity : WearCompanionWatchActivity(),
         artist.textSize = 13f
 
         val titleParams = title.layoutParams as LinearLayout.LayoutParams
-        titleParams.bottomMargin = (5f * density).roundToInt()
+        val titleGap = if (stack == null) 5f else QuickPanelGeometry.STACK_TITLE_GAP_DP
+        titleParams.bottomMargin = (titleGap * density).roundToInt()
+        titleParams.width = if (stack == null) ViewGroup.LayoutParams.MATCH_PARENT else (diameter * .60f).roundToInt()
         title.layoutParams = titleParams
         val artistParams = artist.layoutParams as LinearLayout.LayoutParams
-        artistParams.bottomMargin = (14f * density).roundToInt()
+        val artistGap = if (stack == null) 14f else QuickPanelGeometry.STACK_ARTIST_GAP_DP
+        artistParams.bottomMargin = (artistGap * density).roundToInt()
+        artistParams.width = if (stack == null) ViewGroup.LayoutParams.MATCH_PARENT else (diameter * .70f).roundToInt()
         artist.layoutParams = artistParams
         val actionParams = actions.layoutParams as LinearLayout.LayoutParams
         // The arc's dipped centre slot already reserves its depth inside the row's measured
@@ -8182,11 +8350,15 @@ class MainActivity : WearCompanionWatchActivity(),
         }
         actions.layoutParams = actionParams
         val upNextParams = upNext.layoutParams as LinearLayout.LayoutParams
-        upNextParams.topMargin = (6f * density).roundToInt()
-        upNextParams.width = ViewGroup.LayoutParams.MATCH_PARENT
+        val upNextGap = if (stack == null) 6f else QuickPanelGeometry.STACK_NEXT_GAP_DP
+        upNextParams.topMargin = (upNextGap * density).roundToInt()
+        upNextParams.width = stack?.let { (it.nextWidth * density).roundToInt() } ?: ViewGroup.LayoutParams.MATCH_PARENT
+        upNextParams.height = stack?.let { (it.nextHeight * density).roundToInt() } ?: listRowHeightPx()
         upNextParams.gravity = Gravity.CENTER_HORIZONTAL
         upNext.layoutParams = upNextParams
-        upNext.minimumHeight = (58f * density).roundToInt()
+        upNext.minimumHeight = ((if (stack == null) 58f else QuickPanelGeometry.STACK_BUTTON_DP) * density).roundToInt()
+        binding.quickActionUpNextLabel.maxLines = if (stack == null) Int.MAX_VALUE else 1
+        binding.quickActionUpNextLabel.ellipsize = if (stack == null) null else android.text.TextUtils.TruncateAt.END
         // The text padding squeezes a cover out of round, and this runs every time the panel is
         // rebuilt - after the artwork update as often as before it. Hand the row back to the
         // artwork ruler whenever there is artwork, so whichever of the two ran last, the cover
@@ -8197,7 +8369,6 @@ class MainActivity : WearCompanionWatchActivity(),
             applyUpNextTextPadding()
         }
 
-        val visible = quickPanelViews().filter { it.visibility == View.VISIBLE }
         if (visible.isNotEmpty()) {
             // The grid puts at most two slots on a line, so they are fitted for two rather than for
             // the whole row - which is what lets them come out noticeably larger than in a row.
@@ -8206,7 +8377,10 @@ class MainActivity : WearCompanionWatchActivity(),
                 "column" -> 1
                 else -> visible.size
             }
-            val (width, height, gap) = fittedRoundQuickSizes(fitCount)
+            val (width, height, gap) = if (stack == null) fittedRoundQuickSizes(fitCount) else Triple(
+                    (stack.buttonWidth * density).roundToInt(),
+                    (QuickPanelGeometry.STACK_BUTTON_DP * density).roundToInt(),
+                    (stack.buttonGap * density).roundToInt())
             visible.forEachIndexed { index, button ->
                 sizeRoundQuickButton(button, width, height, gap, first = index == 0)
             }
@@ -9237,6 +9411,8 @@ class MainActivity : WearCompanionWatchActivity(),
 
     private fun applyVolumePanelLayout() {
         val density = resources.displayMetrics.density
+        val centeredMeter = screenFace in TransportRow.faces
+        binding.volumeBar.centeredMeter = centeredMeter
         val top = binding.volumeIconTop.layoutParams as FrameLayout.LayoutParams
         val bottom = binding.volumeIconBottom.layoutParams as FrameLayout.LayoutParams
         top.marginStart = 0
@@ -9247,6 +9423,8 @@ class MainActivity : WearCompanionWatchActivity(),
         bottom.marginEnd = 0
         bottom.topMargin = 0
         bottom.bottomMargin = resources.getDimensionPixelSize(R.dimen.volume_icon_edge_offset)
+        binding.volumeIconTop.translationX = 0f
+        binding.volumeIconBottom.translationX = 0f
         binding.volumeIconTop.translationY = 0f
         binding.volumeIconBottom.translationY = 0f
         binding.textVolumePercent.translationY = 0f
@@ -9319,6 +9497,21 @@ class MainActivity : WearCompanionWatchActivity(),
                     VolumeLayout.METER -> -16f * density
                     VolumeLayout.BASALT -> MeterShape.BASALT_READOUT_SHIFT_Y_DP * density
                     else -> 0f
+                }
+                if (centeredMeter && layout == VolumeLayout.METER) {
+                    val frame = binding.contentFrame
+                    val metrics = resources.displayMetrics
+                    val size = minOf(frame.width.takeIf { it > 0 } ?: metrics.widthPixels,
+                            frame.height.takeIf { it > 0 } ?: metrics.heightPixels)
+                    top.gravity = Gravity.CENTER
+                    bottom.gravity = Gravity.CENTER
+                    top.marginEnd = 0
+                    bottom.marginStart = 0
+                    binding.volumeIconTop.translationX = size * MeterShape.METER_STEP_X
+                    binding.volumeIconBottom.translationX = -size * MeterShape.METER_STEP_X
+                    binding.volumeIconTop.translationY = size * MeterShape.METER_STEP_Y
+                    binding.volumeIconBottom.translationY = size * MeterShape.METER_STEP_Y
+                    binding.textVolumePercent.translationY = size * MeterShape.METER_READOUT_Y
                 }
             }
         }

@@ -72,6 +72,7 @@ fun FrameFace(state: NowPlayingFaceState, listener: NowPlayingFaceListener) {
         // inside the card is clickable, so there is nothing here for the region to swallow.
         CenterGestureRegion(
                 listener,
+                touchScale = state.centerTouchScale,
                 size = screen * FaceGeometry.Frame.CENTER_REGION_FRACTION,
                 pulseSize = screen * FaceGeometry.Frame.CENTER_PULSE_FRACTION,
                 state = state)

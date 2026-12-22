@@ -69,7 +69,9 @@ object WatchFaceCatalog {
             "artist" to R.string.face_name_artist,
             "ribbon" to R.string.face_name_ribbon,
             "frame" to R.string.face_name_frame,
-            "matejdro" to R.string.face_name_matejdro
+            "matejdro" to R.string.face_name_matejdro,
+            "now_playing" to R.string.face_name_glance,
+            "kitkat" to R.string.face_name_kitkat
     )
 
     /**
