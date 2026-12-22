@@ -5031,7 +5031,9 @@ class MusicService : LifecycleService(), MessageClient.OnMessageReceivedListener
             if (bytes == null) "none" else "${bytes.size} B ${Integer.toHexString(bytes.contentHashCode())}"
 
     private val volumeContentObserver = object : ContentObserver(Handler(Looper.getMainLooper())) {
-        override fun onChange(selfChange: Boolean) {
+        override fun onChange(selfChange: Boolean, uri: Uri?) {
+            // content://settings/system/<key>; a change of the whole table names no key.
+            if (!VolumeSettings.concerns(uri?.pathSegments?.getOrNull(1))) return
             val controller = currentMediaController
             val info = controller?.playbackInfo
             val newVolume = info?.currentVolume

@@ -65,7 +65,7 @@ Order is by what the person installing the app gains, then by risk.
 | C2 | Compact preference sync | to do |
 | C3 | Shortcut icon on the watch face stops moving while the music is paused | done, not seen on a watch |
 | C4 | Animations respect battery saver and "remove animations" | to do |
-| C5 | The phone reacts to volume settings, not to every system setting | to do |
+| C5 | The phone reacts to volume settings, not to every system setting | done |
 
 ### D. Size and opening time
 
@@ -149,7 +149,7 @@ What earlier investigations measured still holds: CPU during playback was 0.4% o
 - **Preference sync is about 80 KB per phone process start and per edit** (estimate over the shipped defaults: 26 to 29 KB as a message, 52 to 57 KB as a DataItem). Compressed it is about 5.5 KB per transport, and about 2.5 KB with the active scope only.
 - **The shortcut icon on the watch face keeps its equalizer moving while paused** (read): `WatchMusicService` always set the animated icon, and the pause hold is 30 minutes by default. Fixed with C3.
 - **No check of battery saver or of the system's animation scale** exists in the app's own frame loops (read).
-- The volume observer is registered on all of `Settings.System`, so any system setting change costs binder calls on the main thread.
+- The volume observer is registered on all of `Settings.System`, so any system setting change cost binder calls on the main thread. Android has nothing narrower for the media volume, so with C5 the key is checked first (`VolumeSettings`).
 - `FileLogger` writes every level in release on both devices and flushes on the main looper.
 - The phone's `Application.onCreate` does everything on the main thread at every process start, including two full scans of the preferences.
 - `GlanceableSurfaces` asks for Tile and complication updates without knowing whether they are in use.
