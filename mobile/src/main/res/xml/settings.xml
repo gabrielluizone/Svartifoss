@@ -362,6 +362,15 @@
             android:widgetLayout="@layout/pref_widget_chevron" />
 
         <Preference
+            android:key="music_apps_check"
+            android:icon="@drawable/ic_check_circle"
+            android:title="@string/music_apps_check"
+            android:summary="@string/music_apps_check_summary"
+            android:persistent="false"
+            android:layout="@layout/pref_item"
+            android:widgetLayout="@layout/pref_widget_chevron" />
+
+        <Preference
             android:key="playlist_shortcuts"
             android:icon="@drawable/ic_playlist_add"
             android:title="@string/setting_playlist_shortcuts"

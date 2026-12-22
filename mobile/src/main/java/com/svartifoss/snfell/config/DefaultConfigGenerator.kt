@@ -2,9 +2,6 @@ package com.svartifoss.snfell.config
 
 import android.content.ComponentName
 import android.content.Context
-import android.content.Intent
-import android.content.pm.ApplicationInfo
-import android.os.Build
 import com.svartifoss.snfell.actions.OpenLyricsAction
 import com.svartifoss.snfell.actions.OpenMenuAction
 import com.svartifoss.snfell.actions.OpenPlaylistAction
@@ -25,10 +22,8 @@ import com.svartifoss.snfell.actions.playback.SkipToPrevAction
 import com.svartifoss.snfell.common.ScreenButtons
 import com.svartifoss.snfell.common.buttonconfig.ButtonInfo
 import com.svartifoss.snfell.common.buttonconfig.GESTURE_SINGLE_TAP
-import com.svartifoss.snfell.music.MediaBrowserSearch
 import com.svartifoss.snfell.music.StreamingService
 import com.svartifoss.snfell.proto.WatchInfo
-import timber.log.Timber
 import javax.inject.Inject
 
 /**
@@ -42,7 +37,9 @@ class DefaultConfigGenerator @Inject constructor(private val context: Context) {
 
     /** Asked once per instance: it is three package manager queries, and nothing is installed
      *  between writing the row of buttons and writing the menu. */
-    private val players: List<ComponentName> by lazy(LazyThreadSafetyMode.NONE, ::installedPlayers)
+    private val players: List<ComponentName> by lazy(LazyThreadSafetyMode.NONE) {
+        InstalledPlayers.list(context)
+    }
 
     /** Everything on the watch's screen, for one of the two playback states. */
     fun screenButtons(playing: Boolean): Map<ButtonInfo, PhoneAction> {
@@ -90,46 +87,6 @@ class DefaultConfigGenerator @Inject constructor(private val context: Context) {
         DefaultAction.ACTIONS_MENU -> OpenMenuAction(context)
         DefaultAction.VOLUME_SCREEN -> OpenVolumeScreenAction(context)
         DefaultAction.PROGRESS_SCREEN -> OpenProgressScreenAction(context)
-    }
-
-    /** The media button receiver of each player on this phone, best first. */
-    private fun installedPlayers(): List<ComponentName> = try {
-        val packageManager = context.packageManager
-        val receivers = packageManager
-                .queryBroadcastReceivers(Intent(Intent.ACTION_MEDIA_BUTTON), 0)
-                .map { it.activityInfo }
-                .distinctBy { it.packageName }
-        val launchable = packageManager
-                .queryIntentActivities(
-                        Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER), 0)
-                .mapTo(HashSet()) { it.activityInfo.packageName }
-        val publishers = MediaBrowserSearch.browserServiceActions().flatMapTo(HashSet()) { action ->
-            packageManager.queryIntentServices(Intent(action), 0).map { it.serviceInfo.packageName }
-        }
-
-        val receiverByPackage = receivers.associateBy { it.packageName }
-        DefaultPlayers.rank(receivers.map { receiver ->
-            PlayerCandidate(
-                    packageName = receiver.packageName,
-                    preinstalled = receiver.applicationInfo.flags and ApplicationInfo.FLAG_SYSTEM != 0,
-                    launchable = receiver.packageName in launchable,
-                    category = categoryOf(receiver.applicationInfo),
-                    publishesLibrary = receiver.packageName in publishers)
-        }).map { ComponentName(it.packageName, receiverByPackage.getValue(it.packageName).name) }
-    } catch (e: RuntimeException) {
-        // The package manager throws when a reply does not fit a binder transaction. A phone whose
-        // players could not be read still gets every other default.
-        Timber.w(e, "Could not list the music players for the default controls")
-        emptyList()
-    }
-
-    private fun categoryOf(app: ApplicationInfo): PlayerCategory {
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return PlayerCategory.UNDECLARED
-        return when (app.category) {
-            ApplicationInfo.CATEGORY_AUDIO -> PlayerCategory.AUDIO
-            ApplicationInfo.CATEGORY_UNDEFINED -> PlayerCategory.UNDECLARED
-            else -> PlayerCategory.OTHER
-        }
     }
 
     private companion object {

@@ -255,6 +255,11 @@
             android:exported="false"
             android:label="@string/setup_check" />
 
+        <activity
+            android:name=".setup.MusicAppsCheckActivity"
+            android:exported="false"
+            android:label="@string/music_apps_check" />
+
         <!-- Shown once after an update, from WhatsNewPrompt, in the build that has no Updates screen. -->
         <activity
             android:name=".whatsnew.WhatsNewActivity"

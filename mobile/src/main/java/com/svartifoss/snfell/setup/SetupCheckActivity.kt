@@ -274,18 +274,19 @@ class SetupCheckActivity : AppCompatActivity() {
         button.setTextColor(if (AdaptiveTextContrast.prefersDarkText(accent)) Color.BLACK else Color.WHITE)
     }
 
-    private fun applySystemBarInsets(root: View) {
-        ViewCompat.setOnApplyWindowInsetsListener(root) { view, insets ->
-            val bars = insets.getInsets(
-                    WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout())
-            view.setPadding(bars.left, bars.top, bars.right, bars.bottom)
-            insets
-        }
-    }
+    companion object {
+        private const val STATE_ACCESS_TRIED = "access_tried"
+        private const val REFRESH_MS = 2_000L
+        private const val PATIENT_READINGS = 3
 
-    private companion object {
-        const val STATE_ACCESS_TRIED = "access_tried"
-        const val REFRESH_MS = 2_000L
-        const val PATIENT_READINGS = 3
+        /** Shared with [MusicAppsCheckActivity], which uses the same layout. */
+        internal fun applySystemBarInsets(root: View) {
+            ViewCompat.setOnApplyWindowInsetsListener(root) { view, insets ->
+                val bars = insets.getInsets(
+                        WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout())
+                view.setPadding(bars.left, bars.top, bars.right, bars.bottom)
+                insets
+            }
+        }
     }
 }

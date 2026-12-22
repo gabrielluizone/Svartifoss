@@ -78,7 +78,7 @@ Order is by what the person installing the app gains, then by risk.
 
 | # | Work | Status |
 | --- | --- | --- |
-| E1 | "Check my music apps" screen (`streaming-app-interop.md`, 6.5) | to do |
+| E1 | "Check my music apps" screen (`streaming-app-interop.md`, 6.5) | done, not seen on a phone |
 | E2 | Double pinch redesign (`double-pinch-improvement-notes.md`) | to do, three open decisions there |
 | E3 | Watch target API 36, with an ambient variant for every screen that stays visible | to do |
 

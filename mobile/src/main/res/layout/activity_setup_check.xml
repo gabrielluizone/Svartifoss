@@ -6,7 +6,8 @@
     android:background="@color/lyra_background"
     android:orientation="vertical">
 
-    <!-- Laid out like the What's new page (activity_whats_new.xml), with one card per step. -->
+    <!-- Laid out like the What's new page (activity_whats_new.xml), with one card per step. The music
+         apps check shows its answers in it too, with one card per app. -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -17,6 +18,7 @@
         android:paddingBottom="6dp">
 
         <TextView
+            android:id="@+id/setup_title"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:accessibilityHeading="true"
@@ -28,6 +30,7 @@
             android:textStyle="bold" />
 
         <TextView
+            android:id="@+id/setup_intro"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="6dp"
@@ -59,6 +62,22 @@
         android:layout_width="match_parent"
         android:layout_height="1dp"
         android:background="@color/lyra_divider" />
+
+    <!-- Only in the music apps check, once it has something to copy. -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/button_copy"
+        style="@style/Widget.MaterialComponents.Button.TextButton"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:layout_marginStart="20dp"
+        android:layout_marginTop="4dp"
+        android:layout_marginEnd="20dp"
+        android:fontFamily="@font/google_sans"
+        android:letterSpacing="0"
+        android:text="@string/music_apps_copy"
+        android:textAllCaps="false"
+        android:textSize="14sp"
+        android:visibility="gone" />
 
     <com.google.android.material.button.MaterialButton
         android:id="@+id/button_done"

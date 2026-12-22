@@ -358,7 +358,11 @@ SoundCloud's library accepts Svartifoss (section 5.6), so its Likes can be found
 
 Svartifoss speaks the legacy compat API. A Media3 `MediaBrowser`/`MediaController` sees a session's actual `availableSessionCommands` instead of the advertised bitmask (`MediaSessionCapabilities` exists because that bitmask lies), and can use `setMediaItems` with `RequestMetadata.mediaUri`, the Media3 form of play-from-URI. Medium effort, and it is where every current app is going.
 
-### 6.5 Show the connection check to everyone
+### 6.5 Show the connection check to everyone (built 2026-12-22)
+
+Settings → Apps → Check my music apps (`setup/MusicAppsCheckActivity`). It connects to each app's browser services and reports accepted, refused or none. It is not a full prediction: YouTube Music refuses and still plays cold through the session the refusal woke (5.9), which is why the text for a refusal says a shortcut *may* need the phone.
+
+The idea as first written:
 
 The developer report from section 4 could become a user-facing "Check my music apps" screen: for each installed app, whether the watch can play shortcuts silently, only by opening the app, or not at all, with the fix (grant notification access, open the app once, etc.). Bug reports would arrive with the answer attached.
 

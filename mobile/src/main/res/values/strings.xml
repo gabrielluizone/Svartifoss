@@ -549,6 +549,19 @@
     <string name="setup_music_on_watch">%1$s is on your watch. You are ready.</string>
     <!-- Stands in for a title the player did not give, in the two sentences above -->
     <string name="setup_music_unnamed">Your music</string>
+
+    <!-- Music apps check: what the watch can do with each player on the phone -->
+    <string name="music_apps_check">Check my music apps</string>
+    <string name="music_apps_check_summary">See which apps the watch can start by itself</string>
+    <string name="music_apps_check_intro">What the watch can do with each music app depends on what the app allows. Nothing plays during this check.</string>
+    <string name="music_apps_check_none">No music app was found on this phone.</string>
+    <string name="music_apps_checking">Checking…</string>
+    <string name="music_apps_starts">The watch can start it, even with the phone locked.</string>
+    <string name="music_apps_opens">It does not let other apps start its music. A shortcut may open it on the phone, which has to be unlocked. Everything else works once it is playing.</string>
+    <string name="music_apps_controls">Start it on the phone. The watch controls it from there.</string>
+    <string name="music_apps_copy">Copy results</string>
+    <string name="music_apps_copied">Copied</string>
+
     <string name="settings_search_title">Search settings</string>
     <string name="settings_search_hint">Search settings</string>
     <string name="settings_search_clear">Clear search</string>
