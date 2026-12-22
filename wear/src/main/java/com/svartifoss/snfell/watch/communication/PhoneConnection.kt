@@ -27,6 +27,7 @@ import com.svartifoss.snfell.common.PlaybackSyncPolicy
 import com.svartifoss.snfell.common.CustomLists
 import com.svartifoss.snfell.common.QueuePaging
 import com.svartifoss.snfell.common.SampledBitmaps
+import com.svartifoss.snfell.common.WatchVisibility
 import com.svartifoss.snfell.common.buttonconfig.ButtonInfo
 import com.svartifoss.snfell.common.util.FloatPacker
 import com.svartifoss.snfell.proto.CustomList
@@ -41,6 +42,7 @@ import com.svartifoss.snfell.proto.PrefetchedArtwork
 import com.svartifoss.snfell.proto.PlaybackSync
 import com.svartifoss.snfell.proto.TrackMetadata
 import com.svartifoss.snfell.proto.Notification
+import com.svartifoss.snfell.watch.util.FrontActivity
 import com.svartifoss.snfell.watch.util.WatchLanguage
 import com.svartifoss.snfell.watch.util.launchWithErrorHandling
 import com.matejdro.wearutils.lifecycle.ListenableLiveData
@@ -59,6 +61,7 @@ import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.cancel
@@ -82,6 +85,12 @@ class PhoneConnection @Inject constructor(@ApplicationContext private val contex
     companion object {
         const val MESSAGE_CLOSE_CONNECTION = 0
         const val CONNECTION_CLOSE_DELAY_MS = 15_000L
+
+        /** How long every screen has to be closed before the phone is told. A glance at the watch
+         *  face and back is one screen session, not two messages and a new queue. */
+        private const val SCREENS_CLOSED_AFTER_MS = 1_500L
+        private const val VISIBILITY_RETRY_MS = 3_000L
+        private const val VISIBILITY_ATTEMPTS = 3
 
         /** A playing app shows three icons and swaps a few (like, unlike); this is several apps'. */
         private const val MAX_ACTION_ICONS = 24
@@ -305,6 +314,14 @@ class PhoneConnection @Inject constructor(@ApplicationContext private val contex
 
     private var running = AtomicBoolean(false)
 
+    /** What the phone was last told about this app's screens, or null when it was told nothing
+     *  since the connection was made. */
+    private var announcedVisibility: Boolean? = null
+
+    /** The revision that brought the last track change nobody saw - see [queueMissedTrackChange]. */
+    @Volatile
+    private var unseenTrackChangeSeq = 0L
+
     /**
      * Where the "watch closed" message is sent from - outside any session's [scope], which is
      * cancelled the moment [stop] runs, so the message it sends cannot be cut short by that.
@@ -387,6 +404,8 @@ class PhoneConnection @Inject constructor(@ApplicationContext private val contex
                 loadPrefetchedNeighbourArtwork()
             }
 
+            scope?.launch { reportVisibility() }
+
             // Independent of any screen: the correction has to be running before a lyrics surface
             // opens, or opening one is once again the only thing that ever synchronises it.
             scheduleNextPlaybackSync()
@@ -404,10 +423,69 @@ class PhoneConnection @Inject constructor(@ApplicationContext private val contex
         }
     }
 
+    /**
+     * Keeps the phone told whether any of this app's screens is showing. With music playing this
+     * connection stays up with the screen off, and the phone leaves out what only a screen draws -
+     * the queue and its covers above all - until it hears that somebody is looking.
+     *
+     * A send that fails is tried again, because a phone left believing the screens are closed keeps
+     * holding the queue back. A link that is down needs no retry: the phone hears the current
+     * answer when it returns, from [onWatchConnectionUpdated].
+     */
+    private suspend fun reportVisibility() {
+        FrontActivity.anyVisible.collectLatest { visible ->
+            if (!visible) delay(SCREENS_CLOSED_AFTER_MS)
+            repeat(VISIBILITY_ATTEMPTS) {
+                if (announcedVisibility == visible || announceVisibility(visible)) {
+                    return@collectLatest
+                }
+                delay(VISIBILITY_RETRY_MS)
+            }
+        }
+    }
+
+    /** Noted before the send rather than after it, so of two answers in flight the later one is
+     *  also the one remembered. */
+    private suspend fun announceVisibility(visible: Boolean): Boolean {
+        val node = phoneNodeId ?: return false
+        announcedVisibility = visible
+        return try {
+            messageClient.sendMessage(node, CommPaths.MESSAGE_WATCH_VISIBILITY,
+                    WatchVisibility.encode(visible)).await()
+            true
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            Timber.d(e, "Could not tell the phone whether a screen is open")
+            announcedVisibility = null
+            false
+        }
+    }
+
+    /**
+     * Says again that no screen is open. For the moment the phone's music service starts: it has
+     * heard nothing yet, and would send for a screen that is not there until the next change.
+     */
+    fun repeatClosedScreens() {
+        if (FrontActivity.anyVisible.value) return
+        scope?.launch { announceVisibility(false) }
+    }
+
+    /**
+     * Whether [queue] is from before a track change that came while no screen was open. The phone
+     * sends no queue then, so until the new one lands the entry this one marks as playing belongs
+     * to a track that is over, and only a title found in it still says where playback is.
+     *
+     * Both numbers are the phone's own clock: a state's revision is stamped with it (see music.proto).
+     */
+    fun queueMissedTrackChange(queue: CustomListWithBitmaps): Boolean =
+            queue.listTimestamp < unseenTrackChangeSeq
+
     private fun stop() {
         if (!running.compareAndSet(true, false)) {
             return
         }
+        announcedVisibility = null
 
         playbackSyncJob?.cancel()
         playbackSyncJob = null
@@ -465,7 +543,10 @@ class PhoneConnection @Inject constructor(@ApplicationContext private val contex
                 // first entry in the set, which - when more than one node is reachable (e.g. a
                 // cloud node alongside the watch) - can be a different, non-nearby node, so the
                 // phone never learned the watch opened and never started transmitting state.
-                messageClient.sendMessage(firstNode.id, CommPaths.MESSAGE_WATCH_OPENED, null).await()
+                val visible = FrontActivity.anyVisible.value
+                announcedVisibility = visible
+                messageClient.sendMessage(firstNode.id, CommPaths.MESSAGE_WATCH_OPENED,
+                        WatchVisibility.encode(visible)).await()
             }
             // The connection just came (back) up. Whatever the estimate has been doing while the
             // phone was unreachable, it has had nothing to check itself against - so verify now
@@ -837,6 +918,11 @@ class PhoneConnection @Inject constructor(@ApplicationContext private val contex
         val comparable = state.toBuilder().setAlbumArtPending(false).clearSeq().build()
         if (comparable == lastDeliveredMusicState) {
             return
+        }
+        val previousTitle = lastDeliveredMusicState?.title
+        if (!previousTitle.isNullOrBlank() && previousTitle != state.title &&
+                !FrontActivity.anyVisible.value) {
+            unseenTrackChangeSeq = state.seq
         }
         lastDeliveredMusicState = comparable
         // Stamped here, at real arrival, and only when the state is actually delivered - a

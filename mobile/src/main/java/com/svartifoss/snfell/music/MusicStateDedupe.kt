@@ -27,9 +27,23 @@ object MusicStateDedupe {
      *  anything smaller is the player's own jitter. */
     const val SEEK_DETECTION_THRESHOLD_MS = 1_500L
 
-    /** The first thing [current] says that [previous] did not, or null when it says nothing new. */
-    fun firstDifference(previous: MusicState?, current: MusicState): String? {
+    /**
+     * The first thing [current] says that [previous] did not, or null when it says nothing new.
+     *
+     * With no watch screen open ([screenVisible] false), what only a screen draws is not worth a
+     * transmission of its own: the like, shuffle and repeat states, the panel's buttons and the
+     * audio warning. A player that publishes its like state after each track change would otherwise
+     * send everything twice. Nothing is lost by it - the state last *sent* stays the one compared
+     * against, so the difference is still there when a screen opens. The volume is not among them,
+     * because the watch's own media controls show it with the app closed.
+     */
+    fun firstDifference(
+            previous: MusicState?,
+            current: MusicState,
+            screenVisible: Boolean = true
+    ): String? {
         if (previous == null) return "no previous state"
+        if (!screenVisible) return firstDifference(previous, withoutScreenOnlyChanges(previous, current))
         return changed("playing", previous.playing, current.playing)
                 ?: changed("artist", previous.artist, current.artist)
                 ?: changed("app", previous.sourceAppName, current.sourceAppName)
@@ -60,6 +74,16 @@ object MusicStateDedupe {
                 ?: actionsDifference(previous.mediaActionsList, current.mediaActionsList)
                 ?: positionDifference(previous, current)
     }
+
+    private fun withoutScreenOnlyChanges(previous: MusicState, current: MusicState): MusicState =
+            current.toBuilder()
+                    .setShuffleEnabled(previous.shuffleEnabled)
+                    .setRepeatMode(previous.repeatMode)
+                    .setLiked(previous.liked)
+                    .setAudioBlock(previous.audioBlock)
+                    .clearMediaActions()
+                    .addAllMediaActions(previous.mediaActionsList)
+                    .build()
 
     private fun changed(field: String, before: Any?, after: Any?): String? =
             if (before == after) null else "$field $before -> $after"

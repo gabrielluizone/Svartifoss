@@ -40,6 +40,15 @@ interface CommPaths {
 
         const val MESSAGES_PREFIX = "wear://*/Messages/"
         const val MESSAGE_WATCH_OPENED = "/Messages/WatchOpened"
+        /**
+         * Watch -> phone: one of the app's screens opened, or the last one closed. Payload is
+         * [WatchVisibility]. [MESSAGE_WATCH_OPENED] is about the *connection*, which stays up all
+         * day while music plays, and carries the same payload for the moment it is made.
+         *
+         * Outside `/Messages` on purpose: the phone's manifest listener takes that prefix, and only
+         * a music service that is already running has any use for this.
+         */
+        const val MESSAGE_WATCH_VISIBILITY = "/WatchVisibility"
         const val MESSAGE_WATCH_CLOSED = "/Messages/WatchClosed"
         const val MESSAGE_WATCH_CLOSED_MANUALLY = "/Messages/WatchClosedManually"
         const val MESSAGE_ACK = "/Messages/ACK"

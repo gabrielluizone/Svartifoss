@@ -9221,7 +9221,11 @@ class MainActivity : WearCompanionWatchActivity(),
             // The controller often advances metadata before activeQueueItemId. Prefer the title
             // match so the cached preview can advance synchronously on a skip.
             val activeIndex = activeIndexFromTitle.takeIf { it >= 0 } ?: activeIndexFromId
-            if (activeIndex >= 0) {
+            if (activeIndexFromTitle < 0 && viewModel.queueMissedTrackChange(data)) {
+                // Held since before the screen went off, and the song is not in it: what follows
+                // is unknown for the moment the new queue takes to arrive.
+                null
+            } else if (activeIndex >= 0) {
                 items.getOrNull(activeIndex + 1)
             } else {
                 items.firstOrNull()

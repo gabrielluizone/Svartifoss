@@ -188,6 +188,10 @@ class WatchMusicService : LifecycleService() {
         createWearNotification()
         if (hideWhileIdle) removeWearNotification()
 
+        // The phone asks for this start when its own service begins playing, usually with this
+        // watch's screen off, and that service has not heard so yet.
+        phoneConnection.repeatClosedScreens()
+
         return result
     }
 

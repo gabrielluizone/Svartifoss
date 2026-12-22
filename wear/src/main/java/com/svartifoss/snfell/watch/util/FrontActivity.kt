@@ -4,6 +4,8 @@ import android.app.Activity
 import android.app.Application
 import android.os.Bundle
 import java.lang.ref.WeakReference
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
 
 /**
  * The one of this app's screens the user is looking at, if any.
@@ -20,6 +22,15 @@ import java.lang.ref.WeakReference
  */
 object FrontActivity : Application.ActivityLifecycleCallbacks {
     private var resumed: WeakReference<Activity>? = null
+    private var startedCount = 0
+    private val _anyVisible = MutableStateFlow(false)
+
+    /**
+     * Whether any screen of this app is showing, the always-on display included: a started
+     * activity, not a resumed one. A new screen starts before the one it covers stops, so moving
+     * between two of them never reads as closed.
+     */
+    val anyVisible: StateFlow<Boolean> = _anyVisible
 
     fun register(application: Application) {
         application.registerActivityLifecycleCallbacks(this)
@@ -37,8 +48,17 @@ object FrontActivity : Application.ActivityLifecycleCallbacks {
     }
 
     override fun onActivityCreated(activity: Activity, savedInstanceState: Bundle?) = Unit
-    override fun onActivityStarted(activity: Activity) = Unit
-    override fun onActivityStopped(activity: Activity) = Unit
+
+    override fun onActivityStarted(activity: Activity) {
+        startedCount++
+        _anyVisible.value = true
+    }
+
+    override fun onActivityStopped(activity: Activity) {
+        startedCount = (startedCount - 1).coerceAtLeast(0)
+        _anyVisible.value = startedCount > 0
+    }
+
     override fun onActivitySaveInstanceState(activity: Activity, outState: Bundle) = Unit
     override fun onActivityDestroyed(activity: Activity) = Unit
 }

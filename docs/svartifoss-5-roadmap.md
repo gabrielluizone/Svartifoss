@@ -61,7 +61,7 @@ Order is by what the person installing the app gains, then by risk.
 
 | # | Work | Status |
 | --- | --- | --- |
-| C1 | The watch tells the phone when one of its screens is visible; with none, only the state and the playing cover travel | to do |
+| C1 | The watch tells the phone when one of its screens is visible; with none, the queue and the extra copies stay home | done, not seen on a watch |
 | C2 | Compact preference sync | to do |
 | C3 | Shortcut icon on the watch face stops moving while the music is paused | done, not seen on a watch |
 | C4 | Animations respect battery saver and "remove animations" | done, not seen on a watch |
@@ -145,7 +145,7 @@ Both 4.4.4 bundles have an empty `SplitsConfig` (bundle), which means Play deliv
 
 What earlier investigations measured still holds: CPU during playback was 0.4% on the phone and 0.2% on the watch over 4 minutes, and pictures were 89% of what the app sent (`watch-sync-battery-investigation.md`). Battery itself was never measured on either device.
 
-- **Nothing checks whether anyone is looking** (read). On every track change the phone sends the queue with its thumbnails (urgent), up to four neighbouring covers, the backdrop when a face uses one, and the state with its cover. `MESSAGE_WATCH_OPENED` and `MESSAGE_WATCH_CLOSED` only feed the notification lifetime. The watch knows when a screen is visible (`PositionViewers`) and since 4.4.4 it does not even decode those pictures with the screen off.
+- **Nothing checks whether anyone is looking** (read). On every track change the phone sends the queue with its thumbnails (urgent), up to four neighbouring covers, the backdrop when a face uses one, and the state with its cover. `MESSAGE_WATCH_OPENED` and `MESSAGE_WATCH_CLOSED` only feed the notification lifetime. The watch knows when a screen is visible (`PositionViewers`) and since 4.4.4 it does not even decode those pictures with the screen off. Done with C1: the watch reports its screens (`WatchVisibility`), and with none open the phone sends no queue, one put of the state instead of two, and nothing for a change only a screen draws (like, shuffle, repeat, the panel's buttons). The neighbouring covers still go, because one of them is the next track's own cover and would travel a moment later anyway. A rough guess is half of the traffic around a track change, which is a small share of the watch's battery; nobody measured it.
 - **Preference sync is about 80 KB per phone process start and per edit** (estimate over the shipped defaults: 26 to 29 KB as a message, 52 to 57 KB as a DataItem). Compressed it is about 5.5 KB per transport, and about 2.5 KB with the active scope only.
 - **The shortcut icon on the watch face keeps its equalizer moving while paused** (read): `WatchMusicService` always set the animated icon, and the pause hold is 30 minutes by default. Fixed with C3.
 - **No check of battery saver or of the system's animation scale** existed in the app's own frame loops (read), and Android no longer switches animations off in battery saver by itself. Fixed with C4: every loop asks `WatchMotion` first, and `MotionLoopContractTest` names the files that have one. Reading them turned up two that ran for nothing: Chat asked for every frame while paused, and the bars beside the playing song in the queue moved while paused.

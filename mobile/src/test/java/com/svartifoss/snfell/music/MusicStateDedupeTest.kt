@@ -140,4 +140,33 @@ class MusicStateDedupeTest {
 
         assertNull(MusicStateDedupe.firstDifference(playing, restamped))
     }
+
+    /** A like that lands after the track change must wait for a screen, and then still be sent. */
+    @Test
+    fun `what only a screen draws waits until one is open`() {
+        val later = playing.toBuilder()
+                .setLiked(true)
+                .setShuffleEnabled(true)
+                .setRepeatMode(1)
+                .setAudioBlock(1)
+                .clearMediaActions()
+                .addMediaActions(action(iconSeed = 2))
+                .build()
+
+        assertNull(MusicStateDedupe.firstDifference(playing, later, screenVisible = false))
+        assertTrue(MusicStateDedupe.firstDifference(playing, later, screenVisible = true) != null)
+    }
+
+    @Test
+    fun `what the watch shows outside the app is sent with every screen closed`() {
+        listOf(
+                playing.toBuilder().setTitle("Another"),
+                playing.toBuilder().setPlaying(false),
+                playing.toBuilder().setVolume(0.2f),
+                playing.toBuilder().setPositionMs(200_000L)
+        ).forEach {
+            assertTrue(MusicStateDedupe.firstDifference(
+                    playing, it.build(), screenVisible = false) != null)
+        }
+    }
 }

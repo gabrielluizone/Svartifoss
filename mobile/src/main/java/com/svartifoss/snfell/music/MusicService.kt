@@ -64,6 +64,7 @@ import com.svartifoss.snfell.common.SleepTimerPolicy
 import com.svartifoss.snfell.common.PhoneAudioBlock
 import com.svartifoss.snfell.common.TransportRefusal
 import com.svartifoss.snfell.common.CustomLists
+import com.svartifoss.snfell.common.WatchVisibility
 import com.svartifoss.snfell.common.QueueEntry
 import com.svartifoss.snfell.common.LibraryEntry
 import com.svartifoss.snfell.common.FaceScopedPreferences
@@ -495,6 +496,23 @@ class MusicService : LifecycleService(), MessageClient.OnMessageReceivedListener
         }
     }
 
+    /** Whether anybody can see what the watch would draw - see [WatchScreens]. */
+    private val watchScreens = WatchScreens()
+
+    /** The track changed while no watch screen was open, so the watch holds an older queue. */
+    private var queueRefreshOwed = false
+
+    /**
+     * Registered apart from this service's other messages because its path is outside `/Messages`:
+     * that prefix has a manifest listener, and a report about a screen is no reason to start the
+     * process of a phone that is playing nothing.
+     */
+    private val watchVisibilityListener = MessageClient.OnMessageReceivedListener { event ->
+        val open = WatchVisibility.decode(event.data)
+        val node = event.sourceNodeId
+        queueRefreshHandler.post { onWatchVisibility(node, open) }
+    }
+
     private var previousMusicState: MusicState? = null
     private var previousAlbumArt: Bitmap? = null
 
@@ -791,6 +809,9 @@ class MusicService : LifecycleService(), MessageClient.OnMessageReceivedListener
 
         try {
             messageClient.addListener(this, Uri.parse(CommPaths.MESSAGES_PREFIX), MessageClient.FILTER_PREFIX)
+            messageClient.addListener(watchVisibilityListener,
+                    Uri.parse("wear://*${CommPaths.MESSAGE_WATCH_VISIBILITY}"),
+                    MessageClient.FILTER_LITERAL)
         } catch (e: Exception) {
             Timber.w(e, "Failed to register Wearable message client listener")
         }
@@ -1206,6 +1227,7 @@ class MusicService : LifecycleService(), MessageClient.OnMessageReceivedListener
 
         try {
             messageClient.removeListener(this)
+            messageClient.removeListener(watchVisibilityListener)
         } catch (e: Exception) {
             Timber.w(e, "Failed to remove Wearable message client listener")
         }
@@ -2182,7 +2204,8 @@ class MusicService : LifecycleService(), MessageClient.OnMessageReceivedListener
         // unrelated change (e.g. pause) forced a retransmit. Artwork that arrives later differs
         // in its pixels as well, so comparing them keeps that case.
         val albumArtChanged = !albumArt.sameCoverAs(previousAlbumArt)
-        val stateDifference = MusicStateDedupe.firstDifference(previousMusicState, musicState)
+        val stateDifference = MusicStateDedupe.firstDifference(
+                previousMusicState, musicState, screenVisible = watchScreens.visible)
 
         // Do not waste BT bandwitch and re-transmit equal music state
         if (!albumArtChanged && !sourceIconChanged && !backdropArtChanged && stateDifference == null) {
@@ -2251,7 +2274,35 @@ class MusicService : LifecycleService(), MessageClient.OnMessageReceivedListener
     private val refreshQueue = Runnable {
         // Keep the last requested page size. The action reads the settled queue once, then
         // shares that snapshot with the notification and neighbouring cover prefetch.
-        openPlaybackQueueOnWatch(lastRequestedQueueLimit, refreshPreviews = true)
+        if (watchScreens.visible) {
+            openPlaybackQueueOnWatch(lastRequestedQueueLimit, refreshPreviews = true)
+        } else {
+            // Nothing on the watch draws the queue now, and it is the largest thing a track change
+            // sends. The covers either side still go: one of them is the next track's own cover,
+            // which would only travel later, and they are what a side button skips to.
+            queueRefreshOwed = true
+            executeAction(OpenPlaylistAction(this).apply {
+                refreshPreviews = true
+                publish = false
+            })
+        }
+    }
+
+    /**
+     * What a watch says about its own screens. When somebody starts looking, everything held back
+     * is sent at once: the queue, if a track changed meanwhile, and any state only a screen draws.
+     */
+    private fun onWatchVisibility(node: String, open: Boolean) {
+        val startedLooking = watchScreens.report(node, open)
+        Timber.d("Watch screen %s", if (open) "open" else "closed")
+        // Asked apart from the change above: a watch that closed and came back is not a change
+        // (nothing was known about it in between), and it still holds the older queue.
+        if (watchScreens.visible && queueRefreshOwed) {
+            openPlaybackQueueOnWatch(lastRequestedQueueLimit)
+        }
+        if (startedLooking) {
+            buildMusicStateAndTransmit(currentMediaController, "watch screen opened")
+        }
     }
 
     internal fun refreshQueuePreviews(
@@ -2766,7 +2817,10 @@ class MusicService : LifecycleService(), MessageClient.OnMessageReceivedListener
             // finished crossing Bluetooth - bundling new art with the state made the new track's
             // title/artist wait for the cover transfer. When art has to travel, ship the state
             // alone first (delivered near-instantly) and attach the cover in a second put.
-            if (originalAlbumArt != null && artChanged) {
+            //
+            // Only while a screen is open to show it. Otherwise the message above has already told
+            // the connection, and the one complete put wakes the watch once instead of twice.
+            if (originalAlbumArt != null && artChanged && watchScreens.visible) {
                 val stateOnlyRequest = PutDataRequest.create(CommPaths.DATA_MUSIC_STATE)
                 // albumArtPending tells the watch "the cover for this state is in transit" so it
                 // keeps the previous cover up (smooth crossfade once the new one lands) instead
@@ -3583,6 +3637,7 @@ class MusicService : LifecycleService(), MessageClient.OnMessageReceivedListener
 
     private fun openPlaybackQueueOnWatch(entryLimit: Int = DEFAULT_QUEUE_PAGE_SIZE, refreshPreviews: Boolean = false) {
         lastRequestedQueueLimit = entryLimit
+        queueRefreshOwed = false
         executeAction(OpenPlaylistAction(this).apply {
             this.entryLimit = entryLimit
             this.refreshPreviews = refreshPreviews
@@ -4827,7 +4882,10 @@ class MusicService : LifecycleService(), MessageClient.OnMessageReceivedListener
         // Stay reachable on a locked phone throughout playback and the selected pause interval.
         val closed = event.path == CommPaths.MESSAGE_WATCH_CLOSED
         notificationLifetime.watchConnectionChanged(closed)
-        if (closed) return
+        if (closed) {
+            watchScreens.forget(event.sourceNodeId)
+            return
+        }
 
         when (event.path) {
             CommPaths.MESSAGE_CHANGE_VOLUME -> {
@@ -4876,6 +4934,7 @@ class MusicService : LifecycleService(), MessageClient.OnMessageReceivedListener
                 executeMenuAction(ByteBuffer.wrap(event.data).int)
             }
             CommPaths.MESSAGE_WATCH_OPENED -> {
+                onWatchVisibility(event.sourceNodeId, WatchVisibility.decode(event.data))
                 buildMusicStateAndTransmit(currentMediaController, "watch app opened")
             }
             CommPaths.MESSAGE_WATCH_CLOSED_MANUALLY -> {

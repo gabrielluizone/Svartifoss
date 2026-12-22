@@ -64,6 +64,10 @@ class OpenPlaylistAction : SelectableAction {
     /** The debounced track-change publication also supplies the shade and adjacent covers. */
     internal var refreshPreviews: Boolean = false
 
+    /** False while no watch screen is open: the queue is read for the previews above and not sent.
+     *  Never set for a request, which is always answered. */
+    internal var publish: Boolean = true
+
     override fun retrieveTitle(): String = context.getString(R.string.open_playlist_menu)
     override val defaultIcon: Drawable
         get() = AppCompatResources.getDrawable(context, com.svartifoss.snfell.common.R.drawable.action_open_playlist)!!
@@ -74,7 +78,10 @@ class OpenPlaylistAction : SelectableAction {
             // refresh that follows a track change and a request from the watch - and resolving
             // covers can take either of them seconds, so they can finish in either order. The one
             // that *started* last describes the queue as it is now; see the check before the put.
-            val publication = service.beginQueuePublication()
+            //
+            // Not claimed by a run that sends nothing: it would overtake a request still being
+            // answered, and nothing would come in its place.
+            val publication = if (action.publish) service.beginQueuePublication() else 0L
 
             val fullQueue = service.resolvePlaybackQueue()
 
@@ -99,6 +106,7 @@ class OpenPlaylistAction : SelectableAction {
             if (action.refreshPreviews) {
                 service.refreshQueuePreviews(fullQueue, activeIndex, playingTitle)
             }
+            if (!action.publish) return
 
             val window = QueuePaging.window(action.entryLimit, activeIndex, fullQueue?.size ?: 0)
             val playlist = fullQueue?.subList(window.start, window.endExclusive)

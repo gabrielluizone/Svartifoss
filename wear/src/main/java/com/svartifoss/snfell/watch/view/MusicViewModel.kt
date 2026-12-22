@@ -711,8 +711,17 @@ class MusicViewModel @Inject constructor(
         if (items.isEmpty()) {
             return null
         }
-        return queue.activeEntryId to items
+        // Refusing is the safe side here as everywhere in the prediction: with no title match and no
+        // entry to trust, nothing is predicted until the phone's new queue lands, a moment later.
+        val activeEntryId = queue.activeEntryId.takeUnless {
+            phoneConnection.queueMissedTrackChange(queue)
+        }
+        return activeEntryId to items
     }
+
+    /** See [PhoneConnection.queueMissedTrackChange]. */
+    fun queueMissedTrackChange(queue: CustomListWithBitmaps): Boolean =
+            phoneConnection.queueMissedTrackChange(queue)
 
     /**
      * Puts [entry] on screen as the track now playing, ahead of the phone saying so.
