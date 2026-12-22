@@ -30,12 +30,15 @@ export const ALLOWED_BASE_FACES = Object.freeze([
   "ribbon",
   "frame",
   "matejdro",
+  "now_playing",
+  "kitkat",
 ]);
 
 const STRING_SETTINGS = [
   "album_art_filter",
   "album_art_style",
   "screen_buttons_bg_style",
+  "wear_skip_icon",
   "screen_buttons_curve_style",
   "screen_buttons_shape",
   "wear_accent_floor",
@@ -104,6 +107,7 @@ const STRING_SETTINGS = [
   "wear_seek_layout",
   "wear_seek_marker",
   "wear_play_icon",
+  "wear_transport_style",
   "wear_pause_icon",
   "wear_seek_style",
   "wear_shading_color_mode",
@@ -185,6 +189,7 @@ const BOOLEAN_SETTINGS = [
 ];
 
 const INT_SETTINGS = [
+  "wear_center_touch_size",
   "album_art_blur_radius",
   "album_art_dim_strength",
   "ambient_album_art_opacity",
@@ -248,3 +253,14 @@ export const SETTING_TYPES = Object.freeze(Object.fromEntries([
 ]));
 
 export const SETTING_KEYS = Object.freeze(Object.keys(SETTING_TYPES).sort());
+
+// A submission already in the queue at upgrade time has the complete 4.4.3 vocabulary.
+// Accept exactly that set on the layouts available then. Partial submissions still fail.
+const KEYS_443 = SETTING_KEYS.filter((key) =>
+  !["wear_center_touch_size", "wear_transport_style", "wear_skip_icon"].includes(key));
+
+export function has443Settings(face, sortedKeys) {
+  return face !== "now_playing" && face !== "kitkat" && ALLOWED_BASE_FACES.includes(face) &&
+    sortedKeys.length === 200 && KEYS_443.length === 200 &&
+    sortedKeys.every((key, index) => key === KEYS_443[index]);
+}

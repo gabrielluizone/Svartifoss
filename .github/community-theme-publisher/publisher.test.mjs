@@ -5,6 +5,7 @@ import { join } from "node:path";
 import test from "node:test";
 import {
     ALLOWED_BASE_FACES as ADMIN_ALLOWED_BASE_FACES,
+    has443Settings as adminHas443Settings,
     SETTING_KEYS as ADMIN_SETTING_KEYS,
     SETTING_TYPES as ADMIN_SETTING_TYPES,
 } from "../../docs/admin/theme-profile-schema.mjs";
@@ -12,9 +13,11 @@ import {
     ALLOWED_BASE_FACES,
     COMMUNITY_THEME_CONSTRAINTS,
     defaultSettingsForFace,
+    has443Settings,
     isOriginalityApplicableSetting,
     MINIMUM_APP_VERSION,
     minimumAppVersionForSettings,
+    appVersionRequiredByValues,
     PUBLISHED_APP_VERSIONS,
     SETTING_KEYS,
     SETTING_TYPES,
@@ -568,7 +571,7 @@ test("individual title and artist fonts retain their Flex contracts", () => {
 test("the published vocabulary is pinned to the app version that can read it", () => {
     assert.deepEqual(
         { settings: SETTING_KEYS.length, minimumAppVersion: MINIMUM_APP_VERSION },
-        { settings: 200, minimumAppVersion: "4.3" },
+        { settings: 203, minimumAppVersion: "4.4.4" },
     );
 });
 
@@ -578,7 +581,7 @@ test("the published vocabulary is pinned to the app version that can read it", (
  * offering an install that fails. Themes that leave the new values unused keep the vocabulary's
  * own minimum and stay installable everywhere they were.
  */
-test("a theme using a 4.4.2 colour treatment asks for 4.4.2, the others keep the minimum", () => {
+test("4.4.2 colours keep their own version floor under the current schema minimum", () => {
     assert.equal(minimumAppVersionForSettings(allSettings()), MINIMUM_APP_VERSION);
     for (const value of ["material_you", "vivid", "true_color", "subtle"]) {
         const document = approvedDocument();
@@ -587,15 +590,17 @@ test("a theme using a 4.4.2 colour treatment asks for 4.4.2, the others keep the
         document.data.profileJson = JSON.stringify(profile);
         document.data.settingsDigest = canonicalSettingsDigest(profile.baseFace, profile.settings);
         const candidate = validateApprovedDocument(document);
-        assert.equal(candidate.publicProfile.minimumAppVersion, "4.4.2", value);
-        assert.equal(candidate.summary.minimumAppVersion, "4.4.2", value);
+        assert.equal(appVersionRequiredByValues(profile.settings), "4.4.2", value);
+        assert.equal(candidate.publicProfile.minimumAppVersion, MINIMUM_APP_VERSION, value);
+        assert.equal(candidate.summary.minimumAppVersion, MINIMUM_APP_VERSION, value);
     }
     const document = approvedDocument();
     const profile = JSON.parse(document.data.profileJson);
     profile.settings.wear_artist_color_mode.value = "vivid";
     document.data.profileJson = JSON.stringify(profile);
     document.data.settingsDigest = canonicalSettingsDigest(profile.baseFace, profile.settings);
-    assert.equal(validateApprovedDocument(document).publicProfile.minimumAppVersion, "4.4.2");
+    assert.equal(appVersionRequiredByValues(profile.settings), "4.4.2");
+    assert.equal(validateApprovedDocument(document).publicProfile.minimumAppVersion, MINIMUM_APP_VERSION);
 });
 
 test("every per-value version names values the vocabulary really has", () => {
@@ -612,13 +617,54 @@ test("every per-value version names values the vocabulary really has", () => {
 test("a complete approved intake creates a preview-free public profile", () => {
     const candidate = validateApprovedDocument(approvedDocument());
 
-    assert.equal(SETTING_KEYS.length, 200);
+    assert.equal(SETTING_KEYS.length, 203);
     assert.equal(candidate.id, ID);
     assert.equal(candidate.publicProfile.author, "Theme maker");
     assert.equal(candidate.publicProfile.publishedAt, PUBLISHED_AT);
-    assert.equal(candidate.summary.minimumAppVersion, "4.3");
+    assert.equal(candidate.summary.minimumAppVersion, "4.4.4");
     assert.equal(Object.hasOwn(candidate.publicProfile, "moderationPreviewWebpBase64"), false);
     assert.deepEqual(Object.keys(candidate.publicProfile.settings), SETTING_KEYS);
+});
+
+test("queued 4.4.3 profiles keep their fingerprint check and gain the current defaults", () => {
+    const document = approvedDocument({ clientVersion: "4.4.3" });
+    const current = validateApprovedDocument(document);
+    const profile = JSON.parse(document.data.profileJson);
+    for (const key of ["wear_skip_icon", "wear_center_touch_size", "wear_transport_style"]) {
+        delete profile.settings[key];
+    }
+    const keys = Object.keys(profile.settings).sort();
+    for (const accepts of [has443Settings, adminHas443Settings]) {
+        assert.equal(accepts(profile.baseFace, keys), true);
+        assert.equal(accepts("now_playing", keys), false);
+        assert.equal(accepts("kitkat", keys), false);
+        assert.equal(accepts(profile.baseFace, keys.slice(1)), false);
+    }
+    document.data.profileJson = JSON.stringify(profile);
+    assertValidationCode(() => validateApprovedDocument(document), "settings-digest-mismatch");
+    document.data.settingsDigest = canonicalSettingsDigest(profile.baseFace, profile.settings);
+    assert.deepEqual(validateApprovedDocument(document), current);
+
+    profile.settings.wear_center_touch_size = { type: "int", value: 60 };
+    document.data.profileJson = JSON.stringify(profile);
+    document.data.settingsDigest = canonicalSettingsDigest(profile.baseFace, profile.settings);
+    assertValidationCode(() => validateApprovedDocument(document), "unknown-or-missing-setting");
+});
+
+test("shared control pairs survive publication on both transport layouts", () => {
+    for (const baseFace of ["kitkat", "now_playing"]) {
+        const document = approvedDocument({ baseFace });
+        const profile = JSON.parse(document.data.profileJson);
+        profile.baseFace = baseFace;
+        profile.settings.wear_center_touch_size.value = 63;
+        profile.settings.wear_skip_icon.value = "b";
+        profile.settings.wear_transport_style.value = baseFace === "kitkat" ? "filled" : "outline";
+        document.data.profileJson = JSON.stringify(profile);
+        document.data.settingsDigest = canonicalSettingsDigest(baseFace, profile.settings);
+        const { publicProfile } = validateApprovedDocument(document);
+        assert.equal(publicProfile.baseFace, baseFace);
+        assert.deepEqual(publicProfile.settings, profile.settings);
+    }
 });
 
 test("unknown or missing settings fail closed", () => {

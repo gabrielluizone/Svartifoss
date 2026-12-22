@@ -9,7 +9,7 @@ import { readFileSync } from "node:fs";
 export const PROFILE_SCHEMA_VERSION = 1;
 export const SUBMISSION_SCHEMA_VERSION = 2;
 export const PROFILE_REVISION = 1;
-export const MINIMUM_APP_VERSION = "4.3";
+export const MINIMUM_APP_VERSION = "4.4.4";
 
 /**
  * Every minimum app version a theme already in the catalogue may carry.
@@ -23,6 +23,7 @@ export const MINIMUM_APP_VERSION = "4.3";
  */
 export const PUBLISHED_APP_VERSIONS = Object.freeze([
     "4.0",
+    "4.3",
     MINIMUM_APP_VERSION,
     ...Object.keys(valueMinimumAppVersions()),
 ]);
@@ -128,12 +129,15 @@ export const ALLOWED_BASE_FACES = Object.freeze([
     "ribbon",
     "frame",
     "matejdro",
+    "now_playing",
+    "kitkat",
 ]);
 
 const STRING_SETTINGS = [
     "album_art_filter",
     "album_art_style",
     "screen_buttons_bg_style",
+    "wear_skip_icon",
     "screen_buttons_curve_style",
     "screen_buttons_shape",
     "wear_accent_floor",
@@ -202,6 +206,7 @@ const STRING_SETTINGS = [
     "wear_seek_layout",
     "wear_seek_marker",
     "wear_play_icon",
+    "wear_transport_style",
     "wear_pause_icon",
     "wear_seek_style",
     "wear_shading_color_mode",
@@ -283,6 +288,7 @@ const BOOLEAN_SETTINGS = [
 ];
 
 const INT_SETTINGS = [
+    "wear_center_touch_size",
     "album_art_blur_radius",
     "album_art_dim_strength",
     "ambient_album_art_opacity",
@@ -347,6 +353,17 @@ export const SETTING_TYPES = Object.freeze(Object.fromEntries([
 
 /** Sorted once so both JSON output and canonical digests are independent of input map order. */
 export const SETTING_KEYS = Object.freeze(Object.keys(SETTING_TYPES).sort());
+
+// A submission already in the queue at upgrade time has the complete 4.4.3 vocabulary.
+// Accept exactly that set on the layouts available then. Partial submissions still fail.
+const KEYS_443 = SETTING_KEYS.filter((key) =>
+    !["wear_center_touch_size", "wear_transport_style", "wear_skip_icon"].includes(key));
+
+export function has443Settings(face, sortedKeys) {
+    return face !== "now_playing" && face !== "kitkat" && ALLOWED_BASE_FACES.includes(face) &&
+        sortedKeys.length === 200 && KEYS_443.length === 200 &&
+        sortedKeys.every((key, index) => key === KEYS_443[index]);
+}
 
 const CONSTRAINTS_URL = new URL(
     "../../common/src/main/assets/community-theme-constraints.json",
@@ -780,6 +797,9 @@ const DEFAULT_VALUES = Object.freeze({
     screen_buttons_curve_style: "flat",
     screen_buttons_opacity: 100,
     screen_buttons_shape: "pill",
+    wear_skip_icon: "follow",
+    wear_center_touch_size: 30,
+    wear_transport_style: "filled",
     wear_accent_floor: "off",
     wear_accent_floor_color_mode: "album",
     wear_accent_floor_custom_color: "",
@@ -999,14 +1019,16 @@ const ALBUM_ART_DEFAULTS = Object.freeze({
     ribbon: "hidden",
     frame: "hidden",
     matejdro: "cover",
+    now_playing: "hidden",
+    kitkat: "cover",
 });
 
 /** FaceScopedPreferences.SELF_COMPOSED_FACES: no shared mini-button row, no edge progress arc. */
-const SELF_COMPOSED_FACES = new Set(["split", "verse", "ribbon", "frame"]);
+const SELF_COMPOSED_FACES = new Set(["split", "verse", "ribbon", "frame", "kitkat"]);
 
 /** FaceScopedPreferences.ALBUM_ACCENT_SURFACE_DEFAULTS, applied to the faces that ask for it. */
 const ALBUM_ACCENT_SURFACE_FACES = new Set([
-    ...ALBUM_ACCENT_FACES, "ribbon", "frame", "artist",
+    ...ALBUM_ACCENT_FACES, "ribbon", "frame", "artist", "now_playing",
 ]);
 
 if (SETTING_KEYS.length !== Object.keys(DEFAULT_VALUES).length ||
@@ -1041,6 +1063,91 @@ export function defaultSettingsForFace(baseFace) {
         settings.wear_text_block_position.value = "bottom";
         settings.wear_show_source_icon.value = true;
         settings.wear_edge_progress_visible.value = false;
+    }
+    if (baseFace === "now_playing") {
+        settings.wear_color_treatment.value = "material_you";
+        settings.wear_color_modifier.value = "none";
+        settings.wear_dynamic_accent.value = true;
+        settings.wear_font.value = "google_sans_flex";
+        settings.wear_font_all_screens.value = true;
+        settings.wear_title_font_weight.value = 600;
+        settings.wear_artist_font_weight.value = 450;
+        settings.wear_track_time_font.value = "google_sans_flex";
+        settings.wear_track_time_font_weight.value = 550;
+        settings.wear_track_time_font_scale.value = 105;
+        settings.wear_track_time_mode.value = "always";
+        settings.wear_accent_floor.value = "soft";
+        settings.wear_transport_style.value = "filled";
+        settings.wear_play_icon.value = "a";
+        settings.wear_pause_icon.value = "a";
+        settings.wear_skip_icon.value = "a";
+        settings.wear_mini_buttons_mode.value = "always";
+        settings.screen_buttons_bg_style.value = "uniform_glass";
+        settings.screen_buttons_curve_style.value = "arc";
+        settings.wear_edge_progress_visible.value = false;
+        settings.wear_internal_progress_visible.value = false;
+        settings.wear_show_source_icon.value = false;
+        settings.wear_artist_color_mode.value = "normal";
+        settings.wear_artist_custom_color.value = "#C4C7CB";
+        settings.wear_overlay_backdrop_style.value = "horizon";
+        settings.wear_queue_row_shape.value = "pill";
+        settings.wear_queue_cover_shape.value = "rounded";
+        settings.wear_quick_panel_style.value = "glass_tonal";
+        settings.wear_quick_panel_layout.value = "stacked";
+        settings.wear_up_next_pill_style.value = "dynamic";
+        settings.wear_volume_layout.value = "meter";
+        settings.wear_progress_layout.value = "inset";
+        settings.wear_progress_style.value = "solid";
+        settings.wear_progress_gradient.value = false;
+        settings.wear_progress_color_mode.value = "follow";
+        settings.wear_seek_style.value = "compact_pill";
+        settings.wear_seek_layout.value = "timeline";
+        settings.wear_aod_show_art.value = false;
+        settings.wear_aod_color_mode.value = "album";
+    }
+    if (baseFace === "kitkat") {
+        settings.wear_color_treatment.value = "normal";
+        settings.wear_normal_color.value = "#33B5E5";
+        settings.wear_normal_color_multi.value = false;
+        settings.wear_color_modifier.value = "none";
+        settings.wear_transport_style.value = "outline";
+        settings.wear_play_icon.value = "d";
+        settings.wear_pause_icon.value = "d";
+        settings.wear_skip_icon.value = "d";
+        settings.wear_font.value = "roboto";
+        settings.wear_font_all_screens.value = true;
+        settings.wear_title_font_weight.value = 300;
+        settings.wear_artist_font_weight.value = 400;
+        settings.wear_artist_color_mode.value = "normal";
+        settings.wear_artist_custom_color.value = "#DDE4E8";
+        settings.wear_track_time_font.value = "roboto";
+        settings.wear_track_time_font_weight.value = 500;
+        settings.wear_track_time_mode.value = "always";
+        settings.wear_progress_color_mode.value = "follow";
+        settings.wear_progress_custom_color.value = "#33B5E5";
+        settings.wear_player_shading_style.value = "full_filter";
+        settings.album_art_dim_strength.value = 115;
+        settings.always_show_time.value = true;
+        settings.wear_show_source_icon.value = false;
+        settings.wear_internal_progress_visible.value = true;
+        settings.wear_overlay_backdrop_style.value = "graphite";
+        settings.wear_queue_style.value = "slab";
+        settings.wear_queue_row_shape.value = "rounded";
+        settings.wear_queue_cover_shape.value = "square";
+        settings.wear_quick_panel_style.value = "slab";
+        settings.wear_quick_panel_layout.value = "stacked";
+        settings.wear_volume_style.value = "segments";
+        settings.wear_volume_layout.value = "meter";
+        settings.wear_progress_style.value = "hairline";
+        settings.wear_progress_layout.value = "edge";
+        settings.wear_progress_gradient.value = false;
+        settings.wear_seek_style.value = "outline_square";
+        settings.wear_seek_layout.value = "timeline_bottom";
+        settings.screen_buttons_bg_style.value = "outline";
+        settings.screen_buttons_shape.value = "rounded_rect_small";
+        settings.wear_aod_show_art.value = false;
+        settings.wear_aod_color_mode.value = "custom";
+        settings.wear_aod_custom_color.value = "#33B5E5";
     }
     if (baseFace === "verse") settings.wear_accent_floor.value = "standard";
     if (baseFace === "split") settings.wear_show_source_icon.value = true;

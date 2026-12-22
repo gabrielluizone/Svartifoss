@@ -1,4 +1,4 @@
-import { ALLOWED_BASE_FACES, SETTING_KEYS, SETTING_TYPES } from "./theme-profile-schema.mjs";
+import { ALLOWED_BASE_FACES, has443Settings, SETTING_KEYS, SETTING_TYPES } from "./theme-profile-schema.mjs";
 
 const FIREBASE_VERSION = "12.17.1";
 const INTAKE_COLLECTION = "themeIntake";
@@ -646,9 +646,9 @@ async function inspectSubmissionPayload(documentId, data) {
     throw new Error("public name or pseudonym is invalid");
   }
   const keys = Object.keys(profile.settings).sort();
-  if (keys.length !== SETTING_KEYS.length ||
-      !keys.every((key, index) => key === SETTING_KEYS[index])) {
-    throw new Error("profile does not contain the complete current settings schema");
+  if (!has443Settings(profile.baseFace, keys) &&
+      (keys.length !== SETTING_KEYS.length || !keys.every((key, index) => key === SETTING_KEYS[index]))) {
+    throw new Error("profile does not contain a complete supported settings schema");
   }
   for (const key of keys) assertTypedSetting(key, profile.settings[key]);
   const digest = await canonicalSettingsDigest(profile.baseFace, profile.settings);

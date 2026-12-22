@@ -10,6 +10,7 @@ import {
     appVersionRequiredByValues,
     compareAppVersions,
     defaultSettingsForFace,
+    has443Settings,
     MAX_PROFILE_JSON_BYTES,
     MAX_PUBLIC_TEXT_LENGTH,
     MAX_SETTING_TEXT_LENGTH,
@@ -469,7 +470,9 @@ function validateSubmissionProfile(rawProfile, expectedId, expectedName, expecte
         createdAt,
         updatedAt,
         revision: PROFILE_REVISION,
-        settings: validateSettings(profile.settings),
+        settings: validateSettingsInternal(profile.settings, {
+            requireComplete: !has443Settings(baseFace, Object.keys(profile.settings ?? {}).sort()),
+        }),
     };
 }
 
@@ -869,10 +872,17 @@ export function validateApprovedDocument({ id, data, publishedAt, screenshots = 
         fail("invalid-profile-json");
     }
     const profile = validateSubmissionProfile(rawProfile, documentId, name, baseFace);
-    const expectedDigest = canonicalSettingsDigest(profile.baseFace, profile.settings);
+    // Check the exact submission first. Only then materialize the three new defaults so
+    // duplicate checks, the catalogue and finalization all identify the same theme.
+    const submittedDigest = canonicalSettingsDigest(profile.baseFace, profile.settings);
     if (typeof data.settingsDigest !== "string" || !DIGEST.test(data.settingsDigest) ||
-            !digestMatches(data.settingsDigest, expectedDigest)) {
+            !digestMatches(data.settingsDigest, submittedDigest)) {
         fail("settings-digest-mismatch");
+    }
+    let expectedDigest = submittedDigest;
+    if (Object.keys(profile.settings).length !== SETTING_KEYS.length) {
+        profile.settings = validateSettings({ ...defaultSettingsForFace(baseFace), ...profile.settings });
+        expectedDigest = canonicalSettingsDigest(baseFace, profile.settings);
     }
     const changedSettings = countChangedSettings(profile.settings, profile.baseFace);
     if (changedSettings < MINIMUM_CHANGED_SETTINGS) fail("insufficient-originality");

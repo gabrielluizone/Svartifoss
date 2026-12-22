@@ -661,7 +661,9 @@ service cloud.firestore {
             "artist",
             "ribbon",
             "frame",
-            "matejdro"
+            "matejdro",
+            "now_playing",
+            "kitkat"
           ]
           && data.profileSchemaVersion is int
           && data.profileSchemaVersion == 1

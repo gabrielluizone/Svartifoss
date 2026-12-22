@@ -20,6 +20,8 @@
     }
   },
   "valueSets": {
+    "transportStyle": ["filled", "light", "dark", "outline", "accent_outline"],
+    "skipGlyph": ["follow", "a", "b", "c", "d"],
     "activityVisibility": ["always", "playing", "paused", "never"],
     "accentFloor": ["off", "whisper", "soft", "standard", "bold", "radiant", "glimmer", "flood", "deep"],
     "accentFloorColorMode": ["album", "secondary", "tertiary", "custom"],
@@ -80,11 +82,13 @@
     "volumeStyle": ["glass", "minimal", "material", "tonal", "neon", "light", "gradient", "mono", "outline", "duotone", "prism", "contrast", "terminal", "frost", "segments", "aurora", "ink", "groove", "beads", "dual", "pulse", "chrome", "spectrum", "steps", "candy", "ghost", "wave", "ruler"]
   },
   "originalityApplicableFaces": {
-    "default": ["classic", "expressive", "vinyl", "poster", "studio", "halo", "aurora", "eclipse", "spectrum", "material", "immersive", "carousel", "chat", "split", "note", "verse", "metadata", "artist", "ribbon", "frame", "matejdro"],
+    "default": ["classic", "expressive", "vinyl", "poster", "studio", "halo", "aurora", "eclipse", "spectrum", "material", "immersive", "carousel", "chat", "split", "note", "verse", "metadata", "artist", "ribbon", "frame", "matejdro", "now_playing", "kitkat"],
     "overrides": {
       "screen_buttons_bottom_offset": [],
-      "screen_buttons_curve_style": ["classic", "expressive", "vinyl", "poster", "studio", "halo", "aurora", "eclipse", "spectrum", "material", "immersive", "carousel", "split", "note", "verse", "metadata", "artist", "ribbon", "frame", "matejdro"],
-      "screen_buttons_shape": ["classic", "expressive", "vinyl", "poster", "studio", "halo", "aurora", "eclipse", "spectrum", "material", "immersive", "carousel", "split", "note", "verse", "metadata", "artist", "ribbon", "frame", "matejdro"],
+      "wear_skip_icon": ["expressive", "material", "now_playing", "kitkat"],
+      "wear_transport_style": ["now_playing", "kitkat"],
+      "screen_buttons_curve_style": ["classic", "expressive", "vinyl", "poster", "studio", "halo", "aurora", "eclipse", "spectrum", "material", "immersive", "carousel", "split", "note", "verse", "metadata", "artist", "ribbon", "frame", "matejdro", "now_playing", "kitkat"],
+      "screen_buttons_shape": ["classic", "expressive", "vinyl", "poster", "studio", "halo", "aurora", "eclipse", "spectrum", "material", "immersive", "carousel", "split", "note", "verse", "metadata", "artist", "ribbon", "frame", "matejdro", "now_playing", "kitkat"],
       "wear_artist_desaturated": [],
       "wear_carousel_card_shape": ["carousel"],
       "wear_note_cover_shape": ["note"],
@@ -96,10 +100,10 @@
       "wear_chat_show_cover": ["chat"],
       "wear_metadata_cover_shape": ["metadata"],
       "wear_metadata_show_cover": ["metadata"],
-      "wear_classic_icons_visible": ["classic", "vinyl", "poster", "studio", "halo", "aurora", "eclipse", "spectrum", "immersive", "carousel", "chat", "split", "note", "verse", "metadata", "artist", "matejdro"],
+      "wear_classic_icons_visible": ["classic", "vinyl", "poster", "studio", "halo", "aurora", "eclipse", "spectrum", "immersive", "carousel", "chat", "split", "note", "verse", "metadata", "artist", "matejdro", "now_playing", "kitkat"],
       "wear_dynamic_accent": [],
       "wear_expressive_seek_mode": ["expressive"],
-      "wear_internal_progress_visible": ["vinyl", "poster", "studio", "halo", "aurora", "eclipse", "spectrum", "verse"],
+      "wear_internal_progress_visible": ["vinyl", "poster", "studio", "halo", "aurora", "eclipse", "spectrum", "verse", "now_playing", "kitkat"],
       "wear_metadata_show_core": ["metadata"],
       "wear_metadata_show_credits": ["metadata"],
       "wear_metadata_show_identifiers": ["metadata"],
@@ -109,8 +113,8 @@
       "wear_player_shading_intensity": [],
       "wear_progress_desaturated": [],
       "wear_quadrant_tap_flash": ["classic"],
-      "wear_play_icon": ["expressive", "vinyl", "poster", "studio", "halo", "aurora", "eclipse", "spectrum", "material", "ribbon", "frame"],
-      "wear_pause_icon": ["expressive", "vinyl", "poster", "studio", "halo", "aurora", "eclipse", "spectrum", "material", "ribbon", "frame"],
+      "wear_play_icon": ["expressive", "vinyl", "poster", "studio", "halo", "aurora", "eclipse", "spectrum", "material", "ribbon", "frame", "now_playing", "kitkat"],
+      "wear_pause_icon": ["expressive", "vinyl", "poster", "studio", "halo", "aurora", "eclipse", "spectrum", "material", "ribbon", "frame", "now_playing", "kitkat"],
       "wear_split_panel": ["split"]
     }
   },
@@ -357,6 +361,9 @@
     "wear_screen_theme": ["cinema"]
   },
   "settings": {
+    "wear_transport_style": { "type": "string", "valueSet": "transportStyle" },
+    "wear_center_touch_size": { "type": "int", "min": 1, "max": 100 },
+    "wear_skip_icon": { "type": "string", "valueSet": "skipGlyph" },
     "album_art_blur_radius": { "type": "int", "min": 5, "max": 120 },
     "album_art_dim_strength": { "type": "int", "min": 0, "max": 150 },
     "album_art_style": { "type": "string", "valueSet": "albumArtStyle" },
