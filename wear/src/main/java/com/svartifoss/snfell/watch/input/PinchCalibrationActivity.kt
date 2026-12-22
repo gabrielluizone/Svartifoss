@@ -29,7 +29,7 @@ import com.svartifoss.snfell.common.PinchCalibrationFailure
 import com.svartifoss.snfell.common.PinchCalibrationFitter
 import com.svartifoss.snfell.common.PinchCalibrationResult
 import com.svartifoss.snfell.common.PinchCalibrationTransfer
-import com.svartifoss.snfell.common.PinchMotionFeature
+import com.svartifoss.snfell.common.PinchMotionFilter
 import com.svartifoss.snfell.common.PinchPreferences
 import com.svartifoss.snfell.watch.communication.PhoneConnection
 import com.svartifoss.snfell.watch.config.PreferencesBus
@@ -44,9 +44,11 @@ import java.util.UUID
 import javax.inject.Inject
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.tasks.await
+import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeout
 import timber.log.Timber
 
@@ -77,9 +79,12 @@ class PinchCalibrationActivity : AppCompatActivity(), MessageClient.OnMessageRec
     private var pendingNode: String? = null
     private var acknowledgement: CompletableDeferred<Unit>? = null
     private var sending: Job? = null
-    private val rest = mutableListOf<PinchMotionFeature>()
-    private val trials = List(PinchCalibrationTimeline.ATTEMPTS) { mutableListOf<PinchMotionFeature>() }
-    private val movement = mutableListOf<PinchMotionFeature>()
+    private var recorder: PinchRecorder? = null
+    private var fitting: Job? = null
+
+    /** The signal for the graph while no profile says how to read it. */
+    private val preview = PinchMotionFilter(PinchMotionFilter.PREVIEW_CUTOFF_HZ)
+    private val restLevels = mutableListOf<Double>()
     private var sampleCount = 0
 
     private var ui by mutableStateOf(CalibrationUiState(
@@ -162,11 +167,13 @@ class PinchCalibrationActivity : AppCompatActivity(), MessageClient.OnMessageRec
             window.decorView.display?.state == Display.STATE_ON
 
     private fun beginCapture(testOnly: Boolean) {
-        if (!interactive() || sending?.isActive == true) return
+        if (!interactive() || sending?.isActive == true || fitting?.isActive == true) return
         stopCapture()
         testing = testOnly
         sampleCount = 0
-        clearSamples()
+        restLevels.clear()
+        preview.reset()
+        recorder = if (testOnly) null else PinchRecorder()
         if (testOnly) {
             val calibrated = profile ?: return
             val prefs = PreferenceManager.getDefaultSharedPreferences(this)
@@ -178,25 +185,26 @@ class PinchCalibrationActivity : AppCompatActivity(), MessageClient.OnMessageRec
         startedMs = SystemClock.elapsedRealtime()
         lastSampleMs = startedMs
         trace.clear()
-        input = PinchMotionInput.register(this) { feature ->
+        input = PinchMotionInput.register(this) { sample ->
             if (!interactive()) { interruptCapture(); return@register }
             if (sampleCount++ >= 10_000) { interruptCapture(); return@register }
             lastSampleMs = SystemClock.elapsedRealtime()
-            trace.push(feature.acceleration, feature.rotation)
-            if (testing) {
-                if (detector?.add(feature) == true) {
+            val calibrated = detector
+            if (calibrated != null) {
+                val found = calibrated.add(sample)
+                trace.push(calibrated.level, calibrated.rotation)
+                if (found) {
                     trace.markLatest()
                     ui = ui.copy(detections = ui.detections + 1)
                 }
-            } else {
-                val step = PinchCalibrationTimeline.stepAt(SystemClock.elapsedRealtime() - startedMs)
-                when (step.kind) {
-                    Kind.REST -> rest.add(feature)
-                    Kind.PINCH -> trials[step.attempt - 1].add(feature)
-                    Kind.MOVE -> movement.add(feature)
-                    else -> Unit
-                }
+                return@register
             }
+            val step = PinchCalibrationTimeline.stepAt(lastSampleMs - startedMs)
+            preview.add(sample)?.let { motion ->
+                trace.push(motion.acceleration(), motion.rotation)
+                if (step.kind == Kind.REST) restLevels += motion.acceleration()
+            }
+            recorder?.add(step, sample)
         }
         if (input == null) {
             showIdle(getString(R.string.pinch_cal_unavailable), MessageTone.ERROR)
@@ -245,7 +253,7 @@ class PinchCalibrationActivity : AppCompatActivity(), MessageClient.OnMessageRec
                 // Once rest is recorded, draw the level a pinch has to clear to count as strong -
                 // the same minimum the fit applies, so the attempts can be judged as they happen.
                 val target = if (step.kind != Kind.COUNTDOWN && step.kind != Kind.REST) {
-                    ui.targetLine ?: PinchCalibrationFitter.minimumPeakFor(rest)?.toFloat()
+                    ui.targetLine ?: PinchCalibrationFitter.minimumPeakFor(restLevels)?.toFloat()
                 } else {
                     null
                 }
@@ -257,9 +265,20 @@ class PinchCalibrationActivity : AppCompatActivity(), MessageClient.OnMessageRec
 
     /** Fits what was recorded and reports either a profile to test or why there is none. */
     private fun finishCapture() {
+        val recorded = recorder ?: return
         stopCapture()
-        val result = PinchCalibrationFitter.evaluate(rest, trials, movement)
-        clearSamples()
+        ui = ui.copy(mode = CalibrationMode.BUSY, detail = null, targetLine = null, signalLost = false,
+                message = CalibrationMessage(getString(R.string.pinch_cal_checking), MessageTone.NEUTRAL))
+        // Runs the detector over the recording a few thousand times: a moment on a watch, and too
+        // long for the main thread.
+        fitting = lifecycleScope.launch {
+            showResult(withContext(Dispatchers.Default) {
+                PinchCalibrationFitter.evaluate(recorded.rest, recorded.attempts, recorded.movement)
+            })
+        }
+    }
+
+    private fun showResult(result: PinchCalibrationResult) {
         // The watch forwards its log to the phone on request - the only way a refusal on somebody
         // else's wrist can be looked at.
         Timber.i("Pinch calibration %s: %s", result.failure ?: "fitted", result.diagnostics)
@@ -324,16 +343,11 @@ class PinchCalibrationActivity : AppCompatActivity(), MessageClient.OnMessageRec
                 signalLost = false)
     }
 
-    private fun clearSamples() {
-        rest.clear()
-        trials.forEach { it.clear() }
-        movement.clear()
-    }
-
     private fun stopCapture() {
         input?.unregister()
         input = null
         detector = null
+        recorder = null
         handler.removeCallbacks(tick)
         window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
     }
@@ -349,13 +363,12 @@ class PinchCalibrationActivity : AppCompatActivity(), MessageClient.OnMessageRec
      */
     private fun interruptCapture() {
         if (input == null) return
-        if (!testing && movement.size >= PARTIAL_MOVEMENT_SAMPLES &&
+        if (!testing && (recorder?.movement?.size ?: 0) >= PARTIAL_MOVEMENT_SAMPLES &&
                 PinchCalibrationTimeline.stepAt(SystemClock.elapsedRealtime() - startedMs).kind == Kind.MOVE) {
             finishCapture()
             return
         }
         stopCapture()
-        clearSamples()
         showIdle(getString(R.string.pinch_cal_interrupted), MessageTone.ERROR)
     }
 
@@ -366,7 +379,7 @@ class PinchCalibrationActivity : AppCompatActivity(), MessageClient.OnMessageRec
                 ?: PinchCalibrationTransfer(UUID.randomUUID().toString(), calibrated).also { pendingTransfer = it }
         val client = Wearable.getMessageClient(this)
         // Set synchronously too: an undispatched click cannot queue two sends.
-        ui = ui.copy(mode = CalibrationMode.SENDING,
+        ui = ui.copy(mode = CalibrationMode.BUSY,
                 message = CalibrationMessage(getString(R.string.pinch_cal_sending), MessageTone.NEUTRAL))
         sending = lifecycleScope.launch {
             try {
@@ -413,8 +426,8 @@ class PinchCalibrationActivity : AppCompatActivity(), MessageClient.OnMessageRec
     private companion object {
         const val TEST_SECONDS = 20
 
-        /** About two seconds at the IMU's ~50 Hz: enough arm movement to judge false triggers. */
-        const val PARTIAL_MOVEMENT_SAMPLES = 100
+        /** About two seconds at the IMU's ~50 Hz, lead-in included: enough arm movement to judge false triggers. */
+        const val PARTIAL_MOVEMENT_SAMPLES = 125
 
         /** Five missed samples at ~50 Hz: long enough not to flicker, short enough to notice. */
         const val SIGNAL_LOST_MS = 1_000L

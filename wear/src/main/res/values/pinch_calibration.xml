@@ -35,6 +35,7 @@
     <string name="pinch_cal_interrupted">Stopped because the screen turned off. Start again with the screen awake.</string>
     <string name="pinch_cal_unavailable">Motion sensors unavailable. Reopen this screen and try again.</string>
 
+    <string name="pinch_cal_checking">Checking your recording…</string>
     <string name="pinch_cal_sending">Saving on phone…</string>
     <string name="pinch_cal_saved">Calibration saved. On your phone, choose Experimental in Pinch settings and save.</string>
     <string name="pinch_cal_saved_active">Calibration saved. The experimental detector is on while the player is open.</string>

@@ -172,8 +172,8 @@ class DoublePinchGestureController(
             when (capability.backend) {
                 Backend.EXPERIMENTAL -> {
                     val detector = ExperimentalPinchDetector(options.calibration!!, options.settings)
-                    PinchMotionInput.register(context) { feature ->
-                        if (!detector.add(feature)) return@register
+                    PinchMotionInput.register(context) { sample ->
+                        if (!detector.add(sample)) return@register
                         if (PinchInteractionGuard.allows(SystemClock.elapsedRealtime(), lastInteractionMs)) {
                             Timber.i("Double pinch: experimental detection")
                             dispatchPrimaryGesture()

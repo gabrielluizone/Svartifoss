@@ -1,5 +1,9 @@
 package com.svartifoss.snfell.common
 
+import java.util.Random
+import kotlin.math.PI
+import kotlin.math.exp
+import kotlin.math.sin
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
@@ -7,394 +11,263 @@ import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
+/**
+ * The wrists here are invented: damped knocks over noise, at the 52 Hz of the test watch. These
+ * tests pin the rules of the detector. They say nothing about how well it works on a person.
+ */
 class ExperimentalPinchTest {
-    private val calibration = PinchCalibration(0.03, 1.0, 0.5)
+    // The filter
 
     @Test
-    fun `stationary gravity is removed in every watch orientation after warmup`() {
-        for (gravity in listOf(
-                doubleArrayOf(0.0, 0.0, 9.81),
-                doubleArrayOf(9.81, 0.0, 0.0),
-                doubleArrayOf(0.0, -9.81, 0.0),
-                doubleArrayOf(5.6638, 5.6638, 5.6638)
-        )) {
-            val filter = PinchMotionFilter()
-            repeat(20) { index ->
-                assertNull(filter.add(nanos(index * 20L), gravity[0], gravity[1], gravity[2],
-                        0.0, 0.0, 0.0))
-            }
-            val feature = filter.add(nanos(400), gravity[0], gravity[1], gravity[2],
-                    0.3, 0.4, 0.0)!!
-            assertEquals(0.0, feature.acceleration, 0.000001)
-            assertEquals(0.5, feature.rotation, 0.000001)
+    fun `gravity disappears whichever way the watch faces`() {
+        for (gravity in listOf(Triple(0.0, 0.0, 9.81), Triple(9.81, 0.0, 0.0), Triple(5.66, -5.66, 5.66))) {
+            val filter = PinchMotionFilter(6.0)
+            val (x, y, z) = gravity
+            val last = (0..60).mapNotNull { filter.add(PinchMotionSample(at(it), x, y, z, 0.0, 0.0, 0.0)) }
+            assertTrue(last.isNotEmpty())
+            assertEquals(0.0, last.last().acceleration(), 1e-9)
+            assertEquals(0.0, last.last().sway, 1e-9)
         }
     }
 
     @Test
-    fun `filter uses elapsed sample time instead of a fixed requested rate`() {
-        val fast = warmedFilter()
-        val slow = warmedFilter()
-        val fastPulse = fast.add(nanos(420), 1.0, 0.0, 9.81, 0.0, 0.0, 0.0)!!
-        val slowPulse = slow.add(nanos(500), 1.0, 0.0, 9.81, 0.0, 0.0, 0.0)!!
-        assertEquals(0.12 / 0.14, fastPulse.acceleration, 0.000001)
-        assertEquals(0.12 / 0.22, slowPulse.acceleration, 0.000001)
-        assertTrue(fastPulse.acceleration > slowPulse.acceleration)
-    }
-
-    @Test
-    fun `invalid samples and clock discontinuities require a fresh filter warmup`() {
-        val invalidSamples = listOf(
-                doubleArrayOf(Double.NaN, 0.0, 9.81, 0.0, 0.0, 0.0),
-                doubleArrayOf(0.0, Double.POSITIVE_INFINITY, 9.81, 0.0, 0.0, 0.0),
-                doubleArrayOf(0.0, 0.0, 9.81, Double.NaN, 0.0, 0.0),
-                doubleArrayOf(0.0, 0.0, 9.81, 0.0, Double.NEGATIVE_INFINITY, 0.0)
-        )
-        for (sample in invalidSamples) {
-            val filter = warmedFilter()
-            assertNull(filter.add(nanos(420), sample[0], sample[1], sample[2],
-                    sample[3], sample[4], sample[5]))
-            assertNull(filter.add(nanos(440), 0.0, 0.0, 9.81, 0.0, 0.0, 0.0))
-        }
-        for (timestamp in listOf(0L, -1L, nanos(400), nanos(380), nanos(651))) {
-            val filter = warmedFilter()
-            assertNull(filter.add(timestamp, 0.0, 0.0, 9.81, 0.0, 0.0, 0.0))
-            assertNull(filter.add(nanos(700), 0.0, 0.0, 9.81, 0.0, 0.0, 0.0))
+    fun `invalid samples and breaks in the stream start the warm-up again`() {
+        val broken = listOf(
+                still(41).copy(ax = Double.NaN),
+                still(41).copy(gy = Double.POSITIVE_INFINITY),
+                still(41).copy(timestampNanos = at(40)),
+                still(41).copy(timestampNanos = at(40) + 251_000_000L))
+        for (sample in broken) {
+            val filter = PinchMotionFilter(6.0)
+            (0..39).forEach { filter.add(still(it)) }
+            assertNotNull(filter.add(still(40)))
+            assertNull(filter.add(sample))
+            assertNull(filter.add(PinchMotionSample(at(60), 0.0, 0.0, 9.81, 0.0, 0.0, 0.0)))
         }
     }
 
+    // The pair rules, on the score itself
+
     @Test
-    fun `explicit filter reset clears gravity and warmup state`() {
-        val filter = warmedFilter()
-        filter.reset()
-        assertNull(filter.add(nanos(420), 9.81, 0.0, 0.0, 0.0, 0.0, 0.0))
+    fun `two pulses close together are one double pinch, reported after the quiet`() {
+        val fired = pairs(1.0, 1.5)
+        assertEquals(1, fired.size)
+        assertTrue(fired.single() in 1.7..2.0)
     }
 
     @Test
-    fun `a single impulse or a sustained pulse is not a double pinch`() {
-        assertEquals(0, detections(mapOf(100L to 1.0)))
-        assertEquals(0, detections((100L..500L step 20).associateWith { 1.0 }))
+    fun `one pulse, three pulses and a long pulse are not`() {
+        assertEquals(0, pairs(1.0).size)
+        assertEquals(0, pairs(1.0, 1.3, 1.6).size)
+        assertEquals(0, pairs(1.0, 1.4, width = 0.4).size)
     }
 
     @Test
-    fun `two distinct impulses trigger exactly once within the window`() {
-        assertEquals(1, detections(mapOf(100L to 1.0, 400L to 1.0)))
-        assertEquals(1, detections(mapOf(100L to 1.0, 220L to 1.0)))
-        assertEquals(1, detections(mapOf(100L to 1.0, 900L to 1.0)))
+    fun `pulses further apart than the setting do not pair`() {
+        assertEquals(1, pairs(1.0, 1.7).size)
+        assertEquals(0, pairs(1.0, 2.0).size)
+        assertEquals(1, pairs(1.0, 2.0, settings = PinchDetectorSettings(maxPinchGapMs = 1500)).size)
     }
 
     @Test
-    fun `pulses outside the configured interval do not pair`() {
-        assertEquals(0, detections(mapOf(100L to 1.0, 920L to 1.0)))
-        assertEquals(0, detections(mapOf(100L to 1.0, 500L to 1.0),
-                settings = PinchDetectorSettings(maxPinchGapMs = 250)))
-        assertEquals(1, detections(mapOf(100L to 1.0, 1300L to 1.0),
-                settings = PinchDetectorSettings(maxPinchGapMs = 1500)))
+    fun `activity just before or just after refuses the pair`() {
+        assertEquals(0, pairs(1.0, 1.5, extra = mapOf(0.8 to 0.82)).size)
+        assertEquals(0, pairs(1.0, 1.5, extra = mapOf(1.8 to 0.82)).size)
+        assertEquals("weak movement is not activity", 1, pairs(1.0, 1.5, extra = mapOf(0.8 to 0.3)).size)
     }
 
     @Test
-    fun `ringing cannot pair consecutive short oscillations with an old first edge`() {
-        assertEquals(0, detections(mapOf(100L to 1.0, 180L to 0.9, 260L to 0.8, 340L to 0.7)))
-        assertEquals(0, detections(mapOf(100L to 1.0, 200L to 1.0)))
-    }
-
-    /**
-     * A real tap rings: the sensor swings back over the threshold a few tens of milliseconds
-     * later. That swing belongs to the first pulse. It used to cancel it instead, so the second tap
-     * became a lone "first" pulse and a genuine double pinch was never recognised.
-     */
-    @Test
-    fun `ringing after the first tap does not cancel the pair`() {
-        assertEquals(1, detections(mapOf(100L to 1.0, 160L to 0.9, 460L to 1.0)))
-        assertEquals(1, detections(mapOf(100L to 1.0, 160L to 0.9, 200L to 0.8, 500L to 1.0)))
+    fun `a moving arm cancels the pair`() {
+        assertEquals(0, pairs(1.0, 1.5, movingFrom = 1.45).size)
+        assertEquals(1, pairs(1.0, 1.5, movingFrom = 3.0).size)
     }
 
     @Test
-    fun `hysteresis requires the pulse to fall well below the trigger before rearming`() {
-        val plateau = (100L..400L step 20).associateWith { if (it == 100L || it == 400L) 1.0 else 0.5 }
-        assertEquals(0, detections(plateau))
+    fun `one tap may fall short when the other makes up for it, but not by far`() {
+        assertEquals(1, pairs(1.0, 1.5, heights = listOf(1.4, 0.8)).size)
+        assertEquals(0, pairs(1.0, 1.5, heights = listOf(1.0, 0.8)).size)
+        assertEquals(0, pairs(1.0, 1.5, heights = listOf(5.0, 0.9)).size)
     }
 
     @Test
-    fun `arm rotation cancels an in progress pair`() {
-        assertEquals(0, detections(mapOf(100L to 1.0, 400L to 1.0),
-                rotations = mapOf(200L to 1.0)))
-        assertEquals(0, detections(mapOf(100L to 1.0, 400L to 1.0),
-                rotations = mapOf(100L to 1.0, 400L to 1.0)))
+    fun `the pause between commands holds back the next pair only`() {
+        assertEquals(2, pairs(1.0, 1.3, 2.9, 3.2).size)
+        assertEquals(1, pairs(1.0, 1.3, 2.9, 3.2, settings = PinchDetectorSettings(cooldownMs = 3000)).size)
     }
 
     @Test
-    fun `cooldown suppresses complete additional pairs but releases for later pairs`() {
-        assertEquals(2, detections(mapOf(
-                100L to 1.0, 400L to 1.0, 600L to 1.0, 900L to 1.0,
-                1500L to 1.0, 1800L to 1.0
-        ), durationMs = 2200L))
-        assertEquals(1, detections(mapOf(
-                100L to 1.0, 400L to 1.0, 1500L to 1.0, 1800L to 1.0
-        ), settings = PinchDetectorSettings(cooldownMs = 3000), durationMs = 2200L))
+    fun `sensitivity moves the line but never below the noise`() {
+        val weak = listOf(0.7, 0.7)
+        assertEquals(0, pairs(1.0, 1.5, heights = weak).size)
+        assertEquals(1, pairs(1.0, 1.5, heights = weak, settings = PinchDetectorSettings(sensitivityPercent = 200)).size)
+        assertEquals(0, pairs(1.0, 1.5, heights = weak, noise = 0.4,
+                settings = PinchDetectorSettings(sensitivityPercent = 200)).size)
     }
 
     @Test
-    fun `sensitivity changes the threshold while retaining a background noise guard`() {
-        val pulses = mapOf(100L to 0.45, 400L to 0.45)
-        assertEquals(0, detections(pulses, settings = PinchDetectorSettings(sensitivityPercent = 100)))
-        assertEquals(1, detections(pulses, settings = PinchDetectorSettings(sensitivityPercent = 200)))
-        assertEquals(0, detections(mapOf(100L to 0.10, 400L to 0.10),
-                settings = PinchDetectorSettings(sensitivityPercent = 200)))
-        assertEquals(0, detections(mapOf(100L to 1.0, 400L to 1.0),
-                settings = PinchDetectorSettings(sensitivityPercent = 50)))
+    fun `a busy background raises the line`() {
+        assertEquals(0, pairs(1.0, 1.5, floor = 0.6).size)
+    }
+
+    // The whole path, on an invented wrist
+
+    @Test
+    fun `a clear recording calibrates and the profile recognises that wrist`() {
+        val result = calibrate()
+        val profile = result.calibration
+        assertNotNull(result.diagnostics, profile)
+        assertNull(result.failure)
+        assertTrue(result.attemptsRecognized >= 4)
+        assertEquals(6, result.attemptPulses.size)
+
+        assertEquals(1, detections(profile!!, wrist(5.0, taps = listOf(2.0, 2.3), seed = 50)))
+        assertEquals(0, detections(profile, wrist(5.0, taps = listOf(2.0), seed = 51)))
+        assertEquals(0, detections(profile, wrist(20.0, seed = 52)))
+        assertEquals(0, detections(profile, wrist(5.0, taps = listOf(2.0, 2.3), seed = 53, swing = 3.0)))
     }
 
     @Test
-    fun `explicit detector reset forgets a partial gesture`() {
-        val detector = ExperimentalPinchDetector(calibration, PinchDetectorSettings())
-        assertFalse(detector.add(feature(100, 1.0)))
-        assertFalse(detector.add(feature(120, 0.0)))
-        detector.reset()
-        assertFalse(detector.add(feature(400, 1.0)))
-    }
-
-    @Test
-    fun `invalid features and discontinuities cannot complete a partial gesture`() {
-        val invalid = listOf(
-                PinchMotionFeature(0L, 0.0, 0.0),
-                PinchMotionFeature(-1L, 0.0, 0.0),
-                feature(100, 0.0),
-                feature(80, 0.0),
-                feature(140, Double.NaN),
-                feature(140, -0.1),
-                feature(140, 0.0, Double.POSITIVE_INFINITY),
-                feature(140, 0.0, -0.1),
-                feature(500, 0.0)
-        )
-        for (badFeature in invalid) {
-            val detector = ExperimentalPinchDetector(calibration, PinchDetectorSettings())
-            assertFalse(detector.add(feature(100, 1.0)))
-            assertFalse(detector.add(feature(120, 0.0)))
-            assertFalse(detector.add(badFeature))
-            assertFalse(detector.add(feature(600, 1.0)))
+    fun `forgetting a partial gesture needs both taps again`() {
+        val detector = ExperimentalPinchDetector(calibrate().calibration!!, PinchDetectorSettings())
+        var found = 0
+        for (sample in wrist(5.0, taps = listOf(2.0, 2.3), seed = 50)) {
+            if (sample.timestampNanos in at(2.15)..at(2.17)) detector.reset()
+            if (detector.add(sample)) found++
         }
+        assertEquals(0, found)
     }
 
     @Test
-    fun `calibration fits separated examples and does not let one extreme peak set the profile`() {
-        val profile = PinchCalibrationFitter.fit(
-                recording(0.02),
-                listOf(trial(0.9), trial(1.0), trial(1.1), trial(8.0)),
-                recording(0.2, rotation = 0.04)
-        )!!
-        assertEquals(0.02, profile.noiseFloor, 0.000001)
-        assertEquals(1.05, profile.pinchPeak, 0.000001)
-        assertEquals(0.2, profile.rotationLimit, 0.000001)
-    }
-
-    @Test
-    fun `calibration uses the upper rest percentile instead of its average`() {
-        val rest = recording(0.02).toMutableList()
-        repeat(10) { index -> rest[index] = rest[index].copy(acceleration = 0.08) }
-        val profile = PinchCalibrationFitter.fit(rest, List(4) { trial(1.0) }, recording(0.1))!!
-        assertEquals(0.08, profile.noiseFloor, 0.000001)
-    }
-
-    @Test
-    fun `arm movement is judged by whether the detector would fire, not by single samples`() {
-        val trials = List(4) { trial(1.0) }
-        // High rotation is refused by the gyro gate.
-        assertNotNull(PinchCalibrationFitter.fit(recording(0.02), trials, recording(2.0, 2.0)))
-        // A sustained push and a lone spike are strong and slow-turning, but neither is a pair,
-        // so neither can fire a double pinch. Refusing them is what made calibration fail on
-        // nearly every real recording.
-        assertNotNull(PinchCalibrationFitter.fit(recording(0.02), trials, recording(0.8, 0.02)))
-        val oneSpike = recording(0.02).toMutableList()
-        oneSpike[20] = oneSpike[20].copy(acceleration = 0.8)
-        assertNotNull(PinchCalibrationFitter.fit(recording(0.02), trials, oneSpike))
-        // A pinch-shaped pair with no rotation at all has nothing to tell it apart.
-        val result = PinchCalibrationFitter.evaluate(recording(0.02), trials,
-                pulsePair(0.8, rotation = 0.02))
-        assertNull(result.calibration)
-        assertEquals(PinchCalibrationFailure.MOVEMENT_TRIGGERS, result.failure)
-    }
-
-    @Test
-    fun `a tighter rotation gate is tried before movement is declared confusable`() {
-        // Guided pinches turn by 0.1; the movement pair by 0.18. The first limit (0.2) lets the
-        // movement through, a stricter one refuses it while still passing every pinch.
-        val result = PinchCalibrationFitter.evaluate(recording(0.02), List(4) { trial(1.0) },
-                pulsePair(0.8, rotation = 0.18))
-        val profile = result.calibration!!
-        assertTrue(profile.rotationLimit < 0.18)
-        assertTrue(profile.rotationLimit >= 0.1)
-    }
-
-    @Test
-    fun `each refusal names what went wrong`() {
-        val rest = recording(0.02)
-        val trials = List(4) { trial(1.0) }
-        val movement = recording(0.1)
+    fun `each refusal names its part of the recording`() {
         assertEquals(PinchCalibrationFailure.RECORDING_INCOMPLETE,
-                PinchCalibrationFitter.evaluate(rest.take(10), trials, movement).failure)
+                PinchCalibrationFitter.evaluate(emptyList(), emptyList(), emptyList()).failure)
+        assertEquals(PinchCalibrationFailure.RECORDING_INCOMPLETE,
+                calibrate(attempts = List(3) { listOf(1.5, 1.8) }).failure)
         assertEquals(PinchCalibrationFailure.PINCHES_TOO_WEAK,
-                PinchCalibrationFitter.evaluate(recording(0.2), List(4) { trial(0.21) }, movement)
-                        .failure)
-        val singles = List(4) { trial(1.0).map { sample ->
-            if (sample.timestampNanos == nanos(500)) sample.copy(acceleration = 0.02) else sample
-        } }
+                calibrate(attempts = List(6) { emptyList() }).failure)
         assertEquals(PinchCalibrationFailure.PINCHES_NOT_RECOGNIZED,
-                PinchCalibrationFitter.evaluate(rest, singles, movement).failure)
-        val fitted = PinchCalibrationFitter.evaluate(rest, trials, movement)
-        assertNull(fitted.failure)
-        assertNotNull(fitted.calibration)
+                calibrate(attempts = List(6) { listOf(1.2, 2.3) }).failure)
+        assertEquals(PinchCalibrationFailure.MOVEMENT_TRIGGERS,
+                calibrate(movementTaps = listOf(1.5, 1.8, 4.0, 4.3)).failure)
     }
 
-    /**
-     * Each attempt's largest sample is often not the pinch but whatever the arm did in the same
-     * window. With the threshold pinned to 60% of that, it sat above both taps and nothing was
-     * ever recognised; the fit now lowers it as far as rest and movement allow.
-     */
     @Test
-    fun `a stray spike in the attempt window does not lift the threshold above the pinches`() {
-        val trials = List(4) {
-            trial(1.0).map { sample ->
-                if (sample.timestampNanos == nanos(800)) sample.copy(acceleration = 3.0) else sample
+    fun `an attempt with a hole in it is dropped, not the recording`() {
+        val attempts = (0 until 6).map { attempt(it, listOf(1.5, 1.8)) }.toMutableList()
+        attempts[0] = attempts[0].filterNot { it.timestampNanos in at(1.0)..at(1.4) }
+        val result = PinchCalibrationFitter.evaluate(wrist(4.6, seed = 1), attempts, movement(emptyList()))
+        assertNotNull(result.diagnostics, result.calibration)
+        assertEquals(5, result.attemptPulses.size)
+    }
+
+    @Test
+    fun `taps along one line give that line, taps in every direction give none`() {
+        val line = PinchCalibrationFitter.mainDirection(
+                listOf(3.0, -2.0, 1.0).map { doubleArrayOf(0.6 * it, 0.8 * it, 0.01) })!!
+        assertEquals(1.0, kotlin.math.abs(line.x * 0.6 + line.y * 0.8), 0.001)
+        assertNull(PinchCalibrationFitter.mainDirection(listOf(
+                doubleArrayOf(1.0, 0.0, 0.0), doubleArrayOf(0.0, 1.0, 0.0), doubleArrayOf(0.0, 0.0, 1.0))))
+        assertNull(PinchCalibrationFitter.mainDirection(listOf(doubleArrayOf(0.0, 0.0, 0.0))))
+    }
+
+    // The saved form
+
+    @Test
+    fun `a fitted profile survives being saved unchanged and within its size`() {
+        val profile = calibrate().calibration!!
+        assertEquals(profile, PinchCalibration.decode(profile.encode()))
+        val longest = PinchCalibration(9.0, 1.23457e-5, 1.23457e-5, 1.23457e-5, 1.23457e-5, 1.23457e-5,
+                1.23457e-5, PinchDirection(-0.577350, -0.577350, -0.577350),
+                PinchDirection(-1.23457e-5, -1.23457e-5, -1.0))
+        assertTrue(longest.encode().length <= 200)
+        assertEquals(longest, PinchCalibration.decode(longest.encode()))
+    }
+
+    @Test
+    fun `an older or damaged profile is no profile`() {
+        assertNull(PinchCalibration.decode("1;0.03;0.9;0.3"))
+        assertTrue(PinchCalibration.isOutdated("1;0.03;0.9;0.3"))
+        val good = calibrate().calibration!!.encode()
+        assertFalse(PinchCalibration.isOutdated(good))
+        assertFalse(PinchCalibration.isOutdated(""))
+        for (bad in listOf(null, "", "2;1;2;3", good.replaceFirst("2;", "3;"), "$good;1",
+                "2;6;NaN;1;0.5;1;1;0.1;;", "2;6;1;1;0.5;0;1;0.1;;", "2;6;1;1;1.5;1;1;0.1;;",
+                "2;6;1;1;0.5;1;1;0.1;1,1,1;", "2;6;1;1;0.5;1;1;0.1;1,0;", good.padEnd(201, '0'))) {
+            assertNull(bad, PinchCalibration.decode(bad))
+        }
+        assertNotNull(PinchCalibration.decode("2;6;1;1;0.5;1;1;0.1;;"))
+    }
+
+    @Test
+    fun `a touch holds the calibrated detector back for a moment`() {
+        assertTrue(PinchInteractionGuard.allows(1_000L, null))
+        assertFalse(PinchInteractionGuard.allows(1_000L, 900L))
+        assertTrue(PinchInteractionGuard.allows(1_000L + PinchInteractionGuard.QUIET_AFTER_INTERACTION_MS, 1_000L))
+    }
+
+    // Helpers
+
+    /** Seconds at which the pair finder fired, for pulses of a line of 1. */
+    private fun pairs(
+            vararg pulses: Double,
+            heights: List<Double> = pulses.map { 1.2 },
+            width: Double = 0.06,
+            extra: Map<Double, Double> = emptyMap(),
+            movingFrom: Double = 100.0,
+            floor: Double = 0.05,
+            noise: Double = 0.05,
+            settings: PinchDetectorSettings = PinchDetectorSettings()
+    ): List<Double> {
+        val finder = PinchPairFinder(1.0, noise, settings)
+        val fired = mutableListOf<Double>()
+        for (i in 0 until (5.0 * RATE).toInt()) {
+            val time = i / RATE
+            val level = (pulses.indices.filter { time >= pulses[it] && time < pulses[it] + width }
+                    .map { heights[it] } +
+                    extra.filterKeys { time >= it && time < it + width }.values).maxOrNull() ?: floor
+            if (finder.add(at(time), level, floor, time in movingFrom..movingFrom + 0.2)) fired += time
+        }
+        return fired
+    }
+
+    private fun calibrate(
+            attempts: List<List<Double>> = List(6) { listOf(1.5, 1.8) },
+            movementTaps: List<Double> = emptyList()
+    ) = PinchCalibrationFitter.evaluate(wrist(4.6, seed = 1),
+            attempts.mapIndexed { index, taps -> attempt(index, taps) }, movement(movementTaps))
+
+    private fun attempt(index: Int, taps: List<Double>) = wrist(3.6, taps = taps, seed = 10L + index)
+
+    private fun movement(taps: List<Double>) = wrist(6.6, taps = taps, seed = 2,
+            swing = if (taps.isEmpty()) 2.0 else 0.0)
+
+    private fun detections(profile: PinchCalibration, samples: List<PinchMotionSample>) =
+            ExperimentalPinchDetector(profile, PinchDetectorSettings()).let { samples.count(it::add) }
+
+    /** A held wrist with taps at [taps] seconds; [swing] carries the arm about, in m/s². */
+    private fun wrist(seconds: Double, taps: List<Double> = emptyList(), seed: Long,
+                      swing: Double = 0.0): List<PinchMotionSample> {
+        val random = Random(seed)
+        return (0 until (seconds * RATE).toInt()).map { i ->
+            val time = i / RATE
+            var tap = 0.0
+            for (start in taps) if (time >= start) {
+                val since = time - start
+                tap += exp(-since / 0.03) * sin(2 * PI * 14 * since + 1.0)
             }
-        }
-        val result = PinchCalibrationFitter.evaluate(recording(0.02), trials, recording(0.1))
-        val profile = result.calibration!!
-        // The stored reference peak carries the chosen threshold at 60% of it.
-        assertTrue(profile.pinchPeak * 0.6 < 1.0)
-        assertEquals(4, result.attemptsRecognized)
-    }
-
-    @Test
-    fun `a refusal reports the pulses each attempt contained`() {
-        val singles = List(5) { trial(1.0).map { sample ->
-            if (sample.timestampNanos == nanos(500)) sample.copy(acceleration = 0.02) else sample
-        } }
-        val result = PinchCalibrationFitter.evaluate(recording(0.02), singles, recording(0.1))
-        assertEquals(PinchCalibrationFailure.PINCHES_NOT_RECOGNIZED, result.failure)
-        assertEquals(List(5) { 1 }, result.attemptPulses)
-        assertEquals(0, result.attemptsRecognized)
-    }
-
-    @Test
-    fun `two thirds of the attempts have to be recognized, never fewer than three`() {
-        assertEquals(3, PinchCalibrationFitter.requiredTrials(4))
-        assertEquals(4, PinchCalibrationFitter.requiredTrials(6))
-        assertEquals(3, PinchCalibrationFitter.requiredTrials(1))
-        // One missed pinch in six still calibrates.
-        val trials = List(5) { trial(1.0) } + listOf(trial(0.03))
-        assertNotNull(PinchCalibrationFitter.fit(recording(0.02), trials, recording(0.1)))
-    }
-
-    @Test
-    fun `calibration rejects missing data and positives that do not separate from rest`() {
-        val rest = recording(0.02)
-        val trials = List(4) { trial(1.0) }
-        val movement = recording(0.1)
-        assertNull(PinchCalibrationFitter.fit(emptyList(), trials, movement))
-        assertNull(PinchCalibrationFitter.fit(rest, emptyList(), movement))
-        assertNull(PinchCalibrationFitter.fit(rest, trials.take(3), movement))
-        assertNull(PinchCalibrationFitter.fit(rest, trials, emptyList()))
-        assertNull(PinchCalibrationFitter.fit(rest.take(10), trials, movement))
-        // An unusable attempt is dropped, not fatal - but the rest must still reach the minimum.
-        assertNotNull(PinchCalibrationFitter.fit(rest, listOf(emptyList<PinchMotionFeature>()) + trials, movement))
-        assertNull(PinchCalibrationFitter.fit(rest,
-                listOf(emptyList<PinchMotionFeature>()) + trials.take(3), movement))
-        assertNull(PinchCalibrationFitter.fit(recording(0.2), List(4) { trial(0.21) }, movement))
-        assertNull(PinchCalibrationFitter.fit(rest,
-                listOf(trial(1.0), trial(0.03), trial(0.04), trial(0.03)), movement))
-    }
-
-    @Test
-    fun `calibration rejects corrupt or discontinuous recordings`() {
-        val trials = List(4) { trial(1.0) }
-        val movement = recording(0.1)
-        val rest = recording(0.02)
-        assertNull(PinchCalibrationFitter.fit(rest.reversed(), trials, movement))
-        assertNull(PinchCalibrationFitter.fit(rest + rest.last(), trials, movement))
-        // A sensor gap does not bias a resting percentile, so it no longer refuses the recording;
-        // inside a guided attempt it can split the very pair, so that attempt is dropped.
-        assertNotNull(PinchCalibrationFitter.fit(rest.dropLast(1) + feature(2000, 0.02), trials, movement))
-        val splitTrial = trial(1.0).filter { it.timestampNanos < nanos(300) || it.timestampNanos > nanos(620) }
-        assertNull(PinchCalibrationFitter.fit(rest, trials.take(3) + listOf(splitTrial), movement))
-        assertNull(PinchCalibrationFitter.fit(rest, trials,
-                movement.dropLast(1) + movement.last().copy(rotation = Double.NaN)))
-    }
-
-    @Test
-    fun `strong single pulses do not qualify as double pinch calibration`() {
-        val singles = List(6) { trial(1.0).map { sample ->
-            if (sample.timestampNanos == nanos(500)) sample.copy(acceleration = 0.02) else sample
-        } }
-        assertNull(PinchCalibrationFitter.fit(recording(0.02), singles, recording(0.1)))
-    }
-
-    @Test
-    fun `a detection right after touching the watch is not a pinch`() {
-        val quiet = PinchInteractionGuard.QUIET_AFTER_INTERACTION_MS
-        assertTrue(PinchInteractionGuard.allows(10_000L, null))
-        assertFalse(PinchInteractionGuard.allows(10_000L, 10_000L - 200L))
-        assertFalse(PinchInteractionGuard.allows(10_000L, 10_000L - quiet + 1))
-        assertTrue(PinchInteractionGuard.allows(10_000L, 10_000L - quiet))
-    }
-
-    @Test
-    fun `profile round trips with an explicit version and rejects invalid values`() {
-        assertEquals(calibration, PinchCalibration.decode(calibration.encode()))
-        for (value in listOf(null, "", "1", "2;0.03;1.0;0.5", "1;0.03;1.0;0.5;extra",
-                "1;-0.03;1.0;0.5", "1;NaN;1.0;0.5", "1;0.03;Infinity;0.5",
-                "1;0.03;0.03;0.5", "1;0.03;0.01;0.5", "1;0.03;1.0;0.0",
-                "1;0.03;1.0;-0.5", "1;0.03;1.0;NaN", "1;0.03;1.0;Infinity")) {
-            assertNull(value, PinchCalibration.decode(value))
+            val arm = swing * sin(2 * PI * 0.9 * time)
+            fun noise(size: Double) = random.nextGaussian() * size
+            PinchMotionSample(at(time),
+                    1.0 * tap + arm + noise(0.02), 0.5 * tap + noise(0.02), 9.81 + 0.2 * tap + noise(0.02),
+                    0.2 * tap + 0.3 * arm + noise(0.005), 0.1 * tap + noise(0.005), noise(0.005))
         }
     }
 
-    @Test
-    fun `settings preserve defaults and clamp all limits`() {
-        assertEquals(PinchDetectorSettings(), PinchDetectorSettings().normalized())
-        assertEquals(PinchDetectorSettings(50, 250, 250),
-                PinchDetectorSettings(Int.MIN_VALUE, Int.MIN_VALUE, Int.MIN_VALUE).normalized())
-        assertEquals(PinchDetectorSettings(200, 1500, 3000),
-                PinchDetectorSettings(Int.MAX_VALUE, Int.MAX_VALUE, Int.MAX_VALUE).normalized())
+    private fun still(index: Int) = PinchMotionSample(at(index), 0.0, 0.0, 9.81, 0.0, 0.0, 0.0)
+    private fun at(index: Int) = at(index / RATE)
+    private fun at(seconds: Double) = 1_000_000_000L + (seconds * 1e9).toLong()
+
+    private companion object {
+        const val RATE = 52.0
     }
-
-    private fun warmedFilter(): PinchMotionFilter = PinchMotionFilter().also { filter ->
-        for (time in 0L..400L step 20) {
-            filter.add(nanos(time), 0.0, 0.0, 9.81, 0.0, 0.0, 0.0)
-        }
-    }
-
-    private fun detections(
-            pulses: Map<Long, Double>,
-            rotations: Map<Long, Double> = emptyMap(),
-            settings: PinchDetectorSettings = PinchDetectorSettings(),
-            durationMs: Long = 1800
-    ): Int {
-        val detector = ExperimentalPinchDetector(calibration, settings)
-        return (0L..durationMs step 20).count { time ->
-            detector.add(feature(time, pulses[time] ?: 0.02, rotations[time] ?: 0.02))
-        }
-    }
-
-    private fun recording(acceleration: Double, rotation: Double = 0.02): List<PinchMotionFeature> =
-            (0L..1000L step 20).map { feature(it, acceleration, rotation) }
-
-    /** A recording holding one pinch-shaped pair of pulses, 300 ms apart. */
-    private fun pulsePair(peak: Double, rotation: Double): List<PinchMotionFeature> =
-            recording(0.02).map { sample ->
-                if (sample.timestampNanos == nanos(200) || sample.timestampNanos == nanos(500)) {
-                    sample.copy(acceleration = peak, rotation = rotation)
-                } else sample
-            }
-
-    private fun trial(peak: Double): List<PinchMotionFeature> =
-            recording(0.02).map { sample ->
-                if (sample.timestampNanos == nanos(200) || sample.timestampNanos == nanos(500)) {
-                    sample.copy(acceleration = peak, rotation = 0.1)
-                } else sample
-            }
-
-    private fun feature(timeMs: Long, acceleration: Double, rotation: Double = 0.02) =
-            PinchMotionFeature(nanos(timeMs), acceleration, rotation)
-
-    private fun nanos(timeMs: Long): Long = 1_000_000_000L + timeMs * 1_000_000L
 }

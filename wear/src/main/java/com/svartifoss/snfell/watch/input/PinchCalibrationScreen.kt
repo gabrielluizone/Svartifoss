@@ -62,7 +62,7 @@ import com.svartifoss.snfell.watch.view.compose.CurvedScrollIndicator
 import com.svartifoss.snfell.watch.view.compose.LoadingBars
 
 /** What the calibration screen is doing; each has its own layout. */
-internal enum class CalibrationMode { IDLE, CAPTURING, TESTING, SENDING }
+internal enum class CalibrationMode { IDLE, CAPTURING, TESTING, BUSY }
 
 internal enum class MessageTone { NEUTRAL, SUCCESS, ERROR }
 
@@ -190,7 +190,7 @@ internal fun PinchCalibrationScreen(
             when (state.mode) {
                 CalibrationMode.CAPTURING -> CaptureView(state, colors, trace)
                 CalibrationMode.TESTING -> TestView(state, colors, trace)
-                CalibrationMode.IDLE, CalibrationMode.SENDING ->
+                CalibrationMode.IDLE, CalibrationMode.BUSY ->
                     MenuView(state, colors, onStart, onTest, onSave, onClose)
             }
         }
@@ -207,7 +207,7 @@ private fun MenuView(
         onClose: () -> Unit
 ) {
     val listState = rememberScalingLazyListState()
-    val sending = state.mode == CalibrationMode.SENDING
+    val busy = state.mode == CalibrationMode.BUSY
     Box(Modifier.fillMaxSize()) {
         ScalingLazyColumn(
                 modifier = Modifier.fillMaxSize(),
@@ -252,7 +252,7 @@ private fun MenuView(
                             modifier = Modifier.fillMaxWidth().padding(horizontal = 10.dp))
                 }
             }
-            if (sending) {
+            if (busy) {
                 item {
                     Box(Modifier.fillMaxWidth().height(40.dp), contentAlignment = Alignment.Center) {
                         LoadingBars(colors.accent)

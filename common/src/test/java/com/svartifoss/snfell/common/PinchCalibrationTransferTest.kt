@@ -13,16 +13,17 @@ class PinchCalibrationTransferTest {
         assertEquals(1000, MiscPreferences.WEAR_PINCH_COOLDOWN.defaultValue)
     }
     @Test fun `profile and request round trip unchanged for acknowledgement`() {
-        val transfer = PinchCalibrationTransfer("test-123", PinchCalibration(0.03, 0.9, 0.3))
+        val transfer = PinchCalibrationTransfer("test-123", PinchCalibration(6.0, 0.9, 0.3, 0.5, 0.8, 1.0, 0.1,
+                PinchDirection(0.6, 0.8, 0.0), null))
         assertEquals(transfer, PinchCalibrationTransfer.decode(transfer.encode()))
     }
 
     @Test fun `reject malformed oversized incomplete and invalid profiles`() {
         for (bytes in listOf(ByteArray(0), byteArrayOf(-1), ByteArray(513),
                 PinchCalibrationMessage.newBuilder().setRequestId("id").buildPartial().toByteArray(),
-                PinchCalibrationMessage.newBuilder().setRequestId("").setProfile("1;0.03;0.9;0.3")
+                PinchCalibrationMessage.newBuilder().setRequestId("").setProfile("2;6;1;1;0.5;1;1;0.1;;")
                         .build().toByteArray(),
-                PinchCalibrationMessage.newBuilder().setRequestId("id").setProfile("1;NaN;0.9;0.3")
+                PinchCalibrationMessage.newBuilder().setRequestId("id").setProfile("2;6;NaN;1;0.5;1;1;0.1;;")
                         .build().toByteArray())) {
             assertNull(PinchCalibrationTransfer.decode(bytes))
         }
