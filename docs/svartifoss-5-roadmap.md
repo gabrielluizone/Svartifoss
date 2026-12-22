@@ -12,7 +12,7 @@ The goal of 5.0 is optimization and delivery to the person who installs the app:
 | Language of the work | App text in English only (`values/`) until the end. The other 44 locales are one pass right before the launch. |
 | Online lookups | Off by default, as the privacy policy says. The app has to tell the user where the missing data would appear, with a way to turn it on, so an empty screen never looks broken. |
 | Lookups on existing installs | Left as they are, on or off. A change of default applies to new installs only. |
-| Double pinch | Works on any watch screen by default. Listening with the screen off is an option the user turns on. The calibrated detector may take 150 to 350 ms to confirm a pinch. |
+| Double pinch | Works on any watch screen by default. Listening with the screen off is an option the user turns on, and with the arm down too is a second one with a battery warning. New installs have no action on it. The calibrated detector may take 150 to 350 ms to confirm a pinch. |
 | First layout | Expressive, because it shows the transport and the mini buttons. |
 | Factory actions | Generated for the device (its buttons and installed players), not the author's own mapping. |
 | Battery | Do the visibility message, the compact preference sync and the smaller fixes. Measuring first was offered and not chosen. |
@@ -81,7 +81,7 @@ Order is by what the person installing the app gains, then by risk.
 | # | Work | Status |
 | --- | --- | --- |
 | E1 | "Check my music apps" screen (`streaming-app-interop.md`, 6.5) | done, not seen on a phone |
-| E2 | Double pinch redesign: where it listens, when it listens, and a new calibrated detector (`ticwatch-double-pinch.md`) | built, not tried on a wrist: recognition, the replay at switch-on and the battery cost are open. Ten minutes with the watch on and *Test on watch* answer the first |
+| E2 | Double pinch redesign: where it listens, when it listens, and a new calibrated detector (`ticwatch-double-pinch.md`) | built and tuned on one recorded wrist (2026-12-22): repeats, the guard after the screen turns on, and the arm-down option. Open: daily use, other wrists and the battery cost |
 | E3 | Watch target API 36, with an ambient variant for every screen that stays visible | waiting for a Wear OS 6 watch or emulator: the change in behaviour exists only there, and the test watch runs Wear OS 4 |
 
 ### F. Before the launch
@@ -121,7 +121,7 @@ A fresh install imports `mobile/src/main/res/raw/default_config.json` (`GlobalAc
 | Top and bottom edge | Queue, lyrics |
 | Swipe up, down, left | Actions menu, volume, progress |
 | Center | Play or pause |
-| Double pinch | Next track, or play when stopped |
+| Double pinch | Nothing. The user assigns it, and until then the watch does not listen (decided on 2026-12-22) |
 | Mini buttons | Queue, lyrics, quick panel. With nothing playing, up to three music apps of the phone |
 | Side buttons | One: play or pause. Two or more: the first skips, the last plays or pauses |
 | Crown or bezel | Volume, from the setting "Rotary crown / bezel" |

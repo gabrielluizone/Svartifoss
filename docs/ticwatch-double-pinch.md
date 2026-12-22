@@ -4,24 +4,26 @@ How the watch notices a double pinch, when it listens, what a pinch does, and wh
 
 ## How it works
 
-### Three detectors
+### Four detectors
 
 | Detector | What it is | Where it can listen |
 | --- | --- | --- |
 | `SENSOR` | Mobvoi's own `mobvoi_pinch` sensor, on TicWatch | On any screen, and with the screen off through its wake-up variant |
 | `WINDOW` | The public Wear OS gesture (`GestureInputManager`, Wear SDK API 36.1), on the Pixel Watches that have it | Only while one of the app's windows is in front |
 | `MOTION` | The app's own detector on the accelerometer and gyroscope, after a calibration | Only on the app's screens, with the watch awake |
+| `RESTING` | The app's own detector on the accelerometer alone, for an arm that hangs or rests | Only with the screen off, and only when its option is on |
 
 `MOTION` stops at the app's screens because a finger on the glass shakes the wrist the way a pinch does. On its own screens the app hears about every touch, button and turn of the crown, and `PinchInteractionGuard` ignores this detector for 800 ms after one. Nothing reports touches on the watch face or in other apps.
 
 `PinchInputs` says which of them this watch has. The public gesture is preferred over the vendor sensor, and a watch uses only one of the two. Types of the Wear SDK stay behind an API check, since a watch without the 36.1 feature must never load them. `WatchInfo.handGesture` tells the phone the result; `READY` means that there is something to listen to, not that it recognises well.
 
-### The two settings
+### The settings
 
-Both are global, chosen in **Pinch settings** on the phone and synced to the watch.
+All are global, chosen in **Pinch settings** on the phone and synced to the watch.
 
 - **Mode** (`wear_hand_gesture_mode`): `native`, the watch's own detector and the default; `experimental`, the calibrated one instead; `combined`, both, where the first to notice the pinch runs the action. `PinchMerger` drops a report of the other detector within 900 ms, because it is the same pinch. A mode that needs a calibration and has none keeps the watch's own detector.
 - **Where it works** (`wear_pinch_scope`): `player`; `screen`, any screen of the watch and the default; `always`, with the screen off too. Only `SENSOR` can do more than the app's own screens, so the last two differ from each other only on a TicWatch.
+- **Screen off and arm down** (`wear_pinch_arm_down`, off by default): adds `RESTING`, whatever the other two say. It is an option of its own because of its battery cost, which the setting warns about.
 
 A watch app from before 5.0 reads `combined` as `native` and does not know the scope.
 
@@ -32,7 +34,7 @@ A watch app from before 5.0 reads `combined` as `native` and does not know the s
 - **Does a detector listen?** `SENSOR` listens from the moment the screen turns on until it turns off, whatever is in front. Each registration restarts the recognition inside the watch, so registering it only when the player appears probably loses the pinch the wrist was raised for. `WINDOW` and `MOTION` listen only where they count.
 - **Does this pinch count?** Asked again for each pinch, from the scope and from what is in front at that moment.
 
-Nothing listens without an action assigned to the double pinch, and nothing counts while the calibration screen is open.
+Nothing listens without an action assigned to the double pinch, which is how a new install starts, and nothing counts while the calibration screen is open.
 
 On an on-change sensor Android delivers the current value when it is switched on, which here can be the last pinch once more. `MobvoiPinchEventFilter` refuses a pinch that happened less than 300 ms after the sensor was switched on, or before it, judged by the event's own time. The sensor clock cannot be trusted for this: on 2026-12-22 every sensor of the TicWatch ran 14.5 seconds ahead of `SystemClock.elapsedRealtimeNanos`. A time from the future is judged by its arrival instead. No repeated value was seen when the sensor was switched on in that recording.
 
@@ -49,6 +51,12 @@ Mobvoi's detector misses about half of the pinches made one after another. After
 Many players report a pause for a moment at each skip. A repeat therefore runs what the first pinch ran, and never the action assigned to stopped music.
 
 With the screen off, a 5 second wake lock covers the message to the phone.
+
+### The arm-down detector
+
+Mobvoi's detector reports nothing while the arm hangs down. `RestingPinchDetector` (common, pure) covers that with the screen off, without a calibration: two to four short knocks within 0.9 s, after 0.4 s of quiet and followed by 0.4 s of quiet, on an arm that is not carried about. A knock has to reach 0.15 m/s² and five times the usual level of the last second.
+
+It reads the wake-up variant of the accelerometer and lets the sensor collect half a second of samples before it wakes the watch, so that the processor can sleep in between. The gyroscope is left out because the TicWatch reserves no such memory for it. The action therefore comes about 0.4 to 0.9 s after the pinch. It listens while music plays and for 5 minutes after a pause, since a paused track can stay for hours. While pinching on it is off, because the repeats are heard live. `PinchMerger` allows 1.4 s instead of 0.9 s for a pinch that the watch's own detector reported as well.
 
 ### The calibrated detector
 
@@ -80,7 +88,7 @@ Debug builds have a receiver that only the shell can reach:
 adb shell am broadcast -n com.svartifoss.snfell/.watch.debug.SimulatedPinchReceiver --es detector sensor
 ```
 
-It enters where a detector reports a pinch, so everything after that is real: whether it counts on this screen, what it runs, and the message to the phone. `--es detector` also takes `window` and `motion`. Every step of the real path is logged with `Double pinch:` in front, including each value of the Mobvoi sensor with its age and the time since it was switched on.
+It enters where a detector reports a pinch, so everything after that is real: whether it counts on this screen, what it runs, and the message to the phone. `--es detector` also takes `window`, `motion` and `resting`. Every step of the real path is logged with `Double pinch:` in front, including each value of the Mobvoi sensor with its age and the time since it was switched on.
 
 ## Evidence
 
@@ -120,6 +128,8 @@ One wrist, one session, 268 seconds of both motion sensors and of `mobvoi_pinch`
 
 So the sensor works with the screen off, but not with the arm down. `PinchRepeatDetector` was designed on this recording: added to the watch's own detector it brings the pinches in a row from 7 to 12, and adds nothing while the arm is raised, lowered after a pinch, or moved. Its limits were chosen on the same recording that these numbers come from, so they show that it can work, not how well it works on another wrist.
 
+`RestingPinchDetector` on the same recording: 7 of 8 double pinches with the arm hanging, 8 of 8 with the wrist raised, and none in the steps with single pinches, raised arms and arm movement. It missed all six pinches made right after raising the arm, most likely because the arm had not been quiet for long enough; the watch's own detector takes those. The recording has no walking in it, and here too the limits were chosen on the data they are judged by.
+
 ### Why it only worked in perfect conditions (November 2026)
 
 Read from the code and from the log of a watch that was charging, not from pinches:
@@ -152,6 +162,7 @@ Only a wrist can answer these, and the constants above should be tuned again wit
 - How often the repeats after a pinch run by accident in daily use, and how they do on other wrists.
 - Whether the calibrated detector recognises real pinches, and how often it fires in daily use.
 - What the sensor costs in battery with the screen on, and with the screen off through the wake-up variant.
+- What the arm-down detector costs in battery, and how often it fires while walking, typing or cooking.
 - Whether a Pixel Watch delivers the public gesture over the app's other screens as it does over the player.
 - Samsung's gestures. Nothing here applies to them.
 
