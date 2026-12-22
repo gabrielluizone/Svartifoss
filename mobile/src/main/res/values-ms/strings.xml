@@ -670,6 +670,8 @@
         <item>Ribbon</item>
         <item>Frame</item>
         <item>MatejDro</item>
+        <item>@string/watch_theme_face_glance</item>
+        <item>@string/watch_theme_face_kitkat</item>
     </string-array>
     <string-array name="wear_screen_face_values">
         <item>classic</item>
@@ -694,6 +696,8 @@
         <item>ribbon</item>
         <item>frame</item>
         <item>matejdro</item>
+        <item>now_playing</item>
+        <item>kitkat</item>
     </string-array>
 
     <string name="setting_wear_expressive_seek_mode">Carian Ekspresif</string>
@@ -2053,7 +2057,10 @@
         <item>Tanya setiap kali</item>
     </string-array>
     <string name="setting_persistent_notification">Urus pemberitahuan \"Svartifoss aktif\"</string>
-    <string name="setting_persistent_notification_description">Pemberitahuan telefon hilang beberapa saat selepas anda menjeda atau menghentikan main balik. Membuka tetapan Android untuk pemberitahuan ini.</string>
+    <string name="setting_persistent_notification_description">Membuka tetapan Android untuk pemberitahuan ini.</string>
+    <string name="setting_playback_notification_duration">Pemberitahuan telefon selepas dijeda</string>
+    <string name="setting_close_controls_after_pause">Tutup kawalan apabila masa tamat</string>
+    <string name="setting_close_controls_after_pause_description">Menghentikan perkhidmatan pada telefon dan menutup Svartifoss pada jam tangan.</string>
     <string name="setting_notification_access">Akses pemberitahuan media</string>
     <string name="setting_notification_access_enabled">Dibenarkan · Ketik untuk semak tetapan Android</string>
     <string name="setting_notification_access_disabled">Tidak dibenarkan · Diperlukan untuk tindakan media pemberitahuan dan penapis pelancaran automatik</string>

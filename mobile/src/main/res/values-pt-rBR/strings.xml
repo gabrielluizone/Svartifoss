@@ -775,6 +775,8 @@
         <item>Ribbon</item>
         <item>Frame</item>
         <item>MatejDro</item>
+        <item>@string/watch_theme_face_glance</item>
+        <item>@string/watch_theme_face_kitkat</item>
     </string-array>
     <string-array name="wear_screen_face_values">
         <item>classic</item>
@@ -799,6 +801,8 @@
         <item>ribbon</item>
         <item>frame</item>
         <item>matejdro</item>
+        <item>now_playing</item>
+        <item>kitkat</item>
     </string-array>
 
     <string name="setting_wear_expressive_seek_mode">Busca expressiva</string>
@@ -1619,7 +1623,10 @@
     <string name="streaming_app_routes_picker_description">Aparecem apps que podem abrir o link e também players de mídia instalados.</string>
     <string name="streaming_route_automatic">Automático (app detectado)</string>
     <string name="setting_persistent_notification">Notificação de reprodução no celular</string>
-    <string name="setting_persistent_notification_description">Some alguns segundos depois que a reprodução pausa ou termina. Toque para ajustar o som e a exibição na tela de bloqueio pelo Android.</string>
+    <string name="setting_persistent_notification_description">Toque para ajustar o som e a exibição na tela de bloqueio pelo Android.</string>
+    <string name="setting_playback_notification_duration">Notificação no celular após a pausa</string>
+    <string name="setting_close_controls_after_pause">Encerrar controles ao fim do prazo</string>
+    <string name="setting_close_controls_after_pause_description">Encerra o serviço no celular e fecha o Svartifoss no relógio.</string>
     <string name="setting_notification_access">Acesso às notificações de mídia</string>
     <string name="setting_notification_access_enabled">Permitido · Toque para revisar nas configurações do Android</string>
     <string name="setting_notification_access_disabled">Não permitido · Necessário para ações da notificação de mídia e filtros de abertura automática</string>
@@ -1729,7 +1736,7 @@
     <string name="update_checking">Buscando atualizações\u2026</string>
     <string name="update_check_failed">Não foi possível buscar atualizações. Verifique sua conexão e tente de novo.</string>
     <string name="update_available_line">Nova versão: %1$s (%2$s)</string>
-    <string name="update_prerelease_marker">(pre-release)</string>
+    <string name="update_prerelease_marker">(versão preliminar)</string>
     <string name="update_up_to_date">Você está na versão mais recente (%1$s)</string>
     <string name="update_downloading">Baixando\u2026 %1$d%%</string>
     <string name="update_connecting_watch">Conectando ao relógio\u2026</string>
@@ -1877,7 +1884,7 @@
     <string name="setting_wear_color_hue_shift_description">Gira a paleta do álbum ao redor do círculo cromático, em graus (0–359). Todo tratamento mantém sua cor principal no matiz original do álbum, então é isso que este ajuste varia. 0 usa a cor do álbum como está; uma cor Normal fixa nunca é alterada.</string>
 
     <string name="setting_wear_paused_hold">Atalho no relógio após a pausa</string>
-    <string name="setting_wear_paused_hold_description">Escolha por quanto tempo o atalho fica no mostrador. A notificação do celular some automaticamente.</string>
+    <string name="setting_wear_paused_hold_description">Escolha por quanto tempo o atalho fica no mostrador.</string>
     <string name="wear_paused_hold_off">Não manter</string>
     <string name="wear_paused_hold_5">5 minutos</string>
     <string name="wear_paused_hold_15">15 minutos</string>

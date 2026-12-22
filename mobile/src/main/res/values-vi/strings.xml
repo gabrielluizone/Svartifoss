@@ -691,6 +691,8 @@ Nếu gặp tình trạng này, bạn có thể bật tùy chọn để tắt ho
         <item>Ribbon</item>
         <item>Frame</item>
         <item>MatejDro</item>
+        <item>@string/watch_theme_face_glance</item>
+        <item>@string/watch_theme_face_kitkat</item>
     </string-array>
     <string-array name="wear_screen_face_values">
         <item>classic</item>
@@ -715,6 +717,8 @@ Nếu gặp tình trạng này, bạn có thể bật tùy chọn để tắt ho
         <item>ribbon</item>
         <item>frame</item>
         <item>matejdro</item>
+        <item>now_playing</item>
+        <item>kitkat</item>
     </string-array>
 
     <string name="setting_wear_expressive_seek_mode">Tua Biểu cảm</string>
@@ -2076,7 +2080,10 @@ Mỗi khi Vibration Center làm đồng hồ rung, Svartifoss sẽ hiển thị 
         <item>Hỏi mỗi lần</item>
     </string-array>
     <string name="setting_persistent_notification">Quản lý thông báo “Svartifoss đang hoạt động”</string>
-    <string name="setting_persistent_notification_description">Thông báo trên điện thoại sẽ biến mất vài giây sau khi bạn tạm dừng hoặc dừng phát. Mở cài đặt Android của thông báo này.</string>
+    <string name="setting_persistent_notification_description">Mở cài đặt Android của thông báo này.</string>
+    <string name="setting_playback_notification_duration">Thông báo trên điện thoại sau khi tạm dừng</string>
+    <string name="setting_close_controls_after_pause">Đóng bộ điều khiển khi hết giờ</string>
+    <string name="setting_close_controls_after_pause_description">Dừng dịch vụ trên điện thoại và đóng Svartifoss trên đồng hồ.</string>
     <string name="setting_notification_access">Quyền truy cập thông báo phương tiện</string>
     <string name="setting_notification_access_enabled">Đã cho phép · Nhấn để xem cài đặt Android</string>
     <string name="setting_notification_access_disabled">Chưa cho phép · Bắt buộc cho hành động phương tiện trong thông báo và bộ lọc tự khởi động</string>

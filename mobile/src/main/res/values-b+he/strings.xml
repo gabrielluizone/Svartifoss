@@ -674,6 +674,8 @@
         <item>Ribbon</item>
         <item>Frame</item>
         <item>MatejDro</item>
+        <item>@string/watch_theme_face_glance</item>
+        <item>@string/watch_theme_face_kitkat</item>
     </string-array>
     <string-array name="wear_screen_face_values">
         <item>classic</item>
@@ -698,6 +700,8 @@
         <item>ribbon</item>
         <item>frame</item>
         <item>matejdro</item>
+        <item>now_playing</item>
+        <item>kitkat</item>
     </string-array>
 
     <string name="setting_wear_expressive_seek_mode">חיפוש אקספרסיבי</string>
@@ -2059,7 +2063,10 @@
         <item>לשאול בכל פעם</item>
     </string-array>
     <string name="setting_persistent_notification">נהל את ההתראה \"Svartifoss פעילה\"</string>
-    <string name="setting_persistent_notification_description">ההתראה בטלפון נעלמת כמה שניות אחרי השהיית ההפעלה או עצירתה. פותח את הגדרות Android של ההתראה הזו.</string>
+    <string name="setting_persistent_notification_description">פותח את הגדרות Android של ההתראה הזו.</string>
+    <string name="setting_playback_notification_duration">התראה בטלפון לאחר השהיה</string>
+    <string name="setting_close_controls_after_pause">סגירת הפקדים בתום הזמן</string>
+    <string name="setting_close_controls_after_pause_description">מפסיק את השירות בטלפון וסוגר את Svartifoss בשעון.</string>
     <string name="setting_notification_access">גישה להתראות מדיה</string>
     <string name="setting_notification_access_enabled">מותר · הקש כדי לבדוק את הגדרות Android</string>
     <string name="setting_notification_access_disabled">לא מותר · נדרש לפעולות מדיה בהתראות ולמסנני הפעלה אוטומטית</string>

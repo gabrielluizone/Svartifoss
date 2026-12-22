@@ -595,7 +595,7 @@
     <string name="stopped_controls">Playback မရှိချိန် ထိန်းချုပ်မှုများ</string>
     <string name="actions_menu">လုပ်ဆောင်ချက် menu</string>
     <string name="actions_intro">သင့်နာရီရှိ လုပ်ဆောင်ချက်မျက်နှာပြင်နှစ်ခုလုံးကို playback controls၊ apps သို့မဟုတ် သိမ်းထားသော track၊ album နှင့် playlists များဖြင့် ပြင်ဆင်ပါ။ Quick panel သည် သေးငယ်နေမည်ဖြစ်ပြီး အောက်ပါ menu တွင် ပိုရှည်သော အစဉ်လိုက်စာရင်းကို ထည့်နိုင်သည်။</string>
-    <string name="actions_quick_panel_section">Quick panel</string>
+    <string name="actions_quick_panel_section">အမြန်ထိန်းချုပ်မှုများ</string>
     <string name="actions_watch_menu_section">နာရီပေါ် menu</string>
     <plurals name="actions_list_summary">
         <item quantity="one">%1$d လုပ်ဆောင်ချက် · ပြင်ရန် နှိပ်ပါ · အစီအစဉ်ပြောင်းရန် ဖိဆွဲပါ</item>
@@ -1038,6 +1038,8 @@
         <item>Ribbon</item>
         <item>Frame</item>
         <item>MatejDro</item>
+        <item>@string/watch_theme_face_glance</item>
+        <item>@string/watch_theme_face_kitkat</item>
     </string-array>
     <string name="setting_wear_expressive_seek_mode">Expressive seek</string>
     <string name="setting_wear_expressive_seek_mode_description">Expressive face တွင် touch ဖြင့် track ကို မည်သို့ scrub လုပ်မည်။ Central ring သည် play button ပတ်လည် ring ကို ဆွဲနိုင်စေသည်။ Edge ring က Classic bezel ring ကိုလည်း ပြသည်။ None တွင် seek ကို rotary crown ဖြင့်သာ လုပ်နိုင်သည်။</string>
@@ -1952,7 +1954,7 @@
     <string name="setting_dynamic_accent_color_description">ဖွင့်ထားပါက accent အရောင် (SeekBar, active queue item) သည် လက်ရှိ album artwork ၏ အဓိကအရောင်နှင့် အလိုအလျောက် ကိုက်ညီမည်။</string>
     <string name="setting_desaturated_color">Saturation လျှော့ထားသောအရောင်</string>
     <string name="setting_desaturated_color_description">အသုံးပြုနေသော theme အလိုက် ဖတ်ရှုရလွယ်ကူမှုနှင့် contrast ကောင်းစေရန် ထုတ်ယူထားသောအရောင်၏ saturation နှင့် brightness ကို ချိန်ညှိသည်။</string>
-    <string name="queue_header">Playback queue</string>
+    <string name="queue_header">ဖွင့်ရန် တန်းစီထားသော သီချင်းများ</string>
     <string name="queue_unavailable">Queue မရနိုင်ပါ</string>
     <string name="setting_custom_accent_color">Accent အရောင်</string>
     <string name="setting_custom_accent_color_description">App interface အတွက် စိတ်ကြိုက် accent အရောင်ရွေးပါ</string>
@@ -2024,7 +2026,10 @@
         <item>အကြိမ်တိုင်းမေးပါ</item>
     </string-array>
     <string name="setting_persistent_notification">\"Svartifoss active\" notification ကို စီမံပါ</string>
-    <string name="setting_persistent_notification_description">ဖွင့်ထားသည်ကို ခေတ္တရပ်လျှင် သို့မဟုတ် ရပ်လိုက်လျှင် စက္ကန့်အနည်းငယ်အကြာတွင် ဖုန်းသတိပေးချက် ပျောက်သွားပါမည်။ ဤ notification ၏ Android settings ကိုဖွင့်သည်။</string>
+    <string name="setting_persistent_notification_description">ဤ notification ၏ Android settings ကိုဖွင့်သည်။</string>
+    <string name="setting_playback_notification_duration">ခေတ္တရပ်ပြီးနောက် ဖုန်းအသိပေးချက်</string>
+    <string name="setting_close_controls_after_pause">အချိန်ပြည့်လျှင် ထိန်းချုပ်မှုများကို ပိတ်ရန်</string>
+    <string name="setting_close_controls_after_pause_description">ဖုန်းရှိ ဝန်ဆောင်မှုကို ရပ်ပြီး နာရီရှိ Svartifoss ကို ပိတ်မည်။</string>
     <string name="setting_notification_access">Media notification access</string>
     <string name="setting_notification_access_enabled">ခွင့်ပြုပြီး · Android settings ပြန်စစ်ရန် နှိပ်ပါ</string>
     <string name="setting_notification_access_disabled">ခွင့်မပြု · notification media actions နှင့် automatic launch filters အတွက် လိုအပ်သည်</string>
@@ -2132,7 +2137,7 @@
     <string name="update_checking">Updates စစ်နေသည်\u2026</string>
     <string name="update_check_failed">Updates စစ်မရပါ။ Connection စစ်ပြီး ထပ်ကြိုးစားပါ။</string>
     <string name="update_available_line">Version အသစ်: %1$s (%2$s)</string>
-    <string name="update_prerelease_marker">(pre-release)</string>
+    <string name="update_prerelease_marker">(ကြိုတင်ထုတ်ဝေမှု)</string>
     <string name="update_up_to_date">သင်သည် နောက်ဆုံး version (%1$s) ကိုသုံးနေသည်</string>
     <string name="update_downloading">Download လုပ်နေသည်\u2026 %1$d%%</string>
     <string name="update_connecting_watch">နာရီနှင့် ချိတ်ဆက်နေသည်\u2026</string>

@@ -693,6 +693,8 @@ Kung nararanasan mo ito, maaari mong i-enable ang opsyong ito para tuluyang i-di
         <item>Ribbon</item>
         <item>Frame</item>
         <item>MatejDro</item>
+        <item>@string/watch_theme_face_glance</item>
+        <item>@string/watch_theme_face_kitkat</item>
     </string-array>
     <string-array name="wear_screen_face_values">
         <item>classic</item>
@@ -717,6 +719,8 @@ Kung nararanasan mo ito, maaari mong i-enable ang opsyong ito para tuluyang i-di
         <item>ribbon</item>
         <item>frame</item>
         <item>matejdro</item>
+        <item>now_playing</item>
+        <item>kitkat</item>
     </string-array>
 
     <string name="setting_wear_expressive_seek_mode">Expressive na seek</string>
@@ -2002,7 +2006,7 @@ Tuwing pina-vibrate ng Vibration Center ang relo, magpapakita ang Svartifoss ng 
     <string name="setting_desaturated_color">Desaturated na kulay</string>
     <string name="setting_desaturated_color_description">Ina-adjust ang saturation at brightness ng nakuhang kulay para matiyak ang mataas na readability at contrast ayon sa aktibong theme.</string>
 
-    <string name="queue_header">Queue ng playback</string>
+    <string name="queue_header">Mga nakapilang tugtugin</string>
     <string name="queue_unavailable">Hindi available ang queue</string>
 
     <string name="setting_custom_accent_color">Kulay ng accent</string>
@@ -2079,7 +2083,10 @@ Tuwing pina-vibrate ng Vibration Center ang relo, magpapakita ang Svartifoss ng 
         <item>Magtanong bawat pagkakataon</item>
     </string-array>
     <string name="setting_persistent_notification">Pamahalaan ang \"Aktibo ang Svartifoss\" notification</string>
-    <string name="setting_persistent_notification_description">Kusang nawawala ang notification sa telepono ilang segundo matapos mong i-pause o ihinto ang pag-play. Binubuksan ang Android settings ng notification na ito.</string>
+    <string name="setting_persistent_notification_description">Binubuksan ang Android settings ng notification na ito.</string>
+    <string name="setting_playback_notification_duration">Notification sa telepono pagkatapos mag-pause</string>
+    <string name="setting_close_controls_after_pause">Isara ang mga kontrol paglipas ng oras</string>
+    <string name="setting_close_controls_after_pause_description">Ihihinto ang serbisyo sa telepono at isasara ang Svartifoss sa relo.</string>
     <string name="setting_notification_access">Access sa media notification</string>
     <string name="setting_notification_access_enabled">Allowed · I-tap para tingnan ang Android settings</string>
     <string name="setting_notification_access_disabled">Not allowed · Kailangan para sa notification media actions at automatic launch filters</string>
@@ -2190,7 +2197,7 @@ Tuwing pina-vibrate ng Vibration Center ang relo, magpapakita ang Svartifoss ng 
     <string name="update_checking">Tinitingnan ang updates…</string>
     <string name="update_check_failed">Hindi matingnan ang updates. Tingnan ang koneksyon at subukan ulit.</string>
     <string name="update_available_line">Bagong bersyon: %1$s (%2$s)</string>
-    <string name="update_prerelease_marker">(pre-release)</string>
+    <string name="update_prerelease_marker">(paunang bersyon)</string>
     <string name="update_up_to_date">Nasa pinakabagong bersyon ka (%1$s)</string>
     <string name="update_downloading">Nagda-download… %1$d%%</string>
     <string name="update_connecting_watch">Kumokonekta sa relo…</string>

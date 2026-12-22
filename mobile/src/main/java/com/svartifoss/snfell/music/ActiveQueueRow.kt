@@ -2,7 +2,7 @@ package com.svartifoss.snfell.music
 
 /**
  * Which row of a queue is the track playing now, or -1 when it cannot be identified. The watch's
- * queue (through [MusicService.activeQueueIndex]) and the phone's queue window both ask this, so
+ * queue (through [com.svartifoss.snfell.actions.OpenPlaylistAction]) and the phone's queue window both ask this, so
  * the two mark the same row.
  *
  * Queue id first, title second, in that order for the reason `QueueScrollPolicy.activeRowIndex`

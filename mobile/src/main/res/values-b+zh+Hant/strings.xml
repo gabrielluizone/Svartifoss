@@ -670,6 +670,8 @@
         <item>Ribbon</item>
         <item>Frame</item>
         <item>MatejDro</item>
+        <item>@string/watch_theme_face_glance</item>
+        <item>@string/watch_theme_face_kitkat</item>
     </string-array>
     <string-array name="wear_screen_face_values">
         <item>classic</item>
@@ -694,6 +696,8 @@
         <item>ribbon</item>
         <item>frame</item>
         <item>matejdro</item>
+        <item>now_playing</item>
+        <item>kitkat</item>
     </string-array>
 
     <string name="setting_wear_expressive_seek_mode">表現式搜尋</string>
@@ -2053,7 +2057,10 @@
         <item>每次詢問</item>
     </string-array>
     <string name="setting_persistent_notification">管理「Svartifoss 使用中」通知</string>
-    <string name="setting_persistent_notification_description">暫停或停止播放幾秒後，手機通知會自動消失。 開啟此通知的 Android 設定。</string>
+    <string name="setting_persistent_notification_description">開啟此通知的 Android 設定。</string>
+    <string name="setting_playback_notification_duration">暫停後手機通知保留時間</string>
+    <string name="setting_close_controls_after_pause">時間到時關閉控制功能</string>
+    <string name="setting_close_controls_after_pause_description">停止手機上的服務並關閉手錶上的 Svartifoss。</string>
     <string name="setting_notification_access">媒體通知存取權</string>
     <string name="setting_notification_access_enabled">已允許 · 點按以檢視 Android 設定</string>
     <string name="setting_notification_access_disabled">未允許 · 通知媒體動作與自動啟動篩選器需要此權限</string>

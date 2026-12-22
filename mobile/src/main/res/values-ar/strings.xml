@@ -701,6 +701,8 @@ Svartifoss — أعمدة بازلت سوداء
         <item>Ribbon</item>
         <item>Frame</item>
         <item>MatejDro</item>
+        <item>@string/watch_theme_face_glance</item>
+        <item>@string/watch_theme_face_kitkat</item>
     </string-array>
     <string-array name="wear_screen_face_values">
         <item>classic</item>
@@ -725,6 +727,8 @@ Svartifoss — أعمدة بازلت سوداء
         <item>ribbon</item>
         <item>frame</item>
         <item>matejdro</item>
+        <item>now_playing</item>
+        <item>kitkat</item>
     </string-array>
 
     <string name="setting_wear_expressive_seek_mode">تنقل Expressive</string>
@@ -2091,7 +2095,10 @@ Svartifoss — أعمدة بازلت سوداء
         <item>السؤال في كل مرة</item>
     </string-array>
     <string name="setting_persistent_notification">إدارة إشعار \"Svartifoss نشط\"</string>
-    <string name="setting_persistent_notification_description">يختفي إشعار الهاتف بعد بضع ثوانٍ من إيقاف التشغيل مؤقتًا أو إنهائه. يفتح إعدادات Android لهذا الإشعار.</string>
+    <string name="setting_persistent_notification_description">يفتح إعدادات Android لهذا الإشعار.</string>
+    <string name="setting_playback_notification_duration">إشعار الهاتف بعد الإيقاف المؤقت</string>
+    <string name="setting_close_controls_after_pause">إغلاق عناصر التحكم عند انتهاء المهلة</string>
+    <string name="setting_close_controls_after_pause_description">يوقف الخدمة على الهاتف ويغلق Svartifoss على الساعة.</string>
     <string name="setting_notification_access">الوصول إلى إشعارات الوسائط</string>
     <string name="setting_notification_access_enabled">مسموح · انقر لمراجعة إعدادات Android</string>
     <string name="setting_notification_access_disabled">غير مسموح · مطلوب لإجراءات وسائط الإشعارات وفلاتر التشغيل التلقائي</string>

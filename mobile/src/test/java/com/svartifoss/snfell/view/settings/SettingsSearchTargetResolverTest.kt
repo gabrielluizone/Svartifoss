@@ -18,6 +18,10 @@ class SettingsSearchTargetResolverTest {
                         "dynamic_accent_color" to false)),
                 "dynamic_accent_color")
         assertRedirect(
+                resolve("close_controls_after_pause", strings = mapOf("playback_notification_duration" to "always")),
+                "playback_notification_duration")
+        assertDirect(resolve("close_controls_after_pause"))
+        assertRedirect(
                 resolve("notification_timeout", booleans = mapOf(
                         "enable_notification_popup" to false)),
                 "enable_notification_popup")

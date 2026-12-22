@@ -691,6 +691,8 @@ Bunu yaşıyorsanız ortam modunda çift tıklamaları tamamen devre dışı bı
         <item>Ribbon</item>
         <item>Frame</item>
         <item>MatejDro</item>
+        <item>@string/watch_theme_face_glance</item>
+        <item>@string/watch_theme_face_kitkat</item>
     </string-array>
     <string-array name="wear_screen_face_values">
         <item>classic</item>
@@ -715,6 +717,8 @@ Bunu yaşıyorsanız ortam modunda çift tıklamaları tamamen devre dışı bı
         <item>ribbon</item>
         <item>frame</item>
         <item>matejdro</item>
+        <item>now_playing</item>
+        <item>kitkat</item>
     </string-array>
 
     <string name="setting_wear_expressive_seek_mode">Etkileyici arama</string>
@@ -2076,7 +2080,10 @@ Vibration Center saati titrettiğinde Svartifoss bildirim metnini bir açılır 
         <item>Her seferinde sor</item>
     </string-array>
     <string name="setting_persistent_notification">“Svartifoss etkin” bildirimini yönet</string>
-    <string name="setting_persistent_notification_description">Oynatmayı duraklattıktan veya durdurduktan birkaç saniye sonra telefondaki bildirim kaybolur. Bu bildirimin Android ayarlarını açar.</string>
+    <string name="setting_persistent_notification_description">Bu bildirimin Android ayarlarını açar.</string>
+    <string name="setting_playback_notification_duration">Duraklatmadan sonra telefon bildirimi</string>
+    <string name="setting_close_controls_after_pause">Süre dolunca kontrolleri kapat</string>
+    <string name="setting_close_controls_after_pause_description">Telefondaki hizmeti durdurur ve saatte Svartifoss uygulamasını kapatır.</string>
     <string name="setting_notification_access">Medya bildirimi erişimi</string>
     <string name="setting_notification_access_enabled">İzin verildi · Android ayarlarını gözden geçirmek için dokunun</string>
     <string name="setting_notification_access_disabled">İzin verilmedi · Bildirim medya eylemleri ve otomatik başlatma filtreleri için gerekli</string>

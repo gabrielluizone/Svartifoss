@@ -670,6 +670,8 @@
         <item>Ribbon</item>
         <item>Frame</item>
         <item>MatejDro</item>
+        <item>@string/watch_theme_face_glance</item>
+        <item>@string/watch_theme_face_kitkat</item>
     </string-array>
     <string-array name="wear_screen_face_values">
         <item>classic</item>
@@ -694,6 +696,8 @@
         <item>ribbon</item>
         <item>frame</item>
         <item>matejdro</item>
+        <item>now_playing</item>
+        <item>kitkat</item>
     </string-array>
 
     <string name="setting_wear_expressive_seek_mode">표현형 탐색</string>
@@ -2053,7 +2057,10 @@
         <item>항상 묻기</item>
     </string-array>
     <string name="setting_persistent_notification">Svartifoss 활성 알림 관리</string>
-    <string name="setting_persistent_notification_description">재생을 일시중지하거나 중지하면 몇 초 후 휴대전화 알림이 사라집니다. 이 알림의 Android 설정을 엽니다.</string>
+    <string name="setting_persistent_notification_description">이 알림의 Android 설정을 엽니다.</string>
+    <string name="setting_playback_notification_duration">일시중지 후 휴대전화 알림 유지 시간</string>
+    <string name="setting_close_controls_after_pause">시간이 지나면 컨트롤 닫기</string>
+    <string name="setting_close_controls_after_pause_description">휴대전화의 서비스를 중지하고 시계에서 Svartifoss를 닫습니다.</string>
     <string name="setting_notification_access">미디어 알림 접근</string>
     <string name="setting_notification_access_enabled">허용됨 · 탭하여 Android 설정 확인</string>
     <string name="setting_notification_access_disabled">허용되지 않음 · 알림 미디어 동작 및 자동 실행 필터에 필요</string>

@@ -42,6 +42,7 @@ import com.svartifoss.snfell.update.UpdateGateway
 import com.svartifoss.snfell.config.WatchInfoProvider
 import com.svartifoss.snfell.config.WatchInfoWithIcons
 import com.svartifoss.snfell.music.MusicService
+import com.svartifoss.snfell.music.PlaybackNotificationPolicy
 import com.svartifoss.snfell.music.PlaylistShortcutStorage
 import com.svartifoss.snfell.music.QueueArtworkResolver
 import com.svartifoss.snfell.music.StreamingService
@@ -307,13 +308,6 @@ class MiscSettingsFragment : PreferenceFragmentCompatEx() {
                 true
             }
 
-        findPreference<ListPreference>(MiscPreferences.APP_ICON_STYLE.key)?.let { iconPref ->
-            // The Play artifact owns the paid/gradient distinction. Keeping the row in shared XML
-            // lets the settings/search contracts stay identical, while this gate ensures the
-            // free GitHub artifact never advertises a choice it cannot apply.
-            iconPref.isVisible = !UpdateGateway.SUPPORTS_SELF_UPDATE
-        }
-
         findPreference<ListPreference>("app_language")?.let { languagePref ->
             languagePref.summary = "%s"
             languagePref.onPreferenceChangeListener =
@@ -454,6 +448,27 @@ class MiscSettingsFragment : PreferenceFragmentCompatEx() {
                 }
                 true
             }
+
+        findPreference<ListPreference>(PlaybackNotificationPolicy.DURATION_KEY)?.let { duration ->
+            val close = findPreference<Preference>(PlaybackNotificationPolicy.CLOSE_KEY)
+            val options = linkedMapOf(
+                    "3" to getString(R.string.quick_summary_seek, "3"),
+                    "10" to getString(R.string.quick_summary_seek, "10"),
+                    "30" to getString(R.string.quick_summary_seek, "30"),
+                    "60" to getString(R.string.quick_summary_seek, "60"),
+                    "300" to getString(R.string.wear_paused_hold_5),
+                    "900" to getString(R.string.wear_paused_hold_15),
+                    "1800" to getString(R.string.wear_paused_hold_30),
+                    "3600" to getString(R.string.wear_paused_hold_60),
+                    PlaybackNotificationPolicy.ALWAYS to getString(R.string.quick_sheet_always))
+            duration.entries = options.values.toTypedArray()
+            duration.entryValues = options.keys.toTypedArray()
+            close?.isEnabled = duration.value != PlaybackNotificationPolicy.ALWAYS
+            duration.onPreferenceChangeListener = Preference.OnPreferenceChangeListener { _, value ->
+                close?.isEnabled = value != PlaybackNotificationPolicy.ALWAYS
+                true
+            }
+        }
 
         findPreference<Preference>("persistent_notification_settings")?.onPreferenceClickListener =
             Preference.OnPreferenceClickListener {

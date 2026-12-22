@@ -676,6 +676,8 @@
         <item>Ribbon</item>
         <item>Frame</item>
         <item>MatejDro</item>
+        <item>@string/watch_theme_face_glance</item>
+        <item>@string/watch_theme_face_kitkat</item>
     </string-array>
     <string-array name="wear_screen_face_values">
         <item>classic</item>
@@ -700,6 +702,8 @@
         <item>ribbon</item>
         <item>frame</item>
         <item>matejdro</item>
+        <item>now_playing</item>
+        <item>kitkat</item>
     </string-array>
 
     <string name="setting_wear_expressive_seek_mode">Expresívne posúvanie</string>
@@ -2062,7 +2066,10 @@
         <item>Vždy sa opýtať</item>
     </string-array>
     <string name="setting_persistent_notification">Spravovať upozornenie „Svartifoss aktívny“</string>
-    <string name="setting_persistent_notification_description">Upozornenie v telefóne zmizne niekoľko sekúnd po pozastavení alebo zastavení prehrávania. Otvorí nastavenia Androidu pre toto upozornenie.</string>
+    <string name="setting_persistent_notification_description">Otvorí nastavenia Androidu pre toto upozornenie.</string>
+    <string name="setting_playback_notification_duration">Upozornenie v telefóne po pozastavení</string>
+    <string name="setting_close_controls_after_pause">Po uplynutí času zavrieť ovládanie</string>
+    <string name="setting_close_controls_after_pause_description">Zastaví službu v telefóne a zavrie Svartifoss na hodinkách.</string>
     <string name="setting_notification_access">Prístup k mediálnym upozorneniam</string>
     <string name="setting_notification_access_enabled">Povolené · Klepnutím skontrolujte nastavenia Androidu</string>
     <string name="setting_notification_access_disabled">Nepovolené · Vyžaduje sa pre mediálne akcie v upozorneniach a filtre automatického spustenia</string>

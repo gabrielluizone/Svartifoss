@@ -676,6 +676,8 @@
         <item>Ribbon</item>
         <item>Frame</item>
         <item>MatejDro</item>
+        <item>@string/watch_theme_face_glance</item>
+        <item>@string/watch_theme_face_kitkat</item>
     </string-array>
     <string-array name="wear_screen_face_values">
         <item>classic</item>
@@ -700,6 +702,8 @@
         <item>ribbon</item>
         <item>frame</item>
         <item>matejdro</item>
+        <item>now_playing</item>
+        <item>kitkat</item>
     </string-array>
 
     <string name="setting_wear_expressive_seek_mode">Ekspresywne przewijanie</string>
@@ -2062,7 +2066,10 @@
         <item>Pytaj za każdym razem</item>
     </string-array>
     <string name="setting_persistent_notification">Zarządzaj powiadomieniem „Svartifoss aktywny”</string>
-    <string name="setting_persistent_notification_description">Powiadomienie na telefonie znika kilka sekund po wstrzymaniu lub zatrzymaniu odtwarzania. Otwiera ustawienia Androida dla tego powiadomienia.</string>
+    <string name="setting_persistent_notification_description">Otwiera ustawienia Androida dla tego powiadomienia.</string>
+    <string name="setting_playback_notification_duration">Powiadomienie na telefonie po wstrzymaniu</string>
+    <string name="setting_close_controls_after_pause">Zamknij sterowanie po upływie czasu</string>
+    <string name="setting_close_controls_after_pause_description">Zatrzymuje usługę na telefonie i zamyka Svartifoss na zegarku.</string>
     <string name="setting_notification_access">Dostęp do powiadomień multimediów</string>
     <string name="setting_notification_access_enabled">Dozwolone · Dotknij, aby sprawdzić ustawienia Androida</string>
     <string name="setting_notification_access_disabled">Niedozwolone · Wymagane do działań multimediów w powiadomieniach i filtrów automatycznego uruchamiania</string>

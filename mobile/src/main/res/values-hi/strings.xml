@@ -693,6 +693,8 @@ Svartifoss कभी भी आपके नोटिफ़िकेशन क�
         <item>Ribbon</item>
         <item>Frame</item>
         <item>MatejDro</item>
+        <item>@string/watch_theme_face_glance</item>
+        <item>@string/watch_theme_face_kitkat</item>
     </string-array>
     <string-array name="wear_screen_face_values">
         <item>classic</item>
@@ -717,6 +719,8 @@ Svartifoss कभी भी आपके नोटिफ़िकेशन क�
         <item>ribbon</item>
         <item>frame</item>
         <item>matejdro</item>
+        <item>now_playing</item>
+        <item>kitkat</item>
     </string-array>
 
     <string name="setting_wear_expressive_seek_mode">Expressive सीक</string>
@@ -2079,7 +2083,10 @@ Svartifoss कभी भी आपके नोटिफ़िकेशन क�
         <item>हर बार पूछें</item>
     </string-array>
     <string name="setting_persistent_notification">\"Svartifoss सक्रिय है\" नोटिफ़िकेशन प्रबंधित करें</string>
-    <string name="setting_persistent_notification_description">चलाना रोकने या थोड़ी देर के लिए पॉज़ करने के कुछ सेकंड बाद फ़ोन की सूचना हट जाती है। इस नोटिफ़िकेशन की Android सेटिंग खोलता है।</string>
+    <string name="setting_persistent_notification_description">इस नोटिफ़िकेशन की Android सेटिंग खोलता है।</string>
+    <string name="setting_playback_notification_duration">पॉज़ करने के बाद फ़ोन पर सूचना</string>
+    <string name="setting_close_controls_after_pause">समय पूरा होने पर कंट्रोल बंद करें</string>
+    <string name="setting_close_controls_after_pause_description">फ़ोन पर सेवा रोकता है और घड़ी पर Svartifoss बंद करता है।</string>
     <string name="setting_notification_access">मीडिया नोटिफ़िकेशन एक्सेस</string>
     <string name="setting_notification_access_enabled">अनुमति है · Android सेटिंग देखने के लिए टैप करें</string>
     <string name="setting_notification_access_disabled">अनुमति नहीं · नोटिफ़िकेशन मीडिया ऐक्शन और ऑटोमैटिक लॉन्च फ़िल्टर के लिए आवश्यक</string>

@@ -587,6 +587,8 @@
         <item>Ribbon</item>
         <item>Frame</item>
         <item>MatejDro</item>
+        <item>@string/watch_theme_face_glance</item>
+        <item>@string/watch_theme_face_kitkat</item>
     </string-array>
     <string-array name="wear_screen_face_values">
         <item>classic</item>
@@ -611,6 +613,8 @@
         <item>ribbon</item>
         <item>frame</item>
         <item>matejdro</item>
+        <item>now_playing</item>
+        <item>kitkat</item>
     </string-array>
 
     <string name="setting_wear_expressive_seek_mode">Expressive 快进</string>
@@ -1549,7 +1553,10 @@
     <string name="preview_chat_today">今天</string>
     <string name="quick_panel_link_summary">双击手表屏幕中央即可打开。点按此处可在「操作」中设置它的四个位置。</string>
     <string name="setting_persistent_notification">管理「Svartifoss 运行中」通知</string>
-    <string name="setting_persistent_notification_description">暂停或停止播放几秒后，手机通知会自动消失。 打开此通知的 Android 设置。</string>
+    <string name="setting_persistent_notification_description">打开此通知的 Android 设置。</string>
+    <string name="setting_playback_notification_duration">暂停后手机通知保留时间</string>
+    <string name="setting_close_controls_after_pause">到时关闭控制功能</string>
+    <string name="setting_close_controls_after_pause_description">停止手机上的服务并关闭手表上的 Svartifoss。</string>
     <string name="setting_queue_local_artwork">从你的资料库获取队列封面</string>
     <string name="setting_queue_local_artwork_denied">媒体访问权限被拒绝。请在 Android 设置中启用它以显示本地队列封面。</string>
     <string name="setting_queue_local_artwork_description">本地音乐播放器会以资料库引用的方式发布队列封面。请授予媒体访问权限，以便在手表队列中显示它们。此过程不涉及互联网访问。</string>

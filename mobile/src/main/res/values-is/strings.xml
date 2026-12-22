@@ -641,6 +641,8 @@
         <item>Ribbon</item>
         <item>Frame</item>
         <item>MatejDro</item>
+        <item>@string/watch_theme_face_glance</item>
+        <item>@string/watch_theme_face_kitkat</item>
     </string-array>
     <string-array name="wear_screen_face_values">
         <item>classic</item>
@@ -665,6 +667,8 @@
         <item>ribbon</item>
         <item>frame</item>
         <item>matejdro</item>
+        <item>now_playing</item>
+        <item>kitkat</item>
     </string-array>
 
     <string name="setting_wear_expressive_seek_mode">Expressive spólun</string>
@@ -2011,7 +2015,10 @@
         <item>Spyrja í hvert sinn</item>
     </string-array>
     <string name="setting_persistent_notification">Stjórna „Svartifoss virkur“-tilkynningunni</string>
-    <string name="setting_persistent_notification_description">Tilkynningin í símanum hverfur nokkrum sekúndum eftir að þú gerir hlé á spilun eða stöðvar hana. Opnar Android-stillingar þessarar tilkynningar.</string>
+    <string name="setting_persistent_notification_description">Opnar Android-stillingar þessarar tilkynningar.</string>
+    <string name="setting_playback_notification_duration">Tilkynning í síma eftir hlé</string>
+    <string name="setting_close_controls_after_pause">Loka stjórntækjum þegar tíminn er liðinn</string>
+    <string name="setting_close_controls_after_pause_description">Stöðvar þjónustuna í símanum og lokar Svartifoss á úrinu.</string>
     <string name="setting_notification_access">Aðgangur að miðlunartilkynningum</string>
     <string name="setting_notification_access_enabled">Leyft · Ýttu til að skoða Android-stillingar</string>
     <string name="setting_notification_access_disabled">Ekki leyft · Nauðsynlegt fyrir miðlunaraðgerðir tilkynninga og sjálfvirkar ræsisíur</string>

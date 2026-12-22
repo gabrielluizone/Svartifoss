@@ -94,14 +94,12 @@
             android:summary="%s"
             android:layout="@layout/pref_item" />
 
-        <!-- Only the Play build exposes this choice. GitHub keeps the original launcher icon;
-             MiscSettingsFragment hides this row there and the search index excludes it. The
-             dialog shows each style as the phone and watch icons it produces. -->
+        <!-- Each flavor supplies its own catalogue and default. -->
         <com.svartifoss.snfell.view.settings.AppIconStylePreference
             android:key="app_icon_style"
             android:icon="@drawable/ic_palette"
             android:title="@string/setting_app_icon_style"
-            android:defaultValue="gradient"
+            android:defaultValue="@string/app_icon_default"
             android:entries="@array/app_icon_style_entries"
             android:entryValues="@array/app_icon_style_values"
             android:summary="%s"
@@ -450,6 +448,23 @@
             android:summary="@string/setting_notification_access_disabled"
             android:layout="@layout/pref_item"
             android:widgetLayout="@layout/pref_widget_chevron" />
+
+        <ListPreference
+            android:key="playback_notification_duration"
+            android:icon="@drawable/ic_history"
+            android:title="@string/setting_playback_notification_duration"
+            android:defaultValue="3"
+            android:summary="%s"
+            android:layout="@layout/pref_item"
+            android:widgetLayout="@layout/pref_widget_chevron" />
+
+        <com.matejdro.wearutils.preferences.compat.SwitchPreferenceEx
+            android:key="close_controls_after_pause"
+            android:defaultValue="false"
+            android:icon="@drawable/ic_music_off"
+            android:title="@string/setting_close_controls_after_pause"
+            android:summary="@string/setting_close_controls_after_pause_description"
+            android:layout="@layout/pref_switch_item" />
 
         <Preference
             android:key="persistent_notification_settings"

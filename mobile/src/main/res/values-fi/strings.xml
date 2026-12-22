@@ -672,6 +672,8 @@
         <item>Ribbon</item>
         <item>Frame</item>
         <item>MatejDro</item>
+        <item>@string/watch_theme_face_glance</item>
+        <item>@string/watch_theme_face_kitkat</item>
     </string-array>
     <string-array name="wear_screen_face_values">
         <item>classic</item>
@@ -696,6 +698,8 @@
         <item>ribbon</item>
         <item>frame</item>
         <item>matejdro</item>
+        <item>now_playing</item>
+        <item>kitkat</item>
     </string-array>
 
     <string name="setting_wear_expressive_seek_mode">Ilmeikäs haku</string>
@@ -2056,7 +2060,10 @@
         <item>Kysy joka kerta</item>
     </string-array>
     <string name="setting_persistent_notification">Hallitse \"Svartifoss aktiivinen\" -ilmoitusta</string>
-    <string name="setting_persistent_notification_description">Puhelimen ilmoitus katoaa muutaman sekunnin kuluttua toiston keskeyttämisestä tai lopettamisesta. Avaa tämän ilmoituksen Android-asetukset.</string>
+    <string name="setting_persistent_notification_description">Avaa tämän ilmoituksen Android-asetukset.</string>
+    <string name="setting_playback_notification_duration">Puhelimen ilmoitus tauon jälkeen</string>
+    <string name="setting_close_controls_after_pause">Sulje säätimet ajan päätyttyä</string>
+    <string name="setting_close_controls_after_pause_description">Pysäyttää puhelimen palvelun ja sulkee Svartifossin kellossa.</string>
     <string name="setting_notification_access">Mediailmoitusten käyttöoikeus</string>
     <string name="setting_notification_access_enabled">Sallittu · Napauta tarkistaaksesi Android-asetukset</string>
     <string name="setting_notification_access_disabled">Ei sallittu · Tarvitaan ilmoitusten mediatoimintoihin ja automaattisiin käynnistyssuodattimiin</string>

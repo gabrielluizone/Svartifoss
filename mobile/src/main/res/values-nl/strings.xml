@@ -594,6 +594,8 @@
         <item>Ribbon</item>
         <item>Frame</item>
         <item>MatejDro</item>
+        <item>@string/watch_theme_face_glance</item>
+        <item>@string/watch_theme_face_kitkat</item>
     </string-array>
     <string-array name="wear_screen_face_values">
         <item>classic</item>
@@ -618,6 +620,8 @@
         <item>ribbon</item>
         <item>frame</item>
         <item>matejdro</item>
+        <item>now_playing</item>
+        <item>kitkat</item>
     </string-array>
 
     <string name="setting_wear_expressive_seek_mode">Expressive-zoeken</string>
@@ -1669,7 +1673,10 @@
     <string name="setting_queue_remote_artwork_short_description">Streamingapps (YouTube Music-clients, Echo Music…) publiceren wachtrijhoezen als links, geen afbeeldingen, dus dit downloadt en cachet ze. Zet uit om de wachtrij volledig offline te houden — die rijen tonen dan helemaal geen hoes.</string>
     <string name="setting_queue_remote_artwork_description">Streamingspelers publiceren wachtrijhoezen als links in plaats van afbeeldingen. Elke wordt eenmalig gedownload en op deze telefoon gecachet, om ze op de wachtrij van het horloge te tonen. Alleen de hoes-URL die de speler al publiceerde wordt opgevraagd — geen account of persoonlijke gegevens. Standaard aan; zet uit om de wachtrij volledig offline te houden.</string>
     <string name="setting_persistent_notification">De melding \"Svartifoss actief\" beheren</string>
-    <string name="setting_persistent_notification_description">De melding op je telefoon verdwijnt een paar seconden nadat je het afspelen pauzeert of stopt. Opent de Android-instellingen van deze melding.</string>
+    <string name="setting_persistent_notification_description">Opent de Android-instellingen van deze melding.</string>
+    <string name="setting_playback_notification_duration">Melding op telefoon na pauzeren</string>
+    <string name="setting_close_controls_after_pause">Bediening sluiten als de tijd om is</string>
+    <string name="setting_close_controls_after_pause_description">Stopt de service op de telefoon en sluit Svartifoss op het horloge.</string>
     <string name="update_install_notification_title">Svartifoss-update</string>
     <string name="update_install_notification_tap">Tik om de nieuwe versie te installeren</string>
     <string name="update_install_notification_failed">Installatie mislukt. Sta installaties van Svartifoss toe in Instellingen en probeer het opnieuw.</string>

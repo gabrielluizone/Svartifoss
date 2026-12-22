@@ -589,6 +589,8 @@
         <item>Ribbon</item>
         <item>Frame</item>
         <item>MatejDro</item>
+        <item>@string/watch_theme_face_glance</item>
+        <item>@string/watch_theme_face_kitkat</item>
     </string-array>
     <string-array name="wear_screen_face_values">
         <item>classic</item>
@@ -613,6 +615,8 @@
         <item>ribbon</item>
         <item>frame</item>
         <item>matejdro</item>
+        <item>now_playing</item>
+        <item>kitkat</item>
     </string-array>
 
     <string name="setting_wear_expressive_seek_mode">Ricerca Expressive</string>
@@ -1664,7 +1668,10 @@
     <string name="setting_queue_remote_artwork_short_description">Le app di streaming (client YouTube Music, Echo Music…) pubblicano le copertine della coda come link, non immagini, quindi questa opzione le scarica e le mette in cache. Disattivala per mantenere la coda completamente offline — quelle righe non mostreranno alcuna copertina.</string>
     <string name="setting_queue_remote_artwork_description">I lettori di streaming pubblicano le copertine della coda come link anziché immagini. Ognuna viene scaricata una sola volta e messa in cache su questo telefono, per mostrarle nella coda sull\'orologio. Viene richiesto solo l\'URL della copertina già pubblicato dal lettore — nessun account o dato personale. Attivo per impostazione predefinita; disattivalo per mantenere la coda completamente offline.</string>
     <string name="setting_persistent_notification">Gestisci la notifica \"Svartifoss attivo\"</string>
-    <string name="setting_persistent_notification_description">La notifica sul telefono scompare pochi secondi dopo la pausa o l’interruzione della riproduzione. Apre le impostazioni Android di questa notifica.</string>
+    <string name="setting_persistent_notification_description">Apre le impostazioni Android di questa notifica.</string>
+    <string name="setting_playback_notification_duration">Notifica sul telefono dopo la pausa</string>
+    <string name="setting_close_controls_after_pause">Chiudi i controlli allo scadere del tempo</string>
+    <string name="setting_close_controls_after_pause_description">Arresta il servizio sul telefono e chiude Svartifoss sull’orologio.</string>
     <string name="update_install_notification_title">Aggiornamento Svartifoss</string>
     <string name="update_install_notification_tap">Tocca per installare la nuova versione</string>
     <string name="update_install_notification_failed">Installazione non riuscita. Consenti le installazioni da Svartifoss nelle Impostazioni e riprova.</string>

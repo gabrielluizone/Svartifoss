@@ -670,6 +670,8 @@
         <item>Ribbon</item>
         <item>Frame</item>
         <item>MatejDro</item>
+        <item>@string/watch_theme_face_glance</item>
+        <item>@string/watch_theme_face_kitkat</item>
     </string-array>
     <string-array name="wear_screen_face_values">
         <item>classic</item>
@@ -694,6 +696,8 @@
         <item>ribbon</item>
         <item>frame</item>
         <item>matejdro</item>
+        <item>now_playing</item>
+        <item>kitkat</item>
     </string-array>
 
     <string name="setting_wear_expressive_seek_mode">การเลื่อนตำแหน่งแบบเอ็กซ์เพรสซีฟ</string>
@@ -2053,7 +2057,10 @@
         <item>ถามทุกครั้ง</item>
     </string-array>
     <string name="setting_persistent_notification">จัดการการแจ้งเตือน \"Svartifoss ทำงานอยู่\"</string>
-    <string name="setting_persistent_notification_description">การแจ้งเตือนในโทรศัพท์จะหายไปไม่กี่วินาทีหลังจากหยุดเล่นชั่วคราวหรือหยุดเล่น เปิดการตั้งค่า Android ของการแจ้งเตือนนี้</string>
+    <string name="setting_persistent_notification_description">เปิดการตั้งค่า Android ของการแจ้งเตือนนี้</string>
+    <string name="setting_playback_notification_duration">การแจ้งเตือนบนโทรศัพท์หลังหยุดชั่วคราว</string>
+    <string name="setting_close_controls_after_pause">ปิดส่วนควบคุมเมื่อหมดเวลา</string>
+    <string name="setting_close_controls_after_pause_description">หยุดบริการบนโทรศัพท์และปิด Svartifoss บนนาฬิกา</string>
     <string name="setting_notification_access">การเข้าถึงการแจ้งเตือนสื่อ</string>
     <string name="setting_notification_access_enabled">อนุญาตแล้ว · แตะเพื่อตรวจสอบการตั้งค่า Android</string>
     <string name="setting_notification_access_disabled">ไม่ได้รับอนุญาต · จำเป็นสำหรับการทำงานสื่อในการแจ้งเตือนและตัวกรองเปิดอัตโนมัติ</string>

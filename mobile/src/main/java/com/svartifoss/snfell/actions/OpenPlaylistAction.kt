@@ -19,6 +19,7 @@ import com.svartifoss.snfell.common.CustomLists
 import com.svartifoss.snfell.common.QueueEntry
 import com.svartifoss.snfell.common.QueuePaging
 import com.svartifoss.snfell.common.QueueShortcutLink
+import com.svartifoss.snfell.music.ActiveQueueRow
 import com.svartifoss.snfell.music.MusicService
 import com.svartifoss.snfell.music.QueueArtworkResolver
 import com.svartifoss.snfell.music.WatchImageCodec
@@ -60,6 +61,9 @@ class OpenPlaylistAction : SelectableAction {
      */
     var entryLimit: Int = DEFAULT_QUEUE_PAGE_SIZE
 
+    /** The debounced track-change publication also supplies the shade and adjacent covers. */
+    internal var refreshPreviews: Boolean = false
+
     override fun retrieveTitle(): String = context.getString(R.string.open_playlist_menu)
     override val defaultIcon: Drawable
         get() = AppCompatResources.getDrawable(context, com.svartifoss.snfell.common.R.drawable.action_open_playlist)!!
@@ -85,7 +89,16 @@ class OpenPlaylistAction : SelectableAction {
             // Queue id first, title second, and in that order for the reason
             // QueueScrollPolicy.activeRowIndex documents: the id is exact where it exists, and the
             // title is the only thing left for the many players that never publish one.
-            val activeIndex = fullQueue?.let(service::activeQueueIndex) ?: -1
+            val playingTitle = if (fullQueue != null) service.currentMediaController?.metadata
+                    ?.getString(MediaMetadata.METADATA_KEY_TITLE) else null
+            val activeIndex = if (fullQueue == null) -1 else ActiveQueueRow.index(
+                    queueIds = fullQueue.map { it.queueId },
+                    titles = fullQueue.map { it.description.title?.toString() },
+                    activeQueueId = playingQueueId,
+                    playingTitle = playingTitle)
+            if (action.refreshPreviews) {
+                service.refreshQueuePreviews(fullQueue, activeIndex, playingTitle)
+            }
 
             val window = QueuePaging.window(action.entryLimit, activeIndex, fullQueue?.size ?: 0)
             val playlist = fullQueue?.subList(window.start, window.endExclusive)
@@ -219,7 +232,7 @@ class OpenPlaylistAction : SelectableAction {
                 protoDataBuilder.queueSize = fullQueue.size
             }
 
-            val activeQueueItemId = service.currentMediaController?.playbackState?.activeQueueItemId
+            val activeQueueItemId = playingQueueId
             if (listId == CustomLists.PLAYLIST &&
                     activeQueueItemId != null &&
                     activeQueueItemId != android.media.session.MediaSession.QueueItem.UNKNOWN_ID.toLong()

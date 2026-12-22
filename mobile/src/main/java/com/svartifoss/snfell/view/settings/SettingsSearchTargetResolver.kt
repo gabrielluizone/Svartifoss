@@ -1,5 +1,7 @@
 package com.svartifoss.snfell.view.settings
 
+import com.svartifoss.snfell.music.PlaybackNotificationPolicy
+
 /**
  * Keeps Settings Search actionable when a result is disabled by another preference.
  *
@@ -20,6 +22,9 @@ internal object SettingsSearchTargetResolver {
                     !readBoolean("update_check_enabled", true) -> "update_check_enabled"
             key == "desaturated_color" &&
                     !readBoolean("dynamic_accent_color", true) -> "dynamic_accent_color"
+            key == PlaybackNotificationPolicy.CLOSE_KEY &&
+                    readString(PlaybackNotificationPolicy.DURATION_KEY, PlaybackNotificationPolicy.DEFAULT) ==
+                    PlaybackNotificationPolicy.ALWAYS -> PlaybackNotificationPolicy.DURATION_KEY
             key == "notification_timeout" &&
                     !readBoolean("enable_notification_popup", false) ->
                 "enable_notification_popup"

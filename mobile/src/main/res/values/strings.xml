@@ -24,6 +24,7 @@
     <string name="app_icon_style_coral">Coral</string>
     <string name="app_icon_style_ocean">Ocean</string>
     <string name="app_icon_style_violet">Violet</string>
+    <string name="app_icon_style_kitkat" translatable="false">KitKat · Android 4.4.4</string>
 
     <!-- Developer mode -->
     <string name="category_developer">Developer</string>
@@ -935,6 +936,8 @@
         <item>Ribbon</item>
         <item>Frame</item>
         <item>MatejDro</item>
+        <item>@string/watch_theme_face_glance</item>
+        <item>@string/watch_theme_face_kitkat</item>
     </string-array>
     <string-array name="wear_screen_face_values">
         <item>classic</item>
@@ -959,6 +962,8 @@
         <item>ribbon</item>
         <item>frame</item>
         <item>matejdro</item>
+        <item>now_playing</item>
+        <item>kitkat</item>
     </string-array>
 
     <string name="setting_wear_expressive_seek_mode">Expressive seek</string>
@@ -1587,7 +1592,7 @@
     </string-array>
 
     <string name="setting_wear_paused_hold">Watch face shortcut after pausing</string>
-    <string name="setting_wear_paused_hold_description">Choose how long the shortcut stays on your watch face. The phone notification hides automatically.</string>
+    <string name="setting_wear_paused_hold_description">Choose how long the shortcut stays on your watch face.</string>
     <string name="wear_paused_hold_off">Don\'t keep it</string>
     <string name="wear_paused_hold_5">5 minutes</string>
     <string name="wear_paused_hold_15">15 minutes</string>
@@ -2665,6 +2670,7 @@
         <item>@string/app_icon_style_coral</item>
         <item>@string/app_icon_style_ocean</item>
         <item>@string/app_icon_style_violet</item>
+        <item>@string/app_icon_style_kitkat</item>
     </string-array>
 
     <string-array name="auto_start_modes_keys">
@@ -2801,7 +2807,10 @@
     <string name="streaming_app_routes_picker_description">Apps that can open the link, plus installed media players, are shown.</string>
     <string name="streaming_route_automatic">Automatic (detected app)</string>
     <string name="setting_persistent_notification">Playback notification on phone</string>
-    <string name="setting_persistent_notification_description">Hides a few seconds after playback pauses or stops. Tap to adjust sound and lock screen visibility in Android.</string>
+    <string name="setting_persistent_notification_description">Tap to adjust sound and lock screen visibility in Android.</string>
+    <string name="setting_playback_notification_duration">Phone notification after pausing</string>
+    <string name="setting_close_controls_after_pause">Close controls when time is up</string>
+    <string name="setting_close_controls_after_pause_description">Stop the phone service and close Svartifoss on the watch.</string>
     <string name="setting_notification_access">Media notification access</string>
     <string name="setting_notification_access_enabled">Allowed · Tap to review Android settings</string>
     <string name="setting_notification_access_disabled">Not allowed · Required for notification media actions and automatic launch filters</string>

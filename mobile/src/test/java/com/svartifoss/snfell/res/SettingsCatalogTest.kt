@@ -54,6 +54,17 @@ class SettingsCatalogTest {
     }
 
     @Test
+    fun tappingAppsJumpsDirectlyToTheNotificationControls() {
+        val relative = "src/main/java/com/svartifoss/snfell/view/settings/SettingsHomeFragment.kt"
+        val source = listOf(File(relative), File("mobile/$relative")).first { it.isFile }.readText()
+        val mediator = source.substringAfter("TabLayoutMediator(").substringBefore(") { tab")
+                .replace(Regex("""/\*.*?\*/"""), "").filterNot { it.isWhitespace() }
+        assertTrue("Smooth scrolling through intervening pages can land on Data & support",
+                mediator.endsWith("binding.settingsPager,true,false"))
+        assertTrue("cat_system_access" in SettingsCatalog.SETTINGS_SECTIONS.getValue("apps"))
+    }
+
+    @Test
     fun everySettingsCategoryIsAccountedFor() =
             assertCatalogMatchesXml(
                     xml = "settings.xml",

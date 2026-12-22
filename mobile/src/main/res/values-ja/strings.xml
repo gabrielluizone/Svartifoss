@@ -670,6 +670,8 @@
         <item>Ribbon</item>
         <item>Frame</item>
         <item>MatejDro</item>
+        <item>@string/watch_theme_face_glance</item>
+        <item>@string/watch_theme_face_kitkat</item>
     </string-array>
     <string-array name="wear_screen_face_values">
         <item>classic</item>
@@ -694,6 +696,8 @@
         <item>ribbon</item>
         <item>frame</item>
         <item>matejdro</item>
+        <item>now_playing</item>
+        <item>kitkat</item>
     </string-array>
 
     <string name="setting_wear_expressive_seek_mode">表現豊かなシーク</string>
@@ -2053,7 +2057,10 @@
         <item>毎回確認</item>
     </string-array>
     <string name="setting_persistent_notification">「Svartifoss がアクティブ」通知を管理</string>
-    <string name="setting_persistent_notification_description">再生を一時停止または停止すると、数秒後にスマートフォンの通知が消えます。 この通知の Android 設定を開きます。</string>
+    <string name="setting_persistent_notification_description">この通知の Android 設定を開きます。</string>
+    <string name="setting_playback_notification_duration">一時停止後のスマートフォンの通知</string>
+    <string name="setting_close_controls_after_pause">時間が経過したら操作を終了</string>
+    <string name="setting_close_controls_after_pause_description">スマートフォンのサービスを停止し、時計の Svartifoss を閉じます。</string>
     <string name="setting_notification_access">メディア通知へのアクセス</string>
     <string name="setting_notification_access_enabled">許可済み · タップして Android 設定を確認</string>
     <string name="setting_notification_access_disabled">未許可 · 通知内のメディアアクションと自動起動フィルターに必要です</string>

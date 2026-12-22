@@ -674,6 +674,8 @@
         <item>Ribbon</item>
         <item>Frame</item>
         <item>MatejDro</item>
+        <item>@string/watch_theme_face_glance</item>
+        <item>@string/watch_theme_face_kitkat</item>
     </string-array>
     <string-array name="wear_screen_face_values">
         <item>classic</item>
@@ -698,6 +700,8 @@
         <item>ribbon</item>
         <item>frame</item>
         <item>matejdro</item>
+        <item>now_playing</item>
+        <item>kitkat</item>
     </string-array>
 
     <string name="setting_wear_expressive_seek_mode">Ekspresivno premotavanje</string>
@@ -2059,7 +2063,10 @@
         <item>Pitaj svaki put</item>
     </string-array>
     <string name="setting_persistent_notification">Upravljaj obaviješću „Svartifoss je aktivan“</string>
-    <string name="setting_persistent_notification_description">Obavijest na telefonu nestaje nekoliko sekundi nakon pauziranja ili zaustavljanja reprodukcije. Otvara Android postavke za ovu obavijest.</string>
+    <string name="setting_persistent_notification_description">Otvara Android postavke za ovu obavijest.</string>
+    <string name="setting_playback_notification_duration">Obavijest na telefonu nakon pauze</string>
+    <string name="setting_close_controls_after_pause">Zatvori kontrole kad vrijeme istekne</string>
+    <string name="setting_close_controls_after_pause_description">Zaustavlja uslugu na telefonu i zatvara Svartifoss na satu.</string>
     <string name="setting_notification_access">Pristup medijskim obavijestima</string>
     <string name="setting_notification_access_enabled">Dopušteno · Dodirnite za pregled Android postavki</string>
     <string name="setting_notification_access_disabled">Nije dopušteno · Potrebno za medijske radnje u obavijestima i filtre automatskog pokretanja</string>

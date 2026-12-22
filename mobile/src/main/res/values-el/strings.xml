@@ -589,6 +589,8 @@
         <item>Ribbon</item>
         <item>Frame</item>
         <item>MatejDro</item>
+        <item>@string/watch_theme_face_glance</item>
+        <item>@string/watch_theme_face_kitkat</item>
     </string-array>
     <string-array name="wear_screen_face_values">
         <item>classic</item>
@@ -613,6 +615,8 @@
         <item>ribbon</item>
         <item>frame</item>
         <item>matejdro</item>
+        <item>now_playing</item>
+        <item>kitkat</item>
     </string-array>
 
     <string name="setting_wear_expressive_seek_mode">Αναζήτηση Expressive</string>
@@ -1664,7 +1668,10 @@
     <string name="setting_queue_remote_artwork_short_description">Οι εφαρμογές ροής (πελάτες YouTube Music, Echo Music…) δημοσιεύουν εξώφυλλα ουράς ως συνδέσμους, όχι εικόνες, οπότε αυτό τα κατεβάζει και τα αποθηκεύει προσωρινά. Απενεργοποιήστε το για να διατηρήσετε την ουρά εντελώς εκτός σύνδεσης — τότε αυτές οι γραμμές δεν θα εμφανίζουν κανένα εξώφυλλο.</string>
     <string name="setting_queue_remote_artwork_description">Οι εφαρμογές αναπαραγωγής ροής δημοσιεύουν εξώφυλλα ουράς ως συνδέσμους αντί για εικόνες. Κάθε ένα κατεβαίνει μία φορά και αποθηκεύεται προσωρινά σε αυτό το τηλέφωνο, για εμφάνιση στην ουρά του ρολογιού. Ζητείται μόνο η διεύθυνση URL του εξωφύλλου που έχει ήδη δημοσιεύσει η εφαρμογή — χωρίς λογαριασμό ή προσωπικά δεδομένα. Ενεργό από προεπιλογή· απενεργοποιήστε το για να διατηρήσετε την ουρά εντελώς εκτός σύνδεσης.</string>
     <string name="setting_persistent_notification">Διαχείριση της ειδοποίησης «Το Svartifoss είναι ενεργό»</string>
-    <string name="setting_persistent_notification_description">Η ειδοποίηση στο τηλέφωνο εξαφανίζεται λίγα δευτερόλεπτα μετά την παύση ή τη διακοπή της αναπαραγωγής. Ανοίγει τις ρυθμίσεις Android αυτής της ειδοποίησης.</string>
+    <string name="setting_persistent_notification_description">Ανοίγει τις ρυθμίσεις Android αυτής της ειδοποίησης.</string>
+    <string name="setting_playback_notification_duration">Ειδοποίηση στο τηλέφωνο μετά την παύση</string>
+    <string name="setting_close_controls_after_pause">Κλείσιμο στοιχείων ελέγχου όταν λήξει ο χρόνος</string>
+    <string name="setting_close_controls_after_pause_description">Σταματά την υπηρεσία στο τηλέφωνο και κλείνει το Svartifoss στο ρολόι.</string>
     <string name="update_install_notification_title">Ενημέρωση Svartifoss</string>
     <string name="update_install_notification_tap">Πατήστε για εγκατάσταση της νέας έκδοσης</string>
     <string name="update_install_notification_failed">Η εγκατάσταση απέτυχε. Επιτρέψτε εγκαταστάσεις από το Svartifoss στις Ρυθμίσεις και δοκιμάστε ξανά.</string>

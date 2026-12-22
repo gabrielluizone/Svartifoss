@@ -442,7 +442,10 @@ class MusicService : LifecycleService(), MessageClient.OnMessageReceivedListener
 
     private val quickActionsPreferenceChanged =
             SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
-        if (key == MiscPreferences.WEAR_QUICK_PANEL_SOURCE.key) {
+        if (key == PlaybackNotificationPolicy.DURATION_KEY || key == PlaybackNotificationPolicy.CLOSE_KEY ||
+                key == null) {
+            notificationLifetime.configure(notificationPolicy())
+        } else if (key == MiscPreferences.WEAR_QUICK_PANEL_SOURCE.key) {
             queueRefreshHandler.post {
                 // The notification listener is also used by auto-start, so this central helper
                 // decides whether changing either consumer should bind or unbind it.
@@ -517,8 +520,17 @@ class MusicService : LifecycleService(), MessageClient.OnMessageReceivedListener
     /** The large icon last posted, compared alongside [shownNotificationContent]. */
     private var shownNotificationCover: Bitmap? = null
 
+    private fun notificationPolicy() = PlaybackNotificationPolicy.fromPreferences(
+            preferences.getString(PlaybackNotificationPolicy.DURATION_KEY, null),
+            preferences.getBoolean(PlaybackNotificationPolicy.CLOSE_KEY, false))
+
     private val notificationLifetime by lazy {
-        PlaybackNotificationLifetime(lifecycleScope, ::postForegroundNotification, ::removeServiceNotifications)
+        PlaybackNotificationLifetime(lifecycleScope, ::postForegroundNotification, ::removeServiceNotifications,
+                stopService = { closeWatch ->
+                    if (closeWatch) notifyWatchOfShutdown(force = false)
+                    stopSelf()
+                },
+                policy = notificationPolicy())
     }
 
     /**
@@ -615,22 +627,6 @@ class MusicService : LifecycleService(), MessageClient.OnMessageReceivedListener
     }
 
     private var startedFromWatch = false
-
-    /**
-     * Set when the watch app closed while a session was still playing, so this service outlives
-     * it until the music itself stops.
-     *
-     * This service exists to serve the watch and normally stops the moment the watch app closes.
-     * The cost of that showed up as "the watch controls do nothing until I unlock my phone":
-     * getting it back requires a *foreground*-service start, which Android 12+ refuses from a
-     * fully backgrounded app - the ordinary state of a locked phone - and the command that
-     * triggered the start is then dropped rather than run late. Staying alive for as long as
-     * there is music to control means the press has somewhere to land.
-     *
-     * Deliberately tied to playback rather than simply not stopping: a service that only the
-     * watch can dismiss would keep its notification up until the user noticed and stopped it.
-     */
-    private var heldForPlaybackAfterWatchClosed = false
 
     // Reference-keyed cache of the last art serialized for the watch. State-only changes
     // (volume, seek, play/pause) reuse the bytes instead of re-encoding the same cover on
@@ -981,7 +977,7 @@ class MusicService : LifecycleService(), MessageClient.OnMessageReceivedListener
      * cannot bring the notification back for a service that is going away.
      */
     private fun refreshPersistentNotification() {
-        if (!notificationLifetime.visible || notificationState?.playing != true) return
+        if (!notificationLifetime.visible) return
         val content = currentNotificationContent()
         if (content == shownNotificationContent && coverFor(content) === shownNotificationCover) return
         postForegroundNotification()
@@ -996,22 +992,23 @@ class MusicService : LifecycleService(), MessageClient.OnMessageReceivedListener
      * decides whether to show it, so turning shuffle off reveals the next track at once instead of
      * waiting for the following track change.
      */
-    private fun refreshUpNextForNotification() {
-        val controller = currentMediaController
-        val queue = resolvePlaybackQueue()
+    private fun refreshUpNextForNotification(
+            queue: List<android.media.session.MediaSession.QueueItem>?,
+            active: Int,
+            playingTitle: String?
+    ) {
         upNextReading = null
         queuePlace = null
         var nextDescription: android.media.MediaDescription? = null
-        if (controller != null && queue != null) {
-            val active = activeQueueIndex(queue)
+        if (queue != null) {
             queuePlace = QueuePlace.of(
-                    playingTitle = controller.metadata?.getString(MediaMetadata.METADATA_KEY_TITLE),
+                    playingTitle = playingTitle,
                     index = active,
                     size = queue.size)
             val next = if (active >= 0) queue.getOrNull(active + 1)?.description else null
             if (next != null) {
                 upNextReading = UpNextReading.of(
-                        playingTitle = controller.metadata?.getString(MediaMetadata.METADATA_KEY_TITLE),
+                        playingTitle = playingTitle,
                         nextTitle = next.title?.toString(),
                         nextArtist = next.subtitle?.toString())
                 nextDescription = next
@@ -1245,6 +1242,7 @@ class MusicService : LifecycleService(), MessageClient.OnMessageReceivedListener
                 currentMediaController = null
                 notificationState = null
                 notificationLifetime.playbackChanged(false)
+                refreshPersistentNotification()
                 transmitError(it.message ?: "")
 
                 if (it.message == getString(R.string.error_notification_access)) {
@@ -1394,8 +1392,7 @@ class MusicService : LifecycleService(), MessageClient.OnMessageReceivedListener
     }
 
     /** What may be keeping [controller]'s playback from being heard - see [PhoneAudioBlock]. */
-    private fun phoneAudioBlock(controller: MediaController): PhoneAudioBlock {
-        val info = controller.playbackInfo
+    private fun phoneAudioBlock(info: MediaController.PlaybackInfo?): PhoneAudioBlock {
         val local = info == null || info.playbackType == MediaController.PlaybackInfo.PLAYBACK_TYPE_LOCAL
         if (!local) return PhoneAudioBlock.NONE
         val audioManager = getSystemService(Context.AUDIO_SERVICE) as? AudioManager
@@ -1415,7 +1412,7 @@ class MusicService : LifecycleService(), MessageClient.OnMessageReceivedListener
     private val interruptionFilterReceiver = object : android.content.BroadcastReceiver() {
         override fun onReceive(context: Context, intent: Intent) {
             val controller = currentMediaController ?: return
-            if (phoneAudioBlock(controller).code != previousMusicState?.audioBlock) {
+            if (phoneAudioBlock(controller.playbackInfo).code != previousMusicState?.audioBlock) {
                 buildMusicStateAndTransmit(controller, "Do Not Disturb changed")
             }
         }
@@ -1510,10 +1507,11 @@ class MusicService : LifecycleService(), MessageClient.OnMessageReceivedListener
     private fun livePositionMs(controller: MediaController): Long? {
         val playbackState = controller.playbackState ?: return null
         val now = android.os.SystemClock.elapsedRealtime()
-        val sample = positionSampleFor(controller, playbackState, now) ?: return null
+        val meta = controller.metadata
+        val sample = positionSampleFor(controller, playbackState, meta, now) ?: return null
         return PlaybackPositionEstimate.positionAtMs(
                 positionMs = sample.positionMs,
-                durationMs = durationOf(controller),
+                durationMs = meta?.getLong(MediaMetadata.METADATA_KEY_DURATION)?.coerceAtLeast(0L) ?: 0L,
                 playing = playbackState.isPlaying(),
                 playbackSpeed = playbackState.playbackSpeed,
                 elapsedSinceSampleMs = now - sample.sampledAtRealtimeMs)
@@ -1527,14 +1525,15 @@ class MusicService : LifecycleService(), MessageClient.OnMessageReceivedListener
     private fun positionSampleFor(
             controller: MediaController,
             playbackState: PlaybackState,
+            meta: MediaMetadata?,
             nowRealtimeMs: Long
     ): PlaybackPositionEstimate.PositionSample? {
-        val measured = positionStateOf(controller, playbackState) ?: return null
+        val measured = positionStateOf(controller, playbackState, meta) ?: return null
         return PlaybackPositionEstimate.reportableSample(
                 positionMs = measured.position,
                 sampleRealtimeMs = measured.lastPositionUpdateTime,
                 trackFirstSeenRealtimeMs = trackFirstSeenRealtimeMs,
-                pendingSeek = pendingSeekFor(controller),
+                pendingSeek = pendingSeekFor(controller, meta),
                 nowRealtimeMs = nowRealtimeMs)
     }
 
@@ -1549,8 +1548,11 @@ class MusicService : LifecycleService(), MessageClient.OnMessageReceivedListener
      * which has the real position and the time it was real; the rest of the decision is
      * [PlaybackPositionEstimate.positionSourceFor], which is where the reasoning lives.
      */
-    private fun positionStateOf(controller: MediaController, reported: PlaybackState): PlaybackState? {
-        val meta = controller.metadata
+    private fun positionStateOf(
+            controller: MediaController,
+            reported: PlaybackState,
+            meta: MediaMetadata?
+    ): PlaybackState? {
         val published = mediaSessionProvider.publishedPlaybackState(controller)
         return when (PlaybackPositionEstimate.positionSourceFor(
                 frameworkExtrapolates = reported.state == PlaybackState.STATE_PLAYING ||
@@ -1568,10 +1570,10 @@ class MusicService : LifecycleService(), MessageClient.OnMessageReceivedListener
     }
 
     /** [pendingSeek], only while [controller] is still the session and on the track it was made on. */
-    private fun pendingSeekFor(controller: MediaController): PlaybackPositionEstimate.PendingSeek? {
+    private fun pendingSeekFor(controller: MediaController, meta: MediaMetadata?): PlaybackPositionEstimate.PendingSeek? {
         val seek = pendingSeek ?: return null
         if (pendingSeekSession != controller.sessionToken ||
-                pendingSeekTrackKey != trackKeyOf(controller.metadata)) {
+                pendingSeekTrackKey != trackKeyOf(meta)) {
             return null
         }
         return seek
@@ -1594,8 +1596,8 @@ class MusicService : LifecycleService(), MessageClient.OnMessageReceivedListener
      * track is readable. The position is dated back by the state's own age, so the reading is
      * true at the moment it names - see [EndOfTrackSleep.Playback.positionAt].
      */
-    private fun sleepTimerReadingOf(controller: MediaController?, state: MusicState): EndOfTrackSleep.Playback? {
-        val meta = controller?.metadata ?: return null
+    private fun sleepTimerReadingOf(meta: MediaMetadata?, state: MusicState): EndOfTrackSleep.Playback? {
+        if (meta == null) return null
         val now = android.os.SystemClock.elapsedRealtime()
         return EndOfTrackSleep.Playback(
                 trackKey = trackKeyOf(meta),
@@ -1891,6 +1893,9 @@ class MusicService : LifecycleService(), MessageClient.OnMessageReceivedListener
 
         musicStateBuilder.time = System.currentTimeMillis().toInt()
 
+        // Each binder read of metadata can unparcel a new cover. Share this reading across
+        // the position estimate, pending seek, sleep timer and artwork for this state only.
+        val meta = mediaController?.metadata
         if (mediaController == null) {
             musicStateBuilder.playing = false
         } else {
@@ -1898,7 +1903,6 @@ class MusicService : LifecycleService(), MessageClient.OnMessageReceivedListener
 
             musicStateBuilder.playing = playbackState?.isPlaying() == true
 
-            val meta = mediaController.metadata
             applicationLabel(mediaController.packageName).takeIf { it.isNotBlank() }?.let {
                 musicStateBuilder.sourceAppName = it
             }
@@ -2004,7 +2008,7 @@ class MusicService : LifecycleService(), MessageClient.OnMessageReceivedListener
                 // one leave the watch counting 2:31 upwards to 4:00. Right after a seek this
                 // service issued, the sample can likewise still describe where playback was before
                 // it. positionSampleFor answers both - see PlaybackPositionEstimate.reportableSample.
-                val sample = positionSampleFor(mediaController, playbackState, elapsedRealtimeNow)
+                val sample = positionSampleFor(mediaController, playbackState, meta, elapsedRealtimeNow)
                         ?: PlaybackPositionEstimate.PositionSample(0L, elapsedRealtimeNow)
                 val sampleAgeMs = (elapsedRealtimeNow - sample.sampledAtRealtimeMs).coerceAtLeast(0L)
 
@@ -2119,15 +2123,16 @@ class MusicService : LifecycleService(), MessageClient.OnMessageReceivedListener
             musicStateBuilder.repeatMode = repeatModeCode(
                     compatController?.repeatMode ?: PlaybackStateCompat.REPEAT_MODE_INVALID)
 
-            currentVolume = mediaController.playbackInfo?.currentVolume ?: 0
+            val info = mediaController.playbackInfo
+            currentVolume = info?.currentVolume ?: 0
 
             // Guard the divide-by-zero: a null playbackInfo (or a session reporting maxVolume 0)
             // otherwise made this NaN, which propagated to the watch's volume bar.
-            val maxVolume = mediaController.playbackInfo?.maxVolume ?: 0
+            val maxVolume = info?.maxVolume ?: 0
             musicStateBuilder.volume =
                     if (maxVolume > 0) currentVolume.toFloat() / maxVolume else 0f
 
-            musicStateBuilder.audioBlock = phoneAudioBlock(mediaController).code
+            musicStateBuilder.audioBlock = phoneAudioBlock(info).code
         }
 
 
@@ -2156,7 +2161,7 @@ class MusicService : LifecycleService(), MessageClient.OnMessageReceivedListener
         // Before the dedupe below, deliberately: a timer waiting for the end of the track needs
         // every reading, including the position-only ones that are not worth a transmission.
         if (sleepTimer.atTrackEnd) {
-            sleepTimer.observe(sleepTimerReadingOf(mediaController, musicState))
+            sleepTimer.observe(sleepTimerReadingOf(meta, musicState))
         }
 
         // Compared by its pixels, never by reference. MediaController.getMetadata() is a binder
@@ -2211,10 +2216,12 @@ class MusicService : LifecycleService(), MessageClient.OnMessageReceivedListener
         val trackChanged = previousMusicState?.title != musicState.title ||
                 previousMusicState?.artist != musicState.artist
         previousMusicState = musicState
-        previousAlbumArt = albumArt
+        // Keep the same object for equal pixels. The encoder can skip a second comparison,
+        // and a seek or volume step never replaces the retained cover with a new allocation.
+        if (albumArtChanged) previousAlbumArt = albumArt
         previousSourceIconBytes = sourceIconBytes
         previousBackdropArtBytes = backdropArt
-        transmitToWear(musicState, albumArt, sourceIconBytes, backdropArt, actionIcons,
+        transmitToWear(musicState, previousAlbumArt, sourceIconBytes, backdropArt, actionIcons,
                 "why: $why | via: $trigger | session: ${mediaController.logLabel()}")
 
         // Keep the watch's queue data (QueueActivity + the quick panel's "Up Next" preview)
@@ -2224,26 +2231,6 @@ class MusicService : LifecycleService(), MessageClient.OnMessageReceivedListener
         if (trackChanged) {
             scheduleQueueRefresh()
         }
-
-        stopIfIdleAfterWatchClosed(musicState.playing)
-    }
-
-    /**
-     * Ends the hold taken when the watch app closed mid-playback, once the music it was held for
-     * has stopped.
-     *
-     * Read from the state that was just transmitted rather than from a callback of its own: that
-     * value is the single answer this service already agrees with the watch on, so the hold cannot
-     * outlive a "playback stopped" the watch has been told about.
-     */
-    private fun stopIfIdleAfterWatchClosed(playing: Boolean) {
-        if (!heldForPlaybackAfterWatchClosed || playing) {
-            return
-        }
-
-        Timber.d("Playback ended with the watch app closed; stopping")
-        heldForPlaybackAfterWatchClosed = false
-        stopSelf()
     }
 
     /**
@@ -2252,30 +2239,24 @@ class MusicService : LifecycleService(), MessageClient.OnMessageReceivedListener
      * moment later), and collapses rapid skip-skip-skip into one transmission.
      */
     private fun scheduleQueueRefresh() {
-        queueRefreshHandler.removeCallbacksAndMessages(null)
-        queueRefreshHandler.postDelayed({
-            // At the size the watch last asked for, not the default page. This refresh fires on
-            // every track change, so sending a default-sized list here would silently truncate a
-            // queue the user had just paged through - the rows would vanish under them mid-scroll.
-            openPlaybackQueueOnWatch(lastRequestedQueueLimit)
-            // Behind the same debounce, and for the same reason: both read which queue row is
-            // playing, and a player that has published new metadata but not yet moved
-            // activeQueueItemId would have them both pointing one track back.
-            publishAdjacentTrackArtwork()
-            // The shade's "up next" line reads the same queue position, so it waits for the same
-            // settled state for the same reason.
-            refreshUpNextForNotification()
-        }, QUEUE_REFRESH_DEBOUNCE_MS)
+        queueRefreshHandler.removeCallbacks(refreshQueue)
+        queueRefreshHandler.postDelayed(refreshQueue, QUEUE_REFRESH_DEBOUNCE_MS)
     }
 
-    /** Which row of [queue] is the track currently playing, or -1 - see [ActiveQueueRow]. */
-    fun activeQueueIndex(queue: List<android.media.session.MediaSession.QueueItem>): Int =
-            ActiveQueueRow.index(
-                    queueIds = queue.map { it.queueId },
-                    titles = queue.map { it.description.title?.toString() },
-                    activeQueueId = currentMediaController?.playbackState?.activeQueueItemId,
-                    playingTitle = currentMediaController?.metadata
-                            ?.getString(MediaMetadata.METADATA_KEY_TITLE))
+    private val refreshQueue = Runnable {
+        // Keep the last requested page size. The action reads the settled queue once, then
+        // shares that snapshot with the notification and neighbouring cover prefetch.
+        openPlaybackQueueOnWatch(lastRequestedQueueLimit, refreshPreviews = true)
+    }
+
+    internal fun refreshQueuePreviews(
+            queue: List<android.media.session.MediaSession.QueueItem>?,
+            active: Int,
+            playingTitle: String?
+    ) {
+        publishAdjacentTrackArtwork(queue, active)
+        refreshUpNextForNotification(queue, active, playingTitle)
+    }
 
     /**
      * Sends the covers of the tracks around the playing one to the watch, ahead of the presses
@@ -2304,19 +2285,17 @@ class MusicService : LifecycleService(), MessageClient.OnMessageReceivedListener
      * predict then (`PredictedTrackAdvance`) and the bytes would be sent for a press that can
      * never use them.
      */
-    private fun publishAdjacentTrackArtwork() {
+    private fun publishAdjacentTrackArtwork(
+            queue: List<android.media.session.MediaSession.QueueItem>?,
+            active: Int
+    ) {
         adjacentArtworkJob?.cancel()
+        if (queue == null || active < 0) return
         adjacentArtworkJob = lifecycleScope.launch {
             try {
                 val controller = currentMediaController ?: return@launch
                 if (isShuffleOn(compatControllerFor(controller)?.shuffleMode
                                 ?: PlaybackStateCompat.SHUFFLE_MODE_INVALID)) {
-                    return@launch
-                }
-
-                val queue = resolvePlaybackQueue() ?: return@launch
-                val active = activeQueueIndex(queue)
-                if (active < 0) {
                     return@launch
                 }
 
@@ -2617,12 +2596,23 @@ class MusicService : LifecycleService(), MessageClient.OnMessageReceivedListener
         return lastSourceIconBytes
     }
 
-    /** The player label is a display fallback, never a replacement for MediaMetadata.artist. */
-    private fun applicationLabel(packageName: String): String = try {
-        packageManager.getApplicationLabel(packageManager.getApplicationInfo(packageName, 0))
-                .toString().trim()
-    } catch (_: Exception) {
-        ""
+    private var labelPackage: String? = null
+    private var labelLocale: java.util.Locale? = null
+    private var playerLabel = ""
+
+    /** Avoid a PackageManager round trip per callback. Never cache a failed lookup. */
+    private fun applicationLabel(packageName: String): String {
+        val locale = java.util.Locale.getDefault()
+        if (labelPackage == packageName && labelLocale == locale) return playerLabel
+        return try {
+            playerLabel = packageManager.getApplicationLabel(packageManager.getApplicationInfo(packageName, 0))
+                    .toString().trim()
+            labelPackage = packageName
+            labelLocale = locale
+            playerLabel
+        } catch (_: Exception) {
+            ""
+        }
     }
 
     private fun rasterizeSourceIcon(drawable: android.graphics.drawable.Drawable): ByteArray? {
@@ -3539,7 +3529,7 @@ class MusicService : LifecycleService(), MessageClient.OnMessageReceivedListener
      *  a run is saved at once. */
     private var trackHistorySavedAtMs = Long.MIN_VALUE / 2
 
-    /** Its own handler: [queueRefreshHandler] is cleared wholesale by every queue refresh. */
+    /** Independent of the queue debounce. */
     private val trackHistorySaveHandler = Handler(Looper.getMainLooper())
     private val saveTrackHistory = Runnable { persistTrackHistory() }
 
@@ -3586,9 +3576,12 @@ class MusicService : LifecycleService(), MessageClient.OnMessageReceivedListener
 
     fun isLatestQueuePublication(publication: Long): Boolean = queuePublication.get() == publication
 
-    private fun openPlaybackQueueOnWatch(entryLimit: Int = DEFAULT_QUEUE_PAGE_SIZE) {
+    private fun openPlaybackQueueOnWatch(entryLimit: Int = DEFAULT_QUEUE_PAGE_SIZE, refreshPreviews: Boolean = false) {
         lastRequestedQueueLimit = entryLimit
-        executeAction(OpenPlaylistAction(this).apply { this.entryLimit = entryLimit })
+        executeAction(OpenPlaylistAction(this).apply {
+            this.entryLimit = entryLimit
+            this.refreshPreviews = refreshPreviews
+        })
     }
 
     /**
@@ -3931,9 +3924,9 @@ class MusicService : LifecycleService(), MessageClient.OnMessageReceivedListener
             // yet, it still describes where playback was before it - and this reply is exactly
             // what the watch asks for a moment after every seek it makes, so reporting it would
             // undo the seek it had just drawn.
-            val sample = positionSampleFor(controller, playbackState, elapsedRealtimeNow)
-                    ?: PlaybackPositionEstimate.PositionSample(0L, elapsedRealtimeNow)
             val meta = controller.metadata
+            val sample = positionSampleFor(controller, playbackState, meta, elapsedRealtimeNow)
+                    ?: PlaybackPositionEstimate.PositionSample(0L, elapsedRealtimeNow)
 
             builder.hasSession = true
             builder.positionMs = sample.positionMs
@@ -4810,24 +4803,12 @@ class MusicService : LifecycleService(), MessageClient.OnMessageReceivedListener
         Timber.d("Message %s", event.path)
 
         if (event.path == CommPaths.MESSAGE_ACK) return
-        if (event.path != CommPaths.MESSAGE_WATCH_CLOSED) {
-            // Anything else arriving is the watch app alive again, so the pending "stop when the
-            // music does" no longer applies - the watch owns this service's lifetime once more.
-            heldForPlaybackAfterWatchClosed = false
-        }
+        // Stay reachable on a locked phone throughout playback and the selected pause interval.
+        val closed = event.path == CommPaths.MESSAGE_WATCH_CLOSED
+        notificationLifetime.watchConnectionChanged(closed)
+        if (closed) return
 
         when (event.path) {
-            CommPaths.MESSAGE_WATCH_CLOSED -> {
-                // Outlive the watch app while there is still music to control - see
-                // heldForPlaybackAfterWatchClosed. stopIfIdleAfterWatchClosed() takes over and
-                // stops this the moment playback does.
-                if (currentMediaController?.isPlaying() == true) {
-                    Timber.d("Watch closed while playing; holding the service until the music ends")
-                    heldForPlaybackAfterWatchClosed = true
-                } else {
-                    stopSelf()
-                }
-            }
             CommPaths.MESSAGE_CHANGE_VOLUME -> {
                 updateVolume(FloatPacker.unpackFloat(event.data))
             }
@@ -5031,11 +5012,12 @@ class MusicService : LifecycleService(), MessageClient.OnMessageReceivedListener
     private val volumeContentObserver = object : ContentObserver(Handler(Looper.getMainLooper())) {
         override fun onChange(selfChange: Boolean) {
             val controller = currentMediaController
-            val newVolume = controller?.playbackInfo?.currentVolume
+            val info = controller?.playbackInfo
+            val newVolume = info?.currentVolume
             // A mute, or a volume the safety limit stopped holding, can change what the watch is
             // told without the session's own volume moving.
             if (newVolume != currentVolume || (controller != null &&
-                            phoneAudioBlock(controller).code != previousMusicState?.audioBlock)) {
+                            phoneAudioBlock(info).code != previousMusicState?.audioBlock)) {
                 buildMusicStateAndTransmit(controller, "volume changed")
             }
         }

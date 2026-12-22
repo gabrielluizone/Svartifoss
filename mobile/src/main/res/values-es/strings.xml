@@ -581,6 +581,8 @@
         <item>Ribbon</item>
         <item>Frame</item>
         <item>MatejDro</item>
+        <item>@string/watch_theme_face_glance</item>
+        <item>@string/watch_theme_face_kitkat</item>
     </string-array>
     <string-array name="wear_screen_face_values">
         <item>classic</item>
@@ -605,6 +607,8 @@
         <item>ribbon</item>
         <item>frame</item>
         <item>matejdro</item>
+        <item>now_playing</item>
+        <item>kitkat</item>
     </string-array>
 
     <string name="setting_wear_expressive_seek_mode">Búsqueda Expressive</string>
@@ -2143,7 +2147,10 @@
     <string name="setting_queue_remote_artwork_short_description">Las apps de streaming (clientes de YouTube Music, Echo Music…) publican las carátulas de la cola como enlaces, no como imágenes, así que esto las descarga y almacena en caché. Desactívalo para mantener la cola totalmente sin conexión — esas filas entonces no mostrarán ninguna carátula.</string>
     <string name="setting_queue_remote_artwork_description">Los reproductores de streaming publican las carátulas de la cola como enlaces en lugar de imágenes. Descarga cada una una vez, almacenada en caché en este teléfono, para mostrarlas en la cola del reloj. Solo se solicita la URL de carátula que el reproductor ya publicó — no hay cuenta ni datos personales involucrados. Activado por defecto; desactívalo para mantener la cola totalmente sin conexión.</string>
     <string name="setting_persistent_notification">Administrar la notificación \"Svartifoss activo\"</string>
-    <string name="setting_persistent_notification_description">La notificación del teléfono desaparece unos segundos después de pausar o detener la reproducción. Abre los ajustes de Android de esta notificación.</string>
+    <string name="setting_persistent_notification_description">Abre los ajustes de Android de esta notificación.</string>
+    <string name="setting_playback_notification_duration">Notificación en el teléfono tras pausar</string>
+    <string name="setting_close_controls_after_pause">Cerrar los controles al terminar el plazo</string>
+    <string name="setting_close_controls_after_pause_description">Detiene el servicio en el teléfono y cierra Svartifoss en el reloj.</string>
     <string name="update_install_notification_title">Actualización de Svartifoss</string>
     <string name="update_install_notification_tap">Toca para instalar la nueva versión</string>
     <string name="update_install_notification_failed">Error de instalación. Permite instalar apps desde Svartifoss en los ajustes e inténtalo de nuevo.</string>

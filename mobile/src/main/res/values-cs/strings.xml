@@ -697,6 +697,8 @@ Pokud se s tím setkáváte, můžete touto možností dvojité stisknutí v amb
         <item>Ribbon</item>
         <item>Frame</item>
         <item>MatejDro</item>
+        <item>@string/watch_theme_face_glance</item>
+        <item>@string/watch_theme_face_kitkat</item>
     </string-array>
     <string-array name="wear_screen_face_values">
         <item>classic</item>
@@ -721,6 +723,8 @@ Pokud se s tím setkáváte, můžete touto možností dvojité stisknutí v amb
         <item>ribbon</item>
         <item>frame</item>
         <item>matejdro</item>
+        <item>now_playing</item>
+        <item>kitkat</item>
     </string-array>
 
     <string name="setting_wear_expressive_seek_mode">Posouvání Expressive</string>
@@ -2085,7 +2089,10 @@ Kdykoli Vibration Center zavibruje hodinkami, Svartifoss zobrazí vyskakovací o
         <item>Vždy se zeptat</item>
     </string-array>
     <string name="setting_persistent_notification">Spravovat oznámení \"Svartifoss aktivní\"</string>
-    <string name="setting_persistent_notification_description">Oznámení na telefonu zmizí pár sekund po pozastavení nebo zastavení přehrávání. Otevře nastavení tohoto oznámení v Androidu.</string>
+    <string name="setting_persistent_notification_description">Otevře nastavení tohoto oznámení v Androidu.</string>
+    <string name="setting_playback_notification_duration">Oznámení na telefonu po pozastavení</string>
+    <string name="setting_close_controls_after_pause">Po uplynutí času zavřít ovládání</string>
+    <string name="setting_close_controls_after_pause_description">Zastaví službu v telefonu a zavře Svartifoss na hodinkách.</string>
     <string name="setting_notification_access">Přístup k mediálním oznámením</string>
     <string name="setting_notification_access_enabled">Povoleno · Klepnutím zkontrolujete nastavení Androidu</string>
     <string name="setting_notification_access_disabled">Nepovoleno · Vyžadováno pro mediální akce oznámení a filtry automatického spuštění</string>

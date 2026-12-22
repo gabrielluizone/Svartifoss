@@ -1038,6 +1038,8 @@
         <item>Ribbon</item>
         <item>Frame</item>
         <item>MatejDro</item>
+        <item>@string/watch_theme_face_glance</item>
+        <item>@string/watch_theme_face_kitkat</item>
     </string-array>
     <string name="setting_wear_expressive_seek_mode">Expressive seek</string>
     <string name="setting_wear_expressive_seek_mode_description">Expressive face-இல் touch மூலம் track-ஐ எப்படிச் scrub செய்வது. Central ring, play button சுற்றிய ring-ஐ drag செய்யக்கூடியதாக மாற்றும்; Edge ring Classic bezel ring-ஐயும் காட்டும்; None-இல் seek rotary crown மூலம் மட்டும் நடக்கும்.</string>
@@ -2024,7 +2026,10 @@
         <item>ஒவ்வொரு முறையும் கேள்</item>
     </string-array>
     <string name="setting_persistent_notification">\"Svartifoss active\" அறிவிப்பை நிர்வகி</string>
-    <string name="setting_persistent_notification_description">இயக்கத்தை இடைநிறுத்தியோ நிறுத்தியோ சில நொடிகளில் மொபைல் அறிவிப்பு மறைந்துவிடும். இந்த notification-இன் Android settings-ஐத் திறக்கும்.</string>
+    <string name="setting_persistent_notification_description">இந்த notification-இன் Android settings-ஐத் திறக்கும்.</string>
+    <string name="setting_playback_notification_duration">இடைநிறுத்திய பின் மொபைல் அறிவிப்பு</string>
+    <string name="setting_close_controls_after_pause">நேரம் முடிந்ததும் கட்டுப்பாடுகளை மூடு</string>
+    <string name="setting_close_controls_after_pause_description">மொபைலில் சேவையை நிறுத்தி கடிகாரத்தில் Svartifoss ஐ மூடும்.</string>
     <string name="setting_notification_access">Media notification அணுகல்</string>
     <string name="setting_notification_access_enabled">அனுமதிக்கப்பட்டது · Android settings-ஐப் பார்க்க தட்டவும்</string>
     <string name="setting_notification_access_disabled">அனுமதி இல்லை · Notification media actions மற்றும் automatic launch filters-க்கு தேவை</string>
@@ -2132,7 +2137,7 @@
     <string name="update_checking">Updates சரிபார்க்கப்படுகின்றன\u2026</string>
     <string name="update_check_failed">Updates-ஐச் சரிபார்க்க முடியவில்லை. இணைப்பைச் சரிபார்த்து மீண்டும் முயற்சிக்கவும்.</string>
     <string name="update_available_line">புதிய பதிப்பு: %1$s (%2$s)</string>
-    <string name="update_prerelease_marker">(pre-release)</string>
+    <string name="update_prerelease_marker">(முன்வெளியீடு)</string>
     <string name="update_up_to_date">நீங்கள் சமீபத்திய பதிப்பில் உள்ளீர்கள் (%1$s)</string>
     <string name="update_downloading">பதிவிறக்கப்படுகிறது\u2026 %1$d%%</string>
     <string name="update_connecting_watch">கடிகாரத்துடன் இணைக்கப்படுகிறது\u2026</string>

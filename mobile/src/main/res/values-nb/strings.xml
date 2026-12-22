@@ -693,6 +693,8 @@ Hvis du opplever dette, kan du aktivere dette alternativet for å deaktivere dob
         <item>Ribbon</item>
         <item>Frame</item>
         <item>MatejDro</item>
+        <item>@string/watch_theme_face_glance</item>
+        <item>@string/watch_theme_face_kitkat</item>
     </string-array>
     <string-array name="wear_screen_face_values">
         <item>classic</item>
@@ -717,6 +719,8 @@ Hvis du opplever dette, kan du aktivere dette alternativet for å deaktivere dob
         <item>ribbon</item>
         <item>frame</item>
         <item>matejdro</item>
+        <item>now_playing</item>
+        <item>kitkat</item>
     </string-array>
 
     <string name="setting_wear_expressive_seek_mode">Expressive-søking</string>
@@ -2079,7 +2083,10 @@ Når Vibration Center får klokken til å vibrere, viser Svartifoss en popup med
         <item>Spør hver gang</item>
     </string-array>
     <string name="setting_persistent_notification">Administrer varselet \"Svartifoss aktiv\"</string>
-    <string name="setting_persistent_notification_description">Varselet på telefonen forsvinner noen sekunder etter at du setter avspillingen på pause eller stopper den. Åpner Android-innstillingene for dette varselet.</string>
+    <string name="setting_persistent_notification_description">Åpner Android-innstillingene for dette varselet.</string>
+    <string name="setting_playback_notification_duration">Varsel på telefonen etter pause</string>
+    <string name="setting_close_controls_after_pause">Lukk kontrollene når tiden er ute</string>
+    <string name="setting_close_controls_after_pause_description">Stopper tjenesten på telefonen og lukker Svartifoss på klokken.</string>
     <string name="setting_notification_access">Tilgang til medievarsler</string>
     <string name="setting_notification_access_enabled">Tillatt · Trykk for å se gjennom Android-innstillingene</string>
     <string name="setting_notification_access_disabled">Ikke tillatt · Kreves for mediehandlinger i varsler og filtre for automatisk start</string>

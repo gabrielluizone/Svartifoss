@@ -1038,6 +1038,8 @@
         <item>Ribbon</item>
         <item>Frame</item>
         <item>MatejDro</item>
+        <item>@string/watch_theme_face_glance</item>
+        <item>@string/watch_theme_face_kitkat</item>
     </string-array>
     <string name="setting_wear_expressive_seek_mode">Expressive seek</string>
     <string name="setting_wear_expressive_seek_mode_description">Expressive face वर स्पर्शाने ट्रॅक scrub कसा करायचा. Central ring मध्ये play button भोवतीची रिंग ड्रॅग करता येते; Edge ring Classic bezel ringही दाखवते; None मध्ये seek फक्त rotary crown ने होते.</string>
@@ -2024,7 +2026,10 @@
         <item>प्रत्येक वेळी विचारा</item>
     </string-array>
     <string name="setting_persistent_notification">\"Svartifoss active\" सूचना व्यवस्थापित करा</string>
-    <string name="setting_persistent_notification_description">प्लेबॅकला विराम दिल्यावर किंवा तो थांबवल्यावर काही सेकंदांत फोनवरील सूचना नाहीशी होते. या सूचनेची Android सेटिंग्ज उघडते.</string>
+    <string name="setting_persistent_notification_description">या सूचनेची Android सेटिंग्ज उघडते.</string>
+    <string name="setting_playback_notification_duration">विराम दिल्यानंतर फोनवरील सूचना</string>
+    <string name="setting_close_controls_after_pause">वेळ संपल्यावर नियंत्रणे बंद करा</string>
+    <string name="setting_close_controls_after_pause_description">फोनवरील सेवा थांबवते आणि घड्याळावरील Svartifoss बंद करते.</string>
     <string name="setting_notification_access">मीडिया सूचना प्रवेश</string>
     <string name="setting_notification_access_enabled">परवानगी दिली · Android सेटिंग्ज तपासण्यासाठी टॅप करा</string>
     <string name="setting_notification_access_disabled">परवानगी नाही · सूचना media actions आणि automatic launch filters साठी आवश्यक</string>
@@ -2132,7 +2137,7 @@
     <string name="update_checking">अपडेट्स तपासत आहे\u2026</string>
     <string name="update_check_failed">अपडेट्स तपासता आले नाहीत. कनेक्शन तपासा आणि पुन्हा प्रयत्न करा.</string>
     <string name="update_available_line">नवीन आवृत्ती: %1$s (%2$s)</string>
-    <string name="update_prerelease_marker">(pre-release)</string>
+    <string name="update_prerelease_marker">(पूर्वप्रकाशन)</string>
     <string name="update_up_to_date">तुमच्याकडे नवीनतम आवृत्ती आहे (%1$s)</string>
     <string name="update_downloading">डाउनलोड होत आहे\u2026 %1$d%%</string>
     <string name="update_connecting_watch">घड्याळाशी कनेक्ट होत आहे\u2026</string>

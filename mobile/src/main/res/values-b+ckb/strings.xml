@@ -1038,6 +1038,8 @@
         <item>Ribbon</item>
         <item>Frame</item>
         <item>MatejDro</item>
+        <item>@string/watch_theme_face_glance</item>
+        <item>@string/watch_theme_face_kitkat</item>
     </string-array>
     <string name="setting_wear_expressive_seek_mode">Expressive seek</string>
     <string name="setting_wear_expressive_seek_mode_description">چۆنیەتی scrub کردنی تراک بە touch لە Expressive face. Central ring حلقەی دەوری play button دەکاتە draggable؛ Edge ring هەروەها Classic bezel ring پیشان دەدات؛ None seek تەنها بە rotary crown دەهێڵێتەوە.</string>
@@ -2024,7 +2026,10 @@
         <item>هەر جارێک بپرسە</item>
     </string-array>
     <string name="setting_persistent_notification">ئاگادارکردنەوەی \"Svartifoss active\" بەڕێوەببە</string>
-    <string name="setting_persistent_notification_description">ئاگادارکردنەوەی مۆبایل چەند چرکەیەک دوای وەستاندنی کاتی یان کۆتایی پێهێنانی لێدان ون دەبێت. ڕێکخستنەکانی Android ـی ئەم ئاگادارکردنەوەیە دەکاتەوە.</string>
+    <string name="setting_persistent_notification_description">ڕێکخستنەکانی Android ـی ئەم ئاگادارکردنەوەیە دەکاتەوە.</string>
+    <string name="setting_playback_notification_duration">ئاگادارکردنەوەی مۆبایل دوای وەستاندنی کاتی</string>
+    <string name="setting_close_controls_after_pause">داخستنی کۆنترۆڵەکان لە کۆتایی ماوەکەدا</string>
+    <string name="setting_close_controls_after_pause_description">خزمەتگوزارییەکە لە مۆبایل دەوەستێنێت و Svartifoss لە کاتژمێر دادەخات.</string>
     <string name="setting_notification_access">دەستگەیشتنی media notification</string>
     <string name="setting_notification_access_enabled">ڕێگەپێدراوە · بۆ پشکنینی ڕێکخستنەکانی Android لێبدە</string>
     <string name="setting_notification_access_disabled">ڕێگەپێنەدراوە · بۆ notification media actions و automatic launch filters پێویستە</string>
@@ -2132,7 +2137,7 @@
     <string name="update_checking">نوێکردنەوە دەپشکنرێت\u2026</string>
     <string name="update_check_failed">نەتوانرا نوێکردنەوە بپشکنرێت. پەیوەندییەکەت بپشکنە و دووبارە هەوڵ بدە.</string>
     <string name="update_available_line">وەشانی نوێ: %1$s (%2$s)</string>
-    <string name="update_prerelease_marker">(pre-release)</string>
+    <string name="update_prerelease_marker">(پێش‌وەشان)</string>
     <string name="update_up_to_date">لە نوێترین وەشانیت (%1$s)</string>
     <string name="update_downloading">دابەزاندن\u2026 %1$d%%</string>
     <string name="update_connecting_watch">پەیوەندی بە کاتژمێرەوە\u2026</string>

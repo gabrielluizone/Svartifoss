@@ -735,6 +735,8 @@
         <item>Ribbon</item>
         <item>Frame</item>
         <item>MatejDro</item>
+        <item>@string/watch_theme_face_glance</item>
+        <item>@string/watch_theme_face_kitkat</item>
     </string-array>
     <string-array name="wear_screen_face_values">
         <item>classic</item>
@@ -759,6 +761,8 @@
         <item>ribbon</item>
         <item>frame</item>
         <item>matejdro</item>
+        <item>now_playing</item>
+        <item>kitkat</item>
     </string-array>
 
     <string name="setting_wear_expressive_seek_mode">Busca Expressive</string>
@@ -1716,7 +1720,10 @@
     <string name="preview_chat_today">Hoje</string>
     <string name="quick_panel_link_summary">Toca duas vezes no centro do ecrã do relógio para o abrir. Toca aqui para escolher o que tem e por que ordem.</string>
     <string name="setting_persistent_notification">Notificação de reprodução no telemóvel</string>
-    <string name="setting_persistent_notification_description">Desaparece poucos segundos depois de fazeres uma pausa ou parares a reprodução. Toca para ajustar o som e a visibilidade no ecrã de bloqueio do Android.</string>
+    <string name="setting_persistent_notification_description">Toca para ajustar o som e a visibilidade no ecrã de bloqueio do Android.</string>
+    <string name="setting_playback_notification_duration">Notificação no telemóvel após a pausa</string>
+    <string name="setting_close_controls_after_pause">Fechar controlos no fim do prazo</string>
+    <string name="setting_close_controls_after_pause_description">Para o serviço no telemóvel e fecha o Svartifoss no relógio.</string>
     <string name="setting_queue_local_artwork">Capas da fila a partir da tua biblioteca</string>
     <string name="setting_queue_local_artwork_denied">Acesso aos multimédia negado. Ativa-o nas definições do Android para mostrar capas locais da fila.</string>
     <string name="setting_queue_local_artwork_description">Os leitores de música locais publicam as capas da fila como referências da biblioteca. Concede acesso aos multimédia para que possam ser mostradas na fila do relógio. Isto não envolve qualquer acesso à internet.</string>
@@ -1765,7 +1772,7 @@
     <string name="setting_wear_idle_auto_open_description">Salta diretamente para este ecrã quando abres a aplicação do relógio sem música a tocar.</string>
     <string name="setting_wear_idle_button_action">Botão de nada a tocar</string>
     <string name="setting_wear_paused_hold">Atalho no relógio após a pausa</string>
-    <string name="setting_wear_paused_hold_description">Escolhe quanto tempo o atalho fica no mostrador. A notificação do telemóvel desaparece automaticamente.</string>
+    <string name="setting_wear_paused_hold_description">Escolhe quanto tempo o atalho fica no mostrador.</string>
     <string name="setting_wear_progress_gradient">Misturar a paleta no anel</string>
     <string name="setting_wear_progress_gradient_description">Com um tratamento de cor de vários matizes (Complementar, Tríade, Análoga, Duotone), o anel sólido esbate-se pelas três cores. Desativa isto para um anel de uma só cor, mantendo a paleta do álbum em tudo o resto.</string>
     <string name="setting_wear_rotary_action">Coroa rotativa / aro</string>
