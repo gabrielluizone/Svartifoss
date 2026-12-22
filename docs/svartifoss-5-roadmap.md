@@ -51,7 +51,7 @@ Order is by what the person installing the app gains, then by risk.
 
 | # | Work | Status |
 | --- | --- | --- |
-| B1 | Expressive as the first layout | to do |
+| B1 | Expressive as the first layout, and vibration on tap | done |
 | B2 | Generated actions: the watch's real buttons, the players installed on the phone, nothing personal | done, first run not seen on a device |
 | B3 | A setup check on the phone that ends with music showing on the watch. Not a tutorial | to do |
 | B4 | Permissions asked in context, with the reason; the phone opens on a screen that explains itself | to do |
@@ -98,7 +98,7 @@ Each entry says how it was established. "Read" means the code or resource was re
 A fresh install imports `mobile/src/main/res/raw/default_config.json` (`GlobalActionConfig.seedBundledDefaultConfig` calls `ConfigBackup.import`), which writes every preference in the file. The file was the author's own setup, from the time the app was a personal sideload.
 
 - **Two online lookups are on, and the policy says they are off** (read). `metadata_lookup_enabled` and `streaming_shortcut_artwork` have been `true` in that file since `2098ce9a` (4.0). The code default is `false`, and so are the published policy, `play-console-data-safety.md` and the README. Reach is limited: MusicBrainz is asked only while the Metadata face is on the watch, and the shortcut lookup needs a saved link. The shortcut switch also lets the watch's shortcut screen list a YouTube playlist's songs without asking.
-- **The first watch screen has no visible control** (read). The face is Studio with player controls, internal progress, edge progress, mini buttons and the Up Next pill all off, so only the cover, the texts and the clock are drawn. Its artist line is 8 sp.
+- **The first watch screen has no visible control** (read). The face is Studio with player controls, internal progress, edge progress, mini buttons and the Up Next pill all off, so only the cover, the texts and the clock are drawn. Its artist line is 8 sp. Vibration on tap is off too, although the code's default is on. Fixed, see B1.
 - **The mapping is personal** (read). The menu lists YouTube Music, Spotify, Retro Music and YouTube whether or not they are installed. No physical button is assigned, although `DefaultConfigGenerator` can read the watch's real buttons and the installed players. The generator only runs when the import fails. Fixed, see *The controls a new install gets* below.
 - **A lost controls file brought the whole file back** (read). The import ran whenever any one of the three controls and menu files was missing. A file Android can no longer decode is set aside, which an Android upgrade can do to all three at once, so an update of the phone could put every setting back to the factory ones. Fixed with B2.
 - **The exporter that writes the file would have shipped developer mode** (read), because the switches it hides behind are ordinary settings, and also the app the author opens each streaming service with. It is now a list of what may ship instead of what may not.

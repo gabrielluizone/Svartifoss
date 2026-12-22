@@ -10156,7 +10156,7 @@
     },
     "haptic_feedback": {
       "type": "boolean",
-      "value": false
+      "value": true
     },
     "wear_metadata_cover_shape@artist": {
       "type": "string",
@@ -13572,7 +13572,7 @@
     },
     "wear_screen_face": {
       "type": "string",
-      "value": "studio"
+      "value": "expressive"
     },
     "wear_gestures_mode@studio": {
       "type": "string",

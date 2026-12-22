@@ -4,6 +4,7 @@
 
 ### Changed
 
+- **New installs open on Expressive.** The first screen on the watch now shows play and pause, the track buttons, the progress ring and three quick buttons. It used to be Studio with its controls hidden. Taps also vibrate from the start.
 - **New installs start with controls that fit the phone and the watch.** The watch's side buttons work right away, and the music apps on your phone fill the actions menu and the buttons shown while nothing plays. The left and right edges change tracks, the top opens the queue and the bottom opens the lyrics, whether or not music is playing. An existing setup is not touched.
 
 ### Fixed

@@ -1,5 +1,6 @@
 package com.svartifoss.snfell.res
 
+import com.svartifoss.snfell.common.ActivityVisibility
 import com.svartifoss.snfell.common.DeviceLocalAppearance
 import com.svartifoss.snfell.common.FaceScopedPreferences
 import com.svartifoss.snfell.common.MiscPreferences
@@ -34,6 +35,8 @@ class ShippedDefaultsTest {
 
     private fun keys(): List<String> = preferences.keys().asSequence().toList()
 
+    private fun value(key: String): Any = preferences.getJSONObject(key).get("value")
+
     private fun baseKey(key: String): String =
             key.substringBefore(FaceScopedPreferences.SCOPE_SEPARATOR)
 
@@ -45,6 +48,31 @@ class ShippedDefaultsTest {
                             "docs/privacy-policy.md says so.",
                     preferences.has(it))
         }
+    }
+
+    /**
+     * The first thing somebody sees on the watch has to show them what to press. Up to 4.4.4 it was
+     * a layout with every control hidden, so a new customer met a cover, two lines of text and a
+     * clock, and no sign that any of it could be touched.
+     */
+    @Test
+    fun `the first layout shows its buttons, its progress and what is playing`() {
+        val face = value(MiscPreferences.WEAR_SCREEN_FACE.key)
+        assertEquals("expressive", face)
+        listOf(
+                MiscPreferences.WEAR_PLAYER_CONTROLS_VISIBLE,
+                MiscPreferences.WEAR_INTERNAL_PROGRESS_VISIBLE,
+                MiscPreferences.WEAR_SHOW_TRACK_TITLE,
+                MiscPreferences.WEAR_SHOW_TRACK_ARTIST
+        ).forEach { assertEquals(it.key, true, value("${it.key}@$face")) }
+        assertEquals(ActivityVisibility.ALWAYS,
+                value("${MiscPreferences.WEAR_MINI_BUTTONS_MODE.key}@$face"))
+    }
+
+    /** Without it a tap on the watch gives no sign of having landed until the music reacts. */
+    @Test
+    fun `a new install answers a tap with a vibration`() {
+        assertEquals(true, value(MiscPreferences.HAPTIC_FEEDBACK.key))
     }
 
     /**
