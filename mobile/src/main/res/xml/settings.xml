@@ -631,6 +631,15 @@
             android:layout="@layout/pref_item" />
 
         <Preference
+            android:key="setup_check"
+            android:icon="@drawable/ic_check_circle"
+            android:title="@string/setup_check"
+            android:summary="@string/setup_check_summary"
+            android:persistent="false"
+            android:layout="@layout/pref_item"
+            android:widgetLayout="@layout/pref_widget_chevron" />
+
+        <Preference
             android:key="supportButton"
             android:icon="@drawable/ic_help"
             android:summary="@string/get_support_description"

@@ -521,6 +521,34 @@
     <string name="error_service_not_enabled">Notification access needed</string>
     <string name="error_service_not_enabled_description">To control music from your watch, Svartifoss needs notification access — that\'s how Android lets it see which app is playing and send it play, pause and skip commands.\n\nSvartifoss never reads the contents of your notifications. It only uses this permission to find the active media session.\n\nTap \"Open Settings\", then turn on Svartifoss under notification access.</string>
     <string name="action_open_settings">Open Settings</string>
+
+    <!-- Setup check: the chain from the player on the phone to the screen of the watch -->
+    <string name="setup_check">Check your setup</string>
+    <string name="setup_check_summary">See if everything is ready for music to show on the watch</string>
+    <string name="setup_intro">What it takes for your music to show on the watch. You can come back to this in Settings.</string>
+    <string name="setup_done">Done</string>
+    <string name="setup_later">Finish later</string>
+    <string name="setup_access_title">Notification access</string>
+    <string name="setup_access_restricted">Still off. If Android says “Restricted setting”, open App info, tap the menu in the corner and choose “Allow restricted settings”. Then open the settings again and turn on Svartifoss.</string>
+    <string name="setup_access_app_info">App info</string>
+    <string name="setup_access_on">On. Svartifoss can see what is playing.</string>
+    <string name="setup_watch_title">Watch</string>
+    <string name="setup_watch_looking">Looking for your watch…</string>
+    <string name="setup_watch_none">No watch is connected. Turn on Bluetooth and check the app you use to manage your watch.</string>
+    <string name="setup_watch_away">Svartifoss is on your watch, but the watch is out of reach right now.</string>
+    <string name="setup_watch_ready">Connected, with Svartifoss installed.</string>
+    <string name="setup_notifications_title">Notifications (optional)</string>
+    <string name="setup_notifications_off">Shows the song on this phone while the watch controls it, with buttons for the queue and to stop.</string>
+    <string name="setup_notifications_on">On. The song shows on this phone while the watch controls it.</string>
+    <string name="setup_notifications_allow">Allow</string>
+    <string name="setup_music_title">Music on the watch</string>
+    <string name="setup_music_not_yet">Finish the steps above first.</string>
+    <string name="setup_music_nothing_playing">Play a song in any music app on this phone.</string>
+    <string name="setup_music_playing">Playing %1$s. Now open Svartifoss on the watch.</string>
+    <string name="setup_music_open">Open on watch</string>
+    <string name="setup_music_on_watch">%1$s is on your watch. You are ready.</string>
+    <!-- Stands in for a title the player did not give, in the two sentences above -->
+    <string name="setup_music_unnamed">Your music</string>
     <string name="settings_search_title">Search settings</string>
     <string name="settings_search_hint">Search settings</string>
     <string name="settings_search_clear">Clear search</string>

@@ -29,6 +29,7 @@ import androidx.preference.PreferenceCategory
 import com.svartifoss.snfell.NotificationService
 import android.content.pm.ApplicationInfo
 import com.svartifoss.snfell.R
+import com.svartifoss.snfell.setup.SetupCheckActivity
 import com.svartifoss.snfell.common.CommPaths
 import com.svartifoss.snfell.common.MiscPreferences
 import com.svartifoss.snfell.common.RotaryAction
@@ -832,6 +833,11 @@ class MiscSettingsFragment : PreferenceFragmentCompatEx() {
                 startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(PRIVACY_POLICY_URL)))
                 true
             }
+
+        findPreference<Preference>("setup_check")?.setOnPreferenceClickListener {
+            startActivity(Intent(requireContext(), SetupCheckActivity::class.java))
+            true
+        }
 
         findPreference<Preference>("supportButton")!!.onPreferenceClickListener =
             Preference.OnPreferenceClickListener {

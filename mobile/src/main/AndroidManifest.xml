@@ -250,6 +250,11 @@
             </intent-filter>
         </activity>
 
+        <activity
+            android:name=".setup.SetupCheckActivity"
+            android:exported="false"
+            android:label="@string/setup_check" />
+
         <!-- Shown once after an update, from WhatsNewPrompt, in the build that has no Updates screen. -->
         <activity
             android:name=".whatsnew.WhatsNewActivity"

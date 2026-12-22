@@ -1,6 +1,8 @@
 package com.svartifoss.snfell.view.mainactivity
 
+import android.content.Intent
 import android.content.res.ColorStateList
+import android.graphics.Color
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -10,7 +12,10 @@ import android.widget.TextView
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
 import androidx.fragment.app.Fragment
+import com.google.android.material.button.MaterialButton
 import com.svartifoss.snfell.R
+import com.svartifoss.snfell.common.AdaptiveTextContrast
+import com.svartifoss.snfell.setup.SetupCheckActivity
 import com.svartifoss.snfell.view.LyraAccent
 import com.svartifoss.snfell.view.TitledActivity
 import com.svartifoss.snfell.common.R as commonR
@@ -36,6 +41,11 @@ class TutorialFragment : Fragment() {
         // SharedPreferences, and bindCard used to call it twice for each of the twelve cards.
         val accent = LyraAccent.resolve(requireContext())
         view.findViewById<TextView>(R.id.tutorial_tip).setTextColor(accent)
+        view.findViewById<MaterialButton>(R.id.button_setup_check).apply {
+            backgroundTintList = ColorStateList.valueOf(accent)
+            setTextColor(if (AdaptiveTextContrast.prefersDarkText(accent)) Color.BLACK else Color.WHITE)
+            setOnClickListener { startActivity(Intent(requireContext(), SetupCheckActivity::class.java)) }
+        }
 
         val controlsPath = getString(
             R.string.settings_search_breadcrumb,

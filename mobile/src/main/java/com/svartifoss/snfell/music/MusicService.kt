@@ -152,6 +152,12 @@ class MusicService : LifecycleService(), MessageClient.OnMessageReceivedListener
     companion object {
         const val ACTION_START_FROM_WATCH = "START_FROM_WATCH"
 
+        /** A watch said that one of the app's screens is open on it. Unlike [WatchScreens.visible],
+         *  false when nobody said anything: the setup check shows it as proof. */
+        @Volatile
+        var watchScreenOpen = false
+            private set
+
         /** How long after a volume command the phone is read back - see checkVolumeLanded. Long
          *  enough for the audio service to have applied (or held) it. */
         private const val VOLUME_LANDED_CHECK_MS = 500L
@@ -1228,6 +1234,7 @@ class MusicService : LifecycleService(), MessageClient.OnMessageReceivedListener
         try {
             messageClient.removeListener(this)
             messageClient.removeListener(watchVisibilityListener)
+            watchScreenOpen = false
         } catch (e: Exception) {
             Timber.w(e, "Failed to remove Wearable message client listener")
         }
@@ -2294,6 +2301,7 @@ class MusicService : LifecycleService(), MessageClient.OnMessageReceivedListener
      */
     private fun onWatchVisibility(node: String, open: Boolean) {
         val startedLooking = watchScreens.report(node, open)
+        watchScreenOpen = watchScreens.visible
         Timber.d("Watch screen %s", if (open) "open" else "closed")
         // Asked apart from the change above: a watch that closed and came back is not a change
         // (nothing was known about it in between), and it still holds the older queue.
@@ -4884,6 +4892,7 @@ class MusicService : LifecycleService(), MessageClient.OnMessageReceivedListener
         notificationLifetime.watchConnectionChanged(closed)
         if (closed) {
             watchScreens.forget(event.sourceNodeId)
+            watchScreenOpen = false
             return
         }
 

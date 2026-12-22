@@ -1,6 +1,5 @@
 package com.svartifoss.snfell.view.mainactivity
 
-import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.media.MediaMetadata
 import android.media.session.MediaController
@@ -12,7 +11,6 @@ import android.os.SystemClock
 import android.view.View
 import android.view.Gravity
 import androidx.activity.viewModels
-import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.ActionBarDrawerToggle
 import androidx.appcompat.widget.SwitchCompat
 import androidx.fragment.app.Fragment
@@ -23,6 +21,7 @@ import com.svartifoss.snfell.R
 import com.svartifoss.snfell.music.QueueArtworkResolver
 import com.svartifoss.snfell.common.CommPaths
 import com.svartifoss.snfell.common.MiscPreferences
+import com.svartifoss.snfell.setup.SetupCheckActivity
 import com.svartifoss.snfell.common.TrackTimeFormat
 import com.svartifoss.snfell.databinding.ActivityMainBinding
 import com.svartifoss.snfell.di.InjectableViewModelFactory
@@ -33,7 +32,6 @@ import com.svartifoss.snfell.view.ActivityResultReceiver
 import com.svartifoss.snfell.view.FabFragment
 import com.svartifoss.snfell.view.LyraAccent
 import com.svartifoss.snfell.view.TitledActivity
-import com.svartifoss.snfell.view.applyLyraDialogStyling
 import com.svartifoss.snfell.view.actionlist.ActionListFragment
 import com.svartifoss.snfell.view.buttonconfig.ControlsFragment
 import com.svartifoss.snfell.view.settings.SettingsHomeFragment
@@ -67,7 +65,6 @@ import dagger.android.HasAndroidInjector
 import javax.inject.Inject
 import timber.log.Timber
 
-private const val REQUEST_CODE_POST_NOTIFICATIONS = 1002
 private const val REQUEST_CODE_SETTINGS_SEARCH = 1003
 
 /** Phone-local UI state: whether the explaining notification-access dialog has been shown once.
@@ -443,36 +440,18 @@ class MainActivity : WearCompanionPhoneActivity(),
         updateCurrentFragment(supportFragmentManager.findFragmentById(R.id.fragment_container))
 
         // Default landing screen on a fresh launch (no fragment restored by the FragmentManager
-        // yet). Deliberately independent of whether a watch is currently paired/connected -
-        // Controls (like Watch, Actions and Settings) is fully usable without one;
-        // only its "physical buttons" section needs live watch data, and that section explains
-        // the disconnected state while the other inputs remain editable.
+        // yet). The Watch tab: it opens on a picture of the watch and the themes, which explain
+        // themselves, where the button mapping of Controls does not. It needs no watch connected.
         if (currentFragment == null) {
-            binding.bottomNav.selectedItemId = R.id.controls
+            binding.bottomNav.selectedItemId = R.id.watch_face
             // selectedItemId normally invokes the listener above. Keep a defensive fallback for
-            // restored view state where Controls was already marked selected before attachment.
+            // restored view state where Watch was already marked selected before attachment.
             if (currentFragment == null) {
-                swapFragment(ControlsFragment())
+                swapFragment(WatchFaceFragment.newInstance(null, null))
             }
         }
 
-        binding.notificationAccessBanner.setOnClickListener { showNotificationAccessDialog() }
-
-        maybeRequestNotificationPermission()
-    }
-
-    /** targetSdk 33+ (Android 13) gates notifications behind POST_NOTIFICATIONS. MusicService posts
-     *  a persistent "control active" notification, so request it once to preserve the pre-33
-     *  behavior of that notification simply showing. If the user denies it, the service still
-     *  runs - only the notification is suppressed, same as a manual denial. */
-    private fun maybeRequestNotificationPermission() {
-        if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.TIRAMISU &&
-                checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS) != android.content.pm.PackageManager.PERMISSION_GRANTED) {
-            requestPermissions(
-                    arrayOf(android.Manifest.permission.POST_NOTIFICATIONS),
-                    REQUEST_CODE_POST_NOTIFICATIONS
-            )
-        }
+        binding.notificationAccessBanner.setOnClickListener { openSetupCheck() }
     }
 
     /** The active phone media session, for fragments that want live now-playing data (the
@@ -1482,7 +1461,7 @@ class MainActivity : WearCompanionPhoneActivity(),
         if (prefs.getBoolean(NOTIFICATION_ACCESS_PROMPTED_PREF, false)) return
         prefs.edit().putBoolean(NOTIFICATION_ACCESS_PROMPTED_PREF, true).apply()
 
-        showNotificationAccessDialog()
+        openSetupCheck()
     }
 
     /** Visible exactly while the permission is missing. Driven from [onResume], so returning from
@@ -1492,29 +1471,14 @@ class MainActivity : WearCompanionPhoneActivity(),
                 if (NotificationService.isEnabled(this)) View.GONE else View.VISIBLE
     }
 
-    private fun showNotificationAccessDialog() {
-        AlertDialog.Builder(this)
-                .setTitle(getString(R.string.error_service_not_enabled))
-                .setNegativeButton(android.R.string.cancel, null)
-                .setMessage(getString(R.string.error_service_not_enabled_description))
-                .setPositiveButton(getString(R.string.action_open_settings)) { _, _ ->
-                    openNotificationListener()
-                }
-                .show()
-                .applyLyraDialogStyling(accent = currentAccentColor())
+    private fun openSetupCheck() {
+        startActivity(Intent(this, SetupCheckActivity::class.java))
     }
 
-    private fun openNotificationListener() {
-        try {
-            startActivity(Intent("android.settings.ACTION_NOTIFICATION_LISTENER_SETTINGS"))
-        } catch (e: ActivityNotFoundException) {
-            AlertDialog.Builder(this)
-                    .setTitle(R.string.error_service_not_enabled)
-                    .setMessage(getString(R.string.error_no_notification_service_support))
-                    .setPositiveButton(android.R.string.ok, null)
-                    .show()
-                    .applyLyraDialogStyling(accent = currentAccentColor())
-        }
+    /** The setup check says the same about the watch, so while it still has something to ask this
+     *  dialog would only be a second voice. */
+    override fun onWatchAppInstalledResult(watchAppInstalled: Boolean) {
+        if (NotificationService.isEnabled(this)) super.onWatchAppInstalledResult(watchAppInstalled)
     }
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {

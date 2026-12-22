@@ -54,8 +54,8 @@ Order is by what the person installing the app gains, then by risk.
 | --- | --- | --- |
 | B1 | Expressive as the first layout, and vibration on tap | done |
 | B2 | Generated actions: the watch's real buttons, the players installed on the phone, nothing personal | done, first run not seen on a device |
-| B3 | A setup check on the phone that ends with music showing on the watch. Not a tutorial | to do |
-| B4 | Permissions asked in context, with the reason; the phone opens on a screen that explains itself | to do |
+| B3 | A setup check on the phone that ends with music showing on the watch. Not a tutorial (`mobile/.../setup/`) | done, not seen on a phone |
+| B4 | Permissions asked in context, with the reason; the phone opens on a screen that explains itself (Watch) | done, not seen on a phone |
 
 ### C. Battery
 
