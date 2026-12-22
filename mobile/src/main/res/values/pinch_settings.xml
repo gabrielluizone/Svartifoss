@@ -45,6 +45,11 @@
     <string name="arm_gesture_twist_three_times">Twist your wrist three times</string>
     <string name="arm_gesture_hammer_twice">Hammer the air twice</string>
     <string name="arm_gesture_description">Twist quickly to and fro, like a door handle. Hammering is recognised less reliably, and a hard bump can run it. It works beside the double pinch, with an action of its own.</string>
+    <string name="arm_sensitivity">Arm gesture sensitivity</string>
+    <string name="arm_sensitivity_low">Low</string>
+    <string name="arm_sensitivity_normal">Normal</string>
+    <string name="arm_sensitivity_high">High</string>
+    <string name="arm_sensitivity_description">Choose High if the watch misses your movement, and Low if the action runs by accident. High accepts a gentler movement, Low needs a stronger one.</string>
     <string name="pinch_shared_settings">These settings apply while music is playing or paused.</string>
     <string name="pinch_settings_save">Save</string>
     <string name="pinch_gesture_note">Touch thumb and index finger together twice. To skip more songs or keep changing the volume, keep pinching.</string>

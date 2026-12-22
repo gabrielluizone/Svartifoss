@@ -25,6 +25,7 @@ import com.google.android.material.button.MaterialButton
 import com.matejdro.wearutils.preferences.definition.Preferences
 import com.svartifoss.snfell.R
 import com.svartifoss.snfell.common.ArmGesture
+import com.svartifoss.snfell.common.ArmSensitivity
 import com.svartifoss.snfell.common.CommPaths
 import com.svartifoss.snfell.common.MiscPreferences
 import com.svartifoss.snfell.common.PinchCalibration
@@ -52,6 +53,7 @@ class PinchSettingsDialog : DialogFragment() {
     private var scope = PinchScope.SCREEN
     private var armDown = false
     private var armGesture = ArmGesture.TWIST_TWICE
+    private var armSensitivity = ArmSensitivity.NORMAL
     private var advanced = false
     private var settings = PinchDetectorSettings()
     private var openRequest: Job? = null
@@ -76,6 +78,8 @@ class PinchSettingsDialog : DialogFragment() {
                 ?: Preferences.getString(prefs, MiscPreferences.WEAR_PINCH_SCOPE))
         armGesture = ArmGesture.parse(state?.getString("armGesture")
                 ?: Preferences.getString(prefs, MiscPreferences.WEAR_ARM_GESTURE))
+        armSensitivity = ArmSensitivity.parse(state?.getString("armSensitivity")
+                ?: Preferences.getString(prefs, MiscPreferences.WEAR_ARM_SENSITIVITY))
         armDown = state?.getBoolean("armDown")
                 ?: Preferences.getBoolean(prefs, MiscPreferences.WEAR_PINCH_ARM_DOWN)
         advanced = state?.getBoolean("advanced") ?: false
@@ -132,6 +136,19 @@ class PinchSettingsDialog : DialogFragment() {
                 R.id.arm_twist_three_times -> ArmGesture.TWIST_THREE_TIMES
                 R.id.arm_hammer_twice -> ArmGesture.HAMMER_TWICE
                 else -> ArmGesture.TWIST_TWICE
+            }
+            updateColors()
+        }
+        binding.armSensitivityGroup.check(when (armSensitivity) {
+            ArmSensitivity.LOW -> R.id.arm_sensitivity_low
+            ArmSensitivity.NORMAL -> R.id.arm_sensitivity_normal
+            ArmSensitivity.HIGH -> R.id.arm_sensitivity_high
+        })
+        binding.armSensitivityGroup.setOnCheckedChangeListener { _, id ->
+            armSensitivity = when (id) {
+                R.id.arm_sensitivity_low -> ArmSensitivity.LOW
+                R.id.arm_sensitivity_high -> ArmSensitivity.HIGH
+                else -> ArmSensitivity.NORMAL
             }
             updateColors()
         }
@@ -246,7 +263,8 @@ class PinchSettingsDialog : DialogFragment() {
         binding.cancelButton.setTextColor(secondary)
         listOf(binding.nativeMode, binding.experimentalMode, binding.combinedMode,
                 binding.scopePlayer, binding.scopeScreen, binding.scopeAlways,
-                binding.armTwistTwice, binding.armTwistThreeTimes, binding.armHammerTwice).forEach { radio ->
+                binding.armTwistTwice, binding.armTwistThreeTimes, binding.armHammerTwice,
+                binding.armSensitivityLow, binding.armSensitivityNormal, binding.armSensitivityHigh).forEach { radio ->
             radio.setUseMaterialThemeColors(false)
             radio.buttonTintList = ColorStateList(arrayOf(intArrayOf(android.R.attr.state_checked), intArrayOf()),
                     intArrayOf(readable, secondary))
@@ -336,6 +354,7 @@ class PinchSettingsDialog : DialogFragment() {
                 .putString(MiscPreferences.WEAR_PINCH_SCOPE.key, scope.value)
                 .putBoolean(MiscPreferences.WEAR_PINCH_ARM_DOWN.key, armDown)
                 .putString(MiscPreferences.WEAR_ARM_GESTURE.key, armGesture.value)
+                .putString(MiscPreferences.WEAR_ARM_SENSITIVITY.key, armSensitivity.value)
                 .also { PinchPreferences.writeSettings(it, settings) }
                 .apply()
         dismiss()
@@ -383,6 +402,7 @@ class PinchSettingsDialog : DialogFragment() {
         outState.putString("scope", scope.value)
         outState.putBoolean("armDown", armDown)
         outState.putString("armGesture", armGesture.value)
+        outState.putString("armSensitivity", armSensitivity.value)
         outState.putBoolean("advanced", advanced)
         outState.putInt("sensitivity", settings.sensitivityPercent)
         outState.putInt("gap", settings.maxPinchGapMs)

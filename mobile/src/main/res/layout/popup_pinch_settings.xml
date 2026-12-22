@@ -97,6 +97,19 @@
             </RadioGroup>
             <TextView style="@style/PinchBody" android:layout_marginTop="8dp"
                 android:text="@string/arm_gesture_description" />
+            <TextView style="@style/PinchSection" android:layout_marginTop="20dp"
+                android:text="@string/arm_sensitivity" />
+            <RadioGroup android:id="@+id/arm_sensitivity_group" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:layout_marginTop="8dp">
+                <com.google.android.material.radiobutton.MaterialRadioButton android:id="@+id/arm_sensitivity_low"
+                    style="@style/PinchRadio" android:text="@string/arm_sensitivity_low" />
+                <com.google.android.material.radiobutton.MaterialRadioButton android:id="@+id/arm_sensitivity_normal"
+                    style="@style/PinchRadio" android:text="@string/arm_sensitivity_normal" />
+                <com.google.android.material.radiobutton.MaterialRadioButton android:id="@+id/arm_sensitivity_high"
+                    style="@style/PinchRadio" android:text="@string/arm_sensitivity_high" />
+            </RadioGroup>
+            <TextView style="@style/PinchBody" android:layout_marginTop="8dp"
+                android:text="@string/arm_sensitivity_description" />
             <View android:layout_width="match_parent" android:layout_height="1dp"
                 android:layout_marginVertical="20dp" android:background="@color/lyra_divider" />
             <TextView style="@style/PinchSection" android:text="@string/pinch_scope_title" />
