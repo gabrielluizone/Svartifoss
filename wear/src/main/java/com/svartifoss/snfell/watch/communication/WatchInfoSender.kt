@@ -50,6 +50,7 @@ class WatchInfoSender(private val context: Context, private val urgent: Boolean)
         // PhoneConnection keeps media-action icons by key and MainActivity draws them from there,
         // so the phone can stop sending the bytes inside every state. See MediaAction.iconKey.
         builder.actionIconsByKey = true
+        builder.compactPreferences = true
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
             // These labels are rendered by the *phone*, in the Controls screen, so they have to be

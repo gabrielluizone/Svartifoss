@@ -54,4 +54,35 @@ class WatchPreferenceMessageTest {
         val newer = WatchPreferenceMessage.decode(WatchPreferenceMessage.encode(200L, mapOf("k" to 2)))!!
         assertTrue(newer.sequence > older.sequence)
     }
+
+    @Test
+    fun aCompressedSnapshotSaysTheSame() {
+        val values = mapOf("aBool" to true, "aSet" to setOf("a", "b"), "aLong" to 9L,
+                "aString" to "caf\u00e9")
+        val decoded = WatchPreferenceMessage.decode(
+                WatchPreferenceMessage.encodeCompressed(42L, values))!!
+        assertEquals(42L, decoded.sequence)
+        assertEquals(values, decoded.values)
+    }
+
+    /** What the format is for: the keys of a real snapshot repeat the same words over and over. */
+    @Test
+    fun aRealSizedSnapshotShrinksToAFraction() {
+        val values = FaceScopedPreferences.SCOPED_KEYS.associate { "$it@expressive" to "follow" }
+        val plain = WatchPreferenceMessage.encode(1L, values).size
+        val compressed = WatchPreferenceMessage.encodeCompressed(1L, values).size
+        assertTrue("$plain -> $compressed", compressed * 3 < plain)
+    }
+
+    @Test
+    fun aDamagedOrOversizedCompressedSnapshotIsRefused() {
+        val good = WatchPreferenceMessage.encodeCompressed(1L, mapOf("k" to "value"))
+        assertNull(WatchPreferenceMessage.decode(good.copyOf(good.size / 2)))
+        assertNull(WatchPreferenceMessage.decode(byteArrayOf(2)))
+
+        val bomb = java.io.ByteArrayOutputStream()
+        bomb.write(2)
+        java.util.zip.GZIPOutputStream(bomb).use { it.write(ByteArray(4 * 1024 * 1024)) }
+        assertNull(WatchPreferenceMessage.decode(bomb.toByteArray()))
+    }
 }

@@ -4,8 +4,10 @@ import com.google.android.gms.wearable.DataEvent
 import com.google.android.gms.wearable.DataEventBuffer
 import com.google.android.gms.wearable.DataMapItem
 import com.google.android.gms.wearable.WearableListenerService
+import com.google.android.gms.wearable.DataMap
 import com.matejdro.wearutils.preferencesync.PreferencePusher
 import com.svartifoss.snfell.common.CommPaths
+import com.svartifoss.snfell.common.WatchPreferenceMessage
 import com.svartifoss.snfell.common.WatchPreferenceSyncProtocol
 import timber.log.Timber
 
@@ -20,6 +22,9 @@ class PreferencesReceiver : WearableListenerService() {
                 val sharedSequence = dataMap.get(WatchPreferenceSyncProtocol.SEQUENCE_KEY) as? Long
                 require(!dataMap.containsKey(WatchPreferenceSyncProtocol.SEQUENCE_KEY) || sharedSequence != null) {
                     "Invalid preference snapshot sequence"
+                }
+                if (dataMap.containsKey(WatchPreferenceSyncProtocol.COMPACT_KEY)) {
+                    return@mapNotNull compactSnapshot(dataMap)
                 }
                 val values = dataMap.keySet().mapNotNull entry@ { key ->
                     if (key == PreferencePusher.SYNC_KEYS_KEY || key == PreferencePusher.SYNC_REVISION_KEY ||
@@ -47,5 +52,19 @@ class PreferencesReceiver : WearableListenerService() {
         snapshots.maxWithOrNull(compareBy<ReceivedPreferenceSnapshot> { it.sharedProtocol }
                 .thenBy { if (it.sharedProtocol) it.sequence else it.legacyRevision })
                 ?.let { WatchPreferenceReceiver.receive(this, it) }
+    }
+
+    /** The compressed form. It is durable like the other one: what it does not name is removed. */
+    private fun compactSnapshot(dataMap: DataMap): ReceivedPreferenceSnapshot {
+        val snapshot = requireNotNull(WatchPreferenceMessage.decode(
+                dataMap.getByteArray(WatchPreferenceSyncProtocol.COMPACT_KEY))) {
+            "Unreadable compact preference snapshot"
+        }
+        require(snapshot.sequence == dataMap.getLong(WatchPreferenceSyncProtocol.SEQUENCE_KEY)) {
+            "Compact preference snapshot under another sequence"
+        }
+        return ReceivedPreferenceSnapshot(
+                snapshot.values.filterKeys(WatchPreferenceReceiver::isPreferenceKey),
+                snapshot.sequence, durable = true, sharedProtocol = true)
     }
 }

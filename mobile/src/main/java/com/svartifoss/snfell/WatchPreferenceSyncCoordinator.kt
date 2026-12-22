@@ -5,6 +5,9 @@ import android.content.SharedPreferences
 import androidx.preference.PreferenceManager
 import com.google.android.gms.common.GoogleApiAvailability
 import com.google.android.gms.common.GooglePlayServicesRepairableException
+import android.net.Uri
+import com.google.android.gms.wearable.DataClient
+import com.google.android.gms.wearable.PutDataMapRequest
 import com.google.android.gms.wearable.Wearable
 import com.matejdro.wearutils.messages.sendMessageToNearestClient
 import com.matejdro.wearutils.preferencesync.PreferencePusher
@@ -17,6 +20,7 @@ import com.svartifoss.snfell.common.MiscPreferences
 import com.svartifoss.snfell.common.ThemeAppearance
 import com.svartifoss.snfell.common.WatchPreferenceSyncProtocol
 import com.svartifoss.snfell.common.WatchPreferenceMessage
+import com.svartifoss.snfell.proto.WatchInfo
 import java.util.concurrent.atomic.AtomicLong
 import kotlin.math.max
 import kotlinx.coroutines.CompletableDeferred
@@ -28,6 +32,8 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.NonCancellable
+import kotlinx.coroutines.tasks.await
 import kotlinx.coroutines.withContext
 import timber.log.Timber
 import kotlin.math.min
@@ -383,11 +389,15 @@ internal class WatchPreferenceSyncCoordinator(context: Context) {
 
     private suspend fun putPreferenceSnapshot(publication: Publication) {
         try {
-            PreferencePusher.pushPreferences(
-                    appContext,
-                    SnapshotPreferences(publication.values),
-                    CommPaths.PREFERENCES_PREFIX,
-                    urgent = true)
+            if (watchesReadCompactSnapshots()) {
+                putCompactSnapshot(publication)
+            } else {
+                PreferencePusher.pushPreferences(
+                        appContext,
+                        SnapshotPreferences(publication.values),
+                        CommPaths.PREFERENCES_PREFIX,
+                        urgent = true)
+            }
             finishRefreshes(publication.sequence)
             if (publication === latestPublication) {
                 retryDelayMs = INITIAL_RETRY_MS
@@ -414,6 +424,51 @@ internal class WatchPreferenceSyncCoordinator(context: Context) {
         }
     }
 
+    /**
+     * The snapshot as one compressed blob. The sequence beside it is new for every publication, so
+     * a requested refresh is delivered even when nothing in the snapshot changed - what
+     * PreferencePusher's revision does for the other form.
+     */
+    private suspend fun putCompactSnapshot(publication: Publication) {
+        val request = withContext(Dispatchers.Default) {
+            PutDataMapRequest.create(CommPaths.PREFERENCES_PREFIX).apply {
+                dataMap.putLong(WatchPreferenceSyncProtocol.SEQUENCE_KEY, publication.sequence)
+                dataMap.putByteArray(WatchPreferenceSyncProtocol.COMPACT_KEY,
+                        WatchPreferenceMessage.encodeCompressed(
+                                publication.sequence, publication.values))
+            }.asPutDataRequest().setUrgent()
+        }
+        // As in PreferencePusher: cancelling the wait does not take back a put already handed over.
+        withContext(NonCancellable) {
+            Wearable.getDataClient(appContext).putDataItem(request).await()
+        }
+    }
+
+    /**
+     * Whether every watch that ever introduced itself reads the compressed form.
+     *
+     * Asked for each publication rather than remembered: it is a read of the phone's own store, and
+     * the answer changes the moment a watch app is updated. All of them, not the latest, because
+     * the item reaches every paired watch. None at all means the watch app is not installed yet,
+     * and the plain form is what any build of it can read.
+     */
+    private suspend fun watchesReadCompactSnapshots(): Boolean = try {
+        val items = Wearable.getDataClient(appContext).getDataItems(
+                Uri.parse("wear://*${CommPaths.DATA_WATCH_INFO}"),
+                DataClient.FILTER_LITERAL).await()
+        try {
+            items.count > 0 && items.all { WatchInfo.parseFrom(it.data).compactPreferences }
+        } finally {
+            items.release()
+        }
+    } catch (e: CancellationException) {
+        throw e
+    } catch (e: Exception) {
+        // The put or the send that follows meets the same failure and handles it.
+        Timber.d(e, "Could not ask which preference snapshot the watch reads")
+        false
+    }
+
     private fun finishRefreshes(sequence: Long, failure: Exception? = null) {
         refreshWaiters.filterKeys { it <= sequence }.values.toList().forEach {
             if (failure == null) it.complete(Unit) else it.completeExceptionally(failure)
@@ -422,8 +477,13 @@ internal class WatchPreferenceSyncCoordinator(context: Context) {
 
     private suspend fun sendImmediatePreferenceMessage(publication: Publication) {
         try {
+            val compact = watchesReadCompactSnapshots()
             val bytes = withContext(Dispatchers.Default) {
-                WatchPreferenceMessage.encode(publication.sequence, publication.values)
+                if (compact) {
+                    WatchPreferenceMessage.encodeCompressed(publication.sequence, publication.values)
+                } else {
+                    WatchPreferenceMessage.encode(publication.sequence, publication.values)
+                }
             }
             // Serialization can suspend while a newer snapshot is published. Skip obsolete work
             // before giving it to Play Services; a send already started is allowed to finish.

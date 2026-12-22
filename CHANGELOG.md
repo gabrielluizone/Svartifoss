@@ -12,6 +12,7 @@
 - **The first-run tips on the watch name your own controls.** They describe what each edge and swipe does today, in three pages instead of four, and explain why the watch asks to send notifications before it does. The guide on the phone was corrected too.
 - **The watch respects battery saver and “Remove animations”.** With battery saver on, waves, dancing bars and turning shapes stand still, the progress moves in steps, and a long title ends in an ellipsis instead of scrolling. “Remove animations” stops the decorative motion and keeps long titles scrolling, so you can still read them.
 - **Less goes over Bluetooth while you are not looking.** With the app’s screens closed, a new song sends its title, its state and its cover, but no longer the whole queue with its pictures. The queue catches up as soon as you open the app.
+- **Settings reach the watch in a much smaller package.** Every change you make on the phone sends about an eighth of what it did. Both apps need this version for it.
 
 ### Fixed
 

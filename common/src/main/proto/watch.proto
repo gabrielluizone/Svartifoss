@@ -31,6 +31,9 @@ message WatchInfo {
   // DataItem's assets, so the phone can leave the bytes out of the state. Absent on builds from
   // before the field, which keep receiving them inline.
   optional bool actionIconsByKey = 11;
+  // True when this watch reads preference snapshots compressed, on both transports (see
+  // WatchPreferenceMessage). Absent on builds from before the field, which would reject them.
+  optional bool compactPreferences = 12;
 
   message WatchButton {
     required string label = 1;

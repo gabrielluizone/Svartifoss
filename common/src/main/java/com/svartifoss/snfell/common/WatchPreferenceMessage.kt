@@ -5,6 +5,8 @@ import java.io.ByteArrayInputStream
 import java.io.ByteArrayOutputStream
 import java.io.DataInputStream
 import java.io.DataOutputStream
+import java.util.zip.GZIPInputStream
+import java.util.zip.GZIPOutputStream
 
 /**
  * Immediate phone → watch preference delivery over the low-latency MessageClient, complementing the
@@ -26,6 +28,14 @@ import java.io.DataOutputStream
 object WatchPreferenceMessage {
 
     private const val FORMAT_VERSION = 1
+
+    /** The version byte, then format 1 through gzip. The keys repeat the same few words and the
+     *  same face names hundreds of times: the snapshot of a new install goes from 28 KB to 5 KB. */
+    private const val FORMAT_COMPRESSED = 2
+
+    /** Far above any real snapshot, which the sender keeps under 100 KB. A damaged payload must
+     *  not be able to fill the memory of a watch. */
+    private const val MAX_DECOMPRESSED_BYTES = 1024 * 1024
 
     private const val TYPE_INT = 1
     private const val TYPE_LONG = 2
@@ -52,9 +62,42 @@ object WatchPreferenceMessage {
         return out.toByteArray()
     }
 
-    /** Decodes a blob produced by [encode], or null if it is malformed / a newer format. */
+    /** [encode] compressed, for a watch that says it reads it (`WatchInfo.compactPreferences`). */
+    fun encodeCompressed(sequence: Long, values: Map<String, *>): ByteArray {
+        val out = ByteArrayOutputStream()
+        out.write(FORMAT_COMPRESSED)
+        GZIPOutputStream(out).use { it.write(encode(sequence, values)) }
+        return out.toByteArray()
+    }
+
+    private fun decompress(bytes: ByteArray): ByteArray {
+        val out = ByteArrayOutputStream()
+        GZIPInputStream(ByteArrayInputStream(bytes, 1, bytes.size - 1)).use { input ->
+            val buffer = ByteArray(8 * 1024)
+            while (true) {
+                val read = input.read(buffer)
+                if (read < 0) break
+                out.write(buffer, 0, read)
+                require(out.size() <= MAX_DECOMPRESSED_BYTES) { "Preference snapshot too large" }
+            }
+        }
+        return out.toByteArray()
+    }
+
+    /** Decodes a blob produced by [encode] or [encodeCompressed], or null if it is malformed / a
+     *  newer format. */
     fun decode(bytes: ByteArray?): Snapshot? {
         if (bytes == null || bytes.isEmpty()) return null
+        return try {
+            if (bytes[0].toInt() == FORMAT_COMPRESSED) return decodePlain(decompress(bytes))
+            decodePlain(bytes)
+        } catch (e: Exception) {
+            null
+        }
+    }
+
+    private fun decodePlain(bytes: ByteArray): Snapshot? {
+        if (bytes.isEmpty()) return null
         return try {
             DataInputStream(ByteArrayInputStream(bytes)).use { stream ->
                 if (stream.readByte().toInt() != FORMAT_VERSION) return null
