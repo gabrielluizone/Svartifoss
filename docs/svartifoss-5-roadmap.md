@@ -63,7 +63,7 @@ Order is by what the person installing the app gains, then by risk.
 | --- | --- | --- |
 | C1 | The watch tells the phone when one of its screens is visible; with none, only the state and the playing cover travel | to do |
 | C2 | Compact preference sync | to do |
-| C3 | Shortcut icon on the watch face stops moving while the music is paused | to do |
+| C3 | Shortcut icon on the watch face stops moving while the music is paused | done, not seen on a watch |
 | C4 | Animations respect battery saver and "remove animations" | to do |
 | C5 | The phone reacts to volume settings, not to every system setting | to do |
 
@@ -147,7 +147,7 @@ What earlier investigations measured still holds: CPU during playback was 0.4% o
 
 - **Nothing checks whether anyone is looking** (read). On every track change the phone sends the queue with its thumbnails (urgent), up to four neighbouring covers, the backdrop when a face uses one, and the state with its cover. `MESSAGE_WATCH_OPENED` and `MESSAGE_WATCH_CLOSED` only feed the notification lifetime. The watch knows when a screen is visible (`PositionViewers`) and since 4.4.4 it does not even decode those pictures with the screen off.
 - **Preference sync is about 80 KB per phone process start and per edit** (estimate over the shipped defaults: 26 to 29 KB as a message, 52 to 57 KB as a DataItem). Compressed it is about 5.5 KB per transport, and about 2.5 KB with the active scope only.
-- **The shortcut icon on the watch face keeps its equalizer moving while paused** (read): `WatchMusicService` always sets the animated icon, and the pause hold is 30 minutes by default.
+- **The shortcut icon on the watch face keeps its equalizer moving while paused** (read): `WatchMusicService` always set the animated icon, and the pause hold is 30 minutes by default. Fixed with C3.
 - **No check of battery saver or of the system's animation scale** exists in the app's own frame loops (read).
 - The volume observer is registered on all of `Settings.System`, so any system setting change costs binder calls on the main thread.
 - `FileLogger` writes every level in release on both devices and flushes on the main looper.

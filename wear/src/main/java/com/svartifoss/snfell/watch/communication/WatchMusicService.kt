@@ -104,6 +104,16 @@ class WatchMusicService : LifecycleService() {
     private var foregroundActive = false
     private var hideWhileIdle = false
     private var lastOngoingTrackText: String? = null
+    private var lastOngoingIconMoves = false
+
+    /**
+     * Whether the shortcut's equalizer bars move, on the watch face and in the recents list. They
+     * move while the music plays and stand still in a pause, which can last for hours with the
+     * watch face in view. A pause counts only after [PAUSED_ICON_DELAY_MS]: many players pause for
+     * a moment at every track change, and each change of icon posts the notification again.
+     */
+    private var ongoingIconMoves = false
+    private var pausedIconJob: Job? = null
 
     override fun onCreate() {
         super.onCreate()
@@ -207,13 +217,34 @@ class WatchMusicService : LifecycleService() {
         }
     }
 
-    /**
-     * Re-posts the foreground notification when the displayed track changed. The OngoingActivity
-     * status is baked into the posted notification, so a change requires a re-post; skipping
-     * unchanged text keeps volume/seek state updates from churning the notification.
-     */
+    /** Follows the music with the shortcut's text and icon - see [ongoingIconMoves]. */
     private fun refreshOngoingStatus() {
-        if (!foregroundActive || currentTrackText() == lastOngoingTrackText) {
+        if (isMusicPlaying()) {
+            pausedIconJob?.cancel()
+            pausedIconJob = null
+            ongoingIconMoves = true
+        } else if (ongoingIconMoves && pausedIconJob == null) {
+            pausedIconJob = lifecycleScope.launch {
+                delay(PAUSED_ICON_DELAY_MS)
+                pausedIconJob = null
+                ongoingIconMoves = false
+                repostOngoingIfChanged()
+            }
+        }
+        repostOngoingIfChanged()
+    }
+
+    private fun isMusicPlaying(): Boolean =
+            phoneConnection.musicState.value?.data?.let { it.playing && !it.error } == true
+
+    /**
+     * Re-posts the foreground notification when what it shows changed. The OngoingActivity status
+     * and icon are baked into the posted notification, so a change requires a re-post; skipping
+     * the rest keeps volume/seek state updates from churning the notification.
+     */
+    private fun repostOngoingIfChanged() {
+        if (!foregroundActive) return
+        if (currentTrackText() == lastOngoingTrackText && ongoingIconMoves == lastOngoingIconMoves) {
             return
         }
         createWearNotification()
@@ -249,14 +280,20 @@ class WatchMusicService : LifecycleService() {
             notificationBuilder.setContentText(trackText)
         }
 
-        // The animated icon is what the interactive watch face's ongoing-activity indicator
-        // shows (faces that don't animate fall back to the static one, as does ambient) - the
-        // same 3-bar equalizer the in-app Up Next button plays.
+        val iconMoves = ongoingIconMoves
         val ongoingActivityBuilder = OngoingActivity.Builder(this, NOTIFICATION_ID_PERSISTENT, notificationBuilder)
-                .setAnimatedIcon(commonR.drawable.ic_equalizer_bars_animated)
                 .setStaticIcon(R.drawable.ic_notification_bars)
                 .setCategory(NotificationCompat.CATEGORY_TRANSPORT)
                 .setTouchIntent(openAppPendingIntent)
+
+        // The animated icon is what the interactive watch face's ongoing-activity indicator
+        // shows (faces that don't animate fall back to the static one, as does ambient) - the
+        // same 3-bar equalizer the in-app Up Next button plays. Only while the music plays: the
+        // watch face draws it for as long as it is on screen, and bars that move beside paused
+        // music also say the wrong thing.
+        if (iconMoves) {
+            ongoingActivityBuilder.setAnimatedIcon(commonR.drawable.ic_equalizer_bars_animated)
+        }
 
         // Without an explicit Status the launcher falls back to the notification content text,
         // which historically was empty here - that's why recents showed no track name. Set the
@@ -290,6 +327,7 @@ class WatchMusicService : LifecycleService() {
             )
             foregroundActive = true
             lastOngoingTrackText = trackText
+            lastOngoingIconMoves = iconMoves
         } catch (e: IllegalStateException) {
             Timber.w(e, "Could not promote WatchMusicService to foreground from background")
         }
@@ -364,3 +402,6 @@ private const val NOTIFICATION_ID_PERSISTENT = 1
 private const val KEY_NOTIFICATION_CHANNEL = "Service_Channel"
 
 private const val SERVICE_TIMEOUT = 30_000L
+
+/** How long a pause lasts before the shortcut's bars stop moving. */
+private const val PAUSED_ICON_DELAY_MS = 3_000L

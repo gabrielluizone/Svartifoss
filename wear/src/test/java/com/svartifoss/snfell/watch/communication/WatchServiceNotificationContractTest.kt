@@ -61,6 +61,31 @@ class WatchServiceNotificationContractTest {
                 service.contains("OngoingActivity.Builder(") && service.contains(".setTouchIntent("))
     }
 
+    /**
+     * The watch face draws the animated icon for as long as it is on screen, so a pause that keeps
+     * it moving costs frames for hours - and moving bars beside paused music say the wrong thing.
+     * The static icon has to stay unconditional: it is what the paused shortcut shows.
+     */
+    @Test
+    fun theShortcutMovesOnlyWhileTheMusicPlays() {
+        val service = withoutComments(File(moduleDir(), SERVICE_PATH).readText())
+
+        assertTrue(
+                "WatchMusicService must set the OngoingActivity's animated icon only under the " +
+                        "condition that says the music plays.",
+                Regex("""if \(iconMoves\) \{\s*ongoingActivityBuilder\.setAnimatedIcon\(""")
+                        .containsMatchIn(service) &&
+                        Regex("""setAnimatedIcon\(""").findAll(service).count() == 1)
+        assertTrue(
+                "The static icon is what a paused shortcut shows, so it is always set.",
+                Regex("""OngoingActivity\.Builder\([^;]*?\.setStaticIcon\(""")
+                        .containsMatchIn(service))
+        assertTrue(
+                "A change between playing and paused has to post the notification again, or the " +
+                        "icon keeps whatever the last track change gave it.",
+                service.contains("ongoingIconMoves == lastOngoingIconMoves"))
+    }
+
     private fun moduleDir(): File =
             listOf(File("."), File("wear"))
                     .firstOrNull { File(it, SERVICE_PATH).isFile }
