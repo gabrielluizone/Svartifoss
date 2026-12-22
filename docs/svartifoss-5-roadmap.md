@@ -45,7 +45,7 @@ Order is by what the person installing the app gains, then by risk.
 | A5 | No text under 10 sp on the watch, and mini buttons with a 48 dp touch target | to do |
 | A6 | Unit tests on GitHub for every push | to do |
 | A7 | The user's own YouTube key out of settings backups | done |
-| A8 | Automatic text contrast on in the shipped defaults, as 4.4.2 announced | to do |
+| A8 | Automatic text contrast on in the shipped defaults, as 4.4.2 announced | done |
 
 ### B. First minutes
 

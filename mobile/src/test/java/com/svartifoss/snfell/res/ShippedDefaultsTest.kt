@@ -55,6 +55,24 @@ class ShippedDefaultsTest {
                 keys().filterNot(DefaultConfigExport::shipsPreference))
     }
 
+    /**
+     * 4.4.2 turned the three on by default because a colour that already reads is left alone. The
+     * file kept switching them off on most layouts, so only installs that were updated got them -
+     * and "Reset this layout", which restores from here, took them away again.
+     */
+    @Test
+    fun `every layout starts with the text adapting to what is behind it`() {
+        val contrastKeys = listOf(
+                MiscPreferences.WEAR_TITLE_ADAPTIVE_CONTRAST,
+                MiscPreferences.WEAR_ARTIST_ADAPTIVE_CONTRAST,
+                MiscPreferences.WEAR_CLOCK_ADAPTIVE_CONTRAST)
+        contrastKeys.forEach { assertEquals(it.key, true, it.defaultValue) }
+        assertEquals(
+                emptyList<String>(),
+                keys().filter { key -> contrastKeys.any { it.key == baseKey(key) } }
+                        .filterNot { preferences.getJSONObject(it).getBoolean("value") })
+    }
+
     @Test
     fun `nothing in the file names a picture or a font only one phone has`() {
         assertEquals(

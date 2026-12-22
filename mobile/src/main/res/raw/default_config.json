@@ -2546,7 +2546,7 @@
     },
     "wear_artist_adaptive_contrast@carousel": {
       "type": "boolean",
-      "value": false
+      "value": true
     },
     "wear_font@immersive": {
       "type": "string",
@@ -2810,7 +2810,7 @@
     },
     "wear_clock_adaptive_contrast@chat": {
       "type": "boolean",
-      "value": false
+      "value": true
     },
     "wear_color_modifier@matejdro": {
       "type": "string",
@@ -3170,7 +3170,7 @@
     },
     "wear_title_adaptive_contrast@matejdro": {
       "type": "boolean",
-      "value": false
+      "value": true
     },
     "wear_overlay_backdrop_style@halo": {
       "type": "string",
@@ -3198,7 +3198,7 @@
     },
     "wear_clock_adaptive_contrast@artist": {
       "type": "boolean",
-      "value": false
+      "value": true
     },
     "wear_source_icon_scale@frame": {
       "type": "string",
@@ -3694,7 +3694,7 @@
     },
     "wear_artist_adaptive_contrast@immersive": {
       "type": "boolean",
-      "value": false
+      "value": true
     },
     "wear_up_next_pill_style@verse": {
       "type": "string",
@@ -3978,7 +3978,7 @@
     },
     "wear_artist_adaptive_contrast@depth": {
       "type": "boolean",
-      "value": false
+      "value": true
     },
     "wear_album_accent_source@immersive": {
       "type": "string",
@@ -4122,7 +4122,7 @@
     },
     "wear_clock_adaptive_contrast@matejdro": {
       "type": "boolean",
-      "value": false
+      "value": true
     },
     "wear_title_font_italic@ribbon": {
       "type": "boolean",
@@ -4278,7 +4278,7 @@
     },
     "wear_title_adaptive_contrast@carousel": {
       "type": "boolean",
-      "value": false
+      "value": true
     },
     "wear_metadata_cover_shape@classic": {
       "type": "string",
@@ -5022,7 +5022,7 @@
     },
     "wear_clock_adaptive_contrast@depth": {
       "type": "boolean",
-      "value": false
+      "value": true
     },
     "wear_show_track_title@artist": {
       "type": "boolean",
@@ -5090,7 +5090,7 @@
     },
     "wear_artist_adaptive_contrast@ribbon": {
       "type": "boolean",
-      "value": false
+      "value": true
     },
     "wear_track_time_font_scale@metadata": {
       "type": "string",
@@ -5346,7 +5346,7 @@
     },
     "wear_clock_adaptive_contrast@eclipse": {
       "type": "boolean",
-      "value": false
+      "value": true
     },
     "wear_edge_seek_enabled@chat": {
       "type": "boolean",
@@ -5610,7 +5610,7 @@
     },
     "wear_title_adaptive_contrast@vinyl": {
       "type": "boolean",
-      "value": false
+      "value": true
     },
     "wear_title_font_italic@expressive": {
       "type": "boolean",
@@ -5686,7 +5686,7 @@
     },
     "wear_artist_adaptive_contrast@matejdro": {
       "type": "boolean",
-      "value": false
+      "value": true
     },
     "wear_volume_color_mode@carousel": {
       "type": "string",
@@ -5754,7 +5754,7 @@
     },
     "wear_artist_adaptive_contrast@eclipse": {
       "type": "boolean",
-      "value": false
+      "value": true
     },
     "wear_artist_shadow_color_mode@poster": {
       "type": "string",
@@ -5818,7 +5818,7 @@
     },
     "wear_clock_adaptive_contrast@spectrum": {
       "type": "boolean",
-      "value": false
+      "value": true
     },
     "album_art_blur_radius@vinyl": {
       "type": "string",
@@ -6466,7 +6466,7 @@
     },
     "wear_clock_adaptive_contrast@ribbon": {
       "type": "boolean",
-      "value": false
+      "value": true
     },
     "wear_screen_theme@ribbon": {
       "type": "string",
@@ -6482,7 +6482,7 @@
     },
     "wear_title_adaptive_contrast@frame": {
       "type": "boolean",
-      "value": false
+      "value": true
     },
     "wear_lyrics_font_flex_width@poster": {
       "type": "string",
@@ -6734,7 +6734,7 @@
     },
     "wear_artist_adaptive_contrast@studio": {
       "type": "boolean",
-      "value": false
+      "value": true
     },
     "wear_chat_cover_shape@vinyl": {
       "type": "string",
@@ -6954,7 +6954,7 @@
     },
     "wear_clock_adaptive_contrast@custom_active": {
       "type": "boolean",
-      "value": false
+      "value": true
     },
     "wear_quick_panel_style@custom_active": {
       "type": "string",
@@ -7022,7 +7022,7 @@
     },
     "wear_title_adaptive_contrast@poster": {
       "type": "boolean",
-      "value": false
+      "value": true
     },
     "wear_classic_icons_visible@material": {
       "type": "boolean",
@@ -7362,7 +7362,7 @@
     },
     "wear_artist_adaptive_contrast@expressive": {
       "type": "boolean",
-      "value": false
+      "value": true
     },
     "wear_progress_style@expressive": {
       "type": "string",
@@ -7406,7 +7406,7 @@
     },
     "wear_title_adaptive_contrast@classic": {
       "type": "boolean",
-      "value": false
+      "value": true
     },
     "wear_show_source_icon@verse": {
       "type": "boolean",
@@ -7414,7 +7414,7 @@
     },
     "wear_title_adaptive_contrast@spectrum": {
       "type": "boolean",
-      "value": false
+      "value": true
     },
     "wear_track_time_font_flex_optical_size@immersive": {
       "type": "string",
@@ -7542,7 +7542,7 @@
     },
     "wear_title_adaptive_contrast@depth": {
       "type": "boolean",
-      "value": false
+      "value": true
     },
     "wear_artist_color_modifier@custom_active": {
       "type": "string",
@@ -7586,7 +7586,7 @@
     },
     "wear_title_adaptive_contrast@note": {
       "type": "boolean",
-      "value": false
+      "value": true
     },
     "wear_aod_art_treatment@ribbon": {
       "type": "string",
@@ -7966,7 +7966,7 @@
     },
     "wear_artist_adaptive_contrast@spectrum": {
       "type": "boolean",
-      "value": false
+      "value": true
     },
     "wear_clock_font_tracking@matejdro": {
       "type": "string",
@@ -8002,7 +8002,7 @@
     },
     "wear_artist_adaptive_contrast@metadata": {
       "type": "boolean",
-      "value": false
+      "value": true
     },
     "wear_expressive_seek_mode@halo": {
       "type": "string",
@@ -8206,7 +8206,7 @@
     },
     "wear_title_adaptive_contrast@artist": {
       "type": "boolean",
-      "value": false
+      "value": true
     },
     "wear_aod_show_progress@ribbon": {
       "type": "boolean",
@@ -8446,7 +8446,7 @@
     },
     "wear_artist_adaptive_contrast@halo": {
       "type": "boolean",
-      "value": false
+      "value": true
     },
     "ambient_album_art_opacity@halo": {
       "type": "string",
@@ -8482,7 +8482,7 @@
     },
     "wear_artist_adaptive_contrast@frame": {
       "type": "boolean",
-      "value": false
+      "value": true
     },
     "wear_title_text_mode@classic": {
       "type": "string",
@@ -8606,7 +8606,7 @@
     },
     "wear_title_adaptive_contrast@material": {
       "type": "boolean",
-      "value": false
+      "value": true
     },
     "wear_title_centered@matejdro": {
       "type": "boolean",
@@ -9170,7 +9170,7 @@
     },
     "wear_clock_adaptive_contrast@expressive": {
       "type": "boolean",
-      "value": false
+      "value": true
     },
     "wear_artist_shadow_strength@studio": {
       "type": "string",
@@ -9222,7 +9222,7 @@
     },
     "wear_title_adaptive_contrast@chat": {
       "type": "boolean",
-      "value": false
+      "value": true
     },
     "wear_lyrics_font_flex_width@expressive": {
       "type": "string",
@@ -9518,7 +9518,7 @@
     },
     "wear_title_adaptive_contrast@custom_active": {
       "type": "boolean",
-      "value": false
+      "value": true
     },
     "album_art_filter@artist": {
       "type": "string",
@@ -9962,7 +9962,7 @@
     },
     "wear_artist_adaptive_contrast@aurora": {
       "type": "boolean",
-      "value": false
+      "value": true
     },
     "wear_clock_font_flex_optical_size@split": {
       "type": "string",
@@ -9978,7 +9978,7 @@
     },
     "wear_artist_adaptive_contrast@chat": {
       "type": "boolean",
-      "value": false
+      "value": true
     },
     "wear_lyrics_backdrop_style@immersive": {
       "type": "string",
@@ -10214,7 +10214,7 @@
     },
     "wear_title_adaptive_contrast@eclipse": {
       "type": "boolean",
-      "value": false
+      "value": true
     },
     "wear_font_flex_grade@depth": {
       "type": "string",
@@ -10786,7 +10786,7 @@
     },
     "wear_clock_adaptive_contrast@verse": {
       "type": "boolean",
-      "value": false
+      "value": true
     },
     "wear_artist_outline_style@aurora": {
       "type": "string",
@@ -10942,7 +10942,7 @@
     },
     "wear_artist_adaptive_contrast@material": {
       "type": "boolean",
-      "value": false
+      "value": true
     },
     "wear_seek_layout@material": {
       "type": "string",
@@ -11210,7 +11210,7 @@
     },
     "wear_title_adaptive_contrast@ribbon": {
       "type": "boolean",
-      "value": false
+      "value": true
     },
     "wear_clock_adaptive_contrast@split": {
       "type": "boolean",
@@ -11406,11 +11406,11 @@
     },
     "wear_clock_adaptive_contrast@halo": {
       "type": "boolean",
-      "value": false
+      "value": true
     },
     "wear_title_adaptive_contrast@studio": {
       "type": "boolean",
-      "value": false
+      "value": true
     },
     "wear_title_font_flex_roundness@halo": {
       "type": "string",
@@ -12174,7 +12174,7 @@
     },
     "wear_clock_adaptive_contrast@aurora": {
       "type": "boolean",
-      "value": false
+      "value": true
     },
     "wear_artist_font_flex_roundness@depth": {
       "type": "string",
@@ -12378,7 +12378,7 @@
     },
     "wear_artist_adaptive_contrast@split": {
       "type": "boolean",
-      "value": false
+      "value": true
     },
     "wear_edge_progress_visible@note": {
       "type": "boolean",
@@ -13026,7 +13026,7 @@
     },
     "wear_clock_adaptive_contrast@material": {
       "type": "boolean",
-      "value": false
+      "value": true
     },
     "wear_title_text_mode@studio": {
       "type": "string",
@@ -13114,7 +13114,7 @@
     },
     "wear_artist_adaptive_contrast@vinyl": {
       "type": "boolean",
-      "value": false
+      "value": true
     },
     "wear_text_block_position@frame": {
       "type": "string",
@@ -13362,7 +13362,7 @@
     },
     "wear_artist_adaptive_contrast@classic": {
       "type": "boolean",
-      "value": false
+      "value": true
     },
     "wear_progress_gradient@ribbon": {
       "type": "boolean",
@@ -13934,7 +13934,7 @@
     },
     "wear_clock_adaptive_contrast@classic": {
       "type": "boolean",
-      "value": false
+      "value": true
     },
     "wear_accent_floor@halo": {
       "type": "string",
@@ -14058,7 +14058,7 @@
     },
     "wear_title_adaptive_contrast@aurora": {
       "type": "boolean",
-      "value": false
+      "value": true
     },
     "wear_title_font_weight@vinyl": {
       "type": "string",
@@ -14542,7 +14542,7 @@
     },
     "wear_title_adaptive_contrast@split": {
       "type": "boolean",
-      "value": false
+      "value": true
     },
     "wear_lyrics_font_flex_optical_size@halo": {
       "type": "string",
@@ -14878,7 +14878,7 @@
     },
     "wear_title_adaptive_contrast@expressive": {
       "type": "boolean",
-      "value": false
+      "value": true
     },
     "screen_buttons_bg_style@verse": {
       "type": "string",
@@ -14886,7 +14886,7 @@
     },
     "wear_title_adaptive_contrast@metadata": {
       "type": "boolean",
-      "value": false
+      "value": true
     },
     "wear_up_next_pill_style@classic": {
       "type": "string",
@@ -15030,7 +15030,7 @@
     },
     "wear_title_adaptive_contrast@halo": {
       "type": "boolean",
-      "value": false
+      "value": true
     },
     "wear_title_font_tracking@depth": {
       "type": "string",
@@ -15074,7 +15074,7 @@
     },
     "wear_title_adaptive_contrast@verse": {
       "type": "boolean",
-      "value": false
+      "value": true
     },
     "wear_title_font_italic@note": {
       "type": "boolean",
@@ -15286,7 +15286,7 @@
     },
     "wear_artist_adaptive_contrast@verse": {
       "type": "boolean",
-      "value": false
+      "value": true
     },
     "wear_metadata_show_credits@metadata": {
       "type": "boolean",
@@ -15334,7 +15334,7 @@
     },
     "wear_artist_adaptive_contrast@custom_active": {
       "type": "boolean",
-      "value": false
+      "value": true
     },
     "wear_list_row_size@classic": {
       "type": "string",
@@ -15406,7 +15406,7 @@
     },
     "wear_artist_adaptive_contrast@artist": {
       "type": "boolean",
-      "value": false
+      "value": true
     },
     "wear_volume_layout@studio": {
       "type": "string",
@@ -15482,7 +15482,7 @@
     },
     "wear_clock_adaptive_contrast@vinyl": {
       "type": "boolean",
-      "value": false
+      "value": true
     },
     "wear_metadata_show_release@split": {
       "type": "boolean",
@@ -15734,7 +15734,7 @@
     },
     "wear_artist_adaptive_contrast@note": {
       "type": "boolean",
-      "value": false
+      "value": true
     },
     "album_art_filter@custom_active": {
       "type": "string",
@@ -16558,7 +16558,7 @@
     },
     "wear_title_adaptive_contrast@immersive": {
       "type": "boolean",
-      "value": false
+      "value": true
     },
     "wear_artist_font@metadata": {
       "type": "string",
@@ -16866,7 +16866,7 @@
     },
     "wear_clock_adaptive_contrast@metadata": {
       "type": "boolean",
-      "value": false
+      "value": true
     },
     "wear_seek_layout@depth": {
       "type": "string",
