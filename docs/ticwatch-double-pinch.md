@@ -34,11 +34,19 @@ A watch app from before 5.0 reads `combined` as `native` and does not know the s
 
 Nothing listens without an action assigned to the double pinch, and nothing counts while the calibration screen is open.
 
-On an on-change sensor Android delivers the current value when it is switched on, which here can be the last pinch once more. `MobvoiPinchEventFilter` refuses a pinch that happened less than 300 ms after the sensor was switched on, or before it, judged by the event's own time. Mobvoi's sensors count time as `SystemClock.elapsedRealtimeNanos` does (seen on another sensor of the same hub). If the times make no sense, only what arrives in the first two seconds is at risk.
+On an on-change sensor Android delivers the current value when it is switched on, which here can be the last pinch once more. `MobvoiPinchEventFilter` refuses a pinch that happened less than 300 ms after the sensor was switched on, or before it, judged by the event's own time. The sensor clock cannot be trusted for this: on 2026-12-22 every sensor of the TicWatch ran 14.5 seconds ahead of `SystemClock.elapsedRealtimeNanos`. A time from the future is judged by its arrival instead. No repeated value was seen when the sensor was switched on in that recording.
+
+A pinch in the first second after the screen turns on is refused too (`PinchScreenOnGuard`). The sensor once reported one 0.65 s after the screen came on, while the arm was being raised.
 
 ### What a pinch runs
 
 With the player in front, the player runs its action, exactly as for any other control. Anywhere else `PinchCommand` decides from the same configuration: the phone is asked to run the action, volume and streaming shortcuts take the routes the watch uses for them, and an action that opens a screen on the watch does nothing, because Android does not let an app open a screen over another one. The watch vibrates only when something ran.
+
+### Pinching on
+
+Mobvoi's detector misses about half of the pinches made one after another. After a pinch that skipped a track, changed the volume or moved within the song, `PinchRepeatDetector` (common, pure) listens to the motion sensors for 2.5 seconds, and each short burst from the fingers runs the action again and starts the 2.5 seconds again. One pinch is enough. It needs no calibration, because the first pinch has already been confirmed. A burst counts 250 ms after it begins, if the arm was not turning. A touch ends it. Other actions, like play or pause, are never repeated.
+
+Many players report a pause for a moment at each skip. A repeat therefore runs what the first pinch ran, and never the action assigned to stopped music.
 
 With the screen off, a 5 second wake lock covers the message to the phone.
 
@@ -96,6 +104,22 @@ A guided probe on 2026-09-11 made eight attempts per run, each with a window of 
 
 So the watch's own detector misses some natural pinches, and once took an arm movement for one. The samples are too small for a rate.
 
+### A recorded session (2026-12-22)
+
+One wrist, one session, 268 seconds of both motion sensors and of `mobvoi_pinch`, with spoken cues and the screen off throughout. The tools are a small program for `app_process` and a script that speaks the cues. The recording is personal data and is not in the repository.
+
+| Step | Reported by the watch |
+| --- | --- |
+| Double pinch, wrist raised | 8 of 8, about 0.4 s after the first tap |
+| Raise the arm and pinch | 6 of 6, never less than 1.2 s after the arm was up |
+| Double pinches in a row, as fast as comfortable | 7 of about 13, never less than 1.1 s apart |
+| Double pinch with the arm hanging | 0 of 8 |
+| Single pinches | 0 of 8, as it should be |
+| Raise the arm eight times without pinching | 0 |
+| 20 s of ordinary arm movement | 0 |
+
+So the sensor works with the screen off, but not with the arm down. `PinchRepeatDetector` was designed on this recording: added to the watch's own detector it brings the pinches in a row from 7 to 12, and adds nothing while the arm is raised, lowered after a pinch, or moved. Its limits were chosen on the same recording that these numbers come from, so they show that it can work, not how well it works on another wrist.
+
 ### Why it only worked in perfect conditions (November 2026)
 
 Read from the code and from the log of a watch that was charging, not from pinches:
@@ -124,7 +148,8 @@ Weak pinches fail the calibration: at 52 Hz they do not stand out from tremor an
 
 Only a wrist can answer these, and the constants above should be tuned again with the answers:
 
-- How long the watch's own detector takes to recognise a pinch after it is switched on, and whether it repeats the last one.
+- How long the watch's own detector takes to recognise a pinch after it is switched on.
+- How often the repeats after a pinch run by accident in daily use, and how they do on other wrists.
 - Whether the calibrated detector recognises real pinches, and how often it fires in daily use.
 - What the sensor costs in battery with the screen on, and with the screen off through the wake-up variant.
 - Whether a Pixel Watch delivers the public gesture over the app's other screens as it does over the player.

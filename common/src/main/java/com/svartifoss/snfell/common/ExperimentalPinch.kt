@@ -132,7 +132,7 @@ class PinchMotion internal constructor(
  * 1.3 Hz, which let ordinary arm movement through almost whole. Coefficients come from the real
  * time between samples; asking a sensor for a rate is not the same as getting it.
  */
-class PinchMotionFilter(cutoffHz: Double) {
+class PinchMotionFilter(cutoffHz: Double, private val warmupNanos: Long = WARMUP_NANOS) {
     private val tau = 1.0 / (2 * PI * cutoffHz)
     private val previous = DoubleArray(6)
     private val stage1 = DoubleArray(6)
@@ -182,7 +182,7 @@ class PinchMotionFilter(cutoffHz: Double) {
         val band = length(fast[0] - slow[0], fast[1] - slow[1], fast[2] - slow[2])
         sway += dt / (SWAY_HOLD_SECONDS + dt) * (band - sway)
 
-        if (sample.timestampNanos - firstTimestamp < WARMUP_NANOS) return null
+        if (sample.timestampNanos - firstTimestamp < warmupNanos) return null
         return PinchMotion(sample.timestampNanos, stage2[0], stage2[1], stage2[2],
                 stage2[3], stage2[4], stage2[5], rotation, sway)
     }

@@ -95,6 +95,18 @@ object PinchListening {
     }
 }
 
+/**
+ * Turning the screen on is what people do with a raised arm or with the other hand, and the
+ * watch's own detector has taken that for a pinch (0.65 s after the screen came on). A pinch made
+ * on purpose needs longer: the quickest of a recorded wrist came 1.2 s after the arm was up.
+ */
+object PinchScreenOnGuard {
+    const val QUIET_AFTER_SCREEN_ON_MS = 1_000L
+
+    fun allows(nowMs: Long, screenOnSinceMs: Long?): Boolean =
+            screenOnSinceMs == null || nowMs - screenOnSinceMs >= QUIET_AFTER_SCREEN_ON_MS
+}
+
 /** With two detectors on, the slower one reports the same pinch again a moment later. */
 class PinchMerger {
     private var last: PinchDetector? = null

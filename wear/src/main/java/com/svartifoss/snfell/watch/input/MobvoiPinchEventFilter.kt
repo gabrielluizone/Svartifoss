@@ -20,7 +20,7 @@ internal class MobvoiPinchEventFilter {
 
     /**
      * [accept], for an event that has just arrived. All times are on the clock of
-     * `SystemClock.elapsedRealtimeNanos`, which is also the one sensor events are stamped with.
+     * `SystemClock.elapsedRealtimeNanos`; the sensor should use it, and the TicWatch runs 14.5 s ahead.
      *
      * An on-change sensor reports its current value when it is switched on, as Android requires,
      * so the first event of a subscription may be the last pinch once more. The watermark above

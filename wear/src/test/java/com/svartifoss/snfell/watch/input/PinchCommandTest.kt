@@ -11,6 +11,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
+import org.junit.Assert.assertFalse
 import org.junit.Test
 
 class PinchCommandTest {
@@ -71,5 +72,17 @@ class PinchCommandTest {
                 assertEquals("${field.name} runs on the phone", PinchCommand.AskPhone, command)
             }
         }
+    }
+
+    /** A stray movement after a pinch must never undo it. */
+    @Test
+    fun `only actions people run several times in a row are repeated`() {
+        assertTrue(assignment(StandardActions.ACTION_SKIP_TO_NEXT).repeatable)
+        assertTrue(assignment(StandardActions.ACTION_VOLUME_UP).repeatable)
+        for (key in listOf(StandardActions.ACTION_PLAY_PAUSE, StandardActions.ACTION_LIKE,
+                StandardActions.ACTION_MUTE, StandardActions.ACTION_SHUFFLE)) {
+            assertFalse(key, assignment(key).repeatable)
+        }
+        assertFalse(assignment(StandardActions.ACTION_SKIP_TO_NEXT, "app|link").repeatable)
     }
 }

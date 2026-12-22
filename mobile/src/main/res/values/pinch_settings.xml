@@ -35,11 +35,11 @@
     <string name="pinch_scope_always">Also with the screen off</string>
     <string name="pinch_scope_player_description">Runs the action only while the Svartifoss player is open.</string>
     <string name="pinch_scope_screen_description">Also works on the watch face and in other apps, while music plays or was paused recently. Some watches only allow it inside Svartifoss. Actions that open a watch screen run only in the player.</string>
-    <string name="pinch_scope_always_description">Works everywhere, even with your wrist down. It uses more battery, and an arm movement can change the music without you noticing. Some watches only allow the gesture inside Svartifoss.</string>
+    <string name="pinch_scope_always_description">Also works while the screen is off, with your wrist raised: a TicWatch does not notice pinches with the arm down. Uses more battery. Some watches only allow the gesture inside Svartifoss.</string>
     <string name="pinch_scope_experimental_description">The experimental detector works on every Svartifoss screen while the watch is awake. Choose Both detectors to use the gesture outside it.</string>
     <string name="pinch_shared_settings">These settings apply while music is playing or paused.</string>
     <string name="pinch_settings_save">Save</string>
-    <string name="pinch_gesture_note">Touch thumb and index finger together twice. Pinch settings say where it works.</string>
+    <string name="pinch_gesture_note">Touch thumb and index finger together twice. To skip more songs or keep changing the volume, keep pinching.</string>
     <string name="pinch_controls_uncalibrated">Experimental detector chosen, not calibrated yet. The watch\'s own detector is used until you calibrate.</string>
     <string name="pinch_controls_calibrated">Experimental detector calibrated. Pinch twice on a Svartifoss screen.</string>
 </resources>

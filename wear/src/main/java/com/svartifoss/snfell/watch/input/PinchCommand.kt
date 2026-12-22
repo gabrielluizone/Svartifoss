@@ -12,9 +12,24 @@ internal data class PinchAssignment(
         val title: String?,
         val volumeStep: Float
 ) {
+    /**
+     * Whether pinching on runs it again. Only for what people do several times in a row: a stray
+     * movement after "play or pause" must not undo it.
+     */
+    val repeatable: Boolean
+        get() = remoteUri == null && actionKey in REPEATABLE
+
     companion object {
         /** "None" on the phone. It is stored like any other action, and there is nothing to run. */
         private const val NONE = "com.svartifoss.snfell.actions.NullAction"
+
+        private val REPEATABLE = setOf(
+                StandardActions.ACTION_SKIP_TO_NEXT,
+                StandardActions.ACTION_SKIP_TO_PREV,
+                StandardActions.ACTION_SKIP_30_SECONDS,
+                StandardActions.ACTION_REVERSE_30_SECONDS,
+                StandardActions.ACTION_VOLUME_UP,
+                StandardActions.ACTION_VOLUME_DOWN)
 
         fun from(config: WatchActions): PinchAssignment? {
             val entry = config.actionsList

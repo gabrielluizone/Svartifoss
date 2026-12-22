@@ -23,9 +23,12 @@ import com.svartifoss.snfell.common.PinchDetector
 import com.svartifoss.snfell.common.PinchInteractionGuard
 import com.svartifoss.snfell.common.PinchListening
 import com.svartifoss.snfell.common.PinchMerger
+import com.svartifoss.snfell.common.PinchRepeatDetector
 import com.svartifoss.snfell.common.PinchScope
+import com.svartifoss.snfell.common.PinchScreenOnGuard
 import com.svartifoss.snfell.common.PinchSurroundings
 import com.svartifoss.snfell.common.PinchSurroundings.Front
+import com.svartifoss.snfell.common.actions.StandardActions
 import com.svartifoss.snfell.proto.ShortcutPlayMode
 import com.svartifoss.snfell.proto.WatchActions
 import com.svartifoss.snfell.watch.communication.PhoneAudioOutput
@@ -124,6 +127,19 @@ object PinchGestures {
         private val merger = PinchMerger()
         private var gestureSettings: PinchRegistration? = null
 
+        /** The seconds after a pinch in which another one repeats it. */
+        private class Repeating(val from: PinchDetector, val assignment: PinchAssignment,
+                                val registration: PinchRegistration)
+
+        private val handler = Handler(Looper.getMainLooper())
+        private var repeating: Repeating? = null
+        private var lastRepeatMs: Long? = null
+        private val endOfRepeats = Runnable { stopRepeating() }
+
+        private var screenOn = false
+        /** Null until the screen has been seen turning on. */
+        private var screenOnSinceMs: Long? = null
+
         private var focusView: View? = null
         private val focusListener = ViewTreeObserver.OnWindowFocusChangeListener { refresh() }
         private val displayListener = object : DisplayManager.DisplayListener {
@@ -135,7 +151,8 @@ object PinchGestures {
         }
 
         fun start() {
-            displays?.registerDisplayListener(displayListener, Handler(Looper.getMainLooper()))
+            displays?.registerDisplayListener(displayListener, handler)
+            screenOn = surroundings().screenOn
             FrontActivity.onChange = ::refresh
             if (PinchDetector.WINDOW in PinchInputs.ownDetector(service).detectors) {
                 gestureSettings = PinchInputs.watchGestureSettings(service, ::onGestureSettingsChanged)
@@ -163,6 +180,7 @@ object PinchGestures {
             displays?.unregisterDisplayListener(displayListener)
             FrontActivity.onChange = null
             watchFocusOf(null)
+            stopRepeating()
             quietly { gestureSettings?.unregister() }
             PinchDetector.entries.forEach(::close)
         }
@@ -206,6 +224,10 @@ object PinchGestures {
         fun refresh() {
             watchFocusOf(FrontActivity.current())
             val around = surroundings()
+            if (around.screenOn != screenOn) {
+                screenOn = around.screenOn
+                if (screenOn) screenOnSinceMs = SystemClock.elapsedRealtime()
+            }
             for (detector in PinchDetector.entries) {
                 val wanted = detector in capability.detectors && isAssigned(detector) &&
                         PinchListening.listens(detector, options.scope, around)
@@ -265,7 +287,10 @@ object PinchGestures {
             Timber.d("Double pinch: %s stopped", detector)
         }
 
-        fun onUserInteraction() = listening.values.forEach { it.registration?.onUserInteraction() }
+        fun onUserInteraction() {
+            listening.values.forEach { it.registration?.onUserInteraction() }
+            stopRepeating()
+        }
 
         fun onPinch(detector: PinchDetector) {
             val now = SystemClock.elapsedRealtime()
@@ -274,6 +299,10 @@ object PinchGestures {
                 !PinchListening.counts(detector, options.scope, around) -> "not on this screen"
                 detector == PinchDetector.MOTION &&
                         !PinchInteractionGuard.allows(now, lastInteractionMs) -> "right after a touch"
+                detector == PinchDetector.SENSOR && around.screenOn &&
+                        !PinchScreenOnGuard.allows(now, screenOnSinceMs) -> "the screen has just turned on"
+                lastRepeatMs.let { it != null && now - it < PinchRepeatDetector.SAME_PINCH_MS } ->
+                    "already ran as a repeat"
                 !merger.accept(detector, now) -> "already reported by the other detector"
                 else -> null
             }
@@ -281,6 +310,8 @@ object PinchGestures {
                 Timber.i("Double pinch: %s ignored, %s", detector, refusal)
                 return
             }
+            // Read before running: the action itself can change what is assigned.
+            val assignment = currentAssignment()
             if (!run(around)) {
                 Timber.i("Double pinch: %s, with nothing to run here", detector)
                 return
@@ -291,6 +322,50 @@ object PinchGestures {
             Timber.i("Double pinch: %s ran the assigned action", detector)
             buzz()
             quietly { listening[detector]?.registration?.notifyConsumed() }
+            if (assignment?.repeatable == true) startRepeating(detector, assignment) else stopRepeating()
+        }
+
+        private fun startRepeating(from: PinchDetector, assignment: PinchAssignment) {
+            handler.removeCallbacks(endOfRepeats)
+            if (repeating?.from != from || repeating?.assignment != assignment) {
+                stopRepeating()
+                val registration = PinchInputs.repeats(service, ::onRepeat) ?: return
+                repeating = Repeating(from, assignment, registration)
+            }
+            handler.postDelayed(endOfRepeats, PinchRepeatDetector.WINDOW_MS)
+        }
+
+        private fun stopRepeating() {
+            handler.removeCallbacks(endOfRepeats)
+            val ended = repeating ?: return
+            repeating = null
+            quietly { ended.registration.unregister() }
+        }
+
+        private fun onRepeat() {
+            val active = repeating ?: return
+            val around = surroundings()
+            if (!PinchListening.counts(active.from, options.scope, around)) return stopRepeating()
+            if (!repeat(active.assignment, around)) return stopRepeating()
+            lastRepeatMs = SystemClock.elapsedRealtime()
+            if (!around.screenOn) awake?.acquire(SEND_AWAKE_MS)
+            Timber.i("Double pinch: repeated")
+            buzz()
+            startRepeating(active.from, active.assignment)
+        }
+
+        /**
+         * Many players report a pause for a moment at each skip, and the assignment for stopped
+         * music, often "play", would then run instead. What was pinched for is what is repeated.
+         */
+        private fun repeat(assignment: PinchAssignment, around: PinchSurroundings): Boolean {
+            if (currentAssignment() == assignment) return run(around)
+            when (assignment.actionKey) {
+                StandardActions.ACTION_SKIP_TO_NEXT -> send("the skip") { phone.sendSkipNext() }
+                StandardActions.ACTION_SKIP_TO_PREV -> send("the skip") { phone.sendSkipPrevious() }
+                else -> return false
+            }
+            return true
         }
 
         private fun run(around: PinchSurroundings): Boolean {

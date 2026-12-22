@@ -17,6 +17,7 @@ import com.svartifoss.snfell.common.PinchDetector
 import com.svartifoss.snfell.common.PinchDetectorSettings
 import com.svartifoss.snfell.common.PinchMode
 import com.svartifoss.snfell.common.PinchPreferences
+import com.svartifoss.snfell.common.PinchRepeatDetector
 import com.svartifoss.snfell.common.PinchScope
 import java.util.function.Consumer
 import timber.log.Timber
@@ -136,6 +137,16 @@ internal object PinchInputs {
 
             // The touch may have left half a pair behind, and it must not complete one.
             override fun onUserInteraction() = detector.reset()
+        }
+    }
+
+    /** Hears the pinches that follow one just recognised. Meant to run for seconds. */
+    fun repeats(context: Context, onPinch: () -> Unit): PinchRegistration? {
+        val detector = PinchRepeatDetector()
+        val input = PinchMotionInput.register(context) { if (detector.add(it)) onPinch() }
+                ?: return null
+        return object : PinchRegistration {
+            override fun unregister() = input.unregister()
         }
     }
 
