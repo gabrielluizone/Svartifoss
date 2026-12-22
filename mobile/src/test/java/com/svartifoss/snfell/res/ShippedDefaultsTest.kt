@@ -47,6 +47,24 @@ class ShippedDefaultsTest {
         }
     }
 
+    /**
+     * The file is the same on every phone, so it cannot know which players are installed or which
+     * buttons a watch has. The controls and the menu are generated instead, and an entry here would
+     * win over them, since the importer writes the files the generator only fills when missing.
+     */
+    @Test
+    fun `the file carries settings and layouts, never controls, shortcuts or icons`() {
+        val sections = document.getJSONArray("includedSections")
+        assertEquals(
+                DefaultConfigExport.INCLUDED_SECTIONS.map { it.id }.toSet(),
+                (0 until sections.length()).map { sections.getString(it) }.toSet())
+        listOf("buttonConfigPlaying", "buttonConfigStopped", "actionList", "userData", "assets",
+                "namedPreferences", "internalFiles").forEach {
+            assertFalse("default_config.json must not carry $it", document.has(it))
+        }
+        assertEquals(0, document.getJSONObject("watchThemes").getJSONArray("profiles").length())
+    }
+
     @Test
     fun `everything in the file is something the exporter would write`() {
         assertEquals(

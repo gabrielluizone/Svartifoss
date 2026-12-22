@@ -3,6 +3,7 @@ package com.svartifoss.snfell.config
 import com.svartifoss.snfell.common.MatejdroArtistAutosizeMigration
 import com.svartifoss.snfell.common.MiscPreferences
 import com.svartifoss.snfell.music.ShortcutArtworkFetcher
+import org.json.JSONArray
 import org.json.JSONObject
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -20,46 +21,35 @@ import org.junit.Test
  */
 class DefaultConfigExportTest {
 
+    /**
+     * Settings and looks, and nothing that belongs to a person or to one phone.
+     *
+     * The controls, the menu, the shortcuts and their icons shipped until 4.4.4, which gave every
+     * customer buttons for players they did not have. They are generated on each phone now.
+     */
     @Test
-    fun `personal, consent and device-local state never become defaults`() {
+    fun `only settings and layouts become defaults`() {
         assertEquals(
-                setOf(
-                        ConfigBackupSection.HISTORY,
-                        ConfigBackupSection.PRIVACY,
-                        ConfigBackupSection.LOCAL_APP_STATE),
-                DefaultConfigExport.EXCLUDED_SECTIONS)
+                setOf(ConfigBackupSection.APP_SETTINGS, ConfigBackupSection.WATCH_APPEARANCE),
+                DefaultConfigExport.INCLUDED_SECTIONS)
+        assertEquals(
+                ConfigBackupSection.ALL,
+                DefaultConfigExport.INCLUDED_SECTIONS + DefaultConfigExport.EXCLUDED_SECTIONS)
 
         // Stated through the section mapping rather than by naming keys, because that mapping is
         // what the exporter actually consults - listing the keys again would let the two drift.
-        listOf("search_history", "track_history",
+        listOf("search_history", "track_history", "playlist_shortcuts",
                 MiscPreferences.CRASH_REPORTING_ENABLED.key,
                 MiscPreferences.ANNOUNCEMENTS_ENABLED.key,
                 "notification_access_prompted", "face_reset_prompt_handled",
                 "center_long_press_repaired", "update_last_check_ms",
+                GlobalActionConfig.hardwarePendingKey(playing = true),
+                GlobalActionConfig.hardwarePendingKey(playing = false),
                 MatejdroArtistAutosizeMigration.MARKER_KEY).forEach { key ->
             assertFalse(
                     "$key must not ship as a default",
                     ConfigBackup.sectionForPreference(key) in DefaultConfigExport.INCLUDED_SECTIONS)
         }
-    }
-
-    /** The point of the file: the author's setup is what a fresh install should arrive wearing. */
-    @Test
-    fun `the setup itself does ship`() {
-        listOf(
-                ConfigBackupSection.BUTTONS,
-                ConfigBackupSection.ACTIONS,
-                ConfigBackupSection.APP_SETTINGS,
-                ConfigBackupSection.WATCH_APPEARANCE,
-                ConfigBackupSection.PLAYLIST_SHORTCUTS,
-                ConfigBackupSection.ICONS,
-                ConfigBackupSection.AUXILIARY_DATA
-        ).forEach {
-            assertTrue("$it belongs in a defaults snapshot", it in DefaultConfigExport.INCLUDED_SECTIONS)
-        }
-        assertEquals(
-                ConfigBackupSection.ALL,
-                DefaultConfigExport.INCLUDED_SECTIONS + DefaultConfigExport.EXCLUDED_SECTIONS)
     }
 
     /**
@@ -103,11 +93,24 @@ class DefaultConfigExportTest {
         assertTrue(DefaultConfigExport.shipsPreference("wear_font@poster"))
     }
 
-    /** The icon metadata has to travel with the icon files; the gallery account must not. */
+    /** A theme somebody has applied lives in a scope of its own, and names nothing a new install has. */
     @Test
-    fun `auxiliary stores ship the icons but not the gallery account`() {
-        assertTrue(DefaultConfigExport.shipsNamedPreferenceStore("custom_icon_storage"))
-        assertFalse(DefaultConfigExport.shipsNamedPreferenceStore("community_theme_submission"))
+    fun `an applied theme never ships`() {
+        assertFalse(DefaultConfigExport.shipsPreference("wear_font@custom_active"))
+        listOf(MiscPreferences.WEAR_ACTIVE_CUSTOM_THEME_ID,
+                MiscPreferences.WEAR_AVAILABLE_CUSTOM_THEMES,
+                MiscPreferences.WEAR_CUSTOM_THEME_SCHEMA,
+                MiscPreferences.WEAR_CUSTOM_THEME_COMPLETE,
+                MiscPreferences.WEAR_CUSTOM_THEME_REVISION).forEach {
+            assertFalse(it.key, DefaultConfigExport.shipsPreference(it.key))
+        }
+    }
+
+    /** Which app opens a service's links is a choice among the apps on one phone. */
+    @Test
+    fun `the author's own app routes never ship`() {
+        assertFalse(DefaultConfigExport.shipsPreference("streaming_target_package_spotify"))
+        assertTrue(DefaultConfigExport.shipsPreference("streaming_open_mode"))
     }
 
     @Test
@@ -116,35 +119,35 @@ class DefaultConfigExportTest {
                 .put("preferences", JSONObject()
                         .put(MiscPreferences.APP_LANGUAGE.key, "pt-BR")
                         .put("wear_font", "roboto")
-                        .put("wear_font@poster", "serif"))
-                .put("namedPreferences", JSONObject()
-                        .put("custom_icon_storage", JSONObject())
-                        .put("community_theme_submission", JSONObject()))
+                        .put("wear_font@poster", "serif")
+                        .put("wear_font@custom_active", "serif"))
+                .put("watchThemes", JSONObject()
+                        .put("schemaVersion", 1)
+                        .put("activeProfileId", "a-theme")
+                        .put("profiles", JSONArray().put(JSONObject().put("id", "a-theme"))))
 
         val removed = DefaultConfigExport.redact(json)
 
         val prefs = json.getJSONObject("preferences")
-        assertFalse(prefs.has(MiscPreferences.APP_LANGUAGE.key))
-        assertTrue(prefs.has("wear_font"))
-        assertTrue(prefs.has("wear_font@poster"))
+        assertEquals(setOf("wear_font", "wear_font@poster"), prefs.keys().asSequence().toSet())
 
-        val stores = json.getJSONObject("namedPreferences")
-        assertTrue(stores.has("custom_icon_storage"))
-        assertFalse(stores.has("community_theme_submission"))
+        // Emptied rather than removed: the importer requires a library beside the appearance.
+        val library = json.getJSONObject("watchThemes")
+        assertEquals(1, library.getInt("schemaVersion"))
+        assertTrue(library.isNull("activeProfileId"))
+        assertEquals(0, library.getJSONArray("profiles").length())
 
         assertEquals(
-                setOf(
-                        MiscPreferences.APP_LANGUAGE.key,
-                        "namedPreferences/community_theme_submission"),
+                setOf(MiscPreferences.APP_LANGUAGE.key, "wear_font@custom_active", "watchThemes/profiles"),
                 removed.toSet())
     }
 
-    /** A document with neither block is not an error: a snapshot can legitimately carry no
-     *  auxiliary stores, and redaction must not invent them. */
+    /** A document with neither block is not an error, and redaction must not invent them. */
     @Test
     fun `redaction tolerates a document missing those blocks`() {
         val json = JSONObject().put("schemaVersion", 7)
         assertTrue(DefaultConfigExport.redact(json).isEmpty())
         assertFalse(json.has("preferences"))
+        assertFalse(json.has("watchThemes"))
     }
 }

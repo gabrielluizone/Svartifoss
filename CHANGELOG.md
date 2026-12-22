@@ -2,8 +2,13 @@
 
 ## Unreleased
 
+### Changed
+
+- **New installs start with controls that fit the phone and the watch.** The watch's side buttons work right away, and the music apps on your phone fill the actions menu and the buttons shown while nothing plays. The left and right edges change tracks, the top opens the queue and the bottom opens the lyrics, whether or not music is playing. An existing setup is not touched.
+
 ### Fixed
 
+- **Losing the saved controls no longer resets your settings.** When Android could not read the controls after a system update, the app put every setting back to the factory ones. Now only the controls start over.
 - **New installs no longer look things up online by themselves.** From 4.0 to 4.4.4 a new install started with “Fetch shortcut names and artwork online” and “Look up track details online” switched on, although the privacy policy says both are off until you turn them on. If you installed one of those versions, check the two switches under Settings → Apps.
 - **Automatic text contrast is on for new installs too.** 4.4.2 turned it on by default, but a new install and “Reset this layout” still switched it off on most layouts.
 - **A YouTube key you paste stays on the phone.** Settings backups included it, although the setting says they never do. If you shared a backup after pasting a key, replace that key.

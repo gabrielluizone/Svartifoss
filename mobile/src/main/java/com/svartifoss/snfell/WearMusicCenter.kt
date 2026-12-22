@@ -13,6 +13,7 @@ import com.svartifoss.snfell.common.MiscPreferences
 import com.svartifoss.snfell.common.MatejdroArtistAutosizeMigration
 import com.svartifoss.snfell.common.logging.ReleaseLogcatTree
 import com.svartifoss.snfell.config.ActionConfig
+import com.svartifoss.snfell.config.GlobalActionConfig
 import com.svartifoss.snfell.di.DaggerAppComponent
 import com.svartifoss.snfell.di.GlobalConfig
 import com.svartifoss.snfell.logging.CrashlyticsExceptionWearHandler
@@ -41,9 +42,10 @@ class WearMusicCenter : Application(), HasAndroidInjector {
     /**
      * The button configuration, for the one caller that has to read it with no service to ask:
      * a watch button pressed while [com.svartifoss.snfell.music.MusicService] is not running (see
-     * `WatchCommandDelivery`). Lazy because building it can seed the bundled defaults from disk,
-     * and that has no business running on every process start. The same singleton the service and
-     * the screens are given, so there is still exactly one config.
+     * `WatchCommandDelivery`). Lazy because building it reads three files, which most process
+     * starts have no use for; [onCreate] builds it only while there are defaults left to write.
+     * The same singleton the service and the screens are given, so there is still exactly one
+     * config.
      */
     @Inject
     @GlobalConfig
@@ -82,6 +84,17 @@ class WearMusicCenter : Application(), HasAndroidInjector {
         // Nothing here is repairable - a device that lies about SDK_INT crashes inside AndroidX,
         // not inside our code - so this only makes the next such report say so on its own.
         PlatformApiProbe.runAndReport()
+
+        // Before anything below reads, migrates or sends a setting: on a new install this writes
+        // the ones everything else starts from, and until a watch has reported its buttons it is
+        // also what waits for them.
+        if (GlobalActionConfig.hasPendingDefaults(this)) {
+            try {
+                globalConfig.get()
+            } catch (e: RuntimeException) {
+                Timber.e(e, "Could not prepare the default configuration")
+            }
+        }
 
         repairCenterLongPressPreference()
         migrateRetiredArtistPhotoStyle()

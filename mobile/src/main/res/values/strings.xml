@@ -40,7 +40,7 @@
     <string name="dev_copy_debug_info">Copy debug info</string>
     <string name="dev_copy_debug_info_description">Copy build and device details to the clipboard</string>
     <string name="dev_export_defaults">Export as app defaults</string>
-    <string name="dev_export_defaults_description">Saves this setup as default_config.json, the state a new install starts from. Leaves out history, consent choices and this phone\'s own state.</string>
+    <string name="dev_export_defaults_description">Saves your settings and layouts as default_config.json, which a new install starts from. Leaves out controls, shortcuts, saved themes and anything personal.</string>
     <string name="dev_export_defaults_done">Defaults exported (%1$s)</string>
     <string name="dev_report_copy">Copy</string>
     <string name="dev_report_copied">Report copied</string>

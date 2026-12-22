@@ -124,7 +124,9 @@ object ConfigBackup {
             "face_reset_prompt_handled",
             "update_last_check_ms",
             "update_last_notified_tag",
-            "update_last_seen_version_code"
+            "update_last_seen_version_code",
+            GlobalActionConfig.hardwarePendingKey(playing = true),
+            GlobalActionConfig.hardwarePendingKey(playing = false)
     )
 
     private data class AssetStore(
@@ -382,6 +384,11 @@ object ConfigBackup {
             editor.putString(MiscPreferences.WEAR_CUSTOM_THEME_REVISION.key, "0")
             editor.putBoolean(MiscPreferences.WEAR_CUSTOM_THEME_COMPLETE.key, false)
         }
+        if (ConfigBackupSection.BUTTONS in selectedSections) {
+            // The restored controls are complete, physical buttons included or left out on purpose.
+            editor.remove(GlobalActionConfig.hardwarePendingKey(playing = true))
+            editor.remove(GlobalActionConfig.hardwarePendingKey(playing = false))
+        }
         editor.apply()
 
         // Push the restored shortcut library to the watch's dedicated cache so it appears there
@@ -597,11 +604,9 @@ object ConfigBackup {
     ): List<RestoredNamedPreferenceStore> {
         val storesJson = json.optJSONObject(NAMED_PREFERENCES_KEY)
                 ?: throw IOException("Backup is missing named preferences")
-        // A store absent from the document is left untouched, not an error: DefaultConfigExport
-        // deliberately redacts community_theme_submission (the author's own gallery identity)
-        // before this ever reaches an install, and ConfigBackup.export() itself always writes
-        // every registered store's key (even an empty one), so a key that is genuinely missing
-        // here only ever means "this document was never meant to carry it" - never corruption.
+        // A store absent from the document is left untouched, not an error: ConfigBackup.export()
+        // always writes every registered store's key (even an empty one), so a missing one means
+        // the document comes from a build that did not have that store yet - never corruption.
         return namedPreferenceStores(context).mapNotNull { store ->
             val valuesJson = storesJson.optJSONObject(store.name) ?: return@mapNotNull null
             val values = LinkedHashMap<String, JSONObject>()

@@ -1038,9 +1038,8 @@ class MiscSettingsFragment : PreferenceFragmentCompatEx() {
     /**
      * Writes the defaults snapshot and reports its size.
      *
-     * The size is on screen because this file is compiled into the APK: the icon stores travel
-     * with it, so a library of fetched shortcut artwork can turn a few kilobytes of settings into
-     * several megabytes of release, and nothing else would say so until the build was measured.
+     * The size is on screen because this file is compiled into the APK and read at every first
+     * start, and nothing else would say it had grown until the build was measured.
      */
     private fun exportDefaultConfigTo(uri: Uri) {
         val context = context ?: return
