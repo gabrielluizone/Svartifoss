@@ -97,7 +97,11 @@ class SettingsHomeFragment : Fragment() {
             }
         }
 
-        tabsMediator = TabLayoutMediator(binding.settingsTabs, binding.settingsPager) { tab, position ->
+        // Match the watch editor. Inflating intervening pages during a long animated jump can
+        // leave Apps selected with Data & support on screen. Swiping still works normally.
+        tabsMediator = TabLayoutMediator(
+                binding.settingsTabs, binding.settingsPager,
+                /* autoRefresh = */ true, /* smoothScroll = */ false) { tab, position ->
             tab.setText(sections[position].title)
         }.also { it.attach() }
 
