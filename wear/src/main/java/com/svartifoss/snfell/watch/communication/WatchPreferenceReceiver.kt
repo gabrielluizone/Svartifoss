@@ -26,6 +26,12 @@ internal object WatchPreferenceReceiver {
     fun isPreferenceKey(key: String): Boolean =
             key != WatchPreferenceSyncProtocol.SEQUENCE_KEY && !key.startsWith(STATE_PREFIX)
 
+    /** False on a new install until the phone's first snapshot of either form arrives. */
+    fun hasReceivedAny(context: Context): Boolean {
+        val prefs = PreferenceManager.getDefaultSharedPreferences(context)
+        return prefs.contains(KEY_SEQUENCE)
+    }
+
     @Synchronized
     fun receive(context: Context, snapshot: ReceivedPreferenceSnapshot) {
         val prefs = PreferenceManager.getDefaultSharedPreferences(context)

@@ -23,6 +23,7 @@
 - **The bezel of Galaxy Watch Classic models changes the volume without any setup.** It did nothing until you gave both directions an action in Controls. Now it follows Settings → Behavior → Rotary crown / bezel until you do.
 - **New installs no longer look things up online by themselves.** From 4.0 to 4.4.4 a new install started with “Fetch shortcut names and artwork online” and “Look up track details online” switched on, although the privacy policy says both are off until you turn them on. If you installed one of those versions, check the two switches under Settings → Apps.
 - **Automatic text contrast is on for new installs too.** 4.4.2 turned it on by default, but a new install and “Reset this layout” still switched it off on most layouts.
+- **A watch set up after the phone starts with your settings.** If the phone app was installed first, the watch could open with the factory look and language until the phone app started again.
 - **A YouTube key you paste stays on the phone.** Settings backups included it, although the setting says they never do. If you shared a backup after pasting a key, replace that key.
 
 ## 4.4.4 — KitKat Edition

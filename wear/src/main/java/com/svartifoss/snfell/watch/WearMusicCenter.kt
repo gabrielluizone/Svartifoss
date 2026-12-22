@@ -6,6 +6,7 @@ import com.svartifoss.snfell.BuildConfig
 import com.svartifoss.snfell.common.LauncherIconController
 import com.svartifoss.snfell.common.MiscPreferences
 import com.svartifoss.snfell.common.MatejdroArtistAutosizeMigration
+import com.svartifoss.snfell.watch.communication.PreferencesReceiver
 import com.svartifoss.snfell.watch.config.PreferencesBus
 import com.svartifoss.snfell.watch.theme.UserFont
 import com.matejdro.wearutils.logging.FileLogger
@@ -14,6 +15,10 @@ import com.svartifoss.snfell.watch.util.ErrorsOnlyExceptionWearTree
 import com.svartifoss.snfell.watch.util.FrontActivity
 import com.svartifoss.snfell.watch.util.WatchMotion
 import dagger.hilt.android.HiltAndroidApp
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.launch
 import pl.tajchert.exceptionwear.ExceptionWear
 import timber.log.Timber
 
@@ -58,5 +63,10 @@ class WearMusicCenter : android.app.Application() {
         // well as the phone's source copy before any screen resolves the active face.
         MatejdroArtistAutosizeMigration.repair(preferences)
         PreferencesBus.value = preferences
+
+        // Only does something on a watch that has never received the phone's settings.
+        CoroutineScope(SupervisorJob() + Dispatchers.Default).launch {
+            PreferencesReceiver.applyStoredIfNeverSynced(this@WearMusicCenter)
+        }
     }
 }
