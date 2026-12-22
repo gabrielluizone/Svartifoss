@@ -126,6 +126,8 @@ A fresh install imports `mobile/src/main/res/raw/default_config.json` (`GlobalAc
 
 The side buttons are filled in the first time a watch reports what it has. Samsung's Back key is left alone.
 
+The stepped bezel of the Galaxy Watch Classic models was found doing nothing unless both directions were assigned under Controls, because the app returned before reaching the setting. It follows the setting now.
+
 ### Settings backups
 
 - **The backup carried the YouTube key the user may paste** (read). The export walks every stored preference, while the setting's text and the privacy policy both say the key never goes into a backup. Fixed, see A7.

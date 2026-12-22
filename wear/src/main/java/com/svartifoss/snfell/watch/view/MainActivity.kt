@@ -7491,6 +7491,8 @@ class MainActivity : WearCompanionWatchActivity(),
             // a turn is a *configured button press*, which belongs to the button config rather
             // than to this preference. "Do nothing" turns off the volume/seek mapping this
             // preference owns - it is not a master switch over the user's own crown assignments.
+            // A turn nobody assigned falls through to that mapping, so the bezel changes the
+            // volume like every other crown instead of doing nothing.
             if (WatchInfoSender.hasDiscreteRotaryInput()) {
                 val keyCode = if (delta > 0) {
                     SpecialButtonCodes.TURN_ROTARY_CW
@@ -7498,7 +7500,11 @@ class MainActivity : WearCompanionWatchActivity(),
                     SpecialButtonCodes.TURN_ROTARY_CCW
                 }
 
-                return stemButtonsManager.simulateKeyPress(keyCode)
+                if (viewModel.currentButtonConfig.value
+                                ?.isPhysicalControlAssigned(keyCode) == true) {
+                    stemButtonsManager.simulateKeyPress(keyCode)
+                    return true
+                }
             }
 
             // getScaledScrollFactor() is tuned for scrolling lists by a full screen-ish amount

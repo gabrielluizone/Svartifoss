@@ -11,7 +11,9 @@ import com.google.android.gms.wearable.DataItem
 import com.google.android.gms.wearable.Wearable
 import com.svartifoss.snfell.common.CommPaths
 import com.svartifoss.snfell.common.buttonconfig.ButtonInfo
+import com.svartifoss.snfell.common.buttonconfig.GESTURE_DOUBLE_TAP
 import com.svartifoss.snfell.common.buttonconfig.GESTURE_LONG_TAP
+import com.svartifoss.snfell.common.buttonconfig.GESTURE_SINGLE_TAP
 import com.svartifoss.snfell.proto.WatchActions
 import com.svartifoss.snfell.watch.communication.getIcon
 import kotlinx.coroutines.*
@@ -40,6 +42,12 @@ class WatchActionConfigProvider(context: Context, scope: CoroutineScope, private
 
         return configMap.containsKey(buttonInfo) || configMap.containsKey(buttonInfo.getLegacyButtonInfo())
     }
+
+    /** Whether any gesture of the physical control [buttonCode] has an action. "None", chosen on
+     *  the phone, is one: it is how somebody asks for the control to stay silent. */
+    fun isPhysicalControlAssigned(buttonCode: Int): Boolean =
+            listOf(GESTURE_SINGLE_TAP, GESTURE_DOUBLE_TAP, GESTURE_LONG_TAP)
+                    .any { isActionActive(ButtonInfo(true, buttonCode, it)) }
 
     @Suppress("BlockingMethodInNonBlockingContext")
     private val rawConfigObserver = Observer<DataItem?> {
