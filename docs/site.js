@@ -465,11 +465,43 @@
     })
     .catch(function () { setText('version', t('See releases')); });
 
+  // Downloads of the phone APK across every GitHub release, prereleases included. The phone app is the one file
+  // every installation needs, so it counts about one download per installation; adding the watch APK would count
+  // the same person twice. The page is 100 releases and the repository has about 20, so there is no paging.
+  var githubDownloads = null;
+  function renderDownloads() {
+    setText('downloads', githubDownloads === null ? '–' : githubDownloads.toLocaleString(document.documentElement.lang || 'en'));
+  }
+  fetch('https://api.github.com/repos/gabrielluizone/Svartifoss/releases?per_page=100')
+    .then(function (response) {
+      if (!response.ok) throw new Error('Releases unavailable');
+      return response.json();
+    })
+    .then(function (releases) {
+      if (!Array.isArray(releases)) return;
+      var total = 0;
+      var counted = false;
+      releases.forEach(function (release) {
+        if (!release || release.draft) return;
+        (release.assets || []).forEach(function (asset) {
+          // Besides mobile-release.apk, the pre-2.0 builds were named MusicCenter-mobile-… and SvartMusicCenter-mobile-….
+          if (!/mobile.*\.apk$/i.test(asset.name) || !Number.isFinite(asset.download_count)) return;
+          total += asset.download_count;
+          counted = true;
+        });
+      });
+      if (!counted) return;
+      githubDownloads = total;
+      renderDownloads();
+    })
+    .catch(function () {});
+
   document.addEventListener('svartifoss:languagechange', function () {
     updateCompareLabels();
     updateCompareStatus(compareMessage);
     zoomSurfaces.forEach(updateSurfaceLabel);
     slideshows.forEach(function (slideshow) { slideshow.updateLabel(); });
     setText('version', releaseVersion || t('See releases'));
+    renderDownloads();
   });
 })();

@@ -43,7 +43,7 @@ Choose the lyrics typeface for both experiences, and customize the reader's acce
 
 ## Make the watch your own
 
-### Fifteen layouts, different ways to listen
+### Seventeen layouts, different ways to listen
 
 These are player layouts inside Svartifoss. Choose prominent transport controls, an artwork-first screen, an album carousel, a performer portrait, synchronized lyrics or a detailed metadata view. Your everyday Wear OS watch face stays independent.
 
@@ -62,11 +62,23 @@ These are player layouts inside Svartifoss. Choose prominent transport controls,
 <p align="center"><em>Carousel · Frame · Metadata</em></p>
 
 <details>
-<summary>Explore the 15 player layouts</summary>
+<summary>Explore the 17 player layouts</summary>
 
-Classic, Expressive, Poster, Studio, Material, Carousel, Chat, Split, Note, Verse, Metadata, Artist, Immersive, Ribbon and Frame.
+Classic, Expressive, Poster, Studio, Material, Carousel, Chat, Split, Note, Verse, Metadata, Artist, Immersive, Ribbon, Frame, Glance and KitKat.
 
 Each layout is a starting point you can customize and save as your own theme.
+
+**Glance** brings the home-screen Tile’s controls into the player. **KitKat** draws on the Android 4.4.4 lock screen. Keep the blue timeline, pick a fixed colour or match the album art under **Watch → Player → Progress**. Both layouts offer light buttons with dark icons, dark buttons with light icons, the Tile style and two outline options.
+
+<p align="center">
+  <a href="docs/images/face-kitkat.png"><img src="docs/images/face-kitkat.png" width="30%" alt="KitKat with full-screen artwork and a blue progress bar" /></a>
+  <a href="docs/images/face-kitkat-volume.png"><img src="docs/images/face-kitkat-volume.png" width="30%" alt="KitKat with filled playback buttons and volume shortcuts" /></a>
+</p>
+<p align="center"><em>KitKat · KitKat with custom controls</em></p>
+
+Glance uses your assigned mini buttons and the actions you set for the left and right controls. **Watch → Player → Controls → Playback icons** groups play, pause and the paired previous/next style. A seek or custom action keeps its own icon.
+
+If you pause by accident when skipping tracks, open **Watch → Player → Controls** and reduce the center touch area. Keep the player open on the watch. Drag the slider or type any whole percentage from 1% to 100%, such as 63%. The watch shows the circular target in the current accent colour for three seconds. At 100% the circle spans the screen. Visible buttons take priority. Changing it leaves the artwork alone.
 
 </details>
 
@@ -271,6 +283,10 @@ Pick **one source for both devices**. A phone from one source and a watch from t
 2. Grant notification access on the phone when prompted.
 3. Start playback in your media app and open Svartifoss on the watch.
 4. Use the phone's Watch tab to choose a layout, then assign your preferred controls.
+
+Under **Settings → Apps → Phone notification after pausing**, choose how long the playback notification stays visible after a pause or stop. The default is 3 seconds. **Always** keeps the service active until you stop it. With a timed option, **Close controls when time is up** also stops the phone service and closes Svartifoss on the watch. Resuming playback cancels the timer.
+
+Under **Settings → General → Launcher icon**, choose the **KitKat** tribute to Android 4.4.4. The phone uses a solid red adaptive background with the selected white oval and red Svartifoss mark as its foreground. The watch keeps its white badge with the chocolate mark. GitHub includes the original icon and KitKat. Google Play includes the full collection.
 
 If track information is missing, check notification access, the phone–watch connection and whether the player exposes an active media session. If only an extra feature is missing, check the [compatibility table](#compatibility-and-privacy).
 
