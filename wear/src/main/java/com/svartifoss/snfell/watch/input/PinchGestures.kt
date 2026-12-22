@@ -28,6 +28,7 @@ import com.svartifoss.snfell.common.PinchScope
 import com.svartifoss.snfell.common.PinchScreenOnGuard
 import com.svartifoss.snfell.common.PinchSurroundings
 import com.svartifoss.snfell.common.PinchSurroundings.Front
+import com.svartifoss.snfell.common.RestingPinchDetector
 import com.svartifoss.snfell.common.actions.StandardActions
 import com.svartifoss.snfell.proto.ShortcutPlayMode
 import com.svartifoss.snfell.proto.WatchActions
@@ -122,6 +123,7 @@ object PinchGestures {
         private var whilePlaying: PinchAssignment? = null
         private var whileStopped: PinchAssignment? = null
         private var musicPlaying = false
+        private var stoppedAtMs: Long? = null
 
         private val listening = EnumMap<PinchDetector, Listening>(PinchDetector::class.java)
         private val merger = PinchMerger()
@@ -135,6 +137,7 @@ object PinchGestures {
         private var repeating: Repeating? = null
         private var lastRepeatMs: Long? = null
         private val endOfRepeats = Runnable { stopRepeating() }
+        private val endOfPause = Runnable { refresh() }
 
         private var screenOn = false
         /** Null until the screen has been seen turning on. */
@@ -170,6 +173,11 @@ object PinchGestures {
                 val playing = it?.data?.playing == true
                 if (playing != musicPlaying) {
                     musicPlaying = playing
+                    stoppedAtMs = if (playing) null else SystemClock.elapsedRealtime()
+                    handler.removeCallbacks(endOfPause)
+                    if (!playing) {
+                        handler.postDelayed(endOfPause, RestingPinchDetector.AFTER_PAUSE_MS)
+                    }
                     refresh()
                 }
             }
@@ -177,10 +185,12 @@ object PinchGestures {
         }
 
         fun stop() {
+            // First, because it brings the detectors in line once more.
+            stopRepeating()
+            handler.removeCallbacks(endOfPause)
             displays?.unregisterDisplayListener(displayListener)
             FrontActivity.onChange = null
             watchFocusOf(null)
-            stopRepeating()
             quietly { gestureSettings?.unregister() }
             PinchDetector.entries.forEach(::close)
         }
@@ -245,6 +255,14 @@ object PinchGestures {
         private fun isAssigned(detector: PinchDetector): Boolean = when (detector) {
             PinchDetector.SENSOR -> whilePlaying != null || whileStopped != null
             PinchDetector.WINDOW, PinchDetector.MOTION -> currentAssignment() != null
+            // Not while pinching on: the repeats are heard live, and each would come again here.
+            PinchDetector.RESTING -> currentAssignment() != null && repeating == null &&
+                    playsOrJustStopped()
+        }
+
+        /** A paused track can stay for hours, and this detector would run through all of them. */
+        private fun playsOrJustStopped(): Boolean = musicPlaying || stoppedAtMs.let {
+            it != null && SystemClock.elapsedRealtime() - it < RestingPinchDetector.AFTER_PAUSE_MS
         }
 
         /** What a subscription was made with; it is made again only when this changes. */
@@ -252,6 +270,7 @@ object PinchGestures {
             PinchDetector.SENSOR -> options.scope == PinchScope.ALWAYS
             PinchDetector.WINDOW -> focusView
             PinchDetector.MOTION -> options.calibration to options.settings
+            PinchDetector.RESTING -> true
         }
 
         private fun open(detector: PinchDetector, key: Any) {
@@ -264,6 +283,7 @@ object PinchGestures {
                     PinchDetector.MOTION -> options.calibration?.let {
                         PinchInputs.motion(service, it, options.settings, report)
                     }
+                    PinchDetector.RESTING -> PinchInputs.resting(service, report)
                 }
             } catch (e: Throwable) {
                 Timber.w(e, "Double pinch: could not start listening")
@@ -331,6 +351,7 @@ object PinchGestures {
                 stopRepeating()
                 val registration = PinchInputs.repeats(service, ::onRepeat) ?: return
                 repeating = Repeating(from, assignment, registration)
+                refresh()
             }
             handler.postDelayed(endOfRepeats, PinchRepeatDetector.WINDOW_MS)
         }
@@ -340,6 +361,7 @@ object PinchGestures {
             val ended = repeating ?: return
             repeating = null
             quietly { ended.registration.unregister() }
+            refresh()
         }
 
         private fun onRepeat() {

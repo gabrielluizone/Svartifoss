@@ -96,6 +96,12 @@
             </RadioGroup>
             <TextView android:id="@+id/scope_description" style="@style/PinchBody"
                 android:layout_marginTop="8dp" android:text="@string/pinch_scope_screen_description" />
+            <View android:layout_width="match_parent" android:layout_height="1dp"
+                android:layout_marginVertical="20dp" android:background="@color/lyra_divider" />
+            <com.google.android.material.switchmaterial.SwitchMaterial android:id="@+id/arm_down"
+                style="@style/PinchSwitch" android:text="@string/pinch_arm_down" />
+            <TextView style="@style/PinchBody" android:layout_marginTop="4dp"
+                android:text="@string/pinch_arm_down_description" />
             <TextView style="@style/PinchBody" android:layout_marginTop="20dp" android:textSize="13sp"
                 android:text="@string/pinch_shared_settings" />
         </LinearLayout>

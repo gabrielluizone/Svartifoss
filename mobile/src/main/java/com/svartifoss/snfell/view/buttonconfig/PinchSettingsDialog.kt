@@ -49,6 +49,7 @@ class PinchSettingsDialog : DialogFragment() {
     private val binding get() = viewBinding!!
     private var mode = PinchMode.NATIVE
     private var scope = PinchScope.SCREEN
+    private var armDown = false
     private var advanced = false
     private var settings = PinchDetectorSettings()
     private var openRequest: Job? = null
@@ -71,6 +72,8 @@ class PinchSettingsDialog : DialogFragment() {
                 ?: Preferences.getString(prefs, MiscPreferences.WEAR_HAND_GESTURE_MODE))
         scope = PinchScope.parse(state?.getString("scope")
                 ?: Preferences.getString(prefs, MiscPreferences.WEAR_PINCH_SCOPE))
+        armDown = state?.getBoolean("armDown")
+                ?: Preferences.getBoolean(prefs, MiscPreferences.WEAR_PINCH_ARM_DOWN)
         advanced = state?.getBoolean("advanced") ?: false
         val stored = PinchPreferences.readSettings(prefs)
         settings = PinchDetectorSettings(
@@ -115,6 +118,8 @@ class PinchSettingsDialog : DialogFragment() {
             }
             renderChoices()
         }
+        binding.armDown.isChecked = armDown
+        binding.armDown.setOnCheckedChangeListener { _, checked -> armDown = checked }
         bindSlider(binding.sensitivity, R.string.pinch_sensitivity_label, R.string.pinch_sensitivity_help,
                 R.string.pinch_value_percent, 50, 200, settings.sensitivityPercent) {
             settings = settings.copy(sensitivityPercent = it)
@@ -232,6 +237,11 @@ class PinchSettingsDialog : DialogFragment() {
                 setColor(if (radio.isChecked) androidx.core.graphics.ColorUtils.setAlphaComponent(accent, 20) else Color.TRANSPARENT)
             }
         }
+        binding.armDown.thumbTintList = ColorStateList(
+                arrayOf(intArrayOf(android.R.attr.state_checked), intArrayOf()), intArrayOf(readable, secondary))
+        binding.armDown.trackTintList = ColorStateList(
+                arrayOf(intArrayOf(android.R.attr.state_checked), intArrayOf()),
+                intArrayOf(androidx.core.graphics.ColorUtils.setAlphaComponent(readable, 96), divider))
         listOf(binding.sensitivity, binding.gap, binding.cooldown).forEach { row ->
             row.slider.thumbTintList = controls
             row.slider.progressTintList = controls
@@ -306,6 +316,7 @@ class PinchSettingsDialog : DialogFragment() {
         prefs.edit()
                 .putString(MiscPreferences.WEAR_HAND_GESTURE_MODE.key, mode.value)
                 .putString(MiscPreferences.WEAR_PINCH_SCOPE.key, scope.value)
+                .putBoolean(MiscPreferences.WEAR_PINCH_ARM_DOWN.key, armDown)
                 .also { PinchPreferences.writeSettings(it, settings) }
                 .apply()
         dismiss()
@@ -351,6 +362,7 @@ class PinchSettingsDialog : DialogFragment() {
     override fun onSaveInstanceState(outState: Bundle) {
         outState.putString("mode", mode.value)
         outState.putString("scope", scope.value)
+        outState.putBoolean("armDown", armDown)
         outState.putBoolean("advanced", advanced)
         outState.putInt("sensitivity", settings.sensitivityPercent)
         outState.putInt("gap", settings.maxPinchGapMs)

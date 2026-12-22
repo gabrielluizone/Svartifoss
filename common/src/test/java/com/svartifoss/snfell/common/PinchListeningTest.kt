@@ -57,10 +57,21 @@ class PinchListeningTest {
     }
 
     @Test
+    fun `the arm-down detector listens with the screen off only, whatever the scope`() {
+        for (scope in PinchScope.entries) for (front in listOf(Front.ELSEWHERE, Front.PLAYER, Front.OTHER_SCREEN)) {
+            assertTrue(listens(PinchDetector.RESTING, scope, front, screenOn = false))
+            assertTrue(counts(PinchDetector.RESTING, scope, front, screenOn = false))
+            assertFalse(listens(PinchDetector.RESTING, scope, front))
+            assertFalse("a touch can turn the screen on", counts(PinchDetector.RESTING, scope, front))
+        }
+    }
+
+    @Test
     fun `nothing runs during a calibration`() {
         for (detector in PinchDetector.entries) for (scope in PinchScope.entries) {
             assertFalse(listens(detector, scope, Front.CALIBRATION))
             assertFalse(counts(detector, scope, Front.CALIBRATION))
+            assertFalse(listens(detector, scope, Front.CALIBRATION, screenOn = false))
         }
     }
 
@@ -71,5 +82,13 @@ class PinchListeningTest {
         assertFalse(merger.accept(PinchDetector.MOTION, 1_350))
         assertTrue("the same detector reports each pinch once", merger.accept(PinchDetector.SENSOR, 1_400))
         assertTrue(merger.accept(PinchDetector.MOTION, 1_400 + PinchMerger.SAME_PINCH_MS))
+    }
+
+    @Test
+    fun `a pinch whose samples waited in a batch is still the same pinch`() {
+        val merger = PinchMerger()
+        assertTrue(merger.accept(PinchDetector.SENSOR, 1_000))
+        assertFalse(merger.accept(PinchDetector.RESTING, 2_200))
+        assertTrue(merger.accept(PinchDetector.RESTING, 1_000 + PinchMerger.SAME_PINCH_BATCHED_MS))
     }
 }

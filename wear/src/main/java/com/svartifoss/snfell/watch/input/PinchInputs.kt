@@ -37,6 +37,7 @@ internal interface PinchRegistration {
 internal data class PinchOptions(
         val mode: PinchMode,
         val scope: PinchScope,
+        val armDown: Boolean,
         val calibration: PinchCalibration?,
         val settings: PinchDetectorSettings
 ) {
@@ -44,6 +45,7 @@ internal data class PinchOptions(
         fun read(prefs: SharedPreferences) = PinchOptions(
                 PinchMode.parse(Preferences.getString(prefs, MiscPreferences.WEAR_HAND_GESTURE_MODE)),
                 PinchScope.parse(Preferences.getString(prefs, MiscPreferences.WEAR_PINCH_SCOPE)),
+                Preferences.getBoolean(prefs, MiscPreferences.WEAR_PINCH_ARM_DOWN),
                 PinchCalibration.decode(
                         Preferences.getString(prefs, MiscPreferences.WEAR_PINCH_CALIBRATION)),
                 PinchPreferences.readSettings(prefs))
@@ -73,6 +75,12 @@ internal object PinchInputs {
     private val mobvoiEvents = MobvoiPinchEventFilter()
 
     fun capability(context: Context, options: PinchOptions = PinchOptions.read(context)): PinchCapability {
+        val chosen = chosenDetectors(context, options)
+        if (!options.armDown || !RestingPinchInput.isAvailable(context)) return chosen
+        return chosen.copy(detectors = chosen.detectors + PinchDetector.RESTING)
+    }
+
+    private fun chosenDetectors(context: Context, options: PinchOptions): PinchCapability {
         // Chosen but not calibrated yet, or without the motion sensors, the calibrated detector
         // leaves the watch's own in place: choosing it must not switch off a gesture that worked.
         val calibrated = options.mode.usesCalibration && options.calibration != null &&
@@ -139,6 +147,10 @@ internal object PinchInputs {
             override fun onUserInteraction() = detector.reset()
         }
     }
+
+    /** Goes on while the screen is off, and wakes the watch twice a second to do it. */
+    fun resting(context: Context, onPinch: () -> Unit): PinchRegistration? =
+            RestingPinchInput.register(context, onPinch)
 
     /** Hears the pinches that follow one just recognised. Meant to run for seconds. */
     fun repeats(context: Context, onPinch: () -> Unit): PinchRegistration? {

@@ -19,7 +19,7 @@ import timber.log.Timber
  *     --es detector sensor
  * ```
  *
- * The detector is `sensor` (also without the extra), `window` or `motion`. Exists in debug builds
+ * The detector is `sensor` (also without the extra), `window`, `motion` or `resting`. Exists in debug builds
  * only (`src/debug`), and its manifest entry requires `DUMP`.
  */
 class SimulatedPinchReceiver : BroadcastReceiver() {

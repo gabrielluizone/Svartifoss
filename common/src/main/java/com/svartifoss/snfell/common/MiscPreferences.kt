@@ -55,6 +55,10 @@ object MiscPreferences {
     /** Where a double pinch works, see [PinchScope]. Global: it belongs to the person. */
     val WEAR_PINCH_SCOPE: PreferenceDefinition<String> =
             SimplePreferenceDefinition("wear_pinch_scope", PinchScope.SCREEN.value)
+
+    /** Also recognise a pinch with the screen off and the arm down, see [RestingPinchDetector]. */
+    val WEAR_PINCH_ARM_DOWN: PreferenceDefinition<Boolean> =
+            SimplePreferenceDefinition("wear_pinch_arm_down", false)
     val WEAR_PINCH_SENSITIVITY: PreferenceDefinition<Int> =
             SimplePreferenceDefinition("wear_pinch_sensitivity", 100)
     val WEAR_PINCH_MAX_GAP: PreferenceDefinition<Int> =
@@ -1717,7 +1721,7 @@ object MiscPreferences {
     val EXPORTABLE: List<PreferenceDefinition<*>> = listOf(
             ALWAYS_SHOW_TIME, PAUSE_ON_SWIPE_EXIT, ROTATING_CROWN_OFF_PERIOD, ROTATING_CROWN_SENSITIVITY,
             ROTARY_SEEK, WEAR_ROTARY_ACTION, HAPTIC_FEEDBACK, APP_LANGUAGE, APP_ICON_STYLE,
-            WEAR_HAND_GESTURE_MODE, WEAR_PINCH_SCOPE, WEAR_PINCH_SENSITIVITY, WEAR_PINCH_MAX_GAP,
+            WEAR_HAND_GESTURE_MODE, WEAR_PINCH_SCOPE, WEAR_PINCH_ARM_DOWN, WEAR_PINCH_SENSITIVITY, WEAR_PINCH_MAX_GAP,
             WEAR_PINCH_COOLDOWN, WEAR_PINCH_CALIBRATION,
             DISABLE_PHYSICAL_DOUBLE_CLICK_IN_AMBIENT, AUTO_START_MODE,
             AUTO_START_APP_BLACKLIST, CLOSE_TIMEOUT, WEAR_CLOSE_ON_IDLE,

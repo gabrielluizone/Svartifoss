@@ -43,7 +43,13 @@ enum class PinchDetector {
      * Our own detector on the motion sensors. Outside the app's screens nothing tells it that the
      * watch is being touched, and a finger on the glass shakes the wrist the way a pinch does.
      */
-    MOTION
+    MOTION,
+
+    /**
+     * [RestingPinchDetector], for a dark screen and an arm that hangs down. It is an option of its
+     * own, because it is the one that costs battery all the time the screen is off.
+     */
+    RESTING
 }
 
 /** What the watch is showing, as far as this app can tell. */
@@ -79,18 +85,22 @@ object PinchListening {
         if (around.front == PinchSurroundings.Front.CALIBRATION) return false
         return when (detector) {
             PinchDetector.SENSOR -> around.screenOn || scope == PinchScope.ALWAYS
-            PinchDetector.WINDOW, PinchDetector.MOTION -> counts(detector, scope, around)
+            PinchDetector.WINDOW, PinchDetector.MOTION, PinchDetector.RESTING ->
+                counts(detector, scope, around)
         }
     }
 
     fun counts(detector: PinchDetector, scope: PinchScope, around: PinchSurroundings): Boolean {
         if (around.front == PinchSurroundings.Front.CALIBRATION) return false
+        // Whoever switched it on asked for exactly this, wherever the pinch works otherwise.
+        if (detector == PinchDetector.RESTING) return !around.screenOn
         if (scope == PinchScope.PLAYER) {
             return around.inApp && around.front == PinchSurroundings.Front.PLAYER
         }
         return when (detector) {
             PinchDetector.SENSOR -> around.screenOn || scope == PinchScope.ALWAYS
             PinchDetector.WINDOW, PinchDetector.MOTION -> around.inApp
+            PinchDetector.RESTING -> false
         }
     }
 }
@@ -114,7 +124,10 @@ class PinchMerger {
 
     fun accept(detector: PinchDetector, nowMs: Long): Boolean {
         val previous = last
-        if (previous != null && previous != detector && nowMs - lastMs < SAME_PINCH_MS) return false
+        val same = if (previous == PinchDetector.RESTING || detector == PinchDetector.RESTING) {
+            SAME_PINCH_BATCHED_MS
+        } else SAME_PINCH_MS
+        if (previous != null && previous != detector && nowMs - lastMs < same) return false
         last = detector
         lastMs = nowMs
         return true
@@ -123,5 +136,8 @@ class PinchMerger {
     companion object {
         /** The calibrated detector waits up to 350 ms, and the watch's own takes its time too. */
         const val SAME_PINCH_MS = 900L
+
+        /** Longer for the detector whose samples also wait to be handed over in batches. */
+        const val SAME_PINCH_BATCHED_MS = SAME_PINCH_MS + RestingPinchDetector.BATCH_MS
     }
 }
