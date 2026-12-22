@@ -23,6 +23,7 @@ import com.svartifoss.snfell.common.MiscPreferences
 import com.svartifoss.snfell.common.displayArtist
 import com.svartifoss.snfell.common.PausedHoldPolicy
 import com.svartifoss.snfell.watch.config.PreferencesBus
+import com.svartifoss.snfell.watch.input.PinchGestures
 import com.svartifoss.snfell.watch.view.MainActivity
 import com.svartifoss.snfell.watch.util.WatchLanguage
 import dagger.hilt.android.AndroidEntryPoint
@@ -150,6 +151,7 @@ class WatchMusicService : LifecycleService() {
         }
 
         createWearNotification()
+        PinchGestures.start(this, phoneConnection)
 
         lifecycleScope.launch {
             val uiOpenFlow = uiFlow.subscriptionCount
@@ -197,6 +199,7 @@ class WatchMusicService : LifecycleService() {
 
     override fun onDestroy() {
         active = false
+        PinchGestures.stop()
         if (::mediaSession.isInitialized) {
             mediaSession.release()
         }

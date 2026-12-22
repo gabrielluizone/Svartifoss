@@ -202,7 +202,8 @@ import com.svartifoss.snfell.watch.communication.CustomListWithBitmaps
 import com.svartifoss.snfell.watch.communication.UiOpenServiceConnection
 import com.svartifoss.snfell.watch.communication.WatchInfoSender
 import com.svartifoss.snfell.watch.communication.WatchMusicService
-import com.svartifoss.snfell.watch.input.DoublePinchGestureController
+import com.svartifoss.snfell.watch.input.PinchGestures
+import com.svartifoss.snfell.watch.input.PinchPlayer
 import com.svartifoss.snfell.watch.view.menu.MenuActivity
 import com.svartifoss.snfell.watch.view.shortcut.ShortcutDetailActivity
 import com.svartifoss.snfell.watch.view.shortcut.ShortcutDetailUi
@@ -280,7 +281,6 @@ import com.matejdro.wearutils.lifecycle.Resource
 import com.matejdro.wearutils.miscutils.VibratorCompat
 import com.matejdro.wearutils.preferences.definition.Preferences
 import dagger.hilt.android.AndroidEntryPoint
-import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.launch
 import timber.log.Timber
@@ -318,7 +318,7 @@ internal fun shouldShowMiniButtons(
 
 @AndroidEntryPoint
 class MainActivity : WearCompanionWatchActivity(),
-        FourWayTouchLayout.UserActionListener {
+        FourWayTouchLayout.UserActionListener, PinchPlayer {
 
     companion object {
         /** Side of the picture [composedBackdrop] measures the text bands on. */
@@ -838,8 +838,6 @@ class MainActivity : WearCompanionWatchActivity(),
     }
 
     private val viewModel: MusicViewModel by viewModels()
-    private lateinit var doublePinchGestureController: DoublePinchGestureController
-    private var gesturePlayerResumed = false
 
     private var rotatingInputDisabledUntil = 0L
 
@@ -1046,22 +1044,6 @@ class MainActivity : WearCompanionWatchActivity(),
         // measured at. Without these the inset was only ever right for the first track drawn.
         listOf(binding.classicArtistRow, binding.textTitle, binding.textPlaybackTime).forEach {
             it.addOnLayoutChangeListener { _, _, _, _, _, _, _, _, _ -> applyClassicLineInsets() }
-        }
-        doublePinchGestureController = DoublePinchGestureController(
-                this,
-                binding.root,
-                // Turning the gesture on in the watch's own Settings is the fix the phone's
-                // Controls screen tells people to make, so the phone has to hear that they made
-                // it. WatchInfo is otherwise published once per app open, which would have left
-                // the advice on screen until the player was closed and reopened.
-                onAvailabilityChanged = { republishWatchCapabilities() }) {
-            if (!inAmbient && viewModel.executeAction(DoublePinchGesture.buttonInfo())) {
-                Timber.i("Double pinch: configured player action dispatched")
-                buzz()
-                doublePinchGestureController.notifyGestureConsumed()
-            } else {
-                Timber.d("Double pinch: no player action dispatched (ambient or no assignment)")
-            }
         }
 
         // "Stop"/"Force stop" on the phone's notification now ends the watch app too; the player
@@ -1573,23 +1555,10 @@ class MainActivity : WearCompanionWatchActivity(),
         if (inAmbient) viewModel.setPositionLive(false)
     }
 
-    override fun onResume() {
-        super.onResume()
-        gesturePlayerResumed = true
-        updateDoublePinchInteractivity()
-    }
+    override val inAlwaysOnDisplay: Boolean get() = inAmbient
 
-    override fun onPause() {
-        gesturePlayerResumed = false
-        updateDoublePinchInteractivity()
-        super.onPause()
-    }
-
-    private fun updateDoublePinchInteractivity() {
-        if (::doublePinchGestureController.isInitialized) {
-            doublePinchGestureController.setInteractive(gesturePlayerResumed && !inAmbient)
-        }
-    }
+    override fun runPinchAction(): Boolean =
+            viewModel.executeAction(DoublePinchGesture.buttonInfo())
 
     override fun onStop() {
         Wearable.getMessageClient(this).removeListener(previewListener)
@@ -1608,7 +1577,6 @@ class MainActivity : WearCompanionWatchActivity(),
 
     override fun onWindowFocusChanged(hasFocus: Boolean) {
         super.onWindowFocusChanged(hasFocus)
-        updateDoublePinchInteractivity()
 
         // onStop will trigger when screen turns off (But app stays in foreground)
         // and thus disable data transmission
@@ -1634,7 +1602,6 @@ class MainActivity : WearCompanionWatchActivity(),
     }
 
     override fun onDestroy() {
-        doublePinchGestureController.dispose()
         viewModel.preferences.removeObserver(preferencesChangeObserver)
         super.onDestroy()
 
@@ -3552,30 +3519,10 @@ class MainActivity : WearCompanionWatchActivity(),
         }
     }
 
-    /**
-     * Re-sends [WatchInfo] so the phone's Controls screen can stop describing a state that has
-     * moved on. Failure is deliberately swallowed: nothing on the watch depends on this, and the
-     * next app open publishes the same answer anyway.
-     */
-    private fun republishWatchCapabilities() {
-        lifecycleScope.launch {
-            try {
-                WatchInfoSender(this@MainActivity, true).sendWatchInfoToPhone()
-            } catch (e: CancellationException) {
-                throw e
-            } catch (e: Exception) {
-                Timber.w(e, "Could not re-publish watch capabilities to the phone")
-            }
-        }
-    }
-
     private val buttonConfigObserver = Observer<WatchActionConfigProvider?> { config ->
         if (config == null) {
             return@Observer
         }
-
-        doublePinchGestureController.setEnabled(
-                config.isActionActive(DoublePinchGesture.buttonInfo()))
 
         val topSingle = config.getAction(ButtonInfo(false, ScreenQuadrant.TOP, GESTURE_SINGLE_TAP))
         val bottomSingle =
@@ -5267,7 +5214,6 @@ class MainActivity : WearCompanionWatchActivity(),
         }
 
         preferences = it
-        doublePinchGestureController.configure(it)
 
         // A language change cannot be applied in place: every already-inflated string, and the
         // Resources the activity was created against, are bound to the old locale. Recreating is
@@ -7248,7 +7194,7 @@ class MainActivity : WearCompanionWatchActivity(),
                     // running would go on driving the same property towards zero behind it, and
                     // its deferred arrival would put the interactive opacity back.
                     finishClassicTextSlides()
-                    updateDoublePinchInteractivity()
+                    PinchGestures.refresh()
                     // Order matters: disable first so the refresh below is a true one-shot rather
                     // than restarting the 500ms loop we are trying to stop.
                     viewModel.setContinuousPositionTicking(false)
@@ -7352,7 +7298,7 @@ class MainActivity : WearCompanionWatchActivity(),
 
                 override fun onExitAmbient() {
                     inAmbient = false
-                    updateDoublePinchInteractivity()
+                    PinchGestures.refresh()
                     viewModel.setContinuousPositionTicking(true)
                     // The readout moves again, and went unchecked for as long as the wrist was
                     // down: this is what asks the phone, a moment from now.
@@ -7479,12 +7425,9 @@ class MainActivity : WearCompanionWatchActivity(),
 
             }
 
-    /** A touch, a key or the crown - see [DoublePinchGestureController.noteUserInteraction]. */
     override fun onUserInteraction() {
         super.onUserInteraction()
-        if (::doublePinchGestureController.isInitialized) {
-            doublePinchGestureController.noteUserInteraction()
-        }
+        PinchGestures.noteUserInteraction()
     }
 
     override fun onGenericMotionEvent(ev: android.view.MotionEvent): Boolean {

@@ -27,6 +27,7 @@ import com.svartifoss.snfell.watch.view.panel.rememberScreenBackdrop
 import com.svartifoss.snfell.watch.communication.UiOpenServiceConnection
 import com.svartifoss.snfell.watch.communication.WatchMusicService
 import com.svartifoss.snfell.watch.communication.QueueShortcutRequest
+import com.svartifoss.snfell.watch.input.PinchGestures
 import com.svartifoss.snfell.watch.view.shortcut.showContinueOnPhone
 import com.svartifoss.snfell.watch.util.WatchLanguage
 import dagger.hilt.android.AndroidEntryPoint
@@ -42,6 +43,11 @@ class QueueActivity : ComponentActivity() {
     // WatchLanguage.
     override fun attachBaseContext(newBase: Context) {
         super.attachBaseContext(WatchLanguage.attach(newBase))
+    }
+
+    override fun onUserInteraction() {
+        super.onUserInteraction()
+        PinchGestures.noteUserInteraction()
     }
 
     private val viewModel: QueueViewModel by viewModels()

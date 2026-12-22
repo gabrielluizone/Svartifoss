@@ -34,6 +34,7 @@ import com.svartifoss.snfell.watch.communication.PhoneConnection
 import com.svartifoss.snfell.watch.communication.ShortcutPlayRequest
 import com.svartifoss.snfell.watch.communication.UiOpenServiceConnection
 import com.svartifoss.snfell.watch.communication.WatchMusicService
+import com.svartifoss.snfell.watch.input.PinchGestures
 import com.svartifoss.snfell.watch.config.ButtonAction
 import com.svartifoss.snfell.watch.theme.LocalWatchUiFontFamily
 import com.svartifoss.snfell.watch.theme.WatchTheme
@@ -65,6 +66,11 @@ class ShortcutDetailActivity : ComponentActivity() {
     // WatchLanguage, same as the queue and menu screens.
     override fun attachBaseContext(newBase: Context) {
         super.attachBaseContext(WatchLanguage.attach(newBase))
+    }
+
+    override fun onUserInteraction() {
+        super.onUserInteraction()
+        PinchGestures.noteUserInteraction()
     }
 
     @Volatile private var finishCalled = false

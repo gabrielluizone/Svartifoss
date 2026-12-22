@@ -127,7 +127,7 @@ class PositionViewersTest {
     @Test
     fun theAmbientScreensSayTheyAreNotMovingWhenTheyComeBack() {
         val player = source("view/MainActivity.kt")
-        val onStart = player.substringAfter("override fun onStart()").substringBefore("override fun onResume()")
+        val onStart = player.substringAfter("override fun onStart()").substringBefore("override fun onStop()")
         assertTrue("MainActivity.onStart must register the player as not live while ambient",
                 Regex("""setShowingPosition\(true\)\s*\n\s*if \(inAmbient\) viewModel\.setPositionLive\(false\)""")
                         .containsMatchIn(onStart))

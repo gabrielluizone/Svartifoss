@@ -27,6 +27,7 @@ import com.svartifoss.snfell.watch.view.panel.PanelSurface
 import com.svartifoss.snfell.watch.view.panel.rememberPanelPalette
 import com.svartifoss.snfell.watch.communication.UiOpenServiceConnection
 import com.svartifoss.snfell.watch.communication.WatchMusicService
+import com.svartifoss.snfell.watch.input.PinchGestures
 import com.svartifoss.snfell.watch.theme.LocalWatchUiFontFamily
 import com.svartifoss.snfell.watch.theme.watchUiFontFamily
 import com.svartifoss.snfell.watch.theme.watchUiTypeface
@@ -56,6 +57,11 @@ private const val ROTARY_SPEED_PX_PER_STEP = 60f
 class ProgressActivity : ComponentActivity() {
     override fun attachBaseContext(newBase: Context) {
         super.attachBaseContext(WatchLanguage.attach(newBase))
+    }
+
+    override fun onUserInteraction() {
+        super.onUserInteraction()
+        PinchGestures.noteUserInteraction()
     }
 
     private val viewModel: ProgressViewModel by viewModels()

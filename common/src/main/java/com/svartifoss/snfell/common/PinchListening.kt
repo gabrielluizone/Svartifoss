@@ -1,0 +1,115 @@
+package com.svartifoss.snfell.common
+
+/** Where a double pinch runs its action, chosen on the phone. */
+enum class PinchScope(val value: String) {
+    /** Only over the open player. */
+    PLAYER("player"),
+
+    /** On whatever the watch is showing, its watch face included. */
+    SCREEN("screen"),
+
+    /** With the screen off too. */
+    ALWAYS("always");
+
+    companion object {
+        fun parse(value: String?): PinchScope = entries.firstOrNull { it.value == value } ?: SCREEN
+    }
+}
+
+/** Which detectors the user wants. */
+enum class PinchMode(val value: String) {
+    NATIVE("native"),
+    EXPERIMENTAL("experimental"),
+
+    /** Both at once: whichever recognises the pinch first. */
+    COMBINED("combined");
+
+    val usesCalibration: Boolean get() = this != NATIVE
+
+    companion object {
+        fun parse(value: String?): PinchMode = entries.firstOrNull { it.value == value } ?: NATIVE
+    }
+}
+
+/** A way for the watch to notice a double pinch. Each can only see part of the time. */
+enum class PinchDetector {
+    /** A sensor of the watch itself, which works whatever is on screen. */
+    SENSOR,
+
+    /** Wear OS's own gesture, delivered only to the app's window in front. */
+    WINDOW,
+
+    /**
+     * Our own detector on the motion sensors. Outside the app's screens nothing tells it that the
+     * watch is being touched, and a finger on the glass shakes the wrist the way a pinch does.
+     */
+    MOTION
+}
+
+/** What the watch is showing, as far as this app can tell. */
+data class PinchSurroundings(
+        /** On and in use; an always-on display is not. */
+        val screenOn: Boolean,
+        val front: Front
+) {
+    enum class Front {
+        /** Another app, the watch face, or nothing. */
+        ELSEWHERE,
+        PLAYER,
+        /** The queue, the menu, the lyrics and so on. */
+        OTHER_SCREEN,
+        /** The guided calibration, which must never run an action. */
+        CALIBRATION
+    }
+
+    /** Whether one of the app's own screens is in front and in use. */
+    internal val inApp: Boolean
+        get() = screenOn && (front == Front.PLAYER || front == Front.OTHER_SCREEN)
+}
+
+/**
+ * When each detector listens, and when what it reports counts.
+ *
+ * Two questions on purpose. Each registration restarts the recognition inside the watch, so a
+ * sensor switched on at the moment the player appears probably misses the pinch the wrist was
+ * raised for. It therefore stays on while the screen is on, and the scope is asked per pinch.
+ */
+object PinchListening {
+    fun listens(detector: PinchDetector, scope: PinchScope, around: PinchSurroundings): Boolean {
+        if (around.front == PinchSurroundings.Front.CALIBRATION) return false
+        return when (detector) {
+            PinchDetector.SENSOR -> around.screenOn || scope == PinchScope.ALWAYS
+            PinchDetector.WINDOW, PinchDetector.MOTION -> counts(detector, scope, around)
+        }
+    }
+
+    fun counts(detector: PinchDetector, scope: PinchScope, around: PinchSurroundings): Boolean {
+        if (around.front == PinchSurroundings.Front.CALIBRATION) return false
+        if (scope == PinchScope.PLAYER) {
+            return around.inApp && around.front == PinchSurroundings.Front.PLAYER
+        }
+        return when (detector) {
+            PinchDetector.SENSOR -> around.screenOn || scope == PinchScope.ALWAYS
+            PinchDetector.WINDOW, PinchDetector.MOTION -> around.inApp
+        }
+    }
+}
+
+/** With two detectors on, the slower one reports the same pinch again a moment later. */
+class PinchMerger {
+    private var last: PinchDetector? = null
+    private var lastMs = 0L
+
+    fun accept(detector: PinchDetector, nowMs: Long): Boolean {
+        val previous = last
+        if (previous != null && previous != detector && nowMs - lastMs < SAME_PINCH_MS) return false
+        last = detector
+        lastMs = nowMs
+        return true
+    }
+
+    companion object {
+        /** The calibrated detector waits up to 350 ms, and the watch's own takes its time too. */
+        const val SAME_PINCH_MS = 900L
+    }
+}

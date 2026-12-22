@@ -22,6 +22,7 @@ import com.svartifoss.snfell.R
 import com.svartifoss.snfell.common.PhoneAudioBlock
 import com.svartifoss.snfell.watch.communication.UiOpenServiceConnection
 import com.svartifoss.snfell.watch.communication.WatchMusicService
+import com.svartifoss.snfell.watch.input.PinchGestures
 import com.svartifoss.snfell.watch.theme.LocalWatchUiFontFamily
 import com.svartifoss.snfell.watch.theme.watchUiFontFamily
 import com.svartifoss.snfell.watch.theme.watchUiTypeface
@@ -42,6 +43,11 @@ class VolumeActivity : ComponentActivity() {
     // WatchLanguage.
     override fun attachBaseContext(newBase: Context) {
         super.attachBaseContext(WatchLanguage.attach(newBase))
+    }
+
+    override fun onUserInteraction() {
+        super.onUserInteraction()
+        PinchGestures.noteUserInteraction()
     }
 
     private val viewModel: VolumeViewModel by viewModels()

@@ -14,7 +14,7 @@ import com.svartifoss.snfell.BuildConfig
 import com.svartifoss.snfell.R
 import com.svartifoss.snfell.common.CommPaths
 import com.svartifoss.snfell.common.buttonconfig.SpecialButtonCodes
-import com.svartifoss.snfell.watch.input.DoublePinchGestureController
+import com.svartifoss.snfell.watch.input.PinchInputs
 import com.svartifoss.snfell.proto.WatchInfo
 import com.svartifoss.snfell.watch.util.WatchLanguage
 import com.matejdro.wearutils.miscutils.BitmapUtils
@@ -42,7 +42,7 @@ class WatchInfoSender(private val context: Context, private val urgent: Boolean)
         // and all three of its failure states are silent from the wrist. Only the watch can tell
         // them apart, so it answers here and the phone renders the answer rather than offering
         // the assignment with the same confidence it offers a screen tap.
-        builder.handGesture = DoublePinchGestureController.availability(context).code
+        builder.handGesture = PinchInputs.capability(context).availability.code
         // Which Wear OS this is. The phone cannot read it - the two devices run separate builds on
         // separate platforms - and it is what decides whether the always-on player can be held past
         // the system's watch-face timeout at all. See WearPlatform.

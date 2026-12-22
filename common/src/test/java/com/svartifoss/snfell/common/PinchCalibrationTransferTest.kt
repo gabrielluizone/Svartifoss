@@ -7,6 +7,7 @@ import org.junit.Test
 class PinchCalibrationTransferTest {
     @Test fun `native is the default and there is no invented calibration`() {
         assertEquals("native", MiscPreferences.WEAR_HAND_GESTURE_MODE.defaultValue)
+        assertEquals("screen", MiscPreferences.WEAR_PINCH_SCOPE.defaultValue)
         assertEquals("", MiscPreferences.WEAR_PINCH_CALIBRATION.defaultValue)
         assertEquals(100, MiscPreferences.WEAR_PINCH_SENSITIVITY.defaultValue)
         assertEquals(800, MiscPreferences.WEAR_PINCH_MAX_GAP.defaultValue)
@@ -30,7 +31,7 @@ class PinchCalibrationTransferTest {
     }
 
     @Test fun `experimental controls and profile are exported global input preferences`() {
-        val definitions = listOf(MiscPreferences.WEAR_HAND_GESTURE_MODE,
+        val definitions = listOf(MiscPreferences.WEAR_HAND_GESTURE_MODE, MiscPreferences.WEAR_PINCH_SCOPE,
                 MiscPreferences.WEAR_PINCH_SENSITIVITY, MiscPreferences.WEAR_PINCH_MAX_GAP,
                 MiscPreferences.WEAR_PINCH_COOLDOWN, MiscPreferences.WEAR_PINCH_CALIBRATION)
         definitions.forEach {

@@ -34,6 +34,7 @@ import com.svartifoss.snfell.proto.ShortcutPlayMode
 import com.svartifoss.snfell.watch.communication.ShortcutPlayRequest
 import com.svartifoss.snfell.watch.communication.UiOpenServiceConnection
 import com.svartifoss.snfell.watch.communication.WatchMusicService
+import com.svartifoss.snfell.watch.input.PinchGestures
 import com.svartifoss.snfell.watch.util.WatchLanguage
 import com.svartifoss.snfell.watch.view.panel.AlbumPaletteCache
 import com.svartifoss.snfell.watch.view.panel.PanelAppearanceResolver
@@ -74,6 +75,11 @@ class MenuActivity : ComponentActivity() {
     // WatchLanguage.
     override fun attachBaseContext(newBase: Context) {
         super.attachBaseContext(WatchLanguage.attach(newBase))
+    }
+
+    override fun onUserInteraction() {
+        super.onUserInteraction()
+        PinchGestures.noteUserInteraction()
     }
 
     companion object {

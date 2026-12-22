@@ -93,21 +93,44 @@ class MobvoiPinchEventFilterTest {
         assertTrue(filter.accept(2_000L, floatArrayOf(2f)))
     }
 
-    /**
-     * An on-change sensor reports its current value on activation, so a completed double pinch
-     * arriving in the first moments of a subscription is the previous gesture replayed. In a fresh
-     * process the watermark knows nothing, and a replay carrying a new timestamp would pass it in
-     * any process - either way the player would run its action the moment it opened.
-     */
-    @Test
-    fun `a double pinch delivered right after registering is taken for the activation replay`() {
-        val filter = MobvoiPinchEventFilter()
-        val window = MobvoiPinchEventFilter.REPLAY_WINDOW_MS
+    private val switchedOn = 2_000_000L * MS
 
-        assertFalse(filter.acceptLive(5_000L, floatArrayOf(2f), sinceRegistrationMs = 20L))
-        // It still seeds the watermark, so the same event cannot come back later as "new".
-        assertFalse(filter.acceptLive(5_000L, floatArrayOf(2f), sinceRegistrationMs = window + 1))
-        assertTrue(filter.acceptLive(6_000L, floatArrayOf(2f), sinceRegistrationMs = window))
-        assertFalse(filter.acceptLive(7_000L, floatArrayOf(1f), sinceRegistrationMs = 10_000L))
+    /** An event of a subscription, in milliseconds since the sensor was switched on. */
+    private fun MobvoiPinchEventFilter.live(happened: Long, arrived: Long, value: Float = 2f) =
+            acceptLive(switchedOn + happened * MS, floatArrayOf(value), switchedOn, switchedOn + arrived * MS)
+
+    @Test
+    fun `the value a sensor repeats when it is switched on is not a pinch`() {
+        assertFalse("with its original time", MobvoiPinchEventFilter().live(happened = -5_000, arrived = 20))
+        assertFalse("with a new time", MobvoiPinchEventFilter().live(happened = 15, arrived = 20))
+        assertFalse("delivered late", MobvoiPinchEventFilter().live(happened = -5_000, arrived = 1_500))
+    }
+
+    @Test
+    fun `a pinch made after the sensor was switched on counts, delivered late or not`() {
+        assertTrue(MobvoiPinchEventFilter().live(happened = 300, arrived = 305))
+        assertTrue(MobvoiPinchEventFilter().live(happened = 700, arrived = 1_900))
+        assertFalse(MobvoiPinchEventFilter().live(happened = 700, arrived = 1_900, value = 1f))
+    }
+
+    @Test
+    fun `a refused repetition cannot come back as a new pinch`() {
+        val filter = MobvoiPinchEventFilter()
+
+        assertFalse(filter.live(happened = -5_000, arrived = 20))
+        assertFalse(filter.live(happened = -5_000, arrived = 60_000))
+        assertTrue(filter.live(happened = 60_500, arrived = 60_510))
+    }
+
+    @Test
+    fun `a sensor that counts time in its own way is judged by the arrival`() {
+        assertFalse("ahead", MobvoiPinchEventFilter().live(happened = 900_000, arrived = 100))
+        assertTrue("ahead", MobvoiPinchEventFilter().live(happened = 900_000, arrived = 400))
+        assertFalse("behind", MobvoiPinchEventFilter().live(happened = -900_000, arrived = 1_900))
+        assertTrue("behind", MobvoiPinchEventFilter().live(happened = -900_000, arrived = 2_000))
+    }
+
+    private companion object {
+        const val MS = 1_000_000L
     }
 }

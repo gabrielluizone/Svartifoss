@@ -32,6 +32,9 @@ object FrontActivity : Application.ActivityLifecycleCallbacks {
      */
     val anyVisible: StateFlow<Boolean> = _anyVisible
 
+    /** Told when [current] changes. There is one listener, the double pinch. */
+    var onChange: (() -> Unit)? = null
+
     fun register(application: Application) {
         application.registerActivityLifecycleCallbacks(this)
     }
@@ -41,10 +44,13 @@ object FrontActivity : Application.ActivityLifecycleCallbacks {
 
     override fun onActivityResumed(activity: Activity) {
         resumed = WeakReference(activity)
+        onChange?.invoke()
     }
 
     override fun onActivityPaused(activity: Activity) {
-        if (resumed?.get() === activity) resumed = null
+        if (resumed?.get() !== activity) return
+        resumed = null
+        onChange?.invoke()
     }
 
     override fun onActivityCreated(activity: Activity, savedInstanceState: Bundle?) = Unit

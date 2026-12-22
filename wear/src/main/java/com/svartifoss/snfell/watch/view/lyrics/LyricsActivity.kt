@@ -24,6 +24,7 @@ import androidx.wear.ambient.AmbientLifecycleObserver
 import com.svartifoss.snfell.watch.communication.UiOpenServiceConnection
 import com.svartifoss.snfell.watch.communication.WatchAppShutdown
 import com.svartifoss.snfell.watch.communication.WatchMusicService
+import com.svartifoss.snfell.watch.input.PinchGestures
 import com.svartifoss.snfell.R
 import com.svartifoss.snfell.common.FaceScopedPreferences
 import com.svartifoss.snfell.common.MiscPreferences
@@ -83,6 +84,11 @@ class LyricsActivity : ComponentActivity() {
         super.attachBaseContext(WatchLanguage.attach(newBase))
     }
 
+    override fun onUserInteraction() {
+        super.onUserInteraction()
+        PinchGestures.noteUserInteraction()
+    }
+
     private val viewModel: LyricsViewModel by viewModels()
 
     // This window is opaque, so MainActivity underneath is stopped and unbinds the service - bind
@@ -100,6 +106,7 @@ class LyricsActivity : ComponentActivity() {
         override fun onEnterAmbient(ambientDetails: AmbientLifecycleObserver.AmbientDetails) {
             ambient = true
             viewModel.setAmbient(true)
+            PinchGestures.refresh()
         }
 
         override fun onUpdateAmbient() {
@@ -114,6 +121,7 @@ class LyricsActivity : ComponentActivity() {
         override fun onExitAmbient() {
             ambient = false
             viewModel.setAmbient(false)
+            PinchGestures.refresh()
             jiggleStep = 0
         }
     }

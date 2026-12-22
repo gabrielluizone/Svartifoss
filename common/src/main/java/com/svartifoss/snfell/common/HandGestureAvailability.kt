@@ -25,7 +25,7 @@ enum class HandGestureAvailability(val code: Int) {
     /** Supported, but turned off in the watch's own Settings. Nothing is emitted while it is. */
     DISABLED(2),
 
-    /** Input available while the player is open and awake; does not guarantee recognition. */
+    /** There is a detector to listen to, which says nothing about how well it recognises. */
     READY(3);
 
     companion object {
