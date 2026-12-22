@@ -23,10 +23,15 @@
 
     <string name="pinch_cal_testing">Test</string>
     <string name="pinch_cal_detections">Detections</string>
+    <string name="pinch_cal_count_watch">Watch</string>
+    <string name="pinch_cal_count_calibrated">Calibrated</string>
     <string name="pinch_cal_test_hint">%1$d s left · no actions run</string>
 
     <string name="pinch_cal_ready">Calibrated. Test it before saving: pinch a few times, then move your arm normally.</string>
     <string name="pinch_cal_test_done">%1$d detections. If that matches your double pinches, save. If arm movements were counted, calibrate again or lower the sensitivity on the phone.</string>
+    <string name="pinch_cal_test_both">Watch: %1$d. Calibrated: %2$d. In Pinch settings on your phone, choose the detector that came closer to the pinches you made, or both.</string>
+    <string name="pinch_cal_test_watch">The watch counted %1$d. If it missed pinches, calibrate and choose Both detectors on your phone.</string>
+    <string name="pinch_cal_test_saved">%1$d detections. If it missed pinches or counted arm movements, calibrate again or change the sensitivity on your phone.</string>
     <string name="pinch_cal_failed_incomplete">The recording was cut short. Keep the screen on and facing you for the whole test, then start again.</string>
     <string name="pinch_cal_failed_weak">Your pinches didn\'t stand out from a still wrist. Tighten the strap a little and pinch more firmly.</string>
     <string name="pinch_cal_failed_unrecognized">Most attempts didn\'t read as one double pinch. Pinch twice, clearly, during each attempt, and keep your arm still while you do.</string>
@@ -37,8 +42,8 @@
 
     <string name="pinch_cal_checking">Checking your recording…</string>
     <string name="pinch_cal_sending">Saving on phone…</string>
-    <string name="pinch_cal_saved">Calibration saved. On your phone, choose Experimental in Pinch settings and save.</string>
-    <string name="pinch_cal_saved_active">Calibration saved. The experimental detector is on while the player is open.</string>
+    <string name="pinch_cal_saved">Calibration saved. On your phone, choose Experimental or Both detectors in Pinch settings and save.</string>
+    <string name="pinch_cal_saved_active">Calibration saved. The experimental detector is on.</string>
     <string name="pinch_cal_send_failed">Could not confirm saving on the phone. Check the connection and tap Save calibration again.</string>
     <string name="pinch_cal_legend_motion">Motion</string>
     <string name="pinch_cal_legend_rotation">Rotation</string>

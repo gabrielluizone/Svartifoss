@@ -19,7 +19,6 @@ import com.google.android.gms.wearable.CapabilityClient
 import com.google.android.gms.wearable.MessageClient
 import com.google.android.gms.wearable.MessageEvent
 import com.google.android.gms.wearable.Wearable
-import com.matejdro.wearutils.preferences.definition.Preferences
 import com.svartifoss.snfell.R
 import com.svartifoss.snfell.common.CommPaths
 import com.svartifoss.snfell.common.ExperimentalPinchDetector
@@ -29,8 +28,8 @@ import com.svartifoss.snfell.common.PinchCalibrationFailure
 import com.svartifoss.snfell.common.PinchCalibrationFitter
 import com.svartifoss.snfell.common.PinchCalibrationResult
 import com.svartifoss.snfell.common.PinchCalibrationTransfer
+import com.svartifoss.snfell.common.PinchDetector
 import com.svartifoss.snfell.common.PinchMotionFilter
-import com.svartifoss.snfell.common.PinchPreferences
 import com.svartifoss.snfell.watch.communication.PhoneConnection
 import com.svartifoss.snfell.watch.config.PreferencesBus
 import com.svartifoss.snfell.watch.input.PinchCalibrationTimeline.Kind
@@ -82,6 +81,10 @@ class PinchCalibrationActivity : AppCompatActivity(), MessageClient.OnMessageRec
     private var recorder: PinchRecorder? = null
     private var fitting: Job? = null
 
+    /** What the watch brings itself. The test counts it too, and needs no calibration for that. */
+    private val ownDetector by lazy { PinchInputs.ownDetector(this).detectors.firstOrNull() }
+    private var ownInput: PinchRegistration? = null
+
     /** The signal for the graph while no profile says how to read it. */
     private val preview = PinchMotionFilter(PinchMotionFilter.PREVIEW_CUTOFF_HZ)
     private val restLevels = mutableListOf<Double>()
@@ -92,10 +95,11 @@ class PinchCalibrationActivity : AppCompatActivity(), MessageClient.OnMessageRec
             step = PinchCalibrationTimeline.stepAt(0),
             testProgress = 0f,
             testSecondsLeft = TEST_SECONDS,
-            detections = 0,
+            counts = TestCounts(),
             message = CalibrationMessage("", MessageTone.NEUTRAL),
             detail = null,
             profileReady = false,
+            testable = false,
             attempted = false,
             targetLine = null,
             signalLost = false))
@@ -119,6 +123,7 @@ class PinchCalibrationActivity : AppCompatActivity(), MessageClient.OnMessageRec
                         getString(if (profile != null) R.string.pinch_cal_ready else R.string.pinch_cal_intro),
                         if (profile != null) MessageTone.SUCCESS else MessageTone.NEUTRAL),
                 profileReady = profile != null,
+                testable = canTest(),
                 attempted = profile != null)
         resolvePlayerColors()
         setContent {
@@ -175,9 +180,9 @@ class PinchCalibrationActivity : AppCompatActivity(), MessageClient.OnMessageRec
         preview.reset()
         recorder = if (testOnly) null else PinchRecorder()
         if (testOnly) {
-            val calibrated = profile ?: return
-            val prefs = PreferenceManager.getDefaultSharedPreferences(this)
-            detector = ExperimentalPinchDetector(calibrated, PinchPreferences.readSettings(prefs))
+            val options = PinchOptions.read(this)
+            detector = (profile ?: options.calibration)?.let { ExperimentalPinchDetector(it, options.settings) }
+            ownInput = listenToOwnDetector()
         } else {
             profile = null
             pendingTransfer = null
@@ -193,20 +198,18 @@ class PinchCalibrationActivity : AppCompatActivity(), MessageClient.OnMessageRec
             if (calibrated != null) {
                 val found = calibrated.add(sample)
                 trace.push(calibrated.level, calibrated.rotation)
-                if (found) {
-                    trace.markLatest()
-                    ui = ui.copy(detections = ui.detections + 1)
-                }
+                if (found) count { it.copy(calibrated = (it.calibrated ?: 0) + 1) }
                 return@register
             }
+            val motion = preview.add(sample)
+            if (motion != null) trace.push(motion.acceleration(), motion.rotation)
+            if (testing) return@register
             val step = PinchCalibrationTimeline.stepAt(lastSampleMs - startedMs)
-            preview.add(sample)?.let { motion ->
-                trace.push(motion.acceleration(), motion.rotation)
-                if (step.kind == Kind.REST) restLevels += motion.acceleration()
-            }
+            if (motion != null && step.kind == Kind.REST) restLevels += motion.acceleration()
             recorder?.add(step, sample)
         }
-        if (input == null) {
+        if (input == null || (testOnly && detector == null && ownInput == null)) {
+            stopCapture()
             showIdle(getString(R.string.pinch_cal_unavailable), MessageTone.ERROR)
             return
         }
@@ -216,7 +219,7 @@ class PinchCalibrationActivity : AppCompatActivity(), MessageClient.OnMessageRec
                 step = PinchCalibrationTimeline.stepAt(0),
                 testProgress = 0f,
                 testSecondsLeft = TEST_SECONDS,
-                detections = 0,
+                counts = TestCounts(watch = ownInput?.let { 0 }, calibrated = detector?.let { 0 }),
                 profileReady = if (testOnly) ui.profileReady else false,
                 attempted = true,
                 // The test draws the saved detector's own threshold; a capture has none until
@@ -224,6 +227,35 @@ class PinchCalibrationActivity : AppCompatActivity(), MessageClient.OnMessageRec
                 targetLine = detector?.triggerThreshold?.toFloat(),
                 signalLost = false)
         handler.post(tick)
+    }
+
+    private fun canTest() = ownDetector != null || profile != null || PinchOptions.read(this).calibration != null
+
+    private fun listenToOwnDetector(): PinchRegistration? {
+        val onPinch = { count { it.copy(watch = (it.watch ?: 0) + 1) } }
+        return try {
+            when (ownDetector) {
+                PinchDetector.SENSOR -> PinchInputs.sensor(this, wakeUp = false, onPinch = onPinch)
+                PinchDetector.WINDOW -> PinchInputs.window(this, window.decorView, onPinch)
+                else -> null
+            }
+        } catch (e: Throwable) {
+            Timber.w(e, "Pinch test: could not listen to the watch's own detector")
+            null
+        }
+    }
+
+    private fun count(add: (TestCounts) -> TestCounts) {
+        trace.markLatest()
+        ui = ui.copy(counts = add(ui.counts))
+    }
+
+    private fun testResult(counts: TestCounts): String = when {
+        counts.watch != null && counts.calibrated != null ->
+            getString(R.string.pinch_cal_test_both, counts.watch, counts.calibrated)
+        counts.watch != null -> getString(R.string.pinch_cal_test_watch, counts.watch)
+        else -> getString(if (profile != null) R.string.pinch_cal_test_done else R.string.pinch_cal_test_saved,
+                counts.calibrated ?: 0)
     }
 
     private val tick = object : Runnable {
@@ -241,7 +273,7 @@ class PinchCalibrationActivity : AppCompatActivity(), MessageClient.OnMessageRec
                         testSecondsLeft = ((total - elapsed + 999) / 1000).toInt().coerceAtLeast(0))
                 if (elapsed >= total) {
                     stopCapture()
-                    showIdle(getString(R.string.pinch_cal_test_done, ui.detections), MessageTone.NEUTRAL)
+                    showIdle(testResult(ui.counts), MessageTone.NEUTRAL)
                     return
                 }
             } else {
@@ -327,9 +359,7 @@ class PinchCalibrationActivity : AppCompatActivity(), MessageClient.OnMessageRec
             PinchCalibrationFailure.MOVEMENT_TRIGGERS -> R.string.pinch_cal_failed_movement
             PinchCalibrationFailure.RECORDING_INCOMPLETE, null -> R.string.pinch_cal_failed_incomplete
         })
-        val prefs = PreferenceManager.getDefaultSharedPreferences(this)
-        val saved = PinchCalibration.decode(
-                Preferences.getString(prefs, MiscPreferences.WEAR_PINCH_CALIBRATION)) != null
+        val saved = PinchOptions.read(this).calibration != null
         return if (saved) "$reason ${getString(R.string.pinch_cal_failed_kept)}" else reason
     }
 
@@ -339,6 +369,7 @@ class PinchCalibrationActivity : AppCompatActivity(), MessageClient.OnMessageRec
                 message = CalibrationMessage(message, tone),
                 detail = detail,
                 profileReady = profile != null,
+                testable = canTest(),
                 targetLine = null,
                 signalLost = false)
     }
@@ -346,6 +377,8 @@ class PinchCalibrationActivity : AppCompatActivity(), MessageClient.OnMessageRec
     private fun stopCapture() {
         input?.unregister()
         input = null
+        ownInput?.unregister()
+        ownInput = null
         detector = null
         recorder = null
         handler.removeCallbacks(tick)
@@ -399,7 +432,7 @@ class PinchCalibrationActivity : AppCompatActivity(), MessageClient.OnMessageRec
                 PreferencesBus.postValue(prefs)
                 // The mode is phone-owned and synced here, so the watch can say which of the two
                 // next steps applies instead of always sending the user back to the phone.
-                val active = Preferences.getString(prefs, MiscPreferences.WEAR_HAND_GESTURE_MODE) == "experimental"
+                val active = PinchOptions.read(prefs).mode.usesCalibration
                 showIdle(getString(if (active) R.string.pinch_cal_saved_active else R.string.pinch_cal_saved),
                         MessageTone.SUCCESS)
             } catch (e: CancellationException) {

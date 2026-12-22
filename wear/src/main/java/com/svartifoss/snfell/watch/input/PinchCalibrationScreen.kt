@@ -68,17 +68,26 @@ internal enum class MessageTone { NEUTRAL, SUCCESS, ERROR }
 
 internal data class CalibrationMessage(val text: String, val tone: MessageTone)
 
+/** What the test has counted; null for a detector that takes no part in it. */
+internal data class TestCounts(
+        /** The watch's own detector. */
+        val watch: Int? = null,
+        val calibrated: Int? = null
+)
+
 internal data class CalibrationUiState(
         val mode: CalibrationMode,
         val step: PinchCalibrationTimeline.Step,
         val testProgress: Float,
         val testSecondsLeft: Int,
-        val detections: Int,
+        val counts: TestCounts,
         val message: CalibrationMessage,
         /** Per-attempt numbers under the message, after a capture; null before one. */
         val detail: String?,
-        /** A profile from this session is ready to test and save. */
+        /** A profile from this session is ready to save. */
         val profileReady: Boolean,
+        /** There is a detector the test can count. */
+        val testable: Boolean,
         /** At least one capture ran here, so the start button reads "Start again". */
         val attempted: Boolean,
         /** The acceleration a pinch has to reach, drawn across the graph; null until known. */
@@ -268,6 +277,9 @@ private fun MenuView(
                         Pill(if (state.attempted) R.string.pinch_cal_restart else R.string.pinch_cal_start,
                                 PillStyle.PRIMARY, colors, onStart)
                     }
+                    if (state.testable) {
+                        item { Pill(R.string.pinch_cal_test, PillStyle.SECONDARY, colors, onTest) }
+                    }
                 }
                 item { Pill(R.string.pinch_cal_close, PillStyle.QUIET, colors, onClose) }
             }
@@ -404,20 +416,15 @@ private fun TestView(state: CalibrationUiState, colors: CalibrationColors, trace
                     horizontalAlignment = Alignment.CenterHorizontally
             ) {
                 Caption(stringResource(R.string.pinch_cal_testing))
-                Text(
-                        text = state.detections.toString(),
-                        color = colors.accent,
-                        fontFamily = FONT,
-                        fontWeight = FontWeight.Bold,
-                        fontSize = 34.sp,
-                        lineHeight = 36.sp)
-                FitText(
-                        text = stringResource(R.string.pinch_cal_detections),
-                        maxSize = 13.sp,
-                        minSize = 10.sp,
-                        maxLines = 1,
-                        color = Color.White,
-                        fontWeight = FontWeight.Bold)
+                val (watch, calibrated) = state.counts
+                if (watch != null && calibrated != null) {
+                    Row(Modifier.fillMaxWidth()) {
+                        Count(watch, R.string.pinch_cal_count_watch, colors, Modifier.weight(1f))
+                        Count(calibrated, R.string.pinch_cal_count_calibrated, colors, Modifier.weight(1f))
+                    }
+                } else {
+                    Count(watch ?: calibrated ?: 0, R.string.pinch_cal_detections, colors)
+                }
                 Spacer(Modifier.height(6.dp))
                 SignalGraph(trace, state.targetLine, state.signalLost, colors, screen * .70f)
                 Spacer(Modifier.height(4.dp))
@@ -432,10 +439,30 @@ private fun TestView(state: CalibrationUiState, colors: CalibrationColors, trace
     }
 }
 
+@Composable
+private fun Count(value: Int, label: Int, colors: CalibrationColors, modifier: Modifier = Modifier) {
+    Column(modifier, horizontalAlignment = Alignment.CenterHorizontally) {
+        Text(
+                text = value.toString(),
+                color = colors.accent,
+                fontFamily = FONT,
+                fontWeight = FontWeight.Bold,
+                fontSize = 34.sp,
+                lineHeight = 36.sp)
+        FitText(
+                text = stringResource(label),
+                maxSize = 13.sp,
+                minSize = 10.sp,
+                maxLines = 1,
+                color = Color.White,
+                fontWeight = FontWeight.Bold)
+    }
+}
+
 /**
  * The live motion signal: filtered acceleration (the thing a pinch spikes) in the accent,
  * rotation underneath in the secondary colour, the level a pinch must reach as a dashed line,
- * and a dot wherever the test's detector fired.
+ * and a dot wherever a detector fired during a test.
  *
  * It exists to answer one question the calibration could not: *is anything arriving at all?* A
  * refusal that says "not recognised" cannot tell a silent sensor from taps that were simply too
