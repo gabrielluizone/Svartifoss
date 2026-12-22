@@ -2,6 +2,7 @@ package com.svartifoss.snfell.config
 
 import com.svartifoss.snfell.common.MiscPreferences
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -26,6 +27,17 @@ class ConfigBackupPreferencePolicyTest {
         assertTrue(ConfigBackupPreferencePolicy.shouldExport("notification_access_prompted", true))
         assertTrue(ConfigBackupPreferencePolicy.shouldExport("update_last_check_ms", 1L))
         assertTrue(ConfigBackupPreferencePolicy.shouldExport("current_accent_color", 0xff000000.toInt()))
+    }
+
+    /**
+     * The setting and the privacy policy both promise this. The export walks every stored
+     * preference, so without the exception the key went into the file with everything else.
+     */
+    @Test
+    fun `the user's own YouTube key never enters a backup or leaves one`() {
+        val key = MiscPreferences.YOUTUBE_DATA_API_KEY.key
+        assertFalse(ConfigBackupPreferencePolicy.shouldExport(key, "a pasted key"))
+        assertFalse(ConfigBackupPreferencePolicy.shouldRestore(key))
     }
 
     @Test

@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Fixed
+
+- **A YouTube key you paste stays on the phone.** Settings backups included it, although the setting says they never do. If you shared a backup after pasting a key, replace that key.
+
 ## 4.4.4 — KitKat Edition
 
 ### Added

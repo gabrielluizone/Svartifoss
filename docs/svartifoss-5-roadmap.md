@@ -44,6 +44,8 @@ Order is by what the person installing the app gains, then by risk.
 | A4 | Guide on the phone and first-run hints on the watch describe the mapping that ships | to do |
 | A5 | No text under 10 sp on the watch, and mini buttons with a 48 dp touch target | to do |
 | A6 | Unit tests on GitHub for every push | to do |
+| A7 | The user's own YouTube key out of settings backups | done |
+| A8 | Automatic text contrast on in the shipped defaults, as 4.4.2 announced | to do |
 
 ### B. First minutes
 
@@ -99,12 +101,17 @@ A fresh install imports `mobile/src/main/res/raw/default_config.json` (`GlobalAc
 - **The first watch screen has no visible control** (read). The face is Studio with player controls, internal progress, edge progress, mini buttons and the Up Next pill all off, so only the cover, the texts and the clock are drawn. Its artist line is 8 sp.
 - **The mapping is personal** (read). The menu lists YouTube Music, Spotify, Retro Music and YouTube whether or not they are installed. No physical button is assigned, although `DefaultConfigGenerator` can read the watch's real buttons and the installed players. The generator only runs when the import fails.
 - **The guide and the hints describe the generator's old mapping** (read). The guide says left plays or pauses and top and bottom change the volume; the file has previous, queue and lyrics there. The hints say swipe up opens the actions menu; it opens the progress screen. The guide also mentions four quick panel slots; there are three.
+- **The automatic contrast of 4.4.2 is off for new installs** (read). The file sets `wear_title_adaptive_contrast` to false on 23 of its 25 scopes, the artist's on 22 and the clock's on 16. The release said the three are on by default, but only an install that updated without those values stored got them, and "Reset this layout" reads the same file.
 - `auto_start_mode` is `SHOW_ICON` (code default off) and `wear_quick_panel_source` is `session` (code default manual), so the notification listener stays bound and playback on the phone always starts the watch service. That is what a customer expects from a watch remote, which is why C1 makes it cheap instead of turning it off.
 - The file is 462 KB with 4,057 preference entries, 45 of them not scoped to a face.
 
+### Settings backups
+
+- **The backup carried the YouTube key the user may paste** (read). The export walks every stored preference, while the setting's text and the privacy policy both say the key never goes into a backup. Fixed, see A7.
+
 ### First run on the phone
 
-`MainActivity` asks for the notification permission in `onCreate` with no explanation, opens the notification access dialog in the first `onResume`, can show an "install the watch app" dialog a few seconds later, and lands on the Controls tab, which is a button mapping editor. Nothing checks the whole chain (access granted, watch app present, music seen on the watch). Sideloaded installs on Android 13 and later also meet "Restricted setting" when granting notification access, and the app never mentions it. On the watch, the notification permission request appears at the same moment as the five pages of hints.
+`MainActivity` asks for the notification permission in `onCreate` with no explanation, opens the notification access dialog in the first `onResume`, can show an "install the watch app" dialog a few seconds later, and lands on the Controls tab, which is a button mapping editor. Nothing checks the whole chain (access granted, watch app present, music seen on the watch). Sideloaded installs on Android 13 and later also meet "Restricted setting" when granting notification access, and the app never mentions it. On the watch, the notification permission request appears at the same moment as the four pages of hints.
 
 ### Language on Play installs
 
