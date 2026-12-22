@@ -36,7 +36,7 @@ class DefaultControlsTest {
                 tap(SwipeGesture.UP) to DefaultAction.ACTIONS_MENU,
                 tap(SwipeGesture.DOWN) to DefaultAction.VOLUME_SCREEN,
                 tap(SwipeGesture.LEFT) to DefaultAction.PROGRESS_SCREEN)
-        val stateful = setOf(tap(CenterButton.TAP), DoublePinchGesture.buttonInfo())
+        val stateful = setOf(tap(CenterButton.TAP))
 
         listOf(true, false).forEach { playing ->
             assertEquals(expected, DefaultControls.screen(playing) - stateful)
@@ -44,13 +44,19 @@ class DefaultControlsTest {
     }
 
     @Test
-    fun `the centre and the pinch follow what is playing`() {
+    fun `the centre follows what is playing`() {
         val playing = DefaultControls.screen(playing = true)
         val stopped = DefaultControls.screen(playing = false)
         assertEquals(DefaultAction.PAUSE, playing[tap(CenterButton.TAP)])
         assertEquals(DefaultAction.PLAY, stopped[tap(CenterButton.TAP)])
-        assertEquals(DefaultAction.NEXT_TRACK, playing[DoublePinchGesture.buttonInfo()])
-        assertEquals(DefaultAction.PLAY, stopped[DoublePinchGesture.buttonInfo()])
+    }
+
+    /** With an action, the watch listens for it all day, and it can run by accident. */
+    @Test
+    fun `the double pinch is left for the user to assign`() {
+        listOf(true, false).forEach { playing ->
+            assertFalse(DoublePinchGesture.buttonInfo() in DefaultControls.screen(playing))
+        }
     }
 
     /** Slots are filled from the first, which is what keeps a shorter row centred. */

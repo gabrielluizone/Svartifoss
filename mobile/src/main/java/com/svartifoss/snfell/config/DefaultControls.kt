@@ -2,7 +2,6 @@ package com.svartifoss.snfell.config
 
 import android.view.KeyEvent
 import com.svartifoss.snfell.common.CenterButton
-import com.svartifoss.snfell.common.DoublePinchGesture
 import com.svartifoss.snfell.common.ScreenButtons
 import com.svartifoss.snfell.common.ScreenQuadrant
 import com.svartifoss.snfell.common.SwipeGesture
@@ -41,7 +40,12 @@ enum class DefaultAction {
  */
 object DefaultControls {
 
-    /** The controls every watch has: the four edges, the three swipes, the centre, the pinch. */
+    /**
+     * The controls every watch has: the four edges, the three swipes, the centre.
+     *
+     * The double pinch is left to the user. It can run by accident, and the watch only listens for
+     * it, which costs battery, once it has an action.
+     */
     fun screen(playing: Boolean): Map<ButtonInfo, DefaultAction> = linkedMapOf(
             tap(ScreenQuadrant.LEFT) to DefaultAction.PREVIOUS_TRACK,
             doubleTap(ScreenQuadrant.LEFT) to DefaultAction.BACK_10_SECONDS,
@@ -52,9 +56,7 @@ object DefaultControls {
             tap(SwipeGesture.UP) to DefaultAction.ACTIONS_MENU,
             tap(SwipeGesture.DOWN) to DefaultAction.VOLUME_SCREEN,
             tap(SwipeGesture.LEFT) to DefaultAction.PROGRESS_SCREEN,
-            tap(CenterButton.TAP) to playPause(playing),
-            DoublePinchGesture.buttonInfo() to
-                    if (playing) DefaultAction.NEXT_TRACK else DefaultAction.PLAY)
+            tap(CenterButton.TAP) to playPause(playing))
 
     /**
      * The three visible mini buttons.
