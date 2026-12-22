@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="watch_theme_face_glance" translatable="false">Glance</string>
+    <string name="watch_theme_face_kitkat" translatable="false">KitKat</string>
+    <string name="setting_wear_center_touch_size">Center touch area</string>
+    <string name="setting_wear_center_touch_size_description">The percentage sets the diameter of the circle relative to the watch screen. Drag or type to preview it on the watch.</string>
+    <string name="setting_playback_icons">Playback icons</string>
+    <string name="setting_wear_transport_style">Playback buttons</string>
+    <string name="setting_wear_transport_style_description">Choose a fill or outline. Change the progress color in Colors → Progress.</string>
+    <string name="transport_light">Light</string>
+    <string name="transport_dark">Dark</string>
+    <string name="transport_progress_outline">Progress outline</string>
+    <string name="transport_filled">Tile</string>
+    <string name="transport_outline">Outline</string>
+
+    <string-array name="wear_transport_style_entries">
+        <item>@string/transport_filled</item>
+        <item>@string/transport_light</item>
+        <item>@string/transport_dark</item>
+        <item>@string/transport_outline</item>
+        <item>@string/transport_progress_outline</item>
+    </string-array>
+    <string-array name="wear_transport_style_values" translatable="false">
+        <item>filled</item>
+        <item>light</item>
+        <item>dark</item>
+        <item>outline</item>
+        <item>accent_outline</item>
+    </string-array>
+</resources>

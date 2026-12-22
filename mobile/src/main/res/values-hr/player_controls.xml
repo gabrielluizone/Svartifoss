@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="setting_wear_center_touch_size">Središnje dodirno područje</string>
+    <string name="setting_wear_center_touch_size_description">Smanjite središnje područje dodira kako ne biste slučajno pauzirali glazbu pri promjeni pjesme.</string>
+    <string name="setting_playback_icons">Ikone reprodukcije</string>
+    <string name="setting_wear_transport_style">@string/group_playback_controls</string>
+    <string name="setting_wear_transport_style_description">U oba rasporeda možete odabrati ispunjene gumbe ili gumbe s obrisom.</string>
+    <string name="transport_light">Svijetli</string>
+    <string name="transport_dark">Tamni</string>
+    <string name="transport_progress_outline">Boja napretka</string>
+    <string name="transport_filled">Ispunjeni</string>
+    <string name="transport_outline">Obris</string>
+</resources>

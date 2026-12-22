@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="setting_wear_center_touch_size">মাঝের স্পর্শ এলাকা</string>
+    <string name="setting_wear_center_touch_size_description">গান বদলানোর সময় ভুল করে বিরতি দেওয়া এড়াতে মাঝের স্পর্শের জায়গা ছোট করুন।</string>
+    <string name="setting_playback_icons">প্লেব্যাক আইকন</string>
+    <string name="setting_wear_transport_style">@string/group_playback_controls</string>
+    <string name="setting_wear_transport_style_description">দুটি লেআউটেই ভরাট বা রূপরেখাযুক্ত বোতাম বেছে নিন।</string>
+    <string name="transport_light">হালকা</string>
+    <string name="transport_dark">গাঢ়</string>
+    <string name="transport_progress_outline">অগ্রগতির রং</string>
+    <string name="transport_filled">ভরাট</string>
+    <string name="transport_outline">রূপরেখা</string>
+</resources>

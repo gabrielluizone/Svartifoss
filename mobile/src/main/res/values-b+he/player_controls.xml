@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="setting_wear_center_touch_size">אזור המגע המרכזי</string>
+    <string name="setting_wear_center_touch_size_description">הקטינו את אזור המגע המרכזי כדי למנוע השהיה בטעות בעת מעבר בין שירים.</string>
+    <string name="setting_playback_icons">סמלי הפעלה</string>
+    <string name="setting_wear_transport_style">@string/group_playback_controls</string>
+    <string name="setting_wear_transport_style_description">בשתי הפריסות אפשר לבחור לחצנים מלאים או עם קו מתאר.</string>
+    <string name="transport_light">בהיר</string>
+    <string name="transport_dark">כהה</string>
+    <string name="transport_progress_outline">צבע ההתקדמות</string>
+    <string name="transport_filled">מלא</string>
+    <string name="transport_outline">קו מתאר</string>
+</resources>

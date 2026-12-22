@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="setting_wear_center_touch_size">中央のタッチ領域</string>
+    <string name="setting_wear_center_touch_size_description">中央のタッチ領域を小さくすると、曲をスキップするときの誤った一時停止を防げます。</string>
+    <string name="setting_playback_icons">再生アイコン</string>
+    <string name="setting_wear_transport_style">@string/group_playback_controls</string>
+    <string name="setting_wear_transport_style_description">どちらのレイアウトでも塗りつぶしまたは輪郭線のボタンを選べます。</string>
+    <string name="transport_light">ライト</string>
+    <string name="transport_dark">ダーク</string>
+    <string name="transport_progress_outline">進行状況の色</string>
+    <string name="transport_filled">塗りつぶし</string>
+    <string name="transport_outline">アウトライン</string>
+</resources>

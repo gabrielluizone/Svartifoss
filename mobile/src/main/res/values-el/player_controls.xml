@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="setting_wear_center_touch_size">Κεντρική περιοχή αφής</string>
+    <string name="setting_wear_center_touch_size_description">Μικρύνετε την κεντρική περιοχή αφής για να μην πατάτε κατά λάθος παύση όταν αλλάζετε κομμάτι.</string>
+    <string name="setting_playback_icons">Εικονίδια αναπαραγωγής</string>
+    <string name="setting_wear_transport_style">@string/group_playback_controls</string>
+    <string name="setting_wear_transport_style_description">Επιλέξτε κουμπιά με γέμισμα ή περίγραμμα και στις δύο διατάξεις.</string>
+    <string name="transport_light">Φωτεινά</string>
+    <string name="transport_dark">Σκούρα</string>
+    <string name="transport_progress_outline">Χρώμα προόδου</string>
+    <string name="transport_filled">Γέμισμα</string>
+    <string name="transport_outline">Περίγραμμα</string>
+</resources>

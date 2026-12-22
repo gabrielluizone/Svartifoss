@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="setting_wear_center_touch_size">ناوچەی دەست لێدانی ناوەڕاست</string>
+    <string name="setting_wear_center_touch_size_description">ناوچەی دەستلێدانی ناوەڕاست بچووک بکەرەوە بۆ ئەوەی لە کاتی گۆڕینی گۆرانی بە هەڵە نەوەستێت.</string>
+    <string name="setting_playback_icons">ئایکۆنەکانی لێدان</string>
+    <string name="setting_wear_transport_style">@string/group_playback_controls</string>
+    <string name="setting_wear_transport_style_description">لە هەردوو ڕووکارەکە دوگمەی پڕکراو یان چوارچێوەدار هەڵبژێرە.</string>
+    <string name="transport_light">ڕووناک</string>
+    <string name="transport_dark">تاریک</string>
+    <string name="transport_progress_outline">ڕەنگی پێشکەوتن</string>
+    <string name="transport_filled">پڕکراو</string>
+    <string name="transport_outline">چوارچێوە</string>
+</resources>

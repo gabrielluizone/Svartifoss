@@ -220,6 +220,25 @@
             app:descriptions="@array/wear_screen_theme_descriptions"
             android:layout="@layout/pref_item" />
 
+        <EditTextPreference
+            android:key="wear_center_touch_size"
+            android:icon="@drawable/ic_transport_controls"
+            android:defaultValue="30"
+            android:title="@string/setting_wear_center_touch_size"
+            android:inputType="number"
+            android:summary="@string/setting_wear_center_touch_size_description"
+            android:layout="@layout/pref_item" />
+
+        <ListPreference
+            android:key="wear_transport_style"
+            android:icon="@drawable/ic_transport_controls"
+            android:defaultValue="filled"
+            android:title="@string/setting_wear_transport_style"
+            android:summary="%s"
+            android:entries="@array/wear_transport_style_entries"
+            android:entryValues="@array/wear_transport_style_values"
+            android:layout="@layout/pref_item" />
+
         <!-- The drawing of the play and of the pause mark on the faces that draw one (see
              TransportGlyphs). Two keys so a pair can be mixed; the dialog shows each drawing. -->
         <com.svartifoss.snfell.view.settings.TransportGlyphPreference

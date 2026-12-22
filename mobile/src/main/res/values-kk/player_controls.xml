@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="setting_wear_center_touch_size">Ортаңғы сенсорлық аймақ</string>
+    <string name="setting_wear_center_touch_size_description">Әнді ауыстырғанда байқаусызда кідіртіп қоймау үшін ортадағы сенсорлық аймақты кішірейтіңіз.</string>
+    <string name="setting_playback_icons">Ойнату белгішелері</string>
+    <string name="setting_wear_transport_style">@string/group_playback_controls</string>
+    <string name="setting_wear_transport_style_description">Екі орналасуда да боялған немесе жиекті түймелерді таңдауға болады.</string>
+    <string name="transport_light">Ашық</string>
+    <string name="transport_dark">Қою</string>
+    <string name="transport_progress_outline">Орындалу түсі</string>
+    <string name="transport_filled">Боялған</string>
+    <string name="transport_outline">Жиекті</string>
+</resources>

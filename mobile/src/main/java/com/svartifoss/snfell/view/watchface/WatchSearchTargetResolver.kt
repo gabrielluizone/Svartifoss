@@ -1,7 +1,6 @@
 package com.svartifoss.snfell.view.watchface
 
 import com.svartifoss.snfell.common.FaceElements
-import com.svartifoss.snfell.common.ActivityVisibility
 import com.svartifoss.snfell.common.AlbumArtSource
 
 import com.svartifoss.snfell.common.MiniButtonPlacement
@@ -153,6 +152,10 @@ internal object WatchSearchTargetResolver {
             return redirect(WatchFacePrefsFragment.SECTION_STYLE, "wear_screen_face")
         }
         if (key == "wear_expressive_seek_mode" && face != "expressive" ||
+                key == "wear_center_touch_size" &&
+                        !PlayerEditorModel.appliesToFace(PlayerControl.CENTER_TOUCH_SIZE, face) ||
+                key == "wear_transport_style" &&
+                        !PlayerEditorModel.appliesToFace(PlayerControl.TRANSPORT_STYLE, face) ||
                 key == "wear_screen_theme" && face !in PlayerEditorModel.CONTROL_STYLE_FACES ||
                 (key == "wear_play_icon" || key == "wear_pause_icon") &&
                         face !in PlayerEditorModel.TRANSPORT_GLYPH_FACES ||
@@ -208,15 +211,11 @@ internal object WatchSearchTargetResolver {
                     key.replaceFirst("wear_artist_", "wear_title_"))
         }
 
-        // The row's appearance is hidden while the row itself is switched off - see
-        // MiniButtonEditorModel.isRevealed. Checked after the hosting-face clause above, which
-        // already sends the two placement rows to the face picker.
-        val miniButtonAppearanceKeys = MiniButtonEditorModel.APPEARANCE_CONTROLS
-                .mapNotNull(MiniButtonEditorModel::keyFor)
-        if (key in miniButtonAppearanceKeys &&
+        // If the row is off, lead to the switch that reveals its actions and appearance.
+        val miniControl = MiniButtonEditorModel.specFor(key)?.control
+        if (miniControl != null && !MiniButtonEditorModel.isRevealed(miniControl,
                 readString(MiscPreferences.WEAR_MINI_BUTTONS_MODE.key,
-                        MiscPreferences.WEAR_MINI_BUTTONS_MODE.defaultValue) ==
-                ActivityVisibility.NEVER) {
+                        MiscPreferences.WEAR_MINI_BUTTONS_MODE.defaultValue))) {
             return redirect(WatchFacePrefsFragment.SECTION_MINI_BUTTONS,
                     MiscPreferences.WEAR_MINI_BUTTONS_MODE.key)
         }

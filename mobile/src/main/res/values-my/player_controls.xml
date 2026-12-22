@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="setting_wear_center_touch_size">အလယ်ထိတွေ့ဧရိယာ</string>
+    <string name="setting_wear_center_touch_size_description">သီချင်းပြောင်းချိန်တွင် မတော်တဆ ခေတ္တရပ်ခြင်းမှ ကာကွယ်ရန် အလယ်ထိတွေ့ဧရိယာကို လျှော့ပါ။</string>
+    <string name="setting_playback_icons">ဖွင့်ရန် သင်္ကေတများ</string>
+    <string name="setting_wear_transport_style">@string/group_playback_controls</string>
+    <string name="setting_wear_transport_style_description">အပြင်အဆင်နှစ်မျိုးလုံးတွင် အရောင်ဖြည့် သို့မဟုတ် အနားသတ်ခလုတ်များကို ရွေးနိုင်သည်။</string>
+    <string name="transport_light">အလင်း</string>
+    <string name="transport_dark">အမှောင်</string>
+    <string name="transport_progress_outline">တိုးတက်မှုအရောင်</string>
+    <string name="transport_filled">အရောင်ဖြည့်</string>
+    <string name="transport_outline">အနားသတ်</string>
+</resources>

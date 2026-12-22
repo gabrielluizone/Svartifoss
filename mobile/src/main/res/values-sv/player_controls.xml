@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="setting_wear_center_touch_size">Tryckyta i mitten</string>
+    <string name="setting_wear_center_touch_size_description">Minska tryckytan i mitten för att undvika oavsiktliga pauser när du byter låt.</string>
+    <string name="setting_playback_icons">Uppspelningsikoner</string>
+    <string name="setting_wear_transport_style">@string/group_playback_controls</string>
+    <string name="setting_wear_transport_style_description">Välj fyllda knappar eller knappar med kontur i båda layouterna.</string>
+    <string name="transport_light">Ljus</string>
+    <string name="transport_dark">Mörk</string>
+    <string name="transport_progress_outline">Förloppsfärg</string>
+    <string name="transport_filled">Fyllda</string>
+    <string name="transport_outline">Kontur</string>
+</resources>

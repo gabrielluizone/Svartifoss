@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="setting_wear_center_touch_size">Zona tactilă centrală</string>
+    <string name="setting_wear_center_touch_size_description">Micșorează zona tactilă centrală pentru a evita pauzele accidentale când schimbi piesa.</string>
+    <string name="setting_playback_icons">Pictograme de redare</string>
+    <string name="setting_wear_transport_style">@string/group_playback_controls</string>
+    <string name="setting_wear_transport_style_description">Poți folosi butoane pline sau cu contur în ambele aranjamente.</string>
+    <string name="transport_light">Deschise</string>
+    <string name="transport_dark">Închise</string>
+    <string name="transport_progress_outline">Culoarea progresului</string>
+    <string name="transport_filled">Pline</string>
+    <string name="transport_outline">Contur</string>
+</resources>

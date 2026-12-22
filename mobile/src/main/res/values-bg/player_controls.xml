@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="setting_wear_center_touch_size">Централна зона за докосване</string>
+    <string name="setting_wear_center_touch_size_description">Намалете централната зона за докосване, за да не спирате музиката по погрешка при смяна на песен.</string>
+    <string name="setting_playback_icons">Икони за възпроизвеждане</string>
+    <string name="setting_wear_transport_style">@string/group_playback_controls</string>
+    <string name="setting_wear_transport_style_description">Изберете запълнени бутони или бутони с контур и в двете оформления.</string>
+    <string name="transport_light">Светли</string>
+    <string name="transport_dark">Тъмни</string>
+    <string name="transport_progress_outline">Цвят на напредъка</string>
+    <string name="transport_filled">Запълнени</string>
+    <string name="transport_outline">С контур</string>
+</resources>

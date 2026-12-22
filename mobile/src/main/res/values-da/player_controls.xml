@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="setting_wear_center_touch_size">Trykfelt i midten</string>
+    <string name="setting_wear_center_touch_size_description">Gør det midterste trykområde mindre, så du ikke ved et uheld sætter musikken på pause, når du skifter nummer.</string>
+    <string name="setting_playback_icons">Afspilningsikoner</string>
+    <string name="setting_wear_transport_style">@string/group_playback_controls</string>
+    <string name="setting_wear_transport_style_description">Vælg udfyldte knapper eller knapper med omrids i begge layout.</string>
+    <string name="transport_light">Lys</string>
+    <string name="transport_dark">Mørk</string>
+    <string name="transport_progress_outline">Statusfarve</string>
+    <string name="transport_filled">Udfyldt</string>
+    <string name="transport_outline">Omrids</string>
+</resources>

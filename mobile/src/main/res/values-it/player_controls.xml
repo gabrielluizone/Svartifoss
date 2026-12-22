@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="setting_wear_center_touch_size">Area di tocco centrale</string>
+    <string name="setting_wear_center_touch_size_description">Riduci l’area di tocco centrale per evitare pause involontarie quando cambi brano.</string>
+    <string name="setting_playback_icons">Icone di riproduzione</string>
+    <string name="setting_wear_transport_style">@string/group_playback_controls</string>
+    <string name="setting_wear_transport_style_description">Puoi usare pulsanti pieni o con contorno in entrambi i layout.</string>
+    <string name="transport_light">Chiari</string>
+    <string name="transport_dark">Scuri</string>
+    <string name="transport_progress_outline">Colore avanzamento</string>
+    <string name="transport_filled">Pieni</string>
+    <string name="transport_outline">Contorno</string>
+</resources>

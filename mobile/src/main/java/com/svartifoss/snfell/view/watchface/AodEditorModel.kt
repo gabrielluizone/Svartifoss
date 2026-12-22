@@ -2,6 +2,7 @@ package com.svartifoss.snfell.view.watchface
 
 import com.matejdro.wearutils.preferences.definition.PreferenceDefinition
 import com.svartifoss.snfell.R
+import com.svartifoss.snfell.common.TransportRow
 import com.svartifoss.snfell.common.AppearanceNumericRanges
 import com.svartifoss.snfell.common.MiscPreferences
 
@@ -98,7 +99,7 @@ internal object AodEditorModel {
      */
     val VISUAL_STYLES: Set<String> = setOf(
             "expressive", "vinyl", "poster", "studio", "halo", "aurora", "eclipse",
-            "spectrum", "material", "immersive", "depth")
+            "spectrum", "material", "immersive", "depth") + TransportRow.faces
 
     // Carousel, Chat, Split, Note, Verse, Metadata, Ribbon and Frame are Compose faces too, and
     // used to be listed above - but their ambient variants draw no transport, no ring and no pill

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="setting_wear_center_touch_size">ناحیه لمس مرکزی</string>
+    <string name="setting_wear_center_touch_size_description">ناحیه لمسی وسط را کوچک کنید تا هنگام رد کردن آهنگ، پخش ناخواسته متوقف نشود.</string>
+    <string name="setting_playback_icons">نمادهای پخش</string>
+    <string name="setting_wear_transport_style">@string/group_playback_controls</string>
+    <string name="setting_wear_transport_style_description">در هر دو چیدمان می‌توانید دکمه‌های توپر یا دورخط‌دار را انتخاب کنید.</string>
+    <string name="transport_light">روشن</string>
+    <string name="transport_dark">تیره</string>
+    <string name="transport_progress_outline">رنگ پیشرفت</string>
+    <string name="transport_filled">توپر</string>
+    <string name="transport_outline">دورخط</string>
+</resources>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="setting_wear_center_touch_size">மையத் தொடு பகுதி</string>
+    <string name="setting_wear_center_touch_size_description">பாடலை மாற்றும்போது தவறுதலாக இடைநிறுத்துவதைத் தவிர்க்க நடுத் தொடு பகுதியைச் சுருக்குங்கள்.</string>
+    <string name="setting_playback_icons">பிளேபேக் ஐகான்கள்</string>
+    <string name="setting_wear_transport_style">@string/group_playback_controls</string>
+    <string name="setting_wear_transport_style_description">இரு தளவமைப்புகளிலும் நிரப்பிய அல்லது வெளிக்கோடு கொண்ட பொத்தான்களைத் தேர்ந்தெடுக்கலாம்.</string>
+    <string name="transport_light">வெளிர்</string>
+    <string name="transport_dark">அடர்</string>
+    <string name="transport_progress_outline">முன்னேற்ற நிறம்</string>
+    <string name="transport_filled">நிரப்பியது</string>
+    <string name="transport_outline">வெளிக்கோடு</string>
+</resources>

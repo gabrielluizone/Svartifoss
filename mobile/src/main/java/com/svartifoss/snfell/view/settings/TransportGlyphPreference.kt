@@ -1,127 +1,101 @@
 package com.svartifoss.snfell.view.settings
 
-import android.app.Dialog
 import android.content.Context
 import android.content.res.ColorStateList
-import android.os.Bundle
+import android.graphics.drawable.GradientDrawable
 import android.util.AttributeSet
-import android.view.LayoutInflater
-import android.view.View
-import android.view.ViewGroup
-import android.widget.BaseAdapter
-import android.widget.ImageView
+import android.view.Gravity
+import android.widget.ImageButton
+import android.widget.LinearLayout
+import android.widget.ScrollView
 import android.widget.TextView
 import androidx.appcompat.app.AlertDialog
 import androidx.core.content.ContextCompat
+import androidx.core.graphics.ColorUtils
 import androidx.preference.ListPreference
-import androidx.preference.PreferenceDialogFragmentCompat
-import com.matejdro.wearutils.preferences.compat.PreferenceWithDialog
 import com.svartifoss.snfell.R
-import com.svartifoss.snfell.common.MiscPreferences
+import com.svartifoss.snfell.common.SkipGlyphs
 import com.svartifoss.snfell.common.TransportGlyphs
 import com.svartifoss.snfell.common.TransportMark
 import com.svartifoss.snfell.view.LyraAccent
+import com.svartifoss.snfell.view.applyLyraDialogStyling
+import kotlin.math.roundToInt
 
-/**
- * The picker for the play mark and for the pause mark (`wear_play_icon`, `wear_pause_icon`): a
- * [ListPreference] whose dialog draws each choice's actual glyph beside its name, so the five
- * drawings are seen rather than described.
- *
- * The same class serves both keys - which mark a row shows is read off the key - because the two
- * pickers differ only in the drawings they list. "Follow face" is the one row that cannot be a
- * fixed picture: it stands for whatever the current face was designed with, so it shows that
- * glyph, and the owning fragment hands the face in through [face] right before the dialog opens
- * (the same hand-off [ColorTreatmentPreference] uses for the live album accent). A stale face
- * only means that one row's picture lags; the value a row commits never depends on it.
- *
- * Selecting a row commits and closes, routed through [callChangeListener] first like every other
- * picker on the Watch tab, so the contextual preview hook still fires before the value persists.
- */
+/** Keep the two existing preference keys for themes and search. Both open the same editor. */
 class TransportGlyphPreference @JvmOverloads constructor(
         context: Context,
         attrs: AttributeSet? = null
-) : ListPreference(context, attrs), PreferenceWithDialog {
-
-    /** The structural face being edited; set by the owning fragment before the dialog opens. */
-    var face: String = "material"
-
-    private val mark: TransportMark
-        get() = if (key == MiscPreferences.WEAR_PAUSE_ICON.key) TransportMark.PAUSE
-        else TransportMark.PLAY
-
-    /** The drawable shown for the row whose value is [choice]. */
-    internal fun glyphFor(choice: String): Int =
-            TransportGlyphs.drawableFor(mark, choice, face)
-
-    fun applyChoice(value: String) {
-        if (value == this.value) return
-        if (callChangeListener(value)) {
-            this.value = value
-        }
+) : ListPreference(context, attrs) {
+    private fun applyChoice(choice: String) {
+        if (choice != value && callChangeListener(choice)) value = choice
     }
 
-    override fun createDialog(key: String): PreferenceDialogFragmentCompat =
-            TransportGlyphPreferenceDialog.create(key)
-
-    class TransportGlyphPreferenceDialog : PreferenceDialogFragmentCompat() {
-        companion object {
-            fun create(key: String) = TransportGlyphPreferenceDialog().apply {
-                arguments = Bundle(1).apply { putString(ARG_KEY, key) }
-            }
+    fun showPicker(pause: TransportGlyphPreference, face: String, initialSkip: String,
+                   saveSkip: (String) -> Unit) {
+        val accent = LyraAccent.contrastSafe(context, LyraAccent.resolve(context))
+        val ink = ContextCompat.getColor(context, R.color.lyra_on_surface)
+        fun dp(value: Int) = (value * context.resources.displayMetrics.density).roundToInt()
+        val body = LinearLayout(context).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(dp(16), dp(4), dp(16), dp(4))
         }
+        val names = context.resources.getStringArray(R.array.wear_transport_icon_entries)
 
-        override fun onPrepareDialogBuilder(builder: AlertDialog.Builder) {
-            val pref = preference as TransportGlyphPreference
-            val entries = pref.entries ?: emptyArray()
-            val values = pref.entryValues ?: emptyArray()
-            val selectedIndex = pref.findIndexOfValue(pref.value)
-            val accent = LyraAccent.contrastSafe(requireContext(), LyraAccent.resolve(requireContext()))
-            val onSurface = ContextCompat.getColor(requireContext(), R.color.lyra_on_surface)
-
-            val adapter = object : BaseAdapter() {
-                override fun getCount() = entries.size
-                override fun getItem(position: Int): Any = entries[position]
-                override fun getItemId(position: Int) = position.toLong()
-
-                override fun getView(position: Int, convertView: View?, parent: ViewGroup): View {
-                    val row = convertView ?: LayoutInflater.from(parent.context)
-                            .inflate(R.layout.item_transport_glyph_choice, parent, false)
-                    val title = row.findViewById<TextView>(R.id.choice_title)
-                    val check = row.findViewById<ImageView>(R.id.choice_check)
-                    val glyph = row.findViewById<ImageView>(R.id.choice_glyph)
-
-                    title.text = entries[position]
-                    glyph.setImageResource(pref.glyphFor(values[position].toString()))
-
-                    val selected = position == selectedIndex
-                    check.visibility = if (selected) View.VISIBLE else View.INVISIBLE
-                    check.imageTintList = ColorStateList.valueOf(accent)
-                    glyph.imageTintList = ColorStateList.valueOf(if (selected) accent else onSurface)
-                    title.setTextColor(if (selected) accent else onSurface)
-
-                    // The drawing is decorative: its name is the whole of what TalkBack needs.
-                    row.contentDescription = entries[position]
-                    return row
+        fun group(label: String, options: List<String>, current: String?, icon: (String) -> Int): () -> String {
+            var selected = options.indexOf(current).coerceAtLeast(0)
+            val title = TextView(context).apply {
+                setTextColor(ink)
+                textSize = 14f
+                setPadding(dp(4), dp(16), dp(4), dp(6))
+            }
+            body.addView(title)
+            val row = LinearLayout(context).apply { gravity = Gravity.CENTER }
+            body.addView(row)
+            val buttons = options.mapIndexed { index, choice ->
+                ImageButton(context).apply {
+                    setImageResource(icon(choice))
+                    contentDescription = "$label · ${names[index]}"
+                    setPadding(0, 0, 0, 0)
+                    row.addView(this, LinearLayout.LayoutParams(0, dp(48), 1f))
                 }
             }
-
-            builder.setSingleChoiceItems(adapter, selectedIndex) { dialog, which ->
-                pref.applyChoice(values[which].toString())
-                dialog.dismiss()
+            fun select(index: Int) {
+                selected = index
+                title.text = "$label · ${names[index]}"
+                buttons.forEachIndexed { i, button ->
+                    button.isSelected = i == index
+                    button.imageTintList = ColorStateList.valueOf(if (i == index) accent else ink)
+                    button.background = if (i != index) null else GradientDrawable().apply {
+                        cornerRadius = dp(14).toFloat()
+                        setColor(ColorUtils.setAlphaComponent(accent, 42))
+                        setStroke(dp(1), accent)
+                    }
+                }
             }
-            // Selecting a row commits and closes; only Cancel remains, like a stock ListPreference.
-            builder.setPositiveButton(null, null)
+            buttons.forEachIndexed { i, button -> button.setOnClickListener { select(i) } }
+            select(selected)
+            return { options[selected] }
         }
 
-        override fun onDialogClosed(positiveResult: Boolean) {
-            // Rows commit on click via applyChoice; nothing to do when the dialog is dismissed.
-        }
+        val playChoice = group(context.getString(R.string.setting_wear_play_icon),
+                TransportGlyphs.CHOICES, value) { TransportGlyphs.drawableFor(TransportMark.PLAY, it, face) }
+        val pauseChoice = group(context.getString(R.string.setting_wear_pause_icon),
+                TransportGlyphs.CHOICES, pause.value) { TransportGlyphs.drawableFor(TransportMark.PAUSE, it, face) }
+        val skipChoice = if (face in SkipGlyphs.faces) {
+            val label = context.getString(R.string.action_skip_prev) + " / " +
+                    context.getString(R.string.action_skip_next)
+            group(label, SkipGlyphs.choices, initialSkip) { SkipGlyphs.drawable(it, next = true) }
+        } else null
 
-        override fun onCreateDialog(savedInstanceState: Bundle?): Dialog {
-            val dialog = super.onCreateDialog(savedInstanceState)
-            // Six short rows always fit; the ListView's scrollbar would only flash on first layout.
-            (dialog as? AlertDialog)?.listView?.isVerticalScrollBarEnabled = false
-            return dialog
-        }
+        AlertDialog.Builder(context)
+                .setTitle(R.string.setting_playback_icons)
+                .setView(ScrollView(context).apply { addView(body) })
+                .setNegativeButton(android.R.string.cancel, null)
+                .setPositiveButton(android.R.string.ok) { _, _ ->
+                    applyChoice(playChoice())
+                    pause.applyChoice(pauseChoice())
+                    skipChoice?.invoke()?.takeIf { it != initialSkip }?.let(saveSkip)
+                }
+                .show().applyLyraDialogStyling(accent = accent)
     }
 }

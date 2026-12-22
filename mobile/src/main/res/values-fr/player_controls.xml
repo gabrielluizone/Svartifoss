@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="setting_wear_center_touch_size">Zone tactile centrale</string>
+    <string name="setting_wear_center_touch_size_description">Réduisez la zone tactile centrale pour éviter une pause involontaire en changeant de morceau.</string>
+    <string name="setting_playback_icons">Icônes de lecture</string>
+    <string name="setting_wear_transport_style">@string/group_playback_controls</string>
+    <string name="setting_wear_transport_style_description">Les deux présentations proposent des boutons pleins ou avec un contour.</string>
+    <string name="transport_light">Clairs</string>
+    <string name="transport_dark">Sombres</string>
+    <string name="transport_progress_outline">Couleur de progression</string>
+    <string name="transport_filled">Pleins</string>
+    <string name="transport_outline">Contour</string>
+</resources>

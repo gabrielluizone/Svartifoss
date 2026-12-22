@@ -46,6 +46,14 @@ import com.google.android.material.textfield.TextInputEditText
 import com.google.android.material.textfield.TextInputLayout
 import com.svartifoss.snfell.R
 import timber.log.Timber
+import com.google.android.gms.wearable.Wearable
+import com.svartifoss.snfell.common.TransportRow
+import com.svartifoss.snfell.common.CenterTouchSize
+import com.svartifoss.snfell.common.CommPaths
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.tasks.await
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.Dispatchers
@@ -269,6 +277,8 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
             in ColorEditorModel.keys -> {
                 rebindScopedValues()
                 refreshColorEditor()
+                if (baseKey == MiscPreferences.WEAR_PROGRESS_COLOR_MODE.key ||
+                        baseKey == MiscPreferences.WEAR_PROGRESS_CUSTOM_COLOR.key) refreshPlayerEditor()
             }
             in PanelEditorModel.keys -> {
                 rebindScopedValues()
@@ -551,6 +561,7 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
         listOf(
             "wear_screen_face",
             "wear_expressive_seek_mode",
+            "wear_transport_style",
             "wear_title_text_mode",
             "wear_track_time_mode",
             "wear_aod_style",
@@ -1218,6 +1229,47 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
         preference.onPreferenceClickListener?.onPreferenceClick(preference)
     }
 
+    private fun showCenterTouchSlider(preference: EditTextPreference) {
+        val key = preference.key
+        val face = ThemeAppearance.resolve(rawPrefs).baseFace
+        val context = requireContext().applicationContext
+        // Keep only the latest position while the previous message is in flight. Only OK
+        // writes a preference, so dragging never queues durable snapshots or theme edits.
+        val positions = Channel<Int>(Channel.CONFLATED)
+        viewLifecycleOwner.lifecycleScope.launch {
+            for (percent in positions) {
+                try {
+                    val message = CenterTouchSize.preview(face, percent)
+                    val nodes = Wearable.getNodeClient(context).connectedNodes.await()
+                    for (node in nodes) {
+                        Wearable.getMessageClient(context).sendMessage(
+                                node.id, CommPaths.MESSAGE_CENTER_TOUCH_PREVIEW, message).await()
+                    }
+                } catch (cancelled: CancellationException) {
+                    throw cancelled
+                } catch (_: Exception) {
+                    // A disconnected watch still receives the committed value on reconnect.
+                }
+                delay(80)
+            }
+        }
+        positions.trySend(store.getInt(key, CenterTouchSize.DEFAULT))
+        showNumericSlider(key, CenterTouchSize.range, CenterTouchSize.DEFAULT,
+                format = { "$it%" },
+                onPreview = { positions.trySend(it) },
+                onDismiss = { committed ->
+                    if (!committed) positions.trySend(0)
+                    positions.close()
+                },
+                onCommit = { value ->
+                    if (preference.callChangeListener(value.toString())) {
+                        store.putInt(key, value)
+                        positions.trySend(value)
+                        refreshPlayerEditor()
+                    }
+                })
+    }
+
     private fun showTypographySlider(key: String) {
         val number = (TypographyEditorModel.specFor(key)?.value as? TypographyValueSpec.Number)
                 ?: return
@@ -1254,6 +1306,8 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
             range: IntRange,
             defaultValue: Int,
             format: (Int) -> String,
+            onPreview: (Int) -> Unit = {},
+            onDismiss: (Boolean) -> Unit = {},
             onCommit: (Int) -> Unit
     ) {
         val preference = findPreference<EditTextPreference>(key) ?: return
@@ -1267,6 +1321,7 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
         val maxLabel = content.findViewById<TextView>(R.id.typography_slider_max)
         val initial = store.getInt(key, defaultValue).coerceIn(range)
         var selected = initial
+        var committed = false
         var syncingManualValue = false
         lateinit var dialog: AlertDialog
 
@@ -1309,11 +1364,14 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
             selected = manualValue
             if (slider.value != selected.toFloat()) slider.value = selected.toFloat()
             renderValue(selected, updateInput = false)
+            onPreview(selected)
             notifyPreviewInteraction(key, selected.toString())
         }
         slider.addOnChangeListener { _, value, fromUser ->
             if (!fromUser) return@addOnChangeListener
             renderValue(value.toInt())
+            dialog.getButton(AlertDialog.BUTTON_POSITIVE)?.isEnabled = true
+            onPreview(selected)
             notifyPreviewInteraction(key, selected.toString())
         }
         dialog = AlertDialog.Builder(requireContext())
@@ -1324,9 +1382,11 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
                     notifyPreviewInteraction(key, initial.toString())
                 }
                 .setPositiveButton(android.R.string.ok) { _, _ ->
+                    committed = true
                     onCommit(selected)
                 }
                 .create()
+        dialog.setOnDismissListener { onDismiss(committed) }
         dialog.setOnCancelListener {
             notifyPreviewInteraction(key, initial.toString())
         }
@@ -1335,6 +1395,8 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
             dialog.getButton(AlertDialog.BUTTON_NEUTRAL)?.setOnClickListener {
                 slider.value = defaultValue.toFloat()
                 renderValue(defaultValue)
+                dialog.getButton(AlertDialog.BUTTON_POSITIVE)?.isEnabled = true
+                onPreview(defaultValue)
                 notifyPreviewInteraction(key, defaultValue.toString())
             }
         }
@@ -2714,10 +2776,26 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
         PlayerEditorModel.GROUPS.forEach { slot ->
             val specs = PlayerEditorModel.revealedIn(slot, face, ring)
             if (specs.isEmpty()) return@forEach
-            renderPlayerRows(
-                    inflateEditorGroupCard(container, slot.headingRes, palette),
-                    specs,
-                    rowColors)
+            val rows = inflateEditorGroupCard(container, slot.headingRes, palette)
+            renderPlayerRows(rows, specs, rowColors)
+            if (slot == PlayerSlot.PROGRESS && face in TransportRow.faces) {
+                // Use the Colors page's actual preferences, including its album swatches and
+                // custom picker. The timeline has its own colour even with the edge ring off.
+                val modeKey = MiscPreferences.WEAR_PROGRESS_COLOR_MODE.key
+                val mode = readStringPreference(modeKey, MiscPreferences.WEAR_PROGRESS_COLOR_MODE.defaultValue)
+                rows.addView(EditorSettingRow.inflate(rows, rowColors).bindChoice(
+                        key = modeKey, titleText = getString(R.string.setting_wear_progress_color),
+                        valueText = choiceLabel(modeKey, mode), descriptionText = null,
+                        onClick = { openPreferenceDialog(modeKey) }).view)
+                if (customColorApplies(mode)) {
+                    val custom = MiscPreferences.WEAR_PROGRESS_CUSTOM_COLOR.key
+                    rows.addView(EditorSettingRow.inflate(rows, rowColors).bindChoice(
+                            key = custom, titleText = getString(R.string.setting_wear_progress_custom_color),
+                            valueText = readStringPreference(custom, "").ifBlank {
+                                getString(R.string.pref_reset_default)
+                            }, descriptionText = null, onClick = { openColorPicker(custom) }).view)
+                }
+            }
         }
     }
 
@@ -2745,8 +2823,16 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
             colors: EditorRowColors
     ): View? {
         val preference = findPreference<Preference>(spec.key)
-        val title = preference?.title ?: spec.key
+        if (spec.control == PlayerControl.PAUSE_ICON) return null
         val row = EditorSettingRow.inflate(parent, colors)
+        if (spec.control == PlayerControl.PLAY_ICON) {
+            val keys = listOf(MiscPreferences.WEAR_PLAY_ICON.key, MiscPreferences.WEAR_PAUSE_ICON.key)
+            val names = keys.map { key -> choiceLabel(key, readStringPreference(key, "follow")) }
+            return row.bindChoice(key = spec.key, titleText = getString(R.string.setting_playback_icons),
+                    valueText = names.joinToString(" / "), descriptionText = null,
+                    onClick = { openPreferenceDialog(spec.key) }).view
+        }
+        val title = preference?.title ?: spec.key
         when (val value = spec.value) {
             is PlayerValueSpec.Toggle -> {
                 val checked = store.getBoolean(spec.key, value.defaultValue)
@@ -2757,6 +2843,12 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
                         checked = checked,
                         onToggle = { on -> commitPlayerBoolean(spec.key, on) })
             }
+            PlayerValueSpec.CenterSize -> row.bindChoice(
+                    key = spec.key,
+                    titleText = title,
+                    valueText = "${store.getInt(spec.key, CenterTouchSize.DEFAULT)}%",
+                    descriptionText = describePlayerSetting(spec, preference, null),
+                    onClick = { openPreferenceDialog(spec.key) })
             is PlayerValueSpec.Choice -> {
                 val visibilityKey = PlayerEditorModel.COVER_VISIBILITY_BY_SHAPE[spec.key]
                 row.bindChoice(
@@ -3076,6 +3168,10 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
     }
 
     override fun onDisplayPreferenceDialog(preference: Preference) {
+        if (preference.key == MiscPreferences.WEAR_CENTER_TOUCH_SIZE.key) {
+            showCenterTouchSlider(preference as EditTextPreference)
+            return
+        }
         // A style picker opens as a grid of pictures wherever its list used to open - from an
         // editor row, a Home row or anywhere else that asks for this preference's dialog.
         if (preference is ListPreference && VisualChoiceCatalog.isVisual(preference.key) &&
@@ -3088,11 +3184,17 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
         if (preference is ColorTreatmentPreference) {
             refreshColorTreatmentSwatches(preference)
         }
-        // "Follow face" stands for whatever the current face was designed with, so the picker
-        // needs the face to draw that row's glyph - see TransportGlyphPreference.
         if (preference is TransportGlyphPreference) {
-            preference.face = readStringPreference(
-                    MiscPreferences.WEAR_SCREEN_FACE.key, MiscPreferences.WEAR_SCREEN_FACE.defaultValue)
+            val play = findPreference<TransportGlyphPreference>(MiscPreferences.WEAR_PLAY_ICON.key) ?: return
+            val pause = findPreference<TransportGlyphPreference>(MiscPreferences.WEAR_PAUSE_ICON.key) ?: return
+            val skip = MiscPreferences.WEAR_SKIP_ICON.key
+            play.showPicker(pause, ThemeAppearance.resolve(rawPrefs).baseFace,
+                    readStringPreference(skip, "follow")) { value ->
+                store.putString(skip, value)
+                notifyPreviewInteraction(skip, value)
+                refreshPlayerEditor()
+            }
+            return
         }
         super.onDisplayPreferenceDialog(preference)
         // Preference dialogs inflate with the static theme colors; once the dialog is up,
@@ -5504,6 +5606,10 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
         findPreference<Preference>("wear_title_text_mode")?.isVisible = true
         // Only the Expressive face reads this; every other face ignores the value entirely.
         findPreference<Preference>("wear_expressive_seek_mode")?.isVisible = face == "expressive"
+        findPreference<Preference>(MiscPreferences.WEAR_CENTER_TOUCH_SIZE.key)?.isVisible =
+                PlayerEditorModel.appliesToFace(PlayerControl.CENTER_TOUCH_SIZE, face)
+        findPreference<Preference>(MiscPreferences.WEAR_TRANSPORT_STYLE.key)?.isVisible =
+                PlayerEditorModel.appliesToFace(PlayerControl.TRANSPORT_STYLE, face)
         // Restyles a face's own icon glyphs only - see PlayerEditorModel.CONTROL_STYLE_FACES.
         findPreference<Preference>(MiscPreferences.WEAR_SCREEN_THEME.key)?.isVisible =
                 face in PlayerEditorModel.CONTROL_STYLE_FACES
@@ -5787,8 +5893,7 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
     private fun migrateLegacyColorSettings() {
         val context = ThemeAppearance.resolve(rawPrefs)
         val scope = FaceScopedPreferences.scopeFor(context)
-        val scopedTreatment = FaceScopedPreferences.scopedKey("wear_color_treatment", scope)
-        if (!rawPrefs.contains(scopedTreatment) && !rawPrefs.contains("wear_color_treatment")) {
+        if (!FaceScopedPreferences.usesColorTreatment(rawPrefs, context)) {
             store.putString(
                     "wear_color_treatment",
                     if (store.getBoolean("wear_dynamic_accent", true)) "expressive" else "normal")

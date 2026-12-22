@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="setting_wear_center_touch_size">Средишња област додира</string>
+    <string name="setting_wear_center_touch_size_description">Смањите средишњу додирну област да не бисте случајно паузирали музику при промени песме.</string>
+    <string name="setting_playback_icons">Иконе репродукције</string>
+    <string name="setting_wear_transport_style">@string/group_playback_controls</string>
+    <string name="setting_wear_transport_style_description">У оба распореда можете да изаберете попуњену дугмад или дугмад са контуром.</string>
+    <string name="transport_light">Светла</string>
+    <string name="transport_dark">Тамна</string>
+    <string name="transport_progress_outline">Боја напретка</string>
+    <string name="transport_filled">Попуњена</string>
+    <string name="transport_outline">Са контуром</string>
+</resources>

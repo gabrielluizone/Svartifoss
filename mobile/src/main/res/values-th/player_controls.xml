@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="setting_wear_center_touch_size">พื้นที่สัมผัสตรงกลาง</string>
+    <string name="setting_wear_center_touch_size_description">ลดขนาดพื้นที่สัมผัสตรงกลางเพื่อป้องกันการกดหยุดชั่วคราวโดยไม่ตั้งใจเมื่อข้ามเพลง</string>
+    <string name="setting_playback_icons">ไอคอนการเล่น</string>
+    <string name="setting_wear_transport_style">@string/group_playback_controls</string>
+    <string name="setting_wear_transport_style_description">เลือกปุ่มแบบทึบหรือแบบเส้นขอบได้ทั้งสองเลย์เอาต์</string>
+    <string name="transport_light">สว่าง</string>
+    <string name="transport_dark">มืด</string>
+    <string name="transport_progress_outline">สีความคืบหน้า</string>
+    <string name="transport_filled">แบบทึบ</string>
+    <string name="transport_outline">เส้นขอบ</string>
+</resources>

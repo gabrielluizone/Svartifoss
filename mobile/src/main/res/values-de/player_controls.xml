@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="setting_wear_center_touch_size">Mittlerer Tippbereich</string>
+    <string name="setting_wear_center_touch_size_description">Verkleinere die mittlere Tippfläche, damit du beim Titelwechsel nicht versehentlich pausierst.</string>
+    <string name="setting_playback_icons">Wiedergabesymbole</string>
+    <string name="setting_wear_transport_style">@string/group_playback_controls</string>
+    <string name="setting_wear_transport_style_description">Für beide Layouts stehen gefüllte und umrandete Tasten zur Auswahl.</string>
+    <string name="transport_light">Hell</string>
+    <string name="transport_dark">Dunkel</string>
+    <string name="transport_progress_outline">Fortschrittsfarbe</string>
+    <string name="transport_filled">Gefüllt</string>
+    <string name="transport_outline">Umriss</string>
+</resources>

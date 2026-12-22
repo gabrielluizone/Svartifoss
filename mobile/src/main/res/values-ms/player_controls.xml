@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="setting_wear_center_touch_size">Kawasan sentuh tengah</string>
+    <string name="setting_wear_center_touch_size_description">Kecilkan kawasan sentuhan tengah untuk mengelakkan jeda tidak sengaja apabila melangkau lagu.</string>
+    <string name="setting_playback_icons">Ikon main balik</string>
+    <string name="setting_wear_transport_style">@string/group_playback_controls</string>
+    <string name="setting_wear_transport_style_description">Pilih butang berisi atau bergaris luar dalam kedua-dua reka letak.</string>
+    <string name="transport_light">Cerah</string>
+    <string name="transport_dark">Gelap</string>
+    <string name="transport_progress_outline">Warna kemajuan</string>
+    <string name="transport_filled">Berisi</string>
+    <string name="transport_outline">Garis luar</string>
+</resources>

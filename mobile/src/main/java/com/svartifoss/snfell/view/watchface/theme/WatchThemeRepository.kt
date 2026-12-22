@@ -358,7 +358,9 @@ class WatchThemeRepository(context: Context) {
                 "artist" to R.string.watch_theme_face_artist,
                 "ribbon" to R.string.watch_theme_face_ribbon,
                 "frame" to R.string.watch_theme_face_frame,
-                "matejdro" to R.string.watch_theme_face_matejdro
+                "matejdro" to R.string.watch_theme_face_matejdro,
+                "now_playing" to R.string.watch_theme_face_glance,
+                "kitkat" to R.string.watch_theme_face_kitkat
         )
 
         fun displayNameForFace(context: Context, face: String): String =

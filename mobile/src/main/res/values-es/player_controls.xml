@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="setting_wear_center_touch_size">Zona táctil central</string>
+    <string name="setting_wear_center_touch_size_description">Reduce el área táctil central para no pausar por error al cambiar de canción.</string>
+    <string name="setting_playback_icons">Iconos de reproducción</string>
+    <string name="setting_wear_transport_style">@string/group_playback_controls</string>
+    <string name="setting_wear_transport_style_description">Puedes usar botones rellenos o con contorno en ambos diseños.</string>
+    <string name="transport_light">Claros</string>
+    <string name="transport_dark">Oscuros</string>
+    <string name="transport_progress_outline">Color del progreso</string>
+    <string name="transport_filled">Rellenos</string>
+    <string name="transport_outline">Contorno</string>
+</resources>

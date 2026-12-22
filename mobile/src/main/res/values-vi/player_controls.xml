@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="setting_wear_center_touch_size">Vùng chạm ở giữa</string>
+    <string name="setting_wear_center_touch_size_description">Thu nhỏ vùng chạm ở giữa để tránh vô tình tạm dừng khi chuyển bài.</string>
+    <string name="setting_playback_icons">Biểu tượng phát</string>
+    <string name="setting_wear_transport_style">@string/group_playback_controls</string>
+    <string name="setting_wear_transport_style_description">Bạn có thể dùng nút tô đầy hoặc có viền ở cả hai bố cục.</string>
+    <string name="transport_light">Sáng</string>
+    <string name="transport_dark">Tối</string>
+    <string name="transport_progress_outline">Màu tiến trình</string>
+    <string name="transport_filled">Tô đầy</string>
+    <string name="transport_outline">Viền</string>
+</resources>

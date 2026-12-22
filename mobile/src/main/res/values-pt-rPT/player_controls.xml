@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="setting_wear_center_touch_size">Área de toque central</string>
+    <string name="setting_wear_center_touch_size_description">A percentagem define o diâmetro do círculo em relação ao ecrã do relógio. Arraste ou escreva para ver a área no relógio.</string>
+    <string name="setting_playback_icons">Ícones de reprodução</string>
+    <string name="setting_wear_transport_style">Botões de reprodução</string>
+    <string name="setting_wear_transport_style_description">Escolha o preenchimento ou o contorno. Para mudar a cor do progresso, abra Cores → Progresso.</string>
+    <string name="transport_light">Claros</string>
+    <string name="transport_dark">Escuros</string>
+    <string name="transport_progress_outline">Contorno na cor do progresso</string>
+    <string name="transport_filled">Bloco</string>
+    <string name="transport_outline">Contorno</string>
+</resources>

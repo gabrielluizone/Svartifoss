@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="setting_wear_center_touch_size">중앙 터치 영역</string>
+    <string name="setting_wear_center_touch_size_description">곡을 넘길 때 실수로 일시 정지하지 않도록 중앙 터치 영역을 줄여 보세요.</string>
+    <string name="setting_playback_icons">재생 아이콘</string>
+    <string name="setting_wear_transport_style">@string/group_playback_controls</string>
+    <string name="setting_wear_transport_style_description">두 레이아웃 모두 채움 버튼이나 윤곽선 버튼을 사용할 수 있습니다.</string>
+    <string name="transport_light">밝게</string>
+    <string name="transport_dark">어둡게</string>
+    <string name="transport_progress_outline">진행 색상</string>
+    <string name="transport_filled">채움</string>
+    <string name="transport_outline">윤곽선</string>
+</resources>

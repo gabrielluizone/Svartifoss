@@ -920,6 +920,1630 @@
     }
   },
   "preferences": {
+    "album_art_blur_radius@now_playing": {
+      "type": "string",
+      "value": "35"
+    },
+    "album_art_dim_strength@now_playing": {
+      "type": "string",
+      "value": "80"
+    },
+    "album_art_filter@now_playing": {
+      "type": "string",
+      "value": "none"
+    },
+    "album_art_style@now_playing": {
+      "type": "string",
+      "value": "hidden"
+    },
+    "always_show_time@now_playing": {
+      "type": "boolean",
+      "value": false
+    },
+    "ambient_album_art_opacity@now_playing": {
+      "type": "string",
+      "value": "55"
+    },
+    "dim_album_art@now_playing": {
+      "type": "boolean",
+      "value": true
+    },
+    "overlay_blur_radius@now_playing": {
+      "type": "string",
+      "value": "35"
+    },
+    "screen_buttons_bg_style@now_playing": {
+      "type": "string",
+      "value": "uniform_glass"
+    },
+    "screen_buttons_bottom_offset@now_playing": {
+      "type": "string",
+      "value": "42"
+    },
+    "wear_skip_icon@now_playing": {
+      "type": "string",
+      "value": "a"
+    },
+    "screen_buttons_curve_style@now_playing": {
+      "type": "string",
+      "value": "arc"
+    },
+    "screen_buttons_opacity@now_playing": {
+      "type": "string",
+      "value": "100"
+    },
+    "screen_buttons_shape@now_playing": {
+      "type": "string",
+      "value": "pill"
+    },
+    "wear_accent_floor@now_playing": {
+      "type": "string",
+      "value": "soft"
+    },
+    "wear_accent_floor_color_mode@now_playing": {
+      "type": "string",
+      "value": "album"
+    },
+    "wear_accent_floor_custom_color@now_playing": {
+      "type": "string",
+      "value": ""
+    },
+    "wear_album_accent_source@now_playing": {
+      "type": "string",
+      "value": "balanced"
+    },
+    "wear_album_art_fade@now_playing": {
+      "type": "boolean",
+      "value": true
+    },
+    "wear_album_art_source@now_playing": {
+      "type": "string",
+      "value": "local"
+    },
+    "wear_aod_art_treatment@now_playing": {
+      "type": "string",
+      "value": "blur"
+    },
+    "wear_aod_color_mode@now_playing": {
+      "type": "string",
+      "value": "album"
+    },
+    "wear_aod_custom_color@now_playing": {
+      "type": "string",
+      "value": ""
+    },
+    "wear_aod_intensity@now_playing": {
+      "type": "string",
+      "value": "100"
+    },
+    "wear_aod_show_art@now_playing": {
+      "type": "boolean",
+      "value": false
+    },
+    "wear_aod_show_clock@now_playing": {
+      "type": "boolean",
+      "value": true
+    },
+    "wear_aod_show_pills@now_playing": {
+      "type": "boolean",
+      "value": true
+    },
+    "wear_aod_show_progress@now_playing": {
+      "type": "boolean",
+      "value": true
+    },
+    "wear_aod_show_track_info@now_playing": {
+      "type": "boolean",
+      "value": true
+    },
+    "wear_aod_show_transport@now_playing": {
+      "type": "boolean",
+      "value": true
+    },
+    "wear_aod_style@now_playing": {
+      "type": "string",
+      "value": "follow"
+    },
+    "wear_artist_adaptive_contrast@now_playing": {
+      "type": "boolean",
+      "value": true
+    },
+    "wear_artist_color_mode@now_playing": {
+      "type": "string",
+      "value": "normal"
+    },
+    "wear_artist_color_modifier@now_playing": {
+      "type": "string",
+      "value": "follow"
+    },
+    "wear_artist_custom_color@now_playing": {
+      "type": "string",
+      "value": "#C4C7CB"
+    },
+    "wear_artist_desaturated@now_playing": {
+      "type": "boolean",
+      "value": false
+    },
+    "wear_artist_font@now_playing": {
+      "type": "string",
+      "value": "follow"
+    },
+    "wear_artist_font_flex_grade@now_playing": {
+      "type": "string",
+      "value": "0"
+    },
+    "wear_artist_font_flex_optical_size@now_playing": {
+      "type": "string",
+      "value": "18"
+    },
+    "wear_artist_font_flex_roundness@now_playing": {
+      "type": "string",
+      "value": "0"
+    },
+    "wear_artist_font_flex_width@now_playing": {
+      "type": "string",
+      "value": "100"
+    },
+    "wear_artist_font_italic@now_playing": {
+      "type": "boolean",
+      "value": false
+    },
+    "wear_artist_font_opacity@now_playing": {
+      "type": "string",
+      "value": "100"
+    },
+    "wear_artist_font_scale@now_playing": {
+      "type": "string",
+      "value": "100"
+    },
+    "wear_artist_font_tracking@now_playing": {
+      "type": "string",
+      "value": "0"
+    },
+    "wear_artist_font_weight@now_playing": {
+      "type": "string",
+      "value": "450"
+    },
+    "wear_artist_outline_color_mode@now_playing": {
+      "type": "string",
+      "value": "black"
+    },
+    "wear_artist_outline_custom_color@now_playing": {
+      "type": "string",
+      "value": ""
+    },
+    "wear_artist_outline_style@now_playing": {
+      "type": "string",
+      "value": "none"
+    },
+    "wear_artist_shadow_color_mode@now_playing": {
+      "type": "string",
+      "value": "black"
+    },
+    "wear_artist_shadow_custom_color@now_playing": {
+      "type": "string",
+      "value": ""
+    },
+    "wear_artist_shadow_strength@now_playing": {
+      "type": "string",
+      "value": "100"
+    },
+    "wear_artist_shadow_style@now_playing": {
+      "type": "string",
+      "value": "none"
+    },
+    "wear_artist_text_bg_color_mode@now_playing": {
+      "type": "string",
+      "value": "black"
+    },
+    "wear_artist_text_bg_custom_color@now_playing": {
+      "type": "string",
+      "value": ""
+    },
+    "wear_artist_text_bg_opacity@now_playing": {
+      "type": "string",
+      "value": "100"
+    },
+    "wear_artist_text_bg_style@now_playing": {
+      "type": "string",
+      "value": "none"
+    },
+    "wear_artist_text_case@now_playing": {
+      "type": "string",
+      "value": "normal"
+    },
+    "wear_artist_text_mode@now_playing": {
+      "type": "string",
+      "value": "static"
+    },
+    "wear_background_layers@now_playing": {
+      "type": "string",
+      "value": ""
+    },
+    "wear_carousel_card_shape@now_playing": {
+      "type": "string",
+      "value": "rounded"
+    },
+    "wear_center_touch_size@now_playing": {
+      "type": "string",
+      "value": "30"
+    },
+    "wear_chat_cover_shape@now_playing": {
+      "type": "string",
+      "value": "circle"
+    },
+    "wear_chat_show_cover@now_playing": {
+      "type": "boolean",
+      "value": true
+    },
+    "wear_classic_icons_visible@now_playing": {
+      "type": "boolean",
+      "value": true
+    },
+    "wear_clock_adaptive_contrast@now_playing": {
+      "type": "boolean",
+      "value": true
+    },
+    "wear_clock_color_mode@now_playing": {
+      "type": "string",
+      "value": "white"
+    },
+    "wear_clock_color_modifier@now_playing": {
+      "type": "string",
+      "value": "follow"
+    },
+    "wear_clock_custom_color@now_playing": {
+      "type": "string",
+      "value": ""
+    },
+    "wear_clock_font@now_playing": {
+      "type": "string",
+      "value": "follow"
+    },
+    "wear_clock_font_flex_grade@now_playing": {
+      "type": "string",
+      "value": "0"
+    },
+    "wear_clock_font_flex_optical_size@now_playing": {
+      "type": "string",
+      "value": "18"
+    },
+    "wear_clock_font_flex_roundness@now_playing": {
+      "type": "string",
+      "value": "0"
+    },
+    "wear_clock_font_flex_width@now_playing": {
+      "type": "string",
+      "value": "100"
+    },
+    "wear_clock_font_italic@now_playing": {
+      "type": "boolean",
+      "value": false
+    },
+    "wear_clock_font_scale@now_playing": {
+      "type": "string",
+      "value": "100"
+    },
+    "wear_clock_font_tracking@now_playing": {
+      "type": "string",
+      "value": "0"
+    },
+    "wear_clock_font_weight@now_playing": {
+      "type": "string",
+      "value": "400"
+    },
+    "wear_clock_opacity@now_playing": {
+      "type": "string",
+      "value": "60"
+    },
+    "wear_color_hue_shift@now_playing": {
+      "type": "string",
+      "value": "0"
+    },
+    "wear_color_modifier@now_playing": {
+      "type": "string",
+      "value": "none"
+    },
+    "wear_color_treatment@now_playing": {
+      "type": "string",
+      "value": "material_you"
+    },
+    "wear_dynamic_accent@now_playing": {
+      "type": "boolean",
+      "value": true
+    },
+    "wear_edge_progress_visible@now_playing": {
+      "type": "boolean",
+      "value": false
+    },
+    "wear_edge_seek_enabled@now_playing": {
+      "type": "boolean",
+      "value": true
+    },
+    "wear_expressive_seek_mode@now_playing": {
+      "type": "string",
+      "value": "central"
+    },
+    "wear_font@now_playing": {
+      "type": "string",
+      "value": "google_sans_flex"
+    },
+    "wear_font_all_screens@now_playing": {
+      "type": "boolean",
+      "value": true
+    },
+    "wear_font_flex_grade@now_playing": {
+      "type": "string",
+      "value": "0"
+    },
+    "wear_font_flex_optical_size@now_playing": {
+      "type": "string",
+      "value": "18"
+    },
+    "wear_font_flex_roundness@now_playing": {
+      "type": "string",
+      "value": "0"
+    },
+    "wear_font_flex_width@now_playing": {
+      "type": "string",
+      "value": "100"
+    },
+    "wear_gestures_mode@now_playing": {
+      "type": "string",
+      "value": "always"
+    },
+    "wear_internal_progress_visible@now_playing": {
+      "type": "boolean",
+      "value": false
+    },
+    "wear_keep_screen_on@now_playing": {
+      "type": "boolean",
+      "value": false
+    },
+    "wear_list_row_size@now_playing": {
+      "type": "string",
+      "value": "normal"
+    },
+    "wear_lyrics_backdrop_style@now_playing": {
+      "type": "string",
+      "value": "shared"
+    },
+    "wear_lyrics_color_mode@now_playing": {
+      "type": "string",
+      "value": "follow"
+    },
+    "wear_lyrics_custom_color@now_playing": {
+      "type": "string",
+      "value": ""
+    },
+    "wear_lyrics_font@now_playing": {
+      "type": "string",
+      "value": "follow"
+    },
+    "wear_lyrics_font_flex_grade@now_playing": {
+      "type": "string",
+      "value": "0"
+    },
+    "wear_lyrics_font_flex_optical_size@now_playing": {
+      "type": "string",
+      "value": "18"
+    },
+    "wear_lyrics_font_flex_roundness@now_playing": {
+      "type": "string",
+      "value": "0"
+    },
+    "wear_lyrics_font_flex_width@now_playing": {
+      "type": "string",
+      "value": "100"
+    },
+    "wear_metadata_cover_shape@now_playing": {
+      "type": "string",
+      "value": "rounded"
+    },
+    "wear_metadata_show_core@now_playing": {
+      "type": "boolean",
+      "value": true
+    },
+    "wear_metadata_show_cover@now_playing": {
+      "type": "boolean",
+      "value": true
+    },
+    "wear_metadata_show_credits@now_playing": {
+      "type": "boolean",
+      "value": true
+    },
+    "wear_metadata_show_identifiers@now_playing": {
+      "type": "boolean",
+      "value": false
+    },
+    "wear_metadata_show_playback@now_playing": {
+      "type": "boolean",
+      "value": true
+    },
+    "wear_metadata_show_release@now_playing": {
+      "type": "boolean",
+      "value": true
+    },
+    "wear_metadata_show_technical@now_playing": {
+      "type": "boolean",
+      "value": true
+    },
+    "wear_mini_buttons_mode@now_playing": {
+      "type": "string",
+      "value": "always"
+    },
+    "wear_normal_color@now_playing": {
+      "type": "string",
+      "value": ""
+    },
+    "wear_normal_color_multi@now_playing": {
+      "type": "boolean",
+      "value": true
+    },
+    "wear_note_cover_shape@now_playing": {
+      "type": "string",
+      "value": "circle"
+    },
+    "wear_note_show_cover@now_playing": {
+      "type": "boolean",
+      "value": true
+    },
+    "wear_overlay_backdrop_style@now_playing": {
+      "type": "string",
+      "value": "horizon"
+    },
+    "wear_pause_icon@now_playing": {
+      "type": "string",
+      "value": "a"
+    },
+    "wear_play_icon@now_playing": {
+      "type": "string",
+      "value": "a"
+    },
+    "wear_player_shading_intensity@now_playing": {
+      "type": "string",
+      "value": "balanced"
+    },
+    "wear_player_shading_style@now_playing": {
+      "type": "string",
+      "value": "follow"
+    },
+    "wear_progress_backdrop_style@now_playing": {
+      "type": "string",
+      "value": "shared"
+    },
+    "wear_progress_color_mode@now_playing": {
+      "type": "string",
+      "value": "follow"
+    },
+    "wear_progress_custom_color@now_playing": {
+      "type": "string",
+      "value": ""
+    },
+    "wear_progress_desaturated@now_playing": {
+      "type": "boolean",
+      "value": false
+    },
+    "wear_progress_gradient@now_playing": {
+      "type": "boolean",
+      "value": false
+    },
+    "wear_progress_layout@now_playing": {
+      "type": "string",
+      "value": "inset"
+    },
+    "wear_progress_style@now_playing": {
+      "type": "string",
+      "value": "solid"
+    },
+    "wear_quadrant_tap_flash@now_playing": {
+      "type": "boolean",
+      "value": true
+    },
+    "wear_queue_backdrop_style@now_playing": {
+      "type": "string",
+      "value": "shared"
+    },
+    "wear_queue_color_mode@now_playing": {
+      "type": "string",
+      "value": "follow"
+    },
+    "wear_queue_cover_shape@now_playing": {
+      "type": "string",
+      "value": "rounded"
+    },
+    "wear_queue_custom_color@now_playing": {
+      "type": "string",
+      "value": ""
+    },
+    "wear_queue_row_shape@now_playing": {
+      "type": "string",
+      "value": "pill"
+    },
+    "wear_queue_style@now_playing": {
+      "type": "string",
+      "value": "tonal"
+    },
+    "wear_quick_panel_backdrop_style@now_playing": {
+      "type": "string",
+      "value": "shared"
+    },
+    "wear_quick_panel_color_mode@now_playing": {
+      "type": "string",
+      "value": "follow"
+    },
+    "wear_quick_panel_custom_color@now_playing": {
+      "type": "string",
+      "value": ""
+    },
+    "wear_quick_panel_layout@now_playing": {
+      "type": "string",
+      "value": "stacked"
+    },
+    "wear_quick_panel_shortcut_cover@now_playing": {
+      "type": "boolean",
+      "value": false
+    },
+    "wear_quick_panel_style@now_playing": {
+      "type": "string",
+      "value": "glass_tonal"
+    },
+    "wear_screen_theme@now_playing": {
+      "type": "string",
+      "value": "default"
+    },
+    "wear_seek_layout@now_playing": {
+      "type": "string",
+      "value": "timeline"
+    },
+    "wear_seek_marker@now_playing": {
+      "type": "string",
+      "value": "drag"
+    },
+    "wear_seek_style@now_playing": {
+      "type": "string",
+      "value": "compact_pill"
+    },
+    "wear_shading_color_mode@now_playing": {
+      "type": "string",
+      "value": "black"
+    },
+    "wear_shading_custom_color@now_playing": {
+      "type": "string",
+      "value": ""
+    },
+    "wear_show_source_icon@now_playing": {
+      "type": "boolean",
+      "value": false
+    },
+    "wear_show_track_artist@now_playing": {
+      "type": "boolean",
+      "value": true
+    },
+    "wear_show_track_title@now_playing": {
+      "type": "boolean",
+      "value": true
+    },
+    "wear_show_up_next_pill@now_playing": {
+      "type": "boolean",
+      "value": false
+    },
+    "wear_source_icon_opacity@now_playing": {
+      "type": "string",
+      "value": "100"
+    },
+    "wear_source_icon_scale@now_playing": {
+      "type": "string",
+      "value": "100"
+    },
+    "wear_split_panel@now_playing": {
+      "type": "string",
+      "value": "blur"
+    },
+    "wear_text_block_align@now_playing": {
+      "type": "string",
+      "value": "follow"
+    },
+    "wear_text_block_position@now_playing": {
+      "type": "string",
+      "value": "follow"
+    },
+    "wear_title_adaptive_contrast@now_playing": {
+      "type": "boolean",
+      "value": true
+    },
+    "wear_title_centered@now_playing": {
+      "type": "boolean",
+      "value": false
+    },
+    "wear_title_color_mode@now_playing": {
+      "type": "string",
+      "value": "face"
+    },
+    "wear_title_color_modifier@now_playing": {
+      "type": "string",
+      "value": "follow"
+    },
+    "wear_title_custom_color@now_playing": {
+      "type": "string",
+      "value": ""
+    },
+    "wear_title_font@now_playing": {
+      "type": "string",
+      "value": "follow"
+    },
+    "wear_title_font_flex_grade@now_playing": {
+      "type": "string",
+      "value": "0"
+    },
+    "wear_title_font_flex_optical_size@now_playing": {
+      "type": "string",
+      "value": "18"
+    },
+    "wear_title_font_flex_roundness@now_playing": {
+      "type": "string",
+      "value": "0"
+    },
+    "wear_title_font_flex_width@now_playing": {
+      "type": "string",
+      "value": "100"
+    },
+    "wear_title_font_italic@now_playing": {
+      "type": "boolean",
+      "value": false
+    },
+    "wear_title_font_opacity@now_playing": {
+      "type": "string",
+      "value": "100"
+    },
+    "wear_title_font_scale@now_playing": {
+      "type": "string",
+      "value": "100"
+    },
+    "wear_title_font_tracking@now_playing": {
+      "type": "string",
+      "value": "0"
+    },
+    "wear_title_font_weight@now_playing": {
+      "type": "string",
+      "value": "600"
+    },
+    "wear_title_outline_color_mode@now_playing": {
+      "type": "string",
+      "value": "black"
+    },
+    "wear_title_outline_custom_color@now_playing": {
+      "type": "string",
+      "value": ""
+    },
+    "wear_title_outline_style@now_playing": {
+      "type": "string",
+      "value": "none"
+    },
+    "wear_title_shadow_color_mode@now_playing": {
+      "type": "string",
+      "value": "black"
+    },
+    "wear_title_shadow_custom_color@now_playing": {
+      "type": "string",
+      "value": ""
+    },
+    "wear_title_shadow_strength@now_playing": {
+      "type": "string",
+      "value": "100"
+    },
+    "wear_title_shadow_style@now_playing": {
+      "type": "string",
+      "value": "none"
+    },
+    "wear_title_text_bg_color_mode@now_playing": {
+      "type": "string",
+      "value": "black"
+    },
+    "wear_title_text_bg_custom_color@now_playing": {
+      "type": "string",
+      "value": ""
+    },
+    "wear_title_text_bg_opacity@now_playing": {
+      "type": "string",
+      "value": "100"
+    },
+    "wear_title_text_bg_style@now_playing": {
+      "type": "string",
+      "value": "none"
+    },
+    "wear_title_text_case@now_playing": {
+      "type": "string",
+      "value": "normal"
+    },
+    "wear_title_text_mode@now_playing": {
+      "type": "string",
+      "value": "smart"
+    },
+    "wear_track_time_font@now_playing": {
+      "type": "string",
+      "value": "google_sans_flex"
+    },
+    "wear_track_time_font_flex_grade@now_playing": {
+      "type": "string",
+      "value": "0"
+    },
+    "wear_track_time_font_flex_optical_size@now_playing": {
+      "type": "string",
+      "value": "18"
+    },
+    "wear_track_time_font_flex_roundness@now_playing": {
+      "type": "string",
+      "value": "0"
+    },
+    "wear_track_time_font_flex_width@now_playing": {
+      "type": "string",
+      "value": "100"
+    },
+    "wear_track_time_font_italic@now_playing": {
+      "type": "boolean",
+      "value": false
+    },
+    "wear_track_time_font_opacity@now_playing": {
+      "type": "string",
+      "value": "100"
+    },
+    "wear_track_time_font_scale@now_playing": {
+      "type": "string",
+      "value": "105"
+    },
+    "wear_track_time_font_tracking@now_playing": {
+      "type": "string",
+      "value": "0"
+    },
+    "wear_track_time_font_weight@now_playing": {
+      "type": "string",
+      "value": "550"
+    },
+    "wear_track_time_mode@now_playing": {
+      "type": "string",
+      "value": "always"
+    },
+    "wear_transport_style@now_playing": {
+      "type": "string",
+      "value": "filled"
+    },
+    "wear_up_next_pill_style@now_playing": {
+      "type": "string",
+      "value": "dynamic"
+    },
+    "wear_volume_backdrop_style@now_playing": {
+      "type": "string",
+      "value": "shared"
+    },
+    "wear_volume_color_mode@now_playing": {
+      "type": "string",
+      "value": "follow"
+    },
+    "wear_volume_custom_color@now_playing": {
+      "type": "string",
+      "value": ""
+    },
+    "wear_volume_layout@now_playing": {
+      "type": "string",
+      "value": "meter"
+    },
+    "wear_volume_style@now_playing": {
+      "type": "string",
+      "value": "tonal"
+    },
+    "album_art_blur_radius@kitkat": {
+      "type": "string",
+      "value": "35"
+    },
+    "album_art_dim_strength@kitkat": {
+      "type": "string",
+      "value": "115"
+    },
+    "album_art_filter@kitkat": {
+      "type": "string",
+      "value": "none"
+    },
+    "album_art_style@kitkat": {
+      "type": "string",
+      "value": "cover"
+    },
+    "always_show_time@kitkat": {
+      "type": "boolean",
+      "value": true
+    },
+    "ambient_album_art_opacity@kitkat": {
+      "type": "string",
+      "value": "55"
+    },
+    "dim_album_art@kitkat": {
+      "type": "boolean",
+      "value": true
+    },
+    "overlay_blur_radius@kitkat": {
+      "type": "string",
+      "value": "35"
+    },
+    "screen_buttons_bg_style@kitkat": {
+      "type": "string",
+      "value": "outline"
+    },
+    "screen_buttons_bottom_offset@kitkat": {
+      "type": "string",
+      "value": "42"
+    },
+    "wear_skip_icon@kitkat": {
+      "type": "string",
+      "value": "d"
+    },
+    "screen_buttons_curve_style@kitkat": {
+      "type": "string",
+      "value": "flat"
+    },
+    "screen_buttons_opacity@kitkat": {
+      "type": "string",
+      "value": "100"
+    },
+    "screen_buttons_shape@kitkat": {
+      "type": "string",
+      "value": "rounded_rect_small"
+    },
+    "wear_accent_floor@kitkat": {
+      "type": "string",
+      "value": "off"
+    },
+    "wear_accent_floor_color_mode@kitkat": {
+      "type": "string",
+      "value": "album"
+    },
+    "wear_accent_floor_custom_color@kitkat": {
+      "type": "string",
+      "value": ""
+    },
+    "wear_album_accent_source@kitkat": {
+      "type": "string",
+      "value": "balanced"
+    },
+    "wear_album_art_fade@kitkat": {
+      "type": "boolean",
+      "value": true
+    },
+    "wear_album_art_source@kitkat": {
+      "type": "string",
+      "value": "local"
+    },
+    "wear_aod_art_treatment@kitkat": {
+      "type": "string",
+      "value": "blur"
+    },
+    "wear_aod_color_mode@kitkat": {
+      "type": "string",
+      "value": "custom"
+    },
+    "wear_aod_custom_color@kitkat": {
+      "type": "string",
+      "value": "#33B5E5"
+    },
+    "wear_aod_intensity@kitkat": {
+      "type": "string",
+      "value": "100"
+    },
+    "wear_aod_show_art@kitkat": {
+      "type": "boolean",
+      "value": false
+    },
+    "wear_aod_show_clock@kitkat": {
+      "type": "boolean",
+      "value": true
+    },
+    "wear_aod_show_pills@kitkat": {
+      "type": "boolean",
+      "value": true
+    },
+    "wear_aod_show_progress@kitkat": {
+      "type": "boolean",
+      "value": true
+    },
+    "wear_aod_show_track_info@kitkat": {
+      "type": "boolean",
+      "value": true
+    },
+    "wear_aod_show_transport@kitkat": {
+      "type": "boolean",
+      "value": true
+    },
+    "wear_aod_style@kitkat": {
+      "type": "string",
+      "value": "follow"
+    },
+    "wear_artist_adaptive_contrast@kitkat": {
+      "type": "boolean",
+      "value": true
+    },
+    "wear_artist_color_mode@kitkat": {
+      "type": "string",
+      "value": "normal"
+    },
+    "wear_artist_color_modifier@kitkat": {
+      "type": "string",
+      "value": "follow"
+    },
+    "wear_artist_custom_color@kitkat": {
+      "type": "string",
+      "value": "#DDE4E8"
+    },
+    "wear_artist_desaturated@kitkat": {
+      "type": "boolean",
+      "value": false
+    },
+    "wear_artist_font@kitkat": {
+      "type": "string",
+      "value": "follow"
+    },
+    "wear_artist_font_flex_grade@kitkat": {
+      "type": "string",
+      "value": "0"
+    },
+    "wear_artist_font_flex_optical_size@kitkat": {
+      "type": "string",
+      "value": "18"
+    },
+    "wear_artist_font_flex_roundness@kitkat": {
+      "type": "string",
+      "value": "0"
+    },
+    "wear_artist_font_flex_width@kitkat": {
+      "type": "string",
+      "value": "100"
+    },
+    "wear_artist_font_italic@kitkat": {
+      "type": "boolean",
+      "value": false
+    },
+    "wear_artist_font_opacity@kitkat": {
+      "type": "string",
+      "value": "100"
+    },
+    "wear_artist_font_scale@kitkat": {
+      "type": "string",
+      "value": "100"
+    },
+    "wear_artist_font_tracking@kitkat": {
+      "type": "string",
+      "value": "0"
+    },
+    "wear_artist_font_weight@kitkat": {
+      "type": "string",
+      "value": "400"
+    },
+    "wear_artist_outline_color_mode@kitkat": {
+      "type": "string",
+      "value": "black"
+    },
+    "wear_artist_outline_custom_color@kitkat": {
+      "type": "string",
+      "value": ""
+    },
+    "wear_artist_outline_style@kitkat": {
+      "type": "string",
+      "value": "none"
+    },
+    "wear_artist_shadow_color_mode@kitkat": {
+      "type": "string",
+      "value": "black"
+    },
+    "wear_artist_shadow_custom_color@kitkat": {
+      "type": "string",
+      "value": ""
+    },
+    "wear_artist_shadow_strength@kitkat": {
+      "type": "string",
+      "value": "100"
+    },
+    "wear_artist_shadow_style@kitkat": {
+      "type": "string",
+      "value": "none"
+    },
+    "wear_artist_text_bg_color_mode@kitkat": {
+      "type": "string",
+      "value": "black"
+    },
+    "wear_artist_text_bg_custom_color@kitkat": {
+      "type": "string",
+      "value": ""
+    },
+    "wear_artist_text_bg_opacity@kitkat": {
+      "type": "string",
+      "value": "100"
+    },
+    "wear_artist_text_bg_style@kitkat": {
+      "type": "string",
+      "value": "none"
+    },
+    "wear_artist_text_case@kitkat": {
+      "type": "string",
+      "value": "normal"
+    },
+    "wear_artist_text_mode@kitkat": {
+      "type": "string",
+      "value": "static"
+    },
+    "wear_background_layers@kitkat": {
+      "type": "string",
+      "value": ""
+    },
+    "wear_carousel_card_shape@kitkat": {
+      "type": "string",
+      "value": "rounded"
+    },
+    "wear_center_touch_size@kitkat": {
+      "type": "string",
+      "value": "30"
+    },
+    "wear_chat_cover_shape@kitkat": {
+      "type": "string",
+      "value": "circle"
+    },
+    "wear_chat_show_cover@kitkat": {
+      "type": "boolean",
+      "value": true
+    },
+    "wear_classic_icons_visible@kitkat": {
+      "type": "boolean",
+      "value": true
+    },
+    "wear_clock_adaptive_contrast@kitkat": {
+      "type": "boolean",
+      "value": true
+    },
+    "wear_clock_color_mode@kitkat": {
+      "type": "string",
+      "value": "white"
+    },
+    "wear_clock_color_modifier@kitkat": {
+      "type": "string",
+      "value": "follow"
+    },
+    "wear_clock_custom_color@kitkat": {
+      "type": "string",
+      "value": ""
+    },
+    "wear_clock_font@kitkat": {
+      "type": "string",
+      "value": "follow"
+    },
+    "wear_clock_font_flex_grade@kitkat": {
+      "type": "string",
+      "value": "0"
+    },
+    "wear_clock_font_flex_optical_size@kitkat": {
+      "type": "string",
+      "value": "18"
+    },
+    "wear_clock_font_flex_roundness@kitkat": {
+      "type": "string",
+      "value": "0"
+    },
+    "wear_clock_font_flex_width@kitkat": {
+      "type": "string",
+      "value": "100"
+    },
+    "wear_clock_font_italic@kitkat": {
+      "type": "boolean",
+      "value": false
+    },
+    "wear_clock_font_scale@kitkat": {
+      "type": "string",
+      "value": "100"
+    },
+    "wear_clock_font_tracking@kitkat": {
+      "type": "string",
+      "value": "0"
+    },
+    "wear_clock_font_weight@kitkat": {
+      "type": "string",
+      "value": "400"
+    },
+    "wear_clock_opacity@kitkat": {
+      "type": "string",
+      "value": "60"
+    },
+    "wear_color_hue_shift@kitkat": {
+      "type": "string",
+      "value": "0"
+    },
+    "wear_color_modifier@kitkat": {
+      "type": "string",
+      "value": "none"
+    },
+    "wear_color_treatment@kitkat": {
+      "type": "string",
+      "value": "normal"
+    },
+    "wear_dynamic_accent@kitkat": {
+      "type": "boolean",
+      "value": true
+    },
+    "wear_edge_progress_visible@kitkat": {
+      "type": "boolean",
+      "value": false
+    },
+    "wear_edge_seek_enabled@kitkat": {
+      "type": "boolean",
+      "value": true
+    },
+    "wear_expressive_seek_mode@kitkat": {
+      "type": "string",
+      "value": "central"
+    },
+    "wear_font@kitkat": {
+      "type": "string",
+      "value": "roboto"
+    },
+    "wear_font_all_screens@kitkat": {
+      "type": "boolean",
+      "value": true
+    },
+    "wear_font_flex_grade@kitkat": {
+      "type": "string",
+      "value": "0"
+    },
+    "wear_font_flex_optical_size@kitkat": {
+      "type": "string",
+      "value": "18"
+    },
+    "wear_font_flex_roundness@kitkat": {
+      "type": "string",
+      "value": "0"
+    },
+    "wear_font_flex_width@kitkat": {
+      "type": "string",
+      "value": "100"
+    },
+    "wear_gestures_mode@kitkat": {
+      "type": "string",
+      "value": "always"
+    },
+    "wear_internal_progress_visible@kitkat": {
+      "type": "boolean",
+      "value": true
+    },
+    "wear_keep_screen_on@kitkat": {
+      "type": "boolean",
+      "value": false
+    },
+    "wear_list_row_size@kitkat": {
+      "type": "string",
+      "value": "normal"
+    },
+    "wear_lyrics_backdrop_style@kitkat": {
+      "type": "string",
+      "value": "shared"
+    },
+    "wear_lyrics_color_mode@kitkat": {
+      "type": "string",
+      "value": "follow"
+    },
+    "wear_lyrics_custom_color@kitkat": {
+      "type": "string",
+      "value": ""
+    },
+    "wear_lyrics_font@kitkat": {
+      "type": "string",
+      "value": "follow"
+    },
+    "wear_lyrics_font_flex_grade@kitkat": {
+      "type": "string",
+      "value": "0"
+    },
+    "wear_lyrics_font_flex_optical_size@kitkat": {
+      "type": "string",
+      "value": "18"
+    },
+    "wear_lyrics_font_flex_roundness@kitkat": {
+      "type": "string",
+      "value": "0"
+    },
+    "wear_lyrics_font_flex_width@kitkat": {
+      "type": "string",
+      "value": "100"
+    },
+    "wear_metadata_cover_shape@kitkat": {
+      "type": "string",
+      "value": "rounded"
+    },
+    "wear_metadata_show_core@kitkat": {
+      "type": "boolean",
+      "value": true
+    },
+    "wear_metadata_show_cover@kitkat": {
+      "type": "boolean",
+      "value": true
+    },
+    "wear_metadata_show_credits@kitkat": {
+      "type": "boolean",
+      "value": true
+    },
+    "wear_metadata_show_identifiers@kitkat": {
+      "type": "boolean",
+      "value": false
+    },
+    "wear_metadata_show_playback@kitkat": {
+      "type": "boolean",
+      "value": true
+    },
+    "wear_metadata_show_release@kitkat": {
+      "type": "boolean",
+      "value": true
+    },
+    "wear_metadata_show_technical@kitkat": {
+      "type": "boolean",
+      "value": true
+    },
+    "wear_mini_buttons_mode@kitkat": {
+      "type": "string",
+      "value": "never"
+    },
+    "wear_normal_color@kitkat": {
+      "type": "string",
+      "value": "#33B5E5"
+    },
+    "wear_normal_color_multi@kitkat": {
+      "type": "boolean",
+      "value": false
+    },
+    "wear_note_cover_shape@kitkat": {
+      "type": "string",
+      "value": "circle"
+    },
+    "wear_note_show_cover@kitkat": {
+      "type": "boolean",
+      "value": true
+    },
+    "wear_overlay_backdrop_style@kitkat": {
+      "type": "string",
+      "value": "graphite"
+    },
+    "wear_pause_icon@kitkat": {
+      "type": "string",
+      "value": "d"
+    },
+    "wear_play_icon@kitkat": {
+      "type": "string",
+      "value": "d"
+    },
+    "wear_player_shading_intensity@kitkat": {
+      "type": "string",
+      "value": "balanced"
+    },
+    "wear_player_shading_style@kitkat": {
+      "type": "string",
+      "value": "full_filter"
+    },
+    "wear_progress_backdrop_style@kitkat": {
+      "type": "string",
+      "value": "shared"
+    },
+    "wear_progress_color_mode@kitkat": {
+      "type": "string",
+      "value": "follow"
+    },
+    "wear_progress_custom_color@kitkat": {
+      "type": "string",
+      "value": "#33B5E5"
+    },
+    "wear_progress_desaturated@kitkat": {
+      "type": "boolean",
+      "value": false
+    },
+    "wear_progress_gradient@kitkat": {
+      "type": "boolean",
+      "value": false
+    },
+    "wear_progress_layout@kitkat": {
+      "type": "string",
+      "value": "edge"
+    },
+    "wear_progress_style@kitkat": {
+      "type": "string",
+      "value": "hairline"
+    },
+    "wear_quadrant_tap_flash@kitkat": {
+      "type": "boolean",
+      "value": true
+    },
+    "wear_queue_backdrop_style@kitkat": {
+      "type": "string",
+      "value": "shared"
+    },
+    "wear_queue_color_mode@kitkat": {
+      "type": "string",
+      "value": "follow"
+    },
+    "wear_queue_cover_shape@kitkat": {
+      "type": "string",
+      "value": "square"
+    },
+    "wear_queue_custom_color@kitkat": {
+      "type": "string",
+      "value": ""
+    },
+    "wear_queue_row_shape@kitkat": {
+      "type": "string",
+      "value": "rounded"
+    },
+    "wear_queue_style@kitkat": {
+      "type": "string",
+      "value": "slab"
+    },
+    "wear_quick_panel_backdrop_style@kitkat": {
+      "type": "string",
+      "value": "shared"
+    },
+    "wear_quick_panel_color_mode@kitkat": {
+      "type": "string",
+      "value": "follow"
+    },
+    "wear_quick_panel_custom_color@kitkat": {
+      "type": "string",
+      "value": ""
+    },
+    "wear_quick_panel_layout@kitkat": {
+      "type": "string",
+      "value": "stacked"
+    },
+    "wear_quick_panel_shortcut_cover@kitkat": {
+      "type": "boolean",
+      "value": false
+    },
+    "wear_quick_panel_style@kitkat": {
+      "type": "string",
+      "value": "slab"
+    },
+    "wear_screen_theme@kitkat": {
+      "type": "string",
+      "value": "default"
+    },
+    "wear_seek_layout@kitkat": {
+      "type": "string",
+      "value": "timeline_bottom"
+    },
+    "wear_seek_marker@kitkat": {
+      "type": "string",
+      "value": "drag"
+    },
+    "wear_seek_style@kitkat": {
+      "type": "string",
+      "value": "outline_square"
+    },
+    "wear_shading_color_mode@kitkat": {
+      "type": "string",
+      "value": "black"
+    },
+    "wear_shading_custom_color@kitkat": {
+      "type": "string",
+      "value": ""
+    },
+    "wear_show_source_icon@kitkat": {
+      "type": "boolean",
+      "value": false
+    },
+    "wear_show_track_artist@kitkat": {
+      "type": "boolean",
+      "value": true
+    },
+    "wear_show_track_title@kitkat": {
+      "type": "boolean",
+      "value": true
+    },
+    "wear_show_up_next_pill@kitkat": {
+      "type": "boolean",
+      "value": false
+    },
+    "wear_source_icon_opacity@kitkat": {
+      "type": "string",
+      "value": "100"
+    },
+    "wear_source_icon_scale@kitkat": {
+      "type": "string",
+      "value": "100"
+    },
+    "wear_split_panel@kitkat": {
+      "type": "string",
+      "value": "blur"
+    },
+    "wear_text_block_align@kitkat": {
+      "type": "string",
+      "value": "follow"
+    },
+    "wear_text_block_position@kitkat": {
+      "type": "string",
+      "value": "follow"
+    },
+    "wear_title_adaptive_contrast@kitkat": {
+      "type": "boolean",
+      "value": true
+    },
+    "wear_title_centered@kitkat": {
+      "type": "boolean",
+      "value": false
+    },
+    "wear_title_color_mode@kitkat": {
+      "type": "string",
+      "value": "face"
+    },
+    "wear_title_color_modifier@kitkat": {
+      "type": "string",
+      "value": "follow"
+    },
+    "wear_title_custom_color@kitkat": {
+      "type": "string",
+      "value": ""
+    },
+    "wear_title_font@kitkat": {
+      "type": "string",
+      "value": "follow"
+    },
+    "wear_title_font_flex_grade@kitkat": {
+      "type": "string",
+      "value": "0"
+    },
+    "wear_title_font_flex_optical_size@kitkat": {
+      "type": "string",
+      "value": "18"
+    },
+    "wear_title_font_flex_roundness@kitkat": {
+      "type": "string",
+      "value": "0"
+    },
+    "wear_title_font_flex_width@kitkat": {
+      "type": "string",
+      "value": "100"
+    },
+    "wear_title_font_italic@kitkat": {
+      "type": "boolean",
+      "value": false
+    },
+    "wear_title_font_opacity@kitkat": {
+      "type": "string",
+      "value": "100"
+    },
+    "wear_title_font_scale@kitkat": {
+      "type": "string",
+      "value": "100"
+    },
+    "wear_title_font_tracking@kitkat": {
+      "type": "string",
+      "value": "0"
+    },
+    "wear_title_font_weight@kitkat": {
+      "type": "string",
+      "value": "300"
+    },
+    "wear_title_outline_color_mode@kitkat": {
+      "type": "string",
+      "value": "black"
+    },
+    "wear_title_outline_custom_color@kitkat": {
+      "type": "string",
+      "value": ""
+    },
+    "wear_title_outline_style@kitkat": {
+      "type": "string",
+      "value": "none"
+    },
+    "wear_title_shadow_color_mode@kitkat": {
+      "type": "string",
+      "value": "black"
+    },
+    "wear_title_shadow_custom_color@kitkat": {
+      "type": "string",
+      "value": ""
+    },
+    "wear_title_shadow_strength@kitkat": {
+      "type": "string",
+      "value": "100"
+    },
+    "wear_title_shadow_style@kitkat": {
+      "type": "string",
+      "value": "none"
+    },
+    "wear_title_text_bg_color_mode@kitkat": {
+      "type": "string",
+      "value": "black"
+    },
+    "wear_title_text_bg_custom_color@kitkat": {
+      "type": "string",
+      "value": ""
+    },
+    "wear_title_text_bg_opacity@kitkat": {
+      "type": "string",
+      "value": "100"
+    },
+    "wear_title_text_bg_style@kitkat": {
+      "type": "string",
+      "value": "none"
+    },
+    "wear_title_text_case@kitkat": {
+      "type": "string",
+      "value": "normal"
+    },
+    "wear_title_text_mode@kitkat": {
+      "type": "string",
+      "value": "smart"
+    },
+    "wear_track_time_font@kitkat": {
+      "type": "string",
+      "value": "roboto"
+    },
+    "wear_track_time_font_flex_grade@kitkat": {
+      "type": "string",
+      "value": "0"
+    },
+    "wear_track_time_font_flex_optical_size@kitkat": {
+      "type": "string",
+      "value": "18"
+    },
+    "wear_track_time_font_flex_roundness@kitkat": {
+      "type": "string",
+      "value": "0"
+    },
+    "wear_track_time_font_flex_width@kitkat": {
+      "type": "string",
+      "value": "100"
+    },
+    "wear_track_time_font_italic@kitkat": {
+      "type": "boolean",
+      "value": false
+    },
+    "wear_track_time_font_opacity@kitkat": {
+      "type": "string",
+      "value": "100"
+    },
+    "wear_track_time_font_scale@kitkat": {
+      "type": "string",
+      "value": "100"
+    },
+    "wear_track_time_font_tracking@kitkat": {
+      "type": "string",
+      "value": "0"
+    },
+    "wear_track_time_font_weight@kitkat": {
+      "type": "string",
+      "value": "500"
+    },
+    "wear_track_time_mode@kitkat": {
+      "type": "string",
+      "value": "always"
+    },
+    "wear_transport_style@kitkat": {
+      "type": "string",
+      "value": "outline"
+    },
+    "wear_up_next_pill_style@kitkat": {
+      "type": "string",
+      "value": "follow"
+    },
+    "wear_volume_backdrop_style@kitkat": {
+      "type": "string",
+      "value": "shared"
+    },
+    "wear_volume_color_mode@kitkat": {
+      "type": "string",
+      "value": "follow"
+    },
+    "wear_volume_custom_color@kitkat": {
+      "type": "string",
+      "value": ""
+    },
+    "wear_volume_layout@kitkat": {
+      "type": "string",
+      "value": "meter"
+    },
+    "wear_volume_style@kitkat": {
+      "type": "string",
+      "value": "segments"
+    },
     "wear_artist_adaptive_contrast@carousel": {
       "type": "boolean",
       "value": false

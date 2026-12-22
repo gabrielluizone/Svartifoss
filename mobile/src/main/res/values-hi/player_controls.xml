@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="setting_wear_center_touch_size">बीच का स्पर्श क्षेत्र</string>
+    <string name="setting_wear_center_touch_size_description">गाना बदलते समय गलती से प्लेबैक रुकने से बचाने के लिए बीच का टच क्षेत्र छोटा करें।</string>
+    <string name="setting_playback_icons">प्लेबैक आइकन</string>
+    <string name="setting_wear_transport_style">@string/group_playback_controls</string>
+    <string name="setting_wear_transport_style_description">दोनों लेआउट में भरे हुए या रूपरेखा वाले बटन चुनें।</string>
+    <string name="transport_light">हल्का</string>
+    <string name="transport_dark">गहरा</string>
+    <string name="transport_progress_outline">प्रगति का रंग</string>
+    <string name="transport_filled">भरे हुए</string>
+    <string name="transport_outline">रूपरेखा</string>
+</resources>

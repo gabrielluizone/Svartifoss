@@ -45,7 +45,7 @@
     <string name="community_theme_detail_profile_mismatch">Hindi tumutugma ang na-download na profile sa public details ng theme na ito. Bumalik sa mga theme ng komunidad at subukang muli.</string>
     <string name="community_theme_detail_screenshot_description">Larawan ng theme na ito sa relo ng may-akda</string>
     <string name="community_theme_detail_source_author">Relo ng may-akda</string>
-    <string name="community_theme_detail_source_rendered">Generated preview</string>
+    <string name="community_theme_detail_source_rendered">Preview na ginawa ng app</string>
     <string name="community_theme_detail_show_rendered">Ipakita ang generated preview</string>
     <string name="community_theme_detail_show_author">Ipakita ang larawan ng may-akda</string>
     <string name="community_theme_detail_preview_source">%1$s \u00b7 %2$s</string>

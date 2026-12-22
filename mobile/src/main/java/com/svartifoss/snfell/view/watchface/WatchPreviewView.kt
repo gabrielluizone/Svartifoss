@@ -31,6 +31,8 @@ import com.svartifoss.snfell.R
 import com.svartifoss.snfell.view.settings.WatchFontCatalog
 import com.svartifoss.snfell.view.watchface.theme.WatchThemeProfile
 import com.svartifoss.snfell.view.watchface.theme.WatchThemeValue
+import com.svartifoss.snfell.common.CenterTouchSize
+import com.svartifoss.snfell.common.TransportRow
 import com.svartifoss.snfell.common.TitleBand
 import com.svartifoss.snfell.common.MarqueeMotion
 import com.svartifoss.snfell.common.ActionsMode
@@ -530,6 +532,13 @@ class WatchPreviewView @JvmOverloads constructor(
      * isolated, fully materialized snapshot so their edits never mutate the built-in layout. */
     private var appearanceScope = "classic"
     private var expressiveSeekMode = "central"
+    private var centerTouchScale = .30f
+    private var centerGuideVisible = false
+    private val hideCenterGuide = Runnable {
+        centerGuideVisible = false
+        invalidate()
+    }
+    private var transportStyle = TransportRow.FILLED
     private var playerControlsVisible = true
     private var showTrackTitle = true
     private var showTrackArtist = true
@@ -541,6 +550,7 @@ class WatchPreviewView @JvmOverloads constructor(
     /** The stored choice for the play and pause marks ("follow", or a style letter) - resolved
      *  against [face] by [TransportGlyphs], the same call the watch makes. */
     private var playIconChoice = TransportGlyphs.FOLLOW
+    private var skipIconChoice = TransportGlyphs.FOLLOW
     private var pauseIconChoice = TransportGlyphs.FOLLOW
     private var wearFontKey = "google_sans"
     private var fontAllScreens = false
@@ -1413,6 +1423,9 @@ class WatchPreviewView @JvmOverloads constructor(
             companions: Map<String, Any?> = emptyMap()
     ) {
         focusedPreference = key
+        centerGuideVisible = key == MiscPreferences.WEAR_CENTER_TOUCH_SIZE.key
+        removeCallbacks(hideCenterGuide)
+        if (centerGuideVisible) postDelayed(hideCenterGuide, CenterTouchSize.PREVIEW_MS)
         candidateKey = key
         this.candidateValue = candidateValue
         candidateActive = candidateValue != null
@@ -1559,6 +1572,10 @@ class WatchPreviewView @JvmOverloads constructor(
             }
         }
         expressiveSeekMode = readString("wear_expressive_seek_mode", "central")
+        centerTouchScale = CenterTouchSize.scale(readInt(
+                MiscPreferences.WEAR_CENTER_TOUCH_SIZE.key, CenterTouchSize.DEFAULT))
+        transportStyle = readString(MiscPreferences.WEAR_TRANSPORT_STYLE.key, TransportRow.FILLED)
+        skipIconChoice = readString(MiscPreferences.WEAR_SKIP_ICON.key, TransportGlyphs.FOLLOW)
         playerControlsVisible = readBoolean("wear_classic_icons_visible", true)
         showTrackTitle = readBoolean("wear_show_track_title", true)
         showTrackArtist = readBoolean("wear_show_track_artist", true)
@@ -2216,7 +2233,7 @@ class WatchPreviewView @JvmOverloads constructor(
             // read in this snapshot is using - not the persisted one resolve() would return.
             AppearanceContext.BuiltIn(face)
         }
-        if (FaceScopedPreferences.containsExplicitValue(prefs, key, context)) {
+        if (FaceScopedPreferences.usesColorTreatment(prefs, context)) {
             return readString(key, "expressive")
         }
         return if (readBoolean(MiscPreferences.WEAR_DYNAMIC_ACCENT.key, true)) "expressive"
@@ -2446,11 +2463,12 @@ class WatchPreviewView @JvmOverloads constructor(
         }
     }
 
-    private fun buildDemoMiniButtonIcons(): List<PreviewActionIcon> = listOf(
+    private fun buildDemoMiniButtonIcons(): List<PreviewActionIcon> = buildButtonIcons(listOf(
             commonR.drawable.action_skip_prev,
             commonR.drawable.action_play,
-            commonR.drawable.action_skip_next
-    ).mapNotNull { resId ->
+            commonR.drawable.action_skip_next))
+
+    private fun buildButtonIcons(icons: List<Int>): List<PreviewActionIcon> = icons.mapNotNull { resId ->
         val drawable = AppCompatResources.getDrawable(context, resId) ?: return@mapNotNull null
         val bitmap = Bitmap.createBitmap(48, 48, Bitmap.Config.ARGB_8888).also { bitmap ->
             drawable.mutate()
@@ -3536,6 +3554,7 @@ class WatchPreviewView @JvmOverloads constructor(
         when (demonstratedFace) {
             "expressive" -> drawExpressive(
                     canvas, geometry.cx, geometry.cy, geometry.radius, geometry.bounds, dp)
+            "now_playing", "kitkat" -> drawTransportPlayer(canvas, geometry, dp, demonstratedFace)
             "carousel" -> drawCarouselPlayer(canvas, geometry, dp)
             "chat" -> drawChatPlayer(canvas, geometry, dp)
             "split" -> drawSplitPlayer(canvas, geometry, dp)
@@ -3552,6 +3571,9 @@ class WatchPreviewView @JvmOverloads constructor(
         }
         if (edgeProgressVisible || ringPreviewForced()) {
             drawEdgeSeekRing(canvas, geometry.cx, geometry.cy, geometry.radius, dp)
+        }
+        if (centerGuideVisible && focusedPreference == MiscPreferences.WEAR_CENTER_TOUCH_SIZE.key) {
+            drawCenterTouchArea(canvas, geometry, dp)
         }
     }
 
@@ -4810,7 +4832,7 @@ class WatchPreviewView @JvmOverloads constructor(
     // --- Contextual always-on preview ---
 
     private fun effectiveAodStyle(): String = when (aodStyle) {
-        "follow" -> if (face in setOf(
+        "follow" -> if (face in TransportRow.faces) "material" else if (face in setOf(
                 "expressive", "vinyl", "poster", "studio", "halo", "aurora", "eclipse", "spectrum", "material", "immersive", "depth", "carousel", "chat", "split", "note", "verse", "metadata", "ribbon", "frame"
         )) face else "classic"
         // Removed style; a stored value falls back to classic (matches the watch).
@@ -5458,7 +5480,7 @@ class WatchPreviewView @JvmOverloads constructor(
             val sideWidth = dp(if (largeScreen) 48f else 42f)
             val sideHeight = dp(if (largeScreen) 58f else 50f)
             val ringBox = dp(if (largeScreen) 78f else 62f)
-            val cookieSize = dp(if (largeScreen) 62f else 48f)
+            val cookieSize = dp(CenterTouchSize.cookieDp(min(deviceWidthDp, deviceHeightDp)))
             val sideCorner = sideWidth / 2f
             val sideOffset = ringBox / 2f + dp(4f) + sideWidth / 2f
             for (side in intArrayOf(-1, 1)) {
@@ -5478,14 +5500,12 @@ class WatchPreviewView @JvmOverloads constructor(
                     ).apply { close() },
                     strokePaint
             )
-            drawActionIcon(
-                    canvas, quadrantIcons[ScreenQuadrant.LEFT],
-                    commonR.drawable.action_skip_prev, geometry.cx - sideOffset, geometry.cy,
+            drawActionIcon(canvas, quadrantIcons[ScreenQuadrant.LEFT],
+                        commonR.drawable.action_skip_prev, geometry.cx - sideOffset, geometry.cy,
                     sideHeight * .5f, ambientColor(resolvedAodTint()), forceTint = true
             )
-            drawActionIcon(
-                    canvas, quadrantIcons[ScreenQuadrant.RIGHT],
-                    commonR.drawable.action_skip_next, geometry.cx + sideOffset, geometry.cy,
+            drawActionIcon(canvas, quadrantIcons[ScreenQuadrant.RIGHT],
+                        commonR.drawable.action_skip_next, geometry.cx + sideOffset, geometry.cy,
                     sideHeight * .5f, ambientColor(resolvedAodTint()), forceTint = true
             )
             drawIcon(canvas,
@@ -5602,8 +5622,7 @@ class WatchPreviewView @JvmOverloads constructor(
             if (aodShowTransport) {
                 val skipOffset = radius * 0.54f
                 val skipSize = dp(30f)
-                drawActionIcon(
-                        canvas, quadrantIcons[ScreenQuadrant.LEFT],
+                drawActionIcon(canvas, quadrantIcons[ScreenQuadrant.LEFT],
                         commonR.drawable.action_skip_prev, cx - skipOffset, cy, skipSize, tint,
                         (128f * intensity).toInt().coerceIn(0, 255), forceTint = true
                 )
@@ -5641,8 +5660,7 @@ class WatchPreviewView @JvmOverloads constructor(
                         if (isPlayingShown()) commonR.drawable.action_pause_filled else commonR.drawable.action_play_filled,
                         cx, cy, if (isPlayingShown()) dp(24f) else dp(28f), tint, (168f * intensity).toInt().coerceIn(0, 255))
 
-                drawActionIcon(
-                        canvas, quadrantIcons[ScreenQuadrant.RIGHT],
+                drawActionIcon(canvas, quadrantIcons[ScreenQuadrant.RIGHT],
                         commonR.drawable.action_skip_next, cx + skipOffset, cy, skipSize, tint,
                         (128f * intensity).toInt().coerceIn(0, 255), forceTint = true
                 )
@@ -6518,8 +6536,8 @@ class WatchPreviewView @JvmOverloads constructor(
             OverlayBackdrop.HORIZON -> fillPaint.shader = LinearGradient(
                     0f, geometry.bounds.top, 0f, geometry.bounds.bottom,
                     intArrayOf(
-                            0xFF070B12.toInt(),
-                            0xFF070B12.toInt(),
+                            OverlayBackdrop.HORIZON_BASE_COLOR,
+                            OverlayBackdrop.HORIZON_BASE_COLOR,
                             tonal(accent, .34f, .25f, .60f),
                             0xFF020204.toInt()),
                     floatArrayOf(0f, .72f, .90f, 1f),
@@ -7148,6 +7166,7 @@ class WatchPreviewView @JvmOverloads constructor(
             else -> Color.WHITE
         }
         val horizontalMeter = volumeLayout in setOf("meter", "meter_top", "meter_bottom")
+        val centeredMeter = face in TransportRow.faces && volumeLayout == "meter"
         when {
             volumeLayout == "basalt" -> {
                 // The watch puts the pair at the screen's sides, level with its middle.
@@ -7157,15 +7176,18 @@ class WatchPreviewView @JvmOverloads constructor(
                         geometry.bounds.right - dp(18f), geometry.cy, dp(18f), chromeColor)
             }
             horizontalMeter -> {
-                val iconY = when (volumeLayout) {
-                    "meter_top" -> geometry.cy - dp(42f)
-                    "meter_bottom" -> geometry.cy + dp(42f)
-                    else -> geometry.cy + dp(29f)
+                val diameter = geometry.radius * 2f
+                val iconY = geometry.cy + when {
+                    centeredMeter -> diameter * MeterShape.METER_STEP_Y
+                    volumeLayout == "meter_top" -> -dp(42f)
+                    volumeLayout == "meter_bottom" -> dp(42f)
+                    else -> dp(29f)
                 }
+                val offset = if (centeredMeter) diameter * MeterShape.METER_STEP_X else dp(72f)
                 drawIcon(canvas, commonR.drawable.action_volume_down,
-                        geometry.cx - dp(72f), iconY, dp(20f), chromeColor)
+                        geometry.cx - offset, iconY, dp(20f), chromeColor)
                 drawIcon(canvas, commonR.drawable.action_volume_up,
-                        geometry.cx + dp(72f), iconY, dp(20f), chromeColor)
+                        geometry.cx + offset, iconY, dp(20f), chromeColor)
             }
             volumeLayout in setOf("vertical_left", "vertical_right") -> {
                 val iconX = if (volumeLayout == "vertical_left") {
@@ -7204,7 +7226,7 @@ class WatchPreviewView @JvmOverloads constructor(
             }
         }
         val readoutShiftY = when (volumeLayout) {
-            "meter" -> -dp(16f)
+            "meter" -> if (centeredMeter) geometry.radius * 2f * MeterShape.METER_READOUT_Y else -dp(16f)
             "meter_top" -> dp(18f)
             "meter_bottom" -> -dp(18f)
             "basalt" -> dp(MeterShape.BASALT_READOUT_SHIFT_Y_DP)
@@ -7311,7 +7333,7 @@ class WatchPreviewView @JvmOverloads constructor(
             accent: Int = albumAccent()
     ) {
         textPaint.style = Paint.Style.FILL
-        textPaint.typeface = fontBold
+        textPaint.typeface = watchUiTypeface(bold = true)
         textPaint.textAlign = Paint.Align.CENTER
         // Scratch paint shared across surfaces: styles that widen the tracking have to hand it
         // back neutral, or the next readout inherits the spacing.
@@ -7321,7 +7343,7 @@ class WatchPreviewView @JvmOverloads constructor(
                 textPaint.color = plainColor
                 textPaint.textSize = dp(30f)
                 canvas.drawText(content, geometry.cx, geometry.cy - dp(2f), textPaint)
-                textPaint.typeface = fontRegular
+                textPaint.typeface = watchUiTypeface(bold = false)
                 textPaint.color = 0xB3FFFFFF.toInt()
                 textPaint.textSize = dp(16.5f)
                 canvas.drawText(total ?: "3:12", geometry.cx, geometry.cy + dp(20f), textPaint)
@@ -7487,21 +7509,20 @@ class WatchPreviewView @JvmOverloads constructor(
                 resetTrackTextPaint()
             }
             "outline_square" -> {
+                textPaint.textSize = dp(25f)
+                val halfWidth = textPaint.measureText(content) / 2f + dp(17f)
+                val metrics = textPaint.fontMetrics
+                val halfHeight = (metrics.descent - metrics.ascent) / 2f + dp(8f)
                 val rect = RectF(
-                        geometry.cx - dp(54f), geometry.cy - dp(31f),
-                        geometry.cx + dp(54f), geometry.cy + dp(31f))
-                fillPaint.shader = null
-                fillPaint.color = ColorUtils.setAlphaComponent(Color.BLACK, 0x4D)
-                canvas.drawRoundRect(rect, dp(5f), dp(5f), fillPaint)
+                        geometry.cx - halfWidth, geometry.cy - halfHeight,
+                        geometry.cx + halfWidth, geometry.cy + halfHeight)
                 strokePaint.shader = null
                 strokePaint.pathEffect = null
                 strokePaint.style = Paint.Style.STROKE
                 strokePaint.strokeWidth = dp(2f)
                 strokePaint.color = liftedAccent(accent)
-                canvas.drawRoundRect(rect, dp(5f), dp(5f), strokePaint)
-                textPaint.textSize = dp(26f)
-                textPaint.color = plainColor
-                val metrics = textPaint.fontMetrics
+                canvas.drawRoundRect(rect, dp(6f), dp(6f), strokePaint)
+                textPaint.color = strokePaint.color
                 canvas.drawText(content, geometry.cx,
                         geometry.cy - (metrics.ascent + metrics.descent) / 2f, textPaint)
             }
@@ -8121,7 +8142,9 @@ class WatchPreviewView @JvmOverloads constructor(
         val cy = when (volumeLayout) {
             "meter_top" -> geometry.cy - dp(45f)
             "meter_bottom" -> geometry.cy + dp(45f)
-            else -> geometry.cy + dp(29f)
+            else -> geometry.cy + if (face in TransportRow.faces) {
+                geometry.radius * 2f * MeterShape.METER_TRACK_Y
+            } else dp(29f)
         }
         val bounds = RectF(
                 geometry.cx - width / 2f, cy - height / 2f,
@@ -8646,6 +8669,12 @@ class WatchPreviewView @JvmOverloads constructor(
         val showTrackTitle = showTrackTitle && metadataVisible
         val renderArtist = showTrackArtist && metadataVisible &&
                 quickPanelLayout !in setOf("hero", "column", "split")
+        val previewButtons = quickPanelPreviewButtons()
+        val stack = if (face in TransportRow.faces && quickPanelLayout == "stacked") {
+            QuickPanelGeometry.transportStack(geometry.bounds.width() / dp(1f), previewButtons.size,
+                    showTrackTitle, renderArtist, QueueRowLayout.contentHeightDp(listRowSize) + 24f,
+                    quickPanelRowCornerDp(quickPanelStyle), deviceRound != false)
+        } else null
         val metadataLines = (if (showTrackTitle) 1 else 0) + (if (renderArtist) 1 else 0)
         val controlsShift = if (quickPanelLayout == "stacked") {
             dp(when (metadataLines) {
@@ -8658,8 +8687,14 @@ class WatchPreviewView @JvmOverloads constructor(
         }
         // Matches the awake Expressive/Material metadata keyline instead of crowding the
         // upper bezel. Baseline sits around 24% of the common 192dp viewport.
-        val titleY = if (renderArtist) geometry.cy - dp(49f) else geometry.cy - dp(40f)
-        val artistY = if (showTrackTitle) geometry.cy - dp(31f) else geometry.cy - dp(40f)
+        val titleY = stack?.let { geometry.bounds.top + dp(it.top + QuickPanelGeometry.STACK_TITLE_DP - 3f) }
+                ?: if (renderArtist) geometry.cy - dp(49f) else geometry.cy - dp(40f)
+        val artistY = stack?.let {
+            val titleLine = if (showTrackTitle) QuickPanelGeometry.STACK_TITLE_DP + QuickPanelGeometry.STACK_TITLE_GAP_DP else 0f
+            geometry.bounds.top + dp(it.top + titleLine + QuickPanelGeometry.STACK_ARTIST_DP - 3f)
+        } ?: if (showTrackTitle) geometry.cy - dp(31f) else geometry.cy - dp(40f)
+        val titleWidth = if (stack == null) geometry.radius * 1.55f else geometry.bounds.width() * .60f
+        val artistWidth = if (stack == null) geometry.radius * 1.55f else geometry.bounds.width() * .70f
 
         textPaint.style = Paint.Style.FILL
         textPaint.textAlign = Paint.Align.CENTER
@@ -8668,7 +8703,7 @@ class WatchPreviewView @JvmOverloads constructor(
             textPaint.textSize = dp(18f)
             textPaint.color = metadataColor
             canvas.drawText(
-                    ellipsize(displayTitle(), geometry.radius * 1.55f),
+                    ellipsize(displayTitle(), titleWidth),
                     geometry.cx,
                     titleY,
                     textPaint
@@ -8679,18 +8714,18 @@ class WatchPreviewView @JvmOverloads constructor(
             textPaint.textSize = dp(13f)
             textPaint.color = ColorUtils.setAlphaComponent(metadataColor, 0xB3)
             canvas.drawText(
-                    ellipsize(displayArtist(), geometry.radius * 1.55f),
+                    ellipsize(displayArtist(), artistWidth),
                     geometry.cx,
                     artistY,
                     textPaint
             )
         }
 
-        val buttonWidth = dp(54f)
-        val buttonHeight = dp(50f)
-        val gap = dp(6f)
-        val centerY = geometry.cy + dp(12f) + controlsShift
-        val previewButtons = quickPanelPreviewButtons()
+        val buttonWidth = dp(stack?.buttonWidth ?: 54f)
+        val buttonHeight = dp(if (stack == null) 50f else QuickPanelGeometry.STACK_BUTTON_DP)
+        val gap = dp(stack?.buttonGap ?: 6f)
+        val centerY = stack?.let { geometry.bounds.top + dp(it.buttonsTop) + buttonHeight / 2f }
+                ?: geometry.cy + dp(12f) + controlsShift
         // Slot geometry per layout, mirroring QuickActionsRowLayout.Arrangement and
         // applyHeroSlotEmphasis on the watch. "rows" draws no round slots at all - it renders the
         // same actions as labelled full-width rows further below.
@@ -8719,9 +8754,9 @@ class WatchPreviewView @JvmOverloads constructor(
         // The wide row is always Up Next: it is not assignable, and an entry an older build left
         // for it is ignored on the watch, so the miniature must not read one either.
         run {
-            val rowWidth = geometry.bounds.width() * .88f
-            val rowHeight = dp(54f)
-            val rowY = when (quickPanelLayout) {
+            val rowWidth = stack?.let { dp(it.nextWidth) } ?: geometry.bounds.width() * .88f
+            val rowHeight = dp(stack?.nextHeight ?: 54f)
+            val rowY = stack?.let { geometry.bounds.top + dp(it.nextTop) + rowHeight / 2f } ?: when (quickPanelLayout) {
                 "column", "split" -> geometry.bounds.bottom - dp(22f)
                 else -> geometry.cy + dp(70f) + controlsShift
             }
@@ -8805,11 +8840,7 @@ class WatchPreviewView @JvmOverloads constructor(
         val showTitle = showTrackTitle && metadataVisible
         val showArtist = showTrackArtist && metadataVisible &&
                 quickPanelLayout !in setOf("hero", "column", "split")
-        val color = when (quickPanelStyle) {
-            "light" -> 0xFF111111.toInt()
-            "terminal" -> TERMINAL_GREEN
-            else -> Color.WHITE
-        }
+        val color = Legibility.ink(quickPanelBackdropTone())
         textPaint.style = Paint.Style.FILL
         textPaint.textAlign = Paint.Align.CENTER
         var y = top
@@ -9254,17 +9285,13 @@ class WatchPreviewView @JvmOverloads constructor(
         textPaint.typeface = watchUiTypeface(bold = true)
         textPaint.textSize = dp(12f)
         textPaint.color = rowSkin.onColor
-        val rowTitle = if (quickPanelSource == "session") {
-            context.getString(R.string.quick_panel_default_up_next)
-        } else {
-            context.getString(R.string.preview_sample_title)
-        }
+        val rowTitle = context.getString(R.string.quick_panel_default_up_next)
         canvas.drawText(ellipsize(rowTitle,
                 rowWidth - dp(56f)), rowRect.left + dp(37f), rowY - dp(2f), textPaint)
         textPaint.typeface = watchUiTypeface(bold = false)
         textPaint.textSize = dp(9f)
         textPaint.color = ColorUtils.setAlphaComponent(rowSkin.onColor, 0xB3)
-        val rowSubtitle = displayTitle()
+        val rowSubtitle = context.getString(R.string.preview_sample_title)
         canvas.drawText(ellipsize(rowSubtitle, rowWidth - dp(56f)),
                 rowRect.left + dp(37f), rowY + dp(11f), textPaint)
         textPaint.textAlign = Paint.Align.CENTER
@@ -10135,6 +10162,16 @@ class WatchPreviewView @JvmOverloads constructor(
         drawable.setBounds((centerX - half).toInt(), (centerY - half).toInt(),
                 (centerX + half).toInt(), (centerY + half).toInt())
         drawable.draw(canvas)
+    }
+
+    private fun drawStepAction(
+            canvas: Canvas, next: Boolean, x: Float, y: Float, size: Float, tint: Int, alpha: Int
+    ) {
+        val icon = quadrantIcons[if (next) ScreenQuadrant.RIGHT else ScreenQuadrant.LEFT]
+        val custom = com.svartifoss.snfell.common.SkipGlyphs.overrideFor(skipIconChoice, icon?.actionKey, next)
+        drawActionIcon(canvas, icon.takeIf { custom == null },
+                custom ?: if (next) commonR.drawable.action_skip_next else commonR.drawable.action_skip_prev,
+                x, y, size, tint, alpha)
     }
 
     private fun drawActionIcon(
@@ -11647,7 +11684,9 @@ class WatchPreviewView @JvmOverloads constructor(
              * before calling and place their x on that assumption, so a default of centre here
              * would silently shift both of them into the elements beside them.
              */
-            align: Paint.Align? = null
+            align: Paint.Align? = null,
+            centeredVertically: Boolean = false,
+            tabularFigures: Boolean = false
     ) {
         textPaint.typeface = trackTimeTypeface(fallback, bold)
         textPaint.textSize = trackTimeTypographySpec.scaled(designedTextSize)
@@ -11656,9 +11695,13 @@ class WatchPreviewView @JvmOverloads constructor(
                 trackTimeTypographySpec.applyAlpha(Color.alpha(designedColor)))
         textPaint.letterSpacing = trackTimeTypographySpec.trackingEm
         val restoreAlign = textPaint.textAlign
+        val restoreFeatures = textPaint.fontFeatureSettings
+        if (tabularFigures) textPaint.fontFeatureSettings = "tnum"
         if (align != null) textPaint.textAlign = align
-        canvas.drawText(text, x, y, textPaint)
+        val baseline = if (centeredVertically) y - (textPaint.ascent() + textPaint.descent()) / 2f else y
+        canvas.drawText(text, x, baseline, textPaint)
         if (align != null) textPaint.textAlign = restoreAlign
+        if (tabularFigures) textPaint.fontFeatureSettings = restoreFeatures
         // This Paint is shared by all preview drawings. Tracking cannot leak into the next line.
         resetTrackTextPaint()
     }
@@ -11752,7 +11795,8 @@ class WatchPreviewView @JvmOverloads constructor(
             val iconSize: Float,
             val totalWidth: Float,
             val rowBottom: Float,
-            val curved: Boolean
+            val curved: Boolean,
+            val glanceRow: TransportRow.MiniRow?
     )
 
     /** Resolves the same count-aware geometry used by Wear. Classic keeps its metadata centered;
@@ -11824,12 +11868,31 @@ class WatchPreviewView @JvmOverloads constructor(
             iconDp = 24f
         }
 
-        val gap = dp(gapDp)
-        val pillW = dp(baseW)
-        val pillH = dp(baseH)
+        val screenDp = 2f * radius / dp(1f)
+        val placement = MiniButtonPlacement.fromPreference(buttonsCurveStyle)
+        val round = deviceRound != false
+        val glanceRail = face == TransportRow.GLANCE && placement.isRail
+        val glanceRow = if (face == TransportRow.GLANCE && !placement.isRail) {
+            TransportRow.glanceMiniRow(screenDp, iconCount, baseW, baseH, buttonsShape, placement, round)
+        } else null
+        val transport = when {
+            glanceRow != null -> glanceRow.size
+            glanceRail -> TransportRow.glanceRailMiniSize(screenDp, iconCount, placement,
+                    TransportRow.MiniSize(baseW, baseH, gapDp), round)
+            face in TransportRow.faces -> TransportRow.miniSize(screenDp, iconCount, baseW, baseH, gapDp)
+            else -> null
+        }
+        val iconPadding = when {
+            face == TransportRow.GLANCE -> 7f
+            iconCount >= 3 -> 5f
+            else -> 7f
+        }
+        val gap = dp(transport?.gap ?: gapDp)
+        val pillW = dp(transport?.width ?: baseW)
+        val pillH = dp(transport?.height ?: baseH)
+        val padding = if (face == TransportRow.GLANCE) minOf(dp(iconPadding), pillH / 5f) else dp(iconPadding)
         val totalWidth = iconCount * pillW + (iconCount - 1) * gap
 
-        val round = deviceRound != false
         val curved = round && buttonsCurveStyle != "flat"
         // Curved rows determine their resting line from one pill; the side buttons then rise
         // along the bezel with a bounded offset. Classic's row width was already count-clamped.
@@ -11846,10 +11909,11 @@ class WatchPreviewView @JvmOverloads constructor(
                 pillWidth = pillW,
                 pillHeight = pillH,
                 gap = gap,
-                iconSize = dp(iconDp),
+                iconSize = if (transport == null) dp(iconDp) else (pillH - 2f * padding).coerceAtLeast(0f),
                 totalWidth = totalWidth,
                 rowBottom = cy + radius - autoMargin,
-                curved = curved
+                curved = curved,
+                glanceRow = glanceRow
         )
     }
 
@@ -11878,19 +11942,14 @@ class WatchPreviewView @JvmOverloads constructor(
         dp: (Float) -> Float
     ): Float? {
         if (!miniConfigured) return null
-        val icons = if (miniButtonIcons.isNotEmpty()) {
-            miniButtonIcons
-        } else if (surface == PreviewSurface.MINI_BUTTONS) {
-            demoMiniButtonIcons
-        } else {
-            emptyList()
-        }
+        val icons = activeMiniButtonIcons()
         if (icons.isEmpty()) return null
         val placement = MiniButtonPlacement.fromPreference(buttonsCurveStyle)
         // A rail sits against the side bezel and blocks nothing at the bottom, so the text keeps
         // the height it asked for - the same thing the watch reports through RAIL_TOP_FRACTION.
         if (placement.isRail) return null
         val geometry = previewMiniGeometry(icons.size, cy, radius, dp)
+        geometry.glanceRow?.let { return cy - radius + dp(it.top) }
         val riseScale = placement.riseScale
         val dx = geometry.totalWidth / 2f - geometry.pillWidth / 2f
         val outerDx = if (dx != 0f) dx + geometry.pillWidth / 2f else 0f
@@ -12202,13 +12261,18 @@ class WatchPreviewView @JvmOverloads constructor(
             var pillCx = cx - totalWidth / 2f + pillW / 2f + i * (pillW + gap)
             var pillCy = rowBottom - pillH / 2f
             var rotation = 0f
+            val glancePosition = geometry.glanceRow?.positions?.get(i)
 
             // A rail leaves the bottom band entirely, so it replaces the row geometry rather than
             // adjusting it - and returns before the rise/tilt pass, which has nothing to say about
             // a vertical stack. Mirrors MainActivity.applyScreenButtonsRail; the two are kept in
             // step through the shared MiniButtonPlacement rather than by matching `when` blocks,
             // which is how this preview and the watch drifted apart before.
-            if (placement.isRail) {
+            if (glancePosition != null) {
+                pillCx = cx + dp(glancePosition.x)
+                pillCy = cy - radius + dp(glancePosition.y)
+                rotation = glancePosition.rotation
+            } else if (placement.isRail) {
                 val onLeft = when (placement.axis) {
                     MiniButtonPlacement.Axis.LEFT_RAIL -> true
                     MiniButtonPlacement.Axis.RIGHT_RAIL -> false
@@ -12223,7 +12287,12 @@ class WatchPreviewView @JvmOverloads constructor(
                 }
                 val slot = group.indexOf(i).coerceAtLeast(0)
                 val step = pillH + dp(8f)
-                pillCy = cy + (-(group.size - 1) / 2f + slot) * step
+                pillCy = cy + if (face == TransportRow.GLANCE) {
+                    dp(TransportRow.glanceRailOffsetDp(2f * radius / dp(1f),
+                            pillH / dp(1f), 8f, slot, group.size))
+                } else {
+                    (-(group.size - 1) / 2f + slot) * step
+                }
                 val dyFromCenter = kotlin.math.abs(pillCy - cy)
                 val corner = (dyFromCenter + pillH / 2f).coerceAtMost(radius - 1f)
                 val halfExtent = if (deviceRound == false) {
@@ -12249,7 +12318,7 @@ class WatchPreviewView @JvmOverloads constructor(
                 pillCx = if (sign < 0f) minOf(target, pillCx) else maxOf(target, pillCx)
             }
 
-            if (curveFraction != null && !placement.isRail) {
+            if (glancePosition == null && curveFraction != null && !placement.isRail) {
                 val dx = pillCx - cx
                 val clamped = dx.coerceIn(-radius + 1f, radius - 1f)
                 // Wear calculates clearance from the outer edge of a side pill, not only its
@@ -12423,6 +12492,140 @@ class WatchPreviewView @JvmOverloads constructor(
         return path
     }
 
+    /** A temporary outline while editing. The actual icon and its neighbours never resize. */
+    private fun drawCenterTouchArea(canvas: Canvas, g: PreviewGeometry, dp: (Float) -> Float) {
+        val x = g.cx
+        val y = g.cy
+        val half = g.radius * centerTouchScale
+        val paint = Paint(Paint.ANTI_ALIAS_FLAG)
+        val accent = albumAccent()
+        paint.color = ColorUtils.setAlphaComponent(accent, 70)
+        canvas.drawCircle(x, y, half, paint)
+        paint.style = Paint.Style.STROKE
+        val stroke = minOf(dp(2f), half)
+        paint.strokeWidth = stroke * 2f
+        paint.color = if (Legibility.prefersDarkInk(accent)) Color.BLACK else Color.WHITE
+        paint.alpha = 166
+        canvas.drawCircle(x, y, half - stroke / 2f, paint)
+        paint.strokeWidth = stroke
+        paint.color = accent
+        canvas.drawCircle(x, y, half - stroke / 2f, paint)
+    }
+
+    private fun transportLayout(
+            kind: String, g: PreviewGeometry, dp: (Float) -> Float, time: String?
+    ): TransportRow.Layout {
+        val count = activeMiniButtonIcons().size
+        val rail = TransportRow.rail(MiniButtonPlacement.fromPreference(buttonsCurveStyle), count)
+        val glanceRow = if (kind == TransportRow.GLANCE && count > 0 && rail == null) {
+            previewMiniGeometry(count, g.cy, g.radius, dp).glanceRow
+        } else null
+        val top = glanceRow?.let { g.cy - g.radius + dp(it.top) }
+                ?: miniRowTopY(count > 0, g.radius, g.cy, dp)
+        val timeWidth = if (time == null) 0f else transportTimeWidth(time, dp)
+        return TransportRow.layout(kind, count > 0, internalProgressVisible, time != null, rail,
+                min(deviceWidthDp, deviceHeightDp), alwaysShowTime || clockPreviewForced(),
+                miniTop = if (top == null) 1f else (top - g.cy + g.radius) / (2f * g.radius),
+                headerDp = TransportRow.headerHeight(
+                        if (showTrackTitle) titleTypographySpec.scale else 0f,
+                        if (showTrackArtist) artistTypographySpec.scale else 0f),
+                timeDp = trackTimeTypographySpec.scaled(TransportRow.TIME_LINE_DP),
+                timeTextWidthDp = timeWidth, miniTimeLane = glanceRow?.timeLane)
+    }
+
+    private fun transportTimeWidth(time: String, dp: (Float) -> Float): Float {
+        val restoreFeatures = textPaint.fontFeatureSettings
+        textPaint.typeface = trackTimeTypeface(fontRegular, bold = false)
+        textPaint.textSize = dp(trackTimeTypographySpec.scaled(TransportRow.TIME_TEXT_SP))
+        textPaint.letterSpacing = trackTimeTypographySpec.trackingEm
+        textPaint.fontFeatureSettings = "tnum"
+        val width = textPaint.measureText(time) / dp(1f)
+        textPaint.fontFeatureSettings = restoreFeatures
+        resetTrackTextPaint()
+        return width + .5f
+    }
+
+    private fun drawTransportPlayer(
+            canvas: Canvas, g: PreviewGeometry, dp: (Float) -> Float, kind: String
+    ) {
+        val screen = g.radius * 2f
+        val time = if (trackTimeVisible()) timeText() else null
+        val layout = transportLayout(kind, g, dp, time)
+        val x = g.cx
+        fun y(fraction: Float) = g.cy + screen * (fraction - .5f)
+        if (alwaysShowTime || clockPreviewForced()) drawFaceClock(canvas, x, y(0f), dp)
+        val width = screen * layout.headerWidth
+        val headerX = x + screen * layout.headerOffset
+        val k = if (layout.tile) TransportRow.tileScale(min(deviceWidthDp, deviceHeightDp)) else 1f
+        val fit = TitleBand.fitScale(
+                bandDp = screen * layout.headerBand / g.dpScale,
+                titleLineDp = if (showTrackTitle) 20f * k else 0f, titleScale = titleTypographySpec.scale,
+                artistRowDp = if (showTrackArtist) (if (layout.tile) 18f else 15f) * k else 0f,
+                artistScale = artistTypographySpec.scale)
+        withTextFit(fit) {
+            if (showTrackTitle) {
+                drawAdaptiveTitle(canvas, headerX,
+                        y(layout.header) + dp(if (showTrackArtist) -2f * k else 6f),
+                        width, dp(if (layout.tile) 16f * k else 17f),
+                        titleAlpha(Color.WHITE), bold = false, minSize = dp(12f), maxLines = 1)
+            }
+            if (showTrackArtist) {
+                drawArtistLine(canvas, displayArtist(), headerX,
+                        y(layout.header) + dp(if (showTrackTitle) 14f * k else 4f),
+                        width, artistTextColor(), dp(if (layout.tile) 14f * k else 12f), sourceGlyph = true, glyphSize = dp(12f))
+            }
+        }
+        val theme = screenThemeSpec()
+        if (playerControlsVisible && theme.iconAlpha > 0f) {
+            val alpha = (theme.iconAlpha * 255).toInt()
+            val rowY = y(layout.controls)
+            val side = screen * layout.stepSize
+            val stepY = y(layout.stepY)
+            val center = screen * layout.centerSize
+            val colors = TransportRow.colors(transportStyle, albumAccent(),
+                    resolveTint(progressMode, progressCustom, progressDesaturated))
+            fillPaint.shader = null
+            for (direction in intArrayOf(-1, 1)) {
+                val buttonX = x + screen * layout.stepX(direction > 0)
+                if (!colors.outlined) {
+                    fillPaint.color = colors.sideFill
+                    canvas.drawCircle(buttonX, stepY, side / 2f, fillPaint)
+                }
+                drawStepAction(canvas, direction > 0, buttonX, stepY,
+                        side * .5f * theme.iconScale, colors.sideInk, alpha)
+            }
+            if (colors.outlined) {
+                strokePaint.color = colors.ink
+                strokePaint.strokeWidth = dp(1.5f)
+                canvas.drawCircle(x, rowY, (center - strokePaint.strokeWidth) / 2f, strokePaint)
+            } else {
+                fillPaint.color = colors.fill
+                canvas.drawCircle(x, rowY, center / 2f, fillPaint)
+            }
+            drawIcon(canvas, transportGlyphRes(isPlayingShown()), x, rowY,
+                    center * .5f * theme.iconScale, colors.ink, alpha)
+        }
+        if (internalProgressVisible) {
+            val barY = y(layout.timeline)
+            val barX = x + screen * layout.barOffset
+            val half = screen * layout.barWidth / 2f
+            val head = barX - half + 2f * half * progressFraction()
+            val tint = resolveTint(progressMode, progressCustom, progressDesaturated)
+            fillPaint.color = 0x61FFFFFF
+            canvas.drawRect(barX - half, barY - dp(.5f), barX + half, barY + dp(.5f), fillPaint)
+            fillPaint.color = ColorUtils.setAlphaComponent(tint, 82)
+            canvas.drawCircle(head, barY, dp(4f), fillPaint)
+            fillPaint.color = tint
+            canvas.drawRect(barX - half, barY - dp(.75f), head, barY + dp(.75f), fillPaint)
+            canvas.drawCircle(head, barY, dp(2f), fillPaint)
+        }
+        if (time != null && layout.timeScale > 0f) {
+            drawTrackTimeText(canvas, time, x, y(layout.time), dp(TransportRow.TIME_TEXT_SP * layout.timeScale),
+                    TransportRow.TIME_COLOR, align = Paint.Align.CENTER, centeredVertically = true, tabularFigures = true)
+        }
+        drawBottomChrome(canvas, x, g.cy, g.radius, dp, kind)
+    }
+
     private fun drawExpressive(
             canvas: Canvas,
             cx: Float,
@@ -12490,7 +12693,7 @@ class WatchPreviewView @JvmOverloads constructor(
         val sideWidth = dp(if (largeScreen) 48f else 42f)
         val sideHeight = dp(if (largeScreen) 58f else 50f)
         val ringBox = dp(if (largeScreen) 78f else 62f)
-        val cookieSize = dp(if (largeScreen) 62f else 48f)
+        val cookieSize = dp(CenterTouchSize.cookieDp(min(deviceWidthDp, deviceHeightDp)))
         val gap = dp(4f)
         val sideOffset = ringBox / 2f + gap + sideWidth / 2f
         // Every other control-style theme only fades or scales these icons; only Hidden zeroes
@@ -12508,21 +12711,13 @@ class WatchPreviewView @JvmOverloads constructor(
                         bcx + sideWidth / 2f, cy + sideHeight / 2f,
                         sideCorner, sideCorner, fillPaint)
             }
-            drawActionIcon(
-                    canvas,
-                    quadrantIcons[ScreenQuadrant.LEFT],
-                    commonR.drawable.action_skip_prev,
-                    cx - sideOffset,
+            drawStepAction(canvas, false, cx - sideOffset,
                     cy,
                     sideWidth * 0.5f * theme.iconScale,
                     onContainer,
                     expressiveIconAlpha
             )
-            drawActionIcon(
-                    canvas,
-                    quadrantIcons[ScreenQuadrant.RIGHT],
-                    commonR.drawable.action_skip_next,
-                    cx + sideOffset,
+            drawStepAction(canvas, true, cx + sideOffset,
                     cy,
                     sideWidth * 0.5f * theme.iconScale,
                     onContainer,
@@ -15446,11 +15641,7 @@ class WatchPreviewView @JvmOverloads constructor(
                 val nextX = cx + skipOffset
 
                 if (controlsVisible) {
-                    drawActionIcon(
-                            canvas,
-                            quadrantIcons[ScreenQuadrant.LEFT],
-                            commonR.drawable.action_skip_prev,
-                            prevX,
+                    drawStepAction(canvas, false, prevX,
                             cy,
                             skipIconSize * theme.iconScale,
                             Color.WHITE,
@@ -15490,11 +15681,7 @@ class WatchPreviewView @JvmOverloads constructor(
                 }
 
                 if (controlsVisible) {
-                    drawActionIcon(
-                            canvas,
-                            quadrantIcons[ScreenQuadrant.RIGHT],
-                            commonR.drawable.action_skip_next,
-                            nextX,
+                    drawStepAction(canvas, true, nextX,
                             cy,
                             skipIconSize * theme.iconScale,
                             Color.WHITE,

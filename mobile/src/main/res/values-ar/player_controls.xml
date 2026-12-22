@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="setting_wear_center_touch_size">منطقة اللمس الوسطى</string>
+    <string name="setting_wear_center_touch_size_description">صغّر منطقة اللمس الوسطى لتجنب الإيقاف المؤقت بالخطأ عند تخطي الأغاني.</string>
+    <string name="setting_playback_icons">أيقونات التشغيل</string>
+    <string name="setting_wear_transport_style">@string/group_playback_controls</string>
+    <string name="setting_wear_transport_style_description">اختر أزرارًا ممتلئة أو أزرارًا بإطار في كلا التصميمين.</string>
+    <string name="transport_light">فاتح</string>
+    <string name="transport_dark">داكن</string>
+    <string name="transport_progress_outline">لون التقدم</string>
+    <string name="transport_filled">ممتلئ</string>
+    <string name="transport_outline">محدّد بإطار</string>
+</resources>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="setting_wear_center_touch_size">Gitnang bahagi ng pagpindot</string>
+    <string name="setting_wear_center_touch_size_description">Paliitin ang gitnang touch area para hindi aksidenteng ma-pause ang musika kapag lumalaktaw ng kanta.</string>
+    <string name="setting_playback_icons">Mga icon ng pag-play</string>
+    <string name="setting_wear_transport_style">@string/group_playback_controls</string>
+    <string name="setting_wear_transport_style_description">Pumili ng mga button na puno o may balangkas sa alinmang layout.</string>
+    <string name="transport_light">Maliwanag</string>
+    <string name="transport_dark">Madilim</string>
+    <string name="transport_progress_outline">Kulay ng pag-usad</string>
+    <string name="transport_filled">Puno</string>
+    <string name="transport_outline">Balangkas</string>
+</resources>

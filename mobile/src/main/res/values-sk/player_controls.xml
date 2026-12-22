@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="setting_wear_center_touch_size">Stredová dotyková oblasť</string>
+    <string name="setting_wear_center_touch_size_description">Zmenšite stredovú dotykovú oblasť, aby ste pri prepínaní skladieb omylom nepozastavili prehrávanie.</string>
+    <string name="setting_playback_icons">Ikony prehrávania</string>
+    <string name="setting_wear_transport_style">@string/group_playback_controls</string>
+    <string name="setting_wear_transport_style_description">V oboch rozloženiach si môžete vybrať plné tlačidlá alebo tlačidlá s obrysom.</string>
+    <string name="transport_light">Svetlé</string>
+    <string name="transport_dark">Tmavé</string>
+    <string name="transport_progress_outline">Farba priebehu</string>
+    <string name="transport_filled">Plné</string>
+    <string name="transport_outline">S obrysom</string>
+</resources>

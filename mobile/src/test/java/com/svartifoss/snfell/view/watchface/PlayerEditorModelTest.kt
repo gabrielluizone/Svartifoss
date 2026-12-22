@@ -25,6 +25,20 @@ import org.junit.Test
 class PlayerEditorModelTest {
 
     @Test
+    fun `the size picker follows the gesture and button styles follow layouts with a transport row`() {
+        for (face in ThemeAppearance.ALLOWED_BASE_FACES) {
+            assertEquals(face, face != "depth",
+                    PlayerEditorModel.appliesToFace(PlayerControl.CENTER_TOUCH_SIZE, face))
+            assertEquals(face, face == "kitkat" || face == "now_playing",
+                    PlayerEditorModel.appliesToFace(PlayerControl.TRANSPORT_STYLE, face))
+        }
+        assertFalse(VisualChoiceCatalog.isVisual("wear_center_touch_size"))
+        assertEquals(PlayerValueSpec.CenterSize, PlayerEditorModel.specFor("wear_center_touch_size")?.value)
+        listOf("wear_transport_style")
+                .forEach { assertTrue(it, VisualChoiceCatalog.isVisual(it)) }
+    }
+
+    @Test
     fun `every declared player row is owned by the editor`() {
         val declared = playerRowsInXml()
         assertTrue("watch_face_settings.xml should declare player rows", declared.size > 15)

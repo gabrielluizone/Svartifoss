@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="setting_wear_center_touch_size">Snertisvæði í miðju</string>
+    <string name="setting_wear_center_touch_size_description">Minnkaðu snertisvæðið í miðjunni til að setja ekki óvart á pásu þegar þú skiptir um lag.</string>
+    <string name="setting_playback_icons">Tákn spilunar</string>
+    <string name="setting_wear_transport_style">@string/group_playback_controls</string>
+    <string name="setting_wear_transport_style_description">Veldu fyllta hnappa eða hnappa með útlínum í báðum uppsetningum.</string>
+    <string name="transport_light">Ljóst</string>
+    <string name="transport_dark">Dökkt</string>
+    <string name="transport_progress_outline">Litur framvindu</string>
+    <string name="transport_filled">Fylltir</string>
+    <string name="transport_outline">Útlínur</string>
+</resources>

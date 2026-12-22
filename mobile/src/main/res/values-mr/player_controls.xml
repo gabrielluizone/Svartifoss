@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="setting_wear_center_touch_size">मध्यभागी स्पर्श क्षेत्र</string>
+    <string name="setting_wear_center_touch_size_description">गाणे बदलताना चुकून विराम लागू नये म्हणून मधले स्पर्श क्षेत्र लहान करा.</string>
+    <string name="setting_playback_icons">प्लेबॅक चिन्हे</string>
+    <string name="setting_wear_transport_style">@string/group_playback_controls</string>
+    <string name="setting_wear_transport_style_description">दोन्ही मांडण्यांमध्ये भरलेली किंवा बाह्यरेषा असलेली बटणे निवडा.</string>
+    <string name="transport_light">फिकट</string>
+    <string name="transport_dark">गडद</string>
+    <string name="transport_progress_outline">प्रगतीचा रंग</string>
+    <string name="transport_filled">भरलेली</string>
+    <string name="transport_outline">बाह्यरेषा</string>
+</resources>

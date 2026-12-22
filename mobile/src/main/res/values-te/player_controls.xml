@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="setting_wear_center_touch_size">మధ్యలో స్పర్శ ప్రాంతం</string>
+    <string name="setting_wear_center_touch_size_description">పాట మార్చేటప్పుడు పొరపాటున ఆగకుండా మధ్యలోని టచ్ ప్రాంతాన్ని తగ్గించండి.</string>
+    <string name="setting_playback_icons">ప్లేబ్యాక్ చిహ్నాలు</string>
+    <string name="setting_wear_transport_style">@string/group_playback_controls</string>
+    <string name="setting_wear_transport_style_description">రెండు లేఅవుట్‌లలోనూ రంగుతో నింపిన లేదా అంచు ఉన్న బటన్‌లను ఎంచుకోండి.</string>
+    <string name="transport_light">లేత</string>
+    <string name="transport_dark">ముదురు</string>
+    <string name="transport_progress_outline">పురోగతి రంగు</string>
+    <string name="transport_filled">నింపినవి</string>
+    <string name="transport_outline">అవుట్‌లైన్</string>
+</resources>

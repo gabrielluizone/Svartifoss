@@ -51,6 +51,17 @@ class BundledAppearanceDefaultsTest {
     }
 
     @Test
+    fun `Glance and KitKat seed and reset to their authored presets`() {
+        for (face in listOf("now_playing", "kitkat")) {
+            FaceScopedPreferences.SCOPED_DEFINITIONS.forEach { definition ->
+                val expected = FaceScopedPreferences.perFaceDefault(face, definition.key) ?: return@forEach
+                val key = FaceScopedPreferences.scopedKey(definition.key, face)
+                assertEquals(key, expected, preferences.getJSONObject(key).get("value").toString())
+            }
+        }
+    }
+
+    @Test
     fun `the shipped scopes name real faces`() {
         val known = ThemeAppearance.ALLOWED_BASE_FACES + ThemeAppearance.CUSTOM_SCOPE
         val unknown = scopedKeys().map { it.second }.toSet().filterNot { it in known }

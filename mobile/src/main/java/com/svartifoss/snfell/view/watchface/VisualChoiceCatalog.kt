@@ -18,6 +18,7 @@ internal object VisualChoiceCatalog {
 
     val KEYS: Set<String> = linkedSetOf(
             "wear_screen_face",
+            "wear_transport_style",
             "album_art_style",
             "album_art_filter",
             "wear_aod_style",

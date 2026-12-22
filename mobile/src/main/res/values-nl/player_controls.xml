@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="setting_wear_center_touch_size">Middelste aanraakgebied</string>
+    <string name="setting_wear_center_touch_size_description">Verklein het middelste aanraakvlak om bij het wisselen van nummer niet per ongeluk te pauzeren.</string>
+    <string name="setting_playback_icons">Afspeelpictogrammen</string>
+    <string name="setting_wear_transport_style">@string/group_playback_controls</string>
+    <string name="setting_wear_transport_style_description">Kies in beide indelingen voor gevulde of omlijnde knoppen.</string>
+    <string name="transport_light">Licht</string>
+    <string name="transport_dark">Donker</string>
+    <string name="transport_progress_outline">Voortgangskleur</string>
+    <string name="transport_filled">Gevuld</string>
+    <string name="transport_outline">Omtrek</string>
+</resources>

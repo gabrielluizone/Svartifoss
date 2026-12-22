@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="setting_wear_center_touch_size">中央触控区域</string>
+    <string name="setting_wear_center_touch_size_description">缩小中央触控区域，避免切歌时误触暂停。</string>
+    <string name="setting_playback_icons">播放图标</string>
+    <string name="setting_wear_transport_style">@string/group_playback_controls</string>
+    <string name="setting_wear_transport_style_description">两种布局均可使用实心或描边按钮。</string>
+    <string name="transport_light">浅色</string>
+    <string name="transport_dark">深色</string>
+    <string name="transport_progress_outline">进度颜色</string>
+    <string name="transport_filled">实心</string>
+    <string name="transport_outline">描边</string>
+</resources>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="setting_wear_center_touch_size">Area sentuh tengah</string>
+    <string name="setting_wear_center_touch_size_description">Perkecil area sentuh tengah agar lagu tidak terjeda tanpa sengaja saat berganti lagu.</string>
+    <string name="setting_playback_icons">Ikon pemutaran</string>
+    <string name="setting_wear_transport_style">@string/group_playback_controls</string>
+    <string name="setting_wear_transport_style_description">Gunakan tombol penuh atau bergaris tepi di kedua tata letak.</string>
+    <string name="transport_light">Terang</string>
+    <string name="transport_dark">Gelap</string>
+    <string name="transport_progress_outline">Warna progres</string>
+    <string name="transport_filled">Penuh</string>
+    <string name="transport_outline">Garis tepi</string>
+</resources>

@@ -3,6 +3,7 @@ package com.svartifoss.snfell.view.watchface
 import androidx.annotation.StringRes
 import com.matejdro.wearutils.preferences.definition.PreferenceDefinition
 import com.svartifoss.snfell.R
+import com.svartifoss.snfell.common.TransportRow
 import com.svartifoss.snfell.common.FaceElements
 import com.svartifoss.snfell.common.MiscPreferences
 import com.svartifoss.snfell.common.TransportGlyphs
@@ -63,6 +64,8 @@ internal enum class PlayerSlot(@StringRes val headingRes: Int? = null) {
 internal enum class PlayerControl {
     FACE,
     SCREEN_THEME,
+    CENTER_TOUCH_SIZE,
+    TRANSPORT_STYLE,
     PLAY_ICON,
     PAUSE_ICON,
     SOURCE_ICON,
@@ -96,6 +99,7 @@ internal enum class PlayerControl {
 }
 
 internal sealed interface PlayerValueSpec {
+    data object CenterSize : PlayerValueSpec
     data class Choice(val defaultValue: String) : PlayerValueSpec
     data class Toggle(val defaultValue: Boolean) : PlayerValueSpec
 
@@ -171,7 +175,7 @@ internal object PlayerEditorModel {
      */
     val INTERNAL_PROGRESS_FACES: Set<String> = setOf(
             "vinyl", "poster", "studio", "halo", "aurora", "eclipse", "spectrum", "depth", "verse",
-            "ribbon", "frame")
+            "ribbon", "frame") + TransportRow.faces
 
     /**
      * Faces where [MiscPreferences.WEAR_PLAYER_CONTROLS_VISIBLE] hides something.
@@ -190,7 +194,7 @@ internal object PlayerEditorModel {
      */
     val PLAYER_CONTROLS_FACES: Set<String> = setOf(
             "classic", "matejdro", "vinyl", "poster", "studio", "halo", "aurora", "eclipse",
-            "spectrum", "chat", "artist", "frame", "ribbon")
+            "spectrum", "chat", "artist", "frame", "ribbon") + TransportRow.faces
 
     /**
      * Faces that centre a stacked metadata block, and so have something for
@@ -226,7 +230,7 @@ internal object PlayerEditorModel {
             "classic", "expressive", "vinyl", "poster", "studio", "halo", "aurora", "eclipse",
             // Matejdro is the second View face and draws Classic's four quadrant hints through the
             // very same `applyScreenThemeNow` branch, so the picker restyles it identically.
-            "spectrum", "material", "frame", "ribbon", "matejdro")
+            "spectrum", "material", "frame", "ribbon", "matejdro") + TransportRow.faces
 
     /**
      * Faces that draw their own play or pause mark while awake, and so have something for
@@ -392,6 +396,17 @@ internal object PlayerEditorModel {
                     PlayerSlot.PROGRESS,
                     PlayerControl.TRACK_TIME_MODE),
 
+            PlayerSettingSpec(
+                    MiscPreferences.WEAR_CENTER_TOUCH_SIZE.key,
+                    PlayerSlot.CONTROLS,
+                    PlayerControl.CENTER_TOUCH_SIZE,
+                    PlayerValueSpec.CenterSize,
+                    R.string.setting_wear_center_touch_size_description),
+            choice(
+                    MiscPreferences.WEAR_TRANSPORT_STYLE,
+                    PlayerSlot.CONTROLS,
+                    PlayerControl.TRANSPORT_STYLE,
+                    R.string.setting_wear_transport_style_description),
             toggle(
                     MiscPreferences.WEAR_PLAYER_CONTROLS_VISIBLE,
                     PlayerSlot.CONTROLS,
@@ -529,6 +544,8 @@ internal object PlayerEditorModel {
      * added, and a control hidden on every face looks identical to one that was never written.
      */
     fun appliesToFace(control: PlayerControl, face: String): Boolean = when (control) {
+        PlayerControl.CENTER_TOUCH_SIZE -> face != "depth"
+        PlayerControl.TRANSPORT_STYLE -> face in TransportRow.faces
         PlayerControl.SCREEN_THEME -> face in CONTROL_STYLE_FACES
         PlayerControl.PLAY_ICON, PlayerControl.PAUSE_ICON -> face in TRANSPORT_GLYPH_FACES
         // QUADRANT_FLASH is deliberately absent: the tap confirmation draws the action's glyph

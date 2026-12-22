@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="setting_wear_center_touch_size">Центральна зона дотику</string>
+    <string name="setting_wear_center_touch_size_description">Зменште центральну зону дотику, щоб випадково не призупиняти музику під час зміни треку.</string>
+    <string name="setting_playback_icons">Значки відтворення</string>
+    <string name="setting_wear_transport_style">@string/group_playback_controls</string>
+    <string name="setting_wear_transport_style_description">В обох макетах можна вибрати кнопки із заливкою або з контуром.</string>
+    <string name="transport_light">Світлі</string>
+    <string name="transport_dark">Темні</string>
+    <string name="transport_progress_outline">Колір прогресу</string>
+    <string name="transport_filled">Із заливкою</string>
+    <string name="transport_outline">З контуром</string>
+</resources>

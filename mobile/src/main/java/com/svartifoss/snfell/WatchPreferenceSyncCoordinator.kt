@@ -11,6 +11,8 @@ import com.matejdro.wearutils.preferencesync.PreferencePusher
 import com.svartifoss.snfell.common.AppearanceContext
 import com.svartifoss.snfell.common.CommPaths
 import com.svartifoss.snfell.common.FaceScopedPreferences
+import com.svartifoss.snfell.common.AppIconStyle
+import com.svartifoss.snfell.common.LauncherIconController
 import com.svartifoss.snfell.common.MiscPreferences
 import com.svartifoss.snfell.common.ThemeAppearance
 import com.svartifoss.snfell.common.WatchPreferenceSyncProtocol
@@ -286,7 +288,8 @@ internal class WatchPreferenceSyncCoordinator(context: Context) {
             LauncherIconController.apply(
                     appContext,
                     preferences.getString(MiscPreferences.APP_ICON_STYLE.key,
-                            MiscPreferences.APP_ICON_STYLE.defaultValue))
+                            MiscPreferences.APP_ICON_STYLE.defaultValue),
+                    play = BuildConfig.FLAVOR == "play")
         }
         if (key == null || shouldPublishWatchPreferenceSnapshot(key)) requestSync(CHANGE_DEBOUNCE_MS)
     }
@@ -356,7 +359,13 @@ internal class WatchPreferenceSyncCoordinator(context: Context) {
     private fun prepareLatestSnapshot(force: Boolean = false): Publication? {
         val all = phoneAccentForWatchSnapshot(preferences.all)
         val selection = selectWatchPreferenceSnapshot(all, activeWatchAppearanceScope(all))
-        val snapshot = selection.values
+        // A restored Play-only choice must not leak through a GitHub phone to a Play watch.
+        val iconKey = MiscPreferences.APP_ICON_STYLE.key
+        val storedIcon = selection.values[iconKey] as? String
+        val icon = AppIconStyle.forBuild(storedIcon, play = BuildConfig.FLAVOR == "play")
+        val snapshot = if (BuildConfig.FLAVOR != "play" && storedIcon != icon.preferenceValue) {
+            selection.values + (iconKey to icon.preferenceValue)
+        } else selection.values
         reportDroppedScopes(selection)
         warnIfSnapshotIsOversized(snapshot)
         // Changes to an omitted inactive scope, and repeated identical writes, need no transport.
