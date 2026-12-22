@@ -44,7 +44,7 @@ Order is by what the person installing the app gains, then by risk.
 | A3 | Language splits off in both Play bundles, so the in-app language picker always finds its strings | done, not seen on a Play install |
 | A4 | Guide on the phone and first-run hints on the watch describe the mapping that ships | done, hints not seen on a watch |
 | A5 | No text under 10 sp on the watch, and mini buttons with a 48 dp touch target | to do |
-| A6 | Unit tests on GitHub for every push | to do |
+| A6 | Unit tests on GitHub for every push | done, first run is the next push |
 | A7 | The user's own YouTube key out of settings backups | done |
 | A8 | Automatic text contrast on in the shipped defaults, as 4.4.2 announced | done |
 
@@ -175,7 +175,7 @@ Play rejected 4.2 (WO-V15, WO-V16) and 4.4.2 (WO-V8). Still open against the [We
 
 ### Code health
 
-About 159,000 lines of Kotlin. The largest files are `WatchPreviewView.kt` (15,745 lines), the watch's `MainActivity.kt` (9,859), `WatchFacePrefsFragment.kt` (5,976) and `MusicService.kt` (5,025). `wearutils` has 62 Java files, 18 of them unused. No workflow runs the Gradle tests.
+About 159,000 lines of Kotlin. The largest files are `WatchPreviewView.kt` (15,745 lines), the watch's `MainActivity.kt` (9,859), `WatchFacePrefsFragment.kt` (5,976) and `MusicService.kt` (5,025). `wearutils` has 62 Java files, 18 of them unused. No workflow ran the Gradle tests. A6 added one, and running the same tasks in a clean clone showed that a clone without `youtube-api-key.properties` would not build, which is fixed too.
 
 ## Looked at and left out
 

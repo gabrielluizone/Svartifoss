@@ -330,7 +330,9 @@ tasks.withType(Test).configureEach {
 tasks.matching { task ->
     task.name.startsWith('generate') && task.name.endsWith('BuildConfig')
 }.configureEach {
-    inputs.file(youtubeApiKeyFile)
+    // `files`, not `file`: a fresh clone and the test workflow have no key, and a declared input
+    // file that does not exist fails the build.
+    inputs.files(youtubeApiKeyFile)
             .withPropertyName('youtubeApiKeyFile')
             .withPathSensitivity(PathSensitivity.NONE)
 }

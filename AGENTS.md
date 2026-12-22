@@ -21,7 +21,7 @@ Follow existing Kotlin/Android style: four-space indentation, braces on the decl
 
 ## Testing Guidelines
 
-Tests use JUnit 4, with coroutine test utilities where needed. Name files `FeatureTest.kt` and test behavior at the narrowest owning module. Add regression tests for pure policies, parsers, serialization, preference defaults, and shared rendering calculations. Run the affected module suite first, then `./gradlew test` before submitting.
+Tests use JUnit 4, with coroutine test utilities where needed. Name files `FeatureTest.kt` and test behavior at the narrowest owning module. Add regression tests for pure policies, parsers, serialization, preference defaults, and shared rendering calculations. Run the affected module suite first, then `./gradlew test` before submitting. GitHub runs the debug suites and both Node suites on every push (`.github/workflows/tests.yml`).
 
 ## Commit & Pull Request Guidelines
 
