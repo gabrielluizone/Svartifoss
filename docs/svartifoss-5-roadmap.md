@@ -81,7 +81,7 @@ Order is by what the person installing the app gains, then by risk.
 | # | Work | Status |
 | --- | --- | --- |
 | E1 | "Check my music apps" screen (`streaming-app-interop.md`, 6.5) | done, not seen on a phone |
-| E2 | Double pinch redesign: where it listens, when it listens, and a new calibrated detector (`ticwatch-double-pinch.md`) | built and tuned on one recorded wrist (2026-12-22): repeats, the guard after the screen turns on, the arm-down option, and a second gesture with the arm (twist or hammer). Open: walking, daily use, other wrists and the battery cost |
+| E2 | Double pinch redesign: where it listens, when it listens, and a new calibrated detector (`ticwatch-double-pinch.md`) | done (2026-12-22), tuned on one recorded wrist: repeats, the guard after the screen turns on, the arm-down option, and a second gesture with the arm (twist or hammer) with three sensitivity levels. In a first use on the watch, 16 of 16 recognised twists reached the phone, 0.05 to 2.5 s later. Not measured, to watch during daily use: walking, other wrists, a pinch with the wrist held in the air, and the battery cost |
 | E3 | Watch target API 36, with an ambient variant for every screen that stays visible | waiting for a Wear OS 6 watch or emulator: the change in behaviour exists only there, and the test watch runs Wear OS 4 |
 
 ### F. Before the launch

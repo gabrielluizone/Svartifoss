@@ -65,6 +65,15 @@ A second gesture with an action of its own (`ArmGesture`, button code 16), for a
 - **Twist** reads the gyroscope's x axis, which runs along the forearm on either arm. It counts turns faster than 9 rad/s in alternating directions, each within 0.45 s of the one before: 4 for twice, 5 for three times. It answers at the last turn, and turning on does not run it again.
 - **Hammer** reads the accelerometer. Two blows above 35 m/s², 0.28 to 0.7 s apart, and no third within 0.5 s.
 
+`wear_arm_sensitivity` (`ArmSensitivity`) sets how strong the movement has to be, and nothing else. There is no guided calibration, because these movements are large and what differs between people is mostly their strength. The limits above are Normal.
+
+| | Low | Normal | High |
+| --- | --- | --- | --- |
+| Twist, rad/s | 12 | 9 | 6 |
+| Hammer, m/s² | 40 | 35 | 28 |
+
+Replayed over both recordings (14 minutes of one wrist), every level found all 16 twists and none elsewhere. The hammer was found 7 times of 8 on Low and 8 of 8 on High, and both had one false report, just after the walking step. Whether High is quiet enough on a walk or through a day is not known.
+
 It listens while the screen is on and follows **Where it works**. With the screen off it needs **Screen off and arm down**, and then uses the wake-up sensor in batches, with the screen on too, because the movement itself often turns the screen on and must not be cut in half. That adds up to half a second. The TicWatch promises no memory for batches of the gyroscope, so a twist may cost more battery there than a pinch.
 
 The two gestures do not conflict: the pinch detectors refuse an arm that moves, and pinches never turn or shake the arm this hard.
