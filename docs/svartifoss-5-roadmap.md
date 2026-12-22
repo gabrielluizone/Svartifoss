@@ -72,15 +72,15 @@ Order is by what the person installing the app gains, then by risk.
 | # | Work | Status |
 | --- | --- | --- |
 | D1 | About 12 font families on the watch, the rest sent by the phone when a theme uses them | done, not seen between two devices |
-| D2 | A Baseline Profile of the app itself (needs a device run) | to do |
+| D2 | A Baseline Profile of the app itself | waiting for a run on a device |
 
 ### E. Larger pieces
 
 | # | Work | Status |
 | --- | --- | --- |
 | E1 | "Check my music apps" screen (`streaming-app-interop.md`, 6.5) | done, not seen on a phone |
-| E2 | Double pinch redesign (`double-pinch-improvement-notes.md`) | to do, three open decisions there |
-| E3 | Watch target API 36, with an ambient variant for every screen that stays visible | to do |
+| E2 | Double pinch redesign (`double-pinch-improvement-notes.md`) | waiting for the three owner decisions listed there, then for a recording on the wrist |
+| E3 | Watch target API 36, with an ambient variant for every screen that stays visible | waiting for a Wear OS 6 watch or emulator: the change in behaviour exists only there, and the test watch runs Wear OS 4 |
 
 ### F. Before the launch
 
