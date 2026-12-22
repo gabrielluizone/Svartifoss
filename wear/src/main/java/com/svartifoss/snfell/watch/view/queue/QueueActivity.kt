@@ -151,6 +151,7 @@ class QueueActivity : ComponentActivity() {
                     tertiaryAccentColor = Color(resolvedTriad.tertiary),
                     nowPlayingTitle = nowPlaying?.title,
                     nowPlayingArtist = nowPlaying?.artist,
+                    musicPlaying = nowPlaying?.playing == true,
                     queuePosition = position,
                     onItemClick = { entryId ->
                         viewModel.selectItem(entryId)

@@ -32,6 +32,7 @@ import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.constrainWidth
 import androidx.compose.ui.unit.dp
 import com.svartifoss.snfell.common.MarqueeMotion
+import com.svartifoss.snfell.watch.util.WatchMotion
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.collectLatest
@@ -59,8 +60,12 @@ import kotlinx.coroutines.launch
  *
  * Vertically the clip is open, so a shadow or an outline that reaches past the line box is not cut off
  * while the line moves; only the sides are clipped.
+ *
+ * In battery saver the line does not scroll: without this node the text is measured in its own room
+ * again and ends in an ellipsis, so every caller has to ask for one.
  */
-internal fun Modifier.trackMarquee(): Modifier = this then TrackMarqueeElement
+internal fun Modifier.trackMarquee(): Modifier =
+        if (WatchMotion.batterySaver) this else this then TrackMarqueeElement
 
 private object TrackMarqueeElement : ModifierNodeElement<TrackMarqueeNode>() {
     override fun create(): TrackMarqueeNode = TrackMarqueeNode()

@@ -12,6 +12,7 @@ import androidx.core.graphics.ColorUtils
 import com.svartifoss.snfell.common.MeterTrack
 import com.svartifoss.snfell.common.VolumeFx
 import com.svartifoss.snfell.common.WavePhaseClock
+import com.svartifoss.snfell.watch.util.WatchMotion
 import kotlin.math.cos
 import kotlin.math.min
 import kotlin.math.sin
@@ -88,7 +89,8 @@ class OverlayProgressMeter @JvmOverloads constructor(
     override fun onDraw(canvas: Canvas) {
         super.onDraw(canvas)
         val density = resources.displayMetrics.density
-        val waveMoves = mode == Mode.WAVE && animating && isShown && alpha > 0.01f
+        val waveMoves = mode == Mode.WAVE && animating && isShown && alpha > 0.01f &&
+                WatchMotion.decoration
         waveClock.advance(waveMoves, android.os.SystemClock.uptimeMillis())
         when (mode) {
             Mode.TIMELINE -> {

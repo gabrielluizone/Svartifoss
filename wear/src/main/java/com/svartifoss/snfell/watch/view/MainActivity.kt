@@ -21,6 +21,7 @@ import android.graphics.Typeface
 import android.util.TypedValue
 import android.graphics.drawable.Animatable
 import androidx.compose.ui.unit.dp
+import com.svartifoss.snfell.watch.util.WatchMotion
 import com.svartifoss.snfell.watch.view.queue.QUEUE_ARTWORK_INSET
 import com.svartifoss.snfell.watch.view.queue.QueueRowSize
 import com.svartifoss.snfell.watch.view.queue.listRowArtworkSize
@@ -4062,7 +4063,7 @@ class MainActivity : WearCompanionWatchActivity(),
      *  call from the music-state observer on every tick without checking the panel mode first. */
     private fun syncUpNextEqualizerAnimation() {
         val drawable = binding.quickActionUpNextIcon.drawable as? Animatable ?: return
-        if (isMusicPlaying) {
+        if (isMusicPlaying && WatchMotion.decoration) {
             if (!drawable.isRunning) drawable.start()
         } else {
             drawable.stop()

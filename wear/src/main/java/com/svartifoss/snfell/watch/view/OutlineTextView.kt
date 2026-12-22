@@ -21,6 +21,7 @@ import android.view.View
 import android.view.animation.AnimationUtils
 import androidx.appcompat.widget.AppCompatTextView
 import com.svartifoss.snfell.common.MarqueeMotion
+import com.svartifoss.snfell.watch.util.WatchMotion
 import kotlin.math.ceil
 
 /**
@@ -493,6 +494,9 @@ class OutlineTextView : AppCompatTextView {
      * once the text fits after all (the view grew, or the text got shorter).
      */
     private fun drawMarquee(canvas: Canvas): Boolean {
+        // TextView's own layout holds the same line cut with an ellipsis, which is what a title
+        // that does not scroll should show.
+        if (WatchMotion.batterySaver) return false
         val line = obtainMarqueeLine() ?: return false
         val left = compoundPaddingLeft.toFloat()
         val right = (width - compoundPaddingRight).toFloat()

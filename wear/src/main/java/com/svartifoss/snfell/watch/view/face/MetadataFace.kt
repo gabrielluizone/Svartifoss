@@ -38,6 +38,7 @@ import com.svartifoss.snfell.common.TrackMetadataFields
 import com.svartifoss.snfell.common.TrackMetadataFields.Group
 import com.svartifoss.snfell.common.WatchTextSize
 import com.svartifoss.snfell.proto.TrackMetadata
+import com.svartifoss.snfell.watch.util.WatchMotion
 import com.svartifoss.snfell.watch.view.compose.FaceClock
 import kotlinx.coroutines.delay
 
@@ -281,9 +282,11 @@ private fun LivePositionRow(state: NowPlayingFaceState) {
     val anchorRealtime = remember(sample, playing) { SystemClock.elapsedRealtime() }
     var elapsed by remember { mutableStateOf(0L) }
 
-    LaunchedEffect(sample, playing) {
+    // Battery saver keeps the host's own samples, two a second, and draws nothing in between.
+    val fills = playing && !WatchMotion.batterySaver
+    LaunchedEffect(sample, fills) {
         elapsed = 0L
-        if (!playing) return@LaunchedEffect
+        if (!fills) return@LaunchedEffect
         while (true) {
             withFrameMillis { elapsed = SystemClock.elapsedRealtime() - anchorRealtime }
             delay(POSITION_REFRESH_MS)

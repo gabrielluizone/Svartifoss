@@ -24,6 +24,7 @@ import com.svartifoss.snfell.common.VolumeFx
 import com.svartifoss.snfell.common.WavePhaseClock
 import com.svartifoss.snfell.common.SeekMarkerVisibility
 import com.svartifoss.snfell.R
+import com.svartifoss.snfell.watch.util.WatchMotion
 import com.svartifoss.snfell.watch.view.panel.PanelReadout
 import kotlin.math.atan2
 import kotlin.math.cos
@@ -548,6 +549,14 @@ class CircularProgressSeekBar : View {
             return
         }
 
+        // In battery saver the ring steps with the position instead of gliding between two of its
+        // samples: the glide lasts longer than the gap between them, so it never rests.
+        if (WatchMotion.batterySaver) {
+            displayProgress = target
+            invalidate()
+            return
+        }
+
         progressAnimator = ValueAnimator.ofFloat(displayProgress, target).apply {
             duration = PROGRESS_ANIMATION_DURATION_MS
             interpolator = LinearInterpolator()
@@ -696,7 +705,8 @@ class CircularProgressSeekBar : View {
         }
 
         // Not while the ring is faded out under an overlay: nobody can see it travel then.
-        val waveMoves = ringStyle == RingStyle.WAVE && playing && isShown && alpha > 0.01f
+        val waveMoves = ringStyle == RingStyle.WAVE && playing && isShown && alpha > 0.01f &&
+                WatchMotion.decoration
         waveClock.advance(waveMoves, android.os.SystemClock.uptimeMillis())
 
         val baseWidth = effectiveStrokeWidth()

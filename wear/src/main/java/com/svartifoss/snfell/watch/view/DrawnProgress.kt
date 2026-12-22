@@ -2,11 +2,13 @@ package com.svartifoss.snfell.watch.view
 
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.snap
 import androidx.compose.animation.core.tween
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.State
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.remember
+import com.svartifoss.snfell.watch.util.WatchMotion
 import kotlin.math.roundToInt
 
 /**
@@ -48,7 +50,11 @@ object DrawnProgress {
 internal fun rememberDrawnProgress(target: Float, label: String): State<Float> {
     val eased = animateFloatAsState(
             targetValue = target.coerceIn(0f, 1f),
-            animationSpec = tween(DrawnProgress.EASE_MS, easing = LinearEasing),
+            // Battery saver steps with the samples: the ease lasts longer than the gap between
+            // two of them, so it keeps the frame clock running for as long as the music plays.
+            animationSpec = if (WatchMotion.batterySaver) snap() else {
+                tween(DrawnProgress.EASE_MS, easing = LinearEasing)
+            },
             label = label)
     return remember(eased) { derivedStateOf { DrawnProgress.quantize(eased.value) } }
 }

@@ -99,6 +99,7 @@ import com.svartifoss.snfell.common.QueueStyles
 import com.svartifoss.snfell.watch.theme.LocalWatchTrackTextStyles
 import com.svartifoss.snfell.watch.theme.LocalWatchUiFontFamily
 import com.svartifoss.snfell.watch.theme.WatchTheme
+import com.svartifoss.snfell.watch.util.WatchMotion
 import com.svartifoss.snfell.watch.view.compose.CurvedClock
 import com.svartifoss.snfell.watch.view.compose.CurvedScrollIndicator
 import com.svartifoss.snfell.watch.view.compose.EqualizerBars
@@ -611,6 +612,8 @@ fun QueueScreen(
         tertiaryAccentColor: Color,
         nowPlayingTitle: String?,
         nowPlayingArtist: String?,
+        /** The bars beside the playing entry move only while the music does. */
+        musicPlaying: Boolean = true,
         /** "Track 3 of 47" under the header, when the phone said where the playing entry is. */
         queuePosition: QueuePosition? = null,
         onItemClick: (entryId: String) -> Unit,
@@ -669,6 +672,7 @@ fun QueueScreen(
                         tertiaryAccentColor,
                         nowPlayingTitle,
                         nowPlayingArtist,
+                        musicPlaying,
                         queuePosition,
                         onItemClick,
                         onItemLongClick,
@@ -698,6 +702,7 @@ private fun QueueList(
         tertiaryAccentColor: Color,
         nowPlayingTitle: String?,
         nowPlayingArtist: String?,
+        musicPlaying: Boolean,
         queuePosition: QueuePosition?,
         onItemClick: (String) -> Unit,
         onItemLongClick: (QueueItemUi) -> Unit,
@@ -832,6 +837,7 @@ private fun QueueList(
                             onItemClick,
                             onItemLongClick,
                             marquee = listAtRest,
+                            musicPlaying = musicPlaying,
                             style = style,
                             appearance = appearance,
                             metrics = metrics,
@@ -933,6 +939,7 @@ private fun QueueRow(
         onItemClick: (String) -> Unit,
         onItemLongClick: (QueueItemUi) -> Unit,
         marquee: Boolean,
+        musicPlaying: Boolean,
         style: QueueStyle,
         appearance: QueueRowAppearance,
         metrics: QueueRowMetrics,
@@ -1098,7 +1105,7 @@ private fun QueueRow(
 
         if (item.isPlaying) {
             Spacer(Modifier.width(8.dp))
-            EqualizerBars(color = onRow)
+            EqualizerBars(color = onRow, moving = musicPlaying && WatchMotion.decoration)
         }
     }
 }

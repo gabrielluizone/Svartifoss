@@ -1,5 +1,6 @@
 package com.svartifoss.snfell.watch.view.face
 
+import com.svartifoss.snfell.watch.util.WatchMotion
 import com.svartifoss.snfell.watch.view.rememberDrawnProgress
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.LinearEasing
@@ -941,8 +942,9 @@ private fun BoxScope.SpectrumComposition(
     // This state is intentionally consumed only by the Canvas draw block. Frame updates
     // invalidate that draw layer without recomposing artwork, text or the interaction tree.
     val animationPhase = remember(trackSeed) { mutableFloatStateOf(0f) }
-    LaunchedEffect(state.playing, trackSeed) {
-        if (!state.playing) return@LaunchedEffect
+    val moves = state.playing && WatchMotion.decoration
+    LaunchedEffect(moves, trackSeed) {
+        if (!moves) return@LaunchedEffect
         var previousFrame = withFrameNanos { it }
         while (true) {
             previousFrame = withFrameNanos { frameTime ->

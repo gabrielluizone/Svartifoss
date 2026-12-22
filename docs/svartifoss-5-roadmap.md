@@ -64,7 +64,7 @@ Order is by what the person installing the app gains, then by risk.
 | C1 | The watch tells the phone when one of its screens is visible; with none, only the state and the playing cover travel | to do |
 | C2 | Compact preference sync | to do |
 | C3 | Shortcut icon on the watch face stops moving while the music is paused | done, not seen on a watch |
-| C4 | Animations respect battery saver and "remove animations" | to do |
+| C4 | Animations respect battery saver and "remove animations" | done, not seen on a watch |
 | C5 | The phone reacts to volume settings, not to every system setting | done |
 
 ### D. Size and opening time
@@ -148,7 +148,7 @@ What earlier investigations measured still holds: CPU during playback was 0.4% o
 - **Nothing checks whether anyone is looking** (read). On every track change the phone sends the queue with its thumbnails (urgent), up to four neighbouring covers, the backdrop when a face uses one, and the state with its cover. `MESSAGE_WATCH_OPENED` and `MESSAGE_WATCH_CLOSED` only feed the notification lifetime. The watch knows when a screen is visible (`PositionViewers`) and since 4.4.4 it does not even decode those pictures with the screen off.
 - **Preference sync is about 80 KB per phone process start and per edit** (estimate over the shipped defaults: 26 to 29 KB as a message, 52 to 57 KB as a DataItem). Compressed it is about 5.5 KB per transport, and about 2.5 KB with the active scope only.
 - **The shortcut icon on the watch face keeps its equalizer moving while paused** (read): `WatchMusicService` always set the animated icon, and the pause hold is 30 minutes by default. Fixed with C3.
-- **No check of battery saver or of the system's animation scale** exists in the app's own frame loops (read).
+- **No check of battery saver or of the system's animation scale** existed in the app's own frame loops (read), and Android no longer switches animations off in battery saver by itself. Fixed with C4: every loop asks `WatchMotion` first, and `MotionLoopContractTest` names the files that have one. Reading them turned up two that ran for nothing: Chat asked for every frame while paused, and the bars beside the playing song in the queue moved while paused.
 - The volume observer is registered on all of `Settings.System`, so any system setting change cost binder calls on the main thread. Android has nothing narrower for the media volume, so with C5 the key is checked first (`VolumeSettings`).
 - `FileLogger` writes every level in release on both devices and flushes on the main looper.
 - The phone's `Application.onCreate` does everything on the main thread at every process start, including two full scans of the preferences.

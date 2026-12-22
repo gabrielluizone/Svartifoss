@@ -10,12 +10,14 @@
 - **Small text on the watch is larger.** The artist and the track time were tiny on Poster, Studio, Aurora and a few other layouts. On a small watch, Glance draws its quick buttons slightly smaller so the time above them stays readable.
 - **The quick buttons on the player are easier to hit.** A touch right beside one now counts as that button. It used to run the action of the screen edge behind it.
 - **The first-run tips on the watch name your own controls.** They describe what each edge and swipe does today, in three pages instead of four, and explain why the watch asks to send notifications before it does. The guide on the phone was corrected too.
+- **The watch respects battery saver and “Remove animations”.** With battery saver on, waves, dancing bars and turning shapes stand still, the progress moves in steps, and a long title ends in an ellipsis instead of scrolling. “Remove animations” stops the decorative motion and keeps long titles scrolling, so you can still read them.
 
 ### Fixed
 
 - **Losing the saved controls no longer resets your settings.** When Android could not read the controls after a system update, the app put every setting back to the factory ones. Now only the controls start over.
 - **Any language picked in the app works on Google Play installs.** Play installed only the languages set on the device, so another one picked under Settings → General → Language had no text and the phone or the watch stayed in English. Every language is now included.
 - **The shortcut on the watch face stands still while the music is paused.** Its bars kept moving for as long as the paused track stayed on the watch face, which spent battery and looked like something was playing.
+- **Chat and the queue rest while the music is paused.** Chat kept redrawing the screen, and the bars beside the current song in the queue went on moving.
 - **The bezel of Galaxy Watch Classic models changes the volume without any setup.** It did nothing until you gave both directions an action in Controls. Now it follows Settings → Behavior → Rotary crown / bezel until you do.
 - **New installs no longer look things up online by themselves.** From 4.0 to 4.4.4 a new install started with “Fetch shortcut names and artwork online” and “Look up track details online” switched on, although the privacy policy says both are off until you turn them on. If you installed one of those versions, check the two switches under Settings → Apps.
 - **Automatic text contrast is on for new installs too.** 4.4.2 turned it on by default, but a new install and “Reset this layout” still switched it off on most layouts.

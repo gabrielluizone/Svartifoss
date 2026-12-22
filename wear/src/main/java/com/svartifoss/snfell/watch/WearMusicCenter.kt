@@ -12,6 +12,7 @@ import com.matejdro.wearutils.logging.FileLogger
 import com.svartifoss.snfell.common.logging.ReleaseLogcatTree
 import com.svartifoss.snfell.watch.util.ErrorsOnlyExceptionWearTree
 import com.svartifoss.snfell.watch.util.FrontActivity
+import com.svartifoss.snfell.watch.util.WatchMotion
 import dagger.hilt.android.HiltAndroidApp
 import pl.tajchert.exceptionwear.ExceptionWear
 import timber.log.Timber
@@ -40,6 +41,7 @@ class WearMusicCenter : android.app.Application() {
 
         // Before any screen exists, so the first one to be resumed is already known.
         FrontActivity.register(this)
+        WatchMotion.start(this)
 
         // Seeded before anything resolves a face: watchFontFamily takes no Context, so the
         // imported typeface is unreachable until this holder has one. A face composed before this

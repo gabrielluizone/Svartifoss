@@ -48,6 +48,7 @@ import com.svartifoss.snfell.common.WatchTypography
 import com.svartifoss.snfell.common.FaceGeometry
 import com.svartifoss.snfell.watch.theme.GoogleSansFamily
 import com.svartifoss.snfell.watch.theme.LocalWatchUiFontFamily
+import com.svartifoss.snfell.watch.util.WatchMotion
 import kotlinx.coroutines.delay
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -292,7 +293,7 @@ private fun CurvedScrollIndicatorArc(scrolling: Boolean, fraction: () -> Float?)
  * one the user had learned to read as "audio". Three bars pulsing say "your music app is working"
  * in a way a rotating arc never does.
  *
- * Runs unconditionally, including through a scroll. It was frozen to a static pose while the list
+ * Runs through a scroll too. It was frozen to a static pose while the list
  * moved back when each bar was a Box animating `fillMaxHeight` - that re-ran *layout* for the whole
  * row every animation frame and genuinely did cost the scroll its frame budget. Drawing all three
  * in one Canvas and reading the animated values inside the draw lambda (not in composition) makes
@@ -303,6 +304,9 @@ private fun CurvedScrollIndicatorArc(scrolling: Boolean, fraction: () -> Float?)
  * would beat in step and read as a single block breathing rather than as three independent bars.
  * Their clock comes from Compose frames rather than the platform animation-duration scale: a
  * loading status must keep indicating progress even when a watch disables decorative transitions.
+ *
+ * [moving] false holds them in their starting pose, for the one use that says nothing by moving:
+ * the queue's marker beside music that is paused, or while [WatchMotion.decoration] is off.
  */
 @Composable
 internal fun EqualizerBars(
@@ -310,13 +314,18 @@ internal fun EqualizerBars(
         modifier: Modifier = Modifier,
         barWidth: Dp = 3.dp,
         barGap: Dp = 2.dp,
-        height: Dp = 16.dp
+        height: Dp = 16.dp,
+        moving: Boolean = true
 ) {
     // Unlike InfiniteTransition, this is not suspended when Android's global *Animator duration
     // scale* is zero. Some watches expose that setting as "remove animations", which had frozen
     // the only indicator that a Bluetooth queue request was still pending.
     val frameTimeNanos = remember { mutableLongStateOf(0L) }
-    LaunchedEffect(Unit) {
+    LaunchedEffect(moving) {
+        if (!moving) {
+            frameTimeNanos.longValue = 0L
+            return@LaunchedEffect
+        }
         while (true) {
             withFrameNanos { frameTimeNanos.longValue = it }
         }

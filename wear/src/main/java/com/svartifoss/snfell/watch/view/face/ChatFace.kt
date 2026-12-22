@@ -68,6 +68,7 @@ import com.svartifoss.snfell.common.MiniButtonSurfaces
 import com.svartifoss.snfell.common.R as commonR
 import com.svartifoss.snfell.R
 import androidx.compose.ui.res.stringResource
+import com.svartifoss.snfell.watch.util.WatchMotion
 import com.svartifoss.snfell.watch.view.compose.FaceClock
 
 /**
@@ -482,15 +483,19 @@ private fun Waveform(
         played: Color,
         remaining: Color
 ) {
-    val transition = rememberInfiniteTransition(label = "chatWave")
-    val pulse by transition.animateFloat(
-            initialValue = if (playing) FaceGeometry.Chat.WAVE_PLAYHEAD_PULSE_MIN_SCALE else 1f,
-            targetValue = 1f,
-            animationSpec = infiniteRepeatable(
-                    tween(FaceGeometry.Chat.WAVE_PLAYHEAD_PULSE_HALF_CYCLE_MS),
-                    RepeatMode.Reverse),
-            label = "chatWavePulse"
-    )
+    // Null while nothing breathes. An infinite transition asks for every frame for as long as it is
+    // composed, even one whose two ends are the same value - which is what a paused chat had.
+    val pulse = if (playing && WatchMotion.decoration) {
+        rememberInfiniteTransition(label = "chatWave").animateFloat(
+                initialValue = FaceGeometry.Chat.WAVE_PLAYHEAD_PULSE_MIN_SCALE,
+                targetValue = 1f,
+                animationSpec = infiniteRepeatable(
+                        tween(FaceGeometry.Chat.WAVE_PLAYHEAD_PULSE_HALF_CYCLE_MS),
+                        RepeatMode.Reverse),
+                label = "chatWavePulse")
+    } else {
+        null
+    }
     Canvas(Modifier.fillMaxWidth().height(FaceGeometry.Chat.WAVE_HEIGHT_DP.dp)) {
         val count = WAVE_PATTERN.size
         val slot = size.width / count
@@ -499,7 +504,7 @@ private fun Waveform(
         WAVE_PATTERN.forEachIndexed { index, fraction ->
             // Only the bar at the playhead breathes; animating all of them made the whole bubble
             // shimmer, which fights the text sitting right under it.
-            val scale = if (playing && index == playedBars) pulse else 1f
+            val scale = if (index == playedBars) pulse?.value ?: 1f else 1f
             val barHeight = (size.height * fraction * scale).coerceAtLeast(2f)
             drawRoundRect(
                     color = if (index < playedBars) played else remaining,

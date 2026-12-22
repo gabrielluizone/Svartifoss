@@ -18,6 +18,7 @@ import com.svartifoss.snfell.common.MeterShape
 import com.svartifoss.snfell.common.MeterTrack
 import com.svartifoss.snfell.common.VolumeFx
 import com.svartifoss.snfell.common.WavePhaseClock
+import com.svartifoss.snfell.watch.util.WatchMotion
 import kotlin.math.atan2
 import kotlin.math.cos
 import kotlin.math.hypot
@@ -441,7 +442,8 @@ class CircularVolumeBar : android.view.View {
         // A wave bar keeps travelling for as long as it is on screen - the volume panel is only ever
         // up while somebody is adjusting - and schedules nothing otherwise, so any other style, and
         // a hidden bar, cost no frames.
-        val waveMoves = barStyle == VolumeStyle.WAVE && isShown && alpha > 0.01f
+        val waveMoves = barStyle == VolumeStyle.WAVE && isShown && alpha > 0.01f &&
+                WatchMotion.decoration
         waveClock.advance(waveMoves, android.os.SystemClock.uptimeMillis())
         drawVolume(canvas)
         if (waveMoves) postInvalidateDelayed(WavePhaseClock.FRAME_MS)

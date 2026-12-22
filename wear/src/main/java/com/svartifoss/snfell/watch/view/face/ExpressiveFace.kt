@@ -1,5 +1,6 @@
 package com.svartifoss.snfell.watch.view.face
 
+import com.svartifoss.snfell.watch.util.WatchMotion
 import com.svartifoss.snfell.watch.view.rememberDrawnProgress
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.Animatable
@@ -860,8 +861,9 @@ private fun CookiePlayButton(
     // The repeat runs one full turn at a time, which is invisible: the contour is 360-periodic,
     // so the restart lands exactly where the previous turn ended.
     val spin = remember { Animatable(0f) }
-    LaunchedEffect(state.playing) {
-        if (state.playing) {
+    val spins = state.playing && WatchMotion.decoration
+    LaunchedEffect(spins) {
+        if (spins) {
             spin.animateTo(
                     targetValue = spin.value + 360f,
                     animationSpec = infiniteRepeatable(

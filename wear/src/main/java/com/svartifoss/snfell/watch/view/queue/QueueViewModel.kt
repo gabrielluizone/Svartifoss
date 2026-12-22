@@ -39,7 +39,7 @@ const val DEFAULT_QUEUE_ACCENT: Int = WatchTheme.ACCENT_DEFAULT
 private const val LOAD_MORE_TIMEOUT_MS = 12_000L
 
 /** Now-playing track shown in the queue header. */
-data class NowPlaying(val title: String, val artist: String)
+data class NowPlaying(val title: String, val artist: String, val playing: Boolean)
 
 /**
  * Drives [QueueActivity]. Reads the playback queue + now-playing entry from [PhoneConnection]
@@ -139,11 +139,15 @@ class QueueViewModel @Inject constructor(
 
     // The phone re-publishes music state on every position tick, so dedupe by value here:
     // without this the header (and with it the whole QueueScreen) recomposed once a second,
-    // adding avoidable jank to an in-progress scroll. Only title/artist changes matter here.
+    // adding avoidable jank to an in-progress scroll. Only the track and play/pause matter here.
     val nowPlaying = MediatorLiveData<NowPlaying?>().apply {
         addSource(phoneConnection.musicState) { resource ->
             val state = resource?.data
-            val next = if (state != null) NowPlaying(state.title, state.artist) else null
+            val next = if (state != null) {
+                NowPlaying(state.title, state.artist, state.playing)
+            } else {
+                null
+            }
             if (next != value) value = next
         }
     }
