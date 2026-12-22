@@ -28,8 +28,8 @@ object WatchFontCatalog {
      *
      * These must stay as static `R.font` references instead of name lookups: release APKs enable
      * `shrinkResources`, which cannot see a resource reached only through `getIdentifier`. The
-     * Wear-side `ExpandedBundledFontResources` mirrors this exact key/resource contract so the
-     * picker preview, Compose faces and the classic face never choose different families.
+     * watch app carries only the families in `CatalogFontContract.ON_WATCH` and is sent the others
+     * from here ([CatalogFontSender]), so a family missing from this table exists nowhere.
      */
     private val expandedBundledFontResources: Map<String, Int> = mapOf(
             "abeezee" to R.font.abeezee_regular,
@@ -138,10 +138,10 @@ object WatchFontCatalog {
     /**
      * The bundled font resource [key] names, or null for a system family, the imported font, the
      * default and unknown keys. One table for [typefaceFor] and [listRowTypefaceFor], which load
-     * the same file and differ only in whether they keep it.
+     * the same file and differ only in whether they keep it, and for [CatalogFontSender].
      */
     @FontRes
-    private fun bundledResourceFor(key: String?): Int? =
+    internal fun bundledResourceFor(key: String?): Int? =
             key?.let(expandedBundledFontResources::get) ?: when (key) {
                 // Keep both legacy keys so saved preferences and imported themes continue to work.
                 // "typewriter" used to select Mom's Typewriter; that font carried no redistribution

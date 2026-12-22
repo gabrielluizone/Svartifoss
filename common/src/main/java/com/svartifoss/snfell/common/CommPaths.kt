@@ -208,6 +208,13 @@ interface CommPaths {
         const val MESSAGE_SHORTCUT_TRACKS = "/Messages/ShortcutTracks"
 
         /**
+         * Watch -> phone: font families its settings name and it does not have, one key per line
+         * (see [CatalogFontContract]). Answered without the music service, with one
+         * [DATA_CATALOG_FONT_PREFIX] item for each.
+         */
+        const val MESSAGE_REQUEST_CATALOG_FONTS = "/Messages/RequestCatalogFonts"
+
+        /**
          * Watch -> phone: "where is playback actually at?". Payload is an 8-byte token, the
          * watch's own monotonic clock reading at send time.
          *
@@ -415,6 +422,12 @@ interface CommPaths {
         /** The imported typeface's bytes, attached to [DATA_USER_FONT]. Absent on that item means
          *  the user cleared their font, which is distinct from the item never having existed. */
         const val ASSET_USER_FONT = "UserFont"
+
+        /** Phone -> watch: `/CatalogFont/<revision>/<key>`, one font family with its file attached.
+         *  Handled by a manifest listener on the watch, since the font may land after the screen
+         *  that needed it closed. */
+        const val DATA_CATALOG_FONT_PREFIX = "/CatalogFont"
+        const val ASSET_CATALOG_FONT = "Font"
 
         const val DATA_ACTION_CONFIG_PREFIX = "/Actions"
         const val DATA_LIST_ITEMS = "/ActionList"

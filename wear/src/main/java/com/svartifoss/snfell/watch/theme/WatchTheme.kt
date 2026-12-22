@@ -160,25 +160,12 @@ val MarcellusFamily = FontFamily(
         Font(R.font.marcellus_regular, FontWeight.Bold)
 )
 
-/* The second bundled wave, chosen to cover voices the catalog had no answer for at all rather
- * than to add more neutral sans faces: a condensed all-caps display (Bebas Neue), a high-contrast
- * editorial serif (Playfair Display), a technical/geometric sans (Space Grotesk), a squarish
- * sci-fi display (Orbitron) and a handwritten script (Caveat). All OFL, licences under
- * licenses/<font>/.
- *
- * Four of the five are variable masters carrying a `wght` axis, but they are declared here as
- * plain single-instance families: only Google Sans Flex is wired into the axis editor, and a
- * variable font loaded without variation settings renders at its default instance, which is
- * exactly the regular weight wanted here. Bold reuses the same file for the same reason Marcellus
- * does - a missing weight would fall back to the system font mid-screen. */
+/* Every family below uses its one file for bold as well, for the reason Marcellus does. Variable
+ * masters among them (Space Grotesk, Inter) render at their default instance, the regular weight:
+ * only Google Sans Flex has its axes wired to settings. All OFL, licences under licenses/<font>/. */
 val BebasNeueFamily = FontFamily(
         Font(R.font.bebas_neue_regular, FontWeight.Normal),
         Font(R.font.bebas_neue_regular, FontWeight.Bold)
-)
-
-val PlayfairDisplayFamily = FontFamily(
-        Font(R.font.playfair_display_regular, FontWeight.Normal),
-        Font(R.font.playfair_display_regular, FontWeight.Bold)
 )
 
 val SpaceGroteskFamily = FontFamily(
@@ -186,56 +173,9 @@ val SpaceGroteskFamily = FontFamily(
         Font(R.font.space_grotesk_regular, FontWeight.Bold)
 )
 
-val OrbitronFamily = FontFamily(
-        Font(R.font.orbitron_regular, FontWeight.Normal),
-        Font(R.font.orbitron_regular, FontWeight.Bold)
-)
-
-val CaveatFamily = FontFamily(
-        Font(R.font.caveat_regular, FontWeight.Normal),
-        Font(R.font.caveat_regular, FontWeight.Bold)
-)
-
-/** The expanded catalog keeps one regular instance per family. Reusing it for bold prevents a
- *  missing weight from silently switching just bold watch text back to a system font. */
 val InterFamily = FontFamily(
         Font(R.font.inter_regular, FontWeight.Normal),
         Font(R.font.inter_regular, FontWeight.Bold)
-)
-
-val AtkinsonHyperlegibleFamily = FontFamily(
-        Font(R.font.atkinson_hyperlegible_regular, FontWeight.Normal),
-        Font(R.font.atkinson_hyperlegible_regular, FontWeight.Bold)
-)
-
-val RubikFamily = FontFamily(
-        Font(R.font.rubik_regular, FontWeight.Normal),
-        Font(R.font.rubik_regular, FontWeight.Bold)
-)
-
-val BarlowCondensedFamily = FontFamily(
-        Font(R.font.barlow_condensed_regular, FontWeight.Normal),
-        Font(R.font.barlow_condensed_regular, FontWeight.Bold)
-)
-
-val OswaldFamily = FontFamily(
-        Font(R.font.oswald_regular, FontWeight.Normal),
-        Font(R.font.oswald_regular, FontWeight.Bold)
-)
-
-val LoraFamily = FontFamily(
-        Font(R.font.lora_regular, FontWeight.Normal),
-        Font(R.font.lora_regular, FontWeight.Bold)
-)
-
-val FrauncesFamily = FontFamily(
-        Font(R.font.fraunces_regular, FontWeight.Normal),
-        Font(R.font.fraunces_regular, FontWeight.Bold)
-)
-
-val SpaceMonoFamily = FontFamily(
-        Font(R.font.space_mono_regular, FontWeight.Normal),
-        Font(R.font.space_mono_regular, FontWeight.Bold)
 )
 
 val ArchivoBlackFamily = FontFamily(
@@ -243,127 +183,24 @@ val ArchivoBlackFamily = FontFamily(
         Font(R.font.archivo_black_regular, FontWeight.Bold)
 )
 
-val DancingScriptFamily = FontFamily(
-        Font(R.font.dancing_script_regular, FontWeight.Normal),
-        Font(R.font.dancing_script_regular, FontWeight.Bold)
-)
-
 /**
- * The large third wave of bundled families.
+ * The rest of the families this app carries. The picker offers about a hundred more, which come from
+ * the phone when a setting names one ([FetchedFonts]); `CatalogFontContract.ON_WATCH` is the list of
+ * what is here and says why these.
  *
- * Keep this as resource ids rather than resolving by resource *name*: both APKs enable resource
- * shrinking for release builds, so `Resources.getIdentifier()` would make a font look selectable
- * in debug and then allow the shrinker to discard it from a release APK. Every id below is a
- * static reference and therefore kept by aapt/R8. [ExpandedBundledFontFamilies] feeds Compose
- * while the exact same map feeds [watchFontTypeface] for the classic View face.
- *
- * Each family has one regular master. Declaring that same master at Normal and Bold deliberately
- * prevents a bold title from falling back to a different system family halfway through a screen;
- * it mirrors the existing one-file families above. The mobile preview carries an equivalent
- * resource-id map because it cannot depend on this Wear module.
+ * Resource ids rather than names: release builds shrink resources, and a font reached only through
+ * `getIdentifier` would be removed from them.
  */
 private val ExpandedBundledFontResources: Map<String, Int> = mapOf(
-        "abeezee" to R.font.abeezee_regular,
-        "abril_fatface" to R.font.abril_fatface_regular,
-        "acme" to R.font.acme_regular,
-        "alata" to R.font.alata_regular,
-        "aleo" to R.font.aleo_regular,
         "alfa_slab_one" to R.font.alfa_slab_one_regular,
-        "amatic_sc" to R.font.amatic_sc_regular,
-        "anton" to R.font.anton_regular,
-        "arvo" to R.font.arvo_regular,
-        "bangers" to R.font.bangers_regular,
-        "black_ops_one" to R.font.black_ops_one_regular,
-        "bree_serif" to R.font.bree_serif_regular,
-        "cabin" to R.font.cabin_regular,
-        "chivo" to R.font.chivo_regular,
-        "courier_prime" to R.font.courier_prime_regular,
-        "crete_round" to R.font.crete_round_regular,
-        "crimson_pro" to R.font.crimson_pro_regular,
-        "dm_sans" to R.font.dm_sans_regular,
-        "domine" to R.font.domine_regular,
-        "exo_2" to R.font.exo_2_regular,
         "fira_code" to R.font.fira_code_regular,
-        "inconsolata" to R.font.inconsolata_regular,
-        "indie_flower" to R.font.indie_flower_regular,
-        "josefin_sans" to R.font.josefin_sans_regular,
-        "jost" to R.font.jost_regular,
-        "kanit" to R.font.kanit_regular,
-        "lexend" to R.font.lexend_regular,
-        "lobster" to R.font.lobster_regular,
-        "manrope" to R.font.manrope_regular,
-        "mulish" to R.font.mulish_regular,
-        "nunito" to R.font.nunito_regular,
-        "outfit" to R.font.outfit_regular,
-        "oxanium" to R.font.oxanium_regular,
-        "play" to R.font.play_regular,
         "plus_jakarta_sans" to R.font.plus_jakarta_sans_regular,
-        "press_start_2p" to R.font.press_start_2p_regular,
-        "quicksand" to R.font.quicksand_regular,
-        "rajdhani" to R.font.rajdhani_regular,
         "righteous" to R.font.righteous_regular,
         "roboto_mono" to R.font.roboto_mono_regular,
         "rowdies" to R.font.rowdies_regular,
         "russo_one" to R.font.russo_one_regular,
-        "shrikhand" to R.font.shrikhand_regular,
-        "silkscreen" to R.font.silkscreen_regular,
-        "source_code_pro" to R.font.source_code_pro_regular,
         "staatliches" to R.font.staatliches_regular,
-        "teko" to R.font.teko_regular,
-        "titillium_web" to R.font.titillium_web_regular,
-        "varela_round" to R.font.varela_round_regular,
-        "yanone_kaffeesatz" to R.font.yanone_kaffeesatz_regular,
-        "zilla_slab" to R.font.zilla_slab_regular,
-        "lato" to R.font.lato_regular,
-        "merriweather_sans" to R.font.merriweather_sans_regular,
-        "source_sans_3" to R.font.source_sans_3_regular,
-        "source_serif_4" to R.font.source_serif_4_regular,
-        "libre_baskerville" to R.font.libre_baskerville_regular,
-        "libre_franklin" to R.font.libre_franklin_regular,
-        "ibm_plex_sans" to R.font.ibm_plex_sans_regular,
-        "ibm_plex_mono" to R.font.ibm_plex_mono_regular,
-        "ibm_plex_serif" to R.font.ibm_plex_serif_regular,
-        "work_sans" to R.font.work_sans_regular,
-        "karla" to R.font.karla_regular,
-        "sora" to R.font.sora_regular,
-        "urbanist" to R.font.urbanist_regular,
-        "be_vietnam_pro" to R.font.be_vietnam_pro_regular,
-        "red_hat_display" to R.font.red_hat_display_regular,
-        "red_hat_text" to R.font.red_hat_text_regular,
-        "red_hat_mono" to R.font.red_hat_mono_regular,
-        "syne" to R.font.syne_regular,
-        "instrument_sans" to R.font.instrument_sans_regular,
-        "figtree" to R.font.figtree_regular,
-        "gabarito" to R.font.gabarito_regular,
-        "bricolage_grotesque" to R.font.bricolage_grotesque_regular,
-        "dm_serif_display" to R.font.dm_serif_display_regular,
-        "cormorant_garamond" to R.font.cormorant_garamond_regular,
-        "cormorant" to R.font.cormorant_regular,
-        "bitter" to R.font.bitter_regular,
-        "spectral" to R.font.spectral_regular,
-        "vollkorn" to R.font.vollkorn_regular,
-        "raleway" to R.font.raleway_regular,
-        "league_spartan" to R.font.league_spartan_regular,
-        "saira" to R.font.saira_regular,
-        "signika" to R.font.signika_regular,
-        "sofia_sans" to R.font.sofia_sans_regular,
-        "overpass" to R.font.overpass_regular,
-        "public_sans" to R.font.public_sans_regular,
-        "questrial" to R.font.questrial_regular,
-        "dosis" to R.font.dosis_regular,
-        "prompt" to R.font.prompt_regular,
-        "unbounded" to R.font.unbounded_regular,
-        "recursive" to R.font.recursive_regular,
-        "trispace" to R.font.trispace_regular,
-        "noto_sans" to R.font.noto_sans_regular,
-        "noto_serif" to R.font.noto_serif_regular,
-        "noto_sans_mono" to R.font.noto_sans_mono_regular,
-        "heebo" to R.font.heebo_regular,
-        "hind" to R.font.hind_regular,
-        "hind_madurai" to R.font.hind_madurai_regular,
-        "kumbh_sans" to R.font.kumbh_sans_regular,
-        "alegreya" to R.font.alegreya_regular,
-        "assistant" to R.font.assistant_regular
+        "varela_round" to R.font.varela_round_regular
 )
 
 private val ExpandedBundledFontFamilies: Map<String, FontFamily> by lazy {
@@ -428,10 +265,9 @@ private val modernSystemTypefaceNames = mapOf(
 )
 
 /**
- * Maps the user's MiscPreferences.WEAR_FONT choice to a Compose [FontFamily]. The bundled
- * typewriter fonts and the always-available system families make up the catalog; unknown or
- * missing values fall back to Google Sans so old configs keep rendering unchanged. Keep the keys
- * in sync with the phone's `wear_font_values` array and `WatchPreviewView`'s typeface mapping.
+ * Maps the user's MiscPreferences.WEAR_FONT choice to a Compose [FontFamily]: one this app
+ * carries, one of the system's, or one the phone sent ([FetchedFonts]). Anything else, a family still
+ * on its way included, is Google Sans.
  */
 fun watchFontFamily(key: String?): FontFamily =
         key?.let(ExpandedBundledFontFamilies::get) ?: when (key) {
@@ -449,20 +285,9 @@ fun watchFontFamily(key: String?): FontFamily =
             "montserrat" -> MontserratFamily
             "marcellus" -> MarcellusFamily
             "bebas_neue" -> BebasNeueFamily
-            "playfair" -> PlayfairDisplayFamily
             "space_grotesk" -> SpaceGroteskFamily
-            "orbitron" -> OrbitronFamily
-            "caveat" -> CaveatFamily
             "inter" -> InterFamily
-            "atkinson_hyperlegible" -> AtkinsonHyperlegibleFamily
-            "rubik" -> RubikFamily
-            "barlow_condensed" -> BarlowCondensedFamily
-            "oswald" -> OswaldFamily
-            "lora" -> LoraFamily
-            "fraunces" -> FrauncesFamily
-            "space_mono" -> SpaceMonoFamily
             "archivo_black" -> ArchivoBlackFamily
-            "dancing_script" -> DancingScriptFamily
             "serif" -> FontFamily.Serif
             "monospace" -> FontFamily.Monospace
             "cursive" -> FontFamily.Cursive
@@ -470,6 +295,7 @@ fun watchFontFamily(key: String?): FontFamily =
             else -> key
                     ?.takeIf(modernSystemTypefaceNames::containsKey)
                     ?.let { ModernSystemFamilies.getValue(it) }
+                    ?: key?.let(FetchedFonts::fontFamily)
                     ?: GoogleSansFamily
         }
 
@@ -567,26 +393,16 @@ fun watchFontTypeface(context: Context, key: String?): Typeface =
                     "montserrat" -> ResourcesCompat.getFont(context, R.font.montserrat_regular)
                     "marcellus" -> ResourcesCompat.getFont(context, R.font.marcellus_regular)
                     "bebas_neue" -> ResourcesCompat.getFont(context, R.font.bebas_neue_regular)
-                    "playfair" -> ResourcesCompat.getFont(context, R.font.playfair_display_regular)
                     "space_grotesk" -> ResourcesCompat.getFont(context, R.font.space_grotesk_regular)
-                    "orbitron" -> ResourcesCompat.getFont(context, R.font.orbitron_regular)
-                    "caveat" -> ResourcesCompat.getFont(context, R.font.caveat_regular)
                     "inter" -> ResourcesCompat.getFont(context, R.font.inter_regular)
-                    "atkinson_hyperlegible" -> ResourcesCompat.getFont(context, R.font.atkinson_hyperlegible_regular)
-                    "rubik" -> ResourcesCompat.getFont(context, R.font.rubik_regular)
-                    "barlow_condensed" -> ResourcesCompat.getFont(context, R.font.barlow_condensed_regular)
-                    "oswald" -> ResourcesCompat.getFont(context, R.font.oswald_regular)
-                    "lora" -> ResourcesCompat.getFont(context, R.font.lora_regular)
-                    "fraunces" -> ResourcesCompat.getFont(context, R.font.fraunces_regular)
-                    "space_mono" -> ResourcesCompat.getFont(context, R.font.space_mono_regular)
                     "archivo_black" -> ResourcesCompat.getFont(context, R.font.archivo_black_regular)
-                    "dancing_script" -> ResourcesCompat.getFont(context, R.font.dancing_script_regular)
                     "serif" -> Typeface.SERIF
                     "monospace" -> Typeface.MONOSPACE
                     "cursive" -> Typeface.create("cursive", Typeface.NORMAL)
                     "condensed" -> Typeface.create("sans-serif-condensed", Typeface.NORMAL)
                     else -> key?.let(modernSystemTypefaceNames::get)
                             ?.let { Typeface.create(it, Typeface.NORMAL) }
+                            ?: key?.let(FetchedFonts::typeface)
                             ?: ResourcesCompat.getFont(context, R.font.google_sans_regular)
                 } ?: Typeface.DEFAULT
 

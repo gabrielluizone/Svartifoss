@@ -3,6 +3,7 @@ package com.svartifoss.snfell.watch.theme
 import android.content.SharedPreferences
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
+import com.svartifoss.snfell.common.CatalogFontContract
 import com.svartifoss.snfell.common.WatchTypography
 import com.svartifoss.snfell.watch.view.face.NowPlayingFaceState
 import java.lang.reflect.Proxy
@@ -122,18 +123,11 @@ class WatchFontTest {
         assertEquals(SpecialEliteFamily, watchFontFamily("typewriter"))
         assertEquals(SpecialEliteFamily, watchFontFamily("love_letter"))
         assertEquals(InterFamily, watchFontFamily("inter"))
-        assertEquals(AtkinsonHyperlegibleFamily, watchFontFamily("atkinson_hyperlegible"))
-        assertEquals(RubikFamily, watchFontFamily("rubik"))
-        assertEquals(BarlowCondensedFamily, watchFontFamily("barlow_condensed"))
-        assertEquals(OswaldFamily, watchFontFamily("oswald"))
-        listOf("dm_sans", "manrope", "exo_2", "oxanium").forEach { key ->
-            assertNotEquals(GoogleSansFamily, watchFontFamily(key))
-        }
-        assertEquals(LoraFamily, watchFontFamily("lora"))
-        assertEquals(FrauncesFamily, watchFontFamily("fraunces"))
-        assertEquals(SpaceMonoFamily, watchFontFamily("space_mono"))
         assertEquals(ArchivoBlackFamily, watchFontFamily("archivo_black"))
-        assertEquals(DancingScriptFamily, watchFontFamily("dancing_script"))
+        // Every family this app says it carries is really wired, not falling back.
+        (CatalogFontContract.ON_WATCH - "google_sans").forEach { key ->
+            assertNotEquals(key, GoogleSansFamily, watchFontFamily(key))
+        }
 
         // "roboto"/"serif"/"monospace"/"cursive" resolve to the platform's built-in families -
         // just assert they differ from the app's own bundled families and from each other's
@@ -150,5 +144,7 @@ class WatchFontTest {
     fun unknownOrMissingValueFallsBackToGoogleSans() {
         assertEquals(GoogleSansFamily, watchFontFamily(null))
         assertEquals(GoogleSansFamily, watchFontFamily("nonsense"))
+        // One of the picker's, before the phone sent it.
+        assertEquals(GoogleSansFamily, watchFontFamily("oswald"))
     }
 }

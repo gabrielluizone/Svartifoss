@@ -14,6 +14,7 @@ import com.svartifoss.snfell.WearMusicCenter
 import com.svartifoss.snfell.common.CommPaths
 import com.svartifoss.snfell.common.buttonconfig.ButtonInfo
 import com.svartifoss.snfell.proto.WatchActions
+import com.svartifoss.snfell.view.settings.CatalogFontSender
 import timber.log.Timber
 
 /** Process-owned so listener races and service recreation share the same delivery history. */
@@ -31,6 +32,10 @@ internal object WatchCommandDelivery {
         // service, which listing a playlist has no use for (see ShortcutTracksResponder).
         if (event.path == CommPaths.MESSAGE_REQUEST_SHORTCUT_TRACKS) {
             ShortcutTracksResponder.receive(context.applicationContext, event)
+            return
+        }
+        if (event.path == CommPaths.MESSAGE_REQUEST_CATALOG_FONTS) {
+            CatalogFontSender.receive(context.applicationContext, event)
             return
         }
         val command = WatchCommand(event.sourceNodeId, event.requestId, event.path,

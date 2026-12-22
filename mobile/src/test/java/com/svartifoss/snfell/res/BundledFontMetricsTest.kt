@@ -269,7 +269,10 @@ class BundledFontMetricsTest {
     @Test
     fun `both modules ship the same file for every corrected font`() {
         corrected.keys.forEach { name ->
-            val (mobile, wear) = fontCopies(name)
+            val copies = fontCopies(name)
+            // Only on the phone: the watch gets this very file from it.
+            val wear = copies.getOrNull(1) ?: return@forEach
+            val mobile = copies.first()
             assertArrayEquals(
                     "${mobile.path} and ${wear.path} differ. Both must be the same file: the " +
                             "phone preview loads one and the watch loads the other.",
@@ -339,12 +342,13 @@ class BundledFontMetricsTest {
     private fun ByteArray.int32(at: Int): Int =
             (uint16(at) shl 16) or uint16(at + 2)
 
-    private fun fontCopies(name: String): List<File> = listOf(
-            resolve("mobile", name),
+    /** The watch app carries only some of the families (`CatalogFontContract.ON_WATCH`). */
+    private fun fontCopies(name: String): List<File> = listOfNotNull(
+            requireNotNull(resolve("mobile", name)) { "missing phone font: $name" },
             resolve("wear", name))
 
-    private fun resolve(module: String, name: String): File = listOf(
+    private fun resolve(module: String, name: String): File? = listOf(
             File("../$module/src/main/res/font/$name"),
             File("$module/src/main/res/font/$name"))
-            .first(File::isFile)
+            .firstOrNull(File::isFile)
 }

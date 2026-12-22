@@ -6,8 +6,10 @@ import com.svartifoss.snfell.BuildConfig
 import com.svartifoss.snfell.common.LauncherIconController
 import com.svartifoss.snfell.common.MiscPreferences
 import com.svartifoss.snfell.common.MatejdroArtistAutosizeMigration
+import com.svartifoss.snfell.watch.communication.CatalogFontReceiver
 import com.svartifoss.snfell.watch.communication.PreferencesReceiver
 import com.svartifoss.snfell.watch.config.PreferencesBus
+import com.svartifoss.snfell.watch.theme.FetchedFonts
 import com.svartifoss.snfell.watch.theme.UserFont
 import com.matejdro.wearutils.logging.FileLogger
 import com.svartifoss.snfell.common.logging.ReleaseLogcatTree
@@ -52,6 +54,7 @@ class WearMusicCenter : android.app.Application() {
         // imported typeface is unreachable until this holder has one. A face composed before this
         // ran would silently fall back to the default family.
         UserFont.initialize(this)
+        FetchedFonts.initialize(this)
 
         val preferences = PreferenceManager.getDefaultSharedPreferences(this)
         LauncherIconController.apply(
@@ -65,8 +68,16 @@ class WearMusicCenter : android.app.Application() {
         PreferencesBus.value = preferences
 
         // Only does something on a watch that has never received the phone's settings.
-        CoroutineScope(SupervisorJob() + Dispatchers.Default).launch {
+        val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
+        scope.launch {
             PreferencesReceiver.applyStoredIfNeverSynced(this@WearMusicCenter)
+        }
+
+        PreferencesBus.observeForever { CatalogFontReceiver.fetchMissing(this) }
+        scope.launch {
+            FrontActivity.anyVisible.collect { visible ->
+                if (visible) CatalogFontReceiver.fetchMissing(this@WearMusicCenter)
+            }
         }
     }
 }

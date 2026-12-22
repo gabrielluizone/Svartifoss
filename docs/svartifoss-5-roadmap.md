@@ -71,7 +71,7 @@ Order is by what the person installing the app gains, then by risk.
 
 | # | Work | Status |
 | --- | --- | --- |
-| D1 | About 12 font families on the watch, the rest sent by the phone when a theme uses them | to do |
+| D1 | About 12 font families on the watch, the rest sent by the phone when a theme uses them | done, not seen between two devices |
 | D2 | A Baseline Profile of the app itself (needs a device run) | to do |
 
 ### E. Larger pieces
@@ -161,7 +161,7 @@ What earlier investigations measured still holds: CPU during playback was 0.4% o
 | Watch APK | 47.65 MB | 42.81 MB (90%) |
 | Phone APK | 59.21 MB | 42.81 MB (72%) |
 
-125 font files, stored uncompressed on purpose (see `memory-investigation.md`). The ten largest are 19.4 MB. In the Play bundles they are 20.72 MB compressed of 28.70 MB (watch) and 36.28 MB (phone). Only one imported font can travel to the watch today (`UserFontContract`, 2 MB cap), and that path is the starting point for D1.
+125 font files, stored uncompressed on purpose (see `memory-investigation.md`). The ten largest are 19.4 MB. In the Play bundles they are 20.72 MB compressed of 28.70 MB (watch) and 36.28 MB (phone). Only one imported font can travel to the watch today (`UserFontContract`, 2 MB cap), and D1 followed that path. The watch now carries 19 families in 22 files, 11.77 MB: the ones the shipped layouts use and a few common choices (`CatalogFontContract.ON_WATCH`). It asks the phone for any other family its settings name and draws Google Sans until the file arrives. That takes 31 MB off the installed watch app. The artifact sizes above were not measured again.
 
 Only library rules are in the shipped baseline profile (9.8 KB on the watch, 3.5 KB on the phone).
 

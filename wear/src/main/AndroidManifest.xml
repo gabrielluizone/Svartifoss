@@ -198,6 +198,20 @@
             </intent-filter>
         </service>
 
+        <!-- Font families of the picker that this app does not carry, sent on request. -->
+        <service
+            android:name=".watch.communication.CatalogFontReceiver"
+            android:exported="true"
+            tools:ignore="ExportedService">
+            <intent-filter>
+                <action android:name="com.google.android.gms.wearable.DATA_CHANGED" />
+                <data
+                    android:host="*"
+                    android:pathPrefix="/CatalogFont"
+                    android:scheme="wear" />
+            </intent-filter>
+        </service>
+
         <!-- Keeps the complication/Tile fresh independently of WatchMusicService's lifecycle -
              see the class kdoc. Path must match CommPaths.DATA_MUSIC_STATE. -->
         <service

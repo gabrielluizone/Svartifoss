@@ -85,19 +85,22 @@ class BundledFontLicenseTest {
                     resolve("mobile/src/main/assets/licenses/fonts/$key/OFL.txt")
             val wearPackagedLicense = resolve("wear/src/main/assets/licenses/fonts/$key/OFL.txt")
             assertTrue("missing phone font: $mobile", mobile.isFile)
-            assertTrue("missing Wear font: $wear", wear.isFile)
             assertTrue("missing license: $license", license.isFile)
             assertTrue("missing phone packaged license: $mobilePackagedLicense", mobilePackagedLicense.isFile)
-            assertTrue("missing Wear packaged license: $wearPackagedLicense", wearPackagedLicense.isFile)
-            assertArrayEquals(
-                    "phone and Wear copies differ for $key",
-                    mobile.readBytes(), wear.readBytes())
             assertArrayEquals(
                     "phone packaged license differs from the source license for $key",
                     license.readBytes(), mobilePackagedLicense.readBytes())
-            assertArrayEquals(
-                    "Wear packaged license differs from the source license for $key",
-                    license.readBytes(), wearPackagedLicense.readBytes())
+            // The watch app carries a few of these; the rest reach it from the phone.
+            assertTrue("$key: the watch's font and its license go together",
+                    wear.isFile == wearPackagedLicense.isFile)
+            if (wear.isFile) {
+                assertArrayEquals(
+                        "phone and Wear copies differ for $key",
+                        mobile.readBytes(), wear.readBytes())
+                assertArrayEquals(
+                        "Wear packaged license differs from the source license for $key",
+                        license.readBytes(), wearPackagedLicense.readBytes())
+            }
             assertTrue(
                     "$license is not the SIL Open Font License 1.1",
                     license.readText().contains("SIL Open Font License, Version 1.1"))
