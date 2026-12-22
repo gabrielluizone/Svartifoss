@@ -1,148 +1,134 @@
-# TicWatch double pinch investigation
+# Double pinch
 
-## Cause and input selection
+How the watch notices a double pinch, when it listens, what a pinch does, and what is known about how well it works. The first part describes the code as it is. The second is the evidence behind it, with dates. Nothing here is a published Mobvoi contract, and nothing here measures accuracy on a real wrist beyond the small September probe.
 
-The original player subscribed only through Wear SDK `GestureInputManager`, introduced with
-the API 36.1 gesture feature. TicWatch Pro 5 running Wear OS 4 / Android 13 (API 33) cannot use
-that path. Physical support for a pinch gesture does not imply support for this public API.
+## How it works
 
-On the tested Pro 5, firmware `TMDB.240925.002`, an ordinary app can register for the vendor
-sensor `mobvoi_pinch` (vendor `mobvoi`, type `33171134`, on-change). Both wakeup and non-wakeup
-variants delivered the same event timestamp. Payloads associated with guided double pinches
-had `values[0] == 2`; this is handled as one completed gesture, not two events to combine.
-The payload interpretation is empirical, not a published Mobvoi API contract.
+### Three detectors
 
-In native mode (the default), the controller prefers a supported public Wear input, otherwise this vendor sensor. It chooses
-only one sensor, preferring non-wakeup, and uses the same delivery request as the diagnostic
-app (`SENSOR_DELAY_FASTEST`). This parameter does not tune recognition sensitivity.
-The native path uses no app-owned accelerometer/gyroscope classifier. The optional experimental
-path below uses these sensors only in the interactive player or calibration screen. Neither path
-adds a background service or sensor permission.
-
-## Physical observations
-
-Local diagnostic capture: `20260911-232524`, guided probe version 2. Each completed run had
-eight attempts, with a 1.8-second gesture window and a 2.2-second rest between attempts.
-Counts below assign sensor events by their receipt time to the gesture windows; they do not
-independently establish what movement occurred on the wrist.
-
-| Guided instruction | Windows with a native detection | Detections outside gesture windows |
+| Detector | What it is | Where it can listen |
 | --- | --- | --- |
-| Natural double pinch, first complete run | 5/8 | 0 |
-| Natural double pinch, second complete run | 5/8 | 0 |
-| More deliberate double pinch | 8/8 | 0 |
-| Move the arm without pinching | 1/8 | 0 |
+| `SENSOR` | Mobvoi's own `mobvoi_pinch` sensor, on TicWatch | On any screen, and with the screen off through its wake-up variant |
+| `WINDOW` | The public Wear OS gesture (`GestureInputManager`, Wear SDK API 36.1), on the Pixel Watches that have it | Only while one of the app's windows is in front |
+| `MOTION` | The app's own detector on the accelerometer and gyroscope, after a calibration | Only on the app's screens, with the watch awake |
 
-Incomplete runs are excluded. All events had value `2`, with no repeated timestamps when only
-the non-wakeup variant was subscribed. The negative run contains a possible false positive.
-These small samples establish usable native detections, not general accuracy or a sensitivity
-improvement. The user reported that the final guided test felt satisfactory. No documented
-Mobvoi sensitivity control was found.
+`MOTION` stops at the app's screens because a finger on the glass shakes the wrist the way a pinch does. On its own screens the app hears about every touch, button and turn of the crown, and `PinchInteractionGuard` ignores this detector for 800 ms after one. Nothing reports touches on the watch face or in other apps.
 
-## Integration and validation boundary
+`PinchInputs` says which of them this watch has. The public gesture is preferred over the vendor sensor, and a watch uses only one of the two. Types of the Wear SDK stay behind an API check, since a watch without the 36.1 feature must never load them. `WatchInfo.handGesture` tells the phone the result; `READY` means that there is something to listen to, not that it recognises well.
 
-The player listens only with an assigned action in the current playback config, while resumed, focused, attached and outside ambient mode. Leaving the player or entering AOD unregisters the sensor; queued callbacks from the old subscription cannot dispatch. A process-owned timestamp filter suppresses already consumed events across pauses and Activity recreation. It does not persist across process death/reboot. Whether this firmware replays old events into a new process has not been established; discarding the first event unconditionally would lose a real gesture. Revised 2026-09-19: the Android contract for on-change sensors reports the current value on activation, so an event arriving within 300 ms of registration (`REPLAY_WINDOW_MS`, app clock only) is treated as that replay - it seeds the watermark and is not dispatched. A real double pinch that soon after the player takes focus is not a realistic gesture.
+### The two settings
 
-The existing playing/stopped configurations, pseudo-button code and capability wire values are unchanged. The Controls row was archived until 2026-09-19; it is now public, marked BETA. Availability READY means a supported input was found; subscription failures and missed detections remain possible and are logged.
+Both are global, chosen in **Pinch settings** on the phone and synced to the watch.
 
-The user subsequently confirmed playback control in Svartifoss, but reported intermittent misses
-even with an active screen. There is no new device log for these misses. When testing, check Play/Pause with both configurations assigned, absence of
-actions in AOD/menu/queue/home, and successful resubscription on return. Logs distinguish
-`listening to Mobvoi sensor`, `Mobvoi double pinch received`, `configured player action dispatched`
-and `player subscription stopped`. Verify actual phone playback as well as a dispatched command.
+- **Mode** (`wear_hand_gesture_mode`): `native`, the watch's own detector and the default; `experimental`, the calibrated one instead; `combined`, both, where the first to notice the pinch runs the action. `PinchMerger` drops a report of the other detector within 900 ms, because it is the same pinch. A mode that needs a calibration and has none keeps the watch's own detector.
+- **Where it works** (`wear_pinch_scope`): `player`; `screen`, any screen of the watch and the default; `always`, with the screen off too. Only `SENSOR` can do more than the app's own screens, so the last two differ from each other only on a TicWatch.
 
-Samsung/Galaxy gesture integration is deferred; these Mobvoi observations do not establish it.
+A watch app from before 5.0 reads `combined` as `native` and does not know the scope.
 
-Validation of the initial native integration on 2026-09-12 with JDK 21:
+### Listening and counting
 
-- `./gradlew :wear:testGithubDebugUnitTest :wear:assembleGithubDebug`: passed, 178 watch tests,
-  including nine new event-filter regression tests.
-- `./gradlew test :wear:assembleGithubDebug`: passed on the initial native code across all current
-  module/flavor variants (3,500 test executions, no failures or skips).
-- Generated `wear/build/outputs/apk/github/debug/wear-github-debug.apk`; APK signature verified.
+`PinchGestures` owns every subscription. It lives as long as `WatchMusicService`, that is while a screen of the app is open, music plays or a track is paused, because Android only delivers sensor events to an app in the background through a foreground service. `PinchListening` (pure, tested) answers two separate questions:
 
-## Optional experimental detector and calibration
+- **Does a detector listen?** `SENSOR` listens from the moment the screen turns on until it turns off, whatever is in front. Each registration restarts the recognition inside the watch, so registering it only when the player appears probably loses the pinch the wrist was raised for. `WINDOW` and `MOTION` listen only where they count.
+- **Does this pinch count?** Asked again for each pinch, from the scope and from what is in front at that moment.
 
-At the user's request, the action window now offers **Pinch settings**. Native remains the default.
-The phone dialog uses the live app accent and separates detector selection, calibration and
-sensitivity. Timing controls expand under **More adjustments**. Native mode hides the controls
-that do not apply to it. Content scrolls within the available window height while Save/Cancel
-remain visible, and action labels can wrap instead of being truncated. EN and pt-BR gesture
-instructions are deliberately short; the Controls section still reports input availability.
-Experimental mode uses gravity-removed acceleration plus a gyro rotation gate, two distinct
-impulses, hysteresis, a 120 ms minimum impulse separation and a configurable command cooldown.
-It runs instead of the native sensor, never alongside it. It requires a validated calibration.
-The IMU reader requests 50 Hz, discards stale gyro input, and resets after gaps; the filter has a
-400 ms warmup. Raising the sampling request does not establish better physical recognition.
+Nothing listens without an action assigned to the double pinch, and nothing counts while the calibration screen is open.
 
-The controls are global input preferences shared by playing/stopped assignments:
+On an on-change sensor Android delivers the current value when it is switched on, which here can be the last pinch once more. `MobvoiPinchEventFilter` refuses a pinch that happened less than 300 ms after the sensor was switched on, or before it, judged by the event's own time. Mobvoi's sensors count time as `SystemClock.elapsedRealtimeNanos` does (seen on another sensor of the same hub). If the times make no sense, only what arrives in the first two seconds is at risk.
 
-| Control | Default | Range | Meaning |
+### What a pinch runs
+
+With the player in front, the player runs its action, exactly as for any other control. Anywhere else `PinchCommand` decides from the same configuration: the phone is asked to run the action, volume and streaming shortcuts take the routes the watch uses for them, and an action that opens a screen on the watch does nothing, because Android does not let an app open a screen over another one. The watch vibrates only when something ran.
+
+With the screen off, a 5 second wake lock covers the message to the phone.
+
+### The calibrated detector
+
+`ExperimentalPinchDetector` (common, pure) looks for two short knocks of the size this wrist's own taps have, close together and with quiet around them.
+
+1. **Filter.** Two high-pass stages per axis on both sensors take the arm out. The cut-off is 4, 6 or 9 Hz, chosen by the calibration, and the coefficients come from the real time between samples.
+2. **Score.** Both sensors, each divided by the size of a calibrated tap and weighted by how clearly it showed the taps. When the taps push the watch along one line, only the part along that line counts. The score is smoothed over three samples, so a tap that rings stays one pulse.
+3. **Line.** The calibrated threshold divided by the sensitivity, never below twice the resting noise, and at least 2.2 times the usual level of the last second.
+4. **Pair.** Two pulses of at most 260 ms, at least 120 ms and at most the "time between pinches" apart, neither more than four times the other, whose sizes together reach the line, with nothing comparable shortly before the first or after the second. That last wait is why a detection comes 150 to 350 ms late.
+5. **Moving arm.** No pulse counts while the arm is carried about or keeps turning. This gives up pinches made while walking, on purpose: a variant without this rule recognised a third to half of them in simulation and fired 1.5 to 6 times a minute.
+
+`PinchCalibrationFitter` learns the tap's size, direction and weight from the recording, runs the detector over it with every candidate threshold, and keeps those that recognise at least two thirds of the attempts and never fire during rest or arm movement. It takes a value towards the sensitive end of the widest usable range, because people pinch harder in a test than in daily use. A refusal says which part of the recording was not usable and how many taps each attempt held.
+
+### Calibrating and testing
+
+**Pinch settings** on the phone opens the screen on the watch (`/IdleMessages/OpenPinchCalibration`). Svartifoss has to be open there, because the system can refuse a screen opened from the background. The recording is a countdown, 4 s of rest, six attempts of 3 s with 2 s between them, and 6 s of arm movement (`PinchCalibrationTimeline`). Raw samples stay in memory. If the screen turns off during the arm movement with about two seconds of it recorded, the recording is used, since that part is what makes Wear OS think the wrist was lowered.
+
+**Test without actions** counts for 20 seconds without running anything. It counts the watch's own detector, the calibrated one, or both side by side, and works without a calibration. It is the quickest way to find out which detector suits a wrist.
+
+Saving sends the profile to the phone (`pinch_calibration.proto`) and waits for it to come back with the same id. The phone stores it before the music command inbox sees anything, so saving never starts the music service. Profiles are version 2. One saved for the first detector reads as no calibration, and the phone says that a new one is needed.
+
+`PinchPreferences` reads the numeric settings as text or as whole numbers, because calibration builds of September 2026 stored numbers and `Preferences.getInt` crashes on them.
+
+### Trying it without a wrist
+
+Debug builds have a receiver that only the shell can reach:
+
+```sh
+adb shell am broadcast -n com.svartifoss.snfell/.watch.debug.SimulatedPinchReceiver --es detector sensor
+```
+
+It enters where a detector reports a pinch, so everything after that is real: whether it counts on this screen, what it runs, and the message to the phone. `--es detector` also takes `window` and `motion`. Every step of the real path is logged with `Double pinch:` in front, including each value of the Mobvoi sensor with its age and the time since it was switched on.
+
+## Evidence
+
+### The TicWatch Pro 5 sensor (September and November 2026)
+
+Wear OS 4, API 33, firmware `TMDB.240925.002`. That watch cannot use the public gesture, which arrived with API 36.1.
+
+- An ordinary app can register for `mobvoi_pinch` (vendor `mobvoi`, type `33171134`, on-change). There is a wake-up and a non-wake-up variant; both delivered the same event times, so the app subscribes to one.
+- Guided double pinches produced `values[0] == 2`, one event per gesture. It is one completed double pinch, not half of one.
+- The accelerometer and gyroscope deliver at most 52 Hz (`dumpsys sensorservice`), so the permission for faster sampling would bring nothing.
+- No sensitivity setting of Mobvoi's detector was found.
+
+A guided probe on 2026-09-11 made eight attempts per run, each with a window of 1.8 s. Events were assigned to the windows by arrival, which does not prove what the hand did.
+
+| Instruction | Windows with a detection | Detections outside the windows |
+| --- | --- | --- |
+| Natural double pinch, first run | 5 of 8 | 0 |
+| Natural double pinch, second run | 5 of 8 | 0 |
+| Deliberate double pinch | 8 of 8 | 0 |
+| Move the arm without pinching | 1 of 8 | 0 |
+
+So the watch's own detector misses some natural pinches, and once took an arm movement for one. The samples are too small for a rate.
+
+### Why it only worked in perfect conditions (November 2026)
+
+Read from the code and from the log of a watch that was charging, not from pinches:
+
+1. The sensor was switched on and off with every change of focus, screen and ambient mode of the player, often for a few seconds at a time. Recognition starts over each time.
+2. Any event in the first 300 ms after that was discarded, a real pinch too.
+3. It worked nowhere but on the open player.
+4. The first calibrated detector let slow arm movement through its filter, rejected pinches made with a wrist that was not rigid, and had no rule for quiet around the pair.
+
+### The calibrated detector in simulation
+
+A Python prototype ran both versions on synthetic wrists at 52 Hz, six per strength, with the calibration made holding the wrist up. The amplitudes in the generator are assumptions, so only the comparison between the two means anything. The Kotlin version gave the same profiles and the same detections as the prototype on the six wrists it was compared on.
+
+| | First detector | Current, firm pinches | Current, medium pinches |
 | --- | --- | --- | --- |
-| Sensitivity | 100% | 50–200% | Scales the calibrated acceleration threshold, above a noise guard |
-| Time between pinches | 800 ms | 250–1500 ms | Maximum separation of two distinct impulses |
-| Time between commands | 1000 ms | 250–3000 ms | Suppresses further pairs after one detection |
+| Calibration succeeds | 0 of 6 at every strength | 6 of 6 | 5 of 6 |
+| Recognised with the forearm resting, at 1.0, 0.7 and 0.5 of the calibration strength | none | 0.93, 0.94, 0.64 | 0.93, 0.52, 0.08 |
+| Recognised holding the wrist up, at 1.0 and 0.7 | none | 0.96, 0.96 | 0.88, 0.53 |
+| Recognised while walking or shifting the arm | none | about 0 | about 0 |
+| False detections per minute: still, held up, shifting, gesturing, jerks, walking, typing | none | 0 | 0 |
+| False detections per minute: repeated single taps, triple taps | none | 0.5, 3.2 | 0.2, 4.0 |
 
-These five `MiscPreferences` keys (`wear_hand_gesture_mode`, `wear_pinch_sensitivity`, `wear_pinch_max_gap`, `wear_pinch_cooldown`, `wear_pinch_calibration`) are global and EXPORTABLE, not face-scoped. There is no migration: absent mode is native, absent profile is uncalibrated. A user may save experimental without a profile (revised 2026-09-19: refusing it made Save look dead). The watch starts no detector until a valid profile exists and starts it on its own once one is saved; it also rejects an invalid/missing profile, including one arriving from a backup.
+Weak pinches fail the calibration: at 52 Hz they do not stand out from tremor and sensor noise.
 
-**Calibrate on watch** sends `/IdleMessages/OpenPinchCalibration` to the reachable watch. Keep Svartifoss open on the watch when requesting this; the OS can refuse background activity launches. The watch collects a countdown/warmup, 4 seconds of rest, six 3-second double-pinch windows separated by 2-second rests, then a 2-second transition and 6 seconds of arm movement without pinching (`PinchCalibrationTimeline`, shared by the sample filing and the screen). Raw samples remain only in memory. Pausing, losing focus or leaving display state ON interrupts capture - except that an interruption during the movement step, with at least ~2 s of movement recorded, fits what was captured, because that step is the one that makes Wear OS decide the wrist was lowered. KEEP_SCREEN_ON is cleared when capture finishes or stops. There are no music commands or vibrations during calibration or the 20-second test screen.
+### Still unknown
 
-The fitter uses rest noise, a robust trial peak and pulse rotation. It rejects incomplete, corrupt or inseparable data and checks for at least one detection in two thirds of the usable trial windows (never fewer than three); a trial broken by a sensor gap is dropped, not fatal. Negative motion is judged by running the detector over it: the first version refused a profile if any single movement sample passed the gyro and amplitude gates, which ordinary arm movement does constantly, so almost every real calibration failed (reported 2026-09-19). Now only detector firings during rest or movement count against a profile, and the fit searches a grid of thresholds (60% down to 30% of the median attempt peak, above the noise guard) and rotation limits instead of fixing the threshold at 60% - that peak is often the arm, not the fingers. Ringing within 120 ms of a rise now extends that pulse instead of cancelling it. A refusal names its reason on the watch, shows the recognised count and taps per attempt, and logs the numbers; the capture screen draws the live motion/rotation signal against the target line. This fit check reuses training examples; it is not an accuracy estimate. **Test without actions** counts detections on fresh movements for the user to compare before saving. Calibration always starts with standard detector timing/sensitivity; the test uses the currently saved phone settings.
+Only a wrist can answer these, and the constants above should be tuned again with the answers:
 
-Saving sends a bounded, validated `PinchCalibrationMessage` from `pinch_calibration.proto`,
-containing request ID and versioned profile. The phone persists it before echoing an ACK with
-the same ID/profile; the watch matches source node as well. Saving is handled before the music
-command inbox, so it cannot start playback or a foreground music service. A failed acknowledgement
-keeps the result available for retry; it does not report success. The existing preference
-coordinator then synchronizes the profile normally. No existing action/WatchInfo wire codes change.
-
-The new controls are translated into every supported locale (`pinch_settings.xml` on the phone, `pinch_calibration.xml` on the watch); the watch's calibration screen shrinks a long translation to fit its line instead of truncating it, down to a floor, and only then ellipsizes. Both phone and watch APKs must be updated with the same signing key. A different wrist, strap fit or watch needs a new calibration. Physical accuracy, battery cost and UI interaction of this experimental path still require the user's device test; no device connection is currently available. Similar arm motion can still be indistinguishable from a pinch. Galaxy support remains deferred.
-
-Validation of the experimental implementation on 2026-09-12 (JDK 21): affected common, watch
-and phone debug suites passed; `./gradlew test :wear:assembleGithubDebug :mobile:assembleGithubDebug`
-then passed with 3,552 executions across all variants, no failures or skips. The new tests cover
-22 filter/detector/fitter cases and four profile-transfer/default/sync-registry cases. These are
-automated tests, not a physical recognition benchmark. Both APK signatures were verified and
-share the same signing certificate. Test copies are in `build/pinch-calibration/`:
-`svartifoss-celular-calibracao.apk` and `svartifoss-relogio-calibracao.apk`.
-
-Phone UI revision: an external Robolectric/API 33 rendering harness checked the actual settings
-DialogFragment and the gesture-picker layout at 320/360 dp widths, EN/pt-BR, light/dark themes,
-and font scales 1.0/1.3 with a custom pink accent. Its checks cover text height and ellipsis,
-slider value/label baselines, footer bounds and minimum Save touch height. The picker uses a
-sample action label/icon to exercise the layout; it does not run the real action configuration.
-Fifteen renderings are saved in `build/pinch-calibration/ui-preview/`. This is simulated Android
-rendering, not a screenshot or gesture test from the user's phone/watch. The harness is outside
-the project source and adds no production dependency.
-
-After the UI revision, `./gradlew test :mobile:assembleGithubDebug` passed (3,552 test executions,
-no failures or skips). The phone-only update is `build/pinch-calibration/svartifoss-celular-interface.apk`
-(4.0 / 81); its signature matches the previous calibration APKs. The existing watch calibration
-APK remains compatible. The temporary render test is absent from the normal test output and APK.
-
-## Persisted settings crash (2026-09-16)
-
-Code inspection found a reproducible preference type mismatch: `PinchSettingsDialog` saved
-sensitivity, gap and cooldown with `SharedPreferences.Editor.putInt`, but the phone dialog,
-watch player controller and calibration test read them through `Preferences.getInt`, which
-actually calls `SharedPreferences.getString`. Once saved and synced, these values cause a
-`ClassCastException`, including when reopening the player even in native mode. Clearing app
-data removes the offending keys but a subsequent sync can restore them.
-
-`PinchPreferences` now reads both stored integers and strings, falls back for malformed values,
-and clamps detector limits. Saving uses the project's standard string representation. Both
-apps use this reader, so existing calibration and unrelated settings remain intact; no reset
-or eager migration is necessary, including with an older phone still syncing integer values.
-Regression tests exercise strict typed reads, old and mixed storage, save/read compatibility,
-normalization and preservation of the profile. This establishes the code defect, not a match
-to a captured crash from the user's watch; no device was connected during this investigation.
-
-Validation: JDK 21 affected debug suites passed, followed by
-`./gradlew test :wear:assembleGithubDebug :mobile:assembleGithubDebug` (successful).
-The five new preference regression cases passed. Both debug APK signatures were verified and
-match. Update copies are `build/pinch-calibration/svartifoss-celular-correcao-pinca.apk` and
-`build/pinch-calibration/svartifoss-relogio-correcao-pinca.apk`. Physical calibration and
-recognition still require testing on the watch.
+- How long the watch's own detector takes to recognise a pinch after it is switched on, and whether it repeats the last one.
+- Whether the calibrated detector recognises real pinches, and how often it fires in daily use.
+- What the sensor costs in battery with the screen on, and with the screen off through the wake-up variant.
+- Whether a Pixel Watch delivers the public gesture over the app's other screens as it does over the player.
+- Samsung's gestures. Nothing here applies to them.
 
 ## References
 

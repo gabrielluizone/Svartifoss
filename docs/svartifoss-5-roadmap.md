@@ -81,7 +81,7 @@ Order is by what the person installing the app gains, then by risk.
 | # | Work | Status |
 | --- | --- | --- |
 | E1 | "Check my music apps" screen (`streaming-app-interop.md`, 6.5) | done, not seen on a phone |
-| E2 | Double pinch redesign: where it listens, when it listens, and a new calibrated detector | in progress |
+| E2 | Double pinch redesign: where it listens, when it listens, and a new calibrated detector (`ticwatch-double-pinch.md`) | built, not tried on a wrist: recognition, the replay at switch-on and the battery cost are open. Ten minutes with the watch on and *Test on watch* answer the first |
 | E3 | Watch target API 36, with an ambient variant for every screen that stays visible | waiting for a Wear OS 6 watch or emulator: the change in behaviour exists only there, and the test watch runs Wear OS 4 |
 
 ### F. Before the launch

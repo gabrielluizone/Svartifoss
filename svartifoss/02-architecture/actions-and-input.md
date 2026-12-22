@@ -85,7 +85,7 @@ The watch probes platform/hardware/user-setting state and reports `UNSUPPORTED`,
 - `mobile/.../di/ActionHandlersModule.kt`
 - `wear/.../config/WatchActionConfigProvider.kt`
 - `wear/.../view/MainActivity.kt`
-- `wear/.../input/DoublePinchGestureController.kt`
+- `wear/.../input/PinchGestures.kt`, `PinchInputs.kt`, `PinchCommand.kt` and `common/.../PinchListening.kt`; design in `docs/ticwatch-double-pinch.md`
 
 ## Related notes
 

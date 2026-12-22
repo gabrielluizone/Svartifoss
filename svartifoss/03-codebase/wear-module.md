@@ -59,8 +59,9 @@ This is intentional incremental modernization. New isolated screens and face wor
 - `StemButtonsManager` for physical key sequences;
 - `RotaryEncoderHelper` and seek/volume policies;
 - visible mini buttons and quick-panel pseudo buttons;
-- center tap/double/long gestures;
-- `DoublePinchGestureController` on supported Wear OS/hardware.
+- center tap/double/long gestures.
+
+The double pinch is the exception: `PinchGestures` owns it for as long as `WatchMusicService` runs, so it also works outside the player. See `docs/ticwatch-double-pinch.md`.
 
 `ClaimedGestureHost` protects dispatch between Compose/child content and the outer detector. Right swipe is left for system dismiss.
 
