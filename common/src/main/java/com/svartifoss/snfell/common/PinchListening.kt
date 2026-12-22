@@ -1,5 +1,7 @@
 package com.svartifoss.snfell.common
 
+import com.svartifoss.snfell.common.buttonconfig.ButtonInfo
+
 /** Where a double pinch runs its action, chosen on the phone. */
 enum class PinchScope(val value: String) {
     /** Only over the open player. */
@@ -49,7 +51,13 @@ enum class PinchDetector {
      * [RestingPinchDetector], for a dark screen and an arm that hangs down. It is an option of its
      * own, because it is the one that costs battery all the time the screen is off.
      */
-    RESTING
+    RESTING,
+
+    /** Not a pinch at all: the movement of the second gesture, [ArmGesture]. */
+    ARM;
+
+    /** The control whose action a report of this detector runs. */
+    val button: ButtonInfo get() = if (this == ARM) ArmGesture.buttonInfo() else DoublePinchGesture.buttonInfo()
 }
 
 /** What the watch is showing, as far as this app can tell. */
@@ -81,25 +89,32 @@ data class PinchSurroundings(
  * raised for. It therefore stays on while the screen is on, and the scope is asked per pinch.
  */
 object PinchListening {
-    fun listens(detector: PinchDetector, scope: PinchScope, around: PinchSurroundings): Boolean {
+    /** [armDown]: the user also wants the gestures with the screen off and the arm down. */
+    fun listens(detector: PinchDetector, scope: PinchScope, around: PinchSurroundings,
+                armDown: Boolean): Boolean {
         if (around.front == PinchSurroundings.Front.CALIBRATION) return false
         return when (detector) {
             PinchDetector.SENSOR -> around.screenOn || scope == PinchScope.ALWAYS
             PinchDetector.WINDOW, PinchDetector.MOTION, PinchDetector.RESTING ->
-                counts(detector, scope, around)
+                counts(detector, scope, around, armDown)
+            // Like the sensor: raising the arm for it must not find it only just switched on.
+            PinchDetector.ARM -> around.screenOn || armDown
         }
     }
 
-    fun counts(detector: PinchDetector, scope: PinchScope, around: PinchSurroundings): Boolean {
+    fun counts(detector: PinchDetector, scope: PinchScope, around: PinchSurroundings,
+               armDown: Boolean): Boolean {
         if (around.front == PinchSurroundings.Front.CALIBRATION) return false
         // Whoever switched it on asked for exactly this, wherever the pinch works otherwise.
-        if (detector == PinchDetector.RESTING) return !around.screenOn
+        if (detector == PinchDetector.RESTING) return armDown && !around.screenOn
+        if (detector == PinchDetector.ARM && !around.screenOn) return armDown
         if (scope == PinchScope.PLAYER) {
             return around.inApp && around.front == PinchSurroundings.Front.PLAYER
         }
         return when (detector) {
             PinchDetector.SENSOR -> around.screenOn || scope == PinchScope.ALWAYS
             PinchDetector.WINDOW, PinchDetector.MOTION -> around.inApp
+            PinchDetector.ARM -> true
             PinchDetector.RESTING -> false
         }
     }

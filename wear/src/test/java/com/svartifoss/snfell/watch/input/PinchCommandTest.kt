@@ -1,5 +1,6 @@
 package com.svartifoss.snfell.watch.input
 
+import com.svartifoss.snfell.common.ArmGesture
 import com.svartifoss.snfell.common.DoublePinchGesture
 import com.svartifoss.snfell.common.SwipeGesture
 import com.svartifoss.snfell.common.actions.StandardActions
@@ -22,20 +23,34 @@ class PinchCommandTest {
             .apply { entries.forEach { addActions(it) } }
             .build()
 
+    private fun read(config: WatchActions) = PinchAssignment.from(config, DoublePinchGesture.buttonInfo())
+
+    @Test
+    fun `the pinch and the arm gesture each have their own action`() {
+        val both = config(
+                DoublePinchGesture.buttonInfo().buildProtoVersion().setActionKey(StandardActions.ACTION_PLAY_PAUSE),
+                ArmGesture.buttonInfo().buildProtoVersion().setActionKey(StandardActions.ACTION_SKIP_TO_NEXT))
+        assertEquals(StandardActions.ACTION_PLAY_PAUSE, read(both)?.actionKey)
+        assertEquals(StandardActions.ACTION_SKIP_TO_NEXT,
+                PinchAssignment.from(both, ArmGesture.buttonInfo())?.actionKey)
+        assertNull(PinchAssignment.from(config(DoublePinchGesture.buttonInfo().buildProtoVersion()
+                .setActionKey(StandardActions.ACTION_PLAY_PAUSE)), ArmGesture.buttonInfo()))
+    }
+
     @Test
     fun `the assignment is read from the entry of the pinch alone`() {
         val swipe = ButtonInfo(false, SwipeGesture.UP, GESTURE_SINGLE_TAP).buildProtoVersion()
                 .setActionKey(StandardActions.ACTION_SKIP_TO_NEXT)
         val pinch = DoublePinchGesture.buttonInfo().buildProtoVersion()
 
-        assertNull(PinchAssignment.from(config()))
-        assertNull(PinchAssignment.from(config(swipe)))
-        assertNull(PinchAssignment.from(config(swipe, pinch.clone())))
-        assertNull("None is stored like an action", PinchAssignment.from(
+        assertNull(read(config()))
+        assertNull(read(config(swipe)))
+        assertNull(read(config(swipe, pinch.clone())))
+        assertNull("None is stored like an action", read(
                 config(pinch.clone().setActionKey("com.svartifoss.snfell.actions.NullAction"))))
         assertEquals(
                 PinchAssignment(StandardActions.ACTION_PLAY_PAUSE, null, "Play", .05f),
-                PinchAssignment.from(config(swipe, pinch.clone()
+                read(config(swipe, pinch.clone()
                         .setActionKey(StandardActions.ACTION_PLAY_PAUSE).setActionTitle("Play"))))
     }
 

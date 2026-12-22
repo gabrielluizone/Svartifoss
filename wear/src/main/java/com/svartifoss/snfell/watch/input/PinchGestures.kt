@@ -16,6 +16,7 @@ import androidx.lifecycle.lifecycleScope
 import com.google.android.gms.wearable.DataItem
 import com.matejdro.wearutils.miscutils.VibratorCompat
 import com.matejdro.wearutils.preferences.definition.Preferences
+import com.svartifoss.snfell.common.ArmGesture
 import com.svartifoss.snfell.common.DoublePinchGesture
 import com.svartifoss.snfell.common.HandGestureAvailability
 import com.svartifoss.snfell.common.MiscPreferences
@@ -30,6 +31,7 @@ import com.svartifoss.snfell.common.PinchSurroundings
 import com.svartifoss.snfell.common.PinchSurroundings.Front
 import com.svartifoss.snfell.common.RestingPinchDetector
 import com.svartifoss.snfell.common.actions.StandardActions
+import com.svartifoss.snfell.common.buttonconfig.ButtonInfo
 import com.svartifoss.snfell.proto.ShortcutPlayMode
 import com.svartifoss.snfell.proto.WatchActions
 import com.svartifoss.snfell.watch.communication.PhoneAudioOutput
@@ -43,17 +45,17 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
 import timber.log.Timber
 
-/** The screen that runs the pinch's action itself, and so shows the result at once. */
+/** The screen that runs a gesture's action itself, and so shows the result at once. */
 interface PinchPlayer {
     /** The always-on display shows the player too, but nobody is using it. */
     val inAlwaysOnDisplay: Boolean
 
     /** False when there was nothing to run. */
-    fun runPinchAction(): Boolean
+    fun runGestureAction(button: ButtonInfo): Boolean
 }
 
 /**
- * The double pinch, on whatever the watch is showing.
+ * The double pinch, and the arm movement beside it, on whatever the watch is showing.
  *
  * It lives as long as `WatchMusicService`: while a screen of the app is open, music plays, or a
  * track is paused. That service is what lets an app in the background hear a sensor at all, and
@@ -110,6 +112,10 @@ object PinchGestures {
             private val service: LifecycleService,
             private val phone: PhoneConnection
     ) {
+        private class Assignments(val pinch: PinchAssignment? = null, val arm: PinchAssignment? = null) {
+            fun of(detector: PinchDetector) = if (detector == PinchDetector.ARM) arm else pinch
+        }
+
         /** Null [registration]: it could not start, and is not tried again until [key] changes. */
         private class Listening(val key: Any, val registration: PinchRegistration?)
 
@@ -120,8 +126,8 @@ object PinchGestures {
 
         private var options = PinchOptions.read(service)
         private var capability = PinchInputs.capability(service, options)
-        private var whilePlaying: PinchAssignment? = null
-        private var whileStopped: PinchAssignment? = null
+        private var whilePlaying = Assignments()
+        private var whileStopped = Assignments()
         private var musicPlaying = false
         private var stoppedAtMs: Long? = null
 
@@ -162,11 +168,11 @@ object PinchGestures {
             }
             PreferencesBus.observe(service, ::configure)
             phone.rawPlaybackConfig.observe(service) {
-                whilePlaying = assignmentIn(it)
+                whilePlaying = assignmentsIn(it)
                 refresh()
             }
             phone.rawStoppedConfig.observe(service) {
-                whileStopped = assignmentIn(it)
+                whileStopped = assignmentsIn(it)
                 refresh()
             }
             phone.musicState.observe(service) {
@@ -195,11 +201,14 @@ object PinchGestures {
             PinchDetector.entries.forEach(::close)
         }
 
-        private fun assignmentIn(config: DataItem?): PinchAssignment? = try {
-            config?.data?.let { PinchAssignment.from(WatchActions.parseFrom(it)) }
+        private fun assignmentsIn(config: DataItem?): Assignments = try {
+            config?.data?.let { WatchActions.parseFrom(it) }?.let {
+                Assignments(PinchAssignment.from(it, DoublePinchGesture.buttonInfo()),
+                        PinchAssignment.from(it, ArmGesture.buttonInfo()))
+            } ?: Assignments()
         } catch (e: Exception) {
             Timber.w(e, "Double pinch: could not read the controls")
-            null
+            Assignments()
         }
 
         private fun configure(preferences: SharedPreferences?) {
@@ -228,7 +237,8 @@ object PinchGestures {
             WatchInfoSender(service, true).sendWatchInfoToPhone()
         }
 
-        private fun currentAssignment() = if (musicPlaying) whilePlaying else whileStopped
+        private fun currentAssignment(detector: PinchDetector) =
+                (if (musicPlaying) whilePlaying else whileStopped).of(detector)
 
         /** Brings what is listening in line with what the watch is showing. */
         fun refresh() {
@@ -239,8 +249,8 @@ object PinchGestures {
                 if (screenOn) screenOnSinceMs = SystemClock.elapsedRealtime()
             }
             for (detector in PinchDetector.entries) {
-                val wanted = detector in capability.detectors && isAssigned(detector) &&
-                        PinchListening.listens(detector, options.scope, around)
+                val wanted = detector in capability.detectors && isAssigned(detector, around) &&
+                        PinchListening.listens(detector, options.scope, around, options.armDown)
                 val key = if (wanted) keyOf(detector) else null
                 if (key == listening[detector]?.key) continue
                 close(detector)
@@ -252,12 +262,14 @@ object PinchGestures {
          * The watch's sensor stays on when playback starts or stops, since switching it on again
          * restarts the recognition inside the watch. The other two only listen when they can act.
          */
-        private fun isAssigned(detector: PinchDetector): Boolean = when (detector) {
-            PinchDetector.SENSOR -> whilePlaying != null || whileStopped != null
-            PinchDetector.WINDOW, PinchDetector.MOTION -> currentAssignment() != null
+        private fun isAssigned(detector: PinchDetector, around: PinchSurroundings): Boolean = when (detector) {
+            PinchDetector.SENSOR -> whilePlaying.pinch != null || whileStopped.pinch != null
+            PinchDetector.WINDOW, PinchDetector.MOTION -> currentAssignment(detector) != null
             // Not while pinching on: the repeats are heard live, and each would come again here.
-            PinchDetector.RESTING -> currentAssignment() != null && repeating == null &&
+            PinchDetector.RESTING -> currentAssignment(detector) != null && repeating == null &&
                     playsOrJustStopped()
+            PinchDetector.ARM -> currentAssignment(detector) != null &&
+                    (around.screenOn || playsOrJustStopped())
         }
 
         /** A paused track can stay for hours, and this detector would run through all of them. */
@@ -271,6 +283,8 @@ object PinchGestures {
             PinchDetector.WINDOW -> focusView
             PinchDetector.MOTION -> options.calibration to options.settings
             PinchDetector.RESTING -> true
+            // Not the screen: the gesture itself often turns it on, and must not be cut in half.
+            PinchDetector.ARM -> options.armGesture to options.armDown
         }
 
         private fun open(detector: PinchDetector, key: Any) {
@@ -284,6 +298,8 @@ object PinchGestures {
                         PinchInputs.motion(service, it, options.settings, report)
                     }
                     PinchDetector.RESTING -> PinchInputs.resting(service, report)
+                    PinchDetector.ARM -> PinchInputs.arm(
+                            service, options.armGesture, screenOff = options.armDown, onGesture = report)
                 }
             } catch (e: Throwable) {
                 Timber.w(e, "Double pinch: could not start listening")
@@ -316,12 +332,12 @@ object PinchGestures {
             val now = SystemClock.elapsedRealtime()
             val around = surroundings()
             val refusal = when {
-                !PinchListening.counts(detector, options.scope, around) -> "not on this screen"
+                !PinchListening.counts(detector, options.scope, around, options.armDown) -> "not on this screen"
                 detector == PinchDetector.MOTION &&
                         !PinchInteractionGuard.allows(now, lastInteractionMs) -> "right after a touch"
                 detector == PinchDetector.SENSOR && around.screenOn &&
                         !PinchScreenOnGuard.allows(now, screenOnSinceMs) -> "the screen has just turned on"
-                lastRepeatMs.let { it != null && now - it < PinchRepeatDetector.SAME_PINCH_MS } ->
+                detector != PinchDetector.ARM && lastRepeatMs.let { it != null && now - it < PinchRepeatDetector.SAME_PINCH_MS } ->
                     "already ran as a repeat"
                 !merger.accept(detector, now) -> "already reported by the other detector"
                 else -> null
@@ -331,8 +347,8 @@ object PinchGestures {
                 return
             }
             // Read before running: the action itself can change what is assigned.
-            val assignment = currentAssignment()
-            if (!run(around)) {
+            val assignment = currentAssignment(detector)
+            if (!run(detector, around)) {
                 Timber.i("Double pinch: %s, with nothing to run here", detector)
                 return
             }
@@ -342,7 +358,8 @@ object PinchGestures {
             Timber.i("Double pinch: %s ran the assigned action", detector)
             buzz()
             quietly { listening[detector]?.registration?.notifyConsumed() }
-            if (assignment?.repeatable == true) startRepeating(detector, assignment) else stopRepeating()
+            // Moving the arm again is quick enough, and nothing like the taps the repeats hear.
+            if (detector != PinchDetector.ARM && assignment?.repeatable == true) startRepeating(detector, assignment) else stopRepeating()
         }
 
         private fun startRepeating(from: PinchDetector, assignment: PinchAssignment) {
@@ -367,8 +384,8 @@ object PinchGestures {
         private fun onRepeat() {
             val active = repeating ?: return
             val around = surroundings()
-            if (!PinchListening.counts(active.from, options.scope, around)) return stopRepeating()
-            if (!repeat(active.assignment, around)) return stopRepeating()
+            if (!PinchListening.counts(active.from, options.scope, around, options.armDown)) return stopRepeating()
+            if (!repeat(active.from, active.assignment, around)) return stopRepeating()
             lastRepeatMs = SystemClock.elapsedRealtime()
             if (!around.screenOn) awake?.acquire(SEND_AWAKE_MS)
             Timber.i("Double pinch: repeated")
@@ -380,8 +397,9 @@ object PinchGestures {
          * Many players report a pause for a moment at each skip, and the assignment for stopped
          * music, often "play", would then run instead. What was pinched for is what is repeated.
          */
-        private fun repeat(assignment: PinchAssignment, around: PinchSurroundings): Boolean {
-            if (currentAssignment() == assignment) return run(around)
+        private fun repeat(from: PinchDetector, assignment: PinchAssignment,
+                           around: PinchSurroundings): Boolean {
+            if (currentAssignment(from) == assignment) return run(from, around)
             when (assignment.actionKey) {
                 StandardActions.ACTION_SKIP_TO_NEXT -> send("the skip") { phone.sendSkipNext() }
                 StandardActions.ACTION_SKIP_TO_PREV -> send("the skip") { phone.sendSkipPrevious() }
@@ -390,15 +408,15 @@ object PinchGestures {
             return true
         }
 
-        private fun run(around: PinchSurroundings): Boolean {
+        private fun run(detector: PinchDetector, around: PinchSurroundings): Boolean {
             val player = FrontActivity.current() as? PinchPlayer
             if (player != null && around.screenOn && around.front == Front.PLAYER) {
-                return player.runPinchAction()
+                return player.runGestureAction(detector.button)
             }
-            when (val command = PinchCommand.of(currentAssignment() ?: return false)) {
+            when (val command = PinchCommand.of(currentAssignment(detector) ?: return false)) {
                 PinchCommand.OnlyInPlayer -> return false
                 PinchCommand.AskPhone -> send("the action") {
-                    phone.executeButtonAction(DoublePinchGesture.buttonInfo())
+                    phone.executeButtonAction(detector.button)
                 }
                 is PinchCommand.ChangeVolume -> {
                     val volume = phone.musicState.value?.data?.volume ?: return false

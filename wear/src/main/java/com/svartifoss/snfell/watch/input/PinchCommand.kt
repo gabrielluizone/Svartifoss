@@ -1,11 +1,10 @@
 package com.svartifoss.snfell.watch.input
 
-import com.svartifoss.snfell.common.DoublePinchGesture
 import com.svartifoss.snfell.common.actions.StandardActions
 import com.svartifoss.snfell.common.buttonconfig.ButtonInfo
 import com.svartifoss.snfell.proto.WatchActions
 
-/** The action a double pinch has in one of the two playback states, as the phone sent it. */
+/** The action a gesture has in one of the two playback states, as the phone sent it. */
 internal data class PinchAssignment(
         val actionKey: String,
         val remoteUri: String?,
@@ -31,9 +30,9 @@ internal data class PinchAssignment(
                 StandardActions.ACTION_VOLUME_UP,
                 StandardActions.ACTION_VOLUME_DOWN)
 
-        fun from(config: WatchActions): PinchAssignment? {
+        fun from(config: WatchActions, button: ButtonInfo): PinchAssignment? {
             val entry = config.actionsList
-                    .firstOrNull { ButtonInfo(it) == DoublePinchGesture.buttonInfo() } ?: return null
+                    .firstOrNull { ButtonInfo(it) == button } ?: return null
             if (entry.actionKey.isBlank() || entry.actionKey == NONE) return null
             return PinchAssignment(
                     entry.actionKey,

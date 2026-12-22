@@ -7,11 +7,13 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class PinchListeningTest {
-    private fun counts(detector: PinchDetector, scope: PinchScope, front: Front, screenOn: Boolean = true) =
-            PinchListening.counts(detector, scope, PinchSurroundings(screenOn, front))
+    private fun counts(detector: PinchDetector, scope: PinchScope, front: Front, screenOn: Boolean = true,
+                       armDown: Boolean = false) =
+            PinchListening.counts(detector, scope, PinchSurroundings(screenOn, front), armDown)
 
-    private fun listens(detector: PinchDetector, scope: PinchScope, front: Front, screenOn: Boolean = true) =
-            PinchListening.listens(detector, scope, PinchSurroundings(screenOn, front))
+    private fun listens(detector: PinchDetector, scope: PinchScope, front: Front, screenOn: Boolean = true,
+                        armDown: Boolean = false) =
+            PinchListening.listens(detector, scope, PinchSurroundings(screenOn, front), armDown)
 
     @Test
     fun `unknown values fall back to the defaults`() {
@@ -59,10 +61,25 @@ class PinchListeningTest {
     @Test
     fun `the arm-down detector listens with the screen off only, whatever the scope`() {
         for (scope in PinchScope.entries) for (front in listOf(Front.ELSEWHERE, Front.PLAYER, Front.OTHER_SCREEN)) {
-            assertTrue(listens(PinchDetector.RESTING, scope, front, screenOn = false))
-            assertTrue(counts(PinchDetector.RESTING, scope, front, screenOn = false))
-            assertFalse(listens(PinchDetector.RESTING, scope, front))
-            assertFalse("a touch can turn the screen on", counts(PinchDetector.RESTING, scope, front))
+            assertTrue(listens(PinchDetector.RESTING, scope, front, screenOn = false, armDown = true))
+            assertTrue(counts(PinchDetector.RESTING, scope, front, screenOn = false, armDown = true))
+            assertFalse(listens(PinchDetector.RESTING, scope, front, screenOn = false))
+            assertFalse(listens(PinchDetector.RESTING, scope, front, armDown = true))
+            assertFalse("a touch can turn the screen on",
+                    counts(PinchDetector.RESTING, scope, front, armDown = true))
+        }
+    }
+
+    @Test
+    fun `the arm gesture follows the scope, and needs the arm-down option with the screen off`() {
+        assertTrue(listens(PinchDetector.ARM, PinchScope.PLAYER, Front.ELSEWHERE))
+        assertFalse(counts(PinchDetector.ARM, PinchScope.PLAYER, Front.ELSEWHERE))
+        assertTrue(counts(PinchDetector.ARM, PinchScope.PLAYER, Front.PLAYER))
+        assertTrue(counts(PinchDetector.ARM, PinchScope.SCREEN, Front.ELSEWHERE))
+        for (scope in PinchScope.entries) {
+            assertFalse("the scope alone never pays for the gyroscope",
+                    listens(PinchDetector.ARM, scope, Front.ELSEWHERE, screenOn = false))
+            assertTrue(counts(PinchDetector.ARM, scope, Front.ELSEWHERE, screenOn = false, armDown = true))
         }
     }
 
@@ -71,7 +88,8 @@ class PinchListeningTest {
         for (detector in PinchDetector.entries) for (scope in PinchScope.entries) {
             assertFalse(listens(detector, scope, Front.CALIBRATION))
             assertFalse(counts(detector, scope, Front.CALIBRATION))
-            assertFalse(listens(detector, scope, Front.CALIBRATION, screenOn = false))
+            assertFalse(listens(detector, scope, Front.CALIBRATION, screenOn = false, armDown = true))
+            assertFalse(counts(detector, scope, Front.CALIBRATION, screenOn = false, armDown = true))
         }
     }
 

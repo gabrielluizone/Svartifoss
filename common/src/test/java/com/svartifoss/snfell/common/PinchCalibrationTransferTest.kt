@@ -33,7 +33,7 @@ class PinchCalibrationTransferTest {
 
     @Test fun `experimental controls and profile are exported global input preferences`() {
         val definitions = listOf(MiscPreferences.WEAR_HAND_GESTURE_MODE, MiscPreferences.WEAR_PINCH_SCOPE,
-                MiscPreferences.WEAR_PINCH_ARM_DOWN,
+                MiscPreferences.WEAR_PINCH_ARM_DOWN, MiscPreferences.WEAR_ARM_GESTURE,
                 MiscPreferences.WEAR_PINCH_SENSITIVITY, MiscPreferences.WEAR_PINCH_MAX_GAP,
                 MiscPreferences.WEAR_PINCH_COOLDOWN, MiscPreferences.WEAR_PINCH_CALIBRATION)
         definitions.forEach {

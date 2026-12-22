@@ -9,6 +9,7 @@ import com.google.wear.Sdk
 import com.google.wear.input.GestureEvent
 import com.google.wear.input.GestureInputManager
 import com.matejdro.wearutils.preferences.definition.Preferences
+import com.svartifoss.snfell.common.ArmGesture
 import com.svartifoss.snfell.common.ExperimentalPinchDetector
 import com.svartifoss.snfell.common.HandGestureAvailability
 import com.svartifoss.snfell.common.MiscPreferences
@@ -19,6 +20,7 @@ import com.svartifoss.snfell.common.PinchMode
 import com.svartifoss.snfell.common.PinchPreferences
 import com.svartifoss.snfell.common.PinchRepeatDetector
 import com.svartifoss.snfell.common.PinchScope
+import com.svartifoss.snfell.common.RestingPinchDetector
 import java.util.function.Consumer
 import timber.log.Timber
 
@@ -38,6 +40,7 @@ internal data class PinchOptions(
         val mode: PinchMode,
         val scope: PinchScope,
         val armDown: Boolean,
+        val armGesture: ArmGesture,
         val calibration: PinchCalibration?,
         val settings: PinchDetectorSettings
 ) {
@@ -46,6 +49,7 @@ internal data class PinchOptions(
                 PinchMode.parse(Preferences.getString(prefs, MiscPreferences.WEAR_HAND_GESTURE_MODE)),
                 PinchScope.parse(Preferences.getString(prefs, MiscPreferences.WEAR_PINCH_SCOPE)),
                 Preferences.getBoolean(prefs, MiscPreferences.WEAR_PINCH_ARM_DOWN),
+                ArmGesture.parse(Preferences.getString(prefs, MiscPreferences.WEAR_ARM_GESTURE)),
                 PinchCalibration.decode(
                         Preferences.getString(prefs, MiscPreferences.WEAR_PINCH_CALIBRATION)),
                 PinchPreferences.readSettings(prefs))
@@ -76,8 +80,12 @@ internal object PinchInputs {
 
     fun capability(context: Context, options: PinchOptions = PinchOptions.read(context)): PinchCapability {
         val chosen = chosenDetectors(context, options)
-        if (!options.armDown || !RestingPinchInput.isAvailable(context)) return chosen
-        return chosen.copy(detectors = chosen.detectors + PinchDetector.RESTING)
+        val more = buildSet {
+            if (options.armDown && BatchedMotionInput.canWake(context)) add(PinchDetector.RESTING)
+            // Every watch with the sensors can do this one, so it says nothing about the pinch.
+            add(PinchDetector.ARM)
+        }
+        return chosen.copy(detectors = chosen.detectors + more)
     }
 
     private fun chosenDetectors(context: Context, options: PinchOptions): PinchCapability {
@@ -149,8 +157,21 @@ internal object PinchInputs {
     }
 
     /** Goes on while the screen is off, and wakes the watch twice a second to do it. */
-    fun resting(context: Context, onPinch: () -> Unit): PinchRegistration? =
-            RestingPinchInput.register(context, onPinch)
+    fun resting(context: Context, onPinch: () -> Unit): PinchRegistration? {
+        val detector = RestingPinchDetector()
+        return BatchedMotionInput.register(context, gyroscope = false, screenOff = true) { t, x, y, z ->
+            if (detector.add(t, x, y, z)) onPinch()
+        }
+    }
+
+    /** [screenOff] keeps it going with the screen off, at the same cost as [resting]. */
+    fun arm(context: Context, gesture: ArmGesture, screenOff: Boolean,
+            onGesture: () -> Unit): PinchRegistration? {
+        val detector = gesture.detector()
+        return BatchedMotionInput.register(context, gesture.usesGyroscope, screenOff) { t, x, y, z ->
+            if (detector.add(t, x, y, z)) onGesture()
+        }
+    }
 
     /** Hears the pinches that follow one just recognised. Meant to run for seconds. */
     fun repeats(context: Context, onPinch: () -> Unit): PinchRegistration? {

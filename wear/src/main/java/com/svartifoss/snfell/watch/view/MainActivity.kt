@@ -98,7 +98,6 @@ import com.svartifoss.snfell.common.ActionsMode
 import com.svartifoss.snfell.common.logging.logSummary
 import com.svartifoss.snfell.common.AlbumFillSlot
 import com.svartifoss.snfell.common.CenterButton
-import com.svartifoss.snfell.common.DoublePinchGesture
 import com.svartifoss.snfell.common.AdaptiveTextContrast
 import com.svartifoss.snfell.common.color.BackdropBand
 import com.svartifoss.snfell.common.color.Legibility
@@ -1557,8 +1556,7 @@ class MainActivity : WearCompanionWatchActivity(),
 
     override val inAlwaysOnDisplay: Boolean get() = inAmbient
 
-    override fun runPinchAction(): Boolean =
-            viewModel.executeAction(DoublePinchGesture.buttonInfo())
+    override fun runGestureAction(button: ButtonInfo): Boolean = viewModel.executeAction(button)
 
     override fun onStop() {
         Wearable.getMessageClient(this).removeListener(previewListener)
