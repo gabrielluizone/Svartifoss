@@ -41,7 +41,7 @@ Order is by what the person installing the app gains, then by risk.
 | --- | --- | --- |
 | A1 | Online lookups off in the shipped defaults, kept out of the defaults exporter, and pinned by a test | done |
 | A2 | Tell the user where an online lookup would help and let them turn it on there (shortcut names and covers, track details) | done, not seen on a device |
-| A3 | Language splits off in both Play bundles, so the in-app language picker always finds its strings | to do |
+| A3 | Language splits off in both Play bundles, so the in-app language picker always finds its strings | done, not seen on a Play install |
 | A4 | Guide on the phone and first-run hints on the watch describe the mapping that ships | done, hints not seen on a watch |
 | A5 | No text under 10 sp on the watch, and mini buttons with a 48 dp touch target | to do |
 | A6 | Unit tests on GitHub for every push | to do |
@@ -139,7 +139,7 @@ The stepped bezel of the Galaxy Watch Classic models was found doing nothing unl
 
 ### Language on Play installs
 
-Both 4.4.4 bundles have an empty `SplitsConfig` (bundle), which means Play delivers only the device's languages. The app has its own picker with 45 languages, and the watch applies the choice with `createConfigurationContext` (`WatchLanguage.kt`). A language that is not one of the device's languages has no strings installed, so it falls back to English. Not seen on a device. Turning the split off costs at most 4.24 MB compressed on the phone and 0.58 MB on the watch.
+Both 4.4.4 bundles have an empty `SplitsConfig` (bundle), which means Play delivers only the device's languages. The app has its own picker with 45 languages, and the watch applies the choice with `createConfigurationContext` (`WatchLanguage.kt`). A language that is not one of the device's languages has no strings installed, so it falls back to English. Not seen on a device. Turning the split off costs at most 4.24 MB compressed on the phone and 0.58 MB on the watch. Fixed, see A3.
 
 ### Battery
 

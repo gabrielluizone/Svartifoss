@@ -65,6 +65,15 @@ android {
     androidResources {
         noCompress 'ttf', 'otf'
     }
+    // Every language goes to every device. By default Play delivers only the languages set on the
+    // device, but the app has a language picker of its own and the watch follows the phone's choice,
+    // so a language picked there and not in Android's settings would have no text installed and the
+    // watch would stay in English. Costs about half a megabyte. Pinned by LanguageSplitContractTest.
+    bundle {
+        language {
+            enableSplit = false
+        }
+    }
 
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_21

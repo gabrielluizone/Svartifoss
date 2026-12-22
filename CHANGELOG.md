@@ -12,6 +12,7 @@
 ### Fixed
 
 - **Losing the saved controls no longer resets your settings.** When Android could not read the controls after a system update, the app put every setting back to the factory ones. Now only the controls start over.
+- **Any language picked in the app works on Google Play installs.** Play installed only the languages set on the device, so another one picked under Settings → General → Language had no text and the phone or the watch stayed in English. Every language is now included.
 - **The bezel of Galaxy Watch Classic models changes the volume without any setup.** It did nothing until you gave both directions an action in Controls. Now it follows Settings → Behavior → Rotary crown / bezel until you do.
 - **New installs no longer look things up online by themselves.** From 4.0 to 4.4.4 a new install started with “Fetch shortcut names and artwork online” and “Look up track details online” switched on, although the privacy policy says both are off until you turn them on. If you installed one of those versions, check the two switches under Settings → Apps.
 - **Automatic text contrast is on for new installs too.** 4.4.2 turned it on by default, but a new install and “Reset this layout” still switched it off on most layouts.
