@@ -4214,18 +4214,19 @@ class MainActivity : WearCompanionWatchActivity(),
             val screenDp = minOf(content.width.takeIf { it > 0 } ?: metrics.widthPixels,
                     content.height.takeIf { it > 0 } ?: metrics.heightPixels) / density
             val glance = screenFace == TransportRow.GLANCE && visibleCount > 0
-            val bottomRow = if (glance && !placement.isRail) {
-                TransportRow.glanceMiniRow(screenDp, visibleCount, baseW, baseH,
-                        screenButtonsShape, placement, resources.configuration.isScreenRound)
-            } else null
+            val counts = viewModel.miniButtonCounts.value
+            val timeRows = TransportRow.timeRowCounts(counts?.playing ?: 0, counts?.paused ?: 0,
+                    miniButtonsMode, trackTimeMode, placement)
+            // Not only the rows the time appears above: a row that rested higher while the time is
+            // hidden would move on every pause.
+            fun glanceRow(count: Int) = TransportRow.glanceMiniRow(screenDp, count, baseW, baseH,
+                    screenButtonsShape, placement, resources.configuration.isScreenRound,
+                    withTime = timeRows.isNotEmpty())
+            val bottomRow = if (glance && !placement.isRail) glanceRow(visibleCount) else null
             glanceMiniRow = bottomRow
             if (screenFace == TransportRow.GLANCE) {
-                val counts = viewModel.miniButtonCounts.value
-                val rows = TransportRow.timeRowCounts(counts?.playing ?: 0, counts?.paused ?: 0,
-                        miniButtonsMode, trackTimeMode, placement).map { count ->
-                    if (count == visibleCount && bottomRow != null) bottomRow
-                    else TransportRow.glanceMiniRow(screenDp, count, baseW, baseH,
-                            screenButtonsShape, placement, resources.configuration.isScreenRound)
+                val rows = timeRows.map { count ->
+                    if (count == visibleCount && bottomRow != null) bottomRow else glanceRow(count)
                 }
                 updateFaceState { it.copy(glanceTimeRows = rows) }
             }

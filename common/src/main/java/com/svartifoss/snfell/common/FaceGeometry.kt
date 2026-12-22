@@ -26,7 +26,7 @@ object FaceGeometry {
         const val TITLE_MAX_SP = 46f
         const val TITLE_MIN_SP = 25f
         const val ARTIST_MAX_SP = 16f
-        const val ARTIST_MIN_SP = 9f
+        const val ARTIST_MIN_SP = WatchTextSize.MIN_SP
         const val ARTIST_MAX_LINES = 2
         /** Classic's ImageView is 1.1× the artist text size before the user's icon scale. */
         const val SOURCE_ICON_SIZE_ARTIST_FACTOR = 1.1f
@@ -154,6 +154,7 @@ object FaceGeometry {
         const val NEAR_SHADE = .46f
         const val FAR_SHADE = .68f
 
+        const val ARTIST_SP = WatchTextSize.MIN_SP
         /** The playing app's mark beside the artist line, in dp. */
         const val SOURCE_ICON_SIZE_DP = 12f
 
@@ -207,25 +208,50 @@ object FaceGeometry {
         const val AMBIENT_CENTRED_WIDTH_FRACTION = .72f
         const val AMBIENT_TOP_WIDTH_FRACTION = .62f
 
+        /**
+         * The caption these layouts set their artist in, and Poster and Studio their track time: the
+         * smallest text the watch draws. It was 8sp, 9sp on Spectrum.
+         *
+         * Each layout spaces its own capitals, in em so the spacing follows the size. The spacing
+         * was wider in proportion at 8sp; it came down as the letters went up, so a name takes about
+         * 15% more room than it did instead of 25%.
+         */
+        const val CAPTION_SP = WatchTextSize.MIN_SP
+        /** A tenth over the size. Poster's title keeps its second line on a 192dp watch only up to
+         *  here (`TitleBandTest`). */
+        const val CAPTION_LINE_SP = 11f
+        const val VINYL_ARTIST_TRACKING_EM = .16f
+        const val POSTER_ARTIST_TRACKING_EM = .12f
+        const val STUDIO_ARTIST_TRACKING_EM = .10f
+        const val HALO_ARTIST_TRACKING_EM = .04f
+        const val ECLIPSE_ARTIST_TRACKING_EM = .20f
+        const val SPECTRUM_ARTIST_TRACKING_EM = .035f
+        const val AURORA_ARTIST_TRACKING_EM = .15f
+        const val POSTER_TIME_TRACKING_EM = .12f
+        /** Tighter than Poster's, so the time still fits between the sides of the progress orb. */
+        const val STUDIO_TIME_TRACKING_EM = .02f
+
         /** Artist row above the title, hung from the top of the screen. */
         const val VINYL_TOP_FRACTION = .14f
+        const val VINYL_TITLE_SP = WatchTextSize.MIN_TITLE_SP
+        const val VINYL_TITLE_LINE_SP = 14f
         const val VINYL_ARTIST_ROW_DP = 11f
-        const val VINYL_TITLE_ROW_DP = 15f
+        const val VINYL_TITLE_ROW_DP = 16f
 
         /** Poster and Studio centre one title-anchored block; both are 72% of the screen wide. */
         const val POSTER_TITLE_LINE_DP = 24f
-        const val POSTER_ARTIST_ROW_DP = 16f
+        const val POSTER_ARTIST_ROW_DP = 17f
         const val STUDIO_TITLE_LINE_DP = 17f
-        const val STUDIO_ARTIST_ROW_DP = 15f
+        const val STUDIO_ARTIST_ROW_DP = 16f
 
         const val HALO_TOP_FRACTION = .145f
         const val HALO_TITLE_LINE_DP = 16f
-        /** The tonal pill adds 2dp of padding either side of its 10dp glyph, plus a 3dp gap. */
-        const val HALO_ARTIST_ROW_DP = 17f
+        /** The tonal pill adds 2dp of padding above and below its line, plus a 3dp gap. */
+        const val HALO_ARTIST_ROW_DP = 18f
 
         const val ECLIPSE_TOP_FRACTION = .15f
         const val ECLIPSE_TITLE_LINE_DP = 17f
-        const val ECLIPSE_ARTIST_ROW_DP = 13f
+        const val ECLIPSE_ARTIST_ROW_DP = 14f
 
         const val SPECTRUM_TOP_FRACTION = .15f
         const val SPECTRUM_TITLE_LINE_DP = 14f
@@ -712,6 +738,7 @@ object FaceGeometry {
 
         /** The Canvas preview's artist baseline, matching [HEADER_TOP] plus its text ascent. */
         const val HEADER_ARTIST_BASELINE = HEADER_TOP + .06f
+        const val HEADER_ARTIST_SP = WatchTextSize.MIN_SP
 
         /**
          * The lyric/title-card block is centred on the display.

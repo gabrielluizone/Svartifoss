@@ -36,6 +36,7 @@ import com.svartifoss.snfell.common.RoundScreenText
 import com.svartifoss.snfell.common.FaceGeometry
 import com.svartifoss.snfell.common.TrackMetadataFields
 import com.svartifoss.snfell.common.TrackMetadataFields.Group
+import com.svartifoss.snfell.common.WatchTextSize
 import com.svartifoss.snfell.proto.TrackMetadata
 import com.svartifoss.snfell.watch.view.compose.FaceClock
 import kotlinx.coroutines.delay
@@ -298,7 +299,7 @@ private fun LivePositionRow(state: NowPlayingFaceState) {
 private fun MetadataRow(entry: MetadataEntry, state: NowPlayingFaceState) {
     // A wrapped value needs a smaller face to be worth wrapping to: at 11sp two lines hold barely
     // more than one, and the whole point of spending a second row is fitting more of the string.
-    val valueSize = if (entry.lines > 1) 9.sp else 11.sp
+    val valueSize = if (entry.lines > 1) WatchTextSize.MIN_SP.sp else 11.sp
 
     if (entry.wide) {
         Text(
@@ -322,12 +323,12 @@ private fun MetadataRow(entry: MetadataEntry, state: NowPlayingFaceState) {
                 text = entry.label,
                 color = Color.White.copy(alpha = LABEL_ALPHA),
                 fontFamily = state.artistFont,
-                fontSize = 9.sp,
+                fontSize = WatchTextSize.MIN_SP.sp,
                 letterSpacing = 0.06.em,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
                 textAlign = TextAlign.End,
-                modifier = Modifier.width(52.dp))
+                modifier = Modifier.width(56.dp))
         Box(Modifier.width(5.dp))
         Text(
                 text = entry.value,

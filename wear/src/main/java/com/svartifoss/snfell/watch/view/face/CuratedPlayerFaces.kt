@@ -78,6 +78,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
 import com.svartifoss.snfell.common.CenterTouchSize
 import com.svartifoss.snfell.common.PaletteTransforms
@@ -632,12 +633,9 @@ private fun BoxScope.PosterComposition(
     TrackFooter(state, y = screen * (if (posterProgressShown) FaceGeometry.Poster.TIME_OFFSET_WITH_LINE
             else FaceGeometry.Poster.TIME_OFFSET),
             screen = screen, width = screen * .72f,
-            fontSize = POSTER_STUDIO_TIME_SP.sp, color = Color.White.copy(alpha = .76f),
-            letterSpacing = 1.55.sp, fontFamily = state.artistFont)
+            fontSize = FaceGeometry.CuratedText.CAPTION_SP.sp, color = Color.White.copy(alpha = .76f),
+            letterSpacing = FaceGeometry.CuratedText.POSTER_TIME_TRACKING_EM.em, fontFamily = state.artistFont)
 }
-
-/** The size Poster and Studio set their track time in; their floors measure the lifted line by it. */
-private const val POSTER_STUDIO_TIME_SP = 8f
 
 @Composable
 private fun BoxScope.StudioComposition(
@@ -677,8 +675,8 @@ private fun BoxScope.StudioComposition(
     TrackFooter(state, y = screen * (if (state.showInternalProgress) FaceGeometry.Studio.TIME_OFFSET_IN_ORB
             else FaceGeometry.Studio.TIME_OFFSET),
             screen = screen, width = screen * .72f,
-            fontSize = POSTER_STUDIO_TIME_SP.sp, color = Color.White.copy(alpha = .62f),
-            letterSpacing = 1.2.sp, fontFamily = state.artistFont)
+            fontSize = FaceGeometry.CuratedText.CAPTION_SP.sp, color = Color.White.copy(alpha = .62f),
+            letterSpacing = FaceGeometry.CuratedText.STUDIO_TIME_TRACKING_EM.em, fontFamily = state.artistFont)
 }
 
 @Composable
@@ -816,9 +814,9 @@ private fun BoxScope.AuroraComposition(
                             text = artistOrStatus(state).uppercase(),
                             state = state,
                             color = artistOrStatusColor(state, .70f),
-                            fontSize = 8.sp,
-                            lineHeight = 9.sp,
-                            letterSpacing = 1.8.sp,
+                            fontSize = FaceGeometry.CuratedText.CAPTION_SP.sp,
+                            lineHeight = FaceGeometry.CuratedText.CAPTION_LINE_SP.sp,
+                            letterSpacing = FaceGeometry.CuratedText.AURORA_ARTIST_TRACKING_EM.em,
                             textAlign = TextAlign.Start
                     )
                 }
@@ -1057,7 +1055,9 @@ private fun BoxScope.SpectrumHeader(
                 SourceIconGlyph(state, 11.dp, Color(state.artistColor).copy(alpha = .78f))
                 ArtistLineText(artistOrStatus(state), state,
                         color = Color(state.artistColor).copy(alpha = .78f),
-                        fontSize = 9.sp, lineHeight = 11.sp, letterSpacing = .35.sp)
+                        fontSize = FaceGeometry.CuratedText.CAPTION_SP.sp,
+                        lineHeight = FaceGeometry.CuratedText.CAPTION_LINE_SP.sp,
+                        letterSpacing = FaceGeometry.CuratedText.SPECTRUM_ARTIST_TRACKING_EM.em)
             }
         }
     }
@@ -1093,9 +1093,9 @@ private fun BoxScope.VinylMetadata(state: NowPlayingFaceState, screen: Dp) {
                         text = artistOrStatus(state).uppercase(),
                         state = state,
                         color = artistOrStatusColor(state, .58f),
-                        fontSize = 8.sp,
-                        lineHeight = 9.sp,
-                        letterSpacing = 2.sp,
+                        fontSize = FaceGeometry.CuratedText.CAPTION_SP.sp,
+                        lineHeight = FaceGeometry.CuratedText.CAPTION_LINE_SP.sp,
+                        letterSpacing = FaceGeometry.CuratedText.VINYL_ARTIST_TRACKING_EM.em,
                         textAlign = TextAlign.Center
                 )
             }
@@ -1107,8 +1107,8 @@ private fun BoxScope.VinylMetadata(state: NowPlayingFaceState, screen: Dp) {
                     state = state,
                     typography = state.titleTypography,
                     color = titleTextColor(state, Color.White),
-                    fontSize = 11.sp,
-                    lineHeight = 13.sp,
+                    fontSize = FaceGeometry.CuratedText.VINYL_TITLE_SP.sp,
+                    lineHeight = FaceGeometry.CuratedText.VINYL_TITLE_LINE_SP.sp,
                     letterSpacing = 1.15.sp,
                     fontWeight = FontWeight.Bold,
                     fontFamily = state.titleFont,
@@ -1281,7 +1281,7 @@ private fun BoxScope.PosterMetadata(state: NowPlayingFaceState, screen: Dp) {
             state.trackFooterTop(
                     if (posterLine) FaceGeometry.Poster.TIME_OFFSET_WITH_LINE
                     else FaceGeometry.Poster.TIME_OFFSET,
-                    POSTER_STUDIO_TIME_SP, screen)))
+                    FaceGeometry.CuratedText.CAPTION_SP, screen)))
     // Past the sizes the room holds, the title and the artist shrink together - see curatedTextFit.
     val text = state.withTextFit(curatedTextFit(
             state, room, FaceGeometry.CuratedText.POSTER_TITLE_LINE_DP,
@@ -1337,9 +1337,9 @@ private fun BoxScope.PosterMetadata(state: NowPlayingFaceState, screen: Dp) {
                         text = artistOrStatus(state).uppercase(),
                         state = text,
                         color = artistOrStatusColor(state, .76f),
-                        fontSize = 8.sp,
-                        lineHeight = 9.sp,
-                        letterSpacing = 1.55.sp,
+                        fontSize = FaceGeometry.CuratedText.CAPTION_SP.sp,
+                        lineHeight = FaceGeometry.CuratedText.CAPTION_LINE_SP.sp,
+                        letterSpacing = FaceGeometry.CuratedText.POSTER_ARTIST_TRACKING_EM.em,
                         textAlign = TextAlign.Center
                 )
             }
@@ -1357,7 +1357,7 @@ private fun BoxScope.StudioMetadata(state: NowPlayingFaceState, screen: Dp, p: C
             state.trackFooterTop(
                     if (state.showInternalProgress) FaceGeometry.Studio.TIME_OFFSET_IN_ORB
                     else FaceGeometry.Studio.TIME_OFFSET,
-                    POSTER_STUDIO_TIME_SP, screen)))
+                    FaceGeometry.CuratedText.CAPTION_SP, screen)))
     // Past the sizes the room holds, the title and the artist shrink together - see curatedTextFit.
     val text = state.withTextFit(curatedTextFit(
             state, room, FaceGeometry.CuratedText.STUDIO_TITLE_LINE_DP,
@@ -1410,9 +1410,9 @@ private fun BoxScope.StudioMetadata(state: NowPlayingFaceState, screen: Dp, p: C
                         text = artistOrStatus(state).uppercase(),
                         state = text,
                         color = artistOrStatusColor(state, .62f),
-                        fontSize = 8.sp,
-                        lineHeight = 9.sp,
-                        letterSpacing = 1.2.sp,
+                        fontSize = FaceGeometry.CuratedText.CAPTION_SP.sp,
+                        lineHeight = FaceGeometry.CuratedText.CAPTION_LINE_SP.sp,
+                        letterSpacing = FaceGeometry.CuratedText.STUDIO_ARTIST_TRACKING_EM.em,
                         textAlign = TextAlign.Center
                 )
             }
@@ -1468,9 +1468,9 @@ private fun BoxScope.HaloMetadata(state: NowPlayingFaceState, screen: Dp) {
                         text = artistOrStatus(state),
                         state = state,
                         color = artistOrStatusColor(state, .70f),
-                        fontSize = 8.sp,
-                        lineHeight = 10.sp,
-                        letterSpacing = .55.sp,
+                        fontSize = FaceGeometry.CuratedText.CAPTION_SP.sp,
+                        lineHeight = FaceGeometry.CuratedText.CAPTION_LINE_SP.sp,
+                        letterSpacing = FaceGeometry.CuratedText.HALO_ARTIST_TRACKING_EM.em,
                         textAlign = TextAlign.Center
                 )
             }
@@ -1521,9 +1521,9 @@ private fun BoxScope.EclipseMetadata(state: NowPlayingFaceState, screen: Dp) {
                         text = artistOrStatus(state).uppercase(),
                         state = state,
                         color = artistOrStatusColor(state, .48f),
-                        fontSize = 8.sp,
-                        lineHeight = 9.sp,
-                        letterSpacing = 2.4.sp,
+                        fontSize = FaceGeometry.CuratedText.CAPTION_SP.sp,
+                        lineHeight = FaceGeometry.CuratedText.CAPTION_LINE_SP.sp,
+                        letterSpacing = FaceGeometry.CuratedText.ECLIPSE_ARTIST_TRACKING_EM.em,
                         fontWeight = FontWeight.Light,
                         textAlign = TextAlign.Center
                 )

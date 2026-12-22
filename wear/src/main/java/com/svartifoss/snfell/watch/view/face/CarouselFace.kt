@@ -366,7 +366,7 @@ private const val CAROUSEL_TITLE_LINE_HEIGHT = FaceGeometry.Carousel.TITLE_LINE_
 
 /** The AOD variant's two outlined lines, as a screen-height fraction. */
 private const val AMBIENT_TEXT_HEIGHT_FRACTION = .16f
-private const val CAROUSEL_ARTIST_SIZE = 10f
+private const val CAROUSEL_ARTIST_SIZE = FaceGeometry.Carousel.ARTIST_SP
 
 /** Sized against the 10sp artist line it annotates, matching the curated faces' proportion. */
 private const val CAROUSEL_SOURCE_ICON_SIZE = FaceGeometry.Carousel.SOURCE_ICON_SIZE_DP

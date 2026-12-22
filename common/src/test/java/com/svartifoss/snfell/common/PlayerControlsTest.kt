@@ -256,6 +256,40 @@ class PlayerControlsTest {
     }
 
     @Test
+    fun glanceKeepsItsTrackTimeReadableAboveEveryBottomRow() {
+        val shapes = listOf("pill" to 46f, "circle" to 38f, "square" to 38f, "pill_wide_xlarge" to 86f)
+        for (d in listOf(180f, 192f, 213f, 225f, 233f, 240f)) for (count in 1..3) {
+            for (placement in MiniButtonPlacement.entries.filterNot { it.isRail }) for ((shape, width) in shapes) {
+                val row = TransportRow.glanceMiniRow(d, count, width, 38f, shape, placement, round = true)
+                // A minute's time, a long track's and one with hours, at the default size.
+                for (progress in listOf(true, false)) for (textWidth in listOf(56f, 75f, 116f)) {
+                    val layout = TransportRow.layout(TransportRow.GLANCE, true, progress, true,
+                            screenDp = d, clock = true, miniTop = row.top / d,
+                            timeTextWidthDp = textWidth, miniTimeLane = row.timeLane)
+                    val where = "${d}dp, $count $shape, $placement, ${textWidth}dp"
+                    assertTrue(where, layout.timeScale * TransportRow.TIME_TEXT_SP >= WatchTextSize.MIN_SP - .01f)
+                    val halfLine = layout.timeScale * TransportRow.TIME_LINE_DP / 2f
+                    assertTrue(where, layout.time * d - halfLine >= (layout.controls + layout.centerSize / 2f) * d + 3.99f)
+                }
+            }
+        }
+    }
+
+    @Test
+    fun glanceTakesThatRoomFromTheRowOnSmallWatchesOnly() {
+        for (placement in MiniButtonPlacement.entries.filterNot { it.isRail }) for (count in 1..3) {
+            fun row(d: Float, withTime: Boolean) = TransportRow.glanceMiniRow(d, count, 46f, 38f,
+                    "pill", placement, round = true, withTime = withTime)
+            for (d in listOf(180f, 192f, 213f, 225f)) {
+                assertTrue("${d}dp, $placement, $count",
+                        row(d, true).size.height > row(d, false).size.height * .91f)
+            }
+            assertEquals("$placement, $count", row(233f, false).size, row(233f, true).size)
+            assertEquals("$placement, $count", row(233f, false).top, row(233f, true).top, .01f)
+        }
+    }
+
+    @Test
     fun glanceOnlyReservesRowsThatCanShowWithTrackTime() {
         fun counts(buttons: String, time: String) =
                 TransportRow.timeRowCounts(3, 2, buttons, time, MiniButtonPlacement.ARC)

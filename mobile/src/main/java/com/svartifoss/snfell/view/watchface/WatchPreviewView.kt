@@ -120,6 +120,7 @@ import com.svartifoss.snfell.common.TextBlockPlacementSupport
 import com.svartifoss.snfell.common.TextBlockPosition
 import com.svartifoss.snfell.common.TextCase
 import com.svartifoss.snfell.common.RoundScreenText
+import com.svartifoss.snfell.common.WatchTextSize
 import com.svartifoss.snfell.common.WatchTypography
 import com.svartifoss.snfell.common.ColorModifier
 import com.svartifoss.snfell.common.SurfaceColorTreatment
@@ -1174,8 +1175,8 @@ class WatchPreviewView @JvmOverloads constructor(
         }
         if (artistTextMode == "shrink" && !artistFits(textPaint.textSize)) {
             val designed = artistTypographySpec.scaled(designedSize)
-            val fitted = findFittingTextSize(text, fittingWidth, designed, designed * 0.62f)
-            textPaint.textSize = fitted ?: (designed * 0.62f)
+            val floor = artistTypographySpec.scaled(shrinkFloor(designedSize, WatchTextSize.MIN_SP))
+            textPaint.textSize = findFittingTextSize(text, fittingWidth, designed, floor) ?: floor
         } else {
             textPaint.textSize = artistTypographySpec.scaled(designedSize)
         }
@@ -3034,6 +3035,13 @@ class WatchPreviewView @JvmOverloads constructor(
         }
     }
 
+    /** Where a line set at [designed] pixels stops shrinking, as the watch decides it. */
+    private fun shrinkFloor(designed: Float, minimumSp: Float): Float =
+            WatchTextSize.shrinkFloor(designed, minimumSp * (frameGeometry?.dpScale ?: 1f))
+
+    private fun titleFloor(designed: Float): Float =
+            shrinkFloor(designed, WatchTextSize.MIN_TITLE_SP)
+
     /** Draws a title at [baselineY] honoring the synced text mode via [planTitle] - the shared
      *  entry point every curated/expressive title block uses, so the preview matches the watch's
      *  AdaptiveTitleText (marquee/wrap/static/shrink/smart) instead of each face only ever
@@ -3041,9 +3049,8 @@ class WatchPreviewView @JvmOverloads constructor(
      *  the caller can push whatever follows (e.g. the artist line) down accordingly.
      *
      *  [color] is the face's already-resolved colour (callers run it through [titleAlpha]).
-     *  [minSize] mirrors AdaptiveTitleText's `minFontSize`, whose default is the same 0.62 of the
-     *  designed size - a face that passes its own explicit floor on the watch must pass it here
-     *  too. [designedTracking] is the tracking that face composed with: it survives unless the
+     *  [minSize] mirrors AdaptiveTitleText's `minFontSize`, with the same default - a face that
+     *  passes its own explicit floor on the watch must pass it here too. [designedTracking] is the tracking that face composed with: it survives unless the
      *  user actually moved the title tracking off zero, which is the same "a default means keep
      *  what this face designed" merge AdaptiveTitleText performs. */
     private fun drawAdaptiveTitle(
@@ -3055,7 +3062,7 @@ class WatchPreviewView @JvmOverloads constructor(
             color: Int,
             textOverride: String? = null,
             bold: Boolean = true,
-            minSize: Float = maxSize * 0.62f,
+            minSize: Float = titleFloor(maxSize),
             designedTracking: Float = 0f,
             smartFallsBackToMarquee: Boolean = false,
             align: Paint.Align = Paint.Align.CENTER,
@@ -11686,14 +11693,18 @@ class WatchPreviewView @JvmOverloads constructor(
              */
             align: Paint.Align? = null,
             centeredVertically: Boolean = false,
-            tabularFigures: Boolean = false
+            tabularFigures: Boolean = false,
+            /** The spacing the face set the time in, in em. It gives way to the user's own. */
+            designedTracking: Float = 0f
     ) {
         textPaint.typeface = trackTimeTypeface(fallback, bold)
         textPaint.textSize = trackTimeTypographySpec.scaled(designedTextSize)
         textPaint.color = ColorUtils.setAlphaComponent(
                 designedColor,
                 trackTimeTypographySpec.applyAlpha(Color.alpha(designedColor)))
-        textPaint.letterSpacing = trackTimeTypographySpec.trackingEm
+        textPaint.letterSpacing =
+                if (trackTimeTypographySpec.trackingEm == 0f) designedTracking
+                else trackTimeTypographySpec.trackingEm
         val restoreAlign = textPaint.textAlign
         val restoreFeatures = textPaint.fontFeatureSettings
         if (tabularFigures) textPaint.fontFeatureSettings = "tnum"
@@ -11873,7 +11884,9 @@ class WatchPreviewView @JvmOverloads constructor(
         val round = deviceRound != false
         val glanceRail = face == TransportRow.GLANCE && placement.isRail
         val glanceRow = if (face == TransportRow.GLANCE && !placement.isRail) {
-            TransportRow.glanceMiniRow(screenDp, iconCount, baseW, baseH, buttonsShape, placement, round)
+            val withTime = TransportRow.timeRowCounts(iconCount, iconCount, miniButtonsMode,
+                    trackTimeMode, placement).isNotEmpty()
+            TransportRow.glanceMiniRow(screenDp, iconCount, baseW, baseH, buttonsShape, placement, round, withTime)
         } else null
         val transport = when {
             glanceRow != null -> glanceRow.size
@@ -12858,7 +12871,7 @@ class WatchPreviewView @JvmOverloads constructor(
                     else context.getString(R.string.preview_playback_stopped),
                     cx, baseline, available,
                     if (isPlayingShown()) artistTextColor() else Color.WHITE,
-                    dp(8f),
+                    dp(FaceGeometry.Carousel.ARTIST_SP),
                     sourceGlyph = true,
                     glyphSize = dp(CAROUSEL_SOURCE_ICON_SIZE))
         }
@@ -12884,11 +12897,11 @@ class WatchPreviewView @JvmOverloads constructor(
                             titleTypographySpec.scale / min(deviceWidthDp, deviceHeightDp),
                     maxLines = FaceGeometry.Carousel.MAX_TITLE_LINES)
             var plan = planTitle(
-                    widthForLines(1), titleSize, titleSize * .62f, title, bold = false,
+                    widthForLines(1), titleSize, titleFloor(titleSize), title, bold = false,
                     maxLines = fittingLines)
             val settledWidth = if (plan.lines.size > 1) {
                 widthForLines(plan.lines.size).also {
-                    plan = planTitle(it, titleSize, titleSize * .62f, title, bold = false,
+                    plan = planTitle(it, titleSize, titleFloor(titleSize), title, bold = false,
                             maxLines = fittingLines)
                 }
             } else {
@@ -13732,7 +13745,7 @@ class WatchPreviewView @JvmOverloads constructor(
             drawArtistLine(
                     canvas, artistText.uppercase(), cx, y, screen * .74f,
                     ColorUtils.setAlphaComponent(artistTextColor(), 0xC7),
-                    dp(8f), designedTracking = 0.18f)
+                    dp(FaceGeometry.Verse.HEADER_ARTIST_SP), designedTracking = 0.18f)
         }
         if (showTrackTitle) {
             y += dp(13f)
@@ -14137,7 +14150,7 @@ class WatchPreviewView @JvmOverloads constructor(
                 }
 
                 fun plan(width: Float): TitlePlan? = if (trackVisible) {
-                    planTitle(width, dp(ARTIST_TRACK_SP), dp(ARTIST_TRACK_SP) * .62f,
+                    planTitle(width, dp(ARTIST_TRACK_SP), titleFloor(dp(ARTIST_TRACK_SP)),
                             bold = false, maxLines = ceiling)
                 } else null
 
@@ -14343,7 +14356,7 @@ class WatchPreviewView @JvmOverloads constructor(
         val plan = planTitle(
                 available,
                 dp(16f),
-                dp(16f) * .62f,
+                titleFloor(dp(16f)),
                 textOverride = sentence,
                 bold = false,
                 maxLines = NOTE_MAX_LINES,
@@ -14668,22 +14681,25 @@ class WatchPreviewView @JvmOverloads constructor(
      * exactly the detail these layouts are distinguished by: Eclipse's widely tracked whisper and
      * Vinyl's tight cap-line read as the same row.
      *
-     * Tracking is stated in **em** rather than the watch's sp because it has to survive a size
-     * change: the faces set it beside an 8sp line, while this miniature draws the same line at its
-     * own calibrated size, and only the em form means the same thing at both.
+     * The size and the tracking are the ones the watch reads, from [FaceGeometry.CuratedText].
      */
     private fun curatedArtistStyle(kind: String): CuratedArtistStyle = when (kind) {
-        // .58 / 2sp of 8sp
-        "vinyl" -> CuratedArtistStyle(0x94, .25f, uppercase = true)
-        // .76 / 1.55sp of 8sp
-        "poster" -> CuratedArtistStyle(0xC2, .194f, uppercase = true)
-        // .62 / 1.2sp of 8sp
-        "studio" -> CuratedArtistStyle(0x9E, .15f, uppercase = true)
-        // .70 / .55sp of 8sp - the one that stays sentence case
-        "halo" -> CuratedArtistStyle(0xB3, .069f, uppercase = false)
-        // .48 / 2.4sp of 8sp. The face also sets FontWeight.Light, which this preview has no
-        // lighter face to draw with - the two available weights are regular and bold.
-        "eclipse" -> CuratedArtistStyle(0x7A, .3f, uppercase = true)
+        // .58
+        "vinyl" -> CuratedArtistStyle(
+                0x94, FaceGeometry.CuratedText.VINYL_ARTIST_TRACKING_EM, uppercase = true)
+        // .76
+        "poster" -> CuratedArtistStyle(
+                0xC2, FaceGeometry.CuratedText.POSTER_ARTIST_TRACKING_EM, uppercase = true)
+        // .62
+        "studio" -> CuratedArtistStyle(
+                0x9E, FaceGeometry.CuratedText.STUDIO_ARTIST_TRACKING_EM, uppercase = true)
+        // .70 - the one that stays sentence case
+        "halo" -> CuratedArtistStyle(
+                0xB3, FaceGeometry.CuratedText.HALO_ARTIST_TRACKING_EM, uppercase = false)
+        // .48. The face also sets FontWeight.Light, which this preview has no lighter face to draw
+        // with - the two available weights are regular and bold.
+        "eclipse" -> CuratedArtistStyle(
+                0x7A, FaceGeometry.CuratedText.ECLIPSE_ARTIST_TRACKING_EM, uppercase = true)
         // .70, untracked: Material's line is a plain 13sp row, not a caption.
         "material" -> CuratedArtistStyle(0xB3, 0f, uppercase = false)
         else -> CuratedArtistStyle(0xFF, 0f, uppercase = false)
@@ -14772,7 +14788,7 @@ class WatchPreviewView @JvmOverloads constructor(
 
             var titleWidth = columnWidth
             var plan: TitlePlan? = if (titleVisible) {
-                planTitle(columnWidth, titleSize, titleSize * .62f, maxLines = ceiling)
+                planTitle(columnWidth, titleSize, titleFloor(titleSize), maxLines = ceiling)
             } else {
                 null
             }
@@ -14788,7 +14804,7 @@ class WatchPreviewView @JvmOverloads constructor(
                             top, top + lineHOf(current) * current.lines.size).width
                     if (narrowed < titleWidth - .5f) {
                         titleWidth = narrowed
-                        val replanned = planTitle(titleWidth, titleSize, titleSize * .62f, maxLines = ceiling)
+                        val replanned = planTitle(titleWidth, titleSize, titleFloor(titleSize), maxLines = ceiling)
                         plan = replanned
                         height = heightOf(replanned)
                         top = topOf(height, lineHOf(replanned) * replanned.lines.size)
@@ -14953,7 +14969,7 @@ class WatchPreviewView @JvmOverloads constructor(
                             } else 0f,
                             artistScale = artistTypographySpec.scale)
                 } else null
-                val plan = planTitle(titleWidth, titleSize, titleSize * .62f, title,
+                val plan = planTitle(titleWidth, titleSize, titleFloor(titleSize), title,
                         maxLines = ceiling)
                 val blockHeight = drawTitlePlan(
                         canvas,
@@ -14977,7 +14993,7 @@ class WatchPreviewView @JvmOverloads constructor(
                         if (style.uppercase) label.uppercase() else label,
                         cx, artistBaseline, radius * 1.35f,
                         ColorUtils.setAlphaComponent(artistColor, style.alpha),
-                        dp(if (compact) 9f else 11f),
+                        dp(if (kind == "material") 11f else FaceGeometry.CuratedText.CAPTION_SP),
                         designedTracking = style.trackingEm,
                         sourceGlyph = true,
                         glyphSize = dp(if (kind == "material") 13f else 10f))
@@ -15269,7 +15285,7 @@ class WatchPreviewView @JvmOverloads constructor(
                             titleSize = dp(22f),
                             titleLineDp = FaceGeometry.CuratedText.POSTER_TITLE_LINE_DP,
                             artistRowDp = FaceGeometry.CuratedText.POSTER_ARTIST_ROW_DP,
-                            artistSize = dp(8f),
+                            artistSize = dp(FaceGeometry.CuratedText.CAPTION_SP),
                             artistGap = dp(6f),
                             artistStyle = curatedArtistStyle("poster"),
                             artistColor = artistColor,
@@ -15290,12 +15306,12 @@ class WatchPreviewView @JvmOverloads constructor(
                             screenDiameter * FaceGeometry.Poster.LINE_WIDTH)
                 }
                 if (trackTimeVisible()) {
-                    textPaint.color = 0xC2FFFFFF.toInt(); textPaint.textSize = dp(9f)
                     // On the floor when there's no progress line above it, and lifted clear of
                     // the mini-button row or the Up Next pill (mirrors the watch's TrackFooter).
                     drawTrackTimeText(
                             canvas, timeText(), cx, cy + screenDiameter * posterTime,
-                            dp(9f), 0xC2FFFFFF.toInt(), textPaint.typeface)
+                            dp(FaceGeometry.CuratedText.CAPTION_SP), 0xC2FFFFFF.toInt(), textPaint.typeface,
+                            designedTracking = FaceGeometry.CuratedText.POSTER_TIME_TRACKING_EM)
                 }
             }
             "studio" -> {
@@ -15326,7 +15342,7 @@ class WatchPreviewView @JvmOverloads constructor(
                             titleSize = dp(15f),
                             titleLineDp = FaceGeometry.CuratedText.STUDIO_TITLE_LINE_DP,
                             artistRowDp = FaceGeometry.CuratedText.STUDIO_ARTIST_ROW_DP,
-                            artistSize = dp(8f),
+                            artistSize = dp(FaceGeometry.CuratedText.CAPTION_SP),
                             artistGap = dp(5f),
                             artistStyle = curatedArtistStyle("studio"),
                             artistColor = artistColor,
@@ -15349,12 +15365,12 @@ class WatchPreviewView @JvmOverloads constructor(
                 val studioMark = studioOrbR * FaceGeometry.Studio.MARK_OF_ORB
                 playGlyph(cx, studioOrbBottom - studioMark / 2f, studioMark)
                 if (trackTimeVisible()) {
-                    textPaint.color = 0x9EFFFFFF.toInt(); textPaint.textSize = dp(9f)
                     // Inside the orb when it's drawn, on the floor when it isn't, lifted clear of
                     // the chrome in the bottom band (mirrors the watch's TrackFooter for Studio).
                     drawTrackTimeText(
                             canvas, timeText(), cx, cy + screenDiameter * studioTime,
-                            dp(9f), 0x9EFFFFFF.toInt(), textPaint.typeface)
+                            dp(FaceGeometry.CuratedText.CAPTION_SP), 0x9EFFFFFF.toInt(), textPaint.typeface,
+                            designedTracking = FaceGeometry.CuratedText.STUDIO_TIME_TRACKING_EM)
                 }
             }
             "halo" -> {
@@ -15450,7 +15466,9 @@ class WatchPreviewView @JvmOverloads constructor(
                         else context.getString(R.string.preview_playback_stopped).uppercase()
                         drawArtistLine(
                                 canvas, artistLabel, columnLeft, lineY, columnWidth,
-                                0xB3FFFFFF.toInt(), dp(8f), align = Paint.Align.LEFT,
+                                0xB3FFFFFF.toInt(), dp(FaceGeometry.CuratedText.CAPTION_SP),
+                                designedTracking = FaceGeometry.CuratedText.AURORA_ARTIST_TRACKING_EM,
+                                align = Paint.Align.LEFT,
                                 sourceGlyph = true, glyphSize = dp(10f))
                         lineY += dp(12f)
                     }
@@ -15548,7 +15566,7 @@ class WatchPreviewView @JvmOverloads constructor(
                         // was the one curated face still truncating instead of following the mode.
                         val titleWidth = screenDiameter * FaceGeometry.CuratedText.SPECTRUM_WIDTH_FRACTION
                         val plan = planTitle(
-                                titleWidth, dp(12f), dp(12f) * .62f, displayTitle().uppercase())
+                                titleWidth, dp(12f), titleFloor(dp(12f)), displayTitle().uppercase())
                         val blockHeight = drawTitlePlan(
                                 canvas, plan, cx, spectrumTitleY, titleWidth,
                                 titleAlpha(0xEAFFFFFF.toInt()))
@@ -15562,7 +15580,8 @@ class WatchPreviewView @JvmOverloads constructor(
                                 else context.getString(R.string.preview_playback_stopped),
                                 cx, spectrumArtistY, radius * 1.35f,
                                 ColorUtils.setAlphaComponent(artistTextColor(), 199),
-                                dp(9f),
+                                dp(FaceGeometry.CuratedText.CAPTION_SP),
+                                designedTracking = FaceGeometry.CuratedText.SPECTRUM_ARTIST_TRACKING_EM,
                                 sourceGlyph = true, glyphSize = dp(11f))
                     }
                 }

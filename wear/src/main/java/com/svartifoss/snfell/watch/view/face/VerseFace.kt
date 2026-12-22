@@ -188,7 +188,7 @@ private fun androidx.compose.foundation.layout.BoxWithConstraintsScope.Header(
                     text = state.artist.uppercase(),
                     state = state,
                     color = Color(state.artistColor).copy(alpha = 0.78f),
-                    fontSize = 10.sp,
+                    fontSize = FaceGeometry.Verse.HEADER_ARTIST_SP.sp,
                     letterSpacing = 0.18.em)
         }
         if (visibility.title) {

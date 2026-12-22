@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -379,13 +380,13 @@ private fun CaptureView(state: CalibrationUiState, colors: CalibrationColors, tr
                 FitText(
                         text = stringResource(hintFor(step.kind)),
                         maxSize = 11.sp,
-                        minSize = 9.sp,
+                        minSize = 10.sp,
                         maxLines = 2,
                         color = Color.White.copy(alpha = .7f),
                         lineHeightRatio = 14f / 11f)
-                Spacer(Modifier.height(8.dp))
+                Spacer(Modifier.height(6.dp))
                 SignalGraph(trace, state.targetLine, state.signalLost, colors, screen * .70f)
-                Spacer(Modifier.height(8.dp))
+                Spacer(Modifier.height(6.dp))
                 AttemptDots(step, colors)
             }
         }
@@ -417,13 +418,13 @@ private fun TestView(state: CalibrationUiState, colors: CalibrationColors, trace
                         maxLines = 1,
                         color = Color.White,
                         fontWeight = FontWeight.Bold)
-                Spacer(Modifier.height(8.dp))
-                SignalGraph(trace, state.targetLine, state.signalLost, colors, screen * .70f)
                 Spacer(Modifier.height(6.dp))
+                SignalGraph(trace, state.targetLine, state.signalLost, colors, screen * .70f)
+                Spacer(Modifier.height(4.dp))
                 FitText(
                         text = stringResource(R.string.pinch_cal_test_hint, state.testSecondsLeft),
                         maxSize = 11.sp,
-                        minSize = 9.sp,
+                        minSize = 10.sp,
                         maxLines = 2,
                         color = Color.White.copy(alpha = .7f))
             }
@@ -454,7 +455,7 @@ private fun SignalGraph(
         Box(
                 modifier = Modifier
                         .width(width)
-                        .height(40.dp)
+                        .height(36.dp)
                         .clip(RoundedCornerShape(10.dp))
                         .background(Color.White.copy(alpha = .06f)),
                 contentAlignment = Alignment.Center
@@ -516,38 +517,35 @@ private fun SignalGraph(
             }
         }
         Spacer(Modifier.height(3.dp))
-        // Bound to the graph's width and shared between the labels: three translated words side
-        // by side are wider than the column they used to be measured against.
-        Row(
+        // Bound to the graph's width. Where the three words are too long for one line, the last one
+        // goes under the others: they used to share it by shrinking to 7sp.
+        FlowRow(
                 modifier = Modifier.width(width),
-                horizontalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterHorizontally),
-                verticalAlignment = Alignment.CenterVertically
+                horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally)
         ) {
-            val share = Modifier.weight(1f, fill = false)
-            LegendItem(colors.accent, stringResource(R.string.pinch_cal_legend_motion), share)
-            LegendItem(colors.secondary.copy(alpha = .75f), stringResource(R.string.pinch_cal_legend_rotation), share)
+            LegendItem(colors.accent, stringResource(R.string.pinch_cal_legend_motion))
+            LegendItem(colors.secondary, stringResource(R.string.pinch_cal_legend_rotation))
             if (target != null) {
-                LegendItem(Color.White.copy(alpha = .6f), stringResource(R.string.pinch_cal_legend_target), share,
+                LegendItem(Color.White.copy(alpha = .7f), stringResource(R.string.pinch_cal_legend_target),
                         dashed = true)
             }
         }
     }
 }
 
+/** A series' name in the colour it is drawn with. Only the target carries a mark as well, its dash. */
 @Composable
-private fun LegendItem(color: Color, label: String, modifier: Modifier, dashed: Boolean = false) {
-    Row(modifier, verticalAlignment = Alignment.CenterVertically) {
-        Canvas(Modifier.size(width = 8.dp, height = 6.dp)) {
-            if (dashed) {
+private fun LegendItem(color: Color, label: String, dashed: Boolean = false) {
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        if (dashed) {
+            Canvas(Modifier.size(width = 8.dp, height = 6.dp)) {
                 drawLine(color, Offset(0f, size.height / 2), Offset(size.width, size.height / 2),
                         strokeWidth = 1.dp.toPx(),
                         pathEffect = PathEffect.dashPathEffect(floatArrayOf(2.dp.toPx(), 1.5.dp.toPx())))
-            } else {
-                drawCircle(color, size.height / 2)
             }
+            Spacer(Modifier.width(3.dp))
         }
-        Spacer(Modifier.width(3.dp))
-        FitText(text = label, maxSize = 9.sp, minSize = 7.sp, maxLines = 1, color = Color.White.copy(alpha = .65f))
+        FitText(text = label, maxSize = 10.sp, minSize = 10.sp, maxLines = 1, color = color)
     }
 }
 
@@ -556,7 +554,7 @@ private fun Caption(text: String) {
     FitText(
             text = text.uppercase(),
             maxSize = 11.sp,
-            minSize = 8.sp,
+            minSize = 10.sp,
             maxLines = 1,
             color = Color.White.copy(alpha = .6f),
             fontWeight = FontWeight.Medium,

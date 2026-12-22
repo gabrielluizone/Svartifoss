@@ -97,10 +97,17 @@ object TransportRow {
         if (paused > 0 && visible(false)) add(paused)
     }
 
-    /** Fits Glance's bottom shortcuts to the bezel at their actual depth, in dp. */
+    /**
+     * Fits Glance's bottom shortcuts to the bezel at their actual depth, in dp.
+     *
+     * [withTime] is whether the track time can appear above this row. Play never moves and the row
+     * cannot go lower without shrinking, so on a small watch the time used to get what was left
+     * between the two, down to less than half its size. The row now starts below a line that can
+     * still be read. Three buttons lose 6% of their size to it at 192 dp and nothing at 233 dp.
+     */
     fun glanceMiniRow(
             screenDp: Float, count: Int, width: Float, height: Float,
-            shape: String, placement: MiniButtonPlacement, round: Boolean
+            shape: String, placement: MiniButtonPlacement, round: Boolean, withTime: Boolean = true
     ): MiniRow {
         val radius = screenDp / 2f
         val bezel = radius - 5f
@@ -113,7 +120,8 @@ object TransportRow {
             2 -> .74f
             else -> .725f
         } * screenDp
-        val minTop = radius + 30f * glanceButtonUnit(screenDp) * screenDp + 14f
+        val minTop = radius + 30f * glanceButtonUnit(screenDp) * screenDp +
+                if (withTime) GLANCE_TIME_GAP_DP + SMALLEST_TIME_LINE_DP + TIME_CLEARANCE_DP else 14f
 
         fun sizeFor(scale: Float): MiniSize = MiniSize(width * scale, height * scale, gap)
 
@@ -293,6 +301,14 @@ object TransportRow {
 
     const val TIME_TEXT_SP = 13f
     const val TIME_LINE_DP = 16f
+
+    /** The line of a track time set at the smallest size the watch uses. */
+    private const val SMALLEST_TIME_LINE_DP = TIME_LINE_DP * WatchTextSize.MIN_SP / TIME_TEXT_SP
+
+    /** The least air between Glance's play button and its time, and between the time and the row. */
+    private const val GLANCE_TIME_GAP_DP = 4f
+    private const val TIME_CLEARANCE_DP = 2f
+
     val TIME_COLOR = 0xF2FFFFFF.toInt()
 
     fun layout(
@@ -363,9 +379,9 @@ object TransportRow {
             d: Float, buttonBottom: Float, preferredGap: Float, floor: Float, width: Float,
             lineDp: Float, textWidthDp: Float
     ): TimeBand {
-        val availableDp = (floor - buttonBottom) * d - 2f
+        val availableDp = (floor - buttonBottom) * d - TIME_CLEARANCE_DP
         val widthScale = if (textWidthDp > 0f) minOf(1f, width * d / textWidthDp) else 1f
-        val gapDp = minOf(preferredGap, (availableDp - lineDp * widthScale).coerceAtLeast(6f))
+        val gapDp = minOf(preferredGap, (availableDp - lineDp * widthScale).coerceAtLeast(GLANCE_TIME_GAP_DP))
         val line = minOf(lineDp * widthScale, (availableDp - gapDp).coerceAtLeast(0f))
         val scale = if (lineDp > 0f) line / lineDp else widthScale
         return TimeBand(buttonBottom + (gapDp + line / 2f) / d, width, scale)

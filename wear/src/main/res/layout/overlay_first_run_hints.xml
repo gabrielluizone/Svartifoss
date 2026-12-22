@@ -67,7 +67,7 @@
                 android:layout_weight="1"
                 android:accessibilityLiveRegion="polite"
                 android:autoSizeMaxTextSize="12sp"
-                android:autoSizeMinTextSize="9dp"
+                android:autoSizeMinTextSize="10dp"
                 android:autoSizeStepGranularity="0.5dp"
                 android:autoSizeTextType="uniform"
                 android:gravity="center"

@@ -47,6 +47,7 @@ import com.svartifoss.snfell.R
 import com.svartifoss.snfell.common.R as commonR
 import com.svartifoss.snfell.common.TitleBand
 import com.svartifoss.snfell.common.TransportRow
+import com.svartifoss.snfell.common.WatchTextSize
 import com.svartifoss.snfell.watch.view.compose.FaceClock
 import com.svartifoss.snfell.watch.view.rememberDrawnProgress
 
@@ -179,7 +180,7 @@ private fun TransportHeader(
             AdaptiveTitleText(text = state.title, mode = state.titleTextMode, state = text,
                     typography = text.titleTypography, color = titleTextColor(state, Color.White),
                     fontSize = (if (tile) 16f * k else 17f).sp, lineHeight = (20f * k).sp,
-                    minFontSize = (12f * k).sp,
+                    minFontSize = WatchTextSize.MIN_TITLE_SP.sp,
                     fontFamily = state.titleFont, maxLines = 1,
                     modifier = Modifier.weight(1f, fill = false))
         }

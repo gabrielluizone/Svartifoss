@@ -101,6 +101,7 @@ import com.svartifoss.snfell.common.AlbumArtMotion
 import com.svartifoss.snfell.common.BitmapBlur
 import com.svartifoss.snfell.common.CoverMotion
 import com.svartifoss.snfell.common.OverlayBackdropPatterns
+import com.svartifoss.snfell.common.WatchTextSize
 import com.svartifoss.snfell.common.WatchTypography
 import com.svartifoss.snfell.common.TitleTextMode
 import com.svartifoss.snfell.common.TitleBand
@@ -1583,7 +1584,8 @@ internal fun AdaptiveTitleText(
         letterSpacing: TextUnit = TextUnit.Unspecified,
         lineHeight: TextUnit = TextUnit.Unspecified,
         textAlign: TextAlign = TextAlign.Center,
-        minFontSize: TextUnit = (fontSize.value * 0.62f).sp,
+        minFontSize: TextUnit =
+                WatchTextSize.shrinkFloor(fontSize.value, WatchTextSize.MIN_TITLE_SP).sp,
         typography: WatchTypography.TextSpec = WatchTypography.IDENTITY_TEXT,
         maxLines: Int? = null,
         shadow: Shadow? = state.titleShadow,
@@ -1644,7 +1646,8 @@ internal fun AdaptiveTitleText(
          *  grew, and a wrapped title at 220% drew its second line over its first. */
         lineHeight: TextUnit = TextUnit.Unspecified,
         textAlign: TextAlign = TextAlign.Center,
-        minFontSize: TextUnit = (fontSize.value * 0.62f).sp,
+        minFontSize: TextUnit =
+                WatchTextSize.shrinkFloor(fontSize.value, WatchTextSize.MIN_TITLE_SP).sp,
         typography: WatchTypography.TextSpec = WatchTypography.IDENTITY_TEXT,
         /**
          * Hard ceiling on the line count, for a face whose title sits in a band of fixed height.
@@ -2395,8 +2398,8 @@ private fun designedVertical(alignment: Alignment): Alignment.Vertical = when (a
  * already rasterized on a padded optical canvas - so it is fitted whole rather than
  * circle-cropped, which would clip the glyph's edges; the launcher-icon fallback stays
  * presentable under the same treatment. Callers pass a [size] proportional to their own artist
- * typography: the curated faces set 8sp uppercase micro-type against Immersive's 13sp, and a
- * single shared icon size would dominate those lines instead of annotating them.
+ * typography: some curated faces set a 10sp caption against Immersive's 13sp, and a single shared
+ * icon size would dominate those lines instead of annotating them.
  *
  * Emits nothing in ambient mode - the AOD contract is outline-only and free of filled artwork.
  */
@@ -2489,6 +2492,7 @@ internal fun ArtistLineText(
                 letterSpacing = letterSpacing,
                 lineHeight = lineHeight,
                 textAlign = textAlign,
+                minFontSize = WatchTextSize.shrinkFloor(fontSize.value, WatchTextSize.MIN_SP).sp,
                 typography = state.artistTypography,
                 shadow = state.artistShadow,
                 outline = state.artistOutline,
