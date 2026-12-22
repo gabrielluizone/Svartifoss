@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="whats_new_item_notification">चलाना रोकने या थोड़ी देर के लिए पॉज़ करने के कुछ सेकंड बाद फ़ोन की सूचना हट जाती है।</string>
-    <string name="whats_new_item_paused_hold">ऑटोमेशन सेटिंग में चुनें कि पॉज़ करने के बाद घड़ी के डायल पर शॉर्टकट कितनी देर दिखे।</string>
+    <string name="whats_new_item_layouts">तेज़ प्लेबैक कंट्रोल या Android 4.4.4 से प्रेरित KitKat लेआउट आज़माएँ।</string>
+    <string name="whats_new_item_touch">गाना बदलते समय गलती से प्लेबैक रुकने से बचाने के लिए बीच का टच क्षेत्र छोटा करें।</string>
+    <string name="whats_new_item_next_major">अगला वर्शन Svartifoss 5 होगा—2027 के लिए एक बड़ा अपडेट तैयार किया जा रहा है।</string>
 </resources>

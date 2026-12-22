@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="whats_new_item_notification">Ойнатуды кідірткеннен немесе тоқтатқаннан кейін бірнеше секундтан соң телефондағы хабарландыру жоғалады.</string>
-    <string name="whats_new_item_paused_hold">Автоматтандыру параметрлерінде кідірістен кейін таңбашаның сағат циферблатында қанша уақыт көрінетінін таңдаңыз.</string>
+    <string name="whats_new_item_layouts">Ойнатуды жылдам басқаруды немесе Android 4.4.4 үлгісіндегі KitKat орналасуын қолданып көріңіз.</string>
+    <string name="whats_new_item_touch">Әнді ауыстырғанда байқаусызда кідіртіп қоймау үшін ортадағы сенсорлық аймақты кішірейтіңіз.</string>
+    <string name="whats_new_item_next_major">Келесі нұсқа — Svartifoss 5, 2027 жылға жоспарланған ауқымды жаңарту.</string>
 </resources>

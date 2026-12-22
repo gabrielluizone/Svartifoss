@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="whats_new_item_notification">اعلان گوشی چند ثانیه پس از مکث یا توقف پخش ناپدید می‌شود.</string>
-    <string name="whats_new_item_paused_hold">در تنظیمات خودکارسازی انتخاب کنید میان‌بر پس از مکث چه مدت روی صفحهٔ ساعت دیده شود.</string>
+    <string name="whats_new_item_layouts">کنترل سریع پخش یا چیدمان KitKat با الهام از Android 4.4.4 را امتحان کنید.</string>
+    <string name="whats_new_item_touch">ناحیه لمسی وسط را کوچک کنید تا هنگام رد کردن آهنگ، پخش ناخواسته متوقف نشود.</string>
+    <string name="whats_new_item_next_major">نسخهٔ بعدی Svartifoss 5 خواهد بود؛ به‌روزرسانی بزرگی که برای سال ۲۰۲۷ برنامه‌ریزی شده است.</string>
 </resources>

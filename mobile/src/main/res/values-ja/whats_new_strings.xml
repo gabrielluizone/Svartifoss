@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="whats_new_item_notification">再生を一時停止または停止すると、数秒後にスマートフォンの通知が消えます。</string>
-    <string name="whats_new_item_paused_hold">自動化の設定で、一時停止後に文字盤にショートカットを表示する時間を選べます。</string>
+    <string name="whats_new_item_layouts">再生中の曲をすぐに操作できるレイアウトと、Android 4.4.4 をイメージした KitKat が加わりました。</string>
+    <string name="whats_new_item_touch">中央のタッチ領域を小さくすると、曲をスキップするときの誤った一時停止を防げます。</string>
+    <string name="whats_new_item_next_major">次のバージョンはSvartifoss 5です。2027年に予定している大型アップデートです。</string>
 </resources>

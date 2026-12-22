@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="whats_new_item_notification">Обавештење на телефону нестаје неколико секунди након паузирања или заустављања репродукције.</string>
-    <string name="whats_new_item_paused_hold">У подешавањима аутоматизације одаберите колико дуго пречица остаје на бројчанику након паузе.</string>
+    <string name="whats_new_item_layouts">Испробајте брзе контроле репродукције или распоред KitKat инспирисан Android-ом 4.4.4.</string>
+    <string name="whats_new_item_touch">Смањите средишњу додирну област да не бисте случајно паузирали музику при промени песме.</string>
+    <string name="whats_new_item_next_major">Sledeća verzija biće Svartifoss 5, veliko ažuriranje planirano za 2027.</string>
 </resources>

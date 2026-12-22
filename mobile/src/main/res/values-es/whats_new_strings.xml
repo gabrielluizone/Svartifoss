@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="whats_new_item_notification">La notificación del teléfono desaparece unos segundos después de pausar o detener la reproducción.</string>
-    <string name="whats_new_item_paused_hold">En los ajustes de automatización, elige cuánto tiempo se muestra el acceso directo en la esfera del reloj tras la pausa.</string>
+    <string name="whats_new_item_layouts">Prueba los controles rápidos de reproducción o el diseño KitKat inspirado en Android 4.4.4.</string>
+    <string name="whats_new_item_touch">Reduce el área táctil central para no pausar por error al cambiar de canción.</string>
+    <string name="whats_new_item_next_major">La próxima versión será Svartifoss 5, una gran actualización prevista para 2027.</string>
 </resources>

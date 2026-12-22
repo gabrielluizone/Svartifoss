@@ -2,6 +2,32 @@
 
 ## Unreleased
 
+## 4.4.4 — KitKat Edition
+
+### Added
+
+- **Glance** brings the watch Tile’s controls into the player with Google Sans Flex, colours from the cover and a matching tonal queue and quick panel. It uses your assigned mini buttons and keeps the elapsed and total time readable between them.
+- **KitKat** pairs full-screen cover art and Roboto with Holo blue, sharp playback glyphs and graphite panels. The queue uses square artwork, volume uses a centered segmented meter, and seeking uses a blue timeline. You can change the progress colour under Watch → Player → Progress.
+- **Adjustable play/pause area.** Under Watch → Player → Controls, drag the slider or type any whole percentage from 1% to 100%. The circle’s diameter defaults to 30% of the screen and spans the whole dial at 100%. The open watch player previews the circle in the current accent colour for three seconds. The icon stays the same size and visible buttons still take priority.
+- **Playback button styles.** Glance and KitKat offer light buttons with dark icons, dark buttons with light icons, the Tile style with translucent side buttons, and outlines in white or the progress colour. Mix these settings with your preferred artwork, fonts and colours and save the combination as a custom theme.
+- **Choose how long the phone notification stays after a pause.** Under Settings → Apps → Phone notification after pausing, pick a time from 3 seconds to 1 hour, or choose Always to keep it visible until you stop the controls. The default is still 3 seconds.
+- **Close controls when time is up.** Turn this on to stop the phone service and close Svartifoss on the watch when the timer runs out. Resuming playback cancels the timer. This option is off by default.
+- **KitKat launcher icon.** Under Settings → General → Launcher icon, choose the red-and-white Svartifoss oval. The phone uses a solid red adaptive background with the oval as its foreground. The watch keeps the white badge with the chocolate mark. GitHub offers the original icon and KitKat. Google Play offers all eight icons.
+
+### Changed
+
+- **Playback icons share one picker.** Choose play and pause independently in Watch → Player → Controls → Playback icons. On layouts with track buttons, four skip styles pair each next icon with a mirrored previous icon.
+- **Fewer requests to the music player.** The phone reuses the same queue and track details for the watch and the notification. Routine progress updates no longer trigger extra checks for the active player.
+- **The watch releases unused artwork.** When no screen needs them for 15 seconds, the watch frees the images for the queue, streaming shortcuts and nearby tracks. If the list changes while you're away, only the latest version loads when you return.
+
+### Fixed
+
+- **The Apps tab in Settings opens the right page.** Jumping straight from General to Apps could show the Data & support page instead.
+
+### Looking ahead
+
+The next version will be **Svartifoss 5**, a major update planned for 2027.
+
 ## 4.4.3
 
 Even I got tired of “Svartifoss active”. The notification now takes three seconds to go away. It took me several releases to fix it.

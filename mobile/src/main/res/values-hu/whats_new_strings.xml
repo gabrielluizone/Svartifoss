@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="whats_new_item_notification">A telefonos értesítés néhány másodperccel a lejátszás szüneteltetése vagy leállítása után eltűnik.</string>
-    <string name="whats_new_item_paused_hold">Az automatizálási beállításokban kiválaszthatod, hogy szüneteltetés után meddig maradjon a parancsikon a számlapon.</string>
+    <string name="whats_new_item_layouts">Próbáld ki a gyors lejátszásvezérlést vagy az Android 4.4.4 ihlette KitKat elrendezést.</string>
+    <string name="whats_new_item_touch">Csökkentsd a középső érintési területet, hogy számváltáskor ne állítsd le véletlenül a zenét.</string>
+    <string name="whats_new_item_next_major">A következő verzió a Svartifoss 5 lesz, egy 2027-re tervezett nagy frissítés.</string>
 </resources>

@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="whats_new_item_notification">இயக்கத்தை இடைநிறுத்தியோ நிறுத்தியோ சில நொடிகளில் மொபைல் அறிவிப்பு மறைந்துவிடும்.</string>
-    <string name="whats_new_item_paused_hold">இடைநிறுத்திய பிறகு வாட்ச் முகப்பில் குறுக்குவழி எவ்வளவு நேரம் தெரிய வேண்டும் என்பதைத் தானியங்கு அமைப்புகளில் தேர்வு செய்யவும்.</string>
+    <string name="whats_new_item_layouts">விரைவு இயக்கக் கட்டுப்பாடுகள் அல்லது Android 4.4.4 பாணியிலான KitKat தளவமைப்பை முயலுங்கள்.</string>
+    <string name="whats_new_item_touch">பாடலை மாற்றும்போது தவறுதலாக இடைநிறுத்துவதைத் தவிர்க்க நடுத் தொடு பகுதியைச் சுருக்குங்கள்.</string>
+    <string name="whats_new_item_next_major">அடுத்த பதிப்பு Svartifoss 5; 2027-ல் வரவுள்ள பெரிய புதுப்பிப்பு.</string>
 </resources>

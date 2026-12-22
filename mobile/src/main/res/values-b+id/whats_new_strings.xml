@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="whats_new_item_notification">Notifikasi ponsel menghilang beberapa detik setelah pemutaran dijeda atau dihentikan.</string>
-    <string name="whats_new_item_paused_hold">Di setelan otomatisasi, pilih berapa lama pintasan tetap terlihat di tampilan jam setelah dijeda.</string>
+    <string name="whats_new_item_layouts">Coba kontrol pemutaran cepat atau tata letak KitKat yang terinspirasi Android 4.4.4.</string>
+    <string name="whats_new_item_touch">Perkecil area sentuh tengah agar lagu tidak terjeda tanpa sengaja saat berganti lagu.</string>
+    <string name="whats_new_item_next_major">Versi berikutnya adalah Svartifoss 5, pembaruan besar yang direncanakan untuk 2027.</string>
 </resources>

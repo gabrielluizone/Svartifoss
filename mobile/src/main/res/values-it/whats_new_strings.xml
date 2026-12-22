@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="whats_new_item_notification">La notifica sul telefono scompare pochi secondi dopo la pausa o l’interruzione della riproduzione.</string>
-    <string name="whats_new_item_paused_hold">Nelle impostazioni di automazione, scegli quanto tempo resta visibile il collegamento sul quadrante dopo la pausa.</string>
+    <string name="whats_new_item_layouts">Prova i comandi rapidi di riproduzione o il layout KitKat ispirato ad Android 4.4.4.</string>
+    <string name="whats_new_item_touch">Riduci l’area di tocco centrale per evitare pause involontarie quando cambi brano.</string>
+    <string name="whats_new_item_next_major">La prossima versione sarà Svartifoss 5, un importante aggiornamento previsto per il 2027.</string>
 </resources>

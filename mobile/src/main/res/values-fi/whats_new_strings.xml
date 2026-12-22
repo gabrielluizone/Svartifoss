@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="whats_new_item_notification">Puhelimen ilmoitus katoaa muutaman sekunnin kuluttua toiston keskeyttämisestä tai lopettamisesta.</string>
-    <string name="whats_new_item_paused_hold">Valitse automaatioasetuksissa, kuinka kauan pikakuvake näkyy kellotaulussa keskeytyksen jälkeen.</string>
+    <string name="whats_new_item_layouts">Kokeile toiston pikapainikkeita tai Android 4.4.4:n innoittamaa KitKat-asettelua.</string>
+    <string name="whats_new_item_touch">Pienennä keskialueen kosketuspintaa, jotta et keskeytä toistoa vahingossa kappaletta vaihtaessasi.</string>
+    <string name="whats_new_item_next_major">Seuraava versio on Svartifoss 5, suuri päivitys vuodelle 2027.</string>
 </resources>

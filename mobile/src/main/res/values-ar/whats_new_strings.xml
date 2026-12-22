@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="whats_new_item_notification">يختفي إشعار الهاتف بعد بضع ثوانٍ من إيقاف التشغيل مؤقتًا أو إنهائه.</string>
-    <string name="whats_new_item_paused_hold">اختر مدة بقاء الاختصار على واجهة الساعة بعد الإيقاف المؤقت من إعدادات الأتمتة.</string>
+    <string name="whats_new_item_layouts">جرّب أدوات التحكم السريع بالتشغيل أو تصميم KitKat المستوحى من Android 4.4.4.</string>
+    <string name="whats_new_item_touch">صغّر منطقة اللمس الوسطى لتجنب الإيقاف المؤقت بالخطأ عند تخطي الأغاني.</string>
+    <string name="whats_new_item_next_major">الإصدار التالي هو Svartifoss 5، تحديث كبير مخطط له في عام 2027.</string>
 </resources>

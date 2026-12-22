@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="whats_new_item_notification">The phone notification disappears a few seconds after you pause or stop playback.</string>
-    <string name="whats_new_item_paused_hold">Choose how long the watch face shortcut stays visible after you pause in Settings → Automation.</string>
+    <string name="whats_new_item_layouts">Try Glance for quick controls or KitKat for a player inspired by Android 4.4.4.</string>
+    <string name="whats_new_item_touch">Shrink the center touch area to avoid pausing when you skip tracks.</string>
+    <string name="whats_new_item_next_major">Next up: Svartifoss 5, a major update planned for 2027.</string>
 </resources>

@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="whats_new_item_notification">Pemberitahuan telefon hilang beberapa saat selepas anda menjeda atau menghentikan main balik.</string>
-    <string name="whats_new_item_paused_hold">Dalam tetapan automasi, pilih tempoh pintasan dipaparkan pada muka jam selepas main balik dijeda.</string>
+    <string name="whats_new_item_layouts">Cuba kawalan main balik pantas atau reka letak KitKat yang diilhamkan oleh Android 4.4.4.</string>
+    <string name="whats_new_item_touch">Kecilkan kawasan sentuhan tengah untuk mengelakkan jeda tidak sengaja apabila melangkau lagu.</string>
+    <string name="whats_new_item_next_major">Versi seterusnya ialah Svartifoss 5, kemas kini besar yang dirancang untuk 2027.</string>
 </resources>

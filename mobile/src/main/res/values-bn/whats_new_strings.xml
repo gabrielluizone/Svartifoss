@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="whats_new_item_notification">প্লেব্যাক বিরতি দিলে বা থামালে কয়েক সেকেন্ড পর ফোনের বিজ্ঞপ্তি চলে যায়।</string>
-    <string name="whats_new_item_paused_hold">বিরতির পর ঘড়ির ডায়ালে কতক্ষণ শর্টকাট দেখা যাবে তা অটোমেশন সেটিংসে বেছে নিন।</string>
+    <string name="whats_new_item_layouts">দ্রুত প্লেব্যাক নিয়ন্ত্রণ বা Android 4.4.4 থেকে অনুপ্রাণিত KitKat লেআউট ব্যবহার করে দেখুন।</string>
+    <string name="whats_new_item_touch">গান বদলানোর সময় ভুল করে বিরতি দেওয়া এড়াতে মাঝের স্পর্শের জায়গা ছোট করুন।</string>
+    <string name="whats_new_item_next_major">পরের সংস্করণ হবে Svartifoss 5—২০২৭ সালের জন্য পরিকল্পিত একটি বড় আপডেট।</string>
 </resources>

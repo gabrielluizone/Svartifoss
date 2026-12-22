@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="whats_new_item_notification">Aviseringen på telefonen försvinner några sekunder efter att du pausar eller stoppar uppspelningen.</string>
-    <string name="whats_new_item_paused_hold">Välj hur länge genvägen ska visas på urtavlan efter paus i inställningarna för automatisering.</string>
+    <string name="whats_new_item_layouts">Prova snabbkontrollerna för uppspelning eller KitKat-layouten inspirerad av Android 4.4.4.</string>
+    <string name="whats_new_item_touch">Minska tryckytan i mitten för att undvika oavsiktliga pauser när du byter låt.</string>
+    <string name="whats_new_item_next_major">Nästa version blir Svartifoss 5, en stor uppdatering som planeras till 2027.</string>
 </resources>

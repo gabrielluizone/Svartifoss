@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="whats_new_item_notification">Уведомление на телефоне исчезает через несколько секунд после паузы или остановки воспроизведения.</string>
-    <string name="whats_new_item_paused_hold">В настройках автоматизации выберите, как долго после паузы ярлык остаётся на циферблате.</string>
+    <string name="whats_new_item_layouts">Попробуйте быстрое управление воспроизведением или оформление KitKat в стиле Android 4.4.4.</string>
+    <string name="whats_new_item_touch">Уменьшите центральную зону касания, чтобы случайно не ставить музыку на паузу при смене трека.</string>
+    <string name="whats_new_item_next_major">Следующей версией станет Svartifoss 5 — крупное обновление, запланированное на 2027 год.</string>
 </resources>

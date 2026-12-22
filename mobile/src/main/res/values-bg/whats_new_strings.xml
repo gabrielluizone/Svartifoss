@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="whats_new_item_notification">Известието на телефона изчезва няколко секунди след пауза или спиране на възпроизвеждането.</string>
-    <string name="whats_new_item_paused_hold">В настройките за автоматизация изберете колко време след пауза да се вижда прекият път на циферблата.</string>
+    <string name="whats_new_item_layouts">Опитайте бързите контроли за възпроизвеждане или оформлението KitKat, вдъхновено от Android 4.4.4.</string>
+    <string name="whats_new_item_touch">Намалете централната зона за докосване, за да не спирате музиката по погрешка при смяна на песен.</string>
+    <string name="whats_new_item_next_major">Следващата версия ще е Svartifoss 5 — голяма актуализация, планирана за 2027 г.</string>
 </resources>

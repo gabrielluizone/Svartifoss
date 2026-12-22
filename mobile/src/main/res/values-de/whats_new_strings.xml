@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="whats_new_item_notification">Die Benachrichtigung auf dem Smartphone verschwindet wenige Sekunden nach dem Pausieren oder Beenden der Wiedergabe.</string>
-    <string name="whats_new_item_paused_hold">In den Automatisierungseinstellungen kannst du auswählen, wie lange die Verknüpfung nach einer Pause auf dem Zifferblatt bleibt.</string>
+    <string name="whats_new_item_layouts">Probiere die Schnellsteuerung für die Wiedergabe oder das von Android 4.4.4 inspirierte KitKat-Layout aus.</string>
+    <string name="whats_new_item_touch">Verkleinere die mittlere Tippfläche, damit du beim Titelwechsel nicht versehentlich pausierst.</string>
+    <string name="whats_new_item_next_major">Als Nächstes kommt Svartifoss 5, ein großes Update für 2027.</string>
 </resources>

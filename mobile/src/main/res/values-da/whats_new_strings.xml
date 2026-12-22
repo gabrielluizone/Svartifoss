@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="whats_new_item_notification">Notifikationen på telefonen forsvinder få sekunder efter, at du sætter afspilningen på pause eller stopper den.</string>
-    <string name="whats_new_item_paused_hold">Vælg i indstillingerne for automatisering, hvor længe genvejen bliver på urskiven efter en pause.</string>
+    <string name="whats_new_item_layouts">Prøv de hurtige afspilningsknapper eller KitKat-layoutet inspireret af Android 4.4.4.</string>
+    <string name="whats_new_item_touch">Gør det midterste trykområde mindre, så du ikke ved et uheld sætter musikken på pause, når du skifter nummer.</string>
+    <string name="whats_new_item_next_major">Næste version bliver Svartifoss 5, en stor opdatering planlagt til 2027.</string>
 </resources>

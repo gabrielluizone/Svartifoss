@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="whats_new_item_notification">Kusang nawawala ang notification sa telepono ilang segundo matapos mong i-pause o ihinto ang pag-play.</string>
-    <string name="whats_new_item_paused_hold">Sa mga setting ng automation, piliin kung gaano katagal makikita ang shortcut sa watch face pagkatapos mag-pause.</string>
+    <string name="whats_new_item_layouts">Subukan ang mabilis na kontrol sa pag-play o ang layout na KitKat na hango sa Android 4.4.4.</string>
+    <string name="whats_new_item_touch">Paliitin ang gitnang touch area para hindi aksidenteng ma-pause ang musika kapag lumalaktaw ng kanta.</string>
+    <string name="whats_new_item_next_major">Ang susunod na bersyon ay Svartifoss 5, isang malaking update na nakaplano para sa 2027.</string>
 </resources>

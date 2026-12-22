@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="whats_new_item_notification">재생을 일시중지하거나 중지하면 몇 초 후 휴대전화 알림이 사라집니다.</string>
-    <string name="whats_new_item_paused_hold">자동화 설정에서 일시중지 후 시계 화면에 바로가기를 표시할 시간을 선택하세요.</string>
+    <string name="whats_new_item_layouts">빠른 재생 제어 레이아웃과 Android 4.4.4에서 영감을 받은 KitKat을 사용해 보세요.</string>
+    <string name="whats_new_item_touch">곡을 넘길 때 실수로 일시 정지하지 않도록 중앙 터치 영역을 줄여 보세요.</string>
+    <string name="whats_new_item_next_major">다음 버전은 Svartifoss 5이며, 2027년에 선보일 대규모 업데이트입니다.</string>
 </resources>

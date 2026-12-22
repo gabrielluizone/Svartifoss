@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="whats_new_item_notification">Obavijest na telefonu nestaje nekoliko sekundi nakon pauziranja ili zaustavljanja reprodukcije.</string>
-    <string name="whats_new_item_paused_hold">U postavkama automatizacije odaberite koliko dugo prečac ostaje na brojčaniku nakon pauziranja.</string>
+    <string name="whats_new_item_layouts">Isprobajte brze kontrole reprodukcije ili raspored KitKat nadahnut Androidom 4.4.4.</string>
+    <string name="whats_new_item_touch">Smanjite središnje područje dodira kako ne biste slučajno pauzirali glazbu pri promjeni pjesme.</string>
+    <string name="whats_new_item_next_major">Sljedi Svartifoss 5, veliko ažuriranje planirano za 2027.</string>
 </resources>

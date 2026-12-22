@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="whats_new_item_notification">A notificação do celular some alguns segundos depois que você pausa ou encerra a reprodução.</string>
-    <string name="whats_new_item_paused_hold">Em Configurações → Automação, escolha por quanto tempo o atalho fica no mostrador do relógio após a pausa.</string>
+    <string name="whats_new_item_layouts">Experimente Glance, inspirado no bloco do relógio, ou o KitKat, uma homenagem ao Android 4.4.4.</string>
+    <string name="whats_new_item_touch">Reduza a área de toque central para evitar pausas sem querer ao pular faixas.</string>
+    <string name="whats_new_item_next_major">A próxima versão será o Svartifoss 5, uma grande atualização prevista para 2027.</string>
 </resources>

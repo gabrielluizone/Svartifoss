@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="whats_new_item_notification">ప్లేబ్యాక్‌ను పాజ్ చేసినా లేదా ఆపివేసినా కొన్ని సెకన్లలో ఫోన్ నోటిఫికేషన్ అదృశ్యమవుతుంది.</string>
-    <string name="whats_new_item_paused_hold">పాజ్ చేసిన తర్వాత వాచ్ ఫేస్‌పై షార్ట్‌కట్ ఎంతసేపు కనిపించాలో ఆటోమేషన్ సెట్టింగ్‌లలో ఎంచుకోండి.</string>
+    <string name="whats_new_item_layouts">త్వరిత ప్లేబ్యాక్ నియంత్రణలు లేదా Android 4.4.4 స్ఫూర్తితో రూపొందించిన KitKat లేఅవుట్‌ను ప్రయత్నించండి.</string>
+    <string name="whats_new_item_touch">పాట మార్చేటప్పుడు పొరపాటున ఆగకుండా మధ్యలోని టచ్ ప్రాంతాన్ని తగ్గించండి.</string>
+    <string name="whats_new_item_next_major">తదుపరి వెర్షన్ Svartifoss 5; 2027 కోసం పెద్ద అప్‌డేట్‌గా ప్రణాళికలో ఉంది.</string>
 </resources>

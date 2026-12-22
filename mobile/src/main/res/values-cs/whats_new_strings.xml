@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="whats_new_item_notification">Oznámení na telefonu zmizí pár sekund po pozastavení nebo zastavení přehrávání.</string>
-    <string name="whats_new_item_paused_hold">V nastavení automatizace zvolte, jak dlouho po pozastavení zůstane na ciferníku zástupce.</string>
+    <string name="whats_new_item_layouts">Vyzkoušejte rychlé ovládání přehrávání nebo rozvržení KitKat inspirované Androidem 4.4.4.</string>
+    <string name="whats_new_item_touch">Zmenšete středovou dotykovou oblast, abyste při přeskakování skladeb omylem nepozastavili přehrávání.</string>
+    <string name="whats_new_item_next_major">Další verze bude Svartifoss 5, velká aktualizace plánovaná na rok 2027.</string>
 </resources>

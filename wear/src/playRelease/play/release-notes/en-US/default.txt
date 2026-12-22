@@ -1,7 +1,7 @@
-4.4.3 — Even I got tired of “Svartifoss active”
+4.4.4 — KitKat Edition
 
-The notification now takes 3 seconds to go away. It took me several releases to fix it.
-
-• It clears when you pause or stop playback and stays put between tracks if the gap is short.
-• The 30-minute timer only affects the watch face shortcut. You can now change it in Settings → Automation, even while paused.
-• “Open when nothing is playing” shows its options again.
+• Glance brings Tile-style controls to the player; KitKat adds full-screen art, Holo blue and graphite panels.
+• Choose button styles and resize the play/pause area from 1% to 100%.
+• Set how long the phone notification stays after pausing and whether controls close on timeout.
+• Choose the KitKat launcher icon and seven other styles on Google Play.
+• Next up: Svartifoss 5, a major update planned for 2027.

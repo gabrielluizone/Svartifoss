@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="whats_new_item_notification">Tilkynningin í símanum hverfur nokkrum sekúndum eftir að þú gerir hlé á spilun eða stöðvar hana.</string>
-    <string name="whats_new_item_paused_hold">Í sjálfvirknistillingum geturðu valið hversu lengi flýtileiðin sést á úrskífunni eftir að gert er hlé.</string>
+    <string name="whats_new_item_layouts">Prófaðu flýtistýringu spilunar eða KitKat-útlitið sem sækir innblástur í Android 4.4.4.</string>
+    <string name="whats_new_item_touch">Minnkaðu snertisvæðið í miðjunni til að setja ekki óvart á pásu þegar þú skiptir um lag.</string>
+    <string name="whats_new_item_next_major">Næsta útgáfa verður Svartifoss 5, stór uppfærsla sem er áætluð árið 2027.</string>
 </resources>

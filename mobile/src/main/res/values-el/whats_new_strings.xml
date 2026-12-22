@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="whats_new_item_notification">Η ειδοποίηση στο τηλέφωνο εξαφανίζεται λίγα δευτερόλεπτα μετά την παύση ή τη διακοπή της αναπαραγωγής.</string>
-    <string name="whats_new_item_paused_hold">Στις ρυθμίσεις αυτοματισμού, επιλέξτε πόσο θα παραμένει η συντόμευση στην πρόσοψη του ρολογιού μετά την παύση.</string>
+    <string name="whats_new_item_layouts">Δοκιμάστε τα γρήγορα χειριστήρια αναπαραγωγής ή τη διάταξη KitKat με έμπνευση από το Android 4.4.4.</string>
+    <string name="whats_new_item_touch">Μικρύνετε την κεντρική περιοχή αφής για να μην πατάτε κατά λάθος παύση όταν αλλάζετε κομμάτι.</string>
+    <string name="whats_new_item_next_major">Η επόμενη έκδοση θα είναι το Svartifoss 5, μια μεγάλη ενημέρωση που έχει προγραμματιστεί για το 2027.</string>
 </resources>

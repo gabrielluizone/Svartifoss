@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="whats_new_item_notification">Thông báo trên điện thoại sẽ biến mất vài giây sau khi bạn tạm dừng hoặc dừng phát.</string>
-    <string name="whats_new_item_paused_hold">Trong phần cài đặt tự động hóa, hãy chọn thời gian hiển thị lối tắt trên mặt đồng hồ sau khi tạm dừng.</string>
+    <string name="whats_new_item_layouts">Thử các nút điều khiển phát nhanh hoặc bố cục KitKat lấy cảm hứng từ Android 4.4.4.</string>
+    <string name="whats_new_item_touch">Thu nhỏ vùng chạm ở giữa để tránh vô tình tạm dừng khi chuyển bài.</string>
+    <string name="whats_new_item_next_major">Phiên bản tiếp theo sẽ là Svartifoss 5, bản cập nhật lớn dự kiến ra mắt trong năm 2027.</string>
 </resources>

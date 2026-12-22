@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="whats_new_item_notification">Powiadomienie na telefonie znika kilka sekund po wstrzymaniu lub zatrzymaniu odtwarzania.</string>
-    <string name="whats_new_item_paused_hold">W ustawieniach automatyzacji wybierz, jak długo po wstrzymaniu odtwarzania skrót ma być widoczny na tarczy zegarka.</string>
+    <string name="whats_new_item_layouts">Wypróbuj szybkie sterowanie odtwarzaniem lub układ KitKat inspirowany Androidem 4.4.4.</string>
+    <string name="whats_new_item_touch">Zmniejsz środkowy obszar dotyku, aby uniknąć przypadkowych pauz przy zmianie utworu.</string>
+    <string name="whats_new_item_next_major">Następną wersją będzie Svartifoss 5 — duża aktualizacja planowana na 2027 rok.</string>
 </resources>

@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="whats_new_item_notification">暂停或停止播放几秒后，手机通知会自动消失。</string>
-    <string name="whats_new_item_paused_hold">在自动化设置中，选择暂停后快捷方式在表盘上保留的时间。</string>
+    <string name="whats_new_item_layouts">试试Glance的快捷控制，或体验灵感源自 Android 4.4.4 的 KitKat 布局。</string>
+    <string name="whats_new_item_touch">缩小中央触控区域，避免切歌时误触暂停。</string>
+    <string name="whats_new_item_next_major">下一个版本将是 Svartifoss 5，这是一项计划于 2027 年推出的大型更新。</string>
 </resources>

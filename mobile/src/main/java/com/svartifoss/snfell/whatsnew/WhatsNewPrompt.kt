@@ -42,7 +42,7 @@ object WhatsNewPrompt {
      * The first build that carries the notes below. An update from anything older shows them; an
      * update from this one onwards, or a fresh install, does not.
      */
-    const val FIRST_RELEASE_WITH_NOTES = 100L
+    const val FIRST_RELEASE_WITH_NOTES = 101L
 
     private const val PREFS = "whats_new"
     private const val KEY_LAST_SEEN_VERSION_CODE = "last_seen_version_code"
@@ -113,6 +113,7 @@ object WhatsNewPrompt {
     }
 
     internal fun items(context: Context): List<Item> = listOf(
-            Item(R.drawable.ic_bell, context.getString(R.string.whats_new_item_notification)),
-            Item(R.drawable.ic_watch, context.getString(R.string.whats_new_item_paused_hold)))
+            Item(R.drawable.ic_watch, context.getString(R.string.whats_new_item_layouts)),
+            Item(R.drawable.ic_transport_controls, context.getString(R.string.whats_new_item_touch)),
+            Item(R.drawable.ic_update_available, context.getString(R.string.whats_new_item_next_major)))
 }

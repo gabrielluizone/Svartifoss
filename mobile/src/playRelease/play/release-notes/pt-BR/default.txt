@@ -1,7 +1,7 @@
-4.4.3 — Até eu cansei do “Svartifoss ativo”
+4.4.4 — Edição KitKat
 
-A notificação agora leva 3 segundos pra ir embora. Eu levei várias versões pra resolver isso.
-
-• Ela some quando você pausa ou encerra a reprodução e fica nas trocas rápidas de faixa.
-• Os 30 minutos valem só para o atalho no relógio. Agora dá pra mudar esse tempo em Configurações → Automação, mesmo durante uma pausa.
-• “Abrir quando nada estiver tocando” voltou a mostrar as opções.
+• Glance leva controles no estilo do bloco ao player; KitKat traz capa em tela cheia, azul Holo e painéis grafite.
+• Escolha o estilo dos botões e ajuste a área de play/pausa de 1% a 100%.
+• Defina por quanto tempo a notificação fica após pausar e se os controles fecham ao fim.
+• No Google Play, escolha o ícone KitKat e outras sete opções.
+• A próxima versão será o Svartifoss 5, uma grande atualização prevista para 2027.

@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="whats_new_item_notification">La notification du téléphone disparaît quelques secondes après la mise en pause ou l’arrêt de la lecture.</string>
-    <string name="whats_new_item_paused_hold">Dans les paramètres d’automatisation, choisissez combien de temps le raccourci reste sur le cadran après une pause.</string>
+    <string name="whats_new_item_layouts">Essayez les commandes rapides de lecture ou la présentation KitKat inspirée d’Android 4.4.4.</string>
+    <string name="whats_new_item_touch">Réduisez la zone tactile centrale pour éviter une pause involontaire en changeant de morceau.</string>
+    <string name="whats_new_item_next_major">La prochaine version sera Svartifoss 5, une grande mise à jour prévue pour 2027.</string>
 </resources>

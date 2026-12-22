@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="whats_new_item_notification">ההתראה בטלפון נעלמת כמה שניות אחרי השהיית ההפעלה או עצירתה.</string>
-    <string name="whats_new_item_paused_hold">בהגדרות האוטומציה אפשר לבחור כמה זמן יישאר קיצור הדרך על פני השעון אחרי השהיה.</string>
+    <string name="whats_new_item_layouts">נסו את פקדי הניגון המהירים או את עיצוב KitKat בהשראת Android 4.4.4.</string>
+    <string name="whats_new_item_touch">הקטינו את אזור המגע המרכזי כדי למנוע השהיה בטעות בעת מעבר בין שירים.</string>
+    <string name="whats_new_item_next_major">הגרסה הבאה תהיה Svartifoss 5, עדכון גדול שמתוכנן ל־2027.</string>
 </resources>

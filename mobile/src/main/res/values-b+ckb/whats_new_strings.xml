@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="whats_new_item_notification">ئاگادارکردنەوەی مۆبایل چەند چرکەیەک دوای وەستاندنی کاتی یان کۆتایی پێهێنانی لێدان ون دەبێت.</string>
-    <string name="whats_new_item_paused_hold">لە ڕێکخستنەکانی خۆکارکردندا دیاری بکە کورتبڕەکە دوای وەستاندنی کاتی چەند لەسەر ڕووی کاتژمێرەکە بمێنێتەوە.</string>
+    <string name="whats_new_item_layouts">کۆنترۆڵی خێرای لێدان یان ڕووکارەکەی KitKat بە ئیلهام لە Android 4.4.4 تاقی بکەرەوە.</string>
+    <string name="whats_new_item_touch">ناوچەی دەستلێدانی ناوەڕاست بچووک بکەرەوە بۆ ئەوەی لە کاتی گۆڕینی گۆرانی بە هەڵە نەوەستێت.</string>
+    <string name="whats_new_item_next_major">وەشانی داهاتوو Svartifoss 5 دەبێت؛ نوێکارییەکی گەورە بۆ ساڵی 2027 پلاندانراوە.</string>
 </resources>

@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="whats_new_item_notification">Varselet på telefonen forsvinner noen sekunder etter at du setter avspillingen på pause eller stopper den.</string>
-    <string name="whats_new_item_paused_hold">Velg hvor lenge snarveien skal vises på urskiven etter pause i innstillingene for automatisering.</string>
+    <string name="whats_new_item_layouts">Prøv hurtigkontrollene for avspilling eller KitKat-oppsettet inspirert av Android 4.4.4.</string>
+    <string name="whats_new_item_touch">Gjør berøringsfeltet i midten mindre for å unngå utilsiktet pause når du bytter spor.</string>
+    <string name="whats_new_item_next_major">Neste versjon blir Svartifoss 5, en stor oppdatering planlagt for 2027.</string>
 </resources>

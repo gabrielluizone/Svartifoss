@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="whats_new_item_notification">ဖွင့်ထားသည်ကို ခေတ္တရပ်လျှင် သို့မဟုတ် ရပ်လိုက်လျှင် စက္ကန့်အနည်းငယ်အကြာတွင် ဖုန်းသတိပေးချက် ပျောက်သွားပါမည်။</string>
-    <string name="whats_new_item_paused_hold">ခေတ္တရပ်ပြီးနောက် နာရီမျက်နှာပြင်တွင် ဖြတ်လမ်းကို ပြသမည့်ကြာချိန်ကို အလိုအလျောက်လုပ်ဆောင်မှု ဆက်တင်များတွင် ရွေးပါ။</string>
+    <string name="whats_new_item_layouts">လျင်မြန်သော ဖွင့်ခြင်းထိန်းချုပ်မှုများ သို့မဟုတ် Android 4.4.4 မှ စိတ်ကူးရထားသော KitKat အပြင်အဆင်ကို စမ်းကြည့်ပါ။</string>
+    <string name="whats_new_item_touch">သီချင်းပြောင်းချိန်တွင် မတော်တဆ ခေတ္တရပ်ခြင်းမှ ကာကွယ်ရန် အလယ်ထိတွေ့ဧရိယာကို လျှော့ပါ။</string>
+    <string name="whats_new_item_next_major">နောက်ထွက်မယ့်ဗားရှင်းက Svartifoss 5 ဖြစ်ပြီး 2027 မှာ အကြီးစားအပ်ဒိတ်အဖြစ် ထွက်လာဖို့ စီစဉ်ထားပါတယ်။</string>
 </resources>
