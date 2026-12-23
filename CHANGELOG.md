@@ -8,6 +8,7 @@
 - **Previous and next fit what is playing.** During a podcast or an audiobook they go 10 seconds back and 30 ahead, and during a long video 10 each way. The buttons show the amount. Songs still change tracks. The app works out most of it by itself, and if it gets one wrong you can choose what the buttons do in that app under Settings → Behavior → Previous and next buttons.
 - **Hold previous or next to move through the track.** It starts slowly and speeds up while you hold, and the music jumps there when you let go. It works on the screen edges, the track buttons, the mini buttons and the watch’s side buttons, unless their long press has an action of its own.
 - **The sleep timer fades the music out.** The volume goes down little by little over the last minute and returns to where it was after the pause. Turn the volume yourself and the timer leaves it alone.
+- **Pause when you take the watch off.** A new option under Settings → Behavior, off by default. The music pauses a few seconds after the watch leaves your wrist, and putting it back on does not start it again.
 
 ### Changed
 
@@ -25,6 +26,7 @@
 - **The double pinch starts without an action on new installs.** Choose one under Controls → Double pinch. Until then the watch does not listen for it and spends no battery on it. An existing setup is not touched.
 - **Pinch with the screen off and your arm down.** A new option in Gesture settings, off by default. It covers the arm gesture too. It drains the watch battery faster while music plays, and other movements may trigger it.
 - **A second gesture, with your arm.** Beside the double pinch in Controls there is now an arm gesture with its own action: twist your wrist twice or three times, or hammer the air twice. It works on any watch with motion sensors, also where the double pinch is not available, and starts without an action. Choose the movement and how sensitive the watch is to it in Gesture settings, the new name of Pinch settings.
+- **No gestures from a watch nobody is wearing.** The watch stops listening for the pinch and the arm gesture while it is off your wrist, so carrying it or putting it on the charger cannot skip a song.
 - **A new experimental pinch detector.** It ignores a moving arm and waits for a short quiet moment after the pinch, so the action comes up to a third of a second later. Calibrations saved for the old one no longer apply: calibrate again, and until then the watch uses its own detector. You can also use both detectors at once.
 - **Test the pinch on your wrist.** Gesture settings → Test on watch counts for 20 seconds what each detector notices, without running anything.
 - **The watch respects battery saver and “Remove animations”.** With battery saver on, waves, dancing bars and turning shapes stand still, the progress moves in steps, and a long title ends in an ellipsis instead of scrolling. “Remove animations” stops the decorative motion and keeps long titles scrolling, so you can still read them.

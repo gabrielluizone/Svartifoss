@@ -36,6 +36,8 @@ A watch app from before 5.0 reads `combined` as `native` and does not know the s
 
 Nothing listens without an action assigned to the double pinch, which is how a new install starts, and nothing counts while the calibration screen is open.
 
+Nothing listens while the watch is off the wrist either (`Wrist`). A watch being carried or put on its charger moves enough to be taken for a gesture. The off-body sensor needs no permission and the system keeps it on for the lock screen. On the TicWatch it changed its answer several times within about eight seconds while the watch was being taken off, so off counts after five seconds in a row. It never sees some wrists at all, for example tattooed ones, so off is believed only after the sensor has said on.
+
 On an on-change sensor Android delivers the current value when it is switched on, which here can be the last pinch once more. `MobvoiPinchEventFilter` refuses a pinch that happened less than 300 ms after the sensor was switched on, or before it, judged by the event's own time. The sensor clock cannot be trusted for this: on 2026-12-22 every sensor of the TicWatch ran 14.5 seconds ahead of `SystemClock.elapsedRealtimeNanos`. A time from the future is judged by its arrival instead. No repeated value was seen when the sensor was switched on in that recording.
 
 A pinch in the first second after the screen turns on is refused too (`PinchScreenOnGuard`). The sensor once reported one 0.65 s after the screen came on, while the arm was being raised.
@@ -108,7 +110,7 @@ Debug builds have a receiver that only the shell can reach:
 adb shell am broadcast -n com.svartifoss.snfell/.watch.debug.SimulatedPinchReceiver --es detector sensor
 ```
 
-It enters where a detector reports a pinch, so everything after that is real: whether it counts on this screen, what it runs, and the message to the phone. `--es detector` also takes `window`, `motion`, `resting` and `arm`. Every step of the real path is logged with `Double pinch:` in front, including each value of the Mobvoi sensor with its age and the time since it was switched on.
+It enters where a detector reports a pinch, so everything after that is real: whether it counts on this screen, what it runs, and the message to the phone. `--es detector` also takes `window`, `motion`, `resting` and `arm`. `--ez worn false` and `--ez worn true` stand in for the off-body sensor instead, and those steps are logged with `Wrist:`. Every step of the real path is logged with `Double pinch:` in front, including each value of the Mobvoi sensor with its age and the time since it was switched on.
 
 ## Evidence
 
