@@ -102,7 +102,7 @@ Chosen by the owner on 2026-12-22. The theme is a watch that knows what is playi
 
 | # | Work | Status |
 | --- | --- | --- |
-| F1 | Translation pass over the 44 locales | last |
+| F1 | Translation pass over the 44 locales, then a look at every phone screen in each language with `CutTextReceiver`, which lists the texts that do not fit | last |
 | F2 | Wear review checklist (below) on a 192 dp and a 227 dp round screen | last |
 | F3 | Privacy policy, Data safety form and store texts match the shipped behaviour. The policy describes the published app, so the in-app offers of A2 go into it with 5.0 and not before. The same goes for the places kept by G2: up to 10 long items with their title, app and place, on the phone for up to 30 days, sent to the watch and nowhere else | last |
 
