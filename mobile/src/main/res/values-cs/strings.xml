@@ -12,7 +12,6 @@
     <string name="setting_theme">Motiv</string>
     <string name="theme_light">Čistě bílý</string>
     <string name="theme_dark">Čistě černý</string>
-    <string name="theme_oled">Čistě černá (OLED)</string>
     <string name="theme_system">Podle systému</string>
     <string name="setting_language">Jazyk</string>
     <string name="language_system">Podle systému</string>

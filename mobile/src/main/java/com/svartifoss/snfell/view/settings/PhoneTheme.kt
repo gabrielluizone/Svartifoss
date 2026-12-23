@@ -4,7 +4,6 @@ import android.app.Activity
 import android.app.Application
 import android.content.Context
 import android.content.res.Configuration
-import android.content.res.Resources
 import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.app.AppCompatDelegate
@@ -13,48 +12,36 @@ import androidx.preference.PreferenceManager
 import com.google.android.material.color.MaterialColors
 import com.svartifoss.snfell.R
 
-/** The OLED option changes the page colour only. Elevated Material surfaces stay distinguishable. */
+/** The phone app's light or dark mode, and True Black, which only darkens the page of the dark one:
+ *  raised surfaces keep their colour, or cards and dialogs would lose their edges. */
 object PhoneTheme : Application.ActivityLifecycleCallbacks {
     const val KEY = "app_theme"
-    private const val OLED = "oled"
+    const val TRUE_BLACK_KEY = "app_true_black"
 
     fun install(application: Application) {
         application.registerActivityLifecycleCallbacks(this)
-        AppCompatDelegate.setDefaultNightMode(nightMode(choice(application)))
+        change(PreferenceManager.getDefaultSharedPreferences(application).getString(KEY, "system"))
     }
-
-    private fun choice(context: Context): String? =
-            PreferenceManager.getDefaultSharedPreferences(context).getString(KEY, "system")
 
     internal fun nightMode(value: String?): Int = when (value) {
         "light" -> AppCompatDelegate.MODE_NIGHT_NO
-        "dark", OLED -> AppCompatDelegate.MODE_NIGHT_YES
+        "dark" -> AppCompatDelegate.MODE_NIGHT_YES
         else -> AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM
     }
 
-    internal fun needsOverlayRefresh(previous: String?, next: String?, systemDark: Boolean): Boolean {
-        fun dark(value: String?) = when (nightMode(value)) {
-            AppCompatDelegate.MODE_NIGHT_YES -> true
-            AppCompatDelegate.MODE_NIGHT_NO -> false
-            else -> systemDark
-        }
-        return (previous == OLED) != (next == OLED) && dark(previous) == dark(next)
-    }
+    fun change(theme: String?) = AppCompatDelegate.setDefaultNightMode(nightMode(theme))
 
-    fun change(activity: Activity, previous: String?, next: String) {
-        val systemDark = Resources.getSystem().configuration.uiMode and
-                Configuration.UI_MODE_NIGHT_MASK == Configuration.UI_MODE_NIGHT_YES
-        AppCompatDelegate.setDefaultNightMode(nightMode(next))
-        // AppCompat recreates the activity only when the effective night mode changes.
-        if (needsOverlayRefresh(previous, next, systemDark)) activity.recreate()
-    }
-
-    /** Called from super.onCreate, before the phone activities inflate the content views. */
+    /** Called from super.onCreate, before the phone activities inflate the content views. The
+     *  activity is created again when light gives way to dark, so this is asked each time. */
     override fun onActivityCreated(activity: Activity, savedInstanceState: Bundle?) {
-        if (activity is AppCompatActivity && choice(activity) == OLED) {
+        if (activity is AppCompatActivity && isDark(activity) &&
+                PreferenceManager.getDefaultSharedPreferences(activity).getBoolean(TRUE_BLACK_KEY, false)) {
             activity.theme.applyStyle(R.style.LyraOled, true)
         }
     }
+
+    fun isDark(context: Context): Boolean = context.resources.configuration.uiMode and
+            Configuration.UI_MODE_NIGHT_MASK == Configuration.UI_MODE_NIGHT_YES
 
     fun background(context: Context): Int = MaterialColors.getColor(
             context, R.attr.lyraPageBackground, ContextCompat.getColor(context, R.color.lyra_background))

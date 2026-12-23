@@ -12,7 +12,6 @@
     <string name="setting_theme">Motyw</string>
     <string name="theme_light">Czysta biel</string>
     <string name="theme_dark">Głęboka czerń</string>
-    <string name="theme_oled">Czysta czerń (OLED)</string>
     <string name="theme_system">Zgodnie z systemem</string>
     <string name="setting_language">Język</string>
     <string name="language_system">Zgodnie z systemem</string>

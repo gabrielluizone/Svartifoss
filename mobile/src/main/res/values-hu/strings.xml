@@ -12,7 +12,6 @@
     <string name="setting_theme">Téma</string>
     <string name="theme_light">Tiszta fehér</string>
     <string name="theme_dark">Csak fekete</string>
-    <string name="theme_oled">Tiszta fekete (OLED)</string>
     <string name="theme_system">Rendszer követése</string>
     <string name="setting_language">Nyelv</string>
     <string name="language_system">Rendszer követése</string>

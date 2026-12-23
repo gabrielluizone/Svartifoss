@@ -12,7 +12,6 @@
     <string name="setting_theme">Tema</string>
     <string name="theme_light">Klart hvitt</string>
     <string name="theme_dark">Bare svart</string>
-    <string name="theme_oled">Helsvart (OLED)</string>
     <string name="theme_system">Følg systemet</string>
     <string name="setting_language">Språk</string>
     <string name="language_system">Følg systemet</string>

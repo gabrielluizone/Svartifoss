@@ -11,7 +11,6 @@
     <string name="setting_theme">主题</string>
     <string name="theme_light">纯白</string>
     <string name="theme_dark">纯黑</string>
-    <string name="theme_oled">纯黑 (OLED)</string>
     <string name="theme_system">跟随系统</string>
     <string name="setting_language">语言</string>
     <string name="language_system">跟随系统</string>

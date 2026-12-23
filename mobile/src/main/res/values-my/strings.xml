@@ -459,7 +459,6 @@
     <string name="setting_theme">အပြင်အဆင်</string>
     <string name="theme_light">ဖြူစင်</string>
     <string name="theme_dark">အနက်သက်သက်</string>
-    <string name="theme_oled">အနက်စစ်စစ် (OLED)</string>
     <string name="theme_system">စနစ်အတိုင်း လိုက်နာရန်</string>
     <string name="setting_language">ဘာသာစကား</string>
     <string name="language_system">စနစ်အတိုင်း လိုက်နာရန်</string>

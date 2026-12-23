@@ -12,7 +12,6 @@
     <string name="setting_theme">Тема</string>
     <string name="theme_light">Чисто бяло</string>
     <string name="theme_dark">Истинско черно</string>
-    <string name="theme_oled">Чисто черно (OLED)</string>
     <string name="theme_system">Следване на системата</string>
     <string name="setting_language">Език</string>
     <string name="language_system">Следване на системата</string>

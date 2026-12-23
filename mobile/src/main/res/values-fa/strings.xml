@@ -11,7 +11,6 @@
     <string name="setting_theme">پوسته</string>
     <string name="theme_light">سفید کاملاً روشن</string>
     <string name="theme_dark">سیاه کامل</string>
-    <string name="theme_oled">مشکی خالص (OLED)</string>
     <string name="theme_system">پیروی از سیستم</string>
     <string name="setting_language">زبان</string>
     <string name="language_system">پیروی از سیستم</string>

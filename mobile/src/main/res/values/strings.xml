@@ -12,8 +12,9 @@
     <string name="setting_theme">Theme</string>
     <string name="theme_light">Clearly White</string>
     <string name="theme_dark">Just Black</string>
-    <string name="theme_oled">Pure Black (OLED)</string>
     <string name="theme_system">Follow System</string>
+    <string name="setting_true_black">True Black</string>
+    <string name="setting_true_black_description">Saves power on OLED screens. Used whenever the app is dark.</string>
     <string name="setting_language">Language</string>
     <string name="language_system">Follow System</string>
     <string name="language_change_watch_notice">The watch follows this language too, once it syncs.</string>
@@ -2635,13 +2636,11 @@
     <string-array name="theme_entries" translatable="false">
         <item>@string/theme_light</item>
         <item>@string/theme_dark</item>
-        <item>@string/theme_oled</item>
         <item>@string/theme_system</item>
     </string-array>
     <string-array name="theme_entry_values" translatable="false">
         <item>light</item>
         <item>dark</item>
-        <item>oled</item>
         <item>system</item>
     </string-array>
 

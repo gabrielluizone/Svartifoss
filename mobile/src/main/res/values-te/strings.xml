@@ -459,7 +459,6 @@
     <string name="setting_theme">థీమ్</string>
     <string name="theme_light">స్పష్టమైన తెలుపు</string>
     <string name="theme_dark">పూర్తి నలుపు</string>
-    <string name="theme_oled">పూర్తి నలుపు (OLED)</string>
     <string name="theme_system">సిస్టమ్‌ను అనుసరించు</string>
     <string name="setting_language">భాష</string>
     <string name="language_system">సిస్టమ్‌ను అనుసరించు</string>

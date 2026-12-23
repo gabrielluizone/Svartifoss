@@ -12,7 +12,6 @@
     <string name="setting_theme">ธีม</string>
     <string name="theme_light">ขาวใส</string>
     <string name="theme_dark">ดำสนิท</string>
-    <string name="theme_oled">ดำสนิท (OLED)</string>
     <string name="theme_system">ตามระบบ</string>
     <string name="setting_language">ภาษา</string>
     <string name="language_system">ตามระบบ</string>

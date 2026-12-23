@@ -12,7 +12,6 @@
     <string name="setting_theme">থিম</string>
     <string name="theme_light">উজ্জ্বল সাদা</string>
     <string name="theme_dark">খাঁটি কালো</string>
-    <string name="theme_oled">খাঁটি কালো (OLED)</string>
     <string name="theme_system">সিস্টেম অনুসরণ করুন</string>
     <string name="setting_language">ভাষা</string>
     <string name="language_system">সিস্টেম অনুসরণ করুন</string>

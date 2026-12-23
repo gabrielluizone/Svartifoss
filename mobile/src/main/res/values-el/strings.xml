@@ -11,7 +11,6 @@
     <string name="setting_theme">Θέμα</string>
     <string name="theme_light">Καθαρό λευκό</string>
     <string name="theme_dark">Απόλυτο μαύρο</string>
-    <string name="theme_oled">Απόλυτο μαύρο (OLED)</string>
     <string name="theme_system">Ακολούθηση συστήματος</string>
     <string name="setting_language">Γλώσσα</string>
     <string name="language_system">Ακολούθηση συστήματος</string>

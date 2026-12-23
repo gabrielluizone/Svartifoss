@@ -23,6 +23,7 @@ import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.Observer
 import androidx.lifecycle.lifecycleScope
+import androidx.preference.TwoStatePreference
 import androidx.preference.ListPreference
 import androidx.preference.EditTextPreference
 import androidx.preference.Preference
@@ -313,10 +314,15 @@ class MiscSettingsFragment : PreferenceFragmentCompatEx() {
     private fun initAppearanceSection() {
         findPreference<ListPreference>(PhoneTheme.KEY)?.let { theme ->
             theme.onPreferenceChangeListener = Preference.OnPreferenceChangeListener { _, newValue ->
-                val previous = theme.value
-                // Persist first so a newly created window always sees the selected overlay.
-                theme.value = newValue as String
-                PhoneTheme.change(requireActivity(), previous, newValue)
+                PhoneTheme.change(newValue as String)
+                true
+            }
+        }
+        findPreference<TwoStatePreference>(PhoneTheme.TRUE_BLACK_KEY)?.let { trueBlack ->
+            trueBlack.onPreferenceChangeListener = Preference.OnPreferenceChangeListener { _, newValue ->
+                // Stored first, because the new window reads it.
+                trueBlack.isChecked = newValue as Boolean
+                if (PhoneTheme.isDark(requireContext())) requireActivity().recreate()
                 true
             }
         }

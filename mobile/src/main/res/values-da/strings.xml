@@ -12,7 +12,6 @@
     <string name="setting_theme">Tema</string>
     <string name="theme_light">Klar hvid</string>
     <string name="theme_dark">Helt sort</string>
-    <string name="theme_oled">Helt sort (OLED)</string>
     <string name="theme_system">Følg systemet</string>
     <string name="setting_language">Sprog</string>
     <string name="language_system">Følg systemet</string>

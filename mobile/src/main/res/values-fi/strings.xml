@@ -12,7 +12,6 @@
     <string name="setting_theme">Teema</string>
     <string name="theme_light">Kirkas valkoinen</string>
     <string name="theme_dark">Täysmusta</string>
-    <string name="theme_oled">Täysmusta (OLED)</string>
     <string name="theme_system">Noudata järjestelmää</string>
     <string name="setting_language">Kieli</string>
     <string name="language_system">Noudata järjestelmää</string>

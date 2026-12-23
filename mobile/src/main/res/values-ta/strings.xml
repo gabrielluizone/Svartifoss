@@ -459,7 +459,6 @@
     <string name="setting_theme">தீம்</string>
     <string name="theme_light">தெளிந்த வெள்ளை</string>
     <string name="theme_dark">முழுக் கருப்பு</string>
-    <string name="theme_oled">முழுக் கருப்பு (OLED)</string>
     <string name="theme_system">கணினி அமைப்பைப் பின்பற்று</string>
     <string name="setting_language">மொழி</string>
     <string name="language_system">கணினி அமைப்பைப் பின்பற்று</string>

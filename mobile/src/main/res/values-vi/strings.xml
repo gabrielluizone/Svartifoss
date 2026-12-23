@@ -12,7 +12,6 @@
     <string name="setting_theme">Chủ đề</string>
     <string name="theme_light">Trắng tinh</string>
     <string name="theme_dark">Đen tuyền</string>
-    <string name="theme_oled">Đen tuyền (OLED)</string>
     <string name="theme_system">Theo hệ thống</string>
     <string name="setting_language">Ngôn ngữ</string>
     <string name="language_system">Theo hệ thống</string>

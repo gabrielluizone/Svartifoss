@@ -12,7 +12,6 @@
     <string name="setting_theme">テーマ</string>
     <string name="theme_light">クリアホワイト</string>
     <string name="theme_dark">ジャストブラック</string>
-    <string name="theme_oled">完全な黒 (OLED)</string>
     <string name="theme_system">システムに従う</string>
     <string name="setting_language">言語</string>
     <string name="language_system">システムに従う</string>

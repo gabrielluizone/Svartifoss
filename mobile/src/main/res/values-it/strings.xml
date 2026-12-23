@@ -11,7 +11,6 @@
     <string name="setting_theme">Tema</string>
     <string name="theme_light">Bianco puro</string>
     <string name="theme_dark">Nero puro</string>
-    <string name="theme_oled">Nero puro (OLED)</string>
     <string name="theme_system">Segui sistema</string>
     <string name="setting_language">Lingua</string>
     <string name="language_system">Segui sistema</string>

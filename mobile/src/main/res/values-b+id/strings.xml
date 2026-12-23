@@ -11,7 +11,6 @@
     <string name="setting_theme">Tema</string>
     <string name="theme_light">Putih Bersih</string>
     <string name="theme_dark">Hitam Pekat</string>
-    <string name="theme_oled">Hitam pekat (OLED)</string>
     <string name="theme_system">Ikuti Sistem</string>
     <string name="setting_language">Bahasa</string>
     <string name="language_system">Ikuti Sistem</string>

@@ -12,7 +12,6 @@
     <string name="setting_theme">Тема</string>
     <string name="theme_light">Чисто-біла</string>
     <string name="theme_dark">Справжній чорний</string>
-    <string name="theme_oled">Чистий чорний (OLED)</string>
     <string name="theme_system">Як у системі</string>
     <string name="setting_language">Мова</string>
     <string name="language_system">Як у системі</string>

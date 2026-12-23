@@ -12,7 +12,6 @@
     <string name="setting_theme">ערכת נושא</string>
     <string name="theme_light">לבן נקי</string>
     <string name="theme_dark">שחור מוחלט</string>
-    <string name="theme_oled">שחור מוחלט (OLED)</string>
     <string name="theme_system">לפי המערכת</string>
     <string name="setting_language">שפה</string>
     <string name="language_system">לפי המערכת</string>
