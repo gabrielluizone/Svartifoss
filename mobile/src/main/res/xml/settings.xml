@@ -169,6 +169,15 @@
             android:entryValues="@array/wear_center_long_press_values"
             android:layout="@layout/pref_item" />
 
+        <Preference
+            android:key="track_buttons_by_app"
+            android:icon="@drawable/ic_forward_30"
+            android:persistent="false"
+            android:title="@string/setting_track_buttons"
+            android:summary="@string/setting_track_buttons_description"
+            android:layout="@layout/pref_item"
+            android:widgetLayout="@layout/pref_widget_chevron" />
+
     </PreferenceCategory>
 
     <PreferenceCategory

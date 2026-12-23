@@ -8,6 +8,7 @@ import com.svartifoss.snfell.common.ThemeAppearance
 import com.svartifoss.snfell.music.ShortcutArtworkFetcher
 import com.svartifoss.snfell.music.StreamingService
 import com.svartifoss.snfell.music.StreamingShortcutRoutes
+import com.svartifoss.snfell.music.TrackButtonChoices
 import com.svartifoss.snfell.view.settings.ColorHistory
 import com.svartifoss.snfell.view.watchface.theme.QuickThemeSwitch
 import org.json.JSONArray
@@ -64,9 +65,9 @@ object DefaultConfigExport {
      * - The developer switches. This export sits behind them, so without the exclusion every
      *   document it wrote would have turned them on for everyone.
      * - What names something only the author's phone has: picked pictures, the imported font, the
-     *   apps they block from starting the watch app, the app they open each service's links in, the
-     *   colours they reached for recently, and the theme they have applied. The theme library
-     *   itself is emptied by [redact].
+     *   apps they block from starting the watch app, the app they open each service's links in,
+     *   what previous and next do in each app, the colours they reached for recently, and the
+     *   theme they have applied. The theme library itself is emptied by [redact].
      * - [MiscPreferences.WEAR_CENTER_LONG_PRESS_QUEUE] is retired; nothing reads it.
      */
     val EXCLUDED_PREFERENCE_KEYS: Set<String> = setOf(
@@ -81,6 +82,7 @@ object DefaultConfigExport {
             MiscPreferences.CUSTOM_ALBUM_ART_FOLDER.key,
             MiscPreferences.USER_FONT_NAME.key,
             MiscPreferences.AUTO_START_APP_BLACKLIST.key,
+            TrackButtonChoices.PREFERENCE_KEY,
             ColorHistory.PREFERENCE_KEY,
             MiscPreferences.WEAR_ACTIVE_CUSTOM_THEME_ID.key,
             MiscPreferences.WEAR_AVAILABLE_CUSTOM_THEMES.key,

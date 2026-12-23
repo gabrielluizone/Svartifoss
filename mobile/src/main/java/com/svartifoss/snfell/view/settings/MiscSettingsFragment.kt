@@ -2,11 +2,13 @@ package com.svartifoss.snfell.view.settings
 
 import android.Manifest
 import android.content.ActivityNotFoundException
+import android.content.ComponentName
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
+import android.media.session.MediaSessionManager
 import android.net.Uri
 import android.text.format.Formatter
 import android.os.Build
@@ -38,6 +40,7 @@ import com.svartifoss.snfell.common.model.AutoStartMode
 import com.svartifoss.snfell.config.ConfigBackup
 import com.svartifoss.snfell.config.ConfigBackupSection
 import com.svartifoss.snfell.config.DefaultConfigExport
+import com.svartifoss.snfell.config.InstalledPlayers
 import com.svartifoss.snfell.config.ActionConfig
 import com.svartifoss.snfell.review.ReviewPrompt
 import com.svartifoss.snfell.update.UpdateGateway
@@ -50,6 +53,8 @@ import com.svartifoss.snfell.music.QueueArtworkResolver
 import com.svartifoss.snfell.music.StreamingService
 import com.svartifoss.snfell.music.StreamingShortcutLinks
 import com.svartifoss.snfell.music.StreamingShortcutRoutes
+import com.svartifoss.snfell.music.TrackButtonChoices
+import com.svartifoss.snfell.music.TrackButtonMode
 import com.svartifoss.snfell.music.YouTubeThumbnailFetcher
 import com.svartifoss.snfell.di.GlobalConfig
 import com.svartifoss.snfell.util.WearableAvailability
@@ -232,6 +237,11 @@ class MiscSettingsFragment : PreferenceFragmentCompatEx() {
     }
 
     private fun initNavigationLinks() {
+        findPreference<Preference>(TrackButtonChoices.PREFERENCE_KEY)?.setOnPreferenceClickListener {
+            showTrackButtonApps()
+            true
+        }
+
         findPreference<Preference>("swipe_gestures_hint")?.onPreferenceClickListener =
             Preference.OnPreferenceClickListener {
                 (activity as? com.svartifoss.snfell.view.mainactivity.MainActivity)?.openControls()
@@ -629,6 +639,58 @@ class MiscSettingsFragment : PreferenceFragmentCompatEx() {
                 }
                 .setNegativeButton(android.R.string.cancel, null)
                 .show()
+    }
+
+    /** Lets the user correct, app by app, what previous and next do on the watch. */
+    private fun showTrackButtonApps() {
+        val context = requireContext()
+        val choices = TrackButtonChoices.read(storedTrackButtonChoices())
+        val apps = InstalledPlayers.everyPlayer(context, also = choices.keys + playersOpenNow())
+        AlertDialog.Builder(context)
+                .setTitle(R.string.setting_track_buttons)
+                .setItems(apps.map {
+                    "${it.label} · ${getString(trackButtonModeName(choices[it.packageName]))}"
+                }.toTypedArray()) { _, index ->
+                    showTrackButtonPicker(apps[index], choices[apps[index].packageName])
+                }
+                .show()
+    }
+
+    private fun showTrackButtonPicker(app: InstalledPlayers.App, current: TrackButtonMode?) {
+        val modes = listOf(null) + TrackButtonMode.entries
+        AlertDialog.Builder(requireContext())
+                .setTitle(app.label)
+                .setSingleChoiceItems(
+                        modes.map { getString(trackButtonModeName(it)) }.toTypedArray(),
+                        modes.indexOf(current)) { dialog, index ->
+                    preferenceManager.sharedPreferences?.edit()?.putStringSet(
+                            TrackButtonChoices.PREFERENCE_KEY,
+                            TrackButtonChoices.with(
+                                    storedTrackButtonChoices(), app.packageName, modes[index])
+                    )?.apply()
+                    dialog.dismiss()
+                }
+                .setNegativeButton(android.R.string.cancel, null)
+                .show()
+    }
+
+    private fun storedTrackButtonChoices(): Set<String> = preferenceManager.sharedPreferences
+            ?.getStringSet(TrackButtonChoices.PREFERENCE_KEY, null).orEmpty()
+
+    /** An app can play without announcing itself as a player in any way. */
+    private fun playersOpenNow(): List<String> = try {
+        requireContext().getSystemService(MediaSessionManager::class.java)
+                .getActiveSessions(ComponentName(requireContext(), NotificationService::class.java))
+                .map { it.packageName }
+    } catch (_: SecurityException) {
+        emptyList()
+    }
+
+    private fun trackButtonModeName(mode: TrackButtonMode?): Int = when (mode) {
+        null -> R.string.track_buttons_automatic
+        TrackButtonMode.TRACKS -> R.string.track_buttons_tracks
+        TrackButtonMode.SPEECH -> R.string.track_buttons_speech
+        TrackButtonMode.VIDEO -> R.string.track_buttons_video
     }
 
     /** Remote URIs are cached in the watch's action and shortcut-list DataItems. */

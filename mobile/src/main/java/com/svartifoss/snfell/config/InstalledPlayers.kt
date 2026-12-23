@@ -4,6 +4,7 @@ import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.content.pm.ApplicationInfo
+import android.content.pm.PackageManager
 import android.os.Build
 import com.svartifoss.snfell.music.MediaBrowserSearch
 import timber.log.Timber
@@ -39,6 +40,36 @@ object InstalledPlayers {
         // players could not be read still gets everything else.
         Timber.w(e, "Could not list the music players")
         emptyList()
+    }
+
+    data class App(val packageName: String, val label: String)
+
+    /**
+     * Every app that can be the one playing, by name, video apps included: what answers media
+     * buttons or publishes a library and can be opened, and [also], whatever it is.
+     */
+    fun everyPlayer(context: Context, also: Collection<String>): List<App> {
+        val packageManager = context.packageManager
+        val packages = HashSet(also)
+        try {
+            val players = packageManager.queryBroadcastReceivers(Intent(Intent.ACTION_MEDIA_BUTTON), 0)
+                    .mapTo(HashSet()) { it.activityInfo.packageName }
+            MediaBrowserSearch.browserServiceActions().forEach { action ->
+                packageManager.queryIntentServices(Intent(action), 0)
+                        .mapTo(players) { it.serviceInfo.packageName }
+            }
+            packages += players.filter { packageManager.getLaunchIntentForPackage(it) != null }
+        } catch (e: RuntimeException) {
+            Timber.w(e, "Could not list the players")
+        }
+        return (packages - context.packageName).mapNotNull {
+            try {
+                App(it, packageManager.getApplicationLabel(
+                        packageManager.getApplicationInfo(it, 0)).toString())
+            } catch (_: PackageManager.NameNotFoundException) {
+                null
+            }
+        }.sortedWith(compareBy(String.CASE_INSENSITIVE_ORDER) { it.label })
     }
 
     private fun categoryOf(app: ApplicationInfo): PlayerCategory {

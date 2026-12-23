@@ -799,6 +799,12 @@
         <item>Open the queue</item>
         <item>Nothing</item>
     </string-array>
+    <string name="setting_track_buttons">Previous and next buttons</string>
+    <string name="setting_track_buttons_description">Songs change track. In podcasts, audiobooks and long videos, the buttons on the watch go back and ahead by seconds. You can choose what they do in each app.</string>
+    <string name="track_buttons_automatic">Automatic</string>
+    <string name="track_buttons_tracks">Change tracks</string>
+    <string name="track_buttons_speech">10 seconds back, 30 ahead</string>
+    <string name="track_buttons_video">10 seconds back, 10 ahead</string>
     <string-array name="wear_center_long_press_values" translatable="false">
         <item>faces</item>
         <item>queue</item>
