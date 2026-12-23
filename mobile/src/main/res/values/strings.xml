@@ -124,7 +124,7 @@
     <string name="tutorial_intro">Svartifoss turns your watch into a remote for the music playing on your phone. Here\'s everything you can do from your wrist.</string>
 
     <string name="tutorial_taps_title">Tap the screen zones</string>
-    <string name="tutorial_taps_desc">The watch screen has four zones: top, bottom, left and right. Each one runs the action you assign to it. Out of the box, left and right change tracks and a double tap on them jumps 10 seconds, the top opens the queue and the bottom opens the lyrics.</string>
+    <string name="tutorial_taps_desc">The watch screen has four zones: top, bottom, left and right. Each one runs the action you assign to it. Out of the box, left and right change tracks and a double tap on them jumps 10 seconds, the top opens the queue and the bottom opens the lyrics. In a podcast, an audiobook or a long video, left and right go back and ahead by seconds instead of changing track.</string>
 
     <string name="tutorial_mini_buttons_title">Small buttons on the player</string>
     <string name="tutorial_mini_buttons_desc">Three small buttons sit at the bottom of the player. They open the queue, the lyrics and the quick panel, and your music apps while nothing is playing. Each can have one action for a tap and another for a long press.</string>
@@ -132,7 +132,7 @@
     <string name="tutorial_quick_panel_title">Quick actions panel</string>
     <string name="tutorial_quick_panel_desc">Double-tap the center of the player to open a panel with three round buttons and an Up Next row. The buttons come from the app that is playing, so you get its real like, shuffle and repeat. To choose them yourself, set Quick actions to \"Configured buttons\" under Watch → Panels. You can also add blocks there, such as volume, skipping, a sleep timer or your favorite actions.</string>
     <string name="tutorial_gestures_title">Single, double &amp; long press</string>
-    <string name="tutorial_gestures_desc">The four edge zones each support separate single, double and long-press actions. The center\'s single tap is also configurable; its double-tap always opens Quick actions, while its long-press opens the face picker, queue, or nothing according to Settings → Behavior.</string>
+    <string name="tutorial_gestures_desc">The four edge zones each support separate single, double and long-press actions. With no action on the long press, holding a zone or a button that changes track moves through the song until you let go. The center\'s single tap is also configurable; its double-tap always opens Quick actions, while its long-press opens the face picker, queue, or nothing according to Settings → Behavior.</string>
 
     <string name="tutorial_buttons_title">Physical buttons</string>
     <string name="tutorial_buttons_desc">If your watch has a side button to spare, it plays and pauses. With two, the first one skips to the next track. Give each its own single, double and long-press actions in Controls. They also work on the always-on screen.</string>
