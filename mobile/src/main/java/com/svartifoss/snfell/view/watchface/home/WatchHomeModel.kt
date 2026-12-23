@@ -5,12 +5,9 @@ import com.svartifoss.snfell.R
 import com.svartifoss.snfell.view.watchface.PlayerEditorModel
 import com.svartifoss.snfell.view.watchface.WatchFacePrefsFragment
 
-/**
- * One of the on/off chips on Home's quick adjustments: an element of the player, by the short name
- * the editor pages already use for it. The preference's own full title is what a screen reader
- * hears, the arrangement `AodSettingSpec.labelRes` documents.
- */
-internal enum class HomeChip(val key: String, @StringRes val labelRes: Int) {
+/** Each On screen switch uses the short label from the editor and the full preference title
+ * for accessibility. */
+internal enum class HomeSwitch(val key: String, @StringRes val labelRes: Int) {
     TITLE("wear_show_track_title", R.string.category_wf_typography_title),
     ARTIST("wear_show_track_artist", R.string.category_wf_typography_artist),
     APP_ICON("wear_show_source_icon", R.string.category_wf_typography_icon),
@@ -25,7 +22,7 @@ internal enum class HomeChip(val key: String, @StringRes val labelRes: Int) {
  *
  * Every control here is a view over a Preference that lives on one of the seven pages and keeps
  * its place there - nothing moves in storage or in search. The rows open that preference's own
- * picker (the grids of pictures for the styles), and the chips flip that preference.
+ * picker (the grids of pictures for the styles), and the switches flip that preference.
  *
  * Mini buttons are deliberately absent: their visibility is a four-way choice, and the row draws
  * nothing until actions are assigned on the Controls tab, so on a screen meant to be obvious it
@@ -49,7 +46,10 @@ internal object WatchHomeModel {
     /** The treatment value that reveals [NORMAL_COLOR_KEY]. */
     private const val NORMAL_TREATMENT = "normal"
 
-    val CHIPS: List<HomeChip> = HomeChip.entries
+    val SWITCHES: List<HomeSwitch> = HomeSwitch.entries
+
+    /** Up to four elements share one line; more go in lines of three, so names keep their room. */
+    fun elementColumns(count: Int): Int = if (count in 1..4) count else 3
 
     /** One representative picker per area. Its entry is already localized by the editor. */
     val areaPickers = mapOf(
@@ -66,22 +66,22 @@ internal object WatchHomeModel {
             NORMAL_COLOR_KEY, "wear_normal_color_multi", "wear_color_modifier",
             "wear_color_hue_shift", "wear_album_accent_source")
 
-    /** A change to any of these keys redraws the quick card. */
+    /** A change to any of these keys redraws the quick list. */
     val keys: Set<String> = buildSet {
         addAll(ROWS)
         add(NORMAL_COLOR_KEY)
-        CHIPS.forEach { add(it.key) }
+        SWITCHES.forEach { add(it.key) }
     }
 
     fun showsNormalColor(treatment: String?): Boolean = treatment == NORMAL_TREATMENT
 
     /**
-     * Whether [face] draws what [chip] switches. Asked of the page that owns the key: the Player
+     * Whether [face] draws the element controlled by [control]. Asked of the page that owns the key: the Player
      * page's rule where it has one, and otherwise every face - the title and the artist line,
      * which the Text page owns, are drawn by all of them.
      */
-    fun appliesToFace(chip: HomeChip, face: String): Boolean {
-        val spec = PlayerEditorModel.specFor(chip.key) ?: return true
+    fun appliesToFace(control: HomeSwitch, face: String): Boolean {
+        val spec = PlayerEditorModel.specFor(control.key) ?: return true
         return PlayerEditorModel.appliesToFace(spec.control, face)
     }
 }

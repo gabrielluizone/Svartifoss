@@ -66,30 +66,35 @@ class WatchHomeModelTest {
     }
 
     @Test
-    fun `every chip has a label`() {
-        WatchHomeModel.CHIPS.forEach { chip ->
-            assertNotEquals("${chip.name} has no label", 0, chip.labelRes)
+    fun `every control has a label`() {
+        WatchHomeModel.SWITCHES.forEach { control ->
+            assertNotEquals("${control.name} has no label", 0, control.labelRes)
         }
     }
 
-    /** The rule is the Player page's, not a copy: a chip appears exactly where its row does. */
     @Test
-    fun `chips follow the owning page on every layout`() {
+    fun `no line of elements is wider than four or left with one`() {
+        assertEquals(listOf(3, 1, 2, 3, 4, 3, 3), (0..6).map(WatchHomeModel::elementColumns))
+    }
+
+    /** The rule is the Player page's, not a copy: a control appears exactly where its row does. */
+    @Test
+    fun `switches follow the owning page on every layout`() {
         ThemeAppearance.ALLOWED_BASE_FACES.forEach { face ->
-            WatchHomeModel.CHIPS.forEach { chip ->
-                val spec = PlayerEditorModel.specFor(chip.key)
+            WatchHomeModel.SWITCHES.forEach { control ->
+                val spec = PlayerEditorModel.specFor(control.key)
                 val expected = spec?.let { PlayerEditorModel.appliesToFace(it.control, face) } ?: true
-                assertEquals("${chip.name} on $face", expected, WatchHomeModel.appliesToFace(chip, face))
+                assertEquals("${control.name} on $face", expected, WatchHomeModel.appliesToFace(control, face))
             }
         }
     }
 
     @Test
-    fun `the controls chip is absent where the layout draws no controls`() {
+    fun `the controls switch is absent on faces without playback controls`() {
         val withoutControls = ThemeAppearance.ALLOWED_BASE_FACES - PlayerEditorModel.PLAYER_CONTROLS_FACES
         assertTrue("expected some layout without player controls", withoutControls.isNotEmpty())
         withoutControls.forEach { face ->
-            assertTrue(!WatchHomeModel.appliesToFace(HomeChip.CONTROLS, face))
+            assertTrue(!WatchHomeModel.appliesToFace(HomeSwitch.CONTROLS, face))
         }
     }
 

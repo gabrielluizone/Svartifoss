@@ -102,8 +102,8 @@ import com.svartifoss.snfell.view.settings.HexColorDotPreference
 import com.svartifoss.snfell.view.settings.WatchFontCatalog
 import com.svartifoss.snfell.view.settings.lyraRuntimeAccent
 import com.svartifoss.snfell.view.watchface.theme.WatchThemeRepository
-import com.svartifoss.snfell.view.watchface.home.HomeAreasPreference
-import com.svartifoss.snfell.view.watchface.home.HomeQuickPreference
+import com.svartifoss.snfell.view.watchface.home.HomePagesPreference
+import com.svartifoss.snfell.view.watchface.home.WatchHomePages
 import com.svartifoss.snfell.view.watchface.home.WatchHomeModel
 import com.svartifoss.snfell.view.watchface.home.HomeThemesPreference
 import com.svartifoss.snfell.view.settings.PlaylistShortcutsActivity
@@ -138,8 +138,7 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
          */
         const val SECTION_HOME = "home"
         private const val HOME_THEMES_KEY = "home_themes_surface"
-        private const val HOME_AREAS_KEY = "home_areas_surface"
-        private const val HOME_QUICK_KEY = "home_quick_surface"
+        private const val HOME_PAGES_KEY = "home_pages_surface"
         private const val ARG_SECTION = "watchAppearanceSection"
         private const val ARG_HIGHLIGHT_KEY = "watchAppearanceHighlightKey"
         private const val STATE_TYPOGRAPHY_TARGET = "watchTypographyTarget"
@@ -229,8 +228,7 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
     private var miniButtonEditor: MiniButtonEditorPreference? = null
     private var homeShowsQuick = false
     private var homeThemesEditor: HomeThemesPreference? = null
-    private var homeAreasEditor: HomeAreasPreference? = null
-    private var homeQuickEditor: HomeQuickPreference? = null
+    private var homePagesEditor: HomePagesPreference? = null
 
     /** Re-reads scoped values after a face change and refreshes archived lists when their
      *  developer switch changes, even if this fragment remained alive beside Settings. */
@@ -254,11 +252,9 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
                 // and the mini-button arrangement rows depend on whether the face hosts the row.
                 refreshAodEditor()
                 refreshMiniButtonEditor()
-                // The scope line, chip availability and all seven summaries follow the theme.
-                if (section == SECTION_HOME) {
-                    homeQuickEditor?.refresh()
-                    refreshHomeAreas()
-                }
+                // The scope line, switch availability and all seven summaries follow the theme.
+                if (section == SECTION_HOME) refreshHomeValues()
+                return@OnSharedPreferenceChangeListener
             }
             "dev_show_archived" -> {
                 applyArchivedOptionFilters()
@@ -320,11 +316,9 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
             }
         }
         // Read picker labels only after the page has rebound its scoped values.
-        if (section == SECTION_HOME) {
-            if (baseKey in WatchHomeModel.keys) homeQuickEditor?.refresh()
-            if (baseKey in WatchHomeModel.areaKeys || baseKey == "dev_show_archived") {
-                refreshHomeAreas()
-            }
+        if (section == SECTION_HOME && (baseKey in WatchHomeModel.keys ||
+                        baseKey in WatchHomeModel.areaKeys || baseKey == "dev_show_archived")) {
+            refreshHomeValues()
         }
     }
 
@@ -546,40 +540,33 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
     /** The theme strip stays in place while the selected list below it changes. */
     private fun initHomeEditor() {
         homeThemesEditor = findPreference<HomeThemesPreference>(HOME_THEMES_KEY)?.also { editor ->
-            editor.bindEditor = { root -> bindHomeThemes(root, homeShowsQuick, ::showHomeList) }
+            editor.bindEditor = { root -> bindHomeThemes(root) }
             editor.refresh()
         }
-        homeAreasEditor = findPreference<HomeAreasPreference>(HOME_AREAS_KEY)?.also { editor ->
-            editor.bindEditor = { root -> bindHomeAreas(root) }
+        homePagesEditor = findPreference<HomePagesPreference>(HOME_PAGES_KEY)?.also { editor ->
+            editor.bindEditor = { root ->
+                val palette = editorPalette()
+                (root as WatchHomePages).bind(
+                        showQuick = homeShowsQuick,
+                        accent = palette.accent,
+                        textAccent = palette.textAccent,
+                        secondary = palette.secondary,
+                        onSelect = { homeShowsQuick = it },
+                        bindAreas = { bindHomeAreas(it) },
+                        bindQuick = { bindHomeQuick(it) })
+            }
             editor.refresh()
         }
-        homeQuickEditor = findPreference<HomeQuickPreference>(HOME_QUICK_KEY)?.also { editor ->
-            editor.bindEditor = { root -> bindHomeQuick(root) }
-            editor.refresh()
-        }
-        showHomeList(homeShowsQuick)
     }
 
-    private fun showHomeList(quick: Boolean) {
-        homeShowsQuick = quick
-        homeAreasEditor?.isVisible = !quick
-        homeQuickEditor?.isVisible = quick
+    /** Refresh both pages together, without rebinding the theme strip. */
+    internal fun refreshHomeValues() {
+        homePagesEditor?.refresh()
     }
 
-    /** Redraws only the quick card, after one of its chips changed - not the strip beside it. */
-    internal fun refreshHomeQuick() {
-        homeQuickEditor?.refresh()
-    }
-
-    internal fun refreshHomeAreas() {
-        homeAreasEditor?.refresh()
-    }
-
-    /** Re-tints Home after the accent moved with the album art. The strip keeps its own state. */
     private fun refreshHomeEditor() {
         homeThemesEditor?.refresh()
-        homeAreasEditor?.refresh()
-        homeQuickEditor?.refresh()
+        refreshHomeValues()
     }
 
     private fun initListSummaries() {
@@ -3389,8 +3376,7 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
         aodEditor?.releaseBoundView()
         miniButtonEditor?.releaseBoundView()
         homeThemesEditor?.releaseBoundView()
-        homeAreasEditor?.releaseBoundView()
-        homeQuickEditor?.releaseBoundView()
+        homePagesEditor?.releaseBoundView()
         super.onDestroyView()
     }
 
@@ -4546,7 +4532,7 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
      * contrast-corrected against that blend - the treatment the Community gallery's filters
      * already use, so a selected chip means the same thing everywhere in the app.
      */
-    internal fun tintEditorChipGroup(group: ChipGroup?, palette: EditorPalette) {
+    private fun tintEditorChipGroup(group: ChipGroup?, palette: EditorPalette) {
         group ?: return
         val selectedContainer = ColorUtils.blendARGB(palette.surface, palette.accent, 0.16f)
         val selectedContent = LyraAccent.contrastSafe(
@@ -4565,7 +4551,7 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
     }
 
     /** One checkable chip, carrying its preference key as the tag the search pulse looks for. */
-    internal fun newEditorChip(
+    private fun newEditorChip(
             key: String,
             label: CharSequence?,
             description: CharSequence?,

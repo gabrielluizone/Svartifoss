@@ -5,6 +5,8 @@ import org.junit.Assert.assertTrue
 import org.junit.Assert.fail
 import org.junit.Test
 import java.io.File
+import javax.xml.parsers.DocumentBuilderFactory
+import org.w3c.dom.Element
 
 /**
  * The Watch tab's structure, as it lives in XML: the two orientations of its layout, the order of
@@ -52,14 +54,66 @@ class WatchTabStructureTest {
         assertEquals("cat_wf_home_editor", first)
     }
 
+    /** Both lists are pages of one pager, so a swipe reaches either, with Customize first. */
     @Test
-    fun `customize and quick adjustments share the theme strip with customize first`() {
-        val layout = res("layout/pref_home_themes.xml")
-        val tabs = layout.readText().substringAfter("""android:id="@+id/home_tabs"""")
-                .substringBefore("</com.google.android.material.tabs.TabLayout>")
-        val labels = Regex("""android:text="@string/([^"]+)"""").findAll(tabs)
-                .map { it.groupValues[1] }.toList()
-        assertEquals(listOf("watch_home_areas_title", "watch_home_quick_title"), labels)
+    fun `customize and quick adjustments are pages below the theme strip with customize first`() {
+        assertTrue(ids(res("layout/pref_home_pages.xml")).containsAll(setOf("home_tabs", "home_pager")))
+        assertTrue("home_tabs" !in ids(res("layout/pref_home_themes.xml")))
+        val pages = File("src/main/java/com/svartifoss/snfell/view/watchface/home/WatchHomePages.kt")
+                .readText()
+        assertTrue(pages.contains(
+                "if (position == 0) R.string.watch_home_areas_title else R.string.watch_home_quick_title"))
+        assertTrue(pages.contains("if (position == 0) R.layout.pref_home_areas else R.layout.pref_home_quick"))
+    }
+
+    @Test
+    fun `both tabs use the same list and the On screen control is a single switch target`() {
+        val listStyle = """style="@style/LyraWatchHomeList""""
+        val quick = res("layout/pref_home_quick.xml").readText()
+        assertTrue(res("layout/pref_home_areas.xml").readText().contains(listStyle))
+        assertTrue(quick.contains(listStyle))
+        assertTrue("On screen still uses chips", "ChipGroup" !in quick)
+        val element = res("layout/item_watch_element.xml").readText()
+        assertEquals(1, element.split("""android:clickable="true"""").size - 1)
+        assertTrue("an element's name wraps", element.contains("""android:maxLines="1""""))
+        val toggle = res("layout/editor_row_switch.xml").readText()
+        assertTrue(toggle.contains("""android:clickable="false""""))
+        assertTrue(toggle.contains("""android:importantForAccessibility="no""""))
+    }
+
+    @Test
+    fun `title and description center as one block with the control beside them`() {
+        val root = DocumentBuilderFactory.newInstance().newDocumentBuilder()
+                .parse(res("layout/editor_setting_row.xml")).documentElement
+        fun byId(id: String): Element {
+            val nodes = root.getElementsByTagName("*")
+            return (0 until nodes.length).map { nodes.item(it) as Element }
+                    .single { it.getAttribute("android:id") == "@+id/$id" }
+        }
+        val title = byId("editor_row_title")
+        val pair = title.parentNode as Element
+        assertEquals(pair, byId("editor_row_description").parentNode)
+        assertEquals("com.svartifoss.snfell.view.CenteredTextBlock", pair.tagName)
+        assertEquals("vertical", pair.getAttribute("android:orientation"))
+        assertEquals("wrap_content", pair.getAttribute("android:layout_height"))
+        assertTrue(!title.hasAttribute("android:minHeight") && !pair.hasAttribute("android:minHeight"))
+        assertEquals(root, pair.parentNode)
+        assertEquals(root, byId("editor_row_chevron").parentNode)
+        assertEquals(root, byId("editor_row_switch").parentNode)
+        assertEquals("horizontal", root.getAttribute("android:orientation"))
+        assertEquals("center_vertical", root.getAttribute("android:gravity"))
+        assertEquals(root.getAttribute("android:paddingTop"), root.getAttribute("android:paddingBottom"))
+    }
+
+    @Test
+    fun `shared text blocks do not compensate for font padding with negative margins`() {
+        val negativeMargin = Regex("""android:layout_margin(Top|Bottom)="-""")
+        listOf("editor_setting_row", "pref_item", "pref_switch_item", "item_action",
+                "item_quick_panel_slot", "fragment_action_list").forEach { name ->
+            val xml = res("layout/$name.xml").readText()
+            assertTrue("$name opts out of the shared typography", "@style/LyraRowSummary" in xml)
+            assertTrue("$name shifts its text", !negativeMargin.containsMatchIn(xml))
+        }
     }
 
     /** The house rule: an indeterminate wait is MusicLoadingBarsView, never a stock ProgressBar. */

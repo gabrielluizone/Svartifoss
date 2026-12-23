@@ -6,7 +6,6 @@
      it is made by pointing at a picture rather than by reading a list of names. The list itself is
      filled by WatchFaceFragment, which owns the thumbnails; this row only hosts it. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:orientation="vertical">
@@ -60,38 +59,5 @@
         android:paddingStart="12dp"
         android:paddingEnd="12dp"
         android:scrollbars="none" />
-
-    <!-- Same typography and indicator as Controls. Both lists are reachable above the fold. -->
-    <com.google.android.material.tabs.TabLayout
-        android:id="@+id/home_tabs"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:minHeight="48dp"
-        android:background="@color/lyra_background"
-        app:tabGravity="fill"
-        app:tabIndicatorFullWidth="false"
-        app:tabMode="fixed"
-        app:tabPaddingStart="6dp"
-        app:tabPaddingEnd="6dp"
-        app:tabRippleColor="@color/lyra_ripple"
-        app:tabSelectedTextAppearance="@style/LyraTabText"
-        app:tabTextAppearance="@style/LyraTabText">
-
-        <com.google.android.material.tabs.TabItem
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/watch_home_areas_title" />
-
-        <com.google.android.material.tabs.TabItem
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/watch_home_quick_title" />
-
-    </com.google.android.material.tabs.TabLayout>
-
-    <View
-        android:layout_width="match_parent"
-        android:layout_height="1dp"
-        android:background="@color/lyra_divider" />
 
 </LinearLayout>

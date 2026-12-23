@@ -10,12 +10,7 @@
 
     <LinearLayout
         android:id="@+id/home_area_rows"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:divider="@drawable/editor_row_divider"
-        android:dividerPadding="12dp"
-        android:orientation="vertical"
-        android:showDividers="middle" />
+        style="@style/LyraWatchHomeList" />
 
     <LinearLayout
         android:id="@+id/home_areas_groups"

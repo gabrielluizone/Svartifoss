@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- One destination in Customize. The whole row is the touch and accessibility target. -->
+<!-- Shared by Customize and the quick adjustments. The whole row is the touch and accessibility target. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
@@ -22,20 +22,19 @@
 
     <TextView
         android:id="@+id/watch_area_title"
+        style="@style/LyraRowText"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginStart="16dp"
         android:layout_weight="1"
-        android:fontFamily="@font/google_sans"
         android:importantForAccessibility="no"
-        android:includeFontPadding="false"
         android:paddingTop="10dp"
         android:paddingBottom="10dp"
         android:textColor="@color/lyra_on_surface"
         android:textSize="15sp"
         tools:text="Player" />
 
-    <!-- Bound the value to half of the text area so long picker entries cannot squeeze
+    <!-- Bound the value to part of the text area so long picker entries cannot squeeze
          the title off a narrow or landscape screen. Keep the swatch beside its label. -->
     <FrameLayout
         android:layout_width="0dp"
@@ -46,16 +45,15 @@
 
         <TextView
             android:id="@+id/watch_area_value"
+            style="@style/LyraRowText"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="end"
             android:drawablePadding="7dp"
             android:ellipsize="end"
-            android:fontFamily="@font/google_sans"
-            android:gravity="center_vertical"
+            android:gravity="end|center_vertical"
             android:importantForAccessibility="no"
-            android:includeFontPadding="false"
-            android:maxLines="1"
+            android:maxLines="2"
             android:textColor="@color/lyra_text_secondary"
             android:textSize="14sp"
             tools:text="KitKat" />

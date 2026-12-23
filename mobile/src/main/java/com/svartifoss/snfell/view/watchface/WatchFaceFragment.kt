@@ -1167,7 +1167,7 @@ class WatchFaceFragment : Fragment() {
         if (same) return
         if (thumbnailer?.setArtwork(art) == true) looksAdapter?.redrawAll()
         val home = childFragmentManager.findFragmentByTag(HOME_FRAGMENT_TAG) as? WatchFacePrefsFragment
-        home?.refreshHomeAreas()
+        home?.refreshHomeValues()
     }
 
     /**

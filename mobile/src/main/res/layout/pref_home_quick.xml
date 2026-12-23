@@ -1,8 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- The quick adjustments on the Watch tab's Home, selected below the theme strip. One card
-     with the line naming the theme the changes are saved to, the four pickers most people change,
-     and the on-screen chips. Built by WatchFacePrefsFragment at bind time, like the editors' cards. -->
+<!-- The same divided list as Customize, then what the watch's screen shows. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:orientation="vertical"
@@ -11,9 +10,40 @@
     android:paddingBottom="18dp">
 
     <LinearLayout
-        android:id="@+id/home_quick_groups"
+        android:id="@+id/home_quick_rows"
+        style="@style/LyraWatchHomeList" />
+
+    <TextView
+        android:id="@+id/home_quick_screen_heading"
+        style="@style/LyraRowText"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:accessibilityHeading="true"
+        android:paddingStart="12dp"
+        android:paddingTop="16dp"
+        android:paddingEnd="12dp"
+        android:paddingBottom="6dp"
+        android:text="@string/player_section_on_screen"
+        android:textAllCaps="true"
+        android:textColor="@color/lyra_accent"
+        android:textSize="12sp"
+        android:textStyle="bold" />
+
+    <LinearLayout
+        android:id="@+id/home_quick_elements"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical" />
+
+    <TextView
+        android:id="@+id/home_quick_scope"
+        style="@style/LyraRowText"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:padding="12dp"
+        android:textColor="@color/lyra_text_secondary"
+        android:textSize="13sp"
+        tools:text="Changes are saved to KitKat" />
 
 </LinearLayout>
