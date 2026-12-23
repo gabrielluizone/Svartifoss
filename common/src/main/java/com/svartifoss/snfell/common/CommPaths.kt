@@ -134,6 +134,10 @@ interface CommPaths {
          */
         const val MESSAGE_SLEEP_TIMER_STATE = "/Messages/SleepTimerState"
         const val MESSAGE_TOGGLE_PLAY_PAUSE = "/Messages/TogglePlayPause"
+
+        /** Pauses whatever plays, for a watch that was taken off. Unlike the toggle it can never
+         *  start music, however old the watch's idea of the state is. */
+        const val MESSAGE_PAUSE = "/Messages/Pause"
         const val MESSAGE_SKIP_NEXT = "/Messages/SkipNext"
         const val MESSAGE_SKIP_PREVIOUS = "/Messages/SkipPrevious"
         const val MESSAGE_QUICK_ACTION = "/Messages/QuickAction"

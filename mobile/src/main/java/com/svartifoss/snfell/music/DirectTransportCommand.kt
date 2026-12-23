@@ -1,6 +1,7 @@
 package com.svartifoss.snfell.music
 
 import android.media.AudioManager
+import android.view.KeyEvent
 import com.svartifoss.snfell.common.CommPaths
 import com.svartifoss.snfell.common.util.FloatPacker
 import java.nio.ByteBuffer
@@ -43,6 +44,8 @@ internal object DirectTransportCommands {
      */
     fun fromMessage(path: String, data: ByteArray?): DirectTransportCommand? = when (path) {
         CommPaths.MESSAGE_TOGGLE_PLAY_PAUSE -> DirectTransportCommand.TogglePlayPause
+        CommPaths.MESSAGE_PAUSE -> DirectTransportCommand.MediaKey(
+                KeyEvent.KEYCODE_MEDIA_PAUSE, fallbackToSystem = false)
         CommPaths.MESSAGE_SKIP_NEXT -> DirectTransportCommand.SkipNext
         CommPaths.MESSAGE_SKIP_PREVIOUS -> DirectTransportCommand.SkipPrevious
         CommPaths.MESSAGE_ADJUST_VOLUME -> data

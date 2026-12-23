@@ -367,7 +367,7 @@ class MusicService : LifecycleService(), MessageClient.OnMessageReceivedListener
      * someone is asleep. Its state travels back as a remaining duration, never a deadline.
      */
     private val sleepTimer = SleepTimer(
-            onEnded = ::pauseForSleepTimer,
+            onEnded = { pausePlayback("The sleep timer ended") },
             onChanged = ::sendSleepTimerState,
             fade = SleepFade(
                     volume = { phoneAudio.getStreamVolume(AudioManager.STREAM_MUSIC) },
@@ -1656,25 +1656,25 @@ class MusicService : LifecycleService(), MessageClient.OnMessageReceivedListener
                 live = state.live)
     }
 
-    /** The timer ran out: pause what is playing. A session that is already paused is left alone. */
-    private fun pauseForSleepTimer() {
-        val controller = currentMediaController
-        if (controller?.isPlaying() == true) {
-            Timber.i("Sleep timer ended; pausing playback")
-            controller.transportControls.pause()
-        } else {
-            Timber.i("Sleep timer ended with nothing playing")
-        }
+    /** What is being heard: the watch can control a paused player while another one plays. */
+    private fun playingController(): MediaController? =
+            currentMediaController?.takeIf { it.isPlaying() }
+                    ?: mediaSessionProvider.takeIf { it.playsBehindChoice }
+                            ?.openSessions()?.firstOrNull { it.isPlaying() }
+
+    /** Pauses what is being heard. A session that is already paused is left alone. */
+    private fun pausePlayback(why: String) {
+        val controller = playingController()
+        Timber.i("%s: %s", why, if (controller == null) "nothing is playing" else "pausing")
+        controller?.transportControls?.pause()
     }
 
     private val phoneAudio by lazy { getSystemService(Context.AUDIO_SERVICE) as AudioManager }
 
     /** Whether something plays through the phone's own volume. A speaker it casts to answers late,
      *  which the sleep timer would take for somebody turning the volume. */
-    private fun soundIsOnThisPhone(): Boolean = currentMediaController?.let {
-        it.isPlaying() &&
-                it.playbackInfo?.playbackType == MediaController.PlaybackInfo.PLAYBACK_TYPE_LOCAL
-    } == true
+    private fun soundIsOnThisPhone(): Boolean = playingController()?.playbackInfo?.playbackType ==
+            MediaController.PlaybackInfo.PLAYBACK_TYPE_LOCAL
 
     /**
      * Tells the watch how long the sleep timer has left, as a duration: it counts down on its own
@@ -3090,9 +3090,7 @@ class MusicService : LifecycleService(), MessageClient.OnMessageReceivedListener
             return
         }
 
-        if (currentMediaController?.isPlaying() == true) {
-            currentMediaController?.transportControls?.pause()
-        }
+        pausePlayback("The watch app was closed")
     }
 
     /**
@@ -5117,6 +5115,9 @@ class MusicService : LifecycleService(), MessageClient.OnMessageReceivedListener
             }
             CommPaths.MESSAGE_TOGGLE_PLAY_PAUSE -> {
                 togglePlayPause()
+            }
+            CommPaths.MESSAGE_PAUSE -> {
+                pausePlayback("The watch was taken off")
             }
             CommPaths.MESSAGE_SKIP_NEXT -> {
                 skipVerified(next = true)

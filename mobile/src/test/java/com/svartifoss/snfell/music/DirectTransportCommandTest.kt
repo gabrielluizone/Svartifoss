@@ -1,6 +1,7 @@
 package com.svartifoss.snfell.music
 
 import android.media.AudioManager
+import android.view.KeyEvent
 import com.svartifoss.snfell.common.CommPaths
 import com.svartifoss.snfell.common.util.FloatPacker
 import org.junit.Assert.assertEquals
@@ -15,6 +16,9 @@ class DirectTransportCommandTest {
     fun theTransportMessagesCarryNoPayloadAndAreRecognised() {
         assertEquals(DirectTransportCommand.TogglePlayPause,
                 DirectTransportCommands.fromMessage(CommPaths.MESSAGE_TOGGLE_PLAY_PAUSE, null))
+        // It must never start music, so with no session there is nothing to fall back to.
+        assertEquals(DirectTransportCommand.MediaKey(KeyEvent.KEYCODE_MEDIA_PAUSE, fallbackToSystem = false),
+                DirectTransportCommands.fromMessage(CommPaths.MESSAGE_PAUSE, null))
         assertEquals(DirectTransportCommand.SkipNext,
                 DirectTransportCommands.fromMessage(CommPaths.MESSAGE_SKIP_NEXT, ByteArray(0)))
         assertEquals(DirectTransportCommand.SkipPrevious,
