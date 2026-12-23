@@ -71,6 +71,7 @@ import com.svartifoss.snfell.view.lookup.OnlineLookupOffer
 import com.svartifoss.snfell.view.mainactivity.MainActivity
 import com.svartifoss.snfell.view.settings.FaceScopedPreferenceDataStore
 import com.svartifoss.snfell.view.settings.SectionNavigationItem
+import com.svartifoss.snfell.view.watchface.WatchPreviewView.PreviewSurface
 import com.svartifoss.snfell.view.watchface.home.PreviewCaption
 import com.svartifoss.snfell.view.watchface.home.WatchLook
 import com.svartifoss.snfell.view.watchface.home.WatchLookThumbnailer
@@ -137,6 +138,7 @@ class WatchFaceFragment : Fragment() {
 
     companion object {
         private const val STATE_PLACE = "watchTabPlace"
+        private const val STATE_HOME_SURFACE = "watchHomeSurface"
         private const val STATE_PREVIEW_PREFERENCE = "selectedWatchPreviewPreference"
         private const val STATE_PAGER_ATTACHED = "watchTabPagerAttached"
         private const val ARG_SECTION = "initialWatchSection"
@@ -165,7 +167,7 @@ class WatchFaceFragment : Fragment() {
                 WatchFacePrefsFragment.SECTION_STYLE,
                 R.string.watch_section_style,
                 R.string.watch_section_style_description,
-                R.drawable.ic_player_theme
+                R.drawable.ic_watch_player
             ),
             SectionNavigationItem(
                 WatchFacePrefsFragment.SECTION_BACKGROUND,
@@ -177,7 +179,7 @@ class WatchFaceFragment : Fragment() {
                 WatchFacePrefsFragment.SECTION_COLORS,
                 R.string.watch_section_colors,
                 R.string.watch_section_colors_description,
-                R.drawable.ic_colors
+                R.drawable.ic_palette
             ),
             SectionNavigationItem(
                 WatchFacePrefsFragment.SECTION_TYPOGRAPHY,
@@ -256,6 +258,7 @@ class WatchFaceFragment : Fragment() {
         }
 
     private var selectedPreviewPreference: String? = null
+    private var homeSurface = PreviewSurface.PLAYER
     private var pendingHighlightKey: String? = null
     private var requestedSection: String? = null
     private var restoredFromState = false
@@ -436,6 +439,9 @@ class WatchFaceFragment : Fragment() {
         requestedSection = searchTarget.section
         pendingHighlightKey = searchTarget.key
         selectedPreviewPreference = savedInstanceState?.getString(STATE_PREVIEW_PREFERENCE)
+        val savedScreen = savedInstanceState?.getString(STATE_HOME_SURFACE)
+        homeSurface = PreviewSurface.entries.firstOrNull { it.name == savedScreen }
+                ?: PreviewSurface.PLAYER
 
         place = WatchTabNavigation.resolve(
                 restored = WatchTabNavigation.decode(savedInstanceState?.getString(STATE_PLACE)),
@@ -456,6 +462,8 @@ class WatchFaceFragment : Fragment() {
             ).show()
         }
         binding.root.addOnLayoutChangeListener(previewLayoutListener)
+        binding.watchPreviewPrevious.setOnClickListener { stepHomePreview(-1) }
+        binding.watchPreviewNext.setOnClickListener { stepHomePreview(1) }
         bindPreviewSwipe()
         // The horizontal drag over the preview already switches sections, so this is a click
         // rather than any other gesture: the two do not compete, and a tap on something that
@@ -507,8 +515,8 @@ class WatchFaceFragment : Fragment() {
     /**
      * Shows Home below the preview.
      *
-     * [opening] is the tab being built, when a restored preview focus is still worth showing;
-     * every later return Home starts from the player, which is what Home is about.
+     * On a return from an editor, keep the screen the user was browsing on Home.
+     * A restored preference takes precedence while the tab is being built.
      */
     private fun showHome(opening: Boolean = false) {
         if (_binding == null) return
@@ -517,9 +525,10 @@ class WatchFaceFragment : Fragment() {
         ensureHomePage()
         binding.watchEditorContainer.isVisible = false
         binding.watchHomeContainer.isVisible = true
+        setPreviewNavigationVisible(true)
         backToHome.isEnabled = false
         if (!opening) selectedPreviewPreference = null
-        previews { it.showSection(WatchFacePrefsFragment.SECTION_HOME) }
+        previews { it.showPreviewSurface(homeSurface) }
         selectedPreviewPreference?.let { key -> previews { it.showPreference(key) } }
         renderCaption()
     }
@@ -537,6 +546,7 @@ class WatchFaceFragment : Fragment() {
         describeSection(index)
         binding.watchHomeContainer.isVisible = false
         binding.watchEditorContainer.isVisible = true
+        setPreviewNavigationVisible(false)
         backToHome.isEnabled = true
         if (!opening) selectedPreviewPreference = null
         previews { it.showSection(section) }
@@ -639,7 +649,7 @@ class WatchFaceFragment : Fragment() {
 
     /**
      * Hands the strip to the list Home has just bound, carrying its scroll position over when the
-     * row was rebuilt, and on the first showing scrolls only as far as the applied theme.
+     * row was rebuilt. On first load the active theme lines up under the live preview.
      */
     internal fun showLooksIn(list: RecyclerView, accent: Int, surface: Int, background: Int) {
         val adapter = looksAdapter ?: return
@@ -664,19 +674,14 @@ class WatchFaceFragment : Fragment() {
         }
     }
 
-    /**
-     * Scrolls only as far as the applied tile needs to be whole on screen, so it lands at the end
-     * of the row with the themes before it still in view. Scrolling to the position outright would
-     * put it first, hiding everything ahead of it - often the user's own saved themes.
-     */
+    /** Show neighbours on both sides where possible. The layout manager clamps the first
+     * and last few positions at the ends of the strip, including in right-to-left layouts. */
     private fun revealApplied(list: RecyclerView, applied: Int) {
         if (looksList !== list) return
         val manager = list.layoutManager as? LinearLayoutManager ?: return
-        val lastWhole = manager.findLastCompletelyVisibleItemPosition()
-        if (lastWhole == RecyclerView.NO_POSITION || applied <= lastWhole) return
         val tileWidth = list.getChildAt(0)?.width ?: return
         val room = list.width - list.paddingStart - list.paddingEnd - tileWidth
-        manager.scrollToPositionWithOffset(applied, room.coerceAtLeast(0))
+        manager.scrollToPositionWithOffset(applied, room.coerceAtLeast(0) / 2)
     }
 
     private fun refreshLooks() {
@@ -841,12 +846,26 @@ class WatchFaceFragment : Fragment() {
     private fun renderCaption() {
         val caption = _binding?.watchPreviewCaption ?: return
         val name = captionThemeName
-        val suffix = preview?.currentSurface?.let(PreviewCaption::suffixRes)?.let(::getString)
+        val surface = binding.watchPreview.currentSurface
+        val suffix = if (place == WatchTabPlace.Home) {
+            binding.watchPreviewPrevious.contentDescription =
+                    getString(PreviewCaption.labelRes(PreviewCaption.adjacent(surface, -1)))
+            binding.watchPreviewNext.contentDescription =
+                    getString(PreviewCaption.labelRes(PreviewCaption.adjacent(surface, 1)))
+            getString(PreviewCaption.labelRes(surface))
+        } else {
+            PreviewCaption.suffixRes(surface)?.let(::getString)
+        }
         if (suffix == null) {
+            caption.contentDescription = null
             caption.text = name
             return
         }
         val joined = getString(R.string.watch_theme_custom_subtitle_authored, name, suffix)
+        caption.contentDescription = if (place == WatchTabPlace.Home) {
+            getString(R.string.watch_theme_custom_subtitle_authored,
+                    getString(R.string.watch_theme_customize), joined)
+        } else null
         val start = joined.lastIndexOf(suffix)
         caption.text = SpannableString(joined).apply {
             if (start >= 0) {
@@ -950,6 +969,9 @@ class WatchFaceFragment : Fragment() {
     internal fun currentAlbumAccents(): Triple<Int, Int, Int> =
             preview?.currentAlbumAccents() ?: Triple(NEUTRAL_ACCENT, NEUTRAL_ACCENT, NEUTRAL_ACCENT)
 
+    /** The same treated palette the miniature paints, including the sample when idle. */
+    internal fun currentThemePalette() = preview?.globalTriad()
+
     /** The live cover's Material seed, for the Material You swatches; null with no live cover. */
     internal fun currentMaterialSeed(): Int? = preview?.currentMaterialSeed()
 
@@ -960,43 +982,96 @@ class WatchFaceFragment : Fragment() {
                 ContextCompat.getColor(activity, R.color.lyra_on_surface))
     }
 
-    /** The preview stays fixed above/beside the pages, so in an area make horizontal drags over it
-     * switch areas too. On Home there is nothing to switch between, and the drag does nothing. */
+    private fun setPreviewNavigationVisible(visible: Boolean) {
+        binding.watchPreviewPrevious.isVisible = visible
+        binding.watchPreviewNext.isVisible = visible
+        val caption = binding.watchPreviewCaption
+        val density = resources.displayMetrics.density
+        caption.minHeight = ((if (visible) 48 else 30) * density).roundToInt()
+        val pencil = if (visible) {
+            ContextCompat.getDrawable(caption.context, R.drawable.ic_edit)?.mutate()?.apply {
+                val side = (15 * density).roundToInt()
+                setBounds(0, 0, side, side)
+                setTint(ContextCompat.getColor(caption.context, R.color.lyra_text_secondary))
+            }
+        } else null
+        caption.setCompoundDrawablesRelative(null, null, pencil, null)
+        caption.setOnClickListener(if (visible) View.OnClickListener { editHomeSurface() } else null)
+        caption.isFocusable = visible
+        caption.isClickable = visible
+        resizePreview(binding.root.width, binding.root.height)
+    }
+
+    /** Jump to the screen being shown, down to the tab inside the Panels editor. */
+    private fun editHomeSurface() {
+        homeSurface = binding.watchPreview.currentSurface
+        val section = PreviewCaption.editorSection(homeSurface)
+        openArea(section)
+        val key = PreviewCaption.panelKey(homeSurface) ?: return
+        onWatchPreferenceInteraction(section, key, null)
+        val request = WatchFacePrefsFragment.PREVIEW_PANEL_REQUEST
+        childFragmentManager.setFragmentResult(request, Bundle().apply { putString(request, key) })
+    }
+
+    /** Browsing is local to the preview. It never selects a theme or edits a preference. */
+    private fun stepHomePreview(step: Int) {
+        if (place != WatchTabPlace.Home) return
+        val watch = binding.watchPreview
+        val next = PreviewCaption.adjacent(watch.currentSurface, step)
+        selectedPreviewPreference = null
+        homeSurface = next
+        watch.showPreviewSurface(next)
+        watch.animate().cancel()
+        watch.alpha = 0.55f
+        watch.translationX = watch.width * 0.06f * step * readingDirection()
+        watch.animate().alpha(1f).translationX(0f).setDuration(170L).start()
+    }
+
+    private fun readingDirection() =
+            if (binding.root.layoutDirection == View.LAYOUT_DIRECTION_RTL) -1 else 1
+
+    /** The clickable watch consumes its own touches, so handle drags there and in the margins.
+     * A tap on the face still opens the large copy, including when invoked by accessibility. */
     @SuppressLint("ClickableViewAccessibility")
     private fun bindPreviewSwipe() {
         val touchSlop = ViewConfiguration.get(requireContext()).scaledTouchSlop
         var startX = 0f
         var startY = 0f
-        var gestureResolved = false
-
-        binding.watchPreviewPanel.setOnTouchListener { _, event ->
+        var moved = false
+        val listener = View.OnTouchListener { target, event ->
             when (event.actionMasked) {
                 MotionEvent.ACTION_DOWN -> {
                     startX = event.x
                     startY = event.y
-                    gestureResolved = place !is WatchTabPlace.Area
+                    moved = false
                 }
-
-                MotionEvent.ACTION_MOVE -> if (!gestureResolved) {
+                MotionEvent.ACTION_MOVE, MotionEvent.ACTION_UP -> if (!moved) {
                     val deltaX = event.x - startX
                     val deltaY = event.y - startY
-                    if (abs(deltaX) > touchSlop && abs(deltaX) > abs(deltaY)) {
-                        val direction = if (deltaX < 0f) 1 else -1
-                        val target = (binding.watchPager.currentItem + direction)
-                            .coerceIn(SECTIONS.indices)
-                        if (target != binding.watchPager.currentItem) {
-                            binding.watchPager.setCurrentItem(target, true)
+                    if (abs(deltaY) > touchSlop && abs(deltaY) >= abs(deltaX)) {
+                        moved = true
+                    } else if (abs(deltaX) > touchSlop * 2) {
+                        moved = true
+                        val step = if (deltaX < 0f) readingDirection() else -readingDirection()
+                        if (place == WatchTabPlace.Home) {
+                            stepHomePreview(step)
+                        } else {
+                            // Follow the same one-page path as a tab tap. A smooth pager jump
+                            // can overshoot as the adjacent preference page finishes laying out.
+                            val tabs = binding.watchTabs
+                            val next = tabs.selectedTabPosition + step
+                            if (next in SECTIONS.indices) tabs.getTabAt(next)?.select()
                         }
-                        gestureResolved = true
-                    } else if (abs(deltaY) > touchSlop && abs(deltaY) > abs(deltaX)) {
-                        gestureResolved = true
+                    } else if (event.actionMasked == MotionEvent.ACTION_UP && target.isClickable) {
+                        target.performClick()
                     }
                 }
-
-                MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> gestureResolved = true
+                MotionEvent.ACTION_CANCEL -> moved = true
             }
             true
         }
+        binding.watchPreviewPanel.setOnTouchListener(listener)
+        binding.watchPreview.setOnTouchListener(listener)
     }
 
     private fun resizePreview(rootWidth: Int, rootHeight: Int) {
@@ -1005,8 +1080,13 @@ class WatchFaceFragment : Fragment() {
         fun dp(value: Int) = (value * density).roundToInt()
 
         val landscape = resources.configuration.orientation == Configuration.ORIENTATION_LANDSCAPE
+        // In landscape reserve a full touch target on each side, keeping the list at least
+        // half the screen wide. Editors have no arrows and keep their original, wider preview.
+        val home = place == WatchTabPlace.Home
+        val sideSpace = if (home) dp(112) else dp(24)
         val size = if (landscape) {
-            min(min(rootWidth * 0.30f, rootHeight - dp(40).toFloat()), dp(240).toFloat())
+            minOf(rootWidth * 0.30f, rootHeight - dp(if (home) 64 else 46).toFloat(),
+                    min(rootWidth * 0.5f - sideSpace, dp(240).toFloat()))
         } else {
             min(
                 min(rootWidth - dp(32).toFloat(), rootWidth * 0.48f),
@@ -1022,7 +1102,7 @@ class WatchFaceFragment : Fragment() {
         }
 
         if (landscape) {
-            val panelWidth = size + dp(24)
+            val panelWidth = size + sideSpace
             val panelParams = binding.watchPreviewPanel.layoutParams
             if (panelParams.width != panelWidth) {
                 panelParams.width = panelWidth
@@ -1086,6 +1166,8 @@ class WatchFaceFragment : Fragment() {
         thumbnailArtwork = art
         if (same) return
         if (thumbnailer?.setArtwork(art) == true) looksAdapter?.redrawAll()
+        val home = childFragmentManager.findFragmentByTag(HOME_FRAGMENT_TAG) as? WatchFacePrefsFragment
+        home?.refreshHomeAreas()
     }
 
     /**
@@ -1281,6 +1363,7 @@ class WatchFaceFragment : Fragment() {
         tickHandler.removeCallbacks(activeThumbnailRefresh)
         binding.root.removeOnLayoutChangeListener(previewLayoutListener)
         binding.watchPreviewPanel.setOnTouchListener(null)
+        binding.watchPreview.setOnTouchListener(null)
         binding.watchPager.unregisterOnPageChangeCallback(pageCallback)
         tabMediator?.detach()
         tabMediator = null
@@ -1305,6 +1388,7 @@ class WatchFaceFragment : Fragment() {
 
     override fun onSaveInstanceState(outState: Bundle) {
         outState.putString(STATE_PLACE, WatchTabNavigation.encode(place))
+        outState.putString(STATE_HOME_SURFACE, homeSurface.name)
         outState.putString(STATE_PREVIEW_PREFERENCE, selectedPreviewPreference)
         outState.putBoolean(STATE_PAGER_ATTACHED, pagerAttached)
         super.onSaveInstanceState(outState)

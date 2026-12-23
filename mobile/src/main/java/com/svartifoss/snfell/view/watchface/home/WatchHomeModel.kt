@@ -3,6 +3,7 @@ package com.svartifoss.snfell.view.watchface.home
 import androidx.annotation.StringRes
 import com.svartifoss.snfell.R
 import com.svartifoss.snfell.view.watchface.PlayerEditorModel
+import com.svartifoss.snfell.view.watchface.WatchFacePrefsFragment
 
 /**
  * One of the on/off chips on Home's quick adjustments: an element of the player, by the short name
@@ -50,7 +51,22 @@ internal object WatchHomeModel {
 
     val CHIPS: List<HomeChip> = HomeChip.entries
 
-    /** Every key Home shows; a change to any of them redraws the card. */
+    /** One representative picker per area. Its entry is already localized by the editor. */
+    val areaPickers = mapOf(
+            WatchFacePrefsFragment.SECTION_STYLE to "wear_screen_face",
+            WatchFacePrefsFragment.SECTION_BACKGROUND to "album_art_style",
+            WatchFacePrefsFragment.SECTION_COLORS to "wear_color_treatment",
+            WatchFacePrefsFragment.SECTION_TYPOGRAPHY to "wear_font",
+            WatchFacePrefsFragment.SECTION_AOD to "wear_aod_style",
+            WatchFacePrefsFragment.SECTION_PANELS to "wear_overlay_backdrop_style",
+            WatchFacePrefsFragment.SECTION_MINI_BUTTONS to "wear_mini_buttons_mode")
+
+    /** These also affect the palette disc next to the treatment. */
+    val areaKeys = areaPickers.values.toSet() + setOf(
+            NORMAL_COLOR_KEY, "wear_normal_color_multi", "wear_color_modifier",
+            "wear_color_hue_shift", "wear_album_accent_source")
+
+    /** A change to any of these keys redraws the quick card. */
     val keys: Set<String> = buildSet {
         addAll(ROWS)
         add(NORMAL_COLOR_KEY)

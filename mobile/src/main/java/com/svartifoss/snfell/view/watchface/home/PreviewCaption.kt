@@ -2,6 +2,10 @@ package com.svartifoss.snfell.view.watchface.home
 
 import androidx.annotation.StringRes
 import com.svartifoss.snfell.R
+import com.svartifoss.snfell.view.watchface.PanelControl
+import com.svartifoss.snfell.view.watchface.PanelEditorModel
+import com.svartifoss.snfell.view.watchface.PanelTarget
+import com.svartifoss.snfell.view.watchface.WatchFacePrefsFragment
 import com.svartifoss.snfell.view.watchface.WatchPreviewView.PreviewSurface
 
 /**
@@ -13,6 +17,28 @@ import com.svartifoss.snfell.view.watchface.WatchPreviewView.PreviewSurface
  * front of them had changed. Every label is a string every locale already carries.
  */
 internal object PreviewCaption {
+
+    /** The two controls flanking the preview wrap around, even after a picker moved the preview. */
+    fun adjacent(surface: PreviewSurface, step: Int): PreviewSurface {
+        val screens = PreviewSurface.entries
+        return screens[(surface.ordinal + step).mod(screens.size)]
+    }
+
+    fun editorSection(surface: PreviewSurface): String = when (surface) {
+        PreviewSurface.PLAYER -> WatchFacePrefsFragment.SECTION_STYLE
+        PreviewSurface.AOD -> WatchFacePrefsFragment.SECTION_AOD
+        PreviewSurface.MINI_BUTTONS -> WatchFacePrefsFragment.SECTION_MINI_BUTTONS
+        PreviewSurface.VOLUME, PreviewSurface.SEEK, PreviewSurface.QUICK_PANEL,
+        PreviewSurface.QUEUE, PreviewSurface.LYRICS -> WatchFacePrefsFragment.SECTION_PANELS
+    }
+
+    /** Use the same destination as a tap on the corresponding panel tab. */
+    fun panelKey(surface: PreviewSurface): String? {
+        val target = PanelTarget.entries.firstOrNull {
+            PanelEditorModel.previewSurfaceFor(it) == surface
+        } ?: return null
+        return PanelEditorModel.focusKey(target)
+    }
 
     /** The name of [surface], as the rest of the Watch tab calls that screen. */
     @StringRes

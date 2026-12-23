@@ -291,6 +291,10 @@ internal object PanelEditorModel {
     fun keyFor(target: PanelTarget, control: PanelControl): String? =
             specsFor(target).firstOrNull { it.control == control }?.key
 
+    /** Lyrics has a background but no separate style. */
+    fun focusKey(target: PanelTarget): String? =
+            keyFor(target, PanelControl.STYLE) ?: keyFor(target, PanelControl.SURFACE_BACKDROP)
+
     /** Destination used when Settings search opens the compact editor for a legacy row key. */
     fun searchTargetFor(key: String): PanelSearchTarget? =
             specFor(key)?.let { PanelSearchTarget(it.target, it.control) }

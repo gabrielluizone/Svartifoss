@@ -52,6 +52,16 @@ class WatchTabStructureTest {
         assertEquals("cat_wf_home_editor", first)
     }
 
+    @Test
+    fun `customize and quick adjustments share the theme strip with customize first`() {
+        val layout = res("layout/pref_home_themes.xml")
+        val tabs = layout.readText().substringAfter("""android:id="@+id/home_tabs"""")
+                .substringBefore("</com.google.android.material.tabs.TabLayout>")
+        val labels = Regex("""android:text="@string/([^"]+)"""").findAll(tabs)
+                .map { it.groupValues[1] }.toList()
+        assertEquals(listOf("watch_home_areas_title", "watch_home_quick_title"), labels)
+    }
+
     /** The house rule: an indeterminate wait is MusicLoadingBarsView, never a stock ProgressBar. */
     @Test
     fun `no home layout uses a stock progress bar`() {

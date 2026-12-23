@@ -20,8 +20,8 @@
     android:focusable="true"
     android:gravity="center_horizontal"
     android:orientation="vertical"
-    android:paddingTop="6dp"
-    android:paddingBottom="6dp">
+    android:paddingTop="4dp"
+    android:paddingBottom="4dp">
 
     <!-- 88dp tiles leave part of the next one showing on a phone-width screen, which is what tells
          a person the row goes on. -->

@@ -10,6 +10,7 @@ import android.widget.Button
 import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
+import androidx.appcompat.widget.TooltipCompat
 import androidx.core.content.ContextCompat
 import androidx.core.content.res.ResourcesCompat
 import androidx.core.view.AccessibilityDelegateCompat
@@ -22,10 +23,13 @@ import androidx.preference.TwoStatePreference
 import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.button.MaterialButton
 import com.google.android.material.chip.ChipGroup
+import com.google.android.material.tabs.TabLayout
 import com.svartifoss.snfell.R
 import com.svartifoss.snfell.common.AppearanceContext
 import com.svartifoss.snfell.common.ThemeAppearance
 import com.svartifoss.snfell.view.settings.FaceScopedPreferenceDataStore
+import com.svartifoss.snfell.view.settings.TreatmentSwatchDrawable
+import com.svartifoss.snfell.view.settings.WatchFontCatalog
 import com.svartifoss.snfell.view.settings.parseHexOrDefault
 import com.svartifoss.snfell.view.watchface.home.WatchHomeModel
 import com.svartifoss.snfell.view.watchface.theme.WatchThemeRepository
@@ -46,7 +50,11 @@ private const val RESET_APPEARANCE_KEY = "reset_appearance"
  * The theme strip's row: its heading, the way to the themes library, and the list of themes, which
  * [WatchFaceFragment] fills because it owns the pictures and the live cover they are drawn on.
  */
-internal fun WatchFacePrefsFragment.bindHomeThemes(root: View) {
+internal fun WatchFacePrefsFragment.bindHomeThemes(
+        root: View,
+        showQuick: Boolean,
+        onSelect: (Boolean) -> Unit
+) {
     root.setTag(R.id.tag_handles_accent_locally, true)
     val palette = editorPalette()
     val host = parentFragment as? WatchFaceFragment
@@ -57,6 +65,19 @@ internal fun WatchFacePrefsFragment.bindHomeThemes(root: View) {
         rippleColor = ColorStateList.valueOf(
                 ContextCompat.getColor(requireContext(), R.color.lyra_ripple))
         setOnClickListener { host?.openThemeLibrary() }
+    }
+    // A change of album accent rebinds this row. Restore selection before listening so it
+    // never switches the list or accumulates listeners when the row is recycled.
+    root.findViewById<TabLayout>(R.id.home_tabs).apply {
+        clearOnTabSelectedListeners()
+        setTabTextColors(palette.secondary, palette.textAccent)
+        setSelectedTabIndicatorColor(palette.accent)
+        selectTab(getTabAt(if (showQuick) 1 else 0))
+        addOnTabSelectedListener(object : TabLayout.OnTabSelectedListener {
+            override fun onTabSelected(tab: TabLayout.Tab) = onSelect(tab.position == 1)
+            override fun onTabUnselected(tab: TabLayout.Tab) = Unit
+            override fun onTabReselected(tab: TabLayout.Tab) = Unit
+        })
     }
     host?.showLooksIn(
             root.findViewById<RecyclerView>(R.id.home_themes_list),
@@ -84,10 +105,10 @@ internal fun WatchFacePrefsFragment.bindHomeQuick(root: View) {
 
     val container = root.findViewById<LinearLayout>(R.id.home_quick_groups)
     container.removeAllViews()
-    val rows = inflateEditorGroupCard(container, R.string.watch_home_quick_title, palette)
+    val rows = inflateEditorGroupCard(container, null, palette)
 
     // Appearance is stored per theme, and nothing on screen used to say so: a font chosen on
-    // Studio is not on Vinyl. The line sits between the heading and the rows it is about.
+    // Studio is not on Vinyl. Keep that context just above the controls.
     (rows.parent as? LinearLayout)?.addView(
             TextView(context).apply {
                 text = getString(R.string.watch_home_scope_note, activeThemeName(appearance))
@@ -95,7 +116,7 @@ internal fun WatchFacePrefsFragment.bindHomeQuick(root: View) {
                 textSize = 13f
                 typeface = ResourcesCompat.getFont(context, R.font.google_sans)
                 includeFontPadding = false
-                setPadding(dp(16), dp(6), dp(16), dp(2))
+                setPadding(dp(16), dp(12), dp(16), dp(2))
             },
             1)
 
@@ -189,8 +210,8 @@ private fun WatchFacePrefsFragment.dp(value: Int): Int =
         (value * resources.displayMetrics.density).roundToInt()
 
 /**
- * The seven areas, each with its icon and the sentence that says what is inside, and below them
- * the reset of the current layout.
+ * The editor tabs show the full descriptions. Keep them available here on long press and to
+ * screen readers while the list itself stays compact.
  *
  * Built at every bind, like the editors' cards, so the accent and the text never disagree with
  * what is stored. An area row carries its section key as its tag, the convention the editors'
@@ -204,7 +225,8 @@ internal fun WatchFacePrefsFragment.bindHomeAreas(root: View) {
     val container = root.findViewById<LinearLayout>(R.id.home_areas_groups)
     container.removeAllViews()
 
-    val rows = inflateEditorGroupCard(container, R.string.watch_home_areas_title, palette)
+    val rows = root.findViewById<LinearLayout>(R.id.home_area_rows)
+    rows.removeAllViews()
     val inflater = LayoutInflater.from(rows.context)
     WatchFaceFragment.SECTIONS.forEach { area ->
         val row = inflater.inflate(R.layout.item_watch_area, rows, false)
@@ -218,14 +240,33 @@ internal fun WatchFacePrefsFragment.bindHomeAreas(root: View) {
             text = title
             setTextColor(palette.onSurface)
         }
-        row.findViewById<TextView>(R.id.watch_area_description).apply {
-            text = description
-            setTextColor(palette.secondary)
+        val picker = WatchHomeModel.areaPickers[area.key]?.let { findPreference<ListPreference>(it) }
+        val value = row.findViewById<TextView>(R.id.watch_area_value)
+        value.setTextColor(palette.secondary)
+        value.text = picker?.entry
+        when (area.key) {
+            WatchFacePrefsFragment.SECTION_STYLE -> {
+                // A custom theme has its own name in the caption, but an underlying player layout.
+                val prefs = PreferenceManager.getDefaultSharedPreferences(requireContext())
+                value.text = WatchThemeRepository.displayNameForFace(
+                        requireContext(), ThemeAppearance.resolve(prefs).baseFace)
+            }
+            WatchFacePrefsFragment.SECTION_TYPOGRAPHY ->
+                value.typeface = WatchFontCatalog.previewTypefaceFor(requireContext(), picker?.value)
+            WatchFacePrefsFragment.SECTION_COLORS -> host?.currentThemePalette()?.let { colors ->
+                val swatch = TreatmentSwatchDrawable(
+                        colors.primary, colors.secondary, colors.tertiary,
+                        palette.divider, resources.displayMetrics.density)
+                swatch.setBounds(0, 0, dp(16), dp(16))
+                value.setCompoundDrawablesRelative(swatch, null, null, null)
+            }
         }
+        TooltipCompat.setTooltipText(row, description)
         row.findViewById<ImageView>(R.id.watch_area_chevron).imageTintList =
                 ColorStateList.valueOf(palette.secondary)
         row.tag = area.key
-        row.contentDescription = "$title. $description"
+        row.contentDescription = listOf(title, value.text, description)
+                .filter { it.isNotBlank() }.joinToString(". ")
         ViewCompat.setAccessibilityDelegate(row, object : AccessibilityDelegateCompat() {
             override fun onInitializeAccessibilityNodeInfo(
                     host: View,

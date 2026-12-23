@@ -2494,7 +2494,7 @@ class WatchPreviewView @JvmOverloads constructor(
      * treat any unrecognised value as Expressive - so a treatment the phone offers but this `when`
      * had not learned yet would preview as a plain album accent while the watch rendered it.
      */
-    private fun globalTriad(): ColorHarmony.Triad = SurfacePaletteResolver.derive(
+    internal fun globalTriad(): ColorHarmony.Triad = SurfacePaletteResolver.derive(
             SurfaceColorTreatment.fromPreference(
                     colorTreatment, default = SurfaceColorTreatment.EXPRESSIVE),
             ColorModifier.fromPreference(colorModifier),

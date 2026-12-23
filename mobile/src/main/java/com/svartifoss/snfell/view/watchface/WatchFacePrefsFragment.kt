@@ -144,6 +144,8 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
         private const val ARG_HIGHLIGHT_KEY = "watchAppearanceHighlightKey"
         private const val STATE_TYPOGRAPHY_TARGET = "watchTypographyTarget"
         private const val STATE_COLOR_TARGET = "watchColorTarget"
+        private const val STATE_HOME_QUICK = "watchHomeQuick"
+        internal const val PREVIEW_PANEL_REQUEST = "watchPreviewPanel"
         private const val STATE_PANEL_TARGET = "watchPanelTarget"
         private const val DEFAULT_SWATCH_COLOR = NEUTRAL_WATCH_ACCENT
         private const val TYPOGRAPHY_EDITOR_CATEGORY = "cat_wf_typography_editor"
@@ -225,6 +227,7 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
     private var backgroundEditor: BackgroundEditorPreference? = null
     private var aodEditor: AodEditorPreference? = null
     private var miniButtonEditor: MiniButtonEditorPreference? = null
+    private var homeShowsQuick = false
     private var homeThemesEditor: HomeThemesPreference? = null
     private var homeAreasEditor: HomeAreasPreference? = null
     private var homeQuickEditor: HomeQuickPreference? = null
@@ -233,8 +236,6 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
      *  developer switch changes, even if this fragment remained alive beside Settings. */
     private val faceChangeListener = SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
         val baseKey = key?.substringBefore(FaceScopedPreferences.SCOPE_SEPARATOR)
-        // Home's quick card shows values that belong to the pages below, so it follows them too.
-        if (baseKey in WatchHomeModel.keys) homeQuickEditor?.refresh()
         when (baseKey) {
             MiscPreferences.WEAR_SCREEN_FACE.key,
             MiscPreferences.WEAR_ACTIVE_CUSTOM_THEME_ID.key,
@@ -253,8 +254,11 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
                 // and the mini-button arrangement rows depend on whether the face hosts the row.
                 refreshAodEditor()
                 refreshMiniButtonEditor()
-                // The scope line names the theme, and the chips follow what the layout draws.
-                homeQuickEditor?.refresh()
+                // The scope line, chip availability and all seven summaries follow the theme.
+                if (section == SECTION_HOME) {
+                    homeQuickEditor?.refresh()
+                    refreshHomeAreas()
+                }
             }
             "dev_show_archived" -> {
                 applyArchivedOptionFilters()
@@ -313,6 +317,13 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
                 refreshAodEditor()
                 refreshMiniButtonEditor()
                 refreshHomeEditor()
+            }
+        }
+        // Read picker labels only after the page has rebound its scoped values.
+        if (section == SECTION_HOME) {
+            if (baseKey in WatchHomeModel.keys) homeQuickEditor?.refresh()
+            if (baseKey in WatchHomeModel.areaKeys || baseKey == "dev_show_archived") {
+                refreshHomeAreas()
             }
         }
     }
@@ -385,6 +396,7 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
 
     override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
         section = arguments?.getString(ARG_SECTION) ?: SECTION_STYLE
+        homeShowsQuick = savedInstanceState?.getBoolean(STATE_HOME_QUICK) ?: false
         typographyTarget = savedInstanceState?.getString(STATE_TYPOGRAPHY_TARGET)
                 ?.let { saved -> runCatching { TypographyTarget.valueOf(saved) }.getOrNull() }
                 ?: TypographyTarget.TITLE
@@ -405,6 +417,7 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
     }
 
     override fun onSaveInstanceState(outState: Bundle) {
+        outState.putBoolean(STATE_HOME_QUICK, homeShowsQuick)
         outState.putString(STATE_TYPOGRAPHY_TARGET, typographyTarget.name)
         outState.putString(STATE_COLOR_TARGET, colorTarget.name)
         outState.putString(STATE_PANEL_TARGET, panelTarget.name)
@@ -530,10 +543,10 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
         wirePreviewInteractions()
     }
 
-    /** The two rows of the Watch tab's Home; drawn by WatchFacePrefsFragmentHome.kt. */
+    /** The theme strip stays in place while the selected list below it changes. */
     private fun initHomeEditor() {
         homeThemesEditor = findPreference<HomeThemesPreference>(HOME_THEMES_KEY)?.also { editor ->
-            editor.bindEditor = { root -> bindHomeThemes(root) }
+            editor.bindEditor = { root -> bindHomeThemes(root, homeShowsQuick, ::showHomeList) }
             editor.refresh()
         }
         homeAreasEditor = findPreference<HomeAreasPreference>(HOME_AREAS_KEY)?.also { editor ->
@@ -544,11 +557,22 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
             editor.bindEditor = { root -> bindHomeQuick(root) }
             editor.refresh()
         }
+        showHomeList(homeShowsQuick)
+    }
+
+    private fun showHomeList(quick: Boolean) {
+        homeShowsQuick = quick
+        homeAreasEditor?.isVisible = !quick
+        homeQuickEditor?.isVisible = quick
     }
 
     /** Redraws only the quick card, after one of its chips changed - not the strip beside it. */
     internal fun refreshHomeQuick() {
         homeQuickEditor?.refresh()
+    }
+
+    internal fun refreshHomeAreas() {
+        homeAreasEditor?.refresh()
     }
 
     /** Re-tints Home after the accent moved with the album art. The strip keeps its own state. */
@@ -2576,11 +2600,7 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
 
     /** Points the contextual preview at the surface this tab actually styles. */
     private fun focusPanelTarget(target: PanelTarget) {
-        // Lyrics owns no style row - its only control is its background - so the style key is
-        // not a safe stand-in for "what this tab is about" any more.
-        (PanelEditorModel.keyFor(target, PanelControl.STYLE)
-                ?: PanelEditorModel.keyFor(target, PanelControl.SURFACE_BACKDROP))
-                ?.let { notifyPreviewInteraction(it, null) }
+        PanelEditorModel.focusKey(target)?.let { notifyPreviewInteraction(it, null) }
     }
 
     private fun panelButtonIdFor(target: PanelTarget): Int = when (target) {
@@ -3036,6 +3056,13 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
         // whose editor is a row of controls the finger travels along rather than a list to scroll.
         // Every other scrolling surface in the app already opts out of the bar.
         listView?.isVerticalScrollBarEnabled = false
+        // The pager may create this page after the caption was tapped, or reuse an existing one.
+        if (section == SECTION_PANELS) {
+            parentFragmentManager.setFragmentResultListener(
+                    PREVIEW_PANEL_REQUEST, viewLifecycleOwner) { _, result ->
+                result.getString(PREVIEW_PANEL_REQUEST)?.let(::revealPreference)
+            }
+        }
         consumeHighlightKey()
     }
 
@@ -3050,6 +3077,10 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
     private fun consumeHighlightKey() {
         val key = arguments?.getString(ARG_HIGHLIGHT_KEY) ?: return
         arguments?.remove(ARG_HIGHLIGHT_KEY)
+        revealPreference(key)
+    }
+
+    private fun revealPreference(key: String) {
         listView?.post {
             if (!isAdded) return@post
             if (section == SECTION_TYPOGRAPHY) {

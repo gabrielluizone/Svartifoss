@@ -55,6 +55,17 @@ class WatchHomeModelTest {
     }
 
     @Test
+    fun `the seven summaries read a picker from their own editor`() {
+        val pickers = WatchHomeModel.areaPickers
+        assertEquals(owners.size, pickers.size)
+        assertTrue(declaredKeys().containsAll(pickers.values))
+        assertTrue(WatchHomeModel.areaKeys.containsAll(pickers.values))
+        owners.forEach { (page, keys) ->
+            assertEquals(page, 1, pickers.values.count { it in keys })
+        }
+    }
+
+    @Test
     fun `every chip has a label`() {
         WatchHomeModel.CHIPS.forEach { chip ->
             assertNotEquals("${chip.name} has no label", 0, chip.labelRes)
