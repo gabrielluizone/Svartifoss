@@ -50,7 +50,7 @@
          above, which stays the tile's accessibility description. Keep every translation one short
          word (CommunityThemeTranslationTest caps it). -->
     <string name="online_themes_title_short">Store</string>
-    <string name="online_theme_intro">Discover looks made by the community. Search, filter and compare their preview screens before adding one.</string>
+    <string name="online_theme_intro">Looks made by other people. See how each one looks before you add it.</string>
     <string name="online_theme_refresh">Refresh community themes</string>
     <string name="online_theme_list_description">Community-created watch themes</string>
     <string name="online_theme_byline">By %1$s</string>

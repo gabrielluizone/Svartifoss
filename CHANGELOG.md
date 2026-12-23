@@ -42,7 +42,7 @@
 ### Fixed
 
 - **Settings no longer flashes “No watch connected”.** The notice showed for a moment at every opening, even with the watch connected.
-- **Descriptions in the settings are shown in full.** The longest ones ended in “…” after four lines. They are also shorter and plainer now.
+- **Descriptions and chosen values are shown in full.** Long ones ended in “…” in the settings and in the Watch tab. The descriptions are also shorter and plainer now.
 - **Pages slide again when you swipe.** In Settings and the areas of the Watch tab, the next page jumped into place when you let go.
 - **Text in the phone app’s rows is centred.** Titles and descriptions sat too low beside their icon or switch in the settings, the actions and the Watch tab.
 - **Losing the saved controls no longer resets your settings.** When Android could not read the controls after a system update, the app put every setting back to the factory ones. Now only the controls start over.

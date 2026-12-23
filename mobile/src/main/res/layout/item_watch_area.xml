@@ -50,10 +50,8 @@
             android:layout_height="wrap_content"
             android:layout_gravity="end"
             android:drawablePadding="7dp"
-            android:ellipsize="end"
             android:gravity="end|center_vertical"
             android:importantForAccessibility="no"
-            android:maxLines="2"
             android:textColor="@color/lyra_text_secondary"
             android:textSize="14sp"
             tools:text="KitKat" />

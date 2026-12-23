@@ -79,11 +79,20 @@ class SettingsCatalogTest {
 
     @Test
     fun longDescriptionsAreNotCut() {
-        for (row in listOf("pref_item", "pref_switch_item")) {
-            val layout = listOf(File("src/main/res/layout/$row.xml"), File("mobile/src/main/res/layout/$row.xml"))
-                    .first { it.isFile }.readText()
-            assertTrue("$row cuts its description", "maxLines" !in layout && "ellipsize" !in layout)
-        }
+        val layouts = listOf(File("src/main/res/layout"), File("mobile/src/main/res/layout"))
+                .first { it.isDirectory }
+        // A search result shows how the description begins, and opens the row that has it whole.
+        val excerpts = setOf("result_summary")
+        val cut = layouts.walkTopDown().filter { it.extension == "xml" }.flatMap { file ->
+            Regex("""<TextView\s[^>]*>""").findAll(file.readText()).map { it.value }
+                    .filter { "maxLines" in it || "ellipsize" in it }
+                    .flatMap { Regex("""@[+:a-z]*(?:id|string)/(\w+)""").findAll(it) }
+                    .map { it.groupValues[1] }
+                    .filter { Regex("(description|summary|intro|value)$").containsMatchIn(it) }
+                    .filter { it !in excerpts }
+                    .map { "${file.name}: $it" }
+        }.toList()
+        assertEquals("A longer language ends in an ellipsis here", emptyList<String>(), cut)
     }
 
     @Test

@@ -182,11 +182,9 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="4dp"
-                    android:ellipsize="end"
                     android:fontFamily="@font/google_sans"
                     android:includeFontPadding="false"
                     android:lineSpacingExtra="1dp"
-                    android:maxLines="2"
                     android:text="@string/online_theme_intro"
                     android:textColor="@color/lyra_text_secondary"
                     android:textSize="13sp" />
