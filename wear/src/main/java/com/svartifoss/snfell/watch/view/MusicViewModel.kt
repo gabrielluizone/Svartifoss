@@ -110,6 +110,8 @@ class MusicViewModel @Inject constructor(
     val musicState = MediatorLiveData<Resource<MusicState>>()
     // A second LiveData would keep the entire queue of bitmaps after the connection evicts it.
     val customList: LiveData<CustomListWithBitmaps?> = phoneConnection.customList
+    /** The lists that open the menu when they arrive. */
+    val menuList: LiveData<CustomListWithBitmaps?> = phoneConnection.menuList
     val actionsMenuConfig = WatchActionMenuProvider(application, viewModelScope, phoneConnection.rawActionMenuConfig)
     val preferences = PreferencesBus as LiveData<SharedPreferences>
 

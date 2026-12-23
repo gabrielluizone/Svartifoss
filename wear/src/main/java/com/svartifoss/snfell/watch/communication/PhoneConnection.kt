@@ -128,7 +128,11 @@ class PhoneConnection @Inject constructor(@ApplicationContext private val contex
     private inner class ArtworkList(private val path: String) : ListenableLiveData<CustomListWithBitmaps?>() {
         val artwork = VisibleArtwork<DataItem>({ scope }, CONNECTION_CLOSE_DELAY_MS, load = { item ->
             try {
-                value = decodeCustomList(item)
+                val list = decodeCustomList(item)
+                value = list
+                if (path == CommPaths.DATA_CUSTOM_LIST && !CustomLists.isPlaybackQueue(list.listId)) {
+                    menuList.value = list
+                }
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
@@ -137,6 +141,7 @@ class PhoneConnection @Inject constructor(@ApplicationContext private val contex
         }, release = {
             decodedListCovers.remove(path)
             if (value != null) value = null
+            if (path == CommPaths.DATA_CUSTOM_LIST && menuList.value != null) menuList.value = null
         })
 
         override fun onActive() {
@@ -154,6 +159,16 @@ class PhoneConnection @Inject constructor(@ApplicationContext private val contex
     private val shortcuts = ArtworkList(CommPaths.DATA_STREAMING_SHORTCUTS)
     val customList: ListenableLiveData<CustomListWithBitmaps?> get() = lists
     val streamingShortcuts: ListenableLiveData<CustomListWithBitmaps?> get() = shortcuts
+
+    /**
+     * The last [customList] that is the menu's to show: search results, a page of the library, the
+     * recent searches.
+     *
+     * The queue travels on the same path and the phone publishes it again at every track change, so
+     * [customList] alone lost whatever the menu was showing the moment a song ended. Filled as that
+     * list is decoded, which happens only while something observes it, and let go of with it.
+     */
+    val menuList = MutableLiveData<CustomListWithBitmaps?>()
 
     /**
      * Incoming phone notifications.
@@ -1418,7 +1433,7 @@ class PhoneConnection @Inject constructor(@ApplicationContext private val contex
         val listId = CustomList.parseFrom(dataItem.data).listId
         // Search results share DATA_CUSTOM_LIST but are not a playback queue and must never be
         // presented as Up Next after a restart.
-        if (listId == CustomLists.PLAYLIST || listId == CustomLists.HISTORY) {
+        if (CustomLists.isPlaybackQueue(listId)) {
             lists.artwork.submit(dataItem)
         }
     }

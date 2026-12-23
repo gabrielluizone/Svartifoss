@@ -122,6 +122,11 @@ class MenuActivity : ComponentActivity() {
         showCustomList = intent.getBooleanExtra(EXTRA_SHOW_CUSTOM_LIST, false)
         requestedCustomListId = intent.getStringExtra(EXTRA_CUSTOM_LIST_ID)
         findCloseButton()
+        viewModel.customList.observe(this) { list ->
+            if (list != null && showCustomList && requestedCustomListId == null) {
+                DisplayedMenuList.remember(PreferenceManager.getDefaultSharedPreferences(this), list)
+            }
+        }
 
         setContent {
             val actions by viewModel.actions.observeAsState()

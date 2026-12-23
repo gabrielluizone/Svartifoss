@@ -203,6 +203,7 @@ import com.svartifoss.snfell.watch.communication.WatchInfoSender
 import com.svartifoss.snfell.watch.communication.WatchMusicService
 import com.svartifoss.snfell.watch.input.PinchGestures
 import com.svartifoss.snfell.watch.input.PinchPlayer
+import com.svartifoss.snfell.watch.view.menu.DisplayedMenuList
 import com.svartifoss.snfell.watch.view.menu.MenuActivity
 import com.svartifoss.snfell.watch.view.shortcut.ShortcutDetailActivity
 import com.svartifoss.snfell.watch.view.shortcut.ShortcutDetailUi
@@ -1354,6 +1355,7 @@ class MainActivity : WearCompanionWatchActivity(),
         viewModel.closeApp.observe(this, closeAppListener)
         viewModel.notification.observe(this, notificationObserver)
         viewModel.customList.observe(this, customListListener)
+        viewModel.menuList.observe(this, menuListListener)
         viewModel.playbackPosition.observe(this, playbackPositionObserver)
         viewModel.actionsMenuConfig.config.observe(this) { actions ->
             quickPanelExtraActions = actions.orEmpty()
@@ -6317,48 +6319,21 @@ class MainActivity : WearCompanionWatchActivity(),
         )
     }
 
-    private val customListListener = Observer<CustomListWithBitmaps?> {
-        if (it == null) {
-            return@Observer
-        }
-
-        updateUpNextPreview(it)
-
-        // The quick-actions panel only asked for this to populate its "Up Next" preview text -
-        // it hasn't asked to see the full list, so don't yank the user into the menu for it.
-        if (isQuickActionsPanelShowing()) {
-            return@Observer
-        }
-
-        // Playback queue (PLAYLIST) and its history fallback (HISTORY) belong to QueueActivity
-        // exclusively. Block both by listId, not only by activeEntryId — some apps never set
-        // activeQueueItemId, which previously left activeEntryId null and let the menu open.
-        if (!it.activeEntryId.isNullOrEmpty() ||
-                it.listId == CustomLists.PLAYLIST ||
-                it.listId == CustomLists.HISTORY) {
-            return@Observer
-        }
-
-        val lastListDisplayed = Preferences.getString(
-                preferences,
-                MiscPreferences.LAST_MENU_DISPLAYED
-        ).toLong()
-
-        // MenuActivity observes the custom list itself, so an already-open menu updates in
-        // place - only a genuinely new list needs a launch.
-        if (lastListDisplayed != it.listTimestamp) {
-            startMenu(showCustomList = true)
-
-            val editor = preferences.edit()
-            Preferences.putString(
-                    editor,
-                    MiscPreferences.LAST_MENU_DISPLAYED,
-                    it.listTimestamp.toString()
-            )
-            editor.apply()
-        }
+    private val customListListener = Observer<CustomListWithBitmaps?> { list ->
+        list?.let(::updateUpNextPreview)
     }
 
+    /** Opens the menu on a list the phone pushed: search results, a page of the library, ... */
+    private val menuListListener = Observer<CustomListWithBitmaps?> { list ->
+        // The menu shows a newer list in place by itself, so this one only opens it. Not over the
+        // quick panel, which asked for nothing of the kind.
+        if (list == null || isQuickActionsPanelShowing() ||
+                !DisplayedMenuList.isNew(preferences, list)) {
+            return@Observer
+        }
+        startMenu(showCustomList = true)
+        DisplayedMenuList.remember(preferences, list)
+    }
 
     private val stemButtonListener = { buttonKeyCode: Int, gesture: Int ->
         if (gesture == GESTURE_DOUBLE_TAP) {
@@ -9146,7 +9121,7 @@ class MainActivity : WearCompanionWatchActivity(),
     private fun updateUpNextPreview(data: CustomListWithBitmaps) {
         // Search results and streaming-shortcut lists reuse the same DataItem. They must not wipe a
         // still-valid queue preview while the phone is preparing a fresh PLAYLIST response.
-        if (data.listId != CustomLists.PLAYLIST && data.listId != CustomLists.HISTORY) {
+        if (!CustomLists.isPlaybackQueue(data.listId)) {
             return
         }
         hasQueueSnapshot = true

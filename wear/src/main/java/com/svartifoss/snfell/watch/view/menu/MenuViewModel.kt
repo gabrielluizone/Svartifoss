@@ -37,8 +37,18 @@ class MenuViewModel @Inject constructor(
     /** The configurable actions-menu entries, decoded from the phone's config DataItem. */
     val actions: LiveData<List<ButtonAction>> = actionMenuProvider.config
 
-    /** Latest custom list (playlists, search results, ...) the phone pushed. */
-    val customList: LiveData<CustomListWithBitmaps?> = phoneConnection.customList
+    /**
+     * The latest list the phone pushed for the menu: search results, a library page, ...
+     *
+     * Only a newer one takes it off the screen. The connection lets go of its lists while no screen
+     * is on, and the rows still have to be here when the wrist comes back up.
+     */
+    val customList = MediatorLiveData<CustomListWithBitmaps?>().apply {
+        value = phoneConnection.menuList.value
+        // Observed because lists are decoded only while something does.
+        addSource(phoneConnection.customList) { }
+        addSource(phoneConnection.menuList) { list -> if (list != null) value = list }
+    }
 
     /** Dedicated, persistent cache. The generic-list source is a compatibility fallback for a
      * phone build that still responds on the old transient path. */

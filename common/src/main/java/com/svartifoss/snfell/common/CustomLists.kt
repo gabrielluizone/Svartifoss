@@ -45,6 +45,13 @@ object CustomLists {
     const val OPEN_PLAYERS = "OpenPlayers"
 
     const val SPECIAL_ITEM_ERROR = "ErrorItem"
+
+    /**
+     * Whether a list is the playback queue or what stands in for it. Those have a screen of their
+     * own and the phone publishes them unasked on every track change, so no other screen may take
+     * one for the list it is waiting for.
+     */
+    fun isPlaybackQueue(listId: String): Boolean = listId == PLAYLIST || listId == HISTORY
 }
 
 /**

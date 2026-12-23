@@ -111,9 +111,7 @@ class QueueViewModel @Inject constructor(
             // the live queue and its recently-played fallback belong to this screen; ignore the
             // rest so the queue doesn't briefly render someone else's list before the real queue
             // arrives (the loading spinner stays until then).
-            if (list != null &&
-                    list.listId != CustomLists.PLAYLIST &&
-                    list.listId != CustomLists.HISTORY) {
+            if (list != null && !CustomLists.isPlaybackQueue(list.listId)) {
                 return@addSource
             }
 
