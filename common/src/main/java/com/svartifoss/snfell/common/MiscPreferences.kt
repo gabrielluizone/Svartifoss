@@ -26,6 +26,10 @@ object MiscPreferences {
      *  take the watch off to charge it and go on listening. */
     val WEAR_PAUSE_OFF_WRIST: PreferenceDefinition<Boolean> = SimplePreferenceDefinition("wear_pause_off_wrist", false)
 
+    /** After how many minutes without moving the wearer counts as asleep and the music fades out,
+     *  or "off". Off unless asked for: it is a guess, and listening to the arm costs battery. */
+    val WEAR_PAUSE_ASLEEP: PreferenceDefinition<String> = SimplePreferenceDefinition("wear_pause_asleep", "off")
+
     val ROTATING_CROWN_OFF_PERIOD: PreferenceDefinition<Int> = SimplePreferenceDefinition("rotating_crown_off_period", 300)
 
     // Default kept gentle on purpose - at 100% a single accidental nudge of the crown (e.g.
@@ -1731,7 +1735,7 @@ object MiscPreferences {
      *  navigation/runtime state (e.g. [LAST_MENU_DISPLAYED] is deliberately excluded). Used by
      *  the config export/import feature - add new preferences here too when adding them above. */
     val EXPORTABLE: List<PreferenceDefinition<*>> = listOf(
-            ALWAYS_SHOW_TIME, PAUSE_ON_SWIPE_EXIT, WEAR_PAUSE_OFF_WRIST, ROTATING_CROWN_OFF_PERIOD, ROTATING_CROWN_SENSITIVITY,
+            ALWAYS_SHOW_TIME, PAUSE_ON_SWIPE_EXIT, WEAR_PAUSE_OFF_WRIST, WEAR_PAUSE_ASLEEP, ROTATING_CROWN_OFF_PERIOD, ROTATING_CROWN_SENSITIVITY,
             ROTARY_SEEK, WEAR_ROTARY_ACTION, HAPTIC_FEEDBACK, APP_LANGUAGE, APP_ICON_STYLE,
             WEAR_HAND_GESTURE_MODE, WEAR_PINCH_SCOPE, WEAR_PINCH_ARM_DOWN, WEAR_ARM_GESTURE, WEAR_ARM_SENSITIVITY, WEAR_PINCH_SENSITIVITY, WEAR_PINCH_MAX_GAP,
             WEAR_PINCH_COOLDOWN, WEAR_PINCH_CALIBRATION,

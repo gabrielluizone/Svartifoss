@@ -279,6 +279,16 @@
             android:summary="@string/setting_pause_off_wrist_description"
             android:layout="@layout/pref_switch_item" />
 
+        <ListPreference
+            android:defaultValue="off"
+            android:key="wear_pause_asleep"
+            android:icon="@drawable/ic_moon_stars"
+            android:title="@string/setting_pause_asleep"
+            android:summary="@string/setting_pause_asleep_description"
+            android:entries="@array/wear_pause_asleep_entries"
+            android:entryValues="@array/wear_pause_asleep_values"
+            android:layout="@layout/pref_item" />
+
     </PreferenceCategory>
 
     <PreferenceCategory

@@ -27,6 +27,7 @@ import android.os.Build
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
+import android.os.PowerManager
 import android.app.SearchManager
 import android.content.ActivityNotFoundException
 import android.preference.PreferenceManager
@@ -374,6 +375,24 @@ class MusicService : LifecycleService(), MessageClient.OnMessageReceivedListener
             fade = SleepFade(
                     volume = { phoneAudio.getStreamVolume(AudioManager.STREAM_MUSIC) },
                     setVolume = { phoneAudio.setStreamVolume(AudioManager.STREAM_MUSIC, it, 0) }),
+            canFade = ::soundIsOnThisPhone)
+
+    private val asleepFade = SleepFade(
+            volume = { phoneAudio.getStreamVolume(AudioManager.STREAM_MUSIC) },
+            setVolume = { phoneAudio.setStreamVolume(AudioManager.STREAM_MUSIC, it, 0) })
+
+    /** The last minute of music for somebody who seems to have fallen asleep. It is a timer of its
+     *  own, so that this guess never replaces the one the user has set. */
+    private val asleepTimer = SleepTimer(
+            onEnded = {
+                if (asleepFade.takenOver || phoneIsInUse()) {
+                    Timber.i("Not pausing: somebody is awake")
+                } else {
+                    pausePlayback("The wearer seems asleep")
+                }
+            },
+            onChanged = {},
+            fade = asleepFade,
             canFade = ::soundIsOnThisPhone)
     private val queueRefreshHandler = Handler(Looper.getMainLooper())
     private val notificationActionsChanged: () -> Unit = {
@@ -1257,6 +1276,7 @@ class MusicService : LifecycleService(), MessageClient.OnMessageReceivedListener
         queueRefreshHandler.removeCallbacksAndMessages(null)
         // A timer with no service to act on it would fire into nothing.
         sleepTimer.release()
+        asleepTimer.release()
         longContent.stopFollowing()
         trackHistorySaveHandler.removeCallbacks(saveTrackHistory)
         liveRecheckHandler.removeCallbacks(liveRecheck)
@@ -1668,6 +1688,21 @@ class MusicService : LifecycleService(), MessageClient.OnMessageReceivedListener
         val controller = playingController()
         Timber.i("%s: %s", why, if (controller == null) "nothing is playing" else "pausing")
         controller?.transportControls?.pause()
+    }
+
+    private fun phoneIsInUse(): Boolean = getSystemService(PowerManager::class.java)?.isInteractive == true
+
+    private fun onWearerAsleep(asleep: Boolean) {
+        if (!asleep) {
+            if (asleepTimer.isRunning) asleepTimer.set(0)
+            return
+        }
+        val timerIsFading = sleepTimer.isRunning && sleepTimer.remainingMs() in 1..SleepFade.LENGTH_MS
+        if (timerIsFading || phoneIsInUse() || playingController() == null) {
+            Timber.i("The wearer seems asleep, but the music is left alone")
+            return
+        }
+        asleepTimer.set(1)
     }
 
     private val phoneAudio by lazy { getSystemService(Context.AUDIO_SERVICE) as AudioManager }
@@ -5186,6 +5221,7 @@ class MusicService : LifecycleService(), MessageClient.OnMessageReceivedListener
                 setPlaybackSpeed(FloatPacker.unpackFloat(event.data))
             }
             CommPaths.MESSAGE_SET_SLEEP_TIMER -> {
+                onWearerAsleep(false)
                 sleepTimer.set(ByteBuffer.wrap(event.data).long.toInt())
                 // Waiting for the end of the track needs a first reading of it now, not at the
                 // player's next state - which, for one that publishes only on events, may not come
@@ -5202,6 +5238,9 @@ class MusicService : LifecycleService(), MessageClient.OnMessageReceivedListener
             }
             CommPaths.MESSAGE_PAUSE -> {
                 pausePlayback("The watch was taken off")
+            }
+            CommPaths.MESSAGE_ASLEEP -> {
+                onWearerAsleep(event.data.firstOrNull() == 1.toByte())
             }
             CommPaths.MESSAGE_SKIP_NEXT -> {
                 skipVerified(next = true)

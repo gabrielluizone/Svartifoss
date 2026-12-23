@@ -20,7 +20,9 @@ import timber.log.Timber
  * believed only from a sensor that has said "on" before.
  */
 internal class WristState {
-    private var seenWorn = false
+    /** Whether the sensor has ever felt this wrist. */
+    var seenWorn = false
+        private set
     private var offSinceMs: Long? = null
 
     var worn = true
@@ -63,6 +65,9 @@ internal object Wrist {
 
     /** Also true on a watch that cannot tell. */
     val worn: Boolean get() = listening?.state?.worn ?: true
+
+    /** Only true when the sensor feels the wrist. */
+    val surelyWorn: Boolean get() = listening?.state?.let { it.worn && it.seenWorn } ?: false
 
     /** [onChange] hears of every change of [worn]. */
     fun start(context: Context, onChange: (worn: Boolean) -> Unit) {

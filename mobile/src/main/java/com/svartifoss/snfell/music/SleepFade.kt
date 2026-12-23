@@ -16,7 +16,10 @@ class SleepFade(
 
     /** The step last asked for, or null while nothing has been lowered. */
     private var asked: Int? = null
-    private var takenOver = false
+
+    /** Whether somebody turned the volume since the fade began. */
+    var takenOver = false
+        private set
 
     /** To be called now and then during the last [LENGTH_MS], with the time that is left. */
     fun step(leftMs: Long) {

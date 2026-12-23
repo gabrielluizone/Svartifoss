@@ -113,6 +113,7 @@ class SettingsSearchRankingTest {
         assertEquals(
                 "Current value: %1\$s",
                 SettingsSearchIndex.cleanSummary("Current value: %1\$s"))
+        assertEquals("What it does", SettingsSearchIndex.cleanSummary("%s. What it does"))
     }
 
     /** Equal scores sort by title, so results do not reshuffle when a preference is moved in the

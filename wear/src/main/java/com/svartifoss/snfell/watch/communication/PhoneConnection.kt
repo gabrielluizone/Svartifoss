@@ -656,6 +656,11 @@ class PhoneConnection @Inject constructor(@ApplicationContext private val contex
         sendToPhone(CommPaths.MESSAGE_PAUSE)
     }
 
+    /** See [CommPaths.MESSAGE_ASLEEP]. */
+    suspend fun sendAsleep(asleep: Boolean) {
+        sendToPhone(CommPaths.MESSAGE_ASLEEP, byteArrayOf(if (asleep) 1 else 0))
+    }
+
     suspend fun sendSkipNext() {
         sendToPhone(CommPaths.MESSAGE_SKIP_NEXT)
     }

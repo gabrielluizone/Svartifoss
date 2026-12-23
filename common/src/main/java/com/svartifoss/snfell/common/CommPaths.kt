@@ -138,6 +138,13 @@ interface CommPaths {
         /** Pauses whatever plays, for a watch that was taken off. Unlike the toggle it can never
          *  start music, however old the watch's idea of the state is. */
         const val MESSAGE_PAUSE = "/Messages/Pause"
+
+        /**
+         * One byte: 1 when the wearer seems to have fallen asleep, 0 when they moved right after.
+         * The phone fades the music out over a minute and pauses it, or stops doing so. It is not
+         * [MESSAGE_SET_SLEEP_TIMER], because a guess must not replace a timer somebody has set.
+         */
+        const val MESSAGE_ASLEEP = "/Messages/Asleep"
         const val MESSAGE_SKIP_NEXT = "/Messages/SkipNext"
         const val MESSAGE_SKIP_PREVIOUS = "/Messages/SkipPrevious"
         const val MESSAGE_QUICK_ACTION = "/Messages/QuickAction"

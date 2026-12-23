@@ -585,6 +585,20 @@
     <string name="setting_pause_on_swipe_exit_description">Automatically pause any playback when exiting Svartifoss on the watch via swipe-left gesture.\n\nExiting via power button is not affected and it will never auto-pause.</string>
     <string name="setting_pause_off_wrist">Pause when you take the watch off</string>
     <string name="setting_pause_off_wrist_description">The music pauses a few seconds after the watch leaves your wrist. Putting it back on does not start it again.</string>
+    <string name="setting_pause_asleep">Pause when you fall asleep</string>
+    <string name="setting_pause_asleep_description">%s. The music fades out and pauses once your arm has been still for that long, and moving keeps it playing. Experimental: lying still while awake can set it off, and it uses more watch battery.</string>
+    <string-array name="wear_pause_asleep_entries">
+        <item>Off</item>
+        <item>After 10 minutes</item>
+        <item>After 20 minutes</item>
+        <item>After 30 minutes</item>
+    </string-array>
+    <string-array name="wear_pause_asleep_values" translatable="false">
+        <item>off</item>
+        <item>10</item>
+        <item>20</item>
+        <item>30</item>
+    </string-array>
     <string name="setting_rotating_crown_off_period">Rotary input screen on delay</string>
     <string name="setting_rotating_crown_off_period_description">Rotating inputs (for example rotating crowns) can be oversensitive on some devices. To prevent accidental volume changes, rotary input will be disabled for <![CDATA[<b>%1$s milliseconds</b>]]> after you turn the screen on.</string>
     <string name="setting_rotary_seek">Seek with rotary crown</string>

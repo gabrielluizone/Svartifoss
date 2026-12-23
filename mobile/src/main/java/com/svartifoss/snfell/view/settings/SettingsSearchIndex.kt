@@ -229,6 +229,8 @@ object SettingsSearchIndex {
         if (!FORMAT_PLACEHOLDER.containsMatchIn(summary)) return summary
 
         val withoutPlaceholders = summary.replace(FORMAT_PLACEHOLDER, "")
-        return if (withoutPlaceholders.any(Char::isLetterOrDigit)) summary else ""
+        if (withoutPlaceholders.none(Char::isLetterOrDigit)) return ""
+        // "%s. What the setting does": the chosen value comes first on the page.
+        return if (withoutPlaceholders.startsWith(". ")) withoutPlaceholders.drop(2).trim() else summary
     }
 }

@@ -95,7 +95,7 @@ Chosen by the owner on 2026-12-22. The theme is a watch that knows what is playi
 | G3 | Switch between the players open on the phone (`music/PlayerChoice.kt`) | done, seen on a Pixel 3 and a TicWatch Pro 5 (2026-12-23) |
 | G4 | Associate the watch as a companion device, so commands reach a locked phone (`streaming-app-interop.md`, 6.1) | open |
 | G5 | Pause when the watch comes off the wrist, and stop listening for gestures while it is off (`Wrist.kt` on the watch) | done; the gestures were seen to stop on a TicWatch Pro 5 with a simulated sensor (2026-12-23), the pause on a real wrist was not |
-| G6 | The sleep timer lowers the volume before it pauses, then an option to pause on falling asleep | first half done (`music/SleepFade.kt`), the whole fade not heard on a phone; second half open |
+| G6 | The sleep timer lowers the volume before it pauses, then an option to pause on falling asleep | both halves done (`music/SleepFade.kt`, `watch/input/FallingAsleep.kt`, off by default); neither the whole fade nor a night of sleep tried on a device |
 | G7 | Hold a button to move through the track (`HoldSeek.kt` on the watch) | done, seen on a TicWatch Pro 5 and a Pixel 3 (2026-12-23) |
 
 ### F. Before the launch

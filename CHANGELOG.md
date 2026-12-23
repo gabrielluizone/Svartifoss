@@ -11,6 +11,7 @@
 - **Hold previous or next to move through the track.** It starts slowly and speeds up while you hold, and the music jumps there when you let go. It works on the screen edges, the track buttons, the mini buttons and the watch’s side buttons, unless their long press has an action of its own.
 - **The sleep timer fades the music out.** The volume goes down little by little over the last minute and returns to where it was after the pause. Turn the volume yourself and the timer leaves it alone.
 - **Pause when you take the watch off.** A new option under Settings → Behavior, off by default. The music pauses a few seconds after the watch leaves your wrist, and putting it back on does not start it again.
+- **Pause when you fall asleep.** An experimental option in the same place, off by default. Once your arm has been still for 10, 20 or 30 minutes, the music fades out over a minute and pauses. Move your arm, turn the volume or turn on the phone's screen and it keeps playing.
 
 ### Changed
 

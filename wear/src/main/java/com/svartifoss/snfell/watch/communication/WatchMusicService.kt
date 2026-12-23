@@ -23,7 +23,9 @@ import com.svartifoss.snfell.common.MiscPreferences
 import com.svartifoss.snfell.common.displayArtist
 import com.svartifoss.snfell.common.PausedHoldPolicy
 import com.svartifoss.snfell.watch.config.PreferencesBus
+import com.svartifoss.snfell.watch.input.FallingAsleep
 import com.svartifoss.snfell.watch.input.PinchGestures
+import com.svartifoss.snfell.watch.input.StillArm
 import com.svartifoss.snfell.watch.input.Wrist
 import com.svartifoss.snfell.watch.view.MainActivity
 import com.svartifoss.snfell.watch.util.WatchLanguage
@@ -118,6 +120,9 @@ class WatchMusicService : LifecycleService() {
     private var ongoingIconMoves = false
     private var pausedIconJob: Job? = null
 
+    private val fallingAsleep by lazy { FallingAsleep(this, ::reportAsleep) }
+    private var asleepJob: Job? = null
+
     override fun onCreate() {
         super.onCreate()
         active = true
@@ -157,6 +162,10 @@ class WatchMusicService : LifecycleService() {
         Wrist.start(this) { worn ->
             PinchGestures.refresh()
             if (!worn) pauseOffWrist()
+            watchForSleep()
+        }
+        lifecycleScope.launch {
+            PreferencesBus.asFlow().collect { watchForSleep() }
         }
 
         lifecycleScope.launch {
@@ -205,6 +214,7 @@ class WatchMusicService : LifecycleService() {
 
     override fun onDestroy() {
         active = false
+        fallingAsleep.stop()
         Wrist.stop()
         PinchGestures.stop()
         if (::mediaSession.isInitialized) {
@@ -243,9 +253,36 @@ class WatchMusicService : LifecycleService() {
                 pausedIconJob = null
                 ongoingIconMoves = false
                 repostOngoingIfChanged()
+                watchForSleep()
             }
         }
         repostOngoingIfChanged()
+        watchForSleep()
+    }
+
+    /** Listens for a wearer who falls asleep while it is wanted, music plays and the sensor feels
+     *  the wrist: a watch on a table lies still too. The short pause some players make between two
+     *  songs must not start the wait again, so this follows [ongoingIconMoves]. */
+    private fun watchForSleep() {
+        val minutes = PreferencesBus.value
+                ?.let { StillArm.minutesFrom(Preferences.getString(it, MiscPreferences.WEAR_PAUSE_ASLEEP)) } ?: 0
+        fallingAsleep.watchFor(if (ongoingIconMoves && Wrist.surelyWorn) minutes else 0)
+    }
+
+    private fun reportAsleep(asleep: Boolean) {
+        Timber.i(if (asleep) "The wearer seems asleep" else "The wearer moved again")
+        val before = asleepJob
+        asleepJob = lifecycleScope.launch {
+            // In order, or the music would fade although the wearer moved.
+            before?.join()
+            try {
+                phoneConnection.sendAsleep(asleep)
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                Timber.w(e, "Could not tell the phone about the wearer's sleep")
+            }
+        }
     }
 
     /** Putting the watch back on does not start the music again: that may be the next morning. */
