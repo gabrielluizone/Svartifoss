@@ -66,6 +66,18 @@ class SettingsCatalogTest {
     }
 
     @Test
+    fun rowsThatStartHiddenUseTheAttributeTheLibraryReads() {
+        // android:visible is ignored without a word: "No watch connected" flashed on every page.
+        val files = listOf("main", "github", "play")
+                .flatMap { set -> listOf(File("src/$set/res/xml"), File("mobile/src/$set/res/xml")) }
+                .filter { it.isDirectory }
+                .flatMap { it.walkTopDown().filter { file -> file.extension == "xml" } }
+        assertTrue("settings.xml was not among the files read", files.any { it.name == "settings.xml" })
+        assertEquals("Use app:isPreferenceVisible", emptyList<String>(),
+                files.filter { "android:visible=" in it.readText() }.map { it.name })
+    }
+
+    @Test
     fun longDescriptionsAreNotCut() {
         for (row in listOf("pref_item", "pref_switch_item")) {
             val layout = listOf(File("src/main/res/layout/$row.xml"), File("mobile/src/main/res/layout/$row.xml"))

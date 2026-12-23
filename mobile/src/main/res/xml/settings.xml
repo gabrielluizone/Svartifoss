@@ -2,17 +2,18 @@
 <PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto">
 
-    <!-- Shown/hidden programmatically (see MiscSettingsFragment.updateNoWatchBannerVisibility)
-         depending on whether a watch is currently paired/connected - everything below still
-         works and stays configurable either way, this is just a heads-up that watch-facing
-         settings won't visibly apply until a watch connects. -->
+    <!-- Shown and hidden by MiscSettingsFragment.updateNoWatchBanner, depending on whether a watch
+         has reported in. Everything below still works and stays configurable either way: this only
+         says that the watch's settings won't visibly apply until one connects. It has to start
+         hidden with app:isPreferenceVisible. The library ignores android:visible, and the row then
+         flashed on every page until the watch's details arrived. -->
     <Preference
         android:key="no_watch_banner"
         android:icon="@drawable/ic_watch_off"
         android:title="@string/setting_no_watch_banner"
         android:summary="@string/setting_no_watch_banner_description"
         android:selectable="false"
-        android:visible="false"
+        app:isPreferenceVisible="false"
         android:layout="@layout/pref_item" />
 
     <!-- Kept at the very top of General: signing in once is what every other community action
@@ -719,7 +720,7 @@
     <PreferenceCategory
         android:key="cat_developer"
         android:title="@string/category_developer"
-        android:visible="false"
+        app:isPreferenceVisible="false"
         android:layout="@layout/pref_category_header">
 
         <Preference

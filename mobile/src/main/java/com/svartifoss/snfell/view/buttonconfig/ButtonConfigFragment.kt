@@ -299,7 +299,9 @@ class ButtonConfigFragment : Fragment(), FourWayTouchLayout.UserActionListener {
 
     @StringRes
     private fun handGestureStateString(): Int = when (handGestureAvailability()) {
-        null -> R.string.hand_gestures_hint_disconnected
+        // Asking for the watch before the first answer is in would flash at every opening.
+        null -> if (viewModel.watchInfoProvider.isInitialized) R.string.hand_gestures_hint_disconnected
+                else R.string.hand_gestures_hint
         HandGestureAvailability.UNKNOWN -> R.string.hand_gestures_hint_outdated
         HandGestureAvailability.UNSUPPORTED -> R.string.hand_gestures_hint_unsupported
         HandGestureAvailability.DISABLED -> R.string.hand_gestures_hint_disabled

@@ -41,6 +41,7 @@
 
 ### Fixed
 
+- **Settings no longer flashes “No watch connected”.** The notice showed for a moment at every opening, even with the watch connected.
 - **Descriptions in the settings are shown in full.** The longest ones ended in “…” after four lines. They are also shorter and plainer now.
 - **Pages slide again when you swipe.** In Settings and the areas of the Watch tab, the next page jumped into place when you let go.
 - **Text in the phone app’s rows is centred.** Titles and descriptions sat too low beside their icon or switch in the settings, the actions and the Watch tab.

@@ -192,9 +192,7 @@ class MiscSettingsFragment : PreferenceFragmentCompatEx() {
     // won't visibly apply on a watch until one connects. This banner only sets that expectation,
     // it never disables anything (see the discussion in MainActivity about not gating navigation
     // on watch presence).
-    private val noWatchBannerObserver = Observer<WatchInfoWithIcons?> { watchInfo ->
-        updateNoWatchBanner(watchInfo)
-    }
+    private val noWatchBannerObserver = Observer<WatchInfoWithIcons?> { updateNoWatchBanner() }
 
     override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
         addPreferencesFromResource(R.xml.settings)
@@ -252,7 +250,7 @@ class MiscSettingsFragment : PreferenceFragmentCompatEx() {
     fun showSection(newSection: String) {
         section = newSection
         applySectionVisibility()
-        updateNoWatchBanner(watchInfoProvider.value)
+        updateNoWatchBanner()
         listView?.scrollToPosition(0)
     }
 
@@ -276,35 +274,35 @@ class MiscSettingsFragment : PreferenceFragmentCompatEx() {
         updateDevModeVisibility()
     }
 
-    private fun updateNoWatchBanner(watchInfo: WatchInfoWithIcons?) {
+    private fun updateNoWatchBanner() {
         pendingNoWatchBannerJob?.cancel()
         val banner = findPreference<Preference>("no_watch_banner") ?: return
-        val relevantSection = section == SECTION_WATCH || section == SECTION_AUTOMATION
-        banner.isVisible = false
-        if (watchInfo == null && relevantSection && watchInfoProvider.hasResolvedInitialValue) {
-            // WatchInfoProvider emits an initial null while querying the Data Layer. A short
-            // debounce avoids flashing the disconnected notice for connected watches.
-            pendingNoWatchBannerJob = lifecycleScope.launch {
-                delay(600)
-                val show = watchInfoProvider.value == null &&
-                        watchInfoProvider.hasResolvedInitialValue &&
-                        (section == SECTION_WATCH || section == SECTION_AUTOMATION)
-                if (show) {
-                    // "No watch connected" is misleading on a device that has no Data Layer at
-                    // all: no amount of pairing will help, and the settings below genuinely will
-                    // never apply. Say which of the two situations it actually is.
-                    val hasDataLayer = WearableAvailability.isAvailable(requireContext())
-                    banner.setTitle(
-                            if (hasDataLayer) R.string.setting_no_watch_banner
-                            else R.string.setting_no_wearable_api_banner)
-                    banner.setSummary(
-                            if (hasDataLayer) R.string.setting_no_watch_banner_description
-                            else R.string.setting_no_wearable_api_banner_description)
-                }
-                banner.isVisible = show
-            }
+        if (!noWatchBannerApplies()) {
+            banner.isVisible = false
+            return
+        }
+        // The same answer again: taking the row down to put it back would make it blink.
+        if (banner.isVisible) return
+        // A watch that is just reporting in lands a moment after an answer without one.
+        pendingNoWatchBannerJob = lifecycleScope.launch {
+            delay(600)
+            if (!noWatchBannerApplies()) return@launch
+            // "No watch connected" is misleading on a device that has no Data Layer at all: no
+            // amount of pairing will help, and the settings below genuinely will never apply. Say
+            // which of the two situations it actually is.
+            val hasDataLayer = WearableAvailability.isAvailable(requireContext())
+            banner.setTitle(
+                    if (hasDataLayer) R.string.setting_no_watch_banner
+                    else R.string.setting_no_wearable_api_banner)
+            banner.setSummary(
+                    if (hasDataLayer) R.string.setting_no_watch_banner_description
+                    else R.string.setting_no_wearable_api_banner_description)
+            banner.isVisible = true
         }
     }
+
+    private fun noWatchBannerApplies(): Boolean = watchInfoProvider.noWatchReported &&
+            (section == SECTION_WATCH || section == SECTION_AUTOMATION)
 
     override fun onDisplayPreferenceDialog(preference: Preference) {
         super.onDisplayPreferenceDialog(preference)

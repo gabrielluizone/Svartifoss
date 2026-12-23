@@ -61,7 +61,6 @@ import com.svartifoss.snfell.common.ThemeAppearance
 import com.svartifoss.snfell.common.TrackMetadataFields
 import com.svartifoss.snfell.databinding.FragmentWatchFaceBinding
 import com.svartifoss.snfell.config.WatchInfoProvider
-import com.svartifoss.snfell.config.WatchInfoWithIcons
 import com.svartifoss.snfell.config.buttons.GlobalButtonConfig
 import com.svartifoss.snfell.music.isPlaying
 import com.svartifoss.snfell.notifications.AppGlyphStore
@@ -501,7 +500,7 @@ class WatchFaceFragment : Fragment() {
             if (thumbnailer?.setDeviceProfile(round, width, height, density) == true) {
                 looksAdapter?.redrawAll()
             }
-            updateNoWatchNote(info)
+            updateNoWatchNote()
         }
         GlobalButtonConfig.playingConfigSaved.observe(viewLifecycleOwner) {
             if (previewPlayingConfig) loadMiniButtons()
@@ -560,18 +559,21 @@ class WatchFaceFragment : Fragment() {
      * phone, and without this nothing explained why the wrist never followed.
      *
      * After the same short wait as the Settings tab's banner: the provider publishes nothing until
-     * its first Data Layer read, and a connected watch's info can land a moment after that.
+     * its first Data Layer read, and a connected watch's info can land a moment after that. A line
+     * that is already up stays up, or it would blink at every answer that says the same.
      */
-    private fun updateNoWatchNote(info: WatchInfoWithIcons?) {
+    private fun updateNoWatchNote() {
         noWatchNoteJob?.cancel()
         val note = _binding?.watchNoWatchNote ?: return
-        note.isVisible = false
         val provider = (activity as? MainActivity)?.connectedWatchInfo() as? WatchInfoProvider
-                ?: return
-        if (info != null || !provider.hasResolvedInitialValue) return
+        if (provider?.noWatchReported != true) {
+            note.isVisible = false
+            return
+        }
+        if (note.isVisible) return
         noWatchNoteJob = viewLifecycleOwner.lifecycleScope.launch {
             delay(NO_WATCH_NOTE_DELAY_MS)
-            if (provider.value != null || !provider.hasResolvedInitialValue) return@launch
+            if (!provider.noWatchReported) return@launch
             val shown = _binding?.watchNoWatchNote ?: return@launch
             // On a phone with no Data Layer at all, pairing would never help: say which it is.
             shown.setText(if (WearableAvailability.isAvailable(shown.context)) {

@@ -4,10 +4,12 @@ import android.content.Context
 import android.graphics.drawable.BitmapDrawable
 import android.net.Uri
 import androidx.lifecycle.LiveData
+import com.google.android.gms.common.api.ApiException
 import com.google.android.gms.wearable.*
 import com.svartifoss.snfell.common.CommPaths
 import com.svartifoss.snfell.common.SampledBitmaps
 import com.svartifoss.snfell.proto.WatchInfo
+import com.svartifoss.snfell.util.WearableAvailability
 import com.svartifoss.snfell.util.launchWithPlayServicesErrorHandling
 import com.matejdro.wearutils.messages.getByteArrayAsset
 import dagger.Reusable
@@ -23,16 +25,16 @@ class WatchInfoProvider @Inject constructor(private val context: Context) :
 
     private val dataClient = Wearable.getDataClient(context)
 
-    /** False while the Data Layer's first snapshot is still being queried. Consumers must not
-     * treat [value] == null as a disconnected watch until this becomes true. */
-    @Volatile
-    var hasResolvedInitialValue: Boolean = false
-        private set
+    /**
+     * Whether the phone knows that no watch has reported in. While the first answer is on its way
+     * [value] is null as well, and that must not be read as a missing watch.
+     */
+    val noWatchReported: Boolean
+        get() = isInitialized && value == null
 
     private var coroutineScope = CoroutineScope(Job())
 
     private fun parseDataItem(dataItem: DataItem?) {
-        hasResolvedInitialValue = true
         if (dataItem == null) {
             this.postValue(null)
             return
@@ -72,9 +74,15 @@ class WatchInfoProvider @Inject constructor(private val context: Context) :
 
     private fun retrieveCurrentValue() {
         coroutineScope.launchWithPlayServicesErrorHandling(context) {
-            val items = dataClient.getDataItems(
-                    Uri.parse("wear://*" + CommPaths.DATA_WATCH_INFO)
-            ).await()
+            val items = try {
+                dataClient.getDataItems(
+                        Uri.parse("wear://*" + CommPaths.DATA_WATCH_INFO)
+                ).await()
+            } catch (e: ApiException) {
+                // A phone without the Wear service gets no other answer: no watch can report to it.
+                if (value == null && WearableAvailability.isApiUnavailable(e)) postValue(null)
+                throw e
+            }
 
             val latestWatchData = items.maxByOrNull { WatchInfo.parseFrom(it.data).time }
             parseDataItem(latestWatchData)
