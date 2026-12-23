@@ -368,7 +368,11 @@ class MusicService : LifecycleService(), MessageClient.OnMessageReceivedListener
      */
     private val sleepTimer = SleepTimer(
             onEnded = ::pauseForSleepTimer,
-            onChanged = ::sendSleepTimerState)
+            onChanged = ::sendSleepTimerState,
+            fade = SleepFade(
+                    volume = { phoneAudio.getStreamVolume(AudioManager.STREAM_MUSIC) },
+                    setVolume = { phoneAudio.setStreamVolume(AudioManager.STREAM_MUSIC, it, 0) }),
+            canFade = ::soundIsOnThisPhone)
     private val queueRefreshHandler = Handler(Looper.getMainLooper())
     private val notificationActionsChanged: () -> Unit = {
         queueRefreshHandler.post {
@@ -1662,6 +1666,15 @@ class MusicService : LifecycleService(), MessageClient.OnMessageReceivedListener
             Timber.i("Sleep timer ended with nothing playing")
         }
     }
+
+    private val phoneAudio by lazy { getSystemService(Context.AUDIO_SERVICE) as AudioManager }
+
+    /** Whether something plays through the phone's own volume. A speaker it casts to answers late,
+     *  which the sleep timer would take for somebody turning the volume. */
+    private fun soundIsOnThisPhone(): Boolean = currentMediaController?.let {
+        it.isPlaying() &&
+                it.playbackInfo?.playbackType == MediaController.PlaybackInfo.PLAYBACK_TYPE_LOCAL
+    } == true
 
     /**
      * Tells the watch how long the sleep timer has left, as a duration: it counts down on its own

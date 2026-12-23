@@ -17,7 +17,8 @@ import timber.log.Timber
  *
  * Two kinds: a countdown of some minutes, and [SleepTimerPolicy.END_OF_TRACK] - pause when the
  * track playing now ends. The second has no deadline of its own; it is told about the session by
- * [observe] and decides with [EndOfTrackSleep] when the end is.
+ * [observe] and decides with [EndOfTrackSleep] when the end is. Only the countdown fades out
+ * ([SleepFade]): a track ends the way it was meant to.
  *
  * Main-thread only, like every other handler in the service.
  *
@@ -28,7 +29,10 @@ import timber.log.Timber
  */
 class SleepTimer(
         private val onEnded: () -> Unit,
-        private val onChanged: () -> Unit
+        private val onChanged: () -> Unit,
+        private val fade: SleepFade,
+        /** Whether there is a sound to fade right now. */
+        private val canFade: () -> Boolean
 ) {
     private val handler = Handler(Looper.getMainLooper())
     private var endsAtRealtimeMs = 0L
@@ -40,12 +44,32 @@ class SleepTimer(
     /** The last reading of the session while waiting for the end of the track. */
     private var lastPlayback: EndOfTrackSleep.Playback? = null
 
+    private val fadeStep = object : Runnable {
+        override fun run() {
+            val left = remainingMs()
+            // Players pause for a moment between two songs, which is no reason to give up.
+            if (canFade()) fade.step(left)
+            handler.postDelayed(this, SleepFade.STEP_MS)
+        }
+    }
+
+    private val fadeOver = Runnable { fade.finish() }
+
     private val end = Runnable {
+        handler.removeCallbacks(fadeStep)
         endsAtRealtimeMs = 0L
         atTrackEnd = false
         lastPlayback = null
         onEnded()
         onChanged()
+        // Not at once: a player takes a moment to fall silent after it is told to pause.
+        handler.postDelayed(fadeOver, VOLUME_RETURN_MS)
+    }
+
+    private fun endFade() {
+        handler.removeCallbacks(fadeStep)
+        handler.removeCallbacks(fadeOver)
+        fade.finish()
     }
 
     /** Whether a timer is counting down or waiting for the end of the track. */
@@ -73,6 +97,7 @@ class SleepTimer(
      */
     fun set(minutes: Int) {
         handler.removeCallbacks(end)
+        endFade()
         endsAtRealtimeMs = 0L
         lastPlayback = null
         atTrackEnd = minutes == SleepTimerPolicy.END_OF_TRACK
@@ -85,6 +110,7 @@ class SleepTimer(
             val lengthMs = minutes * MS_PER_MINUTE
             endsAtRealtimeMs = SystemClock.elapsedRealtime() + lengthMs
             handler.postDelayed(end, lengthMs)
+            handler.postDelayed(fadeStep, (lengthMs - SleepFade.LENGTH_MS).coerceAtLeast(0L))
         }
         onChanged()
     }
@@ -131,6 +157,7 @@ class SleepTimer(
     /** Stops the countdown without telling anyone: for the service going away. */
     fun release() {
         handler.removeCallbacks(end)
+        endFade()
         endsAtRealtimeMs = 0L
         atTrackEnd = false
         lastPlayback = null
@@ -138,6 +165,7 @@ class SleepTimer(
 
     private companion object {
         const val MS_PER_MINUTE = 60_000L
+        const val VOLUME_RETURN_MS = 1_500L
 
         /** How far the scheduled end may move before the watch is told again. */
         const val RESEND_DRIFT_MS = 2_000L
