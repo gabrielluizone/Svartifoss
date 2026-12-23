@@ -97,6 +97,8 @@ class AppPlayAction : SelectableAction {
     ) : ActionHandler<AppPlayAction> {
         override suspend fun handleAction(action: AppPlayAction) {
             val receiverComponent = action.receiverComponent
+            // Asking for an app is a newer wish than a player picked from the list.
+            service.mediaSessionProvider.forgetChoice()
 
             // Some apps (Spotify for example) seems to obey commands
             // sent from AVRCP device more than others. If there is AVRCP bluetooth device

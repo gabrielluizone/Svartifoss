@@ -2189,6 +2189,12 @@
         <item>@string/wear_font_roboto_condensed_description</item>
     </string-array>
 
+    <string name="action_switch_player">Switch player</string>
+    <!-- Under each app on the watch's list of open players. The argument is the track. -->
+    <string name="open_player_playing">Playing: %1$s</string>
+    <string name="open_player_paused">Paused: %1$s</string>
+    <string name="open_player_playing_untitled">Playing</string>
+    <string name="error_no_open_players">No music app is open on the phone</string>
     <string name="action_open_library">Browse library</string>
     <string name="library_up">Back</string>
     <string name="error_library_unavailable">This app has no browsable library</string>

@@ -3306,6 +3306,7 @@ class MusicService : LifecycleService(), MessageClient.OnMessageReceivedListener
                 // The entry id IS the original query text - see OpenSearchHistoryAction.
                 playFromSearch(customListItemAction.entryId)
             }
+            CustomLists.OPEN_PLAYERS -> onOpenPlayerSelected(customListItemAction.entryId)
             CustomLists.LIBRARY -> {
                 lifecycleScope.launchWithPlayServicesErrorHandling(this) {
                     onLibraryEntrySelected(customListItemAction.entryId)
@@ -4143,6 +4144,7 @@ class MusicService : LifecycleService(), MessageClient.OnMessageReceivedListener
         // A newer pick replaces the entire ladder, including browser bindings and playback nudges.
         shortcutPlaybackJob?.cancel()
         pendingShortcutShuffle = null
+        if (!openOnly) mediaSessionProvider.forgetChoice()
         Timber.d("Streaming shortcut request %s openOnly=%s", requestId, openOnly)
         shortcutPlaybackJob = lifecycleScope.launch {
             var answered = false
@@ -4793,6 +4795,74 @@ class MusicService : LifecycleService(), MessageClient.OnMessageReceivedListener
                         .build()))
     }
 
+    /** The sessions behind the ids of the last list of open players sent. A session's token cannot
+     *  cross to the watch, so the id only names it here. */
+    private var offeredPlayers: Map<String, android.media.session.MediaSession.Token> = emptyMap()
+
+    /** Sends the players open on the phone, the one the watch controls first. */
+    suspend fun sendOpenPlayersToWatch() {
+        val controlled = currentMediaController?.sessionToken
+        val players = OpenPlayers.offer(mediaSessionProvider.openSessions().map { controller ->
+            val meta = controller.metadata
+            OpenPlayer(
+                    session = controller.sessionToken,
+                    packageName = controller.packageName,
+                    title = meta?.getString(MediaMetadata.METADATA_KEY_TITLE).orEmpty(),
+                    artist = meta?.getString(MediaMetadata.METADATA_KEY_ARTIST).orEmpty(),
+                    playing = controller.isPlaying(),
+                    controlled = controller.sessionToken == controlled)
+        })
+        if (players.isEmpty()) {
+            transmitCustomList(CustomLists.OPEN_PLAYERS, listOf(
+                    CustomList.ListEntry.newBuilder()
+                            .setEntryId(CustomLists.SPECIAL_ITEM_ERROR)
+                            .setEntryTitle(getString(R.string.error_no_open_players))
+                            .build()))
+            return
+        }
+
+        val ids = players.mapIndexed { index, player -> "${player.packageName}|$index" }
+        offeredPlayers = ids.zip(players.map { it.session }).toMap()
+        val entries = players.mapIndexed { index, player ->
+            val track = listOf(player.title, player.artist).filter { it.isNotBlank() }
+                    .joinToString(" \u00b7 ")
+            CustomList.ListEntry.newBuilder()
+                    .setEntryId(ids[index])
+                    .setEntryTitle(applicationLabel(player.packageName).ifBlank { player.packageName })
+                    .setEntrySubtitle(when {
+                        track.isEmpty() -> getString(R.string.open_player_playing_untitled)
+                        player.playing -> getString(R.string.open_player_playing, track)
+                        else -> getString(R.string.open_player_paused, track)
+                    })
+                    .build()
+        }
+        val icons = withContext(Dispatchers.Default) {
+            players.map { player ->
+                try {
+                    rasterizeSourceIcon(packageManager.getApplicationIcon(player.packageName))
+                } catch (_: Exception) {
+                    null
+                }
+            }
+        }
+        transmitCustomList(CustomLists.OPEN_PLAYERS, entries, icons)
+    }
+
+    /**
+     * Makes the picked player the one the watch controls. Nothing starts and nothing pauses: the
+     * watch shows that player's track, and play is the next press.
+     */
+    private fun onOpenPlayerSelected(entryId: String) {
+        // A list sent before this service was recreated names sessions it no longer knows; the
+        // app it belonged to is the closest thing to what was picked.
+        val token = offeredPlayers[entryId]
+                ?: mediaSessionProvider.controllerForPackage(entryId.substringBefore('|'))?.sessionToken
+        if (token == null || !mediaSessionProvider.choose(token)) {
+            // Closed since the list was sent: show what is open now.
+            lifecycleScope.launchWithPlayServicesErrorHandling(this) { sendOpenPlayersToWatch() }
+        }
+    }
+
     /** Opens the playing app's library at the root, resetting any previous walk. */
     suspend fun openLibraryOnWatch() {
         libraryPath.clear()
@@ -4866,7 +4936,12 @@ class MusicService : LifecycleService(), MessageClient.OnMessageReceivedListener
      * (see MainActivity.customListListener), so every page of a browse walk gets its own - an
      * unchanged timestamp would leave an open menu showing the previous level.
      */
-    private suspend fun transmitCustomList(listId: String, entries: List<CustomList.ListEntry>) {
+    private suspend fun transmitCustomList(
+            listId: String,
+            entries: List<CustomList.ListEntry>,
+            /** The picture of each entry, by position. */
+            icons: List<ByteArray?> = emptyList()
+    ) {
         val protoData = CustomList.newBuilder()
                 .addAllActions(entries)
                 .setListId(listId)
@@ -4875,6 +4950,9 @@ class MusicService : LifecycleService(), MessageClient.OnMessageReceivedListener
 
         val putDataRequest = PutDataRequest.create(CommPaths.DATA_CUSTOM_LIST)
         putDataRequest.data = protoData.toByteArray()
+        icons.forEachIndexed { index, png ->
+            png?.let { putDataRequest.putAsset(index.toString(), Asset.createFromBytes(it)) }
+        }
 
         Wearable.getDataClient(this).putDataItem(putDataRequest).await()
     }
@@ -4966,6 +5044,9 @@ class MusicService : LifecycleService(), MessageClient.OnMessageReceivedListener
                         ?.let { ByteBuffer.wrap(it).int }
                         ?: DEFAULT_QUEUE_PAGE_SIZE
                 openPlaybackQueueOnWatch(requested)
+            }
+            CommPaths.MESSAGE_OPEN_PLAYERS -> {
+                lifecycleScope.launchWithPlayServicesErrorHandling(this) { sendOpenPlayersToWatch() }
             }
             CommPaths.MESSAGE_PLAY_FROM_SEARCH -> {
                 playFromSearch(String(event.data, Charsets.UTF_8))

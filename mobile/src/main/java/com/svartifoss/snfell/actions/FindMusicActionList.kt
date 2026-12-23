@@ -14,6 +14,7 @@ class FindMusicActionList : PickerActionGroup {
 
     override fun pickerChildren(): List<PhoneAction> = listOf(
             AppPlayPickerAction(context),
+            SwitchPlayerAction(context),
             SearchAction(context),
             OpenSearchHistoryAction(context),
             OpenLibraryAction(context))

@@ -40,6 +40,10 @@ object CustomLists {
      */
     const val LIBRARY = "Library"
 
+    /** The players open on the phone. The entry id is opaque to the watch; selecting one makes it
+     *  the player the watch controls, without starting or pausing anything. */
+    const val OPEN_PLAYERS = "OpenPlayers"
+
     const val SPECIAL_ITEM_ERROR = "ErrorItem"
 }
 

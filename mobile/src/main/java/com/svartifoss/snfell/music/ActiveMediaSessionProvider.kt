@@ -6,6 +6,9 @@ import android.media.session.MediaController
 import android.media.session.MediaSession
 import android.media.session.MediaSessionManager
 import android.media.session.PlaybackState
+import android.os.Handler
+import android.os.Looper
+import android.os.SystemClock
 import com.svartifoss.snfell.NotificationService
 import com.svartifoss.snfell.R
 import com.matejdro.wearutils.lifecycle.Resource
@@ -107,7 +110,12 @@ class ActiveMediaSessionProvider @Inject constructor(private val context: Contex
         // app apart.
         Timber.d("Active Sessions %s", activeSessions.map { it.logLabel() })
 
-        val newController = activeSessions.firstOrNull { it.isPlaying() }
+        val chosenController = resolveChoice(activeSessions)
+        val newController = if (chosenController != null) {
+            chosenController.takeIf { it.sessionToken in playingAtLastLook }
+        } else {
+            activeSessions.firstOrNull { it.isPlaying() }
+        }
 
         // A *paused* player must keep being reported - the watch distinguishes "paused track"
         // (title + "Playback Stopped") from "nothing playing at all" (the idle screen) purely by
@@ -119,7 +127,7 @@ class ActiveMediaSessionProvider @Inject constructor(private val context: Contex
         // change, or a re-activate) there was nothing left to fall back to and the watch dropped to
         // the idle screen mid-pause. Retained only while that session is still live, so a player
         // that actually goes away still ends at null and the idle screen is correct.
-        val reportedController = resolveReportedSession(
+        val reportedController = chosenController ?: resolveReportedSession(
                 playing = newController,
                 lastReported = lastReportedController,
                 stillActive = { previous ->
@@ -146,6 +154,58 @@ class ActiveMediaSessionProvider @Inject constructor(private val context: Contex
 
         Timber.d("Reported session %s", reportedController.logLabel())
         setReportedController(reportedController, "resolved after $reason")
+    }
+
+    /** What the user picked on the watch - see [PlayerChoice]. Null follows whatever plays. */
+    private var choice: PlayerChoice<MediaSession.Token>? = null
+
+    /** The sessions playing when the list was last read with a [choice] in force. */
+    private var playingAtLastLook: Set<MediaSession.Token> = emptySet()
+
+    private val choiceHandler = Handler(Looper.getMainLooper())
+
+    /** The picked session among [sessions], after checking that the pick still holds. Asks every
+     *  session for its state only while there is a pick, since each answer is a binder call. */
+    private fun resolveChoice(sessions: List<MediaController>): MediaController? {
+        val current = choice ?: return null
+        playingAtLastLook = sessions.filter { it.isPlaying() }.mapTo(HashSet()) { it.sessionToken }
+        choice = current.next(
+                alive = sessions.mapTo(HashSet()) { it.sessionToken },
+                playing = playingAtLastLook,
+                nowMs = SystemClock.elapsedRealtime())
+        if (choice == null) {
+            Timber.d("The player picked on the watch no longer holds")
+            forgetChoice()
+            return null
+        }
+        return sessions.first { it.sessionToken == current.session }
+    }
+
+    /** The active sessions, for the watch's list of open players. */
+    fun openSessions(): List<MediaController> = getActiveSessions()
+
+    /** Makes [token]'s session the one reported, playing or not. False when it is gone. */
+    fun choose(token: MediaSession.Token): Boolean {
+        val sessions = getActiveSessions()
+        if (sessions.none { it.sessionToken == token }) return false
+        forgetChoice()
+        choice = PlayerChoice(
+                session = token,
+                madeAtMs = SystemClock.elapsedRealtime(),
+                tolerated = sessions.filter { it.isPlaying() }.mapTo(HashSet()) { it.sessionToken })
+        // An unused pick lapses with time, and time alone calls nothing back.
+        choiceHandler.postDelayed({
+            if (choice != null) updateControllerIfNeeded("picked player check")
+        }, PlayerChoice.UNUSED_AFTER_MS)
+        findPlayingMediaController("picked on the watch")
+        return true
+    }
+
+    /** Drops the pick without reporting anything: the caller is about to start other music. */
+    fun forgetChoice() {
+        choice = null
+        playingAtLastLook = emptySet()
+        choiceHandler.removeCallbacksAndMessages(null)
     }
 
     /**
@@ -256,6 +316,7 @@ class ActiveMediaSessionProvider @Inject constructor(private val context: Contex
         // Dropped with the rest of the state: a controller retained across a pause must not
         // outlive the observer that would have shown it.
         lastReportedController = null
+        forgetChoice()
         removeCurrentController()
         idlePlayers.forEach(OwnedPlaybackCallback::unregister)
         idlePlayers.clear()
@@ -313,6 +374,9 @@ class ActiveMediaSessionProvider @Inject constructor(private val context: Contex
             // Before re-resolving, which swaps this callback for the playing one: the state that
             // starts playback is the first the new callback would otherwise never see.
             rememberPublished(controller, state)
+            // Playing on beside a picked, paused player: known, and every position it publishes
+            // would otherwise have all sessions read again.
+            if (choice != null && controller.sessionToken in playingAtLastLook) return
             if (state?.isPlaying() == true) {
                 updateControllerIfNeeded("${controller.logLabel()} started playing")
             }

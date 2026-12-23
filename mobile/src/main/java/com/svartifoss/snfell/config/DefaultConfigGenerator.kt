@@ -12,6 +12,7 @@ import com.svartifoss.snfell.actions.OpenVolumeScreenAction
 import com.svartifoss.snfell.actions.PhoneAction
 import com.svartifoss.snfell.actions.PlayLikedSongsAction
 import com.svartifoss.snfell.actions.SearchAction
+import com.svartifoss.snfell.actions.SwitchPlayerAction
 import com.svartifoss.snfell.actions.appplay.AppPlayAction
 import com.svartifoss.snfell.actions.playback.PauseAction
 import com.svartifoss.snfell.actions.playback.PlayAction
@@ -67,6 +68,7 @@ class DefaultConfigGenerator @Inject constructor(private val context: Context) {
         players.take(MAX_MENU_PLAYERS).forEach { add(AppPlayAction(context, it)) }
         add(OpenPlaylistShortcutsAction(context))
         add(SearchAction(context))
+        add(SwitchPlayerAction(context))
         if (players.any { it.packageName == StreamingService.YOUTUBE_MUSIC.packageName }) {
             add(PlayLikedSongsAction(context))
         }
