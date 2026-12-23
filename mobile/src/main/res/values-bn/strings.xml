@@ -188,7 +188,6 @@
     <string name="add_menu_lookup_failed">এই লিংকের জন্য কোনো নাম পাওয়া যায়নি। পরিবর্তে একটি নাম টাইপ করুন।</string>
     <string name="add_menu_lookup_unsupported">এই সার্ভিস নাম শেয়ার করে না। পরিবর্তে একটি নাম টাইপ করুন।</string>
     <string name="add_menu_add">মেনুতে যোগ করুন</string>
-    <string name="add_menu_added">“%1$s” মেনুতে যোগ করা হয়েছে</string>
     <string name="add_menu_already">“%1$s” ইতিমধ্যে মেনুতে আছে</string>
     <string name="add_menu_saved_title">সংরক্ষিত শর্টকাট</string>
     <string name="add_menu_actions_title">একটি অ্যাকশন বেছে নিন</string>
@@ -2136,7 +2135,6 @@
     <string name="playlist_shortcut_duplicated">%1$s তৈরি হয়েছে</string>
     <string name="playlist_shortcut_share_title">স্ট্রিমিং শর্টকাট শেয়ার করুন</string>
     <string name="playlist_shortcut_share_failed">এই শর্টকাট শেয়ার করার জন্য কোনো অ্যাপ নেই</string>
-    <string name="playlist_shortcut_deleted">%1$s মুছে ফেলা হয়েছে</string>
     <string name="playlist_shortcut_undo">পূর্বাবস্থা</string>
 
     <string name="action_play_liked_songs_shuffled">পছন্দ করা গান, শাফল</string>

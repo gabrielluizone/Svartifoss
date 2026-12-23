@@ -195,7 +195,6 @@ comme l’eau à travers la pierre.
     <string name="add_menu_lookup_failed">Impossible de trouver un nom pour ce lien. Saisissez-en un à la place.</string>
     <string name="add_menu_lookup_unsupported">Ce service ne partage pas les noms. Saisissez-en un à la place.</string>
     <string name="add_menu_add">Ajouter au menu</string>
-    <string name="add_menu_added">« %1$s » ajouté au menu</string>
     <string name="add_menu_already">« %1$s » est déjà dans le menu</string>
     <string name="add_menu_saved_title">Raccourcis enregistrés</string>
     <string name="add_menu_actions_title">Choisir une action</string>
@@ -2159,7 +2158,6 @@ Chaque fois que Vibration Center fait vibrer la montre, Svartifoss affiche une f
     <string name="playlist_shortcut_duplicated">%1$s créé</string>
     <string name="playlist_shortcut_share_title">Partager le raccourci de streaming</string>
     <string name="playlist_shortcut_share_failed">Aucune application n’est disponible pour partager ce raccourci</string>
-    <string name="playlist_shortcut_deleted">%1$s supprimé</string>
     <string name="playlist_shortcut_undo">Annuler</string>
 
     <string name="action_play_liked_songs_shuffled">Titres aimés, en aléatoire</string>

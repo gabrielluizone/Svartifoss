@@ -617,7 +617,6 @@
     <string name="add_menu_lookup_failed">या लिंकसाठी नाव सापडले नाही. त्याऐवजी एक टाइप करा.</string>
     <string name="add_menu_lookup_unsupported">ही सेवा नावे शेअर करत नाही. त्याऐवजी एक टाइप करा.</string>
     <string name="add_menu_add">मेनूमध्ये जोडा</string>
-    <string name="add_menu_added">“%1$s” मेनूमध्ये जोडले</string>
     <string name="add_menu_already">“%1$s” आधीच मेनूमध्ये आहे</string>
     <string name="add_menu_saved_title">जतन केलेले शॉर्टकट</string>
     <string name="add_menu_actions_title">एखादी क्रिया निवडा</string>
@@ -2106,7 +2105,6 @@
     <string name="playlist_shortcut_duplicated">%1$s तयार केले</string>
     <string name="playlist_shortcut_share_title">streaming shortcut share करा</string>
     <string name="playlist_shortcut_share_failed">हा शॉर्टकट share करण्यासाठी कोणतेही अॅप उपलब्ध नाही</string>
-    <string name="playlist_shortcut_deleted">%1$s हटवले</string>
     <string name="playlist_shortcut_undo">पूर्ववत करा</string>
     <string name="action_play_liked_songs_shuffled">आवडलेली गाणी, shuffle</string>
     <string name="action_search_history">शोध इतिहास</string>

@@ -7,7 +7,6 @@ import androidx.fragment.app.Fragment
 import androidx.viewpager2.adapter.FragmentStateAdapter
 import androidx.viewpager2.widget.ViewPager2
 import com.google.android.material.floatingactionbutton.FloatingActionButton
-import com.google.android.material.snackbar.Snackbar
 import com.google.android.material.tabs.TabLayoutMediator
 import com.svartifoss.snfell.R
 import com.svartifoss.snfell.databinding.FragmentActionsBinding
@@ -83,13 +82,5 @@ class ActionsFragment : Fragment(R.layout.fragment_actions), FabFragment {
         fun newInstance(openShortcuts: Boolean) = ActionsFragment().apply {
             arguments = bundleOf(OPEN_SHORTCUTS to openShortcuts)
         }
-    }
-}
-
-/** The add button sits outside the pages' CoordinatorLayouts. Keep Undo and Add block above it. */
-internal fun Fragment.actionsSnackbar(message: CharSequence, duration: Int): Snackbar {
-    val fab = activity?.findViewById<View>(R.id.fab)?.takeIf { it.isShown }
-    return Snackbar.make(fab ?: requireView(), message, duration).apply {
-        if (fab != null) setAnchorView(fab)
     }
 }

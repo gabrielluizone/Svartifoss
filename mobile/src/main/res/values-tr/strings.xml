@@ -194,7 +194,6 @@ aktığını hatırlatır.
     <string name="add_menu_lookup_failed">Bu bağlantı için ad bulunamadı. Bunun yerine bir tane yazın.</string>
     <string name="add_menu_lookup_unsupported">Bu servis ad paylaşmıyor. Bunun yerine bir tane yazın.</string>
     <string name="add_menu_add">Menüye ekle</string>
-    <string name="add_menu_added">“%1$s” menüye eklendi</string>
     <string name="add_menu_already">“%1$s” zaten menüde</string>
     <string name="add_menu_saved_title">Kaydedilmiş kısayollar</string>
     <string name="add_menu_actions_title">Bir eylem seçin</string>
@@ -2155,7 +2154,6 @@ Vibration Center saati titrettiğinde Svartifoss bildirim metnini bir açılır 
     <string name="playlist_shortcut_duplicated">%1$s oluşturuldu</string>
     <string name="playlist_shortcut_share_title">Yayın kısayolunu paylaş</string>
     <string name="playlist_shortcut_share_failed">Bu kısayolu paylaşabilecek uygulama yok</string>
-    <string name="playlist_shortcut_deleted">%1$s silindi</string>
     <string name="playlist_shortcut_undo">Geri al</string>
 
     <string name="action_play_liked_songs_shuffled">Beğenilen şarkılar, karışık</string>

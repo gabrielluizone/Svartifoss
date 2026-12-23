@@ -8,6 +8,7 @@ import android.content.Context
 import android.content.Intent
 import android.content.res.ColorStateList
 import android.graphics.drawable.BitmapDrawable
+import android.graphics.drawable.Drawable
 import android.graphics.drawable.NinePatchDrawable
 import android.net.Uri
 import android.os.Bundle
@@ -21,7 +22,6 @@ import android.widget.ImageButton
 import android.widget.ImageView
 import android.widget.PopupMenu
 import android.widget.TextView
-import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.content.ContextCompat
 import androidx.core.content.res.ResourcesCompat
@@ -36,7 +36,6 @@ import androidx.recyclerview.widget.DividerItemDecoration
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.bottomsheet.BottomSheetDialog
-import com.google.android.material.snackbar.Snackbar
 import com.h6ah4i.android.widget.advrecyclerview.animator.DraggableItemAnimator
 import com.h6ah4i.android.widget.advrecyclerview.draggable.DraggableItemAdapter
 import com.h6ah4i.android.widget.advrecyclerview.draggable.ItemDraggableRange
@@ -58,10 +57,12 @@ import com.svartifoss.snfell.music.PlaylistShortcutStorage
 import com.svartifoss.snfell.music.PublicLinkMetadata
 import com.svartifoss.snfell.music.ShortcutArtworkFetcher
 import com.svartifoss.snfell.music.ShortcutArtworkStore
+import com.svartifoss.snfell.music.ShortcutCovers
 import com.svartifoss.snfell.music.StreamingService
 import com.svartifoss.snfell.music.StreamingShortcutLinks
 import com.svartifoss.snfell.music.StreamingShortcutRoutes
 import com.svartifoss.snfell.view.LyraAccent
+import com.svartifoss.snfell.view.Notice
 import com.svartifoss.snfell.view.lookup.OnlineLookup
 import com.svartifoss.snfell.view.lookup.OnlineLookupOffer
 import com.svartifoss.snfell.view.showRoundCover
@@ -102,7 +103,7 @@ class SavedShortcutsFragment : Fragment(R.layout.fragment_saved_shortcuts),
         viewLifecycleOwner.lifecycleScope.launch {
             val png = withContext(Dispatchers.IO) { ChosenCover.read(appContext, uri) }
             if (png != null) receiver(png)
-            else Toast.makeText(appContext, R.string.shortcut_cover_unreadable, Toast.LENGTH_LONG).show()
+            else Notice.error(appContext, R.string.shortcut_cover_unreadable)
         }
     }
 
@@ -111,7 +112,7 @@ class SavedShortcutsFragment : Fragment(R.layout.fragment_saved_shortcuts),
         try {
             coverPicker.launch("image/*")
         } catch (_: ActivityNotFoundException) {
-            Toast.makeText(requireContext(), R.string.shortcut_cover_unreadable, Toast.LENGTH_LONG).show()
+            Notice.error(requireContext(), R.string.shortcut_cover_unreadable)
         }
     }
 
@@ -207,8 +208,7 @@ class SavedShortcutsFragment : Fragment(R.layout.fragment_saved_shortcuts),
         val link = QueueShortcutLink.candidate(
                 incomingIntent.getStringExtra(QueueShortcutImport.EXTRA_LINK))
         if (link == null) {
-            Toast.makeText(requireContext(), R.string.playlist_shortcut_queue_link_unavailable,
-                    Toast.LENGTH_LONG).show()
+            Notice.error(requireContext(), R.string.playlist_shortcut_queue_link_unavailable)
             return true
         }
 
@@ -235,7 +235,7 @@ class SavedShortcutsFragment : Fragment(R.layout.fragment_saved_shortcuts),
                 ?.toString().orEmpty()
         val link = StreamingShortcutLinks.extractSharedLink(sharedText)
         if (link == null) {
-            Toast.makeText(requireContext(), R.string.playlist_shortcut_import_invalid, Toast.LENGTH_LONG).show()
+            Notice.error(requireContext(), R.string.playlist_shortcut_import_invalid)
             return
         }
         showShortcutDialog(
@@ -253,8 +253,7 @@ class SavedShortcutsFragment : Fragment(R.layout.fragment_saved_shortcuts),
                 ?.getItemAt(0)?.coerceToText(requireContext())?.toString().orEmpty()
         val link = StreamingShortcutLinks.extractSharedLink(text)
         if (link == null) {
-            Toast.makeText(requireContext(), R.string.playlist_shortcut_clipboard_invalid, Toast.LENGTH_LONG)
-                    .show()
+            Notice.error(requireContext(), R.string.playlist_shortcut_clipboard_invalid)
             return
         }
         showShortcutDialog(
@@ -319,8 +318,8 @@ class SavedShortcutsFragment : Fragment(R.layout.fragment_saved_shortcuts),
                 if (add && plan.addedToMenu) {
                     appendToMenu(listOf(plan.shortcut))
                 } else if (!plan.addedToLibrary) {
-                    actionsSnackbar(getString(R.string.shortcut_already_saved,
-                            plan.shortcut.name), Snackbar.LENGTH_SHORT).show()
+                    Notice.info(requireContext(), getString(R.string.shortcut_already_saved, plan.shortcut.name),
+                            picture = coverOf(plan.shortcut))
                 }
                 binding.recycler.scrollToPosition(shortcuts.indexOf(plan.shortcut))
             }
@@ -351,9 +350,9 @@ class SavedShortcutsFragment : Fragment(R.layout.fragment_saved_shortcuts),
         menu.commit()
         updateLibraryState()
         listAdapter.notifyDataSetChanged()
-        actionsSnackbar(getString(R.string.add_menu_removed, shortcut.name), Snackbar.LENGTH_LONG)
-                .setAction(R.string.playlist_shortcut_undo) {
-                    if (_binding == null || key in menuLinks) return@setAction
+        Notice.done(requireContext(), getString(R.string.shortcut_removed_from_menu), shortcut.name, coverOf(shortcut),
+                Notice.Action(R.string.playlist_shortcut_undo) {
+                    if (_binding == null || key in menuLinks) return@Action
                     // The same rows at the same places, with the name, the picture and the bolt they had.
                     val actions = menu.actions.toMutableList()
                     removed.forEach { (index, action) -> actions.add(index.coerceAtMost(actions.size), action) }
@@ -361,8 +360,11 @@ class SavedShortcutsFragment : Fragment(R.layout.fragment_saved_shortcuts),
                     menu.commit()
                     updateLibraryState()
                     listAdapter.notifyDataSetChanged()
-                }.show()
+                })
     }
+
+    private fun coverOf(shortcut: PlaylistShortcut): Drawable? =
+            ShortcutCovers.forLink(requireContext(), shortcut.link)?.let { BitmapDrawable(resources, it) }
 
     /** Menu order is independent of library order. */
     private fun appendToMenu(additions: List<PlaylistShortcut>) {
@@ -374,9 +376,8 @@ class SavedShortcutsFragment : Fragment(R.layout.fragment_saved_shortcuts),
         menu.commit()
         updateLibraryState()
         listAdapter.notifyDataSetChanged()
-        val names = additions.joinToString { it.name }
-        actionsSnackbar(getString(R.string.add_menu_added, names),
-                Snackbar.LENGTH_SHORT).show()
+        Notice.done(requireContext(), getString(R.string.shortcut_added_to_menu), additions.joinToString { it.name },
+                coverOf(additions.first()))
     }
 
     private fun openShortcutMenu(anchor: View, position: Int) {
@@ -401,7 +402,7 @@ class SavedShortcutsFragment : Fragment(R.layout.fragment_saved_shortcuts),
     /** Uses the same app/default/chooser policy as a launch requested from the watch. */
     private fun openShortcutLink(shortcut: PlaylistShortcut) {
         if (!StreamingShortcutLinks.isSafeLink(shortcut.link)) {
-            Toast.makeText(requireContext(), R.string.playlist_shortcut_open_failed, Toast.LENGTH_SHORT).show()
+            Notice.error(requireContext(), R.string.playlist_shortcut_open_failed)
             return
         }
 
@@ -436,7 +437,7 @@ class SavedShortcutsFragment : Fragment(R.layout.fragment_saved_shortcuts),
             if (targetPackage != null && startStreamingLink(browserLink, null)) return
         }
 
-        Toast.makeText(requireContext(), R.string.playlist_shortcut_open_failed, Toast.LENGTH_SHORT).show()
+        Notice.error(requireContext(), R.string.playlist_shortcut_open_failed)
     }
 
     private fun startStreamingLink(link: String, targetPackage: String?): Boolean = try {
@@ -453,7 +454,7 @@ class SavedShortcutsFragment : Fragment(R.layout.fragment_saved_shortcuts),
     private fun copyShortcutLink(shortcut: PlaylistShortcut) {
         val clipboard = requireContext().getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
         clipboard.setPrimaryClip(ClipData.newPlainText(shortcut.name, shortcut.link))
-        Toast.makeText(requireContext(), R.string.playlist_shortcut_link_copied, Toast.LENGTH_SHORT).show()
+        Notice.done(requireContext(), R.string.playlist_shortcut_link_copied)
     }
 
     private fun duplicateShortcut(position: Int) {
@@ -468,10 +469,8 @@ class SavedShortcutsFragment : Fragment(R.layout.fragment_saved_shortcuts),
         persist()
         listAdapter.notifyItemInserted(insertAt)
         updateLibraryState()
-        actionsSnackbar(
-                getString(R.string.playlist_shortcut_duplicated, copyName),
-                Snackbar.LENGTH_SHORT
-        ).show()
+        Notice.done(requireContext(), getString(R.string.playlist_shortcut_duplicated, copyName),
+                picture = coverOf(source))
     }
 
     private fun shareShortcut(shortcut: PlaylistShortcut) {
@@ -486,9 +485,9 @@ class SavedShortcutsFragment : Fragment(R.layout.fragment_saved_shortcuts),
                     getString(R.string.playlist_shortcut_share_title)
             ))
         } catch (_: ActivityNotFoundException) {
-            Toast.makeText(requireContext(), R.string.playlist_shortcut_share_failed, Toast.LENGTH_SHORT).show()
+            Notice.error(requireContext(), R.string.playlist_shortcut_share_failed)
         } catch (_: SecurityException) {
-            Toast.makeText(requireContext(), R.string.playlist_shortcut_share_failed, Toast.LENGTH_SHORT).show()
+            Notice.error(requireContext(), R.string.playlist_shortcut_share_failed)
         }
     }
 
@@ -497,22 +496,22 @@ class SavedShortcutsFragment : Fragment(R.layout.fragment_saved_shortcuts),
             return
         }
         val removed = shortcuts.removeAt(position)
+        // Before the library is saved, which drops the picture of a shortcut that left it.
+        val cover = coverOf(removed)
         persist()
         listAdapter.notifyItemRemoved(position)
         updateLibraryState()
 
-        actionsSnackbar(
-                getString(R.string.playlist_shortcut_deleted, removed.name),
-                Snackbar.LENGTH_LONG
-        ).setAction(R.string.playlist_shortcut_undo) {
-            if (_binding == null) return@setAction
+        Notice.done(requireContext(), getString(R.string.shortcut_deleted), removed.name, cover,
+                Notice.Action(R.string.playlist_shortcut_undo) {
+            if (_binding == null) return@Action
             reloadLibrary()
             val restoreAt = position.coerceAtMost(shortcuts.size)
             shortcuts.add(restoreAt, removed)
             persist()
             listAdapter.notifyItemInserted(restoreAt)
             updateLibraryState()
-        }.show()
+        })
     }
 
     /** Resets a recycled source-icon view from the full-bleed thumbnail presentation back to the
@@ -537,8 +536,7 @@ class SavedShortcutsFragment : Fragment(R.layout.fragment_saved_shortcuts),
         if (shortcuts.isEmpty() || !ShortcutArtworkFetcher.isEnabled(appContext)) return
         if (artworkJob?.isActive == true) return
         if (force) {
-            Toast.makeText(requireContext(), R.string.playlist_shortcuts_reloading_covers,
-                    Toast.LENGTH_SHORT).show()
+            Notice.info(requireContext(), R.string.playlist_shortcuts_reloading_covers)
         }
         val snapshot = shortcuts.distinctBy { it.link }
         artworkJob = viewLifecycleOwner.lifecycleScope.launch {
@@ -560,8 +558,7 @@ class SavedShortcutsFragment : Fragment(R.layout.fragment_saved_shortcuts),
             }
             if (coversChanged || updated != shortcuts) reloadLibrary()
             if (force) {
-                Toast.makeText(requireContext(), R.string.playlist_shortcuts_covers_reloaded,
-                        Toast.LENGTH_SHORT).show()
+                Notice.done(requireContext(), R.string.playlist_shortcuts_covers_reloaded)
             }
             // A link saved during the fetch still needs its first lookup.
             if (updated.any { entry -> snapshot.none { it.link == entry.link } }) {

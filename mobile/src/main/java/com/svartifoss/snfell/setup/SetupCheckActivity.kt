@@ -17,7 +17,6 @@ import android.view.View
 import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
-import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
@@ -40,6 +39,7 @@ import com.svartifoss.snfell.setup.SetupCheck.Status
 import com.svartifoss.snfell.setup.SetupCheck.Step
 import com.svartifoss.snfell.update.UpdateGateway
 import com.svartifoss.snfell.view.LyraAccent
+import com.svartifoss.snfell.view.Notice
 import com.svartifoss.snfell.view.mainactivity.WatchAppInstallRoute
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.delay
@@ -265,7 +265,7 @@ class SetupCheckActivity : AppCompatActivity() {
         try {
             startActivity(intent)
         } catch (e: ActivityNotFoundException) {
-            Toast.makeText(this, R.string.error_no_notification_service_support, Toast.LENGTH_LONG).show()
+            Notice.error(this, R.string.error_no_notification_service_support)
         }
     }
 

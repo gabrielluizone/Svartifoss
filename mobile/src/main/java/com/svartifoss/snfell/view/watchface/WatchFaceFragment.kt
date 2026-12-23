@@ -27,7 +27,6 @@ import android.view.MotionEvent
 import android.view.View
 import android.view.ViewConfiguration
 import android.view.ViewGroup
-import android.widget.Toast
 import androidx.activity.OnBackPressedCallback
 import androidx.appcompat.app.AlertDialog
 import androidx.fragment.app.Fragment
@@ -41,9 +40,8 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import androidx.viewpager2.adapter.FragmentStateAdapter
 import androidx.viewpager2.widget.ViewPager2
-import com.google.android.material.color.MaterialColors
-import com.google.android.material.snackbar.Snackbar
 import com.google.android.material.tabs.TabLayoutMediator
+import com.svartifoss.snfell.view.Notice
 import com.svartifoss.snfell.view.attachPagerTabs
 import androidx.core.view.ViewCompat
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat.AccessibilityActionCompat
@@ -151,9 +149,6 @@ class WatchFaceFragment : Fragment() {
 
         /** As long as the Settings tab waits before saying no watch is connected. */
         private const val NO_WATCH_NOTE_DELAY_MS = 600L
-
-        /** Widget.MaterialComponents.Snackbar's backgroundOverlayColorAlpha. */
-        private const val SNACKBAR_OVERLAY_ALPHA = 0.8f
 
         /**
          * Where this process last left the tab. Switching to Controls and back reopens the page
@@ -455,11 +450,7 @@ class WatchFaceFragment : Fragment() {
         setUpThemeStrip()
 
         if (searchTarget.redirected) {
-            Toast.makeText(
-                requireContext(),
-                R.string.settings_search_prerequisite,
-                Toast.LENGTH_LONG
-            ).show()
+            Notice.info(requireContext(), R.string.settings_search_prerequisite)
         }
         binding.root.addOnLayoutChangeListener(previewLayoutListener)
         binding.watchPreviewPrevious.setOnClickListener { stepHomePreview(-1) }
@@ -744,7 +735,7 @@ class WatchFaceFragment : Fragment() {
         // are kept in it rather than overwritten - see QuickThemeSwitch.apply.
         val name = QuickThemeSwitch.apply(context, prefs, look.key)
         if (name == null) {
-            Toast.makeText(context, R.string.watch_theme_apply_error, Toast.LENGTH_LONG).show()
+            Notice.error(context, R.string.watch_theme_apply_error)
             return
         }
         showApplied(name, undoKey = previous)
@@ -756,31 +747,18 @@ class WatchFaceFragment : Fragment() {
      * since applying captured them.
      */
     private fun showApplied(name: String, undoKey: String?) {
-        val root = _binding?.root ?: return
-        val message = getString(R.string.watch_theme_apply_success, name)
-        val snackbar = Snackbar.make(root, message, Snackbar.LENGTH_LONG)
-        undoKey?.let { key ->
-            snackbar.setAction(R.string.quick_panel_editor_undo) { undoApply(key) }
-            // Legible on the bar itself, which is dark on a light theme and light on a dark one -
-            // not on the page behind it. The layer is the one Material paints the bar with.
-            val barColor = MaterialColors.layer(
-                    snackbar.view,
-                    com.google.android.material.R.attr.colorSurface,
-                    com.google.android.material.R.attr.colorOnSurface,
-                    SNACKBAR_OVERLAY_ALPHA)
-            snackbar.setActionTextColor(LyraAccent.contrastSafe(
-                    LyraAccent.resolve(requireContext()), barColor, minimumContrast = 4.5))
-        }
-        // Above the mini player and the navigation bar, not on top of them.
-        activity?.findViewById<View>(R.id.bottom_container)?.let { snackbar.anchorView = it }
-        snackbar.show()
+        val context = context ?: return
+        Notice.done(context, getString(R.string.watch_theme_apply_success, name),
+                action = undoKey?.let { key ->
+                    Notice.Action(R.string.quick_panel_editor_undo) { undoApply(key) }
+                })
     }
 
     private fun undoApply(key: String) {
         val context = context ?: return
         val name = QuickThemeSwitch.apply(context, defaultPrefs, key)
         if (name == null) {
-            Toast.makeText(context, R.string.watch_theme_apply_error, Toast.LENGTH_LONG).show()
+            Notice.error(context, R.string.watch_theme_apply_error)
             return
         }
         showApplied(name, undoKey = null)

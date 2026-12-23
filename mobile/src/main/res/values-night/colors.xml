@@ -13,4 +13,8 @@
     <color name="lyra_accent_highlight">#2087A89F</color>
     <color name="lyra_ripple">#29FFFFFF</color>
     <color name="watch_background">#202124</color>
+
+    <!-- The card of view/Notice. Set apart from the page also in True Black. -->
+    <color name="notice_surface">#1D1F23</color>
+    <color name="notice_outline">#34373D</color>
 </resources>

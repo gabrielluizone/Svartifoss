@@ -617,7 +617,6 @@
     <string name="add_menu_lookup_failed">ဤ link အတွက် အမည် မတွေ့ပါ။ ယင်းအစား တစ်ခု ရိုက်ထည့်ပါ။</string>
     <string name="add_menu_lookup_unsupported">ဤ ဝန်ဆောင်မှုသည် အမည်များကို မမျှဝေပါ။ ယင်းအစား တစ်ခု ရိုက်ထည့်ပါ။</string>
     <string name="add_menu_add">Menu သို့ ထည့်ရန်</string>
-    <string name="add_menu_added">“%1$s” ကို menu သို့ ထည့်ပြီးပါပြီ</string>
     <string name="add_menu_already">“%1$s” သည် menu တွင် ရှိပြီးသားဖြစ်သည်</string>
     <string name="add_menu_saved_title">သိမ်းထားသော shortcut များ</string>
     <string name="add_menu_actions_title">လုပ်ဆောင်ချက်တစ်ခု ရွေးပါ</string>
@@ -2106,7 +2105,6 @@
     <string name="playlist_shortcut_duplicated">%1$s ဖန်တီးပြီးပါပြီ</string>
     <string name="playlist_shortcut_share_title">Streaming shortcut ကို share လုပ်ပါ</string>
     <string name="playlist_shortcut_share_failed">ဤ shortcut ကို share လုပ်ရန် app မရှိပါ</string>
-    <string name="playlist_shortcut_deleted">%1$s ဖျက်ပြီးပါပြီ</string>
     <string name="playlist_shortcut_undo">ပြန်ယူပါ</string>
     <string name="action_play_liked_songs_shuffled">Like လုပ်ထားသော သီချင်းများ (shuffle)</string>
     <string name="action_search_history">ရှာဖွေမှုမှတ်တမ်း</string>

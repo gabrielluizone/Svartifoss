@@ -175,7 +175,6 @@
     <string name="add_menu_lookup_failed">Für diesen Link wurde kein Name gefunden. Gib stattdessen einen ein.</string>
     <string name="add_menu_lookup_unsupported">Dieser Dienst gibt keine Namen weiter. Gib stattdessen einen ein.</string>
     <string name="add_menu_add">Zum Menü hinzufügen</string>
-    <string name="add_menu_added">„%1$s“ wurde zum Menü hinzugefügt</string>
     <string name="add_menu_already">„%1$s“ ist bereits im Menü</string>
     <string name="add_menu_saved_title">Gespeicherte Verknüpfungen</string>
     <string name="add_menu_actions_title">Aktion wählen</string>
@@ -1471,7 +1470,6 @@
     <string name="playlist_shortcut_duplicated">%1$s erstellt</string>
     <string name="playlist_shortcut_share_title">Streaming-Verknüpfung teilen</string>
     <string name="playlist_shortcut_share_failed">Keine App zum Teilen dieser Verknüpfung verfügbar</string>
-    <string name="playlist_shortcut_deleted">%1$s gelöscht</string>
     <string name="playlist_shortcut_undo">Rückgängig</string>
 
     <string name="action_play_liked_songs_shuffled">Gefällt mir-Songs, zufällig</string>

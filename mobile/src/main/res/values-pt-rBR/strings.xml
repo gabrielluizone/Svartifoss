@@ -227,7 +227,6 @@
     <string name="add_menu_lookup_failed">Não encontrei um nome para este link. Digite um.</string>
     <string name="add_menu_lookup_unsupported">Este serviço não informa nomes. Digite um.</string>
     <string name="add_menu_add">Adicionar ao menu</string>
-    <string name="add_menu_added">“%1$s” adicionado ao menu</string>
     <string name="add_menu_already">“%1$s” já está no menu</string>
     <string name="add_menu_saved_title">Atalhos salvos</string>
     <string name="add_menu_actions_title">Escolher uma ação</string>
@@ -1711,7 +1710,6 @@
     <string name="playlist_shortcut_duplicated">%1$s criado</string>
     <string name="playlist_shortcut_share_title">Compartilhar atalho de streaming</string>
     <string name="playlist_shortcut_share_failed">Nenhum app está disponível para compartilhar este atalho</string>
-    <string name="playlist_shortcut_deleted">%1$s excluído</string>
     <string name="playlist_shortcut_undo">Desfazer</string>
 
     <string name="action_play_liked_songs_shuffled">Músicas curtidas, aleatório</string>

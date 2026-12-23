@@ -194,7 +194,6 @@ như nước xuyên qua đá.
     <string name="add_menu_lookup_failed">Không tìm thấy tên cho liên kết này. Hãy nhập tên thay thế.</string>
     <string name="add_menu_lookup_unsupported">Dịch vụ này không chia sẻ tên. Hãy nhập tên thay thế.</string>
     <string name="add_menu_add">Thêm vào menu</string>
-    <string name="add_menu_added">Đã thêm “%1$s” vào menu</string>
     <string name="add_menu_already">“%1$s” đã có trong menu</string>
     <string name="add_menu_saved_title">Phím tắt đã lưu</string>
     <string name="add_menu_actions_title">Chọn một hành động</string>
@@ -2155,7 +2154,6 @@ Mỗi khi Vibration Center làm đồng hồ rung, Svartifoss sẽ hiển thị 
     <string name="playlist_shortcut_duplicated">Đã tạo %1$s</string>
     <string name="playlist_shortcut_share_title">Chia sẻ phím tắt phát trực tuyến</string>
     <string name="playlist_shortcut_share_failed">Không có ứng dụng nào để chia sẻ phím tắt này</string>
-    <string name="playlist_shortcut_deleted">Đã xóa %1$s</string>
     <string name="playlist_shortcut_undo">Hoàn tác</string>
 
     <string name="action_play_liked_songs_shuffled">Bài đã thích, ngẫu nhiên</string>

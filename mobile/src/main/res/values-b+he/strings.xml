@@ -189,7 +189,6 @@
     <string name="add_menu_lookup_failed">לא נמצא שם לקישור הזה. הקלד שם במקום זאת.</string>
     <string name="add_menu_lookup_unsupported">השירות הזה לא משתף שמות. הקלד שם במקום זאת.</string>
     <string name="add_menu_add">הוספה לתפריט</string>
-    <string name="add_menu_added">“%1$s” נוסף לתפריט</string>
     <string name="add_menu_already">“%1$s” כבר נמצא בתפריט</string>
     <string name="add_menu_saved_title">קיצורי דרך שמורים</string>
     <string name="add_menu_actions_title">בחר פעולה</string>
@@ -2140,7 +2139,6 @@
     <string name="playlist_shortcut_duplicated">%1$s נוצר</string>
     <string name="playlist_shortcut_share_title">שתף קיצור דרך לסטרימינג</string>
     <string name="playlist_shortcut_share_failed">אין אפליקציה זמינה לשיתוף קיצור הדרך הזה</string>
-    <string name="playlist_shortcut_deleted">%1$s נמחק</string>
     <string name="playlist_shortcut_undo">בטל</string>
 
     <string name="action_play_liked_songs_shuffled">שירים שאהבתי, באקראי</string>

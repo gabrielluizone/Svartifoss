@@ -17,7 +17,6 @@ import android.widget.ImageButton
 import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
-import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.annotation.DrawableRes
 import androidx.appcompat.app.AlertDialog
@@ -43,6 +42,7 @@ import com.google.android.material.textfield.TextInputEditText
 import com.google.android.material.textfield.TextInputLayout
 import com.svartifoss.snfell.BuildConfig
 import com.svartifoss.snfell.R
+import com.svartifoss.snfell.view.Notice
 import com.svartifoss.snfell.view.settings.PhoneTheme
 import com.svartifoss.snfell.common.ArchivedFaces
 import com.svartifoss.snfell.common.R as commonR
@@ -482,10 +482,7 @@ class OnlineThemesActivity : AppCompatActivity() {
                     setDiscoveryAvailable(false)
                     showLoadErrorState()
                 } else {
-                    Toast.makeText(
-                            this@OnlineThemesActivity,
-                            R.string.online_theme_load_error,
-                            Toast.LENGTH_SHORT).show()
+                    Notice.error(this@OnlineThemesActivity, R.string.online_theme_load_error)
                 }
             } finally {
                 if (requestGeneration == catalogRequestGeneration) {
@@ -618,12 +615,9 @@ class OnlineThemesActivity : AppCompatActivity() {
                         // Refused here rather than accepted and rejected at the write, which would
                         // only happen after the last form had already been filled in.
                         chooser.listView.setItemChecked(index, false)
-                        Toast.makeText(
-                                this,
-                                getString(
+                        Notice.error(this, getString(
                                         R.string.community_theme_submit_picker_limit,
-                                        COMMUNITY_THEME_SUBMISSIONS_PER_WINDOW),
-                                Toast.LENGTH_SHORT).show()
+                                        COMMUNITY_THEME_SUBMISSIONS_PER_WINDOW))
                     } else if (isChecked) {
                         selection += index
                     } else {
@@ -680,14 +674,11 @@ class OnlineThemesActivity : AppCompatActivity() {
                     .firstOrNull { it.id == nextId }
                     ?.name
                     .orEmpty()
-            Toast.makeText(
-                    this,
-                    getString(
+            Notice.info(this, getString(
                             R.string.community_theme_submit_picker_next,
                             submissionRunSize - submissionQueue.size,
                             submissionRunSize,
-                            name),
-                    Toast.LENGTH_SHORT).show()
+                            name))
         }
         submitLauncher.launch(Intent(this, SubmitCommunityThemeActivity::class.java)
                 .putExtra(SubmitCommunityThemeActivity.EXTRA_PROFILE_ID, nextId))
@@ -1071,10 +1062,7 @@ class OnlineThemesActivity : AppCompatActivity() {
     }
 
     private fun showLikedThemesError() {
-        Toast.makeText(
-                this,
-                R.string.online_theme_filter_liked_error,
-                Toast.LENGTH_LONG).show()
+        Notice.error(this, R.string.online_theme_filter_liked_error)
     }
 
     private fun likeRepositoryOrNull(): CommunityThemeLikeRepository? {
@@ -1213,10 +1201,7 @@ class OnlineThemesActivity : AppCompatActivity() {
                 val profile = themeRepository.parsePublishedProfile(onlineTheme.profileJson)
                         ?: themeRepository.parseTrustedLegacyPhaseOneProfile(onlineTheme.profileJson)
                 if (profile == null) {
-                    Toast.makeText(
-                            this@OnlineThemesActivity,
-                            R.string.online_theme_preview_error,
-                            Toast.LENGTH_LONG).show()
+                    Notice.error(this@OnlineThemesActivity, R.string.online_theme_preview_error)
                     return@launch
                 }
                 parsedProfiles[key] = profile
@@ -1236,10 +1221,7 @@ class OnlineThemesActivity : AppCompatActivity() {
             } catch (e: CancellationException) {
                 throw e
             } catch (_: Exception) {
-                Toast.makeText(
-                        this@OnlineThemesActivity,
-                        R.string.online_theme_preview_error,
-                        Toast.LENGTH_LONG).show()
+                Notice.error(this@OnlineThemesActivity, R.string.online_theme_preview_error)
             } finally {
                 if (generation == galleryGeneration) {
                     detailJobs.remove(key)

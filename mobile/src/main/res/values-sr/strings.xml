@@ -189,7 +189,6 @@
     <string name="add_menu_lookup_failed">Није пронађен назив за ову везу. Уместо тога га унесите.</string>
     <string name="add_menu_lookup_unsupported">Ова услуга не дели називе. Уместо тога га унесите.</string>
     <string name="add_menu_add">Додај у мени</string>
-    <string name="add_menu_added">„%1$s” додато у мени</string>
     <string name="add_menu_already">„%1$s” је већ у менију</string>
     <string name="add_menu_saved_title">Сачуване пречице</string>
     <string name="add_menu_actions_title">Изаберите радњу</string>
@@ -2140,7 +2139,6 @@
     <string name="playlist_shortcut_duplicated">%1$s је направљен</string>
     <string name="playlist_shortcut_share_title">Подели пречицу за стриминг</string>
     <string name="playlist_shortcut_share_failed">Нема доступне апликације за дељење ове пречице</string>
-    <string name="playlist_shortcut_deleted">%1$s је обрисан</string>
     <string name="playlist_shortcut_undo">Опозови</string>
 
     <string name="action_play_liked_songs_shuffled">Лајковане песме, насумично</string>

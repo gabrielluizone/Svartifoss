@@ -187,7 +187,6 @@
     <string name="add_menu_lookup_failed">Tiada nama ditemui untuk pautan ini. Taip satu sebaliknya.</string>
     <string name="add_menu_lookup_unsupported">Perkhidmatan ini tidak berkongsi nama. Taip satu sebaliknya.</string>
     <string name="add_menu_add">Tambah ke menu</string>
-    <string name="add_menu_added">“%1$s” ditambah ke menu</string>
     <string name="add_menu_already">“%1$s” sudah ada dalam menu</string>
     <string name="add_menu_saved_title">Pintasan disimpan</string>
     <string name="add_menu_actions_title">Pilih tindakan</string>
@@ -2132,7 +2131,6 @@
     <string name="playlist_shortcut_duplicated">%1$s dicipta</string>
     <string name="playlist_shortcut_share_title">Kongsi pintasan penstriman</string>
     <string name="playlist_shortcut_share_failed">Tiada aplikasi tersedia untuk berkongsi pintasan ini</string>
-    <string name="playlist_shortcut_deleted">%1$s dipadam</string>
     <string name="playlist_shortcut_undo">Buat asal</string>
 
     <string name="action_play_liked_songs_shuffled">Lagu disukai, rawak</string>

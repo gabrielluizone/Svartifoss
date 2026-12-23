@@ -195,7 +195,6 @@ som vatten över sten.
     <string name="add_menu_lookup_failed">Hittade inget namn för den här länken. Skriv ett själv istället.</string>
     <string name="add_menu_lookup_unsupported">Den här tjänsten delar inte namn. Skriv ett själv istället.</string>
     <string name="add_menu_add">Lägg till i menyn</string>
-    <string name="add_menu_added">”%1$s” tillagd i menyn</string>
     <string name="add_menu_already">”%1$s” finns redan i menyn</string>
     <string name="add_menu_saved_title">Sparade genvägar</string>
     <string name="add_menu_actions_title">Välj en åtgärd</string>
@@ -2159,7 +2158,6 @@ När Vibration Center får klockan att vibrera visar Svartifoss en popup med avi
     <string name="playlist_shortcut_duplicated">%1$s skapad</string>
     <string name="playlist_shortcut_share_title">Dela streaminggenväg</string>
     <string name="playlist_shortcut_share_failed">Ingen app är tillgänglig för att dela den här genvägen</string>
-    <string name="playlist_shortcut_deleted">%1$s borttagen</string>
     <string name="playlist_shortcut_undo">Ångra</string>
 
     <string name="action_play_liked_songs_shuffled">Gillade låtar, blandat</string>

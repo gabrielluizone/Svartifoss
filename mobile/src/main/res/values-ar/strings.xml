@@ -199,7 +199,6 @@ Svartifoss — أعمدة بازلت سوداء
     <string name="add_menu_lookup_failed">تعذّر العثور على اسم لهذا الرابط. اكتب اسمًا بدلًا من ذلك.</string>
     <string name="add_menu_lookup_unsupported">هذه الخدمة لا تشارك الأسماء. اكتب اسمًا بدلًا من ذلك.</string>
     <string name="add_menu_add">إضافة إلى القائمة</string>
-    <string name="add_menu_added">أُضيف «%1$s» إلى القائمة</string>
     <string name="add_menu_already">«%1$s» موجود بالفعل في القائمة</string>
     <string name="add_menu_saved_title">الاختصارات المحفوظة</string>
     <string name="add_menu_actions_title">اختر إجراءً</string>
@@ -2175,7 +2174,6 @@ Svartifoss — أعمدة بازلت سوداء
     <string name="playlist_shortcut_duplicated">تم إنشاء %1$s</string>
     <string name="playlist_shortcut_share_title">مشاركة اختصار البث</string>
     <string name="playlist_shortcut_share_failed">لا يوجد تطبيق متاح لمشاركة هذا الاختصار</string>
-    <string name="playlist_shortcut_deleted">تم حذف %1$s</string>
     <string name="playlist_shortcut_undo">تراجع</string>
 
     <string name="action_play_liked_songs_shuffled">الأغاني التي أعجبتني، عشوائيًا</string>

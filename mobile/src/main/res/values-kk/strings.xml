@@ -194,7 +194,6 @@ Svartifoss — Исландиядағы сарқыраманы
     <string name="add_menu_lookup_failed">Бұл сілтеме үшін атау табылмады. Оның орнына өзіңіз енгізіңіз.</string>
     <string name="add_menu_lookup_unsupported">Бұл қызмет атауларды бөліспейді. Оның орнына өзіңіз енгізіңіз.</string>
     <string name="add_menu_add">Мәзірге қосу</string>
-    <string name="add_menu_added">«%1$s» мәзірге қосылды</string>
     <string name="add_menu_already">«%1$s» мәзірде бұрыннан бар</string>
     <string name="add_menu_saved_title">Сақталған жарлықтар</string>
     <string name="add_menu_actions_title">Әрекетті таңдаңыз</string>
@@ -2155,7 +2154,6 @@ Vibration Center сағатты дірілдеткен сайын, Svartifoss х
     <string name="playlist_shortcut_duplicated">%1$s жасалды</string>
     <string name="playlist_shortcut_share_title">Стриминг жарлығын бөлісу</string>
     <string name="playlist_shortcut_share_failed">Бұл жарлықты бөлісуге арналған қолданба жоқ</string>
-    <string name="playlist_shortcut_deleted">%1$s жойылды</string>
     <string name="playlist_shortcut_undo">Болдырмау</string>
 
     <string name="action_play_liked_songs_shuffled">Ұнатқан әндер, араластырып</string>

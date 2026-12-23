@@ -189,7 +189,6 @@
     <string name="add_menu_lookup_failed">Nije pronađen naziv za ovu vezu. Umjesto toga ga upišite.</string>
     <string name="add_menu_lookup_unsupported">Ova usluga ne dijeli nazive. Umjesto toga ga upišite.</string>
     <string name="add_menu_add">Dodaj u izbornik</string>
-    <string name="add_menu_added">„%1$s” dodano u izbornik</string>
     <string name="add_menu_already">„%1$s” je već u izborniku</string>
     <string name="add_menu_saved_title">Spremljeni prečaci</string>
     <string name="add_menu_actions_title">Odaberite radnju</string>
@@ -2140,7 +2139,6 @@
     <string name="playlist_shortcut_duplicated">%1$s je stvoren</string>
     <string name="playlist_shortcut_share_title">Podijeli prečac za streaming</string>
     <string name="playlist_shortcut_share_failed">Nema dostupne aplikacije za dijeljenje ovog prečaca</string>
-    <string name="playlist_shortcut_deleted">%1$s je izbrisan</string>
     <string name="playlist_shortcut_undo">Poništi</string>
 
     <string name="action_play_liked_songs_shuffled">Označene pjesme, nasumično</string>

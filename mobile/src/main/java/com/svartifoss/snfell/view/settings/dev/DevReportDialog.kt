@@ -5,11 +5,11 @@ import android.content.ClipboardManager
 import android.content.Context
 import android.graphics.Typeface
 import android.widget.TextView
-import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
 import androidx.core.content.ContextCompat
 import androidx.core.widget.NestedScrollView
 import com.svartifoss.snfell.R
+import com.svartifoss.snfell.view.Notice
 import com.svartifoss.snfell.view.applyLyraDialogStyling
 
 /**
@@ -39,7 +39,7 @@ internal fun showDevReportDialog(context: Context, title: String, body: String) 
             .setNeutralButton(R.string.dev_report_copy) { _, _ ->
                 val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
                 clipboard.setPrimaryClip(ClipData.newPlainText(title, body))
-                Toast.makeText(context, R.string.dev_report_copied, Toast.LENGTH_SHORT).show()
+                Notice.done(context, R.string.dev_report_copied)
             }
             .show()
     dialog.applyLyraDialogStyling()

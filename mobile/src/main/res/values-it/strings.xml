@@ -175,7 +175,6 @@
     <string name="add_menu_lookup_failed">Nome non trovato per questo link. Digitane uno.</string>
     <string name="add_menu_lookup_unsupported">Questo servizio non condivide i nomi. Digitane uno.</string>
     <string name="add_menu_add">Aggiungi al menu</string>
-    <string name="add_menu_added">“%1$s” aggiunto al menu</string>
     <string name="add_menu_already">“%1$s” è già nel menu</string>
     <string name="add_menu_saved_title">Scorciatoie salvate</string>
     <string name="add_menu_actions_title">Scegli un’azione</string>
@@ -1470,7 +1469,6 @@
     <string name="playlist_shortcut_duplicated">%1$s creata</string>
     <string name="playlist_shortcut_share_title">Condividi scorciatoia streaming</string>
     <string name="playlist_shortcut_share_failed">Nessuna app disponibile per condividere questa scorciatoia</string>
-    <string name="playlist_shortcut_deleted">%1$s eliminata</string>
     <string name="playlist_shortcut_undo">Annulla</string>
 
     <string name="action_play_liked_songs_shuffled">Canzoni piaciute, casuale</string>

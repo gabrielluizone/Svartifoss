@@ -175,7 +175,6 @@
     <string name="add_menu_lookup_failed">نامی برای این پیوند پیدا نشد. به‌جای آن یکی را تایپ کنید.</string>
     <string name="add_menu_lookup_unsupported">این سرویس نام‌ها را به اشتراک نمی‌گذارد. به‌جای آن یکی را تایپ کنید.</string>
     <string name="add_menu_add">افزودن به منو</string>
-    <string name="add_menu_added">«%1$s» به منو افزوده شد</string>
     <string name="add_menu_already">«%1$s» از قبل در منو موجود است</string>
     <string name="add_menu_saved_title">میان‌برهای ذخیره‌شده</string>
     <string name="add_menu_actions_title">یک اقدام انتخاب کنید</string>
@@ -1470,7 +1469,6 @@
     <string name="playlist_shortcut_duplicated">%1$s ایجاد شد</string>
     <string name="playlist_shortcut_share_title">اشتراک‌گذاری میان‌بر پخش</string>
     <string name="playlist_shortcut_share_failed">هیچ برنامه‌ای برای اشتراک‌گذاری این میان‌بر در دسترس نیست</string>
-    <string name="playlist_shortcut_deleted">%1$s حذف شد</string>
     <string name="playlist_shortcut_undo">لغو</string>
 
     <string name="action_play_liked_songs_shuffled">آهنگ‌های پسندیده‌شده، تصادفی</string>

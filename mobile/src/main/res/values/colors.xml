@@ -52,4 +52,8 @@
          buttons are always white and a light bar would hide them; values-v27 gives it the app's
          background, where windowLightNavigationBar can make its marks dark to match. -->
     <color name="system_navigation_bar">@color/black</color>
+
+    <!-- The card of view/Notice. Set apart from the page also in True Black. -->
+    <color name="notice_surface">#FFFFFF</color>
+    <color name="notice_outline">#DADADA</color>
 </resources>

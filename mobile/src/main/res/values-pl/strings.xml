@@ -190,7 +190,6 @@
     <string name="add_menu_lookup_failed">Nie udało się znaleźć nazwy dla tego linku. Wpisz ją ręcznie.</string>
     <string name="add_menu_lookup_unsupported">Ta usługa nie udostępnia nazw. Wpisz ją ręcznie.</string>
     <string name="add_menu_add">Dodaj do menu</string>
-    <string name="add_menu_added">Dodano „%1$s” do menu</string>
     <string name="add_menu_already">„%1$s” jest już w menu</string>
     <string name="add_menu_saved_title">Zapisane skróty</string>
     <string name="add_menu_actions_title">Wybierz akcję</string>
@@ -2144,7 +2143,6 @@
     <string name="playlist_shortcut_duplicated">Utworzono %1$s</string>
     <string name="playlist_shortcut_share_title">Udostępnij skrót strumieniowania</string>
     <string name="playlist_shortcut_share_failed">Brak aplikacji do udostępnienia tego skrótu</string>
-    <string name="playlist_shortcut_deleted">Usunięto %1$s</string>
     <string name="playlist_shortcut_undo">Cofnij</string>
 
     <string name="action_play_liked_songs_shuffled">Polubione utwory, losowo</string>

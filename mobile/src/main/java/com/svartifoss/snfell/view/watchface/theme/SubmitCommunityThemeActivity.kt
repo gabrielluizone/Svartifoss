@@ -16,7 +16,6 @@ import android.view.View
 import android.view.inputmethod.EditorInfo
 import android.widget.ImageButton
 import android.widget.TextView
-import android.widget.Toast
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AlertDialog
@@ -31,6 +30,7 @@ import com.google.android.material.switchmaterial.SwitchMaterial
 import com.google.android.material.textfield.TextInputEditText
 import com.google.android.material.textfield.TextInputLayout
 import com.svartifoss.snfell.R
+import com.svartifoss.snfell.view.Notice
 import com.svartifoss.snfell.view.settings.PhoneTheme
 import com.svartifoss.snfell.common.CommunityThemeScreenshots
 import com.svartifoss.snfell.view.LyraAccent
@@ -107,7 +107,7 @@ class SubmitCommunityThemeActivity : AppCompatActivity() {
 
         val requestedProfileId = intent.getStringExtra(EXTRA_PROFILE_ID)
         if (requestedProfileId.isNullOrBlank()) {
-            Toast.makeText(this, R.string.community_theme_submit_invalid, Toast.LENGTH_LONG).show()
+            Notice.error(this, R.string.community_theme_submit_invalid)
             finish()
             return
         }
@@ -759,10 +759,7 @@ class SubmitCommunityThemeActivity : AppCompatActivity() {
     }
 
     private fun showInvalidAndFinish(message: String? = null) {
-        Toast.makeText(
-                this,
-                message ?: getString(R.string.community_theme_submit_invalid),
-                Toast.LENGTH_LONG).show()
+        Notice.error(this, message ?: getString(R.string.community_theme_submit_invalid))
         finish()
     }
 

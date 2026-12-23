@@ -1,0 +1,250 @@
+package com.svartifoss.snfell.view
+
+import android.app.Activity
+import android.app.Application
+import android.content.Context
+import android.graphics.PixelFormat
+import android.graphics.drawable.Drawable
+import android.os.Build
+import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
+import android.os.SystemClock
+import android.view.Gravity
+import android.view.LayoutInflater
+import android.view.View
+import android.view.WindowManager
+import android.view.accessibility.AccessibilityManager
+import android.widget.ImageView
+import android.widget.TextView
+import android.widget.Toast
+import androidx.annotation.StringRes
+import androidx.core.content.ContextCompat
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
+import com.google.android.material.button.MaterialButton
+import com.svartifoss.snfell.R
+import timber.log.Timber
+
+/**
+ * Everything the phone app says in passing: what it has just done, what went wrong, and the way back
+ * when there is one. It takes the place of the system's Toast and of Material's Snackbar, which looked
+ * like two other apps, one of them a white slab over a dark page.
+ *
+ * It is a window of its own over whichever screen is in front, so it also shows over a dialog and
+ * needs no layout to take part. A notice given while a screen closes appears on the next one, as a
+ * Toast would, and one that finds no screen of the app at all becomes a Toast.
+ */
+object Notice : Application.ActivityLifecycleCallbacks {
+    /** What the undo of a change says and does. */
+    class Action(@StringRes val label: Int, val run: () -> Unit)
+
+    private enum class Kind(val icon: Int) {
+        DONE(R.drawable.ic_check_circle),
+        INFO(R.drawable.ic_notice_info),
+        ERROR(R.drawable.ic_notice_error)
+    }
+
+    private class Message(
+            val kind: Kind,
+            val text: CharSequence,
+            val detail: CharSequence?,
+            val picture: Drawable?,
+            val action: Action?
+    ) {
+        val givenAt = SystemClock.uptimeMillis()
+    }
+
+    private class Shown(val activity: Activity, val card: View, val message: Message, val lifted: List<View>)
+
+    private val main = Handler(Looper.getMainLooper())
+    private var front: Activity? = null
+    private var shown: Shown? = null
+    private var waiting: Message? = null
+
+    fun install(application: Application) = application.registerActivityLifecycleCallbacks(this)
+
+    /** Something was done. [detail] names what it was done to, and [picture] shows it. */
+    fun done(context: Context, text: CharSequence, detail: CharSequence? = null,
+             picture: Drawable? = null, action: Action? = null) =
+            give(context, Message(Kind.DONE, text, detail, picture, action))
+
+    fun done(context: Context, @StringRes text: Int) = done(context, context.getText(text))
+
+    /** Something worth knowing, with nothing done and nothing wrong. */
+    fun info(context: Context, text: CharSequence, picture: Drawable? = null, action: Action? = null) =
+            give(context, Message(Kind.INFO, text, null, picture, action))
+
+    fun info(context: Context, @StringRes text: Int) = info(context, context.getText(text))
+
+    /** Something did not work. */
+    fun error(context: Context, text: CharSequence) =
+            give(context, Message(Kind.ERROR, text, null, null, null))
+
+    fun error(context: Context, @StringRes text: Int) = error(context, context.getText(text))
+
+    private fun give(context: Context, message: Message) {
+        val appContext = context.applicationContext
+        main.post {
+            val activity = front
+            if (activity != null && !activity.isFinishing) {
+                show(activity, message)
+                return@post
+            }
+            waiting = message
+            main.postDelayed({
+                if (waiting === message) {
+                    waiting = null
+                    Toast.makeText(appContext, message.text, Toast.LENGTH_LONG).show()
+                }
+            }, WAIT_FOR_SCREEN_MS)
+        }
+    }
+
+    private fun show(activity: Activity, message: Message) {
+        dismiss(animate = false)
+        val card = LayoutInflater.from(activity).inflate(R.layout.view_notice, null) as NoticeCard
+        val surface = ContextCompat.getColor(activity, R.color.notice_surface)
+        val accent = LyraAccent.contrastSafe(LyraAccent.resolve(activity), surface, minimumContrast = 3.0)
+        card.findViewById<TextView>(R.id.notice_text).text = message.text
+        card.findViewById<TextView>(R.id.notice_detail).apply {
+            text = message.detail
+            visibility = if (message.detail.isNullOrBlank()) View.GONE else View.VISIBLE
+        }
+        card.findViewById<ImageView>(R.id.notice_icon).apply {
+            if (message.picture != null) {
+                showRoundCover(message.picture)
+            } else {
+                setImageResource(message.kind.icon)
+                setColorFilter(accent)
+            }
+        }
+        val lasts = timeFor(activity, message)
+        card.findViewById<MaterialButton>(R.id.notice_action).apply {
+            val action = message.action
+            visibility = if (action == null) View.GONE else View.VISIBLE
+            if (action != null) {
+                setText(action.label)
+                backgroundTintList = android.content.res.ColorStateList.valueOf(accent)
+                setTextColor(LyraAccent.foregroundFor(accent))
+                setOnClickListener {
+                    dismiss()
+                    action.run()
+                }
+                card.countDown(lasts, accent)
+            }
+        }
+        // A tap beside the button puts it away for somebody who has read it.
+        card.setOnClickListener { dismiss() }
+        ViewCompat.setAccessibilityPaneTitle(card, listOfNotNull(message.text, message.detail).joinToString(". "))
+
+        val density = activity.resources.displayMetrics.density
+        val margin = (12 * density).toInt()
+        val decor = activity.window.decorView
+        val bottomBar = activity.findViewById<View>(R.id.bottom_container)?.takeIf { it.isShown }
+        val below = if (bottomBar != null) {
+            val at = IntArray(2)
+            bottomBar.getLocationInWindow(at)
+            decor.height - at[1]
+        } else {
+            ViewCompat.getRootWindowInsets(decor)
+                    ?.getInsets(WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.ime())?.bottom ?: 0
+        }
+        val width = minOf(decor.width - 2 * margin, (MAX_WIDTH_DP * density).toInt())
+        card.measure(View.MeasureSpec.makeMeasureSpec(width, View.MeasureSpec.EXACTLY), View.MeasureSpec.UNSPECIFIED)
+        // Measured from the top of the screen, because the system decides differently from version to
+        // version whether the bottom of such a window is above or below the navigation bar.
+        val params = WindowManager.LayoutParams(
+                width, card.measuredHeight, WindowManager.LayoutParams.TYPE_APPLICATION,
+                WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE or
+                        WindowManager.LayoutParams.FLAG_NOT_TOUCH_MODAL or
+                        WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN or
+                        WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS,
+                PixelFormat.TRANSLUCENT).apply {
+            gravity = Gravity.TOP or Gravity.CENTER_HORIZONTAL
+            y = decor.height - below - margin - card.measuredHeight
+            windowAnimations = R.style.NoticeAnimation
+            title = "Notice"
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+                layoutInDisplayCutoutMode =
+                        WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES
+            }
+        }
+        try {
+            activity.windowManager.addView(card, params)
+        } catch (e: RuntimeException) {
+            // The screen went away between the check and here.
+            Timber.w(e, "A notice could not be shown")
+            return
+        }
+        // The round buttons above the bottom bar make room, or the card would lie on them.
+        val lifted = listOf(R.id.fab, R.id.fab_play).mapNotNull { activity.findViewById(it) }
+        lifted.forEach { it.animate().translationY(-(card.measuredHeight + margin).toFloat()).setDuration(LIFT_MS) }
+        val now = Shown(activity, card, message, lifted)
+        shown = now
+        main.postDelayed({ if (shown === now) dismiss() }, lasts)
+    }
+
+    private fun timeFor(context: Context, message: Message): Long {
+        val length = message.text.length + (message.detail?.length ?: 0)
+        val base = if (message.action != null) UNDO_MS
+                else (READ_MS + length * READ_PER_LETTER_MS).coerceAtMost(LONGEST_READ_MS)
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) return base
+        // Somebody using a screen reader, or who asked Android for more time, gets it.
+        var needs = AccessibilityManager.FLAG_CONTENT_TEXT or AccessibilityManager.FLAG_CONTENT_ICONS
+        if (message.action != null) needs = needs or AccessibilityManager.FLAG_CONTENT_CONTROLS
+        val manager = context.getSystemService(Context.ACCESSIBILITY_SERVICE) as AccessibilityManager
+        return manager.getRecommendedTimeoutMillis(base.toInt(), needs).toLong()
+    }
+
+    private fun dismiss(animate: Boolean = true) {
+        val was = shown ?: return
+        shown = null
+        was.lifted.forEach { it.animate().translationY(0f).setDuration(if (animate) LIFT_MS else 0) }
+        try {
+            if (animate) was.activity.windowManager.removeView(was.card)
+            else was.activity.windowManager.removeViewImmediate(was.card)
+        } catch (e: RuntimeException) {
+            Timber.w(e, "A notice was already gone")
+        }
+    }
+
+    override fun onActivityResumed(activity: Activity) {
+        front = activity
+        val message = waiting ?: return
+        waiting = null
+        // After the first frame, when there is a height to place it on.
+        activity.window.decorView.post { if (front === activity) show(activity, message) }
+    }
+
+    override fun onActivityPaused(activity: Activity) {
+        if (front === activity) front = null
+        val was = shown?.takeIf { it.activity === activity } ?: return
+        // Said right before the screen closed: nobody has read it yet. Its undo belongs to that
+        // screen and does not travel.
+        if (activity.isFinishing && was.message.action == null &&
+                SystemClock.uptimeMillis() - was.message.givenAt < READ_MS) {
+            waiting = was.message
+        }
+        if (activity.isFinishing) dismiss(animate = false)
+    }
+
+    override fun onActivityStopped(activity: Activity) = gone(activity)
+    override fun onActivityDestroyed(activity: Activity) = gone(activity)
+
+    private fun gone(activity: Activity) {
+        if (shown?.activity === activity) dismiss(animate = false)
+    }
+
+    override fun onActivityCreated(activity: Activity, savedInstanceState: Bundle?) = Unit
+    override fun onActivityStarted(activity: Activity) = Unit
+    override fun onActivitySaveInstanceState(activity: Activity, outState: Bundle) = Unit
+
+    private const val UNDO_MS = 7_000L
+    private const val READ_MS = 2_500L
+    private const val READ_PER_LETTER_MS = 45L
+    private const val LONGEST_READ_MS = 8_000L
+    private const val WAIT_FOR_SCREEN_MS = 1_500L
+    private const val LIFT_MS = 180L
+    private const val MAX_WIDTH_DP = 560
+}

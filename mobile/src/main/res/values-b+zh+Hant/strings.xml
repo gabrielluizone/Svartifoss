@@ -187,7 +187,6 @@
     <string name="add_menu_lookup_failed">找不到此連結的名稱，請改為手動輸入。</string>
     <string name="add_menu_lookup_unsupported">此服務不提供名稱，請改為手動輸入。</string>
     <string name="add_menu_add">新增至選單</string>
-    <string name="add_menu_added">已將「%1$s」新增至選單</string>
     <string name="add_menu_already">「%1$s」已在選單中</string>
     <string name="add_menu_saved_title">已儲存的捷徑</string>
     <string name="add_menu_actions_title">選擇一個動作</string>
@@ -2132,7 +2131,6 @@
     <string name="playlist_shortcut_duplicated">已建立 %1$s</string>
     <string name="playlist_shortcut_share_title">分享串流捷徑</string>
     <string name="playlist_shortcut_share_failed">沒有可分享此捷徑的應用程式</string>
-    <string name="playlist_shortcut_deleted">已刪除 %1$s</string>
     <string name="playlist_shortcut_undo">復原</string>
 
     <string name="action_play_liked_songs_shuffled">喜歡的歌曲（隨機）</string>

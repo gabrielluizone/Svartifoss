@@ -182,7 +182,6 @@
     <string name="add_menu_lookup_failed">Fann ekki nafn fyrir þennan tengil. Skrifaðu eitt í staðinn.</string>
     <string name="add_menu_lookup_unsupported">Þessi þjónusta deilir ekki nöfnum. Skrifaðu eitt í staðinn.</string>
     <string name="add_menu_add">Bæta við valmynd</string>
-    <string name="add_menu_added">„%1$s“ bætt við valmyndina</string>
     <string name="add_menu_already">„%1$s“ er þegar í valmyndinni</string>
     <string name="add_menu_saved_title">Vistaðar flýtileiðir</string>
     <string name="add_menu_actions_title">Veldu aðgerð</string>
@@ -2089,7 +2088,6 @@
     <string name="playlist_shortcut_duplicated">%1$s búið til</string>
     <string name="playlist_shortcut_share_title">Deila streymisflýtileið</string>
     <string name="playlist_shortcut_share_failed">Ekkert app er tiltækt til að deila þessari flýtileið</string>
-    <string name="playlist_shortcut_deleted">%1$s eytt</string>
     <string name="playlist_shortcut_undo">Afturkalla</string>
 
     <string name="action_play_liked_songs_shuffled">Lög sem mér líkar við, stokkað</string>

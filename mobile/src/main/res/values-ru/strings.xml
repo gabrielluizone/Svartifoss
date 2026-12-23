@@ -177,7 +177,6 @@
     <string name="add_menu_lookup_failed">Не удалось найти название для этой ссылки. Введите его вручную.</string>
     <string name="add_menu_lookup_unsupported">Этот сервис не передаёт названия. Введите его вручную.</string>
     <string name="add_menu_add">Добавить в меню</string>
-    <string name="add_menu_added">«%1$s» добавлено в меню</string>
     <string name="add_menu_already">«%1$s» уже в меню</string>
     <string name="add_menu_saved_title">Сохранённые ярлыки</string>
     <string name="add_menu_actions_title">Выберите действие</string>
@@ -1478,7 +1477,6 @@
     <string name="playlist_shortcut_duplicated">%1$s создан</string>
     <string name="playlist_shortcut_share_title">Поделиться ярлыком стриминга</string>
     <string name="playlist_shortcut_share_failed">Нет приложения для отправки этого ярлыка</string>
-    <string name="playlist_shortcut_deleted">%1$s удалён</string>
     <string name="playlist_shortcut_undo">Отменить</string>
 
     <string name="action_play_liked_songs_shuffled">Понравившиеся песни, вперемешку</string>

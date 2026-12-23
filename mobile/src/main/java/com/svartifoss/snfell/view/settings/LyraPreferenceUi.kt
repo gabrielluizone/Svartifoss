@@ -18,7 +18,6 @@ import android.widget.ImageButton
 import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.TextView
-import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.DialogFragment
@@ -28,6 +27,7 @@ import androidx.preference.PreferenceFragmentCompat
 import androidx.preference.PreferenceManager
 import com.svartifoss.snfell.R
 import com.svartifoss.snfell.view.LyraAccent
+import com.svartifoss.snfell.view.Notice
 import com.svartifoss.snfell.view.applyLyraDialogStyling
 import com.svartifoss.snfell.view.mainactivity.MainActivity
 import com.matejdro.wearutils.preferences.compat.PreferenceFragmentCompatEx
@@ -178,7 +178,7 @@ internal fun Fragment.showLyraColorPickerDialog(
         // Android 13 shows its own confirmation for every copy, and adding a second one on top of
         // it is the platform's example of what not to do.
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {
-            Toast.makeText(ctx, R.string.color_picker_copied, Toast.LENGTH_SHORT).show()
+            Notice.done(ctx, R.string.color_picker_copied)
         }
     }
 

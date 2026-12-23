@@ -197,7 +197,6 @@ jako voda skrz kámen.
     <string name="add_menu_lookup_failed">Pro tento odkaz se nepodařilo najít název. Zadejte ho ručně.</string>
     <string name="add_menu_lookup_unsupported">Tato služba nesdílí názvy. Zadejte ho ručně.</string>
     <string name="add_menu_add">Přidat do nabídky</string>
-    <string name="add_menu_added">„%1$s“ přidáno do nabídky</string>
     <string name="add_menu_already">„%1$s“ je již v nabídce</string>
     <string name="add_menu_saved_title">Uložené zkratky</string>
     <string name="add_menu_actions_title">Vyberte akci</string>
@@ -2167,7 +2166,6 @@ Kdykoli Vibration Center zavibruje hodinkami, Svartifoss zobrazí vyskakovací o
     <string name="playlist_shortcut_duplicated">%1$s vytvořeno</string>
     <string name="playlist_shortcut_share_title">Sdílet streamovací zkratku</string>
     <string name="playlist_shortcut_share_failed">Pro sdílení této zkratky není dostupná žádná aplikace</string>
-    <string name="playlist_shortcut_deleted">%1$s odstraněno</string>
     <string name="playlist_shortcut_undo">Zpět</string>
 
     <string name="action_play_liked_songs_shuffled">Oblíbené skladby, náhodně</string>

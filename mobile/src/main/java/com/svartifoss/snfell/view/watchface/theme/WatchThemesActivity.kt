@@ -14,7 +14,6 @@ import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.PopupMenu
 import android.widget.TextView
-import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.activity.result.contract.ActivityResultContracts
@@ -24,6 +23,7 @@ import androidx.lifecycle.lifecycleScope
 import androidx.preference.PreferenceManager
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import com.svartifoss.snfell.view.Notice
 import kotlinx.coroutines.launch
 import com.google.android.material.button.MaterialButton
 import com.google.android.material.card.MaterialCardView
@@ -211,7 +211,7 @@ class WatchThemesActivity : AppCompatActivity() {
         val active = ThemeAppearance.resolve(defaultPrefs)
         if (active is AppearanceContext.BuiltIn && active.baseFace == face) return
         if (!repository.applyBuiltIn(defaultPrefs, face)) {
-            Toast.makeText(this, R.string.watch_theme_apply_error, Toast.LENGTH_LONG).show()
+            Notice.error(this, R.string.watch_theme_apply_error)
             return
         }
         val name = WatchThemeRepository.displayNameForFace(this, face)
@@ -222,7 +222,7 @@ class WatchThemesActivity : AppCompatActivity() {
         val active = ThemeAppearance.resolve(defaultPrefs) as? AppearanceContext.Custom
         if (active?.themeId == profile.id) return
         if (!repository.applyProfile(defaultPrefs, profile)) {
-            Toast.makeText(this, R.string.watch_theme_apply_error, Toast.LENGTH_LONG).show()
+            Notice.error(this, R.string.watch_theme_apply_error)
             return
         }
         afterActiveMutation(profile.name)
@@ -233,13 +233,12 @@ class WatchThemesActivity : AppCompatActivity() {
         refreshScreen()
         findViewById<View>(R.id.theme_list).announceForAccessibility(
                 getString(R.string.watch_theme_apply_success, name))
-        Toast.makeText(
-                this, getString(R.string.watch_theme_apply_success, name), Toast.LENGTH_SHORT).show()
+        Notice.done(this, getString(R.string.watch_theme_apply_success, name))
     }
 
     private fun showCreateDialog() {
         if (repository.profiles.size >= WatchThemeRepository.MAX_PROFILES) {
-            Toast.makeText(this, R.string.watch_theme_limit_reached, Toast.LENGTH_LONG).show()
+            Notice.error(this, R.string.watch_theme_limit_reached)
             return
         }
         val baseFace = ThemeAppearance.resolve(defaultPrefs).baseFace
@@ -260,10 +259,10 @@ class WatchThemesActivity : AppCompatActivity() {
                     // which now writes to this profile's isolated custom_active namespace.
                     finish()
                 } else {
-                    Toast.makeText(this, R.string.watch_theme_apply_error, Toast.LENGTH_LONG).show()
+                    Notice.error(this, R.string.watch_theme_apply_error)
                 }
             } catch (_: WatchThemeLimitReachedException) {
-                Toast.makeText(this, R.string.watch_theme_limit_reached, Toast.LENGTH_LONG).show()
+                Notice.error(this, R.string.watch_theme_limit_reached)
             }
         }
     }
@@ -332,7 +331,7 @@ class WatchThemesActivity : AppCompatActivity() {
             return
         }
         if (!repository.applyProfile(defaultPrefs, profile)) {
-            Toast.makeText(this, R.string.watch_theme_apply_error, Toast.LENGTH_LONG).show()
+            Notice.error(this, R.string.watch_theme_apply_error)
             return
         }
         afterActiveMutation(profile.name)
@@ -354,7 +353,7 @@ class WatchThemesActivity : AppCompatActivity() {
                 if (repository.applyProfile(defaultPrefs, renamed)) {
                     afterActiveMutation(renamed.name)
                 } else {
-                    Toast.makeText(this, R.string.watch_theme_apply_error, Toast.LENGTH_LONG).show()
+                    Notice.error(this, R.string.watch_theme_apply_error)
                 }
             } else {
                 refreshScreen()
@@ -366,12 +365,9 @@ class WatchThemesActivity : AppCompatActivity() {
         try {
             val copy = repository.duplicate(profile)
             refreshScreen()
-            Toast.makeText(
-                    this,
-                    getString(R.string.watch_theme_duplicated, copy.name),
-                    Toast.LENGTH_SHORT).show()
+            Notice.done(this, getString(R.string.watch_theme_duplicated, copy.name))
         } catch (_: WatchThemeLimitReachedException) {
-            Toast.makeText(this, R.string.watch_theme_limit_reached, Toast.LENGTH_LONG).show()
+            Notice.error(this, R.string.watch_theme_limit_reached)
         }
     }
 
@@ -379,12 +375,9 @@ class WatchThemesActivity : AppCompatActivity() {
         try {
             val copy = repository.duplicateBuiltIn(face, defaultPrefs)
             refreshScreen()
-            Toast.makeText(
-                    this,
-                    getString(R.string.watch_theme_duplicated, copy.name),
-                    Toast.LENGTH_SHORT).show()
+            Notice.done(this, getString(R.string.watch_theme_duplicated, copy.name))
         } catch (_: WatchThemeLimitReachedException) {
-            Toast.makeText(this, R.string.watch_theme_limit_reached, Toast.LENGTH_LONG).show()
+            Notice.error(this, R.string.watch_theme_limit_reached)
         }
     }
 
@@ -406,12 +399,12 @@ class WatchThemesActivity : AppCompatActivity() {
         val active = (ThemeAppearance.resolve(defaultPrefs) as? AppearanceContext.Custom)
                 ?.themeId == profile.id
         if (active && !repository.applyBuiltIn(defaultPrefs, profile.baseFace)) {
-            Toast.makeText(this, R.string.watch_theme_apply_error, Toast.LENGTH_LONG).show()
+            Notice.error(this, R.string.watch_theme_apply_error)
             return
         }
         repository.delete(profile)
         refreshScreen()
-        Toast.makeText(this, R.string.watch_theme_deleted, Toast.LENGTH_SHORT).show()
+        Notice.done(this, R.string.watch_theme_deleted)
         if (active) {
             setResult(RESULT_OK)
         }

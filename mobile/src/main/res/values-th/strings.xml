@@ -187,7 +187,6 @@
     <string name="add_menu_lookup_failed">ไม่พบชื่อสำหรับลิงก์นี้ พิมพ์ชื่อเองแทน</string>
     <string name="add_menu_lookup_unsupported">บริการนี้ไม่แชร์ชื่อ พิมพ์ชื่อเองแทน</string>
     <string name="add_menu_add">เพิ่มไปยังเมนู</string>
-    <string name="add_menu_added">เพิ่ม “%1$s” ไปยังเมนูแล้ว</string>
     <string name="add_menu_already">“%1$s” อยู่ในเมนูแล้ว</string>
     <string name="add_menu_saved_title">ทางลัดที่บันทึกไว้</string>
     <string name="add_menu_actions_title">เลือกการทำงาน</string>
@@ -2132,7 +2131,6 @@
     <string name="playlist_shortcut_duplicated">สร้าง %1$s แล้ว</string>
     <string name="playlist_shortcut_share_title">แชร์ทางลัดสตรีมมิง</string>
     <string name="playlist_shortcut_share_failed">ไม่มีแอปสำหรับแชร์ทางลัดนี้</string>
-    <string name="playlist_shortcut_deleted">ลบ %1$s แล้ว</string>
     <string name="playlist_shortcut_undo">เลิกทำ</string>
 
     <string name="action_play_liked_songs_shuffled">เพลงที่กดถูกใจ (สุ่ม)</string>

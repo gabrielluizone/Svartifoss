@@ -176,7 +176,6 @@
     <string name="add_menu_lookup_failed">Nu s-a găsit un nume pentru acest link. Introduceți unul în schimb.</string>
     <string name="add_menu_lookup_unsupported">Acest serviciu nu partajează nume. Introduceți unul în schimb.</string>
     <string name="add_menu_add">Adaugă în meniu</string>
-    <string name="add_menu_added">„%1$s” a fost adăugat în meniu</string>
     <string name="add_menu_already">„%1$s” este deja în meniu</string>
     <string name="add_menu_saved_title">Scurtături salvate</string>
     <string name="add_menu_actions_title">Alegeți o acțiune</string>
@@ -1474,7 +1473,6 @@
     <string name="playlist_shortcut_duplicated">%1$s creat</string>
     <string name="playlist_shortcut_share_title">Partajează scurtătura de streaming</string>
     <string name="playlist_shortcut_share_failed">Nicio aplicație disponibilă pentru a partaja această scurtătură</string>
-    <string name="playlist_shortcut_deleted">%1$s șters</string>
     <string name="playlist_shortcut_undo">Anulează</string>
 
     <string name="action_play_liked_songs_shuffled">Melodii apreciate, aleatoriu</string>

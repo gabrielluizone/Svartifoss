@@ -188,7 +188,6 @@
     <string name="add_menu_lookup_failed">Tälle linkille ei löytynyt nimeä. Kirjoita nimi itse.</string>
     <string name="add_menu_lookup_unsupported">Tämä palvelu ei jaa nimiä. Kirjoita nimi itse.</string>
     <string name="add_menu_add">Lisää valikkoon</string>
-    <string name="add_menu_added">”%1$s” lisätty valikkoon</string>
     <string name="add_menu_already">”%1$s” on jo valikossa</string>
     <string name="add_menu_saved_title">Tallennetut pikavalinnat</string>
     <string name="add_menu_actions_title">Valitse toiminto</string>
@@ -2136,7 +2135,6 @@
     <string name="playlist_shortcut_duplicated">%1$s luotu</string>
     <string name="playlist_shortcut_share_title">Jaa suoratoiston pikavalinta</string>
     <string name="playlist_shortcut_share_failed">Tämän pikavalinnan jakamiseen ei ole sovellusta</string>
-    <string name="playlist_shortcut_deleted">%1$s poistettu</string>
     <string name="playlist_shortcut_undo">Kumoa</string>
 
     <string name="action_play_liked_songs_shuffled">Tykätyt kappaleet, satunnaisesti</string>

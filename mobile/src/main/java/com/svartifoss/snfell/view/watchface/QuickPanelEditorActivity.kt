@@ -19,7 +19,6 @@ import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.PopupMenu
 import android.widget.TextView
-import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
@@ -38,7 +37,6 @@ import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.google.android.material.button.MaterialButton
 import com.google.android.material.chip.Chip
 import com.google.android.material.chip.ChipGroup
-import com.google.android.material.snackbar.Snackbar
 import com.google.android.material.switchmaterial.SwitchMaterial
 import com.h6ah4i.android.widget.advrecyclerview.animator.DraggableItemAnimator
 import com.h6ah4i.android.widget.advrecyclerview.draggable.DraggableItemAdapter
@@ -66,6 +64,7 @@ import com.svartifoss.snfell.config.ActionConfig
 import com.svartifoss.snfell.config.CustomIconStorage
 import com.svartifoss.snfell.di.GlobalConfig
 import com.svartifoss.snfell.view.LyraAccent
+import com.svartifoss.snfell.view.Notice
 import com.svartifoss.snfell.view.applyLyraDialogStyling
 import com.svartifoss.snfell.view.buttonconfig.ActionPickerActivity
 import com.svartifoss.snfell.view.buttonconfig.ActionPickerSurface
@@ -663,7 +662,7 @@ class QuickPanelEditorActivity : AppCompatActivity(),
     private fun showAddSheet() {
         val missing = QuickPanelStack.missingTypes(blocks)
         if (missing.isEmpty()) {
-            Toast.makeText(this, R.string.quick_panel_editor_nothing_to_add, Toast.LENGTH_SHORT).show()
+            Notice.info(this, R.string.quick_panel_editor_nothing_to_add)
             return
         }
         val view = layoutInflater.inflate(R.layout.sheet_quick_panel_block, null)
@@ -706,22 +705,17 @@ class QuickPanelEditorActivity : AppCompatActivity(),
         val index = blocks.indexOfFirst { it.type == type }
         if (index < 0) return
         if (blocks.size <= 1) {
-            Toast.makeText(this, R.string.quick_panel_editor_last_block, Toast.LENGTH_SHORT).show()
+            Notice.info(this, R.string.quick_panel_editor_last_block)
             return
         }
         val removed = blocks[index]
         blocks = QuickPanelStack.remove(blocks, index).toMutableList()
         persist()
-        Snackbar.make(
-                recycler,
-                getString(R.string.quick_panel_editor_removed, getString(titleOf(type))),
-                Snackbar.LENGTH_LONG)
-                .setAction(R.string.quick_panel_editor_undo) {
+        Notice.done(this, getString(R.string.quick_panel_editor_removed, getString(titleOf(type))),
+                action = Notice.Action(R.string.quick_panel_editor_undo) {
                     blocks = ArrayList(blocks).also { it.add(index.coerceAtMost(it.size), removed) }
                     persist()
-                }
-                .setActionTextColor(LyraAccent.contrastSafe(this, accent))
-                .show()
+                })
     }
 
     private fun showMoreMenu(anchor: View) {

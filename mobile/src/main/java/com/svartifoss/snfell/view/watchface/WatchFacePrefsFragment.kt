@@ -21,7 +21,6 @@ import android.widget.ImageButton
 import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
-import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.annotation.StringRes
 import androidx.appcompat.app.AlertDialog
@@ -45,6 +44,7 @@ import com.google.android.material.switchmaterial.SwitchMaterial
 import com.google.android.material.textfield.TextInputEditText
 import com.google.android.material.textfield.TextInputLayout
 import com.svartifoss.snfell.R
+import com.svartifoss.snfell.view.Notice
 import timber.log.Timber
 import com.google.android.gms.wearable.Wearable
 import com.svartifoss.snfell.common.TransportRow
@@ -4006,13 +4006,10 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
                 Preference.OnPreferenceChangeListener { _, candidate ->
                     val valid = candidate.toString().toIntOrNull() in range
                     if (!valid) {
-                        Toast.makeText(
-                                requireContext(),
-                                getString(
+                        Notice.error(requireContext(), getString(
                                         R.string.setting_numeric_range_error,
                                         range.first,
-                                        range.last),
-                                Toast.LENGTH_SHORT).show()
+                                        range.last))
                     }
                     valid
                 }
@@ -5304,8 +5301,7 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
             // A watch-paired phone without any documents provider is unusual but not impossible,
             // and an unhandled crash here would take down the settings screen.
             Timber.w(e, "No document picker is available for the font import")
-            Toast.makeText(requireContext(), R.string.user_font_error_unreadable,
-                    Toast.LENGTH_LONG).show()
+            Notice.error(requireContext(), R.string.user_font_error_unreadable)
         }
     }
 
@@ -5325,25 +5321,19 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
             }
             when (result) {
                 is UserFontStore.ImportResult.Imported -> {
-                    Toast.makeText(context,
-                            getString(R.string.user_font_imported, result.displayName),
-                            Toast.LENGTH_LONG).show()
+                    Notice.done(context, getString(R.string.user_font_imported, result.displayName))
                     // Rebuild the lists first: applyImportedFontTo selects an entry, and it has to
                     // be one the picker already carries.
                     refreshFontPickers()
                     pendingUserFontTarget?.let(::applyImportedFontTo)
                 }
-                is UserFontStore.ImportResult.TooLarge -> Toast.makeText(context,
-                        getString(R.string.user_font_error_too_large,
+                is UserFontStore.ImportResult.TooLarge -> Notice.error(context, getString(R.string.user_font_error_too_large,
                                 android.text.format.Formatter.formatShortFileSize(
                                         context, result.byteCount),
                                 android.text.format.Formatter.formatShortFileSize(
-                                        context, UserFontContract.MAX_FONT_BYTES.toLong())),
-                        Toast.LENGTH_LONG).show()
-                UserFontStore.ImportResult.NotAFont -> Toast.makeText(context,
-                        R.string.user_font_error_not_a_font, Toast.LENGTH_LONG).show()
-                UserFontStore.ImportResult.Unreadable -> Toast.makeText(context,
-                        R.string.user_font_error_unreadable, Toast.LENGTH_LONG).show()
+                                        context, UserFontContract.MAX_FONT_BYTES.toLong())))
+                UserFontStore.ImportResult.NotAFont -> Notice.error(context, R.string.user_font_error_not_a_font)
+                UserFontStore.ImportResult.Unreadable -> Notice.error(context, R.string.user_font_error_unreadable)
             }
             // Cleared on every path, success included: a target left behind would apply the next
             // import to a picker the person had since moved on from.
@@ -5356,7 +5346,7 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
         lifecycleScope.launch {
             withContext(Dispatchers.IO) { UserFontStore.clear(context) }
             if (!isAdded) return@launch
-            Toast.makeText(context, R.string.user_font_removed, Toast.LENGTH_SHORT).show()
+            Notice.done(context, R.string.user_font_removed)
             refreshFontPickers()
         }
     }
@@ -5430,20 +5420,17 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
                     uri, Intent.FLAG_GRANT_READ_URI_PERMISSION)
         } catch (e: SecurityException) {
             Timber.w(e, "Could not take a lasting grant on the picked artwork")
-            Toast.makeText(context, R.string.custom_album_art_error, Toast.LENGTH_LONG).show()
+            Notice.error(context, R.string.custom_album_art_error)
             return
         }
         PreferenceManager.getDefaultSharedPreferences(context.applicationContext).edit()
                 .putString(key, uri.toString())
                 .apply()
-        Toast.makeText(
-                context,
-                if (key == MiscPreferences.CUSTOM_ALBUM_ART_FOLDER.key) {
+        Notice.done(context, if (key == MiscPreferences.CUSTOM_ALBUM_ART_FOLDER.key) {
                     R.string.custom_album_art_folder_set
                 } else {
                     R.string.custom_album_art_image_set
-                },
-                Toast.LENGTH_SHORT).show()
+                })
         refreshCustomArtworkRows()
         notifyPreviewInteraction(MiscPreferences.WEAR_ALBUM_ART_SOURCE.key, null)
     }
@@ -5541,8 +5528,7 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
                             .setNegativeButton(android.R.string.cancel, null)
                             .setPositiveButton(R.string.reset_appearance_confirm_button) { _, _ ->
                                 resetCurrentFaceAppearance()
-                                Toast.makeText(requireContext(),
-                                        R.string.reset_appearance_done, Toast.LENGTH_SHORT).show()
+                                Notice.done(requireContext(), R.string.reset_appearance_done)
                             }
                             .show()
                             .tintLyraButtons()

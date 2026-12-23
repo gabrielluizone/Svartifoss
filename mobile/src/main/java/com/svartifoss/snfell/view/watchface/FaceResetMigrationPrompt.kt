@@ -8,11 +8,11 @@ import android.net.Uri
 import android.os.Handler
 import android.os.Looper
 import android.provider.Settings
-import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
 import androidx.preference.PreferenceManager
 import com.svartifoss.snfell.R
 import com.svartifoss.snfell.view.LyraAccent
+import com.svartifoss.snfell.view.Notice
 import com.svartifoss.snfell.view.applyLyraDialogStyling
 import timber.log.Timber
 
@@ -78,7 +78,7 @@ object FaceResetMigrationPrompt {
                 }
                 .setPositiveButton(R.string.face_reset_migration_reset_button) { _, _ ->
                     WatchFacePrefsFragment.resetAllFaces(activity, prefs)
-                    Toast.makeText(activity, R.string.reset_all_faces_done, Toast.LENGTH_SHORT).show()
+                    Notice.done(activity, R.string.reset_all_faces_done)
                 }
                 .show()
 

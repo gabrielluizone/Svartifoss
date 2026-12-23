@@ -617,7 +617,6 @@
     <string name="add_menu_lookup_failed">ఈ లింక్‌కు పేరు కనుగొనబడలేదు. బదులుగా ఒకటి టైప్ చేయండి.</string>
     <string name="add_menu_lookup_unsupported">ఈ సేవ పేర్లను షేర్ చేయదు. బదులుగా ఒకటి టైప్ చేయండి.</string>
     <string name="add_menu_add">మెనూకి జోడించు</string>
-    <string name="add_menu_added">“%1$s” మెనూకి జోడించబడింది</string>
     <string name="add_menu_already">“%1$s” ఇప్పటికే మెనూలో ఉంది</string>
     <string name="add_menu_saved_title">సేవ్ చేసిన shortcuts</string>
     <string name="add_menu_actions_title">ఒక చర్యను ఎంచుకోండి</string>
@@ -2106,7 +2105,6 @@
     <string name="playlist_shortcut_duplicated">%1$s సృష్టించబడింది</string>
     <string name="playlist_shortcut_share_title">స్ట్రీమింగ్ షార్ట్‌కట్‌ను షేర్ చేయండి</string>
     <string name="playlist_shortcut_share_failed">ఈ షార్ట్‌కట్‌ను షేర్ చేయడానికి యాప్ అందుబాటులో లేదు</string>
-    <string name="playlist_shortcut_deleted">%1$s తొలగించబడింది</string>
     <string name="playlist_shortcut_undo">రద్దు చేయండి</string>
     <string name="action_play_liked_songs_shuffled">లైక్ చేసిన పాటలు, షఫుల్</string>
     <string name="action_search_history">శోధన చరిత్ర</string>

@@ -341,4 +341,8 @@
         <item name="cornerSize">50%</item>
     </style>
 
+    <style name="NoticeAnimation">
+        <item name="android:windowEnterAnimation">@anim/notice_in</item>
+        <item name="android:windowExitAnimation">@anim/notice_out</item>
+    </style>
 </resources>

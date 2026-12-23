@@ -7,12 +7,12 @@ import android.view.View
 import android.widget.ImageButton
 import android.widget.LinearLayout
 import android.widget.TextView
-import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
 import com.google.android.material.button.MaterialButton
 import com.svartifoss.snfell.R
+import com.svartifoss.snfell.view.Notice
 import com.svartifoss.snfell.view.settings.PhoneTheme
 import com.svartifoss.snfell.view.LyraAccent
 import com.svartifoss.snfell.view.MusicLoadingBarsView
@@ -209,10 +209,7 @@ class CommunityThemeSubmissionsActivity : AppCompatActivity() {
         lifecycleScope.launch {
             when (val result = submissions.withdraw(record.id)) {
                 CommunityThemeWithdrawalResult.Requested -> {
-                    Toast.makeText(
-                            this@CommunityThemeSubmissionsActivity,
-                            R.string.community_theme_submissions_remove_requested,
-                            Toast.LENGTH_LONG).show()
+                    Notice.done(this@CommunityThemeSubmissionsActivity, R.string.community_theme_submissions_remove_requested)
                     load()
                 }
                 CommunityThemeWithdrawalResult.SignedOut -> {

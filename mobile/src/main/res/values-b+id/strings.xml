@@ -174,7 +174,6 @@
     <string name="add_menu_lookup_failed">Tidak dapat menemukan nama untuk tautan ini. Ketik nama secara manual.</string>
     <string name="add_menu_lookup_unsupported">Layanan ini tidak membagikan nama. Ketik nama secara manual.</string>
     <string name="add_menu_add">Tambahkan ke menu</string>
-    <string name="add_menu_added">“%1$s” ditambahkan ke menu</string>
     <string name="add_menu_already">“%1$s” sudah ada di menu</string>
     <string name="add_menu_saved_title">Pintasan tersimpan</string>
     <string name="add_menu_actions_title">Pilih aksi</string>
@@ -1466,7 +1465,6 @@
     <string name="playlist_shortcut_duplicated">%1$s dibuat</string>
     <string name="playlist_shortcut_share_title">Bagikan pintasan streaming</string>
     <string name="playlist_shortcut_share_failed">Tidak ada aplikasi yang tersedia untuk membagikan pintasan ini</string>
-    <string name="playlist_shortcut_deleted">%1$s dihapus</string>
     <string name="playlist_shortcut_undo">Batalkan</string>
 
     <string name="action_play_liked_songs_shuffled">Lagu yang disukai, acak</string>

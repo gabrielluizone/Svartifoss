@@ -256,7 +256,6 @@
     <string name="add_menu_lookup_failed">Couldn’t find a name for this link. Type one instead.</string>
     <string name="add_menu_lookup_unsupported">This service doesn’t share names. Type one instead.</string>
     <string name="add_menu_add">Add to menu</string>
-    <string name="add_menu_added">Added “%1$s” to the menu</string>
     <string name="add_menu_already">“%1$s” is already in the menu</string>
     <string name="add_menu_saved_title">Saved shortcuts</string>
     <string name="add_menu_actions_title">Choose an action</string>
@@ -266,8 +265,10 @@
     <string name="add_link_subtitle">Paste a playlist, album or track link. You can use it now and find it later in Saved shortcuts.</string>
     <string name="add_link_use">Use this link</string>
     <string name="add_menu_in_menu">In menu</string>
+    <string name="shortcut_added_to_menu">Added to watch menu</string>
+    <string name="shortcut_removed_from_menu">Removed from watch menu</string>
+    <string name="shortcut_deleted">Shortcut deleted</string>
     <string name="add_menu_remove">Remove from watch menu</string>
-    <string name="add_menu_removed">Removed “%1$s” from the menu</string>
     <string name="shortcut_name_change">Change name</string>
     <string name="shortcut_show_in_menu">Show in watch menu</string>
     <string name="shortcut_play_choice_short">Play or Shuffle is chosen on the watch</string>
@@ -2996,7 +2997,6 @@
     <string name="playlist_shortcut_duplicated">%1$s created</string>
     <string name="playlist_shortcut_share_title">Share streaming shortcut</string>
     <string name="playlist_shortcut_share_failed">No app is available to share this shortcut</string>
-    <string name="playlist_shortcut_deleted">%1$s deleted</string>
     <string name="playlist_shortcut_undo">Undo</string>
 
     <string name="action_play_liked_songs_shuffled">Liked Music, shuffled</string>

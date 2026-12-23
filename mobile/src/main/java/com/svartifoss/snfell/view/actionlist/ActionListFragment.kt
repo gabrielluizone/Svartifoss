@@ -28,7 +28,6 @@ import androidx.preference.PreferenceManager
 import androidx.recyclerview.widget.DividerItemDecoration
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
-import com.google.android.material.snackbar.Snackbar
 import com.h6ah4i.android.widget.advrecyclerview.animator.DraggableItemAnimator
 import com.h6ah4i.android.widget.advrecyclerview.draggable.DraggableItemAdapter
 import com.h6ah4i.android.widget.advrecyclerview.draggable.ItemDraggableRange
@@ -57,6 +56,7 @@ import com.svartifoss.snfell.di.LocalActivityConfig
 import com.svartifoss.snfell.music.PlaylistShortcut
 import com.svartifoss.snfell.music.PlaylistShortcutStorage
 import com.svartifoss.snfell.util.IdentifiedItem
+import com.svartifoss.snfell.view.Notice
 import com.svartifoss.snfell.view.showRoundCover
 import com.svartifoss.snfell.view.watchface.QuickPanelEditorActivity
 import dagger.android.support.AndroidSupportInjection
@@ -216,11 +216,12 @@ class ActionListFragment : Fragment(), RecyclerViewDragDropManager.OnItemDragEve
         val raw = Preferences.getString(PreferenceManager.getDefaultSharedPreferences(requireContext()),
                 MiscPreferences.WEAR_QUICK_PANEL_BLOCKS)
         if (QuickPanelStack.resolve(raw).any { it.type == QuickPanelBlockType.FAVORITES }) return
-        actionsSnackbar(getString(R.string.actions_favorites_hint), Snackbar.LENGTH_LONG)
-                .setAction(R.string.quick_panel_editor_add_block) {
-                    if (!isAdded) return@setAction
-                    startActivity(QuickPanelEditorActivity.createIntent(requireContext(), showBlocks = true))
-                }.show()
+        Notice.info(requireContext(), getString(R.string.actions_favorites_hint),
+                action = Notice.Action(R.string.quick_panel_editor_add_block) {
+                    if (isAdded) {
+                        startActivity(QuickPanelEditorActivity.createIntent(requireContext(), showBlocks = true))
+                    }
+                })
     }
 
     private fun buzz() {
@@ -486,8 +487,7 @@ class ActionListFragment : Fragment(), RecyclerViewDragDropManager.OnItemDragEve
             }
             if (newAction is PlayPlaylistShortcutAction &&
                     ShortcutMenuPlanner.isInMenu(otherLinks, newAction.link)) {
-                actionsSnackbar(getString(R.string.add_menu_already, newAction.title),
-                        Snackbar.LENGTH_SHORT).show()
+                Notice.info(requireContext(), getString(R.string.add_menu_already, newAction.title))
             } else if (lastEditedActionPosition < 0) {
                 viewModel.addAction(newAction)
                 binding.recycler.scrollToPosition(viewModel.actions.value.orEmpty().lastIndex)

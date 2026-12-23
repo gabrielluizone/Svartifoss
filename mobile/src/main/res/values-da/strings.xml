@@ -188,7 +188,6 @@
     <string name="add_menu_lookup_failed">Kunne ikke finde et navn til dette link. Skriv et i stedet.</string>
     <string name="add_menu_lookup_unsupported">Denne tjeneste deler ikke navne. Skriv et i stedet.</string>
     <string name="add_menu_add">Føj til menu</string>
-    <string name="add_menu_added">“%1$s” føjet til menuen</string>
     <string name="add_menu_already">“%1$s” er allerede i menuen</string>
     <string name="add_menu_saved_title">Gemte genveje</string>
     <string name="add_menu_actions_title">Vælg en handling</string>
@@ -2136,7 +2135,6 @@
     <string name="playlist_shortcut_duplicated">%1$s oprettet</string>
     <string name="playlist_shortcut_share_title">Del streaminggenvej</string>
     <string name="playlist_shortcut_share_failed">Ingen app er tilgængelig til at dele denne genvej</string>
-    <string name="playlist_shortcut_deleted">%1$s slettet</string>
     <string name="playlist_shortcut_undo">Fortryd</string>
 
     <string name="action_play_liked_songs_shuffled">Likede sange, blandet</string>

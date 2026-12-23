@@ -190,7 +190,6 @@
     <string name="add_menu_lookup_failed">Не вдалося знайти назву для цього посилання. Введіть її самостійно.</string>
     <string name="add_menu_lookup_unsupported">Цей сервіс не передає назви. Введіть її самостійно.</string>
     <string name="add_menu_add">Додати до меню</string>
-    <string name="add_menu_added">«%1$s» додано до меню</string>
     <string name="add_menu_already">«%1$s» вже в меню</string>
     <string name="add_menu_saved_title">Збережені ярлики</string>
     <string name="add_menu_actions_title">Виберіть дію</string>
@@ -2144,7 +2143,6 @@
     <string name="playlist_shortcut_duplicated">%1$s створено</string>
     <string name="playlist_shortcut_share_title">Поділитися ярликом стримінгу</string>
     <string name="playlist_shortcut_share_failed">Немає програми, яка може поділитися цим ярликом</string>
-    <string name="playlist_shortcut_deleted">%1$s видалено</string>
     <string name="playlist_shortcut_undo">Скасувати</string>
 
     <string name="action_play_liked_songs_shuffled">Вподобані пісні, у випадковому порядку</string>

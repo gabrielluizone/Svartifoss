@@ -175,7 +175,6 @@
     <string name="add_menu_lookup_failed">Geen naam gevonden voor deze link. Typ er zelf een.</string>
     <string name="add_menu_lookup_unsupported">Deze dienst deelt geen namen. Typ er zelf een.</string>
     <string name="add_menu_add">Toevoegen aan menu</string>
-    <string name="add_menu_added">“%1$s” toegevoegd aan het menu</string>
     <string name="add_menu_already">“%1$s” staat al in het menu</string>
     <string name="add_menu_saved_title">Opgeslagen snelkoppelingen</string>
     <string name="add_menu_actions_title">Kies een actie</string>
@@ -1475,7 +1474,6 @@
     <string name="playlist_shortcut_duplicated">%1$s gemaakt</string>
     <string name="playlist_shortcut_share_title">Streamingsnelkoppeling delen</string>
     <string name="playlist_shortcut_share_failed">Geen app beschikbaar om deze snelkoppeling te delen</string>
-    <string name="playlist_shortcut_deleted">%1$s verwijderd</string>
     <string name="playlist_shortcut_undo">Ongedaan maken</string>
 
     <string name="action_play_liked_songs_shuffled">Leuk gevonden nummers, willekeurig</string>

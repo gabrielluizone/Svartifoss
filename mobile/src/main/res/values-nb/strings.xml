@@ -195,7 +195,6 @@ som vann over stein.
     <string name="add_menu_lookup_failed">Fant ikke noe navn for denne lenken. Skriv inn ett i stedet.</string>
     <string name="add_menu_lookup_unsupported">Denne tjenesten deler ikke navn. Skriv inn ett i stedet.</string>
     <string name="add_menu_add">Legg til i menyen</string>
-    <string name="add_menu_added">«%1$s» lagt til i menyen</string>
     <string name="add_menu_already">«%1$s» er allerede i menyen</string>
     <string name="add_menu_saved_title">Lagrede snarveier</string>
     <string name="add_menu_actions_title">Velg en handling</string>
@@ -2159,7 +2158,6 @@ Når Vibration Center får klokken til å vibrere, viser Svartifoss en popup med
     <string name="playlist_shortcut_duplicated">%1$s opprettet</string>
     <string name="playlist_shortcut_share_title">Del strømmesnarvei</string>
     <string name="playlist_shortcut_share_failed">Ingen app er tilgjengelig for å dele denne snarveien</string>
-    <string name="playlist_shortcut_deleted">%1$s slettet</string>
     <string name="playlist_shortcut_undo">Angre</string>
 
     <string name="action_play_liked_songs_shuffled">Likte sanger, tilfeldig</string>

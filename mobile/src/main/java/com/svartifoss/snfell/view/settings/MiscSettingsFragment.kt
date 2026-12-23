@@ -17,7 +17,6 @@ import android.provider.Settings
 import android.view.LayoutInflater
 import android.view.View
 import android.widget.ImageView
-import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
@@ -59,6 +58,7 @@ import com.svartifoss.snfell.music.YouTubeThumbnailFetcher
 import com.svartifoss.snfell.di.GlobalConfig
 import com.svartifoss.snfell.util.WearableAvailability
 import com.svartifoss.snfell.util.launchWithPlayServicesErrorHandling
+import com.svartifoss.snfell.view.Notice
 import com.svartifoss.snfell.view.TitledActivity
 import com.svartifoss.snfell.view.applyLyraDialogStyling
 import com.svartifoss.snfell.view.settings.dev.buildAppearanceResolutionReport
@@ -149,12 +149,8 @@ class MiscSettingsFragment : PreferenceFragmentCompatEx() {
     ) { granted ->
         refreshQueueArtworkSummary()
         val context = context ?: return@registerForActivityResult
-        Toast.makeText(
-                context,
-                if (granted) R.string.setting_queue_local_artwork_granted
-                else R.string.setting_queue_local_artwork_denied,
-                Toast.LENGTH_LONG
-        ).show()
+        Notice.info(context, if (granted) R.string.setting_queue_local_artwork_granted
+                else R.string.setting_queue_local_artwork_denied)
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -335,11 +331,7 @@ class MiscSettingsFragment : PreferenceFragmentCompatEx() {
                     // and WatchPreferenceSyncCoordinator picks the change up from there and pushes
                     // it - nothing here needs to talk to the watch itself.
                     AppLanguage.apply(newValue as String)
-                    Toast.makeText(
-                            requireContext(),
-                            R.string.language_change_watch_notice,
-                            Toast.LENGTH_LONG
-                    ).show()
+                    Notice.info(requireContext(), R.string.language_change_watch_notice)
                     true
                 }
         }
@@ -405,9 +397,7 @@ class MiscSettingsFragment : PreferenceFragmentCompatEx() {
                     Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
                     Uri.fromParts("package", requireContext().packageName, null)))
         } catch (_: ActivityNotFoundException) {
-            Toast.makeText(requireContext(),
-                    R.string.setting_notification_access_unavailable,
-                    Toast.LENGTH_LONG).show()
+            Notice.error(requireContext(), R.string.setting_notification_access_unavailable)
         }
     }
 
@@ -444,17 +434,9 @@ class MiscSettingsFragment : PreferenceFragmentCompatEx() {
                 try {
                     startActivity(Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS))
                 } catch (_: ActivityNotFoundException) {
-                    Toast.makeText(
-                            requireContext(),
-                            R.string.setting_notification_access_unavailable,
-                            Toast.LENGTH_LONG
-                    ).show()
+                    Notice.error(requireContext(), R.string.setting_notification_access_unavailable)
                 } catch (_: SecurityException) {
-                    Toast.makeText(
-                            requireContext(),
-                            R.string.setting_notification_access_unavailable,
-                            Toast.LENGTH_LONG
-                    ).show()
+                    Notice.error(requireContext(), R.string.setting_notification_access_unavailable)
                 }
                 true
             }
@@ -496,11 +478,7 @@ class MiscSettingsFragment : PreferenceFragmentCompatEx() {
                 try {
                     startActivity(intent)
                 } catch (_: ActivityNotFoundException) {
-                    Toast.makeText(
-                            requireContext(),
-                            R.string.setting_notification_access_unavailable,
-                            Toast.LENGTH_LONG
-                    ).show()
+                    Notice.error(requireContext(), R.string.setting_notification_access_unavailable)
                 }
                 true
             }
@@ -829,7 +807,7 @@ class MiscSettingsFragment : PreferenceFragmentCompatEx() {
                     requireContext(), preferenceManager.sharedPreferences!!, JSONObject(text))
         } catch (e: Exception) {
             Timber.e(e, "Config import failed")
-            Toast.makeText(requireContext(), R.string.import_config_failed, Toast.LENGTH_LONG).show()
+            Notice.error(requireContext(), R.string.import_config_failed)
             return
         }
 
@@ -990,11 +968,7 @@ class MiscSettingsFragment : PreferenceFragmentCompatEx() {
             val clipboard = requireContext()
                     .getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
             clipboard.setPrimaryClip(ClipData.newPlainText(address, address))
-            Toast.makeText(
-                    requireContext(),
-                    R.string.contact_developer_no_client,
-                    Toast.LENGTH_LONG
-            ).show()
+            Notice.info(requireContext(), R.string.contact_developer_no_client)
         }
     }
 
@@ -1122,25 +1096,17 @@ class MiscSettingsFragment : PreferenceFragmentCompatEx() {
             val bytes = json.toString(2).toByteArray(Charsets.UTF_8)
             context.contentResolver.openOutputStream(uri)?.use { it.write(bytes) }
                     ?: throw IOException("Could not open output stream")
-            Toast.makeText(
-                    context,
-                    getString(
+            Notice.done(context, getString(
                             R.string.dev_export_defaults_done,
-                            Formatter.formatShortFileSize(context, bytes.size.toLong())),
-                    Toast.LENGTH_LONG
-            ).show()
+                            Formatter.formatShortFileSize(context, bytes.size.toLong())))
         } catch (e: Exception) {
             Timber.e(e, "Default config export failed")
             val reason = e.message
-            Toast.makeText(
-                    context,
-                    if (reason.isNullOrBlank()) {
+            Notice.error(context, if (reason.isNullOrBlank()) {
                         getString(R.string.export_config_failed)
                     } else {
                         getString(R.string.export_config_failed_detail, reason)
-                    },
-                    Toast.LENGTH_LONG
-            ).show()
+                    })
         }
     }
 
@@ -1149,7 +1115,7 @@ class MiscSettingsFragment : PreferenceFragmentCompatEx() {
         versionClickCount = 0
         preferenceManager.sharedPreferences?.edit()?.putBoolean(PREF_DEV_MODE, false)?.apply()
         updateDevModeVisibility()
-        Toast.makeText(requireContext(), R.string.dev_mode_disabled, Toast.LENGTH_LONG).show()
+        Notice.done(requireContext(), R.string.dev_mode_disabled)
     }
 
     private fun buildShortBuildSummary(): String {
@@ -1194,13 +1160,13 @@ class MiscSettingsFragment : PreferenceFragmentCompatEx() {
     private fun copyDebugInfoToClipboard() {
         val clipboard = requireContext().getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
         clipboard.setPrimaryClip(ClipData.newPlainText("Svartifoss debug info", buildFullDebugInfo().trim()))
-        Toast.makeText(requireContext(), R.string.dev_copy_debug_info_done, Toast.LENGTH_SHORT).show()
+        Notice.done(requireContext(), R.string.dev_copy_debug_info_done)
     }
 
     private fun forceSyncWatchSettings() {
         lifecycleScope.launchWithPlayServicesErrorHandling(requireContext().applicationContext) {
             (requireContext().applicationContext as WearMusicCenter).syncWatchPreferences()
-            Toast.makeText(requireContext(), R.string.dev_sync_watch_done, Toast.LENGTH_SHORT).show()
+            Notice.done(requireContext(), R.string.dev_sync_watch_done)
         }
     }
 
@@ -1218,15 +1184,11 @@ class MiscSettingsFragment : PreferenceFragmentCompatEx() {
                 devModeEnabled = true
                 preferenceManager.sharedPreferences?.edit()?.putBoolean(PREF_DEV_MODE, true)?.apply()
                 updateDevModeVisibility()
-                Toast.makeText(requireContext(), R.string.dev_mode_unlocked, Toast.LENGTH_LONG).show()
+                Notice.done(requireContext(), R.string.dev_mode_unlocked)
                 versionClickCount = 0
             }
             remaining <= 3 -> {
-                Toast.makeText(
-                    requireContext(),
-                    getString(R.string.dev_mode_clicks_remaining, remaining),
-                    Toast.LENGTH_SHORT
-                ).show()
+                Notice.info(requireContext(), getString(R.string.dev_mode_clicks_remaining, remaining))
             }
         }
     }

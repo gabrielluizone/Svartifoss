@@ -617,7 +617,6 @@
     <string name="add_menu_lookup_failed">இந்த இணைப்புக்கு பெயர் கிடைக்கவில்லை. அதற்குப் பதிலாக ஒன்றை தட்டச்சு செய்யவும்.</string>
     <string name="add_menu_lookup_unsupported">இந்த சேவை பெயர்களைப் பகிரவில்லை. அதற்குப் பதிலாக ஒன்றை தட்டச்சு செய்யவும்.</string>
     <string name="add_menu_add">மெனுவில் சேர்</string>
-    <string name="add_menu_added">“%1$s” மெனுவில் சேர்க்கப்பட்டது</string>
     <string name="add_menu_already">“%1$s” ஏற்கெனவே மெனுவில் உள்ளது</string>
     <string name="add_menu_saved_title">சேமித்த shortcut-கள்</string>
     <string name="add_menu_actions_title">ஒரு செயலைத் தேர்ந்தெடுக்கவும்</string>
@@ -2106,7 +2105,6 @@
     <string name="playlist_shortcut_duplicated">%1$s உருவாக்கப்பட்டது</string>
     <string name="playlist_shortcut_share_title">Streaming shortcut-ஐப் பகிர்</string>
     <string name="playlist_shortcut_share_failed">இந்த shortcut-ஐ பகிர எந்த app-மும் இல்லை</string>
-    <string name="playlist_shortcut_deleted">%1$s நீக்கப்பட்டது</string>
     <string name="playlist_shortcut_undo">செயல்தவிர்</string>
     <string name="action_play_liked_songs_shuffled">விரும்பிய பாடல்கள், shuffle</string>
     <string name="action_search_history">தேடல் வரலாறு</string>

@@ -195,7 +195,6 @@ mint a víz a köveken.
     <string name="add_menu_lookup_failed">Nem található név ehhez a hivatkozáshoz. Írjon be egyet helyette.</string>
     <string name="add_menu_lookup_unsupported">Ez a szolgáltatás nem oszt meg neveket. Írjon be egyet helyette.</string>
     <string name="add_menu_add">Hozzáadás a menühöz</string>
-    <string name="add_menu_added">„%1$s” hozzáadva a menühöz</string>
     <string name="add_menu_already">„%1$s” már szerepel a menüben</string>
     <string name="add_menu_saved_title">Mentett parancsikonok</string>
     <string name="add_menu_actions_title">Válasszon műveletet</string>
@@ -2159,7 +2158,6 @@ Amikor a Vibration Center megrezegteti az órát, a Svartifoss felugró ablakban
     <string name="playlist_shortcut_duplicated">%1$s létrehozva</string>
     <string name="playlist_shortcut_share_title">Streaming parancsikon megosztása</string>
     <string name="playlist_shortcut_share_failed">Nincs elérhető alkalmazás a parancsikon megosztásához</string>
-    <string name="playlist_shortcut_deleted">%1$s törölve</string>
     <string name="playlist_shortcut_undo">Visszavonás</string>
 
     <string name="action_play_liked_songs_shuffled">Kedvelt dalok, véletlen sorrendben</string>

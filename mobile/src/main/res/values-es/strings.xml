@@ -173,7 +173,6 @@
     <string name="add_menu_lookup_failed">No se encontró un nombre para este enlace. Escribe uno en su lugar.</string>
     <string name="add_menu_lookup_unsupported">Este servicio no comparte nombres. Escribe uno en su lugar.</string>
     <string name="add_menu_add">Añadir al menú</string>
-    <string name="add_menu_added">«%1$s» añadido al menú</string>
     <string name="add_menu_already">«%1$s» ya está en el menú</string>
     <string name="add_menu_saved_title">Accesos directos guardados</string>
     <string name="add_menu_actions_title">Elegir una acción</string>
@@ -1462,7 +1461,6 @@
     <string name="playlist_shortcut_duplicated">%1$s creado</string>
     <string name="playlist_shortcut_share_title">Compartir acceso directo de streaming</string>
     <string name="playlist_shortcut_share_failed">Ninguna app disponible para compartir este acceso directo</string>
-    <string name="playlist_shortcut_deleted">%1$s eliminado</string>
     <string name="playlist_shortcut_undo">Deshacer</string>
 
     <string name="action_play_liked_songs_shuffled">Canciones que me gustan, aleatorio</string>

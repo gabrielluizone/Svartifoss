@@ -190,7 +190,6 @@
     <string name="add_menu_lookup_failed">Pre tento odkaz sa nepodarilo nájsť názov. Zadajte ho namiesto toho.</string>
     <string name="add_menu_lookup_unsupported">Táto služba nezdieľa názvy. Zadajte ho namiesto toho.</string>
     <string name="add_menu_add">Pridať do ponuky</string>
-    <string name="add_menu_added">„%1$s“ pridané do ponuky</string>
     <string name="add_menu_already">„%1$s“ je už v ponuke</string>
     <string name="add_menu_saved_title">Uložené skratky</string>
     <string name="add_menu_actions_title">Vyberte akciu</string>
@@ -2144,7 +2143,6 @@
     <string name="playlist_shortcut_duplicated">%1$s vytvorené</string>
     <string name="playlist_shortcut_share_title">Zdieľať skratku streamovania</string>
     <string name="playlist_shortcut_share_failed">Na zdieľanie tejto skratky nie je dostupná žiadna aplikácia</string>
-    <string name="playlist_shortcut_deleted">%1$s odstránené</string>
     <string name="playlist_shortcut_undo">Späť</string>
 
     <string name="action_play_liked_songs_shuffled">Obľúbené skladby, náhodne</string>

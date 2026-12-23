@@ -18,7 +18,6 @@ import android.widget.EditText
 import android.widget.ImageButton
 import android.widget.RadioGroup
 import android.widget.TextView
-import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.widget.TooltipCompat
@@ -33,6 +32,7 @@ import com.google.android.material.button.MaterialButtonToggleGroup
 import com.google.android.material.card.MaterialCardView
 import com.google.android.material.imageview.ShapeableImageView
 import com.svartifoss.snfell.R
+import com.svartifoss.snfell.view.Notice
 import com.svartifoss.snfell.view.settings.PhoneTheme
 import com.svartifoss.snfell.common.CommunityThemeScreenshots
 import com.svartifoss.snfell.common.R as commonR
@@ -660,14 +660,11 @@ class CommunityThemeDetailActivity : AppCompatActivity() {
                 likeResultChanged = true
                 likeStateKnown = true
                 setResult(RESULT_OK, galleryResultIntent())
-                Toast.makeText(
-                        this,
-                        getString(if (result.liked) {
+                Notice.done(this, getString(if (result.liked) {
                             R.string.community_theme_detail_like_saved
                         } else {
                             R.string.community_theme_detail_unlike_saved
-                        }),
-                        Toast.LENGTH_SHORT).show()
+                        }))
             }
             CommunityThemeLikeMutation.InvalidTheme -> showLikeError()
             CommunityThemeLikeMutation.NotReady -> showLikeNotReady()
@@ -899,17 +896,11 @@ class CommunityThemeDetailActivity : AppCompatActivity() {
     }
 
     private fun showLikeError() {
-        Toast.makeText(
-                this,
-                R.string.community_theme_detail_like_error,
-                Toast.LENGTH_LONG).show()
+        Notice.error(this, R.string.community_theme_detail_like_error)
     }
 
     private fun showLikeNotReady() {
-        Toast.makeText(
-                this,
-                R.string.community_theme_detail_like_not_ready,
-                Toast.LENGTH_LONG).show()
+        Notice.info(this, R.string.community_theme_detail_like_not_ready)
     }
 
     /**
@@ -1043,7 +1034,7 @@ class CommunityThemeDetailActivity : AppCompatActivity() {
             details: String?
     ) {
         val repository = reportRepositoryOrNull() ?: run {
-            Toast.makeText(this, R.string.community_theme_report_error, Toast.LENGTH_LONG).show()
+            Notice.error(this, R.string.community_theme_report_error)
             return
         }
         lifecycleScope.launch {
@@ -1063,7 +1054,7 @@ class CommunityThemeDetailActivity : AppCompatActivity() {
                     CommunityThemeReportResult.InvalidTheme,
                     is CommunityThemeReportResult.Failed -> R.string.community_theme_report_error
                 }
-                Toast.makeText(this@CommunityThemeDetailActivity, message, Toast.LENGTH_LONG).show()
+                Notice.info(this@CommunityThemeDetailActivity, message)
             } catch (error: CancellationException) {
                 throw error
             } finally {
@@ -1130,10 +1121,7 @@ class CommunityThemeDetailActivity : AppCompatActivity() {
         themeActionButton.alpha = 0.5f
         val isActive = themeRepository.activeProfile(defaultPrefs)?.id == current.id
         if (isActive && !themeRepository.applyBuiltIn(defaultPrefs, current.baseFace)) {
-            Toast.makeText(
-                    this,
-                    R.string.community_theme_detail_remove_error,
-                    Toast.LENGTH_LONG).show()
+            Notice.error(this, R.string.community_theme_detail_remove_error)
             renderThemeAction()
             applyCommunityAccent()
             return
@@ -1145,10 +1133,7 @@ class CommunityThemeDetailActivity : AppCompatActivity() {
             // profile. If persistence rejects that deletion, restore the user's prior active
             // theme so a failed destructive action has no surprising visible side effect.
             if (isActive) themeRepository.applyProfile(defaultPrefs, current)
-            Toast.makeText(
-                    this,
-                    R.string.community_theme_detail_remove_error,
-                    Toast.LENGTH_LONG).show()
+            Notice.error(this, R.string.community_theme_detail_remove_error)
             refreshInstalledProfile()
             applyCommunityAccent()
             return
@@ -1156,10 +1141,7 @@ class CommunityThemeDetailActivity : AppCompatActivity() {
 
         installedProfile = null
         setResult(RESULT_OK, galleryResultIntent())
-        Toast.makeText(
-                this,
-                R.string.community_theme_detail_removed,
-                Toast.LENGTH_SHORT).show()
+        Notice.done(this, R.string.community_theme_detail_removed)
         finish()
     }
 
@@ -1186,26 +1168,14 @@ class CommunityThemeDetailActivity : AppCompatActivity() {
                     } else {
                         getString(R.string.online_theme_apply_success, result.profile.name)
                     }
-                    Toast.makeText(
-                            this,
-                            message,
-                            Toast.LENGTH_SHORT).show()
+                    Notice.done(this, message)
                     finish()
                     return
                 }
-                PublishedThemeInstallResult.LibraryFull -> Toast.makeText(
-                        this,
-                        R.string.watch_theme_limit_reached,
-                        Toast.LENGTH_LONG).show()
-                PublishedThemeInstallResult.WatchSyncTooLarge -> Toast.makeText(
-                        this,
-                        R.string.online_theme_sync_limit,
-                        Toast.LENGTH_LONG).show()
+                PublishedThemeInstallResult.LibraryFull -> Notice.error(this, R.string.watch_theme_limit_reached)
+                PublishedThemeInstallResult.WatchSyncTooLarge -> Notice.error(this, R.string.online_theme_sync_limit)
                 PublishedThemeInstallResult.InvalidProfile,
-                PublishedThemeInstallResult.ApplyFailed -> Toast.makeText(
-                        this,
-                        R.string.watch_theme_apply_error,
-                        Toast.LENGTH_LONG).show()
+                PublishedThemeInstallResult.ApplyFailed -> Notice.error(this, R.string.watch_theme_apply_error)
             }
         } finally {
             if (!isFinishing) {

@@ -188,7 +188,6 @@
     <string name="add_menu_lookup_failed">Не бе намерено име за тази връзка. Въведете такова ръчно.</string>
     <string name="add_menu_lookup_unsupported">Тази услуга не споделя имена. Въведете такова ръчно.</string>
     <string name="add_menu_add">Добавяне към менюто</string>
-    <string name="add_menu_added">„%1$s” добавено към менюто</string>
     <string name="add_menu_already">„%1$s” вече е в менюто</string>
     <string name="add_menu_saved_title">Запазени преки пътища</string>
     <string name="add_menu_actions_title">Изберете действие</string>
@@ -2136,7 +2135,6 @@
     <string name="playlist_shortcut_duplicated">%1$s е създадено</string>
     <string name="playlist_shortcut_share_title">Споделяне на пряк път за стрийминг</string>
     <string name="playlist_shortcut_share_failed">Няма налично приложение за споделяне на този пряк път</string>
-    <string name="playlist_shortcut_deleted">%1$s е изтрито</string>
     <string name="playlist_shortcut_undo">Отмяна</string>
 
     <string name="action_play_liked_songs_shuffled">Харесани песни, разбъркано</string>

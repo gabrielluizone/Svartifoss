@@ -2,7 +2,6 @@ package com.svartifoss.snfell.review
 
 import android.content.Context
 import android.content.SharedPreferences
-import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
@@ -12,6 +11,7 @@ import com.google.android.play.core.review.ReviewManager
 import com.google.android.play.core.review.ReviewManagerFactory
 import com.svartifoss.snfell.NotificationService
 import com.svartifoss.snfell.R
+import com.svartifoss.snfell.view.Notice
 import java.time.LocalDate
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.delay
@@ -92,7 +92,7 @@ object ReviewPrompt {
             val manager = ReviewManagerFactory.create(activity.applicationContext)
             val info = requestCard(manager)
             if (info == null) {
-                Toast.makeText(activity, R.string.dev_show_rating_card_unavailable, Toast.LENGTH_LONG).show()
+                Notice.error(activity, R.string.dev_show_rating_card_unavailable)
                 return@launch
             }
             manager.launchReviewFlow(activity, info)

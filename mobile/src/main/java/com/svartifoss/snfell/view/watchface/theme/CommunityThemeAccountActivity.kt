@@ -9,12 +9,12 @@ import android.widget.ImageButton
 import android.widget.ImageView
 import android.widget.RadioGroup
 import android.widget.TextView
-import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
 import com.google.android.material.button.MaterialButton
 import com.svartifoss.snfell.R
+import com.svartifoss.snfell.view.Notice
 import com.svartifoss.snfell.view.settings.PhoneTheme
 import com.svartifoss.snfell.view.LyraAccent
 import com.svartifoss.snfell.view.MusicLoadingBarsView
@@ -190,10 +190,7 @@ class CommunityThemeAccountActivity : AppCompatActivity() {
                 CommunityThemeGoogleSignInResult.Authenticated -> {
                     setLoading(false)
                     refreshAccount()
-                    Toast.makeText(
-                            this@CommunityThemeAccountActivity,
-                            R.string.community_theme_account_connected,
-                            Toast.LENGTH_SHORT).show()
+                    Notice.done(this@CommunityThemeAccountActivity, R.string.community_theme_account_connected)
                 }
                 CommunityThemeGoogleSignInResult.Cancelled -> {
                     setLoading(false)
@@ -222,10 +219,7 @@ class CommunityThemeAccountActivity : AppCompatActivity() {
                     authorIdentityLoaded = false
                     error.visibility = View.GONE
                     renderAccount()
-                    Toast.makeText(
-                            this,
-                            R.string.community_theme_account_disconnected,
-                            Toast.LENGTH_SHORT).show()
+                    Notice.done(this, R.string.community_theme_account_disconnected)
                 }
                 .create()
         showLyraDialog(dialog)
@@ -289,10 +283,7 @@ class CommunityThemeAccountActivity : AppCompatActivity() {
                     deletionState = CommunityThemeAccountDeletionState.Requested(choice)
                     setLoading(false)
                     renderAccount()
-                    Toast.makeText(
-                            this@CommunityThemeAccountActivity,
-                            R.string.community_theme_account_delete_requested,
-                            Toast.LENGTH_LONG).show()
+                    Notice.done(this@CommunityThemeAccountActivity, R.string.community_theme_account_delete_requested)
                 }
                 is CommunityThemeAccountDeletionResult.AlreadyRequested -> {
                     // A request is create-only, so a second one is not an error to report: the

@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- What the app has just done, or could not do. Shown by view/Notice in a small window of its own. -->
+<com.svartifoss.snfell.view.NoticeCard xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:accessibilityLiveRegion="polite"
+    android:gravity="center_vertical"
+    android:minHeight="64dp"
+    android:orientation="horizontal"
+    android:paddingStart="14dp"
+    android:paddingTop="11dp"
+    android:paddingEnd="14dp"
+    android:paddingBottom="11dp">
+
+    <ImageView
+        android:id="@+id/notice_icon"
+        android:layout_width="42dp"
+        android:layout_height="42dp"
+        android:importantForAccessibility="no"
+        android:padding="9dp"
+        tools:src="@drawable/ic_check_circle" />
+
+    <com.svartifoss.snfell.view.CenteredTextBlock
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="12dp"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/notice_text"
+            style="@style/LyraRowText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textColor="@color/lyra_on_surface"
+            android:textSize="15sp"
+            tools:text="Removed from watch menu" />
+
+        <TextView
+            android:id="@+id/notice_detail"
+            style="@style/LyraRowSummary"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:textColor="@color/lyra_text_secondary"
+            android:textSize="13sp"
+            tools:text="Purgatory" />
+    </com.svartifoss.snfell.view.CenteredTextBlock>
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/notice_action"
+        android:layout_width="wrap_content"
+        android:layout_height="48dp"
+        android:layout_marginStart="12dp"
+        android:fontFamily="@font/google_sans"
+        android:includeFontPadding="false"
+        android:insetTop="6dp"
+        android:insetBottom="6dp"
+        android:letterSpacing="0"
+        android:minWidth="0dp"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:stateListAnimator="@null"
+        android:textAllCaps="false"
+        android:textSize="14sp"
+        android:textStyle="bold"
+        app:cornerRadius="18dp"
+        xmlns:app="http://schemas.android.com/apk/res-auto"
+        tools:text="Undo" />
+</com.svartifoss.snfell.view.NoticeCard>

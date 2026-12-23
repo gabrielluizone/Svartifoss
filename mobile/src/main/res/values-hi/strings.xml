@@ -195,7 +195,6 @@ Svartifoss — काले बेसाल्ट के स्तंभ
     <string name="add_menu_lookup_failed">इस लिंक के लिए कोई नाम नहीं मिला। इसके बजाय एक नाम टाइप करें।</string>
     <string name="add_menu_lookup_unsupported">यह सेवा नाम शेयर नहीं करती। इसके बजाय एक नाम टाइप करें।</string>
     <string name="add_menu_add">मेन्यू में जोड़ें</string>
-    <string name="add_menu_added">“%1$s” मेन्यू में जोड़ा गया</string>
     <string name="add_menu_already">“%1$s” पहले से मेन्यू में है</string>
     <string name="add_menu_saved_title">सहेजे गए शॉर्टकट</string>
     <string name="add_menu_actions_title">कोई ऐक्शन चुनें</string>
@@ -2159,7 +2158,6 @@ Svartifoss कभी भी आपके नोटिफ़िकेशन क�
     <string name="playlist_shortcut_duplicated">%1$s बनाया गया</string>
     <string name="playlist_shortcut_share_title">स्ट्रीमिंग शॉर्टकट शेयर करें</string>
     <string name="playlist_shortcut_share_failed">इस शॉर्टकट को शेयर करने के लिए कोई ऐप उपलब्ध नहीं</string>
-    <string name="playlist_shortcut_deleted">%1$s हटाया गया</string>
     <string name="playlist_shortcut_undo">वापस लें</string>
 
     <string name="action_play_liked_songs_shuffled">पसंद किए गए गाने, शफ़ल</string>

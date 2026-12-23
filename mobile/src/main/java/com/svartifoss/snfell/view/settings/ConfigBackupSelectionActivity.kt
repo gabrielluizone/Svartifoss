@@ -7,7 +7,6 @@ import android.widget.CheckBox
 import android.widget.ImageButton
 import android.widget.LinearLayout
 import android.widget.TextView
-import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.preference.PreferenceManager
@@ -17,6 +16,7 @@ import com.svartifoss.snfell.R
 import com.svartifoss.snfell.config.ConfigBackup
 import com.svartifoss.snfell.config.ConfigBackupSection
 import com.svartifoss.snfell.view.LyraAccent
+import com.svartifoss.snfell.view.Notice
 import java.io.IOException
 import timber.log.Timber
 
@@ -54,7 +54,7 @@ class ConfigBackupSelectionActivity : AppCompatActivity() {
         }
         findViewById<MaterialButton>(R.id.button_export).setOnClickListener {
             if (selectedSections.isEmpty()) {
-                Toast.makeText(this, R.string.backup_selection_empty, Toast.LENGTH_SHORT).show()
+                Notice.info(this, R.string.backup_selection_empty)
             } else {
                 exportLauncher.launch("svartifoss_config.json")
             }
@@ -116,7 +116,7 @@ class ConfigBackupSelectionActivity : AppCompatActivity() {
                 output.write(json.toString(2).toByteArray(Charsets.UTF_8))
             } ?: throw IOException("Could not open output stream")
 
-            Toast.makeText(this, R.string.export_config_done, Toast.LENGTH_SHORT).show()
+            Notice.done(this, R.string.export_config_done)
             setResult(RESULT_OK)
             finish()
         } catch (e: Exception) {
@@ -127,7 +127,7 @@ class ConfigBackupSelectionActivity : AppCompatActivity() {
             } else {
                 getString(R.string.export_config_failed_detail, reason)
             }
-            Toast.makeText(this, message, Toast.LENGTH_LONG).show()
+            Notice.error(this, message)
         }
     }
 

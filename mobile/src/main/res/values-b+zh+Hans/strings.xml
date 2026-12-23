@@ -174,7 +174,6 @@
     <string name="add_menu_lookup_failed">未找到此链接的名称，请改为手动输入。</string>
     <string name="add_menu_lookup_unsupported">此服务不提供名称，请改为手动输入。</string>
     <string name="add_menu_add">添加到菜单</string>
-    <string name="add_menu_added">已将“%1$s”添加到菜单</string>
     <string name="add_menu_already">“%1$s”已在菜单中</string>
     <string name="add_menu_saved_title">已保存的快捷方式</string>
     <string name="add_menu_actions_title">选择一个操作</string>
@@ -1466,7 +1465,6 @@
     <string name="playlist_shortcut_duplicated">已创建 %1$s</string>
     <string name="playlist_shortcut_share_title">分享流媒体快捷方式</string>
     <string name="playlist_shortcut_share_failed">没有可用于分享此快捷方式的应用</string>
-    <string name="playlist_shortcut_deleted">已删除 %1$s</string>
     <string name="playlist_shortcut_undo">撤销</string>
 
     <string name="action_play_liked_songs_shuffled">喜欢的歌曲（随机）</string>

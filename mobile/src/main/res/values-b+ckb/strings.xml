@@ -617,7 +617,6 @@
     <string name="add_menu_lookup_failed">ناو بۆ ئەم لینکە نەدۆزرایەوە. لەبری ئەوە یەکێک بنووسە.</string>
     <string name="add_menu_lookup_unsupported">ئەم خزمەتگوزارییە ناو هاوبەش ناکات. لەبری ئەوە یەکێک بنووسە.</string>
     <string name="add_menu_add">زیادکردن بۆ مێنیو</string>
-    <string name="add_menu_added">“%1$s” زیادکرا بۆ مێنیو</string>
     <string name="add_menu_already">“%1$s” پێشتر لە مێنیودایە</string>
     <string name="add_menu_saved_title">shortcut ـە پاشەکەوتکراوەکان</string>
     <string name="add_menu_actions_title">کردارێک هەڵبژێرە</string>
@@ -2106,7 +2105,6 @@
     <string name="playlist_shortcut_duplicated">%1$s دروست کرا</string>
     <string name="playlist_shortcut_share_title">streaming shortcut share بکە</string>
     <string name="playlist_shortcut_share_failed">هیچ ئەپێک بۆ share کردنی ئەم shortcut ـە بەردەست نییە</string>
-    <string name="playlist_shortcut_deleted">%1$s سڕایەوە</string>
     <string name="playlist_shortcut_undo">گەڕاندنەوە</string>
     <string name="action_play_liked_songs_shuffled">گۆرانییە حەزپێکراوەکان بە shuffle</string>
     <string name="action_search_history">مێژووی گەڕان</string>

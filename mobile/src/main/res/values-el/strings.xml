@@ -175,7 +175,6 @@
     <string name="add_menu_lookup_failed">Δεν βρέθηκε όνομα για αυτόν τον σύνδεσμο. Πληκτρολογήστε ένα αντ’ αυτού.</string>
     <string name="add_menu_lookup_unsupported">Αυτή η υπηρεσία δεν κοινοποιεί ονόματα. Πληκτρολογήστε ένα αντ’ αυτού.</string>
     <string name="add_menu_add">Προσθήκη στο μενού</string>
-    <string name="add_menu_added">Το «%1$s» προστέθηκε στο μενού</string>
     <string name="add_menu_already">Το «%1$s» υπάρχει ήδη στο μενού</string>
     <string name="add_menu_saved_title">Αποθηκευμένες συντομεύσεις</string>
     <string name="add_menu_actions_title">Επιλέξτε μια ενέργεια</string>
@@ -1470,7 +1469,6 @@
     <string name="playlist_shortcut_duplicated">Το %1$s δημιουργήθηκε</string>
     <string name="playlist_shortcut_share_title">Κοινοποίηση συντόμευσης streaming</string>
     <string name="playlist_shortcut_share_failed">Δεν υπάρχει διαθέσιμη εφαρμογή για κοινοποίηση αυτής της συντόμευσης</string>
-    <string name="playlist_shortcut_deleted">Το %1$s διαγράφηκε</string>
     <string name="playlist_shortcut_undo">Αναίρεση</string>
 
     <string name="action_play_liked_songs_shuffled">Αγαπημένα τραγούδια, τυχαία</string>

@@ -195,7 +195,6 @@ na parang tubig sa pagitan ng bato.
     <string name="add_menu_lookup_failed">Walang nahanap na pangalan para sa link na ito. I-type na lang ang isa.</string>
     <string name="add_menu_lookup_unsupported">Hindi nagbabahagi ng pangalan ang serbisyong ito. I-type na lang ang isa.</string>
     <string name="add_menu_add">Idagdag sa menu</string>
-    <string name="add_menu_added">Naidagdag ang “%1$s” sa menu</string>
     <string name="add_menu_already">Nasa menu na ang “%1$s”</string>
     <string name="add_menu_saved_title">Mga naka-save na shortcut</string>
     <string name="add_menu_actions_title">Pumili ng action</string>
@@ -2159,7 +2158,6 @@ Tuwing pina-vibrate ng Vibration Center ang relo, magpapakita ang Svartifoss ng 
     <string name="playlist_shortcut_duplicated">Nagawa ang %1$s</string>
     <string name="playlist_shortcut_share_title">I-share ang streaming shortcut</string>
     <string name="playlist_shortcut_share_failed">Walang app na available para i-share ang shortcut na ito</string>
-    <string name="playlist_shortcut_deleted">Tinanggal ang %1$s</string>
     <string name="playlist_shortcut_undo">I-undo</string>
 
     <string name="action_play_liked_songs_shuffled">Liked songs, naka-shuffle</string>

@@ -187,7 +187,6 @@
     <string name="add_menu_lookup_failed">このリンクの名前が見つかりませんでした。代わりに入力してください。</string>
     <string name="add_menu_lookup_unsupported">このサービスは名前を共有していません。代わりに入力してください。</string>
     <string name="add_menu_add">メニューに追加</string>
-    <string name="add_menu_added">「%1$s」をメニューに追加しました</string>
     <string name="add_menu_already">「%1$s」はすでにメニューにあります</string>
     <string name="add_menu_saved_title">保存済みショートカット</string>
     <string name="add_menu_actions_title">アクションを選択</string>
@@ -2132,7 +2131,6 @@
     <string name="playlist_shortcut_duplicated">%1$s を作成しました</string>
     <string name="playlist_shortcut_share_title">ストリーミングショートカットを共有</string>
     <string name="playlist_shortcut_share_failed">このショートカットを共有できるアプリがありません</string>
-    <string name="playlist_shortcut_deleted">%1$s を削除しました</string>
     <string name="playlist_shortcut_undo">元に戻す</string>
 
     <string name="action_play_liked_songs_shuffled">高評価した曲（シャッフル）</string>

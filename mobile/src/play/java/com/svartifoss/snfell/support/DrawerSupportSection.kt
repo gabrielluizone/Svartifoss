@@ -2,7 +2,6 @@ package com.svartifoss.snfell.support
 
 import android.content.res.ColorStateList
 import android.view.View
-import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 import androidx.core.view.isVisible
@@ -11,6 +10,7 @@ import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import com.google.android.material.button.MaterialButton
 import com.svartifoss.snfell.R
+import com.svartifoss.snfell.view.Notice
 import kotlinx.coroutines.launch
 
 /**
@@ -53,11 +53,10 @@ object DrawerSupportSection {
 
     /** Said by whichever activity is on screen, so it follows the in-app language. */
     private fun announce(activity: AppCompatActivity, event: TipEvent) {
-        val message = when (event) {
-            TipEvent.Thanks -> R.string.tip_thanks
-            TipEvent.Pending -> R.string.tip_pending
-            TipEvent.Failed -> R.string.tip_failed
+        when (event) {
+            TipEvent.Thanks -> Notice.done(activity, R.string.tip_thanks)
+            TipEvent.Pending -> Notice.info(activity, R.string.tip_pending)
+            TipEvent.Failed -> Notice.error(activity, R.string.tip_failed)
         }
-        Toast.makeText(activity, message, Toast.LENGTH_LONG).show()
     }
 }

@@ -12,7 +12,6 @@ import android.view.View
 import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
-import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
 import com.google.android.material.button.MaterialButton
@@ -21,6 +20,7 @@ import com.svartifoss.snfell.common.AdaptiveTextContrast
 import com.svartifoss.snfell.config.InstalledPlayers
 import com.svartifoss.snfell.music.MediaBrowserSearch
 import com.svartifoss.snfell.view.LyraAccent
+import com.svartifoss.snfell.view.Notice
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Semaphore
@@ -155,7 +155,7 @@ class MusicAppsCheckActivity : AppCompatActivity() {
                 ?.setPrimaryClip(ClipData.newPlainText(getString(R.string.music_apps_check), text))
         // Android 13 and later say so themselves.
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {
-            Toast.makeText(this, R.string.music_apps_copied, Toast.LENGTH_SHORT).show()
+            Notice.done(this, R.string.music_apps_copied)
         }
     }
 

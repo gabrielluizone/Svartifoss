@@ -187,7 +187,6 @@
     <string name="add_menu_lookup_failed">이 링크의 이름을 찾을 수 없습니다. 대신 직접 입력하세요.</string>
     <string name="add_menu_lookup_unsupported">이 서비스는 이름을 공유하지 않습니다. 대신 직접 입력하세요.</string>
     <string name="add_menu_add">메뉴에 추가</string>
-    <string name="add_menu_added">“%1$s”을(를) 메뉴에 추가했습니다</string>
     <string name="add_menu_already">“%1$s”은(는) 이미 메뉴에 있습니다</string>
     <string name="add_menu_saved_title">저장된 바로가기</string>
     <string name="add_menu_actions_title">동작 선택</string>
@@ -2132,7 +2131,6 @@
     <string name="playlist_shortcut_duplicated">%1$s 생성됨</string>
     <string name="playlist_shortcut_share_title">스트리밍 바로가기 공유</string>
     <string name="playlist_shortcut_share_failed">이 바로가기를 공유할 수 있는 앱이 없습니다</string>
-    <string name="playlist_shortcut_deleted">%1$s 삭제됨</string>
     <string name="playlist_shortcut_undo">실행 취소</string>
 
     <string name="action_play_liked_songs_shuffled">좋아요 표시한 노래(셔플)</string>

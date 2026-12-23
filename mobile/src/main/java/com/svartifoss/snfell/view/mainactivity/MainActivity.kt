@@ -18,6 +18,7 @@ import androidx.fragment.app.FragmentManager
 import androidx.recyclerview.widget.RecyclerView
 import com.svartifoss.snfell.NotificationService
 import com.svartifoss.snfell.R
+import com.svartifoss.snfell.view.Notice
 import com.svartifoss.snfell.view.settings.PhoneTheme
 import com.svartifoss.snfell.music.QueueArtworkResolver
 import com.svartifoss.snfell.common.CommPaths
@@ -1128,18 +1129,18 @@ class MainActivity : WearCompanionPhoneActivity(),
                     contentResolver.openOutputStream(uri)?.use { out ->
                         bitmap.compress(android.graphics.Bitmap.CompressFormat.JPEG, 95, out)
                     }
-                    android.widget.Toast.makeText(this, R.string.album_art_saved, android.widget.Toast.LENGTH_SHORT).show()
+                    Notice.done(this, R.string.album_art_saved)
                 }
             } else {
                 @Suppress("DEPRECATION")
                 val path = android.provider.MediaStore.Images.Media.insertImage(
                     contentResolver, bitmap, title, null)
                 if (path != null) {
-                    android.widget.Toast.makeText(this, R.string.album_art_saved, android.widget.Toast.LENGTH_SHORT).show()
+                    Notice.done(this, R.string.album_art_saved)
                 }
             }
         } catch (e: Exception) {
-            android.widget.Toast.makeText(this, R.string.album_art_save_error, android.widget.Toast.LENGTH_SHORT).show()
+            Notice.error(this, R.string.album_art_save_error)
         }
     }
 

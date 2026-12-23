@@ -5,7 +5,6 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.Toast
 import androidx.fragment.app.Fragment
 import androidx.preference.PreferenceManager
 import androidx.viewpager2.adapter.FragmentStateAdapter
@@ -15,6 +14,7 @@ import com.svartifoss.snfell.NotificationService
 import com.svartifoss.snfell.R
 import com.svartifoss.snfell.common.MiscPreferences
 import com.svartifoss.snfell.databinding.FragmentSettingsHomeBinding
+import com.svartifoss.snfell.view.Notice
 import com.svartifoss.snfell.view.TitledActivity
 import com.svartifoss.snfell.view.attachPagerTabs
 import com.svartifoss.snfell.view.mainactivity.MainActivity
@@ -116,8 +116,7 @@ class SettingsHomeFragment : Fragment() {
         tintTabs()
 
         if (searchTarget?.redirected == true) {
-            Toast.makeText(requireContext(), R.string.settings_search_prerequisite, Toast.LENGTH_LONG)
-                .show()
+            Notice.info(requireContext(), R.string.settings_search_prerequisite)
         }
     }
 
