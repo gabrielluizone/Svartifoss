@@ -58,7 +58,6 @@ class WatchHomePages(context: Context, attrs: AttributeSet?) : LinearLayout(cont
         attachPagerTabs(tabs, pager) { tab, position ->
             tab.setText(if (position == 0) R.string.watch_home_areas_title else R.string.watch_home_quick_title)
         }
-        balanceTabs()
         pager.registerOnPageChangeCallback(object : ViewPager2.OnPageChangeCallback() {
             override fun onPageSelected(position: Int) = this@WatchHomePages.onSelect(position == 1)
         })
@@ -67,12 +66,18 @@ class WatchHomePages(context: Context, attrs: AttributeSet?) : LinearLayout(cont
     /**
      * Gives every name the same room around it. Tabs of equal width leave a short name far more
      * room than a long one, which looks off centre however exact it is.
+     *
+     * Done at every measure, because TabLayout makes the tabs equal again whenever the indicator is
+     * given a colour, and the accent changes with every cover.
      */
     private fun balanceTabs() {
         val strip = tabs.getChildAt(0) as ViewGroup
         for (index in 0 until strip.childCount) {
-            strip.getChildAt(index).layoutParams = LayoutParams(
-                    LayoutParams.WRAP_CONTENT, LayoutParams.MATCH_PARENT, 1f)
+            // The fields and not a new object: setting that would ask for another layout from here.
+            (strip.getChildAt(index).layoutParams as LayoutParams).apply {
+                width = LayoutParams.WRAP_CONTENT
+                weight = 1f
+            }
         }
     }
 
@@ -85,6 +90,7 @@ class WatchHomePages(context: Context, attrs: AttributeSet?) : LinearLayout(cont
             it.measure(width, natural)
             it.measuredHeight
         }
+        balanceTabs()
         super.onMeasure(widthMeasureSpec, heightMeasureSpec)
     }
 
