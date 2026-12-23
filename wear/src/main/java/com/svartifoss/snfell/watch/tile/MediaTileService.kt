@@ -32,6 +32,8 @@ import com.google.android.gms.wearable.DataClient
 import com.google.android.gms.wearable.Wearable
 import com.google.common.util.concurrent.ListenableFuture
 import com.svartifoss.snfell.common.CommPaths
+import com.svartifoss.snfell.common.SeekGlyphs
+import com.svartifoss.snfell.common.TrackButtonJump
 import com.svartifoss.snfell.common.displayArtist
 import com.svartifoss.snfell.proto.MusicState
 import com.svartifoss.snfell.watch.theme.WatchTheme
@@ -48,6 +50,7 @@ import kotlinx.coroutines.cancel
 import kotlinx.coroutines.guava.future
 import kotlinx.coroutines.tasks.await
 import timber.log.Timber
+import kotlin.math.abs
 
 /**
  * Glanceable quick-control Tile: shows the current track + artist, play/pause and skip prev/next
@@ -122,6 +125,13 @@ class MediaTileService : TileService() {
             .setVersion(RESOURCES_VERSION)
             .addIdToImageMapping(ICON_PREV, resourceById(com.svartifoss.snfell.common.R.drawable.action_skip_prev))
             .addIdToImageMapping(ICON_NEXT, resourceById(com.svartifoss.snfell.common.R.drawable.action_skip_next))
+            .apply {
+                for (seconds in JUMPS) {
+                    SeekGlyphs.forOffset(seconds)?.let {
+                        addIdToImageMapping(ICON_JUMP_PREFIX + seconds, resourceById(it))
+                    }
+                }
+            }
             .addIdToImageMapping(ICON_PLAY, resourceById(com.svartifoss.snfell.common.R.drawable.action_play_filled))
             .addIdToImageMapping(ICON_PAUSE, resourceById(com.svartifoss.snfell.common.R.drawable.action_pause_filled))
             .addIdToImageMapping(ICON_VOLUME_DOWN, resourceById(com.svartifoss.snfell.common.R.drawable.action_volume_down))
@@ -150,6 +160,19 @@ class MediaTileService : TileService() {
             return messageClient.sendMessageToNearestClient(
                 nodeClient,
                 CommPaths.MESSAGE_ADJUST_VOLUME,
+                payload
+            ) != null
+        }
+
+        // The amount rides in the id, so what is sent is what the button showed when it was
+        // pressed, whatever has started playing since.
+        val jumpSeconds = clickedId?.takeIf { it.startsWith(ID_JUMP_PREFIX) }
+            ?.removePrefix(ID_JUMP_PREFIX)?.toIntOrNull()
+        if (jumpSeconds != null) {
+            val payload = java.nio.ByteBuffer.allocate(Long.SIZE_BYTES).putLong(jumpSeconds * 1000L).array()
+            return messageClient.sendMessageToNearestClient(
+                nodeClient,
+                CommPaths.MESSAGE_SEEK_RELATIVE,
                 payload
             ) != null
         }
@@ -307,20 +330,26 @@ class MediaTileService : TileService() {
 
         val controlsRow = Row.Builder()
             .setWidth(wrap())
-            .addContent(controlButton(context, ID_SKIP_PREV, ICON_PREV, accent = false, accentColor = accent, onAccentColor = onAccent))
+            .addContent(sideButton(context, state, next = false))
             .addContent(Spacer.Builder().setWidth(dp(6f)).build())
             .addContent(
                 controlButton(
                     context,
                     ID_PLAY_PAUSE,
                     if (playing) ICON_PAUSE else ICON_PLAY,
-                    accent = true,
-                    accentColor = accent,
-                    onAccentColor = onAccent
+                    context.getString(
+                        if (playing) {
+                            com.svartifoss.snfell.R.string.action_name_pause
+                        } else {
+                            com.svartifoss.snfell.R.string.action_name_play
+                        }
+                    ),
+                    ButtonColors(accent, onAccent),
+                    ButtonDefaults.LARGE_SIZE
                 )
             )
             .addContent(Spacer.Builder().setWidth(dp(6f)).build())
-            .addContent(controlButton(context, ID_SKIP_NEXT, ICON_NEXT, accent = false, accentColor = accent, onAccentColor = onAccent))
+            .addContent(sideButton(context, state, next = true))
             .build()
 
         // Volume is available even when the active session is not seekable, and is more useful
@@ -409,43 +438,64 @@ class MediaTileService : TileService() {
             .build()
     }
 
+    /** Previous or next, or the jump that stands in for it while something long plays. */
+    private fun sideButton(context: Context, state: MusicState?, next: Boolean): Button {
+        val jump = state?.let { TrackButtonJump.of(it.trackBackSeconds, it.trackForwardSeconds) }
+        val seconds = jump?.let { if (next) it.forwardSeconds else -it.backSeconds }
+        val colors = ButtonColors(WatchTheme.SURFACE_DARK, WatchTheme.ON_SURFACE)
+        return when {
+            seconds != null -> controlButton(
+                context,
+                ID_JUMP_PREFIX + seconds,
+                ICON_JUMP_PREFIX + seconds,
+                context.getString(
+                    if (next) {
+                        com.svartifoss.snfell.R.string.quick_seek_forward_description
+                    } else {
+                        com.svartifoss.snfell.R.string.quick_seek_back_description
+                    },
+                    abs(seconds)
+                ),
+                colors,
+                ButtonDefaults.DEFAULT_SIZE
+            )
+            next -> controlButton(
+                context,
+                ID_SKIP_NEXT,
+                ICON_NEXT,
+                context.getString(com.svartifoss.snfell.R.string.action_name_skip_next),
+                colors,
+                ButtonDefaults.DEFAULT_SIZE
+            )
+            else -> controlButton(
+                context,
+                ID_SKIP_PREV,
+                ICON_PREV,
+                context.getString(com.svartifoss.snfell.R.string.action_name_skip_prev),
+                colors,
+                ButtonDefaults.DEFAULT_SIZE
+            )
+        }
+    }
+
     private fun controlButton(
         context: Context,
         clickId: String,
         iconId: String,
-        accent: Boolean,
-        accentColor: Int,
-        onAccentColor: Int
+        description: String,
+        colors: ButtonColors,
+        size: androidx.wear.protolayout.DimensionBuilders.DpProp
     ): Button {
         val clickable = Clickable.Builder()
             .setId(clickId)
             .setOnClick(ActionBuilders.LoadAction.Builder().build())
             .build()
 
-        val colors = if (accent) {
-            ButtonColors(accentColor, onAccentColor)
-        } else {
-            ButtonColors(WatchTheme.SURFACE_DARK, WatchTheme.ON_SURFACE)
-        }
-
         return Button.Builder(context, clickable)
             .setIconContent(iconId)
-            .setContentDescription(
-                context.getString(
-                    when (clickId) {
-                        ID_SKIP_PREV -> com.svartifoss.snfell.R.string.action_name_skip_prev
-                        ID_SKIP_NEXT -> com.svartifoss.snfell.R.string.action_name_skip_next
-                        ID_PLAY_PAUSE -> if (iconId == ICON_PAUSE) {
-                            com.svartifoss.snfell.R.string.action_name_pause
-                        } else {
-                            com.svartifoss.snfell.R.string.action_name_play
-                        }
-                        else -> com.svartifoss.snfell.R.string.action_name_play_pause
-                    }
-                )
-            )
+            .setContentDescription(description)
             .setButtonColors(colors)
-            .setSize(if (accent) ButtonDefaults.LARGE_SIZE else ButtonDefaults.DEFAULT_SIZE)
+            .setSize(size)
             .build()
     }
 
@@ -496,7 +546,7 @@ class MediaTileService : TileService() {
     companion object {
         // Bump whenever the image-id mappings change, or the renderer keeps its cached set and
         // new icons never load.
-        private const val RESOURCES_VERSION = "5"
+        private const val RESOURCES_VERSION = "6"
         // Android may throttle Tile requests made more often than once a minute. State changes
         // still request an immediate refresh through MusicStateListenerService.
         private const val REFRESH_INTERVAL_MS = 60_000L
@@ -505,11 +555,16 @@ class MediaTileService : TileService() {
         private const val ID_PLAY_PAUSE = "tile_play_pause"
         private const val ID_SKIP_NEXT = "tile_skip_next"
         private const val ID_SKIP_PREV = "tile_skip_prev"
+        private const val ID_JUMP_PREFIX = "tile_jump_"
         private const val ID_VOLUME_DOWN = "tile_volume_down"
         private const val ID_VOLUME_UP = "tile_volume_up"
 
         private const val ICON_PREV = "ic_prev"
         private const val ICON_NEXT = "ic_next"
+        private const val ICON_JUMP_PREFIX = "ic_jump_"
+
+        /** Every jump [SeekGlyphs] can draw, negative for back. */
+        private val JUMPS = listOf(-5, -10, -30, 5, 10, 30)
         private const val ICON_PLAY = "ic_play"
         private const val ICON_PAUSE = "ic_pause"
         private const val ICON_VOLUME_DOWN = "ic_volume_down"
