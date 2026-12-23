@@ -12,7 +12,7 @@
 - **The sleep timer fades the music out.** The volume goes down little by little over the last minute and returns to where it was after the pause. Turn the volume yourself and the timer leaves it alone.
 - **Pause when you take the watch off.** A new option under Settings → Behavior, off by default. The music pauses a few seconds after the watch leaves your wrist, and putting it back on does not start it again.
 - **True Black for OLED screens.** A switch right below Theme in Settings → General. The app's background turns fully black whenever the app is dark, and a light theme stays light.
-- **Choose the cover of a saved shortcut.** Open Edit shortcut and tap the cover to pick a picture of your own, or to go back to the original. The watch and the buttons with that shortcut use it too.
+- **A new Edit shortcut screen, with the cover in front.** The cover fills the top with the name over it, and a switch shows the shortcut in the watch menu or takes it out. Tap the cover to pick a picture of your own, or to go back to the original. The watch and the buttons with that shortcut use it too.
 - **Pause when you fall asleep.** An experimental option in the same place, off by default. Once your arm has been still for 10, 20 or 30 minutes, the music fades out over a minute and pauses. Move your arm, turn the volume or turn on the phone's screen and it keeps playing.
 
 ### Changed

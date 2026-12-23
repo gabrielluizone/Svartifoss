@@ -1,0 +1,277 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Edit shortcut. The cover, the name and the service sit together the way the watch shows them, and
+     what can be changed follows as rows. StreamingLinkSheet binds it by the same ids as
+     sheet_streaming_link, which adds a link and has no cover to show yet. -->
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/sheet_rounded_bg"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:id="@+id/sheet_root"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:descendantFocusability="beforeDescendants"
+        android:focusable="true"
+        android:focusableInTouchMode="true"
+        android:orientation="vertical"
+        android:paddingBottom="16dp">
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <com.svartifoss.snfell.view.actionlist.CoverBannerView
+                android:id="@+id/sheet_cover"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:contentDescription="@string/shortcut_cover_change"
+                android:scaleType="centerCrop" />
+
+            <View
+                android:id="@+id/sheet_handle"
+                android:layout_width="36dp"
+                android:layout_height="4dp"
+                android:layout_gravity="top|center_horizontal"
+                android:layout_marginTop="12dp"
+                android:background="@drawable/sheet_banner_handle" />
+
+            <ImageView
+                android:id="@+id/sheet_cover_button"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:layout_gravity="top|end"
+                android:layout_margin="16dp"
+                android:background="@drawable/sheet_banner_button"
+                android:importantForAccessibility="no"
+                android:padding="10dp"
+                android:src="@drawable/ic_menu_gallery"
+                app:tint="@android:color/white" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="bottom"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingStart="20dp"
+                android:paddingEnd="16dp"
+                android:paddingBottom="8dp">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:id="@+id/sheet_name_layout"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        app:boxBackgroundMode="none"
+                        app:hintEnabled="false">
+
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/sheet_name_input"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:background="@null"
+                            android:fontFamily="@font/google_sans"
+                            android:hint="@string/playlist_shortcut_name_hint"
+                            android:imeOptions="actionDone"
+                            android:includeFontPadding="false"
+                            android:inputType="textCapSentences"
+                            android:paddingStart="0dp"
+                            android:paddingTop="0dp"
+                            android:paddingEnd="0dp"
+                            android:paddingBottom="0dp"
+                            android:textColor="@color/lyra_on_surface"
+                            android:textSize="26sp"
+                            android:textStyle="bold"
+                            tools:text="Discover Weekly" />
+
+                    </com.google.android.material.textfield.TextInputLayout>
+
+                    <TextView
+                        android:id="@+id/sheet_detected"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:fontFamily="@font/google_sans"
+                        android:includeFontPadding="false"
+                        android:lineHeight="20sp"
+                        android:textColor="@color/lyra_text_secondary"
+                        android:textSize="14sp"
+                        tools:text="YouTube Music • Playlist" />
+
+                </LinearLayout>
+
+                <ImageButton
+                    android:id="@+id/sheet_name_edit"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:layout_marginStart="12dp"
+                    android:background="?selectableItemBackgroundBorderless"
+                    android:contentDescription="@string/shortcut_name_change"
+                    android:padding="12dp"
+                    android:src="@drawable/ic_edit" />
+
+            </LinearLayout>
+        </FrameLayout>
+
+        <include layout="@layout/view_link_lookup"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="16dp"
+            android:layout_marginEnd="16dp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:minHeight="68dp"
+            android:orientation="horizontal"
+            android:paddingStart="20dp"
+            android:paddingEnd="8dp">
+
+            <ImageView
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_link"
+                app:tint="@color/lyra_text_secondary" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="16dp"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    style="@style/LyraRowText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:labelFor="@id/sheet_link_input"
+                    android:text="@string/playlist_source_link"
+                    android:textColor="@color/lyra_on_surface"
+                    android:textSize="16sp" />
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/sheet_link_layout"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="3dp"
+                    app:boxBackgroundMode="none"
+                    app:hintEnabled="false">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/sheet_link_input"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="@null"
+                        android:fontFamily="@font/google_sans"
+                        android:imeOptions="actionDone"
+                        android:includeFontPadding="false"
+                        android:inputType="textUri"
+                        android:maxLines="1"
+                        android:paddingStart="0dp"
+                        android:paddingTop="0dp"
+                        android:paddingEnd="0dp"
+                        android:paddingBottom="0dp"
+                        android:textColor="@color/lyra_text_secondary"
+                        android:textSize="14sp"
+                        tools:text="https://music.youtube.com/playlist?list=PL123" />
+
+                </com.google.android.material.textfield.TextInputLayout>
+            </LinearLayout>
+
+            <ImageButton
+                android:id="@+id/sheet_paste"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:background="?selectableItemBackgroundBorderless"
+                android:contentDescription="@string/add_menu_paste"
+                android:src="@drawable/ic_content_paste" />
+        </LinearLayout>
+
+        <include
+            android:id="@+id/sheet_lookup_offer"
+            layout="@layout/view_online_lookup_offer"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="16dp"
+            android:layout_marginTop="4dp"
+            android:layout_marginEnd="16dp"
+            android:layout_marginBottom="4dp"
+            android:visibility="gone" />
+
+        <LinearLayout
+            android:id="@+id/sheet_menu_row"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="?selectableItemBackground"
+            android:gravity="center_vertical"
+            android:minHeight="68dp"
+            android:orientation="horizontal"
+            android:paddingStart="20dp"
+            android:paddingEnd="20dp">
+
+            <ImageView
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_playlist_add_check"
+                app:tint="@color/lyra_text_secondary" />
+
+            <com.svartifoss.snfell.view.CenteredTextBlock
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="16dp"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    style="@style/LyraRowText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:labelFor="@id/sheet_place_in_menu"
+                    android:text="@string/shortcut_show_in_menu"
+                    android:textColor="@color/lyra_on_surface"
+                    android:textSize="16sp" />
+
+                <TextView
+                    android:id="@+id/sheet_shuffle_hint"
+                    style="@style/LyraRowSummary"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="3dp"
+                    android:text="@string/shortcut_play_choice_short"
+                    android:textColor="@color/lyra_text_secondary"
+                    android:textSize="14sp" />
+            </com.svartifoss.snfell.view.CenteredTextBlock>
+
+            <androidx.appcompat.widget.SwitchCompat
+                android:id="@+id/sheet_place_in_menu"
+                android:layout_width="wrap_content"
+                android:layout_height="48dp"
+                android:layout_marginStart="16dp" />
+        </LinearLayout>
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/sheet_add"
+            style="@style/LyraFilledButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="20dp"
+            android:layout_marginTop="12dp"
+            android:layout_marginEnd="20dp"
+            android:enabled="false"
+            android:minHeight="52dp"
+            android:text="@string/playlist_shortcut_save" />
+
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

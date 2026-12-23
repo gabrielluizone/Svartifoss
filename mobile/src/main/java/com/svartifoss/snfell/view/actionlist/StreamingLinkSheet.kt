@@ -5,18 +5,24 @@ import android.content.Context
 import android.content.res.ColorStateList
 import android.graphics.Bitmap
 import android.graphics.Color
-import android.graphics.drawable.BitmapDrawable
+import android.graphics.Outline
 import android.graphics.drawable.ColorDrawable
 import android.view.LayoutInflater
 import android.view.View
+import android.view.ViewOutlineProvider
 import android.view.WindowManager
 import android.view.inputmethod.InputMethodManager
-import android.widget.CheckBox
+import android.widget.CompoundButton
 import android.widget.ImageButton
 import android.widget.ImageView
 import android.widget.PopupMenu
 import android.widget.TextView
+import androidx.appcompat.widget.SwitchCompat
+import androidx.appcompat.widget.TooltipCompat
 import androidx.core.content.ContextCompat
+import androidx.core.graphics.ColorUtils
+import androidx.core.view.ViewCompat
+import androidx.core.view.doOnLayout
 import androidx.core.widget.doAfterTextChanged
 import androidx.preference.PreferenceManager
 import com.google.android.material.bottomsheet.BottomSheetBehavior
@@ -30,6 +36,8 @@ import com.svartifoss.snfell.actions.ShortcutMenuAddition
 import com.svartifoss.snfell.actions.ShortcutMenuPlanner
 import com.svartifoss.snfell.common.MiscPreferences
 import com.svartifoss.snfell.common.SampledBitmaps
+import com.svartifoss.snfell.common.color.Legibility
+import com.svartifoss.snfell.music.ChosenCover
 import com.svartifoss.snfell.music.PlaylistShortcut
 import com.svartifoss.snfell.music.PlaylistShortcutStorage
 import com.svartifoss.snfell.music.ShortcutArtworkFetcher
@@ -40,7 +48,6 @@ import com.svartifoss.snfell.view.LyraAccent
 import com.svartifoss.snfell.view.MusicLoadingBarsView
 import com.svartifoss.snfell.view.lookup.OnlineLookup
 import com.svartifoss.snfell.view.lookup.OnlineLookupOffer
-import com.svartifoss.snfell.view.showRoundCover
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -69,17 +76,16 @@ class StreamingLinkSheet(
     class Cover(val png: ByteArray?)
 
     private var newCover: Cover? = null
-    private lateinit var coverView: ImageButton
+    private var coverView: CoverBannerView? = null
 
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
     private val accent = LyraAccent.resolve(context)
 
     private lateinit var dialog: BottomSheetDialog
     private lateinit var rootView: View
-    private lateinit var titleView: TextView
-    private lateinit var subtitleView: TextView
-    private lateinit var placeInMenu: CheckBox
-    private lateinit var inMenuIcon: ImageView
+    private lateinit var placeInMenu: CompoundButton
+    /** Null while editing, where the switch itself says whether the shortcut is in the menu. */
+    private var inMenuIcon: ImageView? = null
     private lateinit var linkLayout: TextInputLayout
     private lateinit var linkInput: TextInputEditText
     private lateinit var nameLayout: TextInputLayout
@@ -111,7 +117,9 @@ class StreamingLinkSheet(
     fun show(initialName: String = "", initialLink: String = ""): BottomSheetDialog {
         library = PlaylistShortcutStorage.load(context)
 
-        val view = LayoutInflater.from(context).inflate(R.layout.sheet_streaming_link, null)
+        val view = LayoutInflater.from(context).inflate(
+                if (existing != null) R.layout.sheet_edit_shortcut else R.layout.sheet_streaming_link, null)
+        roundTop(view)
         dialog = BottomSheetDialog(context)
         dialog.setContentView(view)
         dialog.window?.apply {
@@ -128,8 +136,8 @@ class StreamingLinkSheet(
         }
 
         bindViews(view)
-        applyMode()
-        styleForAccent()
+        applyMode(view)
+        styleForAccent(view)
         wireLinkField()
         wireNameField()
         wireButtons(view)
@@ -153,13 +161,16 @@ class StreamingLinkSheet(
 
     private fun setUpCover() {
         val shortcut = existing ?: return
-        val pick = pickCover ?: return
-        coverView.visibility = View.VISIBLE
+        val coverView = coverView ?: return
         showCover(ShortcutCovers.forLink(context, shortcut.link))
+        showLargeCover(shortcut.link)
+        val pick = pickCover ?: return
         fun pickOne() = pick { png ->
             newCover = Cover(png)
-            showCover(SampledBitmaps.decode(png, ShortcutArtworkFetcher.MAX_THUMBNAIL_PX))
+            showCover(SampledBitmaps.decode(png, ChosenCover.SIZE_PX))
         }
+        val coverButton = rootView.findViewById<View>(R.id.sheet_cover_button)
+        coverButton.visibility = View.VISIBLE
         coverView.setOnClickListener {
             val own = newCover?.let { it.png != null }
                     ?: (ShortcutArtworkStore.getChosen(context, shortcut.link) != null)
@@ -167,11 +178,12 @@ class StreamingLinkSheet(
                 pickOne()
                 return@setOnClickListener
             }
-            PopupMenu(context, coverView).apply {
+            PopupMenu(context, coverButton).apply {
                 menu.add(R.string.shortcut_cover_pick).setOnMenuItemClickListener { pickOne(); true }
                 menu.add(R.string.shortcut_cover_original).setOnMenuItemClickListener {
                     newCover = Cover(null)
                     showCover(ShortcutCovers.forLink(context, shortcut.link, chosen = false))
+                    showLargeCover(shortcut.link)
                     true
                 }
             }.show()
@@ -179,14 +191,45 @@ class StreamingLinkSheet(
     }
 
     private fun showCover(cover: Bitmap?) {
-        if (cover != null) coverView.showRoundCover(BitmapDrawable(context.resources, cover))
+        val coverView = coverView ?: return
+        if (cover == null) return
+        coverView.setImageBitmap(cover)
+        coverView.doOnLayout { tintHandle() }
+    }
+
+    /** The handle lies on the cover, so it is dark on a light one and light on a dark one. */
+    private fun tintHandle() {
+        val handle = rootView.findViewById<View>(R.id.sheet_handle) ?: return
+        val behind = coverView?.colorBehind(handle) ?: return
+        handle.backgroundTintList = ColorStateList.valueOf(
+                ColorUtils.setAlphaComponent(Legibility.ink(behind), HANDLE_ALPHA))
+    }
+
+    /** The covers kept for the lists are made for a watch and look soft at the width of a phone.
+     *  Replaces the one on screen with a larger copy, unless the user has a picture of their own. */
+    private fun showLargeCover(link: String) {
+        fun ownPicture() = newCover?.let { it.png != null }
+                ?: (ShortcutArtworkStore.getChosen(context, link) != null)
+        if (ownPicture()) return
+        scope.launch {
+            val large = withContext(Dispatchers.IO) { ShortcutCovers.largeForLink(context, link) }
+            if (large != null && !ownPicture()) showCover(large)
+        }
+    }
+
+    /** The cover reaches the top corners of the sheet, so they are cut here and not only painted. */
+    private fun roundTop(sheet: View) {
+        val radius = SHEET_CORNER_DP * context.resources.displayMetrics.density
+        sheet.outlineProvider = object : ViewOutlineProvider() {
+            override fun getOutline(view: View, outline: Outline) =
+                    outline.setRoundRect(0, 0, view.width, view.height + radius.toInt(), radius)
+        }
+        sheet.clipToOutline = true
     }
 
     private fun bindViews(view: View) {
         coverView = view.findViewById(R.id.sheet_cover)
         rootView = view.findViewById(R.id.sheet_root)
-        titleView = view.findViewById(R.id.sheet_title)
-        subtitleView = view.findViewById(R.id.sheet_subtitle)
         placeInMenu = view.findViewById(R.id.sheet_place_in_menu)
         inMenuIcon = view.findViewById(R.id.sheet_in_menu)
         linkLayout = view.findViewById(R.id.sheet_link_layout)
@@ -203,21 +246,34 @@ class StreamingLinkSheet(
         addButton = view.findViewById(R.id.sheet_add)
     }
 
-    private fun applyMode() {
-        titleView.setText(when {
-            picking -> R.string.add_link_title
-            existing != null -> R.string.playlist_shortcuts_edit
-            else -> R.string.playlist_shortcuts_add
-        })
-        subtitleView.setText(if (picking) R.string.add_link_subtitle else R.string.playlist_shortcut_editor_hint)
-        subtitleView.visibility = if (existing == null) View.VISIBLE else View.GONE
-        placeInMenu.visibility = if (picking || existing != null) View.GONE else View.VISIBLE
+    private fun applyMode(view: View) {
+        if (existing != null) {
+            ViewCompat.setAccessibilityPaneTitle(view, context.getString(R.string.playlist_shortcuts_edit))
+            placeInMenu.isChecked = ShortcutMenuPlanner.isInMenu(menuLinks, existing.link)
+            view.findViewById<View>(R.id.sheet_menu_row).setOnClickListener { placeInMenu.toggle() }
+            // A long name takes a second line. The keyboard keeps its Done key, which a field
+            // declared as multiline would lose.
+            nameInput.setHorizontallyScrolling(false)
+            nameInput.maxLines = 2
+            view.findViewById<View>(R.id.sheet_name_edit).setOnClickListener {
+                nameInput.requestFocus()
+                nameInput.setSelection(nameInput.text?.length ?: 0)
+                (context.getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager)
+                        .showSoftInput(nameInput, InputMethodManager.SHOW_IMPLICIT)
+            }
+            return
+        }
+        view.findViewById<TextView>(R.id.sheet_title)
+                .setText(if (picking) R.string.add_link_title else R.string.playlist_shortcuts_add)
+        view.findViewById<TextView>(R.id.sheet_subtitle)
+                .setText(if (picking) R.string.add_link_subtitle else R.string.playlist_shortcut_editor_hint)
+        placeInMenu.visibility = if (picking) View.GONE else View.VISIBLE
         placeInMenu.setOnCheckedChangeListener { _, _ -> updateAddEnabled() }
     }
 
     /** The sheet is inflated from the static theme, so everything that should follow the accent
      *  the rest of the app is showing (which may be picked or taken from the album) is set here. */
-    private fun styleForAccent() {
+    private fun styleForAccent(view: View) {
         val secondary = ContextCompat.getColor(context, R.color.lyra_text_secondary)
         val divider = ContextCompat.getColor(context, R.color.lyra_divider)
         val accentForeground = LyraAccent.contrastSafe(context, accent)
@@ -233,11 +289,29 @@ class StreamingLinkSheet(
         LyraAccent.applyToEditText(linkInput, accent)
         LyraAccent.applyToEditText(nameInput, accent)
         lookupBars.setBarsColor(accent)
-        dialog.findViewById<MaterialButton>(R.id.sheet_paste)?.setTextColor(accentForeground)
+        when (val paste = view.findViewById<View>(R.id.sheet_paste)) {
+            is MaterialButton -> paste.setTextColor(accentForeground)
+            is ImageButton -> {
+                paste.imageTintList = ColorStateList.valueOf(accentForeground)
+                TooltipCompat.setTooltipText(paste, paste.contentDescription)
+                view.findViewById<ImageButton>(R.id.sheet_name_edit).imageTintList =
+                        ColorStateList.valueOf(accentForeground)
+            }
+        }
         lookupButton.setTextColor(accentForeground)
-        placeInMenu.buttonTintList = accentCheckTint(secondary)
-        inMenuIcon.imageTintList = ColorStateList.valueOf(accentForeground)
-        androidx.appcompat.widget.TooltipCompat.setTooltipText(inMenuIcon, inMenuIcon.contentDescription)
+        when (val control = placeInMenu) {
+            is SwitchCompat -> {
+                control.thumbTintList = accentCheckTint(secondary)
+                control.trackTintList = ColorStateList(
+                        arrayOf(intArrayOf(android.R.attr.state_checked), intArrayOf()),
+                        intArrayOf(ColorUtils.setAlphaComponent(accent, 0x80), divider))
+            }
+            else -> control.buttonTintList = accentCheckTint(secondary)
+        }
+        inMenuIcon?.let {
+            it.imageTintList = ColorStateList.valueOf(accentForeground)
+            TooltipCompat.setTooltipText(it, it.contentDescription)
+        }
 
         // A tinted button shows no disabled state of its own: without the extra state the
         // unavailable "Add" would be indistinguishable from the ready one.
@@ -330,7 +404,7 @@ class StreamingLinkSheet(
         nameLayout.visibility = if (savedShortcut == null) View.VISIBLE else View.GONE
         if (!picking && existing == null) {
             placeInMenu.visibility = if (inMenu) View.GONE else View.VISIBLE
-            inMenuIcon.visibility = if (inMenu) View.VISIBLE else View.GONE
+            inMenuIcon?.visibility = if (inMenu) View.VISIBLE else View.GONE
         }
         updateLookupOffer()
 
@@ -459,7 +533,7 @@ class StreamingLinkSheet(
         }
 
         if (existing != null) {
-            onConfirmed(PlaylistShortcut(name, candidate), false, newCover)
+            onConfirmed(PlaylistShortcut(name, candidate), placeInMenu.isChecked, newCover)
             dialog.dismiss()
             return
         }
@@ -514,5 +588,7 @@ class StreamingLinkSheet(
     private companion object {
         const val LOOKUP_DEBOUNCE_MS = 400L
         const val COVER_WAIT_MS = 4_000L
+        const val SHEET_CORNER_DP = 28f
+        const val HANDLE_ALPHA = 0xA6
     }
 }

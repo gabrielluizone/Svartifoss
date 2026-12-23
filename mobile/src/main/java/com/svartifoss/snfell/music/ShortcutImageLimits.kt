@@ -25,11 +25,11 @@ internal object ShortcutImageLimits {
         }
     }
 
-    fun sampleSize(width: Int, height: Int): Int? {
+    fun sampleSize(width: Int, height: Int, maxSide: Int = MAX_DECODED_SIDE): Int? {
         if (width <= 0 || height <= 0) return null
         var sample = 1
         val longest = maxOf(width, height).toLong()
-        while ((longest + sample - 1) / sample > MAX_DECODED_SIDE) sample *= 2
+        while ((longest + sample - 1) / sample > maxSide) sample *= 2
         return sample
     }
 }

@@ -327,6 +327,10 @@ class SavedShortcutsFragment : Fragment(R.layout.fragment_saved_shortcuts),
             updateLibraryState()
             listAdapter.notifyDataSetChanged()
             refreshArtwork()
+            // Last, because it reads the menu as the edit left it.
+            if (editIndex != null && add != ShortcutMenuPlanner.isInMenu(menuLinks, shortcut.link)) {
+                toggleInMenu(shortcuts[editIndex])
+            }
         }.show(initialName, initialLink)
     }
 

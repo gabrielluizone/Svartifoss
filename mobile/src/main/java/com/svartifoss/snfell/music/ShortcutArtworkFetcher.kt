@@ -38,6 +38,8 @@ object ShortcutArtworkFetcher {
     // enlarges it, so this is the hard ceiling on cover quality regardless of how it is displayed.
     // Referenced by ActionListTransmitter to clamp the size it sends for the cover-pill treatment.
     const val MAX_THUMBNAIL_PX = 480
+    private const val LARGE_COVER_PX = 1080
+    private const val LARGE_DECODED_SIDE = 1920
 
     fun isEnabled(context: Context): Boolean =
             PreferenceManager.getDefaultSharedPreferences(context)
@@ -134,6 +136,26 @@ object ShortcutArtworkFetcher {
         val thumbnailUrl = resolveThumbnailUrl(link) ?: return null
         val raw = downloadBytes(thumbnailUrl) ?: return null
         return reencodeThumbnail(raw)
+    }
+
+    /** The last few large covers, so opening the same shortcut again asks for nothing. */
+    private val largeCovers = android.util.LruCache<String, Bitmap>(3)
+
+    /**
+     * [link]'s cover in the largest size its service publishes, for a screen that shows it across
+     * the phone. Kept in memory only. Null with the switch off, or when nothing arrived. Blocking.
+     */
+    fun largeCover(context: Context, link: String): Bitmap? {
+        if (!isEnabled(context)) return null
+        largeCovers.get(link)?.let { return it }
+        val published = resolveThumbnailUrl(link) ?: return null
+        for (url in LargeCoverUrl.candidates(published)) {
+            val cover = downloadBytes(url)?.let { squareCover(it, LARGE_COVER_PX, LARGE_DECODED_SIDE) }
+                    ?: continue
+            largeCovers.put(link, cover)
+            return cover
+        }
+        return null
     }
 
     /** Reads the service's oEmbed JSON and returns its `thumbnail_url`, or null when unsupported. */
@@ -245,13 +267,27 @@ object ShortcutArtworkFetcher {
      * square source to work from.
      */
     private fun reencodeThumbnail(raw: ByteArray): ByteArray? {
+        val square = squareCover(raw, MAX_THUMBNAIL_PX) ?: return null
+        try {
+            return ByteArrayOutputStream().use { stream ->
+                square.compress(Bitmap.CompressFormat.PNG, 100, stream)
+                stream.toByteArray()
+            }
+        } finally {
+            square.recycle()
+        }
+    }
+
+    /** The picture in [raw] without its bars, cut to a square of at most [maxPx]. */
+    private fun squareCover(raw: ByteArray, maxPx: Int, maxDecodedSide: Int? = null): Bitmap? {
         val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
         BitmapFactory.decodeByteArray(raw, 0, raw.size, bounds)
-        val sample = ShortcutImageLimits.sampleSize(bounds.outWidth, bounds.outHeight) ?: return null
+        val sample = (if (maxDecodedSide == null) ShortcutImageLimits.sampleSize(bounds.outWidth, bounds.outHeight)
+                else ShortcutImageLimits.sampleSize(bounds.outWidth, bounds.outHeight, maxDecodedSide)) ?: return null
         val decoded = BitmapFactory.decodeByteArray(raw, 0, raw.size,
                 BitmapFactory.Options().apply { inSampleSize = sample }) ?: return null
         // All these bitmaps are private to this conversion. Some operations return their input,
-        // so recycle distinct instances only, including on a failed conversion.
+        // so recycle distinct instances only, including on a failed conversion - all but the result.
         val owned = java.util.Collections.newSetFromMap(java.util.IdentityHashMap<Bitmap, Boolean>())
         owned.add(decoded)
         try {
@@ -264,16 +300,14 @@ object ShortcutArtworkFetcher {
             val left = (trimmed.width - side) / 2
             val top = (trimmed.height - side) / 2
             val square = Bitmap.createBitmap(trimmed, left, top, side, side).also { owned.add(it) }
-            val scaled = if (side > MAX_THUMBNAIL_PX) {
-                Bitmap.createScaledBitmap(square, MAX_THUMBNAIL_PX, MAX_THUMBNAIL_PX, true)
+            val scaled = if (side > maxPx) {
+                Bitmap.createScaledBitmap(square, maxPx, maxPx, true)
             } else {
                 square
             }
             owned.add(scaled)
-            return ByteArrayOutputStream().use { stream ->
-                scaled.compress(Bitmap.CompressFormat.PNG, 100, stream)
-                stream.toByteArray()
-            }
+            owned.remove(scaled)
+            return scaled
         } finally {
             owned.forEach { it.recycle() }
         }

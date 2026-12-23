@@ -268,6 +268,9 @@
     <string name="add_menu_in_menu">In menu</string>
     <string name="add_menu_remove">Remove from watch menu</string>
     <string name="add_menu_removed">Removed “%1$s” from the menu</string>
+    <string name="shortcut_name_change">Change name</string>
+    <string name="shortcut_show_in_menu">Show in watch menu</string>
+    <string name="shortcut_play_choice_short">Play or Shuffle is chosen on the watch</string>
     <string name="shortcut_cover_change">Change cover</string>
     <string name="shortcut_cover_pick">Choose a picture</string>
     <string name="shortcut_cover_original">Use the original cover</string>

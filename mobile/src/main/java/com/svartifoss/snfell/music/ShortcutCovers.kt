@@ -45,6 +45,19 @@ object ShortcutCovers {
     }
 
     /**
+     * [link]'s own cover large enough to fill the width of a phone, or null when there is none
+     * better than [forLink]. Blocking: it may ask the service, under the same switch as the covers.
+     */
+    fun largeForLink(context: Context, link: String): Bitmap? {
+        StreamingCollection.forLink(link)?.let { collection ->
+            val resource = bundledResource(collection) ?: return null
+            return BitmapFactory.decodeResource(context.resources, resource,
+                    BitmapFactory.Options().apply { inScaled = false })
+        }
+        return ShortcutArtworkFetcher.largeCover(context, link)
+    }
+
+    /**
      * [collection]'s bundled cover when it has one, else its official artwork when that was
      * fetched, else its drawn cover.
      */
