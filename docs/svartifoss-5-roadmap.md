@@ -74,7 +74,7 @@ Order is by what the person installing the app gains, then by risk.
 | # | Work | Status |
 | --- | --- | --- |
 | D1 | About 12 font families on the watch, the rest sent by the phone when a theme uses them | done, not seen between two devices |
-| D2 | A Baseline Profile of the app itself | waiting for a run on a device |
+| D2 | A Baseline Profile of the app itself | recorded on a TicWatch Pro 5 and a Pixel 3 (2026-12-23); the gain on the phone is not measured yet |
 
 ### E. Larger pieces
 
@@ -90,8 +90,8 @@ Chosen by the owner on 2026-12-22. The theme is a watch that knows what is playi
 
 | # | Work | Status |
 | --- | --- | --- |
-| G1 | Controls by kind of content (music, podcast or audiobook, video), detected and corrected per app (`music/ContentKind.kt`) | done, music seen on a Pixel 3; the jumps and their buttons not seen on a watch |
-| G2 | Continue where you left off in long content, with the speed remembered per app (`music/LongContentMemory.kt`) | done; the place kept, the row on the watch and its removal after two failures were seen with a silent track in Retro Music (2026-12-23), a successful continuation was not: Retro Music 3.5.0 never answers a request for its library. To be tried with a podcast app |
+| G1 | Controls by kind of content (music, podcast or audiobook, video), detected and corrected per app (`music/ContentKind.kt`) | done, seen on a Pixel 3 and a TicWatch Pro 5 with an AntennaPod episode: the buttons turned into 10 seconds back and 30 ahead, and each press moved by that much (2026-12-23) |
+| G2 | Continue where you left off in long content, with the speed remembered per app (`music/LongContentMemory.kt`) | done; the place kept, the row on the watch and its removal after two failures were seen with a silent track in Retro Music (2026-12-23). An AntennaPod 3.13.0 episode closed at 3:37 went on from 3:34 within two seconds, with nothing opening on the phone. The request was sent with the debug receiver, not from the row on the watch. Retro Music 3.5.0 never answers a request for its library |
 | G3 | Switch between the players open on the phone (`music/PlayerChoice.kt`) | done, seen on a Pixel 3 and a TicWatch Pro 5 (2026-12-23) |
 | G4 | Associate the watch as a companion device, so commands reach a locked phone (`streaming-app-interop.md`, 6.1) | open |
 | G5 | Pause when the watch comes off the wrist, and stop listening for gestures while it is off (`Wrist.kt` on the watch) | done; the gestures were seen to stop on a TicWatch Pro 5 with a simulated sensor (2026-12-23), the pause on a real wrist was not |
