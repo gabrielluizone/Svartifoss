@@ -46,6 +46,8 @@ Its declared action set is also worth remembering when adding transport features
 `ACTION_SET_PLAYBACK_SPEED`, no `ACTION_PLAY_FROM_*`. Anything beyond the seven listed above must
 degrade silently.
 
+Version 3.5.0 on a Pixel 3 (2026-12-23) never answered our connection to its library, neither accepting nor refusing, within 4 s. Its session appears about half a second after the request, without metadata but with the queue it saved, and closes as soon as the request is given up. A closed Retro Music can therefore only be asked to go on with what its own queue holds, while the request still stands.
+
 ### Echo
 
 Media3 `MediaLibraryService`. Implements `onGetLibraryRoot`, `onGetChildren`, `onGetSearchResult`,
@@ -73,6 +75,16 @@ contract. Browsing works; searching does not.
 `onSetMediaItems` resolves `song/<id>`, `artist/<artistId>/<songId>`, … from its own database, and
 notably expands the selection into a real queue (all songs, positioned at the picked one) rather
 than playing a single track. Good behaviour to expect from Media3 clients generally.
+
+### Podcast and audiobook players
+
+Read from their public source on 2026-12-23, for continuing an episode or a book. None of the three was tried on a device.
+
+- **AntennaPod** (`develop`, Media3) accepts any controller. Its media id is the episode's number, and playing it starts at the place the app saved, going back a little after a pause. Its library can be searched. It keeps the speed itself.
+- **Pocket Casts** (`main`) uses the episode's uuid as the media id, the episode as the title, the podcast as the artist and "Podcast" as the genre. Playing the id starts at its own saved place. Its caller check accepts apps with an enabled notification listener, which Svartifoss is. The legacy session ignores a speed set from outside, and its previous and next already jump.
+- **Voice** (`main`, Media3) publishes the book as the title and the chapter as the artist, and the duration is the chapter's. The media id is a chapter mark: playing it starts that chapter at its beginning and moves the book's place, so a seek has to follow. Connected with the "recent" hint, its library names the current book, and `play()` resumes it at its own place. That is why the ladder tries the hint first.
+
+YouTube Music publishes no media id, no address and none in its queue rows (seen on a Pixel 3), so an older mix can only be asked for by name there.
 
 ## What this means for Svartifoss
 
