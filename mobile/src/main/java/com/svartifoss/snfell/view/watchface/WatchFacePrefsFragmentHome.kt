@@ -228,22 +228,22 @@ private fun WatchFacePrefsFragment.toggleHomeElement(control: HomeSwitch, pref: 
     }
 }
 
-/** Gives all names one size, the largest at which the longest still fits its pill. */
+/** Gives all names one size, the largest at which the longest still fits its block. */
 private fun fitHomeElements(elements: LinearLayout) {
     val rows = (0 until elements.childCount).map { elements.getChildAt(it) as LinearLayout }
-    val pills = rows.flatMap { row -> (0 until row.childCount).map(row::getChildAt) }
-    if (pills.isEmpty() || elements.width == 0) return
+    val blocks = rows.flatMap { row -> (0 until row.childCount).map(row::getChildAt) }
+    if (blocks.isEmpty() || elements.width == 0) return
     val density = elements.resources.displayMetrics.density
-    // Around a name: the pill's margins and padding, its symbol and the gap after it.
-    val room = elements.width / WatchHomeModel.ELEMENT_COLUMNS - 42 * density
-    val labels = pills.map { it.findViewById<TextView>(R.id.watch_element_label) }
+    // Around a name: the block's margins and padding.
+    val room = elements.width / WatchHomeModel.ELEMENT_COLUMNS - 28 * density
+    val labels = blocks.map { it.findViewById<TextView>(R.id.watch_element_label) }
     val widest = labels.maxOf { it.paint.measureText(it.text.toString()) }
     if (widest <= room) return
     val size = labels.first().textSize * (room / widest).coerceAtLeast(0.72f)
     labels.forEach { it.setTextSize(TypedValue.COMPLEX_UNIT_PX, size) }
 }
 
-/** One element of the screen: filled while it is shown, outlined while it is hidden. */
+/** One element of the screen, with its dot lit while it is shown. */
 private fun LinearLayout.addHomeElement(
         control: HomeSwitch,
         pref: Preference,
@@ -252,33 +252,34 @@ private fun LinearLayout.addHomeElement(
 ) {
     val on = isShown(control, pref)
     val density = resources.displayMetrics.density
-    val pill = LayoutInflater.from(context).inflate(R.layout.item_watch_element, this, false)
-    pill.tag = control.key
-    val shape = GradientDrawable().apply {
-        cornerRadius = 24 * density
-        if (on) {
-            setColor(ColorUtils.setAlphaComponent(palette.accent, 0x33))
-        } else {
-            setStroke(density.roundToInt(), palette.divider)
-        }
+    val block = LayoutInflater.from(context).inflate(R.layout.item_watch_element, this, false)
+    block.tag = control.key
+    val fill = GradientDrawable().apply {
+        cornerRadius = 12 * density
+        setColor(if (on) ColorUtils.setAlphaComponent(palette.accent, 0x22)
+        else ColorUtils.setAlphaComponent(palette.onSurface, 0x0D))
     }
     val mask = GradientDrawable().apply {
-        cornerRadius = 24 * density
+        cornerRadius = 12 * density
         setColor(Color.WHITE)
     }
-    pill.background = RippleDrawable(
-            ColorStateList.valueOf(ContextCompat.getColor(context, R.color.lyra_ripple)), shape, mask)
-    pill.findViewById<ImageView>(R.id.watch_element_icon).apply {
+    block.background = RippleDrawable(
+            ColorStateList.valueOf(ContextCompat.getColor(context, R.color.lyra_ripple)), fill, mask)
+    block.findViewById<ImageView>(R.id.watch_element_icon).apply {
         val icon = control.iconRes?.let { ContextCompat.getDrawable(context, it) } ?: pref.icon
         setImageDrawable(icon?.constantState?.newDrawable(resources)?.mutate() ?: icon)
         imageTintList = ColorStateList.valueOf(if (on) palette.accent else palette.secondary)
     }
-    pill.findViewById<TextView>(R.id.watch_element_label).apply {
+    block.findViewById<View>(R.id.watch_element_dot).background = GradientDrawable().apply {
+        shape = GradientDrawable.OVAL
+        setColor(if (on) palette.accent else ColorUtils.setAlphaComponent(palette.onSurface, 0x33))
+    }
+    block.findViewById<TextView>(R.id.watch_element_label).apply {
         setText(control.labelRes)
         setTextColor(if (on) palette.onSurface else palette.secondary)
     }
-    pill.contentDescription = pref.title ?: context.getString(control.labelRes)
-    ViewCompat.setAccessibilityDelegate(pill, object : AccessibilityDelegateCompat() {
+    block.contentDescription = pref.title ?: context.getString(control.labelRes)
+    ViewCompat.setAccessibilityDelegate(block, object : AccessibilityDelegateCompat() {
         override fun onInitializeAccessibilityNodeInfo(host: View, info: AccessibilityNodeInfoCompat) {
             super.onInitializeAccessibilityNodeInfo(host, info)
             info.className = Switch::class.java.name
@@ -286,8 +287,8 @@ private fun LinearLayout.addHomeElement(
             info.isChecked = isShown(control, pref)
         }
     })
-    pill.setOnClickListener { onClick() }
-    addView(pill)
+    block.setOnClickListener { onClick() }
+    addView(block)
 }
 
 /** The seven areas show a representative setting. Long press still gives the full description. */
