@@ -8,6 +8,7 @@ import android.view.MotionEvent
 import android.view.View
 import android.view.ViewConfiguration
 import android.view.ViewGroup
+import android.widget.FrameLayout
 import android.widget.LinearLayout
 import androidx.recyclerview.widget.RecyclerView
 import androidx.viewpager2.widget.ViewPager2
@@ -26,7 +27,12 @@ class WatchHomePages(context: Context, attrs: AttributeSet?) : LinearLayout(cont
     private var startY = 0f
     private var overTabs = false
     private var onSelect: (Boolean) -> Unit = {}
-    private var bindPage: (Int, View) -> Unit = { _, _ -> }
+    /** Both lists, inflated once. The pager only shows them, so their height is always known. */
+    private val pages by lazy {
+        listOf(R.layout.pref_home_areas, R.layout.pref_home_quick).map {
+            LayoutInflater.from(context).inflate(it, pager, false)
+        }
+    }
 
     internal fun bind(
             showQuick: Boolean,
@@ -39,17 +45,12 @@ class WatchHomePages(context: Context, attrs: AttributeSet?) : LinearLayout(cont
     ) {
         setTag(R.id.tag_handles_accent_locally, true)
         this.onSelect = onSelect
-        bindPage = { position, root ->
-            if (position == 0) bindAreas(root) else bindQuick(root)
-        }
+        bindAreas(pages[0])
+        bindQuick(pages[1])
         tabs.setTabTextColors(secondary, textAccent)
         tabs.setSelectedTabIndicatorColor(accent)
-        val adapter = pager.adapter
-        if (adapter != null) {
-            // Updates to the live palette or a switch must not reset a swipe in progress.
-            adapter.notifyItemRangeChanged(0, adapter.itemCount, Unit)
-            return
-        }
+        // Updates to the live palette or a switch must not reset a swipe in progress.
+        if (pager.adapter != null) return
 
         pager.offscreenPageLimit = 1
         pager.adapter = PagesAdapter()
@@ -57,24 +58,53 @@ class WatchHomePages(context: Context, attrs: AttributeSet?) : LinearLayout(cont
         TabLayoutMediator(tabs, pager, false) { tab, position ->
             tab.setText(if (position == 0) R.string.watch_home_areas_title else R.string.watch_home_quick_title)
         }.attach()
+        balanceTabs()
         pager.registerOnPageChangeCallback(object : ViewPager2.OnPageChangeCallback() {
             override fun onPageSelected(position: Int) = this@WatchHomePages.onSelect(position == 1)
         })
     }
 
+    /**
+     * Gives every name the same room around it. Tabs of equal width leave a short name far more
+     * room than a long one, which looks off centre however exact it is.
+     */
+    private fun balanceTabs() {
+        val strip = tabs.getChildAt(0) as ViewGroup
+        for (index in 0 until strip.childCount) {
+            strip.getChildAt(index).layoutParams = LayoutParams(
+                    LayoutParams.WRAP_CONTENT, LayoutParams.MATCH_PARENT, 1f)
+        }
+    }
+
+    /** The pager is as tall as the taller list. Left to itself it takes the height of the page in
+     *  front and cuts the end of the other. */
+    override fun onMeasure(widthMeasureSpec: Int, heightMeasureSpec: Int) {
+        val width = MeasureSpec.makeMeasureSpec(MeasureSpec.getSize(widthMeasureSpec), MeasureSpec.EXACTLY)
+        val natural = MeasureSpec.makeMeasureSpec(0, MeasureSpec.UNSPECIFIED)
+        pager.layoutParams.height = pages.maxOf {
+            it.measure(width, natural)
+            it.measuredHeight
+        }
+        super.onMeasure(widthMeasureSpec, heightMeasureSpec)
+    }
+
     private inner class PagesAdapter : RecyclerView.Adapter<RecyclerView.ViewHolder>() {
-        override fun getItemCount() = 2
-        override fun getItemViewType(position: Int) =
-                if (position == 0) R.layout.pref_home_areas else R.layout.pref_home_quick
+        override fun getItemCount() = pages.size
+        override fun getItemViewType(position: Int) = position
 
         override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): RecyclerView.ViewHolder {
-            val page = LayoutInflater.from(parent.context).inflate(viewType, parent, false)
-            page.layoutParams.height = ViewGroup.LayoutParams.MATCH_PARENT
-            return object : RecyclerView.ViewHolder(page) {}
+            val frame = FrameLayout(parent.context)
+            frame.layoutParams = ViewGroup.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT)
+            return object : RecyclerView.ViewHolder(frame) {}
         }
 
-        override fun onBindViewHolder(holder: RecyclerView.ViewHolder, position: Int) =
-                bindPage(position, holder.itemView)
+        override fun onBindViewHolder(holder: RecyclerView.ViewHolder, position: Int) {
+            val page = pages[position]
+            if (page.parent === holder.itemView) return
+            (page.parent as? ViewGroup)?.removeView(page)
+            (holder.itemView as ViewGroup).addView(page)
+        }
     }
 
     // TabLayout normally handles taps only. Hand a deliberate horizontal drag on its labels

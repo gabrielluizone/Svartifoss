@@ -63,7 +63,7 @@ class WatchTabStructureTest {
                 .readText()
         assertTrue(pages.contains(
                 "if (position == 0) R.string.watch_home_areas_title else R.string.watch_home_quick_title"))
-        assertTrue(pages.contains("if (position == 0) R.layout.pref_home_areas else R.layout.pref_home_quick"))
+        assertTrue(pages.contains("listOf(R.layout.pref_home_areas, R.layout.pref_home_quick)"))
     }
 
     @Test

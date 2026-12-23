@@ -227,6 +227,9 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
     private var aodEditor: AodEditorPreference? = null
     private var miniButtonEditor: MiniButtonEditorPreference? = null
     private var homeShowsQuick = false
+
+    /** What an element hidden on Home goes back to, for as long as the page lives. */
+    internal val hiddenElementChoices = mutableMapOf<String, String>()
     private var homeThemesEditor: HomeThemesPreference? = null
     private var homePagesEditor: HomePagesPreference? = null
 

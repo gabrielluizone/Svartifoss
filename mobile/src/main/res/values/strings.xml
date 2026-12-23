@@ -3225,6 +3225,10 @@
     <!-- The Watch tab's Home: the quick adjustments card, and the line under its heading naming
          the theme every change is saved to (%1$s, a theme's name). -->
     <string name="watch_home_quick_title">Quick adjustments</string>
+    <string name="home_element_cover">Cover</string>
+    <string name="home_element_screen_on">Screen on</string>
+    <string name="home_element_edge_seek">Edge seek</string>
+    <string name="home_element_tap_icons">Tap icons</string>
     <string name="watch_home_scope_note">Changes are saved to %1$s</string>
     <string name="notification_queue_position">Track %1$d of %2$d</string>
     <string name="queue_window_played">Played · %1$d</string>

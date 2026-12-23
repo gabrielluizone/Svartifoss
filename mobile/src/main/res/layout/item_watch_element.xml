@@ -1,43 +1,45 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- One element of the watch's screen in the quick adjustments: a round symbol, filled while the
-     element is shown and only outlined while it is hidden, with its name underneath, the way the
-     theme strip above names its pictures. The whole tile is the touch target and acts as a switch. -->
+<!-- One element of the watch's screen in the quick adjustments: a pill with its symbol and name,
+     filled while the element is shown and only outlined while it is hidden. The whole pill is the
+     touch target and acts as a switch. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="0dp"
-    android:layout_height="wrap_content"
+    android:layout_height="48dp"
+    android:layout_margin="4dp"
     android:layout_weight="1"
-    android:background="?selectableItemBackground"
     android:clickable="true"
     android:focusable="true"
-    android:gravity="center_horizontal"
-    android:orientation="vertical"
-    android:paddingTop="8dp"
-    android:paddingBottom="8dp">
+    android:gravity="center"
+    android:orientation="horizontal"
+    android:paddingStart="6dp"
+    android:paddingEnd="6dp">
 
     <ImageView
         android:id="@+id/watch_element_icon"
-        android:layout_width="48dp"
-        android:layout_height="48dp"
+        android:layout_width="16dp"
+        android:layout_height="16dp"
         android:importantForAccessibility="no"
-        android:padding="13dp"
-        android:scaleType="fitCenter"
         tools:src="@drawable/ic_clock" />
 
-    <TextView
-        android:id="@+id/watch_element_label"
-        style="@style/LyraRowText"
-        android:layout_width="match_parent"
+    <com.svartifoss.snfell.view.CenteredTextBlock
+        android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="7dp"
-        android:ellipsize="end"
-        android:gravity="center_horizontal"
-        android:importantForAccessibility="no"
-        android:maxLines="1"
-        android:paddingStart="2dp"
-        android:paddingEnd="2dp"
-        android:textColor="@color/lyra_on_surface"
-        android:textSize="13sp"
-        tools:text="Clock" />
+        android:layout_marginStart="5dp"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/watch_element_label"
+            style="@style/LyraRowText"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:importantForAccessibility="no"
+            android:maxLines="1"
+            android:textColor="@color/lyra_on_surface"
+            android:textSize="12.5sp"
+            tools:text="Clock" />
+
+    </com.svartifoss.snfell.view.CenteredTextBlock>
 
 </LinearLayout>

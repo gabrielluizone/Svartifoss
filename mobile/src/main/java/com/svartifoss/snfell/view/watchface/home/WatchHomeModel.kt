@@ -1,19 +1,42 @@
 package com.svartifoss.snfell.view.watchface.home
 
+import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
 import com.svartifoss.snfell.R
+import com.svartifoss.snfell.common.FaceElements
 import com.svartifoss.snfell.view.watchface.PlayerEditorModel
 import com.svartifoss.snfell.view.watchface.WatchFacePrefsFragment
 
-/** Each On screen switch uses the short label from the editor and the full preference title
- * for accessibility. */
-internal enum class HomeSwitch(val key: String, @StringRes val labelRes: Int) {
+/**
+ * One element of the player that Quick adjustments shows or hides, in the order they are offered.
+ * The label is short, and the full preference title goes to accessibility.
+ *
+ * An element kept by a "when" picker ([hiddenValue], [shownValue]) is a switch over its two ends.
+ */
+internal enum class HomeSwitch(
+        val key: String,
+        @StringRes val labelRes: Int,
+        @DrawableRes val iconRes: Int? = null,
+        val hiddenValue: String? = null,
+        val shownValue: String? = null
+) {
     TITLE("wear_show_track_title", R.string.category_wf_typography_title),
     ARTIST("wear_show_track_artist", R.string.category_wf_typography_artist),
     APP_ICON("wear_show_source_icon", R.string.category_wf_typography_icon),
-    CLOCK("always_show_time", R.string.category_wf_clock),
+    COVER_NOTE("wear_note_show_cover", R.string.home_element_cover),
+    COVER_CHAT("wear_chat_show_cover", R.string.home_element_cover),
+    COVER_METADATA("wear_metadata_show_cover", R.string.home_element_cover),
+    CLOCK("always_show_time", R.string.category_wf_clock, R.drawable.ic_clock),
+    TRACK_TIME("wear_track_time_mode", R.string.category_wf_typography_track_time,
+            R.drawable.ic_timelapse, hiddenValue = "never", shownValue = "always"),
     PROGRESS("wear_edge_progress_visible", R.string.watch_element_progress),
-    CONTROLS("wear_classic_icons_visible", R.string.controls_header)
+    CONTROLS("wear_classic_icons_visible", R.string.controls_header),
+    MINI_BUTTONS("wear_mini_buttons_mode", R.string.watch_section_mini_buttons,
+            hiddenValue = "never", shownValue = "always"),
+    UP_NEXT("wear_show_up_next_pill", R.string.quick_block_upnext),
+    SCREEN_ON("wear_keep_screen_on", R.string.home_element_screen_on),
+    EDGE_SEEK("wear_edge_seek_enabled", R.string.home_element_edge_seek),
+    TAP_ICONS("wear_quadrant_tap_flash", R.string.home_element_tap_icons)
 }
 
 /**
@@ -23,10 +46,6 @@ internal enum class HomeSwitch(val key: String, @StringRes val labelRes: Int) {
  * Every control here is a view over a Preference that lives on one of the seven pages and keeps
  * its place there - nothing moves in storage or in search. The rows open that preference's own
  * picker (the grids of pictures for the styles), and the switches flip that preference.
- *
- * Mini buttons are deliberately absent: their visibility is a four-way choice, and the row draws
- * nothing until actions are assigned on the Controls tab, so on a screen meant to be obvious it
- * would be a control with no visible effect.
  *
  * Pure, so which keys appear and on which layouts is pinned by a JVM test, and the per-layout rule
  * is the owning page's, never a second copy of a face list.
@@ -48,8 +67,13 @@ internal object WatchHomeModel {
 
     val SWITCHES: List<HomeSwitch> = HomeSwitch.entries
 
-    /** Up to four elements share one line; more go in lines of three, so names keep their room. */
-    fun elementColumns(count: Int): Int = if (count in 1..4) count else 3
+    /** The elements are a square of pills, three by three on every layout. */
+    const val ELEMENT_COLUMNS = 3
+    const val ELEMENTS = 9
+
+    /** What [face] offers: the first nine elements it draws. */
+    fun switchesFor(face: String): List<HomeSwitch> =
+            SWITCHES.filter { appliesToFace(it, face) }.take(ELEMENTS)
 
     /** One representative picker per area. Its entry is already localized by the editor. */
     val areaPickers = mapOf(
@@ -81,6 +105,7 @@ internal object WatchHomeModel {
      * which the Text page owns, are drawn by all of them.
      */
     fun appliesToFace(control: HomeSwitch, face: String): Boolean {
+        if (control == HomeSwitch.UP_NEXT) return FaceElements.drawsUpNextPill(face)
         val spec = PlayerEditorModel.specFor(control.key) ?: return true
         return PlayerEditorModel.appliesToFace(spec.control, face)
     }

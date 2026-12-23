@@ -1,5 +1,6 @@
 package com.svartifoss.snfell.view.watchface.home
 
+import com.svartifoss.snfell.common.FaceElements
 import com.svartifoss.snfell.common.ThemeAppearance
 import com.svartifoss.snfell.view.watchface.AodEditorModel
 import com.svartifoss.snfell.view.watchface.BackgroundEditorModel
@@ -73,19 +74,39 @@ class WatchHomeModelTest {
     }
 
     @Test
-    fun `no line of elements is wider than four or left with one`() {
-        assertEquals(listOf(3, 1, 2, 3, 4, 3, 3), (0..6).map(WatchHomeModel::elementColumns))
+    fun `every layout offers nine elements and names each once`() {
+        ThemeAppearance.ALLOWED_BASE_FACES.forEach { face ->
+            val shown = WatchHomeModel.switchesFor(face)
+            assertEquals(face, WatchHomeModel.ELEMENTS, shown.size)
+            assertEquals(face, shown.size, shown.map { it.labelRes }.distinct().size)
+        }
+    }
+
+    @Test
+    fun `an element kept by a picker switches between two of its values`() {
+        WatchHomeModel.SWITCHES.forEach { control ->
+            assertEquals(control.name, control.hiddenValue == null, control.shownValue == null)
+            assertEquals(control.name, control.key.endsWith("_mode"), control.hiddenValue != null)
+        }
     }
 
     /** The rule is the Player page's, not a copy: a control appears exactly where its row does. */
     @Test
     fun `switches follow the owning page on every layout`() {
         ThemeAppearance.ALLOWED_BASE_FACES.forEach { face ->
-            WatchHomeModel.SWITCHES.forEach { control ->
+            WatchHomeModel.SWITCHES.minus(HomeSwitch.UP_NEXT).forEach { control ->
                 val spec = PlayerEditorModel.specFor(control.key)
                 val expected = spec?.let { PlayerEditorModel.appliesToFace(it.control, face) } ?: true
                 assertEquals("${control.name} on $face", expected, WatchHomeModel.appliesToFace(control, face))
             }
+        }
+    }
+
+    @Test
+    fun `the Up Next pill is offered only where the layout draws it`() {
+        ThemeAppearance.ALLOWED_BASE_FACES.forEach { face ->
+            assertEquals(face, FaceElements.drawsUpNextPill(face),
+                    WatchHomeModel.appliesToFace(HomeSwitch.UP_NEXT, face))
         }
     }
 

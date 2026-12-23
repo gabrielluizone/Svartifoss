@@ -1,8 +1,11 @@
 package com.svartifoss.snfell.view.watchface
 
 import android.content.res.ColorStateList
+import android.graphics.Color
 import android.graphics.drawable.Drawable
 import android.graphics.drawable.GradientDrawable
+import android.graphics.drawable.RippleDrawable
+import android.util.TypedValue
 import android.view.LayoutInflater
 import android.view.View
 import android.widget.Button
@@ -15,8 +18,8 @@ import androidx.core.content.ContextCompat
 import androidx.core.graphics.ColorUtils
 import androidx.core.view.AccessibilityDelegateCompat
 import androidx.core.view.ViewCompat
+import androidx.core.view.doOnNextLayout
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
-import androidx.core.view.isVisible
 import androidx.preference.ListPreference
 import androidx.preference.Preference
 import androidx.preference.PreferenceManager
@@ -31,6 +34,7 @@ import com.svartifoss.snfell.view.settings.FaceScopedPreferenceDataStore
 import com.svartifoss.snfell.view.settings.TreatmentSwatchDrawable
 import com.svartifoss.snfell.view.settings.WatchFontCatalog
 import com.svartifoss.snfell.view.settings.parseHexOrDefault
+import com.svartifoss.snfell.view.watchface.home.HomeSwitch
 import com.svartifoss.snfell.view.watchface.home.WatchHomeModel
 import com.svartifoss.snfell.view.watchface.theme.WatchThemeRepository
 import java.util.Locale
@@ -109,29 +113,23 @@ internal fun WatchFacePrefsFragment.bindHomeQuick(root: View) {
 
     val elements = root.findViewById<LinearLayout>(R.id.home_quick_elements)
     elements.removeAllViews()
-    val shown = WatchHomeModel.SWITCHES.filter { WatchHomeModel.appliesToFace(it, appearance.baseFace) }
-            .mapNotNull { control -> findPreference<TwoStatePreference>(control.key)?.let { control to it } }
-    val columns = WatchHomeModel.elementColumns(shown.size)
-    shown.chunked(columns).forEach { line ->
-        val row = LinearLayout(requireContext())
-        elements.addView(row, LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT))
-        line.forEach { (control, pref) ->
-            row.addHomeElement(control.key, getString(control.labelRes), pref, palette) {
-                val next = !pref.isChecked
-                if (pref.callChangeListener(next)) pref.isChecked = next
-                refreshHomeValues()
+    WatchHomeModel.switchesFor(appearance.baseFace)
+            .mapNotNull { control -> findPreference<Preference>(control.key)?.let { control to it } }
+            .chunked(WatchHomeModel.ELEMENT_COLUMNS)
+            .forEach { line ->
+                val row = LinearLayout(requireContext())
+                elements.addView(row, LinearLayout.LayoutParams(
+                        LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT))
+                line.forEach { (control, pref) ->
+                    row.addHomeElement(control, pref, palette) {
+                        toggleHomeElement(control, pref, appearance.baseFace)
+                        refreshHomeValues()
+                    }
+                }
             }
-        }
-        // Keeps a shorter last line under the columns above it.
-        repeat(columns - line.size) {
-            row.addView(View(requireContext()), LinearLayout.LayoutParams(0, 0, 1f))
-        }
-    }
-    root.findViewById<TextView>(R.id.home_quick_screen_heading).apply {
-        isVisible = shown.isNotEmpty()
-        setTextColor(palette.textAccent)
-    }
+    if (elements.width > 0) fitHomeElements(elements)
+    else elements.doOnNextLayout { it.post { fitHomeElements(elements) } }
+    root.findViewById<TextView>(R.id.home_quick_screen_heading).setTextColor(palette.textAccent)
     root.findViewById<TextView>(R.id.home_quick_scope).apply {
         text = getString(R.string.watch_home_scope_note, activeThemeName(appearance))
         setTextColor(palette.secondary)
@@ -208,45 +206,88 @@ private fun LinearLayout.addHomeChoice(
     row.setOnClickListener { onClick() }
 }
 
+private fun isShown(control: HomeSwitch, pref: Preference): Boolean = when (pref) {
+    is TwoStatePreference -> pref.isChecked
+    is ListPreference -> pref.value != control.hiddenValue
+    else -> false
+}
+
+/** Shows or hides [control] through its own preference, so its validation, storage and preview
+ *  listener run. An element shown only at times returns to the choice it was hidden from. */
+private fun WatchFacePrefsFragment.toggleHomeElement(control: HomeSwitch, pref: Preference, face: String) {
+    val show = !isShown(control, pref)
+    if (pref is TwoStatePreference) {
+        if (pref.callChangeListener(show)) pref.isChecked = show
+    } else if (pref is ListPreference) {
+        val memory = "${control.key}@$face"
+        val next = if (show) hiddenElementChoices.remove(memory) ?: control.shownValue else {
+            pref.value?.let { hiddenElementChoices[memory] = it }
+            control.hiddenValue
+        }
+        if (next != null && pref.callChangeListener(next)) pref.value = next
+    }
+}
+
+/** Gives all names one size, the largest at which the longest still fits its pill. */
+private fun fitHomeElements(elements: LinearLayout) {
+    val rows = (0 until elements.childCount).map { elements.getChildAt(it) as LinearLayout }
+    val pills = rows.flatMap { row -> (0 until row.childCount).map(row::getChildAt) }
+    if (pills.isEmpty() || elements.width == 0) return
+    val density = elements.resources.displayMetrics.density
+    // Around a name: the pill's margins and padding, its symbol and the gap after it.
+    val room = elements.width / WatchHomeModel.ELEMENT_COLUMNS - 42 * density
+    val labels = pills.map { it.findViewById<TextView>(R.id.watch_element_label) }
+    val widest = labels.maxOf { it.paint.measureText(it.text.toString()) }
+    if (widest <= room) return
+    val size = labels.first().textSize * (room / widest).coerceAtLeast(0.72f)
+    labels.forEach { it.setTextSize(TypedValue.COMPLEX_UNIT_PX, size) }
+}
+
 /** One element of the screen: filled while it is shown, outlined while it is hidden. */
 private fun LinearLayout.addHomeElement(
-        key: String,
-        label: CharSequence,
-        pref: TwoStatePreference,
+        control: HomeSwitch,
+        pref: Preference,
         palette: WatchFacePrefsFragment.EditorPalette,
         onClick: () -> Unit
 ) {
-    val on = pref.isChecked
-    val tile = LayoutInflater.from(context).inflate(R.layout.item_watch_element, this, false)
-    tile.tag = key
-    tile.findViewById<ImageView>(R.id.watch_element_icon).apply {
-        val icon = pref.icon
-        setImageDrawable(icon?.constantState?.newDrawable(resources)?.mutate() ?: icon)
-        imageTintList = ColorStateList.valueOf(if (on) palette.accent else palette.secondary)
-        background = GradientDrawable().apply {
-            shape = GradientDrawable.OVAL
-            if (on) {
-                setColor(ColorUtils.setAlphaComponent(palette.accent, 0x33))
-            } else {
-                setStroke((1.5f * resources.displayMetrics.density).roundToInt(), palette.divider)
-            }
+    val on = isShown(control, pref)
+    val density = resources.displayMetrics.density
+    val pill = LayoutInflater.from(context).inflate(R.layout.item_watch_element, this, false)
+    pill.tag = control.key
+    val shape = GradientDrawable().apply {
+        cornerRadius = 24 * density
+        if (on) {
+            setColor(ColorUtils.setAlphaComponent(palette.accent, 0x33))
+        } else {
+            setStroke(density.roundToInt(), palette.divider)
         }
     }
-    tile.findViewById<TextView>(R.id.watch_element_label).apply {
-        text = label
+    val mask = GradientDrawable().apply {
+        cornerRadius = 24 * density
+        setColor(Color.WHITE)
+    }
+    pill.background = RippleDrawable(
+            ColorStateList.valueOf(ContextCompat.getColor(context, R.color.lyra_ripple)), shape, mask)
+    pill.findViewById<ImageView>(R.id.watch_element_icon).apply {
+        val icon = control.iconRes?.let { ContextCompat.getDrawable(context, it) } ?: pref.icon
+        setImageDrawable(icon?.constantState?.newDrawable(resources)?.mutate() ?: icon)
+        imageTintList = ColorStateList.valueOf(if (on) palette.accent else palette.secondary)
+    }
+    pill.findViewById<TextView>(R.id.watch_element_label).apply {
+        setText(control.labelRes)
         setTextColor(if (on) palette.onSurface else palette.secondary)
     }
-    tile.contentDescription = pref.title ?: label
-    ViewCompat.setAccessibilityDelegate(tile, object : AccessibilityDelegateCompat() {
+    pill.contentDescription = pref.title ?: context.getString(control.labelRes)
+    ViewCompat.setAccessibilityDelegate(pill, object : AccessibilityDelegateCompat() {
         override fun onInitializeAccessibilityNodeInfo(host: View, info: AccessibilityNodeInfoCompat) {
             super.onInitializeAccessibilityNodeInfo(host, info)
             info.className = Switch::class.java.name
             info.isCheckable = true
-            info.isChecked = pref.isChecked
+            info.isChecked = isShown(control, pref)
         }
     })
-    tile.setOnClickListener { onClick() }
-    addView(tile)
+    pill.setOnClickListener { onClick() }
+    addView(pill)
 }
 
 /** The seven areas show a representative setting. Long press still gives the full description. */
