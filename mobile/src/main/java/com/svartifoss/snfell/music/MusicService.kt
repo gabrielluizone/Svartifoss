@@ -2035,6 +2035,12 @@ class MusicService : LifecycleService(), MessageClient.OnMessageReceivedListener
                     liveRecheckHandler.postDelayed(liveRecheck, it + LIVE_RECHECK_SLACK_MS)
                 }
             }
+            if (!musicStateBuilder.hasTitle()) {
+                queuedTrack(mediaController)?.let { track ->
+                    track.title?.toString()?.let { musicStateBuilder.title = it }
+                    track.subtitle?.toString()?.let { musicStateBuilder.artist = it }
+                }
+            }
 
             if (playbackState != null) {
                 val elapsedRealtimeNow = android.os.SystemClock.elapsedRealtime()
@@ -4840,11 +4846,11 @@ class MusicService : LifecycleService(), MessageClient.OnMessageReceivedListener
     private suspend fun openPlayerEntries(): List<CustomList.ListEntry> {
         val controlled = currentMediaController?.sessionToken
         val players = OpenPlayers.offer(mediaSessionProvider.openSessions().map { controller ->
+            val title = controller.metadata?.getString(MediaMetadata.METADATA_KEY_TITLE).orEmpty()
             OpenPlayer(
                     session = controller.sessionToken,
                     packageName = controller.packageName,
-                    title = controller.metadata
-                            ?.getString(MediaMetadata.METADATA_KEY_TITLE).orEmpty(),
+                    title = title.ifBlank { queuedTrack(controller)?.title?.toString().orEmpty() },
                     playing = controller.isPlaying(),
                     controlled = controller.sessionToken == controlled)
         })
@@ -4886,6 +4892,25 @@ class MusicService : LifecycleService(), MessageClient.OnMessageReceivedListener
                     }
                     .build()
         }
+    }
+
+    /**
+     * The track a paused [controller] would go on with, read from its queue.
+     *
+     * A player that was opened and not played yet (Retro Music does this) restores its queue and
+     * its position and publishes no metadata until the first play, so the queue is the only thing
+     * that names the track. Only for a paused session: a stopped one is not about to go on.
+     */
+    private fun queuedTrack(controller: MediaController): android.media.MediaDescription? {
+        val state = controller.playbackState ?: return null
+        if (state.state != PlaybackState.STATE_PAUSED) return null
+        val queue = controller.queue ?: return null
+        val row = ActiveQueueRow.index(
+                queueIds = queue.map { it.queueId },
+                titles = emptyList(),
+                activeQueueId = state.activeQueueItemId,
+                playingTitle = null)
+        return queue.getOrNull(row)?.description
     }
 
     /**
