@@ -44,6 +44,7 @@ import androidx.viewpager2.widget.ViewPager2
 import com.google.android.material.color.MaterialColors
 import com.google.android.material.snackbar.Snackbar
 import com.google.android.material.tabs.TabLayoutMediator
+import com.svartifoss.snfell.view.attachPagerTabs
 import androidx.core.view.ViewCompat
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat.AccessibilityActionCompat
 import com.svartifoss.snfell.R
@@ -622,15 +623,9 @@ class WatchFaceFragment : Fragment() {
                 return WatchFacePrefsFragment.newInstance(section, highlight)
             }
         }
-        // A tab tap jumps straight to its page. With the mediator's default smooth scroll, a tap
-        // several tabs away animates through every page in between, and when one of those pages
-        // finished laying out mid-scroll the pager could come to rest on a different page from the
-        // selected tab - Always-on selected, Mini buttons on screen - with nothing to correct it.
-        tabMediator = TabLayoutMediator(
-                binding.watchTabs, binding.watchPager,
-                /* autoRefresh = */ true, /* smoothScroll = */ false) { tab, position ->
+        tabMediator = attachPagerTabs(binding.watchTabs, binding.watchPager) { tab, position ->
             tab.setText(SECTIONS[position].title)
-        }.also { it.attach() }
+        }
         tintNavigation()
     }
 

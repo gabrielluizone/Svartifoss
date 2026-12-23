@@ -485,7 +485,7 @@
     <string name="setting_wear_keep_screen_on">Keep the screen on</string>
     <string name="setting_wear_keep_screen_on_description">Stop the watch screen blanking on its inactivity timeout while a Svartifoss screen is open. Lowering your wrist still dims the watch \u2014 that gesture belongs to the system. Uses more battery. The lyrics screen always stays on regardless of this setting.</string>
     <string name="setting_lyrics_enabled">Look up lyrics online</string>
-    <string name="setting_lyrics_enabled_description">Let the phone fetch synced lyrics from LRCLIB when you open the lyrics screen on the watch. The track name, artist and length are sent; nothing else, and nothing is stored on disk. Turn this off and the lyrics screen reports that lookups are disabled.</string>
+    <string name="setting_lyrics_enabled_description">The phone looks up synced lyrics on LRCLIB when you open them on the watch. It sends the track’s name, artist and length, and saves nothing.</string>
     <string name="setting_overlay_blur_radius">Overlay blur</string>
     <string name="setting_overlay_blur_radius_description">Blur strength (px) of the frosted backdrop behind the volume/seek rings and the quick actions panel — independent from the album art background blur</string>
     <string name="category_action_list">Action List</string>
@@ -582,11 +582,11 @@
     <string name="no_watch_app_button">Open on watch</string>
     <string name="required_permission">Required permission</string>
     <string name="setting_pause_on_swipe_exit">Pause playback on swipe exit</string>
-    <string name="setting_pause_on_swipe_exit_description">Automatically pause any playback when exiting Svartifoss on the watch via swipe-left gesture.\n\nExiting via power button is not affected and it will never auto-pause.</string>
+    <string name="setting_pause_on_swipe_exit_description">Pauses the music when you leave the watch app with a swipe. Leaving with the side button never pauses it.</string>
     <string name="setting_pause_off_wrist">Pause when you take the watch off</string>
     <string name="setting_pause_off_wrist_description">The music pauses a few seconds after the watch leaves your wrist. Putting it back on does not start it again.</string>
     <string name="setting_pause_asleep">Pause when you fall asleep</string>
-    <string name="setting_pause_asleep_description">%s. The music fades out and pauses once your arm has been still for that long, and moving keeps it playing. Experimental: lying still while awake can set it off, and it uses more watch battery.</string>
+    <string name="setting_pause_asleep_description">%s. Once your arm has been still that long, the music fades out and pauses. Moving keeps it playing. Experimental, and uses more watch battery.</string>
     <string-array name="wear_pause_asleep_entries">
         <item>Off</item>
         <item>After 10 minutes</item>
@@ -600,7 +600,7 @@
         <item>30</item>
     </string-array>
     <string name="setting_rotating_crown_off_period">Rotary input screen on delay</string>
-    <string name="setting_rotating_crown_off_period_description">Rotating inputs (for example rotating crowns) can be oversensitive on some devices. To prevent accidental volume changes, rotary input will be disabled for <![CDATA[<b>%1$s milliseconds</b>]]> after you turn the screen on.</string>
+    <string name="setting_rotating_crown_off_period_description">Ignores the crown for <![CDATA[<b>%1$s milliseconds</b>]]> after the screen turns on, so that the volume does not change by accident.</string>
     <string name="setting_rotary_seek">Seek with rotary crown</string>
     <string name="setting_rotary_seek_description">When enabled, rotating the crown scrubs through the current track instead of changing volume. Volume can still be changed with on-screen or physical buttons.</string>
     <string name="setting_wear_rotary_action">Rotary crown / bezel</string>
@@ -610,7 +610,7 @@
     <string name="setting_rotating_sensitivity">Rotary input sensitivity</string>
     <string name="setting_rotating_sensitivity_description">Sensitivity for rotary input. Higher number means moving the rotary crown the same way will increase volume for more. Currently set to <![CDATA[<b>%1$s%%</b>]]>.</string>
     <string name="setting_disable_ambient_physical_double_click">Disable physical button double click in ambient</string>
-    <string name="setting_disable_ambient_physical_double_click_description">Some watches have buggy buttons where single click of the physical button in ambient mode sometimes gets registered as double click.\n\nIf you experience this, you can enable this option to completely disable double clicks in ambient mode (e.g. clicking twice will just activate single click action). Clicking button twice when watch is active is not affected.</string>
+    <string name="setting_disable_ambient_physical_double_click_description">For watches whose button reports one press as two while the screen is dimmed. There a double press then counts as a single one. With the screen on, nothing changes.</string>
     <string name="setting_haptic_feedback">Haptic feedback</string>
     <string name="setting_haptic_feedback_description">Vibrate the watch when pressing buttons.</string>
     <string name="setting_auto_start">Open Svartifoss automatically</string>
@@ -2761,16 +2761,16 @@
     </string-array>
 
     <string name="setting_close_timeout">Close timeout</string>
-    <string name="setting_close_timeout_description">Svartifoss will automatically close itself when there is no music playing for <![CDATA[<b>%1$s seconds</b>]]>. Feature is disabled when timeout is set to 0 seconds. Please not that, to save battery, this option may not be too accurate at times and it might delay the closing for up to a minute.</string>
+    <string name="setting_close_timeout_description">Closes the watch app after <![CDATA[<b>%1$s seconds</b>]]> without music playing. 0 turns this off. To save battery it can take up to a minute longer.</string>
     <string name="setting_wear_close_on_idle">Close on \"Nothing playing\"</string>
-    <string name="setting_wear_close_on_idle_description">Automatically closes the watch app about a minute after it reaches the idle \"Nothing playing\" screen, so it never lingers there. Independent of the close timeout above, which covers a paused track.</string>
+    <string name="setting_wear_close_on_idle_description">Closes the watch app about a minute after it shows Nothing playing. The timeout above is for a paused track.</string>
     <string name="setting_wear_hide_from_recents">Hide from recent apps</string>
-    <string name="setting_wear_hide_from_recents_description">Keeps the watch app out of the watch\'s recent apps list once you close it or use another app. Useful if you open it from the watch face or the Now Bar instead. It stays reachable exactly as before, and music and the background connection are not affected.</string>
+    <string name="setting_wear_hide_from_recents_description">Keeps the watch app out of the recent apps when you leave it. Good if you open it from the watch face or the Now Bar. The music goes on as before.</string>
     <string name="setting_wear_shortcut_details">Play or Shuffle on the watch</string>
-    <string name="setting_wear_shortcut_details_description">Picking a saved link on the watch, from its shortcut list, the Shortcuts Tile or the actions menu, first shows its cover with Play and Shuffle. Turn off to start it straight away instead. Buttons and gestures assigned to one link always start it straight away.</string>
+    <string name="setting_wear_shortcut_details_description">Picking a saved link shows its cover with Play and Shuffle. Turn off to start it right away. Buttons and gestures assigned to a link always do.</string>
     <string name="category_notifications">Notification popup</string>
     <string name="setting_enable_notifications">Show notification popup</string>
-    <string name="setting_enable_notifications_description">This feature requires another app to manage notifications (Vibration Center for Wear).\n\nWhenever Vibration Center vibrates the watch, Svartifoss will display popup of the notification text, allowing you to glance at notification quickly without leaving Svartifoss.</string>
+    <string name="setting_enable_notifications_description">Shows a notification’s text over Svartifoss when your watch vibrates for it. Needs the separate app Vibration Center for Wear.</string>
     <string name="setting_notification_timeout">Notification popup timeout</string>
     <string name="setting_notification_timeout_description">Notification popup will automatically close itself after <![CDATA[<b>%1$s seconds</b>]]>. Enter 0 to disable auto-close.</string>
     <string name="app_required">App required</string>
@@ -2854,14 +2854,14 @@
     <string name="online_lookup_tracks_message">The Metadata layout shows what the playing app publishes. Svartifoss can ask MusicBrainz, a free public database, for the rest, such as the label, release date and genre. Only the track and artist names are sent. You can change this later under Settings, Apps.</string>
     <string name="online_lookup_tracks_row">Adds details such as the label, release date and genre from MusicBrainz. Only the track and artist names are sent.</string>
     <string name="setting_shortcut_artwork">Fetch shortcut names and artwork online</string>
-    <string name="setting_shortcut_artwork_description">Look up each saved link’s name, cover and public creator or description from the service’s preview data. Details appear on the shortcut screen; the thumbnail is shown on the phone list, watch menu and assigned buttons. Each is fetched once, and only the public share link is sent. Off by default: with it off, “Get name from link” makes the same request only when you tap it. On the watch’s shortcut screen, YouTube Music playlists and albums also list their songs, looked up through YouTube; with it off, only when you tap “See songs”.</string>
+    <string name="setting_shortcut_artwork_description">Gets the name, cover and description of each saved link from its service, once, by sending only the public link. Also lists the songs of YouTube Music playlists and albums on the watch, through YouTube. Off, both happen only when you ask.</string>
     <string name="setting_queue_local_artwork">Queue covers from your library</string>
     <string name="setting_queue_local_artwork_description">Local music players publish queue covers as library references. Grant media access so they can be shown on the watch queue. No internet access is involved.</string>
     <string name="setting_queue_local_artwork_granted">Media access granted — local queue covers will be shown</string>
     <string name="setting_queue_local_artwork_denied">Media access denied. Enable it in Android settings to show local queue covers.</string>
     <string name="setting_queue_remote_artwork">Fetch queue covers online</string>
     <string name="setting_queue_remote_artwork_short_description">Streaming apps (YouTube Music clients, Echo Music…) publish queue covers as links, not images, so this downloads and caches them. Turn it off to keep the queue fully offline — those rows then show no cover at all.</string>
-    <string name="setting_queue_remote_artwork_description">Streaming players publish queue covers as links rather than images. Download each one once, cached on this phone, to show them on the watch queue. Only the cover URL the player already published is requested — no account or personal data. On by default; turn it off to keep the queue fully offline.</string>
+    <string name="setting_queue_remote_artwork_description">Downloads the covers a streaming player publishes as links, once each, to show them in the watch’s queue. Only those links are opened. Turn off to keep the queue offline.</string>
     <string name="watch_streaming_shortcuts_empty">Add tracks, albums or playlists for Quick Actions and the watch menu</string>
     <plurals name="watch_streaming_shortcuts_summary">
         <item quantity="one">%1$d saved shortcut · Available in Quick Actions and the watch menu</item>
@@ -2909,7 +2909,7 @@
     <string name="setting_crash_reporting">Send crash reports</string>
     <string name="setting_crash_reporting_description">Send Firebase Crashlytics diagnostics to help fix failures. Enabled by default; turn it off at any time.</string>
     <string name="setting_announcements">Announcement notifications</string>
-    <string name="setting_announcements_description">Occasional notifications from the developer — new releases, important notices. Sent via Firebase Cloud Messaging; there\'s no account or user list involved. Enabled by default; turn it off at any time.</string>
+    <string name="setting_announcements_description">Occasional news from the developer, such as a new release. Sent through Firebase Cloud Messaging, without an account.</string>
     <string name="announcement_notification_channel">Announcements</string>
     <string name="announcement_notification_fallback_title">Svartifoss</string>
     <string name="playlist_shortcuts_help">Share a playlist, album or track directly to Svartifoss, paste a copied link, or add one manually. The watch asks the phone to open it; no service login is required.</string>
@@ -3121,7 +3121,7 @@
     <string name="setting_wear_metadata_identifiers">Identifiers</string>
     <string name="setting_wear_metadata_identifiers_description">ISRC and catalogue ids. Off by default — useful when you want one, noise when you do not.</string>
     <string name="setting_metadata_lookup">Look up track details online</string>
-    <string name="setting_metadata_lookup_description">Fills in what the playing app did not publish — ISRC, label, release date — from MusicBrainz, a free public database. Off by default. The Metadata watch face works without it; this only adds rows. Nothing is sent unless you turn this on and select that face, and only the track name and artist are sent.</string>
+    <string name="setting_metadata_lookup_description">Adds details the player leaves out, such as the label and release date, from MusicBrainz. Only for the Metadata layout. Sends the track and artist names.</string>
     <string name="wear_font_inter">Inter</string>
     <string name="wear_font_inter_description">A neutral, highly legible interface sans designed for everyday reading</string>
     <string name="wear_font_atkinson_hyperlegible">Atkinson Hyperlegible</string>
@@ -3184,7 +3184,7 @@
     <string name="setting_youtube_api_key_bundled">YouTube key included in this app; users do not need to add one</string>
     <string name="setting_youtube_api_key_dialog_title">Paste your YouTube Data API v3 key</string>
     <string name="setting_youtube_api_key_description">When a player publishes no artwork, Svartifoss searches YouTube through Google\'s YouTube Data API, sending the channel and title together with this key, and uses the thumbnail of a video that matches exactly. Leave it empty to use the key included in this app. A key you paste stays on this phone: it is not sent to the watch or included in Svartifoss configuration backups.</string>
-    <string name="setting_online_artwork_description">Let the watch face show a picture looked up online \u2014 the performing artist, or an album cover for a player that publishes none. Your phone does the lookup and caches the result; only the track and artist names are sent, to Deezer\'s public catalogue. It is also what finds a cover for a track whose app publishes none at all, such as a YouTube video: the phone asks YouTube for that video\'s own thumbnail (sending the channel and title to Google\'s YouTube Data API), then Deezer for an album cover, and uses a result only when it matches. Off, only the player\'s own artwork is used.</string>
+    <string name="setting_online_artwork_description">Looks up a picture of the artist, or a cover when the player has none. The phone sends the track and artist names to Deezer and, for a track without a cover, also to YouTube. Off, only the player’s own pictures are used.</string>
 
     <string-array name="wear_text_block_align_entries">
         <item>Follow face</item>

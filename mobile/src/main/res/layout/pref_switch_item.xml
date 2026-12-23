@@ -47,9 +47,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:textSize="13sp"
-            android:textColor="@color/lyra_pref_summary_selector"
-            android:ellipsize="end"
-            android:maxLines="4" />
+            android:textColor="@color/lyra_pref_summary_selector" />
 
     </com.svartifoss.snfell.view.CenteredTextBlock>
 

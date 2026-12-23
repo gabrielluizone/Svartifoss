@@ -54,14 +54,24 @@ class SettingsCatalogTest {
     }
 
     @Test
-    fun tappingAppsJumpsDirectlyToTheNotificationControls() {
-        val relative = "src/main/java/com/svartifoss/snfell/view/settings/SettingsHomeFragment.kt"
-        val source = listOf(File(relative), File("mobile/$relative")).first { it.isFile }.readText()
-        val mediator = source.substringAfter("TabLayoutMediator(").substringBefore(") { tab")
-                .replace(Regex("""/\*.*?\*/"""), "").filterNot { it.isWhitespace() }
-        assertTrue("Smooth scrolling through intervening pages can land on Data & support",
-                mediator.endsWith("binding.settingsPager,true,false"))
+    fun everyPagerSlidesAndJumpsTheSameWay() {
+        val root = listOf(File("src/main/java"), File("mobile/src/main/java")).first { it.isDirectory }
+        val byHand = root.walkTopDown()
+                .filter { it.extension == "kt" && it.name != "PagerTabs.kt" }
+                .filter { Regex("""\bTabLayoutMediator\(""").containsMatchIn(it.readText()) }
+                .map { it.name }.toList()
+        assertEquals("Use attachPagerTabs, or a swipe loses its slide or a far tap stops on the wrong page",
+                emptyList<String>(), byHand)
         assertTrue("cat_system_access" in SettingsCatalog.SETTINGS_SECTIONS.getValue("apps"))
+    }
+
+    @Test
+    fun longDescriptionsAreNotCut() {
+        for (row in listOf("pref_item", "pref_switch_item")) {
+            val layout = listOf(File("src/main/res/layout/$row.xml"), File("mobile/src/main/res/layout/$row.xml"))
+                    .first { it.isFile }.readText()
+            assertTrue("$row cuts its description", "maxLines" !in layout && "ellipsize" !in layout)
+        }
     }
 
     @Test

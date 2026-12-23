@@ -13,8 +13,8 @@ import android.widget.LinearLayout
 import androidx.recyclerview.widget.RecyclerView
 import androidx.viewpager2.widget.ViewPager2
 import com.google.android.material.tabs.TabLayout
-import com.google.android.material.tabs.TabLayoutMediator
 import com.svartifoss.snfell.R
+import com.svartifoss.snfell.view.attachPagerTabs
 import kotlin.math.abs
 
 /** One horizontal pager inside the vertical preference list. The preview and theme strip
@@ -55,9 +55,9 @@ class WatchHomePages(context: Context, attrs: AttributeSet?) : LinearLayout(cont
         pager.offscreenPageLimit = 1
         pager.adapter = PagesAdapter()
         pager.setCurrentItem(if (showQuick) 1 else 0, false)
-        TabLayoutMediator(tabs, pager, false) { tab, position ->
+        attachPagerTabs(tabs, pager) { tab, position ->
             tab.setText(if (position == 0) R.string.watch_home_areas_title else R.string.watch_home_quick_title)
-        }.attach()
+        }
         balanceTabs()
         pager.registerOnPageChangeCallback(object : ViewPager2.OnPageChangeCallback() {
             override fun onPageSelected(position: Int) = this@WatchHomePages.onSelect(position == 1)

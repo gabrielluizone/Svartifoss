@@ -16,6 +16,7 @@ import com.svartifoss.snfell.R
 import com.svartifoss.snfell.common.MiscPreferences
 import com.svartifoss.snfell.databinding.FragmentSettingsHomeBinding
 import com.svartifoss.snfell.view.TitledActivity
+import com.svartifoss.snfell.view.attachPagerTabs
 import com.svartifoss.snfell.view.mainactivity.MainActivity
 
 /** Settings grouped into focused, horizontally swipeable sections. */
@@ -97,13 +98,9 @@ class SettingsHomeFragment : Fragment() {
             }
         }
 
-        // Match the watch editor. Inflating intervening pages during a long animated jump can
-        // leave Apps selected with Data & support on screen. Swiping still works normally.
-        tabsMediator = TabLayoutMediator(
-                binding.settingsTabs, binding.settingsPager,
-                /* autoRefresh = */ true, /* smoothScroll = */ false) { tab, position ->
+        tabsMediator = attachPagerTabs(binding.settingsTabs, binding.settingsPager) { tab, position ->
             tab.setText(sections[position].title)
-        }.also { it.attach() }
+        }
 
         selectedSection = (savedInstanceState?.getInt(STATE_SELECTED_SECTION)
             ?: requestedSection?.let { key -> sections.indexOfFirst { it.key == key } }

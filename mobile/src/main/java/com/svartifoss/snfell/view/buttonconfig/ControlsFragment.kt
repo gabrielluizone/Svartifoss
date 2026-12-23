@@ -13,6 +13,7 @@ import com.svartifoss.snfell.R
 import com.svartifoss.snfell.databinding.FragmentControlsBinding
 import com.svartifoss.snfell.view.ActivityResultReceiver
 import com.svartifoss.snfell.view.TitledActivity
+import com.svartifoss.snfell.view.attachPagerTabs
 import com.svartifoss.snfell.view.mainactivity.MainActivity
 
 /**
@@ -55,12 +56,12 @@ class ControlsFragment : Fragment(), ActivityResultReceiver {
                 ButtonConfigFragment.newInstance(position == MODE_PLAYING)
         }
 
-        tabsMediator = TabLayoutMediator(binding.controlsTabs, binding.controlsPager) { tab, position ->
+        tabsMediator = attachPagerTabs(binding.controlsTabs, binding.controlsPager) { tab, position ->
             tab.setText(
                 if (position == MODE_PLAYING) R.string.controls_state_playing
                 else R.string.controls_state_stopped
             )
-        }.also { it.attach() }
+        }
 
         selectedMode = (savedInstanceState?.getInt(STATE_SELECTED_MODE) ?: lastSelectedMode)
             .coerceIn(MODE_PLAYING, MODE_STOPPED)
