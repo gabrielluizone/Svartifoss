@@ -52,7 +52,7 @@ enum class ContentKind(val jump: TrackButtonJump?) {
          * song whose next button jumps thirty seconds is a broken button.
          */
         fun of(signs: ContentSigns): ContentKind {
-            if (signs.packageName in SPEECH_APPS) return SPEECH
+            if (isSpeechApp(signs.packageName)) return SPEECH
             when (signs.declaredType) {
                 TYPE_MUSIC -> return MUSIC
                 TYPE_AUDIOBOOK_CHAPTER, TYPE_PODCAST_EPISODE, TYPE_NEWS -> return SPEECH
@@ -72,6 +72,9 @@ enum class ContentKind(val jump: TrackButtonJump?) {
                 else -> MUSIC
             }
         }
+
+        /** Whether [packageName] plays nothing but podcasts and audiobooks. */
+        fun isSpeechApp(packageName: String): Boolean = packageName in SPEECH_APPS
 
         private fun videoOf(signs: ContentSigns): ContentKind =
                 if (signs.live || signs.durationMs >= LONG_VIDEO_MS) VIDEO else MUSIC

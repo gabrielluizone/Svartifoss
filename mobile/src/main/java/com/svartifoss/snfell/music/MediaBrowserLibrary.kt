@@ -48,7 +48,7 @@ object MediaBrowserLibrary {
         }
     }
 
-    private suspend fun childrenOf(
+    internal suspend fun childrenOf(
             browser: MediaBrowserCompat,
             parentId: String
     ): List<MediaBrowserCompat.MediaItem> = suspendCancellableCoroutine { continuation ->

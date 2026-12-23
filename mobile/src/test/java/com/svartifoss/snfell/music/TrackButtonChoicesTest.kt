@@ -29,17 +29,17 @@ class TrackButtonChoicesTest {
 
     @Test
     fun `a choice wins over what is playing and over what the player offers`() {
-        val asked = { throw AssertionError("The content was asked about") }
-        assertNull(TrackButtonChoices.resolve(TrackButtonMode.TRACKS, seekable = true, kind = asked))
-        assertEquals(ContentKind.VIDEO.jump,
-                TrackButtonChoices.resolve(TrackButtonMode.VIDEO, seekable = false, kind = asked))
+        assertNull(TrackButtonChoices.resolve(
+                TrackButtonMode.TRACKS, seekable = true, kind = ContentKind.SPEECH))
+        assertEquals(ContentKind.VIDEO.jump, TrackButtonChoices.resolve(
+                TrackButtonMode.VIDEO, seekable = false, kind = ContentKind.MUSIC))
     }
 
     @Test
     fun `without a choice only a player that can seek gets jumps`() {
         assertEquals(ContentKind.SPEECH.jump,
-                TrackButtonChoices.resolve(null, seekable = true) { ContentKind.SPEECH })
-        assertNull(TrackButtonChoices.resolve(null, seekable = true) { ContentKind.MUSIC })
-        assertNull(TrackButtonChoices.resolve(null, seekable = false) { ContentKind.SPEECH })
+                TrackButtonChoices.resolve(null, seekable = true, kind = ContentKind.SPEECH))
+        assertNull(TrackButtonChoices.resolve(null, seekable = true, kind = ContentKind.MUSIC))
+        assertNull(TrackButtonChoices.resolve(null, seekable = false, kind = ContentKind.SPEECH))
     }
 }

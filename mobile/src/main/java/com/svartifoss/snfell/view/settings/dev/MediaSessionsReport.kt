@@ -16,6 +16,7 @@ import com.svartifoss.snfell.music.StreamingService
 import com.svartifoss.snfell.music.VisibleLaunchIntents
 import com.svartifoss.snfell.music.VisiblePlaybackMemory
 import com.svartifoss.snfell.music.VisiblePlaybackPlan
+import com.svartifoss.snfell.music.playingRowOf
 
 /** Named framework [PlaybackState] actions, for a human-readable dump of what a session claims to
  *  support - see [com.svartifoss.snfell.music.MediaSessionCapabilities] for why that claim is a
@@ -113,6 +114,9 @@ internal fun buildMediaSessionsReport(context: Context): String {
                 queue.isEmpty() -> "published, empty"
                 else -> "${queue.size} item(s)"
             })
+            playingRowOf(controller)?.let {
+                appendLine("  Its row in the queue: \"${it.title}\", id ${it.mediaId}, uri ${it.mediaUri}")
+            }
 
             val playbackInfo = controller.playbackInfo
             val signs = SessionContent(context).signsOf(

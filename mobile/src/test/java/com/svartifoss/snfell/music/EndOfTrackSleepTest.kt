@@ -1,7 +1,6 @@
 package com.svartifoss.snfell.music
 
 import com.svartifoss.snfell.music.EndOfTrackSleep.Decision
-import com.svartifoss.snfell.music.EndOfTrackSleep.Playback
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Test
@@ -15,7 +14,7 @@ class EndOfTrackSleepTest {
             playing: Boolean = true,
             speed: Float = 1f,
             at: Long = 1_000_000L
-    ) = Playback(key, positionMs, durationMs, playing, speed, at)
+    ) = PlaybackReading(key, positionMs, durationMs, playing, speed, at)
 
     @Test
     fun `a playing track is paused just before its end`() {

@@ -62,6 +62,7 @@ import com.svartifoss.snfell.R
 import com.svartifoss.snfell.common.AlbumAccentSource
 import com.svartifoss.snfell.common.CustomLists
 import com.svartifoss.snfell.common.LibraryEntry
+import com.svartifoss.snfell.common.UnfinishedEntry
 import com.svartifoss.snfell.proto.ShortcutPlayMode
 import com.svartifoss.snfell.watch.communication.CustomListItemWithIcon
 import com.svartifoss.snfell.watch.communication.CustomListWithBitmaps
@@ -279,9 +280,10 @@ private fun MenuListLayer(
                         )
                     }
                     is MenuContent.Custom -> {
-                        // Search history deletes on long-press. A playable search result uses the
-                        // same gesture to append it to the phone player's queue; browsable rows
-                        // are navigation targets and therefore do not offer either action.
+                        // A past search and something left unfinished are taken off their list by
+                        // a long press. A playable search result uses the same gesture to append
+                        // it to the phone player's queue; browsable rows are navigation targets
+                        // and therefore do not offer either action.
                         val deletable = content.list.listId == CustomLists.SEARCH_HISTORY
 
                         itemsIndexed(content.list.items) { _, item ->
@@ -298,7 +300,8 @@ private fun MenuListLayer(
                                         appIcon = content.list.listId == CustomLists.OPEN_PLAYERS,
                                         onClick = if (alwaysPickCenter) onCenterConfirm
                                                   else { { onEntryClick(content.list.listId, item.listItem.entryId) } },
-                                        onLongClick = if (deletable || queueable) {
+                                        onLongClick = if (deletable || queueable ||
+                                                UnfinishedEntry.id(item.listItem.entryId) != null) {
                                             { onEntryLongClick(content.list.listId, item.listItem.entryId) }
                                         } else {
                                             null

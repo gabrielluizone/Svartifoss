@@ -76,8 +76,8 @@ import com.svartifoss.snfell.common.PlaybackPositionEstimate
 import com.svartifoss.snfell.common.PlayerBackgroundStyle
 import com.svartifoss.snfell.common.AppearanceContext
 import com.svartifoss.snfell.common.ThemeAppearance
-import com.svartifoss.snfell.common.TrackButtonJump
 import com.svartifoss.snfell.common.TrackMetadataFields
+import com.svartifoss.snfell.common.UnfinishedEntry
 import com.svartifoss.snfell.common.logging.logSummary
 import com.svartifoss.snfell.common.actions.StandardActions
 import com.svartifoss.snfell.common.buttonconfig.ButtonInfo
@@ -167,6 +167,8 @@ class MusicService : LifecycleService(), MessageClient.OnMessageReceivedListener
         /** The app icons of the open players: drawn at 30dp, so this is ample on any watch, and
          *  they all travel in one message. */
         private const val PLAYER_ICON_PX = 96
+        /** From an item starting to play until its position is believed. */
+        private const val UNFINISHED_SETTLE_MS = 1_000L
 
         /** Cap on resolving one neighbouring cover. Shorter than the queue's own, because this
          *  one is speculative: art that needs ten seconds of network is not going to beat the
@@ -1255,6 +1257,7 @@ class MusicService : LifecycleService(), MessageClient.OnMessageReceivedListener
         queueRefreshHandler.removeCallbacksAndMessages(null)
         // A timer with no service to act on it would fire into nothing.
         sleepTimer.release()
+        longContent.stopFollowing()
         trackHistorySaveHandler.removeCallbacks(saveTrackHistory)
         liveRecheckHandler.removeCallbacks(liveRecheck)
         persistTrackHistory()
@@ -1289,6 +1292,7 @@ class MusicService : LifecycleService(), MessageClient.OnMessageReceivedListener
                 currentMediaController = null
                 notificationState = null
                 notificationLifetime.playbackChanged(false)
+                longContent.stopFollowing()
                 refreshPersistentNotification()
                 transmitError(it.message ?: "")
 
@@ -1635,18 +1639,15 @@ class MusicService : LifecycleService(), MessageClient.OnMessageReceivedListener
     private fun durationOf(controller: MediaController): Long =
             controller.metadata?.getLong(MediaMetadata.METADATA_KEY_DURATION)?.takeIf { it > 0L } ?: 0L
 
-    /** Issued unconditionally, like every transport command in this switch - a session that does
-     *  not implement ACTION_SET_PLAYBACK_SPEED reports the same speed back on its next state,
-     *  which is a harmless no-op rather than a reason to withhold the command. */
     /**
-     * What [state] says about the track for a sleep timer waiting for its end, or null when no
+     * What [state] says about the track, for the sleep timer and [longContent], or null when no
      * track is readable. The position is dated back by the state's own age, so the reading is
-     * true at the moment it names - see [EndOfTrackSleep.Playback.positionAt].
+     * true at the moment it names - see [PlaybackReading.positionAt].
      */
-    private fun sleepTimerReadingOf(meta: MediaMetadata?, state: MusicState): EndOfTrackSleep.Playback? {
+    private fun playbackReadingOf(meta: MediaMetadata?, state: MusicState): PlaybackReading? {
         if (meta == null) return null
         val now = android.os.SystemClock.elapsedRealtime()
-        return EndOfTrackSleep.Playback(
+        return PlaybackReading(
                 trackKey = trackKeyOf(meta),
                 positionMs = state.positionMs,
                 durationMs = state.durationMs,
@@ -1696,12 +1697,28 @@ class MusicService : LifecycleService(), MessageClient.OnMessageReceivedListener
         }
     }
 
-    private fun setPlaybackSpeed(multiplier: Float) {
-        // The framework method exists only from API 29 while this app supports API 23.
-        // MediaControllerCompat carries the same command through its support protocol on older
-        // phones, which also keeps this direct-message path aligned with SetPlaybackSpeedAction.
-        val controller = currentCompatController ?: return
-        controller.transportControls.setPlaybackSpeed(multiplier)
+    /** The speed somebody chose on the watch, for what it controls. */
+    fun setPlaybackSpeed(speed: Float) {
+        val controller = currentMediaController ?: return
+        longContent.speedChosen(controller.packageName, speed)
+        applyPlaybackSpeed(controller, speed)
+    }
+
+    /**
+     * Issued unconditionally, like every transport command here - a session that does not implement
+     * ACTION_SET_PLAYBACK_SPEED reports the same speed back on its next state, which is a harmless
+     * no-op rather than a reason to withhold the command.
+     */
+    private fun applyPlaybackSpeed(controller: MediaController, speed: Float) {
+        try {
+            // The framework method exists only from API 29 while this app supports API 23.
+            // MediaControllerCompat carries the same command through its support protocol on older
+            // phones, and sending needs no handshake (see applySessionShuffle).
+            MediaControllerCompat(this, MediaSessionCompat.Token.fromToken(controller.sessionToken))
+                    .transportControls.setPlaybackSpeed(speed)
+        } catch (e: RuntimeException) {
+            Timber.w(e, "Could not set the speed of %s", controller.packageName)
+        }
     }
 
     /**
@@ -1952,6 +1969,7 @@ class MusicService : LifecycleService(), MessageClient.OnMessageReceivedListener
         // Each binder read of metadata can unparcel a new cover. Share this reading across
         // the position estimate, pending seek, sleep timer and artwork for this state only.
         val meta = mediaController?.metadata
+        var contentKind = ContentKind.MUSIC
         if (mediaController == null) {
             musicStateBuilder.playing = false
         } else {
@@ -2054,7 +2072,7 @@ class MusicService : LifecycleService(), MessageClient.OnMessageReceivedListener
                 }
             }
             if (!musicStateBuilder.hasTitle()) {
-                queuedTrack(mediaController)?.let { track ->
+                queuedTrackOf(mediaController)?.let { track ->
                     track.title?.toString()?.let { musicStateBuilder.title = it }
                     track.subtitle?.toString()?.let { musicStateBuilder.artist = it }
                 }
@@ -2196,7 +2214,12 @@ class MusicService : LifecycleService(), MessageClient.OnMessageReceivedListener
 
             musicStateBuilder.audioBlock = phoneAudioBlock(info).code
 
-            trackButtonJump(mediaController, meta, playbackState, info, musicStateBuilder.live)?.let {
+            val choice = TrackButtonChoices.read(preferences.getStringSet(
+                    TrackButtonChoices.PREFERENCE_KEY, null).orEmpty())[mediaController.packageName]
+            contentKind = choice?.kind ?: ContentKind.of(sessionContent.signsOf(
+                    mediaController.packageName, meta, playbackState, info, musicStateBuilder.live))
+            // What previous and next do on the watch, unless they change tracks.
+            TrackButtonChoices.resolve(choice, musicStateBuilder.seekable, contentKind)?.let {
                 musicStateBuilder.trackBackSeconds = it.backSeconds
                 musicStateBuilder.trackForwardSeconds = it.forwardSeconds
             }
@@ -2228,10 +2251,18 @@ class MusicService : LifecycleService(), MessageClient.OnMessageReceivedListener
                 musicState.playing || mediaSessionProvider.playsBehindChoice)
         refreshPersistentNotification()
 
-        // Before the dedupe below, deliberately: a timer waiting for the end of the track needs
-        // every reading, including the position-only ones that are not worth a transmission.
+        // Before the dedupe below, deliberately: a timer waiting for the end of the track and the
+        // memory of long things need every reading, including the position-only ones that are not
+        // worth a transmission.
+        val reading = playbackReadingOf(meta, musicState)
         if (sleepTimer.atTrackEnd) {
-            sleepTimer.observe(sleepTimerReadingOf(meta, musicState))
+            sleepTimer.observe(reading)
+        }
+        longContent.observe(mediaController, meta, contentKind, reading)?.let { speed ->
+            if (mediaController != null) {
+                Timber.d("Back to %s x in %s", speed, mediaController.packageName)
+                applyPlaybackSpeed(mediaController, speed)
+            }
         }
 
         // Compared by its pixels, never by reference. MediaController.getMetadata() is a binder
@@ -2306,22 +2337,8 @@ class MusicService : LifecycleService(), MessageClient.OnMessageReceivedListener
 
     private val sessionContent = SessionContent(this)
 
-    /** What previous and next do on the watch for what is playing, or null to change tracks. */
-    private fun trackButtonJump(
-            controller: MediaController,
-            meta: MediaMetadata?,
-            state: PlaybackState?,
-            info: MediaController.PlaybackInfo?,
-            live: Boolean
-    ): TrackButtonJump? {
-        val choices = TrackButtonChoices.read(
-                preferences.getStringSet(TrackButtonChoices.PREFERENCE_KEY, null).orEmpty())
-        return TrackButtonChoices.resolve(
-                choice = choices[controller.packageName],
-                seekable = ((state?.actions ?: 0L) and PlaybackState.ACTION_SEEK_TO) != 0L) {
-            ContentKind.of(sessionContent.signsOf(controller.packageName, meta, state, info, live))
-        }
-    }
+    /** Where long things were left and the speed they are heard at. */
+    private val longContent by lazy { LongContentMemory(this) }
 
     /**
      * Debounced re-push of the playback queue custom list. The delay lets the player app settle
@@ -3519,14 +3536,20 @@ class MusicService : LifecycleService(), MessageClient.OnMessageReceivedListener
         }
     }
 
-    /** Removes one entry from a watch-managed deletable custom list (currently just search
-     *  history) and re-pushes the updated list so the watch's menu updates immediately. */
-    private fun onCustomMenuItemDeleted(customListItemAction: CustomListItemAction) {
+    /** Removes one entry the watch may delete - a past search, something left unfinished - and
+     *  sends the list again so the menu open on the watch updates at once. */
+    private fun onCustomMenuItemDeleted(customListItemAction: CustomListItemAction, node: String) {
         when (customListItemAction.listId) {
             CustomLists.SEARCH_HISTORY -> {
                 SearchHistoryStorage.remove(this, customListItemAction.entryId)
                 lifecycleScope.launchWithPlayServicesErrorHandling(this) {
                     sendSearchHistoryToWatch()
+                }
+            }
+            CustomLists.OPEN_PLAYERS -> {
+                longContent.remove(UnfinishedEntry.id(customListItemAction.entryId) ?: return)
+                lifecycleScope.launchWithPlayServicesErrorHandling(this) {
+                    answerOpenPlayers(node)
                 }
             }
         }
@@ -4880,36 +4903,43 @@ class MusicService : LifecycleService(), MessageClient.OnMessageReceivedListener
     }
 
     /**
-     * The players open on the phone as rows for the watch, the one it controls first, or the one
-     * row saying there is none.
+     * The players open on the phone as rows for the watch, the one it controls first, and under
+     * them the long things that were left before their end. One row saying that there is no player
+     * when there is neither.
      *
      * The song leads and the app is its mark, as in the menu's other rows: the notification glyph
      * this phone has learned for the app, or its launcher icon before there is one.
      */
     private suspend fun openPlayerEntries(): List<CustomList.ListEntry> {
         val controlled = currentMediaController?.sessionToken
-        val players = OpenPlayers.offer(mediaSessionProvider.openSessions().map { controller ->
-            val title = controller.metadata?.getString(MediaMetadata.METADATA_KEY_TITLE).orEmpty()
+        val open = mediaSessionProvider.openSessions().map { controller ->
             OpenPlayer(
                     session = controller.sessionToken,
                     packageName = controller.packageName,
-                    title = title.ifBlank { queuedTrack(controller)?.title?.toString().orEmpty() },
+                    title = UnfinishedPlayback.titleOf(controller).orEmpty(),
                     playing = controller.isPlaying(),
                     controlled = controller.sessionToken == controlled)
-        })
-        if (players.isEmpty()) {
-            return listOf(CustomList.ListEntry.newBuilder()
-                    .setEntryId(CustomLists.SPECIAL_ITEM_ERROR)
-                    .setEntryTitle(getString(R.string.error_no_open_players))
-                    .build())
+        }
+        val players = OpenPlayers.offer(open)
+        val unfinished = UnfinishedItems.offered(
+                longContent.items,
+                nowMs = System.currentTimeMillis(),
+                isOpen = { item ->
+                    open.any { it.packageName == item.packageName &&
+                            UnfinishedItems.isTitleOf(item, it.title) }
+                },
+                canBeAsked = { UnfinishedPlayback.canAsk(this, it) })
+        if (players.isEmpty() && unfinished.isEmpty()) {
+            return listOf(messageEntry(getString(R.string.error_no_open_players)))
         }
 
         val ids = players.mapIndexed { index, player -> "${player.packageName}|$index" }
         offeredPlayers = ids.zip(players.map { it.session }).toMap()
-        val icons = withContext(Dispatchers.Default) {
-            players.map { player ->
+        val apps = (players.map { it.packageName } + unfinished.map { it.packageName }).distinct()
+        val marks = withContext(Dispatchers.Default) {
+            apps.associateWith { packageName ->
                 try {
-                    ShortcutAppMark.forPackage(this@MusicService, player.packageName)?.let { mark ->
+                    ShortcutAppMark.forPackage(this@MusicService, packageName)?.let { mark ->
                         rasterizeSourceIcon(mark.drawable, PLAYER_ICON_PX)?.let { it to mark.tintable }
                     }
                 } catch (_: RuntimeException) {
@@ -4917,50 +4947,104 @@ class MusicService : LifecycleService(), MessageClient.OnMessageReceivedListener
                 }
             }
         }
-        return players.mapIndexed { index, player ->
-            val app = applicationLabel(player.packageName).ifBlank { player.packageName }
-            val state = getString(
-                    if (player.playing) R.string.open_player_playing else R.string.open_player_paused)
-            CustomList.ListEntry.newBuilder()
-                    .setEntryId(ids[index])
-                    .setEntryTitle(player.title.ifBlank { app })
-                    // The state first: on a small watch the end of the line is what gets cut, and
-                    // the mark beside it already says which app this is.
-                    .setEntrySubtitle(if (player.title.isBlank()) state else "$state \u2022 $app")
+
+        // What can be cut from the end of the line on a small watch is the app, which the mark
+        // beside it already names.
+        fun entry(id: String, packageName: String, title: String, about: String?): CustomList.ListEntry {
+            val app = applicationLabel(packageName).ifBlank { packageName }
+            return CustomList.ListEntry.newBuilder()
+                    .setEntryId(id)
+                    .setEntryTitle(title.ifBlank { app })
+                    .setEntrySubtitle(listOfNotNull(about, app.takeIf { title.isNotBlank() })
+                            .joinToString(" \u2022 "))
                     .apply {
-                        icons[index]?.let { (png, tintable) ->
+                        marks[packageName]?.let { (png, tintable) ->
                             entryIconPng = ByteString.copyFrom(png)
                             entryIconTintable = tintable
                         }
                     }
                     .build()
         }
+
+        val entries = players.mapIndexedTo(mutableListOf()) { index, player ->
+            entry(ids[index], player.packageName, player.title, getString(
+                    if (player.playing) R.string.open_player_playing else R.string.open_player_paused))
+        }
+        if (unfinished.isNotEmpty()) {
+            entries += messageEntry(getString(R.string.unfinished_heading))
+            unfinished.mapTo(entries) {
+                entry(UnfinishedEntry.encode(it.id), it.packageName, it.title, timeLeftIn(it))
+            }
+        }
+        return entries
+    }
+
+    /** A line of text among the rows of a list, or all there is to say instead of them. */
+    private fun messageEntry(message: String): CustomList.ListEntry = CustomList.ListEntry.newBuilder()
+            .setEntryId(CustomLists.SPECIAL_ITEM_ERROR)
+            .setEntryTitle(message)
+            .build()
+
+    private fun timeLeftIn(item: UnfinishedItem): String? {
+        val minutes = UnfinishedItems.minutesLeft(item) ?: return null
+        return if (minutes < 60) getString(R.string.unfinished_minutes_left, minutes)
+        else getString(R.string.unfinished_hours_left, minutes / 60, minutes % 60)
     }
 
     /**
-     * The track a paused [controller] would go on with, read from its queue.
-     *
-     * A player that was opened and not played yet (Retro Music does this) restores its queue and
-     * its position and publishes no metadata until the first play, so the queue is the only thing
-     * that names the track. Only for a paused session: a stopped one is not about to go on.
+     * Goes on with something long that was left: its app is asked for it with nothing opening on
+     * the phone, and the place is ours only when the app did not find one of its own.
      */
-    private fun queuedTrack(controller: MediaController): android.media.MediaDescription? {
-        val state = controller.playbackState ?: return null
-        if (state.state != PlaybackState.STATE_PAUSED) return null
-        val queue = controller.queue ?: return null
-        val row = ActiveQueueRow.index(
-                queueIds = queue.map { it.queueId },
-                titles = emptyList(),
-                activeQueueId = state.activeQueueItemId,
-                playingTitle = null)
-        return queue.getOrNull(row)?.description
+    private fun continueUnfinished(item: UnfinishedItem) {
+        // The same slot as a shortcut: whichever was picked last is the one that is wanted.
+        shortcutPlaybackJob?.cancel()
+        pendingShortcutShuffle = null
+        mediaSessionProvider.forgetChoice()
+        shortcutPlaybackJob = lifecycleScope.launchWithPlayServicesErrorHandling(this) {
+            val sessions = {
+                mediaSessionProvider.openSessions().filter { it.packageName == item.packageName }
+            }
+            val played = UnfinishedPlayback.start(this@MusicService, item, sessions)
+            Timber.d("Going on with something of %s: %s", item.packageName, played)
+            if (!played) {
+                longContent.failed(item.id)
+                transmitCustomList(CustomLists.OPEN_PLAYERS, listOf(messageEntry(getString(
+                        R.string.unfinished_not_played,
+                        applicationLabel(item.packageName).ifBlank { item.packageName }))))
+                return@launchWithPlayServicesErrorHandling
+            }
+
+            // A player that does know the place says so within the first moments.
+            delay(UNFINISHED_SETTLE_MS)
+            val controller = sessions().firstOrNull { it.isPlaying() }
+                    ?: return@launchWithPlayServicesErrorHandling
+            if (!ContentKind.isSpeechApp(item.packageName) &&
+                    item.speed != controller.playbackState?.playbackSpeed) {
+                applyPlaybackSpeed(controller, item.speed)
+            }
+            val startedAt = livePositionMs(controller) ?: return@launchWithPlayServicesErrorHandling
+            UnfinishedItems.placeToGoTo(item, startedAt, durationOf(controller))?.let {
+                Timber.d("It started at %d, going to %d", startedAt, it)
+                issueSeek(controller, it)
+            }
+        }
     }
 
     /**
      * Makes the picked player the one the watch controls. Nothing starts and nothing pauses: the
-     * watch shows that player's track, and play is the next press.
+     * watch shows that player's track, and play is the next press. Something left unfinished has no
+     * player to show, so picking it does start it.
      */
     private fun onOpenPlayerSelected(entryId: String) {
+        UnfinishedEntry.id(entryId)?.let { id ->
+            val item = longContent.items.firstOrNull { it.id == id }
+            if (item != null) {
+                continueUnfinished(item)
+            } else {
+                lifecycleScope.launchWithPlayServicesErrorHandling(this) { sendOpenPlayersToWatch() }
+            }
+            return
+        }
         // A list sent before this service was recreated names sessions it no longer knows; the
         // app it belonged to is the closest thing to what was picked.
         val token = offeredPlayers[entryId]
@@ -5171,7 +5255,8 @@ class MusicService : LifecycleService(), MessageClient.OnMessageReceivedListener
                 applyScreenFaceFromWatch(String(event.data, Charsets.UTF_8))
             }
             CommPaths.MESSAGE_DELETE_CUSTOM_LIST_ITEM -> {
-                onCustomMenuItemDeleted(CustomListItemAction.parseFrom(event.data))
+                onCustomMenuItemDeleted(
+                        CustomListItemAction.parseFrom(event.data), event.sourceNodeId)
             }
             CommPaths.MESSAGE_REQUEST_LYRICS -> {
                 sendLyricsToWatch(LyricsRequest.parseFrom(event.data))

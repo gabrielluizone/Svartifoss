@@ -3,8 +3,6 @@ package com.svartifoss.snfell.actions.playback
 import android.content.Context
 import android.graphics.drawable.Drawable
 import android.os.PersistableBundle
-import android.support.v4.media.session.MediaControllerCompat
-import android.support.v4.media.session.MediaSessionCompat
 import androidx.appcompat.content.res.AppCompatResources
 import com.svartifoss.snfell.R
 import com.svartifoss.snfell.actions.ActionHandler
@@ -57,13 +55,7 @@ class SetPlaybackSpeedAction : SelectableAction {
     class Handler @Inject constructor(private val service: MusicService) :
             ActionHandler<SetPlaybackSpeedAction> {
         override suspend fun handleAction(action: SetPlaybackSpeedAction) {
-            val controller = service.currentMediaController ?: return
-            val compatController = MediaControllerCompat(
-                    service,
-                    MediaSessionCompat.Token.fromToken(controller.sessionToken))
-            // MediaControllerCompat routes this through the support protocol below API 29;
-            // calling framework TransportControls.setPlaybackSpeed there would crash.
-            compatController.transportControls.setPlaybackSpeed(action.speed)
+            service.setPlaybackSpeed(action.speed)
         }
     }
 

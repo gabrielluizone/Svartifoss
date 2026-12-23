@@ -33,34 +33,6 @@ object EndOfTrackSleep {
     /** A track that changed within this much of its end is taken to have finished on its own. */
     const val NATURAL_END_TOLERANCE_MS = 3_000L
 
-    /** One reading of the session, with the position as it was at [atRealtimeMs]. */
-    data class Playback(
-            val trackKey: String,
-            val positionMs: Long,
-            val durationMs: Long,
-            val playing: Boolean,
-            val speed: Float,
-            val atRealtimeMs: Long,
-            /** Confirmed as a live stream, which has no end but a change - see the class kdoc. */
-            val live: Boolean = false
-    ) {
-        /** Where this reading says playback is at [nowRealtimeMs]. */
-        fun positionAt(nowRealtimeMs: Long): Long {
-            if (!playing) return positionMs
-            val elapsed = (nowRealtimeMs - atRealtimeMs).coerceAtLeast(0L)
-            return positionMs + (elapsed * effectiveSpeed()).toLong()
-        }
-
-        /** Real time until the track ends, from [nowRealtimeMs]; null when its length is unknown. */
-        fun timeLeftMs(nowRealtimeMs: Long): Long? {
-            if (durationMs <= 0L) return null
-            val left = (durationMs - positionAt(nowRealtimeMs)).coerceAtLeast(0L)
-            return (left / effectiveSpeed()).toLong()
-        }
-
-        private fun effectiveSpeed(): Float = if (speed > 0f) speed else 1f
-    }
-
     sealed class Decision {
         /** The track has ended: pause now. */
         object PauseNow : Decision()
@@ -76,7 +48,7 @@ object EndOfTrackSleep {
      * What to do now that [current] has arrived, given the reading before it ([previous], null for
      * the first since the timer was armed).
      */
-    fun decide(previous: Playback?, current: Playback): Decision {
+    fun decide(previous: PlaybackReading?, current: PlaybackReading): Decision {
         if (previous != null && previous.trackKey != current.trackKey && endedAt(previous, current.atRealtimeMs)) {
             return Decision.PauseNow
         }
@@ -86,7 +58,7 @@ object EndOfTrackSleep {
     }
 
     /** Whether the track [reading] describes had finished by [changedAtRealtimeMs]. */
-    private fun endedAt(reading: Playback, changedAtRealtimeMs: Long): Boolean {
+    private fun endedAt(reading: PlaybackReading, changedAtRealtimeMs: Long): Boolean {
         if (reading.durationMs <= 0L) return reading.live
         return reading.positionAt(changedAtRealtimeMs) >= reading.durationMs - NATURAL_END_TOLERANCE_MS
     }

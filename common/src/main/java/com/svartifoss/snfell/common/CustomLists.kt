@@ -41,7 +41,8 @@ object CustomLists {
     const val LIBRARY = "Library"
 
     /** The players open on the phone. The entry id is opaque to the watch; selecting one makes it
-     *  the player the watch controls, without starting or pausing anything. */
+     *  the player the watch controls, without starting or pausing anything. Below them can be
+     *  things left before their end (see [UnfinishedEntry]), which selecting does start. */
     const val OPEN_PLAYERS = "OpenPlayers"
 
     const val SPECIAL_ITEM_ERROR = "ErrorItem"
@@ -86,6 +87,22 @@ object LibraryEntry {
         entryId.startsWith(PLAYABLE_PREFIX) -> entryId.removePrefix(PLAYABLE_PREFIX)
         else -> null
     }
+}
+
+/**
+ * Encoding for the entries of [CustomLists.OPEN_PLAYERS] that are not open players but something
+ * long that was left before its end. The watch has to tell them apart: these can be taken off the
+ * list there, and a player cannot.
+ */
+object UnfinishedEntry {
+    /** No package name looks like this, and those start the ids of the players. */
+    private const val PREFIX = "unfinished|"
+
+    fun encode(id: String): String = PREFIX + id
+
+    /** What the phone calls the item, or null for an entry that is a player. */
+    fun id(entryId: String): String? =
+            if (entryId.startsWith(PREFIX)) entryId.removePrefix(PREFIX) else null
 }
 
 /**

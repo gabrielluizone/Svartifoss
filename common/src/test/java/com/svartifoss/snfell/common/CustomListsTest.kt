@@ -1,6 +1,8 @@
 package com.svartifoss.snfell.common
 
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -17,5 +19,13 @@ class CustomListsTest {
                 CustomLists.PLAYLIST_SHORTCUTS, CustomLists.OPEN_PLAYERS).forEach {
             assertFalse(it, CustomLists.isPlaybackQueue(it))
         }
+    }
+
+    @Test
+    fun `an unfinished item is told from an open player, whatever its title holds`() {
+        val id = "org.videolan.vlc|A talk | part 2"
+        assertEquals(id, UnfinishedEntry.id(UnfinishedEntry.encode(id)))
+        assertNull(UnfinishedEntry.id("org.videolan.vlc|0"))
+        assertNull(UnfinishedEntry.id(CustomLists.SPECIAL_ITEM_ERROR))
     }
 }

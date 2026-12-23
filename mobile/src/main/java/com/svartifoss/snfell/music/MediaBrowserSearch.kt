@@ -106,10 +106,12 @@ object MediaBrowserSearch {
      */
     internal suspend fun connectFirst(
             context: Context,
-            components: List<ComponentName>
+            components: List<ComponentName>,
+            rootHints: Bundle? = null
     ): MediaBrowserCompat? {
         for (component in components) {
-            withTimeoutOrNull(CONNECT_TIMEOUT_MS) { connect(context, component) }?.let { return it }
+            withTimeoutOrNull(CONNECT_TIMEOUT_MS) { connect(context, component, rootHints) }
+                    ?.let { return it }
         }
         return null
     }
@@ -117,7 +119,11 @@ object MediaBrowserSearch {
     /** The action list, for the test that pins its order. */
     internal fun browserServiceActions(): List<String> = BROWSER_SERVICE_ACTIONS
 
-    internal suspend fun connect(context: Context, component: ComponentName): MediaBrowserCompat? =
+    internal suspend fun connect(
+            context: Context,
+            component: ComponentName,
+            rootHints: Bundle? = null
+    ): MediaBrowserCompat? =
             suspendCancellableCoroutine { continuation ->
                 lateinit var browser: MediaBrowserCompat
                 browser = MediaBrowserCompat(
@@ -136,13 +142,13 @@ object MediaBrowserSearch {
                                 if (continuation.isActive) continuation.resume(null)
                             }
                         },
-                        null
+                        rootHints
                 )
                 continuation.invokeOnCancellation { browser.disconnect() }
                 browser.connect()
             }
 
-    private suspend fun searchOn(browser: MediaBrowserCompat, query: String): List<MediaBrowserCompat.MediaItem> =
+    internal suspend fun searchOn(browser: MediaBrowserCompat, query: String): List<MediaBrowserCompat.MediaItem> =
             suspendCancellableCoroutine { continuation ->
                 browser.search(query, null, object : MediaBrowserCompat.SearchCallback() {
                     override fun onSearchResult(

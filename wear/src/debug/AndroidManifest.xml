@@ -8,5 +8,10 @@
             android:name="com.svartifoss.snfell.watch.debug.SimulatedPinchReceiver"
             android:exported="true"
             android:permission="android.permission.DUMP" />
+        <!-- Opens a screen that is not exported, to record the Baseline Profile. -->
+        <receiver
+            android:name="com.svartifoss.snfell.watch.debug.OpenScreenReceiver"
+            android:exported="true"
+            android:permission="android.permission.DUMP" />
     </application>
 </manifest>

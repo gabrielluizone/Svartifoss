@@ -42,7 +42,7 @@ class SleepTimer(
         private set
 
     /** The last reading of the session while waiting for the end of the track. */
-    private var lastPlayback: EndOfTrackSleep.Playback? = null
+    private var lastPlayback: PlaybackReading? = null
 
     private val fadeStep = object : Runnable {
         override fun run() {
@@ -120,7 +120,7 @@ class SleepTimer(
      * [playback] is null when no track is readable (no session, or one without metadata), which
      * changes nothing - a session vanishing is not the track ending.
      */
-    fun observe(playback: EndOfTrackSleep.Playback?) {
+    fun observe(playback: PlaybackReading?) {
         if (!atTrackEnd || playback == null) return
         val previous = lastPlayback
         lastPlayback = playback

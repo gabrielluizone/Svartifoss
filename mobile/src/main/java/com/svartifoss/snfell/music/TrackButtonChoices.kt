@@ -3,10 +3,16 @@ package com.svartifoss.snfell.music
 import com.svartifoss.snfell.common.TrackButtonJump
 
 /** What previous and next do in one app when the user decided it. */
-enum class TrackButtonMode(val value: String, val jump: TrackButtonJump?) {
+enum class TrackButtonMode(
+        val value: String,
+        /** What the choice says the app plays, if it says anything. */
+        val kind: ContentKind?
+) {
     TRACKS("tracks", null),
-    SPEECH("speech", ContentKind.SPEECH.jump),
-    VIDEO("video", ContentKind.VIDEO.jump)
+    SPEECH("speech", ContentKind.SPEECH),
+    VIDEO("video", ContentKind.VIDEO);
+
+    val jump: TrackButtonJump? get() = kind?.jump
 }
 
 /**
@@ -31,10 +37,10 @@ object TrackButtonChoices {
      * What the buttons do. A choice is followed whatever the player says about itself. Without
      * one, a player that does not offer to move inside what it plays keeps the buttons it has.
      */
-    fun resolve(choice: TrackButtonMode?, seekable: Boolean, kind: () -> ContentKind): TrackButtonJump? =
+    fun resolve(choice: TrackButtonMode?, seekable: Boolean, kind: ContentKind): TrackButtonJump? =
             when {
                 choice != null -> choice.jump
-                seekable -> kind().jump
+                seekable -> kind.jump
                 else -> null
             }
 }

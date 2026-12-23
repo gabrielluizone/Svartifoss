@@ -2203,6 +2203,10 @@
     <string name="open_player_playing">Playing</string>
     <string name="open_player_paused">Paused</string>
     <string name="error_no_open_players">No music app is open on the phone</string>
+    <string name="unfinished_heading">Continue where you left off</string>
+    <string name="unfinished_minutes_left">%1$d min left</string>
+    <string name="unfinished_hours_left">%1$d h %2$d min left</string>
+    <string name="unfinished_not_played">%1$s did not play this. Open it on the phone.</string>
     <string name="action_open_library">Browse library</string>
     <string name="library_up">Back</string>
     <string name="error_library_unavailable">This app has no browsable library</string>
