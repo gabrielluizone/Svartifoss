@@ -87,6 +87,8 @@ class MusicStateDedupeTest {
                 playing, playing.toBuilder().setLive(true).build()))
         assertEquals("audio block 0 -> 2", MusicStateDedupe.firstDifference(
                 playing, playing.toBuilder().setAudioBlock(2).build()))
+        assertEquals("forward button 0 -> 30", MusicStateDedupe.firstDifference(
+                playing, playing.toBuilder().setTrackForwardSeconds(30).build()))
     }
 
     /** A player at rest may report its speed as -0 one time and 0 the next. */

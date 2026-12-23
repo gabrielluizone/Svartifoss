@@ -76,6 +76,7 @@ import com.svartifoss.snfell.common.PlaybackPositionEstimate
 import com.svartifoss.snfell.common.PlayerBackgroundStyle
 import com.svartifoss.snfell.common.AppearanceContext
 import com.svartifoss.snfell.common.ThemeAppearance
+import com.svartifoss.snfell.common.TrackButtonJump
 import com.svartifoss.snfell.common.TrackMetadataFields
 import com.svartifoss.snfell.common.logging.logSummary
 import com.svartifoss.snfell.common.actions.StandardActions
@@ -463,6 +464,10 @@ class MusicService : LifecycleService(), MessageClient.OnMessageReceivedListener
                 // decides whether changing either consumer should bind or unbind it.
                 NotificationService.updateQuickActionsBinding(this)
                 buildMusicStateAndTransmit(currentMediaController, "quick panel source setting")
+            }
+        } else if (key == TrackButtonChoices.PREFERENCE_KEY) {
+            queueRefreshHandler.post {
+                buildMusicStateAndTransmit(currentMediaController, "previous and next setting")
             }
         } else if (key == MiscPreferences.ENABLE_NOTIFICATION_POPUP.key) {
             // Apply the toggle live instead of only on the next service start. observe/
@@ -2177,6 +2182,11 @@ class MusicService : LifecycleService(), MessageClient.OnMessageReceivedListener
                     if (maxVolume > 0) currentVolume.toFloat() / maxVolume else 0f
 
             musicStateBuilder.audioBlock = phoneAudioBlock(info).code
+
+            trackButtonJump(mediaController, meta, playbackState, info, musicStateBuilder.live)?.let {
+                musicStateBuilder.trackBackSeconds = it.backSeconds
+                musicStateBuilder.trackForwardSeconds = it.forwardSeconds
+            }
         }
 
 
@@ -2278,6 +2288,25 @@ class MusicService : LifecycleService(), MessageClient.OnMessageReceivedListener
         // previous or even the current track.
         if (trackChanged) {
             scheduleQueueRefresh()
+        }
+    }
+
+    private val sessionContent = SessionContent(this)
+
+    /** What previous and next do on the watch for what is playing, or null to change tracks. */
+    private fun trackButtonJump(
+            controller: MediaController,
+            meta: MediaMetadata?,
+            state: PlaybackState?,
+            info: MediaController.PlaybackInfo?,
+            live: Boolean
+    ): TrackButtonJump? {
+        val choices = TrackButtonChoices.read(
+                preferences.getStringSet(TrackButtonChoices.PREFERENCE_KEY, null).orEmpty())
+        return TrackButtonChoices.resolve(
+                choice = choices[controller.packageName],
+                seekable = ((state?.actions ?: 0L) and PlaybackState.ACTION_SEEK_TO) != 0L) {
+            ContentKind.of(sessionContent.signsOf(controller.packageName, meta, state, info, live))
         }
     }
 

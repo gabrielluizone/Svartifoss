@@ -89,6 +89,11 @@ message MusicState {
   // PhoneAudioBlock code. The watch says so where the volume is shown. 0 (and absent, from an older
   // phone) is "nothing in the way"; a code the watch does not know reads the same.
   optional int32 audioBlock = 24 [default = 0];
+
+  // What the previous and next buttons do for this item: move back and ahead by this many seconds.
+  // 0 (and absent, from an older phone) leaves them changing tracks. See TrackButtonJump.
+  optional int32 trackBackSeconds = 25 [default = 0];
+  optional int32 trackForwardSeconds = 26 [default = 0];
 }
 
 message MediaAction {

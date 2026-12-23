@@ -71,6 +71,9 @@ object MusicStateDedupe {
                 ?: changed("live", previous.live, current.live)
                 // Changes with a setting on the phone, not with playback, so nothing else moves.
                 ?: changed("audio block", previous.audioBlock, current.audioBlock)
+                // Also changes with a setting on the phone.
+                ?: changed("back button", previous.trackBackSeconds, current.trackBackSeconds)
+                ?: changed("forward button", previous.trackForwardSeconds, current.trackForwardSeconds)
                 ?: actionsDifference(previous.mediaActionsList, current.mediaActionsList)
                 ?: positionDifference(previous, current)
     }
