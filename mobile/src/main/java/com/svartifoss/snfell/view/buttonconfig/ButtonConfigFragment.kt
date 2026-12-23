@@ -514,7 +514,7 @@ class ButtonConfigFragment : Fragment(), FourWayTouchLayout.UserActionListener {
         // The watch face preview is always dark, so template icons are forced white to stay
         // legible. This includes persistent notification glyphs and built-in icons saved as PNGs,
         // which are bitmaps even though they are still meant to be tinted.
-        val icon = customIconStorage[phoneAction]
+        val icon = customIconStorage.shown(phoneAction)
         imageView.clearColorFilter()
         if (phoneAction.iconTintable) {
             imageView.setColorFilter(Color.WHITE)
@@ -570,7 +570,7 @@ class ButtonConfigFragment : Fragment(), FourWayTouchLayout.UserActionListener {
         val icon = if (isNotSet) {
             ContextCompat.getDrawable(requireContext(), tile.defaultIconRes)
         } else {
-            customIconStorage[phoneAction]
+            customIconStorage.shown(phoneAction)
         }
         tile.binding.icon.setImageDrawable(icon)
         tile.binding.icon.clearColorFilter()

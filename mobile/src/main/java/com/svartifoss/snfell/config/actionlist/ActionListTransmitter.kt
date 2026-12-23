@@ -184,9 +184,7 @@ class ActionListTransmitter(private val actionList: ActionList,
         }
     }
 
-    /** The cover [action] is listed with, unless the user gave it an icon of their own. */
-    private fun listCoverOf(action: PhoneAction): Drawable? =
-            action.listCover.takeIf { action.customIconUri == null }
+    private fun listCoverOf(action: PhoneAction): Drawable? = customIconStorage.listCover(action)
 
     /**
      * The glyph of the app a streaming destination opens in, for "Open on phone" on that

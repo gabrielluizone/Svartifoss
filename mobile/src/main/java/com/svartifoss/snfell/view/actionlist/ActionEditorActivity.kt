@@ -4,8 +4,10 @@ import android.Manifest
 import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.os.Build
 import android.os.Bundle
 import android.os.PersistableBundle
+import android.widget.ImageView
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.app.ActivityCompat
@@ -16,6 +18,7 @@ import com.svartifoss.snfell.config.CustomIconStorage
 import com.svartifoss.snfell.databinding.PopupActionEditorBinding
 import com.svartifoss.snfell.view.LyraAccent
 import com.svartifoss.snfell.view.applyLyraDialogStyling
+import com.svartifoss.snfell.view.showRoundCover
 import com.svartifoss.snfell.view.actionconfigs.ActionConfigFragment
 import com.svartifoss.snfell.view.buttonconfig.ActionPickerActivity
 import com.matejdro.wearutils.miscutils.BitmapUtils
@@ -158,7 +161,9 @@ class ActionEditorActivity : AppCompatActivity() {
     }
 
     private fun swapIconFromGallery() {
-        if (ContextCompat.checkSelfPermission(this, Manifest.permission.READ_EXTERNAL_STORAGE)
+        // Android 13 stopped granting this one, and the picked picture comes with its own access.
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU &&
+                ContextCompat.checkSelfPermission(this, Manifest.permission.READ_EXTERNAL_STORAGE)
                 != PackageManager.PERMISSION_GRANTED) {
             requestStoragePermission()
             return
@@ -201,14 +206,22 @@ class ActionEditorActivity : AppCompatActivity() {
     private fun populateFields() {
         val currentAction = currentAction ?: return
 
-        val icon = iconStorage[currentAction]
-        if (currentAction.iconTintable) {
-            // Theme-aware, not Color.BLACK - black icons vanish on the dark dialog surface.
-            binding.icon.setColorFilter(ContextCompat.getColor(this, R.color.lyra_on_surface))
+        val cover = iconStorage.listCover(currentAction)
+        if (cover != null) {
+            binding.icon.showRoundCover(cover)
         } else {
-            binding.icon.clearColorFilter()
+            val pad = (8 * resources.displayMetrics.density).toInt()
+            binding.icon.setPadding(pad, pad, pad, pad)
+            binding.icon.background = null
+            binding.icon.scaleType = ImageView.ScaleType.FIT_CENTER
+            if (currentAction.iconTintable) {
+                // Theme-aware, not Color.BLACK - black icons vanish on the dark dialog surface.
+                binding.icon.setColorFilter(ContextCompat.getColor(this, R.color.lyra_on_surface))
+            } else {
+                binding.icon.clearColorFilter()
+            }
+            binding.icon.setImageDrawable(iconStorage[currentAction])
         }
-        binding.icon.setImageDrawable(icon)
 
         binding.nameBox.setText(currentAction.title)
 

@@ -113,8 +113,8 @@ abstract class PhoneAction : Bundlable {
      *
      * Separate from [defaultIcon] on purpose: buttons keep that one. A round mini button or quick
      * panel slot holds a glyph, and a square cover shrunk into one reads as a sticker rather than
-     * as the action; a row has room for the picture. Ignored once the user picked an icon of their
-     * own, which replaces both. See `ShortcutCovers` for which picture it is.
+     * as the action; a row has room for the picture. An icon the user picked replaces both, and is
+     * itself listed as a cover when it is a picture ([hasOwnCover]). See `ShortcutCovers` for which picture it is.
      */
     open val listCover: Drawable?
         get() = null
@@ -135,6 +135,14 @@ abstract class PhoneAction : Bundlable {
      * artwork, so it is no longer "the shortcut's cover". */
     val isCoverArt: Boolean
         get() = customIconUri == null && defaultIsCoverArt
+
+    /**
+     * Whether the icon the user picked is a picture for a streaming destination, which is then
+     * listed as its cover. A glyph from the app's own set stays an icon.
+     */
+    val hasOwnCover: Boolean
+        get() = (streamingShortcut != null || streamingCollection != null) &&
+                customIconUri?.let { it.scheme != ContentResolver.SCHEME_ANDROID_RESOURCE } == true
 
     val title: String
         get() = customTitle ?: retrieveTitle()

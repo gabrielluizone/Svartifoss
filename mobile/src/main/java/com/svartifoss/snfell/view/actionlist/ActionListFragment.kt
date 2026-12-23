@@ -57,6 +57,7 @@ import com.svartifoss.snfell.di.LocalActivityConfig
 import com.svartifoss.snfell.music.PlaylistShortcut
 import com.svartifoss.snfell.music.PlaylistShortcutStorage
 import com.svartifoss.snfell.util.IdentifiedItem
+import com.svartifoss.snfell.view.showRoundCover
 import com.svartifoss.snfell.view.watchface.QuickPanelEditorActivity
 import dagger.android.support.AndroidSupportInjection
 import javax.inject.Inject
@@ -311,18 +312,11 @@ class ActionListFragment : Fragment(), RecyclerViewDragDropManager.OnItemDragEve
 
             // A streaming destination is listed with its cover, as the watch's menu lists it -
             // this screen *is* that menu, edited from the phone.
-            val listCover = phoneAction.listCover.takeIf { phoneAction.customIconUri == null }
-            if (listCover != null) {
-                holder.icon.clearColorFilter()
-                holder.icon.setImageDrawable(listCover)
-                holder.icon.setBackgroundResource(R.drawable.circle_icon_bg)
-                holder.icon.setPadding(0, 0, 0, 0)
-                holder.icon.scaleType = ImageView.ScaleType.CENTER_CROP
-                holder.icon.clipToOutline = true
+            customIconStorage.listCover(phoneAction)?.let {
+                holder.icon.showRoundCover(it)
                 return
             }
             holder.icon.scaleType = ImageView.ScaleType.FIT_CENTER
-            holder.icon.clipToOutline = false
 
             val icon = customIconStorage[phoneAction]
             if (phoneAction.iconTintable) {

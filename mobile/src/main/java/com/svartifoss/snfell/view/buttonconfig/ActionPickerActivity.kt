@@ -32,6 +32,7 @@ import com.svartifoss.snfell.actions.PlayPlaylistShortcutAction
 import com.svartifoss.snfell.config.CustomIconStorage
 import com.svartifoss.snfell.databinding.PopupActionPickerBinding
 import com.svartifoss.snfell.di.InjectableViewModelFactory
+import com.svartifoss.snfell.view.showRoundCover
 import com.svartifoss.snfell.view.LyraAccent
 import com.svartifoss.snfell.view.actionlist.StreamingLinkSheet
 import dagger.Provides
@@ -233,7 +234,7 @@ class ActionPickerActivity : AppCompatActivity() {
     // endregion
 
     private fun showAddLinkSheet() {
-        StreamingLinkSheet(this, picking = true) { shortcut, _ ->
+        StreamingLinkSheet(this, picking = true) { shortcut, _, _ ->
             viewModel.selectedAction.value = PlayPlaylistShortcutAction(this, shortcut.name, shortcut.link)
         }.show()
     }
@@ -379,16 +380,11 @@ class ActionPickerActivity : AppCompatActivity() {
             // while the same destinations, one screen away, were covers.
             val cover = listCoverOf(action)
             if (cover != null) {
-                iconView.clearColorFilter()
-                iconView.setImageDrawable(cover)
-                iconView.setBackgroundResource(R.drawable.circle_icon_bg)
-                iconView.scaleType = ImageView.ScaleType.CENTER_CROP
-                iconView.clipToOutline = true
+                iconView.showRoundCover(cover)
                 return
             }
             // Rows are recycled: undo what a cover row did to the view.
             iconView.background = null
-            iconView.clipToOutline = false
             iconView.scaleType = ImageView.ScaleType.FIT_CENTER
             if (action.iconTintable) {
                 iconView.setColorFilter(ContextCompat.getColor(

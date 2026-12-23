@@ -251,7 +251,7 @@ class GesturePickerFragment : DialogFragment() {
         var icon = if (isNotSet) {
             ContextCompat.getDrawable(requireContext(), R.drawable.ic_plus)!!
         } else {
-            customIconStorage[mutableAction]
+            customIconStorage.shown(mutableAction)
         }
         icon = icon.mutate()
         if (isNotSet || mutableAction.iconTintable) {

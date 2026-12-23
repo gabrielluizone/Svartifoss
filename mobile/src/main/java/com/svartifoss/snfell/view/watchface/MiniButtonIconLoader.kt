@@ -164,7 +164,8 @@ object MiniButtonIconLoader {
                 val action = PhoneAction.deserialize<PhoneAction>(context, actionBundle)
                         ?: return@mapNotNull null
                 // A streaming destination is listed with its cover, as on the watch.
-                val listCover = action.listCover.takeIf { action.customIconUri == null }
+                val listCover = if (action.hasOwnCover) loadActionIcon(context, action)
+                        else action.listCover.takeIf { action.customIconUri == null }
                 val tintable = listCover == null && action.iconTintable
                 PreviewMenuEntry(
                         icon = PreviewActionIcon(

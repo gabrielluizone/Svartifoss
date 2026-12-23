@@ -607,7 +607,7 @@ class QuickPanelEditorActivity : AppCompatActivity(),
             val iconView = row.findViewById<ImageView>(R.id.slot_icon)
             val assigned = assignedSlotAction(index)
             val icon = if (assigned != null && assigned !is NullAction) {
-                customIconStorage[assigned]
+                customIconStorage.shown(assigned)
             } else {
                 ContextCompat.getDrawable(this, defaultIcons[index])
             }

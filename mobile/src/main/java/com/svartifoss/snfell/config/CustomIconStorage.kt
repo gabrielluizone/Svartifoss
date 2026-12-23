@@ -15,6 +15,7 @@ import com.svartifoss.snfell.config.actionlist.ActionList
 import com.svartifoss.snfell.config.buttons.ButtonConfig
 import com.svartifoss.snfell.di.GlobalConfig
 import com.svartifoss.snfell.music.ShortcutArtworkFetcher
+import com.svartifoss.snfell.view.roundCover
 import dagger.Lazy
 import dagger.Reusable
 import timber.log.Timber
@@ -103,6 +104,18 @@ class CustomIconStorage @Inject constructor(private val context: Context,
         } else {
             get(customUri) ?: action.defaultIcon
         }
+    }
+
+    /** The cover [action] is listed with: the user's own picture first, else the destination's.
+     *  Null for an action that is listed with an icon. */
+    fun listCover(action: PhoneAction): Drawable? {
+        val customUri = action.customIconUri ?: return action.listCover
+        return if (action.hasOwnCover) get(customUri) else null
+    }
+
+    /** The icon of a button as this phone shows it. A cover is round there, as it is on the watch. */
+    fun shown(action: PhoneAction): Drawable = get(action).let {
+        if (action.isCoverArt || action.hasOwnCover) roundCover(context.resources, it) else it
     }
 
     private fun loadImageFromFile(uri: Uri): Bitmap? {
