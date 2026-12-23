@@ -119,8 +119,7 @@ class MenuActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        showCustomList = intent.getBooleanExtra(EXTRA_SHOW_CUSTOM_LIST, false)
-        requestedCustomListId = intent.getStringExtra(EXTRA_CUSTOM_LIST_ID)
+        readRequest(intent)
         findCloseButton()
         viewModel.customList.observe(this) { list ->
             if (list != null && showCustomList && requestedCustomListId == null) {
@@ -132,16 +131,16 @@ class MenuActivity : ComponentActivity() {
             val actions by viewModel.actions.observeAsState()
             val customList by viewModel.customList.observeAsState()
             val streamingShortcuts by viewModel.streamingShortcuts.observeAsState()
+            val openPlayers by viewModel.openPlayers.observeAsState()
             val preferences by viewModel.preferences.observeAsState()
             val albumArt by viewModel.albumArt.observeAsState()
 
             val content = if (showCustomList) {
-                val requestedList = if (requestedCustomListId == CustomLists.PLAYLIST_SHORTCUTS) {
-                    streamingShortcuts
-                } else {
-                    customList
-                }
-                requestedList?.let { MenuContent.Custom(it) }
+                when (requestedCustomListId) {
+                    CustomLists.PLAYLIST_SHORTCUTS -> streamingShortcuts
+                    CustomLists.OPEN_PLAYERS -> openPlayers
+                    else -> customList
+                }?.let { MenuContent.Custom(it) }
             } else {
                 actions?.let { MenuContent.Actions(it) }
             }
@@ -242,10 +241,15 @@ class MenuActivity : ComponentActivity() {
      *  place instead of stacking a second menu. */
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
-        showCustomList = intent.getBooleanExtra(EXTRA_SHOW_CUSTOM_LIST, false)
-        requestedCustomListId = intent.getStringExtra(EXTRA_CUSTOM_LIST_ID)
+        readRequest(intent)
         // A different list was asked for: whatever shortcut was open belonged to the old one.
         shortcutDetail = null
+    }
+
+    private fun readRequest(intent: Intent) {
+        showCustomList = intent.getBooleanExtra(EXTRA_SHOW_CUSTOM_LIST, false)
+        requestedCustomListId = intent.getStringExtra(EXTRA_CUSTOM_LIST_ID)
+        if (requestedCustomListId == CustomLists.OPEN_PLAYERS) viewModel.requestOpenPlayers()
     }
 
     override fun onKeyDown(keyCode: Int, event: KeyEvent): Boolean {
@@ -271,10 +275,10 @@ class MenuActivity : ComponentActivity() {
             return
         }
         if (showCustomList) {
-            val list = if (requestedCustomListId == CustomLists.PLAYLIST_SHORTCUTS) {
-                viewModel.streamingShortcuts.value
-            } else {
-                viewModel.customList.value
+            val list = when (requestedCustomListId) {
+                CustomLists.PLAYLIST_SHORTCUTS -> viewModel.streamingShortcuts.value
+                CustomLists.OPEN_PLAYERS -> viewModel.openPlayers.value
+                else -> viewModel.customList.value
             } ?: return
             val entry = list.items.getOrNull(centerItemIndex)?.listItem ?: return
             returnCustomEntry(list.listId, entry.entryId)

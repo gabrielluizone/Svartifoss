@@ -152,9 +152,19 @@ interface CommPaths {
         // just search history). Reuses CustomListItemAction (listId + entryId), same as selection.
         const val MESSAGE_DELETE_CUSTOM_LIST_ITEM = "/Messages/CustomListItemDeleted"
         const val MESSAGE_OPEN_PLAYBACK_QUEUE = "/Messages/OpenPlaybackQueue"
-        /** Watch -> phone: list the players open on the phone. No payload; answered with a
-         *  [CustomLists.OPEN_PLAYERS] list. */
+        /** Watch -> phone: which players are open on the phone. No payload; answered with
+         *  [MESSAGE_OPEN_PLAYERS_LIST]. */
         const val MESSAGE_OPEN_PLAYERS = "/Messages/OpenPlayers"
+
+        /**
+         * Phone -> watch: the answer, as a serialized `CustomList` of [CustomLists.OPEN_PLAYERS]
+         * with each app's icon inside its entry.
+         *
+         * A message and not the [DATA_CUSTOM_LIST] item, for the reasons [MESSAGE_LYRICS_RESULT]
+         * documents and one more: the queue travels on that item, and the quick panel this is
+         * opened from has just asked for the queue too. Two lists on one path replace each other.
+         */
+        const val MESSAGE_OPEN_PLAYERS_LIST = "/Messages/OpenPlayersList"
         const val MESSAGE_PLAY_FROM_SEARCH = "/Messages/PlayFromSearch"
 
         /**

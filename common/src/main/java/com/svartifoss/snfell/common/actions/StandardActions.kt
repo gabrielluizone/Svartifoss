@@ -85,6 +85,15 @@ object StandardActions {
      */
     const val PHONE_AUDIO_OUTPUT_URI = "svartifoss://audio-output"
 
+    /**
+     * Shows the players open on the phone, to choose which one the watch controls.
+     *
+     * The watch opens its menu at once and the menu asks for the list, so the wait for the phone
+     * happens on a screen that says so. The phone-side handler exists for a watch that predates
+     * the interception, which is why this is not in [WATCH_LOCAL].
+     */
+    const val ACTION_SWITCH_PLAYER = "com.svartifoss.snfell.actions.SwitchPlayerAction"
+
     /** Closes only the watch UI; playback and the phone service keep running. */
     const val ACTION_CLOSE_WATCH_APP = "com.svartifoss.snfell.actions.CloseWatchAppAction"
 

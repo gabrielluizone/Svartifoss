@@ -529,8 +529,8 @@ private fun ActionRow(action: ButtonAction, onClick: () -> Unit) {
 private fun CustomEntryRow(
         item: CustomListItemWithIcon,
         coverStyle: QueueStyle,
-        /** The picture is an app's launcher icon, not a cover: it keeps its own shape and never
-         *  fills the row. */
+        /** The picture is an app's own mark, not a cover: it is drawn as an [ActionRow] draws one,
+         *  and never fills the row. */
         appIcon: Boolean,
         onClick: () -> Unit,
         onLongClick: (() -> Unit)? = null
@@ -578,7 +578,8 @@ private fun CustomEntryRow(
                     // circle, and a rectangular source fills it without letterbox bars.
                     contentScale = if (appIcon) ContentScale.Fit else ContentScale.Crop,
                     modifier = if (appIcon) {
-                        Modifier.size(APP_ICON_SIZE)
+                        Modifier.size(
+                                if (item.listItem.entryIconTintable) GLYPH_SIZE else APP_ICON_SIZE)
                     } else {
                         Modifier.size(listRowArtworkSize(LIST_ROW_HEIGHT)).clip(CircleShape)
                     }

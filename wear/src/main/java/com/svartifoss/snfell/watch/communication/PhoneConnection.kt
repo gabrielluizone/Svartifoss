@@ -170,6 +170,9 @@ class PhoneConnection @Inject constructor(@ApplicationContext private val contex
      */
     val menuList = MutableLiveData<CustomListWithBitmaps?>()
 
+    /** The phone's answer to [requestOpenPlayers], or null until the latest request has one. */
+    val openPlayers = MutableLiveData<CustomListWithBitmaps?>()
+
     /**
      * Incoming phone notifications.
      *
@@ -696,8 +699,9 @@ class PhoneConnection @Inject constructor(@ApplicationContext private val contex
         sendToPhone(CommPaths.MESSAGE_REQUEST_SLEEP_TIMER)
     }
 
-    /** Asks for the players open on the phone; the answer arrives as a custom list. */
+    /** Asks for the players open on the phone; the answer lands in [openPlayers]. */
     suspend fun requestOpenPlayers() {
+        openPlayers.value = null
         sendToPhone(CommPaths.MESSAGE_OPEN_PLAYERS)
     }
 
@@ -1623,6 +1627,28 @@ class PhoneConnection @Inject constructor(@ApplicationContext private val contex
         sendToPhone(CommPaths.MESSAGE_REQUEST_SHORTCUT_TRACKS, request.toByteArray())
     }
 
+    private fun showOpenPlayers(payload: ByteArray) {
+        scope?.launch {
+            try {
+                openPlayers.value = withContext(Dispatchers.Default) {
+                    val list = CustomList.parseFrom(payload)
+                    CustomListWithBitmaps(
+                            list.listTimestamp,
+                            list.listId,
+                            list.actionsList.map { entry ->
+                                val icon = entry.entryIconPng.takeIf { entry.hasEntryIconPng() }
+                                CustomListItemWithIcon(entry, icon?.let { decodeFromPhone(it.toByteArray()) })
+                            })
+                }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                // A phone build that disagrees about the schema: the menu says it got no answer.
+                Timber.w(e, "Could not read the open players")
+            }
+        }
+    }
+
     override fun onMessageReceived(event: MessageEvent) {
         when (event.path) {
             CommPaths.MESSAGE_LYRICS_RESULT -> try {
@@ -1642,6 +1668,8 @@ class PhoneConnection @Inject constructor(@ApplicationContext private val contex
                 // "try again" row instead of the process going down over a song list.
                 Timber.w(e, "Could not parse the shortcut's songs")
             }
+
+            CommPaths.MESSAGE_OPEN_PLAYERS_LIST -> showOpenPlayers(event.data)
 
             CommPaths.MESSAGE_TRACK_METADATA -> try {
                 trackMetadata.postValue(TrackMetadata.parseFrom(event.data))

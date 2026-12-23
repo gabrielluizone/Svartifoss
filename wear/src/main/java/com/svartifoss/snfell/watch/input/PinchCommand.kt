@@ -80,6 +80,7 @@ internal sealed interface PinchCommand {
                 StandardActions.ACTION_OPEN_VOLUME_SCREEN,
                 StandardActions.ACTION_OPEN_PROGRESS_SCREEN,
                 StandardActions.ACTION_OPEN_FACE_PICKER,
+                StandardActions.ACTION_SWITCH_PLAYER,
                 StandardActions.ACTION_CLOSE_WATCH_APP -> OnlyInPlayer
                 else -> AskPhone
             }

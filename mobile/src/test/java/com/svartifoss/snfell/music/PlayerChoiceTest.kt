@@ -56,7 +56,7 @@ class PlayerChoiceTest {
 
     private fun player(id: String, app: String = id, title: String = "Track", playing: Boolean = false,
                        controlled: Boolean = false) =
-            OpenPlayer(id, app, title, "Artist", playing, controlled)
+            OpenPlayer(id, app, title, playing, controlled)
 
     @Test
     fun `the controlled player comes first, then those playing`() {

@@ -6,16 +6,21 @@ import androidx.lifecycle.LiveData
 import androidx.lifecycle.MediatorLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.svartifoss.snfell.R
 import com.svartifoss.snfell.common.CustomLists
 import com.svartifoss.snfell.proto.CustomList
+import com.svartifoss.snfell.watch.communication.CustomListItemWithIcon
 import com.svartifoss.snfell.watch.communication.CustomListWithBitmaps
 import com.svartifoss.snfell.watch.communication.PhoneConnection
 import com.svartifoss.snfell.watch.view.shortcut.ShortcutTracksSource
 import com.svartifoss.snfell.watch.config.ButtonAction
 import com.svartifoss.snfell.watch.config.PreferencesBus
 import com.svartifoss.snfell.watch.config.WatchActionMenuProvider
+import com.svartifoss.snfell.watch.util.WatchLanguage
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import timber.log.Timber
 import javax.inject.Inject
@@ -27,9 +32,15 @@ import javax.inject.Inject
  */
 @HiltViewModel
 class MenuViewModel @Inject constructor(
-        application: Application,
+        private val application: Application,
         private val phoneConnection: PhoneConnection
 ) : ViewModel() {
+
+    private companion object {
+        /** Longer than a phone that has to start its music service takes, shorter than anyone keeps
+         *  looking at a loading screen. */
+        const val PLAYERS_ANSWER_MS = 8_000L
+    }
 
     private val actionMenuProvider =
             WatchActionMenuProvider(application, viewModelScope, phoneConnection.rawActionMenuConfig)
@@ -49,6 +60,13 @@ class MenuViewModel @Inject constructor(
         addSource(phoneConnection.customList) { }
         addSource(phoneConnection.menuList) { list -> if (list != null) value = list }
     }
+
+    /** The players open on the phone, or null while [requestOpenPlayers] waits for its answer. */
+    val openPlayers = MediatorLiveData<CustomListWithBitmaps?>().apply {
+        addSource(phoneConnection.openPlayers) { value = it }
+    }
+
+    private var playersRequest: Job? = null
 
     /** Dedicated, persistent cache. The generic-list source is a compatibility fallback for a
      * phone build that still responds on the old transient path. */
@@ -85,6 +103,38 @@ class MenuViewModel @Inject constructor(
     fun selectCustomListEntry(listId: String, entryId: String) {
         launchSilently { phoneConnection.executeCustomMenuAction(listId, entryId) }
     }
+
+    /**
+     * Asks the phone which players are open. Without an answer the list becomes a sentence saying
+     * so: a phone out of range or on an older version would otherwise leave the menu loading.
+     */
+    fun requestOpenPlayers() {
+        playersRequest?.cancel()
+        playersRequest = viewModelScope.launch {
+            try {
+                phoneConnection.requestOpenPlayers()
+                delay(PLAYERS_ANSWER_MS)
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                Timber.w(e, "Could not ask the phone which players are open")
+            }
+            if (phoneConnection.openPlayers.value == null) {
+                openPlayers.value = noAnswerList()
+            }
+        }
+    }
+
+    private fun noAnswerList() = CustomListWithBitmaps(
+            listTimestamp = 0L,
+            listId = CustomLists.OPEN_PLAYERS,
+            items = listOf(CustomListItemWithIcon(
+                    CustomList.ListEntry.newBuilder()
+                            .setEntryId(CustomLists.SPECIAL_ITEM_ERROR)
+                            .setEntryTitle(WatchLanguage.localized(application)
+                                    .getString(R.string.open_players_no_answer))
+                            .build(),
+                    icon = null)))
 
     /** Adds a playable search result to the end of the phone player's queue, keeping the menu open. */
     fun enqueueSearchResult(entry: CustomList.ListEntry) {

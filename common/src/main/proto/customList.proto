@@ -43,6 +43,12 @@ message CustomList {
     // The provider URI for a search result. It is not displayed on the watch; the phone may use it
     // to resolve a local file path for a player-specific queue API.
     optional string entryMediaUri = 8;
+    // Open players only: the PNG of the app the player belongs to. Inside the entry because that
+    // list is answered as a message, which carries no assets.
+    optional bytes entryIconPng = 9;
+    // Whether that picture is the white glyph the app puts in its notifications, which the watch
+    // draws like the glyphs of its own menu, or the app's launcher icon.
+    optional bool entryIconTintable = 10;
   }
 }
 

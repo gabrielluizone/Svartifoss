@@ -163,6 +163,10 @@ class MusicService : LifecycleService(), MessageClient.OnMessageReceivedListener
         private const val VOLUME_LANDED_CHECK_MS = 500L
         private const val QUEUE_REFRESH_DEBOUNCE_MS = 600L
 
+        /** The app icons of the open players: drawn at 30dp, so this is ample on any watch, and
+         *  they all travel in one message. */
+        private const val PLAYER_ICON_PX = 96
+
         /** Cap on resolving one neighbouring cover. Shorter than the queue's own, because this
          *  one is speculative: art that needs ten seconds of network is not going to beat the
          *  press it is for. */
@@ -2679,12 +2683,14 @@ class MusicService : LifecycleService(), MessageClient.OnMessageReceivedListener
         }
     }
 
-    private fun rasterizeSourceIcon(drawable: android.graphics.drawable.Drawable): ByteArray? {
-        // Matches MediaNotificationActions.SOURCE_ICON_SIZE_PX: the Split face draws this as its
-        // seam mark at up to 52dp, so a 48px source came out visibly pixelated on a high-density
-        // round watch. This is one icon per playing app, not per state, so the extra bytes are
-        // paid about as rarely as an icon can be.
-        val size = 144
+    private fun rasterizeSourceIcon(
+            drawable: android.graphics.drawable.Drawable,
+            // Matches MediaNotificationActions.SOURCE_ICON_SIZE_PX: the Split face draws this as its
+            // seam mark at up to 52dp, so a 48px source came out visibly pixelated on a high-density
+            // round watch. This is one icon per playing app, not per state, so the extra bytes are
+            // paid about as rarely as an icon can be.
+            size: Int = 144
+    ): ByteArray? {
         val bitmap = Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888)
         drawable.setBounds(0, 0, size, size)
         drawable.draw(android.graphics.Canvas(bitmap))
@@ -4790,53 +4796,96 @@ class MusicService : LifecycleService(), MessageClient.OnMessageReceivedListener
      *  cross to the watch, so the id only names it here. */
     private var offeredPlayers: Map<String, android.media.session.MediaSession.Token> = emptyMap()
 
-    /** Sends the players open on the phone, the one the watch controls first. */
+    /** Answers the menu of the watch at [node], which asked for the players open on the phone. */
+    private suspend fun answerOpenPlayers(node: String) {
+        val entries = openPlayerEntries()
+        val list = openPlayerList(entries)
+        // Icons are what can outgrow a message; the names alone still answer the question.
+        val answer = if (list.serializedSize <= ShortcutTracksResponder.MAX_MESSAGE_BYTES) list
+        else openPlayerList(entries.map { it.toBuilder().clearEntryIconPng().build() })
+        Wearable.getMessageClient(applicationContext)
+                .sendMessage(node, CommPaths.MESSAGE_OPEN_PLAYERS_LIST, answer.toByteArray())
+                .await()
+    }
+
+    private fun openPlayerList(entries: List<CustomList.ListEntry>): CustomList =
+            CustomList.newBuilder()
+                    .addAllActions(entries)
+                    .setListId(CustomLists.OPEN_PLAYERS)
+                    .setListTimestamp(System.currentTimeMillis())
+                    .build()
+
+    /**
+     * Opens the list of open players on the watch without having been asked by its menu: for a watch
+     * app that runs the action on the phone, and to show what is left after a pick that came too
+     * late. Those lists open the menu by arriving, so this one goes the way they do.
+     */
     suspend fun sendOpenPlayersToWatch() {
+        val entries = openPlayerEntries()
+        transmitCustomList(
+                CustomLists.OPEN_PLAYERS,
+                entries.map { it.toBuilder().clearEntryIconPng().build() },
+                entries.map { entry ->
+                    entry.entryIconPng.takeIf { entry.hasEntryIconPng() }?.toByteArray()
+                })
+    }
+
+    /**
+     * The players open on the phone as rows for the watch, the one it controls first, or the one
+     * row saying there is none.
+     *
+     * The song leads and the app is its mark, as in the menu's other rows: the notification glyph
+     * this phone has learned for the app, or its launcher icon before there is one.
+     */
+    private suspend fun openPlayerEntries(): List<CustomList.ListEntry> {
         val controlled = currentMediaController?.sessionToken
         val players = OpenPlayers.offer(mediaSessionProvider.openSessions().map { controller ->
-            val meta = controller.metadata
             OpenPlayer(
                     session = controller.sessionToken,
                     packageName = controller.packageName,
-                    title = meta?.getString(MediaMetadata.METADATA_KEY_TITLE).orEmpty(),
-                    artist = meta?.getString(MediaMetadata.METADATA_KEY_ARTIST).orEmpty(),
+                    title = controller.metadata
+                            ?.getString(MediaMetadata.METADATA_KEY_TITLE).orEmpty(),
                     playing = controller.isPlaying(),
                     controlled = controller.sessionToken == controlled)
         })
         if (players.isEmpty()) {
-            transmitCustomList(CustomLists.OPEN_PLAYERS, listOf(
-                    CustomList.ListEntry.newBuilder()
-                            .setEntryId(CustomLists.SPECIAL_ITEM_ERROR)
-                            .setEntryTitle(getString(R.string.error_no_open_players))
-                            .build()))
-            return
+            return listOf(CustomList.ListEntry.newBuilder()
+                    .setEntryId(CustomLists.SPECIAL_ITEM_ERROR)
+                    .setEntryTitle(getString(R.string.error_no_open_players))
+                    .build())
         }
 
         val ids = players.mapIndexed { index, player -> "${player.packageName}|$index" }
         offeredPlayers = ids.zip(players.map { it.session }).toMap()
-        val entries = players.mapIndexed { index, player ->
-            val track = listOf(player.title, player.artist).filter { it.isNotBlank() }
-                    .joinToString(" \u00b7 ")
-            CustomList.ListEntry.newBuilder()
-                    .setEntryId(ids[index])
-                    .setEntryTitle(applicationLabel(player.packageName).ifBlank { player.packageName })
-                    .setEntrySubtitle(when {
-                        track.isEmpty() -> getString(R.string.open_player_playing_untitled)
-                        player.playing -> getString(R.string.open_player_playing, track)
-                        else -> getString(R.string.open_player_paused, track)
-                    })
-                    .build()
-        }
         val icons = withContext(Dispatchers.Default) {
             players.map { player ->
                 try {
-                    rasterizeSourceIcon(packageManager.getApplicationIcon(player.packageName))
-                } catch (_: Exception) {
+                    ShortcutAppMark.forPackage(this@MusicService, player.packageName)?.let { mark ->
+                        rasterizeSourceIcon(mark.drawable, PLAYER_ICON_PX)?.let { it to mark.tintable }
+                    }
+                } catch (_: RuntimeException) {
                     null
                 }
             }
         }
-        transmitCustomList(CustomLists.OPEN_PLAYERS, entries, icons)
+        return players.mapIndexed { index, player ->
+            val app = applicationLabel(player.packageName).ifBlank { player.packageName }
+            val state = getString(
+                    if (player.playing) R.string.open_player_playing else R.string.open_player_paused)
+            CustomList.ListEntry.newBuilder()
+                    .setEntryId(ids[index])
+                    .setEntryTitle(player.title.ifBlank { app })
+                    // The state first: on a small watch the end of the line is what gets cut, and
+                    // the mark beside it already says which app this is.
+                    .setEntrySubtitle(if (player.title.isBlank()) state else "$state \u2022 $app")
+                    .apply {
+                        icons[index]?.let { (png, tintable) ->
+                            entryIconPng = ByteString.copyFrom(png)
+                            entryIconTintable = tintable
+                        }
+                    }
+                    .build()
+        }
     }
 
     /**
@@ -5040,7 +5089,9 @@ class MusicService : LifecycleService(), MessageClient.OnMessageReceivedListener
                 openPlaybackQueueOnWatch(requested)
             }
             CommPaths.MESSAGE_OPEN_PLAYERS -> {
-                lifecycleScope.launchWithPlayServicesErrorHandling(this) { sendOpenPlayersToWatch() }
+                lifecycleScope.launchWithPlayServicesErrorHandling(this) {
+                    answerOpenPlayers(event.sourceNodeId)
+                }
             }
             CommPaths.MESSAGE_PLAY_FROM_SEARCH -> {
                 playFromSearch(String(event.data, Charsets.UTF_8))

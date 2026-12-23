@@ -45,7 +45,6 @@ internal data class OpenPlayer<T : Any>(
         val session: T,
         val packageName: String,
         val title: String,
-        val artist: String,
         val playing: Boolean,
         /** Whether the watch is controlling this one now. */
         val controlled: Boolean
@@ -56,10 +55,10 @@ internal object OpenPlayers {
      * The sessions worth offering, in the order to offer them: the one being controlled, those
      * playing, then the rest as the system gave them, which is the most recently active first.
      *
-     * A session that names no track and is not playing is left out: browsers and players keep such
-     * sessions around, and picking one would show an empty player. An app with two sessions on the
-     * same track (Retro Music publishes one for its library) is one player to the user, so only the
-     * first of them in that order stays.
+     * A session with no track to name, not even in its queue, and that is not playing is left out:
+     * browsers and players keep such sessions around, and picking one would show an empty player.
+     * An app with two sessions on the same track (Retro Music publishes one for its library) is one
+     * player to the user, so only the first of them in that order stays.
      */
     fun <T : Any> offer(sessions: List<OpenPlayer<T>>): List<OpenPlayer<T>> = sessions
             .filter { it.playing || it.title.isNotBlank() }

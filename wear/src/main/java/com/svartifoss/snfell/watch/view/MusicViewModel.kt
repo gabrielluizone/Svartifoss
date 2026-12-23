@@ -185,6 +185,8 @@ class MusicViewModel @Inject constructor(
     val openQuickActionsPanel = SingleLiveEvent<Unit>()
     val openPlaybackQueueScreen = SingleLiveEvent<Unit>()
     val openStreamingShortcutsMenu = SingleLiveEvent<Unit>()
+    /** Opens the menu on the players open on the phone; the menu asks the phone for them. */
+    val openPlayersMenu = SingleLiveEvent<Unit>()
     /** A streaming shortcut picked from the quick panel's rows, to open on its own screen - see
      *  [executeActionFromMenu]. */
     val openShortcutScreen = SingleLiveEvent<ShortcutDetailUi>()
@@ -453,6 +455,10 @@ class MusicViewModel @Inject constructor(
                 openFacePicker.call()
                 true
             }
+            StandardActions.ACTION_SWITCH_PLAYER -> {
+                openPlayersMenu.call()
+                true
+            }
             StandardActions.ACTION_CLOSE_WATCH_APP -> {
                 closeApp.call()
                 true
@@ -535,13 +541,6 @@ class MusicViewModel @Inject constructor(
             } catch (e: Exception) {
                 Timber.d(e, "Could not ask the phone about the sleep timer")
             }
-        }
-    }
-
-    /** Asks for the players open on the phone, which open as a list when they arrive. */
-    fun openPlayerList() {
-        viewModelScope.launchWithErrorHandling(application, musicState) {
-            phoneConnection.requestOpenPlayers()
         }
     }
 

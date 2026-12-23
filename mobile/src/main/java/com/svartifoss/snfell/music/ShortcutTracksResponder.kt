@@ -41,7 +41,7 @@ internal object ShortcutTracksResponder {
     private const val USER_AGENT = "Svartifoss-shortcut-tracks"
 
     /** Under the Data Layer's 100 KB message limit, with room to spare. */
-    private const val MAX_MESSAGE_BYTES = 90_000
+    const val MAX_MESSAGE_BYTES = 90_000
 
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
 
