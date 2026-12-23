@@ -5,6 +5,7 @@ import android.content.Context
 import android.content.Intent
 import com.svartifoss.snfell.common.PinchDetector
 import com.svartifoss.snfell.watch.input.PinchGestures
+import com.svartifoss.snfell.watch.input.Wrist
 import timber.log.Timber
 
 /**
@@ -20,11 +21,17 @@ import timber.log.Timber
  * ```
  *
  * The detector is `sensor` (also without the extra), `window`, `motion`,
- * `resting` or `arm`, the last for the arm gesture. Exists in debug builds
- * only (`src/debug`), and its manifest entry requires `DUMP`.
+ * `resting` or `arm`, the last for the arm gesture. With `--ez worn false` it is the off-body
+ * sensor that speaks instead, as if the watch had been taken off, and with `--ez worn true` as if
+ * it had been put on. Exists in debug builds only (`src/debug`), and its manifest entry requires
+ * `DUMP`.
  */
 class SimulatedPinchReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
+        if (intent.hasExtra("worn")) {
+            Wrist.onReading(intent.getBooleanExtra("worn", true))
+            return
+        }
         val name = intent.getStringExtra("detector") ?: PinchDetector.SENSOR.name
         val detector = PinchDetector.entries.firstOrNull { it.name.equals(name, ignoreCase = true) }
         if (detector == null) {

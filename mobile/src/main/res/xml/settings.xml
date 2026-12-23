@@ -271,6 +271,14 @@
             android:summary="@string/setting_pause_on_swipe_exit_description"
             android:layout="@layout/pref_switch_item" />
 
+        <com.matejdro.wearutils.preferences.compat.SwitchPreferenceEx
+            android:defaultValue="false"
+            android:key="wear_pause_off_wrist"
+            android:icon="@drawable/ic_watch_off"
+            android:title="@string/setting_pause_off_wrist"
+            android:summary="@string/setting_pause_off_wrist_description"
+            android:layout="@layout/pref_switch_item" />
+
     </PreferenceCategory>
 
     <PreferenceCategory

@@ -24,9 +24,11 @@ import com.svartifoss.snfell.common.displayArtist
 import com.svartifoss.snfell.common.PausedHoldPolicy
 import com.svartifoss.snfell.watch.config.PreferencesBus
 import com.svartifoss.snfell.watch.input.PinchGestures
+import com.svartifoss.snfell.watch.input.Wrist
 import com.svartifoss.snfell.watch.view.MainActivity
 import com.svartifoss.snfell.watch.util.WatchLanguage
 import dagger.hilt.android.AndroidEntryPoint
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
@@ -152,6 +154,10 @@ class WatchMusicService : LifecycleService() {
 
         createWearNotification()
         PinchGestures.start(this, phoneConnection)
+        Wrist.start(this) { worn ->
+            PinchGestures.refresh()
+            if (!worn) pauseOffWrist()
+        }
 
         lifecycleScope.launch {
             val uiOpenFlow = uiFlow.subscriptionCount
@@ -199,6 +205,7 @@ class WatchMusicService : LifecycleService() {
 
     override fun onDestroy() {
         active = false
+        Wrist.stop()
         PinchGestures.stop()
         if (::mediaSession.isInitialized) {
             mediaSession.release()
@@ -239,6 +246,23 @@ class WatchMusicService : LifecycleService() {
             }
         }
         repostOngoingIfChanged()
+    }
+
+    /** Putting the watch back on does not start the music again: that may be the next morning. */
+    private fun pauseOffWrist() {
+        val preferences = PreferencesBus.value ?: return
+        if (!Preferences.getBoolean(preferences, MiscPreferences.WEAR_PAUSE_OFF_WRIST)) return
+        if (!isMusicPlaying()) return
+        lifecycleScope.launch {
+            try {
+                phoneConnection.sendPause()
+                Timber.i("Paused because the watch was taken off")
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                Timber.w(e, "Could not pause after the watch was taken off")
+            }
+        }
     }
 
     private fun isMusicPlaying(): Boolean =

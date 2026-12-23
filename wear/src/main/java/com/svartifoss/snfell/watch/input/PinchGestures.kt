@@ -89,7 +89,8 @@ object PinchGestures {
         session = null
     }
 
-    /** For the one change nothing here is told about: a screen's own always-on display. */
+    /** For the changes nothing here is told about: a screen's own always-on display, and the watch
+     *  coming off the wrist or back on it. */
     fun refresh() {
         session?.refresh()
     }
@@ -458,7 +459,7 @@ object PinchGestures {
             val screenOn = power?.isInteractive == true &&
                     displays?.getDisplay(Display.DEFAULT_DISPLAY)?.state == Display.STATE_ON &&
                     player?.inAlwaysOnDisplay != true
-            return PinchSurroundings(screenOn, front)
+            return PinchSurroundings(screenOn, front, Wrist.worn)
         }
 
         /** The notification shade or a system dialog takes the focus without pausing the screen. */

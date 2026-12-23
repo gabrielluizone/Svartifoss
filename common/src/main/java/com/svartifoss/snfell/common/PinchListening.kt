@@ -64,7 +64,9 @@ enum class PinchDetector {
 data class PinchSurroundings(
         /** On and in use; an always-on display is not. */
         val screenOn: Boolean,
-        val front: Front
+        val front: Front,
+        /** False while the watch lies somewhere or is being carried, which moves it too. */
+        val worn: Boolean = true
 ) {
     enum class Front {
         /** Another app, the watch face, or nothing. */
@@ -92,7 +94,7 @@ object PinchListening {
     /** [armDown]: the user also wants the gestures with the screen off and the arm down. */
     fun listens(detector: PinchDetector, scope: PinchScope, around: PinchSurroundings,
                 armDown: Boolean): Boolean {
-        if (around.front == PinchSurroundings.Front.CALIBRATION) return false
+        if (!around.worn || around.front == PinchSurroundings.Front.CALIBRATION) return false
         return when (detector) {
             PinchDetector.SENSOR -> around.screenOn || scope == PinchScope.ALWAYS
             PinchDetector.WINDOW, PinchDetector.MOTION, PinchDetector.RESTING ->
@@ -104,7 +106,7 @@ object PinchListening {
 
     fun counts(detector: PinchDetector, scope: PinchScope, around: PinchSurroundings,
                armDown: Boolean): Boolean {
-        if (around.front == PinchSurroundings.Front.CALIBRATION) return false
+        if (!around.worn || around.front == PinchSurroundings.Front.CALIBRATION) return false
         // Whoever switched it on asked for exactly this, wherever the pinch works otherwise.
         if (detector == PinchDetector.RESTING) return armDown && !around.screenOn
         if (detector == PinchDetector.ARM && !around.screenOn) return armDown

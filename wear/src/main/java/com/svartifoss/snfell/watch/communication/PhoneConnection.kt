@@ -652,6 +652,10 @@ class PhoneConnection @Inject constructor(@ApplicationContext private val contex
         sendToPhone(CommPaths.MESSAGE_TOGGLE_PLAY_PAUSE)
     }
 
+    suspend fun sendPause() {
+        sendToPhone(CommPaths.MESSAGE_PAUSE)
+    }
+
     suspend fun sendSkipNext() {
         sendToPhone(CommPaths.MESSAGE_SKIP_NEXT)
     }

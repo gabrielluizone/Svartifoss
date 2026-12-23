@@ -25,6 +25,17 @@ class PinchListeningTest {
     }
 
     @Test
+    fun `nothing listens or counts while nobody wears the watch`() {
+        for (detector in PinchDetector.entries) for (scope in PinchScope.entries) {
+            for (screenOn in listOf(true, false)) {
+                val off = PinchSurroundings(screenOn, Front.PLAYER, worn = false)
+                assertFalse(PinchListening.listens(detector, scope, off, armDown = true))
+                assertFalse(PinchListening.counts(detector, scope, off, armDown = true))
+            }
+        }
+    }
+
+    @Test
     fun `the watch's sensor stays warm while the screen is on and is asked about the scope later`() {
         assertTrue(listens(PinchDetector.SENSOR, PinchScope.PLAYER, Front.ELSEWHERE))
         assertFalse(counts(PinchDetector.SENSOR, PinchScope.PLAYER, Front.ELSEWHERE))
