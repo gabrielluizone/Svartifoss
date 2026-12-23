@@ -5,6 +5,9 @@
 ### Added
 
 - **Switch between the players open on your phone.** The new Switch player action shows the song in each one, with the app's symbol and whether it is playing or paused, for example a podcast waiting behind the music. Pick one and the watch controls it. Nothing starts or stops until you press play. Tapping the song's name in the quick panel opens the same list. New installs have it in the actions menu, and you can add it to any button.
+- **Previous and next fit what is playing.** During a podcast or an audiobook they go 10 seconds back and 30 ahead, and during a long video 10 each way. The buttons show the amount. Songs still change tracks. The app works out most of it by itself, and if it gets one wrong you can choose what the buttons do in that app under Settings → Behavior → Previous and next buttons.
+- **Hold previous or next to move through the track.** It starts slowly and speeds up while you hold, and the music jumps there when you let go. It works on the screen edges, the track buttons, the mini buttons and the watch’s side buttons, unless their long press has an action of its own.
+- **The sleep timer fades the music out.** The volume goes down little by little over the last minute and returns to where it was after the pause. Turn the volume yourself and the timer leaves it alone.
 
 ### Changed
 
