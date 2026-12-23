@@ -10,6 +10,10 @@ import android.os.Bundle
 import android.support.v4.media.MediaBrowserCompat
 import androidx.media.MediaBrowserServiceCompat.BrowserRoot
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.async
+import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.withTimeoutOrNull
 import timber.log.Timber
@@ -102,40 +106,54 @@ internal object UnfinishedPlayback {
         return played
     }
 
+    @OptIn(ExperimentalCoroutinesApi::class)
     private suspend fun ask(
             context: Context,
             item: UnfinishedItem,
             sessions: () -> List<MediaController>
-    ): Boolean {
+    ): Boolean = coroutineScope {
         val open = sessions()
         open.firstOrNull { UnfinishedItems.isTitleOf(item, titleOf(it)) }?.let {
             Timber.d("An open session still holds the item")
             val player = SessionPlayer(it, sessions)
-            return player.plays(item, player::play)
+            return@coroutineScope player.plays(item, player::play)
         }
 
         val services = MediaBrowserSearch.findBrowserServices(context, item.packageName)
-        // An app without anything recent turns the first request away and takes the second.
-        val browser = (if (open.isEmpty()) {
-            MediaBrowserSearch.connectFirst(context, services, RECENT)
-        } else null) ?: MediaBrowserSearch.connectFirst(context, services)
-        if (browser != null) {
-            try {
-                return askLibrary(context, browser, item, wasClosed = open.isEmpty(), sessions)
-            } finally {
-                browser.disconnect()
+        val request = async {
+            // An app without anything recent turns the first request away and takes the second.
+            (if (open.isEmpty()) {
+                MediaBrowserSearch.connectFirst(context, services, RECENT)
+            } else null) ?: MediaBrowserSearch.connectFirst(context, services)
+        }
+        try {
+            // The request starts a closed app, whose session can be back on the item long before
+            // the library answers. Retro Music 3.5 never answers, and closes again once the
+            // request is given up, so it has to be asked while the request still stands.
+            if (open.isEmpty()) {
+                awaitHolder(item, sessions, whileActive = request)?.let {
+                    Timber.d("%s came back holding the item", item.packageName)
+                    val player = SessionPlayer(it, sessions)
+                    if (player.plays(item, player::play)) return@coroutineScope true
+                }
             }
+            request.await()?.let {
+                return@coroutineScope askLibrary(context, it, item, wasClosed = open.isEmpty(), sessions)
+            }
+        } finally {
+            if (request.isCompleted && !request.isCancelled) request.getCompleted()?.disconnect()
+            else request.cancel()
         }
 
         // Turned away, the request still started the app, and its session listens to anybody who
         // may see it.
         val awake = open.firstOrNull()
                 ?: (if (services.isEmpty()) null else awaitSession(sessions))
-                ?: return false
+                ?: return@coroutineScope false
         Timber.d("%s has no library for this app, asking its session", item.packageName)
         val player = SessionPlayer(awake, sessions)
-        if (player.holds(item)) return player.plays(item, player::play)
-        return player.playsByAddress(item) || player.playsByName(item)
+        if (player.holds(item)) player.plays(item, player::play)
+        else player.playsByAddress(item) || player.playsByName(item)
     }
 
     private suspend fun askLibrary(
@@ -170,6 +188,19 @@ internal object UnfinishedPlayback {
                     ?.firstOrNull {
                         it.isPlayable && UnfinishedItems.isTitleOf(item, it.description.title?.toString())
                     }?.mediaId
+
+    /** The session of a starting app that says it holds [item], for as long as [whileActive] runs. */
+    private suspend fun awaitHolder(
+            item: UnfinishedItem,
+            sessions: () -> List<MediaController>,
+            whileActive: Job
+    ): MediaController? {
+        while (whileActive.isActive) {
+            sessions().firstOrNull { UnfinishedItems.isTitleOf(item, titleOf(it)) }?.let { return it }
+            delay(POLL_MS)
+        }
+        return null
+    }
 
     /** The session of an app that is starting, once it says what it holds. */
     private suspend fun awaitSession(sessions: () -> List<MediaController>): MediaController? {
