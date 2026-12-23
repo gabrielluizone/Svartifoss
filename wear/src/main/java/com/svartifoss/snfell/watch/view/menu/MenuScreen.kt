@@ -295,6 +295,7 @@ private fun MenuListLayer(
                                 CustomEntryRow(
                                         item = item,
                                         coverStyle = coverStyle,
+                                        appIcon = content.list.listId == CustomLists.OPEN_PLAYERS,
                                         onClick = if (alwaysPickCenter) onCenterConfirm
                                                   else { { onEntryClick(content.list.listId, item.listItem.entryId) } },
                                         onLongClick = if (deletable || queueable) {
@@ -371,6 +372,7 @@ private val MenuHeader.iconRes: Int
         MenuHeader.SEARCH_RESULTS -> com.svartifoss.snfell.common.R.drawable.action_search
         MenuHeader.SEARCH_HISTORY, MenuHeader.RECENTLY_PLAYED -> R.drawable.ic_history
         MenuHeader.LIBRARY -> R.drawable.ic_album
+        MenuHeader.OPEN_PLAYERS -> com.svartifoss.snfell.common.R.drawable.action_switch_player
         MenuHeader.UP_NEXT -> R.drawable.ic_queue_music
     }
 
@@ -381,6 +383,7 @@ private val MenuHeader.titleRes: Int
         MenuHeader.SEARCH_RESULTS -> R.string.menu_header_search_results
         MenuHeader.SEARCH_HISTORY -> R.string.menu_header_search_history
         MenuHeader.LIBRARY -> R.string.menu_header_library
+        MenuHeader.OPEN_PLAYERS -> R.string.menu_header_open_players
         MenuHeader.UP_NEXT -> R.string.quick_action_up_next
         MenuHeader.RECENTLY_PLAYED -> R.string.queue_history_fallback
     }
@@ -526,6 +529,9 @@ private fun ActionRow(action: ButtonAction, onClick: () -> Unit) {
 private fun CustomEntryRow(
         item: CustomListItemWithIcon,
         coverStyle: QueueStyle,
+        /** The picture is an app's launcher icon, not a cover: it keeps its own shape and never
+         *  fills the row. */
+        appIcon: Boolean,
         onClick: () -> Unit,
         onLongClick: (() -> Unit)? = null
 ) {
@@ -534,7 +540,7 @@ private fun CustomEntryRow(
     val icon: Bitmap? = item.icon
     // Only a row that actually has a thumbnail can be cover-filled; the rest keep the plain pill,
     // which matters because shortcut artwork is opt-in and most entries have none.
-    val cover = if (coverStyle.isCover) icon else null
+    val cover = if (coverStyle.isCover && !appIcon) icon else null
     val coverImage = rememberCoverImage(cover, coverStyle)
     val showsThumbnail = icon != null && (coverImage == null || coverStyle.coverKeepsThumbnail)
     Row(
@@ -560,7 +566,7 @@ private fun CustomEntryRow(
                     // wider inset for a larger thumbnail - see ActionRow for the glyph case.
                     .height(LIST_ROW_HEIGHT)
                     .padding(
-                            start = if (showsThumbnail) QUEUE_ARTWORK_INSET else 16.dp,
+                            start = if (showsThumbnail && !appIcon) QUEUE_ARTWORK_INSET else 16.dp,
                             end = 16.dp),
             verticalAlignment = Alignment.CenterVertically
     ) {
@@ -570,10 +576,12 @@ private fun CustomEntryRow(
                     contentDescription = null,
                     // Circular clip + center-crop so album/cover thumbnails sit fully inside the
                     // circle, and a rectangular source fills it without letterbox bars.
-                    contentScale = ContentScale.Crop,
-                    modifier = Modifier
-                            .size(listRowArtworkSize(LIST_ROW_HEIGHT))
-                            .clip(CircleShape)
+                    contentScale = if (appIcon) ContentScale.Fit else ContentScale.Crop,
+                    modifier = if (appIcon) {
+                        Modifier.size(APP_ICON_SIZE)
+                    } else {
+                        Modifier.size(listRowArtworkSize(LIST_ROW_HEIGHT)).clip(CircleShape)
+                    }
             )
             Spacer(Modifier.width(10.dp))
         }

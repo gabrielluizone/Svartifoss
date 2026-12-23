@@ -19,6 +19,7 @@ enum class MenuHeader {
     SEARCH_RESULTS,
     SEARCH_HISTORY,
     LIBRARY,
+    OPEN_PLAYERS,
     UP_NEXT,
     RECENTLY_PLAYED;
 
@@ -30,6 +31,7 @@ enum class MenuHeader {
             CustomLists.SEARCH_RESULTS -> SEARCH_RESULTS
             CustomLists.SEARCH_HISTORY -> SEARCH_HISTORY
             CustomLists.LIBRARY -> LIBRARY
+            CustomLists.OPEN_PLAYERS -> OPEN_PLAYERS
             CustomLists.PLAYLIST -> UP_NEXT
             CustomLists.HISTORY -> RECENTLY_PLAYED
             else -> null

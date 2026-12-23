@@ -536,6 +536,13 @@ class MusicViewModel @Inject constructor(
         }
     }
 
+    /** Asks for the players open on the phone, which open as a list when they arrive. */
+    fun openPlayerList() {
+        viewModelScope.launchWithErrorHandling(application, musicState) {
+            phoneConnection.requestOpenPlayers()
+        }
+    }
+
     /** Seeks to [fraction] (0f..1f) of the current track's duration. No-op if not seekable. */
     fun seekTo(fraction: Float) {
         val state = latestMusicState ?: return

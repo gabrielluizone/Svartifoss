@@ -681,6 +681,11 @@ class PhoneConnection @Inject constructor(@ApplicationContext private val contex
         sendToPhone(CommPaths.MESSAGE_REQUEST_SLEEP_TIMER)
     }
 
+    /** Asks for the players open on the phone; the answer arrives as a custom list. */
+    suspend fun requestOpenPlayers() {
+        sendToPhone(CommPaths.MESSAGE_OPEN_PLAYERS)
+    }
+
     /** [name] is one of "like"/"shuffle"/"repeat" - see MusicService.onMessageReceived on the phone. */
     suspend fun sendQuickAction(name: String) {
         sendToPhone(CommPaths.MESSAGE_QUICK_ACTION, name.toByteArray(Charsets.UTF_8))

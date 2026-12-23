@@ -98,6 +98,7 @@
     <string name="menu_header_actions">Actions</string>
     <string name="menu_header_search_results">Search results</string>
     <string name="menu_header_search_history">Recent searches</string>
+    <string name="menu_header_open_players">Switch player</string>
     <string name="menu_header_library">Library</string>
 
     <!-- A streaming shortcut's own screen (cover, Play, Shuffle). Play and Shuffle reuse

@@ -1300,6 +1300,15 @@ class MainActivity : WearCompanionWatchActivity(),
         // title just sat there clipped instead of shrinking a bit and then scrolling.
         binding.quickActionPanelTitle.enableSmartWordSizing(maxSizeSp = 18f, minSizeSp = 15f)
         binding.quickActionPanelArtist.enableSmartWordSizing(maxSizeSp = 13f, minSizeSp = 11f)
+        // The panel's heading says what is being controlled, so it is where that is changed. The
+        // panel closes first: a list that arrives while it is open is kept from covering it.
+        val switchPlayer = View.OnClickListener {
+            buzz()
+            hideOverlay()
+            viewModel.openPlayerList()
+        }
+        binding.quickActionPanelTitle.setOnClickListener(switchPlayer)
+        binding.quickActionPanelArtist.setOnClickListener(switchPlayer)
 
         binding.notificationPopup.clickableFrame.setOnClickListener { onNotificationTapped() }
 

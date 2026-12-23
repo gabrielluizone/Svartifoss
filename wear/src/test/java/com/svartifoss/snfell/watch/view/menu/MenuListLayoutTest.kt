@@ -35,6 +35,7 @@ class MenuListLayoutTest {
         assertEquals(MenuHeader.SEARCH_RESULTS, MenuHeader.forList(CustomLists.SEARCH_RESULTS))
         assertEquals(MenuHeader.SEARCH_HISTORY, MenuHeader.forList(CustomLists.SEARCH_HISTORY))
         assertEquals(MenuHeader.LIBRARY, MenuHeader.forList(CustomLists.LIBRARY))
+        assertEquals(MenuHeader.OPEN_PLAYERS, MenuHeader.forList(CustomLists.OPEN_PLAYERS))
         assertEquals(MenuHeader.UP_NEXT, MenuHeader.forList(CustomLists.PLAYLIST))
         assertEquals(MenuHeader.RECENTLY_PLAYED, MenuHeader.forList(CustomLists.HISTORY))
         assertNull(MenuHeader.forList("SomethingANewerPhoneSends"))
