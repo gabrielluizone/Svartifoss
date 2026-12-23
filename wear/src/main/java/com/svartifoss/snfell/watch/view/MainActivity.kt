@@ -7835,7 +7835,10 @@ class MainActivity : WearCompanionWatchActivity(),
             binding.quickActionUpNextIcon.setColorFilter(upNextTint)
         }
 
-        binding.quickActionPanelTitle.text = classicTitleText
+        // With nothing playing there is no title to tap, and that is when the list of players, with
+        // what was left unfinished, is wanted most.
+        binding.quickActionPanelTitle.text =
+                classicTitleText.ifBlank { getString(R.string.menu_header_open_players) }
         binding.quickActionPanelArtist.text = classicArtistText
         // Unlike the Up Next row and the round buttons, the title/artist sit directly on the
         // overlay BACKDROP (dark blur/tonal/black), not on a per-style capsule - so their colour
