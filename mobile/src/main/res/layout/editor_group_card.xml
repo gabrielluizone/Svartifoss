@@ -24,8 +24,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:paddingTop="12dp"
-        android:paddingBottom="2dp">
+        android:paddingTop="12dp">
 
         <TextView
             android:id="@+id/editor_group_heading"

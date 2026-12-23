@@ -23,39 +23,35 @@
         tools:src="@drawable/action_play"
         tools:tint="@color/black" />
 
-    <LinearLayout
+    <com.svartifoss.snfell.view.CenteredTextBlock
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginStart="16dp"
         android:layout_weight="1"
         android:orientation="vertical">
 
-        <!-- Same negative-margin treatment as pref_item.xml: google_sans carries big font
-             padding, so without it the title/subtitle gap reads far wider than intended. -->
         <TextView
+            style="@style/LyraRowText"
             android:id="@android:id/text1"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="-3dp"
-            android:fontFamily="@font/google_sans"
             android:textColor="?android:attr/textColorPrimary"
             android:textSize="15sp"
             tools:text="@string/group_playback_controls" />
 
         <!-- Only visible for entries that open another chooser (opensMoreOptions) -->
         <TextView
+            style="@style/LyraRowSummary"
             android:id="@+id/subtitle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="-5dp"
-            android:fontFamily="@font/google_sans"
             android:text="@string/action_opens_more"
             android:textColor="@color/lyra_text_secondary"
             android:textSize="12sp"
             android:visibility="gone"
             tools:visibility="visible" />
 
-    </LinearLayout>
+    </com.svartifoss.snfell.view.CenteredTextBlock>
 
     <ImageView
         android:id="@+id/chevron"

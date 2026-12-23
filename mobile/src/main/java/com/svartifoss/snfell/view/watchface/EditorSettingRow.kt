@@ -142,30 +142,7 @@ internal class EditorSettingRow private constructor(
         value.visibility = View.GONE
         chevron.visibility = View.GONE
         toggle.visibility = View.VISIBLE
-        toggle.isChecked = checked
-        tintSwitch()
-
-        // No content description: the title and description are read from the children, and the
-        // delegate below adds the switch role and its state. Setting one would replace both.
-        view.contentDescription = null
-        view.setOnClickListener {
-            // Read from the widget rather than the captured value, so two quick taps before the
-            // card is rebuilt still alternate instead of both writing the same answer.
-            val next = !toggle.isChecked
-            toggle.isChecked = next
-            onToggle(next)
-        }
-        ViewCompat.setAccessibilityDelegate(view, object : AccessibilityDelegateCompat() {
-            override fun onInitializeAccessibilityNodeInfo(
-                    host: View,
-                    info: AccessibilityNodeInfoCompat
-            ) {
-                super.onInitializeAccessibilityNodeInfo(host, info)
-                info.className = Switch::class.java.name
-                info.isCheckable = true
-                info.isChecked = toggle.isChecked
-            }
-        })
+        view.bindEditorSwitch(toggle, colors, checked, onToggle)
         return this
     }
 
@@ -183,26 +160,6 @@ internal class EditorSettingRow private constructor(
         description.setTextColor(colors.secondary)
     }
 
-    private fun tintSwitch() {
-        val states = arrayOf(
-                intArrayOf(-android.R.attr.state_enabled),
-                intArrayOf(android.R.attr.state_checked),
-                intArrayOf())
-        toggle.thumbTintList = ColorStateList(
-                states,
-                intArrayOf(
-                        colors.divider,
-                        colors.accent,
-                        ContextCompat.getColor(view.context, R.color.lyra_stone)))
-        toggle.trackTintList = ColorStateList(
-                states,
-                intArrayOf(
-                        ColorUtils.setAlphaComponent(colors.divider, 0x60),
-                        ColorUtils.setAlphaComponent(colors.accent, 0x80),
-                        colors.divider))
-        toggle.jumpDrawablesToCurrentState()
-    }
-
     companion object {
         fun inflate(parent: ViewGroup, colors: EditorRowColors): EditorSettingRow =
                 EditorSettingRow(
@@ -210,4 +167,49 @@ internal class EditorSettingRow private constructor(
                                 .inflate(R.layout.editor_setting_row, parent, false),
                         colors)
     }
+}
+
+/** Home and the editors expose one switch per row, with one click target and one state. */
+internal fun View.bindEditorSwitch(
+        toggle: SwitchMaterial,
+        colors: EditorRowColors,
+        checked: Boolean,
+        onToggle: (Boolean) -> Unit
+) {
+    toggle.isChecked = checked
+    val states = arrayOf(
+            intArrayOf(-android.R.attr.state_enabled),
+            intArrayOf(android.R.attr.state_checked),
+            intArrayOf())
+    toggle.thumbTintList = ColorStateList(
+            states,
+            intArrayOf(
+                    colors.divider,
+                    colors.accent,
+                    ContextCompat.getColor(context, R.color.lyra_stone)))
+    toggle.trackTintList = ColorStateList(
+            states,
+            intArrayOf(
+                    ColorUtils.setAlphaComponent(colors.divider, 0x60),
+                    ColorUtils.setAlphaComponent(colors.accent, 0x80),
+                    colors.divider))
+    toggle.jumpDrawablesToCurrentState()
+    setOnClickListener {
+        // Read from the widget rather than the captured value, so two quick taps before the
+        // card is rebuilt still alternate instead of both writing the same answer.
+        val next = !toggle.isChecked
+        toggle.isChecked = next
+        onToggle(next)
+    }
+    ViewCompat.setAccessibilityDelegate(this, object : AccessibilityDelegateCompat() {
+        override fun onInitializeAccessibilityNodeInfo(
+                host: View,
+                info: AccessibilityNodeInfoCompat
+        ) {
+            super.onInitializeAccessibilityNodeInfo(host, info)
+            info.className = Switch::class.java.name
+            info.isCheckable = true
+            info.isChecked = toggle.isChecked
+        }
+    })
 }

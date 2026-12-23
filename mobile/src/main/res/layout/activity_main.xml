@@ -68,7 +68,7 @@
                 android:contentDescription="@null"
                 android:src="@drawable/ic_bell" />
 
-            <LinearLayout
+            <com.svartifoss.snfell.view.CenteredTextBlock
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
@@ -77,7 +77,7 @@
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:fontFamily="@font/google_sans"
+                    style="@style/LyraRowText"
                     android:text="@string/error_service_not_enabled"
                     android:textColor="@color/lyra_on_surface"
                     android:textSize="14sp" />
@@ -85,12 +85,11 @@
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="2dp"
-                    android:fontFamily="@font/google_sans"
+                    style="@style/LyraRowSummary"
                     android:text="@string/notification_access_banner_summary"
                     android:textColor="@color/lyra_pref_summary"
                     android:textSize="12sp" />
-            </LinearLayout>
+            </com.svartifoss.snfell.view.CenteredTextBlock>
         </LinearLayout>
 
     </com.google.android.material.appbar.AppBarLayout>

@@ -40,6 +40,26 @@
         <item name="android:layout">@layout/pref_category_header</item>
     </style>
 
+    <!-- Let the line metrics set the height. Keep the gap on the optional summary so it
+         disappears with the summary, including for large type and multiline titles. -->
+    <style name="LyraRowText">
+        <item name="android:fontFamily">@font/google_sans</item>
+        <item name="android:includeFontPadding">false</item>
+    </style>
+
+    <style name="LyraRowSummary" parent="LyraRowText">
+        <item name="android:layout_marginTop">3dp</item>
+    </style>
+
+    <style name="LyraWatchHomeList">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:divider">@drawable/editor_row_divider</item>
+        <item name="android:dividerPadding">12dp</item>
+        <item name="android:orientation">vertical</item>
+        <item name="android:showDividers">middle</item>
+    </style>
+
     <style name="LyraPrefCategoryText" parent="TextAppearance.AppCompat.Small">
         <item name="android:textColor">@color/lyra_accent</item>
         <item name="android:textAllCaps">true</item>

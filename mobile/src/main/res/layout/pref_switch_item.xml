@@ -22,7 +22,7 @@
         android:clickable="false"
         android:focusable="false" />
 
-    <LinearLayout
+    <com.svartifoss.snfell.view.CenteredTextBlock
         android:id="@+id/pref_text_block"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -34,27 +34,24 @@
         tools:ignore="RtlSymmetry">
 
         <TextView
+            style="@style/LyraRowText"
             android:id="@android:id/title"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="-3dp"
             android:textSize="15sp"
-            android:textColor="?android:attr/textColorPrimary"
-            android:fontFamily="@font/google_sans" />
+            android:textColor="?android:attr/textColorPrimary" />
 
         <TextView
+            style="@style/LyraRowSummary"
             android:id="@android:id/summary"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="-5dp"
-            android:layout_marginBottom="0dp"
             android:textSize="13sp"
             android:textColor="@color/lyra_pref_summary_selector"
-            android:fontFamily="@font/google_sans"
             android:ellipsize="end"
             android:maxLines="4" />
 
-    </LinearLayout>
+    </com.svartifoss.snfell.view.CenteredTextBlock>
 
     <ImageView
         android:id="@android:id/icon"
@@ -62,7 +59,6 @@
         android:layout_height="22dp"
         android:layout_alignTop="@+id/pref_text_block"
         android:layout_alignParentStart="true"
-        android:layout_marginTop="4dp"
         android:tint="@color/lyra_pref_icon_selector"
         tools:ignore="ContentDescription,UseAppTint"
         tools:src="@drawable/ic_palette" />
