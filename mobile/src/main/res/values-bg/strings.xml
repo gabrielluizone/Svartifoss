@@ -166,7 +166,6 @@
     <string name="actions_menu">Меню с действия</string>
     <string name="actions_intro">Плъзнете нагоре в плейъра на часовника, за да отворите това меню.</string>
     <string name="actions_favorites_hint">Добавете блока „Любими“, за да видите тези действия в бързия панел.</string>
-    <string name="shortcuts_select_hint">Изберете преки пътища за менюто на часовника.</string>
     <string name="shortcut_already_saved">Вече е запазено като „%1$s“</string>
     <string name="actions_quick_panel_section">Бърз панел</string>
     <string name="actions_watch_menu_section">Меню на часовника</string>
@@ -198,10 +197,6 @@
     <string name="add_link_title">Добавяне на връзка</string>
     <string name="add_link_subtitle">Поставете връзка към плейлист, албум или песен. Тя се запазва в преките пътища за стрийминг и се използва веднага.</string>
     <string name="add_link_use">Използване на тази връзка</string>
-    <plurals name="add_menu_add_selected">
-        <item quantity="one">Добавяне на %1$d към менюто</item>
-        <item quantity="other">Добавяне на %1$d към менюто</item>
-    </plurals>
     <string name="add_menu_in_menu">В менюто</string>
     <string name="on_screen_buttons">ЗОНИ ЗА ДОКОСВАНЕ</string>
     <string name="physical_buttons">ФИЗИЧЕСКИ БУТОНИ</string>

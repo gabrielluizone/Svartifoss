@@ -166,7 +166,6 @@
     <string name="actions_menu">동작 메뉴</string>
     <string name="actions_intro">시계 플레이어에서 위로 스와이프하면 이 메뉴가 열립니다.</string>
     <string name="actions_favorites_hint">빠른 패널에 이 동작을 표시하려면 즐겨찾기 블록을 추가하세요.</string>
-    <string name="shortcuts_select_hint">시계 메뉴에 추가할 바로가기를 선택하세요.</string>
     <string name="shortcut_already_saved">이미 ‘%1$s’ 이름으로 저장되어 있습니다</string>
     <string name="actions_quick_panel_section">빠른 패널</string>
     <string name="actions_watch_menu_section">시계 메뉴</string>
@@ -197,9 +196,6 @@
     <string name="add_link_title">링크 추가</string>
     <string name="add_link_subtitle">재생목록, 앨범 또는 트랙 링크를 붙여넣으세요. 저장된 바로가기에 저장되어 바로 사용됩니다.</string>
     <string name="add_link_use">이 링크 사용</string>
-    <plurals name="add_menu_add_selected">
-        <item quantity="other">메뉴에 %1$d개 추가</item>
-    </plurals>
     <string name="add_menu_in_menu">메뉴에 있음</string>
     <string name="on_screen_buttons">터치 영역</string>
     <string name="physical_buttons">물리 버튼</string>

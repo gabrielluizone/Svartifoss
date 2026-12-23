@@ -166,7 +166,6 @@
     <string name="actions_menu">Toimintovalikko</string>
     <string name="actions_intro">Avaa tämä valikko pyyhkäisemällä kellon soittimessa ylöspäin.</string>
     <string name="actions_favorites_hint">Lisää Suosikit-osio, niin näet nämä toiminnot pikapaneelissa.</string>
-    <string name="shortcuts_select_hint">Valitse kellon valikkoon lisättävät pikakuvakkeet.</string>
     <string name="shortcut_already_saved">Tallennettu jo nimellä ”%1$s”</string>
     <string name="actions_quick_panel_section">Pikapaneeli</string>
     <string name="actions_watch_menu_section">Valikko kellossa</string>
@@ -198,10 +197,6 @@
     <string name="add_link_title">Lisää linkki</string>
     <string name="add_link_subtitle">Liitä soittolistan, albumin tai kappaleen linkki. Se tallennetaan suoratoiston pikavalintoihin ja otetaan heti käyttöön.</string>
     <string name="add_link_use">Käytä tätä linkkiä</string>
-    <plurals name="add_menu_add_selected">
-        <item quantity="one">Lisää %1$d valikkoon</item>
-        <item quantity="other">Lisää %1$d valikkoon</item>
-    </plurals>
     <string name="add_menu_in_menu">Valikossa</string>
     <string name="on_screen_buttons">KOSKETUSALUEET</string>
     <string name="physical_buttons">FYYSISET PAINIKKEET</string>

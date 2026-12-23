@@ -173,7 +173,6 @@ jako voda skrz kámen.
     <string name="actions_menu">Nabídka akcí</string>
     <string name="actions_intro">Nabídku otevřete přejetím nahoru v přehrávači na hodinkách.</string>
     <string name="actions_favorites_hint">Přidejte blok Oblíbené a tyto akce se zobrazí na rychlém panelu.</string>
-    <string name="shortcuts_select_hint">Vyberte zkratky, které chcete přidat do nabídky hodinek.</string>
     <string name="shortcut_already_saved">Již uloženo jako „%1$s“</string>
     <string name="actions_quick_panel_section">Rychlý panel</string>
     <string name="actions_watch_menu_section">Nabídka na hodinkách</string>
@@ -207,12 +206,6 @@ jako voda skrz kámen.
     <string name="add_link_title">Přidat odkaz</string>
     <string name="add_link_subtitle">Vložte odkaz na playlist, album nebo skladbu. Uloží se do streamovacích zkratek a hned se použije.</string>
     <string name="add_link_use">Použít tento odkaz</string>
-    <plurals name="add_menu_add_selected">
-        <item quantity="one">Přidat %1$d do nabídky</item>
-        <item quantity="few">Přidat %1$d do nabídky</item>
-        <item quantity="many">Přidat %1$d do nabídky</item>
-        <item quantity="other">Přidat %1$d do nabídky</item>
-    </plurals>
     <string name="add_menu_in_menu">V nabídce</string>
     <string name="on_screen_buttons">DOTYKOVÉ ZÓNY</string>
     <string name="physical_buttons">FYZICKÁ TLAČÍTKA</string>

@@ -173,7 +173,6 @@ Svartifoss — أعمدة بازلت سوداء
     <string name="actions_menu">قائمة الإجراءات</string>
     <string name="actions_intro">اسحب لأعلى في مشغّل الساعة لفتح هذه القائمة.</string>
     <string name="actions_favorites_hint">أضِف قسم المفضلة لرؤية هذه الإجراءات في اللوحة السريعة.</string>
-    <string name="shortcuts_select_hint">حدّد الاختصارات التي تريد إضافتها إلى قائمة الساعة.</string>
     <string name="shortcut_already_saved">تم الحفظ من قبل باسم «%1$s»</string>
     <string name="actions_quick_panel_section">اللوحة السريعة</string>
     <string name="actions_watch_menu_section">القائمة على الساعة</string>
@@ -209,14 +208,6 @@ Svartifoss — أعمدة بازلت سوداء
     <string name="add_link_title">إضافة رابط</string>
     <string name="add_link_subtitle">الصق رابط قائمة تشغيل أو ألبوم أو مقطع. يُحفظ في اختصارات البث ويُستخدم فورًا.</string>
     <string name="add_link_use">استخدام هذا الرابط</string>
-    <plurals name="add_menu_add_selected">
-        <item quantity="zero">إضافة %1$d إلى القائمة</item>
-        <item quantity="one">إضافة %1$d إلى القائمة</item>
-        <item quantity="two">إضافة %1$d إلى القائمة</item>
-        <item quantity="few">إضافة %1$d إلى القائمة</item>
-        <item quantity="many">إضافة %1$d إلى القائمة</item>
-        <item quantity="other">إضافة %1$d إلى القائمة</item>
-    </plurals>
     <string name="add_menu_in_menu">في القائمة</string>
     <string name="on_screen_buttons">مناطق اللمس</string>
     <string name="physical_buttons">الأزرار الفعلية</string>

@@ -160,7 +160,6 @@
     <string name="actions_menu">Aðgerðavalmynd</string>
     <string name="actions_intro">Strjúktu upp í spilaranum á úrinu til að opna þessa valmynd.</string>
     <string name="actions_favorites_hint">Bættu við Eftirlæti til að sjá þessar aðgerðir á flýtispjaldinu.</string>
-    <string name="shortcuts_select_hint">Veldu flýtileiðir fyrir valmynd úrsins.</string>
     <string name="shortcut_already_saved">Þegar vistað sem „%1$s“</string>
     <string name="actions_quick_panel_section">Flýtispjald</string>
     <string name="actions_watch_menu_section">Valmynd á úri</string>
@@ -192,10 +191,6 @@
     <string name="add_link_title">Bæta við tengli</string>
     <string name="add_link_subtitle">Límdu tengil á lagalista, plötu eða lag. Hann er vistaður í streymisflýtileiðum og notaður strax.</string>
     <string name="add_link_use">Nota þennan tengil</string>
-    <plurals name="add_menu_add_selected">
-        <item quantity="one">Bæta %1$d við valmynd</item>
-        <item quantity="other">Bæta %1$d við valmynd</item>
-    </plurals>
     <string name="add_menu_in_menu">Í valmynd</string>
     <string name="on_screen_buttons">SNERTISVÆÐI</string>
     <string name="physical_buttons">ÁÞREIFANLEGIR HNAPPAR</string>

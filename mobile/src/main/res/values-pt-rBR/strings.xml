@@ -203,7 +203,6 @@
     <string name="online_lookup_shortcuts_message">O Svartifoss envia apenas o link público ao serviço de streaming para buscar o nome, a capa e, no YouTube, as faixas da playlist. Você pode mudar isso em Ajustes › Apps.</string>
     <string name="actions_intro">Deslize para cima no player do relógio.</string>
     <string name="actions_favorites_hint">Adicione o bloco Favoritos para ver essas ações no painel rápido.</string>
-    <string name="shortcuts_select_hint">Marque os atalhos que quer adicionar ao menu do relógio.</string>
     <string name="shortcut_already_saved">Já salvo como “%1$s”</string>
     <string name="actions_quick_panel_section">Painel rápido</string>
     <string name="actions_watch_menu_section">Menu no relógio</string>
@@ -237,10 +236,6 @@
     <string name="add_link_title">Adicionar um link</string>
     <string name="add_link_subtitle">Cole o link de uma playlist, álbum ou faixa. Você pode usá-lo agora e encontrá-lo depois em Atalhos salvos.</string>
     <string name="add_link_use">Usar este link</string>
-    <plurals name="add_menu_add_selected">
-        <item quantity="one">Adicionar %1$d ao menu</item>
-        <item quantity="other">Adicionar %1$d ao menu</item>
-    </plurals>
     <string name="add_menu_in_menu">No menu</string>
     <string name="on_screen_buttons">ZONAS DE TOQUE</string>
     <string name="physical_buttons">BOTÕES FÍSICOS</string>

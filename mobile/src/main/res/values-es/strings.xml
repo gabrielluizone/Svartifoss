@@ -151,7 +151,6 @@
     <string name="actions_menu">Menú de acciones</string>
     <string name="actions_intro">Desliza hacia arriba en el reproductor del reloj para abrir este menú.</string>
     <string name="actions_favorites_hint">Añade el bloque Favoritos para ver estas acciones en el panel rápido.</string>
-    <string name="shortcuts_select_hint">Selecciona los accesos directos que quieras añadir al menú del reloj.</string>
     <string name="shortcut_already_saved">Ya se guardó como «%1$s»</string>
     <string name="actions_quick_panel_section">Panel rápido</string>
     <string name="actions_watch_menu_section">Menú en el reloj</string>
@@ -183,10 +182,6 @@
     <string name="add_link_title">Añadir un enlace</string>
     <string name="add_link_subtitle">Pega un enlace de lista, álbum o pista. Se guarda en los accesos directos de streaming y se usa de inmediato.</string>
     <string name="add_link_use">Usar este enlace</string>
-    <plurals name="add_menu_add_selected">
-        <item quantity="one">Añadir %1$d al menú</item>
-        <item quantity="other">Añadir %1$d al menú</item>
-    </plurals>
     <string name="add_menu_in_menu">En el menú</string>
     <string name="on_screen_buttons">ZONAS TÁCTILES</string>
     <string name="physical_buttons">BOTONES FÍSICOS</string>

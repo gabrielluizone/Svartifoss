@@ -595,7 +595,6 @@
     <string name="actions_menu">क्रिया मेनू</string>
     <string name="actions_intro">हा मेनू उघडण्यासाठी घड्याळाच्या प्लेअरवर वर स्वाइप करा.</string>
     <string name="actions_favorites_hint">या क्रिया झटपट पॅनेलमध्ये पाहण्यासाठी आवडते ब्लॉक जोडा.</string>
-    <string name="shortcuts_select_hint">घड्याळाच्या मेनूमध्ये जोडण्यासाठी शॉर्टकट निवडा.</string>
     <string name="shortcut_already_saved">“%1$s” म्हणून आधीच सेव्ह केले आहे</string>
     <string name="actions_quick_panel_section">द्रुत पॅनेल</string>
     <string name="actions_watch_menu_section">घड्याळावरील मेनू</string>
@@ -627,10 +626,6 @@
     <string name="add_link_title">लिंक जोडा</string>
     <string name="add_link_subtitle">प्लेलिस्ट, अल्बम किंवा ट्रॅकची लिंक पेस्ट करा. ती स्ट्रीमिंग शॉर्टकटमध्ये जतन होऊन लगेच वापरली जाते.</string>
     <string name="add_link_use">ही लिंक वापरा</string>
-    <plurals name="add_menu_add_selected">
-        <item quantity="one">मेनूमध्ये %1$d जोडा</item>
-        <item quantity="other">मेनूमध्ये %1$d जोडा</item>
-    </plurals>
     <string name="add_menu_in_menu">मेनूमध्ये</string>
     <string name="on_screen_buttons">स्पर्श क्षेत्रे</string>
     <string name="physical_buttons">भौतिक बटणे</string>

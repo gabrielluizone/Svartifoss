@@ -117,30 +117,51 @@
             tools:text="YouTube Music • Playlist"
             tools:visibility="visible" />
 
-        <com.google.android.material.textfield.TextInputLayout
-            android:id="@+id/sheet_name_layout"
-            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="10dp"
-            android:hint="@string/playlist_shortcut_name_hint"
-            app:boxStrokeColor="@color/lyra_accent"
-            app:hintTextColor="@color/lyra_text_secondary">
+            android:baselineAligned="false"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
 
-            <com.google.android.material.textfield.TextInputEditText
-                android:id="@+id/sheet_name_input"
-                android:layout_width="match_parent"
+            <!-- Only while editing. The top margin follows the field, whose outline starts below
+                 its label. -->
+            <ImageButton
+                android:id="@+id/sheet_cover"
+                android:layout_width="52dp"
+                android:layout_height="52dp"
+                android:layout_marginTop="3dp"
+                android:layout_marginEnd="12dp"
+                android:background="@drawable/circle_icon_bg"
+                android:contentDescription="@string/shortcut_cover_change"
+                android:visibility="gone" />
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/sheet_name_layout"
+                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:fontFamily="@font/google_sans"
-                android:imeOptions="actionDone"
-                android:includeFontPadding="false"
-                android:inputType="textCapSentences"
-                android:lineHeight="21sp"
-                android:maxLines="1"
-                android:textSize="15sp"
-                tools:text="Discover Weekly" />
+                android:layout_weight="1"
+                android:hint="@string/playlist_shortcut_name_hint"
+                app:boxStrokeColor="@color/lyra_accent"
+                app:hintTextColor="@color/lyra_text_secondary">
 
-        </com.google.android.material.textfield.TextInputLayout>
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/sheet_name_input"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/google_sans"
+                    android:imeOptions="actionDone"
+                    android:includeFontPadding="false"
+                    android:inputType="textCapSentences"
+                    android:lineHeight="21sp"
+                    android:maxLines="1"
+                    android:textSize="15sp"
+                    tools:text="Discover Weekly" />
+
+            </com.google.android.material.textfield.TextInputLayout>
+        </LinearLayout>
 
         <!-- Where the name comes from: a button when the lookup is the user's to ask for, the
              house loading bars while it runs, and one line saying so when it found nothing. -->
@@ -206,23 +227,35 @@
 
         <!-- Where the old "Play shuffled" checkbox stood. Shuffle is chosen on the watch now, at
              the moment of playing, so this only says where the choice went. -->
-        <TextView
+        <LinearLayout
             android:id="@+id/sheet_shuffle_hint"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="6dp"
             android:layout_marginBottom="4dp"
-            android:drawablePadding="8dp"
-            android:fontFamily="@font/google_sans"
             android:gravity="center_vertical"
-            android:includeFontPadding="false"
-            android:lineHeight="18sp"
-            android:text="@string/playlist_shortcut_play_choice"
-            android:textColor="@color/lyra_text_secondary"
-            android:textSize="12sp"
-            android:visibility="gone"
-            app:drawableStartCompat="@drawable/ic_shuffle"
-            app:drawableTint="@color/lyra_text_secondary" />
+            android:orientation="horizontal"
+            android:visibility="gone">
+
+            <ImageView
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_shuffle"
+                app:tint="@color/lyra_text_secondary" />
+
+            <com.svartifoss.snfell.view.CenteredLabel
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:layout_weight="1"
+                android:fontFamily="@font/google_sans"
+                android:includeFontPadding="false"
+                android:lineHeight="18sp"
+                android:text="@string/playlist_shortcut_play_choice"
+                android:textColor="@color/lyra_text_secondary"
+                android:textSize="12sp" />
+        </LinearLayout>
 
         <ImageView
             android:id="@+id/sheet_in_menu"

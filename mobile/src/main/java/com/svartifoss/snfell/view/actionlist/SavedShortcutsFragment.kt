@@ -7,6 +7,7 @@ import android.content.ClipboardManager
 import android.content.Context
 import android.content.Intent
 import android.content.res.ColorStateList
+import android.graphics.drawable.BitmapDrawable
 import android.graphics.drawable.NinePatchDrawable
 import android.net.Uri
 import android.os.Bundle
@@ -16,12 +17,12 @@ import android.view.KeyEvent
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.CheckBox
 import android.widget.ImageButton
 import android.widget.ImageView
 import android.widget.PopupMenu
 import android.widget.TextView
 import android.widget.Toast
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.content.ContextCompat
 import androidx.core.content.res.ResourcesCompat
 import androidx.core.view.AccessibilityDelegateCompat
@@ -51,6 +52,7 @@ import com.svartifoss.snfell.common.QueueShortcutLink
 import com.svartifoss.snfell.config.ActionConfig
 import com.svartifoss.snfell.databinding.FragmentSavedShortcutsBinding
 import com.svartifoss.snfell.di.GlobalConfig
+import com.svartifoss.snfell.music.ChosenCover
 import com.svartifoss.snfell.music.PlaylistShortcut
 import com.svartifoss.snfell.music.PlaylistShortcutStorage
 import com.svartifoss.snfell.music.PublicLinkMetadata
@@ -62,6 +64,7 @@ import com.svartifoss.snfell.music.StreamingShortcutRoutes
 import com.svartifoss.snfell.view.LyraAccent
 import com.svartifoss.snfell.view.lookup.OnlineLookup
 import com.svartifoss.snfell.view.lookup.OnlineLookupOffer
+import com.svartifoss.snfell.view.showRoundCover
 import com.svartifoss.snfell.view.styleAsBetaBadge
 import dagger.android.support.AndroidSupportInjection
 import javax.inject.Inject
@@ -83,13 +86,34 @@ class SavedShortcutsFragment : Fragment(R.layout.fragment_saved_shortcuts),
     private val binding get() = _binding!!
     private var editor: BottomSheetDialog? = null
     private val shortcuts = mutableListOf<PlaylistShortcut>()
-    private val selected = mutableSetOf<String>()
     private var menuLinks = emptySet<String>()
     private lateinit var listAdapter: ShortcutsAdapter
     private lateinit var dragDropManager: RecyclerViewDragDropManager
     private lateinit var vibrator: Vibrator
     private var synced = false
     private var artworkJob: Job? = null
+
+    /** Where the picked picture goes, for as long as the system's picker is open. */
+    private var onCoverPicked: ((ByteArray) -> Unit)? = null
+    private val coverPicker = registerForActivityResult(ActivityResultContracts.GetContent()) { uri ->
+        val receiver = onCoverPicked.also { onCoverPicked = null }
+        if (uri == null || receiver == null || view == null) return@registerForActivityResult
+        val appContext = requireContext().applicationContext
+        viewLifecycleOwner.lifecycleScope.launch {
+            val png = withContext(Dispatchers.IO) { ChosenCover.read(appContext, uri) }
+            if (png != null) receiver(png)
+            else Toast.makeText(appContext, R.string.shortcut_cover_unreadable, Toast.LENGTH_LONG).show()
+        }
+    }
+
+    private fun pickCover(onPicked: (ByteArray) -> Unit) {
+        onCoverPicked = onPicked
+        try {
+            coverPicker.launch("image/*")
+        } catch (_: ActivityNotFoundException) {
+            Toast.makeText(requireContext(), R.string.shortcut_cover_unreadable, Toast.LENGTH_LONG).show()
+        }
+    }
 
     override fun onAttach(context: Context) {
         AndroidSupportInjection.inject(this)
@@ -124,20 +148,7 @@ class SavedShortcutsFragment : Fragment(R.layout.fragment_saved_shortcuts),
             iconTint = ColorStateList.valueOf(foreground)
             setOnClickListener { pasteShortcutFromClipboard() }
         }
-        binding.addSelected.apply {
-            backgroundTintList = ColorStateList.valueOf(accent)
-            setTextColor(LyraAccent.foregroundFor(accent))
-            setOnClickListener {
-                appendToMenu(ShortcutMenuPlanner.additions(shortcuts, menuLinks, selected))
-            }
-        }
-        savedInstanceState?.getStringArrayList(SELECTED)?.let(selected::addAll)
         reloadLibrary()
-    }
-
-    override fun onSaveInstanceState(outState: Bundle) {
-        outState.putStringArrayList(SELECTED, ArrayList(selected))
-        super.onSaveInstanceState(outState)
     }
 
     override fun onResume() {
@@ -288,14 +299,17 @@ class SavedShortcutsFragment : Fragment(R.layout.fragment_saved_shortcuts),
     ) {
         editor?.dismiss()
         val existing = editIndex?.let { shortcuts.getOrNull(it) ?: return }
-        editor = StreamingLinkSheet(requireContext(), existing = existing, menuLinks = menuLinks) { shortcut, add ->
+        editor = StreamingLinkSheet(requireContext(), existing = existing, menuLinks = menuLinks,
+                pickCover = ::pickCover) { shortcut, add, cover ->
             if (editIndex != null) {
                 val previous = shortcuts.getOrNull(editIndex) ?: return@StreamingLinkSheet
                 val updated = ShortcutMenuPlanner.edited(previous, shortcut.name, shortcut.link)
                 shortcuts[editIndex] = updated
+                // Before the lists go to the watch below.
+                if (cover != null) ShortcutArtworkStore.setChosen(requireContext(), updated.link, cover.png)
                 persist()
                 PlaylistShortcutActionSync.propagateEdit(requireContext().applicationContext, actionConfig,
-                        previous.link, updated.name, updated.link)
+                        previous.link, updated.name, updated.link, newCover = cover != null)
             } else {
                 val plan = ShortcutMenuPlanner.plan(shortcuts, menuLinks, shortcut.name, shortcut.link)
                 if (plan.addedToLibrary) {
@@ -316,7 +330,37 @@ class SavedShortcutsFragment : Fragment(R.layout.fragment_saved_shortcuts),
         }.show(initialName, initialLink)
     }
 
-    /** One commit even when several links are selected. Menu order is independent of library order. */
+    /** Puts [shortcut] in the watch menu or takes it out, as the bolt does for the quick panel. */
+    private fun toggleInMenu(shortcut: PlaylistShortcut) {
+        buzz()
+        val key = StreamingShortcutLinks.canonicalize(shortcut.link)
+        if (key !in menuLinks) {
+            appendToMenu(listOf(shortcut))
+            return
+        }
+        val menu = actionConfig.getActionList()
+        val removed = menu.actions.withIndex().filter { (_, action) ->
+            action is PlayPlaylistShortcutAction && StreamingShortcutLinks.canonicalize(action.link) == key
+        }
+        val rows = removed.map { it.value }
+        menu.actions = menu.actions - rows.toSet()
+        menu.commit()
+        updateLibraryState()
+        listAdapter.notifyDataSetChanged()
+        actionsSnackbar(getString(R.string.add_menu_removed, shortcut.name), Snackbar.LENGTH_LONG)
+                .setAction(R.string.playlist_shortcut_undo) {
+                    if (_binding == null || key in menuLinks) return@setAction
+                    // The same rows at the same places, with the name, the picture and the bolt they had.
+                    val actions = menu.actions.toMutableList()
+                    removed.forEach { (index, action) -> actions.add(index.coerceAtMost(actions.size), action) }
+                    menu.actions = actions
+                    menu.commit()
+                    updateLibraryState()
+                    listAdapter.notifyDataSetChanged()
+                }.show()
+    }
+
+    /** Menu order is independent of library order. */
     private fun appendToMenu(additions: List<PlaylistShortcut>) {
         if (additions.isEmpty()) return
         val menu = actionConfig.getActionList()
@@ -473,7 +517,6 @@ class SavedShortcutsFragment : Fragment(R.layout.fragment_saved_shortcuts),
         val pad = (10 * resources.displayMetrics.density).toInt()
         view.setPadding(pad, pad, pad, pad)
         view.scaleType = ImageView.ScaleType.FIT_CENTER
-        view.clipToOutline = false
     }
 
     private fun persist() {
@@ -544,21 +587,10 @@ class SavedShortcutsFragment : Fragment(R.layout.fragment_saved_shortcuts),
         binding.buttonReloadCovers.isVisible = count != 0
         menuLinks = actionConfig.getActionList().actions.filterIsInstance<PlayPlaylistShortcutAction>()
                 .mapTo(mutableSetOf()) { StreamingShortcutLinks.canonicalize(it.link) }
-        selected.retainAll(shortcuts.map { StreamingShortcutLinks.canonicalize(it.link) }.toSet())
-        selected.removeAll(menuLinks)
-        updateSelection()
         OnlineLookupOffer.bindCard(binding.onlineLookupOffer.root, OnlineLookup.SHORTCUT_DETAILS,
                 useful = count != 0) { turnedOn ->
             if (turnedOn) refreshArtwork()
         }
-    }
-
-    private fun updateSelection() {
-        binding.addSelected.isVisible = selected.isNotEmpty()
-        binding.selectHint.isVisible = selected.isEmpty() &&
-                shortcuts.any { StreamingShortcutLinks.canonicalize(it.link) !in menuLinks }
-        binding.addSelected.text = resources.getQuantityString(
-                R.plurals.add_menu_add_selected, selected.size, selected.size)
     }
 
     private fun onReloadCovers() {
@@ -595,13 +627,7 @@ class SavedShortcutsFragment : Fragment(R.layout.fragment_saved_shortcuts),
             val cover = com.svartifoss.snfell.music.ShortcutCovers.forLink(
                     requireContext(), shortcut.link)
             if (cover != null) {
-                // Full colour, filling the circular slot (the oval background clips it via
-                // clipToOutline), never tinted or padded.
-                holder.sourceIcon.imageTintList = null
-                holder.sourceIcon.setPadding(0, 0, 0, 0)
-                holder.sourceIcon.scaleType = ImageView.ScaleType.CENTER_CROP
-                holder.sourceIcon.clipToOutline = true
-                holder.sourceIcon.setImageBitmap(cover)
+                holder.sourceIcon.showRoundCover(BitmapDrawable(resources, cover))
             } else {
                 restoreGlyphSlot(holder.sourceIcon)
                 holder.sourceIcon.imageTintList = ColorStateList.valueOf(
@@ -617,23 +643,16 @@ class SavedShortcutsFragment : Fragment(R.layout.fragment_saved_shortcuts),
             }
             val key = StreamingShortcutLinks.canonicalize(shortcut.link)
             val inMenu = key in menuLinks
-            holder.inMenu.isVisible = inMenu
-            if (inMenu) {
-                val status = getString(R.string.add_menu_in_menu)
-                holder.inMenu.contentDescription = getString(R.string.playlist_subtitle_format,
-                        shortcut.name, status)
-                androidx.appcompat.widget.TooltipCompat.setTooltipText(holder.inMenu, status)
-            }
-            holder.check.apply {
-                isVisible = !inMenu
-                isChecked = key in selected
-                contentDescription = getString(R.string.playlist_subtitle_format, shortcut.name,
-                        getString(R.string.add_menu_title))
+            holder.inMenu.apply {
+                setImageResource(if (inMenu) R.drawable.ic_playlist_add_check else R.drawable.ic_playlist_add)
+                imageTintList = ColorStateList.valueOf(if (inMenu) holder.accent
+                        else ContextCompat.getColor(context, R.color.lyra_text_secondary))
+                isSelected = inMenu
+                val label = getString(if (inMenu) R.string.add_menu_remove else R.string.add_menu_title)
+                contentDescription = getString(R.string.playlist_subtitle_format, shortcut.name, label)
+                androidx.appcompat.widget.TooltipCompat.setTooltipText(this, label)
                 setOnClickListener {
-                    if (isChecked) selected.add(key) else selected.remove(key)
-                    updateSelection()
-                    // Intentional copies of a link share one menu destination.
-                    listAdapter.notifyDataSetChanged()
+                    shortcuts.getOrNull(holder.bindingAdapterPosition)?.let(::toggleInMenu)
                 }
             }
             holder.moreOptions.contentDescription =
@@ -676,17 +695,11 @@ class SavedShortcutsFragment : Fragment(R.layout.fragment_saved_shortcuts),
         val name: TextView = itemView.findViewById(R.id.name)
         val subtitle: TextView = itemView.findViewById(R.id.subtitle)
         val sourceIcon: ImageView = itemView.findViewById(R.id.source_icon)
-        val inMenu: ImageView = itemView.findViewById(R.id.shortcut_in_menu)
-        val check: CheckBox = itemView.findViewById(R.id.add_to_menu)
+        val inMenu: ImageButton = itemView.findViewById(R.id.shortcut_in_menu)
         val moreOptions: ImageButton = itemView.findViewById(R.id.more_options)
+        val accent = LyraAccent.contrastSafe(itemView.context, LyraAccent.resolve(itemView.context))
 
         init {
-            val context = itemView.context
-            val accent = LyraAccent.contrastSafe(context, LyraAccent.resolve(context))
-            inMenu.imageTintList = ColorStateList.valueOf(accent)
-            check.buttonTintList = ColorStateList(
-                    arrayOf(intArrayOf(android.R.attr.state_checked), intArrayOf()),
-                    intArrayOf(accent, ContextCompat.getColor(context, R.color.lyra_text_secondary)))
             ViewCompat.setAccessibilityDelegate(itemView, object : AccessibilityDelegateCompat() {
                 override fun onInitializeAccessibilityNodeInfo(
                     host: View,
@@ -743,7 +756,4 @@ class SavedShortcutsFragment : Fragment(R.layout.fragment_saved_shortcuts),
         }
     }
 
-    private companion object {
-        const val SELECTED = "selected_shortcuts"
-    }
 }

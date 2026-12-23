@@ -166,7 +166,6 @@
     <string name="actions_menu">Izbornik radnji</string>
     <string name="actions_intro">Prijeđite prstom prema gore u reproduktoru na satu za otvaranje ovog izbornika.</string>
     <string name="actions_favorites_hint">Dodajte blok Favoriti kako biste vidjeli ove radnje na brzoj ploči.</string>
-    <string name="shortcuts_select_hint">Odaberite prečace koje želite dodati u izbornik sata.</string>
     <string name="shortcut_already_saved">Već spremljeno kao „%1$s”</string>
     <string name="actions_quick_panel_section">Brzi panel</string>
     <string name="actions_watch_menu_section">Izbornik na satu</string>
@@ -199,11 +198,6 @@
     <string name="add_link_title">Dodaj vezu</string>
     <string name="add_link_subtitle">Zalijepite vezu na popis za reprodukciju, album ili pjesmu. Sprema se među prečace za streaming i odmah se koristi.</string>
     <string name="add_link_use">Koristi ovu vezu</string>
-    <plurals name="add_menu_add_selected">
-        <item quantity="one">Dodaj %1$d u izbornik</item>
-        <item quantity="few">Dodaj %1$d u izbornik</item>
-        <item quantity="other">Dodaj %1$d u izbornik</item>
-    </plurals>
     <string name="add_menu_in_menu">U izborniku</string>
     <string name="on_screen_buttons">ZONE DODIRA</string>
     <string name="physical_buttons">FIZIČKI GUMBI</string>

@@ -173,7 +173,6 @@ som vann over stein.
     <string name="actions_menu">Handlingsmeny</string>
     <string name="actions_intro">Sveip opp i spilleren på klokken for å åpne denne menyen.</string>
     <string name="actions_favorites_hint">Legg til Favoritter for å se disse handlingene i hurtigpanelet.</string>
-    <string name="shortcuts_select_hint">Velg snarveier til menyen på klokken.</string>
     <string name="shortcut_already_saved">Allerede lagret som «%1$s»</string>
     <string name="actions_quick_panel_section">Hurtigpanel</string>
     <string name="actions_watch_menu_section">Meny på klokken</string>
@@ -205,10 +204,6 @@ som vann over stein.
     <string name="add_link_title">Legg til en lenke</string>
     <string name="add_link_subtitle">Lim inn en lenke til en spilleliste, et album eller et spor. Den lagres blant strømmesnarveiene og brukes med en gang.</string>
     <string name="add_link_use">Bruk denne lenken</string>
-    <plurals name="add_menu_add_selected">
-        <item quantity="one">Legg til %1$d i menyen</item>
-        <item quantity="other">Legg til %1$d i menyen</item>
-    </plurals>
     <string name="add_menu_in_menu">I menyen</string>
     <string name="on_screen_buttons">BERØRINGSSONER</string>
     <string name="physical_buttons">FYSISKE KNAPPER</string>

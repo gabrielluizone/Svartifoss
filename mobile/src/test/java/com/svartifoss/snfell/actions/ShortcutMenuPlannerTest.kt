@@ -92,17 +92,6 @@ class ShortcutMenuPlannerTest {
     }
 
     @Test
-    fun selectionAddsEachDestinationOnceInLibraryOrder() {
-        val copy = spotify.copy(name = "Copy", link = "open.spotify.com/playlist/abc")
-        val shuffled = ytm.copy(link = ytm.link + "&shuffle=true")
-        val selected = linkedSetOf(shuffled.link, ytm.link, copy.link, "https://removed.com")
-        assertEquals(listOf(spotify, shuffled), ShortcutMenuPlanner.additions(
-                listOf(spotify, ytm, copy, shuffled), listOf(ytm.link), selected))
-        assertEquals(listOf(ytm), ShortcutMenuPlanner.additions(
-                listOf(spotify, ytm, copy, shuffled), listOf(copy.link), setOf(ytm.link, spotify.link)))
-    }
-
-    @Test
     fun renamingKeepsTheOriginalShuffleChoiceAndMetadata() {
         val previous = ytm.copy(link = ytm.link + "&shuffle=true",
                 publicMetadata = PublicLinkMetadata(creator = "DJ"), metadataChecked = true)

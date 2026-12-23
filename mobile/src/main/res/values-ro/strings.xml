@@ -153,7 +153,6 @@
     <string name="actions_menu">Meniu de acțiuni</string>
     <string name="actions_intro">Glisează în sus în playerul ceasului pentru a deschide acest meniu.</string>
     <string name="actions_favorites_hint">Adaugă blocul Favorite pentru a vedea aceste acțiuni în panoul rapid.</string>
-    <string name="shortcuts_select_hint">Selectează comenzile rapide de adăugat în meniul ceasului.</string>
     <string name="shortcut_already_saved">Deja salvat ca „%1$s”</string>
     <string name="actions_quick_panel_section">Panou rapid</string>
     <string name="actions_watch_menu_section">Meniu pe ceas</string>
@@ -186,11 +185,6 @@
     <string name="add_link_title">Adaugă un link</string>
     <string name="add_link_subtitle">Lipiți un link către o listă de redare, un album sau o piesă. Este salvat printre scurtăturile de streaming și folosit imediat.</string>
     <string name="add_link_use">Folosește acest link</string>
-    <plurals name="add_menu_add_selected">
-        <item quantity="one">Adaugă %1$d în meniu</item>
-        <item quantity="few">Adaugă %1$d în meniu</item>
-        <item quantity="other">Adaugă %1$d în meniu</item>
-    </plurals>
     <string name="add_menu_in_menu">În meniu</string>
     <string name="on_screen_buttons">ZONE TACTILE</string>
     <string name="physical_buttons">BUTOANE FIZICE</string>

@@ -13,15 +13,18 @@ import com.svartifoss.snfell.config.buttons.ButtonConfig
  */
 object PlaylistShortcutActionSync {
 
-    /** Rewrites every assigned shortcut action pointing at [oldLink] to [newName]/[newLink]. */
+    /** Rewrites every assigned shortcut action pointing at [oldLink] to [newName]/[newLink].
+     *  With [newCover] the rows of the menu show the shortcut's cover again, also those that had a
+     *  picture of their own: it was changed last, and there it would not be seen otherwise. */
     fun propagateEdit(
             context: Context,
             config: ActionConfig,
             oldLink: String,
             newName: String,
-            newLink: String
+            newLink: String,
+            newCover: Boolean = false
     ) {
-        updateActionList(context, config, oldLink, newName, newLink)
+        updateActionList(context, config, oldLink, newName, newLink, newCover)
         updateButtonConfig(context, config.getPlayingConfig(), oldLink, newName, newLink)
         updateButtonConfig(context, config.getStoppedConfig(), oldLink, newName, newLink)
     }
@@ -35,14 +38,17 @@ object PlaylistShortcutActionSync {
             config: ActionConfig,
             oldLink: String,
             newName: String,
-            newLink: String
+            newLink: String,
+            newCover: Boolean
     ) {
         val actionList = config.getActionList()
         var changed = false
         val updated = actionList.actions.map { action ->
             if (action is PlayPlaylistShortcutAction && action.link == oldLink) {
                 changed = true
-                rewrite(context, action, newName, newLink)
+                rewrite(context, action, newName, newLink).also {
+                    if (newCover) it.customIconUri = null
+                }
             } else {
                 action
             }

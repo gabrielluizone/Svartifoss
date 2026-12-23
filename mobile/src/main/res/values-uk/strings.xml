@@ -166,7 +166,6 @@
     <string name="actions_menu">Меню дій</string>
     <string name="actions_intro">Проведіть угору в програвачі на годиннику, щоб відкрити це меню.</string>
     <string name="actions_favorites_hint">Додайте блок «Вибране», щоб бачити ці дії на панелі швидкого доступу.</string>
-    <string name="shortcuts_select_hint">Виберіть ярлики, які слід додати в меню годинника.</string>
     <string name="shortcut_already_saved">Уже збережено як «%1$s»</string>
     <string name="actions_quick_panel_section">Швидка панель</string>
     <string name="actions_watch_menu_section">Меню на годиннику</string>
@@ -200,12 +199,6 @@
     <string name="add_link_title">Додати посилання</string>
     <string name="add_link_subtitle">Вставте посилання на список відтворення, альбом чи трек. Воно збережеться серед стрімінгових ярликів і одразу використається.</string>
     <string name="add_link_use">Використати це посилання</string>
-    <plurals name="add_menu_add_selected">
-        <item quantity="one">Додати %1$d до меню</item>
-        <item quantity="few">Додати %1$d до меню</item>
-        <item quantity="many">Додати %1$d до меню</item>
-        <item quantity="other">Додати %1$d до меню</item>
-    </plurals>
     <string name="add_menu_in_menu">У меню</string>
     <string name="on_screen_buttons">ЗОНИ ДОТИКУ</string>
     <string name="physical_buttons">ФІЗИЧНІ КНОПКИ</string>

@@ -173,7 +173,6 @@ mint a víz a köveken.
     <string name="actions_menu">Műveletmenü</string>
     <string name="actions_intro">A menü megnyitásához húzd felfelé az ujjad az óra lejátszóján.</string>
     <string name="actions_favorites_hint">A Kedvencek blokk hozzáadásával ezek a műveletek megjelennek a gyorspanelen.</string>
-    <string name="shortcuts_select_hint">Válaszd ki az óra menüjéhez hozzáadni kívánt parancsikonokat.</string>
     <string name="shortcut_already_saved">Már mentve „%1$s” néven</string>
     <string name="actions_quick_panel_section">Gyorspanel</string>
     <string name="actions_watch_menu_section">Menü az órán</string>
@@ -205,10 +204,6 @@ mint a víz a köveken.
     <string name="add_link_title">Hivatkozás hozzáadása</string>
     <string name="add_link_subtitle">Illessze be egy lejátszási lista, album vagy szám hivatkozását. A rendszer elmenti a streaming parancsikonok közé, és azonnal használja.</string>
     <string name="add_link_use">Ezen hivatkozás használata</string>
-    <plurals name="add_menu_add_selected">
-        <item quantity="one">%1$d hozzáadása a menühöz</item>
-        <item quantity="other">%1$d hozzáadása a menühöz</item>
-    </plurals>
     <string name="add_menu_in_menu">A menüben</string>
     <string name="on_screen_buttons">ÉRINTÉSI ZÓNÁK</string>
     <string name="physical_buttons">FIZIKAI GOMBOK</string>

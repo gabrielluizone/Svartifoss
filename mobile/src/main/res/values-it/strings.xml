@@ -153,7 +153,6 @@
     <string name="actions_menu">Menu azioni</string>
     <string name="actions_intro">Scorri verso l’alto nel lettore dell’orologio per aprire questo menu.</string>
     <string name="actions_favorites_hint">Aggiungi il blocco Preferiti per vedere queste azioni nel pannello rapido.</string>
-    <string name="shortcuts_select_hint">Seleziona le scorciatoie da aggiungere al menu dell’orologio.</string>
     <string name="shortcut_already_saved">Già salvato come “%1$s”</string>
     <string name="actions_quick_panel_section">Pannello rapido</string>
     <string name="actions_watch_menu_section">Menu sull\'orologio</string>
@@ -185,10 +184,6 @@
     <string name="add_link_title">Aggiungi un link</string>
     <string name="add_link_subtitle">Incolla un link a una playlist, un album o una traccia. Viene salvato nelle scorciatoie streaming e usato subito.</string>
     <string name="add_link_use">Usa questo link</string>
-    <plurals name="add_menu_add_selected">
-        <item quantity="one">Aggiungi %1$d al menu</item>
-        <item quantity="other">Aggiungi %1$d al menu</item>
-    </plurals>
     <string name="add_menu_in_menu">Nel menu</string>
     <string name="on_screen_buttons">ZONE TATTILI</string>
     <string name="physical_buttons">PULSANTI FISICI</string>

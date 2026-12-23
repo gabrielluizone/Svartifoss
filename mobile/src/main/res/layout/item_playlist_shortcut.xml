@@ -49,21 +49,15 @@
             tools:text="Spotify • Playlist" />
     </com.svartifoss.snfell.view.CenteredTextBlock>
 
-    <ImageView
+    <!-- In the watch menu or not. A tap changes it, like the bolt on the other page. -->
+    <ImageButton
         android:id="@+id/shortcut_in_menu"
         android:layout_width="48dp"
         android:layout_height="48dp"
-        android:contentDescription="@string/add_menu_in_menu"
+        android:background="?selectableItemBackgroundBorderless"
+        android:contentDescription="@string/add_menu_title"
         android:padding="12dp"
-        android:src="@drawable/ic_playlist_add_check"
-        android:visibility="gone" />
-
-    <CheckBox
-        android:id="@+id/add_to_menu"
-        android:layout_width="48dp"
-        android:layout_height="48dp"
-        android:gravity="center"
-        tools:ignore="ContentDescription" />
+        android:src="@drawable/ic_playlist_add" />
 
     <ImageButton
         android:id="@+id/more_options"

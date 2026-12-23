@@ -166,7 +166,6 @@
     <string name="actions_menu">Menu akcji</string>
     <string name="actions_intro">Przesuń w górę w odtwarzaczu na zegarku, by otworzyć to menu.</string>
     <string name="actions_favorites_hint">Dodaj blok Ulubione, aby zobaczyć te czynności w szybkim panelu.</string>
-    <string name="shortcuts_select_hint">Wybierz skróty do dodania do menu zegarka.</string>
     <string name="shortcut_already_saved">Już zapisano jako „%1$s”</string>
     <string name="actions_quick_panel_section">Szybki panel</string>
     <string name="actions_watch_menu_section">Menu na zegarku</string>
@@ -200,12 +199,6 @@
     <string name="add_link_title">Dodaj link</string>
     <string name="add_link_subtitle">Wklej link do playlisty, albumu lub utworu. Zostanie zapisany wśród skrótów strumieniowych i od razu użyty.</string>
     <string name="add_link_use">Użyj tego linku</string>
-    <plurals name="add_menu_add_selected">
-        <item quantity="one">Dodaj %1$d do menu</item>
-        <item quantity="few">Dodaj %1$d do menu</item>
-        <item quantity="many">Dodaj %1$d do menu</item>
-        <item quantity="other">Dodaj %1$d do menu</item>
-    </plurals>
     <string name="add_menu_in_menu">W menu</string>
     <string name="on_screen_buttons">STREFY DOTYKU</string>
     <string name="physical_buttons">PRZYCISKI FIZYCZNE</string>

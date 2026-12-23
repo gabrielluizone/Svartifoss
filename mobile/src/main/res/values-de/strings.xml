@@ -153,7 +153,6 @@
     <string name="actions_menu">Aktionsmenü</string>
     <string name="actions_intro">Wische im Player der Uhr nach oben, um dieses Menü zu öffnen.</string>
     <string name="actions_favorites_hint">Füge den Block „Favoriten“ hinzu, um diese Aktionen im Schnellzugriff zu sehen.</string>
-    <string name="shortcuts_select_hint">Wähle die Verknüpfungen für das Uhrenmenü aus.</string>
     <string name="shortcut_already_saved">Bereits als „%1$s“ gespeichert</string>
     <string name="actions_quick_panel_section">Schnellpanel</string>
     <string name="actions_watch_menu_section">Menü auf der Uhr</string>
@@ -185,10 +184,6 @@
     <string name="add_link_title">Link hinzufügen</string>
     <string name="add_link_subtitle">Füge einen Link zu einer Playlist, einem Album oder einem Titel ein. Er wird in den Gespeicherte Verknüpfungen gespeichert und sofort verwendet.</string>
     <string name="add_link_use">Diesen Link verwenden</string>
-    <plurals name="add_menu_add_selected">
-        <item quantity="one">%1$d zum Menü hinzufügen</item>
-        <item quantity="other">%1$d zum Menü hinzufügen</item>
-    </plurals>
     <string name="add_menu_in_menu">Im Menü</string>
     <string name="on_screen_buttons">BERÜHRUNGSZONEN</string>
     <string name="physical_buttons">PHYSISCHE TASTEN</string>

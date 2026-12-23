@@ -595,7 +595,6 @@
     <string name="actions_menu">చర్యల మెనూ</string>
     <string name="actions_intro">ఈ మెనూను తెరవడానికి వాచ్ ప్లేయర్‌లో పైకి స్వైప్ చేయండి.</string>
     <string name="actions_favorites_hint">ఈ చర్యలను త్వరిత ప్యానెల్‌లో చూడటానికి ఇష్టమైనవి బ్లాక్‌ను జోడించండి.</string>
-    <string name="shortcuts_select_hint">వాచ్ మెనూకు జోడించాల్సిన షార్ట్‌కట్‌లను ఎంచుకోండి.</string>
     <string name="shortcut_already_saved">ఇప్పటికే “%1$s”గా సేవ్ అయింది</string>
     <string name="actions_quick_panel_section">క్విక్ ప్యానెల్</string>
     <string name="actions_watch_menu_section">గడియారంలోని మెనూ</string>
@@ -627,10 +626,6 @@
     <string name="add_link_title">లింక్‌ను జోడించు</string>
     <string name="add_link_subtitle">playlist, ఆల్బమ్ లేదా track లింక్‌ను పేస్ట్ చేయండి. ఇది streaming shortcuts‌లో సేవ్ అయి వెంటనే ఉపయోగించబడుతుంది.</string>
     <string name="add_link_use">ఈ లింక్‌ను ఉపయోగించు</string>
-    <plurals name="add_menu_add_selected">
-        <item quantity="one">మెనూకి %1$d జోడించు</item>
-        <item quantity="other">మెనూకి %1$d జోడించు</item>
-    </plurals>
     <string name="add_menu_in_menu">మెనూలో ఉంది</string>
     <string name="on_screen_buttons">టచ్ జోన్‌లు</string>
     <string name="physical_buttons">భౌతిక బటన్‌లు</string>

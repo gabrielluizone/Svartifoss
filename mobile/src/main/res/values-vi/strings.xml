@@ -173,7 +173,6 @@ như nước xuyên qua đá.
     <string name="actions_menu">Menu hành động</string>
     <string name="actions_intro">Vuốt lên trên trình phát của đồng hồ để mở trình đơn này.</string>
     <string name="actions_favorites_hint">Thêm khối Yêu thích để xem các thao tác này trong bảng điều khiển nhanh.</string>
-    <string name="shortcuts_select_hint">Chọn lối tắt để thêm vào trình đơn đồng hồ.</string>
     <string name="shortcut_already_saved">Đã lưu với tên “%1$s”</string>
     <string name="actions_quick_panel_section">Bảng nhanh</string>
     <string name="actions_watch_menu_section">Menu trên đồng hồ</string>
@@ -204,9 +203,6 @@ như nước xuyên qua đá.
     <string name="add_link_title">Thêm liên kết</string>
     <string name="add_link_subtitle">Dán liên kết danh sách phát, album hay bài hát. Liên kết được lưu vào phím tắt phát trực tuyến và dùng ngay.</string>
     <string name="add_link_use">Dùng liên kết này</string>
-    <plurals name="add_menu_add_selected">
-        <item quantity="other">Thêm %1$d vào menu</item>
-    </plurals>
     <string name="add_menu_in_menu">Trong menu</string>
     <string name="on_screen_buttons">VÙNG CẢM ỨNG</string>
     <string name="physical_buttons">NÚT VẬT LÝ</string>

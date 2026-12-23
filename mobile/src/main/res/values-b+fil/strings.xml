@@ -173,7 +173,6 @@ na parang tubig sa pagitan ng bato.
     <string name="actions_menu">Menu ng mga action</string>
     <string name="actions_intro">Mag-swipe pataas sa player ng relo para buksan ang menu na ito.</string>
     <string name="actions_favorites_hint">Idagdag ang Mga Paborito para makita ang mga pagkilos na ito sa mabilisang panel.</string>
-    <string name="shortcuts_select_hint">Piliin ang mga shortcut na idaragdag sa menu ng relo.</string>
     <string name="shortcut_already_saved">Naka-save na bilang “%1$s”</string>
     <string name="actions_quick_panel_section">Mabilisang panel</string>
     <string name="actions_watch_menu_section">Menu sa relo</string>
@@ -205,10 +204,6 @@ na parang tubig sa pagitan ng bato.
     <string name="add_link_title">Magdagdag ng link</string>
     <string name="add_link_subtitle">I-paste ang link ng playlist, album, o track. Ise-save ito sa streaming shortcuts at gagamitin agad.</string>
     <string name="add_link_use">Gamitin ang link na ito</string>
-    <plurals name="add_menu_add_selected">
-        <item quantity="one">Idagdag ang %1$d sa menu</item>
-        <item quantity="other">Idagdag ang %1$d sa menu</item>
-    </plurals>
     <string name="add_menu_in_menu">Nasa menu</string>
     <string name="on_screen_buttons">MGA TOUCH ZONE</string>
     <string name="physical_buttons">MGA PISIKAL NA BUTTON</string>

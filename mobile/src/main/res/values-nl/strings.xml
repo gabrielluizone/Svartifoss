@@ -153,7 +153,6 @@
     <string name="actions_menu">Actiemenu</string>
     <string name="actions_intro">Veeg omhoog in de speler op je horloge om dit menu te openen.</string>
     <string name="actions_favorites_hint">Voeg het blok Favorieten toe om deze acties in het snelpaneel te zien.</string>
-    <string name="shortcuts_select_hint">Kies de snelkoppelingen voor het menu op je horloge.</string>
     <string name="shortcut_already_saved">Al opgeslagen als ‘%1$s’</string>
     <string name="actions_quick_panel_section">Snelpaneel</string>
     <string name="actions_watch_menu_section">Menu op horloge</string>
@@ -185,10 +184,6 @@
     <string name="add_link_title">Link toevoegen</string>
     <string name="add_link_subtitle">Plak een link naar een afspeellijst, album of nummer. Deze wordt opgeslagen bij streamingsnelkoppelingen en meteen gebruikt.</string>
     <string name="add_link_use">Deze link gebruiken</string>
-    <plurals name="add_menu_add_selected">
-        <item quantity="one">%1$d toevoegen aan menu</item>
-        <item quantity="other">%1$d toevoegen aan menu</item>
-    </plurals>
     <string name="add_menu_in_menu">In menu</string>
     <string name="on_screen_buttons">AANRAAKZONES</string>
     <string name="physical_buttons">FYSIEKE KNOPPEN</string>

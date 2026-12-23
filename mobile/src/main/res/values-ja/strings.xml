@@ -166,7 +166,6 @@
     <string name="actions_menu">アクションメニュー</string>
     <string name="actions_intro">時計のプレーヤーを上にスワイプすると、このメニューが開きます。</string>
     <string name="actions_favorites_hint">クイックパネルにこれらの操作を表示するには「お気に入り」ブロックを追加してください。</string>
-    <string name="shortcuts_select_hint">時計のメニューに追加するショートカットを選択してください。</string>
     <string name="shortcut_already_saved">「%1$s」として保存済みです</string>
     <string name="actions_quick_panel_section">クイックパネル</string>
     <string name="actions_watch_menu_section">ウォッチのメニュー</string>
@@ -197,9 +196,6 @@
     <string name="add_link_title">リンクを追加</string>
     <string name="add_link_subtitle">プレイリスト、アルバム、曲のリンクを貼り付けてください。ストリーミングのショートカットに保存され、すぐに使用されます。</string>
     <string name="add_link_use">このリンクを使う</string>
-    <plurals name="add_menu_add_selected">
-        <item quantity="other">%1$d件をメニューに追加</item>
-    </plurals>
     <string name="add_menu_in_menu">メニューにあり</string>
     <string name="on_screen_buttons">タッチゾーン</string>
     <string name="physical_buttons">物理ボタン</string>

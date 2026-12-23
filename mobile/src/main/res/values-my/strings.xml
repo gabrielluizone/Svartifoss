@@ -595,7 +595,6 @@
     <string name="actions_menu">လုပ်ဆောင်ချက် menu</string>
     <string name="actions_intro">ဤမီနူးကိုဖွင့်ရန် နာရီ၏ ပလေယာတွင် အပေါ်သို့ ပွတ်ဆွဲပါ။</string>
     <string name="actions_favorites_hint">ဤလုပ်ဆောင်ချက်များကို အမြန်အကန့်တွင် မြင်ရန် အကြိုက်ဆုံးများ ဘလောက်ကို ထည့်ပါ။</string>
-    <string name="shortcuts_select_hint">နာရီမီနူးသို့ ထည့်မည့် ဖြတ်လမ်းများကို ရွေးပါ။</string>
     <string name="shortcut_already_saved">“%1$s” အဖြစ် သိမ်းထားပြီးပါပြီ</string>
     <string name="actions_quick_panel_section">အမြန်ထိန်းချုပ်မှုများ</string>
     <string name="actions_watch_menu_section">နာရီပေါ် menu</string>
@@ -627,10 +626,6 @@
     <string name="add_link_title">Link ထည့်ရန်</string>
     <string name="add_link_subtitle">playlist၊ album သို့မဟုတ် track link ကို paste လုပ်ပါ။ ၎င်းကို streaming shortcut များတွင် သိမ်းဆည်းပြီး ချက်ချင်း အသုံးပြုမည်။</string>
     <string name="add_link_use">ဤ link ကို သုံးရန်</string>
-    <plurals name="add_menu_add_selected">
-        <item quantity="one">Menu သို့ %1$d ထည့်ရန်</item>
-        <item quantity="other">Menu သို့ %1$d ထည့်ရန်</item>
-    </plurals>
     <string name="add_menu_in_menu">Menu တွင်ရှိသည်</string>
     <string name="on_screen_buttons">ထိတွေ့ဧရိယာများ</string>
     <string name="physical_buttons">ရုပ်ပိုင်းဆိုင်ရာ ခလုတ်များ</string>

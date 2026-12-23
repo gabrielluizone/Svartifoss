@@ -173,7 +173,6 @@ aktığını hatırlatır.
     <string name="actions_menu">Eylemler menüsü</string>
     <string name="actions_intro">Bu menüyü açmak için saatin oynatıcısında yukarı kaydırın.</string>
     <string name="actions_favorites_hint">Bu işlemleri hızlı panelde görmek için Favoriler bloğunu ekleyin.</string>
-    <string name="shortcuts_select_hint">Saat menüsüne eklenecek kısayolları seçin.</string>
     <string name="shortcut_already_saved">“%1$s” olarak zaten kaydedildi</string>
     <string name="actions_quick_panel_section">Hızlı panel</string>
     <string name="actions_watch_menu_section">Saatteki menü</string>
@@ -204,9 +203,6 @@ aktığını hatırlatır.
     <string name="add_link_title">Bağlantı ekle</string>
     <string name="add_link_subtitle">Bir çalma listesi, albüm ya da parça bağlantısı yapıştırın. Kaydedilmiş kısayollarna kaydedilir ve hemen kullanılır.</string>
     <string name="add_link_use">Bu bağlantıyı kullan</string>
-    <plurals name="add_menu_add_selected">
-        <item quantity="other">Menüye %1$d ekle</item>
-    </plurals>
     <string name="add_menu_in_menu">Menüde</string>
     <string name="on_screen_buttons">DOKUNMA BÖLGELERİ</string>
     <string name="physical_buttons">FİZİKSEL DÜĞMELER</string>

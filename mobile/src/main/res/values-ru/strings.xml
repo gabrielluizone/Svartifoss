@@ -153,7 +153,6 @@
     <string name="actions_menu">Меню действий</string>
     <string name="actions_intro">Смахните вверх в плеере на часах, чтобы открыть это меню.</string>
     <string name="actions_favorites_hint">Добавьте блок «Избранное», чтобы видеть эти действия на панели быстрого доступа.</string>
-    <string name="shortcuts_select_hint">Выберите ярлыки для добавления в меню часов.</string>
     <string name="shortcut_already_saved">Уже сохранено как «%1$s»</string>
     <string name="actions_quick_panel_section">Быстрая панель</string>
     <string name="actions_watch_menu_section">Меню на часах</string>
@@ -187,12 +186,6 @@
     <string name="add_link_title">Добавить ссылку</string>
     <string name="add_link_subtitle">Вставьте ссылку на плейлист, альбом или трек. Она сохранится в ярлыках стриминга и будет использована сразу.</string>
     <string name="add_link_use">Использовать эту ссылку</string>
-    <plurals name="add_menu_add_selected">
-        <item quantity="one">Добавить %1$d в меню</item>
-        <item quantity="few">Добавить %1$d в меню</item>
-        <item quantity="many">Добавить %1$d в меню</item>
-        <item quantity="other">Добавить %1$d в меню</item>
-    </plurals>
     <string name="add_menu_in_menu">В меню</string>
     <string name="on_screen_buttons">СЕНСОРНЫЕ ЗОНЫ</string>
     <string name="physical_buttons">ФИЗИЧЕСКИЕ КНОПКИ</string>

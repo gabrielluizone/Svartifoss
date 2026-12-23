@@ -166,7 +166,6 @@
     <string name="actions_menu">Handlingsmenu</string>
     <string name="actions_intro">Stryg op i afspilleren på uret for at åbne denne menu.</string>
     <string name="actions_favorites_hint">Tilføj blokken Favoritter for at se disse handlinger i hurtigpanelet.</string>
-    <string name="shortcuts_select_hint">Vælg genveje til urets menu.</string>
     <string name="shortcut_already_saved">Allerede gemt som “%1$s”</string>
     <string name="actions_quick_panel_section">Hurtigpanel</string>
     <string name="actions_watch_menu_section">Menu på uret</string>
@@ -198,10 +197,6 @@
     <string name="add_link_title">Tilføj et link</string>
     <string name="add_link_subtitle">Indsæt et link til en playliste, et album eller et nummer. Det gemmes blandt streaminggenvejene og bruges med det samme.</string>
     <string name="add_link_use">Brug dette link</string>
-    <plurals name="add_menu_add_selected">
-        <item quantity="one">Føj %1$d til menuen</item>
-        <item quantity="other">Føj %1$d til menuen</item>
-    </plurals>
     <string name="add_menu_in_menu">I menuen</string>
     <string name="on_screen_buttons">BERØRINGSZONER</string>
     <string name="physical_buttons">FYSISKE KNAPPER</string>

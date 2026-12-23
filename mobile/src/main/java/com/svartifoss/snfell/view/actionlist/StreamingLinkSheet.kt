@@ -3,14 +3,18 @@ package com.svartifoss.snfell.view.actionlist
 import android.content.ClipboardManager
 import android.content.Context
 import android.content.res.ColorStateList
+import android.graphics.Bitmap
 import android.graphics.Color
+import android.graphics.drawable.BitmapDrawable
 import android.graphics.drawable.ColorDrawable
 import android.view.LayoutInflater
 import android.view.View
 import android.view.WindowManager
 import android.view.inputmethod.InputMethodManager
 import android.widget.CheckBox
+import android.widget.ImageButton
 import android.widget.ImageView
+import android.widget.PopupMenu
 import android.widget.TextView
 import androidx.core.content.ContextCompat
 import androidx.core.widget.doAfterTextChanged
@@ -25,14 +29,18 @@ import com.svartifoss.snfell.R
 import com.svartifoss.snfell.actions.ShortcutMenuAddition
 import com.svartifoss.snfell.actions.ShortcutMenuPlanner
 import com.svartifoss.snfell.common.MiscPreferences
+import com.svartifoss.snfell.common.SampledBitmaps
 import com.svartifoss.snfell.music.PlaylistShortcut
 import com.svartifoss.snfell.music.PlaylistShortcutStorage
 import com.svartifoss.snfell.music.ShortcutArtworkFetcher
+import com.svartifoss.snfell.music.ShortcutArtworkStore
+import com.svartifoss.snfell.music.ShortcutCovers
 import com.svartifoss.snfell.music.StreamingShortcutLinks
 import com.svartifoss.snfell.view.LyraAccent
 import com.svartifoss.snfell.view.MusicLoadingBarsView
 import com.svartifoss.snfell.view.lookup.OnlineLookup
 import com.svartifoss.snfell.view.lookup.OnlineLookupOffer
+import com.svartifoss.snfell.view.showRoundCover
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -53,8 +61,16 @@ class StreamingLinkSheet(
         private val picking: Boolean = false,
         private val existing: PlaylistShortcut? = null,
         private val menuLinks: Collection<String> = emptyList(),
-        private val onConfirmed: (shortcut: PlaylistShortcut, addToMenu: Boolean) -> Unit
+        /** Opens the phone's pictures. Null where the cover cannot be changed. */
+        private val pickCover: ((onPicked: (ByteArray) -> Unit) -> Unit)? = null,
+        private val onConfirmed: (shortcut: PlaylistShortcut, addToMenu: Boolean, cover: Cover?) -> Unit
 ) {
+    /** What to do with the cover on saving: use [png], or the service's own again when it is null. */
+    class Cover(val png: ByteArray?)
+
+    private var newCover: Cover? = null
+    private lateinit var coverView: ImageButton
+
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
     private val accent = LyraAccent.resolve(context)
 
@@ -74,7 +90,7 @@ class StreamingLinkSheet(
     private lateinit var lookupButton: MaterialButton
     private lateinit var lookupStatus: TextView
     private lateinit var lookupOffer: View
-    private lateinit var shuffleHint: TextView
+    private lateinit var shuffleHint: View
     private lateinit var addButton: MaterialButton
     private var library: List<PlaylistShortcut> = emptyList()
 
@@ -122,6 +138,7 @@ class StreamingLinkSheet(
         val link = existing?.link ?: initialLink
         if (link.isNotBlank()) linkInput.setText(StreamingShortcutLinks.stripShuffle(link))
         updateAddEnabled()
+        setUpCover()
 
         dialog.show()
         dialog.findViewById<View>(com.google.android.material.R.id.design_bottom_sheet)?.let { sheet ->
@@ -134,7 +151,39 @@ class StreamingLinkSheet(
         return dialog
     }
 
+    private fun setUpCover() {
+        val shortcut = existing ?: return
+        val pick = pickCover ?: return
+        coverView.visibility = View.VISIBLE
+        showCover(ShortcutCovers.forLink(context, shortcut.link))
+        fun pickOne() = pick { png ->
+            newCover = Cover(png)
+            showCover(SampledBitmaps.decode(png, ShortcutArtworkFetcher.MAX_THUMBNAIL_PX))
+        }
+        coverView.setOnClickListener {
+            val own = newCover?.let { it.png != null }
+                    ?: (ShortcutArtworkStore.getChosen(context, shortcut.link) != null)
+            if (!own) {
+                pickOne()
+                return@setOnClickListener
+            }
+            PopupMenu(context, coverView).apply {
+                menu.add(R.string.shortcut_cover_pick).setOnMenuItemClickListener { pickOne(); true }
+                menu.add(R.string.shortcut_cover_original).setOnMenuItemClickListener {
+                    newCover = Cover(null)
+                    showCover(ShortcutCovers.forLink(context, shortcut.link, chosen = false))
+                    true
+                }
+            }.show()
+        }
+    }
+
+    private fun showCover(cover: Bitmap?) {
+        if (cover != null) coverView.showRoundCover(BitmapDrawable(context.resources, cover))
+    }
+
     private fun bindViews(view: View) {
+        coverView = view.findViewById(R.id.sheet_cover)
         rootView = view.findViewById(R.id.sheet_root)
         titleView = view.findViewById(R.id.sheet_title)
         subtitleView = view.findViewById(R.id.sheet_subtitle)
@@ -410,14 +459,14 @@ class StreamingLinkSheet(
         }
 
         if (existing != null) {
-            onConfirmed(PlaylistShortcut(name, candidate), false)
+            onConfirmed(PlaylistShortcut(name, candidate), false, newCover)
             dialog.dismiss()
             return
         }
 
         val link = StreamingShortcutLinks.stripShuffle(candidate)
         if (!picking) {
-            onConfirmed(PlaylistShortcut(name, link), placeInMenu.visibility == View.VISIBLE && placeInMenu.isChecked)
+            onConfirmed(PlaylistShortcut(name, link), placeInMenu.visibility == View.VISIBLE && placeInMenu.isChecked, null)
             dialog.dismiss()
             return
         }
@@ -437,7 +486,7 @@ class StreamingLinkSheet(
     private fun useShortcut(plan: ShortcutMenuAddition) {
         releaseFocus()
         if (!plan.addedToLibrary || !ShortcutArtworkFetcher.isEnabled(context)) {
-            onConfirmed(plan.shortcut, false)
+            onConfirmed(plan.shortcut, false, null)
             dialog.dismiss()
             return
         }
@@ -449,7 +498,7 @@ class StreamingLinkSheet(
                     ShortcutArtworkFetcher.ensureCachedAll(appContext, listOf(plan.shortcut))
                 }
             }
-            onConfirmed(plan.shortcut, false)
+            onConfirmed(plan.shortcut, false, null)
             dialog.dismiss()
         }
     }

@@ -173,7 +173,6 @@ som vatten över sten.
     <string name="actions_menu">Åtgärdsmeny</string>
     <string name="actions_intro">Svep uppåt i klockans spelare för att öppna den här menyn.</string>
     <string name="actions_favorites_hint">Lägg till blocket Favoriter för att se de här åtgärderna i snabbpanelen.</string>
-    <string name="shortcuts_select_hint">Välj genvägar att lägga till i klockans meny.</string>
     <string name="shortcut_already_saved">Redan sparad som ”%1$s”</string>
     <string name="actions_quick_panel_section">Snabbpanel</string>
     <string name="actions_watch_menu_section">Meny på klockan</string>
@@ -205,10 +204,6 @@ som vatten över sten.
     <string name="add_link_title">Lägg till en länk</string>
     <string name="add_link_subtitle">Klistra in en länk till en spellista, ett album eller en låt. Den sparas bland streaminggenvägarna och används direkt.</string>
     <string name="add_link_use">Använd den här länken</string>
-    <plurals name="add_menu_add_selected">
-        <item quantity="one">Lägg till %1$d i menyn</item>
-        <item quantity="other">Lägg till %1$d i menyn</item>
-    </plurals>
     <string name="add_menu_in_menu">I menyn</string>
     <string name="on_screen_buttons">TRYCKZONER</string>
     <string name="physical_buttons">FYSISKA KNAPPAR</string>

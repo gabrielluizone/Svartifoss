@@ -153,7 +153,6 @@
     <string name="actions_menu">منوی اقدامات</string>
     <string name="actions_intro">برای باز کردن این منو، در پخش‌کنندهٔ ساعت به بالا بکشید.</string>
     <string name="actions_favorites_hint">برای دیدن این کنش‌ها در پنل سریع، بخش علاقه‌مندی‌ها را اضافه کنید.</string>
-    <string name="shortcuts_select_hint">میان‌برهایی را که می‌خواهید به منوی ساعت اضافه کنید انتخاب کنید.</string>
     <string name="shortcut_already_saved">قبلاً با نام «%1$s» ذخیره شده است</string>
     <string name="actions_quick_panel_section">پنل سریع</string>
     <string name="actions_watch_menu_section">منو روی ساعت</string>
@@ -185,10 +184,6 @@
     <string name="add_link_title">افزودن پیوند</string>
     <string name="add_link_subtitle">پیوند یک لیست پخش، آلبوم یا آهنگ را جای‌گذاری کنید. این در میان‌برهای ذخیره‌شده ذخیره شده و بی‌درنگ استفاده می‌شود.</string>
     <string name="add_link_use">استفاده از این پیوند</string>
-    <plurals name="add_menu_add_selected">
-        <item quantity="one">افزودن %1$d به منو</item>
-        <item quantity="other">افزودن %1$d به منو</item>
-    </plurals>
     <string name="add_menu_in_menu">در منو</string>
     <string name="on_screen_buttons">نواحی لمسی</string>
     <string name="physical_buttons">دکمه‌های فیزیکی</string>

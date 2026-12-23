@@ -232,7 +232,6 @@
     <string name="actions_menu">Actions menu</string>
     <string name="actions_intro">Swipe up on the watch player to open the menu.</string>
     <string name="actions_favorites_hint">Add the Favorites block to see these actions in the quick panel.</string>
-    <string name="shortcuts_select_hint">Select shortcuts to add them to the watch menu.</string>
     <string name="shortcut_already_saved">Already saved as “%1$s”</string>
     <string name="actions_quick_panel_section">Quick panel</string>
     <string name="actions_watch_menu_section">Menu on watch</string>
@@ -266,11 +265,13 @@
     <string name="add_link_title">Add a link</string>
     <string name="add_link_subtitle">Paste a playlist, album or track link. You can use it now and find it later in Saved shortcuts.</string>
     <string name="add_link_use">Use this link</string>
-    <plurals name="add_menu_add_selected">
-        <item quantity="one">Add %1$d to menu</item>
-        <item quantity="other">Add %1$d to menu</item>
-    </plurals>
     <string name="add_menu_in_menu">In menu</string>
+    <string name="add_menu_remove">Remove from watch menu</string>
+    <string name="add_menu_removed">Removed “%1$s” from the menu</string>
+    <string name="shortcut_cover_change">Change cover</string>
+    <string name="shortcut_cover_pick">Choose a picture</string>
+    <string name="shortcut_cover_original">Use the original cover</string>
+    <string name="shortcut_cover_unreadable">Couldn’t open that picture</string>
     <string name="on_screen_buttons">TOUCH ZONES</string>
     <string name="physical_buttons">PHYSICAL BUTTONS</string>
     <string name="physical_buttons_disconnected">Connect and open Svartifoss on your watch to configure its physical buttons. Touch zones, swipes and mini buttons are available now.</string>

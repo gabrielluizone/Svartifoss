@@ -57,18 +57,6 @@ object ShortcutMenuPlanner {
         return menuLinks.any { keyOf(it) == key }
     }
 
-    /** Preserve library order. Older libraries and explicit copies can contain the same link
-     * more than once, but a batch must still append only one row per destination. */
-    fun additions(
-            library: List<PlaylistShortcut>,
-            menuLinks: Collection<String>,
-            selected: Set<String>
-    ): List<PlaylistShortcut> {
-        val seen = menuLinks.mapTo(mutableSetOf(), ::keyOf)
-        val wanted = selected.mapTo(mutableSetOf(), ::keyOf)
-        return library.filter { keyOf(it.link).let { key -> key in wanted && seen.add(key) } }
-    }
-
     /** Shuffle is now chosen on the watch. A rename must preserve the old launch behaviour and
      * metadata. Changing the destination must carry neither over to the new link. */
     fun edited(previous: PlaylistShortcut, name: String, candidate: String): PlaylistShortcut =

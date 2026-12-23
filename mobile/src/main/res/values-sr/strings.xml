@@ -166,7 +166,6 @@
     <string name="actions_menu">Мени радњи</string>
     <string name="actions_intro">Превуците нагоре у плејеру на сату да бисте отворили овај мени.</string>
     <string name="actions_favorites_hint">Додајте блок Омиљено да бисте видели ове радње на брзој табли.</string>
-    <string name="shortcuts_select_hint">Изаберите пречице за додавање у мени сата.</string>
     <string name="shortcut_already_saved">Већ сачувано као „%1$s“</string>
     <string name="actions_quick_panel_section">Брзи панел</string>
     <string name="actions_watch_menu_section">Мени на сату</string>
@@ -199,11 +198,6 @@
     <string name="add_link_title">Додај везу</string>
     <string name="add_link_subtitle">Налепите везу до плејлисте, албума или нумере. Чува се међу пречицама за стриминг и одмах се користи.</string>
     <string name="add_link_use">Користи ову везу</string>
-    <plurals name="add_menu_add_selected">
-        <item quantity="one">Додај %1$d у мени</item>
-        <item quantity="few">Додај %1$d у мени</item>
-        <item quantity="other">Додај %1$d у мени</item>
-    </plurals>
     <string name="add_menu_in_menu">У менију</string>
     <string name="on_screen_buttons">ЗОНЕ ДОДИРА</string>
     <string name="physical_buttons">ФИЗИЧКА ДУГМАД</string>

@@ -595,7 +595,6 @@
     <string name="actions_menu">مێنیوی کردارەکان</string>
     <string name="actions_intro">بۆ کردنەوەی ئەم پێڕستە لە لێدەری کاتژمێرەکەدا بۆ سەرەوە ڕابکێشە.</string>
     <string name="actions_favorites_hint">بەشی دڵخوازەکان زیاد بکە بۆ بینینی ئەم کردارانە لە پانێڵی خێرا.</string>
-    <string name="shortcuts_select_hint">ئەو کورتبڕانە هەڵبژێرە کە دەتەوێت زیاد بکەیت بۆ پێڕستی کاتژمێرەکە.</string>
     <string name="shortcut_already_saved">پێشتر بە ناوی «%1$s» پاشەکەوت کراوە</string>
     <string name="actions_quick_panel_section">quick panel</string>
     <string name="actions_watch_menu_section">مێنیو لەسەر کاتژمێر</string>
@@ -627,10 +626,6 @@
     <string name="add_link_title">زیادکردنی لینک</string>
     <string name="add_link_subtitle">لینکی playlist، ئەلبوم یان track بلکێنە. لە streaming shortcut ـەکاندا پاشەکەوت دەکرێت و دەستبەجێ بەکاردێت.</string>
     <string name="add_link_use">ئەم لینکە بەکاربهێنە</string>
-    <plurals name="add_menu_add_selected">
-        <item quantity="one">زیادکردنی %1$d بۆ مێنیو</item>
-        <item quantity="other">زیادکردنی %1$d بۆ مێنیو</item>
-    </plurals>
     <string name="add_menu_in_menu">لە مێنیودایە</string>
     <string name="on_screen_buttons">ناوچەکانی دەستدان</string>
     <string name="physical_buttons">دوگمە فیزیکییەکان</string>

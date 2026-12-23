@@ -166,7 +166,6 @@
     <string name="actions_menu">অ্যাকশন মেনু</string>
     <string name="actions_intro">এই মেনু খুলতে ঘড়ির প্লেয়ারে উপরে সোয়াইপ করুন।</string>
     <string name="actions_favorites_hint">দ্রুত প্যানেলে এই কাজগুলি দেখতে পছন্দের ব্লক যোগ করুন।</string>
-    <string name="shortcuts_select_hint">ঘড়ির মেনুতে যোগ করার জন্য শর্টকাট বেছে নিন।</string>
     <string name="shortcut_already_saved">আগেই “%1$s” নামে সেভ করা হয়েছে</string>
     <string name="actions_quick_panel_section">কুইক প্যানেল</string>
     <string name="actions_watch_menu_section">ঘড়ির মেনু</string>
@@ -198,10 +197,6 @@
     <string name="add_link_title">লিংক যোগ করুন</string>
     <string name="add_link_subtitle">প্লেলিস্ট, অ্যালবাম বা ট্র্যাকের লিংক পেস্ট করুন। এটি সংরক্ষিত শর্টকাটে সংরক্ষিত হয়ে সঙ্গে সঙ্গে ব্যবহার হয়।</string>
     <string name="add_link_use">এই লিংকটি ব্যবহার করুন</string>
-    <plurals name="add_menu_add_selected">
-        <item quantity="one">মেনুতে %1$d যোগ করুন</item>
-        <item quantity="other">মেনুতে %1$d যোগ করুন</item>
-    </plurals>
     <string name="add_menu_in_menu">মেনুতে আছে</string>
     <string name="on_screen_buttons">স্পর্শ অঞ্চল</string>
     <string name="physical_buttons">ফিজিক্যাল বাটন</string>

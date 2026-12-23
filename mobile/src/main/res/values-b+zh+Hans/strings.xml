@@ -153,7 +153,6 @@
     <string name="actions_menu">操作菜单</string>
     <string name="actions_intro">在手表播放器上向上滑动即可打开此菜单。</string>
     <string name="actions_favorites_hint">添加“收藏”区块，即可在快捷面板中查看这些操作。</string>
-    <string name="shortcuts_select_hint">选择要添加到手表菜单的快捷方式。</string>
     <string name="shortcut_already_saved">已保存为“%1$s”</string>
     <string name="actions_quick_panel_section">快捷面板</string>
     <string name="actions_watch_menu_section">手表上的菜单</string>
@@ -184,9 +183,6 @@
     <string name="add_link_title">添加链接</string>
     <string name="add_link_subtitle">粘贴播放列表、专辑或曲目的链接。它会保存到已保存的快捷方式中并立即使用。</string>
     <string name="add_link_use">使用此链接</string>
-    <plurals name="add_menu_add_selected">
-        <item quantity="other">将 %1$d 项添加到菜单</item>
-    </plurals>
     <string name="add_menu_in_menu">已在菜单中</string>
     <string name="on_screen_buttons">触摸区域</string>
     <string name="physical_buttons">物理按键</string>

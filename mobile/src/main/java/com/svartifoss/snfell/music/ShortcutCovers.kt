@@ -13,7 +13,7 @@ import java.util.EnumMap
  * lists one as a destination: the watch's actions menu, the quick panel's rows, the shortcut list
  * and the shortcut's own screen, and their counterparts on the phone.
  *
- * In order, best first:
+ * In order, best first (a picture the user chose for the shortcut comes before all of them):
  * 1. for a [StreamingCollection] that ships its cover inside the app, that cover ([bundledResource]);
  * 2. the cover fetched for this exact link (the opt-in artwork lookup);
  * 3. for a collection, the service's own artwork for it, fetched under the same opt-in;
@@ -30,11 +30,13 @@ import java.util.EnumMap
  */
 object ShortcutCovers {
 
-    /** [link]'s cover, or null when there is neither a picture nor an installed app to draw. */
-    fun forLink(context: Context, link: String): Bitmap? {
+    /** [link]'s cover, or null when there is neither a picture nor an installed app to draw.
+     *  Without [chosen] it is the one the shortcut has when the user picked none. */
+    fun forLink(context: Context, link: String, chosen: Boolean = true): Bitmap? {
+        if (chosen) ShortcutArtworkStore.getChosen(context, link)?.let(::decode)?.let { return it }
         val collection = StreamingCollection.forLink(link)
         collection?.let { bundledFor(context, it) }?.let { return it }
-        ShortcutArtworkStore.get(context, link)?.let(::decode)?.let { return it }
+        ShortcutArtworkStore.getFetched(context, link)?.let(::decode)?.let { return it }
         collection?.let { return forCollection(context, it) }
         val mark = ShortcutAppMark.forLink(context, link) ?: return null
         val service = StreamingShortcutLinks.detect(link)
@@ -56,6 +58,7 @@ object ShortcutCovers {
      * sent as the bytes already on disk rather than decoded and encoded again.
      */
     fun pngForLink(context: Context, link: String): ByteArray? {
+        ShortcutArtworkStore.getChosen(context, link)?.let { return it }
         val collection = StreamingCollection.forLink(link)
         collection?.let { bundledFor(context, it) }?.let { return encode(it) }
         ShortcutArtworkStore.get(context, link)?.let { return it }

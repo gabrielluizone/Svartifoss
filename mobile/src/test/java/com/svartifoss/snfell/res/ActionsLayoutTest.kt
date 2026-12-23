@@ -4,6 +4,7 @@ import java.io.File
 import javax.xml.parsers.DocumentBuilderFactory
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.w3c.dom.Element
 
@@ -26,13 +27,37 @@ class ActionsLayoutTest {
     }
 
     @Test
-    fun menuMembershipIsAnIconWithAnAccessibleLabelInBothPlaces() {
-        for ((layout, id) in listOf("item_playlist_shortcut" to "shortcut_in_menu",
-                "sheet_streaming_link" to "sheet_in_menu")) {
-            val marker = view(layout, id)
-            assertEquals("@drawable/ic_playlist_add_check", marker.getAttribute("android:src"))
-            assertEquals("@string/add_menu_in_menu", marker.getAttribute("android:contentDescription"))
-            assertFalse(marker.hasAttribute("android:text"))
+    fun menuMembershipIsAnIconWithAnAccessibleLabel() {
+        val marker = view("sheet_streaming_link", "sheet_in_menu")
+        assertEquals("@drawable/ic_playlist_add_check", marker.getAttribute("android:src"))
+        assertEquals("@string/add_menu_in_menu", marker.getAttribute("android:contentDescription"))
+        assertFalse(marker.hasAttribute("android:text"))
+    }
+
+    /** It was a mark that could not be tapped, so a shortcut left the menu on the other page only. */
+    @Test
+    fun aSavedShortcutEntersAndLeavesTheMenuWithOneButton() {
+        assertEquals("ImageButton", view("item_playlist_shortcut", "shortcut_in_menu").tagName)
+    }
+
+    /** A dragged row is drawn from a snapshot, which ignores the clip of its views, so a cover that
+     *  is only clipped turns square under the finger. */
+    @Test
+    fun coversInListsThatCanBeReorderedAreRoundPictures() {
+        val folder = File("src/main/java/com/svartifoss/snfell/view/actionlist").takeIf { it.exists() }
+                ?: File("mobile/src/main/java/com/svartifoss/snfell/view/actionlist")
+        for (name in listOf("ActionListFragment", "SavedShortcutsFragment")) {
+            val source = File(folder, "$name.kt").readText()
+            assertTrue(name, "showRoundCover(" in source)
+            assertFalse(name, "clipToOutline" in source)
         }
+    }
+
+    /** TabLayout makes tabs equal again whenever the accent is applied, so doing it once was undone. */
+    @Test
+    fun theTabsOfTheWatchPageAreBalancedAtEveryMeasure() {
+        val path = "src/main/java/com/svartifoss/snfell/view/watchface/home/WatchHomePages.kt"
+        val source = (File(path).takeIf { it.exists() } ?: File("mobile/$path")).readText()
+        assertTrue("balanceTabs()" in source.substringAfter("override fun onMeasure"))
     }
 }

@@ -153,7 +153,6 @@
     <string name="actions_menu">Μενού ενεργειών</string>
     <string name="actions_intro">Σύρετε προς τα πάνω στο πρόγραμμα αναπαραγωγής του ρολογιού για να ανοίξετε αυτό το μενού.</string>
     <string name="actions_favorites_hint">Προσθέστε το μπλοκ Αγαπημένα για να βλέπετε αυτές τις ενέργειες στον γρήγορο πίνακα.</string>
-    <string name="shortcuts_select_hint">Επιλέξτε συντομεύσεις για το μενού του ρολογιού.</string>
     <string name="shortcut_already_saved">Έχει ήδη αποθηκευτεί ως «%1$s»</string>
     <string name="actions_quick_panel_section">Γρήγορο πάνελ</string>
     <string name="actions_watch_menu_section">Μενού στο ρολόι</string>
@@ -185,10 +184,6 @@
     <string name="add_link_title">Προσθήκη συνδέσμου</string>
     <string name="add_link_subtitle">Επικολλήστε έναν σύνδεσμο λίστας αναπαραγωγής, άλμπουμ ή κομματιού. Αποθηκεύεται στις συντομεύσεις streaming και χρησιμοποιείται αμέσως.</string>
     <string name="add_link_use">Χρήση αυτού του συνδέσμου</string>
-    <plurals name="add_menu_add_selected">
-        <item quantity="one">Προσθήκη %1$d στο μενού</item>
-        <item quantity="other">Προσθήκη %1$d στο μενού</item>
-    </plurals>
     <string name="add_menu_in_menu">Στο μενού</string>
     <string name="on_screen_buttons">ΖΩΝΕΣ ΑΦΗΣ</string>
     <string name="physical_buttons">ΦΥΣΙΚΑ ΚΟΥΜΠΙΑ</string>

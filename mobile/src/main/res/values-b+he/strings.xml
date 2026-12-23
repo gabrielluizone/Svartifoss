@@ -166,7 +166,6 @@
     <string name="actions_menu">תפריט פעולות</string>
     <string name="actions_intro">כדי לפתוח את התפריט הזה, מחליקים למעלה בנגן שבשעון.</string>
     <string name="actions_favorites_hint">כדי לראות את הפעולות האלה בלוח המהיר, יש להוסיף את המקטע מועדפים.</string>
-    <string name="shortcuts_select_hint">בחרו קיצורי דרך להוספה לתפריט השעון.</string>
     <string name="shortcut_already_saved">כבר נשמר בשם ״%1$s״</string>
     <string name="actions_quick_panel_section">חלונית מהירה</string>
     <string name="actions_watch_menu_section">תפריט בשעון</string>
@@ -199,11 +198,6 @@
     <string name="add_link_title">הוספת קישור</string>
     <string name="add_link_subtitle">הדבק קישור לרשימת השמעה, אלבום או רצועה. הוא נשמר בקיצורי הדרך לסטרימינג ומשמש מייד.</string>
     <string name="add_link_use">השתמש בקישור הזה</string>
-    <plurals name="add_menu_add_selected">
-        <item quantity="one">הוספת %1$d לתפריט</item>
-        <item quantity="two">הוספת %1$d לתפריט</item>
-        <item quantity="other">הוספת %1$d לתפריט</item>
-    </plurals>
     <string name="add_menu_in_menu">בתפריט</string>
     <string name="on_screen_buttons">אזורי מגע</string>
     <string name="physical_buttons">כפתורים פיזיים</string>

@@ -173,7 +173,6 @@ Svartifoss — काले बेसाल्ट के स्तंभ
     <string name="actions_menu">ऐक्शन मेन्यू</string>
     <string name="actions_intro">यह मेन्यू खोलने के लिए घड़ी के प्लेयर पर ऊपर स्वाइप करें।</string>
     <string name="actions_favorites_hint">इन कार्रवाइयों को क्विक पैनल में देखने के लिए पसंदीदा ब्लॉक जोड़ें।</string>
-    <string name="shortcuts_select_hint">घड़ी के मेन्यू में जोड़ने के लिए शॉर्टकट चुनें।</string>
     <string name="shortcut_already_saved">“%1$s” के नाम से पहले ही सेव है</string>
     <string name="actions_quick_panel_section">क्विक पैनल</string>
     <string name="actions_watch_menu_section">घड़ी पर मेन्यू</string>
@@ -205,10 +204,6 @@ Svartifoss — काले बेसाल्ट के स्तंभ
     <string name="add_link_title">लिंक जोड़ें</string>
     <string name="add_link_subtitle">प्लेलिस्ट, एल्बम या ट्रैक का लिंक पेस्ट करें। यह सहेजे गए शॉर्टकट में सेव होकर तुरंत इस्तेमाल हो जाता है।</string>
     <string name="add_link_use">यह लिंक इस्तेमाल करें</string>
-    <plurals name="add_menu_add_selected">
-        <item quantity="one">मेन्यू में %1$d जोड़ें</item>
-        <item quantity="other">मेन्यू में %1$d जोड़ें</item>
-    </plurals>
     <string name="add_menu_in_menu">मेन्यू में</string>
     <string name="on_screen_buttons">टच ज़ोन</string>
     <string name="physical_buttons">फ़िज़िकल बटन</string>

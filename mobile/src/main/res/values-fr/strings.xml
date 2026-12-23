@@ -173,7 +173,6 @@ comme l’eau à travers la pierre.
     <string name="actions_menu">Menu d’actions</string>
     <string name="actions_intro">Balayez le lecteur de la montre vers le haut pour ouvrir ce menu.</string>
     <string name="actions_favorites_hint">Ajoutez le bloc Favoris pour voir ces actions dans le panneau rapide.</string>
-    <string name="shortcuts_select_hint">Sélectionnez les raccourcis à ajouter au menu de la montre.</string>
     <string name="shortcut_already_saved">Déjà enregistré sous « %1$s »</string>
     <string name="actions_quick_panel_section">Panneau rapide</string>
     <string name="actions_watch_menu_section">Menu sur la montre</string>
@@ -205,10 +204,6 @@ comme l’eau à travers la pierre.
     <string name="add_link_title">Ajouter un lien</string>
     <string name="add_link_subtitle">Collez un lien de playlist, d’album ou de titre. Il est enregistré dans les raccourcis de streaming et utilisé immédiatement.</string>
     <string name="add_link_use">Utiliser ce lien</string>
-    <plurals name="add_menu_add_selected">
-        <item quantity="one">Ajouter %1$d au menu</item>
-        <item quantity="other">Ajouter %1$d au menu</item>
-    </plurals>
     <string name="add_menu_in_menu">Dans le menu</string>
     <string name="on_screen_buttons">ZONES TACTILES</string>
     <string name="physical_buttons">BOUTONS PHYSIQUES</string>

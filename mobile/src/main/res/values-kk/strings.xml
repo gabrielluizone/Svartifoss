@@ -173,7 +173,6 @@ Svartifoss — Исландиядағы сарқыраманы
     <string name="actions_menu">Әрекеттер мәзірі</string>
     <string name="actions_intro">Осы мәзірді ашу үшін сағат ойнатқышында жоғары қарай сырғытыңыз.</string>
     <string name="actions_favorites_hint">Бұл әрекеттерді жылдам тақтада көру үшін Таңдаулылар блогын қосыңыз.</string>
-    <string name="shortcuts_select_hint">Сағат мәзіріне қосылатын таңбашаларды таңдаңыз.</string>
     <string name="shortcut_already_saved">«%1$s» деп сақталған</string>
     <string name="actions_quick_panel_section">Жылдам панель</string>
     <string name="actions_watch_menu_section">Сағаттағы мәзір</string>
@@ -204,9 +203,6 @@ Svartifoss — Исландиядағы сарқыраманы
     <string name="add_link_title">Сілтеме қосу</string>
     <string name="add_link_subtitle">Ойнату тізімі, альбом не трек сілтемесін қойыңыз. Ол стриминг жарлықтарында сақталып, бірден қолданылады.</string>
     <string name="add_link_use">Осы сілтемені пайдалану</string>
-    <plurals name="add_menu_add_selected">
-        <item quantity="other">Мәзірге %1$d қосу</item>
-    </plurals>
     <string name="add_menu_in_menu">Мәзірде бар</string>
     <string name="on_screen_buttons">ТҮРТУ АЙМАҚТАРЫ</string>
     <string name="physical_buttons">ФИЗИКАЛЫҚ ТҮЙМЕЛЕР</string>

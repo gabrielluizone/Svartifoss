@@ -166,7 +166,6 @@
     <string name="actions_menu">Ponuka akcií</string>
     <string name="actions_intro">Ponuku otvoríte potiahnutím nahor v prehrávači na hodinkách.</string>
     <string name="actions_favorites_hint">Pridajte blok Obľúbené a tieto akcie sa zobrazia na rýchlom paneli.</string>
-    <string name="shortcuts_select_hint">Vyberte skratky na pridanie do ponuky hodiniek.</string>
     <string name="shortcut_already_saved">Už uložené ako „%1$s“</string>
     <string name="actions_quick_panel_section">Rýchly panel</string>
     <string name="actions_watch_menu_section">Ponuka na hodinkách</string>
@@ -200,12 +199,6 @@
     <string name="add_link_title">Pridať odkaz</string>
     <string name="add_link_subtitle">Vložte odkaz na playlist, album alebo skladbu. Uloží sa medzi skratky streamovania a hneď sa použije.</string>
     <string name="add_link_use">Použiť tento odkaz</string>
-    <plurals name="add_menu_add_selected">
-        <item quantity="one">Pridať %1$d do ponuky</item>
-        <item quantity="few">Pridať %1$d do ponuky</item>
-        <item quantity="many">Pridať %1$d do ponuky</item>
-        <item quantity="other">Pridať %1$d do ponuky</item>
-    </plurals>
     <string name="add_menu_in_menu">V ponuke</string>
     <string name="on_screen_buttons">DOTYKOVÉ ZÓNY</string>
     <string name="physical_buttons">FYZICKÉ TLAČIDLÁ</string>
