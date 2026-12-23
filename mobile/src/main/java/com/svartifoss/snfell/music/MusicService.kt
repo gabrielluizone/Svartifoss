@@ -2199,7 +2199,10 @@ class MusicService : LifecycleService(), MessageClient.OnMessageReceivedListener
         // The shade follows the player as it is now, not as it was last transmitted: the dedupe and
         // pacing below can hold a state back, and the notification must not wait for the watch.
         notificationState = musicState
-        notificationLifetime.playbackChanged(musicState.playing)
+        // Music that goes on behind a player picked on the watch is still playback: this service
+        // has to be there when it is picked again.
+        notificationLifetime.playbackChanged(
+                musicState.playing || mediaSessionProvider.playsBehindChoice)
         refreshPersistentNotification()
 
         // Before the dedupe below, deliberately: a timer waiting for the end of the track needs

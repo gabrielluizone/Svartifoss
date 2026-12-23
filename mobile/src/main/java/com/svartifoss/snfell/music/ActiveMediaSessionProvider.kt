@@ -201,6 +201,11 @@ class ActiveMediaSessionProvider @Inject constructor(private val context: Contex
         return true
     }
 
+    /** Whether music goes on in another player while the picked one, which is what gets reported,
+     *  is paused. */
+    val playsBehindChoice: Boolean
+        get() = choice != null && playingAtLastLook.isNotEmpty()
+
     /** Drops the pick without reporting anything: the caller is about to start other music. */
     fun forgetChoice() {
         choice = null
@@ -374,11 +379,14 @@ class ActiveMediaSessionProvider @Inject constructor(private val context: Contex
             // Before re-resolving, which swaps this callback for the playing one: the state that
             // starts playback is the first the new callback would otherwise never see.
             rememberPublished(controller, state)
+            val playing = state?.isPlaying() == true
             // Playing on beside a picked, paused player: known, and every position it publishes
-            // would otherwise have all sessions read again.
-            if (choice != null && controller.sessionToken in playingAtLastLook) return
-            if (state?.isPlaying() == true) {
+            // would otherwise have all sessions read again. That it stopped is news.
+            val playedBehindChoice = choice != null && controller.sessionToken in playingAtLastLook
+            if (playing && !playedBehindChoice) {
                 updateControllerIfNeeded("${controller.logLabel()} started playing")
+            } else if (!playing && playedBehindChoice) {
+                updateControllerIfNeeded("${controller.logLabel()} stopped behind the picked player")
             }
         }
 
