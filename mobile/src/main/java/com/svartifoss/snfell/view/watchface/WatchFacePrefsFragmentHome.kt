@@ -27,6 +27,7 @@ import androidx.preference.TwoStatePreference
 import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.button.MaterialButton
 import com.svartifoss.snfell.R
+import com.svartifoss.snfell.view.settings.PhoneTheme
 import com.svartifoss.snfell.common.AppearanceContext
 import com.svartifoss.snfell.common.ColorHarmony
 import com.svartifoss.snfell.common.ThemeAppearance
@@ -71,7 +72,7 @@ internal fun WatchFacePrefsFragment.bindHomeThemes(root: View) {
             root.findViewById<RecyclerView>(R.id.home_themes_list),
             accent = palette.textAccent,
             surface = palette.surface,
-            background = ContextCompat.getColor(requireContext(), R.color.lyra_background))
+            background = PhoneTheme.background(requireContext()))
 }
 
 /** The pickers delegate to the same dialogs as the editors. The switches likewise use each

@@ -9,6 +9,7 @@
     <string name="setting_theme">Tema</string>
     <string name="theme_light">Blanco puro</string>
     <string name="theme_dark">Negro puro</string>
+    <string name="theme_oled">Negro puro (OLED)</string>
     <string name="theme_system">Seguir sistema</string>
     <string name="setting_language">Idioma</string>
     <string name="language_system">Seguir sistema</string>
@@ -2027,16 +2028,6 @@
     <string name="wear_font_orbitron_description">Una exhibición angulosa de ciencia ficción — audaz y futurista.</string>
     <string name="wear_font_caveat">Caveat</string>
     <string name="wear_font_caveat_description">Una cursiva manuscrita — casual y personal.</string>
-    <string-array name="theme_entries">
-        <item>@string/theme_light</item>
-        <item>@string/theme_dark</item>
-        <item>@string/theme_system</item>
-    </string-array>
-    <string-array name="theme_entry_values">
-        <item>light</item>
-        <item>dark</item>
-        <item>system</item>
-    </string-array>
     <string-array name="app_language_entries">
         <item>@string/language_system</item>
         <item>English</item>

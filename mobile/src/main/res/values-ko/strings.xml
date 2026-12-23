@@ -12,6 +12,7 @@
     <string name="setting_theme">테마</string>
     <string name="theme_light">클리어 화이트</string>
     <string name="theme_dark">저스트 블랙</string>
+    <string name="theme_oled">완전한 검은색 (OLED)</string>
     <string name="theme_system">시스템 설정 따르기</string>
     <string name="setting_language">언어</string>
     <string name="language_system">시스템 설정 따르기</string>
@@ -1834,16 +1835,6 @@
         <item>hidden</item>
     </string-array>
 
-    <string-array name="theme_entries">
-        <item>@string/theme_light</item>
-        <item>@string/theme_dark</item>
-        <item>@string/theme_system</item>
-    </string-array>
-    <string-array name="theme_entry_values">
-        <item>light</item>
-        <item>dark</item>
-        <item>system</item>
-    </string-array>
 
     <!-- Only languages the app is actually translated into. Must stay in step with
          AppLocales.SUPPORTED and the values-<code> resource folders. -->

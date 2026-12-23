@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Lyra dark mode — OLED-first: preto real como fundo -->
+    <!-- Just Black. The optional OLED overlay replaces the page background with #000000. -->
     <color name="lyra_background">@color/lyra_void</color>
     <color name="lyra_surface">@color/lyra_shadow</color>
     <color name="lyra_on_surface">@color/lyra_snow</color>

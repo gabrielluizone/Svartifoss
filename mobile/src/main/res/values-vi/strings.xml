@@ -12,6 +12,7 @@
     <string name="setting_theme">Chủ đề</string>
     <string name="theme_light">Trắng tinh</string>
     <string name="theme_dark">Đen tuyền</string>
+    <string name="theme_oled">Đen tuyền (OLED)</string>
     <string name="theme_system">Theo hệ thống</string>
     <string name="setting_language">Ngôn ngữ</string>
     <string name="language_system">Theo hệ thống</string>
@@ -1855,16 +1856,6 @@ Nếu gặp tình trạng này, bạn có thể bật tùy chọn để tắt ho
         <item>hidden</item>
     </string-array>
 
-    <string-array name="theme_entries">
-        <item>@string/theme_light</item>
-        <item>@string/theme_dark</item>
-        <item>@string/theme_system</item>
-    </string-array>
-    <string-array name="theme_entry_values">
-        <item>light</item>
-        <item>dark</item>
-        <item>system</item>
-    </string-array>
 
     <!-- Only languages the app is actually translated into. Must stay in step with
          AppLocales.SUPPORTED and the values-<code> resource folders. -->

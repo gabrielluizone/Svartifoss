@@ -129,7 +129,7 @@
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="48dp"
-            android:background="@color/lyra_background"
+            android:background="?attr/lyraPageBackground"
             android:gravity="center_vertical"
             android:orientation="horizontal">
 
@@ -148,7 +148,7 @@
                 android:layout_width="0dp"
                 android:layout_height="48dp"
                 android:layout_weight="1"
-                android:background="@color/lyra_background"
+                android:background="?attr/lyraPageBackground"
                 app:tabGravity="start"
                 app:tabIndicatorColor="@color/lyra_accent"
                 app:tabIndicatorFullWidth="false"
@@ -167,7 +167,7 @@
             android:id="@+id/watch_section_description"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:background="@color/lyra_background"
+            android:background="?attr/lyraPageBackground"
             android:fontFamily="@font/google_sans"
             android:paddingStart="20dp"
             android:paddingTop="2dp"

@@ -12,6 +12,7 @@
     <string name="setting_theme">Motiv</string>
     <string name="theme_light">Čistě bílý</string>
     <string name="theme_dark">Čistě černý</string>
+    <string name="theme_oled">Čistě černá (OLED)</string>
     <string name="theme_system">Podle systému</string>
     <string name="setting_language">Jazyk</string>
     <string name="language_system">Podle systému</string>
@@ -1861,16 +1862,6 @@ Pokud se s tím setkáváte, můžete touto možností dvojité stisknutí v amb
         <item>hidden</item>
     </string-array>
 
-    <string-array name="theme_entries">
-        <item>@string/theme_light</item>
-        <item>@string/theme_dark</item>
-        <item>@string/theme_system</item>
-    </string-array>
-    <string-array name="theme_entry_values">
-        <item>light</item>
-        <item>dark</item>
-        <item>system</item>
-    </string-array>
 
     <!-- Only languages the app is actually translated into. Must stay in step with
          AppLocales.SUPPORTED and the values-<code> resource folders. -->

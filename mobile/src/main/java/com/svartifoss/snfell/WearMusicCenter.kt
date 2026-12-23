@@ -2,7 +2,6 @@ package com.svartifoss.snfell
 
 import android.app.Application
 import android.content.pm.ApplicationInfo
-import androidx.appcompat.app.AppCompatDelegate
 import androidx.preference.PreferenceManager
 import com.svartifoss.snfell.common.CenterLongPressAction
 import com.svartifoss.snfell.common.AlbumArtSource
@@ -29,6 +28,7 @@ import dagger.android.DispatchingAndroidInjector
 import dagger.android.HasAndroidInjector
 import com.svartifoss.snfell.view.watchface.theme.WatchThemeRepository
 import com.svartifoss.snfell.view.settings.AppLanguage
+import com.svartifoss.snfell.view.settings.PhoneTheme
 import com.svartifoss.snfell.view.settings.UserFontStore
 import pl.tajchert.exceptionwear.ExceptionDataListenerService
 import timber.log.Timber
@@ -129,7 +129,7 @@ class WearMusicCenter : Application(), HasAndroidInjector {
         } catch (e: RuntimeException) {
             Timber.w(e, "Could not publish the imported font to the watch")
         }
-        applyThemeFromPreferences()
+        PhoneTheme.install(this)
         // Before any activity is created, so the first screen is already in the chosen language.
         AppLanguage.applyStored(this)
 
@@ -283,16 +283,6 @@ class WearMusicCenter : Application(), HasAndroidInjector {
             putBoolean(CENTER_LONG_PRESS_REPAIRED, true)
             if (migrated) remove(MiscPreferences.WEAR_CENTER_LONG_PRESS.key)
         }.apply()
-    }
-
-    private fun applyThemeFromPreferences() {
-        val prefs = PreferenceManager.getDefaultSharedPreferences(this)
-        val mode = when (prefs.getString("app_theme", "system")) {
-            "light" -> AppCompatDelegate.MODE_NIGHT_NO
-            "dark" -> AppCompatDelegate.MODE_NIGHT_YES
-            else -> AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM
-        }
-        AppCompatDelegate.setDefaultNightMode(mode)
     }
 
     suspend fun syncWatchPreferences() = watchPreferenceSync.forceSync()

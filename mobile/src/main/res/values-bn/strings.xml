@@ -12,6 +12,7 @@
     <string name="setting_theme">থিম</string>
     <string name="theme_light">উজ্জ্বল সাদা</string>
     <string name="theme_dark">খাঁটি কালো</string>
+    <string name="theme_oled">খাঁটি কালো (OLED)</string>
     <string name="theme_system">সিস্টেম অনুসরণ করুন</string>
     <string name="setting_language">ভাষা</string>
     <string name="language_system">সিস্টেম অনুসরণ করুন</string>
@@ -1836,16 +1837,6 @@
         <item>hidden</item>
     </string-array>
 
-    <string-array name="theme_entries">
-        <item>@string/theme_light</item>
-        <item>@string/theme_dark</item>
-        <item>@string/theme_system</item>
-    </string-array>
-    <string-array name="theme_entry_values">
-        <item>light</item>
-        <item>dark</item>
-        <item>system</item>
-    </string-array>
 
     <!-- Only languages the app is actually translated into. Must stay in step with
          AppLocales.SUPPORTED and the values-<code> resource folders. -->

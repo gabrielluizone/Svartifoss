@@ -8,7 +8,8 @@
         <item name="colorAccent">@color/lyra_accent</item>
         <item name="colorSurface">@color/lyra_surface</item>
         <item name="colorOnSurface">@color/lyra_on_surface</item>
-        <item name="android:colorBackground">@color/lyra_background</item>
+        <item name="lyraPageBackground">@color/lyra_background</item>
+        <item name="android:colorBackground">?attr/lyraPageBackground</item>
         <item name="android:textColorPrimary">@color/lyra_text_primary_selector</item>
         <item name="android:textColorSecondary">@color/lyra_text_secondary</item>
         <!-- Ripple e controles: Sage em vez de roxo -->
@@ -19,7 +20,7 @@
         <item name="buttonBarButtonStyle">@style/LyraDialogButton</item>
         <item name="alertDialogTheme">@style/LyraAlertDialogTheme</item>
         <!-- Status bar adaptável ao modo -->
-        <item name="android:statusBarColor">@color/lyra_background</item>
+        <item name="android:statusBarColor">?attr/lyraPageBackground</item>
         <item name="android:windowLightStatusBar">@bool/is_light_mode</item>
         <!-- The navigation (gesture) bar follows the app the same way, instead of the platform's
              black strip under the bottom bar; see system_navigation_bar for older Android. -->
@@ -29,6 +30,13 @@
         <item name="android:fontFamily">@font/google_sans</item>
         <item name="fontFamily">@font/google_sans</item>
         <item name="preferenceTheme">@style/LyraPreferenceTheme</item>
+    </style>
+
+    <!-- Override page backgrounds only. Dialog windows retain their shape and surface,
+         and the transparent queue window can still float over another app. -->
+    <style name="LyraOled">
+        <item name="lyraPageBackground">@color/black</item>
+        <item name="android:navigationBarColor">@color/black</item>
     </style>
 
     <style name="LyraPreferenceTheme" parent="@style/PreferenceThemeOverlay.v14.Material">
@@ -73,7 +81,7 @@
     </style>
 
     <style name="AppTheme.NoActionBar">
-        <item name="android:statusBarColor">@color/lyra_background</item>
+        <item name="android:statusBarColor">?attr/lyraPageBackground</item>
         <item name="android:windowLightStatusBar">@bool/is_light_mode</item>
     </style>
 
@@ -108,6 +116,7 @@
          ActionEditorActivity down on launch. Claiming the no-title branch never reaches that
          question. The title strip it gives up is one neither dialog activity ever set. -->
     <style name="LyraDialogBase" parent="Theme.MaterialComponents.DayNight.Dialog">
+        <item name="lyraPageBackground">@color/lyra_background</item>
         <item name="windowNoTitle">true</item>
         <item name="android:windowNoTitle">true</item>
         <item name="colorPrimary">@color/lyra_accent</item>

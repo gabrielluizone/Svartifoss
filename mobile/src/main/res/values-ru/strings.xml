@@ -11,6 +11,7 @@
     <string name="setting_theme">Тема</string>
     <string name="theme_light">Белоснежная</string>
     <string name="theme_dark">Чёрная</string>
+    <string name="theme_oled">Чистый чёрный (OLED)</string>
     <string name="theme_system">Как в системе</string>
     <string name="setting_language">Язык</string>
     <string name="language_system">Как в системе</string>
@@ -2052,16 +2053,6 @@
         <item>Сквиркл</item>
         <item>Круглая</item>
         <item>Суперэллипс</item>
-    </string-array>
-    <string-array name="theme_entries">
-        <item>@string/theme_light</item>
-        <item>@string/theme_dark</item>
-        <item>@string/theme_system</item>
-    </string-array>
-    <string-array name="theme_entry_values">
-        <item>light</item>
-        <item>dark</item>
-        <item>system</item>
     </string-array>
     <string-array name="app_language_entries">
         <item>@string/language_system</item>

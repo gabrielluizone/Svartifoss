@@ -12,6 +12,7 @@
     <string name="setting_theme">ערכת נושא</string>
     <string name="theme_light">לבן נקי</string>
     <string name="theme_dark">שחור מוחלט</string>
+    <string name="theme_oled">שחור מוחלט (OLED)</string>
     <string name="theme_system">לפי המערכת</string>
     <string name="setting_language">שפה</string>
     <string name="language_system">לפי המערכת</string>
@@ -1838,16 +1839,6 @@
         <item>hidden</item>
     </string-array>
 
-    <string-array name="theme_entries">
-        <item>@string/theme_light</item>
-        <item>@string/theme_dark</item>
-        <item>@string/theme_system</item>
-    </string-array>
-    <string-array name="theme_entry_values">
-        <item>light</item>
-        <item>dark</item>
-        <item>system</item>
-    </string-array>
 
     <!-- Only languages the app is actually translated into. Must stay in step with
          AppLocales.SUPPORTED and the values-<code> resource folders. -->

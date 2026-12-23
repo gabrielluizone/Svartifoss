@@ -11,6 +11,7 @@
     <string name="setting_theme">Θέμα</string>
     <string name="theme_light">Καθαρό λευκό</string>
     <string name="theme_dark">Απόλυτο μαύρο</string>
+    <string name="theme_oled">Απόλυτο μαύρο (OLED)</string>
     <string name="theme_system">Ακολούθηση συστήματος</string>
     <string name="setting_language">Γλώσσα</string>
     <string name="language_system">Ακολούθηση συστήματος</string>
@@ -2042,16 +2043,6 @@
         <item>Squircle</item>
         <item>Κύκλος</item>
         <item>Υπερέλλειψη</item>
-    </string-array>
-    <string-array name="theme_entries">
-        <item>@string/theme_light</item>
-        <item>@string/theme_dark</item>
-        <item>@string/theme_system</item>
-    </string-array>
-    <string-array name="theme_entry_values">
-        <item>light</item>
-        <item>dark</item>
-        <item>system</item>
     </string-array>
     <string-array name="app_language_entries">
         <item>@string/language_system</item>

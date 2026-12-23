@@ -5,7 +5,7 @@
     android:id="@+id/whats_new_root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/lyra_background"
+    android:background="?attr/lyraPageBackground"
     android:orientation="vertical">
 
     <!-- The Play build's counterpart of the Updates screen (activity_update.xml), shown once after

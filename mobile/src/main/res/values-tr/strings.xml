@@ -12,6 +12,7 @@
     <string name="setting_theme">Tema</string>
     <string name="theme_light">Bembeyaz</string>
     <string name="theme_dark">Tam Siyah</string>
+    <string name="theme_oled">Saf siyah (OLED)</string>
     <string name="theme_system">Sistemi izle</string>
     <string name="setting_language">Dil</string>
     <string name="language_system">Sistemi izle</string>
@@ -1855,16 +1856,6 @@ Bunu yaşıyorsanız ortam modunda çift tıklamaları tamamen devre dışı bı
         <item>hidden</item>
     </string-array>
 
-    <string-array name="theme_entries">
-        <item>@string/theme_light</item>
-        <item>@string/theme_dark</item>
-        <item>@string/theme_system</item>
-    </string-array>
-    <string-array name="theme_entry_values">
-        <item>light</item>
-        <item>dark</item>
-        <item>system</item>
-    </string-array>
 
     <!-- Only languages the app is actually translated into. Must stay in step with
          AppLocales.SUPPORTED and the values-<code> resource folders. -->

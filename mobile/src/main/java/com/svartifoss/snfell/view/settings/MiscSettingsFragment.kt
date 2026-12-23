@@ -21,7 +21,6 @@ import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
-import androidx.appcompat.app.AppCompatDelegate
 import androidx.lifecycle.Observer
 import androidx.lifecycle.lifecycleScope
 import androidx.preference.ListPreference
@@ -312,11 +311,15 @@ class MiscSettingsFragment : PreferenceFragmentCompatEx() {
     }
 
     private fun initAppearanceSection() {
-        findPreference<ListPreference>("app_theme")?.onPreferenceChangeListener =
-            Preference.OnPreferenceChangeListener { _, newValue ->
-                applyTheme(newValue as String)
+        findPreference<ListPreference>(PhoneTheme.KEY)?.let { theme ->
+            theme.onPreferenceChangeListener = Preference.OnPreferenceChangeListener { _, newValue ->
+                val previous = theme.value
+                // Persist first so a newly created window always sees the selected overlay.
+                theme.value = newValue as String
+                PhoneTheme.change(requireActivity(), previous, newValue)
                 true
             }
+        }
 
         findPreference<ListPreference>("app_language")?.let { languagePref ->
             languagePref.summary = "%s"
@@ -373,15 +376,6 @@ class MiscSettingsFragment : PreferenceFragmentCompatEx() {
                         ?.onCustomAccentColorChanged(hex)
                 }
         )
-    }
-
-    private fun applyTheme(value: String) {
-        val mode = when (value) {
-            "light" -> AppCompatDelegate.MODE_NIGHT_NO
-            "dark" -> AppCompatDelegate.MODE_NIGHT_YES
-            else -> AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM
-        }
-        AppCompatDelegate.setDefaultNightMode(mode)
     }
 
     /** Phone-side app capabilities live together here: streaming link routing, shortcut import,

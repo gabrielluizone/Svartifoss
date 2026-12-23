@@ -43,6 +43,7 @@ import com.google.android.material.textfield.TextInputEditText
 import com.google.android.material.textfield.TextInputLayout
 import com.svartifoss.snfell.BuildConfig
 import com.svartifoss.snfell.R
+import com.svartifoss.snfell.view.settings.PhoneTheme
 import com.svartifoss.snfell.common.ArchivedFaces
 import com.svartifoss.snfell.common.R as commonR
 import com.svartifoss.snfell.common.ThemeAppearance
@@ -749,11 +750,11 @@ class OnlineThemesActivity : AppCompatActivity() {
         val accent = LyraAccent.resolve(this)
         val accentIconOnBackground = LyraAccent.contrastSafe(
                 accent,
-                getColor(R.color.lyra_background),
+                PhoneTheme.background(this),
                 minimumContrast = 3.0)
         val accentTextOnBackground = LyraAccent.contrastSafe(
                 accent,
-                getColor(R.color.lyra_background),
+                PhoneTheme.background(this),
                 minimumContrast = 4.5)
         val onAccent = LyraAccent.foregroundFor(accent)
 

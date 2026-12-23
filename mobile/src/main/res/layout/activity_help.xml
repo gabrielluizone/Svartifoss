@@ -3,7 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/lyra_background"
+    android:background="?attr/lyraPageBackground"
     android:fitsSystemWindows="true"
     android:orientation="vertical">
 
@@ -11,7 +11,7 @@
         android:id="@+id/help_toolbar"
         android:layout_width="match_parent"
         android:layout_height="?attr/actionBarSize"
-        android:background="@color/lyra_background"
+        android:background="?attr/lyraPageBackground"
         app:titleTextColor="@color/lyra_on_surface"
         app:titleTextAppearance="@style/LyraToolbarTitle" />
 

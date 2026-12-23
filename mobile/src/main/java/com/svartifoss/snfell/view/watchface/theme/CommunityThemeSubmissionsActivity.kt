@@ -13,6 +13,7 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
 import com.google.android.material.button.MaterialButton
 import com.svartifoss.snfell.R
+import com.svartifoss.snfell.view.settings.PhoneTheme
 import com.svartifoss.snfell.view.LyraAccent
 import com.svartifoss.snfell.view.MusicLoadingBarsView
 import com.svartifoss.snfell.view.applyLyraDialogStyling
@@ -52,7 +53,7 @@ class CommunityThemeSubmissionsActivity : AppCompatActivity() {
         findViewById<ImageButton>(R.id.button_back).setOnClickListener { finish() }
         progress.setBarsColor(LyraAccent.contrastSafe(
                 LyraAccent.resolve(this),
-                getColor(R.color.lyra_background),
+                PhoneTheme.background(this),
                 minimumContrast = 3.0))
     }
 
@@ -169,7 +170,7 @@ class CommunityThemeSubmissionsActivity : AppCompatActivity() {
         CommunityThemeSubmissionStatus.PUBLISHED, CommunityThemeSubmissionStatus.APPROVED ->
             LyraAccent.contrastSafe(
                     LyraAccent.resolve(this),
-                    getColor(R.color.lyra_background),
+                    PhoneTheme.background(this),
                     minimumContrast = 4.5)
         CommunityThemeSubmissionStatus.REJECTED, CommunityThemeSubmissionStatus.WITHDRAWN ->
             getColor(R.color.lyra_text_secondary)

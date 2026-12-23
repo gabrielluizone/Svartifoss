@@ -11,6 +11,7 @@
     <string name="setting_theme">Temă</string>
     <string name="theme_light">Alb pur</string>
     <string name="theme_dark">Negru pur</string>
+    <string name="theme_oled">Negru pur (OLED)</string>
     <string name="theme_system">Urmează sistemul</string>
     <string name="setting_language">Limbă</string>
     <string name="language_system">Urmează sistemul</string>
@@ -2047,16 +2048,6 @@
         <item>Squircle</item>
         <item>Cerc</item>
         <item>Superelipsă</item>
-    </string-array>
-    <string-array name="theme_entries">
-        <item>@string/theme_light</item>
-        <item>@string/theme_dark</item>
-        <item>@string/theme_system</item>
-    </string-array>
-    <string-array name="theme_entry_values">
-        <item>light</item>
-        <item>dark</item>
-        <item>system</item>
     </string-array>
     <string-array name="app_language_entries">
         <item>@string/language_system</item>

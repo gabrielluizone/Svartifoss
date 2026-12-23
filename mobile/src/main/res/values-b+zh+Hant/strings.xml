@@ -12,6 +12,7 @@
     <string name="setting_theme">主題</string>
     <string name="theme_light">純淨白</string>
     <string name="theme_dark">純黑</string>
+    <string name="theme_oled">純黑 (OLED)</string>
     <string name="theme_system">跟隨系統</string>
     <string name="setting_language">語言</string>
     <string name="language_system">跟隨系統</string>
@@ -1834,16 +1835,6 @@
         <item>hidden</item>
     </string-array>
 
-    <string-array name="theme_entries">
-        <item>@string/theme_light</item>
-        <item>@string/theme_dark</item>
-        <item>@string/theme_system</item>
-    </string-array>
-    <string-array name="theme_entry_values">
-        <item>light</item>
-        <item>dark</item>
-        <item>system</item>
-    </string-array>
 
     <!-- Only languages the app is actually translated into. Must stay in step with
          AppLocales.SUPPORTED and the values-<code> resource folders. -->

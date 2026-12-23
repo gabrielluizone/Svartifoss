@@ -12,6 +12,7 @@
     <string name="setting_theme">Tema</string>
     <string name="theme_light">Putih Jelas</string>
     <string name="theme_dark">Hitam Pekat</string>
+    <string name="theme_oled">Hitam pekat (OLED)</string>
     <string name="theme_system">Ikut Sistem</string>
     <string name="setting_language">Bahasa</string>
     <string name="language_system">Ikut Sistem</string>
@@ -1834,16 +1835,6 @@
         <item>hidden</item>
     </string-array>
 
-    <string-array name="theme_entries">
-        <item>@string/theme_light</item>
-        <item>@string/theme_dark</item>
-        <item>@string/theme_system</item>
-    </string-array>
-    <string-array name="theme_entry_values">
-        <item>light</item>
-        <item>dark</item>
-        <item>system</item>
-    </string-array>
 
     <!-- Only languages the app is actually translated into. Must stay in step with
          AppLocales.SUPPORTED and the values-<code> resource folders. -->

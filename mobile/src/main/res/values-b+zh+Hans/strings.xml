@@ -11,6 +11,7 @@
     <string name="setting_theme">主题</string>
     <string name="theme_light">纯白</string>
     <string name="theme_dark">纯黑</string>
+    <string name="theme_oled">纯黑 (OLED)</string>
     <string name="theme_system">跟随系统</string>
     <string name="setting_language">语言</string>
     <string name="language_system">跟随系统</string>
@@ -1813,16 +1814,6 @@
         <item>OFF</item>
         <item>SHOW_ICON</item>
         <item>OPEN_APP</item>
-    </string-array>
-    <string-array name="theme_entries">
-        <item>@string/theme_light</item>
-        <item>@string/theme_dark</item>
-        <item>@string/theme_system</item>
-    </string-array>
-    <string-array name="theme_entry_values">
-        <item>light</item>
-        <item>dark</item>
-        <item>system</item>
     </string-array>
     <string-array name="wear_font_entries">
         <item>@string/wear_font_google_sans</item>

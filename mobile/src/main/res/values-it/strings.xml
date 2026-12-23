@@ -11,6 +11,7 @@
     <string name="setting_theme">Tema</string>
     <string name="theme_light">Bianco puro</string>
     <string name="theme_dark">Nero puro</string>
+    <string name="theme_oled">Nero puro (OLED)</string>
     <string name="theme_system">Segui sistema</string>
     <string name="setting_language">Lingua</string>
     <string name="language_system">Segui sistema</string>
@@ -2042,16 +2043,6 @@
         <item>Squircle</item>
         <item>Cerchio</item>
         <item>Superellisse</item>
-    </string-array>
-    <string-array name="theme_entries">
-        <item>@string/theme_light</item>
-        <item>@string/theme_dark</item>
-        <item>@string/theme_system</item>
-    </string-array>
-    <string-array name="theme_entry_values">
-        <item>light</item>
-        <item>dark</item>
-        <item>system</item>
     </string-array>
     <string-array name="app_language_entries">
         <item>@string/language_system</item>

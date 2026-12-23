@@ -3,7 +3,7 @@
     android:id="@+id/setup_root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/lyra_background"
+    android:background="?attr/lyraPageBackground"
     android:orientation="vertical">
 
     <!-- Laid out like the What's new page (activity_whats_new.xml), with one card per step. The music

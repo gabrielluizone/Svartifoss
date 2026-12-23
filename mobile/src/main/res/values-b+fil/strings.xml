@@ -12,6 +12,7 @@
     <string name="setting_theme">Tema</string>
     <string name="theme_light">Malinaw na Puti</string>
     <string name="theme_dark">Purong Itim</string>
+    <string name="theme_oled">Purong itim (OLED)</string>
     <string name="theme_system">Sundin ang System</string>
     <string name="setting_language">Wika</string>
     <string name="language_system">Sundin ang System</string>
@@ -1857,16 +1858,6 @@ Kung nararanasan mo ito, maaari mong i-enable ang opsyong ito para tuluyang i-di
         <item>hidden</item>
     </string-array>
 
-    <string-array name="theme_entries">
-        <item>@string/theme_light</item>
-        <item>@string/theme_dark</item>
-        <item>@string/theme_system</item>
-    </string-array>
-    <string-array name="theme_entry_values">
-        <item>light</item>
-        <item>dark</item>
-        <item>system</item>
-    </string-array>
 
     <!-- Only languages the app is actually translated into. Must stay in step with
          AppLocales.SUPPORTED and the values-<code> resource folders. -->

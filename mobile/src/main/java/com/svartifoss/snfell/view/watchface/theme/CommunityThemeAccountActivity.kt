@@ -15,6 +15,7 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
 import com.google.android.material.button.MaterialButton
 import com.svartifoss.snfell.R
+import com.svartifoss.snfell.view.settings.PhoneTheme
 import com.svartifoss.snfell.view.LyraAccent
 import com.svartifoss.snfell.view.MusicLoadingBarsView
 import com.svartifoss.snfell.view.applyLyraDialogStyling
@@ -348,7 +349,7 @@ class CommunityThemeAccountActivity : AppCompatActivity() {
         val accent = LyraAccent.resolve(this)
         val accentOnBackground = LyraAccent.contrastSafe(
                 accent,
-                getColor(R.color.lyra_background),
+                PhoneTheme.background(this),
                 minimumContrast = 3.0)
         val accentOnSurface = LyraAccent.contrastSafe(
                 accent,

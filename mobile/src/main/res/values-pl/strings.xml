@@ -12,6 +12,7 @@
     <string name="setting_theme">Motyw</string>
     <string name="theme_light">Czysta biel</string>
     <string name="theme_dark">Głęboka czerń</string>
+    <string name="theme_oled">Czysta czerń (OLED)</string>
     <string name="theme_system">Zgodnie z systemem</string>
     <string name="setting_language">Język</string>
     <string name="language_system">Zgodnie z systemem</string>
@@ -1840,16 +1841,6 @@
         <item>hidden</item>
     </string-array>
 
-    <string-array name="theme_entries">
-        <item>@string/theme_light</item>
-        <item>@string/theme_dark</item>
-        <item>@string/theme_system</item>
-    </string-array>
-    <string-array name="theme_entry_values">
-        <item>light</item>
-        <item>dark</item>
-        <item>system</item>
-    </string-array>
 
     <!-- Only languages the app is actually translated into. Must stay in step with
          AppLocales.SUPPORTED and the values-<code> resource folders. -->

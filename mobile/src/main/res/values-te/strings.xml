@@ -459,6 +459,7 @@
     <string name="setting_theme">థీమ్</string>
     <string name="theme_light">స్పష్టమైన తెలుపు</string>
     <string name="theme_dark">పూర్తి నలుపు</string>
+    <string name="theme_oled">పూర్తి నలుపు (OLED)</string>
     <string name="theme_system">సిస్టమ్‌ను అనుసరించు</string>
     <string name="setting_language">భాష</string>
     <string name="language_system">సిస్టమ్‌ను అనుసరించు</string>
@@ -1915,11 +1916,6 @@
         <item>ఎంబర్ గ్లో</item>
         <item>Eclipse AMOLED నలుపు</item>
         <item>దాచినది (పూర్తి నలుపు)</item>
-    </string-array>
-    <string-array name="theme_entries">
-        <item>@string/theme_light</item>
-        <item>@string/theme_dark</item>
-        <item>@string/theme_system</item>
     </string-array>
     <string-array name="auto_start_modes_keys">
         <item>OFF</item>

@@ -12,6 +12,7 @@
     <string name="setting_theme">Тема</string>
     <string name="theme_light">Чисто бела</string>
     <string name="theme_dark">Потпуно црна</string>
+    <string name="theme_oled">Чиста црна (OLED)</string>
     <string name="theme_system">Прати систем</string>
     <string name="setting_language">Језик</string>
     <string name="language_system">Прати систем</string>
@@ -1838,16 +1839,6 @@
         <item>hidden</item>
     </string-array>
 
-    <string-array name="theme_entries">
-        <item>@string/theme_light</item>
-        <item>@string/theme_dark</item>
-        <item>@string/theme_system</item>
-    </string-array>
-    <string-array name="theme_entry_values">
-        <item>light</item>
-        <item>dark</item>
-        <item>system</item>
-    </string-array>
 
     <!-- Only languages the app is actually translated into. Must stay in step with
          AppLocales.SUPPORTED and the values-<code> resource folders. -->

@@ -18,6 +18,7 @@ import androidx.fragment.app.FragmentManager
 import androidx.recyclerview.widget.RecyclerView
 import com.svartifoss.snfell.NotificationService
 import com.svartifoss.snfell.R
+import com.svartifoss.snfell.view.settings.PhoneTheme
 import com.svartifoss.snfell.music.QueueArtworkResolver
 import com.svartifoss.snfell.common.CommPaths
 import com.svartifoss.snfell.common.MiscPreferences
@@ -311,7 +312,7 @@ class MainActivity : WearCompanionPhoneActivity(),
         // theme's colorPrimaryDark (lyra_sage_dark, green). Opaque status bars used to hide it, but
         // targetSdk 35 forces edge-to-edge on Android 15 (statusBarColor is ignored), exposing the
         // green scrim. Match it to the app background so the status-bar area reads as one surface.
-        binding.drawerLayout.setStatusBarBackground(R.color.lyra_background)
+        binding.drawerLayout.setStatusBarBackgroundColor(PhoneTheme.background(this))
 
         setSupportActionBar(binding.toolbar)
         supportActionBar?.setDisplayShowTitleEnabled(true)
@@ -583,18 +584,9 @@ class MainActivity : WearCompanionPhoneActivity(),
         if (visible) startProgressUpdates() else stopProgressUpdates()
     }
 
-    private fun isDarkThemeActive(): Boolean {
-        val prefs = PreferenceManager.getDefaultSharedPreferences(this)
-        val theme = prefs.getString("app_theme", "system")
-        return when (theme) {
-            "dark" -> true
-            "light" -> false
-            else -> {
-                val nightMode = resources.configuration.uiMode and android.content.res.Configuration.UI_MODE_NIGHT_MASK
-                nightMode == android.content.res.Configuration.UI_MODE_NIGHT_YES
-            }
-        }
-    }
+    private fun isDarkThemeActive(): Boolean =
+            resources.configuration.uiMode and android.content.res.Configuration.UI_MODE_NIGHT_MASK ==
+                    android.content.res.Configuration.UI_MODE_NIGHT_YES
 
     private fun adjustColorForContrast(color: Int, isDarkTheme: Boolean): Int {
         val hsl = FloatArray(3)
@@ -946,7 +938,7 @@ class MainActivity : WearCompanionPhoneActivity(),
 
         // Fix status bar color: ensure dialog window background matches app theme
         dialog.window?.apply {
-            val bgColor = ContextCompat.getColor(this@MainActivity, R.color.lyra_background)
+            val bgColor = PhoneTheme.background(this@MainActivity)
             setBackgroundDrawable(android.graphics.drawable.ColorDrawable(android.graphics.Color.TRANSPARENT))
             statusBarColor = bgColor
         }
@@ -1265,7 +1257,7 @@ class MainActivity : WearCompanionPhoneActivity(),
     fun currentAccentTextColor(): Int = accentTextColor(currentAccentColor())
 
     private fun accentTextColor(accent: Int): Int = LyraAccent.contrastSafe(
-            accent, ContextCompat.getColor(this, R.color.lyra_background), minimumContrast = 4.5)
+            accent, PhoneTheme.background(this), minimumContrast = 4.5)
 
     private fun applyAccentColorToViewTree(view: View, color: Int) {
         // Complex controls with stateful foreground/background pairs must recolor themselves as a

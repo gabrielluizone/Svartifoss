@@ -12,6 +12,7 @@
     <string name="setting_theme">Tema</string>
     <string name="theme_light">Klart hvitt</string>
     <string name="theme_dark">Bare svart</string>
+    <string name="theme_oled">Helsvart (OLED)</string>
     <string name="theme_system">Følg systemet</string>
     <string name="setting_language">Språk</string>
     <string name="language_system">Følg systemet</string>
@@ -1857,16 +1858,6 @@ Hvis du opplever dette, kan du aktivere dette alternativet for å deaktivere dob
         <item>hidden</item>
     </string-array>
 
-    <string-array name="theme_entries">
-        <item>@string/theme_light</item>
-        <item>@string/theme_dark</item>
-        <item>@string/theme_system</item>
-    </string-array>
-    <string-array name="theme_entry_values">
-        <item>light</item>
-        <item>dark</item>
-        <item>system</item>
-    </string-array>
 
     <!-- Only languages the app is actually translated into. Must stay in step with
          AppLocales.SUPPORTED and the values-<code> resource folders. -->

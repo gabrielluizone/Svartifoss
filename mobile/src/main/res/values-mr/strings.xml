@@ -459,6 +459,7 @@
     <string name="setting_theme">थीम</string>
     <string name="theme_light">स्वच्छ पांढरा</string>
     <string name="theme_dark">फक्त काळा</string>
+    <string name="theme_oled">पूर्ण काळा (OLED)</string>
     <string name="theme_system">सिस्टमचे अनुसरण करा</string>
     <string name="setting_language">भाषा</string>
     <string name="language_system">सिस्टमचे अनुसरण करा</string>
@@ -1915,11 +1916,6 @@
         <item>निखारा चमक</item>
         <item>Eclipse AMOLED काळा</item>
         <item>लपविलेले (पूर्ण काळे)</item>
-    </string-array>
-    <string-array name="theme_entries">
-        <item>@string/theme_light</item>
-        <item>@string/theme_dark</item>
-        <item>@string/theme_system</item>
     </string-array>
     <string-array name="auto_start_modes_keys">
         <item>OFF</item>

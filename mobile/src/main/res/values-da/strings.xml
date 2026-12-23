@@ -12,6 +12,7 @@
     <string name="setting_theme">Tema</string>
     <string name="theme_light">Klar hvid</string>
     <string name="theme_dark">Helt sort</string>
+    <string name="theme_oled">Helt sort (OLED)</string>
     <string name="theme_system">Følg systemet</string>
     <string name="setting_language">Sprog</string>
     <string name="language_system">Følg systemet</string>
@@ -1836,16 +1837,6 @@
         <item>hidden</item>
     </string-array>
 
-    <string-array name="theme_entries">
-        <item>@string/theme_light</item>
-        <item>@string/theme_dark</item>
-        <item>@string/theme_system</item>
-    </string-array>
-    <string-array name="theme_entry_values">
-        <item>light</item>
-        <item>dark</item>
-        <item>system</item>
-    </string-array>
 
     <!-- Only languages the app is actually translated into. Must stay in step with
          AppLocales.SUPPORTED and the values-<code> resource folders. -->

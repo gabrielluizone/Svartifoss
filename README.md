@@ -199,6 +199,8 @@ When nothing is playing, configure a button to **resume the last app**, open pla
 
 ## Design it on your phone
 
+Choose **Settings → General → Theme → Pure Black (OLED)** for a black phone background. **Just Black** keeps the original dark gray. The phone theme leaves your watch face unchanged.
+
 The **Watch** tab places a live preview above the appearance editor. Adjust the player, artwork, colors, text, controls or always-on display and see the result as you edit, using the current track or sample content. Watch-facing settings sync to the paired watch.
 
 Save a look in **My themes**. Apply, duplicate, rename or delete profiles independently, and keep different appearances for different layouts. Combine typography, artwork treatments and color choices to make the result personal.

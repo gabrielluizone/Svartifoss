@@ -11,7 +11,7 @@
     android:id="@+id/watch_preview_fullscreen_root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/lyra_background"
+    android:background="?attr/lyraPageBackground"
     android:clickable="true"
     android:focusable="true">
 

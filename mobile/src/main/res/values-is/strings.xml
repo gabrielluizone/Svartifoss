@@ -12,6 +12,7 @@
     <string name="setting_theme">Þema</string>
     <string name="theme_light">Skýrhvítt</string>
     <string name="theme_dark">Alsvart</string>
+    <string name="theme_oled">Alsvart (OLED)</string>
     <string name="theme_system">Fylgja kerfi</string>
     <string name="setting_language">Tungumál</string>
     <string name="language_system">Fylgja kerfi</string>
@@ -1797,16 +1798,6 @@
         <item>hidden</item>
     </string-array>
 
-    <string-array name="theme_entries">
-        <item>@string/theme_light</item>
-        <item>@string/theme_dark</item>
-        <item>@string/theme_system</item>
-    </string-array>
-    <string-array name="theme_entry_values">
-        <item>light</item>
-        <item>dark</item>
-        <item>system</item>
-    </string-array>
 
     <string-array name="app_language_entries">
         <item>@string/language_system</item>

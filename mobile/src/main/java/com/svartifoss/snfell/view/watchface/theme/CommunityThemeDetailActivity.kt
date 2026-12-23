@@ -33,6 +33,7 @@ import com.google.android.material.button.MaterialButtonToggleGroup
 import com.google.android.material.card.MaterialCardView
 import com.google.android.material.imageview.ShapeableImageView
 import com.svartifoss.snfell.R
+import com.svartifoss.snfell.view.settings.PhoneTheme
 import com.svartifoss.snfell.common.CommunityThemeScreenshots
 import com.svartifoss.snfell.common.R as commonR
 import com.svartifoss.snfell.common.SampledBitmaps
@@ -729,7 +730,7 @@ class CommunityThemeDetailActivity : AppCompatActivity() {
         val accent = LyraAccent.resolve(this)
         val onAccent = LyraAccent.foregroundFor(accent)
         val surface = getColor(R.color.lyra_surface)
-        val background = getColor(R.color.lyra_background)
+        val background = PhoneTheme.background(this)
         val accentText = LyraAccent.contrastSafe(
                 accent,
                 surface,

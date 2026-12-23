@@ -12,6 +12,7 @@
     <string name="setting_theme">थीम</string>
     <string name="theme_light">स्पष्ट सफ़ेद</string>
     <string name="theme_dark">पूरी तरह काला</string>
+    <string name="theme_oled">शुद्ध काला (OLED)</string>
     <string name="theme_system">सिस्टम के अनुसार</string>
     <string name="setting_language">भाषा</string>
     <string name="language_system">सिस्टम के अनुसार</string>
@@ -1857,16 +1858,6 @@ Svartifoss कभी भी आपके नोटिफ़िकेशन क�
         <item>hidden</item>
     </string-array>
 
-    <string-array name="theme_entries">
-        <item>@string/theme_light</item>
-        <item>@string/theme_dark</item>
-        <item>@string/theme_system</item>
-    </string-array>
-    <string-array name="theme_entry_values">
-        <item>light</item>
-        <item>dark</item>
-        <item>system</item>
-    </string-array>
 
     <!-- Only languages the app is actually translated into. Must stay in step with
          AppLocales.SUPPORTED and the values-<code> resource folders. -->

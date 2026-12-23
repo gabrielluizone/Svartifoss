@@ -9,6 +9,7 @@ import androidx.core.content.ContextCompat
 import androidx.core.graphics.ColorUtils
 import androidx.preference.PreferenceManager
 import com.svartifoss.snfell.R
+import com.svartifoss.snfell.view.settings.PhoneTheme
 import com.svartifoss.snfell.common.color.Legibility
 import kotlin.math.pow
 import kotlin.math.roundToInt
@@ -77,7 +78,7 @@ object LyraAccent {
 
     /** Keeps an album-derived mark legible on the app background at the non-text 3:1 threshold. */
     fun contrastSafe(context: Context, rawAccent: Int): Int {
-        val background = ContextCompat.getColor(context, R.color.lyra_background)
+        val background = PhoneTheme.background(context)
         return contrastSafe(rawAccent, background, minimumContrast = 3.0)
     }
 

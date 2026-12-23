@@ -13,6 +13,7 @@
     <string name="setting_theme">Tema</string>
     <string name="theme_light">Branco Puro</string>
     <string name="theme_dark">Preto Absoluto</string>
+    <string name="theme_oled">Preto puro (OLED)</string>
     <string name="theme_system">Seguir sistema</string>
     <string name="setting_language">Idioma</string>
     <string name="language_system">Seguir sistema</string>
@@ -2325,16 +2326,6 @@
         <item>Iniciais Maiúsculas</item>
     </string-array>
 
-    <string-array name="theme_entries">
-        <item>@string/theme_light</item>
-        <item>@string/theme_dark</item>
-        <item>@string/theme_system</item>
-    </string-array>
-    <string-array name="theme_entry_values">
-        <item>light</item>
-        <item>dark</item>
-        <item>system</item>
-    </string-array>
 
     <string-array name="app_language_entries">
         <item>@string/language_system</item>

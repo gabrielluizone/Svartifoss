@@ -31,6 +31,7 @@ import com.google.android.material.switchmaterial.SwitchMaterial
 import com.google.android.material.textfield.TextInputEditText
 import com.google.android.material.textfield.TextInputLayout
 import com.svartifoss.snfell.R
+import com.svartifoss.snfell.view.settings.PhoneTheme
 import com.svartifoss.snfell.common.CommunityThemeScreenshots
 import com.svartifoss.snfell.view.LyraAccent
 import com.svartifoss.snfell.view.MusicLoadingBarsView
@@ -188,7 +189,7 @@ class SubmitCommunityThemeActivity : AppCompatActivity() {
     private fun applyRuntimeAccent() {
         if (!::submitButton.isInitialized) return
         val accent = LyraAccent.resolve(this)
-        val background = getColor(R.color.lyra_background)
+        val background = PhoneTheme.background(this)
         val accentOnBackground = LyraAccent.contrastSafe(
                 accent,
                 background,
