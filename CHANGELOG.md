@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Added
+
+- **Switch between the players open on your phone.** The new Switch player action lists them on the watch with what each one is playing or has paused, for example a podcast waiting behind the music. Pick one and the watch controls it. Nothing starts or stops until you press play. Tapping the song's name in the quick panel opens the same list. New installs have it in the actions menu, and you can add it to any button.
+
 ### Changed
 
 - **New installs open on Expressive.** The first screen on the watch now shows play and pause, the track buttons, the progress ring and three quick buttons. It used to be Studio with its controls hidden. Taps also vibrate from the start.

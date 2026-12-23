@@ -18,7 +18,7 @@ The goal of 5.0 is optimization and delivery to the person who installs the app:
 | Battery | Do the visibility message, the compact preference sync and the smaller fixes. Measuring first was offered and not chosen. |
 | Fonts on the watch | Keep about 12 families; the phone sends any other family in use. |
 | Modernization | Out of scope for 5.0: kapt to KSP, moving `wearutils` to Kotlin, one shared face renderer. |
-| New layouts and options | Frozen until 5.0. There are 24 layouts and about 300 settings already. |
+| New layouts and options | Frozen until 5.0. There are 24 layouts and about 300 settings already. The features in group G are the exception, each with as few new options as it can have. |
 
 ## Rules while 5.0 is in progress
 
@@ -83,6 +83,20 @@ Order is by what the person installing the app gains, then by risk.
 | E1 | "Check my music apps" screen (`streaming-app-interop.md`, 6.5) | done, not seen on a phone |
 | E2 | Double pinch redesign: where it listens, when it listens, and a new calibrated detector (`ticwatch-double-pinch.md`) | done (2026-12-22), tuned on one recorded wrist: repeats, the guard after the screen turns on, the arm-down option, and a second gesture with the arm (twist or hammer) with three sensitivity levels. In a first use on the watch, 16 of 16 recognised twists reached the phone, 0.05 to 2.5 s later. Not measured, to watch during daily use: walking, other wrists, a pinch with the wrist held in the air, and the battery cost |
 | E3 | Watch target API 36, with an ambient variant for every screen that stays visible | waiting for a Wear OS 6 watch or emulator: the change in behaviour exists only there, and the test watch runs Wear OS 4 |
+
+### G. New features
+
+Chosen by the owner on 2026-12-22. The theme is a watch that knows what is playing and what its wearer is doing. Not in 5.0 unless time is left: marking a moment, a weekly summary, and choosing the audio output on the watch.
+
+| # | Work | Status |
+| --- | --- | --- |
+| G1 | Controls by kind of content (music, podcast or audiobook, video), detected and corrected per app | open |
+| G2 | Continue where you left off in long content, with the speed remembered per app | open |
+| G3 | Switch between the players open on the phone (`music/PlayerChoice.kt`) | done, not seen on a device |
+| G4 | Associate the watch as a companion device, so commands reach a locked phone (`streaming-app-interop.md`, 6.1) | open |
+| G5 | Pause when the watch comes off the wrist, and stop listening for gestures while it is off | open |
+| G6 | The sleep timer lowers the volume before it pauses, then an option to pause on falling asleep | open |
+| G7 | Hold a button to move through the track | open |
 
 ### F. Before the launch
 
