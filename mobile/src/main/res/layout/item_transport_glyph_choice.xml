@@ -19,7 +19,7 @@
         android:layout_height="32dp"
         android:importantForAccessibility="no" />
 
-    <TextView
+    <com.svartifoss.snfell.view.CenteredLabel
         android:id="@+id/choice_title"
         android:layout_width="0dp"
         android:layout_height="wrap_content"

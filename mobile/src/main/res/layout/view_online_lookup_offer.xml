@@ -28,7 +28,7 @@
             android:contentDescription="@null"
             android:src="@drawable/ic_cloud_download" />
 
-        <TextView
+        <com.svartifoss.snfell.view.CenteredLabel
             android:id="@+id/online_lookup_title"
             android:layout_width="0dp"
             android:layout_height="wrap_content"

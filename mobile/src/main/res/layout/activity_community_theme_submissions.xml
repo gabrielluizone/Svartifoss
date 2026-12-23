@@ -26,7 +26,7 @@
             android:src="@drawable/ic_arrow_left"
             app:tint="@color/lyra_on_surface" />
 
-        <TextView
+        <com.svartifoss.snfell.view.CenteredLabel
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginStart="4dp"

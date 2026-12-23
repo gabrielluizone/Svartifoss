@@ -150,7 +150,7 @@
                         android:src="@drawable/ic_phone"
                         app:tint="@color/lyra_text_secondary" />
 
-                    <TextView
+                    <com.svartifoss.snfell.view.CenteredLabel
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="14dp"
@@ -161,7 +161,7 @@
                         android:textColor="?android:attr/textColorPrimary"
                         android:textSize="15sp" />
 
-                    <TextView
+                    <com.svartifoss.snfell.view.CenteredLabel
                         android:id="@+id/text_phone_version"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
@@ -196,7 +196,7 @@
                         android:src="@drawable/ic_watch"
                         app:tint="@color/lyra_text_secondary" />
 
-                    <TextView
+                    <com.svartifoss.snfell.view.CenteredLabel
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="14dp"
@@ -207,7 +207,7 @@
                         android:textColor="?android:attr/textColorPrimary"
                         android:textSize="15sp" />
 
-                    <TextView
+                    <com.svartifoss.snfell.view.CenteredLabel
                         android:id="@+id/text_watch_version"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"

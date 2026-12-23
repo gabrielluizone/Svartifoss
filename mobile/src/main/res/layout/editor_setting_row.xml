@@ -46,7 +46,7 @@
     </com.svartifoss.snfell.view.CenteredTextBlock>
 
     <!-- Allow long translated values to wrap without displacing the trailing control. -->
-    <TextView
+    <com.svartifoss.snfell.view.CenteredLabel
         style="@style/LyraRowText"
         android:id="@+id/editor_row_value"
         android:layout_width="wrap_content"

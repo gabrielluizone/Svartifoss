@@ -88,7 +88,7 @@
                         android:layout_height="16dp"
                         android:contentDescription="@null" />
 
-                    <TextView
+                    <com.svartifoss.snfell.view.CenteredLabel
                         android:id="@+id/queue_window_source_name"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"

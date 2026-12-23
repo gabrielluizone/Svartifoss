@@ -30,7 +30,7 @@
             android:tint="@color/lyra_on_surface"
             tools:ignore="UseAppTint" />
 
-        <TextView
+        <com.svartifoss.snfell.view.CenteredLabel
             android:id="@+id/page_title"
             android:layout_width="0dp"
             android:layout_height="wrap_content"

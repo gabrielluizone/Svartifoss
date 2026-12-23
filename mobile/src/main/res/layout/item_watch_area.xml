@@ -20,7 +20,7 @@
         android:importantForAccessibility="no"
         tools:src="@drawable/ic_palette" />
 
-    <TextView
+    <com.svartifoss.snfell.view.CenteredLabel
         android:id="@+id/watch_area_title"
         style="@style/LyraRowText"
         android:layout_width="0dp"
@@ -43,7 +43,7 @@
         android:layout_marginEnd="6dp"
         android:layout_weight="1">
 
-        <TextView
+        <com.svartifoss.snfell.view.CenteredLabel
             android:id="@+id/watch_area_value"
             style="@style/LyraRowText"
             android:layout_width="wrap_content"
