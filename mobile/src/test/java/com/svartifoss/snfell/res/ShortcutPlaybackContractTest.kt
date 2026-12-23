@@ -94,17 +94,23 @@ class ShortcutPlaybackContractTest {
     }
 
     /**
-     * The receiver that lets `adb` stand in for a watch exists in debug builds only, and only the
-     * shell may send to it.
+     * The receivers that let `adb` drive the app - one stands in for a watch - exist in debug
+     * builds only, and only the shell may send to them.
      */
     @Test
-    fun theSimulatedWatchCommandReceiverIsDebugOnlyAndShellOnly() {
-        val name = "SimulatedWatchCommandReceiver"
+    fun theDebugReceiversAreDebugOnlyAndShellOnly() {
         val debugManifest = repoFile("mobile/src/debug/AndroidManifest.xml").readText()
-        val declaration = Regex("<receiver(.*?)/>", RegexOption.DOT_MATCHES_ALL).findAll(debugManifest)
-                .map { it.groupValues[1] }.firstOrNull { it.contains(name) }
-        if (declaration == null) fail("$name is not declared in the debug manifest")
-        assertTrue(declaration!!.contains("android:permission=\"android.permission.DUMP\""))
+        val receivers = Regex("<receiver(.*?)/>", RegexOption.DOT_MATCHES_ALL).findAll(debugManifest)
+                .map { it.groupValues[1] }
+                .associateBy { it.substringAfter("android:name=\"").substringBefore('"').substringAfterLast('.') }
+        assertTrue("SimulatedWatchCommandReceiver is not declared in the debug manifest",
+                "SimulatedWatchCommandReceiver" in receivers)
+        receivers.forEach { (name, declaration) -> assertShellOnlyAndDebugOnly(name, declaration) }
+    }
+
+    private fun assertShellOnlyAndDebugOnly(name: String, declaration: String) {
+        assertTrue("$name is open to every app",
+                declaration.contains("android:permission=\"android.permission.DUMP\""))
 
         listOf("main", "play", "github", "playRelease").forEach { sourceSet ->
             val manifest = File(repoFile("mobile/src/main/AndroidManifest.xml").parentFile.parentFile,

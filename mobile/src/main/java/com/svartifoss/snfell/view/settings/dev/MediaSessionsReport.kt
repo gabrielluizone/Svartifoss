@@ -8,7 +8,9 @@ import android.media.session.MediaSessionManager
 import android.media.session.PlaybackState
 import com.svartifoss.snfell.NotificationService
 import com.svartifoss.snfell.R
+import com.svartifoss.snfell.music.ContentKind
 import com.svartifoss.snfell.music.MediaBrowserSearch
+import com.svartifoss.snfell.music.SessionContent
 import com.svartifoss.snfell.music.StreamingContentType
 import com.svartifoss.snfell.music.StreamingService
 import com.svartifoss.snfell.music.VisibleLaunchIntents
@@ -102,6 +104,8 @@ internal fun buildMediaSessionsReport(context: Context): String {
             val title = metadata?.getString(android.media.MediaMetadata.METADATA_KEY_TITLE)
             val artist = metadata?.getString(android.media.MediaMetadata.METADATA_KEY_ARTIST)
             appendLine("  Metadata: ${if (title != null || artist != null) "\"$title\" - \"$artist\"" else "(none)"}")
+            appendLine("  Metadata fields: " + metadata?.keySet().orEmpty()
+                    .map { it.removePrefix("android.media.metadata.") }.sorted().joinToString())
 
             val queue = controller.queue
             appendLine("  Queue: " + when {
@@ -111,6 +115,9 @@ internal fun buildMediaSessionsReport(context: Context): String {
             })
 
             val playbackInfo = controller.playbackInfo
+            val signs = SessionContent(context).signsOf(
+                    controller.packageName, metadata, state, playbackInfo, live = false)
+            appendLine("  Previous and next: ${ContentKind.of(signs)}, from $signs")
             val volumeControl = when (playbackInfo.volumeControl) {
                 android.media.VolumeProvider.VOLUME_CONTROL_FIXED -> "FIXED"
                 android.media.VolumeProvider.VOLUME_CONTROL_RELATIVE -> "RELATIVE"
