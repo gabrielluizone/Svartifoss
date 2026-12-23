@@ -177,6 +177,7 @@ import com.svartifoss.snfell.common.RoundScreenText
 import com.svartifoss.snfell.common.TextBlockPlacementSupport
 import com.svartifoss.snfell.common.TextBlockPosition
 import com.svartifoss.snfell.common.ThemeAppearance
+import com.svartifoss.snfell.common.PlaybackPositionEstimate
 import com.svartifoss.snfell.common.TitleTextMode
 import com.svartifoss.snfell.common.resolveAodArtwork
 import com.svartifoss.snfell.common.resolveAlbumArtFilter
@@ -723,7 +724,7 @@ class MainActivity : WearCompanionWatchActivity(),
     private var lastPaletteAccentSource: AlbumAccentSource? = null
     private var lastKnownDurationMs: Long = 0L
     private var lastKnownPositionMs: Long = 0L
-    private var pendingRotarySeekFraction: Float? = null
+    private var pendingSeekFraction: Float? = null
     private var latestAlbumArt: Bitmap? = null
     private var latestSourceIcon: Bitmap? = null
     private var latestSourceIconTemplate = false
@@ -985,6 +986,18 @@ class MainActivity : WearCompanionWatchActivity(),
             buzz()
             if (!viewModel.executeAction(ButtonInfo(false, ScreenQuadrant.RIGHT, GESTURE_SINGLE_TAP))) {
                 viewModel.skipNext()
+            }
+        }
+
+        override fun onSkipPreviousHold() {
+            if (!holdTrackButton(ScreenQuadrant.LEFT, StandardActions.ACTION_SKIP_TO_PREV)) {
+                onSkipPreviousTap()
+            }
+        }
+
+        override fun onSkipNextHold() {
+            if (!holdTrackButton(ScreenQuadrant.RIGHT, StandardActions.ACTION_SKIP_TO_NEXT)) {
+                onSkipNextTap()
             }
         }
 
@@ -1587,6 +1600,10 @@ class MainActivity : WearCompanionWatchActivity(),
 
     override fun onWindowFocusChanged(hasFocus: Boolean) {
         super.onWindowFocusChanged(hasFocus)
+        if (!hasFocus) {
+            buttonIsDown = false
+            endHeldSeek()
+        }
 
         // onStop will trigger when screen turns off (But app stays in foreground)
         // and thus disable data transmission
@@ -3583,7 +3600,8 @@ class MainActivity : WearCompanionWatchActivity(),
             binding.fourWayTouch.enabledDoubleTaps[i] =
                     config.isActionActive(ButtonInfo(false, i, GESTURE_DOUBLE_TAP))
             binding.fourWayTouch.enabledLongTaps[i] =
-                    config.isActionActive(ButtonInfo(false, i, GESTURE_LONG_TAP))
+                    config.isActionActive(ButtonInfo(false, i, GESTURE_LONG_TAP)) ||
+                            holdDirection(config, ButtonInfo(false, i, GESTURE_SINGLE_TAP)) != 0
         }
 
         with(stemButtonsManager) {
@@ -3591,7 +3609,8 @@ class MainActivity : WearCompanionWatchActivity(),
                 enabledDoublePressActions[button] =
                         config.isActionActive(ButtonInfo(true, button, GESTURE_DOUBLE_TAP))
                 enabledLongPressActions[button] =
-                        config.isActionActive(ButtonInfo(true, button, GESTURE_LONG_TAP))
+                        config.isActionActive(ButtonInfo(true, button, GESTURE_LONG_TAP)) ||
+                                holdDirection(config, ButtonInfo(true, button, GESTURE_SINGLE_TAP)) != 0
             }
         }
 
@@ -4286,10 +4305,13 @@ class MainActivity : WearCompanionWatchActivity(),
 
     /** Shared by the View row and the buttons hosted inside a Compose face. */
     private fun performMiniButton(slot: Int, longPress: Boolean): Boolean {
-        val gesture = if (longPress) GESTURE_LONG_TAP else GESTURE_SINGLE_TAP
-        if (!viewModel.executeAction(ButtonInfo(false, slot, gesture))) return false
-        buzz()
-        return true
+        val done = if (longPress) {
+            hold(ButtonInfo(false, slot, GESTURE_LONG_TAP))
+        } else {
+            viewModel.executeAction(ButtonInfo(false, slot, GESTURE_SINGLE_TAP))
+        }
+        if (done) buzz()
+        return done
     }
 
     /** Shows each configured mini-button slot with its action's icon and hides the rest; the
@@ -6046,11 +6068,11 @@ class MainActivity : WearCompanionWatchActivity(),
     }
 
     private val playbackPositionObserver = Observer<PlaybackPosition?> { position ->
-        // Mid-rotary-scrub the ring shows the pending seek target - don't let the live position
-        // ticker yank it back to the playing position between crown detents. The commit runnable
-        // clears the pending fraction and seekTo() re-anchors the position, so ticks resume from
-        // the scrubbed point right after.
-        if (pendingRotarySeekFraction != null) {
+        // While the crown or a held button moves through the track, the ring shows the pending seek
+        // target - don't let the live position ticker yank it back to the playing position. The
+        // commit runnable clears the pending fraction and seekTo() re-anchors the position, so
+        // ticks resume from the scrubbed point right after.
+        if (pendingSeekFraction != null) {
             return@Observer
         }
 
@@ -6350,7 +6372,14 @@ class MainActivity : WearCompanionWatchActivity(),
             buzz()
         }
 
-        viewModel.executeAction(ButtonInfo(true, buttonKeyCode, gesture))
+        val button = ButtonInfo(true, buttonKeyCode, gesture)
+        if (gesture == GESTURE_LONG_TAP) {
+            // The press was held back to see whether it was one. With nothing to move through it
+            // is still a press.
+            hold(button) || viewModel.executeAction(ButtonInfo(true, buttonKeyCode, GESTURE_SINGLE_TAP))
+        } else {
+            viewModel.executeAction(button)
+        }
     }
 
     val backButtonOverrideCallback = object : OnBackPressedCallback(false) {
@@ -7174,6 +7203,7 @@ class MainActivity : WearCompanionWatchActivity(),
     private val ambientCallback = object : AmbientLifecycleObserver.AmbientLifecycleCallback {
                 override fun onEnterAmbient(ambientDetails: AmbientLifecycleObserver.AmbientDetails) {
                     clearCenterGuide.run()
+                    endHeldSeek()
                     // Own ambient flag, set before anything else runs. AmbientLifecycleObserver's
                     // isAmbient is not reliably true yet inside this callback on every watch, which
                     // let the Classic source icon survive into AOD (accent-tinted, far from the
@@ -7503,7 +7533,7 @@ class MainActivity : WearCompanionWatchActivity(),
                 // position between detents, so using the bar as the base made each turn snap
                 // back and fight the ticker (the bug only showed during playback - paused had
                 // no ticks). The observer below also holds ticker writes off mid-scrub.
-                val base = pendingRotarySeekFraction ?: binding.seekBar.progress
+                val base = pendingSeekFraction ?: binding.seekBar.progress
                 val newFraction = (base + delta * 0.0011f * multipler).coerceIn(0f, 1f)
                 binding.seekBar.progress = newFraction
                 showSeekOverlay(newFraction)
@@ -7531,6 +7561,7 @@ class MainActivity : WearCompanionWatchActivity(),
             return super.onKeyDown(keyCode, event)
         }
 
+        buttonIsDown = true
         if (stemButtonsManager.onKeyDown(keyCode, event)) {
             return true
         }
@@ -7547,6 +7578,8 @@ class MainActivity : WearCompanionWatchActivity(),
             return super.onKeyUp(keyCode, event)
         }
 
+        buttonIsDown = false
+        endHeldSeek()
         if (stemButtonsManager.onKeyUp(keyCode)) {
             return true
         }
@@ -9592,11 +9625,11 @@ class MainActivity : WearCompanionWatchActivity(),
     private fun underlineDrawable(color: Int, thicknessPx: Int): LayerDrawable =
             PanelReadout.underlineDrawable(color, thicknessPx)
 
-    private val rotarySeekCommitRunnable = Runnable {
+    private val seekCommitRunnable = Runnable {
         // Clear the pending fraction *before* seeking: seekTo() posts the re-anchored position
         // synchronously, and the observer ignores position updates while a scrub is pending.
-        val fraction = pendingRotarySeekFraction
-        pendingRotarySeekFraction = null
+        val fraction = pendingSeekFraction
+        pendingSeekFraction = null
         fraction?.let { viewModel.seekTo(it) }
     }
 
@@ -9605,9 +9638,90 @@ class MainActivity : WearCompanionWatchActivity(),
      * actual seek to the phone once the crown settles, to avoid flooding the Data Layer.
      */
     private fun scheduleRotarySeekCommit(fraction: Float) {
-        pendingRotarySeekFraction = fraction
-        handler.removeCallbacks(rotarySeekCommitRunnable)
-        handler.postDelayed(rotarySeekCommitRunnable, ROTARY_SEEK_COMMIT_DELAY_MS)
+        pendingSeekFraction = fraction
+        handler.removeCallbacks(seekCommitRunnable)
+        handler.postDelayed(seekCommitRunnable, ROTARY_SEEK_COMMIT_DELAY_MS)
+    }
+
+    /** A button that goes back or ahead while it is held: which way, from where and in which track. */
+    private class HeldSeek(val direction: Int, val fromMs: Long, val track: String?) {
+        val since = SystemClock.elapsedRealtime()
+    }
+
+    private var heldSeek: HeldSeek? = null
+
+    /** Whether a finger or a side button is down. A screen reader's long press has neither, and
+     *  nothing would ever tell it to stop. */
+    private var buttonIsDown = false
+
+    private val heldSeekTick = object : Runnable {
+        override fun run() {
+            val held = heldSeek ?: return
+            val travelled = HoldSeek.travelledMs(
+                    SystemClock.elapsedRealtime() - held.since, lastKnownDurationMs)
+            val target = PlaybackPositionEstimate.relativeSeekTargetMs(
+                    held.fromMs, held.direction * travelled, lastKnownDurationMs)
+            val fraction = target.toFloat() / lastKnownDurationMs
+            pendingSeekFraction = fraction
+            binding.seekBar.progress = fraction
+            showSeekOverlay(fraction)
+            handler.postDelayed(this, HoldSeek.TICK_MS)
+        }
+    }
+
+    private fun holdDirection(config: WatchActionConfigProvider?, press: ButtonInfo): Int {
+        val action = config?.getAction(press) ?: return 0
+        return HoldSeek.direction(
+                action.key, action.jumpSeconds?.let { it * 1000L } ?: action.seekOffsetMs)
+    }
+
+    /**
+     * What holding a button does: the action assigned to it, or else moving through the track for
+     * as long as it is held, when a press on it goes back or ahead.
+     */
+    private fun hold(longPress: ButtonInfo): Boolean = viewModel.executeAction(longPress) ||
+            startHeldSeek(holdDirection(viewModel.currentButtonConfig.value,
+                    ButtonInfo(longPress.physicalButton, longPress.buttonCode, GESTURE_SINGLE_TAP)))
+
+    /** The same for a drawn previous or next button, which changes track with nothing assigned. */
+    private fun holdTrackButton(quadrant: Int, unassigned: String): Boolean {
+        val press = ButtonInfo(false, quadrant, GESTURE_SINGLE_TAP)
+        val assigned = viewModel.currentButtonConfig.value?.getAction(press) != null
+        val done = hold(ButtonInfo(false, quadrant, GESTURE_LONG_TAP)) ||
+                !assigned && startHeldSeek(HoldSeek.direction(unassigned, null))
+        if (done) buzz()
+        return done
+    }
+
+    private fun startHeldSeek(direction: Int): Boolean {
+        if (direction == 0 || !buttonIsDown || inAmbient) return false
+        if (!playbackSeekable || lastKnownDurationMs <= 0L) return false
+        heldSeek = HeldSeek(direction, lastKnownPositionMs, viewModel.musicState.value?.data?.title)
+        heldSeekTick.run()
+        return true
+    }
+
+    /** The button was let go: the phone hears of the seek only now, as it does for the ring. */
+    private fun endHeldSeek() {
+        val held = heldSeek ?: return
+        heldSeek = null
+        handler.removeCallbacks(heldSeekTick)
+        // The song can end while the button is held. The place reached was in that one.
+        if (held.track != viewModel.musicState.value?.data?.title) pendingSeekFraction = null
+        seekCommitRunnable.run()
+        hideOverlay()
+    }
+
+    /** Wherever the held button is drawn, pressing it and letting it go pass through here. */
+    override fun dispatchTouchEvent(event: MotionEvent): Boolean {
+        buttonIsDown = true
+        val handled = super.dispatchTouchEvent(event)
+        if (event.actionMasked == MotionEvent.ACTION_UP ||
+                event.actionMasked == MotionEvent.ACTION_CANCEL) {
+            buttonIsDown = false
+            endHeldSeek()
+        }
+        return handled
     }
 
     fun buzz() {
@@ -9712,9 +9826,12 @@ class MainActivity : WearCompanionWatchActivity(),
 
     override fun onLongTap(quadrant: Int) {
         if (!gesturesEnabledNow()) return
-        buzz()
-        pulseQuadrantIcon(quadrant)
-        viewModel.executeAction(ButtonInfo(false, quadrant, GESTURE_LONG_TAP))
+        if (hold(ButtonInfo(false, quadrant, GESTURE_LONG_TAP))) {
+            buzz()
+            pulseQuadrantIcon(quadrant)
+        } else {
+            onSingleTap(quadrant)
+        }
     }
 
     /** Only Compose faces need the higher-z-order mirror pulse - Classic's own ripple (drawn by

@@ -24,7 +24,7 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.clickable
+import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.border
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -2151,7 +2151,8 @@ private fun BoxScope.MaterialComposition(
                 visible = state.showControls,
                 iconAlpha = state.screenTheme.tokens.iconAlpha,
                 iconScale = state.screenTheme.tokens.iconScale,
-                onClick = listener::onSkipPreviousTap
+                onClick = listener::onSkipPreviousTap,
+                onLongClick = listener::onSkipPreviousHold
         )
 
         InteractiveFocus(
@@ -2224,7 +2225,8 @@ private fun BoxScope.MaterialComposition(
                 visible = state.showControls,
                 iconAlpha = state.screenTheme.tokens.iconAlpha,
                 iconScale = state.screenTheme.tokens.iconScale,
-                onClick = listener::onSkipNextTap
+                onClick = listener::onSkipNextTap,
+                onLongClick = listener::onSkipNextHold
         )
     }
 
@@ -2262,13 +2264,14 @@ private fun MaterialSideAction(
         visible: Boolean,
         iconAlpha: Float,
         iconScale: Float,
-        onClick: () -> Unit
+        onClick: () -> Unit,
+        onLongClick: () -> Unit
 ) {
     Box(
             modifier = Modifier
                     .size(48.dp)
                     .clip(CircleShape)
-                    .clickable(onClick = onClick)
+                    .combinedClickable(onLongClick = onLongClick, onClick = onClick)
                     .semantics {
                         contentDescription = description
                         role = Role.Button

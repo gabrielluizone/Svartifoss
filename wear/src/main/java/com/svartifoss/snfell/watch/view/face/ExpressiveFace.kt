@@ -11,7 +11,7 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.basicMarquee
 import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
+import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -265,7 +265,8 @@ fun ExpressiveFace(state: NowPlayingFaceState, listener: NowPlayingFaceListener)
                     iconOverrideTintable = state.leftActionIconTintable,
                     group = pressGroup,
                     slot = TransportPressLayout.PREVIOUS,
-                    onClick = listener::onSkipPreviousTap
+                    onClick = listener::onSkipPreviousTap,
+                    onLongClick = listener::onSkipPreviousHold
             )
             CookiePlayButton(
                     state = state,
@@ -303,7 +304,8 @@ fun ExpressiveFace(state: NowPlayingFaceState, listener: NowPlayingFaceListener)
                     iconOverrideTintable = state.rightActionIconTintable,
                     group = pressGroup,
                     slot = TransportPressLayout.NEXT,
-                    onClick = listener::onSkipNextTap
+                    onClick = listener::onSkipNextTap,
+                    onLongClick = listener::onSkipNextHold
             )
         }
 
@@ -616,6 +618,7 @@ private fun RoundTransportButton(
         group: TransportPressGroup,
         slot: Int,
         onClick: () -> Unit,
+        onLongClick: () -> Unit,
         iconAlpha: Float = 1f,
         iconScale: Float = 1f,
         /** When set, drawn instead of [iconRes] - the configured quadrant action's icon, so the
@@ -639,7 +642,11 @@ private fun RoundTransportButton(
                     .size(pressedWidth, height)
                     .graphicsLayer { scaleY = flatten }
                     .clip(CircleShape)
-                    .clickable(interactionSource = interaction, indication = null, onClick = onClick),
+                    .combinedClickable(
+                            interactionSource = interaction,
+                            indication = null,
+                            onLongClick = onLongClick,
+                            onClick = onClick),
             contentAlignment = Alignment.Center
     ) {
         Box(

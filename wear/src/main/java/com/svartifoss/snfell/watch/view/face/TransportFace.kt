@@ -101,7 +101,8 @@ internal fun TransportFace(face: String, state: NowPlayingFaceState, listener: N
                         label = (if (next) state.rightActionDescription else state.leftActionDescription)
                                 ?: stringResource(if (next) R.string.action_name_skip_next
                                         else R.string.action_name_skip_prev),
-                        onClick = if (next) listener::onSkipNextTap else listener::onSkipPreviousTap
+                        onClick = if (next) listener::onSkipNextTap else listener::onSkipPreviousTap,
+                        onLongClick = if (next) listener::onSkipNextHold else listener::onSkipPreviousHold
                 ) {
                     if (visible) {
                         val override = state.skipGlyph(next)

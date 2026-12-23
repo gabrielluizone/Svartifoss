@@ -780,6 +780,12 @@ interface NowPlayingFaceListener {
 
     fun onSkipNextTap()
 
+    /** Long press on a drawn previous or next button. The host moves through the track until the
+     *  finger is lifted, which it sees by itself. */
+    fun onSkipPreviousHold()
+
+    fun onSkipNextHold()
+
     /** Tap / long press on a mini button the face is hosting, by its
      *  [ScreenButtons][com.svartifoss.snfell.common.ScreenButtons] slot code. The face resolves no
      *  action of its own: this goes back through the same ButtonInfo pipeline the host's own row
