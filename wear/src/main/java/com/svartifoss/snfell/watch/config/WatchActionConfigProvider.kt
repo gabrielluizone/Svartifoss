@@ -3,22 +3,33 @@ package com.svartifoss.snfell.watch.config
 import android.content.Context
 import android.graphics.drawable.BitmapDrawable
 import android.view.KeyEvent
+import androidx.appcompat.content.res.AppCompatResources
 import androidx.collection.SimpleArrayMap
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.Observer
 import com.google.android.gms.wearable.DataItem
 import com.google.android.gms.wearable.Wearable
+import com.svartifoss.snfell.R
 import com.svartifoss.snfell.common.CommPaths
+import com.svartifoss.snfell.common.SeekGlyphs
+import com.svartifoss.snfell.common.TrackButtonJump
+import com.svartifoss.snfell.common.actions.StandardActions
 import com.svartifoss.snfell.common.buttonconfig.ButtonInfo
 import com.svartifoss.snfell.common.buttonconfig.GESTURE_DOUBLE_TAP
 import com.svartifoss.snfell.common.buttonconfig.GESTURE_LONG_TAP
 import com.svartifoss.snfell.common.buttonconfig.GESTURE_SINGLE_TAP
 import com.svartifoss.snfell.proto.WatchActions
 import com.svartifoss.snfell.watch.communication.getIcon
+import com.svartifoss.snfell.watch.util.WatchLanguage
 import kotlinx.coroutines.*
+import kotlin.math.abs
 
-class WatchActionConfigProvider(context: Context, scope: CoroutineScope, private val rawConfigData: LiveData<DataItem>) {
+class WatchActionConfigProvider(
+        private val context: Context,
+        scope: CoroutineScope,
+        private val rawConfigData: LiveData<DataItem>
+) {
     private val dataClient = Wearable.getDataClient(context)
 
     val updateListener = MutableLiveData<WatchActionConfigProvider>()
@@ -29,8 +40,43 @@ class WatchActionConfigProvider(context: Context, scope: CoroutineScope, private
     var volumeStep = 0.1f
     private var decodeJob: Job? = null
 
+    /** What previous and next do for what is playing now, or null while they change tracks. */
+    var trackButtonJump: TrackButtonJump? = null
+        set(value) {
+            if (field == value) return
+            field = value
+            updateListener.value = this
+        }
+
     fun getAction(buttonInfo: ButtonInfo): ButtonAction? {
-        return (configMap.get(buttonInfo) ?: configMap.get(buttonInfo.getLegacyButtonInfo()))
+        val action = configMap.get(buttonInfo)
+                ?: configMap.get(buttonInfo.getLegacyButtonInfo())
+                ?: return null
+        return jumpInstead(action.key) ?: action
+    }
+
+    /**
+     * The jump that stands in for an action with this key, or null when it stays what it is. A new
+     * drawable each time, as every button tints and sizes its own.
+     */
+    fun jumpInstead(actionKey: String): ButtonAction? {
+        val seconds = trackButtonJump?.secondsFor(actionKey) ?: return null
+        val glyph = SeekGlyphs.forOffset(seconds) ?: return null
+        val forward = seconds > 0
+        return ButtonAction(
+                key = if (forward) {
+                    StandardActions.ACTION_SKIP_30_SECONDS
+                } else {
+                    StandardActions.ACTION_REVERSE_30_SECONDS
+                },
+                icon = AppCompatResources.getDrawable(context, glyph),
+                title = WatchLanguage.localized(context).getString(
+                        if (forward) {
+                            R.string.quick_seek_forward_description
+                        } else {
+                            R.string.quick_seek_back_description
+                        }, abs(seconds)),
+                jumpSeconds = seconds)
     }
 
     fun isActionActive(buttonInfo: ButtonInfo): Boolean {

@@ -24,6 +24,7 @@ import com.svartifoss.snfell.watch.view.lyrics.LyricsFeed
 import com.svartifoss.snfell.watch.view.metadata.MetadataFeed
 import com.svartifoss.snfell.watch.view.lyrics.LyricsUiState
 import com.svartifoss.snfell.common.CustomLists
+import com.svartifoss.snfell.common.TrackButtonJump
 import com.svartifoss.snfell.common.actions.StandardActions
 import com.svartifoss.snfell.common.buttonconfig.ButtonInfo
 import com.svartifoss.snfell.common.buttonconfig.GESTURE_LONG_TAP
@@ -369,6 +370,11 @@ class MusicViewModel @Inject constructor(
     fun executeAction(buttonInfo: ButtonInfo): Boolean {
         val action = currentButtonConfig.value?.getAction(buttonInfo) ?: return false
 
+        action.jumpSeconds?.let {
+            skipBy(it * 1000L)
+            return true
+        }
+
         action.remoteUri?.takeIf(String::isNotBlank)?.let {
             // Registered, not opened. The phone reports back once its silent routes have
             // had their turn; opening here would foreground the app before they even ran.
@@ -485,9 +491,10 @@ class MusicViewModel @Inject constructor(
     }
 
     /**
-     * Skips playback by [deltaMs] (negative goes back) from a control that is not an assigned
-     * action - the quick panel's seek chips. Drawn on the press and then sent, in the order every
-     * other relative seek here uses; see [applyOptimisticSeek].
+     * Skips playback by [deltaMs] (negative goes back) from a control that the phone does not know
+     * as one: the quick panel's seek chips, and the previous and next buttons while they move
+     * inside what plays. Drawn on the press and then sent, in the order every other relative seek
+     * here uses; see [applyOptimisticSeek].
      */
     fun skipBy(deltaMs: Long) {
         applyOptimisticSeek(deltaMs)
@@ -1242,6 +1249,7 @@ class MusicViewModel @Inject constructor(
      *  the expressive face's transport buttons, over the same Data Layer path
      *  WatchMediaSession's transport controls use. */
     fun skipNext() {
+        currentButtonConfig.value?.trackButtonJump?.let { return skipBy(it.forwardSeconds * 1000L) }
         applyOptimisticTrackChange(SkipDirection.NEXT)
         viewModelScope.launchWithErrorHandling(application, musicState) {
             phoneConnection.sendSkipNext()
@@ -1250,6 +1258,7 @@ class MusicViewModel @Inject constructor(
 
     /** Skips to the previous track directly - see [skipNext]. */
     fun skipPrevious() {
+        currentButtonConfig.value?.trackButtonJump?.let { return skipBy(-it.backSeconds * 1000L) }
         applyOptimisticTrackChange(SkipDirection.PREVIOUS)
         viewModelScope.launchWithErrorHandling(application, musicState) {
             phoneConnection.sendSkipPrevious()
@@ -1373,6 +1382,13 @@ class MusicViewModel @Inject constructor(
             if (volume.value != newMusicState.volume) {
                 volume.value = newMusicState.volume
             }
+        }
+
+        if (newMusicState != null) {
+            val jump = TrackButtonJump.of(
+                    newMusicState.trackBackSeconds, newMusicState.trackForwardSeconds)
+            playbackConfig.trackButtonJump = jump
+            stoppedConfig.trackButtonJump = jump
         }
 
         val newConfig = if (playing) playbackConfig else stoppedConfig

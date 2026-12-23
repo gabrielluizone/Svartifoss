@@ -30,6 +30,7 @@ import com.svartifoss.snfell.common.PinchScreenOnGuard
 import com.svartifoss.snfell.common.PinchSurroundings
 import com.svartifoss.snfell.common.PinchSurroundings.Front
 import com.svartifoss.snfell.common.RestingPinchDetector
+import com.svartifoss.snfell.common.TrackButtonJump
 import com.svartifoss.snfell.common.actions.StandardActions
 import com.svartifoss.snfell.common.buttonconfig.ButtonInfo
 import com.svartifoss.snfell.proto.ShortcutPlayMode
@@ -401,20 +402,31 @@ object PinchGestures {
         private fun repeat(from: PinchDetector, assignment: PinchAssignment,
                            around: PinchSurroundings): Boolean {
             if (currentAssignment(from) == assignment) return run(from, around)
-            when (assignment.actionKey) {
-                StandardActions.ACTION_SKIP_TO_NEXT -> send("the skip") { phone.sendSkipNext() }
-                StandardActions.ACTION_SKIP_TO_PREV -> send("the skip") { phone.sendSkipPrevious() }
+            val jumpSeconds = trackButtons()?.secondsFor(assignment.actionKey)
+            when {
+                jumpSeconds != null -> jump(jumpSeconds)
+                assignment.actionKey == StandardActions.ACTION_SKIP_TO_NEXT ->
+                    send("the skip") { phone.sendSkipNext() }
+                assignment.actionKey == StandardActions.ACTION_SKIP_TO_PREV ->
+                    send("the skip") { phone.sendSkipPrevious() }
                 else -> return false
             }
             return true
         }
+
+        private fun trackButtons(): TrackButtonJump? = phone.musicState.value?.data?.let {
+            TrackButtonJump.of(it.trackBackSeconds, it.trackForwardSeconds)
+        }
+
+        private fun jump(seconds: Int) = send("the jump") { phone.sendSeekRelative(seconds * 1000L) }
 
         private fun run(detector: PinchDetector, around: PinchSurroundings): Boolean {
             val player = FrontActivity.current() as? PinchPlayer
             if (player != null && around.screenOn && around.front == Front.PLAYER) {
                 return player.runGestureAction(detector.button)
             }
-            when (val command = PinchCommand.of(currentAssignment(detector) ?: return false)) {
+            val assignment = currentAssignment(detector) ?: return false
+            when (val command = PinchCommand.of(assignment, trackButtons())) {
                 PinchCommand.OnlyInPlayer -> return false
                 PinchCommand.AskPhone -> send("the action") {
                     phone.executeButtonAction(detector.button)
@@ -423,6 +435,7 @@ object PinchGestures {
                     val volume = phone.musicState.value?.data?.volume ?: return false
                     phone.sendVolume((volume + command.by).coerceIn(0f, 1f))
                 }
+                is PinchCommand.Jump -> jump(command.seconds)
                 is PinchCommand.PlayShortcut -> ShortcutPlayRequest.start(
                         service, command.uri, ShortcutPlayMode.AS_SAVED, command.title)
                 PinchCommand.OpenPhoneAudioOutput -> PhoneAudioOutput.open(service)

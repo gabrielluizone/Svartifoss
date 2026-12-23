@@ -3,6 +3,7 @@ package com.svartifoss.snfell.watch.input
 import com.svartifoss.snfell.common.ArmGesture
 import com.svartifoss.snfell.common.DoublePinchGesture
 import com.svartifoss.snfell.common.SwipeGesture
+import com.svartifoss.snfell.common.TrackButtonJump
 import com.svartifoss.snfell.common.actions.StandardActions
 import com.svartifoss.snfell.common.buttonconfig.ButtonInfo
 import com.svartifoss.snfell.common.buttonconfig.GESTURE_SINGLE_TAP
@@ -63,6 +64,19 @@ class PinchCommandTest {
         assertEquals(PinchCommand.PlayShortcut("app|https://example.com", null),
                 PinchCommand.of(assignment("any.Action", uri = "app|https://example.com")))
         assertEquals(PinchCommand.AskPhone, PinchCommand.of(assignment("com.example.SomePhoneAction")))
+    }
+
+    @Test
+    fun `previous and next follow what the buttons do for what is playing`() {
+        val podcast = TrackButtonJump(backSeconds = 10, forwardSeconds = 30)
+        assertEquals(PinchCommand.Jump(30),
+                PinchCommand.of(assignment(StandardActions.ACTION_SKIP_TO_NEXT), podcast))
+        assertEquals(PinchCommand.Jump(-10),
+                PinchCommand.of(assignment(StandardActions.ACTION_SKIP_TO_PREV), podcast))
+        assertEquals(PinchCommand.AskPhone,
+                PinchCommand.of(assignment(StandardActions.ACTION_SKIP_TO_NEXT)))
+        assertEquals(PinchCommand.AskPhone,
+                PinchCommand.of(assignment(StandardActions.ACTION_PLAY_PAUSE), podcast))
     }
 
     /**

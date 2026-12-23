@@ -1,5 +1,6 @@
 package com.svartifoss.snfell.watch.input
 
+import com.svartifoss.snfell.common.TrackButtonJump
 import com.svartifoss.snfell.common.actions.StandardActions
 import com.svartifoss.snfell.common.buttonconfig.ButtonInfo
 import com.svartifoss.snfell.proto.WatchActions
@@ -57,6 +58,9 @@ internal sealed interface PinchCommand {
     /** The phone has nothing to run for these two; the watch sends the new level itself. */
     data class ChangeVolume(val by: Float) : PinchCommand
 
+    /** Previous or next while they move inside what plays. The phone would change the track. */
+    data class Jump(val seconds: Int) : PinchCommand
+
     data class PlayShortcut(val uri: String, val title: String?) : PinchCommand
 
     data object OpenPhoneAudioOutput : PinchCommand
@@ -65,9 +69,12 @@ internal sealed interface PinchCommand {
     data object OnlyInPlayer : PinchCommand
 
     companion object {
-        fun of(assignment: PinchAssignment): PinchCommand = when {
-            assignment.remoteUri != null -> PlayShortcut(assignment.remoteUri, assignment.title)
-            else -> when (assignment.actionKey) {
+        fun of(assignment: PinchAssignment, trackButtons: TrackButtonJump? = null): PinchCommand {
+            if (assignment.remoteUri != null) {
+                return PlayShortcut(assignment.remoteUri, assignment.title)
+            }
+            trackButtons?.secondsFor(assignment.actionKey)?.let { return Jump(it) }
+            return when (assignment.actionKey) {
                 StandardActions.ACTION_VOLUME_UP -> ChangeVolume(assignment.volumeStep)
                 StandardActions.ACTION_VOLUME_DOWN -> ChangeVolume(-assignment.volumeStep)
                 StandardActions.ACTION_OPEN_PHONE_AUDIO_OUTPUT -> OpenPhoneAudioOutput

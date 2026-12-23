@@ -181,6 +181,7 @@ import com.svartifoss.snfell.common.TitleTextMode
 import com.svartifoss.snfell.common.resolveAodArtwork
 import com.svartifoss.snfell.common.resolveAlbumArtFilter
 import com.svartifoss.snfell.common.displayArtist
+import com.svartifoss.snfell.common.actions.StandardActions
 import com.svartifoss.snfell.common.buttonconfig.ButtonInfo
 import com.svartifoss.snfell.common.buttonconfig.GESTURE_DOUBLE_TAP
 import com.svartifoss.snfell.common.buttonconfig.GESTURE_LONG_TAP
@@ -3548,19 +3549,22 @@ class MainActivity : WearCompanionWatchActivity(),
 
         // Side transport buttons mirror the LEFT/RIGHT quadrant actions:
         // show the configured action's icon (null falls back to the default skip glyph). The tap
-        // itself is routed to the same quadrant action in the expressive listener.
+        // itself is routed to the same quadrant action in the expressive listener. With nothing
+        // assigned the button changes track, or makes the jump that stands in for that.
+        val leftSide = leftSingle ?: config.jumpInstead(StandardActions.ACTION_SKIP_TO_PREV)
+        val rightSide = rightSingle ?: config.jumpInstead(StandardActions.ACTION_SKIP_TO_NEXT)
         updateFaceState {
             it.copy(
-                    leftActionKey = leftSingle?.key,
-                    rightActionKey = rightSingle?.key,
-                    leftActionIcon = leftSingle?.icon?.toFaceIcon(),
-                    rightActionIcon = rightSingle?.icon?.toFaceIcon(),
-                    leftActionIconTintable = leftSingle?.iconTintable ?: true,
-                    rightActionIconTintable = rightSingle?.iconTintable ?: true,
-                    leftActionDescription = leftSingle?.title
-                            ?: StandardActionTitles.get(this, leftSingle?.key),
-                    rightActionDescription = rightSingle?.title
-                            ?: StandardActionTitles.get(this, rightSingle?.key)
+                    leftActionKey = leftSide?.key,
+                    rightActionKey = rightSide?.key,
+                    leftActionIcon = leftSide?.icon?.toFaceIcon(),
+                    rightActionIcon = rightSide?.icon?.toFaceIcon(),
+                    leftActionIconTintable = leftSide?.iconTintable ?: true,
+                    rightActionIconTintable = rightSide?.iconTintable ?: true,
+                    leftActionDescription = leftSide?.title
+                            ?: StandardActionTitles.get(this, leftSide?.key),
+                    rightActionDescription = rightSide?.title
+                            ?: StandardActionTitles.get(this, rightSide?.key)
             )
         }
 
