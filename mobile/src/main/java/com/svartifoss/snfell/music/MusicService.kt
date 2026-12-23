@@ -3498,16 +3498,7 @@ class MusicService : LifecycleService(), MessageClient.OnMessageReceivedListener
             }
         }
 
-        val protoData = CustomList.newBuilder()
-                .addAllActions(entries)
-                .setListId(CustomLists.SEARCH_HISTORY)
-                .setListTimestamp(System.currentTimeMillis())
-                .build()
-
-        val putDataRequest = PutDataRequest.create(CommPaths.DATA_CUSTOM_LIST)
-        putDataRequest.data = protoData.toByteArray()
-
-        Wearable.getDataClient(this).putDataItem(putDataRequest).await()
+        transmitCustomList(CustomLists.SEARCH_HISTORY, entries)
     }
 
     private fun recordTrackHistoryIfChanged(newArtist: String, newTitle: String) {
@@ -4953,6 +4944,9 @@ class MusicService : LifecycleService(), MessageClient.OnMessageReceivedListener
         icons.forEachIndexed { index, png ->
             png?.let { putDataRequest.putAsset(index.toString(), Asset.createFromBytes(it)) }
         }
+        // Somebody is looking at the watch waiting for this. Without the mark Android sends it
+        // when it suits the radio: on a real watch, after three seconds or after more than fourteen.
+        putDataRequest.setUrgent()
 
         Wearable.getDataClient(this).putDataItem(putDataRequest).await()
     }
