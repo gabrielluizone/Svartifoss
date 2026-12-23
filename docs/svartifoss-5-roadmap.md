@@ -92,7 +92,7 @@ Chosen by the owner on 2026-12-22. The theme is a watch that knows what is playi
 | --- | --- | --- |
 | G1 | Controls by kind of content (music, podcast or audiobook, video), detected and corrected per app | open |
 | G2 | Continue where you left off in long content, with the speed remembered per app | open |
-| G3 | Switch between the players open on the phone (`music/PlayerChoice.kt`) | done, not seen on a device |
+| G3 | Switch between the players open on the phone (`music/PlayerChoice.kt`) | done, seen on a Pixel 3 and a TicWatch Pro 5 (2026-12-23) |
 | G4 | Associate the watch as a companion device, so commands reach a locked phone (`streaming-app-interop.md`, 6.1) | open |
 | G5 | Pause when the watch comes off the wrist, and stop listening for gestures while it is off | open |
 | G6 | The sleep timer lowers the volume before it pauses, then an option to pause on falling asleep | open |

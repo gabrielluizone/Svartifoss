@@ -4,7 +4,7 @@
 
 ### Added
 
-- **Switch between the players open on your phone.** The new Switch player action lists them on the watch with what each one is playing or has paused, for example a podcast waiting behind the music. Pick one and the watch controls it. Nothing starts or stops until you press play. Tapping the song's name in the quick panel opens the same list. New installs have it in the actions menu, and you can add it to any button.
+- **Switch between the players open on your phone.** The new Switch player action shows the song in each one, with the app's symbol and whether it is playing or paused, for example a podcast waiting behind the music. Pick one and the watch controls it. Nothing starts or stops until you press play. Tapping the song's name in the quick panel opens the same list. New installs have it in the actions menu, and you can add it to any button.
 
 ### Changed
 
@@ -40,6 +40,8 @@
 - **Automatic text contrast is on for new installs too.** 4.4.2 turned it on by default, but a new install and “Reset this layout” still switched it off on most layouts.
 - **A watch set up after the phone starts with your settings.** If the phone app was installed first, the watch could open with the factory look and language until the phone app started again.
 - **A YouTube key you paste stays on the phone.** Settings backups included it, although the setting says they never do. If you shared a backup after pasting a key, replace that key.
+- **Library pages and search results reach the watch sooner.** They could take more than ten seconds to appear.
+- **The watch menu stays on the list you opened.** The queue took the place of a library page or a search result when the song changed, and the menu could open again by itself after you closed it.
 
 ## 4.4.4 — KitKat Edition
 
