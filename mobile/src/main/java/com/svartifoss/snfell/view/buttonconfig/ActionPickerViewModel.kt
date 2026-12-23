@@ -20,7 +20,7 @@ import javax.inject.Named
 class ActionPickerViewModel @Inject constructor(
         @Named(ARG_SHOW_NONE) showNone: Boolean,
         @Named(ARG_SURFACE) private val surface: ActionPickerSurface,
-        context: Context
+        @Named(ARG_PICKER_CONTEXT) context: Context
 ) : ViewModel() {
     /** What to draw. Re-emitted whenever a group opens or closes and whenever the query changes. */
     internal val screen = MutableLiveData<PickerScreen>()
@@ -114,6 +114,7 @@ class ActionPickerViewModel @Inject constructor(
     private val searchKeys = java.util.IdentityHashMap<PhoneAction, String>()
 
     companion object {
+        const val ARG_PICKER_CONTEXT = "PickerContext"
         const val ARG_SHOW_NONE = "ShowNone"
         const val ARG_SURFACE = "Surface"
     }

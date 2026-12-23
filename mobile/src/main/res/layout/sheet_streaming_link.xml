@@ -1,8 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- The "Add to watch menu" sheet: the whole of adding to the menu in one place. The first row
-     is the way into the full action picker - kept at the top, where it cannot be missed, because
-     everything that is not a streaming link lives there. Below it, paste a link (its name is
-     looked up) or tick things already saved. -->
 <androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
@@ -40,7 +36,7 @@
             android:fontFamily="@font/google_sans"
             android:includeFontPadding="false"
             android:lineHeight="25sp"
-            android:text="@string/add_menu_title"
+            android:text="@string/playlist_shortcuts_add"
             android:textColor="@color/lyra_on_surface"
             android:textSize="20sp"
             android:textStyle="bold" />
@@ -53,93 +49,9 @@
             android:fontFamily="@font/google_sans"
             android:includeFontPadding="false"
             android:lineHeight="18sp"
-            android:text="@string/add_menu_subtitle"
+            android:text="@string/playlist_shortcut_editor_hint"
             android:textColor="@color/lyra_text_secondary"
             android:textSize="12sp" />
-
-        <!-- The way into the full action picker. Kept up here, not at the foot of the sheet where
-             a person adding a link would never scroll to it. -->
-        <LinearLayout
-            android:id="@+id/sheet_other_row"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="14dp"
-            android:background="@drawable/sheet_choice_row_bg"
-            android:clickable="true"
-            android:focusable="true"
-            android:foreground="?selectableItemBackground"
-            android:gravity="center_vertical"
-            android:minHeight="64dp"
-            android:orientation="horizontal"
-            android:paddingStart="12dp"
-            android:paddingTop="8dp"
-            android:paddingEnd="12dp"
-            android:paddingBottom="8dp">
-
-            <ImageView
-                android:layout_width="40dp"
-                android:layout_height="40dp"
-                android:background="@drawable/circle_icon_bg"
-                android:contentDescription="@null"
-                android:padding="9dp"
-                android:src="@drawable/ic_gamepad"
-                android:tint="@color/lyra_on_surface"
-                tools:ignore="UseAppTint" />
-
-            <LinearLayout
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="14dp"
-                android:layout_weight="1"
-                android:orientation="vertical">
-
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:fontFamily="@font/google_sans"
-                    android:includeFontPadding="false"
-                    android:lineHeight="21sp"
-                    android:text="@string/add_menu_actions_title"
-                    android:textColor="@color/lyra_on_surface"
-                    android:textSize="15sp"
-                    android:textStyle="bold" />
-
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="2dp"
-                    android:fontFamily="@font/google_sans"
-                    android:includeFontPadding="false"
-                    android:lineHeight="18sp"
-                    android:text="@string/add_menu_actions_desc"
-                    android:textColor="@color/lyra_text_secondary"
-                    android:textSize="12sp" />
-
-            </LinearLayout>
-
-            <ImageView
-                android:layout_width="20dp"
-                android:layout_height="20dp"
-                android:layout_marginStart="12dp"
-                android:contentDescription="@null"
-                android:src="@drawable/ic_chevron_right"
-                android:tint="@color/lyra_text_secondary"
-                tools:ignore="UseAppTint" />
-
-        </LinearLayout>
-
-        <TextView
-            android:id="@+id/sheet_or_link_label"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="18dp"
-            android:fontFamily="@font/google_sans"
-            android:includeFontPadding="false"
-            android:letterSpacing="0.1"
-            android:text="@string/add_menu_or_link"
-            android:textAllCaps="true"
-            android:textColor="@color/lyra_accent"
-            android:textSize="11sp" />
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -154,7 +66,7 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:hint="@string/add_menu_link_hint"
+                android:hint="@string/playlist_source_link"
                 app:boxStrokeColor="@color/lyra_accent"
                 app:hintTextColor="@color/lyra_text_secondary">
 
@@ -312,76 +224,36 @@
             app:drawableStartCompat="@drawable/ic_shuffle"
             app:drawableTint="@color/lyra_text_secondary" />
 
+        <ImageView
+            android:id="@+id/sheet_in_menu"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:contentDescription="@string/add_menu_in_menu"
+            android:padding="12dp"
+            android:src="@drawable/ic_playlist_add_check"
+            android:visibility="gone" />
+
+        <CheckBox
+            android:id="@+id/sheet_place_in_menu"
+            style="@style/LyraRowText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="48dp"
+            android:paddingStart="8dp"
+            android:paddingEnd="8dp"
+            android:text="@string/add_menu_title"
+            android:textColor="@color/lyra_on_surface"
+            android:textSize="15sp" />
+
         <com.google.android.material.button.MaterialButton
             android:id="@+id/sheet_add"
             style="@style/LyraFilledButton"
             android:layout_width="match_parent"
-            android:layout_height="52dp"
+            android:layout_height="wrap_content"
+            android:minHeight="52dp"
             android:layout_marginTop="8dp"
             android:enabled="false"
-            android:text="@string/add_menu_add" />
-
-        <!-- Confirmation of the last addition. The sheet stays open after one so the next link can
-             be pasted straight away; this is what says the previous one landed. -->
-        <TextView
-            android:id="@+id/sheet_status"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:fontFamily="@font/google_sans"
-            android:includeFontPadding="false"
-            android:lineHeight="18sp"
-            android:textColor="@color/lyra_text_secondary"
-            android:textSize="13sp"
-            android:visibility="gone"
-            tools:text="Added “Happy Hits” to the menu"
-            tools:visibility="visible" />
-
-        <LinearLayout
-            android:id="@+id/sheet_saved_section"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:visibility="gone"
-            tools:visibility="visible">
-
-            <View
-                android:layout_width="match_parent"
-                android:layout_height="1dp"
-                android:layout_marginTop="16dp"
-                android:background="@color/lyra_divider" />
-
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="14dp"
-                android:fontFamily="@font/google_sans"
-                android:includeFontPadding="false"
-                android:letterSpacing="0.1"
-                android:text="@string/add_menu_saved_title"
-                android:textAllCaps="true"
-                android:textColor="@color/lyra_accent"
-                android:textSize="11sp" />
-
-            <LinearLayout
-                android:id="@+id/sheet_saved_list"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="4dp"
-                android:orientation="vertical" />
-
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/sheet_add_selected"
-                style="@style/LyraFilledButton"
-                android:layout_width="match_parent"
-                android:layout_height="52dp"
-                android:layout_marginTop="8dp"
-                android:visibility="gone"
-                tools:text="Add 2 to menu"
-                tools:visibility="visible" />
-
-        </LinearLayout>
+            android:text="@string/playlist_shortcut_save" />
 
     </LinearLayout>
-
 </androidx.core.widget.NestedScrollView>

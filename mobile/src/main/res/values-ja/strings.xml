@@ -164,7 +164,10 @@
     <string name="playing_controls">再生中のコントロール</string>
     <string name="stopped_controls">再生なし時のコントロール</string>
     <string name="actions_menu">アクションメニュー</string>
-    <string name="actions_intro">ウォッチの両方のアクション画面に、再生コントロール、アプリ、保存済みの曲、アルバム、プレイリストを設定できます。クイックパネルはコンパクトなまま、下のメニューには長い並び順付きリストを設定できます。</string>
+    <string name="actions_intro">時計のプレーヤーを上にスワイプすると、このメニューが開きます。</string>
+    <string name="actions_favorites_hint">クイックパネルにこれらの操作を表示するには「お気に入り」ブロックを追加してください。</string>
+    <string name="shortcuts_select_hint">時計のメニューに追加するショートカットを選択してください。</string>
+    <string name="shortcut_already_saved">「%1$s」として保存済みです</string>
     <string name="actions_quick_panel_section">クイックパネル</string>
     <string name="actions_watch_menu_section">ウォッチのメニュー</string>
     <plurals name="actions_list_summary">
@@ -2013,6 +2016,7 @@
     <string name="action_play_liked_songs">高評価した曲</string>
     <string name="action_play_spotify_liked_songs">高評価した曲</string>
     <string name="action_play_soundcloud_likes">高評価したトラック</string>
+    <string name="action_switch_player">プレーヤーを切り替える</string>
     <string name="action_my_playlists">ストリーミングショートカット</string>
     <string name="action_show_streaming_library">保存したショートカットをすべて表示</string>
     <string name="picker_section_apps">アプリと自動化</string>

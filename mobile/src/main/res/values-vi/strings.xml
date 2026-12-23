@@ -171,7 +171,10 @@ như nước xuyên qua đá.
     <string name="playing_controls">Điều khiển khi đang phát</string>
     <string name="stopped_controls">Điều khiển khi không phát</string>
     <string name="actions_menu">Menu hành động</string>
-    <string name="actions_intro">Cấu hình cả hai khu vực hành động trên đồng hồ bằng điều khiển phát, ứng dụng hoặc bài hát, album và danh sách phát đã lưu. Bảng nhanh luôn gọn; menu bên dưới có thể chứa danh sách được sắp thứ tự dài hơn.</string>
+    <string name="actions_intro">Vuốt lên trên trình phát của đồng hồ để mở trình đơn này.</string>
+    <string name="actions_favorites_hint">Thêm khối Yêu thích để xem các thao tác này trong bảng điều khiển nhanh.</string>
+    <string name="shortcuts_select_hint">Chọn lối tắt để thêm vào trình đơn đồng hồ.</string>
+    <string name="shortcut_already_saved">Đã lưu với tên “%1$s”</string>
     <string name="actions_quick_panel_section">Bảng nhanh</string>
     <string name="actions_watch_menu_section">Menu trên đồng hồ</string>
     <plurals name="actions_list_summary">
@@ -2036,6 +2039,7 @@ Mỗi khi Vibration Center làm đồng hồ rung, Svartifoss sẽ hiển thị 
     <string name="action_play_liked_songs">Bài đã thích</string>
     <string name="action_play_spotify_liked_songs">Bài đã thích</string>
     <string name="action_play_soundcloud_likes">Bài đã thích</string>
+    <string name="action_switch_player">Đổi trình phát</string>
     <string name="action_my_playlists">Phím tắt phát trực tuyến</string>
     <string name="action_show_streaming_library">Hiển thị tất cả phím tắt đã lưu</string>
     <string name="picker_section_apps">Ứng dụng &amp; tự động hóa</string>

@@ -1,8 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
-
-<!-- Landscape keeps the explanatory quick-panel card in a narrow, independently scrollable
-     column and gives the ordered action list the full height of the wider column. -->
+<!-- Keep the list full height on short, wide screens. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
@@ -11,111 +10,102 @@
     <ScrollView
         android:layout_width="0dp"
         android:layout_height="match_parent"
-        android:layout_weight="0.8"
-        android:fillViewport="true"
-        android:overScrollMode="ifContentScrolls">
+        android:layout_weight="1">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:paddingBottom="8dp">
-
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:fontFamily="@font/google_sans"
-                android:paddingStart="16dp"
-                android:paddingTop="8dp"
-                android:paddingEnd="16dp"
-                android:paddingBottom="4dp"
-                android:text="@string/actions_intro"
-                android:textColor="@color/lyra_pref_summary"
-                android:textSize="12sp" />
+            android:orientation="vertical">
 
             <LinearLayout
-                android:id="@+id/quick_panel_section"
+                android:id="@+id/quick_panel_row"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="vertical">
+                android:background="?selectableItemBackground"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center_vertical"
+                android:minHeight="72dp"
+                android:orientation="horizontal"
+                android:paddingStart="16dp"
+                android:paddingTop="12dp"
+                android:paddingEnd="16dp"
+                android:paddingBottom="12dp">
 
-                <TextView
-                    android:layout_width="match_parent"
+                <ImageView
+                    android:layout_width="32dp"
+                    android:layout_height="32dp"
+                    android:contentDescription="@null"
+                    android:padding="8dp"
+                    android:src="@drawable/ic_quick_actions"
+                    android:tint="@color/lyra_text_secondary"
+                    tools:ignore="UseAppTint" />
+
+                <com.svartifoss.snfell.view.CenteredTextBlock
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:fontFamily="@font/google_sans"
-                    android:letterSpacing="0.1"
-                    android:paddingStart="16dp"
-                    android:paddingTop="8dp"
-                    android:paddingEnd="16dp"
-                    android:paddingBottom="2dp"
-                    android:text="@string/actions_quick_panel_section"
-                    android:textAllCaps="true"
-                    android:textColor="@color/lyra_accent"
-                    android:textSize="11sp" />
+                    android:layout_marginStart="8dp"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
 
-                <LinearLayout
-                    android:id="@+id/quick_panel_row"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:background="?selectableItemBackground"
-                    android:clickable="true"
-                    android:focusable="true"
-                    android:gravity="center_vertical"
-                    android:minHeight="56dp"
-                    android:orientation="horizontal"
-                    android:paddingStart="16dp"
-                    android:paddingTop="8dp"
-                    android:paddingEnd="12dp"
-                    android:paddingBottom="8dp">
-
-                    <ImageView
-                        android:layout_width="22dp"
-                        android:layout_height="22dp"
-                        android:src="@drawable/ic_gamepad"
-                        android:tint="@color/lyra_text_secondary"
-                        tools:ignore="ContentDescription,UseAppTint" />
-
-                    <LinearLayout
-                        android:layout_width="0dp"
+                    <TextView
+                        style="@style/LyraRowText"
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginStart="12dp"
-                        android:layout_weight="1"
-                        android:orientation="vertical">
+                        android:text="@string/quick_panel_row_title"
+                        android:textColor="@color/lyra_on_surface"
+                        android:textSize="16sp" />
 
-                        <TextView
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:fontFamily="@font/google_sans"
-                            android:text="@string/quick_panel_row_title"
-                            android:textColor="?android:attr/textColorPrimary"
-                            android:textSize="14sp" />
+                    <TextView
+                        style="@style/LyraRowSummary"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/quick_panel_open_note_description"
+                        android:textColor="@color/lyra_pref_summary"
+                        android:textSize="13sp" />
+                </com.svartifoss.snfell.view.CenteredTextBlock>
 
-                        <TextView
-                            android:id="@+id/quick_panel_row_summary"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="1dp"
-                            android:fontFamily="@font/google_sans"
-                            android:textColor="@color/lyra_pref_summary"
-                            android:textSize="12sp"
-                            tools:text="Like · Shuffle · Repeat" />
-
-                    </LinearLayout>
-
-                    <ImageView
-                        android:layout_width="20dp"
-                        android:layout_height="20dp"
-                        android:layout_marginStart="8dp"
-                        android:src="@drawable/ic_chevron_right"
-                        android:tint="@color/lyra_text_secondary"
-                        tools:ignore="ContentDescription,UseAppTint" />
-
-                </LinearLayout>
-
+                <ImageView
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
+                    android:layout_marginStart="12dp"
+                    android:contentDescription="@null"
+                    android:src="@drawable/ic_chevron_right"
+                    android:tint="@color/lyra_text_secondary"
+                    tools:ignore="UseAppTint" />
             </LinearLayout>
 
-        </LinearLayout>
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:background="@color/lyra_divider" />
 
+            <TextView
+                android:id="@+id/menu_gesture"
+                style="@style/LyraRowText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:paddingStart="16dp"
+                android:paddingTop="14dp"
+                android:paddingEnd="16dp"
+                android:textColor="@color/lyra_accent"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                tools:text="Swipe up · Open actions menu" />
+
+            <TextView
+                android:id="@+id/action_list_summary"
+                style="@style/LyraRowText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:paddingStart="16dp"
+                android:paddingTop="4dp"
+                android:paddingEnd="16dp"
+                android:paddingBottom="10dp"
+                android:textColor="@color/lyra_pref_summary"
+                android:textSize="13sp"
+                tools:text="8 actions · Tap to edit · Hold and drag to reorder" />
+        </LinearLayout>
     </ScrollView>
 
     <View
@@ -123,64 +113,39 @@
         android:layout_height="match_parent"
         android:background="@color/lyra_divider" />
 
-    <LinearLayout
+    <FrameLayout
         android:layout_width="0dp"
-        android:layout_height="match_parent"
         android:layout_weight="1.6"
-        android:orientation="vertical">
+        android:layout_height="match_parent">
 
-        <TextView
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/recycler"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:fontFamily="@font/google_sans"
-            android:letterSpacing="0.1"
-            android:paddingStart="20dp"
-            android:paddingTop="8dp"
-            android:paddingEnd="16dp"
-            android:text="@string/actions_watch_menu_section"
-            android:textAllCaps="true"
-            android:textColor="@color/lyra_accent"
-            android:textSize="11sp" />
+            android:layout_height="match_parent"
+            android:clipToPadding="false"
+            android:contentDescription="@string/actions_reorder_description"
+            android:paddingEnd="@dimen/actions_list_end_inset"
+            android:paddingBottom="@dimen/actions_list_bottom_inset" />
 
-        <TextView
-            android:id="@+id/action_list_summary"
+        <androidx.core.widget.NestedScrollView
+            android:id="@+id/action_list_empty"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:fontFamily="@font/google_sans"
-            android:paddingStart="20dp"
-            android:paddingTop="2dp"
-            android:paddingEnd="16dp"
-            android:paddingBottom="4dp"
-            android:textColor="@color/lyra_pref_summary"
-            android:textSize="12sp"
-            tools:text="8 actions · Tap to edit · Hold and drag to reorder" />
-
-        <FrameLayout
-            android:layout_width="match_parent"
-            android:layout_height="0dp"
-            android:layout_weight="1">
-
-            <androidx.recyclerview.widget.RecyclerView
-                android:id="@+id/recycler"
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:contentDescription="@string/actions_reorder_description" />
+            android:layout_height="match_parent"
+            android:fillViewport="true"
+            android:visibility="gone">
 
             <TextView
-                android:id="@+id/action_list_empty"
+                style="@style/LyraRowText"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_gravity="center"
-                android:fontFamily="@font/google_sans"
+                android:drawablePadding="16dp"
                 android:gravity="center"
-                android:padding="24dp"
+                android:padding="32dp"
                 android:text="@string/actions_empty"
                 android:textColor="@color/lyra_pref_summary"
-                android:textSize="14sp"
-                android:visibility="gone" />
-
-        </FrameLayout>
-
-    </LinearLayout>
-
+                android:textSize="15sp"
+                app:drawableTint="@color/lyra_text_secondary"
+                app:drawableTopCompat="@drawable/ic_actions_menu" />
+        </androidx.core.widget.NestedScrollView>
+    </FrameLayout>
 </LinearLayout>

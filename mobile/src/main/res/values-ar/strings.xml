@@ -171,7 +171,10 @@ Svartifoss — أعمدة بازلت سوداء
     <string name="playing_controls">عناصر التحكم أثناء التشغيل</string>
     <string name="stopped_controls">عناصر التحكم دون تشغيل</string>
     <string name="actions_menu">قائمة الإجراءات</string>
-    <string name="actions_intro">اضبط واجهتي الإجراءات على ساعتك باستخدام عناصر تحكم التشغيل أو التطبيقات أو المقاطع والألبومات وقوائم التشغيل المحفوظة. تظل اللوحة السريعة مضغوطة؛ ويمكن أن تحتوي القائمة أدناه على قائمة مرتبة أطول.</string>
+    <string name="actions_intro">اسحب لأعلى في مشغّل الساعة لفتح هذه القائمة.</string>
+    <string name="actions_favorites_hint">أضِف قسم المفضلة لرؤية هذه الإجراءات في اللوحة السريعة.</string>
+    <string name="shortcuts_select_hint">حدّد الاختصارات التي تريد إضافتها إلى قائمة الساعة.</string>
+    <string name="shortcut_already_saved">تم الحفظ من قبل باسم «%1$s»</string>
     <string name="actions_quick_panel_section">اللوحة السريعة</string>
     <string name="actions_watch_menu_section">القائمة على الساعة</string>
     <plurals name="actions_list_summary">
@@ -2046,6 +2049,7 @@ Svartifoss — أعمدة بازلت سوداء
     <string name="action_play_liked_songs">الأغاني التي أعجبتني</string>
     <string name="action_play_spotify_liked_songs">الأغاني التي أعجبتني</string>
     <string name="action_play_soundcloud_likes">المقاطع التي أعجبتني</string>
+    <string name="action_switch_player">تبديل المشغّل</string>
     <string name="action_my_playlists">اختصارات خدمات البث</string>
     <string name="action_show_streaming_library">إظهار كل الاختصارات المحفوظة</string>
     <string name="picker_section_apps">التطبيقات والأتمتة</string>

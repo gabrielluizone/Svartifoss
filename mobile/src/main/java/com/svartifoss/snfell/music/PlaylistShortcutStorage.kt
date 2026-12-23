@@ -39,7 +39,7 @@ data class StreamingShortcutDescription(
 
 /**
  * Persists streaming shortcuts as a JSON array in the default SharedPreferences. Configured
- * in [com.svartifoss.snfell.view.settings.PlaylistShortcutsActivity], read by
+ * in [com.svartifoss.snfell.view.actionlist.SavedShortcutsFragment], read by
  * [com.svartifoss.snfell.actions.OpenPlaylistShortcutsAction] when the watch asks for
  * the list.
  */
@@ -84,9 +84,26 @@ object PlaylistShortcutStorage {
             shortcut: PlaylistShortcut,
             includeShuffleBadge: Boolean = true
     ): String {
-        val host = Uri.parse(StreamingShortcutLinks.canonicalize(shortcut.link)).host.orEmpty()
         val service = StreamingShortcutLinks.detect(shortcut.link)
-        val source = when (service) {
+        val source = sourceName(context, shortcut.link)
+        val type = contentTypeName(
+                context,
+                StreamingShortcutLinks.detectContentType(shortcut.link)
+        )
+        return buildList {
+            add(source)
+            type?.let(::add)
+            if (includeShuffleBadge && service == StreamingService.YOUTUBE_MUSIC &&
+                    StreamingShortcutLinks.hasShuffle(shortcut.link)) {
+                add(context.getString(R.string.playlist_badge_shuffle))
+            }
+        }.joinToString(" • ")
+    }
+
+    fun sourceName(context: Context, link: String): String {
+        val host = Uri.parse(StreamingShortcutLinks.canonicalize(link)).host.orEmpty()
+        val service = StreamingShortcutLinks.detect(link)
+        return when (service) {
             StreamingService.YOUTUBE_MUSIC -> context.getString(R.string.playlist_source_yt_music)
             StreamingService.SPOTIFY -> context.getString(R.string.playlist_source_spotify)
             StreamingService.DEEZER -> context.getString(R.string.playlist_source_deezer)
@@ -102,19 +119,6 @@ object PlaylistShortcutStorage {
             StreamingService.GENERIC -> if (host.isNotBlank()) host.removePrefix("www.")
                 else context.getString(R.string.playlist_source_link)
         }
-
-        val type = contentTypeName(
-                context,
-                StreamingShortcutLinks.detectContentType(shortcut.link)
-        )
-        return buildList {
-            add(source)
-            type?.let(::add)
-            if (includeShuffleBadge && service == StreamingService.YOUTUBE_MUSIC &&
-                    StreamingShortcutLinks.hasShuffle(shortcut.link)) {
-                add(context.getString(R.string.playlist_badge_shuffle))
-            }
-        }.joinToString(" • ")
     }
 
     /**
@@ -165,10 +169,14 @@ object PlaylistShortcutStorage {
             timestamp: Long = System.currentTimeMillis()
     ): CustomList {
         val entries = if (shortcuts.isEmpty()) {
+            val path = context.getString(R.string.settings_search_breadcrumb_detailed,
+                    context.getString(R.string.update_device_phone),
+                    context.getString(R.string.nav_actions),
+                    context.getString(R.string.add_menu_saved_title))
             listOf(
                     CustomList.ListEntry.newBuilder()
                             .setEntryId(CustomLists.SPECIAL_ITEM_ERROR)
-                            .setEntryTitle(context.getString(R.string.playlist_shortcuts_empty))
+                            .setEntryTitle(context.getString(R.string.playlist_shortcuts_none) + "\n" + path)
                             .build()
             )
         } else {

@@ -197,7 +197,14 @@
     <string name="playing_controls">Controles com música tocando</string>
     <string name="stopped_controls">Controles sem reprodução</string>
     <string name="actions_menu">Menu de ações</string>
-    <string name="actions_intro">Tudo aqui aparece no relógio, na ordem que você definir: no menu e, a menos que você reorganize o painel rápido, também como linhas nele. Adicione playlists, álbuns e faixas colando o link, ou qualquer outra ação.</string>
+    <string name="online_lookup_turn_on">Ativar</string>
+    <string name="online_lookup_not_now">Agora não</string>
+    <string name="online_lookup_shortcuts_title">Buscar nomes e capas online?</string>
+    <string name="online_lookup_shortcuts_message">O Svartifoss envia apenas o link público ao serviço de streaming para buscar o nome, a capa e, no YouTube, as faixas da playlist. Você pode mudar isso em Ajustes › Apps.</string>
+    <string name="actions_intro">Deslize para cima no player do relógio.</string>
+    <string name="actions_favorites_hint">Adicione o bloco Favoritos para ver essas ações no painel rápido.</string>
+    <string name="shortcuts_select_hint">Marque os atalhos que quer adicionar ao menu do relógio.</string>
+    <string name="shortcut_already_saved">Já salvo como “%1$s”</string>
     <string name="actions_quick_panel_section">Painel rápido</string>
     <string name="actions_watch_menu_section">Menu no relógio</string>
     <string name="actions_quick_pin_add">Mostrar no painel rápido</string>
@@ -228,7 +235,7 @@
     <string name="add_menu_actions_desc">Reprodução, volume, telas do relógio, apps, Tasker…</string>
     <string name="add_menu_or_link">Ou adicione um link</string>
     <string name="add_link_title">Adicionar um link</string>
-    <string name="add_link_subtitle">Cole o link de uma playlist, álbum ou faixa. Ele é salvo em Atalhos de streaming e usado na hora.</string>
+    <string name="add_link_subtitle">Cole o link de uma playlist, álbum ou faixa. Você pode usá-lo agora e encontrá-lo depois em Atalhos salvos.</string>
     <string name="add_link_use">Usar este link</string>
     <plurals name="add_menu_add_selected">
         <item quantity="one">Adicionar %1$d ao menu</item>
@@ -974,7 +981,7 @@
     <string name="setting_wear_quick_panel_source">Ações rápidas</string>
     <string name="setting_wear_quick_panel_source_description">Use os botões configurados ou as ações fornecidas pelo app de mídia em reprodução.</string>
     <string name="quick_panel_open_note_title">Como abrir o painel</string>
-    <string name="quick_panel_open_note_description">Toque duas vezes no centro da tela de reprodução para abrir o painel de ações rápidas no relógio.</string>
+    <string name="quick_panel_open_note_description">Toque duas vezes no centro do player do relógio.</string>
     <string name="preview_current_app_action">Ação do app atual</string>
     <string name="preview_notification_controls">Ícone da notificação de mídia</string>
     <string name="setting_wear_queue_style">Estilo da fila</string>
@@ -1580,6 +1587,7 @@
     <string name="action_play_liked_songs">Músicas curtidas</string>
     <string name="action_play_spotify_liked_songs">Músicas curtidas</string>
     <string name="action_play_soundcloud_likes">Músicas curtidas</string>
+    <string name="action_switch_player">Trocar de player</string>
     <string name="action_my_playlists">Atalhos de streaming</string>
     <string name="action_show_streaming_library">Mostrar todos os atalhos salvos</string>
     <string name="picker_section_apps">Apps e automação</string>

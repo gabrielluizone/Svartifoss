@@ -164,7 +164,10 @@
     <string name="playing_controls">চলার সময় নিয়ন্ত্রণ</string>
     <string name="stopped_controls">প্লেব্যাক না থাকলে নিয়ন্ত্রণ</string>
     <string name="actions_menu">অ্যাকশন মেনু</string>
-    <string name="actions_intro">ঘড়ির উভয় অ্যাকশন পৃষ্ঠে প্লেব্যাক নিয়ন্ত্রণ, অ্যাপ বা সংরক্ষিত ট্র্যাক, অ্যালবাম ও প্লেলিস্ট কনফিগার করুন। কুইক প্যানেল সংক্ষিপ্ত থাকে; নিচের মেনুতে দীর্ঘ সাজানো তালিকা রাখা যায়।</string>
+    <string name="actions_intro">এই মেনু খুলতে ঘড়ির প্লেয়ারে উপরে সোয়াইপ করুন।</string>
+    <string name="actions_favorites_hint">দ্রুত প্যানেলে এই কাজগুলি দেখতে পছন্দের ব্লক যোগ করুন।</string>
+    <string name="shortcuts_select_hint">ঘড়ির মেনুতে যোগ করার জন্য শর্টকাট বেছে নিন।</string>
+    <string name="shortcut_already_saved">আগেই “%1$s” নামে সেভ করা হয়েছে</string>
     <string name="actions_quick_panel_section">কুইক প্যানেল</string>
     <string name="actions_watch_menu_section">ঘড়ির মেনু</string>
     <plurals name="actions_list_summary">
@@ -193,7 +196,7 @@
     <string name="add_menu_actions_desc">প্লেব্যাক, ভলিউম, ঘড়ির স্ক্রিন, অ্যাপ, Tasker…</string>
     <string name="add_menu_or_link">অথবা একটি লিংক যোগ করুন</string>
     <string name="add_link_title">লিংক যোগ করুন</string>
-    <string name="add_link_subtitle">প্লেলিস্ট, অ্যালবাম বা ট্র্যাকের লিংক পেস্ট করুন। এটি স্ট্রিমিং শর্টকাটে সংরক্ষিত হয়ে সঙ্গে সঙ্গে ব্যবহার হয়।</string>
+    <string name="add_link_subtitle">প্লেলিস্ট, অ্যালবাম বা ট্র্যাকের লিংক পেস্ট করুন। এটি সংরক্ষিত শর্টকাটে সংরক্ষিত হয়ে সঙ্গে সঙ্গে ব্যবহার হয়।</string>
     <string name="add_link_use">এই লিংকটি ব্যবহার করুন</string>
     <plurals name="add_menu_add_selected">
         <item quantity="one">মেনুতে %1$d যোগ করুন</item>
@@ -2015,6 +2018,7 @@
     <string name="action_play_liked_songs">পছন্দ করা গান</string>
     <string name="action_play_spotify_liked_songs">পছন্দ করা গান</string>
     <string name="action_play_soundcloud_likes">পছন্দ করা ট্র্যাক</string>
+    <string name="action_switch_player">প্লেয়ার বদলান</string>
     <string name="action_my_playlists">স্ট্রিমিং শর্টকাট</string>
     <string name="action_show_streaming_library">সব সংরক্ষিত শর্টকাট দেখান</string>
     <string name="picker_section_apps">অ্যাপ ও অটোমেশন</string>

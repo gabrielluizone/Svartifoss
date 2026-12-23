@@ -164,7 +164,10 @@
     <string name="playing_controls">Kawalan semasa dimainkan</string>
     <string name="stopped_controls">Kawalan tanpa main balik</string>
     <string name="actions_menu">Menu tindakan</string>
-    <string name="actions_intro">Konfigurasikan kedua-dua permukaan tindakan pada jam tangan dengan kawalan main balik, aplikasi atau trek, album dan senarai main yang disimpan. Panel pantas kekal padat; menu di bawah boleh memuatkan senarai tersusun yang lebih panjang.</string>
+    <string name="actions_intro">Leret ke atas pada pemain jam untuk membuka menu ini.</string>
+    <string name="actions_favorites_hint">Tambahkan blok Kegemaran untuk melihat tindakan ini dalam panel pantas.</string>
+    <string name="shortcuts_select_hint">Pilih pintasan untuk ditambahkan pada menu jam.</string>
+    <string name="shortcut_already_saved">Sudah disimpan sebagai “%1$s”</string>
     <string name="actions_quick_panel_section">Panel pantas</string>
     <string name="actions_watch_menu_section">Menu pada jam tangan</string>
     <plurals name="actions_list_summary">
@@ -2013,6 +2016,7 @@
     <string name="action_play_liked_songs">Lagu disukai</string>
     <string name="action_play_spotify_liked_songs">Lagu disukai</string>
     <string name="action_play_soundcloud_likes">Trek disukai</string>
+    <string name="action_switch_player">Tukar pemain</string>
     <string name="action_my_playlists">Pintasan penstriman</string>
     <string name="action_show_streaming_library">Tunjukkan semua pintasan disimpan</string>
     <string name="picker_section_apps">Aplikasi &amp; automasi</string>

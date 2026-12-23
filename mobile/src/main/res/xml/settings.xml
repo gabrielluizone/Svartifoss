@@ -401,7 +401,7 @@
         <Preference
             android:key="playlist_shortcuts"
             android:icon="@drawable/ic_playlist_add"
-            android:title="@string/setting_playlist_shortcuts"
+            android:title="@string/add_menu_saved_title"
             android:summary="@string/setting_playlist_shortcuts_description"
             android:layout="@layout/pref_item"
             android:widgetLayout="@layout/pref_widget_chevron" />

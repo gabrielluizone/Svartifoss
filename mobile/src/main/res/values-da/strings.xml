@@ -164,7 +164,10 @@
     <string name="playing_controls">Betjening under afspilning</string>
     <string name="stopped_controls">Betjening uden afspilning</string>
     <string name="actions_menu">Handlingsmenu</string>
-    <string name="actions_intro">Konfigurer begge handlingsflader på uret med afspilningskontroller, apps eller gemte numre, album og playlister. Hurtigpanelet forbliver kompakt; menuen nedenfor kan rumme en længere sorteret liste.</string>
+    <string name="actions_intro">Stryg op i afspilleren på uret for at åbne denne menu.</string>
+    <string name="actions_favorites_hint">Tilføj blokken Favoritter for at se disse handlinger i hurtigpanelet.</string>
+    <string name="shortcuts_select_hint">Vælg genveje til urets menu.</string>
+    <string name="shortcut_already_saved">Allerede gemt som “%1$s”</string>
     <string name="actions_quick_panel_section">Hurtigpanel</string>
     <string name="actions_watch_menu_section">Menu på uret</string>
     <plurals name="actions_list_summary">
@@ -2015,6 +2018,7 @@
     <string name="action_play_liked_songs">Likede sange</string>
     <string name="action_play_spotify_liked_songs">Likede sange</string>
     <string name="action_play_soundcloud_likes">Likede numre</string>
+    <string name="action_switch_player">Skift afspiller</string>
     <string name="action_my_playlists">Streaminggenveje</string>
     <string name="action_show_streaming_library">Vis alle gemte genveje</string>
     <string name="picker_section_apps">Apps &amp; automatisering</string>

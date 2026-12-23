@@ -164,7 +164,10 @@
     <string name="playing_controls">פקדים בזמן ניגון</string>
     <string name="stopped_controls">פקדים כשאין ניגון</string>
     <string name="actions_menu">תפריט פעולות</string>
-    <string name="actions_intro">הגדר את שני משטחי הפעולות בשעון עם פקדי ניגון, אפליקציות או רצועות, אלבומים ורשימות השמעה שמורים. החלונית המהירה נשארת קומפקטית; התפריט למטה יכול להכיל רשימה מסודרת ארוכה יותר.</string>
+    <string name="actions_intro">כדי לפתוח את התפריט הזה, מחליקים למעלה בנגן שבשעון.</string>
+    <string name="actions_favorites_hint">כדי לראות את הפעולות האלה בלוח המהיר, יש להוסיף את המקטע מועדפים.</string>
+    <string name="shortcuts_select_hint">בחרו קיצורי דרך להוספה לתפריט השעון.</string>
+    <string name="shortcut_already_saved">כבר נשמר בשם ״%1$s״</string>
     <string name="actions_quick_panel_section">חלונית מהירה</string>
     <string name="actions_watch_menu_section">תפריט בשעון</string>
     <plurals name="actions_list_summary">
@@ -2017,6 +2020,7 @@
     <string name="action_play_liked_songs">שירים שאהבתי</string>
     <string name="action_play_spotify_liked_songs">שירים שאהבתי</string>
     <string name="action_play_soundcloud_likes">רצועות שאהבתי</string>
+    <string name="action_switch_player">החלפת נגן</string>
     <string name="action_my_playlists">קיצורי דרך לסטרימינג</string>
     <string name="action_show_streaming_library">הצג את כל קיצורי הדרך השמורים</string>
     <string name="picker_section_apps">אפליקציות ואוטומציה</string>

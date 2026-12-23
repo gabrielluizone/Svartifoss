@@ -5,6 +5,9 @@
     <dimen name="nav_header_vertical_spacing">8dp</dimen>
     <dimen name="nav_header_height">176dp</dimen>
     <dimen name="fab_margin">16dp</dimen>
+    <!-- In landscape a short list can have just one visible row. Keep its controls beside the FAB. -->
+    <dimen name="actions_list_end_inset">0dp</dimen>
+    <dimen name="actions_list_bottom_inset">88dp</dimen>
     <dimen name="action_icon_size">24dp</dimen>
     <!-- paddingEnd for icon-bearing gesture buttons: paddingStart (16dp) + iconSize (24dp) +
          iconPadding (12dp). MaterialButton centers the TEXT inside the area left over after

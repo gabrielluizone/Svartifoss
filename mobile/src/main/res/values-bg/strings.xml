@@ -164,7 +164,10 @@
     <string name="playing_controls">Управление при възпроизвеждане</string>
     <string name="stopped_controls">Управление без възпроизвеждане</string>
     <string name="actions_menu">Меню с действия</string>
-    <string name="actions_intro">Конфигурирайте и двете повърхности за действия на часовника с контроли за възпроизвеждане, приложения или запазени песни, албуми и плейлисти. Бързият панел остава компактен; менюто по-долу може да съдържа по-дълъг подреден списък.</string>
+    <string name="actions_intro">Плъзнете нагоре в плейъра на часовника, за да отворите това меню.</string>
+    <string name="actions_favorites_hint">Добавете блока „Любими“, за да видите тези действия в бързия панел.</string>
+    <string name="shortcuts_select_hint">Изберете преки пътища за менюто на часовника.</string>
+    <string name="shortcut_already_saved">Вече е запазено като „%1$s“</string>
     <string name="actions_quick_panel_section">Бърз панел</string>
     <string name="actions_watch_menu_section">Меню на часовника</string>
     <plurals name="actions_list_summary">
@@ -2015,6 +2018,7 @@
     <string name="action_play_liked_songs">Харесани песни</string>
     <string name="action_play_spotify_liked_songs">Харесани песни</string>
     <string name="action_play_soundcloud_likes">Харесани песни</string>
+    <string name="action_switch_player">Смяна на плейъра</string>
     <string name="action_my_playlists">Преки пътища за стрийминг</string>
     <string name="action_show_streaming_library">Показване на всички запазени преки пътища</string>
     <string name="picker_section_apps">Приложения &amp; автоматизация</string>

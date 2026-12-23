@@ -158,7 +158,10 @@
     <string name="playing_controls">Stýringar meðan á spilun stendur</string>
     <string name="stopped_controls">Stýringar án spilunar</string>
     <string name="actions_menu">Aðgerðavalmynd</string>
-    <string name="actions_intro">Stilltu bæði aðgerðayfirborðin á úrinu þínu með spilunarstýringum, öppum, eða vistuðum lögum, plötum og lagalistum. Flýtispjaldið er áfram samanþjappað; valmyndin hér fyrir neðan getur haldið lengri raðaðan lista.</string>
+    <string name="actions_intro">Strjúktu upp í spilaranum á úrinu til að opna þessa valmynd.</string>
+    <string name="actions_favorites_hint">Bættu við Eftirlæti til að sjá þessar aðgerðir á flýtispjaldinu.</string>
+    <string name="shortcuts_select_hint">Veldu flýtileiðir fyrir valmynd úrsins.</string>
+    <string name="shortcut_already_saved">Þegar vistað sem „%1$s“</string>
     <string name="actions_quick_panel_section">Flýtispjald</string>
     <string name="actions_watch_menu_section">Valmynd á úri</string>
     <plurals name="actions_list_summary">
@@ -1974,6 +1977,7 @@
     <string name="action_play_liked_songs">Lög sem mér líkar við</string>
     <string name="action_play_spotify_liked_songs">Lög sem mér líkar við</string>
     <string name="action_play_soundcloud_likes">Lög sem mér líkar við</string>
+    <string name="action_switch_player">Skipta um spilara</string>
     <string name="action_my_playlists">Streymisflýtileiðir</string>
     <string name="action_show_streaming_library">Sýna allar vistaðar flýtileiðir</string>
     <string name="picker_section_apps">Öpp &amp; sjálfvirkni</string>

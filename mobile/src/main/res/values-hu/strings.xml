@@ -171,7 +171,10 @@ mint a víz a köveken.
     <string name="playing_controls">Vezérlők lejátszás közben</string>
     <string name="stopped_controls">Vezérlők lejátszás nélkül</string>
     <string name="actions_menu">Műveletmenü</string>
-    <string name="actions_intro">Állítsa be mindkét műveletfelületet az órán lejátszásvezérlőkkel, alkalmazásokkal vagy mentett számokkal, albumokkal és lejátszási listákkal. A gyorspanel kompakt marad; az alábbi menü hosszabb, rendezett listát is tartalmazhat.</string>
+    <string name="actions_intro">A menü megnyitásához húzd felfelé az ujjad az óra lejátszóján.</string>
+    <string name="actions_favorites_hint">A Kedvencek blokk hozzáadásával ezek a műveletek megjelennek a gyorspanelen.</string>
+    <string name="shortcuts_select_hint">Válaszd ki az óra menüjéhez hozzáadni kívánt parancsikonokat.</string>
+    <string name="shortcut_already_saved">Már mentve „%1$s” néven</string>
     <string name="actions_quick_panel_section">Gyorspanel</string>
     <string name="actions_watch_menu_section">Menü az órán</string>
     <plurals name="actions_list_summary">
@@ -2038,6 +2041,7 @@ Amikor a Vibration Center megrezegteti az órát, a Svartifoss felugró ablakban
     <string name="action_play_liked_songs">Kedvelt dalok</string>
     <string name="action_play_spotify_liked_songs">Kedvelt dalok</string>
     <string name="action_play_soundcloud_likes">Kedvelt számok</string>
+    <string name="action_switch_player">Lejátszó váltása</string>
     <string name="action_my_playlists">Streaming parancsikonok</string>
     <string name="action_show_streaming_library">Összes mentett parancsikon megjelenítése</string>
     <string name="picker_section_apps">Alkalmazások &amp; automatizálás</string>

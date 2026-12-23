@@ -228,7 +228,10 @@
     <string name="playing_controls">Controls while playing</string>
     <string name="stopped_controls">Controls with no playback</string>
     <string name="actions_menu">Actions menu</string>
-    <string name="actions_intro">Everything here appears on your watch, in the order you set: in the menu and, unless you rearrange the quick panel, again as rows in it. Add playlists, albums and tracks by pasting a link, or add any other action.</string>
+    <string name="actions_intro">Swipe up on the watch player to open the menu.</string>
+    <string name="actions_favorites_hint">Add the Favorites block to see these actions in the quick panel.</string>
+    <string name="shortcuts_select_hint">Select shortcuts to add them to the watch menu.</string>
+    <string name="shortcut_already_saved">Already saved as “%1$s”</string>
     <string name="actions_quick_panel_section">Quick panel</string>
     <string name="actions_watch_menu_section">Menu on watch</string>
     <string name="actions_quick_pin_add">Show in quick panel</string>
@@ -259,7 +262,7 @@
     <string name="add_menu_actions_desc">Playback, volume, watch screens, apps, Tasker…</string>
     <string name="add_menu_or_link">Or add a link</string>
     <string name="add_link_title">Add a link</string>
-    <string name="add_link_subtitle">Paste a playlist, album or track link. It is saved in Streaming shortcuts and used right away.</string>
+    <string name="add_link_subtitle">Paste a playlist, album or track link. You can use it now and find it later in Saved shortcuts.</string>
     <string name="add_link_use">Use this link</string>
     <plurals name="add_menu_add_selected">
         <item quantity="one">Add %1$d to menu</item>
@@ -1208,7 +1211,7 @@
     <string name="setting_wear_quick_panel_source">Quick actions</string>
     <string name="setting_wear_quick_panel_source_description">Choose your configured buttons, or actions provided by the app currently playing.</string>
     <string name="quick_panel_open_note_title">Opening the panel</string>
-    <string name="quick_panel_open_note_description">Double-tap the center of the now-playing screen to open the quick actions panel on the watch.</string>
+    <string name="quick_panel_open_note_description">Double-tap the center of the player on your watch.</string>
     <string name="preview_current_app_action">Current app action</string>
     <string name="preview_notification_controls">Icon from media notification</string>
     <string name="setting_wear_queue_style">Queue style</string>

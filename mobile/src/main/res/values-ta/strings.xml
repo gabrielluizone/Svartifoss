@@ -593,7 +593,10 @@
     <string name="playing_controls">இயங்கும் போது கட்டுப்பாடுகள்</string>
     <string name="stopped_controls">இயக்கம் இல்லாதபோது கட்டுப்பாடுகள்</string>
     <string name="actions_menu">செயல்கள் மெனு</string>
-    <string name="actions_intro">உங்கள் கடிகாரத்தின் இரு செயல் மேற்பரப்புகளையும் playback கட்டுப்பாடுகள், apps அல்லது சேமித்த பாடல்கள், ஆல்பங்கள் மற்றும் playlists கொண்டு அமைக்கவும். விரைவு பேனல் சுருக்கமாக இருக்கும்; கீழுள்ள மெனுவில் நீண்ட வரிசைப்படுத்தப்பட்ட பட்டியலை வைத்திருக்கலாம்.</string>
+    <string name="actions_intro">இந்த மெனுவைத் திறக்க கடிகாரத்தின் பிளேயரில் மேலே ஸ்வைப் செய்யவும்.</string>
+    <string name="actions_favorites_hint">இந்தச் செயல்களை விரைவுப் பேனலில் காண பிடித்தவை தொகுதியைச் சேர்க்கவும்.</string>
+    <string name="shortcuts_select_hint">கடிகார மெனுவில் சேர்க்க வேண்டிய குறுக்குவழிகளைத் தேர்ந்தெடுக்கவும்.</string>
+    <string name="shortcut_already_saved">ஏற்கனவே “%1$s” எனச் சேமிக்கப்பட்டது</string>
     <string name="actions_quick_panel_section">விரைவு பேனல்</string>
     <string name="actions_watch_menu_section">கடிகார மெனு</string>
     <plurals name="actions_list_summary">
@@ -1980,6 +1983,7 @@
     <string name="action_play_liked_songs">விரும்பிய பாடல்கள்</string>
     <string name="action_play_spotify_liked_songs">விரும்பிய பாடல்கள்</string>
     <string name="action_play_soundcloud_likes">விரும்பிய track-கள்</string>
+    <string name="action_switch_player">பிளேயரை மாற்று</string>
     <string name="action_my_playlists">Streaming குறுக்குவழிகள்</string>
     <string name="action_show_streaming_library">சேமித்த அனைத்து shortcut-களையும் காட்டு</string>
     <string name="picker_section_apps">Apps &amp; தானியங்கு செயல்பாடு</string>

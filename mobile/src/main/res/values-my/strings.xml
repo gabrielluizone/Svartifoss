@@ -593,7 +593,10 @@
     <string name="playing_controls">ဖွင့်နေစဉ် ထိန်းချုပ်မှုများ</string>
     <string name="stopped_controls">Playback မရှိချိန် ထိန်းချုပ်မှုများ</string>
     <string name="actions_menu">လုပ်ဆောင်ချက် menu</string>
-    <string name="actions_intro">သင့်နာရီရှိ လုပ်ဆောင်ချက်မျက်နှာပြင်နှစ်ခုလုံးကို playback controls၊ apps သို့မဟုတ် သိမ်းထားသော track၊ album နှင့် playlists များဖြင့် ပြင်ဆင်ပါ။ Quick panel သည် သေးငယ်နေမည်ဖြစ်ပြီး အောက်ပါ menu တွင် ပိုရှည်သော အစဉ်လိုက်စာရင်းကို ထည့်နိုင်သည်။</string>
+    <string name="actions_intro">ဤမီနူးကိုဖွင့်ရန် နာရီ၏ ပလေယာတွင် အပေါ်သို့ ပွတ်ဆွဲပါ။</string>
+    <string name="actions_favorites_hint">ဤလုပ်ဆောင်ချက်များကို အမြန်အကန့်တွင် မြင်ရန် အကြိုက်ဆုံးများ ဘလောက်ကို ထည့်ပါ။</string>
+    <string name="shortcuts_select_hint">နာရီမီနူးသို့ ထည့်မည့် ဖြတ်လမ်းများကို ရွေးပါ။</string>
+    <string name="shortcut_already_saved">“%1$s” အဖြစ် သိမ်းထားပြီးပါပြီ</string>
     <string name="actions_quick_panel_section">အမြန်ထိန်းချုပ်မှုများ</string>
     <string name="actions_watch_menu_section">နာရီပေါ် menu</string>
     <plurals name="actions_list_summary">
@@ -1980,6 +1983,7 @@
     <string name="action_play_liked_songs">Like လုပ်ထားသော သီချင်းများ</string>
     <string name="action_play_spotify_liked_songs">Like လုပ်ထားသော သီချင်းများ</string>
     <string name="action_play_soundcloud_likes">Like လုပ်ထားသော track များ</string>
+    <string name="action_switch_player">ဖွင့်စက် ပြောင်းရန်</string>
     <string name="action_my_playlists">Streaming shortcut များ</string>
     <string name="action_show_streaming_library">သိမ်းထားသော shortcut အားလုံးပြပါ</string>
     <string name="picker_section_apps">Apps &amp; အလိုအလျောက်စနစ်</string>

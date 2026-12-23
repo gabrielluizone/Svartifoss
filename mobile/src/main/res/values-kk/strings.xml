@@ -171,7 +171,10 @@ Svartifoss — Исландиядағы сарқыраманы
     <string name="playing_controls">Ойнату кезіндегі басқарулар</string>
     <string name="stopped_controls">Ойнату жоқ кездегі басқарулар</string>
     <string name="actions_menu">Әрекеттер мәзірі</string>
-    <string name="actions_intro">Сағатыңыздағы екі әрекет бетін ойнату басқарулары, қолданбалар немесе сақталған тректер, альбомдар және ойнату тізімдерімен баптаңыз. Жылдам панель ықшам болып қалады; төмендегі мәзірде ұзағырақ реттелген тізім болуы мүмкін.</string>
+    <string name="actions_intro">Осы мәзірді ашу үшін сағат ойнатқышында жоғары қарай сырғытыңыз.</string>
+    <string name="actions_favorites_hint">Бұл әрекеттерді жылдам тақтада көру үшін Таңдаулылар блогын қосыңыз.</string>
+    <string name="shortcuts_select_hint">Сағат мәзіріне қосылатын таңбашаларды таңдаңыз.</string>
+    <string name="shortcut_already_saved">«%1$s» деп сақталған</string>
     <string name="actions_quick_panel_section">Жылдам панель</string>
     <string name="actions_watch_menu_section">Сағаттағы мәзір</string>
     <plurals name="actions_list_summary">
@@ -2036,6 +2039,7 @@ Vibration Center сағатты дірілдеткен сайын, Svartifoss х
     <string name="action_play_liked_songs">Ұнатқан әндер</string>
     <string name="action_play_spotify_liked_songs">Ұнатқан әндер</string>
     <string name="action_play_soundcloud_likes">Ұнатқан тректер</string>
+    <string name="action_switch_player">Ойнатқышты ауыстыру</string>
     <string name="action_my_playlists">Стриминг жарлықтары</string>
     <string name="action_show_streaming_library">Барлық сақталған жарлықты көрсету</string>
     <string name="picker_section_apps">Қолданбалар &amp; автоматтандыру</string>

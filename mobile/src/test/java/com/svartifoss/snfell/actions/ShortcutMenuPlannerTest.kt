@@ -1,6 +1,7 @@
 package com.svartifoss.snfell.actions
 
 import com.svartifoss.snfell.music.PlaylistShortcut
+import com.svartifoss.snfell.music.PublicLinkMetadata
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -88,5 +89,47 @@ class ShortcutMenuPlannerTest {
     @Test
     fun isInMenuIsFalseForAnEmptyMenu() {
         assertFalse(ShortcutMenuPlanner.isInMenu(emptyList(), spotify.link))
+    }
+
+    @Test
+    fun selectionAddsEachDestinationOnceInLibraryOrder() {
+        val copy = spotify.copy(name = "Copy", link = "open.spotify.com/playlist/abc")
+        val shuffled = ytm.copy(link = ytm.link + "&shuffle=true")
+        val selected = linkedSetOf(shuffled.link, ytm.link, copy.link, "https://removed.com")
+        assertEquals(listOf(spotify, shuffled), ShortcutMenuPlanner.additions(
+                listOf(spotify, ytm, copy, shuffled), listOf(ytm.link), selected))
+        assertEquals(listOf(ytm), ShortcutMenuPlanner.additions(
+                listOf(spotify, ytm, copy, shuffled), listOf(copy.link), setOf(ytm.link, spotify.link)))
+    }
+
+    @Test
+    fun renamingKeepsTheOriginalShuffleChoiceAndMetadata() {
+        val previous = ytm.copy(link = ytm.link + "&shuffle=true",
+                publicMetadata = PublicLinkMetadata(creator = "DJ"), metadataChecked = true)
+        assertEquals(previous.copy(name = "Morning"),
+                ShortcutMenuPlanner.edited(previous, "  Morning  ", ytm.link))
+    }
+
+    @Test
+    fun changingTheDestinationResetsMetadataAndLeavesShuffleToTheWatch() {
+        val previous = spotify.copy(publicMetadata = PublicLinkMetadata(creator = "DJ"),
+                metadataChecked = true)
+        assertEquals(ytm, ShortcutMenuPlanner.edited(previous, "Mix", ytm.link + "&shuffle=true"))
+    }
+
+    @Test
+    fun lateLookupKeepsRecentAdditionsAndRenamesAndDoesNotRestoreDeletedLinks() {
+        val added = PlaylistShortcut("New", "https://example.org/new")
+        val renamed = spotify.copy(name = "Evening")
+        val details = PublicLinkMetadata(creator = "DJ")
+        val updated = ShortcutMenuPlanner.withMetadata(listOf(added, renamed),
+                mapOf(spotify.link to details, ytm.link to null))
+        assertEquals(listOf(added, renamed.copy(publicMetadata = details, metadataChecked = true)), updated)
+    }
+
+    @Test
+    fun missingMetadataIsCachedOnlyForLinksThatWereChecked() {
+        val updated = ShortcutMenuPlanner.withMetadata(listOf(spotify, ytm), mapOf(ytm.link to null))
+        assertEquals(listOf(spotify, ytm.copy(metadataChecked = true)), updated)
     }
 }

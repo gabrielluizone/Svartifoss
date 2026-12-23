@@ -171,7 +171,10 @@ Svartifoss — काले बेसाल्ट के स्तंभ
     <string name="playing_controls">चलते समय कंट्रोल</string>
     <string name="stopped_controls">प्लेबैक न होने पर कंट्रोल</string>
     <string name="actions_menu">ऐक्शन मेन्यू</string>
-    <string name="actions_intro">अपनी घड़ी की दोनों ऐक्शन सतहों को प्लेबैक कंट्रोल, ऐप या सहेजे गए ट्रैक, एल्बम और प्लेलिस्ट से कॉन्फ़िगर करें। क्विक पैनल छोटा रहता है; नीचे का मेन्यू अधिक लंबी क्रमबद्ध सूची रख सकता है।</string>
+    <string name="actions_intro">यह मेन्यू खोलने के लिए घड़ी के प्लेयर पर ऊपर स्वाइप करें।</string>
+    <string name="actions_favorites_hint">इन कार्रवाइयों को क्विक पैनल में देखने के लिए पसंदीदा ब्लॉक जोड़ें।</string>
+    <string name="shortcuts_select_hint">घड़ी के मेन्यू में जोड़ने के लिए शॉर्टकट चुनें।</string>
+    <string name="shortcut_already_saved">“%1$s” के नाम से पहले ही सेव है</string>
     <string name="actions_quick_panel_section">क्विक पैनल</string>
     <string name="actions_watch_menu_section">घड़ी पर मेन्यू</string>
     <plurals name="actions_list_summary">
@@ -200,7 +203,7 @@ Svartifoss — काले बेसाल्ट के स्तंभ
     <string name="add_menu_actions_desc">प्लेबैक, वॉल्यूम, घड़ी की स्क्रीनें, ऐप, Tasker…</string>
     <string name="add_menu_or_link">या एक लिंक जोड़ें</string>
     <string name="add_link_title">लिंक जोड़ें</string>
-    <string name="add_link_subtitle">प्लेलिस्ट, एल्बम या ट्रैक का लिंक पेस्ट करें। यह स्ट्रीमिंग शॉर्टकट में सेव होकर तुरंत इस्तेमाल हो जाता है।</string>
+    <string name="add_link_subtitle">प्लेलिस्ट, एल्बम या ट्रैक का लिंक पेस्ट करें। यह सहेजे गए शॉर्टकट में सेव होकर तुरंत इस्तेमाल हो जाता है।</string>
     <string name="add_link_use">यह लिंक इस्तेमाल करें</string>
     <plurals name="add_menu_add_selected">
         <item quantity="one">मेन्यू में %1$d जोड़ें</item>
@@ -2038,6 +2041,7 @@ Svartifoss कभी भी आपके नोटिफ़िकेशन क�
     <string name="action_play_liked_songs">पसंद किए गए गाने</string>
     <string name="action_play_spotify_liked_songs">पसंद किए गए गाने</string>
     <string name="action_play_soundcloud_likes">पसंद किए गए ट्रैक</string>
+    <string name="action_switch_player">प्लेयर बदलें</string>
     <string name="action_my_playlists">स्ट्रीमिंग शॉर्टकट</string>
     <string name="action_show_streaming_library">सभी सहेजे गए शॉर्टकट दिखाएँ</string>
     <string name="picker_section_apps">ऐप और ऑटोमेशन</string>

@@ -151,7 +151,10 @@
     <string name="playing_controls">Comenzi în timpul redării</string>
     <string name="stopped_controls">Comenzi fără redare</string>
     <string name="actions_menu">Meniu de acțiuni</string>
-    <string name="actions_intro">Configurați ambele suprafețe de acțiuni ale ceasului dvs. cu comenzi de redare, aplicații sau piese, albume și liste de redare salvate. Panoul rapid rămâne compact; meniul de mai jos poate conține o listă ordonată mai lungă.</string>
+    <string name="actions_intro">Glisează în sus în playerul ceasului pentru a deschide acest meniu.</string>
+    <string name="actions_favorites_hint">Adaugă blocul Favorite pentru a vedea aceste acțiuni în panoul rapid.</string>
+    <string name="shortcuts_select_hint">Selectează comenzile rapide de adăugat în meniul ceasului.</string>
+    <string name="shortcut_already_saved">Deja salvat ca „%1$s”</string>
     <string name="actions_quick_panel_section">Panou rapid</string>
     <string name="actions_watch_menu_section">Meniu pe ceas</string>
     <plurals name="actions_list_summary">
@@ -1359,6 +1362,7 @@
     <string name="action_play_liked_songs">Melodii apreciate</string>
     <string name="action_play_spotify_liked_songs">Melodii apreciate</string>
     <string name="action_play_soundcloud_likes">Melodii apreciate</string>
+    <string name="action_switch_player">Schimbă playerul</string>
     <string name="action_my_playlists">Scurtături de streaming</string>
     <string name="action_show_streaming_library">Afișează toate scurtăturile salvate</string>
     <string name="picker_section_apps">Aplicații &amp; automatizare</string>

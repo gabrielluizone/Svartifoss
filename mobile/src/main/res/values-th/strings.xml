@@ -164,7 +164,10 @@
     <string name="playing_controls">การควบคุมขณะเล่น</string>
     <string name="stopped_controls">การควบคุมเมื่อไม่มีการเล่น</string>
     <string name="actions_menu">เมนูการทำงาน</string>
-    <string name="actions_intro">กำหนดค่าพื้นที่การทำงานทั้งสองบนหน้าจอนาฬิกาด้วยส่วนควบคุมการเล่น แอป หรือเพลง อัลบั้ม และเพลย์ลิสต์ที่บันทึกไว้ แผงด่วนยังคงกระชับ ส่วนเมนูด้านล่างสามารถเก็บรายการแบบเรียงลำดับที่ยาวกว่าได้</string>
+    <string name="actions_intro">ปัดขึ้นบนเครื่องเล่นในนาฬิกาเพื่อเปิดเมนูนี้</string>
+    <string name="actions_favorites_hint">เพิ่มบล็อกรายการโปรดเพื่อดูการทำงานเหล่านี้ในแผงด่วน</string>
+    <string name="shortcuts_select_hint">เลือกทางลัดที่จะเพิ่มลงในเมนูนาฬิกา</string>
+    <string name="shortcut_already_saved">บันทึกไว้แล้วในชื่อ “%1$s”</string>
     <string name="actions_quick_panel_section">แผงด่วน</string>
     <string name="actions_watch_menu_section">เมนูบนนาฬิกา</string>
     <plurals name="actions_list_summary">
@@ -192,7 +195,7 @@
     <string name="add_menu_actions_desc">การเล่น ระดับเสียง หน้าจอนาฬิกา แอป Tasker…</string>
     <string name="add_menu_or_link">หรือเพิ่มลิงก์</string>
     <string name="add_link_title">เพิ่มลิงก์</string>
-    <string name="add_link_subtitle">วางลิงก์เพลย์ลิสต์ อัลบั้ม หรือเพลง ลิงก์จะถูกบันทึกในทางลัดสตรีมมิงและใช้งานได้ทันที</string>
+    <string name="add_link_subtitle">วางลิงก์เพลย์ลิสต์ อัลบั้ม หรือเพลง ลิงก์จะถูกบันทึกในทางลัดที่บันทึกไว้และใช้งานได้ทันที</string>
     <string name="add_link_use">ใช้ลิงก์นี้</string>
     <plurals name="add_menu_add_selected">
         <item quantity="other">เพิ่ม %1$d ไปยังเมนู</item>
@@ -2013,6 +2016,7 @@
     <string name="action_play_liked_songs">เพลงที่กดถูกใจ</string>
     <string name="action_play_spotify_liked_songs">เพลงที่กดถูกใจ</string>
     <string name="action_play_soundcloud_likes">แทร็กที่กดถูกใจ</string>
+    <string name="action_switch_player">เปลี่ยนเครื่องเล่น</string>
     <string name="action_my_playlists">ทางลัดสตรีมมิง</string>
     <string name="action_show_streaming_library">แสดงทางลัดที่บันทึกไว้ทั้งหมด</string>
     <string name="picker_section_apps">แอป &amp; ระบบอัตโนมัติ</string>

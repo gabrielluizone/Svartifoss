@@ -593,7 +593,10 @@
     <string name="playing_controls">वाजत असताना नियंत्रणे</string>
     <string name="stopped_controls">प्लेबॅक नसताना नियंत्रणे</string>
     <string name="actions_menu">क्रिया मेनू</string>
-    <string name="actions_intro">तुमच्या घड्याळावरील दोन्ही क्रिया पृष्ठभाग प्लेबॅक नियंत्रणे, अॅप्स किंवा जतन केलेले ट्रॅक, अल्बम आणि प्लेलिस्ट्सने कॉन्फिगर करा. द्रुत पॅनेल लहान राहतो; खालील मेनूमध्ये अधिक लांब क्रमबद्ध यादी ठेवता येते.</string>
+    <string name="actions_intro">हा मेनू उघडण्यासाठी घड्याळाच्या प्लेअरवर वर स्वाइप करा.</string>
+    <string name="actions_favorites_hint">या क्रिया झटपट पॅनेलमध्ये पाहण्यासाठी आवडते ब्लॉक जोडा.</string>
+    <string name="shortcuts_select_hint">घड्याळाच्या मेनूमध्ये जोडण्यासाठी शॉर्टकट निवडा.</string>
+    <string name="shortcut_already_saved">“%1$s” म्हणून आधीच सेव्ह केले आहे</string>
     <string name="actions_quick_panel_section">द्रुत पॅनेल</string>
     <string name="actions_watch_menu_section">घड्याळावरील मेनू</string>
     <plurals name="actions_list_summary">
@@ -1980,6 +1983,7 @@
     <string name="action_play_liked_songs">आवडलेली गाणी</string>
     <string name="action_play_spotify_liked_songs">आवडलेली गाणी</string>
     <string name="action_play_soundcloud_likes">आवडलेले ट्रॅक</string>
+    <string name="action_switch_player">प्लेअर बदला</string>
     <string name="action_my_playlists">स्ट्रीमिंग शॉर्टकट्स</string>
     <string name="action_show_streaming_library">जतन केलेले सर्व शॉर्टकट दाखवा</string>
     <string name="picker_section_apps">अॅप्स आणि ऑटोमेशन</string>

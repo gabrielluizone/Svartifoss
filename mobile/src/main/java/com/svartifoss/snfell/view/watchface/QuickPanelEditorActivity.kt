@@ -151,6 +151,9 @@ class QuickPanelEditorActivity : AppCompatActivity(),
         preview.showPreviewSurface(WatchPreviewView.PreviewSurface.QUICK_PANEL)
 
         setUpRecycler()
+        if (savedInstanceState == null && intent.getBooleanExtra(EXTRA_SHOW_BLOCKS, false)) {
+            showAddSheet()
+        }
     }
 
     override fun onResume() {
@@ -843,6 +846,7 @@ class QuickPanelEditorActivity : AppCompatActivity(),
 
     companion object {
         private const val MENU_RESTORE = 1
+        private const val EXTRA_SHOW_BLOCKS = "show_blocks"
 
         /** The jump sets the seek block offers. Each is a list the model accepts, and between them
          *  they cover every way of choosing one or two of the three jumps that have a glyph. */
@@ -850,7 +854,7 @@ class QuickPanelEditorActivity : AppCompatActivity(),
                 listOf(5), listOf(10), listOf(30),
                 listOf(5, 10), listOf(5, 30), listOf(10, 30))
 
-        fun createIntent(context: Context): Intent =
-                Intent(context, QuickPanelEditorActivity::class.java)
+        fun createIntent(context: Context, showBlocks: Boolean = false): Intent =
+                Intent(context, QuickPanelEditorActivity::class.java).putExtra(EXTRA_SHOW_BLOCKS, showBlocks)
     }
 }

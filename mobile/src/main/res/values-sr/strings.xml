@@ -164,7 +164,10 @@
     <string name="playing_controls">Контроле током репродукције</string>
     <string name="stopped_controls">Контроле без репродукције</string>
     <string name="actions_menu">Мени радњи</string>
-    <string name="actions_intro">Подесите обе површине радњи на сату помоћу контрола репродукције, апликација или сачуваних нумера, албума и плејлиста. Брзи панел остаје компактан; мени испод може да садржи дужу уређену листу.</string>
+    <string name="actions_intro">Превуците нагоре у плејеру на сату да бисте отворили овај мени.</string>
+    <string name="actions_favorites_hint">Додајте блок Омиљено да бисте видели ове радње на брзој табли.</string>
+    <string name="shortcuts_select_hint">Изаберите пречице за додавање у мени сата.</string>
+    <string name="shortcut_already_saved">Већ сачувано као „%1$s“</string>
     <string name="actions_quick_panel_section">Брзи панел</string>
     <string name="actions_watch_menu_section">Мени на сату</string>
     <plurals name="actions_list_summary">
@@ -2017,6 +2020,7 @@
     <string name="action_play_liked_songs">Лајковане песме</string>
     <string name="action_play_spotify_liked_songs">Лајковане песме</string>
     <string name="action_play_soundcloud_likes">Лајковане нумере</string>
+    <string name="action_switch_player">Промени плејер</string>
     <string name="action_my_playlists">Пречице за стримовање</string>
     <string name="action_show_streaming_library">Прикажи све сачуване пречице</string>
     <string name="picker_section_apps">Апликације &amp; аутоматизација</string>

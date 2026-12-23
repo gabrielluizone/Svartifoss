@@ -32,7 +32,6 @@ import com.svartifoss.snfell.actions.PlayPlaylistShortcutAction
 import com.svartifoss.snfell.config.CustomIconStorage
 import com.svartifoss.snfell.databinding.PopupActionPickerBinding
 import com.svartifoss.snfell.di.InjectableViewModelFactory
-import com.svartifoss.snfell.music.PlaylistShortcut
 import com.svartifoss.snfell.view.LyraAccent
 import com.svartifoss.snfell.view.actionlist.StreamingLinkSheet
 import dagger.Provides
@@ -234,12 +233,9 @@ class ActionPickerActivity : AppCompatActivity() {
     // endregion
 
     private fun showAddLinkSheet() {
-        StreamingLinkSheet(this, object : StreamingLinkSheet.Host {
-            override fun useShortcut(shortcut: PlaylistShortcut) {
-                viewModel.selectedAction.value = PlayPlaylistShortcutAction(
-                        this@ActionPickerActivity, shortcut.name, shortcut.link)
-            }
-        }, StreamingLinkSheet.Mode.PICK).show()
+        StreamingLinkSheet(this, picking = true) { shortcut, _ ->
+            viewModel.selectedAction.value = PlayPlaylistShortcutAction(this, shortcut.name, shortcut.link)
+        }.show()
     }
 
     private val pickObserver = androidx.lifecycle.Observer<PhoneAction?> {
@@ -446,6 +442,13 @@ class ActionPickerActivity : AppCompatActivity() {
 
     @dagger.Module
     class Module {
+        /** The catalogue is also the search index. Use the activity's language on pre-13
+         * Android without retaining the activity across a configuration change. */
+        @Provides
+        @Named(ActionPickerViewModel.ARG_PICKER_CONTEXT)
+        fun pickerContext(activity: ActionPickerActivity): Context =
+                activity.applicationContext.createConfigurationContext(activity.resources.configuration)
+
         @Provides
         @Named(ActionPickerViewModel.ARG_SHOW_NONE)
         fun displayNone(actionPickerActivity: ActionPickerActivity) = actionPickerActivity.displayNone

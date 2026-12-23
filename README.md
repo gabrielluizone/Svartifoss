@@ -172,7 +172,9 @@ Information comes from the player and accessible local-file tags. Optional **Mus
 
 ### Keep favorite music one tap away
 
-Share or paste a streaming link on the phone to save a shortcut to a track, album, artist, playlist, show, episode or mix. Reorder shortcuts, inspect the destination and optionally fetch its cover art. Picked on the watch, a shortcut opens with its cover and a choice of **Play** or **Shuffle**, made each time rather than when the link is saved. The watch tries direct playback through the target app's supported interfaces; if that is unavailable, the phone opens the link visibly.
+Share a streaming link with Svartifoss or paste it under **Actions → Saved shortcuts** on the phone. You can save a track, album, artist, playlist, show, episode or mix. Select one or more shortcuts to add them to the watch menu. Under **Actions → Menu on watch**, drag actions into the order you want or tap **+** to add a command. Reordering that menu leaves your saved shortcuts in their own order.
+
+On the watch, open a shortcut to see its cover and choose **Play** or **Shuffle** for supported collections. The watch tries to start playback through the target app. If the app cannot start playback in the background, the phone opens the link.
 
 A saved link also becomes an **assignable action**: put a favorite playlist on a physical button, gesture or quick-panel slot. The action catalogue additionally includes service-specific destinations such as liked music on YouTube Music, Spotify and SoundCloud, and Deezer Flow, subject to service support.
 

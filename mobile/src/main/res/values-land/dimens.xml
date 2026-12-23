@@ -1,0 +1,4 @@
+<resources>
+    <dimen name="actions_list_end_inset">80dp</dimen>
+    <dimen name="actions_list_bottom_inset">8dp</dimen>
+</resources>

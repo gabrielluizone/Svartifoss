@@ -151,7 +151,10 @@
     <string name="playing_controls">کنترل‌ها هنگام پخش</string>
     <string name="stopped_controls">کنترل‌ها بدون پخش</string>
     <string name="actions_menu">منوی اقدامات</string>
-    <string name="actions_intro">هر دو رویه اقدامات ساعت خود را با کنترل‌های پخش، برنامه‌ها یا آهنگ‌ها، آلبوم‌ها و لیست‌های پخش ذخیره‌شده پیکربندی کنید. پنل سریع فشرده باقی می‌ماند؛ منوی زیر می‌تواند فهرست مرتب‌شده طولانی‌تری داشته باشد.</string>
+    <string name="actions_intro">برای باز کردن این منو، در پخش‌کنندهٔ ساعت به بالا بکشید.</string>
+    <string name="actions_favorites_hint">برای دیدن این کنش‌ها در پنل سریع، بخش علاقه‌مندی‌ها را اضافه کنید.</string>
+    <string name="shortcuts_select_hint">میان‌برهایی را که می‌خواهید به منوی ساعت اضافه کنید انتخاب کنید.</string>
+    <string name="shortcut_already_saved">قبلاً با نام «%1$s» ذخیره شده است</string>
     <string name="actions_quick_panel_section">پنل سریع</string>
     <string name="actions_watch_menu_section">منو روی ساعت</string>
     <plurals name="actions_list_summary">
@@ -180,7 +183,7 @@
     <string name="add_menu_actions_desc">پخش، صدا، صفحه‌های ساعت، برنامه‌ها، Tasker…</string>
     <string name="add_menu_or_link">یا یک پیوند اضافه کنید</string>
     <string name="add_link_title">افزودن پیوند</string>
-    <string name="add_link_subtitle">پیوند یک لیست پخش، آلبوم یا آهنگ را جای‌گذاری کنید. این در میان‌برهای پخش ذخیره شده و بی‌درنگ استفاده می‌شود.</string>
+    <string name="add_link_subtitle">پیوند یک لیست پخش، آلبوم یا آهنگ را جای‌گذاری کنید. این در میان‌برهای ذخیره‌شده ذخیره شده و بی‌درنگ استفاده می‌شود.</string>
     <string name="add_link_use">استفاده از این پیوند</string>
     <plurals name="add_menu_add_selected">
         <item quantity="one">افزودن %1$d به منو</item>
@@ -1357,6 +1360,7 @@
     <string name="action_play_liked_songs">آهنگ‌های پسندیده‌شده</string>
     <string name="action_play_spotify_liked_songs">آهنگ‌های پسندیده‌شده</string>
     <string name="action_play_soundcloud_likes">آهنگ‌های پسندیده‌شده</string>
+    <string name="action_switch_player">تغییر پخش‌کننده</string>
     <string name="action_my_playlists">میان‌برهای پخش</string>
     <string name="action_show_streaming_library">نمایش همه میان‌برهای ذخیره‌شده</string>
     <string name="picker_section_apps">برنامه‌ها و خودکارسازی</string>

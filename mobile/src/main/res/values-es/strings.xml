@@ -149,7 +149,10 @@
     <string name="playing_controls">Controles durante la reproducción</string>
     <string name="stopped_controls">Controles sin reproducción</string>
     <string name="actions_menu">Menú de acciones</string>
-    <string name="actions_intro">Configura ambas superficies de acciones de tu reloj con controles de reproducción, apps o pistas, álbumes y listas guardadas. El panel rápido se mantiene compacto; el menú de abajo puede contener una lista ordenada más larga.</string>
+    <string name="actions_intro">Desliza hacia arriba en el reproductor del reloj para abrir este menú.</string>
+    <string name="actions_favorites_hint">Añade el bloque Favoritos para ver estas acciones en el panel rápido.</string>
+    <string name="shortcuts_select_hint">Selecciona los accesos directos que quieras añadir al menú del reloj.</string>
+    <string name="shortcut_already_saved">Ya se guardó como «%1$s»</string>
     <string name="actions_quick_panel_section">Panel rápido</string>
     <string name="actions_watch_menu_section">Menú en el reloj</string>
     <plurals name="actions_list_summary">
@@ -1349,6 +1352,7 @@
     <string name="action_play_liked_songs">Canciones que me gustan</string>
     <string name="action_play_spotify_liked_songs">Canciones que me gustan</string>
     <string name="action_play_soundcloud_likes">Canciones que me gustan</string>
+    <string name="action_switch_player">Cambiar de reproductor</string>
     <string name="action_my_playlists">Accesos directos de streaming</string>
     <string name="action_show_streaming_library">Mostrar todos los accesos directos guardados</string>
     <string name="picker_section_apps">Apps &amp; automatización</string>

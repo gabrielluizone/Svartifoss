@@ -62,14 +62,6 @@ class ActionListViewModel @Inject constructor(@param:LocalActivityConfig val act
         saveActions()
     }
 
-    /** Adds several actions with one save, so a bulk add is one write and one send to the watch
-     *  rather than one per row. */
-    fun addActions(newActions: List<PhoneAction>) {
-        if (newActions.isEmpty()) return
-        newActions.forEach { actionStore.add(itemFromPhoneAction(it)) }
-        saveActions()
-    }
-
     /**
      * Rebuilds the list from the shared config so external edits are picked up - e.g. renaming or
      * repointing a saved streaming shortcut updates its assigned copies (see
@@ -77,7 +69,11 @@ class ActionListViewModel @Inject constructor(@param:LocalActivityConfig val act
      * later reorder/edit here would even write it back, undoing the propagation.
      */
     fun refreshFromConfig() {
-        actionStore = ArrayList(actionListConfig.actions.map(this::itemFromPhoneAction))
+        val latest = actionListConfig.actions
+        if (latest.size != actionStore.size || latest.indices.any { latest[it] !== actionStore[it].item }) {
+            actionStore = ArrayList(latest.map(this::itemFromPhoneAction))
+        }
+        // Rebind even unchanged entries to pick up artwork fetched on the library page.
         actions.value = actionStore
     }
 

@@ -106,7 +106,6 @@ import com.svartifoss.snfell.view.watchface.home.HomePagesPreference
 import com.svartifoss.snfell.view.watchface.home.WatchHomePages
 import com.svartifoss.snfell.view.watchface.home.WatchHomeModel
 import com.svartifoss.snfell.view.watchface.home.HomeThemesPreference
-import com.svartifoss.snfell.view.settings.PlaylistShortcutsActivity
 import com.svartifoss.snfell.view.settings.SettingsCatalog
 import com.svartifoss.snfell.view.settings.parseHexOrDefault
 import com.svartifoss.snfell.view.settings.showLyraColorPickerDialog
@@ -3907,7 +3906,7 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
     private fun initStreamingShortcutsGuide() {
         findPreference<Preference>("watch_streaming_shortcuts")?.onPreferenceClickListener =
                 Preference.OnPreferenceClickListener {
-                    startActivity(Intent(requireContext(), PlaylistShortcutsActivity::class.java))
+                    (activity as? com.svartifoss.snfell.view.mainactivity.MainActivity)?.openSavedShortcuts()
                     true
                 }
         refreshStreamingShortcutsGuide()

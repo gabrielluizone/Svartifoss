@@ -2,9 +2,9 @@ package com.svartifoss.snfell.di
 
 import com.svartifoss.snfell.music.MusicService
 import com.svartifoss.snfell.view.actionlist.ActionEditorActivity
+import com.svartifoss.snfell.view.actionlist.SavedShortcutsFragment
 import com.svartifoss.snfell.view.buttonconfig.ActionPickerActivity
 import com.svartifoss.snfell.view.mainactivity.MainActivity
-import com.svartifoss.snfell.view.settings.PlaylistShortcutsActivity
 import com.svartifoss.snfell.view.watchface.QuickPanelEditorActivity
 import dagger.Module
 import dagger.android.ContributesAndroidInjector
@@ -25,7 +25,7 @@ abstract class MainInjectorsModule {
     abstract fun contributeActionEditorActivity(): ActionEditorActivity
 
     @ContributesAndroidInjector
-    abstract fun contributePlaylistShortcutsActivity(): PlaylistShortcutsActivity
+    abstract fun contributeSavedShortcutsFragment(): SavedShortcutsFragment
 
     @ContributesAndroidInjector
     abstract fun contributeQuickPanelEditorActivity(): QuickPanelEditorActivity

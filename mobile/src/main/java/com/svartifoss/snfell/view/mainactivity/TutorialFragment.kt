@@ -52,7 +52,7 @@ class TutorialFragment : Fragment() {
             getString(R.string.controls_header),
             "${getString(R.string.controls_state_playing)} / ${getString(R.string.controls_state_stopped)}"
         )
-        val actionsPath = getString(R.string.actions_menu)
+        val actionsPath = getString(R.string.nav_actions)
         val behaviorPath = getString(
             R.string.settings_search_breadcrumb,
             getString(R.string.action_settings),
@@ -74,7 +74,8 @@ class TutorialFragment : Fragment() {
         bindCard(view, R.id.card_swipe_up, R.drawable.ic_playlist_play,
             R.string.tutorial_swipe_up_title, R.string.tutorial_swipe_up_desc, accent, controlsPath)
         bindCard(view, R.id.card_shortcuts, R.drawable.ic_playlist_add,
-            R.string.tutorial_shortcuts_title, R.string.tutorial_shortcuts_desc, accent, actionsPath)
+            R.string.tutorial_shortcuts_title, R.string.tutorial_shortcuts_desc, accent,
+            getString(R.string.settings_search_breadcrumb, actionsPath, getString(R.string.add_menu_saved_title)))
         bindCard(view, R.id.card_yt_music, commonR.drawable.action_liked_songs,
             R.string.tutorial_yt_music_title, R.string.tutorial_yt_music_desc, accent, actionsPath)
         bindCard(view, R.id.card_exit, commonR.drawable.button_back,

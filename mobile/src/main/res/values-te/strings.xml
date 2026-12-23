@@ -593,7 +593,10 @@
     <string name="playing_controls">ప్లే అవుతున్నప్పుడు నియంత్రణలు</string>
     <string name="stopped_controls">ప్లేబ్యాక్ లేనప్పుడు నియంత్రణలు</string>
     <string name="actions_menu">చర్యల మెనూ</string>
-    <string name="actions_intro">మీ గడియారంలోని రెండు చర్య ఉపరితలాలను playback నియంత్రణలు, apps లేదా సేవ్ చేసిన ట్రాక్‌లు, ఆల్బమ్‌లు మరియు playlists తో కాన్ఫిగర్ చేయండి. క్విక్ ప్యానెల్ కాంపాక్ట్‌గా ఉంటుంది; క్రింద మెనూలో ఎక్కువ పొడవైన క్రమబద్ధ జాబితాను ఉంచవచ్చు.</string>
+    <string name="actions_intro">ఈ మెనూను తెరవడానికి వాచ్ ప్లేయర్‌లో పైకి స్వైప్ చేయండి.</string>
+    <string name="actions_favorites_hint">ఈ చర్యలను త్వరిత ప్యానెల్‌లో చూడటానికి ఇష్టమైనవి బ్లాక్‌ను జోడించండి.</string>
+    <string name="shortcuts_select_hint">వాచ్ మెనూకు జోడించాల్సిన షార్ట్‌కట్‌లను ఎంచుకోండి.</string>
+    <string name="shortcut_already_saved">ఇప్పటికే “%1$s”గా సేవ్ అయింది</string>
     <string name="actions_quick_panel_section">క్విక్ ప్యానెల్</string>
     <string name="actions_watch_menu_section">గడియారంలోని మెనూ</string>
     <plurals name="actions_list_summary">
@@ -1980,6 +1983,7 @@
     <string name="action_play_liked_songs">లైక్ చేసిన పాటలు</string>
     <string name="action_play_spotify_liked_songs">లైక్ చేసిన పాటలు</string>
     <string name="action_play_soundcloud_likes">లైక్ చేసిన ట్రాక్‌లు</string>
+    <string name="action_switch_player">ప్లేయర్ మార్చు</string>
     <string name="action_my_playlists">స్ట్రీమింగ్ షార్ట్‌కట్‌లు</string>
     <string name="action_show_streaming_library">సేవ్ చేసిన అన్ని షార్ట్‌కట్‌లను చూపించండి</string>
     <string name="picker_section_apps">Apps &amp; ఆటోమేషన్</string>

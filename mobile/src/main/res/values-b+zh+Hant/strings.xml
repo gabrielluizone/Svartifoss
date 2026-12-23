@@ -164,7 +164,10 @@
     <string name="playing_controls">播放時控制項</string>
     <string name="stopped_controls">未播放時控制項</string>
     <string name="actions_menu">動作選單</string>
-    <string name="actions_intro">在手錶的兩個動作介面中設定播放控制、應用程式，或已儲存的曲目、專輯與播放清單。快速面板保持精簡；下方選單則可容納較長的排序清單。</string>
+    <string name="actions_intro">在手錶播放器上向上滑動即可開啟此選單。</string>
+    <string name="actions_favorites_hint">加入「我的最愛」區塊，即可在快捷面板中查看這些動作。</string>
+    <string name="shortcuts_select_hint">選取要加入手錶選單的捷徑。</string>
+    <string name="shortcut_already_saved">已儲存為「%1$s」</string>
     <string name="actions_quick_panel_section">快速面板</string>
     <string name="actions_watch_menu_section">手錶選單</string>
     <plurals name="actions_list_summary">
@@ -192,7 +195,7 @@
     <string name="add_menu_actions_desc">播放、音量、手錶畫面、應用程式、Tasker…</string>
     <string name="add_menu_or_link">或新增連結</string>
     <string name="add_link_title">新增連結</string>
-    <string name="add_link_subtitle">貼上播放清單、專輯或曲目的連結。會儲存到串流捷徑中並立即使用。</string>
+    <string name="add_link_subtitle">貼上播放清單、專輯或曲目的連結。會儲存到已儲存的捷徑中並立即使用。</string>
     <string name="add_link_use">使用此連結</string>
     <plurals name="add_menu_add_selected">
         <item quantity="other">將 %1$d 項新增至選單</item>
@@ -2013,6 +2016,7 @@
     <string name="action_play_liked_songs">喜歡的歌曲</string>
     <string name="action_play_spotify_liked_songs">喜歡的歌曲</string>
     <string name="action_play_soundcloud_likes">喜歡的曲目</string>
+    <string name="action_switch_player">切換播放器</string>
     <string name="action_my_playlists">串流捷徑</string>
     <string name="action_show_streaming_library">顯示所有已儲存捷徑</string>
     <string name="picker_section_apps">應用程式與自動化</string>

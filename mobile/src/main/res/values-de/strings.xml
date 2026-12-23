@@ -151,7 +151,10 @@
     <string name="playing_controls">Steuerung während der Wiedergabe</string>
     <string name="stopped_controls">Steuerung ohne Wiedergabe</string>
     <string name="actions_menu">Aktionsmenü</string>
-    <string name="actions_intro">Konfiguriere beide Aktionsoberflächen deiner Uhr mit Wiedergabesteuerung, Apps oder gespeicherten Titeln, Alben und Playlists. Das Schnellpanel bleibt kompakt; das Menü darunter kann eine längere geordnete Liste aufnehmen.</string>
+    <string name="actions_intro">Wische im Player der Uhr nach oben, um dieses Menü zu öffnen.</string>
+    <string name="actions_favorites_hint">Füge den Block „Favoriten“ hinzu, um diese Aktionen im Schnellzugriff zu sehen.</string>
+    <string name="shortcuts_select_hint">Wähle die Verknüpfungen für das Uhrenmenü aus.</string>
+    <string name="shortcut_already_saved">Bereits als „%1$s“ gespeichert</string>
     <string name="actions_quick_panel_section">Schnellpanel</string>
     <string name="actions_watch_menu_section">Menü auf der Uhr</string>
     <plurals name="actions_list_summary">
@@ -180,7 +183,7 @@
     <string name="add_menu_actions_desc">Wiedergabe, Lautstärke, Uhr-Bildschirme, Apps, Tasker …</string>
     <string name="add_menu_or_link">Oder Link hinzufügen</string>
     <string name="add_link_title">Link hinzufügen</string>
-    <string name="add_link_subtitle">Füge einen Link zu einer Playlist, einem Album oder einem Titel ein. Er wird in den Streaming-Verknüpfungen gespeichert und sofort verwendet.</string>
+    <string name="add_link_subtitle">Füge einen Link zu einer Playlist, einem Album oder einem Titel ein. Er wird in den Gespeicherte Verknüpfungen gespeichert und sofort verwendet.</string>
     <string name="add_link_use">Diesen Link verwenden</string>
     <plurals name="add_menu_add_selected">
         <item quantity="one">%1$d zum Menü hinzufügen</item>
@@ -1358,6 +1361,7 @@
     <string name="action_play_liked_songs">Gefällt mir-Songs</string>
     <string name="action_play_spotify_liked_songs">Gefällt mir-Songs</string>
     <string name="action_play_soundcloud_likes">Gefällt mir-Songs</string>
+    <string name="action_switch_player">Player wechseln</string>
     <string name="action_my_playlists">Streaming-Verknüpfungen</string>
     <string name="action_show_streaming_library">Alle gespeicherten Verknüpfungen anzeigen</string>
     <string name="picker_section_apps">Apps &amp; Automatisierung</string>

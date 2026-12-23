@@ -151,7 +151,10 @@
     <string name="playing_controls">Bediening tijdens afspelen</string>
     <string name="stopped_controls">Bediening zonder afspelen</string>
     <string name="actions_menu">Actiemenu</string>
-    <string name="actions_intro">Configureer beide actie-oppervlakken van je horloge met afspeelbediening, apps of opgeslagen nummers, albums en afspeellijsten. Het snelpaneel blijft compact; het menu hieronder kan een langere geordende lijst bevatten.</string>
+    <string name="actions_intro">Veeg omhoog in de speler op je horloge om dit menu te openen.</string>
+    <string name="actions_favorites_hint">Voeg het blok Favorieten toe om deze acties in het snelpaneel te zien.</string>
+    <string name="shortcuts_select_hint">Kies de snelkoppelingen voor het menu op je horloge.</string>
+    <string name="shortcut_already_saved">Al opgeslagen als ‘%1$s’</string>
     <string name="actions_quick_panel_section">Snelpaneel</string>
     <string name="actions_watch_menu_section">Menu op horloge</string>
     <plurals name="actions_list_summary">
@@ -1362,6 +1365,7 @@
     <string name="action_play_liked_songs">Leuk gevonden nummers</string>
     <string name="action_play_spotify_liked_songs">Leuk gevonden nummers</string>
     <string name="action_play_soundcloud_likes">Leuk gevonden nummers</string>
+    <string name="action_switch_player">Van speler wisselen</string>
     <string name="action_my_playlists">Streamingsnelkoppelingen</string>
     <string name="action_show_streaming_library">Alle opgeslagen snelkoppelingen tonen</string>
     <string name="picker_section_apps">Apps &amp; automatisering</string>

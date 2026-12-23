@@ -164,7 +164,10 @@
     <string name="playing_controls">재생 중 컨트롤</string>
     <string name="stopped_controls">재생 없을 때 컨트롤</string>
     <string name="actions_menu">동작 메뉴</string>
-    <string name="actions_intro">시계의 두 동작 화면 모두에 재생 컨트롤, 앱 또는 저장된 트랙, 앨범 및 재생목록을 구성하세요. 빠른 패널은 간결하게 유지되고 아래 메뉴에는 더 긴 순서 지정 목록을 담을 수 있습니다.</string>
+    <string name="actions_intro">시계 플레이어에서 위로 스와이프하면 이 메뉴가 열립니다.</string>
+    <string name="actions_favorites_hint">빠른 패널에 이 동작을 표시하려면 즐겨찾기 블록을 추가하세요.</string>
+    <string name="shortcuts_select_hint">시계 메뉴에 추가할 바로가기를 선택하세요.</string>
+    <string name="shortcut_already_saved">이미 ‘%1$s’ 이름으로 저장되어 있습니다</string>
     <string name="actions_quick_panel_section">빠른 패널</string>
     <string name="actions_watch_menu_section">시계 메뉴</string>
     <plurals name="actions_list_summary">
@@ -192,7 +195,7 @@
     <string name="add_menu_actions_desc">재생, 볼륨, 시계 화면, 앱, Tasker 등…</string>
     <string name="add_menu_or_link">또는 링크 추가</string>
     <string name="add_link_title">링크 추가</string>
-    <string name="add_link_subtitle">재생목록, 앨범 또는 트랙 링크를 붙여넣으세요. 스트리밍 바로가기에 저장되어 바로 사용됩니다.</string>
+    <string name="add_link_subtitle">재생목록, 앨범 또는 트랙 링크를 붙여넣으세요. 저장된 바로가기에 저장되어 바로 사용됩니다.</string>
     <string name="add_link_use">이 링크 사용</string>
     <plurals name="add_menu_add_selected">
         <item quantity="other">메뉴에 %1$d개 추가</item>
@@ -2013,6 +2016,7 @@
     <string name="action_play_liked_songs">좋아요 표시한 노래</string>
     <string name="action_play_spotify_liked_songs">좋아요 표시한 노래</string>
     <string name="action_play_soundcloud_likes">좋아요 표시한 트랙</string>
+    <string name="action_switch_player">플레이어 전환</string>
     <string name="action_my_playlists">스트리밍 바로가기</string>
     <string name="action_show_streaming_library">저장된 바로가기 모두 표시</string>
     <string name="picker_section_apps">앱 및 자동화</string>

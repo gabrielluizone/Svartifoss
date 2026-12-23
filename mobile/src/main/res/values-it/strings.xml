@@ -151,7 +151,10 @@
     <string name="playing_controls">Controlli durante la riproduzione</string>
     <string name="stopped_controls">Controlli senza riproduzione</string>
     <string name="actions_menu">Menu azioni</string>
-    <string name="actions_intro">Configura entrambe le superfici di azione del tuo orologio con controlli di riproduzione, app o tracce, album e playlist salvate. Il pannello rapido rimane compatto; il menu sottostante può contenere un elenco ordinato più lungo.</string>
+    <string name="actions_intro">Scorri verso l’alto nel lettore dell’orologio per aprire questo menu.</string>
+    <string name="actions_favorites_hint">Aggiungi il blocco Preferiti per vedere queste azioni nel pannello rapido.</string>
+    <string name="shortcuts_select_hint">Seleziona le scorciatoie da aggiungere al menu dell’orologio.</string>
+    <string name="shortcut_already_saved">Già salvato come “%1$s”</string>
     <string name="actions_quick_panel_section">Pannello rapido</string>
     <string name="actions_watch_menu_section">Menu sull\'orologio</string>
     <plurals name="actions_list_summary">
@@ -1357,6 +1360,7 @@
     <string name="action_play_liked_songs">Canzoni piaciute</string>
     <string name="action_play_spotify_liked_songs">Canzoni piaciute</string>
     <string name="action_play_soundcloud_likes">Canzoni piaciute</string>
+    <string name="action_switch_player">Cambia lettore</string>
     <string name="action_my_playlists">Scorciatoie streaming</string>
     <string name="action_show_streaming_library">Mostra tutte le scorciatoie salvate</string>
     <string name="picker_section_apps">App &amp; automazione</string>

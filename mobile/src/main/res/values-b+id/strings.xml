@@ -151,7 +151,10 @@
     <string name="playing_controls">Kontrol saat memutar</string>
     <string name="stopped_controls">Kontrol tanpa pemutaran</string>
     <string name="actions_menu">Menu aksi</string>
-    <string name="actions_intro">Konfigurasikan kedua permukaan aksi jam tangan Anda dengan kontrol pemutaran, aplikasi, atau trek, album, dan daftar putar tersimpan. Panel cepat tetap ringkas; menu di bawah dapat berisi daftar berurutan yang lebih panjang.</string>
+    <string name="actions_intro">Geser ke atas di pemutar jam untuk membuka menu ini.</string>
+    <string name="actions_favorites_hint">Tambahkan blok Favorit untuk melihat tindakan ini di panel cepat.</string>
+    <string name="shortcuts_select_hint">Pilih pintasan untuk ditambahkan ke menu jam.</string>
+    <string name="shortcut_already_saved">Sudah disimpan sebagai “%1$s”</string>
     <string name="actions_quick_panel_section">Panel cepat</string>
     <string name="actions_watch_menu_section">Menu di jam tangan</string>
     <plurals name="actions_list_summary">
@@ -1355,6 +1358,7 @@
     <string name="action_play_liked_songs">Lagu yang disukai</string>
     <string name="action_play_spotify_liked_songs">Lagu yang disukai</string>
     <string name="action_play_soundcloud_likes">Lagu yang disukai</string>
+    <string name="action_switch_player">Ganti pemutar</string>
     <string name="action_my_playlists">Pintasan streaming</string>
     <string name="action_show_streaming_library">Tampilkan semua pintasan tersimpan</string>
     <string name="picker_section_apps">Aplikasi &amp; otomatisasi</string>

@@ -164,7 +164,10 @@
     <string name="playing_controls">Ovládanie počas prehrávania</string>
     <string name="stopped_controls">Ovládanie bez prehrávania</string>
     <string name="actions_menu">Ponuka akcií</string>
-    <string name="actions_intro">Nakonfigurujte obe plochy akcií na hodinkách pomocou ovládania prehrávania, aplikácií alebo uložených skladieb, albumov a zoznamov skladieb. Rýchly panel zostáva kompaktný; ponuka nižšie môže obsahovať dlhší zoradený zoznam.</string>
+    <string name="actions_intro">Ponuku otvoríte potiahnutím nahor v prehrávači na hodinkách.</string>
+    <string name="actions_favorites_hint">Pridajte blok Obľúbené a tieto akcie sa zobrazia na rýchlom paneli.</string>
+    <string name="shortcuts_select_hint">Vyberte skratky na pridanie do ponuky hodiniek.</string>
+    <string name="shortcut_already_saved">Už uložené ako „%1$s“</string>
     <string name="actions_quick_panel_section">Rýchly panel</string>
     <string name="actions_watch_menu_section">Ponuka na hodinkách</string>
     <plurals name="actions_list_summary">
@@ -2019,6 +2022,7 @@
     <string name="action_play_liked_songs">Obľúbené skladby</string>
     <string name="action_play_spotify_liked_songs">Obľúbené skladby</string>
     <string name="action_play_soundcloud_likes">Obľúbené skladby</string>
+    <string name="action_switch_player">Prepnúť prehrávač</string>
     <string name="action_my_playlists">Skratky streamovania</string>
     <string name="action_show_streaming_library">Zobraziť všetky uložené skratky</string>
     <string name="picker_section_apps">Aplikácie &amp; automatizácia</string>

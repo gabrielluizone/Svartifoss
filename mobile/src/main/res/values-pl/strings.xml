@@ -164,7 +164,10 @@
     <string name="playing_controls">Sterowanie podczas odtwarzania</string>
     <string name="stopped_controls">Sterowanie bez odtwarzania</string>
     <string name="actions_menu">Menu akcji</string>
-    <string name="actions_intro">Skonfiguruj obie powierzchnie akcji na zegarku za pomocą sterowania odtwarzaniem, aplikacji lub zapisanych utworów, albumów i playlist. Szybki panel pozostaje kompaktowy, a menu poniżej może zawierać dłuższą uporządkowaną listę.</string>
+    <string name="actions_intro">Przesuń w górę w odtwarzaczu na zegarku, by otworzyć to menu.</string>
+    <string name="actions_favorites_hint">Dodaj blok Ulubione, aby zobaczyć te czynności w szybkim panelu.</string>
+    <string name="shortcuts_select_hint">Wybierz skróty do dodania do menu zegarka.</string>
+    <string name="shortcut_already_saved">Już zapisano jako „%1$s”</string>
     <string name="actions_quick_panel_section">Szybki panel</string>
     <string name="actions_watch_menu_section">Menu na zegarku</string>
     <plurals name="actions_list_summary">
@@ -2019,6 +2022,7 @@
     <string name="action_play_liked_songs">Polubione utwory</string>
     <string name="action_play_spotify_liked_songs">Polubione utwory</string>
     <string name="action_play_soundcloud_likes">Polubione utwory</string>
+    <string name="action_switch_player">Zmień odtwarzacz</string>
     <string name="action_my_playlists">Skróty strumieniowe</string>
     <string name="action_show_streaming_library">Pokaż wszystkie zapisane skróty</string>
     <string name="picker_section_apps">Aplikacje &amp; automatyzacja</string>

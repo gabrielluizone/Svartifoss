@@ -17,52 +17,54 @@ import android.widget.ImageView
 import android.widget.TextView
 import androidx.core.content.ContextCompat
 import androidx.core.content.res.ResourcesCompat
+import androidx.core.os.ConfigurationCompat
 import androidx.core.view.AccessibilityDelegateCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
-import androidx.preference.PreferenceManager
 import androidx.lifecycle.Observer
+import androidx.preference.PreferenceManager
 import androidx.recyclerview.widget.DividerItemDecoration
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
-import com.google.android.material.floatingactionbutton.FloatingActionButton
+import com.google.android.material.snackbar.Snackbar
 import com.h6ah4i.android.widget.advrecyclerview.animator.DraggableItemAnimator
 import com.h6ah4i.android.widget.advrecyclerview.draggable.DraggableItemAdapter
 import com.h6ah4i.android.widget.advrecyclerview.draggable.ItemDraggableRange
 import com.h6ah4i.android.widget.advrecyclerview.draggable.RecyclerViewDragDropManager
 import com.h6ah4i.android.widget.advrecyclerview.utils.AbstractDraggableItemViewHolder
-import com.svartifoss.snfell.R
-import com.svartifoss.snfell.actions.PhoneAction
-import com.svartifoss.snfell.actions.PlayPlaylistShortcutAction
-import com.svartifoss.snfell.actions.appplay.AppPlayAction
-import com.svartifoss.snfell.common.MiscPreferences
-import com.svartifoss.snfell.common.QuickPanelStack
-import com.svartifoss.snfell.view.watchface.QuickPanelBlockText
-import com.svartifoss.snfell.view.watchface.QuickPanelEditorActivity
-import com.svartifoss.snfell.config.ActionConfig
-import com.svartifoss.snfell.config.CustomIconStorage
-import com.svartifoss.snfell.di.LocalActivityConfig
-import com.svartifoss.snfell.view.buttonconfig.ActionPickerActivity
-import com.svartifoss.snfell.databinding.FragmentActionListBinding
-import com.svartifoss.snfell.di.InjectableViewModelFactory
-import com.svartifoss.snfell.music.PlaylistShortcut
-import com.svartifoss.snfell.util.IdentifiedItem
-import com.svartifoss.snfell.view.FabFragment
-import com.svartifoss.snfell.view.TitledActivity
 import com.matejdro.wearutils.miscutils.VibratorCompat
 import com.matejdro.wearutils.preferences.definition.Preferences
-import com.matejdro.wearutils.preferencesync.PreferencePusher
+import com.svartifoss.snfell.R
+import com.svartifoss.snfell.actions.OpenMenuAction
+import com.svartifoss.snfell.actions.OpenPlaylistShortcutsAction
+import com.svartifoss.snfell.actions.PhoneAction
+import com.svartifoss.snfell.actions.PlayPlaylistShortcutAction
+import com.svartifoss.snfell.actions.ShortcutMenuPlanner
+import com.svartifoss.snfell.actions.appplay.AppPlayAction
+import com.svartifoss.snfell.common.MiscPreferences
+import com.svartifoss.snfell.common.QuickPanelBlockType
+import com.svartifoss.snfell.common.QuickPanelStack
+import com.svartifoss.snfell.common.SwipeGesture
+import com.svartifoss.snfell.common.buttonconfig.ButtonInfo
+import com.svartifoss.snfell.common.buttonconfig.GESTURE_SINGLE_TAP
+import com.svartifoss.snfell.config.ActionConfig
+import com.svartifoss.snfell.config.CustomIconStorage
+import com.svartifoss.snfell.databinding.FragmentActionListBinding
+import com.svartifoss.snfell.di.InjectableViewModelFactory
+import com.svartifoss.snfell.di.LocalActivityConfig
+import com.svartifoss.snfell.music.PlaylistShortcut
+import com.svartifoss.snfell.music.PlaylistShortcutStorage
+import com.svartifoss.snfell.util.IdentifiedItem
+import com.svartifoss.snfell.view.watchface.QuickPanelEditorActivity
 import dagger.android.support.AndroidSupportInjection
 import javax.inject.Inject
 
 @SuppressLint("NotifyDataSetChanged")
-class ActionListFragment : Fragment(), FabFragment, RecyclerViewDragDropManager.OnItemDragEventListener {
+class ActionListFragment : Fragment(), RecyclerViewDragDropManager.OnItemDragEventListener {
     companion object {
-        const val REQUEST_CODE_EDIT_WINDOW = 1031
-
-
+        private const val REQUEST_CODE_EDIT_WINDOW = 1031
         private const val STATE_LAST_EDITED_ACTION_POSITION = "LastEditedActionPosition"
     }
 
@@ -102,16 +104,6 @@ class ActionListFragment : Fragment(), FabFragment, RecyclerViewDragDropManager.
         outState.putInt(STATE_LAST_EDITED_ACTION_POSITION, lastEditedActionPosition)
 
         super.onSaveInstanceState(outState)
-    }
-
-    override fun onStart() {
-        super.onStart()
-        if (parentFragmentManager.findFragmentById(R.id.fragment_container) !== this) return
-
-        val activity = activity
-        if (activity is TitledActivity) {
-            activity.updateActivityTitle(getString(R.string.actions_menu))
-        }
     }
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
@@ -154,92 +146,33 @@ class ActionListFragment : Fragment(), FabFragment, RecyclerViewDragDropManager.
         )
         dragDropManager.attachRecyclerView(recycler)
 
-        setupQuickPanelToggles()
-    }
-
-    /** The quick-actions-panel entry row above the list: opens the panel editor, which holds
-     *  everything the panel is made of - the order of its blocks, its buttons, its tools and the
-     *  favourites starred below. It used to open a dialog with the panel's three buttons, and the
-     *  whole section vanished while those buttons came from the playing app; the editor is there
-     *  whichever the source is, because the buttons are one block among several now. */
-    private fun setupQuickPanelToggles() {
         binding.quickPanelRow.setOnClickListener {
             startActivity(QuickPanelEditorActivity.createIntent(requireContext()))
         }
-        refreshQuickPanelSummary()
-    }
-
-    override fun onResume() {
-        super.onResume()
-        // Pick up edits made elsewhere (e.g. a saved shortcut renamed in the Apps screen) so an
-        // assigned shortcut action shows its current name/link instead of the snapshot value.
-        viewModel.refreshFromConfig()
-        refreshQuickPanelSummary()
-    }
-
-    /** The panel's blocks, in order, as the row's summary. */
-    private fun refreshQuickPanelSummary() {
-        if (!::binding.isInitialized) {
-            return
-        }
-        binding.quickPanelSection.visibility = View.VISIBLE
-        val raw = Preferences.getString(
-                PreferenceManager.getDefaultSharedPreferences(requireContext()),
-                MiscPreferences.WEAR_QUICK_PANEL_BLOCKS)
-        binding.quickPanelRowSummary.text = QuickPanelStack.resolve(raw)
-                .joinToString(" · ") { getString(QuickPanelBlockText.title(it.type)) }
-    }
-
-    @Deprecated("Deprecated in Java")
-    override fun onActivityCreated(savedInstanceState: Bundle?) {
-        super.onActivityCreated(savedInstanceState)
-
         viewModel.actions.observe(viewLifecycleOwner, actionListListener)
         viewModel.openActionEditor.observe(viewLifecycleOwner, openEditDialogListener)
     }
 
-    override fun onDestroy() {
-        super.onDestroy()
+    override fun onResume() {
+        super.onResume()
+        // The adjacent page can append rows or rename shortcuts while this page is off screen.
+        viewModel.refreshFromConfig()
+        val swipe = ButtonInfo(false, SwipeGesture.UP, GESTURE_SINGLE_TAP)
+        val opensMenu = actionConfig.getPlayingConfig().getScreenAction(swipe) is OpenMenuAction &&
+                actionConfig.getStoppedConfig().getScreenAction(swipe) is OpenMenuAction
+        binding.menuGesture.setText(if (opensMenu) R.string.actions_intro else R.string.actions_menu)
+    }
 
+    override fun onDestroyView() {
         dragDropManager.release()
+        binding.recycler.adapter = null
+        super.onDestroyView()
     }
 
-    override fun onFabClicked() {
-        StreamingLinkSheet(requireContext(), addToMenuHost).show()
-    }
-
-    /** What the add sheet needs from this screen. The sheet owns the streaming-link flow; this is
-     *  only where its results land in the menu, and the way out to the full action picker. */
-    private val addToMenuHost = object : StreamingLinkSheet.Host {
-        override fun menuShortcutLinks(): List<String> =
-                viewModel.actions.value.orEmpty()
-                        .mapNotNull { (it.item as? PlayPlaylistShortcutAction)?.link }
-
-        override fun addShortcutsToMenu(shortcuts: List<PlaylistShortcut>) {
-            viewModel.addActions(shortcuts.map {
-                PlayPlaylistShortcutAction(requireContext(), it.name, it.link)
-            })
-            // The new rows land at the end; show them rather than leaving them below the fold.
-            if (actions.isNotEmpty()) binding.recycler.scrollToPosition(actions.lastIndex)
-        }
-
-        override fun openFullPicker() {
-            lastEditedActionPosition = -1
-            startActivityForResult(
-                    Intent(context, ActionEditorActivity::class.java),
-                    REQUEST_CODE_EDIT_WINDOW)
-        }
-
-        override fun onArtworkCached() {
-            if (!isAdded || !::listItemAdapter.isInitialized) return
-            // The rows were sent to the watch before their covers existed; send them again.
-            actionConfig.getActionList().retransmit()
-            listItemAdapter.notifyDataSetChanged()
-        }
-    }
-
-    override fun prepareFab(fab: FloatingActionButton) {
-        fab.contentDescription = getString(R.string.actions_add)
+    fun addAction() {
+        lastEditedActionPosition = -1
+        startActivityForResult(Intent(requireContext(), ActionEditorActivity::class.java),
+                REQUEST_CODE_EDIT_WINDOW)
     }
 
     private val actionListListener = Observer<List<IdentifiedItem<PhoneAction>>?> {
@@ -251,6 +184,7 @@ class ActionListFragment : Fragment(), FabFragment, RecyclerViewDragDropManager.
 
         binding.actionListEmpty.visibility = if (it.isEmpty()) View.VISIBLE else View.GONE
         binding.recycler.visibility = if (it.isEmpty()) View.GONE else View.VISIBLE
+        binding.actionListSummary.visibility = if (it.isEmpty()) View.GONE else View.VISIBLE
         binding.actionListSummary.text = resources.getQuantityString(
                 R.plurals.actions_list_summary,
                 it.size,
@@ -273,6 +207,19 @@ class ActionListFragment : Fragment(), FabFragment, RecyclerViewDragDropManager.
         val intent = Intent(context, ActionEditorActivity::class.java)
         intent.putExtra(ActionEditorActivity.EXTRA_ACTION, actions[it].item.serialize())
         startActivityForResult(intent, REQUEST_CODE_EDIT_WINDOW)
+    }
+
+    /** A favourite can be saved before the panel has a Favourites block. Never silently
+     * rearrange the panel or imply that the new favourite is already visible there. */
+    private fun offerFavoritesBlock() {
+        val raw = Preferences.getString(PreferenceManager.getDefaultSharedPreferences(requireContext()),
+                MiscPreferences.WEAR_QUICK_PANEL_BLOCKS)
+        if (QuickPanelStack.resolve(raw).any { it.type == QuickPanelBlockType.FAVORITES }) return
+        actionsSnackbar(getString(R.string.actions_favorites_hint), Snackbar.LENGTH_LONG)
+                .setAction(R.string.quick_panel_editor_add_block) {
+                    if (!isAdded) return@setAction
+                    startActivity(QuickPanelEditorActivity.createIntent(requireContext(), showBlocks = true))
+                }.show()
     }
 
     private fun buzz() {
@@ -310,7 +257,7 @@ class ActionListFragment : Fragment(), FabFragment, RecyclerViewDragDropManager.
             return false
         }
 
-        val actionTitle = actions[fromPosition].item.title
+        val actionTitle = holder.text.text
         ignoreNextUpdate = true
         viewModel.moveItem(fromPosition, toPosition)
         listItemAdapter.notifyItemMoved(fromPosition, toPosition)
@@ -330,6 +277,17 @@ class ActionListFragment : Fragment(), FabFragment, RecyclerViewDragDropManager.
     }
 
 
+    /** Before Android 13 AppCompat applies the in-app language to activities. Actions loaded
+     * from disk use the application context, which can still be in the system language. */
+    private fun displayTitle(action: PhoneAction): String {
+        val context = requireContext()
+        if (action.customTitle != null || ConfigurationCompat.getLocales(resources.configuration) ==
+                ConfigurationCompat.getLocales(context.applicationContext.resources.configuration)) {
+            return action.title
+        }
+        return PhoneAction.deserialize<PhoneAction>(context, action.serialize())?.title ?: action.title
+    }
+
     private inner class ListItemAdapter : RecyclerView.Adapter<ListItemHolder>(),
             DraggableItemAdapter<ListItemHolder> {
         init {
@@ -339,7 +297,16 @@ class ActionListFragment : Fragment(), FabFragment, RecyclerViewDragDropManager.
         override fun onBindViewHolder(holder: ListItemHolder, position: Int) {
             val phoneAction = actions[position].item
 
-            holder.text.text = phoneAction.title
+            holder.text.text = displayTitle(phoneAction)
+            val detail = when (phoneAction) {
+                is OpenPlaylistShortcutsAction -> getString(R.string.action_show_streaming_library)
+                is PlayPlaylistShortcutAction -> PlaylistShortcutStorage.describe(requireContext(),
+                        PlaylistShortcut(phoneAction.playlistName, phoneAction.link))
+                else -> null
+            }
+            holder.detail.text = detail
+            holder.detail.visibility = if (detail.isNullOrBlank() || detail == holder.text.text)
+                View.GONE else View.VISIBLE
             bindQuickPin(holder, phoneAction.inQuickPanel)
 
             // A streaming destination is listed with its cover, as the watch's menu lists it -
@@ -397,9 +364,12 @@ class ActionListFragment : Fragment(), FabFragment, RecyclerViewDragDropManager.
                 ContextCompat.getColor(context, R.color.lyra_text_secondary)
             }
             holder.quickPin.setColorFilter(tint)
-            holder.quickPin.alpha = if (pinned) 1f else 0.5f
-            holder.quickPin.contentDescription = getString(
-                    if (pinned) R.string.actions_quick_pin_remove else R.string.actions_quick_pin_add)
+            holder.quickPin.setImageResource(if (pinned) R.drawable.ic_bolt_filled else R.drawable.ic_bolt)
+            holder.quickPin.isSelected = pinned
+            val label = getString(if (pinned) R.string.actions_quick_pin_remove
+                    else R.string.actions_quick_pin_add)
+            holder.quickPin.contentDescription = getString(R.string.playlist_subtitle_format,
+                    holder.text.text, label)
         }
 
         override fun getItemCount(): Int = actions.size
@@ -427,17 +397,21 @@ class ActionListFragment : Fragment(), FabFragment, RecyclerViewDragDropManager.
     private inner class ListItemHolder(itemView: View) : AbstractDraggableItemViewHolder(itemView) {
         val icon: ImageView = itemView.findViewById(R.id.icon)
         val text: TextView = itemView.findViewById(R.id.text)
+        val detail: TextView = itemView.findViewById(R.id.action_detail)
         val quickPin: ImageView = itemView.findViewById(R.id.quick_pin)
 
         init {
             itemView.setOnClickListener {
-                viewModel.editAction(adapterPosition)
+                val position = bindingAdapterPosition
+                if (position != RecyclerView.NO_POSITION) viewModel.editAction(position)
             }
             quickPin.setOnClickListener {
                 val position = bindingAdapterPosition
                 if (position != RecyclerView.NO_POSITION) {
                     buzz()
-                    viewModel.setInQuickPanel(position, !actions[position].item.inQuickPanel)
+                    val pinned = !actions[position].item.inQuickPanel
+                    viewModel.setInQuickPanel(position, pinned)
+                    if (pinned) offerFavoritesBlock()
                 }
             }
 
@@ -513,8 +487,16 @@ class ActionListFragment : Fragment(), FabFragment, RecyclerViewDragDropManager.
 
             val newAction = PhoneAction.deserialize<PhoneAction>(requireContext(), actionBundle) ?: return
 
-            if (lastEditedActionPosition < 0) {
+            val otherLinks = viewModel.actions.value.orEmpty().mapIndexedNotNull { index, row ->
+                if (index == lastEditedActionPosition) null else (row.item as? PlayPlaylistShortcutAction)?.link
+            }
+            if (newAction is PlayPlaylistShortcutAction &&
+                    ShortcutMenuPlanner.isInMenu(otherLinks, newAction.link)) {
+                actionsSnackbar(getString(R.string.add_menu_already, newAction.title),
+                        Snackbar.LENGTH_SHORT).show()
+            } else if (lastEditedActionPosition < 0) {
                 viewModel.addAction(newAction)
+                binding.recycler.scrollToPosition(viewModel.actions.value.orEmpty().lastIndex)
             } else {
                 viewModel.actionEditFinished(newAction, lastEditedActionPosition)
             }

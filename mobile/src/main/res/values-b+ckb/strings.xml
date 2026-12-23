@@ -593,7 +593,10 @@
     <string name="playing_controls">کۆنترۆڵەکان لە کاتی پخشدا</string>
     <string name="stopped_controls">کۆنترۆڵەکان لە دۆخی بێ پخشدا</string>
     <string name="actions_menu">مێنیوی کردارەکان</string>
-    <string name="actions_intro">هەردوو ڕووکاری کردارەکانی کاتژمێر بە کۆنترۆڵەکانی پخش، ئەپەکان، یان تراک، ئەلبوم و playlist ـە پاشەکەوتکراوەکان ڕێکبخە. quick panel بچووک دەمێنێتەوە؛ مێنیوی خوارەوە دەتوانێت لیستێکی درێژتری ڕیزکراو هەڵبگرێت.</string>
+    <string name="actions_intro">بۆ کردنەوەی ئەم پێڕستە لە لێدەری کاتژمێرەکەدا بۆ سەرەوە ڕابکێشە.</string>
+    <string name="actions_favorites_hint">بەشی دڵخوازەکان زیاد بکە بۆ بینینی ئەم کردارانە لە پانێڵی خێرا.</string>
+    <string name="shortcuts_select_hint">ئەو کورتبڕانە هەڵبژێرە کە دەتەوێت زیاد بکەیت بۆ پێڕستی کاتژمێرەکە.</string>
+    <string name="shortcut_already_saved">پێشتر بە ناوی «%1$s» پاشەکەوت کراوە</string>
     <string name="actions_quick_panel_section">quick panel</string>
     <string name="actions_watch_menu_section">مێنیو لەسەر کاتژمێر</string>
     <plurals name="actions_list_summary">
@@ -1980,6 +1983,7 @@
     <string name="action_play_liked_songs">گۆرانییە حەزپێکراوەکان</string>
     <string name="action_play_spotify_liked_songs">گۆرانییە حەزپێکراوەکان</string>
     <string name="action_play_soundcloud_likes">track ـە حەزپێکراوەکان</string>
+    <string name="action_switch_player">گۆڕینی لێدەر</string>
     <string name="action_my_playlists">Shortcut ـەکانی streaming</string>
     <string name="action_show_streaming_library">هەموو shortcut ـە پاشەکەوتکراوەکان پیشان بدە</string>
     <string name="picker_section_apps">ئەپەکان &amp; ئۆتۆماتیک</string>

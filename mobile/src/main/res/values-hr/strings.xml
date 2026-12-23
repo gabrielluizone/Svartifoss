@@ -164,7 +164,10 @@
     <string name="playing_controls">Kontrole tijekom reprodukcije</string>
     <string name="stopped_controls">Kontrole bez reprodukcije</string>
     <string name="actions_menu">Izbornik radnji</string>
-    <string name="actions_intro">Postavite obje površine radnji na satu pomoću kontrola reprodukcije, aplikacija ili spremljenih pjesama, albuma i popisa za reprodukciju. Brzi panel ostaje kompaktan; izbornik u nastavku može sadržavati duži uređeni popis.</string>
+    <string name="actions_intro">Prijeđite prstom prema gore u reproduktoru na satu za otvaranje ovog izbornika.</string>
+    <string name="actions_favorites_hint">Dodajte blok Favoriti kako biste vidjeli ove radnje na brzoj ploči.</string>
+    <string name="shortcuts_select_hint">Odaberite prečace koje želite dodati u izbornik sata.</string>
+    <string name="shortcut_already_saved">Već spremljeno kao „%1$s”</string>
     <string name="actions_quick_panel_section">Brzi panel</string>
     <string name="actions_watch_menu_section">Izbornik na satu</string>
     <plurals name="actions_list_summary">
@@ -2017,6 +2020,7 @@
     <string name="action_play_liked_songs">Označene pjesme</string>
     <string name="action_play_spotify_liked_songs">Označene pjesme</string>
     <string name="action_play_soundcloud_likes">Označene pjesme</string>
+    <string name="action_switch_player">Promijeni reproduktor</string>
     <string name="action_my_playlists">Prečaci za streaming</string>
     <string name="action_show_streaming_library">Prikaži sve spremljene prečace</string>
     <string name="picker_section_apps">Aplikacije &amp; automatizacija</string>

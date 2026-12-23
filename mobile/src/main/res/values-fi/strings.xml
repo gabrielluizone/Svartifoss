@@ -164,7 +164,10 @@
     <string name="playing_controls">Ohjaimet toiston aikana</string>
     <string name="stopped_controls">Ohjaimet ilman toistoa</string>
     <string name="actions_menu">Toimintovalikko</string>
-    <string name="actions_intro">Määritä kellon molemmat toimintopinnat toisto-ohjaimilla, sovelluksilla tai tallennetuilla kappaleilla, albumeilla ja soittolistoilla. Pikapaneeli pysyy tiiviinä; alla oleva valikko voi sisältää pidemmän järjestetyn luettelon.</string>
+    <string name="actions_intro">Avaa tämä valikko pyyhkäisemällä kellon soittimessa ylöspäin.</string>
+    <string name="actions_favorites_hint">Lisää Suosikit-osio, niin näet nämä toiminnot pikapaneelissa.</string>
+    <string name="shortcuts_select_hint">Valitse kellon valikkoon lisättävät pikakuvakkeet.</string>
+    <string name="shortcut_already_saved">Tallennettu jo nimellä ”%1$s”</string>
     <string name="actions_quick_panel_section">Pikapaneeli</string>
     <string name="actions_watch_menu_section">Valikko kellossa</string>
     <plurals name="actions_list_summary">
@@ -2015,6 +2018,7 @@
     <string name="action_play_liked_songs">Tykätyt kappaleet</string>
     <string name="action_play_spotify_liked_songs">Tykätyt kappaleet</string>
     <string name="action_play_soundcloud_likes">Tykätyt kappaleet</string>
+    <string name="action_switch_player">Vaihda soitinta</string>
     <string name="action_my_playlists">Suoratoiston pikavalinnat</string>
     <string name="action_show_streaming_library">Näytä kaikki tallennetut pikavalinnat</string>
     <string name="picker_section_apps">Sovellukset &amp; automaatio</string>

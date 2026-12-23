@@ -32,7 +32,7 @@ import com.svartifoss.snfell.view.ActivityResultReceiver
 import com.svartifoss.snfell.view.FabFragment
 import com.svartifoss.snfell.view.LyraAccent
 import com.svartifoss.snfell.view.TitledActivity
-import com.svartifoss.snfell.view.actionlist.ActionListFragment
+import com.svartifoss.snfell.view.actionlist.ActionsFragment
 import com.svartifoss.snfell.view.buttonconfig.ControlsFragment
 import com.svartifoss.snfell.view.settings.SettingsHomeFragment
 import com.svartifoss.snfell.view.settings.SettingsSearchActivity
@@ -48,6 +48,7 @@ import android.widget.LinearLayout
 import androidx.core.content.ContextCompat
 import androidx.core.graphics.ColorUtils
 import androidx.core.graphics.drawable.DrawableCompat
+import androidx.core.view.children
 import androidx.palette.graphics.Palette
 import androidx.preference.PreferenceManager
 import com.google.android.material.bottomsheet.BottomSheetBehavior
@@ -348,8 +349,8 @@ class MainActivity : WearCompanionPhoneActivity(),
                     swapFragment(ControlsFragment())
                 }
                 R.id.actions_menu -> {
-                    updateActivityTitle(getString(R.string.actions_menu))
-                    swapFragment(ActionListFragment())
+                    updateActivityTitle(getString(R.string.nav_actions))
+                    swapFragment(ActionsFragment.newInstance(openShortcuts))
                 }
                 R.id.settings -> {
                     updateActivityTitle(getString(R.string.action_settings))
@@ -471,12 +472,13 @@ class MainActivity : WearCompanionPhoneActivity(),
         binding.bottomNav.selectedItemId = R.id.controls
     }
 
-    /** The mirror of [openControls], used by the Controls screen's "Quick actions panel" row.
-     *  Lands on the Actions tab, whose Quick panel entry is the first thing on it - deliberately
-     *  the same shape as the links pointing the other way, rather than reaching across fragments
-     *  to open the slot dialog directly. */
-    fun openActionsMenu() {
+    private var openShortcuts = false
+
+    /** Both settings links lead to the same library as the Actions tab. */
+    fun openSavedShortcuts() {
+        openShortcuts = true
         binding.bottomNav.selectedItemId = R.id.actions_menu
+        openShortcuts = false
     }
 
     override fun onCreateOptionsMenu(menu: android.view.Menu): Boolean {
@@ -1537,9 +1539,12 @@ class MainActivity : WearCompanionPhoneActivity(),
 
     private fun alignToolbarTitleWithNavigationIcon() {
         binding.toolbar.post {
+            // Toolbar can create its own title without an ID. The font's extra top and
+            // bottom padding no longer fits the app bar at larger accessibility sizes.
             val titleTextView = binding.toolbar.findViewById<TextView>(
                 androidx.appcompat.R.id.action_bar_title
-            ) ?: return@post
+            ) ?: binding.toolbar.children.filterIsInstance<TextView>()
+                    .firstOrNull { it.text == binding.toolbar.title } ?: return@post
             titleTextView.gravity = Gravity.CENTER_VERTICAL
             titleTextView.includeFontPadding = false
             val params = titleTextView.layoutParams as? androidx.appcompat.widget.Toolbar.LayoutParams

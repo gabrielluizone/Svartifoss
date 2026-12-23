@@ -164,7 +164,10 @@
     <string name="playing_controls">Керування під час відтворення</string>
     <string name="stopped_controls">Керування без відтворення</string>
     <string name="actions_menu">Меню дій</string>
-    <string name="actions_intro">Налаштуйте обидві поверхні дій на годиннику елементами керування відтворенням, застосунками або збереженими треками, альбомами й списками відтворення. Швидка панель залишається компактною; меню нижче може містити довший упорядкований список.</string>
+    <string name="actions_intro">Проведіть угору в програвачі на годиннику, щоб відкрити це меню.</string>
+    <string name="actions_favorites_hint">Додайте блок «Вибране», щоб бачити ці дії на панелі швидкого доступу.</string>
+    <string name="shortcuts_select_hint">Виберіть ярлики, які слід додати в меню годинника.</string>
+    <string name="shortcut_already_saved">Уже збережено як «%1$s»</string>
     <string name="actions_quick_panel_section">Швидка панель</string>
     <string name="actions_watch_menu_section">Меню на годиннику</string>
     <plurals name="actions_list_summary">
@@ -2019,6 +2022,7 @@
     <string name="action_play_liked_songs">Вподобані пісні</string>
     <string name="action_play_spotify_liked_songs">Вподобані пісні</string>
     <string name="action_play_soundcloud_likes">Вподобані треки</string>
+    <string name="action_switch_player">Змінити програвач</string>
     <string name="action_my_playlists">Потокові ярлики</string>
     <string name="action_show_streaming_library">Показати всі збережені ярлики</string>
     <string name="picker_section_apps">Застосунки &amp; автоматизація</string>

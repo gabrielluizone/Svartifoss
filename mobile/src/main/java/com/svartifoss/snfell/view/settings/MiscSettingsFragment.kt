@@ -416,7 +416,7 @@ class MiscSettingsFragment : PreferenceFragmentCompatEx() {
 
         findPreference<Preference>("playlist_shortcuts")?.onPreferenceClickListener =
             Preference.OnPreferenceClickListener {
-                startActivity(Intent(requireContext(), PlaylistShortcutsActivity::class.java))
+                (activity as? com.svartifoss.snfell.view.mainactivity.MainActivity)?.openSavedShortcuts()
                 true
             }
 

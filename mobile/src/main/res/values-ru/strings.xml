@@ -151,7 +151,10 @@
     <string name="playing_controls">Управление во время воспроизведения</string>
     <string name="stopped_controls">Управление без воспроизведения</string>
     <string name="actions_menu">Меню действий</string>
-    <string name="actions_intro">Настройте обе поверхности действий часов с помощью управления воспроизведением, приложений или сохранённых треков, альбомов и плейлистов. Быстрая панель остаётся компактной; меню ниже может содержать более длинный упорядоченный список.</string>
+    <string name="actions_intro">Смахните вверх в плеере на часах, чтобы открыть это меню.</string>
+    <string name="actions_favorites_hint">Добавьте блок «Избранное», чтобы видеть эти действия на панели быстрого доступа.</string>
+    <string name="shortcuts_select_hint">Выберите ярлыки для добавления в меню часов.</string>
+    <string name="shortcut_already_saved">Уже сохранено как «%1$s»</string>
     <string name="actions_quick_panel_section">Быстрая панель</string>
     <string name="actions_watch_menu_section">Меню на часах</string>
     <plurals name="actions_list_summary">
@@ -1361,6 +1364,7 @@
     <string name="action_play_liked_songs">Понравившиеся песни</string>
     <string name="action_play_spotify_liked_songs">Понравившиеся песни</string>
     <string name="action_play_soundcloud_likes">Понравившиеся песни</string>
+    <string name="action_switch_player">Сменить плеер</string>
     <string name="action_my_playlists">Ярлыки стриминга</string>
     <string name="action_show_streaming_library">Показать все сохранённые ярлыки</string>
     <string name="picker_section_apps">Приложения &amp; автоматизация</string>

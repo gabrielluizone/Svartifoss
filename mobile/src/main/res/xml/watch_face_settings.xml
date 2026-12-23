@@ -1918,7 +1918,7 @@
         <Preference
             android:key="watch_streaming_shortcuts"
             android:icon="@drawable/ic_playlist_add"
-            android:title="@string/setting_playlist_shortcuts"
+            android:title="@string/add_menu_saved_title"
             android:summary="@string/watch_streaming_shortcuts_empty"
             android:layout="@layout/pref_item"
             android:widgetLayout="@layout/pref_widget_chevron" />

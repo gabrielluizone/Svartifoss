@@ -171,7 +171,10 @@ jako voda skrz kámen.
     <string name="playing_controls">Ovládání během přehrávání</string>
     <string name="stopped_controls">Ovládání bez přehrávání</string>
     <string name="actions_menu">Nabídka akcí</string>
-    <string name="actions_intro">Nastavte obě plochy akcí na hodinkách pomocí ovládání přehrávání, aplikací nebo uložených skladeb, alb a playlistů. Rychlý panel zůstává kompaktní; nabídka níže může obsahovat delší seřazený seznam.</string>
+    <string name="actions_intro">Nabídku otevřete přejetím nahoru v přehrávači na hodinkách.</string>
+    <string name="actions_favorites_hint">Přidejte blok Oblíbené a tyto akce se zobrazí na rychlém panelu.</string>
+    <string name="shortcuts_select_hint">Vyberte zkratky, které chcete přidat do nabídky hodinek.</string>
+    <string name="shortcut_already_saved">Již uloženo jako „%1$s“</string>
     <string name="actions_quick_panel_section">Rychlý panel</string>
     <string name="actions_watch_menu_section">Nabídka na hodinkách</string>
     <plurals name="actions_list_summary">
@@ -2042,6 +2045,7 @@ Kdykoli Vibration Center zavibruje hodinkami, Svartifoss zobrazí vyskakovací o
     <string name="action_play_liked_songs">Oblíbené skladby</string>
     <string name="action_play_spotify_liked_songs">Oblíbené skladby</string>
     <string name="action_play_soundcloud_likes">Oblíbené skladby</string>
+    <string name="action_switch_player">Přepnout přehrávač</string>
     <string name="action_my_playlists">Streamovací zkratky</string>
     <string name="action_show_streaming_library">Zobrazit všechny uložené zkratky</string>
     <string name="picker_section_apps">Aplikace &amp; automatizace</string>

@@ -171,7 +171,10 @@ som vatten över sten.
     <string name="playing_controls">Kontroller under uppspelning</string>
     <string name="stopped_controls">Kontroller utan uppspelning</string>
     <string name="actions_menu">Åtgärdsmeny</string>
-    <string name="actions_intro">Konfigurera båda åtgärdsytorna på klockan med uppspelningskontroller, appar eller sparade spår, album och spellistor. Snabbpanelen förblir kompakt; menyn nedan kan innehålla en längre ordnad lista.</string>
+    <string name="actions_intro">Svep uppåt i klockans spelare för att öppna den här menyn.</string>
+    <string name="actions_favorites_hint">Lägg till blocket Favoriter för att se de här åtgärderna i snabbpanelen.</string>
+    <string name="shortcuts_select_hint">Välj genvägar att lägga till i klockans meny.</string>
+    <string name="shortcut_already_saved">Redan sparad som ”%1$s”</string>
     <string name="actions_quick_panel_section">Snabbpanel</string>
     <string name="actions_watch_menu_section">Meny på klockan</string>
     <plurals name="actions_list_summary">
@@ -2038,6 +2041,7 @@ När Vibration Center får klockan att vibrera visar Svartifoss en popup med avi
     <string name="action_play_liked_songs">Gillade låtar</string>
     <string name="action_play_spotify_liked_songs">Gillade låtar</string>
     <string name="action_play_soundcloud_likes">Gillade spår</string>
+    <string name="action_switch_player">Byt spelare</string>
     <string name="action_my_playlists">Streaminggenvägar</string>
     <string name="action_show_streaming_library">Visa alla sparade genvägar</string>
     <string name="picker_section_apps">Appar &amp; automatisering</string>

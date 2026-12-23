@@ -151,7 +151,10 @@
     <string name="playing_controls">Χειριστήρια κατά την αναπαραγωγή</string>
     <string name="stopped_controls">Χειριστήρια χωρίς αναπαραγωγή</string>
     <string name="actions_menu">Μενού ενεργειών</string>
-    <string name="actions_intro">Διαμορφώστε και τις δύο επιφάνειες ενεργειών του ρολογιού σας με χειριστήρια αναπαραγωγής, εφαρμογές ή αποθηκευμένα κομμάτια, άλμπουμ και λίστες αναπαραγωγής. Το γρήγορο πάνελ παραμένει συμπαγές· το μενού παρακάτω μπορεί να περιέχει μεγαλύτερη διατεταγμένη λίστα.</string>
+    <string name="actions_intro">Σύρετε προς τα πάνω στο πρόγραμμα αναπαραγωγής του ρολογιού για να ανοίξετε αυτό το μενού.</string>
+    <string name="actions_favorites_hint">Προσθέστε το μπλοκ Αγαπημένα για να βλέπετε αυτές τις ενέργειες στον γρήγορο πίνακα.</string>
+    <string name="shortcuts_select_hint">Επιλέξτε συντομεύσεις για το μενού του ρολογιού.</string>
+    <string name="shortcut_already_saved">Έχει ήδη αποθηκευτεί ως «%1$s»</string>
     <string name="actions_quick_panel_section">Γρήγορο πάνελ</string>
     <string name="actions_watch_menu_section">Μενού στο ρολόι</string>
     <plurals name="actions_list_summary">
@@ -1357,6 +1360,7 @@
     <string name="action_play_liked_songs">Αγαπημένα τραγούδια</string>
     <string name="action_play_spotify_liked_songs">Αγαπημένα τραγούδια</string>
     <string name="action_play_soundcloud_likes">Αγαπημένα τραγούδια</string>
+    <string name="action_switch_player">Αλλαγή προγράμματος αναπαραγωγής</string>
     <string name="action_my_playlists">Συντομεύσεις streaming</string>
     <string name="action_show_streaming_library">Εμφάνιση όλων των αποθηκευμένων συντομεύσεων</string>
     <string name="picker_section_apps">Εφαρμογές &amp; αυτοματισμός</string>
