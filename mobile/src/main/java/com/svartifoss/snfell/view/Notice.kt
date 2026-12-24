@@ -13,6 +13,7 @@ import android.os.SystemClock
 import android.view.Gravity
 import android.view.LayoutInflater
 import android.view.View
+import android.view.ViewTreeObserver
 import android.view.WindowManager
 import android.view.accessibility.AccessibilityManager
 import android.widget.ImageView
@@ -60,7 +61,8 @@ object Notice : Application.ActivityLifecycleCallbacks {
         val givenAt = SystemClock.uptimeMillis()
     }
 
-    private class Shown(val activity: Activity, val card: View, val message: Message, val lifted: List<View>)
+    private class Shown(val activity: Activity, val card: View, val message: Message, val lifted: List<View>,
+                        val follow: ViewTreeObserver.OnGlobalLayoutListener)
 
     private val main = Handler(Looper.getMainLooper())
     private var front: Activity? = null
@@ -160,15 +162,6 @@ object Notice : Application.ActivityLifecycleCallbacks {
         val density = activity.resources.displayMetrics.density
         val margin = (12 * density).toInt()
         val decor = activity.window.decorView
-        val bottomBar = activity.findViewById<View>(R.id.bottom_container)?.takeIf { it.isShown }
-        val below = if (bottomBar != null) {
-            val at = IntArray(2)
-            bottomBar.getLocationInWindow(at)
-            decor.height - at[1]
-        } else {
-            ViewCompat.getRootWindowInsets(decor)
-                    ?.getInsets(WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.ime())?.bottom ?: 0
-        }
         val width = minOf(decor.width - 2 * margin, (MAX_WIDTH_DP * density).toInt())
         card.measure(View.MeasureSpec.makeMeasureSpec(width, View.MeasureSpec.EXACTLY), View.MeasureSpec.UNSPECIFIED)
         // Measured from the top of the screen, because the system decides differently from version to
@@ -181,7 +174,7 @@ object Notice : Application.ActivityLifecycleCallbacks {
                         WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS,
                 PixelFormat.TRANSLUCENT).apply {
             gravity = Gravity.TOP or Gravity.CENTER_HORIZONTAL
-            y = decor.height - below - margin - card.measuredHeight
+            y = floorOf(activity) - margin - card.measuredHeight
             windowAnimations = R.style.NoticeAnimation
             title = "Notice"
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
@@ -199,8 +192,31 @@ object Notice : Application.ActivityLifecycleCallbacks {
         // The round buttons above the bottom bar make room, or the card would lie on them.
         val lifted = listOf(R.id.fab, R.id.fab_play).mapNotNull { activity.findViewById(it) }
         lifted.forEach { it.animate().translationY(-(card.measuredHeight + margin).toFloat()).setDuration(LIFT_MS) }
-        shown = Shown(activity, card, message, lifted)
+        // Stays on that floor when it moves, as it does while a keyboard closes.
+        val follow = ViewTreeObserver.OnGlobalLayoutListener {
+            val y = floorOf(activity) - margin - card.measuredHeight
+            if (y != params.y) {
+                params.y = y
+                activity.windowManager.updateViewLayout(card, params)
+            }
+        }
+        decor.viewTreeObserver.addOnGlobalLayoutListener(follow)
+        shown = Shown(activity, card, message, lifted, follow)
         main.postDelayed(expire, lasts)
+    }
+
+    /** Where a notice may reach down to: the top of the bottom bar, or else of the keyboard or the
+     *  navigation bar. */
+    private fun floorOf(activity: Activity): Int {
+        val bottomBar = activity.findViewById<View>(R.id.bottom_container)?.takeIf { it.isShown }
+        if (bottomBar != null) {
+            val at = IntArray(2)
+            bottomBar.getLocationInWindow(at)
+            return at[1]
+        }
+        val decor = activity.window.decorView
+        val bars = WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.ime()
+        return decor.height - (ViewCompat.getRootWindowInsets(decor)?.getInsets(bars)?.bottom ?: 0)
     }
 
     private fun timeFor(context: Context, message: Message, text: CharSequence): Long {
@@ -219,6 +235,7 @@ object Notice : Application.ActivityLifecycleCallbacks {
         val was = shown ?: return
         shown = null
         main.removeCallbacks(expire)
+        was.activity.window.decorView.viewTreeObserver.removeOnGlobalLayoutListener(was.follow)
         was.lifted.forEach { it.animate().translationY(0f).setDuration(if (animate) LIFT_MS else 0) }
         try {
             if (animate) was.activity.windowManager.removeView(was.card)
