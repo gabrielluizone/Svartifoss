@@ -1,5 +1,9 @@
 package com.svartifoss.snfell.watch.view.facepicker
 
+import androidx.compose.runtime.derivedStateOf
+import androidx.compose.foundation.layout.heightIn
+import com.svartifoss.snfell.watch.view.compose.roundListScalingParams
+import com.svartifoss.snfell.watch.view.compose.fitRoundScreen
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -143,6 +147,7 @@ private fun FaceList(
                 verticalArrangement = Arrangement.spacedBy(6.dp),
                 // Same reason as the queue and menu screens: the no-rotary overload is a deprecated
                 // shim whose legacy touch path breaks scrolling.
+                scalingParams = roundListScalingParams(),
                 rotaryScrollableBehavior = RotaryScrollableDefaults.behavior(scrollableState = listState)
         ) {
             item { PickerHeader(phoneConnected) }
@@ -169,7 +174,9 @@ private fun FaceList(
             }
         }
 
-        CurvedClock(visible = true)
+        // The clock sits where the rows pass at the top, so it shows with the list at rest there.
+        val clockVisible by remember { derivedStateOf { listState.centerItemIndex <= 1 } }
+        CurvedClock(visible = clockVisible)
         CurvedScrollIndicator(listState)
     }
 }
@@ -226,7 +233,7 @@ private fun SectionLabel(text: String, accentColor: Color?) {
             fontFamily = LocalWatchUiFontFamily.current,
             fontWeight = FontWeight.Bold,
             fontSize = 11.sp,
-            maxLines = 1,
+            maxLines = 2,
             overflow = TextOverflow.Ellipsis,
             modifier = Modifier
                     .fillMaxWidth()
@@ -255,6 +262,7 @@ private fun FaceRow(
     Row(
             modifier = Modifier
                     .fillMaxWidth()
+                    .fitRoundScreen(23.dp)
                     .clip(shape)
                     .background(background)
                     .then(
@@ -266,8 +274,8 @@ private fun FaceRow(
                     )
                     .clickable { onSelect(option) }
                     .semantics { this.selected = selected }
-                    .height(46.dp)
-                    .padding(horizontal = 14.dp),
+                    .heightIn(min = 46.dp)
+                    .padding(horizontal = 14.dp, vertical = 4.dp),
             verticalAlignment = Alignment.CenterVertically
     ) {
         Icon(
@@ -284,7 +292,7 @@ private fun FaceRow(
                     fontFamily = LocalWatchUiFontFamily.current,
                     fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
                     fontSize = 14.sp,
-                    maxLines = 1,
+                    maxLines = 2,
                     overflow = TextOverflow.Ellipsis
             )
             // A saved theme is a *look* layered on a built-in face, and the miniature can only show
@@ -297,7 +305,7 @@ private fun FaceRow(
                         color = onSurface.copy(alpha = .6f),
                         fontFamily = LocalWatchUiFontFamily.current,
                         fontSize = 10.sp,
-                        maxLines = 1,
+                        maxLines = 2,
                         overflow = TextOverflow.Ellipsis
                 )
             }

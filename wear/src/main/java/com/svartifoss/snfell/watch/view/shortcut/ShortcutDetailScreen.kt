@@ -1,5 +1,7 @@
 package com.svartifoss.snfell.watch.view.shortcut
 
+import com.svartifoss.snfell.watch.view.compose.roundListScalingParams
+import com.svartifoss.snfell.watch.view.compose.fitRoundScreen
 import android.graphics.Bitmap
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateFloatAsState
@@ -193,7 +195,12 @@ fun ShortcutDetailContent(
                 verticalArrangement = Arrangement.spacedBy(ITEM_SPACING.dp),
                 // A page rather than a long list: only a light version of the edge scaling, so the
                 // buttons stay the circles they are drawn as.
-                scalingParams = ScalingLazyColumnDefaults.scalingParams(edgeScale = .9f, edgeAlpha = .85f),
+                // On a round screen the rows fit themselves to the circle instead.
+                scalingParams = if (LocalConfiguration.current.isScreenRound) {
+                    roundListScalingParams()
+                } else {
+                    ScalingLazyColumnDefaults.scalingParams(edgeScale = .9f, edgeAlpha = .85f)
+                },
                 rotaryScrollableBehavior = RotaryScrollableDefaults.behavior(scrollableState = listState)
         ) {
             item(key = "title") {
@@ -431,7 +438,7 @@ private fun ShortcutHeading(
                 fontSize = 16.sp,
                 lineHeight = TITLE_LINE_DP.sp,
                 textAlign = TextAlign.Center,
-                maxLines = 2,
+                maxLines = 3,
                 overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.semantics { heading() })
         if (!subtitle.isNullOrBlank()) {
@@ -443,7 +450,7 @@ private fun ShortcutHeading(
                     fontSize = 11.sp,
                     lineHeight = SUBTITLE_LINE_DP.sp,
                     textAlign = TextAlign.Center,
-                    maxLines = 1,
+                    maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.onGloballyPositioned { coordinates ->
                         val root = coordinates.findRootCoordinates().size
@@ -473,7 +480,7 @@ private fun ShortcutAbout(creator: String?, description: String?) {
                     fontWeight = FontWeight.Bold,
                     fontSize = 12.sp,
                     textAlign = TextAlign.Center,
-                    maxLines = 1,
+                    maxLines = 2,
                     overflow = TextOverflow.Ellipsis)
         }
         if (!description.isNullOrBlank()) {
@@ -485,7 +492,7 @@ private fun ShortcutAbout(creator: String?, description: String?) {
                     fontSize = 11.sp,
                     lineHeight = 14.sp,
                     textAlign = TextAlign.Center,
-                    maxLines = 4,
+                    maxLines = 6,
                     overflow = TextOverflow.Ellipsis)
         }
     }
@@ -559,15 +566,16 @@ private fun OpenOnPhonePill(
     Box(Modifier.fillMaxWidth().padding(top = topGap), contentAlignment = Alignment.Center) {
         Row(
                 modifier = Modifier
+                        .fitRoundScreen((ShortcutDetailGeometry.PILL_HEIGHT_DP / 2).dp)
                         .widthIn(max = maxWidth)
-                        .height(ShortcutDetailGeometry.PILL_HEIGHT_DP.dp)
+                        .heightIn(min = ShortcutDetailGeometry.PILL_HEIGHT_DP.dp)
                         .clip(CircleShape)
                         .background(Color(WatchTheme.SURFACE_DARK))
                         .clickable(onClick = onClick)
                         .semantics(mergeDescendants = true) { role = Role.Button }
                         // Measured on a 233dp watch: "Abrir no celular" with its mark comes to
                         // about 140dp at these sizes, just inside the 142dp the glass allows there.
-                        .padding(horizontal = 14.dp),
+                        .padding(horizontal = 14.dp, vertical = 4.dp),
                 horizontalArrangement = Arrangement.spacedBy(7.dp, Alignment.CenterHorizontally),
                 verticalAlignment = Alignment.CenterVertically
         ) {
@@ -578,7 +586,7 @@ private fun OpenOnPhonePill(
                     fontFamily = LocalWatchUiFontFamily.current,
                     fontWeight = FontWeight.Medium,
                     fontSize = 12.5.sp,
-                    maxLines = 1,
+                    maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.weight(1f, fill = false))
         }
@@ -647,6 +655,7 @@ private fun TrackRow(row: ShortcutTrackRow, onClick: () -> Unit) {
     Column(
             modifier = Modifier
                     .fillMaxWidth()
+                    .fitRoundScreen(TRACK_ROW_RADIUS_DP.dp)
                     .clip(RoundedCornerShape(TRACK_ROW_RADIUS_DP.dp))
                     .background(Color(WatchTheme.SURFACE_DARK))
                     .clickable(onClick = onClick)
@@ -660,7 +669,7 @@ private fun TrackRow(row: ShortcutTrackRow, onClick: () -> Unit) {
                 fontWeight = FontWeight.Medium,
                 fontSize = 13.sp,
                 lineHeight = 16.sp,
-                maxLines = 1,
+                maxLines = 2,
                 overflow = TextOverflow.Ellipsis)
         if (!row.artist.isNullOrBlank()) {
             Text(
@@ -669,7 +678,7 @@ private fun TrackRow(row: ShortcutTrackRow, onClick: () -> Unit) {
                     fontFamily = font,
                     fontSize = 11.sp,
                     lineHeight = 14.sp,
-                    maxLines = 1,
+                    maxLines = 2,
                     overflow = TextOverflow.Ellipsis)
         }
     }
@@ -681,6 +690,7 @@ private fun TracksNotice(text: String, onClick: () -> Unit) {
     Box(Modifier.fillMaxWidth().padding(top = 4.dp), contentAlignment = Alignment.Center) {
         Row(
                 modifier = Modifier
+                        .fitRoundScreen(TRACK_ROW_RADIUS_DP.dp)
                         .clip(RoundedCornerShape(TRACK_ROW_RADIUS_DP.dp))
                         .background(Color(WatchTheme.SURFACE_DARK))
                         .clickable(onClick = onClick)
@@ -701,7 +711,7 @@ private fun TracksNotice(text: String, onClick: () -> Unit) {
                     fontWeight = FontWeight.Medium,
                     fontSize = 12.5.sp,
                     textAlign = TextAlign.Center,
-                    maxLines = 2,
+                    maxLines = 3,
                     overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.weight(1f, fill = false))
         }
