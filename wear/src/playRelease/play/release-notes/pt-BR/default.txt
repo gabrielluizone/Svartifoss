@@ -1,7 +1,7 @@
 4.4.4 — Edição KitKat
 
+• Listas, painéis e players agora cabem em relógios pequenos e com letra grande.
 • Glance leva controles no estilo do bloco ao player; KitKat traz capa em tela cheia, azul Holo e painéis grafite.
 • Escolha o estilo dos botões e ajuste a área de play/pausa de 1% a 100%.
 • Defina por quanto tempo a notificação fica após pausar e se os controles fecham ao fim.
-• No Google Play, escolha o ícone KitKat e outras sete opções.
 • A próxima versão será o Svartifoss 5, uma grande atualização prevista para 2027.

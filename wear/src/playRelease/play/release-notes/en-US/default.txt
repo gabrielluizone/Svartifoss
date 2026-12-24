@@ -1,7 +1,7 @@
 4.4.4 — KitKat Edition
 
+• Lists, panels and players now fit small round watches and large text.
 • Glance brings Tile-style controls to the player; KitKat adds full-screen art, Holo blue and graphite panels.
 • Choose button styles and resize the play/pause area from 1% to 100%.
 • Set how long the phone notification stays after pausing and whether controls close on timeout.
-• Choose the KitKat launcher icon and seven other styles on Google Play.
 • Next up: Svartifoss 5, a major update planned for 2027.
