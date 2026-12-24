@@ -565,9 +565,9 @@
     <string name="music_apps_check_intro">What the watch can do with each music app depends on what the app allows. Nothing plays during this check.</string>
     <string name="music_apps_check_none">No music app was found on this phone.</string>
     <string name="music_apps_checking">Checking…</string>
-    <string name="music_apps_starts">The watch can start it, even with the phone locked.</string>
-    <string name="music_apps_opens">It does not let other apps start its music. A shortcut may open it on the phone, which has to be unlocked. Everything else works once it is playing.</string>
-    <string name="music_apps_controls">Start it on the phone. The watch controls it from there.</string>
+    <string name="music_apps_starts">The watch can start it and play your shortcuts, even with the phone locked.</string>
+    <string name="music_apps_opens">The watch can usually continue what was on last. A shortcut may open it on the phone, which has to be unlocked.</string>
+    <string name="music_apps_controls">The watch can usually continue what was on last. Start anything else on the phone.</string>
     <string name="music_apps_copy">Copy results</string>
     <string name="music_apps_copied">Copied</string>
 

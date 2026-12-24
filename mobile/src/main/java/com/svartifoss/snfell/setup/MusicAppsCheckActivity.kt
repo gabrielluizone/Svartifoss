@@ -33,10 +33,11 @@ internal enum class MusicAppReach {
     /** Its library accepts Svartifoss, so it can be started with nothing on the phone's screen. */
     STARTS,
 
-    /** It has one and turned Svartifoss away, or did not answer. */
+    /** It has one and turned Svartifoss away, or did not answer. A press of play reaches it all the
+     *  same, because every app listed here takes media buttons, and then it goes on with what it had. */
     OPENS,
 
-    /** It publishes none. */
+    /** It publishes none, which leaves the press of play. */
     CONTROLS;
 
     companion object {
@@ -49,8 +50,8 @@ internal enum class MusicAppReach {
 }
 
 /**
- * Says, for each music app on the phone, whether the watch can start it by itself, only through the
- * phone's screen, or only control it. Which one it is depends on the app and changes with its
+ * Says, for each music app on the phone, whether the watch can play anything in it by itself, or only
+ * continue what was on last and need the phone's screen for the rest. Which one it is depends on the app and changes with its
  * updates (`docs/streaming-app-interop.md`), and from the watch all three look like a shortcut that
  * works or does not.
  *
