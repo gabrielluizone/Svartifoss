@@ -352,15 +352,20 @@ class SavedShortcutsFragment : Fragment(R.layout.fragment_saved_shortcuts),
         listAdapter.notifyDataSetChanged()
         Notice.done(requireContext(), getString(R.string.shortcut_removed_from_menu), shortcut.name, coverOf(shortcut),
                 Notice.Action(R.string.playlist_shortcut_undo) {
-                    if (_binding == null || key in menuLinks) return@Action
                     // The same rows at the same places, with the name, the picture and the bolt they had.
-                    val actions = menu.actions.toMutableList()
-                    removed.forEach { (index, action) -> actions.add(index.coerceAtMost(actions.size), action) }
-                    menu.actions = actions
+                    menu.actions = ShortcutMenuPlanner.putBack(menu.actions, removed)
                     menu.commit()
-                    updateLibraryState()
-                    listAdapter.notifyDataSetChanged()
+                    showUndone()
                 })
+    }
+
+    /** Undo can be pressed on another tab, where this page is gone and there is nothing to draw,
+     *  or on the page beside this one, which shows the menu. */
+    private fun showUndone() {
+        if (_binding == null) return
+        reloadLibrary()
+        parentFragmentManager.fragments.filterIsInstance<ActionListFragment>()
+                .forEach { it.onMenuChangedElsewhere() }
     }
 
     private fun coverOf(shortcut: PlaylistShortcut): Drawable? =
@@ -495,23 +500,24 @@ class SavedShortcutsFragment : Fragment(R.layout.fragment_saved_shortcuts),
         if (position !in shortcuts.indices) {
             return
         }
+        val appContext = requireContext().applicationContext
         val removed = shortcuts.removeAt(position)
-        // Before the library is saved, which drops the picture of a shortcut that left it.
+        // Before the library is saved, which drops the pictures of a shortcut that left it.
         val cover = coverOf(removed)
+        val fetched = ShortcutArtworkStore.getFetched(appContext, removed.link)
+        val chosen = ShortcutArtworkStore.getChosen(appContext, removed.link)
         persist()
         listAdapter.notifyItemRemoved(position)
         updateLibraryState()
 
         Notice.done(requireContext(), getString(R.string.shortcut_deleted), removed.name, cover,
                 Notice.Action(R.string.playlist_shortcut_undo) {
-            if (_binding == null) return@Action
-            reloadLibrary()
-            val restoreAt = position.coerceAtMost(shortcuts.size)
-            shortcuts.add(restoreAt, removed)
-            persist()
-            listAdapter.notifyItemInserted(restoreAt)
-            updateLibraryState()
-        })
+                    if (fetched != null) ShortcutArtworkStore.put(appContext, removed.link, fetched)
+                    if (chosen != null) ShortcutArtworkStore.setChosen(appContext, removed.link, chosen)
+                    PlaylistShortcutStorage.save(appContext, ShortcutMenuPlanner.putBack(
+                            PlaylistShortcutStorage.load(appContext), listOf(IndexedValue(position, removed))))
+                    showUndone()
+                })
     }
 
     /** Resets a recycled source-icon view from the full-bleed thumbnail presentation back to the

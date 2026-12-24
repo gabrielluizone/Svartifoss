@@ -164,6 +164,11 @@ class ActionListFragment : Fragment(), RecyclerViewDragDropManager.OnItemDragEve
         binding.menuGesture.setText(if (opensMenu) R.string.actions_intro else R.string.actions_menu)
     }
 
+    /** The menu was changed by something other than this page while it was on screen. */
+    fun onMenuChangedElsewhere() {
+        if (isResumed) viewModel.refreshFromConfig()
+    }
+
     override fun onDestroyView() {
         dragDropManager.release()
         binding.recycler.adapter = null
@@ -218,9 +223,7 @@ class ActionListFragment : Fragment(), RecyclerViewDragDropManager.OnItemDragEve
         if (QuickPanelStack.resolve(raw).any { it.type == QuickPanelBlockType.FAVORITES }) return
         Notice.info(requireContext(), getString(R.string.actions_favorites_hint),
                 action = Notice.Action(R.string.quick_panel_editor_add_block) {
-                    if (isAdded) {
-                        startActivity(QuickPanelEditorActivity.createIntent(requireContext(), showBlocks = true))
-                    }
+                    it.startActivity(QuickPanelEditorActivity.createIntent(it, showBlocks = true))
                 })
     }
 

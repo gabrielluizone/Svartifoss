@@ -36,8 +36,11 @@ import timber.log.Timber
  * Toast would, and one that finds no screen of the app at all becomes a Toast.
  */
 object Notice : Application.ActivityLifecycleCallbacks {
-    /** What the undo of a change says and does. */
-    class Action(@StringRes val label: Int, val run: () -> Unit)
+    /**
+     * What the button of a notice says and does. [run] gets the screen in front, because the page
+     * that gave the notice may be gone when somebody presses it.
+     */
+    class Action(@StringRes val label: Int, val run: (Activity) -> Unit)
 
     private enum class Kind(val icon: Int) {
         DONE(R.drawable.ic_check_circle),
@@ -47,7 +50,9 @@ object Notice : Application.ActivityLifecycleCallbacks {
 
     private class Message(
             val kind: Kind,
-            val text: CharSequence,
+            /** Read from the screen that shows it, which may speak another language than the one
+             *  that gave it: the user has just changed it, or the notice comes from a service. */
+            val text: (Context) -> CharSequence,
             val detail: CharSequence?,
             val picture: Drawable?,
             val action: Action?
@@ -61,44 +66,57 @@ object Notice : Application.ActivityLifecycleCallbacks {
     private var front: Activity? = null
     private var shown: Shown? = null
     private var waiting: Message? = null
+    private val expire = Runnable { dismiss() }
 
     fun install(application: Application) = application.registerActivityLifecycleCallbacks(this)
 
     /** Something was done. [detail] names what it was done to, and [picture] shows it. */
     fun done(context: Context, text: CharSequence, detail: CharSequence? = null,
              picture: Drawable? = null, action: Action? = null) =
-            give(context, Message(Kind.DONE, text, detail, picture, action))
+            give(context, Message(Kind.DONE, { text }, detail, picture, action))
 
-    fun done(context: Context, @StringRes text: Int) = done(context, context.getText(text))
+    fun done(context: Context, @StringRes text: Int) = give(context, Kind.DONE, text)
 
     /** Something worth knowing, with nothing done and nothing wrong. */
     fun info(context: Context, text: CharSequence, picture: Drawable? = null, action: Action? = null) =
-            give(context, Message(Kind.INFO, text, null, picture, action))
+            give(context, Message(Kind.INFO, { text }, null, picture, action))
 
-    fun info(context: Context, @StringRes text: Int) = info(context, context.getText(text))
+    fun info(context: Context, @StringRes text: Int) = give(context, Kind.INFO, text)
 
     /** Something did not work. */
     fun error(context: Context, text: CharSequence) =
-            give(context, Message(Kind.ERROR, text, null, null, null))
+            give(context, Message(Kind.ERROR, { text }, null, null, null))
 
-    fun error(context: Context, @StringRes text: Int) = error(context, context.getText(text))
+    fun error(context: Context, @StringRes text: Int) = give(context, Kind.ERROR, text)
+
+    private fun give(context: Context, kind: Kind, @StringRes text: Int) =
+            give(context, Message(kind, { it.getText(text) }, null, null, null))
 
     private fun give(context: Context, message: Message) {
         val appContext = context.applicationContext
         main.post {
-            val activity = front
-            if (activity != null && !activity.isFinishing) {
-                show(activity, message)
-                return@post
-            }
-            waiting = message
+            deliver(message)
+            if (waiting !== message) return@post
             main.postDelayed({
                 if (waiting === message) {
                     waiting = null
-                    Toast.makeText(appContext, message.text, Toast.LENGTH_LONG).show()
+                    Toast.makeText(appContext, message.text(context), Toast.LENGTH_LONG).show()
                 }
             }, WAIT_FOR_SCREEN_MS)
         }
+    }
+
+    /** Shows [message] on the screen in front, or keeps it for the next one. */
+    private fun deliver(message: Message) {
+        val activity = front?.takeUnless { it.isFinishing }
+        if (activity == null) {
+            waiting = message
+            return
+        }
+        val decor = activity.window.decorView
+        if (decor.isLaidOut) show(activity, message)
+        // After the first frame, when there is a height to place it on.
+        else decor.post { if (front === activity) show(activity, message) else deliver(message) }
     }
 
     private fun show(activity: Activity, message: Message) {
@@ -106,7 +124,8 @@ object Notice : Application.ActivityLifecycleCallbacks {
         val card = LayoutInflater.from(activity).inflate(R.layout.view_notice, null) as NoticeCard
         val surface = ContextCompat.getColor(activity, R.color.notice_surface)
         val accent = LyraAccent.contrastSafe(LyraAccent.resolve(activity), surface, minimumContrast = 3.0)
-        card.findViewById<TextView>(R.id.notice_text).text = message.text
+        val said = message.text(activity)
+        card.findViewById<TextView>(R.id.notice_text).text = said
         card.findViewById<TextView>(R.id.notice_detail).apply {
             text = message.detail
             visibility = if (message.detail.isNullOrBlank()) View.GONE else View.VISIBLE
@@ -119,7 +138,7 @@ object Notice : Application.ActivityLifecycleCallbacks {
                 setColorFilter(accent)
             }
         }
-        val lasts = timeFor(activity, message)
+        val lasts = timeFor(activity, message, said)
         card.findViewById<MaterialButton>(R.id.notice_action).apply {
             val action = message.action
             visibility = if (action == null) View.GONE else View.VISIBLE
@@ -129,14 +148,14 @@ object Notice : Application.ActivityLifecycleCallbacks {
                 setTextColor(LyraAccent.foregroundFor(accent))
                 setOnClickListener {
                     dismiss()
-                    action.run()
+                    action.run(activity)
                 }
                 card.countDown(lasts, accent)
             }
         }
         // A tap beside the button puts it away for somebody who has read it.
         card.setOnClickListener { dismiss() }
-        ViewCompat.setAccessibilityPaneTitle(card, listOfNotNull(message.text, message.detail).joinToString(". "))
+        ViewCompat.setAccessibilityPaneTitle(card, listOfNotNull(said, message.detail).joinToString(". "))
 
         val density = activity.resources.displayMetrics.density
         val margin = (12 * density).toInt()
@@ -180,13 +199,12 @@ object Notice : Application.ActivityLifecycleCallbacks {
         // The round buttons above the bottom bar make room, or the card would lie on them.
         val lifted = listOf(R.id.fab, R.id.fab_play).mapNotNull { activity.findViewById(it) }
         lifted.forEach { it.animate().translationY(-(card.measuredHeight + margin).toFloat()).setDuration(LIFT_MS) }
-        val now = Shown(activity, card, message, lifted)
-        shown = now
-        main.postDelayed({ if (shown === now) dismiss() }, lasts)
+        shown = Shown(activity, card, message, lifted)
+        main.postDelayed(expire, lasts)
     }
 
-    private fun timeFor(context: Context, message: Message): Long {
-        val length = message.text.length + (message.detail?.length ?: 0)
+    private fun timeFor(context: Context, message: Message, text: CharSequence): Long {
+        val length = text.length + (message.detail?.length ?: 0)
         val base = if (message.action != null) UNDO_MS
                 else (READ_MS + length * READ_PER_LETTER_MS).coerceAtMost(LONGEST_READ_MS)
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) return base
@@ -200,6 +218,7 @@ object Notice : Application.ActivityLifecycleCallbacks {
     private fun dismiss(animate: Boolean = true) {
         val was = shown ?: return
         shown = null
+        main.removeCallbacks(expire)
         was.lifted.forEach { it.animate().translationY(0f).setDuration(if (animate) LIFT_MS else 0) }
         try {
             if (animate) was.activity.windowManager.removeView(was.card)
@@ -213,20 +232,20 @@ object Notice : Application.ActivityLifecycleCallbacks {
         front = activity
         val message = waiting ?: return
         waiting = null
-        // After the first frame, when there is a height to place it on.
-        activity.window.decorView.post { if (front === activity) show(activity, message) }
+        // The app may have been out of sight for hours since, and then it is no news.
+        if (SystemClock.uptimeMillis() - message.givenAt < TOO_OLD_MS) deliver(message)
     }
 
     override fun onActivityPaused(activity: Activity) {
         if (front === activity) front = null
         val was = shown?.takeIf { it.activity === activity } ?: return
-        // Said right before the screen closed: nobody has read it yet. Its undo belongs to that
-        // screen and does not travel.
-        if (activity.isFinishing && was.message.action == null &&
-                SystemClock.uptimeMillis() - was.message.givenAt < READ_MS) {
+        if (!activity.isFinishing && !activity.isChangingConfigurations) return
+        // Said right before the screen closed, or was built again in another language or theme:
+        // nobody has read it yet. An undo does not travel, because it may change that very screen.
+        if (was.message.action == null && SystemClock.uptimeMillis() - was.message.givenAt < READ_MS) {
             waiting = was.message
         }
-        if (activity.isFinishing) dismiss(animate = false)
+        dismiss(animate = false)
     }
 
     override fun onActivityStopped(activity: Activity) = gone(activity)
@@ -245,6 +264,7 @@ object Notice : Application.ActivityLifecycleCallbacks {
     private const val READ_PER_LETTER_MS = 45L
     private const val LONGEST_READ_MS = 8_000L
     private const val WAIT_FOR_SCREEN_MS = 1_500L
+    private const val TOO_OLD_MS = 6_000L
     private const val LIFT_MS = 180L
     private const val MAX_WIDTH_DP = 560
 }

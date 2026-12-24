@@ -76,5 +76,11 @@ object ShortcutMenuPlanner {
                 metadataChecked = true)
     }
 
+    /** [rows] with the [removed] ones back at the places they had. What else changed since stays. */
+    fun <T> putBack(rows: List<T>, removed: List<IndexedValue<T>>): List<T> =
+            rows.toMutableList().apply {
+                removed.forEach { (index, row) -> add(index.coerceAtMost(size), row) }
+            }
+
     private fun keyOf(link: String): String = StreamingShortcutLinks.canonicalize(link)
 }

@@ -2,6 +2,7 @@ package com.svartifoss.snfell.view.watchface
 
 import android.annotation.SuppressLint
 import android.app.Activity
+import android.content.Context
 import android.content.Intent
 import android.content.SharedPreferences
 import android.content.pm.PackageManager
@@ -738,7 +739,7 @@ class WatchFaceFragment : Fragment() {
             Notice.error(context, R.string.watch_theme_apply_error)
             return
         }
-        showApplied(name, undoKey = previous)
+        showApplied(context, name, undoKey = previous)
     }
 
     /**
@@ -746,22 +747,21 @@ class WatchFaceFragment : Fragment() {
      * has to be just as close: Undo re-applies the theme that was in use, its own edits included,
      * since applying captured them.
      */
-    private fun showApplied(name: String, undoKey: String?) {
-        val context = context ?: return
-        Notice.done(context, getString(R.string.watch_theme_apply_success, name),
+    private fun showApplied(context: Context, name: String, undoKey: String?) {
+        Notice.done(context, context.getString(R.string.watch_theme_apply_success, name),
                 action = undoKey?.let { key ->
-                    Notice.Action(R.string.quick_panel_editor_undo) { undoApply(key) }
+                    Notice.Action(R.string.quick_panel_editor_undo) { undoApply(it, key) }
                 })
     }
 
-    private fun undoApply(key: String) {
-        val context = context ?: return
-        val name = QuickThemeSwitch.apply(context, defaultPrefs, key)
+    /** Uses nothing of this page, which is gone when Undo is pressed on another tab. */
+    private fun undoApply(context: Context, key: String) {
+        val name = QuickThemeSwitch.apply(context, PreferenceManager.getDefaultSharedPreferences(context), key)
         if (name == null) {
             Notice.error(context, R.string.watch_theme_apply_error)
             return
         }
-        showApplied(name, undoKey = null)
+        showApplied(context, name, undoKey = null)
     }
 
     internal fun openThemeLibrary() {

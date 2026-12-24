@@ -121,4 +121,19 @@ class ShortcutMenuPlannerTest {
         val updated = ShortcutMenuPlanner.withMetadata(listOf(spotify, ytm), mapOf(ytm.link to null))
         assertEquals(listOf(spotify, ytm.copy(metadataChecked = true)), updated)
     }
+
+    @Test
+    fun undoPutsTheRowsBackWhereTheyWere() {
+        val rows = listOf("a", "b", "c", "b", "d")
+        val removed = rows.withIndex().filter { it.value == "b" }
+
+        assertEquals(rows, ShortcutMenuPlanner.putBack(rows.filter { it != "b" }, removed))
+    }
+
+    @Test
+    fun undoKeepsWhatChangedSinceAndNeverLosesARow() {
+        // The list got shorter in the meantime, so the place the row had no longer exists.
+        assertEquals(listOf("x", "d"), ShortcutMenuPlanner.putBack(listOf("x"), listOf(IndexedValue(4, "d"))))
+        assertEquals(listOf("d"), ShortcutMenuPlanner.putBack(emptyList(), listOf(IndexedValue(0, "d"))))
+    }
 }
