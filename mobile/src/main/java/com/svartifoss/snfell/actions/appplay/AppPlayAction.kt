@@ -17,6 +17,7 @@ import com.svartifoss.snfell.music.MusicService
 import com.svartifoss.snfell.notifications.AppGlyphStore
 import com.svartifoss.snfell.music.isPlaying
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.withTimeoutOrNull
 import timber.log.Timber
 import javax.inject.Inject
 
@@ -24,6 +25,9 @@ class AppPlayAction : SelectableAction {
     companion object {
         const val KEY_PACKAGE_NAME = "PACKAGE_NAME"
         const val KEY_CLASS_NAME = "COMPONENT_NAME"
+
+        private const val START_WAIT_MS = 2_500L
+        private const val CHECK_EVERY_MS = 200L
     }
 
     private lateinit var receiverComponent: ComponentName
@@ -114,12 +118,14 @@ class AppPlayAction : SelectableAction {
 
             val androidContext = service
 
-            dispatchUpDownEvents(pickedDeviceID, receiverComponent)
-            delay(2000)
-
-            if (service.currentMediaController?.packageName == receiverComponent.packageName &&
-                    service.currentMediaController?.isPlaying() == true) {
-                return
+            // An app that was closed can take more than five seconds, and some answer only a later
+            // press. Neither is a reason to open it on the phone. One that has a session by the
+            // second press is alive and still loading, so it gets another turn.
+            for (press in 1..3) {
+                if (press == 3 && service.mediaSessionProvider
+                                .controllerForPackage(receiverComponent.packageName) == null) break
+                dispatchUpDownEvents(pickedDeviceID, receiverComponent)
+                if (startsPlaying(receiverComponent.packageName, START_WAIT_MS)) return
             }
 
             // Media is still not playing.
@@ -135,29 +141,26 @@ class AppPlayAction : SelectableAction {
                 } catch (e: Exception) {
                     Timber.w(e, "Could not launch ${receiverComponent.packageName} UI from background")
                 }
-                delay(500)
-
-                if (service.currentMediaController?.packageName == receiverComponent.packageName &&
-                        service.currentMediaController?.isPlaying() == true) {
-                    // In the time it took for activity to launch, media has already started playing. Nothing to do.
-                    return
-                }
-
+                // In the time it took for activity to launch, media may have started by itself.
+                if (startsPlaying(receiverComponent.packageName, 500)) return
                 dispatchUpDownEvents(pickedDeviceID, receiverComponent)
-                delay(500)
             }
 
-            if (service.currentMediaController?.packageName == receiverComponent.packageName &&
-                    service.currentMediaController?.isPlaying() == true) {
-                return
-            }
-
-            // Media is still not playing.
             // Maybe UI activity took some time to restart?
             // Retry sending play command one last time after 3 second delay
-            delay(3000)
+            if (startsPlaying(receiverComponent.packageName, 3500)) return
             dispatchUpDownEvents(pickedDeviceID, receiverComponent)
         }
+
+        /** Waits up to [timeoutMs] for [packageName] to play, and says whether it does. */
+        private suspend fun startsPlaying(packageName: String, timeoutMs: Long): Boolean =
+                withTimeoutOrNull(timeoutMs) {
+                    while (!plays(packageName)) delay(CHECK_EVERY_MS)
+                    true
+                } ?: false
+
+        private fun plays(packageName: String): Boolean =
+                service.currentMediaController?.let { it.packageName == packageName && it.isPlaying() } == true
 
         private fun dispatchUpDownEvents(
                 pickedDeviceID: Int,
