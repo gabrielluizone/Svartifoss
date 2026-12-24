@@ -13,6 +13,7 @@ import com.svartifoss.snfell.config.actionlist.GlobalActionList
 import com.svartifoss.snfell.config.buttons.ButtonConfig
 import com.svartifoss.snfell.config.buttons.DiskButtonConfigStorage
 import com.svartifoss.snfell.config.buttons.GlobalButtonConfigFactory
+import com.svartifoss.snfell.config.buttons.SharedControls
 import com.svartifoss.snfell.proto.WatchInfo
 import dagger.Lazy
 import org.json.JSONObject
@@ -106,6 +107,7 @@ class GlobalActionConfig(private val context: Context,
             watchInfoProvider.removeObserver(this)
             addHardwareDefaults(playingConfig, true, watch)
             addHardwareDefaults(stoppedConfig, false, watch)
+            SharedControls(context, this@GlobalActionConfig).follow(playingConfig)
             actionListConfig.retransmit()
         }
     }

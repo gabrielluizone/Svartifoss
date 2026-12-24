@@ -86,6 +86,8 @@
     <string name="controls_state_stopped">No playback</string>
     <string name="controls_playing_description">Choose what each input does while music is playing. This setup is independent from the no-playback state.</string>
     <string name="controls_stopped_description">Choose what each input does before playback starts or after it stops. This setup is independent from the playing state.</string>
+    <string name="controls_shared">Same controls with and without music</string>
+    <string name="controls_shared_description">The controls on this page are used in both. Turn it off to get the others back.</string>
 
     <string name="watch_live_preview">Live watch preview</string>
     <string name="watch_preview_description">Live preview of the selected watch surface. Changes appear here before you try them on the watch.</string>

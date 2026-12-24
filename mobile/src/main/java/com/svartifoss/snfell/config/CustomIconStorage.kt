@@ -13,6 +13,7 @@ import com.svartifoss.snfell.actions.PhoneAction
 import com.svartifoss.snfell.common.SampledBitmaps
 import com.svartifoss.snfell.config.actionlist.ActionList
 import com.svartifoss.snfell.config.buttons.ButtonConfig
+import com.svartifoss.snfell.config.buttons.SharedControls
 import com.svartifoss.snfell.di.GlobalConfig
 import com.svartifoss.snfell.music.ShortcutArtworkFetcher
 import com.svartifoss.snfell.view.roundCover
@@ -181,6 +182,8 @@ class CustomIconStorage @Inject constructor(private val context: Context,
     }
 
     private fun gc() {
+        // Controls set aside while both states share one set may still name icons of their own.
+        if (SharedControls.isOn(context)) return
         val utilizedIconUris = ArraySet<String>()
 
         val actionConfig = this.configLazy.get()

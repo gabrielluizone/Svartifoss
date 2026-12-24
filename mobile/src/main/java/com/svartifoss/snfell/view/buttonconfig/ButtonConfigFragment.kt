@@ -37,6 +37,7 @@ import com.svartifoss.snfell.common.view.FourWayTouchLayout
 import com.svartifoss.snfell.config.CustomIconStorage
 import com.svartifoss.snfell.config.WatchInfoWithIcons
 import com.svartifoss.snfell.config.buttons.ButtonConfig
+import com.svartifoss.snfell.config.buttons.SharedControls
 import com.svartifoss.snfell.view.mainactivity.MainActivity
 import com.svartifoss.snfell.view.watchface.QuickPanelEditorActivity
 import com.svartifoss.snfell.databinding.FragmentButtonConfigBinding
@@ -71,6 +72,14 @@ class ButtonConfigFragment : Fragment(), FourWayTouchLayout.UserActionListener {
     internal fun configuresPlaybackActions(): Boolean =
         arguments?.getBoolean(ARGUMENT_SETS_PLAYBACK_ACTIONS, setsPlaybackActions)
             ?: setsPlaybackActions
+
+    /** One set of controls for both states, starting from what this page shows, or two again. */
+    internal fun shareControls(shared: Boolean) {
+        val controls = SharedControls(requireContext().applicationContext, viewModel.buttonConfigProvider)
+        if (shared) controls.share(fromPlaying = setsPlaybackActions) else controls.separate()
+    }
+
+    internal fun refreshAssignments() = viewModel.refresh()
 
     private lateinit var binding: FragmentButtonConfigBinding
     private val viewModel: ButtonConfigViewModel by viewModels { viewModelFactory }
@@ -614,7 +623,7 @@ class ButtonConfigFragment : Fragment(), FourWayTouchLayout.UserActionListener {
     }
 
     private fun onButtonConfigurationFinished() {
-        viewModel.commitConfig()
+        viewModel.commitConfig(requireContext().applicationContext)
     }
 
     @Deprecated("Deprecated in Java")

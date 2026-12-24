@@ -1,10 +1,12 @@
 package com.svartifoss.snfell.view.buttonconfig
 
+import android.content.Context
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import com.svartifoss.snfell.config.ActionConfig
 import com.svartifoss.snfell.config.WatchInfoProvider
 import com.svartifoss.snfell.config.buttons.ButtonConfig
+import com.svartifoss.snfell.config.buttons.SharedControls
 import com.svartifoss.snfell.di.LocalActivityConfig
 import javax.inject.Inject
 import javax.inject.Named
@@ -25,8 +27,16 @@ class ButtonConfigViewModel @Inject constructor(@Named(ARG_DISPLAY_PLAYBACK_ACTI
         buttonConfig.value = config
     }
 
-    fun commitConfig() {
-        buttonConfig.value?.commit()
+    fun commitConfig(context: Context) {
+        buttonConfig.value?.let {
+            it.commit()
+            SharedControls(context, buttonConfigProvider).follow(it)
+        }
+        refresh()
+    }
+
+    /** Draws the assignments again after something else changed them. */
+    fun refresh() {
         buttonConfig.value = buttonConfig.value
     }
 

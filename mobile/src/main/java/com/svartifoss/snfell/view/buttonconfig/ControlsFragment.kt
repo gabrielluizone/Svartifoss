@@ -5,11 +5,13 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
 import androidx.viewpager2.adapter.FragmentStateAdapter
 import androidx.viewpager2.widget.ViewPager2
 import com.google.android.material.tabs.TabLayoutMediator
 import com.svartifoss.snfell.R
+import com.svartifoss.snfell.config.buttons.SharedControls
 import com.svartifoss.snfell.databinding.FragmentControlsBinding
 import com.svartifoss.snfell.view.ActivityResultReceiver
 import com.svartifoss.snfell.view.TitledActivity
@@ -63,6 +65,7 @@ class ControlsFragment : Fragment(), ActivityResultReceiver {
             )
         }
 
+        val shared = SharedControls.isOn(requireContext())
         selectedMode = (savedInstanceState?.getInt(STATE_SELECTED_MODE) ?: lastSelectedMode)
             .coerceIn(MODE_PLAYING, MODE_STOPPED)
 
@@ -74,22 +77,50 @@ class ControlsFragment : Fragment(), ActivityResultReceiver {
 
         binding.controlsPager.setCurrentItem(selectedMode, false)
         showMode(selectedMode)
+        showShared(shared)
+        binding.controlsShared.isChecked = shared
+        binding.controlsShared.setOnCheckedChangeListener { _, checked -> share(checked) }
+        binding.controlsSharedRow.setOnClickListener { binding.controlsShared.toggle() }
 
-        tintTabs()
+        tintAccent()
+    }
+
+    private fun pages() = childFragmentManager.fragments.filterIsInstance<ButtonConfigFragment>()
+
+    private fun share(shared: Boolean) {
+        val pages = pages().filter { it.view != null }
+        // The page on screen is the one whose controls go to both.
+        val page = pages.firstOrNull { it.configuresPlaybackActions() == (selectedMode == MODE_PLAYING) }
+        if (page == null) {
+            binding.controlsShared.isChecked = SharedControls.isOn(requireContext())
+            return
+        }
+        page.shareControls(shared)
+        pages.forEach { it.refreshAssignments() }
+        showShared(SharedControls.isOn(requireContext()))
+    }
+
+    /** With one set of controls there is one page, so the tabs and the swipe between them go. */
+    private fun showShared(shared: Boolean) {
+        binding.controlsTabs.isVisible = !shared
+        binding.controlsPager.isUserInputEnabled = !shared
+        if (shared) binding.controlsPager.setCurrentItem(MODE_PLAYING, false)
+        binding.controlsDescription?.isVisible = !shared
     }
 
     private fun showMode(mode: Int) {
         selectedMode = mode
         lastSelectedMode = mode
         val playing = mode == MODE_PLAYING
-        binding.controlsDescription.setText(
+        binding.controlsDescription?.setText(
             if (playing) R.string.controls_playing_description
             else R.string.controls_stopped_description
         )
     }
 
-    private fun tintTabs() {
+    private fun tintAccent() {
         val activity = activity as? MainActivity ?: return
+        activity.applyAccentToView(binding.controlsSharedRow)
         activity.applyAccentToView(binding.controlsTabs)
     }
 

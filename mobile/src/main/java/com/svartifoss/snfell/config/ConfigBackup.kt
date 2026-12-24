@@ -7,6 +7,7 @@ import com.svartifoss.snfell.common.FaceScopedPreferences
 import com.svartifoss.snfell.common.MatejdroArtistAutosizeMigration
 import com.svartifoss.snfell.common.MiscPreferences
 import com.svartifoss.snfell.common.ThemeAppearance
+import com.svartifoss.snfell.config.buttons.SharedControls
 import com.svartifoss.snfell.music.PlaylistShortcutStorage
 import com.svartifoss.snfell.music.ShortcutArtworkStore
 import com.svartifoss.snfell.notifications.AppGlyphStore
@@ -348,6 +349,8 @@ object ConfigBackup {
                 if (!json.has(key)) throw IOException("Backup is missing config entry '$key'")
             }
         }
+        // Before the files below, which bring it back when the backup had it.
+        if (ConfigBackupSection.BUTTONS in selectedSections) SharedControls.forget(context)
         pendingWrites.forEach { it() }
         restoredAssets.forEach { restored ->
             replaceAssetStore(restored.store.folder(context), restored.assets)
