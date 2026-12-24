@@ -35,8 +35,8 @@
             android:clipToPadding="false"
             android:fillViewport="true"
             android:focusable="true"
-            android:paddingTop="20dp"
-            android:paddingBottom="20dp"
+            android:paddingTop="16dp"
+            android:paddingBottom="16dp"
             android:scrollbars="vertical"
             app:boxedEdges="left|right">
 
@@ -58,10 +58,11 @@
                     android:gravity="center"
                     android:text="@string/no_phone_app_description"
                     android:textColor="@android:color/white"
-                    android:textSize="13sp"
+                    android:textSize="12sp"
                     android:textStyle="bold" />
 
-                <!-- 48dp tall: the smallest touch target Wear OS asks for. -->
+                <!-- 48dp tall: the smallest touch target Wear OS asks for. 12sp and narrow padding
+                     keep the button's words on one line, so it is whole at the largest font size. -->
                 <Button
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
@@ -71,12 +72,12 @@
                     android:minWidth="0dp"
                     android:minHeight="48dp"
                     android:onClick="openGithub"
-                    android:paddingLeft="14dp"
-                    android:paddingRight="14dp"
+                    android:paddingLeft="10dp"
+                    android:paddingRight="10dp"
                     android:text="@string/no_phone_app_button"
                     android:textAllCaps="false"
                     android:textColor="@android:color/white"
-                    android:textSize="13sp" />
+                    android:textSize="12sp" />
             </LinearLayout>
         </ScrollView>
     </androidx.wear.widget.BoxInsetLayout>
