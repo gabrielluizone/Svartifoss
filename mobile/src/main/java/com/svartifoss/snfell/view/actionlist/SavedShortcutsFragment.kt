@@ -304,8 +304,13 @@ class SavedShortcutsFragment : Fragment(R.layout.fragment_saved_shortcuts),
                 val previous = shortcuts.getOrNull(editIndex) ?: return@StreamingLinkSheet
                 val updated = ShortcutMenuPlanner.edited(previous, shortcut.name, shortcut.link)
                 shortcuts[editIndex] = updated
-                // Before the lists go to the watch below.
-                if (cover != null) ShortcutArtworkStore.setChosen(requireContext(), updated.link, cover.png)
+                // Before the lists go to the watch below. A picture the user chose belongs to the
+                // shortcut and not to its link, so it also stays when the link changes.
+                if (cover != null || updated.link != previous.link) {
+                    ShortcutArtworkStore.setChosen(requireContext(), updated.link,
+                            if (cover != null) cover.png
+                            else ShortcutArtworkStore.getChosen(requireContext(), previous.link))
+                }
                 persist()
                 PlaylistShortcutActionSync.propagateEdit(requireContext().applicationContext, actionConfig,
                         previous.link, updated.name, updated.link, newCover = cover != null)
@@ -530,9 +535,9 @@ class SavedShortcutsFragment : Fragment(R.layout.fragment_saved_shortcuts),
 
     private fun persist() {
         PlaylistShortcutStorage.save(requireContext(), shortcuts.toList())
-        // A removed shortcut's cached thumbnail is no longer needed.
-        ShortcutArtworkStore.retainOnly(
-                requireContext(), shortcuts.map { it.link })
+        // The picture of a removed shortcut goes, unless the menu or a button still shows it.
+        ShortcutArtworkStore.retainOnly(requireContext(),
+                shortcuts.map { it.link } + PlaylistShortcutActionSync.assignedLinks(actionConfig))
     }
 
     /** The picker and share target can change the library while a download is in flight.

@@ -77,6 +77,9 @@ class StreamingLinkSheet(
 
     private var newCover: Cover? = null
     private var coverView: CoverBannerView? = null
+    /** The link whose cover is on screen while editing. Null before the first one is. */
+    private var coverLink: String? = null
+    private var largeCoverJob: Job? = null
 
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
     private val accent = LyraAccent.resolve(context)
@@ -162,8 +165,12 @@ class StreamingLinkSheet(
     private fun setUpCover() {
         val shortcut = existing ?: return
         val coverView = coverView ?: return
-        showCover(ShortcutCovers.forLink(context, shortcut.link))
-        showLargeCover(shortcut.link)
+        if (hasOwnPicture()) {
+            coverLink = shortcut.link
+            showCover(ShortcutCovers.forLink(context, shortcut.link))
+        } else {
+            showServiceCover(shortcut.link)
+        }
         val pick = pickCover ?: return
         fun pickOne() = pick { png ->
             newCover = Cover(png)
@@ -172,9 +179,7 @@ class StreamingLinkSheet(
         val coverButton = rootView.findViewById<View>(R.id.sheet_cover_button)
         coverButton.visibility = View.VISIBLE
         coverView.setOnClickListener {
-            val own = newCover?.let { it.png != null }
-                    ?: (ShortcutArtworkStore.getChosen(context, shortcut.link) != null)
-            if (!own) {
+            if (!hasOwnPicture()) {
                 pickOne()
                 return@setOnClickListener
             }
@@ -182,8 +187,7 @@ class StreamingLinkSheet(
                 menu.add(R.string.shortcut_cover_pick).setOnMenuItemClickListener { pickOne(); true }
                 menu.add(R.string.shortcut_cover_original).setOnMenuItemClickListener {
                     newCover = Cover(null)
-                    showCover(ShortcutCovers.forLink(context, shortcut.link, chosen = false))
-                    showLargeCover(shortcut.link)
+                    showServiceCover(coverLink ?: shortcut.link)
                     true
                 }
             }.show()
@@ -205,15 +209,21 @@ class StreamingLinkSheet(
                 ColorUtils.setAlphaComponent(Legibility.ink(behind), HANDLE_ALPHA))
     }
 
-    /** The covers kept for the lists are made for a watch and look soft at the width of a phone.
-     *  Replaces the one on screen with a larger copy, unless the user has a picture of their own. */
-    private fun showLargeCover(link: String) {
-        fun ownPicture() = newCover?.let { it.png != null }
-                ?: (ShortcutArtworkStore.getChosen(context, link) != null)
-        if (ownPicture()) return
-        scope.launch {
+    /** Whether the shortcut has a picture that the user chose, now or before. */
+    private fun hasOwnPicture(): Boolean = newCover?.let { it.png != null }
+            ?: (existing != null && ShortcutArtworkStore.getChosen(context, existing.link) != null)
+
+    /** The cover [link] has without the user. The one kept for the lists is made for a watch and
+     *  looks soft at the width of a phone, so a larger copy takes its place when there is one. */
+    private fun showServiceCover(link: String) {
+        coverLink = link
+        showCover(ShortcutCovers.forLink(context, link, chosen = false))
+        largeCoverJob?.cancel()
+        largeCoverJob = scope.launch {
+            // A link typed by hand changes with every key.
+            if (link != existing?.link) delay(LOOKUP_DEBOUNCE_MS)
             val large = withContext(Dispatchers.IO) { ShortcutCovers.largeForLink(context, link) }
-            if (large != null && !ownPicture()) showCover(large)
+            if (large != null && !hasOwnPicture()) showCover(large)
         }
     }
 
@@ -398,6 +408,11 @@ class StreamingLinkSheet(
             // Changing this destination would also rewrite the assigned actions.
             linkLayout.error = if (saved != null) context.getString(R.string.shortcut_already_saved, saved.name)
                     else context.getString(R.string.add_menu_in_menu)
+        }
+        // Another link brings its own cover. A picture the user chose stays with the shortcut.
+        val coverFor = if (sameDestination) existing?.link else currentLink
+        if (coverLink != null && coverFor != null && coverFor != coverLink && !hasOwnPicture()) {
+            showServiceCover(coverFor)
         }
         // The planner always reuses the saved name. Do not invite edits that would be ignored.
         savedShortcut = saved.takeIf { existing == null }

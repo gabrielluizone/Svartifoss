@@ -29,6 +29,13 @@ object PlaylistShortcutActionSync {
         updateButtonConfig(context, config.getStoppedConfig(), oldLink, newName, newLink)
     }
 
+    /** The links that rows of the menu and buttons open, in the library or not. */
+    fun assignedLinks(config: ActionConfig): List<String> =
+            (config.getActionList().actions +
+                    config.getPlayingConfig().getAllActions().map { it.value } +
+                    config.getStoppedConfig().getAllActions().map { it.value })
+                    .filterIsInstance<PlayPlaylistShortcutAction>().map { it.link }
+
     /** Removes nothing, but stops orphaned copies from silently launching a deleted shortcut is
      *  intentionally NOT done here: a deleted library entry leaves its bound copies working, which
      *  matches how deleting the library never used to disturb existing button assignments. */
