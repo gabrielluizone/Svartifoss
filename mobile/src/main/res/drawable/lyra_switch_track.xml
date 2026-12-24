@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Keep the outline centred behind the standard AppCompat thumb, including its shadow. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:start="4dp"
+        android:end="4dp"
+        android:gravity="fill_horizontal|center_vertical">
+        <shape android:shape="rectangle">
+            <size android:height="14dp" />
+            <corners android:radius="7dp" />
+            <solid android:color="@android:color/transparent" />
+            <!-- Match the 6 px system outline at 432 dpi, where 2dp rounds down to 5 px. -->
+            <stroke android:width="2.1dp" android:color="@color/lyra_on_surface" />
+        </shape>
+    </item>
+</layer-list>

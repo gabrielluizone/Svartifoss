@@ -1151,26 +1151,11 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
                 R.id.typography_backdrop_opacity_button
         ).forEach { id -> root.findViewById<MaterialButton>(id)?.iconTint = neutralForegrounds }
 
-        val switchStates = arrayOf(
-                intArrayOf(-android.R.attr.state_enabled),
-                intArrayOf(android.R.attr.state_checked),
-                intArrayOf())
-        val disabled = divider
-        val thumb = ColorStateList(
-                switchStates,
-                intArrayOf(disabled, accent, ContextCompat.getColor(requireContext(), R.color.lyra_stone)))
-        val track = ColorStateList(
-                switchStates,
-                intArrayOf(
-                        ColorUtils.setAlphaComponent(disabled, 0x60),
-                        ColorUtils.setAlphaComponent(accent, 0x80),
-                        divider))
         listOf(
                 root.findViewById<SwitchMaterial>(R.id.typography_all_screens_switch),
                 root.findViewById<SwitchMaterial>(R.id.typography_visibility_switch)
         ).forEach {
-            it.thumbTintList = thumb
-            it.trackTintList = track
+            LyraAccent.applyToSwitch(it, accent)
             it.jumpDrawablesToCurrentState()
         }
     }
@@ -2096,28 +2081,11 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
                 R.id.color_editor_opacity_button
         ).forEach { id -> root.findViewById<MaterialButton>(id)?.iconTint = neutralForegrounds }
 
-        val switchStates = arrayOf(
-                intArrayOf(-android.R.attr.state_enabled),
-                intArrayOf(android.R.attr.state_checked),
-                intArrayOf())
-        val thumb = ColorStateList(
-                switchStates,
-                intArrayOf(
-                        divider,
-                        accent,
-                        ContextCompat.getColor(requireContext(), R.color.lyra_stone)))
-        val track = ColorStateList(
-                switchStates,
-                intArrayOf(
-                        ColorUtils.setAlphaComponent(divider, 0x60),
-                        ColorUtils.setAlphaComponent(accent, 0x80),
-                        divider))
         listOf(
                 root.findViewById<SwitchMaterial>(R.id.color_editor_palette_switch),
                 root.findViewById<SwitchMaterial>(R.id.color_editor_contrast_switch)
         ).forEach {
-            it.thumbTintList = thumb
-            it.trackTintList = track
+            LyraAccent.applyToSwitch(it, accent)
             it.jumpDrawablesToCurrentState()
         }
     }
@@ -2557,22 +2525,6 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
                 R.id.panel_editor_shortcuts_button
         ).forEach { id -> root.findViewById<MaterialButton>(id)?.iconTint = neutralForegrounds }
 
-        val switchStates = arrayOf(
-                intArrayOf(-android.R.attr.state_enabled),
-                intArrayOf(android.R.attr.state_checked),
-                intArrayOf())
-        val thumb = ColorStateList(
-                switchStates,
-                intArrayOf(
-                        divider,
-                        accent,
-                        ContextCompat.getColor(requireContext(), R.color.lyra_stone)))
-        val track = ColorStateList(
-                switchStates,
-                intArrayOf(
-                        ColorUtils.setAlphaComponent(divider, 0x60),
-                        ColorUtils.setAlphaComponent(accent, 0x80),
-                        divider))
         listOf(
                 R.id.panel_editor_up_next_switch,
                 R.id.panel_editor_shortcut_cover_switch,
@@ -2580,8 +2532,7 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
                 R.id.panel_editor_queue_dim_switch
         ).forEach { id ->
             root.findViewById<SwitchMaterial>(id)?.apply {
-                thumbTintList = thumb
-                trackTintList = track
+                LyraAccent.applyToSwitch(this, accent)
                 jumpDrawablesToCurrentState()
             }
         }
@@ -4443,8 +4394,7 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
             onSurface = palette.onSurface,
             secondary = palette.secondary,
             value = palette.textAccent,
-            accent = palette.accent,
-            divider = palette.divider)
+            accent = palette.accent)
 
     /**
      * Inflates one subject card into [container] and returns the layout its rows go in.
@@ -5251,14 +5201,7 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
 
         root.findViewById<SwitchMaterial>(R.id.background_editor_fade_switch)?.apply {
             setTextColor(onSurface)
-            thumbTintList = ColorStateList(
-                    arrayOf(intArrayOf(android.R.attr.state_checked), intArrayOf()),
-                    intArrayOf(accent, secondary))
-            trackTintList = ColorStateList(
-                    arrayOf(intArrayOf(android.R.attr.state_checked), intArrayOf()),
-                    intArrayOf(
-                            ColorUtils.setAlphaComponent(accent, 0x66),
-                            ColorUtils.setAlphaComponent(divider, 0x99)))
+            LyraAccent.applyToSwitch(this, accent)
         }
     }
 

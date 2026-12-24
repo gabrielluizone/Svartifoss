@@ -273,11 +273,7 @@ class PinchSettingsDialog : DialogFragment() {
                 setColor(if (radio.isChecked) androidx.core.graphics.ColorUtils.setAlphaComponent(accent, 20) else Color.TRANSPARENT)
             }
         }
-        binding.armDown.thumbTintList = ColorStateList(
-                arrayOf(intArrayOf(android.R.attr.state_checked), intArrayOf()), intArrayOf(readable, secondary))
-        binding.armDown.trackTintList = ColorStateList(
-                arrayOf(intArrayOf(android.R.attr.state_checked), intArrayOf()),
-                intArrayOf(androidx.core.graphics.ColorUtils.setAlphaComponent(readable, 96), divider))
+        LyraAccent.applyToSwitch(binding.armDown, readable)
         listOf(binding.sensitivity, binding.gap, binding.cooldown).forEach { row ->
             row.slider.thumbTintList = controls
             row.slider.progressTintList = controls

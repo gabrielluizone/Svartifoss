@@ -36,6 +36,9 @@
     <color name="lyra_on_surface">@color/lyra_ink</color>
     <color name="lyra_text_secondary">@color/lyra_pewter</color>
     <color name="lyra_divider">@color/lyra_stone</color>
+    <color name="lyra_switch_thumb_off">#F1F1F1</color>
+    <color name="lyra_switch_thumb_disabled">#BDBDBD</color>
+    <color name="lyra_switch_track_off">#42000000</color>
     <color name="lyra_nav_inactive">@color/lyra_pewter</color>
     <color name="lyra_pref_summary">#767676</color>
 

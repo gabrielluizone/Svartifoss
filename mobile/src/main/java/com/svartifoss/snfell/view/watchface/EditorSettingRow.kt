@@ -8,14 +8,13 @@ import android.widget.Button
 import android.widget.ImageView
 import android.widget.Switch
 import android.widget.TextView
-import androidx.core.content.ContextCompat
-import androidx.core.graphics.ColorUtils
 import androidx.core.view.AccessibilityDelegateCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
 import androidx.core.widget.ImageViewCompat
 import com.google.android.material.switchmaterial.SwitchMaterial
 import com.svartifoss.snfell.R
+import com.svartifoss.snfell.view.LyraAccent
 
 /**
  * The colours a row tints itself from, resolved once per render by the caller.
@@ -28,8 +27,7 @@ internal class EditorRowColors(
         val onSurface: Int,
         val secondary: Int,
         val value: Int,
-        val accent: Int,
-        val divider: Int)
+        val accent: Int)
 
 /**
  * One row of a contextual editor: a title, optionally a description underneath, and either a
@@ -177,22 +175,7 @@ internal fun View.bindEditorSwitch(
         onToggle: (Boolean) -> Unit
 ) {
     toggle.isChecked = checked
-    val states = arrayOf(
-            intArrayOf(-android.R.attr.state_enabled),
-            intArrayOf(android.R.attr.state_checked),
-            intArrayOf())
-    toggle.thumbTintList = ColorStateList(
-            states,
-            intArrayOf(
-                    colors.divider,
-                    colors.accent,
-                    ContextCompat.getColor(context, R.color.lyra_stone)))
-    toggle.trackTintList = ColorStateList(
-            states,
-            intArrayOf(
-                    ColorUtils.setAlphaComponent(colors.divider, 0x60),
-                    ColorUtils.setAlphaComponent(colors.accent, 0x80),
-                    colors.divider))
+    LyraAccent.applyToSwitch(toggle, colors.accent)
     toggle.jumpDrawablesToCurrentState()
     setOnClickListener {
         // Read from the widget rather than the captured value, so two quick taps before the

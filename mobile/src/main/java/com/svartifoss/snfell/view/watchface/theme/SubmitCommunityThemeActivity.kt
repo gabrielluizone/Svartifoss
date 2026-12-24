@@ -217,22 +217,7 @@ class SubmitCommunityThemeActivity : AppCompatActivity() {
             layout.defaultHintTextColor = ColorStateList.valueOf(accentTextOnBackground)
             layout.setCounterTextColor(ColorStateList.valueOf(accentTextOnBackground))
         }
-        val switchStates = arrayOf(
-                intArrayOf(-android.R.attr.state_enabled),
-                intArrayOf(android.R.attr.state_checked),
-                intArrayOf())
-        anonymousAuthorSwitch.thumbTintList = ColorStateList(
-                switchStates,
-                intArrayOf(
-                        getColor(R.color.lyra_divider),
-                        accentOnBackground,
-                        getColor(R.color.lyra_stone)))
-        anonymousAuthorSwitch.trackTintList = ColorStateList(
-                switchStates,
-                intArrayOf(
-                        ColorUtils.setAlphaComponent(getColor(R.color.lyra_divider), 0x60),
-                        ColorUtils.setAlphaComponent(accentOnBackground, 0x80),
-                        getColor(R.color.lyra_divider)))
+        LyraAccent.applyToSwitch(anonymousAuthorSwitch, accentOnBackground)
         anonymousAuthorSwitch.jumpDrawablesToCurrentState()
 
         // The two screenshot actions are stock TextButtons, so their labels came from the theme's

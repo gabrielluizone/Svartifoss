@@ -807,6 +807,7 @@ class QuickPanelEditorActivity : AppCompatActivity(),
             gravity = Gravity.CENTER_VERTICAL
             setPadding(0, dp(8f), 0, 0)
             isChecked = checked
+            LyraAccent.applyToSwitch(this, LyraAccent.contrastSafe(context, accent))
             setOnCheckedChangeListener { _, isChecked -> onChange(isChecked) }
         })
     }

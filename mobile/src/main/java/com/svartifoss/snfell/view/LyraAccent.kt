@@ -5,6 +5,7 @@ import android.content.res.ColorStateList
 import android.graphics.Color
 import android.os.Build
 import android.widget.EditText
+import androidx.appcompat.widget.SwitchCompat
 import androidx.core.content.ContextCompat
 import androidx.core.graphics.ColorUtils
 import androidx.preference.PreferenceManager
@@ -74,6 +75,19 @@ object LyraAccent {
         editText.backgroundTintList = ColorStateList(
                 arrayOf(intArrayOf(android.R.attr.state_focused), intArrayOf()),
                 intArrayOf(color, ContextCompat.getColor(editText.context, R.color.lyra_divider)))
+    }
+
+    /** Only an enabled, checked switch gets a full-colour outline and matching thumb. */
+    fun applyToSwitch(toggle: SwitchCompat, color: Int) {
+        val context = toggle.context
+        val active = intArrayOf(android.R.attr.state_enabled, android.R.attr.state_checked)
+        toggle.thumbTintList = ColorStateList(
+                arrayOf(active, intArrayOf(-android.R.attr.state_enabled), intArrayOf()),
+                intArrayOf(color, context.getColor(R.color.lyra_switch_thumb_disabled),
+                        context.getColor(R.color.lyra_switch_thumb_off)))
+        toggle.trackTintList = ColorStateList(
+                arrayOf(active, intArrayOf()),
+                intArrayOf(color, context.getColor(R.color.lyra_switch_track_off)))
     }
 
     /** Keeps an album-derived mark legible on the app background at the non-text 3:1 threshold. */

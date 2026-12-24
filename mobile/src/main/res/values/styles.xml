@@ -17,6 +17,7 @@
         <item name="colorControlActivated">@color/lyra_accent</item>
         <item name="colorControlHighlight">@color/lyra_ripple</item>
         <item name="colorSwitchThumbNormal">@color/lyra_stone</item>
+        <item name="switchStyle">@style/LyraSwitch</item>
         <item name="buttonBarButtonStyle">@style/LyraDialogButton</item>
         <item name="alertDialogTheme">@style/LyraAlertDialogTheme</item>
         <!-- Status bar adaptável ao modo -->
@@ -37,6 +38,10 @@
     <style name="LyraOled">
         <item name="lyraPageBackground">@color/black</item>
         <item name="android:navigationBarColor">@color/black</item>
+    </style>
+
+    <style name="LyraSwitch" parent="Widget.MaterialComponents.CompoundButton.Switch">
+        <item name="track">@drawable/lyra_switch_track</item>
     </style>
 
     <style name="LyraPreferenceTheme" parent="@style/PreferenceThemeOverlay.v14.Material">
@@ -131,6 +136,7 @@
         <item name="colorControlNormal">@color/lyra_on_surface</item>
         <item name="colorControlActivated">@color/lyra_accent</item>
         <item name="colorControlHighlight">@color/lyra_ripple</item>
+        <item name="switchStyle">@style/LyraSwitch</item>
         <item name="buttonBarButtonStyle">@style/LyraDialogButton</item>
         <item name="alertDialogTheme">@style/LyraAlertDialogTheme</item>
         <item name="android:fontFamily">@font/google_sans</item>

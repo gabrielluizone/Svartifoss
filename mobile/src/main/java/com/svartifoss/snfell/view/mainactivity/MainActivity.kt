@@ -48,7 +48,6 @@ import android.widget.TextView
 import android.widget.ImageView
 import android.widget.LinearLayout
 import androidx.core.content.ContextCompat
-import androidx.core.graphics.ColorUtils
 import androidx.core.graphics.drawable.DrawableCompat
 import androidx.core.view.children
 import androidx.palette.graphics.Palette
@@ -1294,34 +1293,8 @@ class MainActivity : WearCompanionPhoneActivity(),
         val csl = android.content.res.ColorStateList.valueOf(color)
         val readableAccent = accentTextColor(color)
         val readableCsl = android.content.res.ColorStateList.valueOf(readableAccent)
-        // Disabled state must come first: ColorStateList picks the first array entry whose
-        // state spec matches, and a disabled-but-checked switch matches both "disabled" and
-        // "checked" specs - it needs to hit the disabled (grayed out) one, not the checked
-        // (accent) one, or a switch turned off by a dependency stays full-color forever.
-        val switchStates = arrayOf(
-            intArrayOf(-android.R.attr.state_enabled),
-            intArrayOf(android.R.attr.state_checked),
-            intArrayOf()
-        )
         if (view is SwitchCompat) {
-            val disabledThumb = ContextCompat.getColor(this, R.color.lyra_divider)
-            val disabledTrack = ContextCompat.getColor(this, R.color.lyra_divider)
-            view.thumbTintList = android.content.res.ColorStateList(
-                switchStates,
-                intArrayOf(
-                    disabledThumb,
-                    color,
-                    ContextCompat.getColor(this, R.color.lyra_stone)
-                )
-            )
-            view.trackTintList = android.content.res.ColorStateList(
-                switchStates,
-                intArrayOf(
-                    ColorUtils.setAlphaComponent(disabledTrack, 0x60),
-                    ColorUtils.setAlphaComponent(color, 0x80),
-                    ContextCompat.getColor(this, R.color.lyra_divider)
-                )
-            )
+            LyraAccent.applyToSwitch(view, LyraAccent.contrastSafe(this, color))
             view.jumpDrawablesToCurrentState()
         } else if (view is android.widget.CompoundButton) {
             view.buttonTintList = csl

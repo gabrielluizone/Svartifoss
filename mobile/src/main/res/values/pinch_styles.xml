@@ -52,7 +52,7 @@
         <item name="android:paddingTop">8dp</item>
         <item name="android:paddingBottom">8dp</item>
     </style>
-    <style name="PinchSwitch" parent="Widget.MaterialComponents.CompoundButton.Switch">
+    <style name="PinchSwitch" parent="LyraSwitch">
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">wrap_content</item>
         <item name="android:minHeight">48dp</item>

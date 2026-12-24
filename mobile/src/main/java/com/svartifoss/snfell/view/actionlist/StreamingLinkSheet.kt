@@ -153,7 +153,8 @@ class StreamingLinkSheet(
 
         dialog.show()
         dialog.findViewById<View>(com.google.android.material.R.id.design_bottom_sheet)?.let { sheet ->
-            sheet.background = ColorDrawable(Color.TRANSPARENT)
+            // Material sets its own background during the first layout, behind the rounded corners.
+            sheet.doOnLayout { it.background = null }
             BottomSheetBehavior.from(sheet).apply {
                 skipCollapsed = true
                 state = BottomSheetBehavior.STATE_EXPANDED
@@ -310,12 +311,7 @@ class StreamingLinkSheet(
         }
         lookupButton.setTextColor(accentForeground)
         when (val control = placeInMenu) {
-            is SwitchCompat -> {
-                control.thumbTintList = accentCheckTint(secondary)
-                control.trackTintList = ColorStateList(
-                        arrayOf(intArrayOf(android.R.attr.state_checked), intArrayOf()),
-                        intArrayOf(ColorUtils.setAlphaComponent(accent, 0x80), divider))
-            }
+            is SwitchCompat -> LyraAccent.applyToSwitch(control, accentForeground)
             else -> control.buttonTintList = accentCheckTint(secondary)
         }
         inMenuIcon?.let {

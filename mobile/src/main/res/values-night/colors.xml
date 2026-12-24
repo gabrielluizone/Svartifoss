@@ -6,6 +6,9 @@
     <color name="lyra_on_surface">@color/lyra_snow</color>
     <color name="lyra_text_secondary">@color/lyra_ash</color>
     <color name="lyra_divider">@color/lyra_carbon</color>
+    <color name="lyra_switch_thumb_off">#BDBDBD</color>
+    <color name="lyra_switch_thumb_disabled">#616161</color>
+    <color name="lyra_switch_track_off">#4DFFFFFF</color>
     <color name="lyra_nav_inactive">@color/lyra_ash</color>
     <color name="lyra_pref_summary">#b3b3b3</color>
     <!-- Sage suave no OLED, sem forçar contraste -->
