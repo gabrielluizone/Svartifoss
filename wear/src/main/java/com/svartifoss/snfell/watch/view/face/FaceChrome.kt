@@ -2243,6 +2243,23 @@ internal fun NowPlayingFaceState.blockRoomAbove(screen: Dp, floor: Float): Block
 internal data class BlockRoom(val top: Dp, val bottom: Dp, val maxHeight: Dp, val floor: Float)
 
 /**
+ * This state with the system's font size in its text sizes, for a face composed at a font scale of
+ * 1: the title, artist, time and clock grow with the watch's setting, and the bands that keep them
+ * clear of the controls (TitleBand) measure them at the size they are drawn.
+ */
+internal fun NowPlayingFaceState.withSystemFontScale(fontScale: Float): NowPlayingFaceState {
+    if (fontScale == 1f) return this
+    fun WatchTypography.TextSpec.sized() = copy(scale = scale * fontScale)
+    return copy(
+            titleTypography = titleTypography.sized(),
+            artistTypography = artistTypography.sized(),
+            sourceIconTypography = sourceIconTypography.copy(
+                    scale = sourceIconTypography.scale * fontScale),
+            trackTimeTypography = trackTimeTypography.sized(),
+            clockTypography = clockTypography.sized())
+}
+
+/**
  * This state with the title, the artist and the playing app's mark all scaled by [fit] - the shrink
  * [TitleBand.fitScale] asks for once the user's sizes no longer fit a face's band. Hand the result
  * to the title and artist helpers of that band, which read their sizes from the state they are

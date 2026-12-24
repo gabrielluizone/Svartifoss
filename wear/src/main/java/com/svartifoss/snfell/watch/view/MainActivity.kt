@@ -1,5 +1,9 @@
 package com.svartifoss.snfell.watch.view
 
+import com.svartifoss.snfell.watch.view.face.withSystemFontScale
+import androidx.compose.ui.unit.Density
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.runtime.CompositionLocalProvider
 import android.Manifest
 import android.content.ComponentName
 import android.content.Context
@@ -1092,52 +1096,62 @@ class MainActivity : WearCompanionWatchActivity(),
         )
 
         binding.expressiveFace.setContent {
-            // One ComposeView hosts every Compose face; composeFaceKind picks which one renders
-            // (the interactive screenFace normally, or the AOD style's face while ambient - see
-            // applyScreenFaceNow/applyAmbientPresentation).
-            when (composeFaceKind.value) {
-                "vinyl" -> VinylFace(state = faceState.value, listener = expressiveFaceListener)
-                "poster" -> PosterFace(state = faceState.value, listener = expressiveFaceListener)
-                "studio" -> StudioFace(state = faceState.value, listener = expressiveFaceListener)
-                "halo" -> HaloFace(state = faceState.value, listener = expressiveFaceListener)
-                "aurora" -> AuroraFace(state = faceState.value, listener = expressiveFaceListener)
-                "eclipse" -> EclipseFace(state = faceState.value, listener = expressiveFaceListener)
-                "spectrum" -> SpectrumFace(state = faceState.value, listener = expressiveFaceListener)
-                "material" -> MaterialFace(state = faceState.value, listener = expressiveFaceListener)
-                "immersive" -> ImmersiveFace(state = faceState.value, listener = expressiveFaceListener)
-                "depth" -> DepthFace(state = faceState.value, listener = expressiveFaceListener)
-                "now_playing", "kitkat" -> TransportFace(
-                        composeFaceKind.value, faceState.value, expressiveFaceListener)
-                "chat" -> ChatFace(
-                        state = faceState.value,
-                        listener = expressiveFaceListener,
-                        coverShape = chatCoverShape.value,
-                        showCover = chatShowCover.value)
-                "split" -> SplitFace(state = faceState.value, listener = expressiveFaceListener)
-                "note" -> NoteFace(
-                        state = faceState.value,
-                        listener = expressiveFaceListener,
-                        coverShape = noteCoverShape.value,
-                        showCover = noteShowCover.value)
-                "verse" -> VerseFace(state = faceState.value, listener = expressiveFaceListener)
-                "metadata" -> MetadataFace(
-                        state = faceState.value,
-                        listener = expressiveFaceListener,
-                        coverShape = metadataCoverShape.value,
-                        showCover = metadataShowCover.value)
-                "ribbon" -> RibbonFace(state = faceState.value, listener = expressiveFaceListener)
-                "frame" -> FrameFace(state = faceState.value, listener = expressiveFaceListener)
-                "artist" -> ArtistFace(state = faceState.value, listener = expressiveFaceListener)
-                "carousel" -> CarouselFace(
-                        state = faceState.value,
-                        listener = expressiveFaceListener,
-                        cardShape = carouselCardShape.value)
-                // Chrono is an AOD-only face (the awake screen never selects it), rendered in the
-                // same ComposeView while ambient - see applyAmbientPresentation.
-                "chrono" -> ChronoAmbientFace(state = faceState.value)
-                "minute_ring" -> MinuteRingAmbientFace(state = faceState.value)
-                "hex_frame" -> HexFrameAmbientFace(state = faceState.value)
-                else -> ExpressiveFace(state = faceState.value, listener = expressiveFaceListener)
+            // The system's font size goes into the faces' own text sizes rather than on top of
+            // them, so every band that keeps a title clear of the controls measures it as it is
+            // drawn (WO-V16: nothing cut at a large font). The always-on screen is sized by its own
+            // settings, and Chat's thread already fills the glass at the designed size.
+            val density = LocalDensity.current
+            val state = faceState.value
+            val sized = if (state.ambient || composeFaceKind.value == "chat") state
+                    else state.withSystemFontScale(density.fontScale)
+            CompositionLocalProvider(LocalDensity provides Density(density.density, fontScale = 1f)) {
+                // One ComposeView hosts every Compose face; composeFaceKind picks which one renders
+                // (the interactive screenFace normally, or the AOD style's face while ambient - see
+                // applyScreenFaceNow/applyAmbientPresentation).
+                when (composeFaceKind.value) {
+                    "vinyl" -> VinylFace(state = sized, listener = expressiveFaceListener)
+                    "poster" -> PosterFace(state = sized, listener = expressiveFaceListener)
+                    "studio" -> StudioFace(state = sized, listener = expressiveFaceListener)
+                    "halo" -> HaloFace(state = sized, listener = expressiveFaceListener)
+                    "aurora" -> AuroraFace(state = sized, listener = expressiveFaceListener)
+                    "eclipse" -> EclipseFace(state = sized, listener = expressiveFaceListener)
+                    "spectrum" -> SpectrumFace(state = sized, listener = expressiveFaceListener)
+                    "material" -> MaterialFace(state = sized, listener = expressiveFaceListener)
+                    "immersive" -> ImmersiveFace(state = sized, listener = expressiveFaceListener)
+                    "depth" -> DepthFace(state = sized, listener = expressiveFaceListener)
+                    "now_playing", "kitkat" -> TransportFace(
+                            composeFaceKind.value, sized, expressiveFaceListener)
+                    "chat" -> ChatFace(
+                            state = sized,
+                            listener = expressiveFaceListener,
+                            coverShape = chatCoverShape.value,
+                            showCover = chatShowCover.value)
+                    "split" -> SplitFace(state = sized, listener = expressiveFaceListener)
+                    "note" -> NoteFace(
+                            state = sized,
+                            listener = expressiveFaceListener,
+                            coverShape = noteCoverShape.value,
+                            showCover = noteShowCover.value)
+                    "verse" -> VerseFace(state = sized, listener = expressiveFaceListener)
+                    "metadata" -> MetadataFace(
+                            state = sized,
+                            listener = expressiveFaceListener,
+                            coverShape = metadataCoverShape.value,
+                            showCover = metadataShowCover.value)
+                    "ribbon" -> RibbonFace(state = sized, listener = expressiveFaceListener)
+                    "frame" -> FrameFace(state = sized, listener = expressiveFaceListener)
+                    "artist" -> ArtistFace(state = sized, listener = expressiveFaceListener)
+                    "carousel" -> CarouselFace(
+                            state = sized,
+                            listener = expressiveFaceListener,
+                            cardShape = carouselCardShape.value)
+                    // Chrono is an AOD-only face (the awake screen never selects it), rendered in the
+                    // same ComposeView while ambient - see applyAmbientPresentation.
+                    "chrono" -> ChronoAmbientFace(state = sized)
+                    "minute_ring" -> MinuteRingAmbientFace(state = sized)
+                    "hex_frame" -> HexFrameAmbientFace(state = sized)
+                    else -> ExpressiveFace(state = sized, listener = expressiveFaceListener)
+                }
             }
         }
 
