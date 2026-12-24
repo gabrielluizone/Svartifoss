@@ -13,13 +13,21 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.FloatState
+import androidx.compose.runtime.MutableFloatState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.layout.boundsInRoot
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.positionInRoot
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -41,7 +49,7 @@ import com.svartifoss.snfell.watch.theme.WatchTheme
 import com.svartifoss.snfell.watch.view.compose.FaceClock
 
 /** Alpha of the lines either side of the one being sung. */
-private const val NEIGHBOUR_ALPHA = 0.38f
+private const val NEIGHBOUR_ALPHA = FaceGeometry.Verse.NEIGHBOUR_ALPHA
 
 /** Marker for a timed line with no words - an instrumental break the LRC marks explicitly. Drawn
  *  as the Svartifoss mark like any other note character - see [MusicGlyphs]. */
@@ -128,11 +136,12 @@ fun VerseFace(state: NowPlayingFaceState, listener: NowPlayingFaceListener) {
         // artist set large - so the running head above would print both of them a second time.
         // The header is a caption for the words; with no words there is nothing to caption.
         val hasLyrics = state.lyricLines.isNotEmpty()
+        val headEnd = remember { mutableFloatStateOf(0f) }
         if (hasLyrics) {
-            Header(state, screen)
+            Header(state, screen, headEnd)
         }
 
-        VerseBand(state = state, accent = accent, screen = screen)
+        VerseBand(state = state, accent = accent, screen = screen, headEnd = headEnd)
 
         ElapsedTime(state, screen)
 
@@ -154,6 +163,8 @@ fun VerseFace(state: NowPlayingFaceState, listener: NowPlayingFaceListener) {
 private fun androidx.compose.foundation.layout.BoxWithConstraintsScope.Header(
         state: NowPlayingFaceState,
         screen: Dp,
+        /** Told where this ends, in px, for the reel to keep out of it. */
+        headEnd: MutableFloatState,
 ) {
     val visibility = resolveMetadataVisibility(
             title = state.title,
@@ -163,7 +174,8 @@ private fun androidx.compose.foundation.layout.BoxWithConstraintsScope.Header(
             titleIsStatus = state.titleIsStatus,
             artistIsStatus = state.artistIsStatus)
 
-    val inset = RoundScreenText.sideInsetFor(top = 0.13f, bottom = 0.26f)
+    val inset = RoundScreenText.sideInsetFor(
+            top = FaceGeometry.Verse.HEADER_BAND_TOP, bottom = FaceGeometry.Verse.HEADER_BAND_BOTTOM)
 
     Column(
             modifier = Modifier
@@ -176,7 +188,8 @@ private fun androidx.compose.foundation.layout.BoxWithConstraintsScope.Header(
                     .padding(
                             top = state.blockDesignedTopPadding(screen * VERSE_HEADER_TOP),
                             start = screen * inset,
-                            end = screen * inset),
+                            end = screen * inset)
+                    .onGloballyPositioned { headEnd.floatValue = it.boundsInRoot().bottom },
             horizontalAlignment = state.blockAlignment(Alignment.CenterHorizontally)
     ) {
         // Both through the shared helpers, so the artist/title colour treatments, the per-element
@@ -189,7 +202,7 @@ private fun androidx.compose.foundation.layout.BoxWithConstraintsScope.Header(
                     state = state,
                     color = Color(state.artistColor).copy(alpha = 0.78f),
                     fontSize = FaceGeometry.Verse.HEADER_ARTIST_SP.sp,
-                    letterSpacing = 0.18.em)
+                    letterSpacing = FaceGeometry.Verse.HEADER_ARTIST_TRACKING_EM.em)
         }
         if (visibility.title) {
             // It applies the typography spec itself, so the size passed here is the one this face
@@ -198,7 +211,7 @@ private fun androidx.compose.foundation.layout.BoxWithConstraintsScope.Header(
                     text = state.title,
                     mode = state.titleTextMode,
                     state = state,
-                    fontSize = 13.sp,
+                    fontSize = FaceGeometry.Verse.HEADER_TITLE_SP.sp,
                     color = titleTextColor(state, Color.White.copy(alpha = 0.92f)),
                     fontWeight = state.titleFontWeight,
                     fontStyle = state.titleFontStyle,
@@ -214,6 +227,7 @@ private fun androidx.compose.foundation.layout.BoxWithConstraintsScope.VerseBand
         state: NowPlayingFaceState,
         accent: Color,
         screen: Dp,
+        headEnd: FloatState,
 ) {
     val inset = RoundScreenText.sideInsetFor(top = VERSE_BAND_TOP, bottom = VERSE_BAND_BOTTOM)
 
@@ -244,8 +258,16 @@ private fun androidx.compose.foundation.layout.BoxWithConstraintsScope.VerseBand
                 modifier = Modifier.fillMaxWidth(),
                 horizontalAlignment = state.blockAlignment(Alignment.CenterHorizontally)
         ) {
-            NeighbourLine(previous, state.lyricFont)
-            Box(Modifier.height(screen * 0.035f))
+            val previousTop = remember { mutableFloatStateOf(Float.MAX_VALUE) }
+            NeighbourLine(previous, state.lyricFont,
+                    // Its place is kept, so the words being sung do not move when it goes.
+                    Modifier.onGloballyPositioned { previousTop.floatValue = it.positionInRoot().y }
+                            .graphicsLayer {
+                                alpha = if (FaceGeometry.Verse.showsLineBefore(
+                                                headEnd.floatValue / density,
+                                                previousTop.floatValue / density)) 1f else 0f
+                            })
+            Box(Modifier.height(screen * FaceGeometry.Verse.REEL_GAP_FRACTION))
             CurrentLine(
                     line = current,
                     // Shared with the lyrics screen, so the two cannot disagree about how far
@@ -263,22 +285,22 @@ private fun androidx.compose.foundation.layout.BoxWithConstraintsScope.VerseBand
                     // so the current line's last word runs out exactly when the hairline fills.
                     lineEndMs = LyricsParser.lineEnd(lines, index, state.durationMs)
                             ?: state.positionMs)
-            Box(Modifier.height(screen * 0.035f))
+            Box(Modifier.height(screen * FaceGeometry.Verse.REEL_GAP_FRACTION))
             NeighbourLine(next, state.lyricFont)
         }
     }
 }
 
 @Composable
-private fun NeighbourLine(line: LyricLine?, fontFamily: FontFamily) {
+private fun NeighbourLine(line: LyricLine?, fontFamily: FontFamily, modifier: Modifier = Modifier) {
     val color = Color.White.copy(alpha = NEIGHBOUR_ALPHA)
     Text(
             text = rememberLyricText(line?.let { it.text.ifBlank { INSTRUMENTAL_MARKER } } ?: ""),
             color = color,
             fontFamily = fontFamily,
             inlineContent = svartifossNoteContent(color),
-            fontSize = 12.sp,
-            lineHeight = 15.sp,
+            fontSize = FaceGeometry.Verse.NEIGHBOUR_SP.sp,
+            lineHeight = FaceGeometry.Verse.NEIGHBOUR_LINE_HEIGHT_SP.sp,
             // One line each, and the line below is why: at two lines apiece the worst case runs to
             // 71% of the screen height once the current line also wraps, which collides with the
             // running head above and the time below. Anyone who wants the full text has the lyrics
@@ -286,7 +308,7 @@ private fun NeighbourLine(line: LyricLine?, fontFamily: FontFamily) {
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
             textAlign = TextAlign.Center,
-            modifier = Modifier.fillMaxWidth())
+            modifier = modifier.fillMaxWidth())
 }
 
 /**
@@ -332,8 +354,8 @@ private fun CurrentLine(
                     sungColor = color,
                     upcomingColor = Color.White.copy(alpha = NEIGHBOUR_ALPHA),
                     fontFamily = fontFamily,
-                    fontSize = 17.sp,
-                    maxLines = 3,
+                    fontSize = FaceGeometry.Verse.CURRENT_SP.sp,
+                    maxLines = FaceGeometry.Verse.CURRENT_MAX_LINES,
                     modifier = Modifier.fillMaxWidth())
         } else {
             Text(
@@ -343,8 +365,8 @@ private fun CurrentLine(
                     color = color,
                     fontFamily = fontFamily,
                     inlineContent = svartifossNoteContent(color),
-                    fontSize = 17.sp,
-                    lineHeight = 21.sp,
+                    fontSize = FaceGeometry.Verse.CURRENT_SP.sp,
+                    lineHeight = FaceGeometry.Verse.CURRENT_LINE_HEIGHT_SP.sp,
                     // Three. Two was chosen when the band stopped at 0.72 and the block was
                     // centred on the screen, where a third row genuinely did collide with the
                     // running head; the band now reaches lower and the block is centred within
@@ -352,7 +374,7 @@ private fun CurrentLine(
                     // block is deep enough that the chord narrows faster than the extra row adds,
                     // and the neighbours start being squeezed out of a face whose whole point is
                     // showing three lines at once.
-                    maxLines = 3,
+                    maxLines = FaceGeometry.Verse.CURRENT_MAX_LINES,
                     overflow = TextOverflow.Ellipsis,
                     textAlign = TextAlign.Center,
                     modifier = Modifier.fillMaxWidth())
@@ -362,11 +384,11 @@ private fun CurrentLine(
         // hidden when the user turns composition-owned progress off, and drawn in the resolved
         // progress colour rather than the raw accent.
         if (showProgress) {
-            Box(Modifier.height(screen * 0.03f))
+            Box(Modifier.height(screen * FaceGeometry.Verse.HAIRLINE_GAP_FRACTION))
 
             Box(
                     modifier = Modifier
-                            .fillMaxWidth(0.42f)
+                            .fillMaxWidth(FaceGeometry.Verse.HAIRLINE_WIDTH_FRACTION)
                             .height(1.dp)
                             .drawBehind {
                                 drawRect(color = progressColor.copy(alpha = 0.16f))
@@ -450,14 +472,14 @@ private fun androidx.compose.foundation.layout.BoxWithConstraintsScope.ElapsedTi
             text = formatFaceClockTime(state.positionMs),
             state = state,
             color = Color.White.copy(alpha = 0.62f),
-            fontSize = 11.sp,
+            fontSize = FaceGeometry.Verse.TIME_SP.sp,
             fontFamily = state.artistFont,
-            letterSpacing = 0.10.em,
+            letterSpacing = FaceGeometry.Verse.TIME_TRACKING_EM.em,
             modifier = Modifier
                     .align(Alignment.BottomCenter)
                     // Closer to the floor than the 0.09 it shipped with: the strip it was
                     // floating above was the emptiest part of the composition.
-                    .padding(bottom = screen * 0.065f))
+                    .padding(bottom = screen * FaceGeometry.Verse.TIME_BOTTOM_FRACTION))
 }
 
 /**

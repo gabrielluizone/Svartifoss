@@ -482,9 +482,10 @@
     <string name="preview_playback_stopped">Paused</string>
     <!-- The Verse miniature has no real lyric to show, so its three rows name themselves. That is
          also the one thing a user needs to understand before picking the face: which row is the
-         line being sung. -->
+         line being sung. It has to fit one row: on a small watch the line before gives way when the
+         current one takes two. -->
     <string name="preview_verse_previous">the line before</string>
-    <string name="preview_verse_current">the line playing now</string>
+    <string name="preview_verse_current">the one playing</string>
     <string name="preview_verse_next">and the one after</string>
     <string name="preview_chat_today">Today</string>
     <string name="category_gestures">Gestures &amp; input</string>
