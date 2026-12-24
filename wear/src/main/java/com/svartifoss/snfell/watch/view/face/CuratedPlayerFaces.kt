@@ -302,7 +302,8 @@ private fun BoxScope.VinylComposition(
         }
         PlayPauseGlyph(state, Color.White, screen * .078f)
     }
-    TrackFooter(state, y = screen * .30f, screen = screen, width = screen * .68f)
+    TrackFooter(state, y = screen * FaceGeometry.CuratedText.VINYL_TIME_OFFSET,
+            screen = screen, width = screen * .68f)
 }
 
 /**
@@ -720,7 +721,8 @@ private fun BoxScope.HaloComposition(
             }
         }
     }
-    TrackFooter(state, y = screen * .30f, screen = screen, width = screen * .68f)
+    TrackFooter(state, y = screen * FaceGeometry.CuratedText.HALO_TIME_OFFSET,
+            screen = screen, width = screen * .68f)
 }
 
 @Composable
@@ -877,7 +879,8 @@ private fun BoxScope.AuroraComposition(
                 Color(state.progressColor)
         )
     }
-    TrackFooter(state, y = screen * .39f, screen = screen, width = screen * .60f)
+    TrackFooter(state, y = screen * FaceGeometry.CuratedText.AURORA_TIME_OFFSET,
+            screen = screen, width = screen * .60f)
 }
 
 @Composable
@@ -917,7 +920,8 @@ private fun BoxScope.EclipseComposition(
             PlayPauseGlyph(state, Color.White, core * .35f)
         }
     }
-    TrackFooter(state, y = screen * .31f, screen = screen, width = screen * .61f)
+    TrackFooter(state, y = screen * FaceGeometry.CuratedText.ECLIPSE_TIME_OFFSET,
+            screen = screen, width = screen * .61f)
 }
 
 @Composable
@@ -1015,7 +1019,8 @@ private fun BoxScope.SpectrumComposition(
             }
         }
     }
-    TrackFooter(state, y = screen * .31f, screen = screen, width = screen * .64f)
+    TrackFooter(state, y = screen * FaceGeometry.CuratedText.SPECTRUM_TIME_OFFSET,
+            screen = screen, width = screen * .64f)
 }
 
 @Composable
@@ -1556,7 +1561,7 @@ private fun BoxScope.TrackFooter(
         y: Dp,
         screen: Dp,
         width: Dp,
-        fontSize: androidx.compose.ui.unit.TextUnit = 13.sp,
+        fontSize: androidx.compose.ui.unit.TextUnit = FaceGeometry.CuratedText.FOOTER_TIME_SP.sp,
         color: Color = Color.White,
         letterSpacing: androidx.compose.ui.unit.TextUnit = androidx.compose.ui.unit.TextUnit.Unspecified,
         fontFamily: androidx.compose.ui.text.font.FontFamily = GoogleSansFamily
@@ -2239,7 +2244,7 @@ private fun BoxScope.MaterialComposition(
                 ),
                 state = state,
                 color = Color.White.copy(alpha = .70f),
-                fontSize = 11.sp,
+                fontSize = FaceGeometry.CuratedText.TRANSPORT_TIME_SP.sp,
                 fontFamily = GoogleSansFamily,
                 textAlign = TextAlign.Center,
                 maxLines = 1,

@@ -419,6 +419,27 @@ class WatchPreviewParityTest {
     }
 
     /**
+     * Carousel, Verse and Metadata are mostly text, and their miniatures drew it from numbers of
+     * their own: an 11dp title for the watch's 14sp, 8.5dp lyrics for 12sp. Nothing fails when that
+     * happens - the miniature only promises more room than the wrist has, on the layouts where the
+     * size of the text is the whole question.
+     */
+    @Test
+    fun theTextLayoutsTakeTheirSizesFromTheSharedRegistry() {
+        val preview = repoFile(
+                "mobile/src/main/java/com/svartifoss/snfell/view/watchface/WatchPreviewView.kt")
+                .readText()
+        // A dp is allowed: it is the unit itself, and the height of Verse's hairline.
+        val literal = Regex("""\bdp\((?!1f\))[\d.]+f\)""")
+        listOf("drawCarouselPlayer", "drawVersePlayer", "drawMetadataPlayer").forEach { name ->
+            val body = preview.substringAfter("private fun $name(").substringBefore("\n    }\n")
+            assertTrue("$name was not found", body.contains("FaceGeometry"))
+            val own = literal.findAll(body).map { it.value }.toList()
+            assertTrue("$name uses sizes of its own instead of FaceGeometry's: $own", own.isEmpty())
+        }
+    }
+
+    /**
      * Chat is intentionally dense: a one- or two-dp drift in its timestamp, day chip or action
      * row pushes the whole bottom-anchored thread into a visibly different composition. Merely
      * checking that both renderers mention the face is not enough; these are the layout metrics

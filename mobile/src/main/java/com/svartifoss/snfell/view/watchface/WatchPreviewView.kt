@@ -388,7 +388,6 @@ class WatchPreviewView @JvmOverloads constructor(
         private val VERSE_BAND_TOP = FaceGeometry.Verse.BAND_TOP
         private val VERSE_BAND_BOTTOM = FaceGeometry.Verse.BAND_BOTTOM
         private val VERSE_BAND_CENTER = FaceGeometry.Verse.BAND_CENTER
-        private val VERSE_HEADER_ARTIST_BASELINE = FaceGeometry.Verse.HEADER_ARTIST_BASELINE
         const val VERSE_PREVIEW_LINE_PROGRESS = 0.55f
 
         /**
@@ -933,6 +932,21 @@ class WatchPreviewView @JvmOverloads constructor(
         // hollow without this.
         textPaint.style = Paint.Style.FILL
     }
+
+    /**
+     * The baseline of a line whose box starts at [top], as Compose sets it on the watch: the box is
+     * [leading] tall with the letters centred in it, or as tall as the font when the face gives no
+     * leading. Reads [textPaint]'s typeface and size.
+     */
+    private fun baselineUnder(top: Float, leading: Float? = null): Float {
+        val metrics = textPaint.fontMetrics
+        val slack = leading?.let { (it - (metrics.descent - metrics.ascent)) / 2f } ?: 0f
+        return top + slack - metrics.ascent
+    }
+
+    /** How tall a line is when the face gives it no leading. Reads [textPaint] too. */
+    private fun naturalLineHeight(): Float =
+            textPaint.fontMetrics.descent - textPaint.fontMetrics.ascent
 
     private fun titleTypeface(bold: Boolean): Typeface? = trackTextTypeface(title = true, bold = bold)
 
@@ -2785,6 +2799,19 @@ class WatchPreviewView @JvmOverloads constructor(
         return null
     }
 
+    /** Fills every line to its last letter, for an address: it has no spaces to break at. */
+    private fun breakAnywhere(text: String, availWidth: Float, maxLines: Int): List<String> {
+        val lines = mutableListOf<String>()
+        var rest = text
+        while (rest.isNotEmpty() && lines.size < maxLines - 1) {
+            val fits = textPaint.breakText(rest, true, availWidth, null).coerceAtLeast(1)
+            lines += rest.take(fits)
+            rest = rest.drop(fits)
+        }
+        if (rest.isNotEmpty()) lines += ellipsize(rest, availWidth)
+        return lines
+    }
+
     /** A resolved title layout: the chosen font [size], the line(s) to draw, and whether it
      *  scrolls. Leaves [textPaint]'s text size at [size]. [designedSize] is the size the face
      *  wrote its title at, before the user's scale, a text fit or any shrink step. */
@@ -3168,6 +3195,47 @@ class WatchPreviewView @JvmOverloads constructor(
         }
         resetTrackTextPaint()
         return lineH * plan.lines.size
+    }
+
+    /** [drawTitlePlan] for a title whose box starts at [top]. Returns where the box ends. */
+    private fun drawTitleUnder(
+            canvas: Canvas,
+            plan: TitlePlan,
+            x: Float,
+            top: Float,
+            availWidth: Float,
+            color: Int,
+            lineHeight: Float? = null
+    ): Float {
+        textPaint.typeface = titleTypeface(bold = false)
+        textPaint.textSize = plan.size
+        val baseline = baselineUnder(top, lineHeight?.let(plan::leading))
+        return top + drawTitlePlan(
+                canvas, plan, x, baseline, availWidth, color, bold = false, lineHeight = lineHeight)
+    }
+
+    /** [drawArtistLine] for a line whose box starts at [top]. Returns where the box ends. */
+    private fun drawArtistUnder(
+            canvas: Canvas,
+            text: String,
+            x: Float,
+            top: Float,
+            availWidth: Float,
+            color: Int,
+            designedSize: Float,
+            designedTracking: Float = 0f
+    ): Float {
+        val height = artistLineHeight(designedSize)
+        drawArtistLine(canvas, text, x, baselineUnder(top), availWidth, color, designedSize,
+                designedTracking)
+        return top + height
+    }
+
+    /** The artist line's height at [designedSize]. Leaves [textPaint] set for that line. */
+    private fun artistLineHeight(designedSize: Float): Float {
+        textPaint.typeface = artistTypeface(bold = false)
+        textPaint.textSize = artistTypographySpec.scaled(designedSize)
+        return naturalLineHeight()
     }
 
     private fun resolvedTreatment(mode: String, legacyDesaturated: Boolean): SurfaceColorTreatment {
@@ -9702,13 +9770,14 @@ class WatchPreviewView @JvmOverloads constructor(
         textPaint.style = Paint.Style.FILL
         textPaint.textAlign = Paint.Align.CENTER
         textPaint.typeface = watchUiTypeface(bold = true)
-        textPaint.textSize = dp(13f)
+        textPaint.textSize = dp(QueueRowLayout.HEADER_TITLE_SP)
         textPaint.color = Color.WHITE
         canvas.drawText(ellipsize(displayTitle(), geometry.radius * 1.45f),
-                geometry.cx, geometry.bounds.top + dp(39f), textPaint)
+                geometry.cx, geometry.bounds.top + dp(38f), textPaint)
         textPaint.typeface = watchUiTypeface(bold = false)
-        textPaint.textSize = dp(9.5f)
-        textPaint.color = accentForText(queueAccent())
+        textPaint.textSize = dp(QueueRowLayout.HEADER_ARTIST_SP)
+        textPaint.color = ColorUtils.setAlphaComponent(
+                Color.WHITE, (QueueRowLayout.HEADER_ARTIST_ALPHA * 255f).roundToInt())
         canvas.drawText(ellipsize(displayArtist(), geometry.radius * 1.45f),
                 geometry.cx, geometry.bounds.top + dp(52f), textPaint)
 
@@ -9843,14 +9912,21 @@ class WatchPreviewView @JvmOverloads constructor(
         val room = (right - left).coerceAtLeast(0f)
         textPaint.style = Paint.Style.FILL
         textPaint.textAlign = Paint.Align.LEFT
-        textPaint.typeface = watchUiTypeface(bold = true)
-        textPaint.textSize = dp(10.5f)
-        textPaint.color = onColor
-        canvas.drawText(ellipsize(title, room), left, rect.centerY() - dp(1f), textPaint)
+        // The watch's Column of two lines, centred in the row and scaled with it.
         textPaint.typeface = watchUiTypeface(bold = false)
-        textPaint.textSize = dp(8f)
-        textPaint.color = ColorUtils.setAlphaComponent(onColor, 0xA6)
-        canvas.drawText(ellipsize(subtitle, room), left, rect.centerY() + dp(10f), textPaint)
+        textPaint.textSize = QueueRowLayout.SUBTITLE_SP * unit
+        val subtitleLine = naturalLineHeight()
+        textPaint.typeface = watchUiTypeface(bold = true)
+        textPaint.textSize = QueueRowLayout.TITLE_SP * unit
+        val titleLine = naturalLineHeight()
+        val textTop = rect.centerY() - (titleLine + subtitleLine) / 2f
+        textPaint.color = onColor
+        canvas.drawText(ellipsize(title, room), left, baselineUnder(textTop), textPaint)
+        textPaint.typeface = watchUiTypeface(bold = false)
+        textPaint.textSize = QueueRowLayout.SUBTITLE_SP * unit
+        textPaint.color = ColorUtils.setAlphaComponent(
+                onColor, (QueueRowLayout.SUBTITLE_ALPHA * 255f).roundToInt())
+        canvas.drawText(ellipsize(subtitle, room), left, baselineUnder(textTop + titleLine), textPaint)
     }
 
     private fun queueOutlinePath(outline: QueueRowOutline, rect: RectF, unit: Float): Path =
@@ -11673,6 +11749,10 @@ class WatchPreviewView @JvmOverloads constructor(
         return styledPreviewTypeface(base, bold, trackTimeTypographySpec)
     }
 
+    /** What a time readout's y names: its baseline, or the middle or the end of its line box, which
+     *  is how the watch's layouts place it. */
+    private enum class TimeAnchor { BASELINE, CENTER, BOTTOM }
+
     /** Draws one elapsed/total readout with the same relative typography contract as the watch. */
     private fun drawTrackTimeText(
             canvas: Canvas,
@@ -11692,7 +11772,7 @@ class WatchPreviewView @JvmOverloads constructor(
              * would silently shift both of them into the elements beside them.
              */
             align: Paint.Align? = null,
-            centeredVertically: Boolean = false,
+            anchor: TimeAnchor = TimeAnchor.BASELINE,
             tabularFigures: Boolean = false,
             /** The spacing the face set the time in, in em. It gives way to the user's own. */
             designedTracking: Float = 0f
@@ -11709,7 +11789,11 @@ class WatchPreviewView @JvmOverloads constructor(
         val restoreFeatures = textPaint.fontFeatureSettings
         if (tabularFigures) textPaint.fontFeatureSettings = "tnum"
         if (align != null) textPaint.textAlign = align
-        val baseline = if (centeredVertically) y - (textPaint.ascent() + textPaint.descent()) / 2f else y
+        val baseline = when (anchor) {
+            TimeAnchor.BASELINE -> y
+            TimeAnchor.CENTER -> y - (textPaint.ascent() + textPaint.descent()) / 2f
+            TimeAnchor.BOTTOM -> y - textPaint.descent()
+        }
         canvas.drawText(text, x, baseline, textPaint)
         if (align != null) textPaint.textAlign = restoreAlign
         if (tabularFigures) textPaint.fontFeatureSettings = restoreFeatures
@@ -11930,19 +12014,6 @@ class WatchPreviewView @JvmOverloads constructor(
         )
     }
 
-    /** The configurable mini-buttons row - only the slots the user actually configured (their
-     *  real action icons), re-centered by count, at the user's background/color/curve. */
-    private fun clampTimeY(
-        desiredY: Float,
-        miniConfigured: Boolean,
-        radius: Float,
-        cy: Float,
-        dp: (Float) -> Float
-    ): Float {
-        val rowTop = miniRowTopY(miniConfigured, radius, cy, dp) ?: return desiredY
-        return minOf(desiredY, rowTop - dp(10f))
-    }
-
     /**
      * Where the configured mini-button row starts - the top of its highest pill - or null when
      * there is no row in the bottom band (none configured, or a rail against the side bezel). The
@@ -11981,20 +12052,33 @@ class WatchPreviewView @JvmOverloads constructor(
         return geometry.rowBottom - geometry.pillHeight - maxRise
     }
 
-    /** Exact preview counterpart of Wear's centeredTransportTrackTimeOffset. Curved outer mini
-     * buttons can rise beside the transport ring, but a centered time label must never be pulled
-     * through that ring merely because those side pills occupy the same vertical band. */
-    private fun centeredTransportTimeY(
-            desiredY: Float,
-            miniConfigured: Boolean,
-            radius: Float,
-            cy: Float,
+    /** The track time under the transport row of Expressive and Material, where the watch's
+     *  `centeredTransportTrackTimeOffset` centres it. */
+    private fun drawTransportTime(canvas: Canvas, geometry: PreviewGeometry, dp: (Float) -> Float) {
+        val chromeTop = curatedChromeTop(geometry, activeMiniButtonIcons().isNotEmpty(), dp)
+        drawTrackTimeText(
+                canvas, timeText(), geometry.cx,
+                geometry.cy + dp(TitleBand.transportTimeOffsetDp(
+                        geometry.radius * 2f / dp(1f), chromeTop)),
+                dp(FaceGeometry.CuratedText.TRANSPORT_TIME_SP), 0xB3FFFFFF.toInt(), fontRegular,
+                align = Paint.Align.CENTER, anchor = TimeAnchor.CENTER)
+    }
+
+    /** The plain white track time of the layouts that keep the watch's `TrackFooter` defaults,
+     *  centred [designed] of the screen below the middle. */
+    private fun drawFooterTime(
+            canvas: Canvas,
+            geometry: PreviewGeometry,
+            designed: Float,
             dp: (Float) -> Float
-    ): Float {
-        val screenDp = radius * 2f / dp(1f).coerceAtLeast(.01f)
-        val ringBottom = dp(if (screenDp >= 225f) 39f else 31f)
-        return clampTimeY(desiredY, miniConfigured, radius, cy, dp)
-                .coerceAtLeast(cy + ringBottom + dp(10f))
+    ) {
+        val diameter = geometry.radius * 2f
+        val chromeTop = curatedChromeTop(geometry, activeMiniButtonIcons().isNotEmpty(), dp)
+        drawTrackTimeText(
+                canvas, timeText(), geometry.cx,
+                geometry.cy + diameter * curatedFooterOffset(designed, chromeTop, diameter, dp),
+                dp(FaceGeometry.CuratedText.FOOTER_TIME_SP), Color.WHITE, fontRegular,
+                align = Paint.Align.CENTER, anchor = TimeAnchor.CENTER)
     }
 
     /** The player's bottom band: the mini-buttons row if it shows, otherwise the awake Up Next
@@ -12634,7 +12718,7 @@ class WatchPreviewView @JvmOverloads constructor(
         }
         if (time != null && layout.timeScale > 0f) {
             drawTrackTimeText(canvas, time, x, y(layout.time), dp(TransportRow.TIME_TEXT_SP * layout.timeScale),
-                    TransportRow.TIME_COLOR, align = Paint.Align.CENTER, centeredVertically = true, tabularFigures = true)
+                    TransportRow.TIME_COLOR, align = Paint.Align.CENTER, anchor = TimeAnchor.CENTER, tabularFigures = true)
         }
         drawBottomChrome(canvas, x, g.cy, g.radius, dp, kind)
     }
@@ -12772,23 +12856,7 @@ class WatchPreviewView @JvmOverloads constructor(
         // No thumb dot - the gap between the played and track segments marks the position,
         // matching the watch face.
 
-        if (trackTimeVisible()) {
-            textPaint.typeface = fontRegular
-            textPaint.color = 0xB3FFFFFF.toInt()
-            textPaint.textSize = dp(10f)
-            // Same preferred 45dp offset as Wear, clamped against the measured mini-button row.
-            val miniConfigured = activeMiniButtonIcons().isNotEmpty()
-            // Through the mini-button mode, as the watch's `active` is: a row set to "never"
-            // reserves no band, and the Up Next pill takes it instead.
-            drawTrackTimeText(
-                    canvas,
-                    timeText(),
-                    cx,
-                    centeredTransportTimeY(cy + dp(45f), miniConfigured, radius, cy, dp),
-                    dp(10f),
-                    0xB3FFFFFF.toInt(),
-                    textPaint.typeface)
-        }
+        if (trackTimeVisible()) drawTransportTime(canvas, geometryFor(cx, cy), dp)
 
         // The watch's expressive face has no default queue/volume/overflow trio - that row is
         // left entirely to the user's configured mini buttons.
@@ -12878,11 +12946,11 @@ class WatchPreviewView @JvmOverloads constructor(
 
         if (showTrackTitle) {
             val title = displayTitle().uppercase()
-            val titleSize = dp(11f)
-            val lineHeight = dp(12.5f) / screen
-            val firstBaseline = screenTop + screen * CAROUSEL_TITLE_TOP + dp(9f)
+            val titleSize = dp(FaceGeometry.Carousel.TITLE_SP)
+            val titleLine = dp(FaceGeometry.Carousel.TITLE_LINE_HEIGHT_DP)
+            val lineFraction = titleTypographySpec.scaled(titleLine) / screen
             fun widthForLines(lines: Int) = screen * (1f - 2f *
-                    RoundScreenText.sideInsetForLines(CAROUSEL_TITLE_TOP, lineHeight, lines))
+                    RoundScreenText.sideInsetForLines(CAROUSEL_TITLE_TOP, lineFraction, lines))
             // The usable chord narrows the deeper the block reaches, and how deep it reaches is
             // decided by the line count the text mode settles on - so plan at the one-line width
             // first and, only if it wrapped, re-plan at the narrower width those lines actually
@@ -12890,11 +12958,10 @@ class WatchPreviewView @JvmOverloads constructor(
             // whose growth is monotonic for the same reason: a narrower column can add a line,
             // which would narrow it again.
             // The watch stops the title at the lines that fit under the rail at the user's size
-            // (CarouselFace's fittingLines), measured with the watch's own line height.
+            // (CarouselFace's fittingLines).
             val fittingLines = RoundScreenText.linesThatFit(
                     top = CAROUSEL_TITLE_TOP,
-                    lineHeight = FaceGeometry.Carousel.TITLE_LINE_HEIGHT_DP *
-                            titleTypographySpec.scale / min(deviceWidthDp, deviceHeightDp),
+                    lineHeight = lineFraction,
                     maxLines = FaceGeometry.Carousel.MAX_TITLE_LINES)
             var plan = planTitle(
                     widthForLines(1), titleSize, titleFloor(titleSize), title, bold = false,
@@ -12909,9 +12976,9 @@ class WatchPreviewView @JvmOverloads constructor(
             }
             // No designedTracking: CarouselFace tracks its *artist* line and its ambient variant,
             // but passes no letterSpacing to the awake title's AdaptiveTitleText.
-            drawTitlePlan(
-                    canvas, plan, cx, firstBaseline, settledWidth,
-                    titleAlpha(Color.WHITE), bold = false, lineHeight = dp(12.5f))
+            drawTitleUnder(
+                    canvas, plan, cx, screenTop + screen * CAROUSEL_TITLE_TOP, settledWidth,
+                    titleAlpha(Color.WHITE), lineHeight = titleLine)
         }
 
         if (alwaysShowTime || clockPreviewForced()) {
@@ -13729,99 +13796,108 @@ class WatchPreviewView @JvmOverloads constructor(
         textPaint.style = Paint.Style.FILL
         textPaint.textAlign = Paint.Align.CENTER
 
-        // Running head: artist letterspaced above the title, both small. Its baseline comes from
-        // the same shared geometry as VerseFace's top padding, so a three-line lyric has the same
-        // clearance in the miniature and on the wrist.
-        var y = geometry.bounds.top + screen * VERSE_HEADER_ARTIST_BASELINE
+        // Running head: artist letterspaced above the title, both small, in the line boxes
+        // VerseFace's Header stacks them in.
+        val geo = FaceGeometry.Verse
+        val headerWidth = screen * (1f - 2f * RoundScreenText.sideInsetFor(
+                geo.HEADER_BAND_TOP, geo.HEADER_BAND_BOTTOM))
+        var y = geometry.bounds.top + screen * geo.HEADER_TOP
         if (showTrackArtist || !isPlayingShown()) {
             val artistText = if (isPlayingShown()) {
                 displayArtist()
             } else {
                 context.getString(R.string.preview_playback_stopped)
             }
-            // VerseFace tracks its running head at .18em; that is the face's own design and only
-            // gives way when the user moves the artist tracking off zero.
-            // VerseFace designs this line at .78 alpha; the preview drew it opaque.
-            drawArtistLine(
-                    canvas, artistText.uppercase(), cx, y, screen * .74f,
+            // The tracking and the .78 alpha are the face's own design; the tracking gives way
+            // when the user moves the artist tracking off zero.
+            y = drawArtistUnder(
+                    canvas, artistText.uppercase(), cx, y, headerWidth,
                     ColorUtils.setAlphaComponent(artistTextColor(), 0xC7),
-                    dp(FaceGeometry.Verse.HEADER_ARTIST_SP), designedTracking = 0.18f)
+                    dp(geo.HEADER_ARTIST_SP),
+                    designedTracking = geo.HEADER_ARTIST_TRACKING_EM)
         }
         if (showTrackTitle) {
-            y += dp(13f)
             // VerseFace routes this through AdaptiveTitleText, and designs the line at .92 alpha -
             // titleAlpha preserves an incoming alpha exactly as FaceChrome.titleTextColor does.
-            drawAdaptiveTitle(
-                    canvas,
-                    cx,
-                    y,
-                    screen * .74f,
-                    dp(11f),
-                    titleAlpha(ColorUtils.setAlphaComponent(Color.WHITE, 0xEB)),
-                    bold = false)
+            val size = dp(geo.HEADER_TITLE_SP)
+            y = drawTitleUnder(
+                    canvas, planTitle(headerWidth, size, titleFloor(size), bold = false), cx, y,
+                    headerWidth, titleAlpha(ColorUtils.setAlphaComponent(Color.WHITE, 0xEB)))
         }
+        val headEnd = y - geometry.bounds.top
 
-        // The three rows. The middle one carries the accent, a larger size and the hairline; the
-        // outer two are the same type dimmed, so the reel reads as one continuous thing.
+        // The reel: the line before, the line being sung with its hairline, and the line after,
+        // stacked in VerseBand's boxes and centred on the screen as one block.
         val inset = RoundScreenText.sideInsetFor(VERSE_BAND_TOP, VERSE_BAND_BOTTOM)
         val available = screen * (1f - 2f * inset)
+        val neighbourLine = dp(geo.NEIGHBOUR_LINE_HEIGHT_SP)
+        val sungLine = dp(geo.CURRENT_LINE_HEIGHT_SP)
+        val reelGap = screen * geo.REEL_GAP_FRACTION
+        val ruleGap = screen * geo.HAIRLINE_GAP_FRACTION
+        val ruleHeight = dp(1f)
 
         // The words themselves, in the lyrics typeface rather than the track one - see
         // lyricTypeface. letterSpacing is reset because titleTypeface above set the title's.
-        // The block is anchored at the screen centre. Keep the shared expression on every row and
-        // the hairline so the miniature stays in lock-step with the Compose watch face.
-        val bandShift = screen * (VERSE_BAND_CENTER - 0.5f)
-
         textPaint.typeface = lyricTypeface()
         resetTrackTextPaint()
-        textPaint.textSize = dp(8.5f)
-        textPaint.color = ColorUtils.setAlphaComponent(Color.WHITE, 0x61)
-        canvas.drawText(
-                ellipsize(context.getString(R.string.preview_verse_previous), available),
-                cx, cy - dp(11f) + bandShift, textPaint)
+        textPaint.textAlign = Paint.Align.CENTER
+        textPaint.textSize = dp(geo.CURRENT_SP)
+        val sung = splitLines(
+                context.getString(R.string.preview_verse_current), available, geo.CURRENT_MAX_LINES)
+                .map { ellipsize(it, available) }
 
-        textPaint.textSize = dp(12f)
+        y = cy + screen * (VERSE_BAND_CENTER - 0.5f) -
+                (2f * (neighbourLine + reelGap) + sungLine * sung.size +
+                        if (internalProgressVisible) ruleGap + ruleHeight else 0f) / 2f
+
+        fun neighbour(text: Int) {
+            textPaint.textSize = dp(geo.NEIGHBOUR_SP)
+            textPaint.color = ColorUtils.setAlphaComponent(
+                    Color.WHITE, (geo.NEIGHBOUR_ALPHA * 255f).roundToInt())
+            canvas.drawText(ellipsize(context.getString(text), available), cx,
+                    baselineUnder(y, neighbourLine), textPaint)
+            y += neighbourLine
+        }
+
+        if (geo.showsLineBefore(headEnd / dp(1f), (y - geometry.bounds.top) / dp(1f))) {
+            neighbour(R.string.preview_verse_previous)
+        } else {
+            y += neighbourLine
+        }
+        y += reelGap
+        textPaint.textSize = dp(geo.CURRENT_SP)
         textPaint.color = accent
-        canvas.drawText(
-                ellipsize(context.getString(R.string.preview_verse_current), available),
-                cx, cy + dp(5f) + bandShift, textPaint)
+        sung.forEach { line ->
+            canvas.drawText(line, cx, baselineUnder(y, sungLine), textPaint)
+            y += sungLine
+        }
 
         // Hairline: how far through the *current line* playback is, not through the track. The
         // face's own progress indicator, which is why the edge arc defaults off here.
         if (internalProgressVisible) {
-            val ruleWidth = screen * .42f
-            val ruleY = cy + dp(11f) + bandShift
-            val ruleHeight = dp(1f)
+            y += ruleGap
+            val left = cx - available * geo.HAIRLINE_WIDTH_FRACTION / 2f
+            val right = cx + available * geo.HAIRLINE_WIDTH_FRACTION / 2f
+            val ruleColor = resolveTint(progressMode, progressCustom, progressDesaturated)
             fillPaint.shader = null
-            fillPaint.color = ColorUtils.setAlphaComponent(accent, 0x29)
-            canvas.drawRect(
-                    cx - ruleWidth / 2f, ruleY,
-                    cx + ruleWidth / 2f, ruleY + ruleHeight, fillPaint)
-            fillPaint.color = ColorUtils.setAlphaComponent(accent, 0xD9)
-            canvas.drawRect(
-                    cx - ruleWidth / 2f, ruleY,
-                    cx - ruleWidth / 2f + ruleWidth * VERSE_PREVIEW_LINE_PROGRESS,
-                    ruleY + ruleHeight,
-                    fillPaint)
+            fillPaint.color = ColorUtils.setAlphaComponent(ruleColor, 0x29)
+            canvas.drawRect(left, y, right, y + ruleHeight, fillPaint)
+            fillPaint.color = ColorUtils.setAlphaComponent(ruleColor, 0xD9)
+            canvas.drawRect(left, y, left + (right - left) * VERSE_PREVIEW_LINE_PROGRESS,
+                    y + ruleHeight, fillPaint)
+            y += ruleHeight
         }
-
-        textPaint.textSize = dp(8.5f)
-        textPaint.color = ColorUtils.setAlphaComponent(Color.WHITE, 0x61)
-        canvas.drawText(
-                ellipsize(context.getString(R.string.preview_verse_next), available),
-                cx, cy + dp(26f) + bandShift, textPaint)
+        y += reelGap
+        neighbour(R.string.preview_verse_next)
 
         if (trackTimeVisible()) {
             // Back to the track font: the elapsed time is chrome, and the watch draws it through
-            // ArtistLineText rather than with the lyric lines. Set explicitly rather than left to
-            // inherit, since the three rows above have just changed the shared paint's typeface.
-            textPaint.typeface = artistTypeface(bold = false)
-            textPaint.textSize = dp(9f)
-            textPaint.color = ColorUtils.setAlphaComponent(Color.WHITE, 0x9E)
-            // Down 0.025 of the screen with VerseFace's own bottom padding.
+            // ArtistLineText rather than with the lyric lines.
             drawTrackTimeText(
-                    canvas, timeText(), cx, cy + radius * .75f, dp(9f),
-                    ColorUtils.setAlphaComponent(Color.WHITE, 0x9E), textPaint.typeface)
+                    canvas, timeText(), cx,
+                    cy + radius - screen * geo.TIME_BOTTOM_FRACTION, dp(geo.TIME_SP),
+                    ColorUtils.setAlphaComponent(Color.WHITE, 0x9E), artistTypeface(bold = false),
+                    anchor = TimeAnchor.BOTTOM, designedTracking = geo.TIME_TRACKING_EM)
         }
         // FaceClock, which the watch draws on this face like on every Compose face; the miniature
         // left it out, so the clock's switch, colour and typography changed nothing here.
@@ -13902,81 +13978,109 @@ class WatchPreviewView @JvmOverloads constructor(
         fillPaint.shader = null
         textPaint.style = Paint.Style.FILL
 
-        var y = cy - radius * .52f
+        val geo = FaceGeometry.Metadata
+        // MetadataFace centres one column on the screen, as wide as the chord its table reaches.
+        val width = screen * (1f - 2f * RoundScreenText.sideInsetFor(geo.TABLE_TOP, geo.TABLE_BOTTOM))
+        val left = cx - width / 2f
+
+        // Spent per *line*, not per row, and a row that does not fit is skipped rather than
+        // ending the table - the same budget MetadataFace applies, so the miniature shows which
+        // rows survive rather than an arbitrary first five.
+        var remaining = (screen * METADATA_TABLE_HEIGHT_FRACTION / dp(METADATA_ROW_HEIGHT_DP))
+                .toInt().coerceIn(METADATA_MIN_ROWS, METADATA_MAX_ROWS)
+        val rows = previewMetadataRows().filter { row ->
+            (row.lines <= remaining).also { fits -> if (fits) remaining -= row.lines }
+        }
 
         // Cover, small on purpose: this is the one face where the artwork is the caption and the
         // table is the subject. Hidden entirely is a layout choice, not a shape - see NoteFace's
-        // showCover - so the table's own top-of-block y simply doesn't advance for it.
-        val art = displayedArt()
-        if (art != null && metadataShowCover) {
-            val side = screen * .17f
-            val rect = RectF(cx - side / 2f, y, cx + side / 2f, y + side)
+        // showCover - so the column simply closes up without it.
+        val art = displayedArt().takeIf { metadataShowCover }
+        val coverSide = screen * geo.COVER_FRACTION
+
+        // MetadataFace caps the title at two lines whatever the text mode says: it is this
+        // layout's budget, not a behaviour of the text.
+        val titleSize = dp(geo.TITLE_SP)
+        val titleLine = dp(geo.TITLE_LINE_HEIGHT_SP)
+        val titlePlan = if (showTrackTitle) {
+            textPaint.typeface = titleTypeface(bold = false)
+            textPaint.textSize = titleTypographySpec.scaled(titleSize)
+            val lines = splitLines(titleTypographySpec.case.apply(displayTitle()), width,
+                    geo.TITLE_MAX_LINES).map { ellipsize(it, width) }
+            TitlePlan(textPaint.textSize, lines, marquee = false, designedSize = titleSize)
+        } else {
+            null
+        }
+        val artistSize = dp(geo.ARTIST_SP)
+        val valueLine = dp(geo.VALUE_SP * geo.VALUE_LINE_HEIGHT)
+        val wrappedLine = dp(geo.WRAPPED_VALUE_SP * geo.VALUE_LINE_HEIGHT)
+        val rowPadding = dp(geo.ROW_PADDING_DP)
+        fun rowHeight(row: PreviewMetadataRow) =
+                2f * rowPadding + if (row.wide) wrappedLine * row.lines else valueLine
+
+        var y = cy - ((if (art != null) coverSide + screen * geo.COVER_GAP_FRACTION else 0f) +
+                (titlePlan?.let { it.leading(titleLine) * it.lines.size } ?: 0f) +
+                (if (showTrackArtist) artistLineHeight(artistSize) else 0f) +
+                screen * geo.TABLE_GAP_FRACTION +
+                rows.sumOf { rowHeight(it).toDouble() }.toFloat()) / 2f
+
+        if (art != null) {
+            val rect = RectF(cx - coverSide / 2f, y, cx + coverSide / 2f, y + coverSide)
             val coverShape = CoverShape.fromPreference(metadataCoverShape, CoverShape.ROUNDED)
             canvas.save()
             canvas.clipPath(CoverShapePaths.path(coverShape, rect))
             drawArtwork(canvas, art, rect, 255)
             canvas.restore()
-            y += side + dp(4f)
+            y += coverSide + screen * geo.COVER_GAP_FRACTION
         }
-
-        textPaint.textAlign = Paint.Align.CENTER
-        if (showTrackTitle) {
-            textPaint.typeface = titleTypeface(bold = false)
-            textPaint.textSize = titleTypographySpec.scaled(dp(10f))
-            textPaint.color = titleAlpha(Color.WHITE)
-            y += dp(9f)
-            // Case, plate and outline, as the watch's TitleLineText draws this header.
-            val title = ellipsize(titleTypographySpec.case.apply(displayTitle()), screen * .70f)
-            drawTrackTextBackdrop(canvas, titleBackdropSpec, title, cx, y)
-            withTrackTextOutline(titleOutlineSpec) {
-                canvas.drawText(title, cx, y, textPaint)
-            }
-            resetTrackTextPaint()
+        if (titlePlan != null) {
+            y = drawTitleUnder(
+                    canvas, titlePlan, cx, y, width, titleAlpha(Color.WHITE), lineHeight = titleLine)
         }
         if (showTrackArtist) {
-            y += dp(9f)
-            drawArtistLine(
-                    canvas, displayArtist(), cx, y, screen * .70f, artistTextColor(), dp(8f))
+            y = drawArtistUnder(canvas, displayArtist(), cx, y, width, artistTextColor(), artistSize)
         }
+        y += screen * geo.TABLE_GAP_FRACTION
 
-        // The table. Label right-aligned against a fixed column, value left of it - the same split
-        // MetadataFace draws, so the miniature shows where a long value will be cut.
-        val labelRight = cx - dp(3f)
-        val valueLeft = cx + dp(3f)
-        y += dp(9f)
-        // Spent per *line*, not per row, and a row that does not fit is skipped rather than
-        // ending the table - the same budget MetadataFace applies, so the miniature shows which
-        // rows survive rather than an arbitrary first five. The budget mirrors the watch's
-        // TABLE_HEIGHT_FRACTION / ROW_HEIGHT with its 4..12 clamp.
-        var remaining = ((screen * METADATA_TABLE_HEIGHT_FRACTION) / dp(METADATA_ROW_HEIGHT_DP))
-                .toInt().coerceIn(METADATA_MIN_ROWS, METADATA_MAX_ROWS)
-        val lineHeight = dp(9.5f)
-        for (row in previewMetadataRows()) {
-            if (row.lines > remaining) continue
-            remaining -= row.lines
+        // The table, in the artist's font at its ordinary weight. A right-aligned label column, a
+        // gap, and the value in what is left - the split MetadataFace draws, so the miniature
+        // shows where a long value will be cut.
+        val labelRight = left + dp(geo.LABEL_WIDTH_DP)
+        val valueLeft = labelRight + dp(geo.LABEL_GAP_DP)
+        val valueWidth = left + width - valueLeft
+        val labelColor = ColorUtils.setAlphaComponent(
+                Color.WHITE, (geo.LABEL_ALPHA * 255f).roundToInt())
+        val valueColor = ColorUtils.setAlphaComponent(
+                Color.WHITE, (geo.VALUE_ALPHA * 255f).roundToInt())
+        resetTrackTextPaint()
+        textPaint.typeface = trackTextFontBase(title = false) ?: fontRegular
+        for (row in rows) {
             if (row.wide) {
                 // No label column: the value runs the full width and wraps, which is the whole
                 // reason this row is shaped differently on the watch.
-                textPaint.textSize = dp(6.5f)
-                textPaint.color = ColorUtils.setAlphaComponent(Color.WHITE, 0xEB)
+                textPaint.textSize = dp(geo.WRAPPED_VALUE_SP)
+                textPaint.color = valueColor
                 textPaint.textAlign = Paint.Align.CENTER
-                val wideWidth = screen * .78f
-                splitLines(row.value, wideWidth, row.lines).forEachIndexed { index, line ->
-                    canvas.drawText(ellipsize(line, wideWidth), cx, y + index * lineHeight, textPaint)
+                breakAnywhere(row.value, width, row.lines).forEachIndexed { index, line ->
+                    canvas.drawText(line, cx,
+                            baselineUnder(y + rowPadding + index * wrappedLine, wrappedLine), textPaint)
                 }
-                y += lineHeight * row.lines
-                continue
-            }
-            textPaint.textSize = dp(6.5f)
-            textPaint.color = ColorUtils.setAlphaComponent(Color.WHITE, 0x85)
-            textPaint.textAlign = Paint.Align.RIGHT
-            canvas.drawText(row.label, labelRight, y, textPaint)
+            } else {
+                textPaint.textSize = dp(geo.LABEL_SP)
+                textPaint.letterSpacing = geo.LABEL_TRACKING_EM
+                textPaint.color = labelColor
+                textPaint.textAlign = Paint.Align.RIGHT
+                canvas.drawText(ellipsize(row.label, labelRight - left), labelRight,
+                        baselineUnder(y + rowPadding, valueLine), textPaint)
 
-            textPaint.textSize = dp(8f)
-            textPaint.color = ColorUtils.setAlphaComponent(Color.WHITE, 0xEB)
-            textPaint.textAlign = Paint.Align.LEFT
-            canvas.drawText(ellipsize(row.value, screen * .34f), valueLeft, y, textPaint)
-            y += lineHeight
+                textPaint.textSize = dp(geo.VALUE_SP)
+                textPaint.letterSpacing = 0f
+                textPaint.color = valueColor
+                textPaint.textAlign = Paint.Align.LEFT
+                canvas.drawText(ellipsize(row.value, valueWidth), valueLeft,
+                        baselineUnder(y + rowPadding, valueLine), textPaint)
+            }
+            y += rowHeight(row)
         }
         textPaint.textAlign = Paint.Align.CENTER
         // FaceClock, which the watch draws on this face like on every Compose face; the miniature
@@ -14001,8 +14105,9 @@ class WatchPreviewView @JvmOverloads constructor(
     )
 
     /**
-     * The rows the miniature stands in with, honouring all six group switches so turning any block
-     * off is visible here rather than only on the wrist.
+     * The rows the miniature stands in with, in the order the watch's `metadataRows` has them
+     * compete for the screen, honouring all six group switches so turning any block off is visible
+     * here rather than only on the wrist.
      *
      * Credits and Identifiers used to have no sample rows at all, which made their two switches the
      * only ones on the page that changed nothing - on the one face whose entire argument is how
@@ -14017,6 +14122,14 @@ class WatchPreviewView @JvmOverloads constructor(
         }
         fun add(label: Int, value: String, lines: Int = 1, wide: Boolean = false) {
             rows.add(PreviewMetadataRow(resources.getString(label), value, lines, wide))
+        }
+        val playback = group(TrackMetadataFields.Group.PLAYBACK)
+        if (playback) {
+            // A frozen sample rather than a running counter: the miniature redraws on preference
+            // changes, not on a ticker, and animating it here would be a second clock to keep in
+            // step with the wrist's for no gain. The point of the row in a preview is that it is
+            // there and how much width it wants. It leads, as LivePositionRow does.
+            add(R.string.preview_metadata_position, "1:23.456 / 3:45.678")
         }
         if (group(TrackMetadataFields.Group.CORE)) {
             add(R.string.preview_metadata_album,
@@ -14034,27 +14147,24 @@ class WatchPreviewView @JvmOverloads constructor(
             add(R.string.preview_metadata_composer,
                     resources.getString(R.string.preview_sample_artist))
         }
-        if (group(TrackMetadataFields.Group.IDENTIFIERS)) {
-            add(R.string.preview_metadata_isrc, "GBAYE0601498")
-        }
-        if (group(TrackMetadataFields.Group.PLAYBACK)) {
-            // A frozen sample rather than a running counter: the miniature redraws on preference
-            // changes, not on a ticker, and animating it here would be a second clock to keep in
-            // step with the wrist's for no gain. The point of the row in a preview is that it is
-            // there and how much width it wants.
-            add(R.string.preview_metadata_position, "1:23.456 / 3:45.678")
+        if (playback) {
             add(R.string.preview_metadata_output,
                     resources.getString(R.string.preview_metadata_output_value))
-            // The full address, three lines of the whole width and no label column - the one value
-            // no 90dp column holds. It is what makes the line budget visible: this row alone
-            // displaces three others, which is the trade the Metadata face is asking you to make.
-            add(R.string.preview_metadata_url,
-                    "https://cdn.example.com/audio/8f3a91c2/track.m4a?token=b7e4", lines = 3,
-                    wide = true)
         }
         if (group(TrackMetadataFields.Group.TECHNICAL)) {
             add(R.string.preview_metadata_format, "FLAC")
             add(R.string.preview_metadata_bitrate, "1041 kbps")
+        }
+        if (group(TrackMetadataFields.Group.IDENTIFIERS)) {
+            add(R.string.preview_metadata_isrc, "GBAYE0601498")
+        }
+        if (playback) {
+            // The full address, three lines of the whole width and no label column - the one value
+            // no label column can sit beside. It is what makes the line budget visible: this row
+            // alone displaces three others, which is why it comes last.
+            add(R.string.preview_metadata_url,
+                    "https://cdn.example.com/audio/8f3a91c2/track.m4a?token=b7e4", lines = 3,
+                    wide = true)
         }
         return rows
     }
@@ -14426,8 +14536,9 @@ class WatchPreviewView @JvmOverloads constructor(
             textPaint.textAlign = Paint.Align.CENTER
             textPaint.textSize = dp(11f)
             textPaint.color = ColorUtils.setAlphaComponent(titleColor, 0x8C)
-            // Follow keeps the designed footer at the foot of the screen; a moved block takes the
-            // readout with it, or the sentence and its time end up at opposite ends of the face.
+            // Follow keeps the designed footer at the foot of the screen, standing on NoteFace's
+            // bottom padding; a moved block takes the readout with it, or the sentence and its
+            // time end up at opposite ends of the face.
             val timeY = if (movedTime) {
                 blockTop + blockHeight - dp(11f) * .2f
             } else {
@@ -14435,7 +14546,8 @@ class WatchPreviewView @JvmOverloads constructor(
             }
             drawTrackTimeText(
                     canvas, timeText(), cx, timeY, dp(11f),
-                    ColorUtils.setAlphaComponent(titleColor, 0x8C), textPaint.typeface)
+                    ColorUtils.setAlphaComponent(titleColor, 0x8C), textPaint.typeface,
+                    anchor = if (movedTime) TimeAnchor.BASELINE else TimeAnchor.BOTTOM)
         }
 
         if (alwaysShowTime || clockPreviewForced()) {
@@ -15253,11 +15365,7 @@ class WatchPreviewView @JvmOverloads constructor(
                 }
                 playGlyph(cx, discY, dp(if (hasMiniButtons) 13f else 15f))
                 if (trackTimeVisible()) {
-                    textPaint.color = 0xA8FFFFFF.toInt(); textPaint.textSize = dp(9f)
-                    drawTrackTimeText(
-                            canvas, timeText(), cx,
-                            clampTimeY(discRect.bottom + dp(17f), miniConfigured, radius, cy, dp),
-                            dp(9f), 0xA8FFFFFF.toInt(), textPaint.typeface)
+                    drawFooterTime(canvas, geometry, FaceGeometry.CuratedText.VINYL_TIME_OFFSET, dp)
                 }
             }
             "poster" -> {
@@ -15311,6 +15419,7 @@ class WatchPreviewView @JvmOverloads constructor(
                     drawTrackTimeText(
                             canvas, timeText(), cx, cy + screenDiameter * posterTime,
                             dp(FaceGeometry.CuratedText.CAPTION_SP), 0xC2FFFFFF.toInt(), textPaint.typeface,
+                            anchor = TimeAnchor.CENTER,
                             designedTracking = FaceGeometry.CuratedText.POSTER_TIME_TRACKING_EM)
                 }
             }
@@ -15370,6 +15479,7 @@ class WatchPreviewView @JvmOverloads constructor(
                     drawTrackTimeText(
                             canvas, timeText(), cx, cy + screenDiameter * studioTime,
                             dp(FaceGeometry.CuratedText.CAPTION_SP), 0x9EFFFFFF.toInt(), textPaint.typeface,
+                            anchor = TimeAnchor.CENTER,
                             designedTracking = FaceGeometry.CuratedText.STUDIO_TIME_TRACKING_EM)
                 }
             }
@@ -15396,11 +15506,7 @@ class WatchPreviewView @JvmOverloads constructor(
                 }
                 playGlyph(cx, artY, artR * .48f)
                 if (trackTimeVisible()) {
-                    textPaint.color = 0xA8FFFFFF.toInt(); textPaint.textSize = dp(9f)
-                    drawTrackTimeText(
-                            canvas, timeText(), cx,
-                            clampTimeY(artY + artR + dp(17f), miniConfigured, radius, cy, dp),
-                            dp(9f), 0xA8FFFFFF.toInt(), textPaint.typeface)
+                    drawFooterTime(canvas, geometry, FaceGeometry.CuratedText.HALO_TIME_OFFSET, dp)
                 }
             }
             "aurora" -> {
@@ -15513,11 +15619,7 @@ class WatchPreviewView @JvmOverloads constructor(
                     canvas.restore()
                 }
                 if (trackTimeVisible()) {
-                    textPaint.color = 0xA8FFFFFF.toInt(); textPaint.textSize = dp(9f)
-                    drawTrackTimeText(
-                            canvas, timeText(), cx,
-                            clampTimeY(cy + radius * .78f, miniConfigured, radius, cy, dp),
-                            dp(9f), 0xA8FFFFFF.toInt(), textPaint.typeface)
+                    drawFooterTime(canvas, geometry, FaceGeometry.CuratedText.AURORA_TIME_OFFSET, dp)
                 }
             }
             "eclipse" -> {
@@ -15549,11 +15651,7 @@ class WatchPreviewView @JvmOverloads constructor(
                 canvas.drawCircle(cx, coreY, coreR * .72f, fillPaint)
                 playGlyph(cx, coreY, dp(17f))
                 if (trackTimeVisible()) {
-                    textPaint.color = 0xA8FFFFFF.toInt(); textPaint.textSize = dp(9f)
-                    drawTrackTimeText(
-                            canvas, timeText(), cx,
-                            clampTimeY(coreY + coreR + dp(17f), miniConfigured, radius, cy, dp),
-                            dp(9f), 0xA8FFFFFF.toInt(), textPaint.typeface)
+                    drawFooterTime(canvas, geometry, FaceGeometry.CuratedText.ECLIPSE_TIME_OFFSET, dp)
                 }
             }
             "spectrum" -> {
@@ -15643,11 +15741,7 @@ class WatchPreviewView @JvmOverloads constructor(
                 }
                 fillPaint.shader = null
                 if (trackTimeVisible()) {
-                    textPaint.color = 0xA8FFFFFF.toInt(); textPaint.textSize = dp(9f)
-                    drawTrackTimeText(
-                            canvas, timeText(), fieldX,
-                            clampTimeY(fieldY + fieldH / 2f + dp(17f), miniConfigured, radius, cy, dp),
-                            dp(9f), 0xA8FFFFFF.toInt(), textPaint.typeface)
+                    drawFooterTime(canvas, geometry, FaceGeometry.CuratedText.SPECTRUM_TIME_OFFSET, dp)
                 }
             }
             "material" -> {
@@ -15708,20 +15802,7 @@ class WatchPreviewView @JvmOverloads constructor(
                     )
                 }
 
-                if (trackTimeVisible()) {
-                    textPaint.typeface = fontRegular
-                    textPaint.color = 0xB3FFFFFF.toInt()
-                    textPaint.textSize = dp(10f)
-                    // Same preferred baseline and mini-button clearance used by Expressive.
-                    drawTrackTimeText(
-                            canvas,
-                            timeText(),
-                            cx,
-                            centeredTransportTimeY(cy + dp(45f), miniConfigured, radius, cy, dp),
-                            dp(10f),
-                            0xB3FFFFFF.toInt(),
-                            textPaint.typeface)
-                }
+                if (trackTimeVisible()) drawTransportTime(canvas, geometry, dp)
             }
         }
 

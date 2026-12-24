@@ -128,7 +128,7 @@ data class QueueItemUi(
         val mediaUri: String? = null
 )
 
-private const val SUBTITLE_ALPHA = 0.65f
+private const val SUBTITLE_ALPHA = QueueRowLayout.SUBTITLE_ALPHA
 // How long the loading spinner may wait for the phone's queue response before giving up and
 // showing the empty message instead (e.g. phone out of range never answers at all).
 private const val QUEUE_LOAD_TIMEOUT_MS = 6000L
@@ -890,7 +890,7 @@ private fun QueueHeader(
                     text = title,
                     color = Color.White,
                     style = LocalWatchTrackTextStyles.current.title,
-                    fontSize = 16.sp,
+                    fontSize = QueueRowLayout.HEADER_TITLE_SP.sp,
                     textAlign = TextAlign.Center,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
@@ -903,9 +903,9 @@ private fun QueueHeader(
         if (!artist.isNullOrBlank()) {
             Text(
                     text = artist,
-                    color = Color.White.copy(alpha = 0.6f),
+                    color = Color.White.copy(alpha = QueueRowLayout.HEADER_ARTIST_ALPHA),
                     style = LocalWatchTrackTextStyles.current.artist,
-                    fontSize = 12.sp,
+                    fontSize = QueueRowLayout.HEADER_ARTIST_SP.sp,
                     textAlign = TextAlign.Center,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis
@@ -1081,7 +1081,7 @@ private fun QueueRow(
                     text = item.title,
                     color = onRow,
                     style = LocalWatchTrackTextStyles.current.title,
-                    fontSize = 15.sp,
+                    fontSize = QueueRowLayout.TITLE_SP.sp,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                     // Only the now-playing row scrolls its long title, and only while the list
@@ -1096,7 +1096,7 @@ private fun QueueRow(
                         text = item.subtitle,
                         color = onRow.copy(alpha = SUBTITLE_ALPHA),
                         style = LocalWatchTrackTextStyles.current.artist,
-                        fontSize = 12.sp,
+                        fontSize = QueueRowLayout.SUBTITLE_SP.sp,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis
                 )

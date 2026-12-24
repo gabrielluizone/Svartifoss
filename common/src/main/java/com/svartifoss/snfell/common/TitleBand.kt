@@ -105,6 +105,17 @@ object TitleBand {
     const val FOOTER_MIN_OFFSET = .16f
 
     /**
+     * How far below the middle of the screen, in dp, Expressive and Material centre their track
+     * time: a gap under the ring round the transport's centre, lifted clear of the shared chrome at
+     * [chromeTop] but never into the ring.
+     */
+    fun transportTimeOffsetDp(screenDp: Float, chromeTop: Float): Float {
+        val ringBottom = if (screenDp >= 225f) 39f else 31f
+        val clearance = screenDp * (chromeTop.coerceIn(.20f, .95f) - .5f) - 10f
+        return minOf(ringBottom + 14f, clearance).coerceAtLeast(ringBottom + 10f)
+    }
+
+    /**
      * Where a block moved to the top begins: under the clock when one is shown (its top padding,
      * its tallest configurable glyph and a gap), otherwise the margin every moved block keeps from
      * the glass. The watch's `blockRoomAbove` and the phone's miniature read the same numbers.

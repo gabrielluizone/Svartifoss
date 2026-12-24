@@ -36,15 +36,14 @@ import com.svartifoss.snfell.common.RoundScreenText
 import com.svartifoss.snfell.common.FaceGeometry
 import com.svartifoss.snfell.common.TrackMetadataFields
 import com.svartifoss.snfell.common.TrackMetadataFields.Group
-import com.svartifoss.snfell.common.WatchTextSize
 import com.svartifoss.snfell.proto.TrackMetadata
 import com.svartifoss.snfell.watch.util.WatchMotion
 import com.svartifoss.snfell.watch.view.compose.FaceClock
 import kotlinx.coroutines.delay
 
 /** Vertical band the table occupies, as fractions of screen height - see [RoundScreenText]. */
-private const val TABLE_TOP = 0.30f
-private const val TABLE_BOTTOM = 0.82f
+private const val TABLE_TOP = FaceGeometry.Metadata.TABLE_TOP
+private const val TABLE_BOTTOM = FaceGeometry.Metadata.TABLE_BOTTOM
 
 /**
  * How many rows fit, measured rather than assumed.
@@ -66,8 +65,8 @@ private const val TABLE_HEIGHT_FRACTION = FaceGeometry.Metadata.TABLE_HEIGHT_FRA
 private const val MIN_ROWS = FaceGeometry.Metadata.MIN_ROWS
 private const val MAX_ROWS = FaceGeometry.Metadata.MAX_ROWS
 
-private const val LABEL_ALPHA = 0.52f
-private const val VALUE_ALPHA = 0.92f
+private const val LABEL_ALPHA = FaceGeometry.Metadata.LABEL_ALPHA
+private const val VALUE_ALPHA = FaceGeometry.Metadata.VALUE_ALPHA
 
 /**
  * How often the millisecond position readout is recomputed, in ms.
@@ -136,7 +135,7 @@ fun MetadataFace(
                         androidx.compose.foundation.layout.Arrangement.Center)
         ) {
             Identity(state, screen, coverShape, showCover)
-            Box(Modifier.height(screen * 0.045f))
+            Box(Modifier.height(screen * FaceGeometry.Metadata.TABLE_GAP_FRACTION))
             MetadataTable(state, rowBudget)
         }
 
@@ -163,14 +162,14 @@ private fun Identity(
 ) {
     val art = state.albumArt?.takeUnless { state.albumArtHidden }
     if (art != null && showCover) {
-        val size = screen * 0.17f
+        val size = screen * FaceGeometry.Metadata.COVER_FRACTION
         FaceCoverImage(
                 state = state,
                 art = art,
                 modifier = Modifier
                         .size(size)
                         .clip(coverShape.toComposeShape(size)))
-        Box(Modifier.height(screen * 0.025f))
+        Box(Modifier.height(screen * FaceGeometry.Metadata.COVER_GAP_FRACTION))
     }
 
     if (state.showTitle && state.title.isNotBlank()) {
@@ -183,9 +182,9 @@ private fun Identity(
                 text = state.title,
                 state = state,
                 color = titleTextColor(state, Color.White),
-                fontSize = 14.sp,
-                lineHeight = 17.sp,
-                maxLines = 2,
+                fontSize = FaceGeometry.Metadata.TITLE_SP.sp,
+                lineHeight = FaceGeometry.Metadata.TITLE_LINE_HEIGHT_SP.sp,
+                maxLines = FaceGeometry.Metadata.TITLE_MAX_LINES,
                 textAlign = TextAlign.Center,
                 modifier = Modifier.fillMaxWidth())
     }
@@ -197,7 +196,7 @@ private fun Identity(
                 text = state.artist,
                 state = state,
                 color = Color(state.artistColor),
-                fontSize = 11.sp,
+                fontSize = FaceGeometry.Metadata.ARTIST_SP.sp,
                 textAlign = TextAlign.Center,
                 modifier = Modifier.fillMaxWidth())
     }
@@ -302,7 +301,7 @@ private fun LivePositionRow(state: NowPlayingFaceState) {
 private fun MetadataRow(entry: MetadataEntry, state: NowPlayingFaceState) {
     // A wrapped value needs a smaller face to be worth wrapping to: at 11sp two lines hold barely
     // more than one, and the whole point of spending a second row is fitting more of the string.
-    val valueSize = if (entry.lines > 1) WatchTextSize.MIN_SP.sp else 11.sp
+    val valueSize = (if (entry.lines > 1) FaceGeometry.Metadata.WRAPPED_VALUE_SP else FaceGeometry.Metadata.VALUE_SP).sp
 
     if (entry.wide) {
         Text(
@@ -310,35 +309,35 @@ private fun MetadataRow(entry: MetadataEntry, state: NowPlayingFaceState) {
                 color = Color.White.copy(alpha = VALUE_ALPHA),
                 fontFamily = state.artistFont,
                 fontSize = valueSize,
-                lineHeight = valueSize * 1.15f,
+                lineHeight = valueSize * FaceGeometry.Metadata.VALUE_LINE_HEIGHT,
                 maxLines = entry.lines,
                 overflow = TextOverflow.Ellipsis,
                 textAlign = TextAlign.Center,
-                modifier = Modifier.fillMaxWidth().padding(vertical = 1.dp))
+                modifier = Modifier.fillMaxWidth().padding(vertical = FaceGeometry.Metadata.ROW_PADDING_DP.dp))
         return
     }
 
     Row(
-            modifier = Modifier.fillMaxWidth().padding(vertical = 1.dp),
+            modifier = Modifier.fillMaxWidth().padding(vertical = FaceGeometry.Metadata.ROW_PADDING_DP.dp),
             verticalAlignment = Alignment.CenterVertically
     ) {
         Text(
                 text = entry.label,
                 color = Color.White.copy(alpha = LABEL_ALPHA),
                 fontFamily = state.artistFont,
-                fontSize = WatchTextSize.MIN_SP.sp,
-                letterSpacing = 0.06.em,
+                fontSize = FaceGeometry.Metadata.LABEL_SP.sp,
+                letterSpacing = FaceGeometry.Metadata.LABEL_TRACKING_EM.em,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
                 textAlign = TextAlign.End,
-                modifier = Modifier.width(56.dp))
-        Box(Modifier.width(5.dp))
+                modifier = Modifier.width(FaceGeometry.Metadata.LABEL_WIDTH_DP.dp))
+        Box(Modifier.width(FaceGeometry.Metadata.LABEL_GAP_DP.dp))
         Text(
                 text = entry.value,
                 color = Color.White.copy(alpha = VALUE_ALPHA),
                 fontFamily = state.artistFont,
                 fontSize = valueSize,
-                lineHeight = valueSize * 1.15f,
+                lineHeight = valueSize * FaceGeometry.Metadata.VALUE_LINE_HEIGHT,
                 maxLines = entry.lines,
                 overflow = TextOverflow.Ellipsis,
                 textAlign = TextAlign.Start,

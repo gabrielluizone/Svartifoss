@@ -220,6 +220,14 @@ data class QueueRowLayout(
         /** Ceiling on the cover, so a tall row does not crowd its text off a 192 dp screen. */
         const val ARTWORK_MAX_DP = 64f
 
+        /** A row's two lines, and the header over the list. The phone's miniature draws them too. */
+        const val TITLE_SP = 15f
+        const val SUBTITLE_SP = 12f
+        const val SUBTITLE_ALPHA = .65f
+        const val HEADER_TITLE_SP = 16f
+        const val HEADER_ARTIST_SP = 12f
+        const val HEADER_ARTIST_ALPHA = .6f
+
         /** The content height each row size wraps; the style adds its padding round it. Unknown
          *  values are the normal size, what every install drew before the size was a choice. */
         fun contentHeightDp(rowSize: String?): Float = when (rowSize) {

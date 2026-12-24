@@ -13,8 +13,33 @@ class VerseGeometryTest {
     }
 
     @Test
-    fun `running head keeps clear of a three-line lyric`() {
-        assertEquals(.14f, FaceGeometry.Verse.HEADER_TOP, .0001f)
-        assertEquals(.20f, FaceGeometry.Verse.HEADER_ARTIST_BASELINE, .0001f)
+    fun `a long line on a small watch leaves the one before it out of the title`() {
+        assertEquals(true, drawsLineBefore(screen = 192f, rows = 1))
+        // The letters of the two would be a dp apart with two rows, and on each other with three.
+        assertEquals(false, drawsLineBefore(screen = 192f, rows = 2))
+        assertEquals(false, drawsLineBefore(screen = 192f, rows = 3))
+        assertEquals(false, drawsLineBefore(screen = 207f, rows = 3))
+    }
+
+    @Test
+    fun `a large watch has room for it over any line`() {
+        for (rows in 1..FaceGeometry.Verse.CURRENT_MAX_LINES) {
+            assertEquals("$rows rows", true, drawsLineBefore(screen = 233f, rows = rows))
+        }
+    }
+
+    /** The face's two blocks at their designed sizes, in Google Sans. */
+    private fun drawsLineBefore(screen: Float, rows: Int): Boolean {
+        val verse = FaceGeometry.Verse
+        val headEnd = screen * verse.HEADER_TOP +
+                (verse.HEADER_ARTIST_SP + verse.HEADER_TITLE_SP) * GOOGLE_SANS_LINE
+        val reel = 2 * (verse.NEIGHBOUR_LINE_HEIGHT_SP + screen * verse.REEL_GAP_FRACTION) +
+                verse.CURRENT_LINE_HEIGHT_SP * rows + screen * verse.HAIRLINE_GAP_FRACTION + 1f
+        return verse.showsLineBefore(headEnd, screen * verse.BAND_CENTER - reel / 2f)
+    }
+
+    private companion object {
+        /** Ascent plus descent, in ems. */
+        const val GOOGLE_SANS_LINE = 1.252f
     }
 }

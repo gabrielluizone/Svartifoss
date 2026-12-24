@@ -327,7 +327,7 @@ fun ExpressiveFace(state: NowPlayingFaceState, listener: NowPlayingFaceListener)
                     ),
                     state = state,
                     color = if (scrubbing) Color.White else Color.White.copy(alpha = 0.7f),
-                    fontSize = 11.sp,
+                    fontSize = FaceGeometry.CuratedText.TRANSPORT_TIME_SP.sp,
                     fontFamily = GoogleSansFamily,
                     modifier = Modifier
                             .align(Alignment.Center)

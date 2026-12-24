@@ -187,11 +187,8 @@ Play rejected 4.2 (WO-V15, WO-V16) and 4.4.2 (WO-V8). Still open against the [We
 
 - **WO-V14, font sizes:** the minimum is 10 sp for secondary text and 12 sp for essential text. `CuratedPlayerFaces.kt` drew the artist at 8 sp on Studio, Poster, Aurora, Vinyl, Halo and Eclipse and at 9 sp on Spectrum; `MetadataFace.kt` had 9 sp rows; the pinch calibration screen went down to 7 sp; the automatic text modes shrank a title to 62% of its size whatever that was. Glance's track time, which fits itself between play and the mini buttons, went down to 4.9 sp on a 192 dp watch with three shortcuts. Fixed with A5: the floors are in `WatchTextSize` and `WatchTextFloorTest` keeps new text above them. Two cases stay under on purpose: a size the user picks below 100%, and Glance's time on a 192 dp watch when it has hours and the buttons are on the side (9 sp).
 - **WO-V2, touch targets:** 48 × 48 dp. The mini buttons are 46 × 38 dp (`wear/src/main/res/values/dimens.xml`), and smaller on a small watch. Fixed with A5: they are drawn the same and answer to a touch within 48 dp (`MiniButtonTouchArea`), wherever the face has no control of its own.
+- **WO-V16, text at the edge:** on a 192 dp watch the Metadata table can reach below .9 of the screen, where the round edge cuts the last row, and the total time of its first row does not fit. The row budget counts 13 dp for a row that takes 14.65. Seen in the miniature on 2026-12-24, not fixed.
 - Only the player and the lyrics screens handle ambient mode. The queue, menu, volume, progress, shortcut, face picker and pinch calibration screens do not.
-
-### Where the phone's miniature is smaller than the watch
-
-Found while raising the text sizes, and not fixed (read). The miniature is meant to use the watch's sizes. Carousel's title is 11 dp there and 14 sp on the watch, Verse's next line 8.5 dp and 12 sp, the track time of the archived layouts 9 dp and 13 sp, and Metadata's table and the queue rows (10.5 and 8 dp) are smaller too.
 
 ### Code health
 

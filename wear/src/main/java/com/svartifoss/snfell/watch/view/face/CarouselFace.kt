@@ -361,7 +361,7 @@ private const val TITLE_TOP = FaceGeometry.Carousel.TITLE_TOP
 /** The most lines the band under the rail holds at 100%; fewer at a larger title size. */
 private const val MAX_TITLE_LINES = FaceGeometry.Carousel.MAX_TITLE_LINES
 
-private const val CAROUSEL_TITLE_SIZE = 14f
+private const val CAROUSEL_TITLE_SIZE = FaceGeometry.Carousel.TITLE_SP
 private const val CAROUSEL_TITLE_LINE_HEIGHT = FaceGeometry.Carousel.TITLE_LINE_HEIGHT_DP
 
 /** The AOD variant's two outlined lines, as a screen-height fraction. */

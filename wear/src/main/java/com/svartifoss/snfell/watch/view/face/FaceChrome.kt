@@ -1206,13 +1206,7 @@ internal fun formatFaceClockTime(timeMs: Long): String = TrackTimeFormat.format(
 internal fun centeredTransportTrackTimeOffset(
         screen: Dp,
         miniButtonsTopFraction: Float
-): Dp {
-    val ringBottom = if (screen >= 225.dp) 39.dp else 31.dp
-    val desiredOffset = ringBottom + 14.dp
-    val miniRowClearance = screen * miniButtonsTopFraction.coerceIn(.20f, .95f) -
-            screen * .50f - 10.dp
-    return minOf(desiredOffset, miniRowClearance).coerceAtLeast(ringBottom + 10.dp)
-}
+): Dp = TitleBand.transportTimeOffsetDp(screen.value, miniButtonsTopFraction).dp
 
 /** A press-scaling tap target of any [shape] - the shared skeleton for the Beta faces' buttons,
  *  pills and chips. Theme visuals may inset the painted fill/outline, but this outer box retains

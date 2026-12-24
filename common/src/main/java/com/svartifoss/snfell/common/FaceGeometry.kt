@@ -148,7 +148,8 @@ object FaceGeometry {
         const val CARD_BOTTOM = RAIL_CENTER + CARD_FRACTION / 2f
         const val ARTIST_TOP = CARD_TOP - ARTIST_ROW_FRACTION
         const val TITLE_TOP = CARD_BOTTOM + .014f
-        /** The title's line, at 100%, and the most lines the band under the rail can hold. */
+        /** The title and its line, at 100%, and the most lines the band under the rail can hold. */
+        const val TITLE_SP = 14f
         const val TITLE_LINE_HEIGHT_DP = 16f
         const val MAX_TITLE_LINES = 3
         const val NEAR_SHADE = .46f
@@ -207,6 +208,22 @@ object FaceGeometry {
         const val AURORA_CARD_WIDTH_FRACTION = .70f
         const val AMBIENT_CENTRED_WIDTH_FRACTION = .72f
         const val AMBIENT_TOP_WIDTH_FRACTION = .62f
+
+        /**
+         * The track time of the layouts that keep it plain white under their subject: its size, and
+         * how far below the middle of the screen each one centres it (`TitleBand.footerOffset`
+         * lifts it clear of the shared chrome).
+         */
+        const val FOOTER_TIME_SP = 13f
+        const val VINYL_TIME_OFFSET = .30f
+        const val HALO_TIME_OFFSET = .30f
+        const val AURORA_TIME_OFFSET = .39f
+        const val ECLIPSE_TIME_OFFSET = .31f
+        const val SPECTRUM_TIME_OFFSET = .31f
+
+        /** The same under the transport row of Expressive and Material, which
+         *  `TitleBand.transportTimeOffsetDp` places. */
+        const val TRANSPORT_TIME_SP = 11f
 
         /**
          * The caption these layouts set their artist in, and Poster and Studio their track time: the
@@ -736,9 +753,44 @@ object FaceGeometry {
          */
         const val HEADER_TOP = .14f
 
-        /** The Canvas preview's artist baseline, matching [HEADER_TOP] plus its text ascent. */
-        const val HEADER_ARTIST_BASELINE = HEADER_TOP + .06f
+        /** The depths the running head's width is measured between. */
+        const val HEADER_BAND_TOP = .13f
+        const val HEADER_BAND_BOTTOM = .26f
         const val HEADER_ARTIST_SP = WatchTextSize.MIN_SP
+        const val HEADER_ARTIST_TRACKING_EM = .18f
+        const val HEADER_TITLE_SP = 13f
+
+        /** The lines before and after the one being sung, one row each. */
+        const val NEIGHBOUR_SP = 12f
+        const val NEIGHBOUR_LINE_HEIGHT_SP = 15f
+        const val NEIGHBOUR_ALPHA = .38f
+
+        /** The line being sung, and the air between it and its neighbours. */
+        const val CURRENT_SP = 17f
+        const val CURRENT_LINE_HEIGHT_SP = 21f
+        const val CURRENT_MAX_LINES = 3
+        const val REEL_GAP_FRACTION = .035f
+
+        /**
+         * Whether the line before the one being sung is drawn, given where the running head ends
+         * and where that line would start, in dp from the top of the screen.
+         *
+         * A long line takes three rows, and on a small watch that pushes the one before it up into
+         * the title. The title and the words being sung matter more, so it is left out. The boxes
+         * may share [HEAD_OVERLAP_DP]: the room under the title's letters and over the line's.
+         */
+        fun showsLineBefore(headEndDp: Float, lineTopDp: Float): Boolean =
+                lineTopDp >= headEndDp - HEAD_OVERLAP_DP
+
+        const val HEAD_OVERLAP_DP = 4f
+
+        /** The hairline that fills as the current line runs out. */
+        const val HAIRLINE_GAP_FRACTION = .03f
+        const val HAIRLINE_WIDTH_FRACTION = .42f
+
+        const val TIME_SP = 11f
+        const val TIME_TRACKING_EM = .10f
+        const val TIME_BOTTOM_FRACTION = .065f
 
         /**
          * The lyric/title-card block is centred on the display.
@@ -825,10 +877,36 @@ object FaceGeometry {
 
     /** The detail table: how much of the screen it may take, and what a line costs it. */
     object Metadata {
+        /** The depths the whole column's width is measured between. */
+        const val TABLE_TOP = 0.30f
+        const val TABLE_BOTTOM = 0.82f
+
+        /** The identity over the table: a small cover, the title and the artist. */
+        const val COVER_FRACTION = .17f
+        const val COVER_GAP_FRACTION = .025f
+        const val TITLE_SP = 14f
+        const val TITLE_LINE_HEIGHT_SP = 17f
+        const val TITLE_MAX_LINES = 2
+        const val ARTIST_SP = 11f
+        const val TABLE_GAP_FRACTION = .045f
+
         const val TABLE_HEIGHT_FRACTION = 0.42f
         const val ROW_HEIGHT_DP = 13f
         const val MIN_ROWS = 4
         const val MAX_ROWS = 12
+
+        /** A row: the label right-aligned in a column of its own, a gap, and the value. */
+        const val LABEL_WIDTH_DP = 56f
+        const val LABEL_GAP_DP = 5f
+        const val LABEL_SP = WatchTextSize.MIN_SP
+        const val LABEL_TRACKING_EM = .06f
+        const val LABEL_ALPHA = 0.52f
+        const val VALUE_SP = 11f
+        /** A value that wraps is set smaller, or its second line would hold barely more text. */
+        const val WRAPPED_VALUE_SP = WatchTextSize.MIN_SP
+        const val VALUE_LINE_HEIGHT = 1.15f
+        const val VALUE_ALPHA = 0.92f
+        const val ROW_PADDING_DP = 1f
 
         /**
          * The always-on variant: the identity and the first couple of rows.

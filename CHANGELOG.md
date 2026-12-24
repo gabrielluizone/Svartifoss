@@ -63,6 +63,7 @@
 - **A YouTube key you paste stays on the phone.** Settings backups included it, although the setting says they never do. If you shared a backup after pasting a key, replace that key.
 - **Library pages and search results reach the watch sooner.** They could take more than ten seconds to appear.
 - **Starting a music app from the watch opens it on the phone less often.** When the app took a few seconds to play, its screen opened on the phone although the music was about to start.
+- **The preview on the phone shows text at its real size.** Carousel, Verse, Metadata, the queue and the track time looked smaller there than on the watch.
 - **The watch menu stays on the list you opened.** The queue took the place of a library page or a search result when the song changed, and the menu could open again by itself after you closed it.
 
 ## 4.4.4 — KitKat Edition
