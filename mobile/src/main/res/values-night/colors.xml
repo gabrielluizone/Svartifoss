@@ -15,6 +15,6 @@
     <color name="watch_background">#202124</color>
 
     <!-- The card of view/Notice. Set apart from the page also in True Black. -->
-    <color name="notice_surface">#1D1F23</color>
-    <color name="notice_outline">#34373D</color>
+    <color name="notice_surface">#222222</color>
+    <color name="notice_outline">#383838</color>
 </resources>
