@@ -26,7 +26,7 @@
 - **The phone app opens on the Watch tab.** It used to open on Controls. Permission to send notifications is now asked for in the setup check, with the reason, instead of on the first screen.
 - **The app offers its online lookups where they help.** They stay off until you say yes. When you add a streaming link or open Streaming shortcuts, a card offers to get the names and covers, and choosing the Metadata layout offers to fill in the details your player leaves out. Each one says what is sent and to whom, and asks once. The switch for track details is now also under Watch → Player, and turning it on updates the song already on the watch.
 - **Actions has two pages.** Menu on watch holds what the watch shows, in your order, and Saved shortcuts holds your links. One tap on a shortcut's menu icon puts it in the watch menu or takes it out, and Undo brings it back as it was.
-- **New notices on the phone.** The white bar at the bottom is now a card in the app’s own colors, on every screen. It shows what changed, with the cover when there is one, and a line shows how long Undo is still there.
+- **New notices on the phone.** The white bar at the bottom is now a wide pill that follows the app’s theme, on every screen. It shows what changed, with the cover when there is one, and a ring around the cover shows how long Undo is still there.
 - **Small text on the watch is larger.** The artist and the track time were tiny on Poster, Studio, Aurora and a few other layouts. On a small watch, Glance draws its quick buttons slightly smaller so the time above them stays readable.
 - **The quick buttons on the player are easier to hit.** A touch right beside one now counts as that button. It used to run the action of the screen edge behind it.
 - **The first-run tips on the watch name your own controls.** They describe what each edge and swipe does today, in three pages instead of four, and explain why the watch asks to send notifications before it does. The guide on the phone was corrected too.
@@ -50,6 +50,7 @@
 - **Pages slide again when you swipe.** In Settings and the areas of the Watch tab, the next page jumped into place when you let go.
 - **Text in the phone app’s rows is centred.** Titles and descriptions sat too low, and single lines a little too high, beside their icon or switch.
 - **The search button shows in the light theme.** It was white on white at the top of the phone app.
+- **The settings search shows numbers instead of code.** A result such as “Closes after 10 seconds” had “`<b>%1$s seconds</b>`” in its description.
 - **Covers are round everywhere on the phone.** They were square while you dragged a row, in the editor and in the lists that show an action's picture.
 - **Losing the saved controls no longer resets your settings.** When Android could not read the controls after a system update, the app put every setting back to the factory ones. Now only the controls start over.
 - **Any language picked in the app works on Google Play installs.** Play installed only the languages set on the device, so another one picked under Settings → General → Language had no text and the phone or the watch stayed in English. Every language is now included.
