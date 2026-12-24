@@ -292,9 +292,11 @@ class QuickPanelBlockViews(
         val root = lyricRoot ?: LinearLayout(context).apply {
             orientation = LinearLayout.VERTICAL
             gravity = Gravity.CENTER
+            // A minimum rather than a height: at a larger font the three lines need more.
+            minimumHeight = dp(QuickPanelGeometry.LYRIC_HEIGHT_DP)
             layoutParams = LinearLayout.LayoutParams(
                     ViewGroup.LayoutParams.MATCH_PARENT,
-                    dp(QuickPanelGeometry.LYRIC_HEIGHT_DP))
+                    ViewGroup.LayoutParams.WRAP_CONTENT)
                     .apply { topMargin = dp(QuickPanelGeometry.GAP_DP) }
             setPaddingRelative(
                     dp(QuickPanelGeometry.LYRIC_PADDING_H_DP), dp(QuickPanelGeometry.LYRIC_PADDING_V_DP),
@@ -954,7 +956,7 @@ class QuickPanelBlockViews(
             layoutParams = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f)
             text = context.getString(R.string.quick_block_all_actions)
             textSize = 15f
-            maxLines = 1
+            maxLines = 2
             ellipsize = android.text.TextUtils.TruncateAt.END
             includeFontPadding = false
             setTypeface(skin.typeface() ?: Typeface.DEFAULT, Typeface.BOLD)
