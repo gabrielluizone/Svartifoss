@@ -97,7 +97,7 @@ Chosen by the owner on 2026-12-22. The theme is a watch that knows what is playi
 | G5 | Pause when the watch comes off the wrist, and stop listening for gestures while it is off (`Wrist.kt` on the watch) | done; the gestures were seen to stop on a TicWatch Pro 5 with a simulated sensor (2026-12-23), the pause on a real wrist was not |
 | G6 | The sleep timer lowers the volume before it pauses, then an option to pause on falling asleep | both halves done (`music/SleepFade.kt`, `watch/input/FallingAsleep.kt`, off by default); neither the whole fade nor a night of sleep tried on a device |
 | G7 | Hold a button to move through the track (`HoldSeek.kt` on the watch) | done, seen on a TicWatch Pro 5 and a Pixel 3 (2026-12-23) |
-| G8 | Change the phone's audio output from the watch | researched, see *Audio output from the watch*; needs Android 15 and an emulator to test |
+| G8 | Change the phone's audio output from the watch, Android 15 and newer | built and tested on an Android 15 emulator (2026-12-24) with a stand-in player; not tried on a phone or a watch |
 | G9 | One set of controls for playing and stopped (`SharedControls.kt`), and picking a player starts it | written and unit tested (2026-12-24), not seen on a device |
 
 ### F. Before the launch
@@ -106,7 +106,7 @@ Chosen by the owner on 2026-12-22. The theme is a watch that knows what is playi
 | --- | --- | --- |
 | F1 | Translation pass over the 44 locales, then a look at every phone screen in each language with `CutTextReceiver`, which lists the texts that do not fit | last |
 | F2 | Wear review checklist (below) on a 192 dp and a 227 dp round screen | last |
-| F3 | Privacy policy, Data safety form and store texts match the shipped behaviour. The policy describes the published app, so the in-app offers of A2 go into it with 5.0 and not before. The same goes for the places kept by G2: up to 10 long items with their title, app and place, on the phone for up to 30 days, sent to the watch and nowhere else | last |
+| F3 | Privacy policy, Data safety form and store texts match the shipped behaviour. The policy describes the published app, so the in-app offers of A2 go into it with 5.0 and not before. The same goes for the places kept by G2: up to 10 long items with their title, app and place, on the phone for up to 30 days, sent to the watch and nowhere else. The permission table also needs the audio output access of G8 (`MEDIA_ROUTING_CONTROL`, given through the watch profile) and Nearby devices (`BLUETOOTH_CONNECT`, to find the paired watch): the names of the outputs go to the watch only | last |
 
 ## What the review found
 
@@ -203,7 +203,23 @@ Android lets an app move another app's sound since API 35, with `MediaRouter2.ge
 1. `CompanionDeviceManager.associate` with `DEVICE_PROFILE_WATCH` ([profile](https://developer.android.com/reference/android/companion/AssociationRequest#DEVICE_PROFILE_WATCH)). The person picks their watch in a system dialog. The dialog describes everything a watch profile may be given (calendar, phone, SMS, contacts), although the role only grants what the app declares in its manifest, and this app declares none of those.
 2. The *Change media output* special access, which belongs to that role from API 35 ([roles.xml](https://android.googlesource.com/platform/packages/modules/Permission/+/refs/heads/main/PermissionController/res/xml/roles.xml)).
 
-So the list of outputs would travel to the watch and a pick would travel back, on Android 15 and newer. Older phones keep today's behaviour, which opens the switcher on the phone. Not known yet: whether step 2 is granted with the role or has to be switched on by hand, whether every player offers its routes to a proxy router, and how Play reviews an app that asks for the watch profile.
+Built that way (`PhoneAudioOutputs.kt`, `WatchAudioAccess.kt`): the list travels to the watch and a pick travels back. Older phones, and phones without the access, keep opening the switcher on the phone.
+
+What the emulator showed on 2026-12-24, with the app itself and a stand-in player that offers one network speaker: linking the watch turns the access on at once, with nothing to switch on by hand. With the phone asleep, the list had the phone and the speaker, the sound moved to the speaker and back, and a pick that no longer exists was reported as failed. Three things the platform does that are easy to miss:
+
+- A network speaker is only found with a screen-off scan (`ScanRequest.setScreenOffScan(true)`).
+- The window that links the watch never shows one that is already paired, unless the request names its address. So the app reads the paired devices first, which needs the Nearby devices permission.
+- After the link is removed, the access stays until the app leaves the screen.
+
+Not known yet: the window with a watch that is really paired (the emulator has none, so only the window itself was seen), the list on a watch, whether every player offers its routes to a proxy router, Bluetooth outputs, and how Play reviews an app that asks for the watch profile.
+
+## Where the work stopped on 2026-12-24
+
+- **Not seen on a device yet:** dragging a notice away, Switch player starting the pick, one set of controls, the new button and Pick action windows, the setup check, the sleep timer's fade, pausing on falling asleep, the first-run tips and the audio output.
+- **Known defect:** on a 192 dp watch the last row of the Metadata table is cut. Idea: a layout that drops the rows that do not fit, at about .82 of the height, with the total time without milliseconds.
+- **Trade-offs of the 4.4.4 watch fixes to look at again:** Chat and the always-on screen ignore the system's font size, and below 225 dp the Tiles lost their heading and the media Tile its caption.
+- **App text** is written in English only until F1.
+- **Building in a fresh clone** needs `mobile/google-services.json`, which is not in the repository. With `.github/ci/google-services.placeholder.json` in its place the unit tests run, but the APK must not be used.
 
 ## Looked at and left out
 
