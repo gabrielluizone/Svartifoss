@@ -655,7 +655,8 @@ object ConfigBackup {
                     val path = file.relativeTo(context.filesDir).path
                             .replace(File.separatorChar, '/')
                     val firstSegment = path.substringBefore('/')
-                    if (firstSegment in representedRoots || path.split('/').any { it.startsWith('.') }) {
+                    if (firstSegment in representedRoots || path.split('/').any { it.startsWith('.') } ||
+                            !isBackedUpInternalPath(path)) {
                         null
                     } else {
                         path to file
@@ -697,10 +698,12 @@ object ConfigBackup {
         }
         val paths = HashSet<String>()
         var totalBytes = 0L
-        return (0 until filesJson.length()).map { index ->
+        return (0 until filesJson.length()).mapNotNull { index ->
             val entry = filesJson.optJSONObject(index)
                     ?: throw IOException("Invalid internal file")
             val path = entry.optString("path")
+            // Backups made before these were left out of the export still carry them.
+            if (isSdkOwnedFile(path)) return@mapNotNull null
             if (!isSafeInternalPath(path) || !paths.add(path)) {
                 throw IOException("Unsafe internal file path")
             }
@@ -717,6 +720,19 @@ object ConfigBackup {
             BackupInternalFile(path, bytes)
         }
     }
+
+    /** Files that libraries keep in filesDir. They belong to this install, not to the user's
+     *  configuration, and some are named with characters the import refuses. */
+    private fun isSdkOwnedFile(path: String): Boolean =
+            path.startsWith("PersistedInstallation.") || path == "generatefid.lock" ||
+                    path == "profileInstalled" || path.startsWith("phenotype/") ||
+                    path.startsWith("phenotype_storage_info/") ||
+                    path.startsWith("datastore/FirebaseHeartBeat") ||
+                    path.startsWith("datastore/firebaseSessions/")
+
+    /** Whether the export carries this file. Never one the import would then refuse. */
+    internal fun isBackedUpInternalPath(path: String): Boolean =
+            !isSdkOwnedFile(path) && isSafeInternalPath(path)
 
     private fun isSafeInternalPath(path: String): Boolean {
         if (path.isBlank() || path.startsWith('/') || path.contains('\\')) return false

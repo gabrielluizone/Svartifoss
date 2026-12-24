@@ -68,7 +68,6 @@ A watch exception forwarded to Crashlytics is filed under the version of the **p
 
 | Priority | Problem | Seen in | Notes |
 | --- | --- | --- | --- |
-| High | Restoring a backup fails with `IOException: Unsafe internal file path` (`ConfigBackup.parseInternalFiles`) | 4.2 to 4.4; code unchanged | The export copies every file in `filesDir`, including Firebase's `PersistedInstallation.<key>.json`, whose name has a `+`. The import refuses that character and rejects the whole backup whenever the auxiliary data section is selected. The file name was confirmed on a test phone; the failing restore was not reproduced by hand. The export should skip SDK files, and the import should skip them too so that existing backups can still be restored. |
 | Medium | `ForegroundServiceDidNotStartInTimeException` for `MusicService` | 4.0 to 4.4 | Crash. No cause identified yet. |
 | Medium | Watch self-update fails with `FileNotFoundException` on `cache/wear-update.apk` | 4.4.1 to 4.4.3 | GitHub build only. Possibly two transfers overlapping in `ApkReceiverService`; not verified. |
 | Low | Watch: `Could not copy bitmap to parcel blob`, and `OutOfMemoryError` in `Bitmap.nativeCreate` | 4.4.2 | One event each. |
@@ -80,6 +79,7 @@ A watch exception forwarded to Crashlytics is filed under the version of the **p
 | Problem | Fixed in |
 | --- | --- |
 | Watch: `Service not registered: SysUiTileUpdateRequester` (the most frequent issue in both consoles) and `OutOfMemoryError: pthread_create` from the same Tile requester | 4.4.1 (`TileUpdateRequests`). The Play watch app gets it with 4.4.4. |
+| Restoring a backup failed with `IOException: Unsafe internal file path`, because the export carried Firebase's own files | The next release |
 | `ForegroundServiceStartNotAllowedException` in `NotificationService.onListenerConnected` | 4.4.3 |
 | `ApiException 17` and interrupted-transfer reports filling Crashlytics | 4.4.1 |
 
