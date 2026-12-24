@@ -91,6 +91,7 @@
 ### Fixed
 
 - **The Apps tab in Settings opens the right page.** Jumping straight from General to Apps could show the Data & support page instead.
+- **Small round watches and large text.** Lists, the quick panel, the players, the always-on screen and the Tiles keep their content inside the screen at every font size. Rows grow or wrap instead of being cut, and shrink as they near the edge.
 
 ### Looking ahead
 
