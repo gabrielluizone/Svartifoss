@@ -1,5 +1,10 @@
 package com.svartifoss.snfell.watch.view.face
 
+import kotlin.math.min
+import kotlin.math.max
+import kotlin.math.sqrt
+import com.svartifoss.snfell.watch.view.RoundListFit
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.ContentTransform
 import androidx.compose.animation.core.animateFloatAsState
@@ -1308,6 +1313,23 @@ internal fun FaceGlassPill(
         content = content
 )
 
+/** How far the Up Next pill rests above the bottom of the screen. */
+internal const val UP_NEXT_PILL_BOTTOM = .09f
+
+/**
+ * The Up Next pill's width: as designed, or on a round screen the widest capsule that stays whole
+ * that low on the glass.
+ */
+@Composable
+private fun upNextPillWidth(screen: Dp, height: Dp, designed: Dp): Dp {
+    if (!LocalConfiguration.current.isScreenRound) return designed
+    val radius = screen.value / 2f + RoundListFit.CONTENT_INSET_DP / 2f
+    val corner = height.value / 2f
+    val below = screen.value * (.5f - UP_NEXT_PILL_BOTTOM) - corner
+    val reach = sqrt(max(0f, (radius - corner) * (radius - corner) - below * below))
+    return min(designed.value, 2f * (reach + corner)).dp
+}
+
 /**
  * Static queue preview used by the visual AODs. It deliberately has no clickable/role semantics:
  * a tap in ambient mode only wakes the display, and advertising an action there would be
@@ -1332,7 +1354,7 @@ internal fun AmbientUpNextPill(
 
     Row(
             modifier = modifier
-                    .size(width = screen * .88f, height = pillHeight)
+                    .size(width = upNextPillWidth(screen, pillHeight, screen * .88f), height = pillHeight)
                     .border(1.25.dp, tint.copy(alpha = .42f * alpha), RoundedCornerShape(50))
                     .padding(horizontal = 12.dp),
             verticalAlignment = Alignment.CenterVertically
@@ -1390,7 +1412,7 @@ internal fun AwakeUpNextPill(
     val content = Color(state.upNextPillTextColor)
     Row(
             modifier = modifier
-                    .size(width = screen * .84f, height = pillHeight)
+                    .size(width = upNextPillWidth(screen, pillHeight, screen * .84f), height = pillHeight)
                     .clip(RoundedCornerShape(50))
                     .background(Color(state.upNextPillFill))
                     .clickable(onClick = onClick)

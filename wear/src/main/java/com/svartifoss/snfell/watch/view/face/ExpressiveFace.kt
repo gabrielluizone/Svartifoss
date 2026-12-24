@@ -342,7 +342,7 @@ fun ExpressiveFace(state: NowPlayingFaceState, listener: NowPlayingFaceListener)
                     onClick = listener::onQueueTap,
                     modifier = Modifier
                             .align(Alignment.BottomCenter)
-                            .padding(bottom = screen * .07f)
+                            .padding(bottom = screen * UP_NEXT_PILL_BOTTOM)
             )
         }
     }
@@ -469,7 +469,7 @@ private fun ExpressiveAmbientFace(state: NowPlayingFaceState) {
                             .align(Alignment.BottomCenter)
                             // Raised into the usable round-screen band while remaining below the
                             // center cookie. Width and height deliberately stay unchanged.
-                            .padding(bottom = screen * .06f)
+                            .padding(bottom = screen * UP_NEXT_PILL_BOTTOM)
             )
         }
 
