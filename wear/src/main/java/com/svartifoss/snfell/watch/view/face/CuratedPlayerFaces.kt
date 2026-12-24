@@ -196,7 +196,7 @@ private fun CuratedPlayerFace(
                     onClick = listener::onQueueTap,
                     modifier = Modifier
                             .align(Alignment.BottomCenter)
-                            .padding(bottom = screen * .07f)
+                            .padding(bottom = screen * UP_NEXT_PILL_BOTTOM)
             )
         }
     }
@@ -2031,7 +2031,7 @@ private fun CuratedAmbientFace(state: NowPlayingFaceState, layout: CuratedLayout
                             .align(Alignment.BottomCenter)
                             // Raised into the usable round-screen band while remaining below
                             // Material's center progress disc. Its size stays unchanged.
-                            .padding(bottom = screen * .06f)
+                            .padding(bottom = screen * UP_NEXT_PILL_BOTTOM)
             )
         }
     }

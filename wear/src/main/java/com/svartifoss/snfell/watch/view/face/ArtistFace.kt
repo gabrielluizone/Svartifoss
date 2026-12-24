@@ -127,7 +127,7 @@ fun ArtistFace(state: NowPlayingFaceState, listener: NowPlayingFaceListener) {
                     onClick = listener::onQueueTap,
                     modifier = Modifier
                             .align(Alignment.BottomCenter)
-                            .padding(bottom = screen * .07f)
+                            .padding(bottom = screen * UP_NEXT_PILL_BOTTOM)
             )
         }
     }
