@@ -128,13 +128,17 @@ class RecentTracksTileService : TileService() {
         val column = Column.Builder()
                 .setWidth(dp(width))
                 .setHorizontalAlignment(HORIZONTAL_ALIGN_CENTER)
-                .addContent(Text.Builder(context,
-                        context.getString(com.svartifoss.snfell.R.string.recent_tile_title))
-                        .setTypography(Typography.TYPOGRAPHY_TITLE3)
-                        .setColor(argb(WatchTheme.ON_SURFACE))
-                        .setMaxLines(1)
-                        .build())
-                .addContent(Spacer.Builder().setHeight(dp(8f)).build())
+
+        // The heading only fits above two chips on a large screen; on a small one it was cut
+        // off by the glass, and the chips say what the Tile is.
+        if (deviceParameters.screenWidthDp >= LARGE_SCREEN_DP) {
+            column.addContent(Text.Builder(context, context.getString(com.svartifoss.snfell.R.string.recent_tile_title))
+                            .setTypography(Typography.TYPOGRAPHY_TITLE3)
+                            .setColor(argb(WatchTheme.ON_SURFACE))
+                            .setMaxLines(1)
+                            .build())
+                    .addContent(Spacer.Builder().setHeight(dp(8f)).build())
+        }
 
         if (tracks.isEmpty()) {
             column.addContent(Text.Builder(context,
@@ -242,6 +246,7 @@ class RecentTracksTileService : TileService() {
                     .build()
 
     private companion object {
+        const val LARGE_SCREEN_DP = 225
         const val RESOURCES_VERSION = "1"
         /** Refreshed by the state listener when the list changes; this is only the backstop. */
         const val REFRESH_INTERVAL_MS = 15 * 60_000L
