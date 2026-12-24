@@ -22,6 +22,7 @@ import com.svartifoss.snfell.music.MediaBrowserSearch
 import com.svartifoss.snfell.view.LyraAccent
 import com.svartifoss.snfell.view.Notice
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.joinAll
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Semaphore
 import kotlinx.coroutines.sync.withPermit
@@ -77,10 +78,8 @@ class MusicAppsCheckActivity : AppCompatActivity() {
             setTextColor(if (AdaptiveTextContrast.prefersDarkText(accent)) Color.BLACK else Color.WHITE)
             setOnClickListener { finish() }
         }
-        findViewById<MaterialButton>(R.id.button_copy).apply {
-            setTextColor(accent)
-            setOnClickListener { copyReport() }
-        }
+        val copy = findViewById<MaterialButton>(R.id.button_copy)
+        copy.setOnClickListener { copyReport() }
 
         lifecycleScope.launch {
             val apps = withContext(Dispatchers.IO) { installedApps() }
@@ -88,14 +87,15 @@ class MusicAppsCheckActivity : AppCompatActivity() {
                 findViewById<TextView>(R.id.setup_intro).setText(R.string.music_apps_check_none)
                 return@launch
             }
-            findViewById<View>(R.id.button_copy).visibility = View.VISIBLE
+            copy.visibility = View.VISIBLE
             val turns = Semaphore(MAX_AT_ONCE)
-            apps.forEach { app ->
+            apps.map { app ->
                 val text = addRow(app)
                 launch {
                     turns.withPermit { show(app, text, reachOf(app.packageName)) }
                 }
-            }
+            }.joinAll()
+            copy.isEnabled = true
         }
     }
 

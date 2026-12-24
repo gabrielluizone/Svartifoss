@@ -55,5 +55,6 @@
 
     <!-- The card of view/Notice. Set apart from the page also in True Black. -->
     <color name="notice_surface">#FFFFFF</color>
-    <color name="notice_outline">#DADADA</color>
+    <!-- The edge of what lies flat on the page: a notice, a button that is not the main one. -->
+    <color name="lyra_outline">#DADADA</color>
 </resources>

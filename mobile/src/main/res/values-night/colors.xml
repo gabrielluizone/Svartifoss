@@ -16,5 +16,5 @@
 
     <!-- The card of view/Notice. Set apart from the page also in True Black. -->
     <color name="notice_surface">#222222</color>
-    <color name="notice_outline">#383838</color>
+    <color name="lyra_outline">#383838</color>
 </resources>

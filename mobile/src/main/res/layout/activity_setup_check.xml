@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/setup_root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
@@ -63,31 +64,39 @@
         android:layout_height="1dp"
         android:background="@color/lyra_divider" />
 
-    <!-- Only in the music apps check, once it has something to copy. -->
-    <com.google.android.material.button.MaterialButton
-        android:id="@+id/button_copy"
-        style="@style/Widget.MaterialComponents.Button.TextButton"
+    <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="48dp"
-        android:layout_marginStart="20dp"
-        android:layout_marginTop="4dp"
-        android:layout_marginEnd="20dp"
-        android:fontFamily="@font/google_sans"
-        android:letterSpacing="0"
-        android:text="@string/music_apps_copy"
-        android:textAllCaps="false"
-        android:textSize="14sp"
-        android:visibility="gone" />
-
-    <com.google.android.material.button.MaterialButton
-        android:id="@+id/button_done"
-        style="@style/LyraFilledButton"
-        android:layout_width="match_parent"
-        android:layout_height="52dp"
+        android:layout_height="wrap_content"
         android:layout_marginStart="20dp"
         android:layout_marginTop="10dp"
         android:layout_marginEnd="20dp"
         android:layout_marginBottom="14dp"
-        android:gravity="center"
-        android:text="@string/setup_later" />
+        android:orientation="horizontal">
+
+        <!-- Only in the music apps check, and it waits for the last answer. -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/button_copy"
+            style="@style/LyraFilledButton"
+            android:layout_width="0dp"
+            android:layout_height="52dp"
+            android:layout_marginEnd="10dp"
+            android:layout_weight="1"
+            android:enabled="false"
+            android:gravity="center"
+            android:text="@string/music_apps_copy"
+            android:textColor="?android:attr/textColorPrimary"
+            android:visibility="gone"
+            app:backgroundTint="@android:color/transparent"
+            app:strokeColor="@color/lyra_outline"
+            app:strokeWidth="1dp" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/button_done"
+            style="@style/LyraFilledButton"
+            android:layout_width="0dp"
+            android:layout_height="52dp"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:text="@string/setup_later" />
+    </LinearLayout>
 </LinearLayout>

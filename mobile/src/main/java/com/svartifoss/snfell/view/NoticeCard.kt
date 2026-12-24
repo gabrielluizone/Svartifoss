@@ -21,7 +21,7 @@ class NoticeCard @JvmOverloads constructor(
         attrs: AttributeSet? = null
 ) : LinearLayout(context, attrs) {
     private val density = resources.displayMetrics.density
-    private val outline = ContextCompat.getColor(context, R.color.notice_outline)
+    private val outline = ContextCompat.getColor(context, R.color.lyra_outline)
     private val ring = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         style = Paint.Style.STROKE
         strokeCap = Paint.Cap.ROUND
