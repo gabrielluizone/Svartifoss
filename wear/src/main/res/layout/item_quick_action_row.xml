@@ -3,14 +3,17 @@
      The scroll view's own horizontal padding keeps it clear of the round bezel. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
-    android:layout_height="@dimen/quick_action_row_height"
+    android:layout_height="wrap_content"
+    android:minHeight="@dimen/quick_action_row_height"
     android:layout_marginTop="6dp"
     android:clickable="true"
     android:focusable="true"
     android:gravity="center_vertical"
     android:orientation="horizontal"
     android:paddingStart="18dp"
-    android:paddingEnd="18dp">
+    android:paddingTop="5dp"
+    android:paddingEnd="18dp"
+    android:paddingBottom="5dp">
 
     <ImageView
         android:id="@+id/quick_extra_icon"
@@ -33,7 +36,7 @@
             android:ellipsize="end"
             android:fontFamily="@font/google_sans"
             android:includeFontPadding="false"
-            android:maxLines="1"
+            android:maxLines="3"
             android:textColor="@color/white"
             android:textSize="15sp"
             android:textStyle="bold" />
@@ -48,7 +51,7 @@
             android:ellipsize="end"
             android:fontFamily="@font/google_sans"
             android:includeFontPadding="false"
-            android:maxLines="1"
+            android:maxLines="2"
             android:textColor="@color/white"
             android:textSize="12sp"
             android:visibility="gone" />

@@ -7960,7 +7960,7 @@ class MainActivity : WearCompanionWatchActivity(),
                     container,
                     false
             )
-            row.layoutParams = row.layoutParams?.apply { height = listRowHeightPx() }
+            row.minimumHeight = listRowHeightPx()
             val icon = row.findViewById<ImageView>(R.id.quick_extra_icon)
             val title = row.findViewById<TextView>(R.id.quick_extra_title)
             // Inflated rows are created here rather than existing in the layout, so applyQuickPanelFont
@@ -8332,12 +8332,24 @@ class MainActivity : WearCompanionWatchActivity(),
         val titleParams = title.layoutParams as LinearLayout.LayoutParams
         val titleGap = if (stack == null) 5f else QuickPanelGeometry.STACK_TITLE_GAP_DP
         titleParams.bottomMargin = (titleGap * density).roundToInt()
-        titleParams.width = if (stack == null) ViewGroup.LayoutParams.MATCH_PARENT else (diameter * .60f).roundToInt()
+        // On a round screen a full-width line runs off the glass this high up.
+        titleParams.width = when {
+            stack != null -> (diameter * .60f).roundToInt()
+            resources.configuration.isScreenRound -> (diameter * .72f).roundToInt()
+            else -> ViewGroup.LayoutParams.MATCH_PARENT
+        }
+        titleParams.gravity = Gravity.CENTER_HORIZONTAL
         title.layoutParams = titleParams
         val artistParams = artist.layoutParams as LinearLayout.LayoutParams
         val artistGap = if (stack == null) 14f else QuickPanelGeometry.STACK_ARTIST_GAP_DP
         artistParams.bottomMargin = (artistGap * density).roundToInt()
-        artistParams.width = if (stack == null) ViewGroup.LayoutParams.MATCH_PARENT else (diameter * .70f).roundToInt()
+        // On a round screen a full-width line runs off the glass this high up.
+        artistParams.width = when {
+            stack != null -> (diameter * .70f).roundToInt()
+            resources.configuration.isScreenRound -> (diameter * .72f).roundToInt()
+            else -> ViewGroup.LayoutParams.MATCH_PARENT
+        }
+        artistParams.gravity = Gravity.CENTER_HORIZONTAL
         artist.layoutParams = artistParams
         val actionParams = actions.layoutParams as LinearLayout.LayoutParams
         // The arc's dipped centre slot already reserves its depth inside the row's measured
@@ -8353,10 +8365,12 @@ class MainActivity : WearCompanionWatchActivity(),
         val upNextGap = if (stack == null) 6f else QuickPanelGeometry.STACK_NEXT_GAP_DP
         upNextParams.topMargin = (upNextGap * density).roundToInt()
         upNextParams.width = stack?.let { (it.nextWidth * density).roundToInt() } ?: ViewGroup.LayoutParams.MATCH_PARENT
-        upNextParams.height = stack?.let { (it.nextHeight * density).roundToInt() } ?: listRowHeightPx()
+        upNextParams.height = stack?.let { (it.nextHeight * density).roundToInt() }
+                ?: ViewGroup.LayoutParams.WRAP_CONTENT
         upNextParams.gravity = Gravity.CENTER_HORIZONTAL
         upNext.layoutParams = upNextParams
-        upNext.minimumHeight = ((if (stack == null) 58f else QuickPanelGeometry.STACK_BUTTON_DP) * density).roundToInt()
+        upNext.minimumHeight = if (stack == null) listRowHeightPx()
+                else (QuickPanelGeometry.STACK_BUTTON_DP * density).roundToInt()
         binding.quickActionUpNextLabel.maxLines = if (stack == null) Int.MAX_VALUE else 1
         binding.quickActionUpNextLabel.ellipsize = if (stack == null) null else android.text.TextUtils.TruncateAt.END
         // The text padding squeezes a cover out of round, and this runs every time the panel is
@@ -8434,7 +8448,7 @@ class MainActivity : WearCompanionWatchActivity(),
 
         quickPanelViews().filter { it.visibility == View.VISIBLE }.forEach { button ->
             val row = layoutInflater.inflate(R.layout.item_quick_action_row, container, false)
-            row.layoutParams = row.layoutParams?.apply { height = listRowHeightPx() }
+            row.minimumHeight = listRowHeightPx()
             val icon = row.findViewById<ImageView>(R.id.quick_extra_icon)
             val title = row.findViewById<TextView>(R.id.quick_extra_title)
 
@@ -8664,7 +8678,8 @@ class MainActivity : WearCompanionWatchActivity(),
     private fun applyListRowArtworkSize(row: View, icon: ImageView) {
         val density = resources.displayMetrics.density
         val inset = (QUEUE_ARTWORK_INSET.value * density).roundToInt()
-        row.layoutParams = row.layoutParams?.apply { height = listRowHeightPx() }
+        row.layoutParams = row.layoutParams?.apply { height = ViewGroup.LayoutParams.WRAP_CONTENT }
+        row.minimumHeight = listRowHeightPx()
         // The vertical inset is *set*, not preserved. [listRowArtworkSize] derives the cover from
         // `rowHeight - QUEUE_ARTWORK_INSET * 2`, so the row has to actually use that inset for the
         // result to fit. applyQuickPanelLayout gives the Up Next pill 11dp top and bottom for its
@@ -8690,7 +8705,8 @@ class MainActivity : WearCompanionWatchActivity(),
      *  are created in [renderQuickPanelExtraActions]. */
     private fun applyListRowHeight() {
         binding.quickActionUpNext.layoutParams =
-                binding.quickActionUpNext.layoutParams?.apply { height = listRowHeightPx() }
+                binding.quickActionUpNext.layoutParams?.apply { height = ViewGroup.LayoutParams.WRAP_CONTENT }
+        binding.quickActionUpNext.minimumHeight = listRowHeightPx()
     }
 
     /** Fills [view] with [artwork] under the cover scrim, honouring the active cover variation

@@ -516,7 +516,7 @@
             android:paddingEnd="8dp"
             android:scrollbars="none">
 
-            <LinearLayout
+            <com.svartifoss.snfell.watch.view.RoundFitLinearLayout
                 android:id="@+id/quick_actions_content"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -606,7 +606,7 @@
             <!-- Used only by the "rows" layout: the same slots as the round row above, rebuilt as
                  labelled full-width rows. Mirrors the round row rather than replacing it, so slot
                  resolution stays in one place. -->
-            <LinearLayout
+            <com.svartifoss.snfell.watch.view.RoundFitLinearLayout
                 android:id="@+id/quick_action_primary_list"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -616,7 +616,8 @@
             <LinearLayout
                 android:id="@+id/quick_action_up_next"
                 android:layout_width="match_parent"
-                android:layout_height="@dimen/quick_action_row_height"
+                android:layout_height="wrap_content"
+                    android:minHeight="@dimen/quick_action_row_height"
                 android:layout_marginTop="6dp"
                 android:background="@drawable/up_next_pill_background"
                 android:clickable="true"
@@ -670,7 +671,7 @@
                         android:ellipsize="end"
                         android:fontFamily="@font/google_sans"
                         android:includeFontPadding="false"
-                        android:maxLines="1"
+                        android:maxLines="2"
                         android:textColor="@color/glass_surface_subtitle_text"
                         android:textSize="12sp"
                         android:visibility="gone"
@@ -684,14 +685,14 @@
             <!-- User-configured action-menu entries are mirrored here as full-width rows. The
                  container makes the panel genuinely scrollable and lets playlists/search/other
                  useful actions be reached without shrinking the three primary media buttons. -->
-            <LinearLayout
+            <com.svartifoss.snfell.watch.view.RoundFitLinearLayout
                 android:id="@+id/quick_action_extra_list"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
                 android:visibility="gone" />
 
-            </LinearLayout>
+            </com.svartifoss.snfell.watch.view.RoundFitLinearLayout>
 
         </com.svartifoss.snfell.watch.view.CircularQuickActionsScrollView>
 
