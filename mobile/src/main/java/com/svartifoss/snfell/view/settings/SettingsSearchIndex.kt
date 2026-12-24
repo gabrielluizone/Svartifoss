@@ -3,10 +3,13 @@ package com.svartifoss.snfell.view.settings
 import android.content.Context
 import android.content.res.XmlResourceParser
 import androidx.annotation.XmlRes
+import androidx.preference.PreferenceDataStore
+import androidx.preference.PreferenceManager
 import com.svartifoss.snfell.R
 import com.svartifoss.snfell.update.UpdateGateway
 import com.svartifoss.snfell.view.watchface.WatchFacePrefsFragment
 import java.text.Normalizer
+import java.util.IllegalFormatException
 import org.xmlpull.v1.XmlPullParser
 
 /** Where a search hit lives, and therefore what tapping it has to open. */
@@ -57,18 +60,27 @@ object SettingsSearchIndex {
     private val EXCLUDED_CATEGORIES: Set<String> =
             if (UpdateGateway.SUPPORTS_SELF_UPDATE) emptySet() else setOf("cat_updates")
 
+    private val BOLD_TAG = Regex("</?b>")
+
     private val FORMAT_PLACEHOLDER =
             Regex("%(?:\\d+\\$)?[-#+ 0,(<]*\\d*(?:\\.\\d+)?[a-zA-Z%]")
 
-    fun build(context: Context): List<SettingsSearchEntry> =
-            parse(context, R.xml.settings, SettingsCatalog.SETTINGS_SECTIONS) {
-                SettingsSearchDestination.Settings(it)
-            } + parse(context, R.xml.watch_face_settings, SettingsCatalog.WATCH_SECTIONS) {
-                SettingsSearchDestination.WatchFace(it)
-            }
+    /** Rows whose description names their value inside a sentence. */
+    private const val NUMERIC_TAG_SUFFIX = "NumericEditTextPreference"
+
+    fun build(context: Context): List<SettingsSearchEntry> {
+        // Reads the layout being worn, as the pages do, and passes every other setting through.
+        val values = FaceScopedPreferenceDataStore(PreferenceManager.getDefaultSharedPreferences(context))
+        return parse(context, values, R.xml.settings, SettingsCatalog.SETTINGS_SECTIONS) {
+            SettingsSearchDestination.Settings(it)
+        } + parse(context, values, R.xml.watch_face_settings, SettingsCatalog.WATCH_SECTIONS) {
+            SettingsSearchDestination.WatchFace(it)
+        }
+    }
 
     private fun parse(
             context: Context,
+            values: PreferenceDataStore,
             @XmlRes xmlRes: Int,
             sections: Map<String, Set<String>>,
             destination: (String) -> SettingsSearchDestination
@@ -101,10 +113,14 @@ object SettingsSearchIndex {
                             // navigated to - offering it as a result would dead-end the user.
                             categorySection?.let { section ->
                                 val rowDestination = destination(section)
+                                val summary = parser.attr(context, "summary")
+                                val value = if (!parser.name.endsWith(NUMERIC_TAG_SUFFIX)) null
+                                        else values.getString(key, parser.attr(context, "defaultValue"))
                                 entries += SettingsSearchEntry(
                                         key = key,
                                         title = title,
-                                        summary = cleanSummary(parser.attr(context, "summary")),
+                                        summary = if (value == null) cleanSummary(summary)
+                                                else withValue(summary, value),
                                         sectionTitle = sectionTitle(context, rowDestination),
                                         categoryTitle = categoryTitle,
                                         destination = rowDestination)
@@ -217,6 +233,17 @@ object SettingsSearchIndex {
             Normalizer.normalize(text.lowercase(), Normalizer.Form.NFD)
                     .replace(Regex("\\p{Mn}+"), "")
                     .trim()
+
+    /** The description of a numeric setting, which its page fills in and sets partly in bold. */
+    internal fun withValue(text: String, value: String): String {
+        val filled = try {
+            String.format(text, value)
+        } catch (e: IllegalFormatException) {
+            // A stray percent sign in a translation.
+            text
+        }
+        return filled.replace(BOLD_TAG, "")
+    }
 
     /**
      * List preferences often use a bare printf token as a hook for their selected value. The

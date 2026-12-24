@@ -116,6 +116,19 @@ class SettingsSearchRankingTest {
         assertEquals("What it does", SettingsSearchIndex.cleanSummary("%s. What it does"))
     }
 
+    @Test
+    fun `a numeric setting is described with its value as on its page`() {
+        assertEquals(
+                "Closes after 10 seconds. 0 turns this off.",
+                SettingsSearchIndex.withValue("Closes after <b>%1\$s seconds</b>. 0 turns this off.", "10"))
+        assertEquals(
+                "How opaque (10–100%). Currently 60%.",
+                SettingsSearchIndex.withValue("How opaque (10–100%%). Currently <b>%1\$s%%</b>.", "60"))
+        assertEquals("From 50% to 180%.", SettingsSearchIndex.withValue("From 50%% to 180%%.", "100"))
+        // A stray percent sign in a translation leaves the text as it was written.
+        assertEquals("Full at 100%.", SettingsSearchIndex.withValue("Full at 100%.", "5"))
+    }
+
     /** Equal scores sort by title, so results do not reshuffle when a preference is moved in the
      *  XML - the index is built in file order, which is not a meaningful ranking. */
     @Test
