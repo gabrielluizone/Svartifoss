@@ -2270,7 +2270,7 @@
             android:layout="@layout/pref_item" />
 
         <ListPreference
-            android:defaultValue="flat"
+            android:defaultValue="arc"
             android:key="screen_buttons_curve_style"
             android:icon="@drawable/ic_rounded_corner"
             android:title="@string/setting_screen_buttons_curve"

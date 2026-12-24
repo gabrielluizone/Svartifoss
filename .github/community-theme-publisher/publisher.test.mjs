@@ -49,7 +49,7 @@ function settingsWithTwelveChanges(baseFace) {
         ambient_album_art_opacity: 56,
         dim_album_art: false,
         screen_buttons_bg_style: "uniform_glass",
-        screen_buttons_curve_style: "arc",
+        screen_buttons_curve_style: "flat",
         screen_buttons_opacity: 99,
         screen_buttons_shape: "circle",
         wear_accent_floor: "soft",

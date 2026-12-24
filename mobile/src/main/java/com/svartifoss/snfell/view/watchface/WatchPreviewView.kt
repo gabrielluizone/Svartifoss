@@ -746,7 +746,7 @@ class WatchPreviewView @JvmOverloads constructor(
     private var transientAnimationActive = false
     /** Set by any wave drawn this frame; see [previewWavePhase]. */
     private var wavePreviewActive = false
-    private var buttonsCurveStyle = "flat"
+    private var buttonsCurveStyle = MiniButtonPlacement.ARC.value
     private var buttonsBgStyle = "glass"
     private var buttonsShape = "pill"
     private var buttonsOpacity = 100
@@ -1866,7 +1866,7 @@ class WatchPreviewView @JvmOverloads constructor(
         queueDimPlayed = readGlobalBoolean("wear_queue_dim_played", false)
         listRowSize = readString("wear_list_row_size", "normal")
 
-        buttonsCurveStyle = readString("screen_buttons_curve_style", "flat")
+        buttonsCurveStyle = readString("screen_buttons_curve_style", MiniButtonPlacement.ARC.value)
         buttonsBgStyle = readString("screen_buttons_bg_style", "glass")
         buttonsShape = readString("screen_buttons_shape", "pill")
         buttonsOpacity = readInt("screen_buttons_opacity", 100).coerceIn(0, 100)

@@ -1472,11 +1472,11 @@ object MiscPreferences {
             SimplePreferenceDefinition("screen_buttons_bottom_offset", 42)
 
     /** How the mini-buttons row follows a round screen's curvature: "flat" (straight row),
-     *  "arc" (side buttons raised along the bezel but kept upright), "curved_soft" (raised +
+     *  "arc" (the default: side buttons raised along the bezel but kept upright), "curved_soft" (raised +
      *  half the tangent tilt) or "curved" (raised + full tangent tilt). Ignored on square
      *  screens. */
     val WEAR_SCREEN_BUTTONS_CURVE_STYLE: PreferenceDefinition<String> =
-            SimplePreferenceDefinition("screen_buttons_curve_style", "flat")
+            SimplePreferenceDefinition("screen_buttons_curve_style", "arc")
 
     /** Mini-button pill background. "glass" follows the selected layout (a per-face treatment);
      *  the other values render identically on every face so the appearance is the user's choice:

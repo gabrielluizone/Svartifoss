@@ -13,15 +13,14 @@ import org.junit.Test
 class MiniButtonPlacementTest {
 
     @Test
-    fun unknownAndMissingValuesFallBackToFlat() {
-        // A value can arrive from an imported backup or a newer phone build. A straight row is the
-        // only arrangement that is correct on every screen shape, so it is the safe landing.
-        assertEquals(MiniButtonPlacement.FLAT, MiniButtonPlacement.fromPreference(null))
-        assertEquals(MiniButtonPlacement.FLAT, MiniButtonPlacement.fromPreference(""))
-        assertEquals(MiniButtonPlacement.FLAT, MiniButtonPlacement.fromPreference("orbit"))
+    fun unknownAndMissingValuesFollowTheCurveOfTheScreen() {
+        // A value can arrive from an imported backup or a newer phone build.
+        assertEquals(MiniButtonPlacement.ARC, MiniButtonPlacement.fromPreference(null))
+        assertEquals(MiniButtonPlacement.ARC, MiniButtonPlacement.fromPreference(""))
+        assertEquals(MiniButtonPlacement.ARC, MiniButtonPlacement.fromPreference("orbit"))
         // The stored default must decode to itself, or every install silently changes arrangement.
         assertEquals(
-                MiniButtonPlacement.FLAT,
+                MiniButtonPlacement.ARC,
                 MiniButtonPlacement.fromPreference(
                         MiscPreferences.WEAR_SCREEN_BUTTONS_CURVE_STYLE.defaultValue))
     }

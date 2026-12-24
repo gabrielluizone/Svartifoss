@@ -864,7 +864,7 @@
     },
     "screen_buttons_curve_style@kitkat": {
       "type": "string",
-      "value": "flat"
+      "value": "arc"
     },
     "screen_buttons_opacity@kitkat": {
       "type": "string",
@@ -3364,7 +3364,7 @@
     },
     "screen_buttons_curve_style@depth": {
       "type": "string",
-      "value": "flat"
+      "value": "arc"
     },
     "wear_metadata_show_playback@classic": {
       "type": "boolean",
@@ -8000,7 +8000,7 @@
     },
     "screen_buttons_curve_style@matejdro": {
       "type": "string",
-      "value": "flat"
+      "value": "arc"
     },
     "wear_clock_font_flex_width@poster": {
       "type": "string",
@@ -8940,7 +8940,7 @@
     },
     "screen_buttons_curve_style@spectrum": {
       "type": "string",
-      "value": "flat"
+      "value": "arc"
     },
     "wear_title_shadow_style@studio": {
       "type": "string",
@@ -9044,7 +9044,7 @@
     },
     "screen_buttons_curve_style@chat": {
       "type": "string",
-      "value": "flat"
+      "value": "arc"
     },
     "wear_artist_text_bg_color_mode@frame": {
       "type": "string",
@@ -9216,7 +9216,7 @@
     },
     "screen_buttons_curve_style@artist": {
       "type": "string",
-      "value": "flat"
+      "value": "arc"
     },
     "wear_title_font_weight@studio": {
       "type": "string",
@@ -14548,7 +14548,7 @@
     },
     "screen_buttons_curve_style@aurora": {
       "type": "string",
-      "value": "flat"
+      "value": "arc"
     },
     "dynamic_accent_color": {
       "type": "boolean",

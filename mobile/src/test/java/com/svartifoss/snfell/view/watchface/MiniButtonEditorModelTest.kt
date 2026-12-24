@@ -221,7 +221,7 @@ class MiniButtonEditorModelTest {
                 MiniButtonValueSpec.Choice("always"),
                 MiniButtonEditorModel.specFor(MiscPreferences.WEAR_MINI_BUTTONS_MODE.key)?.value)
         assertEquals(
-                MiniButtonValueSpec.Choice("flat"),
+                MiniButtonValueSpec.Choice("arc"),
                 MiniButtonEditorModel.specFor(
                         MiscPreferences.WEAR_SCREEN_BUTTONS_CURVE_STYLE.key)?.value)
         assertEquals(

@@ -16,9 +16,9 @@ package com.svartifoss.snfell.common
  * would draw a bottom row while the wrist showed a side rail - the exact class of lie the shared
  * resolvers exist to prevent.
  *
- * Unknown values resolve to [FLAT], which is also the default: a value can arrive from an imported
- * backup or a newer phone build, and a straight row is the arrangement that is correct on every
- * screen shape and can never collide with anything.
+ * Unknown values resolve to [ARC], which is also the default: a value can arrive from an imported
+ * backup or a newer phone build. A straight row rests higher on a round screen, over the player's
+ * own controls, because its whole width has to fit there. Square screens never bend the row.
  */
 enum class MiniButtonPlacement(
         val value: String,
@@ -28,10 +28,10 @@ enum class MiniButtonPlacement(
         val riseScale: Float,
         val axis: Axis = Axis.BOTTOM_ROW
 ) {
-    /** A straight horizontal row. The historical default, and what square screens always get. */
+    /** A straight horizontal row. The default until 5.0, and what square screens always get. */
     FLAT("flat", tiltFraction = 0f, riseScale = 0f),
 
-    /** Side pills raised along the bezel but kept upright. */
+    /** Side pills raised along the bezel but kept upright. The default. */
     ARC("arc", tiltFraction = 0f, riseScale = 1.0f),
 
     CURVED_GENTLE("curved_gentle", tiltFraction = 0.25f, riseScale = 0.6f),
@@ -112,7 +112,7 @@ enum class MiniButtonPlacement(
         private val HOSTING_FACES = setOf("chat")
 
         fun fromPreference(value: String?): MiniButtonPlacement =
-                values().firstOrNull { it.value == value?.trim() } ?: FLAT
+                values().firstOrNull { it.value == value?.trim() } ?: ARC
 
         /**
          * Which wall a pill belongs to in [SIDE_SPLIT], by its index in the visible row.

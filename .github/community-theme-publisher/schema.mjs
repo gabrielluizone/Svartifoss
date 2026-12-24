@@ -794,7 +794,7 @@ const DEFAULT_VALUES = Object.freeze({
     overlay_blur_radius: 35,
     screen_buttons_bg_style: "glass",
     screen_buttons_bottom_offset: 42,
-    screen_buttons_curve_style: "flat",
+    screen_buttons_curve_style: "arc",
     screen_buttons_opacity: 100,
     screen_buttons_shape: "pill",
     wear_skip_icon: "follow",
