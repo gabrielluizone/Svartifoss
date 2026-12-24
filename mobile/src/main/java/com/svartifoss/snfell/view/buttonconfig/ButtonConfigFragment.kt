@@ -11,6 +11,7 @@ import android.view.ViewGroup
 import android.widget.ImageView
 import androidx.annotation.StringRes
 import androidx.core.content.ContextCompat
+import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.Observer
@@ -39,6 +40,7 @@ import com.svartifoss.snfell.config.WatchInfoWithIcons
 import com.svartifoss.snfell.config.buttons.ButtonConfig
 import com.svartifoss.snfell.config.buttons.SharedControls
 import com.svartifoss.snfell.view.mainactivity.MainActivity
+import com.svartifoss.snfell.view.settings.TrackButtonsDialog
 import com.svartifoss.snfell.view.watchface.QuickPanelEditorActivity
 import com.svartifoss.snfell.databinding.FragmentButtonConfigBinding
 import com.svartifoss.snfell.databinding.ItemSwipeGestureBinding
@@ -165,6 +167,9 @@ class ButtonConfigFragment : Fragment(), FourWayTouchLayout.UserActionListener {
         setupArmGestureTile()
         updateHandGestureHint()
         binding.handGesturesBeta.styleAsBetaBadge()
+        // Only while something plays is there anything to move inside of.
+        binding.trackButtonsRow.root.isVisible = configuresPlaybackActions()
+        binding.trackButtonsRow.root.setOnClickListener { TrackButtonsDialog.show(requireContext()) }
         binding.quickPanelLink.setOnClickListener {
             startActivity(QuickPanelEditorActivity.createIntent(requireContext()))
         }

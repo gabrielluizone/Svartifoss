@@ -829,6 +829,7 @@
         <item>Nothing</item>
     </string-array>
     <string name="setting_track_buttons">Previous and next buttons</string>
+    <string name="controls_track_buttons_description">Songs change track, podcasts and long videos skip seconds. Tap to change it for an app.</string>
     <string name="setting_track_buttons_description">Songs change track. In podcasts, audiobooks and long videos, the buttons on the watch go back and ahead by seconds. You can choose what they do in each app.</string>
     <string name="track_buttons_automatic">Automatic</string>
     <string name="track_buttons_tracks">Change tracks</string>
