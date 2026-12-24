@@ -18,6 +18,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -71,6 +72,8 @@ import com.svartifoss.snfell.watch.theme.LocalWatchUiFontFamily
 import com.svartifoss.snfell.watch.theme.WatchTheme
 import com.svartifoss.snfell.watch.view.compose.CurvedClock
 import com.svartifoss.snfell.watch.view.compose.CurvedScrollIndicator
+import com.svartifoss.snfell.watch.view.compose.fitRoundScreen
+import com.svartifoss.snfell.watch.view.compose.roundListScalingParams
 import com.svartifoss.snfell.watch.view.compose.LoadingBars
 import com.svartifoss.snfell.watch.view.queue.LIST_ROW_HEIGHT
 import com.svartifoss.snfell.watch.view.queue.QUEUE_ARTWORK_INSET
@@ -266,6 +269,7 @@ private fun MenuListLayer(
                     state = listState,
                     contentPadding = PaddingValues(start = 10.dp, end = 10.dp, top = 30.dp, bottom = 26.dp),
                     verticalArrangement = Arrangement.spacedBy(6.dp),
+                    scalingParams = roundListScalingParams(),
                     rotaryScrollableBehavior = rotaryBehavior
             ) {
                 // Always present, even for a list this build cannot name, so the rows stay where
@@ -335,12 +339,13 @@ private fun MenuHeading(header: MenuHeader?, accent: Color) {
         Spacer(Modifier.height(1.dp))
         return
     }
-    Column(
+    Row(
             modifier = Modifier
                     .fillMaxWidth()
-                    .padding(bottom = 4.dp)
+                    .padding(start = 16.dp, end = 16.dp, bottom = 4.dp)
                     .semantics { heading() },
-            horizontalAlignment = Alignment.CenterHorizontally
+            horizontalArrangement = Arrangement.Center,
+            verticalAlignment = Alignment.CenterVertically
     ) {
         Box(
                 modifier = Modifier
@@ -355,15 +360,16 @@ private fun MenuHeading(header: MenuHeader?, accent: Color) {
                     tint = Color(WatchTheme.accentForText(accent.toArgb())),
                     modifier = Modifier.size(16.dp))
         }
-        Spacer(Modifier.height(4.dp))
+        Spacer(Modifier.width(8.dp))
         Text(
+                modifier = Modifier.weight(1f, fill = false),
                 text = stringResource(header.titleRes),
                 color = Color.White,
                 fontFamily = LocalWatchUiFontFamily.current,
                 fontWeight = FontWeight.Bold,
                 fontSize = 15.sp,
                 textAlign = TextAlign.Center,
-                maxLines = 1,
+                maxLines = 2,
                 overflow = TextOverflow.Ellipsis)
     }
 }
@@ -410,7 +416,7 @@ private fun MenuEmptyState(header: MenuHeader?, message: String, accent: Color) 
                 fontFamily = LocalWatchUiFontFamily.current,
                 fontSize = 13.sp,
                 textAlign = TextAlign.Center,
-                maxLines = 5,
+                maxLines = 6,
                 overflow = TextOverflow.Ellipsis)
     }
 }
@@ -423,9 +429,9 @@ private fun MenuMessageRow(text: String) {
             fontFamily = LocalWatchUiFontFamily.current,
             fontSize = 12.sp,
             textAlign = TextAlign.Center,
-            maxLines = 2,
+            maxLines = 4,
             overflow = TextOverflow.Ellipsis,
-            modifier = Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 6.dp))
+            modifier = Modifier.fillMaxWidth().fitRoundScreen(0.dp).padding(horizontal = 14.dp, vertical = 6.dp))
 }
 
 /**
@@ -465,16 +471,19 @@ private fun ActionRow(action: ButtonAction, onClick: () -> Unit) {
     Row(
             modifier = Modifier
                     .fillMaxWidth()
+                    .fitRoundScreen(26.dp)
                     .clip(RoundedCornerShape(26.dp))
                     .background(PILL_COLOR)
                     .clickable(onClick = onClick)
                     // Artwork rows trade padding for cover: the pill keeps the same height either
                     // way, the cover just uses more of it. Glyph rows keep the wider inset, since a
                     // monochrome template icon blown up to fill the pill reads as a mistake.
-                    .height(LIST_ROW_HEIGHT)
+                    .heightIn(min = LIST_ROW_HEIGHT)
                     .padding(
                             start = if (action.leadsWithArtwork) QUEUE_ARTWORK_INSET else 16.dp,
-                            end = 16.dp),
+                            end = 16.dp,
+                            top = QUEUE_ARTWORK_INSET,
+                            bottom = QUEUE_ARTWORK_INSET),
             verticalAlignment = Alignment.CenterVertically
     ) {
         val icon = remember(action.icon) { action.icon?.toImageBitmapOrNull() }
@@ -508,7 +517,7 @@ private fun ActionRow(action: ButtonAction, onClick: () -> Unit) {
                     fontFamily = LocalWatchUiFontFamily.current,
                     fontWeight = FontWeight.Bold,
                     fontSize = 15.sp,
-                    maxLines = 1,
+                    maxLines = 3,
                     overflow = TextOverflow.Ellipsis
             )
             // A playlist entry says which service and what kind it is, as the same playlist does
@@ -519,7 +528,7 @@ private fun ActionRow(action: ButtonAction, onClick: () -> Unit) {
                         color = Color.White.copy(alpha = SUBTITLE_ALPHA),
                         fontFamily = LocalWatchUiFontFamily.current,
                         fontSize = 12.sp,
-                        maxLines = 1,
+                        maxLines = 2,
                         overflow = TextOverflow.Ellipsis
                 )
             }
@@ -549,6 +558,7 @@ private fun CustomEntryRow(
     Row(
             modifier = Modifier
                     .fillMaxWidth()
+                    .fitRoundScreen(26.dp)
                     .clip(RoundedCornerShape(26.dp))
                     .background(PILL_COLOR)
                     .then(
@@ -567,10 +577,12 @@ private fun CustomEntryRow(
                     )
                     // Custom-list rows always lead with real cover art, so they always trade the
                     // wider inset for a larger thumbnail - see ActionRow for the glyph case.
-                    .height(LIST_ROW_HEIGHT)
+                    .heightIn(min = LIST_ROW_HEIGHT)
                     .padding(
                             start = if (showsThumbnail && !appIcon) QUEUE_ARTWORK_INSET else 16.dp,
-                            end = 16.dp),
+                            end = 16.dp,
+                            top = QUEUE_ARTWORK_INSET,
+                            bottom = QUEUE_ARTWORK_INSET),
             verticalAlignment = Alignment.CenterVertically
     ) {
         icon?.takeIf { showsThumbnail }?.let { thumbnail ->
@@ -596,7 +608,7 @@ private fun CustomEntryRow(
                     fontFamily = LocalWatchUiFontFamily.current,
                     fontWeight = FontWeight.Bold,
                     fontSize = 15.sp,
-                    maxLines = 1,
+                    maxLines = 3,
                     overflow = TextOverflow.Ellipsis
             )
             if (!subtitle.isNullOrBlank()) {
@@ -605,7 +617,7 @@ private fun CustomEntryRow(
                         color = Color.White.copy(alpha = SUBTITLE_ALPHA),
                         fontFamily = LocalWatchUiFontFamily.current,
                         fontSize = 12.sp,
-                        maxLines = 1,
+                        maxLines = 2,
                         overflow = TextOverflow.Ellipsis
                 )
             }
