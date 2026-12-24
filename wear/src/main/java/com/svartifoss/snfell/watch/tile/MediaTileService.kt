@@ -270,8 +270,9 @@ class MediaTileService : TileService() {
             )
             .build()
 
+        // Narrower than the screen: this high up, the glass is narrower too.
         val textColumn = Column.Builder()
-            .setWidth(expand())
+            .setWidth(dp(deviceParameters.screenWidthDp * TEXT_WIDTH_FRACTION))
             .setHorizontalAlignment(HORIZONTAL_ALIGN_CENTER)
             .setModifiers(
                 androidx.wear.protolayout.ModifiersBuilders.Modifiers.Builder()
@@ -279,7 +280,8 @@ class MediaTileService : TileService() {
                     .build()
             )
             .apply {
-                if (hasMusic) {
+                // The caption only fits on a large screen; the controls say what this is.
+                if (hasMusic && deviceParameters.screenWidthDp >= LARGE_SCREEN_DP) {
                     addContent(
                         Text.Builder(
                             context,
@@ -544,6 +546,8 @@ class MediaTileService : TileService() {
     }
 
     companion object {
+        const val LARGE_SCREEN_DP = 225
+        const val TEXT_WIDTH_FRACTION = .72f
         // Bump whenever the image-id mappings change, or the renderer keeps its cached set and
         // new icons never load.
         private const val RESOURCES_VERSION = "6"

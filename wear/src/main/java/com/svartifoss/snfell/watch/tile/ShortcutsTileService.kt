@@ -157,14 +157,17 @@ class ShortcutsTileService : TileService() {
         val column = Column.Builder()
             .setWidth(dp(shortcutChipWidth(deviceParameters.screenWidthDp)))
             .setHorizontalAlignment(HORIZONTAL_ALIGN_CENTER)
-            .addContent(
-                Text.Builder(context, context.getString(com.svartifoss.snfell.R.string.shortcuts_tile_title))
-                    .setTypography(Typography.TYPOGRAPHY_TITLE3)
-                    .setColor(argb(WatchTheme.ON_SURFACE))
-                    .setMaxLines(1)
-                    .build()
-            )
-            .addContent(Spacer.Builder().setHeight(dp(8f)).build())
+
+        // The heading only fits above two chips on a large screen; on a small one it was cut
+        // off by the glass, and the chips say what the Tile is.
+        if (deviceParameters.screenWidthDp >= LARGE_SCREEN_DP) {
+            column.addContent(Text.Builder(context, context.getString(com.svartifoss.snfell.R.string.shortcuts_tile_title))
+                            .setTypography(Typography.TYPOGRAPHY_TITLE3)
+                            .setColor(argb(WatchTheme.ON_SURFACE))
+                            .setMaxLines(1)
+                            .build())
+                    .addContent(Spacer.Builder().setHeight(dp(8f)).build())
+        }
 
         if (shortcuts.isEmpty()) {
             column.addContent(
@@ -353,6 +356,7 @@ class ShortcutsTileService : TileService() {
     }
 
     companion object {
+        const val LARGE_SCREEN_DP = 225
         private const val RESOURCES_VERSION = "1"
         // Shortcuts change rarely; the Tile re-reads on every render request. A generous freshness
         // interval keeps it from going stale if it stays on screen after an edit on the phone.
