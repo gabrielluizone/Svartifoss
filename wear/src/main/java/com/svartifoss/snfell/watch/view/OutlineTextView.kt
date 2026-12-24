@@ -493,6 +493,9 @@ class OutlineTextView : AppCompatTextView {
      * once the text fits after all (the view grew, or the text got shorter).
      */
     private fun drawMarquee(canvas: Canvas): Boolean {
+        // A frozen scroll would cut a letter at the edge; TextView's own ellipsized line is drawn
+        // instead, as in battery saver.
+        if (marqueePaused) return false
         val line = obtainMarqueeLine() ?: return false
         val left = compoundPaddingLeft.toFloat()
         val right = (width - compoundPaddingRight).toFloat()
