@@ -138,6 +138,10 @@ class RecentTracksTileService : TileService() {
                             .setMaxLines(1)
                             .build())
                     .addContent(Spacer.Builder().setHeight(dp(8f)).build())
+        } else {
+            // The last chip reserves a taller touch target than it draws; matching it above keeps
+            // the first chip's corners on the glass.
+            column.addContent(Spacer.Builder().setHeight(dp(8f)).build())
         }
 
         if (tracks.isEmpty()) {
@@ -236,7 +240,9 @@ class RecentTracksTileService : TileService() {
     }
 
     private fun chipWidth(screenWidthDp: Int): Float =
-            (screenWidthDp * CHIP_WIDTH_FRACTION).coerceIn(MIN_CHIP_WIDTH_DP, MAX_CHIP_WIDTH_DP)
+            (screenWidthDp * if (screenWidthDp >= LARGE_SCREEN_DP) CHIP_WIDTH_FRACTION
+                    else SMALL_SCREEN_CHIP_WIDTH_FRACTION)
+                    .coerceIn(MIN_CHIP_WIDTH_DP, MAX_CHIP_WIDTH_DP)
 
     private fun resourceById(resId: Int): ResourceBuilders.ImageResource =
             ResourceBuilders.ImageResource.Builder()
@@ -247,6 +253,7 @@ class RecentTracksTileService : TileService() {
 
     private companion object {
         const val LARGE_SCREEN_DP = 225
+        const val SMALL_SCREEN_CHIP_WIDTH_FRACTION = .76f
         const val RESOURCES_VERSION = "1"
         /** Refreshed by the state listener when the list changes; this is only the backstop. */
         const val REFRESH_INTERVAL_MS = 15 * 60_000L
@@ -254,7 +261,7 @@ class RecentTracksTileService : TileService() {
         /** The shortcuts Tile's numbers, for the same 192dp round screen. */
         const val MAX_DIRECT_TRACKS = 2
         const val CHIP_WIDTH_FRACTION = 0.82f
-        const val MIN_CHIP_WIDTH_DP = 148f
+        const val MIN_CHIP_WIDTH_DP = 144f
         const val MAX_CHIP_WIDTH_DP = 172f
 
         const val ID_OPEN_APP = "recent_open_app"

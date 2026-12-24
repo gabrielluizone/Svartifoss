@@ -167,6 +167,10 @@ class ShortcutsTileService : TileService() {
                             .setMaxLines(1)
                             .build())
                     .addContent(Spacer.Builder().setHeight(dp(8f)).build())
+        } else {
+            // The last chip reserves a taller touch target than it draws; matching it above keeps
+            // the first chip's corners on the glass.
+            column.addContent(Spacer.Builder().setHeight(dp(8f)).build())
         }
 
         if (shortcuts.isEmpty()) {
@@ -343,7 +347,9 @@ class ShortcutsTileService : TileService() {
 
     /** Keeps full-width chips inside the usable chord of a round display. */
     private fun shortcutChipWidth(screenWidthDp: Int): Float =
-        (screenWidthDp * CHIP_WIDTH_FRACTION).coerceIn(MIN_CHIP_WIDTH_DP, MAX_CHIP_WIDTH_DP)
+        (screenWidthDp * if (screenWidthDp >= LARGE_SCREEN_DP) CHIP_WIDTH_FRACTION
+                    else SMALL_SCREEN_CHIP_WIDTH_FRACTION)
+                    .coerceIn(MIN_CHIP_WIDTH_DP, MAX_CHIP_WIDTH_DP)
 
     private fun resourceById(resId: Int): ResourceBuilders.ImageResource {
         return ResourceBuilders.ImageResource.Builder()
@@ -357,6 +363,7 @@ class ShortcutsTileService : TileService() {
 
     companion object {
         const val LARGE_SCREEN_DP = 225
+        const val SMALL_SCREEN_CHIP_WIDTH_FRACTION = .76f
         private const val RESOURCES_VERSION = "1"
         // Shortcuts change rarely; the Tile re-reads on every render request. A generous freshness
         // interval keeps it from going stale if it stays on screen after an edit on the phone.
@@ -366,7 +373,7 @@ class ShortcutsTileService : TileService() {
         // a 192dp round screen; three or four full Chips do not.
         private const val MAX_DIRECT_SHORTCUTS = 2
         private const val CHIP_WIDTH_FRACTION = 0.82f
-        private const val MIN_CHIP_WIDTH_DP = 148f
+        private const val MIN_CHIP_WIDTH_DP = 144f
         private const val MAX_CHIP_WIDTH_DP = 172f
 
         private const val ID_OPEN_APP = "shortcuts_open_app"
