@@ -1,5 +1,8 @@
 package com.svartifoss.snfell.view
 
+import android.animation.Animator
+import android.animation.AnimatorListenerAdapter
+import android.animation.ValueAnimator
 import android.app.Activity
 import android.app.Application
 import android.content.Context
@@ -16,6 +19,7 @@ import android.view.View
 import android.view.ViewTreeObserver
 import android.view.WindowManager
 import android.view.accessibility.AccessibilityManager
+import android.view.animation.DecelerateInterpolator
 import android.widget.ImageView
 import android.widget.TextView
 import android.widget.Toast
@@ -155,7 +159,8 @@ object Notice : Application.ActivityLifecycleCallbacks {
                 card.countDown(lasts, accent)
             }
         }
-        // A tap beside the button puts it away for somebody who has read it.
+        // A tap beside the button puts it away for somebody who has read it, and so does pulling it
+        // in any direction.
         card.setOnClickListener { dismiss() }
         ViewCompat.setAccessibilityPaneTitle(card, listOfNotNull(said, message.detail).joinToString(". "))
 
@@ -192,17 +197,100 @@ object Notice : Application.ActivityLifecycleCallbacks {
         // The round buttons above the bottom bar make room, or the card would lie on them.
         val lifted = listOf(R.id.fab, R.id.fab_play).mapNotNull { activity.findViewById(it) }
         lifted.forEach { it.animate().translationY(-(card.measuredHeight + margin).toFloat()).setDuration(LIFT_MS) }
+        var rest = params.y
+        val drag = Drag(activity, card, params, lasts) { rest }
+        card.dragListener = drag
         // Stays on that floor when it moves, as it does while a keyboard closes.
         val follow = ViewTreeObserver.OnGlobalLayoutListener {
             val y = floorOf(activity) - margin - card.measuredHeight
-            if (y != params.y) {
-                params.y = y
-                activity.windowManager.updateViewLayout(card, params)
+            if (y != rest) {
+                rest = y
+                // A finger or the way out has it in hand, and puts it back there itself.
+                if (drag.idle) {
+                    params.y = y
+                    move(activity, card, params)
+                }
             }
         }
         decor.viewTreeObserver.addOnGlobalLayoutListener(follow)
         shown = Shown(activity, card, message, lifted, follow)
         main.postDelayed(expire, lasts)
+    }
+
+    /**
+     * Moves the window with the finger, because a view cannot be drawn outside its own window, and
+     * then out of the screen or back to its place.
+     */
+    private class Drag(
+            private val activity: Activity,
+            private val card: View,
+            private val params: WindowManager.LayoutParams,
+            lasts: Long,
+            private val restY: () -> Int
+    ) : NoticeCard.DragListener {
+        private val density = activity.resources.displayMetrics.density
+        private val until = SystemClock.uptimeMillis() + lasts
+        private var animator: ValueAnimator? = null
+        private var held = false
+        val idle get() = !held && animator == null
+
+        override fun onDragStart() {
+            held = true
+            animator?.cancel()
+            // It does not go by itself out of somebody's hand.
+            main.removeCallbacks(expire)
+        }
+
+        override fun onDrag(dx: Float, dy: Float) = place(dx, dy)
+
+        override fun onDragEnd(dx: Float, dy: Float, velocityX: Float, velocityY: Float) {
+            held = false
+            val sideways = dx != 0f
+            val from = if (sideways) dx else dy
+            val way = NoticeDrag.leaves(from, if (sideways) velocityX else velocityY, density)
+            val to = if (way == 0) 0f else way * reach(sideways)
+            animator = ValueAnimator.ofFloat(from, to).apply {
+                duration = LIFT_MS
+                interpolator = DecelerateInterpolator()
+                addUpdateListener {
+                    val at = it.animatedValue as Float
+                    if (sideways) place(at, 0f) else place(0f, at)
+                }
+                addListener(object : AnimatorListenerAdapter() {
+                    private var stopped = false
+
+                    override fun onAnimationCancel(animation: Animator) {
+                        stopped = true
+                    }
+
+                    override fun onAnimationEnd(animation: Animator) {
+                        animator = null
+                        if (stopped || shown?.card !== card) return
+                        if (way != 0) dismiss(animate = false)
+                        else main.postDelayed(expire, (until - SystemClock.uptimeMillis()).coerceAtLeast(AFTER_DRAG_MS))
+                    }
+                })
+                start()
+            }
+        }
+
+        private fun place(dx: Float, dy: Float) {
+            if (shown?.card !== card) return
+            params.x = dx.toInt()
+            params.y = restY() + dy.toInt()
+            params.alpha = NoticeDrag.alpha(if (dx != 0f) dx else dy, reach(dx != 0f))
+            move(activity, card, params)
+        }
+
+        /** How far it goes before it is out of sight. */
+        private fun reach(sideways: Boolean): Float =
+                if (sideways) card.width.toFloat() else 2f * card.height
+    }
+
+    private fun move(activity: Activity, card: View, params: WindowManager.LayoutParams) = try {
+        activity.windowManager.updateViewLayout(card, params)
+    } catch (e: RuntimeException) {
+        Timber.w(e, "A notice was already gone")
     }
 
     /** Where a notice may reach down to: the top of the bottom bar, or else of the keyboard or the
@@ -283,5 +371,6 @@ object Notice : Application.ActivityLifecycleCallbacks {
     private const val WAIT_FOR_SCREEN_MS = 1_500L
     private const val TOO_OLD_MS = 6_000L
     private const val LIFT_MS = 180L
+    private const val AFTER_DRAG_MS = 1_500L
     private const val MAX_WIDTH_DP = 560
 }

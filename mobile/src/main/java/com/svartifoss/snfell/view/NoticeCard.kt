@@ -7,10 +7,14 @@ import android.graphics.RectF
 import android.graphics.drawable.GradientDrawable
 import android.os.SystemClock
 import android.util.AttributeSet
+import android.view.MotionEvent
+import android.view.VelocityTracker
 import android.view.View
+import android.view.ViewConfiguration
 import android.widget.LinearLayout
 import androidx.core.content.ContextCompat
 import com.svartifoss.snfell.R
+import kotlin.math.abs
 
 /**
  * The wide pill of a [Notice]. When there is something to undo, a ring around the picture runs out
@@ -28,6 +32,22 @@ class NoticeCard @JvmOverloads constructor(
         strokeWidth = RING_WIDTH_DP * density
     }
     private val circle = RectF()
+
+    /** Told how far a finger has pulled the notice, and then how it was let go. */
+    interface DragListener {
+        fun onDragStart()
+        fun onDrag(dx: Float, dy: Float)
+        fun onDragEnd(dx: Float, dy: Float, velocityX: Float, velocityY: Float)
+    }
+
+    var dragListener: DragListener? = null
+
+    private val slop = ViewConfiguration.get(context).scaledTouchSlop
+    private var velocity: VelocityTracker? = null
+    private var downX = 0f
+    private var downY = 0f
+    private var dragging = false
+    private var sideways = false
     private var color = 0
     private var startedAt = 0L
     private var lasts = 0L
@@ -48,6 +68,64 @@ class NoticeCard @JvmOverloads constructor(
         lasts = durationMs
         this.color = color
         invalidate()
+    }
+
+    // Read on the screen and not in the card, because the card moves under the finger.
+    override fun onInterceptTouchEvent(event: MotionEvent): Boolean = follow(event)
+
+    override fun onTouchEvent(event: MotionEvent): Boolean {
+        val was = dragging
+        // A finger that dragged is not a tap, so the click never hears about it.
+        if (follow(event) || was) return true
+        return super.onTouchEvent(event)
+    }
+
+    /** True while the finger is pulling the notice. */
+    private fun follow(event: MotionEvent): Boolean {
+        if (event.actionMasked == MotionEvent.ACTION_DOWN) {
+            downX = event.rawX
+            downY = event.rawY
+            dragging = false
+            velocity?.recycle()
+            velocity = VelocityTracker.obtain()
+        }
+        val dx = event.rawX - downX
+        val dy = event.rawY - downY
+        // The tracker reads the event's own coordinates, which move with the card.
+        velocity?.let {
+            val still = MotionEvent.obtain(event)
+            still.setLocation(event.rawX, event.rawY)
+            it.addMovement(still)
+            still.recycle()
+        }
+        when (event.actionMasked) {
+            MotionEvent.ACTION_MOVE -> {
+                if (!dragging && maxOf(abs(dx), abs(dy)) > slop) {
+                    dragging = true
+                    sideways = abs(dx) >= abs(dy)
+                    // The button under the finger lets go, or it would still be pressed.
+                    cancelPendingInputEvents()
+                    isPressed = false
+                    dragListener?.onDragStart()
+                }
+                if (dragging) dragListener?.onDrag(if (sideways) dx else 0f, if (sideways) 0f else dy)
+            }
+            MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> {
+                val tracker = velocity
+                velocity = null
+                if (dragging) {
+                    dragging = false
+                    tracker?.computeCurrentVelocity(1000)
+                    val cancelled = event.actionMasked == MotionEvent.ACTION_CANCEL
+                    dragListener?.onDragEnd(
+                            if (sideways && !cancelled) dx else 0f, if (sideways || cancelled) 0f else dy,
+                            if (sideways && !cancelled) tracker?.xVelocity ?: 0f else 0f,
+                            if (sideways || cancelled) 0f else tracker?.yVelocity ?: 0f)
+                }
+                tracker?.recycle()
+            }
+        }
+        return dragging
     }
 
     override fun dispatchDraw(canvas: Canvas) {
