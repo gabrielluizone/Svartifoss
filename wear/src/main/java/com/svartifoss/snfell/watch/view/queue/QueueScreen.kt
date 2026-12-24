@@ -17,6 +17,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -53,6 +54,7 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -105,7 +107,10 @@ import com.svartifoss.snfell.watch.view.compose.CurvedScrollIndicator
 import com.svartifoss.snfell.watch.view.compose.EqualizerBars
 import com.svartifoss.snfell.watch.view.compose.LoadingBars
 import com.svartifoss.snfell.watch.view.compose.SuperellipseShape
+import com.svartifoss.snfell.watch.view.compose.fitRoundScreen
+import com.svartifoss.snfell.watch.view.compose.roundListScalingParams
 import com.svartifoss.snfell.watch.view.compose.trackMarquee
+import com.svartifoss.snfell.watch.view.RoundListFit
 import com.svartifoss.snfell.watch.view.panel.PanelBackdropLayer
 import com.svartifoss.snfell.watch.view.panel.ScreenBackdrop
 import kotlinx.coroutines.Dispatchers
@@ -501,6 +506,15 @@ private data class QueueOutlineShape(val outline: QueueRowOutline) : Shape {
             }
 }
 
+/** The corner of a row outline that reaches furthest towards the glass, for [fitRoundScreen]. */
+private fun QueueRowOutline.fitCorner(): Dp = when (this) {
+    is QueueRowOutline.Rounded -> minOf(topLeft, topRight, bottomRight, bottomLeft).dp
+    is QueueRowOutline.Hexagon -> pointDp.dp
+}
+
+/** The Route style's row corner, for the line to follow [fitRoundScreen]'s own fit. */
+private val ROUTE_CORNER = 20.dp
+
 /** A cover's cut ([CoverCorners]) as a Compose [Shape], each corner a fraction of the cover. */
 private data class CoverCornersShape(val corners: CoverCorners) : Shape {
     override fun createOutline(size: Size, layoutDirection: LayoutDirection, density: Density): Outline {
@@ -816,6 +830,7 @@ private fun QueueList(
                     verticalArrangement = Arrangement.spacedBy(appearance.spacingDp.dp),
                     // Same fix as MenuScreen: the old overload (no rotary param) is a deprecated
                     // compatibility shim whose legacy touch path is why swipes weren't scrolling.
+                    scalingParams = roundListScalingParams(),
                     rotaryScrollableBehavior = RotaryScrollableDefaults.behavior(scrollableState = listState)
             ) {
                 item {
@@ -882,9 +897,11 @@ private fun QueueHeader(
         marquee: Boolean
 ) {
     Column(
-            modifier = Modifier.fillMaxWidth().padding(bottom = 6.dp),
+            modifier = Modifier.fillMaxWidth().padding(start = 14.dp, end = 14.dp, bottom = 6.dp),
             horizontalAlignment = Alignment.CenterHorizontally
     ) {
+        // At a larger font a scrolling line would cut mid-word; two lines show more.
+        val largeFont = LocalDensity.current.fontScale > 1f
         if (!title.isNullOrBlank()) {
             Text(
                     text = title,
@@ -892,12 +909,12 @@ private fun QueueHeader(
                     style = LocalWatchTrackTextStyles.current.title,
                     fontSize = QueueRowLayout.HEADER_TITLE_SP.sp,
                     textAlign = TextAlign.Center,
-                    maxLines = 1,
+                    maxLines = if (largeFont) 2 else 1,
                     overflow = TextOverflow.Ellipsis,
                     // Scrolls only when it overflows, and its ends dissolve only while it moves,
                     // so a title at rest keeps every glyph sharp (see trackMarquee).
                     modifier = Modifier.fillMaxWidth().then(
-                            if (marquee) Modifier.trackMarquee() else Modifier)
+                            if (marquee && !largeFont) Modifier.trackMarquee() else Modifier)
             )
         }
         if (!artist.isNullOrBlank()) {
@@ -907,7 +924,7 @@ private fun QueueHeader(
                     style = LocalWatchTrackTextStyles.current.artist,
                     fontSize = QueueRowLayout.HEADER_ARTIST_SP.sp,
                     textAlign = TextAlign.Center,
-                    maxLines = 1,
+                    maxLines = if (largeFont) 2 else 1,
                     overflow = TextOverflow.Ellipsis
             )
         }
@@ -989,6 +1006,7 @@ private fun QueueRow(
     Row(
             modifier = Modifier
                     .fillMaxWidth()
+                    .fitRoundScreen(appearance.outline.fitCorner())
                     .then(if (rowAlpha < 1f) Modifier.alpha(rowAlpha) else Modifier)
                     .background(background, shape)
                     .then(
@@ -1039,7 +1057,7 @@ private fun QueueRow(
                     // than left to the content. A row whose track has no artist collapses to one
                     // line, so content-driven heights made the list ragged next to the quick
                     // panel's pills; each style still keeps its own rhythm via its padding.
-                    .height(metrics.height)
+                    .heightIn(min = metrics.height)
                     // A row leading with a cover insets it evenly top, bottom and left, so the
                     // artwork sits in a frame instead of being pushed inwards by a text keyline it
                     // does not need. Text-only rows keep the wider inset the outline asks for.
@@ -1049,7 +1067,9 @@ private fun QueueRow(
                             } else {
                                 metrics.textInset
                             },
-                            end = metrics.textInset),
+                            end = metrics.textInset,
+                            top = 3.dp,
+                            bottom = 3.dp),
             verticalAlignment = Alignment.CenterVertically
     ) {
         if (routeColors != null) {
@@ -1076,20 +1096,23 @@ private fun QueueRow(
                 Spacer(Modifier.width(10.dp))
             }
         }
+        // A larger font wraps instead of being cut; the playing row then stops scrolling.
+        val largeFont = LocalDensity.current.fontScale > 1f
+        val scrolls = item.isPlaying && marquee && !largeFont
         Column(Modifier.weight(1f)) {
             Text(
                     text = item.title,
                     color = onRow,
                     style = LocalWatchTrackTextStyles.current.title,
                     fontSize = QueueRowLayout.TITLE_SP.sp,
-                    maxLines = 1,
+                    maxLines = if (scrolls) 1 else 2,
                     overflow = TextOverflow.Ellipsis,
                     // Only the now-playing row scrolls its long title, and only while the list
                     // itself is at rest ([marquee]). A marquee on every row (or during a scroll)
                     // made scrolling visibly stutter when the old marquee re-laid the list out
                     // each frame; trackMarquee only redraws, but there is still no reason to
                     // animate rows nobody is reading.
-                    modifier = if (item.isPlaying && marquee) Modifier.trackMarquee() else Modifier
+                    modifier = if (scrolls) Modifier.trackMarquee() else Modifier
             )
             if (!item.subtitle.isNullOrBlank()) {
                 Text(
@@ -1097,7 +1120,7 @@ private fun QueueRow(
                         color = onRow.copy(alpha = SUBTITLE_ALPHA),
                         style = LocalWatchTrackTextStyles.current.artist,
                         fontSize = QueueRowLayout.SUBTITLE_SP.sp,
-                        maxLines = 1,
+                        maxLines = if (largeFont) 2 else 1,
                         overflow = TextOverflow.Ellipsis
                 )
             }
@@ -1219,6 +1242,7 @@ private fun QueueRouteLine(
         stationX: Dp,
         colors: QueueRouteColors
 ) {
+    val round = LocalConfiguration.current.isScreenRound
     Canvas(Modifier.fillMaxSize()) {
         val info = listState.layoutInfo
         val width = info.viewportSize.width.toFloat()
@@ -1231,9 +1255,22 @@ private fun QueueRouteLine(
             if (index !in 0 until itemCount) {
                 null
             } else {
+                var offset = row.offset.toFloat()
+                var scale = row.scale
+                var alpha = row.alpha
+                if (round) {
+                    // The rows fit themselves to the circle (see fitRoundScreen), so the line
+                    // asks the same question of the same row.
+                    val top = height / 2 + offset - row.size / 2f
+                    val fit = RoundListFit.of(top, row.size.toFloat(), itemWidth,
+                            ROUTE_CORNER.toPx(), width, RoundListFit.CONTENT_INSET_DP.dp.toPx())
+                    val centre = top + row.size * (fit.pivotY + (.5f - fit.pivotY) * fit.scale)
+                    offset = centre - height / 2
+                    scale = fit.scale
+                    alpha = fit.alpha
+                }
                 QueueShape.station(
-                        index, width, height, itemWidth, stationInRow,
-                        row.offset.toFloat(), row.scale, row.alpha)
+                        index, width, height, itemWidth, stationInRow, offset, scale, alpha)
             }
         }
         val stroke = QueueShape.ROUTE_LINE_DP.dp.toPx()
@@ -1303,7 +1340,7 @@ private fun QueueHistoryCaption(accentColor: Color) {
                 fontWeight = FontWeight.Bold,
                 fontSize = 13.sp,
                 textAlign = TextAlign.Center,
-                maxLines = 1,
+                maxLines = 2,
                 overflow = TextOverflow.Ellipsis
         )
         Text(
@@ -1312,7 +1349,7 @@ private fun QueueHistoryCaption(accentColor: Color) {
                 fontFamily = LocalWatchUiFontFamily.current,
                 fontSize = 11.sp,
                 textAlign = TextAlign.Center,
-                maxLines = 2,
+                maxLines = 3,
                 overflow = TextOverflow.Ellipsis
         )
     }
@@ -1349,6 +1386,7 @@ private fun LoadMoreRow(
     Box(
             modifier = Modifier
                     .fillMaxWidth()
+                    .fitRoundScreen(appearance.outline.fitCorner())
                     .background(background, shape)
                     .then(
                             if (border != null) {
@@ -1361,8 +1399,8 @@ private fun LoadMoreRow(
                     // Taps are swallowed while a request is already in flight, so an impatient
                     // double tap cannot queue up two pages.
                     .clickable(enabled = !loading) { onClick() }
-                    .height(metrics.height)
-                    .padding(horizontal = metrics.textInset),
+                    .heightIn(min = metrics.height)
+                    .padding(horizontal = metrics.textInset, vertical = 3.dp),
             contentAlignment = Alignment.Center
     ) {
         val onRow = Color(skin.onColor)
@@ -1379,7 +1417,7 @@ private fun LoadMoreRow(
                     fontWeight = FontWeight.Bold,
                     fontSize = 14.sp,
                     textAlign = TextAlign.Center,
-                    maxLines = 1,
+                    maxLines = 2,
                     overflow = TextOverflow.Ellipsis
             )
         }
