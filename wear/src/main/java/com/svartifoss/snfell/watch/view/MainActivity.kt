@@ -6228,6 +6228,7 @@ class MainActivity : WearCompanionWatchActivity(),
                 if (app != null) getString(R.string.refused_skip_app, app) else getString(R.string.refused_skip)
             TransportRefusal.SEEK ->
                 if (app != null) getString(R.string.refused_seek_app, app) else getString(R.string.refused_seek)
+            TransportRefusal.AUDIO_OUTPUT -> getString(R.string.refused_audio_output)
         }
         startActivity(Intent(this, androidx.wear.activity.ConfirmationActivity::class.java)
                 .putExtra(androidx.wear.activity.ConfirmationActivity.EXTRA_ANIMATION_TYPE,
@@ -6239,6 +6240,10 @@ class MainActivity : WearCompanionWatchActivity(),
     }
 
     private val openPhoneAudioOutputListener = Observer<Unit?> {
+        if (viewModel.musicState.value?.data?.audioOutputs == true) {
+            startMenu(showCustomList = true, customListId = CustomLists.AUDIO_OUTPUTS)
+            return@Observer
+        }
         PhoneAudioOutput.open(this) {
             // The switcher is on the phone, so the wrist says where to look - the same
             // confirmation a streaming shortcut opened on the phone shows.

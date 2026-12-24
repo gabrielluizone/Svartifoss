@@ -1,5 +1,6 @@
 package com.svartifoss.snfell.view.settings
 
+import androidx.activity.result.IntentSenderRequest
 import android.Manifest
 import android.content.ActivityNotFoundException
 import android.content.ComponentName
@@ -30,6 +31,7 @@ import androidx.preference.PreferenceCategory
 import com.svartifoss.snfell.NotificationService
 import android.content.pm.ApplicationInfo
 import com.svartifoss.snfell.R
+import com.svartifoss.snfell.music.WatchAudioAccess
 import com.svartifoss.snfell.setup.MusicAppsCheckActivity
 import com.svartifoss.snfell.setup.SetupCheckActivity
 import com.svartifoss.snfell.common.CommPaths
@@ -94,6 +96,9 @@ class MiscSettingsFragment : PreferenceFragmentCompatEx() {
     companion object {
         private const val PREF_DEV_MODE = "developer_mode_enabled"
         private const val DEV_CLICKS_REQUIRED = 7
+
+        /** The system hands the audio access over just after it says the watch is linked. */
+        private const val ACCESS_SETTLE_MS = 600L
 
         const val SECTION_GENERAL = "general"
         const val SECTION_WATCH = "watch"
@@ -391,6 +396,70 @@ class MiscSettingsFragment : PreferenceFragmentCompatEx() {
                 })
     }
 
+    private fun refreshWatchAudioOutput() {
+        val context = context ?: return
+        findPreference<Preference>("watch_audio_output")?.setSummary(
+                if (WatchAudioAccess.isOn(context)) R.string.setting_watch_audio_output_on
+                else R.string.setting_watch_audio_output_off)
+    }
+
+    private val watchLinkLauncher = registerForActivityResult(
+            ActivityResultContracts.StartIntentSenderForResult()) { refreshWatchAudioOutput() }
+
+    private fun changeWatchAudioOutput() {
+        if (Build.VERSION.SDK_INT < 35) return
+        val activity = activity ?: return
+        when {
+            WatchAudioAccess.isOn(activity) -> {
+                WatchAudioAccess.giveBack(activity)
+                Notice.info(activity, R.string.setting_watch_audio_output_removed)
+                refreshWatchAudioOutput()
+            }
+            // Linked, with the access itself switched off in the system's settings.
+            WatchAudioAccess.linked(activity) -> try {
+                startActivity(WatchAudioAccess.settings(activity))
+            } catch (_: ActivityNotFoundException) {
+                Notice.error(activity, R.string.setting_notification_access_unavailable)
+            }
+            else -> pairedDevicesLauncher.launch(WatchAudioAccess.PERMISSION)
+        }
+    }
+
+    /** Without the permission Android's own window still finds a watch that is not paired yet. */
+    private val pairedDevicesLauncher = registerForActivityResult(
+            ActivityResultContracts.RequestPermission()) {
+        val activity = activity ?: return@registerForActivityResult
+        val paired = WatchAudioAccess.paired(activity)
+        if (paired.size <= 1) {
+            linkWatch(paired.firstOrNull()?.address)
+        } else {
+            AlertDialog.Builder(activity)
+                    .setTitle(R.string.setting_watch_audio_output_which)
+                    .setItems(paired.map { it.name }.toTypedArray()) { _, which ->
+                        linkWatch(paired[which].address)
+                    }
+                    .setNegativeButton(android.R.string.cancel, null)
+                    .show()
+                    .applyLyraDialogStyling()
+        }
+    }
+
+    private fun linkWatch(address: String?) {
+        if (Build.VERSION.SDK_INT < 35) return
+        val activity = activity ?: return
+        WatchAudioAccess.ask(activity, address,
+                    launch = { watchLinkLauncher.launch(IntentSenderRequest.Builder(it).build()) },
+                    onDone = { given ->
+                        view?.postDelayed({
+                            refreshWatchAudioOutput()
+                            context?.let {
+                                if (given) Notice.done(it, R.string.setting_watch_audio_output_given)
+                                else Notice.info(it, R.string.setting_watch_audio_output_refused)
+                            }
+                        }, ACCESS_SETTLE_MS)
+                    })
+    }
+
     private fun openAppDetailsSettings() {
         try {
             startActivity(Intent(
@@ -428,6 +497,12 @@ class MiscSettingsFragment : PreferenceFragmentCompatEx() {
                 true
             }
         refreshQueueArtworkSummary()
+
+        findPreference<Preference>("watch_audio_output")?.let { row ->
+            row.isVisible = WatchAudioAccess.offered(requireContext())
+            row.setOnPreferenceClickListener { changeWatchAudioOutput(); true }
+        }
+        refreshWatchAudioOutput()
 
         findPreference<Preference>("notification_access")?.onPreferenceClickListener =
             Preference.OnPreferenceClickListener {
@@ -1234,6 +1309,7 @@ class MiscSettingsFragment : PreferenceFragmentCompatEx() {
     override fun onResume() {
         super.onResume()
         refreshAppsSection()
+        refreshWatchAudioOutput()
         refreshCommunityThemeAccountSummary()
     }
 

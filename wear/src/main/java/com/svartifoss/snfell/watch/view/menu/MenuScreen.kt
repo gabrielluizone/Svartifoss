@@ -301,7 +301,8 @@ private fun MenuListLayer(
                                 CustomEntryRow(
                                         item = item,
                                         coverStyle = coverStyle,
-                                        appIcon = content.list.listId == CustomLists.OPEN_PLAYERS,
+                                        appIcon = content.list.listId == CustomLists.OPEN_PLAYERS ||
+                                                content.list.listId == CustomLists.AUDIO_OUTPUTS,
                                         onClick = if (alwaysPickCenter) onCenterConfirm
                                                   else { { onEntryClick(content.list.listId, item.listItem.entryId) } },
                                         onLongClick = if (deletable || queueable ||
@@ -382,6 +383,7 @@ private val MenuHeader.iconRes: Int
         MenuHeader.SEARCH_HISTORY, MenuHeader.RECENTLY_PLAYED -> R.drawable.ic_history
         MenuHeader.LIBRARY -> R.drawable.ic_album
         MenuHeader.OPEN_PLAYERS -> com.svartifoss.snfell.common.R.drawable.action_switch_player
+        MenuHeader.AUDIO_OUTPUTS -> com.svartifoss.snfell.common.R.drawable.action_audio_output
         MenuHeader.UP_NEXT -> R.drawable.ic_queue_music
     }
 
@@ -393,6 +395,7 @@ private val MenuHeader.titleRes: Int
         MenuHeader.SEARCH_HISTORY -> R.string.menu_header_search_history
         MenuHeader.LIBRARY -> R.string.menu_header_library
         MenuHeader.OPEN_PLAYERS -> R.string.menu_header_open_players
+        MenuHeader.AUDIO_OUTPUTS -> R.string.menu_header_audio_outputs
         MenuHeader.UP_NEXT -> R.string.quick_action_up_next
         MenuHeader.RECENTLY_PLAYED -> R.string.queue_history_fallback
     }

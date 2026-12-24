@@ -20,6 +20,14 @@
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.INTERNET" />
+    <!-- The phone's audio output from the watch (music/PhoneAudioOutputs.kt). Android 15 gives the
+         second one only to the app of a watch the person links in the window the first one opens. -->
+    <uses-permission android:name="android.permission.REQUEST_COMPANION_PROFILE_WATCH" />
+    <!-- To ask for the watch by its address: that window does not find one already paired. -->
+    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+    <uses-permission android:name="android.permission.MEDIA_ROUTING_CONTROL"
+        tools:ignore="ProtectedPermissions" />
+    <uses-feature android:name="android.software.companion_device_setup" android:required="false" />
     <!-- REQUEST_INSTALL_PACKAGES (for the in-app self-updater) is declared only by the `github`
          flavor - see src/github/AndroidManifest.xml. The Play build must not carry it. -->
 

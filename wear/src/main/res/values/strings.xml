@@ -99,6 +99,8 @@
     <string name="menu_header_search_results">Search results</string>
     <string name="menu_header_search_history">Recent searches</string>
     <string name="menu_header_open_players">Switch player</string>
+    <string name="menu_header_audio_outputs">Audio output</string>
+    <string name="refused_audio_output">The sound stayed where it was</string>
     <string name="open_players_no_answer">No answer from the phone. Is it nearby, with Svartifoss up to date?</string>
     <string name="menu_header_library">Library</string>
 

@@ -15,6 +15,7 @@ import android.content.pm.ServiceInfo
 import android.database.ContentObserver
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
+import android.graphics.Color
 import android.media.MediaMetadata
 import android.media.session.MediaController
 import android.media.session.MediaSession
@@ -112,6 +113,7 @@ import com.svartifoss.snfell.proto.PlaybackSync
 import com.svartifoss.snfell.proto.ShortcutPlayMode
 import com.svartifoss.snfell.proto.TrackMetadata
 import com.svartifoss.snfell.proto.WatchActions
+import androidx.core.content.ContextCompat
 import com.google.protobuf.ByteString
 import com.svartifoss.snfell.update.UpdateGateway
 import com.svartifoss.snfell.util.launchWithPlayServicesErrorHandling
@@ -1267,6 +1269,7 @@ class MusicService : LifecycleService(), MessageClient.OnMessageReceivedListener
         // here rather than through the force-stop branch, and gets the same guarantee: nothing this
         // service posted is left in the shade once it is gone.
         notificationLifetime.stop()
+        audioOutputs.close()
 
         try {
             messageClient.removeListener(this)
@@ -2251,6 +2254,7 @@ class MusicService : LifecycleService(), MessageClient.OnMessageReceivedListener
                     if (maxVolume > 0) currentVolume.toFloat() / maxVolume else 0f
 
             musicStateBuilder.audioBlock = phoneAudioBlock(info).code
+            musicStateBuilder.audioOutputs = PhoneAudioOutputs.allowed(this)
 
             val choice = TrackButtonChoices.read(preferences.getStringSet(
                     TrackButtonChoices.PREFERENCE_KEY, null).orEmpty())[mediaController.packageName]
@@ -3417,6 +3421,7 @@ class MusicService : LifecycleService(), MessageClient.OnMessageReceivedListener
                 playFromSearch(customListItemAction.entryId)
             }
             CustomLists.OPEN_PLAYERS -> onOpenPlayerSelected(customListItemAction.entryId)
+            CustomLists.AUDIO_OUTPUTS -> onAudioOutputSelected(customListItemAction.entryId, sourceNode)
             CustomLists.LIBRARY -> {
                 lifecycleScope.launchWithPlayServicesErrorHandling(this) {
                     onLibraryEntrySelected(customListItemAction.entryId)
@@ -4918,10 +4923,62 @@ class MusicService : LifecycleService(), MessageClient.OnMessageReceivedListener
                 .await()
     }
 
-    private fun openPlayerList(entries: List<CustomList.ListEntry>): CustomList =
+    private val audioOutputs by lazy { PhoneAudioOutputs(this, lifecycleScope) }
+
+    /** The app whose sound would move: the one the watch controls, playing or not. */
+    private fun audioOutputApp(): String? =
+            (currentMediaController ?: mediaSessionProvider.openSessions().firstOrNull())?.packageName
+
+    /** Answers the menu of the watch at [node], which asked where the phone's sound can go. */
+    private suspend fun answerAudioOutputs(node: String) {
+        val found = audioOutputApp()?.let { audioOutputs.of(it) }.orEmpty()
+        Timber.d("Audio outputs: %s", found)
+        val entries = found.map { output ->
+            val icon = ContextCompat.getDrawable(this, when (output.kind) {
+                AudioOutput.Kind.PHONE -> R.drawable.ic_phone
+                AudioOutput.Kind.HEADPHONES -> R.drawable.ic_headphones
+                AudioOutput.Kind.SPEAKER -> R.drawable.ic_volume_up
+            })?.mutate()?.apply { setTint(Color.WHITE) }
+            CustomList.ListEntry.newBuilder()
+                    .setEntryId(output.id)
+                    .setEntryTitle(output.name)
+                    .apply {
+                        if (output.selected) entrySubtitle = getString(R.string.audio_output_in_use)
+                        icon?.let { rasterizeSourceIcon(it, PLAYER_ICON_PX) }?.let {
+                            entryIconPng = ByteString.copyFrom(it)
+                            entryIconTintable = true
+                        }
+                    }
+                    .build()
+        }.ifEmpty { listOf(messageEntry(getString(R.string.error_no_audio_outputs))) }
+        Wearable.getMessageClient(applicationContext)
+                .sendMessage(node, CommPaths.MESSAGE_OPEN_PLAYERS_LIST,
+                        listMessage(CustomLists.AUDIO_OUTPUTS, entries).toByteArray())
+                .await()
+    }
+
+    private fun onAudioOutputSelected(id: String, node: String?) {
+        val app = audioOutputApp() ?: return
+        lifecycleScope.launchWithPlayServicesErrorHandling(this) {
+            val moved = audioOutputs.moveTo(app, id)
+            Timber.d("Moving the sound of %s: %s", app, moved)
+            // Said on the watch, whose menu closed with the pick and has nothing else to show it.
+            if (!moved) node?.let {
+                Wearable.getMessageClient(applicationContext)
+                        .sendMessage(it, CommPaths.MESSAGE_ACTION_REFUSED,
+                                byteArrayOf(TransportRefusal.AUDIO_OUTPUT.code.toByte()))
+                        .await()
+            }
+        }
+    }
+
+    private fun openPlayerList(entries: List<CustomList.ListEntry>) =
+            listMessage(CustomLists.OPEN_PLAYERS, entries)
+
+    private fun listMessage(listId: String, entries: List<CustomList.ListEntry>): CustomList =
             CustomList.newBuilder()
                     .addAllActions(entries)
-                    .setListId(CustomLists.OPEN_PLAYERS)
+                    .setListId(listId)
                     .setListTimestamp(System.currentTimeMillis())
                     .build()
 
@@ -5307,6 +5364,11 @@ class MusicService : LifecycleService(), MessageClient.OnMessageReceivedListener
             CommPaths.MESSAGE_OPEN_PLAYERS -> {
                 lifecycleScope.launchWithPlayServicesErrorHandling(this) {
                     answerOpenPlayers(event.sourceNodeId)
+                }
+            }
+            CommPaths.MESSAGE_AUDIO_OUTPUTS -> {
+                lifecycleScope.launchWithPlayServicesErrorHandling(this) {
+                    answerAudioOutputs(event.sourceNodeId)
                 }
             }
             CommPaths.MESSAGE_PLAY_FROM_SEARCH -> {

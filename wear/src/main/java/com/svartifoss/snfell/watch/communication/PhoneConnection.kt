@@ -170,8 +170,9 @@ class PhoneConnection @Inject constructor(@ApplicationContext private val contex
      */
     val menuList = MutableLiveData<CustomListWithBitmaps?>()
 
-    /** The phone's answer to [requestOpenPlayers], or null until the latest request has one. */
-    val openPlayers = MutableLiveData<CustomListWithBitmaps?>()
+    /** The phone's answer to [requestList], or null until the latest request has one. */
+    val askedList = MutableLiveData<CustomListWithBitmaps?>()
+    private var askedListId = CustomLists.OPEN_PLAYERS
 
     /**
      * Incoming phone notifications.
@@ -708,10 +709,12 @@ class PhoneConnection @Inject constructor(@ApplicationContext private val contex
         sendToPhone(CommPaths.MESSAGE_REQUEST_SLEEP_TIMER)
     }
 
-    /** Asks for the players open on the phone; the answer lands in [openPlayers]. */
-    suspend fun requestOpenPlayers() {
-        openPlayers.value = null
-        sendToPhone(CommPaths.MESSAGE_OPEN_PLAYERS)
+    /** Asks for the open players or for the audio outputs; the answer lands in [askedList]. */
+    suspend fun requestList(listId: String) {
+        askedListId = listId
+        askedList.value = null
+        sendToPhone(if (listId == CustomLists.AUDIO_OUTPUTS) CommPaths.MESSAGE_AUDIO_OUTPUTS
+                else CommPaths.MESSAGE_OPEN_PLAYERS)
     }
 
     /** [name] is one of "like"/"shuffle"/"repeat" - see MusicService.onMessageReceived on the phone. */
@@ -1636,10 +1639,10 @@ class PhoneConnection @Inject constructor(@ApplicationContext private val contex
         sendToPhone(CommPaths.MESSAGE_REQUEST_SHORTCUT_TRACKS, request.toByteArray())
     }
 
-    private fun showOpenPlayers(payload: ByteArray) {
+    private fun showAskedList(payload: ByteArray) {
         scope?.launch {
             try {
-                openPlayers.value = withContext(Dispatchers.Default) {
+                val answer = withContext(Dispatchers.Default) {
                     val list = CustomList.parseFrom(payload)
                     CustomListWithBitmaps(
                             list.listTimestamp,
@@ -1649,11 +1652,13 @@ class PhoneConnection @Inject constructor(@ApplicationContext private val contex
                                 CustomListItemWithIcon(entry, icon?.let { decodeFromPhone(it.toByteArray()) })
                             })
                 }
+                // A late answer to the other question would replace the list being waited for.
+                if (answer.listId == askedListId) askedList.value = answer
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
                 // A phone build that disagrees about the schema: the menu says it got no answer.
-                Timber.w(e, "Could not read the open players")
+                Timber.w(e, "Could not read the list")
             }
         }
     }
@@ -1678,7 +1683,7 @@ class PhoneConnection @Inject constructor(@ApplicationContext private val contex
                 Timber.w(e, "Could not parse the shortcut's songs")
             }
 
-            CommPaths.MESSAGE_OPEN_PLAYERS_LIST -> showOpenPlayers(event.data)
+            CommPaths.MESSAGE_OPEN_PLAYERS_LIST -> showAskedList(event.data)
 
             CommPaths.MESSAGE_TRACK_METADATA -> try {
                 trackMetadata.postValue(TrackMetadata.parseFrom(event.data))

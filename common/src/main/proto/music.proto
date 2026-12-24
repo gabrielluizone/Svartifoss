@@ -94,6 +94,10 @@ message MusicState {
   // 0 (and absent, from an older phone) leaves them changing tracks. See TrackButtonJump.
   optional int32 trackBackSeconds = 25 [default = 0];
   optional int32 trackForwardSeconds = 26 [default = 0];
+
+  // The phone can list its audio outputs and change to one of them, so the watch shows them itself
+  // instead of opening the switcher on the phone (Android 15, with the access given in Settings).
+  optional bool audioOutputs = 27 [default = false];
 }
 
 message MediaAction {

@@ -21,7 +21,10 @@ import kotlin.math.abs
 enum class TransportRefusal(val code: Int) {
     SKIP_NEXT(1),
     SKIP_PREVIOUS(2),
-    SEEK(3);
+    SEEK(3),
+
+    /** The sound could not be moved to the output picked on the watch. */
+    AUDIO_OUTPUT(4);
 
     companion object {
         /** How long the phone waits for a skip or seek to show before calling it refused - long

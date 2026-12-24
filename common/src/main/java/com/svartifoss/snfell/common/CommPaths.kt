@@ -176,6 +176,10 @@ interface CommPaths {
          * opened from has just asked for the queue too. Two lists on one path replace each other.
          */
         const val MESSAGE_OPEN_PLAYERS_LIST = "/Messages/OpenPlayersList"
+
+        /** Watch -> phone: where the phone's sound can go. No payload; answered on
+         *  [MESSAGE_OPEN_PLAYERS_LIST] with a list of [CustomLists.AUDIO_OUTPUTS]. */
+        const val MESSAGE_AUDIO_OUTPUTS = "/Messages/AudioOutputs"
         const val MESSAGE_PLAY_FROM_SEARCH = "/Messages/PlayFromSearch"
 
         /**

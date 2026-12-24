@@ -6,6 +6,7 @@ import androidx.annotation.XmlRes
 import androidx.preference.PreferenceDataStore
 import androidx.preference.PreferenceManager
 import com.svartifoss.snfell.R
+import com.svartifoss.snfell.music.WatchAudioAccess
 import com.svartifoss.snfell.update.UpdateGateway
 import com.svartifoss.snfell.view.watchface.WatchFacePrefsFragment
 import java.text.Normalizer
@@ -108,6 +109,8 @@ object SettingsSearchIndex {
                                     .takeIf { it.isNotEmpty() && it !in EXCLUDED_CATEGORIES }
                                     ?.let { SettingsCatalog.sectionForCategory(sections, it) }
                             categoryDepth = parser.depth
+                        } else if (key == "watch_audio_output" && !WatchAudioAccess.offered(context)) {
+                            // The page hides it on this phone.
                         } else if (key.isNotEmpty() && title.isNotEmpty()) {
                             // A row outside any category, or in one no section shows, cannot be
                             // navigated to - offering it as a result would dead-end the user.

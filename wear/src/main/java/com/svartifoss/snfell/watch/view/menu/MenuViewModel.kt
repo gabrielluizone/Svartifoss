@@ -39,7 +39,7 @@ class MenuViewModel @Inject constructor(
     private companion object {
         /** Longer than a phone that has to start its music service takes, shorter than anyone keeps
          *  looking at a loading screen. */
-        const val PLAYERS_ANSWER_MS = 8_000L
+        const val LIST_ANSWER_MS = 8_000L
     }
 
     private val actionMenuProvider =
@@ -61,12 +61,12 @@ class MenuViewModel @Inject constructor(
         addSource(phoneConnection.menuList) { list -> if (list != null) value = list }
     }
 
-    /** The players open on the phone, or null while [requestOpenPlayers] waits for its answer. */
-    val openPlayers = MediatorLiveData<CustomListWithBitmaps?>().apply {
-        addSource(phoneConnection.openPlayers) { value = it }
+    /** The open players or the audio outputs of the phone, or null while [requestList] waits. */
+    val askedList = MediatorLiveData<CustomListWithBitmaps?>().apply {
+        addSource(phoneConnection.askedList) { value = it }
     }
 
-    private var playersRequest: Job? = null
+    private var listRequest: Job? = null
 
     /** Dedicated, persistent cache. The generic-list source is a compatibility fallback for a
      * phone build that still responds on the old transient path. */
@@ -105,29 +105,29 @@ class MenuViewModel @Inject constructor(
     }
 
     /**
-     * Asks the phone which players are open. Without an answer the list becomes a sentence saying
+     * Asks the phone which players are open, or where its sound can go. Without an answer the list becomes a sentence saying
      * so: a phone out of range or on an older version would otherwise leave the menu loading.
      */
-    fun requestOpenPlayers() {
-        playersRequest?.cancel()
-        playersRequest = viewModelScope.launch {
+    fun requestList(listId: String) {
+        listRequest?.cancel()
+        listRequest = viewModelScope.launch {
             try {
-                phoneConnection.requestOpenPlayers()
-                delay(PLAYERS_ANSWER_MS)
+                phoneConnection.requestList(listId)
+                delay(LIST_ANSWER_MS)
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
-                Timber.w(e, "Could not ask the phone which players are open")
+                Timber.w(e, "Could not ask the phone for a list")
             }
-            if (phoneConnection.openPlayers.value == null) {
-                openPlayers.value = noAnswerList()
+            if (phoneConnection.askedList.value == null) {
+                askedList.value = noAnswerList(listId)
             }
         }
     }
 
-    private fun noAnswerList() = CustomListWithBitmaps(
+    private fun noAnswerList(listId: String) = CustomListWithBitmaps(
             listTimestamp = 0L,
-            listId = CustomLists.OPEN_PLAYERS,
+            listId = listId,
             items = listOf(CustomListItemWithIcon(
                     CustomList.ListEntry.newBuilder()
                             .setEntryId(CustomLists.SPECIAL_ITEM_ERROR)

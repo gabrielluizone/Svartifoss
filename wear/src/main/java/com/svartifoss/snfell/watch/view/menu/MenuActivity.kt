@@ -131,14 +131,14 @@ class MenuActivity : ComponentActivity() {
             val actions by viewModel.actions.observeAsState()
             val customList by viewModel.customList.observeAsState()
             val streamingShortcuts by viewModel.streamingShortcuts.observeAsState()
-            val openPlayers by viewModel.openPlayers.observeAsState()
+            val askedList by viewModel.askedList.observeAsState()
             val preferences by viewModel.preferences.observeAsState()
             val albumArt by viewModel.albumArt.observeAsState()
 
             val content = if (showCustomList) {
                 when (requestedCustomListId) {
                     CustomLists.PLAYLIST_SHORTCUTS -> streamingShortcuts
-                    CustomLists.OPEN_PLAYERS -> openPlayers
+                    CustomLists.OPEN_PLAYERS, CustomLists.AUDIO_OUTPUTS -> askedList
                     else -> customList
                 }?.let { MenuContent.Custom(it) }
             } else {
@@ -249,7 +249,9 @@ class MenuActivity : ComponentActivity() {
     private fun readRequest(intent: Intent) {
         showCustomList = intent.getBooleanExtra(EXTRA_SHOW_CUSTOM_LIST, false)
         requestedCustomListId = intent.getStringExtra(EXTRA_CUSTOM_LIST_ID)
-        if (requestedCustomListId == CustomLists.OPEN_PLAYERS) viewModel.requestOpenPlayers()
+        requestedCustomListId
+                ?.takeIf { it == CustomLists.OPEN_PLAYERS || it == CustomLists.AUDIO_OUTPUTS }
+                ?.let(viewModel::requestList)
     }
 
     override fun onKeyDown(keyCode: Int, event: KeyEvent): Boolean {
@@ -277,7 +279,7 @@ class MenuActivity : ComponentActivity() {
         if (showCustomList) {
             val list = when (requestedCustomListId) {
                 CustomLists.PLAYLIST_SHORTCUTS -> viewModel.streamingShortcuts.value
-                CustomLists.OPEN_PLAYERS -> viewModel.openPlayers.value
+                CustomLists.OPEN_PLAYERS, CustomLists.AUDIO_OUTPUTS -> viewModel.askedList.value
                 else -> viewModel.customList.value
             } ?: return
             val entry = list.items.getOrNull(centerItemIndex)?.listItem ?: return

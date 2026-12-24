@@ -2,4 +2,13 @@
 <!-- The phone-side name of the "Audio output on phone" action. Its own file for the reason the watch's playback_extras.xml is. -->
 <resources>
     <string name="action_open_phone_audio_output">Audio output on phone</string>
+    <string name="audio_output_in_use">Playing here</string>
+    <string name="error_no_audio_outputs">Your phone did not list any audio output. Start some music and try again.</string>
+    <string name="setting_watch_audio_output">Audio output from the watch</string>
+    <string name="setting_watch_audio_output_off">Pick headphones and speakers on the watch, with the phone locked. Android asks you to choose your watch and then lets Svartifoss switch the media output.</string>
+    <string name="setting_watch_audio_output_on">On. The Audio output action shows the list on the watch. Tap to turn it off.</string>
+    <string name="setting_watch_audio_output_which">Which one is your watch?</string>
+    <string name="setting_watch_audio_output_given">The watch can change the audio output now.</string>
+    <string name="setting_watch_audio_output_refused">No watch was chosen, so nothing changed.</string>
+    <string name="setting_watch_audio_output_removed">The watch opens the output switcher on the phone again.</string>
 </resources>

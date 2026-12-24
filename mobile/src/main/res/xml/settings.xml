@@ -511,6 +511,15 @@
             android:summary="@string/setting_close_controls_after_pause_description"
             android:layout="@layout/pref_switch_item" />
 
+        <!-- Hidden below Android 15 (WatchAudioAccess.offered). -->
+        <Preference
+            android:key="watch_audio_output"
+            android:icon="@drawable/ic_headphones"
+            android:title="@string/setting_watch_audio_output"
+            android:summary="@string/setting_watch_audio_output_off"
+            android:layout="@layout/pref_item"
+            android:widgetLayout="@layout/pref_widget_chevron" />
+
         <Preference
             android:key="persistent_notification_settings"
             android:icon="@drawable/ic_tune"

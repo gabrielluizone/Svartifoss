@@ -145,7 +145,8 @@ class MusicViewModel @Inject constructor(
         lastRefusalAt = incoming.atRealtimeMs
         // A refused skip is the case the transition hold was guessing about: what it holds is the
         // truth now, so it is shown at once instead of when the hold's ceiling runs out.
-        if (incoming.refusal != TransportRefusal.SEEK) endTrackChangeHold(applyHeld = true)
+        if (incoming.refusal == TransportRefusal.SKIP_NEXT ||
+                incoming.refusal == TransportRefusal.SKIP_PREVIOUS) endTrackChangeHold(applyHeld = true)
         actionRefused.value = incoming.refusal
     }
 
