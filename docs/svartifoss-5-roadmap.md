@@ -97,6 +97,8 @@ Chosen by the owner on 2026-12-22. The theme is a watch that knows what is playi
 | G5 | Pause when the watch comes off the wrist, and stop listening for gestures while it is off (`Wrist.kt` on the watch) | done; the gestures were seen to stop on a TicWatch Pro 5 with a simulated sensor (2026-12-23), the pause on a real wrist was not |
 | G6 | The sleep timer lowers the volume before it pauses, then an option to pause on falling asleep | both halves done (`music/SleepFade.kt`, `watch/input/FallingAsleep.kt`, off by default); neither the whole fade nor a night of sleep tried on a device |
 | G7 | Hold a button to move through the track (`HoldSeek.kt` on the watch) | done, seen on a TicWatch Pro 5 and a Pixel 3 (2026-12-23) |
+| G8 | Change the phone's audio output from the watch | researched, see *Audio output from the watch*; needs Android 15 and an emulator to test |
+| G9 | One set of controls for playing and stopped (`SharedControls.kt`), and picking a player starts it | written and unit tested (2026-12-24), not seen on a device |
 
 ### F. Before the launch
 
@@ -193,6 +195,15 @@ Play rejected 4.2 (WO-V15, WO-V16) and 4.4.2 (WO-V8). Still open against the [We
 ### Code health
 
 About 159,000 lines of Kotlin. The largest files are `WatchPreviewView.kt` (15,745 lines), the watch's `MainActivity.kt` (9,859), `WatchFacePrefsFragment.kt` (5,976) and `MusicService.kt` (5,025). `wearutils` has 62 Java files, 18 of them unused. No workflow ran the Gradle tests. A6 added one, and running the same tasks in a clean clone showed that a clone without `youtube-api-key.properties` would not build, which is fixed too.
+
+### Audio output from the watch
+
+Android lets an app move another app's sound since API 35, with `MediaRouter2.getInstance(context, package, executor, onInvalidated)` and `transferTo(route)`. The call needs `MEDIA_ROUTING_CONTROL`, which is "only for use by role COMPANION_DEVICE_WATCH" ([permission](https://developer.android.com/reference/android/Manifest.permission#MEDIA_ROUTING_CONTROL)). Two steps give it to an app:
+
+1. `CompanionDeviceManager.associate` with `DEVICE_PROFILE_WATCH` ([profile](https://developer.android.com/reference/android/companion/AssociationRequest#DEVICE_PROFILE_WATCH)). The person picks their watch in a system dialog. The dialog describes everything a watch profile may be given (calendar, phone, SMS, contacts), although the role only grants what the app declares in its manifest, and this app declares none of those.
+2. The *Change media output* special access, which belongs to that role from API 35 ([roles.xml](https://android.googlesource.com/platform/packages/modules/Permission/+/refs/heads/main/PermissionController/res/xml/roles.xml)).
+
+So the list of outputs would travel to the watch and a pick would travel back, on Android 15 and newer. Older phones keep today's behaviour, which opens the switcher on the phone. Not known yet: whether step 2 is granted with the role or has to be switched on by hand, whether every player offers its routes to a proxy router, and how Play reviews an app that asks for the watch profile.
 
 ## Looked at and left out
 
