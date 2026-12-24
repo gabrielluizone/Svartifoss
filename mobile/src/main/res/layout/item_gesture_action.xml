@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One way of pressing a button and what it does. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="?selectableItemBackground"
+    android:clickable="true"
+    android:focusable="true"
+    android:gravity="center_vertical"
+    android:minHeight="64dp"
+    android:orientation="horizontal"
+    android:paddingStart="14dp"
+    android:paddingTop="10dp"
+    android:paddingEnd="18dp"
+    android:paddingBottom="10dp">
+
+    <com.svartifoss.snfell.view.buttonconfig.GestureMarkView
+        android:id="@+id/mark"
+        android:layout_width="26dp"
+        android:layout_height="26dp"
+        android:layout_marginEnd="14dp"
+        android:importantForAccessibility="no" />
+
+    <com.svartifoss.snfell.view.CenteredTextBlock
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/action_title"
+            style="@style/LyraRowText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textSize="16sp"
+            tools:text="Play / pause" />
+
+        <TextView
+            android:id="@+id/gesture_name"
+            style="@style/LyraRowSummary"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textColor="@color/lyra_pref_summary"
+            android:textSize="13sp"
+            tools:text="@string/gesture_single_press" />
+
+    </com.svartifoss.snfell.view.CenteredTextBlock>
+
+    <ImageView
+        android:id="@+id/action_icon"
+        android:layout_width="26dp"
+        android:layout_height="26dp"
+        android:layout_marginStart="14dp"
+        android:importantForAccessibility="no"
+        android:scaleType="fitCenter" />
+
+</LinearLayout>

@@ -107,6 +107,9 @@ class ActionEditorActivity : AppCompatActivity() {
         startIntent.putExtra(
                 ActionPickerActivity.EXTRA_SURFACE,
                 com.svartifoss.snfell.view.buttonconfig.ActionPickerSurface.WATCH_MENU.name)
+        currentAction?.let {
+            startIntent.putExtra(ActionPickerActivity.EXTRA_CURRENT_ACTION, it.serialize())
+        }
         startActivityForResult(startIntent, REQUEST_CODE_PICK_ACTION)
     }
 

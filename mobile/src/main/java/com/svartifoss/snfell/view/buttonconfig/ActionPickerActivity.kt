@@ -3,8 +3,8 @@ package com.svartifoss.snfell.view.buttonconfig
 import android.app.Activity
 import android.content.Context
 import android.content.Intent
-import android.content.res.ColorStateList
 import android.os.Bundle
+import android.os.PersistableBundle
 import android.view.View
 import android.view.ViewGroup
 import android.view.inputmethod.EditorInfo
@@ -15,7 +15,6 @@ import androidx.activity.OnBackPressedCallback
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
-import androidx.core.graphics.ColorUtils
 import androidx.core.view.AccessibilityDelegateCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
@@ -25,11 +24,11 @@ import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
-import com.google.android.material.chip.Chip
 import com.svartifoss.snfell.R
 import com.svartifoss.snfell.actions.PhoneAction
 import com.svartifoss.snfell.actions.PlayPlaylistShortcutAction
 import com.svartifoss.snfell.config.CustomIconStorage
+import com.svartifoss.snfell.databinding.ItemPickerRailBinding
 import com.svartifoss.snfell.databinding.PopupActionPickerBinding
 import com.svartifoss.snfell.di.InjectableViewModelFactory
 import com.svartifoss.snfell.view.showRoundCover
@@ -46,7 +45,7 @@ import javax.inject.Named
  * It used to be a stack: a list of categories, each opening a page of its own, some opening a
  * third, and the streaming one opening a whole other window to add a link. Someone choosing an
  * action had to know where it lived before they could see it. Now every section is on one scrolling
- * page, the strip under the search box jumps to a section (and follows the scroll, so you always
+ * page, the categories beside the list jump to a section (and follow the scroll, so you always
  * know where you are), the few sub-lists open in place, and a link is added from a sheet over the
  * same page. There is nothing to navigate and so nothing to get lost in.
  *
@@ -60,6 +59,14 @@ class ActionPickerActivity : AppCompatActivity() {
         const val EXTRA_DISPLAY_NONE = "DisplayNone"
         const val EXTRA_SURFACE = "Surface"
 
+        /** What is being set up, the input it belongs to and how that one is pressed. All optional. */
+        const val EXTRA_HEADING = "Heading"
+        const val EXTRA_INPUT_NAME = "InputName"
+        const val EXTRA_GESTURE = "Gesture"
+
+        /** The action it has now, serialized: marked in the list, which opens on it. */
+        const val EXTRA_CURRENT_ACTION = "CurrentAction"
+
         private const val EXPANDED_CHEVRON_DEGREES = 90f
         private const val INDENT_DP = 28
     }
@@ -71,16 +78,21 @@ class ActionPickerActivity : AppCompatActivity() {
 
     private var displayNone = false
     private var screen: PickerScreen? = null
-    private var chips: List<Chip> = emptyList()
-    private var chipsBuiltFor: List<String> = emptyList()
-    private var litChip = -1
+    private var rail: List<ItemPickerRailBinding> = emptyList()
+    private var railBuiltFor: List<String> = emptyList()
+    private var litSection = -1
+    private var current: PhoneAction? = null
+    private var openedAtCurrent = false
 
-    /** True from a tap on a shortcut until the next drag: the scroll that tap causes must not hand
+    /** True from a tap on a category until the next drag: the scroll that tap causes must not hand
      *  the highlight to whichever section happens to end up at the top, which is not the one that
      *  was asked for when the last sections are too short to scroll to the top. */
-    private var scrollingToChip = false
+    private var scrollingToSection = false
 
     private val accent by lazy { LyraAccent.resolve(this) }
+    private val accentText by lazy {
+        LyraAccent.contrastSafe(accent, getColor(R.color.lyra_surface), minimumContrast = 4.5)
+    }
 
     @Inject
     lateinit var viewModelFactory: InjectableViewModelFactory<ActionPickerViewModel>
@@ -103,17 +115,28 @@ class ActionPickerActivity : AppCompatActivity() {
         binding.recycler.adapter = adapter
         binding.recycler.addOnScrollListener(object : RecyclerView.OnScrollListener() {
             override fun onScrollStateChanged(recyclerView: RecyclerView, newState: Int) {
-                if (newState == RecyclerView.SCROLL_STATE_DRAGGING) scrollingToChip = false
+                if (newState == RecyclerView.SCROLL_STATE_DRAGGING) scrollingToSection = false
             }
 
             override fun onScrolled(recyclerView: RecyclerView, dx: Int, dy: Int) {
-                if (!scrollingToChip) lightChipForScroll()
+                if (!scrollingToSection) lightSectionForScroll()
             }
         })
 
-        // Match whatever accent MainActivity is currently showing (dynamic album-art color,
-        // custom color, or the default) instead of the static XML green.
-        binding.pickerTitle.setTextColor(accent)
+        intent.getStringExtra(EXTRA_HEADING)?.let { binding.pickerTitle.text = it }
+        intent.getStringExtra(EXTRA_INPUT_NAME)?.let {
+            binding.pickerInputName.text = it
+            binding.pickerInputName.isVisible = true
+        }
+        if (intent.hasExtra(EXTRA_GESTURE)) {
+            binding.pickerGesture.gesture = intent.getIntExtra(EXTRA_GESTURE, 0)
+            binding.pickerGesture.setColor(accentText)
+            binding.pickerGesture.isVisible = true
+        }
+        current = intent.getParcelableExtra<PersistableBundle>(EXTRA_CURRENT_ACTION)
+                ?.let { PhoneAction.deserialize<PhoneAction>(this, it) }
+        // A list opened before, and rotated, keeps the place it was scrolled to.
+        openedAtCurrent = savedInstanceState != null
         binding.cancelButton.setOnClickListener { finish() }
 
         binding.actionSearchInput.doAfterTextChanged {
@@ -152,83 +175,85 @@ class ActionPickerActivity : AppCompatActivity() {
         screen = newScreen
         val layout = newScreen.layout
 
-        binding.pickerChipScroll.isVisible = !newScreen.searching && layout.sectionIds.isNotEmpty()
+        binding.pickerRailScroll.isVisible = !newScreen.searching && layout.sectionIds.isNotEmpty()
         binding.actionSearchEmpty.isVisible = newScreen.searching && layout.rows.isEmpty()
-        if (!newScreen.searching) buildChips(newScreen)
+        if (!newScreen.searching) buildRail(newScreen)
 
         // The list diffs off the main thread, so what is at the top is only known once it has been
         // applied. A group opening or closing moves every later section, and the lit shortcut with it.
         adapter.submit(layout.rows, newScreen.sections) {
-            if (!newScreen.searching && !scrollingToChip) lightChipForScroll()
+            if (!newScreen.searching) openAtCurrent(layout.rows)
+            if (!newScreen.searching && !scrollingToSection) lightSectionForScroll()
         }
     }
 
-    // region Section shortcuts
+    /** Opens the list on the action the input already has, with the row before it still in sight. */
+    private fun openAtCurrent(rows: List<PickerRow<PhoneAction>>) {
+        if (openedAtCurrent) return
+        openedAtCurrent = true
+        val at = rows.indexOfFirst { it is PickerRow.Choice && isCurrent(it.action) }
+        if (at > 0) binding.recycler.post { layoutManager.scrollToPositionWithOffset(at - 1, 0) }
+    }
 
-    private fun buildChips(newScreen: PickerScreen) {
+    /** The same rule the list tells its rows apart with. */
+    private fun isCurrent(action: PhoneAction): Boolean =
+            current?.let { it.javaClass == action.javaClass && it.title == action.title } == true
+
+    // region Categories
+
+    private fun buildRail(newScreen: PickerScreen) {
         val ids = newScreen.layout.sectionIds
-        if (ids == chipsBuiltFor) return
-        chipsBuiltFor = ids
-        litChip = -1
+        if (ids == railBuiltFor) return
+        railBuiltFor = ids
+        litSection = -1
 
         val byId = newScreen.sections.associateBy { it.id }
-        binding.pickerChips.removeAllViews()
-        chips = ids.mapIndexed { index, id ->
-            val chip = layoutInflater.inflate(
-                    R.layout.item_picker_chip, binding.pickerChips, false) as Chip
-            chip.text = byId[id]?.chipLabel.orEmpty()
-            chip.isCheckable = false
-            chip.setOnClickListener { jumpToSection(index) }
-            binding.pickerChips.addView(chip)
-            chip
+        binding.pickerRail.removeAllViews()
+        rail = ids.mapIndexed { index, id ->
+            ItemPickerRailBinding.inflate(layoutInflater, binding.pickerRail, true).apply {
+                railLabel.text = byId[id]?.chipLabel.orEmpty()
+                byId[id]?.let { railIcon.setImageResource(it.iconRes) }
+                root.setOnClickListener { jumpToSection(index) }
+            }
         }
-        lightChip(0)
+        lightSection(0)
     }
 
     private fun jumpToSection(index: Int) {
         val start = screen?.layout?.sectionStarts?.getOrNull(index) ?: return
-        scrollingToChip = true
-        lightChip(index)
+        scrollingToSection = true
+        lightSection(index)
         layoutManager.scrollToPositionWithOffset(start, 0)
     }
 
-    private fun lightChipForScroll() {
+    private fun lightSectionForScroll() {
         val current = screen ?: return
         if (current.searching) return
         val first = layoutManager.findFirstVisibleItemPosition()
         if (first == RecyclerView.NO_POSITION) return
         val section = ActionPickerLayout.sectionAt(current.layout.sectionStarts, first)
-        if (section >= 0) lightChip(section)
+        if (section >= 0) lightSection(section)
     }
 
-    private fun lightChip(index: Int) {
-        if (index == litChip || index !in chips.indices) return
-        litChip = index
-        chips.forEachIndexed { position, chip -> styleChip(chip, selected = position == index) }
+    private fun lightSection(index: Int) {
+        if (index == litSection || index !in rail.indices) return
+        litSection = index
+        rail.forEachIndexed { position, item ->
+            val lit = position == index
+            val color = if (lit) accentText else getColor(R.color.lyra_text_secondary)
+            item.railLabel.setTextColor(color)
+            item.railIcon.setColorFilter(color)
+            item.root.isSelected = lit
+        }
 
-        // Keep the lit shortcut on screen: with six on a phone the strip scrolls sideways.
-        val chip = chips[index]
-        binding.pickerChipScroll.post {
-            val scroll = binding.pickerChipScroll
-            val left = chip.left - scroll.paddingLeft
-            val right = chip.right + scroll.paddingRight
-            if (left < scroll.scrollX || right > scroll.scrollX + scroll.width) {
-                scroll.smoothScrollTo(left, 0)
+        // Keep the lit category in sight where the window is too low for all of them.
+        val item = rail[index].root
+        binding.pickerRailScroll.post {
+            val scroll = binding.pickerRailScroll
+            if (item.top < scroll.scrollY || item.bottom > scroll.scrollY + scroll.height) {
+                scroll.smoothScrollTo(0, item.top)
             }
         }
-    }
-
-    /** Same neutral-until-selected treatment as the community gallery's filters, so the two
-     *  strips read as one kind of control. */
-    private fun styleChip(chip: Chip, selected: Boolean) {
-        val surface = getColor(R.color.lyra_surface)
-        val selectedContainer = ColorUtils.blendARGB(surface, accent, 0.16f)
-        val selectedContent = LyraAccent.contrastSafe(accent, selectedContainer, minimumContrast = 4.5)
-        val content = if (selected) selectedContent else getColor(R.color.lyra_on_surface)
-        chip.chipBackgroundColor = ColorStateList.valueOf(if (selected) selectedContainer else surface)
-        chip.chipStrokeColor = ColorStateList.valueOf(
-                if (selected) selectedContent else getColor(R.color.lyra_divider))
-        chip.setTextColor(content)
     }
 
     // endregion
@@ -299,13 +324,11 @@ class ActionPickerActivity : AppCompatActivity() {
     }
 
     private inner class HeaderHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
-        private val icon: ImageView = itemView.findViewById(R.id.section_icon)
         private val title: TextView = itemView.findViewById(R.id.section_title)
 
         fun bind(info: PickerSectionInfo?) {
             title.text = info?.title.orEmpty()
-            title.setTextColor(accent)
-            if (info != null) icon.setImageResource(info.iconRes)
+            title.setTextColor(accentText)
         }
     }
 
@@ -331,6 +354,7 @@ class ActionPickerActivity : AppCompatActivity() {
         private val textView: TextView = itemView.findViewById(android.R.id.text1)
         private val subtitleView: TextView = itemView.findViewById(R.id.subtitle)
         private val chevronView: ImageView = itemView.findViewById(R.id.chevron)
+        private val currentMark: ImageView = itemView.findViewById(R.id.current_mark)
         private val baseStart = itemView.paddingStart
         private var row: PickerRow<PhoneAction>? = null
 
@@ -348,6 +372,7 @@ class ActionPickerActivity : AppCompatActivity() {
                     ?: getString(R.string.action_opens_more).takeIf { choice.action.opensMoreOptions }
             showSubtitle(subtitle)
             showChevron(choice.action.opensMoreOptions, expanded = false)
+            showCurrent(isCurrent(choice.action))
             ViewCompat.setAccessibilityDelegate(itemView, null)
         }
 
@@ -356,6 +381,7 @@ class ActionPickerActivity : AppCompatActivity() {
             bindAction(group.header, indent = false)
             showSubtitle(getString(R.string.action_opens_more))
             showChevron(true, expanded = group.expanded)
+            showCurrent(false)
             ViewCompat.setAccessibilityDelegate(itemView, expandDelegate(group.expanded))
         }
 
@@ -367,6 +393,7 @@ class ActionPickerActivity : AppCompatActivity() {
             textView.setText(R.string.picker_add_link)
             showSubtitle(getString(R.string.picker_add_link_desc))
             showChevron(false, expanded = false)
+            showCurrent(false)
             ViewCompat.setAccessibilityDelegate(itemView, null)
         }
 
@@ -404,6 +431,13 @@ class ActionPickerActivity : AppCompatActivity() {
         private fun showSubtitle(text: String?) {
             subtitleView.text = text
             subtitleView.isVisible = !text.isNullOrEmpty()
+        }
+
+        private fun showCurrent(isCurrent: Boolean) {
+            itemView.isSelected = isCurrent
+            currentMark.isVisible = isCurrent
+            currentMark.setColorFilter(accentText)
+            textView.setTextColor(if (isCurrent) accentText else getColor(R.color.lyra_on_surface))
         }
 
         private fun showChevron(visible: Boolean, expanded: Boolean) {

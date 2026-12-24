@@ -9,7 +9,7 @@
     android:gravity="center_vertical"
     android:minHeight="56dp"
     android:orientation="horizontal"
-    android:paddingStart="20dp"
+    android:paddingStart="16dp"
     android:paddingTop="8dp"
     android:paddingEnd="16dp"
     android:paddingBottom="8dp">
@@ -63,5 +63,15 @@
         android:visibility="gone"
         tools:ignore="ContentDescription,UseAppTint"
         tools:visibility="visible" />
+
+    <!-- On the action the input already has. -->
+    <ImageView
+        android:id="@+id/current_mark"
+        android:layout_width="20dp"
+        android:layout_height="20dp"
+        android:layout_marginStart="12dp"
+        android:importantForAccessibility="no"
+        android:src="@drawable/ic_check_circle"
+        android:visibility="gone" />
 
 </LinearLayout>

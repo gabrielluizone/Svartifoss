@@ -27,6 +27,7 @@ import com.svartifoss.snfell.actions.PhoneAction
 import com.svartifoss.snfell.common.CenterButton
 import com.svartifoss.snfell.common.ArmGesture
 import com.svartifoss.snfell.common.DoublePinchGesture
+import com.svartifoss.snfell.common.SwipeGesture
 import com.svartifoss.snfell.common.buttonconfig.ButtonGesture
 import com.svartifoss.snfell.common.buttonconfig.ButtonInfo
 import com.svartifoss.snfell.common.buttonconfig.GESTURE_DOUBLE_TAP
@@ -36,10 +37,10 @@ import com.svartifoss.snfell.common.buttonconfig.NUM_BUTTON_GESTURES
 import com.svartifoss.snfell.config.ActionConfig
 import com.svartifoss.snfell.config.CustomIconStorage
 import com.svartifoss.snfell.config.buttons.ButtonConfig
+import com.svartifoss.snfell.databinding.ItemGestureActionBinding
 import com.svartifoss.snfell.databinding.PopupGesturePickerBinding
 import com.svartifoss.snfell.di.LocalActivityConfig
 import com.svartifoss.snfell.view.ActivityResultReceiver
-import com.google.android.material.button.MaterialButton
 import com.svartifoss.snfell.view.actionconfigs.ActionConfigFragment
 import com.matejdro.wearutils.miscutils.BitmapUtils
 import dagger.android.support.AndroidSupportInjection
@@ -95,10 +96,8 @@ class GesturePickerFragment : DialogFragment() {
     private lateinit var buttonName: String
     private var supportsLongPress: Boolean = false
 
-    /** True for swipe directions: there's only one possible gesture (the swipe itself), so the
-     *  double-press section (and its caption) is hidden entirely and the single-press section
-     *  is relabeled to a generic "Action" instead of "Single press" - a swipe isn't a "press"
-     *  the user clicks, it's the gesture that just happened. */
+    /** True for an input with no double press of its own: a swipe, a hand gesture, the centre and the
+     *  mini buttons. */
     private var singleActionOnly: Boolean = false
 
     private lateinit var actions: Array<PhoneAction?>
@@ -113,6 +112,7 @@ class GesturePickerFragment : DialogFragment() {
     private lateinit var buttonConfig: ButtonConfig
     private lateinit var buttons: Array<ButtonSet>
     private var anyActionChanged = false
+    private var markAccent = 0
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -147,33 +147,47 @@ class GesturePickerFragment : DialogFragment() {
         super.onViewCreated(view, savedInstanceState)
 
         dialog!!.setCanceledOnTouchOutside(true)
+        // For a screen reader, which reads the name of a window that opens.
         dialog!!.setTitle(buttonName)
+        binding.inputName.text = buttonName
 
         (activity as? com.svartifoss.snfell.view.mainactivity.MainActivity)
             ?.applyAccentToView(view)
 
+        // The watch in the picture is black in both themes, and the card is not.
+        binding.inputPlace.show(baseButtonInfo, com.svartifoss.snfell.view.LyraAccent.contrastSafe(
+                lyraRuntimeAccent(), android.graphics.Color.BLACK, minimumContrast = 4.5))
+        markAccent = com.svartifoss.snfell.view.LyraAccent.contrastSafe(
+                lyraRuntimeAccent(), ContextCompat.getColor(requireContext(), R.color.lyra_divider),
+                minimumContrast = 3.0)
+
         buttons = arrayOf(
-                ButtonSet(binding.singlePressButton, binding.singlePressConfigFragment),
-                ButtonSet(binding.doublePressButton, binding.doublePressConfigFragment),
-                ButtonSet(binding.longPressButton, binding.longPressConfigFragment)
+                ButtonSet(binding.singlePress, binding.singlePressConfigFragment),
+                ButtonSet(binding.doublePress, binding.doublePressConfigFragment),
+                ButtonSet(binding.longPress, binding.longPressConfigFragment)
         )
+        // The attribute of the same name is only read from Android 12.
+        binding.gestureCard.clipToOutline = true
+        buttons.forEachIndexed { gesture, set ->
+            // Set here and not in the layout, which is the same file three times.
+            set.row.gestureName.setText(gestureName(gesture))
+            set.row.mark.gesture = gesture
+            set.row.mark.isVisible = isPressed
+        }
 
         updateButton(buttons.elementAt(0), GESTURE_SINGLE_TAP)
         updateButton(buttons.elementAt(1), GESTURE_DOUBLE_TAP)
         updateButton(buttons.elementAt(2), GESTURE_LONG_TAP)
 
         binding.customizeIcon.isVisible = !baseButtonInfo.physicalButton
-        // Both of the chip's colours are @color/lyra_accent in the layout, which is the *static*
-        // sage rather than whatever accent is on screen - so under a custom or album-derived one
-        // it was the only green thing in the picker, and it is the control that opens the icon
-        // grid. Lifted against the popup's own surface, since a very light album colour needs
-        // more of a push there than it does on the page behind it.
+        // The button's colour is @color/lyra_accent in the layout, which is the *static* sage
+        // rather than whatever accent is on screen. Lifted against the popup's own surface, since a
+        // very light album colour needs more of a push there than it does on the page behind it.
         val chipAccent = com.svartifoss.snfell.view.LyraAccent.contrastSafe(
                 lyraRuntimeAccent(),
                 ContextCompat.getColor(requireContext(), R.color.lyra_surface),
                 minimumContrast = 4.5)
         binding.customizeIcon.setTextColor(chipAccent)
-        binding.customizeIcon.iconTint = ColorStateList.valueOf(chipAccent)
         // TextButton defaults can contain theme-state greens that the generic traversal cannot
         // identify by defaultColor. This button explicitly owns its foreground/background pair.
         binding.pinchSettings.setTag(R.id.tag_handles_accent_locally, true)
@@ -183,14 +197,10 @@ class GesturePickerFragment : DialogFragment() {
         binding.pinchSettings.rippleColor = ColorStateList.valueOf(
                 androidx.core.graphics.ColorUtils.setAlphaComponent(chipAccent, 32))
 
-        binding.longPressDescription.isVisible = supportsLongPress
-        binding.longPressButton.isVisible = supportsLongPress
-
-        if (singleActionOnly) {
-            binding.singlePressDescription.setText(R.string.gesture_swipe_action)
-            binding.doublePressDescription.isVisible = false
-            binding.doublePressButton.isVisible = false
-        }
+        binding.longPress.root.isVisible = supportsLongPress
+        binding.longPressRule.isVisible = supportsLongPress
+        binding.doublePress.root.isVisible = !singleActionOnly
+        binding.doublePressRule.isVisible = !singleActionOnly
 
         // The center tap zone is the one button whose non-editable gestures still do something
         // (double tap opens the quick panel) - call that out since nothing else on screen does.
@@ -208,9 +218,9 @@ class GesturePickerFragment : DialogFragment() {
         }
 
         binding.customizeIcon.setOnClickListener { startIconSelection() }
-        binding.singlePressButton.setOnClickListener { changeAction(GESTURE_SINGLE_TAP) }
-        binding.doublePressButton.setOnClickListener { changeAction(GESTURE_DOUBLE_TAP) }
-        binding.longPressButton.setOnClickListener { changeAction(GESTURE_LONG_TAP) }
+        binding.singlePress.root.setOnClickListener { changeAction(GESTURE_SINGLE_TAP) }
+        binding.doublePress.root.setOnClickListener { changeAction(GESTURE_DOUBLE_TAP) }
+        binding.longPress.root.setOnClickListener { changeAction(GESTURE_LONG_TAP) }
         binding.okButton.setOnClickListener { save() }
         binding.cancelButton.setOnClickListener { dismiss() }
     }
@@ -229,8 +239,31 @@ class GesturePickerFragment : DialogFragment() {
 
     private fun changeAction(gesture: Int) {
         val requestCode = REQUEST_CODE_PICK_ACTION + gesture
-        startActivityForResult(Intent(activity, ActionPickerActivity::class.java), requestCode)
+        val intent = Intent(activity, ActionPickerActivity::class.java)
+                .putExtra(ActionPickerActivity.EXTRA_CURRENT_ACTION,
+                        (actions[gesture] ?: NullAction(requireContext())).serialize())
+        // A swipe or a pinch has only one way to be made, so its own name says everything.
+        if (isPressed) {
+            intent.putExtra(ActionPickerActivity.EXTRA_HEADING, getString(gestureName(gesture)))
+                    .putExtra(ActionPickerActivity.EXTRA_INPUT_NAME, buttonName)
+                    .putExtra(ActionPickerActivity.EXTRA_GESTURE, gesture)
+        } else {
+            intent.putExtra(ActionPickerActivity.EXTRA_HEADING, buttonName)
+        }
+        startActivityForResult(intent, requestCode)
+    }
 
+    /** Whether this is something that gets pressed, and not a movement of the finger or the hand. */
+    private val isPressed: Boolean
+        get() = baseButtonInfo.physicalButton || baseButtonInfo.buttonCode !in setOf(
+                SwipeGesture.UP, SwipeGesture.DOWN, SwipeGesture.LEFT,
+                DoublePinchGesture.DOUBLE_PINCH, ArmGesture.BUTTON_CODE)
+
+    private fun gestureName(gesture: Int): Int = when {
+        !isPressed -> R.string.gesture_swipe_action
+        gesture == GESTURE_DOUBLE_TAP -> R.string.gesture_double_press
+        gesture == GESTURE_LONG_TAP -> R.string.gesture_long_press
+        else -> R.string.gesture_single_press
     }
 
     private fun updateButton(buttonSet: ButtonSet, @ButtonGesture gesture: Int) {
@@ -263,12 +296,10 @@ class GesturePickerFragment : DialogFragment() {
             icon.clearColorFilter()
         }
 
-        buttonSet.button.text = mutableAction.title
-        buttonSet.button.setTextColor(if (isNotSet) mutedColor else primaryColor)
-        // MaterialButton icon API (not a compound drawable) so the style's iconSize/iconPadding
-        // apply. The style start-aligns icon+text, which pins the icon at paddingStart - there
-        // is no centered-offset computation left to go stale on a text-only rebind.
-        buttonSet.button.icon = icon
+        buttonSet.row.actionTitle.text = mutableAction.title
+        buttonSet.row.actionTitle.setTextColor(if (isNotSet) mutedColor else primaryColor)
+        buttonSet.row.actionIcon.setImageDrawable(icon)
+        buttonSet.row.mark.setColor(if (isNotSet) mutedColor else markAccent)
 
         val configFragmentClass = mutableAction.configFragment
         if (configFragmentClass != null) {
@@ -432,5 +463,5 @@ class GesturePickerFragment : DialogFragment() {
         }
     }
 
-    private class ButtonSet(val button: MaterialButton, val configFragmentContainer: FragmentContainerView)
+    private class ButtonSet(val row: ItemGestureActionBinding, val configFragmentContainer: FragmentContainerView)
 }
