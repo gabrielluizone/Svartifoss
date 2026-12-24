@@ -171,6 +171,9 @@ class MusicService : LifecycleService(), MessageClient.OnMessageReceivedListener
         /** From an item starting to play until its position is believed. */
         private const val UNFINISHED_SETTLE_MS = 1_000L
 
+        /** How long a player picked on the watch has to start before it is asked another way. */
+        private const val PICKED_PLAYER_ANSWER_MS = 1_500L
+
         /** Cap on resolving one neighbouring cover. Shorter than the queue's own, because this
          *  one is speculative: art that needs ten seconds of network is not going to beat the
          *  press it is for. */
@@ -5066,9 +5069,9 @@ class MusicService : LifecycleService(), MessageClient.OnMessageReceivedListener
     }
 
     /**
-     * Makes the picked player the one the watch controls. Nothing starts and nothing pauses: the
-     * watch shows that player's track, and play is the next press. Something left unfinished has no
-     * player to show, so picking it does start it.
+     * Makes the picked player the one the watch controls, and starts it when it is paused. The
+     * player that was playing pauses by itself when it loses the phone's audio, as it does when
+     * play is pressed in the other app.
      */
     private fun onOpenPlayerSelected(entryId: String) {
         UnfinishedEntry.id(entryId)?.let { id ->
@@ -5087,6 +5090,25 @@ class MusicService : LifecycleService(), MessageClient.OnMessageReceivedListener
         if (token == null || !mediaSessionProvider.choose(token)) {
             // Closed since the list was sent: show what is open now.
             lifecycleScope.launchWithPlayServicesErrorHandling(this) { sendOpenPlayersToWatch() }
+            return
+        }
+        startPickedPlayer(token)
+    }
+
+    private fun startPickedPlayer(token: MediaSession.Token) {
+        val picked = { mediaSessionProvider.openSessions().firstOrNull { it.sessionToken == token } }
+        val controller = picked()?.takeUnless { it.isPlaying() } ?: return
+        // A shortcut still on its way would start its own music over this.
+        shortcutPlaybackJob?.cancel()
+        pendingShortcutShuffle = null
+        shortcutPlaybackJob = lifecycleScope.launch {
+            controller.transportControls.play()
+            delay(PICKED_PLAYER_ANSWER_MS)
+            // Some players answer only the button of a headset.
+            picked()?.takeUnless { it.isPlaying() }?.let {
+                it.dispatchMediaButtonEvent(KeyEvent(KeyEvent.ACTION_DOWN, KeyEvent.KEYCODE_MEDIA_PLAY))
+                it.dispatchMediaButtonEvent(KeyEvent(KeyEvent.ACTION_UP, KeyEvent.KEYCODE_MEDIA_PLAY))
+            }
         }
     }
 
