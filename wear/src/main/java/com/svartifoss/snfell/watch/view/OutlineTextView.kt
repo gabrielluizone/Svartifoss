@@ -495,8 +495,8 @@ class OutlineTextView : AppCompatTextView {
      */
     private fun drawMarquee(canvas: Canvas): Boolean {
         // TextView's own layout holds the same line cut with an ellipsis, which is what a title
-        // that does not scroll should show.
-        if (WatchMotion.batterySaver) return false
+        // that does not scroll should show. A frozen scroll would cut a letter at the edge.
+        if (WatchMotion.batterySaver || marqueePaused) return false
         val line = obtainMarqueeLine() ?: return false
         val left = compoundPaddingLeft.toFloat()
         val right = (width - compoundPaddingRight).toFloat()
