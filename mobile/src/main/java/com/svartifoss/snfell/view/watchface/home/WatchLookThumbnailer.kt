@@ -278,6 +278,15 @@ internal class WatchLookThumbnailer(context: Context, sizeDp: Float = THUMBNAIL_
                 other.setDeviceProfile(deviceRound, deviceWidthPx, deviceHeightPx, deviceDensity)
             }
 
+    /**
+     * Keeps the pictures used last, which are about the ones on screen, and forgets the others.
+     * They are drawn again when they are next seen.
+     */
+    fun trim() {
+        cache.trimToSize(BACKGROUND_BYTES)
+        stale.clear()
+    }
+
     /** Stops drawing and forgets every picture; the owner is going away. */
     fun release() {
         released = true
@@ -381,6 +390,9 @@ internal class WatchLookThumbnailer(context: Context, sizeDp: Float = THUMBNAIL_
 
         /** Room for every built-in layout and a full library of saved themes at a phone's density. */
         const val CACHE_BYTES = 24 * 1024 * 1024
+
+        /** What is kept of it out of sight: at least six pictures, more than the strip shows. */
+        const val BACKGROUND_BYTES = 4 * 1024 * 1024
 
         const val CHOICE_PREFIX = "choice:"
     }

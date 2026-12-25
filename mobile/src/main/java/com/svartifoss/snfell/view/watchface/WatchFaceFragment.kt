@@ -98,6 +98,9 @@ import com.svartifoss.snfell.util.WearableAvailability
 
 private const val PLAYBACK_TICK_INTERVAL_MS = 500L
 
+/** Long enough for a look at another app and back. */
+private const val THUMBNAIL_TRIM_DELAY_MS = 30_000L
+
 /** Every face-scoped appearance value can affect the preview. Deriving this listener inventory
  *  from the same registry used by themes/backups prevents a newly added editor from rendering only
  *  after the fragment is reopened. The small suffix contains deliberate global appearance keys. */
@@ -376,6 +379,9 @@ class WatchFaceFragment : Fragment() {
             }
         }
     }
+
+    /** The process lives on with the music, so the theme strip must not keep all its pictures. */
+    private val trimThumbnails = Runnable { thumbnailer?.trim() }
 
     private val prefListener = SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
         if (key == QuickThemeSwitch.SHOW_ARCHIVED_PREF) {
@@ -1354,6 +1360,7 @@ class WatchFaceFragment : Fragment() {
 
     override fun onStart() {
         super.onStart()
+        tickHandler.removeCallbacks(trimThumbnails)
         if (parentFragmentManager.findFragmentById(R.id.fragment_container) === this) {
             (activity as? TitledActivity)?.updateActivityTitle(getString(R.string.nav_watch_face))
         }
@@ -1381,6 +1388,7 @@ class WatchFaceFragment : Fragment() {
         unregisterMediaCallback()
         tickHandler.removeCallbacks(playbackTick)
         tickHandler.removeCallbacks(activeThumbnailRefresh)
+        tickHandler.postDelayed(trimThumbnails, THUMBNAIL_TRIM_DELAY_MS)
         super.onStop()
     }
 
@@ -1405,6 +1413,7 @@ class WatchFaceFragment : Fragment() {
         looksList = null
         looksListState = null
         looksAdapter = null
+        tickHandler.removeCallbacks(trimThumbnails)
         thumbnailer?.release()
         thumbnailer = null
         thumbnailArtwork = null

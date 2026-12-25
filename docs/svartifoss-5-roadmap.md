@@ -72,7 +72,7 @@ Order is by what the person installing the app gains, then by risk.
 | C7 | Lyrics and track details are asked for only with their screen on, which also lets the connection close (`TrackLookup`). The lyrics screen still holds the display on: once off, it could not turn itself back on for a later song with lyrics | done, not seen on a watch |
 | C8 | On the watch, only the covers around the playing row come with the queue, up to 5 MiB. A row further away reads its own when it is drawn, and 5 MiB of those are kept (`QueueCovers`). At 320 px, 200 rows used to hold 78 MiB. Blurred covers and shortcut backdrops go 15 s after the last screen closes | done, not seen on a watch |
 | C9 | Rows that name the same cover share one download (`SharedWork`). The settings snapshot is compressed once for its two transports. The Play watch app no longer writes a log file that nothing could send | done, not seen on a device |
-| C10 | The Watch tab's preview follows the player's callbacks instead of reading its session on every tick. It keeps the cover it has when the player sends the same picture again, and blurs it once when the background and the overlays ask for the same radius. | done, not seen on a phone |
+| C10 | The Watch tab's preview follows the player's callbacks instead of reading its session on every tick. It keeps the cover it has when the player sends the same picture again, and blurs it once when the background and the overlays ask for the same radius. After 30 s out of sight, the theme strip keeps only about the pictures on screen | done, not seen on a phone |
 
 ### D. Size and opening time
 
