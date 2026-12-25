@@ -22,6 +22,7 @@
 
 ### Changed
 
+- **A better picture for shortcuts without a cover.** The service's own logo in its color on black, sharp at any size. It was a blurry white icon on a color fill.
 - **Choosing a style shows your watch large.** The picker draws the watch with the value you tap, and you can swipe it to see the ones beside it. Below, every option shows only the thing you are choosing, such as one mini button or one queue row, so you can read it. **Use this**, at the bottom, keeps it, and Back leaves your watch as it was. On a built-in theme, **Restore default** puts a setting you changed back to how that layout comes.
 - **New installs open on Expressive.** The first screen on the watch now shows play and pause, the track buttons, the progress ring and three quick buttons. It used to be Studio with its controls hidden. Taps also vibrate from the start.
 - **New installs start with controls that fit the phone and the watch.** The watch's side buttons work right away, and the music apps on your phone fill the actions menu and the buttons shown while nothing plays. The left and right edges change tracks, the top opens the queue and the bottom opens the lyrics, whether or not music is playing. An existing setup is not touched.

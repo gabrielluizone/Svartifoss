@@ -138,30 +138,27 @@ data class CoverGradient(val start: Int, val end: Int, val direction: Direction)
 }
 
 /**
- * The colours a service's generated cover is drawn in, for a shortcut that has no cover of its own:
- * the service's mark in white (or its launcher icon) over its own colour, so a playlist without
- * artwork is still recognisably a YouTube Music one rather than a tile in an arbitrary colour.
+ * The colour a service's drawn cover is painted in, for a shortcut that has no cover of its own:
+ * the service's mark in this colour on near black (see [ShortcutCoverArt]).
  *
  * Only for [StreamingService.GENERIC] is there no answer - a link to an app this table does not
  * know - and the renderer then takes the colour from that app's own icon.
  */
 object ServiceCoverPalette {
-    fun gradientFor(service: StreamingService): CoverGradient? = when (service) {
-        StreamingService.YOUTUBE_MUSIC -> diagonal(0xFFFF4E45, 0xFF8E0A16)
-        StreamingService.SPOTIFY -> diagonal(0xFF1ED760, 0xFF0A5A2C)
-        StreamingService.DEEZER -> diagonal(0xFFA238FF, 0xFF4A1590)
-        StreamingService.TIDAL -> diagonal(0xFF4A4A4A, 0xFF0B0B0B)
-        StreamingService.APPLE_MUSIC -> diagonal(0xFFFB5C74, 0xFFD3122F)
-        StreamingService.AMAZON_MUSIC -> diagonal(0xFF25D1DA, 0xFF1B4FA0)
-        StreamingService.SOUNDCLOUD -> diagonal(0xFFFF8A1F, 0xFFFF3A2E)
-        StreamingService.QOBUZ -> diagonal(0xFF2D6CDF, 0xFF0B1A3D)
-        StreamingService.BANDCAMP -> diagonal(0xFF3FB6D8, 0xFF1A5466)
-        StreamingService.AUDIOMACK -> diagonal(0xFFFFB000, 0xFFF06400)
-        StreamingService.MIXCLOUD -> diagonal(0xFF6A3CFF, 0xFF26137A)
-        StreamingService.PANDORA -> diagonal(0xFF3668FF, 0xFF1A2F80)
+    fun colorFor(service: StreamingService): Int? = when (service) {
+        StreamingService.YOUTUBE_MUSIC -> 0xFFFF0033.toInt()
+        StreamingService.SPOTIFY -> 0xFF1ED760.toInt()
+        StreamingService.DEEZER -> 0xFFA238FF.toInt()
+        // Tidal's mark is black and white.
+        StreamingService.TIDAL -> 0xFFFFFFFF.toInt()
+        StreamingService.APPLE_MUSIC -> 0xFFFB5C74.toInt()
+        StreamingService.AMAZON_MUSIC -> 0xFF25D1DA.toInt()
+        StreamingService.SOUNDCLOUD -> 0xFFFF5500.toInt()
+        StreamingService.QOBUZ -> 0xFF2D6CDF.toInt()
+        StreamingService.BANDCAMP -> 0xFF3FB6D8.toInt()
+        StreamingService.AUDIOMACK -> 0xFFFFA200.toInt()
+        StreamingService.MIXCLOUD -> 0xFF6A3CFF.toInt()
+        StreamingService.PANDORA -> 0xFF3668FF.toInt()
         StreamingService.GENERIC -> null
     }
-
-    private fun diagonal(start: Long, end: Long) =
-            CoverGradient(start.toInt(), end.toInt(), CoverGradient.Direction.DIAGONAL)
 }

@@ -115,11 +115,11 @@ class StreamingCollectionTest {
     @Test
     fun `every known service has its own cover colours`() {
         StreamingService.entries.forEach { service ->
-            val gradient = ServiceCoverPalette.gradientFor(service)
+            val color = ServiceCoverPalette.colorFor(service)
             if (service == StreamingService.GENERIC) {
-                assertNull(gradient)
+                assertNull(color)
             } else {
-                assertNotNull(service.name, gradient)
+                assertNotNull(service.name, color)
             }
         }
     }

@@ -18,7 +18,8 @@ import java.util.EnumMap
  * 2. the cover fetched for this exact link (the opt-in artwork lookup);
  * 3. for a collection, the service's own artwork for it, fetched under the same opt-in;
  * 4. for a collection, its drawn cover ([ShortcutCoverArt.collection]);
- * 5. otherwise the service's drawn cover with the player's mark on it ([ShortcutCoverArt.service]).
+ * 5. otherwise the service's drawn cover ([ShortcutCoverArt.service], or [ShortcutCoverArt.player]
+ *    for a service with no mark of its own).
  *
  * The bundled cover comes first because it is the collection's *chosen* picture, not a stand-in for
  * a missing one: it needs no network and no setting, and a copy an earlier build fetched for the
@@ -38,23 +39,38 @@ object ShortcutCovers {
         collection?.let { bundledFor(context, it) }?.let { return it }
         ShortcutArtworkStore.getFetched(context, link)?.let(::decode)?.let { return it }
         collection?.let { return forCollection(context, it) }
-        val mark = ShortcutAppMark.forLink(context, link) ?: return null
+        return drawnForLink(context, link, ShortcutCoverArt.SIZE_PX)
+    }
+
+    /** The cover drawn for [link]'s service, [side] pixels square. */
+    private fun drawnForLink(context: Context, link: String, side: Int): Bitmap? {
         val service = StreamingShortcutLinks.detect(link)
+        ShortcutCoverArt.ownMark(service)?.let {
+            return ShortcutCoverArt.service(context, service, it, side)
+        }
+        val mark = ShortcutAppMark.forLink(context, link) ?: return null
         val markKey = service.packageName ?: ShortcutAppMark.defaultHandler(context, link).orEmpty()
-        return ShortcutCoverArt.service(service, mark, markKey)
+        return ShortcutCoverArt.player(service, mark, markKey, side)
     }
 
     /**
      * [link]'s own cover large enough to fill the width of a phone, or null when there is none
      * better than [forLink]. Blocking: it may ask the service, under the same switch as the covers.
+     * A drawn cover is simply drawn again at that size.
      */
     fun largeForLink(context: Context, link: String): Bitmap? {
         StreamingCollection.forLink(link)?.let { collection ->
-            val resource = bundledResource(collection) ?: return null
-            return BitmapFactory.decodeResource(context.resources, resource,
-                    BitmapFactory.Options().apply { inScaled = false })
+            bundledResource(collection)?.let { resource ->
+                return BitmapFactory.decodeResource(context.resources, resource,
+                        BitmapFactory.Options().apply { inScaled = false })
+            }
+            if (ShortcutArtworkStore.getFetched(context, link) != null ||
+                    ShortcutArtworkStore.get(context, collection.storeKey) != null) return null
+            return ShortcutCoverArt.collection(context, collection, ShortcutCoverArt.LARGE_PX)
         }
-        return ShortcutArtworkFetcher.largeCover(context, link)
+        ShortcutArtworkFetcher.largeCover(context, link)?.let { return it }
+        if (ShortcutArtworkStore.getFetched(context, link) != null) return null
+        return drawnForLink(context, link, ShortcutCoverArt.LARGE_PX)
     }
 
     /**
@@ -130,7 +146,7 @@ object ShortcutCovers {
     }
 
     /**
-     * Whether a cover that ships inside the app changed since this phone last sent its lists to the
+     * Whether a cover the app ships or draws changed since this phone last sent its lists to the
      * watch. The action list is re-sent only when its metadata or assets are missing, never because
      * a picture's bytes changed, so without this a watch that already holds the old cover would keep
      * it until the menu happened to be edited.
@@ -147,8 +163,8 @@ object ShortcutCovers {
     private fun state(context: Context) =
             context.applicationContext.getSharedPreferences(STATE_FILE, Context.MODE_PRIVATE)
 
-    /** Bumped whenever a picture [bundledResource] names changes. */
-    private const val BUNDLED_REVISION = 1
+    /** Bumped whenever a picture [bundledResource] names, or a cover drawn here, changes. */
+    private const val BUNDLED_REVISION = 2
     private const val STATE_FILE = "shortcut_cover_state"
     private const val KEY_PUBLISHED_REVISION = "bundled_cover_revision_published"
 
