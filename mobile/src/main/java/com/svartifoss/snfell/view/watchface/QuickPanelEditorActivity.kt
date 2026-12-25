@@ -5,8 +5,6 @@ import android.content.Context
 import android.content.Intent
 import android.content.SharedPreferences
 import android.content.res.ColorStateList
-import android.graphics.Color
-import android.graphics.drawable.ColorDrawable
 import android.graphics.drawable.NinePatchDrawable
 import android.os.Bundle
 import android.os.PersistableBundle
@@ -32,7 +30,6 @@ import androidx.lifecycle.lifecycleScope
 import androidx.preference.PreferenceManager
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
-import com.google.android.material.bottomsheet.BottomSheetBehavior
 import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.google.android.material.button.MaterialButton
 import com.google.android.material.chip.Chip
@@ -63,6 +60,7 @@ import com.svartifoss.snfell.common.buttonconfig.GESTURE_SINGLE_TAP
 import com.svartifoss.snfell.config.ActionConfig
 import com.svartifoss.snfell.config.CustomIconStorage
 import com.svartifoss.snfell.di.GlobalConfig
+import com.svartifoss.snfell.view.LyraSheet
 import com.svartifoss.snfell.view.LyraAccent
 import com.svartifoss.snfell.view.Notice
 import com.svartifoss.snfell.view.applyLyraDialogStyling
@@ -428,13 +426,6 @@ class QuickPanelEditorActivity : AppCompatActivity(),
         val view = layoutInflater.inflate(R.layout.sheet_quick_panel_block, null)
         val sheet = BottomSheetDialog(this)
         sheet.setContentView(view)
-        sheet.window?.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
-        sheet.findViewById<View>(com.google.android.material.R.id.design_bottom_sheet)?.let {
-            BottomSheetBehavior.from(it).apply {
-                skipCollapsed = true
-                state = BottomSheetBehavior.STATE_EXPANDED
-            }
-        }
 
         view.findViewById<TextView>(R.id.sheet_title).setText(titleOf(type))
         view.findViewById<TextView>(R.id.sheet_subtitle).setText(descriptionOf(type))
@@ -454,7 +445,7 @@ class QuickPanelEditorActivity : AppCompatActivity(),
             }
         }
         openSheet = sheet
-        sheet.show()
+        LyraSheet.show(sheet)
     }
 
     private fun currentBlock(type: QuickPanelBlockType): QuickPanelBlock? =
@@ -668,13 +659,6 @@ class QuickPanelEditorActivity : AppCompatActivity(),
         val view = layoutInflater.inflate(R.layout.sheet_quick_panel_block, null)
         val sheet = BottomSheetDialog(this)
         sheet.setContentView(view)
-        sheet.window?.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
-        sheet.findViewById<View>(com.google.android.material.R.id.design_bottom_sheet)?.let {
-            BottomSheetBehavior.from(it).apply {
-                skipCollapsed = true
-                state = BottomSheetBehavior.STATE_EXPANDED
-            }
-        }
         view.findViewById<TextView>(R.id.sheet_title).setText(R.string.quick_panel_editor_add_block)
         view.findViewById<TextView>(R.id.sheet_subtitle).visibility = View.GONE
         view.findViewById<View>(R.id.sheet_remove).visibility = View.GONE
@@ -698,7 +682,7 @@ class QuickPanelEditorActivity : AppCompatActivity(),
             }
             content.addView(row)
         }
-        sheet.show()
+        LyraSheet.show(sheet)
     }
 
     private fun removeBlock(type: QuickPanelBlockType) {

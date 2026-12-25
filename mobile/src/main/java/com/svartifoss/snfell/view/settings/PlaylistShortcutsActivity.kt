@@ -4,6 +4,7 @@ import android.content.Intent
 import android.os.Bundle
 import android.view.View
 import androidx.appcompat.app.AppCompatActivity
+import com.svartifoss.snfell.view.SystemBars
 import com.svartifoss.snfell.R
 import com.svartifoss.snfell.view.actionlist.SavedShortcutsFragment
 
@@ -19,6 +20,11 @@ class PlaylistShortcutsActivity : AppCompatActivity() {
         findViewById<View>(R.id.button_back).setOnClickListener { finish() }
         findViewById<View>(R.id.button_add).setOnClickListener { shortcuts.addShortcut() }
         if (savedInstanceState == null) pendingImport = intent
+    }
+
+    override fun onStart() {
+        super.onStart()
+        SystemBars.runBehind(this, findViewById(R.id.recycler))
     }
 
     override fun onNewIntent(intent: Intent) {

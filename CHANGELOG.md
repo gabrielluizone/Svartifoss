@@ -48,6 +48,8 @@
 - **Less goes over Bluetooth while you are not looking.** With the app’s screens closed, a new song sends its title, its state and its cover, but no longer the whole queue with its pictures. The queue catches up as soon as you open the app.
 - **The watch app is about 31 MB smaller.** It keeps the fonts the layouts use and a few favourites, and gets any other font you pick from the phone. The first time takes a few seconds, with Google Sans in its place, and the font then stays on the watch. Both apps need this version for it.
 - **Settings reach the watch in a much smaller package.** Every change you make on the phone sends about an eighth of what it did. Both apps need this version for it.
+- **The phone app runs behind the navigation buttons.** The bar at the bottom of the screen is transparent now, also with gestures, and the mark of a touch on a tab is no longer cut there.
+- **The panels that slide up have the same shape everywhere.** The song details, the quick panel blocks and the shortcut window are round at the top and go down to the end of the screen.
 
 ### Fixed
 
@@ -81,6 +83,7 @@
 - **The shadow under the watch preview is no longer cut.** It ended in a straight line. It now fades out all the way around, on every screen with a preview.
 - **A title that fits stays still in the preview.** With the scrolling title chosen, short titles sat at the left edge on the phone, while the watch keeps them where the layout puts them.
 - **The preview stays where it is when many settings change at once.** After a reset or a saved theme it jumped to another screen, such as the queue.
+- **Titles no longer hide behind the clock on Android 15.** The settings search, backups, Watch themes, the shortcut import and a few more screens of the phone app were drawn under the status bar.
 
 ## 4.4.4 — KitKat Edition
 

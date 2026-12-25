@@ -1,0 +1,48 @@
+package com.svartifoss.snfell.res
+
+import java.io.File
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+/**
+ * From Android 15 on a screen that forgets the system bars has its title under the clock, and looks
+ * right on every older phone. So one object handles the bars, for every screen there is or will be.
+ */
+class SystemBarsContractTest {
+
+    private val sources = listOf("main", "play", "github").flatMap { set ->
+        File("src/$set/java").walkTopDown().filter { it.extension == "kt" }.toList()
+    }
+
+    @Test
+    fun `every screen is looked after from the start of the app`() {
+        assertTrue("SystemBars.install(this)" in
+                File("src/main/java/com/svartifoss/snfell/WearMusicCenter.kt").readText())
+    }
+
+    @Test
+    fun `no screen handles the bars a second time`() {
+        val own = sources.filter { "setOnApplyWindowInsetsListener" in it.readText() }.map { it.name }
+        assertEquals(setOf("SystemBars.kt", "MainActivity.kt"), own.toSet())
+        val handled = sources.filter { "SystemBars.Handled" in it.readText() }.map { it.name }
+        assertEquals(listOf("MainActivity.kt"), handled)
+
+        val layouts = listOf("main", "play", "github").flatMap { set ->
+            File("src/$set/res").walkTopDown().filter { it.extension == "xml" }.toList()
+        }
+        assertTrue("No resources found", layouts.isNotEmpty())
+        val fitted = layouts.filter { "fitsSystemWindows" in it.readText() }
+        assertTrue("SystemBars does this already: ${fitted.map { it.name }}", fitted.isEmpty())
+    }
+
+    @Test
+    fun `every bottom sheet reaches the end of the screen`() {
+        val sheets = sources.filter { " BottomSheetDialog(" in it.readText() }
+        assertTrue("No sheets found", sheets.isNotEmpty())
+        val own = sheets.filterNot { "LyraSheet.show(" in it.readText() }
+        assertTrue("Open it with LyraSheet.show: ${own.map { it.name }}", own.isEmpty())
+        assertEquals(listOf("LyraSheet.kt"),
+                sources.filter { "design_bottom_sheet" in it.readText() }.map { it.name })
+    }
+}

@@ -11,8 +11,6 @@ import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.lifecycleScope
 import com.google.android.gms.wearable.Wearable
 import com.google.android.material.button.MaterialButton
@@ -43,7 +41,6 @@ class WhatsNewActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_whats_new)
-        applySystemBarInsets(findViewById(R.id.whats_new_root))
 
         val accent = LyraAccent.resolve(this)
         // The same soft wash of the runtime accent behind an accent-tinted glyph the Updates screen
@@ -123,23 +120,5 @@ class WhatsNewActivity : AppCompatActivity() {
             }
             watchVersionText.text = version ?: getString(R.string.update_watch_version_unknown)
         }
-    }
-
-    private fun applySystemBarInsets(root: View) {
-        val initialLeft = root.paddingLeft
-        val initialTop = root.paddingTop
-        val initialRight = root.paddingRight
-        val initialBottom = root.paddingBottom
-        ViewCompat.setOnApplyWindowInsetsListener(root) { view, windowInsets ->
-            val bars = windowInsets.getInsets(
-                    WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout())
-            view.setPadding(
-                    initialLeft + bars.left,
-                    initialTop + bars.top,
-                    initialRight + bars.right,
-                    initialBottom + bars.bottom)
-            windowInsets
-        }
-        ViewCompat.requestApplyInsets(root)
     }
 }

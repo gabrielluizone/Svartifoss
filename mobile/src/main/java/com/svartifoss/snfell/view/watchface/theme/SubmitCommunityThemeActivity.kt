@@ -35,6 +35,7 @@ import com.svartifoss.snfell.view.settings.PhoneTheme
 import com.svartifoss.snfell.common.CommunityThemeScreenshots
 import com.svartifoss.snfell.view.LyraAccent
 import com.svartifoss.snfell.view.MusicLoadingBarsView
+import com.svartifoss.snfell.view.SystemBars
 import com.svartifoss.snfell.view.applyLyraDialogStyling
 import com.svartifoss.snfell.view.watchface.WatchPreviewView
 import java.io.ByteArrayOutputStream
@@ -103,6 +104,7 @@ class SubmitCommunityThemeActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_submit_community_theme)
+        SystemBars.runBehind(this, findViewById(R.id.submission_scroll))
         defaultPrefs = PreferenceManager.getDefaultSharedPreferences(this)
 
         val requestedProfileId = intent.getStringExtra(EXTRA_PROFILE_ID)

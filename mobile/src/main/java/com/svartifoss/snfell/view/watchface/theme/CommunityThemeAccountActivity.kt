@@ -18,6 +18,7 @@ import com.svartifoss.snfell.view.Notice
 import com.svartifoss.snfell.view.settings.PhoneTheme
 import com.svartifoss.snfell.view.LyraAccent
 import com.svartifoss.snfell.view.MusicLoadingBarsView
+import com.svartifoss.snfell.view.SystemBars
 import com.svartifoss.snfell.view.applyLyraDialogStyling
 import kotlinx.coroutines.launch
 import timber.log.Timber
@@ -58,6 +59,7 @@ class CommunityThemeAccountActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_community_theme_account)
+        SystemBars.runBehind(this, findViewById(R.id.account_scroll))
 
         accountRepository = CommunityThemeAccountRepository()
         deletionRepository = CommunityThemeAccountDeletionRepository()

@@ -5,10 +5,12 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/drawer_layout"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:fitsSystemWindows="true">
+    android:layout_height="match_parent">
 
+    <!-- Drawn from edge to edge. MainActivity keeps the content clear of the system bars, and lets
+         the tabs, or whatever is last on the screen, go on behind the navigation bar. -->
     <androidx.coordinatorlayout.widget.CoordinatorLayout
+        android:id="@+id/main_content"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:background="?attr/lyraPageBackground">
@@ -139,6 +141,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_gravity="bottom"
+        android:background="?attr/lyraPageBackground"
         android:orientation="vertical">
 
         <!-- Thin separator between content and bottom area -->
@@ -312,8 +315,9 @@
         android:layout_width="wrap_content"
         android:layout_height="match_parent"
         android:layout_gravity="start"
-        android:fitsSystemWindows="true"
+        app:bottomInsetScrimEnabled="false"
         app:headerLayout="@layout/nav_header_main"
+        app:topInsetScrimEnabled="false"
         android:background="?attr/lyraPageBackground" />
 
 </androidx.drawerlayout.widget.DrawerLayout>

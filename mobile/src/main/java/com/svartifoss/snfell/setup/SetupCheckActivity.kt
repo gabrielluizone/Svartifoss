@@ -19,8 +19,6 @@ import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
@@ -85,7 +83,6 @@ class SetupCheckActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_setup_check)
-        applySystemBarInsets(findViewById(R.id.setup_root))
         accessTried = savedInstanceState?.getBoolean(STATE_ACCESS_TRIED) == true
 
         accent = LyraAccent.resolve(this)
@@ -278,15 +275,5 @@ class SetupCheckActivity : AppCompatActivity() {
         private const val STATE_ACCESS_TRIED = "access_tried"
         private const val REFRESH_MS = 2_000L
         private const val PATIENT_READINGS = 3
-
-        /** Shared with [MusicAppsCheckActivity], which uses the same layout. */
-        internal fun applySystemBarInsets(root: View) {
-            ViewCompat.setOnApplyWindowInsetsListener(root) { view, insets ->
-                val bars = insets.getInsets(
-                        WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout())
-                view.setPadding(bars.left, bars.top, bars.right, bars.bottom)
-                insets
-            }
-        }
     }
 }

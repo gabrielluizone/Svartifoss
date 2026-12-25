@@ -19,6 +19,7 @@ import com.svartifoss.snfell.setup.SetupCheckActivity
 import com.svartifoss.snfell.view.LyraAccent
 import com.svartifoss.snfell.view.TitledActivity
 import com.svartifoss.snfell.common.R as commonR
+import com.svartifoss.snfell.view.SystemBars
 
 /**
  * "Guide" tab — a static, scrollable walkthrough of everything the watch app can do (screen-zone
@@ -33,6 +34,7 @@ class TutorialFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+        SystemBars.runBehind(requireActivity(), view as ViewGroup)
 
         // This is a standalone Activity, outside MainActivity's live accent traversal, so every
         // accent-coloured element here needs its own one-shot resolve - the layout's own

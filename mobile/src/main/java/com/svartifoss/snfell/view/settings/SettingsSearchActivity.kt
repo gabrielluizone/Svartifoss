@@ -16,6 +16,7 @@ import androidx.core.widget.doAfterTextChanged
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.svartifoss.snfell.R
+import com.svartifoss.snfell.view.SystemBars
 import com.svartifoss.snfell.view.LyraAccent
 
 /**
@@ -59,6 +60,7 @@ class SettingsSearchActivity : AppCompatActivity() {
         clearButton = findViewById(R.id.button_clear)
 
         val recycler = findViewById<RecyclerView>(R.id.recycler)
+        SystemBars.runBehind(this, recycler)
         recycler.layoutManager = LinearLayoutManager(this)
         adapter = ResultsAdapter(accent) { finishWith(it) }
         recycler.adapter = adapter

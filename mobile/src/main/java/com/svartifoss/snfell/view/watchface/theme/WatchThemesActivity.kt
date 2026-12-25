@@ -32,6 +32,7 @@ import com.google.android.material.textfield.TextInputLayout
 import com.svartifoss.snfell.R
 import com.svartifoss.snfell.common.AppearanceContext
 import com.svartifoss.snfell.common.ThemeAppearance
+import com.svartifoss.snfell.view.SystemBars
 import com.svartifoss.snfell.view.LyraAccent
 import com.svartifoss.snfell.view.watchface.WatchPreviewView
 import com.svartifoss.snfell.view.watchface.home.WatchLookThumbnailer
@@ -131,6 +132,7 @@ class WatchThemesActivity : AppCompatActivity() {
         pictures = WatchLookThumbnailer(this).also { renderer ->
             renderer.listener = WatchLookThumbnailer.Listener { key, _ -> adapter.redraw(key) }
         }
+        SystemBars.runBehind(this, findViewById(R.id.theme_list))
         findViewById<RecyclerView>(R.id.theme_list).apply {
             layoutManager = LinearLayoutManager(this@WatchThemesActivity)
             adapter = this@WatchThemesActivity.adapter

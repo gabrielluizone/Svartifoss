@@ -23,7 +23,6 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.widget.TooltipCompat
 import androidx.core.graphics.ColorUtils
 import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat.AccessibilityActionCompat
 import androidx.lifecycle.lifecycleScope
 import androidx.preference.PreferenceManager
@@ -216,7 +215,6 @@ class CommunityThemeDetailActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_community_theme_detail)
-        applySystemBarInsets(findViewById(R.id.community_theme_detail_root))
 
         defaultPrefs = PreferenceManager.getDefaultSharedPreferences(this)
         themeRepository = WatchThemeRepository(this)
@@ -811,25 +809,6 @@ class CommunityThemeDetailActivity : AppCompatActivity() {
                 getColor(R.color.lyra_text_secondary),
                 0.55f)
         return LyraAccent.contrastSafe(outlineSeed, surface, minimumContrast = 3.0)
-    }
-
-    private fun applySystemBarInsets(root: View) {
-        val initialLeft = root.paddingLeft
-        val initialTop = root.paddingTop
-        val initialRight = root.paddingRight
-        val initialBottom = root.paddingBottom
-        ViewCompat.setOnApplyWindowInsetsListener(root) { view, windowInsets ->
-            val bars = windowInsets.getInsets(
-                    WindowInsetsCompat.Type.systemBars() or
-                            WindowInsetsCompat.Type.displayCutout())
-            view.setPadding(
-                    initialLeft + bars.left,
-                    initialTop + bars.top,
-                    initialRight + bars.right,
-                    initialBottom + bars.bottom)
-            windowInsets
-        }
-        ViewCompat.requestApplyInsets(root)
     }
 
     @Suppress("DEPRECATION")

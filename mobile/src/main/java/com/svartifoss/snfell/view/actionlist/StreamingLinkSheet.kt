@@ -4,9 +4,7 @@ import android.content.ClipboardManager
 import android.content.Context
 import android.content.res.ColorStateList
 import android.graphics.Bitmap
-import android.graphics.Color
 import android.graphics.Outline
-import android.graphics.drawable.ColorDrawable
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewOutlineProvider
@@ -25,7 +23,6 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.doOnLayout
 import androidx.core.widget.doAfterTextChanged
 import androidx.preference.PreferenceManager
-import com.google.android.material.bottomsheet.BottomSheetBehavior
 import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.google.android.material.button.MaterialButton
 import com.google.android.material.textfield.TextInputEditText
@@ -45,6 +42,7 @@ import com.svartifoss.snfell.music.ShortcutArtworkStore
 import com.svartifoss.snfell.music.ShortcutCovers
 import com.svartifoss.snfell.music.StreamingShortcutLinks
 import com.svartifoss.snfell.view.LyraAccent
+import com.svartifoss.snfell.view.LyraSheet
 import com.svartifoss.snfell.view.MusicLoadingBarsView
 import com.svartifoss.snfell.view.lookup.OnlineLookup
 import com.svartifoss.snfell.view.lookup.OnlineLookupOffer
@@ -125,14 +123,10 @@ class StreamingLinkSheet(
         roundTop(view)
         dialog = BottomSheetDialog(context)
         dialog.setContentView(view)
-        dialog.window?.apply {
-            // The sheet paints its own background; the window behind it must not show a second one.
-            setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
-            // Hidden, not unspecified: with a text field in the window the system would otherwise
-            // raise the keyboard the moment the sheet opens.
-            setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_STATE_HIDDEN or
-                    WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE)
-        }
+        // Hidden, not unspecified: with a text field in the window the system would otherwise raise
+        // the keyboard the moment the sheet opens.
+        dialog.window?.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_STATE_HIDDEN or
+                WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE)
         dialog.setOnDismissListener {
             lookupJob?.cancel()
             scope.cancel()
@@ -151,15 +145,7 @@ class StreamingLinkSheet(
         updateAddEnabled()
         setUpCover()
 
-        dialog.show()
-        dialog.findViewById<View>(com.google.android.material.R.id.design_bottom_sheet)?.let { sheet ->
-            // Material sets its own background during the first layout, behind the rounded corners.
-            sheet.doOnLayout { it.background = null }
-            BottomSheetBehavior.from(sheet).apply {
-                skipCollapsed = true
-                state = BottomSheetBehavior.STATE_EXPANDED
-            }
-        }
+        LyraSheet.show(dialog)
         return dialog
     }
 

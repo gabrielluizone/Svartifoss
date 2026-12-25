@@ -25,7 +25,6 @@ import androidx.appcompat.content.res.AppCompatResources
 import androidx.core.graphics.ColorUtils
 import androidx.core.graphics.drawable.DrawableCompat
 import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.doOnLayout
 import androidx.core.view.isVisible
 import androidx.core.widget.doAfterTextChanged
@@ -53,6 +52,7 @@ import com.svartifoss.snfell.view.MusicLoadingBarsView
 import com.svartifoss.snfell.view.applyLyraDialogStyling
 import com.google.android.material.imageview.ShapeableImageView
 import com.svartifoss.snfell.common.CommunityThemeScreenshots
+import com.svartifoss.snfell.view.SystemBars
 import com.svartifoss.snfell.common.SampledBitmaps
 import com.svartifoss.snfell.view.watchface.WatchPreviewView
 import kotlinx.coroutines.CancellationException
@@ -265,7 +265,6 @@ class OnlineThemesActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_community_theme_gallery)
-        applySystemBarInsets(findViewById(R.id.community_gallery_root))
 
         themeRepository = WatchThemeRepository(this)
         catalogRepository = OnlineThemesRepository(this)
@@ -310,6 +309,7 @@ class OnlineThemesActivity : AppCompatActivity() {
         galleryList = findViewById(R.id.community_gallery_list)
         refreshButton = findViewById(R.id.community_gallery_refresh)
         submitFab = findViewById(R.id.community_gallery_submit)
+        SystemBars.runBehind(this, galleryList, floating = submitFab)
         findViewById<ImageButton>(R.id.community_gallery_submissions).setOnClickListener {
             startActivity(Intent(this, CommunityThemeSubmissionsActivity::class.java))
         }
@@ -924,25 +924,6 @@ class OnlineThemesActivity : AppCompatActivity() {
                 filterScroll.paddingTop,
                 dp(12),
                 filterScroll.paddingBottom)
-    }
-
-    private fun applySystemBarInsets(root: View) {
-        val initialLeft = root.paddingLeft
-        val initialTop = root.paddingTop
-        val initialRight = root.paddingRight
-        val initialBottom = root.paddingBottom
-        ViewCompat.setOnApplyWindowInsetsListener(root) { view, windowInsets ->
-            val bars = windowInsets.getInsets(
-                    WindowInsetsCompat.Type.systemBars() or
-                            WindowInsetsCompat.Type.displayCutout())
-            view.setPadding(
-                    initialLeft + bars.left,
-                    initialTop + bars.top,
-                    initialRight + bars.right,
-                    initialBottom + bars.bottom)
-            windowInsets
-        }
-        ViewCompat.requestApplyInsets(root)
     }
 
     private fun shapeDrawable(

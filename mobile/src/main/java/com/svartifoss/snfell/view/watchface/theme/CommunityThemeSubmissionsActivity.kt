@@ -16,6 +16,7 @@ import com.svartifoss.snfell.view.Notice
 import com.svartifoss.snfell.view.settings.PhoneTheme
 import com.svartifoss.snfell.view.LyraAccent
 import com.svartifoss.snfell.view.MusicLoadingBarsView
+import com.svartifoss.snfell.view.SystemBars
 import com.svartifoss.snfell.view.applyLyraDialogStyling
 import kotlinx.coroutines.launch
 import timber.log.Timber
@@ -44,6 +45,7 @@ class CommunityThemeSubmissionsActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_community_theme_submissions)
+        SystemBars.runBehind(this, findViewById(R.id.submissions_scroll))
 
         submissions = CommunityThemeSubmissionsRepository()
         onlineThemes = OnlineThemesRepository(this)

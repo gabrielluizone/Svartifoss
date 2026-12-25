@@ -68,7 +68,6 @@ class MusicAppsCheckActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_setup_check)
-        SetupCheckActivity.applySystemBarInsets(findViewById(R.id.setup_root))
         findViewById<TextView>(R.id.setup_title).setText(R.string.music_apps_check)
         findViewById<TextView>(R.id.setup_intro).setText(R.string.music_apps_check_intro)
 

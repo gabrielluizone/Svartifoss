@@ -9,6 +9,7 @@ import android.os.Handler
 import android.os.Looper
 import android.os.SystemClock
 import android.view.View
+import android.view.ViewGroup
 import android.view.Gravity
 import androidx.activity.viewModels
 import androidx.appcompat.app.ActionBarDrawerToggle
@@ -19,6 +20,7 @@ import androidx.recyclerview.widget.RecyclerView
 import com.svartifoss.snfell.NotificationService
 import com.svartifoss.snfell.R
 import com.svartifoss.snfell.view.Notice
+import com.svartifoss.snfell.view.SystemBars
 import com.svartifoss.snfell.view.settings.PhoneTheme
 import com.svartifoss.snfell.music.QueueArtworkResolver
 import com.svartifoss.snfell.common.CommPaths
@@ -33,6 +35,7 @@ import com.svartifoss.snfell.support.DrawerSupportSection
 import com.svartifoss.snfell.view.ActivityResultReceiver
 import com.svartifoss.snfell.view.FabFragment
 import com.svartifoss.snfell.view.LyraAccent
+import com.svartifoss.snfell.view.LyraSheet
 import com.svartifoss.snfell.view.TitledActivity
 import com.svartifoss.snfell.view.actionlist.ActionsFragment
 import com.svartifoss.snfell.view.buttonconfig.ControlsFragment
@@ -49,10 +52,13 @@ import android.widget.ImageView
 import android.widget.LinearLayout
 import androidx.core.content.ContextCompat
 import androidx.core.graphics.drawable.DrawableCompat
+import androidx.core.view.ViewCompat
 import androidx.core.view.children
+import androidx.core.view.isVisible
+import androidx.core.view.updateLayoutParams
+import androidx.core.view.updatePadding
 import androidx.palette.graphics.Palette
 import androidx.preference.PreferenceManager
-import com.google.android.material.bottomsheet.BottomSheetBehavior
 import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.google.android.material.tabs.TabLayout
 import androidx.lifecycle.lifecycleScope
@@ -75,7 +81,7 @@ private const val REQUEST_CODE_SETTINGS_SEARCH = 1003
 private const val NOTIFICATION_ACCESS_PROMPTED_PREF = "notification_access_prompted"
 
 class MainActivity : WearCompanionPhoneActivity(),
-        TitledActivity, ActivityResultReceiver, HasAndroidInjector {
+        TitledActivity, ActivityResultReceiver, HasAndroidInjector, SystemBars.Handled {
 
     private companion object {
         /** Fallback refresh for a player that moves the active entry without publishing a new
@@ -150,6 +156,9 @@ class MainActivity : WearCompanionPhoneActivity(),
     private var lastPaletteArt: Bitmap? = null
     private var lastPaletteDescription: String? = null
     private var lastAppliedAccentColor: Int? = null
+
+    /** How far the system's navigation bar reaches up from the end of the screen. */
+    private var navigationBarHeight = 0
 
     /**
      * Whether this screen is started - the only time the mini player has anyone to show anything
@@ -308,11 +317,7 @@ class MainActivity : WearCompanionPhoneActivity(),
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        // DrawerLayout paints its own status-bar scrim in the top inset region, defaulting to the
-        // theme's colorPrimaryDark (lyra_sage_dark, green). Opaque status bars used to hide it, but
-        // targetSdk 35 forces edge-to-edge on Android 15 (statusBarColor is ignored), exposing the
-        // green scrim. Match it to the app background so the status-bar area reads as one surface.
-        binding.drawerLayout.setStatusBarBackgroundColor(PhoneTheme.background(this))
+        fitSystemBars()
 
         setSupportActionBar(binding.toolbar)
         supportActionBar?.setDisplayShowTitleEnabled(true)
@@ -565,23 +570,44 @@ class MainActivity : WearCompanionPhoneActivity(),
     }
 
     private fun setMiniPlayerVisible(visible: Boolean) {
-        binding.miniPlayer.visibility = if (visible) View.VISIBLE else View.GONE
-        val navH = resources.getDimensionPixelSize(R.dimen.bottom_nav_height)
-        val miniH = if (visible) resources.getDimensionPixelSize(R.dimen.mini_player_height) else 0
-        binding.fragmentContainer.setPadding(0, 0, 0, navH + miniH)
-
-        val margin = navH + miniH + resources.getDimensionPixelSize(R.dimen.fab_margin)
-        val fabParams = binding.fab.layoutParams as androidx.coordinatorlayout.widget.CoordinatorLayout.LayoutParams
-        fabParams.bottomMargin = margin
-        binding.fab.layoutParams = fabParams
-
-        val fabPlayParams = binding.fabPlay.layoutParams as androidx.coordinatorlayout.widget.CoordinatorLayout.LayoutParams
-        fabPlayParams.bottomMargin = margin
-        binding.fabPlay.layoutParams = fabPlayParams
-
+        binding.miniPlayer.isVisible = visible
+        layOutBottom()
         updatePlayFabVisibility(null)
 
         if (visible) startProgressUpdates() else stopProgressUpdates()
+    }
+
+    /**
+     * Keeps the content clear of the system bars, except at the bottom: there the tabs go on to the
+     * end of the screen, and with them the mark of a touch on one.
+     */
+    private fun fitSystemBars() {
+        // The tabs would pad themselves for all four sides, three of which are done here.
+        ViewCompat.setOnApplyWindowInsetsListener(binding.bottomNav) { _, insets -> insets }
+        ViewCompat.setOnApplyWindowInsetsListener(binding.mainContent) { content, insets ->
+            val taken = SystemBars.taken(insets)
+            content.setPadding(taken.left, taken.top, taken.right, 0)
+            navigationBarHeight = taken.bottom
+            layOutBottom()
+            insets
+        }
+        layOutBottom()
+    }
+
+    /** Gives the page the room that the tabs and the mini player leave it. */
+    private fun layOutBottom() {
+        binding.bottomNav.updatePadding(bottom = navigationBarHeight)
+        val player = if (binding.miniPlayer.isVisible) {
+            resources.getDimensionPixelSize(R.dimen.mini_player_height)
+        } else 0
+        val covered = resources.getDimensionPixelSize(R.dimen.bottom_nav_height) + player +
+                navigationBarHeight
+        binding.fragmentContainer.updatePadding(bottom = covered)
+
+        val margin = covered + resources.getDimensionPixelSize(R.dimen.fab_margin)
+        for (button in listOf(binding.fab, binding.fabPlay)) {
+            button.updateLayoutParams<ViewGroup.MarginLayoutParams> { bottomMargin = margin }
+        }
     }
 
     private fun isDarkThemeActive(): Boolean =
@@ -936,13 +962,6 @@ class MainActivity : WearCompanionPhoneActivity(),
         val dialogView = layoutInflater.inflate(R.layout.dialog_media_details, null)
         dialog.setContentView(dialogView)
 
-        // Fix status bar color: ensure dialog window background matches app theme
-        dialog.window?.apply {
-            val bgColor = PhoneTheme.background(this@MainActivity)
-            setBackgroundDrawable(android.graphics.drawable.ColorDrawable(android.graphics.Color.TRANSPARENT))
-            statusBarColor = bgColor
-        }
-
         mediaDetailsDialog = dialog
 
         detailAlbumArt = dialogView.findViewById(R.id.detail_album_art)
@@ -1028,19 +1047,9 @@ class MainActivity : WearCompanionPhoneActivity(),
             queueAdapter = null
         }
 
-        // Show first so views are attached to the window
-        dialog.show()
-
-        // Fix sheet size: make the sheet non-draggable, stay wrap_content, and set to STATE_EXPANDED
-        // so it opens fully at its natural compact height and cannot be dragged to the top.
-        val bottomSheetView = dialog.findViewById<android.view.View>(com.google.android.material.R.id.design_bottom_sheet)
-        bottomSheetView?.background = android.graphics.drawable.ColorDrawable(android.graphics.Color.TRANSPARENT)
-        if (bottomSheetView != null) {
-            val behavior = BottomSheetBehavior.from(bottomSheetView)
-            behavior.skipCollapsed = true
-            behavior.isDraggable = false
-            behavior.state = BottomSheetBehavior.STATE_EXPANDED
-        }
+        // Before the rest, so that the views are attached to the window. The list inside scrolls, so
+        // the sheet itself does not follow the finger.
+        LyraSheet.show(dialog, draggable = false)
 
         // Then populate with current data (views are now ready)
         val metadata = miniPlayerController?.metadata

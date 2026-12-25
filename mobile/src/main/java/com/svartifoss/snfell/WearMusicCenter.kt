@@ -29,6 +29,7 @@ import dagger.android.HasAndroidInjector
 import com.svartifoss.snfell.view.watchface.theme.WatchThemeRepository
 import com.svartifoss.snfell.view.settings.AppLanguage
 import com.svartifoss.snfell.view.Notice
+import com.svartifoss.snfell.view.SystemBars
 import com.svartifoss.snfell.view.settings.PhoneTheme
 import com.svartifoss.snfell.view.settings.UserFontStore
 import pl.tajchert.exceptionwear.ExceptionDataListenerService
@@ -131,6 +132,7 @@ class WearMusicCenter : Application(), HasAndroidInjector {
             Timber.w(e, "Could not publish the imported font to the watch")
         }
         PhoneTheme.install(this)
+        SystemBars.install(this)
         Notice.install(this)
         // Before any activity is created, so the first screen is already in the chosen language.
         AppLanguage.applyStored(this)
