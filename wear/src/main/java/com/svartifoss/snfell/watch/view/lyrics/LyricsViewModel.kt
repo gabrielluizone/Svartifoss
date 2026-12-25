@@ -72,7 +72,7 @@ class LyricsViewModel @Inject constructor(
 ) : ViewModel() {
 
     /** The shared fetch/retry/discard machinery - see [LyricsFeed]. Enabled for as long as this
-     *  screen exists, which is exactly when its lyrics are wanted. */
+     *  screen exists, and asking only while it is on - see [follow]. */
     private val feed = LyricsFeed(phoneConnection, viewModelScope).apply { setEnabled(true) }
 
     val state: LiveData<LyricsUiState> = feed.state
@@ -143,6 +143,9 @@ class LyricsViewModel @Inject constructor(
 
     private var tickerJob: Job? = null
 
+    /** Whether this screen is on, and so follows the phone. */
+    private var following = false
+
     private val stateObserver = Observer<Resource<MusicState>?> { resource ->
         val state = resource?.data
         latestState = state
@@ -152,6 +155,7 @@ class LyricsViewModel @Inject constructor(
         // touched that anchor for the rest of the track. PhoneConnection.playbackClock holds one
         // anchor for the whole app and keeps it corrected whether this screen exists or not.
         _track.value = state?.let { LyricsTrack(it.title, it.artist, it.durationMs) }
+        updateTicker()
     }
 
     private val artObserver = Observer<Bitmap?> { bitmap ->
@@ -165,19 +169,40 @@ class LyricsViewModel @Inject constructor(
     }
 
     init {
-        phoneConnection.musicState.observeForever(stateObserver)
-        artwork.observeForever(artObserver)
+        // The words arriving is what gives the position something to move.
+        feed.state.observeForever { updateTicker() }
+        follow(true)
 
         // Opening the screen is one of the events worth a check - not because the estimate is
         // untrustworthy by then (it is being corrected continuously), but because this is the
         // surface where an error is most visible, and the first line drawn should be the right one.
         phoneConnection.requestPlaybackResync()
-
-        restartTicker()
     }
 
     /**
-     * (Re)starts the position ticker at the cadence the current ambient state calls for.
+     * Follows the phone while this screen is on. A stopped one is not on: lowering the wrist stops
+     * it when the watch has no always-on display, and it used to go on asking for the words of
+     * every new song, ticking, and holding the connection to the phone open.
+     */
+    private fun follow(value: Boolean) {
+        if (following == value) return
+        following = value
+        feed.setVisible(value)
+        if (value) {
+            phoneConnection.musicState.observeForever(stateObserver)
+            artwork.observeForever(artObserver)
+        } else {
+            phoneConnection.musicState.removeObserver(stateObserver)
+            artwork.removeObserver(artObserver)
+        }
+        updateTicker()
+    }
+
+    /**
+     * Starts or stops the position ticker, at the cadence the current ambient state calls for.
+     *
+     * Only synced words move with the position, and only while the music plays. Anything else gets
+     * the position once, here: a pause, a seek and a return to the screen all arrive as a state.
      *
      * Restarted rather than left to notice on its own iteration, and that distinction is the whole
      * point: `delay` fixes its duration when the wait *begins*, so a loop that entered the ambient
@@ -186,12 +211,14 @@ class LyricsViewModel @Inject constructor(
      * a minute of the words simply not moving, and only sometimes, depending on where in the cycle
      * the wrist came up. Cancelling and relaunching makes the new cadence take effect now.
      */
-    private fun restartTicker() {
+    private fun updateTicker() {
         tickerJob?.cancel()
+        tick()
+        if (!following || state.value !is LyricsUiState.Synced || latestState?.playing != true) return
         tickerJob = viewModelScope.launch {
             while (isActive) {
-                tick()
                 delay(if (ambient) AMBIENT_TICK_MS else TICK_MS)
+                tick()
             }
         }
     }
@@ -212,7 +239,7 @@ class LyricsViewModel @Inject constructor(
         phoneConnection.setPositionViewerLive(this, !value)
         // Relaunches at the new cadence and ticks immediately, so the wrist coming up catches the
         // lyric up at once instead of waiting out the ambient delay already in flight.
-        restartTicker()
+        updateTicker()
     }
 
     /** Recomputes the position for an ambient redraw, so the line is right exactly when the pixels
@@ -224,6 +251,7 @@ class LyricsViewModel @Inject constructor(
      *  comes back while still ambient registers as one whose readout is not moving. */
     fun setShowingPosition(showing: Boolean) {
         phoneConnection.setPositionViewer(this, showing)
+        follow(showing)
         if (showing && ambient) phoneConnection.setPositionViewerLive(this, false)
     }
 
@@ -377,9 +405,8 @@ class LyricsViewModel @Inject constructor(
     override fun onCleared() {
         super.onCleared()
         phoneConnection.setPositionViewer(this, false)
+        follow(false)
         feed.release()
-        phoneConnection.musicState.removeObserver(stateObserver)
-        artwork.removeObserver(artObserver)
     }
 
     private companion object {

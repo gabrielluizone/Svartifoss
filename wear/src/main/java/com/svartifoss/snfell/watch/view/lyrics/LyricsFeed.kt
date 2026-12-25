@@ -8,6 +8,7 @@ import com.svartifoss.snfell.common.LyricsStatus
 import com.svartifoss.snfell.proto.LyricsResponse
 import com.svartifoss.snfell.proto.MusicState
 import com.svartifoss.snfell.watch.communication.PhoneConnection
+import com.svartifoss.snfell.watch.view.TrackLookup
 import com.matejdro.wearutils.lifecycle.Resource
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
@@ -36,9 +37,10 @@ class LyricsFeed(
 
     private var enabled = false
 
-    /** Identity of the track the outstanding request belongs to; null before the first one. */
-    private var requestedKey: String? = null
-    private var latestTrack: MusicState? = null
+    private var visible = true
+    private var following = false
+
+    private val lookup = TrackLookup()
     private var timeoutJob: Job? = null
 
     private val stateObserver = Observer<Resource<MusicState>?> { resource ->
@@ -59,53 +61,68 @@ class LyricsFeed(
         if (enabled == value) return
         enabled = value
 
-        if (value) {
-            phoneConnection.musicState.observeForever(stateObserver)
-            phoneConnection.lyrics.observeForever(lyricsObserver)
-        } else {
-            phoneConnection.musicState.removeObserver(stateObserver)
-            phoneConnection.lyrics.removeObserver(lyricsObserver)
-            timeoutJob?.cancel()
-            requestedKey = null
-            latestTrack = null
+        follow()
+        if (!value) {
+            lookup.forget()
             _state.value = LyricsUiState.Loading
         }
     }
 
+    /**
+     * Whether the screen that shows this is on. With it off nobody reads the answer, so nothing is
+     * asked for and the connection to the phone is no longer held open. What is here stays.
+     */
+    fun setVisible(value: Boolean) {
+        visible = value
+        follow()
+    }
+
     fun release() = setEnabled(false)
+
+    private fun follow() {
+        val follow = enabled && visible
+        if (follow == following) return
+        following = follow
+        if (follow) {
+            lookup.onVisit()
+            // The answer before the track: one that came with the screen off is then known, and not
+            // asked for again.
+            phoneConnection.lyrics.observeForever(lyricsObserver)
+            phoneConnection.musicState.observeForever(stateObserver)
+        } else {
+            phoneConnection.musicState.removeObserver(stateObserver)
+            phoneConnection.lyrics.removeObserver(lyricsObserver)
+            timeoutJob?.cancel()
+        }
+    }
 
     private fun onMusicState(state: MusicState?) {
         if (state == null || (state.title.isNullOrBlank() && state.artist.isNullOrBlank())) {
-            latestTrack = null
-            requestedKey = null
+            lookup.forget()
             _state.value = LyricsUiState.NoTrack
             return
         }
-
-        latestTrack = state
 
         // MusicState arrives on every position update, not only on a track change. Re-requesting
         // per update would mean a request every couple of seconds against a rate-limited service
         // for an answer that cannot have changed - so key on the track's identity, rounding the
         // duration to seconds because the reported length wobbles by a few milliseconds between
         // updates on some players.
-        val key = trackKey(state.title, state.artist, state.durationMs)
-        if (key != requestedKey) {
-            requestedKey = key
+        if (lookup.shouldAsk(trackKey(state.title, state.artist, state.durationMs))) {
             _state.value = LyricsUiState.Loading
             request(state)
         }
     }
 
     private fun request(state: MusicState) {
-        val requestedFor = requestedKey
+        val requestedFor = lookup.key
         scope.launch {
             try {
                 phoneConnection.requestLyrics(state.title, state.artist, state.durationMs)
             } catch (e: Exception) {
                 // Phone out of range, Play Services down. Nothing will answer, so say so now
                 // instead of leaving the screen waiting until the timeout.
-                if (requestedKey == requestedFor) _state.value = LyricsUiState.Failed
+                if (lookup.key == requestedFor) _state.value = LyricsUiState.Failed
             }
         }
 
@@ -116,7 +133,7 @@ class LyricsFeed(
             // listener, which *starts* that service but cannot hand it the payload - the service's
             // own listener is not registered yet. By the time this fires it is.
             delay(RETRY_MS)
-            if (requestedKey != requestedFor || _state.value !is LyricsUiState.Loading) {
+            if (lookup.key != requestedFor || _state.value !is LyricsUiState.Loading) {
                 return@launch
             }
             try {
@@ -127,7 +144,7 @@ class LyricsFeed(
             }
 
             delay(RESPONSE_TIMEOUT_MS - RETRY_MS)
-            if (requestedKey == requestedFor && _state.value is LyricsUiState.Loading) {
+            if (lookup.key == requestedFor && _state.value is LyricsUiState.Loading) {
                 _state.value = LyricsUiState.Failed
             }
         }
@@ -137,7 +154,8 @@ class LyricsFeed(
         // Discard an answer for a track already skipped past. The phone echoes the request's fields
         // precisely so this comparison is possible - without it, a slow lookup landing after two
         // skips would put the wrong song's words on screen, and nothing about them would look wrong.
-        if (trackKey(response.title, response.artist, response.durationMs) != requestedKey) {
+        if (!lookup.accept(trackKey(response.title, response.artist, response.durationMs),
+                        usable = response.status != LyricsStatus.FAILED)) {
             return
         }
 

@@ -6,6 +6,7 @@ import androidx.lifecycle.Observer
 import com.svartifoss.snfell.proto.MusicState
 import com.svartifoss.snfell.proto.TrackMetadata
 import com.svartifoss.snfell.watch.communication.PhoneConnection
+import com.svartifoss.snfell.watch.view.TrackLookup
 import com.matejdro.wearutils.lifecycle.Resource
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
@@ -31,8 +32,10 @@ class MetadataFeed(
 
     private var enabled = false
 
-    /** Identity of the track the outstanding request belongs to; null before the first one. */
-    private var requestedKey: String? = null
+    private var visible = true
+    private var following = false
+
+    private val lookup = TrackLookup()
 
     private val stateObserver = Observer<Resource<MusicState>?> { resource ->
         onMusicState(resource?.data)
@@ -46,25 +49,45 @@ class MetadataFeed(
         if (enabled == value) return
         enabled = value
 
-        if (value) {
-            phoneConnection.musicState.observeForever(stateObserver)
-            phoneConnection.trackMetadata.observeForever(metadataObserver)
-        } else {
-            phoneConnection.musicState.removeObserver(stateObserver)
-            phoneConnection.trackMetadata.removeObserver(metadataObserver)
+        follow()
+        if (!value) {
             // Cleared rather than merely unsubscribed, so re-selecting this face asks again instead
-            // of waiting for a track change that may never come - the same reasoning LyricsFeed
-            // records for its own release.
-            requestedKey = null
+            // of waiting for a track change that may never come.
+            lookup.forget()
             _state.value = null
         }
     }
 
+    /**
+     * Whether the screen that shows this is on. With it off nobody reads the answer, so nothing is
+     * asked for and the connection to the phone is no longer held open. What is here stays.
+     */
+    fun setVisible(value: Boolean) {
+        visible = value
+        follow()
+    }
+
     fun release() = setEnabled(false)
+
+    private fun follow() {
+        val follow = enabled && visible
+        if (follow == following) return
+        following = follow
+        if (follow) {
+            lookup.onVisit()
+            // The answer before the track: one that came with the screen off is then known, and not
+            // asked for again.
+            phoneConnection.trackMetadata.observeForever(metadataObserver)
+            phoneConnection.musicState.observeForever(stateObserver)
+        } else {
+            phoneConnection.musicState.removeObserver(stateObserver)
+            phoneConnection.trackMetadata.removeObserver(metadataObserver)
+        }
+    }
 
     private fun onMusicState(state: MusicState?) {
         if (state == null || (state.title.isNullOrBlank() && state.artist.isNullOrBlank())) {
-            requestedKey = null
+            lookup.forget()
             _state.value = null
             return
         }
@@ -72,9 +95,7 @@ class MetadataFeed(
         // MusicState arrives on every playback change, not only on a track change. Keyed on the
         // track's identity so a pause does not re-run a file probe on the phone for an answer that
         // cannot have changed.
-        val key = trackKey(state.title, state.artist)
-        if (key != requestedKey) {
-            requestedKey = key
+        if (lookup.shouldAsk(trackKey(state.title, state.artist))) {
             _state.value = null
             scope.launch {
                 try {
@@ -91,7 +112,7 @@ class MetadataFeed(
         // Discard an answer for a track already skipped past. The phone echoes the request's fields
         // precisely so this is possible - without it a slow lookup landing after two skips would
         // put a confident, wrong table on screen, and nothing about it would look wrong.
-        if (trackKey(metadata.title, metadata.artist) != requestedKey) return
+        if (!lookup.accept(trackKey(metadata.title, metadata.artist))) return
 
         // A second answer for the same track is the enrichment arriving (see
         // TrackMetadata.enriched); it is a superset of the first, so replacing is right. Guarded

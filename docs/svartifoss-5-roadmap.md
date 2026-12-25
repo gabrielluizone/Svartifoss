@@ -69,6 +69,7 @@ Order is by what the person installing the app gains, then by risk.
 | C4 | Animations respect battery saver and "remove animations" | done, not seen on a watch |
 | C5 | The phone reacts to volume settings, not to every system setting | done |
 | C6 | Tiles and complications refresh once per change, asked for only when the state they read has landed (`MusicNews`) | done, not seen on a watch |
+| C7 | Lyrics and track details are asked for only with their screen on, which also lets the connection close (`TrackLookup`). The lyrics screen still holds the display on: once off, it could not turn itself back on for a later song with lyrics | done, not seen on a watch |
 
 ### D. Size and opening time
 

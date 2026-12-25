@@ -282,7 +282,13 @@ class MusicViewModel @Inject constructor(
 
     /** Tells the connection whether this screen is on display - it pauses the position checks and
      *  the neighbouring-cover decoding while no screen showing the position is. */
-    fun setShowingPosition(showing: Boolean) = phoneConnection.setPositionViewer(this, showing)
+    fun setShowingPosition(showing: Boolean) {
+        phoneConnection.setPositionViewer(this, showing)
+        // Verse, Metadata and the panel's lyric block ask the phone about every track, which is
+        // work for nobody while the player is off.
+        lyricsFeed.setVisible(showing)
+        metadataFeed.setVisible(showing)
+    }
 
     /**
      * Tells the connection whether the position this screen shows is moving ([live]) or is the

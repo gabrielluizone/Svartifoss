@@ -249,7 +249,9 @@ private fun SyncedLyrics(
                         ambient = ambient,
                         fontFamily = fontFamily,
                         onSeek = { onSeekToLine(line) },
-                        positionMs = positionMs,
+                        // Only the current line moves with it. Handed to every row, it redrew all
+                        // of them four times a second.
+                        positionMs = if (index == currentIndex) positionMs else 0L,
                         // Shared with the Verse face, which draws the same bar under its own current
                         // line - see LyricsParser.lineProgress.
                         lineProgress = if (index == currentIndex) {
@@ -260,7 +262,11 @@ private fun SyncedLyrics(
                         // The word-level renderer needs the same end-of-line boundary the progress
                         // bar above already resolves, or the line's last word would run out at a
                         // different moment than the hairline beneath it does.
-                        lineEndMs = LyricsParser.lineEnd(lines, index, durationMs) ?: positionMs)
+                        lineEndMs = if (index == currentIndex) {
+                            LyricsParser.lineEnd(lines, index, durationMs) ?: positionMs
+                        } else {
+                            0L
+                        })
             }
         }
         // Wear OS quality guideline WO-V8: a scrolling view shows its scroll bar while the
