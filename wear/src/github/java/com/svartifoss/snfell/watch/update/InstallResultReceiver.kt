@@ -58,7 +58,8 @@ class InstallResultReceiver : BroadcastReceiver() {
             else -> {
                 val message = intent.getStringExtra(PackageInstaller.EXTRA_STATUS_MESSAGE)
                 Timber.e("Update install failed: status %d, %s", status, message)
-                cleanUp(context)
+                // The received file stays: sending an update again abandons the one that was still
+                // waiting, which ends up here, and by then the file is the new one's.
                 notificationManager(context).cancel(NOTIFICATION_ID)
                 // The user aborting the confirm dialog isn't an error worth nagging about
                 if (status != PackageInstaller.STATUS_FAILURE_ABORTED) {

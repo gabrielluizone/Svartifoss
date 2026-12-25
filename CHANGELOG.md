@@ -73,6 +73,7 @@
 - **Verse no longer prints one line over another.** On a small watch, a long line pushed the one before it into the title. The line before now waits until there is room.
 - **The preview on the phone shows text at its real size.** Carousel, Verse, Metadata, the queue and the track time looked smaller there than on the watch.
 - **The watch menu stays on the list you opened.** The queue took the place of a library page or a search result when the song changed, and the menu could open again by itself after you closed it.
+- **Sending an update to the watch again works.** If the first one was still waiting for you to confirm it on the watch, the second could delete the file that had just arrived.
 
 ## 4.4.4 — KitKat Edition
 

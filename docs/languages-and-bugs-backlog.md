@@ -69,7 +69,6 @@ A watch exception forwarded to Crashlytics is filed under the version of the **p
 | Priority | Problem | Seen in | Notes |
 | --- | --- | --- | --- |
 | Medium | `ForegroundServiceDidNotStartInTimeException` for `MusicService` | 4.0 to 4.4 | Crash. No cause identified yet. |
-| Medium | Watch self-update fails with `FileNotFoundException` on `cache/wear-update.apk` | 4.4.1 to 4.4.3 | GitHub build only. Possibly two transfers overlapping in `ApkReceiverService`; not verified. |
 | Low | Watch: `Could not copy bitmap to parcel blob`, and `OutOfMemoryError` in `Bitmap.nativeCreate` | 4.4.2 | One event each. |
 | Low | ANR in `QueueArtworkResolver.remoteArtworkEnabled` | 4.4.3 | One event. It reads the default preferences on the main thread. |
 | Low | ANR in `MobvoiPinchInput.register` (TicWatch) | 4.3.1 | The sensor service blocked `registerListener` on the main thread. The call is still made there. |
@@ -80,6 +79,7 @@ A watch exception forwarded to Crashlytics is filed under the version of the **p
 | --- | --- |
 | Watch: `Service not registered: SysUiTileUpdateRequester` (the most frequent issue in both consoles) and `OutOfMemoryError: pthread_create` from the same Tile requester | 4.4.1 (`TileUpdateRequests`). The Play watch app gets it with 4.4.4. |
 | Restoring a backup failed with `IOException: Unsafe internal file path`, because the export carried Firebase's own files | The next release |
+| Watch self-update failed with `FileNotFoundException` on `cache/wear-update.apk`. Sending an update again abandons the one still waiting to be confirmed, and the answer to that deleted the file just received | The next release |
 | `ForegroundServiceStartNotAllowedException` in `NotificationService.onListenerConnected` | 4.4.3 |
 | `ApiException 17` and interrupted-transfer reports filling Crashlytics | 4.4.1 |
 
