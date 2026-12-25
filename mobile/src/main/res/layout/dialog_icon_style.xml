@@ -23,11 +23,8 @@
         android:layout_height="1dp"
         android:background="@color/lyra_divider" />
 
-    <ListView
-        android:id="@+id/icon_choices"
+    <androidx.viewpager2.widget.ViewPager2
+        android:id="@+id/icon_pager"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_weight="1"
-        android:divider="@null"
-        android:scrollbars="none" />
+        android:layout_height="300dp" />
 </LinearLayout>

@@ -120,7 +120,7 @@ class UpdateActivity : LyraActivity() {
         updateWatchButton.setOnClickListener { pushToWatch() }
         updatePhoneButton.setOnClickListener { installPhone() }
 
-        phoneVersionText.text = BuildConfig.VERSION_NAME
+        phoneVersionText.text = com.svartifoss.snfell.util.VersionLabel.phone
         watchVersionText.text = getString(R.string.update_watch_version_unknown)
         loadWatchVersion()
         loadLatestRelease()
@@ -129,6 +129,7 @@ class UpdateActivity : LyraActivity() {
     /** The watch reports its version inside its WatchInfo DataItem (absent on older builds). */
     private fun loadWatchVersion() {
         lifecycleScope.launch {
+            var watchCode: Int? = null
             watchVersion = try {
                 val dataItems = Wearable.getDataClient(this@UpdateActivity).dataItems.await()
                 try {
@@ -136,6 +137,7 @@ class UpdateActivity : LyraActivity() {
                             .firstOrNull { it.uri.path == CommPaths.DATA_WATCH_INFO }
                             ?.let { WatchInfo.parseFrom(it.data) }
                             ?.takeIf { it.hasAppVersionName() }
+                            ?.also { info -> if (info.hasAppVersionCode()) watchCode = info.appVersionCode }
                             ?.appVersionName
                 } finally {
                     dataItems.release()
@@ -145,8 +147,8 @@ class UpdateActivity : LyraActivity() {
                 null
             }
 
-            watchVersionText.text =
-                    watchVersion ?: getString(R.string.update_watch_version_unknown)
+            watchVersionText.text = watchVersion?.let { name -> watchCode?.let { "$name ($it)" } ?: name }
+                    ?: getString(R.string.update_watch_version_unknown)
             refreshButtons()
             pruneDownloadedApks()
         }

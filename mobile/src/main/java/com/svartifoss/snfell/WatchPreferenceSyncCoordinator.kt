@@ -14,7 +14,7 @@ import com.matejdro.wearutils.preferencesync.PreferencePusher
 import com.svartifoss.snfell.common.AppearanceContext
 import com.svartifoss.snfell.common.CommPaths
 import com.svartifoss.snfell.common.FaceScopedPreferences
-import com.svartifoss.snfell.common.AppIconStyle
+import com.svartifoss.snfell.common.LauncherIcon
 import com.svartifoss.snfell.common.LauncherIconController
 import com.svartifoss.snfell.common.MiscPreferences
 import com.svartifoss.snfell.common.ThemeAppearance
@@ -373,14 +373,14 @@ internal class WatchPreferenceSyncCoordinator(context: Context) {
         // A restored Play-only choice must not leak through a GitHub phone to a Play watch.
         val iconKey = MiscPreferences.APP_ICON_STYLE.key
         val storedIcon = selection.values[iconKey] as? String
-        val icon = AppIconStyle.forBuild(storedIcon, play = BuildConfig.FLAVOR == "play")
+        val icon = LauncherIcon.forBuild(storedIcon, play = BuildConfig.FLAVOR == "play")
         var snapshot = if (BuildConfig.FLAVOR != "play" && storedIcon != icon.preferenceValue) {
             selection.values + (iconKey to icon.preferenceValue)
         } else selection.values
         val watchIconKey = MiscPreferences.WEAR_APP_ICON_STYLE.key
         val watchIcon = selection.values[watchIconKey] as? String
         if (BuildConfig.FLAVOR != "play" && !watchIcon.isNullOrEmpty()) {
-            snapshot = snapshot + (watchIconKey to AppIconStyle.forBuild(watchIcon, play = false).preferenceValue)
+            snapshot = snapshot + (watchIconKey to LauncherIcon.forBuild(watchIcon, play = false).preferenceValue)
         }
         reportDroppedScopes(selection)
         warnIfSnapshotIsOversized(snapshot)

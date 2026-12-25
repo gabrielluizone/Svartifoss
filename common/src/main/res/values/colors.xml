@@ -45,6 +45,7 @@
     <color name="launcher_violet_watch_background">#E6E0F4</color>
     <color name="launcher_violet_watch_mark">#4B3D7A</color>
     <!-- The phone uses the red from its oval logo artwork. The watch keeps its white badge. -->
+    <color name="launcher_solid_phone_background">#87A89F</color>
     <color name="launcher_kitkat_phone_background">#E30511</color>
     <color name="launcher_kitkat_watch_background">#FFFFFF</color>
 </resources>

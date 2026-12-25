@@ -61,10 +61,21 @@ class AppIconStyleTest {
 
     @Test
     fun `the watch follows the phone until it has its own choice`() {
-        assertEquals(AppIconStyle.CHOCOLATE, AppIconStyle.forWatch(null, "kitkat", play = true))
-        assertEquals(AppIconStyle.CORAL, AppIconStyle.forWatch("", "coral", play = true))
-        assertEquals(AppIconStyle.KITKAT, AppIconStyle.forWatch("kitkat", "coral", play = true))
-        assertEquals(AppIconStyle.SOLID, AppIconStyle.forWatch("coral", "kitkat", play = false))
+        fun watch(own: String?, phone: String, play: Boolean = true) =
+                LauncherIcon.forWatch(own, phone, play).preferenceValue
+        assertEquals("chocolate", watch(null, "kitkat"))
+        assertEquals("coral", watch("", "coral_other"))
+        assertEquals("kitkat", watch("kitkat", "coral"))
+        assertEquals("solid_other", watch("solid_other", "kitkat", play = false))
+        assertEquals("solid", watch("coral_other", "kitkat", play = false))
+    }
+
+    @Test
+    fun `only the colour styles have a second look`() {
+        assertEquals(LauncherIcon(AppIconStyle.CREAM, true), LauncherIcon.forBuild("cream_other", play = true))
+        assertEquals(LauncherIcon(AppIconStyle.KITKAT), LauncherIcon.forBuild("kitkat_other", play = true))
+        assertEquals(LauncherIcon.available(play = true).size,
+                LauncherIcon.available(play = true).map { it.preferenceValue }.toSet().size)
     }
 
     @Test

@@ -1,6 +1,7 @@
 package com.svartifoss.snfell.res
 
 import com.svartifoss.snfell.common.AppIconStyle
+import com.svartifoss.snfell.common.LauncherIcon
 import java.io.ByteArrayOutputStream
 import java.io.File
 import java.util.zip.Inflater
@@ -151,7 +152,9 @@ class AppIconStyleContractTest {
         listOf("mobile/src/play/AndroidManifest.xml", "wear/src/play/AndroidManifest.xml").forEach { path ->
             val declared = aliases(path)
             assertEquals("$path must declare one alias per AppIconStyle, and no other",
-                    styles.map { it.aliasName }.toSet(), declared.keys)
+                    styles.flatMap {
+                        if (it in badges) listOf(it.aliasName) else listOf(it.aliasName, it.aliasName + "Other")
+                    }.toSet(), declared.keys)
 
             styles.forEach { style ->
                 val alias = declared.getValue(style.aliasName)
@@ -339,7 +342,7 @@ class AppIconStyleContractTest {
         for (module in listOf("mobile", "wear")) {
             assertTrue(aliases("$module/src/main/AndroidManifest.xml").isEmpty())
             val declared = aliases("$module/src/github/AndroidManifest.xml")
-            assertEquals(choices.map { it.aliasForBuild(play = false) }.toSet(), declared.keys)
+            assertEquals(LauncherIcon.available(play = false).map { it.aliasForBuild(play = false) }.toSet(), declared.keys)
             assertEquals(setOf(".LauncherIconOriginal"), declared.filterValues { it.attr("android:enabled") == "true" }.keys)
             assertEquals("@mipmap/ic_launcher", declared.getValue(".LauncherIconOriginal").attr("android:icon"))
             assertEquals("@mipmap/ic_launcher_kitkat", declared.getValue(".LauncherIconKitKat").attr("android:icon"))
@@ -758,7 +761,7 @@ class AppIconStyleContractTest {
         // An adaptive icon is 108dp of artwork behind a 72dp window, so the mark is drawn 1.5x the
         // window around its centre: on a 44dp preview that is 11dp of negative inset per side.
         val row = xml("mobile/src/main/res/layout/item_icon_style_choice.xml")
-        listOf("preview_phone", "preview_watch").forEach { id ->
+        listOf("tile_first", "tile_second").forEach { id ->
             val view = row.all("ImageView").single { it.attr("android:id") == "@+id/$id" }
             assertEquals("44dp", view.attr("android:layout_width"))
             assertEquals("44dp", view.attr("android:layout_height"))

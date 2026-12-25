@@ -3,7 +3,7 @@ package com.svartifoss.snfell.watch
 import android.content.pm.ApplicationInfo
 import android.preference.PreferenceManager
 import com.svartifoss.snfell.BuildConfig
-import com.svartifoss.snfell.common.AppIconStyle
+import com.svartifoss.snfell.common.LauncherIcon
 import com.svartifoss.snfell.common.LauncherIconController
 import com.svartifoss.snfell.common.MiscPreferences
 import com.svartifoss.snfell.common.MatejdroArtistAutosizeMigration
@@ -69,7 +69,7 @@ class WearMusicCenter : android.app.Application() {
         val preferences = PreferenceManager.getDefaultSharedPreferences(this)
         LauncherIconController.apply(
                 this,
-                AppIconStyle.forWatch(
+                LauncherIcon.forWatch(
                         preferences.getString(MiscPreferences.WEAR_APP_ICON_STYLE.key, null),
                         preferences.getString(MiscPreferences.APP_ICON_STYLE.key,
                                 MiscPreferences.APP_ICON_STYLE.defaultValue),

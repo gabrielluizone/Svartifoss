@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Every icon can be worn by either device, picked in one window with Phone and Watch tabs.
+- The installed version now shows its code and whether it came from GitHub or Google Play.
 ### Added
 
 - **The Svartifoss logo draws itself.** Lines trace the note while the phone app loads. The note fills in once the screen is ready.

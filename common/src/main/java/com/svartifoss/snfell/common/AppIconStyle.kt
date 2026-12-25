@@ -49,16 +49,6 @@ enum class AppIconStyle(val preferenceValue: String, val aliasName: String) {
         fun forBuild(value: String?, play: Boolean): AppIconStyle =
                 available(play).firstOrNull { it.preferenceValue == value } ?: if (play) DEFAULT else SOLID
 
-        /**
-         * The watch's own choice. Without one it follows the phone's, as it did when there was a
-         * single setting: `kitkat` then meant the chocolate badge on the watch, so it still does.
-         */
-        fun forWatch(watchValue: String?, phoneValue: String?, play: Boolean): AppIconStyle {
-            if (!watchValue.isNullOrEmpty()) return forBuild(watchValue, play)
-            val phone = forBuild(phoneValue, play)
-            return if (phone == KITKAT) CHOCOLATE else phone
-        }
-
         /** What a new install, an unknown value and a missing value all resolve to. */
         val DEFAULT = GRADIENT
 
