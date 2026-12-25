@@ -270,7 +270,12 @@ internal class WatchPreferenceSyncCoordinator(context: Context) {
                 syncState.edit().putLong("sequence", it).apply()
             }
 
-    private data class Publication(val sequence: Long, val values: Map<String, Any?>)
+    private data class Publication(val sequence: Long, val values: Map<String, Any?>) {
+        /** The message and the DataItem carry the same bytes, so they are made once for both. */
+        val compressed: ByteArray by lazy {
+            WatchPreferenceMessage.encodeCompressed(sequence, values)
+        }
+    }
 
     private var debounceJob: Job? = null
     private var lastValues: Map<String, Any?>? = null
@@ -433,9 +438,8 @@ internal class WatchPreferenceSyncCoordinator(context: Context) {
         val request = withContext(Dispatchers.Default) {
             PutDataMapRequest.create(CommPaths.PREFERENCES_PREFIX).apply {
                 dataMap.putLong(WatchPreferenceSyncProtocol.SEQUENCE_KEY, publication.sequence)
-                dataMap.putByteArray(WatchPreferenceSyncProtocol.COMPACT_KEY,
-                        WatchPreferenceMessage.encodeCompressed(
-                                publication.sequence, publication.values))
+                dataMap.putByteArray(
+                        WatchPreferenceSyncProtocol.COMPACT_KEY, publication.compressed)
             }.asPutDataRequest().setUrgent()
         }
         // As in PreferencePusher: cancelling the wait does not take back a put already handed over.
@@ -480,7 +484,7 @@ internal class WatchPreferenceSyncCoordinator(context: Context) {
             val compact = watchesReadCompactSnapshots()
             val bytes = withContext(Dispatchers.Default) {
                 if (compact) {
-                    WatchPreferenceMessage.encodeCompressed(publication.sequence, publication.values)
+                    publication.compressed
                 } else {
                     WatchPreferenceMessage.encode(publication.sequence, publication.values)
                 }
