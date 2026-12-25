@@ -26,10 +26,9 @@ internal fun quickActionScrollFraction(scrollOffset: Int, scrollRange: Int): Flo
  * Scroll host for Quick Actions. The content remains View-based so media-app drawables and all
  * existing callbacks stay intact.
  *
- * This deliberately does NOT imitate ScalingLazyColumn's per-item scale/alpha response the way an
- * earlier revision did: pills shrinking and fading at the edges under plain ScrollView physics
- * read as a knockoff of the Queue screen rather than as this panel's own surface. Items keep
- * their real size and a native vertical fading edge handles the round-bezel clipping instead.
+ * Its rows shrink, dim and close in towards the edges on the same curve as every other list
+ * ([ListCurve], placed by [CurvedListLayout] on each scroll). An early revision scaled each row
+ * without moving the ones after it, which read as a knockoff of the queue.
  *
  * The curved indicator is intentionally *not* drawn here. ScrollView's descendant canvas is in a
  * scrolling coordinate space on some Wear framework versions, which previously alternated
@@ -57,9 +56,8 @@ class CircularQuickActionsScrollView @JvmOverloads constructor(
         isVerticalScrollBarEnabled = false
         isHorizontalScrollBarEnabled = false
         isSmoothScrollingEnabled = true
-        // No per-item scaling and no fading edge: items keep their real size/opacity and simply
-        // slide past the round bezel, which clips them naturally. Generous top/bottom content
-        // padding (see the layout) lets the first and last pills settle clear of the bezel.
+        // No fading edge: the rows dim on their own. Generous top/bottom content padding (see the
+        // layout) lets the first and last pills settle clear of the bezel.
     }
 
     override fun onAttachedToWindow() {
@@ -174,7 +172,10 @@ class CircularQuickActionsScrollView @JvmOverloads constructor(
 
     override fun onScrollChanged(left: Int, top: Int, oldLeft: Int, oldTop: Int) {
         super.onScrollChanged(left, top, oldLeft, oldTop)
-        if (top != oldTop) publishScrollPosition(showIndicator = true)
+        if (top != oldTop) {
+            (getChildAt(0) as? CurvedListLayout)?.placeRows()
+            publishScrollPosition(showIndicator = true)
+        }
     }
 
     private fun scrollRange(): Int {

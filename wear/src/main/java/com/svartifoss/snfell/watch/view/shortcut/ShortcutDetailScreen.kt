@@ -1,7 +1,5 @@
 package com.svartifoss.snfell.watch.view.shortcut
 
-import com.svartifoss.snfell.watch.view.compose.roundListScalingParams
-import com.svartifoss.snfell.watch.view.compose.fitRoundScreen
 import android.graphics.Bitmap
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateFloatAsState
@@ -195,12 +193,7 @@ fun ShortcutDetailContent(
                 verticalArrangement = Arrangement.spacedBy(ITEM_SPACING.dp),
                 // A page rather than a long list: only a light version of the edge scaling, so the
                 // buttons stay the circles they are drawn as.
-                // On a round screen the rows fit themselves to the circle instead.
-                scalingParams = if (LocalConfiguration.current.isScreenRound) {
-                    roundListScalingParams()
-                } else {
-                    ScalingLazyColumnDefaults.scalingParams(edgeScale = .9f, edgeAlpha = .85f)
-                },
+                scalingParams = ScalingLazyColumnDefaults.scalingParams(edgeScale = .9f, edgeAlpha = .85f),
                 rotaryScrollableBehavior = RotaryScrollableDefaults.behavior(scrollableState = listState)
         ) {
             item(key = "title") {
@@ -566,7 +559,6 @@ private fun OpenOnPhonePill(
     Box(Modifier.fillMaxWidth().padding(top = topGap), contentAlignment = Alignment.Center) {
         Row(
                 modifier = Modifier
-                        .fitRoundScreen((ShortcutDetailGeometry.PILL_HEIGHT_DP / 2).dp)
                         .widthIn(max = maxWidth)
                         .heightIn(min = ShortcutDetailGeometry.PILL_HEIGHT_DP.dp)
                         .clip(CircleShape)
@@ -655,7 +647,6 @@ private fun TrackRow(row: ShortcutTrackRow, onClick: () -> Unit) {
     Column(
             modifier = Modifier
                     .fillMaxWidth()
-                    .fitRoundScreen(TRACK_ROW_RADIUS_DP.dp)
                     .clip(RoundedCornerShape(TRACK_ROW_RADIUS_DP.dp))
                     .background(Color(WatchTheme.SURFACE_DARK))
                     .clickable(onClick = onClick)
@@ -690,7 +681,6 @@ private fun TracksNotice(text: String, onClick: () -> Unit) {
     Box(Modifier.fillMaxWidth().padding(top = 4.dp), contentAlignment = Alignment.Center) {
         Row(
                 modifier = Modifier
-                        .fitRoundScreen(TRACK_ROW_RADIUS_DP.dp)
                         .clip(RoundedCornerShape(TRACK_ROW_RADIUS_DP.dp))
                         .background(Color(WatchTheme.SURFACE_DARK))
                         .clickable(onClick = onClick)

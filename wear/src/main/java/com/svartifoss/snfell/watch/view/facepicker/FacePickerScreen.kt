@@ -2,8 +2,7 @@ package com.svartifoss.snfell.watch.view.facepicker
 
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.foundation.layout.heightIn
-import com.svartifoss.snfell.watch.view.compose.roundListScalingParams
-import com.svartifoss.snfell.watch.view.compose.fitRoundScreen
+import com.svartifoss.snfell.watch.view.compose.CurvedListScaling
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -147,7 +146,7 @@ private fun FaceList(
                 verticalArrangement = Arrangement.spacedBy(6.dp),
                 // Same reason as the queue and menu screens: the no-rotary overload is a deprecated
                 // shim whose legacy touch path breaks scrolling.
-                scalingParams = roundListScalingParams(),
+                scalingParams = CurvedListScaling,
                 rotaryScrollableBehavior = RotaryScrollableDefaults.behavior(scrollableState = listState)
         ) {
             item { PickerHeader(phoneConnected) }
@@ -262,7 +261,6 @@ private fun FaceRow(
     Row(
             modifier = Modifier
                     .fillMaxWidth()
-                    .fitRoundScreen(23.dp)
                     .clip(shape)
                     .background(background)
                     .then(

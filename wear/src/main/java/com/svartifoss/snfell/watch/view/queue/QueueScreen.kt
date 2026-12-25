@@ -108,10 +108,8 @@ import com.svartifoss.snfell.watch.view.compose.CurvedScrollIndicator
 import com.svartifoss.snfell.watch.view.compose.EqualizerBars
 import com.svartifoss.snfell.watch.view.compose.LoadingBars
 import com.svartifoss.snfell.watch.view.compose.SuperellipseShape
-import com.svartifoss.snfell.watch.view.compose.fitRoundScreen
-import com.svartifoss.snfell.watch.view.compose.roundListScalingParams
+import com.svartifoss.snfell.watch.view.compose.CurvedListScaling
 import com.svartifoss.snfell.watch.view.compose.trackMarquee
-import com.svartifoss.snfell.watch.view.RoundListFit
 import com.svartifoss.snfell.watch.view.panel.PanelBackdropLayer
 import com.svartifoss.snfell.watch.view.panel.ScreenBackdrop
 import kotlinx.coroutines.Dispatchers
@@ -512,15 +510,6 @@ private data class QueueOutlineShape(val outline: QueueRowOutline) : Shape {
             }
 }
 
-/** The corner of a row outline that reaches furthest towards the glass, for [fitRoundScreen]. */
-private fun QueueRowOutline.fitCorner(): Dp = when (this) {
-    is QueueRowOutline.Rounded -> minOf(topLeft, topRight, bottomRight, bottomLeft).dp
-    is QueueRowOutline.Hexagon -> pointDp.dp
-}
-
-/** The Route style's row corner, for the line to follow [fitRoundScreen]'s own fit. */
-private val ROUTE_CORNER = 20.dp
-
 /** A cover's cut ([CoverCorners]) as a Compose [Shape], each corner a fraction of the cover. */
 private data class CoverCornersShape(val corners: CoverCorners) : Shape {
     override fun createOutline(size: Size, layoutDirection: LayoutDirection, density: Density): Outline {
@@ -840,7 +829,7 @@ private fun QueueList(
                     verticalArrangement = Arrangement.spacedBy(appearance.spacingDp.dp),
                     // Same fix as MenuScreen: the old overload (no rotary param) is a deprecated
                     // compatibility shim whose legacy touch path is why swipes weren't scrolling.
-                    scalingParams = roundListScalingParams(),
+                    scalingParams = CurvedListScaling,
                     rotaryScrollableBehavior = RotaryScrollableDefaults.behavior(scrollableState = listState)
             ) {
                 item {
@@ -1021,7 +1010,6 @@ private fun QueueRow(
     Row(
             modifier = Modifier
                     .fillMaxWidth()
-                    .fitRoundScreen(appearance.outline.fitCorner())
                     .then(if (rowAlpha < 1f) Modifier.alpha(rowAlpha) else Modifier)
                     .background(background, shape)
                     .then(
@@ -1276,7 +1264,6 @@ private fun QueueRouteLine(
         stationX: Dp,
         colors: QueueRouteColors
 ) {
-    val round = LocalConfiguration.current.isScreenRound
     Canvas(Modifier.fillMaxSize()) {
         val info = listState.layoutInfo
         val width = info.viewportSize.width.toFloat()
@@ -1289,22 +1276,8 @@ private fun QueueRouteLine(
             if (index !in 0 until itemCount) {
                 null
             } else {
-                var offset = row.offset.toFloat()
-                var scale = row.scale
-                var alpha = row.alpha
-                if (round) {
-                    // The rows fit themselves to the circle (see fitRoundScreen), so the line
-                    // asks the same question of the same row.
-                    val top = height / 2 + offset - row.size / 2f
-                    val fit = RoundListFit.of(top, row.size.toFloat(), itemWidth,
-                            ROUTE_CORNER.toPx(), width, RoundListFit.CONTENT_INSET_DP.dp.toPx())
-                    val centre = top + row.size * (fit.pivotY + (.5f - fit.pivotY) * fit.scale)
-                    offset = centre - height / 2
-                    scale = fit.scale
-                    alpha = fit.alpha
-                }
-                QueueShape.station(
-                        index, width, height, itemWidth, stationInRow, offset, scale, alpha)
+                QueueShape.station(index, width, height, itemWidth, stationInRow,
+                        row.offset.toFloat(), row.scale, row.alpha)
             }
         }
         val stroke = QueueShape.ROUTE_LINE_DP.dp.toPx()
@@ -1420,7 +1393,6 @@ private fun LoadMoreRow(
     Box(
             modifier = Modifier
                     .fillMaxWidth()
-                    .fitRoundScreen(appearance.outline.fitCorner())
                     .background(background, shape)
                     .then(
                             if (border != null) {

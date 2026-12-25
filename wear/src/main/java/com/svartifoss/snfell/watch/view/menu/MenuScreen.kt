@@ -72,8 +72,7 @@ import com.svartifoss.snfell.watch.theme.LocalWatchUiFontFamily
 import com.svartifoss.snfell.watch.theme.WatchTheme
 import com.svartifoss.snfell.watch.view.compose.CurvedClock
 import com.svartifoss.snfell.watch.view.compose.CurvedScrollIndicator
-import com.svartifoss.snfell.watch.view.compose.fitRoundScreen
-import com.svartifoss.snfell.watch.view.compose.roundListScalingParams
+import com.svartifoss.snfell.watch.view.compose.CurvedListScaling
 import com.svartifoss.snfell.watch.view.compose.LoadingBars
 import com.svartifoss.snfell.watch.view.queue.LIST_ROW_HEIGHT
 import com.svartifoss.snfell.watch.view.queue.QUEUE_ARTWORK_INSET
@@ -269,7 +268,7 @@ private fun MenuListLayer(
                     state = listState,
                     contentPadding = PaddingValues(start = 10.dp, end = 10.dp, top = 30.dp, bottom = 26.dp),
                     verticalArrangement = Arrangement.spacedBy(6.dp),
-                    scalingParams = roundListScalingParams(),
+                    scalingParams = CurvedListScaling,
                     rotaryScrollableBehavior = rotaryBehavior
             ) {
                 // Always present, even for a list this build cannot name, so the rows stay where
@@ -434,7 +433,7 @@ private fun MenuMessageRow(text: String) {
             textAlign = TextAlign.Center,
             maxLines = 4,
             overflow = TextOverflow.Ellipsis,
-            modifier = Modifier.fillMaxWidth().fitRoundScreen(0.dp).padding(horizontal = 14.dp, vertical = 6.dp))
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 6.dp))
 }
 
 /**
@@ -474,7 +473,6 @@ private fun ActionRow(action: ButtonAction, onClick: () -> Unit) {
     Row(
             modifier = Modifier
                     .fillMaxWidth()
-                    .fitRoundScreen(26.dp)
                     .clip(RoundedCornerShape(26.dp))
                     .background(PILL_COLOR)
                     .clickable(onClick = onClick)
@@ -561,7 +559,6 @@ private fun CustomEntryRow(
     Row(
             modifier = Modifier
                     .fillMaxWidth()
-                    .fitRoundScreen(26.dp)
                     .clip(RoundedCornerShape(26.dp))
                     .background(PILL_COLOR)
                     .then(

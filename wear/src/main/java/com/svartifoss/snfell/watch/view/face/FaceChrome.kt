@@ -3,7 +3,6 @@ package com.svartifoss.snfell.watch.view.face
 import kotlin.math.min
 import kotlin.math.max
 import kotlin.math.sqrt
-import com.svartifoss.snfell.watch.view.RoundListFit
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.ContentTransform
@@ -1316,6 +1315,9 @@ internal fun FaceGlassPill(
 /** How far the Up Next pill rests above the bottom of the screen. */
 internal const val UP_NEXT_PILL_BOTTOM = .09f
 
+/** How far the pill's outline may run past the glass. Its text starts further in than that. */
+private const val UP_NEXT_PILL_OVERHANG_DP = 2f
+
 /**
  * The Up Next pill's width: as designed, or on a round screen the widest capsule that stays whole
  * that low on the glass.
@@ -1323,7 +1325,7 @@ internal const val UP_NEXT_PILL_BOTTOM = .09f
 @Composable
 private fun upNextPillWidth(screen: Dp, height: Dp, designed: Dp): Dp {
     if (!LocalConfiguration.current.isScreenRound) return designed
-    val radius = screen.value / 2f + RoundListFit.CONTENT_INSET_DP / 2f
+    val radius = screen.value / 2f + UP_NEXT_PILL_OVERHANG_DP
     val corner = height.value / 2f
     val below = screen.value * (.5f - UP_NEXT_PILL_BOTTOM) - corner
     val reach = sqrt(max(0f, (radius - corner) * (radius - corner) - below * below))
