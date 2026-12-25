@@ -17,7 +17,9 @@ import androidx.preference.PreferenceManager
 import com.svartifoss.snfell.common.BitmapBorderTrim
 import com.svartifoss.snfell.common.SampledBitmaps
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.sync.Semaphore
 import kotlinx.coroutines.sync.withPermit
 import kotlinx.coroutines.withContext
@@ -469,18 +471,22 @@ object QueueArtworkResolver {
         // The rewritten URL is also the cache key, so a queue that later asks for a larger size
         // fetches it rather than reusing the smaller cached copy under the original address.
         val key = sizedArtworkUrl(uri.toString(), targetPx)
+        val app = context.applicationContext
         // The cache read and its decode are file and CPU work too, and they used to run on the
         // caller's dispatcher - the main thread, for a queue - once per row on every publication.
-        return withContext(Dispatchers.IO) {
-            RemoteArtworkCache.get(context, key)?.let { cached ->
-                decodeSampled(cached, targetPx)?.let { return@withContext it }
-            }
-            val bytes = download(key) ?: return@withContext null
-            val bitmap = decodeSampled(bytes, targetPx) ?: return@withContext null
-            RemoteArtworkCache.put(context, key, bytes)
-            bitmap
+        // Shared, because the rows of one album all ask for this same picture at once, and a row
+        // whose time runs out still leaves the cover on disk for the next publication.
+        return remoteCovers.get("$targetPx $key") {
+            RemoteArtworkCache.get(app, key)?.let { cached -> decodeSampled(cached, targetPx) }
+                    ?: download(key)?.let { bytes ->
+                        decodeSampled(bytes, targetPx)
+                                ?.also { RemoteArtworkCache.put(app, key, bytes) }
+                    }
         }
     }
+
+    private val remoteCovers =
+            SharedWork<Bitmap?>(CoroutineScope(SupervisorJob() + Dispatchers.IO))
 
     private fun download(url: String): ByteArray? = try {
         val connection = (URL(url).openConnection() as HttpURLConnection).apply {

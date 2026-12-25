@@ -50,6 +50,7 @@
 - **Less goes over Bluetooth while you are not looking.** With the app’s screens closed, a new song sends its title, its state and its cover, but no longer the whole queue with its pictures. The queue catches up as soon as you open the app.
 - **Lyrics and track details are looked up only while you can see them.** With the watch screen off, a new song no longer sends the phone searching. Raise your wrist and they load.
 - **Long queues use much less memory on the watch.** With large covers, the watch loads the ones around the current song first. The others load as you scroll to them.
+- **An album’s cover is downloaded once.** Its songs share one cover, and the phone used to fetch it again for every row of the queue.
 - **Tiles and complications refresh once per change.** A new song used to ask for the same refresh several times.
 - **The watch app is about 31 MB smaller.** It keeps the fonts the layouts use and a few favourites, and gets any other font you pick from the phone. The first time takes a few seconds, with Google Sans in its place, and the font then stays on the watch. Both apps need this version for it.
 - **Settings reach the watch in a much smaller package.** Every change you make on the phone sends about an eighth of what it did. Both apps need this version for it.
