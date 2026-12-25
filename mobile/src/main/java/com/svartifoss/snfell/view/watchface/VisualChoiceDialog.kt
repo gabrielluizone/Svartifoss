@@ -26,7 +26,9 @@ import androidx.core.view.updateLayoutParams
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import androidx.viewpager2.widget.ViewPager2
+import com.google.android.material.button.MaterialButton
 import com.svartifoss.snfell.R
+import com.svartifoss.snfell.view.LyraAccent
 import com.svartifoss.snfell.view.SystemBars
 import com.svartifoss.snfell.view.settings.PhoneTheme
 import com.svartifoss.snfell.view.watchface.home.WatchLookThumbnailer
@@ -113,13 +115,18 @@ internal object VisualChoiceDialog {
         root.findViewById<View>(R.id.choice_back).setOnClickListener { dialog.dismiss() }
         val picker = Picker(root, key, labels, values.map(CharSequence::toString), selected,
                 pictures, live, ringColor, companions, pictureValue)
-        // Both actions are containers round their labels, so they are said to be buttons.
-        asButton(root.findViewById(R.id.choice_use))
+        // A container round its label, so it is said to be a button.
         asButton(root.findViewById(R.id.choice_restore))
-        root.findViewById<View>(R.id.choice_use).setOnClickListener {
-            val value = picker.highlighted
-            dialog.dismiss()
-            onChosen(value)
+        root.findViewById<MaterialButton>(R.id.choice_use).apply {
+            val onAccent = ColorStateList.valueOf(LyraAccent.foregroundFor(ringColor))
+            backgroundTintList = ColorStateList.valueOf(ringColor)
+            setTextColor(onAccent)
+            iconTint = onAccent
+            setOnClickListener {
+                val value = picker.highlighted
+                dialog.dismiss()
+                onChosen(value)
+            }
         }
         dialog.setOnDismissListener { picker.close() }
         dialog.show()

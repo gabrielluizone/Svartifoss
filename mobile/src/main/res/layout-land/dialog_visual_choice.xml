@@ -100,88 +100,59 @@
             android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_weight="11"
-            android:clipToPadding="false"
+            android:fadingEdgeLength="20dp"
             android:paddingStart="12dp"
             android:paddingEnd="12dp"
-            android:paddingBottom="4dp"
-            android:scrollbars="vertical" />
+            android:requiresFadingEdge="vertical"
+        android:scrollbars="none" />
 
     </LinearLayout>
 
-    <!-- The actions sit at the bottom, under the thumb. Each is a container round a CenteredLabel,
-         which centres the letters and not their line box, so the pressed area is not off them. -->
     <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+        android:id="@+id/choice_restore"
+        android:layout_width="wrap_content"
+        android:layout_height="44dp"
+        android:layout_gravity="center_horizontal"
+        android:background="@drawable/bg_picker_action_quiet"
+        android:clickable="true"
+        android:focusable="true"
         android:gravity="center_vertical"
         android:orientation="horizontal"
         android:paddingStart="12dp"
-        android:paddingTop="8dp"
-        android:paddingEnd="16dp"
-        android:paddingBottom="12dp">
+        android:paddingEnd="12dp"
+        android:visibility="gone">
 
-        <LinearLayout
-            android:id="@+id/choice_restore"
+        <ImageView
+            android:layout_width="18dp"
+            android:layout_height="18dp"
+            android:importantForAccessibility="no"
+            android:src="@drawable/ic_history"
+            android:tint="@color/lyra_text_secondary"
+            tools:ignore="UseAppTint" />
+
+        <com.svartifoss.snfell.view.CenteredLabel
             android:layout_width="wrap_content"
-            android:layout_height="44dp"
-            android:background="@drawable/bg_picker_action_quiet"
-            android:clickable="true"
-            android:focusable="true"
-            android:gravity="center_vertical"
-            android:orientation="horizontal"
-            android:paddingStart="12dp"
-            android:paddingEnd="12dp"
-            android:visibility="gone">
-
-            <ImageView
-                android:layout_width="18dp"
-                android:layout_height="18dp"
-                android:importantForAccessibility="no"
-                android:src="@drawable/ic_history"
-                android:tint="@color/lyra_text_secondary"
-                tools:ignore="UseAppTint" />
-
-            <com.svartifoss.snfell.view.CenteredLabel
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="8dp"
-                android:fontFamily="@font/google_sans"
-                android:maxLines="1"
-                android:text="@string/visual_choice_restore"
-                android:textColor="@color/lyra_text_secondary"
-                android:textSize="14sp" />
-
-        </LinearLayout>
-
-        <Space
-            android:layout_width="0dp"
-            android:layout_height="1dp"
-            android:layout_weight="1" />
-
-        <FrameLayout
-            android:id="@+id/choice_use"
-            android:layout_width="wrap_content"
-            android:layout_height="44dp"
-            android:background="@drawable/bg_picker_action"
-            android:clickable="true"
-            android:focusable="true"
-            android:minWidth="112dp"
-            android:paddingStart="20dp"
-            android:paddingEnd="20dp">
-
-            <com.svartifoss.snfell.view.CenteredLabel
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_gravity="center"
-                android:fontFamily="@font/google_sans"
-                android:maxLines="1"
-                android:text="@string/visual_choice_use"
-                android:textColor="@color/lyra_on_surface"
-                android:textSize="15sp"
-                android:textStyle="bold" />
-
-        </FrameLayout>
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:fontFamily="@font/google_sans"
+            android:maxLines="1"
+            android:text="@string/visual_choice_restore"
+            android:textColor="@color/lyra_text_secondary"
+            android:textSize="14sp" />
 
     </LinearLayout>
+
+    <!-- The same button as "Create theme": full width, filled with the accent (set in code). -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/choice_use"
+        style="@style/LyraFilledButton"
+        android:layout_width="match_parent"
+        android:layout_height="52dp"
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="16dp"
+        android:layout_marginBottom="10dp"
+        android:gravity="center"
+        android:text="@string/visual_choice_use"
+        app:icon="@drawable/ic_check_circle" />
 
 </LinearLayout>
