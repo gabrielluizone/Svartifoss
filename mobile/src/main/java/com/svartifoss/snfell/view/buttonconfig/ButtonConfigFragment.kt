@@ -9,8 +9,13 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.ImageView
+import android.widget.Switch
 import androidx.annotation.StringRes
+import androidx.appcompat.widget.TooltipCompat
 import androidx.core.content.ContextCompat
+import androidx.core.view.AccessibilityDelegateCompat
+import androidx.core.view.ViewCompat
+import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.Observer
@@ -163,11 +168,37 @@ class ButtonConfigFragment : Fragment(), FourWayTouchLayout.UserActionListener {
         // has, so it sits after the rows every watch does have rather than between them.
         setupDoublePinchRow()
         setupArmGestureTile()
+        setupSharedLink()
         updateHandGestureHint()
         binding.handGesturesBeta.styleAsBetaBadge()
         binding.quickPanelLink.setOnClickListener {
             startActivity(QuickPanelEditorActivity.createIntent(requireContext()))
         }
+    }
+
+    private fun setupSharedLink() {
+        val link = binding.controlsShared
+        link.setOnClickListener { (parentFragment as? ControlsFragment)?.toggleShared() }
+        TooltipCompat.setTooltipText(link, getString(R.string.controls_shared))
+        // It is drawn as an icon and works like a switch, so a screen reader calls it one.
+        ViewCompat.setAccessibilityDelegate(link, object : AccessibilityDelegateCompat() {
+            override fun onInitializeAccessibilityNodeInfo(host: View, info: AccessibilityNodeInfoCompat) {
+                super.onInitializeAccessibilityNodeInfo(host, info)
+                info.className = Switch::class.java.name
+                info.isCheckable = true
+                info.isChecked = SharedControls.isOn(host.context)
+            }
+        })
+        showSharedLink(SharedControls.isOn(requireContext()))
+    }
+
+    /** In the accent while both tabs have the same controls, and as quiet as a hint otherwise. */
+    internal fun showSharedLink(shared: Boolean) {
+        val link = binding.controlsShared
+        link.setTag(R.id.tag_uses_accent, shared)
+        link.imageTintList = ContextCompat.getColorStateList(requireContext(),
+                if (shared) R.color.lyra_accent else R.color.lyra_text_secondary)
+        (activity as? MainActivity)?.applyAccentToView(link)
     }
 
     /** The center-tap zone: unlike the four quadrants, it always does *something* even when

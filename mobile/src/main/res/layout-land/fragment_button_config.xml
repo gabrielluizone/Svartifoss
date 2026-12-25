@@ -11,28 +11,50 @@
         android:layout_height="wrap_content"
         android:orientation="vertical"
         android:paddingLeft="@dimen/activity_horizontal_margin"
-        android:paddingTop="16dp"
+        android:paddingTop="4dp"
         android:paddingRight="@dimen/activity_horizontal_margin"
         app:layout_behavior="@string/appbar_scrolling_view_behavior"
         tools:context=".view.mainactivity.MainActivity"
         tools:minHeight="400dp"
         tools:showIn="@layout/app_bar_main">
 
-        <TextView
-            android:id="@+id/on_screen_buttons_caption"
-            style="@style/TextAppearance.AppCompat.Caption"
-            android:layout_width="wrap_content"
+        <LinearLayout
+            android:id="@+id/on_screen_buttons_row"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginStart="8dp"
-            android:layout_marginTop="8dp"
-            android:fontFamily="@font/google_sans"
-            android:letterSpacing="0.08"
-            android:text="@string/on_screen_buttons"
-            android:textAllCaps="true"
-            android:textColor="@color/lyra_accent"
-            android:textSize="11sp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            app:layout_constraintEnd_toEndOf="@+id/watch_display_border"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent" />
+            app:layout_constraintTop_toTopOf="parent">
+
+            <com.svartifoss.snfell.view.CenteredLabel
+                android:id="@+id/on_screen_buttons_caption"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:fontFamily="@font/google_sans"
+                android:letterSpacing="0.08"
+                android:text="@string/on_screen_buttons"
+                android:textAllCaps="true"
+                android:textColor="@color/lyra_accent"
+                android:textSize="11sp" />
+
+            <!-- One set of controls for both tabs. It used to be a row of its own with a switch and
+                 a description, which was the first thing anybody saw here. -->
+            <ImageButton
+                android:id="@+id/controls_shared"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/controls_shared"
+                android:padding="14dp"
+                android:scaleType="fitCenter"
+                android:src="@drawable/ic_link"
+                app:tint="@color/lyra_text_secondary" />
+
+        </LinearLayout>
 
         <TextView
             android:id="@+id/on_screen_hint"
@@ -48,7 +70,7 @@
             android:textSize="12sp"
             app:layout_constraintEnd_toEndOf="@+id/watch_display_border"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/on_screen_buttons_caption" />
+            app:layout_constraintTop_toBottomOf="@+id/on_screen_buttons_row" />
 
         <ImageView
             android:id="@+id/watch_display_background"

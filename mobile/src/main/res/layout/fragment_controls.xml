@@ -5,41 +5,20 @@
     android:layout_height="match_parent"
     android:orientation="vertical">
 
-    <LinearLayout
+    <com.google.android.material.tabs.TabLayout
+        android:id="@+id/controls_tabs"
         android:layout_width="match_parent"
         android:layout_height="48dp"
-        android:orientation="horizontal">
-
-        <com.google.android.material.tabs.TabLayout
-            android:id="@+id/controls_tabs"
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="1"
-            android:background="?attr/lyraPageBackground"
-            app:tabGravity="fill"
-            app:tabIndicatorColor="@color/lyra_accent"
-            app:tabIndicatorFullWidth="false"
-            app:tabMode="fixed"
-            app:tabRippleColor="@color/lyra_ripple"
-            app:tabSelectedTextColor="@color/lyra_accent"
-            app:tabSelectedTextAppearance="@style/LyraTabText"
-            app:tabTextAppearance="@style/LyraTabText"
-            app:tabTextColor="@color/lyra_text_secondary" />
-
-        <!-- Links the two tabs: one set of controls for both. It used to be a row of its own with
-             a switch and a description, which was the first thing anybody saw here. -->
-        <ImageButton
-            android:id="@+id/controls_shared"
-            android:layout_width="48dp"
-            android:layout_height="match_parent"
-            android:layout_marginEnd="4dp"
-            android:background="?attr/selectableItemBackgroundBorderless"
-            android:contentDescription="@string/controls_shared"
-            android:scaleType="center"
-            android:src="@drawable/ic_link"
-            app:tint="@color/lyra_text_secondary" />
-
-    </LinearLayout>
+        android:background="?attr/lyraPageBackground"
+        app:tabGravity="fill"
+        app:tabIndicatorColor="@color/lyra_accent"
+        app:tabIndicatorFullWidth="false"
+        app:tabMode="fixed"
+        app:tabRippleColor="@color/lyra_ripple"
+        app:tabSelectedTextColor="@color/lyra_accent"
+        app:tabSelectedTextAppearance="@style/LyraTabText"
+        app:tabTextAppearance="@style/LyraTabText"
+        app:tabTextColor="@color/lyra_text_secondary" />
 
     <View
         android:layout_width="match_parent"
