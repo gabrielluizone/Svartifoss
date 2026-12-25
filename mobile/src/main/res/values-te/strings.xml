@@ -499,8 +499,6 @@
     <string name="controls_header">నియంత్రణలు</string>
     <string name="controls_state_playing">సంగీతం ప్లే అవుతోంది</string>
     <string name="controls_state_stopped">ప్లేబ్యాక్ లేదు</string>
-    <string name="controls_playing_description">సంగీతం ప్లే అవుతున్నప్పుడు ప్రతి ఇన్‌పుట్ ఏమి చేయాలో ఎంచుకోండి. ఈ అమరిక ప్లేబ్యాక్ లేని స్థితి నుండి స్వతంత్రంగా ఉంటుంది.</string>
-    <string name="controls_stopped_description">ప్లేబ్యాక్ ప్రారంభం కావడానికి ముందు లేదా ఆగిన తర్వాత ప్రతి ఇన్‌పుట్ ఏమి చేయాలో ఎంచుకోండి. ఈ అమరిక ప్లే అవుతున్న స్థితి నుండి స్వతంత్రంగా ఉంటుంది.</string>
     <string name="watch_live_preview">గడియారం ప్రత్యక్ష ప్రివ్యూ</string>
     <string name="watch_preview_description">ఎంచుకున్న గడియారం ఉపరితలానికి ప్రత్యక్ష ప్రివ్యూ. మార్పులు గడియారంపై ప్రయత్నించే ముందు ఇక్కడ కనిపిస్తాయి.</string>
     <string name="watch_preview_expand">పెద్ద ప్రివ్యూను తెరువు</string>

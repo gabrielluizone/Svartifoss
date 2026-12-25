@@ -55,8 +55,6 @@
     <string name="controls_header">Χειριστήρια</string>
     <string name="controls_state_playing">Μουσική παίζει</string>
     <string name="controls_state_stopped">Καμία αναπαραγωγή</string>
-    <string name="controls_playing_description">Επιλέξτε τι κάνει κάθε είσοδος όσο παίζει μουσική. Αυτή η ρύθμιση είναι ανεξάρτητη από την κατάσταση χωρίς αναπαραγωγή.</string>
-    <string name="controls_stopped_description">Επιλέξτε τι κάνει κάθε είσοδος πριν ξεκινήσει η αναπαραγωγή ή αφού σταματήσει. Αυτή η ρύθμιση είναι ανεξάρτητη από την κατάσταση αναπαραγωγής.</string>
 
     <string name="watch_live_preview">Ζωντανή προεπισκόπηση ρολογιού</string>
     <string name="watch_preview_description">Ζωντανή προεπισκόπηση της επιλεγμένης επιφάνειας ρολογιού. Οι αλλαγές εμφανίζονται εδώ πριν τις δοκιμάσετε στο ρολόι.</string>

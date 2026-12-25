@@ -499,8 +499,6 @@
     <string name="controls_header">नियंत्रणे</string>
     <string name="controls_state_playing">संगीत सुरू आहे</string>
     <string name="controls_state_stopped">प्लेबॅक नाही</string>
-    <string name="controls_playing_description">संगीत सुरू असताना प्रत्येक इनपुटने काय करावे ते निवडा. ही मांडणी प्लेबॅक नसलेल्या स्थितीपासून स्वतंत्र आहे.</string>
-    <string name="controls_stopped_description">प्लेबॅक सुरू होण्यापूर्वी किंवा थांबल्यानंतर प्रत्येक इनपुटने काय करावे ते निवडा. ही मांडणी प्लेबॅक सुरू असलेल्या स्थितीपासून स्वतंत्र आहे.</string>
     <string name="watch_live_preview">घड्याळाचे थेट पूर्वावलोकन</string>
     <string name="watch_preview_description">निवडलेल्या घड्याळाच्या पृष्ठभागाचे थेट पूर्वावलोकन. बदल घड्याळावर वापरण्यापूर्वी येथे दिसतात.</string>
     <string name="watch_preview_expand">मोठे पूर्वावलोकन उघडा</string>

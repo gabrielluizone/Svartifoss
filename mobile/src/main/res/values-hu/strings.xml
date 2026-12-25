@@ -63,8 +63,6 @@ mint a víz a köveken.
     <string name="controls_header">Vezérlők</string>
     <string name="controls_state_playing">Zene szól</string>
     <string name="controls_state_stopped">Nincs lejátszás</string>
-    <string name="controls_playing_description">Válassza ki, mit tegyen az egyes bemenet, miközben zene szól. Ez a beállítás független a lejátszás nélküli állapottól.</string>
-    <string name="controls_stopped_description">Válassza ki, mit tegyen az egyes bemenet a lejátszás kezdete előtt vagy leállása után. Ez a beállítás független a lejátszási állapottól.</string>
 
     <string name="watch_live_preview">Élő óraelőnézet</string>
     <string name="watch_preview_description">A kiválasztott órafelület élő előnézete. A módosítások itt jelennek meg, mielőtt kipróbálná őket az órán.</string>

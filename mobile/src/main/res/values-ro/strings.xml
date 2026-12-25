@@ -55,8 +55,6 @@
     <string name="controls_header">Comenzi</string>
     <string name="controls_state_playing">Muzică în redare</string>
     <string name="controls_state_stopped">Fără redare</string>
-    <string name="controls_playing_description">Alegeți ce face fiecare intrare în timp ce muzica este redată. Această configurare este independentă de starea fără redare.</string>
-    <string name="controls_stopped_description">Alegeți ce face fiecare intrare înainte de începerea redării sau după oprirea acesteia. Această configurare este independentă de starea de redare.</string>
 
     <string name="watch_live_preview">Previzualizare live ceas</string>
     <string name="watch_preview_description">Previzualizare live a suprafeței ceasului selectate. Modificările apar aici înainte de a le încerca pe ceas.</string>

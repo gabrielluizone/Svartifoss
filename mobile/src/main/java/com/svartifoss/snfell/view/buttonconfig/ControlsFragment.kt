@@ -5,7 +5,12 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import androidx.core.view.isVisible
+import android.widget.Switch
+import androidx.appcompat.widget.TooltipCompat
+import androidx.core.content.ContextCompat
+import androidx.core.view.AccessibilityDelegateCompat
+import androidx.core.view.ViewCompat
+import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
 import androidx.fragment.app.Fragment
 import androidx.viewpager2.adapter.FragmentStateAdapter
 import androidx.viewpager2.widget.ViewPager2
@@ -14,6 +19,7 @@ import com.svartifoss.snfell.R
 import com.svartifoss.snfell.config.buttons.SharedControls
 import com.svartifoss.snfell.databinding.FragmentControlsBinding
 import com.svartifoss.snfell.view.ActivityResultReceiver
+import com.svartifoss.snfell.view.Notice
 import com.svartifoss.snfell.view.TitledActivity
 import com.svartifoss.snfell.view.attachPagerTabs
 import com.svartifoss.snfell.view.mainactivity.MainActivity
@@ -21,6 +27,8 @@ import com.svartifoss.snfell.view.mainactivity.MainActivity
 /**
  * One destination for configuring controls in both playback states. The two configurations are
  * deliberately presented as states of the same feature instead of unrelated bottom-nav pages.
+ *
+ * The chain beside the two tabs joins them into one set of controls ([SharedControls]).
  */
 class ControlsFragment : Fragment(), ActivityResultReceiver {
     companion object {
@@ -36,6 +44,7 @@ class ControlsFragment : Fragment(), ActivityResultReceiver {
     private var _binding: FragmentControlsBinding? = null
     private val binding get() = _binding!!
     private var selectedMode = MODE_PLAYING
+    private lateinit var pages: Pages
     private var tabsMediator: TabLayoutMediator? = null
     private var pageChangeCallback: ViewPager2.OnPageChangeCallback? = null
 
@@ -51,23 +60,19 @@ class ControlsFragment : Fragment(), ActivityResultReceiver {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        binding.controlsPager.adapter = object : FragmentStateAdapter(this) {
-            override fun getItemCount() = 2
-
-            override fun createFragment(position: Int): Fragment =
-                ButtonConfigFragment.newInstance(position == MODE_PLAYING)
-        }
+        pages = Pages(SharedControls.isOn(requireContext()))
+        binding.controlsPager.adapter = pages
 
         tabsMediator = attachPagerTabs(binding.controlsTabs, binding.controlsPager) { tab, position ->
-            tab.setText(
-                if (position == MODE_PLAYING) R.string.controls_state_playing
-                else R.string.controls_state_stopped
-            )
+            tab.setText(when {
+                pages.shared -> R.string.controls_state_both
+                position == MODE_PLAYING -> R.string.controls_state_playing
+                else -> R.string.controls_state_stopped
+            })
         }
 
-        val shared = SharedControls.isOn(requireContext())
         selectedMode = (savedInstanceState?.getInt(STATE_SELECTED_MODE) ?: lastSelectedMode)
-            .coerceIn(MODE_PLAYING, MODE_STOPPED)
+            .coerceIn(MODE_PLAYING, pages.itemCount - 1)
 
         pageChangeCallback = object : ViewPager2.OnPageChangeCallback() {
             override fun onPageSelected(position: Int) {
@@ -77,51 +82,63 @@ class ControlsFragment : Fragment(), ActivityResultReceiver {
 
         binding.controlsPager.setCurrentItem(selectedMode, false)
         showMode(selectedMode)
-        showShared(shared)
-        binding.controlsShared.isChecked = shared
-        binding.controlsShared.setOnCheckedChangeListener { _, checked -> share(checked) }
-        binding.controlsSharedRow.setOnClickListener { binding.controlsShared.toggle() }
 
-        tintAccent()
+        binding.controlsShared.setOnClickListener { share(!pages.shared) }
+        TooltipCompat.setTooltipText(binding.controlsShared, getString(R.string.controls_shared))
+        // It is drawn as an icon and works like a switch, so a screen reader calls it one.
+        ViewCompat.setAccessibilityDelegate(binding.controlsShared, object : AccessibilityDelegateCompat() {
+            override fun onInitializeAccessibilityNodeInfo(host: View, info: AccessibilityNodeInfoCompat) {
+                super.onInitializeAccessibilityNodeInfo(host, info)
+                info.className = Switch::class.java.name
+                info.isCheckable = true
+                info.isChecked = pages.shared
+            }
+        })
+
+        (activity as? MainActivity)?.applyAccentToView(binding.controlsTabs)
+        tintShared()
     }
 
-    private fun pages() = childFragmentManager.fragments.filterIsInstance<ButtonConfigFragment>()
+    /** With one set of controls there is one page, and its tab says that it is for both. */
+    private inner class Pages(var shared: Boolean) : FragmentStateAdapter(this@ControlsFragment) {
+        override fun getItemCount() = if (shared) 1 else 2
+
+        override fun createFragment(position: Int): Fragment =
+            ButtonConfigFragment.newInstance(position == MODE_PLAYING)
+    }
+
+    private fun openPages() = childFragmentManager.fragments.filterIsInstance<ButtonConfigFragment>()
 
     private fun share(shared: Boolean) {
-        val pages = pages().filter { it.view != null }
+        val open = openPages().filter { it.view != null }
         // The page on screen is the one whose controls go to both.
-        val page = pages.firstOrNull { it.configuresPlaybackActions() == (selectedMode == MODE_PLAYING) }
-        if (page == null) {
-            binding.controlsShared.isChecked = SharedControls.isOn(requireContext())
-            return
-        }
+        val page = open.firstOrNull { it.configuresPlaybackActions() == (selectedMode == MODE_PLAYING) }
+            ?: return
         page.shareControls(shared)
-        pages.forEach { it.refreshAssignments() }
-        showShared(SharedControls.isOn(requireContext()))
-    }
+        open.forEach { it.refreshAssignments() }
+        // What was replaced could not be set aside, so nothing was.
+        if (SharedControls.isOn(requireContext()) != shared) return
 
-    /** With one set of controls there is one page, so the tabs and the swipe between them go. */
-    private fun showShared(shared: Boolean) {
-        binding.controlsTabs.isVisible = !shared
-        binding.controlsPager.isUserInputEnabled = !shared
         if (shared) binding.controlsPager.setCurrentItem(MODE_PLAYING, false)
-        binding.controlsDescription?.isVisible = !shared
+        pages.shared = shared
+        if (shared) pages.notifyItemRemoved(MODE_STOPPED) else pages.notifyItemInserted(MODE_STOPPED)
+        tintShared()
+        Notice.done(requireContext(),
+            if (shared) R.string.controls_shared_on else R.string.controls_shared_off)
     }
 
     private fun showMode(mode: Int) {
         selectedMode = mode
         lastSelectedMode = mode
-        val playing = mode == MODE_PLAYING
-        binding.controlsDescription?.setText(
-            if (playing) R.string.controls_playing_description
-            else R.string.controls_stopped_description
-        )
     }
 
-    private fun tintAccent() {
-        val activity = activity as? MainActivity ?: return
-        activity.applyAccentToView(binding.controlsSharedRow)
-        activity.applyAccentToView(binding.controlsTabs)
+    /** In the accent while the tabs are joined, and as quiet as an unselected tab otherwise. */
+    private fun tintShared() {
+        val button = binding.controlsShared
+        button.setTag(R.id.tag_uses_accent, pages.shared)
+        button.imageTintList = ContextCompat.getColorStateList(requireContext(),
+            if (pages.shared) R.color.lyra_accent else R.color.lyra_text_secondary)
+        (activity as? MainActivity)?.applyAccentToView(button)
     }
 
     override fun onStart() {

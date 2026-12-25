@@ -63,8 +63,6 @@ như nước xuyên qua đá.
     <string name="controls_header">Điều khiển</string>
     <string name="controls_state_playing">Đang phát nhạc</string>
     <string name="controls_state_stopped">Không phát</string>
-    <string name="controls_playing_description">Chọn chức năng của từng đầu vào khi đang phát nhạc. Thiết lập này độc lập với trạng thái không phát.</string>
-    <string name="controls_stopped_description">Chọn chức năng của từng đầu vào trước khi bắt đầu phát hoặc sau khi dừng. Thiết lập này độc lập với trạng thái đang phát.</string>
 
     <string name="watch_live_preview">Xem trước đồng hồ trực tiếp</string>
     <string name="watch_preview_description">Xem trước trực tiếp giao diện đồng hồ đã chọn. Thay đổi sẽ xuất hiện ở đây trước khi bạn thử trên đồng hồ.</string>

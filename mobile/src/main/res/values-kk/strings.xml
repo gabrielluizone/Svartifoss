@@ -63,8 +63,6 @@ Svartifoss — Исландиядағы сарқыраманы
     <string name="controls_header">Басқару элементтері</string>
     <string name="controls_state_playing">Музыка ойнатылуда</string>
     <string name="controls_state_stopped">Ойнату жоқ</string>
-    <string name="controls_playing_description">Музыка ойнатылған кезде әр енгізу әрекетінің не істейтінін таңдаңыз. Бұл баптау ойнату жоқ күйінен тәуелсіз.</string>
-    <string name="controls_stopped_description">Ойнату басталғанға дейін немесе тоқтағаннан кейін әр енгізу әрекетінің не істейтінін таңдаңыз. Бұл баптау ойнату күйінен тәуелсіз.</string>
 
     <string name="watch_live_preview">Сағаттың тікелей алдын ала көрінісі</string>
     <string name="watch_preview_description">Таңдалған сағат бетінің тікелей алдын ала көрінісі. Өзгерістерді сағатта сынамас бұрын осы жерден көресіз.</string>

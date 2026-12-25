@@ -56,8 +56,6 @@
     <string name="controls_header">Kawalan</string>
     <string name="controls_state_playing">Muzik sedang dimainkan</string>
     <string name="controls_state_stopped">Tiada main balik</string>
-    <string name="controls_playing_description">Pilih tindakan setiap input semasa muzik dimainkan. Persediaan ini berasingan daripada keadaan tanpa main balik.</string>
-    <string name="controls_stopped_description">Pilih tindakan setiap input sebelum main balik bermula atau selepas ia berhenti. Persediaan ini berasingan daripada keadaan sedang dimainkan.</string>
 
     <string name="watch_live_preview">Pratonton langsung jam tangan</string>
     <string name="watch_preview_description">Pratonton langsung permukaan jam tangan yang dipilih. Perubahan muncul di sini sebelum anda mencubanya pada jam tangan.</string>

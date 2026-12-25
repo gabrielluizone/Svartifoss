@@ -56,8 +56,6 @@
     <string name="controls_header">Kontrole</string>
     <string name="controls_state_playing">Glazba se reproducira</string>
     <string name="controls_state_stopped">Nema reprodukcije</string>
-    <string name="controls_playing_description">Odaberite što svaki unos radi dok se glazba reproducira. Ova je postavka neovisna o stanju bez reprodukcije.</string>
-    <string name="controls_stopped_description">Odaberite što svaki unos radi prije početka reprodukcije ili nakon što se zaustavi. Ova je postavka neovisna o stanju reprodukcije.</string>
 
     <string name="watch_live_preview">Pregled sata uživo</string>
     <string name="watch_preview_description">Pregled odabrane površine sata uživo. Promjene se ovdje prikazuju prije nego što ih isprobate na satu.</string>

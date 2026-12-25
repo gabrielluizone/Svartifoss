@@ -56,8 +56,6 @@
     <string name="controls_header">Управление</string>
     <string name="controls_state_playing">Възпроизвежда се музика</string>
     <string name="controls_state_stopped">Няма възпроизвеждане</string>
-    <string name="controls_playing_description">Изберете какво да прави всеки вход, докато се възпроизвежда музика. Тази конфигурация е независима от състоянието без възпроизвеждане.</string>
-    <string name="controls_stopped_description">Изберете какво да прави всеки вход преди началото или след спирането на възпроизвеждането. Тази конфигурация е независима от състоянието на възпроизвеждане.</string>
 
     <string name="watch_live_preview">Преглед на часовника на живо</string>
     <string name="watch_preview_description">Преглед на живо на избраната повърхност на часовника. Промените се показват тук, преди да ги изпробвате на часовника.</string>

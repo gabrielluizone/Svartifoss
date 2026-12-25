@@ -56,8 +56,6 @@
     <string name="controls_header">Контроле</string>
     <string name="controls_state_playing">Музика се репродукује</string>
     <string name="controls_state_stopped">Нема репродукције</string>
-    <string name="controls_playing_description">Изаберите шта сваки унос ради док се музика репродукује. Ово подешавање је независно од стања без репродукције.</string>
-    <string name="controls_stopped_description">Изаберите шта сваки унос ради пре почетка репродукције или након њеног заустављања. Ово подешавање је независно од стања репродукције.</string>
 
     <string name="watch_live_preview">Живи преглед сата</string>
     <string name="watch_preview_description">Живи преглед изабране површине сата. Промене се овде приказују пре него што их испробате на сату.</string>

@@ -63,8 +63,6 @@ som vatten över sten.
     <string name="controls_header">Kontroller</string>
     <string name="controls_state_playing">Musik spelas</string>
     <string name="controls_state_stopped">Ingen uppspelning</string>
-    <string name="controls_playing_description">Välj vad varje inmatning ska göra medan musik spelas. Den här konfigurationen är oberoende av läget utan uppspelning.</string>
-    <string name="controls_stopped_description">Välj vad varje inmatning ska göra innan uppspelning startar eller efter att den stoppas. Den här konfigurationen är oberoende av uppspelningsläget.</string>
 
     <string name="watch_live_preview">Liveförhandsvisning av klockan</string>
     <string name="watch_preview_description">Liveförhandsvisning av den valda klockytan. Ändringar visas här innan du provar dem på klockan.</string>

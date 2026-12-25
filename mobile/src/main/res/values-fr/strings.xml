@@ -63,8 +63,6 @@ comme l’eau à travers la pierre.
     <string name="controls_header">Commandes</string>
     <string name="controls_state_playing">Musique en cours</string>
     <string name="controls_state_stopped">Aucune lecture</string>
-    <string name="controls_playing_description">Choisissez l’action de chaque commande pendant la lecture de musique. Cette configuration est indépendante de l’état sans lecture.</string>
-    <string name="controls_stopped_description">Choisissez l’action de chaque commande avant le début de la lecture ou après son arrêt. Cette configuration est indépendante de l’état de lecture.</string>
 
     <string name="watch_live_preview">Aperçu en direct de la montre</string>
     <string name="watch_preview_description">Aperçu en direct de l’interface de montre sélectionnée. Les modifications apparaissent ici avant que vous ne les essayiez sur la montre.</string>

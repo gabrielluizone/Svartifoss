@@ -55,8 +55,6 @@
     <string name="controls_header">Управление</string>
     <string name="controls_state_playing">Музыка играет</string>
     <string name="controls_state_stopped">Нет воспроизведения</string>
-    <string name="controls_playing_description">Выберите, что делает каждый ввод во время воспроизведения музыки. Эта настройка не зависит от состояния без воспроизведения.</string>
-    <string name="controls_stopped_description">Выберите, что делает каждый ввод до начала воспроизведения или после его остановки. Эта настройка не зависит от состояния воспроизведения.</string>
 
     <string name="watch_live_preview">Живой предпросмотр часов</string>
     <string name="watch_preview_description">Живой предпросмотр выбранной поверхности часов. Изменения появляются здесь до того, как вы попробуете их на часах.</string>

@@ -499,8 +499,6 @@
     <string name="controls_header">கட்டுப்பாடுகள்</string>
     <string name="controls_state_playing">இசை இயங்குகிறது</string>
     <string name="controls_state_stopped">இயக்கம் இல்லை</string>
-    <string name="controls_playing_description">இசை இயங்கும்போது ஒவ்வொரு உள்ளீடும் என்ன செய்ய வேண்டும் என்பதைத் தேர்வு செய்யுங்கள். இந்த அமைப்பு இயக்கமற்ற நிலைக்கு தனித்துவமானது.</string>
-    <string name="controls_stopped_description">இயக்கம் தொடங்குவதற்கு முன் அல்லது நின்றபின் ஒவ்வொரு உள்ளீடும் என்ன செய்ய வேண்டும் என்பதைத் தேர்வு செய்யுங்கள். இந்த அமைப்பு இயங்கும் நிலையிலிருந்து தனித்துவமானது.</string>
     <string name="watch_live_preview">முன்னோட்டக் கடிகாரம்</string>
     <string name="watch_preview_description">தேர்ந்தெடுக்கப்பட்ட கடிகார மேற்பரப்பின் நேரடி முன்னோட்டம். மாற்றங்கள் கடிகாரத்தில் முயற்சிக்கும் முன்பே இங்கே தெரியும்.</string>
     <string name="watch_preview_expand">மிகப்பெரிய முன்னோட்டத்தைத் திற</string>

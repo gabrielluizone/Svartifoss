@@ -55,8 +55,6 @@
     <string name="controls_header">Kontrol</string>
     <string name="controls_state_playing">Musik sedang diputar</string>
     <string name="controls_state_stopped">Tidak ada pemutaran</string>
-    <string name="controls_playing_description">Pilih apa yang dilakukan setiap input saat musik sedang diputar. Pengaturan ini terpisah dari status tanpa pemutaran.</string>
-    <string name="controls_stopped_description">Pilih apa yang dilakukan setiap input sebelum pemutaran dimulai atau setelah berhenti. Pengaturan ini terpisah dari status pemutaran.</string>
 
     <string name="watch_live_preview">Pratinjau langsung jam tangan</string>
     <string name="watch_preview_description">Pratinjau langsung dari permukaan jam tangan yang dipilih. Perubahan muncul di sini sebelum Anda mencobanya di jam tangan.</string>

@@ -499,8 +499,6 @@
     <string name="controls_header">ထိန်းချုပ်မှုများ</string>
     <string name="controls_state_playing">တေးဂီတ ဖွင့်နေသည်</string>
     <string name="controls_state_stopped">ဖွင့်ထားခြင်း မရှိပါ</string>
-    <string name="controls_playing_description">တေးဂီတဖွင့်နေချိန်တွင် input တစ်ခုစီ ဘာလုပ်မည်ကို ရွေးပါ။ ဤပြင်ဆင်မှုသည် playback မရှိသည့်အခြေအနေနှင့် သီးခြားဖြစ်သည်။</string>
-    <string name="controls_stopped_description">Playback မစတင်မီ သို့မဟုတ် ရပ်ပြီးနောက် input တစ်ခုစီ ဘာလုပ်မည်ကို ရွေးပါ။ ဤပြင်ဆင်မှုသည် playback ဖြစ်နေသည့်အခြေအနေနှင့် သီးခြားဖြစ်သည်။</string>
     <string name="watch_live_preview">နာရီ တိုက်ရိုက်အစမ်းကြည့်မှု</string>
     <string name="watch_preview_description">ရွေးထားသော နာရီမျက်နှာပြင်၏ တိုက်ရိုက်အစမ်းကြည့်မှု။ ပြောင်းလဲမှုများကို နာရီတွင် မစမ်းမီ ဤနေရာတွင် မြင်ရမည်။</string>
     <string name="watch_preview_expand">ပိုကြီးသော အစမ်းကြည့်မှုကို ဖွင့်ရန်</string>

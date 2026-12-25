@@ -56,8 +56,6 @@
     <string name="controls_header">コントロール</string>
     <string name="controls_state_playing">音楽を再生中</string>
     <string name="controls_state_stopped">再生なし</string>
-    <string name="controls_playing_description">音楽の再生中に各入力で行う操作を選択します。この設定は、再生していない状態の設定とは独立しています。</string>
-    <string name="controls_stopped_description">再生開始前または停止後に各入力で行う操作を選択します。この設定は、再生中の状態の設定とは独立しています。</string>
 
     <string name="watch_live_preview">ウォッチのライブプレビュー</string>
     <string name="watch_preview_description">選択したウォッチ画面のライブプレビューです。ウォッチで試す前に変更内容をここで確認できます。</string>

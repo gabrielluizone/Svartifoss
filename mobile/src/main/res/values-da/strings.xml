@@ -56,8 +56,6 @@
     <string name="controls_header">Betjening</string>
     <string name="controls_state_playing">Musik afspilles</string>
     <string name="controls_state_stopped">Ingen afspilning</string>
-    <string name="controls_playing_description">Vælg, hvad hver input gør, mens musikken afspilles. Denne opsætning er uafhængig af tilstanden uden afspilning.</string>
-    <string name="controls_stopped_description">Vælg, hvad hver input gør, før afspilningen starter eller efter den stopper. Denne opsætning er uafhængig af afspilningstilstanden.</string>
 
     <string name="watch_live_preview">Live forhåndsvisning af ur</string>
     <string name="watch_preview_description">Live forhåndsvisning af den valgte urflade. Ændringer vises her, før du prøver dem på uret.</string>

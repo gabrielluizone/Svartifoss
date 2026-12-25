@@ -56,8 +56,6 @@
     <string name="controls_header">Ovládanie</string>
     <string name="controls_state_playing">Hudba sa prehráva</string>
     <string name="controls_state_stopped">Žiadne prehrávanie</string>
-    <string name="controls_playing_description">Vyberte, čo má každý vstup robiť počas prehrávania hudby. Toto nastavenie je nezávislé od stavu bez prehrávania.</string>
-    <string name="controls_stopped_description">Vyberte, čo má každý vstup robiť pred začiatkom prehrávania alebo po jeho zastavení. Toto nastavenie je nezávislé od stavu prehrávania.</string>
 
     <string name="watch_live_preview">Živá ukážka hodiniek</string>
     <string name="watch_preview_description">Živá ukážka vybranej plochy hodiniek. Zmeny sa tu zobrazia skôr, ako ich vyskúšate na hodinkách.</string>

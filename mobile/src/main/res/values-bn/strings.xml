@@ -56,8 +56,6 @@
     <string name="controls_header">নিয়ন্ত্রণ</string>
     <string name="controls_state_playing">সঙ্গীত চলছে</string>
     <string name="controls_state_stopped">প্লেব্যাক নেই</string>
-    <string name="controls_playing_description">সঙ্গীত চলাকালে প্রতিটি ইনপুট কী করবে তা বেছে নিন। এই সেটআপটি কোনো প্লেব্যাক না থাকা অবস্থার সেটআপ থেকে আলাদা।</string>
-    <string name="controls_stopped_description">প্লেব্যাক শুরু হওয়ার আগে বা বন্ধ হওয়ার পরে প্রতিটি ইনপুট কী করবে তা বেছে নিন। এই সেটআপটি চলমান প্লেব্যাক অবস্থার সেটআপ থেকে আলাদা।</string>
 
     <string name="watch_live_preview">ঘড়ির লাইভ প্রিভিউ</string>
     <string name="watch_preview_description">নির্বাচিত ঘড়ির পৃষ্ঠের লাইভ প্রিভিউ। ঘড়িতে চেষ্টা করার আগেই পরিবর্তনগুলো এখানে দেখা যাবে।</string>

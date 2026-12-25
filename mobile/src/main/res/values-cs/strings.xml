@@ -63,8 +63,6 @@ jako voda skrz kámen.
     <string name="controls_header">Ovládání</string>
     <string name="controls_state_playing">Hudba se přehrává</string>
     <string name="controls_state_stopped">Bez přehrávání</string>
-    <string name="controls_playing_description">Zvolte, co dělá každý vstup během přehrávání hudby. Toto nastavení je nezávislé na stavu bez přehrávání.</string>
-    <string name="controls_stopped_description">Zvolte, co dělá každý vstup před spuštěním přehrávání nebo po jeho zastavení. Toto nastavení je nezávislé na stavu přehrávání.</string>
 
     <string name="watch_live_preview">Živý náhled hodinek</string>
     <string name="watch_preview_description">Živý náhled vybraného vzhledu hodinek. Změny se zde objeví dříve, než je vyzkoušíte na hodinkách.</string>

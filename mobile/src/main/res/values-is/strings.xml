@@ -56,8 +56,6 @@
     <string name="controls_header">Stýringar</string>
     <string name="controls_state_playing">Tónlist í spilun</string>
     <string name="controls_state_stopped">Engin spilun</string>
-    <string name="controls_playing_description">Veldu hvað hvert inntak gerir á meðan tónlist er í spilun. Þessi uppsetning er óháð stöðunni þegar engin spilun er í gangi.</string>
-    <string name="controls_stopped_description">Veldu hvað hvert inntak gerir áður en spilun hefst eða eftir að henni lýkur. Þessi uppsetning er óháð stöðunni þegar tónlist er í spilun.</string>
 
     <string name="watch_live_preview">Lifandi forskoðun úrs</string>
     <string name="watch_preview_description">Lifandi forskoðun á völdu yfirborði úrsins. Breytingar birtast hér áður en þú prófar þær á úrinu.</string>

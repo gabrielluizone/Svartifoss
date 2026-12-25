@@ -55,8 +55,6 @@
     <string name="controls_header">کنترل‌ها</string>
     <string name="controls_state_playing">موسیقی در حال پخش</string>
     <string name="controls_state_stopped">بدون پخش</string>
-    <string name="controls_playing_description">انتخاب کنید هر ورودی هنگام پخش موسیقی چه کاری انجام دهد. این تنظیم مستقل از حالت بدون پخش است.</string>
-    <string name="controls_stopped_description">انتخاب کنید هر ورودی قبل از شروع پخش یا پس از توقف آن چه کاری انجام دهد. این تنظیم مستقل از حالت پخش است.</string>
 
     <string name="watch_live_preview">پیش‌نمایش زنده ساعت</string>
     <string name="watch_preview_description">پیش‌نمایش زنده رویه انتخاب‌شده ساعت. تغییرات پیش از امتحان روی ساعت اینجا نمایش داده می‌شوند.</string>

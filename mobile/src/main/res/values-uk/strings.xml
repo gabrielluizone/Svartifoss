@@ -56,8 +56,6 @@
     <string name="controls_header">Керування</string>
     <string name="controls_state_playing">Музика відтворюється</string>
     <string name="controls_state_stopped">Немає відтворення</string>
-    <string name="controls_playing_description">Виберіть, що робитиме кожен елемент керування під час відтворення музики. Це налаштування не залежить від стану без відтворення.</string>
-    <string name="controls_stopped_description">Виберіть, що робитиме кожен елемент керування до початку або після завершення відтворення. Це налаштування не залежить від стану відтворення.</string>
 
     <string name="watch_live_preview">Живий попередній перегляд годинника</string>
     <string name="watch_preview_description">Живий перегляд вибраної поверхні годинника. Зміни з’являються тут до того, як ви спробуєте їх на годиннику.</string>

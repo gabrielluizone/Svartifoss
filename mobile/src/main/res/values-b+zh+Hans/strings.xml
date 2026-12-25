@@ -55,8 +55,6 @@
     <string name="controls_header">控制</string>
     <string name="controls_state_playing">正在播放音乐</string>
     <string name="controls_state_stopped">无播放</string>
-    <string name="controls_playing_description">选择播放音乐时每个输入的操作。此设置与无播放状态相互独立。</string>
-    <string name="controls_stopped_description">选择播放开始前或停止后每个输入的操作。此设置与播放状态相互独立。</string>
 
     <string name="watch_live_preview">手表实时预览</string>
     <string name="watch_preview_description">所选手表界面的实时预览。更改会先在这里显示，然后你再到手表上尝试。</string>

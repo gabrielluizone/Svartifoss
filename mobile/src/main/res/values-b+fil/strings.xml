@@ -63,8 +63,6 @@ na parang tubig sa pagitan ng bato.
     <string name="controls_header">Mga control</string>
     <string name="controls_state_playing">Tumutugtog ang musika</string>
     <string name="controls_state_stopped">Walang playback</string>
-    <string name="controls_playing_description">Piliin kung ano ang ginagawa ng bawat input habang tumutugtog ang musika. Hiwalay ang setup na ito sa state na walang playback.</string>
-    <string name="controls_stopped_description">Piliin kung ano ang ginagawa ng bawat input bago magsimula ang playback o pagkatapos itong huminto. Hiwalay ang setup na ito sa playing state.</string>
 
     <string name="watch_live_preview">Live na preview ng relo</string>
     <string name="watch_preview_description">Live preview ng napiling watch surface. Makikita rito ang mga pagbabago bago mo subukan sa relo.</string>

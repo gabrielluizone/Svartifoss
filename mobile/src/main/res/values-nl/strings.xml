@@ -55,8 +55,6 @@
     <string name="controls_header">Bediening</string>
     <string name="controls_state_playing">Muziek speelt af</string>
     <string name="controls_state_stopped">Geen afspelen</string>
-    <string name="controls_playing_description">Kies wat elke invoer doet terwijl er muziek afspeelt. Deze configuratie staat los van de status zonder afspelen.</string>
-    <string name="controls_stopped_description">Kies wat elke invoer doet voordat het afspelen begint of nadat het stopt. Deze configuratie staat los van de afspeelstatus.</string>
 
     <string name="watch_live_preview">Live voorbeeld van horloge</string>
     <string name="watch_preview_description">Live voorbeeld van het geselecteerde horlogeoppervlak. Wijzigingen verschijnen hier voordat je ze op het horloge probeert.</string>

@@ -56,8 +56,6 @@
     <string name="controls_header">Ohjaimet</string>
     <string name="controls_state_playing">Musiikki soi</string>
     <string name="controls_state_stopped">Ei toistoa</string>
-    <string name="controls_playing_description">Valitse, mitä kukin syöte tekee musiikin soidessa. Tämä määritys on riippumaton tilasta, jossa toistoa ei ole.</string>
-    <string name="controls_stopped_description">Valitse, mitä kukin syöte tekee ennen toiston alkamista tai sen päätyttyä. Tämä määritys on riippumaton toistotilasta.</string>
 
     <string name="watch_live_preview">Kellon reaaliaikainen esikatselu</string>
     <string name="watch_preview_description">Valitun kellonäkymän reaaliaikainen esikatselu. Muutokset näkyvät täällä ennen kuin kokeilet niitä kellossa.</string>

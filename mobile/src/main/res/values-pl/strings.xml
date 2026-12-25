@@ -56,8 +56,6 @@
     <string name="controls_header">Sterowanie</string>
     <string name="controls_state_playing">Muzyka jest odtwarzana</string>
     <string name="controls_state_stopped">Brak odtwarzania</string>
-    <string name="controls_playing_description">Wybierz działanie każdego wejścia podczas odtwarzania muzyki. Ta konfiguracja jest niezależna od stanu bez odtwarzania.</string>
-    <string name="controls_stopped_description">Wybierz działanie każdego wejścia przed rozpoczęciem lub po zakończeniu odtwarzania. Ta konfiguracja jest niezależna od stanu odtwarzania.</string>
 
     <string name="watch_live_preview">Podgląd zegarka na żywo</string>
     <string name="watch_preview_description">Podgląd na żywo wybranej powierzchni zegarka. Zmiany pojawią się tutaj, zanim wypróbujesz je na zegarku.</string>

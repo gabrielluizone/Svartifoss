@@ -63,8 +63,6 @@ aktığını hatırlatır.
     <string name="controls_header">Kontroller</string>
     <string name="controls_state_playing">Müzik çalıyor</string>
     <string name="controls_state_stopped">Oynatma yok</string>
-    <string name="controls_playing_description">Müzik çalarken her girişin ne yapacağını seçin. Bu yapılandırma, oynatma olmayan durumdan bağımsızdır.</string>
-    <string name="controls_stopped_description">Oynatma başlamadan önce veya durduktan sonra her girişin ne yapacağını seçin. Bu yapılandırma, çalma durumundan bağımsızdır.</string>
 
     <string name="watch_live_preview">Canlı saat önizlemesi</string>
     <string name="watch_preview_description">Seçilen saat yüzeyinin canlı önizlemesi. Değişiklikler, saatte denemeden önce burada görünür.</string>

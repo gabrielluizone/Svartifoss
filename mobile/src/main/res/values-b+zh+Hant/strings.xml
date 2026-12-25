@@ -56,8 +56,6 @@
     <string name="controls_header">控制項</string>
     <string name="controls_state_playing">正在播放音樂</string>
     <string name="controls_state_stopped">未播放</string>
-    <string name="controls_playing_description">選擇播放音樂時各項輸入要執行的動作。此設定與未播放狀態互相獨立。</string>
-    <string name="controls_stopped_description">選擇播放開始前或停止後各項輸入要執行的動作。此設定與播放中狀態互相獨立。</string>
 
     <string name="watch_live_preview">手錶即時預覽</string>
     <string name="watch_preview_description">即時預覽所選的手錶畫面。在手錶上試用前，變更會先顯示在這裡。</string>

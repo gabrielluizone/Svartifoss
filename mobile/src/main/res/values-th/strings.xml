@@ -56,8 +56,6 @@
     <string name="controls_header">การควบคุม</string>
     <string name="controls_state_playing">กำลังเล่นเพลง</string>
     <string name="controls_state_stopped">ไม่มีการเล่น</string>
-    <string name="controls_playing_description">เลือกการทำงานของอินพุตแต่ละรายการขณะเล่นเพลง การตั้งค่านี้แยกจากสถานะที่ไม่มีการเล่น</string>
-    <string name="controls_stopped_description">เลือกการทำงานของอินพุตแต่ละรายการก่อนเริ่มเล่นหรือหลังหยุดเล่น การตั้งค่านี้แยกจากสถานะกำลังเล่น</string>
 
     <string name="watch_live_preview">ตัวอย่างนาฬิกาแบบสด</string>
     <string name="watch_preview_description">ดูตัวอย่างพื้นผิวนาฬิกาที่เลือกแบบสด การเปลี่ยนแปลงจะแสดงที่นี่ก่อนที่คุณจะลองบนหน้าจอนาฬิกา</string>

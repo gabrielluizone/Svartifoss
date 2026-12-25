@@ -63,8 +63,6 @@ som vann over stein.
     <string name="controls_header">Kontroller</string>
     <string name="controls_state_playing">Musikk spilles</string>
     <string name="controls_state_stopped">Ingen avspilling</string>
-    <string name="controls_playing_description">Velg hva hver inndata skal gjøre mens musikk spilles. Dette oppsettet er uavhengig av tilstanden uten avspilling.</string>
-    <string name="controls_stopped_description">Velg hva hver inndata skal gjøre før avspillingen starter eller etter at den stopper. Dette oppsettet er uavhengig av avspillingstilstanden.</string>
 
     <string name="watch_live_preview">Direkte forhåndsvisning av klokken</string>
     <string name="watch_preview_description">Direkte forhåndsvisning av den valgte klokkeflaten. Endringer vises her før du prøver dem på klokken.</string>

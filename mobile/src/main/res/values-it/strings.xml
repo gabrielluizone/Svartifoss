@@ -55,8 +55,6 @@
     <string name="controls_header">Controlli</string>
     <string name="controls_state_playing">Musica in riproduzione</string>
     <string name="controls_state_stopped">Nessuna riproduzione</string>
-    <string name="controls_playing_description">Scegli cosa fa ogni input mentre la musica è in riproduzione. Questa configurazione è indipendente dallo stato senza riproduzione.</string>
-    <string name="controls_stopped_description">Scegli cosa fa ogni input prima che la riproduzione inizi o dopo che si interrompe. Questa configurazione è indipendente dallo stato di riproduzione.</string>
 
     <string name="watch_live_preview">Anteprima live dell\'orologio</string>
     <string name="watch_preview_description">Anteprima live della superficie dell\'orologio selezionata. Le modifiche appaiono qui prima di provarle sull\'orologio.</string>

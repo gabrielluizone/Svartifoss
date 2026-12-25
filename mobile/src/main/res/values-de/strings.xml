@@ -55,8 +55,6 @@
     <string name="controls_header">Steuerung</string>
     <string name="controls_state_playing">Musik läuft</string>
     <string name="controls_state_stopped">Keine Wiedergabe</string>
-    <string name="controls_playing_description">Lege fest, was jede Eingabe tut, während Musik läuft. Diese Konfiguration ist unabhängig vom Zustand ohne Wiedergabe.</string>
-    <string name="controls_stopped_description">Lege fest, was jede Eingabe tut, bevor die Wiedergabe startet oder nachdem sie endet. Diese Konfiguration ist unabhängig vom Wiedergabezustand.</string>
 
     <string name="watch_live_preview">Live-Vorschau der Uhr</string>
     <string name="watch_preview_description">Live-Vorschau der gewählten Uhr-Oberfläche. Änderungen erscheinen hier, bevor du sie auf der Uhr testest.</string>

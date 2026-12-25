@@ -499,8 +499,6 @@
     <string name="controls_header">کۆنترۆڵەکان</string>
     <string name="controls_state_playing">مۆسیقا پخش دەبێت</string>
     <string name="controls_state_stopped">پخش نییە</string>
-    <string name="controls_playing_description">هەڵبژێرە هەر input ـێک لە کاتی پخشکردنی مۆسیقادا چی بکات. ئەم ڕێکخستنە لە دۆخی بێ پخش سەربەخۆیە.</string>
-    <string name="controls_stopped_description">هەڵبژێرە هەر input ـێک پێش دەستپێکردنی پخش یان دوای وەستانی چی بکات. ئەم ڕێکخستنە لە دۆخی پخشکردن سەربەخۆیە.</string>
     <string name="watch_live_preview">پێشبینینی ڕاستەوخۆی کاتژمێر</string>
     <string name="watch_preview_description">پێشبینینی ڕاستەوخۆی ڕووکاری هەڵبژێردراوی کاتژمێر. گۆڕانکارییەکان پێش تاقیکردنەوەیان لەسەر کاتژمێر لێرە دەردەکەون.</string>
     <string name="watch_preview_expand">پێشبینینێکی گەورەتر بکەرەوە</string>

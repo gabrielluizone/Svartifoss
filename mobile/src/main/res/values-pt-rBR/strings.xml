@@ -68,8 +68,6 @@
     <string name="controls_header">Controles</string>
     <string name="controls_state_playing">Música tocando</string>
     <string name="controls_state_stopped">Sem reprodução</string>
-    <string name="controls_playing_description">Escolha o que cada entrada faz enquanto há música tocando. Esta configuração não altera o estado sem reprodução.</string>
-    <string name="controls_stopped_description">Escolha o que cada entrada faz antes da música começar ou depois que ela parar. Esta configuração não altera o estado em reprodução.</string>
 
     <string name="watch_live_preview">Prévia do relógio</string>
     <string name="watch_preview_description">Prévia ao vivo da tela selecionada do relógio. As alterações aparecem aqui antes de você testá-las no relógio.</string>

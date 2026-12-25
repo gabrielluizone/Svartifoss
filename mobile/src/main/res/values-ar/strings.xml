@@ -63,8 +63,6 @@ Svartifoss — أعمدة بازلت سوداء
     <string name="controls_header">عناصر التحكم</string>
     <string name="controls_state_playing">الموسيقى قيد التشغيل</string>
     <string name="controls_state_stopped">لا يوجد تشغيل</string>
-    <string name="controls_playing_description">اختر وظيفة كل إدخال أثناء تشغيل الموسيقى. هذا الإعداد مستقل عن حالة عدم التشغيل.</string>
-    <string name="controls_stopped_description">اختر وظيفة كل إدخال قبل بدء التشغيل أو بعد توقفه. هذا الإعداد مستقل عن حالة التشغيل.</string>
 
     <string name="watch_live_preview">معاينة مباشرة للساعة</string>
     <string name="watch_preview_description">معاينة مباشرة لواجهة الساعة المحددة. تظهر التغييرات هنا قبل تجربتها على الساعة.</string>

@@ -56,8 +56,6 @@
     <string name="controls_header">פקדים</string>
     <string name="controls_state_playing">מוזיקה מתנגנת</string>
     <string name="controls_state_stopped">אין ניגון</string>
-    <string name="controls_playing_description">בחר מה עושה כל קלט בזמן שמוזיקה מתנגנת. הגדרה זו נפרדת מהמצב שבו אין ניגון.</string>
-    <string name="controls_stopped_description">בחר מה עושה כל קלט לפני תחילת הניגון או לאחר שהוא נפסק. הגדרה זו נפרדת ממצב הניגון.</string>
 
     <string name="watch_live_preview">תצוגה מקדימה חיה של השעון</string>
     <string name="watch_preview_description">תצוגה מקדימה חיה של משטח השעון שנבחר. השינויים מופיעים כאן לפני שתנסה אותם בשעון.</string>

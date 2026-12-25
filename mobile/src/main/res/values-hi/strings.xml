@@ -63,8 +63,6 @@ Svartifoss — काले बेसाल्ट के स्तंभ
     <string name="controls_header">कंट्रोल</string>
     <string name="controls_state_playing">संगीत चल रहा है</string>
     <string name="controls_state_stopped">कोई प्लेबैक नहीं</string>
-    <string name="controls_playing_description">संगीत चलते समय हर इनपुट क्या करे, चुनें। यह सेटअप ‘कोई प्लेबैक नहीं’ स्थिति से स्वतंत्र है।</string>
-    <string name="controls_stopped_description">प्लेबैक शुरू होने से पहले या रुकने के बाद हर इनपुट क्या करे, चुनें। यह सेटअप ‘संगीत चल रहा है’ स्थिति से स्वतंत्र है।</string>
 
     <string name="watch_live_preview">लाइव वॉच पूर्वावलोकन</string>
     <string name="watch_preview_description">चुनी गई वॉच सतह का लाइव पूर्वावलोकन। घड़ी पर आज़माने से पहले बदलाव यहाँ दिखाई देते हैं।</string>
