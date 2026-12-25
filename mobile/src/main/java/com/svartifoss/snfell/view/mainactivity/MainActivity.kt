@@ -247,7 +247,7 @@ class MainActivity : WearCompanionPhoneActivity(),
             updateMiniPlayerMetadata(miniPlayerController?.metadata)
         }
         if (key == MiscPreferences.MINI_PLAYER_ENABLED.key) {
-            setMiniPlayerVisible(miniPlayerController != null && miniPlayerPreferenceEnabled())
+            refreshMiniPlayerVisibility()
         }
     }
 
@@ -426,13 +426,12 @@ class MainActivity : WearCompanionPhoneActivity(),
             if (controller != null) {
                 updateMiniPlayerMetadata(controller.metadata)
                 updateMiniPlayerPlayState(controller.playbackState)
-                setMiniPlayerVisible(miniPlayerPreferenceEnabled())
                 scheduleLateArtworkChecks()
             } else {
                 miniPlayerState = null
                 miniPlayerDurationMs = -1L
-                setMiniPlayerVisible(false)
             }
+            refreshMiniPlayerVisibility()
         }
 
         // Play FAB click: resume the active session or send a system media key if none is bound yet
@@ -572,7 +571,10 @@ class MainActivity : WearCompanionPhoneActivity(),
         super.onDestroy()
     }
 
-    private fun setMiniPlayerVisible(visible: Boolean) {
+    /** The editor needs the whole page, even when a session starts while it is open.
+     *  Keep the controller attached for the live preview and the current cover colour. */
+    private fun refreshMiniPlayerVisibility() {
+        val visible = tabsShown && miniPlayerController != null && miniPlayerPreferenceEnabled()
         binding.miniPlayer.isVisible = visible
         layOutBottom()
         updatePlayFabVisibility(null)
@@ -604,8 +606,7 @@ class MainActivity : WearCompanionPhoneActivity(),
         binding.bottomNav.updatePadding(bottom = navigationBarHeight)
         // While the tabs are on their way out they still are the end of the screen.
         val tabsThere = binding.bottomNav.isVisible
-        binding.bottomContainer.isVisible = tabsThere || miniPlayer
-        binding.bottomContainer.updatePadding(bottom = if (tabsThere) 0 else navigationBarHeight)
+        binding.bottomContainer.isVisible = tabsThere
 
         val tabs = if (tabsShown) resources.getDimensionPixelSize(R.dimen.bottom_nav_height) else 0
         val player = if (miniPlayer) resources.getDimensionPixelSize(R.dimen.mini_player_height) else 0
@@ -633,7 +634,7 @@ class MainActivity : WearCompanionPhoneActivity(),
         bottom.animate().cancel()
         tabs.animate().cancel()
         tabs.isVisible = true
-        layOutBottom()
+        refreshMiniPlayerVisibility()
 
         val away = resources.getDimension(R.dimen.bottom_nav_height)
         val settle = Runnable {
@@ -791,8 +792,8 @@ class MainActivity : WearCompanionPhoneActivity(),
 
     private fun startProgressUpdates() {
         progressHandler.removeCallbacks(progressRunnable)
-        // Nothing draws the bar while the screen is stopped; onStart starts it again.
-        if (!miniPlayerStarted) return
+        // Playback callbacks still arrive while the theme editor has the screen.
+        if (!miniPlayerStarted || !binding.miniPlayer.isVisible) return
         updateMiniPlayerProgress()
     }
 

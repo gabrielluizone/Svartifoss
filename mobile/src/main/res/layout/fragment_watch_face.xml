@@ -157,22 +157,6 @@
 
         </LinearLayout>
 
-        <!-- What the selected area holds, the sentence Home's list already shows beside it; the
-             Settings tab says the same under its own rail. -->
-        <TextView
-            android:id="@+id/watch_section_description"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:background="?attr/lyraPageBackground"
-            android:fontFamily="@font/google_sans"
-            android:paddingStart="20dp"
-            android:paddingTop="2dp"
-            android:paddingEnd="20dp"
-            android:paddingBottom="8dp"
-            android:textColor="@color/lyra_pref_summary"
-            android:textSize="13sp"
-            tools:text="Control album art, blur, fading and readability behind the player." />
-
         <View
             android:layout_width="match_parent"
             android:layout_height="1dp"

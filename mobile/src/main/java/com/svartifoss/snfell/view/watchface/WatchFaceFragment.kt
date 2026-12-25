@@ -321,7 +321,6 @@ class WatchFaceFragment : Fragment() {
             val nextSection = SECTIONS[position].key
             val sectionChanged = pagerSection != nextSection
             pagerSection = nextSection
-            describeSection(position)
             // The pager also reports a position when its pages are attached behind Home, after a
             // rotation; that must not open an area by itself.
             if (place !is WatchTabPlace.Area) return
@@ -555,7 +554,6 @@ class WatchFaceFragment : Fragment() {
         attachPager()
         pagerSection = section
         binding.watchPager.setCurrentItem(index, false)
-        describeSection(index)
         binding.watchHomeContainer.isVisible = false
         binding.watchEditorContainer.isVisible = true
         setPreviewNavigationVisible(false)
@@ -596,12 +594,6 @@ class WatchFaceFragment : Fragment() {
             })
             shown.isVisible = true
         }
-    }
-
-    /** Puts the area's one-line description under the rail; swiping to another area updates it. */
-    private fun describeSection(index: Int) {
-        val item = SECTIONS.getOrNull(index) ?: return
-        _binding?.watchSectionDescription?.setText(item.description)
     }
 
     /** Creates Home's preference page the first time Home is shown; a rotation restores it. */

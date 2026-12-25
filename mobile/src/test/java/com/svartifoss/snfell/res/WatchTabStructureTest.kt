@@ -45,6 +45,15 @@ class WatchTabStructureTest {
         }
     }
 
+    @Test
+    fun `the watch editor gives the space below the tabs to the settings`() {
+        for (layout in listOf("layout", "layout-land")) {
+            val views = ids(res("$layout/fragment_watch_face.xml"))
+            assertTrue(views.containsAll(setOf("watch_tabs", "watch_pager")))
+            assertTrue("Extra description in $layout", "watch_section_description" !in views)
+        }
+    }
+
     /** Home is the first thing on screen, so it is the first thing in the file. */
     @Test
     fun `the home category is the first category of the watch settings`() {

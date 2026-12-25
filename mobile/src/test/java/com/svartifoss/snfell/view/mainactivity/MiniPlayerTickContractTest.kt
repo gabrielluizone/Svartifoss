@@ -55,6 +55,18 @@ class MiniPlayerTickContractTest {
     }
 
     @Test
+    fun theThemeEditorHidesThePlayerEvenWhenPlaybackStartsInsideIt() {
+        val source = activitySource()
+        val visibility = bodyOf(source, "private fun refreshMiniPlayerVisibility()")
+        assertTrue(visibility.contains("tabsShown && miniPlayerController != null && miniPlayerPreferenceEnabled()"))
+        assertTrue(bodyOf(source, "fun showTabs(").contains("refreshMiniPlayerVisibility()"))
+        assertTrue(bodyOf(source, "viewmodel.activeMediaSessionProvider.observe(")
+                .contains("refreshMiniPlayerVisibility()"))
+        assertTrue(bodyOf(source, "private fun startProgressUpdates()")
+                .contains("!binding.miniPlayer.isVisible"))
+    }
+
+    @Test
     fun theCoverIsComparedByContentBeforeTheAccentIsExtractedAgain() {
         val accent = bodyOf(activitySource(), "private fun updateDynamicAccentFromArt(")
         assertTrue(

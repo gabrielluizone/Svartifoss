@@ -102,7 +102,7 @@ Chosen by the owner on 2026-12-22. The theme is a watch that knows what is playi
 
 ### H. The owner's corrections (2026-12-24 and 25)
 
-First checked on an Android 15 emulator. The phone checks below used `81c9760c` (GitHub debug) on a Pixel 3 running Android 10 on 2026-12-25.
+First checked on an Android 15 emulator. Phone checks began with GitHub debug `81c9760c` on a Pixel 3 running Android 10 on 2026-12-25.
 
 | # | Work | Status |
 | --- | --- | --- |
@@ -112,7 +112,7 @@ First checked on an Android 15 emulator. The phone checks below used `81c9760c` 
 | H4 | Desaturated color works in the light theme and on pale covers (`view/CoverAccent.kt`) | done |
 | H5 | Colors from the wallpaper on Android 12 and newer (`PhoneTheme.dress`) | done |
 | H6 | Screens drawn behind the system bars, with the touch of a tab reaching the end of the screen (`view/SystemBars.kt`) | done, checked the bars on the phone with gesture navigation |
-| H7 | The four tabs hidden while an area of the Watch tab is open, and the shadow under the preview no longer cut | done, checked the preview on the phone. Opening Player hid the tabs and the Back gesture brought them back |
+| H7 | More room in the theme editor and the full shadow under the preview | done, checked the preview and bottom tabs on the phone. The owner confirmed that the extra description is gone and the mini player hides during editing and returns on Back |
 | H8 | Update your watch appearance shows what changes and why, and appears only when something does (`view/watchface/look/`) | done, Player → Reset this layout showed both previews and listed the colour changes on the phone. Cancel kept the layout. The automatic prompt still needs an old setup |
 | H9 | An animation when the app opens | the owner chose Traço; not built. Drawing and notes in `tools/opening-animation/` |
 
