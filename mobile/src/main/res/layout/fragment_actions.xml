@@ -13,7 +13,7 @@
         app:tabGravity="fill"
         app:tabIndicatorColor="@color/lyra_accent"
         app:tabIndicatorFullWidth="false"
-        app:tabMode="auto"
+        app:tabMode="fixed"
         app:tabRippleColor="@color/lyra_ripple"
         app:tabSelectedTextColor="@color/lyra_accent"
         app:tabSelectedTextAppearance="@style/LyraTabText"
