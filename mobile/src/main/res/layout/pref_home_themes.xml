@@ -19,7 +19,7 @@
         android:paddingStart="24dp"
         android:paddingEnd="8dp">
 
-        <TextView
+        <com.svartifoss.snfell.view.CenteredLabel
             android:id="@+id/home_themes_title"
             android:layout_width="0dp"
             android:layout_height="wrap_content"

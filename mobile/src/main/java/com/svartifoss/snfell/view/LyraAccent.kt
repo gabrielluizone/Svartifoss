@@ -74,13 +74,16 @@ object LyraAccent {
         }
         editText.backgroundTintList = ColorStateList(
                 arrayOf(intArrayOf(android.R.attr.state_focused), intArrayOf()),
-                intArrayOf(color, ContextCompat.getColor(editText.context, R.color.lyra_divider)))
+                intArrayOf(color, ColorUtils.setAlphaComponent(ink, 0x6B)))
     }
 
     /** Only an enabled, checked switch gets a full-colour outline and matching thumb. */
     fun applyToSwitch(toggle: SwitchCompat, color: Int) {
         val context = toggle.context
         val active = intArrayOf(android.R.attr.state_enabled, android.R.attr.state_checked)
+        // See-through ink and not a grey: a card has the colour of the dividers, and a line in it hid
+        // that there was a field at all.
+        val ink = ContextCompat.getColor(editText.context, R.color.lyra_on_surface)
         toggle.thumbTintList = ColorStateList(
                 arrayOf(active, intArrayOf(-android.R.attr.state_enabled), intArrayOf()),
                 intArrayOf(color, context.getColor(R.color.lyra_switch_thumb_disabled),

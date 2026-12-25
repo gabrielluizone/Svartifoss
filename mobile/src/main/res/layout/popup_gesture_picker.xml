@@ -139,11 +139,12 @@
                 android:id="@+id/single_press"
                 layout="@layout/item_gesture_action" />
 
+            <!-- What the action itself asks for, under its name. -->
             <androidx.fragment.app.FragmentContainerView
                 android:id="@+id/single_press_config_fragment"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="16dp"
+                android:layout_marginStart="54dp"
                 android:layout_marginEnd="16dp"
                 tools:name="com.svartifoss.snfell.view.actionconfigs.SkipSecondsConfigFragment" />
 
@@ -162,7 +163,7 @@
                 android:id="@+id/double_press_config_fragment"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="16dp"
+                android:layout_marginStart="54dp"
                 android:layout_marginEnd="16dp"
                 tools:name="com.svartifoss.snfell.view.actionconfigs.SkipSecondsConfigFragment" />
 
@@ -181,7 +182,7 @@
                 android:id="@+id/long_press_config_fragment"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="16dp"
+                android:layout_marginStart="54dp"
                 android:layout_marginEnd="16dp"
                 tools:name="com.svartifoss.snfell.view.actionconfigs.SkipSecondsConfigFragment" />
 

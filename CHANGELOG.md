@@ -85,6 +85,7 @@
 - **A title that fits stays still in the preview.** With the scrolling title chosen, short titles sat at the left edge on the phone, while the watch keeps them where the layout puts them.
 - **The preview stays where it is when many settings change at once.** After a reset or a saved theme it jumped to another screen, such as the queue.
 - **Titles no longer hide behind the clock on Android 15.** The settings search, backups, Watch themes, the shortcut import and a few more screens of the phone app were drawn under the status bar.
+- **Erasing the seconds of an action no longer closes the app.** Skip and Reverse by seconds keep the amount they had. Their field also shows its line again, and Reverse names it correctly.
 
 ## 4.4.4 — KitKat Edition
 
