@@ -47,7 +47,40 @@ enum class AlbumAccentSource {
 }
 
 /**
+ * Below this distance between its strongest and its weakest channel, a colour is black, white or
+ * grey to whoever looks at it, whatever hue the numbers still have. Palette rounds every channel to
+ * a multiple of 8, so this is two steps.
+ */
+private const val VISIBLE_COLOUR_SPREAD = 16
+
+/** How much of a cover needs a visible colour before its black, white or grey gives way to it. */
+private const val COLOURED_SHARE = 0.10f
+
+private fun colourSpread(rgb: Int): Int {
+    val red = rgb shr 16 and 0xFF
+    val green = rgb shr 8 and 0xFF
+    val blue = rgb and 0xFF
+    return maxOf(red, green, blue) - minOf(red, green, blue)
+}
+
+/** Whether [rgb] is a colour to the eye, and not a black, a white or a grey with a trace of one. */
+fun hasVisibleColour(rgb: Int): Boolean = colourSpread(rgb) >= VISIBLE_COLOUR_SPREAD
+
+/** The colour that counts most on the cover, by area and strength, or null when it has next to none. */
+private fun strongestColour(swatches: List<SwatchInfo>): SwatchInfo? {
+    val coloured = swatches.filter { hasVisibleColour(it.rgb) }
+    val area = coloured.sumOf { it.population.toLong() }
+    if (area < swatches.sumOf { it.population.toLong() } * COLOURED_SHARE) return null
+    return coloured.maxByOrNull { it.population.toLong() * colourSpread(it.rgb) }
+}
+
+/**
  * Chooses the accent colour from a cover's quantized swatches.
+ *
+ * A black, white or grey main colour gives way to the strongest colour on the cover, when a tenth
+ * of what Palette counted has one (it leaves pure black and pure white out of its swatches). The
+ * accent is raised to the lightness of a button at its own hue, and the hue of an almost-black is
+ * a rounding error: Sia's *1000 Forms of Fear*, a blond wig on black, turned the player lilac.
  *
  * Returns null only when there is no colour information at all, which the caller reports as "keep
  * whatever accent is already showing" rather than as a colour.
@@ -62,9 +95,21 @@ fun selectPrimaryAccent(
         source: AlbumAccentSource = AlbumAccentSource.BALANCED,
         minShare: Float = 0.10f
 ): Int? {
-    val dominant = swatches.maxByOrNull { it.population }
-    if (vibrant == null) return dominant?.rgb
-    if (source == AlbumAccentSource.VIBRANT) return vibrant.rgb
-    if (dominant == null) return vibrant.rgb
-    return if (vibrant.population >= dominant.population * minShare) vibrant.rgb else dominant.rgb
+    if (vibrant != null && source == AlbumAccentSource.VIBRANT) return vibrant.rgb
+    val dominant = swatches.maxByOrNull { it.population } ?: return vibrant?.rgb
+    if (vibrant != null && vibrant.population >= dominant.population * minShare) return vibrant.rgb
+    if (hasVisibleColour(dominant.rgb)) return dominant.rgb
+    return (strongestColour(swatches) ?: dominant).rgb
+}
+
+/**
+ * The colours the accent's companions are chosen from, in the order of [ranked].
+ *
+ * When the cover is mostly black, white or grey and [primary] is a colour, those stay out: as the
+ * second or third colour they would be drawn with the same invented hue.
+ */
+fun companionCandidates(primary: Int, ranked: List<Int>, swatches: List<SwatchInfo>): List<Int> {
+    val dominant = swatches.maxByOrNull { it.population }?.rgb ?: return ranked
+    if (hasVisibleColour(dominant) || !hasVisibleColour(primary)) return ranked
+    return ranked.filter(::hasVisibleColour)
 }

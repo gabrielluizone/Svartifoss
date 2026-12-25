@@ -102,6 +102,7 @@ import com.svartifoss.snfell.common.AlbumAccentSource
 import com.svartifoss.snfell.common.AlbumArtFilter
 import com.svartifoss.snfell.common.ColorHarmony
 import com.svartifoss.snfell.common.SwatchInfo
+import com.svartifoss.snfell.common.companionCandidates
 import com.svartifoss.snfell.common.selectPrimaryAccent
 import com.svartifoss.snfell.common.color.AlbumSeedExtraction
 import com.svartifoss.snfell.common.color.BackdropBand
@@ -2197,9 +2198,10 @@ class WatchPreviewView @JvmOverloads constructor(
                     p.darkMutedSwatch,
                     p.dominantSwatch
             ).map { it.rgb }.distinct()
+            val swatches = p.swatches.map { SwatchInfo(it.rgb, it.population) }
             val primary = selectPrimaryAccent(
                     p.vibrantSwatch?.let { SwatchInfo(it.rgb, it.population) },
-                    p.swatches.map { SwatchInfo(it.rgb, it.population) },
+                    swatches,
                     AlbumAccentSource.fromPreference(albumAccentSource)
             ) ?: preferredColors.firstOrNull() ?: return@let
             val albumColors = p.swatches.sortedByDescending { it.population }
@@ -2210,7 +2212,8 @@ class WatchPreviewView @JvmOverloads constructor(
             // watch's selectAlbumCompanionColors ordering, see MainActivity.kt's palette
             // extraction for why: two of the most-populous swatches are often near-duplicate
             // shades of the same dominant hue.
-            val companions = (preferredColors + albumColors).distinct().filter { it != primary }
+            val companions = companionCandidates(primary, preferredColors + albumColors, swatches)
+                    .distinct().filter { it != primary }
             val secondary = companions.getOrNull(0)
             val tertiary = companions.getOrNull(1)
             liveAccent = primary

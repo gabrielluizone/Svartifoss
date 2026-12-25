@@ -7,6 +7,7 @@ import androidx.palette.graphics.Palette
 import com.svartifoss.snfell.common.AlbumAccentSource
 import com.svartifoss.snfell.common.SwatchInfo
 import com.svartifoss.snfell.common.color.AlbumSeedExtraction
+import com.svartifoss.snfell.common.companionCandidates
 import com.svartifoss.snfell.common.selectPrimaryAccent
 import com.svartifoss.snfell.watch.theme.selectAlbumCompanionColors
 import java.util.concurrent.Executors
@@ -68,7 +69,8 @@ object AlbumPaletteExtraction {
                 source
         ) ?: preferredColors.firstOrNull() ?: fallbackPrimary ?: return null
         val ranked = swatches.sortedByDescending { it.population }.map { it.rgb }
-        val companions = selectAlbumCompanionColors(primary, preferredColors + ranked)
+        val companions = selectAlbumCompanionColors(
+                primary, companionCandidates(primary, preferredColors + ranked, swatches))
         return PanelTriad(
                 primary,
                 companions.secondary ?: PanelAppearanceResolver.albumToneFallback(primary, .42f),

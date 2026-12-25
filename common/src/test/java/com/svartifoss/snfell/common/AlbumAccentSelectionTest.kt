@@ -72,4 +72,39 @@ class AlbumAccentSelectionTest {
         assertEquals(AlbumAccentSource.VIBRANT, AlbumAccentSource.fromPreference("vibrant"))
         assertEquals(AlbumAccentSource.VIBRANT, AlbumAccentSource.fromPreference("  VIBRANT "))
     }
+
+    @Test
+    fun aBlackCoverGivesItsRealColourAndNotTheHueOfTheBlack() {
+        // The swatches of a blond wig on black. The black has a trace of blue, and it used to win.
+        val black = SwatchInfo(0xFF101018.toInt(), population = 600)
+        val cream = SwatchInfo(0xFFF8F0D8.toInt(), population = 90)
+        val beige = SwatchInfo(0xFF989070.toInt(), population = 60)
+        val swatches = listOf(black, cream, beige)
+
+        assertEquals(cream.rgb, selectPrimaryAccent(null, swatches))
+        assertEquals(cream.rgb, selectPrimaryAccent(null, swatches, AlbumAccentSource.VIBRANT))
+        assertEquals(listOf(beige.rgb, cream.rgb),
+                companionCandidates(cream.rgb, listOf(beige.rgb, black.rgb, cream.rgb), swatches))
+    }
+
+    @Test
+    fun aBlackCoverWithHardlyAnyColourStaysAsItWas() {
+        val black = SwatchInfo(0xFF101018.toInt(), population = 1000)
+        val red = SwatchInfo(0xFFB02830.toInt(), population = 50)
+        val swatches = listOf(black, red)
+
+        assertEquals(black.rgb, selectPrimaryAccent(null, swatches))
+        assertEquals(listOf(red.rgb, black.rgb),
+                companionCandidates(black.rgb, listOf(red.rgb, black.rgb), swatches))
+    }
+
+    @Test
+    fun aDarkColourIsStillAColour() {
+        val navy = SwatchInfo(0xFF101830.toInt(), population = 600)
+        val cream = SwatchInfo(0xFFF8F0D8.toInt(), population = 300)
+        val swatches = listOf(navy, cream)
+
+        assertEquals(navy.rgb, selectPrimaryAccent(null, swatches))
+        assertEquals(listOf(cream.rgb), companionCandidates(navy.rgb, listOf(cream.rgb), swatches))
+    }
 }
