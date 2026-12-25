@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<animated-vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:drawable="@drawable/traco_mark">
+    <target android:name="right" android:animation="@animator/traco_fill" />
+    <target android:name="middle" android:animation="@animator/traco_fill" />
+    <target android:name="note" android:animation="@animator/traco_fill" />
+</animated-vector>

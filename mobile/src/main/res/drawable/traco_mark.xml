@@ -5,30 +5,8 @@
     android:viewportWidth="410"
     android:viewportHeight="410">
     <group
-        android:name="mark"
         android:translateX="128.5"
-        android:translateY="129"
-        android:pivotX="76.5"
-        android:pivotY="76"
-        android:scaleX="0.92"
-        android:scaleY="0.92">
-        <!-- A static first frame while Android starts the process. -->
-        <path
-            android:strokeColor="@color/lyra_on_surface"
-            android:strokeAlpha="0.23"
-            android:strokeWidth="2"
-            android:pathData="@string/traco_right" />
-        <path
-            android:strokeColor="@color/lyra_on_surface"
-            android:strokeAlpha="0.23"
-            android:strokeWidth="2"
-            android:pathData="@string/traco_middle" />
-        <path
-            android:strokeColor="@color/lyra_on_surface"
-            android:strokeAlpha="0.23"
-            android:strokeWidth="2"
-            android:pathData="@string/traco_note" />
-
+        android:translateY="129">
         <path
             android:name="right"
             android:fillAlpha="0"
@@ -37,7 +15,7 @@
             android:strokeLineCap="round"
             android:strokeLineJoin="round"
             android:strokeWidth="3.4"
-            android:trimPathEnd="0"
+            android:strokeAlpha="0"
             android:pathData="@string/traco_right" />
         <path
             android:name="middle"
@@ -47,7 +25,7 @@
             android:strokeLineCap="round"
             android:strokeLineJoin="round"
             android:strokeWidth="3.4"
-            android:trimPathEnd="0"
+            android:strokeAlpha="0"
             android:pathData="@string/traco_middle" />
         <path
             android:name="note"
@@ -57,7 +35,7 @@
             android:strokeLineCap="round"
             android:strokeLineJoin="round"
             android:strokeWidth="3.4"
-            android:trimPathEnd="0"
+            android:strokeAlpha="0"
             android:pathData="@string/traco_note" />
     </group>
 </vector>

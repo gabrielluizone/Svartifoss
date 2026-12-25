@@ -1,58 +1,85 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Traço from tools/opening-animation/scene.js. At 288 dp, the 153-unit mark is 107 dp wide.
-     Each contour needs its own trim, starting with the rightmost one. -->
+<!-- Draw the head once, then move that same length of stroke around each closed path.
+     Only trimPathOffset repeats. RenderThread can keep it moving while the UI inflates. -->
 <animated-vector xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:aapt="http://schemas.android.com/aapt"
     android:drawable="@drawable/traco_mark">
 
-    <target android:name="mark">
-        <aapt:attr name="android:animation">
-            <objectAnimator
-                android:duration="@integer/traco_duration"
-                android:interpolator="@android:interpolator/linear_out_slow_in">
-                <propertyValuesHolder android:propertyName="scaleX" android:valueFrom="0.92" android:valueTo="1.0" />
-                <propertyValuesHolder android:propertyName="scaleY" android:valueFrom="0.92" android:valueTo="1.0" />
-            </objectAnimator>
-        </aapt:attr>
-    </target>
-
     <target android:name="right">
         <aapt:attr name="android:animation">
-            <objectAnimator
-                android:duration="600"
-                android:interpolator="@interpolator/traco_line"
-                android:propertyName="trimPathEnd"
-                android:startOffset="0"
-                android:valueFrom="0.0"
-                android:valueTo="1.0" />
+            <set android:ordering="sequentially">
+                <objectAnimator
+                    android:startOffset="0"
+                    android:duration="560"
+                    android:interpolator="@android:interpolator/linear">
+                    <propertyValuesHolder android:propertyName="trimPathEnd"
+                        android:valueFrom="0.0" android:valueTo="0.64" />
+                    <propertyValuesHolder android:propertyName="strokeAlpha">
+                        <keyframe android:fraction="0" android:value="0.0" />
+                        <keyframe android:fraction="0.12" android:value="1.0" />
+                        <keyframe android:fraction="1" android:value="1.0" />
+                    </propertyValuesHolder>
+                </objectAnimator>
+                <objectAnimator
+                    android:propertyName="trimPathOffset"
+                    android:valueFrom="0.0"
+                    android:valueTo="1.0"
+                    android:duration="@integer/traco_duration"
+                    android:interpolator="@android:interpolator/linear"
+                    android:repeatCount="infinite" />
+            </set>
         </aapt:attr>
     </target>
 
     <target android:name="middle">
         <aapt:attr name="android:animation">
-            <objectAnimator
-                android:duration="600"
-                android:interpolator="@interpolator/traco_line"
-                android:propertyName="trimPathEnd"
-                android:startOffset="80"
-                android:valueFrom="0.0"
-                android:valueTo="1.0" />
+            <set android:ordering="sequentially">
+                <objectAnimator
+                    android:startOffset="80"
+                    android:duration="560"
+                    android:interpolator="@android:interpolator/linear">
+                    <propertyValuesHolder android:propertyName="trimPathEnd"
+                        android:valueFrom="0.0" android:valueTo="0.64" />
+                    <propertyValuesHolder android:propertyName="strokeAlpha">
+                        <keyframe android:fraction="0" android:value="0.0" />
+                        <keyframe android:fraction="0.12" android:value="1.0" />
+                        <keyframe android:fraction="1" android:value="1.0" />
+                    </propertyValuesHolder>
+                </objectAnimator>
+                <objectAnimator
+                    android:propertyName="trimPathOffset"
+                    android:valueFrom="0.0"
+                    android:valueTo="1.0"
+                    android:duration="@integer/traco_duration"
+                    android:interpolator="@android:interpolator/linear"
+                    android:repeatCount="infinite" />
+            </set>
         </aapt:attr>
     </target>
 
     <target android:name="note">
         <aapt:attr name="android:animation">
-            <objectAnimator
-                android:duration="600"
-                android:interpolator="@interpolator/traco_line"
-                android:propertyName="trimPathEnd"
-                android:startOffset="160"
-                android:valueFrom="0.0"
-                android:valueTo="1.0" />
+            <set android:ordering="sequentially">
+                <objectAnimator
+                    android:startOffset="160"
+                    android:duration="560"
+                    android:interpolator="@android:interpolator/linear">
+                    <propertyValuesHolder android:propertyName="trimPathEnd"
+                        android:valueFrom="0.0" android:valueTo="0.64" />
+                    <propertyValuesHolder android:propertyName="strokeAlpha">
+                        <keyframe android:fraction="0" android:value="0.0" />
+                        <keyframe android:fraction="0.12" android:value="1.0" />
+                        <keyframe android:fraction="1" android:value="1.0" />
+                    </propertyValuesHolder>
+                </objectAnimator>
+                <objectAnimator
+                    android:propertyName="trimPathOffset"
+                    android:valueFrom="0.0"
+                    android:valueTo="1.0"
+                    android:duration="@integer/traco_duration"
+                    android:interpolator="@android:interpolator/linear"
+                    android:repeatCount="infinite" />
+            </set>
         </aapt:attr>
     </target>
-
-    <target android:name="right" android:animation="@animator/traco_fill" />
-    <target android:name="middle" android:animation="@animator/traco_fill" />
-    <target android:name="note" android:animation="@animator/traco_fill" />
 </animated-vector>

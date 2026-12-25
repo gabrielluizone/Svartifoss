@@ -10,13 +10,16 @@ The owner chose **Traço** on 2026-12-25, the second of four drawings. The phone
 
 ## Phone implementation
 
-The animation in `mobile/src/main/res/drawable/traco.xml` draws over a faint outline in `traco_mark.xml`. Both layers share the same three paths in `values/traco.xml`. The right contour starts first, the middle follows after 80 ms and the note after 160 ms. Each stroke takes 600 ms. All three finish before the fill starts at 760 ms. The logo is solid at 980 ms.
+Both stages use the same fixed-size vector in `mobile/src/main/res/drawable/traco_mark.xml` and the three paths from `values/traco.xml`.
 
-- Android 12 and newer start the vector in `windowSplashScreenAnimatedIcon`. The exit listener in `OpeningAnimation.kt` accounts for the time the system has already spent drawing.
-- On older phones, Android draws `traco_start.xml` in the starting window while the process starts. It has a faint outline in a neutral colour because app preferences are unavailable at this point.
-- Once the app has a window, `OpeningAnimation` tints the vector with `LyraAccent.resolve`. It starts drawing on a fresh frame before `MainActivity` inflates the main layout and opens the Watch tab underneath. The vector's completion callback starts the fade. Once the content is ready a touch skips the rest of the splash.
-- With phone animations off, the Watch tab opens directly.
+1. The right stroke starts first, the middle follows after 80 ms and the note after 160 ms. Each grows to 64% of its contour in 560 ms.
+2. During loading, only `trimPathOffset` repeats. Each stroke follows its own closed path once a second. There is no fill or change of size.
+3. When the first page can draw, `traco_finish.xml` completes the outlines and fills the note once in 300 ms. The entire splash then fades without zooming.
+
+On Android 6 through 11, the launcher stays visible until the process has a window. This avoids a static preview in the system theme before Svartifoss can read True Black. `OpeningAnimation` uses the page background and saved accent. It gives the vector a fresh frame before inflating the Watch tab underneath. `MainActivity` measures and lays out that tab in the same posted task, so RenderThread can keep drawing the strokes during that work on Android 7 and newer.
+
+Android 12 and newer run the vector in the system splash. The dark starting window uses black because Android draws it before it can read app preferences. The system exit listener starts the same finish when an icon is present.
 
 ## Check on a phone
 
-Start with the process stopped. Opening the app while the process is already running can hide startup problems. Look for the outline as soon as the launcher gives way, the three bright strokes in the selected accent, and the note filling before it fades. Returning from the background or rotating the screen should leave the app ready to use without replaying the splash.
+Start with the process stopped. With True Black enabled in dark mode, check for a black background from the first app frame. Look for strokes moving around an unfilled note, then a single fill and a fade into the Watch tab. Returning from the background or rotating the screen should leave the app ready to use without replaying the splash. With animations disabled the app should open directly.

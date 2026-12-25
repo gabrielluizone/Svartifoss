@@ -9,17 +9,23 @@ import android.graphics.drawable.ColorDrawable
 import android.graphics.drawable.Drawable
 import android.os.Build
 import android.provider.Settings
+import android.view.Gravity
 import android.view.View
 import android.view.ViewGroup
+import android.widget.FrameLayout
 import android.widget.ImageView
+import androidx.activity.ComponentActivity
 import androidx.annotation.RequiresApi
 import androidx.core.view.doOnPreDraw
 import androidx.interpolator.view.animation.FastOutSlowInInterpolator
+import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.withResumed
 import com.svartifoss.snfell.R
 import com.svartifoss.snfell.view.LyraAccent
 import com.svartifoss.snfell.view.settings.PhoneTheme
+import kotlinx.coroutines.launch
 
-/** The phone launch animation. The app can be used as soon as its content is ready. */
+/** Trace while loading, then close and fill the same three contours once. */
 internal class OpeningAnimation {
     private var remove: (() -> Unit)? = null
 
@@ -32,8 +38,7 @@ internal class OpeningAnimation {
 
     /** A legacy splash gives the caller its parent so the app can be added underneath it.
      *  Restored activities and the system splash keep the normal synchronous setContentView. */
-    fun show(activity: Activity, firstLaunch: Boolean, loadContent: (ViewGroup?) -> Unit) {
-        // Only the starting window needs the static outline, including when motion is off.
+    fun show(activity: ComponentActivity, firstLaunch: Boolean, loadContent: (ViewGroup?) -> Unit) {
         val background = PhoneTheme.background(activity)
         activity.window.setBackgroundDrawable(ColorDrawable(background))
         if (!firstLaunch || !animationsEnabled(activity)) return loadContent(null)
@@ -42,34 +47,35 @@ internal class OpeningAnimation {
             return loadContent(null)
         }
 
+        val accent = LyraAccent.resolve(activity)
         val mark = activity.getDrawable(R.drawable.traco) as AnimatedVectorDrawable
-        mark.setTint(LyraAccent.resolve(activity))
-        val overlay = ImageView(activity).apply {
-            importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
-            scaleType = ImageView.ScaleType.CENTER
+        mark.setTint(accent)
+        val overlay = FrameLayout(activity).apply {
+            importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS
             setBackgroundColor(background)
-            setImageDrawable(mark)
         }
+        val icon = ImageView(activity).apply { setImageDrawable(mark) }
+        overlay.addView(icon, FrameLayout.LayoutParams(mark.intrinsicWidth, mark.intrinsicHeight, Gravity.CENTER))
         activity.setContentView(overlay)
         val content = requireNotNull(activity.findViewById<ViewGroup>(android.R.id.content))
-        mark.registerAnimationCallback(object : Animatable2.AnimationCallback() {
-            override fun onAnimationEnd(drawable: Drawable) {
-                if (remove != null) fade(overlay, 0L)
-            }
-        })
         remove = {
-            overlay.animate().cancel()
-            mark.clearAnimationCallbacks()
             mark.stop()
             content.removeView(overlay)
         }
 
-        // The first frame can be seconds late on a cold start. Give RenderThread a fresh
-        // frame for the vector before the Watch tab starts inflating on the UI thread.
+        // Give RenderThread a fresh frame before the Watch tab starts inflating. A phone
+        // backgrounded during that frame must wait until fragment transactions are safe again.
         content.doOnPreDraw {
             content.postOnAnimation {
                 if (remove != null) mark.start()
-                content.post { loadContent(content) }
+                content.post {
+                    activity.lifecycleScope.launch {
+                        activity.lifecycle.withResumed {
+                            loadContent(content)
+                            content.doOnPreDraw { finish(overlay, icon, accent) }
+                        }
+                    }
+                }
             }
         }
     }
@@ -77,25 +83,46 @@ internal class OpeningAnimation {
     @RequiresApi(Build.VERSION_CODES.S)
     private fun useSystemSplash(activity: Activity) {
         activity.splashScreen.setOnExitAnimationListener { splash ->
-            remove = {
-                splash.animate().cancel()
-                splash.remove()
-            }
-            // The system started the same vector before the activity was created.
-            val duration = splash.iconAnimationDuration?.toMillis() ?: 0L
-            val start = splash.iconAnimationStart?.toEpochMilli()
-            val elapsed = if (start == null) duration else System.currentTimeMillis() - start
-            fade(splash, (duration - elapsed).coerceIn(0L, duration))
+            remove = { splash.remove() }
+            val icon = splash.iconView
+            if (icon == null) dismiss() else finish(splash, icon, LyraAccent.resolve(activity))
         }
     }
 
-    private fun fade(view: View, remaining: Long) {
-        view.animate().alpha(0f).scaleX(1.12f).scaleY(1.12f)
-                .setStartDelay(remaining)
-                .setDuration(280L)
-                .setInterpolator(FastOutSlowInInterpolator())
-                .withEndAction { dismiss() }
-                .start()
+    /** Cover the gaps at the loop's current position. Both vectors share the same bounds.
+     *  A system icon can be a SurfaceView, so leave its drawable to the platform. */
+    private fun finish(splash: FrameLayout, icon: View, accent: Int) {
+        val release = remove ?: return
+        val fill = splash.context.getDrawable(R.drawable.traco_finish) as AnimatedVectorDrawable
+        fill.setTint(accent)
+        val complete = ImageView(splash.context).apply {
+            importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
+            setImageDrawable(fill)
+        }
+        splash.addView(complete, FrameLayout.LayoutParams(icon.layoutParams.width,
+                icon.layoutParams.height, Gravity.CENTER))
+        remove = {
+            splash.animate().cancel()
+            icon.animate().cancel()
+            fill.clearAnimationCallbacks()
+            fill.stop()
+            release()
+        }
+        fill.registerAnimationCallback(object : Animatable2.AnimationCallback() {
+            override fun onAnimationEnd(drawable: Drawable) {
+                if (remove == null) return
+                splash.animate().alpha(0f).setDuration(160L)
+                        .setInterpolator(FastOutSlowInInterpolator())
+                        .withEndAction { dismiss() }
+                        .start()
+            }
+        })
+        complete.doOnPreDraw {
+            if (remove != null) {
+                fill.start()
+                icon.animate().alpha(0f).setDuration(100L).start()
+            }
+        }
     }
 
     fun dismiss() {

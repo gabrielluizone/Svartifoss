@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <color name="launch_background">@color/lyra_background</color>
     <style name="AppTheme.NoActionBar.Launch">
-        <item name="android:windowSplashScreenBackground">@color/lyra_background</item>
+        <item name="android:windowSplashScreenBackground">@color/launch_background</item>
         <item name="android:windowSplashScreenAnimatedIcon">@drawable/traco</item>
         <item name="android:windowSplashScreenAnimationDuration">@integer/traco_duration</item>
     </style>

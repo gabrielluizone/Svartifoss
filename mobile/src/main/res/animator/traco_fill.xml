@@ -1,17 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
-<set xmlns:android="http://schemas.android.com/apk/res/android">
-    <objectAnimator
-        android:duration="210"
-        android:interpolator="@android:interpolator/fast_out_slow_in"
-        android:propertyName="fillAlpha"
-        android:startOffset="760"
-        android:valueFrom="0.0"
-        android:valueTo="1.0" />
-    <objectAnimator
-        android:duration="190"
-        android:interpolator="@android:interpolator/fast_out_slow_in"
-        android:propertyName="strokeWidth"
-        android:startOffset="790"
-        android:valueFrom="3.4"
-        android:valueTo="0.0" />
-</set>
+<!-- Close the three contours where the moving strokes left gaps, then fill the note once. -->
+<objectAnimator xmlns:android="http://schemas.android.com/apk/res/android"
+    android:duration="300"
+    android:interpolator="@android:interpolator/linear">
+    <propertyValuesHolder android:propertyName="strokeAlpha">
+        <keyframe android:fraction="0" android:value="0.0" />
+        <keyframe android:fraction="0.33" android:value="1.0" />
+        <keyframe android:fraction="0.6" android:value="1.0" />
+        <keyframe android:fraction="1" android:value="0.0" />
+    </propertyValuesHolder>
+    <propertyValuesHolder android:propertyName="fillAlpha">
+        <keyframe android:fraction="0" android:value="0.0" />
+        <keyframe android:fraction="0.33" android:value="0.0" />
+        <keyframe android:fraction="1" android:value="1.0"
+            android:interpolator="@android:interpolator/fast_out_slow_in" />
+    </propertyValuesHolder>
+</objectAnimator>

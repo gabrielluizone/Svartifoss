@@ -69,7 +69,6 @@ import androidx.interpolator.view.animation.LinearOutSlowInInterpolator
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.lifecycleScope
-import androidx.lifecycle.withResumed
 import com.svartifoss.snfell.update.UpdateGateway
 import kotlinx.coroutines.launch
 import com.matejdro.wearutils.companionnotice.WearCompanionPhoneActivity
@@ -316,22 +315,29 @@ class MainActivity : WearCompanionPhoneActivity(),
         // a button that raises the card. Inert in the github build.
         ReviewPrompt.attach(this)
 
-        opening.show(this, savedInstanceState == null) { content ->
-            if (content == null) {
-                createContent()
-            } else {
-                // The phone can be backgrounded between the first frame and this callback.
-                lifecycleScope.launch {
-                    lifecycle.withResumed {
-                        createContent(content)
-                        refreshContent()
-                    }
-                }
+        opening.show(this, savedInstanceState == null) { behindSplash ->
+            createContent(behindSplash)
+            // The legacy splash defers inflation until after onResume.
+            if (behindSplash != null) {
+                refreshContent()
+                prepareFirstLayout(behindSplash)
             }
         }
     }
 
-    private fun createContent(behindSplash: ViewGroup? = null) {
+    // The splash already fills the window. Lay out its match-parent sibling in the same
+    // posted task as inflation, while RenderThread can still move the strokes. Otherwise
+    // the next frame waits for the Watch tab to create and measure its first rows.
+    private fun prepareFirstLayout(parent: ViewGroup) {
+        if (!parent.isLaidOut || parent.width == 0 || parent.height == 0) return
+        val page = binding.root
+        parent.rootWindowInsets?.let { page.dispatchApplyWindowInsets(it) }
+        page.measure(View.MeasureSpec.makeMeasureSpec(parent.width, View.MeasureSpec.EXACTLY),
+                View.MeasureSpec.makeMeasureSpec(parent.height, View.MeasureSpec.EXACTLY))
+        page.layout(0, 0, parent.width, parent.height)
+    }
+
+    private fun createContent(behindSplash: ViewGroup?) {
         binding = ActivityMainBinding.inflate(layoutInflater)
         if (behindSplash == null) setContentView(binding.root)
         else behindSplash.addView(binding.root, 0)

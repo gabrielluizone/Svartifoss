@@ -90,9 +90,10 @@
         <item name="android:windowLightStatusBar">@bool/is_light_mode</item>
     </style>
 
-    <integer name="traco_duration">980</integer>
+    <integer name="traco_duration">1000</integer>
     <style name="AppTheme.NoActionBar.Launch" parent="AppTheme.NoActionBar">
-        <item name="android:windowBackground">@drawable/traco_start</item>
+        <!-- The static preview runs before the app knows the chosen theme or True Black. -->
+        <item name="android:windowDisablePreview">true</item>
     </style>
 
     <!-- The window behind the notification's queue dialog (PlaybackQueueActivity): nothing at all. The

@@ -208,41 +208,74 @@ class AppIconStyleContractTest {
         val mark = drawing.documentElement.attr("android:drawable")
         assertEquals("@drawable/traco_mark", mark)
         val legacy = styleItems("mobile/src/main/res/values/styles.xml", theme)
-        assertEquals("@drawable/traco_start", legacy["android:windowBackground"])
-        val start = xml("mobile/src/main/res/drawable/traco_start.xml")
-        assertEquals(mark, start.all("item").last().attr("android:drawable"))
+        assertEquals("true", legacy["android:windowDisablePreview"])
+        assertFalse("The system splash should stay enabled", "android:windowDisablePreview" in items)
+        assertEquals("@color/launch_background", items["android:windowSplashScreenBackground"])
+        val nightColours = listOf("mobile/src/main/res/values-night-v31/launch.xml") + phoneColourFiles
+        assertEquals("#000000", colour(nightColours, "@color/launch_background"))
+        assertTrue("PhoneTheme.background(activity)" in animation)
 
         val vector = xml("mobile/src/main/res/drawable/traco_mark.xml")
-        val (guides, strokes) = vector.all("path").partition { it.attr("android:name").isEmpty() }
-        assertEquals(strokes.map { it.attr("android:pathData") }, guides.map { it.attr("android:pathData") })
-        val paths = strokes.map { it.attr("android:name") }.toSet()
-        assertEquals(3, paths.size)
-        val targets = drawing.all("target")
-        assertEquals(paths, targets.filter { it.attr("android:animation") == "@animator/traco_fill" }
+        val paths = vector.all("path").map { it.attr("android:name") }.toSet()
+        assertEquals(setOf("right", "middle", "note"), paths)
+        assertEquals(paths, drawing.all("target").map { it.attr("android:name") }.toSet())
+        val finish = xml("mobile/src/main/res/drawable/traco_finish.xml")
+        assertEquals(mark, finish.documentElement.attr("android:drawable"))
+        assertEquals(paths, finish.all("target").filter { it.attr("android:animation") == "@animator/traco_fill" }
                 .map { it.attr("android:name") }.toSet())
-        assertEquals(paths, targets.filter { it.getElementsByTagName("objectAnimator").length > 0 }
-                .map { it.attr("android:name") }.toSet() - "mark")
     }
 
     @Test
-    fun theLogoFinishesDrawingBeforeItFillsAndBeforeTheSplashFades() {
+    fun onlyThePositionOfTheStrokeRepeatsWhileLoading() {
         val res = "mobile/src/main/res"
-        val drawing = xml("$res/drawable/traco.xml")
         val vector = xml("$res/drawable/traco_mark.xml")
-        vector.all("path").filter { it.hasAttribute("android:name") }.forEach {
+        vector.all("path").forEach {
             assertEquals("0", it.attr("android:fillAlpha"))
-            assertEquals("0", it.attr("android:trimPathEnd"))
+            assertEquals("0", it.attr("android:strokeAlpha"))
             assertTrue(it.attr("android:strokeWidth").toFloat() > 0f)
         }
-        fun Element.start() = attr("android:startOffset").ifEmpty { "0" }.toInt()
-        fun Element.end() = start() + attr("android:duration").toInt()
-        val lines = drawing.all("objectAnimator").filter { it.attr("android:propertyName") == "trimPathEnd" }
-        assertEquals(3, lines.map { it.start() }.distinct().size)
-        val fill = xml("$res/animator/traco_fill.xml").all("objectAnimator")
-        val duration = xml("$res/values/styles.xml").all("integer")
-                .single { it.attr("name") == "traco_duration" }.textContent.trim().toInt()
-        assertTrue(lines.maxOf { it.end() } <= fill.minOf { it.start() })
-        assertTrue(fill.maxOf { it.end() } <= duration)
+        val drawing = xml("$res/drawable/traco.xml")
+        val properties = (drawing.all("propertyValuesHolder") + drawing.all("objectAnimator"))
+                .map { it.attr("android:propertyName") }.filter { it.isNotEmpty() }.toSet()
+        assertEquals(setOf("trimPathEnd", "trimPathOffset", "strokeAlpha"), properties)
+        drawing.all("target").forEach { target ->
+            val sequence = target.getElementsByTagName("set").item(0) as Element
+            assertEquals("sequentially", sequence.attr("android:ordering"))
+            val animators = sequence.getElementsByTagName("objectAnimator")
+            assertEquals(2, animators.length)
+            val intro = animators.item(0) as Element
+            assertFalse(intro.hasAttribute("android:repeatCount"))
+            val holders = intro.getElementsByTagName("propertyValuesHolder")
+            val stroke = (0 until holders.length).map { holders.item(it) as Element }
+                    .single { it.attr("android:propertyName") == "trimPathEnd" }
+            assertEquals("0.0", stroke.attr("android:valueFrom"))
+            val length = stroke.attr("android:valueTo").toFloat()
+            assertTrue("Leave a moving gap in each outline", length > 0f && length < 1f)
+            val loop = animators.item(1) as Element
+            assertEquals("infinite", loop.attr("android:repeatCount"))
+            assertEquals("trimPathOffset", loop.attr("android:propertyName"))
+            assertEquals("0.0", loop.attr("android:valueFrom"))
+            assertEquals("1.0", loop.attr("android:valueTo"))
+        }
+    }
+
+    @Test
+    fun theFinishClosesTheOutlineThenFillsItOnceAtTheSameSize() {
+        val finish = xml("mobile/src/main/res/animator/traco_fill.xml")
+        assertFalse(finish.all("objectAnimator").single().hasAttribute("android:repeatCount"))
+        fun frames(property: String): List<Element> {
+            val holder = finish.all("propertyValuesHolder").single { it.attr("android:propertyName") == property }
+            val frames = holder.getElementsByTagName("keyframe")
+            return (0 until frames.length).map { frames.item(it) as Element }
+        }
+        val closed = frames("strokeAlpha").first { it.attr("android:value") == "1.0" }
+        val fill = frames("fillAlpha")
+        assertEquals("0.0", fill.first().attr("android:value"))
+        assertEquals("1.0", fill.last().attr("android:value"))
+        val fillStart = fill.takeWhile { it.attr("android:value") == "0.0" }.last()
+        assertTrue(closed.attr("android:fraction").toFloat() <= fillStart.attr("android:fraction").toFloat())
+        val animation = text("mobile/src/main/java/com/svartifoss/snfell/view/mainactivity/OpeningAnimation.kt")
+        assertFalse("Keep the same size, even during exit", ".scaleX(" in animation || ".scaleY(" in animation)
     }
 
     @Test

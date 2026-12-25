@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The system picks this colour before it can know the in-app True Black setting. -->
+    <color name="launch_background">@color/black</color>
+</resources>

@@ -114,7 +114,7 @@ First checked on an Android 15 emulator. Phone checks began with GitHub debug `8
 | H6 | Screens drawn behind the system bars, with the touch of a tab reaching the end of the screen (`view/SystemBars.kt`) | done, checked the bars on the phone with gesture navigation |
 | H7 | More room in the theme editor and the full shadow under the preview | done, checked the preview and bottom tabs on the phone. The owner confirmed that the extra description is gone and the mini player hides during editing and returns on Back |
 | H8 | Update your watch appearance shows what changes and why, and appears only when something does (`view/watchface/look/`) | done, Player → Reset this layout showed both previews and listed the colour changes on the phone. Cancel kept the layout. The automatic prompt still needs an old setup |
-| H9 | Traço when the phone app opens | checked on the Pixel 3 with Android 10. Both cold and warm starts showed the outline, three moving strokes and a filled note in the selected blue. The drawer logo is static again. See `tools/opening-animation/` |
+| H9 | Traço when the phone app opens | checked on the Pixel 3 with Android 10 and True Black. Three strokes trace the fixed-size logo in the chosen accent while the app loads. They close and fill once when the page is ready. The drawer logo stays static. See `tools/opening-animation/` |
 
 ### F. Before the launch
 
@@ -231,8 +231,8 @@ Not known yet: the window with a watch that is really paired (the emulator has n
 
 ## Where the work stopped on 2026-12-25
 
-- **Next** — Check the system splash on a phone running Android 12 or newer.
-- **Pixel 3 launch.** In two recorded GitHub debug cold starts, Android reported the first app frame at 4.06 s before the fix and 2.89 s after it. The starting window now shows the outline while the process starts. In the second recording the Watch tab appeared about 5.3 s after launch. Time to a usable Watch tab still needs attention. Measure a release build separately.
+- **Next** — Check the system splash on a phone running Android 12 or newer. In system dark mode Android starts on black before it can read the app settings. Check the handoff from the system icon to the filled note with a custom accent.
+- **Pixel 3 launch.** Android 10 keeps the launcher visible until the app can read True Black. In the latest GitHub debug cold start, the first frame appeared at 1.90 s with a black background. The Watch tab appeared around 3.9 s after launch. Laying out the page while the strokes move reduced the longest gap between recorded frames during tracing from 544 ms to 99 ms across two cold starts. The main thread still spends about a second building the page. Measure a release build separately.
 - **Dark theme.** On the Pixel 3, switching from Clearly White to Just Black with True Black on showed Settings within a few seconds. The Android 15 emulator stayed black for nine seconds when its system theme changed under memory pressure. That case remains open.
 - **Still to check in H.** Try the automatic appearance update prompt, the fade behind the three navigation buttons over a list, and wallpaper colours in dark mode with and without True Black.
 - **Other device checks left.** Dismiss a notice by dragging it, start a player with Switch player, try one set of controls, finish setup with a connected watch, and check the sleep timer's fade, pausing on falling asleep, the first-run tips and audio output.
