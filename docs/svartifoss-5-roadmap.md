@@ -46,7 +46,7 @@ Order is by what the person installing the app gains, then by risk.
 | A3 | Language splits off in both Play bundles, so the in-app language picker always finds its strings | done, not seen on a Play install |
 | A4 | Guide on the phone and first-run hints on the watch describe the mapping that ships | done, hints not seen on a watch |
 | A5 | No text under 10 sp on the watch, and mini buttons with a 48 dp touch target | done, not seen on a watch |
-| A6 | Unit tests on GitHub for every push | done, first run is the next push |
+| A6 | Unit tests on GitHub for every push | done, [all four jobs passed on master](https://github.com/gabrielluizone/Svartifoss/actions/runs/51715863873) for `81c9760c` |
 | A7 | The user's own YouTube key out of settings backups | done |
 | A8 | Automatic text contrast on in the shipped defaults, as 4.4.2 announced | done |
 
@@ -56,8 +56,8 @@ Order is by what the person installing the app gains, then by risk.
 | --- | --- | --- |
 | B1 | Expressive as the first layout, and vibration on tap | done |
 | B2 | Generated actions: the watch's real buttons, the players installed on the phone, nothing personal | done, first run not seen on a device |
-| B3 | A setup check on the phone that ends with music showing on the watch. Not a tutorial (`mobile/.../setup/`) | done, not seen on a phone |
-| B4 | Permissions asked in context, with the reason; the phone opens on a screen that explains itself (Watch) | done, not seen on a phone |
+| B3 | A setup check on the phone that ends with music showing on the watch. Not a tutorial (`mobile/.../setup/`) | done, opened from the guide on a Pixel 3. It recognised notification access and reported the watch out of reach. The last step still needs a connected watch |
+| B4 | Permissions asked in context, with the reason; the phone opens on a screen that explains itself (Watch) | done, the Pixel 3 opened on Watch. The permission prompts still need a fresh install |
 
 ### C. Battery
 
@@ -102,18 +102,18 @@ Chosen by the owner on 2026-12-22. The theme is a watch that knows what is playi
 
 ### H. The owner's corrections (2026-12-24 and 25)
 
-Looked at on an Android 15 emulator, not on a phone or a watch.
+First checked on an Android 15 emulator. The phone checks below used `81c9760c` (GitHub debug) on a Pixel 3 running Android 10 on 2026-12-25.
 
 | # | Work | Status |
 | --- | --- | --- |
 | H1 | Previous and next buttons only in Settings → Behavior, as before | done |
-| H2 | One set of controls for both states is a chain at the end of the Touch zones line, not a fixed row | done |
-| H3 | The player says what the sides and the centre do, on by default, with a switch where the action is assigned (`music/PlayerButtons.kt`, `config/buttons/PlayerControls.kt`) | done, not tried with a real player |
+| H2 | One set of controls for both states is a chain at the end of the Touch zones line, not a fixed row | done, saw the chain on the phone. Switching between sets is still untested |
+| H3 | The player says what the sides and the centre do, on by default, with a switch where the action is assigned (`music/PlayerButtons.kt`, `config/buttons/PlayerControls.kt`) | done, opened Right touch and its action picker on the phone. The switch was on and the picker marked Next track. Still needs a real player |
 | H4 | Desaturated color works in the light theme and on pale covers (`view/CoverAccent.kt`) | done |
 | H5 | Colors from the wallpaper on Android 12 and newer (`PhoneTheme.dress`) | done |
-| H6 | Screens drawn behind the system bars, with the touch of a tab reaching the end of the screen (`view/SystemBars.kt`) | done |
-| H7 | The four tabs hidden while an area of the Watch tab is open, and the shadow under the preview no longer cut | done |
-| H8 | Update your watch appearance shows what changes and why, and appears only when something does (`view/watchface/look/`) | done |
+| H6 | Screens drawn behind the system bars, with the touch of a tab reaching the end of the screen (`view/SystemBars.kt`) | done, checked the bars on the phone with gesture navigation |
+| H7 | The four tabs hidden while an area of the Watch tab is open, and the shadow under the preview no longer cut | done, checked the preview on the phone. Opening Player hid the tabs and the Back gesture brought them back |
+| H8 | Update your watch appearance shows what changes and why, and appears only when something does (`view/watchface/look/`) | done, Player → Reset this layout showed both previews and listed the colour changes on the phone. Cancel kept the layout. The automatic prompt still needs an old setup |
 | H9 | An animation when the app opens | the owner chose Traço; not built. Drawing and notes in `tools/opening-animation/` |
 
 ### F. Before the launch
@@ -232,10 +232,9 @@ Not known yet: the window with a watch that is really paired (the emulator has n
 ## Where the work stopped on 2026-12-25
 
 - **Next:** build the opening animation Traço (H9, `tools/opening-animation/README.md`).
-- **Look first at the dark theme.** When the emulator was changed to dark with the app open, the screen was still black nine seconds later. It was short of memory at that moment, so it is not known whether the app has a fault.
-- **Never seen on a screen:** the new Update your watch appearance window (change any setting, then Player → Reset this layout opens the same one), the fade behind the three navigation buttons over a list, and the wallpaper colors on the dark theme and with True Black.
-- **Section H was only seen on an emulator.** The Android version of the owner's phone (10) draws the bars and the opening screen in another way, so both need a look there.
-- **Not seen on a device yet:** dragging a notice away, Switch player starting the pick, one set of controls, the new button and Pick action windows, the setup check, the sleep timer's fade, pausing on falling asleep, the first-run tips and the audio output.
+- **Dark theme.** On the Pixel 3, switching from Clearly White to Just Black with True Black on showed Settings within a few seconds. The Android 15 emulator stayed black for nine seconds when its system theme changed under memory pressure. That case remains open.
+- **Still to check in H.** Try the automatic appearance update prompt, the fade behind the three navigation buttons over a list, and wallpaper colours in dark mode with and without True Black. Check Traço on Android 10 as well as Android 12 or newer once it is built.
+- **Other device checks left.** Dismiss a notice by dragging it, start a player with Switch player, try one set of controls, finish setup with a connected watch, and check the sleep timer's fade, pausing on falling asleep, the first-run tips and audio output.
 - **Trade-offs of the 4.4.4 watch fixes to look at again:** Chat and the always-on screen ignore the system's font size, and below 225 dp the Tiles lost their heading and the media Tile its caption.
 - **App text** is written in English only until F1.
 - **Building in a fresh clone** needs `mobile/google-services.json`, which is not in the repository. With `.github/ci/google-services.placeholder.json` in its place the unit tests run, but the APK must not be used.
