@@ -11,6 +11,7 @@ import android.os.SystemClock
 import android.view.View
 import android.view.ViewGroup
 import android.view.Gravity
+import android.view.animation.Interpolator
 import androidx.activity.viewModels
 import androidx.appcompat.app.ActionBarDrawerToggle
 import androidx.appcompat.widget.SwitchCompat
@@ -61,6 +62,10 @@ import androidx.palette.graphics.Palette
 import androidx.preference.PreferenceManager
 import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.google.android.material.tabs.TabLayout
+import androidx.interpolator.view.animation.FastOutLinearInInterpolator
+import androidx.interpolator.view.animation.LinearOutSlowInInterpolator
+import androidx.lifecycle.LiveData
+import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.lifecycleScope
 import com.svartifoss.snfell.update.UpdateGateway
 import kotlinx.coroutines.launch
@@ -100,6 +105,9 @@ class MainActivity : WearCompanionPhoneActivity(),
          * read hands back the cover as a brand-new Bitmap every time.
          */
         val LATE_ARTWORK_CHECKS_MS = longArrayOf(1_500L, 4_000L)
+
+        /** How long the tabs take to leave the screen or come back. */
+        const val TABS_MOVE_MS = 200L
     }
 
 
@@ -159,6 +167,11 @@ class MainActivity : WearCompanionPhoneActivity(),
 
     /** How far the system's navigation bar reaches up from the end of the screen. */
     private var navigationBarHeight = 0
+    private var tabsShown = true
+
+    /** What a page has to leave free at its end, now that nothing of the app's own is below it. */
+    private val _roomBelow = MutableLiveData(0)
+    val roomBelow: LiveData<Int> get() = _roomBelow
 
     /**
      * Whether this screen is started - the only time the mini player has anyone to show anything
@@ -346,7 +359,7 @@ class MainActivity : WearCompanionPhoneActivity(),
         binding.bottomNav.setOnItemSelectedListener { item ->
             when (item.itemId) {
                 R.id.watch_face -> {
-                    updateActivityTitle(getString(R.string.watch_face_header))
+                    updateActivityTitle(getString(R.string.nav_watch_face))
                     val target = consumeSearchTarget(SettingsSearchActivity.TAB_WATCH_FACE)
                     swapFragment(WatchFaceFragment.newInstance(target?.first, target?.second))
                 }
@@ -596,18 +609,58 @@ class MainActivity : WearCompanionPhoneActivity(),
 
     /** Gives the page the room that the tabs and the mini player leave it. */
     private fun layOutBottom() {
+        val miniPlayer = binding.miniPlayer.isVisible
         binding.bottomNav.updatePadding(bottom = navigationBarHeight)
-        val player = if (binding.miniPlayer.isVisible) {
-            resources.getDimensionPixelSize(R.dimen.mini_player_height)
-        } else 0
-        val covered = resources.getDimensionPixelSize(R.dimen.bottom_nav_height) + player +
-                navigationBarHeight
-        binding.fragmentContainer.updatePadding(bottom = covered)
+        // While the tabs are on their way out they still are the end of the screen.
+        val tabsThere = binding.bottomNav.isVisible
+        binding.bottomContainer.isVisible = tabsThere || miniPlayer
+        binding.bottomContainer.updatePadding(bottom = if (tabsThere) 0 else navigationBarHeight)
 
-        val margin = covered + resources.getDimensionPixelSize(R.dimen.fab_margin)
+        val tabs = if (tabsShown) resources.getDimensionPixelSize(R.dimen.bottom_nav_height) else 0
+        val player = if (miniPlayer) resources.getDimensionPixelSize(R.dimen.mini_player_height) else 0
+        val covered = if (tabs + player == 0) 0 else tabs + player + navigationBarHeight
+        binding.fragmentContainer.updatePadding(bottom = covered)
+        _roomBelow.value = if (covered == 0) navigationBarHeight else 0
+
+        val margin = maxOf(covered, navigationBarHeight) +
+                resources.getDimensionPixelSize(R.dimen.fab_margin)
         for (button in listOf(binding.fab, binding.fabPlay)) {
             button.updateLayoutParams<ViewGroup.MarginLayoutParams> { bottomMargin = margin }
         }
+    }
+
+    /**
+     * Shows or hides the four tabs. An area of the Watch tab hides them: Back is the way out of it,
+     * and its settings have a better use for the room.
+     */
+    fun showTabs(show: Boolean, animate: Boolean = true) {
+        if (tabsShown == show) return
+        tabsShown = show
+        val tabs = binding.bottomNav
+        val bottom = binding.bottomContainer
+        bottom.animate().cancel()
+        tabs.animate().cancel()
+        tabs.isVisible = true
+        layOutBottom()
+
+        val away = resources.getDimension(R.dimen.bottom_nav_height)
+        val settle = Runnable {
+            tabs.isVisible = show
+            tabs.alpha = 1f
+            bottom.translationY = 0f
+            layOutBottom()
+        }
+        if (!animate) return settle.run()
+        // Unless they are still on their way out, and turn around where they are.
+        if (show && bottom.translationY == 0f) {
+            bottom.translationY = away
+            tabs.alpha = 0f
+        }
+        val curve: Interpolator =
+                if (show) LinearOutSlowInInterpolator() else FastOutLinearInInterpolator()
+        tabs.animate().alpha(if (show) 1f else 0f).setDuration(TABS_MOVE_MS)
+        bottom.animate().translationY(if (show) 0f else away)
+                .setDuration(TABS_MOVE_MS).setInterpolator(curve).withEndAction(settle)
     }
 
     private fun isDarkThemeActive(): Boolean =
@@ -1180,6 +1233,8 @@ class MainActivity : WearCompanionPhoneActivity(),
     private fun updateCurrentFragment(newFragment: Fragment?) {
         currentFragment = newFragment
         if (newFragment == null) return
+        // Only an area of the Watch tab goes without them, and it says so itself.
+        if (newFragment !is WatchFaceFragment) showTabs(true, animate = false)
 
         if (newFragment is FabFragment) {
             binding.fab.let {

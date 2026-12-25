@@ -536,6 +536,7 @@ class WatchFaceFragment : Fragment() {
         binding.watchEditorContainer.isVisible = false
         binding.watchHomeContainer.isVisible = true
         setPreviewNavigationVisible(true)
+        (activity as? MainActivity)?.showTabs(true, animate = !opening)
         backToHome.isEnabled = false
         if (!opening) selectedPreviewPreference = null
         previews { it.showPreviewSurface(homeSurface) }
@@ -557,6 +558,7 @@ class WatchFaceFragment : Fragment() {
         binding.watchHomeContainer.isVisible = false
         binding.watchEditorContainer.isVisible = true
         setPreviewNavigationVisible(false)
+        (activity as? MainActivity)?.showTabs(false, animate = !opening)
         backToHome.isEnabled = true
         if (!opening) selectedPreviewPreference = null
         previews { it.showSection(section) }
@@ -1317,7 +1319,7 @@ class WatchFaceFragment : Fragment() {
     override fun onStart() {
         super.onStart()
         if (parentFragmentManager.findFragmentById(R.id.fragment_container) === this) {
-            (activity as? TitledActivity)?.updateActivityTitle(getString(R.string.watch_face_header))
+            (activity as? TitledActivity)?.updateActivityTitle(getString(R.string.nav_watch_face))
         }
         PreferenceManager.getDefaultSharedPreferences(requireContext())
                 .registerOnSharedPreferenceChangeListener(prefListener)

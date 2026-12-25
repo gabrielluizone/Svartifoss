@@ -26,6 +26,7 @@ import androidx.annotation.StringRes
 import androidx.appcompat.app.AlertDialog
 import androidx.core.graphics.ColorUtils
 import androidx.core.view.isVisible
+import androidx.core.view.updatePadding
 import androidx.lifecycle.lifecycleScope
 import androidx.core.widget.doAfterTextChanged
 import androidx.preference.EditTextPreference
@@ -113,6 +114,7 @@ import com.svartifoss.snfell.view.settings.scrollToAndPulsePreference
 import com.svartifoss.snfell.view.settings.tintOpenLyraPreferenceDialog
 import com.matejdro.wearutils.preferences.compat.PreferenceFragmentCompatEx
 import com.svartifoss.snfell.view.NEUTRAL_WATCH_ACCENT
+import com.svartifoss.snfell.view.mainactivity.MainActivity
 
 /**
  * The preference-list half of the Watch tab (see [WatchFaceFragment]), filtered into focused
@@ -2996,6 +2998,14 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
         // whose editor is a row of controls the finger travels along rather than a list to scroll.
         // Every other scrolling surface in the app already opts out of the bar.
         listView?.isVerticalScrollBarEnabled = false
+        listView?.let { list ->
+            // In an area the tabs are gone, and this page is what goes down to the end.
+            val ownPadding = list.paddingBottom
+            list.clipToPadding = false
+            (activity as? MainActivity)?.roomBelow?.observe(viewLifecycleOwner) { room ->
+                list.updatePadding(bottom = ownPadding + room)
+            }
+        }
         // The pager may create this page after the caption was tapped, or reuse an existing one.
         if (section == SECTION_PANELS) {
             parentFragmentManager.setFragmentResultListener(

@@ -50,6 +50,7 @@
 - **Settings reach the watch in a much smaller package.** Every change you make on the phone sends about an eighth of what it did. Both apps need this version for it.
 - **The phone app runs behind the navigation buttons.** The bar at the bottom of the screen is transparent now, also with gestures, and the mark of a touch on a tab is no longer cut there.
 - **The panels that slide up have the same shape everywhere.** The song details, the quick panel blocks and the shortcut window are round at the top and go down to the end of the screen.
+- **More room while you edit the watch.** The four tabs at the bottom leave while an area of the Watch tab is open, such as Player, Background or Colors. Go back and they return.
 
 ### Fixed
 
