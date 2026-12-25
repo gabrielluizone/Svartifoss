@@ -169,6 +169,7 @@ class MainActivity : WearCompanionPhoneActivity(),
 
     /** How far the system's navigation bar reaches up from the end of the screen. */
     private var navigationBarHeight = 0
+    private var navigationButtonsHeight = 0
     private var tabsShown = true
 
     /** What a page has to leave free at its end, now that nothing of the app's own is below it. */
@@ -590,6 +591,7 @@ class MainActivity : WearCompanionPhoneActivity(),
             val taken = SystemBars.taken(insets)
             content.setPadding(taken.left, taken.top, taken.right, 0)
             navigationBarHeight = taken.bottom
+            navigationButtonsHeight = SystemBars.buttons(insets)
             layOutBottom()
             insets
         }
@@ -610,6 +612,7 @@ class MainActivity : WearCompanionPhoneActivity(),
         val covered = if (tabs + player == 0) 0 else tabs + player + navigationBarHeight
         binding.fragmentContainer.updatePadding(bottom = covered)
         _roomBelow.value = if (covered == 0) navigationBarHeight else 0
+        SystemBars.veil(findViewById(android.R.id.content), if (covered == 0) navigationButtonsHeight else 0)
 
         val margin = maxOf(covered, navigationBarHeight) +
                 resources.getDimensionPixelSize(R.dimen.fab_margin)

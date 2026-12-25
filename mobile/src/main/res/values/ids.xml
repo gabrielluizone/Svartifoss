@@ -10,4 +10,5 @@
     <item name="tag_runs_behind_bar" type="id" />
     <item name="accessibility_action_move_up" type="id" />
     <item name="accessibility_action_move_down" type="id" />
+    <item name="bar_veil" type="id" />
 </resources>

@@ -1,5 +1,8 @@
 package com.svartifoss.snfell.view
 
+import android.view.ViewGroup
+import android.widget.TextView
+import androidx.core.view.children
 import androidx.viewpager2.widget.ViewPager2
 import com.google.android.material.tabs.TabLayout
 import com.google.android.material.tabs.TabLayoutMediator
@@ -17,6 +20,7 @@ import kotlin.math.abs
 fun attachPagerTabs(tabs: TabLayout, pager: ViewPager2,
                     configure: TabLayoutMediator.TabConfigurationStrategy): TabLayoutMediator {
     val mediator = TabLayoutMediator(tabs, pager, /* autoRefresh = */ true, /* smoothScroll = */ true, configure)
+    centreNames(tabs)
     mediator.attach()
     // Added last, so TabLayout asks it first. The mediator then finds the pager already there.
     // A swipe has moved the current page before its tab is selected, so it is left alone.
@@ -29,4 +33,16 @@ fun attachPagerTabs(tabs: TabLayout, pager: ViewPager2,
         override fun onTabReselected(tab: TabLayout.Tab) = Unit
     })
     return mediator
+}
+
+/** Centres the names by their letters, as [CenteredLabel] does. TabLayout centres the line, which
+ *  Google Sans fills to the top, so the names stood above an icon on the same row. */
+private fun centreNames(tabs: TabLayout) = tabs.addOnLayoutChangeListener { _, _, _, _, _, _, _, _, _ ->
+    val strip = tabs.getChildAt(0) as? ViewGroup ?: return@addOnLayoutChangeListener
+    for (tab in strip.children) {
+        val name = (tab as? ViewGroup)?.children?.filterIsInstance<TextView>()?.firstOrNull() ?: continue
+        val first = name.visibleTop() ?: continue
+        val last = name.visibleBottom(alone = true) ?: continue
+        name.translationY = tab.height / 2f - name.top - (first + last) / 2f
+    }
 }

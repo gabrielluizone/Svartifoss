@@ -3,20 +3,26 @@ package com.svartifoss.snfell.view
 import android.app.Activity
 import android.app.Application
 import android.graphics.Color
+import android.graphics.drawable.GradientDrawable
 import android.os.Build
 import android.os.Bundle
+import android.view.Gravity
 import android.view.View
 import android.view.ViewGroup
 import android.view.Window
+import android.widget.FrameLayout
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.graphics.ColorUtils
 import androidx.core.graphics.Insets
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.isVisible
 import androidx.core.view.marginBottom
 import androidx.core.view.updateLayoutParams
 import androidx.core.view.updatePadding
 import com.svartifoss.snfell.R
+import com.svartifoss.snfell.view.settings.PhoneTheme
 
 /**
  * Every screen of the phone app is drawn behind the status and navigation bars, which are
@@ -70,6 +76,29 @@ object SystemBars : Application.ActivityLifecycleCallbacks {
         }
     }
 
+    /** How high the three navigation buttons are, or 0 with gestures, which only draw a thin line. */
+    fun buttons(insets: WindowInsetsCompat): Int =
+            insets.getInsets(WindowInsetsCompat.Type.tappableElement()).bottom
+
+    /**
+     * Fades what passes behind the navigation buttons into the page, over the last [height] pixels
+     * of [content], so that neither is hard to read. 0 takes it away.
+     */
+    fun veil(content: FrameLayout, height: Int) {
+        val veil = content.findViewById<View>(R.id.bar_veil)
+                ?: if (height == 0) return else View(content.context).apply {
+                    id = R.id.bar_veil
+                    importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
+                    val page = PhoneTheme.background(context)
+                    background = GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM,
+                            intArrayOf(0x00, 0xB8, 0xE0).map { ColorUtils.setAlphaComponent(page, it) }.toIntArray())
+                    content.addView(this, FrameLayout.LayoutParams(
+                            FrameLayout.LayoutParams.MATCH_PARENT, height, Gravity.BOTTOM))
+                }
+        veil.isVisible = height > 0
+        if (veil.layoutParams.height != height) veil.updateLayoutParams { this.height = height }
+    }
+
     /** Late enough for the screen to have its content, and still before anything is drawn. */
     override fun onActivityStarted(activity: Activity) {
         if (activity !is AppCompatActivity || !coversTheScreen(activity)) return
@@ -95,6 +124,7 @@ object SystemBars : Application.ActivityLifecycleCallbacks {
         val keyboard = insets.isVisible(WindowInsetsCompat.Type.ime())
         val below = if (behind == null || keyboard) 0 else taken.bottom
         content.setPadding(taken.left, taken.top, taken.right, taken.bottom - below)
+        veil(content as FrameLayout, if (below > 0) buttons(insets) else 0)
         if (behind == null) return
         behind.list.updatePadding(bottom = behind.listPadding + below)
         behind.floating?.updateLayoutParams<ViewGroup.MarginLayoutParams> {
