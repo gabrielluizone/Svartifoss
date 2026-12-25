@@ -68,7 +68,7 @@ A watch exception forwarded to Crashlytics is filed under the version of the **p
 
 | Priority | Problem | Seen in | Notes |
 | --- | --- | --- | --- |
-| Medium | `ForegroundServiceDidNotStartInTimeException` for `MusicService` | 4.0 to 4.4 | Crash. No cause identified yet. |
+| Medium | `ForegroundServiceDidNotStartInTimeException` for `MusicService` | 4.0 to 4.4 | Crash. The service read files and set up its listeners before showing its notification. From 5.0 the notification comes first. Watch whether the reports stop. |
 | Low | Watch: `Could not copy bitmap to parcel blob`, and `OutOfMemoryError` in `Bitmap.nativeCreate` | 4.4.2 | One event each. |
 | Low | ANR in `QueueArtworkResolver.remoteArtworkEnabled` | 4.4.3 | One event. It reads the default preferences on the main thread. |
 | Low | ANR in `MobvoiPinchInput.register` (TicWatch) | 4.3.1 | The sensor service blocked `registerListener` on the main thread. The call is still made there. |

@@ -821,6 +821,9 @@ class MusicService : LifecycleService(), MessageClient.OnMessageReceivedListener
     @SuppressLint("LaunchActivityFromNotification")
     override fun onCreate() {
         super.onCreate()
+        // The system ends the app when a started service takes some seconds to show this. What
+        // follows reads files and asks other processes, which a cold phone can take long over.
+        postForegroundNotification()
         WatchCommandDelivery.beginStartup(watchCommandReceiver)
 
         AndroidInjection.inject(this)

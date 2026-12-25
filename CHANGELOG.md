@@ -74,6 +74,7 @@
 - **The preview on the phone shows text at its real size.** Carousel, Verse, Metadata, the queue and the track time looked smaller there than on the watch.
 - **The watch menu stays on the list you opened.** The queue took the place of a library page or a search result when the song changed, and the menu could open again by itself after you closed it.
 - **Sending an update to the watch again works.** If the first one was still waiting for you to confirm it on the watch, the second could delete the file that had just arrived.
+- **The music controls start safely on a busy phone.** Their notification comes first now. When the phone took too long to get to it, Android closed the app.
 
 ## 4.4.4 — KitKat Edition
 

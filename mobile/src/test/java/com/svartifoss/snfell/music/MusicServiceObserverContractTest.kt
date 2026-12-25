@@ -47,6 +47,14 @@ class MusicServiceObserverContractTest {
         }
     }
 
+    /** The system ends the app when the notification takes too long, and onCreate reads files. */
+    @Test
+    fun theNotificationIsShownBeforeAnythingElseStarts() {
+        val steps = bodyOf(serviceSource(), "override fun onCreate()").removePrefix("{").lines()
+                .map(String::trim).filter(String::isNotEmpty)
+        assertEquals(listOf("super.onCreate()", "postForegroundNotification()"), steps.take(2))
+    }
+
     @Test
     fun theVolumeObserverIsUnregisteredInOnDestroy() {
         assertTrue(
