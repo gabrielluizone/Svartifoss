@@ -36,8 +36,8 @@ import com.svartifoss.snfell.common.CenterTouchSize
 import com.svartifoss.snfell.common.TransportRow
 import com.svartifoss.snfell.common.TitleBand
 import com.svartifoss.snfell.common.MarqueeMotion
-import com.svartifoss.snfell.common.ActionsMode
 import com.svartifoss.snfell.common.MetadataColumn
+import com.svartifoss.snfell.common.ActionsMode
 import com.svartifoss.snfell.common.AlbumFillSlot
 import com.svartifoss.snfell.common.ActivityVisibility
 import com.svartifoss.snfell.common.AodArtTreatment
@@ -1462,6 +1462,13 @@ class WatchPreviewView @JvmOverloads constructor(
         readPreferenceSnapshot()
     }
 
+    /**
+     * Re-reads everything after one edit of [changedKeys]. It turns to the screen they are about, and
+     * stays where it is when they are about several, as after a reset.
+     */
+    fun refreshAfter(changedKeys: List<String>) = refresh(changedKeys.lastOrNull()
+            ?.takeIf { changedKeys.map(::surfaceForPreference).distinct().size == 1 })
+
     /** Applies the real connected-watch geometry reported by WatchInfo. Invalid/incomplete
      *  dimensions retain the 192dp fallback instead of producing a zero-sized device. */
     @JvmOverloads
@@ -2590,6 +2597,13 @@ class WatchPreviewView @JvmOverloads constructor(
                     baseline,
                     availWidth)
 
+    /** The middle of a line [width] wide that hangs from [x] by [align]. */
+    private fun middleOf(align: Paint.Align, x: Float, width: Float): Float = when (align) {
+        Paint.Align.LEFT -> x + width / 2f
+        Paint.Align.RIGHT -> x - width / 2f
+        else -> x
+    }
+
     /** One coloured run of a line built from more than one typeface or colour - the Note face's
      *  `Artist: Title` sentence is the only such line, and the reason these exist. */
     private class TextRun(
@@ -2656,7 +2670,8 @@ class WatchPreviewView @JvmOverloads constructor(
     }
 
     /** [drawMarqueeText]'s scroll, for a line of several runs. The single-run case delegates here
-     *  so the loop, the gap and the phase have one implementation. */
+     *  so the loop, the gap and the phase have one implementation. A line that fits stands still
+     *  where the paint aligns it, as it does on the watch. */
     private fun drawMarqueeRuns(
             canvas: Canvas,
             runs: List<TextRun>,
@@ -2664,8 +2679,28 @@ class WatchPreviewView @JvmOverloads constructor(
             baseline: Float,
             availWidth: Float
     ) {
+        val align = textPaint.textAlign
         val widths = runs.map { measureRun(it) }
         val textWidth = widths.sum()
+        val left = cx - availWidth / 2f
+        fun drawFrom(start: Float) {
+            var x = start
+            runs.forEachIndexed { index, run ->
+                measureRun(run)
+                canvas.drawText(run.text, x, baseline, textPaint)
+                x += widths[index]
+            }
+        }
+        textPaint.textAlign = Paint.Align.LEFT
+        if (!MarqueeMotion.overflows(textWidth, availWidth)) {
+            drawFrom(when (align) {
+                Paint.Align.LEFT -> left
+                Paint.Align.RIGHT -> left + availWidth - textWidth
+                else -> cx - textWidth / 2f
+            })
+            textPaint.textAlign = Paint.Align.CENTER
+            return
+        }
         val dpScale = frameGeometry?.dpScale ?: 1f
         // The watch's own motion (MarqueeMotion), scaled to the miniature: the same rest, speed
         // and gap, and a fade that is only there while the line is moving.
@@ -2679,7 +2714,6 @@ class WatchPreviewView @JvmOverloads constructor(
         val fadeWidth = MarqueeMotion.fadeWidthPx(MarqueeMotion.FADE_WIDTH_DP * dpScale, availWidth)
         val strength = MarqueeMotion.fadeStrength(offset, loop, fadeWidth)
 
-        val left = cx - availWidth / 2f
         val top = baseline - textPaint.textSize * 1.2f
         val bottom = baseline + textPaint.textSize * 0.45f
         // A layer rather than a plain clip while the ends are dissolved, because that is done with
@@ -2690,16 +2724,8 @@ class WatchPreviewView @JvmOverloads constructor(
         } else {
             canvas.save().also { canvas.clipRect(left, top, left + availWidth, bottom) }
         }
-        textPaint.textAlign = Paint.Align.LEFT
         // Drawn twice, a loop apart, so the tail of one copy meets the head of the next.
-        for (copy in 0..(if (offset > 0f) 1 else 0)) {
-            var x = left - offset + copy * loop
-            runs.forEachIndexed { index, run ->
-                measureRun(run)
-                canvas.drawText(run.text, x, baseline, textPaint)
-                x += widths[index]
-            }
-        }
+        for (copy in 0..(if (offset > 0f) 1 else 0)) drawFrom(left - offset + copy * loop)
         textPaint.textAlign = Paint.Align.CENTER
         if (strength > 0f) drawMarqueeFade(canvas, left, top, availWidth, bottom - top, fadeWidth, strength)
         canvas.restoreToCount(layer)
@@ -3175,13 +3201,11 @@ class WatchPreviewView @JvmOverloads constructor(
         }
         withTrackTextOutline(titleOutlineSpec) {
             if (plan.marquee) {
-                // drawMarqueeText centres its scroll window on the x it is handed and leaves the
-                // paint centre-aligned, so a left-aligned face (Split's panel) has to hand it the
-                // middle of the run and put its own alignment back afterwards.
+                // drawMarqueeText leaves the paint centred; the fill pass needs the line's own.
                 drawMarqueeText(
                         canvas,
                         plan.lines.first(),
-                        if (align == Paint.Align.LEFT) x + availWidth / 2f else x,
+                        middleOf(align, x, availWidth),
                         baselineY,
                         availWidth)
                 textPaint.textAlign = align
@@ -3594,6 +3618,7 @@ class WatchPreviewView @JvmOverloads constructor(
             canvas.drawCircle(geometry.cx, geometry.cy + shadow.offset, reach - 1f, fillPaint)
             fillPaint.shader = null
         } else {
+            // Each layer adds what the falloff gains there, from the outside in.
             fillPaint.shader = null
             for (index in stops.size - 2 downTo 0) {
                 val gained = (PreviewShadow.colorAt(stops[index]) ushr 24) -
@@ -3624,7 +3649,6 @@ class WatchPreviewView @JvmOverloads constructor(
             "wear_progress_style" -> face
             else -> face
         }
-            // Each layer adds what the falloff gains there, from the outside in.
         drawPlayerBackdrop(canvas, geometry, dp)
 
         // Immediately after the artwork and before any face draws, exactly where the watch
@@ -11286,11 +11310,7 @@ class WatchPreviewView @JvmOverloads constructor(
                     drawMarqueeText(
                             canvas,
                             plan.lines.first(),
-                            when (titleLine.align) {
-                                Paint.Align.LEFT -> titleLine.x + titleLine.width / 2f
-                                Paint.Align.RIGHT -> titleLine.x - titleLine.width / 2f
-                                else -> titleLine.x
-                            },
+                            middleOf(titleLine.align, titleLine.x, titleLine.width),
                             y - metrics.ascent,
                             titleLine.width)
                     textPaint.textAlign = titleLine.align
@@ -11635,16 +11655,10 @@ class WatchPreviewView @JvmOverloads constructor(
             }
             withTrackTextOutline(titleOutlineSpec) {
                 if (plan.marquee) {
-                    // drawMarqueeText centres its window on the x it is handed, so a line the user
-                    // pushed to an edge has to be given the middle of its own run instead.
                     drawMarqueeText(
                             canvas,
                             plan.lines.first(),
-                            when (titleBand.align) {
-                                Paint.Align.LEFT -> titleBand.x + titleBand.width / 2f
-                                Paint.Align.RIGHT -> titleBand.x - titleBand.width / 2f
-                                else -> titleBand.x
-                            },
+                            middleOf(titleBand.align, titleBand.x, titleBand.width),
                             titleTop - titleFm.ascent,
                             titleBand.width)
                     // drawMarqueeText leaves the paint centred; the fill pass needs the line's own.
@@ -14590,8 +14604,11 @@ class WatchPreviewView @JvmOverloads constructor(
         }
 
         if (plan.marquee) {
-            drawMarqueeRuns(canvas, runs(plan.lines.first(), 0), cx, baseline, availWidth)
-            return
+            val sentence = runs(plan.lines.first(), 0)
+            if (MarqueeMotion.overflows(sentence.map(::measureRun).sum(), availWidth)) {
+                drawMarqueeRuns(canvas, sentence, cx, baseline, availWidth)
+                return
+            }
         }
         var consumed = 0
         plan.lines.forEachIndexed { index, line ->

@@ -364,20 +364,38 @@ class WatchFaceFragment : Fragment() {
                     NotificationService.updateQuickActionsBinding(appContext)
                 }
             }
-            // Switching the face changes every scoped value at once - refresh the whole preview so
-            // it re-reads the new face's configuration, not just the one key that changed.
-            if (baseKey == "wear_screen_face" || baseKey.startsWith("wear_custom_theme_") ||
-                    baseKey == "wear_active_custom_theme_id") {
-                preview?.refresh()
-                refreshCaptionName()
-                refreshLooks()
-            } else {
-                preview?.refresh(baseKey)
-                // The applied theme's picture shows these values. Redrawn once the edits settle
-                // rather than on each one, since a slider can write many in a second.
-                tickHandler.removeCallbacks(activeThumbnailRefresh)
-                tickHandler.postDelayed(activeThumbnailRefresh, THUMBNAIL_REFRESH_DELAY_MS)
-            }
+            if (changedAppearance.isEmpty()) tickHandler.post(showAppearanceChanges)
+            changedAppearance += baseKey
+        }
+    }
+
+    /** What the edit being told has changed so far. Android names its settings one by one, and a
+     *  theme or a reset changes hundreds. */
+    private val changedAppearance = LinkedHashSet<String>()
+
+    /** Shows a whole edit at once, right after its last setting has been named. */
+    private val showAppearanceChanges = Runnable {
+        val changed = changedAppearance.toList()
+        changedAppearance.clear()
+        if (_binding == null) return@Runnable
+        // Switching the face changes every scoped value at once - refresh the whole preview so
+        // it re-reads the new face's configuration, not just the one key that changed.
+        val (theme, settings) = changed.partition {
+            it == "wear_screen_face" || it.startsWith("wear_custom_theme_") ||
+                    it == "wear_active_custom_theme_id"
+        }
+        if (theme.isNotEmpty()) {
+            preview?.refresh()
+            refreshCaptionName()
+            refreshLooks()
+        } else {
+            preview?.refreshAfter(settings)
+        }
+        if (settings.isNotEmpty()) {
+            // The applied theme's picture shows these values. Redrawn once the edits settle
+            // rather than on each one, since a slider can write many in a second.
+            tickHandler.removeCallbacks(activeThumbnailRefresh)
+            tickHandler.postDelayed(activeThumbnailRefresh, THUMBNAIL_REFRESH_DELAY_MS)
         }
     }
 

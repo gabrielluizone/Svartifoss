@@ -79,6 +79,8 @@
 - **An icon you pick and do not save is no longer kept.** Closing a button's window without saving left the new icon on the button.
 - **The Metadata table fits small watches.** The round edge cut its last row, and the total time did not fit beside the position. The table now shows only the rows that fit whole.
 - **The shadow under the watch preview is no longer cut.** It ended in a straight line. It now fades out all the way around, on every screen with a preview.
+- **A title that fits stays still in the preview.** With the scrolling title chosen, short titles sat at the left edge on the phone, while the watch keeps them where the layout puts them.
+- **The preview stays where it is when many settings change at once.** After a reset or a saved theme it jumped to another screen, such as the queue.
 
 ## 4.4.4 — KitKat Edition
 
