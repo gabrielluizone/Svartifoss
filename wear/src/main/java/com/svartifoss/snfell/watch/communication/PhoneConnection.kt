@@ -140,6 +140,7 @@ class PhoneConnection @Inject constructor(@ApplicationContext private val contex
             }
         }, release = {
             decodedListCovers.remove(path)
+            if (path == CommPaths.DATA_CUSTOM_LIST) queueCovers.clear()
             if (value != null) value = null
             if (path == CommPaths.DATA_CUSTOM_LIST && menuList.value != null) menuList.value = null
         })
@@ -1455,21 +1456,63 @@ class PhoneConnection @Inject constructor(@ApplicationContext private val contex
     }
 
     /**
-     * The covers of the list last decoded from each DataItem path, by the content id of the asset
-     * each one came from.
+     * The covers of the menu list last decoded from each DataItem path, by the content id of the
+     * asset each one came from.
      *
-     * The phone publishes the queue again on every track change, and nearly every cover in the new
-     * list is one the previous list already carried - the window has only moved by one. The Data
-     * Layer addresses assets by content, so an id seen before is the same picture, and reusing its
-     * decoded bitmap skips an asset read and a decode per row. Without it every publication read and
-     * decoded every thumbnail again, screen on or off.
-     *
-     * Only the latest list's covers are kept, so this never holds more than that list already does.
+     * The Data Layer addresses assets by content, so an id seen before is the same picture, and
+     * reusing its decoded bitmap skips an asset read and a decode per row. Only the latest list's
+     * covers are kept, so this never holds more than that list already does. The queue, which the
+     * phone publishes again on every track change and which can be long, has [queueCovers].
      */
     private val decodedListCovers = HashMap<String, Map<String, Bitmap>>()
 
+    private val queueCovers = QueueCovers<DataItemAsset, Bitmap>(
+            idOf = { it.id }, sizeOf = { it.allocationByteCount }, read = { decodeListCover(it) })
+
+    /** Where a far row of the queue reads its cover when it is drawn. */
+    val lateQueueCovers: LateCovers = object : LateCovers {
+        override fun held(id: String): Bitmap? = queueCovers.held(id)
+        override suspend fun load(id: String): Bitmap? = queueCovers.load(id)
+    }
+
+    /** The row the player takes for the one playing: by title first, because the song can be ahead
+     *  of the queue after a skip, then by the phone's own answer. */
+    private fun playingRow(list: CustomList): Int {
+        val title = musicState.value?.data?.title.orEmpty()
+        val byTitle = if (title.isBlank()) -1 else {
+            list.actionsList.indexOfFirst { it.entryTitle.equals(title, ignoreCase = true) }
+        }
+        if (byTitle >= 0) return byTitle
+        return list.actionsList.indexOfFirst { it.entryId == list.activeEntryId }.coerceAtLeast(0)
+    }
+
     private suspend fun decodeCustomList(dataItem: DataItem): CustomListWithBitmaps {
         val received = CustomList.parseFrom(dataItem.data)
+        val listItems = if (CustomLists.isPlaybackQueue(received.listId)) {
+            val covers = queueCovers.readList(
+                    List(received.actionsCount) { dataItem.assets[it.toString()] },
+                    playingRow(received))
+            received.actionsList.mapIndexed { index, entry ->
+                CustomListItemWithIcon(
+                        entry, covers[index].cover, lateCover = covers[index].lateId)
+            }
+        } else {
+            decodeMenuRows(dataItem, received)
+        }
+        return CustomListWithBitmaps(
+                received.listTimestamp,
+                received.listId,
+                listItems,
+                received.activeEntryId.takeIf { it.isNotEmpty() },
+                // A phone that predates paging reports no total; what arrived is then all there is.
+                if (received.hasTotalEntryCount()) received.totalEntryCount else listItems.size,
+                activeEntryPosition = received.activeEntryPosition,
+                queueSize = received.queueSize
+        )
+    }
+
+    private suspend fun decodeMenuRows(
+            dataItem: DataItem, received: CustomList): List<CustomListItemWithIcon> {
         val path = dataItem.uri.path.orEmpty()
         val previous = decodedListCovers[path].orEmpty()
         val decoded = HashMap<String, Bitmap>()
@@ -1485,16 +1528,7 @@ class PhoneConnection @Inject constructor(@ApplicationContext private val contex
             CustomListItemWithIcon(rawEntry, picture, mark)
         }
         decodedListCovers[path] = decoded
-        return CustomListWithBitmaps(
-                received.listTimestamp,
-                received.listId,
-                listItems,
-                received.activeEntryId.takeIf { it.isNotEmpty() },
-                // A phone that predates paging reports no total; what arrived is then all there is.
-                if (received.hasTotalEntryCount()) received.totalEntryCount else listItems.size,
-                activeEntryPosition = received.activeEntryPosition,
-                queueSize = received.queueSize
-        )
+        return listItems
     }
 
     /**

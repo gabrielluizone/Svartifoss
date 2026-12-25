@@ -98,6 +98,7 @@ import com.svartifoss.snfell.common.QueueShape
 import com.svartifoss.snfell.common.QueueShortcutLink
 import com.svartifoss.snfell.common.QueueStyleSpec
 import com.svartifoss.snfell.common.QueueStyles
+import com.svartifoss.snfell.watch.communication.LateCovers
 import com.svartifoss.snfell.watch.theme.LocalWatchTrackTextStyles
 import com.svartifoss.snfell.watch.theme.LocalWatchUiFontFamily
 import com.svartifoss.snfell.watch.theme.WatchTheme
@@ -129,6 +130,8 @@ data class QueueItemUi(
         val isPlaying: Boolean,
         /** Cover published by the media app for this queue item. Null keeps the row text-only. */
         val artwork: Bitmap? = null,
+        /** For a row far from the playing one: what its cover is asked for by, once it is drawn. */
+        val lateCover: String? = null,
         /** Provider link published by the media app, if this row can become a shortcut. */
         val mediaUri: String? = null
 )
@@ -652,7 +655,9 @@ fun QueueScreen(
          * [com.svartifoss.snfell.watch.view.panel.ScreenBackdrop] for why this screen stopped
          * being one of the two that ignored the theme.
          */
-        screenBackdrop: ScreenBackdrop? = null
+        screenBackdrop: ScreenBackdrop? = null,
+        /** Where the rows whose cover did not come with the list read it. */
+        lateCovers: LateCovers? = null
 ) {
     // A legacy cover_compact / cover_tall selection still names its own size; the standalone
     // preference owns it for every other value.
@@ -697,7 +702,8 @@ fun QueueScreen(
                         canLoadMore,
                         loadingMore,
                         isHistoryFallback,
-                        onLoadMore
+                        onLoadMore,
+                        lateCovers
                 )
             }
         }
@@ -727,7 +733,8 @@ private fun QueueList(
         canLoadMore: Boolean,
         loadingMore: Boolean,
         isHistoryFallback: Boolean,
-        onLoadMore: () -> Unit
+        onLoadMore: () -> Unit,
+        lateCovers: LateCovers?
 ) {
     val listState = rememberScalingLazyListState()
     val metrics = remember(appearance, rowSize) { queueRowMetrics(appearance, rowSize) }
@@ -860,7 +867,8 @@ private fun QueueList(
                             dimPlayed = dimPlayed,
                             routeColors = routeColors,
                             routeAbove = index > 0,
-                            routeBelow = index < items.size - 1 || canLoadMore
+                            routeBelow = index < items.size - 1 || canLoadMore,
+                            lateCovers = lateCovers
                     )
                 }
                 if (canLoadMore) {
@@ -966,7 +974,8 @@ private fun QueueRow(
         routeColors: QueueRouteColors? = null,
         /** Whether the route goes on above and below this entry - false at the queue's ends. */
         routeAbove: Boolean = false,
-        routeBelow: Boolean = false
+        routeBelow: Boolean = false,
+        lateCovers: LateCovers? = null
 ) {
     // The lightened accent / tonal surfaces keep black or accent text readable regardless of the
     // album's hue - see QueueRowSkins for how each style paints the row.
@@ -994,9 +1003,12 @@ private fun QueueRow(
     val nowPlayingDescription = stringResource(R.string.queue_now_playing)
     // Cover style: the entry's own art fills the pill. Null for every other style, and for a
     // cover-style row whose entry has no artwork - which then renders as a plain Glass pill.
-    val coverArt = if (style.isCover) item.artwork else null
-    val coverImage = rememberCoverImage(coverArt, style)
-    val showsThumbnail = item.artwork != null && (coverImage == null || style.coverKeepsThumbnail)
+    val cover = rememberRowCover(item, lateCovers)
+    val coverImage = rememberCoverImage(cover.picture.takeIf { style.isCover }, style)
+    val hasThumbnail = !style.isCover || style.coverKeepsThumbnail
+    val showsThumbnail = cover.picture != null && hasThumbnail
+    // The place of a cover on its way is kept, so that the text does not move when it arrives.
+    val awaitsThumbnail = cover.awaited && hasThumbnail
     // A Route row keeps its station's place even without a cover, so every station lines up on
     // the one line; the node it draws there instead is the stop without a picture.
     val leadsWithStation = routeColors != null
@@ -1062,7 +1074,7 @@ private fun QueueRow(
                     // artwork sits in a frame instead of being pushed inwards by a text keyline it
                     // does not need. Text-only rows keep the wider inset the outline asks for.
                     .padding(
-                            start = if (showsThumbnail || leadsWithStation) {
+                            start = if (showsThumbnail || awaitsThumbnail || leadsWithStation) {
                                 metrics.coverStart
                             } else {
                                 metrics.textInset
@@ -1074,16 +1086,17 @@ private fun QueueRow(
     ) {
         if (routeColors != null) {
             RouteStation(
-                    artwork = item.artwork,
+                    artwork = cover.picture,
                     node = offset?.let(QueueShape::node),
                     size = metrics.artworkSize,
                     clip = coverClip,
                     colors = routeColors)
             Spacer(Modifier.width(10.dp))
         } else {
+            if (awaitsThumbnail) Spacer(Modifier.width(metrics.artworkSize + 10.dp))
             // The cover style already shows the art full-bleed behind the text; a second thumbnail
             // of the same image would just crowd the row.
-            item.artwork?.takeIf { showsThumbnail }?.let { bitmap ->
+            cover.picture?.takeIf { showsThumbnail }?.let { bitmap ->
                 val image = remember(bitmap) { bitmap.asImageBitmap() }
                 Image(
                         bitmap = image,
@@ -1131,6 +1144,24 @@ private fun QueueRow(
             EqualizerBars(color = onRow, moving = musicPlaying && WatchMotion.decoration)
         }
     }
+}
+
+/** A row's cover, or that it is still being read. */
+private class RowCover(val picture: Bitmap?, val awaited: Boolean = false)
+
+/** The cover that came with the list, or for a far row the one it reads now that it is drawn. */
+@Composable
+private fun rememberRowCover(item: QueueItemUi, lateCovers: LateCovers?): RowCover {
+    val id = item.lateCover
+    if (id == null || lateCovers == null) return remember(item.artwork) { RowCover(item.artwork) }
+    var cover by remember(id) {
+        val held = lateCovers.held(id)
+        mutableStateOf(RowCover(held, awaited = held == null))
+    }
+    LaunchedEffect(id) {
+        if (cover.awaited) cover = RowCover(lateCovers.load(id))
+    }
+    return cover
 }
 
 /** The playing row's own stretch of the route: down from its top edge to its station, then on

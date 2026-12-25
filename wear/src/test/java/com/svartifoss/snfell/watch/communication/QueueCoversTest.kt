@@ -1,0 +1,78 @@
+package com.svartifoss.snfell.watch.communication
+
+import kotlinx.coroutines.test.runTest
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+class QueueCoversTest {
+    private val reads = mutableListOf<String>()
+
+    /** Every cover weighs [each] bytes; the rows' sources are their own ids. */
+    private fun covers(each: Int, near: Int = QueueCovers.NEAR_BYTES, late: Int = QueueCovers.LATE_BYTES) =
+            QueueCovers<String, String>({ it }, { each }, { reads += it; "cover of $it" }, near, late)
+
+    private fun rows(range: IntRange) = range.map { "a$it" }
+
+    @Test
+    fun theCoversAroundThePlayingRowComeWithTheList() = runTest {
+        val list = covers(each = 1, near = 4).readList(rows(0..9), playing = 5)
+        assertEquals(listOf("a5", "a6", "a4", "a7"), reads)
+        assertEquals("cover of a5", list[5].cover)
+        assertNull(list[5].lateId)
+        assertNull(list[0].cover)
+        assertEquals("a0", list[0].lateId)
+    }
+
+    @Test
+    fun aFarRowReadsItsCoverOnceAndTheOldestOfThemGoes() = runTest {
+        val covers = covers(each = 1, near = 1, late = 2)
+        covers.readList(rows(0..9), playing = 0)
+        reads.clear()
+        listOf("a5", "a6", "a5", "a7").forEach { assertEquals("cover of $it", covers.load(it)) }
+        assertEquals(listOf("a5", "a6", "a7"), reads)
+        assertEquals("cover of a5", covers.held("a5"))
+        assertNull("the least recently drawn", covers.held("a6"))
+        assertNull("not in this list", covers.load("b1"))
+    }
+
+    @Test
+    fun aQueueThatMovedByOneReadsOnlyTheCoverThatCameIn() = runTest {
+        val covers = covers(each = 1, near = 4)
+        covers.readList(rows(0..9), playing = 5)
+        reads.clear()
+        covers.readList(rows(1..10), playing = 5)
+        assertEquals(listOf("a8"), reads)
+        // It was near a moment ago and may still be on screen.
+        assertEquals("cover of a4", covers.held("a4"))
+    }
+
+    @Test
+    fun anAlbumHasOneCover() = runTest {
+        val list = covers(each = 1, near = 1).readList(List(30) { "sleeve" }, playing = 3)
+        assertEquals(listOf("sleeve"), reads)
+        assertTrue(list.all { it.cover == "cover of sleeve" })
+    }
+
+    @Test
+    fun atTheUsualSizeNoRowOfTheFirstPagesWaits() = runTest {
+        val list = covers(each = 96 * 96 * 4).readList(rows(0..105), playing = 5)
+        assertTrue(list.none { it.lateId != null })
+    }
+
+    @Test
+    fun atTheLargeSizeTheLongestQueueStaysWithinItsBounds() = runTest {
+        val each = 320 * 320 * 4
+        val covers = covers(each)
+        val list = covers.readList(rows(0..199), playing = 100)
+        assertTrue(list.count { it.cover != null } * each <= QueueCovers.NEAR_BYTES + each)
+        // Carousel and Ribbon draw two cards to each side, and a run of skips goes further ahead.
+        assertTrue((98..108).all { list[it].cover != null })
+        (0..90).forEach { covers.load("a$it") }
+        assertTrue((0..90).count { covers.held("a$it") != null } * each <= QueueCovers.LATE_BYTES)
+        covers.clear()
+        assertNull(covers.held("a100"))
+        assertNull(covers.load("a0"))
+    }
+}

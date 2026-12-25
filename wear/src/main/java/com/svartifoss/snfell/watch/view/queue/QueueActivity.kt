@@ -188,7 +188,8 @@ class QueueActivity : ComponentActivity() {
                     loadingMore = loadingMore,
                     isHistoryFallback = isHistoryFallback,
                     onLoadMore = { viewModel.loadMore() },
-                    screenBackdrop = screenBackdrop
+                    screenBackdrop = screenBackdrop,
+                    lateCovers = viewModel.lateCovers
             )
             }
         }

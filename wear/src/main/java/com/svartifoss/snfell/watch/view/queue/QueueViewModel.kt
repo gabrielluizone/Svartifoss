@@ -16,6 +16,7 @@ import com.svartifoss.snfell.common.PaletteTransforms
 import com.svartifoss.snfell.common.QueuePaging
 import com.svartifoss.snfell.common.ThemeAppearance
 import com.svartifoss.snfell.watch.communication.CustomListWithBitmaps
+import com.svartifoss.snfell.watch.communication.LateCovers
 import com.svartifoss.snfell.watch.communication.PhoneConnection
 import com.svartifoss.snfell.watch.theme.WatchTheme
 import com.svartifoss.snfell.watch.view.panel.AlbumPaletteCache
@@ -102,6 +103,9 @@ class QueueViewModel @Inject constructor(
             .get(artwork.value, albumAccentSource, needMaterialSeed)
             ?.let(::resolveAccent)
 
+    /** Where a row far from the playing one reads its cover when it is drawn. */
+    val lateCovers: LateCovers = phoneConnection.lateQueueCovers
+
     private var latestList: CustomListWithBitmaps? = null
 
     val items = MediatorLiveData<List<QueueItemUi>>().apply {
@@ -127,6 +131,7 @@ class QueueViewModel @Inject constructor(
                         },
                         isPlaying = item.listItem.entryId == list.activeEntryId,
                         artwork = item.icon,
+                        lateCover = item.lateCover,
                         mediaUri = item.listItem.entryMediaUri.takeIf {
                             item.listItem.hasEntryMediaUri()
                         }

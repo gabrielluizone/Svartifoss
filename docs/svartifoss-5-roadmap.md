@@ -70,6 +70,7 @@ Order is by what the person installing the app gains, then by risk.
 | C5 | The phone reacts to volume settings, not to every system setting | done |
 | C6 | Tiles and complications refresh once per change, asked for only when the state they read has landed (`MusicNews`) | done, not seen on a watch |
 | C7 | Lyrics and track details are asked for only with their screen on, which also lets the connection close (`TrackLookup`). The lyrics screen still holds the display on: once off, it could not turn itself back on for a later song with lyrics | done, not seen on a watch |
+| C8 | On the watch, only the covers around the playing row come with the queue, up to 5 MiB. A row further away reads its own when it is drawn, and 5 MiB of those are kept (`QueueCovers`). At 320 px, 200 rows used to hold 78 MiB. Blurred covers and shortcut backdrops go 15 s after the last screen closes | done, not seen on a watch |
 
 ### D. Size and opening time
 
