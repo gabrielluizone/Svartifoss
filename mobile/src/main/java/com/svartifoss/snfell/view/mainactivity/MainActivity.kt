@@ -34,6 +34,7 @@ import com.svartifoss.snfell.music.isPlaying
 import com.svartifoss.snfell.review.ReviewPrompt
 import com.svartifoss.snfell.support.DrawerSupportSection
 import com.svartifoss.snfell.view.ActivityResultReceiver
+import com.svartifoss.snfell.view.CoverAccent
 import com.svartifoss.snfell.view.FabFragment
 import com.svartifoss.snfell.view.LyraAccent
 import com.svartifoss.snfell.view.LyraSheet
@@ -663,26 +664,6 @@ class MainActivity : WearCompanionPhoneActivity(),
                 .setDuration(TABS_MOVE_MS).setInterpolator(curve).withEndAction(settle)
     }
 
-    private fun isDarkThemeActive(): Boolean =
-            resources.configuration.uiMode and android.content.res.Configuration.UI_MODE_NIGHT_MASK ==
-                    android.content.res.Configuration.UI_MODE_NIGHT_YES
-
-    private fun adjustColorForContrast(color: Int, isDarkTheme: Boolean): Int {
-        val hsl = FloatArray(3)
-        androidx.core.graphics.ColorUtils.colorToHSL(color, hsl)
-        hsl[1] = hsl[1].coerceAtMost(0.65f) // Desaturate slightly
-        if (isDarkTheme) {
-            if (hsl[2] < 0.65f) {
-                hsl[2] = 0.65f
-            }
-        } else {
-            if (hsl[2] > 0.45f) {
-                hsl[2] = 0.45f
-            }
-        }
-        return androidx.core.graphics.ColorUtils.HSLToColor(hsl)
-    }
-
     private fun updateMiniPlayerMetadata(metadata: MediaMetadata?) {
         val title = metadata?.getString(MediaMetadata.METADATA_KEY_TITLE) ?: "—"
         val artist = metadata?.getString(MediaMetadata.METADATA_KEY_ARTIST)
@@ -900,10 +881,10 @@ class MainActivity : WearCompanionPhoneActivity(),
                 return@generate
             }
 
-            var extracted = extractAccentFromPalette(palette)
-            if (prefs.getBoolean("desaturated_color", true)) {
-                extracted = adjustColorForContrast(extracted, isDarkThemeActive())
-            }
+            val extracted = CoverAccent.of(
+                    extractAccentFromPalette(palette),
+                    desaturated = prefs.getBoolean("desaturated_color", true),
+                    background = PhoneTheme.background(this))
 
             // A new cover often lands on the colour already showing (the next track of the same
             // album). Re-tinting walks every view in the activity, so it waits for a real change.

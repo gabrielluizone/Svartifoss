@@ -86,6 +86,7 @@
 - **The preview stays where it is when many settings change at once.** After a reset or a saved theme it jumped to another screen, such as the queue.
 - **Titles no longer hide behind the clock on Android 15.** The settings search, backups, Watch themes, the shortcut import and a few more screens of the phone app were drawn under the status bar.
 - **Erasing the seconds of an action no longer closes the app.** Skip and Reverse by seconds keep the amount they had. Their field also shows its line again, and Reverse names it correctly.
+- **Desaturated color is calmer than the cover on every cover.** With the light theme it made no difference on green, blue and purple covers, and it made pale ones stronger.
 
 ## 4.4.4 — KitKat Edition
 
