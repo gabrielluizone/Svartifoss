@@ -114,7 +114,7 @@ First checked on an Android 15 emulator. Phone checks began with GitHub debug `8
 | H6 | Screens drawn behind the system bars, with the touch of a tab reaching the end of the screen (`view/SystemBars.kt`) | done, checked the bars on the phone with gesture navigation |
 | H7 | More room in the theme editor and the full shadow under the preview | done, checked the preview and bottom tabs on the phone. The owner confirmed that the extra description is gone and the mini player hides during editing and returns on Back |
 | H8 | Update your watch appearance shows what changes and why, and appears only when something does (`view/watchface/look/`) | done, Player → Reset this layout showed both previews and listed the colour changes on the phone. Cancel kept the layout. The automatic prompt still needs an old setup |
-| H9 | An animation when the app opens | the owner chose Traço; not built. Drawing and notes in `tools/opening-animation/` |
+| H9 | Traço on launch and in the phone drawer | built. The first Android 10 build showed the owner only the filled logo. The revised timing and drawer replay need a phone check. See `tools/opening-animation/` |
 
 ### F. Before the launch
 
@@ -231,9 +231,9 @@ Not known yet: the window with a watch that is really paired (the emulator has n
 
 ## Where the work stopped on 2026-12-25
 
-- **Next:** build the opening animation Traço (H9, `tools/opening-animation/README.md`).
+- **Next** — Check the revised Traço on Android 10. Each contour should be visible before the logo fills, both on launch and each time the side menu opens. Check the system splash on Android 12 or newer separately.
 - **Dark theme.** On the Pixel 3, switching from Clearly White to Just Black with True Black on showed Settings within a few seconds. The Android 15 emulator stayed black for nine seconds when its system theme changed under memory pressure. That case remains open.
-- **Still to check in H.** Try the automatic appearance update prompt, the fade behind the three navigation buttons over a list, and wallpaper colours in dark mode with and without True Black. Check Traço on Android 10 as well as Android 12 or newer once it is built.
+- **Still to check in H.** Try the automatic appearance update prompt, the fade behind the three navigation buttons over a list, and wallpaper colours in dark mode with and without True Black.
 - **Other device checks left.** Dismiss a notice by dragging it, start a player with Switch player, try one set of controls, finish setup with a connected watch, and check the sleep timer's fade, pausing on falling asleep, the first-run tips and audio output.
 - **Trade-offs of the 4.4.4 watch fixes to look at again:** Chat and the always-on screen ignore the system's font size, and below 225 dp the Tiles lost their heading and the media Tile its caption.
 - **App text** is written in English only until F1.

@@ -114,6 +114,7 @@ class MainActivity : WearCompanionPhoneActivity(),
 
 
     private lateinit var binding: ActivityMainBinding
+    private val opening = OpeningAnimation()
 
     private var currentFragment: Fragment? = null
 
@@ -319,6 +320,7 @@ class MainActivity : WearCompanionPhoneActivity(),
 
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        if (savedInstanceState == null) opening.show(this)
 
         fitSystemBars()
 
@@ -551,7 +553,18 @@ class MainActivity : WearCompanionPhoneActivity(),
         invalidateOptionsMenu()
     }
 
+    override fun onEnterAnimationComplete() {
+        super.onEnterAnimationComplete()
+        opening.onWindowEntered()
+    }
+
+    override fun onUserInteraction() {
+        opening.dismiss()
+        super.onUserInteraction()
+    }
+
     override fun onStop() {
+        opening.dismiss()
         miniPlayerStarted = false
         // Every callback of this controller used to keep arriving while the app sat in the
         // background, and its playback-state callback restarted the progress ticker each time -
@@ -1180,6 +1193,7 @@ class MainActivity : WearCompanionPhoneActivity(),
 
     private fun setupNavDrawerHeader() {
         val header = binding.navView.getHeaderView(0)
+        opening.bindDrawerLogo(binding.drawerLayout, header.findViewById(R.id.drawer_app_logo))
         val versionName = try {
             packageManager.getPackageInfo(packageName, 0).versionName
         } catch (_: Exception) {

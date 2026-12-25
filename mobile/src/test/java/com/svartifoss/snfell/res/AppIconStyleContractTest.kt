@@ -195,6 +195,45 @@ class AppIconStyleContractTest {
     }
 
     @Test
+    fun bothPhoneLaunchPathsDrawTheSameThreeContours() {
+        val activity = xml("mobile/src/main/AndroidManifest.xml").all("activity")
+                .single { it.attr("android:name") == ".view.mainactivity.MainActivity" }
+        val theme = activity.attr("android:theme").removePrefix("@style/")
+        val items = styleItems("mobile/src/main/res/values-v31/launch.xml", theme)
+        assertEquals("@drawable/traco", items["android:windowSplashScreenAnimatedIcon"])
+        val animation = text("mobile/src/main/java/com/svartifoss/snfell/view/mainactivity/OpeningAnimation.kt")
+        assertTrue("R.drawable.traco" in animation)
+        val drawing = xml("mobile/src/main/res/drawable/traco.xml")
+        val paths = drawing.all("path").map { it.attr("android:name") }.toSet()
+        assertEquals(3, paths.size)
+        val targets = drawing.all("target")
+        assertEquals(paths, targets.filter { it.attr("android:animation") == "@animator/traco_fill" }
+                .map { it.attr("android:name") }.toSet())
+        assertEquals(paths, targets.filter { it.getElementsByTagName("objectAnimator").length > 0 }
+                .map { it.attr("android:name") }.toSet() - "mark")
+    }
+
+    @Test
+    fun theLogoFinishesDrawingBeforeItFillsAndBeforeTheSplashFades() {
+        val res = "mobile/src/main/res"
+        val drawing = xml("$res/drawable/traco.xml")
+        drawing.all("path").forEach {
+            assertEquals("0", it.attr("android:fillAlpha"))
+            assertEquals("0", it.attr("android:trimPathEnd"))
+            assertTrue(it.attr("android:strokeWidth").toFloat() > 0f)
+        }
+        fun Element.start() = attr("android:startOffset").ifEmpty { "0" }.toInt()
+        fun Element.end() = start() + attr("android:duration").toInt()
+        val lines = drawing.all("objectAnimator").filter { it.attr("android:propertyName") == "trimPathEnd" }
+        assertEquals(3, lines.map { it.start() }.distinct().size)
+        val fill = xml("$res/animator/traco_fill.xml").all("objectAnimator")
+        val duration = xml("$res/values/styles.xml").all("integer")
+                .single { it.attr("name") == "traco_duration" }.textContent.trim().toInt()
+        assertTrue(lines.maxOf { it.end() } <= fill.minOf { it.start() })
+        assertTrue(fill.maxOf { it.end() } <= duration)
+    }
+
+    @Test
     fun theWatchSplashBelowAndroid12ShowsTheIconTheDefaultEntryLaunchesWith() {
         // Wear OS app quality WO-V15: the branded launch must show the launcher icon. Below Android
         // 12 (Wear OS 3) the library draws it into the window background from the theme in values/,
