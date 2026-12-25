@@ -11,15 +11,6 @@
         android:paddingBottom="24dp"
         tools:minHeight="500dp">
 
-        <include
-            android:id="@+id/track_buttons_row"
-            layout="@layout/row_track_buttons"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent" />
-
         <!-- Section header: On-screen buttons -->
         <TextView
             android:id="@+id/on_screen_buttons_caption"
@@ -36,7 +27,7 @@
             android:textSize="11sp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/track_buttons_row" />
+            app:layout_constraintTop_toTopOf="parent" />
 
         <!-- Hint -->
         <TextView
