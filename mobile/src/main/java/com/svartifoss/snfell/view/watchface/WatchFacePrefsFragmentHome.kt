@@ -25,7 +25,6 @@ import androidx.preference.Preference
 import androidx.preference.PreferenceManager
 import androidx.preference.TwoStatePreference
 import androidx.recyclerview.widget.RecyclerView
-import com.google.android.material.button.MaterialButton
 import com.svartifoss.snfell.R
 import com.svartifoss.snfell.view.settings.PhoneTheme
 import com.svartifoss.snfell.common.AppearanceContext
@@ -62,10 +61,9 @@ internal fun WatchFacePrefsFragment.bindHomeThemes(root: View) {
     val host = parentFragment as? WatchFaceFragment
 
     root.findViewById<TextView>(R.id.home_themes_title).setTextColor(palette.textAccent)
-    root.findViewById<MaterialButton>(R.id.home_themes_manage).apply {
-        setTextColor(palette.textAccent)
-        rippleColor = ColorStateList.valueOf(
-                ContextCompat.getColor(requireContext(), R.color.lyra_ripple))
+    root.findViewById<TextView>(R.id.home_themes_manage_label).setTextColor(palette.textAccent)
+    root.findViewById<View>(R.id.home_themes_manage).apply {
+        ViewCompat.setAccessibilityDelegate(this, buttonForScreenReaders)
         setOnClickListener { host?.openThemeLibrary() }
     }
     host?.showLooksIn(
@@ -198,13 +196,15 @@ private fun LinearLayout.addHomeChoice(
     if (description != null) TooltipCompat.setTooltipText(row, description)
     row.contentDescription = listOfNotNull(title, entry, description)
             .filter { it.isNotBlank() }.joinToString(". ")
-    ViewCompat.setAccessibilityDelegate(row, object : AccessibilityDelegateCompat() {
-        override fun onInitializeAccessibilityNodeInfo(host: View, info: AccessibilityNodeInfoCompat) {
-            super.onInitializeAccessibilityNodeInfo(host, info)
-            info.className = Button::class.java.name
-        }
-    })
+    ViewCompat.setAccessibilityDelegate(row, buttonForScreenReaders)
     row.setOnClickListener { onClick() }
+}
+
+private val buttonForScreenReaders = object : AccessibilityDelegateCompat() {
+    override fun onInitializeAccessibilityNodeInfo(host: View, info: AccessibilityNodeInfoCompat) {
+        super.onInitializeAccessibilityNodeInfo(host, info)
+        info.className = Button::class.java.name
+    }
 }
 
 private fun isShown(control: HomeSwitch, pref: Preference): Boolean = when (pref) {

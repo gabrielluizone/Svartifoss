@@ -3606,16 +3606,20 @@ class WatchPreviewView @JvmOverloads constructor(
         if (geometry.round) {
             val edge = geometry.radius
             val reach = edge + shadow.spread
+            // The colours go on past the shadow, see-through. Right at their end some graphics chips
+            // start them over, which drew a dotted arc around the watch.
+            val end = reach * 1.2f
             fillPaint.shader = RadialGradient(
                     geometry.cx,
                     geometry.cy + shadow.offset,
-                    reach,
-                    IntArray(stops.size) { PreviewShadow.colorAt(stops[it]) },
-                    FloatArray(stops.size) { (edge + shadow.spread * stops[it]) / reach },
+                    end,
+                    IntArray(stops.size + 1) { PreviewShadow.colorAt(stops.getOrElse(it) { 1f }) },
+                    FloatArray(stops.size + 1) { index ->
+                        stops.getOrNull(index)?.let { (edge + shadow.spread * it) / end } ?: 1f
+                    },
                     Shader.TileMode.CLAMP
             )
-            // Just inside the gradient's own end, past which some graphics chips start it over.
-            canvas.drawCircle(geometry.cx, geometry.cy + shadow.offset, reach - 1f, fillPaint)
+            canvas.drawCircle(geometry.cx, geometry.cy + shadow.offset, reach, fillPaint)
             fillPaint.shader = null
         } else {
             // Each layer adds what the falloff gains there, from the outside in.

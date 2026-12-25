@@ -33,18 +33,26 @@
             android:textSize="12sp"
             android:textStyle="bold" />
 
-        <com.google.android.material.button.MaterialButton
+        <FrameLayout
             android:id="@+id/home_themes_manage"
-            style="@style/Widget.MaterialComponents.Button.TextButton"
             android:layout_width="wrap_content"
             android:layout_height="48dp"
-            android:fontFamily="@font/google_sans"
-            android:insetTop="0dp"
-            android:insetBottom="0dp"
-            android:letterSpacing="0"
-            android:text="@string/watch_theme_manage"
-            android:textAllCaps="false"
-            android:textSize="14sp" />
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:paddingStart="12dp"
+            android:paddingEnd="12dp">
+
+            <com.svartifoss.snfell.view.CenteredLabel
+                android:id="@+id/home_themes_manage_label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_vertical"
+                android:fontFamily="@font/google_sans"
+                android:includeFontPadding="false"
+                android:text="@string/watch_theme_manage"
+                android:textColor="@color/lyra_accent"
+                android:textSize="14sp" />
+
+        </FrameLayout>
 
     </LinearLayout>
 
