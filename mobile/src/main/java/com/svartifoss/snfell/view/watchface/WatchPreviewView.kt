@@ -137,6 +137,7 @@ import com.svartifoss.snfell.common.resolveAodArtwork
 import com.svartifoss.snfell.common.resolveAlbumArtFilter
 import com.svartifoss.snfell.common.R as commonR
 import kotlin.math.asin
+import kotlin.math.abs
 import kotlin.math.atan2
 import kotlin.math.cos
 import kotlin.math.max
@@ -12059,21 +12060,13 @@ class WatchPreviewView @JvmOverloads constructor(
         if (placement.isRail) return null
         val geometry = previewMiniGeometry(icons.size, cy, radius, dp)
         geometry.glanceRow?.let { return cy - radius + dp(it.top) }
-        val riseScale = placement.riseScale
-        val dx = geometry.totalWidth / 2f - geometry.pillWidth / 2f
-        val outerDx = if (dx != 0f) dx + geometry.pillWidth / 2f else 0f
-        val clamped = outerDx.coerceIn(-radius + 1f, radius - 1f)
-        val referenceDx = (geometry.pillWidth / 2f).coerceIn(0f, radius - 1f)
-        val referenceClearance = radius - sqrt(radius * radius - referenceDx * referenceDx)
-        val outerClearance = radius - sqrt(radius * radius - clamped * clamped)
-        val naturalRise = (outerClearance - referenceClearance).coerceAtLeast(0f) * riseScale
-        val maxCap = if (buttonsCurveStyle == "curved_extreme") 36f else 18f
+        // The first button of the row sits furthest out, so it is the one raised highest.
         val maxRise = if (!geometry.curved) {
             0f
         } else {
-            minOf(naturalRise, dp(maxCap))
-        } + if (geometry.curved && icons.size == 3 &&
-                buttonsCurveStyle != "curved_extreme") dp(4f) else 0f
+            miniRise(geometry.totalWidth / 2f - geometry.pillWidth / 2f, 0, icons.size,
+                    geometry.pillWidth, radius, placement, dp)
+        }
         return geometry.rowBottom - geometry.pillHeight - maxRise
     }
 
@@ -12203,8 +12196,140 @@ class WatchPreviewView @JvmOverloads constructor(
         }
     }
 
-    private fun drawMiniButtons(canvas: Canvas, cx: Float, cy: Float, radius: Float, dp: (Float) -> Float): Boolean {
-        val icons = activeMiniButtonIcons()
+    /** How one mini button is painted: the chosen background style resolved for this face. */
+    private class MiniButtonPaint(
+            val fill: Int,
+            val stroke: Int,
+            val strokeWidth: Float,
+            val corner: Float,
+            val iconTint: Int?,
+            val forceIconTint: Boolean
+    )
+
+    /**
+     * The style's colours are decided by the shared resolver, not by a copy of the watch's `when`
+     * kept in step by hand - which is how this preview came to stroke glow_exp with the un-lifted
+     * tone and pick its icon colour on a naive luminance split where the watch used the WCAG
+     * crossover. "Follow layout" is the one value with no colour of its own, and is where the
+     * per-face neutral skin still applies.
+     */
+    private fun miniButtonPaint(pillHeight: Float, dp: (Float) -> Float): MiniButtonPaint {
+        val neutralSkin = neutralMiniButtonSkin(dp)
+        val buttonSurface = MiniButtonSurfaces.resolve(buttonsBgStyle, miniButtonPalette())
+        val neutral = buttonSurface.followsFaceNeutral
+        return MiniButtonPaint(
+                fill = if (neutral) neutralSkin.fill else buttonSurface.fillArgb,
+                stroke = if (neutral) neutralSkin.stroke else buttonSurface.strokeArgb,
+                strokeWidth = when {
+                    neutral -> neutralSkin.strokeWidth
+                    buttonSurface.strokeArgb == Color.TRANSPARENT -> 0f
+                    else -> dp(buttonSurface.strokeWidthDp)
+                },
+                corner = if (neutral) neutralSkin.corner else pillHeight,
+                iconTint = buttonSurface.iconTintArgb,
+                forceIconTint = buttonSurface.forceIconTint)
+    }
+
+    /** The outline of one mini button in the chosen shape, mirroring MainActivity.applyButtonShape. */
+    private fun drawMiniShape(
+            canvas: Canvas,
+            paint: Paint,
+            rect: RectF,
+            corner: Float,
+            dp: (Float) -> Float
+    ) {
+        val pillH = rect.height()
+        fun corners(tl: Float, tr: Float, br: Float, bl: Float) {
+            val path = Path().apply {
+                addRoundRect(rect, floatArrayOf(tl, tl, tr, tr, br, br, bl, bl), Path.Direction.CW)
+            }
+            canvas.drawPath(path, paint)
+        }
+        fun rounded(r: Float) = canvas.drawRoundRect(rect, r, r, paint)
+        when (buttonsShape) {
+            "square" -> canvas.drawRect(rect, paint)
+            "rounded_square_soft", "rounded_rect_small" -> rounded(dp(8f))
+            "rounded_square_medium", "rounded_rect_medium", "rounded_rect_large" -> rounded(dp(12f))
+            // 15dp, matching MainActivity.applyButtonShape. The two shape tables are written out
+            // by hand on both sides and this was the one value that had drifted.
+            "squircle" -> rounded(dp(15f))
+            "leaf" -> corners(dp(16f), dp(4f), dp(16f), dp(4f))
+            "leaf_reverse" -> corners(dp(4f), dp(16f), dp(4f), dp(16f))
+            "drop" -> corners(0f, 0f, dp(18f), dp(18f))
+            "drop_reverse" -> corners(dp(18f), dp(18f), 0f, 0f)
+            "pebble" -> corners(dp(18f), dp(10f), dp(14f), dp(6f))
+            "arch" -> corners(pillH / 2f, pillH / 2f, dp(4f), dp(4f))
+            "shield" -> corners(dp(4f), dp(4f), dp(18f), dp(18f))
+            "arch_reverse" -> corners(dp(4f), dp(4f), pillH / 2f, pillH / 2f)
+            "shield_reverse" -> corners(dp(18f), dp(18f), dp(4f), dp(4f))
+            "circle" -> rounded(pillH / 2f)
+            else -> rounded(corner)
+        }
+    }
+
+    /** One mini button centred on ([cx], [cy]) and tilted by [rotation] degrees. */
+    private fun drawMiniButton(
+            canvas: Canvas,
+            icon: PreviewActionIcon,
+            cx: Float,
+            cy: Float,
+            rotation: Float,
+            geometry: PreviewMiniGeometry,
+            paint: MiniButtonPaint,
+            dp: (Float) -> Float
+    ) {
+        val rect = RectF(cx - geometry.pillWidth / 2f, cy - geometry.pillHeight / 2f,
+                cx + geometry.pillWidth / 2f, cy + geometry.pillHeight / 2f)
+        val iconSize = geometry.iconSize
+        fillPaint.shader = null
+        strokePaint.shader = null
+        strokePaint.pathEffect = null
+        canvas.save()
+        canvas.rotate(rotation, cx, cy)
+        if (paint.fill != Color.TRANSPARENT) {
+            fillPaint.style = Paint.Style.FILL
+            fillPaint.color = paint.fill
+            drawMiniShape(canvas, fillPaint, rect, paint.corner, dp)
+        }
+        if (paint.strokeWidth > 0f) {
+            strokePaint.style = Paint.Style.STROKE
+            strokePaint.strokeWidth = paint.strokeWidth
+            strokePaint.color = paint.stroke
+            drawMiniShape(canvas, strokePaint, rect, paint.corner, dp)
+        }
+        iconDst.set(cx - iconSize / 2f, cy - iconSize / 2f,
+                cx + iconSize / 2f, cy + iconSize / 2f)
+        bitmapPaint.colorFilter = paint.iconTint?.takeIf {
+            paint.forceIconTint || icon.tintable
+        }?.let {
+            android.graphics.PorterDuffColorFilter(it, android.graphics.PorterDuff.Mode.SRC_IN)
+        }
+        bitmapPaint.alpha = ((screenThemeSpec().iconAlpha.takeIf { it > 0f } ?: 1f) * 255)
+                .toInt().coerceIn(0, 255)
+        canvas.drawBitmap(icon.bitmap, null, iconDst, bitmapPaint)
+        canvas.restore()
+        bitmapPaint.colorFilter = null
+        bitmapPaint.alpha = 255
+    }
+
+    /** The buttons' group opacity as a layer, or null when they are fully opaque. */
+    private fun saveMiniOpacityLayer(canvas: Canvas, cx: Float, cy: Float, radius: Float): Int? =
+            if (buttonsOpacity < 100) {
+                canvas.saveLayerAlpha(
+                        RectF(cx - radius, cy - radius, cx + radius, cy + radius),
+                        (buttonsOpacity * 255 / 100).coerceIn(0, 255))
+            } else {
+                null
+            }
+
+    private fun drawMiniButtons(
+            canvas: Canvas,
+            cx: Float,
+            cy: Float,
+            radius: Float,
+            dp: (Float) -> Float,
+            icons: List<PreviewActionIcon> = activeMiniButtonIcons()
+    ): Boolean {
         if (icons.isEmpty()) {
             return false
         }
@@ -12216,33 +12341,12 @@ class WatchPreviewView @JvmOverloads constructor(
         }
 
         val geometry = previewMiniGeometry(icons.size, cy, radius, dp)
-        val compactBezelRow = geometry.compact
         val pillW = geometry.pillWidth
         val pillH = geometry.pillHeight
         val gap = geometry.gap
-        val iconSize = geometry.iconSize
         val totalWidth = geometry.totalWidth
         val rowBottom = geometry.rowBottom
-
-        val neutralSkin = neutralMiniButtonSkin(dp)
-        // The style's colours are decided by the shared resolver, not by a copy of the watch's
-        // `when` kept in step by hand - which is how this preview came to stroke glow_exp with the
-        // un-lifted tone and pick its icon colour on a naive luminance split where the watch used
-        // the WCAG crossover. "Follow layout" is the one value with no colour of its own, and is
-        // where the per-face neutralSkin still applies.
-        val buttonSurface = MiniButtonSurfaces.resolve(buttonsBgStyle, miniButtonPalette())
-        val pillColor =
-                if (buttonSurface.followsFaceNeutral) neutralSkin.fill else buttonSurface.fillArgb
-        val pillStroke =
-                if (buttonSurface.followsFaceNeutral) neutralSkin.stroke else buttonSurface.strokeArgb
-        val pillStrokeWidth = when {
-            buttonSurface.followsFaceNeutral -> neutralSkin.strokeWidth
-            buttonSurface.strokeArgb == Color.TRANSPARENT -> 0f
-            else -> dp(buttonSurface.strokeWidthDp)
-        }
-        val pillCorner = if (buttonSurface.followsFaceNeutral) neutralSkin.corner else pillH
-        val solidIconTint = buttonSurface.iconTintArgb
-        val forceGroupIconTint = buttonSurface.forceIconTint
+        val paint = miniButtonPaint(pillH, dp)
 
         val placement = MiniButtonPlacement.fromPreference(buttonsCurveStyle)
         val curveFraction = if (deviceRound == false || !placement.followsCurve) {
@@ -12250,134 +12354,17 @@ class WatchPreviewView @JvmOverloads constructor(
         } else {
             placement.tiltFraction
         }
-
-        fillPaint.shader = null
-        strokePaint.shader = null
-        strokePaint.pathEffect = null
-
-        val drawShape = { paint: Paint, cxVal: Float, cyVal: Float ->
-            val rect = RectF(cxVal - pillW / 2f, cyVal - pillH / 2f, cxVal + pillW / 2f, cyVal + pillH / 2f)
-            when (buttonsShape) {
-                "square" -> {
-                    canvas.drawRect(rect, paint)
-                }
-                "rounded_square_soft", "rounded_rect_small" -> {
-                    val r = dp(8f)
-                    canvas.drawRoundRect(rect, r, r, paint)
-                }
-                "rounded_square_medium", "rounded_rect_medium", "rounded_rect_large" -> {
-                    val r = dp(12f)
-                    canvas.drawRoundRect(rect, r, r, paint)
-                }
-                "squircle" -> {
-                    // 15dp, matching MainActivity.applyButtonShape. The two shape tables are
-                    // written out by hand on both sides and this was the one value that had drifted.
-                    val r = dp(15f)
-                    canvas.drawRoundRect(rect, r, r, paint)
-                }
-                "leaf" -> {
-                    val tl = dp(16f)
-                    val tr = dp(4f)
-                    val br = dp(16f)
-                    val bl = dp(4f)
-                    val path = Path().apply {
-                        addRoundRect(rect, floatArrayOf(tl, tl, tr, tr, br, br, bl, bl), Path.Direction.CW)
-                    }
-                    canvas.drawPath(path, paint)
-                }
-                "leaf_reverse" -> {
-                    val large = dp(16f)
-                    val small = dp(4f)
-                    val path = Path().apply {
-                        addRoundRect(rect, floatArrayOf(small, small, large, large,
-                                small, small, large, large), Path.Direction.CW)
-                    }
-                    canvas.drawPath(path, paint)
-                }
-                "drop" -> {
-                    val c = dp(18f)
-                    val path = Path().apply {
-                        addRoundRect(rect, floatArrayOf(0f, 0f, 0f, 0f, c, c, c, c), Path.Direction.CW)
-                    }
-                    canvas.drawPath(path, paint)
-                }
-                "drop_reverse" -> {
-                    val c = dp(18f)
-                    val path = Path().apply {
-                        addRoundRect(rect, floatArrayOf(c, c, c, c, 0f, 0f, 0f, 0f),
-                                Path.Direction.CW)
-                    }
-                    canvas.drawPath(path, paint)
-                }
-                "pebble" -> {
-                    val path = Path().apply {
-                        addRoundRect(rect, floatArrayOf(dp(18f), dp(18f), dp(10f), dp(10f),
-                                dp(14f), dp(14f), dp(6f), dp(6f)), Path.Direction.CW)
-                    }
-                    canvas.drawPath(path, paint)
-                }
-                "arch" -> {
-                    val crown = pillH / 2f
-                    val base = dp(4f)
-                    val path = Path().apply {
-                        addRoundRect(rect, floatArrayOf(crown, crown, crown, crown,
-                                base, base, base, base), Path.Direction.CW)
-                    }
-                    canvas.drawPath(path, paint)
-                }
-                "shield" -> {
-                    val top = dp(4f)
-                    val bottom = dp(18f)
-                    val path = Path().apply {
-                        addRoundRect(rect, floatArrayOf(top, top, top, top,
-                                bottom, bottom, bottom, bottom), Path.Direction.CW)
-                    }
-                    canvas.drawPath(path, paint)
-                }
-                "arch_reverse" -> {
-                    val crown = pillH / 2f
-                    val base = dp(4f)
-                    val path = Path().apply {
-                        addRoundRect(rect, floatArrayOf(base, base, base, base,
-                                crown, crown, crown, crown), Path.Direction.CW)
-                    }
-                    canvas.drawPath(path, paint)
-                }
-                "shield_reverse" -> {
-                    val top = dp(18f)
-                    val bottom = dp(4f)
-                    val path = Path().apply {
-                        addRoundRect(rect, floatArrayOf(top, top, top, top,
-                                bottom, bottom, bottom, bottom), Path.Direction.CW)
-                    }
-                    canvas.drawPath(path, paint)
-                }
-                "circle" -> {
-                    val r = pillH / 2f
-                    canvas.drawRoundRect(rect, r, r, paint)
-                }
-                else -> {
-                    canvas.drawRoundRect(rect, pillCorner, pillCorner, paint)
-                }
+        // The side buttons of a curved bottom row rise along the bezel; the watch takes the highest
+        // of them as the row's own top when it decides how far "spread" can push the ends out.
+        val rises = FloatArray(icons.size)
+        if (curveFraction != null && !placement.isRail && geometry.glanceRow == null) {
+            for (i in icons.indices) {
+                val dx = -totalWidth / 2f + pillW / 2f + i * (pillW + gap)
+                rises[i] = miniRise(dx, i, icons.size, pillW, radius, placement, dp)
             }
         }
-
-        val riseScale = when (buttonsCurveStyle) {
-            "curved_extreme" -> 1.0f
-            "curved" -> 1.2f
-            "curved_medium" -> 1.0f
-            "curved_soft" -> 0.8f
-            "curved_gentle" -> 0.6f
-            else -> 1.0f
-        }
-        val opacityLayer = if (buttonsOpacity < 100) {
-            canvas.saveLayerAlpha(
-                    RectF(cx - radius, cy - radius, cx + radius, cy + radius),
-                    (buttonsOpacity * 255 / 100).coerceIn(0, 255)
-            )
-        } else {
-            null
-        }
+        val maxRise = rises.maxOrNull() ?: 0f
+        val opacityLayer = saveMiniOpacityLayer(canvas, cx, cy, radius)
 
         for ((i, icon) in icons.withIndex()) {
             var pillCx = cx - totalWidth / 2f + pillW / 2f + i * (pillW + gap)
@@ -12426,9 +12413,12 @@ class WatchPreviewView @JvmOverloads constructor(
                         (halfExtent - dp(6f) - pillW / 2f)
             } else if (placement.axis == MiniButtonPlacement.Axis.BOTTOM_ROW_SPREAD &&
                     icons.size >= 2 && (i == 0 || i == icons.lastIndex)) {
-                // Reach is the chord at the row's depth, not half the screen - see
-                // MainActivity.spreadOffsetsFor.
-                val dyFromCenter = kotlin.math.abs(pillCy - cy).coerceAtMost(radius - 1f)
+                // Reach is the chord at the highest point the row reaches, as on the watch - see
+                // MainActivity.spreadOffsetsFor. The row there is the pill plus the padding that
+                // holds the raised ones, so its middle sits above the lowest pill's.
+                val rowPadding = if (curveFraction != null) maxRise + dp(4f) else 0f
+                val rowCenterY = rowBottom - (pillH + rowPadding) / 2f - maxRise
+                val dyFromCenter = kotlin.math.abs(rowCenterY - cy).coerceAtMost(radius - 1f)
                 val halfChord = if (deviceRound == false) {
                     radius
                 } else {
@@ -12441,58 +12431,20 @@ class WatchPreviewView @JvmOverloads constructor(
             }
 
             if (glancePosition == null && curveFraction != null && !placement.isRail) {
-                val dx = pillCx - cx
+                // The watch measures the clearance and the tangent where the row laid the button
+                // out, before any spread offset.
+                val dx = -totalWidth / 2f + pillW / 2f + i * (pillW + gap)
+                pillCy -= rises[i]
                 val clamped = dx.coerceIn(-radius + 1f, radius - 1f)
-                // Wear calculates clearance from the outer edge of a side pill, not only its
-                // centre. Mirroring that here prevents side buttons from drifting lower/clipping.
-                val outerDx = if (dx != 0f) {
-                    dx + (if (dx > 0f) 1f else -1f) * pillW / 2f
-                } else {
-                    clamped
-                }.coerceIn(-radius + 1f, radius - 1f)
-                val referenceDx = (pillW / 2f).coerceIn(0f, radius - 1f)
-                val referenceClearance = radius - sqrt(radius * radius - referenceDx * referenceDx)
-                val outerClearance = radius - sqrt(radius * radius - outerDx * outerDx)
-                val naturalRise = (outerClearance - referenceClearance)
-                        .coerceAtLeast(0f) * riseScale
-                val baseRise = minOf(naturalRise, dp(placement.maxRiseDp))
-                val isOuterOfThree = icons.size == 3 && (i == 0 || i == icons.lastIndex)
-                pillCy -= baseRise + if (isOuterOfThree &&
-                        placement != MiniButtonPlacement.CURVED_EXTREME) dp(4f) else 0f
                 val tangentRotation = curveFraction *
                         -Math.toDegrees(asin((clamped / radius).toDouble())).toFloat()
                 val maxRotation = placement.maxRotationDegrees
                 rotation = tangentRotation.coerceIn(-maxRotation, maxRotation)
             }
 
-            canvas.save()
-            canvas.rotate(rotation, pillCx, pillCy)
-            if (pillColor != Color.TRANSPARENT) {
-                fillPaint.style = Paint.Style.FILL
-                fillPaint.color = pillColor
-                drawShape(fillPaint, pillCx, pillCy)
-            }
-            if (pillStrokeWidth > 0f) {
-                strokePaint.style = Paint.Style.STROKE
-                strokePaint.strokeWidth = pillStrokeWidth
-                strokePaint.color = pillStroke
-                drawShape(strokePaint, pillCx, pillCy)
-            }
-            iconDst.set(pillCx - iconSize / 2f, pillCy - iconSize / 2f,
-                    pillCx + iconSize / 2f, pillCy + iconSize / 2f)
-            bitmapPaint.colorFilter = solidIconTint?.takeIf {
-                forceGroupIconTint || icon.tintable
-            }?.let {
-                android.graphics.PorterDuffColorFilter(it, android.graphics.PorterDuff.Mode.SRC_IN)
-            }
-            bitmapPaint.alpha = ((screenThemeSpec().iconAlpha.takeIf { it > 0f } ?: 1f) * 255)
-                    .toInt().coerceIn(0, 255)
-            canvas.drawBitmap(icon.bitmap, null, iconDst, bitmapPaint)
-            canvas.restore()
+            drawMiniButton(canvas, icon, pillCx, pillCy, rotation, geometry, paint, dp)
         }
         opacityLayer?.let(canvas::restoreToCount)
-        bitmapPaint.colorFilter = null
-        bitmapPaint.alpha = 255
         return true
     }
 
@@ -12751,6 +12703,38 @@ class WatchPreviewView @JvmOverloads constructor(
     private fun drawExpressive(
             canvas: Canvas,
             cx: Float,
+    /**
+     * How far a button [dx] from the row's middle is raised along the bezel, as the watch raises it:
+     * only the extra clearance its outer edge needs, capped, plus 4dp on the outer pair of three.
+     */
+    private fun miniRise(
+            dx: Float,
+            index: Int,
+            count: Int,
+            pillW: Float,
+            radius: Float,
+            placement: MiniButtonPlacement,
+            dp: (Float) -> Float
+    ): Float {
+        val clamped = dx.coerceIn(-radius + 1f, radius - 1f)
+        // Wear calculates clearance from the outer edge of a side pill, not only its centre.
+        // Mirroring that here prevents side buttons from drifting lower/clipping.
+        val outerDx = if (dx != 0f) {
+            dx + (if (dx > 0f) 1f else -1f) * pillW / 2f
+        } else {
+            clamped
+        }.coerceIn(-radius + 1f, radius - 1f)
+        val referenceDx = (pillW / 2f).coerceIn(0f, radius - 1f)
+        val referenceClearance = radius - sqrt(radius * radius - referenceDx * referenceDx)
+        val outerClearance = radius - sqrt(radius * radius - outerDx * outerDx)
+        val naturalRise = (outerClearance - referenceClearance)
+                .coerceAtLeast(0f) * placement.riseScale
+        val baseRise = minOf(naturalRise, dp(placement.maxRiseDp))
+        val isOuterOfThree = count == 3 && (index == 0 || index == count - 1)
+        return baseRise + if (isOuterOfThree &&
+                placement != MiniButtonPlacement.CURVED_EXTREME) dp(4f) else 0f
+    }
+
             cy: Float,
             radius: Float,
             screenBounds: RectF,
