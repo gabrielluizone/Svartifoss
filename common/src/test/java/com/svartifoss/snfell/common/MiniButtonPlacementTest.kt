@@ -90,6 +90,29 @@ class MiniButtonPlacementTest {
         assertTrue(MiniButtonPlacement.ARC.riseScale > 0f)
     }
 
+    /**
+     * The five curve choices have to draw five different rows. With one ceiling on the tilt, a
+     * three-button row's steep tangent put Soft, Medium and Curved on the same angle.
+     */
+    @Test
+    fun eachCurveChoiceTiltsItsOwnAmount() {
+        // The tangent at the outer button of a three-button row: about 37 degrees on a 192dp watch,
+        // 30 on a 233dp one, and 19 for the pair of a two-button row.
+        for (tangent in listOf(37.2f, 29.9f, 18.8f)) {
+            val tilts = listOf(
+                    MiniButtonPlacement.ARC,
+                    MiniButtonPlacement.CURVED_GENTLE,
+                    MiniButtonPlacement.CURVED_SOFT,
+                    MiniButtonPlacement.CURVED_MEDIUM,
+                    MiniButtonPlacement.CURVED,
+                    MiniButtonPlacement.CURVED_EXTREME)
+                    .map { minOf(tangent * it.tiltFraction, it.maxRotationDegrees) }
+            for (i in 1 until tilts.size) {
+                assertTrue("tangent $tangent: $tilts", tilts[i] > tilts[i - 1] + 3f)
+            }
+        }
+    }
+
     @Test
     fun splitPutsOneOnTheLeftAndTheRestOnTheRight() {
         // An even split would put two pills on the left of a three-button row, which reads as a

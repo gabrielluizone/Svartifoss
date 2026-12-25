@@ -79,9 +79,15 @@ enum class MiniButtonPlacement(
     val followsCurve: Boolean
         get() = this != FLAT
 
-    /** Degrees a pill's tilt is clamped to, so a steep tangent near the bezel cannot spin it. */
+    /**
+     * Degrees a pill's tilt is clamped to, so a steep tangent near the bezel cannot spin it.
+     *
+     * The ceiling is the same fraction of 30 degrees as the tilt is of the tangent. It was a flat 15,
+     * and on a three-button row the tangent is so steep that Soft, Medium and Curved all reached it
+     * and drew the same row on a watch and in its miniature.
+     */
     val maxRotationDegrees: Float
-        get() = if (this == CURVED_EXTREME) 35f else 15f
+        get() = if (this == CURVED_EXTREME) 35f else CEILING_DEGREES * tiltFraction
 
     /** Ceiling, in dp, on how far a side pill is raised. Without it the circle equation lifts the
      *  outer pills back over the player's own controls on a compact row. */
@@ -108,6 +114,9 @@ enum class MiniButtonPlacement(
          * resolves them.
          */
         fun isHostedByFace(face: String?): Boolean = face?.trim() in HOSTING_FACES
+
+        /** The tilt ceiling of a fully tangent curve; see [maxRotationDegrees]. */
+        private const val CEILING_DEGREES = 30f
 
         private val HOSTING_FACES = setOf("chat")
 
