@@ -49,4 +49,9 @@ object SeekGlyphs {
     @DrawableRes
     fun forOffset(seconds: Int): Int? =
             if (seconds < 0) back(-seconds) else forward(seconds)
+
+    /** What a button that jumps by any amount shows: the arrow, or two plain ones without a number. */
+    @DrawableRes
+    fun forAction(seconds: Int): Int = forOffset(seconds)
+            ?: if (seconds < 0) R.drawable.action_rewind else R.drawable.action_fast_forward
 }

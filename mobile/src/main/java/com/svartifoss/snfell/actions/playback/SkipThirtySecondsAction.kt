@@ -8,6 +8,7 @@ import com.svartifoss.snfell.R
 import com.svartifoss.snfell.actions.ActionHandler
 import com.svartifoss.snfell.actions.PhoneAction
 import com.svartifoss.snfell.actions.SelectableAction
+import com.svartifoss.snfell.common.SeekGlyphs
 import com.svartifoss.snfell.music.MusicService
 import com.svartifoss.snfell.view.actionconfigs.ActionConfigFragment
 import com.svartifoss.snfell.view.actionconfigs.SkipSecondsConfigFragment
@@ -27,15 +28,12 @@ class SkipThirtySecondsAction : SelectableAction {
 
     override fun retrieveTitle(): String = context.getString(R.string.action_skip_seconds, secondsToSkip)
     override val defaultIcon: Drawable
-        get() = AppCompatResources.getDrawable(context, iconResForSeconds(secondsToSkip))!!
+        get() = AppCompatResources.getDrawable(context, defaultIconRes)!!
 
-    /** Dedicated 5s/10s glyphs when the amount matches exactly; the generic skip glyph otherwise.
-     *  A "5" icon on a 15s skip would misread, so only exact matches swap. */
-    private fun iconResForSeconds(seconds: Int): Int = when (seconds) {
-        5 -> com.svartifoss.snfell.common.R.drawable.action_forward_5
-        10 -> com.svartifoss.snfell.common.R.drawable.action_forward_10
-        else -> com.svartifoss.snfell.common.R.drawable.action_skip_30_seconds
-    }
+    /** Declared because it varies by the amount, and the watch would draw a 30 for every one. */
+    override val defaultIconRes: Int
+        get() = SeekGlyphs.forAction(secondsToSkip)
+
     override val configFragment: Class<out ActionConfigFragment<out PhoneAction>>
         get() = SkipSecondsConfigFragment::class.java
 

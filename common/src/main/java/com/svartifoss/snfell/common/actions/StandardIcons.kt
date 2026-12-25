@@ -15,8 +15,8 @@ object StandardIcons {
             StandardActions.ACTION_OPEN_MENU to com.svartifoss.snfell.common.R.drawable.action_open_menu,
             StandardActions.ACTION_OPEN_QUICK_ACTIONS_PANEL to
                     com.svartifoss.snfell.common.R.drawable.action_open_quick_panel,
-            StandardActions.ACTION_SKIP_30_SECONDS to com.svartifoss.snfell.common.R.drawable.action_skip_30_seconds,
-            StandardActions.ACTION_REVERSE_30_SECONDS to com.svartifoss.snfell.common.R.drawable.action_reverse_30_seconds,
+            StandardActions.ACTION_SKIP_30_SECONDS to com.svartifoss.snfell.common.R.drawable.action_forward_30,
+            StandardActions.ACTION_REVERSE_30_SECONDS to com.svartifoss.snfell.common.R.drawable.action_replay_30,
             StandardActions.ACTION_PLAY_PAUSE to com.svartifoss.snfell.common.R.drawable.action_play_pause,
             StandardActions.ACTION_STOP to com.svartifoss.snfell.common.R.drawable.action_stop,
             StandardActions.ACTION_RESTART to com.svartifoss.snfell.common.R.drawable.action_restart,

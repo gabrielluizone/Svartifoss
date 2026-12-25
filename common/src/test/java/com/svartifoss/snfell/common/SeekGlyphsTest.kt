@@ -1,6 +1,9 @@
 package com.svartifoss.snfell.common
 
+import com.svartifoss.snfell.common.actions.StandardActions
+import com.svartifoss.snfell.common.actions.StandardIcons
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
@@ -44,6 +47,23 @@ class SeekGlyphsTest {
         assertEquals(15, SeekGlyphs.nearest(20))
         assertEquals(30, SeekGlyphs.nearest(45))
         assertEquals(30, SeekGlyphs.nearest(90))
+    }
+
+    /** The watch keeps one icon per action, the 30, and is sent every other one. */
+    @Test
+    fun `an action that jumps never shows another amount`() {
+        assertTrue(StandardIcons.canUseLocalIcon(
+                StandardActions.ACTION_SKIP_30_SECONDS, SeekGlyphs.forAction(30)))
+        assertTrue(StandardIcons.canUseLocalIcon(
+                StandardActions.ACTION_REVERSE_30_SECONDS, SeekGlyphs.forAction(-30)))
+        listOf(5, 10, 15, 20, 45, 60).forEach { seconds ->
+            assertFalse("$seconds", StandardIcons.canUseLocalIcon(
+                    StandardActions.ACTION_SKIP_30_SECONDS, SeekGlyphs.forAction(seconds)))
+            assertFalse("-$seconds", StandardIcons.canUseLocalIcon(
+                    StandardActions.ACTION_REVERSE_30_SECONDS, SeekGlyphs.forAction(-seconds)))
+        }
+        assertEquals(R.drawable.action_fast_forward, SeekGlyphs.forAction(20))
+        assertEquals(R.drawable.action_rewind, SeekGlyphs.forAction(-20))
     }
 
     @Test

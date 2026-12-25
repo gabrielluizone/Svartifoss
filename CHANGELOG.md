@@ -75,6 +75,7 @@
 - **The watch menu stays on the list you opened.** The queue took the place of a library page or a search result when the song changed, and the menu could open again by itself after you closed it.
 - **Sending an update to the watch again works.** If the first one was still waiting for you to confirm it on the watch, the second could delete the file that had just arrived.
 - **The music controls start safely on a busy phone.** Their notification comes first now. When the phone took too long to get to it, Android closed the app.
+- **Buttons that jump 5, 10 or 15 seconds show their own amount on the watch.** They all showed 30.
 
 ## 4.4.4 — KitKat Edition
 

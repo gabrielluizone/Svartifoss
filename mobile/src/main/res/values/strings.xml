@@ -171,8 +171,8 @@
     <string name="action_settings">Settings</string>
     <string name="action_pause">Pause</string>
     <string name="action_play">Play</string>
-    <string name="action_skip_prev">Skip prev</string>
-    <string name="action_skip_next">Skip next</string>
+    <string name="action_skip_prev">Previous track</string>
+    <string name="action_skip_next">Next track</string>
     <string name="action_play_pause">Play / Pause</string>
     <string name="action_stop">Stop</string>
     <string name="action_restart">Restart track</string>
@@ -182,8 +182,8 @@
     <string name="action_seek_to_percent">Jump to %1$d%%</string>
     <string name="action_mute">Mute / Unmute</string>
     <string name="action_set_volume_percent">Set volume to %1$d%%</string>
-    <string name="action_skip_seconds">Skip %1$d seconds</string>
-    <string name="action_reverse_seconds">Reverse for %1$d seconds</string>
+    <string name="action_skip_seconds">Forward %1$d seconds</string>
+    <string name="action_reverse_seconds">Back %1$d seconds</string>
     <string name="action_like">Like</string>
     <string name="action_shuffle">Shuffle</string>
     <string name="action_repeat">Repeat</string>
