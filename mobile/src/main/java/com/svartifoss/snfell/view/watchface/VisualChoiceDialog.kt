@@ -12,6 +12,7 @@ import android.graphics.drawable.RippleDrawable
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.Button
 import android.widget.ImageView
 import android.widget.RadioButton
 import android.widget.TextView
@@ -41,7 +42,7 @@ import kotlin.math.roundToInt
  * highlighted value on it; a swipe moves to the values beside it. Below, every value at once, each
  * cell showing only the thing being chosen ([VisualChoiceCatalog.element]) - a mini button shape is
  * one button, a queue style one row - so it can be read, and is then seen in place above. A tap
- * only highlights; "Use this" at the top is what writes, so looking around costs nothing, and Back
+ * only highlights; "Use this" at the bottom is what writes, so looking around costs nothing, and Back
  * leaves everything as it was. On a built-in theme the caller may also show "Restore default", to
  * put the setting back as that layout ships.
  *
@@ -112,8 +113,9 @@ internal object VisualChoiceDialog {
         root.findViewById<View>(R.id.choice_back).setOnClickListener { dialog.dismiss() }
         val picker = Picker(root, key, labels, values.map(CharSequence::toString), selected,
                 pictures, live, ringColor, companions, pictureValue)
-        // In the accent on screen, like the ring round the highlighted cell.
-        root.findViewById<TextView>(R.id.choice_use).setTextColor(ringColor)
+        // Both actions are containers round their labels, so they are said to be buttons.
+        asButton(root.findViewById(R.id.choice_use))
+        asButton(root.findViewById(R.id.choice_restore))
         root.findViewById<View>(R.id.choice_use).setOnClickListener {
             val value = picker.highlighted
             dialog.dismiss()
@@ -123,6 +125,17 @@ internal object VisualChoiceDialog {
         dialog.show()
         return dialog
     }
+
+    private fun asButton(view: View) = ViewCompat.setAccessibilityDelegate(
+            view, object : AccessibilityDelegateCompat() {
+                override fun onInitializeAccessibilityNodeInfo(
+                        host: View,
+                        info: AccessibilityNodeInfoCompat
+                ) {
+                    super.onInitializeAccessibilityNodeInfo(host, info)
+                    info.className = Button::class.java.name
+                }
+            })
 
     /** One open picker: which value is highlighted, and the two views that show it. */
     private class Picker(

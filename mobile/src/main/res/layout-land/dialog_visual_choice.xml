@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- The full-screen picture picker: the watch large, with the highlighted value and its neighbours
-     to swipe to; its name; every value below as a cell; and at the top the action that writes.
+     to swipe to; its name; every value below as a cell; and at the bottom the action that writes.
      layout-land puts the watch beside the cells. See VisualChoiceDialog. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
@@ -16,7 +16,7 @@
         android:gravity="center_vertical"
         android:orientation="horizontal"
         android:paddingStart="4dp"
-        android:paddingEnd="4dp">
+        android:paddingEnd="16dp">
 
         <ImageButton
             android:id="@+id/choice_back"
@@ -41,22 +41,6 @@
             android:textSize="18sp"
             android:textStyle="bold"
             tools:text="Mini buttons shape" />
-
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/choice_use"
-            style="@style/Widget.MaterialComponents.Button.TextButton"
-            android:layout_width="wrap_content"
-            android:layout_height="48dp"
-            android:layout_marginStart="4dp"
-            android:insetTop="0dp"
-            android:insetBottom="0dp"
-            android:minWidth="48dp"
-            android:fontFamily="@font/google_sans"
-            android:letterSpacing="0"
-            android:text="@string/visual_choice_use"
-            android:textAllCaps="false"
-            android:textSize="16sp"
-            android:textStyle="bold" />
 
     </LinearLayout>
 
@@ -109,26 +93,6 @@
                 android:textSize="13sp"
                 tools:text="7 of 22" />
 
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/choice_restore"
-                style="@style/Widget.MaterialComponents.Button.TextButton"
-                android:layout_width="wrap_content"
-                android:layout_height="40dp"
-                android:layout_gravity="center_horizontal"
-                android:insetTop="0dp"
-                android:insetBottom="0dp"
-                android:fontFamily="@font/google_sans"
-                android:letterSpacing="0"
-                android:text="@string/visual_choice_restore"
-                android:textAllCaps="false"
-                android:textColor="@color/lyra_text_secondary"
-                android:textSize="14sp"
-                android:visibility="gone"
-                app:icon="@drawable/ic_history"
-                app:iconGravity="textStart"
-                app:iconSize="18dp"
-                app:iconTint="@color/lyra_text_secondary" />
-
         </LinearLayout>
 
         <androidx.recyclerview.widget.RecyclerView
@@ -141,6 +105,82 @@
             android:paddingEnd="12dp"
             android:paddingBottom="4dp"
             android:scrollbars="vertical" />
+
+    </LinearLayout>
+
+    <!-- The actions sit at the bottom, under the thumb. Each is a container round a CenteredLabel,
+         which centres the letters and not their line box, so the pressed area is not off them. -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="12dp"
+        android:paddingTop="8dp"
+        android:paddingEnd="16dp"
+        android:paddingBottom="12dp">
+
+        <LinearLayout
+            android:id="@+id/choice_restore"
+            android:layout_width="wrap_content"
+            android:layout_height="44dp"
+            android:background="@drawable/bg_picker_action_quiet"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="12dp"
+            android:paddingEnd="12dp"
+            android:visibility="gone">
+
+            <ImageView
+                android:layout_width="18dp"
+                android:layout_height="18dp"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_history"
+                android:tint="@color/lyra_text_secondary"
+                tools:ignore="UseAppTint" />
+
+            <com.svartifoss.snfell.view.CenteredLabel
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:fontFamily="@font/google_sans"
+                android:maxLines="1"
+                android:text="@string/visual_choice_restore"
+                android:textColor="@color/lyra_text_secondary"
+                android:textSize="14sp" />
+
+        </LinearLayout>
+
+        <Space
+            android:layout_width="0dp"
+            android:layout_height="1dp"
+            android:layout_weight="1" />
+
+        <FrameLayout
+            android:id="@+id/choice_use"
+            android:layout_width="wrap_content"
+            android:layout_height="44dp"
+            android:background="@drawable/bg_picker_action"
+            android:clickable="true"
+            android:focusable="true"
+            android:minWidth="112dp"
+            android:paddingStart="20dp"
+            android:paddingEnd="20dp">
+
+            <com.svartifoss.snfell.view.CenteredLabel
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:fontFamily="@font/google_sans"
+                android:maxLines="1"
+                android:text="@string/visual_choice_use"
+                android:textColor="@color/lyra_on_surface"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+        </FrameLayout>
 
     </LinearLayout>
 

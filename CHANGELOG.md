@@ -66,6 +66,7 @@
 - **The mini-button curves look different from each other.** With three buttons, Soft, Medium and Curved drew the same row on the watch. Each now tilts its buttons its own amount.
 - **The preview shows the Spread mini buttons.** The phone drew the buttons close together while the watch spread them apart.
 - **A song cover can no longer close the phone app.** In the Watch tab, a cover of exactly the preview's size could be freed while the mini player was still showing it.
+- **A black cover no longer turns the player lilac.** Album palette and Soft album color took their main color from the black, which has a trace of blue nobody sees. Black, white and gray covers now give the real color on them, such as the beige of *1000 Forms of Fear*.
 - **Restoring a backup works again.** A file kept by one of the app's libraries went into the backup and made the restore refuse the whole file. Backups you already have can be restored.
 - **Settings no longer flashes “No watch connected”.** The notice showed for a moment at every opening, even with the watch connected.
 - **Descriptions and chosen values are shown in full.** Long ones ended in “…” in the settings and in the Watch tab. The descriptions are also shorter and plainer now.
