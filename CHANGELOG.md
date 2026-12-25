@@ -65,6 +65,7 @@
 
 - **The mini-button curves look different from each other.** With three buttons, Soft, Medium and Curved drew the same row on the watch. Each now tilts its buttons its own amount.
 - **The preview shows the Spread mini buttons.** The phone drew the buttons close together while the watch spread them apart.
+- **One cover, one set of colors in the previews.** Choosing a style could show the large watch in one color and the small pictures in another.
 - **A song cover can no longer close the phone app.** In the Watch tab, a cover of exactly the preview's size could be freed while the mini player was still showing it.
 - **A black cover no longer turns the player lilac.** Album palette and Soft album color took their main color from the black, which has a trace of blue nobody sees. Black, white and gray covers now give the real color on them, such as the beige of *1000 Forms of Fear*.
 - **List rows follow the curve of the watch all the way out.** In the queue, the menu and the quick panel, a row stopped shrinking near the edge and slid on at that size. Now it shrinks and fades until it leaves the screen.

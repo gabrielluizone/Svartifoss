@@ -625,6 +625,9 @@ class WatchPreviewView @JvmOverloads constructor(
      */
     private var liveMaterialSeed: Int? = null
     private var liveMaterialSeedFor: Bitmap? = null
+
+    /** The side, in pixels, of the cover the connected watch is sent; 0 while no watch has said. */
+    private var watchCoverSidePx = 0
     /** Per-element typography, mirroring what the watch resolves through WatchTypography. */
     private var titleTypographySpec = WatchTypography.IDENTITY_TEXT
     private var clockTypographySpec = WatchTypography.IDENTITY_TEXT
@@ -1514,6 +1517,7 @@ class WatchPreviewView @JvmOverloads constructor(
             deviceWidthDp = WATCH_DP
             deviceHeightDp = WATCH_DP
         }
+        useWatchCoverSide(min(displayWidthPx, displayHeightPx).coerceAtLeast(0))
         invalidate()
     }
 
@@ -1914,10 +1918,10 @@ class WatchPreviewView @JvmOverloads constructor(
         // otherwise not show until the track changed - the preview would keep reporting the colour
         // the previous source picked, which is exactly the setting the user is watching.
         if (!usesSyntheticGalleryMedia() && albumAccentSource != liveAccentSource) {
-            extractLiveAccent(liveArt ?: nowPlayingSource)
+            extractLiveAccent()
         } else if (!usesSyntheticGalleryMedia()) {
             // Switching to Material You on the same cover needs the seed nobody extracted yet.
-            updateLiveMaterialSeed(liveArt ?: nowPlayingSource)
+            updateLiveMaterialSeed()
         }
         invalidate()
     }
@@ -1934,31 +1938,54 @@ class WatchPreviewView @JvmOverloads constructor(
     private fun seedSourceIsBalanced(): Boolean =
             AlbumAccentSource.fromPreference(albumAccentSource) == AlbumAccentSource.BALANCED
 
-    private fun updateLiveMaterialSeed(art: Bitmap?) {
-        if (art == null) {
+    private fun updateLiveMaterialSeed() {
+        if (nowPlayingSource == null) {
             liveMaterialSeed = null
             liveMaterialSeedFor = null
             return
         }
-        if (!materialSeedWanted()) return
-        readLiveMaterialSeed(art)
+        if (materialSeedWanted()) readLiveMaterialSeed()
     }
 
-    /** Reads the seed from [art] unless the current track's has been read already. */
-    private fun readLiveMaterialSeed(art: Bitmap): Int? {
-        val track = nowPlayingSource ?: art
+    /** Reads the current track's seed, unless it has been read already. */
+    private fun readLiveMaterialSeed(): Int? {
+        val track = nowPlayingSource ?: return null
         if (track !== liveMaterialSeedFor || liveMaterialSeed == null) {
             liveMaterialSeedFor = track
-            liveMaterialSeed = AlbumSeedExtraction.seedOf(art)
+            liveMaterialSeed = readColors(AlbumSeedExtraction::seedOf)
         }
         return liveMaterialSeed
+    }
+
+    /**
+     * Runs [read] on the picture the album colours come from: the cover at the size the watch is
+     * sent it, whatever size this view is drawn at. Read from the drawn crop, a small picture, a
+     * large preview and a view not yet measured each read other pixels, and one cover came out
+     * olive in one and lavender in the next. Null without a cover.
+     */
+    private fun <T> readColors(read: (Bitmap) -> T): T? {
+        val source = nowPlayingSource ?: return null
+        val side = watchCoverSidePx
+        val picture = if (side > 0) centerCrop(source, side) else source
+        return try {
+            read(picture)
+        } finally {
+            if (picture !== source) picture.recycle()
+        }
+    }
+
+    private fun useWatchCoverSide(side: Int) {
+        if (side == watchCoverSidePx) return
+        watchCoverSidePx = side
+        liveMaterialSeedFor = null
+        if (nowPlayingSource != null) extractLiveAccent()
     }
 
     /** The seed the Material You treatment reads; null for the sample media, which seeds from
      *  [rawAlbumAccent] the way the watch does when no seed was extracted. */
     private fun rawMaterialSeed(): Int? =
             if (usesSyntheticGalleryMedia() || liveAccent == null || !seedSourceIsBalanced()) null
-            else liveMaterialSeed?.takeIf { liveMaterialSeedFor === (nowPlayingSource ?: liveArt) }
+            else liveMaterialSeed?.takeIf { liveMaterialSeedFor === nowPlayingSource }
 
     /**
      * The live cover's Material seed for the treatment picker, read now if nothing needed it
@@ -1967,8 +1994,7 @@ class WatchPreviewView @JvmOverloads constructor(
      */
     fun currentMaterialSeed(): Int? {
         if (usesSyntheticGalleryMedia() || liveAccent == null || !seedSourceIsBalanced()) return null
-        val art = liveArt ?: nowPlayingSource ?: return null
-        return readLiveMaterialSeed(art)
+        return readLiveMaterialSeed()
     }
 
     /**
@@ -1998,9 +2024,7 @@ class WatchPreviewView @JvmOverloads constructor(
         if (art !== nowPlayingSource) {
             nowPlayingSource = art
             rebuildLiveArt()
-            // Prefer the already center-cropped/small liveArt when the view has been measured;
-            // falls back to the raw art otherwise (e.g. the very first call, before layout).
-            extractLiveAccent(liveArt ?: art)
+            extractLiveAccent()
         }
         invalidate()
     }
@@ -2038,6 +2062,7 @@ class WatchPreviewView @JvmOverloads constructor(
         deviceRound = source.deviceRound
         deviceWidthDp = source.deviceWidthDp
         deviceHeightDp = source.deviceHeightDp
+        useWatchCoverSide(source.watchCoverSidePx)
         miniButtonIcons = source.miniButtonIcons
         quadrantIcons = source.quadrantIcons
         quickPanelIcons = source.quickPanelIcons
@@ -2177,17 +2202,17 @@ class WatchPreviewView @JvmOverloads constructor(
      *  [selectPrimaryAccent] with the user's [MiscPreferences.WEAR_ALBUM_ACCENT_SOURCE], so the two
      *  can only differ if the preference does.
      *
-     *  Synchronous rather than [Palette.generate]'s async callback: this preview thumbnail's
-     *  art is already small (see [rebuildLiveArt]'s centerCrop, and Palette's own internal
-     *  downsampling), so the extraction is fast enough not to jank - and doing it inline avoids
-     *  a visible flash of the default/static accent before the real one lands a frame later. */
-    private fun extractLiveAccent(art: Bitmap?) {
+     *  Synchronous rather than [Palette.generate]'s async callback: the art is watch-sized (see
+     *  [readColors], and Palette's own internal downsampling), so the extraction is fast enough
+     *  not to jank - and doing it inline avoids a visible flash of the default/static accent
+     *  before the real one lands a frame later. */
+    private fun extractLiveAccent() {
         liveAccent = null
         liveSecondaryAccent = null
         liveTertiaryAccent = null
         liveAccentSource = albumAccentSource
-        updateLiveMaterialSeed(art)
-        art?.let { bitmap ->
+        updateLiveMaterialSeed()
+        readColors { bitmap ->
             val p = Palette.from(bitmap).generate()
             val preferredColors = listOfNotNull(
                     p.vibrantSwatch,
@@ -2203,7 +2228,7 @@ class WatchPreviewView @JvmOverloads constructor(
                     p.vibrantSwatch?.let { SwatchInfo(it.rgb, it.population) },
                     swatches,
                     AlbumAccentSource.fromPreference(albumAccentSource)
-            ) ?: preferredColors.firstOrNull() ?: return@let
+            ) ?: preferredColors.firstOrNull() ?: return@readColors
             val albumColors = p.swatches.sortedByDescending { it.population }
                     .map { it.rgb }
                     .distinct()

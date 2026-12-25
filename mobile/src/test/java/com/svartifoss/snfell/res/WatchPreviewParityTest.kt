@@ -2,6 +2,7 @@ package com.svartifoss.snfell.res
 
 import com.svartifoss.snfell.common.ThemeAppearance
 import java.io.File
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
 import org.junit.Assert.fail
@@ -437,6 +438,23 @@ class WatchPreviewParityTest {
             val own = literal.findAll(body).map { it.value }.toList()
             assertTrue("$name uses sizes of its own instead of FaceGeometry's: $own", own.isEmpty())
         }
+    }
+
+    /**
+     * The colours of a cover come from one picture whatever size the preview is drawn at. Read
+     * from the drawn crop, a small thumbnail and a large preview of the same theme disagreed.
+     */
+    @Test
+    fun albumColoursAreNotReadFromTheDrawnCrop() {
+        val preview = repoFile(
+                "mobile/src/main/java/com/svartifoss/snfell/view/watchface/WatchPreviewView.kt")
+                .readText()
+        listOf("extractLiveAccent", "readLiveMaterialSeed", "currentMaterialSeed").forEach { name ->
+            val body = withoutComments(functionBody(preview, name))
+            assertFalse("$name reads colours from the drawn crop", body.contains("liveArt"))
+        }
+        assertTrue(withoutComments(functionBody(preview, "extractLiveAccent"))
+                .contains("readColors"))
     }
 
     /**
