@@ -16,7 +16,7 @@ import java.util.Locale
  */
 internal object ShortcutDestination {
 
-    /** The services the watch carries a mark of its own for (`res/drawable/service_mark_*`). */
+    /** The services the watch carries a mark of its own for (`common`'s `res/drawable/service_mark_*`). */
     enum class Service { YOUTUBE_MUSIC, SPOTIFY, SOUNDCLOUD, DEEZER }
 
     /** The package of the `targetPackage|link` form, or null for a plain link. */

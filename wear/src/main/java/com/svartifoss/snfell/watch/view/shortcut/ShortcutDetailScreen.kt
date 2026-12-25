@@ -75,6 +75,7 @@ import androidx.wear.compose.foundation.rotary.RotaryScrollableDefaults
 import androidx.wear.compose.material3.Icon
 import androidx.wear.compose.material3.Text
 import com.svartifoss.snfell.R
+import com.svartifoss.snfell.common.R as commonR
 import com.svartifoss.snfell.common.AlbumAccentSource
 import com.svartifoss.snfell.proto.ShortcutPlayMode
 import com.svartifoss.snfell.watch.theme.LocalWatchUiFontFamily
@@ -603,10 +604,10 @@ private fun PillMark(mark: Bitmap?, service: ShortcutDestination.Service?) {
     }
     Icon(
             painter = painterResource(when (service) {
-                ShortcutDestination.Service.YOUTUBE_MUSIC -> R.drawable.service_mark_youtube_music
-                ShortcutDestination.Service.SPOTIFY -> R.drawable.service_mark_spotify
-                ShortcutDestination.Service.SOUNDCLOUD -> R.drawable.service_mark_soundcloud
-                ShortcutDestination.Service.DEEZER -> R.drawable.service_mark_deezer
+                ShortcutDestination.Service.YOUTUBE_MUSIC -> commonR.drawable.service_mark_youtube_music
+                ShortcutDestination.Service.SPOTIFY -> commonR.drawable.service_mark_spotify
+                ShortcutDestination.Service.SOUNDCLOUD -> commonR.drawable.service_mark_soundcloud
+                ShortcutDestination.Service.DEEZER -> commonR.drawable.service_mark_deezer
                 null -> R.drawable.ic_send_to_mobile
             }),
             contentDescription = null,
