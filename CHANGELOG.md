@@ -77,6 +77,7 @@
 - **The music controls start safely on a busy phone.** Their notification comes first now. When the phone took too long to get to it, Android closed the app.
 - **Buttons that jump 5, 10 or 15 seconds show their own amount on the watch.** They all showed 30.
 - **An icon you pick and do not save is no longer kept.** Closing a button's window without saving left the new icon on the button.
+- **The Metadata table fits small watches.** The round edge cut its last row, and the total time did not fit beside the position. The table now shows only the rows that fit whole.
 
 ## 4.4.4 — KitKat Edition
 

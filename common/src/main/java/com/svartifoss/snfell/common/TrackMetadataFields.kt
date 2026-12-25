@@ -221,19 +221,20 @@ object TrackMetadataFields {
     }
 
     /**
-     * `1:23.456 / 3:45.678`, or just the position when the player publishes no duration.
+     * `1:23.456 / 3:45`, or just the position when the player publishes no duration. The total does
+     * not move, so its milliseconds would say little for the room they take on a small watch.
      *
      * The total is included even though the host's own track-time readout may also be showing it,
      * unlike [formatDuration]'s row which is suppressed in that case: a bare elapsed figure to the
      * millisecond is a number with nothing to measure it against, and the pair is the reading.
      * A position past the duration is clamped, because extrapolation overshoots by design at the
-     * end of a track and `3:46.010 / 3:45.678` reads as a bug rather than as rounding.
+     * end of a track and `3:46.010 / 3:45` reads as a bug rather than as rounding.
      */
     fun formatPlaybackPosition(positionMs: Long, durationMs: Long): String? {
         if (positionMs < 0L) return null
         val position = if (durationMs > 0L) positionMs.coerceAtMost(durationMs) else positionMs
         val elapsed = formatPreciseDuration(position) ?: return null
-        val total = formatPreciseDuration(durationMs).takeIf { durationMs > 0L } ?: return elapsed
+        val total = formatDuration(durationMs) ?: return elapsed
         return "$elapsed / $total"
     }
 

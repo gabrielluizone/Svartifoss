@@ -875,7 +875,7 @@ object FaceGeometry {
         const val ARTIST_ROW_DP = 13f
     }
 
-    /** The detail table: how much of the screen it may take, and what a line costs it. */
+    /** The detail table and what stands over it. [MetadataColumn] says how many rows fit. */
     object Metadata {
         /** The depths the whole column's width is measured between. */
         const val TABLE_TOP = 0.30f
@@ -889,11 +889,6 @@ object FaceGeometry {
         const val TITLE_MAX_LINES = 2
         const val ARTIST_SP = 11f
         const val TABLE_GAP_FRACTION = .045f
-
-        const val TABLE_HEIGHT_FRACTION = 0.42f
-        const val ROW_HEIGHT_DP = 13f
-        const val MIN_ROWS = 4
-        const val MAX_ROWS = 12
 
         /** A row: the label right-aligned in a column of its own, a gap, and the value. */
         const val LABEL_WIDTH_DP = 56f

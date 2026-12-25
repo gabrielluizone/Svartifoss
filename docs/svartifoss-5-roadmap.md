@@ -189,7 +189,7 @@ Play rejected 4.2 (WO-V15, WO-V16) and 4.4.2 (WO-V8). Still open against the [We
 
 - **WO-V14, font sizes:** the minimum is 10 sp for secondary text and 12 sp for essential text. `CuratedPlayerFaces.kt` drew the artist at 8 sp on Studio, Poster, Aurora, Vinyl, Halo and Eclipse and at 9 sp on Spectrum; `MetadataFace.kt` had 9 sp rows; the pinch calibration screen went down to 7 sp; the automatic text modes shrank a title to 62% of its size whatever that was. Glance's track time, which fits itself between play and the mini buttons, went down to 4.9 sp on a 192 dp watch with three shortcuts. Fixed with A5: the floors are in `WatchTextSize` and `WatchTextFloorTest` keeps new text above them. Two cases stay under on purpose: a size the user picks below 100%, and Glance's time on a 192 dp watch when it has hours and the buttons are on the side (9 sp).
 - **WO-V2, touch targets:** 48 × 48 dp. The mini buttons are 46 × 38 dp (`wear/src/main/res/values/dimens.xml`), and smaller on a small watch. Fixed with A5: they are drawn the same and answer to a touch within 48 dp (`MiniButtonTouchArea`), wherever the face has no control of its own.
-- **WO-V16, text at the edge:** on a 192 dp watch the Metadata table can reach below .9 of the screen, where the round edge cuts the last row, and the total time of its first row does not fit. The row budget counts 13 dp for a row that takes 14.65. Seen in the miniature on 2026-12-24, not fixed.
+- **WO-V16, text at the edge:** on a 192 dp watch the Metadata table can reach below .9 of the screen, where the round edge cuts the last row, and the total time of its first row does not fit. The row budget counted 13 dp for a row that takes 14.65. Fixed on 2026-12-25: the rows are measured, and one that would end below .86 of the screen is left out (`MetadataColumn`). Not seen on a watch.
 - Only the player and the lyrics screens handle ambient mode. The queue, menu, volume, progress, shortcut, face picker and pinch calibration screens do not.
 
 ### Code health
@@ -216,7 +216,6 @@ Not known yet: the window with a watch that is really paired (the emulator has n
 ## Where the work stopped on 2026-12-24
 
 - **Not seen on a device yet:** dragging a notice away, Switch player starting the pick, one set of controls, the new button and Pick action windows, the setup check, the sleep timer's fade, pausing on falling asleep, the first-run tips and the audio output.
-- **Known defect:** on a 192 dp watch the last row of the Metadata table is cut. Idea: a layout that drops the rows that do not fit, at about .82 of the height, with the total time without milliseconds.
 - **Trade-offs of the 4.4.4 watch fixes to look at again:** Chat and the always-on screen ignore the system's font size, and below 225 dp the Tiles lost their heading and the media Tile its caption.
 - **App text** is written in English only until F1.
 - **Building in a fresh clone** needs `mobile/google-services.json`, which is not in the repository. With `.github/ci/google-services.placeholder.json` in its place the unit tests run, but the APK must not be used.

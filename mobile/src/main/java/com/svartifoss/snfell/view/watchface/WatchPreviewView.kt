@@ -36,6 +36,7 @@ import com.svartifoss.snfell.common.TransportRow
 import com.svartifoss.snfell.common.TitleBand
 import com.svartifoss.snfell.common.MarqueeMotion
 import com.svartifoss.snfell.common.ActionsMode
+import com.svartifoss.snfell.common.MetadataColumn
 import com.svartifoss.snfell.common.AlbumFillSlot
 import com.svartifoss.snfell.common.ActivityVisibility
 import com.svartifoss.snfell.common.AodArtTreatment
@@ -400,10 +401,6 @@ class WatchPreviewView @JvmOverloads constructor(
         private val AOD_STYLES_OVER_BLACK =
                 setOf("ribbon", "frame", "carousel", "chat", "split", "note", "artist")
 
-        private val METADATA_TABLE_HEIGHT_FRACTION = FaceGeometry.Metadata.TABLE_HEIGHT_FRACTION
-        private val METADATA_ROW_HEIGHT_DP = FaceGeometry.Metadata.ROW_HEIGHT_DP
-        private val METADATA_MIN_ROWS = FaceGeometry.Metadata.MIN_ROWS
-        private val METADATA_MAX_ROWS = FaceGeometry.Metadata.MAX_ROWS
 
         private val COOKIE_LOBES = FaceGeometry.Expressive.COOKIE_LOBES
         private val COOKIE_SOFTNESS = FaceGeometry.Expressive.COOKIE_SOFTNESS
@@ -13983,15 +13980,6 @@ class WatchPreviewView @JvmOverloads constructor(
         val width = screen * (1f - 2f * RoundScreenText.sideInsetFor(geo.TABLE_TOP, geo.TABLE_BOTTOM))
         val left = cx - width / 2f
 
-        // Spent per *line*, not per row, and a row that does not fit is skipped rather than
-        // ending the table - the same budget MetadataFace applies, so the miniature shows which
-        // rows survive rather than an arbitrary first five.
-        var remaining = (screen * METADATA_TABLE_HEIGHT_FRACTION / dp(METADATA_ROW_HEIGHT_DP))
-                .toInt().coerceIn(METADATA_MIN_ROWS, METADATA_MAX_ROWS)
-        val rows = previewMetadataRows().filter { row ->
-            (row.lines <= remaining).also { fits -> if (fits) remaining -= row.lines }
-        }
-
         // Cover, small on purpose: this is the one face where the artwork is the caption and the
         // table is the subject. Hidden entirely is a layout choice, not a shape - see NoteFace's
         // showCover - so the column simply closes up without it.
@@ -14018,11 +14006,17 @@ class WatchPreviewView @JvmOverloads constructor(
         fun rowHeight(row: PreviewMetadataRow) =
                 2f * rowPadding + if (row.wide) wrappedLine * row.lines else valueLine
 
-        var y = cy - ((if (art != null) coverSide + screen * geo.COVER_GAP_FRACTION else 0f) +
+        val showsClock = alwaysShowTime || clockPreviewForced()
+        val header = (if (art != null) coverSide + screen * geo.COVER_GAP_FRACTION else 0f) +
                 (titlePlan?.let { it.leading(titleLine) * it.lines.size } ?: 0f) +
                 (if (showTrackArtist) artistLineHeight(artistSize) else 0f) +
-                screen * geo.TABLE_GAP_FRACTION +
-                rows.sumOf { rowHeight(it).toDouble() }.toFloat()) / 2f
+                screen * geo.TABLE_GAP_FRACTION
+        // Asked with the miniature's own measures, as the watch asks with its own.
+        val candidates = previewMetadataRows()
+        val fit = MetadataColumn.fit(screen, dp(1f), header, candidates.map(::rowHeight),
+                clockTypographySpec.scale.takeIf { showsClock })
+        val rows = fit.rows.map(candidates::get)
+        var y = cy - radius + fit.top
 
         if (art != null) {
             val rect = RectF(cx - coverSide / 2f, y, cx + coverSide / 2f, y + coverSide)
@@ -14085,9 +14079,7 @@ class WatchPreviewView @JvmOverloads constructor(
         textPaint.textAlign = Paint.Align.CENTER
         // FaceClock, which the watch draws on this face like on every Compose face; the miniature
         // left it out, so the clock's switch, colour and typography changed nothing here.
-        if (alwaysShowTime || clockPreviewForced()) {
-            drawFaceClock(canvas, geometry.cx, geometry.cy - geometry.radius, dp)
-        }
+        if (showsClock) drawFaceClock(canvas, geometry.cx, geometry.cy - geometry.radius, dp)
         // The shared mini-button row, as on the watch: MainActivity draws it over every face but
         // the one that hosts it (Chat), so a row switched on here appears over this composition
         // too. This face only defaults it off; leaving it out made "Show mini buttons" and every
@@ -14095,8 +14087,8 @@ class WatchPreviewView @JvmOverloads constructor(
         drawBottomChrome(canvas, geometry.cx, geometry.cy, geometry.radius, dp, "metadata")
     }
 
-    /** A stand-in row, carrying what the watch's `MetadataEntry` carries: a label, a value, and
-     *  what the row costs against the screen's line budget. [wide] drops the label column. */
+    /** A stand-in row, carrying what the watch's `MetadataEntry` carries: a label, a value, and how
+     *  many lines it may take. [wide] drops the label column. */
     private data class PreviewMetadataRow(
             val label: String,
             val value: String,
@@ -14129,7 +14121,7 @@ class WatchPreviewView @JvmOverloads constructor(
             // changes, not on a ticker, and animating it here would be a second clock to keep in
             // step with the wrist's for no gain. The point of the row in a preview is that it is
             // there and how much width it wants. It leads, as LivePositionRow does.
-            add(R.string.preview_metadata_position, "1:23.456 / 3:45.678")
+            add(R.string.preview_metadata_position, "1:23.456 / 3:45")
         }
         if (group(TrackMetadataFields.Group.CORE)) {
             add(R.string.preview_metadata_album,

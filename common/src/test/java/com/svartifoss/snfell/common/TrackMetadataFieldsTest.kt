@@ -157,7 +157,7 @@ class TrackMetadataFieldsTest {
 
     @Test
     fun `a position is paired with its total`() {
-        assertEquals("1:23.456 / 3:45.678",
+        assertEquals("1:23.456 / 3:45",
                 TrackMetadataFields.formatPlaybackPosition(83_456, 225_678))
     }
 
@@ -169,11 +169,11 @@ class TrackMetadataFieldsTest {
 
     /**
      * The position is extrapolated between the phone's samples, so it overshoots at the end of a
-     * track by design. `3:46.010 / 3:45.678` reads as a bug rather than as rounding.
+     * track by design. `3:46.010 / 3:45` reads as a bug rather than as rounding.
      */
     @Test
     fun `an overshooting position is clamped to the duration`() {
-        assertEquals("3:45.678 / 3:45.678",
+        assertEquals("3:45.678 / 3:45",
                 TrackMetadataFields.formatPlaybackPosition(226_010, 225_678))
     }
 

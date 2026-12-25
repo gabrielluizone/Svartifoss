@@ -3,6 +3,7 @@ package com.svartifoss.snfell.watch.view.face
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -22,9 +23,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
@@ -34,36 +37,18 @@ import com.svartifoss.snfell.R
 import com.svartifoss.snfell.common.CoverShape
 import com.svartifoss.snfell.common.RoundScreenText
 import com.svartifoss.snfell.common.FaceGeometry
+import com.svartifoss.snfell.common.MetadataColumn
 import com.svartifoss.snfell.common.TrackMetadataFields
 import com.svartifoss.snfell.common.TrackMetadataFields.Group
 import com.svartifoss.snfell.proto.TrackMetadata
 import com.svartifoss.snfell.watch.util.WatchMotion
 import com.svartifoss.snfell.watch.view.compose.FaceClock
+import kotlin.math.roundToInt
 import kotlinx.coroutines.delay
 
 /** Vertical band the table occupies, as fractions of screen height - see [RoundScreenText]. */
 private const val TABLE_TOP = FaceGeometry.Metadata.TABLE_TOP
 private const val TABLE_BOTTOM = FaceGeometry.Metadata.TABLE_BOTTOM
-
-/**
- * How many rows fit, measured rather than assumed.
- *
- * A wrist fits what a wrist fits. Rather than scroll - which would fight the host's configurable
- * up/down swipe actions, since those are pseudo-buttons on this screen - the face draws the highest
- * priority rows it has room for and the user chooses *which kinds* of row compete for that room
- * through the group switches. That is what makes those switches load-bearing rather than
- * decorative: turning off the file details is how you make space for the credits.
- *
- * Derived from the actual height instead of a constant, because a fixed count is either wasteful on
- * a 45mm watch or overflowing on a 40mm one, and there is no single number that is right for both.
- */
-private val ROW_HEIGHT = FaceGeometry.Metadata.ROW_HEIGHT_DP.dp
-
-/** Share of the screen the table may occupy, once the identity block above it has had its own. */
-private const val TABLE_HEIGHT_FRACTION = FaceGeometry.Metadata.TABLE_HEIGHT_FRACTION
-
-private const val MIN_ROWS = FaceGeometry.Metadata.MIN_ROWS
-private const val MAX_ROWS = FaceGeometry.Metadata.MAX_ROWS
 
 private const val LABEL_ALPHA = FaceGeometry.Metadata.LABEL_ALPHA
 private const val VALUE_ALPHA = FaceGeometry.Metadata.VALUE_ALPHA
@@ -117,27 +102,19 @@ fun MetadataFace(
 
     BoxWithConstraints(Modifier.fillMaxSize()) {
         val screen = maxWidth
-        val rowBudget = ((maxHeight * TABLE_HEIGHT_FRACTION) / ROW_HEIGHT)
-                .toInt()
-                .coerceIn(MIN_ROWS, MAX_ROWS)
 
         PlayerBackgroundTreatment(state)
 
         val inset = RoundScreenText.sideInsetFor(top = TABLE_TOP, bottom = TABLE_BOTTOM)
 
-        Column(
-                modifier = Modifier
-                        .fillMaxSize()
-                        .padding(horizontal = maxOf(screen * inset, state.blockSafeSideInset(screen)))
-                        .padding(vertical = state.blockSafeVerticalInset(screen)),
-                horizontalAlignment = state.blockAlignment(Alignment.CenterHorizontally),
-                verticalArrangement = state.blockVerticalArrangement(
-                        androidx.compose.foundation.layout.Arrangement.Center)
-        ) {
-            Identity(state, screen, coverShape, showCover)
-            Box(Modifier.height(screen * FaceGeometry.Metadata.TABLE_GAP_FRACTION))
-            MetadataTable(state, rowBudget)
-        }
+        FittingColumn(
+                clockScale = state.clockTypography.scale.takeIf { state.showClock },
+                modifier = Modifier.fillMaxSize().padding(horizontal = screen * inset),
+                header = {
+                    Identity(state, screen, coverShape, showCover)
+                    Box(Modifier.height(screen * FaceGeometry.Metadata.TABLE_GAP_FRACTION))
+                },
+                rows = { MetadataTable(state) })
 
         FaceClock(
                 visible = state.showClock,
@@ -149,6 +126,40 @@ fun MetadataFace(
         // centre tap zone is GONE for every Compose face, and a face that wires nothing here has no
         // working play/pause at all.
         CenterGestureRegion(listener = listener, touchScale = state.centerTouchScale, size = screen * 0.5f, pulseSize = screen * 0.32f)
+    }
+}
+
+/**
+ * The header over as many rows as the screen holds, by what each of them measures.
+ *
+ * The table is not scrolled, because the swipes up and down belong to the user's own actions. The
+ * first rows win, and the group switches decide which kinds of row compete: turning off the file
+ * details is how the credits get room.
+ */
+@Composable
+private fun FittingColumn(
+        clockScale: Float?,
+        modifier: Modifier,
+        header: @Composable ColumnScope.() -> Unit,
+        rows: @Composable () -> Unit
+) = Layout(
+        contents = listOf(
+                { Column(horizontalAlignment = Alignment.CenterHorizontally, content = header) }, rows),
+        modifier = modifier
+) { (headers, lines), constraints ->
+    val loose = Constraints.fixedWidth(constraints.maxWidth)
+    val top = headers.single().measure(loose)
+    val measured = lines.map { it.measure(loose) }
+    val fit = MetadataColumn.fit(constraints.maxHeight.toFloat(), density, top.height.toFloat(),
+            measured.map { it.height.toFloat() }, clockScale)
+    layout(constraints.maxWidth, constraints.maxHeight) {
+        var y = fit.top.roundToInt()
+        top.placeRelative(0, y)
+        y += top.height
+        for (index in fit.rows) {
+            measured[index].placeRelative(0, y)
+            y += measured[index].height
+        }
     }
 }
 
@@ -177,7 +188,7 @@ private fun Identity(
         // records: this header looked wired up because it named the family, weight and slant by
         // hand, while the size, tracking, case and every one of the shadow/outline/backdrop
         // effects sitting beside them in the Text tab did nothing here at all. The fixed two-line
-        // cap stays - it is this face's row budget, not a text-behaviour choice.
+        // cap stays - it is what leaves the table its room, not a text-behaviour choice.
         TitleLineText(
                 text = state.title,
                 state = state,
@@ -202,13 +213,7 @@ private fun Identity(
     }
 }
 
-/**
- * One line of the table.
- *
- * [lines] is both what the value may wrap to and what the row costs against the screen's budget,
- * so a two-line row displaces a one-line row rather than overflowing past the bottom of the
- * display - which is what a plain `take(n)` would have done the moment anything wrapped.
- */
+/** One entry of the table, whose value may wrap to [lines]. */
 private data class MetadataEntry(
         val label: String,
         val value: String,
@@ -222,8 +227,9 @@ private data class MetadataEntry(
         val wide: Boolean = false,
 )
 
+/** Every row there is, in the order they compete for the screen - see [FittingColumn]. */
 @Composable
-private fun MetadataTable(state: NowPlayingFaceState, rowBudget: Int) {
+private fun MetadataTable(state: NowPlayingFaceState) {
     // Nothing at all until the phone has answered. "No details for this track" is a *result*, and
     // showing it while the answer is still in flight flashes something untrue for the length of a
     // Bluetooth round trip.
@@ -247,16 +253,8 @@ private fun MetadataTable(state: NowPlayingFaceState, rowBudget: Int) {
         return
     }
 
-    var remaining = rowBudget
-    if (showsPosition) {
-        LivePositionRow(state)
-        remaining -= 1
-    }
-    for (entry in rows) {
-        if (entry.lines > remaining) continue
-        remaining -= entry.lines
-        MetadataRow(entry, state)
-    }
+    if (showsPosition) LivePositionRow(state)
+    rows.forEach { MetadataRow(it, state) }
 }
 
 /**
