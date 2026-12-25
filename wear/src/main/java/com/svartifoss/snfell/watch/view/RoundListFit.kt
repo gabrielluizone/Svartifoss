@@ -34,13 +34,14 @@ object RoundListFit {
      */
     const val CONTENT_INSET_DP = 4f
 
-    /** The smallest a row is drawn. A row that would need less than this fades instead. */
-    const val MIN_SCALE = .65f
+    /** The size at which a row starts to fade. It goes on shrinking: a row that stopped at one size
+     *  would slide on at it, and the list would no longer look curved. */
+    private const val FADE_FROM_SCALE = .65f
 
-    const val MIN_ALPHA = .3f
-
-    /** The fit at which a row has faded as far as it goes. */
-    private const val FADED_SCALE = .35f
+    /** As small and as faint as a row gets, a few dp from the edge of the glass, where nothing of it
+     *  can be read. Not fully transparent, because a screen reader skips what is. */
+    const val MIN_SCALE = .1f
+    const val MIN_ALPHA = .05f
 
     private const val SEARCH_STEPS = 24
 
@@ -86,10 +87,9 @@ object RoundListFit {
             }
         }
         val fit = largestScale(near, far - near, width, corner, radius, inset)
-        if (fit >= 1f) return RowFit(1f, 1f, pivotY)
-        if (fit >= MIN_SCALE) return RowFit(fit, 1f, pivotY)
-        val fade = ((fit - FADED_SCALE) / (MIN_SCALE - FADED_SCALE)).coerceIn(0f, 1f)
-        return RowFit(MIN_SCALE, MIN_ALPHA + (1f - MIN_ALPHA) * fade, pivotY)
+        val scale = fit.coerceIn(MIN_SCALE, 1f)
+        val visible = ((scale - MIN_SCALE) / (FADE_FROM_SCALE - MIN_SCALE)).coerceAtMost(1f)
+        return RowFit(scale, MIN_ALPHA + (1f - MIN_ALPHA) * visible, pivotY)
     }
 
     /**

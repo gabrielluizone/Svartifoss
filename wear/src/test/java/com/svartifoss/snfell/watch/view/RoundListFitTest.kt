@@ -63,7 +63,7 @@ class RoundListFitTest {
                 var top = -height + 1f
                 while (top < diameter - 1f) {
                     val row = fit(top, height = height, corner = corner)
-                    // A row past the floor is faded, not fitted.
+                    // In the last few dp a row is all but invisible, and no longer fitted.
                     if (row.scale > RoundListFit.MIN_SCALE) {
                         assertContentOnGlass(top, height, 172f, corner, row)
                     }
@@ -73,12 +73,18 @@ class RoundListFitTest {
         }
     }
 
+    /** Rows used to stop at 65 percent and slide on at that size, which broke the curve. */
     @Test
-    fun aRowPastTheFloorFadesInsteadOfShrinkingFurther() {
-        val row = fit(top = 96f + 78f)
-        assertEquals(RoundListFit.MIN_SCALE, row.scale, 0f)
-        assertTrue(row.alpha < 1f)
-        assertTrue(row.alpha >= RoundListFit.MIN_ALPHA)
+    fun aRowKeepsShrinkingUntilItLeavesTheGlass() {
+        var previous = fit(top = 96f + 40f)
+        assertTrue(previous.scale < 1f)
+        for (near in 41..88) {
+            val row = fit(top = 96f + near)
+            assertTrue("$near from the middle", row.scale < previous.scale)
+            assertTrue("$near from the middle", row.alpha <= previous.alpha)
+            previous = row
+        }
+        assertTrue("small and faint at the edge", previous.scale < .2f && previous.alpha < .25f)
     }
 
     @Test
