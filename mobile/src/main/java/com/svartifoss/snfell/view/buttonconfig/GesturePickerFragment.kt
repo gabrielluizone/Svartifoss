@@ -432,19 +432,12 @@ class GesturePickerFragment : DialogFragment() {
         )
     }
 
-    /** Same handling as a gallery pick result, minus the uri decoding (built-in icons hand us
-     *  the bitmap directly - their vector resources can't be decoded through a content
-     *  stream). */
+    /** On a copy, as every change here: the button keeps its icon if the window is not saved. */
     private fun applyPickedIcon(iconUri: android.net.Uri, bitmap: android.graphics.Bitmap) {
-        val action = actions[GESTURE_SINGLE_TAP] ?: NullAction(requireContext()).also {
-            actions[GESTURE_SINGLE_TAP] = it
-        }
-
+        val action = actions[GESTURE_SINGLE_TAP]?.let(::copyOf) ?: NullAction(requireContext())
         action.customIconUri = iconUri
         customIconStorage.setIcon(iconUri, bitmap)
-
-        anyActionChanged = true
-        updateButton(buttons[GESTURE_SINGLE_TAP], action)
+        changeTo(GESTURE_SINGLE_TAP, action)
     }
 
     private fun startGalleryIconSelection() {
@@ -512,25 +505,8 @@ class GesturePickerFragment : DialogFragment() {
             showPlayerControls()
         } else if (requestCode == REQUEST_CODE_PICK_ICON) {
             val iconUri = data.data!!
-
-            val action = actions[GESTURE_SINGLE_TAP].let {
-                if (it == null) {
-                    val newAction = NullAction(requireContext())
-                    actions[GESTURE_SINGLE_TAP] = newAction
-                    newAction
-                } else {
-                    it
-                }
-
-            }
-
             val bitmap = BitmapUtils.getBitmap(BitmapUtils.getDrawableFromUri(activity, iconUri)) ?: return
-
-            action.customIconUri = iconUri
-            customIconStorage.setIcon(iconUri, bitmap)
-
-            anyActionChanged = true
-            updateButton(buttons[GESTURE_SINGLE_TAP], action)
+            applyPickedIcon(iconUri, bitmap)
         }
     }
 
