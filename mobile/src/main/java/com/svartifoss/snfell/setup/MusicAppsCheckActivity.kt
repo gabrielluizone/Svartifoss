@@ -12,7 +12,6 @@ import android.view.View
 import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
-import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
 import com.google.android.material.button.MaterialButton
 import com.svartifoss.snfell.R
@@ -20,6 +19,7 @@ import com.svartifoss.snfell.common.AdaptiveTextContrast
 import com.svartifoss.snfell.config.InstalledPlayers
 import com.svartifoss.snfell.music.MediaBrowserSearch
 import com.svartifoss.snfell.view.LyraAccent
+import com.svartifoss.snfell.view.LyraActivity
 import com.svartifoss.snfell.view.Notice
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.joinAll
@@ -59,7 +59,7 @@ internal enum class MusicAppReach {
  * Svartifoss's own name, and plays nothing. Being asked starts the app's process, so this runs only
  * when somebody opens the screen.
  */
-class MusicAppsCheckActivity : AppCompatActivity() {
+class MusicAppsCheckActivity : LyraActivity() {
 
     private class App(val packageName: String, val label: String, val version: String, val icon: Drawable)
 

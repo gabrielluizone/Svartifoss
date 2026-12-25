@@ -11,13 +11,13 @@ import android.view.inputmethod.InputMethodManager
 import android.widget.EditText
 import android.widget.ImageButton
 import android.widget.TextView
-import androidx.appcompat.app.AppCompatActivity
 import androidx.core.widget.doAfterTextChanged
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.svartifoss.snfell.R
-import com.svartifoss.snfell.view.SystemBars
 import com.svartifoss.snfell.view.LyraAccent
+import com.svartifoss.snfell.view.LyraActivity
+import com.svartifoss.snfell.view.SystemBars
 
 /**
  * Search across both preference screens.
@@ -27,7 +27,7 @@ import com.svartifoss.snfell.view.LyraAccent
  * chosen row as an activity result and lets MainActivity do the navigating - the caller already
  * owns the tab switching, and duplicating that here would give two code paths to the same screens.
  */
-class SettingsSearchActivity : AppCompatActivity() {
+class SettingsSearchActivity : LyraActivity() {
 
     companion object {
         const val EXTRA_TARGET_TAB = "targetTab"

@@ -15,7 +15,6 @@ import android.widget.LinearLayout
 import android.widget.PopupMenu
 import android.widget.TextView
 import androidx.appcompat.app.AlertDialog
-import androidx.appcompat.app.AppCompatActivity
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.graphics.ColorUtils
 import androidx.core.widget.doAfterTextChanged
@@ -32,8 +31,9 @@ import com.google.android.material.textfield.TextInputLayout
 import com.svartifoss.snfell.R
 import com.svartifoss.snfell.common.AppearanceContext
 import com.svartifoss.snfell.common.ThemeAppearance
-import com.svartifoss.snfell.view.SystemBars
 import com.svartifoss.snfell.view.LyraAccent
+import com.svartifoss.snfell.view.LyraActivity
+import com.svartifoss.snfell.view.SystemBars
 import com.svartifoss.snfell.view.watchface.WatchPreviewView
 import com.svartifoss.snfell.view.watchface.home.WatchLookThumbnailer
 import kotlin.math.roundToInt
@@ -52,7 +52,7 @@ import kotlin.math.roundToInt
  *  their history stay put. */
 typealias ArchivedFaces = com.svartifoss.snfell.common.ArchivedFaces
 
-class WatchThemesActivity : AppCompatActivity() {
+class WatchThemesActivity : LyraActivity() {
 
     private lateinit var repository: WatchThemeRepository
     private lateinit var defaultPrefs: SharedPreferences

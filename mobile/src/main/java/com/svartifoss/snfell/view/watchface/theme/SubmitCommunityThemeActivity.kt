@@ -19,7 +19,6 @@ import android.widget.TextView
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AlertDialog
-import androidx.appcompat.app.AppCompatActivity
 import androidx.core.graphics.ColorUtils
 import androidx.core.widget.doAfterTextChanged
 import androidx.lifecycle.lifecycleScope
@@ -34,6 +33,7 @@ import com.svartifoss.snfell.view.Notice
 import com.svartifoss.snfell.view.settings.PhoneTheme
 import com.svartifoss.snfell.common.CommunityThemeScreenshots
 import com.svartifoss.snfell.view.LyraAccent
+import com.svartifoss.snfell.view.LyraActivity
 import com.svartifoss.snfell.view.MusicLoadingBarsView
 import com.svartifoss.snfell.view.SystemBars
 import com.svartifoss.snfell.view.applyLyraDialogStyling
@@ -49,7 +49,7 @@ import timber.log.Timber
  * repository reloads the saved profile and creates a fresh public UUID when the user submits.
  * Browsing the gallery never reaches this activity and never creates an Auth request.
  */
-class SubmitCommunityThemeActivity : AppCompatActivity() {
+class SubmitCommunityThemeActivity : LyraActivity() {
 
     private lateinit var defaultPrefs: SharedPreferences
     private lateinit var themeRepository: WatchThemeRepository

@@ -13,7 +13,6 @@ import android.widget.ImageView
 import android.widget.TextView
 import androidx.activity.OnBackPressedCallback
 import androidx.activity.viewModels
-import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 import androidx.core.view.AccessibilityDelegateCompat
 import androidx.core.view.ViewCompat
@@ -33,6 +32,7 @@ import com.svartifoss.snfell.databinding.PopupActionPickerBinding
 import com.svartifoss.snfell.di.InjectableViewModelFactory
 import com.svartifoss.snfell.view.showRoundCover
 import com.svartifoss.snfell.view.LyraAccent
+import com.svartifoss.snfell.view.LyraActivity
 import com.svartifoss.snfell.view.actionlist.StreamingLinkSheet
 import dagger.Provides
 import dagger.android.AndroidInjection
@@ -52,7 +52,7 @@ import javax.inject.Named
  * The keyboard stays down until the search field is tapped: opening this to pick "Next" should not
  * cost half the screen.
  */
-class ActionPickerActivity : AppCompatActivity() {
+class ActionPickerActivity : LyraActivity() {
     companion object {
         const val EXTRA_ACTION_BUNDLE = "Action"
         const val VIEW_MODEL_REQUEST_CODE = 7961

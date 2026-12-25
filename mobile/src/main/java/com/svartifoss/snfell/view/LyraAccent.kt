@@ -28,7 +28,8 @@ object LyraAccent {
             CURRENT_ACCENT_PREF,
             "custom_accent_color",
             "dynamic_accent_color",
-            "desaturated_color")
+            "desaturated_color",
+            PhoneTheme.SYSTEM_COLORS_KEY)
 
     fun affectsResolvedColor(key: String?): Boolean = key in AFFECTING_PREFERENCES
 
@@ -37,18 +38,26 @@ object LyraAccent {
 
         // 0 (transparent black) is never a real accent - accents are always opaque colors.
         val current = prefs.getInt(CURRENT_ACCENT_PREF, 0)
-        if (current != 0) {
+        // The stored one is older than the wallpaper when the main screen has not been opened since.
+        if (current != 0 && !PhoneTheme.usesSystemColors(context)) {
             return current
         }
+        return withoutCover(context)
+    }
 
-        val customHex = prefs.getString("custom_accent_color", null)
+    /** The accent when no cover gives one: the system's, the one the user picked, or the app's. */
+    fun withoutCover(context: Context): Int {
+        if (PhoneTheme.usesSystemColors(context)) {
+            return ContextCompat.getColor(PhoneTheme.dress(context), R.color.lyra_accent)
+        }
+        val customHex = PreferenceManager.getDefaultSharedPreferences(context)
+                .getString("custom_accent_color", null)
         if (customHex != null) {
             try {
                 return Color.parseColor(customHex)
             } catch (ignored: IllegalArgumentException) {
             }
         }
-
         return ContextCompat.getColor(context, R.color.lyra_accent)
     }
 
@@ -72,6 +81,9 @@ object LyraAccent {
             editText.textSelectHandleRight?.mutate()?.apply { setTint(color) }
                     ?.let { editText.setTextSelectHandleRight(it) }
         }
+        // See-through ink and not a grey: a card has the colour of the dividers, and a line in it hid
+        // that there was a field at all.
+        val ink = ContextCompat.getColor(editText.context, R.color.lyra_on_surface)
         editText.backgroundTintList = ColorStateList(
                 arrayOf(intArrayOf(android.R.attr.state_focused), intArrayOf()),
                 intArrayOf(color, ColorUtils.setAlphaComponent(ink, 0x6B)))
@@ -81,9 +93,6 @@ object LyraAccent {
     fun applyToSwitch(toggle: SwitchCompat, color: Int) {
         val context = toggle.context
         val active = intArrayOf(android.R.attr.state_enabled, android.R.attr.state_checked)
-        // See-through ink and not a grey: a card has the colour of the dividers, and a line in it hid
-        // that there was a field at all.
-        val ink = ContextCompat.getColor(editText.context, R.color.lyra_on_surface)
         toggle.thumbTintList = ColorStateList(
                 arrayOf(active, intArrayOf(-android.R.attr.state_enabled), intArrayOf()),
                 intArrayOf(color, context.getColor(R.color.lyra_switch_thumb_disabled),

@@ -8,7 +8,6 @@ import android.widget.ImageButton
 import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.appcompat.app.AppCompatActivity
 import androidx.preference.PreferenceManager
 import com.google.android.material.button.MaterialButton
 import com.google.android.material.card.MaterialCardView
@@ -16,6 +15,7 @@ import com.svartifoss.snfell.R
 import com.svartifoss.snfell.config.ConfigBackup
 import com.svartifoss.snfell.config.ConfigBackupSection
 import com.svartifoss.snfell.view.LyraAccent
+import com.svartifoss.snfell.view.LyraActivity
 import com.svartifoss.snfell.view.Notice
 import java.io.IOException
 import timber.log.Timber
@@ -26,7 +26,7 @@ import timber.log.Timber
  * This is a separate screen so the list remains readable as the backup grows. Every item is
  * selected initially: choosing Export without changing anything still produces a complete backup.
  */
-class ConfigBackupSelectionActivity : AppCompatActivity() {
+class ConfigBackupSelectionActivity : LyraActivity() {
 
     companion object {
         private const val STATE_SELECTED_SECTIONS = "selectedBackupSections"

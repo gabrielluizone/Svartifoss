@@ -91,6 +91,15 @@
             android:defaultValue="false"
             android:layout="@layout/pref_switch_item" />
 
+        <!-- Only from Android 12. The three accent rows below give way to it. -->
+        <com.matejdro.wearutils.preferences.compat.SwitchPreferenceEx
+            android:key="app_system_colors"
+            android:icon="@drawable/ic_paint_roller"
+            android:title="@string/setting_system_colors"
+            android:summary="@string/setting_system_colors_description"
+            android:defaultValue="false"
+            android:layout="@layout/pref_switch_item" />
+
         <!-- Synced to the watch (it is in MiscPreferences.EXPORTABLE), so both apps follow one
              choice instead of each following its own device locale. -->
         <ListPreference

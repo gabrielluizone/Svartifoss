@@ -56,12 +56,23 @@ class SettingsSearchTargetResolverTest {
         assertDirect(resolve("app_theme"))
     }
 
+    @Test
+    fun `the system's colors stand in for the app's accent`() {
+        for (row in listOf("dynamic_accent_color", "desaturated_color", "custom_accent_color")) {
+            assertRedirect(resolve(row, usesSystemColors = true), "app_system_colors")
+            assertDirect(resolve(row))
+        }
+        assertDirect(resolve("app_system_colors", usesSystemColors = true))
+    }
+
     private fun resolve(
             key: String,
             strings: Map<String, String> = emptyMap(),
-            booleans: Map<String, Boolean> = emptyMap()
+            booleans: Map<String, Boolean> = emptyMap(),
+            usesSystemColors: Boolean = false
     ) = SettingsSearchTargetResolver.resolve(
             key,
+            usesSystemColors,
             readString = { preferenceKey, default -> strings[preferenceKey] ?: default },
             readBoolean = { preferenceKey, default -> booleans[preferenceKey] ?: default })
 

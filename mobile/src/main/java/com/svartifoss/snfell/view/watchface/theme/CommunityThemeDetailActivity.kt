@@ -19,7 +19,6 @@ import android.widget.ImageButton
 import android.widget.RadioGroup
 import android.widget.TextView
 import androidx.appcompat.app.AlertDialog
-import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.widget.TooltipCompat
 import androidx.core.graphics.ColorUtils
 import androidx.core.view.ViewCompat
@@ -38,6 +37,7 @@ import com.svartifoss.snfell.common.R as commonR
 import com.svartifoss.snfell.common.SampledBitmaps
 import com.svartifoss.snfell.music.ActiveMediaSessionProvider
 import com.svartifoss.snfell.view.LyraAccent
+import com.svartifoss.snfell.view.LyraActivity
 import com.svartifoss.snfell.view.applyLyraDialogStyling
 import com.svartifoss.snfell.view.watchface.WatchPreviewFullScreen
 import com.svartifoss.snfell.view.watchface.WatchPreviewView
@@ -61,7 +61,7 @@ import java.util.Locale
  * the current in-memory album cover on this phone only; no cover, media metadata, or screenshot
  * is sent to Firebase, GitHub, the profile, or the connected watch.
  */
-class CommunityThemeDetailActivity : AppCompatActivity() {
+class CommunityThemeDetailActivity : LyraActivity() {
 
     private enum class PreviewSurface(
             val buttonId: Int,

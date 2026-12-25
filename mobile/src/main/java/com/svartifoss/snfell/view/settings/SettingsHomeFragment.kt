@@ -124,6 +124,7 @@ class SettingsHomeFragment : Fragment() {
         val preferences = PreferenceManager.getDefaultSharedPreferences(requireContext())
         return SettingsSearchTargetResolver.resolve(
             key,
+            usesSystemColors = PhoneTheme.usesSystemColors(requireContext()),
             readString = { preferenceKey, default ->
                 preferences.getString(preferenceKey, default) ?: default
             },

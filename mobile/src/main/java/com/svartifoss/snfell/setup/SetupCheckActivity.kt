@@ -18,7 +18,6 @@ import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
@@ -37,6 +36,7 @@ import com.svartifoss.snfell.setup.SetupCheck.Status
 import com.svartifoss.snfell.setup.SetupCheck.Step
 import com.svartifoss.snfell.update.UpdateGateway
 import com.svartifoss.snfell.view.LyraAccent
+import com.svartifoss.snfell.view.LyraActivity
 import com.svartifoss.snfell.view.Notice
 import com.svartifoss.snfell.view.mainactivity.WatchAppInstallRoute
 import kotlinx.coroutines.CancellationException
@@ -53,7 +53,7 @@ import timber.log.Timber
  * What it finds is decided by [SetupCheck]. This reads the inputs again every two seconds while the
  * screen is in front, because most of them change on another screen or on another device.
  */
-class SetupCheckActivity : AppCompatActivity() {
+class SetupCheckActivity : LyraActivity() {
 
     private lateinit var container: LinearLayout
     private lateinit var done: MaterialButton

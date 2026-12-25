@@ -324,6 +324,20 @@ class MiscSettingsFragment : PreferenceFragmentCompatEx() {
             }
         }
 
+        findPreference<TwoStatePreference>(PhoneTheme.SYSTEM_COLORS_KEY)?.let { systemColors ->
+            systemColors.isVisible = PhoneTheme.offersSystemColors
+            systemColors.onPreferenceChangeListener = Preference.OnPreferenceChangeListener { _, newValue ->
+                // Stored first, as above.
+                systemColors.isChecked = newValue as Boolean
+                requireActivity().recreate()
+                true
+            }
+            val ownAccent = !PhoneTheme.usesSystemColors(requireContext())
+            SettingsSearchTargetResolver.OWN_ACCENT_ROWS.forEach {
+                findPreference<Preference>(it)?.isVisible = ownAccent
+            }
+        }
+
         findPreference<ListPreference>("app_language")?.let { languagePref ->
             languagePref.summary = "%s"
             languagePref.onPreferenceChangeListener =

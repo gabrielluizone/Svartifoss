@@ -20,7 +20,6 @@ import android.widget.TextView
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.annotation.DrawableRes
 import androidx.appcompat.app.AlertDialog
-import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.content.res.AppCompatResources
 import androidx.core.graphics.ColorUtils
 import androidx.core.graphics.drawable.DrawableCompat
@@ -52,8 +51,9 @@ import com.svartifoss.snfell.view.MusicLoadingBarsView
 import com.svartifoss.snfell.view.applyLyraDialogStyling
 import com.google.android.material.imageview.ShapeableImageView
 import com.svartifoss.snfell.common.CommunityThemeScreenshots
-import com.svartifoss.snfell.view.SystemBars
 import com.svartifoss.snfell.common.SampledBitmaps
+import com.svartifoss.snfell.view.LyraActivity
+import com.svartifoss.snfell.view.SystemBars
 import com.svartifoss.snfell.view.watchface.WatchPreviewView
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
@@ -112,7 +112,7 @@ private enum class OnlineThemeCompatibility {
  * it opens; searching, filtering and ordering subsequently happen on-device. A card always opens
  * a detail screen first, where adding/applying is a second explicit action.
  */
-class OnlineThemesActivity : AppCompatActivity() {
+class OnlineThemesActivity : LyraActivity() {
 
     private lateinit var themeRepository: WatchThemeRepository
     private lateinit var catalogRepository: OnlineThemesRepository

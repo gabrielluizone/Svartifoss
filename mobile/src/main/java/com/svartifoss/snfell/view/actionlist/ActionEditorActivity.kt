@@ -9,7 +9,6 @@ import android.os.Bundle
 import android.os.PersistableBundle
 import android.widget.ImageView
 import androidx.appcompat.app.AlertDialog
-import androidx.appcompat.app.AppCompatActivity
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
 import com.svartifoss.snfell.R
@@ -22,10 +21,11 @@ import com.svartifoss.snfell.view.showRoundCover
 import com.svartifoss.snfell.view.actionconfigs.ActionConfigFragment
 import com.svartifoss.snfell.view.buttonconfig.ActionPickerActivity
 import com.matejdro.wearutils.miscutils.BitmapUtils
+import com.svartifoss.snfell.view.LyraActivity
 import dagger.android.AndroidInjection
 import javax.inject.Inject
 
-class ActionEditorActivity : AppCompatActivity() {
+class ActionEditorActivity : LyraActivity() {
 
     companion object {
         const val EXTRA_ACTION = "Action"

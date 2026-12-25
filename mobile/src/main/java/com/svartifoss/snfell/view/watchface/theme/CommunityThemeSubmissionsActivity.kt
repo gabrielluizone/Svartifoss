@@ -8,13 +8,13 @@ import android.widget.ImageButton
 import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.appcompat.app.AlertDialog
-import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
 import com.google.android.material.button.MaterialButton
 import com.svartifoss.snfell.R
 import com.svartifoss.snfell.view.Notice
 import com.svartifoss.snfell.view.settings.PhoneTheme
 import com.svartifoss.snfell.view.LyraAccent
+import com.svartifoss.snfell.view.LyraActivity
 import com.svartifoss.snfell.view.MusicLoadingBarsView
 import com.svartifoss.snfell.view.SystemBars
 import com.svartifoss.snfell.view.applyLyraDialogStyling
@@ -34,7 +34,7 @@ import timber.log.Timber
  * not something the moderation flow records yet -- inventing one on this side would be guessing at
  * a verdict rather than reporting it.
  */
-class CommunityThemeSubmissionsActivity : AppCompatActivity() {
+class CommunityThemeSubmissionsActivity : LyraActivity() {
 
     private lateinit var submissions: CommunityThemeSubmissionsRepository
     private lateinit var onlineThemes: OnlineThemesRepository

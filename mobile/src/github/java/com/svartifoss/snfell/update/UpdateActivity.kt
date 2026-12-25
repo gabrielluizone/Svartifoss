@@ -10,7 +10,6 @@ import android.widget.ImageView
 import android.widget.ProgressBar
 import android.widget.TextView
 import androidx.annotation.DrawableRes
-import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.lifecycleScope
 import androidx.preference.PreferenceManager
@@ -22,6 +21,7 @@ import com.svartifoss.snfell.common.CommPaths
 import com.svartifoss.snfell.proto.WatchInfo
 import com.svartifoss.snfell.util.SimpleMarkdown
 import com.svartifoss.snfell.view.LyraAccent
+import com.svartifoss.snfell.view.LyraActivity
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.TimeoutCancellationException
 import kotlinx.coroutines.launch
@@ -43,7 +43,7 @@ import java.util.concurrent.TimeUnit
  * (older watch build / nothing paired yet) keeps the button available as long as the release
  * itself is new to the phone.
  */
-class UpdateActivity : AppCompatActivity() {
+class UpdateActivity : LyraActivity() {
 
     private lateinit var stateHeadline: TextView
     private lateinit var stateSub: TextView

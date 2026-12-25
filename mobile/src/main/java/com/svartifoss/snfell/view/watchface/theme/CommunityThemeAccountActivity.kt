@@ -10,13 +10,13 @@ import android.widget.ImageView
 import android.widget.RadioGroup
 import android.widget.TextView
 import androidx.appcompat.app.AlertDialog
-import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
 import com.google.android.material.button.MaterialButton
 import com.svartifoss.snfell.R
 import com.svartifoss.snfell.view.Notice
 import com.svartifoss.snfell.view.settings.PhoneTheme
 import com.svartifoss.snfell.view.LyraAccent
+import com.svartifoss.snfell.view.LyraActivity
 import com.svartifoss.snfell.view.MusicLoadingBarsView
 import com.svartifoss.snfell.view.SystemBars
 import com.svartifoss.snfell.view.applyLyraDialogStyling
@@ -36,7 +36,7 @@ import timber.log.Timber
  * the account that could ask for them back. The one thing the app must collect is the decision
  * only the author can make -- whether those published themes stay.
  */
-class CommunityThemeAccountActivity : AppCompatActivity() {
+class CommunityThemeAccountActivity : LyraActivity() {
 
     private lateinit var accountRepository: CommunityThemeAccountRepository
     private lateinit var deletionRepository: CommunityThemeAccountDeletionRepository

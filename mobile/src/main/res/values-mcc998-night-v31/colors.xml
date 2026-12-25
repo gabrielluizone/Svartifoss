@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The dark half of values-mcc998-v31. -->
+    <color name="lyra_accent">@android:color/system_accent1_200</color>
+    <color name="lyra_background">@android:color/system_neutral1_900</color>
+    <color name="lyra_surface">@android:color/system_neutral1_800</color>
+    <color name="lyra_on_surface">@android:color/system_neutral1_100</color>
+    <color name="lyra_text_secondary">@android:color/system_neutral2_300</color>
+    <color name="lyra_nav_inactive">@android:color/system_neutral2_300</color>
+    <color name="lyra_pref_summary">@android:color/system_neutral2_300</color>
+    <color name="lyra_divider">@android:color/system_neutral2_700</color>
+    <color name="lyra_outline">@android:color/system_neutral2_700</color>
+    <color name="notice_surface">@android:color/system_neutral1_800</color>
+</resources>

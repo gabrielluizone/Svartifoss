@@ -25,7 +25,6 @@ import android.widget.LinearLayout
 import android.widget.SeekBar
 import android.widget.TextView
 import androidx.appcompat.app.AlertDialog
-import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.core.content.ContextCompat
 import androidx.core.graphics.ColorUtils
@@ -47,6 +46,7 @@ import com.svartifoss.snfell.notifications.MediaNotificationActions
 import com.svartifoss.snfell.notifications.PlayerNotificationButton
 import com.svartifoss.snfell.notifications.inferMediaActionSemantic
 import com.svartifoss.snfell.view.LyraAccent
+import com.svartifoss.snfell.view.LyraActivity
 import com.svartifoss.snfell.view.applyLyraDialogStyling
 import com.svartifoss.snfell.view.mainactivity.QueueAdapter
 import kotlinx.coroutines.Dispatchers
@@ -79,7 +79,7 @@ import kotlinx.coroutines.withContext
  *
  * Not exported: only the notification's PendingIntent starts it.
  */
-class PlaybackQueueActivity : AppCompatActivity() {
+class PlaybackQueueActivity : LyraActivity() {
 
     private var dialog: AlertDialog? = null
     private lateinit var views: Views

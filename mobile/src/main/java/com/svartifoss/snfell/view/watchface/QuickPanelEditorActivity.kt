@@ -19,7 +19,6 @@ import android.widget.PopupMenu
 import android.widget.TextView
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AlertDialog
-import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 import androidx.core.content.res.ResourcesCompat
 import androidx.core.graphics.ColorUtils
@@ -60,8 +59,9 @@ import com.svartifoss.snfell.common.buttonconfig.GESTURE_SINGLE_TAP
 import com.svartifoss.snfell.config.ActionConfig
 import com.svartifoss.snfell.config.CustomIconStorage
 import com.svartifoss.snfell.di.GlobalConfig
-import com.svartifoss.snfell.view.LyraSheet
 import com.svartifoss.snfell.view.LyraAccent
+import com.svartifoss.snfell.view.LyraActivity
+import com.svartifoss.snfell.view.LyraSheet
 import com.svartifoss.snfell.view.Notice
 import com.svartifoss.snfell.view.applyLyraDialogStyling
 import com.svartifoss.snfell.view.buttonconfig.ActionPickerActivity
@@ -88,7 +88,7 @@ import kotlin.math.roundToInt
  * shows the original arrangement, and the first edit starts from exactly that, so adopting blocks
  * is not itself a visible change.
  */
-class QuickPanelEditorActivity : AppCompatActivity(),
+class QuickPanelEditorActivity : LyraActivity(),
         RecyclerViewDragDropManager.OnItemDragEventListener {
 
     @Inject

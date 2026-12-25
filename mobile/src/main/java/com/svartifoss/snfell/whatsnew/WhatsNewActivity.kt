@@ -9,7 +9,6 @@ import android.view.ViewGroup
 import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
-import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.lifecycleScope
 import com.google.android.gms.wearable.Wearable
@@ -20,6 +19,7 @@ import com.svartifoss.snfell.common.AdaptiveTextContrast
 import com.svartifoss.snfell.common.CommPaths
 import com.svartifoss.snfell.proto.WatchInfo
 import com.svartifoss.snfell.view.LyraAccent
+import com.svartifoss.snfell.view.LyraActivity
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.tasks.await
 import timber.log.Timber
@@ -34,7 +34,7 @@ import timber.log.Timber
  * (`update_whats_new`, `update_state_current`, `update_device_*`); the notes themselves are the
  * `whats_new_item_*` strings, listed with their glyphs by [WhatsNewPrompt.items].
  */
-class WhatsNewActivity : AppCompatActivity() {
+class WhatsNewActivity : LyraActivity() {
 
     private lateinit var watchVersionText: TextView
 

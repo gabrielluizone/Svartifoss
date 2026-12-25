@@ -109,7 +109,8 @@ object SettingsSearchIndex {
                                     .takeIf { it.isNotEmpty() && it !in EXCLUDED_CATEGORIES }
                                     ?.let { SettingsCatalog.sectionForCategory(sections, it) }
                             categoryDepth = parser.depth
-                        } else if (key == "watch_audio_output" && !WatchAudioAccess.offered(context)) {
+                        } else if (key == "watch_audio_output" && !WatchAudioAccess.offered(context) ||
+                                key == PhoneTheme.SYSTEM_COLORS_KEY && !PhoneTheme.offersSystemColors) {
                             // The page hides it on this phone.
                         } else if (key.isNotEmpty() && title.isNotEmpty()) {
                             // A row outside any category, or in one no section shows, cannot be

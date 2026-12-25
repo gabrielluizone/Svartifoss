@@ -15,6 +15,8 @@
     <string name="theme_system">Follow System</string>
     <string name="setting_true_black">True Black</string>
     <string name="setting_true_black_description">Saves power on OLED screens. Used whenever the app is dark.</string>
+    <string name="setting_system_colors">Colors from your wallpaper</string>
+    <string name="setting_system_colors_description">The app uses the system’s Material You colors instead of its own and of the cover’s. The watch keeps its colors.</string>
     <string name="setting_language">Language</string>
     <string name="language_system">Follow System</string>
     <string name="language_change_watch_notice">The watch follows this language too, once it syncs.</string>

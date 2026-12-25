@@ -1,5 +1,6 @@
 package com.svartifoss.snfell.view.mainactivity
 
+import android.content.Context
 import android.content.Intent
 import android.media.MediaMetadata
 import android.media.session.MediaController
@@ -263,17 +264,7 @@ class MainActivity : WearCompanionPhoneActivity(),
         applyAccentColor(color)
     }
 
-    private fun resolveDefaultAccent(): Int {
-        val customHex = PreferenceManager.getDefaultSharedPreferences(this)
-            .getString("custom_accent_color", null)
-        return if (customHex != null) {
-            try { android.graphics.Color.parseColor(customHex) } catch (e: Exception) {
-                ContextCompat.getColor(this, R.color.lyra_accent)
-            }
-        } else {
-            ContextCompat.getColor(this, R.color.lyra_accent)
-        }
-    }
+    private fun resolveDefaultAccent(): Int = LyraAccent.withoutCover(this)
 
     private val playFabRunnable = Runnable {
         // Whether something is actually playing, not the mini player's own visibility - those
@@ -288,6 +279,8 @@ class MainActivity : WearCompanionPhoneActivity(),
         binding.fabPlay.visibility =
                 if (miniPlayerController == null && !hidesPlayFab) View.VISIBLE else View.GONE
     }
+
+    override fun attachBaseContext(newBase: Context) = super.attachBaseContext(PhoneTheme.dress(newBase))
 
     override fun onCreate(savedInstanceState: Bundle?) {
         AndroidInjection.inject(this)
@@ -852,7 +845,7 @@ class MainActivity : WearCompanionPhoneActivity(),
 
     private fun updateDynamicAccentFromArt(art: Bitmap?, description: String?) {
         val prefs = PreferenceManager.getDefaultSharedPreferences(this)
-        if (!prefs.getBoolean("dynamic_accent_color", true)) {
+        if (!prefs.getBoolean("dynamic_accent_color", true) || PhoneTheme.usesSystemColors(this)) {
             if (dynamicAccentColor != null) {
                 dynamicAccentColor = null
                 lastPaletteArt = null

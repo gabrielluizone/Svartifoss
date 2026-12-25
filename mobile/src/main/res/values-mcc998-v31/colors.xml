@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The app's colours when "Colors from your wallpaper" is on, see PhoneTheme.dress. Android
+         names a colour by how dark it is: 0 is white and 1000 is black. -->
+    <color name="lyra_accent">@android:color/system_accent1_600</color>
+    <color name="lyra_background">@android:color/system_neutral1_10</color>
+    <color name="lyra_surface">@android:color/system_neutral1_50</color>
+    <color name="lyra_on_surface">@android:color/system_neutral1_900</color>
+    <color name="lyra_text_secondary">@android:color/system_neutral2_600</color>
+    <color name="lyra_nav_inactive">@android:color/system_neutral2_600</color>
+    <color name="lyra_pref_summary">@android:color/system_neutral2_600</color>
+    <color name="lyra_divider">@android:color/system_neutral2_100</color>
+    <color name="lyra_outline">@android:color/system_neutral2_200</color>
+    <color name="notice_surface">@android:color/system_neutral1_0</color>
+</resources>
