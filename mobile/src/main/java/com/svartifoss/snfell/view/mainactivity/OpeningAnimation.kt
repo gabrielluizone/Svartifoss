@@ -10,15 +10,12 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.ImageView
 import androidx.annotation.RequiresApi
-import androidx.core.view.GravityCompat
-import androidx.core.view.doOnLayout
 import androidx.core.view.doOnPreDraw
-import androidx.drawerlayout.widget.DrawerLayout
 import androidx.interpolator.view.animation.FastOutSlowInInterpolator
 import com.svartifoss.snfell.R
 import com.svartifoss.snfell.view.settings.PhoneTheme
 
-/** Traço draws the same three contours on launch and each time the drawer opens. */
+/** Traço draws the three contours on launch. */
 internal class OpeningAnimation {
     private var startDrawing: (() -> Unit)? = null
     private var remove: (() -> Unit)? = null
@@ -32,24 +29,6 @@ internal class OpeningAnimation {
 
     private fun newMark(context: Context) =
             context.getDrawable(R.drawable.traco) as AnimatedVectorDrawable
-
-    fun bindDrawerLogo(drawer: DrawerLayout, logo: ImageView) {
-        if (!animationsEnabled(logo.context)) return
-
-        val mark = newMark(logo.context)
-        logo.setImageDrawable(mark)
-        // Keep the original 36 dp glyph in its 56 dp slot despite the splash icon's safe zone.
-        logo.scaleX = 1.73f
-        logo.scaleY = 1.73f
-        drawer.addDrawerListener(object : DrawerLayout.SimpleDrawerListener() {
-            override fun onDrawerOpened(drawerView: View) = mark.start()
-            override fun onDrawerClosed(drawerView: View) = mark.reset()
-        })
-        // A drawer restored open after rotation skips the slide and its listener.
-        drawer.doOnLayout {
-            if (drawer.isDrawerOpen(GravityCompat.START)) mark.start()
-        }
-    }
 
     fun show(activity: Activity) {
         if (!animationsEnabled(activity)) return

@@ -4,7 +4,7 @@
 
 ### Added
 
-- **The Svartifoss logo draws itself.** Watch the note take shape when you open the phone app or its side menu.
+- **The Svartifoss logo draws itself.** Watch the note take shape when you open the phone app.
 - **Switch between the players open on your phone.** The new Switch player action shows the song in each one, with the app's symbol and whether it is playing or paused, for example a podcast waiting behind the music. Pick one and it starts playing, with the watch in control of it. Tapping the song's name in the quick panel opens the same list, and with nothing playing that line reads Switch player. New installs have it in the actions menu, and you can add it to any button.
 - **Previous and next fit what is playing.** During a podcast or an audiobook they go 10 seconds back and 30 ahead, and during a long video 10 each way. An app that shows other amounts on its own buttons, such as 15 seconds, gets those. The buttons on the watch show the amount. Songs still change tracks. If an app gets it wrong, choose what the buttons do in it under Settings → Behavior → Previous and next buttons.
 - **Or decide it yourself.** “Let the music app decide” is a new switch in the window where you assign actions to the left side, the right side and the center, and to any other button that changes track. It starts on. Turn it off and the button does exactly what you chose, in every app.

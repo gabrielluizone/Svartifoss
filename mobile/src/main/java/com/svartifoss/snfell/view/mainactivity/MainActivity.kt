@@ -1193,7 +1193,6 @@ class MainActivity : WearCompanionPhoneActivity(),
 
     private fun setupNavDrawerHeader() {
         val header = binding.navView.getHeaderView(0)
-        opening.bindDrawerLogo(binding.drawerLayout, header.findViewById(R.id.drawer_app_logo))
         val versionName = try {
             packageManager.getPackageInfo(packageName, 0).versionName
         } catch (_: Exception) {
