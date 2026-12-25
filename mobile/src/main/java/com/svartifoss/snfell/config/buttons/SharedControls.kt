@@ -2,8 +2,11 @@ package com.svartifoss.snfell.config.buttons
 
 import android.content.Context
 import com.svartifoss.snfell.actions.PhoneAction
+import com.svartifoss.snfell.actions.playback.PlayPauseToggleAction
+import com.svartifoss.snfell.common.actions.StandardActions
 import com.svartifoss.snfell.common.buttonconfig.ButtonInfo
 import com.svartifoss.snfell.config.ActionConfig
+import com.svartifoss.snfell.config.actionKeyOf
 import java.io.File
 
 /**
@@ -22,7 +25,20 @@ class SharedControls(private val context: Context, private val config: ActionCon
         val replaced = configOf(!fromPlaying)
         // Nothing is replaced unless it was set aside first.
         if (!storage(!fromPlaying).saveButtons(replaced.getAllActions())) return
-        replaced.replaceWith(configOf(fromPlaying))
+        val kept = configOf(fromPlaying)
+        val halves = kept.getAllActions().filter { coversOneState(actionKeyOf(it.value)) }
+                .map { it.key to it.value }
+        if (halves.isNotEmpty()) {
+            halves.forEach { (button, action) -> kept.saveButtonAction(button, toggleLike(action)) }
+            kept.commit()
+        }
+        replaced.replaceWith(kept)
+    }
+
+    private fun toggleLike(action: PhoneAction) = PlayPauseToggleAction(context).apply {
+        customTitle = action.customTitle
+        customIconUri = action.customIconUri
+        followsPlayer = action.followsPlayer
     }
 
     /** Gives the replaced controls back. What was changed meanwhile stays on the other state. */
@@ -64,6 +80,10 @@ class SharedControls(private val context: Context, private val config: ActionCon
     }
 
     companion object {
+        /** A pause alone can never start the music again, so one set of controls needs both. */
+        fun coversOneState(actionKey: String): Boolean =
+                actionKey == StandardActions.ACTION_PLAY || actionKey == StandardActions.ACTION_PAUSE
+
         fun isOn(context: Context): Boolean =
                 file(context, true).exists() || file(context, false).exists()
 
