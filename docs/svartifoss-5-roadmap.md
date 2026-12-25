@@ -100,6 +100,22 @@ Chosen by the owner on 2026-12-22. The theme is a watch that knows what is playi
 | G8 | Change the phone's audio output from the watch, Android 15 and newer | built and tested on an Android 15 emulator (2026-12-24) with a stand-in player; not tried on a phone or a watch |
 | G9 | One set of controls for playing and stopped (`SharedControls.kt`), and picking a player starts it | written and unit tested (2026-12-24), not seen on a device |
 
+### H. The owner's corrections (2026-12-24 and 25)
+
+Looked at on an Android 15 emulator, not on a phone or a watch.
+
+| # | Work | Status |
+| --- | --- | --- |
+| H1 | Previous and next buttons only in Settings → Behavior, as before | done |
+| H2 | One set of controls for both states is a chain at the end of the Touch zones line, not a fixed row | done |
+| H3 | The player says what the sides and the centre do, on by default, with a switch where the action is assigned (`music/PlayerButtons.kt`, `config/buttons/PlayerControls.kt`) | done, not tried with a real player |
+| H4 | Desaturated color works in the light theme and on pale covers (`view/CoverAccent.kt`) | done |
+| H5 | Colors from the wallpaper on Android 12 and newer (`PhoneTheme.dress`) | done |
+| H6 | Screens drawn behind the system bars, with the touch of a tab reaching the end of the screen (`view/SystemBars.kt`) | done |
+| H7 | The four tabs hidden while an area of the Watch tab is open, and the shadow under the preview no longer cut | done |
+| H8 | Update your watch appearance shows what changes and why, and appears only when something does (`view/watchface/look/`) | done |
+| H9 | An animation when the app opens | four options drawn, waiting for the owner to choose |
+
 ### F. Before the launch
 
 | # | Work | Status |
@@ -213,8 +229,10 @@ What the emulator showed on 2026-12-24, with the app itself and a stand-in playe
 
 Not known yet: the window with a watch that is really paired (the emulator has none, so only the window itself was seen), the list on a watch, whether every player offers its routes to a proxy router, Bluetooth outputs, and how Play reviews an app that asks for the watch profile.
 
-## Where the work stopped on 2026-12-24
+## Where the work stopped on 2026-12-25
 
+- **Waiting for the owner:** which of the four opening animations to build. On Android 12 and newer it goes into the system's splash screen, which allows one second. Older phones need an overlay of our own in `MainActivity`.
+- **Section H was only seen on an emulator.** The Android version of the owner's phone (10) draws the bars and the opening screen in another way, so both need a look there.
 - **Not seen on a device yet:** dragging a notice away, Switch player starting the pick, one set of controls, the new button and Pick action windows, the setup check, the sleep timer's fade, pausing on falling asleep, the first-run tips and the audio output.
 - **Trade-offs of the 4.4.4 watch fixes to look at again:** Chat and the always-on screen ignore the system's font size, and below 225 dp the Tiles lost their heading and the media Tile its caption.
 - **App text** is written in English only until F1.
