@@ -22,10 +22,9 @@ import timber.log.Timber
  * library-side error can never crash the caller. The shortcuts Tile is included because its
  * app-opening action follows the current album accent too.
  *
- * Both callers request the update synchronously on the main thread (from a `LiveData` observer in
- * [WatchMusicService] and from [MusicStateListenerService.onDataChanged]). The runtime guard stays
- * in place because these are best-effort hints: a vendor renderer failure must never crash the
- * player, and the Tile still has a one-minute freshness fallback.
+ * Asked for by [MusicStateListenerService], when the DataItem that they read has landed. The
+ * runtime guard stays in place because these are best-effort hints: a vendor renderer failure must
+ * never crash the player, and the Tile still has a one-minute freshness fallback.
  */
 object GlanceableSurfaces {
     fun requestUpdate(context: Context) {
@@ -100,8 +99,8 @@ object GlanceableSurfaces {
      * position itself keeps steady playback - every republish for a volume step lands on the same
      * start - from asking at all, while a seek moves it by however far it jumped.
      *
-     * Called from both the manifest listener and the running service; the shared reading makes the
-     * second call for one state a no-op.
+     * Call it for the DataItem and never for the message that races it: the complication reads the
+     * item, so it would draw the old one, and the item's own call would then find nothing new.
      */
     fun onMusicState(context: Context, state: MusicState?) {
         val reading = state?.let {

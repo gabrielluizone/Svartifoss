@@ -104,7 +104,6 @@ class WatchMusicService : LifecycleService() {
 
     private lateinit var mediaSession: WatchMediaSession
 
-    private var lastGlanceableFingerprint: String? = null
 
     private var foregroundActive = false
     private var hideWhileIdle = false
@@ -138,23 +137,9 @@ class WatchMusicService : LifecycleService() {
             // Recents/launcher shows the OngoingActivity *status text* under the app name - not
             // the media session metadata - so it must be re-posted whenever the track changes.
             refreshOngoingStatus()
-
-            // Keep the glanceable surfaces (Tile, album-art complication) in sync - but only when
-            // a field they actually render changed. The phone transmits state on every volume
-            // step and seek too; update requests are rate-limited by the system, so spamming one
-            // per state change could get the request that carries a new track/cover dropped.
-            val fingerprint =
-                    "${state?.title}|${state?.displayArtist()}|${state?.playing}|" +
-                            "${state?.albumArtPending}|${resource?.status}"
-            if (fingerprint != lastGlanceableFingerprint) {
-                lastGlanceableFingerprint = fingerprint
-                GlanceableSurfaces.requestUpdate(this)
-            }
-            GlanceableSurfaces.onMusicState(this, state)
         }
         phoneConnection.albumArt.observe(this) { albumArt ->
             mediaSession.update(phoneConnection.musicState.value?.data, albumArt)
-            GlanceableSurfaces.requestComplicationUpdate(this)
         }
 
         createWearNotification()

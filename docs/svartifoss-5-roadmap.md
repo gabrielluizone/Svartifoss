@@ -68,6 +68,7 @@ Order is by what the person installing the app gains, then by risk.
 | C3 | Shortcut icon on the watch face stops moving while the music is paused | done, not seen on a watch |
 | C4 | Animations respect battery saver and "remove animations" | done, not seen on a watch |
 | C5 | The phone reacts to volume settings, not to every system setting | done |
+| C6 | Tiles and complications refresh once per change, asked for only when the state they read has landed (`MusicNews`) | done, not seen on a watch |
 
 ### D. Size and opening time
 

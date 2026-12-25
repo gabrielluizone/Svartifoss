@@ -48,6 +48,7 @@
 - **Test the pinch on your wrist.** Gesture settings → Test on watch counts for 20 seconds what each detector notices, without running anything.
 - **The watch respects battery saver and “Remove animations”.** With battery saver on, waves, dancing bars and turning shapes stand still, the progress moves in steps, and a long title ends in an ellipsis instead of scrolling. “Remove animations” stops the decorative motion and keeps long titles scrolling, so you can still read them.
 - **Less goes over Bluetooth while you are not looking.** With the app’s screens closed, a new song sends its title, its state and its cover, but no longer the whole queue with its pictures. The queue catches up as soon as you open the app.
+- **Tiles and complications refresh once per change.** A new song used to ask for the same refresh several times.
 - **The watch app is about 31 MB smaller.** It keeps the fonts the layouts use and a few favourites, and gets any other font you pick from the phone. The first time takes a few seconds, with Google Sans in its place, and the font then stays on the watch. Both apps need this version for it.
 - **Settings reach the watch in a much smaller package.** Every change you make on the phone sends about an eighth of what it did. Both apps need this version for it.
 - **The phone app runs behind the navigation buttons.** The bar at the bottom of the screen is transparent now, also with gestures, and the mark of a touch on a tab is no longer cut there.
