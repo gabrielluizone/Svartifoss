@@ -114,7 +114,7 @@ Looked at on an Android 15 emulator, not on a phone or a watch.
 | H6 | Screens drawn behind the system bars, with the touch of a tab reaching the end of the screen (`view/SystemBars.kt`) | done |
 | H7 | The four tabs hidden while an area of the Watch tab is open, and the shadow under the preview no longer cut | done |
 | H8 | Update your watch appearance shows what changes and why, and appears only when something does (`view/watchface/look/`) | done |
-| H9 | An animation when the app opens | four options drawn, waiting for the owner to choose |
+| H9 | An animation when the app opens | the owner chose Traço; not built. Drawing and notes in `tools/opening-animation/` |
 
 ### F. Before the launch
 
@@ -231,7 +231,9 @@ Not known yet: the window with a watch that is really paired (the emulator has n
 
 ## Where the work stopped on 2026-12-25
 
-- **Waiting for the owner:** which of the four opening animations to build. On Android 12 and newer it goes into the system's splash screen, which allows one second. Older phones need an overlay of our own in `MainActivity`.
+- **Next:** build the opening animation Traço (H9, `tools/opening-animation/README.md`).
+- **Look first at the dark theme.** When the emulator was changed to dark with the app open, the screen was still black nine seconds later. It was short of memory at that moment, so it is not known whether the app has a fault.
+- **Never seen on a screen:** the new Update your watch appearance window (change any setting, then Player → Reset this layout opens the same one), the fade behind the three navigation buttons over a list, and the wallpaper colors on the dark theme and with True Black.
 - **Section H was only seen on an emulator.** The Android version of the owner's phone (10) draws the bars and the opening screen in another way, so both need a look there.
 - **Not seen on a device yet:** dragging a notice away, Switch player starting the pick, one set of controls, the new button and Pick action windows, the setup check, the sleep timer's fade, pausing on falling asleep, the first-run tips and the audio output.
 - **Trade-offs of the 4.4.4 watch fixes to look at again:** Chat and the always-on screen ignore the system's font size, and below 225 dp the Tiles lost their heading and the media Tile its caption.
