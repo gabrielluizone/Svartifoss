@@ -47,9 +47,13 @@ class WearMusicCenter : android.app.Application() {
             Timber.plant(ErrorsOnlyExceptionWearTree(this))
         }
 
-        val fileLogger = FileLogger.getInstance(this)
-        fileLogger.activate()
-        Timber.plant(fileLogger)
+        // The Play build has no part that could send this file to the phone (see its manifest), so
+        // there it would only be written, every few seconds, for nobody.
+        if (isDebuggable || BuildConfig.FLAVOR != "play") {
+            val fileLogger = FileLogger.getInstance(this)
+            fileLogger.activate()
+            Timber.plant(fileLogger)
+        }
 
         // Before any screen exists, so the first one to be resumed is already known.
         FrontActivity.register(this)
