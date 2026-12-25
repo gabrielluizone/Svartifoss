@@ -498,6 +498,8 @@ class WatchPreviewView @JvmOverloads constructor(
     private var nowPlayingTitle: String? = null
     private var nowPlayingArtist: String? = null
     private var liveArt: Bitmap? = null
+    /** What [liveArt] was made from, kept after [nowPlayingSource] moves on - see [recycleOwned]. */
+    private var liveArtSource: Bitmap? = null
     private var liveArtBlurred: Bitmap? = null
     /** Frosted-rim composition plus the source and radius it was built from - see [frostedPreviewArt]. */
     private var frostedPreviewArt: Bitmap? = null
@@ -2116,6 +2118,7 @@ class WatchPreviewView @JvmOverloads constructor(
         liveArt = null
         liveArtBlurred = null
         liveOverlayArtBlurred = null
+        liveArtSource = nowPlayingSource
         val source = nowPlayingSource ?: return
         val size = min(width, height)
         if (size <= 0) {
@@ -2536,14 +2539,18 @@ class WatchPreviewView @JvmOverloads constructor(
     }
 
     /**
-     * Frees [bitmap] unless something else may still draw it: the caller's [nowPlayingSource], or
-     * a shared sample picture. The second check has to live here rather than at the call sites:
+     * Frees [bitmap] unless something else may still draw it: the caller's cover, or a shared
+     * sample picture. The second check has to live here rather than at the call sites:
      * [FrostedEdges.compose] and [BitmapBlur] hand their input straight back at radius 0, so a
      * "derived" bitmap a caller believes it owns can be the shared sample itself.
+     *
+     * The cover is asked about twice, because this runs when the next one has already replaced it
+     * in [nowPlayingSource]: a cover of exactly this view's size comes out of [centerCrop] as the
+     * same bitmap, and the mini player may still be drawing it.
      */
     private fun recycleOwned(bitmap: Bitmap?) {
         if (bitmap != null && !bitmap.isRecycled && bitmap !== nowPlayingSource &&
-                !sampleArtwork.holds(bitmap)) {
+                bitmap !== liveArtSource && !sampleArtwork.holds(bitmap)) {
             bitmap.recycle()
         }
     }

@@ -22,7 +22,7 @@
 
 ### Changed
 
-- **Choosing a style shows your watch large.** The picker draws the watch with the value you tap, and you can swipe it to see the ones beside it. Below, every option shows only the thing you are choosing, such as one mini button or one queue row, so you can read it. **Use this**, at the top, keeps it, and Back leaves your watch as it was. On a built-in theme, **Restore default** puts a setting you changed back to how that layout comes.
+- **Choosing a style shows your watch large.** The picker draws the watch with the value you tap, and you can swipe it to see the ones beside it. Below, every option shows only the thing you are choosing, such as one mini button or one queue row, so you can read it. **Use this**, at the bottom, keeps it, and Back leaves your watch as it was. On a built-in theme, **Restore default** puts a setting you changed back to how that layout comes.
 - **New installs open on Expressive.** The first screen on the watch now shows play and pause, the track buttons, the progress ring and three quick buttons. It used to be Studio with its controls hidden. Taps also vibrate from the start.
 - **New installs start with controls that fit the phone and the watch.** The watch's side buttons work right away, and the music apps on your phone fill the actions menu and the buttons shown while nothing plays. The left and right edges change tracks, the top opens the queue and the bottom opens the lyrics, whether or not music is playing. An existing setup is not touched.
 - **A setup check shows what is missing between your music and the watch.** It opens on a new install and walks through notification access, the watch and its app, and a first song, with a button for each. If Android blocks the access for an app installed outside the store, it says how to allow it. Open it again from the guide or from Settings → Data & support.
@@ -65,6 +65,7 @@
 
 - **The mini-button curves look different from each other.** With three buttons, Soft, Medium and Curved drew the same row on the watch. Each now tilts its buttons its own amount.
 - **The preview shows the Spread mini buttons.** The phone drew the buttons close together while the watch spread them apart.
+- **A song cover can no longer close the phone app.** In the Watch tab, a cover of exactly the preview's size could be freed while the mini player was still showing it.
 - **Restoring a backup works again.** A file kept by one of the app's libraries went into the backup and made the restore refuse the whole file. Backups you already have can be restored.
 - **Settings no longer flashes “No watch connected”.** The notice showed for a moment at every opening, even with the watch connected.
 - **Descriptions and chosen values are shown in full.** Long ones ended in “…” in the settings and in the Watch tab. The descriptions are also shorter and plainer now.
