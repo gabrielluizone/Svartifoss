@@ -120,16 +120,6 @@
             android:defaultValue="@string/app_icon_default"
             android:entries="@array/app_icon_style_entries"
             android:entryValues="@array/app_icon_style_values"
-            android:summary="%s"
-            android:layout="@layout/pref_item" />
-
-        <com.svartifoss.snfell.view.settings.AppIconStylePreference
-            android:key="wear_app_icon_style"
-            android:icon="@drawable/ic_palette"
-            android:title="@string/setting_app_icon_style"
-            android:entries="@array/app_icon_style_entries"
-            android:entryValues="@array/app_icon_style_values"
-            android:summary="%s"
             android:layout="@layout/pref_item" />
 
         <com.matejdro.wearutils.preferences.compat.SwitchPreferenceEx

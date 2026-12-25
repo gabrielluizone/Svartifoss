@@ -8,7 +8,6 @@
                 android:color="@color/lyra_divider" />
         </shape>
     </item>
-    <item android:drawable="@drawable/ic_launcher_kitkat_plate" android:top="-11dp" android:bottom="-11dp" android:left="-11dp" android:right="-11dp" />
     <item android:top="-11dp" android:bottom="-11dp" android:left="-11dp" android:right="-11dp">
         <bitmap
             android:src="@drawable/ic_launcher_kitkat_robot"
