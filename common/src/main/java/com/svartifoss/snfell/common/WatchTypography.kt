@@ -311,6 +311,17 @@ object WatchTypography {
                 "'slnt' $slant, 'GRAD' ${axes.grade}, 'ROND' ${axes.roundness}"
     }
 
+    /**
+     * Whether a Flex line has strokes closer to Google Sans Bold than to Google Sans Regular. The
+     * plain Google Sans comes in those two weights and draws the letters Flex lacks.
+     *
+     * Measured on the stem of an "l", in thousandths of the text size: Regular 85 and Bold 131;
+     * Flex 85 at weight 400, 112 at 515, 133 at 600. A grade of 100 adds 19, as much as 80 units
+     * of weight. Halfway between the two fonts is a Flex weight of 500.
+     */
+    fun flexLooksBold(spec: TextSpec, axes: FlexAxes): Boolean =
+            spec.weight + axes.grade * .8f >= 500f
+
     fun titleSpec(prefs: SharedPreferences, context: AppearanceContext): TextSpec = TextSpec(
             weight = normalizeWeight(
                     FaceScopedPreferences.getInt(prefs, MiscPreferences.WEAR_TITLE_FONT_WEIGHT, context)),

@@ -4,14 +4,19 @@ import android.content.Context
 import android.content.SharedPreferences
 import android.graphics.Typeface
 import androidx.compose.runtime.staticCompositionLocalOf
+import androidx.compose.ui.text.font.AndroidFont
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontLoadingStrategy
+import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontVariation
 import androidx.compose.ui.text.font.FontWeight
 import androidx.core.content.res.ResourcesCompat
 import com.svartifoss.snfell.R
 import com.svartifoss.snfell.common.FaceScopedPreferences
 import com.svartifoss.snfell.common.DeviceLocalAppearance
+import com.svartifoss.snfell.common.FlexTypefaceCache
+import com.svartifoss.snfell.common.FlexTypefaces
 import com.svartifoss.snfell.common.MiscPreferences
 import com.svartifoss.snfell.common.PaletteTransforms
 import com.svartifoss.snfell.common.ThemeAppearance
@@ -68,64 +73,50 @@ val GoogleSansFamily = FontFamily(
 )
 
 /**
- * Google Sans Flex at its own default instance (wght 400, every other axis at its `fvar` default -
- * see [com.svartifoss.snfell.common.WatchTypography.IDENTITY_FLEX_AXES]). Used wherever a single,
- * non-variable [FontFamily] is enough - the font catalog fallback and the awake clock, which
- * deliberately does not follow the per-element weight/axis controls (see
- * [com.svartifoss.snfell.watch.view.face.NowPlayingFaceState.clockFont]).
- *
- * Title/artist text needs a *different* instance per element (their own weight/slant plus the
- * shared width/optical-size/grade/roundness axes), which a single static [FontFamily] cannot
- * express - see [flexFontFamily] for that path.
+ * Google Sans Flex at its own default instance, every axis at its `fvar` default (see
+ * [WatchTypography.IDENTITY_FLEX_AXES]). Used where a single font is enough, as in the font
+ * catalog's fallback. A line with a weight, a slant or axes of its own takes [flexFontFamily].
  */
-val GoogleSansFlexFamily = FontFamily(Font(R.font.google_sans_flex, FontWeight.Normal))
+val GoogleSansFlexFamily: FontFamily =
+        flexFontFamily(WatchTypography.IDENTITY_TEXT, WatchTypography.IDENTITY_FLEX_AXES)
 
 /**
- * A Google Sans Flex [FontFamily] pinned to one element's resolved axis values. Built fresh per
- * call rather than cached: title and artist typically differ (their own weight/slant), and the
- * four shared axes can change independently, so there is no single stable instance to reuse the
- * way [GoogleSansFlexFamily] is for axis-agnostic callers.
+ * A Google Sans Flex [FontFamily] pinned to one element's resolved axis values.
  *
  * `wght`/`slnt` use [spec]'s own weight/italic - the same pair every other font's [Typeface.create]
  * weight-matching path already reads - so Flex does not introduce a second, conflicting weight
- * control; `wdth`/`opsz`/`GRAD`/`ROND` come from the shared [axes]. The classic View face resolves
- * the equivalent instance via `Typeface.Builder.setFontVariationSettings`
- * ([com.svartifoss.snfell.common.WatchTypography.flexVariationSettings]), built from the same
- * [spec]/[axes] pair, so both rendering paths agree.
+ * control; `wdth`/`opsz`/`GRAD`/`ROND` come from the shared [axes].
+ *
+ * It loads through [flexTypeface], so Compose and the Views draw with the very same object.
  */
-@OptIn(androidx.compose.ui.text.ExperimentalTextApi::class)
 fun flexFontFamily(
-        spec: com.svartifoss.snfell.common.WatchTypography.TextSpec,
-        axes: com.svartifoss.snfell.common.WatchTypography.FlexAxes
-): FontFamily {
-    val weight = spec.weight.coerceIn(1, 1000)
-    val slant = if (spec.italic) {
-        com.svartifoss.snfell.common.WatchTypography.FLEX_SLANT_ITALIC
-    } else {
-        com.svartifoss.snfell.common.WatchTypography.FLEX_SLANT_UPRIGHT
-    }
-    return FontFamily(
-            Font(
-                    resId = R.font.google_sans_flex,
-                    weight = FontWeight(weight),
-                    // Declared to match what callers (AdaptiveTitleText/ArtistLineText) request at
-                    // the Text() level - an exact match skips Compose's synthetic italic, which
-                    // would otherwise double up on top of the real `slnt` axis already below.
-                    style = if (spec.italic) {
-                        androidx.compose.ui.text.font.FontStyle.Italic
-                    } else {
-                        androidx.compose.ui.text.font.FontStyle.Normal
-                    },
-                    variationSettings = FontVariation.Settings(
-                            FontVariation.weight(weight),
-                            FontVariation.width(axes.width),
-                            FontVariation.Setting("opsz", axes.opticalSize),
-                            FontVariation.slant(slant),
-                            FontVariation.grade(axes.grade.toInt()),
-                            FontVariation.Setting("ROND", axes.roundness)
-                    )
-            )
-    )
+        spec: WatchTypography.TextSpec,
+        axes: WatchTypography.FlexAxes
+): FontFamily = FontFamily(FlexFont(spec, axes))
+
+private class FlexFont(
+        val spec: WatchTypography.TextSpec,
+        val axes: WatchTypography.FlexAxes
+) : AndroidFont(FontLoadingStrategy.Blocking, FlexFontLoader, FontVariation.Settings()) {
+    private val settings = WatchTypography.flexVariationSettings(spec, axes)
+
+    // Declared to match what callers (AdaptiveTitleText/ArtistLineText) request at the Text()
+    // level. An exact match skips Compose's synthetic italic, which would double up on top of the
+    // real `slnt` axis.
+    override val weight = FontWeight(spec.weight.coerceIn(1, 1000))
+    override val style = if (spec.italic) FontStyle.Italic else FontStyle.Normal
+
+    // Compose keeps loaded fonts by equality, and a new one of these is made on every read.
+    override fun equals(other: Any?): Boolean = other is FlexFont && other.settings == settings
+    override fun hashCode(): Int = settings.hashCode()
+}
+
+private object FlexFontLoader : AndroidFont.TypefaceLoader {
+    override fun loadBlocking(context: Context, font: AndroidFont): Typeface? =
+            (font as? FlexFont)?.let { flexTypeface(context, it.spec, it.axes) }
+
+    override suspend fun awaitLoad(context: Context, font: AndroidFont): Typeface? =
+            loadBlocking(context, font)
 }
 
 /** Special Elite — a distressed typewriter-style font for an aged, analog look. Also the fallback
@@ -406,42 +397,31 @@ fun watchFontTypeface(context: Context, key: String?): Typeface =
                             ?: ResourcesCompat.getFont(context, R.font.google_sans_regular)
                 } ?: Typeface.DEFAULT
 
-/** Cached copy of the bundled Flex font, extracted once per process. `Typeface.Builder` has no
- *  constructor for a `res/font` resource id directly (only `File`, `FileDescriptor`, an asset path,
- *  or a raw filesystem path) - see [flexTypeface]. */
-private var cachedFlexFontFile: java.io.File? = null
-
-private fun flexFontFile(context: Context): java.io.File {
-    cachedFlexFontFile?.takeIf { it.length() > 0L }?.let { return it }
-    val target = java.io.File(context.applicationContext.cacheDir, "google_sans_flex_variable.ttf")
-    if (!target.exists() || target.length() == 0L) {
-        context.resources.openRawResource(R.font.google_sans_flex).use { input ->
-            target.outputStream().use { output -> input.copyTo(output) }
-        }
-    }
-    cachedFlexFontFile = target
-    return target
-}
+private val FlexFiles = FlexTypefaces.Files(
+        flex = R.font.google_sans_flex,
+        regular = R.font.google_sans_regular,
+        bold = R.font.google_sans_bold)
 
 /**
- * [flexFontFamily]'s [Typeface] counterpart for the classic View face, via
- * `Typeface.Builder(File).setFontVariationSettings(String)` (API 26+, matching this module's
- * minSdk). Falls back to the plain (non-variable) instance if the builder ever throws, which the
- * platform's own docs note can happen for a malformed variation string - defensive here since a
- * bad axis combination must never crash the now-playing screen.
+ * The Flex instances in use. The quick panel sets a font on each of its rows, and one built for
+ * every row held the watch for more than half a second whenever the panel opened.
+ */
+private val flexTypefaces = FlexTypefaceCache<Typeface>(maxEntries = 12)
+
+/**
+ * [flexFontFamily]'s [Typeface] counterpart for the Views. Falls back to the plain (non-variable)
+ * instance if the platform refuses the axes, which its own docs note can happen for a malformed
+ * variation string: a bad axis combination must never crash the now-playing screen.
  */
 fun flexTypeface(
         context: Context,
-        spec: com.svartifoss.snfell.common.WatchTypography.TextSpec,
-        axes: com.svartifoss.snfell.common.WatchTypography.FlexAxes
-): Typeface {
-    val settings = com.svartifoss.snfell.common.WatchTypography.flexVariationSettings(spec, axes)
-    return try {
-        Typeface.Builder(flexFontFile(context))
-                .setFontVariationSettings(settings)
-                .build() ?: ResourcesCompat.getFont(context, R.font.google_sans_flex) ?: Typeface.DEFAULT
+        spec: WatchTypography.TextSpec,
+        axes: WatchTypography.FlexAxes
+): Typeface = flexTypefaces.getOrLoad(spec, axes) { settings ->
+    try {
+        FlexTypefaces.build(context, FlexFiles, spec, axes, settings)
     } catch (e: Exception) {
         timber.log.Timber.w(e, "Flex variation settings rejected: %s", settings)
-        ResourcesCompat.getFont(context, R.font.google_sans_flex) ?: Typeface.DEFAULT
-    }
+        null
+    } ?: ResourcesCompat.getFont(context, R.font.google_sans_flex) ?: Typeface.DEFAULT
 }

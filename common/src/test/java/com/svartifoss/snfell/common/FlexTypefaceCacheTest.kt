@@ -1,6 +1,5 @@
-package com.svartifoss.snfell.view.settings
+package com.svartifoss.snfell.common
 
-import com.svartifoss.snfell.common.WatchTypography
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotSame
 import org.junit.Assert.assertNull

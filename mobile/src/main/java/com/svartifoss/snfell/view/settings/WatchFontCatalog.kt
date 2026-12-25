@@ -7,9 +7,10 @@ import androidx.annotation.FontRes
 import androidx.core.content.res.ResourcesCompat
 import com.svartifoss.snfell.R
 import com.svartifoss.snfell.common.DeviceLocalAppearance
+import com.svartifoss.snfell.common.FlexTypefaceCache
+import com.svartifoss.snfell.common.FlexTypefaces
 import com.svartifoss.snfell.common.WatchTypography
 import timber.log.Timber
-import java.io.File
 import java.util.WeakHashMap
 
 /**
@@ -219,7 +220,7 @@ object WatchFontCatalog {
             // Keep this base outside the variable LRU: menus derive bold styles from it, which
             // Android retains in a process-wide cache keyed by the base's native identity.
             return defaultFlexTypeface ?: (runCatching {
-                Typeface.createFromFile(flexFontFile(context))
+                Typeface.createFromFile(FlexTypefaces.file(context, R.font.google_sans_flex))
             }.getOrNull() ?: Typeface.DEFAULT).also { defaultFlexTypeface = it }
         }
         return typefaceFor(context, key)
@@ -278,19 +279,13 @@ object WatchFontCatalog {
             spec: WatchTypography.TextSpec,
             axes: WatchTypography.FlexAxes
     ): Typeface? = variableFlexTypefaces.getOrLoad(spec, axes) { settings ->
-        val fallback = { bundledTypeface(context, R.font.google_sans_flex) }
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) {
-            fallback()
-        } else {
-            try {
-                Typeface.Builder(flexFontFile(context))
-                        .setFontVariationSettings(settings)
-                        .build()?.also { flexVariants[it] = FlexVariant(spec, axes) } ?: fallback()
-            } catch (e: Exception) {
-                Timber.w(e, "Flex variation settings rejected in preview: %s", settings)
-                fallback()
-            }
-        }
+        try {
+            FlexTypefaces.build(context, FLEX_FILES, spec, axes, settings)
+                    ?.also { flexVariants[it] = FlexVariant(spec, axes) }
+        } catch (e: Exception) {
+            Timber.w(e, "Flex variation settings rejected in preview: %s", settings)
+            null
+        } ?: bundledTypeface(context, R.font.google_sans_flex)
     }
 
     /** Derive Flex through its axes, so style changes cannot retain evicted variable families. */
@@ -324,20 +319,8 @@ object WatchFontCatalog {
         }
     }
 
-    private var cachedFlexFontFile: File? = null
-
-    /** Extract-to-cache, same trick `WatchTheme` uses - `Typeface.Builder` has
-     *  no constructor taking a `res/font` resource id. */
-    @Synchronized
-    private fun flexFontFile(context: Context): File {
-        cachedFlexFontFile?.takeIf { it.length() > 0L }?.let { return it }
-        val target = File(context.cacheDir, "google_sans_flex_variable.ttf")
-        if (!target.exists() || target.length() == 0L) {
-            context.resources.openRawResource(R.font.google_sans_flex).use { input ->
-                target.outputStream().use { output -> input.copyTo(output) }
-            }
-        }
-        cachedFlexFontFile = target
-        return target
-    }
+    private val FLEX_FILES = FlexTypefaces.Files(
+            flex = R.font.google_sans_flex,
+            regular = R.font.google_sans_regular,
+            bold = R.font.google_sans_bold)
 }

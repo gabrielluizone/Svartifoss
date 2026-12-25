@@ -1,13 +1,12 @@
-package com.svartifoss.snfell.view.settings
-
-import com.svartifoss.snfell.common.WatchTypography
+package com.svartifoss.snfell.common
 
 /**
- * Reuses native Flex fonts across preview frames without retaining every slider value forever.
+ * Reuses native Flex fonts across frames, rows and screens, on the watch and in the phone's
+ * preview, without retaining every slider value forever.
  * Only font variation settings identify a font; size, opacity and tracking live on the Paint.
  * The value is generic so the allocation and eviction policy can be exercised without Android.
  */
-internal class FlexTypefaceCache<T>(private val maxEntries: Int = 32) {
+class FlexTypefaceCache<T>(private val maxEntries: Int = 32) {
     init {
         require(maxEntries > 0)
     }

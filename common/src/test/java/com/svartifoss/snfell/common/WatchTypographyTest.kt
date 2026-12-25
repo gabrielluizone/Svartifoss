@@ -179,6 +179,21 @@ class WatchTypographyTest {
     }
 
     @Test
+    fun theFontThatStandsInForFlexMatchesHowHeavyTheLineLooks() {
+        fun looksBold(weight: Int, grade: Float = 0f) = WatchTypography.flexLooksBold(
+                WatchTypography.IDENTITY_TEXT.copy(weight = weight),
+                WatchTypography.IDENTITY_FLEX_AXES.copy(grade = grade))
+
+        assertFalse(looksBold(400))
+        assertFalse(looksBold(480))
+        assertTrue(looksBold(515))
+        assertTrue(looksBold(700))
+        // The grade thickens the strokes without changing the weight.
+        assertFalse(looksBold(400, grade = 100f))
+        assertTrue(looksBold(430, grade = 100f))
+    }
+
+    @Test
     fun flexVariationSettingsCarriesEachElementsOwnWeightAndSlant() {
         val upright = WatchTypography.TextSpec(650, false, 1f, 1f, 0f)
         val settings = WatchTypography.flexVariationSettings(upright, WatchTypography.IDENTITY_FLEX_AXES)
