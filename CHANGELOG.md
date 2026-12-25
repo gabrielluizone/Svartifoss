@@ -107,6 +107,10 @@
 - **Desaturated color is calmer than the cover on every cover.** With the light theme it made no difference on green, blue and purple covers, and it made pale ones stronger.
 - **The names of the tabs stand in the middle of their row.** They were a little too high beside an icon.
 
+## Unreleased
+
+- The phone and the watch now choose their launcher icon separately (Settings → General), and a new **Chocolate** icon (the white badge) is available on both. KitKat is the red oval on both, drawn at its original size.
+
 ## 4.4.4 — KitKat Edition
 
 ### Added

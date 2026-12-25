@@ -21,17 +21,14 @@ import com.svartifoss.snfell.BuildConfig
 import com.svartifoss.snfell.R
 import com.svartifoss.snfell.common.AppIconStyle
 import com.svartifoss.snfell.common.LauncherIconController
+import com.svartifoss.snfell.common.MiscPreferences
 import com.svartifoss.snfell.view.LyraAccent
 
 /**
- * The "Launcher icon" picker: a [ListPreference] whose dialog shows each choice as the
- * two icons it produces - the phone's and the watch's - beside its name, instead of the name alone.
- *
- * The choice is one value synced to both devices, and what it means differs by device (the cream
- * style is a charcoal icon with a cream mark on the phone and the reverse on the watch), so a
- * single picture would only half answer "what will I get". The pictures come from [AppIconPreviews],
- * which only references the pictures packaged in the current flavor. This
- * class has no Play-only reference, so the shared settings XML can keep declaring it for both.
+ * The "Launcher icon" pickers, one for the phone and one for the watch: a [ListPreference] whose
+ * dialog shows each choice as the icon it produces on that device, beside its name. The pictures
+ * come from [AppIconPreviews], which only references the pictures packaged in the current flavor.
+ * This class has no Play-only reference, so the shared settings XML can keep declaring it for both.
  *
  * Selecting a row commits immediately and closes, like every other picker on this screen. The
  * value goes through [callChangeListener] first and is then persisted; this picker applies the
@@ -43,21 +40,47 @@ class AppIconStylePreference @JvmOverloads constructor(
         attrs: AttributeSet? = null
 ) : ListPreference(context, attrs), PreferenceWithDialog {
 
+    /** One row chooses the phone's icon and another the watch's. */
+    private val forWatch = key == MiscPreferences.WEAR_APP_ICON_STYLE.key
+
+    init {
+        title = context.getString(R.string.setting_app_icon_style) + " · " + context.getString(
+                if (forWatch) R.string.update_device_watch else R.string.update_device_phone)
+    }
+
     // Keep a Play selection in storage across a flavor change. Its visible fallback on GitHub
     // must agree with the applied alias, including the checkmark and the list summary.
     override fun findIndexOfValue(value: String?): Int = super.findIndexOfValue(
-            AppIconStyle.forBuild(value, BuildConfig.FLAVOR == "play").preferenceValue)
+            (if (forWatch) storedWatchStyle()
+            else AppIconStyle.forBuild(value, BuildConfig.FLAVOR == "play")).preferenceValue)
+
+    private fun storedWatchStyle() = AppIconStyle.forWatch(
+            sharedPreferences?.getString(MiscPreferences.WEAR_APP_ICON_STYLE.key, null),
+            sharedPreferences?.getString(MiscPreferences.APP_ICON_STYLE.key,
+                    MiscPreferences.APP_ICON_STYLE.defaultValue),
+            play = BuildConfig.FLAVOR == "play")
 
     /** Commits a chosen value through the change listener, as a stock ListPreference would. */
     fun applyChoice(value: String) {
         if (value == this.value || entryValues.none { it.toString() == value }) return
         if (callChangeListener(value)) {
+            // A watch without a choice of its own follows the phone. Pin what it shows now, so
+            // that changing the phone's icon leaves it alone.
+            val preferences = sharedPreferences
+            if (!forWatch && preferences != null &&
+                    preferences.getString(MiscPreferences.WEAR_APP_ICON_STYLE.key, null).isNullOrEmpty()) {
+                preferences.edit()
+                        .putString(MiscPreferences.WEAR_APP_ICON_STYLE.key, storedWatchStyle().preferenceValue)
+                        .apply()
+            }
             this.value = value
             // WatchPreferenceSyncCoordinator applies the alias on every change of this key, but it
             // stops itself on a phone with no Wearable API, and whoever picks an icon should see
             // it change either way. Applying twice is harmless: the second call finds every alias
             // already in its state and changes nothing.
-            LauncherIconController.apply(context, value, play = BuildConfig.FLAVOR == "play")
+            if (!forWatch) {
+                LauncherIconController.apply(context, value, play = BuildConfig.FLAVOR == "play")
+            }
         }
     }
 
@@ -76,6 +99,7 @@ class AppIconStylePreference @JvmOverloads constructor(
             val entries = pref.entries ?: emptyArray()
             val values = pref.entryValues ?: emptyArray()
             val selectedIndex = pref.findIndexOfValue(pref.value)
+            val forWatch = pref.key == MiscPreferences.WEAR_APP_ICON_STYLE.key
             val accent = LyraAccent.contrastSafe(requireContext(), LyraAccent.resolve(requireContext()))
             val onSurface = ContextCompat.getColor(requireContext(), R.color.lyra_on_surface)
 
@@ -98,8 +122,8 @@ class AppIconStylePreference @JvmOverloads constructor(
                     // values are the protocol identifiers the enum already owns.
                     val style = AppIconStyle.forBuild(values.getOrNull(position)?.toString(),
                             play = BuildConfig.FLAVOR == "play")
-                    bindPreview(phone, AppIconPreviews.phone(parent.context, style))
-                    bindPreview(watch, AppIconPreviews.watch(parent.context, style))
+                    bindPreview(phone, if (forWatch) null else AppIconPreviews.phone(parent.context, style))
+                    bindPreview(watch, if (forWatch) AppIconPreviews.watch(parent.context, style) else null)
 
                     val selected = position == selectedIndex
                     check.visibility = if (selected) View.VISIBLE else View.INVISIBLE

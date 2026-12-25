@@ -1,8 +1,8 @@
 package com.svartifoss.snfell.common
 
 /**
- * Launcher icon styles. One choice, synced from
- * the phone to the watch, so each style is really a pair of icons - the phone's and the watch's.
+ * Launcher icon styles. The phone and the watch each choose their own, and each style has an icon
+ * for both.
  *
  * - [SOLID]: the original flat background.
  * - [GRADIENT]: the Play build's branded default.
@@ -33,19 +33,31 @@ enum class AppIconStyle(val preferenceValue: String, val aliasName: String) {
     CORAL("coral", ".LauncherIconCoral"),
     OCEAN("ocean", ".LauncherIconOcean"),
     VIOLET("violet", ".LauncherIconViolet"),
-    KITKAT("kitkat", ".LauncherIconKitKat");
+    KITKAT("kitkat", ".LauncherIconKitKat"),
+    /** The white badge with the chocolate mark. */
+    CHOCOLATE("chocolate", ".LauncherIconChocolate");
 
     // A separate original alias avoids inheriting a disabled Play alias during an in-place upgrade.
     fun aliasForBuild(play: Boolean): String = if (!play && this == SOLID) ".LauncherIconOriginal" else aliasName
 
     companion object {
-        private val githubStyles = listOf(SOLID, KITKAT)
+        private val githubStyles = listOf(SOLID, KITKAT, CHOCOLATE)
 
         fun available(play: Boolean): List<AppIconStyle> = if (play) entries else githubStyles
 
         /** Enforce the installed build's catalogue even for backups and mixed phone/watch pairs. */
         fun forBuild(value: String?, play: Boolean): AppIconStyle =
                 available(play).firstOrNull { it.preferenceValue == value } ?: if (play) DEFAULT else SOLID
+
+        /**
+         * The watch's own choice. Without one it follows the phone's, as it did when there was a
+         * single setting: `kitkat` then meant the chocolate badge on the watch, so it still does.
+         */
+        fun forWatch(watchValue: String?, phoneValue: String?, play: Boolean): AppIconStyle {
+            if (!watchValue.isNullOrEmpty()) return forBuild(watchValue, play)
+            val phone = forBuild(phoneValue, play)
+            return if (phone == KITKAT) CHOCOLATE else phone
+        }
 
         /** What a new install, an unknown value and a missing value all resolve to. */
         val DEFAULT = GRADIENT

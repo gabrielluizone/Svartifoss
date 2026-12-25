@@ -374,9 +374,14 @@ internal class WatchPreferenceSyncCoordinator(context: Context) {
         val iconKey = MiscPreferences.APP_ICON_STYLE.key
         val storedIcon = selection.values[iconKey] as? String
         val icon = AppIconStyle.forBuild(storedIcon, play = BuildConfig.FLAVOR == "play")
-        val snapshot = if (BuildConfig.FLAVOR != "play" && storedIcon != icon.preferenceValue) {
+        var snapshot = if (BuildConfig.FLAVOR != "play" && storedIcon != icon.preferenceValue) {
             selection.values + (iconKey to icon.preferenceValue)
         } else selection.values
+        val watchIconKey = MiscPreferences.WEAR_APP_ICON_STYLE.key
+        val watchIcon = selection.values[watchIconKey] as? String
+        if (BuildConfig.FLAVOR != "play" && !watchIcon.isNullOrEmpty()) {
+            snapshot = snapshot + (watchIconKey to AppIconStyle.forBuild(watchIcon, play = false).preferenceValue)
+        }
         reportDroppedScopes(selection)
         warnIfSnapshotIsOversized(snapshot)
         // Changes to an omitted inactive scope, and repeated identical writes, need no transport.

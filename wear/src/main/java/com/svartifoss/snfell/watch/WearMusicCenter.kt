@@ -3,6 +3,7 @@ package com.svartifoss.snfell.watch
 import android.content.pm.ApplicationInfo
 import android.preference.PreferenceManager
 import com.svartifoss.snfell.BuildConfig
+import com.svartifoss.snfell.common.AppIconStyle
 import com.svartifoss.snfell.common.LauncherIconController
 import com.svartifoss.snfell.common.MiscPreferences
 import com.svartifoss.snfell.common.MatejdroArtistAutosizeMigration
@@ -68,8 +69,11 @@ class WearMusicCenter : android.app.Application() {
         val preferences = PreferenceManager.getDefaultSharedPreferences(this)
         LauncherIconController.apply(
                 this,
-                preferences.getString(MiscPreferences.APP_ICON_STYLE.key,
-                        MiscPreferences.APP_ICON_STYLE.defaultValue),
+                AppIconStyle.forWatch(
+                        preferences.getString(MiscPreferences.WEAR_APP_ICON_STYLE.key, null),
+                        preferences.getString(MiscPreferences.APP_ICON_STYLE.key,
+                                MiscPreferences.APP_ICON_STYLE.defaultValue),
+                        play = BuildConfig.FLAVOR == "play").preferenceValue,
                 play = BuildConfig.FLAVOR == "play")
         // The watch may be installed independently while developing, so repair its local copy as
         // well as the phone's source copy before any screen resolves the active face.

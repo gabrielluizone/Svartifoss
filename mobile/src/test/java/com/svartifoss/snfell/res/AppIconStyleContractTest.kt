@@ -47,6 +47,9 @@ class AppIconStyleContractTest {
 
     private val styles = AppIconStyle.entries
 
+    /** The two badges both builds ship, drawn from their own artwork. */
+    private val badges = setOf(AppIconStyle.KITKAT, AppIconStyle.CHOCOLATE)
+
     private val phoneColourFiles = listOf(
             "mobile/src/main/res/values/launcher_preview_colors.xml",
             "mobile/src/play/res/values/colors.xml",
@@ -106,7 +109,7 @@ class AppIconStyleContractTest {
         localeDirs.sortedBy { it.name }.forEach { dir ->
             val names = xml("mobile/src/main/res/${dir.name}/strings.xml").all("string")
                     .associate { it.attr("name") to it.textContent.trim() }
-            styles.filterNot { it == AppIconStyle.KITKAT }.forEach { style ->
+            styles.filterNot { it in badges }.forEach { style ->
                 if (names["app_icon_style_${style.preferenceValue}"].isNullOrBlank()) {
                     missing += "${dir.name}: app_icon_style_${style.preferenceValue}"
                 }
@@ -123,7 +126,7 @@ class AppIconStyleContractTest {
         assertEquals("@string/app_icon_default", row.attr("android:defaultValue"))
         assertEquals(AppIconStyle.DEFAULT.preferenceValue, xml("mobile/src/main/res/values/arrays.xml")
                 .all("string").single { it.attr("name") == "app_icon_default" }.textContent)
-        assertEquals("KitKat · Android 4.4.4", xml("mobile/src/main/res/values/strings.xml")
+        assertEquals("KitKat", xml("mobile/src/main/res/values/strings.xml")
                 .all("string").single { it.attr("name") == "app_icon_style_kitkat" }.textContent)
         assertEquals("@array/app_icon_style_entries", row.attr("android:entries"))
         assertEquals("@array/app_icon_style_values", row.attr("android:entryValues"))
@@ -322,8 +325,9 @@ class AppIconStyleContractTest {
     fun githubOnlyPackagesOriginalAndKitKat() {
         val path = "mobile/src/github/res/values/app_icons.xml"
         val choices = AppIconStyle.available(play = false)
-        assertEquals(listOf("solid", "kitkat"), arrayItems(path, "app_icon_style_values"))
-        assertEquals(listOf("@string/color_picker_default", "@string/app_icon_style_kitkat"),
+        assertEquals(listOf("solid", "kitkat", "chocolate"), arrayItems(path, "app_icon_style_values"))
+        assertEquals(listOf("@string/color_picker_default", "@string/app_icon_style_kitkat",
+                "@string/app_icon_style_chocolate"),
                 arrayItems(path, "app_icon_style_entries"))
         assertEquals("solid", xml(path).all("string").single { it.attr("name") == "app_icon_default" }.textContent)
         val seam = text("mobile/src/github/java/com/svartifoss/snfell/view/settings/AppIconPreviews.kt")
@@ -346,10 +350,10 @@ class AppIconStyleContractTest {
     }
 
     private val AppIconStyle.iconName: String
-        get() = if (this == AppIconStyle.KITKAT) "ic_launcher_kitkat" else "ic_launcher_play_$preferenceValue"
+        get() = if (this in badges) "ic_launcher_$preferenceValue" else "ic_launcher_play_$preferenceValue"
 
     private fun iconPath(module: String, style: AppIconStyle, folder: String = "mipmap-anydpi-v26"): String {
-        val source = if (style == AppIconStyle.KITKAT) "main" else "play"
+        val source = if (style in badges) "main" else "play"
         return "$module/src/$source/res/$folder/${style.iconName}.xml"
     }
 
@@ -366,27 +370,20 @@ class AppIconStyleContractTest {
                 }
             }
 
-            val foreground = text(foregroundPath(module, AppIconStyle.KITKAT))
-            if (module == "mobile") {
-                assertFalse(foreground.contains("@drawable/ic_launcher_kitkat_plate"))
-                assertTrue(foreground.contains("@drawable/ic_launcher_kitkat_phone_oval"))
-                assertFalse(foreground.contains("android:tint"))
-            } else {
-                assertTrue(foreground.contains("@drawable/ic_launcher_kitkat_robot"))
-                assertTrue(foreground.contains("@drawable/ic_launcher_kitkat_plate"))
-                assertFalse(foreground.contains("android:tint"))
-            }
+            assertTrue(text(foregroundPath(module, AppIconStyle.KITKAT))
+                    .contains("@drawable/ic_launcher_kitkat_phone_oval"))
+            assertTrue(text(foregroundPath(module, AppIconStyle.CHOCOLATE))
+                    .contains("@drawable/ic_launcher_kitkat_robot"))
         }
         assertTrue(exists("common/src/main/res/drawable/ic_launcher_kitkat_plate.xml"))
         assertTrue(exists("common/src/main/res/drawable-nodpi/ic_launcher_kitkat_robot.png"))
-        assertTrue(exists("mobile/src/main/res/drawable-nodpi/ic_launcher_kitkat_phone_oval.png"))
-        val phonePreview = text("mobile/src/main/res/drawable/launcher_preview_phone_kitkat.xml")
-        assertTrue(phonePreview.contains("@color/launcher_kitkat_phone_background"))
-        assertTrue(phonePreview.contains("@drawable/ic_launcher_kitkat_phone_oval"))
-        assertFalse(phonePreview.contains("@drawable/ic_launcher_kitkat_plate"))
-        val watchPreview = text("mobile/src/main/res/drawable/launcher_preview_watch_kitkat.xml")
-        assertTrue(watchPreview.contains("@drawable/ic_launcher_kitkat_plate"))
-        assertTrue(watchPreview.contains("@drawable/ic_launcher_kitkat_robot"))
+        assertTrue(exists("common/src/main/res/drawable-nodpi/ic_launcher_kitkat_phone_oval.png"))
+        for (device in listOf("phone", "watch")) {
+            assertTrue(text("mobile/src/main/res/drawable/launcher_preview_${device}_kitkat.xml")
+                    .contains("@drawable/ic_launcher_kitkat_phone_oval"))
+            assertTrue(text("mobile/src/main/res/drawable/launcher_preview_${device}_chocolate.xml")
+                    .contains("@drawable/ic_launcher_kitkat_robot"))
+        }
     }
 
     // ---- the flat styles: the requested colours, device by device ----
@@ -434,7 +431,7 @@ class AppIconStyleContractTest {
     @Test
     fun everySolidMarkStyleIsCheckedAsAFlatStyle() {
         // A style missing from the table above would be covered by none of the tests below.
-        assertEquals(styles.toSet() - setOf(AppIconStyle.SOLID, AppIconStyle.GRADIENT, AppIconStyle.KITKAT),
+        assertEquals(styles.toSet() - setOf(AppIconStyle.SOLID, AppIconStyle.GRADIENT) - badges,
                 flatStyles.map { it.style }.toSet())
     }
 
@@ -471,7 +468,7 @@ class AppIconStyleContractTest {
                 "mobile/src/main/res/mipmap-anydpi-v26/ic_launcher_round.xml") +
                 styles.map { iconPath("mobile", it) }
         icons.forEach { path ->
-            val expected = if (path.endsWith("ic_launcher_kitkat.xml")) {
+            val expected = if (path.endsWith("ic_launcher_kitkat.xml") || path.endsWith("ic_launcher_chocolate.xml")) {
                 "@drawable/ic_launcher_kitkat_robot"
             } else {
                 "@mipmap/ic_launcher_foreground"
@@ -583,7 +580,7 @@ class AppIconStyleContractTest {
     fun thePhonePreviewsPaintWithTheColoursTheRealPhoneIconsUse() {
         // KitKat's phone foreground is a complete raster badge, not the tintable shared glyph
         // used by the other styles. Its layers are checked in everyAliasIconExistsInBothResourceForms.
-        styles.filterNot { it == AppIconStyle.KITKAT }.forEach { style ->
+        styles.filterNot { it in badges }.forEach { style ->
             val real = iconPath("mobile", style)
             val (background, foreground) = adaptive(real)
             val expectedBackground = if (background.startsWith("@color/")) listOf(background) else {
@@ -607,7 +604,7 @@ class AppIconStyleContractTest {
     fun theWatchPreviewsPaintWithTheColoursTheRealWatchIconsUse() {
         // KitKat's watch foreground combines a plate and the robot artwork without a tint. Its
         // layers are checked in everyAliasIconExistsInBothResourceForms.
-        styles.filterNot { it == AppIconStyle.KITKAT }.forEach { style ->
+        styles.filterNot { it in badges }.forEach { style ->
             val (background, foreground) = adaptive(iconPath("wear", style))
             val expected: List<String> = if (background.startsWith("@color/")) {
                 listOf(colour(watchColourFiles, background))
@@ -769,7 +766,7 @@ class AppIconStyleContractTest {
         }
         val window = 44.0
         val inset = window * (108.0 / 72.0 - 1.0) / 2.0
-        styles.filterNot { it == AppIconStyle.KITKAT }.forEach { style ->
+        styles.filterNot { it in badges }.forEach { style ->
             listOf("phone", "watch").forEach { device ->
                 val markItem = xml(previewPath(device, style)).all("item").last()
                 listOf("left", "top", "right", "bottom").forEach { side ->
@@ -778,12 +775,14 @@ class AppIconStyleContractTest {
             }
         }
 
-        // The KitKat previews use complete layered badges whose artwork already has the launcher
-        // framing. They fill the square preview without the adaptive-icon glyph inset.
+        // The KitKat previews inset the oval less than a glyph, so it fills the box as it fills the
+        // launcher icon. The chocolate mark uses the ordinary adaptive-icon inset.
         listOf("phone", "watch").forEach { device ->
-            val markItem = xml(previewPath(device, AppIconStyle.KITKAT)).all("item").last()
-            listOf("left", "top", "right", "bottom").forEach { side ->
-                assertEquals("KitKat $device $side", "", markItem.attr("android:$side"))
+            listOf(AppIconStyle.KITKAT to "-7dp", AppIconStyle.CHOCOLATE to "-11dp").forEach { (style, inset) ->
+                val markItem = xml(previewPath(device, style)).all("item").last()
+                listOf("left", "top", "right", "bottom").forEach { side ->
+                    assertEquals("${style.name} $device $side", inset, markItem.attr("android:$side"))
+                }
             }
         }
     }

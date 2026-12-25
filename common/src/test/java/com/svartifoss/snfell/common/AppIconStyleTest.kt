@@ -52,7 +52,7 @@ class AppIconStyleTest {
     @Test
     fun `the styles added after the original two keep the picker order`() {
         // The enum is the picker's order: the arrays pair with it by index, so a new style goes last.
-        assertEquals(listOf("solid", "gradient", "cream", "feather", "coral", "ocean", "violet", "kitkat"),
+        assertEquals(listOf("solid", "gradient", "cream", "feather", "coral", "ocean", "violet", "kitkat", "chocolate"),
                 AppIconStyle.entries.map { it.preferenceValue })
         assertEquals(".LauncherIconCream", AppIconStyle.CREAM.aliasName)
         assertEquals(".LauncherIconFeather", AppIconStyle.FEATHER.aliasName)
@@ -60,11 +60,19 @@ class AppIconStyleTest {
     }
 
     @Test
+    fun `the watch follows the phone until it has its own choice`() {
+        assertEquals(AppIconStyle.CHOCOLATE, AppIconStyle.forWatch(null, "kitkat", play = true))
+        assertEquals(AppIconStyle.CORAL, AppIconStyle.forWatch("", "coral", play = true))
+        assertEquals(AppIconStyle.KITKAT, AppIconStyle.forWatch("kitkat", "coral", play = true))
+        assertEquals(AppIconStyle.SOLID, AppIconStyle.forWatch("coral", "kitkat", play = false))
+    }
+
+    @Test
     fun githubEnforcesItsOwnCatalogueOnRestoresAndMixedPairs() {
-        assertEquals(listOf(AppIconStyle.SOLID, AppIconStyle.KITKAT), AppIconStyle.available(play = false))
+        assertEquals(listOf(AppIconStyle.SOLID, AppIconStyle.KITKAT, AppIconStyle.CHOCOLATE), AppIconStyle.available(play = false))
         for (style in AppIconStyle.entries) {
             assertEquals(style, AppIconStyle.forBuild(style.preferenceValue, play = true))
-            val expected = if (style == AppIconStyle.KITKAT) style else AppIconStyle.SOLID
+            val expected = if (style == AppIconStyle.KITKAT || style == AppIconStyle.CHOCOLATE) style else AppIconStyle.SOLID
             assertEquals(expected, AppIconStyle.forBuild(style.preferenceValue, play = false))
         }
         assertEquals(AppIconStyle.SOLID, AppIconStyle.forBuild(null, play = false))
