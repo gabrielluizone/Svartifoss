@@ -29,6 +29,10 @@ message WatchActions {
     // Absent for every action that does not move it by a known amount; older phones never send
     // it, and older watches ignore it.
     optional sint64 seekOffsetMs = 8;
+    // Whether a previous or next button moves by seconds while the music state says so
+    // (MusicState.trackBackSeconds). The phone sends false for one that has to change track
+    // whatever is playing, and leaves it out otherwise.
+    optional bool followsPlayer = 9 [default = true];
   }
 }
 

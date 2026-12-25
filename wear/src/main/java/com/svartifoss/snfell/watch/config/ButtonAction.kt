@@ -43,7 +43,10 @@ class ButtonAction(
         /** Set on a previous or next button that moves inside what is playing instead, by this many
          *  seconds (see `TrackButtonJump`). The watch sends that seek itself: the phone knows this
          *  button by its configuration, which still says "change track". */
-        val jumpSeconds: Int? = null
+        val jumpSeconds: Int? = null,
+        /** False for a previous or next button that changes track whatever is playing, because the
+         *  user said so on the phone. */
+        val followsPlayer: Boolean = true
 ) {
     override fun toString(): String {
         return "ButtonAction(key='$key', icon=$icon, title=$title, " +
@@ -51,6 +54,7 @@ class ButtonAction(
                 "seekOffsetMs=$seekOffsetMs, shortcutSubtitle=$shortcutSubtitle, " +
                 "shortcutShuffleable=$shortcutShuffleable, shortcutCreator=$shortcutCreator, " +
                 "shortcutDescription=$shortcutDescription, inQuickPanel=$inQuickPanel, " +
-                "appMark=${appMark != null}, jumpSeconds=$jumpSeconds)"
+                "appMark=${appMark != null}, jumpSeconds=$jumpSeconds, " +
+                "followsPlayer=$followsPlayer)"
     }
 }

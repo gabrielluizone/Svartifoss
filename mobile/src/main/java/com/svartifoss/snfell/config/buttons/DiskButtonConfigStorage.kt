@@ -6,7 +6,11 @@ import androidx.annotation.WorkerThread
 import com.google.auto.factory.AutoFactory
 import com.google.auto.factory.Provided
 import com.svartifoss.snfell.actions.PhoneAction
+import com.svartifoss.snfell.actions.playback.SkipToNextAction
+import com.svartifoss.snfell.actions.playback.SkipToPrevAction
+import com.svartifoss.snfell.common.ScreenQuadrant
 import com.svartifoss.snfell.common.buttonconfig.ButtonInfo
+import com.svartifoss.snfell.common.buttonconfig.GESTURE_SINGLE_TAP
 import com.svartifoss.snfell.util.BundleFileSerialization
 import timber.log.Timber
 import java.io.File
@@ -74,6 +78,20 @@ class DiskButtonConfigStorage(@Provided private val context: Context, fileSuffix
             val buttonAction = PhoneAction.deserialize<PhoneAction>(context, bundle.getPersistableBundle(buttonActionKey))
 
             target.saveButtonAction(buttonInfo, buttonAction)
+        }
+        fillSides(target)
+    }
+
+    /** A side that was never given an action, not even "No action", is the music app's
+     *  ([PlayerControls]), as it already is on the layouts that draw a button there. */
+    private fun fillSides(target: ButtonConfig) {
+        val left = ButtonInfo(false, ScreenQuadrant.LEFT, GESTURE_SINGLE_TAP)
+        val right = ButtonInfo(false, ScreenQuadrant.RIGHT, GESTURE_SINGLE_TAP)
+        if (target.getScreenAction(left) == null) {
+            target.saveButtonAction(left, SkipToPrevAction(context))
+        }
+        if (target.getScreenAction(right) == null) {
+            target.saveButtonAction(right, SkipToNextAction(context))
         }
     }
 

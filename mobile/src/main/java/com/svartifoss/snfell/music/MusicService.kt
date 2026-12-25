@@ -2258,10 +2258,15 @@ class MusicService : LifecycleService(), MessageClient.OnMessageReceivedListener
 
             val choice = TrackButtonChoices.read(preferences.getStringSet(
                     TrackButtonChoices.PREFERENCE_KEY, null).orEmpty())[mediaController.packageName]
-            contentKind = choice?.kind ?: ContentKind.of(sessionContent.signsOf(
-                    mediaController.packageName, meta, playbackState, info, musicStateBuilder.live))
+            val signs = sessionContent.signsOf(
+                    mediaController.packageName, meta, playbackState, info, musicStateBuilder.live,
+                    MediaNotificationActions.playerButtonsForSession(
+                            mediaController.packageName, mediaController.sessionToken,
+                            mediaController.isOnlySessionOfItsPackage()).map { it.label })
+            contentKind = choice?.kind ?: ContentKind.of(signs)
             // What previous and next do on the watch, unless they change tracks.
-            TrackButtonChoices.resolve(choice, musicStateBuilder.seekable, contentKind)?.let {
+            TrackButtonChoices.resolve(
+                    choice, musicStateBuilder.seekable, contentKind, signs.jumpButtons)?.let {
                 musicStateBuilder.trackBackSeconds = it.backSeconds
                 musicStateBuilder.trackForwardSeconds = it.forwardSeconds
             }

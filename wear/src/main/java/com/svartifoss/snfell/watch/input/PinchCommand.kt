@@ -10,7 +10,9 @@ internal data class PinchAssignment(
         val actionKey: String,
         val remoteUri: String?,
         val title: String?,
-        val volumeStep: Float
+        val volumeStep: Float,
+        /** See `ButtonAction.followsPlayer`. */
+        val followsPlayer: Boolean = true
 ) {
     /**
      * Whether pinching on runs it again. Only for what people do several times in a row: a stray
@@ -18,6 +20,10 @@ internal data class PinchAssignment(
      */
     val repeatable: Boolean
         get() = remoteUri == null && actionKey in REPEATABLE
+
+    /** The seconds this moves by instead of changing track, for what plays now. */
+    fun jumpSeconds(trackButtons: TrackButtonJump?): Int? =
+            if (followsPlayer) trackButtons?.secondsFor(actionKey) else null
 
     companion object {
         /** "None" on the phone. It is stored like any other action, and there is nothing to run. */
@@ -39,7 +45,8 @@ internal data class PinchAssignment(
                     entry.actionKey,
                     entry.remoteUri.takeIf(String::isNotBlank),
                     entry.actionTitle.takeIf(String::isNotBlank),
-                    config.volumeStep)
+                    config.volumeStep,
+                    entry.followsPlayer)
         }
     }
 }
@@ -73,7 +80,7 @@ internal sealed interface PinchCommand {
             if (assignment.remoteUri != null) {
                 return PlayShortcut(assignment.remoteUri, assignment.title)
             }
-            trackButtons?.secondsFor(assignment.actionKey)?.let { return Jump(it) }
+            assignment.jumpSeconds(trackButtons)?.let { return Jump(it) }
             return when (assignment.actionKey) {
                 StandardActions.ACTION_VOLUME_UP -> ChangeVolume(assignment.volumeStep)
                 StandardActions.ACTION_VOLUME_DOWN -> ChangeVolume(-assignment.volumeStep)

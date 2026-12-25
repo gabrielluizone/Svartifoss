@@ -53,9 +53,8 @@ object QuickPanelStack {
     /**
      * The seconds a seek block may offer, smallest first.
      *
-     * The chips are glyphs, not text ([SeekGlyphs]), and Material draws a replay and a forward arrow
-     * for exactly these three. A fourth value would need a chip that is a number on a blank
-     * circle - the "+15" the glyphs replaced - so the vocabulary stops where the icons do.
+     * The chips are glyphs, not text ([SeekGlyphs]), and these are the three Material draws. The
+     * 15 that is also there is for a button that follows a player.
      */
     val SEEK_STEP_VOCABULARY: List<Int> = listOf(5, 10, 30)
 

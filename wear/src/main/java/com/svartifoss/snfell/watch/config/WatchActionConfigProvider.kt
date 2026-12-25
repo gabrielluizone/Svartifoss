@@ -52,7 +52,7 @@ class WatchActionConfigProvider(
         val action = configMap.get(buttonInfo)
                 ?: configMap.get(buttonInfo.getLegacyButtonInfo())
                 ?: return null
-        return jumpInstead(action.key) ?: action
+        return if (action.followsPlayer) jumpInstead(action.key) ?: action else action
     }
 
     /**
@@ -143,7 +143,8 @@ class WatchActionConfigProvider(
                 newConfigMap.put(
                         buttonInfo,
                         ButtonAction(key, icon, title, iconTintable, remoteUri,
-                                seekOffsetMs = seekOffsetMs)
+                                seekOffsetMs = seekOffsetMs,
+                                followsPlayer = action.followsPlayer)
                 )
             }
 

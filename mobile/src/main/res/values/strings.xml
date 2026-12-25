@@ -327,6 +327,12 @@
     <string name="gesture_double_press">Double press</string>
     <string name="gesture_long_press">Long press</string>
     <string name="gesture_swipe_action">Action</string>
+    <!-- The switch that leaves a button to the app that is playing, in the window of that button. -->
+    <string name="player_controls">Let the music app decide</string>
+    <string name="player_controls_previous">Previous track, or some seconds back where the app offers that, like most podcast apps.</string>
+    <string name="player_controls_next">Next track, or some seconds ahead where the app offers that, like most podcast apps.</string>
+    <string name="player_controls_tracks">Previous and next track, or some seconds back and ahead where the app offers that, like most podcast apps.</string>
+    <string name="player_controls_play">Play and pause, like the button of the app itself.</string>
     <string name="center_button_quick_panel_note">Double-tapping the center always opens Quick actions. Long-pressing it runs the choice under Settings → Behavior. Neither gesture changes when you assign the center tap here.</string>
     <string name="start_playback">Start playback</string>
     <string name="uninstalled_app">Uninstalled app</string>

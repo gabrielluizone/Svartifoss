@@ -14,14 +14,18 @@ class SessionContent(private val context: Context) {
     /** Asked of the package manager once per app. */
     private val videoApps = HashMap<String, Boolean>()
 
+    /** [notificationButtons] are the labels on the player's media notification, in order. */
     fun signsOf(
             packageName: String,
             metadata: MediaMetadata?,
             state: PlaybackState?,
             info: MediaController.PlaybackInfo?,
-            live: Boolean
+            live: Boolean,
+            notificationButtons: List<String> = emptyList()
     ): ContentSigns {
         val actions = state?.actions ?: 0L
+        val inNotification = notificationButtons.map { PlayerButtons.read(it) }
+        val jumpButtons = PlayerButtons.jumps(buttonsOf(state), inNotification)
         return ContentSigns(
                 packageName = packageName,
                 videoApp = videoApps.getOrPut(packageName) { isVideoApp(packageName) },
@@ -34,10 +38,34 @@ class SessionContent(private val context: Context) {
                     AudioAttributes.CONTENT_TYPE_MOVIE -> ContentSigns.Sound.FILM
                     else -> ContentSigns.Sound.UNKNOWN
                 },
-                offersTracks = actions and TRACK_ACTIONS != 0L,
-                offersJumps = actions and JUMP_ACTIONS != 0L,
+                offersTracks = actions and TRACK_ACTIONS != 0L || inNotification.any {
+                    it.role == PlayerButtons.Role.PREVIOUS || it.role == PlayerButtons.Role.NEXT
+                },
+                offersJumps = actions and JUMP_ACTIONS != 0L || jumpButtons != null,
+                jumpButtons = jumpButtons,
                 durationMs = metadata?.getLong(MediaMetadata.METADATA_KEY_DURATION) ?: 0L,
                 live = live)
+    }
+
+    /** The buttons Android's own media controls would show for this session beside play. */
+    private fun buttonsOf(state: PlaybackState?): List<PlayerButtons.Button> = buildList {
+        if (state == null) return@buildList
+        if (state.actions and PlaybackState.ACTION_SKIP_TO_PREVIOUS != 0L) {
+            add(PlayerButtons.Button(PlayerButtons.Role.PREVIOUS))
+        }
+        state.customActions.orEmpty().mapTo(this) {
+            PlayerButtons.read(it.name?.toString().orEmpty(), it.action.orEmpty(), media3IconOf(it))
+        }
+        if (state.actions and PlaybackState.ACTION_SKIP_TO_NEXT != 0L) {
+            add(PlayerButtons.Button(PlayerButtons.Role.NEXT))
+        }
+    }
+
+    private fun media3IconOf(action: PlaybackState.CustomAction): Int = try {
+        action.extras?.getInt(PlayerButtons.MEDIA3_ICON) ?: 0
+    } catch (_: RuntimeException) {
+        // The extras are the player's, and can hold a class that only exists in its app.
+        0
     }
 
     private fun isVideoApp(packageName: String): Boolean =

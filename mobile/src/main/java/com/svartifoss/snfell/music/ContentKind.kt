@@ -16,6 +16,8 @@ data class ContentSigns(
         val sound: Sound = Sound.UNKNOWN,
         val offersTracks: Boolean = true,
         val offersJumps: Boolean = false,
+        /** The buttons that move by seconds in the player's own controls, when it draws both. */
+        val jumpButtons: JumpButtons? = null,
         /** 0 when the player does not say. */
         val durationMs: Long = 0L,
         val live: Boolean = false

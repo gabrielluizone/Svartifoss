@@ -24,10 +24,14 @@ import com.svartifoss.snfell.view.applyLyraDialogStyling
 import com.svartifoss.snfell.view.settings.lyraRuntimeAccent
 import com.svartifoss.snfell.actions.NullAction
 import com.svartifoss.snfell.actions.PhoneAction
+import com.svartifoss.snfell.actions.playback.PlayPauseToggleAction
+import com.svartifoss.snfell.actions.playback.SkipToNextAction
+import com.svartifoss.snfell.actions.playback.SkipToPrevAction
 import com.svartifoss.snfell.common.CenterButton
 import com.svartifoss.snfell.common.ArmGesture
 import com.svartifoss.snfell.common.DoublePinchGesture
 import com.svartifoss.snfell.common.SwipeGesture
+import com.svartifoss.snfell.common.actions.StandardActions
 import com.svartifoss.snfell.common.buttonconfig.ButtonGesture
 import com.svartifoss.snfell.common.buttonconfig.ButtonInfo
 import com.svartifoss.snfell.common.buttonconfig.GESTURE_DOUBLE_TAP
@@ -36,12 +40,15 @@ import com.svartifoss.snfell.common.buttonconfig.GESTURE_SINGLE_TAP
 import com.svartifoss.snfell.common.buttonconfig.NUM_BUTTON_GESTURES
 import com.svartifoss.snfell.config.ActionConfig
 import com.svartifoss.snfell.config.CustomIconStorage
+import com.svartifoss.snfell.config.actionKeyOf
 import com.svartifoss.snfell.config.buttons.ButtonConfig
+import com.svartifoss.snfell.config.buttons.PlayerControls
 import com.svartifoss.snfell.databinding.ItemGestureActionBinding
 import com.svartifoss.snfell.databinding.PopupGesturePickerBinding
 import com.svartifoss.snfell.di.LocalActivityConfig
 import com.svartifoss.snfell.view.ActivityResultReceiver
 import com.svartifoss.snfell.view.actionconfigs.ActionConfigFragment
+import com.svartifoss.snfell.view.watchface.bindEditorSwitch
 import com.matejdro.wearutils.miscutils.BitmapUtils
 import dagger.android.support.AndroidSupportInjection
 import javax.inject.Inject
@@ -102,6 +109,12 @@ class GesturePickerFragment : DialogFragment() {
 
     private lateinit var actions: Array<PhoneAction?>
 
+    /** What the music app has in the place of this button. See [PlayerControls]. */
+    private var ownAction: String? = null
+
+    /** What the tap did before the switch gave it to the music app, for turning it off again. */
+    private var replacedAction: PhoneAction? = null
+
     @Inject
     @LocalActivityConfig
     lateinit var config: ActionConfig
@@ -135,6 +148,7 @@ class GesturePickerFragment : DialogFragment() {
         actions = Array(NUM_BUTTON_GESTURES) {
             buttonConfig.getScreenAction(baseButtonInfo.copy(gesture = it))
         }
+        ownAction = PlayerControls.ownAction(baseButtonInfo)
     }
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
@@ -178,6 +192,7 @@ class GesturePickerFragment : DialogFragment() {
         updateButton(buttons.elementAt(0), GESTURE_SINGLE_TAP)
         updateButton(buttons.elementAt(1), GESTURE_DOUBLE_TAP)
         updateButton(buttons.elementAt(2), GESTURE_LONG_TAP)
+        showPlayerControls()
 
         binding.customizeIcon.isVisible = !baseButtonInfo.physicalButton
         // The button's colour is @color/lyra_accent in the layout, which is the *static* sage
@@ -251,6 +266,63 @@ class GesturePickerFragment : DialogFragment() {
             intent.putExtra(ActionPickerActivity.EXTRA_HEADING, buttonName)
         }
         startActivityForResult(intent, requestCode)
+    }
+
+    private fun presses(): List<PlayerControls.Press> = actions.map {
+        PlayerControls.Press(it?.let(::actionKeyOf), it?.followsPlayer ?: true)
+    }
+
+    private fun showPlayerControls() {
+        val presses = presses()
+        val offered = PlayerControls.isOffered(ownAction, presses)
+        binding.playerControls.isVisible = offered
+        binding.playerControlsRule.isVisible = offered
+        if (!offered) return
+
+        val governed = PlayerControls.actionsOf(ownAction, presses)
+        val previous = StandardActions.ACTION_SKIP_TO_PREV in governed
+        val next = StandardActions.ACTION_SKIP_TO_NEXT in governed
+        binding.playerControlsDescription.setText(when {
+            previous && next -> R.string.player_controls_tracks
+            previous -> R.string.player_controls_previous
+            next -> R.string.player_controls_next
+            else -> R.string.player_controls_play
+        })
+        binding.playerControls.bindEditorSwitch(binding.playerControlsSwitch.root, markAccent,
+                PlayerControls.isOn(ownAction, presses), ::leaveToMusicApp)
+    }
+
+    /** Changes copies, because [actions] are the assignments in use until this window is saved. */
+    private fun leaveToMusicApp(leave: Boolean) {
+        val before = presses()
+        val replaced = replacedAction
+        if (!leave && replaced != null) {
+            replacedAction = null
+            changeTo(GESTURE_SINGLE_TAP, replaced)
+        } else PlayerControls.turned(ownAction, before, leave).forEachIndexed { gesture, press ->
+            if (press == before[gesture]) return@forEachIndexed
+            val current = actions[gesture]
+            val same = press.actionKey == before[gesture].actionKey
+            if (!same) replacedAction = current
+            changeTo(gesture, (if (same) copyOf(current!!) else newAction(press.actionKey!!))
+                    .apply { followsPlayer = press.followsPlayer })
+        }
+        showPlayerControls()
+    }
+
+    private fun changeTo(gesture: Int, action: PhoneAction) {
+        anyActionChanged = true
+        actions[gesture] = action
+        updateButton(buttons[gesture], action)
+    }
+
+    private fun copyOf(action: PhoneAction): PhoneAction =
+            PhoneAction.deserialize(requireContext(), action.serialize())!!
+
+    private fun newAction(key: String): PhoneAction = when (key) {
+        StandardActions.ACTION_SKIP_TO_PREV -> SkipToPrevAction(requireContext())
+        StandardActions.ACTION_SKIP_TO_NEXT -> SkipToNextAction(requireContext())
+        else -> PlayPauseToggleAction(requireContext())
     }
 
     /** Whether this is something that gets pressed, and not a movement of the finger or the hand. */
@@ -424,10 +496,20 @@ class GesturePickerFragment : DialogFragment() {
             val actionBundle = data.getParcelableExtra<PersistableBundle>(ActionPickerActivity.EXTRA_ACTION_BUNDLE)
             val action = PhoneAction.deserialize<PhoneAction>(requireActivity(), actionBundle)
 
+            // Choosing an action never turns the switch on: with it off, the button does what
+            // its name says, and so does the next one somebody puts there.
+            val presses = presses()
+            if (PlayerControls.isOffered(ownAction, presses) &&
+                    !PlayerControls.isOn(ownAction, presses)) {
+                action?.followsPlayer = false
+            }
+            if (gesture == GESTURE_SINGLE_TAP) replacedAction = null
+
             anyActionChanged = anyActionChanged || action != actions[gesture]
 
             actions[gesture] = action
             updateButton(buttons[gesture], action)
+            showPlayerControls()
         } else if (requestCode == REQUEST_CODE_PICK_ICON) {
             val iconUri = data.data!!
 

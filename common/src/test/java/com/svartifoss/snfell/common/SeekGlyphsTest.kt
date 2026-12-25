@@ -14,7 +14,7 @@ class SeekGlyphsTest {
 
     @Test
     fun `every jump the seek block may offer has an arrow in both directions`() {
-        QuickPanelStack.SEEK_STEP_VOCABULARY.forEach { seconds ->
+        (QuickPanelStack.SEEK_STEP_VOCABULARY + SeekGlyphs.SECONDS).forEach { seconds ->
             assertNotNull("no back arrow for $seconds s", SeekGlyphs.back(seconds))
             assertNotNull("no forward arrow for $seconds s", SeekGlyphs.forward(seconds))
         }
@@ -22,7 +22,7 @@ class SeekGlyphsTest {
 
     @Test
     fun `the arrows of different jumps are different pictures`() {
-        val steps = QuickPanelStack.SEEK_STEP_VOCABULARY
+        val steps = SeekGlyphs.SECONDS
         assertEquals(steps.size, steps.map { SeekGlyphs.back(it) }.toSet().size)
         assertEquals(steps.size, steps.map { SeekGlyphs.forward(it) }.toSet().size)
         // And going back is not going forward.
@@ -31,9 +31,19 @@ class SeekGlyphsTest {
 
     @Test
     fun `an amount without an arrow gets none rather than a near miss`() {
-        assertNull(SeekGlyphs.back(15))
+        assertNull(SeekGlyphs.back(20))
         assertNull(SeekGlyphs.forward(60))
         assertNull(SeekGlyphs.forOffset(0))
+    }
+
+    /** For a button that follows a player: it draws the amount it found here and moves by it. */
+    @Test
+    fun `an amount without an arrow has a neighbour with one`() {
+        SeekGlyphs.SECONDS.forEach { assertEquals(it, SeekGlyphs.nearest(it)) }
+        assertEquals(5, SeekGlyphs.nearest(7))
+        assertEquals(15, SeekGlyphs.nearest(20))
+        assertEquals(30, SeekGlyphs.nearest(45))
+        assertEquals(30, SeekGlyphs.nearest(90))
     }
 
     @Test

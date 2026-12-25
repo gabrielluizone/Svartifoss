@@ -140,7 +140,7 @@ internal class EditorSettingRow private constructor(
         value.visibility = View.GONE
         chevron.visibility = View.GONE
         toggle.visibility = View.VISIBLE
-        view.bindEditorSwitch(toggle, colors, checked, onToggle)
+        view.bindEditorSwitch(toggle, colors.accent, checked, onToggle)
         return this
     }
 
@@ -170,12 +170,12 @@ internal class EditorSettingRow private constructor(
 /** Home and the editors expose one switch per row, with one click target and one state. */
 internal fun View.bindEditorSwitch(
         toggle: SwitchMaterial,
-        colors: EditorRowColors,
+        accent: Int,
         checked: Boolean,
         onToggle: (Boolean) -> Unit
 ) {
     toggle.isChecked = checked
-    LyraAccent.applyToSwitch(toggle, colors.accent)
+    LyraAccent.applyToSwitch(toggle, accent)
     toggle.jumpDrawablesToCurrentState()
     setOnClickListener {
         // Read from the widget rather than the captured value, so two quick taps before the

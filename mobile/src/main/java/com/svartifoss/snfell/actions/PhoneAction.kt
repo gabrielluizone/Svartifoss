@@ -34,6 +34,14 @@ abstract class PhoneAction : Bundlable {
      */
     var inQuickPanel: Boolean = false
 
+    /**
+     * Whether the music app has a say in what this button does: a previous or next track becomes a
+     * jump of some seconds while the app offers that instead (`PlayerButtons`, `ContentKind`). Off
+     * for a button that has to do exactly what it is called. The other actions have no use for it
+     * (`PlayerControls`). It is kept here because it is saved and sent with the assignment.
+     */
+    var followsPlayer: Boolean = true
+
     constructor(context: Context) : super() {
         this.context = context
     }
@@ -47,6 +55,7 @@ abstract class PhoneAction : Bundlable {
 
         customTitle = bundle.getString(KEY_CUSTOM_TITLE)
         inQuickPanel = bundle.getBoolean(KEY_IN_QUICK_PANEL, false)
+        followsPlayer = bundle.getBoolean(KEY_FOLLOWS_PLAYER, true)
     }
 
     abstract fun onActionPicked(actionPicker: ActionPickerViewModel)
@@ -155,6 +164,7 @@ abstract class PhoneAction : Bundlable {
         // Written only when set, so a list nobody has starred anything in stays byte-identical to
         // what earlier builds saved - and reads back false on a build that never heard of it.
         if (inQuickPanel) bundle.putBoolean(KEY_IN_QUICK_PANEL, true)
+        if (!followsPlayer) bundle.putBoolean(KEY_FOLLOWS_PLAYER, false)
     }
 
     override fun equals(other: Any?): Boolean {
@@ -173,13 +183,15 @@ abstract class PhoneAction : Bundlable {
     protected open fun isEqualToAction(other: PhoneAction): Boolean {
         return customIconUri == other.customIconUri &&
                 customTitle == other.customTitle &&
-                inQuickPanel == other.inQuickPanel
+                inQuickPanel == other.inQuickPanel &&
+                followsPlayer == other.followsPlayer
     }
 
     companion object {
         const val KEY_CUSTOM_ICON_URI = "CUSTOM_ICON_URI"
         const val KEY_CUSTOM_TITLE = "CUSTOM_TITLE"
         const val KEY_IN_QUICK_PANEL = "IN_QUICK_PANEL"
+        const val KEY_FOLLOWS_PLAYER = "FOLLOWS_PLAYER"
 
         @Suppress("UNCHECKED_CAST")
         fun <T : PhoneAction> deserialize(context: Context, bundle: PersistableBundle?): T? {

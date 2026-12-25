@@ -550,7 +550,7 @@ class MediaTileService : TileService() {
         const val TEXT_WIDTH_FRACTION = .72f
         // Bump whenever the image-id mappings change, or the renderer keeps its cached set and
         // new icons never load.
-        private const val RESOURCES_VERSION = "6"
+        private const val RESOURCES_VERSION = "7"
         // Android may throttle Tile requests made more often than once a minute. State changes
         // still request an immediate refresh through MusicStateListenerService.
         private const val REFRESH_INTERVAL_MS = 60_000L
@@ -568,7 +568,7 @@ class MediaTileService : TileService() {
         private const val ICON_JUMP_PREFIX = "ic_jump_"
 
         /** Every jump [SeekGlyphs] can draw, negative for back. */
-        private val JUMPS = listOf(-5, -10, -30, 5, 10, 30)
+        private val JUMPS = SeekGlyphs.SECONDS.flatMap { listOf(-it, it) }
         private const val ICON_PLAY = "ic_play"
         private const val ICON_PAUSE = "ic_pause"
         private const val ICON_VOLUME_DOWN = "ic_volume_down"

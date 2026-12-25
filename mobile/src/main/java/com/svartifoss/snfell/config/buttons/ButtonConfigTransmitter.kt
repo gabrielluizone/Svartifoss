@@ -54,7 +54,9 @@ class ButtonConfigTransmitter(buttonConfig: ButtonConfig,
 
             val missingMetadata = dataOnWatch.any { item ->
                 try {
-                    WatchActions.parseFrom(item.data).actionsList.any { action ->
+                    val sent = WatchActions.parseFrom(item.data).actionsList
+                    // Fewer than here: the storage fills in what was never assigned.
+                    sent.size != buttonConfig.getAllActions().size || sent.any { action ->
                         (action.actionKey == PlayPlaylistShortcutAction::class.java.canonicalName &&
                                 !action.hasRemoteUri()) ||
                                 lacksSeekOffset(action.actionKey, action.hasSeekOffsetMs())
@@ -87,6 +89,7 @@ class ButtonConfigTransmitter(buttonConfig: ButtonConfig,
             buttonInfoProto.iconTintable = action.iconTintable
             action.remoteUri?.takeIf(String::isNotBlank)?.let { buttonInfoProto.remoteUri = it }
             action.seekOffsetMs?.let { buttonInfoProto.seekOffsetMs = it }
+            if (!action.followsPlayer) buttonInfoProto.followsPlayer = false
             protoBuilder.addActions(buttonInfoProto.build())
 
             if (buttonInfo.physicalButton) {

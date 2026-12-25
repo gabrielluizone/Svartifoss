@@ -36,11 +36,21 @@ object TrackButtonChoices {
     /**
      * What the buttons do. A choice is followed whatever the player says about itself. Without
      * one, a player that does not offer to move inside what it plays keeps the buttons it has.
+     *
+     * The player's own [buttons] come next. Its jumps are done by its own amount, and one that has
+     * jumps where others have previous and next gets them on the watch too, whatever it plays.
      */
-    fun resolve(choice: TrackButtonMode?, seekable: Boolean, kind: ContentKind): TrackButtonJump? =
-            when {
-                choice != null -> choice.jump
-                seekable -> kind.jump
-                else -> null
-            }
+    fun resolve(
+            choice: TrackButtonMode?,
+            seekable: Boolean,
+            kind: ContentKind,
+            buttons: JumpButtons? = null
+    ): TrackButtonJump? {
+        if (choice != null) return choice.jump
+        if (!seekable) return null
+        val usual = kind.jump
+                ?: ContentKind.SPEECH.jump.takeIf { buttons?.insteadOfTracks == true }
+                ?: return null
+        return buttons?.onWatch(unless = usual) ?: usual
+    }
 }

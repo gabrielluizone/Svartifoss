@@ -13,10 +13,12 @@ import com.svartifoss.snfell.music.MediaBrowserSearch
 import com.svartifoss.snfell.music.SessionContent
 import com.svartifoss.snfell.music.StreamingContentType
 import com.svartifoss.snfell.music.StreamingService
+import com.svartifoss.snfell.music.TrackButtonChoices
 import com.svartifoss.snfell.music.VisibleLaunchIntents
 import com.svartifoss.snfell.music.VisiblePlaybackMemory
 import com.svartifoss.snfell.music.VisiblePlaybackPlan
 import com.svartifoss.snfell.music.playingRowOf
+import com.svartifoss.snfell.notifications.MediaNotificationActions
 
 /** Named framework [PlaybackState] actions, for a human-readable dump of what a session claims to
  *  support - see [com.svartifoss.snfell.music.MediaSessionCapabilities] for why that claim is a
@@ -119,9 +121,17 @@ internal fun buildMediaSessionsReport(context: Context): String {
             }
 
             val playbackInfo = controller.playbackInfo
-            val signs = SessionContent(context).signsOf(
-                    controller.packageName, metadata, state, playbackInfo, live = false)
-            appendLine("  Previous and next: ${ContentKind.of(signs)}, from $signs")
+            val ownButtons = MediaNotificationActions.playerButtonsForSession(
+                    controller.packageName, controller.sessionToken).map { it.label }
+            appendLine("  Buttons of its own: " + state?.customActions.orEmpty()
+                    .joinToString { "\"${it.name}\" (${it.action})" })
+            appendLine("  Buttons of its notification: " + ownButtons.joinToString { "\"$it\"" })
+            val signs = SessionContent(context).signsOf(controller.packageName, metadata, state,
+                    playbackInfo, live = false, ownButtons)
+            val seekable = state != null && state.actions and PlaybackState.ACTION_SEEK_TO != 0L
+            val kind = ContentKind.of(signs)
+            val jump = TrackButtonChoices.resolve(null, seekable, kind, signs.jumpButtons)
+            appendLine("  Previous and next: $kind, ${jump ?: "they change track"}, from $signs")
             val volumeControl = when (playbackInfo.volumeControl) {
                 android.media.VolumeProvider.VOLUME_CONTROL_FIXED -> "FIXED"
                 android.media.VolumeProvider.VOLUME_CONTROL_RELATIVE -> "RELATIVE"

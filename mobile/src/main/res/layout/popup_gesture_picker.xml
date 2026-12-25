@@ -73,6 +73,68 @@
             android:background="@drawable/bg_gesture_card"
             android:orientation="vertical">
 
+            <!-- Leaves the button to the music app. The row owns the tap and the state. -->
+            <LinearLayout
+                android:id="@+id/player_controls"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="?selectableItemBackground"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center_vertical"
+                android:minHeight="64dp"
+                android:orientation="horizontal"
+                android:paddingStart="16dp"
+                android:paddingTop="12dp"
+                android:paddingEnd="14dp"
+                android:paddingBottom="12dp"
+                android:visibility="gone"
+                tools:visibility="visible">
+
+                <com.svartifoss.snfell.view.CenteredTextBlock
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        style="@style/LyraRowText"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/player_controls"
+                        android:textColor="@color/lyra_on_surface"
+                        android:textSize="16sp" />
+
+                    <TextView
+                        android:id="@+id/player_controls_description"
+                        style="@style/LyraRowSummary"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:lineSpacingMultiplier="1.1"
+                        android:textColor="@color/lyra_pref_summary"
+                        android:textSize="13sp"
+                        tools:text="@string/player_controls_previous" />
+
+                </com.svartifoss.snfell.view.CenteredTextBlock>
+
+                <include
+                    android:id="@+id/player_controls_switch"
+                    layout="@layout/editor_row_switch"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="12dp" />
+
+            </LinearLayout>
+
+            <View
+                android:id="@+id/player_controls_rule"
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginHorizontal="16dp"
+                android:background="@color/lyra_outline"
+                android:visibility="gone"
+                tools:visibility="visible" />
+
             <include
                 android:id="@+id/single_press"
                 layout="@layout/item_gesture_action" />

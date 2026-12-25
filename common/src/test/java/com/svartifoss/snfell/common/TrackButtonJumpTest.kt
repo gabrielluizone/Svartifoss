@@ -24,7 +24,7 @@ class TrackButtonJumpTest {
     /** A newer phone may send an amount this watch has no symbol for. */
     @Test
     fun `an amount without a symbol is not a jump`() {
-        assertNull(TrackButtonJump.of(10, 15))
+        assertNull(TrackButtonJump.of(10, 45))
         assertNull(TrackButtonJump.of(20, 30))
         assertNull(TrackButtonJump.of(-10, 30))
     }

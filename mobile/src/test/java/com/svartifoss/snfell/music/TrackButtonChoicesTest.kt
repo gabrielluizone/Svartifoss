@@ -1,5 +1,6 @@
 package com.svartifoss.snfell.music
 
+import com.svartifoss.snfell.common.TrackButtonJump
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Test
@@ -42,4 +43,25 @@ class TrackButtonChoicesTest {
         assertNull(TrackButtonChoices.resolve(null, seekable = true, kind = ContentKind.MUSIC))
         assertNull(TrackButtonChoices.resolve(null, seekable = false, kind = ContentKind.SPEECH))
     }
+
+    @Test
+    fun `the buttons of the player say how far, and where it has jumps instead of tracks`() {
+        val beside = JumpButtons(15, 15, insteadOfTracks = false)
+        val instead = beside.copy(insteadOfTracks = true)
+        assertEquals(TrackButtonJump(15, 15), resolve(ContentKind.SPEECH, beside))
+        assertEquals(TrackButtonJump(15, 15), resolve(ContentKind.MUSIC, instead))
+        // The jumps are extra there: previous and next are still what the player leads with.
+        assertNull(resolve(ContentKind.MUSIC, beside))
+        assertEquals(ContentKind.SPEECH.jump,
+                resolve(ContentKind.MUSIC, JumpButtons(null, null, insteadOfTracks = true)))
+        assertEquals(ContentKind.VIDEO.jump,
+                resolve(ContentKind.VIDEO, JumpButtons(null, null, insteadOfTracks = false)))
+
+        assertNull(TrackButtonChoices.resolve(null, seekable = false, ContentKind.SPEECH, instead))
+        assertNull(TrackButtonChoices.resolve(
+                TrackButtonMode.TRACKS, seekable = true, ContentKind.SPEECH, instead))
+    }
+
+    private fun resolve(kind: ContentKind, buttons: JumpButtons) =
+            TrackButtonChoices.resolve(null, seekable = true, kind, buttons)
 }

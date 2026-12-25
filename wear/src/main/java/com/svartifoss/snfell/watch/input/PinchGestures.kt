@@ -403,7 +403,7 @@ object PinchGestures {
         private fun repeat(from: PinchDetector, assignment: PinchAssignment,
                            around: PinchSurroundings): Boolean {
             if (currentAssignment(from) == assignment) return run(from, around)
-            val jumpSeconds = trackButtons()?.secondsFor(assignment.actionKey)
+            val jumpSeconds = assignment.jumpSeconds(trackButtons())
             when {
                 jumpSeconds != null -> jump(jumpSeconds)
                 assignment.actionKey == StandardActions.ACTION_SKIP_TO_NEXT ->

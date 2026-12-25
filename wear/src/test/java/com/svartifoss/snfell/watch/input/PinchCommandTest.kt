@@ -79,6 +79,17 @@ class PinchCommandTest {
                 PinchCommand.of(assignment(StandardActions.ACTION_PLAY_PAUSE), podcast))
     }
 
+    @Test
+    fun `a pinch that must change track does so in a podcast too`() {
+        val next = DoublePinchGesture.buttonInfo().buildProtoVersion()
+                .setActionKey(StandardActions.ACTION_SKIP_TO_NEXT)
+        val podcast = TrackButtonJump(backSeconds = 10, forwardSeconds = 30)
+        // A phone that knows nothing of the choice does not send it.
+        assertEquals(PinchCommand.Jump(30), PinchCommand.of(read(config(next.clone()))!!, podcast))
+        assertEquals(PinchCommand.AskPhone,
+                PinchCommand.of(read(config(next.clone().setFollowsPlayer(false)))!!, podcast))
+    }
+
     /**
      * The player's view model keeps some actions on the watch. One it keeps and this does not
      * know would be sent to a phone that has nothing to run for it, and the pinch would vibrate
