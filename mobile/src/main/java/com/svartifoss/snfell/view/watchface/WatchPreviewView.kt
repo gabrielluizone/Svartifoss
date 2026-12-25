@@ -1597,7 +1597,7 @@ class WatchPreviewView @JvmOverloads constructor(
 
     private fun readPreferenceSnapshot() {
         val previousAlbumBlur = albumBlurRadius
-        val previousOverlayBlur = overlayBlurRadius
+        val previousOverlayBlur = overlayArtRadius()
 
         val suppliedProfile = themeProfile
         if (suppliedProfile != null) {
@@ -1903,8 +1903,9 @@ class WatchPreviewView @JvmOverloads constructor(
         miniButtonsMode = readString("wear_mini_buttons_mode", ActivityVisibility.ALWAYS)
 
 
-        if (albumBlurRadius != previousAlbumBlur || overlayBlurRadius != previousOverlayBlur) {
-            rebuildBlurCaches()
+        if (albumBlurRadius != previousAlbumBlur || overlayArtRadius() != previousOverlayBlur) {
+            rebuildSampleBlurs()
+            blurLiveArt()
         }
         // The live accent is extracted once per bitmap, so a changed accent *source* would
         // otherwise not show until the track changed - the preview would keep reporting the colour
@@ -2121,8 +2122,33 @@ class WatchPreviewView @JvmOverloads constructor(
             return // onSizeChanged() rebuilds once measured
         }
         liveArt = centerCrop(source, size)
-        liveArtBlurred = blurArtwork(liveArt!!, albumBlurRadius)
-        liveOverlayArtBlurred = blurArtwork(liveArt!!, overlayBlurRadius)
+        blurLiveArt()
+    }
+
+    /**
+     * The radius under the overlays. As on the watch, a background that is already blurred lends
+     * them its own, so that a given radius reads the same and the two never look like different
+     * blurs.
+     */
+    private fun overlayArtRadius(): Int =
+            if (PlayerBackgroundStyle.fromPreference(artStyle).blurredArtwork) {
+                albumBlurRadius
+            } else {
+                overlayBlurRadius
+            }
+
+    /** Blurs the cover for the background and for the overlays, once when both ask for the same. */
+    private fun blurLiveArt() {
+        recycleOwned(liveArtBlurred)
+        recycleOwned(liveOverlayArtBlurred)
+        val art = liveArt
+        val overlayRadius = overlayArtRadius()
+        liveArtBlurred = art?.let { blurArtwork(it, albumBlurRadius) }
+        liveOverlayArtBlurred = if (overlayRadius == albumBlurRadius) {
+            liveArtBlurred
+        } else {
+            art?.let { blurArtwork(it, overlayRadius) }
+        }
     }
 
     /** Center-crops [source] into a size×size square, like the watch's centerCrop ImageView. */
@@ -2415,7 +2441,8 @@ class WatchPreviewView @JvmOverloads constructor(
         sampleAlternateArt = sampleArtwork.obtain(SampleArtKey(size, alternate = true)) {
             buildSampleArt(size, alternate = true)
         }
-        rebuildBlurCaches()
+        // The cover itself is cut again below, at the new size.
+        rebuildSampleBlurs()
         if (demoMiniButtonIcons.isEmpty()) {
             demoMiniButtonIcons = sharedDemoMiniButtonIcons.ifEmpty {
                 buildDemoMiniButtonIcons().also { sharedDemoMiniButtonIcons = it }
@@ -2464,19 +2491,12 @@ class WatchPreviewView @JvmOverloads constructor(
         return source.copy(source.config ?: Bitmap.Config.ARGB_8888, false) ?: blurred
     }
 
-    private fun rebuildBlurCaches() {
-        // The sample blurs are shared (see onSizeChanged) and only the live ones are this view's.
-        recycleOwned(liveArtBlurred)
-        recycleOwned(liveOverlayArtBlurred)
-        // Match the watch: when the background is already blurred, the overlay reuses the album
-        // blur radius so a given radius reads the same and the two never look like different blurs.
-        val backgroundBlurred = PlayerBackgroundStyle.fromPreference(artStyle).blurredArtwork
-        val overlayRadius = if (backgroundBlurred) albumBlurRadius else overlayBlurRadius
+    /** The sample's blurs, which are shared (see onSizeChanged). [blurLiveArt] makes this view's. */
+    private fun rebuildSampleBlurs() {
+        val overlayRadius = overlayArtRadius()
         sampleArtBlurred = sampleArt?.let { sampleBlur(it, alternate = false, albumBlurRadius) }
         sampleAlternateArtBlurred = sampleAlternateArt?.let { sampleBlur(it, alternate = true, albumBlurRadius) }
         sampleOverlayArtBlurred = sampleArt?.let { sampleBlur(it, alternate = false, overlayRadius) }
-        liveArtBlurred = liveArt?.let { blurArtwork(it, albumBlurRadius) }
-        liveOverlayArtBlurred = liveArt?.let { blurArtwork(it, overlayRadius) }
     }
 
     /** [sample] blurred at [radius], shared like the sample itself. */

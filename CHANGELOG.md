@@ -52,6 +52,7 @@
 - **Lyrics and track details are looked up only while you can see them.** With the watch screen off, a new song no longer sends the phone searching. Raise your wrist and they load.
 - **Long queues use much less memory on the watch.** With large covers, the watch loads the ones around the current song first. The others load as you scroll to them.
 - **An album’s cover is downloaded once.** Its songs share one cover, and the phone used to fetch it again for every row of the queue.
+- **The Watch tab is lighter on the phone while music plays.** The preview used to ask the player for its state several times a second, and it prepared the cover again even when the picture was the same.
 - **Tiles and complications refresh once per change.** A new song used to ask for the same refresh several times.
 - **The watch app is about 31 MB smaller.** It keeps the fonts the layouts use and a few favourites, and gets any other font you pick from the phone. The first time takes a few seconds, with Google Sans in its place, and the font then stays on the watch. Both apps need this version for it.
 - **Settings reach the watch in a much smaller package.** Every change you make on the phone sends about an eighth of what it did. Both apps need this version for it.

@@ -257,6 +257,10 @@ class WatchFaceFragment : Fragment() {
         }
     }
     private var mediaController: MediaController? = null
+
+    /** What the session last said, from its callbacks and [readSession], so a tick asks it nothing. */
+    private var playbackState: PlaybackState? = null
+    private var trackDurationMs = -1L
     private var mediaCallbackRegistered = false
     private var previewPlayingConfig = true
 
@@ -367,7 +371,7 @@ class WatchFaceFragment : Fragment() {
     private val playbackTick = object : Runnable {
         override fun run() {
             pushPlayback()
-            if (mediaController?.playbackState?.isPlaying() == true) {
+            if (playbackState?.isPlaying() == true) {
                 tickHandler.postDelayed(this, PLAYBACK_TICK_INTERVAL_MS)
             }
         }
@@ -449,6 +453,7 @@ class WatchFaceFragment : Fragment() {
         }
 
         override fun onPlaybackStateChanged(state: PlaybackState?) {
+            playbackState = state
             restartPlaybackTicker()
         }
     }
@@ -1131,7 +1136,17 @@ class WatchFaceFragment : Fragment() {
         unregisterMediaCallback()
         mediaController = controller
         registerMediaCallback()
-        pushNowPlaying(controller?.metadata)
+        readSession()
+    }
+
+    /**
+     * Reads the session once, when it changes and when this screen comes back to it. Its callbacks
+     * keep the answer current after that. Every read is a call to another process, and one of the
+     * metadata brings a new copy of the cover with it.
+     */
+    private fun readSession() {
+        playbackState = mediaController?.playbackState
+        pushNowPlaying(mediaController?.metadata)
         restartPlaybackTicker()
     }
 
@@ -1151,9 +1166,10 @@ class WatchFaceFragment : Fragment() {
     }
 
     private fun pushNowPlaying(metadata: MediaMetadata?) {
-        val art = customBackdrop
+        trackDurationMs = metadata?.getLong(MediaMetadata.METADATA_KEY_DURATION) ?: -1L
+        val art = keepIfSame(customBackdrop
                 ?: metadata?.getBitmap(MediaMetadata.METADATA_KEY_ALBUM_ART)
-                ?: metadata?.getBitmap(MediaMetadata.METADATA_KEY_ART)
+                ?: metadata?.getBitmap(MediaMetadata.METADATA_KEY_ART))
         contentPreviews {
             it.setNowPlaying(
                     art,
@@ -1166,21 +1182,21 @@ class WatchFaceFragment : Fragment() {
     }
 
     /**
-     * Gives the theme strip the cover now playing, redrawing its pictures only when the picture
-     * really changed. A player republishes its metadata often, and every copy arrives as a new
-     * bitmap of the same cover; redrawing every theme for each would be the most expensive way to
-     * show nothing new.
+     * [art], or the copy already shown when it is the same picture. A player republishes its
+     * metadata often, and every copy arrives as a new bitmap of the same cover. A preview handed a
+     * new one crops it, blurs it and reads its colours again, and the strip redraws every theme.
      */
+    private fun keepIfSame(art: Bitmap?): Bitmap? {
+        val shown = thumbnailArtwork
+        if (art == null || shown == null || art === shown) return art
+        if (art.width != shown.width || art.height != shown.height) return art
+        return if (runCatching { art.sameAs(shown) }.getOrDefault(false)) shown else art
+    }
+
+    /** Gives the theme strip the cover now playing, redrawing its pictures when it is another one. */
     private fun pushThumbnailArtwork(art: Bitmap?) {
-        val previous = thumbnailArtwork
-        val same = when {
-            art === previous -> true
-            art == null || previous == null -> false
-            art.width != previous.width || art.height != previous.height -> false
-            else -> runCatching { art.sameAs(previous) }.getOrDefault(false)
-        }
+        if (art === thumbnailArtwork) return
         thumbnailArtwork = art
-        if (same) return
         if (thumbnailer?.setArtwork(art) == true) looksAdapter?.redrawAll()
         val home = childFragmentManager.findFragmentByTag(HOME_FRAGMENT_TAG) as? WatchFacePrefsFragment
         home?.refreshHomeValues()
@@ -1306,9 +1322,8 @@ class WatchFaceFragment : Fragment() {
     /** Pushes the current (interpolated) playback position/state into the preview - the state's
      *  position snapshot is anchored at lastPositionUpdateTime, so extrapolate while playing. */
     private fun pushPlayback() {
-        val controller = mediaController
-        val state = controller?.playbackState
-        if (controller == null || state == null) {
+        val state = playbackState
+        if (mediaController == null || state == null) {
             contentPreviews { it.setPlayback(null, -1, -1) }
             if (!previewPlayingConfig) {
                 previewPlayingConfig = true
@@ -1322,14 +1337,14 @@ class WatchFaceFragment : Fragment() {
             previewPlayingConfig = playing
             loadMiniButtons()
         }
-        val duration = controller.metadata?.getLong(MediaMetadata.METADATA_KEY_DURATION) ?: -1L
-        val position = if (playing) {
-            state.position +
+        val position = if (playing && state.lastPositionUpdateTime > 0L) {
+            val now = state.position +
                     ((SystemClock.elapsedRealtime() - state.lastPositionUpdateTime) * state.playbackSpeed).toLong()
+            if (trackDurationMs > 0L) now.coerceAtMost(trackDurationMs) else now
         } else {
             state.position
         }
-        contentPreviews { it.setPlayback(playing, position, duration) }
+        contentPreviews { it.setPlayback(playing, position, trackDurationMs) }
     }
 
     private fun restartPlaybackTicker() {
@@ -1352,7 +1367,8 @@ class WatchFaceFragment : Fragment() {
         refreshLooks()
         tintNavigation()
         loadMiniButtons()
-        restartPlaybackTicker()
+        // The song may have changed with the callbacks off.
+        readSession()
         // Re-primed rather than merely refreshed: the picture may have been re-picked, or the file
         // deleted, while another screen was in front of this one.
         primeCustomBackdrop()
