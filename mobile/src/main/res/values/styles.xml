@@ -91,7 +91,9 @@
     </style>
 
     <integer name="traco_duration">980</integer>
-    <style name="AppTheme.NoActionBar.Launch" parent="AppTheme.NoActionBar" />
+    <style name="AppTheme.NoActionBar.Launch" parent="AppTheme.NoActionBar">
+        <item name="android:windowBackground">@drawable/traco_start</item>
+    </style>
 
     <!-- The window behind the notification's queue dialog (PlaybackQueueActivity): nothing at all. The
          dialog is the only thing drawn, so it floats over whatever was on screen - the launcher,

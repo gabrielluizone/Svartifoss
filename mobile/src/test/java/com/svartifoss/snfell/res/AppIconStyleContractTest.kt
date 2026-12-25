@@ -203,8 +203,19 @@ class AppIconStyleContractTest {
         assertEquals("@drawable/traco", items["android:windowSplashScreenAnimatedIcon"])
         val animation = text("mobile/src/main/java/com/svartifoss/snfell/view/mainactivity/OpeningAnimation.kt")
         assertTrue("R.drawable.traco" in animation)
+        assertTrue("The overlay should pick up the current accent", "LyraAccent.resolve(" in animation)
         val drawing = xml("mobile/src/main/res/drawable/traco.xml")
-        val paths = drawing.all("path").map { it.attr("android:name") }.toSet()
+        val mark = drawing.documentElement.attr("android:drawable")
+        assertEquals("@drawable/traco_mark", mark)
+        val legacy = styleItems("mobile/src/main/res/values/styles.xml", theme)
+        assertEquals("@drawable/traco_start", legacy["android:windowBackground"])
+        val start = xml("mobile/src/main/res/drawable/traco_start.xml")
+        assertEquals(mark, start.all("item").last().attr("android:drawable"))
+
+        val vector = xml("mobile/src/main/res/drawable/traco_mark.xml")
+        val (guides, strokes) = vector.all("path").partition { it.attr("android:name").isEmpty() }
+        assertEquals(strokes.map { it.attr("android:pathData") }, guides.map { it.attr("android:pathData") })
+        val paths = strokes.map { it.attr("android:name") }.toSet()
         assertEquals(3, paths.size)
         val targets = drawing.all("target")
         assertEquals(paths, targets.filter { it.attr("android:animation") == "@animator/traco_fill" }
@@ -217,7 +228,8 @@ class AppIconStyleContractTest {
     fun theLogoFinishesDrawingBeforeItFillsAndBeforeTheSplashFades() {
         val res = "mobile/src/main/res"
         val drawing = xml("$res/drawable/traco.xml")
-        drawing.all("path").forEach {
+        val vector = xml("$res/drawable/traco_mark.xml")
+        vector.all("path").filter { it.hasAttribute("android:name") }.forEach {
             assertEquals("0", it.attr("android:fillAlpha"))
             assertEquals("0", it.attr("android:trimPathEnd"))
             assertTrue(it.attr("android:strokeWidth").toFloat() > 0f)

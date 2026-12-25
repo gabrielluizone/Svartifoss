@@ -10,11 +10,13 @@ The owner chose **Traço** on 2026-12-25, the second of four drawings. The phone
 
 ## Phone implementation
 
-The opening uses `mobile/src/main/res/drawable/traco.xml`. The right contour starts first, the middle follows after 80 ms and the note after 160 ms. The original easing hid much of the drawing during the launcher's transition on the Pixel 3. The revised stroke takes 600 ms per contour. All three finish before the fill starts at 760 ms. The logo is solid at 980 ms.
+The animation in `mobile/src/main/res/drawable/traco.xml` draws over a faint outline in `traco_mark.xml`. Both layers share the same three paths in `values/traco.xml`. The right contour starts first, the middle follows after 80 ms and the note after 160 ms. Each stroke takes 600 ms. All three finish before the fill starts at 760 ms. The logo is solid at 980 ms.
 
 - Android 12 and newer start the vector in `windowSplashScreenAnimatedIcon`. The exit listener in `OpeningAnimation.kt` accounts for the time the system has already spent drawing.
-- On older phones, `MainActivity` starts the vector over the app when the window enters. A fallback covers launches without an entry callback. Tapping skips the overlay immediately.
+- On older phones, Android draws `traco_start.xml` in the starting window while the process starts. It has a faint outline in a neutral colour because app preferences are unavailable at this point.
+- Once the app has a window, `OpeningAnimation` tints the vector with `LyraAccent.resolve`. It starts drawing on a fresh frame before `MainActivity` inflates the main layout and opens the Watch tab underneath. The vector's completion callback starts the fade. Once the content is ready a touch skips the rest of the splash.
+- With phone animations off, the Watch tab opens directly.
 
 ## Check on a phone
 
-Remove the app from Recents and open it from its icon. Look for the three strokes before the logo fills and fades into the app. Returning from the background or rotating the screen should leave the app ready to use without replaying the splash.
+Start with the process stopped. Opening the app while the process is already running can hide startup problems. Look for the outline as soon as the launcher gives way, the three bright strokes in the selected accent, and the note filling before it fades. Returning from the background or rotating the screen should leave the app ready to use without replaying the splash.

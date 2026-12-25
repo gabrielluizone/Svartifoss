@@ -69,6 +69,7 @@ import androidx.interpolator.view.animation.LinearOutSlowInInterpolator
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.withResumed
 import com.svartifoss.snfell.update.UpdateGateway
 import kotlinx.coroutines.launch
 import com.matejdro.wearutils.companionnotice.WearCompanionPhoneActivity
@@ -288,9 +289,6 @@ class MainActivity : WearCompanionPhoneActivity(),
         AndroidInjection.inject(this)
         super.onCreate(savedInstanceState)
 
-        PreferenceManager.getDefaultSharedPreferences(this)
-            .registerOnSharedPreferenceChangeListener(preferenceChangeListener)
-
         // Covers users who open the app without playing music (MusicService has the same
         // throttled check for the reverse case).
         lifecycleScope.launch {
@@ -318,9 +316,28 @@ class MainActivity : WearCompanionPhoneActivity(),
         // a button that raises the card. Inert in the github build.
         ReviewPrompt.attach(this)
 
+        opening.show(this, savedInstanceState == null) { content ->
+            if (content == null) {
+                createContent()
+            } else {
+                // The phone can be backgrounded between the first frame and this callback.
+                lifecycleScope.launch {
+                    lifecycle.withResumed {
+                        createContent(content)
+                        refreshContent()
+                    }
+                }
+            }
+        }
+    }
+
+    private fun createContent(behindSplash: ViewGroup? = null) {
         binding = ActivityMainBinding.inflate(layoutInflater)
-        setContentView(binding.root)
-        if (savedInstanceState == null) opening.show(this)
+        if (behindSplash == null) setContentView(binding.root)
+        else behindSplash.addView(binding.root, 0)
+
+        PreferenceManager.getDefaultSharedPreferences(this)
+            .registerOnSharedPreferenceChangeListener(preferenceChangeListener)
 
         fitSystemBars()
 
@@ -448,6 +465,7 @@ class MainActivity : WearCompanionPhoneActivity(),
             }
         }
 
+        binding.notificationAccessBanner.setOnClickListener { openSetupCheck() }
         updateCurrentFragment(supportFragmentManager.findFragmentById(R.id.fragment_container))
 
         // Default landing screen on a fresh launch (no fragment restored by the FragmentManager
@@ -461,8 +479,6 @@ class MainActivity : WearCompanionPhoneActivity(),
                 swapFragment(WatchFaceFragment.newInstance(null, null))
             }
         }
-
-        binding.notificationAccessBanner.setOnClickListener { openSetupCheck() }
     }
 
     /** The active phone media session, for fragments that want live now-playing data (the
@@ -548,18 +564,17 @@ class MainActivity : WearCompanionPhoneActivity(),
 
     override fun onResume() {
         super.onResume()
+        if (::binding.isInitialized) refreshContent()
+    }
+
+    private fun refreshContent() {
         showNotificationServiceWarning()
         applyAccentColor(dynamicAccentColor ?: resolveDefaultAccent())
         invalidateOptionsMenu()
     }
 
-    override fun onEnterAnimationComplete() {
-        super.onEnterAnimationComplete()
-        opening.onWindowEntered()
-    }
-
     override fun onUserInteraction() {
-        opening.dismiss()
+        if (::binding.isInitialized) opening.dismiss()
         super.onUserInteraction()
     }
 
