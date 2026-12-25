@@ -90,6 +90,14 @@ object BundledAppearanceDefaults {
     fun restoreScope(context: Context, editor: SharedPreferences.Editor, scope: String): Boolean =
             restore(context, editor) { FaceScopedPreferences.scopedKey(it, scope) }
 
+    /** [restoreScope] for [keys] alone: one setting back to how this layout shipped. */
+    fun restoreKeys(
+            context: Context,
+            editor: SharedPreferences.Editor,
+            scope: String,
+            keys: Collection<String>
+    ): Boolean = restore(context, editor, keys) { FaceScopedPreferences.scopedKey(it, scope) }
+
     /** The same for the values without a scope, which every layout falls back on. */
     fun restoreShared(context: Context, editor: SharedPreferences.Editor): Boolean =
             restore(context, editor) { it }
@@ -97,10 +105,11 @@ object BundledAppearanceDefaults {
     private inline fun restore(
             context: Context,
             editor: SharedPreferences.Editor,
+            baseKeys: Collection<String> = FaceScopedPreferences.SCOPED_KEYS,
             storedKey: (String) -> String
     ): Boolean {
         val entries = scopedEntries(context)
-        for (baseKey in FaceScopedPreferences.SCOPED_KEYS) {
+        for (baseKey in baseKeys) {
             val scopedKey = storedKey(baseKey)
             val shipped = entries?.get(scopedKey)
             if (shipped == null) {

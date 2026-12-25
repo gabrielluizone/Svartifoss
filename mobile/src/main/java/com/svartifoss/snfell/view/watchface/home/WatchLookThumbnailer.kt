@@ -8,6 +8,7 @@ import android.os.Looper
 import android.util.LruCache
 import android.view.View
 import com.svartifoss.snfell.view.watchface.PreviewButtonIcons
+import com.svartifoss.snfell.view.watchface.PreviewElement
 import com.svartifoss.snfell.view.watchface.WatchPreviewView
 import com.svartifoss.snfell.view.watchface.theme.WatchThemeProfile
 import timber.log.Timber
@@ -78,6 +79,9 @@ internal class WatchLookThumbnailer(context: Context, sizeDp: Float = THUMBNAIL_
     /** True while a list of these pictures is moving under a finger or a fling - see [hold]. */
     private var held = false
 
+    /** True once a look has put a theme on [renderer], which a choice must take off again. */
+    private var lookApplied = false
+
     /** Whoever shows the looks; told about each one as it is drawn. */
     var listener: Listener? = null
 
@@ -128,6 +132,48 @@ internal class WatchLookThumbnailer(context: Context, sizeDp: Float = THUMBNAIL_
         if (jobKey in pending) return
         pending[jobKey] = Job(draw = { renderChoice(key, value, companions) }, onDrawn = onDrawn)
         scheduleNext()
+    }
+
+    /**
+     * As [requestChoice], but drawing only [element] - a mini button, a queue row, the ring -
+     * [widthPx] wide, for a picker's cell. Where the face has nothing of that kind to show alone,
+     * the whole watch is drawn instead.
+     */
+    fun requestElement(
+            key: String,
+            value: String,
+            companions: Map<String, Any?> = emptyMap(),
+            element: PreviewElement,
+            widthPx: Int,
+            onDrawn: (Bitmap) -> Unit
+    ) {
+        if (released) return
+        val jobKey = choiceKey(key, value)
+        if (jobKey in pending) return
+        pending[jobKey] = Job(
+                draw = { renderElement(key, value, companions, element, widthPx) },
+                onDrawn = onDrawn)
+        scheduleNext()
+    }
+
+    /**
+     * How tall [element]'s picture is for its width, so a picker can leave the room before the
+     * picture exists. 1 where the cell shows the whole watch.
+     */
+    fun elementAspect(
+            key: String,
+            value: String,
+            companions: Map<String, Any?>,
+            element: PreviewElement
+    ): Float {
+        if (released) return 1f
+        return try {
+            showCandidate(key, value, companions)
+            renderer.elementBox(element)?.let { it.height / it.width } ?: 1f
+        } catch (error: RuntimeException) {
+            Timber.w(error, "Could not measure a watch theme picture")
+            1f
+        }
     }
 
     /**
@@ -258,34 +304,64 @@ internal class WatchLookThumbnailer(context: Context, sizeDp: Float = THUMBNAIL_
     }
 
     private fun renderLook(profile: WatchThemeProfile): Bitmap? = drawSafely {
+        lookApplied = true
         renderer.setThemeProfile(profile, useLocalArtwork = true)
+        drawWatch()
+    }
+
+    private fun renderChoice(
+            key: String,
+            value: String,
+            companions: Map<String, Any?>
+    ): Bitmap? = drawSafely {
+        showCandidate(key, value, companions)
+        drawWatch()
+    }
+
+    private fun renderElement(
+            key: String,
+            value: String,
+            companions: Map<String, Any?>,
+            element: PreviewElement,
+            widthPx: Int
+    ): Bitmap? = drawSafely {
+        showCandidate(key, value, companions)
+        val box = renderer.elementBox(element)
+        if (box == null) {
+            drawWatch()
+        } else {
+            val heightPx = (widthPx * box.height / box.width).roundToInt().coerceAtLeast(1)
+            Bitmap.createBitmap(widthPx, heightPx, Bitmap.Config.ARGB_8888).also { bitmap ->
+                renderer.drawElement(Canvas(bitmap), element, widthPx, heightPx)
+            }
+        }
     }
 
     /**
      * The active theme read from the live preferences, with [value] as the candidate for [key] -
      * which also moves the picture to the screen that key belongs to. Built-in or saved, the active
      * theme is what the picker is editing, and a layout choice keeps that theme's values on the new
-     * layout, exactly as picking it does. The candidate is cleared afterwards so none is left on
-     * the shared renderer for the next picture.
+     * layout, exactly as picking it does.
+     *
+     * The candidate stays on the renderer until the next picture: every picture, a choice or a
+     * look, sets its own, and reading the preferences once more to clear it cost as much as
+     * setting it.
      */
-    private fun renderChoice(
-            key: String,
-            value: String,
-            companions: Map<String, Any?>
-    ): Bitmap? = try {
-        drawSafely {
+    private fun showCandidate(key: String, value: String, companions: Map<String, Any?>) {
+        if (lookApplied) {
             renderer.clearThemeProfile()
-            renderer.showPreference(key, value, companions)
+            lookApplied = false
         }
-    } finally {
-        renderer.refresh()
+        renderer.showPreference(key, value, companions)
     }
 
-    private fun drawSafely(prepare: () -> Unit): Bitmap? = try {
-        prepare()
-        Bitmap.createBitmap(sizePx, sizePx, Bitmap.Config.ARGB_8888).also { bitmap ->
-            renderer.draw(Canvas(bitmap))
-        }
+    private fun drawWatch(): Bitmap =
+            Bitmap.createBitmap(sizePx, sizePx, Bitmap.Config.ARGB_8888).also { bitmap ->
+                renderer.draw(Canvas(bitmap))
+            }
+
+    private fun drawSafely(draw: () -> Bitmap): Bitmap? = try {
+        draw()
     } catch (error: RuntimeException) {
         // A look the preview cannot draw keeps an empty tile rather than taking the tab down.
         Timber.w(error, "Could not draw a watch theme picture")

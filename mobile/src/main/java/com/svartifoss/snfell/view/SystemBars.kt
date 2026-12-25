@@ -76,6 +76,32 @@ object SystemBars : Application.ActivityLifecycleCallbacks {
         }
     }
 
+    /**
+     * A full-screen dialog of an activity, drawn behind the bars as the activity is, with [content]
+     * kept clear of them. A dialog is not an activity, so [onActivityStarted] never sees it.
+     * [darkMarks] is for a light page, whose bar marks must be dark.
+     */
+    fun fillDialog(window: Window, content: View, darkMarks: Boolean) {
+        window.setLayout(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT)
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O_MR1) return
+        WindowCompat.setDecorFitsSystemWindows(window, false)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            // A dialog window is otherwise placed between the bars, showing the screen under it
+            // behind them.
+            window.attributes = window.attributes.also { it.fitInsetsTypes = 0 }
+        }
+        clear(window)
+        WindowCompat.getInsetsController(window, content).apply {
+            isAppearanceLightStatusBars = darkMarks
+            isAppearanceLightNavigationBars = darkMarks
+        }
+        ViewCompat.setOnApplyWindowInsetsListener(content) { view, insets ->
+            val taken = taken(insets)
+            view.setPadding(taken.left, taken.top, taken.right, taken.bottom)
+            WindowInsetsCompat.CONSUMED
+        }
+    }
+
     /** How high the three navigation buttons are, or 0 with gestures, which only draw a thin line. */
     fun buttons(insets: WindowInsetsCompat): Int =
             insets.getInsets(WindowInsetsCompat.Type.tappableElement()).bottom

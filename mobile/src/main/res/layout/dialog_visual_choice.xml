@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The full-screen picture picker: the watch large, with the highlighted value and its neighbours
+     to swipe to; its name; every value below as a cell; and at the top the action that writes.
+     layout-land puts the watch beside the cells. See VisualChoiceDialog. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/choice_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="4dp"
+        android:paddingEnd="4dp">
+
+        <ImageButton
+            android:id="@+id/choice_back"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:background="?selectableItemBackgroundBorderless"
+            android:contentDescription="@string/back"
+            android:src="@drawable/ic_arrow_back"
+            android:tint="@color/lyra_on_surface"
+            tools:ignore="UseAppTint" />
+
+        <com.svartifoss.snfell.view.CenteredLabel
+            android:id="@+id/choice_title"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
+            android:layout_weight="1"
+            android:ellipsize="end"
+            android:fontFamily="@font/google_sans"
+            android:maxLines="1"
+            android:textColor="@color/lyra_on_surface"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            tools:text="Mini buttons shape" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/choice_use"
+            style="@style/Widget.MaterialComponents.Button.TextButton"
+            android:layout_width="wrap_content"
+            android:layout_height="48dp"
+            android:layout_marginStart="4dp"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
+            android:minWidth="48dp"
+            android:fontFamily="@font/google_sans"
+            android:letterSpacing="0"
+            android:text="@string/visual_choice_use"
+            android:textAllCaps="false"
+            android:textSize="16sp"
+            android:textStyle="bold" />
+
+    </LinearLayout>
+
+    <androidx.viewpager2.widget.ViewPager2
+        android:id="@+id/choice_pager"
+        android:layout_width="match_parent"
+        android:layout_height="280dp"
+        android:clipChildren="false" />
+
+    <TextView
+        android:id="@+id/choice_name"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:accessibilityLiveRegion="polite"
+        android:ellipsize="end"
+        android:fontFamily="@font/google_sans"
+        android:gravity="center_horizontal"
+        android:includeFontPadding="false"
+        android:maxLines="1"
+        android:paddingStart="24dp"
+        android:paddingEnd="24dp"
+        android:textColor="@color/lyra_on_surface"
+        android:textSize="22sp"
+        tools:text="Leaf" />
+
+    <TextView
+        android:id="@+id/choice_position"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:fontFamily="@font/google_sans"
+        android:gravity="center_horizontal"
+        android:includeFontPadding="false"
+        android:textColor="@color/lyra_text_secondary"
+        android:textSize="13sp"
+        tools:text="7 of 22" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/choice_restore"
+        style="@style/Widget.MaterialComponents.Button.TextButton"
+        android:layout_width="wrap_content"
+        android:layout_height="40dp"
+        android:layout_gravity="center_horizontal"
+        android:insetTop="0dp"
+        android:insetBottom="0dp"
+        android:fontFamily="@font/google_sans"
+        android:letterSpacing="0"
+        android:text="@string/visual_choice_restore"
+        android:textAllCaps="false"
+        android:textColor="@color/lyra_text_secondary"
+        android:textSize="14sp"
+        android:visibility="gone"
+        app:icon="@drawable/ic_history"
+        app:iconGravity="textStart"
+        app:iconSize="18dp"
+        app:iconTint="@color/lyra_text_secondary" />
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/choice_grid"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginTop="10dp"
+        android:layout_weight="1"
+        android:clipToPadding="false"
+        android:paddingStart="12dp"
+        android:paddingEnd="12dp"
+        android:paddingBottom="4dp"
+        android:scrollbars="vertical" />
+
+</LinearLayout>

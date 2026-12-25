@@ -46,6 +46,7 @@ import com.google.android.material.textfield.TextInputEditText
 import com.google.android.material.textfield.TextInputLayout
 import com.svartifoss.snfell.R
 import com.svartifoss.snfell.view.Notice
+import com.svartifoss.snfell.view.settings.PhoneTheme
 import timber.log.Timber
 import com.google.android.gms.wearable.Wearable
 import com.svartifoss.snfell.common.TransportRow
@@ -234,6 +235,9 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
     private var miniButtonEditor: MiniButtonEditorPreference? = null
     private var homeShowsQuick = false
     private var resetSheet: android.app.Dialog? = null
+
+    /** The picture picker while it is open; taken down with this page, whose views feed it. */
+    private var choiceDialog: android.app.Dialog? = null
 
     /** What an element hidden on Home goes back to, for as long as the page lives. */
     internal val hiddenElementChoices = mutableMapOf<String, String>()
@@ -3249,7 +3253,7 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
     }
 
     /**
-     * Opens a [VisualChoiceDialog] tinted with the accent on screen, or returns false when this
+     * Opens a [VisualChoiceDialog] ringed with the accent on screen, or returns false when this
      * page has no renderer to draw the pictures with - the caller then opens its list instead.
      */
     private fun showChoiceGrid(
@@ -3262,23 +3266,70 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
             pictureValue: (String) -> String = { it },
             onChosen: (String) -> Unit
     ): Boolean {
-        val pictures = (parentFragment as? WatchFaceFragment)?.choicePictures() ?: return false
-        val surface = ContextCompat.getColor(requireContext(), R.color.lyra_surface)
-        val rawAccent = lyraRuntimeAccent()
-        VisualChoiceDialog.show(
-                context = requireContext(),
+        val watchTab = parentFragment as? WatchFaceFragment ?: return false
+        val pictures = watchTab.choicePictures() ?: return false
+        val host = activity ?: return false
+        val ringColor = LyraAccent.contrastSafe(
+                lyraRuntimeAccent(), PhoneTheme.background(host), minimumContrast = 3.0)
+        choiceDialog?.dismiss()
+        val dialog = VisualChoiceDialog.show(
+                activity = host,
                 title = title,
                 key = key,
                 labels = labels,
                 values = values,
                 selected = selected,
                 pictures = pictures,
+                live = watchTab.livePreviews,
+                ringColor = ringColor,
                 companions = companions,
                 pictureValue = pictureValue,
-                textAccent = LyraAccent.contrastSafe(rawAccent, surface, minimumContrast = 4.5),
-                ringColor = LyraAccent.contrastSafe(rawAccent, surface, minimumContrast = 3.0),
                 onChosen = onChosen)
+        choiceDialog = dialog
+        offerDefault(dialog, key)
         return true
+    }
+
+    /**
+     * On a built-in theme, offers the setting of an open picker back as its layout ships, once it
+     * differs. A saved theme has no such original: what it holds is the user's own.
+     */
+    private fun offerDefault(dialog: android.app.Dialog, key: String) {
+        if (key !in FaceScopedPreferences.SCOPED_KEYS) return
+        val context = requireContext()
+        val scope = FaceScopedPreferences.scopeFor(ThemeAppearance.resolve(rawPrefs))
+        if (scope == ThemeAppearance.CUSTOM_SCOPE) return
+        // Picking an album art style writes the background layers too.
+        val keys = if (key == "album_art_style") {
+            listOf(key, MiscPreferences.WEAR_BACKGROUND_LAYERS.key)
+        } else {
+            listOf(key)
+        }
+        val restore: (SharedPreferences.Editor) -> Unit = {
+            BundledAppearanceDefaults.restoreKeys(context, it, scope, keys)
+        }
+        viewLifecycleOwner.lifecycleScope.launch {
+            val differs = withContext(Dispatchers.Default) {
+                LookChange.of(context, rawPrefs, restore).keys.any { it in keys }
+            }
+            if (!differs || !dialog.isShowing) return@launch
+            dialog.findViewById<View>(R.id.choice_restore)?.run {
+                visibility = View.VISIBLE
+                setOnClickListener {
+                    dialog.dismiss()
+                    rawPrefs.edit().also(restore).apply()
+                    reloadKeepingPlace()
+                }
+            }
+        }
+    }
+
+    /** Builds the page again, so its rows show what was written past them, without scrolling it. */
+    private fun reloadKeepingPlace() {
+        val place = listView.layoutManager?.onSaveInstanceState()
+        setPreferencesFromResource(R.xml.watch_face_settings, null)
+        wirePreferences()
+        listView.layoutManager?.onRestoreInstanceState(place)
     }
 
     /** Feeds a [ColorTreatmentPreference] the current album accent and effective Normal color so
@@ -3337,6 +3388,8 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
     }
 
     override fun onDestroyView() {
+        choiceDialog?.dismiss()
+        choiceDialog = null
         resetSheet?.dismiss()
         resetSheet = null
         typographyEditor?.releaseBoundView()

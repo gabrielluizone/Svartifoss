@@ -163,6 +163,17 @@
         <item name="fontFamily">@font/google_sans</item>
     </style>
 
+    <!-- The picture picker (VisualChoiceDialog): a full screen over the activity, which keeps the
+         activity's theme. It only says what a window of its own needs, and names no page colour, so
+         True Black still applies. -->
+    <style name="LyraPickerDialog" parent="">
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowIsFloating">false</item>
+        <item name="android:windowBackground">?attr/lyraPageBackground</item>
+        <item name="android:backgroundDimEnabled">false</item>
+        <item name="android:windowAnimationStyle">@android:style/Animation.Dialog</item>
+    </style>
+
     <!-- AlertDialog.Builder dialogs (playlist add, permission prompts, ...) don't inflate our
          popup layouts, so the Lyra look has to come from the dialog theme itself: 12dp window
          corners and the metric-fixed bar buttons. Colors that must follow the runtime accent

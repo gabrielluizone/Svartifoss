@@ -1,215 +1,350 @@
 package com.svartifoss.snfell.view.watchface
 
-import android.content.Context
+import android.app.Activity
+import android.app.Dialog
+import android.content.res.ColorStateList
+import android.content.res.Configuration
 import android.graphics.Bitmap
+import android.graphics.Color
+import android.graphics.drawable.Drawable
 import android.graphics.drawable.GradientDrawable
-import android.graphics.drawable.InsetDrawable
+import android.graphics.drawable.RippleDrawable
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.FrameLayout
 import android.widget.ImageView
 import android.widget.RadioButton
 import android.widget.TextView
-import androidx.appcompat.app.AlertDialog
 import androidx.core.content.ContextCompat
+import androidx.core.graphics.ColorUtils
 import androidx.core.view.AccessibilityDelegateCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
-import androidx.core.view.doOnLayout
+import androidx.core.view.doOnPreDraw
+import androidx.core.view.updateLayoutParams
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import androidx.viewpager2.widget.ViewPager2
 import com.svartifoss.snfell.R
-import com.svartifoss.snfell.view.applyLyraDialogStyling
+import com.svartifoss.snfell.view.SystemBars
+import com.svartifoss.snfell.view.settings.PhoneTheme
 import com.svartifoss.snfell.view.watchface.home.WatchLookThumbnailer
-import kotlin.math.ceil
+import kotlin.math.abs
+import kotlin.math.min
 import kotlin.math.roundToInt
 
 /**
- * A style picker drawn as a grid of pictures - see [VisualChoiceCatalog] for which ones.
+ * The picture picker, for the styles of [VisualChoiceCatalog] and the Background page's layer
+ * styles.
  *
- * Every cell is the user's own watch with that one value changed, drawn by [WatchLookThumbnailer]
- * as each cell comes into view, so comparing two styles no longer means picking one, closing the
- * list and opening it again. A tap commits and closes, as a list item did. The pictures live as
- * long as the dialog: nothing is cached once it closes.
+ * Above, the user's own watch, large, drawn live by the same preview as the Watch tab, with the
+ * highlighted value on it; a swipe moves to the values beside it. Below, every value at once, each
+ * cell showing only the thing being chosen ([VisualChoiceCatalog.element]) - a mini button shape is
+ * one button, a queue style one row - so it can be read, and is then seen in place above. A tap
+ * only highlights; "Use this" at the top is what writes, so looking around costs nothing, and Back
+ * leaves everything as it was. On a built-in theme the caller may also show "Restore default", to
+ * put the setting back as that layout ships.
  *
- * The same `AlertDialog.Builder` + `applyLyraDialogStyling` shell every other picker uses, with the
- * grid as its content.
- *
- * A cell is drawn by giving the preview [key] = `pictureValue(value)` as its candidate, plus the
- * companion values picking it would also write. For a preference the two are the same value; a
+ * Every cell's picture comes from [WatchLookThumbnailer], drawn as the cell comes into view and held
+ * while a list moves; nothing outlives the window. A cell is the preview's [key] candidate set to
+ * `pictureValue(value)`, plus the companion values picking it would also write, so a picture and the
+ * result of picking it come from the same code. For a preference the two are the same value; a
  * background layer's style, which is not a preference, is drawn as the whole stack with that one
  * layer's style replaced.
  */
 internal object VisualChoiceDialog {
 
-    private const val COLUMNS = 3
+    /** Keeps the large previews showing what the docked one does: the song, the icons, the watch. */
+    interface LivePreviews {
+        fun attach(preview: WatchPreviewView)
+        fun detach(preview: WatchPreviewView)
+    }
 
-    /** One cell's height, for deciding whether the grid has to scroll: picture, gap, two lines. */
-    private const val CELL_HEIGHT_DP = 84 + 6 + 30 + 16
+    /** The largest the watch is drawn, so a tablet does not fill the screen with it. */
+    private const val PREVIEW_MAX_DP = 300
 
-    /** The tallest the grid gets before it scrolls, as a share of the screen. */
-    private const val MAX_HEIGHT_SHARE = 0.6f
+    /** Room left beside the watch for the neighbours to peek in. */
+    private const val PREVIEW_SIDE_DP = 88
+
+    /** The watch's share of an upright screen's height; the grid has what is left. */
+    private const val PREVIEW_HEIGHT_SHARE = 0.34f
+
+    /** Room above and below the watch, where its shadow falls. */
+    private const val PREVIEW_MARGIN_DP = 16
+
+    private const val PEEK_GAP_DP = 16
+    private const val NEIGHBOUR_ALPHA = 0.4f
+    private const val NEIGHBOUR_SCALE = 0.86f
+
+    /** What a grid cell's margins and padding take from its width; see item_visual_choice. */
+    private const val CELL_SPACING_DP = 12
+    private const val CELL_CORNER_DP = 12f
+    private const val HIGHLIGHT_FILL_ALPHA = 0x1F
+
+    /** Tells a cell only the highlight moved, so its picture is left alone. */
+    private val HIGHLIGHT = Any()
 
     fun show(
-            context: Context,
+            activity: Activity,
             title: CharSequence?,
             key: String,
             labels: Array<CharSequence>,
             values: Array<CharSequence>,
             selected: String?,
             pictures: WatchLookThumbnailer,
+            live: LivePreviews,
+            ringColor: Int,
             companions: (String) -> Map<String, Any?> = { emptyMap() },
             pictureValue: (String) -> String = { it },
-            textAccent: Int,
-            ringColor: Int,
             onChosen: (String) -> Unit
-    ): AlertDialog {
-        val density = context.resources.displayMetrics.density
-        fun dp(value: Int) = (value * density).roundToInt()
-
-        lateinit var dialog: AlertDialog
-        val adapter = ChoiceAdapter(
-                key = key,
-                labels = labels,
-                values = values.map(CharSequence::toString),
-                selected = selected,
-                pictures = pictures,
-                companions = companions,
-                pictureValue = pictureValue,
-                textAccent = textAccent,
-                ringColor = ringColor,
-                // The dialog is already lyra_surface; the empty watch has to show on it.
-                placeholder = ContextCompat.getColor(context, R.color.lyra_divider),
-                onChosen = { value ->
-                    dialog.dismiss()
-                    onChosen(value)
-                })
-
-        val rows = ceil(values.size / COLUMNS.toFloat()).toInt()
-        val cap = (context.resources.displayMetrics.heightPixels * MAX_HEIGHT_SHARE).roundToInt()
-        val grid = RecyclerView(context).apply {
-            layoutManager = GridLayoutManager(context, COLUMNS)
-            this.adapter = adapter
-            clipToPadding = false
-            setPadding(dp(12), dp(4), dp(12), dp(4))
-            isVerticalScrollBarEnabled = true
-            layoutParams = FrameLayout.LayoutParams(
-                    ViewGroup.LayoutParams.MATCH_PARENT,
-                    if (rows * dp(CELL_HEIGHT_DP) > cap) cap else ViewGroup.LayoutParams.WRAP_CONTENT)
+    ): Dialog {
+        val dialog = Dialog(activity, R.style.LyraPickerDialog)
+        // The activity's inflater, so AppCompat still puts its own views in, with the dialog's theme.
+        val root = activity.layoutInflater.cloneInContext(dialog.context)
+                .inflate(R.layout.dialog_visual_choice, null)
+        dialog.setContentView(root, ViewGroup.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT))
+        dialog.window?.let {
+            SystemBars.fillDialog(it, root, darkMarks = !PhoneTheme.isDark(activity))
         }
-        // Nothing is drawn while the grid moves: a picture costs more than a frame, so drawing
-        // during a fling stuttered. What is on screen when it rests is drawn then.
-        grid.addOnScrollListener(object : RecyclerView.OnScrollListener() {
-            override fun onScrollStateChanged(recyclerView: RecyclerView, newState: Int) {
-                pictures.hold(newState != RecyclerView.SCROLL_STATE_IDLE)
-            }
-        })
-        // The dialog stretches its custom view to the space it has; a container keeps the grid at
-        // the height chosen above, so a long list scrolls instead of measuring every cell.
-        val container = FrameLayout(context).apply { addView(grid) }
 
-        dialog = AlertDialog.Builder(context)
-                .setTitle(title)
-                .setView(container)
-                .setNegativeButton(android.R.string.cancel, null)
-                .create()
-        dialog.setOnShowListener {
-            dialog.applyLyraDialogStyling(accent = textAccent)
-            // Opens on the current choice, a third of the way down so the ones before it show
-            // too. Asked once the grid has its size: a scroll requested before the dialog is
-            // shown is lost when the window first lays it out.
-            val index = adapter.selectedIndex
-            if (index > 0) {
-                grid.doOnLayout { laidOut ->
-                    (grid.layoutManager as GridLayoutManager)
-                            .scrollToPositionWithOffset(index, laidOut.height / 3)
-                }
-            }
+        root.findViewById<TextView>(R.id.choice_title).text = title
+        root.findViewById<View>(R.id.choice_back).setOnClickListener { dialog.dismiss() }
+        val picker = Picker(root, key, labels, values.map(CharSequence::toString), selected,
+                pictures, live, ringColor, companions, pictureValue)
+        // In the accent on screen, like the ring round the highlighted cell.
+        root.findViewById<TextView>(R.id.choice_use).setTextColor(ringColor)
+        root.findViewById<View>(R.id.choice_use).setOnClickListener {
+            val value = picker.highlighted
+            dialog.dismiss()
+            onChosen(value)
         }
-        dialog.setOnDismissListener {
-            pictures.cancelChoices()
-            // Closed mid-fling: the theme strip shares this renderer and must not stay held.
-            pictures.hold(false)
-        }
+        dialog.setOnDismissListener { picker.close() }
         dialog.show()
         return dialog
     }
 
-    private class ChoiceAdapter(
+    /** One open picker: which value is highlighted, and the two views that show it. */
+    private class Picker(
+            root: View,
             private val key: String,
             private val labels: Array<CharSequence>,
             private val values: List<String>,
-            private val selected: String?,
+            selected: String?,
             private val pictures: WatchLookThumbnailer,
-            private val companions: (String) -> Map<String, Any?>,
-            private val pictureValue: (String) -> String,
-            private val textAccent: Int,
+            private val live: LivePreviews,
             private val ringColor: Int,
-            private val placeholder: Int,
-            private val onChosen: (String) -> Unit
-    ) : RecyclerView.Adapter<ChoiceAdapter.Cell>() {
+            private val companions: (String) -> Map<String, Any?>,
+            private val pictureValue: (String) -> String
+    ) {
+        private val context = root.context
+        private val density = context.resources.displayMetrics.density
+        private val element = VisualChoiceCatalog.element(key)
+        private val pager: ViewPager2 = root.findViewById(R.id.choice_pager)
+        private val grid: RecyclerView = root.findViewById(R.id.choice_grid)
+        private val name: TextView = root.findViewById(R.id.choice_name)
+        private val position: TextView = root.findViewById(R.id.choice_position)
 
-        /** This dialog's pictures, by value; dropped with the dialog. */
-        private val drawn = HashMap<String, Bitmap>()
+        /** The stored value's place, or -1 when it is not offered. */
+        private val stored = values.indexOf(selected)
+        private var current = stored.coerceAtLeast(0)
+        private val attached = HashSet<WatchPreviewView>()
+        private var pagerMoving = false
+        private var gridMoving = false
 
-        val selectedIndex: Int = values.indexOf(selected)
+        val highlighted: String get() = values[current]
 
-        override fun getItemCount() = values.size
-
-        override fun onCreateViewHolder(parent: ViewGroup, viewType: Int) = Cell(
-                LayoutInflater.from(parent.context)
-                        .inflate(R.layout.item_visual_choice, parent, false))
-
-        override fun onBindViewHolder(holder: Cell, position: Int) = holder.bind(position)
-
-        override fun onViewRecycled(holder: Cell) {
-            // A cell scrolled away before its turn: its picture is not needed any more.
-            holder.boundValue?.takeIf { it !in drawn }
-                    ?.let { pictures.cancelChoice(key, pictureValue(it)) }
+        init {
+            showName()
+            setUpPreview()
+            setUpGrid()
         }
 
-        inner class Cell(view: View) : RecyclerView.ViewHolder(view) {
-            private val picture: ImageView = view.findViewById(R.id.visual_choice_picture)
-            private val ring: View = view.findViewById(R.id.visual_choice_ring)
-            private val label: TextView = view.findViewById(R.id.visual_choice_label)
-            var boundValue: String? = null
-                private set
+        fun close() {
+            pictures.cancelChoices()
+            // Closed mid-fling: the theme strip shares this renderer and must not stay held.
+            pictures.hold(false)
+            attached.forEach(live::detach)
+            attached.clear()
+        }
 
-            fun bind(position: Int) {
-                val value = values[position]
-                val chosen = value == selected
-                boundValue = value
-                label.text = labels[position]
-                label.setTextColor(if (chosen) textAccent else
-                    ContextCompat.getColor(itemView.context, R.color.lyra_on_surface))
-                ring.visibility = if (chosen) View.VISIBLE else View.GONE
-                if (chosen) {
-                    ring.background = GradientDrawable().apply {
-                        shape = GradientDrawable.OVAL
-                        setStroke((2 * itemView.resources.displayMetrics.density).roundToInt(), ringColor)
-                    }
-                }
-                val ready = drawn[value]
-                if (ready != null) {
-                    picture.setImageBitmap(ready)
-                } else {
-                    picture.setImageDrawable(InsetDrawable(
-                            GradientDrawable().apply {
-                                shape = GradientDrawable.OVAL
-                                setColor(placeholder)
-                            },
-                            (3 * itemView.resources.displayMetrics.density).roundToInt()))
-                    pictures.requestChoice(key, pictureValue(value), companions(value)) { bitmap ->
-                        drawn[value] = bitmap
-                        val index = values.indexOf(value)
-                        if (index >= 0) notifyItemChanged(index)
-                    }
+        private fun dp(value: Int) = (value * density).roundToInt()
+
+        private fun setUpPreview() {
+            val metrics = context.resources.displayMetrics
+            val upright = context.resources.configuration.orientation !=
+                    Configuration.ORIENTATION_LANDSCAPE
+            // Upright the watch takes a share of the screen and the grid the rest; on its side it
+            // takes the height the layout leaves it.
+            val share = min(dp(PREVIEW_MAX_DP), min(metrics.widthPixels - dp(PREVIEW_SIDE_DP),
+                    (metrics.heightPixels * PREVIEW_HEIGHT_SHARE).roundToInt()))
+            if (upright) pager.updateLayoutParams { height = share + dp(PREVIEW_MARGIN_DP) }
+            pager.registerOnPageChangeCallback(object : ViewPager2.OnPageChangeCallback() {
+                override fun onPageSelected(index: Int) {
+                    if (index == current) return
+                    highlight(index)
+                    showInGrid(index)
                 }
 
-                itemView.contentDescription = labels[position]
-                itemView.setOnClickListener { onChosen(value) }
-                ViewCompat.setAccessibilityDelegate(itemView, object : AccessibilityDelegateCompat() {
+                override fun onPageScrollStateChanged(state: Int) {
+                    pagerMoving = state != ViewPager2.SCROLL_STATE_IDLE
+                    holdWhileMoving()
+                }
+            })
+            pager.doOnPreDraw {
+                val size = if (upright) share else min(dp(PREVIEW_MAX_DP),
+                        min(pager.width - dp(PREVIEW_SIDE_DP) / 2,
+                                pager.height - dp(PREVIEW_MARGIN_DP))).coerceAtLeast(1)
+                // The neighbours peek in at the sides, so a swipe is seen to be there.
+                val side = ((pager.width - size - dp(PEEK_GAP_DP)) / 2).coerceAtLeast(0)
+                (pager.getChildAt(0) as RecyclerView).apply {
+                    setPadding(side, 0, side, 0)
+                    clipToPadding = false
+                    clipChildren = false
+                }
+                pager.offscreenPageLimit = 1
+                pager.setPageTransformer { page, offset ->
+                    val away = min(1f, abs(offset))
+                    page.alpha = 1f - away * (1f - NEIGHBOUR_ALPHA)
+                    page.scaleX = 1f - away * (1f - NEIGHBOUR_SCALE)
+                    page.scaleY = page.scaleX
+                }
+                pager.adapter = PageAdapter(size)
+                pager.setCurrentItem(current, false)
+            }
+        }
+
+        private fun setUpGrid() {
+            // A picture arriving redraws its cell; an animated change would make it flicker.
+            grid.itemAnimator = null
+            // Nothing is drawn while the grid moves: a picture costs more than a frame, so drawing
+            // during a fling stuttered. What is on screen when it rests is drawn then.
+            grid.addOnScrollListener(object : RecyclerView.OnScrollListener() {
+                override fun onScrollStateChanged(view: RecyclerView, state: Int) {
+                    gridMoving = state != RecyclerView.SCROLL_STATE_IDLE
+                    holdWhileMoving()
+                }
+            })
+            grid.doOnPreDraw {
+                val available = grid.width - grid.paddingLeft - grid.paddingRight
+                val columns = (available / dp(element.minCellDp)).coerceIn(2, 8)
+                val width = (available / columns - dp(CELL_SPACING_DP)).coerceAtLeast(1)
+                val aspect = pictures.elementAspect(
+                        key, pictureValue(highlighted), companions(highlighted), element)
+                val layout = GridLayoutManager(context, columns)
+                grid.layoutManager = layout
+                grid.adapter = CellAdapter(width, (width * aspect).roundToInt().coerceAtLeast(1))
+                // Opens on the current choice, with the ones before it showing too.
+                if (current >= columns) layout.scrollToPositionWithOffset(current, grid.height / 3)
+            }
+        }
+
+        private fun holdWhileMoving() = pictures.hold(pagerMoving || gridMoving)
+
+        /** A tap in the grid: the watch above turns to it, sliding only from a neighbour. */
+        private fun pick(index: Int) {
+            val near = abs(index - current) <= 1
+            highlight(index)
+            pager.setCurrentItem(index, near)
+        }
+
+        private fun highlight(index: Int) {
+            if (index == current) return
+            val previous = current
+            current = index
+            grid.adapter?.notifyItemChanged(previous, HIGHLIGHT)
+            grid.adapter?.notifyItemChanged(index, HIGHLIGHT)
+            showName()
+        }
+
+        private fun showName() {
+            name.text = labels[current]
+            position.text = context.getString(
+                    if (current == stored) R.string.visual_choice_position_current
+                    else R.string.visual_choice_position,
+                    current + 1, values.size)
+        }
+
+        private fun showInGrid(index: Int) {
+            val layout = grid.layoutManager as? GridLayoutManager ?: return
+            if (index < layout.findFirstCompletelyVisibleItemPosition() ||
+                    index > layout.findLastCompletelyVisibleItemPosition()) {
+                grid.smoothScrollToPosition(index)
+            }
+        }
+
+        private fun cellBackground(isHighlighted: Boolean): Drawable {
+            val corner = CELL_CORNER_DP * density
+            val mask = GradientDrawable().apply {
+                cornerRadius = corner
+                setColor(Color.WHITE)
+            }
+            val ring = if (!isHighlighted) null else GradientDrawable().apply {
+                cornerRadius = corner
+                setColor(ColorUtils.setAlphaComponent(ringColor, HIGHLIGHT_FILL_ALPHA))
+                setStroke(dp(2), ringColor)
+            }
+            val ripple = ColorStateList.valueOf(ContextCompat.getColor(context, R.color.lyra_ripple))
+            return RippleDrawable(ripple, ring, mask)
+        }
+
+        private fun placeholder(): Drawable = GradientDrawable().apply {
+            if (element.isDisc) shape = GradientDrawable.OVAL
+            else cornerRadius = CELL_CORNER_DP * density
+            setColor(ContextCompat.getColor(context, R.color.lyra_divider))
+        }
+
+        /** The watch with one value, page by page. */
+        private inner class PageAdapter(private val size: Int) : RecyclerView.Adapter<Page>() {
+
+            override fun getItemCount() = values.size
+
+            override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): Page {
+                val view = LayoutInflater.from(parent.context)
+                        .inflate(R.layout.item_visual_choice_page, parent, false)
+                val preview = view.findViewById<WatchPreviewView>(R.id.visual_choice_preview)
+                preview.updateLayoutParams {
+                    width = size
+                    height = size
+                }
+                return Page(view, preview)
+            }
+
+            override fun onBindViewHolder(page: Page, index: Int) {
+                if (attached.add(page.preview)) live.attach(page.preview)
+                val value = values[index]
+                page.preview.showPreference(key, pictureValue(value), companions(value))
+            }
+
+            override fun onViewRecycled(page: Page) {
+                if (attached.remove(page.preview)) live.detach(page.preview)
+            }
+        }
+
+        private class Page(view: View, val preview: WatchPreviewView) : RecyclerView.ViewHolder(view)
+
+        /** Every value at once, each cell only the thing being chosen. */
+        private inner class CellAdapter(
+                private val pictureWidth: Int,
+                private val pictureHeight: Int
+        ) : RecyclerView.Adapter<Cell>() {
+
+            /** This picker's pictures, by value; dropped with it. */
+            private val drawn = HashMap<String, Bitmap>()
+
+            override fun getItemCount() = values.size
+
+            override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): Cell {
+                val view = LayoutInflater.from(parent.context)
+                        .inflate(R.layout.item_visual_choice, parent, false)
+                val picture = view.findViewById<ImageView>(R.id.visual_choice_picture)
+                picture.updateLayoutParams { height = pictureHeight }
+                val cell = Cell(view, picture)
+                view.setOnClickListener {
+                    val index = cell.bindingAdapterPosition
+                    if (index != RecyclerView.NO_POSITION) pick(index)
+                }
+                ViewCompat.setAccessibilityDelegate(view, object : AccessibilityDelegateCompat() {
                     override fun onInitializeAccessibilityNodeInfo(
                             host: View,
                             info: AccessibilityNodeInfoCompat
@@ -217,10 +352,50 @@ internal object VisualChoiceDialog {
                         super.onInitializeAccessibilityNodeInfo(host, info)
                         info.className = RadioButton::class.java.name
                         info.isCheckable = true
-                        info.isChecked = chosen
+                        info.isChecked = host.isSelected
                     }
                 })
+                return cell
             }
+
+            override fun onBindViewHolder(cell: Cell, index: Int) {
+                val value = values[index]
+                cell.value = value
+                cell.itemView.contentDescription = labels[index]
+                showHighlight(cell, index == current)
+                val ready = drawn[value]
+                if (ready != null) {
+                    cell.picture.setImageBitmap(ready)
+                    return
+                }
+                cell.picture.setImageDrawable(placeholder())
+                pictures.requestElement(
+                        key, pictureValue(value), companions(value), element, pictureWidth) { bitmap ->
+                    drawn[value] = bitmap
+                    val at = values.indexOf(value)
+                    if (at >= 0) notifyItemChanged(at)
+                }
+            }
+
+            override fun onBindViewHolder(cell: Cell, index: Int, payloads: MutableList<Any>) {
+                if (payloads.isEmpty()) onBindViewHolder(cell, index)
+                else showHighlight(cell, index == current)
+            }
+
+            override fun onViewRecycled(cell: Cell) {
+                // A cell scrolled away before its turn: its picture is not needed any more.
+                cell.value?.takeIf { it !in drawn }
+                        ?.let { pictures.cancelChoice(key, pictureValue(it)) }
+            }
+
+            private fun showHighlight(cell: Cell, isHighlighted: Boolean) {
+                cell.itemView.isSelected = isHighlighted
+                cell.itemView.background = cellBackground(isHighlighted)
+            }
+        }
+
+        private class Cell(view: View, val picture: ImageView) : RecyclerView.ViewHolder(view) {
+            var value: String? = null
         }
     }
 }

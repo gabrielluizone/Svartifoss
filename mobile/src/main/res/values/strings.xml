@@ -3273,4 +3273,10 @@
     <string name="queue_window_played">Played · %1$d</string>
     <string name="queue_window_search_hint">Search the queue</string>
     <string name="queue_window_no_matches">No tracks match</string>
+    <!-- The picture picker: its button, and where the highlighted value stands among all of them
+         (%1$d of %2$d), with a note when it is the one in use. -->
+    <string name="visual_choice_use">Use this</string>
+    <string name="visual_choice_restore">Restore default</string>
+    <string name="visual_choice_position">%1$d of %2$d</string>
+    <string name="visual_choice_position_current">%1$d of %2$d · in use</string>
 </resources>

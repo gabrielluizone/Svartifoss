@@ -227,10 +227,34 @@ class WatchFaceFragment : Fragment() {
      */
     private var fullScreenPreview: WatchPreviewView? = null
 
+    /** The large previews of the picture picker, while it is open. */
+    private val pickerPreviews = LinkedHashSet<WatchPreviewView>()
+
     /** Every preview currently on screen. Content and surface changes must reach all of them. */
     private fun previews(action: (WatchPreviewView) -> Unit) {
         preview?.let(action)
         fullScreenPreview?.let(action)
+    }
+
+    /**
+     * Every preview that shows what is playing. The picker's take the same song, icons and watch as
+     * the others, but never their screen or value changes: each holds one choice of its own.
+     */
+    private fun contentPreviews(action: (WatchPreviewView) -> Unit) {
+        previews(action)
+        pickerPreviews.forEach(action)
+    }
+
+    /** How the picture picker keeps its large previews showing what the docked one shows. */
+    internal val livePreviews = object : VisualChoiceDialog.LivePreviews {
+        override fun attach(preview: WatchPreviewView) {
+            this@WatchFaceFragment.preview?.let(preview::copyLiveContentFrom)
+            pickerPreviews.add(preview)
+        }
+
+        override fun detach(preview: WatchPreviewView) {
+            pickerPreviews.remove(preview)
+        }
     }
     private var mediaController: MediaController? = null
     private var mediaCallbackRegistered = false
@@ -411,7 +435,7 @@ class WatchFaceFragment : Fragment() {
             }
             // A media-state callback may have switched configs while this disk read was running.
             if (playing == previewPlayingConfig) {
-                previews { it.setButtonIcons(icons) }
+                contentPreviews { it.setButtonIcons(icons) }
                 // The pictures in the theme strip and the pickers are the same watch.
                 if (thumbnailer?.setButtonIcons(icons) == true) looksAdapter?.redrawAll()
             }
@@ -506,7 +530,7 @@ class WatchFaceFragment : Fragment() {
             val width = watch?.displayWidth ?: 0
             val height = watch?.displayHeight ?: 0
             val density = watch?.displayDensity ?: 1f
-            previews { it.setDeviceProfile(round, width, height, density) }
+            contentPreviews { it.setDeviceProfile(round, width, height, density) }
             if (thumbnailer?.setDeviceProfile(round, width, height, density) == true) {
                 looksAdapter?.redrawAll()
             }
@@ -1130,7 +1154,7 @@ class WatchFaceFragment : Fragment() {
         val art = customBackdrop
                 ?: metadata?.getBitmap(MediaMetadata.METADATA_KEY_ALBUM_ART)
                 ?: metadata?.getBitmap(MediaMetadata.METADATA_KEY_ART)
-        previews {
+        contentPreviews {
             it.setNowPlaying(
                     art,
                     metadata?.getString(MediaMetadata.METADATA_KEY_TITLE),
@@ -1259,7 +1283,7 @@ class WatchFaceFragment : Fragment() {
 
     /** The mark on every preview, and on the pictures drawn by the same renderer. */
     private fun showSourceGlyph(glyph: Bitmap?, tintable: Boolean) {
-        previews { it.setSourceGlyph(glyph, tintable) }
+        contentPreviews { it.setSourceGlyph(glyph, tintable) }
         if (thumbnailer?.setSourceGlyph(glyph, tintable) == true) looksAdapter?.redrawAll()
     }
 
@@ -1285,7 +1309,7 @@ class WatchFaceFragment : Fragment() {
         val controller = mediaController
         val state = controller?.playbackState
         if (controller == null || state == null) {
-            previews { it.setPlayback(null, -1, -1) }
+            contentPreviews { it.setPlayback(null, -1, -1) }
             if (!previewPlayingConfig) {
                 previewPlayingConfig = true
                 loadMiniButtons()
@@ -1305,7 +1329,7 @@ class WatchFaceFragment : Fragment() {
         } else {
             state.position
         }
-        previews { it.setPlayback(playing, position, duration) }
+        contentPreviews { it.setPlayback(playing, position, duration) }
     }
 
     private fun restartPlaybackTicker() {

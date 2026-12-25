@@ -10,6 +10,7 @@ import android.graphics.LinearGradient
 import android.graphics.Matrix
 import android.graphics.Paint
 import android.graphics.PorterDuffXfermode
+import android.util.SizeF
 import android.graphics.Path
 import android.graphics.PorterDuff
 import android.graphics.PorterDuffColorFilter
@@ -136,8 +137,8 @@ import com.svartifoss.snfell.common.TransportGlyphs
 import com.svartifoss.snfell.common.resolveAodArtwork
 import com.svartifoss.snfell.common.resolveAlbumArtFilter
 import com.svartifoss.snfell.common.R as commonR
-import kotlin.math.asin
 import kotlin.math.abs
+import kotlin.math.asin
 import kotlin.math.atan2
 import kotlin.math.cos
 import kotlin.math.max
@@ -246,6 +247,25 @@ class WatchPreviewView @JvmOverloads constructor(
          * QueueRowLayout and every corner is scaled alike, so shapes keep their proportions.
          */
         const val QUEUE_PREVIEW_ROW_SCALE = .72f
+
+        /** The share of the view left empty round the watch. */
+        const val PREVIEW_MARGIN = .035f
+
+        /**
+         * A picker's mini-button cell, in watch dp: the widest pill with a little air round it, so
+         * the buttons are drawn as large as the cell allows. Classic's pills are larger than the
+         * other faces', and Chat's circles are taller than any pill.
+         */
+        const val ELEMENT_BUTTON_WIDTH_DP = 90f
+        const val ELEMENT_CLASSIC_BUTTON_WIDTH_DP = 96f
+        const val ELEMENT_BUTTON_HEIGHT_DP = 46f
+        const val ELEMENT_HOSTED_BUTTON_HEIGHT_DP = 52f
+
+        /** Air round a row drawn alone in a picker cell, in watch dp. */
+        const val ELEMENT_ROOM_DP = 12f
+
+        /** The empty watch's edge behind the mini buttons of a picker cell. */
+        const val ELEMENT_OUTLINE = 0x40FFFFFF
 
         // Face geometry lives in FaceGeometry (common), which both this preview and the Wear
         // faces read - these were two copies of the same numbers kept in step by hand until the
@@ -422,6 +442,10 @@ class WatchPreviewView @JvmOverloads constructor(
      *  xfermode is permanent; only the shader changes per line. */
     private val marqueeFadePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         xfermode = PorterDuffXfermode(PorterDuff.Mode.DST_IN)
+    }
+    /** Clears what falls outside a picker cell's shape. */
+    private val elementCutPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        xfermode = PorterDuffXfermode(PorterDuff.Mode.CLEAR)
     }
     private val bitmapPaint = Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG)
     private val iconDst = RectF()
@@ -1998,6 +2022,26 @@ class WatchPreviewView @JvmOverloads constructor(
     /** The actions menu, as the favourites and full-list blocks would list it. */
     internal fun setMenuEntries(entries: List<PreviewMenuEntry>) {
         menuEntries = entries
+        invalidate()
+    }
+
+    /**
+     * Takes what [source] shows that no preference holds - the song, the playback position, the
+     * button icons, the app's mark, the watch - so a picker's large preview starts as the docked
+     * one is.
+     */
+    internal fun copyLiveContentFrom(source: WatchPreviewView) {
+        deviceRound = source.deviceRound
+        deviceWidthDp = source.deviceWidthDp
+        deviceHeightDp = source.deviceHeightDp
+        miniButtonIcons = source.miniButtonIcons
+        quadrantIcons = source.quadrantIcons
+        quickPanelIcons = source.quickPanelIcons
+        menuEntries = source.menuEntries
+        pageWidePanelSurface = source.pageWidePanelSurface
+        setSourceGlyph(source.sourceGlyph, source.sourceGlyphTintable)
+        setPlayback(source.livePlaying, source.livePositionMs, source.liveDurationMs)
+        setNowPlaying(source.nowPlayingSource, source.nowPlayingTitle, source.nowPlayingArtist)
         invalidate()
     }
 
@@ -3579,7 +3623,7 @@ class WatchPreviewView @JvmOverloads constructor(
 
     private fun previewGeometry(): PreviewGeometry {
         val viewMin = min(width, height).toFloat()
-        val margin = viewMin * 0.035f
+        val margin = viewMin * PREVIEW_MARGIN
         val availableWidth = (width - margin * 2f).coerceAtLeast(1f)
         val availableHeight = (height - margin * 2f).coerceAtLeast(1f)
         val scale = min(availableWidth / deviceWidthDp, availableHeight / deviceHeightDp)
@@ -3596,6 +3640,190 @@ class WatchPreviewView @JvmOverloads constructor(
                 dpScale = scale,
                 round = deviceRound != false
         )
+    }
+
+    // --- One element at a time, for a style picker's cells ----------------------------------------
+    //
+    // A cell of a picker shows only the thing being chosen - one mini button, one queue row, the
+    // ring alone - drawn by the very functions that draw it on the whole screen, at a scale where it
+    // can be read. The whole watch stands above the grid, where the choice is seen in place.
+
+    /**
+     * The size [element] is drawn at, in the watch's own dp, or null when this face has nothing of
+     * that kind to show alone and the cell should draw the whole watch.
+     */
+    internal fun elementBox(element: PreviewElement): SizeF? {
+        // The whole screen with the margin onDraw leaves round it, so a round element fills a cell
+        // as the watch fills the preview.
+        val disc = SizeF(deviceWidthDp / (1f - PREVIEW_MARGIN * 2f),
+                deviceHeightDp / (1f - PREVIEW_MARGIN * 2f))
+        return when (element) {
+            PreviewElement.WATCH -> null
+            // Wide enough for the widest pill, and the same for every shape, so their sizes can
+            // be compared cell against cell.
+            PreviewElement.BUTTON -> SizeF(
+                    if (face == "classic") ELEMENT_CLASSIC_BUTTON_WIDTH_DP
+                    else ELEMENT_BUTTON_WIDTH_DP,
+                    if (MiniButtonPlacement.isHostedByFace(face)) ELEMENT_HOSTED_BUTTON_HEIGHT_DP
+                    else ELEMENT_BUTTON_HEIGHT_DP)
+            PreviewElement.BUTTON_ARRANGEMENT, PreviewElement.RING, PreviewElement.BACKDROP -> disc
+            // Split paints an opaque backdrop of its own, which no artwork style reaches.
+            PreviewElement.ARTWORK -> if (face == "split") null else disc
+            PreviewElement.TRANSPORT_ROW -> if (face !in TransportRow.faces) null else {
+                val layout = elementTransportLayout()
+                val screen = min(deviceWidthDp, deviceHeightDp)
+                val side = screen * layout.stepSize
+                val width = 2f * (screen * maxOf(abs(layout.stepX(true)), abs(layout.stepX(false))) +
+                        side / 2f)
+                val height = maxOf(screen * layout.centerSize,
+                        side + 2f * screen * abs(layout.stepY - layout.controls))
+                SizeF(width + ELEMENT_ROOM_DP, height + ELEMENT_ROOM_DP)
+            }
+            PreviewElement.QUEUE_ROW -> SizeF(queueRowWidthDp() + ELEMENT_ROOM_DP,
+                    queueRowPlan().second.heightDp * QUEUE_PREVIEW_ROW_SCALE + ELEMENT_ROOM_DP)
+            PreviewElement.UP_NEXT_ROW -> upNextRowSizeDp().let {
+                SizeF(it.width + ELEMENT_ROOM_DP, it.height + ELEMENT_ROOM_DP)
+            }
+        }
+    }
+
+    /**
+     * Draws [element] alone into [canvas], which is [widthPx] by [heightPx] in [elementBox]'s
+     * proportions, on black as on the watch. Whatever is outside its shape is left transparent.
+     */
+    internal fun drawElement(canvas: Canvas, element: PreviewElement, widthPx: Int, heightPx: Int) {
+        val box = elementBox(element) ?: return
+        val scale = widthPx / box.width
+        val screenWidth = deviceWidthDp * scale
+        val screenHeight = deviceHeightDp * scale
+        val cx = widthPx / 2f
+        val cy = heightPx / 2f
+        val bounds = RectF(cx - screenWidth / 2f, cy - screenHeight / 2f,
+                cx + screenWidth / 2f, cy + screenHeight / 2f)
+        val geometry = PreviewGeometry(bounds, cx, cy, min(screenWidth, screenHeight) / 2f,
+                scale, deviceRound != false)
+        frameGeometry = geometry
+        textPaint.clearShadowLayer()
+        val dp: (Float) -> Float = { value -> value * scale }
+
+        val shape = Path().apply {
+            when {
+                element.isDisc && geometry.round ->
+                    addCircle(cx, cy, geometry.radius, Path.Direction.CW)
+                element.isDisc -> addRoundRect(bounds, dp(10f), dp(10f), Path.Direction.CW)
+                else -> addRoundRect(RectF(0f, 0f, widthPx.toFloat(), heightPx.toFloat()),
+                        dp(12f), dp(12f), Path.Direction.CW)
+            }
+        }
+        fillPaint.shader = null
+        fillPaint.style = Paint.Style.FILL
+        fillPaint.color = Color.BLACK
+        canvas.drawPath(shape, fillPaint)
+
+        when (element) {
+            PreviewElement.WATCH -> Unit
+            PreviewElement.BUTTON -> drawElementButton(canvas, geometry, dp)
+            PreviewElement.BUTTON_ARRANGEMENT -> {
+                strokePaint.shader = null
+                strokePaint.pathEffect = null
+                strokePaint.style = Paint.Style.STROKE
+                strokePaint.strokeWidth = dp(2f)
+                strokePaint.color = ELEMENT_OUTLINE
+                canvas.drawCircle(cx, cy, geometry.radius - dp(1f), strokePaint)
+                drawMiniButtons(canvas, cx, cy, geometry.radius, dp, elementMiniIcons())
+            }
+            PreviewElement.TRANSPORT_ROW -> {
+                val layout = elementTransportLayout()
+                canvas.save()
+                canvas.translate(0f, -2f * geometry.radius * (layout.controls - .5f))
+                drawTransportButtons(canvas, geometry, dp, layout)
+                canvas.restore()
+            }
+            PreviewElement.RING -> drawEdgeSeekRing(canvas, cx, cy, geometry.radius, dp)
+            PreviewElement.QUEUE_ROW -> drawElementQueueRow(canvas, geometry, dp)
+            PreviewElement.UP_NEXT_ROW -> {
+                drawPanelBackdrop(canvas, geometry, PreviewSurface.QUICK_PANEL)
+                val size = upNextRowSizeDp()
+                drawQuickPanelUpNextRow(canvas, RectF(cx - dp(size.width) / 2f,
+                        cy - dp(size.height) / 2f, cx + dp(size.width) / 2f,
+                        cy + dp(size.height) / 2f), dp, quickPanelAccent())
+            }
+            PreviewElement.BACKDROP -> drawPanelBackdrop(canvas, geometry, surface,
+                    // The shared choice has no panel of its own: its picture is that background,
+                    // not whatever the panel on screen chose for itself.
+                    own = OverlayBackdropResolver.SHARED.takeIf {
+                        focusedPreference == MiscPreferences.WEAR_OVERLAY_BACKDROP_STYLE.key
+                    })
+            PreviewElement.ARTWORK -> {
+                drawPlayerBackdrop(canvas, geometry, dp)
+                drawBackgroundLayers(canvas, geometry)
+            }
+        }
+
+        // Cut to the shape afterwards, with a smooth edge: a clip would leave it jagged.
+        shape.fillType = Path.FillType.INVERSE_WINDING
+        canvas.drawPath(shape, elementCutPaint)
+        frameGeometry = null
+    }
+
+    /** The configured buttons, or the sample ones, whatever the playback state shows. */
+    private fun elementMiniIcons(): List<PreviewActionIcon> =
+            miniButtonIcons.ifEmpty { demoMiniButtonIcons }
+
+    private fun drawElementButton(canvas: Canvas, geometry: PreviewGeometry, dp: (Float) -> Float) {
+        val icons = elementMiniIcons()
+        val icon = icons.firstOrNull() ?: return
+        if (MiniButtonPlacement.isHostedByFace(face)) {
+            val diameter = (2f * geometry.radius * CHAT_ACTION_DIAMETER_FRACTION).coerceIn(
+                    dp(CHAT_ACTION_MIN_DESIGNED_DIAMETER_DP),
+                    dp(CHAT_ACTION_MAX_DESIGNED_DIAMETER_DP))
+            drawChatMiniButtons(canvas, listOf(icon), { geometry.cx }, geometry.cy, diameter,
+                    albumAccent(), dp)
+            return
+        }
+        val mini = previewMiniGeometry(icons.size, geometry.cy, geometry.radius, dp)
+        val layer = saveMiniOpacityLayer(canvas, geometry.cx, geometry.cy, geometry.radius)
+        drawMiniButton(canvas, icon, geometry.cx, geometry.cy, 0f, mini,
+                miniButtonPaint(mini.pillHeight, dp), dp)
+        layer?.let(canvas::restoreToCount)
+    }
+
+    private fun elementTransportLayout(): TransportRow.Layout {
+        val screen = min(deviceWidthDp, deviceHeightDp)
+        // Laid out as on the watch, in its own dp, with the screen's middle at its radius.
+        val geometry = PreviewGeometry(RectF(0f, 0f, screen, screen), screen / 2f, screen / 2f,
+                screen / 2f, 1f, deviceRound != false)
+        return transportLayout(face, geometry, { it }, if (trackTimeVisible()) timeText() else null)
+    }
+
+    private fun drawElementQueueRow(canvas: Canvas, geometry: PreviewGeometry, dp: (Float) -> Float) {
+        drawPanelBackdrop(canvas, geometry, PreviewSurface.QUEUE)
+        val (appearance, layout) = queueRowPlan()
+        val unit = dp(1f) * QUEUE_PREVIEW_ROW_SCALE
+        val width = dp(queueRowWidthDp())
+        val height = layout.heightDp * unit
+        val rect = RectF(geometry.cx - width / 2f, geometry.cy - height / 2f,
+                geometry.cx + width / 2f, geometry.cy + height / 2f)
+        val accent = queueAccent()
+        val route = if (appearance.style.route) QueueRowSkins.routeColors(accent) else null
+        route?.let {
+            drawPreviewRoute(canvas, listOf(rect.left + layout.stationCenterDp * unit to rect.centerY()),
+                    playingIndex = 0, colors = it, unit = unit)
+        }
+        drawQueueRow(canvas, rect, appearance, layout,
+                QueueRowSkins.resolve(queueStyle, true, accent, queueSecondaryAccent(),
+                        queueTertiaryAccent()),
+                unit, true, QueueShape.node(0), displayTitle(), displayArtist(), route, dp)
+    }
+
+    private fun upNextRowSizeDp(): SizeF {
+        val stack = if (face in TransportRow.faces && quickPanelLayout == "stacked") {
+            QuickPanelGeometry.transportStack(deviceWidthDp, quickPanelPreviewButtons().size,
+                    showTrackTitle, showTrackArtist,
+                    QueueRowLayout.contentHeightDp(listRowSize) + 24f,
+                    quickPanelRowCornerDp(quickPanelStyle), deviceRound != false)
+        } else null
+        return SizeF(stack?.nextWidth ?: (deviceWidthDp * .88f), stack?.nextHeight ?: 54f)
     }
 
     private fun drawDeviceShadow(canvas: Canvas, geometry: PreviewGeometry) {
@@ -7266,10 +7494,7 @@ class WatchPreviewView @JvmOverloads constructor(
     ) {
         // Runtime volume always keeps the album blur below its style tint; force the same
         // composition here so the phone preview is faithful.
-        drawConfiguredOverlayBackdrop(
-                canvas, geometry, volumeStyle,
-                volumeAccent(), volumeSecondaryAccent(), volumeTertiaryAccent(),
-                volumeBackdropStyle)
+        drawPanelBackdrop(canvas, geometry, PreviewSurface.VOLUME)
         drawVolumeArc(canvas, geometry, dp)
         val chromeColor = when (volumeStyle) {
             "light" -> 0xFF111111.toInt()
@@ -7371,11 +7596,7 @@ class WatchPreviewView @JvmOverloads constructor(
             dp: (Float) -> Float
     ) {
         val progressAccent = resolveTint(progressMode, progressCustom, progressDesaturated)
-        drawConfiguredOverlayBackdrop(
-                canvas, geometry, seekBackdropStyle(),
-                progressAccent, sameHueTone(progressAccent, .42f),
-                sameHueTone(progressAccent, .68f),
-                progressBackdropStyle)
+        drawPanelBackdrop(canvas, geometry, PreviewSurface.SEEK)
         // Mirrors applySeekPanelLayout on the watch: the edge family keeps the bezel ring and only
         // scales its stroke, while the remaining layouts author their own meter geometry.
         val edgeRing = seekLayout in setOf("edge", "edge_thin", "edge_thick")
@@ -8760,10 +8981,7 @@ class WatchPreviewView @JvmOverloads constructor(
             dp: (Float) -> Float
     ) {
         val accent = quickPanelAccent()
-        drawConfiguredOverlayBackdrop(
-                canvas, geometry, quickPanelStyle,
-                accent, quickPanelSecondaryAccent(), quickPanelTertiaryAccent(),
-                quickPanelBackdropStyle)
+        drawPanelBackdrop(canvas, geometry, PreviewSurface.QUICK_PANEL)
         // A composed panel is drawn block by block; without one, everything below is the original.
         QuickPanelStack.parse(quickPanelBlocksRaw)?.let { blocks ->
             drawQuickPanelBlocks(canvas, geometry, dp, blocks)
@@ -9746,14 +9964,7 @@ class WatchPreviewView @JvmOverloads constructor(
             dp: (Float) -> Float
     ) {
         val accent = lyricsAccent()
-        // No content style of its own, so "Follow style" resolves to solid black - the ground this
-        // screen was designed on, kept unless the user names a backdrop. Mirrors LyricsActivity.
-        drawConfiguredOverlayBackdrop(
-                canvas, geometry, contentStyle = "",
-                accent = accent,
-                secondary = sameHueTone(accent, .42f),
-                tertiary = sameHueTone(accent, .68f),
-                surfaceStyle = lyricsBackdropStyle)
+        drawPanelBackdrop(canvas, geometry, PreviewSurface.LYRICS)
         // Shared with the Verse face on the watch - see AccentFloorGlow.
         drawAccentFloor(canvas, geometry, AccentFloorStyle.STANDARD, accent, alphaScale = 1f)
 
@@ -9788,19 +9999,66 @@ class WatchPreviewView @JvmOverloads constructor(
         textPaint.typeface = null
     }
 
+    /** The same three choices the watch reconciles, through the same registry: the rows are
+     *  QueueRow's outline, rhythm, cover cut and skin, not a second table of them. */
+    private fun queueRowPlan(): Pair<QueueRowAppearance, QueueRowLayout> {
+        val appearance = QueueAppearance.resolve(queueStyle, queueRowShape, queueCoverShape)
+        return appearance to QueueRowLayout.of(appearance, QueueRowLayout.contentHeightDp(listRowSize))
+    }
+
+    private fun queueRowWidthDp(): Float = min(deviceWidthDp - 28f, 174f)
+
+    /** The background of one panel screen, with [own] in place of its stored choice if given. */
+    private fun drawPanelBackdrop(
+            canvas: Canvas,
+            geometry: PreviewGeometry,
+            panel: PreviewSurface,
+            own: String? = null
+    ) {
+        when (panel) {
+            PreviewSurface.VOLUME -> drawConfiguredOverlayBackdrop(
+                    canvas, geometry, volumeStyle,
+                    volumeAccent(), volumeSecondaryAccent(), volumeTertiaryAccent(),
+                    own ?: volumeBackdropStyle)
+            PreviewSurface.SEEK -> {
+                val accent = resolveTint(progressMode, progressCustom, progressDesaturated)
+                drawConfiguredOverlayBackdrop(
+                        canvas, geometry, seekBackdropStyle(),
+                        accent, sameHueTone(accent, .42f), sameHueTone(accent, .68f),
+                        own ?: progressBackdropStyle)
+            }
+            PreviewSurface.QUICK_PANEL -> drawConfiguredOverlayBackdrop(
+                    canvas, geometry, quickPanelStyle,
+                    quickPanelAccent(), quickPanelSecondaryAccent(), quickPanelTertiaryAccent(),
+                    own ?: quickPanelBackdropStyle)
+            PreviewSurface.QUEUE -> drawConfiguredOverlayBackdrop(
+                    // The configured ground, not a flat black field: tinted by the queue's own
+                    // accent, following its row style - what "glass" rows have always promised.
+                    canvas, geometry, queueStyle,
+                    queueAccent(), queueSecondaryAccent(), queueTertiaryAccent(),
+                    own ?: queueBackdropStyle)
+            PreviewSurface.LYRICS -> {
+                val accent = lyricsAccent()
+                // No content style of its own, so "Follow style" resolves to solid black - the
+                // ground this screen was designed on, kept unless the user names a backdrop.
+                // Mirrors LyricsActivity.
+                drawConfiguredOverlayBackdrop(
+                        canvas, geometry, contentStyle = "",
+                        accent = accent,
+                        secondary = sameHueTone(accent, .42f),
+                        tertiary = sameHueTone(accent, .68f),
+                        surfaceStyle = own ?: lyricsBackdropStyle)
+            }
+            else -> drawPlayerBackdrop(canvas, geometry) { it * geometry.dpScale }
+        }
+    }
+
     private fun drawQueueSurface(
             canvas: Canvas,
             geometry: PreviewGeometry,
             dp: (Float) -> Float
     ) {
-        // The configured ground, not a flat black field. The queue and the lyrics screen were the
-        // only two surfaces painting one, which is what made them look unrelated to the theme -
-        // and it is what the "glass" row style has always promised, frosted panels being just
-        // dark grey over black. Tinted by the queue's own accent, following its row style.
-        drawConfiguredOverlayBackdrop(
-                canvas, geometry, queueStyle,
-                queueAccent(), queueSecondaryAccent(), queueTertiaryAccent(),
-                queueBackdropStyle)
+        drawPanelBackdrop(canvas, geometry, PreviewSurface.QUEUE)
         drawSmallClock(canvas, geometry.cx, geometry.bounds.top + dp(20f), dp, sizeSp = 16f)
 
         textPaint.style = Paint.Style.FILL
@@ -9823,12 +10081,9 @@ class WatchPreviewView @JvmOverloads constructor(
                 context.getString(R.string.preview_sample_title)
         )
         val subtitles = listOf(displayArtist(), displayArtist(), displayArtist())
-        // The same three choices the watch reconciles, through the same registry: the rows below
-        // are QueueRow's outline, rhythm, cover cut and skin, not a second table of them.
-        val appearance = QueueAppearance.resolve(queueStyle, queueRowShape, queueCoverShape)
-        val layout = QueueRowLayout.of(appearance, QueueRowLayout.contentHeightDp(listRowSize))
+        val (appearance, layout) = queueRowPlan()
         val unit = dp(1f) * QUEUE_PREVIEW_ROW_SCALE
-        val availableWidth = min(geometry.bounds.width() - dp(28f), dp(174f))
+        val availableWidth = dp(queueRowWidthDp())
         val rowHeight = layout.heightDp * unit
         val spacing = appearance.spacingDp * unit
         val firstCenter = geometry.bounds.top + dp(75f)
@@ -12449,6 +12704,38 @@ class WatchPreviewView @JvmOverloads constructor(
     }
 
     /**
+     * How far a button [dx] from the row's middle is raised along the bezel, as the watch raises it:
+     * only the extra clearance its outer edge needs, capped, plus 4dp on the outer pair of three.
+     */
+    private fun miniRise(
+            dx: Float,
+            index: Int,
+            count: Int,
+            pillW: Float,
+            radius: Float,
+            placement: MiniButtonPlacement,
+            dp: (Float) -> Float
+    ): Float {
+        val clamped = dx.coerceIn(-radius + 1f, radius - 1f)
+        // Wear calculates clearance from the outer edge of a side pill, not only its centre.
+        // Mirroring that here prevents side buttons from drifting lower/clipping.
+        val outerDx = if (dx != 0f) {
+            dx + (if (dx > 0f) 1f else -1f) * pillW / 2f
+        } else {
+            clamped
+        }.coerceIn(-radius + 1f, radius - 1f)
+        val referenceDx = (pillW / 2f).coerceIn(0f, radius - 1f)
+        val referenceClearance = radius - sqrt(radius * radius - referenceDx * referenceDx)
+        val outerClearance = radius - sqrt(radius * radius - outerDx * outerDx)
+        val naturalRise = (outerClearance - referenceClearance)
+                .coerceAtLeast(0f) * placement.riseScale
+        val baseRise = minOf(naturalRise, dp(placement.maxRiseDp))
+        val isOuterOfThree = count == 3 && (index == 0 || index == count - 1)
+        return baseRise + if (isOuterOfThree &&
+                placement != MiniButtonPlacement.CURVED_EXTREME) dp(4f) else 0f
+    }
+
+    /**
      * The Chat face's circles, drawn as the configured mini buttons.
      *
      * The colours come from the same [MiniButtonSurfaces] resolution the shared row uses, so a
@@ -12619,6 +12906,46 @@ class WatchPreviewView @JvmOverloads constructor(
         return width + .5f
     }
 
+    /** The previous, play and next buttons of the Glance and KitKat layouts, in their chosen colours. */
+    private fun drawTransportButtons(
+            canvas: Canvas, g: PreviewGeometry, dp: (Float) -> Float, layout: TransportRow.Layout
+    ) {
+        val theme = screenThemeSpec()
+        if (!playerControlsVisible || theme.iconAlpha <= 0f) return
+        val screen = g.radius * 2f
+        val x = g.cx
+        fun y(fraction: Float) = g.cy + screen * (fraction - .5f)
+        val alpha = (theme.iconAlpha * 255).toInt()
+        val rowY = y(layout.controls)
+        val side = screen * layout.stepSize
+        val stepY = y(layout.stepY)
+        val center = screen * layout.centerSize
+        val colors = TransportRow.colors(transportStyle, albumAccent(),
+                resolveTint(progressMode, progressCustom, progressDesaturated))
+        fillPaint.shader = null
+        fillPaint.style = Paint.Style.FILL
+        for (direction in intArrayOf(-1, 1)) {
+            val buttonX = x + screen * layout.stepX(direction > 0)
+            if (!colors.outlined) {
+                fillPaint.color = colors.sideFill
+                canvas.drawCircle(buttonX, stepY, side / 2f, fillPaint)
+            }
+            drawStepAction(canvas, direction > 0, buttonX, stepY,
+                    side * .5f * theme.iconScale, colors.sideInk, alpha)
+        }
+        if (colors.outlined) {
+            strokePaint.style = Paint.Style.STROKE
+            strokePaint.color = colors.ink
+            strokePaint.strokeWidth = dp(1.5f)
+            canvas.drawCircle(x, rowY, (center - strokePaint.strokeWidth) / 2f, strokePaint)
+        } else {
+            fillPaint.color = colors.fill
+            canvas.drawCircle(x, rowY, center / 2f, fillPaint)
+        }
+        drawIcon(canvas, transportGlyphRes(isPlayingShown()), x, rowY,
+                center * .5f * theme.iconScale, colors.ink, alpha)
+    }
+
     private fun drawTransportPlayer(
             canvas: Canvas, g: PreviewGeometry, dp: (Float) -> Float, kind: String
     ) {
@@ -12649,36 +12976,7 @@ class WatchPreviewView @JvmOverloads constructor(
                         width, artistTextColor(), dp(if (layout.tile) 14f * k else 12f), sourceGlyph = true, glyphSize = dp(12f))
             }
         }
-        val theme = screenThemeSpec()
-        if (playerControlsVisible && theme.iconAlpha > 0f) {
-            val alpha = (theme.iconAlpha * 255).toInt()
-            val rowY = y(layout.controls)
-            val side = screen * layout.stepSize
-            val stepY = y(layout.stepY)
-            val center = screen * layout.centerSize
-            val colors = TransportRow.colors(transportStyle, albumAccent(),
-                    resolveTint(progressMode, progressCustom, progressDesaturated))
-            fillPaint.shader = null
-            for (direction in intArrayOf(-1, 1)) {
-                val buttonX = x + screen * layout.stepX(direction > 0)
-                if (!colors.outlined) {
-                    fillPaint.color = colors.sideFill
-                    canvas.drawCircle(buttonX, stepY, side / 2f, fillPaint)
-                }
-                drawStepAction(canvas, direction > 0, buttonX, stepY,
-                        side * .5f * theme.iconScale, colors.sideInk, alpha)
-            }
-            if (colors.outlined) {
-                strokePaint.color = colors.ink
-                strokePaint.strokeWidth = dp(1.5f)
-                canvas.drawCircle(x, rowY, (center - strokePaint.strokeWidth) / 2f, strokePaint)
-            } else {
-                fillPaint.color = colors.fill
-                canvas.drawCircle(x, rowY, center / 2f, fillPaint)
-            }
-            drawIcon(canvas, transportGlyphRes(isPlayingShown()), x, rowY,
-                    center * .5f * theme.iconScale, colors.ink, alpha)
-        }
+        drawTransportButtons(canvas, g, dp, layout)
         if (internalProgressVisible) {
             val barY = y(layout.timeline)
             val barX = x + screen * layout.barOffset
@@ -12703,38 +13001,6 @@ class WatchPreviewView @JvmOverloads constructor(
     private fun drawExpressive(
             canvas: Canvas,
             cx: Float,
-    /**
-     * How far a button [dx] from the row's middle is raised along the bezel, as the watch raises it:
-     * only the extra clearance its outer edge needs, capped, plus 4dp on the outer pair of three.
-     */
-    private fun miniRise(
-            dx: Float,
-            index: Int,
-            count: Int,
-            pillW: Float,
-            radius: Float,
-            placement: MiniButtonPlacement,
-            dp: (Float) -> Float
-    ): Float {
-        val clamped = dx.coerceIn(-radius + 1f, radius - 1f)
-        // Wear calculates clearance from the outer edge of a side pill, not only its centre.
-        // Mirroring that here prevents side buttons from drifting lower/clipping.
-        val outerDx = if (dx != 0f) {
-            dx + (if (dx > 0f) 1f else -1f) * pillW / 2f
-        } else {
-            clamped
-        }.coerceIn(-radius + 1f, radius - 1f)
-        val referenceDx = (pillW / 2f).coerceIn(0f, radius - 1f)
-        val referenceClearance = radius - sqrt(radius * radius - referenceDx * referenceDx)
-        val outerClearance = radius - sqrt(radius * radius - outerDx * outerDx)
-        val naturalRise = (outerClearance - referenceClearance)
-                .coerceAtLeast(0f) * placement.riseScale
-        val baseRise = minOf(naturalRise, dp(placement.maxRiseDp))
-        val isOuterOfThree = count == 3 && (index == 0 || index == count - 1)
-        return baseRise + if (isOuterOfThree &&
-                placement != MiniButtonPlacement.CURVED_EXTREME) dp(4f) else 0f
-    }
-
             cy: Float,
             radius: Float,
             screenBounds: RectF,

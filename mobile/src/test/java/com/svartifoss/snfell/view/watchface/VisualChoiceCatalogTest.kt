@@ -1,16 +1,18 @@
 package com.svartifoss.snfell.view.watchface
 
+import com.svartifoss.snfell.common.MiscPreferences
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.io.File
 
 /**
- * The pickers that open as a grid of pictures are plain list rows on the Watch tab.
+ * The pickers that open as pictures are plain list rows on the Watch tab.
  *
- * The grid replaces exactly one thing - `ListPreference`'s own dialog - and reads the same entries
- * the list would show. A key that names a row of another class would either never reach the grid
- * (its preference shows its own dialog) or replace a picker that already draws what it offers.
+ * The picture picker replaces exactly one thing - `ListPreference`'s own dialog - and reads the
+ * same entries the list would show. A key that names a row of another class would either never
+ * reach it (its preference shows its own dialog) or replace a picker that already draws what it
+ * offers.
  */
 class VisualChoiceCatalogTest {
 
@@ -39,7 +41,7 @@ class VisualChoiceCatalogTest {
         VisualChoiceCatalog.KEYS.forEach { key ->
             val tag = rows[key]
             assertTrue("$key is not declared in watch_face_settings.xml", tag != null)
-            assertEquals("$key must be a plain ListPreference to open as a grid", "ListPreference", tag)
+            assertEquals("$key must be a plain ListPreference to open as pictures", "ListPreference", tag)
         }
     }
 
@@ -48,6 +50,21 @@ class VisualChoiceCatalogTest {
         val rows = rows()
         val replaced = VisualChoiceCatalog.KEYS.filter { rows[it] in ALREADY_VISUAL }
         assertTrue("Already visual, keep their dialogs: $replaced", replaced.isEmpty())
+    }
+
+    @Test
+    fun `every cell drawing belongs to a picker that opens`() {
+        // A mistyped key here would silently draw the whole watch in every cell.
+        val opened = VisualChoiceCatalog.KEYS + MiscPreferences.WEAR_BACKGROUND_LAYERS.key
+        assertEquals(emptySet<String>(), VisualChoiceCatalog.ELEMENTS.keys - opened)
+    }
+
+    @Test
+    fun `the mini button pickers draw only the buttons`() {
+        assertEquals(PreviewElement.BUTTON, VisualChoiceCatalog.element("screen_buttons_shape"))
+        assertEquals(PreviewElement.BUTTON, VisualChoiceCatalog.element("screen_buttons_bg_style"))
+        assertEquals(PreviewElement.BUTTON_ARRANGEMENT,
+                VisualChoiceCatalog.element("screen_buttons_curve_style"))
     }
 
     @Test
