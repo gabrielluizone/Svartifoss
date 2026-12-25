@@ -13,6 +13,7 @@
     android:layout_height="match_parent"
     android:background="?attr/lyraPageBackground"
     android:clickable="true"
+    android:clipChildren="false"
     android:focusable="true">
 
     <com.svartifoss.snfell.view.watchface.WatchPreviewView

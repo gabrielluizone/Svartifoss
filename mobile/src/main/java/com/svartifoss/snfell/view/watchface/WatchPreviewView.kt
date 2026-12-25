@@ -23,6 +23,7 @@ import android.text.TextPaint
 import android.text.TextUtils
 import android.util.AttributeSet
 import android.view.View
+import android.view.ViewGroup
 import androidx.appcompat.content.res.AppCompatResources
 import androidx.core.graphics.ColorUtils
 import androidx.palette.graphics.Palette
@@ -3503,7 +3504,7 @@ class WatchPreviewView @JvmOverloads constructor(
         frameGeometry = geometry
         val dp: (Float) -> Float = { value -> value * geometry.dpScale }
 
-        drawDeviceShadow(canvas, geometry, dp)
+        drawDeviceShadow(canvas, geometry)
 
         val clip = Path().apply {
             if (geometry.round) {
@@ -3572,32 +3573,40 @@ class WatchPreviewView @JvmOverloads constructor(
         )
     }
 
-    private fun drawDeviceShadow(
-            canvas: Canvas,
-            geometry: PreviewGeometry,
-            dp: (Float) -> Float
-    ) {
-        val shadowOffset = dp(5f)
+    private fun drawDeviceShadow(canvas: Canvas, geometry: PreviewGeometry) {
+        val clipped = (parent as? ViewGroup)?.clipChildren != false
+        val shadow = PreviewShadow.within(
+                if (clipped) height - geometry.bounds.bottom else null, geometry.dpScale)
+        if (shadow.spread <= 0f) return
+        val stops = PreviewShadow.STOPS
         if (geometry.round) {
-            val shadowRadius = geometry.radius + dp(7f)
+            val edge = geometry.radius
+            val reach = edge + shadow.spread
             fillPaint.shader = RadialGradient(
                     geometry.cx,
-                    geometry.cy + shadowOffset,
-                    shadowRadius,
-                    intArrayOf(0x33000000, 0x33000000, 0x00000000),
-                    floatArrayOf(0f, geometry.radius / shadowRadius, 1f),
+                    geometry.cy + shadow.offset,
+                    reach,
+                    IntArray(stops.size) { PreviewShadow.colorAt(stops[it]) },
+                    FloatArray(stops.size) { (edge + shadow.spread * stops[it]) / reach },
                     Shader.TileMode.CLAMP
             )
-            canvas.drawCircle(geometry.cx, geometry.cy + shadowOffset, shadowRadius, fillPaint)
+            // Just inside the gradient's own end, past which some graphics chips start it over.
+            canvas.drawCircle(geometry.cx, geometry.cy + shadow.offset, reach - 1f, fillPaint)
             fillPaint.shader = null
         } else {
             fillPaint.shader = null
-            fillPaint.color = 0x22000000
-            val shadow = RectF(geometry.bounds).apply {
-                inset(-dp(5f), -dp(5f))
-                offset(0f, shadowOffset)
+            for (index in stops.size - 2 downTo 0) {
+                val gained = (PreviewShadow.colorAt(stops[index]) ushr 24) -
+                        (PreviewShadow.colorAt(stops[index + 1]) ushr 24)
+                fillPaint.color = Color.argb(gained, 0, 0, 0)
+                val out = shadow.spread * stops[index + 1]
+                val layer = RectF(geometry.bounds).apply {
+                    inset(-out, -out)
+                    offset(0f, shadow.offset)
+                }
+                val corner = 10f * geometry.dpScale + out
+                canvas.drawRoundRect(layer, corner, corner, fillPaint)
             }
-            canvas.drawRoundRect(shadow, dp(14f), dp(14f), fillPaint)
         }
     }
 
@@ -3615,6 +3624,7 @@ class WatchPreviewView @JvmOverloads constructor(
             "wear_progress_style" -> face
             else -> face
         }
+            // Each layer adds what the falloff gains there, from the outside in.
         drawPlayerBackdrop(canvas, geometry, dp)
 
         // Immediately after the artwork and before any face draws, exactly where the watch

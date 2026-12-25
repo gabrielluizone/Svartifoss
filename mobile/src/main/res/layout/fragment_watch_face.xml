@@ -12,11 +12,15 @@
 
     <!-- The preview owns this area: its size is calculated from the actual space left after the
          toolbar, mini player and bottom navigation are laid out. The 140dp seed prevents a zero-
-         size first frame; WatchFaceFragment replaces it with the responsive value immediately. -->
+         size first frame; WatchFaceFragment replaces it with the responsive value immediately.
+         Nothing here clips its children: the shadow of the watch falls past the preview's own
+         edges, over the caption. -->
     <LinearLayout
         android:id="@+id/watch_preview_panel"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:clipChildren="false"
+        android:clipToPadding="false"
         android:gravity="center_horizontal"
         android:orientation="vertical"
         android:paddingStart="8dp"
@@ -25,7 +29,8 @@
 
         <FrameLayout
             android:layout_width="match_parent"
-            android:layout_height="wrap_content">
+            android:layout_height="wrap_content"
+            android:clipChildren="false">
 
             <ImageButton
                 android:id="@+id/watch_preview_previous"

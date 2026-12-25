@@ -56,10 +56,17 @@
 
     </LinearLayout>
 
+    <!-- The room under the miniature is for its shadow. The list further down is why the screen
+         itself has to clip its children. -->
     <FrameLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:padding="4dp">
+        android:clipChildren="false"
+        android:clipToPadding="false"
+        android:paddingStart="4dp"
+        android:paddingTop="4dp"
+        android:paddingEnd="4dp"
+        android:paddingBottom="12dp">
 
         <com.svartifoss.snfell.view.watchface.WatchPreviewView
             android:id="@+id/quick_preview"
@@ -78,7 +85,6 @@
         android:includeFontPadding="false"
         android:lineHeight="18sp"
         android:paddingStart="20dp"
-        android:paddingTop="6dp"
         android:paddingEnd="20dp"
         android:paddingBottom="8dp"
         android:text="@string/quick_panel_editor_intro"

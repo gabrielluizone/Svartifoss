@@ -78,6 +78,7 @@
 - **Buttons that jump 5, 10 or 15 seconds show their own amount on the watch.** They all showed 30.
 - **An icon you pick and do not save is no longer kept.** Closing a button's window without saving left the new icon on the button.
 - **The Metadata table fits small watches.** The round edge cut its last row, and the total time did not fit beside the position. The table now shows only the rows that fit whole.
+- **The shadow under the watch preview is no longer cut.** It ended in a straight line. It now fades out all the way around, on every screen with a preview.
 
 ## 4.4.4 — KitKat Edition
 

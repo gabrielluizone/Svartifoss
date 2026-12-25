@@ -88,6 +88,8 @@
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:clipChildren="false"
+                    android:clipToPadding="false"
                     android:orientation="vertical"
                     android:paddingTop="18dp"
                     android:paddingBottom="16dp">
@@ -95,7 +97,8 @@
                     <FrameLayout
                         android:layout_width="232dp"
                         android:layout_height="232dp"
-                        android:layout_gravity="center_horizontal">
+                        android:layout_gravity="center_horizontal"
+                        android:clipChildren="false">
 
                         <com.svartifoss.snfell.view.watchface.WatchPreviewView
                             android:id="@+id/community_theme_detail_preview"
