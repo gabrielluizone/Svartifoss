@@ -64,6 +64,9 @@ internal class ShortcutGlow private constructor(
             return glow
         }
 
+        /** Lets go of every glow, and of the covers they were made from. */
+        fun releaseAll() = synchronized(cache) { cache.clear() }
+
         /** [cover]'s glow, or null when it has no pixels to read (recycled, empty, or a bitmap the
          *  platform will not hand its pixels over for) - the screen then stays black. */
         private fun from(cover: Bitmap): ShortcutGlow? = try {

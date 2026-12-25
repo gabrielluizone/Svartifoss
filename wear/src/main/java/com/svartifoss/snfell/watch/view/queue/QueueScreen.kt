@@ -408,6 +408,9 @@ private val blurredCovers = object : LruCache<Bitmap, Bitmap>(BLURRED_COVER_CACH
     override fun sizeOf(key: Bitmap, value: Bitmap): Int = value.allocationByteCount
 }
 
+/** Lets go of the blurred covers, and of the covers they were made from. */
+internal fun releaseBlurredCovers() = blurredCovers.evictAll()
+
 /** A little over a screenful of Cover-style rows. */
 private const val BLURRED_COVER_CACHE_BYTES = 3 * 1024 * 1024
 

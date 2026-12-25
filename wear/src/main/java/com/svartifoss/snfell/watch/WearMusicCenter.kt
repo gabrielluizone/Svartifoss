@@ -7,6 +7,7 @@ import com.svartifoss.snfell.common.LauncherIconController
 import com.svartifoss.snfell.common.MiscPreferences
 import com.svartifoss.snfell.common.MatejdroArtistAutosizeMigration
 import com.svartifoss.snfell.watch.communication.CatalogFontReceiver
+import com.svartifoss.snfell.watch.communication.PhoneConnection
 import com.svartifoss.snfell.watch.communication.PreferencesReceiver
 import com.svartifoss.snfell.watch.config.PreferencesBus
 import com.svartifoss.snfell.watch.theme.FetchedFonts
@@ -16,10 +17,14 @@ import com.svartifoss.snfell.common.logging.ReleaseLogcatTree
 import com.svartifoss.snfell.watch.util.ErrorsOnlyExceptionWearTree
 import com.svartifoss.snfell.watch.util.FrontActivity
 import com.svartifoss.snfell.watch.util.WatchMotion
+import com.svartifoss.snfell.watch.view.queue.releaseBlurredCovers
+import com.svartifoss.snfell.watch.view.shortcut.ShortcutGlow
 import dagger.hilt.android.HiltAndroidApp
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 import pl.tajchert.exceptionwear.ExceptionWear
 import timber.log.Timber
@@ -75,8 +80,16 @@ class WearMusicCenter : android.app.Application() {
 
         PreferencesBus.observeForever { CatalogFontReceiver.fetchMissing(this) }
         scope.launch {
-            FrontActivity.anyVisible.collect { visible ->
-                if (visible) CatalogFontReceiver.fetchMissing(this@WearMusicCenter)
+            FrontActivity.anyVisible.collectLatest { visible ->
+                if (visible) {
+                    CatalogFontReceiver.fetchMissing(this@WearMusicCenter)
+                } else {
+                    // Both are found by the very bitmap they were made from, and the lists let go
+                    // of theirs after the same wait, so from then on nothing could find them.
+                    delay(PhoneConnection.CONNECTION_CLOSE_DELAY_MS)
+                    releaseBlurredCovers()
+                    ShortcutGlow.releaseAll()
+                }
             }
         }
     }
