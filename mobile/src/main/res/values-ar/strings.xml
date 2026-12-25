@@ -440,9 +440,6 @@ Svartifoss — أعمدة بازلت سوداء
     <string name="reset_all_faces_confirm_button">إعادة تعيين الكل</string>
     <string name="reset_all_faces_done">تمت إعادة كل الواجهات إلى الإعدادات الافتراضية</string>
     <string name="face_reset_migration_title">حدّث مظهر ساعتك</string>
-    <string name="face_reset_migration_message">لقد حدّثت من إصدار أقدم كانت فيه كل واجهات الساعة تشترك في مجموعة واحدة من إعدادات المظهر. الآن تتذكر كل واجهة إعداداتها الخاصة، لذلك قد تبدو إعداداتك القديمة غير متناسقة على الواجهات التي لم تخصّصها مباشرةً. نوصي بإعادة كل الواجهات إلى إعداداتها الافتراضية الجديدة، أو مسح بيانات التطبيق لبدء جديد تمامًا.</string>
-    <string name="face_reset_migration_reset_button">إعادة تعيين كل الواجهات</string>
-    <string name="face_reset_migration_clear_data_button">مسح بيانات التطبيق</string>
     <string name="setting_player_shading_color">لون التظليل</string>
     <string name="setting_wear_shading_custom_color">لون تظليل مخصّص</string>
     <string-array name="wear_shading_color_mode_entries">

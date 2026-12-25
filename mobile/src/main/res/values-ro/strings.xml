@@ -1571,9 +1571,6 @@
     <string name="wear_rotary_action_seek">Derulează prin piesă</string>
     <string name="wear_rotary_action_off">Nu face nimic</string>
     <string name="face_reset_migration_title">Actualizați aspectul ceasului</string>
-    <string name="face_reset_migration_message">Ați actualizat de la o versiune mai veche în care toate ecranele ceasului foloseau în comun un singur set de setări de aspect. Acum fiecare ecran le reține pe ale sale, deci setările vechi pot părea nepotrivite pe ecranele pe care nu le-ați personalizat direct. Vă recomandăm să resetați toate ecranele la noile valori implicite sau să ștergeți datele aplicației pentru un început complet nou.</string>
-    <string name="face_reset_migration_reset_button">Resetează toate ecranele</string>
-    <string name="face_reset_migration_clear_data_button">Șterge datele aplicației</string>
     <string name="quick_panel_link_summary">Atingeți de două ori centrul ecranului ceasului pentru a-l deschide. Atingeți aici pentru a configura cele patru sloturi ale sale în Acțiuni.</string>
     <string name="setting_wear_center_long_press">Apăsare lungă în centru</string>
     <string name="wear_font_google_sans_flex">Google Sans Flex</string>

@@ -416,9 +416,6 @@
     <string name="reset_all_faces_confirm_button">אפס הכול</string>
     <string name="reset_all_faces_done">כל התצוגות אופסו לברירת המחדל</string>
     <string name="face_reset_migration_title">עדכן את מראה השעון</string>
-    <string name="face_reset_migration_message">עדכנת מגרסה ישנה שבה כל תצוגות השעון חלקו אותה קבוצת הגדרות מראה. כעת כל תצוגה זוכרת את ההגדרות שלה, ולכן ההגדרות הישנות עלולות להיראות לא מתאימות בתצוגות שלא התאמת ישירות. מומלץ לאפס את כל התצוגות לברירות המחדל החדשות, או לנקות את נתוני האפליקציה להתחלה חדשה לחלוטין.</string>
-    <string name="face_reset_migration_reset_button">אפס את כל התצוגות</string>
-    <string name="face_reset_migration_clear_data_button">נקה נתוני אפליקציה</string>
     <string name="setting_player_shading_color">צבע הצללה</string>
     <string name="setting_wear_shading_custom_color">צבע הצללה מותאם אישית</string>
     <string-array name="wear_shading_color_mode_entries">

@@ -416,9 +416,6 @@
     <string name="reset_all_faces_confirm_button">Ресетуј све</string>
     <string name="reset_all_faces_done">Сви бројчаници су ресетовани на подразумевано</string>
     <string name="face_reset_migration_title">Ажурирајте изглед сата</string>
-    <string name="face_reset_migration_message">Ажурирали сте са старије верзије у којој су сви бројчаници делили један скуп подешавања изгледа. Сада сваки бројчаник памти своја подешавања, па стара подешавања могу изгледати неусклађено на бројчаницима које нисте директно прилагођавали. Препоручујемо да све бројчанике ресетујете на нове подразумеване вредности или да обришете податке апликације за потпуно нов почетак.</string>
-    <string name="face_reset_migration_reset_button">Ресетуј све бројчанике</string>
-    <string name="face_reset_migration_clear_data_button">Обриши податке апликације</string>
     <string name="setting_player_shading_color">Боја сенчења</string>
     <string name="setting_wear_shading_custom_color">Прилагођена боја сенчења</string>
     <string-array name="wear_shading_color_mode_entries">

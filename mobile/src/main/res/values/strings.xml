@@ -658,6 +658,7 @@
     <string name="reset_appearance_confirm_message">This face\'s appearance settings go back to their defaults. Your behavior settings and other faces are not affected.</string>
     <string name="reset_appearance_confirm_button">Reset</string>
     <string name="reset_appearance_done">Layout reset to defaults</string>
+    <string name="reset_appearance_nothing">This layout already has its original look</string>
     <string name="setting_reset_all_faces">Reset all faces to default</string>
     <string name="setting_reset_all_faces_description">Restore every built-in face\'s appearance to its original defaults</string>
     <string name="reset_all_faces_confirm_title">Reset all faces?</string>
@@ -665,9 +666,13 @@
     <string name="reset_all_faces_confirm_button">Reset all</string>
     <string name="reset_all_faces_done">All faces reset to defaults</string>
     <string name="face_reset_migration_title">Update your watch appearance</string>
-    <string name="face_reset_migration_message">You updated from an older version where every watch face shared one set of appearance settings. Each face now remembers its own, so your old settings may look mismatched on faces you never customized directly. We recommend resetting all faces to their new defaults, or clearing the app\'s data for a completely fresh start.</string>
-    <string name="face_reset_migration_reset_button">Reset all faces</string>
-    <string name="face_reset_migration_clear_data_button">Clear app data</string>
+    <string name="face_update_message">In older versions all layouts shared the same settings. Now each one has its own look, but %1$s still uses some of your old settings.</string>
+    <string name="face_update_note">All layouts are updated. Your saved themes, buttons and shortcuts stay as they are.</string>
+    <string name="face_update_button">Update all layouts</string>
+    <string name="face_update_keep">Keep as it is</string>
+    <string name="look_change_now">Now</string>
+    <string name="look_change_after">After</string>
+    <string name="look_change_title">What changes</string>
     <string name="setting_player_shading_color">Shading color</string>
     <string name="setting_wear_shading_custom_color">Custom shading color</string>
     <string-array name="wear_shading_color_mode_entries">

@@ -825,9 +825,6 @@
     <string name="reset_all_faces_confirm_button">అన్నింటిని రీసెట్ చేయి</string>
     <string name="reset_all_faces_done">అన్ని ఫేస్‌లు డిఫాల్ట్‌లకు రీసెట్ అయ్యాయి</string>
     <string name="face_reset_migration_title">మీ గడియారం రూపాన్ని నవీకరించండి</string>
-    <string name="face_reset_migration_message">మీరు పాత వెర్షన్ నుంచి నవీకరించారు; అందులో అన్ని watch faces ఒకే రూప సెట్టింగ్‌లను పంచుకునేవి. ఇప్పుడు ప్రతి face తన స్వంత సెట్టింగ్‌లను గుర్తుంచుకుంటుంది, కాబట్టి మీరు నేరుగా customize చేయని faces లో పాత సెట్టింగ్‌లు సరిపోనట్లు కనిపించవచ్చు. అన్ని faces ను కొత్త defaults కు reset చేయాలని లేదా పూర్తిగా కొత్త ప్రారంభానికి app data ను క్లియర్ చేయాలని సిఫార్సు చేస్తున్నాం.</string>
-    <string name="face_reset_migration_reset_button">అన్ని ఫేస్‌లను రీసెట్ చేయి</string>
-    <string name="face_reset_migration_clear_data_button">యాప్ డేటాను క్లియర్ చేయి</string>
     <string name="setting_player_shading_color">షేడింగ్ రంగు</string>
     <string name="setting_wear_shading_custom_color">కస్టమ్ షేడింగ్ రంగు</string>
     <string-array name="wear_shading_color_mode_entries">

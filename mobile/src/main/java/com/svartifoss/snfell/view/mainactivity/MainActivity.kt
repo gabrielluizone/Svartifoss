@@ -303,11 +303,6 @@ class MainActivity : WearCompanionPhoneActivity(),
             UpdateGateway.openUpdateScreen(this)
         }
 
-        // Users updating from a build older than 3.0's per-face appearance scoping: their old
-        // single global appearance value now bleeds into whichever per-face defaults it happens
-        // to match, so recommend resetting watch appearance to actually land on the new defaults.
-        com.svartifoss.snfell.view.watchface.FaceResetMigrationPrompt.maybeShow(this)
-
         // The counterpart of the welcome above for a build with no updater screen (Play): the first
         // time the app opens after an update, a window says what changed. Play's own "What's new"
         // lives in the Store, which an update never sends anybody back to.

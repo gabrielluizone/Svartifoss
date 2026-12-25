@@ -825,9 +825,6 @@
     <string name="reset_all_faces_confirm_button">सर्व रीसेट करा</string>
     <string name="reset_all_faces_done">सर्व फेस डीफॉल्टवर रीसेट झाले</string>
     <string name="face_reset_migration_title">तुमच्या घड्याळाचा देखावा अपडेट करा</string>
-    <string name="face_reset_migration_message">तुम्ही जुन्या आवृत्तीवरून अपडेट केले आहे जिथे सर्व watch faces एकाच देखावा सेटिंग्जचा संच शेअर करत होते. आता प्रत्येक face स्वतःच्या सेटिंग्ज लक्षात ठेवतो, त्यामुळे तुम्ही थेट सानुकूल न केलेल्या faces वर जुन्या सेटिंग्ज विसंगत दिसू शकतात. सर्व faces त्यांच्या नवीन defaults वर reset करण्याची किंवा पूर्णपणे नवीन सुरुवातीसाठी app data साफ करण्याची आम्ही शिफारस करतो.</string>
-    <string name="face_reset_migration_reset_button">सर्व फेस रीसेट करा</string>
-    <string name="face_reset_migration_clear_data_button">अॅप डेटा साफ करा</string>
     <string name="setting_player_shading_color">शेडिंग रंग</string>
     <string name="setting_wear_shading_custom_color">सानुकूल शेडिंग रंग</string>
     <string-array name="wear_shading_color_mode_entries">

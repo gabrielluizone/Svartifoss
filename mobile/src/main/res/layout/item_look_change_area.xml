@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One area of the Watch tab, with the settings that change in it. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="center_vertical"
+    android:minHeight="56dp"
+    android:orientation="horizontal"
+    android:paddingTop="8dp"
+    android:paddingBottom="8dp">
+
+    <ImageView
+        android:id="@+id/area_icon"
+        android:layout_width="24dp"
+        android:layout_height="24dp"
+        android:importantForAccessibility="no"
+        tools:src="@drawable/ic_palette" />
+
+    <com.svartifoss.snfell.view.CenteredTextBlock
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="16dp"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/area_title"
+            style="@style/LyraRowText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textColor="@color/lyra_on_surface"
+            android:textSize="16sp"
+            tools:text="@string/watch_section_colors" />
+
+        <TextView
+            android:id="@+id/area_names"
+            style="@style/LyraRowSummary"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:lineSpacingMultiplier="1.1"
+            android:textColor="@color/lyra_pref_summary"
+            android:textSize="13sp"
+            tools:text="Clock color · Tone" />
+    </com.svartifoss.snfell.view.CenteredTextBlock>
+</LinearLayout>

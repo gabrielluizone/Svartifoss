@@ -414,9 +414,6 @@
     <string name="reset_all_faces_confirm_button">รีเซ็ตทั้งหมด</string>
     <string name="reset_all_faces_done">รีเซ็ตหน้าปัดทั้งหมดเป็นค่าเริ่มต้นแล้ว</string>
     <string name="face_reset_migration_title">อัปเดตรูปลักษณ์นาฬิกาของคุณ</string>
-    <string name="face_reset_migration_message">คุณอัปเดตมาจากเวอร์ชันเก่าที่หน้าปัดทั้งหมดใช้การตั้งค่ารูปลักษณ์ชุดเดียวร่วมกัน ตอนนี้แต่ละหน้าปัดจะจำค่าของตัวเอง ดังนั้นค่ารุ่นเก่าอาจดูไม่เข้ากันบนหน้าปัดที่คุณไม่เคยปรับแต่งโดยตรง เราแนะนำให้รีเซ็ตหน้าปัดทั้งหมดเป็นค่าเริ่มต้นใหม่ หรือล้างข้อมูลแอปเพื่อเริ่มต้นใหม่ทั้งหมด</string>
-    <string name="face_reset_migration_reset_button">รีเซ็ตหน้าปัดทั้งหมด</string>
-    <string name="face_reset_migration_clear_data_button">ล้างข้อมูลแอป</string>
     <string name="setting_player_shading_color">สีการไล่เงา</string>
     <string name="setting_wear_shading_custom_color">สีการไล่เงาแบบกำหนดเอง</string>
     <string-array name="wear_shading_color_mode_entries">

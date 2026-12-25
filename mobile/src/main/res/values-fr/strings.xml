@@ -436,9 +436,6 @@ Si cela vous arrive, vous pouvez activer cette option pour désactiver complète
     <string name="reset_all_faces_confirm_button">Tout réinitialiser</string>
     <string name="reset_all_faces_done">Tous les cadrans ont été réinitialisés par défaut</string>
     <string name="face_reset_migration_title">Mettez à jour l’apparence de votre montre</string>
-    <string name="face_reset_migration_message">Vous avez effectué une mise à jour depuis une ancienne version dans laquelle tous les cadrans partageaient les mêmes réglages d’apparence. Désormais, chaque cadran mémorise les siens ; vos anciens réglages peuvent donc sembler incohérents sur les cadrans que vous n’avez jamais personnalisés directement. Nous recommandons de réinitialiser tous les cadrans à leurs nouvelles valeurs par défaut, ou d’effacer les données de l’application pour repartir entièrement de zéro.</string>
-    <string name="face_reset_migration_reset_button">Réinitialiser tous les cadrans</string>
-    <string name="face_reset_migration_clear_data_button">Effacer les données de l’application</string>
     <string name="setting_player_shading_color">Couleur d’ombrage</string>
     <string name="setting_wear_shading_custom_color">Couleur d’ombrage personnalisée</string>
     <string-array name="wear_shading_color_mode_entries">

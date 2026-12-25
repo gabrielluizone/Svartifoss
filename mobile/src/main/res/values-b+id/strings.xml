@@ -1540,9 +1540,6 @@
     <string name="error_library_empty">Tidak ada apa-apa di sini</string>
     <string name="error_library_no_player">Putar sesuatu terlebih dahulu</string>
     <string name="error_library_unavailable">Aplikasi ini tidak memiliki pustaka yang dapat dijelajahi</string>
-    <string name="face_reset_migration_clear_data_button">Hapus data aplikasi</string>
-    <string name="face_reset_migration_message">Anda memperbarui dari versi lama yang membuat semua wajah jam berbagi satu set pengaturan tampilan. Setiap wajah kini mengingat pengaturannya sendiri, jadi pengaturan lama Anda mungkin terlihat tidak cocok pada wajah yang belum pernah Anda sesuaikan langsung. Kami menyarankan untuk mengatur ulang semua wajah ke default barunya, atau menghapus data aplikasi untuk memulai sepenuhnya dari awal.</string>
-    <string name="face_reset_migration_reset_button">Atur ulang semua wajah</string>
     <string name="face_reset_migration_title">Perbarui tampilan jam tangan Anda</string>
     <string name="library_up">Kembali</string>
     <string name="notification_access_banner_summary">Ketuk untuk memberikannya — kontrol pemutaran tetap tidak aktif hingga Anda melakukannya</string>

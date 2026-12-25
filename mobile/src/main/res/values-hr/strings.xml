@@ -416,9 +416,6 @@
     <string name="reset_all_faces_confirm_button">Resetiraj sve</string>
     <string name="reset_all_faces_done">Svi brojčanici resetirani su na zadane vrijednosti</string>
     <string name="face_reset_migration_title">Ažurirajte izgled sata</string>
-    <string name="face_reset_migration_message">Ažurirali ste sa starije verzije u kojoj su svi brojčanici dijelili jedan skup postavki izgleda. Sada svaki brojčanik pamti vlastite postavke, pa stare postavke mogu izgledati neusklađeno na brojčanicima koje niste izravno prilagođavali. Preporučujemo resetiranje svih brojčanika na nove zadane vrijednosti ili brisanje podataka aplikacije za potpuno novi početak.</string>
-    <string name="face_reset_migration_reset_button">Resetiraj sva brojčanika</string>
-    <string name="face_reset_migration_clear_data_button">Izbriši podatke aplikacije</string>
     <string name="setting_player_shading_color">Boja sjenčanja</string>
     <string name="setting_wear_shading_custom_color">Prilagođena boja sjenčanja</string>
     <string-array name="wear_shading_color_mode_entries">

@@ -415,9 +415,6 @@
     <string name="reset_all_faces_confirm_button">Nulstil alle</string>
     <string name="reset_all_faces_done">Alle urskiver nulstillet til standard</string>
     <string name="face_reset_migration_title">Opdater dit urs udseende</string>
-    <string name="face_reset_migration_message">Du har opdateret fra en ældre version, hvor alle urskiver delte ét sæt udseendeindstillinger. Nu husker hver urskive sine egne, så dine gamle indstillinger kan se forkerte ud på urskiver, du aldrig har tilpasset direkte. Vi anbefaler at nulstille alle urskiver til deres nye standarder eller rydde appens data for at starte helt forfra.</string>
-    <string name="face_reset_migration_reset_button">Nulstil alle urskiver</string>
-    <string name="face_reset_migration_clear_data_button">Ryd appdata</string>
     <string name="setting_player_shading_color">Skyggefarve</string>
     <string name="setting_wear_shading_custom_color">Brugerdefineret skyggefarve</string>
     <string-array name="wear_shading_color_mode_entries">

@@ -825,9 +825,6 @@
     <string name="reset_all_faces_confirm_button">அனைத்தையும் மீட்டமை</string>
     <string name="reset_all_faces_done">அனைத்து முகப்புகளும் இயல்புநிலைக்கு மீட்டமைக்கப்பட்டன</string>
     <string name="face_reset_migration_title">உங்கள் கடிகார தோற்றத்தைப் புதுப்பிக்கவும்</string>
-    <string name="face_reset_migration_message">நீங்கள் பழைய பதிப்பிலிருந்து புதுப்பித்துள்ளீர்கள்; அதில் எல்லா watch faces-மும் ஒரே தோற்ற அமைப்புகளைப் பகிர்ந்தன. இப்போது ஒவ்வொரு face-மும் தனித்த அமைப்புகளை நினைவில் வைத்திருக்கும்; எனவே நீங்கள் நேரடியாக customize செய்யாத faces-இல் பழைய அமைப்புகள் பொருந்தாமல் தோன்றலாம். எல்லா faces-ஐ அவற்றின் புதிய defaults-க்கு reset செய்யவோ, முழுமையாக புதிய தொடக்கத்திற்கு app data-வை அழிக்கவோ பரிந்துரைக்கிறோம்.</string>
-    <string name="face_reset_migration_reset_button">அனைத்து முகப்புகளையும் மீட்டமை</string>
-    <string name="face_reset_migration_clear_data_button">பயன்பாட்டு தரவை அழி</string>
     <string name="setting_player_shading_color">நிழலாக்க நிறம்</string>
     <string name="setting_wear_shading_custom_color">தனிப்பயன் நிழலாக்க நிறம்</string>
     <string-array name="wear_shading_color_mode_entries">

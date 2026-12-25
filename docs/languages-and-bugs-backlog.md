@@ -42,9 +42,9 @@ As decided for 5.0, new text is written only in `values/` (English) and translat
 
 ### Strings that exist only in English
 
-About 119 entries on the phone and 25 on the watch.
+About 128 entries on the phone and 25 on the watch.
 
-- Phone: setup check (`setup_*`), music apps check (`music_apps_*`), track buttons (`track_buttons_*`, `setting_track_buttons*`), shared controls, the switch that lets the music app decide (`player_controls_*`), hand gestures (`pinch_*`, `arm_*`), pause off wrist and asleep (`setting_pause_*`), watch audio output (`setting_watch_audio_output*`), unfinished items (`unfinished_*`), saved shortcuts (`shortcut_*`), True Black (`setting_true_black*`), colors from the wallpaper (`setting_system_colors*`), and a few new entries in the guide, Home and online lookups.
+- Phone: setup check (`setup_*`), music apps check (`music_apps_*`), track buttons (`track_buttons_*`, `setting_track_buttons*`), shared controls, the switch that lets the music app decide (`player_controls_*`), hand gestures (`pinch_*`, `arm_*`), pause off wrist and asleep (`setting_pause_*`), watch audio output (`setting_watch_audio_output*`), unfinished items (`unfinished_*`), saved shortcuts (`shortcut_*`), True Black (`setting_true_black*`), colors from the wallpaper (`setting_system_colors*`), the look now and after a reset (`face_update_*`, `look_change_*`, `reset_appearance_nothing`), and a few new entries in the guide, Home and online lookups.
 - Watch: first-run hints (`hint_*`), pinch calibration test (`pinch_cal_*`), the open players and audio output menus.
 
 Arrays whose items are all `@string/` references need no translation of their own.

@@ -436,9 +436,6 @@ Om du upplever detta kan du aktivera alternativet för att helt inaktivera dubbe
     <string name="reset_all_faces_confirm_button">Återställ alla</string>
     <string name="reset_all_faces_done">Alla urtavlor återställda till standard</string>
     <string name="face_reset_migration_title">Uppdatera klockans utseende</string>
-    <string name="face_reset_migration_message">Du uppdaterade från en äldre version där alla urtavlor delade samma uppsättning utseendeinställningar. Varje urtavla kommer nu ihåg sina egna, så dina gamla inställningar kan se felmatchade ut på urtavlor som du aldrig anpassade direkt. Vi rekommenderar att du återställer alla urtavlor till deras nya standardvärden eller rensar appens data för en helt ny start.</string>
-    <string name="face_reset_migration_reset_button">Återställ alla urtavlor</string>
-    <string name="face_reset_migration_clear_data_button">Rensa appdata</string>
     <string name="setting_player_shading_color">Skuggningsfärg</string>
     <string name="setting_wear_shading_custom_color">Anpassad skuggningsfärg</string>
     <string-array name="wear_shading_color_mode_entries">

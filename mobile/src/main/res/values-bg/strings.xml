@@ -415,9 +415,6 @@
     <string name="reset_all_faces_confirm_button">Нулиране на всичко</string>
     <string name="reset_all_faces_done">Всички циферблати са нулирани до стойностите по подразбиране</string>
     <string name="face_reset_migration_title">Актуализирайте изгледа на часовника си</string>
-    <string name="face_reset_migration_message">Актуализирали сте от по-стара версия, в която всички циферблати споделяха един набор от настройки за изглед. Сега всеки циферблат помни собствените си настройки, така че старите може да изглеждат неподходящо на циферблати, които не сте персонализирали директно. Препоръчваме да нулирате всички циферблати до новите им настройки по подразбиране или да изчистите данните на приложението за напълно ново начало.</string>
-    <string name="face_reset_migration_reset_button">Нулиране на всички циферблати</string>
-    <string name="face_reset_migration_clear_data_button">Изчистване на данните на приложението</string>
     <string name="setting_player_shading_color">Цвят на засенчването</string>
     <string name="setting_wear_shading_custom_color">Персонализиран цвят на засенчването</string>
     <string-array name="wear_shading_color_mode_entries">

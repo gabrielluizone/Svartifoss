@@ -435,9 +435,6 @@ Bunu yaşıyorsanız ortam modunda çift tıklamaları tamamen devre dışı bı
     <string name="reset_all_faces_confirm_button">Tümünü sıfırla</string>
     <string name="reset_all_faces_done">Tüm yüzler varsayılanlara sıfırlandı</string>
     <string name="face_reset_migration_title">Saat görünümünüzü güncelleyin</string>
-    <string name="face_reset_migration_message">Tüm saat yüzlerinin tek bir görünüm ayarı kümesini paylaştığı eski bir sürümden güncellediniz. Artık her yüz kendi ayarlarını hatırlıyor; bu nedenle eski ayarlarınız doğrudan özelleştirmediğiniz yüzlerde uyumsuz görünebilir. Tüm yüzleri yeni varsayılanlarına sıfırlamanızı veya tamamen temiz bir başlangıç için uygulama verilerini silmenizi öneririz.</string>
-    <string name="face_reset_migration_reset_button">Tüm yüzleri sıfırla</string>
-    <string name="face_reset_migration_clear_data_button">Uygulama verilerini temizle</string>
     <string name="setting_player_shading_color">Gölgelendirme rengi</string>
     <string name="setting_wear_shading_custom_color">Özel gölgelendirme rengi</string>
     <string-array name="wear_shading_color_mode_entries">

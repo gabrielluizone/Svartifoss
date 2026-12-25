@@ -435,9 +435,6 @@ Svartifoss хабарландыруларыңыздың мазмұнын ешқ�
     <string name="reset_all_faces_confirm_button">Барлығын қалпына келтіру</string>
     <string name="reset_all_faces_done">Барлық циферблат әдепкіге қайтарылды</string>
     <string name="face_reset_migration_title">Сағат көрінісін жаңарту</string>
-    <string name="face_reset_migration_message">Сіз барлық сағат циферблаты бір көрініс баптауларын ортақ пайдаланған ескі нұсқадан жаңарттыңыз. Енді әр циферблат өз баптауын есте сақтайды, сондықтан ескі баптаулар тікелей өзгертпеген циферблаттарда сәйкес келмеуі мүмкін. Барлық циферблатты жаңа әдепкі мәндеріне қайтаруды немесе мүлде жаңадан бастау үшін қолданба деректерін тазалауды ұсынамыз.</string>
-    <string name="face_reset_migration_reset_button">Барлық циферблатты қалпына келтіру</string>
-    <string name="face_reset_migration_clear_data_button">Қолданба деректерін тазалау</string>
     <string name="setting_player_shading_color">Көлеңке түсі</string>
     <string name="setting_wear_shading_custom_color">Арнаулы көлеңке түсі</string>
     <string-array name="wear_shading_color_mode_entries">

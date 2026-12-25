@@ -417,9 +417,6 @@
     <string name="reset_all_faces_confirm_button">Obnoviť všetko</string>
     <string name="reset_all_faces_done">Všetky ciferníky obnovené na predvolené hodnoty</string>
     <string name="face_reset_migration_title">Aktualizujte vzhľad hodiniek</string>
-    <string name="face_reset_migration_message">Aktualizovali ste zo staršej verzie, v ktorej všetky ciferníky zdieľali jednu sadu nastavení vzhľadu. Teraz si každý ciferník pamätá vlastné nastavenia, takže staré nastavenia môžu na ciferníkoch, ktoré ste priamo neupravovali, vyzerať nevhodne. Odporúčame obnoviť všetky ciferníky na nové predvolené hodnoty alebo vymazať údaje aplikácie a začať úplne odznova.</string>
-    <string name="face_reset_migration_reset_button">Obnoviť všetky ciferníky</string>
-    <string name="face_reset_migration_clear_data_button">Vymazať údaje aplikácie</string>
     <string name="setting_player_shading_color">Farba tieňovania</string>
     <string name="setting_wear_shading_custom_color">Vlastná farba tieňovania</string>
     <string-array name="wear_shading_color_mode_entries">

@@ -417,9 +417,6 @@
     <string name="reset_all_faces_confirm_button">Скинути все</string>
     <string name="reset_all_faces_done">Усі циферблати скинуто до типових значень</string>
     <string name="face_reset_migration_title">Оновіть вигляд годинника</string>
-    <string name="face_reset_migration_message">Ви оновилися зі старішої версії, де всі циферблати годинника використовували спільний набір налаштувань вигляду. Тепер кожен циферблат запам’ятовує власні параметри, тому старі налаштування можуть виглядати невдало на циферблатах, які ви не налаштовували окремо. Радимо скинути всі циферблати до нових типових значень або очистити дані програми, щоб почати повністю заново.</string>
-    <string name="face_reset_migration_reset_button">Скинути всі циферблати</string>
-    <string name="face_reset_migration_clear_data_button">Очистити дані програми</string>
     <string name="setting_player_shading_color">Колір затінення</string>
     <string name="setting_wear_shading_custom_color">Власний колір затінення</string>
     <string-array name="wear_shading_color_mode_entries">

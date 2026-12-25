@@ -436,9 +436,6 @@ Hvis du opplever dette, kan du aktivere dette alternativet for å deaktivere dob
     <string name="reset_all_faces_confirm_button">Tilbakestill alle</string>
     <string name="reset_all_faces_done">Alle urskiver er tilbakestilt til standard</string>
     <string name="face_reset_migration_title">Oppdater klokkens utseende</string>
-    <string name="face_reset_migration_message">Du oppdaterte fra en eldre versjon der alle urskiver delte ett sett med utseendeinnstillinger. Hver urskive husker nå sine egne, så de gamle innstillingene kan se feiltilpasset ut på urskiver du aldri tilpasset direkte. Vi anbefaler å tilbakestille alle urskiver til de nye standardverdiene, eller tømme appdataene for en helt ny start.</string>
-    <string name="face_reset_migration_reset_button">Tilbakestill alle urskiver</string>
-    <string name="face_reset_migration_clear_data_button">Tøm appdata</string>
     <string name="setting_player_shading_color">Skyggefarge</string>
     <string name="setting_wear_shading_custom_color">Egendefinert skyggefarge</string>
     <string-array name="wear_shading_color_mode_entries">

@@ -1709,9 +1709,6 @@
     <string name="error_library_empty">Nada aqui</string>
     <string name="error_library_no_player">Reproduz algo primeiro</string>
     <string name="error_library_unavailable">Esta aplicação não tem uma biblioteca navegável</string>
-    <string name="face_reset_migration_clear_data_button">Limpar dados da aplicação</string>
-    <string name="face_reset_migration_message">Atualizaste a partir de uma versão mais antiga em que todos os mostradores partilhavam as mesmas definições de aparência. Cada mostrador agora guarda as suas próprias definições, por isso as tuas definições antigas podem parecer desajustadas em mostradores que nunca personalizaste diretamente. Recomendamos repor todos os mostradores para os novos valores predefinidos, ou limpar os dados da aplicação para um recomeço completo.</string>
-    <string name="face_reset_migration_reset_button">Repor todos os mostradores</string>
     <string name="face_reset_migration_title">Atualiza a aparência do teu relógio</string>
     <string name="library_up">Voltar</string>
     <string name="notification_access_banner_summary">Toca para a conceder — o controlo de reprodução mantém-se inativo até o fazeres</string>

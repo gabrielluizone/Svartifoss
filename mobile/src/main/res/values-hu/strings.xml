@@ -436,9 +436,6 @@ Ha ezt tapasztalja, bekapcsolhatja ezt az opciót, hogy ambient módban teljesen
     <string name="reset_all_faces_confirm_button">Összes visszaállítása</string>
     <string name="reset_all_faces_done">Minden óralap visszaállítva alapértékre</string>
     <string name="face_reset_migration_title">Frissítse az óra megjelenését</string>
-    <string name="face_reset_migration_message">Egy régebbi verzióról frissített, amelyben minden óralap ugyanazt a megjelenési beállításkészletet használta. Most minden óralap megjegyzi a sajátját, ezért a régi beállítások eltérően nézhetnek ki olyan óralapokon, amelyeket soha nem szabott személyre közvetlenül. Javasoljuk, hogy állítsa vissza az összes óralapot az új alapértékekre, vagy törölje az alkalmazás adatait a teljesen tiszta kezdéshez.</string>
-    <string name="face_reset_migration_reset_button">Összes óralap visszaállítása</string>
-    <string name="face_reset_migration_clear_data_button">Alkalmazásadatok törlése</string>
     <string name="setting_player_shading_color">Árnyékolás színe</string>
     <string name="setting_wear_shading_custom_color">Egyéni árnyékolási szín</string>
     <string-array name="wear_shading_color_mode_entries">

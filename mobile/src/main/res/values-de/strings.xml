@@ -1545,9 +1545,6 @@
     <string name="error_library_empty">Nichts vorhanden</string>
     <string name="error_library_no_player">Erst etwas abspielen</string>
     <string name="error_library_unavailable">Diese App hat keine durchsuchbare Bibliothek</string>
-    <string name="face_reset_migration_clear_data_button">App-Daten löschen</string>
-    <string name="face_reset_migration_message">Du hast von einer älteren Version aktualisiert, in der sich alle Zifferblätter dieselben Erscheinungsbild-Einstellungen teilten. Jedes Zifferblatt merkt sich jetzt seine eigenen, daher können deine alten Einstellungen bei Zifferblättern, die du nie direkt angepasst hast, unpassend wirken. Wir empfehlen, alle Zifferblätter auf ihre neuen Standardwerte zurückzusetzen oder die App-Daten für einen komplett neuen Start zu löschen.</string>
-    <string name="face_reset_migration_reset_button">Alle Zifferblätter zurücksetzen</string>
     <string name="face_reset_migration_title">Aktualisiere dein Uhr-Erscheinungsbild</string>
     <string name="library_up">Zurück</string>
     <string name="notification_access_banner_summary">Tippen, um sie zu gewähren — die Wiedergabesteuerung bleibt bis dahin inaktiv</string>

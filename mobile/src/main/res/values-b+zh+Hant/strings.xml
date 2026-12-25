@@ -414,9 +414,6 @@
     <string name="reset_all_faces_confirm_button">全部重設</string>
     <string name="reset_all_faces_done">所有錶面已重設為預設值</string>
     <string name="face_reset_migration_title">更新手錶外觀</string>
-    <string name="face_reset_migration_message">你是從舊版更新而來，該版本所有錶面共用同一組外觀設定。現在每個錶面都會記住自己的設定，因此舊設定在你未直接自訂過的錶面上可能看起來不協調。建議將所有錶面重設為新的預設值，或清除應用程式資料以完全重新開始。</string>
-    <string name="face_reset_migration_reset_button">重設所有錶面</string>
-    <string name="face_reset_migration_clear_data_button">清除應用程式資料</string>
     <string name="setting_player_shading_color">陰影色彩</string>
     <string name="setting_wear_shading_custom_color">自訂陰影色彩</string>
     <string-array name="wear_shading_color_mode_entries">

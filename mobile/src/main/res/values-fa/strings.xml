@@ -1567,9 +1567,6 @@
     <string name="wear_rotary_action_seek">پیمایش در آهنگ</string>
     <string name="wear_rotary_action_off">کاری نکن</string>
     <string name="face_reset_migration_title">ظاهر ساعت خود را به‌روزرسانی کنید</string>
-    <string name="face_reset_migration_message">شما از نسخه‌ای قدیمی‌تر به‌روزرسانی کردید که در آن همهٔ صفحه‌های ساعت یک مجموعه تنظیمات ظاهری مشترک داشتند. اکنون هر صفحه تنظیمات خودش را به خاطر می‌سپارد، بنابراین تنظیمات قدیمی شما ممکن است در صفحه‌هایی که هرگز مستقیماً شخصی‌سازی نکرده‌اید نامتناسب به نظر برسد. توصیه می‌کنیم همهٔ صفحه‌ها را به تنظیمات پیش‌فرض جدید بازنشانی کنید، یا برای شروعی کاملاً تازه داده‌های برنامه را پاک کنید.</string>
-    <string name="face_reset_migration_reset_button">بازنشانی همهٔ صفحه‌ها</string>
-    <string name="face_reset_migration_clear_data_button">پاک کردن داده‌های برنامه</string>
     <string name="quick_panel_link_summary">مرکز صفحهٔ ساعت را دو بار ضربه بزنید تا باز شود. برای پیکربندی چهار جایگاه آن، اینجا را در بخش اقدامات ضربه بزنید.</string>
     <string name="setting_wear_center_long_press">فشار طولانی روی مرکز</string>
     <string name="wear_font_google_sans_flex">Google Sans Flex</string>

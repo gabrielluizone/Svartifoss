@@ -414,9 +414,6 @@
     <string name="reset_all_faces_confirm_button">모두 초기화</string>
     <string name="reset_all_faces_done">모든 페이스가 기본값으로 초기화됨</string>
     <string name="face_reset_migration_title">시계 모양 업데이트</string>
-    <string name="face_reset_migration_message">모든 워치 페이스가 하나의 모양 설정을 공유하던 이전 버전에서 업데이트했습니다. 이제 각 페이스가 자체 설정을 기억하므로 직접 꾸미지 않았던 페이스에서는 기존 설정이 어색하게 보일 수 있습니다. 모든 페이스를 새 기본값으로 초기화하거나, 완전히 새로 시작하려면 앱 데이터를 지우는 것을 권장합니다.</string>
-    <string name="face_reset_migration_reset_button">모든 페이스 초기화</string>
-    <string name="face_reset_migration_clear_data_button">앱 데이터 지우기</string>
     <string name="setting_player_shading_color">음영 색상</string>
     <string name="setting_wear_shading_custom_color">사용자 지정 음영 색상</string>
     <string-array name="wear_shading_color_mode_entries">

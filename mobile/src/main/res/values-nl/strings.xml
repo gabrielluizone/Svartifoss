@@ -1572,9 +1572,6 @@
     <string name="wear_rotary_action_seek">Door het nummer spoelen</string>
     <string name="wear_rotary_action_off">Niets doen</string>
     <string name="face_reset_migration_title">Werk het uiterlijk van je horloge bij</string>
-    <string name="face_reset_migration_message">Je hebt geüpdatet vanaf een oudere versie waarin alle horlogewijzerplaten dezelfde uiterlijkinstellingen deelden. Elke wijzerplaat onthoudt nu zijn eigen instellingen, dus je oude instellingen kunnen er niet meer bij passen op wijzerplaten die je nooit rechtstreeks hebt aangepast. We raden aan alle wijzerplaten naar hun nieuwe standaardwaarden te resetten, of de app-gegevens te wissen voor een volledig nieuwe start.</string>
-    <string name="face_reset_migration_reset_button">Alle wijzerplaten resetten</string>
-    <string name="face_reset_migration_clear_data_button">App-gegevens wissen</string>
     <string name="quick_panel_link_summary">Tik twee keer op het midden van het horlogescherm om het te openen. Tik hier om de vier vakken ervan in te stellen bij Acties.</string>
     <string name="setting_wear_center_long_press">Lang indrukken in het midden</string>
     <string name="wear_font_google_sans_flex">Google Sans Flex</string>

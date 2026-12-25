@@ -415,9 +415,6 @@
     <string name="reset_all_faces_confirm_button">Palauta kaikki</string>
     <string name="reset_all_faces_done">Kaikki kellotaulut palautettu oletuksiin</string>
     <string name="face_reset_migration_title">Päivitä kellosi ulkoasu</string>
-    <string name="face_reset_migration_message">Päivitit vanhemmasta versiosta, jossa kaikki kellotaulut käyttivät samoja ulkoasuasetuksia. Nyt jokainen kellotaulu muistaa omat asetuksensa, joten vanhat asetukset voivat näyttää vääriltä kellotauluissa, joita et ole muokannut erikseen. Suosittelemme palauttamaan kaikki kellotaulut uusiin oletuksiin tai tyhjentämään sovelluksen tiedot täysin puhdasta aloitusta varten.</string>
-    <string name="face_reset_migration_reset_button">Palauta kaikki kellotaulut</string>
-    <string name="face_reset_migration_clear_data_button">Tyhjennä sovelluksen tiedot</string>
     <string name="setting_player_shading_color">Varjostuksen väri</string>
     <string name="setting_wear_shading_custom_color">Mukautettu varjostusväri</string>
     <string-array name="wear_shading_color_mode_entries">

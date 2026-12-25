@@ -414,9 +414,6 @@
     <string name="reset_all_faces_confirm_button">Tetapkan semula semua</string>
     <string name="reset_all_faces_done">Semua muka jam ditetapkan semula kepada lalai</string>
     <string name="face_reset_migration_title">Kemas kini rupa jam tangan anda</string>
-    <string name="face_reset_migration_message">Anda mengemas kini daripada versi lama yang semua muka jamnya berkongsi satu set tetapan rupa. Kini setiap muka jam mengingati tetapan sendiri, jadi tetapan lama mungkin kelihatan tidak sepadan pada muka jam yang tidak pernah anda sesuaikan secara langsung. Kami mengesyorkan menetapkan semula semua muka jam kepada lalai baharu, atau mengosongkan data aplikasi untuk bermula sepenuhnya dari awal.</string>
-    <string name="face_reset_migration_reset_button">Tetapkan semula semua muka jam</string>
-    <string name="face_reset_migration_clear_data_button">Kosongkan data aplikasi</string>
     <string name="setting_player_shading_color">Warna lorekan</string>
     <string name="setting_wear_shading_custom_color">Warna lorekan tersuai</string>
     <string-array name="wear_shading_color_mode_entries">

@@ -41,7 +41,7 @@ import kotlin.math.roundToInt
  * phase. A cached picture showing the time it was drawn would disagree with the clock beside it a
  * minute later, and a title caught mid-scroll would look broken rather than animated.
  */
-internal class WatchLookThumbnailer(context: Context) {
+internal class WatchLookThumbnailer(context: Context, sizeDp: Float = THUMBNAIL_DP) {
 
     /** Answers one [request] once its picture exists. */
     fun interface Listener {
@@ -51,7 +51,7 @@ internal class WatchLookThumbnailer(context: Context) {
     private class Job(val draw: () -> Bitmap?, val onDrawn: (Bitmap) -> Unit)
 
     /** One size for every consumer; an ImageView scales it down, so the renderer is laid out once. */
-    val sizePx: Int = (THUMBNAIL_DP * context.resources.displayMetrics.density).roundToInt()
+    val sizePx: Int = (sizeDp * context.resources.displayMetrics.density).roundToInt()
 
     private val renderer = WatchPreviewView(context).apply {
         setModerationPreviewMode(true)
@@ -222,6 +222,15 @@ internal class WatchLookThumbnailer(context: Context) {
         invalidateAll()
         return true
     }
+
+    /** Another renderer, for pictures of [sizeDp] of the same song on the same watch. */
+    fun another(context: Context, sizeDp: Float): WatchLookThumbnailer =
+            WatchLookThumbnailer(context, sizeDp).also { other ->
+                other.setArtwork(artwork)
+                buttonIcons?.let(other::setButtonIcons)
+                other.setSourceGlyph(sourceGlyph, sourceGlyphTintable)
+                other.setDeviceProfile(deviceRound, deviceWidthPx, deviceHeightPx, deviceDensity)
+            }
 
     /** Stops drawing and forgets every picture; the owner is going away. */
     fun release() {

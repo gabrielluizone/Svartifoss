@@ -1,123 +1,94 @@
 package com.svartifoss.snfell.view.watchface
 
-import android.app.Activity
-import android.content.Intent
+import android.content.Context
 import android.content.SharedPreferences
-import android.content.pm.PackageManager
-import android.net.Uri
-import android.os.Handler
-import android.os.Looper
-import android.provider.Settings
-import androidx.appcompat.app.AlertDialog
+import androidx.lifecycle.DefaultLifecycleObserver
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleOwner
+import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
 import androidx.preference.PreferenceManager
+import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.svartifoss.snfell.R
-import com.svartifoss.snfell.view.LyraAccent
+import com.svartifoss.snfell.common.AppearanceContext
+import com.svartifoss.snfell.common.ThemeAppearance
+import com.svartifoss.snfell.config.BundledAppearanceDefaults
 import com.svartifoss.snfell.view.Notice
-import com.svartifoss.snfell.view.applyLyraDialogStyling
-import timber.log.Timber
+import com.svartifoss.snfell.view.watchface.look.LookChange
+import com.svartifoss.snfell.view.watchface.look.LookChangeSheet
+import com.svartifoss.snfell.view.watchface.theme.WatchThemeRepository
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 /**
- * One-time nudge for a user updating from a pre-3.0 build, the release that introduced per-face
- * appearance scoping ([com.svartifoss.snfell.common.FaceScopedPreferences]). Before that, every
- * watch face shared one global value per appearance key; after an in-place update that legacy
- * value keeps bleeding into whichever per-face defaults it happens to match, which reads as a
- * wrong/inconsistent look on faces the user never explicitly touched - "Reset all faces to
- * default" (or a full data clear) is the only way to actually land on the new per-face defaults.
+ * Offers the layouts their own look to someone whose watch still wears settings of an app older than
+ * 3.0, where one value served every layout. It can arrive with an update or with an old backup.
  *
- * This preference key is itself new in the build that introduces it, so it can never have been
- * written by an older version - reading it can't distinguish "fresh 3.0 install" from "upgraded
- * from 2.x" on the very first run that matters. Instead this uses the OS-tracked
- * PackageInfo.firstInstallTime vs lastUpdateTime: identical on a fresh install, lastUpdateTime
- * later than firstInstallTime on any device that has installed at least one update before this
- * one - which is true for every pre-3.0 upgrader and false for every fresh install, regardless of
- * this feature's own history. [PREF_ALREADY_HANDLED] then makes the whole check (and the dialog)
- * fire at most once ever per device, on the first run of whichever build first ships this code.
+ * It asks once, in the Watch tab, showing the layout now and after it and what changes. It asks only
+ * when one of those old values does change the layout being worn: it used to ask after any update,
+ * and again after the app's data was cleared, with nothing to put right.
  */
-object FaceResetMigrationPrompt {
+internal object FaceResetMigrationPrompt {
 
-    private const val PREF_ALREADY_HANDLED = "face_reset_prompt_handled"
+    private const val ANSWERED = "face_reset_prompt_handled"
 
-    /** Buttons stay disabled this long after the dialog appears, so the recommendation can't be
-     *  tapped through on reflex before it's actually read. */
-    private const val READ_DELAY_MS = 3000L
+    /** Not on the first frame, and after the welcome of an update, which opens over this tab. */
+    private const val SETTLE_MS = 2_000L
 
-    /** Call once from MainActivity.onCreate. */
-    fun maybeShow(activity: Activity) {
-        val prefs = PreferenceManager.getDefaultSharedPreferences(activity)
-        if (prefs.getBoolean(PREF_ALREADY_HANDLED, false)) {
-            return
-        }
-        prefs.edit().putBoolean(PREF_ALREADY_HANDLED, true).apply()
-
-        if (!isUpgradeFromOlderInstall(activity)) {
-            return
-        }
-
-        showDialog(activity, prefs)
-    }
-
-    private fun isUpgradeFromOlderInstall(activity: Activity): Boolean {
-        val info = try {
-            activity.packageManager.getPackageInfo(activity.packageName, 0)
-        } catch (e: PackageManager.NameNotFoundException) {
-            Timber.w(e, "Could not read own package info")
-            return false
-        }
-        return info.lastUpdateTime > info.firstInstallTime
-    }
-
-    private fun showDialog(activity: Activity, prefs: SharedPreferences) {
-        val dialog = AlertDialog.Builder(activity)
-                .setTitle(R.string.face_reset_migration_title)
-                .setMessage(R.string.face_reset_migration_message)
-                .setNegativeButton(R.string.face_reset_migration_clear_data_button) { _, _ ->
-                    activity.startActivity(
-                            Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS)
-                                    .setData(Uri.parse("package:${activity.packageName}"))
-                    )
-                }
-                .setPositiveButton(R.string.face_reset_migration_reset_button) { _, _ ->
-                    WatchFacePrefsFragment.resetAllFaces(activity, prefs)
-                    Notice.done(activity, R.string.reset_all_faces_done)
-                }
-                .show()
-
-        dialog.applyLyraDialogStyling(accent = LyraAccent.resolve(activity))
-        armReadDelay(dialog)
-    }
-
-    /** Disables both action buttons, showing a countdown in their label, until [READ_DELAY_MS] has
-     *  passed - guards against the dialog being dismissed by reflex before it's read. */
-    private fun armReadDelay(dialog: AlertDialog) {
-        val positive = dialog.getButton(AlertDialog.BUTTON_POSITIVE)
-        val negative = dialog.getButton(AlertDialog.BUTTON_NEGATIVE)
-        val positiveLabel = positive.text
-        val negativeLabel = negative.text
-        val handler = Handler(Looper.getMainLooper())
-
-        positive.isEnabled = false
-        negative.isEnabled = false
-
-        var remainingSeconds = (READ_DELAY_MS / 1000L).toInt()
-        val tick = object : Runnable {
-            override fun run() {
-                remainingSeconds--
-                if (remainingSeconds <= 0) {
-                    positive.text = positiveLabel
-                    negative.text = negativeLabel
-                    positive.isEnabled = true
-                    negative.isEnabled = true
-                } else {
-                    positive.text = "$positiveLabel ($remainingSeconds)"
-                    negative.text = "$negativeLabel ($remainingSeconds)"
-                    handler.postDelayed(this, 1000L)
-                }
+    fun attach(fragment: WatchFaceFragment) {
+        val owner = fragment.viewLifecycleOwner
+        var open: BottomSheetDialog? = null
+        owner.lifecycleScope.launch {
+            owner.repeatOnLifecycle(Lifecycle.State.RESUMED) {
+                delay(SETTLE_MS)
+                if (open?.isShowing != true && fragment.activity?.hasWindowFocus() == true) open = ask(fragment)
             }
         }
-        positive.text = "$positiveLabel ($remainingSeconds)"
-        negative.text = "$negativeLabel ($remainingSeconds)"
-        handler.postDelayed(tick, 1000L)
-
-        dialog.setOnDismissListener { handler.removeCallbacks(tick) }
+        owner.lifecycle.addObserver(object : DefaultLifecycleObserver {
+            override fun onDestroy(owner: LifecycleOwner) {
+                // Taken down with the tab, as by a rotation, it was not answered and comes back.
+                open?.setOnDismissListener(null)
+                open?.dismiss()
+            }
+        })
     }
+
+    private suspend fun ask(fragment: WatchFaceFragment): BottomSheetDialog? {
+        val context = fragment.requireContext()
+        val prefs = PreferenceManager.getDefaultSharedPreferences(context)
+        if (prefs.getBoolean(ANSWERED, false)) return null
+        val (change, areas) = withContext(Dispatchers.Default) {
+            if (!wearsOldValues(context, prefs)) return@withContext null
+            val change = LookChange.of(context, prefs) {
+                WatchFacePrefsFragment.restoreAllFaces(context, it)
+            }
+            change to change.areas(context)
+        } ?: return null
+        if (change.keys.isEmpty() || fragment.activity?.hasWindowFocus() != true) return null
+        val pictures = fragment.lookPictures(LookChangeSheet.PICTURE_DP) ?: return null
+
+        return LookChangeSheet.show(context, change, areas, pictures, LookChangeSheet.Texts(
+                title = R.string.face_reset_migration_title,
+                message = context.getString(R.string.face_update_message,
+                        WatchThemeRepository.displayNameForFace(context, change.now.baseFace)),
+                note = R.string.face_update_note,
+                confirm = R.string.face_update_button,
+                keep = R.string.face_update_keep)) { update ->
+            prefs.edit().putBoolean(ANSWERED, true).apply()
+            if (update) {
+                WatchFacePrefsFragment.resetAllFaces(context, prefs)
+                Notice.done(context, R.string.reset_all_faces_done)
+            }
+        }
+    }
+
+    /** Whether the built-in layout being worn would look different with the shared values of a new
+     *  install. A saved theme never reads them. */
+    private fun wearsOldValues(context: Context, prefs: SharedPreferences): Boolean =
+            ThemeAppearance.resolve(prefs) is AppearanceContext.BuiltIn &&
+                    LookChange.of(context, prefs) {
+                        BundledAppearanceDefaults.restoreShared(context, it)
+                    }.keys.isNotEmpty()
 }

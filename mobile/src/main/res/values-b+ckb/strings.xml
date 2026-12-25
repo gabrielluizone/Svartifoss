@@ -825,9 +825,6 @@
     <string name="reset_all_faces_confirm_button">هەمووی reset بکە</string>
     <string name="reset_all_faces_done">هەموو face ـەکان بۆ بنەڕەت reset کران</string>
     <string name="face_reset_migration_title">دەرکەوتنی کاتژمێرەکەت نوێ بکەرەوە</string>
-    <string name="face_reset_migration_message">تۆ لە وەشانێکی کۆنەوە نوێت کردووەتەوە کە هەموو watch face ـەکان یەک کۆمەڵە ڕێکخستنی دەرکەوتنیان هاوبەش بوو. ئێستا هەر face ـێک ڕێکخستنەکانی خۆی لەبیر دەگرێت، بۆیە ڕێکخستنە کۆنەکان لە face ـانەی ڕاستەوخۆ customize ـت نەکردوون لەوانەیە ناگونجاو دیار بن. پێشنیار دەکەین هەموو face ـەکان بۆ defaults ـی نوێ reset بکەیت یان بۆ دەستپێکێکی تەواو نوێ app data پاک بکەیت.</string>
-    <string name="face_reset_migration_reset_button">هەموو face ـەکان reset بکە</string>
-    <string name="face_reset_migration_clear_data_button">داتای ئەپ پاک بکە</string>
     <string name="setting_player_shading_color">ڕەنگی shading</string>
     <string name="setting_wear_shading_custom_color">ڕەنگی shading ـی تایبەت</string>
     <string-array name="wear_shading_color_mode_entries">

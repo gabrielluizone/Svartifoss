@@ -1540,9 +1540,6 @@
     <string name="error_library_empty">这里没有内容</string>
     <string name="error_library_no_player">请先播放一些内容</string>
     <string name="error_library_unavailable">此应用没有可浏览的资料库</string>
-    <string name="face_reset_migration_clear_data_button">清除应用数据</string>
-    <string name="face_reset_migration_message">你从旧版本更新而来，那时所有表盘共用一套外观设置。现在每个表盘都会记住自己的设置，因此你从未直接自定义过的表盘可能会显得不搭配。我们建议将所有表盘重置为新的默认设置，或清除应用数据以完全重新开始。</string>
-    <string name="face_reset_migration_reset_button">重置所有表盘</string>
     <string name="face_reset_migration_title">更新你的手表外观</string>
     <string name="library_up">返回</string>
     <string name="notification_access_banner_summary">点按以授予权限——在此之前播放控制将保持不可用</string>

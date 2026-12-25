@@ -436,9 +436,6 @@ Svartifoss कभी भी आपके नोटिफ़िकेशन क�
     <string name="reset_all_faces_confirm_button">सभी रीसेट करें</string>
     <string name="reset_all_faces_done">सभी फ़ेस डिफ़ॉल्ट पर रीसेट हुए</string>
     <string name="face_reset_migration_title">अपनी वॉच की दिखावट अपडेट करें</string>
-    <string name="face_reset_migration_message">आपने पुराने संस्करण से अपडेट किया है, जहाँ सभी वॉच फ़ेस एक ही दिखावट सेटिंग साझा करते थे। अब हर फ़ेस अपनी सेटिंग याद रखता है, इसलिए पुराने सेटिंग उन फ़ेस पर असंगत दिख सकते हैं जिन्हें आपने सीधे कस्टमाइज़ नहीं किया था। हम सभी फ़ेस को नए डिफ़ॉल्ट पर रीसेट करने या बिल्कुल नई शुरुआत के लिए ऐप डेटा साफ़ करने की सलाह देते हैं।</string>
-    <string name="face_reset_migration_reset_button">सभी फ़ेस रीसेट करें</string>
-    <string name="face_reset_migration_clear_data_button">ऐप डेटा साफ़ करें</string>
     <string name="setting_player_shading_color">शेडिंग रंग</string>
     <string name="setting_wear_shading_custom_color">कस्टम शेडिंग रंग</string>
     <string-array name="wear_shading_color_mode_entries">

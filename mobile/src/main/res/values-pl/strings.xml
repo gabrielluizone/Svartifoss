@@ -417,9 +417,6 @@
     <string name="reset_all_faces_confirm_button">Resetuj wszystko</string>
     <string name="reset_all_faces_done">Wszystkie tarcze zresetowano do wartości domyślnych</string>
     <string name="face_reset_migration_title">Zaktualizuj wygląd zegarka</string>
-    <string name="face_reset_migration_message">Zaktualizowano aplikację ze starszej wersji, w której wszystkie tarcze zegarka współdzieliły jeden zestaw ustawień wyglądu. Teraz każda tarcza zapamiętuje własne ustawienia, więc stare ustawienia mogą wyglądać niewłaściwie na tarczach, których nie dostosowywano bezpośrednio. Zalecamy zresetowanie wszystkich tarcz do nowych wartości domyślnych albo wyczyszczenie danych aplikacji, aby zacząć całkowicie od nowa.</string>
-    <string name="face_reset_migration_reset_button">Resetuj wszystkie tarcze</string>
-    <string name="face_reset_migration_clear_data_button">Wyczyść dane aplikacji</string>
     <string name="setting_player_shading_color">Kolor cieniowania</string>
     <string name="setting_wear_shading_custom_color">Niestandardowy kolor cieniowania</string>
     <string-array name="wear_shading_color_mode_entries">

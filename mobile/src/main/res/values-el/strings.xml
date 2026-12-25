@@ -1567,9 +1567,6 @@
     <string name="wear_rotary_action_seek">Μετακίνηση στο κομμάτι</string>
     <string name="wear_rotary_action_off">Καμία ενέργεια</string>
     <string name="face_reset_migration_title">Ενημερώστε την εμφάνιση του ρολογιού</string>
-    <string name="face_reset_migration_message">Κάνατε ενημέρωση από παλαιότερη έκδοση όπου όλες οι όψεις ρολογιού μοιράζονταν ένα κοινό σύνολο ρυθμίσεων εμφάνισης. Τώρα κάθε όψη θυμάται τις δικές της, οπότε οι παλιές σας ρυθμίσεις ίσως φαίνονται ασύμβατες σε όψεις που δεν προσαρμόσατε ποτέ απευθείας. Συνιστούμε να επαναφέρετε όλες τις όψεις στις νέες προεπιλογές τους, ή να διαγράψετε τα δεδομένα της εφαρμογής για εντελώς νέο ξεκίνημα.</string>
-    <string name="face_reset_migration_reset_button">Επαναφορά όλων των όψεων</string>
-    <string name="face_reset_migration_clear_data_button">Διαγραφή δεδομένων εφαρμογής</string>
     <string name="quick_panel_link_summary">Πατήστε δύο φορές στο κέντρο της οθόνης του ρολογιού για να ανοίξει. Πατήστε εδώ για να διαμορφώσετε τις τέσσερις θέσεις του στις Ενέργειες.</string>
     <string name="setting_wear_center_long_press">Παρατεταμένο πάτημα στο κέντρο</string>
     <string name="wear_font_google_sans_flex">Google Sans Flex</string>

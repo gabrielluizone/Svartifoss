@@ -102,6 +102,8 @@ import com.svartifoss.snfell.view.settings.FaceScopedPreferenceDataStore
 import com.svartifoss.snfell.view.settings.HexColorDotPreference
 import com.svartifoss.snfell.view.settings.WatchFontCatalog
 import com.svartifoss.snfell.view.settings.lyraRuntimeAccent
+import com.svartifoss.snfell.view.watchface.look.LookChange
+import com.svartifoss.snfell.view.watchface.look.LookChangeSheet
 import com.svartifoss.snfell.view.watchface.theme.WatchThemeRepository
 import com.svartifoss.snfell.view.watchface.home.HomePagesPreference
 import com.svartifoss.snfell.view.watchface.home.WatchHomePages
@@ -195,20 +197,23 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
             val currentFace = ThemeAppearance.resolve(prefs).baseFace
             WatchThemeRepository(context).applyBuiltIn(prefs, currentFace)
 
-            val editor = prefs.edit()
+            prefs.edit().also { restoreAllFaces(context, it) }.apply()
+        }
+
+        /** What [resetAllFaces] writes, apart so that it can be tried first (LookChange). */
+        internal fun restoreAllFaces(context: android.content.Context, editor: SharedPreferences.Editor) {
             for (face in ThemeAppearance.ALLOWED_BASE_FACES) {
                 BundledAppearanceDefaults.restoreScope(context, editor, face)
             }
+            // The custom snapshot is cleared rather than restored, for the reason
+            // [resetCurrentFaceAppearance] documents: the shipped `custom_active` scope is the
+            // author's own theme.
             for (baseKey in FaceScopedPreferences.SCOPED_KEYS) {
-                // The custom snapshot is cleared rather than restored, for the reason
-                // [resetCurrentFaceAppearance] documents: the shipped `custom_active` scope is the
-                // author's own theme. The legacy pre-3.0 globals go too - every face has just been
-                // given its shipped value, so a global can now only ever leak into a key the
-                // shipped setup did not carry.
                 editor.remove(FaceScopedPreferences.scopedKey(baseKey, ThemeAppearance.CUSTOM_SCOPE))
-                editor.remove(baseKey)
             }
-            editor.apply()
+            // The values shared by every layout go back to those of a new install, which is where
+            // what an app older than 3.0 left behind lives.
+            BundledAppearanceDefaults.restoreShared(context, editor)
         }
     }
 
@@ -228,6 +233,7 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
     private var aodEditor: AodEditorPreference? = null
     private var miniButtonEditor: MiniButtonEditorPreference? = null
     private var homeShowsQuick = false
+    private var resetSheet: android.app.Dialog? = null
 
     /** What an element hidden on Home goes back to, for as long as the page lives. */
     internal val hiddenElementChoices = mutableMapOf<String, String>()
@@ -3331,6 +3337,8 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
     }
 
     override fun onDestroyView() {
+        resetSheet?.dismiss()
+        resetSheet = null
         typographyEditor?.releaseBoundView()
         colorEditor?.releaseBoundView()
         panelEditor?.releaseBoundView()
@@ -5475,19 +5483,38 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
     private fun initAppearanceResetActions() {
         findPreference<Preference>("reset_appearance")?.onPreferenceClickListener =
                 Preference.OnPreferenceClickListener {
-                    AlertDialog.Builder(requireContext())
-                            .setTitle(R.string.reset_appearance_confirm_title)
-                            .setMessage(R.string.reset_appearance_confirm_message)
-                            .setNegativeButton(android.R.string.cancel, null)
-                            .setPositiveButton(R.string.reset_appearance_confirm_button) { _, _ ->
-                                resetCurrentFaceAppearance()
-                                Notice.done(requireContext(), R.string.reset_appearance_done)
-                            }
-                            .show()
-                            .tintLyraButtons()
+                    confirmReset()
                     true
                 }
+    }
 
+    /** Shows the layout now and after the reset, and what changes, before anything is written. */
+    private fun confirmReset() {
+        if (resetSheet?.isShowing == true) return
+        val context = requireContext()
+        viewLifecycleOwner.lifecycleScope.launch {
+            val (change, areas) = withContext(Dispatchers.Default) {
+                val change = LookChange.of(context, rawPrefs) { restoreCurrentFace(context, it) }
+                change to change.areas(context)
+            }
+            if (change.keys.isEmpty()) {
+                Notice.info(context, R.string.reset_appearance_nothing)
+                return@launch
+            }
+            val pictures = (parentFragment as? WatchFaceFragment)?.lookPictures(LookChangeSheet.PICTURE_DP)
+                    ?: return@launch
+            resetSheet = LookChangeSheet.show(context, change, areas, pictures, LookChangeSheet.Texts(
+                    title = R.string.reset_appearance_confirm_title,
+                    message = context.getString(R.string.reset_appearance_confirm_message),
+                    note = null,
+                    confirm = R.string.reset_appearance_confirm_button,
+                    keep = android.R.string.cancel)) { reset ->
+                if (reset && view != null) {
+                    resetCurrentFaceAppearance()
+                    Notice.done(context, R.string.reset_appearance_done)
+                }
+            }
+        }
     }
 
     /** Recolours a shown confirm dialog's buttons to match the accent currently on screen, the same
@@ -5522,17 +5549,19 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
      * than reset it. Cleared, the Custom context falls back to its base face's defaults, which is
      * what resetting a theme means.
      */
-    private fun resetCurrentFaceAppearance() {
+    private fun restoreCurrentFace(context: android.content.Context, editor: SharedPreferences.Editor) {
         val currentScope = FaceScopedPreferences.scopeFor(ThemeAppearance.resolve(rawPrefs))
-        val editor = rawPrefs.edit()
         if (currentScope == ThemeAppearance.CUSTOM_SCOPE) {
             for (baseKey in FaceScopedPreferences.SCOPED_KEYS) {
                 editor.remove(FaceScopedPreferences.scopedKey(baseKey, currentScope))
             }
         } else {
-            BundledAppearanceDefaults.restoreScope(requireContext(), editor, currentScope)
+            BundledAppearanceDefaults.restoreScope(context, editor, currentScope)
         }
-        editor.apply()
+    }
+
+    private fun resetCurrentFaceAppearance() {
+        rawPrefs.edit().also { restoreCurrentFace(requireContext(), it) }.apply()
         // The preference controls cache their shown values; re-inflate the screen so it reflects
         // the defaults immediately instead of only after a re-open. The data store binding on the
         // preference manager persists across this, so the rebuilt controls read the cleared values.

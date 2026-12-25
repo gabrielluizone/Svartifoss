@@ -385,9 +385,6 @@
     <string name="reset_all_faces_confirm_button">Endurstilla allt</string>
     <string name="reset_all_faces_done">Allar skífur endurstilltar á sjálfgefið</string>
     <string name="face_reset_migration_title">Uppfærðu útlit úrsins þíns</string>
-    <string name="face_reset_migration_message">Þú uppfærðir úr eldri útgáfu þar sem allar úraskífur deildu einu setti af útlitsstillingum. Hver skífa man nú eftir sínum eigin, svo gömlu stillingarnar þínar geta virst ósamræmar á skífum sem þú hefur aldrei sérsniðið beint. Við mælum með að endurstilla allar skífur á nýju sjálfgefnu gildin, eða hreinsa gögn appsins fyrir alveg nýja byrjun.</string>
-    <string name="face_reset_migration_reset_button">Endurstilla allar skífur</string>
-    <string name="face_reset_migration_clear_data_button">Hreinsa gögn appsins</string>
     <string name="setting_player_shading_color">Litur skyggingar</string>
     <string name="setting_wear_shading_custom_color">Sérsniðinn litur skyggingar</string>
     <string-array name="wear_shading_color_mode_entries">

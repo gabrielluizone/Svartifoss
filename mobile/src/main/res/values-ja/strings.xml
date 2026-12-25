@@ -414,9 +414,6 @@
     <string name="reset_all_faces_confirm_button">すべてリセット</string>
     <string name="reset_all_faces_done">すべてのフェイスを既定値にリセットしました</string>
     <string name="face_reset_migration_title">ウォッチの外観を更新</string>
-    <string name="face_reset_migration_message">すべてのウォッチフェイスで同じ外観設定を共有していた古いバージョンから更新されました。現在は各フェイスが独自の設定を記憶するため、直接カスタマイズしていないフェイスでは以前の設定が不自然に見えることがあります。すべてのフェイスを新しい既定値にリセットするか、完全に初期状態から始める場合はアプリのデータを消去することをおすすめします。</string>
-    <string name="face_reset_migration_reset_button">すべてのフェイスをリセット</string>
-    <string name="face_reset_migration_clear_data_button">アプリデータを消去</string>
     <string name="setting_player_shading_color">シェーディングの色</string>
     <string name="setting_wear_shading_custom_color">カスタムシェーディング色</string>
     <string-array name="wear_shading_color_mode_entries">

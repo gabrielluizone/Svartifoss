@@ -436,9 +436,6 @@ Kung nararanasan mo ito, maaari mong i-enable ang opsyong ito para tuluyang i-di
     <string name="reset_all_faces_confirm_button">I-reset lahat</string>
     <string name="reset_all_faces_done">Na-reset ang lahat ng face sa default</string>
     <string name="face_reset_migration_title">I-update ang hitsura ng relo mo</string>
-    <string name="face_reset_migration_message">Nag-update ka mula sa mas lumang bersyon kung saan iisang set ng appearance settings ang gamit ng lahat ng watch face. Ngayon ay naaalala ng bawat face ang sarili nito, kaya maaaring hindi bagay ang lumang settings sa mga face na hindi mo direktang na-customize. Inirerekomenda naming i-reset ang lahat ng face sa bagong default o i-clear ang app data para sa ganap na sariwang simula.</string>
-    <string name="face_reset_migration_reset_button">I-reset ang lahat ng face</string>
-    <string name="face_reset_migration_clear_data_button">I-clear ang app data</string>
     <string name="setting_player_shading_color">Kulay ng shading</string>
     <string name="setting_wear_shading_custom_color">Custom na kulay ng shading</string>
     <string-array name="wear_shading_color_mode_entries">

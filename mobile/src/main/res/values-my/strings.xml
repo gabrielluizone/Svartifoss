@@ -825,9 +825,6 @@
     <string name="reset_all_faces_confirm_button">အားလုံး reset လုပ်ရန်</string>
     <string name="reset_all_faces_done">Faces အားလုံးကို default သို့ reset လုပ်ပြီးပါပြီ</string>
     <string name="face_reset_migration_title">သင့်နာရီအသွင်အပြင်ကို update လုပ်ပါ</string>
-    <string name="face_reset_migration_message">သင်သည် watch faces အားလုံးက အသွင်အပြင်ဆက်တင်တစ်စုံတည်းကို မျှဝေသည့် ဗားရှင်းဟောင်းမှ update လုပ်ထားသည်။ ယခု face တစ်ခုစီသည် ကိုယ်ပိုင်ဆက်တင်ကို မှတ်ထားသောကြောင့် သင်တိုက်ရိုက် customize မလုပ်ခဲ့သော faces တွင် ဆက်တင်ဟောင်းများ မကိုက်ညီသလို မြင်ရနိုင်သည်။ Faces အားလုံးကို default အသစ်များသို့ reset လုပ်ရန် သို့မဟုတ် လုံးဝအသစ်စရန် app data ကို ရှင်းရန် အကြံပြုပါသည်။</string>
-    <string name="face_reset_migration_reset_button">Faces အားလုံး reset လုပ်ရန်</string>
-    <string name="face_reset_migration_clear_data_button">App data ရှင်းရန်</string>
     <string name="setting_player_shading_color">Shading အရောင်</string>
     <string name="setting_wear_shading_custom_color">စိတ်ကြိုက် shading အရောင်</string>
     <string-array name="wear_shading_color_mode_entries">

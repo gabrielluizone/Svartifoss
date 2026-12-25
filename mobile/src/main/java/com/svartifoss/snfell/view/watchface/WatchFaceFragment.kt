@@ -467,6 +467,7 @@ class WatchFaceFragment : Fragment() {
         binding.watchEditorHome.setOnClickListener { showHome() }
         requireActivity().onBackPressedDispatcher.addCallback(viewLifecycleOwner, backToHome)
         setUpThemeStrip()
+        FaceResetMigrationPrompt.attach(this)
 
         if (searchTarget.redirected) {
             Notice.info(requireContext(), R.string.settings_search_prerequisite)
@@ -734,6 +735,10 @@ class WatchFaceFragment : Fragment() {
      * cover that is playing and the shape of the connected watch.
      */
     internal fun choicePictures(): WatchLookThumbnailer? = thumbnailer
+
+    /** A renderer of its own for larger pictures, which whoever asked releases. */
+    internal fun lookPictures(sizeDp: Float): WatchLookThumbnailer? =
+            thumbnailer?.another(requireContext(), sizeDp)
 
     private fun redrawActiveThumbnail() {
         if (_binding == null) return

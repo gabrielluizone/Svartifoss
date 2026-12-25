@@ -415,9 +415,6 @@
     <string name="reset_all_faces_confirm_button">সব রিসেট করুন</string>
     <string name="reset_all_faces_done">সব ওয়াচ ফেস ডিফল্টে রিসেট হয়েছে</string>
     <string name="face_reset_migration_title">আপনার ঘড়ির চেহারা আপডেট করুন</string>
-    <string name="face_reset_migration_message">আপনি এমন একটি পুরোনো সংস্করণ থেকে আপডেট করেছেন যেখানে সব ওয়াচ ফেস একই চেহারার সেটিংস ব্যবহার করত। এখন প্রতিটি ফেস নিজস্ব সেটিংস মনে রাখে, তাই যেসব ফেস আপনি সরাসরি কাস্টমাইজ করেননি সেখানে পুরোনো সেটিংস বেমানান দেখাতে পারে। সব ফেসকে নতুন ডিফল্টে রিসেট করা, অথবা একেবারে নতুনভাবে শুরু করতে অ্যাপের ডেটা মুছে ফেলার পরামর্শ দিচ্ছি।</string>
-    <string name="face_reset_migration_reset_button">সব ওয়াচ ফেস রিসেট করুন</string>
-    <string name="face_reset_migration_clear_data_button">অ্যাপ ডেটা মুছুন</string>
     <string name="setting_player_shading_color">শেডিংয়ের রং</string>
     <string name="setting_wear_shading_custom_color">কাস্টম শেডিং রং</string>
     <string-array name="wear_shading_color_mode_entries">

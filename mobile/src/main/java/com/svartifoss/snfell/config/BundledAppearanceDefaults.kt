@@ -40,7 +40,8 @@ object BundledAppearanceDefaults {
     private var parsed = false
 
     /**
-     * Every scoped appearance entry in the shipped document, keyed by its full `key@scope` name.
+     * Every appearance entry in the shipped document, keyed by its full `key@scope` name, or by the
+     * bare key for the few values that serve every layout.
      *
      * Only keys in [FaceScopedPreferences.SCOPED_KEYS] are kept. The document is an ordinary
      * backup and carries behaviour settings and phone-only state as well, and a reset must not
@@ -60,9 +61,8 @@ object BundledAppearanceDefaults {
             val keys = prefs.keys()
             while (keys.hasNext()) {
                 val key = keys.next()
-                val separator = key.indexOf(FaceScopedPreferences.SCOPE_SEPARATOR)
-                if (separator <= 0) continue
-                if (key.substring(0, separator) !in FaceScopedPreferences.SCOPED_KEYS) continue
+                if (key.substringBefore(FaceScopedPreferences.SCOPE_SEPARATOR) !in
+                        FaceScopedPreferences.SCOPED_KEYS) continue
                 prefs.optJSONObject(key)?.let { entries[key] = it }
             }
             entries
@@ -87,10 +87,21 @@ object BundledAppearanceDefaults {
      * Returns false when the shipped document is unavailable, having still removed every key -
      * the caller then reports the same outcome it always did.
      */
-    fun restoreScope(context: Context, editor: SharedPreferences.Editor, scope: String): Boolean {
+    fun restoreScope(context: Context, editor: SharedPreferences.Editor, scope: String): Boolean =
+            restore(context, editor) { FaceScopedPreferences.scopedKey(it, scope) }
+
+    /** The same for the values without a scope, which every layout falls back on. */
+    fun restoreShared(context: Context, editor: SharedPreferences.Editor): Boolean =
+            restore(context, editor) { it }
+
+    private inline fun restore(
+            context: Context,
+            editor: SharedPreferences.Editor,
+            storedKey: (String) -> String
+    ): Boolean {
         val entries = scopedEntries(context)
         for (baseKey in FaceScopedPreferences.SCOPED_KEYS) {
-            val scopedKey = FaceScopedPreferences.scopedKey(baseKey, scope)
+            val scopedKey = storedKey(baseKey)
             val shipped = entries?.get(scopedKey)
             if (shipped == null) {
                 editor.remove(scopedKey)

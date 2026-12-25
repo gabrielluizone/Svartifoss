@@ -435,9 +435,6 @@ Nếu gặp tình trạng này, bạn có thể bật tùy chọn để tắt ho
     <string name="reset_all_faces_confirm_button">Đặt lại tất cả</string>
     <string name="reset_all_faces_done">Đã đặt lại tất cả mặt về mặc định</string>
     <string name="face_reset_migration_title">Cập nhật giao diện đồng hồ</string>
-    <string name="face_reset_migration_message">Bạn đã cập nhật từ phiên bản cũ nơi mọi mặt đồng hồ dùng chung một bộ cài đặt giao diện. Giờ mỗi mặt ghi nhớ cài đặt riêng, vì vậy cài đặt cũ có thể trông không khớp trên những mặt bạn chưa từng tùy chỉnh trực tiếp. Chúng tôi khuyên bạn đặt lại tất cả mặt về mặc định mới hoặc xóa dữ liệu ứng dụng để bắt đầu hoàn toàn mới.</string>
-    <string name="face_reset_migration_reset_button">Đặt lại mọi mặt</string>
-    <string name="face_reset_migration_clear_data_button">Xóa dữ liệu ứng dụng</string>
     <string name="setting_player_shading_color">Màu đổ bóng</string>
     <string name="setting_wear_shading_custom_color">Màu đổ bóng tùy chỉnh</string>
     <string-array name="wear_shading_color_mode_entries">

@@ -438,9 +438,6 @@ Pokud se s tím setkáváte, můžete touto možností dvojité stisknutí v amb
     <string name="reset_all_faces_confirm_button">Obnovit vše</string>
     <string name="reset_all_faces_done">Všechny ciferníky obnoveny na výchozí hodnoty</string>
     <string name="face_reset_migration_title">Aktualizujte vzhled hodinek</string>
-    <string name="face_reset_migration_message">Aktualizovali jste ze starší verze, ve které všechny ciferníky sdílely jednu sadu nastavení vzhledu. Každý ciferník si nyní pamatuje vlastní nastavení, takže stará nastavení mohou na cifernících, které jste přímo neupravovali, působit nesourodě. Doporučujeme obnovit všechny ciferníky na jejich nové výchozí hodnoty nebo vymazat data aplikace pro zcela čistý začátek.</string>
-    <string name="face_reset_migration_reset_button">Obnovit všechny ciferníky</string>
-    <string name="face_reset_migration_clear_data_button">Vymazat data aplikace</string>
     <string name="setting_player_shading_color">Barva stínování</string>
     <string name="setting_wear_shading_custom_color">Vlastní barva stínování</string>
     <string-array name="wear_shading_color_mode_entries">

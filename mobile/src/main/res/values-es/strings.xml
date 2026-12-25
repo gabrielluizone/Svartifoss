@@ -1567,9 +1567,6 @@
     <string name="wear_rotary_action_seek">Avanzar por la pista</string>
     <string name="wear_rotary_action_off">No hacer nada</string>
     <string name="face_reset_migration_title">Actualiza la apariencia de tu reloj</string>
-    <string name="face_reset_migration_message">Actualizaste desde una versión anterior en la que todas las caras del reloj compartían un mismo conjunto de ajustes de apariencia. Ahora cada cara recuerda los suyos propios, así que tus ajustes antiguos pueden verse desajustados en caras que nunca personalizaste directamente. Te recomendamos restablecer todas las caras a sus nuevos valores predeterminados, o borrar los datos de la app para empezar completamente de cero.</string>
-    <string name="face_reset_migration_reset_button">Restablecer todas las caras</string>
-    <string name="face_reset_migration_clear_data_button">Borrar datos de la app</string>
     <string name="quick_panel_link_summary">Toca dos veces el centro de la pantalla del reloj para abrirlo. Toca aquí para configurar sus cuatro espacios en Acciones.</string>
     <string name="setting_wear_center_long_press">Pulsación larga en centro</string>
     <string-array name="wear_center_long_press_entries">

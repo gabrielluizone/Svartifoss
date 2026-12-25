@@ -1567,9 +1567,6 @@
     <string name="wear_rotary_action_seek">Scorri il brano</string>
     <string name="wear_rotary_action_off">Non fare nulla</string>
     <string name="face_reset_migration_title">Aggiorna l\'aspetto dell\'orologio</string>
-    <string name="face_reset_migration_message">Hai aggiornato da una versione precedente in cui tutte le schermate dell\'orologio condividevano le stesse impostazioni di aspetto. Ora ogni schermata ricorda le proprie, quindi le vecchie impostazioni potrebbero non essere coerenti su schermate che non hai mai personalizzato direttamente. Ti consigliamo di ripristinare tutte le schermate ai nuovi valori predefiniti, oppure di cancellare i dati dell\'app per ripartire da zero.</string>
-    <string name="face_reset_migration_reset_button">Ripristina tutte le schermate</string>
-    <string name="face_reset_migration_clear_data_button">Cancella dati app</string>
     <string name="quick_panel_link_summary">Tocca due volte al centro dello schermo dell\'orologio per aprirlo. Tocca qui per configurare i suoi quattro slot in Azioni.</string>
     <string name="setting_wear_center_long_press">Pressione lunga al centro</string>
     <string name="wear_font_google_sans_flex">Google Sans Flex</string>
