@@ -19,6 +19,8 @@
 3. The drawings are in `tools/new-layouts/`, one file per layout, in dp of a 225 dp round screen. `tools/new-layouts/README.md` says how to render them. Port the numbers as they are. Section 6 adds what a drawing cannot say.
 4. Everything is named by symbol or file, never by line number. Where the tree disagrees with this file, the tree wins for facts and this file wins for intent. Write the difference in the report.
 5. Work in a worktree of your own. Other sessions edit the main checkout. A worktree needs `wearutils` (`git submodule update --init`) and links to the ignored files `local.properties`, `keystore.properties`, `release.keystore`, `mobile/google-services.json` and `youtube-api-key.properties`. Never print what is in them.
+6. A cloud session has none of those ignored files, and no phone or watch. Set it up as `.github/workflows/tests.yml` does: the submodule, JDK 21, the Android platforms, and `.github/ci/google-services.placeholder.json` copied to `mobile/google-services.json`. That placeholder is only for unit tests, so never hand out an app built with it. A cloud session can write the code, run the unit tests and render the drawings. Installing, measuring on the watch and the owner's look need the owner's computer: leave those parts of the gate marked as pending in the table, never as done.
+7. Until 5.0, app text goes only in `values/`, in English. There is no release in between and no change of `versionName`. A push needs the owner's permission each time.
 
 ## 1. What was approved
 
@@ -140,7 +142,7 @@ One step of the reading order has to skip them: an old shared album art style, f
 
 ### Stage 1. The base, and Basalt
 
-Start from a commit that contains the always-on work another session has open on `aod-gestures-like-glass`. It changes the files this stage needs (`MainActivity`, `FaceChrome`, `NowPlayingFace`, `WatchPreviewView`, `FaceGeometry`, `MiscPreferences`, `AodEditorModel`, `default_config.json` and their tests) and adds what the new layouts use: `ambientShowClock`, `AmbientGeometry` and its 6 dp margin.
+Start from a commit that contains the always-on work another session has open on `aod-gestures-like-glass`. To know whether it has arrived, search the tree for `AmbientGeometry`: if it is not there, stop and tell the owner. It changes the files this stage needs (`MainActivity`, `FaceChrome`, `NowPlayingFace`, `WatchPreviewView`, `FaceGeometry`, `MiscPreferences`, `AodEditorModel`, `default_config.json` and their tests) and adds what the new layouts use: `ambientShowClock`, `AmbientGeometry` and its 6 dp margin.
 
 It is the largest stage and has a natural middle. The first half ends with Basalt right on the phone, the second with it on the watch.
 
