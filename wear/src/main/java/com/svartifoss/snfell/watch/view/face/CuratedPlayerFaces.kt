@@ -2,10 +2,8 @@ package com.svartifoss.snfell.watch.view.face
 
 import com.svartifoss.snfell.watch.util.WatchMotion
 import com.svartifoss.snfell.watch.view.rememberDrawnProgress
-import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.basicMarquee
@@ -43,7 +41,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.blur
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
@@ -1618,16 +1615,6 @@ private fun InteractiveFocus(
 ) {
     var pressed by remember { mutableStateOf(false) }
     val scale by animateFloatAsState(if (pressed) .95f else 1f, label = "curatedPress")
-    // Expanding-ring flash mirroring Classic's center_tap_pulse: fires the moment a tap lands
-    // on the core so every curated face confirms the touch, not just the .95 press squeeze.
-    var pulseNonce by remember { mutableStateOf(0) }
-    val pulse = remember { Animatable(1f) }
-    LaunchedEffect(pulseNonce) {
-        if (pulseNonce > 0) {
-            pulse.snapTo(0f)
-            pulse.animateTo(1f, tween(300))
-        }
-    }
     val actionDescription = stringResource(
             if (state.playing) R.string.action_name_pause else R.string.action_name_play
     )
@@ -1677,16 +1664,6 @@ private fun InteractiveFocus(
                 Modifier.align(Alignment.Center)
                         .offset(y = touchOffsetY)
                         .size(CenterTouchSize.CURATED_DP.dp)
-                        .drawBehind {
-                            val fraction = pulse.value
-                            if (fraction < 1f) {
-                                drawCircle(
-                                        color = Color.White.copy(alpha = .9f * (1f - fraction)),
-                                        radius = size.minDimension / 2f * (.6f + .65f * fraction),
-                                        style = Stroke(2.dp.toPx())
-                                )
-                            }
-                        }
                         .semantics(mergeDescendants = true) {
                             contentDescription = actionDescription
                             role = Role.Button
@@ -1696,30 +1673,7 @@ private fun InteractiveFocus(
                             }
                         }
         ) {
-            CenterTouchTarget(state.centerTouchScale, Modifier.pointerInput(listener) {
-                detectTapGestures(
-                        onPress = {
-                            pressed = true
-                            try {
-                                tryAwaitRelease()
-                            } finally {
-                                pressed = false
-                            }
-                        },
-                        onTap = {
-                            pulseNonce++
-                            listener.onPlayPauseTap()
-                        },
-                        onDoubleTap = {
-                            pulseNonce++
-                            listener.onCenterDoubleTap()
-                        },
-                        onLongPress = {
-                            pulseNonce++
-                            listener.onCenterLongPress()
-                        }
-                )
-            })
+            CenterTouchTarget(state.centerTouchScale, listener, onPressed = { pressed = it })
         }
     }
 }

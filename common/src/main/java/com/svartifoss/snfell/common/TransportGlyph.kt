@@ -33,7 +33,9 @@ enum class TransportMark { PLAY, PAUSE }
  * theme and published theme looking exactly as it did, which is what makes it safe for the key to
  * exist on every face.
  *
- * Only the awake faces use this. AOD draws its own outline glyphs and is styled by `WEAR_AOD_*`.
+ * The awake faces use this, and so does the icon that answers a tap in the middle of the screen
+ * ([CenterTapFeedback]), which is what gives a face with no mark of its own something to choose. AOD
+ * draws its own outline glyphs and is styled by `WEAR_AOD_*`.
  */
 object TransportGlyphs {
 
@@ -41,20 +43,6 @@ object TransportGlyphs {
 
     /** The picker's values, in picker order: the face's own first, then each style. */
     val CHOICES: List<String> = listOf(FOLLOW) + TransportGlyph.entries.map { it.preferenceValue }
-
-    /**
-     * The faces that draw a play/pause mark of their own while awake, and so have something for
-     * the two preferences to change: the curated transport faces, Expressive and Material, and
-     * Frame and Ribbon, whose tap confirmation shows the mark that the tap produced.
-     *
-     * Classic and Matejdro are absent on purpose: their centre control is the *action's* icon,
-     * chosen in the button configuration, which is not a play or pause mark that follows the
-     * player's state. Every other face draws no transport mark at all - offering the rows there
-     * would be offering pickers that provably change nothing.
-     */
-    val FACES: Set<String> = setOf(
-            "expressive", "material", "vinyl", "poster", "studio", "halo", "aurora", "eclipse",
-            "spectrum", "frame", "ribbon") + TransportRow.faces
 
     /** What [face] draws for [mark] when nothing has been chosen. */
     fun designed(mark: TransportMark, face: String): TransportGlyph =

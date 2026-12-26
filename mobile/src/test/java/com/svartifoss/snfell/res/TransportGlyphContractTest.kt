@@ -1,5 +1,6 @@
 package com.svartifoss.snfell.res
 
+import com.svartifoss.snfell.common.ThemeAppearance
 import com.svartifoss.snfell.common.TransportGlyph
 import com.svartifoss.snfell.common.TransportGlyphs
 import com.svartifoss.snfell.common.TransportMark
@@ -122,29 +123,26 @@ class TransportGlyphContractTest {
 
     // ---- where they apply ----
 
+    /** Every face shows them: a tap in the middle is answered with one, whatever the face draws. */
     @Test
-    fun theRowsAreOfferedExactlyWhereAFaceDrawsAMark() {
-        assertEquals(TransportGlyphs.FACES, PlayerEditorModel.TRANSPORT_GLYPH_FACES)
-        assertTrue("every such face also draws icon glyphs of its own",
-                PlayerEditorModel.CONTROL_STYLE_FACES.containsAll(TransportGlyphs.FACES))
+    fun theRowsAreOfferedOnEveryFace() {
         val specs = PlayerEditorModel.specs.filter { it.key in keys }
         assertEquals(keys.toSet(), specs.map { it.key }.toSet())
         assertTrue(specs.all { it.slot == com.svartifoss.snfell.view.watchface.PlayerSlot.CONTROLS })
+        ThemeAppearance.ALLOWED_BASE_FACES.forEach { face ->
+            assertTrue(face, specs.all { PlayerEditorModel.appliesToFace(it.control, face) })
+        }
     }
 
     // ---- the community-theme contract ----
 
     @Test
-    fun theThemeContractKnowsTheKeysTheirValuesAndTheirFaces() {
+    fun theThemeContractKnowsTheKeysAndTheirValues() {
         val asset = JSONObject(text("common/src/main/assets/community-theme-constraints.json"))
         val values = asset.getJSONObject("valueSets").getJSONArray("transportGlyph")
         assertEquals(TransportGlyphs.CHOICES, (0 until values.length()).map { values.getString(it) })
-        val overrides = asset.getJSONObject("originalityApplicableFaces").getJSONObject("overrides")
         keys.forEach { key ->
             assertEquals("transportGlyph", asset.getJSONObject("settings").getJSONObject(key).getString("valueSet"))
-            val faces = overrides.getJSONArray(key)
-            assertEquals("$key counts toward originality only on faces that draw the mark",
-                    TransportGlyphs.FACES, (0 until faces.length()).map { faces.getString(it) }.toSet())
         }
     }
 }

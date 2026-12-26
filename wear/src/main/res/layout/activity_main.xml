@@ -222,19 +222,6 @@
             android:focusable="true"
             tools:ignore="KeyboardInaccessibleWidget" />
 
-        <!-- Instant "tap registered" pulse for center_tap_zone. The single-tap action itself
-             only fires after the double-tap timeout (~300ms, to disambiguate from a double
-             tap), which used to make play/pause feel dead for that beat - this ring flashes on
-             the initial touch-down instead, before either gesture is decided. Not clickable, so
-             touches pass straight through it. -->
-        <View
-            android:id="@+id/center_tap_pulse"
-            android:layout_width="52dp"
-            android:layout_height="52dp"
-            android:layout_gravity="center"
-            android:alpha="0"
-            android:background="@drawable/center_tap_pulse" />
-
         <!-- Idle ("nothing playing") state. Deliberately ordered after center_tap_zone, unlike
              every other classic-face view: the resume button below is a real touch target, and
              behind the gesture layers it could never receive a tap. The rest of the group stays
@@ -308,8 +295,9 @@
              curated face's opaque backdrop and is invisible whenever one of them is showing.
              MainActivity.onTouchDown/onTouchUp (FourWayTouchLayout.UserActionListener) drives
              this drawable in lockstep, but only while a Compose face is active - Classic already
-             has a visible ripple and does not need a second one drawn on top. Not clickable, so
-             touches pass straight through it, same as center_tap_pulse. -->
+             has a visible ripple and does not need a second one drawn on top. The answer to a tap
+             in the middle is drawn here too, on every face. Not clickable, so touches pass
+             straight through it. -->
         <ImageView
             android:id="@+id/compose_tap_pulse"
             android:layout_width="match_parent"

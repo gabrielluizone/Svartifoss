@@ -13,7 +13,6 @@ import androidx.compose.foundation.basicMarquee
 import androidx.compose.foundation.border
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.gestures.detectDragGestures
-import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
@@ -990,18 +989,7 @@ private fun CookiePlayButton(
                     playIcon = state.playIconRes(),
                     pauseIcon = state.pauseIconRes()
             )
-            CenterTouchTarget(state.centerTouchScale, Modifier.pointerInput(listener) {
-                detectTapGestures(
-                        onPress = {
-                            pressed = true
-                            tryAwaitRelease()
-                            pressed = false
-                        },
-                        onTap = { listener.onPlayPauseTap() },
-                        onDoubleTap = { listener.onCenterDoubleTap() },
-                        onLongPress = { listener.onCenterLongPress() }
-                )
-            })
+            CenterTouchTarget(state.centerTouchScale, listener, onPressed = { pressed = it })
         }
     }
 }

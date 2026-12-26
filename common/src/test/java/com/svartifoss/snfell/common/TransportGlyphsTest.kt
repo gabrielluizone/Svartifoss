@@ -2,7 +2,6 @@ package com.svartifoss.snfell.common
 
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotEquals
-import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class TransportGlyphsTest {
@@ -26,7 +25,7 @@ class TransportGlyphsTest {
     /** Follow is "what the face was designed with", which is not the same glyph on every face. */
     @Test
     fun `follow keeps the glyph each face was designed with`() {
-        TransportGlyphs.FACES.forEach { face ->
+        ThemeAppearance.ALLOWED_BASE_FACES.forEach { face ->
             assertEquals(TransportGlyph.D, TransportGlyphs.resolve(TransportMark.PLAY, "follow", face))
         }
         assertEquals(TransportGlyph.D, TransportGlyphs.resolve(TransportMark.PAUSE, "follow", "material"))
@@ -55,13 +54,5 @@ class TransportGlyphsTest {
         assertNotEquals(
                 TransportGlyphs.drawable(TransportMark.PLAY, TransportGlyph.A),
                 TransportGlyphs.drawable(TransportMark.PAUSE, TransportGlyph.A))
-    }
-
-    @Test
-    fun `the faces that draw a transport mark are registered faces`() {
-        assertTrue(ThemeAppearance.ALLOWED_BASE_FACES.containsAll(TransportGlyphs.FACES))
-        // Classic's centre control is the action's own icon, not a mark that follows the player.
-        assertTrue("classic" !in TransportGlyphs.FACES)
-        assertTrue("matejdro" !in TransportGlyphs.FACES)
     }
 }

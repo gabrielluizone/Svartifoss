@@ -74,16 +74,7 @@ fun RibbonFace(state: NowPlayingFaceState, listener: NowPlayingFaceListener) {
         RibbonProgress(state, screen)
         RibbonMetadata(state, screen)
 
-        // Last, not first: the hero cover is opaque and sits exactly where the confirmation is
-        // drawn, so a region placed underneath it flashed into the back of the artwork and a tap
-        // that worked looked identical to one that missed. Nothing in this composition is
-        // clickable, so there is nothing above for the region to swallow.
-        CenterGestureRegion(
-                listener,
-                touchScale = state.centerTouchScale,
-                size = screen * .58f,
-                pulseSize = screen * .38f,
-                state = state)
+        CenterGestureRegion(listener, touchScale = state.centerTouchScale, size = screen * .58f)
 
         FaceClock(
                 visible = state.showClock,

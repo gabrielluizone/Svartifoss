@@ -100,7 +100,7 @@
       "wear_chat_show_cover": ["chat"],
       "wear_metadata_cover_shape": ["metadata"],
       "wear_metadata_show_cover": ["metadata"],
-      "wear_classic_icons_visible": ["classic", "vinyl", "poster", "studio", "halo", "aurora", "eclipse", "spectrum", "immersive", "carousel", "chat", "split", "note", "verse", "metadata", "artist", "matejdro", "now_playing", "kitkat"],
+      "wear_classic_icons_visible": ["classic", "vinyl", "poster", "studio", "halo", "aurora", "eclipse", "spectrum", "immersive", "carousel", "chat", "split", "note", "verse", "metadata", "matejdro", "now_playing", "kitkat"],
       "wear_dynamic_accent": [],
       "wear_expressive_seek_mode": ["expressive"],
       "wear_internal_progress_visible": ["vinyl", "poster", "studio", "halo", "aurora", "eclipse", "spectrum", "verse", "now_playing", "kitkat"],
@@ -113,8 +113,6 @@
       "wear_player_shading_intensity": [],
       "wear_progress_desaturated": [],
       "wear_quadrant_tap_flash": ["classic"],
-      "wear_play_icon": ["expressive", "vinyl", "poster", "studio", "halo", "aurora", "eclipse", "spectrum", "material", "ribbon", "frame", "now_playing", "kitkat"],
-      "wear_pause_icon": ["expressive", "vinyl", "poster", "studio", "halo", "aurora", "eclipse", "spectrum", "material", "ribbon", "frame", "now_playing", "kitkat"],
       "wear_split_panel": ["split"]
     }
   },

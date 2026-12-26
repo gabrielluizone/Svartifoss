@@ -10,12 +10,9 @@ import android.view.animation.AccelerateDecelerateInterpolator
 import androidx.core.graphics.ColorUtils
 
 /**
- * Tap feedback for [FourWayTouchLayout]: a soft ring (faint fill + brighter outline) that
- * expands and fades at the touch point - a deliberate replica of the center tap-zone's pulse
- * (center_tap_pulse.xml animated by MainActivity.pulseCenterTapFeedback), so a quadrant tap and
- * a center tap read as the same visual language. Differences are intentional: it appears at the
- * finger (not screen center), uses the live [accentColor] extracted from the album art instead
- * of fixed white, and runs a bit larger/slower so it stays perceptible in peripheral vision.
+ * Tap feedback for the whole player: a soft ring (faint fill + brighter outline) that expands and
+ * fades, in the live [accentColor] extracted from the album art. A tap on one of the four sides
+ * shows it at the finger, and a tap in the middle at the centre of the screen.
  *
  * Replaces two earlier attempts (a Material ripple clipped to the quadrant's triangle, then a
  * flash+ring "shockwave") that both read as either dated or jarring - the triangle clipping in
@@ -63,8 +60,8 @@ class TapPulseDrawable(accentColor: Int) : Drawable() {
     private var radiusPx = BASE_RADIUS_DP * density
     private var peakAlpha = PEAK_ALPHA
 
-    /** Starts (or restarts) the pulse at [x], [y] - called on touch-down. Like the center
-     *  pulse, it always plays its full fixed timeline regardless of when the finger lifts.
+    /** Starts (or restarts) the pulse at [x], [y] - called on touch-down. It always plays its full
+     *  fixed timeline regardless of when the finger lifts.
      *  [boosted] plays a bigger, brighter, longer pulse - used on faces with no persistent
      *  quadrant icon to flash, so the ripple alone has to carry that confirmation. */
     fun press(x: Float, y: Float, boosted: Boolean = false) {
@@ -115,13 +112,21 @@ class TapPulseDrawable(accentColor: Int) : Drawable() {
         }
     }
 
+    /** [revealIcon] at a place of its own, for a tap that is not drawn at the finger. */
+    fun revealIconAt(x: Float, y: Float, icon: Drawable) {
+        centerX = x
+        centerY = y
+        placed = true
+        revealIcon(icon)
+    }
+
     /** No-op - the pulse is one self-contained timeline (see [press]). Kept so callers reacting
      *  to touch-up don't need to special-case this drawable. */
     fun release() = Unit
 
     override fun draw(canvas: Canvas) {
-        // Same envelope as the center pulse: alpha 0.9 -> 0 across the whole run while the ring
-        // scales up, so it's brightest at the moment of impact and dissolves as it grows.
+        // Alpha 0.9 -> 0 across the whole run while the ring scales up, so it's brightest at the
+        // moment of impact and dissolves as it grows.
         val alpha = (1f - progress) * peakAlpha
         if (alpha <= 0.01f) {
             // The ring is done, but the glyph outlives it: it starts when the action fires, which
@@ -145,8 +150,7 @@ class TapPulseDrawable(accentColor: Int) : Drawable() {
      *
      * The ground is not decoration: these icons are monochrome templates, the thing behind them is
      * whatever the album cover happens to be, and a white glyph on a pale sleeve is invisible
-     * exactly when the user most needs to read it. The same reasoning the centre-tap confirmation
-     * already carries its own backing for.
+     * exactly when the user most needs to read it.
      */
     private fun drawIcon(canvas: Canvas) {
         val glyph = icon ?: return
@@ -181,8 +185,8 @@ class TapPulseDrawable(accentColor: Int) : Drawable() {
         }.coerceIn(0f, 1f)
     }
 
-    /** The outline pops brighter than the fill (mirroring the white-on-translucent look of
-     *  center_tap_pulse.xml) - raising lightness keeps that contrast even for dark accents. */
+    /** The outline pops brighter than the fill - raising lightness keeps that contrast even for
+     *  dark accents. */
     private fun lightenForStroke(color: Int): Int {
         val hsl = FloatArray(3)
         ColorUtils.colorToHSL(color, hsl)
@@ -202,9 +206,8 @@ class TapPulseDrawable(accentColor: Int) : Drawable() {
     }
 
     companion object {
-        // Center pulse is 52dp scaling 0.6->1.25 over 300ms; this runs a touch larger and slower
-        // on purpose - a quadrant tap lands in peripheral vision, where the center pulse's exact
-        // parameters were reported as too quick to even notice.
+        // Large and slow on purpose: a tap on a side lands in peripheral vision, where a 52dp ring
+        // that lasted 300ms was reported as too quick to even notice.
         private const val DURATION_MS = 420L
         private const val BASE_RADIUS_DP = 30f
         private const val START_SCALE = 0.65f

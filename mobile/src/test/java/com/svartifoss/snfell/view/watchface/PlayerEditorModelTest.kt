@@ -288,15 +288,11 @@ class PlayerEditorModelTest {
         ).forEach {
             assertTrue(it, PlayerEditorModel.appliesToFace(PlayerControl.SCREEN_THEME, it))
         }
-        // Frame and Ribbon draw no persistent icon, but both pass state into CenterGestureRegion,
-        // so the transient tap-confirmation glyph still honours the setting.
-        listOf("frame", "ribbon").forEach {
-            assertTrue(it, PlayerEditorModel.appliesToFace(PlayerControl.SCREEN_THEME, it))
-        }
-        // No icon-based transport at all, or CenterGestureRegion called without state: the
-        // picker would change nothing.
+        // No icon-based transport at all: the picker would change nothing. The icon that answers a
+        // tap is the host's and has a switch of its own.
         listOf(
-                "immersive", "depth", "carousel", "chat", "split", "note", "verse", "metadata"
+                "immersive", "depth", "carousel", "chat", "split", "note", "verse", "metadata",
+                "artist", "frame", "ribbon"
         ).forEach {
             assertFalse(it, PlayerEditorModel.appliesToFace(PlayerControl.SCREEN_THEME, it))
         }
@@ -378,7 +374,10 @@ class PlayerEditorModelTest {
             "split" to "draws no playback control",
             "note" to "draws no playback control",
             "verse" to "draws no playback control",
-            "metadata" to "draws no playback control")
+            "metadata" to "draws no playback control",
+            "artist" to "draws no playback control",
+            "frame" to "draws no playback control",
+            "ribbon" to "draws no playback control")
 
     @Test
     fun `the player controls switch is offered exactly where it hides something`() {

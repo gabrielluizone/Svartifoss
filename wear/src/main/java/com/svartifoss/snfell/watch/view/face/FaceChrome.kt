@@ -53,6 +53,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -128,7 +129,6 @@ import com.svartifoss.snfell.watch.view.compose.trackMarquee
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.wrapContentSize
-import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.runtime.LaunchedEffect
 import kotlin.math.abs
@@ -2782,147 +2782,25 @@ internal fun AmbientSourceIconGlyph(state: NowPlayingFaceState, size: Dp, tint: 
 }
 
 /**
- * Invisible centre region carrying the shared tap / double-tap / long-press contract.
- *
- * Most Compose faces hang those gestures off their own central play control, which works because
- * they have one. A face whose composition puts something else in the middle - Chat's voice bubble,
- * Split's cover/panel seam - has no such control, and wiring nothing leaves it with **no working
- * centre at all**: the host's `center_tap_zone` View is `GONE` for every Compose face, so nothing
- * underneath picks the gestures up. That is exactly how centre play/pause and the long-press face
- * picker came to do nothing on the first version of Chat.
+ * Invisible centre region carrying the shared tap / double-tap / long-press contract, for a face
+ * whose composition puts something other than a play control in the middle - Chat's voice bubble,
+ * Split's cover/panel seam.
  *
  * Generous on purpose. A small hit area for "long press to change the face" is the difference
- * between a gesture people find and one they never do.
+ * between a gesture people find and one they never do. How much of [size] takes the touches is the
+ * user's own [touchScale].
  *
- * Place it *before* the face's own content so interactive controls layered above still take their
- * own taps, and keep the content itself non-clickable unless it genuinely needs to be - anything
- * clickable over this region swallows the centre gestures.
- *
- * The one exception is a face whose composition is entirely **opaque** over the centre - Frame's
- * card, Ribbon's cover rail. Nothing there takes its own taps, and drawing the region first buries
- * its own confirmation underneath the artwork: the tap works, and looks exactly like a tap that
- * missed. Those faces place it last instead, and pass [state] so the confirmation is the play/pause
- * glyph itself rather than a ring the composition would have swallowed anyway.
+ * It draws nothing. The host answers the tap above the whole face, so it makes no difference to the
+ * answer whether the region goes under the content or over it. Place it *before* any control that
+ * takes its own taps, and keep the content itself non-clickable unless it genuinely needs to be -
+ * anything clickable over this region swallows the centre gestures.
  */
 @Composable
-internal fun CenterGestureRegion(
-        listener: NowPlayingFaceListener,
-        touchScale: Float,
-        size: Dp,
-        /** Radius the confirmation ring expands to. Defaults to the region itself; pass a smaller
-         *  value when the region is much larger than the thing the user thinks they tapped. */
-        pulseSize: Dp = size,
-        /**
-         * When non-null, a centre *tap* also flashes the play/pause glyph for the state the tap is
-         * entering - the confirmation a face with a visible transport control gets for free from
-         * that control changing shape. Only the tap: a double tap opens the quick panel and a long
-         * press the face picker, and neither is a playback command.
-         */
-        state: NowPlayingFaceState? = null
-) {
-    // The same expanding-ring flash the curated faces draw around their play control, and Classic
-    // draws in center_tap_pulse. Without it a centre tap on a face with no visible button gives no
-    // feedback at all: the artwork does not move, so a tap that worked and one that missed look
-    // identical until playback happens to change.
-    var pulseNonce by remember { mutableStateOf(0) }
-    val pulse = remember { Animatable(1f) }
-    LaunchedEffect(pulseNonce) {
-        if (pulseNonce > 0) {
-            pulse.snapTo(0f)
-            pulse.animateTo(1f, tween(300))
-        }
-    }
-    // The glyph rides its own nonce rather than the ring's: every gesture confirms with the ring,
-    // but only a tap is a playback command, and flashing "pause" while the queue opens would be
-    // reporting something that did not happen.
-    var tapNonce by remember { mutableStateOf(0) }
-    var enteringPlay by remember { mutableStateOf(false) }
-    val glyph = remember { Animatable(0f) }
-    LaunchedEffect(tapNonce) {
-        if (tapNonce > 0) {
-            glyph.snapTo(1f)
-            glyph.animateTo(0f, tween(GLYPH_FLASH_FADE_MS, delayMillis = GLYPH_FLASH_HOLD_MS))
-        }
-    }
-    Box(
-            modifier = Modifier
-                    .fillMaxSize()
-                    .wrapContentSize(Alignment.Center)
-                    .size(size)
-                    .drawBehind {
-                        val fraction = pulse.value
-                        if (fraction < 1f) {
-                            val target = pulseSize.toPx() / 2f
-                            drawCircle(
-                                    color = Color.White.copy(alpha = .55f * (1f - fraction)),
-                                    radius = target * (.45f + .55f * fraction),
-                                    style = Stroke(2.dp.toPx())
-                            )
-                        }
-                    },
-            contentAlignment = Alignment.Center
-    ) {
-        // Honours the same visibility contract as every other control: the "hidden" screen theme
-        // keeps hit targets alive and draws no icons, and this is an icon.
-        if (state != null && state.showControls && glyph.value > 0f) {
-            val diameter = pulseSize * GLYPH_FLASH_DIAMETER_FRACTION
-            Box(
-                    modifier = Modifier
-                            .size(diameter)
-                            .graphicsLayer {
-                                alpha = glyph.value
-                                // Settles rather than pops: full size the instant it appears would
-                                // read as an element of the face flickering, not as an answer.
-                                val scale = 1f - .12f * glyph.value
-                                scaleX = scale
-                                scaleY = scale
-                            }
-                            .clip(androidx.compose.foundation.shape.CircleShape)
-                            // A cover can be any colour, so the glyph carries its own ground
-                            // instead of trusting whatever the composition put behind it.
-                            .background(Color.Black.copy(alpha = .38f)),
-                    contentAlignment = Alignment.Center
-            ) {
-                Icon(
-                        painter = painterResource(
-                                if (enteringPlay) state.playIconRes() else state.pauseIconRes()),
-                        contentDescription = null,
-                        tint = Color.White.copy(alpha = state.screenTheme.tokens.iconAlpha),
-                        modifier = Modifier.size(diameter * .5f)
-                )
-            }
-        }
-        CenterTouchTarget(touchScale, Modifier.pointerInput(listener) {
-            detectTapGestures(
-                    onTap = {
-                        pulseNonce++
-                        // The state being *entered*, sampled before the command goes
-                        // out: the phone's answer is a Bluetooth round trip away, and a
-                        // confirmation that waits for it is not a confirmation.
-                        enteringPlay = state?.playing != true
-                        tapNonce++
-                        listener.onPlayPauseTap()
-                    },
-                    onDoubleTap = {
-                        pulseNonce++
-                        listener.onCenterDoubleTap()
-                    },
-                    onLongPress = {
-                        pulseNonce++
-                        listener.onCenterLongPress()
-                    }
-            )
-        })
+internal fun CenterGestureRegion(listener: NowPlayingFaceListener, touchScale: Float, size: Dp) {
+    Box(Modifier.fillMaxSize().wrapContentSize(Alignment.Center).size(size)) {
+        CenterTouchTarget(touchScale, listener)
     }
 }
-
-/** How long the play/pause confirmation holds at full strength before fading, and how long the
- *  fade itself takes. Long enough to register on a wrist glance, short enough that it is gone
- *  before anyone reads it as part of the face. */
-private const val GLYPH_FLASH_HOLD_MS = 220
-private const val GLYPH_FLASH_FADE_MS = 320
-/** Sized against the ring's own radius so the two confirmations read as one gesture. */
-private const val GLYPH_FLASH_DIAMETER_FRACTION = .46f
 
 /**
  * A blurred copy of a cover, made once per cover and radius.
@@ -3243,12 +3121,16 @@ private fun <T> rememberTrackTextSlide(text: T, enabled: Boolean): TrackTextSlid
 }
 
 /**
- * Preserve each face's own press animation inside its button. The host's centerTapZone
- * receives the rest of the same screen-centred circle, below all explicit controls.
+ * The part of the centre circle that a face's own control takes, with the three gestures every face
+ * answers there. [onPressed] is for a control that moves while the finger is on it. The host's
+ * centerTapZone receives the rest of the same screen-centred circle, below all explicit controls.
  * The outer clip keeps the animated button from intercepting its neighbours.
  */
 @Composable
-internal fun BoxScope.CenterTouchTarget(scale: Float, gestures: Modifier) {
+internal fun BoxScope.CenterTouchTarget(
+        scale: Float, listener: NowPlayingFaceListener, onPressed: (Boolean) -> Unit = {}
+) {
+    val press by rememberUpdatedState(onPressed)
     var bounds by remember { mutableStateOf(androidx.compose.ui.geometry.Rect.Zero) }
     val configuration = androidx.compose.ui.platform.LocalViewConfiguration.current
     val exact = remember(configuration) {
@@ -3272,7 +3154,21 @@ internal fun BoxScope.CenterTouchTarget(scale: Float, gestures: Modifier) {
                 translationY = bounds.center.y - size.height / 2
                 shape = CircleShape
                 clip = true
-            }.then(gestures))
+            }.pointerInput(listener) {
+                detectTapGestures(
+                        onPress = {
+                            listener.onCenterTouchDown()
+                            press(true)
+                            try {
+                                tryAwaitRelease()
+                            } finally {
+                                press(false)
+                            }
+                        },
+                        onTap = { listener.onPlayPauseTap() },
+                        onDoubleTap = { listener.onCenterDoubleTap() },
+                        onLongPress = { listener.onCenterLongPress() })
+            })
         }
     }
 }

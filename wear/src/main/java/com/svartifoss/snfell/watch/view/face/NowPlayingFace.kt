@@ -765,6 +765,10 @@ data class NowPlayingFaceState(
 /** Events a face raises back to the host. Implemented by MainActivity, which routes them into
  *  the same pipelines the classic face uses (haptics, optimistic state, Data Layer sends). */
 interface NowPlayingFaceListener {
+    /** The finger landed on the central control. The host draws the answer, above the face - see
+     *  [com.svartifoss.snfell.common.CenterTapFeedback] - so a face draws none of its own. */
+    fun onCenterTouchDown()
+
     /** Single tap on the central play/pause control. */
     fun onPlayPauseTap()
 

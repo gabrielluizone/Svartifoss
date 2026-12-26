@@ -103,9 +103,7 @@ fun ArtistFace(state: NowPlayingFaceState, listener: NowPlayingFaceListener) {
         CenterGestureRegion(
                 listener = listener,
                 touchScale = state.centerTouchScale,
-                size = screen * FaceGeometry.Artist.CENTER_REGION_FRACTION,
-                pulseSize = screen * FaceGeometry.Artist.CENTER_PULSE_FRACTION,
-                state = state)
+                size = screen * FaceGeometry.Artist.CENTER_REGION_FRACTION)
 
         if (state.showTitle || state.showArtist || state.showTrackTime) {
             ArtistTextBlock(state, screen)

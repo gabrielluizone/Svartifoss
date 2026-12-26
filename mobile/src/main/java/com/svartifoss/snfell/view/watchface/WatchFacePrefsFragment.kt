@@ -5685,11 +5685,6 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
         // Restyles a face's own icon glyphs only - see PlayerEditorModel.CONTROL_STYLE_FACES.
         findPreference<Preference>(MiscPreferences.WEAR_SCREEN_THEME.key)?.isVisible =
                 face in PlayerEditorModel.CONTROL_STYLE_FACES
-        // The marks only exist on the faces that draw a play/pause of their own - see
-        // PlayerEditorModel.TRANSPORT_GLYPH_FACES.
-        listOf(MiscPreferences.WEAR_PLAY_ICON.key, MiscPreferences.WEAR_PAUSE_ICON.key).forEach {
-            findPreference<Preference>(it)?.isVisible = face in PlayerEditorModel.TRANSPORT_GLYPH_FACES
-        }
         // Same rule, same reason: the card silhouette is Carousel's own cover rail. It sat in the
         // Player category unconditioned, so every other layout offered a picker that changed
         // nothing - which reads as a broken setting rather than an inapplicable one.

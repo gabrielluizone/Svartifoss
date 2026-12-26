@@ -111,11 +111,11 @@ class WatchSearchTargetResolverTest {
     @Test
     fun `the tap confirmation is reachable from every face`() {
         for (face in listOf("classic", "expressive", "material", "chat", "note", "artist")) {
-            val target = resolve(
-                    key = "wear_quadrant_tap_flash",
-                    strings = mapOf("wear_screen_face" to face))
-            assertEquals("wear_quadrant_tap_flash", target.key)
-            assertFalse("$face must not be redirected away from it", target.redirected)
+            for (key in listOf("wear_quadrant_tap_flash", "wear_play_icon", "wear_pause_icon")) {
+                val target = resolve(key = key, strings = mapOf("wear_screen_face" to face))
+                assertEquals(key, target.key)
+                assertFalse("$face must not be redirected away from $key", target.redirected)
+            }
         }
     }
 
@@ -128,6 +128,7 @@ class WatchSearchTargetResolverTest {
                 "wear_split_panel" to "classic",
                 "wear_classic_icons_visible" to "material",
                 "wear_classic_icons_visible" to "note",
+                "wear_classic_icons_visible" to "frame",
                 "wear_internal_progress_visible" to "classic",
                 // Two rows, two allow-lists: a face that offers one of them must not send a
                 // search for the *other* to the same place, so both directions are pinned.

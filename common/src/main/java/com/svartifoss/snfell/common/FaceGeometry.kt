@@ -439,7 +439,6 @@ object FaceGeometry {
          * buttons occupy and of the four edges the gestures need.
          */
         const val CENTER_REGION_FRACTION = 0.58f
-        const val CENTER_PULSE_FRACTION = 0.38f
 
         /** The mark in front of the name. Sized to the cap height of [NAME_SP] rather than to the
          *  line box, so it reads as part of the name rather than as a button beside it. */
@@ -521,7 +520,6 @@ object FaceGeometry {
          * interactive content needs.
          */
         const val CENTER_REGION_FRACTION = .52f
-        const val CENTER_PULSE_FRACTION = .34f
 
         /**
          * Line ceiling for the `Artist: Title` sentence.
@@ -644,7 +642,6 @@ object FaceGeometry {
          * supported screen size.
          */
         const val CENTER_REGION_FRACTION = .40f
-        const val CENTER_PULSE_FRACTION = .30f
 
         /** The chip keeps the same margin from the card's top edge that it keeps from its side. */
         const val ART_TOP_FRACTION = CARD_TOP_FRACTION + CONTENT_INSET_FRACTION

@@ -151,10 +151,8 @@ fun VerseFace(state: NowPlayingFaceState, listener: NowPlayingFaceListener) {
                 fontFamily = state.clockFont,
                 typography = state.clockTypography)
 
-        // No central control to hang gestures on, so the whole middle of the screen is the target -
-        // the host's own centre tap zone is GONE for every Compose face, so a face that wires
-        // nothing here has no working play/pause at all.
-        CenterGestureRegion(listener = listener, touchScale = state.centerTouchScale, size = screen * 0.52f, pulseSize = screen * 0.34f)
+        // No central control to hang gestures on, so the whole middle of the screen is the target.
+        CenterGestureRegion(listener, touchScale = state.centerTouchScale, size = screen * .52f)
     }
 }
 

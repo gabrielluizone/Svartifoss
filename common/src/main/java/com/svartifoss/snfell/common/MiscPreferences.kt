@@ -673,12 +673,14 @@ object MiscPreferences {
      *  independent appearance settings. */
     val WEAR_SCREEN_THEME: PreferenceDefinition<String> = SimplePreferenceDefinition("wear_screen_theme", "default")
 
-    /** When a corner zone's single tap fires its action, shows that action's own icon inside the
-     *  tap ripple, at the fingertip, on every face and whether or not the corner icons are drawn
-     *  (see `MainActivity.revealQuadrantActionIcon`). A double tap or a long press runs a
-     *  different action and does not use it. On Compose faces it also makes the ripple bigger,
-     *  brighter and longer-lived, to leave room for the glyph. Independent of the scale-bounce
-     *  pulse, which keeps running unconditionally regardless of this toggle.
+    /** When a single tap fires its action, shows that action's own icon inside the tap ripple, on
+     *  every face and whether or not the corner icons are drawn: at the fingertip for the four
+     *  sides (see `MainActivity.revealQuadrantActionIcon`), and in the centre of the screen for the
+     *  middle, where the icon is play or pause unless another action is assigned to it (see
+     *  [CenterTapFeedback]). A double tap or a long press runs a different action and does not use
+     *  it. It also makes the ripple bigger, brighter and longer-lived, to leave room for the glyph.
+     *  Independent of the scale-bounce pulse, which keeps running unconditionally regardless of
+     *  this toggle.
      *
      *  On by default: it is the only thing that says which action just ran on a face with its
      *  corner icons hidden, which is every Compose face, and the person who lacks it is the one
@@ -1213,10 +1215,10 @@ object MiscPreferences {
                     SeekMarkerVisibility.DURING_SEEK.preferenceValue)
 
     /**
-     * The drawing of the play mark and of the pause mark on the faces that draw one - see
-     * [TransportGlyphs]. `"follow"` keeps the glyph each face was designed with, `"a"`..`"e"` pick
-     * one of the five styles. Two keys rather than one pair so a face can mix, say, rounded play
-     * with an outlined pause.
+     * The drawing of the play mark and of the pause mark, on the faces that draw one and in the
+     * answer to a tap in the middle of the screen - see [TransportGlyphs]. `"follow"` keeps the
+     * glyph each face was designed with, `"a"`..`"e"` pick one of the five styles. Two keys rather
+     * than one pair so a face can mix, say, rounded play with an outlined pause.
      */
     val WEAR_PLAY_ICON: PreferenceDefinition<String> =
             SimplePreferenceDefinition("wear_play_icon", TransportGlyphs.FOLLOW)

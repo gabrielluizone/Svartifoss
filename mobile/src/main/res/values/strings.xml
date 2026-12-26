@@ -863,7 +863,7 @@
     <string name="setting_wear_player_controls_visible">Show player controls</string>
     <string name="setting_wear_player_controls_visible_description">Show or hide built-in buttons in Classic, Poster, Studio and other configurable layouts without disabling their touch targets</string>
     <string name="setting_wear_quadrant_tap_flash">Flash icon on tap</string>
-    <string name="setting_wear_quadrant_tap_flash_description">When a corner zone\'s action fires, show that action\'s icon inside the tap ripple, right where you touched - so you can turn the corner icons off to keep the cover art clean and still see which action just ran.</string>
+    <string name="setting_wear_quadrant_tap_flash_description">Show what a tap did, inside its ripple: the icon of that side\'s action, or play and pause in the middle. You can hide the side icons to keep the cover clean and still see what ran. Layouts with a play button in the middle change that button instead.</string>
     <string name="setting_wear_internal_progress_visible">Layout progress indicator</string>
     <string name="setting_wear_internal_progress_visible_description">Show the extra progress indicator designed into this layout. The Expressive and Material play-button rings are part of their controls and stay available.</string>
     <string name="setting_wear_edge_progress_visible">Show edge progress arc</string>

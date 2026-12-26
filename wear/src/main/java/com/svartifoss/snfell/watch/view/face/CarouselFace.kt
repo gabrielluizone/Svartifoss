@@ -8,7 +8,6 @@ import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
-import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -35,7 +34,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.painter.BitmapPainter
-import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -278,12 +276,7 @@ private fun CarouselFrameContent(
                     drawRect(Color(state.accentColor).copy(alpha = .18f))
                 })
             }
-            CenterTouchTarget(state.centerTouchScale, Modifier.pointerInput(listener) {
-                detectTapGestures(
-                        onTap = { listener.onPlayPauseTap() },
-                        onDoubleTap = { listener.onCenterDoubleTap() },
-                        onLongPress = { listener.onCenterLongPress() })
-            })
+            CenterTouchTarget(state.centerTouchScale, listener)
         }
 
         Column(

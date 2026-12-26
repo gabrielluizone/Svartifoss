@@ -123,8 +123,7 @@ fun ChatFace(
         PlayerBackgroundTreatment(state)
 
         // The centre of the screen carries the standard contract - tap play/pause, double tap quick
-        // actions, long press the face picker - because the host's own center_tap_zone View is GONE
-        // for every Compose face, so a face that wires nothing here has no working centre at all.
+        // actions, long press the face picker.
         // Placed under the content: the bubbles are not interactive, so taps land here, while the
         // two round actions below sit on top and take their own.
         CenterGestureRegion(listener, touchScale = state.centerTouchScale, size = screen * FaceGeometry.Chat.CENTER_REGION_FRACTION)

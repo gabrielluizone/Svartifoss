@@ -63,11 +63,10 @@ class TransportGlyphUsageTest {
     @Test
     fun theAwakeFacesThatDrawAMarkReadTheResolvedGlyph() {
         val all = faceSources().joinToString("\n") { it.readText() }
-        // The five places an awake mark is drawn: Expressive's cookie, Material's centre, the shared
-        // glyph of the seven curated transport faces, and the tap confirmation of Frame and Ribbon.
-        assertTrue(Regex("""playIcon = state\.playIconRes\(\)""").findAll(all).count() >= 2)
-        assertTrue(all.contains("state.pauseIconRes()") && all.contains("state.playIconRes()"))
-        assertTrue(all.contains("if (enteringPlay) state.playIconRes() else state.pauseIconRes()"))
+        // The places an awake mark is drawn: Expressive's cookie, Material's centre, the button of
+        // Glance and KitKat, and the shared glyph of the seven curated transport faces.
+        assertTrue(Regex("""playIcon = state\.playIconRes\(\)""").findAll(all).count() >= 3)
+        assertTrue(all.contains("if (state.playing) state.pauseIconRes() else state.playIconRes()"))
     }
 
     private fun faceSources(): List<File> =

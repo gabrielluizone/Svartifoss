@@ -96,6 +96,7 @@ import com.google.android.wearable.input.RotaryEncoderHelper
 import com.svartifoss.snfell.R
 import com.google.android.gms.wearable.MessageClient
 import com.google.android.gms.wearable.Wearable
+import com.svartifoss.snfell.common.CenterTapFeedback
 import com.svartifoss.snfell.common.CenterTouchSize
 import com.svartifoss.snfell.common.TransportRow
 import com.svartifoss.snfell.common.ActionsMode
@@ -112,6 +113,7 @@ import com.svartifoss.snfell.common.AppearanceContext
 import com.svartifoss.snfell.common.FaceScopedPreferences
 import com.svartifoss.snfell.common.TrackTimeFormat
 import com.svartifoss.snfell.common.TransportMark
+import com.svartifoss.snfell.common.TransportGlyph
 import com.svartifoss.snfell.common.TransportGlyphs
 import com.svartifoss.snfell.common.FaceElements
 import com.svartifoss.snfell.common.FaceGeometry
@@ -613,9 +615,9 @@ class MainActivity : WearCompanionWatchActivity(),
     private var wearDynamicAccentEnabled = true
     private var albumArtFadeEnabled = true
     private var screenTheme: ScreenTheme = ScreenTheme.DEFAULT
-    /** Whether a corner tap shows its action's icon inside the ripple - see
-     *  [revealQuadrantActionIcon]. Starts at the preference's own default so a tap that lands
-     *  before the first appearance read behaves like every one after it. */
+    /** Whether a tap shows its action's icon inside the ripple - see [revealQuadrantActionIcon] for
+     *  the four sides and [centerTapIcon] for the middle. Starts at the preference's own default so
+     *  a tap that lands before the first appearance read behaves like every one after it. */
     private var quadrantTapFlashEnabled: Boolean = MiscPreferences.WEAR_QUADRANT_TAP_FLASH.defaultValue
 
     /** Selected now-playing face (see [MiscPreferences.WEAR_SCREEN_FACE] and NowPlayingFace.kt):
@@ -704,9 +706,9 @@ class MainActivity : WearCompanionWatchActivity(),
     /** Mirrors [FourWayTouchLayout]'s own tap-feedback pulse at a higher z-order, drawn into
      *  R.id.compose_tap_pulse (see that view's doc comment in activity_main.xml). That layout's
      *  ripple is a child of itself, so it's invisible whenever a Compose face's opaque backdrop
-     *  is layered on top - this parallel drawable is driven by onTouchDown/onTouchUp below, only
-     *  while a Compose face is showing (Classic already has a visible ripple and doesn't need a
-     *  second one). */
+     *  is layered on top - this parallel drawable is driven by onTouchDown/onTouchUp below while a
+     *  Compose face is showing (Classic already has a visible ripple and doesn't need a second
+     *  one), and by [pressCenter] and [tapCenter] on every face. */
     private val composeTapPulse by lazy {
         TapPulseDrawable(ResourcesCompat.getColor(resources, com.svartifoss.snfell.common.R.color.music_screen_ripple, null))
     }
@@ -955,14 +957,9 @@ class MainActivity : WearCompanionWatchActivity(),
     /** Face events route into the exact same pipelines the classic face's inputs use, so both
      *  faces behave identically (haptics, optimistic state, quick panel, queue long-press). */
     private val expressiveFaceListener = object : NowPlayingFaceListener {
-        override fun onPlayPauseTap() {
-            buzz()
-            // Follow the user's Controls config for the center tap if one is set, otherwise fall
-            // back to the default play/pause toggle (same idiom as onSkipPreviousTap/onSkipNextTap).
-            if (!viewModel.executeAction(ButtonInfo(false, CenterButton.TAP, GESTURE_SINGLE_TAP))) {
-                viewModel.togglePlayPause()
-            }
-        }
+        override fun onCenterTouchDown() = pressCenter()
+
+        override fun onPlayPauseTap() = tapCenter()
 
         override fun onCenterDoubleTap() {
             buzz()
@@ -1160,15 +1157,12 @@ class MainActivity : WearCompanionWatchActivity(),
             // return false for ACTION_DOWN, so the view never sees the rest of the gesture -
             // the touch would fall through to FourWayTouchLayout underneath instead.
             override fun onDown(e: MotionEvent): Boolean {
-                pulseCenterTapFeedback()
+                pressCenter()
                 return true
             }
 
             override fun onSingleTapConfirmed(e: MotionEvent): Boolean {
-                buzz()
-                if (!viewModel.executeAction(ButtonInfo(false, CenterButton.TAP, GESTURE_SINGLE_TAP))) {
-                    viewModel.togglePlayPause()
-                }
+                tapCenter()
                 return true
             }
 
@@ -9799,22 +9793,58 @@ class MainActivity : WearCompanionWatchActivity(),
         }
     }
 
-    /** Expanding-ring flash confirming a center tap the moment the finger lands (see the
-     *  center_tap_pulse comment in activity_main.xml for why the action itself can't be
-     *  this immediate). */
-    private fun pulseCenterTapFeedback() {
-        val pulse = binding.centerTapPulse
-        pulse.animate().cancel()
-        pulse.alpha = 0.9f
-        pulse.scaleX = 0.6f
-        pulse.scaleY = 0.6f
-        pulse.animate()
-                .alpha(0f)
-                .scaleX(1.25f)
-                .scaleY(1.25f)
-                .setDuration(300)
-                .start()
+    /**
+     * The finger landed in the middle, on the face's own control or on center_tap_zone around it.
+     *
+     * The ring answers at once because the action cannot: a single tap only runs after the
+     * double-tap timeout (~300ms), and play/pause felt dead for that beat.
+     */
+    private fun pressCenter() {
+        if (!CenterTapFeedback.drawsRing(screenFace)) return
+        val area = binding.composeTapPulse
+        composeTapPulse.press(area.width / 2f, area.height / 2f, boosted = namesCenterTap())
     }
+
+    /** A tap in the middle: the action the user assigned to it, or play and pause. */
+    private fun tapCenter() {
+        buzz()
+        // Before the action runs, because that changes the state the icon is read from.
+        centerTapIcon()?.let {
+            val area = binding.composeTapPulse
+            composeTapPulse.revealIconAt(area.width / 2f, area.height / 2f, it)
+        }
+        if (!viewModel.executeAction(ButtonInfo(false, CenterButton.TAP, GESTURE_SINGLE_TAP))) {
+            viewModel.togglePlayPause()
+        }
+    }
+
+    private fun centerTapAction() = viewModel.currentButtonConfig.value
+            ?.getAction(ButtonInfo(false, CenterButton.TAP, GESTURE_SINGLE_TAP))
+
+    /** Whether a tap in the middle is about to show the icon of what it does. */
+    private fun namesCenterTap(): Boolean {
+        val face = faceState.value
+        return quadrantTapFlashEnabled && !ambientObserver.isAmbient && CenterTapFeedback.showsIcon(
+                screenFace,
+                centerTapAction()?.key,
+                markShown = face.showControls && face.screenTheme.tokens.iconAlpha > 0f,
+                textShown = face.showTitle || face.showArtist)
+    }
+
+    private fun centerTapIcon(): Drawable? {
+        if (!namesCenterTap()) return null
+        val action = centerTapAction()
+        val icon = when (CenterTapFeedback.mark(action?.key, isMusicPlaying)) {
+            TransportMark.PLAY -> glyphDrawable(TransportMark.PLAY, faceState.value.playGlyph)
+            TransportMark.PAUSE -> glyphDrawable(TransportMark.PAUSE, faceState.value.pauseGlyph)
+            null -> action?.icon?.constantState?.newDrawable()
+        }
+        // A copy of its own: the ripple fades it, and something else may be drawing the original.
+        return icon?.mutate()
+    }
+
+    private fun glyphDrawable(mark: TransportMark, glyph: TransportGlyph): Drawable? =
+            AppCompatResources.getDrawable(this, TransportGlyphs.drawable(mark, glyph))
 
     // Up/down/left are configurable (same ButtonInfo/action pipeline as a quadrant tap - see
     // SwipeGesture), so any of them can be assigned any phone action. Only swipe-up falls back

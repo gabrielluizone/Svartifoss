@@ -79,8 +79,7 @@ fun NoteFace(
         CenterGestureRegion(
                 listener,
                 touchScale = state.centerTouchScale,
-                size = screen * FaceGeometry.Note.CENTER_REGION_FRACTION,
-                pulseSize = screen * FaceGeometry.Note.CENTER_PULSE_FRACTION)
+                size = screen * FaceGeometry.Note.CENTER_REGION_FRACTION)
 
         // Cover and sentence centre together as one block. Anchoring them separately was tried -
         // it pins the artwork so it cannot shift when a title wraps - but it costs a visible gap

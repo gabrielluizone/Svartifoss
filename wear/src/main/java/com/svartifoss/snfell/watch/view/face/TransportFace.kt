@@ -4,7 +4,6 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -29,7 +28,6 @@ import androidx.compose.ui.draw.scale
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
-import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -224,19 +222,6 @@ private fun TransportCenter(
                         playIcon = state.playIconRes(), pauseIcon = state.pauseIconRes())
             }
         }
-        CenterTouchTarget(state.centerTouchScale, Modifier.pointerInput(listener) {
-            detectTapGestures(
-                    onPress = {
-                        pressed = true
-                        try {
-                            tryAwaitRelease()
-                        } finally {
-                            pressed = false
-                        }
-                    },
-                    onTap = { listener.onPlayPauseTap() },
-                    onDoubleTap = { listener.onCenterDoubleTap() },
-                    onLongPress = { listener.onCenterLongPress() })
-        })
+        CenterTouchTarget(state.centerTouchScale, listener, onPressed = { pressed = it })
     }
 }
