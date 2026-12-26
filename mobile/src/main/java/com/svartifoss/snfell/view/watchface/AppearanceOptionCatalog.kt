@@ -4,6 +4,7 @@ import android.content.res.Resources
 import androidx.annotation.ArrayRes
 import androidx.preference.ListPreference
 import com.svartifoss.snfell.R
+import com.svartifoss.snfell.common.scene.SceneFaces
 
 /** Additive non-panel appearance choices; avoids replacing localized legacy arrays as a whole. */
 internal object AppearanceOptionCatalog {
@@ -40,13 +41,21 @@ internal object AppearanceOptionCatalog {
             val entries = resources.getStringArray(extension.entries)
             val values = resources.getStringArray(extension.values)
             check(entries.size == values.size) { "Appearance entries/values differ for ${extension.key}" }
-            val choices = linkedMapOf<String, CharSequence>()
-            preference.entryValues.orEmpty().forEachIndexed { index, value ->
-                preference.entries?.getOrNull(index)?.let { choices[value.toString()] = it }
-            }
-            values.forEachIndexed { index, value -> choices.putIfAbsent(value, entries[index]) }
-            preference.entries = choices.values.toTypedArray()
-            preference.entryValues = choices.keys.toTypedArray()
+            append(preference, values.zip(entries))
         }
+        // These name themselves, for both apps, so no array and no translation of one lists them.
+        preferenceFor("wear_screen_face")?.let { layouts ->
+            append(layouts, SceneFaces.ALL.map { it.key to resources.getString(it.label) })
+        }
+    }
+
+    private fun append(preference: ListPreference, more: List<Pair<String, String>>) {
+        val choices = linkedMapOf<String, CharSequence>()
+        preference.entryValues.orEmpty().forEachIndexed { index, value ->
+            preference.entries?.getOrNull(index)?.let { choices[value.toString()] = it }
+        }
+        more.forEach { (value, entry) -> choices.putIfAbsent(value, entry) }
+        preference.entries = choices.values.toTypedArray()
+        preference.entryValues = choices.keys.toTypedArray()
     }
 }

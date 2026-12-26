@@ -6,6 +6,7 @@ import com.svartifoss.snfell.common.TransportRow
 import com.svartifoss.snfell.common.AppearanceNumericRanges
 import com.svartifoss.snfell.common.MiscPreferences
 import com.svartifoss.snfell.common.WearPlatform
+import com.svartifoss.snfell.common.scene.SceneFaces
 
 /**
  * Where a control renders, which on this page is also *what kind of thing it is*.
@@ -121,7 +122,7 @@ internal object AodEditorModel {
      */
     val ARTLESS_STYLES: Set<String> = setOf(
             "chrono", "minute_ring", "hex_frame", "eclipse", "artist",
-            "chat", "split", "note", "ribbon", "frame")
+            "chat", "split", "note", "ribbon", "frame") + SceneFaces.KEYS
 
     // Artist is deliberately absent from VISUAL_STYLES above and present here, which together say
     // the same thing chrono's entries do: its ambient variant is two lines of type on black. It
@@ -265,13 +266,16 @@ internal object AodEditorModel {
      */
     fun appliesToStyle(control: AodControl, effectiveStyle: String): Boolean = when (control) {
         AodControl.SHOW_TRANSPORT,
-        AodControl.SHOW_PROGRESS,
         AodControl.SHOW_PILLS -> effectiveStyle in VISUAL_STYLES
+        AodControl.SHOW_PROGRESS -> effectiveStyle in VISUAL_STYLES || effectiveStyle in SceneFaces.KEYS
         AodControl.SHOW_ART,
         AodControl.ART_TREATMENT,
         AodControl.ART_OPACITY -> effectiveStyle !in ARTLESS_STYLES
         else -> true
     }
+
+    /** Whether the progress is a ring around the transport, and so goes with it. */
+    fun progressNeedsTransport(effectiveStyle: String): Boolean = effectiveStyle !in SceneFaces.KEYS
 
     /**
      * Whether the paired watch lets the app have the tap that wakes it, given the platform it

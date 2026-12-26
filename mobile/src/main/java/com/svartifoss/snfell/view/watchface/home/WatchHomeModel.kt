@@ -36,7 +36,8 @@ internal enum class HomeSwitch(
     UP_NEXT("wear_show_up_next_pill", R.string.quick_block_upnext),
     SCREEN_ON("wear_keep_screen_on", R.string.home_element_screen_on),
     EDGE_SEEK("wear_edge_seek_enabled", R.string.home_element_edge_seek),
-    TAP_ICONS("wear_quadrant_tap_flash", R.string.home_element_tap_icons)
+    TAP_ICONS("wear_quadrant_tap_flash", R.string.home_element_tap_icons),
+    COVER_FADE("wear_album_art_fade", R.string.home_element_cover_fade)
 }
 
 /**

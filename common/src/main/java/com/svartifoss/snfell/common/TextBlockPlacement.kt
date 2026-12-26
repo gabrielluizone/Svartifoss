@@ -1,5 +1,7 @@
 package com.svartifoss.snfell.common
 
+import com.svartifoss.snfell.common.scene.SceneFaces
+
 /**
  * Where a face's block of track text sits, and which edge it lines up on.
  *
@@ -144,9 +146,10 @@ object TextBlockPlacementSupport {
      *  - **verse** - the running head sits in a band the lyric reel already fills across.
      *  - **frame**, **ribbon** - title, artist and time live in independent fixed bands, so one
      *    shared choice can only ever move one of them.
+     *  - the layouts of [SceneFaces] - every line has its own place in the drawing.
      */
     val ALIGN_FACES: Set<String> = ThemeAppearance.ALLOWED_BASE_FACES -
-            setOf("chat", "note", "metadata", "verse", "frame", "ribbon")
+            setOf("chat", "note", "metadata", "verse", "frame", "ribbon") - SceneFaces.KEYS
 
     /**
      * Faces whose track text may be raised or grounded.

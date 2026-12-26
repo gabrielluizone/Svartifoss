@@ -13,5 +13,10 @@
             android:name="com.svartifoss.snfell.watch.debug.OpenScreenReceiver"
             android:exported="true"
             android:permission="android.permission.DUMP" />
+        <!-- A song without a phone, to look at the layouts on an emulator. -->
+        <receiver
+            android:name="com.svartifoss.snfell.watch.debug.SimulatedSongReceiver"
+            android:exported="true"
+            android:permission="android.permission.DUMP" />
     </application>
 </manifest>

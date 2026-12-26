@@ -1,5 +1,6 @@
 package com.svartifoss.snfell.common
 
+import com.svartifoss.snfell.common.scene.SceneFaces
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -58,5 +59,12 @@ class AodScheduleTest {
         assertTrue(AodStandaloneStyles.isStandalone("minute_ring"))
         assertTrue(AodStandaloneStyles.isStandalone("hex_frame"))
         assertFalse(AodStandaloneStyles.isStandalone("expressive"))
+    }
+
+    /** The small clock is above every other style, and would be a second one on these. */
+    @Test
+    fun `a style with a large clock of its own goes without the small one`() {
+        (AodStandaloneStyles.ALL + SceneFaces.KEYS).forEach { assertTrue(it, AodStandaloneStyles.hasOwnClock(it)) }
+        listOf("classic", "expressive", "poster").forEach { assertFalse(it, AodStandaloneStyles.hasOwnClock(it)) }
     }
 }

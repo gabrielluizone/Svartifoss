@@ -188,9 +188,9 @@ internal object PlayerEditorModel {
      *
      * Absent on purpose: Expressive and Material keep their central transport whatever the switch
      * says (`keepsEssentialTransport` on the watch), and Immersive, Depth, Carousel, Split, Note,
-     * Verse, Metadata, Artist, Frame and Ribbon draw no control the switch could hide - offering it
-     * there reads as broken rather than as inapplicable, the same rule Carousel's card shape and
-     * Split's panel follow.
+     * Verse, Metadata, Artist, Frame, Ribbon and the scenes draw no control the switch could hide -
+     * offering it there reads as broken rather than as inapplicable, the same rule Carousel's card
+     * shape and Split's panel follow.
      */
     val PLAYER_CONTROLS_FACES: Set<String> = setOf(
             "classic", "matejdro", "vinyl", "poster", "studio", "halo", "aurora", "eclipse",

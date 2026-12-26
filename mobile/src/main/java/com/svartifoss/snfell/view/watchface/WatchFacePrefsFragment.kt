@@ -4200,7 +4200,8 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
         renderAodChips(
                 root.findViewById(R.id.aod_editor_element_chips),
                 AodEditorModel.visibleIn(AodSlot.ELEMENT, style).filter { spec ->
-                    spec.control != AodControl.SHOW_PROGRESS || transportShown
+                    spec.control != AodControl.SHOW_PROGRESS || transportShown ||
+                            !AodEditorModel.progressNeedsTransport(style)
                 })
 
         // Gone entirely when the style draws no artwork, or when the chip above has turned it off:

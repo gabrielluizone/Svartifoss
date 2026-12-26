@@ -3,6 +3,7 @@ package com.svartifoss.snfell.view.watchface.look
 import com.svartifoss.snfell.common.FaceScopedPreferences
 import com.svartifoss.snfell.common.MiscPreferences
 import com.svartifoss.snfell.common.ThemeAppearance
+import com.svartifoss.snfell.common.scene.SceneFaces
 import com.svartifoss.snfell.config.MemoryPreferences
 import com.svartifoss.snfell.view.watchface.theme.WatchThemeProfile
 import com.svartifoss.snfell.view.watchface.theme.WatchThemeValue
@@ -60,7 +61,8 @@ class LookChangeTest {
         val shared = json.keys().asSequence().filter { it in FaceScopedPreferences.SCOPED_KEYS }.toSet()
         assertEquals("a shared value that a new layout would fall back on",
                 setOf(MiscPreferences.WEAR_FONT_ALL_SCREENS.key), shared)
-        assertTrue(ThemeAppearance.ALLOWED_BASE_FACES.all { face ->
+        // The shared layouts have their own answer for every setting, in `SceneFaces`.
+        assertTrue((ThemeAppearance.ALLOWED_BASE_FACES - SceneFaces.KEYS).all { face ->
             json.keys().asSequence().any { it.endsWith("@$face") }
         })
     }

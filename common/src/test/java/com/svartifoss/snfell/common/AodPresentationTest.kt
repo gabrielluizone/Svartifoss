@@ -1,5 +1,6 @@
 package com.svartifoss.snfell.common
 
+import com.svartifoss.snfell.common.scene.SceneFaces
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -85,5 +86,10 @@ class AodPresentationTest {
         assertEquals(
                 AodArtworkSpec(visible = false),
                 resolveAodArtwork(false, "material", AodArtTreatment.BLUR, "cover"))
+        SceneFaces.KEYS.forEach { scene ->
+            assertEquals(
+                    AodArtworkSpec(visible = false),
+                    resolveAodArtwork(true, scene, AodArtTreatment.BLUR, "cover"))
+        }
     }
 }

@@ -2,6 +2,7 @@ package com.svartifoss.snfell.common
 
 import android.content.SharedPreferences
 import com.matejdro.wearutils.preferences.definition.PreferenceDefinition
+import com.svartifoss.snfell.common.scene.SceneFaces
 
 /**
  * Watch-tab *appearance* preferences are scoped per now-playing face: the same base key holds an
@@ -613,6 +614,7 @@ object FaceScopedPreferences {
     fun perFaceDefault(face: String, baseKey: String): String? = when {
         baseKey == MiscPreferences.ALBUM_ART_STYLE.key ->
             PlayerBackgroundStyle.defaultForFace(face).preferenceValue
+        face in SceneFaces.KEYS -> SceneFaces.of(face)?.defaultFor(baseKey)
         face == TransportRow.GLANCE -> GLANCE_DEFAULTS[baseKey]
         face == "kitkat" -> KITKAT_DEFAULTS[baseKey]
         face == "artist" -> ARTIST_DEFAULTS[baseKey]
@@ -630,10 +632,11 @@ object FaceScopedPreferences {
 
     /** `default_config.json` seeds the old global key with `cover` on every install, so key
      * presence alone cannot distinguish a user choice. Only a non-default legacy value is a real
-     * override worth preserving ahead of the new per-layout background defaults. */
-    fun hasLegacyAlbumArtOverride(prefs: SharedPreferences): Boolean {
+     * override worth preserving ahead of the new per-layout background defaults. It was never
+     * chosen for a layout that is younger than the per-layout settings. */
+    fun hasLegacyAlbumArtOverride(prefs: SharedPreferences, face: String): Boolean {
         val key = MiscPreferences.ALBUM_ART_STYLE.key
-        if (!prefs.contains(key)) return false
+        if (face in SceneFaces.KEYS || !prefs.contains(key)) return false
         val value = try {
             prefs.getString(key, MiscPreferences.ALBUM_ART_STYLE.defaultValue)
         } catch (_: ClassCastException) {
@@ -656,7 +659,7 @@ object FaceScopedPreferences {
             // Album-art style existed before backgrounds became per-layout presets. Preserve a
             // non-default legacy choice until the user saves a value for this face; `cover` is
             // seeded for every install and therefore cannot be treated as explicit intent.
-            def.key == MiscPreferences.ALBUM_ART_STYLE.key && hasLegacyAlbumArtOverride(prefs) ->
+            def.key == MiscPreferences.ALBUM_ART_STYLE.key && hasLegacyAlbumArtOverride(prefs, face) ->
                 prefs.getString(def.key, def.defaultValue) ?: def.defaultValue
             else -> perFaceDefault(face, def.key) ?: if (prefs.contains(def.key)) {
                 prefs.getString(def.key, def.defaultValue) ?: def.defaultValue

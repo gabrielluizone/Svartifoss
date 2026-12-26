@@ -188,6 +188,7 @@ import com.svartifoss.snfell.common.ThemeAppearance
 import com.svartifoss.snfell.common.PlaybackPositionEstimate
 import com.svartifoss.snfell.common.TitleTextMode
 import com.svartifoss.snfell.common.resolveAodArtwork
+import com.svartifoss.snfell.common.scene.SceneFaces
 import com.svartifoss.snfell.common.resolveAlbumArtFilter
 import com.svartifoss.snfell.common.displayArtist
 import com.svartifoss.snfell.common.actions.StandardActions
@@ -248,6 +249,7 @@ import com.svartifoss.snfell.watch.view.face.ArtistFace
 import com.svartifoss.snfell.watch.view.face.AuroraFace
 import com.svartifoss.snfell.watch.view.face.EclipseFace
 import com.svartifoss.snfell.watch.view.face.ExpressiveFace
+import com.svartifoss.snfell.watch.view.face.FaceSong
 import com.svartifoss.snfell.watch.view.face.HaloFace
 import com.svartifoss.snfell.watch.view.face.PosterFace
 import com.svartifoss.snfell.watch.view.face.SpectrumFace
@@ -274,6 +276,7 @@ import com.svartifoss.snfell.watch.view.face.TransportFace
 import com.svartifoss.snfell.watch.view.face.NoteFace
 import com.svartifoss.snfell.watch.view.face.VerseFace
 import com.svartifoss.snfell.watch.view.face.RibbonFace
+import com.svartifoss.snfell.watch.view.face.ScenePlayerFace
 import com.svartifoss.snfell.watch.view.face.FrameFace
 import com.svartifoss.snfell.watch.view.lyrics.LyricsUiState
 import com.svartifoss.snfell.watch.view.face.SplitFace
@@ -698,6 +701,12 @@ class MainActivity : WearCompanionWatchActivity(),
     private var overlayActive = false
     private var titleLineIsStatus = false
 
+    /** The artist of the song playing or paused, or null when there is no song. */
+    private var songArtist: String? = null
+
+    /** Whether the phone has said what plays, if anything does. */
+    private var heardAboutMusic = false
+
     /** How the expressive face exposes drag-to-seek (see [MiscPreferences.WEAR_EXPRESSIVE_SEEK_MODE]):
      *  "central" makes the expressive ring draggable, "edge" keeps the classic bezel seek ring
      *  visible on the expressive face, "none" leaves seeking to the rotary crown. */
@@ -735,7 +744,7 @@ class MainActivity : WearCompanionWatchActivity(),
             "expressive", "vinyl", "poster", "studio", "halo", "aurora", "eclipse", "spectrum",
             "material", "immersive", "depth", "carousel", "chat", "split", "note", "verse",
             "metadata", "ribbon", "frame", "artist", "now_playing", "kitkat"
-    )
+    ) + SceneFaces.KEYS
 
     /** Mirrors [FourWayTouchLayout]'s own tap-feedback pulse at a higher z-order, drawn into
      *  R.id.compose_tap_pulse (see that view's doc comment in activity_main.xml). That layout's
@@ -1188,6 +1197,8 @@ class MainActivity : WearCompanionWatchActivity(),
                             state = sized,
                             listener = expressiveFaceListener,
                             cardShape = carouselCardShape.value)
+                    in SceneFaces.KEYS -> ScenePlayerFace(
+                            composeFaceKind.value, sized, expressiveFaceListener)
                     // Chrono is an AOD-only face (the awake screen never selects it), rendered in the
                     // same ComposeView while ambient - see applyAmbientPresentation.
                     "chrono" -> ChronoAmbientFace(state = sized)
@@ -1804,6 +1815,8 @@ class MainActivity : WearCompanionWatchActivity(),
             }
         }
 
+        heardAboutMusic = it.status == Resource.Status.SUCCESS
+        songArtist = if (heardAboutMusic && !idle) it.data?.displayArtist().orEmpty() else null
         if (it.status == Resource.Status.SUCCESS && it.data != null && !idle) {
             titleLineIsStatus = false
             if ((it.data as MusicState).playing) {
@@ -1897,7 +1910,11 @@ class MainActivity : WearCompanionWatchActivity(),
                     playing = isMusicPlaying,
                     idle = idle,
                     titleIsStatus = titleLineIsStatus,
-                    artistIsStatus = artistLineIsStatus
+                    artistIsStatus = artistLineIsStatus,
+                    song = songArtist?.let {
+                        FaceSong(title, it, resolvedArtistTextColor(), showTrackArtist)
+                    },
+                    idleMessage = if (idle && heardAboutMusic) getString(R.string.idle_nothing_playing) else ""
             )
         }
         syncScreenButtonsVisibility()
@@ -2733,6 +2750,7 @@ class MainActivity : WearCompanionWatchActivity(),
                     progressColor = binding.seekBar.progressColor,
                     artistColor = binding.textArtist.currentTextColor,
                     artistColorChosen = artistColorMode != ARTIST_COLOR_FOLLOW,
+                    song = it.song?.copy(artistColor = resolvedArtistTextColor()),
                     titleColor = resolvedTitleTextColor(),
                     titleShadow = composeShadow(titleShadowSpec),
                     artistShadow = composeShadow(artistShadowSpec),
@@ -7263,7 +7281,7 @@ class MainActivity : WearCompanionWatchActivity(),
         // The styles with a large clock of their own draw it in Compose, so the small View clock is
         // hidden for them. It is above the faces, so it is the clock of every other one.
         binding.ambientClock.visibility =
-                if (aodShowClock && !AodStandaloneStyles.isStandalone(style)) View.VISIBLE else View.GONE
+                if (aodShowClock && !AodStandaloneStyles.hasOwnClock(style)) View.VISIBLE else View.GONE
 
         // A cover transition interrupted by the wrist dropping would otherwise freeze part-way
         // and hand the always-on screen an overscaled, off-centre cover - animations stop being

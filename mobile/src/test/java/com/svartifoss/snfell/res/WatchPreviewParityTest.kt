@@ -1,7 +1,9 @@
 package com.svartifoss.snfell.res
 
 import com.svartifoss.snfell.common.ThemeAppearance
+import com.svartifoss.snfell.common.scene.SceneFaces
 import java.io.File
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
@@ -54,6 +56,7 @@ class WatchPreviewParityTest {
                 "MetadataAmbient" to "drawMetadataAod",
                 "NoteAmbient" to "drawNoteAod",
                 "RibbonAmbient" to "drawRibbonAod",
+                "SceneAmbient" to "drawSceneAod",
                 "SplitAmbient" to "drawSplitAod",
                 "VerseAmbient" to "drawVerseAod")
 
@@ -258,6 +261,18 @@ class WatchPreviewParityTest {
                     "\nAdd each to AMBIENT_RENDERER_PAIRS with the preview function that " +
                     "mirrors it.")
         }
+    }
+
+    /** A layout with an always-on form of its own is not listed as a style, so it is asked here. */
+    @Test
+    fun theSharedLayoutsAreDrawnByTheirOwnCodeInBothMiniatures() {
+        listOf("drawPlayerSurface" to "demonstratedFace", "drawAodSurface" to "style")
+                .forEach { (function, subject) ->
+                    assertEquals(
+                            "$function draws these as Classic",
+                            emptySet<String>(),
+                            SceneFaces.KEYS - whenBranchLiterals(function, subject))
+                }
     }
 
     // ------------------------------------------------------- preference reach
@@ -779,7 +794,9 @@ class WatchPreviewParityTest {
         val start = body.indexOf("when ($subject) {")
         if (start < 0) return emptySet()
         val block = balancedBlock(body, body.indexOf('{', start))
-        return Regex(""""([a-z_0-9]+)"""").findAll(block).map { it.groupValues[1] }.toSet()
+        // The layouts both apps draw with one code are one branch.
+        val scenes = if ("in SceneFaces.KEYS ->" in block) SceneFaces.KEYS else emptySet()
+        return Regex(""""([a-z_0-9]+)"""").findAll(block).map { it.groupValues[1] }.toSet() + scenes
     }
 
     /** `readPreferenceSnapshot`'s body plus the bodies of the private helpers it calls. */

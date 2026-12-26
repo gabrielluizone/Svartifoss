@@ -150,10 +150,11 @@ class AlbumArtSourceTest {
     @Test
     fun `every other face is left on the offline source`() {
         (ThemeAppearance.ALLOWED_BASE_FACES - "artist").forEach { face ->
-            assertNull(
+            val source = FaceScopedPreferences.perFaceDefault(
+                    face, MiscPreferences.WEAR_ALBUM_ART_SOURCE.key)
+            assertTrue(
                     "$face must not default to a source that makes a network request",
-                    FaceScopedPreferences.perFaceDefault(
-                            face, MiscPreferences.WEAR_ALBUM_ART_SOURCE.key))
+                    source == null || source == AlbumArtSource.LOCAL.preferenceValue)
         }
     }
 }

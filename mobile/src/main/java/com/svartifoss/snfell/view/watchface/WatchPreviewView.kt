@@ -62,6 +62,14 @@ import com.svartifoss.snfell.common.ProgressShape
 import com.svartifoss.snfell.common.OverlayBackdropPatterns
 import com.svartifoss.snfell.common.OverlayBackdropResolver
 import com.svartifoss.snfell.common.PaletteTransforms
+import com.svartifoss.snfell.common.scene.AppSceneFonts
+import com.svartifoss.snfell.common.scene.SceneFace
+import com.svartifoss.snfell.common.scene.SceneFaces
+import com.svartifoss.snfell.common.scene.SceneFont
+import com.svartifoss.snfell.common.scene.SceneLine
+import com.svartifoss.snfell.common.scene.SceneMath
+import com.svartifoss.snfell.common.scene.SceneMoment
+import com.svartifoss.snfell.common.scene.SceneSong
 import com.svartifoss.snfell.common.PlayerBackgroundStyle
 import com.svartifoss.snfell.common.PlayerShadingIntensity
 import com.svartifoss.snfell.common.PlayerShadingStyle
@@ -224,6 +232,13 @@ class WatchPreviewView @JvmOverloads constructor(
         /** LyricsScreen.LINE_SPACING_DP - the gap between lyric lines on the watch. */
         const val LYRIC_LINE_SPACING_DP = 11f
         const val SAMPLE_PROGRESS = 0.35f
+
+        /** The time that goes with it, 1:07 of 3:12. */
+        const val SAMPLE_SONG_POSITION_MS = 67_000L
+        const val SAMPLE_SONG_DURATION_MS = 192_000L
+
+        /** The moment of a scene that its still pictures show, with everything in motion. */
+        const val SAMPLE_SCENE_SECONDS = 2.3f
         const val SAMPLE_VOLUME = 0.65f
 
         /** The sample track's length (3:12), for the progress styles that draw it. */
@@ -831,6 +846,8 @@ class WatchPreviewView @JvmOverloads constructor(
             val specialElite = WatchFontCatalog.typefaceFor(context, "love_letter")
             return styledPreviewTypeface(specialElite, bold, spec)
         }
+        sceneTypeface(trackTextFontKey(title), spec, bold) { if (title) displayTitle() else displayArtist() }
+                ?.let { return it }
         if (WatchTypography.isFlexFont(trackTextFontKey(title))) {
             val axes = when {
                 title && wearTitleFontKey == WatchTypography.FLEX_FONT_KEY -> titleFlexAxesSpec
@@ -1321,6 +1338,9 @@ class WatchPreviewView @JvmOverloads constructor(
      */
     private fun watchUiTypeface(bold: Boolean): Typeface? {
         if (!fontAllScreens) return if (bold) fontBold else fontRegular
+        if (face in SceneFaces.KEYS && !WatchTypography.isFlexFont(wearFontKey)) {
+            return scenes.fonts.typefaceFor(SceneFont(wearFontKey, if (bold) 700 else 400), text = "")
+        }
         val base = WatchFontCatalog.previewTypefaceFor(context, wearFontKey)
         return WatchFontCatalog.styledTypefaceFor(context, base,
                 if (bold) Typeface.BOLD else Typeface.NORMAL)
@@ -2296,7 +2316,7 @@ class WatchPreviewView @JvmOverloads constructor(
         if (appearanceScope == ThemeAppearance.CUSTOM_SCOPE) return scoped
         if (baseKey == MiscPreferences.ALBUM_ART_STYLE.key &&
                 !prefs.contains(scoped) &&
-                FaceScopedPreferences.hasLegacyAlbumArtOverride(prefs)) {
+                FaceScopedPreferences.hasLegacyAlbumArtOverride(prefs, face)) {
             return baseKey
         }
         val hasPerFaceDefault = FaceScopedPreferences.perFaceDefault(face, baseKey) != null
@@ -2654,13 +2674,15 @@ class WatchPreviewView @JvmOverloads constructor(
     private fun sameHueTone(color: Int, lightness: Float): Int =
             PaletteTransforms.sameHueTone(color, lightness)
 
+    private fun songTitle(): String = nowPlayingTitle?.takeIf { themeProfile == null }
+            ?: context.getString(R.string.preview_sample_title)
+
+    private fun songArtist(): String = nowPlayingArtist?.takeIf { themeProfile == null }
+            ?: context.getString(R.string.preview_sample_artist)
+
     private fun displayTitle(): String {
         if (!showTrackTitle) return ""
-        val title = if (themeProfile != null) {
-            context.getString(R.string.preview_sample_title)
-        } else {
-            nowPlayingTitle ?: context.getString(R.string.preview_sample_title)
-        }
+        val title = songTitle()
         return if (focusedPreference == "wear_title_text_mode") {
             "$title · $title · $title"
         } else {
@@ -2668,15 +2690,7 @@ class WatchPreviewView @JvmOverloads constructor(
         }
     }
 
-    private fun displayArtist(): String = if (showTrackArtist) {
-        if (themeProfile != null) {
-            context.getString(R.string.preview_sample_artist)
-        } else {
-            nowPlayingArtist ?: context.getString(R.string.preview_sample_artist)
-        }
-    } else {
-        ""
-    }
+    private fun displayArtist(): String = if (showTrackArtist) songArtist() else ""
 
     /** Truncates real track/artist names to the watch circle - uses [textPaint]'s current
      *  size/typeface, so set those first. */
@@ -3964,6 +3978,7 @@ class WatchPreviewView @JvmOverloads constructor(
             "frame" -> drawFramePlayer(canvas, geometry, dp)
             "matejdro" -> drawMatejdroPlayer(canvas, geometry, dp)
             "artist" -> drawArtistPlayer(canvas, geometry, dp)
+            in SceneFaces.KEYS -> drawScenePlayer(canvas, geometry, dp, demonstratedFace)
             "vinyl", "poster", "studio", "halo", "aurora", "eclipse", "spectrum", "material", "immersive", "depth" ->
                 drawCuratedPlayer(canvas, geometry, dp, demonstratedFace)
             else -> drawClassic(canvas, geometry, dp)
@@ -5231,9 +5246,12 @@ class WatchPreviewView @JvmOverloads constructor(
     // --- Contextual always-on preview ---
 
     private fun effectiveAodStyle(): String = when (aodStyle) {
-        "follow" -> if (face in TransportRow.faces) "material" else if (face in setOf(
-                "expressive", "vinyl", "poster", "studio", "halo", "aurora", "eclipse", "spectrum", "material", "immersive", "depth", "carousel", "chat", "split", "note", "verse", "metadata", "ribbon", "frame"
-        )) face else "classic"
+        "follow" -> when (face) {
+            in TransportRow.faces -> "material"
+            // The two layouts made of ordinary Views share the classic one.
+            "classic", "matejdro" -> "classic"
+            else -> face
+        }
         // Removed style; a stored value falls back to classic (matches the watch).
         "minimal" -> "classic"
         else -> aodStyle
@@ -5302,6 +5320,7 @@ class WatchPreviewView @JvmOverloads constructor(
             "verse" -> drawVerseAod(canvas, geometry, dp)
             "metadata" -> drawMetadataAod(canvas, geometry, dp)
             "artist" -> drawArtistAod(canvas, geometry, dp)
+            in SceneFaces.KEYS -> drawSceneAod(canvas, geometry, style)
             "vinyl", "poster", "studio", "halo", "aurora", "eclipse", "spectrum", "material", "immersive", "depth" ->
                 drawCuratedAod(canvas, geometry, dp)
             "chrono" -> drawChronoAod(canvas, geometry, dp)
@@ -5310,9 +5329,9 @@ class WatchPreviewView @JvmOverloads constructor(
             else -> drawClassicAod(canvas, geometry, dp, minimal = false)
         }
 
-        // Three styles have a large clock of their own. The host's small one is above every other
+        // Some styles have a large clock of their own. The host's small one is above every other
         // face, whatever that face paints.
-        if (aodShowClock && !AodStandaloneStyles.isStandalone(style)) {
+        if (aodShowClock && !AodStandaloneStyles.hasOwnClock(style)) {
             drawAmbientClock(canvas, geometry.cx, geometry.bounds.top + dp(20f), dp)
         }
     }
@@ -12040,6 +12059,7 @@ class WatchPreviewView @JvmOverloads constructor(
             spec: WatchTypography.TextSpec = WatchTypography.IDENTITY_TEXT
     ): Typeface? {
         val key = WatchTypography.clockFontKey(wearClockFontKey, wearFontKey)
+        sceneTypeface(key, spec, says = ::previewClockText)?.let { return it }
         if (WatchTypography.isFlexFont(key)) {
             return flexPreviewTypeface(
                     spec,
@@ -12088,6 +12108,7 @@ class WatchPreviewView @JvmOverloads constructor(
     ): Typeface? {
         val key = WatchTypography.trackTimeFontKey(wearTrackTimeFontKey)
         if (key == null && trackTimeTypographySpec.isIdentity) return fallback
+        if (key != null) sceneTypeface(key, trackTimeTypographySpec, says = ::timeText)?.let { return it }
         if (WatchTypography.isFlexFont(key)) {
             return flexPreviewTypeface(trackTimeTypographySpec, trackTimeFlexAxesSpec)
         }
@@ -13065,6 +13086,150 @@ class WatchPreviewView @JvmOverloads constructor(
                     TransportRow.TIME_COLOR, align = Paint.Align.CENTER, anchor = TimeAnchor.CENTER, tabularFigures = true)
         }
         drawBottomChrome(canvas, x, g.cy, g.radius, dp, kind)
+    }
+
+    // --- Scenes: the layouts both apps draw with the same code -----------------------------------
+
+    private val scenes by lazy { ScenePreview(context, ::postInvalidate) }
+
+    /** The line of a scene being written, or null. */
+    private var sceneLine: SceneLine? = null
+
+    /**
+     * The font of a text on a scene and on the panels over it, or null on every other layout. It has
+     * the weight it is set to, which the other layouts leave at the one its file starts at. Google
+     * Sans Flex has controls of its own for that.
+     */
+    private fun sceneTypeface(
+            key: String?, spec: WatchTypography.TextSpec, bold: Boolean = false, says: () -> String
+    ): Typeface? {
+        val line = sceneLine
+        if (line == null && face !in SceneFaces.KEYS || WatchTypography.isFlexFont(key)) return null
+        val weight = if (bold && spec.weight == 400) 700 else spec.weight
+        return scenes.fonts.typefaceFor(
+                SceneFont(key ?: AppSceneFonts.GOOGLE_SANS, weight, italic = spec.italic),
+                line?.text ?: says())
+    }
+
+    /** The song and the state a scene is drawn in. */
+    private fun sceneMoment(scene: SceneFace): SceneMoment = scenes.now.apply {
+        val timed = themeProfile == null && liveDurationMs > 0
+        title = songTitle()
+        artist = songArtist()
+        progress = progressFraction()
+        positionMs = if (timed) livePositionMs.coerceAtLeast(0) else SAMPLE_SONG_POSITION_MS
+        durationMs = if (timed) liveDurationMs else SAMPLE_SONG_DURATION_MS
+        playing = isPlayingShown()
+        showTitle = showTrackTitle
+        showArtist = showTrackArtist
+        showTime = scene.drawsTime && trackTimeVisible()
+        clock = if (alwaysShowTime || clockPreviewForced()) previewClockText() else null
+        val triad = globalTriad()
+        colors = scenes.colorsOf(triad.primary, triad.secondary, triad.tertiary)
+    }
+
+    private fun drawScenePlayer(
+            canvas: Canvas,
+            geometry: PreviewGeometry,
+            dp: (Float) -> Float,
+            key: String
+    ) {
+        val face = SceneFaces.of(key) ?: return
+        val now = sceneMoment(face)
+        val moves = isShown && !moderationPreviewMode
+        scenes.clock.advance(previewAnimationTimeMillis(), now.playing, moves)
+        now.flow = scenes.clock.flow
+        now.seconds = if (moves) scenes.clock.seconds else SAMPLE_SCENE_SECONDS
+        now.decorated = moves
+        if (moves && (face.scene.speed(now) > 0f || scenes.clock.isEasing(now.playing))) {
+            wavePreviewActive = true
+        }
+
+        val screen = geometry.radius * 2f
+        val cover = scenes.coverOf(displayedArt(),
+                resolveAlbumArtFilter(artFilter, PlayerBackgroundStyle.fromPreference(artStyle)))
+        scenes.draw(canvas, face.scene,
+                SceneSong(now.title, now.artist, cover, now.colors, ScenePreview.scaleOf(screen)),
+                geometry.cx - geometry.radius, geometry.cy - geometry.radius, screen, wait = !moves)
+        textPaint.style = Paint.Style.FILL
+        face.scene.lines(now).forEach { drawSceneLine(canvas, geometry, dp, it, now) }
+        drawBottomChrome(canvas, geometry.cx, geometry.cy, geometry.radius, dp, key)
+    }
+
+    /** Writes one line of a scene with the helpers every other layout's text goes through. */
+    private fun drawSceneLine(
+            canvas: Canvas,
+            geometry: PreviewGeometry,
+            dp: (Float) -> Float,
+            line: SceneLine,
+            now: SceneMoment
+    ) {
+        val spec = when (line.part) {
+            SceneLine.Part.TITLE -> titleTypographySpec.takeIf { now.showTitle }
+            SceneLine.Part.ARTIST -> artistTypographySpec.takeIf { now.showArtist }
+            SceneLine.Part.CLOCK -> clockTypographySpec.takeIf { now.clock != null }
+            SceneLine.Part.TIME -> trackTimeTypographySpec.takeIf { now.showTime }
+        } ?: return
+        val scale = geometry.radius * 2f / SceneMath.SIZE
+        val size = dp(line.sizeAt(scale / dp(1f), spec.scale))
+        val y = geometry.cy + (line.y - SceneMath.CENTER) * scale
+        val width = line.width * scale
+        val marked = line.marksPause && !now.playing && !now.isMessage
+        val x = geometry.cx + (line.x - SceneMath.CENTER) * scale +
+                if (marked) spec.scaled(size) * SceneLine.MARK_SHIFT else 0f
+        val align = when (line.side) {
+            SceneLine.Side.START -> Paint.Align.LEFT
+            SceneLine.Side.CENTER -> Paint.Align.CENTER
+            SceneLine.Side.END -> Paint.Align.RIGHT
+        }
+        sceneLine = line
+        try {
+            when (line.part) {
+                SceneLine.Part.TITLE -> drawAdaptiveTitle(
+                        canvas, x, y, width, size, titleAlpha(line.color), textOverride = line.text,
+                        bold = false, minSize = titleFloor(size), align = align,
+                        bottomAnchored = true, maxLines = line.lines)
+                SceneLine.Part.ARTIST -> drawArtistLine(
+                        canvas, line.text ?: displayArtist(), x, y, width,
+                        if (artistColorChosen()) artistTextColor() else line.color, size, align = align)
+                SceneLine.Part.CLOCK -> drawSmallClock(canvas, x, y, dp, sizeSp = size / dp(1f))
+                SceneLine.Part.TIME -> drawTrackTimeText(
+                        canvas, line.text ?: timeText(), x, y, size, line.color, align = align,
+                        tabularFigures = true)
+            }
+            if (marked) {
+                val clock = line.part == SceneLine.Part.CLOCK
+                val drawn = spec.scaled(size)
+                textPaint.typeface = if (clock) clockTypeface(spec) else trackTimeTypeface(fontRegular)
+                textPaint.textSize = drawn
+                textPaint.letterSpacing = spec.trackingEm
+                val half = textPaint.measureText(if (clock) previewClockText() else line.text ?: timeText()) / 2f
+                scenes.drawPausedMark(canvas, x - half - drawn * SceneLine.MARK_BEFORE,
+                        y - drawn * SceneLine.MARK_ABOVE, drawn * SceneLine.MARK)
+                resetTrackTextPaint()
+            }
+        } finally {
+            sceneLine = null
+        }
+    }
+
+    private fun drawSceneAod(canvas: Canvas, geometry: PreviewGeometry, key: String) {
+        val face = SceneFaces.of(key) ?: return
+        val now = sceneMoment(face)
+        now.flow = 1f
+        now.seconds = 0f
+        now.decorated = false
+        now.clock = if (aodShowClock) previewClockText() else null
+        now.showTitle = aodShowTrackInfo && showTrackTitle
+        now.showArtist = aodShowTrackInfo && showTrackArtist
+        now.showProgress = aodShowProgress
+        now.ink = resolvedAodTint()
+        now.brightness = aodIntensity / 100f
+        now.titleFamily = trackTextFontKey(title = true) ?: AppSceneFonts.GOOGLE_SANS
+        now.clockFamily = WatchTypography.clockFontKey(wearClockFontKey, wearFontKey)
+                ?: AppSceneFonts.GOOGLE_SANS
+        scenes.drawAlwaysOn(canvas, face.scene, geometry.cx - geometry.radius,
+                geometry.cy - geometry.radius, geometry.radius * 2f)
     }
 
     private fun drawExpressive(

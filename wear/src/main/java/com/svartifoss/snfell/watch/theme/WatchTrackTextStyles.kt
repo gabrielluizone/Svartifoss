@@ -10,6 +10,7 @@ import com.svartifoss.snfell.common.FaceScopedPreferences
 import com.svartifoss.snfell.common.MiscPreferences
 import com.svartifoss.snfell.common.ThemeAppearance
 import com.svartifoss.snfell.common.WatchTypography
+import com.svartifoss.snfell.common.scene.SceneFaces
 
 /** Track metadata keeps its own title/artist fonts; buttons and captions keep the UI font.
  * Sizes and colours belong to each surface, but requesting a different weight from a configured
@@ -45,6 +46,8 @@ fun watchTrackTextStyles(preferences: SharedPreferences): WatchTrackTextStyles {
                     preferences, appearance,
                     if (preference == WatchTypography.FLEX_FONT_KEY) target
                     else WatchTypography.FlexAxesTarget.GLOBAL))
+        } else if (appearance.baseFace in SceneFaces.KEYS) {
+            sceneFontFamily(key)
         } else {
             watchFontFamily(key)
         }

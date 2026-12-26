@@ -1,5 +1,7 @@
 package com.svartifoss.snfell.common
 
+import com.svartifoss.snfell.common.scene.SceneFaces
+
 /**
  * Time-of-day dimming for the always-on display.
  *
@@ -64,4 +66,7 @@ object AodStandaloneStyles {
     val ALL: Set<String> = setOf(CHRONO, MINUTE_RING, HEX_FRAME)
 
     fun isStandalone(style: String): Boolean = style in ALL
+
+    /** Whether [style] has a large clock of its own, in the place of the small one above the others. */
+    fun hasOwnClock(style: String): Boolean = isStandalone(style) || style in SceneFaces.KEYS
 }

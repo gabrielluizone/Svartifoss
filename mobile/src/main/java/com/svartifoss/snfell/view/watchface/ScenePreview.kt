@@ -1,0 +1,100 @@
+package com.svartifoss.snfell.view.watchface
+
+import android.content.Context
+import android.graphics.Bitmap
+import android.graphics.Canvas
+import com.svartifoss.snfell.R
+import com.svartifoss.snfell.common.AlbumArtFilter
+import com.svartifoss.snfell.common.scene.AppSceneFonts
+import com.svartifoss.snfell.common.scene.Scene
+import com.svartifoss.snfell.common.scene.SceneClock
+import com.svartifoss.snfell.common.scene.SceneColors
+import com.svartifoss.snfell.common.scene.SceneCover
+import com.svartifoss.snfell.common.scene.SceneFonts
+import com.svartifoss.snfell.common.scene.SceneMath
+import com.svartifoss.snfell.common.scene.SceneMoment
+import com.svartifoss.snfell.common.scene.ScenePen
+import com.svartifoss.snfell.common.scene.SceneSong
+import com.svartifoss.snfell.common.scene.SceneStage
+import com.svartifoss.snfell.view.settings.WatchFontCatalog
+
+/**
+ * What the miniature needs to draw a scene, which is a layout both apps draw with the same code.
+ * [redraw] is called when the pictures of a song are ready.
+ */
+internal class ScenePreview(context: Context, redraw: () -> Unit) {
+    val fonts: SceneFonts = fontsOf(context)
+
+    /** The frame being drawn. The preview fills it in. */
+    val now = SceneMoment()
+    val clock = SceneClock()
+
+    private val pen = ScenePen(fonts)
+    private val stage = SceneStage(fonts, redraw)
+
+    private var filteredFrom: Bitmap? = null
+    private var filter = AlbumArtFilter.NONE
+    private var cover: SceneCover? = null
+    private var lastColors: SceneColors? = null
+
+    /** [bitmap] through the filter chosen for the artwork. The same one every time for the same two. */
+    fun coverOf(bitmap: Bitmap?, filter: AlbumArtFilter): SceneCover? {
+        if (bitmap == null || bitmap.isRecycled) return null
+        if (cover == null || filteredFrom !== bitmap || this.filter != filter) {
+            // A copy, because the preview frees its own pictures while these may still be made.
+            cover = SceneCover(if (filter == AlbumArtFilter.NONE) bitmap.copy(Bitmap.Config.ARGB_8888, false)
+                    else filter.applyTo(bitmap))
+            filteredFrom = bitmap
+            this.filter = filter
+        }
+        return cover
+    }
+
+    fun colorsOf(main: Int, second: Int, third: Int): SceneColors {
+        val colors = SceneColors(main, second, third)
+        return lastColors?.takeIf { it == colors } ?: colors.also { lastColors = it }
+    }
+
+    /**
+     * Draws [scene] on the round screen of [size] pixels whose corner is at [left], [top]. A preview
+     * that only makes one picture of itself has to [wait] for the scene's own.
+     */
+    fun draw(canvas: Canvas, scene: Scene, song: SceneSong, left: Float, top: Float, size: Float, wait: Boolean) {
+        stage.show(scene, song, wait)
+        // The last song's are shown until then, and nothing in place of another layout's.
+        val shown = stage.shown?.takeIf { it.scene === scene && it.song.scale == song.scale } ?: return
+        canvas.save()
+        canvas.translate(left, top)
+        pen.on(canvas, size) { shown.pictures.draw(pen, now) }
+        canvas.restore()
+    }
+
+    fun drawAlwaysOn(canvas: Canvas, scene: Scene, left: Float, top: Float, size: Float) {
+        canvas.save()
+        canvas.translate(left, top)
+        pen.on(canvas, size) { scene.drawAlwaysOn(pen, now) }
+        canvas.restore()
+    }
+
+    /** The triangle a paused song has before one of its lines. All of it in pixels of [canvas]. */
+    fun drawPausedMark(canvas: Canvas, x: Float, y: Float, size: Float) =
+            pen.on(canvas, SceneMath.SIZE) {
+                pen.playMark(x, y, size, playing = false, color = ScenePen.WHITE)
+            }
+
+    companion object {
+        private var shared: SceneFonts? = null
+
+        /** One set of them for all the previews, since each family takes memory. */
+        @Synchronized
+        fun fontsOf(context: Context): SceneFonts {
+            val app = context.applicationContext
+            return shared ?: AppSceneFonts(app, WatchFontCatalog::bundledResourceFor,
+                    { WatchFontCatalog.typefaceFor(app, it) },
+                    R.font.google_sans_regular, R.font.google_sans_bold).also { shared = it }
+        }
+
+        /** Pixels per dp of the drawing on a screen [size] pixels wide. */
+        fun scaleOf(size: Float): Float = size / SceneMath.SIZE
+    }
+}

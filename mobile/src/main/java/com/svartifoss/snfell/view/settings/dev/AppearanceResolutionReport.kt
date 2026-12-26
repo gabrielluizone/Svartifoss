@@ -58,7 +58,7 @@ private fun stringSource(prefs: SharedPreferences, key: String, context: Appeara
                 when {
                     prefs.contains(scoped) -> "explicit ($face)"
                     key == MiscPreferences.ALBUM_ART_STYLE.key &&
-                            FaceScopedPreferences.hasLegacyAlbumArtOverride(prefs) ->
+                            FaceScopedPreferences.hasLegacyAlbumArtOverride(prefs, face) ->
                         "legacy global (album art override)"
                     FaceScopedPreferences.perFaceDefault(face, key) != null -> "per-face default"
                     prefs.contains(key) -> "legacy global value"

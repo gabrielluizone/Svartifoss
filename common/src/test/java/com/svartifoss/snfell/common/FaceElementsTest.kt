@@ -1,5 +1,6 @@
 package com.svartifoss.snfell.common
 
+import com.svartifoss.snfell.common.scene.SceneFaces
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -18,13 +19,14 @@ class FaceElementsTest {
 
     @Test
     fun `the faces with no place for the app mark are exactly these`() {
-        assertEquals(setOf("chat", "note", "verse", "metadata"),
+        assertEquals(setOf("chat", "note", "verse", "metadata") + SceneFaces.KEYS,
                 ThemeAppearance.ALLOWED_BASE_FACES - FaceElements.SOURCE_ICON_FACES)
     }
 
     @Test
     fun `the faces with no track time are exactly these`() {
-        assertEquals(setOf("carousel", "split", "ribbon", "depth"),
+        assertEquals(setOf("carousel", "split", "ribbon", "depth") +
+                SceneFaces.ALL.filterNot { it.drawsTime }.map { it.key },
                 ThemeAppearance.ALLOWED_BASE_FACES - FaceElements.TRACK_TIME_FACES)
     }
 

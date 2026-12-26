@@ -2,6 +2,7 @@ package com.svartifoss.snfell.common
 
 import android.content.SharedPreferences
 import com.matejdro.wearutils.preferences.definition.SimplePreferenceDefinition
+import com.svartifoss.snfell.common.scene.SceneFaces
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -16,7 +17,8 @@ class ThemeAppearanceTest {
                         "classic", "expressive", "vinyl", "poster", "studio",
                         "halo", "aurora", "eclipse", "spectrum", "material", "immersive",
                         "depth", "carousel", "chat", "split", "note", "verse", "metadata",
-                        "artist", "ribbon", "frame", "matejdro", "now_playing", "kitkat"),
+                        "artist", "ribbon", "frame", "matejdro", "now_playing", "kitkat") +
+                        SceneFaces.KEYS,
                 ThemeAppearance.ALLOWED_BASE_FACES)
         assertFalse(ThemeAppearance.CUSTOM_SCOPE in ThemeAppearance.ALLOWED_BASE_FACES)
     }

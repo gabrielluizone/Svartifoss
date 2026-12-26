@@ -315,7 +315,7 @@ internal object WatchSearchTargetResolver {
                 !AodEditorModel.appliesToStyle(styleGatedAod.control, effectiveAod)) {
             return redirect(WatchFacePrefsFragment.SECTION_AOD, "wear_aod_style")
         }
-        if (key == "wear_aod_show_progress" &&
+        if (key == "wear_aod_show_progress" && AodEditorModel.progressNeedsTransport(effectiveAod) &&
                 !readBoolean("wear_aod_show_transport", true)) {
             return redirect(WatchFacePrefsFragment.SECTION_AOD, "wear_aod_show_transport")
         }

@@ -41,9 +41,12 @@ class TransportGlyphsTest {
     @Test
     fun `follow agrees with the pair a layout ships with`() {
         ThemeAppearance.ALLOWED_BASE_FACES.forEach { face ->
-            listOf(MiscPreferences.WEAR_PLAY_ICON, MiscPreferences.WEAR_PAUSE_ICON).forEach { icon ->
+            mapOf(
+                    TransportMark.PLAY to MiscPreferences.WEAR_PLAY_ICON,
+                    TransportMark.PAUSE to MiscPreferences.WEAR_PAUSE_ICON).forEach { (mark, icon) ->
                 val shipped = FaceScopedPreferences.perFaceDefault(face, icon.key) ?: return@forEach
-                assertEquals("${icon.key} on $face", TransportGlyphs.designed(face).preferenceValue, shipped)
+                assertEquals("${icon.key} on $face", TransportGlyphs.designed(face),
+                        TransportGlyphs.resolve(mark, shipped, face))
             }
         }
     }

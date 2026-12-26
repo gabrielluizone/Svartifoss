@@ -246,7 +246,7 @@ private val CoverEasing = CubicBezierEasing(
  * content forever - and any genuine fade reintroduces the luminance dip [FaceCoverImage]
  * describes.
  */
-private fun coverTransition(motion: CoverMotion): ContentTransform {
+internal fun coverTransition(motion: CoverMotion): ContentTransform {
     if (!motion.animates) {
         return (fadeIn(snap()) togetherWith fadeOut(snap())).apply { targetContentZIndex = 1f }
     }

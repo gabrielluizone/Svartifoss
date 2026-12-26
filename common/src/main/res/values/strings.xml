@@ -4,4 +4,7 @@
 
     <string name="music_control">Svartifoss</string>
     <string name="music_control_active">Svartifoss active</string>
+
+    <!-- The names of the layouts of version 5, for the watch and for the phone. -->
+    <string name="scene_basalt">Basalt</string>
 </resources>

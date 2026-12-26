@@ -21,6 +21,8 @@ import com.svartifoss.snfell.common.MiscPreferences
 import com.svartifoss.snfell.common.PaletteTransforms
 import com.svartifoss.snfell.common.ThemeAppearance
 import com.svartifoss.snfell.common.WatchTypography
+import com.svartifoss.snfell.common.scene.SceneFaces
+import com.svartifoss.snfell.common.scene.SceneFont
 
 /**
  * Single source of truth for the watch UI's design constants, shared by all three UI stacks in
@@ -194,6 +196,17 @@ private val ExpandedBundledFontResources: Map<String, Int> = mapOf(
         "varela_round" to R.font.varela_round_regular
 )
 
+/** The file of a family that is in this app, for whoever builds a font of it by itself. */
+internal fun bundledFontFile(key: String): Int? = ExpandedBundledFontResources[key] ?: when (key) {
+    "google_sans_flex" -> R.font.google_sans_flex
+    "marcellus" -> R.font.marcellus_regular
+    "bebas_neue" -> R.font.bebas_neue_regular
+    "space_grotesk" -> R.font.space_grotesk_regular
+    "inter" -> R.font.inter_regular
+    "archivo_black" -> R.font.archivo_black_regular
+    else -> null
+}
+
 private val ExpandedBundledFontFamilies: Map<String, FontFamily> by lazy {
     ExpandedBundledFontResources.mapValues { (_, resourceId) ->
         FontFamily(
@@ -324,6 +337,8 @@ fun watchUiFontFamily(preferences: SharedPreferences?): FontFamily {
         flexFontFamily(
                 WatchTypography.titleSpec(preferences, appearanceContext),
                 WatchTypography.flexAxes(preferences, appearanceContext))
+    } else if (appearanceContext.baseFace in SceneFaces.KEYS) {
+        sceneFontFamily(key)
     } else {
         watchFontFamily(key)
     }
@@ -355,6 +370,8 @@ fun watchUiTypeface(context: Context, preferences: SharedPreferences?): Typeface
                 context,
                 WatchTypography.titleSpec(preferences, appearanceContext),
                 WatchTypography.flexAxes(preferences, appearanceContext))
+    } else if (appearanceContext.baseFace in SceneFaces.KEYS) {
+        watchSceneFonts(context).typefaceFor(SceneFont(key), text = "")
     } else {
         watchFontTypeface(context, key)
     }

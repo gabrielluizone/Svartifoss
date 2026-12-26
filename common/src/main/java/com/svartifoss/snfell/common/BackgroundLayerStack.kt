@@ -1,5 +1,7 @@
 package com.svartifoss.snfell.common
 
+import com.svartifoss.snfell.common.scene.SceneFaces
+
 /**
  * The ordered stack of treatments drawn between the artwork and a face's own content.
  *
@@ -117,12 +119,13 @@ object BackgroundLayerStack {
     /**
      * Faces that paint their own opaque backdrop, so the base treatment never reaches the screen.
      *
-     * Split alone: its two-band panel *is* its background, and the shared layer underneath is
-     * simply covered. That is why [implicitStack] must be told - writing the base wash into the
-     * seed for a face that has never shown it would redesign that face the first time somebody
-     * reordered a shading.
+     * Of the older ones Split alone: its two-band panel *is* its background, and the shared layer
+     * underneath is simply covered. That is why [implicitStack] must be told - writing the base wash
+     * into the seed for a face that has never shown it would redesign that face the first time
+     * somebody reordered a shading. The scenes that cover the whole glass are the same case.
      */
-    val SELF_BACKDROP_FACES: Set<String> = setOf("split")
+    val SELF_BACKDROP_FACES: Set<String> = setOf("split") +
+            SceneFaces.ALL.filter { it.coversGlass }.map { it.key }
 
     /**
      * The explicit stack [raw] encodes, or null when there is none.

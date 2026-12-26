@@ -128,7 +128,7 @@ First checked on an Android 15 emulator. Phone checks began with GitHub debug `8
 
 | # | Work | Status |
 | --- | --- | --- |
-| I1 | The shared drawing base, and Basalt | waiting for the always-on work in progress to be committed |
+| I1 | The shared drawing base, and Basalt | done and seen on the Wear OS emulator. Pending: the real watch |
 | I2 | The other 19, in five stages | open |
 | I3 | Community gallery, order in the pickers, documentation, battery and memory of all 20 | open |
 

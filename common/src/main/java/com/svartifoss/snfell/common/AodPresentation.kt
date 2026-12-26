@@ -1,5 +1,7 @@
 package com.svartifoss.snfell.common
 
+import com.svartifoss.snfell.common.scene.SceneFaces
+
 /** How album artwork is rendered behind the low-power always-on presentation. */
 enum class AodArtTreatment(val preferenceValue: String) {
     /** Coloured, softly blurred artwork. This preserves the historical AOD appearance. */
@@ -31,8 +33,8 @@ data class AodArtworkSpec(
 
 /**
  * Resolves the independent AOD artwork controls against the effective ambient presentation.
- * Chrono and Eclipse are guaranteed art-free here, rather than rendering/blur-processing an
- * image that their black canvases immediately cover.
+ * Chrono, Eclipse and the scenes are guaranteed art-free here, rather than rendering/blur-processing
+ * an image that their black canvases immediately cover.
  */
 fun resolveAodArtwork(
         showArtwork: Boolean,
@@ -42,7 +44,7 @@ fun resolveAodArtwork(
         playerArtworkFilter: String? = null
 ): AodArtworkSpec {
     if (!showArtwork || AodStandaloneStyles.isStandalone(effectiveAodStyle) ||
-            effectiveAodStyle == "eclipse") {
+            effectiveAodStyle == "eclipse" || effectiveAodStyle in SceneFaces.KEYS) {
         return AodArtworkSpec(visible = false)
     }
 

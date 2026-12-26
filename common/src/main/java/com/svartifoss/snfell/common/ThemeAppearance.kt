@@ -1,6 +1,7 @@
 package com.svartifoss.snfell.common
 
 import android.content.SharedPreferences
+import com.svartifoss.snfell.common.scene.SceneFaces
 
 /**
  * Fully validated context used to resolve appearance preferences.
@@ -52,8 +53,11 @@ object ArchivedFaces {
      * shared like any current face. "depth" is the deliberate exception - its own rendering is
      * known to be problematic, so it stays out of the public catalogue on top of being archived,
      * until that is fixed.
+     *
+     * The layouts of version 5 stay out too until all of them are done. Then their keys go into the
+     * gallery's own lists together (stage 7 of `docs/new-layouts-plan.md`).
      */
-    val COMMUNITY_GALLERY_EXCLUDED: Set<String> = setOf("depth")
+    val COMMUNITY_GALLERY_EXCLUDED: Set<String> = setOf("depth") + SceneFaces.KEYS
 }
 
 object ThemeAppearance {
@@ -87,7 +91,7 @@ object ThemeAppearance {
             "matejdro",
             "now_playing",
             "kitkat"
-    )
+    ) + SceneFaces.KEYS
 
     /**
      * Faces that draw the playback queue's own covers as part of their composition, at a size the

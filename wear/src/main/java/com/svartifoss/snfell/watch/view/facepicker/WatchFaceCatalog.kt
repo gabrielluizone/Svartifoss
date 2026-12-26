@@ -4,6 +4,7 @@ import androidx.annotation.StringRes
 import com.svartifoss.snfell.R
 import com.svartifoss.snfell.common.ArchivedFaces
 import com.svartifoss.snfell.common.ThemeAppearance
+import com.svartifoss.snfell.common.scene.SceneFaces
 
 /** One selectable face in the on-watch picker. */
 data class WatchFaceOption(
@@ -84,12 +85,12 @@ object WatchFaceCatalog {
      * cannot, since that key is phone-local and never synced.
      */
     /** The display name of one face, or null for a key with no label entry. */
-    fun labelFor(faceKey: String): Int? = LABELS[faceKey]
+    fun labelFor(faceKey: String): Int? = LABELS[faceKey] ?: SceneFaces.of(faceKey)?.label
 
     fun builtInOptions(activeFace: String): List<WatchFaceOption> =
             ThemeAppearance.ALLOWED_BASE_FACES.mapNotNull { key ->
                 if (key in ArchivedFaces.KEYS && key != activeFace) return@mapNotNull null
-                LABELS[key]?.let { WatchFaceOption(key, it, baseFace = key) }
+                labelFor(key)?.let { WatchFaceOption(key, it, baseFace = key) }
             }
 
     /**

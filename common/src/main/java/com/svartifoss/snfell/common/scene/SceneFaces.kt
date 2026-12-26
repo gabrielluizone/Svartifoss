@@ -1,0 +1,104 @@
+package com.svartifoss.snfell.common.scene
+
+import androidx.annotation.StringRes
+import com.svartifoss.snfell.common.ActivityVisibility
+import com.svartifoss.snfell.common.FaceScopedPreferences
+import com.svartifoss.snfell.common.MiscPreferences
+import com.svartifoss.snfell.common.R
+
+/** One layout that is drawn once for both apps, and what it looks like before anybody changes it. */
+class SceneFace internal constructor(
+        val key: String,
+        @param:StringRes val label: Int,
+        /** The family of its text, a key of the font picker, and that of the clock and the time. */
+        val font: String,
+        val clockFont: String = font,
+        val timeFont: String = font,
+        val titleWeight: Int = 400,
+        val artistWeight: Int = 400,
+        val clockWeight: Int = 400,
+        val timeWeight: Int = 400,
+        /** Whether it says how far the song is in numbers. */
+        val drawsTime: Boolean = true,
+        /** Whether it shows the cover by itself, whatever the background setting says. */
+        val drawsCover: Boolean = true,
+        /** Whether it covers the whole glass, so that no background can be seen behind it. */
+        val coversGlass: Boolean = false,
+        own: Map<String, String> = emptyMap(),
+        make: () -> Scene
+) {
+    // Made when it is first drawn. Everything else here is read by code that never draws.
+    val scene: Scene by lazy(make)
+
+    private val look: Map<String, String> by lazy {
+        SHARED + mapOf(
+                MiscPreferences.WEAR_FONT.key to font,
+                MiscPreferences.WEAR_CLOCK_FONT.key to clockFont,
+                MiscPreferences.WEAR_TRACK_TIME_FONT.key to timeFont,
+                MiscPreferences.WEAR_TITLE_FONT_WEIGHT.key to titleWeight.toString(),
+                MiscPreferences.WEAR_ARTIST_FONT_WEIGHT.key to artistWeight.toString(),
+                MiscPreferences.WEAR_CLOCK_FONT_WEIGHT.key to clockWeight.toString(),
+                MiscPreferences.WEAR_TRACK_TIME_FONT_WEIGHT.key to timeWeight.toString()) + own
+    }
+
+    internal val settings: Set<String> get() = look.keys
+
+    /**
+     * What a setting is on this layout until somebody changes it, or null for one it does not take.
+     *
+     * Every setting has an answer here, even where it is the ordinary one. A value left over from
+     * the time when all layouts shared their settings was never chosen for a layout that did not
+     * exist, and would otherwise reach this one after an update.
+     */
+    fun defaultFor(setting: String): String? = when (setting) {
+        // The text has its place in the drawing.
+        MiscPreferences.WEAR_TEXT_BLOCK_ALIGN.key, MiscPreferences.WEAR_TEXT_BLOCK_POSITION.key -> null
+        else -> look[setting] ?: ORDINARY[setting]
+    }
+
+    fun weightOf(part: SceneLine.Part): Int = when (part) {
+        SceneLine.Part.TITLE -> titleWeight
+        SceneLine.Part.ARTIST -> artistWeight
+        SceneLine.Part.CLOCK -> clockWeight
+        SceneLine.Part.TIME -> timeWeight
+    }
+
+    private companion object {
+        /** What all of them start with: black behind the drawing, and nothing of the host's on it. */
+        val SHARED: Map<String, String> by lazy {
+            mapOf(
+                    MiscPreferences.ALWAYS_SHOW_TIME.key to "true",
+                    MiscPreferences.WEAR_CLOCK_OPACITY.key to "72",
+                    MiscPreferences.WEAR_TRACK_TIME_MODE.key to ActivityVisibility.ALWAYS,
+                    MiscPreferences.WEAR_MINI_BUTTONS_MODE.key to ActivityVisibility.NEVER,
+                    MiscPreferences.WEAR_EDGE_PROGRESS_VISIBLE.key to "false",
+                    MiscPreferences.WEAR_FONT_ALL_SCREENS.key to "true",
+                    MiscPreferences.WEAR_QUICK_PANEL_STYLE.key to "tonal",
+                    MiscPreferences.WEAR_QUEUE_STYLE.key to "tonal",
+                    MiscPreferences.WEAR_VOLUME_STYLE.key to "tonal",
+                    MiscPreferences.WEAR_SEEK_STYLE.key to "expressive")
+        }
+
+        val ORDINARY: Map<String, String> by lazy {
+            FaceScopedPreferences.SCOPED_DEFINITIONS.associate { it.key to it.defaultValue.toString() }
+        }
+    }
+}
+
+/**
+ * The layouts that are drawn once, in this package, and shown by both apps.
+ *
+ * This is the only list of them. The registries that name layouts take their keys from here, so a
+ * new one is its drawing, its test, its name and one entry.
+ */
+object SceneFaces {
+    val ALL: List<SceneFace> = listOf(
+            SceneFace("basalt", R.string.scene_basalt, font = "space_grotesk",
+                    titleWeight = 600, drawsTime = false) { BasaltScene })
+
+    private val byKey = ALL.associateBy { it.key }
+
+    val KEYS: Set<String> = byKey.keys
+
+    fun of(key: String?): SceneFace? = byKey[key]
+}

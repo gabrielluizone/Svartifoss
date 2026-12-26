@@ -12,7 +12,8 @@ import androidx.annotation.RequiresApi
 import java.io.File
 
 /**
- * Builds Google Sans Flex at one set of axis values, for the watch and for the phone's preview.
+ * Builds Google Sans Flex at one set of axis values, for the watch and for the phone's preview, and
+ * for the scenes any other variable family at a real weight.
  *
  * Flex has Latin letters only. The plain Google Sans, which both apps also carry, has Cyrillic,
  * Greek and many other scripts, so from Android 10 it draws the letters Flex lacks. Before, the
@@ -40,32 +41,61 @@ object FlexTypefaces {
             Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q -> WithStandIn.build(
                     context.resources, files.flex,
                     if (WatchTypography.flexLooksBold(spec, axes)) files.bold else files.regular,
-                    weight, spec.italic, settings)
+                    weight, spec.italic, ownSlant = true, settings)
             Build.VERSION.SDK_INT >= Build.VERSION_CODES.O ->
-                Typeface.Builder(file(context, files.flex))
-                        .setFontVariationSettings(settings)
-                        .setWeight(weight)
-                        .setItalic(spec.italic)
-                        .build()
+                fromFile(file(context, files.flex), weight, spec.italic, settings)
             else -> null
         }
     }
 
+    /**
+     * Any other family of ours at a weight and a width of its own, which only the scenes ask for.
+     * Everywhere else a family is drawn as its file starts. [standIn] draws the letters it lacks.
+     * [name] tells the families apart. Null where the platform has no variable fonts and for a font
+     * without [settings].
+     */
+    fun buildFamily(
+            context: Context,
+            name: String,
+            @FontRes family: Int,
+            @FontRes standIn: Int,
+            weight: Int,
+            italic: Boolean,
+            settings: String?
+    ): Typeface? = when {
+        Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q -> WithStandIn.build(
+                context.resources, family, standIn, weight, italic, ownSlant = false, settings)
+        Build.VERSION.SDK_INT >= Build.VERSION_CODES.O && settings != null ->
+            fromFile(file(context, family, name), weight, italic, settings)
+        else -> null
+    }
+
+    @RequiresApi(Build.VERSION_CODES.O)
+    private fun fromFile(
+            font: File, weight: Int, italic: Boolean, settings: String
+    ): Typeface? = Typeface.Builder(font)
+            .setFontVariationSettings(settings)
+            .setWeight(weight)
+            .setItalic(italic)
+            .build()
+
     @RequiresApi(Build.VERSION_CODES.Q)
     private object WithStandIn {
+        /** [ownSlant] false is a font with no slanted version, which the platform then slants. */
         fun build(
                 resources: Resources,
-                @FontRes flex: Int,
+                @FontRes font: Int,
                 @FontRes standIn: Int,
                 weight: Int,
                 italic: Boolean,
-                settings: String
+                ownSlant: Boolean,
+                settings: String?
         ): Typeface {
             val slant = if (italic) FontStyle.FONT_SLANT_ITALIC else FontStyle.FONT_SLANT_UPRIGHT
-            val drawn = Font.Builder(resources, flex)
+            val drawn = Font.Builder(resources, font)
                     .setFontVariationSettings(settings)
                     .setWeight(weight)
-                    .setSlant(slant)
+                    .setSlant(if (ownSlant) slant else FontStyle.FONT_SLANT_UPRIGHT)
                     .build()
             // Declared at the line's weight, so that the platform does not embolden it. It has no
             // slanted version and says so, which makes the platform slant it with the line.
@@ -80,22 +110,22 @@ object FlexTypefaces {
         }
     }
 
-    private var extracted: File? = null
+    private val extracted = HashMap<String, File>()
 
     /**
-     * The Flex font as a file, copied out of the app once. Before Android 10 a variable font could
-     * only be opened from one.
+     * A font as a file, copied out of the app once. Before Android 10 a variable font could only be
+     * opened from one.
      */
     @Synchronized
-    fun file(context: Context, @FontRes flex: Int): File {
-        extracted?.takeIf { it.length() > 0L }?.let { return it }
-        val target = File(context.applicationContext.cacheDir, "google_sans_flex_variable.ttf")
+    fun file(context: Context, @FontRes font: Int, name: String = WatchTypography.FLEX_FONT_KEY): File {
+        extracted[name]?.takeIf { it.length() > 0L }?.let { return it }
+        val target = File(context.applicationContext.cacheDir, "${name}_variable.ttf")
         if (!target.exists() || target.length() == 0L) {
-            context.resources.openRawResource(flex).use { input ->
+            context.resources.openRawResource(font).use { input ->
                 target.outputStream().use { output -> input.copyTo(output) }
             }
         }
-        extracted = target
+        extracted[name] = target
         return target
     }
 }

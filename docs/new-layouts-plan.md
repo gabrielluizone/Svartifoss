@@ -1,10 +1,10 @@
 # New layouts plan
 
-> **Status: approved on 2026-12-26, nothing in the app yet.** The owner saw 20 drawings and approved all of them. This file says how they get into the app and in what order.
+> **Status: approved on 2026-12-26, Basalt is in the app.** The owner saw 20 drawings and approved all of them. This file says how they get into the app and in what order.
 
 | Stage | What | Status |
 | --- | --- | --- |
-| 1 | The shared drawing base, and Basalt from end to end | waiting for the always-on work of another session to be committed |
+| 1 | The shared drawing base, and Basalt from end to end | done in a cloud session, seen on the Wear OS emulator. Pending: battery and late frames on the real watch, and the owner's look |
 | 2 | Satellite, Lunar, Stars, Kaleido | open |
 | 3 | Movement, Cassette, Acoustic, Tuner | open |
 | 4 | Transit, Wheel, Bento | open |
@@ -197,7 +197,7 @@ The second half. Adds the width axis as a way to fit, moving strips, flaps, and 
 
 Read with the drawing. "Live" is a stream without a length.
 
-1. **Basalt.** Two full-screen pictures, the rock dark and lit by the cover. The water is one strip that repeats downwards, not a gradient per streak. The lit side is a straight clip. Paused, the water is ice: straight, still, no ripples. Live: the fall rests at the right end with all the rock lit.
+1. **Basalt.** Two pictures as wide as the screen, the rock dark and lit by the cover. The water is one strip that repeats downwards, not a gradient per streak. The lit side is a straight clip. Paused, the water is ice: straight, still, no ripples. Live: all the rock is lit and the fall is in the middle, since at the right end it would look like the end of a song. Two changes the owner asked for on 2026-12-26: the ends of the columns rise and fall in a wave of each song's own, and the water is torn into streaks that gain speed as they fall. A version with grass and other details was tried and rejected the same day, so add nothing to it.
 2. **Satellite.** Prepare the ribbon once at its full length and turn it with the cover, shorter near the start. The next cover waits at 12 o'clock and is absent without a queue. The time is what is left. Live: the cover rests at 12 o'clock, with the ring whole.
 3. **Movement.** The two white hands tell the time of day, so they go when the clock is off, and the coloured hand stays. The dial is one picture, and the shadows of the hands are drawn into pictures too. The title has 104 dp, the narrowest room of all. Live: no coloured hand, and the small dials go on counting.
 4. **Swell.** The sea is one path filled with the cover. The words are drawn twice, the second time clipped to the water. Paused, the sea is flat. Live: high tide. In always-on mode the waterline opens around the clock and the title.

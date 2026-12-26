@@ -16,15 +16,17 @@ class FlexTypefaceCache<T>(private val maxEntries: Int = 32) {
                 size > maxEntries
     }
 
-    @Synchronized
     fun getOrLoad(
             spec: WatchTypography.TextSpec,
             axes: WatchTypography.FlexAxes,
             load: (String) -> T
-    ): T {
-        val settings = WatchTypography.flexVariationSettings(spec, axes)
+    ): T = getOrLoad(WatchTypography.flexVariationSettings(spec, axes), load)
+
+    /** For a font [key] says everything about. */
+    @Synchronized
+    fun getOrLoad(key: String, load: (String) -> T): T {
         // A null fallback is also a result: retrying an unsupported font every frame is expensive.
-        if (entries.containsKey(settings)) return entries.getValue(settings)
-        return load(settings).also { entries[settings] = it }
+        if (entries.containsKey(key)) return entries.getValue(key)
+        return load(key).also { entries[key] = it }
     }
 }

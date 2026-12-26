@@ -34,7 +34,8 @@ class MotionLoopContractTest {
                 "view/face/ChatFace.kt",
                 "view/face/CuratedPlayerFaces.kt",
                 "view/face/ExpressiveFace.kt",
-                "view/face/MetadataFace.kt")
+                "view/face/MetadataFace.kt",
+                "view/face/SceneFace.kt")
 
         /** The bars of the loading states: [WatchMotion] says why those keep moving, so their one
          *  owner takes the decision as a parameter instead. */

@@ -51,7 +51,8 @@ class FaceCoverTransitionTest {
          * exempts a whole file, which is the larger claim and should stay rare.
          */
         val FILES_WITHOUT_THE_HELPER = mapOf(
-                "CarouselFace.kt" to "one AnimatedContent for the whole frame - see CarouselCardImage"
+                "CarouselFace.kt" to "one AnimatedContent for the whole frame - see CarouselCardImage",
+                "SceneFace.kt" to "the cover is part of the drawing, and the whole drawing fades as one"
         )
     }
 

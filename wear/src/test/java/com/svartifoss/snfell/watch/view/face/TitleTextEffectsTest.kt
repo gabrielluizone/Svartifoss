@@ -50,6 +50,7 @@ class TitleTextEffectsTest {
                 "ExpressiveAmbientFace" to "AOD variant",
                 "MetadataAmbient" to "AOD variant",
                 "NoteAmbient" to "AOD variant",
+                "SceneAmbient" to "AOD variant",
                 "SplitAmbient" to "AOD variant",
                 "VerseAmbient" to "AOD variant",
 
@@ -60,6 +61,10 @@ class TitleTextEffectsTest {
                 // Note's sentence is one AnnotatedString whose title span is built here and then
                 // handed to AdaptiveTitleText's AnnotatedString overload.
                 "NoteLine" to "builds the span AdaptiveTitleText then renders",
+
+                // The scenes choose a family for every line in one place. The title they then write
+                // goes through AdaptiveTitleText.
+                "sceneFont" to "names the family AdaptiveTitleText then renders",
 
                 // The Artist face hands its authored family to TrackTimeText, whose own font key
                 // falls back to it while set to `follow` - the same shape as the other track-time

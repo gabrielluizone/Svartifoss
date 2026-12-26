@@ -3,6 +3,7 @@ package com.svartifoss.snfell.res
 import com.svartifoss.snfell.common.ArchivedFaces
 import com.svartifoss.snfell.common.FaceScopedPreferences
 import com.svartifoss.snfell.common.ThemeAppearance
+import com.svartifoss.snfell.common.scene.SceneFaces
 import org.json.JSONObject
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -37,10 +38,16 @@ class BundledAppearanceDefaultsTest {
                     }
                     .toList()
 
+    /**
+     * The layouts both apps draw with one code keep their look beside the drawing instead, with an
+     * answer for every setting (`SceneFacesTest`). A copy of it here could only fall behind.
+     */
+    private val shippedFaces = ThemeAppearance.ALLOWED_BASE_FACES - SceneFaces.KEYS
+
     @Test
     fun `every face has shipped appearance defaults to reset to`() {
         val scopes = scopedKeys().map { it.second }.toSet()
-        val missing = ThemeAppearance.ALLOWED_BASE_FACES.filterNot { it in scopes }
+        val missing = shippedFaces.filterNot { it in scopes }
         assertEquals(
                 "Faces with no scope in res/raw/default_config.json - \"Reset this layout\" would " +
                         "drop them to definition defaults, a look the app has never shipped. " +
@@ -63,7 +70,7 @@ class BundledAppearanceDefaultsTest {
 
     @Test
     fun `the shipped scopes name real faces`() {
-        val known = ThemeAppearance.ALLOWED_BASE_FACES + ThemeAppearance.CUSTOM_SCOPE
+        val known = shippedFaces + ThemeAppearance.CUSTOM_SCOPE
         val unknown = scopedKeys().map { it.second }.toSet().filterNot { it in known }
         assertEquals(
                 "Scopes in default_config.json that are not faces - a reset can never reach them, " +
@@ -91,8 +98,7 @@ class BundledAppearanceDefaultsTest {
         // a handful of keys means the export ran before that face was configured, which is the
         // state this test exists to catch early.
         val perFace = scopedKeys().groupingBy { it.second }.eachCount()
-        val thin = ThemeAppearance.ALLOWED_BASE_FACES
-                .filter { (perFace[it] ?: 0) < 100 }
+        val thin = shippedFaces.filter { (perFace[it] ?: 0) < 100 }
         assertEquals(
                 "Faces whose shipped scope holds under 100 values - too thin to be the default " +
                         "look, so resetting them mostly falls through to definition defaults: $perFace",

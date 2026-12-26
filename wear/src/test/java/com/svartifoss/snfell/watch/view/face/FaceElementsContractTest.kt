@@ -2,6 +2,7 @@ package com.svartifoss.snfell.watch.view.face
 
 import com.svartifoss.snfell.common.FaceElements
 import com.svartifoss.snfell.common.ThemeAppearance
+import com.svartifoss.snfell.common.scene.SceneFaces
 import java.io.File
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -50,6 +51,12 @@ class FaceElementsContractTest {
         val VIEW_FACES = setOf("classic", "matejdro")
 
         /**
+         * The layouts both apps draw with one code. What each draws is said beside its drawing, in
+         * `SceneFaces`, where the registry reads it and `SceneFacesTest` checks it.
+         */
+        val SCENES = SceneFaces.KEYS
+
+        /**
          * Where a face's Up Next pill would be drawn, when that is not its awake composition: the
          * curated faces share one outer composable that draws the backdrop, the clock and the pill
          * around whichever composition is selected.
@@ -72,7 +79,7 @@ class FaceElementsContractTest {
         assertEquals(
                 "Add the new face to ENTRY_POINTS or VIEW_FACES",
                 ThemeAppearance.ALLOWED_BASE_FACES,
-                ENTRY_POINTS.keys + VIEW_FACES)
+                ENTRY_POINTS.keys + VIEW_FACES + SCENES)
     }
 
     @Test

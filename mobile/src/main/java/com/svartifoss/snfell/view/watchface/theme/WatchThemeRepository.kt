@@ -17,6 +17,7 @@ import com.svartifoss.snfell.common.DeviceLocalAppearance
 import com.svartifoss.snfell.common.FaceScopedPreferences
 import com.svartifoss.snfell.common.MiscPreferences
 import com.svartifoss.snfell.common.ThemeAppearance
+import com.svartifoss.snfell.common.scene.SceneFaces
 import org.json.JSONArray
 import org.json.JSONException
 import org.json.JSONObject
@@ -363,10 +364,12 @@ class WatchThemeRepository(context: Context) {
                 "kitkat" to R.string.watch_theme_face_kitkat
         )
 
-        fun displayNameForFace(context: Context, face: String): String =
-                context.getString(
-                        FACE_NAME_RESOURCES[ThemeAppearance.normalizeBaseFace(face)]
-                                ?: R.string.watch_theme_face_classic)
+        fun displayNameForFace(context: Context, face: String): String {
+            val key = ThemeAppearance.normalizeBaseFace(face)
+            return context.getString(FACE_NAME_RESOURCES[key]
+                    ?: SceneFaces.of(key)?.label
+                    ?: R.string.watch_theme_face_classic)
+        }
     }
 
     private val appContext = context.applicationContext

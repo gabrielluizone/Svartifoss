@@ -44,7 +44,7 @@ class FaceScopedPreferenceDataStore(
             scope == ThemeAppearance.CUSTOM_SCOPE ->
                 FaceScopedPreferences.perFaceDefault(currentFace, key) ?: defValue
             key == MiscPreferences.ALBUM_ART_STYLE.key &&
-                    FaceScopedPreferences.hasLegacyAlbumArtOverride(prefs) ->
+                    FaceScopedPreferences.hasLegacyAlbumArtOverride(prefs, currentFace) ->
                 prefs.getString(key, defValue)
             else -> FaceScopedPreferences.perFaceDefault(currentFace, key)
                     ?: if (prefs.contains(key)) prefs.getString(key, defValue) else defValue

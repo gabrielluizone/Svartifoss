@@ -5,6 +5,7 @@ import com.svartifoss.snfell.common.FaceScopedPreferences
 import com.svartifoss.snfell.common.MiscPreferences
 import com.svartifoss.snfell.common.ThemeAppearance
 import com.svartifoss.snfell.common.TrackMetadataFields
+import com.svartifoss.snfell.common.scene.SceneFaces
 import java.io.File
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -377,7 +378,8 @@ class PlayerEditorModelTest {
             "metadata" to "draws no playback control",
             "artist" to "draws no playback control",
             "frame" to "draws no playback control",
-            "ribbon" to "draws no playback control")
+            "ribbon" to "draws no playback control") +
+            SceneFaces.KEYS.associateWith { "shows a pause in the drawing, and has no control" }
 
     @Test
     fun `the player controls switch is offered exactly where it hides something`() {

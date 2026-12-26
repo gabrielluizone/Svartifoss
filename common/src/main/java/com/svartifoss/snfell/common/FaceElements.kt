@@ -1,5 +1,7 @@
 package com.svartifoss.snfell.common
 
+import com.svartifoss.snfell.common.scene.SceneFaces
+
 /**
  * Which optional pieces of track information each face's awake composition actually draws.
  *
@@ -25,8 +27,10 @@ object FaceElements {
      *  - **verse** - the running head over the lyric reel is a single typographic line.
      *  - **metadata** - the identity header sits above a table whose rows already say where the track
      *    comes from.
+     *  - the layouts of [SceneFaces], whose drawing has no place for it.
      */
-    private val WITHOUT_SOURCE_ICON: Set<String> = setOf("chat", "note", "verse", "metadata")
+    private val WITHOUT_SOURCE_ICON: Set<String> =
+            setOf("chat", "note", "verse", "metadata") + SceneFaces.KEYS
 
     /**
      * Faces that draw no elapsed/total readout:
@@ -38,7 +42,8 @@ object FaceElements {
      *  - **depth** - the cover is the whole screen with nothing competing with it; the text on its
      *    floor gradient is the title and the artist line.
      */
-    private val WITHOUT_TRACK_TIME: Set<String> = setOf("carousel", "split", "ribbon", "depth")
+    private val WITHOUT_TRACK_TIME: Set<String> = setOf("carousel", "split", "ribbon", "depth") +
+            SceneFaces.ALL.filterNot { it.drawsTime }.map { it.key }
 
     /**
      * Faces whose awake composition draws the Up Next pill (`wear_show_up_next_pill`) in the bottom
@@ -73,7 +78,8 @@ object FaceElements {
      * leaves it no picture at all.
      */
     val COVER_UNDER_HIDDEN_BACKGROUND_FACES: Set<String> =
-            setOf("carousel", "chat", "note", "ribbon", "frame", "depth")
+            setOf("carousel", "chat", "note", "ribbon", "frame", "depth") +
+                    SceneFaces.ALL.filter { it.drawsCover }.map { it.key }
 
     /**
      * Whether the artwork filter (`album_art_filter`) has a picture to act on: always while the

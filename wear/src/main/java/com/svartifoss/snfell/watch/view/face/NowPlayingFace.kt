@@ -165,6 +165,11 @@ data class NowPlayingFaceState(
          */
         val titleIsStatus: Boolean = false,
         val artistIsStatus: Boolean = false,
+        /** What plays, whatever the two lines above say about it. Null when nothing does, and for
+         *  an error. */
+        val song: FaceSong? = null,
+        /** What to write when nothing plays. Empty until the phone has said that nothing does. */
+        val idleMessage: String = "",
         /** Interactive player theme shared by Classic and every Compose face. Ambient rendering
          *  deliberately ignores it and continues to use the independent AOD preferences. */
         val screenTheme: ScreenTheme = ScreenTheme.DEFAULT,
