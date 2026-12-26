@@ -29,7 +29,6 @@ object AppIconPreviews {
                 AppIconStyle.OCEAN -> R.drawable.launcher_preview_phone_ocean
                 AppIconStyle.VIOLET -> R.drawable.launcher_preview_phone_violet
                 AppIconStyle.KITKAT -> R.drawable.launcher_preview_phone_kitkat
-                AppIconStyle.CHOCOLATE -> R.drawable.launcher_preview_phone_chocolate
             })
 
     fun watch(context: Context, style: AppIconStyle): Drawable? = ContextCompat.getDrawable(
@@ -43,6 +42,5 @@ object AppIconPreviews {
                 AppIconStyle.OCEAN -> R.drawable.launcher_preview_watch_ocean
                 AppIconStyle.VIOLET -> R.drawable.launcher_preview_watch_violet
                 AppIconStyle.KITKAT -> R.drawable.launcher_preview_watch_kitkat
-                AppIconStyle.CHOCOLATE -> R.drawable.launcher_preview_watch_chocolate
             })
 }

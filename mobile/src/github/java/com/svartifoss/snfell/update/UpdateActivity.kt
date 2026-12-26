@@ -120,7 +120,7 @@ class UpdateActivity : LyraActivity() {
         updateWatchButton.setOnClickListener { pushToWatch() }
         updatePhoneButton.setOnClickListener { installPhone() }
 
-        phoneVersionText.text = com.svartifoss.snfell.util.VersionLabel.phone
+        phoneVersionText.text = com.svartifoss.snfell.util.VersionLabel.phone(this)
         watchVersionText.text = getString(R.string.update_watch_version_unknown)
         loadWatchVersion()
         loadLatestRelease()
@@ -147,7 +147,8 @@ class UpdateActivity : LyraActivity() {
                 null
             }
 
-            watchVersionText.text = watchVersion?.let { name -> watchCode?.let { "$name ($it)" } ?: name }
+            watchVersionText.text = watchVersion
+                    ?.let { com.svartifoss.snfell.util.VersionLabel.of(this@UpdateActivity, it, watchCode) }
                     ?: getString(R.string.update_watch_version_unknown)
             refreshButtons()
             pruneDownloadedApks()

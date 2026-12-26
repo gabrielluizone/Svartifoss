@@ -14,7 +14,6 @@ object AppIconPreviews {
             when (style) {
                 AppIconStyle.SOLID -> R.drawable.launcher_preview_phone_solid
                 AppIconStyle.KITKAT -> R.drawable.launcher_preview_phone_kitkat
-                AppIconStyle.CHOCOLATE -> R.drawable.launcher_preview_phone_chocolate
                 else -> error("Unavailable GitHub icon: $style")
             })
 
@@ -23,7 +22,6 @@ object AppIconPreviews {
             when (style) {
                 AppIconStyle.SOLID -> R.drawable.launcher_preview_watch_solid
                 AppIconStyle.KITKAT -> R.drawable.launcher_preview_watch_kitkat
-                AppIconStyle.CHOCOLATE -> R.drawable.launcher_preview_watch_chocolate
                 else -> error("Unavailable GitHub icon: $style")
             })
 }
