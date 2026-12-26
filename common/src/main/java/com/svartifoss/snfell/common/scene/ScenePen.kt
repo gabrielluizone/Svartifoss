@@ -1,12 +1,15 @@
 package com.svartifoss.snfell.common.scene
 
 import android.graphics.Bitmap
+import android.graphics.BlurMaskFilter
 import android.graphics.Canvas
 import android.graphics.Paint
 import android.graphics.Path
 import android.graphics.RadialGradient
 import android.graphics.RectF
 import android.graphics.Shader
+import android.graphics.Typeface
+import android.util.SparseArray
 import com.svartifoss.snfell.common.AmbientGeometry
 import com.svartifoss.snfell.common.scene.SceneColors.Companion.faded
 import kotlin.math.ceil
@@ -14,6 +17,13 @@ import kotlin.math.ceil
 /** The letters of a line: the family, the size in dp and the space added between them, in dp too. */
 class Lettering(val font: SceneFont, val size: Float, val tracking: Float = 0f) {
     fun sized(size: Float) = Lettering(font, size, tracking)
+
+    // What it was last asked about. A frame writes the same words as the one before.
+    private var last: Pair<String, Typeface>? = null
+
+    internal fun typefaceFor(text: String, fonts: SceneFonts): Typeface =
+            last?.takeIf { it.first === text }?.second
+                    ?: fonts.typefaceFor(font, text).also { last = text to it }
 }
 
 /**
@@ -39,9 +49,7 @@ class ScenePen(val fonts: SceneFonts) {
             Paint.ANTI_ALIAS_FLAG or Paint.SUBPIXEL_TEXT_FLAG or Paint.LINEAR_TEXT_FLAG)
     private val shape = Path()
     private val box = RectF()
-    private val glows = object : LinkedHashMap<Int, Shader>(8, .75f, true) {
-        override fun removeEldestEntry(eldest: MutableMap.MutableEntry<Int, Shader>?) = size > 8
-    }
+    private val glows = SparseArray<Shader>()
 
     /** Draws on [canvas], whose screen is [width] pixels wide and starts at its corner. */
     inline fun on(canvas: Canvas, width: Float, draw: () -> Unit) {
@@ -79,10 +87,23 @@ class ScenePen(val fonts: SceneFonts) {
         this.color = color
     }
 
+    /**
+     * Fills with [shader]. A gradient has to reach a little past the shape it fills: where the edge of
+     * a shape lay on the end of one, a graphics driver painted a black line.
+     */
     fun shade(shader: Shader, alpha: Float = 1f): Paint = paint.apply {
         style = Paint.Style.FILL
         color = faded(BLACK, alpha)
         this.shader = shader
+    }
+
+    /**
+     * Fills with soft edges, for shadows and lights: [blur] is as wide as in the drawings, twice the
+     * spread of the softness. For pictures, since a frame has no time for it.
+     */
+    fun soft(color: Int, blur: Float): Paint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        this.color = color
+        maskFilter = BlurMaskFilter(maxOf((blur / 2f - .5f) / .57735f, .1f), BlurMaskFilter.Blur.NORMAL)
     }
 
     fun picture(bitmap: Bitmap, x: Float, y: Float, width: Float, height: Float, alpha: Float = 1f) {
@@ -103,20 +124,26 @@ class ScenePen(val fonts: SceneFonts) {
         canvas.clipPath(shape)
     }
 
-    /** A closed shape through [points], given as x and y in turn. */
-    fun polygon(vararg points: Float): Path = shape.apply {
-        rewind()
+    /** A closed shape through [points], given as x and y in turn. For pictures: it makes an array. */
+    fun polygon(vararg points: Float): Path = shape {
         moveTo(points[0], points[1])
         for (index in 2 until points.size step 2) lineTo(points[index], points[index + 1])
         close()
     }
 
+    /** The shape [build] draws. There is one, so draw it before the next is asked for. */
+    inline fun shape(build: Path.() -> Unit): Path = emptyShape().apply(build)
+
+    @PublishedApi
+    internal fun emptyShape(): Path = shape.apply { rewind() }
+
     /** Light around a point, which fades to nothing at [radius]. */
     fun glow(x: Float, y: Float, radius: Float, color: Int, alpha: Float) {
-        val light = glows.getOrPut(color or BLACK) {
-            RadialGradient(0f, 0f, 1f,
-                    intArrayOf(faded(color, 1f), faded(color, .38f), faded(color, 0f)),
-                    floatArrayOf(0f, .45f, 1f), Shader.TileMode.CLAMP)
+        val light = glows[color or BLACK] ?: RadialGradient(0f, 0f, 1f,
+                intArrayOf(faded(color, 1f), faded(color, .38f), faded(color, 0f)),
+                floatArrayOf(0f, .45f, 1f), Shader.TileMode.CLAMP).also {
+            if (glows.size() >= 8) glows.clear()
+            glows.put(color or BLACK, it)
         }
         canvas.save()
         canvas.translate(x, y)
@@ -176,8 +203,18 @@ class ScenePen(val fonts: SceneFonts) {
         return "…"
     }
 
+    /** [text] along [path], starting [from] dp after its start, in the colours of [shader]. */
+    fun textAlong(text: String, path: Path, from: Float, lettering: Lettering, shader: Shader) {
+        prepare(text, lettering)
+        letters.color = BLACK
+        letters.textAlign = Paint.Align.LEFT
+        letters.shader = shader
+        canvas.drawTextOnPath(text, path, from, 0f, letters)
+        letters.shader = null
+    }
+
     private fun prepare(text: String, lettering: Lettering) {
-        letters.typeface = fonts.typefaceFor(lettering.font, text)
+        letters.typeface = lettering.typefaceFor(text, fonts)
         letters.textSize = lettering.size
         letters.letterSpacing = lettering.tracking / lettering.size
     }
@@ -185,8 +222,12 @@ class ScenePen(val fonts: SceneFonts) {
     /** The triangle or the bars, [size] being half as tall as the mark is. */
     fun playMark(x: Float, y: Float, size: Float, playing: Boolean, color: Int) {
         if (!playing) {
-            canvas.drawPath(polygon(x - size * .5f, y - size * .82f, x + size * .86f, y,
-                    x - size * .5f, y + size * .82f), fill(color))
+            canvas.drawPath(shape {
+                moveTo(x - size * .5f, y - size * .82f)
+                lineTo(x + size * .86f, y)
+                lineTo(x - size * .5f, y + size * .82f)
+                close()
+            }, fill(color))
             return
         }
         for (left in PAUSE_BARS) {
@@ -195,10 +236,11 @@ class ScenePen(val fonts: SceneFonts) {
         }
     }
 
-    /** How a paused song shows on a cover: a dark disc with the triangle on it. */
-    fun pausedMark(x: Float, y: Float, radius: Float, mark: Float = 1f) {
-        canvas.drawCircle(x, y, radius, fill(faded(BLACK, .5f)))
-        playMark(x + radius * .02f, y, radius * .56f * mark, playing = false, color = WHITE)
+    /** How a paused song shows on a cover: a dark disc with the triangle on it, as far as it is [shown]. */
+    fun pausedMark(x: Float, y: Float, radius: Float, shown: Float = 1f) {
+        if (shown <= 0f) return
+        canvas.drawCircle(x, y, radius, fill(faded(BLACK, .5f * shown)))
+        playMark(x + radius * .02f, y, radius * .56f, playing = false, color = faded(WHITE, shown))
     }
 
     /**

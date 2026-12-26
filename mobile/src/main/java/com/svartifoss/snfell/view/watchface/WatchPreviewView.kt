@@ -63,6 +63,7 @@ import com.svartifoss.snfell.common.OverlayBackdropPatterns
 import com.svartifoss.snfell.common.OverlayBackdropResolver
 import com.svartifoss.snfell.common.PaletteTransforms
 import com.svartifoss.snfell.common.scene.AppSceneFonts
+import com.svartifoss.snfell.common.scene.SceneBlock
 import com.svartifoss.snfell.common.scene.SceneFace
 import com.svartifoss.snfell.common.scene.SceneFaces
 import com.svartifoss.snfell.common.scene.SceneFont
@@ -239,6 +240,9 @@ class WatchPreviewView @JvmOverloads constructor(
 
         /** The moment of a scene that its still pictures show, with everything in motion. */
         const val SAMPLE_SCENE_SECONDS = 2.3f
+
+        /** Letters grow evenly with their size here, so one measure of a text does for all of them. */
+        const val MEASURED_TEXT_SIZE = 100f
         const val SAMPLE_VOLUME = 0.65f
 
         /** The sample track's length (3:12), for the progress styles that draw it. */
@@ -13106,9 +13110,11 @@ class WatchPreviewView @JvmOverloads constructor(
         val line = sceneLine
         if (line == null && face !in SceneFaces.KEYS || WatchTypography.isFlexFont(key)) return null
         val weight = if (bold && spec.weight == 400) 700 else spec.weight
-        return scenes.fonts.typefaceFor(
-                SceneFont(key ?: AppSceneFonts.GOOGLE_SANS, weight, italic = spec.italic),
-                line?.text ?: says())
+        val family = key ?: AppSceneFonts.GOOGLE_SANS
+        val scene = SceneFaces.of(demonstratedFace)
+        val font = if (line == null || scene == null) SceneFont(family, weight, italic = spec.italic)
+                else scene.fontOf(line.part, family, weight, spec.italic, line.size)
+        return scenes.fonts.typefaceFor(font, line?.text ?: says())
     }
 
     /** The song and the state a scene is drawn in. */
@@ -13123,6 +13129,8 @@ class WatchPreviewView @JvmOverloads constructor(
         showTitle = showTrackTitle
         showArtist = showTrackArtist
         showTime = scene.drawsTime && trackTimeVisible()
+        next = scenes.nextOf(sampleAlternateArt)
+        nextTitle = context.getString(R.string.preview_sample_next_title)
         clock = if (alwaysShowTime || clockPreviewForced()) previewClockText() else null
         val triad = globalTriad()
         colors = scenes.colorsOf(triad.primary, triad.secondary, triad.tertiary)
@@ -13153,6 +13161,10 @@ class WatchPreviewView @JvmOverloads constructor(
                 geometry.cx - geometry.radius, geometry.cy - geometry.radius, screen, wait = !moves)
         textPaint.style = Paint.Style.FILL
         face.scene.lines(now).forEach { drawSceneLine(canvas, geometry, dp, it, now) }
+        face.scene.block(now)?.let { drawSceneBlock(canvas, geometry, dp, it, now) }
+        if (face.scene.drawsOver) {
+            scenes.drawOver(canvas, face.scene, geometry.cx - geometry.radius, geometry.cy - geometry.radius, screen)
+        }
         drawBottomChrome(canvas, geometry.cx, geometry.cy, geometry.radius, dp, key)
     }
 
@@ -13213,6 +13225,40 @@ class WatchPreviewView @JvmOverloads constructor(
         }
     }
 
+    /** The title and the artist of a scene that has them in one room. */
+    private fun drawSceneBlock(
+            canvas: Canvas,
+            geometry: PreviewGeometry,
+            dp: (Float) -> Float,
+            block: SceneBlock,
+            now: SceneMoment
+    ) {
+        val scale = geometry.radius * 2f / SceneMath.SIZE
+        val title = if (now.showTitle) titleTypographySpec.case.apply(displayTitle()) else null
+        val artist = displayArtist().takeIf { now.showArtist && it.isNotBlank() }
+        if (title == null && artist == null) return
+        textPaint.typeface = titleTypeface(bold = false)
+        textPaint.letterSpacing = titleTypographySpec.trackingEm
+        val written = block.write(title, artist != null, titleTextMode, scale / dp(1f),
+                titleTypographySpec.scale, artistTypographySpec.scale) { text, size ->
+            textPaint.textSize = MEASURED_TEXT_SIZE
+            textPaint.measureText(text) * size / MEASURED_TEXT_SIZE
+        }
+        fun y(line: Float) = geometry.cy + (line - SceneMath.CENTER) * scale
+        if (title != null) {
+            drawTitlePlan(canvas,
+                    TitlePlan(written.title * scale, written.lines, TitleTextMode.isMarquee(titleTextMode)),
+                    geometry.cx, y(written.titleY), block.width * scale, titleAlpha(block.titleColor), bold = false,
+                    lineHeight = written.title * SceneBlock.LEADING * scale, bottomAnchored = true)
+        }
+        if (artist != null) {
+            drawArtistLine(canvas, artist, geometry.cx, y(written.artistY),
+                    block.width * SceneBlock.ARTIST_WIDTH * scale,
+                    if (artistColorChosen()) artistTextColor() else block.artistColor,
+                    written.artist * scale / artistTypographySpec.scale)
+        }
+    }
+
     private fun drawSceneAod(canvas: Canvas, geometry: PreviewGeometry, key: String) {
         val face = SceneFaces.of(key) ?: return
         val now = sceneMoment(face)
@@ -13226,8 +13272,8 @@ class WatchPreviewView @JvmOverloads constructor(
         now.ink = resolvedAodTint()
         now.brightness = aodIntensity / 100f
         now.titleFamily = trackTextFontKey(title = true) ?: AppSceneFonts.GOOGLE_SANS
-        now.clockFamily = WatchTypography.clockFontKey(wearClockFontKey, wearFontKey)
-                ?: AppSceneFonts.GOOGLE_SANS
+        now.clockFamily = face.aodClockFamily(
+                WatchTypography.clockFontKey(wearClockFontKey, wearFontKey) ?: AppSceneFonts.GOOGLE_SANS)
         scenes.drawAlwaysOn(canvas, face.scene, geometry.cx - geometry.radius,
                 geometry.cy - geometry.radius, geometry.radius * 2f)
     }

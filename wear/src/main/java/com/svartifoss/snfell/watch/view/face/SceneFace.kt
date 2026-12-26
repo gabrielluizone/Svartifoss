@@ -1,11 +1,12 @@
 package com.svartifoss.snfell.watch.view.face
 
 import android.content.Context
+import android.graphics.Paint
+import android.graphics.Typeface
 import android.os.SystemClock
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -14,6 +15,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.Stable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableIntStateOf
@@ -34,6 +36,7 @@ import androidx.compose.ui.layout.LastBaseline
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalFontFamilyResolver
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -43,6 +46,7 @@ import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontStyle
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
@@ -55,14 +59,16 @@ import com.svartifoss.snfell.R
 import com.svartifoss.snfell.common.AlbumArtMotion
 import com.svartifoss.snfell.common.CoverMotion
 import com.svartifoss.snfell.common.SpecialEliteKeywordPolicy
+import com.svartifoss.snfell.common.TitleTextMode
 import com.svartifoss.snfell.common.WatchTypography
 import com.svartifoss.snfell.common.scene.AppSceneFonts
+import com.svartifoss.snfell.common.scene.SceneBlock
 import com.svartifoss.snfell.common.scene.SceneClock
 import com.svartifoss.snfell.common.scene.SceneColors
 import com.svartifoss.snfell.common.scene.SceneCover
 import com.svartifoss.snfell.common.scene.SceneFace
 import com.svartifoss.snfell.common.scene.SceneFaces
-import com.svartifoss.snfell.common.scene.SceneFont
+import com.svartifoss.snfell.common.scene.SceneFonts
 import com.svartifoss.snfell.common.scene.SceneLine
 import com.svartifoss.snfell.common.scene.SceneMath
 import com.svartifoss.snfell.common.scene.SceneMoment
@@ -110,8 +116,11 @@ internal fun ScenePlayerFace(key: String, state: NowPlayingFaceState, listener: 
         val screen = minOf(maxWidth, maxHeight)
         PlayerBackgroundTreatment(state)
         Box(Modifier.size(screen)) {
-            ScenePictures(face, state, screen)
-            SceneText(face, state, screen)
+            val clock = if (state.showClock) rememberWallClockTime() else null
+            val frames = rememberSceneFrames(face, state, screen)
+            ScenePictures(face, state, clock, frames, screen)
+            SceneText(face, state, clock, screen)
+            if (face.scene.drawsOver) SceneOver(face, state, clock, frames)
             CenterGestureRegion(listener, touchScale = state.centerTouchScale, size = screen * .5f)
         }
     }
@@ -149,6 +158,8 @@ private fun SceneMoment.take(face: SceneFace, state: NowPlayingFaceState, colors
     showTitle = state.showTitle || song == null
     showArtist = if (song != null) song.showArtist else state.artist.isNotBlank()
     showTime = face.drawsTime && state.showTrackTime && song != null
+    nextTitle = state.upNextTitle
+    live = state.liveLabel
     this.colors = colors
 }
 
@@ -158,15 +169,87 @@ private fun rememberSceneColors(state: NowPlayingFaceState): SceneColors =
             SceneColors(state.accentColor, state.secondaryAccentColor, state.tertiaryAccentColor)
         }
 
+/** What a frame is drawn from, for the canvas under the text and the one over it. */
+@Stable
+private class SceneFrames(fonts: SceneFonts) {
+    val pen = ScenePen(fonts)
+    val clock = SceneClock()
+    private val count = mutableIntStateOf(0)
+
+    fun next() {
+        count.intValue++
+    }
+
+    /** Read while drawing, so that a new frame draws again without composing anything. */
+    fun follow() = count.intValue
+
+    /** When the position was sampled, by this watch's own clock, and whether it goes on from there. */
+    var sampledAt = 0L
+    var moves = false
+
+    /** The state of a song that is leaving: it stands where it was. */
+    fun SceneMoment.rest() {
+        flow = clock.flow
+        seconds = clock.seconds
+    }
+
+    fun SceneMoment.move(speed: Float) {
+        rest()
+        if (!moves) return
+        val passed = ((SystemClock.elapsedRealtime() - sampledAt) * speed).toLong()
+        if (durationMs <= 0L) {
+            positionMs += passed
+            return
+        }
+        positionMs = (positionMs + passed).coerceIn(0L, durationMs)
+        if (progress != null) progress = positionMs.toFloat() / durationMs
+    }
+}
+
+/**
+ * Asks for a frame whenever the drawing has moved by one pixel, and for none while it stands still.
+ */
+@Composable
+private fun rememberSceneFrames(face: SceneFace, state: NowPlayingFaceState, screen: Dp): SceneFrames {
+    val context = LocalContext.current
+    val frames = remember { SceneFrames(watchSceneFonts(context)) }
+    frames.sampledAt = remember(state.positionMs, state.playing) { SystemClock.elapsedRealtime() }
+    frames.moves = state.playing && !WatchMotion.batterySaver
+
+    val decorated = WatchMotion.decoration
+    val scale = with(LocalDensity.current) { screen.toPx() } / SceneMath.SIZE
+    val now = remember { SceneMoment() }
+    now.take(face, state, rememberSceneColors(state))
+    now.decorated = decorated
+    // Battery saver keeps the host's own samples, two a second, and draws nothing in between.
+    val speed = if (WatchMotion.batterySaver) 0f else face.scene.speed(now) * scale
+    val pause = if (speed <= 0f) LONGEST_PAUSE_MS
+            else (1000f / speed).toLong().coerceIn(SHORTEST_PAUSE_MS, LONGEST_PAUSE_MS)
+    val view = LocalView.current
+    val still by rememberUpdatedState(speed <= 0f)
+    LaunchedEffect(state.playing, decorated, pause) {
+        while (true) {
+            withFrameNanos { frames.clock.advance(it / 1_000_000L, state.playing, decorated) }
+            frames.next()
+            val easing = frames.clock.isEasing(state.playing)
+            if (still && !easing) return@LaunchedEffect
+            // The wait for the frame itself is part of the time between two of them. An overlay
+            // hides the face, and nobody sees it move until that closes.
+            delay(if (view.isShown) (if (easing) SHORTEST_PAUSE_MS else pause) - FRAME_MS else LONGEST_PAUSE_MS)
+        }
+    }
+    return frames
+}
+
 /**
  * The drawing. Its pictures are made once for a song, and the next song's fade in over them. Until
  * those are ready the old ones stay as the last song left them.
  */
 @Composable
-private fun ScenePictures(face: SceneFace, state: NowPlayingFaceState, screen: Dp) {
+private fun ScenePictures(
+        face: SceneFace, state: NowPlayingFaceState, clock: String?, frames: SceneFrames, screen: Dp
+) {
     val context = LocalContext.current
-    val fonts = remember { watchSceneFonts(context) }
-    val pen = remember { ScenePen(fonts) }
     val colors = rememberSceneColors(state)
     val scale = with(LocalDensity.current) { screen.toPx() } / SceneMath.SIZE
     val cover = state.albumArt.takeIf { state.song != null }
@@ -182,13 +265,8 @@ private fun ScenePictures(face: SceneFace, state: NowPlayingFaceState, screen: D
         SceneStudio.show(context, face, song)
     }
 
-    val clock = remember { SceneClock() }
-    val frame = remember { mutableIntStateOf(0) }
-    SceneFrames(face, state, colors, clock, scale) { frame.intValue = it }
-
-    // Where the song is between two samples, by this watch's own clock.
-    val sampledAt = remember(state.positionMs, state.playing) { SystemClock.elapsedRealtime() }
-    val moves = state.playing && !WatchMotion.batterySaver
+    val next = remember(state.upNextCover) { state.upNextCover?.let(::SceneCover) }
+    val decorated = WatchMotion.decoration
     AnimatedContent(
             targetState = shown?.takeIf { it.scene === face.scene },
             transitionSpec = {
@@ -202,62 +280,36 @@ private fun ScenePictures(face: SceneFace, state: NowPlayingFaceState, screen: D
         val now = remember { SceneMoment().apply { take(face, state, colors) } }
         val current = made.song.title == title && made.song.artist == artist
         Canvas(Modifier.fillMaxSize()) {
-            // Read here, so that a frame is drawn again without composing anything.
-            frame.intValue
+            frames.follow()
             if (current) {
                 now.take(face, state, colors)
-                if (moves) now.move(SystemClock.elapsedRealtime() - sampledAt, state.playbackSpeed)
+                now.next = next
+                now.clock = clock
+                now.decorated = decorated
             }
-            now.flow = clock.flow
-            now.seconds = clock.seconds
-            draw(pen) { made.pictures.draw(pen, now) }
+            with(frames) { if (current) now.move(state.playbackSpeed) else now.rest() }
+            draw(frames.pen) { made.pictures.draw(frames.pen, now) }
         }
     }
 }
 
-private fun SceneMoment.move(passedMs: Long, speed: Float) {
-    if (durationMs <= 0L) {
-        positionMs += (passedMs * speed).toLong()
-        return
+/** What a layout has over its text, for the song on screen. */
+@Composable
+private fun SceneOver(face: SceneFace, state: NowPlayingFaceState, clock: String?, frames: SceneFrames) {
+    val made = SceneStudio.shown?.takeIf { it.scene === face.scene } ?: return
+    val colors = rememberSceneColors(state)
+    val now = remember { SceneMoment() }
+    Canvas(Modifier.fillMaxSize()) {
+        frames.follow()
+        now.take(face, state, colors)
+        now.clock = clock
+        with(frames) { now.move(state.playbackSpeed) }
+        draw(frames.pen) { made.pictures.drawOver(frames.pen, now) }
     }
-    positionMs = (positionMs + (passedMs * speed).toLong()).coerceIn(0L, durationMs)
-    if (progress != null) progress = positionMs.toFloat() / durationMs
 }
 
 private inline fun DrawScope.draw(pen: ScenePen, crossinline drawing: () -> Unit) =
         drawIntoCanvas { pen.on(it.nativeCanvas, size.minDimension) { drawing() } }
-
-/**
- * Asks for a frame whenever the drawing has moved by one pixel, and for none while it stands still.
- */
-@Composable
-private fun SceneFrames(
-        face: SceneFace, state: NowPlayingFaceState, colors: SceneColors, clock: SceneClock,
-        scale: Float, onFrame: (Int) -> Unit
-) {
-    val decorated = WatchMotion.decoration
-    val now = remember { SceneMoment() }
-    now.take(face, state, colors)
-    now.decorated = decorated
-    // Battery saver keeps the host's own samples, two a second, and draws nothing in between.
-    val speed = if (WatchMotion.batterySaver) 0f else face.scene.speed(now) * scale
-    val pause = if (speed <= 0f) LONGEST_PAUSE_MS
-            else (1000f / speed).toLong().coerceIn(SHORTEST_PAUSE_MS, LONGEST_PAUSE_MS)
-    val view = LocalView.current
-    val still by rememberUpdatedState(speed <= 0f)
-    LaunchedEffect(state.playing, decorated, pause) {
-        var count = 0
-        while (true) {
-            withFrameNanos { clock.advance(it / 1_000_000L, state.playing, decorated) }
-            onFrame(count++)
-            val easing = clock.isEasing(state.playing)
-            if (still && !easing) return@LaunchedEffect
-            // The wait for the frame itself is part of the time between two of them. An overlay
-            // hides the face, and nobody sees it move until that closes.
-            delay(if (view.isShown) (if (easing) SHORTEST_PAUSE_MS else pause) - FRAME_MS else LONGEST_PAUSE_MS)
-        }
-    }
-}
 
 /** The always-on version, which draws its own text and moves with the minute. */
 @Composable
@@ -280,8 +332,8 @@ private fun SceneAmbient(face: SceneFace, state: NowPlayingFaceState) {
             now.brightness = state.ambientIntensity.coerceIn(.2f, 1f)
             now.titleFamily = WatchTypography.titleFontKey(state.titleFontKey, state.fontKey)
                     ?: AppSceneFonts.GOOGLE_SANS
-            now.clockFamily = WatchTypography.clockFontKey(state.clockFontKey, state.fontKey)
-                    ?: AppSceneFonts.GOOGLE_SANS
+            now.clockFamily = face.aodClockFamily(
+                    WatchTypography.clockFontKey(state.clockFontKey, state.fontKey) ?: AppSceneFonts.GOOGLE_SANS)
             draw(pen) { face.scene.drawAlwaysOn(pen, now) }
         }
     }
@@ -289,15 +341,78 @@ private fun SceneAmbient(face: SceneFace, state: NowPlayingFaceState) {
 
 /** The ordinary lines, where the scene wants them and with every setting the text has. */
 @Composable
-private fun BoxScope.SceneText(face: SceneFace, state: NowPlayingFaceState, screen: Dp) {
+private fun SceneText(face: SceneFace, state: NowPlayingFaceState, clock: String?, screen: Dp) {
     val now = remember { SceneMoment() }
     now.take(face, state, rememberSceneColors(state))
-    now.clock = if (state.showClock) rememberWallClockTime() else null
-    face.scene.lines(now).forEach { line -> key(line.part) { SceneText(line, state, now, screen) } }
+    now.clock = clock
+    // A layout may write one part as several lines, side by side.
+    face.scene.lines(now).forEach { line ->
+        key(line.part, line.x) { SceneText(face, line, state, now, screen) }
+    }
+    face.scene.block(now)?.let { SceneText(face, it, state, now, screen) }
+}
+
+/** The title and the artist where they share one room. */
+@Composable
+private fun SceneText(
+        face: SceneFace, block: SceneBlock, state: NowPlayingFaceState, now: SceneMoment, screen: Dp
+) {
+    val scale = screen.value / SceneMath.SIZE
+    val titleSpec = state.titleTypography
+    val artistSpec = state.artistTypography
+    val title = now.title.takeIf { now.showTitle && it.isNotBlank() }
+    val artist = now.artist.takeIf { now.showArtist && it.isNotBlank() }
+    val family = sceneFont(face, SceneLine.Part.TITLE, now.title, block.title, state)
+    val letters = rememberLetters(family, titleSpec)
+    val written = remember(block, title, artist == null, state.titleTextMode, scale, titleSpec, artistSpec.scale, letters) {
+        block.write(title?.let(titleSpec.case::apply), artist != null, state.titleTextMode, scale,
+                titleSpec.scale, artistSpec.scale) { text, size -> letters.measureText(text) * size / letters.textSize }
+    }
+    if (title != null) {
+        // The lines are made already, so they are only written here. A little more room than they
+        // were measured with, or a rounded pixel would break one of them again.
+        val line = SceneLine(SceneLine.Part.TITLE, y = written.titleY, size = written.title, color = block.titleColor,
+                width = if (written.lines.size == 1) block.width else block.width * 1.05f, top = block.top)
+        AdaptiveTitleText(
+                text = written.lines.joinToString("\n"),
+                mode = if (TitleTextMode.isMarquee(state.titleTextMode)) state.titleTextMode else WRITTEN_LINES,
+                state = state, fontSize = (written.title * scale / titleSpec.scale).sp,
+                color = titleTextColor(state, Color(line.color)), modifier = Modifier.onBaseline(line, scale),
+                fontStyle = state.titleFontStyle, fontFamily = family, typography = titleSpec,
+                lineHeight = (written.title * scale / titleSpec.scale * SceneBlock.LEADING).sp,
+                maxLines = written.lines.size)
+    }
+    if (artist != null) {
+        val line = SceneLine(SceneLine.Part.ARTIST, y = written.artistY, size = written.artist,
+                color = block.artistColor, width = block.width * SceneBlock.ARTIST_WIDTH, top = block.top)
+        ArtistLineText(
+                text = artist, state = state, fontSize = (written.artist * scale / artistSpec.scale).sp,
+                color = artistColor(state, line), modifier = Modifier.onBaseline(line, scale),
+                fontFamily = sceneFont(face, line.part, artist, block.artist, state))
+    }
+}
+
+private fun artistColor(state: NowPlayingFaceState, line: SceneLine): Color =
+        state.song?.artistColor?.takeIf { state.artistColorChosen }?.let(::Color) ?: Color(line.color)
+
+/** What a title is measured with, before its size is known. */
+@Composable
+private fun rememberLetters(family: FontFamily, spec: WatchTypography.TextSpec): Paint {
+    val typeface by LocalFontFamilyResolver.current.resolve(family, FontWeight(spec.weight),
+            if (spec.italic) FontStyle.Italic else FontStyle.Normal)
+    return remember(typeface, spec.trackingEm) {
+        Paint(Paint.SUBPIXEL_TEXT_FLAG or Paint.LINEAR_TEXT_FLAG).also {
+            it.typeface = typeface as? Typeface
+            it.textSize = 100f
+            it.letterSpacing = spec.trackingEm
+        }
+    }
 }
 
 @Composable
-private fun SceneText(line: SceneLine, state: NowPlayingFaceState, now: SceneMoment, screen: Dp) {
+private fun SceneText(
+        face: SceneFace, line: SceneLine, state: NowPlayingFaceState, now: SceneMoment, screen: Dp
+) {
     val scale = screen.value / SceneMath.SIZE
     val spec = when (line.part) {
         SceneLine.Part.TITLE -> state.titleTypography.takeIf { now.showTitle }
@@ -320,7 +435,7 @@ private fun SceneText(line: SceneLine, state: NowPlayingFaceState, now: SceneMom
                     text = text, mode = state.titleTextMode, state = state, fontSize = size,
                     color = titleTextColor(state, Color(line.color)), modifier = place,
                     fontStyle = state.titleFontStyle,
-                    fontFamily = sceneFont(line.part, text, state), textAlign = align,
+                    fontFamily = sceneFont(face, line.part, text, line.size, state), textAlign = align,
                     typography = state.titleTypography, maxLines = line.lines)
         }
         SceneLine.Part.ARTIST -> {
@@ -328,15 +443,14 @@ private fun SceneText(line: SceneLine, state: NowPlayingFaceState, now: SceneMom
             if (text.isBlank()) return
             ArtistLineText(
                     text = text, state = state, fontSize = size, modifier = place,
-                    color = state.song?.artistColor?.takeIf { state.artistColorChosen }?.let(::Color)
-                            ?: Color(line.color),
-                    textAlign = align, fontFamily = sceneFont(line.part, text, state))
+                    color = artistColor(state, line),
+                    textAlign = align, fontFamily = sceneFont(face, line.part, text, line.size, state))
         }
         SceneLine.Part.CLOCK -> {
             val text = now.clock.orEmpty()
             WithPausedMark(line, now, spec.scaled(size.value), place) {
                 Text(text = text, color = Color(state.clockColor), fontSize = spec.scaled(size.value).sp,
-                        fontFamily = sceneFont(line.part, text, state), maxLines = 1,
+                        fontFamily = sceneFont(face, line.part, text, line.size, state), maxLines = 1,
                         letterSpacing = if (spec.trackingEm == 0f) TextUnit.Unspecified else spec.trackingEm.em)
             }
         }
@@ -348,7 +462,7 @@ private fun SceneText(line: SceneLine, state: NowPlayingFaceState, now: SceneMom
                 TrackTimeText(
                         text = text, state = state.copy(trackTimeFontKey = null),
                         color = Color(line.color), fontSize = size, textAlign = align,
-                        fontFamily = sceneFont(line.part, text, state), fontFeatures = "tnum")
+                        fontFamily = sceneFont(face, line.part, text, line.size, state), fontFeatures = "tnum")
             }
         }
     }
@@ -359,7 +473,9 @@ private fun SceneText(line: SceneLine, state: NowPlayingFaceState, now: SceneMom
  * Sans Flex with its own axes, come from where every other layout takes them.
  */
 @Composable
-private fun sceneFont(part: SceneLine.Part, text: String, state: NowPlayingFaceState): FontFamily {
+private fun sceneFont(
+        face: SceneFace, part: SceneLine.Part, text: String, size: Float, state: NowPlayingFaceState
+): FontFamily {
     val context = LocalContext.current
     val key = when (part) {
         SceneLine.Part.TITLE -> WatchTypography.titleFontKey(state.titleFontKey, state.fontKey)
@@ -383,8 +499,8 @@ private fun sceneFont(part: SceneLine.Part, text: String, state: NowPlayingFaceS
         SceneLine.Part.CLOCK -> state.clockTypography
         SceneLine.Part.TIME -> state.trackTimeTypography
     }
-    val font = SceneFont(key, spec.weight, italic = spec.italic)
-    return FontFamily(watchSceneFonts(context).typefaceFor(font, text))
+    return FontFamily(watchSceneFonts(context)
+            .typefaceFor(face.fontOf(part, key, spec.weight, spec.italic, size), text))
 }
 
 /** [content], with a small triangle before it while the song is paused. */
@@ -460,6 +576,9 @@ internal object SceneStudio {
         return made
     }
 }
+
+/** The mode that writes a text on as many lines as it has, without fitting it any further. */
+private const val WRITTEN_LINES = "wrap5"
 
 private const val SETTLE_MS = 120L
 private const val SHORTEST_PAUSE_MS = 33L

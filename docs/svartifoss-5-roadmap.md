@@ -129,7 +129,7 @@ First checked on an Android 15 emulator. Phone checks began with GitHub debug `8
 | # | Work | Status |
 | --- | --- | --- |
 | I1 | The shared drawing base, and Basalt | done and seen on the Wear OS emulator. Pending: the real watch |
-| I2 | The other 19, in five stages | open |
+| I2 | The other 19, in five stages | Satellite, Lunar, Stars and Kaleido are done and seen on the Wear OS emulator. Pending: the real watch, and the other 15 |
 | I3 | Community gallery, order in the pickers, documentation, battery and memory of all 20 | open |
 
 ### F. Before the launch

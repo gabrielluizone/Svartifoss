@@ -1,11 +1,11 @@
 # New layouts plan
 
-> **Status: approved on 2026-12-26, Basalt is in the app.** The owner saw 20 drawings and approved all of them. This file says how they get into the app and in what order.
+> **Status: approved on 2026-12-26, stages 1 and 2 are in the app.** The owner saw 20 drawings and approved all of them. This file says how they get into the app and in what order.
 
 | Stage | What | Status |
 | --- | --- | --- |
 | 1 | The shared drawing base, and Basalt from end to end | done in a cloud session, seen on the Wear OS emulator. Pending: battery and late frames on the real watch, and the owner's look |
-| 2 | Satellite, Lunar, Stars, Kaleido | open |
+| 2 | Satellite, Lunar, Stars, Kaleido | done in a cloud session, seen on the Wear OS emulator. Pending: the real watch, and the owner's look |
 | 3 | Movement, Cassette, Acoustic, Tuner | open |
 | 4 | Transit, Wheel, Bento | open |
 | 5 | Text as picture, first half: Swell, Side A, Countdown, Ticket | open |

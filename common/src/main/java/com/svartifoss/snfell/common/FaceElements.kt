@@ -91,6 +91,12 @@ object FaceElements {
             !PlayerBackgroundStyle.fromPreference(backgroundStyle).hidesArtwork ||
                     face in COVER_UNDER_HIDDEN_BACKGROUND_FACES
 
+    /** Layouts that show the time of day with hands, so that nothing about its text applies to them. */
+    private val WITHOUT_CLOCK_TEXT: Set<String> =
+            SceneFaces.ALL.filterNot { it.writesClock }.map { it.key }.toSet()
+
+    fun writesClock(face: String?): Boolean = face !in WITHOUT_CLOCK_TEXT
+
     fun drawsSourceIcon(face: String?): Boolean = face in SOURCE_ICON_FACES
 
     fun drawsTrackTime(face: String?): Boolean = face in TRACK_TIME_FACES

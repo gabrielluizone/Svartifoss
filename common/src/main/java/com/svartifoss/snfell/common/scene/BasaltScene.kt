@@ -78,11 +78,11 @@ internal object BasaltScene : Scene() {
         private val lit = rock(song, pen, lit = true)
         private val water = water(song, pen)
         private val mist = mist(song, pen)
-        private val shadow = LinearGradient(-16f, 0f, 16f, 0f,
+        private val shadow = LinearGradient(-16.6f, 0f, 16.6f, 0f,
                 intArrayOf(faded(BLACK, 0f), faded(BLACK, .72f), faded(BLACK, .72f), faded(BLACK, 0f)),
                 floatArrayOf(0f, .32f, .68f, 1f), Shader.TileMode.CLAMP)
         private val columns = columnsOf(song.title, song.artist)
-        private val veil = LinearGradient(0f, 32f, 0f, POOL,
+        private val veil = LinearGradient(0f, 30f, 0f, POOL + 1f,
                 intArrayOf(faded(tint(song), .5f), faded(tint(song), .26f), faded(tint(song), .1f)),
                 floatArrayOf(0f, .35f, 1f), Shader.TileMode.CLAMP)
         private val lip = LinearGradient(0f, 0f, 0f, 3.4f, faded(BLACK, .8f), faded(BLACK, 0f), Shader.TileMode.CLAMP)
@@ -141,9 +141,16 @@ internal object BasaltScene : Scene() {
             canvas.save()
             canvas.clipRect(x - 15f, top, x + 15f, POOL)
             if (now.flow < 1f) canvas.clipPath(icicles(pen, x, top, now.flow))
-            val shape = pen.polygon(x - 4.4f, top, x + 4.4f, top,
-                    x + lerp(4.4f, spread, .3f), 96f, x + spread * .94f, POOL,
-                    x - spread * .94f, POOL, x - lerp(4.4f, spread, .3f), 96f)
+            val shape = pen.shape {
+                val middle = lerp(4.4f, spread, .3f)
+                moveTo(x - 4.4f, top)
+                lineTo(x + 4.4f, top)
+                lineTo(x + middle, 96f)
+                lineTo(x + spread * .94f, POOL)
+                lineTo(x - spread * .94f, POOL)
+                lineTo(x - middle, 96f)
+                close()
+            }
             canvas.drawPath(shape, pen.shade(veil))
             // Ice has no gaps.
             if (now.flow < 1f) canvas.drawPath(shape, pen.fill(faded(frozen, .5f * (1f - now.flow))))
@@ -161,10 +168,12 @@ internal object BasaltScene : Scene() {
         private fun icicles(pen: ScenePen, x: Float, top: Float, flow: Float): Path {
             val down = flow * 90f
             val wide = 5.6f + flow * 10f
-            return pen.polygon(x - wide, top, x + wide, top,
-                    x + wide, 100f + down, x + wide * .78f, 124f + down, x + wide * .52f, 108f + down,
-                    x + wide * .14f, 146f + down, x - wide * .2f, 116f + down,
-                    x - wide * .52f, 134f + down, x - wide * .74f, 104f + down, x - wide, 115f + down)
+            return pen.shape {
+                moveTo(x - wide, top)
+                lineTo(x + wide, top)
+                for (corner in ICE.indices step 2) lineTo(x + wide * ICE[corner], ICE[corner + 1] + down)
+                close()
+            }
         }
 
         /**
@@ -229,6 +238,9 @@ internal object BasaltScene : Scene() {
         }
     }
 
+    /** The lower end of the ice, from right to left: how far to the side in parts of its width, and the height. */
+    private val ICE = floatArrayOf(1f, 100f, .78f, 124f, .52f, 108f, .14f, 146f, -.2f, 116f, -.52f, 134f,
+            -.74f, 104f, -1f, 115f)
     private const val ROWS = 12
     private const val RINGS = 4
     private const val RINGS_PER_SECOND = .5f

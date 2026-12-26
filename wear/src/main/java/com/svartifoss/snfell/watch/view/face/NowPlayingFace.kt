@@ -280,6 +280,8 @@ data class NowPlayingFaceState(
          *  metadata. */
         val upNextTitle: String = "",
         val upNextArtist: String = "",
+        /** Its cover, where the queue brought one. It is as small as a row of the queue needs. */
+        val upNextCover: android.graphics.Bitmap? = null,
 
         /**
          * The playback queue as renderable cards, current track first, for faces that show the

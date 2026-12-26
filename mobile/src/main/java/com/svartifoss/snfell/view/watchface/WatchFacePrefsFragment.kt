@@ -752,6 +752,7 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
             when (target) {
                 TypographyTarget.TRACK_TIME -> FaceElements.drawsTrackTime(face)
                 TypographyTarget.ICON -> FaceElements.drawsSourceIcon(face)
+                TypographyTarget.CLOCK -> FaceElements.writesClock(face)
                 else -> true
             }
 
@@ -781,6 +782,7 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
                 FaceElements.drawsTrackTime(face)
         root.findViewById<View>(R.id.typography_target_icon).isVisible =
                 FaceElements.drawsSourceIcon(face)
+        root.findViewById<View>(R.id.typography_target_clock).isVisible = FaceElements.writesClock(face)
         if (!typographyTargetDrawn(typographyTarget, face)) {
             typographyTarget = TypographyTarget.TITLE
         }
@@ -1795,6 +1797,10 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
                 root.findViewById(R.id.color_editor_palette_switch),
                 MiscPreferences.WEAR_NORMAL_COLOR_MULTI.key,
                 MiscPreferences.WEAR_NORMAL_COLOR_MULTI.defaultValue)
+
+        val writesClock = FaceElements.writesClock(readStringPreference("wear_screen_face", "classic"))
+        root.findViewById<View>(R.id.color_editor_target_clock).isVisible = writesClock
+        if (colorTarget == ColorTarget.CLOCK && !writesClock) colorTarget = ColorTarget.TITLE
 
         val targetGroup = root.findViewById<MaterialButtonToggleGroup>(R.id.color_editor_target_group)
         if (targetGroup.checkedButtonId != colorButtonIdFor(colorTarget)) {
