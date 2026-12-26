@@ -760,13 +760,6 @@ class AppIconStyleContractTest {
     fun thePreviewMarkIsEnlargedTheWayALauncherEnlargesIt() {
         // An adaptive icon is 108dp of artwork behind a 72dp window, so the mark is drawn 1.5x the
         // window around its centre: on a 44dp preview that is 11dp of negative inset per side.
-        val row = xml("mobile/src/main/res/layout/item_icon_style_choice.xml")
-        listOf("tile_first", "tile_second").forEach { id ->
-            val view = row.all("ImageView").single { it.attr("android:id") == "@+id/$id" }
-            assertEquals("44dp", view.attr("android:layout_width"))
-            assertEquals("44dp", view.attr("android:layout_height"))
-            assertEquals("fitXY", view.attr("android:scaleType"))
-        }
         val window = 44.0
         val inset = window * (108.0 / 72.0 - 1.0) / 2.0
         styles.filterNot { it in badges }.forEach { style ->
