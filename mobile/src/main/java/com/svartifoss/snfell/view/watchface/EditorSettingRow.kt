@@ -127,12 +127,17 @@ internal class EditorSettingRow private constructor(
         return this
     }
 
-    /** Binds an on/off setting: the title, an optional description, and the switch. */
+    /**
+     * Binds an on/off setting: the title, an optional description, and the switch. A row that is
+     * not [enabled] stays on the page with its reason in [descriptionText], so a setting this watch
+     * cannot use is explained instead of looking broken or missing.
+     */
     fun bindToggle(
             key: String,
             titleText: CharSequence,
             descriptionText: CharSequence?,
             checked: Boolean,
+            enabled: Boolean = true,
             onToggle: (Boolean) -> Unit
     ): EditorSettingRow {
         bindCommon(key, titleText, descriptionText)
@@ -141,6 +146,11 @@ internal class EditorSettingRow private constructor(
         chevron.visibility = View.GONE
         toggle.visibility = View.VISIBLE
         view.bindEditorSwitch(toggle, colors.accent, checked, onToggle)
+        view.isEnabled = enabled
+        toggle.isEnabled = enabled
+        // The title and the switch fade, the sentence saying why does not.
+        title.alpha = if (enabled) 1f else DISABLED_ALPHA
+        toggle.alpha = if (enabled) 1f else DISABLED_ALPHA
         return this
     }
 
@@ -159,6 +169,8 @@ internal class EditorSettingRow private constructor(
     }
 
     companion object {
+        private const val DISABLED_ALPHA = .5f
+
         fun inflate(parent: ViewGroup, colors: EditorRowColors): EditorSettingRow =
                 EditorSettingRow(
                         LayoutInflater.from(parent.context)

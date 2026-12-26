@@ -51,6 +51,17 @@ class AodEditorModelTest {
     }
 
     @Test
+    fun `the first tap is offered where the watch lets the app have it`() {
+        assertFalse(AodEditorModel.touchReachesPlayer(33))
+        assertTrue(AodEditorModel.touchReachesPlayer(34))
+        assertTrue(AodEditorModel.touchReachesPlayer(36))
+        // A watch that never said which Wear OS it runs is not told that it cannot.
+        assertTrue(AodEditorModel.touchReachesPlayer(null))
+        // Somebody who taps to see the time must not pause the music.
+        assertEquals(false, MiscPreferences.WEAR_AOD_TOUCH.defaultValue)
+    }
+
+    @Test
     fun `follow resolves to the awake face`() {
         // Every style rule is about the style actually drawn: judging the stored "follow" as if it
         // were a face key would hide the transport controls on every install that never changed it.

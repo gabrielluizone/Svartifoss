@@ -1072,7 +1072,7 @@
 
     <string name="category_wear_aod">Always-on display</string>
     <string name="setting_wear_aod_style">Always-on style</string>
-    <string name="setting_wear_aod_style_description">How the now-playing screen looks while the watch is in ambient mode. Follow face matches the selected face; Minimal shows only dimmed text on pure black for the longest battery life.</string>
+    <string name="setting_wear_aod_style_description">How the now-playing screen looks while the watch is in ambient mode. Follow face matches the selected face.</string>
     <string-array name="wear_aod_style_entries">
         <item>Follow face</item>
         <item>Classic</item>
@@ -1211,6 +1211,9 @@
     <string name="setting_wear_aod_show_clock_description">Display the clock when the watch is in ambient mode</string>
     <string name="setting_wear_aod_show_track_info">Track info on always-on display</string>
     <string name="setting_wear_aod_show_track_info_description">Show the track title and artist in ambient mode</string>
+    <string name="setting_wear_aod_touch">Act on the first tap</string>
+    <string name="setting_wear_aod_touch_description">A tap on the dimmed screen only wakes the watch. With this on, the same tap also does what that spot does on the player, such as pause or next track.</string>
+    <string name="setting_wear_aod_touch_unsupported">Needs Wear OS 5 or newer. On your watch the system keeps the tap that wakes the screen.</string>
 
     <string name="category_overlays_queue">Overlays &amp; queue</string>
     <string name="category_wf_panel_shared">Shared panel appearance</string>

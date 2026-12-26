@@ -1736,6 +1736,14 @@
             android:summary="@string/setting_wear_aod_show_track_info_description"
             android:layout="@layout/pref_switch_item" />
 
+        <com.matejdro.wearutils.preferences.compat.SwitchPreferenceEx
+            android:defaultValue="false"
+            android:key="wear_aod_touch"
+            android:icon="@drawable/ic_transport_controls"
+            android:title="@string/setting_wear_aod_touch"
+            android:summary="@string/setting_wear_aod_touch_description"
+            android:layout="@layout/pref_switch_item" />
+
     </PreferenceCategory>
 
 

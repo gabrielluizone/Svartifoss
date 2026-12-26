@@ -119,6 +119,24 @@ class ShippedDefaultsTest {
                         .filterNot { preferences.getJSONObject(it).getBoolean("value") })
     }
 
+    /**
+     * Google asks for at least 85% of the always-on screen to stay black. Every style of ours is
+     * under 15% lit without the cover; with it, a bright sleeve lights the whole glass. The queue
+     * pill goes with it: nothing on this screen can be pressed, and the player shows no such pill.
+     */
+    @Test
+    fun `the always-on screen starts black, with the clock on it`() {
+        fun on(key: String) = keys().filter { baseKey(it) == key }
+                .filter { preferences.getJSONObject(it).getBoolean("value") }
+        assertEquals(emptyList<String>(), on(MiscPreferences.WEAR_AOD_SHOW_ART.key))
+        assertEquals(emptyList<String>(), on(MiscPreferences.WEAR_AOD_SHOW_PILLS.key))
+        assertEquals(
+                "Layouts whose always-on screen hides the time",
+                emptyList<String>(),
+                keys().filter { baseKey(it) == MiscPreferences.WEAR_AOD_SHOW_CLOCK.key }
+                        .filterNot { preferences.getJSONObject(it).getBoolean("value") })
+    }
+
     @Test
     fun `nothing in the file names a picture or a font only one phone has`() {
         assertEquals(

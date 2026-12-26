@@ -49,10 +49,11 @@ class AppearancePreferenceScopingTest {
                 "wear_progress_weight",
                 // The queue's dimming of played tracks, likewise.
                 "wear_queue_dim_played",
-                // The always-on display's night dimming and burn-in shift: behaviour of the panel,
-                // not a look, and kept out of the theme contract for the same reason.
+                // The always-on display's night dimming, burn-in shift and first tap: behaviour of
+                // the panel, not a look, and kept out of the theme contract for the same reason.
                 "wear_aod_night_dim",
-                "wear_aod_shift"
+                "wear_aod_shift",
+                "wear_aod_touch"
         )
 
         /** Rows that are buttons, links or explanatory text rather than stored settings. */

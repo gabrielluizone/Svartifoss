@@ -80,8 +80,9 @@ class WatchPreviewParityTest {
                                 "be set at three in the morning.",
                 "wear_aod_shift" to
                         "How far the whole always-on panel hops between refreshes. A still " +
-                                "miniature never refreshes."
-                ,
+                                "miniature never refreshes.",
+                "wear_aod_touch" to
+                        "What a tap on the dimmed screen does. Nobody taps a miniature.",
                 "wear_keep_screen_on" to
                         "Holds the display against the inactivity timeout; draws nothing.",
                 "wear_gestures_mode" to
