@@ -25,6 +25,7 @@ import com.svartifoss.snfell.watch.view.metadata.MetadataFeed
 import com.svartifoss.snfell.watch.view.lyrics.LyricsUiState
 import com.svartifoss.snfell.common.CustomLists
 import com.svartifoss.snfell.common.TrackButtonJump
+import com.svartifoss.snfell.common.SampledBitmaps
 import com.svartifoss.snfell.common.actions.StandardActions
 import com.svartifoss.snfell.common.buttonconfig.ButtonInfo
 import com.svartifoss.snfell.common.buttonconfig.GESTURE_LONG_TAP
@@ -1327,8 +1328,35 @@ class MusicViewModel @Inject constructor(
         }
     }
 
-    /** The picture of the player's own button lands after the state that names it. */
-    private val likeIconListener = Observer<Map<String, ByteArray>> { publishLike.run() }
+    // The message can arrive before its assets. Retain decoded images only for this state
+    // so a late icon from a previous app cannot replace the current player's controls.
+    private val decodedPlayerIcons = mutableMapOf<String, Bitmap>()
+
+    private fun publishPlayerIcons() {
+        val state = latestMusicState
+        val keys = state?.playerIconKeysMap.orEmpty()
+        decodedPlayerIcons.keys.retainAll(keys.values)
+        val icons = buildMap {
+            for ((action, key) in keys) {
+                val bitmap = decodedPlayerIcons[key] ?: run {
+                    val png = actionIcons.value?.get(key) ?: return@run null
+                    SampledBitmaps.decode(png, SampledBitmaps.screenPx(application.resources))
+                            ?.also { decodedPlayerIcons[key] = it }
+                } ?: continue
+                put(action, bitmap)
+                if (action == StandardActions.ACTION_PLAY || action == StandardActions.ACTION_PAUSE) {
+                    put(StandardActions.ACTION_PLAY_PAUSE, bitmap)
+                }
+            }
+        }
+        playbackConfig.playerIcons = icons
+        stoppedConfig.playerIcons = icons
+    }
+
+    private val actionIconListener = Observer<Map<String, ByteArray>> {
+        publishLike.run()
+        publishPlayerIcons()
+    }
 
     /** Likes the track that is playing, or takes the like back. */
     fun pressLike() {
@@ -1476,6 +1504,7 @@ class MusicViewModel @Inject constructor(
         }
 
         latestMusicState = newMusicState
+        publishPlayerIcons()
         likeStatus.onState(newMusicState ?: NOTHING_TO_LIKE)
         publishLike.run()
         // The anchor itself is no longer kept here. A state from the phone was recorded into
@@ -1505,7 +1534,7 @@ class MusicViewModel @Inject constructor(
         // removed in onCleared so it dies with this ViewModel rather than with the connection.
         phoneConnection.notification.observeForever(notificationRelay)
         phoneConnection.actionRefused.observeForever(refusalRelay)
-        phoneConnection.actionIcons.observeForever(likeIconListener)
+        phoneConnection.actionIcons.observeForever(actionIconListener)
 
         musicState.addSource(phoneConnection.musicState, musicStateListener)
 
@@ -1541,7 +1570,7 @@ class MusicViewModel @Inject constructor(
     override fun onCleared() {
         phoneConnection.notification.removeObserver(notificationRelay)
         phoneConnection.actionRefused.removeObserver(refusalRelay)
-        phoneConnection.actionIcons.removeObserver(likeIconListener)
+        phoneConnection.actionIcons.removeObserver(actionIconListener)
         // Both feeds, not just the one: each holds observeForever hooks on PhoneConnection's
         // musicState, and that LiveData is one of the ones whose activity decides whether the
         // connection is open. The lyrics feed was left behind when the app closed on the Verse

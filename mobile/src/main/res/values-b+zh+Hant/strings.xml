@@ -234,7 +234,7 @@
     <string name="gesture_double_press">雙按</string>
     <string name="gesture_long_press">長按</string>
     <string name="gesture_swipe_action">動作</string>
-    <string name="center_button_quick_panel_note">雙擊中央一律開啟「快速動作」。長按會執行「設定 → 行為」中選擇的項目。在此指派中央輕觸不會改變這兩種手勢。</string>
+    <string name="player_controls_icons">使用 Android 媒體播放器圖示</string>
     <string name="start_playback">開始播放</string>
     <string name="uninstalled_app">已解除安裝的應用程式</string>
 

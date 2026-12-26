@@ -530,6 +530,9 @@ data class NowPlayingFaceState(
          *  skip icon and behaviour. Descriptions travel with the bitmaps so accessibility never
          *  announces “Previous” for a button configured as Volume, Search, etc. */
         val skipIconChoice: String = "follow",
+        val centerPlayerIcon: androidx.compose.ui.graphics.ImageBitmap? = null,
+        val leftPlayerIcon: Boolean = false,
+        val rightPlayerIcon: Boolean = false,
         val leftActionKey: String? = null,
         val rightActionKey: String? = null,
         val leftActionIcon: androidx.compose.ui.graphics.ImageBitmap? = null,
@@ -783,12 +786,10 @@ interface NowPlayingFaceListener {
     /** Single tap on the central play/pause control. */
     fun onPlayPauseTap()
 
-    /** Double tap on the central control - toggles the quick actions panel, matching the
-     *  classic face's center tap zone. */
+    /** Runs the configured double tap, defaulting to Quick actions. */
     fun onCenterDoubleTap()
 
-    /** Long press on the central control - opens the queue when the corresponding preference
-     *  is enabled, matching the classic face's center tap zone. */
+    /** Runs the shared center hold setting, defaulting to the theme picker. */
     fun onCenterLongPress()
 
     fun onSkipPreviousTap()
@@ -832,5 +833,6 @@ interface NowPlayingFaceListener {
 data class SkipNudge(val next: Boolean, val count: Int)
 
 internal fun NowPlayingFaceState.skipGlyph(next: Boolean): Int? =
-        com.svartifoss.snfell.common.SkipGlyphs.overrideFor(
+        if (if (next) rightPlayerIcon else leftPlayerIcon) null
+        else com.svartifoss.snfell.common.SkipGlyphs.overrideFor(
                 skipIconChoice, if (next) rightActionKey else leftActionKey, next)

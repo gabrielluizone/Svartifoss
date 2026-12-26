@@ -1218,6 +1218,7 @@ class PhoneConnection @Inject constructor(@ApplicationContext private val contex
         val missing = state.mediaActionsList
                 .filter { !it.hasIconPng() && it.iconKey.isNotEmpty() }
                 .map { it.iconKey }
+                .plus(state.playerIconKeysMap.values)
                 .distinct()
                 .filter { key -> synchronized(actionIconStore) { actionIconStore[key] == null } }
         if (missing.isEmpty()) return

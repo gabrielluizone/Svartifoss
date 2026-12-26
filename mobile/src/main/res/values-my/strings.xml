@@ -660,7 +660,7 @@
     <string name="gesture_double_press">နှစ်ချက်နှိပ်</string>
     <string name="gesture_long_press">ကြာကြာနှိပ်</string>
     <string name="gesture_swipe_action">လုပ်ဆောင်ချက်</string>
-    <string name="center_button_quick_panel_note">အလယ်ကို နှစ်ချက်နှိပ်ခြင်းက Quick actions ကို အမြဲဖွင့်သည်။ ကြာကြာနှိပ်ခြင်းက Settings → Behavior ထဲက ရွေးချယ်မှုကို လုပ်ဆောင်သည်။ ဤနေရာတွင် center tap ကို သတ်မှတ်သော်လည်း ထို gesture နှစ်ခု မပြောင်းပါ။</string>
+    <string name="player_controls_icons">Android မီဒီယာဖွင့်စက်၏ အိုင်ကွန်များကို သုံးရန်</string>
     <string name="start_playback">Playback စရန်</string>
     <string name="uninstalled_app">ဖယ်ရှားထားသော app</string>
     <string name="play_app">%1$s ဖွင့်ရန်</string>

@@ -32,6 +32,30 @@ class PlayerControlsTest {
             listOf(Press(tap), Press(double), Press(long))
 
     @Test
+    fun `player icons are opt in and only affect presses left to the app`() {
+        val before = presses(ACTION_SKIP_TO_PREV, ACTION_VOLUME_UP, ACTION_SKIP_TO_NEXT)
+        assertFalse(PlayerControls.usesPlayerIcons(left, before))
+        val checked = PlayerControls.withPlayerIcons(left, before, checked = true)
+        assertEquals(listOf(Press(ACTION_SKIP_TO_PREV, usePlayerIcon = true),
+                Press(ACTION_VOLUME_UP), Press(ACTION_SKIP_TO_NEXT, usePlayerIcon = true)), checked)
+        assertTrue(PlayerControls.usesPlayerIcons(left, checked))
+        assertEquals(before, PlayerControls.withPlayerIcons(left, checked, checked = false))
+        val off = PlayerControls.turned(left, checked, on = false)
+        assertFalse(PlayerControls.usesPlayerIcons(left, off))
+        assertEquals(off, PlayerControls.withPlayerIcons(left, off, checked = true))
+        assertEquals(checked, PlayerControls.turned(left, off, on = true))
+    }
+
+    @Test
+    fun `the fallback center tap can keep an icon choice without touching quick actions`() {
+        val quick = "quick"
+        val checked = PlayerControls.withPlayerIcons(centre, presses(null, quick), checked = true)
+        assertEquals(Press(ACTION_PLAY_PAUSE, usePlayerIcon = true), checked.first())
+        assertEquals(Press(quick), checked[1])
+        assertEquals(Press(null), checked[2])
+    }
+
+    @Test
     fun `the sides and the centre have a place in every music app`() {
         assertEquals(ACTION_SKIP_TO_PREV, left)
         assertEquals(ACTION_SKIP_TO_NEXT, right)

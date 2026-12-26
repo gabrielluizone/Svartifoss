@@ -241,7 +241,7 @@ Svartifoss — Исландиядағы сарқыраманы
     <string name="gesture_double_press">Екі рет басу</string>
     <string name="gesture_long_press">Ұзақ басу</string>
     <string name="gesture_swipe_action">Әрекет</string>
-    <string name="center_button_quick_panel_note">Ортаны екі рет түрту әрдайым Quick actions ашады. Ұзақ басу Settings → Behavior ішіндегі таңдауды орындайды. Мұнда ортаны түрту әрекетін тағайындағанда бұл қимылдардың ешқайсысы өзгермейді.</string>
+    <string name="player_controls_icons">Android медиа ойнатқышының белгішелерін пайдалану</string>
     <string name="start_playback">Ойнатуды бастау</string>
     <string name="uninstalled_app">Жойылған қолданба</string>
 

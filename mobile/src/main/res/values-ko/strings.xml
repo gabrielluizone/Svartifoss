@@ -234,7 +234,7 @@
     <string name="gesture_double_press">두 번 누르기</string>
     <string name="gesture_long_press">길게 누르기</string>
     <string name="gesture_swipe_action">동작</string>
-    <string name="center_button_quick_panel_note">가운데를 두 번 탭하면 항상 빠른 동작이 열립니다. 길게 누르면 설정 → 동작에서 선택한 항목이 실행됩니다. 여기에서 가운데 탭을 지정해도 두 제스처는 바뀌지 않습니다.</string>
+    <string name="player_controls_icons">Android 미디어 플레이어 아이콘 사용</string>
     <string name="start_playback">재생 시작</string>
     <string name="uninstalled_app">제거된 앱</string>
 

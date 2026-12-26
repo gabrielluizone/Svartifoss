@@ -226,7 +226,7 @@
     <string name="gesture_double_press">Tvöfalt ýti</string>
     <string name="gesture_long_press">Langt ýti</string>
     <string name="gesture_swipe_action">Aðgerð</string>
-    <string name="center_button_quick_panel_note">Tvöfalt ýti í miðju opnar alltaf flýtiaðgerðir. Langt ýti framkvæmir valið undir Stillingar → Hegðun. Hvorug bendingin breytist þegar þú úthlutar miðjuýtinu hér.</string>
+    <string name="player_controls_icons">Nota tákn úr miðlaspilara Android</string>
     <string name="start_playback">Hefja spilun</string>
     <string name="uninstalled_app">Fjarlægt app</string>
 

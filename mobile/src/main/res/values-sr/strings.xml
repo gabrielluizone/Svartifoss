@@ -236,7 +236,7 @@
     <string name="gesture_double_press">Двоструки притисак</string>
     <string name="gesture_long_press">Дуги притисак</string>
     <string name="gesture_swipe_action">Радња</string>
-    <string name="center_button_quick_panel_note">Двоструки додир центра увек отвара Брзе радње. Дуги притисак покреће избор из Подешавања → Понашање. Ниједан гест се не мења када овде доделите додир центра.</string>
+    <string name="player_controls_icons">Користи иконе Android медија плејера</string>
     <string name="start_playback">Покрени репродукцију</string>
     <string name="uninstalled_app">Деинсталирана апликација</string>
 

@@ -3,7 +3,7 @@ package com.svartifoss.snfell.watch.config
 import android.graphics.Bitmap
 import android.graphics.drawable.Drawable
 
-class ButtonAction(
+data class ButtonAction(
         val key: String,
         val icon: Drawable?,
         val title: String? = null,
@@ -49,7 +49,10 @@ class ButtonAction(
         val followsPlayer: Boolean = true,
         /** False while what is playing has no use for the button: a like the player does not offer.
          *  It is drawn faint, and says why when it is pressed. */
-        val possible: Boolean = true
+        val possible: Boolean = true,
+        /** What the phone requested, and whether the current session supplied a matching icon. */
+        val usePlayerIcon: Boolean = false,
+        val showsPlayerIcon: Boolean = false
 ) {
     override fun toString(): String {
         return "ButtonAction(key='$key', icon=$icon, title=$title, " +

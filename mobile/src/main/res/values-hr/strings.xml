@@ -236,7 +236,7 @@
     <string name="gesture_double_press">Dvostruki pritisak</string>
     <string name="gesture_long_press">Dugi pritisak</string>
     <string name="gesture_swipe_action">Radnja</string>
-    <string name="center_button_quick_panel_note">Dvostruki dodir središta uvijek otvara Brze radnje. Dugi pritisak pokreće odabir iz Postavke → Ponašanje. Nijedna se gesta ne mijenja kada ovdje dodijelite dodir središta.</string>
+    <string name="player_controls_icons">Upotrijebi ikone Androidova reproduktora</string>
     <string name="start_playback">Pokreni reprodukciju</string>
     <string name="uninstalled_app">Deinstalirana aplikacija</string>
 

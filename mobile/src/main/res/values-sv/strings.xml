@@ -242,7 +242,7 @@ som vatten över sten.
     <string name="gesture_double_press">Dubbeltryck</string>
     <string name="gesture_long_press">Långtryck</string>
     <string name="gesture_swipe_action">Åtgärd</string>
-    <string name="center_button_quick_panel_note">Ett dubbeltryck i mitten öppnar alltid Snabbåtgärder. Ett långtryck där kör valet under Inställningar → Beteende. Ingen av gesterna ändras när du tilldelar mittentrycket här.</string>
+    <string name="player_controls_icons">Använd ikonerna från Androids mediespelare</string>
     <string name="start_playback">Starta uppspelning</string>
     <string name="uninstalled_app">Avinstallerad app</string>
 

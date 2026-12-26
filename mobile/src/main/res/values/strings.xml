@@ -335,7 +335,7 @@
     <string name="player_controls_next">Next track, or some seconds ahead where the app offers that, like most podcast apps.</string>
     <string name="player_controls_tracks">Previous and next track, or some seconds back and ahead where the app offers that, like most podcast apps.</string>
     <string name="player_controls_play">Play and pause, like the button of the app itself.</string>
-    <string name="center_button_quick_panel_note">Double-tapping the center always opens Quick actions. Long-pressing it runs the choice under Settings → Behavior. Neither gesture changes when you assign the center tap here.</string>
+    <string name="player_controls_icons">Use Android media player icons</string>
     <string name="start_playback">Start playback</string>
     <string name="uninstalled_app">Uninstalled app</string>
 

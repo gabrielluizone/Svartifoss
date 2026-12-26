@@ -19,10 +19,18 @@ import androidx.core.content.ContextCompat
 import androidx.core.view.isVisible
 import androidx.fragment.app.DialogFragment
 import androidx.fragment.app.FragmentContainerView
+import androidx.preference.PreferenceManager
 import com.svartifoss.snfell.R
 import com.svartifoss.snfell.view.applyLyraDialogStyling
 import com.svartifoss.snfell.view.settings.lyraRuntimeAccent
 import com.svartifoss.snfell.actions.NullAction
+import com.svartifoss.snfell.actions.OpenFacePickerAction
+import com.svartifoss.snfell.actions.OpenPlaylistAction
+import com.svartifoss.snfell.actions.OpenQuickActionsPanelAction
+import com.svartifoss.snfell.actions.playback.LikeAction
+import com.svartifoss.snfell.actions.playback.RestartTrackAction
+import com.svartifoss.snfell.common.CenterLongPressAction
+import com.svartifoss.snfell.common.MiscPreferences
 import com.svartifoss.snfell.actions.PhoneAction
 import com.svartifoss.snfell.actions.playback.PlayPauseToggleAction
 import com.svartifoss.snfell.actions.playback.SkipToNextAction
@@ -32,7 +40,6 @@ import com.svartifoss.snfell.common.ArmGesture
 import com.svartifoss.snfell.common.DoublePinchGesture
 import com.svartifoss.snfell.common.SwipeGesture
 import com.svartifoss.snfell.common.actions.StandardActions
-import com.svartifoss.snfell.common.buttonconfig.ButtonGesture
 import com.svartifoss.snfell.common.buttonconfig.ButtonInfo
 import com.svartifoss.snfell.common.buttonconfig.GESTURE_DOUBLE_TAP
 import com.svartifoss.snfell.common.buttonconfig.GESTURE_LONG_TAP
@@ -103,11 +110,14 @@ class GesturePickerFragment : DialogFragment() {
     private lateinit var buttonName: String
     private var supportsLongPress: Boolean = false
 
-    /** True for an input with no double press of its own: a swipe, a hand gesture, the centre and the
+    /** True for an input with no double press of its own: a swipe, a hand gesture and the
      *  mini buttons. */
     private var singleActionOnly: Boolean = false
 
     private lateinit var actions: Array<PhoneAction?>
+    private val isCenter: Boolean
+        get() = !baseButtonInfo.physicalButton && baseButtonInfo.buttonCode == CenterButton.TAP
+    private var pendingCenterHold: String? = null
 
     /** What the music app has in the place of this button. See [PlayerControls]. */
     private var ownAction: String? = null
@@ -149,6 +159,10 @@ class GesturePickerFragment : DialogFragment() {
             buttonConfig.getScreenAction(baseButtonInfo.copy(gesture = it))
         }
         ownAction = PlayerControls.ownAction(baseButtonInfo)
+        if (isCenter) {
+            // This gesture has one owner across both playback states, shared with Settings.
+            actions[GESTURE_LONG_TAP] = null
+        }
     }
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
@@ -189,12 +203,9 @@ class GesturePickerFragment : DialogFragment() {
             set.row.mark.isVisible = isPressed
         }
 
-        updateButton(buttons.elementAt(0), GESTURE_SINGLE_TAP)
-        updateButton(buttons.elementAt(1), GESTURE_DOUBLE_TAP)
-        updateButton(buttons.elementAt(2), GESTURE_LONG_TAP)
+        buttons.forEachIndexed { gesture, set -> updateButton(set, displayedAction(gesture)) }
         showPlayerControls()
 
-        binding.customizeIcon.isVisible = !baseButtonInfo.physicalButton
         // The button's colour is @color/lyra_accent in the layout, which is the *static* sage
         // rather than whatever accent is on screen. Lifted against the popup's own surface, since a
         // very light album colour needs more of a push there than it does on the page behind it.
@@ -217,11 +228,6 @@ class GesturePickerFragment : DialogFragment() {
         binding.doublePress.root.isVisible = !singleActionOnly
         binding.doublePressRule.isVisible = !singleActionOnly
 
-        // The center tap zone is the one button whose non-editable gestures still do something
-        // (double tap opens the quick panel) - call that out since nothing else on screen does.
-        binding.centerButtonNote.isVisible =
-                !baseButtonInfo.physicalButton && baseButtonInfo.buttonCode == CenterButton.TAP
-
         val note = requireArguments().getCharSequence(PARAM_NOTE)
         binding.inputNote.text = note
         binding.inputNote.isVisible = !note.isNullOrBlank()
@@ -235,7 +241,9 @@ class GesturePickerFragment : DialogFragment() {
         binding.customizeIcon.setOnClickListener { startIconSelection() }
         binding.singlePress.root.setOnClickListener { changeAction(GESTURE_SINGLE_TAP) }
         binding.doublePress.root.setOnClickListener { changeAction(GESTURE_DOUBLE_TAP) }
-        binding.longPress.root.setOnClickListener { changeAction(GESTURE_LONG_TAP) }
+        binding.longPress.root.setOnClickListener {
+            if (isCenter) chooseCenterHold() else changeAction(GESTURE_LONG_TAP)
+        }
         binding.okButton.setOnClickListener { save() }
         binding.cancelButton.setOnClickListener { dismiss() }
     }
@@ -252,11 +260,49 @@ class GesturePickerFragment : DialogFragment() {
                 WindowManager.LayoutParams.WRAP_CONTENT)
     }
 
+    private fun centerHold(): CenterLongPressAction = CenterLongPressAction.resolve(
+            pendingCenterHold ?: PreferenceManager.getDefaultSharedPreferences(requireContext())
+                    .getString(MiscPreferences.WEAR_CENTER_LONG_PRESS.key, null))
+
+    private fun displayedAction(gesture: Int): PhoneAction? {
+        actions[gesture]?.let { return it }
+        if (!isCenter) return null
+        val context = requireContext()
+        return when (gesture) {
+            GESTURE_SINGLE_TAP -> PlayPauseToggleAction(context)
+            GESTURE_DOUBLE_TAP -> OpenQuickActionsPanelAction(context)
+            else -> when (centerHold()) {
+                CenterLongPressAction.FACES -> OpenFacePickerAction(context)
+                CenterLongPressAction.QUEUE -> OpenPlaylistAction(context)
+                CenterLongPressAction.RESTART -> RestartTrackAction(context)
+                CenterLongPressAction.LIKE -> LikeAction(context)
+                CenterLongPressAction.NONE -> null
+            }
+        }
+    }
+
+    private fun chooseCenterHold() {
+        val values = resources.getStringArray(R.array.wear_center_long_press_values)
+        val current = centerHold()
+        val selected = values.indexOfFirst { CenterLongPressAction.resolve(it) == current }
+        AlertDialog.Builder(requireContext())
+                .setTitle(R.string.setting_wear_center_long_press)
+                .setSingleChoiceItems(R.array.wear_center_long_press_entries, selected) { dialog, which ->
+                    pendingCenterHold = values[which]
+                    updateButton(buttons[GESTURE_LONG_TAP], displayedAction(GESTURE_LONG_TAP))
+                    dialog.dismiss()
+                }
+                .setNegativeButton(android.R.string.cancel, null)
+                .show()
+                .applyLyraDialogStyling(accent = lyraRuntimeAccent())
+    }
+
     private fun changeAction(gesture: Int) {
+        if (gesture == GESTURE_SINGLE_TAP && !binding.singlePress.root.isEnabled) return
         val requestCode = REQUEST_CODE_PICK_ACTION + gesture
         val intent = Intent(activity, ActionPickerActivity::class.java)
                 .putExtra(ActionPickerActivity.EXTRA_CURRENT_ACTION,
-                        (actions[gesture] ?: NullAction(requireContext())).serialize())
+                        (displayedAction(gesture) ?: NullAction(requireContext())).serialize())
         // A swipe or a pinch has only one way to be made, so its own name says everything.
         if (isPressed) {
             intent.putExtra(ActionPickerActivity.EXTRA_HEADING, getString(gestureName(gesture)))
@@ -269,7 +315,7 @@ class GesturePickerFragment : DialogFragment() {
     }
 
     private fun presses(): List<PlayerControls.Press> = actions.map {
-        PlayerControls.Press(it?.let(::actionKeyOf), it?.followsPlayer ?: true)
+        PlayerControls.Press(it?.let(::actionKeyOf), it?.followsPlayer ?: true, it?.usePlayerIcon == true)
     }
 
     private fun showPlayerControls() {
@@ -277,6 +323,23 @@ class GesturePickerFragment : DialogFragment() {
         val offered = PlayerControls.isOffered(ownAction, presses)
         binding.playerControls.isVisible = offered
         binding.playerControlsRule.isVisible = offered
+        val on = PlayerControls.isOn(ownAction, presses)
+        val useIcons = PlayerControls.usesPlayerIcons(ownAction, presses)
+        binding.singlePress.root.apply {
+            isEnabled = !on
+            alpha = if (on) 0.38f else 1f
+        }
+        binding.singlePressConfigFragment.isVisible = !on
+        binding.customizeIcon.isVisible = !baseButtonInfo.physicalButton && !useIcons
+        binding.playerIconsRow.isVisible = on
+        binding.playerIcons.apply {
+            setOnCheckedChangeListener(null)
+            isChecked = useIcons
+            setOnCheckedChangeListener { _, checked ->
+                applyPresses(PlayerControls.withPlayerIcons(ownAction, presses, checked))
+                showPlayerControls()
+            }
+        }
         if (!offered) return
 
         val governed = PlayerControls.actionsOf(ownAction, presses)
@@ -289,25 +352,33 @@ class GesturePickerFragment : DialogFragment() {
             else -> R.string.player_controls_play
         })
         binding.playerControls.bindEditorSwitch(binding.playerControlsSwitch.root, markAccent,
-                PlayerControls.isOn(ownAction, presses), ::leaveToMusicApp)
+                on, ::leaveToMusicApp)
     }
 
     /** Changes copies, because [actions] are the assignments in use until this window is saved. */
     private fun leaveToMusicApp(leave: Boolean) {
-        val before = presses()
         val replaced = replacedAction
         if (!leave && replaced != null) {
             replacedAction = null
             changeTo(GESTURE_SINGLE_TAP, replaced)
-        } else PlayerControls.turned(ownAction, before, leave).forEachIndexed { gesture, press ->
+        } else {
+            applyPresses(PlayerControls.turned(ownAction, presses(), leave))
+        }
+        showPlayerControls()
+    }
+
+    private fun applyPresses(after: List<PlayerControls.Press>) {
+        val before = presses()
+        after.forEachIndexed { gesture, press ->
             if (press == before[gesture]) return@forEachIndexed
             val current = actions[gesture]
             val same = press.actionKey == before[gesture].actionKey
             if (!same) replacedAction = current
-            changeTo(gesture, (if (same) copyOf(current!!) else newAction(press.actionKey!!))
-                    .apply { followsPlayer = press.followsPlayer })
+            val action = if (same) copyOf(current!!) else newAction(press.actionKey!!)
+            action.followsPlayer = press.followsPlayer
+            action.usePlayerIcon = press.usePlayerIcon
+            changeTo(gesture, action)
         }
-        showPlayerControls()
     }
 
     private fun changeTo(gesture: Int, action: PhoneAction) {
@@ -336,13 +407,6 @@ class GesturePickerFragment : DialogFragment() {
         gesture == GESTURE_DOUBLE_TAP -> R.string.gesture_double_press
         gesture == GESTURE_LONG_TAP -> R.string.gesture_long_press
         else -> R.string.gesture_single_press
-    }
-
-    private fun updateButton(buttonSet: ButtonSet, @ButtonGesture gesture: Int) {
-        val phoneAction = actions[gesture]
-
-
-        updateButton(buttonSet, phoneAction)
     }
 
     private fun updateButton(buttonSet: ButtonSet, phoneAction: PhoneAction?) {
@@ -394,12 +458,17 @@ class GesturePickerFragment : DialogFragment() {
     }
 
     fun save() {
+        pendingCenterHold?.let {
+            PreferenceManager.getDefaultSharedPreferences(requireContext()).edit()
+                    .putString(MiscPreferences.WEAR_CENTER_LONG_PRESS.key, it).apply()
+        }
         val anyActionHasConfigFragment = buttons
                 .mapNotNull { childFragmentManager.findFragmentById(it.configFragmentContainer.id) }
                 .isNotEmpty()
 
         if (anyActionChanged || anyActionHasConfigFragment) {
             for ((gesture, action) in actions.withIndex()) {
+                if (isCenter && gesture == GESTURE_LONG_TAP) continue
                 val button = buttons[gesture]
                 if (action != null) {
                     @Suppress("UNCHECKED_CAST")
@@ -434,7 +503,7 @@ class GesturePickerFragment : DialogFragment() {
 
     /** On a copy, as every change here: the button keeps its icon if the window is not saved. */
     private fun applyPickedIcon(iconUri: android.net.Uri, bitmap: android.graphics.Bitmap) {
-        val action = actions[GESTURE_SINGLE_TAP]?.let(::copyOf) ?: NullAction(requireContext())
+        val action = displayedAction(GESTURE_SINGLE_TAP)?.let(::copyOf) ?: NullAction(requireContext())
         action.customIconUri = iconUri
         customIconStorage.setIcon(iconUri, bitmap)
         changeTo(GESTURE_SINGLE_TAP, action)
@@ -487,7 +556,10 @@ class GesturePickerFragment : DialogFragment() {
         if (requestCode in REQUEST_CODE_PICK_ACTION until REQUEST_CODE_PICK_ACTION_TO) {
             val gesture = requestCode - REQUEST_CODE_PICK_ACTION
             val actionBundle = data.getParcelableExtra<PersistableBundle>(ActionPickerActivity.EXTRA_ACTION_BUNDLE)
+            // The picker returns null for None. An absent center assignment has a built-in
+            // fallback, so an explicit None must travel to the watch as an action.
             val action = PhoneAction.deserialize<PhoneAction>(requireActivity(), actionBundle)
+                    ?: if (isCenter) NullAction(requireContext()) else null
 
             // Choosing an action never turns the switch on: with it off, the button does what
             // its name says, and so does the next one somebody puts there.
@@ -495,13 +567,17 @@ class GesturePickerFragment : DialogFragment() {
             if (PlayerControls.isOffered(ownAction, presses) &&
                     !PlayerControls.isOn(ownAction, presses)) {
                 action?.followsPlayer = false
+            } else if (PlayerControls.usesPlayerIcons(ownAction, presses) &&
+                    action != null && actionKeyOf(action) in setOf(
+                            StandardActions.ACTION_SKIP_TO_PREV, StandardActions.ACTION_SKIP_TO_NEXT)) {
+                action.usePlayerIcon = true
             }
             if (gesture == GESTURE_SINGLE_TAP) replacedAction = null
 
             anyActionChanged = anyActionChanged || action != actions[gesture]
 
             actions[gesture] = action
-            updateButton(buttons[gesture], action)
+            updateButton(buttons[gesture], displayedAction(gesture))
             showPlayerControls()
         } else if (requestCode == REQUEST_CODE_PICK_ICON) {
             val iconUri = data.data!!

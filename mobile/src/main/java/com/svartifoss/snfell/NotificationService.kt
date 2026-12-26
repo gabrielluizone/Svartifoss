@@ -138,7 +138,7 @@ class NotificationService : NotificationListenerService() {
     }
 
     private fun shouldRun(): Boolean {
-        return MiscPreferences.isAnyKindOfAutoStartEnabled(preferences) ||
+        return playerIconsNeeded || MiscPreferences.isAnyKindOfAutoStartEnabled(preferences) ||
                 Preferences.getString(preferences, MiscPreferences.WEAR_QUICK_PANEL_SOURCE) == "session"
     }
 
@@ -213,6 +213,16 @@ class NotificationService : NotificationListenerService() {
     }
 
     companion object {
+        // Only the active music service needs transport icons. Unbinding the quick panel
+        // must not remove them while a button is using them.
+        private var playerIconsNeeded = false
+
+        fun setPlayerIconsNeeded(context: Context, needed: Boolean) {
+            if (playerIconsNeeded == needed) return
+            playerIconsNeeded = needed
+            updateQuickActionsBinding(context)
+        }
+
         fun isEnabled(context: Context): Boolean {
             val component = ComponentName(context, NotificationService::class.java)
             val enabledListeners = Settings.Secure.getString(context.contentResolver,
@@ -261,7 +271,7 @@ class NotificationService : NotificationListenerService() {
         ) {
             if (Build.VERSION.SDK_INT < Build.VERSION_CODES.N || !isEnabled(context)) return
             val prefs = PreferenceManager.getDefaultSharedPreferences(context)
-            val shouldBind = (autoStartEnabledOverride
+            val shouldBind = playerIconsNeeded || (autoStartEnabledOverride
                     ?: MiscPreferences.isAnyKindOfAutoStartEnabled(prefs)) ||
                     Preferences.getString(prefs, MiscPreferences.WEAR_QUICK_PANEL_SOURCE) == "session"
             val component = ComponentName(context, NotificationService::class.java)

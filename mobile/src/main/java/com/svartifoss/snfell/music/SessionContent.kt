@@ -53,13 +53,14 @@ class SessionContent(private val context: Context) {
         if (state.actions and PlaybackState.ACTION_SKIP_TO_PREVIOUS != 0L) {
             add(PlayerButtons.Button(PlayerButtons.Role.PREVIOUS))
         }
-        state.customActions.orEmpty().mapTo(this) {
-            PlayerButtons.read(it.name?.toString().orEmpty(), it.action.orEmpty(), media3IconOf(it))
-        }
+        state.customActions.orEmpty().mapTo(this, ::buttonOf)
         if (state.actions and PlaybackState.ACTION_SKIP_TO_NEXT != 0L) {
             add(PlayerButtons.Button(PlayerButtons.Role.NEXT))
         }
     }
+
+    fun buttonOf(action: PlaybackState.CustomAction): PlayerButtons.Button =
+            PlayerButtons.read(action.name?.toString().orEmpty(), action.action.orEmpty(), media3IconOf(action))
 
     private fun media3IconOf(action: PlaybackState.CustomAction): Int = try {
         action.extras?.getInt(PlayerButtons.MEDIA3_ICON) ?: 0

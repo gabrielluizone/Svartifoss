@@ -2,6 +2,7 @@ package com.svartifoss.snfell.music
 
 import com.svartifoss.snfell.common.SeekGlyphs
 import com.svartifoss.snfell.common.TrackButtonJump
+import com.svartifoss.snfell.common.actions.StandardActions
 import com.svartifoss.snfell.notifications.MediaActionSemantics
 import com.svartifoss.snfell.notifications.inferMediaActionSemantic
 import java.text.Normalizer
@@ -35,7 +36,7 @@ object PlayerButtons {
      *  player draws, as one of its `CommandButton.ICON_*`. */
     const val MEDIA3_ICON = "androidx.media3.session.EXTRAS_KEY_COMMAND_BUTTON_ICON_COMPAT"
 
-    enum class Role { PREVIOUS, NEXT, BACK, FORWARD, SECONDS, OTHER }
+    enum class Role { PREVIOUS, NEXT, BACK, FORWARD, SECONDS, PLAY, PAUSE, OTHER }
 
     /** One button: what it does and, for a jump that says so, by how many seconds. */
     data class Button(val role: Role, val seconds: Int? = null)
@@ -59,6 +60,8 @@ object PlayerButtons {
             else -> when (inferMediaActionSemantic(label, id)) {
                 MediaActionSemantics.PREVIOUS -> Button(Role.PREVIOUS)
                 MediaActionSemantics.NEXT -> Button(Role.NEXT)
+                MediaActionSemantics.PLAY -> Button(Role.PLAY)
+                MediaActionSemantics.PAUSE -> Button(Role.PAUSE)
                 MediaActionSemantics.UNKNOWN ->
                     Button(if (seconds != null) Role.SECONDS else Role.OTHER, seconds)
                 else -> Button(Role.OTHER)
@@ -84,6 +87,25 @@ object PlayerButtons {
                 found.firstNotNullOfOrNull { it.forwardSeconds },
                 found.any { it.insteadOfTracks })
     }
+
+    /** Match artwork only to the action the watch will actually run. A forced track change
+     *  must never wear a seek arrow, nor a ten-second jump a thirty-second label. */
+    fun iconActions(row: List<Button>, jump: TrackButtonJump?, playing: Boolean): List<String?> =
+            placed(row).map { button ->
+                when (button.role) {
+                    Role.PLAY -> StandardActions.ACTION_PLAY.takeUnless { playing }
+                    Role.PAUSE -> StandardActions.ACTION_PAUSE.takeIf { playing }
+                    Role.PREVIOUS -> StandardActions.ACTION_SKIP_TO_PREV.takeIf { jump == null }
+                    Role.NEXT -> StandardActions.ACTION_SKIP_TO_NEXT.takeIf { jump == null }
+                    Role.BACK -> StandardActions.ACTION_SKIP_TO_PREV.takeIf {
+                        jump != null && (button.seconds == null || button.seconds == jump.backSeconds)
+                    }
+                    Role.FORWARD -> StandardActions.ACTION_SKIP_TO_NEXT.takeIf {
+                        jump != null && (button.seconds == null || button.seconds == jump.forwardSeconds)
+                    }
+                    else -> null
+                }
+            }
 
     /** Back is on the left of forward in every player, so two jumps without a direction have one. */
     private fun placed(row: List<Button>): List<Button> {

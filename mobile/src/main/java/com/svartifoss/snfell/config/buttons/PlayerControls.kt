@@ -16,7 +16,11 @@ import com.svartifoss.snfell.common.buttonconfig.GESTURE_SINGLE_TAP
 object PlayerControls {
 
     /** What one way of pressing the button does. [actionKey] is null where nothing was assigned. */
-    data class Press(val actionKey: String?, val followsPlayer: Boolean = true)
+    data class Press(
+            val actionKey: String?,
+            val followsPlayer: Boolean = true,
+            val usePlayerIcon: Boolean = false
+    )
 
     /** What a music app has in the place of [button]. Null where it has nothing. */
     fun ownAction(button: ButtonInfo): String? = when {
@@ -35,12 +39,24 @@ object PlayerControls {
     fun isOn(own: String?, presses: List<Press>): Boolean =
             leftToApp(own, presses).let { it.isNotEmpty() && it.all(Press::followsPlayer) }
 
+    fun usesPlayerIcons(own: String?, presses: List<Press>): Boolean =
+            isOn(own, presses) && leftToApp(own, presses).all(Press::usePlayerIcon)
+
+    fun withPlayerIcons(own: String?, presses: List<Press>, checked: Boolean): List<Press> {
+        if (!isOn(own, presses)) return presses
+        return presses.mapIndexed { gesture, press ->
+            if (isLeftToApp(own, gesture, press)) {
+                press.copy(actionKey = press.actionKey ?: own, usePlayerIcon = checked)
+            } else press
+        }
+    }
+
     /** What the button does after the switch was turned [on] or off. */
     fun turned(own: String?, presses: List<Press>, on: Boolean): List<Press> {
         val nothingToFollow = leftToApp(own, presses).isEmpty()
         return presses.mapIndexed { gesture, press ->
             when {
-                isLeftToApp(own, gesture, press) -> Press(press.actionKey ?: own, on)
+                isLeftToApp(own, gesture, press) -> press.copy(actionKey = press.actionKey ?: own, followsPlayer = on)
                 on && nothingToFollow && own != null && gesture == GESTURE_SINGLE_TAP -> Press(own)
                 else -> press
             }

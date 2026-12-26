@@ -218,7 +218,7 @@
     <string name="gesture_double_press">Dubbele druk</string>
     <string name="gesture_long_press">Lange druk</string>
     <string name="gesture_swipe_action">Actie</string>
-    <string name="center_button_quick_panel_note">Dubbeltikken in het midden opent altijd Snelle acties. Lang indrukken voert de keuze onder Instellingen → Gedrag uit. Geen van beide gebaren verandert wanneer je hier de middelste tik toewijst.</string>
+    <string name="player_controls_icons">Pictogrammen van de Android-mediaspeler gebruiken</string>
     <string name="start_playback">Afspelen starten</string>
     <string name="uninstalled_app">Verwijderde app</string>
 

@@ -42,6 +42,9 @@ abstract class PhoneAction : Bundlable {
      */
     var followsPlayer: Boolean = true
 
+    /** Prefer the active player's icon while this assignment follows its controls. */
+    var usePlayerIcon: Boolean = false
+
     constructor(context: Context) : super() {
         this.context = context
     }
@@ -56,6 +59,7 @@ abstract class PhoneAction : Bundlable {
         customTitle = bundle.getString(KEY_CUSTOM_TITLE)
         inQuickPanel = bundle.getBoolean(KEY_IN_QUICK_PANEL, false)
         followsPlayer = bundle.getBoolean(KEY_FOLLOWS_PLAYER, true)
+        usePlayerIcon = bundle.getBoolean(KEY_USE_PLAYER_ICON, false)
     }
 
     abstract fun onActionPicked(actionPicker: ActionPickerViewModel)
@@ -165,6 +169,7 @@ abstract class PhoneAction : Bundlable {
         // what earlier builds saved - and reads back false on a build that never heard of it.
         if (inQuickPanel) bundle.putBoolean(KEY_IN_QUICK_PANEL, true)
         if (!followsPlayer) bundle.putBoolean(KEY_FOLLOWS_PLAYER, false)
+        if (usePlayerIcon) bundle.putBoolean(KEY_USE_PLAYER_ICON, true)
     }
 
     override fun equals(other: Any?): Boolean {
@@ -184,7 +189,8 @@ abstract class PhoneAction : Bundlable {
         return customIconUri == other.customIconUri &&
                 customTitle == other.customTitle &&
                 inQuickPanel == other.inQuickPanel &&
-                followsPlayer == other.followsPlayer
+                followsPlayer == other.followsPlayer &&
+                usePlayerIcon == other.usePlayerIcon
     }
 
     companion object {
@@ -192,6 +198,7 @@ abstract class PhoneAction : Bundlable {
         const val KEY_CUSTOM_TITLE = "CUSTOM_TITLE"
         const val KEY_IN_QUICK_PANEL = "IN_QUICK_PANEL"
         const val KEY_FOLLOWS_PLAYER = "FOLLOWS_PLAYER"
+        const val KEY_USE_PLAYER_ICON = "USE_PLAYER_ICON"
 
         @Suppress("UNCHECKED_CAST")
         fun <T : PhoneAction> deserialize(context: Context, bundle: PersistableBundle?): T? {

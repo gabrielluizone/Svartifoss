@@ -234,7 +234,7 @@
     <string name="gesture_double_press">Tekan dua kali</string>
     <string name="gesture_long_press">Tekan lama</string>
     <string name="gesture_swipe_action">Tindakan</string>
-    <string name="center_button_quick_panel_note">Ketikan dua kali di tengah sentiasa membuka Tindakan pantas. Tekan lama menjalankan pilihan di bawah Tetapan → Tingkah laku. Kedua-dua gerak isyarat tidak berubah apabila anda menetapkan ketikan tengah di sini.</string>
+    <string name="player_controls_icons">Gunakan ikon pemain media Android</string>
     <string name="start_playback">Mulakan main balik</string>
     <string name="uninstalled_app">Aplikasi dinyahpasang</string>
 

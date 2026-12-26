@@ -235,7 +235,7 @@
     <string name="gesture_double_press">Kaksoispainallus</string>
     <string name="gesture_long_press">Pitkä painallus</string>
     <string name="gesture_swipe_action">Toiminto</string>
-    <string name="center_button_quick_panel_note">Keskikohdan kaksoisnapautus avaa aina Pikatoiminnot. Pitkä painallus suorittaa Asetukset → Toiminta -kohdan valinnan. Kumpikaan ele ei muutu, kun määrität keskikohdan napautuksen täällä.</string>
+    <string name="player_controls_icons">Käytä Androidin mediasoittimen kuvakkeita</string>
     <string name="start_playback">Aloita toisto</string>
     <string name="uninstalled_app">Poistettu sovellus</string>
 

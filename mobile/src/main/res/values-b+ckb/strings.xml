@@ -660,7 +660,7 @@
     <string name="gesture_double_press">دووجار بدە</string>
     <string name="gesture_long_press">درێژ بدە</string>
     <string name="gesture_swipe_action">کردار</string>
-    <string name="center_button_quick_panel_note">دووجار دان لە ناوەڕاست هەمیشە Quick actions دەکاتەوە. درێژ دان هەڵبژاردەی Settings → Behavior جێبەجێ دەکات. دیاریکردنی center tap لێرە ئەم دوو gesture ـە ناگۆڕێت.</string>
+    <string name="player_controls_icons">بەکارهێنانی ئایکۆنەکانی لێدەری میدیای ئەندرۆید</string>
     <string name="start_playback">پخش دەستپێبکە</string>
     <string name="uninstalled_app">ئەپی سڕاوە</string>
     <string name="play_app">%1$s پخش بکە</string>

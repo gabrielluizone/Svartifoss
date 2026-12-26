@@ -39,6 +39,7 @@ class SharedControls(private val context: Context, private val config: ActionCon
         customTitle = action.customTitle
         customIconUri = action.customIconUri
         followsPlayer = action.followsPlayer
+        usePlayerIcon = action.usePlayerIcon
     }
 
     /** Gives the replaced controls back. What was changed meanwhile stays on the other state. */

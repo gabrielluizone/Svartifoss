@@ -87,6 +87,9 @@ import com.svartifoss.snfell.common.actions.StandardActions
 import com.svartifoss.snfell.common.buttonconfig.ButtonInfo
 import com.svartifoss.snfell.common.util.FloatPacker
 import com.svartifoss.snfell.config.ActionConfig
+import com.svartifoss.snfell.config.actionKeyOf
+import com.svartifoss.snfell.config.buttons.GlobalButtonConfig
+import com.svartifoss.snfell.notifications.PlayerNotificationButton
 import com.svartifoss.snfell.config.WatchInfoProvider
 import com.svartifoss.snfell.config.WatchInfoWithIcons
 import com.svartifoss.snfell.view.mainactivity.MainActivity
@@ -405,12 +408,33 @@ class MusicService : LifecycleService(), MessageClient.OnMessageReceivedListener
             fade = asleepFade,
             canFade = ::soundIsOnThisPhone)
     private val queueRefreshHandler = Handler(Looper.getMainLooper())
+    private var playerIconActions = emptySet<String>()
+
+    private fun refreshPlayerIconActions() {
+        val wanted = buildSet {
+            for (buttons in listOf(config.getPlayingConfig(), config.getStoppedConfig())) {
+                for ((_, action) in buttons.getAllActions()) {
+                    if (!action.followsPlayer || !action.usePlayerIcon) continue
+                    val key = actionKeyOf(action)
+                    if (key == StandardActions.ACTION_PLAY_PAUSE) {
+                        add(StandardActions.ACTION_PLAY)
+                        add(StandardActions.ACTION_PAUSE)
+                    } else add(key)
+                }
+            }
+        }
+        if (wanted == playerIconActions) return
+        playerIconActions = wanted
+        NotificationService.setPlayerIconsNeeded(this, wanted.isNotEmpty())
+        currentMediaController?.let { buildMusicStateAndTransmit(it, "player icon setting") }
+    }
+
     private val notificationActionsChanged: () -> Unit = {
         queueRefreshHandler.post {
             // The source icon is taken from the notification too, so a notification update has to
             // re-transmit even when the quick panel is not bound to notification actions -
             // otherwise the icon that arrives just after a track change never reaches the watch.
-            if (usesSessionQuickActions() || showSourceIconEnabled()) {
+            if (usesSessionQuickActions() || showSourceIconEnabled() || playerIconActions.isNotEmpty()) {
                 currentMediaController?.let { buildMusicStateAndTransmit(it, "notification actions changed") }
             }
         }
@@ -858,6 +882,9 @@ class MusicService : LifecycleService(), MessageClient.OnMessageReceivedListener
         }
         fetchMissingCollectionArtwork()
         republishBundledCovers()
+        refreshPlayerIconActions()
+        GlobalButtonConfig.playingConfigSaved.observe(this) { refreshPlayerIconActions() }
+        GlobalButtonConfig.stoppedConfigSaved.observe(this) { refreshPlayerIconActions() }
         NotificationService.updateQuickActionsBinding(this)
 
         try {
@@ -1296,6 +1323,7 @@ class MusicService : LifecycleService(), MessageClient.OnMessageReceivedListener
         liveRecheckHandler.removeCallbacks(liveRecheck)
         persistTrackHistory()
         MediaNotificationActions.removeListener(notificationActionsChanged)
+        NotificationService.setPlayerIconsNeeded(this, false)
         AppGlyphStore.removeListener(appGlyphLearned)
         compatController?.unregisterCallback(compatModeCallback)
         preferences.unregisterOnSharedPreferenceChangeListener(quickActionsPreferenceChanged)
@@ -2298,17 +2326,22 @@ class MusicService : LifecycleService(), MessageClient.OnMessageReceivedListener
 
             val choice = TrackButtonChoices.read(preferences.getStringSet(
                     TrackButtonChoices.PREFERENCE_KEY, null).orEmpty())[mediaController.packageName]
+            val notificationButtons = MediaNotificationActions.playerButtonsForSession(
+                    mediaController.packageName, mediaController.sessionToken,
+                    mediaController.isOnlySessionOfItsPackage())
             val signs = sessionContent.signsOf(
                     mediaController.packageName, meta, playbackState, info, musicStateBuilder.live,
-                    MediaNotificationActions.playerButtonsForSession(
-                            mediaController.packageName, mediaController.sessionToken,
-                            mediaController.isOnlySessionOfItsPackage()).map { it.label })
+                    notificationButtons.map { it.label })
             contentKind = choice?.kind ?: ContentKind.of(signs)
-            // What previous and next do on the watch, unless they change tracks.
-            TrackButtonChoices.resolve(
-                    choice, musicStateBuilder.seekable, contentKind, signs.jumpButtons)?.let {
-                musicStateBuilder.trackBackSeconds = it.backSeconds
-                musicStateBuilder.trackForwardSeconds = it.forwardSeconds
+            val jump = TrackButtonChoices.resolve(
+                    choice, musicStateBuilder.seekable, contentKind, signs.jumpButtons)
+            if (jump != null) {
+                musicStateBuilder.trackBackSeconds = jump.backSeconds
+                musicStateBuilder.trackForwardSeconds = jump.forwardSeconds
+            }
+            if (playerIconActions.isNotEmpty()) {
+                attachPlayerIcons(musicStateBuilder, actionIcons, jump, notificationButtons,
+                        mediaController.packageName, playbackState?.customActions.orEmpty())
             }
         }
 
@@ -5495,6 +5528,34 @@ class MusicService : LifecycleService(), MessageClient.OnMessageReceivedListener
                     .entries
                     .sortedByDescending { it.value }
                     .joinToString { "${it.key} x${it.value}" }
+
+    /** Use the full notification row even when Quick actions shows a different set of
+     *  commands. Only the picture crosses the link. Each digest shares its asset with the panel. */
+    private fun attachPlayerIcons(
+            state: MusicState.Builder,
+            assets: MutableMap<String, ByteArray>,
+            jump: com.svartifoss.snfell.common.TrackButtonJump?,
+            notification: List<PlayerNotificationButton>,
+            packageName: String,
+            custom: List<PlaybackState.CustomAction>
+    ) {
+        fun attach(row: List<PlayerButtons.Button>, iconAt: (Int) -> ByteArray?) {
+            PlayerButtons.iconActions(row, jump, state.playing).forEachIndexed { index, action ->
+                if (action == null || action !in playerIconActions ||
+                        state.containsPlayerIconKeys(action)) return@forEachIndexed
+                val png = iconAt(index)?.takeIf { it.isNotEmpty() } ?: return@forEachIndexed
+                val key = MediaActionIcons.keyFor(png)
+                assets[key] = png
+                state.putPlayerIconKeys(action, key)
+            }
+        }
+        attach(notification.map { PlayerButtons.read(it.label) }) { notification[it].iconPng }
+        if (state.playerIconKeysCount < playerIconActions.size) {
+            attach(custom.map(sessionContent::buttonOf)) {
+                MediaNotificationActions.loadRemoteActionIcon(this, packageName, custom[it].icon)
+            }
+        }
+    }
 
     /**
      * Puts [png] on [action]: always its key, and the bytes inline only for a watch that cannot

@@ -220,7 +220,7 @@
     <string name="gesture_double_press">Двойное нажатие</string>
     <string name="gesture_long_press">Долгое нажатие</string>
     <string name="gesture_swipe_action">Действие</string>
-    <string name="center_button_quick_panel_note">Двойное нажатие в центре всегда открывает быстрые действия. Долгое нажатие выполняет выбор из раздела «Настройки → Поведение». Эти жесты не меняются при назначении здесь одиночного нажатия в центре.</string>
+    <string name="player_controls_icons">Использовать значки плеера Android</string>
     <string name="start_playback">Начать воспроизведение</string>
     <string name="uninstalled_app">Удалённое приложение</string>
 

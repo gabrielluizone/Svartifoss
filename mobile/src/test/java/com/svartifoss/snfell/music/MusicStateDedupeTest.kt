@@ -30,6 +30,15 @@ class MusicStateDedupeTest {
             .setIconPng(ByteString.copyFrom(ByteArray(64) { (it * iconSeed).toByte() }))
             .build()
 
+    @Test
+    fun `a late transport icon refreshes an open player and clears on the next session`() {
+        val withIcon = playing.toBuilder().putPlayerIconKeys("pause", "first").build()
+        assertEquals("player icons", MusicStateDedupe.firstDifference(playing, withIcon))
+        assertEquals("player icons", MusicStateDedupe.firstDifference(withIcon, playing))
+        assertNull(MusicStateDedupe.firstDifference(playing, withIcon, screenVisible = false))
+        assertNull(MusicStateDedupe.firstDifference(withIcon, MusicState.parseFrom(withIcon.toByteArray())))
+    }
+
     /** What the dedupe exists for: a player reporting its position once a second, stamped anew. */
     @Test
     fun `a position that moved with the clock is nothing new`() {

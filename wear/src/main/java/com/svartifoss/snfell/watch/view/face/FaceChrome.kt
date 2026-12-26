@@ -3005,6 +3005,11 @@ internal fun PlayPauseIcon(
         /** For a face that nudges the triangle off-centre to balance its own control. */
         playOffsetX: Dp = 0.dp
 ) {
+    state.centerPlayerIcon?.let {
+        Image(bitmap = it, contentDescription = null, colorFilter = ColorFilter.tint(tint),
+                modifier = modifier.size(if (state.playing) pauseSize else size))
+        return
+    }
     val progress = animateFloatAsState(
             targetValue = if (state.playing) 1f else 0f,
             animationSpec = tween(TransportMorph.DURATION_MS, easing = PlayPauseEasing),

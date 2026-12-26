@@ -76,6 +76,7 @@ object MusicStateDedupe {
                 // Also changes with a setting on the phone.
                 ?: changed("back button", previous.trackBackSeconds, current.trackBackSeconds)
                 ?: changed("forward button", previous.trackForwardSeconds, current.trackForwardSeconds)
+                ?: "player icons".takeIf { previous.playerIconKeysMap != current.playerIconKeysMap }
                 ?: actionsDifference(previous.mediaActionsList, current.mediaActionsList)
                 ?: positionDifference(previous, current)
     }
@@ -87,6 +88,8 @@ object MusicStateDedupe {
                     .setLiked(previous.liked)
                     .setLikeState(previous.likeState)
                     .setAudioBlock(previous.audioBlock)
+                    .clearPlayerIconKeys()
+                    .putAllPlayerIconKeys(previous.playerIconKeysMap)
                     .clearMediaActions()
                     .addAllMediaActions(previous.mediaActionsList)
                     .build()

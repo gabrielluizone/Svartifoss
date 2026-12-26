@@ -277,7 +277,7 @@
     <string name="gesture_double_press">Pressão dupla</string>
     <string name="gesture_long_press">Pressão longa</string>
     <string name="gesture_swipe_action">Ação</string>
-    <string name="center_button_quick_panel_note">Tocar duas vezes no centro abre sempre as Ações rápidas. O toque longo executa a opção escolhida em Definições → Comportamento. Nenhum dos dois gestos muda quando atribuis aqui o toque central.</string>
+    <string name="player_controls_icons">Usar os ícones do leitor multimédia do Android</string>
     <string name="start_playback">Iniciar reprodução</string>
     <string name="uninstalled_app">Aplicação desinstalada</string>
 

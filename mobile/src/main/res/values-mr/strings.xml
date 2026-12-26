@@ -660,7 +660,7 @@
     <string name="gesture_double_press">दोनदा दाबा</string>
     <string name="gesture_long_press">दीर्घ दाब</string>
     <string name="gesture_swipe_action">क्रिया</string>
-    <string name="center_button_quick_panel_note">मध्यभागी दोनदा टॅप केल्यास नेहमी Quick actions उघडतात. दीर्घ दाबल्यास Settings → Behavior मधील निवड चालते. येथे मध्यभागी टॅपची क्रिया नेमली तरी या दोन जेस्चरमध्ये बदल होत नाही.</string>
+    <string name="player_controls_icons">Android मीडिया प्लेअरची चिन्हे वापरा</string>
     <string name="start_playback">प्लेबॅक सुरू करा</string>
     <string name="uninstalled_app">अनइन्स्टॉल केलेले अॅप</string>
     <string name="play_app">%1$s वाजवा</string>

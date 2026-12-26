@@ -217,7 +217,7 @@
     <string name="gesture_double_press">双击</string>
     <string name="gesture_long_press">长按</string>
     <string name="gesture_swipe_action">操作</string>
-    <string name="center_button_quick_panel_note">双击中心始终打开快捷操作。长按会执行“设置 → 行为”中的选择。在此分配中心单击操作不会改变这两个手势。</string>
+    <string name="player_controls_icons">使用 Android 媒体播放器图标</string>
     <string name="start_playback">开始播放</string>
     <string name="uninstalled_app">已卸载的应用</string>
 

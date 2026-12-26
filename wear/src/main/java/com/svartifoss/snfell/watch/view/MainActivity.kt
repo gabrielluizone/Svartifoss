@@ -1000,6 +1000,11 @@ class MainActivity : WearCompanionWatchActivity(),
         override fun onPlayPauseTap() = tapCenter()
 
         override fun onCenterDoubleTap() {
+            val control = ButtonInfo(false, CenterButton.TAP, GESTURE_DOUBLE_TAP)
+            if (!centerDoubleOpensPanel()) {
+                runControl(control, ::buzzForDoubleTap)
+                return
+            }
             buzz()
             GestureTips.noteUsed(localUiPrefs(), GestureTip.QUICK_ACTIONS)
             if (isQuickActionsPanelShowing()) {
@@ -3628,8 +3633,14 @@ class MainActivity : WearCompanionWatchActivity(),
         // assigned the button changes track, or makes the jump that stands in for that.
         val leftSide = leftSingle ?: config.jumpInstead(StandardActions.ACTION_SKIP_TO_PREV)
         val rightSide = rightSingle ?: config.jumpInstead(StandardActions.ACTION_SKIP_TO_NEXT)
+        val center = config.getAction(ButtonInfo(false, CenterButton.TAP, GESTURE_SINGLE_TAP))
         updateFaceState {
             it.copy(
+                    centerPlayerIcon = center?.takeIf { action ->
+                        action.showsPlayerIcon && CenterTapFeedback.mark(action.key, it.playing) != null
+                    }?.icon?.toFaceIcon(),
+                    leftPlayerIcon = leftSide?.showsPlayerIcon == true,
+                    rightPlayerIcon = rightSide?.showsPlayerIcon == true,
                     leftActionKey = leftSide?.key,
                     rightActionKey = rightSide?.key,
                     leftActionIcon = leftSide?.icon?.toFaceIcon(),
@@ -6577,9 +6588,15 @@ class MainActivity : WearCompanionWatchActivity(),
         }), TIP_MS)
     }
 
+    private fun centerDoubleOpensPanel(): Boolean {
+        val control = ButtonInfo(false, CenterButton.TAP, GESTURE_DOUBLE_TAP)
+        val key = viewModel.currentButtonConfig.value?.getAction(control)?.key
+        return key == null || key == StandardActions.ACTION_OPEN_QUICK_ACTIONS_PANEL
+    }
+
     /** The tips that are true on this watch, with these controls and this song. */
     private fun possibleTips(): Set<GestureTip> = buildSet {
-        add(GestureTip.QUICK_ACTIONS)
+        if (centerDoubleOpensPanel()) add(GestureTip.QUICK_ACTIONS)
         add(GestureTip.HELP)
         val config = viewModel.currentButtonConfig.value
         val holdMoves = gesturesEnabledNow() && playbackSeekable &&
@@ -10129,6 +10146,7 @@ class MainActivity : WearCompanionWatchActivity(),
     private fun centerTapIcon(): Drawable? {
         if (!namesCenterTap()) return null
         val action = centerTapAction()
+        if (action?.showsPlayerIcon == true) return action.icon
         val icon = when (CenterTapFeedback.mark(action?.key, isMusicPlaying)) {
             TransportMark.PLAY -> glyphDrawable(TransportMark.PLAY, faceState.value.playGlyph)
             TransportMark.PAUSE -> glyphDrawable(TransportMark.PAUSE, faceState.value.pauseGlyph)

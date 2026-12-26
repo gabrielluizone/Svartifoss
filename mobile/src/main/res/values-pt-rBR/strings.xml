@@ -280,7 +280,12 @@
     <string name="gesture_double_press">Toque duplo</string>
     <string name="gesture_long_press">Toque longo</string>
     <string name="gesture_swipe_action">Ação</string>
-    <string name="center_button_quick_panel_note">Tocar duas vezes no centro sempre abre as Ações rápidas. O toque longo executa a opção escolhida em Configurações → Comportamento. Nenhum dos dois gestos muda quando você atribui o toque central aqui.</string>
+    <string name="player_controls">Deixar o app de música decidir</string>
+    <string name="player_controls_previous">Voltar à faixa anterior ou retroceder alguns segundos, conforme o app.</string>
+    <string name="player_controls_next">Ir para a próxima faixa ou avançar alguns segundos, conforme o app.</string>
+    <string name="player_controls_tracks">Mudar de faixa ou retroceder e avançar alguns segundos, conforme o app.</string>
+    <string name="player_controls_play">Reproduzir e pausar como no app de música.</string>
+    <string name="player_controls_icons">Usar os ícones do player do Android</string>
     <string name="start_playback">Iniciar reprodução</string>
     <string name="uninstalled_app">App desinstalado</string>
 

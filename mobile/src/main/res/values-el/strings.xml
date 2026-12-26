@@ -218,7 +218,7 @@
     <string name="gesture_double_press">Διπλό πάτημα</string>
     <string name="gesture_long_press">Παρατεταμένο πάτημα</string>
     <string name="gesture_swipe_action">Ενέργεια</string>
-    <string name="center_button_quick_panel_note">Το διπλό πάτημα στο κέντρο ανοίγει πάντα τις Γρήγορες ενέργειες. Το παρατεταμένο πάτημα εκτελεί την επιλογή στις Ρυθμίσεις → Συμπεριφορά. Καμία από τις δύο χειρονομίες δεν αλλάζει όταν αντιστοιχίζετε εδώ το απλό πάτημα στο κέντρο.</string>
+    <string name="player_controls_icons">Χρήση εικονιδίων του προγράμματος αναπαραγωγής Android</string>
     <string name="start_playback">Έναρξη αναπαραγωγής</string>
     <string name="uninstalled_app">Απεγκατεστημένη εφαρμογή</string>
 

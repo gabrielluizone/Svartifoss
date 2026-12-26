@@ -234,7 +234,7 @@
     <string name="gesture_double_press">ダブル押し</string>
     <string name="gesture_long_press">長押し</string>
     <string name="gesture_swipe_action">アクション</string>
-    <string name="center_button_quick_panel_note">中央をダブルタップすると常にクイックアクションが開きます。長押しでは「設定 → 動作」で選んだ項目が実行されます。ここで中央タップを割り当てても、どちらのジェスチャーも変わりません。</string>
+    <string name="player_controls_icons">Android のメディア プレーヤーのアイコンを使用</string>
     <string name="start_playback">再生を開始</string>
     <string name="uninstalled_app">アンインストール済みアプリ</string>
 

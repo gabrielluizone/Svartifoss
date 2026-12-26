@@ -33,6 +33,8 @@ message WatchActions {
     // (MusicState.trackBackSeconds). The phone sends false for one that has to change track
     // whatever is playing, and leaves it out otherwise.
     optional bool followsPlayer = 9 [default = true];
+    // Opt in to the player's transport glyph when this assignment follows the player.
+    optional bool usePlayerIcon = 10 [default = false];
   }
 }
 

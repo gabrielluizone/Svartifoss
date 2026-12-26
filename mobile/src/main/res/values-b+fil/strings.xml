@@ -242,7 +242,7 @@ na parang tubig sa pagitan ng bato.
     <string name="gesture_double_press">Dalawang pindot</string>
     <string name="gesture_long_press">Matagal na pindot</string>
     <string name="gesture_swipe_action">Action</string>
-    <string name="center_button_quick_panel_note">Laging binubuksan ng pag-double-tap sa gitna ang Quick actions. Kapag ni-long-press ito, tatakbo ang napili sa Settings → Behavior. Hindi nagbabago ang alinman sa gesture kapag itinalaga mo rito ang center tap.</string>
+    <string name="player_controls_icons">Gamitin ang mga icon ng media player ng Android</string>
     <string name="start_playback">Simulan ang playback</string>
     <string name="uninstalled_app">Na-uninstall na app</string>
 

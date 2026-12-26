@@ -88,8 +88,7 @@ internal class GestureGuide(
             listOfNotNull(
                     nameOf(ButtonInfo(false, CenterButton.TAP, GESTURE_SINGLE_TAP))
                             ?.let { centerLine(GESTURE_SINGLE_TAP, it) },
-                    // Not configurable, unlike the other two.
-                    centerLine(GESTURE_DOUBLE_TAP, text(R.string.hint_quick_actions)),
+                    centerDoubleTap(),
                     when (hold) {
                         CenterLongPressAction.FACES -> R.string.quick_tool_faces
                         CenterLongPressAction.QUEUE -> R.string.quick_tool_queue
@@ -97,6 +96,13 @@ internal class GestureGuide(
                         CenterLongPressAction.LIKE -> R.string.quick_action_like
                         CenterLongPressAction.NONE -> null
                     }?.let { centerLine(GESTURE_LONG_TAP, text(it)) }))
+
+    private fun centerDoubleTap(): GuideLine? {
+        val control = ButtonInfo(false, CenterButton.TAP, GESTURE_DOUBLE_TAP)
+        val name = if (assignment(control) == null) text(R.string.hint_quick_actions)
+                else nameOf(control) ?: return null
+        return centerLine(GESTURE_DOUBLE_TAP, name)
+    }
 
     /** The four edges. The sentence stands in while the phone has not sent the controls yet. */
     private fun edges(everyPress: Boolean): GuidePage {

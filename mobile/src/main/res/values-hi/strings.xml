@@ -242,7 +242,7 @@ Svartifoss — काले बेसाल्ट के स्तंभ
     <string name="gesture_double_press">डबल प्रेस</string>
     <string name="gesture_long_press">लॉन्ग प्रेस</string>
     <string name="gesture_swipe_action">ऐक्शन</string>
-    <string name="center_button_quick_panel_note">बीच में डबल-टैप हमेशा Quick actions खोलता है। उसे लंबे समय तक दबाने पर Settings → Behavior में चुना गया विकल्प चलता है। यहाँ बीच का टैप असाइन करने पर इनमें से कोई जेस्चर नहीं बदलता।</string>
+    <string name="player_controls_icons">Android मीडिया प्लेयर के आइकॉन इस्तेमाल करें</string>
     <string name="start_playback">प्लेबैक शुरू करें</string>
     <string name="uninstalled_app">अनइंस्टॉल किया गया ऐप</string>
 

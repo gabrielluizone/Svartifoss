@@ -242,7 +242,7 @@ comme l’eau à travers la pierre.
     <string name="gesture_double_press">Double pression</string>
     <string name="gesture_long_press">Pression longue</string>
     <string name="gesture_swipe_action">Action</string>
-    <string name="center_button_quick_panel_note">La double pression au centre ouvre toujours les Actions rapides. Une pression longue exécute le choix défini dans Paramètres → Comportement. Aucun de ces gestes n’est modifié lorsque vous attribuez ici l’appui central.</string>
+    <string name="player_controls_icons">Utiliser les icônes du lecteur multimédia Android</string>
     <string name="start_playback">Démarrer la lecture</string>
     <string name="uninstalled_app">Application désinstallée</string>
 

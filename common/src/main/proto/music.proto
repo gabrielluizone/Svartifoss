@@ -107,6 +107,10 @@ message MusicState {
   // The player's own like button, sent while [likeState] is LIKE_UNKNOWN: its picture is then the
   // only thing that shows whether the track is liked. The bytes travel like those of mediaActions.
   optional MediaAction likeButton = 29;
+
+  // Standard transport action -> MediaActionIcons asset key, only for the current session.
+  // Presentation only. Commands still come from the button configuration.
+  map<string, string> playerIconKeys = 30;
 }
 
 enum LikeState {

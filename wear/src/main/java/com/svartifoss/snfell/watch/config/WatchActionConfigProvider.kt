@@ -1,6 +1,7 @@
 package com.svartifoss.snfell.watch.config
 
 import android.content.Context
+import android.graphics.Bitmap
 import android.graphics.drawable.BitmapDrawable
 import android.view.KeyEvent
 import androidx.appcompat.content.res.AppCompatResources
@@ -49,6 +50,13 @@ class WatchActionConfigProvider(
             updateListener.value = this
         }
 
+    internal var playerIcons: Map<String, Bitmap> = emptyMap()
+        set(value) {
+            if (field == value) return
+            field = value
+            updateListener.value = this
+        }
+
     /** How a like button is drawn for the track that is playing now. */
     internal var like = LikeLook(LikeState.LIKE_UNKNOWN)
         set(value) {
@@ -64,11 +72,13 @@ class WatchActionConfigProvider(
         val action = configMap.get(buttonInfo)
                 ?: configMap.get(buttonInfo.getLegacyButtonInfo())
                 ?: return null
-        return when {
-            action.key == StandardActions.ACTION_LIKE -> action.asLike(context, like)
-            action.followsPlayer -> jumpInstead(action.key) ?: action
-            else -> action
-        }
+        if (action.key == StandardActions.ACTION_LIKE) return action.asLike(context, like)
+        if (!action.followsPlayer) return action
+        val resolved = jumpInstead(action.key) ?: action
+        if (!action.usePlayerIcon) return resolved
+        val bitmap = playerIcons[action.key] ?: return resolved
+        return resolved.copy(icon = BitmapDrawable(context.resources, bitmap), iconTintable = true,
+                showsPlayerIcon = true)
     }
 
     /**
@@ -160,7 +170,8 @@ class WatchActionConfigProvider(
                         buttonInfo,
                         ButtonAction(key, icon, title, iconTintable, remoteUri,
                                 seekOffsetMs = seekOffsetMs,
-                                followsPlayer = action.followsPlayer)
+                                followsPlayer = action.followsPlayer,
+                                usePlayerIcon = action.usePlayerIcon)
                 )
             }
 

@@ -237,7 +237,7 @@
     <string name="gesture_double_press">Podwójne naciśnięcie</string>
     <string name="gesture_long_press">Długie naciśnięcie</string>
     <string name="gesture_swipe_action">Akcja</string>
-    <string name="center_button_quick_panel_note">Dwukrotne dotknięcie środka zawsze otwiera Szybkie akcje. Długie naciśnięcie wykonuje wybór z Ustawienia → Zachowanie. Przypisanie tutaj dotknięcia środka nie zmienia żadnego z tych gestów.</string>
+    <string name="player_controls_icons">Używaj ikon odtwarzacza multimediów Androida</string>
     <string name="start_playback">Rozpocznij odtwarzanie</string>
     <string name="uninstalled_app">Odinstalowana aplikacja</string>
 

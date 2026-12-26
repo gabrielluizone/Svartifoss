@@ -215,10 +215,6 @@ class ButtonConfigFragment : Fragment(), FourWayTouchLayout.UserActionListener {
         (activity as? MainActivity)?.applyAccentToView(link)
     }
 
-    /** The center-tap zone: unlike the four quadrants, it always does *something* even when
-     *  unconfigured (toggles play/pause), and only single tap is reassignable here - double tap
-     *  and long press keep their fixed quick-panel/queue behavior, so the picker is opened in
-     *  single-action mode (same flag the mini-button slots use). */
     private fun setupCenterButton() {
         val imageView = binding.iconCenter ?: return
         imageView.isClickable = true
@@ -228,8 +224,7 @@ class ButtonConfigFragment : Fragment(), FourWayTouchLayout.UserActionListener {
                 false,
                 CenterButton.TAP,
                 getString(R.string.touch_zone_center),
-                supportsLongPress = false,
-                singleActionOnly = true
+                supportsLongPress = true
             )
         }
     }

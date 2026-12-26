@@ -1,7 +1,9 @@
 package com.svartifoss.snfell.watch.view.guide
 
 import com.svartifoss.snfell.R
+import com.svartifoss.snfell.common.CenterButton
 import com.svartifoss.snfell.common.CenterLongPressAction
+import com.svartifoss.snfell.common.buttonconfig.GESTURE_DOUBLE_TAP
 import com.svartifoss.snfell.common.ScreenQuadrant
 import com.svartifoss.snfell.common.actions.StandardActions
 import com.svartifoss.snfell.common.buttonconfig.ButtonInfo
@@ -27,6 +29,21 @@ class GestureGuideTest {
     private fun GestureGuide.edges() =
             help(CenterLongPressAction.NONE, GestureGuide.Hardware())
                     .single { it.title == "${R.string.guide_edges}" }
+
+    @Test
+    fun `center double press defaults to quick actions and never replaces the chosen hold`() {
+        val double = ButtonInfo(false, CenterButton.TAP, GESTURE_DOUBLE_TAP)
+        fun GestureGuide.center(hold: CenterLongPressAction) =
+                help(hold, GestureGuide.Hardware()).single { it.title == "${R.string.guide_center}" }
+                        .lines.map { it.action }
+        assertEquals(listOf("${R.string.hint_quick_actions}", "${R.string.quick_tool_faces}"),
+                guide().center(CenterLongPressAction.FACES))
+        assertEquals(listOf("Radio", "${R.string.quick_action_like}"),
+                guide(double to GestureGuide.Assignment("open", "Radio")).center(CenterLongPressAction.LIKE))
+        assertEquals(listOf("${R.string.action_name_restart}"),
+                guide(double to GestureGuide.Assignment("app.NullAction", null))
+                        .center(CenterLongPressAction.RESTART))
+    }
 
     @Test
     fun `a control is named by what it runs`() {

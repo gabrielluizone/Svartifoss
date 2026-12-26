@@ -218,7 +218,7 @@
     <string name="gesture_double_press">Pressione doppia</string>
     <string name="gesture_long_press">Pressione prolungata</string>
     <string name="gesture_swipe_action">Azione</string>
-    <string name="center_button_quick_panel_note">Un doppio tocco al centro apre sempre le Azioni rapide. Una pressione prolungata esegue la scelta in Impostazioni → Comportamento. Nessuno dei due gesti cambia quando assegni qui il tocco centrale.</string>
+    <string name="player_controls_icons">Usa le icone del lettore multimediale Android</string>
     <string name="start_playback">Avvia riproduzione</string>
     <string name="uninstalled_app">App disinstallata</string>
 

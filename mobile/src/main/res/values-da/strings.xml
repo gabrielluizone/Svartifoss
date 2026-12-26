@@ -235,7 +235,7 @@
     <string name="gesture_double_press">Dobbelttryk</string>
     <string name="gesture_long_press">Langt tryk</string>
     <string name="gesture_swipe_action">Handling</string>
-    <string name="center_button_quick_panel_note">Dobbelttryk i midten åbner altid Hurtige handlinger. Langt tryk udfører valget under Indstillinger → Adfærd. Ingen af gestusserne ændres, når du tildeler tryk i midten her.</string>
+    <string name="player_controls_icons">Brug ikoner fra Androids medieafspiller</string>
     <string name="start_playback">Start afspilning</string>
     <string name="uninstalled_app">Afinstalleret app</string>
 

@@ -237,7 +237,7 @@
     <string name="gesture_double_press">Dvojité stlačenie</string>
     <string name="gesture_long_press">Dlhé stlačenie</string>
     <string name="gesture_swipe_action">Akcia</string>
-    <string name="center_button_quick_panel_note">Dvojité ťuknutie na stred vždy otvorí Rýchle akcie. Dlhé stlačenie vykoná voľbu z Nastavenia → Správanie. Priradenie ťuknutia na stred tu nemení ani jedno z týchto gest.</string>
+    <string name="player_controls_icons">Použiť ikony prehrávača médií systému Android</string>
     <string name="start_playback">Spustiť prehrávanie</string>
     <string name="uninstalled_app">Odinštalovaná aplikácia</string>
 

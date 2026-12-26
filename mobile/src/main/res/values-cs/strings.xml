@@ -244,7 +244,7 @@ jako voda skrz kámen.
     <string name="gesture_double_press">Dvojité stisknutí</string>
     <string name="gesture_long_press">Dlouhé stisknutí</string>
     <string name="gesture_swipe_action">Akce</string>
-    <string name="center_button_quick_panel_note">Dvojité klepnutí doprostřed vždy otevře Rychlé akce. Dlouhé stisknutí spustí volbu z Nastavení → Chování. Ani jedno gesto se nezmění, když zde přiřadíte klepnutí doprostřed.</string>
+    <string name="player_controls_icons">Použít ikony přehrávače Android</string>
     <string name="start_playback">Spustit přehrávání</string>
     <string name="uninstalled_app">Odinstalovaná aplikace</string>
 
