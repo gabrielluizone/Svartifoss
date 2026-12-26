@@ -50,6 +50,15 @@ internal class ScenePreview(context: Context, redraw: () -> Unit) {
         return cover
     }
 
+    private var next: SceneCover? = null
+
+    /** The cover of the next song. The preview has no queue, so it is one of its samples. */
+    fun nextOf(bitmap: Bitmap?): SceneCover? = when {
+        bitmap == null || bitmap.isRecycled -> null
+        next?.bitmap === bitmap -> next
+        else -> SceneCover(bitmap).also { next = it }
+    }
+
     fun colorsOf(main: Int, second: Int, third: Int): SceneColors {
         val colors = SceneColors(main, second, third)
         return lastColors?.takeIf { it == colors } ?: colors.also { lastColors = it }
@@ -66,6 +75,15 @@ internal class ScenePreview(context: Context, redraw: () -> Unit) {
         canvas.save()
         canvas.translate(left, top)
         pen.on(canvas, size) { shown.pictures.draw(pen, now) }
+        canvas.restore()
+    }
+
+    /** What [scene] has over its text. Call it after [draw] and the text. */
+    fun drawOver(canvas: Canvas, scene: Scene, left: Float, top: Float, size: Float) {
+        val shown = stage.shown?.takeIf { it.scene === scene } ?: return
+        canvas.save()
+        canvas.translate(left, top)
+        pen.on(canvas, size) { shown.pictures.drawOver(pen, now) }
         canvas.restore()
     }
 

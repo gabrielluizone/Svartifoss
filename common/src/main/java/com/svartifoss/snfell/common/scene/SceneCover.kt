@@ -4,8 +4,11 @@ import android.graphics.Bitmap
 import android.graphics.BitmapShader
 import android.graphics.Matrix
 import android.graphics.Shader
+import kotlin.math.ceil
 import kotlin.math.max
 import kotlin.math.min
+import kotlin.math.roundToInt
+import kotlin.math.sqrt
 
 /** A cover as the scenes cut it: always from the square in its middle. */
 class SceneCover(val bitmap: Bitmap) {
@@ -34,6 +37,90 @@ class SceneCover(val bitmap: Bitmap) {
         })
     }
 
+    /**
+     * The same cover [width] pixels wide. A picture drawn at a fraction of its size leaves most of
+     * its points out, so it is halved until it is nearly small enough.
+     */
+    fun small(width: Int): SceneCover {
+        var picture = if (bitmap.width == side && bitmap.height == side) bitmap
+                else Bitmap.createBitmap(bitmap, left.toInt(), top.toInt(), side, side)
+        while (picture.width >= width * 2) {
+            picture = Bitmap.createScaledBitmap(picture, picture.width / 2, picture.width / 2, true)
+        }
+        return SceneCover(if (picture.width <= width) picture
+                else Bitmap.createScaledBitmap(picture, width, width, true))
+    }
+
+    /**
+     * The cover out of focus, for what is only lit by it. [spread] is how far its colours run into
+     * each other, as a part of its width.
+     */
+    fun soft(spread: Float): SceneCover {
+        val pixels = colors(SOFT)
+        // Three plain averages after one another are as smooth as a real blur.
+        val reach = ((sqrt(4f * spread * SOFT * spread * SOFT + 1f) - 1f) / 2f).roundToInt().coerceAtLeast(1)
+        repeat(3) {
+            average(pixels, reach, step = 1, nextLine = SOFT)
+            average(pixels, reach, step = SOFT, nextLine = 1)
+        }
+        return SceneCover(Bitmap.createBitmap(pixels, SOFT, SOFT, Bitmap.Config.ARGB_8888))
+    }
+
+    private fun average(pixels: IntArray, reach: Int, step: Int, nextLine: Int) {
+        val line = IntArray(SOFT)
+        for (start in 0 until SOFT) {
+            for (index in 0 until SOFT) line[index] = pixels[start * nextLine + index * step]
+            for (index in 0 until SOFT) {
+                var red = 0
+                var green = 0
+                var blue = 0
+                for (near in index - reach..index + reach) {
+                    val color = line[near.coerceIn(0, SOFT - 1)]
+                    red += color shr 16 and 0xFF
+                    green += color shr 8 and 0xFF
+                    blue += color and 0xFF
+                }
+                val count = reach * 2 + 1
+                pixels[start * nextLine + index * step] =
+                        0xFF shl 24 or (red / count shl 16) or (green / count shl 8) or blue / count
+            }
+        }
+    }
+
+    private companion object {
+        /** How many points wide a cover out of focus is. */
+        const val SOFT = 64
+    }
+
+    /** The cover as [across] by [across] colours, row by row. */
+    fun colors(across: Int): IntArray {
+        val picture = small(across).bitmap
+        val exact = if (picture.width == across) picture
+                else Bitmap.createScaledBitmap(picture, across, across, true)
+        return IntArray(across * across).also { exact.getPixels(it, 0, across, 0, 0, across, across) }
+    }
+
     override fun equals(other: Any?): Boolean = other is SceneCover && other.bitmap === bitmap
     override fun hashCode(): Int = System.identityHashCode(bitmap)
+}
+
+/**
+ * A cover cut to a disc with this [radius], which another cover may take the place of at any time.
+ * Only then is it made small again.
+ */
+class CoverDisc(private val radius: Float) {
+    private var cover: SceneCover? = null
+    private var shader: Shader? = null
+
+    fun draw(pen: ScenePen, cover: SceneCover, x: Float, y: Float, alpha: Float = 1f) {
+        val drawn = shader?.takeIf { cover == this.cover }
+                ?: cover.small(ceil(2f * radius * pen.scale).toInt())
+                        .shader(-radius, -radius, 2f * radius, 2f * radius)
+                        .also { shader = it; this.cover = cover }
+        val canvas = pen.canvas
+        canvas.save()
+        canvas.translate(x, y)
+        canvas.drawCircle(0f, 0f, radius, pen.shade(drawn, alpha))
+        canvas.restore()
+    }
 }

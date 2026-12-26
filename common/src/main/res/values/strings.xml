@@ -7,4 +7,12 @@
 
     <!-- The names of the layouts of version 5, for the watch and for the phone. -->
     <string name="scene_basalt">Basalt</string>
+    <string name="scene_satellite">Satellite</string>
+    <string name="scene_lunar">Lunar</string>
+    <string name="scene_stars">Stars</string>
+    <string name="scene_kaleido">Kaleido</string>
+    <string name="scene_movement">Movement</string>
+    <string name="scene_cassette">Cassette</string>
+    <string name="scene_acoustic">Acoustic</string>
+    <string name="scene_tuner">Tuner</string>
 </resources>

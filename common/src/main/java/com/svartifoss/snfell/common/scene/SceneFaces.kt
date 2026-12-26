@@ -5,6 +5,7 @@ import com.svartifoss.snfell.common.ActivityVisibility
 import com.svartifoss.snfell.common.FaceScopedPreferences
 import com.svartifoss.snfell.common.MiscPreferences
 import com.svartifoss.snfell.common.R
+import com.svartifoss.snfell.common.TextShadowStyle
 
 /** One layout that is drawn once for both apps, and what it looks like before anybody changes it. */
 class SceneFace internal constructor(
@@ -18,8 +19,14 @@ class SceneFace internal constructor(
         val artistWeight: Int = 400,
         val clockWeight: Int = 400,
         val timeWeight: Int = 400,
+        /** The width of the title's letters in percent, for a family that has more than one. */
+        private val titleWidth: Float = 100f,
+        /** The family of the large clock of the always-on version. */
+        private val aodClockFont: String = clockFont,
         /** Whether it says how far the song is in numbers. */
         val drawsTime: Boolean = true,
+        /** Whether it writes the time of day, which hands can also show. */
+        val writesClock: Boolean = true,
         /** Whether it shows the cover by itself, whatever the background setting says. */
         val drawsCover: Boolean = true,
         /** Whether it covers the whole glass, so that no background can be seen behind it. */
@@ -63,6 +70,14 @@ class SceneFace internal constructor(
         SceneLine.Part.TIME -> timeWeight
     }
 
+    /** [family] as this layout sets [part] in it. Its own family has the width it was designed with. */
+    fun fontOf(part: SceneLine.Part, family: String, weight: Int, italic: Boolean, size: Float?) =
+            SceneFont(family, weight, italic = italic, opticalSize = size,
+                    width = if (part == SceneLine.Part.TITLE && family == font) titleWidth else 100f)
+
+    /** The family of the always-on clock, where [family] is the one chosen for the clock. */
+    fun aodClockFamily(family: String): String = if (family == clockFont) aodClockFont else family
+
     private companion object {
         /** What all of them start with: black behind the drawing, and nothing of the host's on it. */
         val SHARED: Map<String, String> by lazy {
@@ -73,6 +88,7 @@ class SceneFace internal constructor(
                     MiscPreferences.WEAR_MINI_BUTTONS_MODE.key to ActivityVisibility.NEVER,
                     MiscPreferences.WEAR_EDGE_PROGRESS_VISIBLE.key to "false",
                     MiscPreferences.WEAR_FONT_ALL_SCREENS.key to "true",
+                    MiscPreferences.WEAR_ARTIST_TEXT_MODE.key to "shrink",
                     MiscPreferences.WEAR_QUICK_PANEL_STYLE.key to "tonal",
                     MiscPreferences.WEAR_QUEUE_STYLE.key to "tonal",
                     MiscPreferences.WEAR_VOLUME_STYLE.key to "tonal",
@@ -92,9 +108,32 @@ class SceneFace internal constructor(
  * new one is its drawing, its test, its name and one entry.
  */
 object SceneFaces {
+    /** In the order they were approved in, which is the one the pickers have. */
     val ALL: List<SceneFace> = listOf(
             SceneFace("basalt", R.string.scene_basalt, font = "space_grotesk",
-                    titleWeight = 600, drawsTime = false) { BasaltScene })
+                    titleWeight = 600, drawsTime = false) { BasaltScene },
+            SceneFace("satellite", R.string.scene_satellite, font = "outfit",
+                    titleWeight = 600) { SatelliteScene },
+            SceneFace("movement", R.string.scene_movement, font = "marcellus", drawsTime = false,
+                    writesClock = false, coversGlass = true) { MovementScene },
+            SceneFace("cassette", R.string.scene_cassette, font = "caveat",
+                    clockFont = AppSceneFonts.GOOGLE_SANS, aodClockFont = "caveat", timeFont = "fira_code",
+                    titleWeight = 700, artistWeight = 500, timeWeight = 500) { CassetteScene },
+            SceneFace("acoustic", R.string.scene_acoustic, font = "fraunces",
+                    titleWeight = 600, clockWeight = 500,
+                    own = mapOf(
+                            MiscPreferences.WEAR_TITLE_SHADOW_STYLE.key to TextShadowStyle.GLOW.preferenceValue,
+                            MiscPreferences.WEAR_ARTIST_SHADOW_STYLE.key to TextShadowStyle.GLOW.preferenceValue)) {
+                AcousticScene
+            },
+            SceneFace("lunar", R.string.scene_lunar, font = "marcellus", drawsTime = false) { LunarScene },
+            SceneFace("tuner", R.string.scene_tuner, font = "saira",
+                    titleWeight = 600, titleWidth = 87.5f, clockWeight = 500) { TunerScene },
+            SceneFace("stars", R.string.scene_stars, font = "marcellus", drawsTime = false, drawsCover = false,
+                    own = mapOf(
+                            MiscPreferences.WEAR_TITLE_FONT_TRACKING.key to "2",
+                            MiscPreferences.WEAR_ARTIST_FONT_TRACKING.key to "2")) { StarsScene },
+            SceneFace("kaleido", R.string.scene_kaleido, font = "outfit", titleWeight = 600) { KaleidoScene })
 
     private val byKey = ALL.associateBy { it.key }
 

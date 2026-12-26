@@ -9416,6 +9416,7 @@ class MainActivity : WearCompanionWatchActivity(),
             state.copy(
                     upNextTitle = nextTrack.orEmpty(),
                     upNextArtist = nextEntry?.entrySubtitle?.takeIf(String::isNotBlank).orEmpty(),
+                    upNextCover = nextItem?.icon,
                     queueCards = cards
             )
         }

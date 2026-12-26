@@ -161,6 +161,26 @@ class SceneFacesTest {
         }
     }
 
+    /** The block may use all of its room, so the room itself has to be on the glass and free. */
+    @Test
+    fun `a block of title and artist has a place of its own`() {
+        SceneFaces.ALL.forEach { face ->
+            moments().forEach { now ->
+                val block = face.scene.block(now) ?: return@forEach
+                // The corners stay empty: the first and the last line are the artist's and one of
+                // three, and both are narrower.
+                for (y in listOf(block.top + block.title * .4f, block.bottom - block.artist * .3f)) {
+                    assertTrue("${face.key} at $y", block.width * SceneBlock.ARTIST_WIDTH / 2f <=
+                            SceneMath.halfWidth(y, margin = 3f))
+                }
+                face.scene.lines(now).forEach { line ->
+                    assertFalse(face.key, line.part == SceneLine.Part.TITLE || line.part == SceneLine.Part.ARTIST)
+                    assertTrue("${face.key}: ${line.part}", line.y <= block.top + .01f || line.top >= block.bottom - .01f)
+                }
+            }
+        }
+    }
+
     private fun beside(a: SceneLine, b: SceneLine): Boolean {
         fun left(line: SceneLine) = when (line.side) {
             SceneLine.Side.START -> line.x

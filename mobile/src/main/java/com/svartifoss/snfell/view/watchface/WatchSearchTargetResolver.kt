@@ -135,6 +135,7 @@ internal object WatchSearchTargetResolver {
         // either, so pointing at it would point at nothing - see FaceElements.
         if (key in sourceIconRows && !FaceElements.drawsSourceIcon(face) ||
                 isTrackTimeRow(key) && !FaceElements.drawsTrackTime(face) ||
+                key.startsWith("wear_clock_") && !FaceElements.writesClock(face) ||
                 key == "wear_show_up_next_pill" && !FaceElements.drawsUpNextPill(face)) {
             return redirect(WatchFacePrefsFragment.SECTION_STYLE, "wear_screen_face")
         }

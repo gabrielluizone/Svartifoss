@@ -1,5 +1,8 @@
 package com.svartifoss.snfell.common.scene
 
+import com.svartifoss.snfell.common.TitleTextMode
+import com.svartifoss.snfell.common.WatchTextSize
+
 /**
  * One layout, drawn by the same code on the watch and in the phone's preview.
  *
@@ -16,6 +19,9 @@ abstract class Scene {
     /** The ordinary text. Called again whenever the song or its state changes. */
     abstract fun lines(now: SceneMoment): List<SceneLine>
 
+    /** The title and the artist, for a scene that has them as one block. They are not in [lines] then. */
+    open fun block(now: SceneMoment): SceneBlock? = null
+
     /**
      * The always-on version: outlines on black, in [SceneMoment.ink]. It draws its own text, and
      * shows no pictures.
@@ -28,9 +34,15 @@ abstract class Scene {
      */
     abstract fun speed(now: SceneMoment): Float
 
+    /** Whether [Prepared.drawOver] has anything to draw. */
+    open val drawsOver: Boolean get() = false
+
     /** What was made for one song at one size. */
     abstract class Prepared {
         abstract fun draw(pen: ScenePen, now: SceneMoment)
+
+        /** What lies over the ordinary text, as the hands of a clock do. */
+        open fun drawOver(pen: ScenePen, now: SceneMoment) = Unit
     }
 }
 
@@ -68,8 +80,24 @@ class SceneMoment {
     /** Whether things may move only to look good. */
     var decorated = true
 
+    /** The song after this one, where it is known. */
+    var next: SceneCover? = null
+    var nextTitle = ""
+
+    /** What a stream says in the place of the time. */
+    var live = "LIVE"
+
     /** The time of day as text, or null when the clock is off. */
     var clock: String? = null
+        set(value) {
+            if (value == field) return
+            field = value
+            minuteOfDay = value?.let(::minuteOfDay) ?: 0
+        }
+
+    /** [clock] as a number, for hands. A clock of twelve hours starts again at noon. */
+    var minuteOfDay = 0
+        private set
     var showTitle = true
     var showArtist = true
     var showTime = true
@@ -89,6 +117,25 @@ class SceneMoment {
 
     /** How much of the song has been heard, with a stream at the end of its road. */
     val heard: Float get() = progress ?: 1f
+
+    companion object {
+        /** Read from the text, so that hands and digits always agree, in any digits it is written in. */
+        internal fun minuteOfDay(clock: String): Int {
+            var hours = -1
+            var number = -1
+            for (index in 0..clock.length) {
+                val digit = if (index < clock.length) Character.digit(clock[index], 10) else -1
+                if (digit >= 0) {
+                    number = maxOf(number, 0) * 10 + digit
+                } else if (number >= 0) {
+                    if (hours >= 0) return hours * 60 + number
+                    hours = number
+                    number = -1
+                }
+            }
+            return 0
+        }
+    }
 }
 
 /**
@@ -143,5 +190,89 @@ data class SceneLine(
         const val MARK_BEFORE = MARK * 1.65f
         const val MARK_ABOVE = .35f
         const val MARK_SHIFT = MARK * 1.1f
+    }
+}
+
+/**
+ * The title with the artist under it, both in the middle between [top] and [bottom] however many
+ * lines the title takes. It breaks before it shrinks, so a short one stays large.
+ */
+data class SceneBlock(
+        val top: Float,
+        val bottom: Float,
+        /** The widest a line of the title may be. The artist gets a little less, being lower. */
+        val width: Float,
+        val title: Float,
+        val titleColor: Int,
+        /** The size a long title stops shrinking at. */
+        val smallest: Float,
+        val lines: Int,
+        val artist: Float,
+        val artistColor: Int
+) {
+    /** What is written, in dp of the drawing. A size of 0 is a line that is not there. */
+    class Written(
+            val title: Float, val lines: List<String>, val titleY: Float,
+            val artist: Float, val artistY: Float
+    )
+
+    /**
+     * Breaks and places [title] and an artist, or null for the ones that are off. [mode] is what
+     * the user chose for a title that does not fit. [titleSetting] and [artistSetting] are their
+     * sizes for the two, and [scale] is how large one dp of the drawing is. [width] measures the
+     * title in dp of the drawing.
+     */
+    fun write(
+            title: String?, hasArtist: Boolean, mode: String, scale: Float,
+            titleSetting: Float, artistSetting: Float, width: (text: String, size: Float) -> Float
+    ): Written {
+        val least = maxOf(smallest, WatchTextSize.MIN_TITLE_SP / scale)
+        val height = bottom - top
+        // The artist may grow until one line of the title is left.
+        val tallest = (height - if (title == null) 0f else least * LEADING) / UNDER
+        val artistSize = if (!hasArtist) 0f
+                else minOf(maxOf(artist, WatchTextSize.MIN_SP / scale) * artistSetting, tallest)
+        val fitted = title?.let {
+            val room = height - artistSize * UNDER
+            val wanted = maxOf(this.title * titleSetting, least * minOf(titleSetting, 1f))
+            val floor = minOf(wanted, least)
+            val single = minOf(wanted, room / LEADING)
+            when {
+                TitleTextMode.isMarquee(mode) -> TextFit.Fitted(single, listOf(it))
+                TitleTextMode.isShrink(mode) -> fit(it, single, floor, 1, room, width)
+                else -> when (val wrapped = TitleTextMode.wrapLines(mode)) {
+                    null -> fit(it, wanted, floor, lines, room, width)
+                    else -> {
+                        // It keeps its size, unless a word or one of its lines would have no room.
+                        val most = minOf(wrapped, lines)
+                        val size = TextFit.sizeForWords(it, minOf(wanted, maxOf(room / (LEADING * most), floor)),
+                                floor, this.width, width = width)
+                        fit(it, size, size, most, room, width)
+                    }
+                }
+            }
+        }
+        val titleSize = fitted?.size ?: 0f
+        val lines = fitted?.lines.orEmpty()
+        val start = (top + bottom - titleSize * LEADING * lines.size - artistSize * UNDER) / 2f
+        val under = start + titleSize * LEADING * lines.size
+        return Written(titleSize, lines, under - titleSize * (LEADING - ABOVE), artistSize,
+                under + artistSize * ARTIST_BELOW)
+    }
+
+    private fun fit(
+            text: String, largest: Float, smallest: Float, most: Int, room: Float,
+            width: (String, Float) -> Float
+    ) = TextFit.fit(text, largest, smallest, most, room, LEADING, width = width) { _, _ -> this.width }
+
+    companion object {
+        /** From one line of the title to the next, in parts of its size. */
+        const val LEADING = 1.07f
+
+        /** How much narrower than the title the artist has to be. */
+        const val ARTIST_WIDTH = .94f
+        private const val ABOVE = .8f
+        private const val UNDER = 1.3f
+        private const val ARTIST_BELOW = .98f
     }
 }

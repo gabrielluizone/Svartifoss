@@ -5,6 +5,8 @@
 ### Added
 
 - **Basalt, the first of the new layouts.** The basalt columns behind the Svartifoss waterfall. The water falls where the song is, and the rock it has passed is lit by the cover. Every song has a wall of its own, and pausing turns the water to ice.
+- **Four more new layouts.** On Satellite the cover goes around the title once in a song and trails a ribbon of its colors, with the next cover waiting at the top. On Lunar the cover is a moon that is new when the song starts and full when it ends. Stars gives every song a constellation of its own, drawn line by line as it plays. On Kaleido sixteen wedges of the cover light up one after another and turn slowly around the title.
+- **And four that are objects.** Movement is a watch dial whose colored hand goes round once in a song. Cassette winds the cover from one spool to the other. Acoustic puts the text between the strings of a guitar, with the rosette as the progress. Tuner is the scale of a radio, where the next song is the next station.
 - **Learn the gestures on the watch.** A short lesson on the first opening shows each gesture as a drawing with what it does on your watch. The whole list stays in the actions menu, under How to use, and a tip appears now and then.
 - **Restart the track without looking.** The Restart track action answers with two short vibrations. In a podcast or an audiobook the first press asks, so a slip never loses your place.
 - **Act on the first tap of the always-on screen.** A new option under Always-on, off by default, for watches with Wear OS 5 or newer. The tap that wakes the screen then also counts.
