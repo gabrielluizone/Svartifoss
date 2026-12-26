@@ -81,6 +81,7 @@ import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
+import com.svartifoss.snfell.common.AmbientGeometry
 import com.svartifoss.snfell.common.CenterTouchSize
 import com.svartifoss.snfell.common.PaletteTransforms
 import androidx.wear.compose.material3.Icon
@@ -1828,22 +1829,26 @@ private fun CuratedAmbientFace(state: NowPlayingFaceState, layout: CuratedLayout
     val tint = Color(state.ambientTint)
     BoxWithConstraints(Modifier.fillMaxSize()) {
         val screen = maxWidth
+        val showsRing = layout != CuratedLayout.MATERIAL &&
+                state.ambientShowTransport && state.ambientShowProgress
         Canvas(Modifier.fillMaxSize()) {
             // Non-AMOLED layouts leave the host's optional ambient artwork visible. Eclipse is
             // deliberately the exception: its identity is a true-black, low-emission canvas.
             if (layout == CuratedLayout.ECLIPSE) drawRect(Color.Black)
             if (layout != CuratedLayout.MATERIAL) {
-                if (state.ambientShowTransport && state.ambientShowProgress) {
+                if (showsRing) {
                     val stroke = 1.5.dp.toPx()
-                    val inset = size.minDimension * .16f
+                    val inset = size.minDimension * AmbientGeometry.RING_INSET_FRACTION
                     drawAmbientCircularProgress(
                             progress = state.progress,
                             styleKey = state.progressRingStyle,
                             trackColor = tint.copy(alpha = .18f * intensity),
                             playedColor = tint.copy(alpha = .68f * intensity),
                             baseWidth = stroke,
-                            startAngle = 130f,
-                            totalSweep = 280f,
+                            startAngle = AmbientGeometry.ringStartDegrees(
+                                    screen.value, state.ambientShowPills),
+                            totalSweep = AmbientGeometry.ringSweepDegrees(
+                                    screen.value, state.ambientShowPills),
                             topLeft = Offset(inset, inset),
                             arcSize = Size(size.width - inset * 2, size.height - inset * 2)
                     )
@@ -1882,7 +1887,8 @@ private fun CuratedAmbientFace(state: NowPlayingFaceState, layout: CuratedLayout
                     designedHeight = AMBIENT_BLOCK_HEIGHT_FRACTION)
             val metadataModifier = if (layout != CuratedLayout.DEPTH) {
                 val designedWidth = screen * if (centredMetadata) {
-                    FaceGeometry.CuratedText.AMBIENT_CENTRED_WIDTH_FRACTION
+                    FaceGeometry.CuratedText.ambientCentredWidth(
+                            insideRing = showsRing && !state.blockPlacementOverridden)
                 } else {
                     FaceGeometry.CuratedText.AMBIENT_TOP_WIDTH_FRACTION
                 }
@@ -2023,23 +2029,11 @@ private fun CuratedAmbientFace(state: NowPlayingFaceState, layout: CuratedLayout
                         .size(screen * .09f))
             }
         }
-        // Every curated layout offers the pill, not just Material: the non-Material ambient ring is
-        // drawn from 130deg over 280deg, so it stops at 50deg and leaves the entire bottom of the
-        // dial (50deg..130deg) empty - exactly the band the pill occupies. Nothing else is anchored
-        // to BottomCenter in any layout, so the one placement clears the center glyph, the ring and
-        // the centred metadata block alike.
+        // Every curated layout offers the pill, not just Material. Nothing else is anchored to the
+        // bottom in any of them, and the ring opens wider while the pill is there, so the one
+        // placement clears the centre glyph, the ring and the centred metadata alike.
         if (state.ambientShowPills) {
-            AmbientUpNextPill(
-                    state = state,
-                    screen = screen,
-                    tint = tint,
-                    intensity = intensity,
-                    modifier = Modifier
-                            .align(Alignment.BottomCenter)
-                            // Raised into the usable round-screen band while remaining below
-                            // Material's center progress disc. Its size stays unchanged.
-                            .padding(bottom = screen * UP_NEXT_PILL_BOTTOM)
-            )
+            AmbientUpNextPill(state = state, screen = screen, tint = tint, intensity = intensity)
         }
     }
 }
@@ -2156,6 +2150,7 @@ private fun BoxScope.MaterialComposition(
                 visible = state.showControls,
                 iconAlpha = state.screenTheme.tokens.iconAlpha,
                 iconScale = state.screenTheme.tokens.iconScale,
+                nudge = Modifier.skipNudge(state, false),
                 onClick = listener::onSkipPreviousTap,
                 onLongClick = listener::onSkipPreviousHold
         )
@@ -2230,6 +2225,7 @@ private fun BoxScope.MaterialComposition(
                 visible = state.showControls,
                 iconAlpha = state.screenTheme.tokens.iconAlpha,
                 iconScale = state.screenTheme.tokens.iconScale,
+                nudge = Modifier.skipNudge(state, true),
                 onClick = listener::onSkipNextTap,
                 onLongClick = listener::onSkipNextHold
         )
@@ -2269,6 +2265,7 @@ private fun MaterialSideAction(
         visible: Boolean,
         iconAlpha: Float,
         iconScale: Float,
+        nudge: Modifier,
         onClick: () -> Unit,
         onLongClick: () -> Unit
 ) {
@@ -2293,7 +2290,7 @@ private fun MaterialSideAction(
                     } else {
                         Color.Unspecified
                     },
-                    modifier = Modifier
+                    modifier = nudge
                             .size(30.dp * iconScale)
                             .then(
                                     if (iconOverrideTintable) Modifier
@@ -2305,7 +2302,7 @@ private fun MaterialSideAction(
                     painter = painterResource(iconRes),
                     contentDescription = null,
                     tint = Color.White.copy(alpha = iconAlpha),
-                    modifier = Modifier.size(30.dp * iconScale)
+                    modifier = nudge.size(30.dp * iconScale)
             )
         }
     }

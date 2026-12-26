@@ -69,8 +69,9 @@ internal fun MinuteRingAmbientFace(state: NowPlayingFaceState) {
                         paint)
             }
         }
-        // Read here, in the face, so the switch is visibly honoured by each one.
-        AmbientTrackBlock(state, tint, intensity, screen * .66f, state.ambientShowTrackInfo)
+        // Read here, in the face, so the switches are visibly honoured by each one.
+        AmbientTrackBlock(state, tint, intensity, screen * .66f,
+                state.ambientShowClock, state.ambientShowTrackInfo)
     }
 }
 
@@ -118,7 +119,8 @@ internal fun HexFrameAmbientFace(state: NowPlayingFaceState) {
                 }
             }
         }
-        AmbientTrackBlock(state, tint, intensity, screen * .6f, state.ambientShowTrackInfo)
+        AmbientTrackBlock(state, tint, intensity, screen * .6f,
+                state.ambientShowClock, state.ambientShowTrackInfo)
     }
 }
 
@@ -132,6 +134,7 @@ private fun BoxScope.AmbientTrackBlock(
         tint: Color,
         intensity: Float,
         width: Dp,
+        showClock: Boolean,
         showTrackInfo: Boolean
 ) {
     Column(
@@ -141,14 +144,16 @@ private fun BoxScope.AmbientTrackBlock(
                     .padding(vertical = state.blockSafeVerticalInset(width)),
             horizontalAlignment = state.blockAlignment(Alignment.CenterHorizontally)
     ) {
-        Text(
-                text = state.clockText,
-                color = tint.copy(alpha = .92f * intensity),
-                fontSize = 40.sp,
-                fontWeight = FontWeight.Bold,
-                fontFamily = state.clockFont,
-                maxLines = 1
-        )
+        if (showClock) {
+            Text(
+                    text = state.clockText,
+                    color = tint.copy(alpha = .92f * intensity),
+                    fontSize = 40.sp,
+                    fontWeight = FontWeight.Bold,
+                    fontFamily = state.clockFont,
+                    maxLines = 1
+            )
+        }
         if (showTrackInfo && state.showTitle && state.title.isNotBlank()) {
             Text(
                     text = state.title,

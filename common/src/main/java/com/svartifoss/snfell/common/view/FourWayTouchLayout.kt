@@ -112,6 +112,9 @@ class FourWayTouchLayout : FrameLayout,
         return imageView
     }
 
+    /** The quadrant a point of this layout belongs to, for a host that caught the tap itself. */
+    fun quadrantAt(x: Float, y: Float): Int = getQuadrant(x.toInt(), y.toInt())
+
     private fun getQuadrant(x: Int, y: Int): Int {
         val xPercent = x / width.toFloat()
         val yPercent = y / height.toFloat()
@@ -143,7 +146,8 @@ class FourWayTouchLayout : FrameLayout,
     // phone action to that direction (same as an unconfigured quadrant tap doing nothing) - this
     // layout itself no longer gates detection behind a separate on/off toggle.
     override fun onFling(e1: MotionEvent?, e2: MotionEvent, velocityX: Float, velocityY: Float): Boolean {
-        when (ScreenSwipeResolver.resolve(velocityX, velocityY, SWIPE_MIN_VELOCITY)) {
+        when (ScreenSwipeResolver.of(
+                e1, e2, velocityX, velocityY, resources.displayMetrics.density)) {
             ScreenSwipeDirection.UP -> listener?.onUpwardsSwipe()
             ScreenSwipeDirection.DOWN -> listener?.onDownwardsSwipe()
             ScreenSwipeDirection.LEFT -> listener?.onSwipeLeft()
@@ -202,11 +206,5 @@ class FourWayTouchLayout : FrameLayout,
 
         /** Matches a prior [onTouchDown] - fired on ACTION_UP/ACTION_CANCEL. */
         fun onTouchUp() {}
-    }
-
-    companion object {
-        // Shared with the watch's center tap zone, which sits on top of this layout and has to
-        // re-implement the same fling thresholds for swipes that start on it.
-        const val SWIPE_MIN_VELOCITY = 400f
     }
 }

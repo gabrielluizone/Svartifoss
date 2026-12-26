@@ -46,7 +46,10 @@ class ButtonAction(
         val jumpSeconds: Int? = null,
         /** False for a previous or next button that changes track whatever is playing, because the
          *  user said so on the phone. */
-        val followsPlayer: Boolean = true
+        val followsPlayer: Boolean = true,
+        /** False while what is playing has no use for the button: a like the player does not offer.
+         *  It is drawn faint, and says why when it is pressed. */
+        val possible: Boolean = true
 ) {
     override fun toString(): String {
         return "ButtonAction(key='$key', icon=$icon, title=$title, " +
@@ -55,6 +58,6 @@ class ButtonAction(
                 "shortcutShuffleable=$shortcutShuffleable, shortcutCreator=$shortcutCreator, " +
                 "shortcutDescription=$shortcutDescription, inQuickPanel=$inQuickPanel, " +
                 "appMark=${appMark != null}, jumpSeconds=$jumpSeconds, " +
-                "followsPlayer=$followsPlayer)"
+                "followsPlayer=$followsPlayer, possible=$possible)"
     }
 }

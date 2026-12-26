@@ -22,7 +22,6 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -38,13 +37,10 @@ import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.Stroke
-import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
-import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.wear.compose.foundation.lazy.ScalingLazyColumn
@@ -59,6 +55,7 @@ import com.svartifoss.snfell.watch.input.PinchCalibrationTimeline.Kind
 import com.svartifoss.snfell.watch.theme.GoogleSansFamily
 import com.svartifoss.snfell.watch.theme.WatchTheme
 import com.svartifoss.snfell.watch.view.compose.CurvedScrollIndicator
+import com.svartifoss.snfell.watch.view.compose.FitText
 import com.svartifoss.snfell.watch.view.compose.LoadingBars
 
 /** What the calibration screen is doing; each has its own layout. */
@@ -311,53 +308,9 @@ private fun Pill(label: Int, style: PillStyle, colors: CalibrationColors, onClic
                 maxLines = 2,
                 color = if (style == PillStyle.PRIMARY) colors.onAccent else Color.White,
                 fontWeight = FontWeight.Bold,
-                lineHeightRatio = 1.15f)
+                lineHeightRatio = 1.15f,
+                fontFamily = FONT)
     }
-}
-
-/**
- * Text that gives up size before it gives up words.
- *
- * These lines were laid out for the English strings, and a translation routinely runs a third
- * longer - which on a round screen would otherwise mean an ellipsis in the one instruction that
- * matters during a capture. It steps down a point at a time until the text fits [maxLines], never
- * below [minSize], and only then falls back to the ellipsis. Hidden until it settles, so the
- * too-large frames the layout pass measures to trigger each step are never drawn (the idiom
- * `FaceChrome`'s title shrink uses).
- */
-@Composable
-private fun FitText(
-        text: String,
-        maxSize: TextUnit,
-        minSize: TextUnit,
-        maxLines: Int,
-        color: Color,
-        modifier: Modifier = Modifier,
-        fontWeight: FontWeight? = null,
-        letterSpacing: TextUnit = TextUnit.Unspecified,
-        lineHeightRatio: Float = 1.2f
-) {
-    var size by remember(text, maxSize) { mutableFloatStateOf(maxSize.value) }
-    var ready by remember(text, maxSize) { mutableStateOf(false) }
-    Text(
-            text = text,
-            color = color,
-            fontFamily = FONT,
-            fontWeight = fontWeight,
-            fontSize = size.sp,
-            lineHeight = (size * lineHeightRatio).sp,
-            letterSpacing = letterSpacing,
-            textAlign = TextAlign.Center,
-            maxLines = maxLines,
-            overflow = TextOverflow.Ellipsis,
-            modifier = modifier.graphicsLayer { alpha = if (ready) 1f else 0f },
-            onTextLayout = { result ->
-                if (result.hasVisualOverflow && size > minSize.value) {
-                    size = (size - 1f).coerceAtLeast(minSize.value)
-                } else {
-                    ready = true
-                }
-            })
 }
 
 @Composable
@@ -387,7 +340,8 @@ private fun CaptureView(state: CalibrationUiState, colors: CalibrationColors, tr
                         minSize = 12.sp,
                         maxLines = 1,
                         color = if (pinching) colors.accent else Color.White,
-                        fontWeight = FontWeight.Bold)
+                        fontWeight = FontWeight.Bold,
+                        fontFamily = FONT)
                 Spacer(Modifier.height(2.dp))
                 FitText(
                         text = stringResource(hintFor(step.kind)),
@@ -395,7 +349,8 @@ private fun CaptureView(state: CalibrationUiState, colors: CalibrationColors, tr
                         minSize = 10.sp,
                         maxLines = 2,
                         color = Color.White.copy(alpha = .7f),
-                        lineHeightRatio = 14f / 11f)
+                        lineHeightRatio = 14f / 11f,
+                        fontFamily = FONT)
                 Spacer(Modifier.height(6.dp))
                 SignalGraph(trace, state.targetLine, state.signalLost, colors, screen * .70f)
                 Spacer(Modifier.height(6.dp))
@@ -433,7 +388,8 @@ private fun TestView(state: CalibrationUiState, colors: CalibrationColors, trace
                         maxSize = 11.sp,
                         minSize = 10.sp,
                         maxLines = 2,
-                        color = Color.White.copy(alpha = .7f))
+                        color = Color.White.copy(alpha = .7f),
+                        fontFamily = FONT)
             }
         }
     }
@@ -455,7 +411,8 @@ private fun Count(value: Int, label: Int, colors: CalibrationColors, modifier: M
                 minSize = 10.sp,
                 maxLines = 1,
                 color = Color.White,
-                fontWeight = FontWeight.Bold)
+                fontWeight = FontWeight.Bold,
+                fontFamily = FONT)
     }
 }
 
@@ -572,7 +529,7 @@ private fun LegendItem(color: Color, label: String, dashed: Boolean = false) {
             }
             Spacer(Modifier.width(3.dp))
         }
-        FitText(text = label, maxSize = 10.sp, minSize = 10.sp, maxLines = 1, color = color)
+        FitText(text = label, maxSize = 10.sp, minSize = 10.sp, maxLines = 1, color = color, fontFamily = FONT)
     }
 }
 
@@ -585,7 +542,8 @@ private fun Caption(text: String) {
             maxLines = 1,
             color = Color.White.copy(alpha = .6f),
             fontWeight = FontWeight.Medium,
-            letterSpacing = .6.sp)
+            letterSpacing = .6.sp,
+            fontFamily = FONT)
 }
 
 /** One dot per guided attempt: filled once done, ringed while it is the current one. */

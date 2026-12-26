@@ -33,6 +33,7 @@ import com.svartifoss.snfell.watch.theme.watchUiFontFamily
 import com.svartifoss.snfell.watch.theme.watchUiTypeface
 import com.svartifoss.snfell.R
 import com.svartifoss.snfell.watch.util.WatchLanguage
+import com.svartifoss.snfell.watch.util.giveWayInAmbient
 import com.google.android.wearable.input.RotaryEncoderHelper
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.delay
@@ -164,6 +165,7 @@ class ProgressActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        giveWayInAmbient(::safeFinish)
         setTitle(R.string.progress_screen_title)
         // Opened straight into the fine speed control from a long press on the quick panel's
         // speed chip. Only on a fresh start: a recreated activity keeps whatever was on screen.

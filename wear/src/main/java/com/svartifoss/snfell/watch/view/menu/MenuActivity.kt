@@ -36,6 +36,7 @@ import com.svartifoss.snfell.watch.communication.UiOpenServiceConnection
 import com.svartifoss.snfell.watch.communication.WatchMusicService
 import com.svartifoss.snfell.watch.input.PinchGestures
 import com.svartifoss.snfell.watch.util.WatchLanguage
+import com.svartifoss.snfell.watch.util.giveWayInAmbient
 import com.svartifoss.snfell.watch.view.panel.AlbumPaletteCache
 import com.svartifoss.snfell.watch.view.panel.PanelAppearanceResolver
 import com.svartifoss.snfell.watch.view.panel.PanelTriad
@@ -89,6 +90,7 @@ class MenuActivity : ComponentActivity() {
         const val RESULT_EXTRA_ACTION_INDEX = "ActionIndex"
         const val RESULT_EXTRA_LIST_ID = "ListId"
         const val RESULT_EXTRA_ENTRY_ID = "EntryId"
+        const val RESULT_EXTRA_OPEN_HELP = "OpenHelp"
     }
 
     private val viewModel: MenuViewModel by viewModels()
@@ -118,6 +120,7 @@ class MenuActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        giveWayInAmbient(::safeFinish)
 
         readRequest(intent)
         findCloseButton()
@@ -178,6 +181,7 @@ class MenuActivity : ComponentActivity() {
                     detail = shortcutDetail,
                     accentSource = accentSource,
                     onActionClick = { index -> returnAction(index) },
+                    onHelpClick = { returnHelp() },
                     onEntryClick = { listId, entryId -> returnCustomEntry(listId, entryId) },
                     onEntryLongClick = { listId, entryId -> longPressEntry(listId, entryId) },
                     onCenterItemChanged = { centerItemIndex = it },
@@ -286,11 +290,17 @@ class MenuActivity : ComponentActivity() {
             returnCustomEntry(list.listId, entry.entryId)
         } else {
             val actions = viewModel.actions.value ?: return
-            if (centerItemIndex !in actions.indices) {
-                return
+            when (centerItemIndex) {
+                in actions.indices -> returnAction(centerItemIndex)
+                MenuListLayout.helpIndex(actions.size) -> returnHelp()
             }
-            returnAction(centerItemIndex)
         }
+    }
+
+    private fun returnHelp() {
+        buzz()
+        setResult(RESULT_OK, Intent().putExtra(RESULT_EXTRA_OPEN_HELP, true))
+        safeFinish()
     }
 
     private fun shortcutScreenEnabled(): Boolean {

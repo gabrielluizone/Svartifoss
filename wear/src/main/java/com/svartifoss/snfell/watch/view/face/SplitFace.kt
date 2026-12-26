@@ -409,6 +409,7 @@ private fun SplitAmbient(state: NowPlayingFaceState) {
     val tint = Color(state.ambientTint).copy(alpha = state.ambientIntensity.coerceIn(.2f, 1f))
     BoxWithConstraints(Modifier.fillMaxSize().background(Color.Black)) {
         val screen = maxWidth
+        val lines = geo.lines(screen.value)
         Box(
                 modifier = Modifier
                         .fillMaxWidth()
@@ -421,8 +422,7 @@ private fun SplitAmbient(state: NowPlayingFaceState) {
             Column(
                     modifier = Modifier
                             .fillMaxSize()
-                            .padding(top = screen * (SEAM_FRACTION + geo.TEXT_TOP_GAP_FRACTION))
-                            .padding(horizontal = screen * geo.SIDE_PADDING_FRACTION),
+                            .padding(top = screen * geo.TEXT_TOP_FRACTION),
                     horizontalAlignment = Alignment.Start
             ) {
                 if (state.artist.isNotEmpty()) {
@@ -431,8 +431,10 @@ private fun SplitAmbient(state: NowPlayingFaceState) {
                             color = tint.copy(alpha = tint.alpha * geo.ARTIST_ALPHA),
                             fontFamily = state.artistFont,
                             fontSize = geo.ARTIST_SP.sp,
+                            lineHeight = geo.ARTIST_LINE_HEIGHT_SP.sp,
                             maxLines = 1,
-                            overflow = TextOverflow.Ellipsis
+                            overflow = TextOverflow.Ellipsis,
+                            modifier = Modifier.padding(horizontal = screen * lines.artistInset)
                     )
                 }
                 if (state.title.isNotEmpty()) {
@@ -442,8 +444,10 @@ private fun SplitAmbient(state: NowPlayingFaceState) {
                             fontFamily = state.titleFont,
                             fontWeight = FontWeight.SemiBold,
                             fontSize = geo.TITLE_SP.sp,
-                            maxLines = geo.TITLE_MAX_LINES,
-                            overflow = TextOverflow.Ellipsis
+                            lineHeight = geo.TITLE_LINE_HEIGHT_SP.sp,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                            modifier = Modifier.padding(horizontal = screen * lines.titleInset)
                     )
                 }
             }

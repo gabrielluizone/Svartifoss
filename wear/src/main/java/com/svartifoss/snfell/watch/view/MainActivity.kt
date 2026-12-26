@@ -61,6 +61,7 @@ import android.widget.TextView
 import android.view.ViewConfiguration
 import android.view.animation.AccelerateInterpolator
 import android.view.animation.DecelerateInterpolator
+import android.view.animation.OvershootInterpolator
 import android.view.animation.PathInterpolator
 import android.app.ActivityManager
 import android.app.RemoteInput
@@ -108,6 +109,7 @@ import com.svartifoss.snfell.common.color.Legibility
 import com.svartifoss.snfell.common.CommPaths
 import com.svartifoss.snfell.common.CustomLists
 import com.svartifoss.snfell.common.AodArtTreatment
+import com.svartifoss.snfell.common.ArmGesture
 import com.svartifoss.snfell.common.AppearanceContext
 import com.svartifoss.snfell.common.FaceScopedPreferences
 import com.svartifoss.snfell.common.TrackTimeFormat
@@ -195,6 +197,7 @@ import com.svartifoss.snfell.common.buttonconfig.SpecialButtonCodes
 import com.svartifoss.snfell.common.view.FourWayTouchLayout
 import com.svartifoss.snfell.common.view.TapPulseDrawable
 import com.svartifoss.snfell.databinding.ActivityMainBinding
+import com.svartifoss.snfell.proto.LikeState
 import com.svartifoss.snfell.proto.MediaAction
 import com.svartifoss.snfell.proto.MusicState
 import com.svartifoss.snfell.watch.communication.SleepTimerReading
@@ -227,7 +230,9 @@ import com.svartifoss.snfell.watch.view.progress.ProgressActivity
 import com.svartifoss.snfell.watch.view.volume.VolumeActivity
 import com.svartifoss.snfell.watch.view.lyrics.LyricsActivity
 import com.svartifoss.snfell.watch.config.ButtonAction
+import com.svartifoss.snfell.watch.config.LikeLook
 import com.svartifoss.snfell.watch.config.WatchActionConfigProvider
+import com.svartifoss.snfell.watch.config.asLike
 import com.svartifoss.snfell.watch.model.Notification
 import com.svartifoss.snfell.watch.theme.WatchTheme
 import com.svartifoss.snfell.watch.theme.watchFontTypeface
@@ -255,6 +260,12 @@ import com.svartifoss.snfell.common.AodShift
 import com.svartifoss.snfell.common.AodStandaloneStyles
 import com.svartifoss.snfell.common.CenterLongPressAction
 import com.svartifoss.snfell.watch.view.facepicker.FacePickerActivity
+import com.svartifoss.snfell.watch.view.guide.GestureGuide
+import com.svartifoss.snfell.watch.view.guide.GestureHelpActivity
+import com.svartifoss.snfell.watch.view.guide.GestureTip
+import com.svartifoss.snfell.watch.view.guide.GestureTips
+import com.svartifoss.snfell.watch.view.guide.GuidePage
+import com.svartifoss.snfell.watch.view.guide.LessonOverlay
 import com.svartifoss.snfell.watch.view.face.CarouselFace
 import com.svartifoss.snfell.watch.view.face.ChatFace
 import com.svartifoss.snfell.watch.view.face.TransportFace
@@ -278,6 +289,7 @@ import com.svartifoss.snfell.watch.view.face.TRACK_TEXT_SLIDE_OUT_MS
 import com.svartifoss.snfell.watch.view.face.TRACK_TEXT_SLIDE_WIDTH_FRACTION
 import com.svartifoss.snfell.watch.view.face.TextOutlinePaint
 import com.svartifoss.snfell.watch.view.face.ScreenTheme
+import com.svartifoss.snfell.watch.view.face.SkipNudge
 import com.svartifoss.snfell.watch.view.face.resolveMetadataVisibility
 import com.svartifoss.snfell.watch.view.face.shouldShowClassicSourceIcon
 import com.svartifoss.snfell.watch.view.face.shouldEnableCentralSeek
@@ -292,6 +304,7 @@ import kotlinx.coroutines.launch
 import timber.log.Timber
 import java.lang.ref.WeakReference
 import kotlin.math.abs
+import kotlin.math.hypot
 import kotlin.math.max
 import kotlin.math.roundToInt
 import kotlin.math.sqrt
@@ -424,6 +437,18 @@ class MainActivity : WearCompanionWatchActivity(),
 
         private const val OVERLAY_FADE_OUT_MS = 150L
 
+        private const val TIP_DELAY_MS = 2_000L
+        private const val TIP_MS = 4_500L
+        private const val MESSAGE_FADE_MS = 180L
+        private const val FAINT_ROW_ALPHA = .5f
+
+        /** The glass is this wide where the message rests, with its corners inside it. */
+        private const val MESSAGE_WIDTH_FRACTION = .68f
+
+        private const val SECOND_BUZZ_MS = 140L
+        private const val CANNOT_BUZZ_MS = 220L
+        private const val LIKE_MESSAGE_MS = 1_600L
+
         /** How long "this app isn't allowing skips" stays up - see actionRefusedListener. */
         private const val REFUSAL_MESSAGE_MS = 2_500
 
@@ -479,10 +504,14 @@ class MainActivity : WearCompanionWatchActivity(),
     private val handler = TimeoutsHandler(WeakReference(this))
 
     private var notificationDismissDeadline: Long = Long.MAX_VALUE
-    // True while the lesson is open; also brings it back after ambient temporarily hides it.
-    private var firstRunHintsPending = false
-    private var firstRunHintsPage = 0
-    private var firstRunHintsPages = emptyList<String>()
+    /** The lesson over the player, for whoever has not been through it. */
+    private val lesson by lazy {
+        LessonOverlay(binding.gestureLesson, preferences,
+                asksNext = { !mayPostNotifications() }, onClosed = ::onLessonClosed)
+    }
+    private val restartGuard = RestartGuard()
+    private val unlikeGuard = SecondPress()
+    private var skipNudges = 0
     private var dimAlbumArt: Boolean = false
     private var albumArtStyle: String = "cover"
     private var albumArtFilter: String = "none"
@@ -604,6 +633,11 @@ class MainActivity : WearCompanionWatchActivity(),
     private fun performCenterLongPress() {
         val target = when (centerLongPressAction) {
             CenterLongPressAction.NONE -> return
+            CenterLongPressAction.RESTART -> return restartTrack(viewModel::restartTrack)
+            CenterLongPressAction.LIKE -> {
+                likeTrack()
+                return
+            }
             CenterLongPressAction.QUEUE -> QueueActivity::class.java
             CenterLongPressAction.FACES -> FacePickerActivity::class.java
         }
@@ -754,7 +788,8 @@ class MainActivity : WearCompanionWatchActivity(),
     private var currentTertiaryAccentColor: Int = 0
     private var shuffleEnabled: Boolean = false
     private var repeatMode: Int = 0
-    private var liked: Boolean = false
+    /** Whether the track is liked, and how that is drawn. */
+    private var like = LikeLook(LikeState.LIKE_UNAVAILABLE)
     /** One policy drives every interactive accent consumer. Legacy per-target fields are read
      * only by [resolveLegacyColorTreatment] when a phone has not migrated them yet. */
     private var colorTreatment = "expressive"
@@ -861,6 +896,9 @@ class MainActivity : WearCompanionWatchActivity(),
     /** Tint policy received with each visible mini-button icon. Gallery/app artwork remains
      * full-colour; shared vectors and picker glyphs adapt to the selected pill surface. */
     private val screenButtonIconTintable = HashMap<Int, Boolean>(ScreenButtons.ALL_SLOTS.size)
+
+    /** Mini buttons that can do nothing with what is playing. */
+    private val faintScreenButtons = mutableSetOf<Int>()
     /** The configured mini buttons in on-screen order, ready for a face that hosts the row (see
      *  [MiniButtonPlacement.isHostedByFace]). Rebuilt whenever the button config changes; whether
      *  it actually reaches the face is decided by [syncScreenButtonsVisibility], the one gate. */
@@ -956,16 +994,17 @@ class MainActivity : WearCompanionWatchActivity(),
      *  faces behave identically (haptics, optimistic state, quick panel, queue long-press). */
     private val expressiveFaceListener = object : NowPlayingFaceListener {
         override fun onPlayPauseTap() {
-            buzz()
             // Follow the user's Controls config for the center tap if one is set, otherwise fall
             // back to the default play/pause toggle (same idiom as onSkipPreviousTap/onSkipNextTap).
-            if (!viewModel.executeAction(ButtonInfo(false, CenterButton.TAP, GESTURE_SINGLE_TAP))) {
+            if (!runControl(ButtonInfo(false, CenterButton.TAP, GESTURE_SINGLE_TAP))) {
+                buzz()
                 viewModel.togglePlayPause()
             }
         }
 
         override fun onCenterDoubleTap() {
             buzz()
+            GestureTips.noteUsed(localUiPrefs(), GestureTip.QUICK_ACTIONS)
             if (isQuickActionsPanelShowing()) {
                 hideOverlay()
             } else {
@@ -978,17 +1017,19 @@ class MainActivity : WearCompanionWatchActivity(),
         }
 
         override fun onSkipPreviousTap() {
-            buzz()
             // Follow the user's Controls config: run the LEFT quadrant's action if one is set,
             // otherwise fall back to the default previous-track behaviour.
-            if (!viewModel.executeAction(ButtonInfo(false, ScreenQuadrant.LEFT, GESTURE_SINGLE_TAP))) {
+            if (!runControl(ButtonInfo(false, ScreenQuadrant.LEFT, GESTURE_SINGLE_TAP))) {
+                buzz()
+                nudgeSkip(next = false)
                 viewModel.skipPrevious()
             }
         }
 
         override fun onSkipNextTap() {
-            buzz()
-            if (!viewModel.executeAction(ButtonInfo(false, ScreenQuadrant.RIGHT, GESTURE_SINGLE_TAP))) {
+            if (!runControl(ButtonInfo(false, ScreenQuadrant.RIGHT, GESTURE_SINGLE_TAP))) {
+                buzz()
+                nudgeSkip(next = true)
                 viewModel.skipNext()
             }
         }
@@ -1165,20 +1206,12 @@ class MainActivity : WearCompanionWatchActivity(),
             }
 
             override fun onSingleTapConfirmed(e: MotionEvent): Boolean {
-                buzz()
-                if (!viewModel.executeAction(ButtonInfo(false, CenterButton.TAP, GESTURE_SINGLE_TAP))) {
-                    viewModel.togglePlayPause()
-                }
+                expressiveFaceListener.onPlayPauseTap()
                 return true
             }
 
             override fun onDoubleTap(e: MotionEvent): Boolean {
-                buzz()
-                if (isQuickActionsPanelShowing()) {
-                    hideOverlay()
-                } else {
-                    showQuickActionsPanel()
-                }
+                expressiveFaceListener.onCenterDoubleTap()
                 return true
             }
 
@@ -1188,24 +1221,9 @@ class MainActivity : WearCompanionWatchActivity(),
 
             // The zone consumes the whole touch stream from onDown() on, so a swipe that happens
             // to start on it would otherwise just die here instead of reaching FourWayTouchLayout
-            // underneath - mirror its fling handling (same thresholds, same left-only horizontal
-            // rule: rightward swipes stay reserved for the system dismiss gesture).
-            override fun onFling(e1: MotionEvent?, e2: MotionEvent, velocityX: Float, velocityY: Float): Boolean {
-                if (abs(velocityX) > abs(velocityY)) {
-                    if (velocityX < 0 && abs(velocityX) > FourWayTouchLayout.SWIPE_MIN_VELOCITY) {
-                        onSwipeLeft()
-                        return true
-                    }
-                } else if (abs(velocityY) > FourWayTouchLayout.SWIPE_MIN_VELOCITY) {
-                    if (velocityY < 0) {
-                        onUpwardsSwipe()
-                    } else {
-                        onDownwardsSwipe()
-                    }
-                    return true
-                }
-                return false
-            }
+            // underneath.
+            override fun onFling(e1: MotionEvent?, e2: MotionEvent, velocityX: Float, velocityY: Float): Boolean =
+                    runSwipe(e1, e2, velocityX, velocityY)
         })
         // A clickable View consumes rejected downs through View.onTouchEvent. Leave the
         // detector in charge so the four-way controls receive the corners of the square.
@@ -1353,6 +1371,7 @@ class MainActivity : WearCompanionWatchActivity(),
         viewModel.backdropArt.observe(this, backdropArtObserver)
         viewModel.sourceIcon.observe(this, sourceIconObserver)
         viewModel.actionIcons.observe(this, actionIconsObserver)
+        viewModel.like.observe(this, likeObserver)
         viewModel.currentButtonConfig.observe(this, buttonConfigObserver)
         viewModel.miniButtonCounts.observe(this) {
             if (screenFace == TransportRow.GLANCE) configureScreenButtonsGeometry()
@@ -1399,14 +1418,29 @@ class MainActivity : WearCompanionWatchActivity(),
         // back gesture should close the quick-actions panel instead of exiting the app.
         onBackPressedDispatcher.addCallback(this, quickActionsPanelBackCallback)
         // Last registered = highest priority: Back moves through the lesson before it can exit.
-        onBackPressedDispatcher.addCallback(this, firstRunHintsBackCallback)
+        onBackPressedDispatcher.addCallback(this, lessonBackCallback)
 
-        setupFirstRunHints()
+        openLessonIfNew()
         // On a new install the lesson says what the permission is for and asks when it closes, so
         // the system's question never covers it.
-        if (!firstRunHintsPending) maybeRequestNotificationPermission()
+        if (!lesson.isOpen) maybeRequestNotificationPermission()
+        if (savedInstanceState == null) noteOpening()
 
         handleVoiceSearchIntent(intent)
+    }
+
+    /** Runs the swipe this fling makes, by the one rule of [ScreenSwipeResolver]. */
+    private fun runSwipe(
+            start: MotionEvent?, end: MotionEvent, velocityX: Float, velocityY: Float
+    ): Boolean {
+        when (ScreenSwipeResolver.of(
+                start, end, velocityX, velocityY, resources.displayMetrics.density)) {
+            ScreenSwipeDirection.UP -> onUpwardsSwipe()
+            ScreenSwipeDirection.DOWN -> onDownwardsSwipe()
+            ScreenSwipeDirection.LEFT -> onSwipeLeft()
+            null -> return false
+        }
+        return true
     }
 
     /**
@@ -1431,14 +1465,7 @@ class MainActivity : WearCompanionWatchActivity(),
                     velocityX: Float,
                     velocityY: Float
             ): Boolean {
-                when (ScreenSwipeResolver.resolve(
-                        velocityX, velocityY, FourWayTouchLayout.SWIPE_MIN_VELOCITY)) {
-                    ScreenSwipeDirection.UP -> onUpwardsSwipe()
-                    ScreenSwipeDirection.DOWN -> onDownwardsSwipe()
-                    ScreenSwipeDirection.LEFT -> onSwipeLeft()
-                    null -> return false
-                }
-                return true
+                return runSwipe(e1, e2, velocityX, velocityY)
             }
         })
         val touchObserver: (MotionEvent) -> Unit = { event ->
@@ -1463,7 +1490,8 @@ class MainActivity : WearCompanionWatchActivity(),
         idleAutoOpenConsumed = false
         // Back from the first page closes without completing. Reopening the app should offer the
         // lesson again rather than silently treating that close as completion.
-        setupFirstRunHints()
+        openLessonIfNew()
+        noteOpening()
         handleVoiceSearchIntent(intent)
         handleOpenLyricsIntent(intent)
     }
@@ -1591,13 +1619,20 @@ class MainActivity : WearCompanionWatchActivity(),
         // and for that it is shown without being checked against the phone (setPositionLive).
         viewModel.setShowingPosition(true)
         if (inAmbient) viewModel.setPositionLive(false)
+        if (tipPending) handler.postDelayed(showTip, TIP_DELAY_MS)
     }
 
     override val inAlwaysOnDisplay: Boolean get() = inAmbient
 
-    override fun runGestureAction(button: ButtonInfo): Boolean = viewModel.executeAction(button)
+    override fun runGestureAction(button: ButtonInfo): Boolean {
+        val key = viewModel.currentButtonConfig.value?.getAction(button)?.key
+        // The gesture has already vibrated by itself.
+        if (key == StandardActions.ACTION_LIKE) return likeTrack(confirm = {})
+        return viewModel.executeAction(button)
+    }
 
     override fun onStop() {
+        handler.removeCallbacks(showTip)
         Wearable.getMessageClient(this).removeListener(previewListener)
         handler.removeCallbacks(clearCenterGuide)
         clearCenterGuide.run()
@@ -1786,7 +1821,6 @@ class MainActivity : WearCompanionWatchActivity(),
 
             shuffleEnabled = it.data?.shuffleEnabled == true
             repeatMode = it.data?.repeatMode ?: 0
-            liked = it.data?.liked == true
             updateQuickActionButtonStates()
         } else if (it.status == Resource.Status.ERROR) {
             titleLineIsStatus = true
@@ -2197,6 +2231,17 @@ class MainActivity : WearCompanionWatchActivity(),
 
     /** Icons sent by key land after the state that names them; an open panel has to be redrawn,
      *  since nothing about the state changes when they do. */
+    private val likeObserver = Observer<LikeLook> { look ->
+        like = look
+        if (!isQuickActionsPanelShowing()) return@Observer
+        // Resolves the slots again, since the heart leaves the panel when it cannot do anything.
+        configureQuickPanelButtons()
+        if (quickPanelExtraActions.any { it.key == StandardActions.ACTION_LIKE }) {
+            renderQuickPanelExtraActions()
+            if (quickPanelBlocks != null) applyQuickPanelLayout()
+        }
+    }
+
     private val actionIconsObserver = Observer<Map<String, ByteArray>> {
         if (isQuickActionsPanelShowing()) {
             configureQuickPanelButtons()
@@ -3638,7 +3683,7 @@ class MainActivity : WearCompanionWatchActivity(),
         if (isQuickActionsPanelShowing()) {
             configureQuickPanelButtons()
         }
-        writeFirstRunHints()
+        updateLesson()
     }
 
     private fun quickPanelViews() = listOf(
@@ -3689,8 +3734,10 @@ class MainActivity : WearCompanionWatchActivity(),
                     panelButton.contentDescription = null
                 }
                 QuickSlotMode.LIKE -> {
-                    panelButton.visibility = View.VISIBLE
-                    panelButton.setImageResource(com.svartifoss.snfell.common.R.drawable.action_like)
+                    // No heart where nothing outside the player can like the track.
+                    panelButton.visibility = if (like.possible) View.VISIBLE else View.GONE
+                    panelButton.setImageDrawable(like.drawable(this))
+                    setQuickActionIconPadding(panelButton, remoteTemplate = like.playersIcon != null)
                     quickSlotUsesRealIcon[index] = false
                     panelButton.contentDescription = getString(R.string.quick_action_like)
                 }
@@ -4098,9 +4145,16 @@ class MainActivity : WearCompanionWatchActivity(),
             quickPanelLayout == "stacked" && quickPanelBlocks == null
 
     private fun onQuickPanelButtonClicked(index: Int) {
+        val pressed = quickPanelViews()[index]
+        if (quickSlotModes[index] == QuickSlotMode.LIKE ||
+                quickSlotModes[index] == QuickSlotMode.SESSION &&
+                displayedSessionQuickActions.getOrNull(index)?.semantic == "like" && like.possible) {
+            likeTrack(seen = true, button = pressed)
+            return
+        }
         buzz()
         when (quickSlotModes[index]) {
-            QuickSlotMode.LIKE -> viewModel.sendQuickAction("like")
+            QuickSlotMode.LIKE -> Unit
             QuickSlotMode.SHUFFLE -> viewModel.sendQuickAction("shuffle")
             QuickSlotMode.REPEAT -> viewModel.sendQuickAction("repeat")
             QuickSlotMode.SESSION -> displayedSessionQuickActions.getOrNull(index)?.let {
@@ -4318,14 +4372,10 @@ class MainActivity : WearCompanionWatchActivity(),
     }
 
     /** Shared by the View row and the buttons hosted inside a Compose face. */
-    private fun performMiniButton(slot: Int, longPress: Boolean): Boolean {
-        val done = if (longPress) {
-            hold(ButtonInfo(false, slot, GESTURE_LONG_TAP))
-        } else {
-            viewModel.executeAction(ButtonInfo(false, slot, GESTURE_SINGLE_TAP))
-        }
-        if (done) buzz()
-        return done
+    private fun performMiniButton(slot: Int, longPress: Boolean): Boolean = if (longPress) {
+        hold(ButtonInfo(false, slot, GESTURE_LONG_TAP))
+    } else {
+        runControl(ButtonInfo(false, slot, GESTURE_SINGLE_TAP))
     }
 
     /** Shows each configured mini-button slot with its action's icon and hides the rest; the
@@ -4343,12 +4393,14 @@ class MainActivity : WearCompanionWatchActivity(),
             if (displayedAction == null) {
                 slotView.visibility = View.GONE
                 screenButtonIconTintable.remove(slotCode)
+                faintScreenButtons -= slotCode
             } else {
                 val description = displayedAction.title
                         ?: StandardActionTitles.get(this, displayedAction.key)
                 slotView.visibility = View.VISIBLE
                 slotView.setImageDrawable(displayedAction.icon)
                 screenButtonIconTintable[slotCode] = displayedAction.iconTintable
+                if (displayedAction.possible) faintScreenButtons -= slotCode else faintScreenButtons += slotCode
                 slotView.contentDescription = description
                 visibleButtons.add(slotView)
                 // The same slot, its same icon and its same description, in a form a Compose face
@@ -5067,7 +5119,12 @@ class MainActivity : WearCompanionWatchActivity(),
         // deliberately placed here (same exemption as Expressive's transport icons, see
         // expressiveIconAlpha in ExpressiveFace.kt).
         val miniButtonIconAlpha = screenTheme.tokens.iconAlpha.takeIf { it > 0f } ?: 1f
-        button.imageAlpha = (miniButtonIconAlpha * 255).roundToInt().coerceIn(0, 255)
+        val faint = screenButtonViews().any { it.second === button && it.first in faintScreenButtons }
+        button.imageAlpha = if (faint) {
+            LikeLook.FAINT_ALPHA
+        } else {
+            (miniButtonIconAlpha * 255).roundToInt().coerceIn(0, 255)
+        }
         button.clearColorFilter()
 
         // The colour of a mini button is decided in common, not here: the Chat face draws these
@@ -5437,9 +5494,11 @@ class MainActivity : WearCompanionWatchActivity(),
                 Preferences.getString(preferences, MiscPreferences.WEAR_AOD_NIGHT_DIM))
         aodShift = AodShift.fromPref(
                 Preferences.getString(preferences, MiscPreferences.WEAR_AOD_SHIFT))
+        aodTouchCounts = Preferences.getBoolean(preferences, MiscPreferences.WEAR_AOD_TOUCH)
         updateFaceState {
             it.copy(
                     ambientShowTrackInfo = aodShowTrackInfo,
+                    ambientShowClock = aodShowClock,
                     ambientTint = resolvedAodTint(),
                     ambientIntensity = effectiveAodIntensity(),
                     ambientShowTransport = aodShowTransport,
@@ -5540,7 +5599,7 @@ class MainActivity : WearCompanionWatchActivity(),
         )
         centerLongPressAction = CenterLongPressAction.resolve(
                 Preferences.getString(preferences, MiscPreferences.WEAR_CENTER_LONG_PRESS))
-        writeFirstRunHints()
+        updateLesson()
         colorTreatment = resolveColorTreatmentPreference()
         normalColor = resolveNormalColorPreference()
         // Plain faceBool now that the key is in SCOPED_KEYS: the four-step resolution ends at the
@@ -6223,12 +6282,21 @@ class MainActivity : WearCompanionWatchActivity(),
     private val actionRefusedListener = Observer<TransportRefusal?> { refusal ->
         if (refusal == null || isFinishing || isDestroyed) return@Observer
         val app = viewModel.musicState.value?.data?.sourceAppName?.takeIf { it.isNotBlank() }
+        if (refusal == TransportRefusal.LIKE) {
+            // Small, over the player: the heart has already gone back to what it was.
+            buzzCannot()
+            showPlayerMessage(
+                    if (app != null) getString(R.string.refused_like_app, app)
+                    else getString(R.string.refused_like), REFUSAL_MESSAGE_MS.toLong())
+            return@Observer
+        }
         val message = when (refusal) {
             TransportRefusal.SKIP_NEXT, TransportRefusal.SKIP_PREVIOUS ->
                 if (app != null) getString(R.string.refused_skip_app, app) else getString(R.string.refused_skip)
             TransportRefusal.SEEK ->
                 if (app != null) getString(R.string.refused_seek_app, app) else getString(R.string.refused_seek)
             TransportRefusal.AUDIO_OUTPUT -> getString(R.string.refused_audio_output)
+            TransportRefusal.LIKE -> return@Observer
         }
         startActivity(Intent(this, androidx.wear.activity.ConfirmationActivity::class.java)
                 .putExtra(androidx.wear.activity.ConfirmationActivity.EXTRA_ANIMATION_TYPE,
@@ -6346,7 +6414,12 @@ class MainActivity : WearCompanionWatchActivity(),
 
         val actionIndex = data.getIntExtra(MenuActivity.RESULT_EXTRA_ACTION_INDEX, -1)
         if (actionIndex >= 0) {
-            viewModel.executeActionFromMenu(actionIndex)
+            runMenuEntry(actionIndex)
+            return@registerForActivityResult
+        }
+
+        if (data.getBooleanExtra(MenuActivity.RESULT_EXTRA_OPEN_HELP, false)) {
+            openGestureHelp()
             return@registerForActivityResult
         }
 
@@ -6385,19 +6458,17 @@ class MainActivity : WearCompanionWatchActivity(),
     }
 
     private val stemButtonListener = { buttonKeyCode: Int, gesture: Int ->
-        if (gesture == GESTURE_DOUBLE_TAP) {
-            handler.postDelayed(this::buzz, ViewConfiguration.getDoubleTapTimeout().toLong())
-        } else if (buttonKeyCode != SpecialButtonCodes.TURN_ROTARY_CW && buttonKeyCode != SpecialButtonCodes.TURN_ROTARY_CCW) {
-            buzz()
-        }
-
         val button = ButtonInfo(true, buttonKeyCode, gesture)
-        if (gesture == GESTURE_LONG_TAP) {
+        when {
             // The press was held back to see whether it was one. With nothing to move through it
             // is still a press.
-            hold(button) || viewModel.executeAction(ButtonInfo(true, buttonKeyCode, GESTURE_SINGLE_TAP))
-        } else {
-            viewModel.executeAction(button)
+            gesture == GESTURE_LONG_TAP ->
+                hold(button) || runControl(ButtonInfo(true, buttonKeyCode, GESTURE_SINGLE_TAP))
+            gesture == GESTURE_DOUBLE_TAP -> runControl(button, ::buzzForDoubleTap)
+            // The bezel has notches of its own, which the finger already feels.
+            buttonKeyCode == SpecialButtonCodes.TURN_ROTARY_CW ||
+                    buttonKeyCode == SpecialButtonCodes.TURN_ROTARY_CCW -> runControl(button) {}
+            else -> runControl(button)
         }
     }
 
@@ -6413,113 +6484,139 @@ class MainActivity : WearCompanionWatchActivity(),
         }
     }
 
-    private val firstRunHintsBackCallback = object : OnBackPressedCallback(false) {
-        override fun handleOnBackPressed() {
-            if (firstRunHintsPage > 0) {
-                showFirstRunHintsPage(firstRunHintsPage - 1)
-            } else {
-                closeFirstRunHints(completed = false)
-            }
-        }
+    private val lessonBackCallback = object : OnBackPressedCallback(false) {
+        override fun handleOnBackPressed() = lesson.back()
     }
 
-    /** Shows the current short, paged player lesson once per guide version. */
-    private fun setupFirstRunHints() {
-        if (firstRunHintsPending ||
+    /** Opens the lesson for whoever has not been through this version of it. */
+    private fun openLessonIfNew() {
+        if (lesson.isOpen ||
                 localUiPrefs().getInt(KEY_GESTURE_GUIDE_VERSION, 0) >= GESTURE_GUIDE_VERSION) {
             return
         }
-
-        firstRunHintsPending = true
-        firstRunHintsPage = 0
-        firstRunHintsBackCallback.isEnabled = true
-
-        val hints = binding.firstRunHints.root
-        // The root remains clickable to consume touches, but deliberately has no dismiss action:
-        // an exploratory tap must not permanently skip the lesson.
-        hints.setOnClickListener(null)
-        binding.firstRunHints.firstRunHintsBack.setOnClickListener {
-            if (firstRunHintsPage > 0) showFirstRunHintsPage(firstRunHintsPage - 1)
-        }
-        binding.firstRunHints.firstRunHintsNext.setOnClickListener {
-            if (firstRunHintsPage == firstRunHintsPages.lastIndex) {
-                closeFirstRunHints(completed = true)
-            } else {
-                showFirstRunHintsPage(firstRunHintsPage + 1)
-            }
-        }
-        writeFirstRunHints()
-
-        // Slight delay so the sheet fades in over a settled screen instead of fighting the
-        // activity's own entrance transition. It blocks input from the moment it turns VISIBLE.
-        hints.alpha = 0f
-        hints.visibility = View.VISIBLE
-        hints.animate().alpha(1f).setStartDelay(400).setDuration(300).start()
+        lessonBackCallback.isEnabled = true
+        lesson.open(lessonPages())
     }
 
-    /**
-     * Writes the pages from the controls assigned right now and shows the current one again. The
-     * phone can deliver the controls while the lesson is open, and usually does on a new install.
-     */
-    private fun writeFirstRunHints() {
-        if (!firstRunHintsPending) return
+    /** The pages again, from the controls assigned right now. */
+    private fun updateLesson() {
+        if (lesson.isOpen) lesson.update(lessonPages())
+    }
+
+    private fun lessonPages(): List<GuidePage> =
+            gestureGuide().lesson(centerLongPressAction, asksForNotifications = !mayPostNotifications())
+
+    /** Only the end of the lesson, or skipping it, stops it from being offered again. */
+    private fun onLessonClosed(completed: Boolean) {
+        lessonBackCallback.isEnabled = false
+        if (!completed) return
+        localUiPrefs().edit().putInt(KEY_GESTURE_GUIDE_VERSION, GESTURE_GUIDE_VERSION).apply()
+        maybeRequestNotificationPermission()
+    }
+
+    /** What the lesson and the help screen say, from the controls in use right now. */
+    private fun gestureGuide(): GestureGuide {
         val config = viewModel.currentButtonConfig.value
-        val hints = FirstRunHints(
-                text = { id, name -> if (name == null) getString(id) else getString(id, name) },
+        return GestureGuide(
+                text = { getString(it) },
                 assignment = { control ->
                     config?.getAction(control)?.let {
-                        FirstRunHints.Assignment(
-                                it.key, it.title ?: StandardActionTitles.get(this, it.key))
+                        GestureGuide.Assignment(
+                                it.key, it.title ?: StandardActionTitles.get(this, it.key),
+                                movesTrack = holdDirection(config, control) != 0)
                     }
                 })
-        firstRunHintsPages = buildList {
-            add(hints.center(centerLongPressAction))
-            add(hints.edges())
-            add(hints.swipes())
-            if (!mayPostNotifications()) add(getString(R.string.hint_notifications))
-        }
-        showFirstRunHintsPage(firstRunHintsPage)
     }
 
-    private fun showFirstRunHintsPage(page: Int) {
-        firstRunHintsPage = page.coerceIn(firstRunHintsPages.indices)
-        val hints = binding.firstRunHints
-        hints.firstRunHintsText.text = firstRunHintsPages[firstRunHintsPage]
-        hints.firstRunHintsProgress.text = "${firstRunHintsPage + 1} / ${firstRunHintsPages.size}"
-        hints.firstRunHintsBack.visibility =
-                if (firstRunHintsPage == 0) View.INVISIBLE else View.VISIBLE
-        // The system's question follows the last page when there is one to ask.
-        val isEnd = firstRunHintsPage == firstRunHintsPages.lastIndex && mayPostNotifications()
-        hints.firstRunHintsNext.setText(if (isEnd) R.string.hint_dismiss else R.string.hint_next)
+    /** The controls of this watch that are not on the glass, for the help screen. */
+    private fun guideHardware(): GestureGuide.Hardware {
+        val config = viewModel.currentButtonConfig.value
+        val buttons = WatchInfoSender.getAvailableButtonsOnWatch(this)
+        // A bezel with notches is two buttons once the user gave them something to do.
+        val turnsAreButtons = SpecialButtonCodes.TURN_ROTARY_CW in buttons && config != null &&
+                (config.isPhysicalControlAssigned(SpecialButtonCodes.TURN_ROTARY_CW) ||
+                        config.isPhysicalControlAssigned(SpecialButtonCodes.TURN_ROTARY_CCW))
+        return GestureGuide.Hardware(
+                crown = rotaryAction().takeUnless { turnsAreButtons },
+                buttons = buttons.map { it to WatchInfoSender.getButtonLabel(this, it) },
+                armGesture = getString(when (ArmGesture.parse(
+                        Preferences.getString(preferences, MiscPreferences.WEAR_ARM_GESTURE))) {
+                    ArmGesture.TWIST_TWICE -> R.string.guide_twist_twice
+                    ArmGesture.TWIST_THREE_TIMES -> R.string.guide_twist_three_times
+                    ArmGesture.HAMMER_TWICE -> R.string.guide_hammer_twice
+                }))
     }
 
-    /** Closes the lesson. Only reaching the explicit final action persists completion. */
-    private fun closeFirstRunHints(completed: Boolean) {
-        if (!firstRunHintsPending) {
-            return
-        }
-        firstRunHintsPending = false
-        firstRunHintsBackCallback.isEnabled = false
-        if (completed) {
-            localUiPrefs().edit()
-                    .putInt(KEY_GESTURE_GUIDE_VERSION, GESTURE_GUIDE_VERSION)
-                    .apply()
-        }
+    private fun openGestureHelp() {
+        GestureTips.noteUsed(localUiPrefs(), GestureTip.HELP)
+        GestureHelpActivity.open(
+                this,
+                gestureGuide().help(centerLongPressAction, guideHardware()),
+                WatchTheme.accentForText(
+                        currentAccentColor.takeIf { it != 0 } ?: WatchTheme.ACCENT_DEFAULT))
+    }
 
-        val hints = binding.firstRunHints.root
-        hints.animate().cancel()
-        hints.animate()
-                .alpha(0f)
-                .setStartDelay(0)
-                .setDuration(200)
-                .withEndAction {
-                    // A singleTask relaunch can reopen the lesson while this close animation is
-                    // finishing; never let the stale callback hide the newly opened lesson.
-                    if (!firstRunHintsPending) hints.visibility = View.GONE
+    private var tipPending = false
+
+    /** The app was opened by the person, not brought back by the system. */
+    private fun noteOpening() {
+        GestureTips.countOpening(localUiPrefs())
+        tipPending = true
+    }
+
+    private val showTip = Runnable {
+        if (lesson.isOpen || inAmbient || overlayActive || !hasWindowFocus() || !isMusicPlaying) {
+            return@Runnable
+        }
+        tipPending = false
+        val tip = GestureTips.read(localUiPrefs()).pick(possibleTips()) ?: return@Runnable
+        GestureTips.noteShown(localUiPrefs(), tip)
+        showPlayerMessage(getString(when (tip) {
+            GestureTip.QUICK_ACTIONS -> R.string.tip_quick_actions
+            GestureTip.HOLD_AN_EDGE -> R.string.tip_hold_edge
+            GestureTip.HELP -> R.string.tip_help
+        }), TIP_MS)
+    }
+
+    /** The tips that are true on this watch, with these controls and this song. */
+    private fun possibleTips(): Set<GestureTip> = buildSet {
+        add(GestureTip.QUICK_ACTIONS)
+        add(GestureTip.HELP)
+        val config = viewModel.currentButtonConfig.value
+        val holdMoves = gesturesEnabledNow() && playbackSeekable &&
+                listOf(ScreenQuadrant.LEFT, ScreenQuadrant.RIGHT).any {
+                    holdDirection(config, ButtonInfo(false, it, GESTURE_SINGLE_TAP)) != 0 &&
+                            config?.getAction(ButtonInfo(false, it, GESTURE_LONG_TAP)) == null
                 }
-                .start()
+        if (holdMoves) add(GestureTip.HOLD_AN_EDGE)
+    }
 
-        if (completed) maybeRequestNotificationPermission()
+    private val hideMessage = Runnable { hidePlayerMessage() }
+
+    /** Says something over the player for a moment. Nothing under it stops working. */
+    private fun showPlayerMessage(text: CharSequence, durationMs: Long) {
+        if (inAmbient) return
+        val message = binding.playerMessage
+        message.text = text
+        message.maxWidth = (binding.root.width * MESSAGE_WIDTH_FRACTION).roundToInt()
+        handler.removeCallbacks(hideMessage)
+        message.animate().cancel()
+        if (message.visibility != View.VISIBLE) message.alpha = 0f
+        message.visibility = View.VISIBLE
+        message.animate().alpha(1f).setDuration(MESSAGE_FADE_MS).withEndAction(null).start()
+        handler.postDelayed(hideMessage, durationMs)
+    }
+
+    private fun hidePlayerMessage(atOnce: Boolean = false) {
+        handler.removeCallbacks(hideMessage)
+        val message = binding.playerMessage
+        message.animate().cancel()
+        if (atOnce) {
+            message.visibility = View.GONE
+        } else if (message.visibility == View.VISIBLE) {
+            message.animate().alpha(0f).setDuration(MESSAGE_FADE_MS)
+                    .withEndAction { message.visibility = View.GONE }.start()
+        }
     }
 
     private fun localUiPrefs(): SharedPreferences =
@@ -7147,7 +7244,8 @@ class MainActivity : WearCompanionWatchActivity(),
         binding.textArtist.alpha = 1f
         binding.textPlaybackTime.alpha = 1f
         binding.ambientClock.alpha = effectiveAodIntensity()
-        // Chrono draws its own large clock in Compose, so the small View clock is hidden for it.
+        // The styles with a large clock of their own draw it in Compose, so the small View clock is
+        // hidden for them. It is above the faces, so it is the clock of every other one.
         binding.ambientClock.visibility =
                 if (aodShowClock && !AodStandaloneStyles.isStandalone(style)) View.VISIBLE else View.GONE
 
@@ -7188,6 +7286,7 @@ class MainActivity : WearCompanionWatchActivity(),
                     titleBackdrop = null,
                     artistBackdrop = null,
                     ambientShowTrackInfo = aodShowTrackInfo,
+                    ambientShowClock = aodShowClock,
                     ambientTint = resolvedAodTint(),
                     ambientIntensity = effectiveAodIntensity(),
                     ambientShowTransport = aodShowTransport,
@@ -7289,7 +7388,8 @@ class MainActivity : WearCompanionWatchActivity(),
                     binding.loadingIndicator.visibility = View.GONE
                     // Hidden (not dismissed) in ambient: bright overlay text is a burn-in risk.
                     // onExitAmbient brings it back as long as the user never dismissed it.
-                    binding.firstRunHints.root.visibility = View.GONE
+                    lesson.hideInAmbient(true)
+                    hidePlayerMessage(atOnce = true)
 
                     // A continuously scrolling marquee would be both a burn-in risk and a
                     // pointless battery drain on an always-on display - freeze it in place.
@@ -7337,6 +7437,7 @@ class MainActivity : WearCompanionWatchActivity(),
 
                 override fun onExitAmbient() {
                     inAmbient = false
+                    leftAmbientAt = SystemClock.uptimeMillis()
                     PinchGestures.refresh()
                     viewModel.setContinuousPositionTicking(true)
                     // The readout moves again, and went unchecked for as long as the wrist was
@@ -7443,10 +7544,7 @@ class MainActivity : WearCompanionWatchActivity(),
                     // it back on its own only while playing, so restore it explicitly.
                     updatePlaybackTimeVisibility()
 
-                    if (firstRunHintsPending) {
-                        binding.firstRunHints.root.alpha = 1f
-                        binding.firstRunHints.root.visibility = View.VISIBLE
-                    }
+                    lesson.hideInAmbient(false)
 
                     // onUpdateAmbient() offsets contentFrame (not root) for burn-in protection -
                     // resetting the wrong view here left it permanently shifted after ambient.
@@ -7535,9 +7633,7 @@ class MainActivity : WearCompanionWatchActivity(),
             val multipler =
                     Preferences.getInt(preferences, MiscPreferences.ROTATING_CROWN_SENSITIVITY) / 100f
 
-            val rotaryAction = RotaryAction.resolve(
-                    Preferences.getString(preferences, MiscPreferences.WEAR_ROTARY_ACTION),
-                    Preferences.getBoolean(preferences, MiscPreferences.ROTARY_SEEK))
+            val rotaryAction = rotaryAction()
 
             // Swallowed rather than passed on: on a touch-bezel watch the rim gesture would
             // otherwise reach whatever is underneath, which is the opposite of "off".
@@ -7695,7 +7791,12 @@ class MainActivity : WearCompanionWatchActivity(),
         return backdrop.usesAlbumBlur
     }
 
+    private fun rotaryAction(): RotaryAction = RotaryAction.resolve(
+            Preferences.getString(preferences, MiscPreferences.WEAR_ROTARY_ACTION),
+            Preferences.getBoolean(preferences, MiscPreferences.ROTARY_SEEK))
+
     private fun showOverlay(kind: OverlayKind) {
+        hidePlayerMessage(atOnce = true)
         val continuingSameOverlay = overlayActive && activeOverlayKind == kind &&
                 binding.overlayBackdrop.visibility == View.VISIBLE
         val backdropAlreadyEnteringOrVisible = overlayActive &&
@@ -7983,7 +8084,8 @@ class MainActivity : WearCompanionWatchActivity(),
         }
 
         val tint = quickPanelInactiveTint()
-        entries.forEach { (sourceIndex, action) ->
+        entries.forEach { (sourceIndex, listed) ->
+            val action = listed.drawnNow()
             val row = layoutInflater.inflate(
                     R.layout.item_quick_action_row,
                     container,
@@ -8076,12 +8178,17 @@ class MainActivity : WearCompanionWatchActivity(),
             row.setOnClickListener {
                 buzz()
                 hideOverlay()
-                viewModel.executeActionFromMenu(sourceIndex)
+                runMenuEntry(sourceIndex)
             }
+            if (!action.possible) row.alpha = FAINT_ROW_ALPHA
             container.addView(row)
         }
         container.visibility = View.VISIBLE
     }
+
+    /** The like shows the state of the track; every other entry is what the phone sent. */
+    private fun ButtonAction.drawnNow(): ButtonAction =
+            if (key == StandardActions.ACTION_LIKE) asLike(this@MainActivity, like) else this
 
     // --- Quick panel blocks ---------------------------------------------------------------------
     //
@@ -8130,7 +8237,7 @@ class MainActivity : WearCompanionWatchActivity(),
         override fun openTool(tool: QuickPanelTool) = runQuickPanelTool(tool)
         override fun runMenuAction(index: Int) {
             hideOverlay()
-            viewModel.executeActionFromMenu(index)
+            runMenuEntry(index)
         }
         override fun buzz() = this@MainActivity.buzz()
     }
@@ -8245,7 +8352,7 @@ class MainActivity : WearCompanionWatchActivity(),
                 container.visibility = View.GONE
             }
             block.favoritesMode == FavoritesMode.GRID -> {
-                views.bindFavoritesGrid(entries.map { QuickPanelFavorite(it.index, it.value) })
+                views.bindFavoritesGrid(entries.map { QuickPanelFavorite(it.index, it.value.drawnNow()) })
                 container.visibility = View.VISIBLE
             }
             else -> renderActionRows(container, entries)
@@ -9051,8 +9158,9 @@ class MainActivity : WearCompanionWatchActivity(),
             val tintable = !quickSlotUsesRealIcon[index]
             when (quickSlotModes[index]) {
                 QuickSlotMode.LIKE -> {
-                    setQuickActionButtonActive(panelButton, liked)
-                    setToggleSemantics(panelButton, liked)
+                    panelButton.setImageDrawable(like.drawable(this))
+                    setQuickActionButtonActive(panelButton, like.state == LikeState.LIKED)
+                    setLikeSemantics(panelButton)
                 }
                 QuickSlotMode.SHUFFLE -> {
                     setQuickActionButtonActive(panelButton, shuffleEnabled)
@@ -9109,7 +9217,7 @@ class MainActivity : WearCompanionWatchActivity(),
                         )
                     }
                     val active = when (semantic) {
-                        "like" -> liked
+                        "like" -> like.state == LikeState.LIKED
                         "shuffle" -> shuffleEnabled
                         "repeat" -> repeatMode != 0
                         else -> false
@@ -9128,6 +9236,8 @@ class MainActivity : WearCompanionWatchActivity(),
                                             }
                                     )
                             )
+                        } else if (semantic == "like") {
+                            setLikeSemantics(panelButton)
                         } else {
                             setToggleSemantics(panelButton, active)
                         }
@@ -9141,6 +9251,16 @@ class MainActivity : WearCompanionWatchActivity(),
                     ViewCompat.setStateDescription(panelButton, null)
                 }
             }
+        }
+    }
+
+    /** Says on or off only when the player does. */
+    private fun setLikeSemantics(view: View) {
+        if (like.state == LikeState.LIKED || like.state == LikeState.NOT_LIKED) {
+            setToggleSemantics(view, like.state == LikeState.LIKED)
+        } else {
+            view.isSelected = false
+            ViewCompat.setStateDescription(view, null)
         }
     }
 
@@ -9717,7 +9837,7 @@ class MainActivity : WearCompanionWatchActivity(),
      * What holding a button does: the action assigned to it, or else moving through the track for
      * as long as it is held, when a press on it goes back or ahead.
      */
-    private fun hold(longPress: ButtonInfo): Boolean = viewModel.executeAction(longPress) ||
+    private fun hold(longPress: ButtonInfo): Boolean = runControl(longPress) ||
             startHeldSeek(holdDirection(viewModel.currentButtonConfig.value,
                     ButtonInfo(longPress.physicalButton, longPress.buttonCode, GESTURE_SINGLE_TAP)))
 
@@ -9725,15 +9845,15 @@ class MainActivity : WearCompanionWatchActivity(),
     private fun holdTrackButton(quadrant: Int, unassigned: String): Boolean {
         val press = ButtonInfo(false, quadrant, GESTURE_SINGLE_TAP)
         val assigned = viewModel.currentButtonConfig.value?.getAction(press) != null
-        val done = hold(ButtonInfo(false, quadrant, GESTURE_LONG_TAP)) ||
+        return hold(ButtonInfo(false, quadrant, GESTURE_LONG_TAP)) ||
                 !assigned && startHeldSeek(HoldSeek.direction(unassigned, null))
-        if (done) buzz()
-        return done
     }
 
     private fun startHeldSeek(direction: Int): Boolean {
         if (direction == 0 || !buttonIsDown || inAmbient) return false
         if (!playbackSeekable || lastKnownDurationMs <= 0L) return false
+        buzz()
+        GestureTips.noteUsed(localUiPrefs(), GestureTip.HOLD_AN_EDGE)
         heldSeek = HeldSeek(direction, lastKnownPositionMs, viewModel.musicState.value?.data?.title)
         heldSeekTick.run()
         return true
@@ -9750,8 +9870,39 @@ class MainActivity : WearCompanionWatchActivity(),
         hideOverlay()
     }
 
+    /** Keeps the touch that wakes a dimmed screen away from everything on it. */
+    private val ambientTouch by lazy { AmbientTouch.forScreen(this) }
+
+    /** When the always-on screen last ended, on the clock of [MotionEvent.getDownTime]. */
+    private var leftAmbientAt = 0L
+
+    /** [MiscPreferences.WEAR_AOD_TOUCH]: whether that first tap also counts. */
+    private var aodTouchCounts = false
+
+    /** True when [event] belongs to the always-on screen and must go no further. */
+    private fun takeAmbientTouch(event: MotionEvent): Boolean {
+        val verdict = ambientTouch.onEvent(
+                event.actionMasked, event.x, event.y, event.downTime, event.eventTime,
+                inAmbient, leftAmbientAt)
+        if (verdict == AmbientTouch.Verdict.PASS) return false
+        // What the superclass would have done with it: a finger on the glass shakes the wrist, and
+        // the hand gestures have to know that it was one.
+        if (event.actionMasked == MotionEvent.ACTION_DOWN) onUserInteraction()
+        if (verdict == AmbientTouch.Verdict.TAP && aodTouchCounts) {
+            val offCentre = hypot(
+                    event.x - binding.root.width / 2f, event.y - binding.root.height / 2f)
+            if (offCentre <= binding.centerTapZone.layoutParams.width / 2f) {
+                expressiveFaceListener.onPlayPauseTap()
+            } else {
+                onSingleTap(binding.fourWayTouch.quadrantAt(event.x, event.y))
+            }
+        }
+        return true
+    }
+
     /** Wherever the held button is drawn, pressing it and letting it go pass through here. */
     override fun dispatchTouchEvent(event: MotionEvent): Boolean {
+        if (takeAmbientTouch(event)) return true
         buttonIsDown = true
         val handled = super.dispatchTouchEvent(event)
         if (event.actionMasked == MotionEvent.ACTION_UP ||
@@ -9760,6 +9911,135 @@ class MainActivity : WearCompanionWatchActivity(),
             endHeldSeek()
         }
         return handled
+    }
+
+    /**
+     * Runs what [control] is assigned to and says so on the wrist. False when it has nothing.
+     *
+     * The vibration used to come first, for every press, so a swipe with nothing on it felt exactly
+     * like one that had just done something. "None" counts as an assignment, a silent one: it is
+     * how somebody asks for a control to do nothing at all.
+     */
+    private fun runControl(control: ButtonInfo, confirm: () -> Unit = ::buzz): Boolean {
+        val key = viewModel.currentButtonConfig.value?.getAction(control)?.key ?: return false
+        when {
+            key.endsWith(".NullAction") -> return true
+            key == StandardActions.ACTION_RESTART -> {
+                restartTrack { viewModel.executeAction(control) }
+                return true
+            }
+            key == StandardActions.ACTION_LIKE -> {
+                // A small button shows its heart; an edge or a swipe is made without looking.
+                val button = screenButtonViews().firstOrNull {
+                    !control.physicalButton && it.first == control.buttonCode
+                }?.second?.takeIf { it.isShown }
+                likeTrack(seen = button != null, button = button, confirm = confirm)
+                return true
+            }
+            key == StandardActions.ACTION_SKIP_TO_NEXT -> nudgeSkip(next = true)
+            key == StandardActions.ACTION_SKIP_TO_PREV -> nudgeSkip(next = false)
+        }
+        confirm()
+        return viewModel.executeAction(control)
+    }
+
+    /**
+     * Goes back to the start of what is playing, with two short vibrations instead of one, so that
+     * somebody who did not look can tell it from a skip. In an episode the first press asks.
+     */
+    private fun restartTrack(run: () -> Unit) {
+        buzz()
+        val state = viewModel.musicState.value?.data
+        if (!restartGuard.allows(
+                        long = (state?.trackBackSeconds ?: 0) > 0, lastKnownPositionMs, state?.title,
+                        SystemClock.elapsedRealtime())) {
+            showPlayerMessage(getString(R.string.restart_again), SecondPress.WINDOW_MS)
+            return
+        }
+        handler.postDelayed(this::buzz, SECOND_BUZZ_MS)
+        hidePlayerMessage()
+        run()
+    }
+
+    /**
+     * Likes the track, or takes the like back. False when the player offers no like at all.
+     *
+     * [seen] is a press on a heart that shows its state. Any other press is made without looking,
+     * and there a second one would quietly undo the first, so taking a like back asks. [button] is
+     * the control to answer on; without one the answer is a short message over the player.
+     */
+    private fun likeTrack(
+            seen: Boolean = false,
+            button: View? = null,
+            confirm: () -> Unit = ::buzz
+    ): Boolean {
+        val state = viewModel.musicState.value?.data
+        if (!like.possible) {
+            buzzCannot()
+            val app = state?.sourceAppName?.takeIf { it.isNotBlank() }
+            showPlayerMessage(
+                    if (app != null) getString(R.string.like_unavailable_app, app)
+                    else getString(R.string.like_unavailable), REFUSAL_MESSAGE_MS.toLong())
+            return false
+        }
+        confirm()
+        val before = like.state
+        if (before == LikeState.LIKED && !seen &&
+                !unlikeGuard.confirms(state?.title, SystemClock.elapsedRealtime())) {
+            showPlayerMessage(getString(R.string.like_again), SecondPress.WINDOW_MS)
+            return true
+        }
+        viewModel.pressLike()
+        if (button != null) {
+            popButton(button)
+            return true
+        }
+        handler.postDelayed(this::buzz, SECOND_BUZZ_MS)
+        showPlayerMessage(getString(when (before) {
+            LikeState.LIKED -> R.string.like_removed
+            LikeState.NOT_LIKED -> R.string.like_done
+            // The player keeps to itself what it did, so this says only what happened here.
+            else -> R.string.like_sent
+        }), LIKE_MESSAGE_MS)
+        return true
+    }
+
+    private fun popButton(button: View) {
+        if (!WatchMotion.decoration) return
+        button.animate().cancel()
+        val rest = button.scaleX
+        button.scaleX = rest * .8f
+        button.scaleY = rest * .8f
+        button.animate().scaleX(rest).scaleY(rest).setDuration(260)
+                .setInterpolator(OvershootInterpolator(3f)).start()
+    }
+
+    /** One long vibration, unlike any that says yes. */
+    private fun buzzCannot() {
+        if (Preferences.getBoolean(preferences, MiscPreferences.HAPTIC_FEEDBACK)) {
+            VibratorCompat.vibrate(vibrator, CANNOT_BUZZ_MS)
+        }
+    }
+
+    /** Runs an entry of the actions menu, from the menu or from the rows of the quick panel. */
+    private fun runMenuEntry(index: Int) {
+        when (viewModel.actionsMenuConfig.config.value?.getOrNull(index)?.key) {
+            StandardActions.ACTION_LIKE -> likeTrack(seen = true)
+            StandardActions.ACTION_RESTART -> restartTrack { viewModel.executeActionFromMenu(index) }
+            else -> viewModel.executeActionFromMenu(index)
+        }
+    }
+
+    /** The arrow of a skip answers the press before the next song has arrived. */
+    private fun nudgeSkip(next: Boolean) {
+        skipNudges++
+        updateFaceState { it.copy(skipNudge = SkipNudge(next, skipNudges)) }
+    }
+
+    /** A single tap's vibration comes late, once it is known not to be the first of two. The one
+     *  for two taps is as late, or it would feel like a single tap. */
+    private fun buzzForDoubleTap() {
+        handler.postDelayed(this::buzz, ViewConfiguration.getDoubleTapTimeout().toLong())
     }
 
     fun buzz() {
@@ -9824,48 +10104,42 @@ class MainActivity : WearCompanionWatchActivity(),
     override fun onUpwardsSwipe() {
         if (!gesturesEnabledNow()) return
         Timber.d("UpwardsSwipe")
-        buzz()
-        if (!viewModel.executeAction(ButtonInfo(false, SwipeGesture.UP, GESTURE_SINGLE_TAP))) {
+        if (!runControl(ButtonInfo(false, SwipeGesture.UP, GESTURE_SINGLE_TAP))) {
+            buzz()
             startMenu(showCustomList = false)
         }
     }
 
     override fun onDownwardsSwipe() {
         if (!gesturesEnabledNow()) return
-        buzz()
-        viewModel.executeAction(ButtonInfo(false, SwipeGesture.DOWN, GESTURE_SINGLE_TAP))
+        runControl(ButtonInfo(false, SwipeGesture.DOWN, GESTURE_SINGLE_TAP))
     }
 
     override fun onSwipeLeft() {
         if (!gesturesEnabledNow()) return
-        buzz()
-        viewModel.executeAction(ButtonInfo(false, SwipeGesture.LEFT, GESTURE_SINGLE_TAP))
+        runControl(ButtonInfo(false, SwipeGesture.LEFT, GESTURE_SINGLE_TAP))
     }
 
     override fun onSingleTap(quadrant: Int) {
         if (!gesturesEnabledNow()) return
-        buzz()
-        pulseQuadrantIcon(quadrant)
-        revealQuadrantActionIcon(quadrant)
-
-        viewModel.executeAction(ButtonInfo(false, quadrant, GESTURE_SINGLE_TAP))
+        runControl(ButtonInfo(false, quadrant, GESTURE_SINGLE_TAP)) {
+            buzz()
+            pulseQuadrantIcon(quadrant)
+            revealQuadrantActionIcon(quadrant)
+        }
     }
 
     override fun onDoubleTap(quadrant: Int) {
         if (!gesturesEnabledNow()) return
-        // Single tap vibration has delay, because it needs to wait to see if user presses
-        // for the second time.
-        // Introduce similar delay to double tap vibration to make it more apparent to the user
-        // that he double pressed
-        handler.postDelayed(this::buzz, ViewConfiguration.getDoubleTapTimeout().toLong())
-        pulseQuadrantIcon(quadrant)
-        viewModel.executeAction(ButtonInfo(false, quadrant, GESTURE_DOUBLE_TAP))
+        runControl(ButtonInfo(false, quadrant, GESTURE_DOUBLE_TAP)) {
+            buzzForDoubleTap()
+            pulseQuadrantIcon(quadrant)
+        }
     }
 
     override fun onLongTap(quadrant: Int) {
         if (!gesturesEnabledNow()) return
         if (hold(ButtonInfo(false, quadrant, GESTURE_LONG_TAP))) {
-            buzz()
             pulseQuadrantIcon(quadrant)
         } else {
             onSingleTap(quadrant)

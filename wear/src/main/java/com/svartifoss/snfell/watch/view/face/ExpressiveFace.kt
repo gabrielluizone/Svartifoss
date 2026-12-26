@@ -265,6 +265,7 @@ fun ExpressiveFace(state: NowPlayingFaceState, listener: NowPlayingFaceListener)
                     iconOverrideTintable = state.leftActionIconTintable,
                     group = pressGroup,
                     slot = TransportPressLayout.PREVIOUS,
+                    nudge = Modifier.skipNudge(state, false),
                     onClick = listener::onSkipPreviousTap,
                     onLongClick = listener::onSkipPreviousHold
             )
@@ -304,6 +305,7 @@ fun ExpressiveFace(state: NowPlayingFaceState, listener: NowPlayingFaceListener)
                     iconOverrideTintable = state.rightActionIconTintable,
                     group = pressGroup,
                     slot = TransportPressLayout.NEXT,
+                    nudge = Modifier.skipNudge(state, true),
                     onClick = listener::onSkipNextTap,
                     onLongClick = listener::onSkipNextHold
             )
@@ -358,8 +360,8 @@ fun ExpressiveFace(state: NowPlayingFaceState, listener: NowPlayingFaceListener)
  * album accent or custom); the title takes the same tint (the host pre-lifts its lightness so it
  * stays legible on black), and every alpha scales with
  * [NowPlayingFaceState.ambientIntensity]. The transport row, progress ring and pills are each
- * individually toggleable. The host hides its straight ambient clock only when the user disables
- * it - this variant never draws its own.
+ * individually toggleable. The time is the host's straight ambient clock, which it draws above the
+ * face and hides only when the user turns it off - this variant never draws its own.
  */
 @Composable
 private fun ExpressiveAmbientFace(state: NowPlayingFaceState) {
@@ -460,17 +462,7 @@ private fun ExpressiveAmbientFace(state: NowPlayingFaceState) {
         // interactive. It is independent of configured mini buttons because those are hidden in
         // ambient mode anyway.
         if (state.ambientShowPills) {
-            AmbientUpNextPill(
-                    state = state,
-                    screen = screen,
-                    tint = tint,
-                    intensity = i,
-                    modifier = Modifier
-                            .align(Alignment.BottomCenter)
-                            // Raised into the usable round-screen band while remaining below the
-                            // center cookie. Width and height deliberately stay unchanged.
-                            .padding(bottom = screen * UP_NEXT_PILL_BOTTOM)
-            )
+            AmbientUpNextPill(state = state, screen = screen, tint = tint, intensity = i)
         }
 
     }
@@ -619,6 +611,8 @@ private fun RoundTransportButton(
         slot: Int,
         onClick: () -> Unit,
         onLongClick: () -> Unit,
+        /** Moves the glyph alone, never the button under the finger. */
+        nudge: Modifier = Modifier,
         iconAlpha: Float = 1f,
         iconScale: Float = 1f,
         /** When set, drawn instead of [iconRes] - the configured quadrant action's icon, so the
@@ -673,7 +667,7 @@ private fun RoundTransportButton(
                         } else {
                             Color.Unspecified
                         },
-                        modifier = Modifier
+                        modifier = nudge
                                 .size(height * 0.5f * iconScale)
                                 .then(
                                         if (iconOverrideTintable) Modifier
@@ -685,7 +679,7 @@ private fun RoundTransportButton(
                         painter = painterResource(iconRes),
                         contentDescription = contentDescription,
                         tint = content.copy(alpha = iconAlpha),
-                        modifier = Modifier.size(height * 0.5f * iconScale)
+                        modifier = nudge.size(height * 0.5f * iconScale)
                 )
             }
         }

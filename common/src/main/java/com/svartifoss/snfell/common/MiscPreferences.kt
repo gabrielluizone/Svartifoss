@@ -289,6 +289,13 @@ object MiscPreferences {
     val WEAR_AOD_SHIFT: PreferenceDefinition<String> =
             SimplePreferenceDefinition("wear_aod_shift", AodShift.STANDARD.token)
 
+    /** Whether the tap that wakes a dimmed screen also does what it does on the player. Off by
+     *  default, since that tap is most often made to see the screen. Only from Wear OS 5 on, where
+     *  the system lets the app have it - see [WearPlatform.deliversWakingTouch]. Global: it is how
+     *  somebody uses the watch, not how a layout looks. */
+    val WEAR_AOD_TOUCH: PreferenceDefinition<Boolean> =
+            SimplePreferenceDefinition("wear_aod_touch", false)
+
     /** Show the clock on the always-on display. */
     val WEAR_AOD_SHOW_CLOCK: PreferenceDefinition<Boolean> = SimplePreferenceDefinition("wear_aod_show_clock", true)
 
@@ -1820,7 +1827,7 @@ object MiscPreferences {
             WEAR_MINI_BUTTONS_MODE, WEAR_GESTURES_MODE,
             WEAR_OVERLAY_BLUR_RADIUS,
             WEAR_OVERLAY_BACKDROP_STYLE,
-            WEAR_AOD_NIGHT_DIM, WEAR_AOD_SHIFT,
+            WEAR_AOD_NIGHT_DIM, WEAR_AOD_SHIFT, WEAR_AOD_TOUCH,
             WEAR_VOLUME_STYLE, WEAR_VOLUME_LAYOUT, WEAR_VOLUME_THICKNESS,
             WEAR_VOLUME_HAPTICS,
             WEAR_QUICK_PANEL_STYLE, WEAR_QUICK_PANEL_LAYOUT, WEAR_UP_NEXT_PILL_STYLE,

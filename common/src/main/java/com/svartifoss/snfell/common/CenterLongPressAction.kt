@@ -3,11 +3,14 @@ package com.svartifoss.snfell.common
 /**
  * What a long press on the centre of the now-playing screen does.
  *
- * Exists as a three-way choice because the gesture used to be a single boolean
+ * Exists as a choice because the gesture used to be a single boolean
  * ([MiscPreferences.WEAR_CENTER_LONG_PRESS_QUEUE], default off) that only ever meant "open the
  * queue". That left the gesture doing nothing at all for anyone who had not turned it on, which is
  * where the on-watch face picker goes: reachable without touching the phone, and without taking the
  * gesture away from the people who did opt into the queue.
+ *
+ * It is also the largest target there is and the only press that needs no aim, so it can carry the
+ * two things people ask to do without looking: [RESTART] and [LIKE].
  */
 enum class CenterLongPressAction {
     /** Open the on-watch face picker. */
@@ -16,12 +19,20 @@ enum class CenterLongPressAction {
     /** Open the playback queue - what the legacy boolean meant when it was on. */
     QUEUE,
 
+    /** Play what is playing again from its start. */
+    RESTART,
+
+    /** Like what is playing, or take the like back, where the player offers it. */
+    LIKE,
+
     /** Do nothing, for anyone who wants the centre to be play/pause and nothing else. */
     NONE;
 
     companion object {
         const val VALUE_FACES = "faces"
         const val VALUE_QUEUE = "queue"
+        const val VALUE_RESTART = "restart"
+        const val VALUE_LIKE = "like"
         const val VALUE_NONE = "none"
 
         /**
@@ -44,6 +55,8 @@ enum class CenterLongPressAction {
         fun resolve(value: String?): CenterLongPressAction =
                 when (value?.trim()?.lowercase()) {
                     VALUE_QUEUE -> QUEUE
+                    VALUE_RESTART -> RESTART
+                    VALUE_LIKE -> LIKE
                     VALUE_NONE -> NONE
                     else -> FACES
                 }

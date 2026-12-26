@@ -61,35 +61,27 @@ class WatchInfoSender(private val context: Context, private val urgent: Boolean)
             // Button count includes non-customizable primary button. Subtract one.
             val buttons = getAvailableButtonsOnWatch(context)
                     .map { buttonCode ->
-                        val buttonLabel: CharSequence?
                         val imageBytes: ByteArray?
                         var supportsLongPress = true
 
                         when (buttonCode) {
                             in KeyEvent.KEYCODE_STEM_1..KeyEvent.KEYCODE_STEM_3 -> {
-                                buttonLabel = WearableButtons.getButtonLabel(strings, buttonCode)
                                 val buttonImage = WearableButtons.getButtonIcon(context, buttonCode)
                                 imageBytes = BitmapUtils.serialize(BitmapUtils.getBitmap(buttonImage))
                             }
                             KeyEvent.KEYCODE_BACK -> {
-                                buttonLabel = strings.getString(R.string.back_button)
                                 imageBytes = null
                                 supportsLongPress = false
                             }
                             SpecialButtonCodes.TURN_ROTARY_CW -> {
-                                buttonLabel = strings.getString(R.string.turn_bezel_cw)
                                 imageBytes = null
                                 supportsLongPress = false
                             }
                             SpecialButtonCodes.TURN_ROTARY_CCW -> {
-                                buttonLabel = strings.getString(R.string.turn_bezel_ccw)
                                 imageBytes = null
                                 supportsLongPress = false
                             }
-                            else -> {
-                                buttonLabel = null
-                                imageBytes = null
-                            }
+                            else -> imageBytes = null
                         }
 
                         if (imageBytes != null) {
@@ -101,7 +93,7 @@ class WatchInfoSender(private val context: Context, private val urgent: Boolean)
 
                         WatchInfo.WatchButton
                                 .newBuilder()
-                                .setLabel(buttonLabel?.toString() ?: strings.getString(R.string.button))
+                                .setLabel(getButtonLabel(strings, buttonCode))
                                 .setCode(buttonCode)
                                 .setSupportsLongPress(supportsLongPress)
                                 .build()
@@ -121,6 +113,16 @@ class WatchInfoSender(private val context: Context, private val urgent: Boolean)
     }
 
     companion object {
+        /** The name of a button on the case, in the language of [context]. */
+        fun getButtonLabel(context: Context, buttonCode: Int): String = when (buttonCode) {
+            in KeyEvent.KEYCODE_STEM_1..KeyEvent.KEYCODE_STEM_3 ->
+                WearableButtons.getButtonLabel(context, buttonCode)?.toString()
+            KeyEvent.KEYCODE_BACK -> context.getString(R.string.back_button)
+            SpecialButtonCodes.TURN_ROTARY_CW -> context.getString(R.string.turn_bezel_cw)
+            SpecialButtonCodes.TURN_ROTARY_CCW -> context.getString(R.string.turn_bezel_ccw)
+            else -> null
+        } ?: context.getString(R.string.button)
+
         fun getAvailableButtonsOnWatch(context: Context): List<Int> {
             if (Build.VERSION.SDK_INT < Build.VERSION_CODES.N) {
                 return emptyList()

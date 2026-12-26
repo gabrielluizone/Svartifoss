@@ -395,8 +395,8 @@ data class NowPlayingFaceState(
          *  the clock for the "dynamic" mode - see MainActivity.resolveClockColor. */
         val clockColor: Int = WatchTheme.COLOR_WHITE_60,
         /** Current wall-clock time text (e.g. "7:21"), kept fresh by the host's updateClock(). Used
-         *  by the Chrono ambient face, which renders its own large clock in Compose; other faces
-         *  keep using the host's jiggled ambient-clock View. */
+         *  by the always-on styles that render a large clock of their own in Compose. Every other
+         *  one gets the host's ambient-clock View, which is drawn above the face. */
         val clockText: String = "",
         /** True while the watch is in ambient (always-on display) mode. Faces must render an
          *  outlined, animation-free, mostly-black variant: no fills, no marquee, no track time
@@ -406,6 +406,10 @@ data class NowPlayingFaceState(
         /** Whether the title/artist lines should show in ambient mode
          *  (MiscPreferences.WEAR_AOD_SHOW_TRACK_INFO). Ignored while [ambient] is false. */
         val ambientShowTrackInfo: Boolean = true,
+        /** Whether the time shows in ambient mode (MiscPreferences.WEAR_AOD_SHOW_CLOCK). Only the
+         *  styles with a large clock of their own read it: the host draws, or hides, the small one
+         *  of every other face. Ignored while [ambient] is false. */
+        val ambientShowClock: Boolean = true,
         /** Resolved color for ambient outlines, glyphs, metadata and the host clock
          *  (MiscPreferences.WEAR_AOD_COLOR_MODE, already lifted for legibility on black by the
          *  host) - white, the album accent or a custom color.
@@ -534,6 +538,8 @@ data class NowPlayingFaceState(
         val rightActionIconTintable: Boolean = true,
         val leftActionDescription: String? = null,
         val rightActionDescription: String? = null,
+        /** The last change of track asked for on this watch, which its arrow answers at once. */
+        val skipNudge: SkipNudge? = null,
         /** Per-element typography resolved from the user's title preferences. Layers weight, slant,
          *  size, opacity and tracking over the [fontKey] family; the defaults are the exact
          *  identity, so a face that never consults these renders unchanged. */
@@ -593,6 +599,11 @@ data class NowPlayingFaceState(
         /** Axes for an explicit Track-time-only Google Sans Flex choice. */
         val trackTimeFlexAxes: WatchTypography.FlexAxes = WatchTypography.IDENTITY_FLEX_AXES,
 ) {
+    /** True while the artist line reads "Paused" for a track that is still there. An error writes
+     *  on both lines, and an empty player has nothing to say. */
+    val showsPausedStatus: Boolean
+        get() = artistIsStatus && !titleIsStatus && !playing && !idle
+
     /**
      * The [FontFamily] to use for the track title. The explicit [titleFontKey] choice applies,
      * falling back to [fontKey]. Google Sans Flex additionally bakes in [titleTypography]'s own
@@ -812,6 +823,9 @@ interface NowPlayingFaceListener {
      *  directly interactive timelines such as Spectrum; rotary seek stays host-side. */
     fun onSeek(fraction: Float)
 }
+
+/** One press of previous or next. [count] tells two presses the same way apart. */
+data class SkipNudge(val next: Boolean, val count: Int)
 
 internal fun NowPlayingFaceState.skipGlyph(next: Boolean): Int? =
         com.svartifoss.snfell.common.SkipGlyphs.overrideFor(

@@ -30,6 +30,10 @@ import com.svartifoss.snfell.common.buttonconfig.ButtonInfo
 import com.svartifoss.snfell.common.buttonconfig.GESTURE_LONG_TAP
 import com.svartifoss.snfell.common.buttonconfig.GESTURE_SINGLE_TAP
 import com.svartifoss.snfell.common.buttonconfig.SpecialButtonCodes
+import com.svartifoss.snfell.proto.LikeState
+import com.svartifoss.snfell.watch.config.LikeButtonIcon
+import com.svartifoss.snfell.watch.config.LikeLook
+import com.svartifoss.snfell.watch.config.LikeStatus
 import com.svartifoss.snfell.proto.MusicState
 import com.svartifoss.snfell.proto.ShortcutPlayMode
 import com.svartifoss.snfell.proto.TrackMetadata
@@ -75,6 +79,11 @@ private const val POSITION_TICK_INTERVAL_MS = 500L
 
 /** See [MusicViewModel.expirePrediction]. */
 private const val PREDICTION_MAX_MS = 5_000L
+
+private val NOTHING_TO_LIKE: MusicState = MusicState.newBuilder()
+        .setPlaying(false)
+        .setLikeState(LikeState.LIKE_UNAVAILABLE)
+        .build()
 
 /** How long the app may sit on the idle "Nothing playing" screen before it closes itself
  *  (when [MiscPreferences.WEAR_CLOSE_ON_IDLE] is on). */
@@ -147,6 +156,10 @@ class MusicViewModel @Inject constructor(
         // truth now, so it is shown at once instead of when the hold's ceiling runs out.
         if (incoming.refusal == TransportRefusal.SKIP_NEXT ||
                 incoming.refusal == TransportRefusal.SKIP_PREVIOUS) endTrackChangeHold(applyHeld = true)
+        if (incoming.refusal == TransportRefusal.LIKE) {
+            likeStatus.refused()
+            publishLike.run()
+        }
         actionRefused.value = incoming.refusal
     }
 
@@ -308,6 +321,11 @@ class MusicViewModel @Inject constructor(
 
         closeActionsMenu.postValue(Unit)
 
+        if (action.key == StandardActions.ACTION_LIKE) {
+            pressLike()
+            return
+        }
+
         // A playlist picked from a list opens its own screen first, wherever the list is. The menu
         // shows that screen inside itself and never hands such an entry back here while the
         // setting is on, so what reaches this is the quick panel's rows - the same entries, laid
@@ -379,6 +397,11 @@ class MusicViewModel @Inject constructor(
 
         action.jumpSeconds?.let {
             skipBy(it * 1000L)
+            return true
+        }
+
+        if (action.key == StandardActions.ACTION_LIKE) {
+            pressLike()
             return true
         }
 
@@ -780,6 +803,13 @@ class MusicViewModel @Inject constructor(
                 // Worked out here, right now, so it is not stale at all.
                 .setPositionAgeMs(0L)
                 .setLiked(false)
+                // The player offered it a moment ago, and says about this track only later.
+                .setLikeState(if (LikeStatus.stateOf(state) == LikeState.LIKE_UNAVAILABLE) {
+                    LikeState.LIKE_UNAVAILABLE
+                } else {
+                    LikeState.LIKE_UNKNOWN
+                })
+                .clearLikeButton()
                 .build()
 
         anchorPositionNow(0L, state.playing)
@@ -1272,6 +1302,43 @@ class MusicViewModel @Inject constructor(
         }
     }
 
+    /** Goes back to the start of the track, for a gesture with no action of the phone's behind it. */
+    fun restartTrack() {
+        applyOptimisticTrackChange(SkipDirection.RESTART)
+        phoneConnection.sendSeek(0L)
+    }
+
+    private val likeStatus = LikeStatus()
+    private val likeButtonIcon = LikeButtonIcon(application)
+
+    /** How every like button on the watch is drawn. */
+    internal val like = MutableLiveData(LikeLook(LikeState.LIKE_UNAVAILABLE))
+
+    private val publishLike = Runnable {
+        val look = LikeLook(
+                likeStatus.shown(SystemClock.elapsedRealtime()),
+                latestMusicState?.let {
+                    likeButtonIcon.of(it, phoneConnection.actionIcons.value.orEmpty())
+                })
+        if (look != like.value) {
+            like.value = look
+            playbackConfig.like = look
+            stoppedConfig.like = look
+        }
+    }
+
+    /** The picture of the player's own button lands after the state that names it. */
+    private val likeIconListener = Observer<Map<String, ByteArray>> { publishLike.run() }
+
+    /** Likes the track that is playing, or takes the like back. */
+    fun pressLike() {
+        likeStatus.press(SystemClock.elapsedRealtime())
+        publishLike.run()
+        handler.removeCallbacks(publishLike)
+        handler.postDelayed(publishLike, LikeStatus.ANSWER_MS)
+        sendQuickAction("like")
+    }
+
     /** Triggers like/shuffle/repeat directly from the quick-actions panel, regardless of how
      *  (or whether) the four quadrants are configured. [name] is "like", "shuffle" or "repeat". */
     fun sendQuickAction(name: String) {
@@ -1409,6 +1476,8 @@ class MusicViewModel @Inject constructor(
         }
 
         latestMusicState = newMusicState
+        likeStatus.onState(newMusicState ?: NOTHING_TO_LIKE)
+        publishLike.run()
         // The anchor itself is no longer kept here. A state from the phone was recorded into
         // PhoneConnection.playbackClock as it arrived (before this observer ran), and a state built
         // here anchored the clock at the point it was built - so by now it is already correct
@@ -1436,6 +1505,7 @@ class MusicViewModel @Inject constructor(
         // removed in onCleared so it dies with this ViewModel rather than with the connection.
         phoneConnection.notification.observeForever(notificationRelay)
         phoneConnection.actionRefused.observeForever(refusalRelay)
+        phoneConnection.actionIcons.observeForever(likeIconListener)
 
         musicState.addSource(phoneConnection.musicState, musicStateListener)
 
@@ -1471,6 +1541,7 @@ class MusicViewModel @Inject constructor(
     override fun onCleared() {
         phoneConnection.notification.removeObserver(notificationRelay)
         phoneConnection.actionRefused.removeObserver(refusalRelay)
+        phoneConnection.actionIcons.removeObserver(likeIconListener)
         // Both feeds, not just the one: each holds observeForever hooks on PhoneConnection's
         // musicState, and that LiveData is one of the ones whose activity decides whether the
         // connection is open. The lyrics feed was left behind when the app closed on the Verse
@@ -1483,6 +1554,7 @@ class MusicViewModel @Inject constructor(
         super.onCleared()
         handler.removeCallbacks(positionTickRunnable)
         handler.removeCallbacks(trackChangeHoldRunnable)
+        handler.removeCallbacks(publishLike)
         // Posted with the close timeout, which can be minutes; left in the queue it would keep
         // this cleared ViewModel reachable until it fired into a SingleLiveEvent nobody observes.
         handler.removeCallbacks(closeRunnable)

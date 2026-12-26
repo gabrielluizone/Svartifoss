@@ -98,6 +98,26 @@ message MusicState {
   // The phone can list its audio outputs and change to one of them, so the watch shows them itself
   // instead of opening the switcher on the phone (Android 15, with the access given in Settings).
   optional bool audioOutputs = 27 [default = false];
+
+  // What can be said about liking the track that is playing. [liked] alone could not: its false
+  // meant "not liked", "the player does not say" and "this player has no like" at once. It is still
+  // sent, for a watch app from before this field.
+  optional LikeState likeState = 28 [default = LIKE_UNSPECIFIED];
+
+  // The player's own like button, sent while [likeState] is LIKE_UNKNOWN: its picture is then the
+  // only thing that shows whether the track is liked. The bytes travel like those of mediaActions.
+  optional MediaAction likeButton = 29;
+}
+
+enum LikeState {
+  // A phone app from before the field, or a value this build does not know: [liked] is all there is.
+  LIKE_UNSPECIFIED = 0;
+  // Nothing outside the player can like the track.
+  LIKE_UNAVAILABLE = 1;
+  // The player can be asked to, and does not say whether the track is liked already.
+  LIKE_UNKNOWN = 2;
+  NOT_LIKED = 3;
+  LIKED = 4;
 }
 
 message MediaAction {
