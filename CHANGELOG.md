@@ -110,7 +110,7 @@
 ## Unreleased
 
 - The KitKat launcher icon is named just KitKat, and its oval keeps the size of the original drawing.
-- The installed version shows its version code, and says GitHub when it came from there.
+- The installed version says GitHub when it came from there.
 
 ## 4.4.4 — KitKat Edition
 
