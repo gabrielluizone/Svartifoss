@@ -134,6 +134,7 @@
         <item>Сегменты (снизу)</item>
         <item>Центральная стопка</item>
         <item>Волна</item>
+        <item>Edge ring (wave)</item>
     </string-array>
     <string-array name="wear_quick_panel_style_extra_entries">
         <item>Мягкий</item>

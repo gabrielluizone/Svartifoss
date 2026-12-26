@@ -134,6 +134,7 @@
         <item>Segmenter (nederst)</item>
         <item>Midterstak</item>
         <item>Bølge</item>
+        <item>Edge ring (wave)</item>
     </string-array>
     <string-array name="wear_quick_panel_style_extra_entries">
         <item>Blød</item>

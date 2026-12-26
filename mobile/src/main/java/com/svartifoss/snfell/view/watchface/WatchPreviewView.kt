@@ -7657,14 +7657,15 @@ class WatchPreviewView @JvmOverloads constructor(
         drawPanelBackdrop(canvas, geometry, PreviewSurface.SEEK)
         // Mirrors applySeekPanelLayout on the watch: the edge family keeps the bezel ring and only
         // scales its stroke, while the remaining layouts author their own meter geometry.
-        val edgeRing = seekLayout in setOf("edge", "edge_thin", "edge_thick")
+        val edgeRing = seekLayout in setOf("edge", "edge_thin", "edge_thick", "edge_wave")
         if (edgeRing) {
             drawEdgeSeekRing(canvas, geometry.cx, geometry.cy, geometry.radius, dp,
                     strokeScale = when (seekLayout) {
                         "edge_thin" -> 0.5f
                         "edge_thick" -> 1.8f
                         else -> 1f
-                    })
+                    },
+                    style = if (seekLayout == "edge_wave") "wave" else progressStyle)
         } else {
             when (seekLayout) {
                 "segments" -> drawPreviewSeekTimeline(
@@ -11005,9 +11006,10 @@ class WatchPreviewView @JvmOverloads constructor(
             cy: Float,
             radius: Float,
             dp: (Float) -> Float,
-            strokeScale: Float = 1f
+            strokeScale: Float = 1f,
+            style: String = progressStyle
     ) {
-        drawEdgeSeekRingStyle(canvas, cx, cy, radius, dp, strokeScale)
+        drawEdgeSeekRingStyle(canvas, cx, cy, radius, dp, strokeScale, style)
         if (seekMarkerVisible()) {
             drawEdgeSeekMarker(canvas, cx, cy, edgeSeekRingMetrics(radius, dp, strokeScale), dp)
         }
@@ -11072,7 +11074,8 @@ class WatchPreviewView @JvmOverloads constructor(
             cy: Float,
             radius: Float,
             dp: (Float) -> Float,
-            strokeScale: Float = 1f
+            strokeScale: Float,
+            style: String
     ) {
         val progressColor = resolveTint(progressMode, progressCustom, progressDesaturated)
         val metrics = edgeSeekRingMetrics(radius, dp, strokeScale)
@@ -11085,7 +11088,7 @@ class WatchPreviewView @JvmOverloads constructor(
                 cx + layoutRadius - ringInset, cy + layoutRadius - ringInset)
         val sweep = progressFraction() * layoutSweep
 
-        when (progressStyle) {
+        when (style) {
             "wave" -> {
                 val wave = previewProgressWave()
                 val line = baseStroke * WavyProgress.RING_SHARE
@@ -11251,7 +11254,7 @@ class WatchPreviewView @JvmOverloads constructor(
         var trackWidth = baseStroke
         var fillCap = Paint.Cap.ROUND
         var trackCap = Paint.Cap.BUTT
-        when (progressStyle) {
+        when (style) {
             "dashed" -> {
                 strokePaint.pathEffect = DashPathEffect(
                         floatArrayOf(baseStroke * 1.9f, baseStroke * 1.5f), 0f)
@@ -11310,7 +11313,7 @@ class WatchPreviewView @JvmOverloads constructor(
             canvas.drawArc(ringRect, layoutStart, layoutSweep, false, strokePaint)
         }
 
-        if (progressStyle == "glow" && sweep > 1f) {
+        if (style == "glow" && sweep > 1f) {
             strokePaint.pathEffect = null
             strokePaint.strokeWidth = fillWidth * 3.2f
             strokePaint.strokeCap = Paint.Cap.ROUND
@@ -11332,7 +11335,7 @@ class WatchPreviewView @JvmOverloads constructor(
         } else {
             0f
         }
-        if (progressStyle == "comet") {
+        if (style == "comet") {
             if (sweep > 1f) {
                 val shader = SweepGradient(cx, cy,
                         intArrayOf(
@@ -11356,7 +11359,7 @@ class WatchPreviewView @JvmOverloads constructor(
             fillPaint.color = progressColor
             canvas.drawCircle(cx + r * cos(headRad).toFloat(),
                     cy + r * sin(headRad).toFloat(), baseStroke * 0.5f, fillPaint)
-        } else if (progressStyle == "duotone" && sweep > 1f) {
+        } else if (style == "duotone" && sweep > 1f) {
             val secondary = resolveSecondaryTint(
                     progressMode, progressCustom, progressDesaturated)
             val shader = SweepGradient(cx, cy,
@@ -11368,7 +11371,7 @@ class WatchPreviewView @JvmOverloads constructor(
             strokePaint.shader = shader
             canvas.drawArc(ringRect, layoutStart, sweep, false, strokePaint)
             strokePaint.shader = null
-        } else if (progressStyle == "solid" && sweep > 1f && progressGradientEnabled &&
+        } else if (style == "solid" && sweep > 1f && progressGradientEnabled &&
                 (ColorHarmony.hueDistance(progressColor, resolveSecondaryTint(progressMode, progressCustom, progressDesaturated)) >= ColorHarmony.MIN_DUOTONE_HUE_GAP ||
                         ColorHarmony.hueDistance(progressColor, resolveTertiaryTint(progressMode, progressCustom, progressDesaturated)) >= ColorHarmony.MIN_DUOTONE_HUE_GAP)) {
             // Mirrors CircularProgressSeekBar's RingStyle.SOLID gradient: a treatment whose
@@ -11390,7 +11393,7 @@ class WatchPreviewView @JvmOverloads constructor(
             strokePaint.shader = shader
             canvas.drawArc(ringRect, layoutStart, sweep, false, strokePaint)
             strokePaint.shader = null
-        } else if (progressStyle == "alternating" && sweep > 1f) {
+        } else if (style == "alternating" && sweep > 1f) {
             val secondary = resolveSecondaryTint(
                     progressMode, progressCustom, progressDesaturated)
             strokePaint.color = secondary
@@ -11403,7 +11406,7 @@ class WatchPreviewView @JvmOverloads constructor(
             canvas.drawArc(ringRect, layoutStart, sweep, false, strokePaint)
         }
 
-        if (progressStyle == "spark" && sweep > .5f) {
+        if (style == "spark" && sweep > .5f) {
             val angle = Math.toRadians((layoutStart + sweep).toDouble())
             val r = ringRect.width() / 2f
             fillPaint.shader = null
@@ -11413,7 +11416,7 @@ class WatchPreviewView @JvmOverloads constructor(
                     baseStroke * 1.15f, fillPaint)
         }
 
-        if (progressStyle == "double") {
+        if (style == "double") {
             val inner = RectF(ringRect).apply { inset(baseStroke * 1.35f, baseStroke * 1.35f) }
             val innerColor = resolveSecondaryTint(
                     progressMode, progressCustom, progressDesaturated)
@@ -11441,7 +11444,7 @@ class WatchPreviewView @JvmOverloads constructor(
             canvas.drawArc(inner, layoutStart, sweep, false, strokePaint)
         }
 
-        if (progressStyle == "needle" && sweep > 0f) {
+        if (style == "needle" && sweep > 0f) {
             val angle = Math.toRadians((layoutStart + sweep).toDouble())
             val outer = ringRect.width() / 2f
             val cosAngle = cos(angle).toFloat()

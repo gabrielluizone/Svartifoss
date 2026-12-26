@@ -27,7 +27,7 @@ class PanelOptionCatalogTest {
             Catalog("wear_seek_style", "wear_seek_style_values",
                     "wear_seek_style_extra_entries", "wear_seek_style_extra_values", 31),
             Catalog("wear_seek_layout", "wear_seek_layout_values",
-                    "wear_seek_layout_extra_entries", "wear_seek_layout_extra_values", 15),
+                    "wear_seek_layout_extra_entries", "wear_seek_layout_extra_values", 16),
             Catalog("wear_quick_panel_style", "wear_quick_panel_style_values",
                     "wear_quick_panel_style_extra_entries", "wear_quick_panel_style_extra_values", 30),
             Catalog("wear_quick_panel_layout", "wear_quick_panel_layout_values",

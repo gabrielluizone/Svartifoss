@@ -134,6 +134,7 @@
         <item>सेगमेंट (नीचे)</item>
         <item>बीच का स्टैक</item>
         <item>तरंग</item>
+        <item>Edge ring (wave)</item>
     </string-array>
     <string-array name="wear_quick_panel_style_extra_entries">
         <item>मुलायम</item>

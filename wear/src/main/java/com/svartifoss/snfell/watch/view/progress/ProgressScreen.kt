@@ -62,7 +62,7 @@ import java.util.Locale
 
 /** Seek layouts drawn by [OverlayProgressMeter] instead of by the edge ring - the same split
  *  `MainActivity.applySeekPanelLayout` makes, and from the same preference. */
-private val EDGE_SEEK_LAYOUTS = setOf("edge", "edge_thin", "edge_thick")
+private val EDGE_SEEK_LAYOUTS = setOf("edge", "edge_thin", "edge_thick", "edge_wave")
 
 /**
  * The dedicated progress screen: the user's *configured* seek panel plus focused relative-seek
@@ -126,6 +126,8 @@ fun ProgressScreen(
                 factory = { CircularProgressSeekBar(it) },
                 update = { ring ->
                     ring.ringStyle = RingStyle.fromPref(appearance.progressStyle)
+                    ring.panelStyle =
+                            RingStyle.WAVE.takeIf { appearance.seekLayout == "edge_wave" }
                     ring.ringLayout = ProgressRingLayout.fromPref(appearance.progressLayout)
                     ring.gradientEnabled = appearance.progressGradient
                     ring.weightScale = ProgressShape.weightScale(appearance.progressWeight)

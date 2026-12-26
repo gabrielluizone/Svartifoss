@@ -134,6 +134,7 @@
         <item>セグメント（下）</item>
         <item>中央スタック</item>
         <item>波</item>
+        <item>Edge ring (wave)</item>
     </string-array>
     <string-array name="wear_quick_panel_style_extra_entries">
         <item>ソフト</item>

@@ -134,6 +134,7 @@
         <item>مقاطع (أسفل)</item>
         <item>تكديس وسطي</item>
         <item>موجة</item>
+        <item>Edge ring (wave)</item>
     </string-array>
     <string-array name="wear_quick_panel_style_extra_entries">
         <item>ناعم</item>

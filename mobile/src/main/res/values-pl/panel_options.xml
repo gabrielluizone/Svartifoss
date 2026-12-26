@@ -134,6 +134,7 @@
         <item>Segmenty (dół)</item>
         <item>Środkowy stos</item>
         <item>Fala</item>
+        <item>Edge ring (wave)</item>
     </string-array>
     <string-array name="wear_quick_panel_style_extra_entries">
         <item>Miękki</item>

@@ -19,6 +19,7 @@
 - **One set of controls for both states.** Tap the chain on the Touch zones line of Controls and assign each action once. Tap it again and the set that was replaced comes back.
 - **Pause when you fall asleep.** An experimental option under Settings → Behavior, off by default. Once your arm has been still for 10, 20 or 30 minutes, the music fades out over a minute and pauses. Move your arm, turn the volume or turn on the phone's screen and it keeps playing.
 - **Colors from your wallpaper.** A new switch in Settings → General, on Android 12 or newer, off by default. The phone app then uses the colors Android makes from your wallpaper, in the light and the dark theme. The watch keeps its own.
+- **A wave around the edge while you seek.** Edge ring (wave) is a new layout of the seek panel. The ring around the screen becomes a wave while you move through the track, and takes back its own style afterwards. To have it there all the time, choose Wave as the style of the progress ring.
 
 ### Changed
 

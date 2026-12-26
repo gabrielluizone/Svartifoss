@@ -60,7 +60,7 @@
     "quickPanelLayout": ["stacked", "arc", "hero", "grid", "rows", "fan", "orbit", "dock", "column", "split", "diamond", "carousel", "triangle", "stair"],
     "quickPanelStyle": ["glass", "glass_white", "glass_tonal", "minimal", "material", "tonal", "neon", "light", "gradient", "mono", "outline", "outline_glass_white", "duotone", "prism", "contrast", "terminal", "frost", "ghost", "mist", "ink", "dot", "slab", "soft", "chrome", "holo", "bubble", "rail", "sunset", "outline_album", "glass_dark"],
     "screenTheme": ["default", "minimal", "compact", "contrast"],
-    "seekLayout": ["edge", "edge_thin", "edge_thick", "timeline", "segments", "timeline_top", "timeline_bottom", "segments_top", "vertical_left", "vertical_right", "dial", "twin", "segments_bottom", "center_stack", "wave_timeline"],
+    "seekLayout": ["edge", "edge_thin", "edge_thick", "timeline", "segments", "timeline_top", "timeline_bottom", "segments_top", "vertical_left", "vertical_right", "dial", "twin", "segments_bottom", "center_stack", "wave_timeline", "edge_wave"],
     "seekMarkerVisibility": ["always", "drag", "drag_paused", "paused"],
     "transportGlyph": ["follow", "a", "b", "c", "d", "e"],
     "textShadowStyle": ["none", "soft", "hard", "glow", "lift", "whisper"],

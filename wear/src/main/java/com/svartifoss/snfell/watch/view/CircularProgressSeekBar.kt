@@ -266,7 +266,7 @@ class CircularProgressSeekBar : View {
             if (field != value) {
                 field = value
                 if (markerVisibility != SeekMarkerVisibility.DURING_SEEK ||
-                        ringStyle == RingStyle.WAVE) {
+                        shownStyle == RingStyle.WAVE) {
                     invalidate()
                 }
             }
@@ -431,6 +431,17 @@ class CircularProgressSeekBar : View {
                 invalidate()
             }
         }
+
+    /** The style a seek panel draws the ring in while it is up, in place of [ringStyle]. */
+    var panelStyle: RingStyle? = null
+        set(value) {
+            if (field != value) {
+                field = value
+                invalidate()
+            }
+        }
+
+    private val shownStyle: RingStyle get() = panelStyle ?: ringStyle
 
     var ringLayout: ProgressRingLayout = ProgressRingLayout.EDGE
         set(value) {
@@ -701,7 +712,7 @@ class CircularProgressSeekBar : View {
             return
         }
 
-        if (ringStyle == RingStyle.WAVE) wave.next(playing)
+        if (shownStyle == RingStyle.WAVE) wave.next(playing)
 
         val baseWidth = effectiveStrokeWidth()
         drawRingStyle(canvas, circleBounds, baseWidth, allowPaletteGradient = true)
@@ -728,7 +739,7 @@ class CircularProgressSeekBar : View {
 
     /** Fading a view in does not draw it again, and the wave stood still while it was out. */
     override fun onSetAlpha(alpha: Int): Boolean {
-        if (ringStyle == RingStyle.WAVE) invalidate()
+        if (shownStyle == RingStyle.WAVE) invalidate()
         return super.onSetAlpha(alpha)
     }
 
@@ -828,7 +839,7 @@ class CircularProgressSeekBar : View {
         val start = ringLayout.startAngle
         val totalSweep = ringLayout.sweepAngle
         val playedSweep = displayProgress * totalSweep
-        when (ringStyle) {
+        when (shownStyle) {
             RingStyle.SOLID -> drawSolidRing(
                     canvas,
                     bounds,

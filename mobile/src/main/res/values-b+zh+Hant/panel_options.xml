@@ -134,6 +134,7 @@
         <item>分段（底部）</item>
         <item>中央堆疊</item>
         <item>波浪</item>
+        <item>Edge ring (wave)</item>
     </string-array>
     <string-array name="wear_quick_panel_style_extra_entries">
         <item>柔和</item>

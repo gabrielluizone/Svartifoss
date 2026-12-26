@@ -103,7 +103,7 @@ internal object PanelOptionCatalog {
     private val featured = mapOf(
             "wear_volume_style" to listOf("wave", "ruler"),
             "wear_progress_style" to listOf("wave", "minutes", "hex_cells"),
-            "wear_seek_layout" to listOf("wave_timeline"),
+            "wear_seek_layout" to listOf("edge_wave", "wave_timeline"),
             "wear_queue_style" to listOf("route", "basalt", "strata"))
 
     /**

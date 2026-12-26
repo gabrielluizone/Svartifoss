@@ -49,6 +49,9 @@ function valueMinimumAppVersions() {
             componentColorTreatment: colourTreatments442,
             titleColorMode: colourTreatments442,
         }),
+        "5.0": Object.freeze({
+            seekLayout: Object.freeze(["edge_wave"]),
+        }),
     });
 }
 

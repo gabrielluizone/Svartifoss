@@ -7271,6 +7271,7 @@ class MainActivity : WearCompanionWatchActivity(),
 
                     binding.volumeBar.visibility = View.GONE
                     binding.seekBar.visibility = View.GONE
+                    restoreEdgeRing()
                     binding.overlayBackdrop.animate().cancel()
                     binding.overlayBackdrop.visibility = View.GONE
                     binding.overlayBackdrop.alpha = 0f
@@ -7799,6 +7800,7 @@ class MainActivity : WearCompanionWatchActivity(),
 
         binding.seekBar.animate().cancel()
         binding.seekBar.animate().alpha(1f).setDuration(OVERLAY_FADE_OUT_MS).start()
+        restoreEdgeRing()
 
         binding.textVolumePercent.visibility = View.GONE
         binding.textSeekTime.visibility = View.GONE
@@ -9570,6 +9572,12 @@ class MainActivity : WearCompanionWatchActivity(),
         if (overlayActive && activeOverlayKind == OverlayKind.VOLUME) applyVolumeOverlayStyle()
     }
 
+    /** Gives the ring back the look it has on the player, once the seek panel is gone. */
+    private fun restoreEdgeRing() {
+        binding.seekBar.edgeStrokeScale = 1f
+        binding.seekBar.panelStyle = null
+    }
+
     private fun applySeekPanelLayout(fraction: Float) {
         val density = resources.displayMetrics.density
         // The edge family keeps the bezel ring and only varies its weight; everything else swaps
@@ -9580,8 +9588,10 @@ class MainActivity : WearCompanionWatchActivity(),
             "edge_thick" -> 1.8f
             else -> 1f
         }
-        val customMeter = seekPanelLayout !in setOf("edge", "edge_thin", "edge_thick")
+        val customMeter =
+                seekPanelLayout !in setOf("edge", "edge_thin", "edge_thick", "edge_wave")
         binding.seekBar.edgeStrokeScale = edgeStrokeScale
+        binding.seekBar.panelStyle = RingStyle.WAVE.takeIf { seekPanelLayout == "edge_wave" }
         binding.seekBar.animate().cancel()
         binding.seekBar.alpha = if (customMeter) 0f else 1f
         binding.textSeekTime.translationY = when (seekPanelLayout) {

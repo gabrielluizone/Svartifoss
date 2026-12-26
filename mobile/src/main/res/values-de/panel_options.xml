@@ -134,6 +134,7 @@
         <item>Segmente (unten)</item>
         <item>Mittlerer Stapel</item>
         <item>Welle</item>
+        <item>Edge ring (wave)</item>
     </string-array>
     <string-array name="wear_quick_panel_style_extra_entries">
         <item>Weich</item>

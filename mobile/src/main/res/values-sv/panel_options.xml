@@ -134,6 +134,7 @@
         <item>Segment (nedtill)</item>
         <item>Mittstapel</item>
         <item>Våg</item>
+        <item>Edge ring (wave)</item>
     </string-array>
     <string-array name="wear_quick_panel_style_extra_entries">
         <item>Mjuk</item>

@@ -134,6 +134,7 @@
         <item>Segmenti (dno)</item>
         <item>Središnji stog</item>
         <item>Val</item>
+        <item>Edge ring (wave)</item>
     </string-array>
     <string-array name="wear_quick_panel_style_extra_entries">
         <item>Meko</item>

@@ -134,6 +134,7 @@
         <item>Segmen (bawah)</item>
         <item>Tumpukan tengah</item>
         <item>Gelombang</item>
+        <item>Edge ring (wave)</item>
     </string-array>
     <string-array name="wear_quick_panel_style_extra_entries">
         <item>Lembut</item>

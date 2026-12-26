@@ -134,6 +134,7 @@
         <item>بخش‌ها (پایین)</item>
         <item>پشته میانی</item>
         <item>موج</item>
+        <item>Edge ring (wave)</item>
     </string-array>
     <string-array name="wear_quick_panel_style_extra_entries">
         <item>نرم</item>

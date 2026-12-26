@@ -134,6 +134,7 @@
         <item>Τμήματα (κάτω)</item>
         <item>Κεντρική στοίβα</item>
         <item>Κύμα</item>
+        <item>Edge ring (wave)</item>
     </string-array>
     <string-array name="wear_quick_panel_style_extra_entries">
         <item>Απαλό</item>

@@ -134,6 +134,7 @@
         <item>ส่วน (ล่าง)</item>
         <item>กองตรงกลาง</item>
         <item>คลื่น</item>
+        <item>Edge ring (wave)</item>
     </string-array>
     <string-array name="wear_quick_panel_style_extra_entries">
         <item>นุ่ม</item>

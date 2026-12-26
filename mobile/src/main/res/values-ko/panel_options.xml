@@ -134,6 +134,7 @@
         <item>세그먼트(하단)</item>
         <item>중앙 스택</item>
         <item>물결</item>
+        <item>Edge ring (wave)</item>
     </string-array>
     <string-array name="wear_quick_panel_style_extra_entries">
         <item>부드러움</item>
