@@ -27,7 +27,6 @@
         <item>ocean</item>
         <item>violet</item>
         <item>kitkat</item>
-        <item>chocolate</item>
     </string-array>
     <string name="app_icon_default" translatable="false">gradient</string>
 

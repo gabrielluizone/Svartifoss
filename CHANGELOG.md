@@ -2,8 +2,6 @@
 
 ## Unreleased
 
-- Every icon can be worn by either device, picked in one window with Phone and Watch tabs.
-- The installed version now shows its code and whether it came from GitHub or Google Play.
 ### Added
 
 - **The Svartifoss logo draws itself.** Lines trace the note while the phone app loads. The note fills in once the screen is ready.
@@ -111,7 +109,8 @@
 
 ## Unreleased
 
-- The phone and the watch now choose their launcher icon separately (Settings → General), and a new **Chocolate** icon (the white badge) is available on both. KitKat is the red oval on both, drawn at its original size.
+- The KitKat launcher icon is named just KitKat, and its oval keeps the size of the original drawing.
+- The installed version shows its version code, and says GitHub when it came from there.
 
 ## 4.4.4 — KitKat Edition
 

@@ -7,14 +7,14 @@ import timber.log.Timber
 
 /** One launcher entry per device. A watch may receive the same preference over both transports. */
 object LauncherIconController {
-    private var applied: LauncherIcon? = null
+    private var applied: AppIconStyle? = null
 
     @Synchronized
     fun apply(context: Context, value: String?, play: Boolean) {
-        val selected = LauncherIcon.forBuild(value, play)
+        val selected = AppIconStyle.forBuild(value, play)
         if (selected == applied) return
 
-        fun setEnabled(style: LauncherIcon, enabled: Boolean) {
+        fun setEnabled(style: AppIconStyle, enabled: Boolean) {
             val component = ComponentName(context.packageName, context.packageName + style.aliasForBuild(play))
             val state = if (enabled) PackageManager.COMPONENT_ENABLED_STATE_ENABLED
                     else PackageManager.COMPONENT_ENABLED_STATE_DISABLED
@@ -24,7 +24,7 @@ object LauncherIconController {
         try {
             // Enable first. If it is missing, leave the last working entry alone.
             setEnabled(selected, true)
-            for (style in LauncherIcon.available(play)) {
+            for (style in AppIconStyle.available(play)) {
                 if (style != selected) setEnabled(style, false)
             }
             applied = selected
