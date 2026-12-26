@@ -513,11 +513,15 @@ Ha ezt tapasztalja, bekapcsolhatja ezt az opciót, hogy ambient módban teljesen
     <string-array name="wear_center_long_press_entries">
         <item>Óralap váltása</item>
         <item>Lejátszási sor megnyitása</item>
+        <item>@string/action_restart</item>
+        <item>@string/action_like</item>
         <item>Semmi</item>
     </string-array>
     <string-array name="wear_center_long_press_values" translatable="false">
         <item>faces</item>
         <item>queue</item>
+        <item>restart</item>
+        <item>like</item>
         <item>none</item>
     </string-array>
     <string name="setting_wear_screen_face">Alapelrendezés</string>

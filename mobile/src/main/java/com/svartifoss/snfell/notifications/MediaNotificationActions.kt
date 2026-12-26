@@ -609,6 +609,7 @@ object MediaNotificationActions {
     private fun StoredNotification.hasSamePublicContent(other: StoredNotification): Boolean =
             packageName == other.packageName &&
                     sessionToken == other.sessionToken &&
+                    likeAction?.liked == other.likeAction?.liked &&
                     smallIconPng.contentEqualsNullable(other.smallIconPng) &&
                     actions.size == other.actions.size &&
                     actions.zip(other.actions).all { (left, right) ->

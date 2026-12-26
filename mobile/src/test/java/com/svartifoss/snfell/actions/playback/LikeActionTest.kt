@@ -1,6 +1,7 @@
 package com.svartifoss.snfell.actions.playback
 
 import android.media.Rating
+import com.svartifoss.snfell.proto.LikeState
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -11,6 +12,23 @@ class LikeActionTest {
         assertTrue(likeLabelIndicatesAlreadyLiked("Unlike"))
         assertTrue(likeLabelIndicatesAlreadyLiked("Remove from Your Library"))
         assertTrue(likeLabelIndicatesAlreadyLiked("Saved"))
+    }
+
+    /** What SoundCloud published on a real phone for a track that was not liked. */
+    @Test
+    fun aNameFromTheAppsCodeIsNotRead() {
+        assertTrue(isCodeName("UnLikeRatingAction"))
+        assertFalse(isCodeName("Undo like"))
+        assertFalse(isCodeName("Like"))
+    }
+
+    @Test
+    fun aStateIsOnlyClaimedWhenTheAppSaysItBothWays() {
+        assertTrue(likeStateOf(false, null, true) == LikeState.LIKE_UNAVAILABLE)
+        assertTrue(likeStateOf(true, true, false) == LikeState.LIKED)
+        assertTrue(likeStateOf(true, false, true) == LikeState.NOT_LIKED)
+        assertTrue(likeStateOf(true, false, false) == LikeState.LIKE_UNKNOWN)
+        assertTrue(likeStateOf(true, null, true) == LikeState.LIKE_UNKNOWN)
     }
 
     @Test

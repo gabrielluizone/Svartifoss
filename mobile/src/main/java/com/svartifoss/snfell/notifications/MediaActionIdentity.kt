@@ -83,7 +83,8 @@ internal fun isCustomActionSnapshotId(id: String): Boolean = id.startsWith("cust
 internal fun inferMediaActionSemantic(vararg hints: String?): String {
     val normalizedHints = hints.mapNotNull { it?.takeIf { hint -> hint.isNotBlank() } }
             .map(::normalizeActionText)
-    val words = normalizedHints.asSequence()
+    val words = (normalizedHints + hints.filterNotNull()
+            .map { normalizeActionText(it.replace(CAMEL_CASE, "$1 $2")) }).asSequence()
             .flatMap { it.split(NON_ALPHANUMERIC).asSequence() }
             .filter { it.isNotBlank() }
             .toSet()
@@ -95,12 +96,12 @@ internal fun inferMediaActionSemantic(vararg hints: String?): String {
 
     return when {
         (hasAny("thumbs", "thumb") && hasAny("down")) ||
-                hasAny("dislike", "unlike", "descurtir") ||
+                hasAny("dislike") ||
                 hasPhrase("nao gostei", "no me gusta", "je n aime pas") ->
             MediaActionSemantics.DISLIKE
 
         (hasAny("thumbs", "thumb") && hasAny("up")) ||
-                hasAny("like", "liked", "favorite", "favourite", "favorito", "favorita",
+                hasAny("like", "liked", "unlike", "descurtir", "favorite", "favourite", "favorito", "favorita",
                         "curtir", "curtido", "heart", "gostei",
                         // Spotify surfaces "like" as save-to-library / collection.
                         "save", "saved", "salvar", "guardar", "library", "biblioteca",
@@ -138,6 +139,7 @@ internal fun inferMediaActionSemantic(vararg hints: String?): String {
     }
 }
 
+private val CAMEL_CASE = Regex("([a-z])([A-Z])")
 private val NON_ALPHANUMERIC = Regex("[^a-z0-9]+")
 private val COMBINING_MARKS = Regex("\\p{M}+")
 

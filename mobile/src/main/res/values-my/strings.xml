@@ -882,6 +882,8 @@
     <string-array name="wear_center_long_press_entries">
         <item>နာရီ face ပြောင်းရန်</item>
         <item>Queue ဖွင့်ရန်</item>
+        <item>@string/action_restart</item>
+        <item>@string/action_like</item>
         <item>ဘာမှမရှိ</item>
     </string-array>
     <string name="setting_wear_screen_face">Base layout</string>

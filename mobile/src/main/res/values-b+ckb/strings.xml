@@ -882,6 +882,8 @@
     <string-array name="wear_center_long_press_entries">
         <item>Face ـی کاتژمێر بگۆڕە</item>
         <item>Queue بکەرەوە</item>
+        <item>@string/action_restart</item>
+        <item>@string/action_like</item>
         <item>هیچ</item>
     </string-array>
     <string name="setting_wear_screen_face">Layout ـی بنەڕەت</string>

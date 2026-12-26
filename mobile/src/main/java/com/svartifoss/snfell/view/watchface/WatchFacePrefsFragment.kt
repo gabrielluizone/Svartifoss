@@ -4100,7 +4100,7 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
         editor.refresh()
         // Whether a tap on the dimmed screen reaches the player depends on the watch.
         (activity as? com.svartifoss.snfell.view.mainactivity.MainActivity)?.connectedWatchInfo()
-                ?.observe(viewLifecycleOwner) { info ->
+                ?.observe(this) { info ->
                     val level = info?.watchInfo?.takeIf { it.hasPlatformApiLevel() }?.platformApiLevel
                     if (level != watchApiLevel) {
                         watchApiLevel = level

@@ -493,11 +493,15 @@
     <string-array name="wear_center_long_press_entries">
         <item>החלף פני שעון</item>
         <item>פתח את התור</item>
+        <item>@string/action_restart</item>
+        <item>@string/action_like</item>
         <item>כלום</item>
     </string-array>
     <string-array name="wear_center_long_press_values" translatable="false">
         <item>faces</item>
         <item>queue</item>
+        <item>restart</item>
+        <item>like</item>
         <item>none</item>
     </string-array>
     <string name="setting_wear_screen_face">פריסת בסיס</string>

@@ -882,6 +882,8 @@
     <string-array name="wear_center_long_press_entries">
         <item>వాచ్ ఫేస్ మార్చు</item>
         <item>Queue ను తెరువు</item>
+        <item>@string/action_restart</item>
+        <item>@string/action_like</item>
         <item>ఏదీ లేదు</item>
     </string-array>
     <string name="setting_wear_screen_face">బేస్ లేఅవుట్</string>

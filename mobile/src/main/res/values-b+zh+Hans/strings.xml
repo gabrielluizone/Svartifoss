@@ -1669,11 +1669,15 @@
     <string-array name="wear_center_long_press_entries">
         <item>更换表盘</item>
         <item>打开队列</item>
+        <item>@string/action_restart</item>
+        <item>@string/action_like</item>
         <item>无</item>
     </string-array>
     <string-array name="wear_center_long_press_values" translatable="false">
         <item>faces</item>
         <item>queue</item>
+        <item>restart</item>
+        <item>like</item>
         <item>none</item>
     </string-array>
     <string-array name="wear_color_modifier_entries">

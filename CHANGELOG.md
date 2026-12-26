@@ -7,7 +7,8 @@
 - **Learn the gestures on the watch.** A short lesson on the first opening shows each gesture as a drawing with what it does on your watch. The whole list stays in the actions menu, under How to use, and a tip appears now and then.
 - **Restart the track without looking.** The Restart track action answers with two short vibrations. In a podcast or an audiobook the first press asks, so a slip never loses your place.
 - **Act on the first tap of the always-on screen.** A new option under Always-on, off by default, for watches with Wear OS 5 or newer. The tap that wakes the screen then also counts.
-- **The like button answers.** The heart reacts when you press it, says when the app has no like for others, and asks before a gesture takes a like back.
+- **The like button answers.** The heart reacts when you press it, goes back and says so if the app does not confirm, and asks before a gesture takes a like back. It is hidden or faint when the app has no like for others.
+- **Restore default controls.** At the end of Controls, with Undo. Holding the center can now also restart the track or like it, and new installs restart the track when you hold the top edge.
 - **The Svartifoss logo draws itself.** Lines trace the note while the phone app loads. The note fills in once the screen is ready.
 - **Switch between the players open on your phone.** The new Switch player action shows the song in each one, with the app's symbol and whether it is playing or paused, for example a podcast waiting behind the music. Pick one and it starts playing, with the watch in control of it. Tapping the song's name in the quick panel opens the same list, and with nothing playing that line reads Switch player. New installs have it in the actions menu, and you can add it to any button.
 - **Previous and next fit what is playing.** During a podcast or an audiobook they go 10 seconds back and 30 ahead, and during a long video 10 each way. An app that shows other amounts on its own buttons, such as 15 seconds, gets those. The buttons on the watch show the amount. Songs still change tracks. If an app gets it wrong, choose what the buttons do in it under Settings → Behavior → Previous and next buttons.
@@ -75,6 +76,7 @@
 
 ### Fixed
 
+- **The heart matches SoundCloud.** It showed a track as liked when it was not, and the other way round.
 - **The mini-button curves look different from each other.** With three buttons, Soft, Medium and Curved drew the same row on the watch. Each now tilts its buttons its own amount.
 - **The preview shows the Spread mini buttons.** The phone drew the buttons close together while the watch spread them apart.
 - **One cover, one set of colors in the previews.** Choosing a style could show the large watch in one color and the small pictures in another.

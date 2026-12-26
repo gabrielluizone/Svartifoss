@@ -20,6 +20,8 @@ import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.Observer
 import androidx.preference.PreferenceManager
+import androidx.appcompat.app.AlertDialog
+import com.svartifoss.snfell.view.applyLyraDialogStyling
 import com.svartifoss.snfell.R
 import com.svartifoss.snfell.actions.PhoneAction
 import com.svartifoss.snfell.common.CenterButton
@@ -173,6 +175,18 @@ class ButtonConfigFragment : Fragment(), FourWayTouchLayout.UserActionListener {
         binding.handGesturesBeta.styleAsBetaBadge()
         binding.quickPanelLink.setOnClickListener {
             startActivity(QuickPanelEditorActivity.createIntent(requireContext()))
+        }
+        binding.restoreControls.setOnClickListener {
+            AlertDialog.Builder(requireContext())
+                    .setTitle(R.string.controls_restore)
+                    .setMessage(R.string.controls_restore_message)
+                    .setNegativeButton(android.R.string.cancel, null)
+                    .setPositiveButton(R.string.controls_restore_confirm) { _, _ ->
+                        (parentFragment as? ControlsFragment)?.restoreDefaults(
+                                viewModel.buttonConfigProvider, viewModel.watchInfoProvider.value?.watchInfo)
+                    }
+                    .show()
+                    .applyLyraDialogStyling()
         }
     }
 

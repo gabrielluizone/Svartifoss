@@ -10,6 +10,7 @@ import com.svartifoss.snfell.R
 import com.svartifoss.snfell.actions.ActionHandler
 import com.svartifoss.snfell.actions.SelectableAction
 import com.svartifoss.snfell.music.MusicService
+import com.svartifoss.snfell.proto.LikeState
 import javax.inject.Inject
 
 // "heart"/"save"/"collection"/"library" cover Spotify, whose save-to-Liked-Songs custom action
@@ -19,7 +20,8 @@ private val LIKE_NAME_HINTS = listOf(
         "heart", "save", "collection", "library")
 private val ALREADY_LIKED_HINTS = listOf(
         "unlike", "remove", "undo", "unfavorite", "unfavourite",
-        "unsave", "saved", "unheart", "in_library", "in library")
+        "unsave", "saved", "unheart", "in_library", "in library",
+        "descurtir", "remover", "desfazer", "quitar", "retirer", "entfernen")
 
 /** Whether a like/save action's own label reads as "remove/undo" (already liked) rather than
  *  "add" (not liked yet). A top-level pure predicate, not a class member, so a JVM test can
@@ -32,6 +34,31 @@ internal fun likeLabelIndicatesAlreadyLiked(vararg labels: CharSequence?): Boole
         labels.any { label ->
             label != null && ALREADY_LIKED_HINTS.any { hint -> label.contains(hint, ignoreCase = true) }
         }
+
+/**
+ * A name written for the app's own code and not for a person, "UnLikeRatingAction".
+ *
+ * SoundCloud's session names its button after the state it is in, and so says "UnLike" for a track
+ * that is not liked, while its notification says "Like". Read as wording it is the wrong way round.
+ */
+internal fun isCodeName(name: CharSequence?): Boolean =
+        name != null && name.none { it.isWhitespace() } && CAMEL_CASE.containsMatchIn(name)
+
+private val CAMEL_CASE = Regex("[a-z][A-Z]")
+
+/**
+ * What the watch may say about the like of a track.
+ *
+ * [liked] is how the button reads now, or null when there is no reading. "Like" on a button is only
+ * an answer from an app that was seen saying something else for a liked track ([changesWording]):
+ * plenty of them write the same word whatever the state.
+ */
+internal fun likeStateOf(offered: Boolean, liked: Boolean?, changesWording: Boolean): LikeState = when {
+    !offered -> LikeState.LIKE_UNAVAILABLE
+    liked == true -> LikeState.LIKED
+    liked == false && changesWording -> LikeState.NOT_LIKED
+    else -> LikeState.LIKE_UNKNOWN
+}
 
 /**
  * Whether a session's rating style can carry a "like" at all.
@@ -76,7 +103,10 @@ class LikeAction : SelectableAction {
 
     companion object {
         fun findLikeCustomAction(playbackState: PlaybackState): PlaybackState.CustomAction? {
-            return playbackState.customActions.orEmpty().firstOrNull { customAction ->
+            return playbackState.customActions.orEmpty().filterNot {
+                it.action.contains("dislike", ignoreCase = true) ||
+                        it.name.toString().contains("dislike", ignoreCase = true)
+            }.firstOrNull { customAction ->
                 LIKE_NAME_HINTS.any { hint ->
                     customAction.action.contains(hint, ignoreCase = true) ||
                             customAction.name.toString().contains(hint, ignoreCase = true)
@@ -86,9 +116,11 @@ class LikeAction : SelectableAction {
 
         /** Best-effort guess at whether the track is *currently* liked, based on whether the
          *  matched custom action's label/id reads like "remove/undo like" (already liked) rather
-         *  than "like" (not liked yet). Not all apps expose enough information to tell. */
-        fun isCurrentlyLiked(playbackState: PlaybackState): Boolean {
-            val action = findLikeCustomAction(playbackState) ?: return false
+         *  than "like" (not liked yet). Null without such an action, and with one whose name is no
+         *  wording at all: see [isCodeName]. */
+        fun isCurrentlyLiked(playbackState: PlaybackState): Boolean? {
+            val action = findLikeCustomAction(playbackState) ?: return null
+            if (isCodeName(action.name)) return null
             return likeLabelIndicatesAlreadyLiked(action.action, action.name)
         }
 

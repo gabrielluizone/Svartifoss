@@ -7,6 +7,7 @@ import com.svartifoss.snfell.common.ScreenQuadrant
 import com.svartifoss.snfell.common.SwipeGesture
 import com.svartifoss.snfell.common.buttonconfig.ButtonInfo
 import com.svartifoss.snfell.common.buttonconfig.GESTURE_DOUBLE_TAP
+import com.svartifoss.snfell.common.buttonconfig.GESTURE_LONG_TAP
 import com.svartifoss.snfell.common.buttonconfig.GESTURE_SINGLE_TAP
 
 /** What a factory assignment does. [DefaultConfigGenerator] turns each into the action that runs. */
@@ -22,7 +23,8 @@ enum class DefaultAction {
     QUICK_PANEL,
     ACTIONS_MENU,
     VOLUME_SCREEN,
-    PROGRESS_SCREEN
+    PROGRESS_SCREEN,
+    RESTART_TRACK
 }
 
 /**
@@ -52,6 +54,7 @@ object DefaultControls {
             tap(ScreenQuadrant.RIGHT) to DefaultAction.NEXT_TRACK,
             doubleTap(ScreenQuadrant.RIGHT) to DefaultAction.FORWARD_10_SECONDS,
             tap(ScreenQuadrant.TOP) to DefaultAction.QUEUE,
+            hold(ScreenQuadrant.TOP) to DefaultAction.RESTART_TRACK,
             tap(ScreenQuadrant.BOTTOM) to DefaultAction.LYRICS,
             tap(SwipeGesture.UP) to DefaultAction.ACTIONS_MENU,
             tap(SwipeGesture.DOWN) to DefaultAction.VOLUME_SCREEN,
@@ -100,6 +103,7 @@ object DefaultControls {
             if (playing) DefaultAction.PAUSE else DefaultAction.PLAY
 
     private fun tap(code: Int) = ButtonInfo(false, code, GESTURE_SINGLE_TAP)
+    private fun hold(code: Int) = ButtonInfo(false, code, GESTURE_LONG_TAP)
     private fun doubleTap(code: Int) = ButtonInfo(false, code, GESTURE_DOUBLE_TAP)
     private fun press(code: Int) = ButtonInfo(true, code, GESTURE_SINGLE_TAP)
 }

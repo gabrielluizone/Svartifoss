@@ -58,6 +58,7 @@ object MusicStateDedupe {
                 ?: changed("shuffle", previous.shuffleEnabled, current.shuffleEnabled)
                 ?: changed("repeat", previous.repeatMode, current.repeatMode)
                 ?: changed("liked", previous.liked, current.liked)
+                ?: changed("likeState", previous.likeState, current.likeState)
                 // The watch extrapolates the position at this rate between samples, so a speed
                 // changed on the phone has to reach it rather than wait for a seek-sized drift.
                 ?: changed("speed", previous.playbackSpeed, current.playbackSpeed)
@@ -84,6 +85,7 @@ object MusicStateDedupe {
                     .setShuffleEnabled(previous.shuffleEnabled)
                     .setRepeatMode(previous.repeatMode)
                     .setLiked(previous.liked)
+                    .setLikeState(previous.likeState)
                     .setAudioBlock(previous.audioBlock)
                     .clearMediaActions()
                     .addAllMediaActions(previous.mediaActionsList)

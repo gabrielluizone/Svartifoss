@@ -56,6 +56,8 @@ import com.svartifoss.snfell.actions.DEFAULT_QUEUE_PAGE_SIZE
 import com.svartifoss.snfell.actions.OpenPlaylistAction
 import com.svartifoss.snfell.actions.PhoneAction
 import com.svartifoss.snfell.actions.playback.LikeAction
+import com.svartifoss.snfell.actions.playback.likeStateOf
+import com.svartifoss.snfell.proto.LikeState
 import com.svartifoss.snfell.actions.playback.RepeatAction
 import com.svartifoss.snfell.actions.playback.ShuffleAction
 import com.svartifoss.snfell.actions.playback.isShuffleOn
@@ -154,6 +156,9 @@ data class TrackHistoryEntry(val artist: String, val title: String)
 
 class MusicService : LifecycleService(), MessageClient.OnMessageReceivedListener {
     companion object {
+        /** Packages whose like button was seen reading differently for a liked track. */
+        private const val LIKE_WORDING_PREFS = "like_wording"
+
         const val ACTION_START_FROM_WATCH = "START_FROM_WATCH"
 
         /** A watch said that one of the app's screens is open on it. Unlike [WatchScreens.visible],
@@ -1885,10 +1890,12 @@ class MusicService : LifecycleService(), MessageClient.OnMessageReceivedListener
 
         // The dedicated Like button: try the MediaSession custom action, then the app's like/save
         // notification action (Spotify exposes "like" only there, in its expanded actions).
-        if (name == "like" && executeLikeCommand()) return
+        if (name == "like") {
+            executeLikeCommand()
+            return
+        }
 
         val action: PhoneAction = when (name) {
-            "like" -> LikeAction(this)
             "shuffle" -> ShuffleAction(this)
             "repeat" -> RepeatAction(this)
             else -> return
@@ -1899,25 +1906,66 @@ class MusicService : LifecycleService(), MessageClient.OnMessageReceivedListener
 
     fun executeLikeCommand(): Boolean {
         val controller = currentMediaController ?: return false
+        val before = likeStateFor(controller)
+        val track = playbackIdentity(controller)
+        if (!sendLike(controller)) {
+            reportRefused(TransportRefusal.LIKE, controller)
+            return false
+        }
+        scheduleStateRefresh()
+        // Only a player that says whether the track is liked can be caught not doing it.
+        if (before != LikeState.LIKED && before != LikeState.NOT_LIKED) return true
+        likeCheckHandler.removeCallbacksAndMessages(null)
+        likeCheckHandler.postDelayed({
+            if (controller == currentMediaController && playbackIdentity(controller) == track &&
+                    likeStateFor(controller) == before) {
+                reportRefused(TransportRefusal.LIKE, controller)
+            }
+        }, TransportRefusal.VERIFY_MS)
+        return true
+    }
+
+    private val likeCheckHandler = Handler(Looper.getMainLooper())
+
+    private fun sendLike(controller: MediaController): Boolean {
         controller.playbackState?.let { state ->
             LikeAction.findLikeCustomAction(state)?.let { custom ->
                 controller.transportControls.sendCustomAction(custom.action, custom.extras)
-                scheduleStateRefresh()
                 return true
             }
         }
-        if (MediaNotificationActions.executeLike(
-                        controller.packageName,
-                        controller.sessionToken,
-                        controller.isOnlySessionOfItsPackage())) {
-            scheduleStateRefresh()
-            return true
+        return MediaNotificationActions.executeLike(
+                controller.packageName, controller.sessionToken, controller.isOnlySessionOfItsPackage()) ||
+                toggleUserRating(controller)
+    }
+
+    /**
+     * Whether the player offers a like and what it says about this track.
+     *
+     * The notification is read before the session's button: its label is written for people, while
+     * a session's can be a name from the app's code (SoundCloud's says the opposite).
+     */
+    private fun likeStateFor(controller: MediaController): LikeState {
+        val state = controller.playbackState
+        val onSession = state?.let(LikeAction::findLikeCustomAction) != null
+        val inNotification = MediaNotificationActions.likedStateForSession(
+                controller.packageName, controller.sessionToken, controller.isOnlySessionOfItsPackage())
+        val worded = inNotification ?: state?.let(LikeAction::isCurrentlyLiked)
+        if (onSession || inNotification != null) {
+            val apps = getSharedPreferences(LIKE_WORDING_PREFS, MODE_PRIVATE)
+            var changesWording = apps.getBoolean(controller.packageName, false)
+            if (worded == true && !changesWording) {
+                changesWording = true
+                apps.edit().putBoolean(controller.packageName, true).apply()
+            }
+            return likeStateOf(true, worded, changesWording)
         }
-        if (toggleUserRating(controller)) {
-            scheduleStateRefresh()
-            return true
-        }
-        return false
+        val rating = controller.metadata?.getRating(MediaMetadata.METADATA_KEY_USER_RATING)
+        val rated = LikeAction.ratingLikedState(controller.ratingType, rating)
+        // Many sessions declare a rating style and never use it.
+        val offered = rated != null && (rating != null ||
+                ((state?.actions ?: 0L) and PlaybackState.ACTION_SET_RATING) != 0L)
+        return likeStateOf(offered, rated, changesWording = rating != null)
     }
 
     /**
@@ -2162,20 +2210,9 @@ class MusicService : LifecycleService(), MessageClient.OnMessageReceivedListener
 
                 musicStateBuilder.playbackSpeed = playbackState.playbackSpeed
                 musicStateBuilder.seekable = (playbackState.actions and PlaybackState.ACTION_SEEK_TO) != 0L
-                // Read in the same order executeLikeCommand writes, so the heart on the watch is
-                // always reporting the route a tap would actually take: the app's own custom
-                // action, then its notification action, then the session's user rating.
-                musicStateBuilder.liked = if (LikeAction.findLikeCustomAction(playbackState) != null) {
-                    LikeAction.isCurrentlyLiked(playbackState)
-                } else {
-                    MediaNotificationActions.likedStateForSession(
-                            mediaController.packageName, mediaController.sessionToken,
-                            mediaController.isOnlySessionOfItsPackage())
-                            ?: LikeAction.ratingLikedState(
-                                    mediaController.ratingType,
-                                    meta?.getRating(MediaMetadata.METADATA_KEY_USER_RATING))
-                            ?: false
-                }
+                val like = likeStateFor(mediaController)
+                musicStateBuilder.likeState = like
+                musicStateBuilder.liked = like == LikeState.LIKED
                 if (usesSessionQuickActions()) {
                     val notificationActions = MediaNotificationActions.actionsForSession(
                             packageName = mediaController.packageName,

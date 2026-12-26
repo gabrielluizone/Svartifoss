@@ -756,6 +756,10 @@
     <string name="quick_panel_editor_fold">End of the first screen (approximate)</string>
     <string name="quick_panel_editor_last_block">A panel needs at least one block</string>
     <string name="quick_panel_editor_removed">Removed %1$s</string>
+    <string name="controls_restore">Restore default controls</string>
+    <string name="controls_restore_message">Every button and gesture goes back to what a new install has, while music plays and while it does not. The actions menu stays as it is.</string>
+    <string name="controls_restore_confirm">Restore</string>
+    <string name="controls_restored">Default controls restored</string>
     <string name="quick_panel_editor_undo">Undo</string>
     <string name="quick_panel_editor_move_up">Move up</string>
     <string name="quick_panel_editor_move_down">Move down</string>
@@ -839,6 +843,8 @@
     <string-array name="wear_center_long_press_entries">
         <item>Change watch face</item>
         <item>Open the queue</item>
+        <item>@string/action_restart</item>
+        <item>@string/action_like</item>
         <item>Nothing</item>
     </string-array>
     <string name="setting_track_buttons">Previous and next buttons</string>
@@ -850,6 +856,8 @@
     <string-array name="wear_center_long_press_values" translatable="false">
         <item>faces</item>
         <item>queue</item>
+        <item>restart</item>
+        <item>like</item>
         <item>none</item>
     </string-array>
     <string name="setting_wear_screen_face">Base layout</string>

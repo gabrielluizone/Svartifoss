@@ -1671,11 +1671,15 @@
     <string-array name="wear_center_long_press_entries">
         <item>تغییر صفحهٔ ساعت</item>
         <item>باز کردن صف</item>
+        <item>@string/action_restart</item>
+        <item>@string/action_like</item>
         <item>هیچ‌کدام</item>
     </string-array>
     <string-array name="wear_center_long_press_values" translatable="false">
         <item>faces</item>
         <item>queue</item>
+        <item>restart</item>
+        <item>like</item>
         <item>none</item>
     </string-array>
     <string-array name="wear_color_modifier_entries">

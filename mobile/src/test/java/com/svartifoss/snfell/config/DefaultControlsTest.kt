@@ -32,6 +32,8 @@ class DefaultControlsTest {
                 tap(ScreenQuadrant.RIGHT) to DefaultAction.NEXT_TRACK,
                 doubleTap(ScreenQuadrant.RIGHT) to DefaultAction.FORWARD_10_SECONDS,
                 tap(ScreenQuadrant.TOP) to DefaultAction.QUEUE,
+                ButtonInfo(false, ScreenQuadrant.TOP,
+                        com.svartifoss.snfell.common.buttonconfig.GESTURE_LONG_TAP) to DefaultAction.RESTART_TRACK,
                 tap(ScreenQuadrant.BOTTOM) to DefaultAction.LYRICS,
                 tap(SwipeGesture.UP) to DefaultAction.ACTIONS_MENU,
                 tap(SwipeGesture.DOWN) to DefaultAction.VOLUME_SCREEN,
@@ -119,13 +121,15 @@ class DefaultControlsTest {
         assertTrue(DefaultControls.hardware(playing = true, emptyList()).isEmpty())
     }
 
-    /** Long presses belong to the system on most watches and to nothing the hints mention. */
+    /** A long press on a button belongs to the system on most watches. On the glass only one is
+     *  given, and the help screen lists it. */
     @Test
-    fun `no default waits for a long press`() {
+    fun `the only long press given is restart on the top edge`() {
         val all = listOf(true, false).flatMap {
             DefaultControls.screen(it).keys +
                     DefaultControls.hardware(it, listOf(KeyEvent.KEYCODE_STEM_1, KeyEvent.KEYCODE_STEM_2)).keys
         } + DefaultControls.miniButtons().keys
-        assertFalse(all.any { it.gesture == GESTURE_LONG_TAP })
+        assertEquals(setOf(ButtonInfo(false, ScreenQuadrant.TOP, GESTURE_LONG_TAP)),
+                all.filter { it.gesture == GESTURE_LONG_TAP }.toSet())
     }
 }

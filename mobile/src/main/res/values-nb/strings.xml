@@ -513,11 +513,15 @@ Hvis du opplever dette, kan du aktivere dette alternativet for å deaktivere dob
     <string-array name="wear_center_long_press_entries">
         <item>Bytt urskive</item>
         <item>Åpne køen</item>
+        <item>@string/action_restart</item>
+        <item>@string/action_like</item>
         <item>Ingenting</item>
     </string-array>
     <string-array name="wear_center_long_press_values" translatable="false">
         <item>faces</item>
         <item>queue</item>
+        <item>restart</item>
+        <item>like</item>
         <item>none</item>
     </string-array>
     <string name="setting_wear_screen_face">Grunnoppsett</string>

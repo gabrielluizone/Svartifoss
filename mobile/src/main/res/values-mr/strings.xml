@@ -882,6 +882,8 @@
     <string-array name="wear_center_long_press_entries">
         <item>वॉच फेस बदला</item>
         <item>रांग उघडा</item>
+        <item>@string/action_restart</item>
+        <item>@string/action_like</item>
         <item>काहीही नाही</item>
     </string-array>
     <string name="setting_wear_screen_face">मूलभूत मांडणी</string>

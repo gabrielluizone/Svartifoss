@@ -10,8 +10,14 @@ import androidx.viewpager2.adapter.FragmentStateAdapter
 import androidx.viewpager2.widget.ViewPager2
 import com.google.android.material.tabs.TabLayoutMediator
 import com.svartifoss.snfell.R
+import com.svartifoss.snfell.actions.PhoneAction
+import com.svartifoss.snfell.common.buttonconfig.ButtonInfo
+import com.svartifoss.snfell.config.ActionConfig
+import com.svartifoss.snfell.config.DefaultConfigGenerator
+import com.svartifoss.snfell.config.buttons.ButtonConfig
 import com.svartifoss.snfell.config.buttons.SharedControls
 import com.svartifoss.snfell.databinding.FragmentControlsBinding
+import com.svartifoss.snfell.proto.WatchInfo
 import com.svartifoss.snfell.view.ActivityResultReceiver
 import com.svartifoss.snfell.view.Notice
 import com.svartifoss.snfell.view.TitledActivity
@@ -108,6 +114,36 @@ class ControlsFragment : Fragment(), ActivityResultReceiver {
         open.forEach { it.showSharedLink(shared) }
         Notice.done(requireContext(),
             if (shared) R.string.controls_shared_on else R.string.controls_shared_off)
+    }
+
+    /** Both states go back to what a new install has, on this phone and with this watch. */
+    internal fun restoreDefaults(config: ActionConfig, watch: WatchInfo?) {
+        val context = requireContext()
+        val sets = listOf(true to config.getPlayingConfig(), false to config.getStoppedConfig())
+        val before = sets.map { (_, set) -> set.getAllActions().map { it.key to it.value } }
+        if (pages.shared) toggleShared()
+
+        val defaults = DefaultConfigGenerator(context.applicationContext)
+        sets.forEach { (playing, set) ->
+            // A watch that is not there cannot say which buttons it has, so its own stay.
+            val hardware = if (watch != null) defaults.hardwareButtons(playing, watch).toList()
+            else set.getAllActions().filter { it.key.physicalButton }.map { it.key to it.value }
+            set.assign(defaults.screenButtons(playing).toList() + hardware)
+        }
+        openPages().filter { it.view != null }.forEach { it.refreshAssignments() }
+        Notice.done(context, getString(R.string.controls_restored),
+            action = Notice.Action(R.string.quick_panel_editor_undo) {
+                sets.zip(before).forEach { (set, actions) -> set.second.assign(actions) }
+                if (_binding != null) {
+                    openPages().filter { it.view != null }.forEach { it.refreshAssignments() }
+                }
+            })
+    }
+
+    private fun ButtonConfig.assign(actions: List<Pair<ButtonInfo, PhoneAction>>) {
+        getAllActions().map { it.key }.forEach { saveButtonAction(it, null) }
+        actions.forEach { (button, action) -> saveButtonAction(button, action) }
+        commit()
     }
 
     private fun showMode(mode: Int) {

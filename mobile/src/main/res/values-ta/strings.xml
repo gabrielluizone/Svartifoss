@@ -882,6 +882,8 @@
     <string-array name="wear_center_long_press_entries">
         <item>கடிகார முகப்பை மாற்று</item>
         <item>Queue-ஐத் திற</item>
+        <item>@string/action_restart</item>
+        <item>@string/action_like</item>
         <item>எதுவும் இல்லை</item>
     </string-array>
     <string name="setting_wear_screen_face">அடிப்படை தளவமைப்பு</string>

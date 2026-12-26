@@ -16,6 +16,7 @@ import com.svartifoss.snfell.actions.SwitchPlayerAction
 import com.svartifoss.snfell.actions.appplay.AppPlayAction
 import com.svartifoss.snfell.actions.playback.PauseAction
 import com.svartifoss.snfell.actions.playback.PlayAction
+import com.svartifoss.snfell.actions.playback.RestartTrackAction
 import com.svartifoss.snfell.actions.playback.ReverseThirtySecondsAction
 import com.svartifoss.snfell.actions.playback.SkipThirtySecondsAction
 import com.svartifoss.snfell.actions.playback.SkipToNextAction
@@ -89,6 +90,7 @@ class DefaultConfigGenerator @Inject constructor(private val context: Context) {
         DefaultAction.ACTIONS_MENU -> OpenMenuAction(context)
         DefaultAction.VOLUME_SCREEN -> OpenVolumeScreenAction(context)
         DefaultAction.PROGRESS_SCREEN -> OpenProgressScreenAction(context)
+        DefaultAction.RESTART_TRACK -> RestartTrackAction(context)
     }
 
     private companion object {

@@ -425,6 +425,29 @@
                     android:textSize="12sp" />
             </LinearLayout>
         </LinearLayout>
+
+        <com.svartifoss.snfell.view.CenteredLabel
+            android:id="@+id/restore_controls"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="20dp"
+            android:layout_marginTop="12dp"
+            android:layout_marginEnd="20dp"
+            android:background="@drawable/update_card_bg"
+            android:foreground="?attr/selectableItemBackground"
+            android:clickable="true"
+            android:focusable="true"
+            android:fontFamily="@font/google_sans"
+            android:gravity="center"
+            android:minHeight="48dp"
+            android:padding="14dp"
+            android:text="@string/controls_restore"
+            android:textColor="@color/lyra_on_surface"
+            android:textSize="14sp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/quick_panel_link" />
+
     </androidx.constraintlayout.widget.ConstraintLayout>
 
 </ScrollView>
