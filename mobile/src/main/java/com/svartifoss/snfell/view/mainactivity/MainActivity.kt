@@ -1220,10 +1220,8 @@ class MainActivity : WearCompanionPhoneActivity(),
             "?"
         }
         header.findViewById<TextView>(R.id.drawer_version_text)?.let { versionText ->
-            // The template keeps the label's spans, which getString would drop.
-            val template = getString(R.string.drawer_version_format, "^1")
-            versionText.text = android.text.TextUtils.expandTemplate(
-                    template, com.svartifoss.snfell.util.VersionLabel.phone(this))
+            versionText.text = getString(R.string.drawer_version_format,
+                    com.svartifoss.snfell.util.VersionLabel.phone)
         }
 
         // The support section differs per distribution: Buy Me a Coffee and Ko-fi links in the
