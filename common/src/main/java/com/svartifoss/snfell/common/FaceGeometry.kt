@@ -207,6 +207,20 @@ object FaceGeometry {
         const val SPECTRUM_WIDTH_FRACTION = .68f
         const val AURORA_CARD_WIDTH_FRACTION = .70f
         const val AMBIENT_CENTRED_WIDTH_FRACTION = .72f
+
+        /** The centred always-on block with a title of two lines, from its top to its bottom. */
+        private const val AMBIENT_CENTRED_HEIGHT_FRACTION = .285f
+
+        /**
+         * How wide the centred always-on block may be. A line of the designed width is wider than
+         * the ring the same layouts draw around it, so a long title ran through both sides of it.
+         */
+        fun ambientCentredWidth(insideRing: Boolean): Float =
+                if (!insideRing) AMBIENT_CENTRED_WIDTH_FRACTION
+                else minOf(AMBIENT_CENTRED_WIDTH_FRACTION, AmbientGeometry.widthInsideRing(
+                        .5f - AMBIENT_CENTRED_HEIGHT_FRACTION / 2f,
+                        .5f + AMBIENT_CENTRED_HEIGHT_FRACTION / 2f))
+
         const val AMBIENT_TOP_WIDTH_FRACTION = .62f
 
         /**
@@ -490,13 +504,28 @@ object FaceGeometry {
         object Ambient {
             const val SEAM_INSET_FRACTION = .18f
             const val SEAM_ALPHA = .5f
-            /** How far below the seam the text block starts. */
-            const val TEXT_TOP_GAP_FRACTION = .07f
-            const val SIDE_PADDING_FRACTION = .16f
+            /** Where the text starts: just below the seam, as on the awake face. */
+            const val TEXT_TOP_FRACTION = SEAM_FRACTION + .04f
             const val ARTIST_SP = 13f
+            const val ARTIST_LINE_HEIGHT_SP = 16f
             const val ARTIST_ALPHA = .7f
-            const val TITLE_SP = 18f
-            const val TITLE_MAX_LINES = 2
+            const val TITLE_SP = 16f
+            const val TITLE_LINE_HEIGHT_SP = 20f
+
+            /** How far each line stands from the sides of the screen, as a fraction of it. */
+            class Lines(val artistInset: Float, val titleInset: Float)
+
+            /**
+             * Each line measured at its own depth on a round screen of [screenDp]. The block used
+             * to have one side padding and room for a second line of the title, and at this height
+             * the glass cut the start of the first and all of the second.
+             */
+            fun lines(screenDp: Float): Lines {
+                val insets = RoundScreenText.lineSideInsets(
+                        TEXT_TOP_FRACTION,
+                        listOf(ARTIST_LINE_HEIGHT_SP / screenDp, TITLE_LINE_HEIGHT_SP / screenDp))
+                return Lines(insets[0], insets[1])
+            }
         }
     }
 

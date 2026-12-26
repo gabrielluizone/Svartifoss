@@ -323,9 +323,9 @@ private fun LyricRow(
     // tapped line *becomes* the current line the same instant, taking the accent, the larger type
     // and the progress bar with it, and the list scrolls it to centre.
     //
-    // Disabled in ambient. The system does not deliver touches there at all, so this is a
-    // statement of intent rather than a guard - but an enabled clickable on a dimmed screen also
-    // advertises an affordance that does not exist.
+    // Disabled in ambient. The activity already keeps the touch that wakes the watch away from the
+    // lines (AmbientTouch), and an enabled clickable on a dimmed screen would also advertise an
+    // affordance that does not exist.
     val interactionSource = remember { MutableInteractionSource() }
     val seekLabel = stringResource(R.string.lyrics_seek_to_line)
     val seekModifier = if (ambient) {

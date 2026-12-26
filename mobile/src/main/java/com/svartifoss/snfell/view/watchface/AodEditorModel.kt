@@ -5,6 +5,7 @@ import com.svartifoss.snfell.R
 import com.svartifoss.snfell.common.TransportRow
 import com.svartifoss.snfell.common.AppearanceNumericRanges
 import com.svartifoss.snfell.common.MiscPreferences
+import com.svartifoss.snfell.common.WearPlatform
 
 /**
  * Where a control renders, which on this page is also *what kind of thing it is*.
@@ -23,7 +24,10 @@ internal enum class AodSlot {
     ELEMENT,
 
     /** The artwork's own treatment, which only exists once the artwork itself is on. */
-    ARTWORK
+    ARTWORK,
+
+    /** What the dimmed screen does when it is touched. A row of its own, since it is not a look. */
+    TOUCH
 }
 
 internal enum class AodControl {
@@ -40,7 +44,8 @@ internal enum class AodControl {
     SHOW_PROGRESS,
     SHOW_PILLS,
     ART_TREATMENT,
-    ART_OPACITY
+    ART_OPACITY,
+    TOUCH
 }
 
 /**
@@ -141,13 +146,14 @@ internal object AodEditorModel {
             AodControl.ART_OPACITY)
 
     /**
-     * The two ambient settings that are the user's own rather than per-face: they describe how the
-     * panel behaves (when it dims, how far it moves) and not what it looks like, and a scoped key
-     * would join the public theme contract. See MiscPreferences.WEAR_AOD_NIGHT_DIM.
+     * The ambient settings that are the user's own rather than per-face: they describe how the
+     * panel behaves (when it dims, how far it moves, what a tap does) and not what it looks like,
+     * and a scoped key would join the public theme contract. See MiscPreferences.WEAR_AOD_NIGHT_DIM.
      */
     val globalKeys: Set<String> = setOf(
             MiscPreferences.WEAR_AOD_NIGHT_DIM.key,
-            MiscPreferences.WEAR_AOD_SHIFT.key)
+            MiscPreferences.WEAR_AOD_SHIFT.key,
+            MiscPreferences.WEAR_AOD_TOUCH.key)
 
     val specs: List<AodSettingSpec> = listOf(
             // The style leads because it is the page's subject rather than one setting among many:
@@ -217,7 +223,13 @@ internal object AodEditorModel {
                     MiscPreferences.AMBIENT_ALBUM_ART_OPACITY,
                     AodSlot.ARTWORK,
                     AodControl.ART_OPACITY,
-                    R.string.aod_control_art_opacity))
+                    R.string.aod_control_art_opacity),
+
+            AodSettingSpec(
+                    MiscPreferences.WEAR_AOD_TOUCH.key,
+                    AodSlot.TOUCH,
+                    AodControl.TOUCH,
+                    AodValueSpec.Toggle(MiscPreferences.WEAR_AOD_TOUCH.defaultValue)))
 
     private val specsByKey: Map<String, AodSettingSpec> =
             specs.associateBy(AodSettingSpec::key).also { indexed ->
@@ -260,6 +272,14 @@ internal object AodEditorModel {
         AodControl.ART_OPACITY -> effectiveStyle !in ARTLESS_STYLES
         else -> true
     }
+
+    /**
+     * Whether the paired watch lets the app have the tap that wakes it, given the platform it
+     * reported, or null when it has not said. Null keeps the switch usable: an older watch app
+     * never reports its platform, and saying "your watch cannot" would then be a guess.
+     */
+    fun touchReachesPlayer(platformApiLevel: Int?): Boolean =
+            platformApiLevel == null || WearPlatform.deliversWakingTouch(platformApiLevel)
 
     /** The rows of [slot] this ambient style can actually consume, in the order they render. */
     fun visibleIn(slot: AodSlot, effectiveStyle: String): List<AodSettingSpec> =

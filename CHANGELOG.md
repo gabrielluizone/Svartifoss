@@ -4,6 +4,10 @@
 
 ### Added
 
+- **Learn the gestures on the watch.** A short lesson on the first opening shows each gesture as a drawing with what it does on your watch. The whole list stays in the actions menu, under How to use, and a tip appears now and then.
+- **Restart the track without looking.** The Restart track action answers with two short vibrations. In a podcast or an audiobook the first press asks, so a slip never loses your place.
+- **Act on the first tap of the always-on screen.** A new option under Always-on, off by default, for watches with Wear OS 5 or newer. The tap that wakes the screen then also counts.
+- **The like button answers.** The heart reacts when you press it, says when the app has no like for others, and asks before a gesture takes a like back.
 - **The Svartifoss logo draws itself.** Lines trace the note while the phone app loads. The note fills in once the screen is ready.
 - **Switch between the players open on your phone.** The new Switch player action shows the song in each one, with the app's symbol and whether it is playing or paused, for example a podcast waiting behind the music. Pick one and it starts playing, with the watch in control of it. Tapping the song's name in the quick panel opens the same list, and with nothing playing that line reads Switch player. New installs have it in the actions menu, and you can add it to any button.
 - **Previous and next fit what is playing.** During a podcast or an audiobook they go 10 seconds back and 30 ahead, and during a long video 10 each way. An app that shows other amounts on its own buttons, such as 15 seconds, gets those. The buttons on the watch show the amount. Songs still change tracks. If an app gets it wrong, choose what the buttons do in it under Settings → Behavior → Previous and next buttons.
@@ -23,6 +27,9 @@
 
 ### Changed
 
+- **The time is on every always-on style.** Carousel, Split, Chat, Note, Frame, Ribbon and Artist had none. Long titles stay inside the glass, and the menu, the queue and the other screens give way to the player when the wrist goes down.
+- **A tap that wakes the always-on screen only wakes it.** On Wear OS 5 or newer it could also pause the music.
+- **New installs keep the cover and the Up Next button off the always-on screen.** It uses less battery and is kinder to the display.
 - **A better picture for shortcuts without a cover.** The service's own logo in its color on black, sharp at any size. It was a blurry white icon on a color fill.
 - **Choosing a style shows your watch large.** The picker draws the watch with the value you tap, and you can swipe it to see the ones beside it. Below, every option shows only the thing you are choosing, such as one mini button or one queue row, so you can read it. **Use this**, at the bottom, keeps it, and Back leaves your watch as it was. On a built-in theme, **Restore default** puts a setting you changed back to how that layout comes.
 - **New installs open on Expressive.** The first screen on the watch now shows play and pause, the track buttons, the progress ring and three quick buttons. It used to be Studio with its controls hidden. Taps also vibrate from the start.

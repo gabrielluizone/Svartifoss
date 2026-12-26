@@ -19,6 +19,7 @@ import com.svartifoss.snfell.common.buttonconfig.ButtonInfo
 import com.svartifoss.snfell.common.buttonconfig.GESTURE_DOUBLE_TAP
 import com.svartifoss.snfell.common.buttonconfig.GESTURE_LONG_TAP
 import com.svartifoss.snfell.common.buttonconfig.GESTURE_SINGLE_TAP
+import com.svartifoss.snfell.proto.LikeState
 import com.svartifoss.snfell.proto.WatchActions
 import com.svartifoss.snfell.watch.communication.getIcon
 import com.svartifoss.snfell.watch.util.WatchLanguage
@@ -48,11 +49,26 @@ class WatchActionConfigProvider(
             updateListener.value = this
         }
 
+    /** How a like button is drawn for the track that is playing now. */
+    internal var like = LikeLook(LikeState.LIKE_UNKNOWN)
+        set(value) {
+            if (field == value) return
+            field = value
+            val shown = (0 until configMap.size()).any {
+                configMap.valueAt(it).key == StandardActions.ACTION_LIKE
+            }
+            if (shown) updateListener.value = this
+        }
+
     fun getAction(buttonInfo: ButtonInfo): ButtonAction? {
         val action = configMap.get(buttonInfo)
                 ?: configMap.get(buttonInfo.getLegacyButtonInfo())
                 ?: return null
-        return if (action.followsPlayer) jumpInstead(action.key) ?: action else action
+        return when {
+            action.key == StandardActions.ACTION_LIKE -> action.asLike(context, like)
+            action.followsPlayer -> jumpInstead(action.key) ?: action
+            else -> action
+        }
     }
 
     /**

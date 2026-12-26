@@ -37,6 +37,16 @@ object WearPlatform {
     fun holdsAmbientWithOngoingActivity(apiLevel: Int): Boolean = apiLevel >= AMBIENT_HOLD_MIN_API
 
     /**
+     * Whether the tap that wakes a dimmed screen also reaches the app under the finger.
+     *
+     * Up to Android 13 the system keeps it (`PhoneWindowManager.interceptMotionBeforeQueueingNonInteractive`
+     * returns 0 once the device has woken up). From Android 14 on it returns `ACTION_PASS_TO_USER`,
+     * so the app gets the tap while it is still drawing its always-on screen. Without a rule of its
+     * own the player then paused the music for somebody who only wanted to see the time.
+     */
+    fun deliversWakingTouch(apiLevel: Int): Boolean = apiLevel >= WEAR_5
+
+    /**
      * The Wear OS generation an API level belongs to, or null when it is not one this knows.
      *
      * Null rather than a guess: the mapping is a published fact per release, not a formula, and a

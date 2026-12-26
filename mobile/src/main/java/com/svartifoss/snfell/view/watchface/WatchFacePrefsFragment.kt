@@ -232,6 +232,8 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
     private var playerEditor: PlayerEditorPreference? = null
     private var backgroundEditor: BackgroundEditorPreference? = null
     private var aodEditor: AodEditorPreference? = null
+    /** Android's API level on the paired watch, or null while it has not said. */
+    private var watchApiLevel: Int? = null
     private var miniButtonEditor: MiniButtonEditorPreference? = null
     private var homeShowsQuick = false
     private var resetSheet: android.app.Dialog? = null
@@ -4096,6 +4098,15 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
         aodEditor = editor
         editor.bindEditor = ::bindAodEditor
         editor.refresh()
+        // Whether a tap on the dimmed screen reaches the player depends on the watch.
+        (activity as? com.svartifoss.snfell.view.mainactivity.MainActivity)?.connectedWatchInfo()
+                ?.observe(viewLifecycleOwner) { info ->
+                    val level = info?.watchInfo?.takeIf { it.hasPlatformApiLevel() }?.platformApiLevel
+                    if (level != watchApiLevel) {
+                        watchApiLevel = level
+                        refreshAodEditor()
+                    }
+                }
     }
 
     private fun refreshAodEditor() {
@@ -4208,10 +4219,31 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
                     MiscPreferences.AMBIENT_ALBUM_ART_OPACITY.key)
         }
 
+        renderAodTouchRow(root.findViewById(R.id.aod_editor_touch))
+
         tintAodEditor(root)
         // Must run after the chips are built, not only in bindAodEditor: those views are created
         // here on every refresh, so a sweep done before this point never reaches them.
         root.disableScrollbarsInSubtree()
+    }
+
+    /** The one row here that is not about how the dimmed screen looks. */
+    private fun renderAodTouchRow(container: LinearLayout) {
+        container.removeAllViews()
+        val spec = AodEditorModel.specsFor(AodSlot.TOUCH).single()
+        val works = AodEditorModel.touchReachesPlayer(watchApiLevel)
+        val palette = editorPalette()
+        val rows = inflateEditorGroupCard(container, null, palette)
+        rows.addView(EditorSettingRow.inflate(rows, editorRowColors(palette)).bindToggle(
+                key = spec.key,
+                titleText = getString(R.string.setting_wear_aod_touch),
+                descriptionText = getString(
+                        if (works) R.string.setting_wear_aod_touch_description
+                        else R.string.setting_wear_aod_touch_unsupported),
+                checked = works &&
+                        store.getBoolean(spec.key, MiscPreferences.WEAR_AOD_TOUCH.defaultValue),
+                enabled = works,
+                onToggle = { checked -> commitAodBoolean(spec.key, checked) }).view)
     }
 
     /** A picker row reads "<what it is> · <what it is set to>", unless its heading already says. */

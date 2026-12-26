@@ -16,9 +16,10 @@ The goal of 5.0 is optimization and delivery to the person who installs the app:
 | First layout | Expressive, because it shows the transport and the mini buttons. |
 | Factory actions | Generated for the device (its buttons and installed players), not the author's own mapping. |
 | Battery | Do the visibility message, the compact preference sync and the smaller fixes. Measuring first was offered and not chosen. |
-| Fonts on the watch | Keep about 12 families; the phone sends any other family in use. |
-| Modernization | Out of scope for 5.0: kapt to KSP, moving `wearutils` to Kotlin, one shared face renderer. |
-| New layouts and options | Frozen until 5.0. There are 24 layouts and about 300 settings already. The features in group G are the exception, each with as few new options as it can have. |
+| Fonts on the watch | Keep about 12 families; the phone sends any other family in use. The new layouts bring seven more (1.70 MB), known when they were approved. |
+| Modernization | Out of scope for 5.0: kapt to KSP, moving `wearutils` to Kotlin, one shared renderer for the existing layouts. The layouts of group I are new and are drawn once from the start. |
+| New layouts | 20 for 5.0, approved on 2026-12-26 (group I). This replaces the decision of 2026-12-22 to add none. |
+| New options | Frozen until 5.0. There are about 300 settings already. The features in group G are the exception, each with as few new options as it can have. The new layouts add none. |
 
 ## Rules while 5.0 is in progress
 
@@ -120,6 +121,16 @@ First checked on an Android 15 emulator. Phone checks began with GitHub debug `8
 | H7 | More room in the theme editor and the full shadow under the preview | done, checked the preview and bottom tabs on the phone. The owner confirmed that the extra description is gone and the mini player hides during editing and returns on Back |
 | H8 | Update your watch appearance shows what changes and why, and appears only when something does (`view/watchface/look/`) | done, Player → Reset this layout showed both previews and listed the colour changes on the phone. Cancel kept the layout. The automatic prompt still needs an old setup |
 | H9 | Traço when the phone app opens | checked on the Pixel 3 with Android 10 and True Black. Three strokes trace the fixed-size logo in the chosen accent while the app loads. They close and fill once when the page is ready. The drawer logo stays static. See `tools/opening-animation/` |
+
+### I. New layouts
+
+`new-layouts-plan.md` has the stages, the notes on each layout and the current status. `tools/new-layouts/` has the drawings.
+
+| # | Work | Status |
+| --- | --- | --- |
+| I1 | The shared drawing base, and Basalt | waiting for the always-on work in progress to be committed |
+| I2 | The other 19, in five stages | open |
+| I3 | Community gallery, order in the pickers, documentation, battery and memory of all 20 | open |
 
 ### F. Before the launch
 
@@ -248,7 +259,7 @@ Not known yet: the window with a watch that is really paired (the emulator has n
 ## Looked at and left out
 
 - **Another language or framework.** The app is Kotlin and Compose for Wear OS exists only in Kotlin. Flutter and React Native add an engine and still need native code for Tiles, media sessions and the Data Layer. C++ or Rust would speed up the processor, which is not where the cost is.
-- **Modernization** (owner's decision): kapt to KSP, `wearutils` in Kotlin, a shared face renderer. Note for later: kapt does not work with the Kotlin support built into AGP 9, and AGP 10 removes the way to opt out of it.
+- **Modernization** (owner's decision): kapt to KSP, `wearutils` in Kotlin, a shared renderer for the existing layouts. Note for later: kapt does not work with the Kotlin support built into AGP 9, and AGP 10 removes the way to opt out of it.
 - **Wear Widgets** (Wear OS 7). Tiles stay supported; there is no reason to move for 5.0.
 - **Measuring battery on the devices first.** Offered as the first battery step and not chosen. Without it, the gain of C1 and C2 can be stated in bytes and wake-ups, not in battery percentage.
 

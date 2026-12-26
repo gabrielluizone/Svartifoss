@@ -9,6 +9,8 @@ class CenterLongPressActionTest {
     fun `explicit values are honoured`() {
         assertEquals(CenterLongPressAction.QUEUE, CenterLongPressAction.resolve("queue"))
         assertEquals(CenterLongPressAction.FACES, CenterLongPressAction.resolve("faces"))
+        assertEquals(CenterLongPressAction.RESTART, CenterLongPressAction.resolve("restart"))
+        assertEquals(CenterLongPressAction.LIKE, CenterLongPressAction.resolve("like"))
         assertEquals(CenterLongPressAction.NONE, CenterLongPressAction.resolve("none"))
     }
 

@@ -30,6 +30,7 @@ import com.svartifoss.snfell.watch.communication.QueueShortcutRequest
 import com.svartifoss.snfell.watch.input.PinchGestures
 import com.svartifoss.snfell.watch.view.shortcut.showContinueOnPhone
 import com.svartifoss.snfell.watch.util.WatchLanguage
+import com.svartifoss.snfell.watch.util.giveWayInAmbient
 import dagger.hilt.android.AndroidEntryPoint
 
 /**
@@ -85,6 +86,7 @@ class QueueActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        giveWayInAmbient(::safeFinish)
 
         viewModel.requestQueue()
 

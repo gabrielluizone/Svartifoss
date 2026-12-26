@@ -54,6 +54,9 @@ object MenuListLayout {
     /** Slots above the first entry: the heading. */
     const val LEADING_ROWS = 1
 
+    /** The place, counted as an entry, of the row under the [actions] that opens the help. */
+    fun helpIndex(actions: Int): Int = actions
+
     /** The entry centred at list position [centerItemIndex], or null while the heading is. */
     fun entryIndexAt(centerItemIndex: Int): Int? =
             (centerItemIndex - LEADING_ROWS).takeIf { it >= 0 }

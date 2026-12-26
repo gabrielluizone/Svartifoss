@@ -24,7 +24,11 @@ enum class TransportRefusal(val code: Int) {
     SEEK(3),
 
     /** The sound could not be moved to the output picked on the watch. */
-    AUDIO_OUTPUT(4);
+    AUDIO_OUTPUT(4),
+
+    /** The track says about itself what it said before it was liked, or before the like was taken
+     *  back. A player that does not say whether a track is liked is never reported. */
+    LIKE(5);
 
     companion object {
         /** How long the phone waits for a skip or seek to show before calling it refused - long

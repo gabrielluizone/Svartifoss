@@ -107,7 +107,7 @@ internal fun TransportFace(face: String, state: NowPlayingFaceState, listener: N
                         val action = if (next) state.rightActionIcon else state.leftActionIcon
                         val tintable = if (next) state.rightActionIconTintable else state.leftActionIconTintable
                         val tint = ColorFilter.tint(Color(colors.sideInk))
-                        val size = Modifier.size(side * .5f * tokens.iconScale)
+                        val size = Modifier.skipNudge(state, next).size(side * .5f * tokens.iconScale)
                         if (action != null && override == null) {
                             Image(bitmap = action, contentDescription = null, modifier = size,
                                     alpha = tokens.iconAlpha, colorFilter = tint.takeIf { tintable })

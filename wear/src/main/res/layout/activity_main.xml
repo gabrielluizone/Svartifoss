@@ -185,17 +185,6 @@
                 tools:ignore="ContentDescription,RtlHardcoded"
                 tools:src="@android:mipmap/sym_def_app_icon" />
 
-            <TextView
-                android:id="@+id/ambient_clock"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_gravity="center_horizontal|top"
-                android:fontFamily="@font/google_sans"
-                android:paddingTop="5dp"
-                android:textColor="@color/ambient_clock_color"
-                android:textSize="15sp"
-                android:visibility="gone" />
-
             <requestFocus />
 
         </com.svartifoss.snfell.common.view.FourWayTouchLayout>
@@ -289,6 +278,22 @@
                 android:visibility="gone" />
 
         </com.svartifoss.snfell.watch.view.ClaimedGestureHost>
+
+        <!-- The straight clock at the top: Classic's awake clock, and the clock of every always-on
+             screen that has no larger one of its own. It comes after the Compose faces because seven
+             of their always-on variants paint their own black canvas, and below them the clock was
+             painted over: the watch showed no time at all with its switch on. It is not clickable,
+             so a touch passes through it. -->
+        <TextView
+            android:id="@+id/ambient_clock"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal|top"
+            android:fontFamily="@font/google_sans"
+            android:paddingTop="5dp"
+            android:textColor="@color/ambient_clock_color"
+            android:textSize="15sp"
+            android:visibility="gone" />
 
         <!-- Mirrors FourWayTouchLayout's own tap-feedback pulse at a higher z-order: that
              layout's ripple is a child of itself, so it is drawn UNDER expressive_face and every
@@ -730,10 +735,32 @@
         android:layout_height="match_parent"
         android:visibility="gone" />
 
+    <!-- A sentence that comes and goes over the player: a tip, or a question about a gesture. It
+         takes no touches, so whatever is under it goes on working. MainActivity limits its width
+         to the glass at this height. -->
+    <TextView
+        android:id="@+id/player_message"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|center_horizontal"
+        android:layout_marginBottom="20dp"
+        android:accessibilityLiveRegion="polite"
+        android:background="@drawable/player_message_background"
+        android:fontFamily="@font/google_sans"
+        android:gravity="center"
+        android:includeFontPadding="false"
+        android:lineSpacingExtra="2dp"
+        android:maxLines="4"
+        android:paddingHorizontal="14dp"
+        android:paddingVertical="8dp"
+        android:textColor="@color/white"
+        android:textSize="12sp"
+        android:visibility="gone" />
+
     <!-- Outside content_frame so the ambient burn-in jiggle never moves it. -->
-    <include
-        android:id="@+id/first_run_hints"
-        layout="@layout/overlay_first_run_hints"
+    <ViewStub
+        android:id="@+id/gesture_lesson"
+        android:layout="@layout/overlay_gesture_lesson"
         android:layout_width="match_parent"
         android:layout_height="match_parent" />
 

@@ -27,6 +27,7 @@ import com.svartifoss.snfell.watch.theme.LocalWatchUiFontFamily
 import com.svartifoss.snfell.watch.theme.watchUiFontFamily
 import com.svartifoss.snfell.watch.theme.watchUiTypeface
 import com.svartifoss.snfell.watch.util.WatchLanguage
+import com.svartifoss.snfell.watch.util.giveWayInAmbient
 import dagger.hilt.android.AndroidEntryPoint
 
 /**
@@ -90,6 +91,7 @@ class VolumeActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        giveWayInAmbient(::safeFinish)
         // Keeps volume_screen_title as the Activity's own label. It used to be drawn on the screen
         // as well, where it sat squarely on top of the arc's louder glyph - the panel is already
         // unmistakable from its arc and percentage, so the label reads better as chrome nobody has

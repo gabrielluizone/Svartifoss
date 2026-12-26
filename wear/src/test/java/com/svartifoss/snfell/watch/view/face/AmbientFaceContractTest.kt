@@ -104,6 +104,65 @@ class AmbientFaceContractTest {
         }
     }
 
+    /**
+     * The host's clock is drawn above the faces.
+     *
+     * Seven always-on variants paint their own black canvas - Carousel, Split, Chat, Note, Frame,
+     * Ribbon and Artist - and while the clock was below them it was painted over: the switch on the
+     * phone was on, the miniature showed a time, and the watch had none.
+     */
+    @Test
+    fun theClockIsAboveTheFace() {
+        val layout = projectFile("src/main/res/layout/activity_main.xml").readText()
+        val face = layout.indexOf("@+id/expressive_face\"")
+        val clock = layout.indexOf("@+id/ambient_clock\"")
+        val overlays = layout.indexOf("@+id/overlay_backdrop\"")
+        assertTrue("activity_main.xml no longer has the face, the clock and the overlays",
+                face > 0 && clock > 0 && overlays > 0)
+        assertTrue("ambient_clock has to come after expressive_face in activity_main.xml, or a " +
+                "face with a background of its own covers the time", clock > face)
+        assertTrue("and before the overlays, which cover the clock while they are open",
+                clock < overlays)
+    }
+
+    /** A style with a large clock of its own is the only one the host's switch cannot reach. */
+    @Test
+    fun everyLargeClockHonoursItsSwitch() {
+        val withClock = faceSources().associate { it.name to withoutComments(it.readText()) }
+                .filterValues { it.contains("state.clockText") }
+        assertTrue("No always-on style draws its own clock any more", withClock.isNotEmpty())
+        val offenders = withClock.filterValues { source ->
+            !source.contains("state.ambientShowClock")
+        }.keys
+        assertTrue("These draw the time whatever the phone's \"Show clock\" says: $offenders",
+                offenders.isEmpty())
+    }
+
+    /**
+     * A screen over the player gives way to it, unless it has an always-on form of its own.
+     *
+     * Nothing fails when one does not: Wear OS shows that screen blurred behind a large clock, so
+     * the song is nowhere to be seen until the wrist comes up.
+     */
+    @Test
+    fun theScreensOverThePlayerGiveWay() {
+        val views = projectFile("src/main/java/com/svartifoss/snfell/watch/view")
+        val screens = views.walkTopDown().filter { it.isFile && it.name.endsWith("Activity.kt") }
+                .associate { it.name to withoutComments(it.readText()) }
+                .filterValues { it.contains("UiOpenServiceConnection(") }
+        val exempt = setOf(
+                // The player itself, and the lyrics with a display of their own.
+                "MainActivity.kt", "LyricsActivity.kt",
+                // A recording in progress; closing it would throw the calibration away.
+                "PinchCalibrationActivity.kt")
+        assertTrue("Expected the screens over the player; found ${screens.keys}",
+                screens.keys.containsAll(listOf("MenuActivity.kt", "QueueActivity.kt")))
+        val offenders = (screens.keys - exempt)
+                .filterNot { screens.getValue(it).contains("giveWayInAmbient(") }
+        assertTrue("These stay in front of the player on the always-on display: $offenders",
+                offenders.isEmpty())
+    }
+
     // ----------------------------------------------------------------- source
 
     /**
@@ -130,6 +189,10 @@ class AmbientFaceContractTest {
                 bodies.size >= 10)
         return bodies
     }
+
+    private fun projectFile(path: String): File =
+            listOf(File(path), File("wear/$path")).firstOrNull { it.exists() }
+                    ?: throw AssertionError("Could not locate $path from ${File(".").absolutePath}")
 
     private fun faceSources(): List<File> =
             listOf(

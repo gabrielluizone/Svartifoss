@@ -3,7 +3,9 @@ package com.svartifoss.snfell.watch.view.lyrics
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
+import android.os.SystemClock
 import android.os.Vibrator
+import android.view.MotionEvent
 import android.view.View
 import android.view.WindowManager
 import androidx.activity.ComponentActivity
@@ -30,6 +32,7 @@ import com.svartifoss.snfell.common.FaceScopedPreferences
 import com.svartifoss.snfell.common.MiscPreferences
 import com.svartifoss.snfell.common.ThemeAppearance
 import com.svartifoss.snfell.common.WatchTypography
+import com.svartifoss.snfell.watch.view.AmbientTouch
 import com.svartifoss.snfell.watch.view.panel.PanelAppearanceResolver
 import com.svartifoss.snfell.watch.view.panel.PanelTriad
 import com.svartifoss.snfell.watch.view.panel.rememberScreenBackdrop
@@ -97,6 +100,19 @@ class LyricsActivity : ComponentActivity() {
 
     private lateinit var ambientObserver: AmbientLifecycleObserver
 
+    private val ambientTouch by lazy { AmbientTouch.forScreen(this) }
+    private var leftAmbientAt = 0L
+
+    /** The touch that wakes the watch would land on a line and seek to it - see [AmbientTouch]. */
+    override fun dispatchTouchEvent(event: MotionEvent): Boolean {
+        val verdict = ambientTouch.onEvent(
+                event.actionMasked, event.x, event.y, event.downTime, event.eventTime,
+                ambient, leftAmbientAt)
+        if (verdict == AmbientTouch.Verdict.PASS) return super.dispatchTouchEvent(event)
+        if (event.actionMasked == MotionEvent.ACTION_DOWN) onUserInteraction()
+        return true
+    }
+
     private var ambient by mutableStateOf(false)
     private var jiggleStep by mutableIntStateOf(0)
 
@@ -120,6 +136,7 @@ class LyricsActivity : ComponentActivity() {
 
         override fun onExitAmbient() {
             ambient = false
+            leftAmbientAt = SystemClock.uptimeMillis()
             viewModel.setAmbient(false)
             PinchGestures.refresh()
             jiggleStep = 0

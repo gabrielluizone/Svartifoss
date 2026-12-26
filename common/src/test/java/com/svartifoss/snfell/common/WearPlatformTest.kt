@@ -44,6 +44,14 @@ class WearPlatformTest {
     }
 
     @Test
+    fun `the tap that wakes the screen reaches the app from wear os 5 on`() {
+        assertFalse(WearPlatform.deliversWakingTouch(30))
+        assertFalse(WearPlatform.deliversWakingTouch(33))
+        assertTrue(WearPlatform.deliversWakingTouch(34))
+        assertTrue(WearPlatform.deliversWakingTouch(36))
+    }
+
+    @Test
     fun `the description says which of the two behaviours applies`() {
         assertTrue(WearPlatform.describe(33).contains("returns to the watch face"))
         assertTrue(WearPlatform.describe(34).contains("held past the watch-face timeout"))

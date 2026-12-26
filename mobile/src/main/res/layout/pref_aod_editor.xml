@@ -177,6 +177,14 @@
 
     </com.google.android.material.card.MaterialCardView>
 
+    <!-- What a tap on the dimmed screen does. A card that names itself, built at bind time because
+         the watch decides whether it can be used. -->
+    <LinearLayout
+        android:id="@+id/aod_editor_touch"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical" />
+
     <!-- The artwork's own treatment. Gone entirely when the style draws no artwork, or when the
          chip above has turned it off - the two rows would then describe a picture nobody sees. -->
     <com.google.android.material.card.MaterialCardView

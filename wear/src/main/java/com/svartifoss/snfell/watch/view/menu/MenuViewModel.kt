@@ -13,7 +13,14 @@ import com.svartifoss.snfell.watch.communication.CustomListItemWithIcon
 import com.svartifoss.snfell.watch.communication.CustomListWithBitmaps
 import com.svartifoss.snfell.watch.communication.PhoneConnection
 import com.svartifoss.snfell.watch.view.shortcut.ShortcutTracksSource
+import com.svartifoss.snfell.proto.MusicState
 import com.svartifoss.snfell.watch.config.ButtonAction
+import com.svartifoss.snfell.watch.config.LikeButtonIcon
+import com.svartifoss.snfell.watch.config.LikeLook
+import com.svartifoss.snfell.watch.config.LikeStatus
+import com.svartifoss.snfell.watch.config.asLike
+import com.svartifoss.snfell.common.actions.StandardActions
+import com.svartifoss.snfell.proto.LikeState
 import com.svartifoss.snfell.watch.config.PreferencesBus
 import com.svartifoss.snfell.watch.config.WatchActionMenuProvider
 import com.svartifoss.snfell.watch.util.WatchLanguage
@@ -42,11 +49,36 @@ class MenuViewModel @Inject constructor(
         const val LIST_ANSWER_MS = 8_000L
     }
 
+    private var drawnLike: LikeLook? = null
+    private var drawnEntries: List<ButtonAction>? = null
+
     private val actionMenuProvider =
             WatchActionMenuProvider(application, viewModelScope, phoneConnection.rawActionMenuConfig)
 
     /** The configurable actions-menu entries, decoded from the phone's config DataItem. */
-    val actions: LiveData<List<ButtonAction>> = actionMenuProvider.config
+    val actions: LiveData<List<ButtonAction>> = MediatorLiveData<List<ButtonAction>>().apply {
+        val likeIcon = LikeButtonIcon(application)
+        fun publish() {
+            val entries = actionMenuProvider.config.value ?: return
+            if (entries.none { it.key == StandardActions.ACTION_LIKE }) {
+                if (value !== entries) value = entries
+                return
+            }
+            val state: MusicState? = phoneConnection.musicState.value?.data
+            val look = LikeLook(
+                    state?.let(LikeStatus::stateOf) ?: LikeState.LIKE_UNAVAILABLE,
+                    state?.let { likeIcon.of(it, phoneConnection.actionIcons.value.orEmpty()) })
+            if (value != null && look == drawnLike && entries === drawnEntries) return
+            drawnLike = look
+            drawnEntries = entries
+            value = entries.map {
+                if (it.key == StandardActions.ACTION_LIKE) it.asLike(application, look) else it
+            }
+        }
+        addSource(actionMenuProvider.config) { publish() }
+        addSource(phoneConnection.musicState) { publish() }
+        addSource(phoneConnection.actionIcons) { publish() }
+    }
 
     /**
      * The latest list the phone pushed for the menu: search results, a library page, ...

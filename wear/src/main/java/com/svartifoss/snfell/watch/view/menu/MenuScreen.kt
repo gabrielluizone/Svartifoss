@@ -4,6 +4,7 @@ import android.graphics.Bitmap
 import android.graphics.drawable.BitmapDrawable
 import android.graphics.drawable.Drawable
 import androidx.activity.compose.BackHandler
+import androidx.appcompat.content.res.AppCompatResources
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -25,6 +26,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.derivedStateOf
@@ -127,6 +129,8 @@ fun MenuScreen(
         detail: ShortcutDetailUi? = null,
         accentSource: AlbumAccentSource = AlbumAccentSource.BALANCED,
         onActionClick: (index: Int) -> Unit,
+        /** The last row of the actions, which lists every gesture and what it does. */
+        onHelpClick: () -> Unit,
         onEntryClick: (listId: String, entryId: String) -> Unit,
         onEntryLongClick: (listId: String, entryId: String) -> Unit,
         onCenterItemChanged: (Int) -> Unit,
@@ -176,6 +180,7 @@ fun MenuScreen(
                             alwaysPickCenter = alwaysPickCenter,
                             coverStyle = coverStyle,
                             onActionClick = onActionClick,
+                            onHelpClick = onHelpClick,
                             onEntryClick = onEntryClick,
                             onEntryLongClick = onEntryLongClick,
                             onCenterItemChanged = onCenterItemChanged,
@@ -215,6 +220,7 @@ private fun MenuListLayer(
         alwaysPickCenter: Boolean,
         coverStyle: QueueStyle,
         onActionClick: (index: Int) -> Unit,
+        onHelpClick: () -> Unit,
         onEntryClick: (listId: String, entryId: String) -> Unit,
         onEntryLongClick: (listId: String, entryId: String) -> Unit,
         onCenterItemChanged: (Int) -> Unit,
@@ -275,12 +281,17 @@ private fun MenuListLayer(
                 // MenuListLayout says they are: an untitled list gets an empty heading slot.
                 item(key = "header") { MenuHeading(header, tint) }
                 when (content) {
-                    is MenuContent.Actions -> itemsIndexed(content.items) { index, action ->
-                        ActionRow(
-                                action = action,
-                                onClick = if (alwaysPickCenter) onCenterConfirm
-                                          else { { onActionClick(index) } }
-                        )
+                    is MenuContent.Actions -> {
+                        itemsIndexed(content.items) { index, action ->
+                            ActionRow(
+                                    action = action,
+                                    onClick = if (alwaysPickCenter) onCenterConfirm
+                                              else { { onActionClick(index) } }
+                            )
+                        }
+                        item(key = "help") {
+                            HelpRow(onClick = if (alwaysPickCenter) onCenterConfirm else onHelpClick)
+                        }
                     }
                     is MenuContent.Custom -> {
                         // A past search and something left unfinished are taken off their list by
@@ -488,6 +499,7 @@ private fun ActionRow(action: ButtonAction, onClick: () -> Unit) {
             verticalAlignment = Alignment.CenterVertically
     ) {
         val icon = remember(action.icon) { action.icon?.toImageBitmapOrNull() }
+        val titleColor = if (action.possible) Color.White else Color.White.copy(alpha = SUBTITLE_ALPHA)
         if (icon != null) {
             // Genuine cover art (e.g. a streaming shortcut's fetched artwork) gets the circular
             // clip + center-crop the custom-list rows use, so a rectangular or square thumbnail
@@ -514,7 +526,7 @@ private fun ActionRow(action: ButtonAction, onClick: () -> Unit) {
             // makes list scrolling stutter on watch hardware (see the queue's QueueRow).
             Text(
                     text = action.title.orEmpty(),
-                    color = Color.White,
+                    color = titleColor,
                     fontFamily = LocalWatchUiFontFamily.current,
                     fontWeight = FontWeight.Bold,
                     fontSize = 15.sp,
@@ -523,7 +535,9 @@ private fun ActionRow(action: ButtonAction, onClick: () -> Unit) {
             )
             // A playlist entry says which service and what kind it is, as the same playlist does
             // in the shortcut list - the phone sends it for exactly those entries.
-            action.shortcutSubtitle?.takeIf { it.isNotBlank() }?.let { subtitle ->
+            val subtitle = action.shortcutSubtitle?.takeIf { it.isNotBlank() }
+                    ?: if (action.possible) null else stringResource(R.string.like_not_offered)
+            subtitle?.let {
                 Text(
                         text = subtitle,
                         color = Color.White.copy(alpha = SUBTITLE_ALPHA),
@@ -535,6 +549,16 @@ private fun ActionRow(action: ButtonAction, onClick: () -> Unit) {
             }
         }
     }
+}
+
+@Composable
+private fun HelpRow(onClick: () -> Unit) {
+    val context = LocalContext.current
+    val title = stringResource(R.string.hint_title)
+    ActionRow(
+            remember(context, title) {
+                ButtonAction("help", AppCompatResources.getDrawable(context, R.drawable.ic_help), title)
+            }, onClick)
 }
 
 @OptIn(ExperimentalFoundationApi::class)

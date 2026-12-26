@@ -1,0 +1,75 @@
+package com.svartifoss.snfell.watch.view.guide
+
+import com.svartifoss.snfell.R
+import com.svartifoss.snfell.common.CenterLongPressAction
+import com.svartifoss.snfell.common.ScreenQuadrant
+import com.svartifoss.snfell.common.actions.StandardActions
+import com.svartifoss.snfell.common.buttonconfig.ButtonInfo
+import com.svartifoss.snfell.common.buttonconfig.GESTURE_LONG_TAP
+import com.svartifoss.snfell.common.buttonconfig.GESTURE_SINGLE_TAP
+import com.svartifoss.snfell.watch.view.RestartGuard
+import com.svartifoss.snfell.watch.view.SecondPress
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+class GestureGuideTest {
+
+    private fun edge(code: Int) = ButtonInfo(false, code, GESTURE_SINGLE_TAP)
+
+    private fun guide(vararg assigned: Pair<ButtonInfo, GestureGuide.Assignment>): GestureGuide {
+        val controls = assigned.toMap()
+        return GestureGuide(text = { "$it" }, assignment = { controls[it] })
+    }
+
+    private fun GestureGuide.edges() =
+            help(CenterLongPressAction.NONE, GestureGuide.Hardware())
+                    .single { it.title == "${R.string.guide_edges}" }
+
+    @Test
+    fun `a control is named by what it runs`() {
+        val page = guide(
+                edge(ScreenQuadrant.LEFT) to GestureGuide.Assignment("com.example.Radio", "Radio"),
+                edge(ScreenQuadrant.RIGHT) to
+                        GestureGuide.Assignment(StandardActions.ACTION_SKIP_TO_NEXT, "x")).edges()
+        assertEquals(listOf("Radio", "${R.string.action_name_skip_next}"), page.lines.map { it.action })
+    }
+
+    @Test
+    fun `a control with nothing to run is left out and a sentence stands in`() {
+        val page = guide(edge(ScreenQuadrant.TOP) to
+                GestureGuide.Assignment("com.svartifoss.snfell.actions.NullAction", "None")).edges()
+        assertTrue(page.lines.isEmpty())
+        assertEquals("${R.string.hint_edges_unassigned}", page.note)
+    }
+
+    @Test
+    fun `holding a button that changes track is listed as moving through it`() {
+        val page = guide(edge(ScreenQuadrant.RIGHT) to GestureGuide.Assignment(
+                StandardActions.ACTION_SKIP_TO_NEXT, null, movesTrack = true)).edges()
+        assertEquals("${R.string.guide_move_through}",
+                page.lines.single { it.press == GESTURE_LONG_TAP }.action)
+    }
+
+    @Test
+    fun `tips wait, take turns and stop`() {
+        val all = GestureTip.entries.toSet()
+        assertNull(GestureTips(openings = 2).pick(all))
+        assertEquals(GestureTip.HOLD_AN_EDGE,
+                GestureTips(3, mapOf(GestureTip.QUICK_ACTIONS to 1)).pick(all))
+        assertNull(GestureTips(3, all.associateWith { GestureTips.TIMES }).pick(all))
+        assertNull(GestureTips(3, used = all).pick(all))
+    }
+
+    @Test
+    fun `an episode asks before starting over and a song does not`() {
+        val guard = RestartGuard()
+        assertTrue(guard.allows(false, 90_000, "Song", 0))
+        assertFalse(guard.allows(true, 90_000, "Episode", 0))
+        assertTrue(guard.allows(true, 90_000, "Episode", SecondPress.WINDOW_MS))
+        assertFalse(guard.allows(true, 90_000, "Episode", SecondPress.WINDOW_MS + 1))
+        assertFalse(guard.allows(true, 90_000, "Another", SecondPress.WINDOW_MS + 2))
+    }
+}

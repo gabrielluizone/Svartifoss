@@ -422,6 +422,14 @@
             android:theme="@style/QueueTheme"
             android:launchMode="singleTop"
             android:noHistory="true" />
+
+        <!-- "How to use", from the end of the actions menu: every gesture and what it does now. -->
+        <activity
+            android:name=".watch.view.guide.GestureHelpActivity"
+            android:exported="false"
+            android:theme="@style/QueueTheme"
+            android:launchMode="singleTop"
+            android:noHistory="true" />
     </application>
 
 </manifest>

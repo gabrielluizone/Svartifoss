@@ -91,6 +91,7 @@ import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import com.svartifoss.snfell.common.RoundScreenText
+import com.svartifoss.snfell.common.R as commonR
 import com.svartifoss.snfell.common.TransportGlyphs
 import com.svartifoss.snfell.common.TransportMorph
 import com.svartifoss.snfell.common.TextBlockAlign
@@ -103,6 +104,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
 import com.svartifoss.snfell.common.AlbumArtMotion
+import com.svartifoss.snfell.common.AmbientGeometry
 import com.svartifoss.snfell.common.BitmapBlur
 import com.svartifoss.snfell.common.CoverMotion
 import com.svartifoss.snfell.common.OverlayBackdropPatterns
@@ -121,6 +123,7 @@ import com.svartifoss.snfell.common.PlayerBackgroundStyle
 import com.svartifoss.snfell.common.PlayerShadingStyle
 import com.svartifoss.snfell.common.ResolvedBackgroundLayer
 import com.svartifoss.snfell.common.SHADING_MAX_MULTIPLIER
+import com.svartifoss.snfell.watch.util.WatchMotion
 import com.svartifoss.snfell.watch.theme.GoogleSansFamily
 import com.svartifoss.snfell.watch.view.compose.SuperellipseShape
 import com.svartifoss.snfell.watch.view.compose.drawAccentFloorGlow
@@ -1311,7 +1314,8 @@ internal fun FaceGlassPill(
         content = content
 )
 
-/** How far the Up Next pill rests above the bottom of the screen. */
+/** How far the awake Up Next pill rests above the bottom of the screen. The always-on one has a
+ *  size and a place of its own, in [AmbientGeometry]. */
 internal const val UP_NEXT_PILL_BOTTOM = .09f
 
 /** How far the pill's outline may run past the glass. Its text starts further in than that. */
@@ -1335,27 +1339,31 @@ private fun upNextPillWidth(screen: Dp, height: Dp, designed: Dp): Dp {
  * Static queue preview used by the visual AODs. It deliberately has no clickable/role semantics:
  * a tap in ambient mode only wakes the display, and advertising an action there would be
  * misleading. The hairline outline and two short text lines keep the emitted pixel budget low.
+ *
+ * It sits lower on the glass than any text does, so its size comes from [AmbientGeometry]: the
+ * outline has to stay whole on a round screen, with the margin an always-on screen keeps. It also
+ * places itself, because the size is only right at that height.
  */
 @Composable
-internal fun AmbientUpNextPill(
+internal fun BoxScope.AmbientUpNextPill(
         state: NowPlayingFaceState,
         screen: Dp,
         tint: Color,
-        intensity: Float,
-        modifier: Modifier = Modifier
+        intensity: Float
 ) {
     val alpha = intensity.coerceIn(.2f, 1f)
     val label = stringResource(R.string.quick_action_up_next)
     val title = state.upNextTitle.takeIf(String::isNotBlank)
             ?: stringResource(R.string.queue_empty)
     val detail = state.upNextArtist.takeIf(String::isNotBlank)?.let { "$title · $it" } ?: title
-    // 25% is 48dp on the common 192dp canvas: visually the same row height as the awake panel,
-    // but clamped so larger watches do not grow a card that reaches the center transport disc.
-    val pillHeight = (screen * .25f).coerceIn(44.dp, 52.dp)
+    val round = LocalConfiguration.current.isScreenRound
 
     Row(
-            modifier = modifier
-                    .size(width = upNextPillWidth(screen, pillHeight, screen * .88f), height = pillHeight)
+            modifier = Modifier
+                    .align(Alignment.BottomCenter)
+                    .padding(bottom = screen * AmbientGeometry.PILL_BOTTOM_FRACTION)
+                    .size(width = AmbientGeometry.pillWidthDp(screen.value, round).dp,
+                            height = AmbientGeometry.pillHeightDp(screen.value).dp)
                     .border(1.25.dp, tint.copy(alpha = .42f * alpha), RoundedCornerShape(50))
                     .padding(horizontal = 12.dp),
             verticalAlignment = Alignment.CenterVertically
@@ -1366,9 +1374,9 @@ internal fun AmbientUpNextPill(
                 painter = painterResource(R.drawable.ic_queue_music),
                 contentDescription = null,
                 tint = tint.copy(alpha = .68f * alpha),
-                modifier = Modifier.size(24.dp)
+                modifier = Modifier.size(20.dp)
         )
-        Column(Modifier.padding(start = 10.dp).weight(1f)) {
+        Column(Modifier.padding(start = 8.dp).weight(1f)) {
             Text(
                     text = label,
                     color = tint.copy(alpha = .58f * alpha),
@@ -1476,14 +1484,16 @@ internal fun ChronoAmbientFace(state: NowPlayingFaceState) {
                         .padding(vertical = state.blockSafeVerticalInset(screen)),
                 horizontalAlignment = state.blockAlignment(Alignment.CenterHorizontally)
         ) {
-            Text(
-                    text = state.clockText,
-                    color = tint.copy(alpha = .92f * intensity),
-                    fontSize = 46.sp,
-                    fontWeight = FontWeight.Bold,
-                    fontFamily = state.clockFont,
-                    maxLines = 1
-            )
+            if (state.ambientShowClock) {
+                Text(
+                        text = state.clockText,
+                        color = tint.copy(alpha = .92f * intensity),
+                        fontSize = 46.sp,
+                        fontWeight = FontWeight.Bold,
+                        fontFamily = state.clockFont,
+                        maxLines = 1
+                )
+            }
             if (state.ambientShowTrackInfo && state.showTitle && state.title.isNotBlank()) {
                 Text(
                         text = state.title,
@@ -2765,9 +2775,22 @@ internal fun TrackTimeText(
  * outline-only AOD contract, which is why a full-colour launcher icon is deliberately skipped here.
  * Placed next to the ambient artist line so the AOD shows which app is playing, matching the awake
  * faces.
+ *
+ * While the music is paused two bars take its place. The line beside it already says so in words,
+ * and on a screen that is only ever glanced at the mark is what is seen first.
  */
 @Composable
 internal fun AmbientSourceIconGlyph(state: NowPlayingFaceState, size: Dp, tint: Color) {
+    if (state.showsPausedStatus) {
+        Icon(
+                painter = painterResource(commonR.drawable.action_pause),
+                contentDescription = null,
+                tint = tint,
+                modifier = Modifier.size(size)
+        )
+        Spacer(Modifier.width(size * .3f))
+        return
+    }
     val icon = state.sourceIcon
     if (icon == null || !state.sourceIconTemplate) return
     Image(
@@ -2930,6 +2953,32 @@ internal fun TransportPressEffect(group: TransportPressGroup, slot: Int, pressed
 
 private val PlayPauseEasing = CubicBezierEasing(
         TransportMorph.EASE_X1, TransportMorph.EASE_Y1, TransportMorph.EASE_X2, TransportMorph.EASE_Y2)
+
+/** How far an arrow moves when it is pressed. */
+private val SKIP_NUDGE = 3.dp
+
+/**
+ * A small push of the arrow in the direction of the skip.
+ *
+ * The next song takes a moment to arrive, from the phone and often from the network, and until then
+ * nothing else says that the press was heard by the right button. It runs for every way of skipping
+ * and not only for a finger on the arrow, which is what shows a side button or a swipe working.
+ */
+@Composable
+internal fun Modifier.skipNudge(state: NowPlayingFaceState, next: Boolean): Modifier {
+    val push = remember { Animatable(0f) }
+    val nudge = state.skipNudge
+    // A face drawn after the skip has nothing to answer.
+    val seen = remember { nudge }
+    LaunchedEffect(nudge) {
+        if (nudge == null || nudge == seen || nudge.next != next || !WatchMotion.decoration) {
+            return@LaunchedEffect
+        }
+        push.animateTo(1f, tween(durationMillis = 80))
+        push.animateTo(0f, spring(dampingRatio = .6f, stiffness = 380f))
+    }
+    return graphicsLayer { translationX = push.value * SKIP_NUDGE.toPx() * (if (next) 1 else -1) }
+}
 
 /**
  * The play and pause mark of an awake face, one turning into the other.
