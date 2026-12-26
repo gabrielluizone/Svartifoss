@@ -1,0 +1,10 @@
+{
+  "name": "svartifoss-new-layouts",
+  "private": true,
+  "type": "module",
+  "description": "Renders the approved drawings of the Svartifoss 5 layouts.",
+  "dependencies": {
+    "@material/material-color-utilities": "0.4.0",
+    "playwright-core": "1.66.1"
+  }
+}
