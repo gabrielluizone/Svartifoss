@@ -90,7 +90,7 @@ class ButtonConfigTransmitter(buttonConfig: ButtonConfig,
             action.remoteUri?.takeIf(String::isNotBlank)?.let { buttonInfoProto.remoteUri = it }
             action.seekOffsetMs?.let { buttonInfoProto.seekOffsetMs = it }
             if (!action.followsPlayer) buttonInfoProto.followsPlayer = false
-            if (action.usePlayerIcon && action.followsPlayer) buttonInfoProto.usePlayerIcon = true
+            if (action.usePlayerIcon) buttonInfoProto.usePlayerIcon = true
             protoBuilder.addActions(buttonInfoProto.build())
 
             if (buttonInfo.physicalButton) {

@@ -88,6 +88,14 @@ object PlayerButtons {
                 found.any { it.insteadOfTracks })
     }
 
+    /** The player supplies one current play/pause mark. All three assignments can mirror
+     *  that mark while retaining their own media key. Track actions remain directional. */
+    fun iconTargets(key: String): Set<String> =
+            if (key in playKeys) playKeys else setOf(key)
+
+    private val playKeys = setOf(StandardActions.ACTION_PLAY, StandardActions.ACTION_PAUSE,
+            StandardActions.ACTION_PLAY_PAUSE)
+
     /** Match artwork only to the action the watch will actually run. A forced track change
      *  must never wear a seek arrow, nor a ten-second jump a thirty-second label. */
     fun iconActions(row: List<Button>, jump: TrackButtonJump?, playing: Boolean): List<String?> =

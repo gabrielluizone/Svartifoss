@@ -50,9 +50,10 @@ data class ButtonAction(
         /** False while what is playing has no use for the button: a like the player does not offer.
          *  It is drawn faint, and says why when it is pressed. */
         val possible: Boolean = true,
-        /** What the phone requested, and whether the current session supplied a matching icon. */
         val usePlayerIcon: Boolean = false,
-        val showsPlayerIcon: Boolean = false
+        /** A matching player icon or an explicit image supplied by the user takes priority
+         *  over the theme's play, pause and skip glyphs. */
+        val overridesGlyph: Boolean = false
 ) {
     override fun toString(): String {
         return "ButtonAction(key='$key', icon=$icon, title=$title, " +

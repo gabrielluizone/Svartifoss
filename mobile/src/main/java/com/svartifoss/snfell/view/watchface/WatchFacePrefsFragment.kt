@@ -98,7 +98,6 @@ import com.svartifoss.snfell.view.lookup.OnlineLookup
 import com.svartifoss.snfell.view.settings.ColorTreatmentPreference
 import com.svartifoss.snfell.view.settings.ColorTreatmentCatalog
 import com.svartifoss.snfell.view.settings.TreatmentSwatchDrawable
-import com.svartifoss.snfell.view.settings.TransportGlyphPreference
 import com.svartifoss.snfell.view.settings.FaceScopedPreferenceDataStore
 import com.svartifoss.snfell.view.settings.HexColorDotPreference
 import com.svartifoss.snfell.view.settings.WatchFontCatalog
@@ -2835,15 +2834,7 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
             colors: EditorRowColors
     ): View? {
         val preference = findPreference<Preference>(spec.key)
-        if (spec.control == PlayerControl.PAUSE_ICON) return null
         val row = EditorSettingRow.inflate(parent, colors)
-        if (spec.control == PlayerControl.PLAY_ICON) {
-            val keys = listOf(MiscPreferences.WEAR_PLAY_ICON.key, MiscPreferences.WEAR_PAUSE_ICON.key)
-            val names = keys.map { key -> choiceLabel(key, readStringPreference(key, "follow")) }
-            return row.bindChoice(key = spec.key, titleText = getString(R.string.setting_playback_icons),
-                    valueText = names.joinToString(" / "), descriptionText = null,
-                    onClick = { openPreferenceDialog(spec.key) }).view
-        }
         val title = preference?.title ?: spec.key
         when (val value = spec.value) {
             is PlayerValueSpec.Toggle -> {
@@ -3214,18 +3205,6 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
         // ColorTreatmentPreference's class doc.
         if (preference is ColorTreatmentPreference) {
             refreshColorTreatmentSwatches(preference)
-        }
-        if (preference is TransportGlyphPreference) {
-            val play = findPreference<TransportGlyphPreference>(MiscPreferences.WEAR_PLAY_ICON.key) ?: return
-            val pause = findPreference<TransportGlyphPreference>(MiscPreferences.WEAR_PAUSE_ICON.key) ?: return
-            val skip = MiscPreferences.WEAR_SKIP_ICON.key
-            play.showPicker(pause, ThemeAppearance.resolve(rawPrefs).baseFace,
-                    readStringPreference(skip, "follow")) { value ->
-                store.putString(skip, value)
-                notifyPreviewInteraction(skip, value)
-                refreshPlayerEditor()
-            }
-            return
         }
         super.onDisplayPreferenceDialog(preference)
         // Preference dialogs inflate with the static theme colors; once the dialog is up,

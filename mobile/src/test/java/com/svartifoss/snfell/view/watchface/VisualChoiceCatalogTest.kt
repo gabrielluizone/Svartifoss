@@ -21,7 +21,6 @@ class VisualChoiceCatalogTest {
         val ALREADY_VISUAL = setOf(
                 "DescribedListPreference",
                 "ColorTreatmentPreference",
-                "TransportGlyphPreference",
                 "AppIconStylePreference")
     }
 

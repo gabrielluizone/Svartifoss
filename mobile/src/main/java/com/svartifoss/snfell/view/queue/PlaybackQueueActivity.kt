@@ -510,7 +510,8 @@ class PlaybackQueueActivity : LyraActivity() {
     private fun sessionControl(action: PlaybackState.CustomAction, controller: MediaController): Control? {
         val label = action.name?.toString().orEmpty()
         val semantic = inferMediaActionSemantic(label, action.action)
-        val png = MediaNotificationActions.loadRemoteActionIcon(this, controller.packageName, action.icon)
+        val png = MediaNotificationActions.loadRemoteActionIcon(
+                this, controller.packageName, action.icon, semantic)
         val icon = png?.let { decode(it) }?.let { BitmapDrawable(resources, trimmed(it)) } ?: return null
         return Control(label, icon, semantic, primary = false) {
             controller.transportControls.sendCustomAction(action, action.extras)

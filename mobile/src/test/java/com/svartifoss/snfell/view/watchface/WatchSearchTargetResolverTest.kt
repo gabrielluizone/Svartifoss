@@ -111,11 +111,10 @@ class WatchSearchTargetResolverTest {
     @Test
     fun `the tap confirmation is reachable from every face`() {
         for (face in listOf("classic", "expressive", "material", "chat", "note", "artist")) {
-            for (key in listOf("wear_quadrant_tap_flash", "wear_play_icon", "wear_pause_icon")) {
-                val target = resolve(key = key, strings = mapOf("wear_screen_face" to face))
-                assertEquals(key, target.key)
-                assertFalse("$face must not be redirected away from $key", target.redirected)
-            }
+            val key = "wear_quadrant_tap_flash"
+            val target = resolve(key = key, strings = mapOf("wear_screen_face" to face))
+            assertEquals(key, target.key)
+            assertFalse("$face must not be redirected away from $key", target.redirected)
         }
     }
 

@@ -65,8 +65,6 @@ internal enum class PlayerControl {
     SCREEN_THEME,
     CENTER_TOUCH_SIZE,
     TRANSPORT_STYLE,
-    PLAY_ICON,
-    PAUSE_ICON,
     SOURCE_ICON,
     PLAYER_CONTROLS,
     QUADRANT_FLASH,
@@ -403,17 +401,6 @@ internal object PlayerEditorModel {
                     MiscPreferences.WEAR_QUADRANT_TAP_FLASH,
                     PlayerSlot.CONTROLS,
                     PlayerControl.QUADRANT_FLASH),
-            choice(
-                    MiscPreferences.WEAR_PLAY_ICON,
-                    PlayerSlot.CONTROLS,
-                    PlayerControl.PLAY_ICON,
-                    R.string.setting_wear_transport_icon_description),
-            // No description of its own: the line above already explains both rows, and the same
-            // sentence twice in a row reads as a mistake.
-            choice(
-                    MiscPreferences.WEAR_PAUSE_ICON,
-                    PlayerSlot.CONTROLS,
-                    PlayerControl.PAUSE_ICON),
 
             toggle(
                     MiscPreferences.ALWAYS_SHOW_TIME,
@@ -535,11 +522,7 @@ internal object PlayerEditorModel {
         PlayerControl.CENTER_TOUCH_SIZE -> face != "depth"
         PlayerControl.TRANSPORT_STYLE -> face in TransportRow.faces
         PlayerControl.SCREEN_THEME -> face in CONTROL_STYLE_FACES
-        // QUADRANT_FLASH, PLAY_ICON and PAUSE_ICON are deliberately absent: the answer to a tap is
-        // drawn by the host above every face, and in the middle it is the play or pause mark, so
-        // all three apply everywhere. The first was once Classic-only here while search and the
-        // legacy row had already moved on, which hid the row on the Player page while search still
-        // found it.
+        // QUADRANT_FLASH applies everywhere because the host draws tap feedback above every face.
         PlayerControl.TITLE_CENTERED -> face in TITLE_CENTERED_FACES
         PlayerControl.TEXT_BLOCK_ALIGN -> face in TEXT_BLOCK_ALIGN_FACES
         PlayerControl.TEXT_BLOCK_POSITION -> face in TEXT_BLOCK_POSITION_FACES

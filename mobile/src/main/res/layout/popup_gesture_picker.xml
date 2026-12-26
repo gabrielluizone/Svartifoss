@@ -126,42 +126,6 @@
 
             </LinearLayout>
 
-            <!-- Center Google Sans by the visible letters. The checkbox owns the entire
-                 touch target and provides a single accessible label and checked state. -->
-            <FrameLayout
-                android:id="@+id/player_icons_row"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginHorizontal="16dp"
-                android:layout_marginBottom="4dp"
-                android:minHeight="48dp"
-                android:visibility="gone"
-                tools:visibility="visible">
-
-                <com.svartifoss.snfell.view.CenteredLabel
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_gravity="center_vertical"
-                    android:layout_marginStart="38dp"
-                    android:layout_marginVertical="8dp"
-                    android:fontFamily="@font/google_sans"
-                    android:importantForAccessibility="no"
-                    android:includeFontPadding="false"
-                    android:text="@string/player_controls_icons"
-                    android:textColor="@color/lyra_on_surface"
-                    android:textSize="14sp" />
-
-                <androidx.appcompat.widget.AppCompatCheckBox
-                    android:id="@+id/player_icons"
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:background="?selectableItemBackground"
-                    android:contentDescription="@string/player_controls_icons"
-                    android:gravity="start|center_vertical"
-                    android:saveEnabled="false" />
-
-            </FrameLayout>
-
             <View
                 android:id="@+id/player_controls_rule"
                 android:layout_width="match_parent"

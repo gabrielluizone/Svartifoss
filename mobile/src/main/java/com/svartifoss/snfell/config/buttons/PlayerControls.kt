@@ -31,7 +31,7 @@ object PlayerControls {
         else -> null
     }
 
-    /** Any button can hold previous and next, so the switch is not only for those that have an
+    /** Any button can hold playback actions, so the switch is not only for those that have an
      *  [own] action. [presses] are in the order of the gestures, here and below. */
     fun isOffered(own: String?, presses: List<Press>): Boolean =
             own != null || leftToApp(own, presses).isNotEmpty()
@@ -40,10 +40,9 @@ object PlayerControls {
             leftToApp(own, presses).let { it.isNotEmpty() && it.all(Press::followsPlayer) }
 
     fun usesPlayerIcons(own: String?, presses: List<Press>): Boolean =
-            isOn(own, presses) && leftToApp(own, presses).all(Press::usePlayerIcon)
+            leftToApp(own, presses).let { it.isNotEmpty() && it.all(Press::usePlayerIcon) }
 
     fun withPlayerIcons(own: String?, presses: List<Press>, checked: Boolean): List<Press> {
-        if (!isOn(own, presses)) return presses
         return presses.mapIndexed { gesture, press ->
             if (isLeftToApp(own, gesture, press)) {
                 press.copy(actionKey = press.actionKey ?: own, usePlayerIcon = checked)
@@ -72,14 +71,15 @@ object PlayerControls {
             presses.filterIndexed { gesture, press -> isLeftToApp(own, gesture, press) }
 
     private fun isLeftToApp(own: String?, gesture: Int, press: Press): Boolean =
-            press.actionKey in TRACK_ACTIONS || own != null && gesture == GESTURE_SINGLE_TAP &&
-                    (press.actionKey == null ||
-                            own == StandardActions.ACTION_PLAY_PAUSE && press.actionKey in PLAY_ACTIONS)
+            press.actionKey in TRACK_ACTIONS || gesture == GESTURE_SINGLE_TAP &&
+                    (isPlayAction(press.actionKey) || own != null && press.actionKey == null)
 
     private val TRACK_ACTIONS =
             setOf(StandardActions.ACTION_SKIP_TO_PREV, StandardActions.ACTION_SKIP_TO_NEXT)
 
-    /** The centre comes with a pause while music plays and a play while it does not. */
+    /** A play control can be assigned to any zone. Only the center has an implicit toggle. */
+    fun isPlayAction(key: String?): Boolean = key in PLAY_ACTIONS
+
     private val PLAY_ACTIONS = setOf(StandardActions.ACTION_PLAY_PAUSE, StandardActions.ACTION_PLAY,
             StandardActions.ACTION_PAUSE)
 }

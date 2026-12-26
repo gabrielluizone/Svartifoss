@@ -11,7 +11,7 @@ package com.svartifoss.snfell.view.watchface
  *
  * Only plain `ListPreference` rows belong here, pinned by `VisualChoiceCatalogTest`. Pickers that
  * already show what they offer keep their own dialogs: `DescribedListPreference` (a sentence per
- * entry), `ColorTreatmentPreference` (swatches), `TransportGlyphPreference` (the glyphs),
+ * entry), `ColorTreatmentPreference` (swatches),
  * `AppIconStylePreference` (the icons), and the cover-shape pickers, whose dialog starts with
  * "Hidden".
  */

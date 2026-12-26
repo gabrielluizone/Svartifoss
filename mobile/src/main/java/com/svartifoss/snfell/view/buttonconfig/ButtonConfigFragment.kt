@@ -34,6 +34,7 @@ import com.svartifoss.snfell.common.PinchMode
 import com.matejdro.wearutils.preferences.definition.Preferences
 import com.svartifoss.snfell.common.ScreenButtons
 import com.svartifoss.snfell.common.ScreenQuadrant
+import com.svartifoss.snfell.common.ThemeAppearance
 import com.svartifoss.snfell.common.SwipeGesture
 import com.svartifoss.snfell.common.actions.StandardIcons
 import com.svartifoss.snfell.common.buttonconfig.ButtonInfo
@@ -44,6 +45,7 @@ import com.svartifoss.snfell.common.view.FourWayTouchLayout
 import com.svartifoss.snfell.config.CustomIconStorage
 import com.svartifoss.snfell.config.WatchInfoWithIcons
 import com.svartifoss.snfell.config.buttons.ButtonConfig
+import com.svartifoss.snfell.view.settings.FaceScopedPreferenceDataStore
 import com.svartifoss.snfell.config.buttons.SharedControls
 import com.svartifoss.snfell.view.mainactivity.MainActivity
 import com.svartifoss.snfell.view.watchface.QuickPanelEditorActivity
@@ -86,10 +88,12 @@ class ButtonConfigFragment : Fragment(), FourWayTouchLayout.UserActionListener {
         if (shared) controls.share(fromPlaying = setsPlaybackActions) else controls.separate()
     }
 
+    internal val playerIcons get() = (requireParentFragment() as ControlsFragment).playerIcons
+
     internal fun refreshAssignments() = viewModel.refresh()
 
     private lateinit var binding: FragmentButtonConfigBinding
-    private val viewModel: ButtonConfigViewModel by viewModels { viewModelFactory }
+    internal val viewModel: ButtonConfigViewModel by viewModels { viewModelFactory }
 
     @Inject
     lateinit var viewModelFactory: InjectableViewModelFactory<ButtonConfigViewModel>
@@ -107,6 +111,11 @@ class ButtonConfigFragment : Fragment(), FourWayTouchLayout.UserActionListener {
 
     override fun onResume() {
         super.onResume()
+        if ((parentFragment as? ControlsFragment)?.consumeIconRequest() == true) {
+            binding.playbackIcons.root.post { if (isResumed) openPlaybackIcons() }
+        }
+        // The other tab may have changed the active theme's playback drawings.
+        currentButtonConfig?.let(::updateWatchPreview)
         updateHandGestureHint()
         // The accent can change while this screen is away.
         binding.handGesturesBeta.styleAsBetaBadge()
@@ -150,6 +159,9 @@ class ButtonConfigFragment : Fragment(), FourWayTouchLayout.UserActionListener {
 
         viewModel.watchInfoProvider.observe(viewLifecycleOwner, watchInfoObserver)
         viewModel.buttonConfig.observe(viewLifecycleOwner, buttonsConfigObserver)
+        playerIcons.observe(viewLifecycleOwner) {
+            currentButtonConfig?.let(::updateWatchPreview)
+        }
     }
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
@@ -164,6 +176,7 @@ class ButtonConfigFragment : Fragment(), FourWayTouchLayout.UserActionListener {
         setupTouchZone(binding.iconLeft, ScreenQuadrant.LEFT, R.string.touch_zone_left)
         setupTouchZone(binding.iconRight, ScreenQuadrant.RIGHT, R.string.touch_zone_right)
         setupCenterButton()
+        binding.playbackIcons.root.setOnClickListener { openPlaybackIcons() }
         setupSwipeGestureRows()
         setupScreenButtonRows()
         // Last, matching the screen: the hand gesture is the one input here that not every watch
@@ -213,6 +226,25 @@ class ButtonConfigFragment : Fragment(), FourWayTouchLayout.UserActionListener {
         link.imageTintList = ContextCompat.getColorStateList(requireContext(),
                 if (shared) R.color.lyra_accent else R.color.lyra_text_secondary)
         (activity as? MainActivity)?.applyAccentToView(link)
+    }
+
+    /** A track action may also be assigned to a shortcut or a watch key. Reuse the labels
+     *  already shown on this page so its icon can be configured beside the playback buttons. */
+    internal fun otherControls(): Map<ButtonInfo, String> = buildMap {
+        fun add(code: Int, name: String) { put(ButtonInfo(false, code, GESTURE_SINGLE_TAP), name) }
+        add(ScreenQuadrant.TOP, getString(R.string.touch_zone_top))
+        add(ScreenQuadrant.BOTTOM, getString(R.string.touch_zone_bottom))
+        swipeGestureRows.forEach { (code, tile) -> add(code, tile.accessibilityLabel) }
+        screenButtonRows.forEach { (code, tile) -> add(code, tile.accessibilityLabel) }
+        doublePinchTile?.let { add(DoublePinchGesture.DOUBLE_PINCH, it.accessibilityLabel) }
+        armGestureTile?.let { add(ArmGesture.BUTTON_CODE, it.accessibilityLabel) }
+        physicalButtonRows.forEach { (code, row) ->
+            put(ButtonInfo(true, code, GESTURE_SINGLE_TAP), row.title)
+        }
+    }
+
+    private fun openPlaybackIcons() {
+        PlaybackIconsDialog().show(childFragmentManager, "playback_icons")
     }
 
     private fun setupCenterButton() {
@@ -479,20 +511,7 @@ class ButtonConfigFragment : Fragment(), FourWayTouchLayout.UserActionListener {
         }
         currentButtonConfig = it
 
-        val topAction = it.getScreenAction(ButtonInfo(false, ScreenQuadrant.TOP, GESTURE_SINGLE_TAP))
-        setTouchZoneIcon(binding.iconTop, R.string.touch_zone_top, topAction)
-
-        val bottomAction = it.getScreenAction(ButtonInfo(false, ScreenQuadrant.BOTTOM, GESTURE_SINGLE_TAP))
-        setTouchZoneIcon(binding.iconBottom, R.string.touch_zone_bottom, bottomAction)
-
-        val rightAction = it.getScreenAction(ButtonInfo(false, ScreenQuadrant.RIGHT, GESTURE_SINGLE_TAP))
-        setTouchZoneIcon(binding.iconRight, R.string.touch_zone_right, rightAction)
-
-        val leftAction = it.getScreenAction(ButtonInfo(false, ScreenQuadrant.LEFT, GESTURE_SINGLE_TAP))
-        setTouchZoneIcon(binding.iconLeft, R.string.touch_zone_left, leftAction)
-
-        val centerAction = it.getScreenAction(ButtonInfo(false, CenterButton.TAP, GESTURE_SINGLE_TAP))
-        setCenterButtonIcon(binding.iconCenter, centerAction)
+        updateWatchPreview(it)
 
         for ((code, tile) in swipeGestureRows) {
             val action = it.getScreenAction(ButtonInfo(false, code, GESTURE_SINGLE_TAP))
@@ -552,55 +571,21 @@ class ButtonConfigFragment : Fragment(), FourWayTouchLayout.UserActionListener {
     private fun formatAssignment(label: Int, action: PhoneAction?): String =
             "${getString(label)}: ${action?.title ?: getString(R.string.no_action)}"
 
-    private fun setIcon(imageView: ImageView, phoneAction: PhoneAction?) {
-        if (phoneAction == null) {
-            imageView.setImageResource(R.drawable.ic_plus)
-            imageView.setColorFilter(Color.WHITE)
-            imageView.alpha = 0.55f
-            return
+    private fun updateWatchPreview(config: ButtonConfig) {
+        val prefs = PreferenceManager.getDefaultSharedPreferences(requireContext())
+        val glyphs = PlaybackGlyphs(ThemeAppearance.resolve(prefs).baseFace, FaceScopedPreferenceDataStore(prefs))
+        fun showZone(view: ImageView, code: Int, label: Int) {
+            val action = config.getScreenAction(ButtonInfo(false, code, GESTURE_SINGLE_TAP))
+            glyphs.show(view, code, action, setsPlaybackActions, playerIcons.value, customIconStorage, Color.WHITE)
+            val fallback = if (code == CenterButton.TAP) R.string.action_play_pause else R.string.no_action
+            view.contentDescription = getString(R.string.touch_zone_action,
+                    getString(label), action?.title ?: getString(fallback))
         }
-
-        // The watch face preview is always dark, so template icons are forced white to stay
-        // legible. This includes persistent notification glyphs and built-in icons saved as PNGs,
-        // which are bitmaps even though they are still meant to be tinted.
-        val icon = customIconStorage.shown(phoneAction)
-        imageView.clearColorFilter()
-        if (phoneAction.iconTintable) {
-            imageView.setColorFilter(Color.WHITE)
-        }
-        imageView.setImageDrawable(icon)
-        imageView.alpha = 1f
-    }
-
-    private fun setTouchZoneIcon(imageView: ImageView, label: Int, phoneAction: PhoneAction?) {
-        setIcon(imageView, phoneAction)
-        imageView.contentDescription = getString(
-            R.string.touch_zone_action,
-            getString(label),
-            phoneAction?.title ?: getString(R.string.no_action)
-        )
-    }
-
-    /** Unlike the four quadrants, an unconfigured center button isn't a no-op - it toggles
-     *  play/pause - so its placeholder is that real default icon/label instead of the muted "+"
-     *  [setTouchZoneIcon] shows for a quadrant that truly does nothing yet. */
-    private fun setCenterButtonIcon(imageView: ImageView, phoneAction: PhoneAction?) {
-        if (phoneAction == null) {
-            val icon = ContextCompat.getDrawable(requireContext(), com.svartifoss.snfell.common.R.drawable.action_play_pause)
-                ?.mutate()
-            icon?.setTint(Color.WHITE)
-            imageView.clearColorFilter()
-            imageView.setImageDrawable(icon)
-            imageView.alpha = 1f
-        } else {
-            setIcon(imageView, phoneAction)
-        }
-
-        imageView.contentDescription = getString(
-            R.string.touch_zone_action,
-            getString(R.string.touch_zone_center),
-            phoneAction?.title ?: getString(R.string.action_play_pause)
-        )
+        showZone(binding.iconTop, ScreenQuadrant.TOP, R.string.touch_zone_top)
+        showZone(binding.iconBottom, ScreenQuadrant.BOTTOM, R.string.touch_zone_bottom)
+        showZone(binding.iconLeft, ScreenQuadrant.LEFT, R.string.touch_zone_left)
+        showZone(binding.iconCenter, CenterButton.TAP, R.string.touch_zone_center)
+        showZone(binding.iconRight, ScreenQuadrant.RIGHT, R.string.touch_zone_right)
     }
 
     /** Unlike the watch-face preview icons, a swipe/mini-button tile sits on the app's own

@@ -105,6 +105,13 @@ internal fun bestGlyphRender(coverages: List<GlyphCoverage?>): Int {
     return best
 }
 
+/** Fraction of the template's longest edge occupied by the drawing. Track buttons need
+ * more breathing room beside play/pause in both Controls and the watch's transport row. */
+internal fun mediaIconFill(semantic: String): Float = when (semantic) {
+    MediaActionSemantics.PREVIOUS, MediaActionSemantics.NEXT -> .60f
+    else -> .77f
+}
+
 /** Dislike is deliberately not a watch shortcut. It is easy to hit accidentally on a tiny round
  * display and YouTube Music's fourth dislike action used to distort the three-button layout. */
 internal fun <T> discardDislikeActions(actions: List<T>, semanticOf: (T) -> String): List<T> =
@@ -239,7 +246,8 @@ object MediaNotificationActions {
                         val label = action.title?.toString().orEmpty()
                         val semantic = notificationActionSemantic(action, label)
                         val iconPng = rasterizePng(
-                                actionDrawableCandidates(publisherContexts, action))
+                                actionDrawableCandidates(publisherContexts, action),
+                                fill = mediaIconFill(semantic))
                         val identity = mediaActionIdentity(
                                 sourceId = null,
                                 label = label,
@@ -337,7 +345,10 @@ object MediaNotificationActions {
 
     fun remove(notificationKey: String) {
         val changed = synchronized(this) { notifications.remove(notificationKey) != null }
-        if (changed) notifyChanged()
+        if (changed) {
+            notifyChanged()
+            playerRowListeners.forEach { it.invoke() }
+        }
     }
 
     fun clear() {
@@ -346,7 +357,10 @@ object MediaNotificationActions {
             notifications.clear()
             hadEntries
         }
-        if (changed) notifyChanged()
+        if (changed) {
+            notifyChanged()
+            playerRowListeners.forEach { it.invoke() }
+        }
     }
 
     /**
@@ -405,10 +419,12 @@ object MediaNotificationActions {
         val intent = action.actionIntent ?: return@mapNotNull null
         val rendered = compact.firstOrNull { it.notificationActionIndex == index }?.publicAction
         val label = rendered?.label ?: action.title?.toString().orEmpty()
+        val semantic = rendered?.semantic ?: notificationActionSemantic(action, label)
         PlayerNotificationButton(
                 label = label,
-                semantic = rendered?.semantic ?: notificationActionSemantic(action, label),
-                iconPng = rendered?.iconPng ?: rasterizePng(actionDrawableCandidates(contexts, action)),
+                semantic = semantic,
+                iconPng = rendered?.iconPng ?: rasterizePng(
+                        actionDrawableCandidates(contexts, action), fill = mediaIconFill(semantic)),
                 intent = intent)
     }
 
@@ -549,13 +565,16 @@ object MediaNotificationActions {
     fun loadRemoteActionIcon(
             context: Context,
             packageName: String,
-            resourceId: Int
+            resourceId: Int,
+            semantic: String
     ): ByteArray? {
         if (resourceId == 0) return null
-        val key = "$packageName/$resourceId/${packageUpdateStamp(context, packageName)}"
+        val fill = mediaIconFill(semantic)
+        val key = "$packageName/$resourceId/${packageUpdateStamp(context, packageName)}/$fill"
         return customActionIcons.getOrRender(key) {
             rasterizePng(
-                    remoteResourceCandidates(publisherContexts(context, packageName), resourceId))
+                    remoteResourceCandidates(publisherContexts(context, packageName), resourceId),
+                    fill = fill)
         }
     }
 
@@ -825,7 +844,8 @@ object MediaNotificationActions {
      */
     private fun rasterizePng(
             candidates: List<Drawable>,
-            sizePx: Int = ICON_SIZE_PX
+            sizePx: Int = ICON_SIZE_PX,
+            fill: Float = mediaIconFill(MediaActionSemantics.UNKNOWN)
     ): ByteArray? {
         if (candidates.isEmpty()) return null
         val renders = candidates.map { renderTemplate(it, sizePx) }
@@ -842,7 +862,7 @@ object MediaNotificationActions {
         val source = renders[chosen] ?: return null
         val extent = extents[chosen] ?: return null
         return try {
-            val normalized = normalizeTemplateBitmap(source, extent.bounds, sizePx)
+            val normalized = normalizeTemplateBitmap(source, extent.bounds, sizePx, fill)
             ByteArrayOutputStream().use { output ->
                 normalized.compress(Bitmap.CompressFormat.PNG, 100, output)
                 output.toByteArray()
@@ -950,10 +970,10 @@ object MediaNotificationActions {
     /** Crops transparent/intrinsic padding and places the visible glyph on a common optical
      * canvas. Players ship wildly different vector viewBoxes: without this pass Spotify looked
      * tiny, while YouTube Music's asymmetric padding pushed glyphs off-centre. */
-    private fun normalizeTemplateBitmap(source: Bitmap, visible: Rect, sizePx: Int): Bitmap {
+    private fun normalizeTemplateBitmap(source: Bitmap, visible: Rect, sizePx: Int, fill: Float): Bitmap {
         val visibleWidth = visible.width()
         val visibleHeight = visible.height()
-        val target = sizePx * .77f
+        val target = sizePx * fill
         val scale = minOf(target / visibleWidth, target / visibleHeight)
         val width = visibleWidth * scale
         val height = visibleHeight * scale

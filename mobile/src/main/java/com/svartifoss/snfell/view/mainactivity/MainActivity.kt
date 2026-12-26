@@ -380,7 +380,8 @@ class MainActivity : WearCompanionPhoneActivity(),
                 }
                 R.id.controls -> {
                     updateActivityTitle(getString(R.string.controls_header))
-                    swapFragment(ControlsFragment())
+                    val target = consumeSearchTarget(SettingsSearchActivity.TAB_CONTROLS)
+                    swapFragment(ControlsFragment.newInstance(openIcons = target != null))
                 }
                 R.id.actions_menu -> {
                     updateActivityTitle(getString(R.string.nav_actions))
@@ -489,8 +490,7 @@ class MainActivity : WearCompanionPhoneActivity(),
 
     /** The active phone media session, for fragments that want live now-playing data (the
      *  Watch tab's preview shows the actual current track/art through this). */
-    fun activeMediaSession(): androidx.lifecycle.LiveData<com.matejdro.wearutils.lifecycle.Resource<MediaController>> =
-            viewmodel.activeMediaSessionProvider
+    fun activeMediaSession() = viewmodel.activeMediaSessionProvider
 
     /** The exact display profile reported by the connected watch. The Watch preview uses it to
      *  reproduce round/square geometry and the real dp canvas instead of assuming every device
@@ -1546,12 +1546,14 @@ class MainActivity : WearCompanionPhoneActivity(),
         pendingSearchTarget = Triple(tab, section, key)
 
         val targetItem = when (tab) {
+            SettingsSearchActivity.TAB_CONTROLS -> R.id.controls
             SettingsSearchActivity.TAB_WATCH_FACE -> R.id.watch_face
             else -> R.id.settings
         }
         if (binding.bottomNav.selectedItemId == targetItem) {
             val target = consumeSearchTarget(tab)
             swapFragment(when (tab) {
+                SettingsSearchActivity.TAB_CONTROLS -> ControlsFragment.newInstance(openIcons = true)
                 SettingsSearchActivity.TAB_WATCH_FACE ->
                     WatchFaceFragment.newInstance(target?.first, target?.second)
                 else -> SettingsHomeFragment.newInstance(target?.first, target?.second)

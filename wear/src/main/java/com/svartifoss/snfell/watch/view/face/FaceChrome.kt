@@ -3005,8 +3005,9 @@ internal fun PlayPauseIcon(
         /** For a face that nudges the triangle off-centre to balance its own control. */
         playOffsetX: Dp = 0.dp
 ) {
-    state.centerPlayerIcon?.let {
-        Image(bitmap = it, contentDescription = null, colorFilter = ColorFilter.tint(tint),
+    state.centerIconOverride?.let {
+        Image(bitmap = it, contentDescription = null,
+                colorFilter = if (state.centerIconTintable) ColorFilter.tint(tint) else null,
                 modifier = modifier.size(if (state.playing) pauseSize else size))
         return
     }

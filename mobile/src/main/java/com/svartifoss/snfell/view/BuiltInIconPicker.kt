@@ -23,6 +23,10 @@ import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.svartifoss.snfell.R
 import com.matejdro.wearutils.miscutils.BitmapUtils
+import com.svartifoss.snfell.common.SkipGlyphs
+import com.svartifoss.snfell.common.TransportGlyph
+import com.svartifoss.snfell.common.TransportGlyphs
+import com.svartifoss.snfell.common.TransportMark
 import com.svartifoss.snfell.music.StreamingShortcutRoutes
 import java.text.Normalizer
 import java.util.concurrent.Executors
@@ -41,10 +45,26 @@ import timber.log.Timber
  */
 object BuiltInIconPicker {
 
+    /** Same drawings and ordering as Playback icons. Each direction is also available
+     *  independently, including when an action is assigned to a different touch zone. */
+    private val playbackIcons = buildMap {
+        for (mark in TransportMark.entries) {
+            val label = if (mark == TransportMark.PLAY) R.string.action_play else R.string.action_pause
+            TransportGlyph.entries.forEach { put(TransportGlyphs.drawable(mark, it), label to it.preferenceValue) }
+        }
+        for (next in listOf(false, true)) {
+            val label = if (next) R.string.action_skip_next else R.string.action_skip_prev
+            SkipGlyphs.choices.filterNot { it == TransportGlyphs.FOLLOW }.forEach {
+                put(SkipGlyphs.drawable(it, next), label to it)
+            }
+        }
+    }
+
     internal val BUILT_IN_ICONS = intArrayOf(
             // The app's own mark, offered first - "use Svartifoss's icon" is one tap away rather
             // than being buried in a list of transport glyphs it has nothing to do with.
             R.drawable.ic_app_brand,
+            *playbackIcons.keys.toIntArray(),
 
             com.svartifoss.snfell.common.R.drawable.action_play,
             com.svartifoss.snfell.common.R.drawable.action_pause,
@@ -326,7 +346,17 @@ object BuiltInIconPicker {
         val showArchived = PreferenceManager.getDefaultSharedPreferences(activity)
                 .getBoolean("dev_show_archived", false)
         val available = if (showArchived) BUILT_IN_ICONS + ARCHIVED_ICONS else BUILT_IN_ICONS
-        val builtIn = available.map { resId -> ResourceIconEntry(resId, iconLabel(activity, resId)) }
+        val names = activity.resources.getStringArray(R.array.wear_transport_icon_entries)
+        val builtIn = available.map { resId ->
+            val glyph = playbackIcons[resId]
+            if (glyph == null) ResourceIconEntry(resId, iconLabel(activity, resId))
+            else {
+                val (action, choice) = glyph
+                val style = names[TransportGlyphs.CHOICES.indexOf(choice)]
+                val label = activity.getString(action) + " " + choice.uppercase()
+                ResourceIconEntry(resId, label, activity.getString(R.string.setting_playback_icons) + " " + style)
+            }
+        }
         // The installed streaming apps are not here yet, and the dialog does not wait for them:
         // finding them takes a second or more (see StreamingAppCatalog), and it used to be done
         // right here, so the picker froze before it appeared. They are appended when they arrive.
@@ -503,16 +533,18 @@ object BuiltInIconPicker {
     private sealed class IconEntry(
             val label: String,
             /** Launcher icons carry their own colours; packaged Material glyphs are templates. */
-            val tintable: Boolean
+            val tintable: Boolean,
+            private val keywords: String = ""
     ) {
         /** What a search is matched against, normalised once instead of on every keystroke. */
-        val searchKey: String by lazy(LazyThreadSafetyMode.NONE) { normalizeForSearch(label) }
+        val searchKey: String by lazy(LazyThreadSafetyMode.NONE) { normalizeForSearch("$label $keywords") }
 
         abstract fun drawable(context: android.content.Context): android.graphics.drawable.Drawable?
         abstract fun uri(context: android.content.Context): Uri
     }
 
-    private class ResourceIconEntry(val resId: Int, label: String) : IconEntry(label, tintable = true) {
+    private class ResourceIconEntry(val resId: Int, label: String, keywords: String = "") :
+            IconEntry(label, tintable = true, keywords = keywords) {
         override fun drawable(context: android.content.Context) =
                 AppCompatResources.getDrawable(context, resId)
 

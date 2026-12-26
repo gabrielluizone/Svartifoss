@@ -32,6 +32,12 @@ import com.svartifoss.snfell.view.mainactivity.MainActivity
  */
 class ControlsFragment : Fragment(), ActivityResultReceiver {
     companion object {
+        private const val OPEN_ICONS = "openPlaybackIcons"
+
+        fun newInstance(openIcons: Boolean) = ControlsFragment().apply {
+            arguments = Bundle().apply { putBoolean(OPEN_ICONS, openIcons) }
+        }
+
         private const val STATE_SELECTED_MODE = "selectedControlMode"
         private const val MODE_PLAYING = 0
         private const val MODE_STOPPED = 1
@@ -43,6 +49,10 @@ class ControlsFragment : Fragment(), ActivityResultReceiver {
 
     private var _binding: FragmentControlsBinding? = null
     private val binding get() = _binding!!
+    internal val playerIcons by lazy {
+        PreviewIconSource((requireActivity() as MainActivity).activeMediaSession(),
+                androidx.preference.PreferenceManager.getDefaultSharedPreferences(requireContext()))
+    }
     private var selectedMode = MODE_PLAYING
     private lateinit var pages: Pages
     private var tabsMediator: TabLayoutMediator? = null
@@ -92,6 +102,13 @@ class ControlsFragment : Fragment(), ActivityResultReceiver {
 
         override fun createFragment(position: Int): Fragment =
             ButtonConfigFragment.newInstance(position == MODE_PLAYING)
+    }
+
+    /** Only the resumed page of the pager consumes a search hit. */
+    internal fun consumeIconRequest(): Boolean {
+        if (arguments?.getBoolean(OPEN_ICONS) != true) return false
+        arguments?.remove(OPEN_ICONS)
+        return true
     }
 
     private fun openPages() = childFragmentManager.fragments.filterIsInstance<ButtonConfigFragment>()

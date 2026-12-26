@@ -73,12 +73,13 @@ class WatchActionConfigProvider(
                 ?: configMap.get(buttonInfo.getLegacyButtonInfo())
                 ?: return null
         if (action.key == StandardActions.ACTION_LIKE) return action.asLike(context, like)
-        if (!action.followsPlayer) return action
-        val resolved = jumpInstead(action.key) ?: action
-        if (!action.usePlayerIcon) return resolved
+        val jump = trackButtonJump?.secondsFor(action.key)
+        val resolved = if (action.followsPlayer) jumpInstead(action.key) ?: action else action
+        // Do not put a seek arrow on a button that the user kept as a track change.
+        if (!action.usePlayerIcon || (!action.followsPlayer && jump != null)) return resolved
         val bitmap = playerIcons[action.key] ?: return resolved
         return resolved.copy(icon = BitmapDrawable(context.resources, bitmap), iconTintable = true,
-                showsPlayerIcon = true)
+                overridesGlyph = true)
     }
 
     /**
@@ -171,7 +172,8 @@ class WatchActionConfigProvider(
                         ButtonAction(key, icon, title, iconTintable, remoteUri,
                                 seekOffsetMs = seekOffsetMs,
                                 followsPlayer = action.followsPlayer,
-                                usePlayerIcon = action.usePlayerIcon)
+                                usePlayerIcon = action.usePlayerIcon,
+                                overridesGlyph = !usesLocalTemplate)
                 )
             }
 

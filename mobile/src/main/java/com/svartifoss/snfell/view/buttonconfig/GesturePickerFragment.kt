@@ -1,11 +1,8 @@
 package com.svartifoss.snfell.view.buttonconfig
 
 import android.content.res.ColorStateList
-import android.Manifest
 import android.app.Activity
-import android.content.ActivityNotFoundException
 import android.content.Intent
-import android.content.pm.PackageManager
 import android.graphics.PorterDuff
 import android.graphics.Rect
 import android.os.Bundle
@@ -56,7 +53,6 @@ import com.svartifoss.snfell.di.LocalActivityConfig
 import com.svartifoss.snfell.view.ActivityResultReceiver
 import com.svartifoss.snfell.view.actionconfigs.ActionConfigFragment
 import com.svartifoss.snfell.view.watchface.bindEditorSwitch
-import com.matejdro.wearutils.miscutils.BitmapUtils
 import dagger.android.support.AndroidSupportInjection
 import javax.inject.Inject
 
@@ -74,7 +70,6 @@ class GesturePickerFragment : DialogFragment() {
         private const val REQUEST_CODE_PICK_ACTION = 5891
         private const val REQUEST_CODE_PICK_ACTION_TO = REQUEST_CODE_PICK_ACTION + NUM_BUTTON_GESTURES
 
-        private const val REQUEST_CODE_PICK_ICON = 5991
 
         /**
          * [note] explains an input whose behaviour its name cannot carry, shown above the
@@ -324,22 +319,13 @@ class GesturePickerFragment : DialogFragment() {
         binding.playerControls.isVisible = offered
         binding.playerControlsRule.isVisible = offered
         val on = PlayerControls.isOn(ownAction, presses)
-        val useIcons = PlayerControls.usesPlayerIcons(ownAction, presses)
         binding.singlePress.root.apply {
             isEnabled = !on
             alpha = if (on) 0.38f else 1f
         }
         binding.singlePressConfigFragment.isVisible = !on
-        binding.customizeIcon.isVisible = !baseButtonInfo.physicalButton && !useIcons
-        binding.playerIconsRow.isVisible = on
-        binding.playerIcons.apply {
-            setOnCheckedChangeListener(null)
-            isChecked = useIcons
-            setOnCheckedChangeListener { _, checked ->
-                applyPresses(PlayerControls.withPlayerIcons(ownAction, presses, checked))
-                showPlayerControls()
-            }
-        }
+        // A shortcut into the same picker for every touch zone, even with a locked single press.
+        binding.customizeIcon.isVisible = !baseButtonInfo.physicalButton
         if (!offered) return
 
         val governed = PlayerControls.actionsOf(ownAction, presses)
@@ -497,55 +483,26 @@ class GesturePickerFragment : DialogFragment() {
                 requireActivity(),
                 accent,
                 onIconPicked = { uri, bitmap -> applyPickedIcon(uri, bitmap) },
-                onGalleryRequested = { startGalleryIconSelection() }
+                onGalleryRequested = gallery::open
         )
     }
 
     /** On a copy, as every change here: the button keeps its icon if the window is not saved. */
     private fun applyPickedIcon(iconUri: android.net.Uri, bitmap: android.graphics.Bitmap) {
-        val action = displayedAction(GESTURE_SINGLE_TAP)?.let(::copyOf) ?: NullAction(requireContext())
+        // A manual drawing takes precedence without changing what the button does.
+        val before = presses()
+        if (PlayerControls.usesPlayerIcons(ownAction, before)) {
+            applyPresses(PlayerControls.withPlayerIcons(ownAction, before, false))
+        }
+        val action = displayedAction(GESTURE_SINGLE_TAP)?.let(::copyOf)
+                ?: ownAction?.let(::newAction) ?: NullAction(requireContext())
+        action.usePlayerIcon = false
         action.customIconUri = iconUri
         customIconStorage.setIcon(iconUri, bitmap)
         changeTo(GESTURE_SINGLE_TAP, action)
     }
 
-    private fun startGalleryIconSelection() {
-        if (ContextCompat.checkSelfPermission(requireActivity(), Manifest.permission.READ_EXTERNAL_STORAGE)
-                != PackageManager.PERMISSION_GRANTED) {
-            requestStoragePermission()
-            return
-        }
-
-        try {
-            var intent = Intent(Intent.ACTION_PICK)
-            intent.type = "image/*"
-
-            intent = Intent.createChooser(intent, getString(R.string.icon_selection_title))
-
-            startActivityForResult(intent, REQUEST_CODE_PICK_ICON)
-        } catch (ignored: ActivityNotFoundException) {
-            AlertDialog.Builder(requireContext())
-                    .setTitle(R.string.icon_selection_title)
-                    .setMessage(R.string.icon_selection_no_icon_pack)
-                    .setPositiveButton(android.R.string.ok, null)
-                    .show()
-                    .applyLyraDialogStyling(accent = lyraRuntimeAccent())
-        }
-    }
-
-    private fun requestStoragePermission() {
-        AlertDialog.Builder(requireContext())
-                .setTitle(R.string.icon_selection_title)
-                .setMessage(R.string.icon_selection_no_storage_permission)
-                .setPositiveButton(android.R.string.ok, null)
-                .setOnDismissListener {
-                    requestPermissions(arrayOf(Manifest.permission.READ_EXTERNAL_STORAGE),
-                            REQUEST_CODE_PICK_ACTION)
-                }
-                .show()
-                .applyLyraDialogStyling(accent = lyraRuntimeAccent())
-
-    }
+    private val gallery = ButtonIconGallery(this, ::applyPickedIcon)
 
     @Deprecated("Deprecated in Java")
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
@@ -568,8 +525,9 @@ class GesturePickerFragment : DialogFragment() {
                     !PlayerControls.isOn(ownAction, presses)) {
                 action?.followsPlayer = false
             } else if (PlayerControls.usesPlayerIcons(ownAction, presses) &&
-                    action != null && actionKeyOf(action) in setOf(
-                            StandardActions.ACTION_SKIP_TO_PREV, StandardActions.ACTION_SKIP_TO_NEXT)) {
+                    action != null && (actionKeyOf(action) in setOf(
+                            StandardActions.ACTION_SKIP_TO_PREV, StandardActions.ACTION_SKIP_TO_NEXT) ||
+                            gesture == GESTURE_SINGLE_TAP && PlayerControls.isPlayAction(actionKeyOf(action)))) {
                 action.usePlayerIcon = true
             }
             if (gesture == GESTURE_SINGLE_TAP) replacedAction = null
@@ -579,21 +537,6 @@ class GesturePickerFragment : DialogFragment() {
             actions[gesture] = action
             updateButton(buttons[gesture], displayedAction(gesture))
             showPlayerControls()
-        } else if (requestCode == REQUEST_CODE_PICK_ICON) {
-            val iconUri = data.data!!
-            val bitmap = BitmapUtils.getBitmap(BitmapUtils.getDrawableFromUri(activity, iconUri)) ?: return
-            applyPickedIcon(iconUri, bitmap)
-        }
-    }
-
-    @Deprecated("Deprecated in Java")
-    override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
-        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
-
-        if (permissions.isNotEmpty() &&
-                permissions[0] == Manifest.permission.READ_EXTERNAL_STORAGE &&
-                grantResults[0] == PackageManager.PERMISSION_GRANTED) {
-            startGalleryIconSelection()
         }
     }
 

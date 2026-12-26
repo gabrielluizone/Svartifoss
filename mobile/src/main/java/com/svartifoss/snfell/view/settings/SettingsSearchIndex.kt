@@ -20,6 +20,10 @@ sealed class SettingsSearchDestination {
     /** The Settings tab; [section] is a `MiscSettingsFragment.SECTION_*`. */
     data class Settings(override val section: String) : SettingsSearchDestination()
 
+    object PlaybackIcons : SettingsSearchDestination() {
+        override val section = "playback_icons"
+    }
+
     /** The Watch face tab; [section] is a `WatchFacePrefsFragment.SECTION_*`. */
     data class WatchFace(override val section: String) : SettingsSearchDestination()
 }
@@ -76,7 +80,15 @@ object SettingsSearchIndex {
             SettingsSearchDestination.Settings(it)
         } + parse(context, values, R.xml.watch_face_settings, SettingsCatalog.WATCH_SECTIONS) {
             SettingsSearchDestination.WatchFace(it)
-        }
+        } + SettingsSearchEntry(
+                key = SettingsSearchDestination.PlaybackIcons.section,
+                title = context.getString(R.string.setting_playback_icons),
+                summary = listOf(R.string.player_controls_icons, R.string.setting_wear_play_icon,
+                        R.string.setting_wear_pause_icon, R.string.action_skip_prev,
+                        R.string.action_skip_next, R.string.change_icon).joinToString(" · ") { context.getString(it) },
+                sectionTitle = sectionTitle(context, SettingsSearchDestination.PlaybackIcons),
+                categoryTitle = context.getString(R.string.on_screen_buttons),
+                destination = SettingsSearchDestination.PlaybackIcons)
     }
 
     private fun parse(
@@ -154,6 +166,7 @@ object SettingsSearchIndex {
     /** Resolves the existing section label in the active locale for result paths and matching. */
     private fun sectionTitle(context: Context, destination: SettingsSearchDestination): String {
         val titleRes = when (destination) {
+            SettingsSearchDestination.PlaybackIcons -> R.string.controls_header
             is SettingsSearchDestination.Settings -> when (destination.section) {
                 MiscSettingsFragment.SECTION_GENERAL -> R.string.settings_section_general
                 MiscSettingsFragment.SECTION_WATCH -> R.string.settings_section_watch

@@ -42,7 +42,7 @@ abstract class PhoneAction : Bundlable {
      */
     var followsPlayer: Boolean = true
 
-    /** Prefer the active player's icon while this assignment follows its controls. */
+    /** Prefer the active player’s artwork independently of whether it decides the action. */
     var usePlayerIcon: Boolean = false
 
     constructor(context: Context) : super() {

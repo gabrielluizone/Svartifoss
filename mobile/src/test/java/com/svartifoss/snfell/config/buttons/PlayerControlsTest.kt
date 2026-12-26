@@ -41,8 +41,9 @@ class PlayerControlsTest {
         assertTrue(PlayerControls.usesPlayerIcons(left, checked))
         assertEquals(before, PlayerControls.withPlayerIcons(left, checked, checked = false))
         val off = PlayerControls.turned(left, checked, on = false)
-        assertFalse(PlayerControls.usesPlayerIcons(left, off))
+        assertTrue(PlayerControls.usesPlayerIcons(left, off))
         assertEquals(off, PlayerControls.withPlayerIcons(left, off, checked = true))
+        assertFalse(PlayerControls.isOn(left, PlayerControls.withPlayerIcons(left, off, checked = false)))
         assertEquals(checked, PlayerControls.turned(left, off, on = true))
     }
 
@@ -90,9 +91,10 @@ class PlayerControlsTest {
                 assertFalse(PlayerControls.isOn(own, presses(key)))
             }
         }
-        // Pausing is what the centre does. A side that pauses was given something of its own.
-        assertTrue(PlayerControls.isOn(centre, presses(ACTION_PAUSE)))
-        assertFalse(PlayerControls.isOn(left, presses(ACTION_PAUSE)))
+        for (own in listOf(centre, left, right, null)) {
+            assertTrue(PlayerControls.isOn(own, presses(ACTION_PAUSE)))
+            assertTrue(PlayerControls.isOn(own, presses(ACTION_PLAY_PAUSE)))
+        }
     }
 
     @Test

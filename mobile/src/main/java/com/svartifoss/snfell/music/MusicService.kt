@@ -414,12 +414,8 @@ class MusicService : LifecycleService(), MessageClient.OnMessageReceivedListener
         val wanted = buildSet {
             for (buttons in listOf(config.getPlayingConfig(), config.getStoppedConfig())) {
                 for ((_, action) in buttons.getAllActions()) {
-                    if (!action.followsPlayer || !action.usePlayerIcon) continue
-                    val key = actionKeyOf(action)
-                    if (key == StandardActions.ACTION_PLAY_PAUSE) {
-                        add(StandardActions.ACTION_PLAY)
-                        add(StandardActions.ACTION_PAUSE)
-                    } else add(key)
+                    if (!action.usePlayerIcon) continue
+                    add(actionKeyOf(action))
                 }
             }
         }
@@ -2285,7 +2281,8 @@ class MusicService : LifecycleService(), MessageClient.OnMessageReceivedListener
                             val iconPng = MediaNotificationActions.loadRemoteActionIcon(
                                     context = this,
                                     packageName = mediaController.packageName,
-                                    resourceId = customAction.icon
+                                    resourceId = customAction.icon,
+                                    semantic = semantic
                             )
                             val builder = MediaAction.newBuilder()
                                     .setId(customActionCommandId(customAction))
@@ -5541,18 +5538,22 @@ class MusicService : LifecycleService(), MessageClient.OnMessageReceivedListener
     ) {
         fun attach(row: List<PlayerButtons.Button>, iconAt: (Int) -> ByteArray?) {
             PlayerButtons.iconActions(row, jump, state.playing).forEachIndexed { index, action ->
-                if (action == null || action !in playerIconActions ||
-                        state.containsPlayerIconKeys(action)) return@forEachIndexed
+                if (action == null) return@forEachIndexed
+                val targets = PlayerButtons.iconTargets(action).filter {
+                    it in playerIconActions && !state.containsPlayerIconKeys(it)
+                }
+                if (targets.isEmpty()) return@forEachIndexed
                 val png = iconAt(index)?.takeIf { it.isNotEmpty() } ?: return@forEachIndexed
                 val key = MediaActionIcons.keyFor(png)
                 assets[key] = png
-                state.putPlayerIconKeys(action, key)
+                targets.forEach { state.putPlayerIconKeys(it, key) }
             }
         }
         attach(notification.map { PlayerButtons.read(it.label) }) { notification[it].iconPng }
         if (state.playerIconKeysCount < playerIconActions.size) {
             attach(custom.map(sessionContent::buttonOf)) {
-                MediaNotificationActions.loadRemoteActionIcon(this, packageName, custom[it].icon)
+                MediaNotificationActions.loadRemoteActionIcon(
+                        this, packageName, custom[it].icon, customActionSemantic(custom[it]))
             }
         }
     }

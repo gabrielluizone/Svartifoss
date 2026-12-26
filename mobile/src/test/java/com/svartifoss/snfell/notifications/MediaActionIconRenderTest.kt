@@ -5,6 +5,18 @@ import org.junit.Test
 
 class MediaActionIconRenderTest {
     @Test
+    fun onlyTrackChangesGetExtraMarginInPlayerTemplates() {
+        for (action in listOf(MediaActionSemantics.PREVIOUS, MediaActionSemantics.NEXT)) {
+            assertEquals(.60f, mediaIconFill(action), 0f)
+        }
+        for (action in listOf(MediaActionSemantics.PLAY, MediaActionSemantics.PAUSE,
+                MediaActionSemantics.SEEK_BACKWARD, MediaActionSemantics.SEEK_FORWARD,
+                MediaActionSemantics.LIKE, MediaActionSemantics.UNKNOWN)) {
+            assertEquals(.77f, mediaIconFill(action), 0f)
+        }
+    }
+
+    @Test
     fun theFirstCandidateWinsWheneverEveryRenderAgrees() {
         // Every loading path drawing the same thing is the ordinary case, and it must resolve to
         // the publisher-themed context this app has always used.

@@ -27,4 +27,7 @@
         <item>outline</item>
         <item>accent_outline</item>
     </string-array>
+    <string name="playback_icons_android" translatable="false">Android</string>
+    <string name="playback_icons_custom">Custom</string>
+    <string name="playback_icons_fallback">If Android has no icon, the watch uses your custom image or the theme.</string>
 </resources>

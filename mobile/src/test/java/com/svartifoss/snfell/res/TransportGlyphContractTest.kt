@@ -1,6 +1,7 @@
 package com.svartifoss.snfell.res
 
-import com.svartifoss.snfell.common.ThemeAppearance
+import com.svartifoss.snfell.common.FaceScopedPreferences
+import com.svartifoss.snfell.common.MiscPreferences
 import com.svartifoss.snfell.common.TransportGlyph
 import com.svartifoss.snfell.common.TransportGlyphs
 import com.svartifoss.snfell.view.watchface.PlayerEditorModel
@@ -16,8 +17,8 @@ import org.w3c.dom.Element
 
 /**
  * Pins the play and pause mark setting, which lives in as many places as any scoped appearance key:
- * the registry, ten drawings, two pickers with their arrays and forty-five translations, the
- * Player page's rows, and the community-theme contract. Each fails quietly when one is missed - a
+ * the registry, ten drawings, the Controls editor with its arrays and forty-five translations,
+ * and the community-theme contract. Each fails quietly when one is missed - a
  * picker value with no drawing renders nothing, a locale without the strings falls back to English,
  * a theme carrying a key the asset has not heard of is refused at submission - so each is checked
  * against the registry rather than hoped for.
@@ -82,22 +83,12 @@ class TransportGlyphContractTest {
     // ---- the pickers ----
 
     @Test
-    fun theArraysAreTheRegistryInOrderAndBothRowsUseThem() {
+    fun theStyleArraysMatchTheRegistryInOrder() {
         val file = "mobile/src/main/res/values/transport_icon_options.xml"
         assertEquals(TransportGlyphs.CHOICES, items(file, "wear_transport_icon_values"))
         assertEquals(
                 listOf("follow", "a", "b", "c", "d", "e").map { "@string/transport_icon_$it" },
                 items(file, "wear_transport_icon_entries"))
-
-        val settings = xml("mobile/src/main/res/xml/watch_face_settings.xml")
-                .all("com.svartifoss.snfell.view.settings.TransportGlyphPreference")
-                .associateBy { it.getAttribute("android:key") }
-        assertEquals(keys.toSet(), settings.keys)
-        settings.values.forEach {
-            assertEquals("follow", it.getAttribute("android:defaultValue"))
-            assertEquals("@array/wear_transport_icon_entries", it.getAttribute("android:entries"))
-            assertEquals("@array/wear_transport_icon_values", it.getAttribute("android:entryValues"))
-        }
     }
 
     @Test
@@ -121,14 +112,25 @@ class TransportGlyphContractTest {
 
     // ---- where they apply ----
 
-    /** Every face shows them: a tap in the middle is answered with one, whatever the face draws. */
     @Test
-    fun theRowsAreOfferedOnEveryFace() {
-        val specs = PlayerEditorModel.specs.filter { it.key in keys }
-        assertEquals(keys.toSet(), specs.map { it.key }.toSet())
-        assertTrue(specs.all { it.slot == com.svartifoss.snfell.view.watchface.PlayerSlot.CONTROLS })
-        ThemeAppearance.ALLOWED_BASE_FACES.forEach { face ->
-            assertTrue(face, specs.all { PlayerEditorModel.appliesToFace(it.control, face) })
+    fun controlsOwnsTheEditorAndTheStylesRemainFaceScoped() {
+        val settings = text("mobile/src/main/res/xml/watch_face_settings.xml")
+        for (folder in listOf("layout", "layout-land")) {
+            val controls = text("mobile/src/main/res/$folder/fragment_button_config.xml")
+            assertTrue(controls.contains("@layout/playback_icons_link"))
+        }
+        val gesture = text("mobile/src/main/res/layout/popup_gesture_picker.xml")
+        assertTrue("player_controls_icons" !in gesture)
+        assertTrue(text("mobile/src/main/res/layout/playback_icons_link.xml")
+                .contains("@string/setting_playback_icons"))
+        val icons = listOf(MiscPreferences.WEAR_PLAY_ICON, MiscPreferences.WEAR_PAUSE_ICON,
+                MiscPreferences.WEAR_SKIP_ICON)
+        assertEquals(keys + "wear_skip_icon", icons.map { it.key })
+        icons.forEach {
+            assertEquals(TransportGlyphs.FOLLOW, it.defaultValue)
+            assertTrue(FaceScopedPreferences.isScoped(it.key))
+            assertTrue(it.key !in PlayerEditorModel.keys)
+            assertTrue(it.key !in settings)
         }
     }
 

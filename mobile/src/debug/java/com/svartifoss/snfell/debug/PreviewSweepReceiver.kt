@@ -25,7 +25,9 @@ import com.svartifoss.snfell.common.OverlayBackdropResolver
 import com.svartifoss.snfell.common.QueueAppearance
 import com.svartifoss.snfell.common.MiscPreferences
 import com.svartifoss.snfell.common.PlayerShadingStyle
+import com.svartifoss.snfell.common.SkipGlyphs
 import com.svartifoss.snfell.common.ThemeAppearance
+import com.svartifoss.snfell.common.TransportGlyphs
 import com.svartifoss.snfell.view.watchface.AlbumArtStylePick
 import com.svartifoss.snfell.view.watchface.AppearanceOptionCatalog
 import com.svartifoss.snfell.view.watchface.PanelOptionCatalog
@@ -369,8 +371,7 @@ internal object PreviewSweep {
                 val tag = parser.name.substringAfterLast('.')
                 when {
                     tag == "PreferenceCategory" || tag == "PreferenceScreen" -> continue
-                    tag.endsWith("ListPreference") || tag == "ColorTreatmentPreference" ||
-                            tag == "TransportGlyphPreference" -> {
+                    tag.endsWith("ListPreference") || tag == "ColorTreatmentPreference" -> {
                         val id = parser.getAttributeResourceValue(ANDROID_NS, "entryValues", 0)
                         val values = if (id == 0) emptyArray() else app.resources.getStringArray(id)
                         lists[key] = ListPreference(app).apply {
@@ -390,6 +391,10 @@ internal object PreviewSweep {
                         raws += Raw(key, tag, listOf("#E53935", "#1E88E5", "#43A047"))
                 }
             }
+            // These still affect the preview but their editor now lives on Controls.
+            raws += Raw(MiscPreferences.WEAR_PLAY_ICON.key, "PlaybackIcons", TransportGlyphs.CHOICES)
+            raws += Raw(MiscPreferences.WEAR_PAUSE_ICON.key, "PlaybackIcons", TransportGlyphs.CHOICES)
+            raws += Raw(MiscPreferences.WEAR_SKIP_ICON.key, "PlaybackIcons", SkipGlyphs.choices)
             PanelOptionCatalog.apply(app.resources) { lists[it] }
             AppearanceOptionCatalog.apply(app.resources) { lists[it] }
             fun prefixed(key: String, first: String, values: Array<String>) {

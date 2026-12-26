@@ -3627,6 +3627,22 @@ class MainActivity : WearCompanionWatchActivity(),
         }
     }
 
+    /** The same drawables feed the visible hints and the flash on tap. Direction follows
+     *  the assigned track action, even on the top and bottom zones or with the sides swapped. */
+    private fun applyZoneIcons(config: WatchActionConfigProvider, style: String) {
+        fun icon(zone: Int): Drawable? {
+            val action = config.getAction(ButtonInfo(false, zone, GESTURE_SINGLE_TAP)) ?: return null
+            if (action.overridesGlyph) return action.icon
+            val glyph = com.svartifoss.snfell.common.SkipGlyphs.overrideFor(
+                    style, action.key, next = zone == ScreenQuadrant.RIGHT) ?: return action.icon
+            return AppCompatResources.getDrawable(this, glyph)
+        }
+        binding.iconTop.setImageDrawable(icon(ScreenQuadrant.TOP))
+        binding.iconBottom.setImageDrawable(icon(ScreenQuadrant.BOTTOM))
+        binding.iconLeft.setImageDrawable(icon(ScreenQuadrant.LEFT))
+        binding.iconRight.setImageDrawable(icon(ScreenQuadrant.RIGHT))
+    }
+
     private val buttonConfigObserver = Observer<WatchActionConfigProvider?> { config ->
         if (config == null) {
             return@Observer
@@ -3640,10 +3656,7 @@ class MainActivity : WearCompanionWatchActivity(),
         val rightSingle =
                 config.getAction(ButtonInfo(false, ScreenQuadrant.RIGHT, GESTURE_SINGLE_TAP))
 
-        binding.iconTop.setImageDrawable(topSingle?.icon)
-        binding.iconBottom.setImageDrawable(bottomSingle?.icon)
-        binding.iconLeft.setImageDrawable(leftSingle?.icon)
-        binding.iconRight.setImageDrawable(rightSingle?.icon)
+        applyZoneIcons(config, faceState.value.skipIconChoice)
 
         // Side transport buttons mirror the LEFT/RIGHT quadrant actions:
         // show the configured action's icon (null falls back to the default skip glyph). The tap
@@ -3654,11 +3667,12 @@ class MainActivity : WearCompanionWatchActivity(),
         val center = config.getAction(ButtonInfo(false, CenterButton.TAP, GESTURE_SINGLE_TAP))
         updateFaceState {
             it.copy(
-                    centerPlayerIcon = center?.takeIf { action ->
-                        action.showsPlayerIcon && CenterTapFeedback.mark(action.key, it.playing) != null
+                    centerIconOverride = center?.takeIf { action ->
+                        action.overridesGlyph && CenterTapFeedback.mark(action.key, it.playing) != null
                     }?.icon?.toFaceIcon(),
-                    leftPlayerIcon = leftSide?.showsPlayerIcon == true,
-                    rightPlayerIcon = rightSide?.showsPlayerIcon == true,
+                    centerIconTintable = center?.iconTintable ?: true,
+                    leftOverridesGlyph = leftSide?.overridesGlyph == true,
+                    rightOverridesGlyph = rightSide?.overridesGlyph == true,
                     leftActionKey = leftSide?.key,
                     rightActionKey = rightSide?.key,
                     leftActionIcon = leftSide?.icon?.toFaceIcon(),
@@ -5707,6 +5721,10 @@ class MainActivity : WearCompanionWatchActivity(),
                 .filterTo(mutableSetOf()) { group ->
                     faceBool(MiscPreferences.metadataGroupPreference(group))
                 }
+        val skipStyle = faceString(MiscPreferences.WEAR_SKIP_ICON)
+        if (skipStyle != faceState.value.skipIconChoice) {
+            viewModel.currentButtonConfig.value?.let { applyZoneIcons(it, skipStyle) }
+        }
         val keepsEssentialTransport = screenFace == "expressive" || screenFace == "material"
         // Expressive and Material use their center transport as the composition's only obvious
         // playback affordance. Hidden/Show controls off therefore become a deliberate no-op for
@@ -5724,7 +5742,7 @@ class MainActivity : WearCompanionWatchActivity(),
                     transportStyle = faceString(MiscPreferences.WEAR_TRANSPORT_STYLE),
                     // Resolved here, against this face, so every face draws what the registry says
                     // and "follow" cannot mean something different on the wrist and in the preview.
-                    skipIconChoice = faceString(MiscPreferences.WEAR_SKIP_ICON),
+                    skipIconChoice = skipStyle,
                     playGlyph = TransportGlyphs.resolve(
                             TransportMark.PLAY, faceString(MiscPreferences.WEAR_PLAY_ICON), screenFace),
                     pauseGlyph = TransportGlyphs.resolve(
@@ -10165,8 +10183,9 @@ class MainActivity : WearCompanionWatchActivity(),
     private fun centerTapIcon(): Drawable? {
         if (!namesCenterTap()) return null
         val action = centerTapAction()
-        if (action?.showsPlayerIcon == true) return action.icon
-        val icon = when (CenterTapFeedback.mark(action?.key, isMusicPlaying)) {
+        val mark = if (action?.overridesGlyph == true) null
+                else CenterTapFeedback.mark(action?.key, isMusicPlaying)
+        val icon = when (mark) {
             TransportMark.PLAY -> glyphDrawable(TransportMark.PLAY, faceState.value.playGlyph)
             TransportMark.PAUSE -> glyphDrawable(TransportMark.PAUSE, faceState.value.pauseGlyph)
             null -> action?.icon?.constantState?.newDrawable()

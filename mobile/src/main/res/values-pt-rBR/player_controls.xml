@@ -10,4 +10,6 @@
     <string name="transport_progress_outline">Contorno na cor do progresso</string>
     <string name="transport_filled">Bloco</string>
     <string name="transport_outline">Contorno</string>
+    <string name="playback_icons_custom">Personalizado</string>
+    <string name="playback_icons_fallback">Se o Android não fornecer um ícone, o relógio usa sua imagem personalizada ou o ícone do tema.</string>
 </resources>

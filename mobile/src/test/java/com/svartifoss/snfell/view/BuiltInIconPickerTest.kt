@@ -15,6 +15,21 @@ import org.junit.Test
 class BuiltInIconPickerTest {
 
     @Test
+    fun everyPlaybackDrawingIsAvailableForAnyButton() {
+        val available = BuiltInIconPicker.BUILT_IN_ICONS.toSet()
+        for (mark in com.svartifoss.snfell.common.TransportMark.entries) {
+            for (glyph in com.svartifoss.snfell.common.TransportGlyph.entries) {
+                assertTrue(com.svartifoss.snfell.common.TransportGlyphs.drawable(mark, glyph) in available)
+            }
+        }
+        for (style in com.svartifoss.snfell.common.SkipGlyphs.choices) {
+            for (next in listOf(false, true)) {
+                assertTrue(com.svartifoss.snfell.common.SkipGlyphs.drawable(style, next) in available)
+            }
+        }
+    }
+
+    @Test
     fun `the built-in icon set has no duplicates`() {
         val ids = BuiltInIconPicker.BUILT_IN_ICONS.toList()
         val duplicates = ids.groupBy { it }.filterValues { it.size > 1 }.keys

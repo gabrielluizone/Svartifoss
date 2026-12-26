@@ -13,6 +13,18 @@ class PlayerButtonsTest {
     private fun row(vararg labels: String) = labels.map { PlayerButtons.read(it) }
 
     @Test
+    fun `play in any position mirrors pause while playing and play while paused`() {
+        for (playing in listOf(true, false)) {
+            val key = PlayerButtons.iconActions(row("Play", "Pause"), null, playing).filterNotNull().single()
+            assertEquals(if (playing) StandardActions.ACTION_PAUSE else StandardActions.ACTION_PLAY, key)
+            assertEquals(setOf(StandardActions.ACTION_PLAY, StandardActions.ACTION_PAUSE,
+                    StandardActions.ACTION_PLAY_PAUSE), PlayerButtons.iconTargets(key))
+        }
+        val next = StandardActions.ACTION_SKIP_TO_NEXT
+        assertEquals(setOf(next), PlayerButtons.iconTargets(next))
+    }
+
+    @Test
     fun `icons match the current play state and skip mode`() {
         val controls = row("Previous", "Rewind 10 seconds", "Play", "Pause", "Forward 30 seconds", "Next")
         val prev = StandardActions.ACTION_SKIP_TO_PREV

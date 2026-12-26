@@ -156,8 +156,7 @@
             app:layout_constraintStart_toEndOf="@+id/icon_left"
             app:layout_constraintTop_toBottomOf="@+id/icon_top" />
 
-        <!-- Center zone icon: the watch's hidden center-tap gesture, made visible/configurable
-             (single tap only - double tap/long press stay the fixed quick-panel/queue behavior) -->
+        <!-- Center tap, double tap and long press. -->
         <ImageView
             android:id="@+id/icon_center"
             android:layout_width="60dp"
@@ -170,6 +169,17 @@
             app:layout_constraintStart_toStartOf="@+id/space4"
             app:layout_constraintTop_toTopOf="@+id/space4"
             tools:ignore="ContentDescription" />
+
+        <include
+            android:id="@+id/playback_icons"
+            layout="@layout/playback_icons_link"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="4dp"
+            android:layout_marginTop="18dp"
+            app:layout_constraintEnd_toEndOf="@id/watch_display_border"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/watch_display_border" />
 
         <TextView
             android:id="@+id/caption_physical_buttons"

@@ -35,6 +35,7 @@ class SettingsSearchActivity : LyraActivity() {
         const val EXTRA_TARGET_KEY = "targetKey"
 
         const val TAB_SETTINGS = "settings"
+        const val TAB_CONTROLS = "controls"
         const val TAB_WATCH_FACE = "watchFace"
 
         fun createIntent(context: Context): Intent =
@@ -92,6 +93,7 @@ class SettingsSearchActivity : LyraActivity() {
     private fun finishWith(entry: SettingsSearchEntry) {
         setResult(Activity.RESULT_OK, Intent()
                 .putExtra(EXTRA_TARGET_TAB, when (entry.destination) {
+                    SettingsSearchDestination.PlaybackIcons -> TAB_CONTROLS
                     is SettingsSearchDestination.Settings -> TAB_SETTINGS
                     is SettingsSearchDestination.WatchFace -> TAB_WATCH_FACE
                 })
@@ -122,10 +124,13 @@ class SettingsSearchActivity : LyraActivity() {
             holder.title.text = entry.title
 
             val tabName = context.getString(when (entry.destination) {
+                SettingsSearchDestination.PlaybackIcons -> R.string.controls_header
                 is SettingsSearchDestination.Settings -> R.string.action_settings
                 is SettingsSearchDestination.WatchFace -> R.string.watch_face_header
             })
-            holder.path.text = context.getString(
+            holder.path.text = if (entry.destination == SettingsSearchDestination.PlaybackIcons) {
+                tabName
+            } else context.getString(
                     R.string.settings_search_breadcrumb_detailed,
                     tabName,
                     entry.sectionTitle,
