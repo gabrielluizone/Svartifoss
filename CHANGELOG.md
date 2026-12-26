@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Every icon can be worn by either device, picked in one window with Phone and Watch tabs.
+- The installed version now shows its code and whether it came from GitHub or Google Play.
 ### Added
 
 - **The Svartifoss logo draws itself.** Lines trace the note while the phone app loads. The note fills in once the screen is ready.
@@ -106,6 +108,10 @@
 - **Erasing the seconds of an action no longer closes the app.** Skip and Reverse by seconds keep the amount they had. Their field also shows its line again, and Reverse names it correctly.
 - **Desaturated color is calmer than the cover on every cover.** With the light theme it made no difference on green, blue and purple covers, and it made pale ones stronger.
 - **The names of the tabs stand in the middle of their row.** They were a little too high beside an icon.
+
+## Unreleased
+
+- The phone and the watch now choose their launcher icon separately (Settings → General), and a new **Chocolate** icon (the white badge) is available on both. KitKat is the red oval on both, drawn at its original size.
 
 ## 4.4.4 — KitKat Edition
 

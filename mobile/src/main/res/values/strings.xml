@@ -28,7 +28,8 @@
     <string name="app_icon_style_coral">Coral</string>
     <string name="app_icon_style_ocean">Ocean</string>
     <string name="app_icon_style_violet">Violet</string>
-    <string name="app_icon_style_kitkat" translatable="false">KitKat · Android 4.4.4</string>
+    <string name="app_icon_style_kitkat" translatable="false">KitKat</string>
+    <string name="app_icon_style_chocolate" translatable="false">Chocolate</string>
 
     <!-- Developer mode -->
     <string name="category_developer">Developer</string>
@@ -2772,6 +2773,7 @@
         <item>@string/app_icon_style_ocean</item>
         <item>@string/app_icon_style_violet</item>
         <item>@string/app_icon_style_kitkat</item>
+        <item>@string/app_icon_style_chocolate</item>
     </string-array>
 
     <string-array name="auto_start_modes_keys">

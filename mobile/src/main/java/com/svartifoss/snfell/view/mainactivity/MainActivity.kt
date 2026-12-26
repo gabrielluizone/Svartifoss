@@ -1220,7 +1220,8 @@ class MainActivity : WearCompanionPhoneActivity(),
             "?"
         }
         header.findViewById<TextView>(R.id.drawer_version_text)?.let { versionText ->
-            versionText.text = getString(R.string.drawer_version_format, versionName)
+            versionText.text = getString(R.string.drawer_version_format,
+                    com.svartifoss.snfell.util.VersionLabel.phone)
         }
 
         // The support section differs per distribution: Buy Me a Coffee and Ko-fi links in the
