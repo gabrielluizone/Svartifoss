@@ -216,19 +216,19 @@ internal object PlayerEditorModel {
      * `common/.../ScreenTheme.kt`), so it does nothing wherever a face has no icon of its own.
      *
      * Classic and the icon-transport curated faces (Vinyl/Poster/Studio/Halo/Aurora/Eclipse/
-     * Spectrum/Material) draw a persistent play/pause or transport row through it, and Expressive
-     * always shows its cookie glyph at full opacity (see its own `screenTheme` read - the one
-     * exception is that "Hidden" alone still zeroes it there). Every other face (Immersive, Depth,
-     * Carousel, Chat, Split, Note, Verse, Metadata, Artist, Frame, Ribbon) has no icon of its own
-     * that reads it, so the picker changed nothing for them - a picker that changes nothing reads
-     * as broken rather than as inapplicable, the same rule Carousel's card shape and Split's panel
-     * already follow.
+     * Spectrum/Material) draw a persistent play/pause or transport row through it, Chat draws the
+     * mark in its voice message through it, and Expressive always shows its cookie glyph at full
+     * opacity (see its own `screenTheme` read - the one exception is that "Hidden" alone still
+     * zeroes it there). Every other face (Immersive, Depth, Carousel, Split, Note, Verse, Metadata,
+     * Artist, Frame, Ribbon) has no icon of its own that reads it, so the picker changed nothing for
+     * them - a picker that changes nothing reads as broken rather than as inapplicable, the same
+     * rule Carousel's card shape and Split's panel already follow.
      */
     val CONTROL_STYLE_FACES: Set<String> = setOf(
             "classic", "expressive", "vinyl", "poster", "studio", "halo", "aurora", "eclipse",
             // Matejdro is the second View face and draws Classic's four quadrant hints through the
             // very same `applyScreenThemeNow` branch, so the picker restyles it identically.
-            "spectrum", "material", "matejdro") + TransportRow.faces
+            "spectrum", "material", "matejdro", "chat") + TransportRow.faces
 
     /**
      * Which faces offer *Text alignment*, and which offer *Text position* - two questions, not one.

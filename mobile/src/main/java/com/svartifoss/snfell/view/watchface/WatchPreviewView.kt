@@ -382,7 +382,7 @@ class WatchPreviewView @JvmOverloads constructor(
         private val CHAT_WAVE_PLAYHEAD_PULSE_HALF_CYCLE_MS =
                 FaceGeometry.Chat.WAVE_PLAYHEAD_PULSE_HALF_CYCLE_MS
         private val CHAT_GLYPH_SIZE_DP = FaceGeometry.Chat.PLAY_GLYPH_SIZE_DP
-        private val CHAT_GLYPH_MARK_DP = FaceGeometry.Chat.PLAY_GLYPH_MARK_DP
+        private val CHAT_GLYPH_ICON_DP = FaceGeometry.Chat.PLAY_GLYPH_ICON_DP
         private val CHAT_TIME_TOP_PADDING_DP = FaceGeometry.Chat.TIME_TOP_PADDING_DP
         private val CHAT_TIME_END_PADDING_DP = FaceGeometry.Chat.TIME_END_PADDING_DP
         private val CHAT_TIME_TO_TICKS_GAP_DP = FaceGeometry.Chat.TIME_TO_TICKS_GAP_DP
@@ -13913,24 +13913,10 @@ class WatchPreviewView @JvmOverloads constructor(
         fillPaint.color = ColorUtils.setAlphaComponent(Color.BLACK, 0x73)
         canvas.drawCircle(glyphCx, glyphCy, glyphSize / 2f, fillPaint)
         if (playerControlsVisible) {
-            fillPaint.color = Color.WHITE
-            val g = dp(CHAT_GLYPH_MARK_DP)
-            if (chatPlaying) {
-                val bar = g * .3f
-                canvas.drawRect(
-                        RectF(glyphCx - g / 2f, glyphCy - g / 2f, glyphCx - g / 2f + bar, glyphCy + g / 2f),
-                        fillPaint)
-                canvas.drawRect(
-                        RectF(glyphCx + g / 2f - bar, glyphCy - g / 2f, glyphCx + g / 2f, glyphCy + g / 2f),
-                        fillPaint)
-            } else {
-                canvas.drawPath(Path().apply {
-                    moveTo(glyphCx - g / 2f, glyphCy - g / 2f)
-                    lineTo(glyphCx + g / 2f, glyphCy)
-                    lineTo(glyphCx - g / 2f, glyphCy + g / 2f)
-                    close()
-                }, fillPaint)
-            }
+            val theme = screenThemeSpec()
+            drawIcon(canvas, transportGlyphRes(chatPlaying), glyphCx, glyphCy,
+                    dp(CHAT_GLYPH_ICON_DP) * theme.iconScale, Color.WHITE,
+                    (theme.iconAlpha * 255).toInt().coerceIn(0, 255))
         }
 
         // Waveform between the two, filled up to the current position.

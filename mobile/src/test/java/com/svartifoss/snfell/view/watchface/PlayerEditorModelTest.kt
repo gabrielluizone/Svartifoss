@@ -281,17 +281,17 @@ class PlayerEditorModelTest {
     @Test
     fun `control style is offered only where a face draws icons it can restyle`() {
         // Persistent icon-based transport: Classic and the curated faces sharing its glyph
-        // vocabulary, plus Expressive's always-shown cookie glyph.
+        // vocabulary, plus Expressive's always-shown cookie glyph and the one in Chat's message.
         listOf(
                 "classic", "expressive", "vinyl", "poster", "studio", "halo", "aurora", "eclipse",
-                "spectrum", "material"
+                "spectrum", "material", "chat"
         ).forEach {
             assertTrue(it, PlayerEditorModel.appliesToFace(PlayerControl.SCREEN_THEME, it))
         }
         // No icon-based transport at all: the picker would change nothing. The icon that answers a
         // tap is the host's and has a switch of its own.
         listOf(
-                "immersive", "depth", "carousel", "chat", "split", "note", "verse", "metadata",
+                "immersive", "depth", "carousel", "split", "note", "verse", "metadata",
                 "artist", "frame", "ribbon"
         ).forEach {
             assertFalse(it, PlayerEditorModel.appliesToFace(PlayerControl.SCREEN_THEME, it))

@@ -3,7 +3,6 @@ package com.svartifoss.snfell.res
 import com.svartifoss.snfell.common.ThemeAppearance
 import com.svartifoss.snfell.common.TransportGlyph
 import com.svartifoss.snfell.common.TransportGlyphs
-import com.svartifoss.snfell.common.TransportMark
 import com.svartifoss.snfell.view.watchface.PlayerEditorModel
 import java.io.File
 import javax.xml.parsers.DocumentBuilderFactory
@@ -68,17 +67,16 @@ class TransportGlyphContractTest {
         }
     }
 
-    /** "Follow" must look like it always did, so the registry's designed glyphs are the old drawables. */
+    /** The outlined pair is also the one Expressive draws on the always-on screen, so its mark does
+     *  not change when the watch wakes. */
     @Test
-    fun theDesignedGlyphsAreTheDrawablesTheFacesAlwaysUsed() {
+    fun theOutlinedPairIsTheOneOfTheAlwaysOnScreen() {
         fun same(a: String, b: String) = pathData("common/src/main/res/drawable/$a.xml")
                 .replace(",", " ").replace(Regex("\\s+"), "") ==
                 pathData("common/src/main/res/drawable/$b.xml").replace(",", " ").replace(Regex("\\s+"), "")
-        assertTrue("play D is the filled play every face drew", same("glyph_play_d", "action_play_filled"))
-        assertTrue("pause D is the filled pause", same("glyph_pause_d", "action_pause_filled"))
-        assertTrue("pause C is Expressive's own pause", same("glyph_pause_c", "action_pause_expressive"))
-        assertEquals(TransportGlyph.D, TransportGlyphs.designed(TransportMark.PLAY, "expressive"))
-        assertEquals(TransportGlyph.C, TransportGlyphs.designed(TransportMark.PAUSE, "expressive"))
+        assertTrue(same("glyph_play_c", "action_play"))
+        assertTrue(same("glyph_pause_c", "action_pause_expressive"))
+        assertEquals(TransportGlyph.C, TransportGlyphs.designed("expressive"))
     }
 
     // ---- the pickers ----

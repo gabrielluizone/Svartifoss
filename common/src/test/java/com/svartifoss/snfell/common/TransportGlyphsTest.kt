@@ -22,15 +22,30 @@ class TransportGlyphsTest {
         }
     }
 
-    /** Follow is "what the face was designed with", which is not the same glyph on every face. */
+    /** Always one style for both marks, since each of them turns into the other. */
     @Test
-    fun `follow keeps the glyph each face was designed with`() {
+    fun `follow is an outlined pair but on the two layouts designed with a filled one`() {
         ThemeAppearance.ALLOWED_BASE_FACES.forEach { face ->
-            assertEquals(TransportGlyph.D, TransportGlyphs.resolve(TransportMark.PLAY, "follow", face))
+            val expected = when (face) {
+                "now_playing" -> TransportGlyph.A
+                "kitkat" -> TransportGlyph.D
+                else -> TransportGlyph.C
+            }
+            TransportMark.entries.forEach { mark ->
+                assertEquals("$mark on $face", expected, TransportGlyphs.resolve(mark, "follow", face))
+            }
         }
-        assertEquals(TransportGlyph.D, TransportGlyphs.resolve(TransportMark.PAUSE, "follow", "material"))
-        // Expressive's pause has always been the sharp outline, and "follow" must not flatten it.
-        assertEquals(TransportGlyph.C, TransportGlyphs.resolve(TransportMark.PAUSE, "follow", "expressive"))
+    }
+
+    /** Those two also name their pair in the settings, and "follow" has to be the same one. */
+    @Test
+    fun `follow agrees with the pair a layout ships with`() {
+        ThemeAppearance.ALLOWED_BASE_FACES.forEach { face ->
+            listOf(MiscPreferences.WEAR_PLAY_ICON, MiscPreferences.WEAR_PAUSE_ICON).forEach { icon ->
+                val shipped = FaceScopedPreferences.perFaceDefault(face, icon.key) ?: return@forEach
+                assertEquals("${icon.key} on $face", TransportGlyphs.designed(face).preferenceValue, shipped)
+            }
+        }
     }
 
     @Test
@@ -39,7 +54,7 @@ class TransportGlyphsTest {
             TransportMark.entries.forEach { mark ->
                 assertEquals(
                         "$value on $mark",
-                        TransportGlyphs.designed(mark, "expressive"),
+                        TransportGlyphs.designed("expressive"),
                         TransportGlyphs.resolve(mark, value, "expressive"))
             }
         }

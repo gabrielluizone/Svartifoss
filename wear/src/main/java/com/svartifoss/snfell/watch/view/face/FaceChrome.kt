@@ -16,7 +16,6 @@ import androidx.compose.animation.scaleIn
 import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.togetherWith
 import androidx.compose.animation.core.FastOutLinearInEasing
-import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.LinearOutSlowInEasing
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.spring
@@ -72,6 +71,7 @@ import androidx.compose.ui.graphics.nativeCanvas
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.PathFillType
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
@@ -92,7 +92,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import com.svartifoss.snfell.common.RoundScreenText
 import com.svartifoss.snfell.common.TransportGlyphs
-import com.svartifoss.snfell.common.TransportMark
+import com.svartifoss.snfell.common.TransportMorph
 import com.svartifoss.snfell.common.TextBlockAlign
 import com.svartifoss.snfell.common.TextBlockPosition
 import com.svartifoss.snfell.common.TrackTimeFormat
@@ -115,7 +115,6 @@ import androidx.wear.compose.material3.Icon
 import androidx.wear.compose.material3.LocalTextStyle
 import androidx.wear.compose.material3.Text
 import com.svartifoss.snfell.R
-import com.svartifoss.snfell.common.R as commonR
 import com.svartifoss.snfell.common.CoverShape
 import com.svartifoss.snfell.common.PaletteTransforms
 import com.svartifoss.snfell.common.PlayerBackgroundStyle
@@ -2929,95 +2928,67 @@ internal fun TransportPressEffect(group: TransportPressGroup, slot: Int, pressed
     LaunchedEffect(group, slot, pressed) { group.animate(slot, pressed) }
 }
 
-/**
- * The play and pause marks this face draws, as the drawables to paint.
- *
- * The one place a face reads them: the host has already resolved the stored choice against the
- * face ([com.svartifoss.snfell.common.TransportGlyphs]), so a face never switches on a style and
- * "follow" keeps meaning the glyph that face was designed with. Awake only - the ambient variants
- * draw their own static outlines.
- */
-internal fun NowPlayingFaceState.playIconRes(): Int =
-        TransportGlyphs.drawable(TransportMark.PLAY, playGlyph)
-
-internal fun NowPlayingFaceState.pauseIconRes(): Int =
-        TransportGlyphs.drawable(TransportMark.PAUSE, pauseGlyph)
-
-/** How long the play glyph takes to become the pause glyph. */
-private const val PLAY_PAUSE_MORPH_MS = 280
-
-/** How far each glyph turns as it goes, and how small it gets on the way. Together they read as
- *  one mark rotating into the other rather than as two pictures being swapped. */
-private const val PLAY_PAUSE_MORPH_DEGREES = 30f
-private const val PLAY_PAUSE_MORPH_SHRINK = .35f
+private val PlayPauseEasing = CubicBezierEasing(
+        TransportMorph.EASE_X1, TransportMorph.EASE_Y1, TransportMorph.EASE_X2, TransportMorph.EASE_Y2)
 
 /**
- * The play/pause glyph, crossing over rather than being swapped.
+ * The play and pause mark of an awake face, one turning into the other.
  *
- * The state the button is in is the one thing on a media control everybody looks at, and an
- * instant swap gives no answer to the tap that caused it: the icon is simply a different icon the
- * next frame, which is indistinguishable from the face having redrawn for some other reason. The
- * outgoing mark turns and shrinks away while the incoming one turns and grows into place, so the
- * change reads as the button having done something.
+ * The state the button is in is the one thing on a media control everybody looks at, and swapping
+ * two pictures gives no answer to the tap that caused it. Android's own controls move one shape: the
+ * triangle parts and its halves become the bars. This is that movement, in whichever two drawings
+ * the host resolved for the face ([TransportGlyphs]), so a face never switches on a style itself.
  *
- * Both glyphs stay composed and read the animation inside their `graphicsLayer` blocks, so the
- * transition costs layer updates rather than a recomposition per frame on the busiest control of
- * the face.
+ * The movement is read only while drawing, so a change costs a few redraws of this one mark and no
+ * recomposition.
  *
  * Deliberately awake-only: the ambient variants draw their own static glyph, because AOD is styled
  * by `WEAR_AOD_*` and lights no pixels it does not have to.
  */
 @Composable
 internal fun PlayPauseIcon(
-        playing: Boolean,
+        state: NowPlayingFaceState,
         tint: Color,
         size: Dp,
         modifier: Modifier = Modifier,
-        /** The pause mark is a solid pair of bars where play is a triangle, so a face that gave
-         *  the two different optical sizes keeps doing so. */
+        /** For a face that gave the bars another size than the triangle. */
         pauseSize: Dp = size,
-        /** The same for a face that nudges the triangle off-centre to balance its own control. */
-        playOffsetX: Dp = 0.dp,
-        playIcon: Int = commonR.drawable.action_play_filled,
-        pauseIcon: Int = commonR.drawable.action_pause_filled
+        /** For a face that nudges the triangle off-centre to balance its own control. */
+        playOffsetX: Dp = 0.dp
 ) {
     val progress = animateFloatAsState(
-            targetValue = if (playing) 1f else 0f,
-            animationSpec = tween(PLAY_PAUSE_MORPH_MS, easing = FastOutSlowInEasing),
+            targetValue = if (state.playing) 1f else 0f,
+            animationSpec = tween(TransportMorph.DURATION_MS, easing = PlayPauseEasing),
             label = "playPauseMorph")
-    Box(modifier = modifier, contentAlignment = Alignment.Center) {
-        Icon(
-                painter = painterResource(playIcon),
-                contentDescription = null,
-                tint = tint,
-                modifier = Modifier
-                        .size(size)
-                        .offset(x = playOffsetX)
-                        .graphicsLayer {
-                            val p = progress.value
-                            alpha = 1f - p
-                            val shrink = 1f - PLAY_PAUSE_MORPH_SHRINK * p
-                            scaleX = shrink
-                            scaleY = shrink
-                            rotationZ = -PLAY_PAUSE_MORPH_DEGREES * p
-                        }
-        )
-        Icon(
-                painter = painterResource(pauseIcon),
-                contentDescription = null,
-                tint = tint,
-                modifier = Modifier
-                        .size(pauseSize)
-                        .graphicsLayer {
-                            val p = progress.value
-                            alpha = p
-                            val shrink = 1f - PLAY_PAUSE_MORPH_SHRINK * (1f - p)
-                            scaleX = shrink
-                            scaleY = shrink
-                            rotationZ = PLAY_PAUSE_MORPH_DEGREES * (1f - p)
-                        }
-        )
+    val morph = remember(state.playGlyph, state.pauseGlyph) {
+        TransportMorph(state.playGlyph, state.pauseGlyph)
     }
+    val path = remember { Path().apply { fillType = PathFillType.EvenOdd } }
+    Canvas(modifier.size(maxOf(size, pauseSize))) {
+        val fraction = progress.value
+        val side = size.toPx() + (pauseSize - size).toPx() * fraction
+        val left = center.x - side / 2f + playOffsetX.toPx() * (1f - fraction)
+        val top = center.y - side / 2f
+        path.reset()
+        morph.outlinesAt(fraction).forEach { outline ->
+            path.moveTo(left + outline[0] * side, top + outline[1] * side)
+            for (i in 2 until outline.size step 2) {
+                path.lineTo(left + outline[i] * side, top + outline[i + 1] * side)
+            }
+            path.close()
+        }
+        drawPath(path, tint)
+    }
+}
+
+/** [PlayPauseIcon] on a face whose mark the user can hide, dim and resize. */
+@Composable
+internal fun PlayPauseGlyph(
+        state: NowPlayingFaceState, tint: Color, size: Dp, modifier: Modifier = Modifier
+) {
+    if (!state.showControls) return
+    val tokens = state.screenTheme.tokens
+    PlayPauseIcon(state, tint.copy(alpha = tokens.iconAlpha), size * tokens.iconScale, modifier)
 }
 
 /**

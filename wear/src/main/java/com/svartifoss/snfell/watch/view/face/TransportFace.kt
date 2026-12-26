@@ -217,9 +217,8 @@ private fun TransportCenter(
                     else Modifier.background(Color(colors.fill), CircleShape)
             Box(Modifier.fillMaxSize().scale(if (pressed) .91f else 1f).then(skin),
                     contentAlignment = Alignment.Center) {
-                PlayPauseIcon(playing = state.playing, tint = ink.copy(alpha = tokens.iconAlpha),
-                        size = diameter * .5f * tokens.iconScale,
-                        playIcon = state.playIconRes(), pauseIcon = state.pauseIconRes())
+                PlayPauseIcon(state, tint = ink.copy(alpha = tokens.iconAlpha),
+                        size = diameter * .5f * tokens.iconScale)
             }
         }
         CenterTouchTarget(state.centerTouchScale, listener, onPressed = { pressed = it })

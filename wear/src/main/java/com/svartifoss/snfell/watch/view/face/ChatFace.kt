@@ -419,7 +419,7 @@ private fun VoiceBubble(
                 Spacer(Modifier.width(FaceGeometry.Chat.WAVE_TO_GLYPH_GAP_DP.dp))
                 // Display-only: it mirrors playback state so the bubble reads as a voice note, but
                 // the gesture that changes it is the centre tap.
-                PlayGlyph(playing = state.playing, showControls = state.showControls)
+                PlayGlyph(state)
             }
         }
 
@@ -520,9 +520,10 @@ private fun Waveform(
 /** Static, deliberately irregular bar heights - see [Waveform]. */
 private val WAVE_PATTERN = FaceGeometry.Chat.WAVE_PATTERN
 
-/** Filled play/pause glyph in the dark circle the reference chat uses. */
+/** The play or pause mark in the dark circle the reference chat uses. A hidden mark leaves the
+ *  circle, as in a message whose sound is still loading. */
 @Composable
-private fun PlayGlyph(playing: Boolean, showControls: Boolean) {
+private fun PlayGlyph(state: NowPlayingFaceState) {
     Box(
             modifier = Modifier
                     .size(FaceGeometry.Chat.PLAY_GLYPH_SIZE_DP.dp)
@@ -530,26 +531,7 @@ private fun PlayGlyph(playing: Boolean, showControls: Boolean) {
                     .background(Color.Black.copy(alpha = .45f)),
             contentAlignment = Alignment.Center
     ) {
-        // "Hidden" screen themes keep the hit target and the accessibility action but draw no
-        // glyph, matching ScreenTheme's contract everywhere else.
-        if (!showControls) return@Box
-        Canvas(Modifier.size(FaceGeometry.Chat.PLAY_GLYPH_MARK_DP.dp)) {
-            if (playing) {
-                val barWidth = size.width * .3f
-                drawRect(Color.White, Offset(0f, 0f), Size(barWidth, size.height))
-                drawRect(Color.White, Offset(size.width - barWidth, 0f), Size(barWidth, size.height))
-            } else {
-                drawPath(
-                        Path().apply {
-                            moveTo(0f, 0f)
-                            lineTo(size.width, size.height / 2f)
-                            lineTo(0f, size.height)
-                            close()
-                        },
-                        Color.White
-                )
-            }
-        }
+        PlayPauseGlyph(state, Color.White, FaceGeometry.Chat.PLAY_GLYPH_ICON_DP.dp)
     }
 }
 

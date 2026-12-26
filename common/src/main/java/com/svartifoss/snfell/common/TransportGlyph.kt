@@ -26,12 +26,10 @@ enum class TransportMark { PLAY, PAUSE }
  * draws it - shared by the watch's faces and the phone's miniature of them, so the two cannot
  * disagree about what a stored value looks like.
  *
- * `"follow"` (the default, and what every unknown or missing value resolves to) means *the glyph
- * this face was designed with*. That is not one glyph for everybody: the faces were authored with
- * the filled sharp pair (D), except Expressive's pause, which has always been the sharp outline
- * (C). Resolving through [designed] rather than hard-coding D keeps every existing install, saved
- * theme and published theme looking exactly as it did, which is what makes it safe for the key to
- * exist on every face.
+ * `"follow"` (the default, and what every unknown or missing value resolves to) means *the pair this
+ * face was designed with*. It is always one style for both marks, because each turns into the other
+ * under the finger ([TransportMorph]): Expressive used to put an outlined pause beside a filled play,
+ * and the change between them looked like a mistake.
  *
  * The awake faces use this, and so does the icon that answers a tap in the middle of the screen
  * ([CenterTapFeedback]), which is what gives a face with no mark of its own something to choose. AOD
@@ -44,15 +42,18 @@ object TransportGlyphs {
     /** The picker's values, in picker order: the face's own first, then each style. */
     val CHOICES: List<String> = listOf(FOLLOW) + TransportGlyph.entries.map { it.preferenceValue }
 
-    /** What [face] draws for [mark] when nothing has been chosen. */
-    fun designed(mark: TransportMark, face: String): TransportGlyph =
-            if (mark == TransportMark.PAUSE && face == "expressive") TransportGlyph.C
-            else TransportGlyph.D
+    /** The style of both marks on [face] when nothing has been chosen: outlined, but for the two
+     *  layouts that were designed with a filled pair. */
+    fun designed(face: String): TransportGlyph = when (face) {
+        "now_playing" -> TransportGlyph.A
+        "kitkat" -> TransportGlyph.D
+        else -> TransportGlyph.C
+    }
 
     /** The glyph [face] draws for [mark] given the stored [choice]. */
     fun resolve(mark: TransportMark, choice: String?, face: String): TransportGlyph =
             TransportGlyph.entries.firstOrNull { it.preferenceValue == choice }
-                    ?: designed(mark, face)
+                    ?: designed(face)
 
     @DrawableRes
     fun drawable(mark: TransportMark, glyph: TransportGlyph): Int = when (mark) {

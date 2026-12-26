@@ -1,6 +1,7 @@
 package com.svartifoss.snfell.watch.view.face
 
 import java.io.File
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Assert.fail
 import org.junit.Test
@@ -17,15 +18,14 @@ import org.junit.Test
  * Source sweep for the same reason `ArtistLineTypographyTest` is one: what goes wrong is never the
  * drawing, it is a call site opting out without saying so.
  *
- * [ALLOWED] names every composable that may still name those drawables and why. The ambient
- * variants are the whole list apart from the shared helper's own defaults: AOD is styled by
- * `WEAR_AOD_*` and lights no pixels it does not have to, so it draws its own static glyph.
+ * [ALLOWED] names every composable that may still name those drawables and why. Only the ambient
+ * variants may: AOD is styled by `WEAR_AOD_*` and lights no pixels it does not have to, so it draws
+ * its own static glyph.
  */
 class TransportGlyphUsageTest {
 
     private companion object {
         val ALLOWED = mapOf(
-                "PlayPauseIcon" to "the shared helper's default parameters for a caller that passes none",
                 "AmbientCookie" to "Expressive's AOD variant",
                 "CuratedAmbientFace" to "the curated faces' AOD variants")
 
@@ -51,22 +51,24 @@ class TransportGlyphUsageTest {
             }
         }
 
-        assertTrue("Expected to find the ambient and default sites to inspect", inspected >= 4)
+        assertTrue("Expected to find the ambient sites to inspect", inspected >= 2)
         if (offenders.isNotEmpty()) {
             fail("Faces drawing the play/pause mark from a fixed drawable - the Play icon and " +
                     "Pause icon settings will not reach these:\n  " + offenders.joinToString("\n  ") +
-                    "\nDraw state.playIconRes()/pauseIconRes() instead, or add the composable to " +
-                    "ALLOWED with the reason it must not follow the setting.")
+                    "\nDraw it with PlayPauseIcon or PlayPauseGlyph, or add the composable to ALLOWED " +
+                    "with the reason it must not follow the setting.")
         }
     }
 
+    /** One place draws the mark, so every face shows the chosen style and the same movement. */
     @Test
-    fun theAwakeFacesThatDrawAMarkReadTheResolvedGlyph() {
-        val all = faceSources().joinToString("\n") { it.readText() }
-        // The places an awake mark is drawn: Expressive's cookie, Material's centre, the button of
-        // Glance and KitKat, and the shared glyph of the seven curated transport faces.
-        assertTrue(Regex("""playIcon = state\.playIconRes\(\)""").findAll(all).count() >= 3)
-        assertTrue(all.contains("if (state.playing) state.pauseIconRes() else state.playIconRes()"))
+    fun oneComposableDrawsTheMarkForEveryFace() {
+        val readers = faceSources().filter { "state.playGlyph" in it.readText() }.map { it.name }
+        assertEquals(listOf("FaceChrome.kt"), readers)
+        listOf("ExpressiveFace.kt", "TransportFace.kt", "CuratedPlayerFaces.kt", "ChatFace.kt").forEach { face ->
+            val source = faceSources().single { it.name == face }.readText()
+            assertTrue(face, Regex("""PlayPause(Icon|Glyph)\(""").containsMatchIn(source))
+        }
     }
 
     private fun faceSources(): List<File> =

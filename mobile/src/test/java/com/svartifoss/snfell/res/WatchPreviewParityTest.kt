@@ -493,7 +493,7 @@ class WatchPreviewParityTest {
                 "WAVE_PLAYHEAD_PULSE_MIN_SCALE",
                 "WAVE_PLAYHEAD_PULSE_HALF_CYCLE_MS",
                 "PLAY_GLYPH_SIZE_DP",
-                "PLAY_GLYPH_MARK_DP",
+                "PLAY_GLYPH_ICON_DP",
                 "TIME_TOP_PADDING_DP",
                 "TIME_END_PADDING_DP",
                 "TIME_TO_TICKS_GAP_DP",

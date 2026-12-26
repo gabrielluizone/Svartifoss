@@ -974,7 +974,7 @@ private fun CookiePlayButton(
                             )
             )
             PlayPauseIcon(
-                    playing = state.playing,
+                    state = state,
                     tint = content.copy(alpha = iconAlpha),
                     size = cookieSize * 0.48f * iconScale,
                     modifier = Modifier
@@ -983,11 +983,7 @@ private fun CookiePlayButton(
                             // buttons' icons keep their shape while the capsule changes around
                             // them, and a pause bar drawn out of proportion would be the one part
                             // of this that looked like a mistake rather than a press.
-                            .graphicsLayer { scaleX = 1f / stretch },
-                    // Resolved against Expressive by the host, so "follow" still gives it the
-                    // sharp outlined pause it has always had.
-                    playIcon = state.playIconRes(),
-                    pauseIcon = state.pauseIconRes()
+                            .graphicsLayer { scaleX = 1f / stretch }
             )
             CenterTouchTarget(state.centerTouchScale, listener, onPressed = { pressed = it })
         }

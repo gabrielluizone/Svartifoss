@@ -1715,21 +1715,6 @@ private fun AlbumArtwork(state: NowPlayingFaceState, shape: Shape, p: CuratedPal
 }
 
 @Composable
-private fun PlayPauseGlyph(
-        state: NowPlayingFaceState, tint: Color, size: Dp, modifier: Modifier = Modifier
-) {
-    if (!state.showControls) return
-    Icon(
-            painter = painterResource(
-                    if (state.playing) state.pauseIconRes() else state.playIconRes()
-            ),
-            contentDescription = null,
-            tint = tint.copy(alpha = state.screenTheme.tokens.iconAlpha),
-            modifier = modifier.size(size * state.screenTheme.tokens.iconScale)
-    )
-}
-
-@Composable
 internal fun artistOrStatus(state: NowPlayingFaceState): String =
         if (state.playing) state.artist else stringResource(R.string.playback_stopped)
 
@@ -2160,16 +2145,13 @@ private fun BoxScope.MaterialComposition(
             Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                 if (state.showControls) {
                     // The narrower play triangle keeps the small optical increase and offset it
-                    // always had; the shared helper carries both through the crossing, so neither
-                    // glyph resizes as it turns into the other.
+                    // always had, and loses both on its way to the bars.
                     PlayPauseIcon(
-                            playing = state.playing,
+                            state = state,
                             tint = Color.White.copy(alpha = state.screenTheme.tokens.iconAlpha),
                             size = 38.dp * state.screenTheme.tokens.iconScale,
                             pauseSize = 34.dp * state.screenTheme.tokens.iconScale,
-                            playOffsetX = 1.dp,
-                            playIcon = state.playIconRes(),
-                            pauseIcon = state.pauseIconRes()
+                            playOffsetX = 1.dp
                     )
                 }
             }

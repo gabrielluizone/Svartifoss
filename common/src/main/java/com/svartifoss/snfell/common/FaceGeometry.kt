@@ -332,7 +332,8 @@ object FaceGeometry {
         const val WAVE_PLAYHEAD_PULSE_MIN_SCALE = .82f
         const val WAVE_PLAYHEAD_PULSE_HALF_CYCLE_MS = 620
         const val PLAY_GLYPH_SIZE_DP = 31f
-        const val PLAY_GLYPH_MARK_DP = 13f
+        /** The square the mark is drawn in, which it fills about 60% of. */
+        const val PLAY_GLYPH_ICON_DP = 22f
 
         const val TIME_TOP_PADDING_DP = 3f
         const val TIME_END_PADDING_DP = 4f
