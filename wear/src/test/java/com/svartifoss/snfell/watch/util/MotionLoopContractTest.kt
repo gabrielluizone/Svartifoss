@@ -22,15 +22,13 @@ class MotionLoopContractTest {
          *  themselves and are left alone. */
         val LOOPS = listOf(
                 "withFrameNanos", "withFrameMillis", "rememberInfiniteTransition(",
-                "infiniteRepeatable(", "WavePhaseClock()", "postInvalidateDelayed(",
+                "infiniteRepeatable(", "WaveClock()", "postInvalidateDelayed(",
                 "ValueAnimator.INFINITE", "Animation.INFINITE")
 
         /** Every file that has one today, so a new one is noticed by name. */
         val KNOWN = setOf(
-                "view/CircularProgressSeekBar.kt",
-                "view/CircularVolumeBar.kt",
                 "view/OutlineTextView.kt",
-                "view/OverlayProgressMeter.kt",
+                "view/WaveFrames.kt",
                 "view/compose/TrackMarquee.kt",
                 "view/compose/WatchScreenChrome.kt",
                 "view/face/ChatFace.kt",

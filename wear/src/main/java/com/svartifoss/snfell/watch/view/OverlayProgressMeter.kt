@@ -10,9 +10,7 @@ import android.util.AttributeSet
 import android.view.View
 import androidx.core.graphics.ColorUtils
 import com.svartifoss.snfell.common.MeterTrack
-import com.svartifoss.snfell.common.VolumeFx
-import com.svartifoss.snfell.common.WavePhaseClock
-import com.svartifoss.snfell.watch.util.WatchMotion
+import com.svartifoss.snfell.common.WavyProgress
 import kotlin.math.cos
 import kotlin.math.min
 import kotlin.math.sin
@@ -39,7 +37,7 @@ class OverlayProgressMeter @JvmOverloads constructor(
         DIAL,
         TWIN,
 
-        /** The timeline's place, drawn as a travelling wave - see [animating]. */
+        /** The timeline's place, drawn as a travelling wave - see [playing]. */
         WAVE
     }
 
@@ -47,12 +45,9 @@ class OverlayProgressMeter @JvmOverloads constructor(
     private val bounds = RectF()
     private val wavePath = Path()
 
-    /**
-     * Whether the [Mode.WAVE] crests travel: the host says so while music plays, the way the
-     * Expressive face's ring turns, and the wave stands still when it is paused. Nothing else
-     * animates here, so any other mode - or a hidden meter - schedules no frames at all.
-     */
-    var animating: Boolean = false
+    /** Whether the music plays: the [Mode.WAVE] travels then, and lies flat when it does not.
+     *  Nothing else moves here. */
+    var playing: Boolean = false
         set(value) {
             if (field != value) {
                 field = value
@@ -60,7 +55,7 @@ class OverlayProgressMeter @JvmOverloads constructor(
             }
         }
 
-    private val waveClock = WavePhaseClock()
+    private val wave = WaveFrames(this)
 
     var mode: Mode = Mode.TIMELINE
         set(value) {
@@ -89,9 +84,6 @@ class OverlayProgressMeter @JvmOverloads constructor(
     override fun onDraw(canvas: Canvas) {
         super.onDraw(canvas)
         val density = resources.displayMetrics.density
-        val waveMoves = mode == Mode.WAVE && animating && isShown && alpha > 0.01f &&
-                WatchMotion.decoration
-        waveClock.advance(waveMoves, android.os.SystemClock.uptimeMillis())
         when (mode) {
             Mode.TIMELINE -> {
                 setHorizontalBounds(density, height / 2f + 25f * density, segmented = false)
@@ -124,23 +116,21 @@ class OverlayProgressMeter @JvmOverloads constructor(
             Mode.TWIN -> drawTwinTimeline(canvas, density)
             Mode.WAVE -> {
                 setHorizontalBounds(density, height / 2f + 25f * density, segmented = false)
+                wave.next(playing)
                 drawWave(canvas, density)
             }
         }
-        if (waveMoves) postInvalidateDelayed(WavePhaseClock.FRAME_MS)
     }
 
-    /**
-     * The timeline as the wave the progress ring has: the played part swings and travels, the rest
-     * is a straight faint line, and the head is a dot. Same drawing, same period as the volume bar's
-     * wave, so a player with both shows one motion.
-     */
+    /** The bar of Android's own media player, at the size it has there. */
     private fun drawWave(canvas: Canvas, density: Float) {
-        val track = MeterTrack.Line(bounds.left, bounds.centerY(), bounds.right, bounds.centerY())
-        VolumeFx.wave(
-                canvas, track, progress, 3.4f * density, 4.2f * density, density,
-                0x38FFFFFF, accentColor, null, false, paint, wavePath,
-                amplitudeFollowsLevel = false, phase = waveClock.phase)
+        val stroke = WavyProgress.BAR_DP * density
+        val track = MeterTrack.Line(
+                bounds.left + stroke / 2f, bounds.centerY(),
+                bounds.right - stroke / 2f, bounds.centerY())
+        WavyProgress.draw(
+                canvas, track, progress, stroke, density,
+                0x38FFFFFF, accentColor, paint, wavePath, wave.height, wave.phase)
         paint.style = Paint.Style.FILL
     }
 

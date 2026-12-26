@@ -1722,10 +1722,12 @@ class MainActivity : WearCompanionWatchActivity(),
         if (binding.textVolumePercent.visibility == View.VISIBLE) refreshVolumeAudioBlock()
 
         isMusicPlaying = it.status == Resource.Status.SUCCESS && it.data?.playing == true
-        // Three of the four position-mark modes read this. The seek bar keeps its own copy rather
-        // than reaching back here, so it has to be told - the same way updatePlaybackTimeVisibility
-        // below is called for the readout that consults the identical flag.
+        // Three of the four position-mark modes read this, and so do the waves. The seek bar keeps
+        // its own copy rather than reaching back here, so it has to be told - the same way
+        // updatePlaybackTimeVisibility below is called for the readout that consults the identical
+        // flag.
         binding.seekBar.playing = isMusicPlaying
+        binding.seekOverlayMeter.playing = isMusicPlaying
         sessionQuickActions = if (it.status == Resource.Status.SUCCESS) {
             it.data?.mediaActionsList.orEmpty()
         } else {
@@ -9607,7 +9609,7 @@ class MainActivity : WearCompanionWatchActivity(),
                 "wave_timeline" -> OverlayProgressMeter.Mode.WAVE
                 else -> OverlayProgressMeter.Mode.TIMELINE
             }
-            animating = isMusicPlaying
+            playing = isMusicPlaying
             visibility = if (customMeter) View.VISIBLE else View.GONE
         }
     }

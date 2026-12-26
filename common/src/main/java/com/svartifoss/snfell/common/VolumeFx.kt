@@ -3,13 +3,12 @@ package com.svartifoss.snfell.common
 import android.graphics.Canvas
 import android.graphics.Paint
 import android.graphics.Path
-import android.graphics.Shader
 import androidx.core.graphics.ColorUtils
 import kotlin.math.ceil
 
 /**
- * The drawing for the volume treatments that are not a recolouring of a stroke: [wave], [ruler],
- * and the [basalt] columns.
+ * The drawing for the volume treatments that are not a recolouring of a stroke: the [ruler] and the
+ * [basalt] columns. The third one, the wave, is [WavyProgress], which the progress ring draws too.
  *
  * Written once, here, for the same reason [OverlayBackdropPatterns] is: the watch's
  * `CircularVolumeBar` and the phone's `WatchPreviewView` both draw with plain `android.graphics`
@@ -25,81 +24,9 @@ object VolumeFx {
     /** Spacing between samples when a track is turned into a polyline, in pixels. */
     private const val SAMPLE_STEP_PX = 2f
 
-    // Scratch points. A moving wave is repainted thirty times a second, so these are reused rather
-    // than allocated per call; every caller draws on its UI thread.
+    // Scratch points, reused rather than allocated per call; every caller draws on its UI thread.
     private val point = FloatArray(2)
     private val normal = FloatArray(2)
-
-    /**
-     * A wave whose size is the level: nearly straight when quiet, sharply bent when loud.
-     *
-     * [strokePx] is the weight of the wave's line and [amplitudePx] how far it may swing from the
-     * track when the level is full; they are separate because the right ratio depends on the
-     * composition (a bezel arc has room to swing, a slim meter does not). The unplayed track stays a
-     * straight, faint line so the wave reads as something the level *does* to the line rather than
-     * as the line's shape. [amplitudeFollowsLevel] turns that growth off for callers that reuse the
-     * wave for something other than a level.
-     * With [inwardOnly] the crests only ever move toward the inside of an arc, which keeps the
-     * outer edge on the bezel where the layout reserved room for it; a line has no inside and
-     * oscillates evenly about its axis instead.
-     * [phase] (a fraction of a wavelength, see [MeterShape.wavePhase]) slides the crests along the
-     * track; a caller that animates it keeps the line moving the way the Expressive face's ring
-     * keeps turning, and one that leaves it at zero draws the still wave.
-     */
-    fun wave(
-            canvas: Canvas,
-            track: MeterTrack,
-            level: Float,
-            strokePx: Float,
-            amplitudePx: Float,
-            density: Float,
-            trackColor: Int,
-            fillColor: Int,
-            fillShader: Shader?,
-            inwardOnly: Boolean,
-            paint: Paint,
-            path: Path,
-            amplitudeFollowsLevel: Boolean = true,
-            phase: Float = 0f
-    ) {
-        paint.style = Paint.Style.STROKE
-        paint.strokeCap = Paint.Cap.ROUND
-        paint.strokeJoin = Paint.Join.ROUND
-        paint.pathEffect = null
-        paint.shader = null
-
-        paint.color = trackColor
-        paint.strokeWidth = strokePx * 0.6f
-        buildPath(path, track, 0f, 1f, 0f, 0f, inwardOnly)
-        canvas.drawPath(path, paint)
-
-        val clamped = level.coerceIn(0f, 1f)
-        if (clamped <= 0.005f) return
-
-        val cycles = MeterShape.waveCycles(track.length, MeterShape.WAVELENGTH_DP * density)
-        // A volume wave grows with the level; a progress wave is the same size all the way, since
-        // how far along a track is has nothing to do with how loud it is.
-        val amplitude = amplitudePx *
-                if (amplitudeFollowsLevel) MeterShape.waveAmplitude(clamped) else 1f
-        paint.strokeWidth = strokePx
-        if (fillShader != null) paint.shader = fillShader else paint.color = fillColor
-        buildPath(path, track, 0f, clamped, amplitude, cycles, inwardOnly, phase)
-        canvas.drawPath(path, paint)
-        paint.shader = null
-
-        // A dot where the wave ends names the level; the wave itself can finish on any phase.
-        track.pointAt(clamped, point)
-        track.normalAt(clamped, normal)
-        val offset = displacement(clamped, amplitude, cycles, inwardOnly, phase)
-        paint.style = Paint.Style.FILL
-        paint.color = fillColor
-        canvas.drawCircle(
-                point[0] + normal[0] * offset,
-                point[1] + normal[1] * offset,
-                strokePx * 0.78f,
-                paint)
-        paint.style = Paint.Style.STROKE
-    }
 
     /**
      * A graduated scale: a hairline with a mark every 5 percent, a longer one every 25, and a
@@ -142,11 +69,11 @@ object VolumeFx {
         // The baseline: faint all the way, bright up to the level.
         paint.strokeWidth = tickPx * 0.2f
         paint.color = trackColor
-        buildPath(path, track, 0f, 1f, 0f, 0f, false)
+        buildPath(path, track, 0f, 1f)
         canvas.drawPath(path, paint)
         if (clamped > 0.005f) {
             paint.color = fillColor
-            buildPath(path, track, 0f, clamped, 0f, 0f, false)
+            buildPath(path, track, 0f, clamped)
             canvas.drawPath(path, paint)
         }
 
@@ -326,47 +253,14 @@ object VolumeFx {
         canvas.drawPath(path, paint)
     }
 
-    private fun displacement(
-            t: Float,
-            amplitude: Float,
-            cycles: Float,
-            inwardOnly: Boolean,
-            phase: Float = 0f
-    ): Float {
-        val offset = MeterShape.waveOffset(t, cycles, inwardOnly, phase)
-        // An inward-only wave spans [-1, 0] rather than [-1, 1], so it is doubled to swing as far.
-        return amplitude * (if (inwardOnly) 2f else 1f) * offset
-    }
-
-    /**
-     * Rebuilds [path] as a polyline following [track] from fraction [from] to [to], with the wave
-     * displacement applied when [amplitude] is non-zero.
-     */
-    private fun buildPath(
-            path: Path,
-            track: MeterTrack,
-            from: Float,
-            to: Float,
-            amplitude: Float,
-            cycles: Float,
-            inwardOnly: Boolean,
-            phase: Float = 0f
-    ) {
+    /** Rebuilds [path] as a polyline following [track] from fraction [from] to [to]. */
+    private fun buildPath(path: Path, track: MeterTrack, from: Float, to: Float) {
         path.reset()
         val span = (to - from).coerceAtLeast(0f)
         val steps = ceil(track.length * span / SAMPLE_STEP_PX).toInt().coerceIn(2, 720)
         for (step in 0..steps) {
-            val t = from + span * step / steps
-            track.pointAt(t, point)
-            var x = point[0]
-            var y = point[1]
-            if (amplitude != 0f) {
-                track.normalAt(t, normal)
-                val offset = displacement(t, amplitude, cycles, inwardOnly, phase)
-                x += normal[0] * offset
-                y += normal[1] * offset
-            }
-            if (step == 0) path.moveTo(x, y) else path.lineTo(x, y)
+            track.pointAt(from + span * step / steps, point)
+            if (step == 0) path.moveTo(point[0], point[1]) else path.lineTo(point[0], point[1])
         }
     }
 }

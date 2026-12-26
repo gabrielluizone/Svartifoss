@@ -1,6 +1,5 @@
 package com.svartifoss.snfell.common
 
-import kotlin.math.PI
 import kotlin.math.abs
 import kotlin.math.cos
 import kotlin.math.hypot
@@ -85,53 +84,8 @@ sealed class MeterTrack {
 }
 
 /**
- * The phase of a travelling wave, advanced one drawn frame at a time.
- *
- * The volume bar, the progress ring and the seek timeline all draw the same wave and used to carry
- * three copies of this bookkeeping. The phase is accumulated rather than derived from the clock so
- * that a wave which stops (the music pauses, the panel closes) resumes where it stood instead of
- * snapping to wherever the clock says it would have got to; and a long gap between two frames is
- * clamped, so a view that was off screen does not throw the crests across the track when it
- * returns. Pure (the caller passes the time), so the rules are pinned by a JVM test.
- */
-class WavePhaseClock {
-
-    /** How far the crests have travelled, as a fraction of one wavelength (0 up to 1). */
-    var phase: Float = 0f
-        private set
-
-    private var lastFrameAt = 0L
-
-    /**
-     * Advances [phase] by the time since the previous frame when [moving], or holds it still and
-     * forgets the previous frame when not, so the next moving frame starts without a jump.
-     * Returns the phase to draw with.
-     */
-    fun advance(moving: Boolean, nowMs: Long): Float {
-        if (!moving) {
-            lastFrameAt = 0L
-            return phase
-        }
-        if (lastFrameAt != 0L) {
-            val elapsed = (nowMs - lastFrameAt).coerceIn(0L, MAX_STEP_MS)
-            phase = (phase + elapsed.toFloat() / MeterShape.WAVE_PERIOD_MS) % 1f
-        }
-        lastFrameAt = nowMs
-        return phase
-    }
-
-    companion object {
-        /** About thirty frames a second: smooth to the eye at half the cost of sixty. */
-        const val FRAME_MS = 33L
-
-        /** The longest stretch one frame may advance the wave by. */
-        const val MAX_STEP_MS = 100L
-    }
-}
-
-/**
- * The numbers behind the volume styles that are not a recolouring of an arc: how a wave bends, where
- * a ruler puts its marks, how tall each basalt column stands and how much of it is lit.
+ * The numbers behind the volume styles that are not a recolouring of an arc: how high a wave stands,
+ * where a ruler puts its marks, how tall each basalt column stands and how much of it is lit.
  *
  * Every function is pure. The drawing that turns these into pixels is [VolumeFx]; keeping the
  * decisions here is what lets a test say "a louder level bends the wave more" or "the level can
@@ -148,14 +102,8 @@ object MeterShape {
 
     // ---- Wave ------------------------------------------------------------------------------
 
-    /**
-     * Distance between two wave crests, in density-independent pixels.
-     *
-     * Long enough for each crest to read as a smooth swell, the way the Expressive face's wavy ring
-     * does, rather than as a fine zigzag: at 15 dp the same wave looked like a rough edge on a
-     * 200 dp watch.
-     */
-    const val WAVELENGTH_DP = 26f
+    /** How thick the wave's line is on a straight meter, as a share of the meter's own thickness. */
+    const val WAVE_SHARE = .36f
 
     /** The smallest amplitude (as a share of the largest) a non-silent level is drawn with. */
     const val WAVE_FLOOR = 0.18f
@@ -171,48 +119,6 @@ object MeterShape {
         val clamped = level.coerceIn(0f, 1f)
         if (clamped <= 0.005f) return 0f
         return WAVE_FLOOR + (1f - WAVE_FLOOR) * clamped
-    }
-
-    /** How many crests fit on a track [length] long, never fewer than one. */
-    fun waveCycles(length: Float, wavelength: Float): Float =
-            max(1f, length / max(1f, wavelength))
-
-    /**
-     * How long the wave takes to travel one full wavelength, in milliseconds.
-     *
-     * Slow enough to read as the line breathing rather than as a flicker, and a whole number of
-     * cycles per turn so the repeat is invisible. The same value drives the volume and progress
-     * waves, because two moving waves on one watch at different speeds would look like a mistake.
-     */
-    const val WAVE_PERIOD_MS = 1700L
-
-    /** The phase (0 up to, never including, 1 - a fraction of a wavelength) after [elapsedMs]. */
-    fun wavePhase(elapsedMs: Long): Float =
-            ((elapsedMs % WAVE_PERIOD_MS + WAVE_PERIOD_MS) % WAVE_PERIOD_MS).toFloat() /
-                    WAVE_PERIOD_MS
-
-    /**
-     * Sideways displacement of the wave at fraction [t], in units of half its peak-to-peak size.
-     *
-     * Symmetric waves swing about the track, within -1..1, and ease in over the first stretch so
-     * they grow out of the baseline instead of starting with a kink. With [inwardOnly] the wave
-     * touches the track and only ever moves away from it on one side, within -1..0: that is what an
-     * arc on the bezel needs, because the layout reserved room for the arc and not for a crest
-     * poking out past it. Both are anchored at the quiet end, so a wave that travels (a [phase]
-     * that moves) leaves the start of the track still and swings only from just after it.
-     *
-     * [phase] is how far the crests have travelled, as a fraction of one wavelength: growing it
-     * moves them along the track toward the loud end, which is what makes the line look alive.
-     */
-    fun waveOffset(t: Float, cycles: Float, inwardOnly: Boolean = false, phase: Float = 0f): Float {
-        val angle = 2.0 * PI * (cycles * t - phase)
-        val raw = if (inwardOnly) ((cos(angle) - 1.0) / 2.0).toFloat() else sin(angle).toFloat()
-        return raw * smoothStep(0f, 0.08f, t)
-    }
-
-    private fun smoothStep(edge0: Float, edge1: Float, x: Float): Float {
-        val t = ((x - edge0) / (edge1 - edge0)).coerceIn(0f, 1f)
-        return t * t * (3f - 2f * t)
     }
 
     // ---- Ruler -----------------------------------------------------------------------------

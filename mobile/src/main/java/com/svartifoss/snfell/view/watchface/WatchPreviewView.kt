@@ -88,6 +88,8 @@ import com.svartifoss.snfell.common.SeekGlyphs
 import com.svartifoss.snfell.common.SeekMarkerVisibility
 import com.svartifoss.snfell.common.TextBackdropSpec
 import com.svartifoss.snfell.common.VolumeFx
+import com.svartifoss.snfell.common.WaveClock
+import com.svartifoss.snfell.common.WavyProgress
 import com.svartifoss.snfell.common.TextBackdropStyle
 import com.svartifoss.snfell.common.TextOutlineSpec
 import com.svartifoss.snfell.common.TextOutlineStyle
@@ -161,9 +163,6 @@ import com.svartifoss.snfell.view.NEUTRAL_WATCH_ACCENT
  * switches to the real round/square shape, aspect ratio and dp extent. Geometry mirrors the real
  * classic View face and Compose faces in `wear/`. Purely decorative - not interactive.
  */
-/** The miniature redraws a travelling wave about thirty times a second, like the watch does. */
-private const val WAVE_PREVIEW_FRAME_MS = 33L
-
 class WatchPreviewView @JvmOverloads constructor(
         context: Context,
         attrs: AttributeSet? = null
@@ -773,8 +772,10 @@ class WatchPreviewView @JvmOverloads constructor(
     private val marqueeEpochs = HashMap<String, Long>()
     private val marqueeSeen = HashSet<String>()
     private var transientAnimationActive = false
-    /** Set by any wave drawn this frame; see [previewWavePhase]. */
+    /** Set by a wave drawn this frame that still moves; see [previewWave]. */
     private var wavePreviewActive = false
+    private val volumeWave = WaveClock()
+    private val progressWave = WaveClock()
     private var buttonsCurveStyle = MiniButtonPlacement.ARC.value
     private var buttonsBgStyle = "glass"
     private var buttonsShape = "pill"
@@ -3655,26 +3656,28 @@ class WatchPreviewView @JvmOverloads constructor(
         marqueeEpochs.keys.retainAll(marqueeSeen)
         marqueeSeen.clear()
 
-        if ((marqueeActive || transientAnimationActive) && isShown) {
+        if ((marqueeActive || transientAnimationActive || wavePreviewActive) && isShown) {
             postInvalidateOnAnimation()
-        } else if (wavePreviewActive && isShown) {
-            // A wave style is travelling, as it does on the watch; about thirty frames a second is
-            // plenty for it and spares a miniature this heavy from redrawing at the display's rate.
-            postInvalidateDelayed(WAVE_PREVIEW_FRAME_MS)
         }
     }
 
     /**
-     * Where the travelling wave's crests are now, and a request to keep drawing them.
-     *
-     * Every wave site calls this rather than reading the clock itself, so the volume bar, the
-     * progress ring and any other wave in one frame are at the same phase - as they are on the
-     * watch, where all of them run off one period ([MeterShape.WAVE_PERIOD_MS]).
+     * Moves [wave] on to this frame, and asks for the next one for as long as it moves. A miniature
+     * that only makes a picture shows the wave standing: it has no next frame, and would catch one
+     * that starts to rise lying flat.
      */
-    private fun previewWavePhase(): Float {
-        wavePreviewActive = true
-        return MeterShape.wavePhase(android.os.SystemClock.uptimeMillis())
+    private fun previewWave(wave: WaveClock, playing: Boolean): WaveClock {
+        if (wave.advance(playing, isShown, previewAnimationTimeMillis())) {
+            wavePreviewActive = true
+        }
+        return wave
     }
+
+    /** The progress wave lies flat while the music is paused, but not while it is being chosen: a
+     *  flat one looks like the other styles. */
+    private fun previewProgressWave(): WaveClock = previewWave(progressWave,
+            isPlayingShown() || focusedPreference == MiscPreferences.WEAR_PROGRESS_STYLE.key ||
+                    focusedPreference == MiscPreferences.WEAR_SEEK_LAYOUT.key)
 
     private fun previewGeometry(): PreviewGeometry {
         val viewMin = min(width, height).toFloat()
@@ -8324,9 +8327,7 @@ class WatchPreviewView @JvmOverloads constructor(
                             intArrayOf(0xFFFF4F9A.toInt(), 0xFFFFC857.toInt(), 0xFF65D6FF.toInt()),
                             null, Shader.TileMode.CLAMP))
             "wave" -> volumeArcTracks(bounds).forEach { track ->
-                VolumeFx.wave(canvas, track, SAMPLE_VOLUME, baseStroke * 0.95f, baseStroke * 0.58f,
-                        dp(1f), 0x35FFFFFF, accent, null, true, strokePaint, previewMeterPath,
-                        phase = previewWavePhase())
+                drawPreviewVolumeWave(canvas, track, baseStroke * 0.95f, dp, 0x35FFFFFF, accent)
             }
             "ruler" -> volumeArcTracks(bounds).forEach { track ->
                 VolumeFx.ruler(canvas, track, SAMPLE_VOLUME, baseStroke * 1.4f,
@@ -8395,6 +8396,16 @@ class WatchPreviewView @JvmOverloads constructor(
                     50f, -100f)
         }
         return tracks
+    }
+
+    private fun drawPreviewVolumeWave(
+            canvas: Canvas, track: MeterTrack, stroke: Float, dp: (Float) -> Float,
+            trackColor: Int, fillColor: Int
+    ) {
+        val wave = previewWave(volumeWave, playing = true)
+        WavyProgress.draw(canvas, track, SAMPLE_VOLUME, stroke, dp(1f), trackColor, fillColor,
+                strokePaint, previewMeterPath,
+                wave.height * MeterShape.waveAmplitude(SAMPLE_VOLUME), wave.phase)
     }
 
     private fun previewLineTrack(bounds: RectF, vertical: Boolean): MeterTrack = if (vertical) {
@@ -8643,11 +8654,9 @@ class WatchPreviewView @JvmOverloads constructor(
 
         when (volumeStyle) {
             "wave" -> {
-                VolumeFx.wave(canvas, previewLineTrack(bounds, vertical), SAMPLE_VOLUME,
-                        min(bounds.width(), bounds.height()) * .28f,
-                        min(bounds.width(), bounds.height()) * .4f, dp(1f),
-                        trackColor, fillColor, null, false, strokePaint, previewMeterPath,
-                        phase = previewWavePhase())
+                drawPreviewVolumeWave(canvas, previewLineTrack(bounds, vertical),
+                        min(bounds.width(), bounds.height()) * MeterShape.WAVE_SHARE, dp,
+                        trackColor, fillColor)
                 return
             }
             "ruler" -> {
@@ -8834,15 +8843,16 @@ class WatchPreviewView @JvmOverloads constructor(
 
     /** Mirrors the watch's wave timeline: the played part swings and travels, as the ring's does. */
     private fun drawPreviewSeekWave(canvas: Canvas, geometry: PreviewGeometry, dp: (Float) -> Float) {
-        val width = min(geometry.bounds.width() * .68f, dp(132f))
+        val stroke = dp(WavyProgress.BAR_DP)
+        val width = min(geometry.bounds.width() * .68f, dp(132f)) - stroke
         val cy = geometry.cy + dp(25f)
-        VolumeFx.wave(
+        val wave = previewProgressWave()
+        WavyProgress.draw(
                 canvas,
                 MeterTrack.Line(geometry.cx - width / 2f, cy, geometry.cx + width / 2f, cy),
-                SAMPLE_PROGRESS, dp(3.4f), dp(4.2f), dp(1f), 0x38FFFFFF,
-                resolveTint(progressMode, progressCustom, progressDesaturated), null, false,
-                strokePaint, previewMeterPath, amplitudeFollowsLevel = false,
-                phase = previewWavePhase())
+                SAMPLE_PROGRESS, stroke, dp(1f), 0x38FFFFFF,
+                resolveTint(progressMode, progressCustom, progressDesaturated),
+                strokePaint, previewMeterPath, wave.height, wave.phase)
     }
 
     private fun drawPreviewSeekTimeline(
@@ -11077,12 +11087,25 @@ class WatchPreviewView @JvmOverloads constructor(
 
         when (progressStyle) {
             "wave" -> {
-                VolumeFx.wave(canvas,
-                        MeterTrack.Arc(ringRect.centerX(), ringRect.centerY(),
-                                ringRect.width() / 2f, layoutStart, layoutSweep),
-                        progressFraction(), baseStroke * .7f, baseStroke * .32f, dp(1f),
-                        0x33FFFFFF, progressColor, null, true, strokePaint, previewMeterPath,
-                        amplitudeFollowsLevel = false, phase = previewWavePhase())
+                val wave = previewProgressWave()
+                val line = baseStroke * WavyProgress.RING_SHARE
+                val track = WavyProgress.ringTrack(cx, cy, ringRect.width() / 2f, baseStroke,
+                        layoutStart, layoutSweep)
+                WavyProgress.draw(canvas, track, progressFraction(), line, dp(1f), 0x33FFFFFF,
+                        progressColor, strokePaint, previewMeterPath, wave.height, wave.phase)
+                if (progressLayout == "double") {
+                    // The outer ring's own wave again, as on the watch.
+                    val innerWidth = baseStroke * .76f
+                    WavyProgress.draw(canvas,
+                            WavyProgress.ringTrack(cx, cy, ringRect.width() / 2f - dp(7f),
+                                    innerWidth, layoutStart, layoutSweep),
+                            progressFraction(), innerWidth * WavyProgress.RING_SHARE, dp(1f),
+                            0x33FFFFFF,
+                            resolveSecondaryTint(progressMode, progressCustom, progressDesaturated),
+                            strokePaint, previewMeterPath, wave.height, wave.phase,
+                            WavyProgress.waves(track, line, dp(1f)),
+                            WavyProgress.amplitude(line, dp(1f)))
+                }
                 return
             }
             "minutes" -> {

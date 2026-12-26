@@ -16,13 +16,11 @@ import android.view.View
 import android.view.animation.LinearInterpolator
 import android.graphics.Path
 import com.svartifoss.snfell.common.ColorHarmony
-import com.svartifoss.snfell.common.MeterTrack
 import com.svartifoss.snfell.common.ProgressFx
 import com.svartifoss.snfell.common.ProgressScale
 import com.svartifoss.snfell.common.ProgressShape
-import com.svartifoss.snfell.common.VolumeFx
-import com.svartifoss.snfell.common.WavePhaseClock
 import com.svartifoss.snfell.common.SeekMarkerVisibility
+import com.svartifoss.snfell.common.WavyProgress
 import com.svartifoss.snfell.R
 import com.svartifoss.snfell.watch.util.WatchMotion
 import com.svartifoss.snfell.watch.view.panel.PanelReadout
@@ -233,13 +231,8 @@ class CircularProgressSeekBar : View {
     private var displayProgress = 0f
     private var progressAnimator: ValueAnimator? = null
 
-    /**
-     * Where the [RingStyle.WAVE] crests have got to. The wave travels along the ring while music
-     * plays - the way the Expressive face's ring keeps turning - and stands still while it is
-     * paused; [WavePhaseClock] is why a pause and resume does not make it jump.
-     */
-    private val waveClock = WavePhaseClock()
-    private val wavePhase: Float get() = waveClock.phase
+    /** Moves [RingStyle.WAVE]: it travels while the music plays and lies flat when it pauses. */
+    private val wave = WaveFrames(this)
     private val touchBand = resources.getDimension(R.dimen.seek_bar_touch_band)
 
     private val touchLocation = IntArray(2)
@@ -262,7 +255,8 @@ class CircularProgressSeekBar : View {
         }
 
     /**
-     * Whether music is actually playing, which three of the four [markerVisibility] modes consult.
+     * Whether music is actually playing, which three of the four [markerVisibility] modes and the
+     * [RingStyle.WAVE] consult.
      *
      * A paused session and true idle both count as not playing, matching how `MainActivity`
      * resolves `wear_track_time_mode` from the same flag.
@@ -271,7 +265,10 @@ class CircularProgressSeekBar : View {
         set(value) {
             if (field != value) {
                 field = value
-                if (markerVisibility != SeekMarkerVisibility.DURING_SEEK) invalidate()
+                if (markerVisibility != SeekMarkerVisibility.DURING_SEEK ||
+                        ringStyle == RingStyle.WAVE) {
+                    invalidate()
+                }
             }
         }
 
@@ -704,10 +701,7 @@ class CircularProgressSeekBar : View {
             return
         }
 
-        // Not while the ring is faded out under an overlay: nobody can see it travel then.
-        val waveMoves = ringStyle == RingStyle.WAVE && playing && isShown && alpha > 0.01f &&
-                WatchMotion.decoration
-        waveClock.advance(waveMoves, android.os.SystemClock.uptimeMillis())
+        if (ringStyle == RingStyle.WAVE) wave.next(playing)
 
         val baseWidth = effectiveStrokeWidth()
         drawRingStyle(canvas, circleBounds, baseWidth, allowPaletteGradient = true)
@@ -723,10 +717,6 @@ class CircularProgressSeekBar : View {
             foregroundPaint.color = originalColor
         }
 
-        // One frame at a time, and only while it is visible and something is playing: a ring that
-        // is paused, hidden or in another style schedules nothing, so it costs nothing.
-        if (waveMoves) postInvalidateDelayed(WavePhaseClock.FRAME_MS)
-
         // The tick is a mark *on* the band, so it is inside the early return above rather than
         // beside it: with the ring hidden it would be a lone dash at the screen edge, which is a
         // different object rather than a smaller version of the same one.
@@ -734,6 +724,12 @@ class CircularProgressSeekBar : View {
                 SeekMarkerVisibility.shouldDraw(markerVisibility, isDragging, playing)) {
             drawSeekOriginMarker(canvas, baseWidth)
         }
+    }
+
+    /** Fading a view in does not draw it again, and the wave stood still while it was out. */
+    override fun onSetAlpha(alpha: Int): Boolean {
+        if (ringStyle == RingStyle.WAVE) invalidate()
+        return super.onSetAlpha(alpha)
     }
 
     /**
@@ -974,26 +970,20 @@ class CircularProgressSeekBar : View {
                     drawHeadDot(canvas, bounds, baseWidth * 1.15f, start + playedSweep)
                 }
             }
-            RingStyle.WAVE -> VolumeFx.wave(
-                    canvas,
-                    MeterTrack.Arc(
-                            bounds.centerX(), bounds.centerY(), bounds.width() / 2f,
-                            start, totalSweep),
-                    displayProgress,
-                    // Lighter than the solid ring and swinging less than the volume bar's: a thick
-                    // edge layout multiplies both, and at the full figures the crests ran into the
-                    // buttons inside and the line was cut by the bezel outside.
-                    baseWidth * .7f,
-                    baseWidth * .32f,
-                    resources.displayMetrics.density,
-                    backgroundPaint.color,
-                    foregroundPaint.color,
-                    null,
-                    true,
-                    fxPaint,
-                    fxPath,
-                    amplitudeFollowsLevel = false,
-                    phase = wavePhase)
+            RingStyle.WAVE -> {
+                val density = resources.displayMetrics.density
+                // The inner ring of a double layout has the outer one's wave, so that the two run
+                // side by side instead of into each other.
+                val outerLine = effectiveStrokeWidth() * WavyProgress.RING_SHARE
+                val outerTrack = waveTrack(circleBounds, effectiveStrokeWidth())
+                WavyProgress.draw(
+                        canvas, waveTrack(bounds, baseWidth), displayProgress,
+                        baseWidth * WavyProgress.RING_SHARE, density,
+                        backgroundPaint.color, foregroundPaint.color, fxPaint, fxPath,
+                        wave.height, wave.phase,
+                        WavyProgress.waves(outerTrack, outerLine, density),
+                        WavyProgress.amplitude(outerLine, density))
+            }
             RingStyle.MINUTES -> ProgressFx.minutes(
                     canvas, bounds, start, totalSweep, displayProgress, trackDurationMs,
                     baseWidth, foregroundPaint.color, backgroundPaint.color, fxPaint)
@@ -1006,6 +996,10 @@ class CircularProgressSeekBar : View {
         foregroundPaint.pathEffect = null
         backgroundPaint.pathEffect = null
     }
+
+    private fun waveTrack(bounds: RectF, ringWidth: Float) = WavyProgress.ringTrack(
+            bounds.centerX(), bounds.centerY(), bounds.width() / 2f, ringWidth,
+            ringLayout.startAngle, ringLayout.sweepAngle)
 
     private fun drawSolidRing(
             canvas: Canvas,

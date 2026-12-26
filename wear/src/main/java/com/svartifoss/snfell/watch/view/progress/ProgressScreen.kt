@@ -186,7 +186,7 @@ fun ProgressScreen(
                             "wave_timeline" -> OverlayProgressMeter.Mode.WAVE
                             else -> OverlayProgressMeter.Mode.TIMELINE
                         }
-                        meter.animating = state.playing
+                        meter.playing = state.playing
                     })
         }
 

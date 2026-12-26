@@ -17,8 +17,7 @@ import com.svartifoss.snfell.R
 import com.svartifoss.snfell.common.MeterShape
 import com.svartifoss.snfell.common.MeterTrack
 import com.svartifoss.snfell.common.VolumeFx
-import com.svartifoss.snfell.common.WavePhaseClock
-import com.svartifoss.snfell.watch.util.WatchMotion
+import com.svartifoss.snfell.common.WavyProgress
 import kotlin.math.atan2
 import kotlin.math.cos
 import kotlin.math.hypot
@@ -237,9 +236,8 @@ class CircularVolumeBar : android.view.View {
     private val basaltBounds = RectF()
     private val scratchPath = Path()
 
-    /** How far the [VolumeStyle.WAVE] crests have travelled - see [WavePhaseClock]. */
-    private val waveClock = WavePhaseClock()
-    private val wavePhase: Float get() = waveClock.phase
+    /** Moves [VolumeStyle.WAVE], for as long as the bar is on the screen. */
+    private val wave = WaveFrames(this)
     private val touchBand = resources.getDimension(R.dimen.seek_bar_touch_band)
 
     private val nominalStroke = resources.getDimension(R.dimen.seek_bar_width)
@@ -439,14 +437,24 @@ class CircularVolumeBar : android.view.View {
     override fun onDraw(canvas: Canvas) {
         super.onDraw(canvas)
 
-        // A wave bar keeps travelling for as long as it is on screen - the volume panel is only ever
-        // up while somebody is adjusting - and schedules nothing otherwise, so any other style, and
-        // a hidden bar, cost no frames.
-        val waveMoves = barStyle == VolumeStyle.WAVE && isShown && alpha > 0.01f &&
-                WatchMotion.decoration
-        waveClock.advance(waveMoves, android.os.SystemClock.uptimeMillis())
+        // It travels whether or not music plays: the panel is only up while somebody turns the
+        // volume.
+        if (barStyle == VolumeStyle.WAVE) wave.next(playing = true)
         drawVolume(canvas)
-        if (waveMoves) postInvalidateDelayed(WavePhaseClock.FRAME_MS)
+    }
+
+    /** Fading a view in does not draw it again, and the wave stood still while it was out. */
+    override fun onSetAlpha(alpha: Int): Boolean {
+        if (barStyle == VolumeStyle.WAVE) invalidate()
+        return super.onSetAlpha(alpha)
+    }
+
+    /** The wave stands higher the louder it is. */
+    private fun drawWave(canvas: Canvas, track: MeterTrack, stroke: Float, trackColor: Int, fillColor: Int) {
+        WavyProgress.draw(
+                canvas, track, volume, stroke, resources.displayMetrics.density,
+                trackColor, fillColor, strokePaint, scratchPath,
+                wave.height * MeterShape.waveAmplitude(volume), wave.phase)
     }
 
     private fun drawVolume(canvas: Canvas) {
@@ -566,11 +574,7 @@ class CircularVolumeBar : android.view.View {
                 drawArc(canvas, baseStroke * .42f, Paint.Cap.ROUND,
                         0x16FFFFFF, 0xD9FFFFFF.toInt())
             VolumeStyle.WAVE -> activeArcGeometries().forEach { geometry ->
-                VolumeFx.wave(
-                        canvas, arcTrack(geometry), volume, baseStroke * 0.95f, baseStroke * 0.58f,
-                        resources.displayMetrics.density,
-                        0x35FFFFFF, accentColorInt, null, true, strokePaint, scratchPath,
-                        phase = wavePhase)
+                drawWave(canvas, arcTrack(geometry), baseStroke * 0.95f, 0x35FFFFFF, accentColorInt)
             }
             VolumeStyle.RULER -> activeArcGeometries().forEach { geometry ->
                 VolumeFx.ruler(
@@ -967,11 +971,8 @@ class CircularVolumeBar : android.view.View {
         val thicknessPx = min(bounds.width(), bounds.height())
         when (barStyle) {
             VolumeStyle.WAVE -> {
-                VolumeFx.wave(
-                        canvas, lineTrack(bounds, vertical), volume, thicknessPx * .28f,
-                        thicknessPx * .4f, resources.displayMetrics.density,
-                        trackColor, fillColor, null, false, strokePaint, scratchPath,
-                        phase = wavePhase)
+                drawWave(canvas, lineTrack(bounds, vertical), thicknessPx * MeterShape.WAVE_SHARE,
+                        trackColor, fillColor)
                 return
             }
             VolumeStyle.RULER -> {
