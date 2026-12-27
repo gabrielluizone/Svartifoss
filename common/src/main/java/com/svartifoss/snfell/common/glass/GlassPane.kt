@@ -154,8 +154,11 @@ class GlassPane {
         }
     }
 
-    private companion object {
-        const val ROOM = 8
-        const val PLAIN = .86f
+    companion object {
+        /** How wide the line of light is, for a caller that gives [draw] a path of its own. */
+        const val LINE_WIDTH = GlassRecipe.RIM_WIDTH
+
+        private const val ROOM = 8
+        private const val PLAIN = .86f
     }
 }

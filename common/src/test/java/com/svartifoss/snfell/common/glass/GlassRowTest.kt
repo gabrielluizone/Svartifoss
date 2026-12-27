@@ -1,8 +1,11 @@
 package com.svartifoss.snfell.common.glass
 
+import com.svartifoss.snfell.common.TransportRow
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import kotlin.math.abs
+import kotlin.math.hypot
 
 class GlassRowTest {
     private fun cut(open: Float, previous: Float = 0f, middle: Float = 0f, next: Float = 0f) =
@@ -68,6 +71,83 @@ class GlassRowTest {
         }
         for (open in listOf(.05f, .3f, .6f)) assertEquals("$open", 1, loops(open))
         assertEquals(3, loops(.99f))
+    }
+
+    /** Every row that Glance and KitKat can have, on every size of screen there is. */
+    private fun rows(): List<Triple<String, Float, TransportRow.Layout>> = buildList {
+        for (face in TransportRow.faces) for (screen in listOf(192f, 206f, 225f, 233f, 240f)) {
+            for (time in listOf(true, false)) for (progress in listOf(true, false)) {
+                for (minis in listOf(true, false)) for (offset in listOf(null, -.065f, 0f, .05f)) {
+                    val rail = offset?.let { TransportRow.Rail(it, stacked = it == -.065f) }
+                    add(Triple("$face $screen time=$time progress=$progress minis=$minis rail=$offset", screen,
+                            TransportRow.layout(face, minis, progress, time, rail, screen)))
+                }
+            }
+        }
+    }
+
+    @Test
+    fun aLayoutsButtonsFillTheRoomOfTheOpaqueOnesAndStayOnTheRoundScreen() {
+        for ((name, screen, layout) in rows()) for (open in listOf(0f, .5f, 1f)) {
+            val buttons = GlassRow.buttons(layout, screen, open)
+            assertEquals(name, layout.controls * screen, buttons.middle.centerY, .01f)
+            assertEquals(name, layout.centerSize * screen, buttons.middle.height, .01f)
+            assertTrue(name, buttons.previous.right <= buttons.middle.left + .01f ||
+                    buttons.previous.top > buttons.middle.top)
+            for (piece in listOf(buttons.previous, buttons.middle, buttons.next)) {
+                val corner = piece.topLeft
+                val x = abs(piece.centerX - screen / 2f) + piece.width / 2f - corner
+                val y = abs(piece.centerY - screen / 2f) + piece.height / 2f - corner
+                assertTrue(name, hypot(x, y) + corner < screen / 2f - 1f)
+            }
+        }
+    }
+
+    @Test
+    fun aRowIsOneSheetAndPreviousAndNextBelowPlayAreAnother() {
+        val tints = GlassRowTints(GlassTone.BOTH, 0xFF3366FF.toInt()).at(1f)
+        for ((name, screen, layout) in rows()) {
+            val orders = GlassRow.buttons(layout, screen, 1f).orders(GlassStyle.CLEAR, tints)
+            assertTrue(name, orders.size <= GlassButtons.SHEETS)
+            assertEquals(name, 3, orders.sumOf { it.cut.pieces.size })
+            for (order in orders) {
+                assertEquals(name, order.cut.pieces.size, order.tints.size)
+                // The dark tint is that of play, whichever sheet play is on.
+                order.cut.pieces.zip(order.tints).forEach { (piece, tint) ->
+                    assertEquals(name, abs(piece.centerY - layout.controls * screen) < 1f &&
+                            piece.width > layout.centerSize * screen - .01f, tint == tints[1])
+                }
+            }
+        }
+    }
+
+    @Test
+    fun playIsRoundWhilePausedAndSquareWhilePlayingWhereItHasNoRowToJoin() {
+        val layout = TransportRow.layout("kitkat", false, true, true, TransportRow.Rail(.05f, false), 233f)
+        val paused = GlassRow.buttons(layout, 233f, 0f).middle
+        val playing = GlassRow.buttons(layout, 233f, 1f).middle
+        assertEquals(paused.half, paused.topLeft, .01f)
+        assertEquals(playing.half * 2f * GlassRow.CORNER, playing.topLeft, .01f)
+    }
+
+    @Test
+    fun whatAnswersToAFingerIsLargeEnoughAndNeverOverlaps() {
+        for ((name, screen, layout) in rows()) {
+            val (previous, middle, next) = GlassRow.touch(layout, screen)
+            if (layout.stepY != layout.controls) continue
+            assertEquals(name, previous.right, middle.left, .01f)
+            assertEquals(name, middle.right, next.left, .01f)
+            for (area in listOf(previous, middle, next)) {
+                assertTrue(name, area.width >= 48f - .01f && area.height >= 48f - .01f)
+                assertTrue(name, area.left > 0f && area.right < screen)
+            }
+            // Each button lies in its own area, moving or not.
+            for (open in listOf(0f, 1f)) GlassRow.buttons(layout, screen, open).run {
+                assertTrue(name, this.previous.centerX in previous.left..previous.right)
+                assertTrue(name, this.next.centerX in next.left..next.right)
+                assertEquals(name, middle.width, this.middle.width, middle.width * .12f)
+            }
+        }
     }
 
     @Test

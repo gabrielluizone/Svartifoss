@@ -902,6 +902,20 @@ object FaceGeometry {
         const val ARTIST_ROW_DP = 13f
     }
 
+    /** The Material layout's row: play in a ring, and an action with a 48 dp target at each side. */
+    object Material {
+        const val DISC = .30f
+        const val RING_DP = 4.5f
+        const val SIDE_DP = 48f
+
+        /** How far the middle of a side action is from the middle of the screen, in dp. The watch
+         *  shares the room around the three equally, in a row nine tenths of the screen wide. */
+        fun sideOffsetDp(screenDp: Float): Float = (.30f + DISC / 6f) * screenDp - SIDE_DP / 6f
+
+        /** The disc of glass in the ring, with a little air between the two. */
+        fun glassRadiusDp(screenDp: Float): Float = DISC * screenDp / 2f - RING_DP - 2.5f
+    }
+
     /** The detail table and what stands over it. [MetadataColumn] says how many rows fit. */
     object Metadata {
         /** The depths the whole column's width is measured between. */

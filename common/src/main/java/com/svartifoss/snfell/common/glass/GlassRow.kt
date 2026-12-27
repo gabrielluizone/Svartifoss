@@ -1,5 +1,6 @@
 package com.svartifoss.snfell.common.glass
 
+import com.svartifoss.snfell.common.TransportRow
 import kotlin.math.cos
 import kotlin.math.exp
 import kotlin.math.max
@@ -25,6 +26,9 @@ object GlassRow {
 
     /** How much of its width the row keeps when the buttons have run together. */
     const val CLOSED = .94f
+
+    /** Where the area that answers for the middle button ends, as a part of the row's width. */
+    private const val MIDDLE_TOUCH = .245f
 
     private const val SIDE_GROWS = .18f
     private const val SIDE_RISES = .06f
@@ -67,6 +71,88 @@ object GlassRow {
         val whole = GlassShape(left - width * .02f * previous, y - swollen,
                 right + width * .02f * next, y + swollen, swollen)
         return GlassCut(pieces, whole, open)
+    }
+
+    /**
+     * The buttons of a layout with a row of its own ([TransportRow.faces]), on a screen [screen] dp
+     * large. They fill the room of the opaque ones: one sheet from the outer edge of previous to the
+     * outer edge of next, as high as play.
+     *
+     * With mini buttons down the side, KitKat puts previous and next below play. There is nothing to
+     * run together then, so each is a piece by itself and play only changes its shape.
+     */
+    fun buttons(
+            layout: TransportRow.Layout, screen: Float, open: Float,
+            previous: Float = 0f, middle: Float = 0f, next: Float = 0f
+    ): GlassButtons {
+        val y = layout.controls * screen
+        val height = layout.centerSize * screen
+        if (layout.stepY == layout.controls) {
+            val cut = cut(centerOf(layout, screen), y, widthOf(layout, screen), height, open,
+                    previous, middle, next)
+            return GlassButtons(cut.pieces[0], cut.pieces[1], cut.pieces[2], listOf(cut))
+        }
+        fun step(next: Boolean, press: Float) = GlassShape.circle((.5f + layout.stepX(next)) * screen,
+                layout.stepY * screen, layout.stepSize * screen * (1f + SIDE_RISES * press) / 2f)
+        val before = step(false, previous)
+        val after = step(true, next)
+        val half = height * (1f + MIDDLE_RISES * middle) / 2f
+        val play = GlassShape(screen / 2f - half, y - half, screen / 2f + half, y + half,
+                height * (.5f + (CORNER - .5f) * open))
+        return GlassButtons(before, play, after, listOf(GlassCut(listOf(before, after)), GlassCut(play)))
+    }
+
+    /**
+     * What answers to a finger for previous, play and next, as three rectangles. They stay where they
+     * are while the glass moves and lie side by side, so no touch on the row falls between two.
+     */
+    fun touch(layout: TransportRow.Layout, screen: Float): List<GlassShape> {
+        if (layout.stepY != layout.controls) {
+            return buttons(layout, screen, 1f).run { listOf(previous, middle, next) }
+                    .map { GlassShape(it.left, it.top, it.right, it.bottom, 0f) }
+        }
+        val x = centerOf(layout, screen)
+        val y = layout.controls * screen
+        val width = widthOf(layout, screen)
+        val inner = width * MIDDLE_TOUCH
+        val outer = max(width / 2f, inner + LEAST_TOUCH)
+        val half = max(layout.centerSize * screen, LEAST_TOUCH) / 2f
+        return listOf(-outer to -inner, -inner to inner, inner to outer).map { (from, to) ->
+            GlassShape(x + from, y - half, x + to, y + half, 0f)
+        }
+    }
+
+    /** The least a control has to measure, by the quality guideline for watches. */
+    private const val LEAST_TOUCH = 48f
+
+    private fun centerOf(layout: TransportRow.Layout, screen: Float) =
+            (.5f + (layout.stepX(true) + layout.stepX(false)) / 2f) * screen
+
+    private fun widthOf(layout: TransportRow.Layout, screen: Float) =
+            (layout.stepX(true) - layout.stepX(false) + layout.stepSize) * screen
+}
+
+/**
+ * Where the three playback buttons are at one moment, in dp of the square the screen lies in, and
+ * the sheets of glass they are cut from.
+ */
+class GlassButtons internal constructor(
+        val previous: GlassShape, val middle: GlassShape, val next: GlassShape,
+        private val cuts: List<GlassCut>
+) {
+    /** One order for each sheet, with the colours of [GlassRowTints]. */
+    fun orders(style: GlassStyle, tints: List<GlassTint>, place: GlassPlace = GlassPlace.SCREEN):
+            List<GlassOrder> = cuts.map { cut ->
+        GlassOrder(style, cut, when (cut.pieces.size) {
+            1 -> tints.subList(1, 2)
+            2 -> listOf(tints[0], tints[2])
+            else -> tints
+        }, place)
+    }
+
+    companion object {
+        /** The most sheets that a row is cut from. */
+        const val SHEETS = 2
     }
 }
 

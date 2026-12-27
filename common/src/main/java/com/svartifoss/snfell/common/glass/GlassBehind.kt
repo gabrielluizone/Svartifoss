@@ -16,8 +16,11 @@ class GlassBehind(val pixels: IntArray, val width: Int, val height: Int, val pix
     }
 
     /** This picture as [style] shows it. Made once for a cover, away from the main thread. */
-    fun softenedFor(style: GlassStyle): GlassBehind {
-        val spread = style.recipe.soften * pixelsPerDp
+    fun softenedFor(style: GlassStyle): GlassBehind = softened(style.recipe.soften)
+
+    /** This picture blurred by [reach] dp, which is what a blur calls its sigma. */
+    fun softened(reach: Float): GlassBehind {
+        val spread = reach * pixelsPerDp
         val soft = pixels.copyOf(width * height)
         val line = IntArray(max(width, height))
         if (spread < 1.4f) {
@@ -28,10 +31,10 @@ class GlassBehind(val pixels: IntArray, val width: Int, val height: Int, val pix
             }
         } else {
             // Three plain means after one another are as smooth as a real blur.
-            val reach = ((sqrt(4f * spread * spread + 1f) - 1f) / 2f).roundToInt()
+            val each = ((sqrt(4f * spread * spread + 1f) - 1f) / 2f).roundToInt()
             repeat(3) {
-                for (y in 0 until height) mean(soft, line, y * width, 1, width, reach)
-                for (x in 0 until width) mean(soft, line, x, width, height, reach)
+                for (y in 0 until height) mean(soft, line, y * width, 1, width, each)
+                for (x in 0 until width) mean(soft, line, x, width, height, each)
             }
         }
         return GlassBehind(soft, width, height, pixelsPerDp)
