@@ -1,6 +1,8 @@
 package com.svartifoss.snfell.watch.communication
 
 import android.graphics.Bitmap
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 
 /** The covers a queue's far rows read for themselves when they are drawn. See [QueueCovers]. */
 interface LateCovers {
@@ -38,6 +40,7 @@ internal class QueueCovers<S : Any, C : Any>(
     private var near: Map<String, C> = emptyMap()
     private var sources: Map<String, S> = emptyMap()
     private val late = LinkedHashMap<String, C>(16, .75f, true)
+    private val lateReads = mutableMapOf<String, Mutex>()
 
     /**
      * The covers of a list that has just arrived, one [Row] for each of [rows], of which [playing]
@@ -71,6 +74,9 @@ internal class QueueCovers<S : Any, C : Any>(
         val before = near
         near = nextNear
         sources = nextSources
+        lateReads.keys.retainAll(nextSources.keys)
+        // A promoted cover is already accounted for in the near budget.
+        nextNear.keys.forEach { late.remove(it) }
         before.forEach { (id, cover) -> if (id in nextSources) keep(id, cover) }
         return result
     }
@@ -79,13 +85,25 @@ internal class QueueCovers<S : Any, C : Any>(
 
     suspend fun load(id: String): C? {
         held(id)?.let { return it }
-        val source = sources[id] ?: return null
-        return read(source)?.also { keep(id, it) }
+        if (id !in sources) return null
+        // Several visible rows can name one album. Only serialize reads of the same picture.
+        // If the first row scrolls away, its cancellation releases the next row to try.
+        val lock = lateReads.getOrPut(id) { Mutex() }
+        return lock.withLock {
+            held(id)?.let { return it }
+            if (lateReads[id] !== lock) return null
+            val cover = read(sources.getValue(id)) ?: return null
+            // The list may have been released or replaced while the asset was being read.
+            if (lateReads[id] !== lock) return held(id)
+            keep(id, cover)
+            cover
+        }
     }
 
     fun clear() {
         near = emptyMap()
         sources = emptyMap()
+        lateReads.clear()
         late.clear()
     }
 
