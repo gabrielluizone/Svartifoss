@@ -33,19 +33,28 @@ fun watchSceneFonts(context: Context): SceneFonts {
  * Inter and a thin line for most of the families these layouts use.
  */
 fun sceneFontFamily(key: String?): FontFamily =
-        FontFamily(WEIGHTS.map { SceneFontEntry(key ?: AppSceneFonts.GOOGLE_SANS, it) })
+        sceneFontFamily(key ?: AppSceneFonts.GOOGLE_SANS, watchFontFamily(key))
+
+/**
+ * [shown] is what the app draws [key] with at this moment. That is Google Sans while the family is
+ * on its way from the phone, and another one after it, or after the user replaces their own font.
+ */
+internal fun sceneFontFamily(key: String, shown: FontFamily): FontFamily =
+        FontFamily(WEIGHTS.map { SceneFontEntry(key, it, shown) })
 
 /** Each is made only when a text asks for it. */
 private val WEIGHTS = listOf(FontWeight.Light, FontWeight.Normal, FontWeight.Medium,
         FontWeight.SemiBold, FontWeight.Bold)
 
-private class SceneFontEntry(val key: String, override val weight: FontWeight) :
-        AndroidFont(FontLoadingStrategy.Blocking, SceneFontLoader, FontVariation.Settings()) {
+private class SceneFontEntry(
+        val key: String, override val weight: FontWeight, private val shown: FontFamily
+) : AndroidFont(FontLoadingStrategy.Blocking, SceneFontLoader, FontVariation.Settings()) {
     override val style = FontStyle.Normal
 
-    // Compose keeps loaded fonts by equality, and a new one of these is made on every read.
+    // Compose keeps loaded fonts by equality for as long as the app runs, and a new one of these is
+    // made on every read. Without [shown], the stand-in would be kept after the font has arrived.
     override fun equals(other: Any?): Boolean =
-            other is SceneFontEntry && other.key == key && other.weight == weight
+            other is SceneFontEntry && other.key == key && other.weight == weight && other.shown === shown
 
     override fun hashCode(): Int = key.hashCode() * 31 + weight.hashCode()
 }

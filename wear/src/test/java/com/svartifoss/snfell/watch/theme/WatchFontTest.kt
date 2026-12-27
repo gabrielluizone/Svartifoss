@@ -1,6 +1,7 @@
 package com.svartifoss.snfell.watch.theme
 
 import android.content.SharedPreferences
+import androidx.compose.runtime.snapshots.Snapshot
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import com.svartifoss.snfell.common.CatalogFontContract
@@ -9,12 +10,27 @@ import com.svartifoss.snfell.watch.view.face.NowPlayingFaceState
 import java.lang.reflect.Proxy
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotEquals
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 /** Pins the MiscPreferences.WEAR_FONT key -> FontFamily mapping every layout (classic, expressive,
  *  curated) resolves title/artist text through, so a picker value never silently falls through to
  *  the wrong family. */
 class WatchFontTest {
+    @Test
+    fun sceneAndComposeReadoutsObserveTheSamePendingFont() {
+        // Before delivery the preference already names the font. Only the file changes.
+        fun observed(resolve: () -> Unit) = mutableSetOf<Any>().apply {
+            Snapshot.observe(readObserver = { add(it) }, block = resolve)
+        }
+        val catalog = observed { FetchedFonts.fontFamily("oswald") }
+        val imported = observed { UserFont.fontFamily() }
+        assertTrue(catalog.isNotEmpty())
+        assertTrue(imported.isNotEmpty())
+        assertEquals(catalog, observed { FetchedFonts.typeface("oswald") })
+        assertEquals(imported, observed { UserFont.typeface() })
+    }
+
     @Test
     fun queueTrackFontMatchesPlayerWithoutAddingSyntheticBold() {
         val styles = watchTrackTextStyles(preferences(mapOf(
