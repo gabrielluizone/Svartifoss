@@ -52,6 +52,17 @@ class SizedArtworkUrlTest {
     }
 
     @Test
+    fun aDomainInThePathOrPartOfAnotherHostIsNotAnImageHost() {
+        for (other in listOf(
+                "https://example.com/googleusercontent.com/abc=w60-h60",
+                "https://ggpht.com.example.com/abc=s60",
+                "https://notsndcdn.com/art-abc-large.jpg",
+                "https://example.com/ytimg.com/vi/abc/default.jpg")) {
+            assertEquals(other, QueueArtworkResolver.sizedArtworkUrl(other, 320))
+        }
+    }
+
+    @Test
     fun aGoogleUrlWithNoSizeOptionsIsUnchanged() {
         val plain = "https://lh3.googleusercontent.com/abc123"
         assertEquals(plain, QueueArtworkResolver.sizedArtworkUrl(plain, 320))
@@ -75,6 +86,17 @@ class SizedArtworkUrlTest {
         // recovered, so a small request must not replace an already-larger filename.
         val big = "https://i.ytimg.com/vi/VIDEOID/hqdefault.jpg"
         assertEquals(big, QueueArtworkResolver.sizedArtworkUrl(big, 96))
+        assertEquals(big, QueueArtworkResolver.sizedArtworkUrl(big, 320))
+    }
+
+    @Test
+    fun youtubeUpgradeReplacesTheFilenameAndPreservesTheSuffix() {
+        val folder = "https://I.YTIMG.COM/vi/VIDEOID/"
+        val suffix = "?key=123%2F456#cover"
+        assertEquals(folder + "hqdefault.jpg" + suffix,
+                QueueArtworkResolver.sizedArtworkUrl(folder + "MQDEFAULT.JPG" + suffix, 480))
+        assertEquals(folder + "maxresdefault.jpg#cover",
+                QueueArtworkResolver.sizedArtworkUrl(folder + "hqdefault.jpg#cover", 640))
     }
 
     @Test
