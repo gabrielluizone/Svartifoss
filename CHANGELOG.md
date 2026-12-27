@@ -128,6 +128,7 @@
 - **Songs without words say so.** An instrumental track could show the word “null” where its lyrics go.
 - **A cover without a large version still shows.** The app asked only for the large picture, which some YouTube videos do not have, and the row stayed empty.
 - **Covers that a player keeps only in its notification appear.** The app did not look there, so some players had no cover on the phone and the watch.
+- **The queue and the lyrics take the colors of the current song.** When songs changed quickly, the colors of the one before could stay.
 
 ## Unreleased
 

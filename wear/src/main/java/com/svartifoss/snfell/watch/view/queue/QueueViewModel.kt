@@ -1,32 +1,25 @@
 package com.svartifoss.snfell.watch.view.queue
 
 import android.content.Context
-import android.graphics.Bitmap
 import androidx.lifecycle.MediatorLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.preference.PreferenceManager
-import com.svartifoss.snfell.common.AlbumAccentSource
-import com.svartifoss.snfell.common.AlbumArtSource
 import com.svartifoss.snfell.common.CustomLists
-import com.svartifoss.snfell.common.QueuePosition
-import com.svartifoss.snfell.common.FaceScopedPreferences
 import com.svartifoss.snfell.common.MiscPreferences
-import com.svartifoss.snfell.common.PaletteTransforms
 import com.svartifoss.snfell.common.QueuePaging
+import com.svartifoss.snfell.common.QueuePosition
 import com.svartifoss.snfell.common.ThemeAppearance
 import com.svartifoss.snfell.watch.communication.CustomListWithBitmaps
 import com.svartifoss.snfell.watch.communication.LateCovers
 import com.svartifoss.snfell.watch.communication.PhoneConnection
 import com.svartifoss.snfell.watch.theme.WatchTheme
-import com.svartifoss.snfell.watch.view.panel.AlbumPaletteCache
-import com.svartifoss.snfell.watch.view.panel.AlbumPaletteExtraction
 import com.svartifoss.snfell.watch.view.panel.PanelAppearanceResolver
+import com.svartifoss.snfell.watch.view.panel.PanelArtwork
 import com.svartifoss.snfell.watch.view.panel.PanelTriad
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.CancellationException
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import timber.log.Timber
@@ -59,49 +52,9 @@ class QueueViewModel @Inject constructor(
     /** Read once: preferences are phone-owned and this screen lives for a single visit. */
     private val appearanceContext = ThemeAppearance.resolve(prefs)
 
-    /** The album triad stands in for a cover that carries no colour, or none at all. */
-    private val fallbackTriad = PanelTriad(
-            DEFAULT_QUEUE_ACCENT,
-            PanelAppearanceResolver.albumToneFallback(DEFAULT_QUEUE_ACCENT, .42f),
-            PanelAppearanceResolver.albumToneFallback(DEFAULT_QUEUE_ACCENT, .68f))
-
-    /** Whether a Material You treatment will read the cover's Material seed - see
-     *  [PanelAppearanceResolver.materialSeedNeeded]. */
-    private val needMaterialSeed: Boolean =
-            PanelAppearanceResolver.materialSeedNeeded(prefs, appearanceContext)
-
-    private val albumAccentSource: AlbumAccentSource = AlbumAccentSource.fromPreference(
-            FaceScopedPreferences.getString(
-                    prefs,
-                    MiscPreferences.WEAR_ALBUM_ACCENT_SOURCE,
-                    appearanceContext))
-
-    /**
-     * The image selected by the active face, rather than unconditionally its source sleeve.
-     * Queue's tint and ScreenBackdrop must agree with the player when Artist, Online or a custom
-     * artwork source supplies a replacement picture.
-     */
-    val artwork = MediatorLiveData<Bitmap?>().apply {
-        val source = AlbumArtSource.fromPref(FaceScopedPreferences.getString(
-                prefs, MiscPreferences.WEAR_ALBUM_ART_SOURCE, appearanceContext))
-        fun refresh() {
-            value = source.effectiveArtwork(
-                    phoneConnection.albumArt.value, phoneConnection.backdropArt.value)
-        }
-        value = source.effectiveArtwork(
-                phoneConnection.albumArt.value, phoneConnection.backdropArt.value)
-        addSource(phoneConnection.albumArt) { refresh() }
-        addSource(phoneConnection.backdropArt) { refresh() }
-    }
-
-    /**
-     * MainActivity has normally already extracted the current cover. Read that answer while this
-     * ViewModel is constructed, before Compose draws its first loading frame, rather than waiting
-     * for LiveData to dispatch the same Bitmap on the next main-loop turn.
-     */
-    private val cachedAccentTriad = AlbumPaletteCache
-            .get(artwork.value, albumAccentSource, needMaterialSeed)
-            ?.let(::resolveAccent)
+    private val panel = PanelArtwork(viewModelScope, phoneConnection, prefs, appearanceContext,
+            emptyPaletteFallback = DEFAULT_QUEUE_ACCENT)
+    val artwork = panel.artwork
 
     /** Where a row far from the playing one reads its cover when it is drawn. */
     val lateCovers: LateCovers = phoneConnection.lateQueueCovers
@@ -162,35 +115,12 @@ class QueueViewModel @Inject constructor(
      * installed synchronously, so the usual loading frame still opens in its real accent.
      */
     val accentTriad = MediatorLiveData<PanelTriad?>().apply {
-        value = cachedAccentTriad
+        value = panel.cached()?.let(::resolveAccent)
         addSource(artwork) { bitmap ->
-            if (bitmap == null) {
-                // Still through the resolver: a chosen queue colour is a choice about the queue,
-                // not about the cover, so it has to survive a track with no artwork - publishing
-                // the bare fallback here is what made a custom colour vanish on those tracks.
-                publishAccent(fallbackTriad)
-            } else {
-                deriveAccent(bitmap)
+            panel.resolve(bitmap) { raw ->
+                val next = resolveAccent(raw)
+                if (value != next) value = next
             }
-        }
-    }
-
-    private fun deriveAccent(bitmap: Bitmap) {
-        // The player has almost always extracted this very Bitmap already - see AlbumPaletteCache.
-        AlbumPaletteCache.get(bitmap, albumAccentSource, needMaterialSeed)?.let {
-            publishAccent(it)
-            return
-        }
-        viewModelScope.launch(Dispatchers.Default) {
-            // The shared extraction, honouring the user's album-accent choice. This screen used to
-            // take the first named swatch outright, which is a fourth opinion about a question
-            // AlbumAccentSelection exists to answer once: on a cover whose vibrant swatch is a
-            // lens flare, the queue went red while the player stayed blue.
-            val raw = AlbumPaletteExtraction.extract(
-                    bitmap, albumAccentSource, needMaterialSeed, DEFAULT_QUEUE_ACCENT)
-                    ?: return@launch
-            AlbumPaletteCache.put(bitmap, albumAccentSource, raw)
-            publishAccent(raw)
         }
     }
 
@@ -210,17 +140,6 @@ class QueueViewModel @Inject constructor(
                 MiscPreferences.WEAR_QUEUE_CUSTOM_COLOR,
                 raw,
                 DEFAULT_QUEUE_ACCENT)
-
-    private fun publishAccent(raw: PanelTriad) {
-        val resolved = resolveAccent(raw)
-        // Publish every swatch together. Aside from keeping styles such as Prism internally
-        // consistent, this lets QueueActivity treat the palette as one readiness signal.
-        accentTriad.postValue(resolved)
-    }
-
-    /** Monochromatic covers still get two readable tones without fabricating another hue. */
-    private fun sameHueTone(color: Int, lightness: Float): Int =
-            PaletteTransforms.sameHueTone(color, lightness)
 
     /**
      * Whether the phone is holding queue entries it hasn't sent yet, so the list should offer to

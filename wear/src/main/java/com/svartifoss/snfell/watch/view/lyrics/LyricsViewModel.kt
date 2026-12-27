@@ -3,15 +3,12 @@ package com.svartifoss.snfell.watch.view.lyrics
 import android.content.Context
 import android.graphics.Bitmap
 import androidx.lifecycle.LiveData
-import androidx.lifecycle.MediatorLiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.Observer
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.preference.PreferenceManager
 import com.svartifoss.snfell.common.AdaptiveTextContrast
-import com.svartifoss.snfell.common.AlbumAccentSource
-import com.svartifoss.snfell.common.AlbumArtSource
 import com.svartifoss.snfell.common.FaceScopedPreferences
 import com.svartifoss.snfell.common.LyricLine
 import com.svartifoss.snfell.common.MiscPreferences
@@ -20,14 +17,12 @@ import com.svartifoss.snfell.common.ThemeAppearance
 import com.svartifoss.snfell.proto.MusicState
 import com.svartifoss.snfell.watch.communication.PhoneConnection
 import com.svartifoss.snfell.watch.theme.WatchTheme
-import com.svartifoss.snfell.watch.view.panel.AlbumPaletteCache
-import com.svartifoss.snfell.watch.view.panel.AlbumPaletteExtraction
 import com.svartifoss.snfell.watch.view.panel.PanelAppearanceResolver
+import com.svartifoss.snfell.watch.view.panel.PanelArtwork
 import com.svartifoss.snfell.watch.view.panel.PanelTriad
 import com.matejdro.wearutils.lifecycle.Resource
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
@@ -103,40 +98,8 @@ class LyricsViewModel @Inject constructor(
      */
     private val appearanceContext = ThemeAppearance.resolve(prefs)
 
-    /** Whether a Material You treatment will read the cover's Material seed - see
-     *  [PanelAppearanceResolver.materialSeedNeeded]. */
-    private val needMaterialSeed: Boolean =
-            PanelAppearanceResolver.materialSeedNeeded(prefs, appearanceContext)
-
-    private val albumAccentSource: AlbumAccentSource = AlbumAccentSource.fromPreference(
-            FaceScopedPreferences.getString(
-                    prefs,
-                    MiscPreferences.WEAR_ALBUM_ACCENT_SOURCE,
-                    appearanceContext))
-
-    /**
-     * The same artwork MainActivity has selected for the active face.  Artist/online/custom
-     * sources arrive as `backdropArt`; using `albumArt` here made Lyrics re-extract a colour from
-     * the sleeve after opening with the player's correct accent.
-     */
-    val artwork = MediatorLiveData<Bitmap?>().apply {
-        val source = AlbumArtSource.fromPref(FaceScopedPreferences.getString(
-                prefs, MiscPreferences.WEAR_ALBUM_ART_SOURCE, appearanceContext))
-        fun refresh() {
-            value = source.effectiveArtwork(
-                    phoneConnection.albumArt.value, phoneConnection.backdropArt.value)
-        }
-        value = source.effectiveArtwork(
-                phoneConnection.albumArt.value, phoneConnection.backdropArt.value)
-        addSource(phoneConnection.albumArt) { refresh() }
-        addSource(phoneConnection.backdropArt) { refresh() }
-    }
-
-    /** Stands in for a cover that carries no colour, or none at all. */
-    private val fallbackTriad = PanelTriad(
-            WatchTheme.ACCENT_DEFAULT,
-            PanelAppearanceResolver.albumToneFallback(WatchTheme.ACCENT_DEFAULT, .42f),
-            PanelAppearanceResolver.albumToneFallback(WatchTheme.ACCENT_DEFAULT, .68f))
+    private val panel = PanelArtwork(viewModelScope, phoneConnection, prefs, appearanceContext)
+    val artwork = panel.artwork
 
     private var latestState: MusicState? = null
     private var ambient = false
@@ -159,13 +122,7 @@ class LyricsViewModel @Inject constructor(
     }
 
     private val artObserver = Observer<Bitmap?> { bitmap ->
-        if (bitmap != null) {
-            deriveAccent(bitmap)
-        } else {
-            // Still through the resolver: a chosen lyrics colour is a choice about this screen,
-            // not about the cover, so it has to survive a track with no artwork.
-            publishAccent(fallbackTriad)
-        }
+        panel.resolve(bitmap, ::publishAccent)
     }
 
     init {
@@ -194,6 +151,7 @@ class LyricsViewModel @Inject constructor(
         } else {
             phoneConnection.musicState.removeObserver(stateObserver)
             artwork.removeObserver(artObserver)
+            panel.cancel()
         }
         updateTicker()
     }
@@ -271,25 +229,6 @@ class LyricsViewModel @Inject constructor(
         _positionMs.value = phoneConnection.playbackClock.positionNowMs()
     }
 
-    private fun deriveAccent(bitmap: Bitmap) {
-        // The player has almost always extracted this very Bitmap already. Reusing its answer is
-        // not only cheaper, it is what puts the right colour on the *first* frame - see
-        // AlbumPaletteCache, which exists for the same flash on the Volume and Progress screens.
-        AlbumPaletteCache.get(bitmap, albumAccentSource, needMaterialSeed)?.let { cached ->
-            publishAccent(cached)
-            return
-        }
-        viewModelScope.launch(Dispatchers.Default) {
-            // The shared extraction, honouring the user's album-accent choice, so this screen picks
-            // the same colour the player does rather than a fourth opinion of its own. Null means
-            // the cover carried no colour information; keep whatever is showing.
-            val raw = AlbumPaletteExtraction.extract(bitmap, albumAccentSource, needMaterialSeed)
-                    ?: return@launch
-            AlbumPaletteCache.put(bitmap, albumAccentSource, raw)
-            postAccent(raw)
-        }
-    }
-
     /**
      * The album's colour after this screen's own settings, then lifted for the black backdrop.
      *
@@ -312,13 +251,6 @@ class LyricsViewModel @Inject constructor(
         val resolved = resolveLyricsAccent(raw)
         _accentTriad.value = resolved
         _accentColor.value = legibleOnBlack(resolved.primary)
-    }
-
-    /** The same, from the extraction coroutine - [deriveAccent] runs off the main thread. */
-    private fun postAccent(raw: PanelTriad) {
-        val resolved = resolveLyricsAccent(raw)
-        _accentTriad.postValue(resolved)
-        _accentColor.postValue(legibleOnBlack(resolved.primary))
     }
 
     /**
