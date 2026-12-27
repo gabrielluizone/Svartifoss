@@ -290,11 +290,12 @@ private fun LivePositionRow(state: NowPlayingFaceState) {
 
     val value = TrackMetadataFields.formatPlaybackPosition(
             (sample + elapsed).coerceAtLeast(0L), state.durationMs) ?: return
-    MetadataRow(MetadataEntry(stringResource(R.string.metadata_position), value), state)
+    MetadataRow(MetadataEntry(stringResource(R.string.metadata_position), value), state, isTime = true)
 }
 
+/** [isTime] is the playback position, which takes the font, weight and slant chosen for the track time. */
 @Composable
-private fun MetadataRow(entry: MetadataEntry, state: NowPlayingFaceState) {
+private fun MetadataRow(entry: MetadataEntry, state: NowPlayingFaceState, isTime: Boolean = false) {
     // A wrapped value needs a smaller face to be worth wrapping to: at 11sp two lines hold barely
     // more than one, and the whole point of spending a second row is fitting more of the string.
     val valueSize = (if (entry.lines > 1) FaceGeometry.Metadata.WRAPPED_VALUE_SP else FaceGeometry.Metadata.VALUE_SP).sp
@@ -331,7 +332,9 @@ private fun MetadataRow(entry: MetadataEntry, state: NowPlayingFaceState) {
         Text(
                 text = entry.value,
                 color = Color.White.copy(alpha = VALUE_ALPHA),
-                fontFamily = state.artistFont,
+                fontFamily = state.trackTimeFont?.takeIf { isTime } ?: state.artistFont,
+                fontWeight = state.trackTimeFontWeight?.takeIf { isTime },
+                fontStyle = state.trackTimeFontStyle?.takeIf { isTime },
                 fontSize = valueSize,
                 lineHeight = valueSize * FaceGeometry.Metadata.VALUE_LINE_HEIGHT,
                 maxLines = entry.lines,

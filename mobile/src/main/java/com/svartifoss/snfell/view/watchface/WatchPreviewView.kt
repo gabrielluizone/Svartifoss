@@ -844,6 +844,21 @@ class WatchPreviewView @JvmOverloads constructor(
         // [resetTrackTextPaint], and onDraw clears it once per frame so a caller that forgets the
         // reset can never carry a shadow into the next frame's unrelated text.
         applyTrackTextShadow(if (title) titleShadowSpec else artistShadowSpec)
+        return trackTextTypeface(title, bold, spec)
+    }
+
+    /**
+     * The title's or the artist's family on its own, for the track time of the faces that were drawn
+     * with it. The watch hands the time that family and nothing else, so the weight, the slant, the
+     * spacing and the shadow picked for the line stay with the line. In Google Sans Flex the weight
+     * is part of the font, on both sides.
+     */
+    private fun trackTextFamily(title: Boolean): Typeface? =
+            trackTextTypeface(title, bold = false, spec = WatchTypography.IDENTITY_TEXT)
+
+    private fun trackTextTypeface(
+            title: Boolean, bold: Boolean, spec: WatchTypography.TextSpec
+    ): Typeface? {
         if (SpecialEliteKeywordPolicy.matches(
                 displayTitle(),
                 if (isPlayingShown()) displayArtist() else "")) {
@@ -858,7 +873,7 @@ class WatchPreviewView @JvmOverloads constructor(
                 !title && wearArtistFontKey == WatchTypography.FLEX_FONT_KEY -> artistFlexAxesSpec
                 else -> flexAxesSpec
             }
-            return flexPreviewTypeface(spec, axes)
+            return flexPreviewTypeface(if (title) titleTypographySpec else artistTypographySpec, axes)
         }
         val base = trackTextFontBase(title) ?: return styledPreviewTypeface(
                 if (bold) fontBold else fontRegular, bold, spec)
@@ -6482,7 +6497,8 @@ class WatchPreviewView @JvmOverloads constructor(
         textPaint.textSize = dp(geo.ROW_SP)
         val rowFm = textPaint.fontMetrics
         val rowHeight = rowFm.descent - rowFm.ascent
-        val rows = previewMetadataRows().take(geo.ROWS)
+        // Like MetadataAmbient, omit the live position while the display is asleep.
+        val rows = previewMetadataRows().filterNot { it.playbackPosition }.take(geo.ROWS)
 
         var y = geometry.cy - (titleLines.size * titleLineHeight + rows.size * rowHeight) / 2f
         textPaint.typeface = titleTypeface(bold = false)
@@ -12143,6 +12159,8 @@ class WatchPreviewView @JvmOverloads constructor(
             designedTracking: Float = 0f
     ) {
         textPaint.typeface = trackTimeTypeface(fallback, bold)
+        // The time has no shadow on the watch, and the line drawn before it can leave one here.
+        textPaint.clearShadowLayer()
         textPaint.textSize = trackTimeTypographySpec.scaled(designedTextSize)
         textPaint.color = ColorUtils.setAlphaComponent(
                 designedColor,
@@ -13814,7 +13832,7 @@ class WatchPreviewView @JvmOverloads constructor(
                     rowTop + rowHeight / 2f - (metrics.ascent + metrics.descent) / 2f,
                     timeSize,
                     0x9EFFFFFF.toInt(),
-                    artistTypeface(bold = false)
+                    trackTextFamily(title = false)
             )
             textPaint.textAlign = Paint.Align.LEFT
         }
@@ -13941,7 +13959,7 @@ class WatchPreviewView @JvmOverloads constructor(
         ).coerceAtLeast(dp(CHAT_ACTION_MIN_DIAMETER_DP))
         val actionCy = cy + radius - screen * CHAT_BOTTOM_PADDING_FRACTION - actionDiameter / 2f
         val chatTimeVisible = trackTimeVisible()
-        val chatTimeTypeface = trackTimeTypeface(artistTypeface(bold = false))
+        val chatTimeTypeface = trackTimeTypeface(trackTextFamily(title = false))
         textPaint.typeface = chatTimeTypeface
         textPaint.textSize = trackTimeTypographySpec.scaled(dp(CHAT_TIME_SP))
         val chatTimeLineHeight = textPaint.fontMetrics.descent - textPaint.fontMetrics.ascent
@@ -14429,7 +14447,7 @@ class WatchPreviewView @JvmOverloads constructor(
             drawTrackTimeText(
                     canvas, timeText(), cx,
                     cy + radius - screen * geo.TIME_BOTTOM_FRACTION, dp(geo.TIME_SP),
-                    ColorUtils.setAlphaComponent(Color.WHITE, 0x9E), artistTypeface(bold = false),
+                    ColorUtils.setAlphaComponent(Color.WHITE, 0x9E), trackTextFamily(title = false),
                     anchor = TimeAnchor.BOTTOM, designedTracking = geo.TIME_TRACKING_EM)
         }
         // FaceClock, which the watch draws on this face like on every Compose face; the miniature
@@ -14583,8 +14601,9 @@ class WatchPreviewView @JvmOverloads constructor(
         val valueColor = ColorUtils.setAlphaComponent(
                 Color.WHITE, (geo.VALUE_ALPHA * 255f).roundToInt())
         resetTrackTextPaint()
-        textPaint.typeface = trackTextFontBase(title = false) ?: fontRegular
+        val tableFont = trackTextFontBase(title = false) ?: fontRegular
         for (row in rows) {
+            textPaint.typeface = tableFont
             if (row.wide) {
                 // No label column: the value runs the full width and wraps, which is the whole
                 // reason this row is shaped differently on the watch.
@@ -14603,6 +14622,7 @@ class WatchPreviewView @JvmOverloads constructor(
                 canvas.drawText(ellipsize(row.label, labelRight - left), labelRight,
                         baselineUnder(y + rowPadding, valueLine), textPaint)
 
+                if (row.playbackPosition) textPaint.typeface = trackTimeTypeface(tableFont)
                 textPaint.textSize = dp(geo.VALUE_SP)
                 textPaint.letterSpacing = 0f
                 textPaint.color = valueColor
@@ -14629,7 +14649,8 @@ class WatchPreviewView @JvmOverloads constructor(
             val label: String,
             val value: String,
             val lines: Int = 1,
-            val wide: Boolean = false
+            val wide: Boolean = false,
+            val playbackPosition: Boolean = false
     )
 
     /**
@@ -14657,7 +14678,8 @@ class WatchPreviewView @JvmOverloads constructor(
             // changes, not on a ticker, and animating it here would be a second clock to keep in
             // step with the wrist's for no gain. The point of the row in a preview is that it is
             // there and how much width it wants. It leads, as LivePositionRow does.
-            add(R.string.preview_metadata_position, "1:23.456 / 3:45")
+            rows.add(PreviewMetadataRow(resources.getString(R.string.preview_metadata_position),
+                    "1:23.456 / 3:45", playbackPosition = true))
         }
         if (group(TrackMetadataFields.Group.CORE)) {
             add(R.string.preview_metadata_album,
@@ -14828,7 +14850,7 @@ class WatchPreviewView @JvmOverloads constructor(
                             // hands TrackTimeText - the fallback the playback-time font key
                             // resolves to while it is `follow`. fontRegular here would show the
                             // system face on the phone and the chosen one on the wrist.
-                            titleTypeface(bold = false))
+                            trackTextFamily(title = true))
                     y -= dp(timeDp)
                 }
                 title?.let { plan ->
@@ -15060,10 +15082,7 @@ class WatchPreviewView @JvmOverloads constructor(
                 titleAlpha(titleColor))
 
         if (trackTimeVisible()) {
-            textPaint.typeface = artistTypeface(bold = false)
             textPaint.textAlign = Paint.Align.CENTER
-            textPaint.textSize = dp(11f)
-            textPaint.color = ColorUtils.setAlphaComponent(titleColor, 0x8C)
             // Follow keeps the designed footer at the foot of the screen, standing on NoteFace's
             // bottom padding; a moved block takes the readout with it, or the sentence and its
             // time end up at opposite ends of the face.
@@ -15074,7 +15093,7 @@ class WatchPreviewView @JvmOverloads constructor(
             }
             drawTrackTimeText(
                     canvas, timeText(), cx, timeY, dp(11f),
-                    ColorUtils.setAlphaComponent(titleColor, 0x8C), textPaint.typeface,
+                    ColorUtils.setAlphaComponent(titleColor, 0x8C), trackTextFamily(title = false),
                     anchor = if (movedTime) TimeAnchor.BASELINE else TimeAnchor.BOTTOM)
         }
 
@@ -15807,9 +15826,6 @@ class WatchPreviewView @JvmOverloads constructor(
                 var y = cy + radius - bottomInset
                 if (trackTimeVisible()) {
                     textPaint.textAlign = Paint.Align.CENTER
-                    textPaint.typeface = fontRegular
-                    textPaint.textSize = dp(IMMERSIVE_TRACK_TIME_SP)
-                    textPaint.color = 0xA8FFFFFF.toInt()
                     drawTrackTimeText(
                             canvas,
                             timeText(),
@@ -15817,7 +15833,7 @@ class WatchPreviewView @JvmOverloads constructor(
                             y,
                             dp(IMMERSIVE_TRACK_TIME_SP),
                             0xA8FFFFFF.toInt(),
-                            textPaint.typeface
+                            trackTextFamily(title = false)
                     )
                     y -= dp(
                             IMMERSIVE_TRACK_TIME_TOP_PADDING_DP +
@@ -15949,7 +15965,7 @@ class WatchPreviewView @JvmOverloads constructor(
                     // the mini-button row or the Up Next pill (mirrors the watch's TrackFooter).
                     drawTrackTimeText(
                             canvas, timeText(), cx, cy + screenDiameter * posterTime,
-                            dp(FaceGeometry.CuratedText.CAPTION_SP), 0xC2FFFFFF.toInt(), textPaint.typeface,
+                            dp(FaceGeometry.CuratedText.CAPTION_SP), 0xC2FFFFFF.toInt(), trackTextFamily(title = false),
                             anchor = TimeAnchor.CENTER,
                             designedTracking = FaceGeometry.CuratedText.POSTER_TIME_TRACKING_EM)
                 }
@@ -16009,7 +16025,7 @@ class WatchPreviewView @JvmOverloads constructor(
                     // the chrome in the bottom band (mirrors the watch's TrackFooter for Studio).
                     drawTrackTimeText(
                             canvas, timeText(), cx, cy + screenDiameter * studioTime,
-                            dp(FaceGeometry.CuratedText.CAPTION_SP), 0x9EFFFFFF.toInt(), textPaint.typeface,
+                            dp(FaceGeometry.CuratedText.CAPTION_SP), 0x9EFFFFFF.toInt(), trackTextFamily(title = false),
                             anchor = TimeAnchor.CENTER,
                             designedTracking = FaceGeometry.CuratedText.STUDIO_TIME_TRACKING_EM)
                 }

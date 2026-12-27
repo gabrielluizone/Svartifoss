@@ -46,6 +46,7 @@ import com.svartifoss.snfell.common.R as commonR
 import com.svartifoss.snfell.common.TitleBand
 import com.svartifoss.snfell.common.TransportRow
 import com.svartifoss.snfell.common.WatchTextSize
+import com.svartifoss.snfell.watch.theme.GoogleSansFamily
 import com.svartifoss.snfell.watch.view.compose.FaceClock
 import com.svartifoss.snfell.watch.view.rememberDrawnProgress
 
@@ -138,7 +139,7 @@ internal fun TransportFace(face: String, state: NowPlayingFaceState, listener: N
                     text = time, state = state, color = Color(TransportRow.TIME_COLOR),
                     fontSize = (TransportRow.TIME_TEXT_SP * layout.timeScale).sp,
                     lineHeight = (TransportRow.TIME_LINE_DP * layout.timeScale).sp,
-                    fontFeatures = "tnum",
+                    fontFamily = GoogleSansFamily, fontFeatures = "tnum",
                     modifier = Modifier.offset(y = screen * (layout.time - .5f))
                             .width(screen * layout.timeWidth))
         }
@@ -149,7 +150,7 @@ internal fun TransportFace(face: String, state: NowPlayingFaceState, listener: N
 private fun transportTimeWidth(time: String, state: NowPlayingFaceState): Float {
     val base = LocalTextStyle.current
     val style = base.copy(
-            fontFamily = state.trackTimeFont ?: base.fontFamily,
+            fontFamily = state.trackTimeFont ?: GoogleSansFamily,
             fontSize = state.trackTimeTextSize(TransportRow.TIME_TEXT_SP.sp),
             fontWeight = state.trackTimeFontWeight ?: base.fontWeight,
             fontStyle = state.trackTimeFontStyle ?: base.fontStyle,

@@ -67,7 +67,9 @@ class FaceElementsContractTest {
         val UP_NEXT_PILL = Regex("""(?<![A-Za-z])AwakeUpNextPill\(""")
 
         val SOURCE_ICON = Regex("""(?<![A-Za-z])SourceIconGlyph\(|state\.sourceIcon(?![A-Za-z])""")
-        val TRACK_TIME = Regex("""(?<![A-Za-z])TrackTimeText\(|state\.showTrackTime(?![A-Za-z])""")
+        // Merely reading showTrackTime (e.g. to hide a duplicate duration in Metadata) does
+        // not style the time. Metadata's live position uses the family in its own table row.
+        val TRACK_TIME = Regex("""(?<![A-Za-z])TrackTimeText\(|state\.trackTimeFont(?![A-Za-z])""")
         val DECLARATION = Regex(
                 """^(?:@Composable\s+)?(?:private |internal |public )?fun (?:[\w.<>]+\.)?(\w+)\(""",
                 RegexOption.MULTILINE)
@@ -102,6 +104,39 @@ class FaceElementsContractTest {
                     FaceElements.drawsTrackTime(face),
                     TRACK_TIME.containsMatchIn(awakeComposition(entry.first, entry.second)))
         }
+    }
+
+    /**
+     * "Follow the design" keeps the font a layout was drawn with, so every layout has to name it.
+     * Glance and KitKat did not: the watch wrote their time in its own system font, and the phone's
+     * miniature in Google Sans.
+     */
+    @Test
+    fun everyTrackTimeNamesTheFontItWasDrawnWith() {
+        val seen = mutableSetOf<String>()
+        val nameless = mutableListOf<String>()
+        sourceDirectory().listFiles { file -> file.extension == "kt" }.orEmpty().forEach { file ->
+            val text = withoutComments(file.readText())
+            Regex("""(?<![A-Za-z])(?<!fun )TrackTimeText\(""").findAll(text).forEach { call ->
+                seen += file.name
+                val arguments = argumentsFrom(text, call.range.last)
+                if ("fontFamily =" !in arguments) nameless += "${file.name}: ${arguments.trim()}"
+            }
+        }
+        assertTrue("The sweep missed the layouts it is about: $seen", "TransportFace.kt" in seen)
+        assertEquals("A track time that names no font", emptyList<String>(), nameless)
+    }
+
+    /** What is between the brackets of the call that opens at [open]. */
+    private fun argumentsFrom(text: String, open: Int): String {
+        var depth = 0
+        for (index in open until text.length) {
+            when (text[index]) {
+                '(' -> depth++
+                ')' -> if (--depth == 0) return text.substring(open + 1, index)
+            }
+        }
+        throw AssertionError("The call at $open never closes")
     }
 
     @Test
@@ -180,13 +215,14 @@ class FaceElementsContractTest {
     }
 
     private fun sourceFile(name: String): File =
+            sourceDirectory().resolve(name).takeIf { it.isFile } ?: throw AssertionError("No $name")
+
+    private fun sourceDirectory(): File =
             listOf(
                     File("src/main/java/com/svartifoss/snfell/watch/view/face"),
                     File("wear/src/main/java/com/svartifoss/snfell/watch/view/face"))
                     .firstOrNull { it.isDirectory }
-                    ?.resolve(name)
-                    ?.takeIf { it.isFile }
-                    ?: throw AssertionError("Could not locate $name from ${File(".").absolutePath}")
+                    ?: throw AssertionError("Could not locate the faces from ${File(".").absolutePath}")
 
     /** Comments removed, so prose naming a helper is not read as a call to it. */
     private fun withoutComments(source: String): String =

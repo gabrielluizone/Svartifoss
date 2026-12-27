@@ -10,6 +10,7 @@ import com.svartifoss.snfell.watch.view.face.NowPlayingFaceState
 import java.lang.reflect.Proxy
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotEquals
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -17,6 +18,18 @@ import org.junit.Test
  *  curated) resolves title/artist text through, so a picker value never silently falls through to
  *  the wrong family. */
 class WatchFontTest {
+    /** On "Follow the design" the time asks for no font, so each layout keeps the one it was drawn with. */
+    @Test
+    fun theTimeAsksForNoFontUntilOneIsChosen() {
+        val state = NowPlayingFaceState(fontKey = "inter", titleFontKey = "montserrat",
+                artistFontKey = "poppins")
+        for (choice in listOf(null, "", "follow")) {
+            assertNull(state.copy(trackTimeFontKey = choice).trackTimeFont)
+        }
+        assertEquals(GoogleSansFamily, state.copy(trackTimeFontKey = "google_sans").trackTimeFont)
+        assertEquals(MontserratFamily, state.copy(trackTimeFontKey = "montserrat").trackTimeFont)
+    }
+
     @Test
     fun sceneAndComposeReadoutsObserveTheSamePendingFont() {
         // Before delivery the preference already names the font. Only the file changes.

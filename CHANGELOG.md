@@ -133,6 +133,7 @@
 - **Covers that a player keeps only in its notification appear.** The app did not look there, so some players had no cover on the phone and the watch.
 - **The queue and the lyrics take the colors of the current song.** When songs changed quickly, the colors of the one before could stay.
 - **Frame and Ribbon keep your fonts on the always-on screen.** They always used Google Sans there.
+- **The track time uses the right font on every layout.** Metadata ignored the one you picked, and Glance and KitKat used the watch's own font until you picked one. On some layouts the preview also gave the time the weight and slant of the artist or the title.
 
 ## Unreleased
 
