@@ -52,6 +52,7 @@ import com.svartifoss.snfell.common.FaceScopedPreferences
 import com.svartifoss.snfell.common.FrostedEdges
 import com.svartifoss.snfell.common.MeterShape
 import com.svartifoss.snfell.common.MeterTrack
+import com.svartifoss.snfell.common.MiniButtonCorners
 import com.svartifoss.snfell.common.MiniButtonPlacement
 import com.svartifoss.snfell.common.MiniButtonSurfaces
 import com.svartifoss.snfell.common.MiscPreferences
@@ -62,6 +63,17 @@ import com.svartifoss.snfell.common.ProgressShape
 import com.svartifoss.snfell.common.OverlayBackdropPatterns
 import com.svartifoss.snfell.common.OverlayBackdropResolver
 import com.svartifoss.snfell.common.PaletteTransforms
+import com.svartifoss.snfell.common.glass.GlassBehind
+import com.svartifoss.snfell.common.glass.GlassCut
+import com.svartifoss.snfell.common.glass.GlassLook
+import com.svartifoss.snfell.common.glass.GlassOrder
+import com.svartifoss.snfell.common.glass.GlassPane
+import com.svartifoss.snfell.common.glass.GlassPlace
+import com.svartifoss.snfell.common.glass.GlassRow
+import com.svartifoss.snfell.common.glass.GlassRowTints
+import com.svartifoss.snfell.common.glass.GlassShape
+import com.svartifoss.snfell.common.glass.GlassStyle
+import com.svartifoss.snfell.common.glass.GlassTint
 import com.svartifoss.snfell.common.scene.AppSceneFonts
 import com.svartifoss.snfell.common.scene.SceneBlock
 import com.svartifoss.snfell.common.scene.SceneFace
@@ -284,6 +296,9 @@ class WatchPreviewView @JvmOverloads constructor(
 
         /** Air round a row drawn alone in a picker cell, in watch dp. */
         const val ELEMENT_ROOM_DP = 12f
+
+        /** The corners of a button whose ends are half circles. */
+        val ROUND_CORNERS = List(4) { MiniButtonCorners.PILL }
 
         /** The empty watch's edge behind the mini buttons of a picker cell. */
         const val ELEMENT_OUTLINE = 0x40FFFFFF
@@ -2118,6 +2133,8 @@ class WatchPreviewView @JvmOverloads constructor(
         // previewed the pause one and the picker looked broken.
         if (focusedPreference == MiscPreferences.WEAR_PLAY_ICON.key) return false
         if (focusedPreference == MiscPreferences.WEAR_PAUSE_ICON.key) return true
+        // Glass in both tones has its dark one only while the music plays.
+        if (focusedPreference == MiscPreferences.WEAR_TRANSPORT_STYLE.key) return true
         // A public profile always keeps the sample playback state. The optional detail-only cover
         // is deliberately visual-only: it must not turn a community preview into a disclosure of
         // the person's current playback state.
@@ -3562,28 +3579,46 @@ class WatchPreviewView @JvmOverloads constructor(
     /**
      * A small picture of the miniature's backdrop - the artwork as drawn and every background
      * layer over it - mirroring the watch's `MainActivity.composedBackdrop`, which is what the
-     * text corrections measure there. Drawn with this view's own backdrop functions, so the
-     * picture measured is the picture shown.
-     *
-     * Those functions share this view's Paints, and a text colour can be asked for in the middle
-     * of a face's drawing, between a Paint being set up and used; the Paints are therefore put back
-     * exactly as they were. Rebuilt only when something it draws changes.
+     * text corrections measure there. Rebuilt only when something it draws changes.
      */
     private fun composedBackdrop(): Bitmap? {
         if (deviceWidthDp <= 0f || deviceHeightDp <= 0f) return null
         val w = COMPOSED_BACKDROP_PX
-        val h = (w * (deviceHeightDp / deviceWidthDp).coerceIn(0.5f, 2f)).roundToInt().coerceAtLeast(1)
-        val key = listOf(
-                displayedArt()?.let { System.identityHashCode(it) },
-                displayedBlurredArt()?.let { System.identityHashCode(it) },
-                artStyle, artFilter, focusedPreference, backgroundLayers,
-                albumAccent(), albumSecondaryAccent(), albumTertiaryAccent(), w, h, deviceRound)
+        val h = composedHeight(w)
+        val key = composedKey(w, h)
         composedBackdropCache?.takeIf { !it.isRecycled && key == composedBackdropKey }?.let {
             return it
         }
         val bitmap = composedBackdropCache
                 ?.takeIf { !it.isRecycled && it.width == w && it.height == h }
                 ?: Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
+        composeBackdrop(bitmap)
+        composedBackdropCache = bitmap
+        composedBackdropKey = key
+        return bitmap
+    }
+
+    private fun composedHeight(width: Int): Int = (width *
+            (deviceHeightDp / deviceWidthDp).coerceIn(0.5f, 2f)).roundToInt().coerceAtLeast(1)
+
+    /** Everything that decides how the backdrop looks. */
+    private fun composedKey(w: Int, h: Int): List<Any?> = listOf(
+            displayedArt()?.let { System.identityHashCode(it) },
+            displayedBlurredArt()?.let { System.identityHashCode(it) },
+            artStyle, artFilter, focusedPreference, backgroundLayers,
+            albumAccent(), albumSecondaryAccent(), albumTertiaryAccent(), w, h, deviceRound)
+
+    /**
+     * Fills [bitmap] with the backdrop, drawn by this view's own backdrop functions, so the picture
+     * measured is the picture shown.
+     *
+     * Those functions share this view's Paints, and a text colour can be asked for in the middle
+     * of a face's drawing, between a Paint being set up and used; the Paints are therefore put back
+     * exactly as they were.
+     */
+    private fun composeBackdrop(bitmap: Bitmap) {
+        val w = bitmap.width
+        val h = bitmap.height
         bitmap.eraseColor(Color.BLACK)
         val canvas = Canvas(bitmap)
         val scale = w / deviceWidthDp
@@ -3603,9 +3638,6 @@ class WatchPreviewView @JvmOverloads constructor(
         } finally {
             paints.forEachIndexed { index, paint -> paint.set(saved[index]) }
         }
-        composedBackdropCache = bitmap
-        composedBackdropKey = key
-        return bitmap
     }
 
     private fun tonal(accent: Int, lightness: Float, minSat: Float, maxSat: Float): Int =
@@ -3747,15 +3779,8 @@ class WatchPreviewView @JvmOverloads constructor(
             PreviewElement.BUTTON_ARRANGEMENT, PreviewElement.RING, PreviewElement.BACKDROP -> disc
             // Split paints an opaque backdrop of its own, which no artwork style reaches.
             PreviewElement.ARTWORK -> if (face == "split") null else disc
-            PreviewElement.TRANSPORT_ROW -> if (face !in TransportRow.faces) null else {
-                val layout = elementTransportLayout()
-                val screen = min(deviceWidthDp, deviceHeightDp)
-                val side = screen * layout.stepSize
-                val width = 2f * (screen * maxOf(abs(layout.stepX(true)), abs(layout.stepX(false))) +
-                        side / 2f)
-                val height = maxOf(screen * layout.centerSize,
-                        side + 2f * screen * abs(layout.stepY - layout.controls))
-                SizeF(width + ELEMENT_ROOM_DP, height + ELEMENT_ROOM_DP)
+            PreviewElement.TRANSPORT_ROW -> transportRowSizeDp()?.let {
+                SizeF(it.width + ELEMENT_ROOM_DP, it.height + ELEMENT_ROOM_DP)
             }
             PreviewElement.QUEUE_ROW -> SizeF(queueRowWidthDp() + ELEMENT_ROOM_DP,
                     queueRowPlan().second.heightDp * QUEUE_PREVIEW_ROW_SCALE + ELEMENT_ROOM_DP)
@@ -3802,6 +3827,7 @@ class WatchPreviewView @JvmOverloads constructor(
             PreviewElement.WATCH -> Unit
             PreviewElement.BUTTON -> drawElementButton(canvas, geometry, dp)
             PreviewElement.BUTTON_ARRANGEMENT -> {
+                if (GlassLook.of(buttonsBgStyle) != null) drawBehindControls(canvas, geometry, dp)
                 strokePaint.shader = null
                 strokePaint.pathEffect = null
                 strokePaint.style = Paint.Style.STROKE
@@ -3811,10 +3837,17 @@ class WatchPreviewView @JvmOverloads constructor(
                 drawMiniButtons(canvas, cx, cy, geometry.radius, dp, elementMiniIcons())
             }
             PreviewElement.TRANSPORT_ROW -> {
-                val layout = elementTransportLayout()
+                val layout = if (face in TransportRow.faces) elementTransportLayout() else null
                 canvas.save()
-                canvas.translate(0f, -2f * geometry.radius * (layout.controls - .5f))
-                drawTransportButtons(canvas, geometry, dp, layout)
+                layout?.let { canvas.translate(0f, -2f * geometry.radius * (it.controls - .5f)) }
+                if (TransportRow.glass(face, transportStyle) != null) {
+                    drawBehindControls(canvas, geometry, dp)
+                }
+                when {
+                    layout != null -> drawTransportButtons(canvas, geometry, dp, layout)
+                    face == "expressive" -> drawExpressiveTransport(canvas, cx, cy, dp)
+                    else -> drawMaterialTransport(canvas, cx, cy, geometry.radius, dp)
+                }
                 canvas.restore()
             }
             PreviewElement.RING -> drawEdgeSeekRing(canvas, cx, cy, geometry.radius, dp)
@@ -3851,6 +3884,7 @@ class WatchPreviewView @JvmOverloads constructor(
     private fun drawElementButton(canvas: Canvas, geometry: PreviewGeometry, dp: (Float) -> Float) {
         val icons = elementMiniIcons()
         val icon = icons.firstOrNull() ?: return
+        if (GlassLook.of(buttonsBgStyle) != null) drawBehindControls(canvas, geometry, dp)
         if (MiniButtonPlacement.isHostedByFace(face)) {
             val diameter = (2f * geometry.radius * CHAT_ACTION_DIAMETER_FRACTION).coerceIn(
                     dp(CHAT_ACTION_MIN_DESIGNED_DIAMETER_DP),
@@ -3861,9 +3895,26 @@ class WatchPreviewView @JvmOverloads constructor(
         }
         val mini = previewMiniGeometry(icons.size, geometry.cy, geometry.radius, dp)
         val layer = saveMiniOpacityLayer(canvas, geometry.cx, geometry.cy, geometry.radius)
-        drawMiniButton(canvas, icon, geometry.cx, geometry.cy, 0f, mini,
-                miniButtonPaint(mini.pillHeight, dp), dp)
+        drawMiniButton(canvas, icon, 0, geometry.cx, geometry.cy, 0f, mini, miniButtonPaint(dp), dp)
         layer?.let(canvas::restoreToCount)
+    }
+
+    /** The room that previous, play and next take, in dp, or null where the layout has no such row. */
+    private fun transportRowSizeDp(): SizeF? {
+        val screen = min(deviceWidthDp, deviceHeightDp)
+        return when (face) {
+            "expressive" -> ExpressiveRow(screen).run { SizeF(2f * sideOffset + side, ring) }
+            "material" -> SizeF(2f * FaceGeometry.Material.sideOffsetDp(screen) +
+                    FaceGeometry.Material.SIDE_DP, screen * FaceGeometry.Material.DISC)
+            in TransportRow.faces -> {
+                val layout = elementTransportLayout()
+                val side = screen * layout.stepSize
+                SizeF(2f * screen * maxOf(abs(layout.stepX(true)), abs(layout.stepX(false))) + side,
+                        maxOf(screen * layout.centerSize,
+                                side + 2f * screen * abs(layout.stepY - layout.controls)))
+            }
+            else -> null
+        }
     }
 
     private fun elementTransportLayout(): TransportRow.Layout {
@@ -12550,9 +12601,11 @@ class WatchPreviewView @JvmOverloads constructor(
             val fill: Int,
             val stroke: Int,
             val strokeWidth: Float,
-            val corner: Float,
             val iconTint: Int?,
-            val forceIconTint: Boolean
+            val forceIconTint: Boolean,
+            /** Set for a button of glass in the colour of [fill], with what lies behind it. */
+            val glass: GlassStyle?,
+            val behind: GlassBehind?
     )
 
     /**
@@ -12562,7 +12615,7 @@ class WatchPreviewView @JvmOverloads constructor(
      * crossover. "Follow layout" is the one value with no colour of its own, and is where the
      * per-face neutral skin still applies.
      */
-    private fun miniButtonPaint(pillHeight: Float, dp: (Float) -> Float): MiniButtonPaint {
+    private fun miniButtonPaint(dp: (Float) -> Float): MiniButtonPaint {
         val neutralSkin = neutralMiniButtonSkin(dp)
         val buttonSurface = MiniButtonSurfaces.resolve(buttonsBgStyle, miniButtonPalette())
         val neutral = buttonSurface.followsFaceNeutral
@@ -12574,52 +12627,29 @@ class WatchPreviewView @JvmOverloads constructor(
                     buttonSurface.strokeArgb == Color.TRANSPARENT -> 0f
                     else -> dp(buttonSurface.strokeWidthDp)
                 },
-                corner = if (neutral) neutralSkin.corner else pillHeight,
                 iconTint = buttonSurface.iconTintArgb,
-                forceIconTint = buttonSurface.forceIconTint)
+                forceIconTint = buttonSurface.forceIconTint,
+                glass = buttonSurface.glass,
+                behind = buttonSurface.glass?.let(::behindGlass))
     }
 
-    /** The outline of one mini button in the chosen shape, mirroring MainActivity.applyButtonShape. */
-    private fun drawMiniShape(
-            canvas: Canvas,
-            paint: Paint,
-            rect: RectF,
-            corner: Float,
-            dp: (Float) -> Float
-    ) {
-        val pillH = rect.height()
-        fun corners(tl: Float, tr: Float, br: Float, bl: Float) {
-            val path = Path().apply {
-                addRoundRect(rect, floatArrayOf(tl, tl, tr, tr, br, br, bl, bl), Path.Direction.CW)
-            }
-            canvas.drawPath(path, paint)
-        }
-        fun rounded(r: Float) = canvas.drawRoundRect(rect, r, r, paint)
-        when (buttonsShape) {
-            "square" -> canvas.drawRect(rect, paint)
-            "rounded_square_soft", "rounded_rect_small" -> rounded(dp(8f))
-            "rounded_square_medium", "rounded_rect_medium", "rounded_rect_large" -> rounded(dp(12f))
-            // 15dp, matching MainActivity.applyButtonShape. The two shape tables are written out
-            // by hand on both sides and this was the one value that had drifted.
-            "squircle" -> rounded(dp(15f))
-            "leaf" -> corners(dp(16f), dp(4f), dp(16f), dp(4f))
-            "leaf_reverse" -> corners(dp(4f), dp(16f), dp(4f), dp(16f))
-            "drop" -> corners(0f, 0f, dp(18f), dp(18f))
-            "drop_reverse" -> corners(dp(18f), dp(18f), 0f, 0f)
-            "pebble" -> corners(dp(18f), dp(10f), dp(14f), dp(6f))
-            "arch" -> corners(pillH / 2f, pillH / 2f, dp(4f), dp(4f))
-            "shield" -> corners(dp(4f), dp(4f), dp(18f), dp(18f))
-            "arch_reverse" -> corners(dp(4f), dp(4f), pillH / 2f, pillH / 2f)
-            "shield_reverse" -> corners(dp(18f), dp(18f), dp(4f), dp(4f))
-            "circle" -> rounded(pillH / 2f)
-            else -> rounded(corner)
+    /** The outline of one mini button in the chosen shape, from the table the watch reads too. */
+    private fun drawMiniShape(canvas: Canvas, paint: Paint, rect: RectF, dp: (Float) -> Float) {
+        val corners = MiniButtonCorners.of(buttonsShape, rect.height() / dp(1f))
+        if (corners.all { it == corners[0] }) {
+            canvas.drawRoundRect(rect, dp(corners[0]), dp(corners[0]), paint)
+        } else {
+            canvas.drawPath(Path().apply {
+                addRoundRect(rect, FloatArray(8) { dp(corners[it / 2]) }, Path.Direction.CW)
+            }, paint)
         }
     }
 
-    /** One mini button centred on ([cx], [cy]) and tilted by [rotation] degrees. */
+    /** The mini button at [index], centred on ([cx], [cy]) and tilted by [rotation] degrees. */
     private fun drawMiniButton(
             canvas: Canvas,
             icon: PreviewActionIcon,
+            index: Int,
             cx: Float,
             cy: Float,
             rotation: Float,
@@ -12633,18 +12663,23 @@ class WatchPreviewView @JvmOverloads constructor(
         fillPaint.shader = null
         strokePaint.shader = null
         strokePaint.pathEffect = null
+        if (paint.glass != null && paint.behind != null) {
+            drawGlassButton(canvas, "button$index", paint.glass, paint.behind,
+                    GlassTint(paint.fill, paint.iconTint ?: Color.WHITE), rect,
+                    MiniButtonCorners.of(buttonsShape, rect.height() / dp(1f)), rotation)
+        }
         canvas.save()
         canvas.rotate(rotation, cx, cy)
-        if (paint.fill != Color.TRANSPARENT) {
+        if (paint.glass == null && paint.fill != Color.TRANSPARENT) {
             fillPaint.style = Paint.Style.FILL
             fillPaint.color = paint.fill
-            drawMiniShape(canvas, fillPaint, rect, paint.corner, dp)
+            drawMiniShape(canvas, fillPaint, rect, dp)
         }
         if (paint.strokeWidth > 0f) {
             strokePaint.style = Paint.Style.STROKE
             strokePaint.strokeWidth = paint.strokeWidth
             strokePaint.color = paint.stroke
-            drawMiniShape(canvas, strokePaint, rect, paint.corner, dp)
+            drawMiniShape(canvas, strokePaint, rect, dp)
         }
         iconDst.set(cx - iconSize / 2f, cy - iconSize / 2f,
                 cx + iconSize / 2f, cy + iconSize / 2f)
@@ -12695,7 +12730,7 @@ class WatchPreviewView @JvmOverloads constructor(
         val gap = geometry.gap
         val totalWidth = geometry.totalWidth
         val rowBottom = geometry.rowBottom
-        val paint = miniButtonPaint(pillH, dp)
+        val paint = miniButtonPaint(dp)
 
         val placement = MiniButtonPlacement.fromPreference(buttonsCurveStyle)
         val curveFraction = if (deviceRound == false || !placement.followsCurve) {
@@ -12791,7 +12826,7 @@ class WatchPreviewView @JvmOverloads constructor(
                 rotation = tangentRotation.coerceIn(-maxRotation, maxRotation)
             }
 
-            drawMiniButton(canvas, icon, pillCx, pillCy, rotation, geometry, paint, dp)
+            drawMiniButton(canvas, icon, i, pillCx, pillCy, rotation, geometry, paint, dp)
         }
         opacityLayer?.let(canvas::restoreToCount)
         return true
@@ -12863,13 +12898,20 @@ class WatchPreviewView @JvmOverloads constructor(
             null
         }
         val iconSize = diameter * .48f
+        val glassStyle = surface.glass
+        val behind = glassStyle?.let(::behindGlass)
         fillPaint.shader = null
         strokePaint.shader = null
         strokePaint.pathEffect = null
         buttons.forEachIndexed { index, button ->
             val bx = centerX(index)
             val fill = if (surface.followsFaceNeutral) faceAccent else surface.fillArgb
-            if (Color.alpha(fill) > 0) {
+            if (glassStyle != null && behind != null) {
+                drawGlassButton(canvas, "button$index", glassStyle, behind,
+                        GlassTint(fill, surface.iconTintArgb ?: Color.WHITE),
+                        RectF(bx - diameter / 2f, centerY - diameter / 2f,
+                                bx + diameter / 2f, centerY + diameter / 2f))
+            } else if (Color.alpha(fill) > 0) {
                 fillPaint.color = fill
                 canvas.drawCircle(bx, centerY, diameter / 2f, fillPaint)
             }
@@ -12900,21 +12942,16 @@ class WatchPreviewView @JvmOverloads constructor(
     private data class MiniButtonSkin(
             val fill: Int,
             val stroke: Int = Color.TRANSPARENT,
-            val strokeWidth: Float = 0f,
-            val corner: Float
+            val strokeWidth: Float = 0f
     )
 
     /** Mirrors wear's neutralMiniButtonBackground: the "glass" pill is independent of the
      *  selected face (the user's choice, not layout-dictated), adapting only to the explicit
      *  ScreenTheme setting. */
-    private fun neutralMiniButtonSkin(dp: (Float) -> Float): MiniButtonSkin {
-        val round = dp(38f)
-        return when (screenTheme) {
-            "minimal", "amoled" -> MiniButtonSkin(
-                    Color.TRANSPARENT, 0x66FFFFFF, dp(1f), round)
-            "contrast" -> MiniButtonSkin(Color.BLACK, Color.WHITE, dp(2f), round)
-            else -> MiniButtonSkin(0x28FFFFFF, corner = round)
-        }
+    private fun neutralMiniButtonSkin(dp: (Float) -> Float): MiniButtonSkin = when (screenTheme) {
+        "minimal", "amoled" -> MiniButtonSkin(Color.TRANSPARENT, 0x66FFFFFF, dp(1f))
+        "contrast" -> MiniButtonSkin(Color.BLACK, Color.WHITE, dp(2f))
+        else -> MiniButtonSkin(0x28FFFFFF)
     }
 
     // --- Expressive face (mirrors wear's ExpressiveFace geometry) ---
@@ -13006,6 +13043,10 @@ class WatchPreviewView @JvmOverloads constructor(
     ) {
         val theme = screenThemeSpec()
         if (!playerControlsVisible || theme.iconAlpha <= 0f) return
+        GlassLook.of(transportStyle)?.let {
+            drawGlassTransport(canvas, g, layout, it)
+            return
+        }
         val screen = g.radius * 2f
         val x = g.cx
         fun y(fraction: Float) = g.cy + screen * (fraction - .5f)
@@ -13090,6 +13131,119 @@ class WatchPreviewView @JvmOverloads constructor(
                     TransportRow.TIME_COLOR, align = Paint.Align.CENTER, anchor = TimeAnchor.CENTER, tabularFigures = true)
         }
         drawBottomChrome(canvas, x, g.cy, g.radius, dp, kind)
+    }
+
+    // --- Glass: controls both apps draw with the same code ---------------------------------------
+
+    private val glass by lazy(LazyThreadSafetyMode.NONE) { GlassPreview() }
+
+    /** What controls of [style] show through them: the backdrop, or one colour on a layout that
+     *  covers it with a ground of its own. */
+    private fun behindGlass(style: GlassStyle): GlassBehind {
+        val ground = ownGround()
+        if (ground != null) return glass.behind(style, ground) { GlassBehind.plain(ground) }
+        val w = GlassBehind.widthFor(deviceWidthDp)
+        val h = composedHeight(w)
+        return glass.behind(style, composedKey(w, h)) {
+            val picture = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
+            composeBackdrop(picture)
+            val pixels = IntArray(w * h)
+            picture.getPixels(pixels, 0, w, 0, 0, w, h)
+            picture.recycle()
+            GlassBehind(pixels, w, h, w / deviceWidthDp)
+        }
+    }
+
+    /** Stands for the ground of a layout that covers the backdrop, in the tone the watch takes. */
+    private fun ownGround(): Int? = if (face in BackgroundLayerStack.SELF_BACKDROP_FACES) {
+        Legibility.withTone(albumAccent(), 30.0)
+    } else null
+
+    /** The player without its controls, for a cell that shows one of them in glass. On black there
+     *  would be nothing to see through it. */
+    private fun drawBehindControls(canvas: Canvas, geometry: PreviewGeometry, dp: (Float) -> Float) {
+        val ground = ownGround()
+        if (ground == null) {
+            drawPlayerBackdrop(canvas, geometry, dp)
+            drawBackgroundLayers(canvas, geometry)
+        } else {
+            fillPaint.shader = null
+            fillPaint.color = ground
+            canvas.drawRect(geometry.bounds, fillPaint)
+        }
+    }
+
+    /** One button of glass that fills [rect], turned by [degrees] around its middle. [corners] are in
+     *  dp, clockwise from the top left. */
+    private fun drawGlassButton(
+            canvas: Canvas, name: String, style: GlassStyle, behind: GlassBehind, tint: GlassTint,
+            rect: RectF, corners: List<Float> = ROUND_CORNERS, degrees: Float = 0f
+    ) {
+        val screen = geometryFor(rect.centerX(), rect.centerY())
+        val halfWidth = rect.width() / screen.dpScale / 2f
+        val halfHeight = rect.height() / screen.dpScale / 2f
+        val turn = Math.toRadians(degrees.toDouble())
+        val c = cos(turn).toFloat()
+        val s = sin(turn).toFloat()
+        // Its corner goes round the middle with the rest of it.
+        val place = GlassPlace(
+                (rect.centerX() - screen.bounds.left) / screen.dpScale - halfWidth * c + halfHeight * s,
+                (rect.centerY() - screen.bounds.top) / screen.dpScale - halfWidth * s - halfHeight * c,
+                degrees)
+        val (topLeft, topRight, bottomRight, bottomLeft) = corners
+        val cut = GlassCut(GlassShape(0f, 0f, 2f * halfWidth, 2f * halfHeight,
+                topLeft, topRight, bottomRight, bottomLeft))
+        glass.draw(canvas, name, GlassOrder(style, cut, listOf(tint), place), behind,
+                screen.bounds, screen.dpScale)
+    }
+
+    /** Previous, play and next of Glance and KitKat in glass, which part while the music plays and
+     *  run together when it pauses. */
+    private fun drawGlassTransport(
+            canvas: Canvas, g: PreviewGeometry, layout: TransportRow.Layout, look: GlassLook
+    ) {
+        val playing = isPlayingShown()
+        if (glass.opening.advance(playing, isShown && !moderationPreviewMode,
+                        previewAnimationTimeMillis())) {
+            transientAnimationActive = true
+        }
+        val left = g.cx - g.radius
+        val top = g.cy - g.radius
+        val tints = GlassRowTints(look.tone, albumAccent()).at(glass.opening.open)
+        val buttons = GlassRow.buttons(layout, g.radius * 2f / g.dpScale, glass.opening.open)
+        val behind = behindGlass(look.style)
+        buttons.orders(look.style, tints, GlassPlace((left - g.bounds.left) / g.dpScale,
+                (top - g.bounds.top) / g.dpScale)).forEachIndexed { index, order ->
+            glass.draw(canvas, "row$index", order, behind, g.bounds, g.dpScale)
+        }
+        val theme = screenThemeSpec()
+        val alpha = (theme.iconAlpha * 255).toInt()
+        val half = g.radius * theme.iconScale
+        fun x(button: GlassShape) = left + button.centerX * g.dpScale
+        fun y(button: GlassShape) = top + button.centerY * g.dpScale
+        drawStepAction(canvas, false, x(buttons.previous), y(buttons.previous),
+                half * layout.stepSize, tints[0].shownInk, alpha)
+        drawStepAction(canvas, true, x(buttons.next), y(buttons.next),
+                half * layout.stepSize, tints[2].shownInk, alpha)
+        drawIcon(canvas, transportGlyphRes(playing), x(buttons.middle), y(buttons.middle),
+                half * layout.centerSize, tints[1].shownInk, alpha)
+    }
+
+    /** Expressive's cookie in glass. Its body is a circle and only its edge is scalloped. */
+    private fun drawGlassCookie(
+            canvas: Canvas, look: GlassLook, behind: GlassBehind, tint: GlassTint,
+            cx: Float, cy: Float, sizeDp: Float, modulation: Float
+    ) {
+        val screen = geometryFor(cx, cy)
+        val middle = sizeDp / 2f
+        fun outline(inset: Float) = contourPath(middle, middle,
+                middle / (1f + COOKIE_MODULATION) - inset, modulation, 0f, 360f).apply { close() }
+        val place = GlassPlace((cx - screen.bounds.left) / screen.dpScale - middle,
+                (cy - screen.bounds.top) / screen.dpScale - middle)
+        // The body reaches a little past its own edge, which takes it to the crests.
+        val body = GlassCut(GlassShape.circle(middle, middle, middle - 1.2f))
+        glass.draw(canvas, "cookie", GlassOrder(look.style, body, listOf(tint), place), behind,
+                screen.bounds, screen.dpScale, outline(0f), outline(GlassPane.LINE_WIDTH / 2f))
     }
 
     // --- Scenes: the layouts both apps draw with the same code -----------------------------------
@@ -13346,43 +13500,63 @@ class WatchPreviewView @JvmOverloads constructor(
         drawBottomChrome(canvas, cx, cy, radius, dp, "expressive")
     }
 
+    /** The measures of Expressive's row in dp, which `expressiveMetrics` has on the watch. */
+    private class ExpressiveRow(screenDp: Float) {
+        private val large = screenDp >= 225f
+        val side = if (large) 48f else 42f
+        val sideHeight = if (large) 58f else 50f
+        val ring = if (large) 78f else 62f
+        val ringStroke = if (large) 4f else 3f
+        val cookie = CenterTouchSize.cookieDp(screenDp)
+        val sideOffset = ring / 2f + 4f + side / 2f
+    }
+
     /** Expressive's previous, play in its ring and next, around the middle at [cx], [cy]. They are its
      *  one way to play, so Hidden does not take their icons away. */
     private fun drawExpressiveTransport(canvas: Canvas, cx: Float, cy: Float, dp: (Float) -> Float) {
         val accent = albumAccent()
         val theme = screenThemeSpec()
         val alpha = ((theme.iconAlpha.takeIf { it > 0f } ?: 1f) * 255).toInt().coerceIn(0, 255)
+        val playing = isPlayingShown()
+        val row = ExpressiveRow(min(deviceWidthDp, deviceHeightDp))
+        val look = TransportRow.glass("expressive", transportStyle)
+        val behind = look?.let { behindGlass(it.style) }
+        val tints = look?.let { GlassRowTints(it.tone, accent).at(if (playing) 1f else 0f) }
         val ink = tonal(accent, .16f, .25f, .70f)
-        val largeScreen = min(deviceWidthDp, deviceHeightDp) >= 225f
-        val sideWidth = dp(if (largeScreen) 48f else 42f)
-        val sideHeight = dp(if (largeScreen) 58f else 50f)
-        val ringBox = dp(if (largeScreen) 78f else 62f)
-        val cookieSize = dp(CenterTouchSize.cookieDp(min(deviceWidthDp, deviceHeightDp)))
-        val sideOffset = ringBox / 2f + dp(4f) + sideWidth / 2f
         fillPaint.shader = null
         fillPaint.style = Paint.Style.FILL
         for (next in listOf(false, true)) {
-            val x = cx + if (next) sideOffset else -sideOffset
-            // Rounded by half its width, the shorter side.
-            fillPaint.color = tonal(accent, .74f, .40f, .92f)
-            canvas.drawRoundRect(x - sideWidth / 2f, cy - sideHeight / 2f, x + sideWidth / 2f,
-                    cy + sideHeight / 2f, sideWidth / 2f, sideWidth / 2f, fillPaint)
-            drawStepAction(canvas, next, x, cy, sideHeight * .5f * theme.iconScale, ink, alpha)
+            val x = cx + dp(if (next) row.sideOffset else -row.sideOffset)
+            val button = RectF(x - dp(row.side) / 2f, cy - dp(row.sideHeight) / 2f,
+                    x + dp(row.side) / 2f, cy + dp(row.sideHeight) / 2f)
+            if (look != null && behind != null && tints != null) {
+                drawGlassButton(canvas, if (next) "next" else "previous", look.style, behind,
+                        tints[0], button)
+            } else {
+                // Rounded by half its width, the shorter side.
+                fillPaint.color = tonal(accent, .74f, .40f, .92f)
+                canvas.drawRoundRect(button, button.width() / 2f, button.width() / 2f, fillPaint)
+            }
+            drawStepAction(canvas, next, x, cy, dp(row.sideHeight) * .5f * theme.iconScale,
+                    tints?.get(0)?.ink ?: ink, alpha)
         }
 
         // Cookie button + contour-following ring. Paused flattens both into plain circles and
         // swaps the icon, matching the watch face's morph.
-        val playing = isPlayingShown()
-        val cookieRadius = cookieSize / 2f / (1f + COOKIE_MODULATION)
-        fillPaint.color = tonal(accent, .87f, .30f, .90f)
-        canvas.drawPath(contourPath(cx, cy, cookieRadius, if (playing) COOKIE_MODULATION else 0f,
-                0f, 360f).apply { close() }, fillPaint)
-        drawIcon(canvas, transportGlyphRes(playing), cx, cy, cookieSize * .48f * theme.iconScale,
-                ink, alpha)
+        val cookieModulation = if (playing) COOKIE_MODULATION else 0f
+        if (look != null && behind != null && tints != null) {
+            drawGlassCookie(canvas, look, behind, tints[1], cx, cy, row.cookie, cookieModulation)
+        } else {
+            fillPaint.color = tonal(accent, .87f, .30f, .90f)
+            canvas.drawPath(contourPath(cx, cy, dp(row.cookie) / 2f / (1f + COOKIE_MODULATION),
+                    cookieModulation, 0f, 360f).apply { close() }, fillPaint)
+        }
+        drawIcon(canvas, transportGlyphRes(playing), cx, cy, dp(row.cookie) * .48f * theme.iconScale,
+                tints?.get(1)?.shownInk ?: ink, alpha)
 
         val ringModulation = if (playing) RING_MODULATION else 0f
-        val stroke = dp(if (largeScreen) 4f else 3f)
-        val ringRadius = (ringBox / 2f - stroke) / (1f + RING_MODULATION)
+        val stroke = dp(row.ringStroke)
+        val ringRadius = (dp(row.ring) / 2f - stroke) / (1f + RING_MODULATION)
         val sweep = progressFraction() * 360f
         val halfGap = RING_GAP_DEGREES / 2f
         strokePaint.shader = null
@@ -16287,12 +16461,26 @@ class WatchPreviewView @JvmOverloads constructor(
         val scale = theme.iconScale
         val disc = radius * FaceGeometry.Material.DISC
         val stroke = dp(FaceGeometry.Material.RING_DP)
-        val sideOffset = dp(FaceGeometry.Material.sideOffsetDp(2f * radius / dp(1f)))
+        val screenDp = 2f * radius / dp(1f)
+        val sideOffset = dp(FaceGeometry.Material.sideOffsetDp(screenDp))
+        val playing = isPlayingShown()
+        val look = TransportRow.glass("material", transportStyle)
+        val tints = look?.let { GlassRowTints(it.tone, albumAccent()).at(if (playing) 1f else 0f) }
 
-        fillPaint.shader = null
-        fillPaint.style = Paint.Style.FILL
-        fillPaint.color = 0x19FFFFFF
-        canvas.drawCircle(cx, cy, disc - stroke, fillPaint)
+        if (look != null && tints != null) {
+            val behind = behindGlass(look.style)
+            fun round(name: String, x: Float, size: Float, tint: GlassTint) = drawGlassButton(canvas,
+                    name, look.style, behind, tint, RectF(x - size, cy - size, x + size, cy + size))
+            val side = dp(FaceGeometry.Material.SIDE_DP) / 2f
+            round("previous", cx - sideOffset, side, tints[0])
+            round("next", cx + sideOffset, side, tints[2])
+            round("play", cx, dp(FaceGeometry.Material.glassRadiusDp(screenDp)), tints[1])
+        } else {
+            fillPaint.shader = null
+            fillPaint.style = Paint.Style.FILL
+            fillPaint.color = 0x19FFFFFF
+            canvas.drawCircle(cx, cy, disc - stroke, fillPaint)
+        }
 
         // All of the ring's width lies inside the disc.
         val ring = RectF(cx - disc, cy - disc, cx + disc, cy + disc).apply {
@@ -16307,12 +16495,11 @@ class WatchPreviewView @JvmOverloads constructor(
         strokePaint.color = resolveTint(progressMode, progressCustom, progressDesaturated)
         canvas.drawArc(ring, -90f, progressFraction() * 360f, false, strokePaint)
 
-        val playing = isPlayingShown()
         drawIcon(canvas, transportGlyphRes(playing), cx + if (playing) 0f else dp(1f), cy,
-                dp(if (playing) 34f else 38f) * scale, Color.WHITE, alpha)
+                dp(if (playing) 34f else 38f) * scale, tints?.get(1)?.shownInk ?: Color.WHITE, alpha)
         for (next in listOf(false, true)) {
             drawStepAction(canvas, next, cx + if (next) sideOffset else -sideOffset, cy,
-                    dp(30f) * scale, Color.WHITE, alpha)
+                    dp(30f) * scale, tints?.get(0)?.ink ?: Color.WHITE, alpha)
         }
     }
 
