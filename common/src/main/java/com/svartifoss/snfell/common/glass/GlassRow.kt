@@ -11,17 +11,18 @@ import kotlin.math.sqrt
 /**
  * The three playback buttons in glass.
  *
- * While the music plays they lie apart and the middle one is wide. When it pauses they run together
- * into one piece, with previous, play and next still in their places. So the two states differ in
- * their shape and not only in their icon, and with [GlassTone.BOTH] in their colour too. A press
- * makes the button under the finger grow into the room of the one beside it.
+ * On Glance they lie apart while the music plays, with a wide one in the middle. When it pauses they
+ * run together into one piece, with previous, play and next still in their places. So the two states
+ * differ in their shape and not only in their icon, and with [GlassTone.BOTH] in their colour too. A
+ * press makes the button under the finger grow into the room of the one beside it. KitKat has round
+ * drops instead, see [buttons].
  */
 object GlassRow {
     /** The parts of the row's width that a side button and the room beside it take. */
     const val SIDE = .235f
     const val GAP = .034f
 
-    /** The corners of the middle button, as a part of the row's height. */
+    /** The corners of the middle button while the music plays, as a part of its height. */
     const val CORNER = .30f
 
     /** How much of its width the row keeps when the buttons have run together. */
@@ -75,11 +76,11 @@ object GlassRow {
 
     /**
      * The buttons of a layout with a row of its own ([TransportRow.faces]), on a screen [screen] dp
-     * large. They fill the room of the opaque ones: one sheet from the outer edge of previous to the
-     * outer edge of next, as high as play.
+     * large, in the room of the opaque ones.
      *
-     * With mini buttons down the side, KitKat puts previous and next below play. There is nothing to
-     * run together then, so each is a piece by itself and play only changes its shape.
+     * Glance's are one sheet from the outer edge of previous to the outer edge of next, as high as
+     * play. KitKat's are three round drops that never touch, with play the largest, and play turns
+     * from a circle into a square while the music plays.
      */
     fun buttons(
             layout: TransportRow.Layout, screen: Float, open: Float,
@@ -87,7 +88,7 @@ object GlassRow {
     ): GlassButtons {
         val y = layout.controls * screen
         val height = layout.centerSize * screen
-        if (layout.stepY == layout.controls) {
+        if (layout.tile) {
             val cut = cut(centerOf(layout, screen), y, widthOf(layout, screen), height, open,
                     previous, middle, next)
             return GlassButtons(cut.pieces[0], cut.pieces[1], cut.pieces[2], listOf(cut))
@@ -104,7 +105,8 @@ object GlassRow {
 
     /**
      * What answers to a finger for previous, play and next, as three rectangles. They stay where they
-     * are while the glass moves and lie side by side, so no touch on the row falls between two.
+     * are while the glass moves. In a row they lie side by side, so no touch falls between two. With
+     * mini buttons down the side KitKat has previous and next below play, and each answers for itself.
      */
     fun touch(layout: TransportRow.Layout, screen: Float): List<GlassShape> {
         if (layout.stepY != layout.controls) {
@@ -114,7 +116,9 @@ object GlassRow {
         val x = centerOf(layout, screen)
         val y = layout.controls * screen
         val width = widthOf(layout, screen)
-        val inner = width * MIDDLE_TOUCH
+        // Between two drops the border is in the middle of the air.
+        val inner = if (layout.tile) width * MIDDLE_TOUCH else
+            (layout.stepX(true) + (layout.centerSize - layout.stepSize) / 2f) * screen / 2f
         val outer = max(width / 2f, inner + LEAST_TOUCH)
         val half = max(layout.centerSize * screen, LEAST_TOUCH) / 2f
         return listOf(-outer to -inner, -inner to inner, inner to outer).map { (from, to) ->

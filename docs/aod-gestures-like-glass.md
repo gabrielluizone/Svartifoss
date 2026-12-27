@@ -22,7 +22,7 @@ Asked for as a choice between Material and Liquid Glass. The model is a concept 
 
 - **Where it is chosen.** Player → Controls → Playback buttons, on Expressive, Material, Glance and KitKat, and Mini buttons → Mini buttons background, on every layout. It is a new value of those two settings and not a new setting, so every layout keeps its look and published themes keep working in older versions. The picture picker shows it on the cover before it is applied.
 - **Two tones.** Light glass always has dark icons, dark glass always has white ones. The playback buttons can also mix them as in the video: light at the sides, with a dark pause.
-- **Playing or paused by shape.** On Glance and KitKat the three buttons are one sheet that parts while the music plays and runs together when it pauses. It moves on a short spring and stands still after about half a second.
+- **Playing or paused by shape.** On Glance the three buttons are one sheet that parts while the music plays and runs together when it pauses. KitKat had the same row at first and looked like a copy of Glance, so it has three round drops in the places of its own buttons now, and play turns from a circle into a square. It moves on a short spring and stands still after about half a second.
 - **Reduced transparency.** That is what frosted glass is for: at least 86% of its own colour instead of 56%, no bent picture.
 - **Readable on any cover.** The tint gets thicker where the cover works against the icon, until the contrast is 3.6:1. `GlassBakerTest` checks white, black, grey and busy covers. The guideline asks for 3:1.
 - **No blur in real time.** The cover is softened once for each song, away from the main thread, and the glass is worked out once and kept. The always-on screen has none.

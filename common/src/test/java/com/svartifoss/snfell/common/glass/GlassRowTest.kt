@@ -104,30 +104,53 @@ class GlassRowTest {
     }
 
     @Test
-    fun aRowIsOneSheetAndPreviousAndNextBelowPlayAreAnother() {
+    fun glancesRowIsOneSheetAndKitKatsPlayHasOneOfItsOwn() {
         val tints = GlassRowTints(GlassTone.BOTH, 0xFF3366FF.toInt()).at(1f)
         for ((name, screen, layout) in rows()) {
-            val orders = GlassRow.buttons(layout, screen, 1f).orders(GlassStyle.CLEAR, tints)
+            val buttons = GlassRow.buttons(layout, screen, 1f)
+            val orders = buttons.orders(GlassStyle.CLEAR, tints)
             assertTrue(name, orders.size <= GlassButtons.SHEETS)
-            assertEquals(name, 3, orders.sumOf { it.cut.pieces.size })
+            assertEquals(name, if (layout.tile) listOf(3) else listOf(2, 1), orders.map { it.cut.pieces.size })
             for (order in orders) {
                 assertEquals(name, order.cut.pieces.size, order.tints.size)
                 // The dark tint is that of play, whichever sheet play is on.
                 order.cut.pieces.zip(order.tints).forEach { (piece, tint) ->
-                    assertEquals(name, abs(piece.centerY - layout.controls * screen) < 1f &&
-                            piece.width > layout.centerSize * screen - .01f, tint == tints[1])
+                    assertEquals(name, piece == buttons.middle, tint == tints[1])
                 }
             }
         }
     }
 
+    /** KitKat's glass was Glance's row before, and the two layouts looked like one. */
     @Test
-    fun playIsRoundWhilePausedAndSquareWhilePlayingWhereItHasNoRowToJoin() {
-        val layout = TransportRow.layout("kitkat", false, true, true, TransportRow.Rail(.05f, false), 233f)
-        val paused = GlassRow.buttons(layout, 233f, 0f).middle
-        val playing = GlassRow.buttons(layout, 233f, 1f).middle
-        assertEquals(paused.half, paused.topLeft, .01f)
-        assertEquals(playing.half * 2f * GlassRow.CORNER, playing.topLeft, .01f)
+    fun kitKatHasThreeRoundDropsThatNeverRunTogether() {
+        for ((name, screen, layout) in rows().filterNot { it.third.tile }) {
+            for (open in listOf(-.05f, 0f, .5f, 1f, 1.05f)) for (press in listOf(0f, 1f)) {
+                val buttons = GlassRow.buttons(layout, screen, open, press, press, press)
+                for (side in listOf(buttons.previous, buttons.next)) {
+                    assertEquals(name, side.width, side.height, .01f)
+                    assertEquals(name, side.half, side.topLeft, .01f)
+                    val apart = hypot(side.centerX - buttons.middle.centerX, side.centerY - buttons.middle.centerY)
+                    assertTrue("$name $open", apart > side.half + buttons.middle.half + 2f)
+                }
+                assertTrue(name, buttons.previous.right < buttons.next.left - 2f)
+            }
+            val rest = GlassRow.buttons(layout, screen, 1f)
+            assertEquals(name, layout.stepSize * screen, rest.next.width, .01f)
+            assertEquals(name, (.5f + layout.stepX(true)) * screen, rest.next.centerX, .01f)
+            assertEquals(name, layout.stepY * screen, rest.next.centerY, .01f)
+        }
+    }
+
+    @Test
+    fun kitKatsPlayIsRoundWhilePausedAndSquareWhilePlaying() {
+        for ((name, screen, layout) in rows().filterNot { it.third.tile }) {
+            val paused = GlassRow.buttons(layout, screen, 0f).middle
+            val playing = GlassRow.buttons(layout, screen, 1f).middle
+            assertEquals(name, paused.half, paused.topLeft, .01f)
+            assertEquals(name, playing.half * 2f * GlassRow.CORNER, playing.topLeft, .01f)
+            assertEquals(name, paused.width, playing.width, .01f)
+        }
     }
 
     @Test
@@ -145,7 +168,13 @@ class GlassRowTest {
             for (open in listOf(0f, 1f)) GlassRow.buttons(layout, screen, open).run {
                 assertTrue(name, this.previous.centerX in previous.left..previous.right)
                 assertTrue(name, this.next.centerX in next.left..next.right)
-                assertEquals(name, middle.width, this.middle.width, middle.width * .12f)
+                if (layout.tile) {
+                    assertEquals(name, middle.width, this.middle.width, middle.width * .12f)
+                } else {
+                    for ((piece, area) in listOf(this.previous to previous, this.middle to middle, this.next to next)) {
+                        assertTrue(name, piece.left > area.left - .01f && piece.right < area.right + .01f)
+                    }
+                }
             }
         }
     }
