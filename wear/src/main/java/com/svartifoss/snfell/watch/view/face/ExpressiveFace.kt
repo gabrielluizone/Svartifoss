@@ -47,6 +47,7 @@ import androidx.compose.ui.graphics.Outline
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.asAndroidPath
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
@@ -73,11 +74,21 @@ import com.svartifoss.snfell.common.TrackTimeFormat
 import com.svartifoss.snfell.common.FaceGeometry
 import com.svartifoss.snfell.common.TextBlockPosition
 import com.svartifoss.snfell.common.TitleBand
+import com.svartifoss.snfell.common.TransportRow
+import com.svartifoss.snfell.common.glass.GlassBehind
+import com.svartifoss.snfell.common.glass.GlassLook
+import com.svartifoss.snfell.common.glass.GlassPane
+import com.svartifoss.snfell.common.glass.GlassRowTints
+import com.svartifoss.snfell.common.glass.GlassShape
+import com.svartifoss.snfell.common.glass.GlassStyle
+import com.svartifoss.snfell.common.glass.GlassTint
 import androidx.wear.compose.material3.Icon
 import androidx.wear.compose.material3.Text
 import com.svartifoss.snfell.R
 import com.svartifoss.snfell.watch.theme.GoogleSansFamily
 import com.svartifoss.snfell.watch.view.compose.FaceClock
+import com.svartifoss.snfell.watch.view.glass.GlassEdge
+import com.svartifoss.snfell.watch.view.glass.glass
 import com.svartifoss.snfell.common.R as commonR
 import kotlin.math.atan2
 import kotlin.math.cos
@@ -150,6 +161,10 @@ fun ExpressiveFace(state: NowPlayingFaceState, listener: NowPlayingFaceListener)
         val centerContent = onOpaque
         val sideStroke = Color.Transparent
         val centerStroke = Color.Transparent
+        val glass = TransportRow.glass("expressive", state.transportStyle)?.takeIf { state.showControls }
+        val glassTints = remember(glass, surfaceAccent) {
+            glass?.let { GlassRowTints(it.tone, surfaceAccent) }
+        }
 
         // Keep metadata in the same band as the ambient composition: visually centered between
         // the clock and the transport row instead of crowding the clock at the bezel.
@@ -262,6 +277,9 @@ fun ExpressiveFace(state: NowPlayingFaceState, listener: NowPlayingFaceListener)
                     iconScale = themeTokens.iconScale,
                     iconOverride = state.leftActionIcon.takeIf { state.skipGlyph(false) == null },
                     iconOverrideTintable = state.leftActionIconTintable,
+                    glass = glass,
+                    glassTints = glassTints,
+                    behind = state.glassBehind,
                     group = pressGroup,
                     slot = TransportPressLayout.PREVIOUS,
                     nudge = Modifier.skipNudge(state, false),
@@ -278,6 +296,8 @@ fun ExpressiveFace(state: NowPlayingFaceState, listener: NowPlayingFaceListener)
                     borderColor = centerStroke,
                     iconAlpha = expressiveIconAlpha,
                     iconScale = themeTokens.iconScale,
+                    glass = glass,
+                    glassTints = glassTints,
                     listener = listener,
                     group = pressGroup,
                     scrubFraction = scrubFraction,
@@ -302,6 +322,9 @@ fun ExpressiveFace(state: NowPlayingFaceState, listener: NowPlayingFaceListener)
                     iconScale = themeTokens.iconScale,
                     iconOverride = state.rightActionIcon.takeIf { state.skipGlyph(true) == null },
                     iconOverrideTintable = state.rightActionIconTintable,
+                    glass = glass,
+                    glassTints = glassTints,
+                    behind = state.glassBehind,
                     group = pressGroup,
                     slot = TransportPressLayout.NEXT,
                     nudge = Modifier.skipNudge(state, true),
@@ -617,7 +640,11 @@ private fun RoundTransportButton(
         /** When set, drawn instead of [iconRes] - the configured quadrant action's icon, so the
          *  side buttons mirror the user's Controls config. */
         iconOverride: androidx.compose.ui.graphics.ImageBitmap? = null,
-        iconOverrideTintable: Boolean = true
+        iconOverrideTintable: Boolean = true,
+        /** Set when the button is a piece of glass and not of [container] and [content]. */
+        glass: GlassLook? = null,
+        glassTints: GlassRowTints? = null,
+        behind: GlassBehind? = null
 ) {
     val interaction = remember { MutableInteractionSource() }
     val pressed by interaction.collectIsPressedAsState()
@@ -627,6 +654,11 @@ private fun RoundTransportButton(
     // CircleShape rounds by half the shorter side and that stays the height.
     val pressedWidth = (width.value + group.widthDelta(slot)).dp
     val flatten = 1f - TRANSPORT_PRESS_FLATTEN * group.progress(slot)
+    val glassTint = glassTints?.at(0f)?.first()
+    val ink = if (glassTint == null) content else Color(glassTint.ink)
+    val skin = if (glass == null || glassTint == null) Modifier else Modifier.glass(
+            behind, glass.style, GlassShape(0f, 0f, pressedWidth.value, height.value,
+                    minOf(pressedWidth, height).value / 2f), { glassTint })
 
     // CircleShape on the non-square box renders as a gently flattened capsule (see
     // ExpressiveMetrics.sideHeight), not a full circle.
@@ -634,6 +666,7 @@ private fun RoundTransportButton(
             modifier = Modifier
                     .size(pressedWidth, height)
                     .graphicsLayer { scaleY = flatten }
+                    .then(skin)
                     .clip(CircleShape)
                     .combinedClickable(
                             interactionSource = interaction,
@@ -647,7 +680,7 @@ private fun RoundTransportButton(
                         .fillMaxSize()
                         .alpha(if (visible) 1f else 0f)
                         .clip(CircleShape)
-                        .background(container)
+                        .background(if (glass == null) container else Color.Transparent)
                         .then(
                                 if (borderColor.alpha > 0f) {
                                     Modifier.border(1.5.dp, borderColor, CircleShape)
@@ -662,7 +695,7 @@ private fun RoundTransportButton(
                         bitmap = iconOverride,
                         contentDescription = contentDescription,
                         tint = if (iconOverrideTintable) {
-                            content.copy(alpha = iconAlpha)
+                            ink.copy(alpha = iconAlpha)
                         } else {
                             Color.Unspecified
                         },
@@ -677,7 +710,7 @@ private fun RoundTransportButton(
                 Icon(
                         painter = painterResource(iconRes),
                         contentDescription = contentDescription,
-                        tint = content.copy(alpha = iconAlpha),
+                        tint = ink.copy(alpha = iconAlpha),
                         modifier = nudge.size(height * 0.5f * iconScale)
                 )
             }
@@ -822,7 +855,9 @@ private fun CookiePlayButton(
         onScrub: (Float) -> Unit,
         onScrubCommit: () -> Unit,
         iconAlpha: Float = 1f,
-        iconScale: Float = 1f
+        iconScale: Float = 1f,
+        glass: GlassLook? = null,
+        glassTints: GlassRowTints? = null
 ) {
     // The Expressive ring is structural: the curated-layout progress preference neither hides it
     // nor disables its scrub target.
@@ -903,6 +938,11 @@ private fun CookiePlayButton(
                     .then(ringDragModifier),
             contentAlignment = Alignment.Center
     ) {
+        val glassTint = glassTints?.at(morph)?.get(1)
+        if (glass != null && glassTint != null) {
+            // Under the ring, which its shadow would darken from above.
+            GlassCookie(state.glassBehind, glass.style, glassTint, cookieSize, morph) { spin.value }
+        }
         // Animated values are read inside the draw lambda, so ring motion only re-draws. While the
         // user is scrubbing, the sweep follows the finger directly instead of the animated value.
             Canvas(Modifier.fillMaxSize()) {
@@ -952,7 +992,7 @@ private fun CookiePlayButton(
             // transform per frame instead of rebuilding a 240-point outline. The clip that used to
             // sit on the box above went with it: a static outline of the same shape would have cut
             // the crests off the rotating one inside it.
-            Box(
+            if (glass == null) Box(
                     modifier = Modifier
                             .size(cookieSize)
                             .alpha(if (state.showControls) 1f else 0f)
@@ -969,7 +1009,7 @@ private fun CookiePlayButton(
             )
             PlayPauseIcon(
                     state = state,
-                    tint = content.copy(alpha = iconAlpha),
+                    tint = (glassTint?.let { Color(it.shownInk) } ?: content).copy(alpha = iconAlpha),
                     size = cookieSize * 0.48f * iconScale,
                     modifier = Modifier
                             .alpha(if (state.showControls) 1f else 0f)
@@ -982,6 +1022,43 @@ private fun CookiePlayButton(
             CenterTouchTarget(state.centerTouchScale, listener, onPressed = { pressed = it })
         }
     }
+}
+
+/**
+ * The cookie in glass. Its body is a circle that shows what lies behind it and stays where it is, and
+ * only the scalloped edge turns. So the turning costs two small paths for a frame, as before.
+ */
+@Composable
+private fun GlassCookie(
+        behind: GlassBehind?, style: GlassStyle, tint: GlassTint, size: Dp, morph: Float,
+        turned: () -> Float
+) {
+    val edge = remember(size, morph) { CookieEdge(size.value, morph) }
+    Box(Modifier.size(size).glass(behind, style,
+            // The body reaches a little past its own edge, which takes it to the crests.
+            GlassShape.circle(size.value / 2f, size.value / 2f, size.value / 2f - 1.2f),
+            tint = { tint }, edge = { edge.turnedBy(-(turned() % 360f)) }))
+}
+
+/** The outline of the cookie in dp, for [GlassCookie]. */
+private class CookieEdge(size: Float, amplitudeFraction: Float) {
+    private val middle = size / 2f
+    private val modulation = COOKIE_MODULATION * amplitudeFraction.coerceIn(0f, 1f)
+    private val upright = outline(0f)
+    private val uprightLine = outline(GlassPane.LINE_WIDTH / 2f)
+    private val shown = GlassEdge(android.graphics.Path(), android.graphics.Path())
+    private val turn = android.graphics.Matrix()
+
+    fun turnedBy(degrees: Float): GlassEdge {
+        turn.setRotate(degrees, middle, middle)
+        upright.transform(turn, shown.edge)
+        uprightLine.transform(turn, shown.line)
+        return shown
+    }
+
+    private fun outline(inset: Float): android.graphics.Path = contourPath(
+            Offset(middle, middle), middle / (1f + COOKIE_MODULATION) - inset, modulation,
+            fromDeg = 0f, toDeg = 360f).apply { close() }.asAndroidPath()
 }
 
 /**

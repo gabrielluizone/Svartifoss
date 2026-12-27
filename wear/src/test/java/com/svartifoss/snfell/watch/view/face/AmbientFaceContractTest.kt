@@ -43,6 +43,8 @@ class AmbientFaceContractTest {
                 "state.ambientAlbumArt",
                 "state.ambientAlbumArtBlurred",
                 "state.ambientAlbumArtAlpha")
+
+        val GLASS = Regex("""\.glass\(|\bglassBehind\b|\bGlass[A-Z]\w*\(""")
     }
 
     /**
@@ -102,6 +104,21 @@ class AmbientFaceContractTest {
                     "\"Show track info\" switch does nothing on these:\n  " +
                     offenders.sorted().joinToString("\n  "))
         }
+    }
+
+    /**
+     * No always-on screen has glass.
+     *
+     * It would show the awake cover through it, whatever the always-on artwork controls say, and
+     * keep large light shapes lit for as long as the wrist is down. The pieces an ambient face is
+     * put together from are swept as well.
+     */
+    @Test
+    fun nothingAmbientIsMadeOfGlass() {
+        val offenders = bodiesOf("""\w*Ambient\w*""")
+                .filterValues { GLASS.containsMatchIn(it) }
+                .keys
+        assertTrue("These draw glass on the always-on display: $offenders", offenders.isEmpty())
     }
 
     /**
@@ -172,9 +189,12 @@ class AmbientFaceContractTest {
      * `AmbientUpNextPill` and `AmbientSourceIconGlyph` are pieces an ambient face puts on screen,
      * gated by their own controls at the call site, not faces that owe these answers themselves.
      */
-    private fun ambientFaceBodies(): Map<String, String> {
+    private fun ambientFaceBodies(): Map<String, String> = bodiesOf("""\w+Ambient(?:Face)?""")
+
+    /** The body of every top-level function whose whole name matches [name]. */
+    private fun bodiesOf(name: String): Map<String, String> {
         val declaration = Regex(
-                """^(?:private |internal |public )?fun (\w+Ambient(?:Face)?)\(""",
+                """^(?:private |internal |public )?fun (?:\w+\.)?($name)\(""",
                 RegexOption.MULTILINE)
         val bodies = mutableMapOf<String, String>()
         faceSources().forEach { file ->

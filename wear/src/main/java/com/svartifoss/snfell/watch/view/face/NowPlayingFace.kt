@@ -9,6 +9,7 @@ import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
 import com.svartifoss.snfell.common.TransportRow
+import com.svartifoss.snfell.common.glass.GlassBehind
 import com.svartifoss.snfell.common.AccentFloorStyle
 import com.svartifoss.snfell.common.TransportGlyph
 import com.svartifoss.snfell.common.ResolvedBackgroundLayer
@@ -175,6 +176,9 @@ data class NowPlayingFaceState(
         val screenTheme: ScreenTheme = ScreenTheme.DEFAULT,
         val centerTouchScale: Float = .30f,
         val transportStyle: String = TransportRow.FILLED,
+        /** What the controls of glass show through them, softened for their style. Null when no
+         *  control is glass, and for the moment before the first picture is there. */
+        val glassBehind: GlassBehind? = null,
         /** The drawings of the play and the pause mark, already resolved against the face by
          *  [TransportGlyphs] (so "follow" has become the glyph this face was designed with).
          *  Only the awake transport reads them; AOD draws its own outline glyphs. */

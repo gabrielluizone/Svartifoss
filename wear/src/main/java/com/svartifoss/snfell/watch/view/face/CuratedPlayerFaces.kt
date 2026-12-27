@@ -85,6 +85,13 @@ import androidx.wear.compose.material3.Icon
 import androidx.wear.compose.material3.Text
 import com.svartifoss.snfell.common.TitleBand
 import com.svartifoss.snfell.common.TextBlockPosition
+import com.svartifoss.snfell.common.TransportRow
+import com.svartifoss.snfell.common.glass.GlassBehind
+import com.svartifoss.snfell.common.glass.GlassLook
+import com.svartifoss.snfell.common.glass.GlassRowTints
+import com.svartifoss.snfell.common.glass.GlassShape
+import com.svartifoss.snfell.common.glass.GlassTint
+import com.svartifoss.snfell.watch.view.glass.glass
 import androidx.compose.foundation.layout.heightIn
 import com.svartifoss.snfell.common.FaceGeometry
 import com.svartifoss.snfell.R
@@ -2071,7 +2078,13 @@ private fun BoxScope.MaterialComposition(
         }
     }
 
-    val discSize = screen * 0.30f
+    val discSize = screen * FaceGeometry.Material.DISC
+    val glass = TransportRow.glass("material", state.transportStyle)
+            ?.takeIf { state.showControls && state.screenTheme.tokens.iconAlpha > 0f }
+    val glassTints = remember(glass, state.accentColor) {
+        glass?.let { GlassRowTints(it.tone, state.accentColor) }
+    }
+    val sideTint = glassTints?.at(0f)?.first()
     Row(
             modifier = Modifier
                     .align(Alignment.Center)
@@ -2091,17 +2104,26 @@ private fun BoxScope.MaterialComposition(
                 iconScale = state.screenTheme.tokens.iconScale,
                 nudge = Modifier.skipNudge(state, false),
                 onClick = listener::onSkipPreviousTap,
-                onLongClick = listener::onSkipPreviousHold
+                onLongClick = listener::onSkipPreviousHold,
+                glass = glass, glassTint = sideTint, behind = state.glassBehind
         )
 
+        // The disc keeps its shape, so with two tones it is the colour that says what it is doing.
+        val turned = animateFloatAsState(if (state.playing) 1f else 0f, label = "materialGlass")
         InteractiveFocus(
                 state = state,
                 listener = listener,
                 shape = CircleShape,
                 modifier = Modifier.size(discSize)
         ) {
+            if (glass != null && glassTints != null) {
+                val middle = discSize.value / 2f
+                Box(Modifier.fillMaxSize().glass(state.glassBehind, glass.style,
+                        GlassShape.circle(middle, middle, FaceGeometry.Material.glassRadiusDp(screen.value)),
+                        { glassTints.at(turned.value)[1] }))
+            }
             Canvas(Modifier.fillMaxSize()) {
-                val stroke = 4.5.dp.toPx()
+                val stroke = FaceGeometry.Material.RING_DP.dp.toPx()
                 val inset = stroke / 2f
                 val arcSize = Size(size.width - stroke, size.height - stroke)
                 val topLeft = Offset(inset, inset)
@@ -2128,7 +2150,7 @@ private fun BoxScope.MaterialComposition(
                         style = Stroke(width = stroke, cap = StrokeCap.Round)
                 )
 
-                if (state.showControls) {
+                if (state.showControls && glass == null) {
                     val innerR = size.minDimension / 2f - stroke
                     drawCircle(
                             color = Color.White.copy(alpha = 0.10f),
@@ -2143,7 +2165,10 @@ private fun BoxScope.MaterialComposition(
                     // always had, and loses both on its way to the bars.
                     PlayPauseIcon(
                             state = state,
-                            tint = Color.White.copy(alpha = state.screenTheme.tokens.iconAlpha),
+                            tint = {
+                                (glassTints?.let { Color(it.at(turned.value)[1].shownInk) } ?: Color.White)
+                                        .copy(alpha = state.screenTheme.tokens.iconAlpha)
+                            },
                             size = 38.dp * state.screenTheme.tokens.iconScale,
                             pauseSize = 34.dp * state.screenTheme.tokens.iconScale,
                             playOffsetX = 1.dp
@@ -2163,7 +2188,8 @@ private fun BoxScope.MaterialComposition(
                 iconScale = state.screenTheme.tokens.iconScale,
                 nudge = Modifier.skipNudge(state, true),
                 onClick = listener::onSkipNextTap,
-                onLongClick = listener::onSkipNextHold
+                onLongClick = listener::onSkipNextHold,
+                glass = glass, glassTint = sideTint, behind = state.glassBehind
         )
     }
 
@@ -2203,11 +2229,21 @@ private fun MaterialSideAction(
         iconScale: Float,
         nudge: Modifier,
         onClick: () -> Unit,
-        onLongClick: () -> Unit
+        onLongClick: () -> Unit,
+        /** Lays the icon on a round piece of glass, in the ink of [glassTint] instead of white. */
+        glass: GlassLook? = null,
+        glassTint: GlassTint? = null,
+        behind: GlassBehind? = null
 ) {
+    val ink = if (glassTint == null) Color.White else Color(glassTint.ink)
+    val skin = if (glass == null || glassTint == null) Modifier else {
+        val radius = FaceGeometry.Material.SIDE_DP / 2f
+        Modifier.glass(behind, glass.style, GlassShape.circle(radius, radius, radius), { glassTint })
+    }
     Box(
             modifier = Modifier
-                    .size(48.dp)
+                    .size(FaceGeometry.Material.SIDE_DP.dp)
+                    .then(skin)
                     .clip(CircleShape)
                     .combinedClickable(onLongClick = onLongClick, onClick = onClick)
                     .semantics {
@@ -2222,7 +2258,7 @@ private fun MaterialSideAction(
                     bitmap = iconOverride,
                     contentDescription = null,
                     tint = if (iconOverrideTintable) {
-                        Color.White.copy(alpha = iconAlpha)
+                        ink.copy(alpha = iconAlpha)
                     } else {
                         Color.Unspecified
                     },
@@ -2237,7 +2273,7 @@ private fun MaterialSideAction(
             Icon(
                     painter = painterResource(iconRes),
                     contentDescription = null,
-                    tint = Color.White.copy(alpha = iconAlpha),
+                    tint = ink.copy(alpha = iconAlpha),
                     modifier = nudge.size(30.dp * iconScale)
             )
         }

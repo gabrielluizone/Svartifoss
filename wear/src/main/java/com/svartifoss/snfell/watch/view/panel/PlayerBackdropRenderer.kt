@@ -71,11 +71,14 @@ object PlayerBackdropRenderer {
      * outline that clips the view and the matrix that fits the bitmap, so the two can never drift
      * into a clip region and a scale that disagree.
      */
-    fun squareInsetBounds(view: View): RectF? {
-        val side = minOf(view.width, view.height) / sqrt(2f)
-        if (side <= 0f) return null
-        val left = (view.width - side) / 2f
-        val top = (view.height - side) / 2f
+    fun squareInsetBounds(view: View): RectF? =
+            if (minOf(view.width, view.height) <= 0) null
+            else squareInsetBounds(view.width, view.height)
+
+    fun squareInsetBounds(width: Int, height: Int): RectF {
+        val side = minOf(width, height) / sqrt(2f)
+        val left = (width - side) / 2f
+        val top = (height - side) / 2f
         return RectF(left, top, left + side, top + side)
     }
 

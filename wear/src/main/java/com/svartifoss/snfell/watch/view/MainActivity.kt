@@ -107,6 +107,9 @@ import com.svartifoss.snfell.common.CenterButton
 import com.svartifoss.snfell.common.AdaptiveTextContrast
 import com.svartifoss.snfell.common.color.BackdropBand
 import com.svartifoss.snfell.common.color.Legibility
+import com.svartifoss.snfell.common.glass.GlassLook
+import com.svartifoss.snfell.common.glass.GlassStyle
+import com.svartifoss.snfell.common.glass.GlassTint
 import com.svartifoss.snfell.common.CommPaths
 import com.svartifoss.snfell.common.CustomLists
 import com.svartifoss.snfell.common.AodArtTreatment
@@ -122,6 +125,7 @@ import com.svartifoss.snfell.common.FaceGeometry
 import com.svartifoss.snfell.common.FrostedEdges
 import com.svartifoss.snfell.common.BitmapBlur
 import com.svartifoss.snfell.common.ActivityVisibility
+import com.svartifoss.snfell.common.MiniButtonCorners
 import com.svartifoss.snfell.common.MiniButtonPlacement
 import com.svartifoss.snfell.common.MiniButtonSurfaces
 import com.svartifoss.snfell.common.MiscPreferences
@@ -220,6 +224,9 @@ import com.svartifoss.snfell.watch.view.menu.MenuActivity
 import com.svartifoss.snfell.watch.view.shortcut.ShortcutDetailActivity
 import com.svartifoss.snfell.watch.view.shortcut.ShortcutDetailUi
 import com.svartifoss.snfell.watch.view.queue.QueueActivity
+import com.svartifoss.snfell.watch.view.glass.GlassBackdrop
+import com.svartifoss.snfell.watch.view.glass.GlassButtonDrawable
+import com.svartifoss.snfell.watch.view.glass.GlassScene
 import com.svartifoss.snfell.watch.view.panel.AlbumPaletteCache
 import com.svartifoss.snfell.watch.view.panel.AlbumPaletteExtraction
 import com.svartifoss.snfell.watch.view.panel.PanelAppearanceResolver
@@ -350,6 +357,10 @@ class MainActivity : WearCompanionWatchActivity(),
 
         /** Side the cover is drawn at, then stretched back, to stand in for a blur. */
         private const val BLUR_PROXY_PX = 8
+
+        /** How far a mini button of glass swells under the finger, and how long that takes. */
+        private const val GLASS_SWELL = 1.1f
+        private const val GLASS_SWELL_MS = 140L
 
         const val EXTRA_OPEN_VOICE_SEARCH = "OpenVoiceSearch"
         const val EXTRA_OPEN_LYRICS = "OpenLyrics"
@@ -1326,6 +1337,12 @@ class MainActivity : WearCompanionWatchActivity(),
             slotView.setOnTouchListener(quickActionPressFeedback)
             slotView.setOnClickListener { performMiniButton(slotCode, longPress = false) }
             slotView.setOnLongClickListener { performMiniButton(slotCode, longPress = true) }
+        }
+        binding.screenButtonsRow.viewTreeObserver.addOnPreDrawListener {
+            screenButtonViews().forEach { (_, button) ->
+                (button.background as? GlassButtonDrawable)?.follow()
+            }
+            true
         }
 
         // Anything that changes the vertical space available to the mini buttons - the title
@@ -2712,7 +2729,8 @@ class MainActivity : WearCompanionWatchActivity(),
                         "solid_album", "solid_exp_album",
                         "outline", "outline_exp", "outline_exp_album",
                         "icon_exp", "glow_album", "glow_exp",
-                        "translucent_album", "translucent_album_exp")) {
+                        "translucent_album", "translucent_album_exp") ||
+                miniButtonGlass() != null) {
             styleScreenButtons()
         }
 
@@ -5174,7 +5192,22 @@ class MainActivity : WearCompanionWatchActivity(),
         // Canvas. Three surfaces answering "what does screen_buttons_bg_style look like?" from
         // three copies of one `when` is what let the preview and the wrist disagree.
         val surface = MiniButtonSurfaces.resolve(screenButtonsBgStyle, miniButtonPalette())
+        // layoutParams.height first: it holds the TARGET height configureScreenButtonsGeometry
+        // just set, while button.height is the last MEASURED height - stale within the same
+        // pass of a shape change (e.g. a "circle" radius computed from the previous shape's
+        // height rendered as a lopsided capsule until the next relayout).
+        val paramsHeight = (button.layoutParams?.height ?: 0).takeIf { it > 0 }
+        val heightPx = paramsHeight?.toFloat()
+                ?: if (button.height > 0) button.height.toFloat()
+                else (if (screenFace in composeFaces) 38f else 42f) * density
+        val glass = surface.glass
         button.background = when {
+            glass != null -> (button.background as? GlassButtonDrawable ?: GlassButtonDrawable(button))
+                    .apply {
+                        show(glass, GlassTint(surface.fillArgb, surface.iconTintArgb ?: Color.WHITE),
+                                MiniButtonCorners.of(screenButtonsShape, heightPx / density))
+                        behind = glassBackdrop.pictureFor(glass)
+                    }
             surface.followsFaceNeutral -> neutralMiniButtonBackground()
             // Neither a fill nor a stroke: an icon on its own, with no shape to paint at all.
             // Distinct from a transparent fill, which still carries the button's outline.
@@ -5196,90 +5229,16 @@ class MainActivity : WearCompanionWatchActivity(),
             if (surface.forceIconTint || iconTintable) button.setColorFilter(tint)
         }
 
-        val background = button.background
-        if (background is GradientDrawable) {
-            // layoutParams.height first: it holds the TARGET height configureScreenButtonsGeometry
-            // just set, while button.height is the last MEASURED height - stale within the same
-            // pass of a shape change (e.g. a "circle" radius computed from the previous shape's
-            // height rendered as a lopsided capsule until the next relayout).
-            val paramsHeight = (button.layoutParams?.height ?: 0).takeIf { it > 0 }
-            val heightPx = paramsHeight?.toFloat()
-                    ?: if (button.height > 0) button.height.toFloat()
-                    else (if (screenFace in composeFaces) 38f else 42f) * density
-            applyButtonShape(background, heightPx, density)
-        }
+        (button.background as? GradientDrawable)?.let { applyButtonShape(it, heightPx, density) }
     }
 
     private fun applyButtonShape(drawable: GradientDrawable, heightPx: Float, density: Float) {
         drawable.shape = GradientDrawable.RECTANGLE
-        when (screenButtonsShape) {
-            "square" -> {
-                drawable.cornerRadius = 0f
-            }
-            "rounded_square_soft", "rounded_rect_small" -> {
-                drawable.cornerRadius = 8f * density
-            }
-            "rounded_square_medium", "rounded_rect_medium", "rounded_rect_large" -> {
-                drawable.cornerRadius = 12f * density
-            }
-            "squircle" -> {
-                drawable.cornerRadius = 15f * density
-            }
-            "leaf" -> {
-                val c1 = 16f * density
-                val c2 = 4f * density
-                drawable.cornerRadii = floatArrayOf(c1, c1, c2, c2, c1, c1, c2, c2)
-            }
-            "leaf_reverse" -> {
-                val c1 = 16f * density
-                val c2 = 4f * density
-                drawable.cornerRadii = floatArrayOf(c2, c2, c1, c1, c2, c2, c1, c1)
-            }
-            "drop" -> {
-                val c = 18f * density
-                drawable.cornerRadii = floatArrayOf(0f, 0f, 0f, 0f, c, c, c, c)
-            }
-            "drop_reverse" -> {
-                val c = 18f * density
-                drawable.cornerRadii = floatArrayOf(c, c, c, c, 0f, 0f, 0f, 0f)
-            }
-            "pebble" -> {
-                val a = 18f * density
-                val b = 10f * density
-                val c = 14f * density
-                val d = 6f * density
-                drawable.cornerRadii = floatArrayOf(a, a, b, b, c, c, d, d)
-            }
-            "arch" -> {
-                val crown = heightPx / 2f
-                val base = 4f * density
-                drawable.cornerRadii = floatArrayOf(crown, crown, crown, crown,
-                        base, base, base, base)
-            }
-            "shield" -> {
-                val top = 4f * density
-                val bottom = 18f * density
-                drawable.cornerRadii = floatArrayOf(top, top, top, top,
-                        bottom, bottom, bottom, bottom)
-            }
-            "arch_reverse" -> {
-                val base = 4f * density
-                val crown = heightPx / 2f
-                drawable.cornerRadii = floatArrayOf(base, base, base, base,
-                        crown, crown, crown, crown)
-            }
-            "shield_reverse" -> {
-                val top = 18f * density
-                val bottom = 4f * density
-                drawable.cornerRadii = floatArrayOf(top, top, top, top,
-                        bottom, bottom, bottom, bottom)
-            }
-            "circle" -> {
-                drawable.cornerRadius = heightPx / 2f
-            }
-            else -> { // "pill" and wide pills
-                drawable.cornerRadius = 999f
-            }
+        val corners = MiniButtonCorners.of(screenButtonsShape, heightPx / density)
+        if (corners.all { it == corners[0] }) {
+            drawable.cornerRadius = corners[0] * density
+        } else {
+            drawable.cornerRadii = FloatArray(8) { corners[it / 2] * density }
         }
     }
 
@@ -5999,6 +5958,59 @@ class MainActivity : WearCompanionWatchActivity(),
     private fun applyPlayerBackground() {
         binding.playerBackground.background = playerBackgroundDrawable(
                 playerBackgroundLayers(), resources.displayMetrics.density)
+        updateGlass()
+    }
+
+    private val glassBackdrop by lazy(LazyThreadSafetyMode.NONE) {
+        GlassBackdrop(lifecycleScope, onReady = ::publishGlass)
+    }
+
+    /** The glass that this layout's playback buttons are made of, if they are. */
+    private fun playbackGlass(): GlassStyle? =
+            TransportRow.glass(screenFace, faceState.value.transportStyle)?.style
+
+    private fun miniButtonGlass(): GlassStyle? = GlassLook.of(screenButtonsBgStyle)?.style
+
+    /**
+     * Has the picture behind the glass controls made again. It is called with the background,
+     * because it changes with the same things: the cover, its colours and the settings about them.
+     */
+    private fun updateGlass() {
+        // No always-on screen has glass, and the picture made there would be the first after it.
+        if (inAmbient) return
+        glassBackdrop.show(setOfNotNull(playbackGlass(), miniButtonGlass()), ::glassScene)
+    }
+
+    private fun glassScene(): GlassScene {
+        val accent = currentAccentColor.takeIf { it != 0 } ?: defaultSeekBarColor
+        if (screenFace in BackgroundLayerStack.SELF_BACKDROP_FACES) {
+            return GlassScene.Plain(Legibility.withTone(accent, 30.0))
+        }
+        val metrics = resources.displayMetrics
+        return GlassScene.Cover(
+                art = frostArtworkIfSelected(latestAlbumArt).takeUnless { albumArtHidden },
+                filter = resolveAlbumArtFilter(albumArtFilter, playerBackgroundStyle),
+                blurPx = if (blurAlbumArtBackground) blurRadiusPx else 0f,
+                squareCorner = playerBackgroundStyle.squareCornerRadiusFraction,
+                layers = playerBackgroundLayers(),
+                primary = accent,
+                secondary = resolvedSecondaryAccent(),
+                tertiary = resolvedTertiaryAccent(),
+                softened = colorTreatment == "desaturated",
+                widthPx = binding.root.width.takeIf { it > 0 } ?: metrics.widthPixels,
+                heightPx = binding.root.height.takeIf { it > 0 } ?: metrics.heightPixels,
+                density = metrics.density)
+    }
+
+    private fun publishGlass() {
+        val behindMiniButtons = glassBackdrop.pictureFor(miniButtonGlass())
+        screenButtonViews().forEach { (_, button) ->
+            (button.background as? GlassButtonDrawable)?.behind = behindMiniButtons
+        }
+        // Chat draws the mini buttons itself, and has no playback buttons of glass.
+        updateFaceState {
+            it.copy(glassBehind = glassBackdrop.pictureFor(playbackGlass()) ?: behindMiniButtons)
+        }
     }
 
     /**
@@ -9329,7 +9341,10 @@ class MainActivity : WearCompanionWatchActivity(),
     private val quickActionPressFeedback = View.OnTouchListener { v, event ->
         val imageView = v as ImageView
         when (event.action) {
-            MotionEvent.ACTION_DOWN -> {
+            // Glass answers by swelling a little, as the glass playback buttons do.
+            MotionEvent.ACTION_DOWN -> if (imageView.background is GlassButtonDrawable) {
+                swellGlass(imageView, GLASS_SWELL)
+            } else {
                 imageView.background = accentCircleDrawable()
                 val quickIndex = quickPanelViews().indexOf(imageView)
                 val miniSlot = screenButtonViews().firstOrNull { it.second === imageView }?.first
@@ -9357,11 +9372,17 @@ class MainActivity : WearCompanionWatchActivity(),
                 binding.screenButton1, binding.screenButton2, binding.screenButton3 -> {
                     imageView.clearColorFilter()
                     styleScreenButton(imageView)
+                    if (imageView.background is GlassButtonDrawable) swellGlass(imageView, 1f)
                 }
                 else -> setQuickActionButtonActive(imageView, false)
             }
         }
         false
+    }
+
+    private fun swellGlass(button: View, scale: Float) {
+        button.animate().scaleX(scale).scaleY(scale).setDuration(GLASS_SWELL_MS)
+                .setInterpolator(if (scale == 1f) OvershootInterpolator(3f) else DecelerateInterpolator())
     }
 
     /** Whether a queue (or its history fallback) has reached this screen at all - the one case the

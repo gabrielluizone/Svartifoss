@@ -83,7 +83,10 @@ internal fun TransportFace(face: String, state: NowPlayingFaceState, listener: N
         TransportHeader(state, screen, layout, Modifier
                 .absoluteOffset(x = screen * layout.headerOffset, y = screen * (layout.header - .5f))
                 .width(screen * layout.headerWidth))
-        Box(Modifier.offset(y = screen * (layout.controls - .5f)), contentAlignment = Alignment.Center) {
+        val glass = TransportRow.glass(face, state.transportStyle)
+        if (glass != null) {
+            GlassTransport(glass, layout, screen, state, listener)
+        } else Box(Modifier.offset(y = screen * (layout.controls - .5f)), contentAlignment = Alignment.Center) {
             // Side targets are siblings, so reducing the centre frees space for the quadrants.
             TransportCenter(state, listener, screen * layout.centerSize, colors)
             for (next in listOf(false, true)) {
@@ -96,26 +99,13 @@ internal fun TransportFace(face: String, state: NowPlayingFaceState, listener: N
                                 y = screen * (layout.stepY - layout.controls)),
                         background = if (visible && !colors.outlined) Color(colors.sideFill)
                                 else Color.Transparent,
-                        label = (if (next) state.rightActionDescription else state.leftActionDescription)
-                                ?: stringResource(if (next) R.string.action_name_skip_next
-                                        else R.string.action_name_skip_prev),
+                        label = transportStepLabel(state, next),
                         onClick = if (next) listener::onSkipNextTap else listener::onSkipPreviousTap,
                         onLongClick = if (next) listener::onSkipNextHold else listener::onSkipPreviousHold
                 ) {
                     if (visible) {
-                        val override = state.skipGlyph(next)
-                        val action = if (next) state.rightActionIcon else state.leftActionIcon
-                        val tintable = if (next) state.rightActionIconTintable else state.leftActionIconTintable
-                        val tint = ColorFilter.tint(Color(colors.sideInk))
-                        val size = Modifier.skipNudge(state, next).size(side * .5f * tokens.iconScale)
-                        if (action != null && override == null) {
-                            Image(bitmap = action, contentDescription = null, modifier = size,
-                                    alpha = tokens.iconAlpha, colorFilter = tint.takeIf { tintable })
-                        } else {
-                            Image(painter = painterResource(override ?: if (next) commonR.drawable.action_skip_next
-                                    else commonR.drawable.action_skip_prev), contentDescription = null,
-                                    colorFilter = tint, alpha = tokens.iconAlpha, modifier = size)
-                        }
+                        TransportStepIcon(state, next, Color(colors.sideInk),
+                                side * .5f * tokens.iconScale)
                     }
                 }
             }
@@ -142,6 +132,31 @@ internal fun TransportFace(face: String, state: NowPlayingFaceState, listener: N
                     modifier = Modifier.offset(y = screen * (layout.time - .5f))
                             .width(screen * layout.timeWidth))
         }
+    }
+}
+
+@Composable
+internal fun transportStepLabel(state: NowPlayingFaceState, next: Boolean): String =
+        (if (next) state.rightActionDescription else state.leftActionDescription)
+                ?: stringResource(if (next) R.string.action_name_skip_next else R.string.action_name_skip_prev)
+
+/** The icon of previous or next: the user's own choice, the action's or the arrow. */
+@Composable
+internal fun TransportStepIcon(
+        state: NowPlayingFaceState, next: Boolean, tint: Color, size: Dp, modifier: Modifier = Modifier
+) {
+    val override = state.skipGlyph(next)
+    val action = if (next) state.rightActionIcon else state.leftActionIcon
+    val tintable = if (next) state.rightActionIconTintable else state.leftActionIconTintable
+    val alpha = state.screenTheme.tokens.iconAlpha
+    val placed = modifier.skipNudge(state, next).size(size)
+    if (action != null && override == null) {
+        Image(bitmap = action, contentDescription = null, modifier = placed, alpha = alpha,
+                colorFilter = ColorFilter.tint(tint).takeIf { tintable })
+    } else {
+        Image(painter = painterResource(override ?: if (next) commonR.drawable.action_skip_next
+                else commonR.drawable.action_skip_prev), contentDescription = null,
+                colorFilter = ColorFilter.tint(tint), alpha = alpha, modifier = placed)
     }
 }
 

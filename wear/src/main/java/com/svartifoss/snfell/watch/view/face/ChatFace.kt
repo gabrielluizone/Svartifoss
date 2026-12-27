@@ -65,6 +65,10 @@ import com.svartifoss.snfell.common.AdaptiveTextContrast
 import com.svartifoss.snfell.common.CoverShape
 import com.svartifoss.snfell.common.FaceGeometry
 import com.svartifoss.snfell.common.MiniButtonSurfaces
+import com.svartifoss.snfell.common.glass.GlassBehind
+import com.svartifoss.snfell.common.glass.GlassShape
+import com.svartifoss.snfell.common.glass.GlassTint
+import com.svartifoss.snfell.watch.view.glass.glass
 import com.svartifoss.snfell.common.R as commonR
 import com.svartifoss.snfell.R
 import androidx.compose.ui.res.stringResource
@@ -653,6 +657,7 @@ private fun ChatActionRow(
                         faceAccent = accent,
                         onFaceAccent = onAccent,
                         diameter = diameter,
+                        behind = state.glassBehind,
                         listener = listener)
             }
         }
@@ -679,10 +684,13 @@ private fun MiniButtonCircle(
         faceAccent: Color,
         onFaceAccent: Color,
         diameter: Dp,
+        behind: GlassBehind?,
         listener: NowPlayingFaceListener
 ) {
     val followsFace = surface.followsFaceNeutral
     val styleTint = surface.iconTintArgb
+    val glass = surface.glass
+    val radius = diameter.value / 2f
     val tint = when {
         followsFace -> onFaceAccent.takeIf { button.iconTintable }
         styleTint == null -> null
@@ -695,7 +703,13 @@ private fun MiniButtonCircle(
             width = diameter,
             height = diameter,
             shape = CircleShape,
-            background = if (followsFace) faceAccent else Color(surface.fillArgb),
+            background = when {
+                followsFace -> faceAccent
+                glass != null -> Color.Transparent
+                else -> Color(surface.fillArgb)
+            },
+            skin = if (glass == null || styleTint == null) Modifier else Modifier.glass(behind, glass,
+                    GlassShape.circle(radius, radius, radius), { GlassTint(surface.fillArgb, styleTint) }),
             borderColor = if (followsFace) Color.Transparent else Color(surface.strokeArgb),
             borderWidth = if (followsFace) 0.dp else surface.strokeWidthDp.dp,
             label = button.description.orEmpty(),

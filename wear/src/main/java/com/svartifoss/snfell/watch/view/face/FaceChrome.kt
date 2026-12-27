@@ -1234,6 +1234,9 @@ internal fun FaceTapTarget(
          *  separate long-press action, and a face-drawn button that ran only the tap would be the
          *  same control doing less than the shared row's version of it. */
         onLongClick: (() -> Unit)? = null,
+        /** Drawn under the button and moving with it, for one that is not a plain colour. It may
+         *  draw past the button's edge. */
+        skin: Modifier = Modifier,
         content: @Composable () -> Unit
 ) {
     val interaction = remember { MutableInteractionSource() }
@@ -1250,6 +1253,7 @@ internal fun FaceTapTarget(
                         scaleX = scale
                         scaleY = scale
                     }
+                    .then(skin)
                     .clip(shape)
                     .then(
                             if (onLongClick == null) {
@@ -3004,10 +3008,21 @@ internal fun PlayPauseIcon(
         pauseSize: Dp = size,
         /** For a face that nudges the triangle off-centre to balance its own control. */
         playOffsetX: Dp = 0.dp
+) = PlayPauseIcon(state, { tint }, size, modifier, pauseSize, playOffsetX)
+
+/** The same mark in a colour that changes with it. [tint] is read while drawing. */
+@Composable
+internal fun PlayPauseIcon(
+        state: NowPlayingFaceState,
+        tint: () -> Color,
+        size: Dp,
+        modifier: Modifier = Modifier,
+        pauseSize: Dp = size,
+        playOffsetX: Dp = 0.dp
 ) {
     state.centerIconOverride?.let {
         Image(bitmap = it, contentDescription = null,
-                colorFilter = if (state.centerIconTintable) ColorFilter.tint(tint) else null,
+                colorFilter = if (state.centerIconTintable) ColorFilter.tint(tint()) else null,
                 modifier = modifier.size(if (state.playing) pauseSize else size))
         return
     }
@@ -3032,7 +3047,7 @@ internal fun PlayPauseIcon(
             }
             path.close()
         }
-        drawPath(path, tint)
+        drawPath(path, tint())
     }
 }
 
@@ -3154,7 +3169,10 @@ private fun <T> rememberTrackTextSlide(text: T, enabled: Boolean): TrackTextSlid
  */
 @Composable
 internal fun BoxScope.CenterTouchTarget(
-        scale: Float, listener: NowPlayingFaceListener, onPressed: (Boolean) -> Unit = {}
+        scale: Float, listener: NowPlayingFaceListener,
+        /** Has all of the parent answer and not only the circle, for a control wider than that. */
+        whole: Boolean = false,
+        onPressed: (Boolean) -> Unit = {}
 ) {
     val press by rememberUpdatedState(onPressed)
     var bounds by remember { mutableStateOf(androidx.compose.ui.geometry.Rect.Zero) }
@@ -3172,7 +3190,7 @@ internal fun BoxScope.CenterTouchTarget(
             bounds = androidx.compose.ui.geometry.Rect(-origin.x, -origin.y,
                     root.width - origin.x, root.height - origin.y)
         }) {
-            Box(Modifier.matchParentSize().graphicsLayer {
+            Box(Modifier.matchParentSize().then(if (whole) Modifier else Modifier.graphicsLayer {
                 val diameter = minOf(bounds.width, bounds.height) * scale
                 scaleX = if (size.width > 0f) diameter / size.width else 0f
                 scaleY = if (size.height > 0f) diameter / size.height else 0f
@@ -3180,7 +3198,7 @@ internal fun BoxScope.CenterTouchTarget(
                 translationY = bounds.center.y - size.height / 2
                 shape = CircleShape
                 clip = true
-            }.pointerInput(listener) {
+            }).pointerInput(listener) {
                 detectTapGestures(
                         onPress = {
                             listener.onCenterTouchDown()
