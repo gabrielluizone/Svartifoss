@@ -19,6 +19,7 @@ import com.svartifoss.snfell.common.scene.SceneColors
 import com.svartifoss.snfell.common.scene.SceneCover
 import com.svartifoss.snfell.common.scene.SceneFonts
 import com.svartifoss.snfell.common.scene.SceneIcon
+import com.svartifoss.snfell.common.scene.SceneLine
 import com.svartifoss.snfell.common.scene.SceneMath
 import com.svartifoss.snfell.common.scene.SceneMoment
 import com.svartifoss.snfell.common.scene.ScenePen
@@ -111,6 +112,10 @@ internal class ScenePreview(private val context: Context, redraw: () -> Unit) {
         pen.on(canvas, size) { shown.pictures.draw(pen, now) }
         canvas.restore()
     }
+
+    /** The ordinary text of [scene]. Call it after [draw]. */
+    fun linesOf(scene: Scene): List<SceneLine> =
+            stage.shown?.takeIf { it.scene === scene }?.pictures?.lines(now) ?: scene.lines(now)
 
     /** What [scene] has over its text. Call it after [draw] and the text. */
     fun drawOver(canvas: Canvas, scene: Scene, left: Float, top: Float, size: Float) {

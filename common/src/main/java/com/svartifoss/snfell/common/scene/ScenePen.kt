@@ -9,6 +9,7 @@ import android.graphics.Path
 import android.graphics.PorterDuff
 import android.graphics.PorterDuffColorFilter
 import android.graphics.RadialGradient
+import android.graphics.Rect
 import android.graphics.RectF
 import android.graphics.Shader
 import android.graphics.Typeface
@@ -140,6 +141,7 @@ class ScenePen(val fonts: SceneFonts) {
     }
 
     fun picture(bitmap: Bitmap, x: Float, y: Float, width: Float, height: Float, alpha: Float = 1f) {
+        if (alpha <= 0f) return
         box.set(x, y, x + width, y + height)
         canvas.drawBitmap(bitmap, null, box, shadeless(alpha))
     }
@@ -185,18 +187,29 @@ class ScenePen(val fonts: SceneFonts) {
         canvas.restore()
     }
 
-    /** The width of [text] in dp. */
-    fun widthOf(text: String, lettering: Lettering): Float {
-        prepare(text, lettering)
+    /** The width of [text] in dp. It may be a part [of] a longer text, whose font it then has. */
+    fun widthOf(text: String, lettering: Lettering, of: String = text): Float {
+        prepare(of, lettering)
         return letters.measureText(text) - lettering.tracking
     }
 
-    /** [text] with its baseline at [y], centred on [x] unless [align] says otherwise. */
+    /** What the letters of [text] cover in [font]. */
+    internal fun inkOf(text: String, font: SceneFont): Ink {
+        prepare(text, Lettering(font, MEASURED))
+        letters.textAlign = Paint.Align.LEFT
+        val covered = Rect().also { letters.getTextBounds(text, 0, text.length, it) }
+        return Ink(covered.left / MEASURED, covered.width() / MEASURED, -covered.top / MEASURED, covered.bottom / MEASURED)
+    }
+
+    /**
+     * [text] with its baseline at [y], centred on [x] unless [align] says otherwise. It may be a part
+     * [of] a longer text, whose font it then has.
+     */
     fun text(
             text: String, x: Float, y: Float, lettering: Lettering, color: Int,
-            align: Paint.Align = Paint.Align.CENTER
+            align: Paint.Align = Paint.Align.CENTER, of: String = text
     ) {
-        prepare(text, lettering)
+        prepare(of, lettering)
         letters.color = color
         letters.textAlign = align
         // The added space sits on both sides of a letter, so a line set from its edge starts late.
@@ -401,5 +414,8 @@ class ScenePen(val fonts: SceneFonts) {
         const val WHITE = -1
         const val BLACK = 0xFF shl 24
         private val PAUSE_BARS = floatArrayOf(-.62f, .18f)
+
+        /** The size letters are measured at. Their edges come in whole numbers. */
+        private const val MEASURED = 200f
     }
 }

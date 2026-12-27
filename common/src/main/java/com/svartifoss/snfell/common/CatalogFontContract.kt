@@ -19,8 +19,8 @@ object CatalogFontContract {
             // The two names of Special Elite, which the player also uses on its own for some titles.
             "love_letter", "typewriter",
             "alfa_slab_one", "archivo_black", "bebas_neue", "caveat", "fira_code", "fraunces", "inter",
-            "jost", "marcellus", "montserrat", "outfit", "plus_jakarta_sans", "poppins", "righteous",
-            "roboto_mono", "rowdies", "russo_one", "saira", "space_grotesk", "staatliches",
+            "jost", "marcellus", "montserrat", "outfit", "plus_jakarta_sans", "poppins",
+            "press_start_2p", "righteous", "roboto_mono", "rowdies", "russo_one", "saira", "space_grotesk", "staatliches",
             "urbanist", "varela_round")
 
     /** Families that come with the system. */

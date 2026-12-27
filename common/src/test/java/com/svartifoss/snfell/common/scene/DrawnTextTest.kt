@@ -51,7 +51,9 @@ class DrawnTextTest {
                     face.song("Title", "Artist", null, colors, 2f, ink, ink, shown, shown)
             val draws = SceneLine.Part.TITLE in face.pictured || SceneLine.Part.ARTIST in face.pictured
             assertEquals(face.key, !draws, song(null, true) == song(0xFFFFFF, true))
-            assertEquals(face.key, !draws, song(null, true) == song(null, false))
+            // The switch of a text that cannot be switched off changes nothing.
+            val switched = (face.pictured - face.fixed).any { it == SceneLine.Part.TITLE || it == SceneLine.Part.ARTIST }
+            assertEquals(face.key, !switched, song(null, true) == song(null, false))
         }
     }
 

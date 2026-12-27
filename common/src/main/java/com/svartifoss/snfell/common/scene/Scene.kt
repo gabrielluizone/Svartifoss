@@ -58,6 +58,12 @@ abstract class Scene {
     abstract class Prepared {
         abstract fun draw(pen: ScenePen, now: SceneMoment)
 
+        /**
+         * [Scene.lines] for a scene that puts them where the pictures of this song leave room, or null
+         * for one that always has them in the same place.
+         */
+        open fun lines(now: SceneMoment): List<SceneLine>? = null
+
         /** What lies over the ordinary text, as the hands of a clock do. */
         open fun drawOver(pen: ScenePen, now: SceneMoment) = Unit
     }
@@ -127,6 +133,9 @@ class SceneMoment {
             field = value
             minuteOfDay = value?.let(::minuteOfDay) ?: 0
         }
+
+    /** The colour chosen for the clock, for a scene that draws it by itself. */
+    var clockInk = ScenePen.WHITE
 
     /** [clock] as a number, for hands. A clock of twelve hours starts again at noon. */
     var minuteOfDay = 0
@@ -266,7 +275,9 @@ data class SceneBlock(
         val artistColor: Int,
         val x: Float = SceneMath.CENTER,
         /** Where [x] is on both. */
-        val side: SceneLine.Side = SceneLine.Side.CENTER
+        val side: SceneLine.Side = SceneLine.Side.CENTER,
+        /** From one line of the title to the next, in parts of its size. */
+        val leading: Float = LEADING
 ) {
     /** What is written, in dp of the drawing. A size of 0 is a line that is not there. */
     class Written(
@@ -287,14 +298,14 @@ data class SceneBlock(
         val least = maxOf(smallest, WatchTextSize.MIN_TITLE_SP / scale)
         val height = bottom - top
         // The artist may grow until one line of the title is left.
-        val tallest = (height - if (title == null) 0f else least * LEADING) / UNDER
+        val tallest = (height - if (title == null) 0f else least * leading) / UNDER
         val artistSize = if (!hasArtist) 0f
                 else minOf(maxOf(artist, WatchTextSize.MIN_SP / scale) * artistSetting, tallest)
         val fitted = title?.let {
             val room = height - artistSize * UNDER
             val wanted = maxOf(this.title * titleSetting, least * minOf(titleSetting, 1f))
             val floor = minOf(wanted, least)
-            val single = minOf(wanted, room / LEADING)
+            val single = minOf(wanted, room / leading)
             when {
                 TitleTextMode.isMarquee(mode) -> TextFit.Fitted(single, listOf(it))
                 TitleTextMode.isShrink(mode) -> fit(it, single, floor, 1, room, width)
@@ -303,7 +314,7 @@ data class SceneBlock(
                     else -> {
                         // It keeps its size, unless a word or one of its lines would have no room.
                         val most = minOf(wrapped, lines)
-                        val size = TextFit.sizeForWords(it, minOf(wanted, maxOf(room / (LEADING * most), floor)),
+                        val size = TextFit.sizeForWords(it, minOf(wanted, maxOf(room / (leading * most), floor)),
                                 floor, this.width, width = width)
                         fit(it, size, size, most, room, width)
                     }
@@ -312,19 +323,21 @@ data class SceneBlock(
         }
         val titleSize = fitted?.size ?: 0f
         val lines = fitted?.lines.orEmpty()
-        val start = (top + bottom - titleSize * LEADING * lines.size - artistSize * UNDER) / 2f
-        val under = start + titleSize * LEADING * lines.size
-        return Written(titleSize, lines, under - titleSize * (LEADING - ABOVE), artistSize,
+        // Half of what is added between the lines is above the first one and half below the last.
+        val added = titleSize * (leading - LEADING) / 2f
+        val start = (top + bottom - titleSize * leading * lines.size - artistSize * UNDER) / 2f
+        val under = start + titleSize * leading * lines.size
+        return Written(titleSize, lines, under - titleSize * (LEADING - ABOVE) - added, artistSize,
                 under + artistSize * ARTIST_BELOW)
     }
 
     private fun fit(
             text: String, largest: Float, smallest: Float, most: Int, room: Float,
             width: (String, Float) -> Float
-    ) = TextFit.fit(text, largest, smallest, most, room, LEADING, width = width) { _, _ -> this.width }
+    ) = TextFit.fit(text, largest, smallest, most, room, leading, width = width) { _, _ -> this.width }
 
     companion object {
-        /** From one line of the title to the next, in parts of its size. */
+        /** What [leading] is where nothing else is said. */
         const val LEADING = 1.07f
 
         /** How much narrower than the title the artist has to be. */

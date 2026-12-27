@@ -44,6 +44,6 @@ class CatalogFontContractTest {
         assertNull(CatalogFontContract.keyFrom(CatalogFontContract.pathFor("inter")))
         assertNull(CatalogFontContract.keyFrom(null))
         assertFalse(CatalogFontContract.isFetched("a/b"))
-        assertTrue(CatalogFontContract.isFetched("press_start_2p"))
+        assertTrue(CatalogFontContract.isFetched("silkscreen"))
     }
 }

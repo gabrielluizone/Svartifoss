@@ -58,8 +58,7 @@ object TextFit {
             text: String, largest: Float, smallest: Float, room: Float, step: Float = .5f,
             width: (text: String, size: Float) -> Float
     ): Float {
-        var start = 0
-        val words = breaksOf(text).map { end -> text.substring(start, end).trim().also { start = end } }
+        val words = piecesOf(text).map { it.trim() }
         var size = largest
         while (size > smallest && words.any { width(it, size) > room }) size = maxOf(size - step, smallest)
         return size
@@ -106,6 +105,18 @@ object TextFit {
         }
         lines += text.substring(start).trim()
         return lines
+    }
+
+    /** [text] in the parts a line may end after. A space belongs to the word before it. */
+    fun piecesOf(text: String): List<String> = partsOf(text, breaksOf(text))
+
+    /** [text] letter by letter, as it is read. One of them may be several characters. */
+    fun lettersOf(text: String): List<String> =
+            partsOf(text, endsOf(BreakIterator.getCharacterInstance(Locale.ROOT), text))
+
+    private fun partsOf(text: String, ends: List<Int>): List<String> {
+        var start = 0
+        return ends.map { end -> text.substring(start, end).also { start = end } }
     }
 
     /** Where a line may end: after a space or a hyphen, and between the letters of some scripts. */

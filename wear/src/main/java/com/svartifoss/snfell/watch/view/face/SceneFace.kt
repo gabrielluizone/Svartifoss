@@ -197,6 +197,7 @@ private fun SceneMoment.take(face: SceneFace, state: NowPlayingFaceState, colors
     previousTitle = if (state.shuffled) "" else state.previousTitle
     for (zone in zones.indices) zones[zone] = state.zoneIcons.getOrNull(zone)
     live = state.liveLabel
+    clockInk = state.clockColor
     this.colors = colors
 }
 
@@ -392,7 +393,8 @@ private fun SceneText(face: SceneFace, state: NowPlayingFaceState, clock: String
     now.take(face, state, rememberSceneColors(state))
     now.clock = clock
     // A layout may write one part as several lines, side by side.
-    face.scene.lines(now).forEach { line ->
+    val pictures = SceneStudio.shown?.takeIf { it.scene === face.scene }?.pictures
+    (pictures?.lines(now) ?: face.scene.lines(now)).forEach { line ->
         key(line.part, line.x) { SceneText(face, line.timedIn(timeFamily(state)), state, now, screen) }
     }
     face.scene.block(now)?.let { SceneText(face, it, state, now, screen) }
@@ -430,7 +432,7 @@ private fun SceneText(
                 color = titleTextColor(state, Color(line.color)), modifier = Modifier.onBaseline(line, scale),
                 fontStyle = state.titleFontStyle, fontFamily = family, typography = titleSpec,
                 textAlign = alignOf(block.side),
-                lineHeight = (written.title * scale / titleSpec.scale * SceneBlock.LEADING).sp,
+                lineHeight = (written.title * scale / titleSpec.scale * block.leading).sp,
                 maxLines = written.lines.size)
     }
     if (artist != null) {

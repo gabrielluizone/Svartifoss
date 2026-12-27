@@ -1,16 +1,16 @@
 # New layouts plan
 
-> **Status: approved on 2026-12-26, stages 1 to 5 are in the app.** The owner saw 20 drawings and approved all of them. This file says how they get into the app and in what order.
+> **Status: approved on 2026-12-26, all 20 layouts are in the app. Stage 7 is open.** The owner saw 20 drawings and approved all of them. This file says how they get into the app and in what order.
 
 | Stage | What | Status |
 | --- | --- | --- |
 | 1 | The shared drawing base, and Basalt from end to end | done in a cloud session, seen on the Wear OS emulator. Pending: battery and late frames on the real watch, and the owner's look |
 | 2 | Satellite, Lunar, Stars, Kaleido | done in a cloud session, seen on the Wear OS emulator. Pending: the real watch, and the owner's look |
 | 3 | Movement, Cassette, Acoustic, Tuner | drawn and wired in a cloud session, equal to the drawings in every state. Pending: a look on the Wear OS emulator, their own tests (`SceneFacesTest` covers them), the real watch, and the owner's look |
-| 4 | Transit, Wheel, Bento | done, compared with the drawings in every state on the emulator. Pending: the real watch, and the owner's look |
-| 5 | Text as picture, first half: Swell, Side A, Countdown, Ticket | done, compared with the drawings in every state and in six languages on the emulator. Pending: the real watch, and the owner's look |
-| 6 | Text as picture, second half: Cutout, Encore, Departures, 8-bit | open |
-| 7 | Community gallery, order in the pickers, documentation, battery and memory of all 20 | open |
+| 4 | Transit, Wheel, Bento | done, compared with the drawings in every state in the phone app, and seen in the watch app with a song playing, both on the emulator. Pending: the real watch, and the owner's look |
+| 5 | Text as picture, first half: Swell, Side A, Countdown, Ticket | done, compared with the drawings in every state and in six languages in the phone app, and seen in the watch app with a song playing, both on the emulator. Pending: the real watch, and the owner's look |
+| 6 | Text as picture, second half: Cutout, Encore, Departures, 8-bit | done, compared with the drawings in every state and in six languages in the phone app, and seen in the watch app with a song playing and with a message, both on the emulator. Pending: the real watch, and the owner's look |
+| 7 | Community gallery, order in the pickers, documentation, battery and memory of all 20 | the profile script and `CLAUDE.md` are done. The gallery and the public counts wait for the release of 5.0, the order in the pickers for the owner, battery for the real watch |
 
 ## 0. How to use this document
 
@@ -189,8 +189,8 @@ The second half. Adds the width axis as a way to fit, moving strips, flaps, and 
 
 1. **Gallery.** Take the keys out of `COMMUNITY_GALLERY_EXCLUDED` and into the constraints asset (`originalityApplicableFaces`), the shared defaults fixture, `firestore.rules`, the publisher's `schema.mjs` and `docs/admin/`. The publisher needs a minimum app version per layout, because today it looks only at settings and their values. Run the Firestore suite: the longer list spends part of the 1000 expressions of a submission.
 2. **Pickers.** 37 layouts are visible then, against 17 now. Decide with the owner how they are grouped or ordered in the layout grid, on Home and on the watch.
-3. **Documentation.** The counts and lists of layouts in `README.md` and `docs/index.html`, and the section on layouts in `CLAUDE.md`.
-4. **Baseline Profile.** `tools/baseline-profile/make-rules.py` lists whole packages by name. Add `common/scene` for both apps.
+3. **Documentation.** The section on layouts in `CLAUDE.md` is written. The counts and lists of layouts in `README.md` and `docs/index.html` describe the released app, so they change with the release of 5.0, and so does the gallery above.
+4. **Baseline Profile.** Done in `tools/baseline-profile/make-rules.py`, which lists whole packages by name. The two files that ship get `common/scene` with the next recording, before the release.
 5. **All 20 together.** Memory after opening each one in turn, processor time of each against Expressive, and the phone's grid of 37 pictures.
 
 **Gate of stages 2 to 7.** Unit tests of the modules touched, the debug sheet compared with the drawings, both apps installed on the owner's phone and watch, the owner's look, the status table and a `CHANGELOG.md` entry.

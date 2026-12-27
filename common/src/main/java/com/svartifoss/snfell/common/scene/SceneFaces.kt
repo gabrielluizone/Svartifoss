@@ -6,6 +6,7 @@ import com.svartifoss.snfell.common.FaceScopedPreferences
 import com.svartifoss.snfell.common.MiscPreferences
 import com.svartifoss.snfell.common.PlayerBackgroundStyle
 import com.svartifoss.snfell.common.R
+import com.svartifoss.snfell.common.TextCase
 import com.svartifoss.snfell.common.TextShadowStyle
 import com.svartifoss.snfell.common.WatchTypography
 
@@ -136,6 +137,7 @@ class SceneFace internal constructor(
  * new one is its drawing, its test, its name and one entry.
  */
 object SceneFaces {
+    private val TITLE = setOf(SceneLine.Part.TITLE)
     private val SONG = setOf(SceneLine.Part.TITLE, SceneLine.Part.ARTIST)
 
     /** In the order they were approved in, which is the one the pickers have. */
@@ -160,6 +162,15 @@ object SceneFaces {
                 AcousticScene
             },
             SceneFace("lunar", R.string.scene_lunar, font = "marcellus", drawsTime = false) { LunarScene },
+            SceneFace("departures", R.string.scene_departures, font = "saira",
+                    titleWeight = 600, artistWeight = 600, clockWeight = 600, timeWeight = 600,
+                    drawsCover = false, pictured = SceneLine.Part.entries.toSet(),
+                    own = mapOf(
+                            MiscPreferences.WEAR_CLOCK_COLOR_MODE.key to "custom",
+                            MiscPreferences.WEAR_CLOCK_CUSTOM_COLOR.key to "#F3EFE2")) { DeparturesScene },
+            SceneFace("cutout", R.string.scene_cutout, font = WatchTypography.FLEX_FONT_KEY,
+                    titleWeight = 900, artistWeight = 600, clockWeight = 500, drawsTime = false,
+                    pictured = TITLE, fixed = TITLE) { CutoutScene },
             SceneFace("tuner", R.string.scene_tuner, font = "saira",
                     titleWeight = 600, titleWidth = 87.5f, clockWeight = 500) { TunerScene },
             SceneFace("countdown", R.string.scene_countdown, font = WatchTypography.FLEX_FONT_KEY,
@@ -185,8 +196,19 @@ object SceneFaces {
                     own = mapOf(
                             MiscPreferences.WEAR_TITLE_FONT_TRACKING.key to "2",
                             MiscPreferences.WEAR_ARTIST_FONT_TRACKING.key to "2")) { StarsScene },
+            SceneFace("encore", R.string.scene_encore, font = WatchTypography.FLEX_FONT_KEY,
+                    titleWeight = 900, artistWeight = 600, clockWeight = 600, drawsTime = false, drawsCover = false,
+                    pictured = TITLE, fixed = TITLE,
+                    own = mapOf(MiscPreferences.WEAR_CLOCK_OPACITY.key to "75")) { EncoreScene },
             SceneFace("bento", R.string.scene_bento, font = AppSceneFonts.GOOGLE_SANS,
                     titleWeight = 700, own = mapOf(MiscPreferences.WEAR_CLOCK_OPACITY.key to "100")) { BentoScene },
+            SceneFace("eight_bit", R.string.scene_eight_bit, font = "press_start_2p", coversGlass = true,
+                    pictured = setOf(SceneLine.Part.ARTIST),
+                    own = mapOf(
+                            MiscPreferences.WEAR_CLOCK_OPACITY.key to "100",
+                            MiscPreferences.WEAR_TITLE_TEXT_CASE.key to TextCase.UPPERCASE.preferenceValue,
+                            // Its letters are as wide as they are high, and would cut most of a menu.
+                            MiscPreferences.WEAR_FONT_ALL_SCREENS.key to "false")) { EightBitScene },
             SceneFace("kaleido", R.string.scene_kaleido, font = "outfit", titleWeight = 600) { KaleidoScene },
             SceneFace("cookie", R.string.scene_cookie, font = AppSceneFonts.GOOGLE_SANS, titleWeight = 700,
                     drawsCover = false, background = PlayerBackgroundStyle.COVER, hasButtons = true,

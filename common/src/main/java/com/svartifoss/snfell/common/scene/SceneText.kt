@@ -17,6 +17,13 @@ private const val DEGREES = 180f / PI.toFloat()
 internal fun readsFromRight(text: String): Boolean =
         !Bidi(text, Bidi.DIRECTION_DEFAULT_LEFT_TO_RIGHT).baseIsLeftToRight()
 
+/** Whether the letters of [text] hang together, so that none of them can stand alone. */
+internal fun joinsLetters(text: String): Boolean =
+        text.any { it in '\u0600'..'\u0DFF' || it in '\u0F00'..'\u109F' || it in '\u1780'..'\u18AF' }
+
+/** What the letters of a text cover at size 1, from its start and its baseline. */
+internal class Ink(val left: Float, val width: Float, val above: Float, val below: Float)
+
 /**
  * A line of text on a circle around the middle of the screen, fitted to it once. It is always drawn
  * whole, or the letters of some scripts would come apart.

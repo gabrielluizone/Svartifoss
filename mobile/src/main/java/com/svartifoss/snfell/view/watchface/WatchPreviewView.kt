@@ -13335,6 +13335,7 @@ class WatchPreviewView @JvmOverloads constructor(
             }
         }
         clock = if (alwaysShowTime || clockPreviewForced()) previewClockText() else null
+        clockInk = resolveClockColor()
         val triad = globalTriad()
         colors = scenes.colorsOf(triad.primary, triad.secondary, triad.tertiary)
     }
@@ -13368,7 +13369,7 @@ class WatchPreviewView @JvmOverloads constructor(
         scenes.draw(canvas, face.scene, song, geometry.cx - geometry.radius, geometry.cy - geometry.radius, screen, wait = !moves)
         textPaint.style = Paint.Style.FILL
         val timeFamily = WatchTypography.trackTimeFontKey(wearTrackTimeFontKey) ?: wearFontKey
-        face.scene.lines(now).forEach { drawSceneLine(canvas, geometry, dp, it.timedIn(timeFamily), now) }
+        scenes.linesOf(face.scene).forEach { drawSceneLine(canvas, geometry, dp, it.timedIn(timeFamily), now) }
         face.scene.block(now)?.let { drawSceneBlock(canvas, geometry, dp, it, now) }
         if (face.scene.drawsOver) {
             scenes.drawOver(canvas, face.scene, geometry.cx - geometry.radius, geometry.cy - geometry.radius, screen)
@@ -13525,7 +13526,7 @@ class WatchPreviewView @JvmOverloads constructor(
             drawTitlePlan(canvas,
                     TitlePlan(written.title * scale, written.lines, TitleTextMode.isMarquee(titleTextMode)),
                     x, y(written.titleY), block.width * scale, titleAlpha(block.titleColor), bold = false,
-                    lineHeight = written.title * SceneBlock.LEADING * scale, align = align, bottomAnchored = true)
+                    lineHeight = written.title * block.leading * scale, align = align, bottomAnchored = true)
         }
         if (artist != null) {
             drawArtistLine(canvas, artist, x, y(written.artistY),
