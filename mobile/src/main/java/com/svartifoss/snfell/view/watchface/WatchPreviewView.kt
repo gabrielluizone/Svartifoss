@@ -84,7 +84,6 @@ import com.svartifoss.snfell.common.scene.SceneFont
 import com.svartifoss.snfell.common.scene.SceneLine
 import com.svartifoss.snfell.common.scene.SceneMath
 import com.svartifoss.snfell.common.scene.SceneMoment
-import com.svartifoss.snfell.common.scene.SceneSong
 import com.svartifoss.snfell.common.PlayerBackgroundStyle
 import com.svartifoss.snfell.common.PlayerShadingIntensity
 import com.svartifoss.snfell.common.PlayerShadingStyle
@@ -13316,7 +13315,7 @@ class WatchPreviewView @JvmOverloads constructor(
         positionMs = if (timed) livePositionMs.coerceAtLeast(0) else SAMPLE_SONG_POSITION_MS
         durationMs = if (timed) liveDurationMs else SAMPLE_SONG_DURATION_MS
         playing = isPlayingShown()
-        showTitle = showTrackTitle
+        showTitle = showTrackTitle || SceneLine.Part.TITLE in scene.fixed
         showArtist = showTrackArtist
         showTime = scene.drawsTime && trackTimeVisible()
         showButtons = playerControlsVisible && screenThemeSpec().iconAlpha > 0f
@@ -13363,9 +13362,10 @@ class WatchPreviewView @JvmOverloads constructor(
         // One that lies on the cover has none where the background hides it.
         val cover = if (!face.drawsCover && background.hidesArtwork) null
                 else scenes.coverOf(displayedArt(), resolveAlbumArtFilter(artFilter, background))
-        scenes.draw(canvas, face.scene,
-                SceneSong(now.title, now.artist, cover, now.colors, ScenePreview.scaleOf(screen)),
-                geometry.cx - geometry.radius, geometry.cy - geometry.radius, screen, wait = !moves)
+        val song = face.song(now.title, now.artist, cover, now.colors, ScenePreview.scaleOf(screen),
+                titleInk = resolvedTitleColor(), artistInk = if (artistColorChosen()) artistTextColor() else null,
+                showTitle = now.showTitle, showArtist = now.showArtist)
+        scenes.draw(canvas, face.scene, song, geometry.cx - geometry.radius, geometry.cy - geometry.radius, screen, wait = !moves)
         textPaint.style = Paint.Style.FILL
         val timeFamily = WatchTypography.trackTimeFontKey(wearTrackTimeFontKey) ?: wearFontKey
         face.scene.lines(now).forEach { drawSceneLine(canvas, geometry, dp, it.timedIn(timeFamily), now) }
@@ -13507,7 +13507,9 @@ class WatchPreviewView @JvmOverloads constructor(
     ) {
         val scale = geometry.radius * 2f / SceneMath.SIZE
         val title = if (now.showTitle) titleTypographySpec.case.apply(displayTitle()) else null
-        val artist = displayArtist().takeIf { now.showArtist && it.isNotBlank() }
+        val artist = displayArtist().takeIf {
+            now.showArtist && it.isNotBlank() && SceneLine.Part.ARTIST !in drawnScene?.pictured.orEmpty()
+        }
         if (title == null && artist == null) return
         textPaint.typeface = titleTypeface(bold = false)
         textPaint.letterSpacing = titleTypographySpec.trackingEm
@@ -13540,7 +13542,7 @@ class WatchPreviewView @JvmOverloads constructor(
         now.seconds = 0f
         now.decorated = false
         now.clock = if (aodShowClock) previewClockText() else null
-        now.showTitle = aodShowTrackInfo && showTrackTitle
+        now.showTitle = aodShowTrackInfo && now.showTitle
         now.showArtist = aodShowTrackInfo && showTrackArtist
         now.showProgress = aodShowProgress
         now.ink = resolvedAodTint()

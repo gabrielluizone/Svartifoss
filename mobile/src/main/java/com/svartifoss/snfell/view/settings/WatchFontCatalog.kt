@@ -171,6 +171,11 @@ object WatchFontCatalog {
                 else -> null
             }
 
+    /** The same for the layouts of `common/scene`, which also draw with the axes of Google Sans Flex. */
+    @FontRes
+    internal fun sceneResourceFor(key: String): Int? =
+            if (WatchTypography.isFlexFont(key)) R.font.google_sans_flex else bundledResourceFor(key)
+
     /**
      * The typeface for [key], or null when the caller's own preloaded Google Sans should be used
      * (the default, and the fallback for unknown keys).

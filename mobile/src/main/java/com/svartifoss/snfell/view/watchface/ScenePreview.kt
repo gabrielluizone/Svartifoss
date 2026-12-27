@@ -142,7 +142,7 @@ internal class ScenePreview(private val context: Context, redraw: () -> Unit) {
         @Synchronized
         fun fontsOf(context: Context): SceneFonts {
             val app = context.applicationContext
-            return shared ?: AppSceneFonts(app, WatchFontCatalog::bundledResourceFor,
+            return shared ?: AppSceneFonts(app, WatchFontCatalog::sceneResourceFor,
                     { WatchFontCatalog.typefaceFor(app, it) },
                     R.font.google_sans_regular, R.font.google_sans_bold).also { shared = it }
         }

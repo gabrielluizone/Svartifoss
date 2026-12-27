@@ -18,5 +18,9 @@
     <string name="scene_tuner">Tuner</string>
     <string name="scene_transit">Transit</string>
     <string name="scene_wheel">Wheel</string>
+    <string name="scene_swell">Swell</string>
+    <string name="scene_side_a">Side A</string>
+    <string name="scene_countdown">Countdown</string>
+    <string name="scene_ticket">Ticket</string>
     <string name="scene_bento">Bento</string>
 </resources>

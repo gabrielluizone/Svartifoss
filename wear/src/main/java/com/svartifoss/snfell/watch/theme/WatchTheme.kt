@@ -189,6 +189,7 @@ private val ExpandedBundledFontResources: Map<String, Int> = mapOf(
         "caveat" to R.font.caveat_regular,
         "fira_code" to R.font.fira_code_regular,
         "fraunces" to R.font.fraunces_regular,
+        "jost" to R.font.jost_regular,
         "outfit" to R.font.outfit_regular,
         "plus_jakarta_sans" to R.font.plus_jakarta_sans_regular,
         "righteous" to R.font.righteous_regular,
@@ -197,6 +198,7 @@ private val ExpandedBundledFontResources: Map<String, Int> = mapOf(
         "russo_one" to R.font.russo_one_regular,
         "saira" to R.font.saira_regular,
         "staatliches" to R.font.staatliches_regular,
+        "urbanist" to R.font.urbanist_regular,
         "varela_round" to R.font.varela_round_regular
 )
 

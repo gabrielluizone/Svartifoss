@@ -46,6 +46,14 @@ abstract class Scene {
     /** A part of the drawing that is a play button, besides the middle of the screen. */
     open fun playArea(now: SceneMoment): GlassShape? = null
 
+    /**
+     * What the player says in the place of a song, such as "Nothing playing", for a scene that draws
+     * the title and the artist by itself. That is ordinary text over the empty drawing.
+     */
+    protected fun message(now: SceneMoment, top: Float, bottom: Float, width: Float): SceneBlock? =
+            if (!now.isMessage) null else SceneBlock(top, bottom, width, title = 24f, titleColor = ScenePen.WHITE,
+                    smallest = 15f, lines = 3, artist = 14f, artistColor = now.colors.m[80])
+
     /** What was made for one song at one size. */
     abstract class Prepared {
         abstract fun draw(pen: ScenePen, now: SceneMoment)
@@ -63,7 +71,15 @@ data class SceneSong(
         val cover: SceneCover?,
         val colors: SceneColors,
         /** Pixels per dp of the drawing. */
-        val scale: Float
+        val scale: Float,
+        /**
+         * The colours somebody chose for the two, or null for those of the drawing, and whether they
+         * are to be seen. Only for a scene that draws them by itself, see [SceneFace.song].
+         */
+        val titleInk: Int? = null,
+        val artistInk: Int? = null,
+        val showTitle: Boolean = true,
+        val showArtist: Boolean = true
 )
 
 /**
@@ -137,6 +153,14 @@ class SceneMoment {
 
     /** How much of the song has been heard, with a stream at the end of its road. */
     val heard: Float get() = progress ?: 1f
+
+    /**
+     * How fast something moves that covers [length] dp in the course of the song, for [Scene.speed].
+     * A very short song has to do with a few frames a second.
+     */
+    fun pace(length: Float): Float =
+            if (!playing || isMessage || progress == null || durationMs <= 0L) 0f
+            else minOf(length * 1000f / durationMs, 4f)
 
     companion object {
         /** Read from the text, so that hands and digits always agree, in any digits it is written in. */

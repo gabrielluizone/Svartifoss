@@ -7,6 +7,7 @@ import com.svartifoss.snfell.common.MiscPreferences
 import com.svartifoss.snfell.common.PlayerBackgroundStyle
 import com.svartifoss.snfell.common.R
 import com.svartifoss.snfell.common.TextShadowStyle
+import com.svartifoss.snfell.common.WatchTypography
 
 /** One layout that is drawn once for both apps, and what it looks like before anybody changes it. */
 class SceneFace internal constructor(
@@ -36,6 +37,13 @@ class SceneFace internal constructor(
         val background: PlayerBackgroundStyle = PlayerBackgroundStyle.HIDDEN,
         /** Whether it has playback buttons, [Scene.buttons]. */
         val hasButtons: Boolean = false,
+        /**
+         * The text it draws by itself, as a part of its picture. Of all the settings of that text only
+         * the colour and the switch reach it.
+         */
+        val pictured: Set<SceneLine.Part> = emptySet(),
+        /** The text the drawing is made of, which cannot be switched off. */
+        val fixed: Set<SceneLine.Part> = emptySet(),
         own: Map<String, String> = emptyMap(),
         make: () -> Scene
 ) {
@@ -66,6 +74,21 @@ class SceneFace internal constructor(
         // The text has its place in the drawing.
         MiscPreferences.WEAR_TEXT_BLOCK_ALIGN.key, MiscPreferences.WEAR_TEXT_BLOCK_POSITION.key -> null
         else -> look[setting] ?: ORDINARY[setting]
+    }
+
+    /**
+     * What its pictures are made from. The chosen colours and the switches are left out where they
+     * change nothing in them, or the pictures would be made again for no reason.
+     */
+    fun song(
+            title: String, artist: String, cover: SceneCover?, colors: SceneColors, scale: Float,
+            titleInk: Int?, artistInk: Int?, showTitle: Boolean, showArtist: Boolean
+    ): SceneSong {
+        val drawsTitle = SceneLine.Part.TITLE in pictured
+        val drawsArtist = SceneLine.Part.ARTIST in pictured
+        return SceneSong(title, artist, cover, colors, scale,
+                titleInk.takeIf { drawsTitle }, artistInk.takeIf { drawsArtist },
+                showTitle || !drawsTitle || SceneLine.Part.TITLE in fixed, showArtist || !drawsArtist)
     }
 
     fun weightOf(part: SceneLine.Part): Int = when (part) {
@@ -113,6 +136,8 @@ class SceneFace internal constructor(
  * new one is its drawing, its test, its name and one entry.
  */
 object SceneFaces {
+    private val SONG = setOf(SceneLine.Part.TITLE, SceneLine.Part.ARTIST)
+
     /** In the order they were approved in, which is the one the pickers have. */
     val ALL: List<SceneFace> = listOf(
             SceneFace("basalt", R.string.scene_basalt, font = "space_grotesk",
@@ -121,6 +146,9 @@ object SceneFaces {
                     titleWeight = 600) { SatelliteScene },
             SceneFace("movement", R.string.scene_movement, font = "marcellus", drawsTime = false,
                     writesClock = false, coversGlass = true) { MovementScene },
+            SceneFace("swell", R.string.scene_swell, font = "urbanist",
+                    titleWeight = 800, artistWeight = 600, clockWeight = 600, timeWeight = 600,
+                    pictured = SONG) { SwellScene },
             SceneFace("cassette", R.string.scene_cassette, font = "caveat",
                     clockFont = AppSceneFonts.GOOGLE_SANS, aodClockFont = "caveat", timeFont = "fira_code",
                     titleWeight = 700, artistWeight = 500, timeWeight = 500) { CassetteScene },
@@ -134,9 +162,22 @@ object SceneFaces {
             SceneFace("lunar", R.string.scene_lunar, font = "marcellus", drawsTime = false) { LunarScene },
             SceneFace("tuner", R.string.scene_tuner, font = "saira",
                     titleWeight = 600, titleWidth = 87.5f, clockWeight = 500) { TunerScene },
+            SceneFace("countdown", R.string.scene_countdown, font = WatchTypography.FLEX_FONT_KEY,
+                    titleWeight = 700, artistWeight = 500, clockWeight = 500,
+                    // The large digits are the drawing. There is no other track time to switch off.
+                    drawsTime = false, pictured = SONG,
+                    own = mapOf(MiscPreferences.WEAR_CLOCK_OPACITY.key to "75")) { CountdownScene },
+            SceneFace("ticket", R.string.scene_ticket, font = "bebas_neue", pictured = SONG,
+                    own = mapOf(
+                            MiscPreferences.WEAR_CLOCK_OPACITY.key to "100",
+                            MiscPreferences.WEAR_CLOCK_FONT_TRACKING.key to "4",
+                            MiscPreferences.WEAR_TRACK_TIME_FONT_TRACKING.key to "3")) { TicketScene },
             SceneFace("transit", R.string.scene_transit, font = "inter",
                     titleWeight = 750, artistWeight = 500, clockWeight = 500, timeWeight = 600,
                     own = mapOf(MiscPreferences.WEAR_TITLE_FONT_TRACKING.key to "-2")) { TransitScene },
+            SceneFace("side_a", R.string.scene_side_a, font = "jost",
+                    titleWeight = 600, clockWeight = 500, drawsTime = false, pictured = SONG,
+                    own = mapOf(MiscPreferences.WEAR_CLOCK_OPACITY.key to "100")) { SideAScene },
             SceneFace("wheel", R.string.scene_wheel, font = AppSceneFonts.GOOGLE_SANS,
                     titleWeight = 700, drawsTime = false,
                     own = mapOf(MiscPreferences.WEAR_CLOCK_OPACITY.key to "100")) { WheelScene },

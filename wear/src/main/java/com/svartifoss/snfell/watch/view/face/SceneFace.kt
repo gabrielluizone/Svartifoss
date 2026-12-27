@@ -188,7 +188,7 @@ private fun SceneMoment.take(face: SceneFace, state: NowPlayingFaceState, colors
     progress = if (state.live) null else state.progress
     positionMs = state.positionMs
     durationMs = state.durationMs
-    showTitle = state.showTitle || song == null
+    showTitle = state.showTitle || song == null || SceneLine.Part.TITLE in face.fixed
     showArtist = if (song != null) song.showArtist else state.artist.isNotBlank()
     showTime = face.drawsTime && state.showTrackTime && song != null
     showButtons = state.showsButtons
@@ -298,9 +298,10 @@ private fun ScenePictures(
     val cover = state.albumArt.takeIf { if (face.drawsCover) state.song != null else !state.albumArtHidden }
     val title = state.song?.title.orEmpty()
     val artist = state.song?.artist.orEmpty()
-    val song = remember(title, artist, cover, colors, scale) {
-        SceneSong(title, artist, cover?.asAndroidBitmap()?.let(::SceneCover), colors, scale)
-    }
+    val picture = remember(cover) { cover?.asAndroidBitmap()?.let(::SceneCover) }
+    val song = face.song(title, artist, picture, colors, scale, titleInk = state.titleColor,
+            artistInk = state.song?.artistColor?.takeIf { state.artistColorChosen },
+            showTitle = state.showTitle, showArtist = state.song?.showArtist != false)
     val shown = SceneStudio.shown
     LaunchedEffect(face, song, shown == null) {
         // A new song brings its name, its cover and its colours one after the other.
@@ -406,7 +407,10 @@ private fun SceneText(
     val titleSpec = state.titleTypography
     val artistSpec = state.artistTypography
     val title = now.title.takeIf { now.showTitle && it.isNotBlank() }
-    val artist = now.artist.takeIf { now.showArtist && it.isNotBlank() }
+    // A message has no artist the scene could have drawn.
+    val artist = now.artist.takeIf {
+        now.showArtist && it.isNotBlank() && (now.isMessage || SceneLine.Part.ARTIST !in face.pictured)
+    }
     val family = sceneFont(face, SceneLine.Part.TITLE, now.title, block.title, state)
     val letters = rememberLetters(family, titleSpec)
     val written = remember(block, title, artist == null, state.titleTextMode, scale, titleSpec, artistSpec.scale, letters) {

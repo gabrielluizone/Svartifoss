@@ -94,7 +94,7 @@ class FontFactsTest {
                 .first { it.isDirectory }
         SceneFaces.ALL.forEach { face ->
             setOf(face.font, face.clockFont, face.timeFont).filter { it != "google_sans" }.forEach { family ->
-                val file = WatchFontCatalog.bundledResourceFor(family)?.let(names::get)
+                val file = WatchFontCatalog.sceneResourceFor(family)?.let(names::get)
                 assertNotNull("the phone has no file for $family", file)
                 assertTrue("the watch has no file for $family", File(onWatch, "$file.ttf").exists())
             }

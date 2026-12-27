@@ -1,6 +1,7 @@
 package com.svartifoss.snfell.common
 
 import com.svartifoss.snfell.common.scene.SceneFaces
+import com.svartifoss.snfell.common.scene.SceneLine
 
 /**
  * Which optional pieces of track information each face's awake composition actually draws.
@@ -62,6 +63,18 @@ object FaceElements {
             "material", "immersive", "depth", "artist")
 
     fun drawsUpNextPill(face: String?): Boolean = face in UP_NEXT_PILL_FACES
+
+    /**
+     * Whether [face] draws [part] as a piece of its picture: letters filled with the cover, lying on
+     * an arc or printed on paper. Of the settings of such a text only its colour and its switch reach
+     * the drawing, so the phone offers no others.
+     */
+    fun isPictured(face: String?, part: SceneLine.Part): Boolean =
+            SceneFaces.of(face)?.pictured?.contains(part) == true
+
+    /** Whether [face] is made of [part], which cannot be switched off then. */
+    fun isFixed(face: String?, part: SceneLine.Part): Boolean =
+            SceneFaces.of(face)?.fixed?.contains(part) == true
 
     /** Faces whose awake composition draws the playing app's mark. */
     val SOURCE_ICON_FACES: Set<String> = ThemeAppearance.ALLOWED_BASE_FACES - WITHOUT_SOURCE_ICON

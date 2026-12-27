@@ -136,7 +136,7 @@ class ScenePen(val fonts: SceneFonts) {
      */
     fun soft(color: Int, blur: Float): Paint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         this.color = color
-        maskFilter = BlurMaskFilter(maxOf((blur / 2f - .5f) / .57735f, .1f), BlurMaskFilter.Blur.NORMAL)
+        maskFilter = BlurMaskFilter(spread(blur), BlurMaskFilter.Blur.NORMAL)
     }
 
     fun picture(bitmap: Bitmap, x: Float, y: Float, width: Float, height: Float, alpha: Float = 1f) {
@@ -242,15 +242,60 @@ class ScenePen(val fonts: SceneFonts) {
         return "…"
     }
 
-    /** [text] along [path], starting [from] dp after its start, in the colours of [shader]. */
-    fun textAlong(text: String, path: Path, from: Float, lettering: Lettering, shader: Shader) {
-        prepare(text, lettering)
-        letters.color = BLACK
-        letters.textAlign = Paint.Align.LEFT
+    /** [text] filled with [shader], which stays where it is on the screen. */
+    fun text(
+            text: String, x: Float, y: Float, lettering: Lettering, shader: Shader, alpha: Float = 1f,
+            align: Paint.Align = Paint.Align.CENTER
+    ) {
         letters.shader = shader
-        canvas.drawTextOnPath(text, path, from, 0f, letters)
+        text(text, x, y, lettering, faded(BLACK, alpha), align)
         letters.shader = null
     }
+
+    /** [text] along [path], starting [from] dp after its start, in the colours of [shader]. */
+    fun textAlong(text: String, path: Path, from: Float, lettering: Lettering, shader: Shader) {
+        letters.shader = shader
+        textAlong(text, path, from, lettering, BLACK)
+        letters.shader = null
+    }
+
+    fun textAlong(text: String, path: Path, from: Float, lettering: Lettering, color: Int) {
+        prepare(text, lettering)
+        letters.color = color
+        letters.textAlign = Paint.Align.LEFT
+        canvas.drawTextOnPath(text, path, from, 0f, letters)
+    }
+
+    /**
+     * The outer edge of [text]. The letters of a variable font are pieces that lie over one another,
+     * and a plain stroke would show every seam. For pictures and always-on screens: it takes a while.
+     */
+    fun outline(
+            text: String, x: Float, y: Float, lettering: Lettering, color: Int, width: Float,
+            align: Paint.Align = Paint.Align.CENTER
+    ) = canvas.drawPath(shapeOf(text, x, y, lettering, align), stroke(color, width, round = true))
+
+    /** The letters of [text] as one shape without seams. */
+    fun shapeOf(
+            text: String, x: Float, y: Float, lettering: Lettering, align: Paint.Align = Paint.Align.CENTER
+    ): Path {
+        prepare(text, lettering)
+        letters.textAlign = align
+        return Path().apply {
+            letters.getTextPath(text, 0, text.length, x, y, this)
+            op(Path(), Path.Op.UNION)
+        }
+    }
+
+    /** What [draw] writes gets a soft shadow, [blur] being as wide as for [soft]. For pictures. */
+    fun shadowed(blur: Float, color: Int, draw: () -> Unit) {
+        letters.setShadowLayer(spread(blur), 0f, 0f, color)
+        draw()
+        letters.clearShadowLayer()
+    }
+
+    /** A blur of the drawings as Android counts them. */
+    private fun spread(blur: Float): Float = maxOf((blur / 2f - .5f) / .57735f, .1f)
 
     private fun prepare(text: String, lettering: Lettering) {
         letters.typeface = lettering.typefaceFor(text, fonts)
