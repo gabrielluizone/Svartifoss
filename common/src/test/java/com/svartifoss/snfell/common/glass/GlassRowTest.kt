@@ -154,13 +154,15 @@ class GlassRowTest {
     fun withBothTonesOnlyTheMiddleOneTurnsDark() {
         val tints = GlassRowTints(GlassTone.BOTH, 0xFF3366FF.toInt())
         val light = GlassTint.light(0xFF3366FF.toInt())
+        val dark = GlassTint.dark(0xFF3366FF.toInt())
         assertEquals(listOf(light, light, light), tints.at(0f))
-        assertEquals(listOf(light, GlassTint.dark(0xFF3366FF.toInt()), light), tints.at(1f))
-        val between = tints.at(.5f)[1]
-        assertTrue(between.shownColor != light.color && between.shownInk != light.ink)
+        assertEquals(listOf(light, dark, light), tints.at(1f))
+        val between = tints.at(.7f)[1]
+        assertTrue(between.shownColor != light.color && between.shownColor != dark.color)
+        assertTrue(between.shownInk != light.ink && between.shownInk != dark.ink)
         // With one tone nothing changes with the music, so nothing has to be worked out again.
-        val dark = GlassRowTints(GlassTone.DARK, 0xFF3366FF.toInt())
-        assertEquals(dark.at(0f), dark.at(.5f))
+        val one = GlassRowTints(GlassTone.DARK, 0xFF3366FF.toInt())
+        assertEquals(one.at(0f), one.at(.5f))
     }
 
     @Test

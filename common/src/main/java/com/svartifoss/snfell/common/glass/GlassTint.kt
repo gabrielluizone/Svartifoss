@@ -11,7 +11,9 @@ data class GlassTint(
         val color: Int, val ink: Int, val next: GlassTint? = null, val turned: Float = 0f
 ) {
     val shownColor: Int get() = next?.let { mix(color, it.color, turned) } ?: color
-    val shownInk: Int get() = next?.let { mix(ink, it.ink, turned) } ?: ink
+
+    /** The icon changes late and fast. A dark one can still be read on glass that is half way to dark. */
+    val shownInk: Int get() = next?.let { mix(ink, it.ink, (turned - INK_TURN) * 4f + .5f) } ?: ink
 
     fun towards(other: GlassTint, amount: Float): GlassTint = when {
         amount <= 0f -> this
@@ -21,6 +23,7 @@ data class GlassTint(
 
     companion object {
         private const val WHITE_INK = 0xFFF5F5F5.toInt()
+        private const val INK_TURN = .7f
 
         /** Light glass and the dark icon on it. */
         fun light(accent: Int) =

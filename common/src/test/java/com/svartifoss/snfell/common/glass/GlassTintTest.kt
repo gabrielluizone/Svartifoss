@@ -31,7 +31,19 @@ class GlassTintTest {
         assertEquals(from, from.towards(to, 0f))
         assertEquals(to, from.towards(to, 1f))
         assertEquals(0xFF808080.toInt(), from.towards(to, .5f).shownColor)
-        assertEquals(0xFF404040.toInt(), from.towards(to, .75f).shownInk)
+        assertEquals(0xFF808080.toInt(), from.towards(to, .7f).shownInk)
+    }
+
+    /** Glass and icon trade places, so for a moment they are alike. That moment has to be short. */
+    @Test
+    fun theIconCanBeReadForNearlyTheWholeTurn() {
+        for (accent in accents) {
+            val lost = (0..100).count {
+                val tint = GlassTint.light(accent).towards(GlassTint.dark(accent), it / 100f)
+                contrast(luminance(tint.shownColor), luminance(tint.shownInk)) < 3f
+            }
+            assertTrue("$lost% with accent ${Integer.toHexString(accent)}", lost <= 20)
+        }
     }
 
     @Test
