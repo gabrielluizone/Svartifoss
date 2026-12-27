@@ -27,17 +27,17 @@ Asked for as a choice between Material and Liquid Glass. The model is a concept 
 - **Readable on any cover.** The tint gets thicker where the cover works against the icon, until the contrast is 3.6:1. `GlassBakerTest` checks white, black, grey and busy covers. The guideline asks for 3:1.
 - **No blur in real time.** The cover is softened once for each song, away from the main thread, and the glass is worked out once and kept. The always-on screen has none.
 
-Measured on a Pixel 3 on its small cores at about 1.2 GHz, as a stand-in for the processor of a watch. Medians, with the code already warm:
+Measured on a TicWatch Pro 5 with its screen off, all cores at 1.7 GHz, and on the large cores of a Pixel 3. Both ran the code of the app outside of it, on a busy picture. Medians, with the code already warm:
 
-| What | Small cores | Large cores |
+| What | Watch | Phone |
 | --- | --- | --- |
-| Softening the cover, once for each song, clear or frosted | 13 or 26 ms | 6.8 or 14.8 ms |
-| The row while it plays, once | 6.7 ms | 2.4 ms |
-| The row while it is paused, once | 8.1 ms | 2.6 ms |
-| The row while it parts, at each frame of the spring | 10.4 ms | 3.5 ms |
-| One mini button, once | 1.15 ms | 0.39 ms |
+| Softening the cover, once for each song, clear or frosted | 7.9 or 17.9 ms | 3.9 or 8.2 ms |
+| The row while it plays, once | 4.7 ms | 1.4 ms |
+| The row while it is paused, once | 5.5 ms | 1.6 ms |
+| The row while it parts, at each frame of the spring | 7.6 ms | 2.4 ms |
+| One mini button, once | 1.0 ms | 0.3 ms |
 
-The very first sheet takes 158 to 199 ms on a small core because its code is not translated yet, so the watch makes one in the background before it is needed. Not measured: a real watch, and the battery.
+The watch shows 60 frames a second, so each has 16.7 ms, and the parting takes a little under half of that for about half a second. The very first sheet takes 141 ms on the watch because its code is not translated yet, so the watch makes one in the background before it is needed. Not measured: the battery.
 
 ## Found
 
