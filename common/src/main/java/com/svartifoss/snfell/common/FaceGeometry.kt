@@ -912,8 +912,10 @@ object FaceGeometry {
          *  shares the room around the three equally, in a row nine tenths of the screen wide. */
         fun sideOffsetDp(screenDp: Float): Float = (.30f + DISC / 6f) * screenDp - SIDE_DP / 6f
 
-        /** The disc of glass in the ring, with a little air between the two. */
-        fun glassRadiusDp(screenDp: Float): Float = DISC * screenDp / 2f - RING_DP - 2.5f
+        /** The disc in the ring. The layout's [own] fills it. In any other style the two have a little
+         *  air between them, since the ring may have the same colour. */
+        fun discRadiusDp(screenDp: Float, own: Boolean = false): Float =
+                DISC * screenDp / 2f - RING_DP - if (own) 0f else 2.5f
     }
 
     /** The detail table and what stands over it. [MetadataColumn] says how many rows fit. */

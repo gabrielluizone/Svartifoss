@@ -49,6 +49,7 @@ import com.svartifoss.snfell.view.Notice
 import com.svartifoss.snfell.view.settings.PhoneTheme
 import timber.log.Timber
 import com.google.android.gms.wearable.Wearable
+import com.svartifoss.snfell.common.TransportColors
 import com.svartifoss.snfell.common.TransportRow
 import com.svartifoss.snfell.common.CenterTouchSize
 import com.svartifoss.snfell.common.CommPaths
@@ -89,7 +90,6 @@ import com.svartifoss.snfell.common.TrackMetadataFields
 import com.svartifoss.snfell.common.UserFontContract
 import com.svartifoss.snfell.view.settings.UserFontStore
 import com.svartifoss.snfell.common.WatchTypography
-import com.svartifoss.snfell.common.glass.GlassLook
 import com.svartifoss.snfell.music.PlaylistShortcutStorage
 import androidx.core.content.ContextCompat
 import androidx.core.content.res.ResourcesCompat
@@ -3528,19 +3528,18 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
         applySurfaceBackdropEntries()
     }
 
-    /** Expressive and Material have one opaque look, their own, so they offer that and the glass. */
+    /** The look that Expressive and Material were drawn with is called Material, and that of the
+     *  other two Tile. A value in use stays listed. */
     private fun applyTransportStyleEntries(face: String) {
         val pref = findPreference<ListPreference>(MiscPreferences.WEAR_TRANSPORT_STYLE.key) ?: return
-        val shared = face in TransportRow.faces
+        val own = getString(if (face in TransportRow.faces) R.string.transport_filled
+                else R.string.transport_material)
         val names = resources.getStringArray(R.array.wear_transport_style_entries)
         val offered = resources.getStringArray(R.array.wear_transport_style_values)
                 .zip(names)
-                .filter { (value, _) ->
-                    shared || value == TransportRow.FILLED || GlassLook.of(value) != null
-                }
-        pref.entries = offered.map { (value, name) ->
-            if (!shared && value == TransportRow.FILLED) getString(R.string.transport_material) else name
-        }.toTypedArray()
+                .filter { (value, _) -> TransportColors.offers(face, value) || value == pref.value }
+        pref.entries = offered.map { (value, name) -> if (value == TransportColors.OWN) own else name }
+                .toTypedArray()
         pref.entryValues = offered.map { it.first }.toTypedArray()
     }
 

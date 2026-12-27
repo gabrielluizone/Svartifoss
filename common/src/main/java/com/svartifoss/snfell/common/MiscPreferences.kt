@@ -669,7 +669,7 @@ object MiscPreferences {
             SimplePreferenceDefinition("wear_center_touch_size", CenterTouchSize.DEFAULT)
 
     val WEAR_TRANSPORT_STYLE: PreferenceDefinition<String> =
-            SimplePreferenceDefinition("wear_transport_style", TransportRow.FILLED)
+            SimplePreferenceDefinition("wear_transport_style", TransportColors.OWN)
 
     val WEAR_SKIP_ICON: PreferenceDefinition<String> =
             SimplePreferenceDefinition("wear_skip_icon", TransportGlyphs.FOLLOW)

@@ -8,6 +8,7 @@ import androidx.compose.ui.graphics.Shadow
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
+import com.svartifoss.snfell.common.TransportColors
 import com.svartifoss.snfell.common.TransportRow
 import com.svartifoss.snfell.common.glass.GlassBehind
 import com.svartifoss.snfell.common.AccentFloorStyle
@@ -175,7 +176,7 @@ data class NowPlayingFaceState(
          *  deliberately ignores it and continues to use the independent AOD preferences. */
         val screenTheme: ScreenTheme = ScreenTheme.DEFAULT,
         val centerTouchScale: Float = .30f,
-        val transportStyle: String = TransportRow.FILLED,
+        val transportStyle: String = TransportColors.OWN,
         /** What the controls of glass show through them, softened for their style. Null when no
          *  control is glass, and for the moment before the first picture is there. */
         val glassBehind: GlassBehind? = null,

@@ -20,7 +20,7 @@
     }
   },
   "valueSets": {
-    "transportStyle": ["filled", "light", "dark", "outline", "accent_outline", "clear_glass", "clear_glass_light", "clear_glass_dark", "frosted_glass", "frosted_glass_light", "frosted_glass_dark"],
+    "transportStyle": ["filled", "light", "dark", "dark_sides", "dark_center", "two_colors", "full_color", "white", "translucent", "outline", "accent_outline", "icons_only", "clear_glass", "clear_glass_light", "clear_glass_dark", "frosted_glass", "frosted_glass_light", "frosted_glass_dark"],
     "skipGlyph": ["follow", "a", "b", "c", "d"],
     "activityVisibility": ["always", "playing", "paused", "never"],
     "accentFloor": ["off", "whisper", "soft", "standard", "bold", "radiant", "glimmer", "flood", "deep"],

@@ -1,6 +1,5 @@
 package com.svartifoss.snfell.common
 
-import com.svartifoss.snfell.common.color.Legibility
 import com.svartifoss.snfell.common.glass.GlassLook
 import kotlin.math.abs
 import kotlin.math.asin
@@ -41,42 +40,16 @@ object CenterTouchSize {
 /** Geometry shared by the watch and the phone, in fractions of the screen diameter. */
 object TransportRow {
     const val GLANCE = "now_playing"
+    const val EXPRESSIVE = "expressive"
+    const val MATERIAL = "material"
     val faces = setOf(GLANCE, "kitkat")
 
-    /** Every layout with previous, play and next in a row. Only [faces] have the opaque styles
-     *  below: the other two draw a row of their own, and glass is all they can have instead. */
-    val allFaces = faces + setOf("expressive", "material")
-    const val FILLED = "filled"
-    const val LIGHT = "light"
-    const val DARK = "dark"
-    const val OUTLINE = "outline"
-    const val ACCENT_OUTLINE = "accent_outline"
+    /** Every layout with previous, play and next in a row, and so with a choice of [TransportColors].
+     *  [faces] share one arrangement and the other two have their own. */
+    val allFaces = faces + setOf(EXPRESSIVE, MATERIAL)
 
-    data class Colors(val fill: Int, val ink: Int, val sideFill: Int, val sideInk: Int) {
-        val outlined get() = fill == 0
-    }
-
-    /** The glass that the row of [face] is made of, or null when its buttons are opaque. */
+    /** The glass that the row of [face] is made of, or null when it is painted. */
     fun glass(face: String, style: String?): GlassLook? = GlassLook.of(style).takeIf { face in allFaces }
-
-    // Keep the hue of the resolved accent, including when the album is almost black.
-    fun colors(style: String, accent: Int, progress: Int): Colors {
-        val white = 0xFFF0F0F0.toInt()
-        val black = 0xFF101012.toInt()
-        return when (style) {
-            OUTLINE -> Colors(0, -1, 0, -1)
-            ACCENT_OUTLINE -> Colors(0, progress, 0, progress)
-            DARK -> {
-                val dark = Legibility.withTone(accent, 28.0)
-                Colors(dark, white, dark, white)
-            }
-            else -> {
-                val light = Legibility.withTone(accent, 80.0)
-                if (style == LIGHT) Colors(light, black, light, black)
-                else Colors(light, black, 0xA61E1E20.toInt(), white)
-            }
-        }
-    }
 
     // Scale the Tile's typography and buttons on small round screens.
     fun tileScale(screenDp: Float) = minOf(1f, screenDp / 208f)

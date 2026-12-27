@@ -52,7 +52,8 @@ function valueMinimumAppVersions() {
         }),
         "5.0": Object.freeze({
             seekLayout: Object.freeze(["edge_wave"]),
-            transportStyle: Object.freeze(["clear_glass", "frosted_glass", ...oneToneGlass50]),
+            transportStyle: Object.freeze(["dark_sides", "dark_center", "two_colors", "full_color", "white",
+                "translucent", "icons_only", "clear_glass", "frosted_glass", ...oneToneGlass50]),
             buttonBackground: Object.freeze(oneToneGlass50),
         }),
     });

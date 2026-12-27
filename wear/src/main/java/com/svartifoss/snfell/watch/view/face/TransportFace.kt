@@ -28,6 +28,7 @@ import androidx.compose.ui.draw.scale
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
+import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -44,6 +45,7 @@ import androidx.wear.compose.material3.LocalTextStyle
 import com.svartifoss.snfell.R
 import com.svartifoss.snfell.common.R as commonR
 import com.svartifoss.snfell.common.TitleBand
+import com.svartifoss.snfell.common.TransportColors
 import com.svartifoss.snfell.common.TransportRow
 import com.svartifoss.snfell.common.WatchTextSize
 import com.svartifoss.snfell.watch.view.compose.FaceClock
@@ -74,9 +76,7 @@ internal fun TransportFace(face: String, state: NowPlayingFaceState, listener: N
                         if (state.showArtist && state.artist.isNotBlank()) state.artistTypography.scale else 0f),
                 timeDp = state.trackTimeTypography.scaled(TransportRow.TIME_LINE_DP),
                 timeTextWidthDp = timeWidth, glanceRows = state.glanceTimeRows)
-        val colors = remember(state.transportStyle, state.accentColor, state.progressColor) {
-            TransportRow.colors(state.transportStyle, state.accentColor, state.progressColor)
-        }
+        val colors = state.transportColors(face)
         PlayerBackgroundTreatment(state)
         FaceClock(visible = state.showClock, color = Color(state.clockColor),
                 fontFamily = state.clockFont, typography = state.clockTypography)
@@ -97,8 +97,9 @@ internal fun TransportFace(face: String, state: NowPlayingFaceState, listener: N
                         width = side, height = side, shape = CircleShape,
                         modifier = Modifier.absoluteOffset(x = screen * layout.stepX(next),
                                 y = screen * (layout.stepY - layout.controls)),
-                        background = if (visible && !colors.outlined) Color(colors.sideFill)
-                                else Color.Transparent,
+                        background = if (visible) Color(colors.sideFill) else Color.Transparent,
+                        borderColor = if (visible) Color(colors.sideLine) else Color.Transparent,
+                        borderWidth = TransportColors.LINE_DP.dp,
                         label = transportStepLabel(state, next),
                         onClick = if (next) listener::onSkipNextTap else listener::onSkipPreviousTap,
                         onLongClick = if (next) listener::onSkipNextHold else listener::onSkipPreviousHold
@@ -134,6 +135,19 @@ internal fun TransportFace(face: String, state: NowPlayingFaceState, listener: N
         }
     }
 }
+
+/** What the playback buttons of [face] are painted with, worked out once for a cover. */
+@Composable
+internal fun NowPlayingFaceState.transportColors(face: String): TransportColors = remember(
+        face, transportStyle, accentColor, secondaryAccentColor, tertiaryAccentColor, progressColor) {
+    TransportColors.of(face, transportStyle, accentColor,
+            listOf(secondaryAccentColor, tertiaryAccentColor), progressColor)
+}
+
+/** The ground and the line of a button. A colour of 0 paints nothing. */
+internal fun Modifier.painted(fill: Int, line: Int, shape: Shape): Modifier =
+        background(Color(fill), shape).then(
+                if (line == 0) Modifier else Modifier.border(TransportColors.LINE_DP.dp, Color(line), shape))
 
 @Composable
 internal fun transportStepLabel(state: NowPlayingFaceState, next: Boolean): String =
@@ -212,7 +226,7 @@ private fun TransportHeader(
 @Composable
 private fun TransportCenter(
         state: NowPlayingFaceState, listener: NowPlayingFaceListener, diameter: Dp,
-        colors: TransportRow.Colors
+        colors: TransportColors
 ) {
     var pressed by remember { mutableStateOf(false) }
     val label = stringResource(if (state.playing) R.string.action_name_pause else R.string.action_name_play)
@@ -228,9 +242,8 @@ private fun TransportCenter(
             }, contentAlignment = Alignment.Center) {
         if (state.showControls && tokens.iconAlpha > 0f) {
             val ink = Color(colors.ink)
-            val skin = if (colors.outlined) Modifier.border(1.5.dp, ink, CircleShape)
-                    else Modifier.background(Color(colors.fill), CircleShape)
-            Box(Modifier.fillMaxSize().scale(if (pressed) .91f else 1f).then(skin),
+            Box(Modifier.fillMaxSize().scale(if (pressed) .91f else 1f)
+                    .painted(colors.fill, colors.line, CircleShape),
                     contentAlignment = Alignment.Center) {
                 PlayPauseIcon(state, tint = ink.copy(alpha = tokens.iconAlpha),
                         size = diameter * .5f * tokens.iconScale)

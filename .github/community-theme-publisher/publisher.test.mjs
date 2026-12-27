@@ -603,10 +603,11 @@ test("4.4.2 colours keep their own version floor under the current schema minimu
     assert.equal(validateApprovedDocument(document).publicProfile.minimumAppVersion, MINIMUM_APP_VERSION);
 });
 
-test("a theme with glass buttons asks for the app version that can draw them", () => {
+test("a theme with one of the new button styles asks for the app version that can draw it", () => {
     for (const [key, value] of [
         ["wear_transport_style", "clear_glass"],
         ["wear_transport_style", "frosted_glass_dark"],
+        ["wear_transport_style", "two_colors"],
         ["screen_buttons_bg_style", "clear_glass_light"],
     ]) {
         const document = approvedDocument({ baseFace: "expressive" });

@@ -6,13 +6,20 @@
     <string name="setting_wear_center_touch_size_description">The percentage sets the diameter of the circle relative to the watch screen. Drag or type to preview it on the watch.</string>
     <string name="setting_playback_icons">Playback icons</string>
     <string name="setting_wear_transport_style">Playback buttons</string>
-    <string name="setting_wear_transport_style_description">Choose a fill, an outline or glass. Change the progress color in Colors → Progress.</string>
+    <string name="setting_wear_transport_style_description">Choose a fill, an outline, glass or only the icons. Change the progress color in Colors → Progress.</string>
     <string name="transport_light">Light</string>
     <string name="transport_dark">Dark</string>
     <string name="transport_progress_outline">Progress outline</string>
     <string name="transport_filled">Tile</string>
     <string name="transport_outline">Outline</string>
     <string name="transport_material" translatable="false">Material</string>
+    <string name="transport_dark_sides">Dark sides</string>
+    <string name="transport_dark_center">Dark center</string>
+    <string name="transport_two_colors">Two colors</string>
+    <string name="transport_full_color">Full color</string>
+    <string name="transport_white">White</string>
+    <string name="transport_translucent">Translucent</string>
+    <string name="transport_icons_only">Icons only</string>
 
     <!-- Glass has a light and a dark kind. "Glass" alone is the two together: light, with the pause
          button dark. Frosted glass lets less of the cover through. -->
@@ -25,29 +32,43 @@
 
     <string-array name="wear_transport_style_entries">
         <item>@string/transport_filled</item>
+        <item>@string/transport_light</item>
+        <item>@string/transport_dark</item>
+        <item>@string/transport_dark_sides</item>
+        <item>@string/transport_dark_center</item>
+        <item>@string/transport_two_colors</item>
+        <item>@string/transport_full_color</item>
+        <item>@string/transport_white</item>
+        <item>@string/transport_translucent</item>
+        <item>@string/transport_outline</item>
+        <item>@string/transport_progress_outline</item>
+        <item>@string/transport_icons_only</item>
         <item>@string/glass_look</item>
         <item>@string/glass_look_light</item>
         <item>@string/glass_look_dark</item>
         <item>@string/glass_look_frosted</item>
         <item>@string/glass_look_frosted_light</item>
         <item>@string/glass_look_frosted_dark</item>
-        <item>@string/transport_light</item>
-        <item>@string/transport_dark</item>
-        <item>@string/transport_outline</item>
-        <item>@string/transport_progress_outline</item>
     </string-array>
     <string-array name="wear_transport_style_values" translatable="false">
         <item>filled</item>
+        <item>light</item>
+        <item>dark</item>
+        <item>dark_sides</item>
+        <item>dark_center</item>
+        <item>two_colors</item>
+        <item>full_color</item>
+        <item>white</item>
+        <item>translucent</item>
+        <item>outline</item>
+        <item>accent_outline</item>
+        <item>icons_only</item>
         <item>clear_glass</item>
         <item>clear_glass_light</item>
         <item>clear_glass_dark</item>
         <item>frosted_glass</item>
         <item>frosted_glass_light</item>
         <item>frosted_glass_dark</item>
-        <item>light</item>
-        <item>dark</item>
-        <item>outline</item>
-        <item>accent_outline</item>
     </string-array>
 
     <!-- What the mini buttons' background gains. A button of its own is light or dark, never both. -->

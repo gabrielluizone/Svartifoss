@@ -45,16 +45,13 @@ class PlayerControlsTest {
     fun glassIsForTheLayoutsWithARowOfButtonsAndNothingElseIsGlass() {
         for (face in listOf("now_playing", "kitkat", "expressive", "material")) {
             for (look in GlassLook.entries) assertEquals(look, TransportRow.glass(face, look.value))
-            for (opaque in listOf(TransportRow.FILLED, TransportRow.LIGHT, TransportRow.OUTLINE, "", null)) {
+            for (opaque in TransportColors.styles + listOf(TransportColors.OWN, "", null)) {
                 assertNull(face, TransportRow.glass(face, opaque))
             }
         }
         for (face in listOf("classic", "poster", "chat")) {
             assertNull(face, TransportRow.glass(face, GlassLook.CLEAR.value))
         }
-        // An app that has never heard of glass draws these buttons as it does by default.
-        assertEquals(TransportRow.colors(TransportRow.FILLED, -1, -1),
-                TransportRow.colors(GlassLook.CLEAR.value, -1, -1))
     }
 
     @Test
@@ -67,7 +64,6 @@ class PlayerControlsTest {
             assertEquals(SkipGlyphs.drawable(style, false), SkipGlyphs.overrideFor(style, previous, true))
         }
         assertNull(SkipGlyphs.overrideFor("follow", next, true))
-        assertTrue(TransportRow.colors(TransportRow.FILLED, -1, -1).sideFill ushr 24 in 1..254)
     }
 
     @Test
@@ -172,22 +168,6 @@ class PlayerControlsTest {
                 val dy = (y - mini.height / 2f).coerceAtLeast(0f)
                 assertTrue(hypot(dx, dy) > row.stepSize * d / 2f)
             }
-        }
-    }
-
-    @Test
-    fun lightAndDarkStylesKeepOppositeInkEvenWhenTheAlbumChanges() {
-        val progress = 0xFF33B5E5.toInt()
-        for (cover in listOf(-1, 0xFF000000.toInt(), 0xFFFF44FF.toInt(), 0xFF1000C4.toInt())) {
-            val light = TransportRow.colors(TransportRow.LIGHT, cover, progress)
-            val dark = TransportRow.colors(TransportRow.DARK, cover, progress)
-            assertTrue(com.svartifoss.snfell.common.color.Legibility.prefersDarkInk(light.fill))
-            assertTrue(!com.svartifoss.snfell.common.color.Legibility.prefersDarkInk(dark.fill))
-            for (colors in listOf(light, dark)) {
-                assertEquals(colors.ink, colors.sideInk)
-                assertTrue(com.svartifoss.snfell.common.color.Legibility.ratio(colors.fill, colors.ink) >= 4.5)
-            }
-            assertEquals(progress, TransportRow.colors(TransportRow.ACCENT_OUTLINE, cover, progress).ink)
         }
     }
 

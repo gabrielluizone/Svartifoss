@@ -8,9 +8,7 @@ import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
-import androidx.compose.foundation.background
 import androidx.compose.foundation.basicMarquee
-import androidx.compose.foundation.border
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -69,11 +67,11 @@ import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.svartifoss.snfell.common.CenterTouchSize
-import com.svartifoss.snfell.common.PaletteTransforms
 import com.svartifoss.snfell.common.TrackTimeFormat
 import com.svartifoss.snfell.common.FaceGeometry
 import com.svartifoss.snfell.common.TextBlockPosition
 import com.svartifoss.snfell.common.TitleBand
+import com.svartifoss.snfell.common.TransportColors
 import com.svartifoss.snfell.common.TransportRow
 import com.svartifoss.snfell.common.glass.GlassBehind
 import com.svartifoss.snfell.common.glass.GlassLook
@@ -154,14 +152,9 @@ fun ExpressiveFace(state: NowPlayingFaceState, listener: NowPlayingFaceListener)
                 typography = state.clockTypography
         )
 
-        val sideContainer = Color(tonal(surfaceAccent, 0.74f, 0.40f, 0.92f))
-        val centerContainer = Color(tonal(surfaceAccent, 0.87f, 0.30f, 0.90f))
-        val onOpaque = Color(tonal(surfaceAccent, 0.16f, 0.25f, 0.70f))
-        val sideContent = onOpaque
-        val centerContent = onOpaque
-        val sideStroke = Color.Transparent
-        val centerStroke = Color.Transparent
-        val glass = TransportRow.glass("expressive", state.transportStyle)?.takeIf { state.showControls }
+        val colors = state.transportColors(TransportRow.EXPRESSIVE)
+        val glass = TransportRow.glass(TransportRow.EXPRESSIVE, state.transportStyle)
+                ?.takeIf { state.showControls }
         val glassTints = remember(glass, surfaceAccent) {
             glass?.let { GlassRowTints(it.tone, surfaceAccent) }
         }
@@ -269,9 +262,7 @@ fun ExpressiveFace(state: NowPlayingFaceState, listener: NowPlayingFaceListener)
                             ?: stringResource(R.string.action_name_skip_prev),
                     width = metrics.side,
                     height = metrics.sideHeight,
-                    container = sideContainer,
-                    content = sideContent,
-                    borderColor = sideStroke,
+                    colors = colors,
                     visible = state.showControls,
                     iconAlpha = expressiveIconAlpha,
                     iconScale = themeTokens.iconScale,
@@ -291,9 +282,7 @@ fun ExpressiveFace(state: NowPlayingFaceState, listener: NowPlayingFaceListener)
                     boxSize = metrics.cookieBox,
                     cookieSize = metrics.cookie,
                     ringStroke = metrics.ringStroke,
-                    container = centerContainer,
-                    content = centerContent,
-                    borderColor = centerStroke,
+                    colors = colors,
                     iconAlpha = expressiveIconAlpha,
                     iconScale = themeTokens.iconScale,
                     glass = glass,
@@ -314,9 +303,7 @@ fun ExpressiveFace(state: NowPlayingFaceState, listener: NowPlayingFaceListener)
                             ?: stringResource(R.string.action_name_skip_next),
                     width = metrics.side,
                     height = metrics.sideHeight,
-                    container = sideContainer,
-                    content = sideContent,
-                    borderColor = sideStroke,
+                    colors = colors,
                     visible = state.showControls,
                     iconAlpha = expressiveIconAlpha,
                     iconScale = themeTokens.iconScale,
@@ -612,22 +599,13 @@ private fun ringFractionAt(pos: Offset, center: Offset): Float {
     return (angleFromTop / 360.0).toFloat().coerceIn(0f, 1f)
 }
 
-/** HSL-derived tonal color from the album accent, clamping saturation into a readable band -
- *  the same idea as WatchTheme.accentForSurface, parameterized for the M3-style container /
- *  on-container pairs this face needs. Shared with the overlay chrome and the phone preview via
- *  [PaletteTransforms] so the face and the overlays that open over it never disagree on tint. */
-private fun tonal(accent: Int, lightness: Float, minSat: Float, maxSat: Float): Int =
-        PaletteTransforms.tonalSurface(accent, lightness, minSat, maxSat)
-
 @Composable
 private fun RoundTransportButton(
         iconRes: Int,
         contentDescription: String,
         width: Dp,
         height: Dp,
-        container: Color,
-        content: Color,
-        borderColor: Color,
+        colors: TransportColors,
         visible: Boolean,
         group: TransportPressGroup,
         slot: Int,
@@ -641,7 +619,7 @@ private fun RoundTransportButton(
          *  side buttons mirror the user's Controls config. */
         iconOverride: androidx.compose.ui.graphics.ImageBitmap? = null,
         iconOverrideTintable: Boolean = true,
-        /** Set when the button is a piece of glass and not of [container] and [content]. */
+        /** Set when the button is a piece of glass and not painted with [colors]. */
         glass: GlassLook? = null,
         glassTints: GlassRowTints? = null,
         behind: GlassBehind? = null
@@ -655,7 +633,7 @@ private fun RoundTransportButton(
     val pressedWidth = (width.value + group.widthDelta(slot)).dp
     val flatten = 1f - TRANSPORT_PRESS_FLATTEN * group.progress(slot)
     val glassTint = glassTints?.at(0f)?.first()
-    val ink = if (glassTint == null) content else Color(glassTint.ink)
+    val ink = Color(glassTint?.ink ?: colors.sideInk)
     val skin = if (glass == null || glassTint == null) Modifier else Modifier.glass(
             behind, glass.style, GlassShape(0f, 0f, pressedWidth.value, height.value,
                     minOf(pressedWidth, height).value / 2f), { glassTint })
@@ -680,14 +658,8 @@ private fun RoundTransportButton(
                         .fillMaxSize()
                         .alpha(if (visible) 1f else 0f)
                         .clip(CircleShape)
-                        .background(if (glass == null) container else Color.Transparent)
-                        .then(
-                                if (borderColor.alpha > 0f) {
-                                    Modifier.border(1.5.dp, borderColor, CircleShape)
-                                } else {
-                                    Modifier
-                                }
-                        ),
+                        .then(if (glass != null) Modifier
+                                else Modifier.painted(colors.sideFill, colors.sideLine, CircleShape)),
                 contentAlignment = Alignment.Center
         ) {
             if (iconOverride != null) {
@@ -846,9 +818,7 @@ private fun CookiePlayButton(
         boxSize: Dp,
         cookieSize: Dp,
         ringStroke: Dp,
-        container: Color,
-        content: Color,
-        borderColor: Color,
+        colors: TransportColors,
         listener: NowPlayingFaceListener,
         group: TransportPressGroup,
         scrubFraction: Float?,
@@ -998,18 +968,11 @@ private fun CookiePlayButton(
                             .alpha(if (state.showControls) 1f else 0f)
                             .graphicsLayer { rotationZ = -(spin.value % 360f) }
                             .clip(CookieShape(morph))
-                            .background(container)
-                            .then(
-                                    if (borderColor.alpha > 0f) {
-                                        Modifier.border(1.5.dp, borderColor, CookieShape(morph))
-                                    } else {
-                                        Modifier
-                                    }
-                            )
+                            .painted(colors.fill, colors.line, CookieShape(morph))
             )
             PlayPauseIcon(
                     state = state,
-                    tint = (glassTint?.let { Color(it.shownInk) } ?: content).copy(alpha = iconAlpha),
+                    tint = Color(glassTint?.shownInk ?: colors.ink).copy(alpha = iconAlpha),
                     size = cookieSize * 0.48f * iconScale,
                     modifier = Modifier
                             .alpha(if (state.showControls) 1f else 0f)

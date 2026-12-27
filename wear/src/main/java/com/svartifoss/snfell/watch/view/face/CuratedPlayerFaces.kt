@@ -85,6 +85,7 @@ import androidx.wear.compose.material3.Icon
 import androidx.wear.compose.material3.Text
 import com.svartifoss.snfell.common.TitleBand
 import com.svartifoss.snfell.common.TextBlockPosition
+import com.svartifoss.snfell.common.TransportColors
 import com.svartifoss.snfell.common.TransportRow
 import com.svartifoss.snfell.common.glass.GlassBehind
 import com.svartifoss.snfell.common.glass.GlassLook
@@ -2079,8 +2080,10 @@ private fun BoxScope.MaterialComposition(
     }
 
     val discSize = screen * FaceGeometry.Material.DISC
-    val glass = TransportRow.glass("material", state.transportStyle)
-            ?.takeIf { state.showControls && state.screenTheme.tokens.iconAlpha > 0f }
+    val colors = state.transportColors(TransportRow.MATERIAL)
+    val own = state.transportStyle !in TransportColors.styles
+    val shown = state.showControls && state.screenTheme.tokens.iconAlpha > 0f
+    val glass = TransportRow.glass(TransportRow.MATERIAL, state.transportStyle)?.takeIf { shown }
     val glassTints = remember(glass, state.accentColor) {
         glass?.let { GlassRowTints(it.tone, state.accentColor) }
     }
@@ -2105,7 +2108,7 @@ private fun BoxScope.MaterialComposition(
                 nudge = Modifier.skipNudge(state, false),
                 onClick = listener::onSkipPreviousTap,
                 onLongClick = listener::onSkipPreviousHold,
-                glass = glass, glassTint = sideTint, behind = state.glassBehind
+                colors = colors, glass = glass, glassTint = sideTint, behind = state.glassBehind
         )
 
         // The disc keeps its shape, so with two tones it is the colour that says what it is doing.
@@ -2119,7 +2122,7 @@ private fun BoxScope.MaterialComposition(
             if (glass != null && glassTints != null) {
                 val middle = discSize.value / 2f
                 Box(Modifier.fillMaxSize().glass(state.glassBehind, glass.style,
-                        GlassShape.circle(middle, middle, FaceGeometry.Material.glassRadiusDp(screen.value)),
+                        GlassShape.circle(middle, middle, FaceGeometry.Material.discRadiusDp(screen.value)),
                         { glassTints.at(turned.value)[1] }))
             }
             Canvas(Modifier.fillMaxSize()) {
@@ -2150,12 +2153,10 @@ private fun BoxScope.MaterialComposition(
                         style = Stroke(width = stroke, cap = StrokeCap.Round)
                 )
 
-                if (state.showControls && glass == null) {
-                    val innerR = size.minDimension / 2f - stroke
-                    drawCircle(
-                            color = Color.White.copy(alpha = 0.10f),
-                            radius = innerR
-                    )
+                // The layout's own disc stays when only the icons are hidden.
+                if (glass == null && if (own) state.showControls else shown) {
+                    drawCircle(Color(colors.fill),
+                            FaceGeometry.Material.discRadiusDp(screen.value, own).dp.toPx())
                 }
             }
 
@@ -2166,7 +2167,7 @@ private fun BoxScope.MaterialComposition(
                     PlayPauseIcon(
                             state = state,
                             tint = {
-                                (glassTints?.let { Color(it.at(turned.value)[1].shownInk) } ?: Color.White)
+                                Color(glassTints?.at(turned.value)?.get(1)?.shownInk ?: colors.ink)
                                         .copy(alpha = state.screenTheme.tokens.iconAlpha)
                             },
                             size = 38.dp * state.screenTheme.tokens.iconScale,
@@ -2189,7 +2190,7 @@ private fun BoxScope.MaterialComposition(
                 nudge = Modifier.skipNudge(state, true),
                 onClick = listener::onSkipNextTap,
                 onLongClick = listener::onSkipNextHold,
-                glass = glass, glassTint = sideTint, behind = state.glassBehind
+                colors = colors, glass = glass, glassTint = sideTint, behind = state.glassBehind
         )
     }
 
@@ -2230,15 +2231,20 @@ private fun MaterialSideAction(
         nudge: Modifier,
         onClick: () -> Unit,
         onLongClick: () -> Unit,
-        /** Lays the icon on a round piece of glass, in the ink of [glassTint] instead of white. */
+        colors: TransportColors,
+        /** Lays the icon on a round piece of glass, in the ink of [glassTint]. */
         glass: GlassLook? = null,
         glassTint: GlassTint? = null,
         behind: GlassBehind? = null
 ) {
-    val ink = if (glassTint == null) Color.White else Color(glassTint.ink)
-    val skin = if (glass == null || glassTint == null) Modifier else {
-        val radius = FaceGeometry.Material.SIDE_DP / 2f
-        Modifier.glass(behind, glass.style, GlassShape.circle(radius, radius, radius), { glassTint })
+    val ink = Color(glassTint?.ink ?: colors.sideInk)
+    val skin = when {
+        glass != null && glassTint != null -> {
+            val radius = FaceGeometry.Material.SIDE_DP / 2f
+            Modifier.glass(behind, glass.style, GlassShape.circle(radius, radius, radius), { glassTint })
+        }
+        visible && iconAlpha > 0f -> Modifier.painted(colors.sideFill, colors.sideLine, CircleShape)
+        else -> Modifier
     }
     Box(
             modifier = Modifier
