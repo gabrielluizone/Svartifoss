@@ -1202,19 +1202,10 @@ class MusicService : LifecycleService(), MessageClient.OnMessageReceivedListener
                 // "Force stop" ends the whole app, not just this service. Unbind the notification
                 // listener first so the system doesn't restart the process for it right away
                 // (it stays unbound until reboot or a listener-access toggle).
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
-                    // Straight at the connected listener instance: it lives in this same process,
-                    // so this takes effect immediately. The startService route only reaches it if
-                    // our own onStartCommand runs before the kill, a race this path regularly
-                    // loses, letting the system rebind the listener and revive the process.
-                    try {
-                        if (!NotificationService.requestUnbindNow()) {
-                            startService(Intent(this, NotificationService::class.java)
-                                    .setAction(NotificationService.ACTION_UNBIND_SERVICE))
-                        }
-                    } catch (e: RuntimeException) {
-                        Timber.w(e, "Listener unbind failed")
-                    }
+                try {
+                    NotificationService.requestUnbindNow()
+                } catch (e: RuntimeException) {
+                    Timber.w(e, "Listener unbind failed")
                 }
                 stopSelf()
                 // Kill once the watch has actually been told, rather than on a fixed delay: a

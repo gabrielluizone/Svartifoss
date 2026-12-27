@@ -3,7 +3,6 @@ package com.svartifoss.snfell
 import android.annotation.TargetApi
 import android.content.ComponentName
 import android.content.Context
-import android.content.Intent
 import android.content.SharedPreferences
 import android.media.session.MediaController
 import android.os.Build
@@ -61,17 +60,6 @@ class NotificationService : NotificationListenerService() {
         messageClient = Wearable.getMessageClient(applicationContext)
 
         Timber.d("Service started")
-    }
-
-    override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
-        if (ACTION_UNBIND_SERVICE == intent?.action &&
-                bound &&
-                Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
-            requestUnbindSafe()
-            Timber.d("Unbind on command")
-        }
-
-        return super.onStartCommand(intent, flags, startId)
     }
 
     override fun onListenerConnected() {
@@ -137,10 +125,7 @@ class NotificationService : NotificationListenerService() {
         super.onDestroy()
     }
 
-    private fun shouldRun(): Boolean {
-        return playerIconsNeeded || MiscPreferences.isAnyKindOfAutoStartEnabled(preferences) ||
-                Preferences.getString(preferences, MiscPreferences.WEAR_QUICK_PANEL_SOURCE) == "session"
-    }
+    private fun shouldRun(): Boolean = isNeeded(preferences)
 
     /** Keeps auto-start observation independent from the quick-actions reason for binding. */
     private fun updateConnectedConsumers() {
@@ -231,8 +216,6 @@ class NotificationService : NotificationListenerService() {
             return enabledListeners != null && enabledListeners.contains(component.flattenToString())
         }
 
-        const val ACTION_UNBIND_SERVICE = "UNBIND"
-
         /**
          * The connected listener, while one exists. Weakly-held intent: cleared on disconnect and
          * destroy, so this never keeps a dead service alive.
@@ -240,30 +223,46 @@ class NotificationService : NotificationListenerService() {
         @Volatile
         private var connectedInstance: NotificationService? = null
 
+        /** Force stop took the listener down for good, see [requestUnbindNow]. */
+        @Volatile
+        private var ending = false
+
         /**
-         * Unbinds the listener *synchronously*, if it is currently connected.
+         * Unbinds the listener for a process that is about to be killed, and keeps it unbound.
          *
-         * Exists for the force-stop path, which kills the process moments later. The
-         * [ACTION_UNBIND_SERVICE] route goes through `startService`, so it only lands if our own
-         * process survives long enough to deliver a message to itself - a race that path regularly
-         * loses, and losing it means the system rebinds the listener and revives the process.
+         * Asks the connected instance directly. It lives in this same process, so the request
+         * reaches the system before the kill does.
+         *
+         * [ending] is the other half. The music service goes down in the same gesture, and on its
+         * way it gives up the player's icons and pictures. Each of those re-evaluates the binding
+         * ([updateQuickActionsBinding]), which would ask for the listener back on behalf of the
+         * reasons that are left, and the system then starts the process again to connect it.
          *
          * Deliberately not `NotificationListenerService.requestUnbind(ComponentName)`: that static
          * overload only exists from API 35, while the instance method has been there since 24. It
          * is present in the compile SDK, so calling it compiles cleanly and then throws
          * NoSuchMethodError at runtime on everything older.
          */
-        fun requestUnbindNow(): Boolean {
-            if (Build.VERSION.SDK_INT < Build.VERSION_CODES.N) return false
-            val instance = connectedInstance ?: return false
-            instance.requestUnbindSafe()
-            return true
+        fun requestUnbindNow() {
+            ending = true
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) connectedInstance?.requestUnbindSafe()
         }
+
+        /** Whether anybody needs the listener. [autoStart] stands in for the stored setting. */
+        private fun isNeeded(preferences: SharedPreferences, autoStart: Boolean? = null): Boolean =
+                !ending && (playerIconsNeeded ||
+                        (autoStart ?: MiscPreferences.isAnyKindOfAutoStartEnabled(preferences)) ||
+                        Preferences.getString(preferences, MiscPreferences.WEAR_QUICK_PANEL_SOURCE) == "session")
 
         /**
          * Re-evaluates the notification listener whenever either of its consumers changes.
          * [autoStartEnabledOverride] is used by the ListPreference callback, which runs just
          * before the new value is persisted; all other callers should leave it null.
+         *
+         * A connected listener is asked to unbind itself, never through `startService`: Android
+         * refuses that from the background, and where it is allowed it leaves a started service
+         * behind, which keeps running after the system lets go of it. One that is still connecting
+         * finds out in [onListenerConnected].
          */
         fun updateQuickActionsBinding(
                 context: Context,
@@ -271,24 +270,10 @@ class NotificationService : NotificationListenerService() {
         ) {
             if (Build.VERSION.SDK_INT < Build.VERSION_CODES.N || !isEnabled(context)) return
             val prefs = PreferenceManager.getDefaultSharedPreferences(context)
-            val shouldBind = playerIconsNeeded || (autoStartEnabledOverride
-                    ?: MiscPreferences.isAnyKindOfAutoStartEnabled(prefs)) ||
-                    Preferences.getString(prefs, MiscPreferences.WEAR_QUICK_PANEL_SOURCE) == "session"
-            val component = ComponentName(context, NotificationService::class.java)
-            if (shouldBind) {
-                requestRebind(component)
+            if (isNeeded(prefs, autoStartEnabledOverride)) {
+                requestRebind(ComponentName(context, NotificationService::class.java))
             } else {
-                try {
-                    context.startService(
-                            Intent(context, NotificationService::class.java)
-                                    .setAction(ACTION_UNBIND_SERVICE)
-                    )
-                } catch (e: RuntimeException) {
-                    // A background-start restriction can race a settings/import lifecycle.
-                    // The persisted values are still authoritative and onListenerConnected()
-                    // will unbind immediately the next time the system connects the listener.
-                    Timber.w(e, "Unable to request notification-listener unbind")
-                }
+                connectedInstance?.requestUnbindSafe()
             }
         }
     }
