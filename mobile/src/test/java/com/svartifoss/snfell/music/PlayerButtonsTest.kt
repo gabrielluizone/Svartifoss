@@ -1,7 +1,6 @@
 package com.svartifoss.snfell.music
 
 import com.svartifoss.snfell.common.TrackButtonJump
-import com.svartifoss.snfell.common.actions.StandardActions
 import com.svartifoss.snfell.music.PlayerButtons.Button
 import com.svartifoss.snfell.music.PlayerButtons.Role
 import org.junit.Assert.assertEquals
@@ -11,34 +10,6 @@ import org.junit.Test
 /** The labels are what players write on their buttons, so each one here is a way of writing it. */
 class PlayerButtonsTest {
     private fun row(vararg labels: String) = labels.map { PlayerButtons.read(it) }
-
-    @Test
-    fun `play in any position mirrors pause while playing and play while paused`() {
-        for (playing in listOf(true, false)) {
-            val key = PlayerButtons.iconActions(row("Play", "Pause"), null, playing).filterNotNull().single()
-            assertEquals(if (playing) StandardActions.ACTION_PAUSE else StandardActions.ACTION_PLAY, key)
-            assertEquals(setOf(StandardActions.ACTION_PLAY, StandardActions.ACTION_PAUSE,
-                    StandardActions.ACTION_PLAY_PAUSE), PlayerButtons.iconTargets(key))
-        }
-        val next = StandardActions.ACTION_SKIP_TO_NEXT
-        assertEquals(setOf(next), PlayerButtons.iconTargets(next))
-    }
-
-    @Test
-    fun `icons match the current play state and skip mode`() {
-        val controls = row("Previous", "Rewind 10 seconds", "Play", "Pause", "Forward 30 seconds", "Next")
-        val prev = StandardActions.ACTION_SKIP_TO_PREV
-        val next = StandardActions.ACTION_SKIP_TO_NEXT
-        assertEquals(listOf(prev, null, null, StandardActions.ACTION_PAUSE, null, next),
-                PlayerButtons.iconActions(controls, null, playing = true))
-        assertEquals(listOf(null, prev, StandardActions.ACTION_PLAY, null, next, null),
-                PlayerButtons.iconActions(controls, TrackButtonJump(10, 30), playing = false))
-        assertEquals(listOf(null, prev, StandardActions.ACTION_PLAY, null, null, null),
-                PlayerButtons.iconActions(controls, TrackButtonJump(10, 10), playing = false))
-        assertEquals(listOf(prev, null, next),
-                PlayerButtons.iconActions(row("15 秒戻る", "Like", "30 秒進む"),
-                        TrackButtonJump(15, 30), playing = true))
-    }
 
     @Test
     fun `a jump says its direction and its amount in many ways`() {

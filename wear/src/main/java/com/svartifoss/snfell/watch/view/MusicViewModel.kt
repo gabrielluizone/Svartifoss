@@ -47,6 +47,7 @@ import com.svartifoss.snfell.watch.config.ButtonAction
 import com.svartifoss.snfell.watch.config.PreferencesBus
 import com.svartifoss.snfell.watch.config.WatchActionConfigProvider
 import com.svartifoss.snfell.watch.config.WatchActionMenuProvider
+import com.svartifoss.snfell.watch.config.playerIconsWhile
 import com.svartifoss.snfell.watch.model.Notification
 import com.svartifoss.snfell.watch.util.launchWithErrorHandling
 import com.svartifoss.snfell.watch.view.shortcut.ShortcutDetailUi
@@ -1328,13 +1329,12 @@ class MusicViewModel @Inject constructor(
         }
     }
 
-    // The message can arrive before its assets. Retain decoded images only for this state
-    // so a late icon from a previous app cannot replace the current player's controls.
+    // Retain decoded images only for this state, so that a late icon from a previous app cannot
+    // replace the current player's controls.
     private val decodedPlayerIcons = mutableMapOf<String, Bitmap>()
 
     private fun publishPlayerIcons() {
-        val state = latestMusicState
-        val keys = state?.playerIconKeysMap.orEmpty()
+        val keys = latestMusicState?.playerIconKeysMap.orEmpty()
         decodedPlayerIcons.keys.retainAll(keys.values)
         val icons = buildMap {
             for ((action, key) in keys) {
@@ -1344,13 +1344,12 @@ class MusicViewModel @Inject constructor(
                             ?.also { decodedPlayerIcons[key] = it }
                 } ?: continue
                 put(action, bitmap)
-                if (action == StandardActions.ACTION_PLAY || action == StandardActions.ACTION_PAUSE) {
-                    put(StandardActions.ACTION_PLAY_PAUSE, bitmap)
-                }
             }
         }
-        playbackConfig.playerIcons = icons
-        stoppedConfig.playerIcons = icons
+        // Each set of buttons has the drawings of its own state from the start, so a pause only
+        // changes the set and never waits for an icon.
+        playbackConfig.playerIcons = playerIconsWhile(playing = true, icons)
+        stoppedConfig.playerIcons = playerIconsWhile(playing = false, icons)
     }
 
     private val actionIconListener = Observer<Map<String, ByteArray>> {

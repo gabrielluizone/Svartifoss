@@ -474,6 +474,12 @@ fun PlaybackState.isPlaying() : Boolean {
             state != PlaybackState.STATE_ERROR
 }
 
+/** Whether the music plays, or null while it does neither: loading, connecting, skipping, failing. */
+fun PlaybackState?.playingOrPaused(): Boolean? = when (this?.state) {
+    PlaybackState.STATE_PLAYING -> true
+    PlaybackState.STATE_PAUSED, PlaybackState.STATE_STOPPED, PlaybackState.STATE_NONE -> false
+    else -> null
+}
 
 fun MediaController.isPlaying() : Boolean {
     return this.playbackState?.isPlaying() == true

@@ -1,10 +1,12 @@
 package com.svartifoss.snfell.view.buttonconfig
 
-import android.content.SharedPreferences
+import android.content.Context
 import android.graphics.Bitmap
 import android.os.Handler
 import android.os.Looper
+import android.os.SystemClock
 import androidx.lifecycle.MediatorLiveData
+import androidx.preference.PreferenceManager
 import com.svartifoss.snfell.common.SampledBitmaps
 import com.svartifoss.snfell.common.TrackButtonJump
 import com.svartifoss.snfell.common.actions.StandardActions
@@ -12,13 +14,15 @@ import com.svartifoss.snfell.config.buttons.PlayerControls
 import com.svartifoss.snfell.music.ActiveMediaSessionProvider
 import com.svartifoss.snfell.music.ContentKind
 import com.svartifoss.snfell.music.PlayerButtons
+import com.svartifoss.snfell.music.PlayerIconMemory
+import com.svartifoss.snfell.music.PlayerIconStore
 import com.svartifoss.snfell.music.TrackButtonChoices
+import com.svartifoss.snfell.music.playingOrPaused
 import com.svartifoss.snfell.notifications.MediaNotificationActions
 
-/** The two pages preview different playback states even while the phone plays a single track.
- *  Keep the complementary play/pause drawing only while the same session supplies its other half. */
-internal class PreviewPlayerIcons<T : Any> private constructor(
-        private val session: Any,
+/** The player's drawings for both pages, which show different playback states of a single player.
+ *  [icons] are by action, as the watch gets them. */
+internal class PreviewPlayerIcons<T : Any>(
         private val icons: Map<String, T>,
         private val jump: TrackButtonJump?
 ) {
@@ -29,36 +33,12 @@ internal class PreviewPlayerIcons<T : Any> private constructor(
         } else key
         return icons[target]
     }
-
-    companion object {
-        fun <T : Any> from(
-                session: Any,
-                row: List<PlayerButtons.Button>,
-                jump: TrackButtonJump?,
-                previous: PreviewPlayerIcons<T>?,
-                image: (Int) -> T?
-        ): PreviewPlayerIcons<T> {
-            val icons = mutableMapOf<String, T>()
-            for (playing in listOf(true, false)) {
-                PlayerButtons.iconActions(row, jump, playing).forEachIndexed { index, key ->
-                    if (key != null && key !in icons) image(index)?.let { icons[key] = it }
-                }
-            }
-            if (previous?.session == session) {
-                val play = StandardActions.ACTION_PLAY
-                val pause = StandardActions.ACTION_PAUSE
-                if (play in icons && pause !in icons) previous.icons[pause]?.let { icons[pause] = it }
-                if (pause in icons && play !in icons) previous.icons[play]?.let { icons[play] = it }
-            }
-            return PreviewPlayerIcons(session, icons, jump)
-        }
-    }
 }
 
 /** One subscription to the already available notification row for both pages and the picker. */
 internal class PreviewIconSource(
         private val sessions: ActiveMediaSessionProvider,
-        private val prefs: SharedPreferences
+        private val context: Context
 ) : MediatorLiveData<PreviewPlayerIcons<Bitmap>?>() {
     private val main = Handler(Looper.getMainLooper())
     private val refresh = Runnable { if (hasActiveObservers()) load() }
@@ -89,14 +69,24 @@ internal class PreviewIconSource(
             value = null
             return
         }
-        val buttons = MediaNotificationActions.playerButtonsForSession(controller.packageName,
-                controller.sessionToken, sessions.isOnlySessionOfPackage(controller.packageName))
+        val packageName = controller.packageName
+        val buttons = MediaNotificationActions.playerButtonsForSession(packageName,
+                controller.sessionToken, sessions.isOnlySessionOfPackage(packageName))
         val row = buttons.map { PlayerButtons.read(it.label) }
-        val mode = TrackButtonChoices.read(prefs.getStringSet(
-                TrackButtonChoices.PREFERENCE_KEY, null).orEmpty())[controller.packageName]
+        val mode = TrackButtonChoices.read(PreferenceManager.getDefaultSharedPreferences(context)
+                .getStringSet(TrackButtonChoices.PREFERENCE_KEY, null).orEmpty())[packageName]
         val jump = TrackButtonChoices.resolve(mode, seekable = true, ContentKind.MUSIC, PlayerButtons.jumps(row))
-        value = PreviewPlayerIcons.from(controller.sessionToken, row, jump, value) {
-            SampledBitmaps.decode(buttons[it].iconPng, 96)
+
+        // The same memory the watch is served from, so both show one set of drawings.
+        val icons = PlayerIconStore.of(context, packageName)
+        val now = SystemClock.elapsedRealtime()
+        if (icons.learn(row, controller.playbackState.playingOrPaused(), now) { buttons[it].iconPng }) {
+            PlayerIconStore.save(context, packageName)
         }
+        val drawn = icons.forActions(PlayerIconMemory.ALL_ACTIONS, jump).mapNotNull { (action, icon) ->
+            SampledBitmaps.decode(icon.png, 96)?.let { action to it }
+        }
+        value = PreviewPlayerIcons(drawn.toMap(), jump)
+        icons.settlesInMs(now)?.let { main.postDelayed(refresh, it) }
     }
 }

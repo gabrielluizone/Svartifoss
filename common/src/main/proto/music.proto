@@ -108,8 +108,9 @@ message MusicState {
   // only thing that shows whether the track is liked. The bytes travel like those of mediaActions.
   optional MediaAction likeButton = 29;
 
-  // Standard transport action -> MediaActionIcons asset key, only for the current session.
-  // Presentation only. Commands still come from the button configuration.
+  // The player's own drawings: standard action -> MediaActionIcons asset key. Play and pause are
+  // both here whatever the music does, so the watch has the next one before it is needed and a
+  // pause changes nothing. Presentation only: the commands come from the button configuration.
   map<string, string> playerIconKeys = 30;
 }
 

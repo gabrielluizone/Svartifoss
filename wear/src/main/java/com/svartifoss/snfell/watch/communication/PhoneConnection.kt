@@ -68,6 +68,7 @@ import kotlinx.coroutines.cancel
 import kotlinx.coroutines.tasks.await
 import kotlinx.coroutines.withContext
 import timber.log.Timber
+import java.io.File
 import java.lang.ref.WeakReference
 import java.nio.ByteBuffer
 import java.util.concurrent.atomic.AtomicBoolean
@@ -91,9 +92,6 @@ class PhoneConnection @Inject constructor(@ApplicationContext private val contex
         private const val SCREENS_CLOSED_AFTER_MS = 1_500L
         private const val VISIBILITY_RETRY_MS = 3_000L
         private const val VISIBILITY_ATTEMPTS = 3
-
-        /** A playing app shows three icons and swaps a few (like, unlike); this is several apps'. */
-        private const val MAX_ACTION_ICONS = 24
     }
 
     val musicState = ListenableLiveData<Resource<MusicState>>()
@@ -108,11 +106,7 @@ class PhoneConnection @Inject constructor(@ApplicationContext private val contex
      */
     val actionIcons = MutableLiveData<Map<String, ByteArray>>(emptyMap())
 
-    /** Backs [actionIcons]; access-ordered so the icons in use are the last to be dropped. */
-    private val actionIconStore = object : LinkedHashMap<String, ByteArray>(16, 0.75f, true) {
-        override fun removeEldestEntry(eldest: MutableMap.MutableEntry<String, ByteArray>?) =
-                size > MAX_ACTION_ICONS
-    }
+    private val actionIconStore by lazy { ActionIconStore(File(context.cacheDir, "action_icons")) }
     /**
      * The picture the face asked for in place of the sleeve - the performing artist, or a cover
      * looked up online (see `AlbumArtSource`).
@@ -969,6 +963,8 @@ class PhoneConnection @Inject constructor(@ApplicationContext private val contex
         // Recorded before the state is posted, so every observer that wakes on it reads a clock
         // that already describes this sample rather than the previous one.
         val trackChanged = playbackClock.onMusicState(state, musicStateArrivalRealtimeMs)
+        // Before the state, so that whoever draws it already has the icons kept from last time.
+        if (actionIconStore.restore(iconKeysOf(state))) actionIcons.postValue(actionIconStore.all())
         musicState.postValue(Resource.success(state))
         if (trackChanged) {
             // A new track is the moment the estimate is least trustworthy - the player is still
@@ -1215,26 +1211,24 @@ class PhoneConnection @Inject constructor(@ApplicationContext private val contex
      * put moments later; MainActivity draws the action's own glyph until then.
      */
     private suspend fun deliverActionIcons(dataItem: DataItem, state: MusicState) {
-        val missing = state.mediaActionsList
-                .filter { !it.hasIconPng() && it.iconKey.isNotEmpty() }
-                .map { it.iconKey }
-                .plus(state.playerIconKeysMap.values)
-                .distinct()
-                .filter { key -> synchronized(actionIconStore) { actionIconStore[key] == null } }
+        val missing = actionIconStore.missing(iconKeysOf(state))
         if (missing.isEmpty()) return
         var added = 0
         for (key in missing) {
             val asset = dataItem.assets[MediaActionIcons.assetName(key)] ?: continue
             val bytes = dataClient.getByteArrayAsset(asset) ?: continue
-            synchronized(actionIconStore) { actionIconStore[key] = bytes }
+            withContext(Dispatchers.IO) { actionIconStore.keep(key, bytes) }
             added++
         }
         // Says which half failed when the quick panel shows its own glyphs instead of the app's.
         Timber.d("Action icons: %d of %d new key(s) loaded (seq %d)", added, missing.size, state.seq)
-        if (added > 0) {
-            actionIcons.postValue(synchronized(actionIconStore) { HashMap(actionIconStore) })
-        }
+        if (added > 0) actionIcons.postValue(actionIconStore.all())
     }
+
+    private fun iconKeysOf(state: MusicState): List<String> = state.mediaActionsList
+            .filter { !it.hasIconPng() && it.iconKey.isNotEmpty() }
+            .map { it.iconKey }
+            .plus(state.playerIconKeysMap.values)
 
     private suspend fun deliverSourceIcon(dataItem: DataItem, state: MusicState) {
         if (!isCurrentMusicState(state)) return

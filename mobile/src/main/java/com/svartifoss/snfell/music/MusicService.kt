@@ -1317,6 +1317,7 @@ class MusicService : LifecycleService(), MessageClient.OnMessageReceivedListener
         longContent.stopFollowing()
         trackHistorySaveHandler.removeCallbacks(saveTrackHistory)
         liveRecheckHandler.removeCallbacks(liveRecheck)
+        liveRecheckHandler.removeCallbacks(playerIconRecheck)
         persistTrackHistory()
         MediaNotificationActions.removeListener(notificationActionsChanged)
         NotificationService.setPlayerIconsNeeded(this, false)
@@ -2338,7 +2339,7 @@ class MusicService : LifecycleService(), MessageClient.OnMessageReceivedListener
             }
             if (playerIconActions.isNotEmpty()) {
                 attachPlayerIcons(musicStateBuilder, actionIcons, jump, notificationButtons,
-                        mediaController.packageName, playbackState?.customActions.orEmpty())
+                        mediaController.packageName, playbackState)
             }
         }
 
@@ -3808,6 +3809,11 @@ class MusicService : LifecycleService(), MessageClient.OnMessageReceivedListener
     private val liveRecheckHandler = Handler(Looper.getMainLooper())
     private val liveRecheck = Runnable {
         buildMusicStateAndTransmit(currentMediaController, "live stream recheck")
+    }
+
+    /** A play button with one label for both states tells which of them it draws a moment later. */
+    private val playerIconRecheck = Runnable {
+        buildMusicStateAndTransmit(currentMediaController, "player icon recheck")
     }
 
     /**
@@ -5526,36 +5532,40 @@ class MusicService : LifecycleService(), MessageClient.OnMessageReceivedListener
                     .sortedByDescending { it.value }
                     .joinToString { "${it.key} x${it.value}" }
 
-    /** Use the full notification row even when Quick actions shows a different set of
-     *  commands. Only the picture crosses the link. Each digest shares its asset with the panel. */
+    /**
+     * Names the player's own drawings in [state] and hands their bytes to [assets]. They come from
+     * what is remembered of the player, so play and pause are both there whatever the music does,
+     * and an icon the watch already holds is never waited for. The full notification row is read
+     * even when Quick actions shows a different set of commands.
+     */
     private fun attachPlayerIcons(
             state: MusicState.Builder,
             assets: MutableMap<String, ByteArray>,
             jump: com.svartifoss.snfell.common.TrackButtonJump?,
             notification: List<PlayerNotificationButton>,
             packageName: String,
-            custom: List<PlaybackState.CustomAction>
+            playback: PlaybackState?
     ) {
-        fun attach(row: List<PlayerButtons.Button>, iconAt: (Int) -> ByteArray?) {
-            PlayerButtons.iconActions(row, jump, state.playing).forEachIndexed { index, action ->
-                if (action == null) return@forEachIndexed
-                val targets = PlayerButtons.iconTargets(action).filter {
-                    it in playerIconActions && !state.containsPlayerIconKeys(it)
-                }
-                if (targets.isEmpty()) return@forEachIndexed
-                val png = iconAt(index)?.takeIf { it.isNotEmpty() } ?: return@forEachIndexed
-                val key = MediaActionIcons.keyFor(png)
-                assets[key] = png
-                targets.forEach { state.putPlayerIconKeys(it, key) }
-            }
+        val icons = PlayerIconStore.of(this, packageName)
+        val now = android.os.SystemClock.elapsedRealtime()
+        val playing = playback.playingOrPaused()
+        var learned = icons.learn(notification.map { PlayerButtons.read(it.label) }, playing, now) {
+            notification[it].iconPng
         }
-        attach(notification.map { PlayerButtons.read(it.label) }) { notification[it].iconPng }
-        if (state.playerIconKeysCount < playerIconActions.size) {
-            attach(custom.map(sessionContent::buttonOf)) {
-                MediaNotificationActions.loadRemoteActionIcon(
-                        this, packageName, custom[it].icon, customActionSemantic(custom[it]))
-            }
+        if (!icons.isComplete(playerIconActions, jump)) {
+            val custom = playback?.customActions.orEmpty()
+            if (icons.learn(custom.map(sessionContent::buttonOf), playing, now, fromSession = true) {
+                        MediaNotificationActions.loadRemoteActionIcon(
+                                this, packageName, custom[it].icon, customActionSemantic(custom[it]))
+                    }) learned = true
         }
+        if (learned) PlayerIconStore.save(this, packageName)
+        for ((action, icon) in icons.forActions(playerIconActions, jump)) {
+            assets[icon.key] = icon.png
+            state.putPlayerIconKeys(action, icon.key)
+        }
+        liveRecheckHandler.removeCallbacks(playerIconRecheck)
+        icons.settlesInMs(now)?.let { liveRecheckHandler.postDelayed(playerIconRecheck, it) }
     }
 
     /**

@@ -51,7 +51,7 @@ class ControlsFragment : Fragment(), ActivityResultReceiver {
     private val binding get() = _binding!!
     internal val playerIcons by lazy {
         PreviewIconSource((requireActivity() as MainActivity).activeMediaSession(),
-                androidx.preference.PreferenceManager.getDefaultSharedPreferences(requireContext()))
+                requireContext().applicationContext)
     }
     private var selectedMode = MODE_PLAYING
     private lateinit var pages: Pages

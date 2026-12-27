@@ -2,7 +2,6 @@ package com.svartifoss.snfell.music
 
 import com.svartifoss.snfell.common.SeekGlyphs
 import com.svartifoss.snfell.common.TrackButtonJump
-import com.svartifoss.snfell.common.actions.StandardActions
 import com.svartifoss.snfell.notifications.MediaActionSemantics
 import com.svartifoss.snfell.notifications.inferMediaActionSemantic
 import java.text.Normalizer
@@ -88,35 +87,8 @@ object PlayerButtons {
                 found.any { it.insteadOfTracks })
     }
 
-    /** The player supplies one current play/pause mark. All three assignments can mirror
-     *  that mark while retaining their own media key. Track actions remain directional. */
-    fun iconTargets(key: String): Set<String> =
-            if (key in playKeys) playKeys else setOf(key)
-
-    private val playKeys = setOf(StandardActions.ACTION_PLAY, StandardActions.ACTION_PAUSE,
-            StandardActions.ACTION_PLAY_PAUSE)
-
-    /** Match artwork only to the action the watch will actually run. A forced track change
-     *  must never wear a seek arrow, nor a ten-second jump a thirty-second label. */
-    fun iconActions(row: List<Button>, jump: TrackButtonJump?, playing: Boolean): List<String?> =
-            placed(row).map { button ->
-                when (button.role) {
-                    Role.PLAY -> StandardActions.ACTION_PLAY.takeUnless { playing }
-                    Role.PAUSE -> StandardActions.ACTION_PAUSE.takeIf { playing }
-                    Role.PREVIOUS -> StandardActions.ACTION_SKIP_TO_PREV.takeIf { jump == null }
-                    Role.NEXT -> StandardActions.ACTION_SKIP_TO_NEXT.takeIf { jump == null }
-                    Role.BACK -> StandardActions.ACTION_SKIP_TO_PREV.takeIf {
-                        jump != null && (button.seconds == null || button.seconds == jump.backSeconds)
-                    }
-                    Role.FORWARD -> StandardActions.ACTION_SKIP_TO_NEXT.takeIf {
-                        jump != null && (button.seconds == null || button.seconds == jump.forwardSeconds)
-                    }
-                    else -> null
-                }
-            }
-
     /** Back is on the left of forward in every player, so two jumps without a direction have one. */
-    private fun placed(row: List<Button>): List<Button> {
+    internal fun placed(row: List<Button>): List<Button> {
         val undecided = row.filter { it.role == Role.SECONDS }
         val hasBack = row.any { it.role == Role.BACK }
         val hasForward = row.any { it.role == Role.FORWARD }

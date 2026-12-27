@@ -27,6 +27,20 @@ import com.svartifoss.snfell.watch.util.WatchLanguage
 import kotlinx.coroutines.*
 import kotlin.math.abs
 
+/**
+ * The player's drawings for the buttons in use while the music plays, or while it does not. The
+ * phone sends one for play and one for pause, whatever the music does. All three play actions show
+ * the one that says what a press does now.
+ */
+internal fun <T : Any> playerIconsWhile(playing: Boolean, icons: Map<String, T>): Map<String, T> {
+    val play = StandardActions.ACTION_PLAY
+    val pause = StandardActions.ACTION_PAUSE
+    val now = icons[if (playing) pause else play]
+    val others = icons - setOf(play, pause)
+    return if (now == null) others
+    else others + listOf(play, pause, StandardActions.ACTION_PLAY_PAUSE).associateWith { now }
+}
+
 class WatchActionConfigProvider(
         private val context: Context,
         scope: CoroutineScope,
