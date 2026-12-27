@@ -13302,6 +13302,11 @@ class WatchPreviewView @JvmOverloads constructor(
         return scenes.fonts.typefaceFor(font, line?.text ?: says())
     }
 
+    /** What is on the touch zones of a new install, by [ScreenQuadrant]. */
+    private val zoneSamples = intArrayOf(
+            commonR.drawable.action_skip_prev, commonR.drawable.action_volume_up,
+            commonR.drawable.action_skip_next, commonR.drawable.action_volume_down)
+
     /** The song and the state a scene is drawn in. */
     private fun sceneMoment(scene: SceneFace): SceneMoment = scenes.now.apply {
         val timed = themeProfile == null && liveDurationMs > 0
@@ -13317,6 +13322,19 @@ class WatchPreviewView @JvmOverloads constructor(
         showButtons = playerControlsVisible && screenThemeSpec().iconAlpha > 0f
         next = scenes.nextOf(sampleAlternateArt)
         nextTitle = context.getString(R.string.preview_sample_next_title)
+        previousTitle = context.getString(R.string.preview_sample_title)
+        marks = scenes.marksOf(
+                TransportGlyphs.resolve(TransportMark.PLAY, playIconChoice, scene.key),
+                TransportGlyphs.resolve(TransportMark.PAUSE, pauseIconChoice, scene.key))
+        zoneSamples.forEachIndexed { zone, sample ->
+            // Without any icon of the user's, the miniature shows what a new install starts with.
+            val icon = quadrantIcons[zone]
+            zones[zone] = when {
+                icon != null -> scenes.iconOf(zone, icon.bitmap, icon.tintable)
+                quadrantIcons.isEmpty() -> scenes.sampleIcon(sample)
+                else -> null
+            }
+        }
         clock = if (alwaysShowTime || clockPreviewForced()) previewClockText() else null
         val triad = globalTriad()
         colors = scenes.colorsOf(triad.primary, triad.secondary, triad.tertiary)
@@ -13410,6 +13428,12 @@ class WatchPreviewView @JvmOverloads constructor(
         }
     }
 
+    private fun alignOf(side: SceneLine.Side): Paint.Align = when (side) {
+        SceneLine.Side.START -> Paint.Align.LEFT
+        SceneLine.Side.CENTER -> Paint.Align.CENTER
+        SceneLine.Side.END -> Paint.Align.RIGHT
+    }
+
     /** Writes one line of a scene with the helpers every other layout's text goes through. */
     private fun drawSceneLine(
             canvas: Canvas,
@@ -13436,11 +13460,7 @@ class WatchPreviewView @JvmOverloads constructor(
                     SceneLine.Side.CENTER -> SceneLine.MARK_SHIFT
                     SceneLine.Side.END -> 0f
                 }
-        val align = when (line.side) {
-            SceneLine.Side.START -> Paint.Align.LEFT
-            SceneLine.Side.CENTER -> Paint.Align.CENTER
-            SceneLine.Side.END -> Paint.Align.RIGHT
-        }
+        val align = alignOf(line.side)
         sceneLine = line
         try {
             when (line.part) {
@@ -13497,17 +13517,19 @@ class WatchPreviewView @JvmOverloads constructor(
             textPaint.measureText(text) * size / MEASURED_TEXT_SIZE
         }
         fun y(line: Float) = geometry.cy + (line - SceneMath.CENTER) * scale
+        val x = geometry.cx + (block.x - SceneMath.CENTER) * scale
+        val align = alignOf(block.side)
         if (title != null) {
             drawTitlePlan(canvas,
                     TitlePlan(written.title * scale, written.lines, TitleTextMode.isMarquee(titleTextMode)),
-                    geometry.cx, y(written.titleY), block.width * scale, titleAlpha(block.titleColor), bold = false,
-                    lineHeight = written.title * SceneBlock.LEADING * scale, bottomAnchored = true)
+                    x, y(written.titleY), block.width * scale, titleAlpha(block.titleColor), bold = false,
+                    lineHeight = written.title * SceneBlock.LEADING * scale, align = align, bottomAnchored = true)
         }
         if (artist != null) {
-            drawArtistLine(canvas, artist, geometry.cx, y(written.artistY),
+            drawArtistLine(canvas, artist, x, y(written.artistY),
                     block.width * SceneBlock.ARTIST_WIDTH * scale,
                     if (artistColorChosen()) artistTextColor() else block.artistColor,
-                    written.artist * scale / artistTypographySpec.scale)
+                    written.artist * scale / artistTypographySpec.scale, align = align)
         }
     }
 

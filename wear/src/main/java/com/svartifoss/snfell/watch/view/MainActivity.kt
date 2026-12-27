@@ -74,6 +74,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color as ComposeColor
 import androidx.compose.ui.graphics.Shadow as ComposeShadow
+import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.core.graphics.drawable.toBitmap
 import androidx.core.content.ContextCompat
@@ -193,6 +194,7 @@ import com.svartifoss.snfell.common.PlaybackPositionEstimate
 import com.svartifoss.snfell.common.TitleTextMode
 import com.svartifoss.snfell.common.resolveAodArtwork
 import com.svartifoss.snfell.common.scene.SceneFaces
+import com.svartifoss.snfell.common.scene.SceneIcon
 import com.svartifoss.snfell.common.resolveAlbumArtFilter
 import com.svartifoss.snfell.common.displayArtist
 import com.svartifoss.snfell.common.actions.StandardActions
@@ -1859,6 +1861,7 @@ class MainActivity : WearCompanionWatchActivity(),
             updateRecentsLabel((it.data as MusicState).title)
 
             shuffleEnabled = it.data?.shuffleEnabled == true
+            updateFaceState { state -> state.copy(shuffled = shuffleEnabled) }
             repeatMode = it.data?.repeatMode ?: 0
             updateQuickActionButtonStates()
         } else if (it.status == Resource.Status.ERROR) {
@@ -3660,10 +3663,18 @@ class MainActivity : WearCompanionWatchActivity(),
                     style, action.key, next = zone == ScreenQuadrant.RIGHT) ?: return action.icon
             return AppCompatResources.getDrawable(this, glyph)
         }
-        binding.iconTop.setImageDrawable(icon(ScreenQuadrant.TOP))
-        binding.iconBottom.setImageDrawable(icon(ScreenQuadrant.BOTTOM))
-        binding.iconLeft.setImageDrawable(icon(ScreenQuadrant.LEFT))
-        binding.iconRight.setImageDrawable(icon(ScreenQuadrant.RIGHT))
+        val icons = ScreenQuadrant.QUADRANT_NAMES.indices.map(::icon)
+        binding.iconTop.setImageDrawable(icons[ScreenQuadrant.TOP])
+        binding.iconBottom.setImageDrawable(icons[ScreenQuadrant.BOTTOM])
+        binding.iconLeft.setImageDrawable(icons[ScreenQuadrant.LEFT])
+        binding.iconRight.setImageDrawable(icons[ScreenQuadrant.RIGHT])
+        // Some of the layouts drawn once show the zones as a part of their picture.
+        val drawn = icons.mapIndexed { zone, drawable ->
+            drawable?.toFaceIcon()?.asAndroidBitmap()?.let {
+                SceneIcon(it, config.getAction(ButtonInfo(false, zone, GESTURE_SINGLE_TAP))?.iconTintable ?: true)
+            }
+        }
+        updateFaceState { it.copy(zoneIcons = drawn) }
     }
 
     private val buttonConfigObserver = Observer<WatchActionConfigProvider?> { config ->
@@ -9426,6 +9437,7 @@ class MainActivity : WearCompanionWatchActivity(),
 
         // History (the fallback shown when the playing app exposes no real queue) is backward
         // looking - there's no "next" track to preview in that case.
+        var previousTrack = ""
         val nextItem = if (data.listId == CustomLists.PLAYLIST) {
             // The queue list is the full queue with activeEntryId marking the current track -
             // "Up Next" is the entry AFTER it. Taking items.first() showed whatever happened to
@@ -9449,6 +9461,7 @@ class MainActivity : WearCompanionWatchActivity(),
                 // is unknown for the moment the new queue takes to arrive.
                 null
             } else if (activeIndex >= 0) {
+                previousTrack = items.getOrNull(activeIndex - 1)?.listItem?.entryTitle.orEmpty()
                 items.getOrNull(activeIndex + 1)
             } else {
                 items.firstOrNull()
@@ -9480,6 +9493,7 @@ class MainActivity : WearCompanionWatchActivity(),
                     upNextTitle = nextTrack.orEmpty(),
                     upNextArtist = nextEntry?.entrySubtitle?.takeIf(String::isNotBlank).orEmpty(),
                     upNextCover = nextItem?.icon,
+                    previousTitle = previousTrack,
                     queueCards = cards
             )
         }

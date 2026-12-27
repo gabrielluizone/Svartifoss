@@ -24,11 +24,11 @@ class TransportGlyphsTest {
 
     /** Always one style for both marks, since each of them turns into the other. */
     @Test
-    fun `follow is an outlined pair but on the two layouts designed with a filled one`() {
+    fun `follow is an outlined pair but on the layouts designed with a filled one`() {
         ThemeAppearance.ALLOWED_BASE_FACES.forEach { face ->
             val expected = when (face) {
                 "now_playing" -> TransportGlyph.A
-                "kitkat" -> TransportGlyph.D
+                "kitkat", "bento" -> TransportGlyph.D
                 else -> TransportGlyph.C
             }
             TransportMark.entries.forEach { mark ->

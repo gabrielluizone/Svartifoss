@@ -7,7 +7,7 @@
 | 1 | The shared drawing base, and Basalt from end to end | done in a cloud session, seen on the Wear OS emulator. Pending: battery and late frames on the real watch, and the owner's look |
 | 2 | Satellite, Lunar, Stars, Kaleido | done in a cloud session, seen on the Wear OS emulator. Pending: the real watch, and the owner's look |
 | 3 | Movement, Cassette, Acoustic, Tuner | drawn and wired in a cloud session, equal to the drawings in every state. Pending: a look on the Wear OS emulator, their own tests (`SceneFacesTest` covers them), the real watch, and the owner's look |
-| 4 | Transit, Wheel, Bento | open |
+| 4 | Transit, Wheel, Bento | done, compared with the drawings in every state on the emulator. Pending: the real watch, and the owner's look |
 | 5 | Text as picture, first half: Swell, Side A, Countdown, Ticket | open |
 | 6 | Text as picture, second half: Cutout, Encore, Departures, 8-bit | open |
 | 7 | Community gallery, order in the pickers, documentation, battery and memory of all 20 | open |
@@ -213,10 +213,10 @@ Read with the drawing. "Live" is a stream without a length.
 12. **Ticket.** One picture with everything but the ink of the barcode. The text is tilted with the paper. Live: the word in place of the length, and all the bars inked.
 13. **Transit.** Shuffle on, or no queue: the line ends at this station. The text is to the right of the line, so the alignment setting is not offered. Live: the train waits here.
 14. **Side A.** The arcs are lit by one gradient that turns with the song. The marks at 9 and 3 o'clock are the icons of the left and right touch zones and follow what the user assigned. Live: all lit.
-15. **Wheel.** The four pieces are the user's own touch zones, with their icons. A zone without an action is an empty piece. Taps fall through to the zones that already exist, so nothing new is configured.
+15. **Wheel.** The four pieces are the user's own touch zones, with their icons. A zone without an action is an empty piece. The icons come from the host (`SceneMoment.zones`), and Side A uses the same ones. Taps fall through to the zones that already exist, so nothing new is configured.
 16. **Stars.** The figure comes from the title and the artist, so a song always has the same one, on both devices. A test keeps the stars inside the glass, apart from each other and off the text. Grid and dust are one picture. Live: the whole figure lit.
 17. **Encore.** Each band is a strip prepared once per title, filled and outlined, that slides by moving and not by drawing the text again. A very long title is cut before it makes a strip of more than four screens. The title cannot be switched off here. Live: every band filled.
-18. **Bento.** The play tile takes the user's play and pause drawings (`TransportGlyphs`) and is also the progress. With the clock off, the play tile grows into its place.
+18. **Bento.** The play tile takes the user's play and pause drawings (`TransportGlyphs`) and is also the progress. With the clock off, the play tile grows into its place. The tile is a play button by itself (`Scene.playArea`), besides the middle of the screen.
 19. **8-bit.** The cover is a 54 by 54 picture scaled without smoothing. The arrow blinks only while playing. "PAUSE" and "HP" are part of the drawing and are not translated. Live: the bar full.
 20. **Kaleido.** Sixteen slices of one shader, each with its own matrix. The turn stops when paused. Live: all lit.
 

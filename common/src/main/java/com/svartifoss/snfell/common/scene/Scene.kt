@@ -1,7 +1,10 @@
 package com.svartifoss.snfell.common.scene
 
+import com.svartifoss.snfell.common.ScreenQuadrant
 import com.svartifoss.snfell.common.TitleTextMode
+import com.svartifoss.snfell.common.TransportMorph
 import com.svartifoss.snfell.common.WatchTextSize
+import com.svartifoss.snfell.common.glass.GlassShape
 
 /**
  * One layout, drawn by the same code on the watch and in the phone's preview.
@@ -39,6 +42,9 @@ abstract class Scene {
 
     /** The playback buttons, for a scene that has some. They lie over everything else. */
     open val buttons: SceneButtons? get() = null
+
+    /** A part of the drawing that is a play button, besides the middle of the screen. */
+    open fun playArea(now: SceneMoment): GlassShape? = null
 
     /** What was made for one song at one size. */
     abstract class Prepared {
@@ -87,6 +93,13 @@ class SceneMoment {
     /** The song after this one, where it is known. */
     var next: SceneCover? = null
     var nextTitle = ""
+    var previousTitle = ""
+
+    /** The icons of the four touch zones, by [ScreenQuadrant]. One that does nothing has none. */
+    val zones = arrayOfNulls<SceneIcon>(ScreenQuadrant.QUADRANT_NAMES.size)
+
+    /** The user's own drawings of play and pause, for a scene that shows them. */
+    var marks: TransportMorph? = null
 
     /** What a stream says in the place of the time. */
     var live = "LIVE"
@@ -212,8 +225,8 @@ data class SceneLine(
 }
 
 /**
- * The title with the artist under it, both in the middle between [top] and [bottom] however many
- * lines the title takes. It breaks before it shrinks, so a short one stays large.
+ * The title with the artist under it, both half way between [top] and [bottom] however many lines
+ * the title takes. It breaks before it shrinks, so a short one stays large.
  */
 data class SceneBlock(
         val top: Float,
@@ -226,7 +239,10 @@ data class SceneBlock(
         val smallest: Float,
         val lines: Int,
         val artist: Float,
-        val artistColor: Int
+        val artistColor: Int,
+        val x: Float = SceneMath.CENTER,
+        /** Where [x] is on both. */
+        val side: SceneLine.Side = SceneLine.Side.CENTER
 ) {
     /** What is written, in dp of the drawing. A size of 0 is a line that is not there. */
     class Written(

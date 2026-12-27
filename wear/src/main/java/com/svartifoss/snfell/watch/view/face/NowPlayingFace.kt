@@ -13,6 +13,7 @@ import com.svartifoss.snfell.common.TransportRow
 import com.svartifoss.snfell.common.glass.GlassBehind
 import com.svartifoss.snfell.common.AccentFloorStyle
 import com.svartifoss.snfell.common.TransportGlyph
+import com.svartifoss.snfell.common.scene.SceneIcon
 import com.svartifoss.snfell.common.ResolvedBackgroundLayer
 import com.svartifoss.snfell.common.MiniButtonSurfaces
 import com.svartifoss.snfell.common.SplitPanelStyle
@@ -287,6 +288,10 @@ data class NowPlayingFaceState(
         val upNextArtist: String = "",
         /** Its cover, where the queue brought one. It is as small as a row of the queue needs. */
         val upNextCover: android.graphics.Bitmap? = null,
+        /** The entry before the current one, for a layout that draws the queue as a line. */
+        val previousTitle: String = "",
+        /** Whether the order of the queue says nothing about what comes next. */
+        val shuffled: Boolean = false,
 
         /**
          * The playback queue as renderable cards, current track first, for faces that show the
@@ -554,6 +559,9 @@ data class NowPlayingFaceState(
         val rightActionIconTintable: Boolean = true,
         val leftActionDescription: String? = null,
         val rightActionDescription: String? = null,
+        /** What a tap on each of the four touch zones does, by [ScreenQuadrant], for the layouts that
+         *  show it as a part of their drawing. A zone with nothing on it has no icon. */
+        val zoneIcons: List<SceneIcon?> = emptyList(),
         /** The last change of track asked for on this watch, which its arrow answers at once. */
         val skipNudge: SkipNudge? = null,
         /** Per-element typography resolved from the user's title preferences. Layers weight, slant,

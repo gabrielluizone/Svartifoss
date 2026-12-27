@@ -42,11 +42,11 @@ object TransportGlyphs {
     /** The picker's values, in picker order: the face's own first, then each style. */
     val CHOICES: List<String> = listOf(FOLLOW) + TransportGlyph.entries.map { it.preferenceValue }
 
-    /** The style of both marks on [face] when nothing has been chosen: outlined, but for the two
-     *  layouts that were designed with a filled pair. */
+    /** The style of both marks on [face] when nothing has been chosen: outlined, but for the layouts
+     *  that were designed with a filled pair. */
     fun designed(face: String): TransportGlyph = when (face) {
         "now_playing" -> TransportGlyph.A
-        "kitkat" -> TransportGlyph.D
+        "kitkat", "bento" -> TransportGlyph.D
         else -> TransportGlyph.C
     }
 

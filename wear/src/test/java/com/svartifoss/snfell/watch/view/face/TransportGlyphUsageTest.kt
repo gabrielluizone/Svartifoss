@@ -60,11 +60,14 @@ class TransportGlyphUsageTest {
         }
     }
 
-    /** One place draws the mark, so every face shows the chosen style and the same movement. */
+    /**
+     * One place draws the mark, so every face shows the chosen style and the same movement. A layout
+     * of `common/scene` draws it there, and only gets the chosen pair from its host.
+     */
     @Test
     fun oneComposableDrawsTheMarkForEveryFace() {
         val readers = faceSources().filter { "state.playGlyph" in it.readText() }.map { it.name }
-        assertEquals(listOf("FaceChrome.kt"), readers)
+        assertEquals(listOf("FaceChrome.kt", "SceneFace.kt"), readers)
         listOf("ExpressiveFace.kt", "TransportFace.kt", "CuratedPlayerFaces.kt", "ChatFace.kt").forEach { face ->
             val source = faceSources().single { it.name == face }.readText()
             assertTrue(face, Regex("""PlayPause(Icon|Glyph)\(""").containsMatchIn(source))

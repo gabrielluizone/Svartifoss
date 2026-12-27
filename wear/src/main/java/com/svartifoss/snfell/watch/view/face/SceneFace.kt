@@ -10,9 +10,11 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.absoluteOffset
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.Stable
@@ -60,6 +62,7 @@ import com.svartifoss.snfell.common.AlbumArtMotion
 import com.svartifoss.snfell.common.CoverMotion
 import com.svartifoss.snfell.common.SpecialEliteKeywordPolicy
 import com.svartifoss.snfell.common.TitleTextMode
+import com.svartifoss.snfell.common.TransportMorph
 import com.svartifoss.snfell.common.WatchTypography
 import com.svartifoss.snfell.common.scene.AppSceneFonts
 import com.svartifoss.snfell.common.scene.SceneBlock
@@ -126,10 +129,30 @@ internal fun ScenePlayerFace(key: String, state: NowPlayingFaceState, listener: 
                 SceneText(face, state, clock, screen)
                 if (face.scene.drawsOver) SceneOver(face, state, clock, frames)
                 CenterGestureRegion(listener, touchScale = state.centerTouchScale, size = screen * .5f)
+                ScenePlayArea(face, state, listener, clock, screen)
             }
         }
         if (buttons != null) SceneControls(key, buttons, screen, state, listener)
     }
+}
+
+/** The part of a drawing that looks like a play button and so has to be one. */
+@Composable
+private fun ScenePlayArea(
+        face: SceneFace, state: NowPlayingFaceState, listener: NowPlayingFaceListener, clock: String?, screen: Dp
+) {
+    val now = remember { SceneMoment() }
+    now.take(face, state, rememberSceneColors(state))
+    now.clock = clock
+    val area = face.scene.playArea(now) ?: return
+    val scale = screen.value / SceneMath.SIZE
+    FaceTapTarget(
+            width = (area.width * scale).dp, height = (area.height * scale).dp,
+            shape = RoundedCornerShape((area.topLeft * scale).dp),
+            modifier = Modifier.absoluteOffset((area.left * scale).dp, (area.top * scale).dp),
+            background = Color.Transparent,
+            label = stringResource(if (state.playing) R.string.action_name_pause else R.string.action_name_play),
+            onClick = listener::onPlayButtonTap) {}
 }
 
 /**
@@ -169,10 +192,18 @@ private fun SceneMoment.take(face: SceneFace, state: NowPlayingFaceState, colors
     showArtist = if (song != null) song.showArtist else state.artist.isNotBlank()
     showTime = face.drawsTime && state.showTrackTime && song != null
     showButtons = state.showsButtons
-    nextTitle = state.upNextTitle
+    // The queue has an order while it is shuffled too, and the player does not follow it.
+    nextTitle = if (state.shuffled) "" else state.upNextTitle
+    previousTitle = if (state.shuffled) "" else state.previousTitle
+    for (zone in zones.indices) zones[zone] = state.zoneIcons.getOrNull(zone)
     live = state.liveLabel
     this.colors = colors
 }
+
+/** The user's play mark on its way to their pause mark, made again only when they choose another. */
+@Composable
+private fun rememberMarks(state: NowPlayingFaceState): TransportMorph =
+        remember(state.playGlyph, state.pauseGlyph) { TransportMorph(state.playGlyph, state.pauseGlyph) }
 
 @Composable
 private fun rememberSceneColors(state: NowPlayingFaceState): SceneColors =
@@ -278,6 +309,7 @@ private fun ScenePictures(
     }
 
     val next = remember(state.upNextCover) { state.upNextCover?.let(::SceneCover) }
+    val marks = rememberMarks(state)
     val decorated = WatchMotion.decoration
     AnimatedContent(
             targetState = shown?.takeIf { it.scene === face.scene },
@@ -296,6 +328,7 @@ private fun ScenePictures(
             if (current) {
                 now.take(face, state, colors)
                 now.next = next
+                now.marks = marks
                 now.clock = clock
                 now.decorated = decorated
             }
@@ -384,24 +417,34 @@ private fun SceneText(
         // The lines are made already, so they are only written here. A little more room than they
         // were measured with, or a rounded pixel would break one of them again.
         val line = SceneLine(SceneLine.Part.TITLE, y = written.titleY, size = written.title, color = block.titleColor,
-                width = if (written.lines.size == 1) block.width else block.width * 1.05f, top = block.top)
+                width = if (written.lines.size == 1) block.width else block.width * 1.05f, top = block.top,
+                x = block.x, side = block.side)
         AdaptiveTitleText(
                 text = written.lines.joinToString("\n"),
                 mode = if (TitleTextMode.isMarquee(state.titleTextMode)) state.titleTextMode else WRITTEN_LINES,
                 state = state, fontSize = (written.title * scale / titleSpec.scale).sp,
                 color = titleTextColor(state, Color(line.color)), modifier = Modifier.onBaseline(line, scale),
                 fontStyle = state.titleFontStyle, fontFamily = family, typography = titleSpec,
+                textAlign = alignOf(block.side),
                 lineHeight = (written.title * scale / titleSpec.scale * SceneBlock.LEADING).sp,
                 maxLines = written.lines.size)
     }
     if (artist != null) {
         val line = SceneLine(SceneLine.Part.ARTIST, y = written.artistY, size = written.artist,
-                color = block.artistColor, width = block.width * SceneBlock.ARTIST_WIDTH, top = block.top)
+                color = block.artistColor, width = block.width * SceneBlock.ARTIST_WIDTH, top = block.top,
+                x = block.x, side = block.side)
         ArtistLineText(
                 text = artist, state = state, fontSize = (written.artist * scale / artistSpec.scale).sp,
                 color = artistColor(state, line), modifier = Modifier.onBaseline(line, scale),
+                textAlign = alignOf(block.side),
                 fontFamily = sceneFont(face, line.part, artist, block.artist, state))
     }
+}
+
+private fun alignOf(side: SceneLine.Side): TextAlign = when (side) {
+    SceneLine.Side.START -> TextAlign.Start
+    SceneLine.Side.CENTER -> TextAlign.Center
+    SceneLine.Side.END -> TextAlign.End
 }
 
 private fun artistColor(state: NowPlayingFaceState, line: SceneLine): Color =
@@ -433,11 +476,7 @@ private fun SceneText(
         SceneLine.Part.TIME -> state.trackTimeTypography.takeIf { now.showTime }
     } ?: return
     val size = line.sizeAt(scale, spec.scale).sp
-    val align = when (line.side) {
-        SceneLine.Side.START -> TextAlign.Start
-        SceneLine.Side.CENTER -> TextAlign.Center
-        SceneLine.Side.END -> TextAlign.End
-    }
+    val align = alignOf(line.side)
     val place = Modifier.onBaseline(line, scale)
     when (line.part) {
         SceneLine.Part.TITLE -> {

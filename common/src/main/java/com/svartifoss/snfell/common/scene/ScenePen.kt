@@ -3,14 +3,18 @@ package com.svartifoss.snfell.common.scene
 import android.graphics.Bitmap
 import android.graphics.BlurMaskFilter
 import android.graphics.Canvas
+import android.graphics.ColorFilter
 import android.graphics.Paint
 import android.graphics.Path
+import android.graphics.PorterDuff
+import android.graphics.PorterDuffColorFilter
 import android.graphics.RadialGradient
 import android.graphics.RectF
 import android.graphics.Shader
 import android.graphics.Typeface
 import android.util.SparseArray
 import com.svartifoss.snfell.common.AmbientGeometry
+import com.svartifoss.snfell.common.TransportMorph
 import com.svartifoss.snfell.common.scene.SceneColors.Companion.faded
 import kotlin.math.ceil
 
@@ -24,6 +28,34 @@ class Lettering(val font: SceneFont, val size: Float, val tracking: Float = 0f) 
     internal fun typefaceFor(text: String, fonts: SceneFonts): Typeface =
             last?.takeIf { it.first === text }?.second
                     ?: fonts.typefaceFor(font, text).also { last = text to it }
+}
+
+/** What a touch zone does, as a picture. Only one that is [tinted] takes the colour of the drawing. */
+class SceneIcon(val picture: Bitmap, val tinted: Boolean)
+
+/**
+ * A line of text that a scene writes by itself, with the lettering it was drawn with. It is fitted to
+ * its [room] when its words change, and not at every frame.
+ */
+class SceneLabel(
+        private val lettering: Lettering, private val room: Float,
+        private val min: Float = SceneMath.LEAST_TEXT
+) {
+    private var said: String? = null
+    private var written = ""
+    private var fitting = lettering
+
+    fun draw(
+            pen: ScenePen, text: String, x: Float, y: Float, color: Int,
+            align: Paint.Align = Paint.Align.CENTER
+    ) {
+        if (text != said) {
+            said = text
+            fitting = pen.fitted(text, lettering, room, min)
+            written = pen.cut(text, fitting, room)
+        }
+        if (written.isNotEmpty()) pen.text(written, x, y, fitting, color, align)
+    }
 }
 
 /**
@@ -50,6 +82,7 @@ class ScenePen(val fonts: SceneFonts) {
     private val shape = Path()
     private val box = RectF()
     private val glows = SparseArray<Shader>()
+    private val tints = SparseArray<ColorFilter>()
 
     /** Draws on [canvas], whose screen is [width] pixels wide and starts at its corner. */
     inline fun on(canvas: Canvas, width: Float, draw: () -> Unit) {
@@ -181,14 +214,20 @@ class ScenePen(val fonts: SceneFonts) {
      */
     fun line(
             text: String, x: Float, y: Float, lettering: Lettering, color: Int, room: Float,
-            min: Float = 10f
+            min: Float = 10f, align: Paint.Align = Paint.Align.CENTER
     ): Float {
+        val fitting = fitted(text, lettering, room, min)
+        text(cut(text, fitting, room), x, y, fitting, color, align)
+        return fitting.size
+    }
+
+    /** [lettering], made smaller until [text] has [room], but no smaller than [min]. */
+    fun fitted(text: String, lettering: Lettering, room: Float, min: Float): Lettering {
         var fitting = lettering
         while (fitting.size > min && widthOf(text, fitting) > room) {
-            fitting = fitting.sized(fitting.size - .5f)
+            fitting = fitting.sized(maxOf(fitting.size - .5f, min))
         }
-        text(cut(text, fitting, room), x, y, fitting, color)
-        return fitting.size
+        return fitting
     }
 
     /** [text], shortened until it has [room]. */
@@ -235,6 +274,42 @@ class ScenePen(val fonts: SceneFonts) {
             canvas.drawRoundRect(box, size * .12f, size * .12f, fill(color))
         }
     }
+
+    /**
+     * The user's own play mark turning into their pause mark, as far as the song is [playing] from 0
+     * to 1. [size] is the side of the square both were drawn in.
+     */
+    fun marks(marks: TransportMorph, x: Float, y: Float, size: Float, playing: Float, color: Int) {
+        val left = x - size / 2f
+        val top = y - size / 2f
+        val path = shape {
+            fillType = Path.FillType.EVEN_ODD
+            marks.outlinesAt(playing).forEach { outline ->
+                moveTo(left + outline[0] * size, top + outline[1] * size)
+                for (at in 2 until outline.size step 2) {
+                    lineTo(left + outline[at] * size, top + outline[at + 1] * size)
+                }
+                close()
+            }
+        }
+        canvas.drawPath(path, fill(color))
+        path.fillType = Path.FillType.WINDING
+    }
+
+    /** [icon] in the middle of a square with this [size], in [color] unless it has colours of its own. */
+    fun icon(icon: SceneIcon, x: Float, y: Float, size: Float, color: Int) {
+        box.set(x - size / 2f, y - size / 2f, x + size / 2f, y + size / 2f)
+        val ink = fill(faded(BLACK, (color ushr 24) / 255f))
+        if (icon.tinted) ink.colorFilter = tintOf(color or BLACK)
+        canvas.drawBitmap(icon.picture, null, box, ink)
+        ink.colorFilter = null
+    }
+
+    private fun tintOf(color: Int): ColorFilter = tints[color]
+            ?: PorterDuffColorFilter(color, PorterDuff.Mode.SRC_IN).also {
+                if (tints.size() >= 8) tints.clear()
+                tints.put(color, it)
+            }
 
     /** How a paused song shows on a cover: a dark disc with the triangle on it, as far as it is [shown]. */
     fun pausedMark(x: Float, y: Float, radius: Float, shown: Float = 1f) {

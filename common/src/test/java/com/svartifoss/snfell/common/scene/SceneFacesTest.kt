@@ -172,9 +172,16 @@ class SceneFacesTest {
                 val block = face.scene.block(now) ?: return@forEach
                 // The corners stay empty: the first and the last line are the artist's and one of
                 // three, and both are narrower.
+                val width = block.width * SceneBlock.ARTIST_WIDTH
+                val left = when (block.side) {
+                    SceneLine.Side.START -> block.x
+                    SceneLine.Side.CENTER -> block.x - width / 2f
+                    SceneLine.Side.END -> block.x - width
+                }
                 for (y in listOf(block.top + block.title * .4f, block.bottom - block.artist * .3f)) {
-                    assertTrue("${face.key} at $y", block.width * SceneBlock.ARTIST_WIDTH / 2f <=
-                            SceneMath.halfWidth(y, margin = 3f))
+                    val half = SceneMath.halfWidth(y, margin = 3f)
+                    assertTrue("${face.key} at $y starts at $left", left >= SceneMath.CENTER - half)
+                    assertTrue("${face.key} at $y ends at ${left + width}", left + width <= SceneMath.CENTER + half)
                 }
                 face.scene.lines(now).forEach { line ->
                     assertFalse(face.key, line.part == SceneLine.Part.TITLE || line.part == SceneLine.Part.ARTIST)

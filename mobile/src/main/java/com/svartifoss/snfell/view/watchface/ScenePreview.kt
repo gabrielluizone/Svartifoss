@@ -3,14 +3,22 @@ package com.svartifoss.snfell.view.watchface
 import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.Canvas
+import android.util.SparseArray
+import androidx.annotation.DrawableRes
+import androidx.appcompat.content.res.AppCompatResources
+import androidx.core.graphics.drawable.toBitmap
 import com.svartifoss.snfell.R
 import com.svartifoss.snfell.common.AlbumArtFilter
+import com.svartifoss.snfell.common.ScreenQuadrant
+import com.svartifoss.snfell.common.TransportGlyph
+import com.svartifoss.snfell.common.TransportMorph
 import com.svartifoss.snfell.common.scene.AppSceneFonts
 import com.svartifoss.snfell.common.scene.Scene
 import com.svartifoss.snfell.common.scene.SceneClock
 import com.svartifoss.snfell.common.scene.SceneColors
 import com.svartifoss.snfell.common.scene.SceneCover
 import com.svartifoss.snfell.common.scene.SceneFonts
+import com.svartifoss.snfell.common.scene.SceneIcon
 import com.svartifoss.snfell.common.scene.SceneMath
 import com.svartifoss.snfell.common.scene.SceneMoment
 import com.svartifoss.snfell.common.scene.ScenePen
@@ -22,7 +30,7 @@ import com.svartifoss.snfell.view.settings.WatchFontCatalog
  * What the miniature needs to draw a scene, which is a layout both apps draw with the same code.
  * [redraw] is called when the pictures of a song are ready.
  */
-internal class ScenePreview(context: Context, redraw: () -> Unit) {
+internal class ScenePreview(private val context: Context, redraw: () -> Unit) {
     val fonts: SceneFonts = fontsOf(context)
 
     /** The frame being drawn. The preview fills it in. */
@@ -58,6 +66,32 @@ internal class ScenePreview(context: Context, redraw: () -> Unit) {
         next?.bitmap === bitmap -> next
         else -> SceneCover(bitmap).also { next = it }
     }
+
+    private var marks: TransportMorph? = null
+    private var marked: Pair<TransportGlyph, TransportGlyph>? = null
+
+    /** The user's play mark on its way to their pause mark. */
+    fun marksOf(play: TransportGlyph, pause: TransportGlyph): TransportMorph {
+        val chosen = play to pause
+        return marks?.takeIf { marked == chosen }
+                ?: TransportMorph(play, pause).also { marks = it; marked = chosen }
+    }
+
+    private val icons = arrayOfNulls<SceneIcon>(ScreenQuadrant.QUADRANT_NAMES.size)
+
+    /** The icon the user has on a touch [zone]. */
+    fun iconOf(zone: Int, picture: Bitmap, tinted: Boolean): SceneIcon =
+            icons[zone]?.takeIf { it.picture === picture && it.tinted == tinted }
+                    ?: SceneIcon(picture, tinted).also { icons[zone] = it }
+
+    private val samples = SparseArray<SceneIcon>()
+
+    /** An icon of our own, for a zone nothing is known about. */
+    fun sampleIcon(@DrawableRes drawable: Int): SceneIcon? = samples[drawable]
+            ?: AppCompatResources.getDrawable(context, drawable)
+                    ?.toBitmap(SAMPLE_ICON_PX, SAMPLE_ICON_PX)
+                    ?.let { SceneIcon(it, tinted = true) }
+                    ?.also { samples.put(drawable, it) }
 
     fun colorsOf(main: Int, second: Int, third: Int): SceneColors {
         val colors = SceneColors(main, second, third)
@@ -101,6 +135,7 @@ internal class ScenePreview(context: Context, redraw: () -> Unit) {
             }
 
     companion object {
+        private const val SAMPLE_ICON_PX = 72
         private var shared: SceneFonts? = null
 
         /** One set of them for all the previews, since each family takes memory. */

@@ -16,4 +16,7 @@
     <string name="scene_cassette">Cassette</string>
     <string name="scene_acoustic">Acoustic</string>
     <string name="scene_tuner">Tuner</string>
+    <string name="scene_transit">Transit</string>
+    <string name="scene_wheel">Wheel</string>
+    <string name="scene_bento">Bento</string>
 </resources>

@@ -14,6 +14,15 @@ object SceneMath {
     const val CENTER = SIZE / 2f
     const val RADIUS = SIZE / 2f
 
+    /**
+     * The smallest text a scene may write by itself: 10 sp on the smallest watch, which is 192 dp
+     * wide. The ordinary lines know their screen and have a floor of their own.
+     */
+    const val LEAST_TEXT = 11.75f
+
+    /** The same for a title, 12 sp. */
+    const val LEAST_TITLE = 14.1f
+
     fun lerp(from: Float, to: Float, amount: Float): Float = from + (to - from) * amount
 
     /** 0 below [from], 1 above [to] and an eased step between them. */
