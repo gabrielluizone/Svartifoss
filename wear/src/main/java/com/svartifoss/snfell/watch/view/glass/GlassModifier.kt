@@ -60,8 +60,7 @@ internal fun Modifier.glass(
             canvas.scale(density, density)
             sheets.forEachIndexed { i, order ->
                 panes[i].prepare(order, behind)
-                if (own == null) panes[i].draw(canvas)
-                else panes[i].draw(canvas, edge = own.edge, line = own.line)
+                panes[i].draw(canvas, edge = own?.edge, line = own?.line)
             }
             canvas.restore()
         }

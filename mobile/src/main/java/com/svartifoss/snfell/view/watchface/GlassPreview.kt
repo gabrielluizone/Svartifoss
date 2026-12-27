@@ -13,7 +13,7 @@ import java.util.EnumMap
 /**
  * The controls of glass on the miniature, drawn with the code that draws them on the watch.
  *
- * It keeps what it has worked out from one frame to the next, so glass that rests costs three small
+ * It keeps what it has worked out from one frame to the next, so glass that rests costs a few small
  * shapes. A miniature without any glass never makes one of these.
  */
 internal class GlassPreview {
@@ -48,8 +48,7 @@ internal class GlassPreview {
         canvas.scale(scale, scale)
         canvas.translate(order.place.x, order.place.y)
         canvas.rotate(order.place.degrees)
-        if (edge != null && line != null) pane.draw(canvas, edge = edge, line = line)
-        else pane.draw(canvas)
+        pane.draw(canvas, edge = edge, line = line)
         canvas.restore()
     }
 }

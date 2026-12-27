@@ -14,7 +14,7 @@ import kotlin.math.roundToInt
 /**
  * A sheet of glass on a canvas, for the watch and for the phone's picture of it alike. It works its
  * pictures out again only when the order or the picture behind it is another one, so drawing it a
- * second time costs three small shapes.
+ * second time costs a few small shapes.
  *
  * As long as nobody knows what lies behind it, the glass is one plain colour.
  *
@@ -26,8 +26,8 @@ class GlassPane {
     private var order: GlassOrder? = null
     private var behind: GlassBehind? = null
 
-    private val outline = Path()
-    private val rim = Path()
+    private val edges = Paths()
+    private val lines = Paths()
     private val bodyPaint = Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG)
     private val rimPaint = Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG).apply {
         style = Paint.Style.STROKE
@@ -63,6 +63,26 @@ class GlassPane {
         }
     }
 
+    /** A path for each piece. A graphics chip draws a rounded rectangle fast and with a smooth edge,
+     *  and some of them draw several in one path with a rough one. */
+    private class Paths {
+        private val all = ArrayList<Path>()
+        private var used = 0
+
+        fun clear() {
+            used = 0
+        }
+
+        fun next(): Path {
+            if (used == all.size) all += Path()
+            return all[used++].apply { rewind() }
+        }
+
+        fun draw(canvas: Canvas, paint: Paint) {
+            for (i in 0 until used) canvas.drawPath(all[i], paint)
+        }
+    }
+
     fun prepare(order: GlassOrder, behind: GlassBehind?) {
         if (order == this.order && behind === this.behind) return
         this.order = order
@@ -76,18 +96,18 @@ class GlassPane {
         rimPaint.shader = shaderOf(sheet.light.fill(baker.light, baker.width, baker.height))
         sheet.shadow.fill(baker.shadow, baker.shadowWidth, baker.shadowHeight)
 
-        outline.rewind()
-        rim.rewind()
+        edges.clear()
+        lines.clear()
         val half = GlassRecipe.RIM_WIDTH / 2f
         val shapes = order.cut.shapes
         if (shapes != null) {
             shapes.forEach {
-                add(outline, it, 0f)
-                add(rim, it, half)
+                add(edges.next(), it, 0f)
+                add(lines.next(), it, half)
             }
         } else {
-            follow(outline, 0f)
-            follow(rim, -half)
+            follow(edges.next(), 0f)
+            follow(lines.next(), -half)
         }
     }
 
@@ -95,12 +115,12 @@ class GlassPane {
      * Draws what [prepare] made. A caller whose glass has another outline than its cut, as a cookie
      * that turns has, gives both paths itself: the edge, and the line of light just inside it.
      */
-    fun draw(canvas: Canvas, alpha: Float = 1f, edge: Path = outline, line: Path = rim) {
+    fun draw(canvas: Canvas, alpha: Float = 1f, edge: Path? = null, line: Path? = null) {
         val order = order ?: return
         val strength = (alpha * 255f).roundToInt().coerceIn(0, 255)
         if (strength == 0) return
         if (behind == null) {
-            drawPlain(canvas, order, strength, edge.takeIf { it !== outline })
+            drawPlain(canvas, order, strength, edge)
             return
         }
         val shadow = sheets[current].shadow.bitmap ?: return
@@ -111,8 +131,8 @@ class GlassPane {
         to.set(baker.shadowLeft.toFloat(), baker.shadowTop.toFloat(),
                 baker.shadowLeft + 2f * baker.shadowWidth, baker.shadowTop + 2f * baker.shadowHeight)
         canvas.drawBitmap(shadow, from, to, shadowPaint)
-        canvas.drawPath(edge, bodyPaint)
-        canvas.drawPath(line, rimPaint)
+        if (edge == null) edges.draw(canvas, bodyPaint) else canvas.drawPath(edge, bodyPaint)
+        if (line == null) lines.draw(canvas, rimPaint) else canvas.drawPath(line, rimPaint)
     }
 
     private fun drawPlain(canvas: Canvas, order: GlassOrder, strength: Int, edge: Path?) {
