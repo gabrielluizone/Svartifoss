@@ -240,6 +240,11 @@ class MusicService : LifecycleService(), MessageClient.OnMessageReceivedListener
 
         /** Smallest side a cover read from a content URI is decoded at - see [loadBitmapFromUri]. */
         private const val URI_ART_MIN_DECODE_PX = 512
+
+        /** The pauses between two tries for the larger copy of a playing cover, see [RetryPause]. */
+        private const val REMOTE_ART_FIRST_RETRY_MS = 1_000L
+        private const val REMOTE_ART_LONGEST_RETRY_MS = 60_000L
+
         private const val MAX_TRACK_HISTORY_SIZE = 20
 
         /** How many tracks the Recently played Tile is given, and how long after a track change. */
@@ -3245,6 +3250,8 @@ class MusicService : LifecycleService(), MessageClient.OnMessageReceivedListener
                 size > 2
     }
     private var remotePlayerArtInFlight: String? = null
+    private val remotePlayerArtRetry =
+            RetryPause(REMOTE_ART_FIRST_RETRY_MS, REMOTE_ART_LONGEST_RETRY_MS)
 
     /** Last line [reportQuickActionSource] emitted. */
     private var lastQuickActionSourceReport: String? = null
@@ -3293,7 +3300,8 @@ class MusicService : LifecycleService(), MessageClient.OnMessageReceivedListener
      * Never blocks the state build: a miss returns what we already have and downloads in the
      * background, then [scheduleStateRefresh] rebuilds the state so the next pass finds the cache
      * warm. That matters because this runs on every state tick, roughly once a second while a track
-     * plays. `remotePlayerArtInFlight` keeps those ticks from starting the same download repeatedly.
+     * plays. `remotePlayerArtInFlight` keeps those ticks from starting the same download repeatedly,
+     * and [remotePlayerArtRetry] spaces out the tries for one that keeps failing.
      *
      * **This is a network path**, gated on the same `queue_remote_artwork` preference (and disk
      * cache) as the queue's covers - keep `docs/privacy-policy.md` and the Data Safety draft in step
@@ -3346,7 +3354,8 @@ class MusicService : LifecycleService(), MessageClient.OnMessageReceivedListener
             }
         }
 
-        if (remotePlayerArtInFlight != uriString) {
+        if (remotePlayerArtInFlight != uriString &&
+                remotePlayerArtRetry.mayTry(uriString, android.os.SystemClock.elapsedRealtime())) {
             remotePlayerArtInFlight = uriString
             reportArtUpgrade("have $have, watch wants ${wanted}px - fetching $uriString")
             lifecycleScope.launch {
