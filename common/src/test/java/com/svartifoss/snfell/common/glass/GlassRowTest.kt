@@ -60,17 +60,36 @@ class GlassRowTest {
     }
 
     @Test
-    fun theOutlineIsOneLoopWhileTheyHangTogetherAndThreeOnceTheyHaveParted() {
+    fun theyAreOnePieceOfGlassWhileTheyHangTogetherAndThreeOnceTheyHaveParted() {
         val baker = GlassBaker()
-        val contour = GlassContour()
+        val cutter = GlassCutter()
         val tints = GlassRowTints(GlassTone.BOTH, 0xFF8855CC.toInt())
-        fun loops(open: Float): Int {
+        fun pieces(open: Float): Int {
             baker.bake(GlassOrder(GlassStyle.CLEAR, cut(open), tints.at(open)), GlassBehind.plain(0))
-            contour.trace(baker.field, baker.width, baker.height, 0f, baker.left, baker.top)
-            return contour.loops.size
+            cutter.cut(baker)
+            val width = 2 * baker.width
+            val glass = BooleanArray(2 * baker.height * width) {
+                val inner = cutter.inner[it / width / 2 * baker.width + it % width / 2]
+                cutter.edge[it] ushr 24 > 127 || inner != 0
+            }
+            var found = 0
+            val waiting = ArrayDeque<Int>()
+            for (start in glass.indices) {
+                if (!glass[start]) continue
+                found++
+                waiting += start
+                while (waiting.isNotEmpty()) {
+                    val at = waiting.removeLast()
+                    if (!glass[at]) continue
+                    glass[at] = false
+                    // Nothing of the glass lies at the border of the picture.
+                    for (next in listOf(at - 1, at + 1, at - width, at + width)) if (glass[next]) waiting += next
+                }
+            }
+            return found
         }
-        for (open in listOf(.05f, .3f, .6f)) assertEquals("$open", 1, loops(open))
-        assertEquals(3, loops(.99f))
+        for (open in listOf(.05f, .3f, .6f)) assertEquals("$open", 1, pieces(open))
+        assertEquals(3, pieces(.99f))
     }
 
     /** Every row that Glance and KitKat can have, on every size of screen there is. */

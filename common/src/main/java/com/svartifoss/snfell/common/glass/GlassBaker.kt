@@ -34,7 +34,7 @@ data class GlassOrder(
  * further inwards it shows the picture from. That needs nothing but the distance to the edge, so it
  * works on every version of Android, on both apps and in a plain test, where a shader on the
  * graphics chip would need Android 13. What has to be sharp, the outline and the line of light, is
- * drawn over these pictures as a path.
+ * drawn over these pictures as a path, or worked out by [GlassCutter] while the glass parts.
  *
  * One baker is used again and again, so a frame of an animation allocates almost nothing.
  */
@@ -56,7 +56,7 @@ class GlassBaker {
     var light = IntArray(0)
         private set
 
-    /** The distance to the edge at every pixel, for finding the edge while the glass parts. */
+    /** The distance to the edge at every pixel, for [GlassCutter] while the glass parts. */
     internal var field = FloatArray(0)
         private set
 

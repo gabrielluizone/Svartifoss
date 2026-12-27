@@ -22,7 +22,7 @@ import kotlin.math.roundToInt
  */
 class GlassPane {
     private val baker = GlassBaker()
-    private val contour = GlassContour()
+    private val cutter = GlassCutter()
     private var order: GlassOrder? = null
     private var behind: GlassBehind? = null
 
@@ -33,7 +33,7 @@ class GlassPane {
         style = Paint.Style.STROKE
         strokeWidth = GlassRecipe.RIM_WIDTH
     }
-    private val shadowPaint = Paint(Paint.FILTER_BITMAP_FLAG)
+    private val picturePaint = Paint(Paint.FILTER_BITMAP_FLAG)
     private val plainPaint = Paint(Paint.ANTI_ALIAS_FLAG)
     private val piecePath = Path()
     private val matrix = Matrix()
@@ -46,7 +46,9 @@ class GlassPane {
 
     private class Sheet {
         val body = Picture()
-        val light = Picture()
+
+        /** The light along the edge or, while the glass parts, all of its edge. */
+        val rim = Picture()
         val shadow = Picture()
     }
 
@@ -91,23 +93,22 @@ class GlassPane {
         baker.bake(order, behind)
         current = (current + 1) % sheets.size
         val sheet = sheets[current]
+        sheet.shadow.fill(baker.shadow, baker.shadowWidth, baker.shadowHeight)
+        val shapes = order.cut.shapes
+        if (shapes == null) {
+            cutter.cut(baker)
+            sheet.body.fill(cutter.inner, baker.width, baker.height)
+            sheet.rim.fill(cutter.edge, 2 * baker.width, 2 * baker.height)
+            return
+        }
         matrix.setTranslate(baker.left.toFloat(), baker.top.toFloat())
         bodyPaint.shader = shaderOf(sheet.body.fill(baker.body, baker.width, baker.height))
-        rimPaint.shader = shaderOf(sheet.light.fill(baker.light, baker.width, baker.height))
-        sheet.shadow.fill(baker.shadow, baker.shadowWidth, baker.shadowHeight)
-
+        rimPaint.shader = shaderOf(sheet.rim.fill(baker.light, baker.width, baker.height))
         edges.clear()
         lines.clear()
-        val half = GlassRecipe.RIM_WIDTH / 2f
-        val shapes = order.cut.shapes
-        if (shapes != null) {
-            shapes.forEach {
-                add(edges.next(), it, 0f)
-                add(lines.next(), it, half)
-            }
-        } else {
-            follow(edges.next(), 0f)
-            follow(lines.next(), -half)
+        shapes.forEach {
+            add(edges.next(), it, 0f)
+            add(lines.next(), it, GlassRecipe.RIM_WIDTH / 2f)
         }
     }
 
@@ -123,16 +124,26 @@ class GlassPane {
             drawPlain(canvas, order, strength, edge)
             return
         }
-        val shadow = sheets[current].shadow.bitmap ?: return
-        shadowPaint.alpha = strength
+        val sheet = sheets[current]
+        picturePaint.alpha = strength
+        lay(canvas, sheet.shadow, baker.shadowLeft, baker.shadowTop, baker.shadowWidth, baker.shadowHeight, 2f)
+        if (order.cut.shapes == null && edge == null) {
+            lay(canvas, sheet.body, baker.left, baker.top, baker.width, baker.height, 1f)
+            lay(canvas, sheet.rim, baker.left, baker.top, 2 * baker.width, 2 * baker.height, .5f)
+            return
+        }
         bodyPaint.alpha = strength
         rimPaint.alpha = strength
-        from.set(0, 0, baker.shadowWidth, baker.shadowHeight)
-        to.set(baker.shadowLeft.toFloat(), baker.shadowTop.toFloat(),
-                baker.shadowLeft + 2f * baker.shadowWidth, baker.shadowTop + 2f * baker.shadowHeight)
-        canvas.drawBitmap(shadow, from, to, shadowPaint)
         if (edge == null) edges.draw(canvas, bodyPaint) else canvas.drawPath(edge, bodyPaint)
         if (line == null) lines.draw(canvas, rimPaint) else canvas.drawPath(line, rimPaint)
+    }
+
+    /** Draws a picture with [dp] for each of its pixels. Its outermost ones have nothing to show, and
+     *  are left out because the bitmap may still hold something older just past them. */
+    private fun lay(canvas: Canvas, picture: Picture, left: Int, top: Int, width: Int, height: Int, dp: Float) {
+        from.set(1, 1, width - 1, height - 1)
+        to.set(left + dp, top + dp, left + (width - 1) * dp, top + (height - 1) * dp)
+        canvas.drawBitmap(picture.bitmap ?: return, from, to, picturePaint)
     }
 
     private fun drawPlain(canvas: Canvas, order: GlassOrder, strength: Int, edge: Path?) {
@@ -158,20 +169,6 @@ class GlassPane {
         fun corner(radius: Float) = (minOf(radius, most) - inset).coerceAtLeast(0f)
         val corners = floatArrayOf(shape.topLeft, shape.topRight, shape.bottomRight, shape.bottomLeft)
         path.addRoundRect(to, FloatArray(8) { corner(corners[it / 2]) }, Path.Direction.CW)
-    }
-
-    private fun follow(path: Path, level: Float) {
-        contour.trace(baker.field, baker.width, baker.height, level, baker.left, baker.top)
-        var at = 0
-        contour.loops.forEach { numbers ->
-            for (i in at until at + numbers step 2) {
-                val x = contour.points[i]
-                val y = contour.points[i + 1]
-                if (i == at) path.moveTo(x, y) else path.lineTo(x, y)
-            }
-            path.close()
-            at += numbers
-        }
     }
 
     companion object {
