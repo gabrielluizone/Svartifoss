@@ -8,6 +8,7 @@ import android.graphics.BitmapFactory
 import android.graphics.Canvas
 import android.os.Handler
 import android.os.Looper
+import android.os.SystemClock
 import android.view.ContextThemeWrapper
 import android.view.View
 import com.svartifoss.snfell.R
@@ -70,6 +71,7 @@ class SceneSheetReceiver : BroadcastReceiver() {
             }
             val cell = cells.next()
             val state = cell.state
+            val started = SystemClock.elapsedRealtime()
             preview.setNowPlaying(covers[cell.row % covers.size].takeIf { state.cover }, state.title, state.artist)
             preview.setPlayback(state.playing, (state.heard * LENGTH_MS).toLong(), LENGTH_MS)
             val shown = if (state.alwaysOn) MiscPreferences.WEAR_AOD_STYLE.key to "follow"
@@ -85,6 +87,7 @@ class SceneSheetReceiver : BroadcastReceiver() {
             canvas.translate(cell.column * size.toFloat(), cell.row * size.toFloat())
             preview.draw(canvas)
             canvas.restore()
+            Timber.d("Scene sheet: %s %d in %d ms", cell.layout, cell.column, SystemClock.elapsedRealtime() - started)
             handler.post(::next)
         }
         handler.post(::next)
