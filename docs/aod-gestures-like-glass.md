@@ -41,6 +41,16 @@ Measured on a TicWatch Pro 5 with its screen off, all cores at 1.7 GHz, and on t
 
 The watch shows 60 frames a second, so each has 16.7 ms, and Glance's parting takes a little under half of that for about half a second. The last line leaves out what the graphics chip does with the finished pictures. The very first sheet takes 141 ms on the watch because its code is not translated yet, so the watch makes one in the background before it is needed. Not measured: the battery. What a whole frame takes in ordinary use is written down by the watch's debug build, apart for each layout and button style (`FrameTimes`).
 
+Those notes showed what the table above does not: on the owner's watch 82% of the frames of Glance with clear glass came late, against 26% to 31% on layouts without it. The glass cut the cover along a path for every button, and a path is worked out again each time it is drawn. Since 2026-12-27 `GlassCutter` cuts each button out as a picture of its own and the graphics chip only has to put pictures down. Whole frames of Glance's row while it parts, on the same watch with its screen off, in milliseconds (median, and the slowest tenth):
+
+| What | Before | After |
+| --- | --- | --- |
+| Work of the app | 9.1 | 9.6 at first, 6.4 warm |
+| Work of the graphics chip | 8.4 | 6.8 |
+| The whole frame | 17.7 (30.7) | 16.0 (20.3) |
+
+That is just inside the 16.7 ms of a frame. How often frames come late in ordinary use has not been measured again yet. The next step, if they still do: draw each button as one finished picture, made away from the main thread. In two rounds at rest, a whole frame took 9.4 and 7.8 ms with paths, 8.2 and 5.8 ms with the pictures of today, and 4.6 and 5.4 ms with one picture a button.
+
 ## Found
 
 - Android 14 and newer hand the waking touch to the app (`PhoneWindowManager`); Android 13 swallows it.
