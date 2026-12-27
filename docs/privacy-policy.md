@@ -44,7 +44,7 @@ album art, playback position, shuffle/repeat state).
 From the notifications of media players, and from no others, it also reads:
 
 - **the cover, with the title and the artist shown beside it**, for players that put their cover only there. The title and the artist are compared with the track that is playing, so that one song never shows the cover of another;
-- **the labels and icons of the player's buttons**, so that the watch and the queue window can show the same controls. The action behind each button stays on the phone and runs only when you tap that button;
+- **the labels and icons of the player's buttons**, so that the watch and the queue window can show the same controls. Your phone and your watch keep these icons in their cache, so that the buttons look right as soon as you open the watch app. They are in no backup, and clearing the app's cache removes them. The action behind each button stays on the phone and runs only when you tap that button;
 - **the app's small icon**, which the phone keeps so that your lists and shortcuts can show it.
 
 The covers, labels and icons are sent only to your paired watch.
