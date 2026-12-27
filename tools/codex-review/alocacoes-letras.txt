@@ -1,0 +1,2 @@
+300 rows, timed=true, median bytes in 15 runs, parseSynced=399016, hasTimedLine=608
+300 rows, timed=false, median bytes in 15 runs, parseSynced=15240, hasTimedLine=14728

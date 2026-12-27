@@ -1,0 +1,777 @@
+Tempo da faixa: volta à regra anterior. Só para leitura, não reaplique.
+Base: 653abdfa com as quatro rodadas do Codex e a revisão do Claude, às 11h30 de 27/12/2026.
+
+diff --git a/common/src/main/java/com/svartifoss/snfell/common/WatchTypography.kt b/common/src/main/java/com/svartifoss/snfell/common/WatchTypography.kt
+index e3ce54e2..5735f1c2 100644
+--- a/common/src/main/java/com/svartifoss/snfell/common/WatchTypography.kt
++++ b/common/src/main/java/com/svartifoss/snfell/common/WatchTypography.kt
+@@ -144,14 +144,18 @@ object WatchTypography {
+     /** [MiscPreferences.WEAR_TRACK_TIME_FONT] value meaning "keep this face's authored readout". */
+     const val TRACK_TIME_FONT_FOLLOW: String = "follow"
+ 
+-    /** A selected time family wins. Plain readouts follow the theme. A layout that supplies
+-     *  its own family can omit [globalFontKey] to get null when its design should be used. */
+-    fun trackTimeFontKey(trackTimePreference: String?, globalFontKey: String? = null): String? =
+-            fontOverrideKey(trackTimePreference, TRACK_TIME_FONT_FOLLOW, globalFontKey)
+-
+-    /** Inherited Flex uses the theme's axes with the readout's own weight and slant. */
+-    fun trackTimeAxes(preference: String?, global: FlexAxes, trackTime: FlexAxes): FlexAxes =
+-            if (isFlexFont(preference)) trackTime else global
++    /**
++     * Resolves the playback-time font override.
++     *
++     * Unlike the title, artist and clock, the elapsed/total readout was intentionally authored
++     * with a different family by some faces. Its identity choice therefore returns null instead
++     * of [trackFontKey]: renderers retain their own designed typeface until the user explicitly
++     * selects one. A blank imported value gets the same safe behavior.
++     */
++    fun trackTimeFontKey(trackTimePreference: String?): String? =
++            trackTimePreference?.takeUnless {
++                it.isBlank() || it == TRACK_TIME_FONT_FOLLOW
++            }
+ 
+     /**
+      * The four Google Sans Flex axes that are *not* already covered by the per-element
+diff --git a/common/src/test/java/com/svartifoss/snfell/common/WatchTypographyTest.kt b/common/src/test/java/com/svartifoss/snfell/common/WatchTypographyTest.kt
+index d61a92e0..a8455d00 100644
+--- a/common/src/test/java/com/svartifoss/snfell/common/WatchTypographyTest.kt
++++ b/common/src/test/java/com/svartifoss/snfell/common/WatchTypographyTest.kt
+@@ -367,15 +367,6 @@ class WatchTypographyTest {
+                 WatchTypography.trackTimeFontKey("google_sans_flex"))
+     }
+ 
+-    @Test
+-    fun `plain track time inherits the theme unless explicitly overridden`() {
+-        for (choice in listOf(null, "", " ", "follow")) {
+-            assertEquals("inter", WatchTypography.trackTimeFontKey(choice, "inter"))
+-        }
+-        assertEquals("google_sans", WatchTypography.trackTimeFontKey("google_sans", "inter"))
+-        assertEquals("oswald", WatchTypography.trackTimeFontKey("oswald", "google_sans"))
+-    }
+-
+     private class MapPreferences(values: Map<String, Any>) : SharedPreferences {
+         private val data = values.toMap()
+ 
+diff --git a/mobile/src/main/java/com/svartifoss/snfell/view/watchface/WatchPreviewView.kt b/mobile/src/main/java/com/svartifoss/snfell/view/watchface/WatchPreviewView.kt
+index ec5a1772..911329bd 100644
+--- a/mobile/src/main/java/com/svartifoss/snfell/view/watchface/WatchPreviewView.kt
++++ b/mobile/src/main/java/com/svartifoss/snfell/view/watchface/WatchPreviewView.kt
+@@ -844,6 +844,21 @@ class WatchPreviewView @JvmOverloads constructor(
+         // [resetTrackTextPaint], and onDraw clears it once per frame so a caller that forgets the
+         // reset can never carry a shadow into the next frame's unrelated text.
+         applyTrackTextShadow(if (title) titleShadowSpec else artistShadowSpec)
++        return trackTextTypeface(title, bold, spec)
++    }
++
++    /**
++     * The title's or the artist's family on its own, for the track time of the faces that were drawn
++     * with it. The watch hands the time that family and nothing else, so the weight, the slant, the
++     * spacing and the shadow picked for the line stay with the line. In Google Sans Flex the weight
++     * is part of the font, on both sides.
++     */
++    private fun trackTextFamily(title: Boolean): Typeface? =
++            trackTextTypeface(title, bold = false, spec = WatchTypography.IDENTITY_TEXT)
++
++    private fun trackTextTypeface(
++            title: Boolean, bold: Boolean, spec: WatchTypography.TextSpec
++    ): Typeface? {
+         if (SpecialEliteKeywordPolicy.matches(
+                 displayTitle(),
+                 if (isPlayingShown()) displayArtist() else "")) {
+@@ -858,7 +873,7 @@ class WatchPreviewView @JvmOverloads constructor(
+                 !title && wearArtistFontKey == WatchTypography.FLEX_FONT_KEY -> artistFlexAxesSpec
+                 else -> flexAxesSpec
+             }
+-            return flexPreviewTypeface(spec, axes)
++            return flexPreviewTypeface(if (title) titleTypographySpec else artistTypographySpec, axes)
+         }
+         val base = trackTextFontBase(title) ?: return styledPreviewTypeface(
+                 if (bold) fontBold else fontRegular, bold, spec)
+@@ -11529,7 +11544,7 @@ class WatchPreviewView @JvmOverloads constructor(
+         var timeLineH = 0f
+         var timeAscent = 0f
+         if (timeVisible) {
+-            textPaint.typeface = trackTimeTypeface()
++            textPaint.typeface = trackTimeTypeface(fontRegular)
+             textPaint.letterSpacing = trackTimeTypographySpec.trackingEm
+             textPaint.textSize = timeSize
+             val metrics = textPaint.fontMetrics
+@@ -11674,7 +11689,8 @@ class WatchPreviewView @JvmOverloads constructor(
+                     cx,
+                     areaTop + areaHeight + timeGap - timeAscent,
+                     dp(CLASSIC_TRACK_TIME_SP),
+-                    Color.WHITE)
++                    Color.WHITE,
++                    fontRegular)
+         }
+ 
+         drawBottomChrome(canvas, cx, geometry.cy, geometry.radius, dp, "matejdro")
+@@ -11875,7 +11891,7 @@ class WatchPreviewView @JvmOverloads constructor(
+         val titleH = plan.lines.size * titleLineH
+ 
+         val timeVisible = trackTimeVisible()
+-        textPaint.typeface = trackTimeTypeface()
++        textPaint.typeface = trackTimeTypeface(fontRegular)
+         textPaint.letterSpacing = trackTimeTypographySpec.trackingEm
+         val timeSize = trackTimeTypographySpec.scaled(dp(CLASSIC_TRACK_TIME_SP))
+         textPaint.textSize = timeSize
+@@ -12029,6 +12045,7 @@ class WatchPreviewView @JvmOverloads constructor(
+                     y - timeFm.ascent,
+                     dp(CLASSIC_TRACK_TIME_SP),
+                     Color.WHITE,
++                    fontRegular,
+                     align = timeBand.align)
+         }
+     }
+@@ -12090,18 +12107,30 @@ class WatchPreviewView @JvmOverloads constructor(
+         return WatchFontCatalog.typefaceFor(context, key) ?: fontRegular
+     }
+ 
+-    /** As on the watch, plain readouts follow the theme and a dedicated time font wins. */
+-    private fun trackTimeTypeface(designed: Typeface? = null): Typeface? {
+-        val key = WatchTypography.trackTimeFontKey(wearTrackTimeFontKey,
+-                if (designed == null) wearFontKey else null)
+-        if (key == null && trackTimeTypographySpec.isIdentity) return designed
++    /**
++     * Typeface for an elapsed/total readout. The `follow` default preserves the caller's authored
++     * face typeface, while an explicit choice applies the track-time weight/slant and gives Flex
++     * its own variable-font instance just as the watch does. A scene was drawn with its time in
++     * the theme's font, so there that is what the default follows.
++     */
++    private fun trackTimeTypeface(
++            fallback: Typeface?,
++            bold: Boolean = false
++    ): Typeface? {
++        val chosen = WatchTypography.trackTimeFontKey(wearTrackTimeFontKey)
++        val key = chosen ?: wearFontKey.takeIf { sceneLine != null }
++        if (key == null && trackTimeTypographySpec.isIdentity) return fallback
+         if (key != null) sceneTypeface(key, trackTimeTypographySpec, says = ::timeText)?.let { return it }
+         if (WatchTypography.isFlexFont(key)) {
+             return flexPreviewTypeface(trackTimeTypographySpec,
+-                    WatchTypography.trackTimeAxes(wearTrackTimeFontKey, flexAxesSpec, trackTimeFlexAxesSpec))
++                    if (chosen == null) flexAxesSpec else trackTimeFlexAxesSpec)
++        }
++        val base = if (key == null) {
++            fallback
++        } else {
++            WatchFontCatalog.typefaceFor(context, key) ?: fallback
+         }
+-        val base = if (key == null) designed else WatchFontCatalog.typefaceFor(context, key) ?: fontRegular
+-        return styledPreviewTypeface(base, bold = false, spec = trackTimeTypographySpec)
++        return styledPreviewTypeface(base, bold, trackTimeTypographySpec)
+     }
+ 
+     /** What a time readout's y names: its baseline, or the middle or the end of its line box, which
+@@ -12116,7 +12145,8 @@ class WatchPreviewView @JvmOverloads constructor(
+             y: Float,
+             designedTextSize: Float,
+             designedColor: Int,
+-            fallback: Typeface? = null,
++            fallback: Typeface? = fontRegular,
++            bold: Boolean = false,
+             /**
+              * Resolved by the caller through `blockLine` where the block can be moved.
+              *
+@@ -12131,7 +12161,9 @@ class WatchPreviewView @JvmOverloads constructor(
+             /** The spacing the face set the time in, in em. It gives way to the user's own. */
+             designedTracking: Float = 0f
+     ) {
+-        textPaint.typeface = trackTimeTypeface(fallback)
++        textPaint.typeface = trackTimeTypeface(fallback, bold)
++        // The time has no shadow on the watch, and the line drawn before it can leave one here.
++        textPaint.clearShadowLayer()
+         textPaint.textSize = trackTimeTypographySpec.scaled(designedTextSize)
+         textPaint.color = ColorUtils.setAlphaComponent(
+                 designedColor,
+@@ -12406,7 +12438,7 @@ class WatchPreviewView @JvmOverloads constructor(
+                 canvas, timeText(), geometry.cx,
+                 geometry.cy + dp(TitleBand.transportTimeOffsetDp(
+                         geometry.radius * 2f / dp(1f), chromeTop)),
+-                dp(FaceGeometry.CuratedText.TRANSPORT_TIME_SP), 0xB3FFFFFF.toInt(),
++                dp(FaceGeometry.CuratedText.TRANSPORT_TIME_SP), 0xB3FFFFFF.toInt(), fontRegular,
+                 align = Paint.Align.CENTER, anchor = TimeAnchor.CENTER)
+     }
+ 
+@@ -12423,7 +12455,7 @@ class WatchPreviewView @JvmOverloads constructor(
+         drawTrackTimeText(
+                 canvas, timeText(), geometry.cx,
+                 geometry.cy + diameter * curatedFooterOffset(designed, chromeTop, diameter, dp),
+-                dp(FaceGeometry.CuratedText.FOOTER_TIME_SP), Color.WHITE,
++                dp(FaceGeometry.CuratedText.FOOTER_TIME_SP), Color.WHITE, fontRegular,
+                 align = Paint.Align.CENTER, anchor = TimeAnchor.CENTER)
+     }
+ 
+@@ -12969,7 +13001,7 @@ class WatchPreviewView @JvmOverloads constructor(
+ 
+     private fun transportTimeWidth(time: String, dp: (Float) -> Float): Float {
+         val restoreFeatures = textPaint.fontFeatureSettings
+-        textPaint.typeface = trackTimeTypeface()
++        textPaint.typeface = trackTimeTypeface(fontRegular, bold = false)
+         textPaint.textSize = dp(trackTimeTypographySpec.scaled(TransportRow.TIME_TEXT_SP))
+         textPaint.letterSpacing = trackTimeTypographySpec.trackingEm
+         textPaint.fontFeatureSettings = "tnum"
+@@ -13193,7 +13225,7 @@ class WatchPreviewView @JvmOverloads constructor(
+             if (marked) {
+                 val clock = line.part == SceneLine.Part.CLOCK
+                 val drawn = spec.scaled(size)
+-                textPaint.typeface = if (clock) clockTypeface(spec) else trackTimeTypeface()
++                textPaint.typeface = if (clock) clockTypeface(spec) else trackTimeTypeface(fontRegular)
+                 textPaint.textSize = drawn
+                 textPaint.letterSpacing = spec.trackingEm
+                 val half = textPaint.measureText(if (clock) previewClockText() else line.text ?: timeText()) / 2f
+@@ -13803,7 +13835,7 @@ class WatchPreviewView @JvmOverloads constructor(
+                     rowTop + rowHeight / 2f - (metrics.ascent + metrics.descent) / 2f,
+                     timeSize,
+                     0x9EFFFFFF.toInt(),
+-                    artistTypeface(bold = false)
++                    trackTextFamily(title = false)
+             )
+             textPaint.textAlign = Paint.Align.LEFT
+         }
+@@ -13930,7 +13962,7 @@ class WatchPreviewView @JvmOverloads constructor(
+         ).coerceAtLeast(dp(CHAT_ACTION_MIN_DIAMETER_DP))
+         val actionCy = cy + radius - screen * CHAT_BOTTOM_PADDING_FRACTION - actionDiameter / 2f
+         val chatTimeVisible = trackTimeVisible()
+-        val chatTimeTypeface = trackTimeTypeface(artistTypeface(bold = false))
++        val chatTimeTypeface = trackTimeTypeface(trackTextFamily(title = false))
+         textPaint.typeface = chatTimeTypeface
+         textPaint.textSize = trackTimeTypographySpec.scaled(dp(CHAT_TIME_SP))
+         val chatTimeLineHeight = textPaint.fontMetrics.descent - textPaint.fontMetrics.ascent
+@@ -14418,7 +14450,7 @@ class WatchPreviewView @JvmOverloads constructor(
+             drawTrackTimeText(
+                     canvas, timeText(), cx,
+                     cy + radius - screen * geo.TIME_BOTTOM_FRACTION, dp(geo.TIME_SP),
+-                    ColorUtils.setAlphaComponent(Color.WHITE, 0x9E), artistTypeface(bold = false),
++                    ColorUtils.setAlphaComponent(Color.WHITE, 0x9E), trackTextFamily(title = false),
+                     anchor = TimeAnchor.BOTTOM, designedTracking = geo.TIME_TRACKING_EM)
+         }
+         // FaceClock, which the watch draws on this face like on every Compose face; the miniature
+@@ -14593,7 +14625,7 @@ class WatchPreviewView @JvmOverloads constructor(
+                 canvas.drawText(ellipsize(row.label, labelRight - left), labelRight,
+                         baselineUnder(y + rowPadding, valueLine), textPaint)
+ 
+-                if (row.playbackPosition) textPaint.typeface = trackTimeTypeface()
++                if (row.playbackPosition) textPaint.typeface = trackTimeTypeface(tableFont)
+                 textPaint.textSize = dp(geo.VALUE_SP)
+                 textPaint.letterSpacing = 0f
+                 textPaint.color = valueColor
+@@ -14821,7 +14853,7 @@ class WatchPreviewView @JvmOverloads constructor(
+                             // hands TrackTimeText - the fallback the playback-time font key
+                             // resolves to while it is `follow`. fontRegular here would show the
+                             // system face on the phone and the chosen one on the wrist.
+-                            titleTypeface(bold = false))
++                            trackTextFamily(title = true))
+                     y -= dp(timeDp)
+                 }
+                 title?.let { plan ->
+@@ -15053,10 +15085,7 @@ class WatchPreviewView @JvmOverloads constructor(
+                 titleAlpha(titleColor))
+ 
+         if (trackTimeVisible()) {
+-            textPaint.typeface = artistTypeface(bold = false)
+             textPaint.textAlign = Paint.Align.CENTER
+-            textPaint.textSize = dp(11f)
+-            textPaint.color = ColorUtils.setAlphaComponent(titleColor, 0x8C)
+             // Follow keeps the designed footer at the foot of the screen, standing on NoteFace's
+             // bottom padding; a moved block takes the readout with it, or the sentence and its
+             // time end up at opposite ends of the face.
+@@ -15067,7 +15096,7 @@ class WatchPreviewView @JvmOverloads constructor(
+             }
+             drawTrackTimeText(
+                     canvas, timeText(), cx, timeY, dp(11f),
+-                    ColorUtils.setAlphaComponent(titleColor, 0x8C), textPaint.typeface,
++                    ColorUtils.setAlphaComponent(titleColor, 0x8C), trackTextFamily(title = false),
+                     anchor = if (movedTime) TimeAnchor.BASELINE else TimeAnchor.BOTTOM)
+         }
+ 
+@@ -15807,7 +15836,7 @@ class WatchPreviewView @JvmOverloads constructor(
+                             y,
+                             dp(IMMERSIVE_TRACK_TIME_SP),
+                             0xA8FFFFFF.toInt(),
+-                            artistTypeface(bold = false)
++                            trackTextFamily(title = false)
+                     )
+                     y -= dp(
+                             IMMERSIVE_TRACK_TIME_TOP_PADDING_DP +
+@@ -15939,7 +15968,7 @@ class WatchPreviewView @JvmOverloads constructor(
+                     // the mini-button row or the Up Next pill (mirrors the watch's TrackFooter).
+                     drawTrackTimeText(
+                             canvas, timeText(), cx, cy + screenDiameter * posterTime,
+-                            dp(FaceGeometry.CuratedText.CAPTION_SP), 0xC2FFFFFF.toInt(), artistTypeface(bold = false),
++                            dp(FaceGeometry.CuratedText.CAPTION_SP), 0xC2FFFFFF.toInt(), trackTextFamily(title = false),
+                             anchor = TimeAnchor.CENTER,
+                             designedTracking = FaceGeometry.CuratedText.POSTER_TIME_TRACKING_EM)
+                 }
+@@ -15999,7 +16028,7 @@ class WatchPreviewView @JvmOverloads constructor(
+                     // the chrome in the bottom band (mirrors the watch's TrackFooter for Studio).
+                     drawTrackTimeText(
+                             canvas, timeText(), cx, cy + screenDiameter * studioTime,
+-                            dp(FaceGeometry.CuratedText.CAPTION_SP), 0x9EFFFFFF.toInt(), artistTypeface(bold = false),
++                            dp(FaceGeometry.CuratedText.CAPTION_SP), 0x9EFFFFFF.toInt(), trackTextFamily(title = false),
+                             anchor = TimeAnchor.CENTER,
+                             designedTracking = FaceGeometry.CuratedText.STUDIO_TIME_TRACKING_EM)
+                 }
+diff --git a/wear/src/main/java/com/svartifoss/snfell/watch/view/face/CuratedPlayerFaces.kt b/wear/src/main/java/com/svartifoss/snfell/watch/view/face/CuratedPlayerFaces.kt
+index 93a695d3..885cc297 100644
+--- a/wear/src/main/java/com/svartifoss/snfell/watch/view/face/CuratedPlayerFaces.kt
++++ b/wear/src/main/java/com/svartifoss/snfell/watch/view/face/CuratedPlayerFaces.kt
+@@ -88,6 +88,7 @@ import com.svartifoss.snfell.common.TextBlockPosition
+ import androidx.compose.foundation.layout.heightIn
+ import com.svartifoss.snfell.common.FaceGeometry
+ import com.svartifoss.snfell.R
++import com.svartifoss.snfell.watch.theme.GoogleSansFamily
+ import com.svartifoss.snfell.watch.view.compose.FaceClock
+ import com.svartifoss.snfell.common.R as commonR
+ import kotlin.math.abs
+@@ -1561,7 +1562,7 @@ private fun BoxScope.TrackFooter(
+         fontSize: androidx.compose.ui.unit.TextUnit = FaceGeometry.CuratedText.FOOTER_TIME_SP.sp,
+         color: Color = Color.White,
+         letterSpacing: androidx.compose.ui.unit.TextUnit = androidx.compose.ui.unit.TextUnit.Unspecified,
+-        fontFamily: androidx.compose.ui.text.font.FontFamily? = null
++        fontFamily: androidx.compose.ui.text.font.FontFamily = GoogleSansFamily
+ ) {
+     // Matches Classic's track-time line exactly (text_playback_time in activity_main.xml):
+     // fully opaque white at 13sp, visible whenever there's a position to show - Classic never
+@@ -2176,6 +2177,7 @@ private fun BoxScope.MaterialComposition(
+                 state = state,
+                 color = Color.White.copy(alpha = .70f),
+                 fontSize = FaceGeometry.CuratedText.TRANSPORT_TIME_SP.sp,
++                fontFamily = GoogleSansFamily,
+                 textAlign = TextAlign.Center,
+                 maxLines = 1,
+                 modifier = Modifier
+diff --git a/wear/src/main/java/com/svartifoss/snfell/watch/view/face/ExpressiveFace.kt b/wear/src/main/java/com/svartifoss/snfell/watch/view/face/ExpressiveFace.kt
+index 5e229aba..65701854 100644
+--- a/wear/src/main/java/com/svartifoss/snfell/watch/view/face/ExpressiveFace.kt
++++ b/wear/src/main/java/com/svartifoss/snfell/watch/view/face/ExpressiveFace.kt
+@@ -76,6 +76,7 @@ import com.svartifoss.snfell.common.TitleBand
+ import androidx.wear.compose.material3.Icon
+ import androidx.wear.compose.material3.Text
+ import com.svartifoss.snfell.R
++import com.svartifoss.snfell.watch.theme.GoogleSansFamily
+ import com.svartifoss.snfell.watch.view.compose.FaceClock
+ import com.svartifoss.snfell.common.R as commonR
+ import kotlin.math.atan2
+@@ -328,6 +329,7 @@ fun ExpressiveFace(state: NowPlayingFaceState, listener: NowPlayingFaceListener)
+                     state = state,
+                     color = if (scrubbing) Color.White else Color.White.copy(alpha = 0.7f),
+                     fontSize = FaceGeometry.CuratedText.TRANSPORT_TIME_SP.sp,
++                    fontFamily = GoogleSansFamily,
+                     modifier = Modifier
+                             .align(Alignment.Center)
+                             .offset(y = timeOffset)
+diff --git a/wear/src/main/java/com/svartifoss/snfell/watch/view/face/FaceChrome.kt b/wear/src/main/java/com/svartifoss/snfell/watch/view/face/FaceChrome.kt
+index 5cdd64d0..5a3e12d7 100644
+--- a/wear/src/main/java/com/svartifoss/snfell/watch/view/face/FaceChrome.kt
++++ b/wear/src/main/java/com/svartifoss/snfell/watch/view/face/FaceChrome.kt
+@@ -2752,7 +2752,7 @@ internal fun TrackTimeText(
+             fontSize = state.trackTimeTextSize(fontSize),
+             fontWeight = state.trackTimeFontWeight ?: fontWeight,
+             fontStyle = state.trackTimeFontStyle ?: fontStyle,
+-            fontFamily = state.trackTimeFont(fontFamily),
++            fontFamily = state.trackTimeFont ?: fontFamily,
+             lineHeight = if (lineHeight == TextUnit.Unspecified) {
+                 lineHeight
+             } else {
+diff --git a/wear/src/main/java/com/svartifoss/snfell/watch/view/face/MetadataFace.kt b/wear/src/main/java/com/svartifoss/snfell/watch/view/face/MetadataFace.kt
+index 8487fb3a..9595a95b 100644
+--- a/wear/src/main/java/com/svartifoss/snfell/watch/view/face/MetadataFace.kt
++++ b/wear/src/main/java/com/svartifoss/snfell/watch/view/face/MetadataFace.kt
+@@ -25,7 +25,6 @@ import androidx.compose.ui.draw.clip
+ import androidx.compose.ui.graphics.Color
+ import androidx.compose.ui.layout.Layout
+ import androidx.compose.ui.res.stringResource
+-import androidx.compose.ui.text.font.FontFamily
+ import androidx.compose.ui.text.style.TextAlign
+ import androidx.compose.ui.text.style.TextOverflow
+ import androidx.compose.ui.unit.Constraints
+@@ -291,16 +290,12 @@ private fun LivePositionRow(state: NowPlayingFaceState) {
+ 
+     val value = TrackMetadataFields.formatPlaybackPosition(
+             (sample + elapsed).coerceAtLeast(0L), state.durationMs) ?: return
+-    MetadataRow(MetadataEntry(stringResource(R.string.metadata_position), value), state,
+-            valueFont = state.trackTimeFont())
++    MetadataRow(MetadataEntry(stringResource(R.string.metadata_position), value), state, isTime = true)
+ }
+ 
++/** [isTime] is the playback position, which takes the font, weight and slant chosen for the track time. */
+ @Composable
+-private fun MetadataRow(
+-        entry: MetadataEntry,
+-        state: NowPlayingFaceState,
+-        valueFont: FontFamily = state.artistFont
+-) {
++private fun MetadataRow(entry: MetadataEntry, state: NowPlayingFaceState, isTime: Boolean = false) {
+     // A wrapped value needs a smaller face to be worth wrapping to: at 11sp two lines hold barely
+     // more than one, and the whole point of spending a second row is fitting more of the string.
+     val valueSize = (if (entry.lines > 1) FaceGeometry.Metadata.WRAPPED_VALUE_SP else FaceGeometry.Metadata.VALUE_SP).sp
+@@ -309,7 +304,7 @@ private fun MetadataRow(
+         Text(
+                 text = entry.value,
+                 color = Color.White.copy(alpha = VALUE_ALPHA),
+-                fontFamily = valueFont,
++                fontFamily = state.artistFont,
+                 fontSize = valueSize,
+                 lineHeight = valueSize * FaceGeometry.Metadata.VALUE_LINE_HEIGHT,
+                 maxLines = entry.lines,
+@@ -337,7 +332,9 @@ private fun MetadataRow(
+         Text(
+                 text = entry.value,
+                 color = Color.White.copy(alpha = VALUE_ALPHA),
+-                fontFamily = valueFont,
++                fontFamily = state.trackTimeFont?.takeIf { isTime } ?: state.artistFont,
++                fontWeight = state.trackTimeFontWeight?.takeIf { isTime },
++                fontStyle = state.trackTimeFontStyle?.takeIf { isTime },
+                 fontSize = valueSize,
+                 lineHeight = valueSize * FaceGeometry.Metadata.VALUE_LINE_HEIGHT,
+                 maxLines = entry.lines,
+diff --git a/wear/src/main/java/com/svartifoss/snfell/watch/view/face/NowPlayingFace.kt b/wear/src/main/java/com/svartifoss/snfell/watch/view/face/NowPlayingFace.kt
+index 634e89f1..1619fb23 100644
+--- a/wear/src/main/java/com/svartifoss/snfell/watch/view/face/NowPlayingFace.kt
++++ b/wear/src/main/java/com/svartifoss/snfell/watch/view/face/NowPlayingFace.kt
+@@ -22,6 +22,7 @@ import com.svartifoss.snfell.common.TextBlockAlign
+ import com.svartifoss.snfell.common.TextBlockPosition
+ import com.svartifoss.snfell.common.WatchTypography
+ import com.svartifoss.snfell.common.PlayerShadingStyle
++import com.svartifoss.snfell.watch.theme.GoogleSansFamily
+ import com.svartifoss.snfell.watch.theme.SpecialEliteFamily
+ import com.svartifoss.snfell.watch.theme.WatchTheme
+ import com.svartifoss.snfell.watch.theme.flexFontFamily
+@@ -681,18 +682,22 @@ data class NowPlayingFaceState(
+     /** [artistTypography]'s extra tracking as a Compose [TextUnit]. */
+     val artistLetterSpacing: TextUnit get() = artistTypography.trackingEm.em
+ 
+-    /** A plain readout follows the theme. Some faces pair the time with a metadata line. */
+-    fun trackTimeFont(designed: FontFamily? = null): FontFamily {
+-        val selected = WatchTypography.trackTimeFontKey(trackTimeFontKey)
+-        if (selected == null && designed != null) return designed
+-        val resolved = selected ?: fontKey
+-        return if (WatchTypography.isFlexFont(resolved)) {
+-            flexFontFamily(trackTimeTypography,
+-                    WatchTypography.trackTimeAxes(trackTimeFontKey, flexAxes, trackTimeFlexAxes))
+-        } else {
+-            watchFontFamily(resolved)
++    /**
++     * Optional family override for the elapsed/total readout.
++     *
++     * Null deliberately means “retain the face's own family”; this is unlike [clockFont], whose
++     * historical default is to follow the track family. A Flex override is instantiated with the
++     * readout's own weight/slant and its own width/optical-size/grade/roundness axes.
++     */
++    val trackTimeFont: FontFamily?
++        get() {
++            val resolved = WatchTypography.trackTimeFontKey(trackTimeFontKey) ?: return null
++            return if (WatchTypography.isFlexFont(resolved)) {
++                flexFontFamily(trackTimeTypography, trackTimeFlexAxes)
++            } else {
++                watchFontFamily(resolved)
++            }
+         }
+-    }
+ 
+     /** A default 400 preserves each face's own designed weight. */
+     val trackTimeFontWeight: FontWeight?
+diff --git a/wear/src/main/java/com/svartifoss/snfell/watch/view/face/SceneFace.kt b/wear/src/main/java/com/svartifoss/snfell/watch/view/face/SceneFace.kt
+index 23dfb174..8c690f85 100644
+--- a/wear/src/main/java/com/svartifoss/snfell/watch/view/face/SceneFace.kt
++++ b/wear/src/main/java/com/svartifoss/snfell/watch/view/face/SceneFace.kt
+@@ -76,6 +76,7 @@ import com.svartifoss.snfell.common.scene.ScenePen
+ import com.svartifoss.snfell.common.scene.SceneSong
+ import com.svartifoss.snfell.common.scene.SceneStage
+ import com.svartifoss.snfell.watch.communication.PhoneConnection
++import com.svartifoss.snfell.watch.theme.flexFontFamily
+ import com.svartifoss.snfell.watch.theme.watchSceneFonts
+ import com.svartifoss.snfell.watch.util.FrontActivity
+ import com.svartifoss.snfell.watch.util.WatchMotion
+@@ -481,7 +482,8 @@ private fun sceneFont(
+         SceneLine.Part.TITLE -> WatchTypography.titleFontKey(state.titleFontKey, state.fontKey)
+         SceneLine.Part.ARTIST -> WatchTypography.artistFontKey(state.artistFontKey, state.fontKey)
+         SceneLine.Part.CLOCK -> WatchTypography.clockFontKey(state.clockFontKey, state.fontKey)
+-        SceneLine.Part.TIME -> WatchTypography.trackTimeFontKey(state.trackTimeFontKey, state.fontKey)
++        // These layouts were drawn with the time in the theme's font, so that is what it follows.
++        SceneLine.Part.TIME -> WatchTypography.trackTimeFontKey(state.trackTimeFontKey) ?: state.fontKey
+     } ?: AppSceneFonts.GOOGLE_SANS
+     val ofSong = part == SceneLine.Part.TITLE || part == SceneLine.Part.ARTIST
+     if (WatchTypography.isFlexFont(key) ||
+@@ -490,7 +492,7 @@ private fun sceneFont(
+             SceneLine.Part.TITLE -> state.titleFont
+             SceneLine.Part.ARTIST -> state.artistFont
+             SceneLine.Part.CLOCK -> state.clockFont
+-            SceneLine.Part.TIME -> state.trackTimeFont()
++            SceneLine.Part.TIME -> flexTimeFont(state)
+         }
+     }
+     val spec = when (part) {
+@@ -503,6 +505,10 @@ private fun sceneFont(
+             .typefaceFor(face.fontOf(part, key, spec.weight, spec.italic, size), text))
+ }
+ 
++/** The time in the Flex of the theme takes the theme's axes and its own weight, never the title's. */
++internal fun flexTimeFont(state: NowPlayingFaceState): FontFamily =
++        state.trackTimeFont ?: flexFontFamily(state.trackTimeTypography, state.flexAxes)
++
+ /** [content], with a small triangle before it while the song is paused. */
+ @Composable
+ private fun WithPausedMark(
+diff --git a/wear/src/main/java/com/svartifoss/snfell/watch/view/face/TransportFace.kt b/wear/src/main/java/com/svartifoss/snfell/watch/view/face/TransportFace.kt
+index 5f6f9d82..0b2faf5f 100644
+--- a/wear/src/main/java/com/svartifoss/snfell/watch/view/face/TransportFace.kt
++++ b/wear/src/main/java/com/svartifoss/snfell/watch/view/face/TransportFace.kt
+@@ -46,6 +46,7 @@ import com.svartifoss.snfell.common.R as commonR
+ import com.svartifoss.snfell.common.TitleBand
+ import com.svartifoss.snfell.common.TransportRow
+ import com.svartifoss.snfell.common.WatchTextSize
++import com.svartifoss.snfell.watch.theme.GoogleSansFamily
+ import com.svartifoss.snfell.watch.view.compose.FaceClock
+ import com.svartifoss.snfell.watch.view.rememberDrawnProgress
+ 
+@@ -138,7 +139,7 @@ internal fun TransportFace(face: String, state: NowPlayingFaceState, listener: N
+                     text = time, state = state, color = Color(TransportRow.TIME_COLOR),
+                     fontSize = (TransportRow.TIME_TEXT_SP * layout.timeScale).sp,
+                     lineHeight = (TransportRow.TIME_LINE_DP * layout.timeScale).sp,
+-                    fontFeatures = "tnum",
++                    fontFamily = GoogleSansFamily, fontFeatures = "tnum",
+                     modifier = Modifier.offset(y = screen * (layout.time - .5f))
+                             .width(screen * layout.timeWidth))
+         }
+@@ -149,7 +150,7 @@ internal fun TransportFace(face: String, state: NowPlayingFaceState, listener: N
+ private fun transportTimeWidth(time: String, state: NowPlayingFaceState): Float {
+     val base = LocalTextStyle.current
+     val style = base.copy(
+-            fontFamily = state.trackTimeFont(),
++            fontFamily = state.trackTimeFont ?: GoogleSansFamily,
+             fontSize = state.trackTimeTextSize(TransportRow.TIME_TEXT_SP.sp),
+             fontWeight = state.trackTimeFontWeight ?: base.fontWeight,
+             fontStyle = state.trackTimeFontStyle ?: base.fontStyle,
+diff --git a/wear/src/main/java/com/svartifoss/snfell/watch/view/MainActivity.kt b/wear/src/main/java/com/svartifoss/snfell/watch/view/MainActivity.kt
+index a226d065..8e551199 100644
+--- a/wear/src/main/java/com/svartifoss/snfell/watch/view/MainActivity.kt
++++ b/wear/src/main/java/com/svartifoss/snfell/watch/view/MainActivity.kt
+@@ -495,6 +495,9 @@ class MainActivity : WearCompanionWatchActivity(),
+     }
+ 
+     private lateinit var binding: ActivityMainBinding
++    /** Captured before any per-face override is applied, so “Follow the design” can truly restore
++     *  the classic readout instead of retaining a font picked on the previously selected face. */
++    private lateinit var classicTrackTimeTypeface: Typeface
+     private lateinit var vibrator: Vibrator
+     private lateinit var ambientObserver: AmbientLifecycleObserver
+ 
+@@ -1096,6 +1099,7 @@ class MainActivity : WearCompanionWatchActivity(),
+ 
+         binding = ActivityMainBinding.inflate(layoutInflater)
+         setContentView(binding.root)
++        classicTrackTimeTypeface = binding.textPlaybackTime.typeface
+         // The anchor depends on the title's measured height and on where the artist above it
+         // leaves it, both of which change with the track, the text mode and the font size. A
+         // layout listener is the one hook that sees all of those; setting translationY from it is
+@@ -2069,14 +2073,26 @@ class MainActivity : WearCompanionWatchActivity(),
+         return Typeface.create(base, style)
+     }
+ 
+-    /** Classic and Matejdro both use the current theme's family until a time font is chosen. */
++    /**
++     * Applies the independently configurable elapsed/total readout in the View-based Classic
++     * face. The identity choice keeps this layout's original family exactly; every picked family
++     * (including Flex) receives the same weight, slant, size, opacity and tracking deltas as the
++     * Compose faces and the phone preview.
++     */
+     private fun applyClassicTrackTimeTypography() {
+-        val key = WatchTypography.trackTimeFontKey(wearTrackTimeFontKey, wearFontKey)
+-        binding.textPlaybackTime.typeface = if (WatchTypography.isFlexFont(key)) {
+-            flexTypeface(this, trackTimeTypography,
+-                    WatchTypography.trackTimeAxes(wearTrackTimeFontKey, flexAxes, trackTimeFlexAxes))
+-        } else {
+-            styledClockTypeface(watchFontTypeface(this, key), trackTimeTypography)
++        val selectedKey = WatchTypography.trackTimeFontKey(wearTrackTimeFontKey)
++        binding.textPlaybackTime.typeface = when {
++            selectedKey == null && trackTimeTypography.isIdentity -> classicTrackTimeTypeface
++            WatchTypography.isFlexFont(selectedKey) ->
++                flexTypeface(this, trackTimeTypography, trackTimeFlexAxes)
++            else -> {
++                val base = if (selectedKey == null) {
++                    classicTrackTimeTypeface
++                } else {
++                    watchFontTypeface(this, selectedKey)
++                }
++                styledClockTypeface(base, trackTimeTypography)
++            }
+         }
+         binding.textPlaybackTime.setTextSize(
+                 TypedValue.COMPLEX_UNIT_SP,
+diff --git a/wear/src/test/java/com/svartifoss/snfell/watch/theme/WatchFontTest.kt b/wear/src/test/java/com/svartifoss/snfell/watch/theme/WatchFontTest.kt
+index bb74fad9..7636850c 100644
+--- a/wear/src/test/java/com/svartifoss/snfell/watch/theme/WatchFontTest.kt
++++ b/wear/src/test/java/com/svartifoss/snfell/watch/theme/WatchFontTest.kt
+@@ -7,9 +7,11 @@ import androidx.compose.ui.text.font.FontWeight
+ import com.svartifoss.snfell.common.CatalogFontContract
+ import com.svartifoss.snfell.common.WatchTypography
+ import com.svartifoss.snfell.watch.view.face.NowPlayingFaceState
++import com.svartifoss.snfell.watch.view.face.flexTimeFont
+ import java.lang.reflect.Proxy
+ import org.junit.Assert.assertEquals
+ import org.junit.Assert.assertNotEquals
++import org.junit.Assert.assertNull
+ import org.junit.Assert.assertTrue
+ import org.junit.Test
+ 
+@@ -17,28 +19,32 @@ import org.junit.Test
+  *  curated) resolves title/artist text through, so a picker value never silently falls through to
+  *  the wrong family. */
+ class WatchFontTest {
++    /** On "Follow the design" the time asks for no font, so each layout keeps the one it was drawn with. */
+     @Test
+-    fun timeFollowsTheThemeUnlessTheLayoutOrUserSelectsAFamily() {
++    fun theTimeAsksForNoFontUntilOneIsChosen() {
+         val state = NowPlayingFaceState(fontKey = "inter", titleFontKey = "montserrat",
+-                artistFontKey = "poppins", trackTimeFontKey = "follow")
+-        assertEquals(InterFamily, state.trackTimeFont())
+-        assertEquals(PoppinsFamily, state.trackTimeFont(state.artistFont))
+-        val explicit = state.copy(trackTimeFontKey = "google_sans")
+-        assertEquals(GoogleSansFamily, explicit.trackTimeFont())
+-        assertEquals(GoogleSansFamily, explicit.trackTimeFont(state.artistFont))
++                artistFontKey = "poppins")
++        for (choice in listOf(null, "", "follow")) {
++            assertNull(state.copy(trackTimeFontKey = choice).trackTimeFont)
++        }
++        assertEquals(GoogleSansFamily, state.copy(trackTimeFontKey = "google_sans").trackTimeFont)
++        assertEquals(MontserratFamily, state.copy(trackTimeFontKey = "montserrat").trackTimeFont)
+     }
+ 
++    /** The layouts both apps draw with one code were drawn with the time in the theme's font. */
+     @Test
+-    fun inheritedFlexUsesGlobalAxesAndTheTimeWeight() {
++    fun aSceneInFlexGivesTheTimeTheAxesOfTheThemeAndItsOwnWeight() {
+         val state = NowPlayingFaceState(fontKey = WatchTypography.FLEX_FONT_KEY,
+                 titleFontKey = "inter", trackTimeFontKey = "follow",
+                 trackTimeTypography = WatchTypography.IDENTITY_TEXT.copy(weight = 650),
+                 flexAxes = WatchTypography.IDENTITY_FLEX_AXES.copy(width = 120f),
+                 trackTimeFlexAxes = WatchTypography.IDENTITY_FLEX_AXES.copy(roundness = 90f))
+-        assertEquals(flexFontFamily(state.trackTimeTypography, state.flexAxes), state.trackTimeFont())
++        val inherited = flexTimeFont(state)
++        assertEquals(flexFontFamily(state.trackTimeTypography, state.flexAxes), inherited)
++
+         val own = state.copy(trackTimeFontKey = WatchTypography.FLEX_FONT_KEY)
+-        assertEquals(flexFontFamily(own.trackTimeTypography, own.trackTimeFlexAxes), own.trackTimeFont())
+-        assertNotEquals(own.trackTimeFont(), state.trackTimeFont())
++        assertEquals(flexFontFamily(own.trackTimeTypography, own.trackTimeFlexAxes), flexTimeFont(own))
++        assertNotEquals(inherited, flexTimeFont(own))
+     }
+ 
+     @Test
+diff --git a/wear/src/test/java/com/svartifoss/snfell/watch/view/face/FaceElementsContractTest.kt b/wear/src/test/java/com/svartifoss/snfell/watch/view/face/FaceElementsContractTest.kt
+index 5a8721bf..32d0b039 100644
+--- a/wear/src/test/java/com/svartifoss/snfell/watch/view/face/FaceElementsContractTest.kt
++++ b/wear/src/test/java/com/svartifoss/snfell/watch/view/face/FaceElementsContractTest.kt
+@@ -69,7 +69,7 @@ class FaceElementsContractTest {
+         val SOURCE_ICON = Regex("""(?<![A-Za-z])SourceIconGlyph\(|state\.sourceIcon(?![A-Za-z])""")
+         // Merely reading showTrackTime (e.g. to hide a duplicate duration in Metadata) does
+         // not style the time. Metadata's live position uses the family in its own table row.
+-        val TRACK_TIME = Regex("""(?<![A-Za-z])TrackTimeText\(|state\.trackTimeFont\(""")
++        val TRACK_TIME = Regex("""(?<![A-Za-z])TrackTimeText\(|state\.trackTimeFont(?![A-Za-z])""")
+         val DECLARATION = Regex(
+                 """^(?:@Composable\s+)?(?:private |internal |public )?fun (?:[\w.<>]+\.)?(\w+)\(""",
+                 RegexOption.MULTILINE)
+@@ -98,17 +98,45 @@ class FaceElementsContractTest {
+     @Test
+     fun theRegistryMatchesTheFacesThatDrawTheTrackTime() {
+         ENTRY_POINTS.forEach { (face, entry) ->
+-            val body = awakeComposition(entry.first, entry.second)
+             assertEquals(
+                     "Does $face draw the track time? FaceElements says " +
+                             FaceElements.drawsTrackTime(face),
+                     FaceElements.drawsTrackTime(face),
+-                    TRACK_TIME.containsMatchIn(body))
+-            if (FaceElements.drawsTrackTime(face)) {
+-                assertTrue("$face fixes a family instead of following the theme",
+-                        "GoogleSansFamily" !in body)
++                    TRACK_TIME.containsMatchIn(awakeComposition(entry.first, entry.second)))
++        }
++    }
++
++    /**
++     * "Follow the design" keeps the font a layout was drawn with, so every layout has to name it.
++     * Glance and KitKat did not: the watch wrote their time in its own system font, and the phone's
++     * miniature in Google Sans.
++     */
++    @Test
++    fun everyTrackTimeNamesTheFontItWasDrawnWith() {
++        val seen = mutableSetOf<String>()
++        val nameless = mutableListOf<String>()
++        sourceDirectory().listFiles { file -> file.extension == "kt" }.orEmpty().forEach { file ->
++            val text = withoutComments(file.readText())
++            Regex("""(?<![A-Za-z])(?<!fun )TrackTimeText\(""").findAll(text).forEach { call ->
++                seen += file.name
++                val arguments = argumentsFrom(text, call.range.last)
++                if ("fontFamily =" !in arguments) nameless += "${file.name}: ${arguments.trim()}"
++            }
++        }
++        assertTrue("The sweep missed the layouts it is about: $seen", "TransportFace.kt" in seen)
++        assertEquals("A track time that names no font", emptyList<String>(), nameless)
++    }
++
++    /** What is between the brackets of the call that opens at [open]. */
++    private fun argumentsFrom(text: String, open: Int): String {
++        var depth = 0
++        for (index in open until text.length) {
++            when (text[index]) {
++                '(' -> depth++
++                ')' -> if (--depth == 0) return text.substring(open + 1, index)
+             }
+         }
++        throw AssertionError("The call at $open never closes")
+     }
+ 
+     @Test
+@@ -187,13 +215,14 @@ class FaceElementsContractTest {
+     }
+ 
+     private fun sourceFile(name: String): File =
++            sourceDirectory().resolve(name).takeIf { it.isFile } ?: throw AssertionError("No $name")
++
++    private fun sourceDirectory(): File =
+             listOf(
+                     File("src/main/java/com/svartifoss/snfell/watch/view/face"),
+                     File("wear/src/main/java/com/svartifoss/snfell/watch/view/face"))
+                     .firstOrNull { it.isDirectory }
+-                    ?.resolve(name)
+-                    ?.takeIf { it.isFile }
+-                    ?: throw AssertionError("Could not locate $name from ${File(".").absolutePath}")
++                    ?: throw AssertionError("Could not locate the faces from ${File(".").absolutePath}")
+ 
+     /** Comments removed, so prose naming a helper is not read as a call to it. */
+     private fun withoutComments(source: String): String =
+diff --git a/mobile/src/test/java/com/svartifoss/snfell/res/WatchPreviewParityTest.kt b/mobile/src/test/java/com/svartifoss/snfell/res/WatchPreviewParityTest.kt
+index 34873925..8a669286 100644
+--- a/mobile/src/test/java/com/svartifoss/snfell/res/WatchPreviewParityTest.kt
++++ b/mobile/src/test/java/com/svartifoss/snfell/res/WatchPreviewParityTest.kt
+@@ -581,6 +581,29 @@ class WatchPreviewParityTest {
+         }
+     }
+ 
++    /**
++     * Some faces were drawn with the track time in the title's or the artist's font. The watch hands
++     * the time that family and nothing else, so a bold or italic artist must not bend the time here.
++     */
++    @Test
++    fun theTrackTimeTakesAFamilyAndNotALineOfTheTrack() {
++        val source = withoutComments(previewSource)
++        val calls = Regex("""(?<!fun )\b(?:drawTrackTimeText|trackTimeTypeface)\(""").findAll(source)
++                .map { call ->
++                    var depth = 1
++                    source.substring(call.range.last + 1).takeWhile {
++                        if (it == '(') depth++ else if (it == ')') depth--
++                        depth > 0
++                    }
++                }.toList()
++
++        assertTrue("Expected to find the track times of the miniature", calls.size > 10)
++        assertTrue(calls.any { "trackTextFamily(" in it })
++        assertEquals("These times would take the weight, slant and shadow of a line of the track",
++                emptyList<String>(),
++                calls.filter { Regex("""\b(?:title|artist)Typeface\(|textPaint\.typeface""") in it })
++    }
++
+     /**
+      * Classic is View-based on the watch, so its available width and its artist overflow rule are
+      * not inferred from the title. The preview needs to retain both parts of that layout contract:

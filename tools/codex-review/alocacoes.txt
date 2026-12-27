@@ -1,0 +1,2 @@
+file 2097152, Java bytes allocated (median of 9), readBytes 4202888 vs copyFontTo 8528, outputs identical
+file 4194304, Java bytes allocated (median of 9), readBytes 8397192 vs copyFontTo 8528, outputs identical
