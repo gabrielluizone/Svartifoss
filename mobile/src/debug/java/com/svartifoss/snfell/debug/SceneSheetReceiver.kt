@@ -12,6 +12,7 @@ import android.view.ContextThemeWrapper
 import android.view.View
 import com.svartifoss.snfell.R
 import com.svartifoss.snfell.common.MiscPreferences
+import com.svartifoss.snfell.common.PlayerBackgroundStyle
 import com.svartifoss.snfell.common.scene.SceneFaces
 import com.svartifoss.snfell.view.watchface.WatchPreviewView
 import java.io.File
@@ -73,8 +74,13 @@ class SceneSheetReceiver : BroadcastReceiver() {
             preview.setPlayback(state.playing, (state.heard * LENGTH_MS).toLong(), LENGTH_MS)
             val shown = if (state.alwaysOn) MiscPreferences.WEAR_AOD_STYLE.key to "follow"
                     else MiscPreferences.WEAR_SCREEN_FACE.key to cell.layout
-            preview.showPreference(shown.first, shown.second,
-                    mapOf(MiscPreferences.WEAR_SCREEN_FACE.key to cell.layout))
+            val settings = mutableMapOf(MiscPreferences.WEAR_SCREEN_FACE.key to cell.layout)
+            // The miniature has a cover of its own for a song without one, so a layout that lies on
+            // the ordinary background only shows what it does without a cover when that one hides it.
+            if (!state.cover && SceneFaces.of(cell.layout)?.drawsCover == false) {
+                settings[MiscPreferences.ALBUM_ART_STYLE.key] = PlayerBackgroundStyle.HIDDEN.preferenceValue
+            }
+            preview.showPreference(shown.first, shown.second, settings)
             canvas.save()
             canvas.translate(cell.column * size.toFloat(), cell.row * size.toFloat())
             preview.draw(canvas)
