@@ -150,23 +150,24 @@ class GlassBaker {
     /** What does not change from the top of the glass to its foot: its colour and its thickness. */
     private fun fillColumns(order: GlassOrder) {
         if (columnRed.size < width) {
-            columnRed = FloatArray(width)
-            columnGreen = FloatArray(width)
-            columnBlue = FloatArray(width)
-            columnOwn = FloatArray(width)
-            columnFrom = FloatArray(width)
-            distances = FloatArray(width)
-            distancesOfWhole = FloatArray(width)
-            us = FloatArray(width)
-            vs = FloatArray(width)
-            pullUs = FloatArray(width)
-            pullVs = FloatArray(width)
-            outXs = FloatArray(width)
-            outYs = FloatArray(width)
-            outXsOfWhole = FloatArray(width)
-            outYsOfWhole = FloatArray(width)
-            glows = FloatArray(width)
-            seen = IntArray(width)
+            val room = max(width, LEAST_ROOM)
+            columnRed = FloatArray(room)
+            columnGreen = FloatArray(room)
+            columnBlue = FloatArray(room)
+            columnOwn = FloatArray(room)
+            columnFrom = FloatArray(room)
+            distances = FloatArray(room)
+            distancesOfWhole = FloatArray(room)
+            us = FloatArray(room)
+            vs = FloatArray(room)
+            pullUs = FloatArray(room)
+            pullVs = FloatArray(room)
+            outXs = FloatArray(room)
+            outYs = FloatArray(room)
+            outXsOfWhole = FloatArray(room)
+            outYsOfWhole = FloatArray(room)
+            glows = FloatArray(room)
+            seen = IntArray(room)
         }
         val cut = order.cut
         val pieces = cut.pieces
@@ -643,6 +644,9 @@ class GlassBaker {
 
         /** Pixels left free around the glass, so that its edge can be found and cut smoothly. */
         private const val MARGIN = 2
+
+        /** The shortest row there is room for. The shadow of a very small piece is wider than it. */
+        private const val LEAST_ROOM = 32
 
         /** How far past its edge the glass is still worked out. */
         private const val OUTSIDE = 1.5f

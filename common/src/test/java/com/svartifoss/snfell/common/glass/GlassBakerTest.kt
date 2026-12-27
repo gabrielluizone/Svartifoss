@@ -65,6 +65,17 @@ class GlassBakerTest {
         }
     }
 
+    /** It is worked out while the screen is drawn, where a mistake would close the app. */
+    @Test
+    fun aPieceOfAnySizeCanBeWorkedOut() {
+        for (tenths in 0..400 step 3) {
+            val size = tenths / 10f
+            val shape = GlassShape(20.3f, 30.7f, 20.3f + size, 30.7f + size, size / 2f)
+            GlassBaker().bake(GlassOrder(GlassStyle.CLEAR, GlassCut(shape), listOf(GlassTint.dark(accents[0]))),
+                    pictures.getValue("checks"))
+        }
+    }
+
     @Test
     fun frostedGlassShowsLessOfWhatIsBehindIt() {
         val shape = GlassShape(40f, 80f, 190f, 140f, 30f)
