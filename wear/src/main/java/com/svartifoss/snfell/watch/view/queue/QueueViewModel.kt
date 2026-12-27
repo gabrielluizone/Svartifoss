@@ -2,6 +2,7 @@ package com.svartifoss.snfell.watch.view.queue
 
 import android.content.Context
 import androidx.lifecycle.MediatorLiveData
+import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.preference.PreferenceManager
@@ -20,17 +21,12 @@ import com.svartifoss.snfell.watch.view.panel.PanelTriad
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.CancellationException
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import timber.log.Timber
 import javax.inject.Inject
 
 /** Fallback accent used until the album art produces one - the app-wide default accent. */
 const val DEFAULT_QUEUE_ACCENT: Int = WatchTheme.ACCENT_DEFAULT
-
-/** How long a "load more" request may stay pending before the row becomes tappable again. Generous
- *  because the reply carries a page of cover art across Bluetooth, which is genuinely slow. */
-private const val LOAD_MORE_TIMEOUT_MS = 12_000L
 
 /** Now-playing track shown in the queue header. */
 data class NowPlaying(val title: String, val artist: String, val playing: Boolean)
@@ -60,6 +56,8 @@ class QueueViewModel @Inject constructor(
     val lateCovers: LateCovers = phoneConnection.lateQueueCovers
 
     private var latestList: CustomListWithBitmaps? = null
+    val loadingMore = MutableLiveData(false)
+    private val page = QueuePageRequest(viewModelScope) { loadingMore.value = it }
 
     val items = MediatorLiveData<List<QueueItemUi>>().apply {
         addSource(phoneConnection.customList) { list ->
@@ -73,6 +71,7 @@ class QueueViewModel @Inject constructor(
             }
 
             latestList = list
+            page.onList(list?.items?.size ?: 0, hasMorePages())
             value = list?.items?.map { item ->
                 QueueItemUi(
                         entryId = item.listItem.entryId,
@@ -183,52 +182,23 @@ class QueueViewModel @Inject constructor(
         }
     }
 
-    /** True while a "load more" request is in flight, so the row can show progress and not fire
-     *  twice. Cleared by the arriving list rather than by a timer - the phone answers by replacing
-     *  the whole DataItem, so a longer list *is* the completion signal. */
-    val loadingMore = MediatorLiveData<Boolean>().apply {
-        value = false
-        addSource(items) { value = false }
-    }
-
-    /** Entries asked for in the most recent request. Grows by a page each time the user loads more,
-     *  since the phone replaces the list rather than appending to it. */
-    private var requestedLimit = QueuePaging.PAGE_SIZE
-
     private fun hasMorePages(): Boolean {
         val list = latestList ?: return false
         if (list.listId != CustomLists.PLAYLIST) return false
-        return list.items.size < list.totalEntryCount
+        return list.items.size < minOf(list.totalEntryCount, QueuePaging.MAX_ENTRIES)
     }
 
     /** Asks the phone to send the current playback queue. */
     fun requestQueue() {
-        requestedLimit = QueuePaging.PAGE_SIZE
-        val limit = requestedLimit
-        viewModelScope.launch { reachedPhone { phoneConnection.openPlaybackQueue(limit) } }
+        page.cancel()
+        viewModelScope.launch { reachedPhone { phoneConnection.openPlaybackQueue(QueuePaging.PAGE_SIZE) } }
     }
 
     /** Asks for one more page. No-op when everything is already on screen. */
     fun loadMore() {
-        if (loadingMore.value == true || !hasMorePages()) return
+        if (!hasMorePages()) return
         val loaded = latestList?.items?.size ?: return
-        requestedLimit = QueuePaging.nextLimit(loaded)
-        val limit = requestedLimit
-        loadingMore.value = true
-        viewModelScope.launch {
-            if (!reachedPhone { phoneConnection.openPlaybackQueue(limit) }) {
-                // Nothing is coming back from a request that never left, so there is no reason to
-                // keep the row spinning for the full timeout before a retry is possible.
-                loadingMore.value = false
-                return@launch
-            }
-            // The arriving list is what normally clears this, but nothing arrives at all if the
-            // phone is out of range or the request is dropped. Without a floor the row would keep
-            // spinning forever and, because a request in flight suppresses taps, there would be no
-            // way to retry short of leaving the screen.
-            delay(LOAD_MORE_TIMEOUT_MS)
-            if (loadingMore.value == true) loadingMore.value = false
-        }
+        page.start(loaded) { limit -> reachedPhone { phoneConnection.openPlaybackQueue(limit) } }
     }
 
     /** Tells the phone to play the tapped queue entry. */
