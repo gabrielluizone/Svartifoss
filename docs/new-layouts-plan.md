@@ -51,6 +51,8 @@
 
 The rates come from how fast each drawing moves in a song of 3:20, on a screen with 2 pixels per dp: one redraw for each pixel of movement. They are arithmetic, not measurements.
 
+**Cookie (`cookie`) is not one of the 20.** The owner asked for it on 2026-12-27, after the YouTube Music widget on their phone: a cover cut to a round shape with twelve soft points, a play button at the lower left and a pill with previous and next at the upper right. It is the first scene with buttons and the first that lies on the ordinary background. It redraws about 23 times a second while playing. Whether the edge turns, the cover with it, or the lines the widget has without a cover is the owner's choice, and is open.
+
 ## 2. Decisions
 
 | Subject | Decision |

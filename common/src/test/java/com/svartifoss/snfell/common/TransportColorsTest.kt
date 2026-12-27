@@ -3,6 +3,7 @@ package com.svartifoss.snfell.common
 import com.svartifoss.snfell.common.color.Hct
 import com.svartifoss.snfell.common.color.Legibility
 import com.svartifoss.snfell.common.glass.GlassLook
+import com.svartifoss.snfell.common.scene.SceneFaces
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertTrue
@@ -35,6 +36,11 @@ class TransportColorsTest {
                 assertTrue(style, opaque(ink))
             }
         }
+        for (cover in covers) for (face in faces - TransportRow.MATERIAL) {
+            val own = of(TransportColors.OWN, cover, listOf(blue, gray), face)
+            assertTrue("$face ${cover.toUInt().toString(16)}",
+                    Legibility.ratio(own.fill, own.ink) >= Legibility.TEXT - .01)
+        }
     }
 
     @Test
@@ -60,6 +66,42 @@ class TransportColorsTest {
             assertEquals("$face ${cover.toUInt().toString(16)}", styles.size, looks.distinct().size)
         }
         assertTrue(!TransportColors.offers(TransportRow.EXPRESSIVE, TransportColors.LIGHT))
+        for (face in SceneFaces.WITH_BUTTONS) {
+            assertTrue(!TransportColors.offers(face, TransportColors.ICONS_ONLY))
+        }
+    }
+
+    /** Its buttons lie on the bare cover, so whatever does not cover it has to be read on white. */
+    @Test
+    fun aSceneNeverLeavesAnIconOnTheBareCover() {
+        for (face in SceneFaces.WITH_BUTTONS) for (cover in covers) {
+            for (style in TransportColors.styles.filter { TransportColors.offers(face, it) }) {
+                for (color in listOf(progress, blue, 0xFF101010.toInt())) {
+                    val colors = TransportColors.of(face, style, cover, listOf(blue), color)
+                    for ((fill, ink) in listOf(colors.fill to colors.ink, colors.sideFill to colors.sideInk)) {
+                        assertTrue("$face $style", fill != 0)
+                        assertTrue("$face $style on ${cover.toUInt().toString(16)}",
+                                Legibility.ratio(overWhite(fill), ink) >= Legibility.GLYPH - .01)
+                    }
+                }
+            }
+        }
+    }
+
+    private fun overWhite(color: Int): Int {
+        val alpha = (color ushr 24) / 255f
+        fun part(shift: Int) = (255 + ((color ushr shift and 0xFF) - 255) * alpha).toInt() shl shift
+        return 0xFF shl 24 or part(16) or part(8) or part(0)
+    }
+
+    /** The two buttons of the widget that Cookie is made after have a colour each. */
+    @Test
+    fun cookieHasPlayInAnotherColorThanTheOtherTwo() {
+        val colors = of(TransportColors.OWN, red, listOf(gray, blue), "cookie")
+        assertEquals(Hct.fromInt(blue).hue, Hct.fromInt(colors.fill).hue, 8.0)
+        assertEquals(Hct.fromInt(red).hue, Hct.fromInt(colors.sideFill).hue, 8.0)
+        val without = of(TransportColors.OWN, gray, listOf(gray), "cookie")
+        assertTrue(Hct.fromInt(without.fill).chroma < 5.0 && Hct.fromInt(without.sideFill).chroma < 5.0)
     }
 
     @Test
@@ -98,7 +140,7 @@ class TransportColorsTest {
     @Test
     fun anOutlineGoesWhereTheLayoutHasNoneYet() {
         for (style in listOf(TransportColors.OUTLINE, TransportColors.ACCENT_OUTLINE)) {
-            for (face in TransportRow.allFaces) {
+            for (face in TransportRow.allFaces - SceneFaces.WITH_BUTTONS) {
                 val colors = of(style, face = face)
                 assertEquals(0, colors.fill or colors.sideFill)
                 assertEquals(face, if (face == TransportRow.MATERIAL) 0 else colors.ink, colors.line)

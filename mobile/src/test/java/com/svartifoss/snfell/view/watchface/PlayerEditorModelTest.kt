@@ -26,11 +26,11 @@ import org.junit.Test
 class PlayerEditorModelTest {
 
     @Test
-    fun `the size picker follows the gesture and button styles follow layouts with a transport row`() {
+    fun `the size picker follows the gesture and button styles follow layouts with playback buttons`() {
         for (face in ThemeAppearance.ALLOWED_BASE_FACES) {
             assertEquals(face, face != "depth",
                     PlayerEditorModel.appliesToFace(PlayerControl.CENTER_TOUCH_SIZE, face))
-            assertEquals(face, face in setOf("kitkat", "now_playing", "expressive", "material"),
+            assertEquals(face, face in setOf("kitkat", "now_playing", "expressive", "material", "cookie"),
                     PlayerEditorModel.appliesToFace(PlayerControl.TRANSPORT_STYLE, face))
         }
         assertFalse(VisualChoiceCatalog.isVisual("wear_center_touch_size"))
@@ -285,7 +285,7 @@ class PlayerEditorModelTest {
         // vocabulary, plus Expressive's always-shown cookie glyph and the one in Chat's message.
         listOf(
                 "classic", "expressive", "vinyl", "poster", "studio", "halo", "aurora", "eclipse",
-                "spectrum", "material", "chat"
+                "spectrum", "material", "chat", "cookie"
         ).forEach {
             assertTrue(it, PlayerEditorModel.appliesToFace(PlayerControl.SCREEN_THEME, it))
         }
@@ -379,7 +379,8 @@ class PlayerEditorModelTest {
             "artist" to "draws no playback control",
             "frame" to "draws no playback control",
             "ribbon" to "draws no playback control") +
-            SceneFaces.KEYS.associateWith { "shows a pause in the drawing, and has no control" }
+            (SceneFaces.KEYS - SceneFaces.WITH_BUTTONS)
+                    .associateWith { "shows a pause in the drawing, and has no control" }
 
     @Test
     fun `the player controls switch is offered exactly where it hides something`() {
@@ -449,7 +450,7 @@ class PlayerEditorModelTest {
      */
     @Test
     fun `the faces that draw their own progress can switch it off`() {
-        listOf("ribbon", "frame", "verse", "spectrum").forEach { face ->
+        listOf("ribbon", "frame", "verse", "spectrum", "cookie").forEach { face ->
             assertTrue(
                     "$face draws its own progress but cannot switch it off",
                     PlayerEditorModel.appliesToFace(PlayerControl.INTERNAL_PROGRESS, face))

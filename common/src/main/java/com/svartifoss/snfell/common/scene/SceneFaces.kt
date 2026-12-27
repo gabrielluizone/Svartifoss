@@ -138,7 +138,11 @@ object SceneFaces {
                     own = mapOf(
                             MiscPreferences.WEAR_TITLE_FONT_TRACKING.key to "2",
                             MiscPreferences.WEAR_ARTIST_FONT_TRACKING.key to "2")) { StarsScene },
-            SceneFace("kaleido", R.string.scene_kaleido, font = "outfit", titleWeight = 600) { KaleidoScene })
+            SceneFace("kaleido", R.string.scene_kaleido, font = "outfit", titleWeight = 600) { KaleidoScene },
+            SceneFace("cookie", R.string.scene_cookie, font = AppSceneFonts.GOOGLE_SANS, titleWeight = 700,
+                    drawsCover = false, background = PlayerBackgroundStyle.COVER, hasButtons = true,
+                    // It has a shade of its own, where its text is.
+                    own = mapOf(MiscPreferences.DIM_ALBUM_ART.key to "false")) { CookieScene })
 
     private val byKey = ALL.associateBy { it.key }
 
