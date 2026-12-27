@@ -22,10 +22,19 @@ import kotlinx.coroutines.launch
  * the metadata face is the selected one. That is what keeps the file probe on the phone - and the
  * optional online lookup behind it - unpaid for by everyone else.
  */
-class MetadataFeed(
-        private val phoneConnection: PhoneConnection,
+class MetadataFeed internal constructor(
+        private val answers: LiveData<TrackMetadata>,
+        private val music: LiveData<Resource<MusicState>>,
         private val scope: CoroutineScope,
+        private val ask: suspend (MusicState) -> Unit,
 ) {
+
+    constructor(phoneConnection: PhoneConnection, scope: CoroutineScope) : this(
+            phoneConnection.trackMetadata,
+            phoneConnection.musicState,
+            scope,
+            { phoneConnection.requestTrackMetadata(it.title, it.artist) },
+    )
 
     private val _state = MutableLiveData<TrackMetadata?>(null)
     val state: LiveData<TrackMetadata?> = _state
@@ -35,7 +44,7 @@ class MetadataFeed(
     private var visible = true
     private var following = false
 
-    private val lookup = TrackLookup()
+    private val lookup = TrackLookup<Pair<String, String>>()
 
     private val stateObserver = Observer<Resource<MusicState>?> { resource ->
         onMusicState(resource?.data)
@@ -77,11 +86,11 @@ class MetadataFeed(
             lookup.onVisit()
             // The answer before the track: one that came with the screen off is then known, and not
             // asked for again.
-            phoneConnection.trackMetadata.observeForever(metadataObserver)
-            phoneConnection.musicState.observeForever(stateObserver)
+            answers.observeForever(metadataObserver)
+            music.observeForever(stateObserver)
         } else {
-            phoneConnection.musicState.removeObserver(stateObserver)
-            phoneConnection.trackMetadata.removeObserver(metadataObserver)
+            music.removeObserver(stateObserver)
+            answers.removeObserver(metadataObserver)
         }
     }
 
@@ -95,11 +104,17 @@ class MetadataFeed(
         // MusicState arrives on every playback change, not only on a track change. Keyed on the
         // track's identity so a pause does not re-run a file probe on the phone for an answer that
         // cannot have changed.
-        if (lookup.shouldAsk(trackKey(state.title, state.artist))) {
-            _state.value = null
+        val track = trackKey(state.title, state.artist)
+        if (lookup.shouldAsk(track)) {
+            // A player that opens again shows the table it had, and still asks: the answer also
+            // says where the sound comes out, which moves. One with the online rows is left out,
+            // since [onMetadata] would keep it over the new plain answer.
+            _state.value = answers.value?.takeIf {
+                !it.enriched && trackKey(it.title, it.artist) == track
+            }
             scope.launch {
                 try {
-                    phoneConnection.requestTrackMetadata(state.title, state.artist)
+                    ask(state)
                 } catch (e: Exception) {
                     // Phone out of range. The face shows its "nothing to show" state, which is the
                     // honest reading, and the next track change asks again.
@@ -122,6 +137,6 @@ class MetadataFeed(
         _state.value = metadata
     }
 
-    private fun trackKey(title: String?, artist: String?): String =
-            "${title.orEmpty().trim()}|${artist.orEmpty().trim()}"
+    private fun trackKey(title: String?, artist: String?) =
+            title.orEmpty().trim() to artist.orEmpty().trim()
 }

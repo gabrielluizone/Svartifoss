@@ -23,10 +23,6 @@ import com.svartifoss.snfell.watch.view.panel.PanelTriad
 import com.matejdro.wearutils.lifecycle.Resource
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
-import kotlinx.coroutines.Job
-import kotlinx.coroutines.delay
-import kotlinx.coroutines.isActive
-import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 /** What the lyrics screen is showing. */
@@ -104,7 +100,7 @@ class LyricsViewModel @Inject constructor(
     private var latestState: MusicState? = null
     private var ambient = false
 
-    private var tickerJob: Job? = null
+    private val ticker = LyricsTicker(viewModelScope, ::tick)
 
     /** Whether this screen is on, and so follows the phone. */
     private var following = false
@@ -117,7 +113,8 @@ class LyricsViewModel @Inject constructor(
         // opened: a fresh observer replayed the last state, re-anchored on it, and then nothing
         // touched that anchor for the rest of the track. PhoneConnection.playbackClock holds one
         // anchor for the whole app and keeps it corrected whether this screen exists or not.
-        _track.value = state?.let { LyricsTrack(it.title, it.artist, it.durationMs) }
+        val track = state?.let { LyricsTrack(it.title, it.artist, it.durationMs) }
+        if (_track.value != track) _track.value = track
         updateTicker()
     }
 
@@ -170,15 +167,7 @@ class LyricsViewModel @Inject constructor(
      * the wrist came up. Cancelling and relaunching makes the new cadence take effect now.
      */
     private fun updateTicker() {
-        tickerJob?.cancel()
-        tick()
-        if (!following || state.value !is LyricsUiState.Synced || latestState?.playing != true) return
-        tickerJob = viewModelScope.launch {
-            while (isActive) {
-                delay(if (ambient) AMBIENT_TICK_MS else TICK_MS)
-                tick()
-            }
-        }
+        ticker.update(following, state.value is LyricsUiState.Synced, latestState?.playing == true, ambient)
     }
 
     /**
@@ -226,7 +215,8 @@ class LyricsViewModel @Inject constructor(
      */
     private fun tick() {
         if (latestState == null) return
-        _positionMs.value = phoneConnection.playbackClock.positionNowMs()
+        val position = phoneConnection.playbackClock.positionNowMs()
+        if (_positionMs.value != position) _positionMs.value = position
     }
 
     /**
@@ -331,9 +321,6 @@ class LyricsViewModel @Inject constructor(
     private fun legibleOnBlack(color: Int): Int =
             AdaptiveTextContrast.adapt(color, BLACK_LUMINANCE)
 
-    private fun trackKey(title: String?, artist: String?, durationMs: Long): String =
-            "${title.orEmpty()}|${artist.orEmpty()}|${durationMs / 1000}"
-
     override fun onCleared() {
         super.onCleared()
         phoneConnection.setPositionViewer(this, false)
@@ -342,15 +329,6 @@ class LyricsViewModel @Inject constructor(
     }
 
     private companion object {
-        /** Fast enough that a line lands on the beat rather than after it, cheap enough to run
-         *  while the screen is held on. */
-        const val TICK_MS = 250L
-
-        /** Ambient redraws about once a minute, so anything faster than this is invisible work. */
-        const val AMBIENT_TICK_MS = 30_000L
-
-        /** Long enough for a cold phone-side lookup (two HTTP round trips plus Bluetooth both
-         *  ways) to be under way, short enough that a genuinely lost request is not left sitting. */
         /** This screen's backdrop is pure black, so the luminance the accent is measured against
          *  is a constant rather than something sampled from artwork. */
         const val BLACK_LUMINANCE = 0f

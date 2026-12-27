@@ -9,7 +9,25 @@ import org.junit.Test
 
 class TrackLookupTest {
 
-    private val lookup = TrackLookup().apply { onVisit() }
+    private val lookup = TrackLookup<String>().apply { onVisit() }
+
+    @Test
+    fun aLateFailureCannotReplaceAnAnswerOrTriggerAnotherLookup() {
+        lookup.shouldAsk("a")
+        assertTrue(lookup.accept("a"))
+        assertFalse(lookup.accept("a", usable = false))
+        lookup.onVisit()
+        assertFalse(lookup.shouldAsk("a"))
+        assertTrue("an enrichment is still welcome", lookup.accept("a"))
+    }
+
+    @Test
+    fun aSeparatorInATitleCannotMatchOneInAnArtist() {
+        val metadata = TrackLookup<Pair<String, String>>()
+        assertTrue(metadata.shouldAsk("a|b" to "c"))
+        assertTrue(metadata.shouldAsk("a" to "b|c"))
+        assertFalse(metadata.accept("a|b" to "c"))
+    }
 
     @Test
     fun aTrackIsAskedForOncePerVisit() {
