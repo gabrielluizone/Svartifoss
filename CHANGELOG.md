@@ -76,6 +76,7 @@
 - **The panels that slide up have the same shape everywhere.** The song details, the quick panel blocks and the shortcut window are round at the top and go down to the end of the screen.
 - **More room while you edit the watch.** The four bottom tabs and the mini player hide while you edit a theme. Go back and they return. Settings now start right below the area tabs.
 - **Update your watch appearance shows what it changes.** It draws your layout now and after the update, and lists the settings that change, by area. It only appears when settings of an old version are still in use. Reset this layout shows the same before it resets.
+- **Less work for the phone while music plays.** The icons in a player's notification are drawn once, not at every update. The settings for the watch are read in the background, also while you move a slider.
 
 ### Fixed
 

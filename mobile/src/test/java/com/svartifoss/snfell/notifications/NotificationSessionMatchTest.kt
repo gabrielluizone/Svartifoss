@@ -141,6 +141,33 @@ class NotificationSessionMatchTest {
         assertArrayEquals(byteArrayOf(1), retried)
     }
 
+    /** What the icons of a notification use: each new notification tries a failed one again. */
+    @Test
+    fun `without a pause only a finished render is kept`() {
+        val cache = RenderedIconCache(maxEntries = 4, retryFailedAfterMs = 0L, clock = { 5_000L })
+        var renders = 0
+        assertNull(cache.getOrRender("k") { renders++; null })
+        assertArrayEquals(byteArrayOf(1), cache.getOrRender("k") { renders++; byteArrayOf(1) })
+        assertArrayEquals(byteArrayOf(1), cache.getOrRender("k") { renders++; byteArrayOf(2) })
+        assertEquals(2, renders)
+    }
+
+    @Test
+    fun `an icon sent as a picture has no name and costs no question`() {
+        assertNull(publishedIconKey("app", "", 0, "status") { error("asked when the app was updated") })
+    }
+
+    @Test
+    fun `an icon is told apart by everything its drawing depends on`() {
+        fun key(app: String = "app", resources: String = "app", id: Int = 7,
+                drawing: String = "action/0.7", version: Long = 1L) =
+                publishedIconKey(app, resources, id, drawing) { version }
+        assertEquals(key(), key())
+        val keys = listOf(key(), key(app = "other"), key(resources = "android"), key(id = 8),
+                key(drawing = "status"), key(version = 2L))
+        assertEquals(keys.size, keys.toSet().size)
+    }
+
     @Test
     fun `the oldest render is dropped when the cache is full`() {
         val cache = cache(Clock(), maxEntries = 2)

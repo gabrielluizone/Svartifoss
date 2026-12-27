@@ -50,6 +50,25 @@ internal fun <N, T : Any> pickNotificationForSession(
 }
 
 /**
+ * What names an icon of a notification, so that one which was already drawn is recognised, or null
+ * when nothing does.
+ *
+ * Android fills in [resourceId] for an icon that is a resource of its app and leaves it at 0 for
+ * one that was sent as a picture. The picture is a new object in every notification, so it is drawn
+ * again each time. [version] is when the app was last updated, since an update can give the same id
+ * to another picture. It takes a call to the system, so it is only asked for when it is needed.
+ */
+internal fun publishedIconKey(
+        packageName: String,
+        resourcePackage: String,
+        resourceId: Int,
+        drawing: String,
+        version: () -> Long
+): String? =
+        if (resourceId == 0) null
+        else "$packageName/$resourcePackage/$resourceId/${version()}/$drawing"
+
+/**
  * The PNGs already drawn for an app's icon resources, so a state is not redrawn from scratch.
  *
  * Rasterizing an icon is the expensive part of a quick-panel action: several renders of the same
