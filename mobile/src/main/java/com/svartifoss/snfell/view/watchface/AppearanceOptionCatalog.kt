@@ -4,6 +4,7 @@ import android.content.res.Resources
 import androidx.annotation.ArrayRes
 import androidx.preference.ListPreference
 import com.svartifoss.snfell.R
+import com.svartifoss.snfell.common.MiniButtonSurfaces
 import com.svartifoss.snfell.common.scene.SceneFaces
 
 /** Additive non-panel appearance choices; avoids replacing localized legacy arrays as a whole. */
@@ -11,7 +12,9 @@ internal object AppearanceOptionCatalog {
     private data class Extension(
             val key: String,
             @ArrayRes val entries: Int,
-            @ArrayRes val values: Int)
+            @ArrayRes val values: Int,
+            /** The value they follow, for choices that belong near the top of a long list. */
+            val after: String? = null)
 
     private val extensions = listOf(
             Extension("album_art_style", R.array.album_art_style_extra_entries,
@@ -22,6 +25,8 @@ internal object AppearanceOptionCatalog {
                     R.array.player_shading_style_extra_values),
             Extension("screen_buttons_shape", R.array.screen_buttons_shape_extra_entries,
                     R.array.screen_buttons_shape_extra_values),
+            Extension("screen_buttons_bg_style", R.array.screen_buttons_bg_glass_entries,
+                    R.array.screen_buttons_bg_glass_values, after = MiniButtonSurfaces.FOLLOW_FACE),
             Extension("wear_accent_floor", R.array.wear_accent_floor_extra_entries,
                     R.array.wear_accent_floor_extra_values),
             Extension("wear_up_next_pill_style", R.array.wear_up_next_pill_extra_entries,
@@ -41,7 +46,7 @@ internal object AppearanceOptionCatalog {
             val entries = resources.getStringArray(extension.entries)
             val values = resources.getStringArray(extension.values)
             check(entries.size == values.size) { "Appearance entries/values differ for ${extension.key}" }
-            append(preference, values.zip(entries))
+            append(preference, values.zip(entries), extension.after)
         }
         // These name themselves, for both apps, so no array and no translation of one lists them.
         preferenceFor("wear_screen_face")?.let { layouts ->
@@ -49,10 +54,13 @@ internal object AppearanceOptionCatalog {
         }
     }
 
-    private fun append(preference: ListPreference, more: List<Pair<String, String>>) {
+    private fun append(
+            preference: ListPreference, more: List<Pair<String, String>>, after: String? = null
+    ) {
         val choices = linkedMapOf<String, CharSequence>()
         preference.entryValues.orEmpty().forEachIndexed { index, value ->
-            preference.entries?.getOrNull(index)?.let { choices[value.toString()] = it }
+            preference.entries?.getOrNull(index)?.let { choices.putIfAbsent(value.toString(), it) }
+            if (value.toString() == after) more.forEach { choices.putIfAbsent(it.first, it.second) }
         }
         more.forEach { (value, entry) -> choices.putIfAbsent(value, entry) }
         preference.entries = choices.values.toTypedArray()

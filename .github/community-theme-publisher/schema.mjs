@@ -43,6 +43,7 @@ export const VALUE_MINIMUM_APP_VERSIONS = valueMinimumAppVersions();
 
 function valueMinimumAppVersions() {
     const colourTreatments442 = Object.freeze(["material_you", "vivid", "true_color", "subtle"]);
+    const oneToneGlass50 = ["clear_glass_light", "clear_glass_dark", "frosted_glass_light", "frosted_glass_dark"];
     return Object.freeze({
         "4.4.2": Object.freeze({
             colorTreatment: colourTreatments442,
@@ -51,6 +52,8 @@ function valueMinimumAppVersions() {
         }),
         "5.0": Object.freeze({
             seekLayout: Object.freeze(["edge_wave"]),
+            transportStyle: Object.freeze(["clear_glass", "frosted_glass", ...oneToneGlass50]),
+            buttonBackground: Object.freeze(oneToneGlass50),
         }),
     });
 }

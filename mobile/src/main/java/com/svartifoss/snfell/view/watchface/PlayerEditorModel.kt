@@ -520,7 +520,7 @@ internal object PlayerEditorModel {
      */
     fun appliesToFace(control: PlayerControl, face: String): Boolean = when (control) {
         PlayerControl.CENTER_TOUCH_SIZE -> face != "depth"
-        PlayerControl.TRANSPORT_STYLE -> face in TransportRow.faces
+        PlayerControl.TRANSPORT_STYLE -> face in TransportRow.allFaces
         PlayerControl.SCREEN_THEME -> face in CONTROL_STYLE_FACES
         // QUADRANT_FLASH applies everywhere because the host draws tap feedback above every face.
         PlayerControl.TITLE_CENTERED -> face in TITLE_CENTERED_FACES

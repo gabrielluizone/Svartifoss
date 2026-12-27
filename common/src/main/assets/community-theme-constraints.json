@@ -20,7 +20,7 @@
     }
   },
   "valueSets": {
-    "transportStyle": ["filled", "light", "dark", "outline", "accent_outline"],
+    "transportStyle": ["filled", "light", "dark", "outline", "accent_outline", "clear_glass", "clear_glass_light", "clear_glass_dark", "frosted_glass", "frosted_glass_light", "frosted_glass_dark"],
     "skipGlyph": ["follow", "a", "b", "c", "d"],
     "activityVisibility": ["always", "playing", "paused", "never"],
     "accentFloor": ["off", "whisper", "soft", "standard", "bold", "radiant", "glimmer", "flood", "deep"],
@@ -34,7 +34,7 @@
     "aodArtTreatment": ["blur", "clear", "monochrome_blur", "follow"],
     "aodColorMode": ["white", "album", "custom"],
     "aodStyle": ["follow", "classic", "expressive", "material", "eclipse", "chrono", "poster", "studio", "immersive", "carousel", "chat", "split", "note", "verse", "artist", "ribbon", "frame", "minute_ring", "hex_frame"],
-    "buttonBackground": ["glass", "uniform_glass", "uniform_glass_light", "translucent_album", "translucent_album_exp", "glow_album", "glow_exp", "solid_album", "solid_exp_album", "outline", "outline_exp_album", "transparent", "icon_exp"],
+    "buttonBackground": ["glass", "uniform_glass", "uniform_glass_light", "translucent_album", "translucent_album_exp", "glow_album", "glow_exp", "solid_album", "solid_exp_album", "outline", "outline_exp_album", "transparent", "icon_exp", "clear_glass_light", "clear_glass_dark", "frosted_glass_light", "frosted_glass_dark"],
     "buttonCurve": ["flat", "arc", "curved_gentle", "curved_soft", "curved_medium", "curved", "curved_extreme", "spread", "side_left", "side_right", "side_split"],
     "buttonShape": ["pill", "circle", "square", "rounded_square_soft", "rounded_square_medium", "squircle", "leaf", "drop", "leaf_reverse", "drop_reverse", "pebble", "arch", "shield", "arch_reverse", "shield_reverse", "pill_wide_small", "pill_wide_medium", "rounded_rect_small"],
     "coverShape": ["rounded", "square", "squircle", "circle", "superellipse", "leaf", "drop", "arch", "pebble", "shield"],
@@ -86,7 +86,7 @@
     "overrides": {
       "screen_buttons_bottom_offset": [],
       "wear_skip_icon": ["expressive", "material", "now_playing", "kitkat"],
-      "wear_transport_style": ["now_playing", "kitkat"],
+      "wear_transport_style": ["expressive", "material", "now_playing", "kitkat"],
       "screen_buttons_curve_style": ["classic", "expressive", "vinyl", "poster", "studio", "halo", "aurora", "eclipse", "spectrum", "material", "immersive", "carousel", "split", "note", "verse", "metadata", "artist", "ribbon", "frame", "matejdro", "now_playing", "kitkat"],
       "screen_buttons_shape": ["classic", "expressive", "vinyl", "poster", "studio", "halo", "aurora", "eclipse", "spectrum", "material", "immersive", "carousel", "split", "note", "verse", "metadata", "artist", "ribbon", "frame", "matejdro", "now_playing", "kitkat"],
       "wear_artist_desaturated": [],

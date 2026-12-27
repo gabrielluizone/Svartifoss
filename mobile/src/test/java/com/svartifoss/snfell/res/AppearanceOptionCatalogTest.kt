@@ -1,6 +1,8 @@
 package com.svartifoss.snfell.res
 
 import com.svartifoss.snfell.common.CoverShape
+import com.svartifoss.snfell.common.glass.GlassLook
+import com.svartifoss.snfell.common.glass.GlassTone
 import java.io.File
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -88,6 +90,34 @@ class AppearanceOptionCatalogTest {
                 arrayItems(extra, "wear_cover_shape_extra_values")
         assertEquals(CoverShape.entries.map { it.preferenceValue }.sorted(), offered.sorted())
         assertEquals("a shape is offered twice", offered.size, offered.toSet().size)
+    }
+
+    /**
+     * The playback buttons offer every glass there is. A mini button is one piece, so it has to be
+     * light or dark, and the picker leaves out the two looks that are both.
+     */
+    @Test
+    fun `both pickers of a glass offer the looks they can draw`() {
+        val glass = GlassLook.entries.map { it.value }
+        val controls = resource("values/player_controls.xml")
+        val playback = arrayItems(controls, "wear_transport_style_values")
+        assertEquals(glass, playback.filter { it in glass })
+        assertEquals(playback.size, arrayItems(controls, "wear_transport_style_entries").size)
+
+        val mini = arrayItems(controls, "screen_buttons_bg_glass_values")
+        assertEquals(GlassLook.entries.filter { it.tone != GlassTone.BOTH }.map { it.value }, mini)
+        assertEquals(mini.size, arrayItems(controls, "screen_buttons_bg_glass_entries").size)
+        // The same word for the same glass in both.
+        fun names(array: String, values: List<String>) = values.zip(arrayItems(controls, array)).toMap()
+        val named = names("wear_transport_style_entries", playback)
+        names("screen_buttons_bg_glass_entries", mini).forEach { (value, name) ->
+            assertEquals(value, named[value], name)
+        }
+        assertTrue(repoFile("mobile/src/main/java/com/svartifoss/snfell/view/watchface/AppearanceOptionCatalog.kt")
+                .readText().contains("R.array.screen_buttons_bg_glass_values"))
+        val accepted = JSONObject(repoFile("common/src/main/assets/community-theme-constraints.json").readText())
+                .getJSONObject("valueSets").getJSONArray("buttonBackground")
+        assertTrue((0 until accepted.length()).map(accepted::getString).containsAll(mini))
     }
 
     private fun resource(relative: String): File =

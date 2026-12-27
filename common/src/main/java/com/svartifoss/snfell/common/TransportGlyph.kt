@@ -81,7 +81,7 @@ object TransportGlyphs {
 
 /** A paired skip style applies only to real track actions, even if the user swaps sides. */
 object SkipGlyphs {
-    val faces = TransportRow.faces + setOf("expressive", "material")
+    val faces = TransportRow.allFaces
     val choices = listOf("follow", "a", "b", "c", "d")
 
     @DrawableRes

@@ -1,5 +1,6 @@
 package com.svartifoss.snfell.common
 
+import com.svartifoss.snfell.common.glass.GlassStyle
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
@@ -42,6 +43,26 @@ class MiniButtonSurfacesTest {
         assertEquals(0, surface.fillArgb)
         assertEquals(0, surface.strokeArgb)
         assertNull(surface.iconTintArgb)
+    }
+
+    @Test
+    fun aLightGlassTakesDarkIconsAndADarkOneWhiteIcons() {
+        fun luminance(color: Int?) = AdaptiveTextContrast.relativeLuminance(color!!)
+        for ((style, light) in mapOf(
+                "clear_glass_light" to true, "frosted_glass_light" to true,
+                "clear_glass_dark" to false, "frosted_glass_dark" to false)) {
+            val surface = MiniButtonSurfaces.resolve(style, palette)
+            assertEquals(style, if (style.startsWith("clear")) GlassStyle.CLEAR else GlassStyle.FROSTED,
+                    surface.glass)
+            assertEquals(style, light, luminance(surface.fillArgb) > luminance(surface.iconTintArgb))
+            // An app icon or a cover keeps its own colours on glass.
+            assertFalse(style, surface.forceIconTint)
+            assertFalse(style, surface.followsFaceNeutral)
+        }
+        // A button is one piece, so the look that has the two together has to choose.
+        assertEquals(MiniButtonSurfaces.resolve("clear_glass_dark", palette),
+                MiniButtonSurfaces.resolve("clear_glass", palette))
+        assertNull(MiniButtonSurfaces.resolve("glass", palette).glass)
     }
 
     @Test

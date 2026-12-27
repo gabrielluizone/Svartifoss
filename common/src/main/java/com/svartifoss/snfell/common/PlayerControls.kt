@@ -1,6 +1,7 @@
 package com.svartifoss.snfell.common
 
 import com.svartifoss.snfell.common.color.Legibility
+import com.svartifoss.snfell.common.glass.GlassLook
 import kotlin.math.abs
 import kotlin.math.asin
 import kotlin.math.cos
@@ -41,6 +42,10 @@ object CenterTouchSize {
 object TransportRow {
     const val GLANCE = "now_playing"
     val faces = setOf(GLANCE, "kitkat")
+
+    /** Every layout with previous, play and next in a row. Only [faces] have the opaque styles
+     *  below: the other two draw a row of their own, and glass is all they can have instead. */
+    val allFaces = faces + setOf("expressive", "material")
     const val FILLED = "filled"
     const val LIGHT = "light"
     const val DARK = "dark"
@@ -50,6 +55,9 @@ object TransportRow {
     data class Colors(val fill: Int, val ink: Int, val sideFill: Int, val sideInk: Int) {
         val outlined get() = fill == 0
     }
+
+    /** The glass that the row of [face] is made of, or null when its buttons are opaque. */
+    fun glass(face: String, style: String?): GlassLook? = GlassLook.of(style).takeIf { face in allFaces }
 
     // Keep the hue of the resolved accent, including when the album is almost black.
     fun colors(style: String, accent: Int, progress: Int): Colors {

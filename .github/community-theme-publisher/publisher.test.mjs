@@ -603,6 +603,24 @@ test("4.4.2 colours keep their own version floor under the current schema minimu
     assert.equal(validateApprovedDocument(document).publicProfile.minimumAppVersion, MINIMUM_APP_VERSION);
 });
 
+test("a theme with glass buttons asks for the app version that can draw them", () => {
+    for (const [key, value] of [
+        ["wear_transport_style", "clear_glass"],
+        ["wear_transport_style", "frosted_glass_dark"],
+        ["screen_buttons_bg_style", "clear_glass_light"],
+    ]) {
+        const document = approvedDocument({ baseFace: "expressive" });
+        const profile = JSON.parse(document.data.profileJson);
+        profile.baseFace = "expressive";
+        profile.settings[key].value = value;
+        document.data.profileJson = JSON.stringify(profile);
+        document.data.settingsDigest = canonicalSettingsDigest(profile.baseFace, profile.settings);
+        const { publicProfile, summary } = validateApprovedDocument(document);
+        assert.equal(publicProfile.minimumAppVersion, "5.0", value);
+        assert.equal(summary.minimumAppVersion, "5.0", value);
+    }
+});
+
 test("every per-value version names values the vocabulary really has", () => {
     for (const [version, sets] of Object.entries(VALUE_MINIMUM_APP_VERSIONS)) {
         assert.ok(PUBLISHED_APP_VERSIONS.includes(version), version);

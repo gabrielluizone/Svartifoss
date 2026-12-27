@@ -2,6 +2,9 @@ package com.svartifoss.snfell.common
 
 import androidx.core.graphics.ColorUtils
 import com.svartifoss.snfell.common.color.Legibility
+import com.svartifoss.snfell.common.glass.GlassLook
+import com.svartifoss.snfell.common.glass.GlassStyle
+import com.svartifoss.snfell.common.glass.GlassTint
 
 /**
  * The colour half of a mini button's look, decoded from `screen_buttons_bg_style`.
@@ -79,7 +82,9 @@ object MiniButtonSurfaces {
              */
             val forceIconTint: Boolean = false,
             /** True only for [FOLLOW_FACE]: the caller paints its own neutral skin instead. */
-            val followsFaceNeutral: Boolean = false
+            val followsFaceNeutral: Boolean = false,
+            /** Set when the button is a piece of glass, in the colour of [fillArgb]. */
+            val glass: GlassStyle? = null
     )
 
     fun paletteFor(albumAccent: Int, themeAccent: Int): Palette {
@@ -138,7 +143,14 @@ object MiniButtonSurfaces {
         "solid_exp_album" ->
             solidSurface(palette.expressiveAlbum, SOLID_EXPRESSIVE_ALPHA, force = true)
 
-        else -> Surface(followsFaceNeutral = true)
+        else -> GlassLook.of(style)?.let { glassSurface(it, palette.albumAccent) }
+                ?: Surface(followsFaceNeutral = true)
+    }
+
+    /** One button has one tone, so a look that has the two together is dark here. */
+    private fun glassSurface(look: GlassLook, accent: Int): Surface {
+        val tint = GlassTint.of(look.tone, accent)
+        return Surface(fillArgb = tint.color, iconTintArgb = tint.ink, glass = look.style)
     }
 
     private fun glowSurface(glow: Int) = Surface(

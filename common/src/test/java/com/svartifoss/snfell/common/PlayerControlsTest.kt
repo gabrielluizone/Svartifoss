@@ -1,5 +1,6 @@
 package com.svartifoss.snfell.common
 
+import com.svartifoss.snfell.common.glass.GlassLook
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
@@ -38,6 +39,22 @@ class PlayerControlsTest {
         assertNull(CenterTouchSize.readPreview("kitkat", ByteArray(65)))
         assertNull(CenterTouchSize.readPreview("kitkat", CenterTouchSize.preview("kitkat", 150)))
         assertEquals(3_000L, CenterTouchSize.PREVIEW_MS)
+    }
+
+    @Test
+    fun glassIsForTheLayoutsWithARowOfButtonsAndNothingElseIsGlass() {
+        for (face in listOf("now_playing", "kitkat", "expressive", "material")) {
+            for (look in GlassLook.entries) assertEquals(look, TransportRow.glass(face, look.value))
+            for (opaque in listOf(TransportRow.FILLED, TransportRow.LIGHT, TransportRow.OUTLINE, "", null)) {
+                assertNull(face, TransportRow.glass(face, opaque))
+            }
+        }
+        for (face in listOf("classic", "poster", "chat")) {
+            assertNull(face, TransportRow.glass(face, GlassLook.CLEAR.value))
+        }
+        // An app that has never heard of glass draws these buttons as it does by default.
+        assertEquals(TransportRow.colors(TransportRow.FILLED, -1, -1),
+                TransportRow.colors(GlassLook.CLEAR.value, -1, -1))
     }
 
     @Test

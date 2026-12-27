@@ -2529,8 +2529,8 @@
     </string-array>
     <string-array name="screen_buttons_bg_entries">
         <item>Background default</item>
-        <item>Glass (uniform)</item>
-        <item>Glass (light)</item>
+        <item>Translucent black</item>
+        <item>Translucent white</item>
         <item>Translucent Album</item>
         <item>Translucent Album Exp</item>
         <item>Glow Album</item>

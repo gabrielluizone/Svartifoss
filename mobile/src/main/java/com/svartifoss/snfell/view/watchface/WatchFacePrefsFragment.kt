@@ -89,6 +89,7 @@ import com.svartifoss.snfell.common.TrackMetadataFields
 import com.svartifoss.snfell.common.UserFontContract
 import com.svartifoss.snfell.view.settings.UserFontStore
 import com.svartifoss.snfell.common.WatchTypography
+import com.svartifoss.snfell.common.glass.GlassLook
 import com.svartifoss.snfell.music.PlaylistShortcutStorage
 import androidx.core.content.ContextCompat
 import androidx.core.content.res.ResourcesCompat
@@ -3475,6 +3476,7 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
                 archived = archivedMiniButtonBackgrounds,
                 defaultValue = "glass",
                 showArchived = showArchived)
+        applyTransportStyleEntries(face)
         filterArchivedListPreference(
                 key = "wear_overlay_backdrop_style",
                 entriesRes = R.array.wear_overlay_backdrop_entries,
@@ -3524,6 +3526,22 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
         // The per-surface pickers are copies of the shared one, so they have to be rebuilt
         // whenever its option list changes - archived values are removed from it right here.
         applySurfaceBackdropEntries()
+    }
+
+    /** Expressive and Material have one opaque look, their own, so they offer that and the glass. */
+    private fun applyTransportStyleEntries(face: String) {
+        val pref = findPreference<ListPreference>(MiscPreferences.WEAR_TRANSPORT_STYLE.key) ?: return
+        val shared = face in TransportRow.faces
+        val names = resources.getStringArray(R.array.wear_transport_style_entries)
+        val offered = resources.getStringArray(R.array.wear_transport_style_values)
+                .zip(names)
+                .filter { (value, _) ->
+                    shared || value == TransportRow.FILLED || GlassLook.of(value) != null
+                }
+        pref.entries = offered.map { (value, name) ->
+            if (!shared && value == TransportRow.FILLED) getString(R.string.transport_material) else name
+        }.toTypedArray()
+        pref.entryValues = offered.map { it.first }.toTypedArray()
     }
 
     /**
