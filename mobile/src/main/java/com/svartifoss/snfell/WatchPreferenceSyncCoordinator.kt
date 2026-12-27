@@ -24,15 +24,18 @@ import com.svartifoss.snfell.proto.WatchInfo
 import java.util.concurrent.atomic.AtomicLong
 import kotlin.math.max
 import kotlinx.coroutines.CompletableDeferred
-import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import com.svartifoss.snfell.util.WearableAvailability
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.NonCancellable
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.tasks.await
 import kotlinx.coroutines.withContext
 import timber.log.Timber
@@ -270,7 +273,30 @@ internal class WatchPreferenceSyncCoordinator(context: Context) {
                 syncState.edit().putLong("sequence", it).apply()
             }
 
-    private data class Publication(val sequence: Long, val values: Map<String, Any?>) {
+    internal class Publication(
+            val sequence: Long,
+            val values: Map<String, Any?>,
+            private val readCompactSupport: suspend () -> Boolean
+    ) {
+        // Either worker may arrive first. Share just the WatchInfo lookup, never the send or put.
+        private val lookup = Mutex()
+        private var compact: Boolean? = null
+
+        suspend fun useCompact(): Boolean = lookup.withLock {
+            compact ?: readCompactSupport().also { compact = it }
+        }
+
+        /**
+         * A retry can be a minute later. Recheck the paired watches and any transient failure.
+         *
+         * Does not wait for a lookup that is still running. [scheduleRetry] has to take the latest
+         * publication and hand it over in one step: a newer one published in between would be
+         * replaced by it in the conflated channel, and its removals would never become durable.
+         */
+        fun resetFormatForRetry() {
+            compact = null
+        }
+
         /** The message and the DataItem carry the same bytes, so they are made once for both. */
         val compressed: ByteArray by lazy {
             WatchPreferenceMessage.encodeCompressed(sequence, values)
@@ -388,20 +414,24 @@ internal class WatchPreferenceSyncCoordinator(context: Context) {
         val sequence = nextPreferenceSequence()
         // One sequence and one immutable envelope feed BOTH transports. The marker in the v1
         // message also lets a new watch distinguish an upgraded sender from a legacy phone.
-        return Publication(sequence, snapshot + (WatchPreferenceSyncProtocol.SEQUENCE_KEY to sequence))
-                .also { latestPublication = it }
+        return Publication(sequence,
+                snapshot + (WatchPreferenceSyncProtocol.SEQUENCE_KEY to sequence),
+                ::watchesReadCompactSnapshots).also { latestPublication = it }
     }
 
     private suspend fun putPreferenceSnapshot(publication: Publication) {
         try {
-            if (watchesReadCompactSnapshots()) {
+            if (publication.useCompact()) {
                 putCompactSnapshot(publication)
             } else {
-                PreferencePusher.pushPreferences(
-                        appContext,
-                        SnapshotPreferences(publication.values),
-                        CommPaths.PREFERENCES_PREFIX,
-                        urgent = true)
+                // The legacy path builds and sorts a full key inventory and serializes a DataMap.
+                withContext(Dispatchers.Default) {
+                    PreferencePusher.pushPreferences(
+                            appContext,
+                            SnapshotPreferences(publication.values),
+                            CommPaths.PREFERENCES_PREFIX,
+                            urgent = true)
+                }
             }
             finishRefreshes(publication.sequence)
             if (publication === latestPublication) {
@@ -409,8 +439,6 @@ internal class WatchPreferenceSyncCoordinator(context: Context) {
                 retryJob?.cancel()
                 retryJob = null
             }
-        } catch (e: CancellationException) {
-            throw e
         } catch (e: GooglePlayServicesRepairableException) {
             finishRefreshes(publication.sequence, e)
             GoogleApiAvailability.getInstance()
@@ -418,6 +446,9 @@ internal class WatchPreferenceSyncCoordinator(context: Context) {
             Timber.w(e, "Watch preference sync requires Play Services repair")
             if (publication === latestPublication) scheduleRetry()
         } catch (e: Exception) {
+            // A cancelled Play Services Task can throw CancellationException while the worker
+            // itself is still active. Keep it alive for a retry and future edits.
+            currentCoroutineContext().ensureActive()
             finishRefreshes(publication.sequence, e)
             if (WearableAvailability.isApiUnavailable(e)) {
                 Timber.w(e, "Wearable API unavailable on this device; stopping preference sync")
@@ -465,9 +496,8 @@ internal class WatchPreferenceSyncCoordinator(context: Context) {
         } finally {
             items.release()
         }
-    } catch (e: CancellationException) {
-        throw e
     } catch (e: Exception) {
+        currentCoroutineContext().ensureActive()
         // The put or the send that follows meets the same failure and handles it.
         Timber.d(e, "Could not ask which preference snapshot the watch reads")
         false
@@ -481,7 +511,8 @@ internal class WatchPreferenceSyncCoordinator(context: Context) {
 
     private suspend fun sendImmediatePreferenceMessage(publication: Publication) {
         try {
-            val compact = watchesReadCompactSnapshots()
+            val compact = publication.useCompact()
+            if (publication !== latestPublication) return
             val bytes = withContext(Dispatchers.Default) {
                 if (compact) {
                     publication.compressed
@@ -493,9 +524,8 @@ internal class WatchPreferenceSyncCoordinator(context: Context) {
             // before giving it to Play Services; a send already started is allowed to finish.
             if (publication !== latestPublication) return
             messageClient.sendMessageToNearestClient(nodeClient, CommPaths.MESSAGE_APPLY_PREFERENCES, bytes)
-        } catch (e: CancellationException) {
-            throw e
         } catch (e: Exception) {
+            currentCoroutineContext().ensureActive()
             Timber.d(e, "Immediate preference message not delivered (DataItem still applies)")
         }
     }
@@ -597,7 +627,10 @@ internal class WatchPreferenceSyncCoordinator(context: Context) {
         retryJob = scope.launch {
             delay(waitMs)
             retryJob = null
-            latestPublication?.let(delivery::retryData)
+            latestPublication?.let {
+                it.resetFormatForRetry()
+                delivery.retryData(it)
+            }
         }
     }
 }

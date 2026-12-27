@@ -123,6 +123,7 @@
 - **Erasing the seconds of an action no longer closes the app.** Skip and Reverse by seconds keep the amount they had. Their field also shows its line again, and Reverse names it correctly.
 - **Desaturated color is calmer than the cover on every cover.** With the light theme it made no difference on green, blue and purple covers, and it made pale ones stronger.
 - **The names of the tabs stand in the middle of their row.** They were a little too high beside an icon.
+- **Settings keep reaching the watch.** If Google Play services dropped one delivery, the phone could stop sending them until its app started again.
 
 ## Unreleased
 
