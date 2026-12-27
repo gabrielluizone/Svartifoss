@@ -191,7 +191,10 @@ The second half. Adds the width axis as a way to fit, moving strips, flaps, and 
 2. **Pickers.** 37 layouts are visible then, against 17 now. Decide with the owner how they are grouped or ordered in the layout grid, on Home and on the watch.
 3. **Documentation.** The section on layouts in `CLAUDE.md` is written. The counts and lists of layouts in `README.md` and `docs/index.html` describe the released app, so they change with the release of 5.0, and so does the gallery above.
 4. **Baseline Profile.** Done in `tools/baseline-profile/make-rules.py`, which lists whole packages by name. The two files that ship get `common/scene` with the next recording, before the release.
-5. **All 20 together.** Memory after opening each one in turn, processor time of each against Expressive, and the phone's grid of 37 pictures.
+5. **All 20 together.** Measured on 2026-12-27 with the debug builds:
+   - **Memory of the watch app** (192 dp emulator, which does not count the graphics chip's share), three seconds after opening it with a song: Expressive 106.6 MB, the eleven layouts of stages 4 to 6 from 105.3 (Ticket) to 111.5 (Countdown), Cookie 110.0. After six more songs in a row Expressive has 9.0 MB more, and they have between 7.4 and 9.1, so none of them keeps the pictures of old songs.
+   - **Pictures for the phone's grid** (Pixel 3, screen off, 250 pixels wide): 5 to 30 ms each. The first of a layout also makes its fonts and takes 18 to 147 ms, the longest being Cutout, and the longest title takes up to 114 ms there. The grid draws one at a time and none while it scrolls, so nothing was changed. `SceneSheetReceiver` writes these times to the log.
+   - Open: processor time of each against Expressive, on the real watch.
 
 **Gate of stages 2 to 7.** Unit tests of the modules touched, the debug sheet compared with the drawings, both apps installed on the owner's phone and watch, the owner's look, the status table and a `CHANGELOG.md` entry.
 
