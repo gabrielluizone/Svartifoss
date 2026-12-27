@@ -13288,14 +13288,7 @@ class WatchPreviewView @JvmOverloads constructor(
             screenBounds: RectF,
             dp: (Float) -> Float
     ) {
-        val accent = albumAccent()
-        val theme = screenThemeSpec()
-
-        val sideContainer = tonal(accent, .74f, .40f, .85f)
-        val centerContainer = tonal(accent, .87f, .30f, .70f)
-        val onContainer = tonal(accent, .16f, .25f, .60f)
         val artistColor = artistTextColor()
-        val progressColor = resolveTint(progressMode, progressCustom, progressDesaturated)
 
         if (alwaysShowTime || clockPreviewForced()) drawFaceClock(canvas, cx, cy - radius, dp)
 
@@ -13344,80 +13337,68 @@ class WatchPreviewView @JvmOverloads constructor(
             }
         }
 
-        val sideWidth = dp(if (largeScreen) 48f else 42f)
-        val sideHeight = dp(if (largeScreen) 58f else 50f)
-        val ringBox = dp(if (largeScreen) 78f else 62f)
-        val cookieSize = dp(CenterTouchSize.cookieDp(min(deviceWidthDp, deviceHeightDp)))
-        val gap = dp(4f)
-        val sideOffset = ringBox / 2f + gap + sideWidth / 2f
-        // Every other control-style theme only fades or scales these icons; only Hidden zeroes
-        // them out. Expressive's cookie/transport row is its one visual focus, so mirror the
-        // watch: always show these icons at full opacity - Hidden becomes a no-op here.
-        val expressiveIconAlpha = ((theme.iconAlpha.takeIf { it > 0f } ?: 1f) * 255).toInt().coerceIn(0, 255)
-        val expressiveControlsVisible = true
-        if (expressiveControlsVisible) {
-            fillPaint.color = sideContainer
-            // Corner radius = half the shorter (width) side -> rounded top and bottom.
-            val sideCorner = sideWidth / 2f
-            for (side in intArrayOf(-1, 1)) {
-                val bcx = cx + side * sideOffset
-                canvas.drawRoundRect(bcx - sideWidth / 2f, cy - sideHeight / 2f,
-                        bcx + sideWidth / 2f, cy + sideHeight / 2f,
-                        sideCorner, sideCorner, fillPaint)
-            }
-            drawStepAction(canvas, false, cx - sideOffset,
-                    cy,
-                    sideWidth * 0.5f * theme.iconScale,
-                    onContainer,
-                    expressiveIconAlpha
-            )
-            drawStepAction(canvas, true, cx + sideOffset,
-                    cy,
-                    sideWidth * 0.5f * theme.iconScale,
-                    onContainer,
-                    expressiveIconAlpha
-            )
-        }
-
-        // Cookie button + contour-following ring. Paused flattens both into plain circles and
-        // swaps the icon, matching the watch face's morph.
-        val playing = isPlayingShown()
-        val cookieModulation = if (playing) COOKIE_MODULATION else 0f
-        val ringModulation = if (playing) RING_MODULATION else 0f
-        val cookieRadius = cookieSize / 2f / (1f + COOKIE_MODULATION)
-        if (expressiveControlsVisible) {
-            fillPaint.color = centerContainer
-            val cookiePath = contourPath(cx, cy, cookieRadius, cookieModulation, 0f, 360f).apply { close() }
-            canvas.drawPath(cookiePath, fillPaint)
-            drawIcon(canvas,
-                    transportGlyphRes(playing),
-                    cx, cy, cookieSize * 0.48f * theme.iconScale, onContainer,
-                    expressiveIconAlpha)
-        }
-
-        val stroke = dp(if (largeScreen) 4f else 3f)
-        val ringRadius = (ringBox / 2f - stroke) / (1f + RING_MODULATION)
-        val sweep = progressFraction() * 360f
-        val halfGap = RING_GAP_DEGREES / 2f
-        strokePaint.strokeWidth = stroke
-        strokePaint.strokeCap = Paint.Cap.ROUND
-        // Track wraps back to 12 o'clock (no gap at the start); one gap straddles the playhead.
-        strokePaint.color = 0x4DFFFFFF
-        if (sweep + halfGap < 360f) {
-            canvas.drawPath(contourPath(cx, cy, ringRadius, ringModulation, sweep + halfGap, 360f), strokePaint)
-        }
-        if (sweep > halfGap) {
-            strokePaint.color = progressColor
-            canvas.drawPath(contourPath(cx, cy, ringRadius, ringModulation, 0f, sweep - halfGap), strokePaint)
-        }
-        // No thumb dot - the gap between the played and track segments marks the position,
-        // matching the watch face.
+        drawExpressiveTransport(canvas, cx, cy, dp)
 
         if (trackTimeVisible()) drawTransportTime(canvas, geometryFor(cx, cy), dp)
 
         // The watch's expressive face has no default queue/volume/overflow trio - that row is
         // left entirely to the user's configured mini buttons.
         drawBottomChrome(canvas, cx, cy, radius, dp, "expressive")
+    }
+
+    /** Expressive's previous, play in its ring and next, around the middle at [cx], [cy]. They are its
+     *  one way to play, so Hidden does not take their icons away. */
+    private fun drawExpressiveTransport(canvas: Canvas, cx: Float, cy: Float, dp: (Float) -> Float) {
+        val accent = albumAccent()
+        val theme = screenThemeSpec()
+        val alpha = ((theme.iconAlpha.takeIf { it > 0f } ?: 1f) * 255).toInt().coerceIn(0, 255)
+        val ink = tonal(accent, .16f, .25f, .70f)
+        val largeScreen = min(deviceWidthDp, deviceHeightDp) >= 225f
+        val sideWidth = dp(if (largeScreen) 48f else 42f)
+        val sideHeight = dp(if (largeScreen) 58f else 50f)
+        val ringBox = dp(if (largeScreen) 78f else 62f)
+        val cookieSize = dp(CenterTouchSize.cookieDp(min(deviceWidthDp, deviceHeightDp)))
+        val sideOffset = ringBox / 2f + dp(4f) + sideWidth / 2f
+        fillPaint.shader = null
+        fillPaint.style = Paint.Style.FILL
+        for (next in listOf(false, true)) {
+            val x = cx + if (next) sideOffset else -sideOffset
+            // Rounded by half its width, the shorter side.
+            fillPaint.color = tonal(accent, .74f, .40f, .92f)
+            canvas.drawRoundRect(x - sideWidth / 2f, cy - sideHeight / 2f, x + sideWidth / 2f,
+                    cy + sideHeight / 2f, sideWidth / 2f, sideWidth / 2f, fillPaint)
+            drawStepAction(canvas, next, x, cy, sideHeight * .5f * theme.iconScale, ink, alpha)
+        }
+
+        // Cookie button + contour-following ring. Paused flattens both into plain circles and
+        // swaps the icon, matching the watch face's morph.
+        val playing = isPlayingShown()
+        val cookieRadius = cookieSize / 2f / (1f + COOKIE_MODULATION)
+        fillPaint.color = tonal(accent, .87f, .30f, .90f)
+        canvas.drawPath(contourPath(cx, cy, cookieRadius, if (playing) COOKIE_MODULATION else 0f,
+                0f, 360f).apply { close() }, fillPaint)
+        drawIcon(canvas, transportGlyphRes(playing), cx, cy, cookieSize * .48f * theme.iconScale,
+                ink, alpha)
+
+        val ringModulation = if (playing) RING_MODULATION else 0f
+        val stroke = dp(if (largeScreen) 4f else 3f)
+        val ringRadius = (ringBox / 2f - stroke) / (1f + RING_MODULATION)
+        val sweep = progressFraction() * 360f
+        val halfGap = RING_GAP_DEGREES / 2f
+        strokePaint.shader = null
+        strokePaint.style = Paint.Style.STROKE
+        strokePaint.strokeWidth = stroke
+        strokePaint.strokeCap = Paint.Cap.ROUND
+        // Track wraps back to 12 o'clock (no gap at the start); one gap straddles the playhead and
+        // marks the position, so there is no thumb dot.
+        strokePaint.color = 0x4DFFFFFF
+        if (sweep + halfGap < 360f) {
+            canvas.drawPath(contourPath(cx, cy, ringRadius, ringModulation, sweep + halfGap, 360f), strokePaint)
+        }
+        if (sweep > halfGap) {
+            strokePaint.color = resolveTint(progressMode, progressCustom, progressDesaturated)
+            canvas.drawPath(contourPath(cx, cy, ringRadius, ringModulation, 0f, sweep - halfGap), strokePaint)
+        }
     }
 
     /**
@@ -15557,10 +15538,8 @@ class WatchPreviewView @JvmOverloads constructor(
             Color.WHITE
         }
         val theme = screenThemeSpec()
-        val essentialTransport = kind == "material"
-        val controlsVisible = playerControlsVisible || essentialTransport
-        val iconAlpha = ((if (essentialTransport) theme.iconAlpha.takeIf { it > 0f } ?: 1f
-                else theme.iconAlpha) * 255).toInt().coerceIn(0, 255)
+        val controlsVisible = playerControlsVisible
+        val iconAlpha = (theme.iconAlpha * 255).toInt().coerceIn(0, 255)
         val miniConfigured = activeMiniButtonIcons().isNotEmpty()
         // Through the mini-button mode, as the watch's `active` is: a row set to "never"
         // reserves no band, and the Up Next pill takes it instead.
@@ -16288,60 +16267,7 @@ class WatchPreviewView @JvmOverloads constructor(
             "material" -> {
                 header(cy - radius + dp(51f), compact = false, showArtist = true)
 
-                val centerCircleR = radius * 0.30f
-                val skipIconSize = dp(30f)
-                val skipOffset = radius * 0.54f
-                val prevX = cx - skipOffset
-                val nextX = cx + skipOffset
-
-                if (controlsVisible) {
-                    drawStepAction(canvas, false, prevX,
-                            cy,
-                            skipIconSize * theme.iconScale,
-                            Color.WHITE,
-                            iconAlpha
-                    )
-                }
-
-                val strokeW = dp(4.5f)
-                strokePaint.strokeWidth = strokeW
-                strokePaint.strokeCap = Paint.Cap.ROUND
-                strokePaint.shader = null
-                val progressRect = RectF(
-                        cx - centerCircleR,
-                        cy - centerCircleR,
-                        cx + centerCircleR,
-                        cy + centerCircleR
-                )
-
-                strokePaint.color = 0x2DFFFFFF
-                canvas.drawArc(progressRect, -90f, 360f, false, strokePaint)
-
-                strokePaint.color = progressColor
-                val sweep = progressFraction() * 360f
-                canvas.drawArc(progressRect, -90f, sweep, false, strokePaint)
-
-                if (controlsVisible) {
-                    fillPaint.shader = null
-                    fillPaint.color = 0x19FFFFFF
-                    val innerR = centerCircleR - strokeW
-                    canvas.drawCircle(cx, cy, innerR, fillPaint)
-
-                    playGlyph(
-                            cx + if (isPlayingShown()) 0f else dp(1f),
-                            cy,
-                            dp(if (isPlayingShown()) 34f else 38f)
-                    )
-                }
-
-                if (controlsVisible) {
-                    drawStepAction(canvas, true, nextX,
-                            cy,
-                            skipIconSize * theme.iconScale,
-                            Color.WHITE,
-                            iconAlpha
-                    )
-                }
+                drawMaterialTransport(canvas, cx, cy, radius, dp)
 
                 if (trackTimeVisible()) drawTransportTime(canvas, geometry, dp)
             }
@@ -16349,6 +16275,45 @@ class WatchPreviewView @JvmOverloads constructor(
 
         if (alwaysShowTime || clockPreviewForced()) drawFaceClock(canvas, cx, cy - radius, dp)
         drawBottomChrome(canvas, cx, cy, radius, dp, kind)
+    }
+
+    /** Material's previous, play in its ring and next, around the middle at [cx], [cy]. They are all
+     *  the layout has to play with, so neither Hidden nor the controls switch takes them away. */
+    private fun drawMaterialTransport(
+            canvas: Canvas, cx: Float, cy: Float, radius: Float, dp: (Float) -> Float
+    ) {
+        val theme = screenThemeSpec()
+        val alpha = ((theme.iconAlpha.takeIf { it > 0f } ?: 1f) * 255).toInt().coerceIn(0, 255)
+        val scale = theme.iconScale
+        val disc = radius * FaceGeometry.Material.DISC
+        val stroke = dp(FaceGeometry.Material.RING_DP)
+        val sideOffset = dp(FaceGeometry.Material.sideOffsetDp(2f * radius / dp(1f)))
+
+        fillPaint.shader = null
+        fillPaint.style = Paint.Style.FILL
+        fillPaint.color = 0x19FFFFFF
+        canvas.drawCircle(cx, cy, disc - stroke, fillPaint)
+
+        // All of the ring's width lies inside the disc.
+        val ring = RectF(cx - disc, cy - disc, cx + disc, cy + disc).apply {
+            inset(stroke / 2f, stroke / 2f)
+        }
+        strokePaint.shader = null
+        strokePaint.style = Paint.Style.STROKE
+        strokePaint.strokeWidth = stroke
+        strokePaint.strokeCap = Paint.Cap.ROUND
+        strokePaint.color = 0x2DFFFFFF
+        canvas.drawArc(ring, -90f, 360f, false, strokePaint)
+        strokePaint.color = resolveTint(progressMode, progressCustom, progressDesaturated)
+        canvas.drawArc(ring, -90f, progressFraction() * 360f, false, strokePaint)
+
+        val playing = isPlayingShown()
+        drawIcon(canvas, transportGlyphRes(playing), cx + if (playing) 0f else dp(1f), cy,
+                dp(if (playing) 34f else 38f) * scale, Color.WHITE, alpha)
+        for (next in listOf(false, true)) {
+            drawStepAction(canvas, next, cx + if (next) sideOffset else -sideOffset, cy,
+                    dp(30f) * scale, Color.WHITE, alpha)
+        }
     }
 
     private fun tunedPreviewColor(color: Int, lightness: Float, saturation: Float): Int =
