@@ -2,12 +2,16 @@ package com.svartifoss.snfell.watch.theme
 
 import android.content.Context
 import android.graphics.Typeface
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
-import com.svartifoss.snfell.common.UserFontContract
+import com.svartifoss.snfell.common.deleteStagedFonts
 import timber.log.Timber
 import java.io.File
 import java.io.IOException
+import java.io.InputStream
 
 /**
  * The watch's copy of the typeface the user imported on their phone.
@@ -34,6 +38,9 @@ object UserFont {
 
     private const val FONT_DIRECTORY = "userFont"
     private const val FONT_FILE = "user_font.ttf"
+    private val updates = UserFontUpdates()
+    // Imports and clears leave the preference key unchanged. Wake both kinds of Compose reader.
+    private var revision by mutableIntStateOf(0)
 
     /** Set once from `WearMusicCenter.onCreate`, so the context-free resolvers can reach storage. */
     @Volatile
@@ -48,11 +55,13 @@ object UserFont {
     private var cachedTypefaceKey: String? = null
     private var cachedFamilyKey: String? = null
 
-    /** The fingerprint of the file currently on disk, as last written or last read. */
+    /** The fingerprint of the file installed by this process. */
+    @Volatile
     private var storedFingerprint: String? = null
 
     fun initialize(context: Context) {
         appContext = context.applicationContext
+        fontFile(context).parentFile?.deleteStagedFonts()
     }
 
     private fun fontFile(context: Context): File =
@@ -71,29 +80,15 @@ object UserFont {
     fun holds(fingerprint: String): Boolean =
             fingerprint.isNotEmpty() && storedFingerprint == fingerprint && isAvailable()
 
-    /**
-     * Stores newly received font [bytes] and drops the cached typeface built from the previous one.
-     *
-     * Returns true when the font changed, which the caller uses to decide whether anything on
-     * screen needs redrawing - a redundant redelivery must not restyle a face mid-track.
-     */
-    fun store(context: Context, bytes: ByteArray, fingerprint: String): Boolean {
-        if (!UserFontContract.isAcceptableSize(bytes.size.toLong())) {
-            Timber.w("Received user font is %d bytes, outside the accepted range", bytes.size)
-            return false
-        }
-        val file = fontFile(context)
-        val directory = file.parentFile
-        if (directory != null && !directory.isDirectory && !directory.mkdirs()) {
-            Timber.w("Could not create the user font directory on the watch")
-            return false
-        }
+    /** Even a return to the font already on disk supersedes an in-flight replacement. */
+    fun nextUpdate(): Long = updates.next()
+
+    fun store(context: Context, input: InputStream, fingerprint: String, version: Long): Boolean {
         return try {
-            file.writeBytes(bytes)
-            storedFingerprint = fingerprint
-            invalidateCaches()
-            Timber.d("Stored a user font of %d bytes", bytes.size)
-            true
+            updates.store(version, input, fontFile(context)) {
+                storedFingerprint = fingerprint
+                invalidateCaches()
+            }
         } catch (e: IOException) {
             Timber.w(e, "Could not store the received user font")
             false
@@ -101,13 +96,12 @@ object UserFont {
     }
 
     /** Removes the font, after the phone reports that the user cleared theirs. */
-    fun clear(context: Context): Boolean {
+    fun clear(context: Context, version: Long): Boolean = updates.commit(version) {
         val file = fontFile(context)
-        val existed = file.isFile
-        file.delete()
+        val removed = file.delete()
         storedFingerprint = null
         invalidateCaches()
-        return existed
+        removed
     }
 
     private fun invalidateCaches() {
@@ -115,6 +109,7 @@ object UserFont {
         cachedFamily = null
         cachedTypefaceKey = null
         cachedFamilyKey = null
+        revision++
     }
 
     /**
@@ -125,6 +120,7 @@ object UserFont {
      * that was not compiled into the APK, which is the entire point here.
      */
     fun fontFamily(): FontFamily? {
+        revision
         val context = appContext ?: return null
         val file = fontFile(context)
         if (!file.isFile || file.length() == 0L) return null
@@ -146,6 +142,7 @@ object UserFont {
     /** [fontFamily]'s [Typeface] counterpart, for the View-based classic and matejdro faces and the
      *  seek/volume readouts. Null resolves the same way an unknown catalog key does. */
     fun typeface(): Typeface? {
+        revision
         val context = appContext ?: return null
         val file = fontFile(context)
         if (!file.isFile || file.length() == 0L) return null
