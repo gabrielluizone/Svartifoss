@@ -2,6 +2,8 @@ package com.svartifoss.snfell.music
 
 import android.content.ComponentName
 import android.content.Context
+import android.graphics.Bitmap
+import android.media.MediaMetadata
 import android.media.session.MediaController
 import android.media.session.MediaSession
 import android.media.session.MediaSessionManager
@@ -11,6 +13,7 @@ import android.os.Looper
 import android.os.SystemClock
 import com.svartifoss.snfell.NotificationService
 import com.svartifoss.snfell.R
+import com.svartifoss.snfell.notifications.NotificationArtwork
 import com.matejdro.wearutils.lifecycle.Resource
 import timber.log.Timber
 import java.util.concurrent.ConcurrentHashMap
@@ -310,11 +313,32 @@ class ActiveMediaSessionProvider @Inject constructor(private val context: Contex
         updateControllerIfNeeded("session list changed")
     }
 
+    private fun embeddedArt(metadata: MediaMetadata?): Bitmap? =
+            metadata?.getBitmap(MediaMetadata.METADATA_KEY_ALBUM_ART)
+                    ?: metadata?.getBitmap(MediaMetadata.METADATA_KEY_ART)
+                    ?: metadata?.getBitmap(MediaMetadata.METADATA_KEY_DISPLAY_ICON)
+
+    fun artworkFor(controller: MediaController?, metadata: MediaMetadata?): Bitmap? =
+            embeddedArt(metadata) ?: if (controller != null && metadata != null) {
+                NotificationArtwork.coverFor(controller, metadata, isOnlySessionOfPackage(controller.packageName))
+            } else null
+
+    private val artworkChanged: (String?) -> Unit = { pkg ->
+        val controller = value?.data
+        if (controller != null && (pkg == null || pkg == controller.packageName) &&
+                embeddedArt(controller.metadata) == null) {
+            setReportedController(controller, "notification artwork changed")
+        }
+    }
+
     override fun onActive() {
+        // Auto-start itself must never keep the notification listener bound for artwork.
+        if (context !is NotificationService) NotificationArtwork.subscribe(context, artworkChanged)
         activate()
     }
 
     override fun onInactive() {
+        NotificationArtwork.unsubscribe(context, artworkChanged)
         mediaSessionManager.removeOnActiveSessionsChangedListener(this)
         lastSessionTokens = null
 

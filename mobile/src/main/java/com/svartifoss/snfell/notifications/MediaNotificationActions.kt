@@ -208,6 +208,9 @@ object MediaNotificationActions {
                 sessionToken != null ||
                 notification.extras?.containsKey(Notification.EXTRA_MEDIA_SESSION) == true
 
+        if (isMedia) NotificationArtwork.update(context, sbn, sessionToken)
+        else NotificationArtwork.remove(sbn.key)
+
         // Re-use an id only while the action really is the same. In particular, many players
         // replace the PendingIntent and icon in the same notification slot when play becomes
         // pause. A versioned id makes a delayed tap from the watch harmless: once the slot has
@@ -344,6 +347,7 @@ object MediaNotificationActions {
                     }
 
     fun remove(notificationKey: String) {
+        NotificationArtwork.remove(notificationKey)
         val changed = synchronized(this) { notifications.remove(notificationKey) != null }
         if (changed) {
             notifyChanged()
@@ -352,6 +356,7 @@ object MediaNotificationActions {
     }
 
     fun clear() {
+        NotificationArtwork.clear()
         val changed = synchronized(this) {
             val hadEntries = notifications.isNotEmpty()
             notifications.clear()

@@ -20,35 +20,31 @@ that's what a human reviewer actually reads.
 >
 > Android exposes "what's currently playing on this phone" through
 > `MediaSessionManager.getActiveSessions()`, and that API requires the
-> caller to hold notification-listener access. When the user selects
-> "From current media app" for the quick-actions panel, Svartifoss also
-> mirrors up to four buttons from the active media notification so that the
-> watch uses the same actions and icons as the phone player.
+> caller to hold notification-listener access. Some players publish their
+> cover, or buttons such as Like, only in their media notification, so
+> Svartifoss reads those there and shows the same cover and the same
+> buttons on the watch.
 >
 > The app's `NotificationListenerService` implementation filters posted
-> notifications to media playback notifications only. From the current
-> media notification it reads only action labels, action icons and their
-> local `PendingIntent`s. It keeps those intents in process memory, sends
-> only the labels/icons to the paired watch, and invokes an intent when the
-> user taps the corresponding watch button. It does not inspect or retain
-> message bodies, emails or unrelated notification content.
+> notifications to media playback notifications only. From those it reads
+> the cover with its title and artist, the action labels and icons, the
+> actions' local `PendingIntent`s and the app's small icon. It keeps the
+> intents in process memory and invokes one only when the user taps the
+> corresponding button. It does not inspect or retain message bodies,
+> emails or unrelated notification content.
 >
-> the local Wearable Data Layer connection (Bluetooth/Wi-Fi Direct between
-> the user's own two devices). It is never sent to any server we operate,
-> and no notification content of any kind leaves the device.
-> Playback metadata and media-action labels/icons are sent only to the
-> user's own paired Wear OS watch over the Wearable Data Layer connection.
+> Playback metadata, covers and media-action labels/icons are sent only to
+> the user's own paired Wear OS watch over the local Wearable Data Layer
+> connection (Bluetooth/Wi-Fi Direct between the user's own two devices).
 > They are never sent to any server we operate.
-> the local Wearable Data Layer connection (Bluetooth/Wi-Fi Direct between
-> the user's own two devices). It is never sent to any server we operate,
-> and no notification content of any kind leaves the device.
 
 ## If asked "does your app read notification content?"
 
 > Svartifoss does not read message, email or unrelated notification content.
-> It reads media-session playback metadata and, only for the active media
-> notification, the action labels/icons needed to reproduce its controls on
-> the paired watch.
+> It reads media-session playback metadata and, only from the notifications
+> of media players, the cover with its title and artist and the action
+> labels/icons, to show the same song and the same controls on the paired
+> watch.
 
 ## If asked for a demo video / test instructions
 

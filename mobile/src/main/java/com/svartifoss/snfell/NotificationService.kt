@@ -21,6 +21,7 @@ import com.svartifoss.snfell.music.ActiveMediaSessionProvider
 import com.svartifoss.snfell.music.MusicService
 import com.svartifoss.snfell.music.isPlaying
 import com.svartifoss.snfell.notifications.MediaNotificationActions
+import com.svartifoss.snfell.notifications.NotificationArtwork
 import com.matejdro.wearutils.lifecycle.Resource
 import com.matejdro.wearutils.messages.sendMessageToNearestClient
 import com.matejdro.wearutils.preferences.definition.Preferences
@@ -250,7 +251,7 @@ class NotificationService : NotificationListenerService() {
 
         /** Whether anybody needs the listener. [autoStart] stands in for the stored setting. */
         private fun isNeeded(preferences: SharedPreferences, autoStart: Boolean? = null): Boolean =
-                !ending && (playerIconsNeeded ||
+                !ending && (NotificationArtwork.needed || playerIconsNeeded ||
                         (autoStart ?: MiscPreferences.isAnyKindOfAutoStartEnabled(preferences)) ||
                         Preferences.getString(preferences, MiscPreferences.WEAR_QUICK_PANEL_SOURCE) == "session")
 

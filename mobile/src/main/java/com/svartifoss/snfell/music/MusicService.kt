@@ -99,6 +99,7 @@ import com.svartifoss.snfell.di.GlobalConfig
 import com.svartifoss.snfell.di.MusicServiceSubComponent
 import com.svartifoss.snfell.notifications.AppGlyphStore
 import com.svartifoss.snfell.notifications.MediaNotificationActions
+import com.svartifoss.snfell.notifications.NotificationArtwork
 import com.svartifoss.snfell.notifications.NotificationProvider
 import com.svartifoss.snfell.notifications.QuickActionSource
 import com.svartifoss.snfell.notifications.chooseQuickActionSource
@@ -2146,6 +2147,7 @@ class MusicService : LifecycleService(), MessageClient.OnMessageReceivedListener
                     // Bitmap to reduce memory pressure. The system notification resolver handles
                     // these automatically; we need an explicit fallback to match.
                     ?: loadBitmapFromUriCached(artUriString)
+                    ?: NotificationArtwork.coverFor(mediaController, meta, mediaController.isOnlySessionOfItsPackage())
 
                 // A streaming client's bitmap is often a thumbnail sized for its own notification -
                 // SoundCloud's is 100px square - while transmitToWear scales whatever it gets up to

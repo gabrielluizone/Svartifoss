@@ -1174,8 +1174,7 @@ class WatchFaceFragment : Fragment() {
     private fun pushNowPlaying(metadata: MediaMetadata?) {
         trackDurationMs = metadata?.getLong(MediaMetadata.METADATA_KEY_DURATION) ?: -1L
         val art = keepIfSame(customBackdrop
-                ?: metadata?.getBitmap(MediaMetadata.METADATA_KEY_ALBUM_ART)
-                ?: metadata?.getBitmap(MediaMetadata.METADATA_KEY_ART))
+                ?: (activity as? MainActivity)?.activeMediaSession()?.artworkFor(mediaController, metadata))
         contentPreviews {
             it.setNowPlaying(
                     art,

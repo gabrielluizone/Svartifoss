@@ -713,8 +713,7 @@ class MainActivity : WearCompanionPhoneActivity(),
     }
 
     private fun artOf(metadata: MediaMetadata?): Bitmap? =
-            metadata?.getBitmap(MediaMetadata.METADATA_KEY_ART)
-                    ?: metadata?.getBitmap(MediaMetadata.METADATA_KEY_ALBUM_ART)
+            viewmodel.activeMediaSessionProvider.artworkFor(miniPlayerController, metadata)
 
     /** Puts [art] on the mini player (and the open details sheet) and derives the accent from it. */
     private fun applyMiniPlayerArt(art: Bitmap?, description: String?) {
@@ -1053,8 +1052,7 @@ class MainActivity : WearCompanionPhoneActivity(),
         detailArtist?.isSelected = true
 
         detailAlbumArt?.setOnClickListener {
-            val art = miniPlayerController?.metadata?.getBitmap(MediaMetadata.METADATA_KEY_ART)
-                ?: miniPlayerController?.metadata?.getBitmap(MediaMetadata.METADATA_KEY_ALBUM_ART)
+            val art = displayedMiniArt
             if (art != null) showAlbumArtFullscreen(art)
         }
 
@@ -1121,8 +1119,7 @@ class MainActivity : WearCompanionPhoneActivity(),
         detailArtist?.text = artist
         detailArtist?.isSelected = true
 
-        val art = metadata?.getBitmap(MediaMetadata.METADATA_KEY_ART)
-            ?: metadata?.getBitmap(MediaMetadata.METADATA_KEY_ALBUM_ART)
+        val art = artOf(metadata)
         if (art != null) {
             detailAlbumArt?.scaleType = android.widget.ImageView.ScaleType.CENTER_CROP
             detailAlbumArt?.setImageBitmap(art)
