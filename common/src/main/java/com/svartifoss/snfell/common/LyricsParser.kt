@@ -68,36 +68,39 @@ object LyricsParser {
      */
     private val WORD_TIMESTAMP = Regex("""<(\d{1,3}):(\d{1,2})(?:[.:](\d{1,3}))?>""")
 
+    /** The phone only needs to know whether the watch will find at least one timed line. */
+    fun hasTimedLine(lrc: String): Boolean =
+            lrc.lineSequence().any { it.startsWith('[') && TIMESTAMP.matchesAt(it, 0) }
+
     fun parseSynced(lrc: String): List<LyricLine> {
         val lines = mutableListOf<LyricLine>()
         val offsetMs = OFFSET_TAG.find(lrc)?.groupValues?.get(1)?.toLongOrNull() ?: 0L
 
         for (raw in lrc.lineSequence()) {
-            val stamps = TIMESTAMP.findAll(raw).toList()
-            if (stamps.isEmpty()) continue
+            if (!raw.startsWith('[')) continue
 
             // Only the timestamps forming an unbroken run from the start of the line are prefixes.
             // Anything later sits inside the lyric itself and is text, not timing - a line like
             // "we met at [12:30] sharp" must keep those words rather than be re-timed by them.
             var cursor = 0
-            val prefixes = stamps.takeWhile { match ->
+            val prefixes = TIMESTAMP.findAll(raw).takeWhile { match ->
                 (match.range.first == cursor).also { if (it) cursor = match.range.last + 1 }
-            }
+            }.toList()
             if (prefixes.isEmpty()) continue
 
             val body = raw.substring(cursor)
             // Collapse the whitespace the stripped word tags leave behind, so a karaoke-timed
             // line does not come out double-spaced between every word.
-            val text = WORD_TIMESTAMP.replace(body, "")
-                    .replace(WHITESPACE_RUN, " ")
-                    .trim()
+            val tagged = '<' in body
+            val stripped = if (tagged) WORD_TIMESTAMP.replace(body, "") else body
+            val text = stripped.replace(WHITESPACE_RUN, " ").trim()
 
             // Word times are absolute, tied to the one occurrence of the line they were written
             // against - reusing them for a `[00:12][01:30]same words` repeat would put the second
             // occurrence's highlight wherever the first one's words happened to fall. A line that
             // repeats via multiple leading timestamps is therefore never given word timing, only
             // the line-level one every repeat already gets.
-            val words = if (prefixes.size == 1) wordsIn(body, offsetMs) else emptyList()
+            val words = if (tagged && prefixes.size == 1) wordsIn(body, offsetMs) else emptyList()
 
             for (stamp in prefixes) {
                 // Clamped at zero: a large positive offset on a track whose first line is already
@@ -108,7 +111,8 @@ object LyricsParser {
             }
         }
 
-        return lines.sortedBy { it.timeMs }
+        lines.sortBy { it.timeMs }
+        return lines
     }
 
     /**

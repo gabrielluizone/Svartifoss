@@ -1,10 +1,11 @@
 package com.svartifoss.snfell.music
 
+import com.svartifoss.snfell.common.LyricsParser
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import org.json.JSONArray
+import org.json.JSONException
 import org.json.JSONObject
-import timber.log.Timber
 import java.io.IOException
 import java.net.HttpURLConnection
 import java.net.URL
@@ -69,7 +70,7 @@ object LyricsFetcher {
                 }
                 when (val response = get(url)) {
                     null -> null
-                    else -> parseObject(JSONObject(response))
+                    else -> parseExact(response)
                 }
             }
 
@@ -144,15 +145,27 @@ object LyricsFetcher {
         }
     }
 
-    private fun parseArray(body: String): List<LyricsCandidate> = try {
+    internal fun parseExact(body: String): LyricsCandidate = try {
+        parseObject(JSONObject(body))
+    } catch (e: JSONException) {
+        throw LookupFailed("Unreadable exact response", e)
+    }
+
+    internal fun parseArray(body: String): List<LyricsCandidate> = try {
         val array = JSONArray(body)
-        (0 until array.length()).mapNotNull { index ->
+        val candidates = (0 until array.length()).mapNotNull { index ->
             array.optJSONObject(index)?.let(::parseObject)
         }
-    } catch (e: Exception) {
-        Timber.w(e, "Could not parse LRCLIB search response")
-        emptyList()
+        if (array.length() > 0 && candidates.isEmpty()) throw LookupFailed("No readable search results")
+        candidates
+    } catch (e: JSONException) {
+        // An invalid response must not be remembered as a successful empty search.
+        throw LookupFailed("Unreadable search response", e)
     }
+
+    // Android's optString can turn JSON null into the literal text "null".
+    private fun JSONObject.lyric(field: String): String? =
+            (opt(field) as? String)?.takeIf { it.isNotBlank() }?.take(MAX_LYRIC_CHARS)
 
     private fun parseObject(item: JSONObject): LyricsCandidate = LyricsCandidate(
             trackName = item.optString("trackName"),
@@ -160,8 +173,9 @@ object LyricsFetcher {
             // Sent as a number that may carry a fraction.
             durationSec = item.optDouble("duration", 0.0).toLong(),
             instrumental = item.optBoolean("instrumental", false),
-            plain = item.optString("plainLyrics").takeIf { it.isNotBlank() }?.take(MAX_LYRIC_CHARS),
-            synced = item.optString("syncedLyrics").takeIf { it.isNotBlank() }?.take(MAX_LYRIC_CHARS))
+            plain = item.lyric("plainLyrics"),
+            // Check before ranking so a malformed record cannot hide a genuinely timed match.
+            synced = item.lyric("syncedLyrics")?.takeIf(LyricsParser::hasTimedLine))
 
     private fun encode(value: String): String = URLEncoder.encode(value, "UTF-8")
 }

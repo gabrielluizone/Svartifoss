@@ -9,6 +9,16 @@ import org.junit.Test
  * the artist's name as its first verse never reports an error, it just looks broken on the wrist.
  */
 class LyricsParserTest {
+    @Test
+    fun phoneProbeAndWatchParserAgreeOnPrefixesGapsAndMalformedTags() {
+        val samples = listOf("", "untimed", "text [00:05]", " [00:03]", "[00:1.2345]",
+                "[ar:artist]\n[offset:20]", "[00:01]", "[ti:name]\r\n[010:02:22]x",
+                "[00:01][00:02]x", "[00:01]<00:01>x", "x\r[1:2]x", "[ti:t][00:00]x")
+        for (sample in samples) {
+            assertEquals(sample, LyricsParser.parseSynced(sample).isNotEmpty(), LyricsParser.hasTimedLine(sample))
+        }
+    }
+
 
     @Test
     fun `parses minutes seconds and hundredths`() {
