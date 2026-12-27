@@ -32,6 +32,18 @@ class WatchFontTest {
     }
 
     @Test
+    fun ambientTrackFontsInheritTheThemeAndRespectEachOverride() {
+        val themed = NowPlayingFaceState(ambient = true, fontKey = "inter",
+                titleFontKey = "follow", artistFontKey = "follow")
+        assertEquals(InterFamily, themed.titleFont)
+        assertEquals(InterFamily, themed.artistFont)
+
+        val overridden = themed.copy(titleFontKey = "montserrat", artistFontKey = "google_sans")
+        assertEquals(MontserratFamily, overridden.titleFont)
+        assertEquals(GoogleSansFamily, overridden.artistFont)
+    }
+
+    @Test
     fun queueTrackFontMatchesPlayerWithoutAddingSyntheticBold() {
         val styles = watchTrackTextStyles(preferences(mapOf(
                 "wear_screen_face" to "expressive",

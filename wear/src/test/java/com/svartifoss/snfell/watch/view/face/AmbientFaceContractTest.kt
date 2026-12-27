@@ -104,6 +104,27 @@ class AmbientFaceContractTest {
         }
     }
 
+    /** AOD owns its colours and sizes, but the title and artist still have independent families. */
+    @Test
+    fun ambientTrackLinesUseTheSelectedFamilies() {
+        val textCall = Regex("""\bText\(""")
+        val trackLine = Regex("""\btext\s*=\s*state\.(title|artist)\b""")
+        val checked = mutableSetOf<String>()
+        val offenders = mutableListOf<String>()
+        ambientFaceBodies().forEach { (name, body) ->
+            for (call in body.split(textCall).drop(1)) {
+                val role = trackLine.find(call)?.groupValues?.get(1) ?: continue
+                checked += name.substringAfter(':') + "." + role
+                if (!Regex("""\bfontFamily\s*=\s*state\.${role}Font\b""").containsMatchIn(call)) {
+                    offenders += "$name ($role)"
+                }
+            }
+        }
+        assertTrue("Missing ambient lines in sweep: $checked", checked.containsAll(listOf(
+                "FrameAmbient.title", "FrameAmbient.artist", "RibbonAmbient.title", "RibbonAmbient.artist")))
+        assertTrue("Ambient lines ignoring the selected font: $offenders", offenders.isEmpty())
+    }
+
     /**
      * The host's clock is drawn above the faces.
      *

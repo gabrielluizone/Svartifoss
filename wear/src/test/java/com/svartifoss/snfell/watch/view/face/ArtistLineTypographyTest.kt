@@ -53,6 +53,8 @@ class ArtistLineTypographyTest {
                 "ChatAmbient" to "AOD variant",
                 "CuratedAmbientFace" to "AOD variant",
                 "ExpressiveAmbientFace" to "AOD variant",
+                "FrameAmbient" to "AOD variant",
+                "RibbonAmbient" to "AOD variant",
                 "ChronoAmbientFace" to "AOD variant",
                 "MetadataAmbient" to "AOD variant",
                 "SplitAmbient" to "AOD variant",
@@ -179,10 +181,11 @@ class ArtistLineTypographyTest {
                     ?: throw AssertionError(
                             "Could not locate the face sources from ${File(".").absolutePath}")
 
+    // Keep the owning top-level composable after a local drawing helper such as RibbonAmbient's rail.
     private fun functionStarts(lines: List<String>): List<Pair<Int, String>> =
             lines.mapIndexedNotNull { index, line ->
                 Regex("""^(?:internal |private |public )?fun ([A-Za-z0-9_.]+)""")
-                        .find(line.trim())
+                        .find(line)
                         ?.let { (index + 1) to it.groupValues[1] }
             }
 

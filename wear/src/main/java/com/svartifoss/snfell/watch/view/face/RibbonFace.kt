@@ -42,7 +42,6 @@ import androidx.wear.compose.material3.Text
 import com.svartifoss.snfell.common.FaceGeometry
 import com.svartifoss.snfell.common.TitleBand
 import com.svartifoss.snfell.common.RoundScreenText
-import com.svartifoss.snfell.watch.theme.GoogleSansFamily
 import com.svartifoss.snfell.watch.view.compose.FaceClock
 
 /**
@@ -352,7 +351,7 @@ private fun RibbonAmbient(state: NowPlayingFaceState) {
                     Text(
                             text = state.artist,
                             color = tint.copy(alpha = .62f * intensity),
-                            fontFamily = GoogleSansFamily,
+                            fontFamily = state.artistFont,
                             fontSize = 12.sp,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
@@ -363,7 +362,7 @@ private fun RibbonAmbient(state: NowPlayingFaceState) {
                 Text(
                         text = state.title,
                         color = tint.copy(alpha = .86f * intensity),
-                        fontFamily = GoogleSansFamily,
+                        fontFamily = state.titleFont,
                         fontWeight = FontWeight.SemiBold,
                         fontSize = 15.sp,
                         maxLines = 2,

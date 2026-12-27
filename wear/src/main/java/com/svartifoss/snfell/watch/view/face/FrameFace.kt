@@ -42,7 +42,6 @@ import androidx.wear.compose.material3.Text
 import com.svartifoss.snfell.common.AdaptiveTextContrast
 import com.svartifoss.snfell.common.FaceGeometry
 import com.svartifoss.snfell.common.PaletteTransforms
-import com.svartifoss.snfell.watch.theme.GoogleSansFamily
 import com.svartifoss.snfell.watch.theme.WatchTheme
 import com.svartifoss.snfell.watch.view.compose.FaceClock
 
@@ -346,7 +345,7 @@ private fun FrameAmbient(state: NowPlayingFaceState) {
                     Text(
                             text = state.artist,
                             color = tint.copy(alpha = .62f * intensity),
-                            fontFamily = GoogleSansFamily,
+                            fontFamily = state.artistFont,
                             fontSize = 11.sp,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis)
@@ -356,7 +355,7 @@ private fun FrameAmbient(state: NowPlayingFaceState) {
                 Text(
                         text = state.title,
                         color = tint.copy(alpha = .88f * intensity),
-                        fontFamily = GoogleSansFamily,
+                        fontFamily = state.titleFont,
                         fontWeight = FontWeight.SemiBold,
                         fontSize = 16.sp,
                         maxLines = 2,
