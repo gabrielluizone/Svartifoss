@@ -274,9 +274,8 @@ enum class PlayerBackgroundStyle(
             // the artwork out by default makes that composition legible, while the background
             // picker can still put a cover treatment behind either face when the user wants one.
             "ribbon", "frame", "now_playing" -> HIDDEN
-            // The scenes are drawn on black, and show the cover in their own way.
-            in SceneFaces.KEYS -> HIDDEN
-            else -> COVER
+            // Most scenes are drawn on black, and show the cover in their own way.
+            else -> SceneFaces.of(face)?.background ?: COVER
         }
     }
 }

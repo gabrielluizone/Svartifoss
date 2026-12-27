@@ -4,6 +4,7 @@ import androidx.annotation.StringRes
 import com.matejdro.wearutils.preferences.definition.PreferenceDefinition
 import com.svartifoss.snfell.R
 import com.svartifoss.snfell.common.TransportRow
+import com.svartifoss.snfell.common.scene.SceneFaces
 import com.svartifoss.snfell.common.FaceElements
 import com.svartifoss.snfell.common.MiscPreferences
 import com.svartifoss.snfell.common.TextBlockPlacementSupport
@@ -172,7 +173,7 @@ internal object PlayerEditorModel {
      */
     val INTERNAL_PROGRESS_FACES: Set<String> = setOf(
             "vinyl", "poster", "studio", "halo", "aurora", "eclipse", "spectrum", "depth", "verse",
-            "ribbon", "frame") + TransportRow.faces
+            "ribbon", "frame") + TransportRow.faces + SceneFaces.WITH_BUTTONS
 
     /**
      * Faces where [MiscPreferences.WEAR_PLAYER_CONTROLS_VISIBLE] hides something.
@@ -186,13 +187,13 @@ internal object PlayerEditorModel {
      *
      * Absent on purpose: Expressive and Material keep their central transport whatever the switch
      * says (`keepsEssentialTransport` on the watch), and Immersive, Depth, Carousel, Split, Note,
-     * Verse, Metadata, Artist, Frame, Ribbon and the scenes draw no control the switch could hide -
+     * Verse, Metadata, Artist, Frame, Ribbon and most scenes draw no control the switch could hide -
      * offering it there reads as broken rather than as inapplicable, the same rule Carousel's card
      * shape and Split's panel follow.
      */
     val PLAYER_CONTROLS_FACES: Set<String> = setOf(
             "classic", "matejdro", "vinyl", "poster", "studio", "halo", "aurora", "eclipse",
-            "spectrum", "chat") + TransportRow.faces
+            "spectrum", "chat") + TransportRow.faces + SceneFaces.WITH_BUTTONS
 
     /**
      * Faces that centre a stacked metadata block, and so have something for
@@ -226,7 +227,7 @@ internal object PlayerEditorModel {
             "classic", "expressive", "vinyl", "poster", "studio", "halo", "aurora", "eclipse",
             // Matejdro is the second View face and draws Classic's four quadrant hints through the
             // very same `applyScreenThemeNow` branch, so the picker restyles it identically.
-            "spectrum", "material", "matejdro", "chat") + TransportRow.faces
+            "spectrum", "material", "matejdro", "chat") + TransportRow.faces + SceneFaces.WITH_BUTTONS
 
     /**
      * Which faces offer *Text alignment*, and which offer *Text position* - two questions, not one.

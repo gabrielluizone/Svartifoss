@@ -77,6 +77,7 @@ import com.svartifoss.snfell.common.glass.GlassStyle
 import com.svartifoss.snfell.common.glass.GlassTint
 import com.svartifoss.snfell.common.scene.AppSceneFonts
 import com.svartifoss.snfell.common.scene.SceneBlock
+import com.svartifoss.snfell.common.scene.SceneButtons
 import com.svartifoss.snfell.common.scene.SceneFace
 import com.svartifoss.snfell.common.scene.SceneFaces
 import com.svartifoss.snfell.common.scene.SceneFont
@@ -13302,6 +13303,7 @@ class WatchPreviewView @JvmOverloads constructor(
         showTitle = showTrackTitle
         showArtist = showTrackArtist
         showTime = scene.drawsTime && trackTimeVisible()
+        showButtons = playerControlsVisible && screenThemeSpec().iconAlpha > 0f
         next = scenes.nextOf(sampleAlternateArt)
         nextTitle = context.getString(R.string.preview_sample_next_title)
         clock = if (alwaysShowTime || clockPreviewForced()) previewClockText() else null
@@ -13328,8 +13330,10 @@ class WatchPreviewView @JvmOverloads constructor(
         }
 
         val screen = geometry.radius * 2f
-        val cover = scenes.coverOf(displayedArt(),
-                resolveAlbumArtFilter(artFilter, PlayerBackgroundStyle.fromPreference(artStyle)))
+        val background = PlayerBackgroundStyle.fromPreference(artStyle)
+        // One that lies on the cover has none where the background hides it.
+        val cover = if (!face.drawsCover && background.hidesArtwork) null
+                else scenes.coverOf(displayedArt(), resolveAlbumArtFilter(artFilter, background))
         scenes.draw(canvas, face.scene,
                 SceneSong(now.title, now.artist, cover, now.colors, ScenePreview.scaleOf(screen)),
                 geometry.cx - geometry.radius, geometry.cy - geometry.radius, screen, wait = !moves)
@@ -13339,7 +13343,59 @@ class WatchPreviewView @JvmOverloads constructor(
         if (face.scene.drawsOver) {
             scenes.drawOver(canvas, face.scene, geometry.cx - geometry.radius, geometry.cy - geometry.radius, screen)
         }
+        face.scene.buttons?.takeIf { now.showButtons }?.let { drawSceneButtons(canvas, geometry, dp, key, it) }
         drawBottomChrome(canvas, geometry.cx, geometry.cy, geometry.radius, dp, key)
+    }
+
+    /** Play and the pill for previous and next, where a scene has them. */
+    private fun drawSceneButtons(
+            canvas: Canvas, geometry: PreviewGeometry, dp: (Float) -> Float, key: String, buttons: SceneButtons
+    ) {
+        val scale = geometry.radius * 2f / SceneMath.SIZE
+        fun x(at: Float) = geometry.cx + (at - SceneMath.CENTER) * scale
+        fun y(at: Float) = geometry.cy + (at - SceneMath.CENTER) * scale
+        val playing = isPlayingShown()
+        val colors = transportColors(key)
+        val look = TransportRow.glass(key, transportStyle)
+        val tints = look?.let { GlassRowTints(it.tone, albumAccent()).at(if (playing) 1f else 0f) }
+        val (play, steps) = buttons.play to buttons.steps
+        if (look != null && tints != null) {
+            val behind = behindGlass(look.style)
+            fun piece(name: String, shape: GlassShape, tint: GlassTint) = drawGlassButton(canvas, name,
+                    look.style, behind, tint, RectF(x(shape.left), y(shape.top), x(shape.right), y(shape.bottom)))
+            piece("steps", steps, tints[0])
+            piece("play", play, tints[1])
+        } else {
+            drawRoundButton(canvas, x(steps.centerX), y(steps.centerY), steps.width * scale / 2f,
+                    steps.height * scale / 2f, colors.sideFill, colors.sideLine, dp)
+            drawRoundButton(canvas, x(play.centerX), y(play.centerY), play.half * scale, play.half * scale,
+                    colors.fill, colors.line, dp)
+        }
+
+        val ink = tints?.get(1)?.shownInk ?: colors.ink
+        if (internalProgressVisible) {
+            val reach = buttons.ring * scale
+            strokePaint.shader = null
+            strokePaint.pathEffect = null
+            strokePaint.style = Paint.Style.STROKE
+            strokePaint.strokeWidth = SceneButtons.RING_WIDTH * scale
+            strokePaint.strokeCap = Paint.Cap.ROUND
+            strokePaint.color = ColorUtils.setAlphaComponent(ink, (SceneButtons.RING_REST * 255).toInt())
+            canvas.drawCircle(x(play.centerX), y(play.centerY), reach, strokePaint)
+            strokePaint.color = if (look != null) ink else SceneButtons.heard(colors,
+                    resolveTint(progressMode, progressCustom, progressDesaturated))
+            canvas.drawArc(RectF(x(play.centerX) - reach, y(play.centerY) - reach,
+                    x(play.centerX) + reach, y(play.centerY) + reach),
+                    -90f, 360f * progressFraction(), false, strokePaint)
+        }
+        val theme = screenThemeSpec()
+        val alpha = (theme.iconAlpha * 255).toInt()
+        drawIcon(canvas, transportGlyphRes(playing), x(play.centerX), y(play.centerY),
+                buttons.playIcon * scale * theme.iconScale, ink, alpha)
+        for (next in listOf(false, true)) {
+            drawStepAction(canvas, next, x(buttons.stepX(next)), y(steps.centerY),
+                    buttons.stepIcon * scale * theme.iconScale, tints?.get(0)?.ink ?: colors.sideInk, alpha)
+        }
     }
 
     /** Writes one line of a scene with the helpers every other layout's text goes through. */
@@ -13361,8 +13417,13 @@ class WatchPreviewView @JvmOverloads constructor(
         val y = geometry.cy + (line.y - SceneMath.CENTER) * scale
         val width = line.width * scale
         val marked = line.marksPause && !now.playing && !now.isMessage
-        val x = geometry.cx + (line.x - SceneMath.CENTER) * scale +
-                if (marked) spec.scaled(size) * SceneLine.MARK_SHIFT else 0f
+        // The mark is a part of the line, which begins, ends or has its middle at its place.
+        val x = geometry.cx + (line.x - SceneMath.CENTER) * scale + if (!marked) 0f else spec.scaled(size) *
+                when (line.side) {
+                    SceneLine.Side.START -> 2f * SceneLine.MARK_SHIFT
+                    SceneLine.Side.CENTER -> SceneLine.MARK_SHIFT
+                    SceneLine.Side.END -> 0f
+                }
         val align = when (line.side) {
             SceneLine.Side.START -> Paint.Align.LEFT
             SceneLine.Side.CENTER -> Paint.Align.CENTER
@@ -13389,8 +13450,13 @@ class WatchPreviewView @JvmOverloads constructor(
                 textPaint.typeface = if (clock) clockTypeface(spec) else trackTimeTypeface(fontRegular)
                 textPaint.textSize = drawn
                 textPaint.letterSpacing = spec.trackingEm
-                val half = textPaint.measureText(if (clock) previewClockText() else line.text ?: timeText()) / 2f
-                scenes.drawPausedMark(canvas, x - half - drawn * SceneLine.MARK_BEFORE,
+                val written = textPaint.measureText(if (clock) previewClockText() else line.text ?: timeText())
+                val left = when (line.side) {
+                    SceneLine.Side.START -> x
+                    SceneLine.Side.CENTER -> x - written / 2f
+                    SceneLine.Side.END -> x - written
+                }
+                scenes.drawPausedMark(canvas, left - drawn * SceneLine.MARK_BEFORE,
                         y - drawn * SceneLine.MARK_ABOVE, drawn * SceneLine.MARK)
                 resetTrackTextPaint()
             }

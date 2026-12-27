@@ -37,6 +37,9 @@ abstract class Scene {
     /** Whether [Prepared.drawOver] has anything to draw. */
     open val drawsOver: Boolean get() = false
 
+    /** The playback buttons, for a scene that has some. They lie over everything else. */
+    open val buttons: SceneButtons? get() = null
+
     /** What was made for one song at one size. */
     abstract class Prepared {
         abstract fun draw(pen: ScenePen, now: SceneMoment)
@@ -50,6 +53,7 @@ abstract class Scene {
 data class SceneSong(
         val title: String,
         val artist: String,
+        /** Null for a song without one, and where the background hides the one a scene lies on. */
         val cover: SceneCover?,
         val colors: SceneColors,
         /** Pixels per dp of the drawing. */
@@ -101,6 +105,9 @@ class SceneMoment {
     var showTitle = true
     var showArtist = true
     var showTime = true
+
+    /** Whether the [Scene.buttons] can be seen. */
+    var showButtons = true
 
     /** The families of the title and the clock, for the always-on version. */
     var titleFamily = AppSceneFonts.GOOGLE_SANS

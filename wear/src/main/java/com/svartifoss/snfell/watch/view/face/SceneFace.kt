@@ -112,23 +112,31 @@ internal fun ScenePlayerFace(key: String, state: NowPlayingFaceState, listener: 
         SceneAmbient(face, state)
         return
     }
-    BoxWithConstraints(Modifier.fillMaxSize().describing(state, listener), contentAlignment = Alignment.Center) {
+    val buttons = face.scene.buttons
+    BoxWithConstraints(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
         val screen = minOf(maxWidth, maxHeight)
-        PlayerBackgroundTreatment(state)
-        Box(Modifier.size(screen)) {
-            val clock = if (state.showClock) rememberWallClockTime() else null
-            val frames = rememberSceneFrames(face, state, screen)
-            ScenePictures(face, state, clock, frames, screen)
-            SceneText(face, state, clock, screen)
-            if (face.scene.drawsOver) SceneOver(face, state, clock, frames)
-            CenterGestureRegion(listener, touchScale = state.centerTouchScale, size = screen * .5f)
+        Box(Modifier.fillMaxSize().describing(state, listener.takeIf { buttons == null }),
+                contentAlignment = Alignment.Center) {
+            PlayerBackgroundTreatment(state)
+            Box(Modifier.size(screen)) {
+                val clock = if (state.showClock) rememberWallClockTime() else null
+                val frames = rememberSceneFrames(face, state, screen)
+                ScenePictures(face, state, clock, frames, screen)
+                SceneText(face, state, clock, screen)
+                if (face.scene.drawsOver) SceneOver(face, state, clock, frames)
+                CenterGestureRegion(listener, touchScale = state.centerTouchScale, size = screen * .5f)
+            }
         }
+        if (buttons != null) SceneControls(key, buttons, screen, state, listener)
     }
 }
 
-/** Letters on a canvas say nothing to a screen reader, so all of it is described as one control. */
+/**
+ * Letters on a canvas say nothing to a screen reader, so all of it is described as one thing. It is
+ * also the play button of a layout without one, and then has the [listener].
+ */
 @Composable
-private fun Modifier.describing(state: NowPlayingFaceState, listener: NowPlayingFaceListener): Modifier {
+private fun Modifier.describing(state: NowPlayingFaceState, listener: NowPlayingFaceListener?): Modifier {
     val said = listOfNotNull(
             state.song?.title ?: state.title.ifBlank { state.idleMessage },
             state.song?.artist,
@@ -137,6 +145,7 @@ private fun Modifier.describing(state: NowPlayingFaceState, listener: NowPlaying
     val action = stringResource(if (state.playing) R.string.action_name_pause else R.string.action_name_play)
     return clearAndSetSemantics {
         contentDescription = said
+        if (listener == null) return@clearAndSetSemantics
         role = Role.Button
         onClick(action) {
             listener.onPlayPauseTap()
@@ -158,6 +167,7 @@ private fun SceneMoment.take(face: SceneFace, state: NowPlayingFaceState, colors
     showTitle = state.showTitle || song == null
     showArtist = if (song != null) song.showArtist else state.artist.isNotBlank()
     showTime = face.drawsTime && state.showTrackTime && song != null
+    showButtons = state.showsButtons
     nextTitle = state.upNextTitle
     live = state.liveLabel
     this.colors = colors
@@ -252,7 +262,8 @@ private fun ScenePictures(
     val context = LocalContext.current
     val colors = rememberSceneColors(state)
     val scale = with(LocalDensity.current) { screen.toPx() } / SceneMath.SIZE
-    val cover = state.albumArt.takeIf { state.song != null }
+    // One that lies on the background has the cover that is to be seen there, also under a message.
+    val cover = state.albumArt.takeIf { if (face.drawsCover) state.song != null else !state.albumArtHidden }
     val title = state.song?.title.orEmpty()
     val artist = state.song?.artist.orEmpty()
     val song = remember(title, artist, cover, colors, scale) {

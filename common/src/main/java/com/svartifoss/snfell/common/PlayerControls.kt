@@ -1,6 +1,7 @@
 package com.svartifoss.snfell.common
 
 import com.svartifoss.snfell.common.glass.GlassLook
+import com.svartifoss.snfell.common.scene.SceneFaces
 import kotlin.math.abs
 import kotlin.math.asin
 import kotlin.math.cos
@@ -44,11 +45,11 @@ object TransportRow {
     const val MATERIAL = "material"
     val faces = setOf(GLANCE, "kitkat")
 
-    /** Every layout with previous, play and next in a row, and so with a choice of [TransportColors].
-     *  [faces] share one arrangement and the other two have their own. */
-    val allFaces = faces + setOf(EXPRESSIVE, MATERIAL)
+    /** Every layout with a button for previous, play and next, and so with a choice of
+     *  [TransportColors]. [faces] share one arrangement and the others have their own. */
+    val allFaces = faces + setOf(EXPRESSIVE, MATERIAL) + SceneFaces.WITH_BUTTONS
 
-    /** The glass that the row of [face] is made of, or null when it is painted. */
+    /** The glass that the buttons of [face] are made of, or null when they are painted. */
     fun glass(face: String, style: String?): GlassLook? = GlassLook.of(style).takeIf { face in allFaces }
 
     // Scale the Tile's typography and buttons on small round screens.

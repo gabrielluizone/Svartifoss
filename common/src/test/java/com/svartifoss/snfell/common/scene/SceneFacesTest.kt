@@ -11,6 +11,7 @@ import com.svartifoss.snfell.common.MiscPreferences
 import com.svartifoss.snfell.common.PlayerBackgroundStyle
 import com.svartifoss.snfell.common.TextBlockPlacementSupport
 import com.svartifoss.snfell.common.ThemeAppearance
+import com.svartifoss.snfell.common.TransportRow
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
@@ -44,7 +45,9 @@ class SceneFacesTest {
             assertFalse(key, FaceElements.drawsUpNextPill(key))
             assertEquals(key, face.drawsCover, key in FaceElements.COVER_UNDER_HIDDEN_BACKGROUND_FACES)
             assertEquals(key, face.coversGlass, key in BackgroundLayerStack.SELF_BACKDROP_FACES)
-            assertEquals(key, PlayerBackgroundStyle.HIDDEN, PlayerBackgroundStyle.defaultForFace(key))
+            assertEquals(key, face.background, PlayerBackgroundStyle.defaultForFace(key))
+            assertEquals(key, face.hasButtons, key in TransportRow.allFaces)
+            assertEquals(key, face.hasButtons, face.scene.buttons != null)
             assertFalse(key, TextBlockPlacementSupport.allowsAlign(key))
             assertFalse(key, TextBlockPlacementSupport.allowsPosition(key))
             assertTrue(key, AodStandaloneStyles.hasOwnClock(key))

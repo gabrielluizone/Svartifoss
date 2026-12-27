@@ -4,6 +4,7 @@ import androidx.annotation.StringRes
 import com.svartifoss.snfell.common.ActivityVisibility
 import com.svartifoss.snfell.common.FaceScopedPreferences
 import com.svartifoss.snfell.common.MiscPreferences
+import com.svartifoss.snfell.common.PlayerBackgroundStyle
 import com.svartifoss.snfell.common.R
 import com.svartifoss.snfell.common.TextShadowStyle
 
@@ -31,6 +32,10 @@ class SceneFace internal constructor(
         val drawsCover: Boolean = true,
         /** Whether it covers the whole glass, so that no background can be seen behind it. */
         val coversGlass: Boolean = false,
+        /** What is behind it until somebody chooses something else. */
+        val background: PlayerBackgroundStyle = PlayerBackgroundStyle.HIDDEN,
+        /** Whether it has playback buttons, [Scene.buttons]. */
+        val hasButtons: Boolean = false,
         own: Map<String, String> = emptyMap(),
         make: () -> Scene
 ) {
@@ -79,7 +84,7 @@ class SceneFace internal constructor(
     fun aodClockFamily(family: String): String = if (family == clockFont) aodClockFont else family
 
     private companion object {
-        /** What all of them start with: black behind the drawing, and nothing of the host's on it. */
+        /** What all of them start with: nothing of the host's on the drawing. */
         val SHARED: Map<String, String> by lazy {
             mapOf(
                     MiscPreferences.ALWAYS_SHOW_TIME.key to "true",
@@ -138,6 +143,9 @@ object SceneFaces {
     private val byKey = ALL.associateBy { it.key }
 
     val KEYS: Set<String> = byKey.keys
+
+    /** The ones with playback buttons of their own. */
+    val WITH_BUTTONS: Set<String> = ALL.filter { it.hasButtons }.map { it.key }.toSet()
 
     fun of(key: String?): SceneFace? = byKey[key]
 }

@@ -1019,6 +1019,11 @@ class MainActivity : WearCompanionWatchActivity(),
 
         override fun onPlayPauseTap() = tapCenter()
 
+        override fun onPlayButtonTap() {
+            buzz()
+            viewModel.togglePlayPause()
+        }
+
         override fun onCenterDoubleTap() {
             val control = ButtonInfo(false, CenterButton.TAP, GESTURE_DOUBLE_TAP)
             if (!centerDoubleOpensPanel()) {

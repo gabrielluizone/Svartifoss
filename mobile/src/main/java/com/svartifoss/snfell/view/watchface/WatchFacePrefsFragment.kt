@@ -51,6 +51,7 @@ import timber.log.Timber
 import com.google.android.gms.wearable.Wearable
 import com.svartifoss.snfell.common.TransportColors
 import com.svartifoss.snfell.common.TransportRow
+import com.svartifoss.snfell.common.scene.SceneFaces
 import com.svartifoss.snfell.common.CenterTouchSize
 import com.svartifoss.snfell.common.CommPaths
 import kotlinx.coroutines.CancellationException
@@ -2790,9 +2791,9 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
             if (specs.isEmpty()) return@forEach
             val rows = inflateEditorGroupCard(container, slot.headingRes, palette)
             renderPlayerRows(rows, specs, rowColors)
-            if (slot == PlayerSlot.PROGRESS && face in TransportRow.faces) {
+            if (slot == PlayerSlot.PROGRESS && (face in TransportRow.faces || face in SceneFaces.WITH_BUTTONS)) {
                 // Use the Colors page's actual preferences, including its album swatches and
-                // custom picker. The timeline has its own colour even with the edge ring off.
+                // custom picker. The layout's own progress has this colour with the edge ring off.
                 val modeKey = MiscPreferences.WEAR_PROGRESS_COLOR_MODE.key
                 val mode = readStringPreference(modeKey, MiscPreferences.WEAR_PROGRESS_COLOR_MODE.defaultValue)
                 rows.addView(EditorSettingRow.inflate(rows, rowColors).bindChoice(
@@ -3528,12 +3529,12 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
         applySurfaceBackdropEntries()
     }
 
-    /** The look that Expressive and Material were drawn with is called Material, and that of the
-     *  other two Tile. A value in use stays listed. */
+    /** The look that Expressive and Material were drawn with is called Material, that of Glance and
+     *  KitKat Tile, and that of a scene as the scene itself. A value in use stays listed. */
     private fun applyTransportStyleEntries(face: String) {
         val pref = findPreference<ListPreference>(MiscPreferences.WEAR_TRANSPORT_STYLE.key) ?: return
-        val own = getString(if (face in TransportRow.faces) R.string.transport_filled
-                else R.string.transport_material)
+        val own = getString(SceneFaces.of(face)?.label
+                ?: if (face in TransportRow.faces) R.string.transport_filled else R.string.transport_material)
         val names = resources.getStringArray(R.array.wear_transport_style_entries)
         val offered = resources.getStringArray(R.array.wear_transport_style_values)
                 .zip(names)

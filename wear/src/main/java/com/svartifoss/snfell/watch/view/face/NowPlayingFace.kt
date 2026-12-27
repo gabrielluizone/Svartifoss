@@ -799,6 +799,10 @@ interface NowPlayingFaceListener {
     /** Single tap on the central play/pause control. */
     fun onPlayPauseTap()
 
+    /** Tap on a play button that is not in the middle. It plays and pauses, whatever a tap in the
+     *  middle is assigned to. */
+    fun onPlayButtonTap()
+
     /** Runs the configured double tap, defaulting to Quick actions. */
     fun onCenterDoubleTap()
 

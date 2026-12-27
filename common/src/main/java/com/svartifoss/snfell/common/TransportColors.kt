@@ -3,11 +3,12 @@ package com.svartifoss.snfell.common
 import com.svartifoss.snfell.common.color.AlbumColorScheme
 import com.svartifoss.snfell.common.color.Hct
 import com.svartifoss.snfell.common.color.Legibility
+import com.svartifoss.snfell.common.scene.SceneFaces
 import kotlin.math.abs
 
 /**
  * What previous, play and next are painted with, for the watch and the phone's picture of it. The
- * layouts with such a row share the styles, and each has a look of its own that it was drawn with.
+ * layouts with such buttons share the styles, and each has a look of its own that it was drawn with.
  * Glass is not painted, see `GlassLook`.
  *
  * A colour of 0 paints nothing.
@@ -36,9 +37,13 @@ data class TransportColors(
         val styles = setOf(LIGHT, DARK, DARK_SIDES, DARK_CENTER, TWO_COLORS, FULL_COLOR, WHITE,
                 TRANSLUCENT, OUTLINE, ACCENT_OUTLINE, ICONS_ONLY)
 
-        /** Expressive is made of light buttons already, so another light style would be the same. */
-        fun offers(face: String, style: String): Boolean =
-                !(face == TransportRow.EXPRESSIVE && style == LIGHT)
+        /** Expressive is made of light buttons already, so another light style would be the same. The
+         *  scenes have theirs on the bare cover, where an icon alone could not always be read. */
+        fun offers(face: String, style: String): Boolean = when (style) {
+            LIGHT -> face != TransportRow.EXPRESSIVE
+            ICONS_ONLY -> face !in SceneFaces.WITH_BUTTONS
+            else -> true
+        }
 
         /** The width of a line, in dp. */
         const val LINE_DP = 1.5f
@@ -47,6 +52,10 @@ data class TransportColors(
         private const val DARK_INK = 0xFF101012.toInt()
         private const val PURE_WHITE = 0xFFFFFFFF.toInt()
         private const val SMOKE = 0xA61E1E20.toInt()
+
+        /** What is under a line on the bare cover, and how light it can be there: over white. */
+        private const val SHADE = 0xB8101012.toInt()
+        private const val SHADE_OVER_WHITE = .086
 
         /** How much [FULL_COLOR] strengthens the colour of a dull cover, and how far it goes. */
         private const val STRONGER = 3.0
@@ -73,18 +82,23 @@ data class TransportColors(
                 OUTLINE -> lines(face, PURE_WHITE)
                 ACCENT_OUTLINE -> lines(face, progress)
                 ICONS_ONLY -> all(0, PURE_WHITE)
-                else -> own(face, accent)
+                else -> own(face, accent, others)
             }
         }
 
         private fun all(fill: Int, ink: Int) = TransportColors(fill, ink, fill, ink)
 
-        private fun lines(face: String, color: Int) = all(0, color).copy(
-                // On Material the ring of the progress goes around play already.
-                line = if (face == TransportRow.MATERIAL) 0 else color,
-                sideLine = if (face in TransportRow.faces) 0 else color)
+        private fun lines(face: String, color: Int): TransportColors = when (face) {
+            in SceneFaces.WITH_BUTTONS -> {
+                val seen = Legibility.onLuminance(color, SHADE_OVER_WHITE, Legibility.GLYPH)
+                all(SHADE, seen).copy(line = seen, sideLine = seen)
+            }
+            // On Material the ring of the progress goes around play already.
+            TransportRow.MATERIAL -> all(0, color).copy(sideLine = color)
+            else -> all(0, color).copy(line = color, sideLine = if (face in TransportRow.faces) 0 else color)
+        }
 
-        private fun own(face: String, accent: Int): TransportColors = when (face) {
+        private fun own(face: String, accent: Int, others: List<Int>): TransportColors = when (face) {
             TransportRow.EXPRESSIVE -> {
                 fun tonal(lightness: Float, least: Float, most: Float) =
                         PaletteTransforms.tonalSurface(accent, lightness, least, most)
@@ -92,6 +106,10 @@ data class TransportColors(
                 TransportColors(tonal(.87f, .30f, .90f), ink, tonal(.74f, .40f, .92f), ink)
             }
             TransportRow.MATERIAL -> TransportColors(0x1AFFFFFF, PURE_WHITE, 0, PURE_WHITE)
+            in SceneFaces.WITH_BUTTONS -> companion(accent, others).let { other ->
+                TransportColors(Legibility.withTone(other, 70.0), Legibility.withTone(other, 20.0),
+                        Legibility.withTone(accent, 70.0), Legibility.withTone(accent, 20.0))
+            }
             else -> TransportColors(Legibility.withTone(accent, 80.0), DARK_INK, SMOKE, LIGHT_INK)
         }
 
