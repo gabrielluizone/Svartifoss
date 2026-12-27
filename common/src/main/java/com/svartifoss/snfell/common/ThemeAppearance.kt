@@ -65,8 +65,11 @@ object ThemeAppearance {
     const val CUSTOM_SCOPE = "custom_active"
     const val DEFAULT_FACE = "classic"
 
-    /** Stable renderer IDs understood by both the phone preview and the Wear renderer. */
-    val ALLOWED_BASE_FACES: Set<String> = linkedSetOf(
+    /**
+     * Stable renderer IDs understood by both the phone preview and the Wear renderer, in the order
+     * the lists of layouts have: the ones of [SceneFaces] come first.
+     */
+    val ALLOWED_BASE_FACES: Set<String> = SceneFaces.KEYS + linkedSetOf(
             "classic",
             "expressive",
             "vinyl",
@@ -91,7 +94,7 @@ object ThemeAppearance {
             "matejdro",
             "now_playing",
             "kitkat"
-    ) + SceneFaces.KEYS
+    )
 
     /**
      * Faces that draw the playback queue's own covers as part of their composition, at a size the
