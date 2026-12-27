@@ -1,5 +1,15 @@
 package com.svartifoss.snfell.watch.communication
 
+/**
+ * A fast message writes its sequence, but only the durable copy can remove missing settings.
+ * Legacy phones use independent counters, so only compare revisions from the shared protocol.
+ */
+internal fun shouldReadStoredPreferences(
+        sequence: Long?,
+        durableSequence: Long,
+        sharedProtocolSeen: Boolean
+): Boolean = sequence == null || (sharedProtocolSeen && durableSequence < sequence)
+
 internal data class PreferenceSyncState(
         val sequence: Long = Long.MIN_VALUE,
         val durableSequence: Long = Long.MIN_VALUE,

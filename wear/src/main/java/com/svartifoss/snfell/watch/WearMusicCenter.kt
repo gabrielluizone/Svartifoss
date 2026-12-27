@@ -76,10 +76,10 @@ class WearMusicCenter : android.app.Application() {
         MatejdroArtistAutosizeMigration.repair(preferences)
         PreferencesBus.value = preferences
 
-        // Only does something on a watch that has never received the phone's settings.
+        // Recover missing durable settings on first install or after a message-only update.
         val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
         scope.launch {
-            PreferencesReceiver.applyStoredIfNeverSynced(this@WearMusicCenter)
+            PreferencesReceiver.applyStoredIfNeeded(this@WearMusicCenter)
         }
 
         PreferencesBus.observeForever { CatalogFontReceiver.fetchMissing(this) }
