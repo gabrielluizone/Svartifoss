@@ -308,6 +308,22 @@ class TypographyEditorModelTest {
         }
     }
 
+    /** Letters a layout draws as a part of its picture have a font and a size of their own. */
+    @Test
+    fun `text that is part of a picture only has a switch`() {
+        for (target in listOf(TypographyTarget.TITLE, TypographyTarget.ARTIST)) {
+            for (control in listOf(TypographyControl.WEIGHT, TypographyControl.SIZE, TypographyControl.SHADOW)) {
+                assertFalse("$target $control", TypographyEditorModel.appliesToFace(target, control, "side_a"))
+                assertTrue("$target $control", TypographyEditorModel.appliesToFace(target, control, "transit"))
+            }
+            assertTrue(TypographyEditorModel.appliesToFace(target, TypographyControl.VISIBILITY, "side_a"))
+        }
+        assertTrue("the clock of Side A is ordinary text",
+                TypographyEditorModel.appliesToFace(TypographyTarget.CLOCK, TypographyControl.SIZE, "side_a"))
+        assertTrue("the font of everything else is on the same page",
+                TypographyEditorModel.appliesToFace(TypographyTarget.TITLE, TypographyControl.FONT, "side_a"))
+    }
+
     private fun typographyRowsFromXml(): Map<String, String> {
         val file = listOf(
                 File("src/main/res/xml/watch_face_settings.xml"),

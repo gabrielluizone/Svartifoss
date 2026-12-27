@@ -754,7 +754,7 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
                 TypographyTarget.TRACK_TIME -> FaceElements.drawsTrackTime(face)
                 TypographyTarget.ICON -> FaceElements.drawsSourceIcon(face)
                 TypographyTarget.CLOCK -> FaceElements.writesClock(face)
-                else -> true
+                else -> !TypographyEditorModel.isFixed(target, face)
             }
 
     private fun renderTypographyEditor(root: View) {
@@ -779,14 +779,14 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
         // The track time and the app's mark are not drawn by every face (see FaceElements), and a
         // tab of controls for an element the face does not have changes nothing on the watch.
         val face = readStringPreference("wear_screen_face", "classic")
-        root.findViewById<View>(R.id.typography_target_track_time).isVisible =
-                FaceElements.drawsTrackTime(face)
-        root.findViewById<View>(R.id.typography_target_icon).isVisible =
-                FaceElements.drawsSourceIcon(face)
-        root.findViewById<View>(R.id.typography_target_clock).isVisible = FaceElements.writesClock(face)
-        if (!typographyTargetDrawn(typographyTarget, face)) {
-            typographyTarget = TypographyTarget.TITLE
+        TypographyTarget.entries.forEach {
+            root.findViewById<View>(buttonIdFor(it)).isVisible = typographyTargetDrawn(it, face)
         }
+        if (!typographyTargetDrawn(typographyTarget, face)) {
+            typographyTarget = TypographyTarget.entries.first { typographyTargetDrawn(it, face) }
+        }
+        val pictured = TypographyEditorModel.isPictured(typographyTarget, face)
+        root.findViewById<View>(R.id.typography_pictured_hint).isVisible = pictured
 
         val targetGroup = root.findViewById<MaterialButtonToggleGroup>(R.id.typography_target_group)
         if (targetGroup.checkedButtonId != buttonIdFor(typographyTarget)) {
@@ -816,7 +816,7 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
             store.getBoolean(key, defaultValue)
         } ?: true
 
-        val elementFontKey = elementFontKey(typographyTarget)
+        val elementFontKey = elementFontKey(typographyTarget).takeUnless { pictured }
         val elementFontButton = root.findViewById<MaterialButton>(R.id.typography_element_font_button)
         elementFontButton.isVisible = elementFontKey != null
         if (elementFontKey != null) {
@@ -828,7 +828,7 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
         }
         val elementFlexButton = root.findViewById<MaterialButton>(
                 R.id.typography_element_flex_button)
-        elementFlexButton.isVisible = isExplicitElementFlexFont(typographyTarget)
+        elementFlexButton.isVisible = !pictured && isExplicitElementFlexFont(typographyTarget)
         if (elementFlexButton.isVisible) {
             val label = getString(R.string.category_wf_typography_flex)
             elementFlexButton.text = label
@@ -836,7 +836,7 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
         }
 
         val toolbar = root.findViewById<View>(R.id.typography_toolbar_scroll)
-        toolbar.isVisible = typographyTarget != TypographyTarget.LYRICS
+        toolbar.isVisible = typographyTarget != TypographyTarget.LYRICS && !pictured
 
         val weightKey = settingKey(typographyTarget, TypographyControl.WEIGHT)
         val weightButton = root.findViewById<MaterialButton>(R.id.typography_weight_button)
@@ -858,8 +858,6 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
         }
 
         val sizeKey = settingKey(typographyTarget, TypographyControl.SIZE)
-                ?.takeIf { TypographyEditorModel.appliesToFace(
-                        typographyTarget, TypographyControl.SIZE, face) }
         val sizeControls = listOf(
                 root.findViewById<MaterialButton>(R.id.typography_size_decrease_button),
                 root.findViewById<MaterialButton>(R.id.typography_size_button),
@@ -910,7 +908,7 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
         }
 
         val behaviorButton = root.findViewById<MaterialButton>(R.id.typography_behavior_button)
-        behaviorButton.isVisible = typographyTarget == TypographyTarget.TITLE
+        behaviorButton.isVisible = typographyTarget == TypographyTarget.TITLE && !pictured
         if (behaviorButton.isVisible) {
             val value = readStringPreference(
                     MiscPreferences.WEAR_TITLE_TEXT_MODE.key,
@@ -926,8 +924,6 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
                 root.findViewById<MaterialButton>(R.id.typography_shadow_strength_button)
         val shadowDetailRow = root.findViewById<View>(R.id.typography_shadow_detail_row)
         val shadowKey = settingKey(typographyTarget, TypographyControl.SHADOW)
-                ?.takeIf { TypographyEditorModel.appliesToFace(
-                        typographyTarget, TypographyControl.SHADOW, face) }
         shadowButton.isVisible = shadowKey != null
         var shadowOn = false
         shadowKey?.let { key ->
@@ -963,8 +959,6 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
         val outlineColorButton =
                 root.findViewById<MaterialButton>(R.id.typography_outline_color_button)
         val outlineKey = settingKey(typographyTarget, TypographyControl.OUTLINE)
-                ?.takeIf { TypographyEditorModel.appliesToFace(
-                        typographyTarget, TypographyControl.OUTLINE, face) }
         outlineButton.isVisible = outlineKey != null
         var outlineOn = false
         outlineKey?.let { key ->
@@ -996,8 +990,6 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
                 root.findViewById<MaterialButton>(R.id.typography_backdrop_opacity_button)
         val backdropDetailRow = root.findViewById<View>(R.id.typography_backdrop_detail_row)
         val backdropKey = settingKey(typographyTarget, TypographyControl.BACKDROP)
-                ?.takeIf { TypographyEditorModel.appliesToFace(
-                        typographyTarget, TypographyControl.BACKDROP, face) }
         backdropButton.isVisible = backdropKey != null
         var backdropOn = false
         backdropKey?.let { key ->
@@ -1481,8 +1473,12 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
         return store.getInt(key, number.defaultValue).coerceIn(number.range)
     }
 
+    /** The setting behind a control, or null where the layout has nothing for it to act on. */
     private fun settingKey(target: TypographyTarget, control: TypographyControl): String? =
-            TypographyEditorModel.settingKeyFor(target, control)
+            TypographyEditorModel.settingKeyFor(target, control)?.takeIf {
+                TypographyEditorModel.appliesToFace(
+                        target, control, readStringPreference("wear_screen_face", "classic"))
+            }
 
     /** The picked-colour row behind a colour control, or null where that control has none. */
     private fun customColorKey(target: TypographyTarget, control: TypographyControl): String? =

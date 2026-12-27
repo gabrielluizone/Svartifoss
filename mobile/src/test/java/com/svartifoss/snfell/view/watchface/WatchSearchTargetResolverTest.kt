@@ -561,6 +561,17 @@ class WatchSearchTargetResolverTest {
                 WatchFacePrefsFragment.SECTION_COLORS, "wear_title_color_mode")
     }
 
+    @Test
+    fun `a font setting of text that is part of a picture leads to the layout`() {
+        assertRedirect(resolve(WatchFacePrefsFragment.SECTION_TYPOGRAPHY, "wear_title_font_weight",
+                strings = mapOf("wear_screen_face" to "side_a")),
+                WatchFacePrefsFragment.SECTION_STYLE, "wear_screen_face")
+        assertFalse(resolve(WatchFacePrefsFragment.SECTION_TYPOGRAPHY, "wear_title_font_weight",
+                strings = mapOf("wear_screen_face" to "transit")).redirected)
+        assertFalse(resolve(WatchFacePrefsFragment.SECTION_TYPOGRAPHY, "wear_show_track_title",
+                strings = mapOf("wear_screen_face" to "side_a")).redirected)
+    }
+
     private fun resolve(
             section: String = WatchFacePrefsFragment.SECTION_COLORS,
             key: String,

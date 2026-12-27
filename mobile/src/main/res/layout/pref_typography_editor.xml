@@ -178,6 +178,18 @@
                 android:textSize="14sp"
                 tools:text="Show song title" />
 
+            <TextView
+                android:id="@+id/typography_pictured_hint"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/google_sans"
+                android:paddingTop="2dp"
+                android:paddingBottom="6dp"
+                android:text="@string/typography_pictured_hint"
+                android:textColor="@color/lyra_text_secondary"
+                android:textSize="13sp"
+                android:visibility="gone" />
+
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/typography_element_font_button"
                 style="@style/LyraGestureButton"

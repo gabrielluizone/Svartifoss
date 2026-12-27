@@ -1,10 +1,12 @@
 package com.svartifoss.snfell.view.watchface
 
 import com.matejdro.wearutils.preferences.definition.PreferenceDefinition
+import com.svartifoss.snfell.common.FaceElements
 import com.svartifoss.snfell.common.MiscPreferences
 import com.svartifoss.snfell.common.TextBackdropSpec
 import com.svartifoss.snfell.common.TextShadowSpec
 import com.svartifoss.snfell.common.WatchTypography
+import com.svartifoss.snfell.common.scene.SceneLine
 
 /** The piece of watch text currently being edited. */
 internal enum class TypographyTarget {
@@ -144,11 +146,33 @@ internal object TypographyEditorModel {
             TypographyControl.BACKDROP_COLOR,
             TypographyControl.BACKDROP_OPACITY)
 
-    /** Whether [control] of [target] has anything to act on in [face]'s composition. */
-    fun appliesToFace(target: TypographyTarget, control: TypographyControl, face: String): Boolean =
-            !(face == "note" && target == TypographyTarget.ARTIST &&
-                    control in NOTE_ARTIST_FROM_TITLE)
+    /** The controls that sit on the Title tab but are not about the title. */
+    private val GLOBAL: Set<TypographyControl> =
+            setOf(TypographyControl.FONT, TypographyControl.FONT_SCOPE, TypographyControl.GLOBAL_FLEX)
 
+    /** Whether [control] of [target] has anything to act on in [face]'s composition. */
+    fun appliesToFace(target: TypographyTarget, control: TypographyControl, face: String): Boolean = when {
+        control in GLOBAL -> true
+        isPictured(target, face) -> control == TypographyControl.VISIBILITY && !isFixed(target, face)
+        else -> !(face == "note" && target == TypographyTarget.ARTIST &&
+                control in NOTE_ARTIST_FROM_TITLE)
+    }
+
+    /** Whether [face] draws [target] as a piece of its picture, see [FaceElements.isPictured]. */
+    fun isPictured(target: TypographyTarget, face: String): Boolean =
+            partOf(target)?.let { FaceElements.isPictured(face, it) } == true
+
+    /** Whether there is nothing to set about [target] on [face], not even whether it is shown. */
+    fun isFixed(target: TypographyTarget, face: String): Boolean =
+            partOf(target)?.let { FaceElements.isPictured(face, it) && FaceElements.isFixed(face, it) } == true
+
+    private fun partOf(target: TypographyTarget): SceneLine.Part? = when (target) {
+        TypographyTarget.TITLE -> SceneLine.Part.TITLE
+        TypographyTarget.ARTIST -> SceneLine.Part.ARTIST
+        TypographyTarget.TRACK_TIME -> SceneLine.Part.TIME
+        TypographyTarget.CLOCK -> SceneLine.Part.CLOCK
+        TypographyTarget.ICON, TypographyTarget.LYRICS -> null
+    }
 
     val specs: List<TypographySettingSpec> = listOf(
             choice(MiscPreferences.WEAR_FONT, TypographyTarget.TITLE, TypographyControl.FONT),

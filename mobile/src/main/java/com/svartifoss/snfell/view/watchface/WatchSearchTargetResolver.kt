@@ -125,6 +125,13 @@ internal object WatchSearchTargetResolver {
         fun redirect(targetSection: String, targetKey: String) =
                 Target(targetSection, targetKey, redirected = true)
 
+        // Text that is a piece of the drawing takes no font, size or effect there, so the page does
+        // not offer them - see FaceElements.isPictured.
+        val drawn = TypographyEditorModel.specFor(key)
+        if (drawn != null && TypographyEditorModel.isPictured(drawn.target, face) &&
+                !TypographyEditorModel.appliesToFace(drawn.target, drawn.control, face)) {
+            return redirect(WatchFacePrefsFragment.SECTION_STYLE, "wear_screen_face")
+        }
         if (key in titleDependentRows && !readBoolean("wear_show_track_title", true)) {
             return redirect(WatchFacePrefsFragment.SECTION_TYPOGRAPHY, "wear_show_track_title")
         }
