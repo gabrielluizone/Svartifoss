@@ -32,12 +32,14 @@ Measured on a TicWatch Pro 5 with its screen off, all cores at 1.7 GHz, and on t
 | What | Watch | Phone |
 | --- | --- | --- |
 | Softening the cover, once for each song, clear or frosted | 7.9 or 17.9 ms | 3.9 or 8.2 ms |
-| The row while it plays, once | 4.7 ms | 1.4 ms |
-| The row while it is paused, once | 5.5 ms | 1.6 ms |
-| The row while it parts, at each frame of the spring | 7.6 ms | 2.4 ms |
+| Glance's row, playing or paused, once | 4.7 or 5.4 ms | 1.4 or 1.6 ms |
+| Glance's row while it parts, at each frame of the spring | 7.6 ms | 2.5 ms |
+| KitKat's three drops, once | 5.2 ms | 1.5 ms |
+| KitKat's play while it changes its shape, at each frame | 1.9 ms | 0.6 ms |
 | One mini button, once | 1.0 ms | 0.3 ms |
+| Any of them while nothing changes, at each frame | under 0.1 ms | under 0.1 ms |
 
-The watch shows 60 frames a second, so each has 16.7 ms, and the parting takes a little under half of that for about half a second. The very first sheet takes 141 ms on the watch because its code is not translated yet, so the watch makes one in the background before it is needed. Not measured: the battery.
+The watch shows 60 frames a second, so each has 16.7 ms, and Glance's parting takes a little under half of that for about half a second. The last line leaves out what the graphics chip does with the finished pictures. The very first sheet takes 141 ms on the watch because its code is not translated yet, so the watch makes one in the background before it is needed. Not measured: the battery. What a whole frame takes in ordinary use is written down by the watch's debug build, apart for each layout and button style (`FrameTimes`).
 
 ## Found
 

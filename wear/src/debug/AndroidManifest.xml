@@ -18,5 +18,10 @@
             android:name="com.svartifoss.snfell.watch.debug.SimulatedSongReceiver"
             android:exported="true"
             android:permission="android.permission.DUMP" />
+        <!-- Writes down how long the frames of each screen took while the watch was used. -->
+        <provider
+            android:name="com.svartifoss.snfell.watch.debug.FrameTimes"
+            android:authorities="${applicationId}.frametimes"
+            android:exported="false" />
     </application>
 </manifest>
