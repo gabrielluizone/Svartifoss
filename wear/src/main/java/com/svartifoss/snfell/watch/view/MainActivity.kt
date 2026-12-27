@@ -220,6 +220,7 @@ import com.svartifoss.snfell.watch.view.menu.MenuActivity
 import com.svartifoss.snfell.watch.view.shortcut.ShortcutDetailActivity
 import com.svartifoss.snfell.watch.view.shortcut.ShortcutDetailUi
 import com.svartifoss.snfell.watch.view.queue.QueueActivity
+import com.svartifoss.snfell.watch.view.panel.ActionRowsLook
 import com.svartifoss.snfell.watch.view.panel.AlbumPaletteCache
 import com.svartifoss.snfell.watch.view.panel.AlbumPaletteExtraction
 import com.svartifoss.snfell.watch.view.panel.PanelAppearanceResolver
@@ -445,7 +446,6 @@ class MainActivity : WearCompanionWatchActivity(),
         private const val TIP_DELAY_MS = 2_000L
         private const val TIP_MS = 4_500L
         private const val MESSAGE_FADE_MS = 180L
-        private const val FAINT_ROW_ALPHA = .5f
 
         /** The glass is this wide where the message rests, with its corners inside it. */
         private const val MESSAGE_WIDTH_FRACTION = .68f
@@ -8126,18 +8126,24 @@ class MainActivity : WearCompanionWatchActivity(),
      * Fills [container] with one full-width row per entry. The entry's index is its place in the
      * actions menu, which is what running it needs - so a row means the same thing whether it is
      * in the full list or among the favourites.
+     *
+     * Rows that would come out the same stay as they are, see [ActionRowsLook].
      */
     private fun renderActionRows(
             container: LinearLayout,
             entries: List<IndexedValue<ButtonAction>>
     ) {
-        container.removeAllViews()
         if (entries.isEmpty()) {
+            container.removeAllViews()
             container.visibility = View.GONE
             return
         }
+        container.visibility = View.VISIBLE
+        val look = actionRowsLook(entries)
+        if (look.isDrawnBy(List(container.childCount) { container.getChildAt(it).tag })) return
 
-        val tint = quickPanelInactiveTint()
+        container.removeAllViews()
+        val tint = look.tint
         entries.forEach { (sourceIndex, listed) ->
             val action = listed.drawnNow()
             val row = layoutInflater.inflate(
@@ -8145,13 +8151,14 @@ class MainActivity : WearCompanionWatchActivity(),
                     container,
                     false
             )
+            row.tag = look
             row.minimumHeight = listRowHeightPx()
             val icon = row.findViewById<ImageView>(R.id.quick_extra_icon)
             val title = row.findViewById<TextView>(R.id.quick_extra_title)
             // Inflated rows are created here rather than existing in the layout, so applyQuickPanelFont
             // (which walks fixed binding views) never reached them - the panel's own labels followed
             // the chosen font while its shortcut rows stayed on Google Sans.
-            title.typeface = quickPanelTypeface()
+            title.typeface = look.typeface
             if (action.icon != null) {
                 icon.setImageDrawable(action.icon)
             } else {
@@ -8211,7 +8218,10 @@ class MainActivity : WearCompanionWatchActivity(),
             // White over the scrim rather than the panel tint, which is picked to read against
             // the flat pill and can vanish against artwork.
             val titleColor = if (coverBitmap != null) Color.WHITE else tint
-            title.setTextColor(titleColor)
+            // Faint while the player does not offer the action, as in the menu. Never the row
+            // itself: its alpha belongs to the curve of the list, which sets it again as it scrolls.
+            title.setTextColor(if (action.possible) titleColor
+                    else ColorUtils.setAlphaComponent(titleColor, QUICK_ROW_SUBTITLE_ALPHA))
             // A playlist says which service and what kind it is, as it does in the menu. Without it
             // the panel gave no sign that tapping the pill now offers Play and Shuffle, so a pill
             // per order still looked necessary.
@@ -8220,7 +8230,7 @@ class MainActivity : WearCompanionWatchActivity(),
             subtitle.visibility = if (shortcutLine != null) View.VISIBLE else View.GONE
             if (shortcutLine != null) {
                 subtitle.text = shortcutLine
-                subtitle.typeface = quickPanelTypeface()
+                subtitle.typeface = look.typeface
                 subtitle.setTextColor(ColorUtils.setAlphaComponent(titleColor, QUICK_ROW_SUBTITLE_ALPHA))
             }
             if (coverBitmap != null) {
@@ -8234,11 +8244,20 @@ class MainActivity : WearCompanionWatchActivity(),
                 hideOverlay()
                 runMenuEntry(sourceIndex)
             }
-            if (!action.possible) row.alpha = FAINT_ROW_ALPHA
             container.addView(row)
         }
-        container.visibility = View.VISIBLE
     }
+
+    private fun actionRowsLook(entries: List<IndexedValue<ButtonAction>>) = ActionRowsLook(
+            entries = entries,
+            like = like.takeIf { entries.any { it.value.key == StandardActions.ACTION_LIKE } },
+            tint = quickPanelInactiveTint(),
+            typeface = quickPanelTypeface(),
+            rowSize = listRowSize,
+            panelStyle = quickPanelStyle,
+            accents = listOf(resolvedQuickPanelAccent(), resolvedQuickPanelSecondaryAccent(),
+                    resolvedQuickPanelTertiaryAccent()),
+            coverStyle = coverPillStyle.takeIf { coverPillsActive && quickPanelShortcutCoverEnabled })
 
     /** The like shows the state of the track; every other entry is what the phone sent. */
     private fun ButtonAction.drawnNow(): ButtonAction =
