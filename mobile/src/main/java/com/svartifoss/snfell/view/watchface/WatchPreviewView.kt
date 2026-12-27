@@ -2423,7 +2423,6 @@ class WatchPreviewView @JvmOverloads constructor(
         }
     }
 
-    /** Numeric prefs may be persisted as Int or as String (EditTextPreference) - accept both. */
     private fun readInt(key: String, default: Int): Int {
         candidateFor(key)?.let { candidate ->
             return when (candidate) {
@@ -2435,12 +2434,7 @@ class WatchPreviewView @JvmOverloads constructor(
         if (themeProfile != null) {
             return (profileValue(key) as? WatchThemeValue.Number)?.value ?: resolvedDefault
         }
-        val readKey = effectiveKey(key)
-        return try {
-            prefs.getInt(readKey, resolvedDefault)
-        } catch (ignored: ClassCastException) {
-            prefs.getString(readKey, null)?.toIntOrNull() ?: resolvedDefault
-        }
+        return FaceScopedPreferences.storedInt(prefs, effectiveKey(key)) ?: resolvedDefault
     }
 
     /**
@@ -2456,11 +2450,7 @@ class WatchPreviewView @JvmOverloads constructor(
                 else -> candidate.toString().toIntOrNull() ?: default
             }
         }
-        return try {
-            prefs.getInt(key, default)
-        } catch (ignored: ClassCastException) {
-            prefs.getString(key, null)?.toIntOrNull() ?: default
-        }
+        return FaceScopedPreferences.storedInt(prefs, key) ?: default
     }
 
     private fun readGlobalString(key: String, default: String): String {
