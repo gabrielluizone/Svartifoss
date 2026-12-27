@@ -1,7 +1,6 @@
 package com.svartifoss.snfell.watch.view.face
 
 import androidx.compose.animation.animateColorAsState
-import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -42,6 +41,7 @@ import com.svartifoss.snfell.common.LyricLine
 import com.svartifoss.snfell.common.LyricsParser
 import com.svartifoss.snfell.common.MusicGlyphs
 import com.svartifoss.snfell.common.RoundScreenText
+import com.svartifoss.snfell.watch.view.rememberLineProgress
 import com.svartifoss.snfell.watch.view.compose.KaraokeLyricLine
 import com.svartifoss.snfell.watch.view.compose.rememberLyricText
 import com.svartifoss.snfell.watch.view.compose.svartifossNoteContent
@@ -337,9 +337,6 @@ private fun CurrentLine(
             animationSpec = tween(260),
             label = "verseCurrentColor")
 
-    val fraction by animateFloatAsState(
-            targetValue = rawFraction, animationSpec = tween(240), label = "verseLineProgress")
-
     Column(horizontalAlignment = align) {
         // Word-by-word only when this track's lyric actually carries per-word timing (most do
         // not, even synced ones - see LyricLine.words). Ambient never reaches this composable at
@@ -382,6 +379,9 @@ private fun CurrentLine(
         // hidden when the user turns composition-owned progress off, and drawn in the resolved
         // progress colour rather than the raw accent.
         if (showProgress) {
+            // Eased and stepped like every progress element, and only while it is drawn - see
+            // DrawnProgress.
+            val fraction = rememberLineProgress(rawFraction, label = "verseLineProgress")
             Box(Modifier.height(screen * FaceGeometry.Verse.HAIRLINE_GAP_FRACTION))
 
             Box(
@@ -393,7 +393,7 @@ private fun CurrentLine(
                                 drawRect(
                                         color = progressColor.copy(alpha = 0.85f),
                                         topLeft = Offset.Zero,
-                                        size = Size(size.width * fraction, size.height))
+                                        size = Size(size.width * fraction.value, size.height))
                             })
         }
     }

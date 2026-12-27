@@ -225,7 +225,8 @@ class LyricsActivity : ComponentActivity() {
 
         setContent {
             val state by viewModel.state.observeAsState(LyricsUiState.Loading)
-            val position by viewModel.positionMs.observeAsState(0L)
+            // Not read here: that would compose the whole screen again at every tick.
+            val position = viewModel.positionMs.observeAsState(0L)
             val accent by viewModel.accentColor.observeAsState(0)
             // Only the last line needs it: its span runs to the end of the track rather than to a
             // next line that does not exist.
@@ -254,7 +255,7 @@ class LyricsActivity : ComponentActivity() {
             CompositionLocalProvider(LocalWatchUiFontFamily provides fontFamily) {
                 LyricsScreen(
                         state = state,
-                        positionMs = position,
+                        positionMs = { position.value },
                         durationMs = track?.durationMs ?: 0L,
                         accentColor = Color(accent),
                         ambient = ambient,

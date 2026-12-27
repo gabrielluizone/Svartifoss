@@ -2,6 +2,7 @@ package com.svartifoss.snfell.watch.util
 
 import java.io.File
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -70,6 +71,29 @@ class MotionLoopContractTest {
         assertTrue(
                 "Holding the bars still is what `moving` is for.",
                 "LaunchedEffect(moving)" in sources().getValue(EQUALIZER))
+    }
+
+    /**
+     * What follows the position of the song is a loop too, though none of its words say so: it is
+     * aimed again at every sample, and the ease lasts until the next one.
+     */
+    @Test
+    fun whatFollowsTheLineBeingSungRestsWithBatterySaver() {
+        val code = sources()
+        val bars = code.filterValues { "LyricsParser.lineProgress(" in it }
+
+        assertEquals("Draw the bar under a line with rememberLineProgress, and add the file here.",
+                setOf("view/face/VerseFace.kt", "view/lyrics/LyricsScreen.kt"), bars.keys)
+        bars.forEach { (file, source) ->
+            assertTrue("$file eases its bar by itself", "rememberLineProgress(" in source)
+            assertFalse("$file eases its bar by itself", Regex(
+                    """animateFloatAsState\(\s*(targetValue = )?(lineProgress|rawFraction|progress)""")
+                    .containsMatchIn(source))
+        }
+        listOf("view/DrawnProgress.kt", "view/compose/KaraokeLyricLine.kt").forEach {
+            assertTrue("$it never rests",
+                    "if (WatchMotion.batterySaver) snap() else" in code.getValue(it))
+        }
     }
 
     /** Path under the watch package to the code without its comments. */
