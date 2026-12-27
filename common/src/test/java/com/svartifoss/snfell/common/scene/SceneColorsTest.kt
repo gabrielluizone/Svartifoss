@@ -1,9 +1,11 @@
 package com.svartifoss.snfell.common.scene
 
+import com.svartifoss.snfell.common.color.Legibility
 import com.svartifoss.snfell.common.scene.SceneColors.Companion.faded
 import com.svartifoss.snfell.common.scene.SceneColors.Companion.mix
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotEquals
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class SceneColorsTest {
@@ -55,5 +57,16 @@ class SceneColorsTest {
         assertEquals(SceneColors(1, 2, 3), SceneColors(1, 2, 3))
         assertEquals(SceneColors(1, 2, 3).hashCode(), SceneColors(1, 2, 3).hashCode())
         assertNotEquals(SceneColors(1, 2, 3), SceneColors(1, 2, 4))
+    }
+
+    @Test
+    fun `a light cover is darkened until small text can be read on it`() {
+        val light = 0xFFEFE6E0.toInt()
+        for (ink in listOf(Legibility.WHITE, faded(Legibility.WHITE, .7f), 0xFFC9BFFF.toInt())) {
+            val under = mix(light, Legibility.BLACK, SceneColors.veil(light, .27f, ink))
+            assertTrue(Legibility.meets(Legibility.composite(ink, under), under, Legibility.TEXT))
+        }
+        assertTrue("no more than it takes", SceneColors.veil(light, .27f) < .58f)
+        assertEquals("a dark one stays as it was drawn", .27f, SceneColors.veil(0xFF202030.toInt(), .27f), 0f)
     }
 }

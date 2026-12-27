@@ -2,6 +2,7 @@ package com.svartifoss.snfell.common.scene
 
 import com.svartifoss.snfell.common.color.Hct
 import com.svartifoss.snfell.common.color.HctSolver
+import com.svartifoss.snfell.common.color.Legibility
 import com.svartifoss.snfell.common.color.SchemeProvenance
 import kotlin.math.max
 import kotlin.math.min
@@ -79,6 +80,20 @@ class SceneColors(val main: Int, val second: Int, val third: Int) {
                 return (a + (b - a) * amount).roundToInt().coerceIn(0, 255) shl shift
             }
             return 0xFF shl 24 or part(16) or part(8) or part(0)
+        }
+
+        /**
+         * How much black small text in [ink] needs over [ground] to be read, and no less than
+         * [drawn]. A light cover gets more of it than a dark one.
+         */
+        fun veil(ground: Int, drawn: Float, ink: Int = Legibility.WHITE): Float {
+            var alpha = drawn
+            while (alpha < 1f) {
+                val under = mix(ground, Legibility.BLACK, alpha)
+                if (Legibility.meets(Legibility.composite(ink, under), under, Legibility.TEXT)) return alpha
+                alpha += .01f
+            }
+            return 1f
         }
 
         /** [color] with [alpha] from 0 to 1. */

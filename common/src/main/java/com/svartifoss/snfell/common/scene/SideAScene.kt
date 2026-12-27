@@ -5,10 +5,12 @@ import android.graphics.LinearGradient
 import android.graphics.Shader
 import com.svartifoss.snfell.common.ScreenQuadrant
 import com.svartifoss.snfell.common.scene.SceneColors.Companion.faded
+import com.svartifoss.snfell.common.scene.SceneColors.Companion.veil
 import com.svartifoss.snfell.common.scene.SceneMath.CENTER
 import com.svartifoss.snfell.common.scene.SceneMath.halfWidth
 import com.svartifoss.snfell.common.scene.ScenePen.Companion.BLACK
 import com.svartifoss.snfell.common.scene.ScenePen.Companion.WHITE
+import kotlin.math.max
 
 /**
  * The first side of a record. What is printed around its label is the progress: the letters light up
@@ -17,6 +19,9 @@ import com.svartifoss.snfell.common.scene.ScenePen.Companion.WHITE
 internal object SideAScene : Scene() {
     /** The cover is the label. */
     private const val LABEL = 68f
+
+    /** How dark it is at the foot of the clock, if the cover does not ask for more. */
+    private const val CLOCK_DARK = .37f
 
     /** The title stands on the upper half of this circle and the artist hangs from the lower half of the other. */
     private const val TITLE_RADIUS = 83.5f
@@ -78,8 +83,10 @@ internal object SideAScene : Scene() {
             canvas.drawCircle(LABEL, LABEL, 24f, stroke(faded(song.colors.m[80], .3f), .9f))
             canvas.drawCircle(LABEL, LABEL, 4f, fill(BLACK))
         }
+        val clock = song.cover?.let { veil(it.lightest(.36f, .05f, .64f, .14f), CLOCK_DARK) } ?: CLOCK_DARK
         canvas.drawCircle(LABEL, LABEL, LABEL, shade(LinearGradient(0f, 0f, 0f, 44f,
-                faded(BLACK, .62f), faded(BLACK, 0f), Shader.TileMode.CLAMP)))
+                intArrayOf(faded(BLACK, max(.62f, clock)), faded(BLACK, clock), faded(BLACK, 0f)),
+                floatArrayOf(0f, .4f, 1f), Shader.TileMode.CLAMP)))
     }
 
     override fun lines(now: SceneMoment): List<SceneLine> = listOf(

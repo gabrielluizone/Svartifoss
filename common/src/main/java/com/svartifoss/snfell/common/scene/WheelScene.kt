@@ -8,6 +8,7 @@ import android.graphics.Shader
 import com.svartifoss.snfell.common.AmbientGeometry
 import com.svartifoss.snfell.common.scene.SceneColors.Companion.faded
 import com.svartifoss.snfell.common.scene.SceneColors.Companion.mix
+import com.svartifoss.snfell.common.scene.SceneColors.Companion.veil
 import com.svartifoss.snfell.common.scene.SceneMath.CENTER
 import com.svartifoss.snfell.common.scene.SceneMath.RADIUS
 import com.svartifoss.snfell.common.scene.SceneMath.SIZE
@@ -15,6 +16,7 @@ import com.svartifoss.snfell.common.scene.ScenePen.Companion.BLACK
 import com.svartifoss.snfell.common.scene.ScenePen.Companion.WHITE
 import kotlin.math.PI
 import kotlin.math.cos
+import kotlin.math.max
 import kotlin.math.sin
 
 /**
@@ -26,6 +28,9 @@ internal object WheelScene : Scene() {
     private const val OUTER = 110.5f
     private const val HUB = 71f
     private const val ICON = 25f
+
+    /** How dark it is at the foot of the clock, if the cover does not ask for more. */
+    private const val CLOCK_DARK = .27f
 
     /** Half of the room between two pieces, in radians, and the size of their corners in dp. */
     private const val GAP = .028f
@@ -86,8 +91,10 @@ internal object WheelScene : Scene() {
         canvas.drawCircle(CENTER, CENTER, HUB + .3f, shade(LinearGradient(0f, CENTER - 6f, 0f, bottom,
                 intArrayOf(faded(BLACK, 0f), faded(BLACK, .66f), faded(BLACK, .92f)), floatArrayOf(0f, .45f, 1f),
                 Shader.TileMode.CLAMP)))
+        val clock = song.cover?.let { veil(it.lightest(.36f, .07f, .64f, .15f), CLOCK_DARK) } ?: CLOCK_DARK
         canvas.drawCircle(CENTER, CENTER, HUB + .3f, shade(LinearGradient(0f, top, 0f, top + 38f,
-                faded(BLACK, .6f), faded(BLACK, 0f), Shader.TileMode.CLAMP)))
+                intArrayOf(faded(BLACK, max(.6f, clock)), faded(BLACK, clock), faded(BLACK, 0f)),
+                floatArrayOf(0f, .55f, 1f), Shader.TileMode.CLAMP)))
     }
 
     private inline fun pieces(outer: Float = OUTER, draw: (Path) -> Unit) =

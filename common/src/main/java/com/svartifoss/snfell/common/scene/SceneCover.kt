@@ -4,6 +4,7 @@ import android.graphics.Bitmap
 import android.graphics.BitmapShader
 import android.graphics.Matrix
 import android.graphics.Shader
+import com.svartifoss.snfell.common.color.Legibility
 import kotlin.math.ceil
 import kotlin.math.max
 import kotlin.math.min
@@ -90,6 +91,9 @@ class SceneCover(val bitmap: Bitmap) {
     private companion object {
         /** How many points wide a cover out of focus is. */
         const val SOFT = 64
+
+        /** How many points wide it is where only its lightness counts. */
+        const val COARSE = 16
     }
 
     /** The cover as [across] by [across] colours, row by row. */
@@ -98,6 +102,14 @@ class SceneCover(val bitmap: Bitmap) {
         val exact = if (picture.width == across) picture
                 else Bitmap.createScaledBitmap(picture, across, across, true)
         return IntArray(across * across).also { exact.getPixels(it, 0, across, 0, 0, across, across) }
+    }
+
+    /** The lightest colour in a piece of the cover, whose sides are given from 0 to 1. */
+    fun lightest(left: Float, top: Float, right: Float, bottom: Float): Int {
+        val points = colors(COARSE)
+        fun at(part: Float) = (part * COARSE).toInt().coerceIn(0, COARSE - 1)
+        return (at(top)..at(bottom)).flatMap { row -> (at(left)..at(right)).map { points[row * COARSE + it] } }
+                .maxBy(Legibility::luminance)
     }
 
     override fun equals(other: Any?): Boolean = other is SceneCover && other.bitmap === bitmap

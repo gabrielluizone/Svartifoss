@@ -7,6 +7,7 @@ import android.graphics.Shader
 import com.svartifoss.snfell.common.TrackTimeFormat
 import com.svartifoss.snfell.common.scene.SceneColors.Companion.faded
 import com.svartifoss.snfell.common.scene.SceneColors.Companion.mix
+import com.svartifoss.snfell.common.scene.SceneColors.Companion.veil
 import com.svartifoss.snfell.common.scene.SceneMath.CENTER
 import com.svartifoss.snfell.common.scene.SceneMath.lerp
 import com.svartifoss.snfell.common.scene.SceneMath.smooth
@@ -15,6 +16,7 @@ import com.svartifoss.snfell.common.scene.ScenePen.Companion.WHITE
 import kotlin.math.PI
 import kotlin.math.cos
 import kotlin.math.floor
+import kotlin.math.max
 import kotlin.math.sin
 
 /**
@@ -23,6 +25,9 @@ import kotlin.math.sin
  */
 internal object AcousticScene : Scene() {
     private const val MOUTH = 87f
+
+    /** How dark the mouth is at the clock and the time, if the cover does not ask for more. */
+    private const val DARK = .56f
     private const val AROUND = 2f * PI.toFloat()
 
     /** The rosette: [PIECES] diamonds between two circles, and a small triangle at each seam. */
@@ -124,8 +129,9 @@ internal object AcousticScene : Scene() {
     private fun guitar(song: SceneSong, pen: ScenePen): Bitmap = pen.paint(song.scale) {
         val inside = song.cover ?: SceneCover(wood(song, pen))
         canvas.drawCircle(CENTER, CENTER, MOUTH, shade(inside.shader(CENTER - MOUTH, CENTER - MOUTH, 2f * MOUTH, 2f * MOUTH)))
+        val dark = song.cover?.let { darkFor(it, song.colors) } ?: DARK
         canvas.drawCircle(CENTER, CENTER, MOUTH, shade(RadialGradient(CENTER, CENTER, MOUTH + 1f,
-                intArrayOf(faded(BLACK, .5f), faded(BLACK, .6f), faded(BLACK, .93f)),
+                intArrayOf(faded(BLACK, if (dark > DARK) dark else .5f), faded(BLACK, max(.6f, dark)), faded(BLACK, .93f)),
                 floatArrayOf(.2f, .776f, 1f), Shader.TileMode.CLAMP)))
         val line = song.colors.m[80]
         canvas.drawCircle(CENTER, CENTER, 88.6f, stroke(faded(line, .5f), .8f))
@@ -134,6 +140,12 @@ internal object AcousticScene : Scene() {
         canvas.drawCircle(CENTER, CENTER, 110f, stroke(faded(line, .5f), .8f))
         rosette(this, song.colors, lit = false)
     }
+
+    /** How dark the mouth has to be at the clock, the artist and the time, which are the small text in it. */
+    private fun darkFor(cover: SceneCover, colors: SceneColors): Float = maxOf(
+            veil(cover.lightest(.4f, .18f, .6f, .26f), DARK, faded(WHITE, .82f)),
+            veil(cover.lightest(.3f, .59f, .7f, .67f), DARK, colors.m[80]),
+            veil(cover.lightest(.4f, .74f, .6f, .82f), DARK, faded(WHITE, .7f)))
 
     private fun rosette(pen: ScenePen, colors: SceneColors, lit: Boolean) {
         for (piece in 0 until PIECES) {
