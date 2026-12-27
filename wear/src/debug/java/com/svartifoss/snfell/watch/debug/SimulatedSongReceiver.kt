@@ -4,9 +4,16 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.graphics.BitmapFactory
+import android.net.Uri
 import android.os.SystemClock
+import com.google.android.gms.wearable.DataItem
+import com.google.android.gms.wearable.DataItemAsset
 import com.matejdro.wearutils.lifecycle.Resource
+import com.svartifoss.snfell.common.ScreenButtons
+import com.svartifoss.snfell.common.actions.StandardActions
+import com.svartifoss.snfell.common.buttonconfig.GESTURE_SINGLE_TAP
 import com.svartifoss.snfell.proto.MusicState
+import com.svartifoss.snfell.proto.WatchActions
 import com.svartifoss.snfell.watch.communication.PhoneConnection
 import dagger.hilt.EntryPoint
 import dagger.hilt.InstallIn
@@ -27,8 +34,8 @@ import timber.log.Timber
  *     --el position 83000 --el duration 236000 --ez playing true
  * ```
  *
- * `--ez live true` makes it a stream without a length. Exists in debug builds only (`src/debug`),
- * and its manifest entry requires `DUMP`.
+ * `--ez live true` makes it a stream without a length, and `--ez buttons true` adds the row of three
+ * mini buttons. Exists in debug builds only (`src/debug`), and its manifest entry requires `DUMP`.
  */
 class SimulatedSongReceiver : BroadcastReceiver() {
     @EntryPoint
@@ -56,5 +63,30 @@ class SimulatedSongReceiver : BroadcastReceiver() {
         connection.playbackClock.onMusicState(state, SystemClock.elapsedRealtime())
         connection.musicState.postValue(Resource.success(state))
         connection.albumArt.postValue(cover)
+        if (intent.getBooleanExtra("buttons", false)) {
+            connection.rawPlaybackConfig.postValue(threeButtons())
+            connection.rawStoppedConfig.postValue(threeButtons())
+        }
+    }
+
+    private fun threeButtons(): DataItem {
+        val config = WatchActions.newBuilder().setVolumeStep(.1f)
+        listOf(StandardActions.ACTION_LIKE, StandardActions.ACTION_OPEN_PLAYLIST_MENU,
+                StandardActions.ACTION_OPEN_MENU).forEachIndexed { index, action ->
+            config.addActions(WatchActions.ProtoButtonInfo.newBuilder().setPhysicalButton(false)
+                    .setButtonIndex(ScreenButtons.ALL_SLOTS[index]).setGesture(GESTURE_SINGLE_TAP)
+                    .setActionKey(action).setIconTintable(true))
+        }
+        return Sent(config.build().toByteArray())
+    }
+
+    /** Something the phone would have sent. */
+    private class Sent(private val bytes: ByteArray) : DataItem {
+        override fun getUri(): Uri = Uri.EMPTY
+        override fun getData(): ByteArray = bytes
+        override fun setData(data: ByteArray?): DataItem = this
+        override fun getAssets(): Map<String, DataItemAsset> = emptyMap()
+        override fun freeze(): DataItem = this
+        override fun isDataValid(): Boolean = true
     }
 }
