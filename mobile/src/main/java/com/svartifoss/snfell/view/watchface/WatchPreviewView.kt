@@ -12110,17 +12110,20 @@ class WatchPreviewView @JvmOverloads constructor(
     /**
      * Typeface for an elapsed/total readout. The `follow` default preserves the caller's authored
      * face typeface, while an explicit choice applies the track-time weight/slant and gives Flex
-     * its own variable-font instance just as the watch does.
+     * its own variable-font instance just as the watch does. A scene was drawn with its time in
+     * the theme's font, so there that is what the default follows.
      */
     private fun trackTimeTypeface(
             fallback: Typeface?,
             bold: Boolean = false
     ): Typeface? {
-        val key = WatchTypography.trackTimeFontKey(wearTrackTimeFontKey)
+        val chosen = WatchTypography.trackTimeFontKey(wearTrackTimeFontKey)
+        val key = chosen ?: wearFontKey.takeIf { sceneLine != null }
         if (key == null && trackTimeTypographySpec.isIdentity) return fallback
         if (key != null) sceneTypeface(key, trackTimeTypographySpec, says = ::timeText)?.let { return it }
         if (WatchTypography.isFlexFont(key)) {
-            return flexPreviewTypeface(trackTimeTypographySpec, trackTimeFlexAxesSpec)
+            return flexPreviewTypeface(trackTimeTypographySpec,
+                    if (chosen == null) flexAxesSpec else trackTimeFlexAxesSpec)
         }
         val base = if (key == null) {
             fallback
@@ -13170,7 +13173,8 @@ class WatchPreviewView @JvmOverloads constructor(
                 SceneSong(now.title, now.artist, cover, now.colors, ScenePreview.scaleOf(screen)),
                 geometry.cx - geometry.radius, geometry.cy - geometry.radius, screen, wait = !moves)
         textPaint.style = Paint.Style.FILL
-        face.scene.lines(now).forEach { drawSceneLine(canvas, geometry, dp, it, now) }
+        val timeFamily = WatchTypography.trackTimeFontKey(wearTrackTimeFontKey) ?: wearFontKey
+        face.scene.lines(now).forEach { drawSceneLine(canvas, geometry, dp, it.timedIn(timeFamily), now) }
         face.scene.block(now)?.let { drawSceneBlock(canvas, geometry, dp, it, now) }
         if (face.scene.drawsOver) {
             scenes.drawOver(canvas, face.scene, geometry.cx - geometry.radius, geometry.cy - geometry.radius, screen)

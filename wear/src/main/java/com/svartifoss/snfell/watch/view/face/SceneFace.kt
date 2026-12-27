@@ -76,6 +76,7 @@ import com.svartifoss.snfell.common.scene.ScenePen
 import com.svartifoss.snfell.common.scene.SceneSong
 import com.svartifoss.snfell.common.scene.SceneStage
 import com.svartifoss.snfell.watch.communication.PhoneConnection
+import com.svartifoss.snfell.watch.theme.flexFontFamily
 import com.svartifoss.snfell.watch.theme.watchSceneFonts
 import com.svartifoss.snfell.watch.util.FrontActivity
 import com.svartifoss.snfell.watch.util.WatchMotion
@@ -347,7 +348,7 @@ private fun SceneText(face: SceneFace, state: NowPlayingFaceState, clock: String
     now.clock = clock
     // A layout may write one part as several lines, side by side.
     face.scene.lines(now).forEach { line ->
-        key(line.part, line.x) { SceneText(face, line, state, now, screen) }
+        key(line.part, line.x) { SceneText(face, line.timedIn(timeFamily(state)), state, now, screen) }
     }
     face.scene.block(now)?.let { SceneText(face, it, state, now, screen) }
 }
@@ -481,7 +482,7 @@ private fun sceneFont(
         SceneLine.Part.TITLE -> WatchTypography.titleFontKey(state.titleFontKey, state.fontKey)
         SceneLine.Part.ARTIST -> WatchTypography.artistFontKey(state.artistFontKey, state.fontKey)
         SceneLine.Part.CLOCK -> WatchTypography.clockFontKey(state.clockFontKey, state.fontKey)
-        SceneLine.Part.TIME -> WatchTypography.trackTimeFontKey(state.trackTimeFontKey) ?: state.fontKey
+        SceneLine.Part.TIME -> timeFamily(state)
     } ?: AppSceneFonts.GOOGLE_SANS
     val ofSong = part == SceneLine.Part.TITLE || part == SceneLine.Part.ARTIST
     if (WatchTypography.isFlexFont(key) ||
@@ -490,7 +491,7 @@ private fun sceneFont(
             SceneLine.Part.TITLE -> state.titleFont
             SceneLine.Part.ARTIST -> state.artistFont
             SceneLine.Part.CLOCK -> state.clockFont
-            SceneLine.Part.TIME -> state.trackTimeFont ?: state.titleFont
+            SceneLine.Part.TIME -> flexTimeFont(state)
         }
     }
     val spec = when (part) {
@@ -502,6 +503,14 @@ private fun sceneFont(
     return FontFamily(watchSceneFonts(context)
             .typefaceFor(face.fontOf(part, key, spec.weight, spec.italic, size), text))
 }
+
+/** These layouts were drawn with the time in the theme's font, so that is what it follows. */
+private fun timeFamily(state: NowPlayingFaceState): String? =
+        WatchTypography.trackTimeFontKey(state.trackTimeFontKey) ?: state.fontKey
+
+/** The time in the Flex of the theme takes the theme's axes and its own weight, never the title's. */
+internal fun flexTimeFont(state: NowPlayingFaceState): FontFamily =
+        state.trackTimeFont ?: flexFontFamily(state.trackTimeTypography, state.flexAxes)
 
 /** [content], with a small triangle before it while the song is paused. */
 @Composable

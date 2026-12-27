@@ -1,6 +1,7 @@
 package com.svartifoss.snfell.common.scene
 
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertSame
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -29,6 +30,15 @@ class SceneLineTest {
         val drawn = title.sizeAt(1f, setting = 3f) * 3f
         assertEquals((180f - 156f) / .8f, drawn, .001f)
         assertEquals(19f * 1.2f, title.sizeAt(1f, setting = 1.2f) * 1.2f, .001f)
+    }
+
+    @Test
+    fun `only the time takes a hyphen, and only in a family without a minus sign`() {
+        val time = line(SceneLine.Part.TIME, y = 160f, size = 12f, top = 150f).copy(text = "−1:23")
+        assertEquals("-1:23", time.timedIn("press_start_2p").text)
+        for (family in listOf("inter", "google_sans", null)) assertSame(time, time.timedIn(family))
+        val title = time.copy(part = SceneLine.Part.TITLE)
+        assertSame(title, title.timedIn("press_start_2p"))
     }
 
     @Test

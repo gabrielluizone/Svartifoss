@@ -7,6 +7,7 @@ import androidx.compose.ui.text.font.FontWeight
 import com.svartifoss.snfell.common.CatalogFontContract
 import com.svartifoss.snfell.common.WatchTypography
 import com.svartifoss.snfell.watch.view.face.NowPlayingFaceState
+import com.svartifoss.snfell.watch.view.face.flexTimeFont
 import java.lang.reflect.Proxy
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotEquals
@@ -28,6 +29,22 @@ class WatchFontTest {
         }
         assertEquals(GoogleSansFamily, state.copy(trackTimeFontKey = "google_sans").trackTimeFont)
         assertEquals(MontserratFamily, state.copy(trackTimeFontKey = "montserrat").trackTimeFont)
+    }
+
+    /** The layouts both apps draw with one code were drawn with the time in the theme's font. */
+    @Test
+    fun aSceneInFlexGivesTheTimeTheAxesOfTheThemeAndItsOwnWeight() {
+        val state = NowPlayingFaceState(fontKey = WatchTypography.FLEX_FONT_KEY,
+                titleFontKey = "inter", trackTimeFontKey = "follow",
+                trackTimeTypography = WatchTypography.IDENTITY_TEXT.copy(weight = 650),
+                flexAxes = WatchTypography.IDENTITY_FLEX_AXES.copy(width = 120f),
+                trackTimeFlexAxes = WatchTypography.IDENTITY_FLEX_AXES.copy(roundness = 90f))
+        val inherited = flexTimeFont(state)
+        assertEquals(flexFontFamily(state.trackTimeTypography, state.flexAxes), inherited)
+
+        val own = state.copy(trackTimeFontKey = WatchTypography.FLEX_FONT_KEY)
+        assertEquals(flexFontFamily(own.trackTimeTypography, own.trackTimeFlexAxes), flexTimeFont(own))
+        assertNotEquals(inherited, flexTimeFont(own))
     }
 
     @Test
