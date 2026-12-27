@@ -14,18 +14,17 @@ import androidx.core.content.ContextCompat
 import androidx.lifecycle.lifecycleScope
 import androidx.preference.PreferenceManager
 import com.google.android.material.button.MaterialButton
-import com.google.android.gms.wearable.Wearable
 import com.svartifoss.snfell.BuildConfig
 import com.svartifoss.snfell.R
-import com.svartifoss.snfell.common.CommPaths
-import com.svartifoss.snfell.proto.WatchInfo
+import com.svartifoss.snfell.config.reportedWatchVersion
 import com.svartifoss.snfell.util.SimpleMarkdown
 import com.svartifoss.snfell.view.LyraAccent
 import com.svartifoss.snfell.view.LyraActivity
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.TimeoutCancellationException
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.tasks.await
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeout
 import timber.log.Timber
@@ -130,17 +129,9 @@ class UpdateActivity : LyraActivity() {
     private fun loadWatchVersion() {
         lifecycleScope.launch {
             watchVersion = try {
-                val dataItems = Wearable.getDataClient(this@UpdateActivity).dataItems.await()
-                try {
-                    dataItems
-                            .firstOrNull { it.uri.path == CommPaths.DATA_WATCH_INFO }
-                            ?.let { WatchInfo.parseFrom(it.data) }
-                            ?.takeIf { it.hasAppVersionName() }
-                            ?.appVersionName
-                } finally {
-                    dataItems.release()
-                }
+                reportedWatchVersion(this@UpdateActivity)
             } catch (e: Exception) {
+                currentCoroutineContext().ensureActive()
                 Timber.w(e, "Could not read watch version")
                 null
             }

@@ -11,17 +11,16 @@ import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.lifecycleScope
-import com.google.android.gms.wearable.Wearable
 import com.google.android.material.button.MaterialButton
 import com.svartifoss.snfell.BuildConfig
 import com.svartifoss.snfell.R
 import com.svartifoss.snfell.common.AdaptiveTextContrast
-import com.svartifoss.snfell.common.CommPaths
-import com.svartifoss.snfell.proto.WatchInfo
+import com.svartifoss.snfell.config.reportedWatchVersion
 import com.svartifoss.snfell.view.LyraAccent
 import com.svartifoss.snfell.view.LyraActivity
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.tasks.await
 import timber.log.Timber
 
 /**
@@ -102,17 +101,9 @@ class WhatsNewActivity : LyraActivity() {
     private fun loadWatchVersion() {
         lifecycleScope.launch {
             val version = try {
-                val dataItems = Wearable.getDataClient(this@WhatsNewActivity).dataItems.await()
-                try {
-                    dataItems
-                            .firstOrNull { it.uri.path == CommPaths.DATA_WATCH_INFO }
-                            ?.let { WatchInfo.parseFrom(it.data) }
-                            ?.takeIf { it.hasAppVersionName() }
-                            ?.appVersionName
-                } finally {
-                    dataItems.release()
-                }
+                reportedWatchVersion(this@WhatsNewActivity)
             } catch (e: Exception) {
+                currentCoroutineContext().ensureActive()
                 // No throwable on purpose: a phone with no watch paired is the ordinary case, and
                 // Crashlytics should not be fed by it.
                 Timber.i("Could not read the watch version: %s", e.message)

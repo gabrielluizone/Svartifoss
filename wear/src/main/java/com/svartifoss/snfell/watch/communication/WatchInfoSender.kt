@@ -3,25 +3,51 @@ package com.svartifoss.snfell.watch.communication
 import android.content.Context
 import android.graphics.Point
 import android.os.Build
-import androidx.wear.input.WearableButtons
 import android.view.KeyEvent
 import android.view.WindowManager
+import androidx.wear.input.WearableButtons
 import com.google.android.gms.wearable.Asset
 import com.google.android.gms.wearable.PutDataRequest
 import com.google.android.gms.wearable.Wearable
 import com.google.android.wearable.input.WearableInputDevice
+import com.matejdro.wearutils.miscutils.BitmapUtils
 import com.svartifoss.snfell.BuildConfig
 import com.svartifoss.snfell.R
 import com.svartifoss.snfell.common.CommPaths
 import com.svartifoss.snfell.common.buttonconfig.SpecialButtonCodes
-import com.svartifoss.snfell.watch.input.PinchInputs
 import com.svartifoss.snfell.proto.WatchInfo
+import com.svartifoss.snfell.watch.input.PinchInputs
 import com.svartifoss.snfell.watch.util.WatchLanguage
-import com.matejdro.wearutils.miscutils.BitmapUtils
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.NonCancellable
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.tasks.await
+import kotlinx.coroutines.withContext
+import timber.log.Timber
+
+/** The player and the gesture service both update the same DataItem. */
+internal class WatchInfoDelivery {
+    private val lock = Mutex()
+
+    suspend fun <T> send(prepare: suspend () -> T, put: suspend (T) -> Unit) {
+        lock.withLock {
+            val request = prepare()
+            currentCoroutineContext().ensureActive()
+            // Cancelling await cannot retract a submitted put. Keep its place until it finishes.
+            withContext(NonCancellable) { put(request) }
+        }
+    }
+}
 
 class WatchInfoSender(private val context: Context, private val urgent: Boolean) {
-    suspend fun sendWatchInfoToPhone() {
+    suspend fun sendWatchInfoToPhone() = delivery.send(::buildRequest) { request ->
+        Wearable.getDataClient(context).putDataItem(request).await()
+    }
+
+    private suspend fun buildRequest(): PutDataRequest {
         val builder = WatchInfo.newBuilder()
 
         val putDataRequest = PutDataRequest.create(CommPaths.DATA_WATCH_INFO)
@@ -58,33 +84,16 @@ class WatchInfoSender(private val context: Context, private val urgent: Boolean)
             // otherwise a Portuguese phone lists its watch buttons in English. Kept separate from
             // `context` above, which is read for display metrics rather than for resources.
             val strings = WatchLanguage.localized(context)
-            // Button count includes non-customizable primary button. Subtract one.
             val buttons = getAvailableButtonsOnWatch(context)
                     .map { buttonCode ->
-                        val imageBytes: ByteArray?
-                        var supportsLongPress = true
-
-                        when (buttonCode) {
-                            in KeyEvent.KEYCODE_STEM_1..KeyEvent.KEYCODE_STEM_3 -> {
-                                val buttonImage = WearableButtons.getButtonIcon(context, buttonCode)
-                                imageBytes = BitmapUtils.serialize(BitmapUtils.getBitmap(buttonImage))
-                            }
-                            KeyEvent.KEYCODE_BACK -> {
-                                imageBytes = null
-                                supportsLongPress = false
-                            }
-                            SpecialButtonCodes.TURN_ROTARY_CW -> {
-                                imageBytes = null
-                                supportsLongPress = false
-                            }
-                            SpecialButtonCodes.TURN_ROTARY_CCW -> {
-                                imageBytes = null
-                                supportsLongPress = false
-                            }
-                            else -> imageBytes = null
+                        val supportsLongPress = when (buttonCode) {
+                            KeyEvent.KEYCODE_BACK,
+                            SpecialButtonCodes.TURN_ROTARY_CW,
+                            SpecialButtonCodes.TURN_ROTARY_CCW -> false
+                            else -> true
                         }
 
-                        if (imageBytes != null) {
+                        buttonIcon(buttonCode)?.let { imageBytes ->
                             putDataRequest.putAsset(
                                     CommPaths.ASSET_WATCH_INFO_BUTTON_PREFIX + "/" + buttonCode,
                                     Asset.createFromBytes(imageBytes)
@@ -107,12 +116,25 @@ class WatchInfoSender(private val context: Context, private val urgent: Boolean)
         }
 
         putDataRequest.data = builder.build().toByteArray()
-        val client = Wearable.getDataClient(context)
+        return putDataRequest
+    }
 
-        client.putDataItem(putDataRequest).await()
+    private suspend fun buttonIcon(code: Int): ByteArray? {
+        if (code !in KeyEvent.KEYCODE_STEM_1..KeyEvent.KEYCODE_STEM_3) return null
+        return withContext(Dispatchers.Default) {
+            try {
+                val image = WearableButtons.getButtonIcon(context, code)
+                BitmapUtils.serialize(BitmapUtils.getBitmap(image))
+            } catch (e: RuntimeException) {
+                Timber.w(e, "Could not render watch button %d", code)
+                null
+            }
+        }
     }
 
     companion object {
+        private val delivery = WatchInfoDelivery()
+
         /** The name of a button on the case, in the language of [context]. */
         fun getButtonLabel(context: Context, buttonCode: Int): String = when (buttonCode) {
             in KeyEvent.KEYCODE_STEM_1..KeyEvent.KEYCODE_STEM_3 ->
