@@ -1,6 +1,6 @@
 # Privacy Policy for Svartifoss
 
-**Last updated: 14-11-2026**
+**Last updated: 27-12-2026**
 
 Svartifoss ("the app", "we", "our") is a Wear OS companion app that lets a
 paired watch control music playback on your phone. This policy explains what
@@ -39,12 +39,15 @@ It may also, now and then, ask you to rate the app with Google Play's own review
 
 Svartifoss requests **notification access** so it can read which app is
 currently playing music and its media-session metadata (track title, artist,
-album art, playback position, shuffle/repeat state). If you select **From
-current media app** for the quick-actions panel, it also reads up to four
-action labels, icons and local button intents from that app's active media
-notification. The labels/icons are mirrored only to your paired watch; the
-button intents stay on the phone and are invoked only when you tap the matching
-watch button.
+album art, playback position, shuffle/repeat state).
+
+From the notifications of media players, and from no others, it also reads:
+
+- **the cover, with the title and the artist shown beside it**, for players that put their cover only there. The title and the artist are compared with the track that is playing, so that one song never shows the cover of another;
+- **the labels and icons of the player's buttons**, so that the watch and the queue window can show the same controls. The action behind each button stays on the phone and runs only when you tap that button;
+- **the app's small icon**, which the phone keeps so that your lists and shortcuts can show it.
+
+The covers, labels and icons are sent only to your paired watch.
 
 This permission is **not** used to read the content of your messages, emails,
 or unrelated notifications. Svartifoss does not store, transmit to a server or
@@ -614,9 +617,7 @@ All the app keeps is a few counters in private storage on your phone, used only 
 - We don't run our own backend server that your data passes through.
 - We don't sell, rent, or share your data with advertisers or data brokers.
 - We don't show ads.
-- We don't read the content of unrelated notifications. For the current media
-  app, only playback metadata and — when explicitly selected — its media action
-  labels/icons are used.
+- We don't read the content of unrelated notifications. From a media player's notification, only the cover with its title and artist, the buttons and the app's icon are used.
 - We don't capture your watch's screen. The only images Svartifoss ever
   publishes are ones you picked yourself and attached to a Community theme
   submission.

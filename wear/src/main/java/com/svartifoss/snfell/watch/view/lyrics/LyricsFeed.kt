@@ -3,6 +3,7 @@ package com.svartifoss.snfell.watch.view.lyrics
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.Observer
+import com.svartifoss.snfell.common.LyricsLookupKey
 import com.svartifoss.snfell.common.LyricsParser
 import com.svartifoss.snfell.common.LyricsStatus
 import com.svartifoss.snfell.proto.LyricsResponse
@@ -11,9 +12,10 @@ import com.svartifoss.snfell.watch.communication.PhoneConnection
 import com.svartifoss.snfell.watch.view.TrackLookup
 import com.matejdro.wearutils.lifecycle.Resource
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 /**
  * Keeps [state] holding the lyrics for whatever the phone is currently playing.
@@ -27,10 +29,19 @@ import kotlinx.coroutines.launch
  * and costs a network round trip per track, so a user who has neither opened the lyrics screen nor
  * chosen the Verse face never causes one.
  */
-class LyricsFeed(
-        private val phoneConnection: PhoneConnection,
+class LyricsFeed internal constructor(
+        private val answers: LiveData<LyricsResponse>,
+        private val music: LiveData<Resource<MusicState>>,
         private val scope: CoroutineScope,
+        private val ask: suspend (MusicState) -> Unit,
 ) {
+
+    constructor(phoneConnection: PhoneConnection, scope: CoroutineScope) : this(
+            phoneConnection.lyrics,
+            phoneConnection.musicState,
+            scope,
+            { phoneConnection.requestLyrics(it.title, it.artist, it.durationMs) },
+    )
 
     private val _state = MutableLiveData<LyricsUiState>(LyricsUiState.Loading)
     val state: LiveData<LyricsUiState> = _state
@@ -40,8 +51,10 @@ class LyricsFeed(
     private var visible = true
     private var following = false
 
-    private val lookup = TrackLookup()
-    private var timeoutJob: Job? = null
+    private val lookup = TrackLookup<LyricsLookupKey>()
+    private val request = LyricsRequest(scope) { _state.value = LyricsUiState.Failed }
+    private var parsing: Job? = null
+    private var lastResponse: LyricsResponse? = null
 
     private val stateObserver = Observer<Resource<MusicState>?> { resource ->
         onMusicState(resource?.data)
@@ -63,7 +76,7 @@ class LyricsFeed(
 
         follow()
         if (!value) {
-            lookup.forget()
+            forgetTrack()
             _state.value = LyricsUiState.Loading
         }
     }
@@ -87,18 +100,25 @@ class LyricsFeed(
             lookup.onVisit()
             // The answer before the track: one that came with the screen off is then known, and not
             // asked for again.
-            phoneConnection.lyrics.observeForever(lyricsObserver)
-            phoneConnection.musicState.observeForever(stateObserver)
+            answers.observeForever(lyricsObserver)
+            music.observeForever(stateObserver)
         } else {
-            phoneConnection.musicState.removeObserver(stateObserver)
-            phoneConnection.lyrics.removeObserver(lyricsObserver)
-            timeoutJob?.cancel()
+            music.removeObserver(stateObserver)
+            answers.removeObserver(lyricsObserver)
+            request.cancel()
         }
+    }
+
+    private fun forgetTrack() {
+        request.cancel()
+        parsing?.cancel()
+        lastResponse = null
+        lookup.forget()
     }
 
     private fun onMusicState(state: MusicState?) {
         if (state == null || (state.title.isNullOrBlank() && state.artist.isNullOrBlank())) {
-            lookup.forget()
+            forgetTrack()
             _state.value = LyricsUiState.NoTrack
             return
         }
@@ -108,85 +128,46 @@ class LyricsFeed(
         // for an answer that cannot have changed - so key on the track's identity, rounding the
         // duration to seconds because the reported length wobbles by a few milliseconds between
         // updates on some players.
-        if (lookup.shouldAsk(trackKey(state.title, state.artist, state.durationMs))) {
+        val track = LyricsLookupKey.fromMillis(state.title, state.artist, state.durationMs)
+        if (lookup.shouldAsk(track)) {
+            parsing?.cancel()
+            lastResponse = null
             _state.value = LyricsUiState.Loading
-            request(state)
-        }
-    }
-
-    private fun request(state: MusicState) {
-        val requestedFor = lookup.key
-        scope.launch {
-            try {
-                phoneConnection.requestLyrics(state.title, state.artist, state.durationMs)
-            } catch (e: Exception) {
-                // Phone out of range, Play Services down. Nothing will answer, so say so now
-                // instead of leaving the screen waiting until the timeout.
-                if (lookup.key == requestedFor) _state.value = LyricsUiState.Failed
-            }
-        }
-
-        timeoutJob?.cancel()
-        timeoutJob = scope.launch {
-            // One retry, because there is a real case where the first request is simply lost: a
-            // message arriving while the phone's MusicService is stopped reaches the manifest
-            // listener, which *starts* that service but cannot hand it the payload - the service's
-            // own listener is not registered yet. By the time this fires it is.
-            delay(RETRY_MS)
-            if (lookup.key != requestedFor || _state.value !is LyricsUiState.Loading) {
-                return@launch
-            }
-            try {
-                phoneConnection.requestLyrics(state.title, state.artist, state.durationMs)
-            } catch (e: Exception) {
-                _state.value = LyricsUiState.Failed
-                return@launch
-            }
-
-            delay(RESPONSE_TIMEOUT_MS - RETRY_MS)
-            if (lookup.key == requestedFor && _state.value is LyricsUiState.Loading) {
-                _state.value = LyricsUiState.Failed
-            }
+            // A screen that opens again finds the words of the song still playing here already.
+            // Asking would only bring the same text over Bluetooth once more.
+            val known = answers.value?.takeIf { it.track() == track && it.isFinal() }
+            if (known != null) onLyricsResponse(known) else request.start { ask(state) }
         }
     }
 
     private fun onLyricsResponse(response: LyricsResponse) {
-        // Discard an answer for a track already skipped past. The phone echoes the request's fields
-        // precisely so this comparison is possible - without it, a slow lookup landing after two
-        // skips would put the wrong song's words on screen, and nothing about them would look wrong.
-        if (!lookup.accept(trackKey(response.title, response.artist, response.durationMs),
-                        usable = response.status != LyricsStatus.FAILED)) {
-            return
-        }
-
-        timeoutJob?.cancel()
-
-        _state.value = when (response.status) {
-            LyricsStatus.SYNCED -> {
-                val lines = LyricsParser.parseSynced(response.lrc.orEmpty())
-                // The phone already checks the LRC parses before calling it synced, so this only
-                // catches a disagreement between the two builds' parsers.
-                if (lines.isNotEmpty()) {
-                    LyricsUiState.Synced(lines)
-                } else {
-                    LyricsUiState.Plain(response.lrc.orEmpty())
+        if (!lookup.accept(response.track(), response.isFinal())) return
+        request.cancel()
+        // LiveData replays its last value when the wrist comes up. Keep the existing parsed lines.
+        if (response == lastResponse) return
+        parsing?.cancel()
+        lastResponse = response
+        parsing = scope.launch {
+            _state.value = when (response.status) {
+                LyricsStatus.SYNCED -> withContext(Dispatchers.Default) {
+                    val lrc = response.lrc.orEmpty()
+                    val lines = LyricsParser.parseSynced(lrc)
+                    if (lines.isNotEmpty()) LyricsUiState.Synced(lines) else LyricsUiState.Plain(lrc)
                 }
+                LyricsStatus.PLAIN -> LyricsUiState.Plain(response.plain.orEmpty())
+                LyricsStatus.NONE -> LyricsUiState.None
+                LyricsStatus.DISABLED -> LyricsUiState.Disabled
+                else -> LyricsUiState.Failed
             }
-            LyricsStatus.PLAIN -> LyricsUiState.Plain(response.plain.orEmpty())
-            LyricsStatus.NONE -> LyricsUiState.None
-            LyricsStatus.DISABLED -> LyricsUiState.Disabled
-            LyricsStatus.FAILED -> LyricsUiState.Failed
-            // A status from a newer phone build. "Could not complete" is the honest reading of a
-            // result this build cannot interpret, and the one the user can act on.
-            else -> LyricsUiState.Failed
         }
-    }
-
-    private fun trackKey(title: String?, artist: String?, durationMs: Long): String =
-            "${title.orEmpty()}|${artist.orEmpty()}|${durationMs / 1000}"
-
-    private companion object {
-        const val RETRY_MS = 7_000L
-        const val RESPONSE_TIMEOUT_MS = 25_000L
     }
 }
+
+private fun LyricsResponse.track() = LyricsLookupKey.fromMillis(title, artist, durationMs)
+
+/**
+ * Whether asking again could only bring the same answer. A lookup that failed may work the next
+ * time, and one that was switched off may be on by then, because the screen tells people so.
+ */
+private fun LyricsResponse.isFinal(): Boolean =
+        status == LyricsStatus.SYNCED || status == LyricsStatus.PLAIN || status == LyricsStatus.NONE

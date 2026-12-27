@@ -1,0 +1,705 @@
+diff --git a/CLAUDE.md b/CLAUDE.md
+index 7debdb7f..166e3ca6 100644
+--- a/CLAUDE.md
++++ b/CLAUDE.md
+@@ -29,3 +29,3 @@ All communication goes through the Google Play Services **Wearable Data Layer AP
+ - Watch-facing settings are declared in `common/.../MiscPreferences.kt`, edited in the phone's settings UI, and synced phone → watch (received by `PreferencesReceiver`). Add new watch-behavior toggles there, not in watch-local prefs. Phone→watch delivery is owned process-wide by `mobile/.../WatchPreferenceSyncCoordinator.kt` (started in `WearMusicCenter.onCreate`): it listens for default-SharedPreferences changes, coalesces them in a bounded 120 ms window, pushes through independent conflated message/DataItem workers with exponential-backoff retry for durable writes, and re-publishes once per process start to repair a stale watch — don't add per-screen push listeners (fragment-lifecycle listeners stranding edits is exactly the bug it replaced). It only syncs keys in `MiscPreferences.EXPORTABLE` (plus the `WEAR_DEV_*` diagnostics keys), so a new watch-facing preference must be added to `EXPORTABLE` to reach the watch at all. Delivery is **two transports for one payload**, not a choice between them: the `/Settings` DataItem stays the durable source of truth (survives watch reboot/process death, and owns key *removals* via its inventory logic), while the same snapshot also goes out over `MessageClient` (`CommPaths.MESSAGE_APPLY_PREFERENCES`, encoded by `common/.../WatchPreferenceMessage.kt`, received by `wear/.../PreferenceMessageReceiver.kt`) because DataItems are eventually-consistent and under doze don't land until the watch next wakes — that lag was the "setting only applies after I tap the watch" bug. Both transports carry the same persisted phone sequence (`WatchPreferenceSyncProtocol.SEQUENCE_KEY`, also in the v1 message values); one watch-side `WatchPreferenceReceiver`/`PreferenceSnapshotReconciler` orders them together so a delayed older DataItem or message cannot clobber a newer snapshot, and applies *additively* (never deletes), so a dropped message can't remove a preference. Two rules keep that pair honest, and both were learned from the same failure — a watch frozen on the last values it managed to receive, showing an old theme in an old language while the phone's settings screen looked entirely correct. **One snapshot feeds both transports, and both filter on `shouldSyncWatchPreference`.** `PreferencePusher` takes a `SharedPreferences` and reads `all` from it, so the DataItem used to carry the phone's *entire* default preference file — the saved streaming shortcuts, the search history and the track history all live there as JSON blobs, as does every phone-only setting — none of which the watch reads, all of it spending the same 100 KB per-item budget the watch-facing keys need. `SnapshotPreferences` (a read-only view inside the coordinator) hands the pusher exactly the filtered map the message already used. **The message and DataItem run independently, each serial with only the latest pending snapshot.** The message used to run after a successful put, so one rejected put took the whole channel down: the retry re-sends the identical payload, which means a snapshot the Data Layer refuses fails forever while the message that would still have worked was never reached. **And what travels is one appearance scope, not twenty-two.** Face scoping multiplies each of the ~179 scoped keys by twenty-one built-in faces plus `custom_active` — about 310 KB fully materialized, roughly three times the transport's own cap — while the watch reads *exactly one* of those scopes: every watch-side read (player, AOD, panels, tile, queue, menu, picker) resolves through `ThemeAppearance.resolve(prefs)`, and nothing on that side ever constructs a scoped key for another face. Sending all of them therefore spent the budget on values the wrist has no way to reach, and it did so at the expense of the ones it does: a library with four or five customized faces sat at the guard, which surfaced as a *community theme* refusing to install (`WatchSyncTooLarge` → "your watch settings are too large") and as an instruction to delete your own work. `selectWatchPreferenceSnapshot` (pure, JVM-tested, in the coordinator) now splits the map in two. The unscoped behaviour keys and the **active** scope are mandatory and never measured against a budget — whatever is on the wrist is always transmitted whole, however large the library has grown, which is what makes the install ceiling unreachable rather than merely further away. Every other scope is a *cache*, useful only in the moment between picking a different face on the wrist and the phone publishing that face's scope back, so those are packed in a fixed order (`ALLOWED_BASE_FACES`, then unrecognised scopes, then a *stale* `custom_active` last — once a theme is inactive its snapshot is the one group nothing can read) while `WATCH_SNAPSHOT_SCOPE_BUDGET_BYTES` lasts, and skipped after. A skipped scope costs a fraction of a second of default styling on a face changed from the watch and repairs itself, because `MESSAGE_SET_SCREEN_FACE` makes the phone write that face and re-publish, at which point it *is* the mandatory scope. Two consequences to keep straight. `WatchThemeRepository.fitsWatchSyncSnapshot` must project through this selector with `CUSTOM_SCOPE` as the active scope — measuring the raw preference file is what made one theme refusable on behalf of twenty faces, and asking about the *current* scope would measure the face the install is about to switch away from. And `estimateWatchPreferenceSnapshotBytes` counts `Set<String>` members: the auto-start blacklist is the one set in `EXPORTABLE` and grows with the packages a user picks, so counting it as zero understated precisely the entry a heavy user is most likely to have made large. The former "Apply this look to all faces" shortcut made the growth immediate by writing every key onto all twenty faces and was removed along with that destructive bulk action. `warnIfSnapshotIsOversized` still logs once as the payload approaches the limit — reaching it now means the mandatory half alone is near the cap — and `reportDroppedScopes` logs which inactive scopes were left behind, because the only visible symptom would otherwise have nothing anywhere naming a cause.
+-- **Compact snapshots.** Both transports carry the snapshot through gzip once every watch that introduced itself says it reads that (`WatchInfo.compactPreferences`, asked of the phone's own store for each publication by `WatchPreferenceSyncCoordinator.watchesReadCompactSnapshots`): the message as `WatchPreferenceMessage` format 2, the DataItem as one blob under `WatchPreferenceSyncProtocol.COMPACT_KEY` with the sequence beside it in the clear. The keys repeat the same words hundreds of times, so 28 KB becomes 5. With no `WatchInfo` at all the plain form is sent, because the item may be read by a watch app installed later. The plain path and `PreferencePusher` have to stay for older watches, and so do the size budgets, which are measured on the plain form on purpose. Decompression is capped, and an unreadable blob is dropped whole. A watch that has never applied any snapshot (`WatchPreferenceReceiver.hasReceivedAny`) reads the stored `/Settings` item itself at process start (`PreferencesReceiver.applyStoredIfNeverSynced`), since a listener hears changes only and the item is often older than the watch app.
++- **Compact snapshots.** The two transports share one `WatchInfo` lookup for each publication. A durable retry checks again. `WatchPreferenceSyncCoordinator.watchesReadCompactSnapshots` requires at least one known watch and `WatchInfo.compactPreferences` on every known watch. Otherwise the phone keeps the plain format and `PreferencePusher` for compatibility. The size budgets always use the plain form. When supported, gzip reduces a typical 28 KB snapshot to 5 KB. The message uses `WatchPreferenceMessage` format 2 and the DataItem stores that same blob under `WatchPreferenceSyncProtocol.COMPACT_KEY`. Its outer sequence, encoded header and embedded marker must agree. Decompression is capped and an invalid inventory rejects the entire snapshot, since missing keys authorize deletions. At process start `PreferencesReceiver.applyStoredIfNeeded` reads the stored `/Settings` item on first install or when a shared-protocol message is ahead of the last durable revision. This recovers pending removals even if the DataItem arrived while the app was stopped. Legacy revisions are independent and cannot be compared.
+ - **Synchronization ordering:** the shared preference receiver commits changed values, sequence and ownership inventory atomically and posts `PreferencesBus` only when values change. A message remains additive, but records ownership of introduced keys; its matching DataItem must still reconcile removals even at the same sequence. Once a marked snapshot arrives, legacy snapshots cannot overwrite it. Startup and Developer “Sync watch settings” use the same coordinator, selector and transports; do not call `PreferencePusher` directly from UI. `ConfigSyncQueue` similarly owns commits, icon refreshes and startup repairs for each action/button config, coalescing requests without losing pending disk saves. Never cancel an already-submitted Data Layer put and then start its replacement: cancellation of `await()` does not retract that Task. Music snapshots reuse one sequence across the immediate message and both durable artwork phases; obsolete preparation can be cancelled, while submitted puts finish under a mutex. Watch asset publication rechecks the music sequence after suspension, and `MusicAssetOrder` prevents a delayed interim phase from cancelling the completed phase of that same revision. Config decoders cancel obsolete jobs and keep existing assignments until a complete replacement is ready. See `docs/communication-latency.md` for evidence, tests and device validation limits.
+diff --git a/common/src/main/java/com/svartifoss/snfell/common/WatchPreferenceMessage.kt b/common/src/main/java/com/svartifoss/snfell/common/WatchPreferenceMessage.kt
+index dfe54da5..0290ee35 100644
+--- a/common/src/main/java/com/svartifoss/snfell/common/WatchPreferenceMessage.kt
++++ b/common/src/main/java/com/svartifoss/snfell/common/WatchPreferenceMessage.kt
+@@ -79,4 +79,4 @@ object WatchPreferenceMessage {
+                 if (read < 0) break
++                require(read <= MAX_DECOMPRESSED_BYTES - out.size()) { "Preference snapshot too large" }
+                 out.write(buffer, 0, read)
+-                require(out.size() <= MAX_DECOMPRESSED_BYTES) { "Preference snapshot too large" }
+             }
+@@ -91,13 +91,4 @@ object WatchPreferenceMessage {
+         return try {
+-            if (bytes[0].toInt() == FORMAT_COMPRESSED) return decodePlain(decompress(bytes))
+-            decodePlain(bytes)
+-        } catch (e: Exception) {
+-            null
+-        }
+-    }
+-
+-    private fun decodePlain(bytes: ByteArray): Snapshot? {
+-        if (bytes.isEmpty()) return null
+-        return try {
+-            DataInputStream(ByteArrayInputStream(bytes)).use { stream ->
++            val plain = if (bytes[0].toInt() == FORMAT_COMPRESSED) decompress(bytes) else bytes
++            DataInputStream(ByteArrayInputStream(plain)).use { stream ->
+                 if (stream.readByte().toInt() != FORMAT_VERSION) return null
+@@ -105,2 +96,5 @@ object WatchPreferenceMessage {
+                 val count = stream.readInt()
++                // This is a byte array, so available() is exact. Even an empty key needs a
++                // two-byte length, a type and at least one value byte. Bound allocations first.
++                if (count !in 0..stream.available() / 4) return null
+                 val values = HashMap<String, Any>(count)
+@@ -108,4 +102,7 @@ object WatchPreferenceMessage {
+                     val key = stream.readUTF()
+-                    readValue(stream)?.let { values[key] = it }
++                    val value = readValue(stream) ?: return null
++                    if (values.put(key, value) != null) return null
+                 }
++                // The durable form removes missing keys. Never accept a partial inventory.
++                if (stream.available() != 0) return null
+                 Snapshot(sequence, values)
+@@ -161,3 +158,7 @@ object WatchPreferenceMessage {
+         TYPE_LONG -> stream.readLong()
+-        TYPE_BOOLEAN -> stream.readBoolean()
++        TYPE_BOOLEAN -> when (stream.readUnsignedByte()) {
++            0 -> false
++            1 -> true
++            else -> null
++        }
+         TYPE_FLOAT -> stream.readFloat()
+@@ -166,3 +167,5 @@ object WatchPreferenceMessage {
+             val size = stream.readInt()
+-            HashSet<String>(size).apply { repeat(size) { add(stream.readUTF()) } }
++            // Each writeUTF has a two-byte length, even for an empty string.
++            if (size !in 0..stream.available() / 2) null
++            else HashSet<String>(size).apply { repeat(size) { add(stream.readUTF()) } }
+         }
+diff --git a/common/src/test/java/com/svartifoss/snfell/common/WatchPreferenceMessageTest.kt b/common/src/test/java/com/svartifoss/snfell/common/WatchPreferenceMessageTest.kt
+index 73c5fa44..0ae1bcf3 100644
+--- a/common/src/test/java/com/svartifoss/snfell/common/WatchPreferenceMessageTest.kt
++++ b/common/src/test/java/com/svartifoss/snfell/common/WatchPreferenceMessageTest.kt
+@@ -6,2 +6,5 @@ import org.junit.Assert.assertTrue
+ import org.junit.Test
++import java.io.ByteArrayOutputStream
++import java.io.DataOutputStream
++import java.util.zip.GZIPOutputStream
+ 
+@@ -48,2 +51,68 @@ class WatchPreferenceMessageTest {
+ 
++    @Test
++    fun unknownLastValueCannotTurnADurableSnapshotIntoAPartialReset() {
++        val bytes = payload(2) {
++            writeUTF("theme")
++            writeByte(5)
++            writeUTF("classic")
++            writeUTF("language")
++            writeByte(99)
++        }
++        assertRejected(bytes)
++    }
++
++    @Test
++    fun countMustCoverTheEntirePayloadAndKeysMustBeUnique() {
++        val entry: DataOutputStream.() -> Unit = {
++            writeUTF("enabled")
++            writeByte(3)
++            writeBoolean(true)
++        }
++        assertRejected(payload(0, entry))
++        assertRejected(payload(2) {
++            entry()
++            entry()
++        })
++        assertRejected(payload(1) {
++            writeUTF("enabled")
++            writeByte(3)
++            writeByte(2)
++        })
++    }
++
++    @Test
++    fun emptyCollectionsRemainValidAndImpossibleSizesAreRejected() {
++        assertEquals(emptyMap<String, Any>(), WatchPreferenceMessage.decode(payload(0) {})!!.values)
++        val values = mapOf("" to false, "apps" to emptySet<String>(), "other" to setOf(""))
++        val encoded = WatchPreferenceMessage.encodeCompressed(1L, values)
++        assertEquals(values, WatchPreferenceMessage.decode(encoded)!!.values)
++        for (count in listOf(-1, Int.MAX_VALUE)) {
++            assertRejected(payload(count) {})
++            assertRejected(payload(1) {
++                writeUTF("apps")
++                writeByte(6)
++                writeInt(count)
++            })
++        }
++    }
++
++    private fun payload(count: Int, entries: DataOutputStream.() -> Unit): ByteArray {
++        val out = ByteArrayOutputStream()
++        DataOutputStream(out).use {
++            it.writeByte(1)
++            it.writeLong(42L)
++            it.writeInt(count)
++            it.entries()
++        }
++        return out.toByteArray()
++    }
++
++    private fun assertRejected(plain: ByteArray) {
++        val compressed = ByteArrayOutputStream()
++        compressed.write(2)
++        GZIPOutputStream(compressed).use { it.write(plain) }
++        assertNull(WatchPreferenceMessage.decode(plain))
++        assertNull(WatchPreferenceMessage.decode(compressed.toByteArray()))
++    }
++
+     @Test
+@@ -82,5 +151,5 @@ class WatchPreferenceMessageTest {
+ 
+-        val bomb = java.io.ByteArrayOutputStream()
++        val bomb = ByteArrayOutputStream()
+         bomb.write(2)
+-        java.util.zip.GZIPOutputStream(bomb).use { it.write(ByteArray(4 * 1024 * 1024)) }
++        GZIPOutputStream(bomb).use { it.write(ByteArray(4 * 1024 * 1024)) }
+         assertNull(WatchPreferenceMessage.decode(bomb.toByteArray()))
+diff --git a/mobile/src/main/java/com/svartifoss/snfell/WatchPreferenceSyncCoordinator.kt b/mobile/src/main/java/com/svartifoss/snfell/WatchPreferenceSyncCoordinator.kt
+index 339ccfa5..854db782 100644
+--- a/mobile/src/main/java/com/svartifoss/snfell/WatchPreferenceSyncCoordinator.kt
++++ b/mobile/src/main/java/com/svartifoss/snfell/WatchPreferenceSyncCoordinator.kt
+@@ -26,3 +26,2 @@ import kotlin.math.max
+ import kotlinx.coroutines.CompletableDeferred
+-import kotlinx.coroutines.CancellationException
+ import kotlinx.coroutines.CoroutineScope
+@@ -32,5 +31,9 @@ import kotlinx.coroutines.Job
+ import kotlinx.coroutines.SupervisorJob
++import kotlinx.coroutines.currentCoroutineContext
+ import kotlinx.coroutines.delay
++import kotlinx.coroutines.ensureActive
+ import kotlinx.coroutines.launch
+ import kotlinx.coroutines.NonCancellable
++import kotlinx.coroutines.sync.Mutex
++import kotlinx.coroutines.sync.withLock
+ import kotlinx.coroutines.tasks.await
+@@ -272,3 +275,20 @@ internal class WatchPreferenceSyncCoordinator(context: Context) {
+ 
+-    private data class Publication(val sequence: Long, val values: Map<String, Any?>) {
++    internal class Publication(
++            val sequence: Long,
++            val values: Map<String, Any?>,
++            private val readCompactSupport: suspend () -> Boolean
++    ) {
++        // Either worker may arrive first. Share just the WatchInfo lookup, never the send or put.
++        private val lookup = Mutex()
++        private var compact: Boolean? = null
++
++        suspend fun useCompact(): Boolean = lookup.withLock {
++            compact ?: readCompactSupport().also { compact = it }
++        }
++
++        // A retry can be a minute later. Recheck the paired watches and any transient failure.
++        suspend fun resetFormatForRetry() = lookup.withLock {
++            compact = null
++        }
++
+         /** The message and the DataItem carry the same bytes, so they are made once for both. */
+@@ -390,3 +410,4 @@ internal class WatchPreferenceSyncCoordinator(context: Context) {
+         // message also lets a new watch distinguish an upgraded sender from a legacy phone.
+-        return Publication(sequence, snapshot + (WatchPreferenceSyncProtocol.SEQUENCE_KEY to sequence))
++        return Publication(sequence, snapshot + (WatchPreferenceSyncProtocol.SEQUENCE_KEY to sequence),
++                ::watchesReadCompactSnapshots)
+                 .also { latestPublication = it }
+@@ -396,10 +417,13 @@ internal class WatchPreferenceSyncCoordinator(context: Context) {
+         try {
+-            if (watchesReadCompactSnapshots()) {
++            if (publication.useCompact()) {
+                 putCompactSnapshot(publication)
+             } else {
+-                PreferencePusher.pushPreferences(
+-                        appContext,
+-                        SnapshotPreferences(publication.values),
+-                        CommPaths.PREFERENCES_PREFIX,
+-                        urgent = true)
++                // The legacy path builds and sorts a full key inventory and serializes a DataMap.
++                withContext(Dispatchers.Default) {
++                    PreferencePusher.pushPreferences(
++                            appContext,
++                            SnapshotPreferences(publication.values),
++                            CommPaths.PREFERENCES_PREFIX,
++                            urgent = true)
++                }
+             }
+@@ -411,4 +435,2 @@ internal class WatchPreferenceSyncCoordinator(context: Context) {
+             }
+-        } catch (e: CancellationException) {
+-            throw e
+         } catch (e: GooglePlayServicesRepairableException) {
+@@ -420,2 +442,5 @@ internal class WatchPreferenceSyncCoordinator(context: Context) {
+         } catch (e: Exception) {
++            // A cancelled Play Services Task can throw CancellationException while the worker
++            // itself is still active. Keep it alive for a retry and future edits.
++            currentCoroutineContext().ensureActive()
+             finishRefreshes(publication.sequence, e)
+@@ -467,5 +492,4 @@ internal class WatchPreferenceSyncCoordinator(context: Context) {
+         }
+-    } catch (e: CancellationException) {
+-        throw e
+     } catch (e: Exception) {
++        currentCoroutineContext().ensureActive()
+         // The put or the send that follows meets the same failure and handles it.
+@@ -483,3 +507,4 @@ internal class WatchPreferenceSyncCoordinator(context: Context) {
+         try {
+-            val compact = watchesReadCompactSnapshots()
++            val compact = publication.useCompact()
++            if (publication !== latestPublication) return
+             val bytes = withContext(Dispatchers.Default) {
+@@ -495,5 +520,4 @@ internal class WatchPreferenceSyncCoordinator(context: Context) {
+             messageClient.sendMessageToNearestClient(nodeClient, CommPaths.MESSAGE_APPLY_PREFERENCES, bytes)
+-        } catch (e: CancellationException) {
+-            throw e
+         } catch (e: Exception) {
++            currentCoroutineContext().ensureActive()
+             Timber.d(e, "Immediate preference message not delivered (DataItem still applies)")
+@@ -599,3 +623,6 @@ internal class WatchPreferenceSyncCoordinator(context: Context) {
+             retryJob = null
+-            latestPublication?.let(delivery::retryData)
++            latestPublication?.let {
++                it.resetFormatForRetry()
++                delivery.retryData(it)
++            }
+         }
+diff --git a/mobile/src/main/java/com/svartifoss/snfell/music/QueueArtworkResolver.kt b/mobile/src/main/java/com/svartifoss/snfell/music/QueueArtworkResolver.kt
+index 4bb2039d..66d70857 100644
+--- a/mobile/src/main/java/com/svartifoss/snfell/music/QueueArtworkResolver.kt
++++ b/mobile/src/main/java/com/svartifoss/snfell/music/QueueArtworkResolver.kt
+@@ -29,2 +29,4 @@ import java.io.InputStream
+ import java.net.HttpURLConnection
++import java.net.URI
++import java.net.URISyntaxException
+ import java.net.URL
+@@ -138,3 +140,4 @@ object QueueArtworkResolver {
+ 
+-        val candidates = buildList {
++        // A player can repeat the same address in iconUri and several metadata fields.
++        val candidates = buildSet {
+             description.iconUri?.let { add(it) }
+@@ -230,7 +233,14 @@ object QueueArtworkResolver {
+     fun sizedArtworkUrl(url: String, targetPx: Int): String {
+-        val queryStart = url.indexOf('?')
+-        val path = if (queryStart >= 0) url.substring(0, queryStart) else url
+-        val query = if (queryStart >= 0) url.substring(queryStart) else ""
++        val host = try {
++            URI(url).host?.lowercase(Locale.US) ?: return url
++        } catch (_: URISyntaxException) {
++            return url
++        }
++        fun onHost(domain: String) = host == domain || host.endsWith(".$domain")
++        // Keep the original spelling and escaping, including any query and fragment.
++        val end = url.indexOfAny(charArrayOf('?', '#')).let { if (it < 0) url.length else it }
++        val path = url.substring(0, end)
++        val suffix = url.substring(end)
+ 
+-        if (GOOGLE_IMAGE_HOSTS.any { path.contains(it, ignoreCase = true) }) {
++        if (GOOGLE_IMAGE_HOSTS.any(::onHost)) {
+             val eq = path.lastIndexOf('=')
+@@ -250,3 +260,3 @@ object QueueArtworkResolver {
+                 if (changed) {
+-                    return path.substring(0, eq) + "=" + rewritten.joinToString("-") + query
++                    return path.substring(0, eq) + "=" + rewritten.joinToString("-") + suffix
+                 }
+@@ -260,3 +270,3 @@ object QueueArtworkResolver {
+         // unbounded in size, which is the wrong trade for a Bluetooth hop to a watch.
+-        if (path.contains("sndcdn.com", ignoreCase = true)) {
++        if (onHost("sndcdn.com")) {
+             val dot = path.lastIndexOf('.')
+@@ -275,3 +285,3 @@ object QueueArtworkResolver {
+                     if ((SOUNDCLOUD_SIZES[wanted] ?: 0) > currentPx) {
+-                        return path.substring(0, dash + 1) + wanted + ".jpg" + query
++                        return path.substring(0, dash + 1) + wanted + ".jpg" + suffix
+                     }
+@@ -284,12 +294,9 @@ object QueueArtworkResolver {
+         // source, but nothing can recover detail from a 120px one.
+-        val ytMatch = YTIMG_NAMES.firstOrNull { path.endsWith("/$it.jpg", ignoreCase = true) }
+-        if (ytMatch != null && path.contains("ytimg.com", ignoreCase = true)) {
+-            val wanted = when {
+-                targetPx > 480 -> "maxresdefault"
+-                targetPx > 320 -> "hqdefault"
+-                targetPx > 120 -> "mqdefault"
+-                else -> ytMatch
+-            }
+-            if (wanted != ytMatch) {
+-                return path.removeSuffix("$ytMatch.jpg") + "$wanted.jpg" + query
++        if (onHost("ytimg.com")) {
++            val filename = path.substringAfterLast('/').lowercase(Locale.US)
++            val currentPx = YTIMG_SIZES[filename] ?: return url
++            if (targetPx > currentPx) {
++                val wanted = YTIMG_SIZES.entries.firstOrNull { it.value >= targetPx }?.key
++                        ?: "maxresdefault.jpg"
++                return path.substringBeforeLast('/') + "/" + wanted + suffix
+             }
+@@ -337,3 +344,6 @@ object QueueArtworkResolver {
+     /** Ordered small-to-large; only the ones smaller than what we may ask for need listing. */
+-    private val YTIMG_NAMES = listOf("default", "mqdefault", "hqdefault")
++    private val YTIMG_SIZES = linkedMapOf(
++            "default.jpg" to 120,
++            "mqdefault.jpg" to 320,
++            "hqdefault.jpg" to 480)
+ 
+diff --git a/mobile/src/test/java/com/svartifoss/snfell/PreferenceSnapshotDeliveryTest.kt b/mobile/src/test/java/com/svartifoss/snfell/PreferenceSnapshotDeliveryTest.kt
+index be93606f..90751ad8 100644
+--- a/mobile/src/test/java/com/svartifoss/snfell/PreferenceSnapshotDeliveryTest.kt
++++ b/mobile/src/test/java/com/svartifoss/snfell/PreferenceSnapshotDeliveryTest.kt
+@@ -4,2 +4,3 @@ import kotlinx.coroutines.CompletableDeferred
+ import kotlinx.coroutines.ExperimentalCoroutinesApi
++import kotlinx.coroutines.async
+ import kotlinx.coroutines.test.runCurrent
+@@ -11,2 +12,39 @@ import org.junit.Test
+ class PreferenceSnapshotDeliveryTest {
++    @Test
++    fun `concurrent transports share one watch lookup and retry checks again`() = runTest {
++        val ready = CompletableDeferred<Unit>()
++        var queries = 0
++        var supported = false
++        val publication = WatchPreferenceSyncCoordinator.Publication(1L, emptyMap()) {
++            queries++
++            ready.await()
++            supported
++        }
++        val message = async { publication.useCompact() }
++        val data = async { publication.useCompact() }
++        runCurrent()
++        assertEquals(1, queries)
++        ready.complete(Unit)
++        assertEquals(false, message.await())
++        assertEquals(false, data.await())
++        assertEquals(1, queries)
++
++        supported = true
++        publication.resetFormatForRetry()
++        assertEquals(true, publication.useCompact())
++        assertEquals(2, queries)
++    }
++
++    @Test
++    fun `a slow watch lookup does not block the next publication`() = runTest {
++        val first = CompletableDeferred<Boolean>()
++        val old = WatchPreferenceSyncCoordinator.Publication(1L, emptyMap()) { first.await() }
++        val latest = WatchPreferenceSyncCoordinator.Publication(2L, emptyMap()) { true }
++        val pending = async { old.useCompact() }
++        runCurrent()
++        assertEquals(true, latest.useCompact())
++        first.complete(false)
++        assertEquals(false, pending.await())
++    }
++
+     @Test
+diff --git a/mobile/src/test/java/com/svartifoss/snfell/music/SizedArtworkUrlTest.kt b/mobile/src/test/java/com/svartifoss/snfell/music/SizedArtworkUrlTest.kt
+index 6f31a418..dbd13c59 100644
+--- a/mobile/src/test/java/com/svartifoss/snfell/music/SizedArtworkUrlTest.kt
++++ b/mobile/src/test/java/com/svartifoss/snfell/music/SizedArtworkUrlTest.kt
+@@ -53,2 +53,13 @@ class SizedArtworkUrlTest {
+ 
++    @Test
++    fun aDomainInThePathOrPartOfAnotherHostIsNotAnImageHost() {
++        for (other in listOf(
++                "https://example.com/googleusercontent.com/abc=w60-h60",
++                "https://ggpht.com.example.com/abc=s60",
++                "https://notsndcdn.com/art-abc-large.jpg",
++                "https://example.com/ytimg.com/vi/abc/default.jpg")) {
++            assertEquals(other, QueueArtworkResolver.sizedArtworkUrl(other, 320))
++        }
++    }
++
+     @Test
+@@ -77,2 +88,13 @@ class SizedArtworkUrlTest {
+         assertEquals(big, QueueArtworkResolver.sizedArtworkUrl(big, 96))
++        assertEquals(big, QueueArtworkResolver.sizedArtworkUrl(big, 320))
++    }
++
++    @Test
++    fun youtubeUpgradeReplacesTheFilenameAndPreservesTheSuffix() {
++        val folder = "https://I.YTIMG.COM/vi/VIDEOID/"
++        val suffix = "?key=123%2F456#cover"
++        assertEquals(folder + "hqdefault.jpg" + suffix,
++                QueueArtworkResolver.sizedArtworkUrl(folder + "MQDEFAULT.JPG" + suffix, 480))
++        assertEquals(folder + "maxresdefault.jpg#cover",
++                QueueArtworkResolver.sizedArtworkUrl(folder + "hqdefault.jpg#cover", 640))
+     }
+diff --git a/wear/src/main/java/com/svartifoss/snfell/watch/WearMusicCenter.kt b/wear/src/main/java/com/svartifoss/snfell/watch/WearMusicCenter.kt
+index 38afdc9b..2d7dbccb 100644
+--- a/wear/src/main/java/com/svartifoss/snfell/watch/WearMusicCenter.kt
++++ b/wear/src/main/java/com/svartifoss/snfell/watch/WearMusicCenter.kt
+@@ -78,6 +78,6 @@ class WearMusicCenter : android.app.Application() {
+ 
+-        // Only does something on a watch that has never received the phone's settings.
++        // Recover missing durable settings on first install or after a message-only update.
+         val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
+         scope.launch {
+-            PreferencesReceiver.applyStoredIfNeverSynced(this@WearMusicCenter)
++            PreferencesReceiver.applyStoredIfNeeded(this@WearMusicCenter)
+         }
+diff --git a/wear/src/main/java/com/svartifoss/snfell/watch/communication/PreferenceSnapshotReconciler.kt b/wear/src/main/java/com/svartifoss/snfell/watch/communication/PreferenceSnapshotReconciler.kt
+index 5b44caa4..59f51ef5 100644
+--- a/wear/src/main/java/com/svartifoss/snfell/watch/communication/PreferenceSnapshotReconciler.kt
++++ b/wear/src/main/java/com/svartifoss/snfell/watch/communication/PreferenceSnapshotReconciler.kt
+@@ -2,2 +2,12 @@ package com.svartifoss.snfell.watch.communication
+ 
++/**
++ * A fast message writes its sequence, but only the durable copy can remove missing settings.
++ * Legacy phones use independent counters, so only compare revisions from the shared protocol.
++ */
++internal fun shouldReadStoredPreferences(
++        sequence: Long?,
++        durableSequence: Long,
++        sharedProtocolSeen: Boolean
++): Boolean = sequence == null || (sharedProtocolSeen && durableSequence < sequence)
++
+ internal data class PreferenceSyncState(
+diff --git a/wear/src/main/java/com/svartifoss/snfell/watch/communication/PreferencesReceiver.kt b/wear/src/main/java/com/svartifoss/snfell/watch/communication/PreferencesReceiver.kt
+index 2b026282..033bfffb 100644
+--- a/wear/src/main/java/com/svartifoss/snfell/watch/communication/PreferencesReceiver.kt
++++ b/wear/src/main/java/com/svartifoss/snfell/watch/communication/PreferencesReceiver.kt
+@@ -11,3 +11,2 @@ import com.google.android.gms.wearable.Wearable
+ import com.google.android.gms.wearable.WearableListenerService
+-import com.google.android.gms.wearable.DataMap
+ import com.matejdro.wearutils.preferencesync.PreferencePusher
+@@ -32,10 +31,8 @@ class PreferencesReceiver : WearableListenerService() {
+         /**
+-         * Applies the settings already stored on this watch when none ever arrived here.
+-         *
+-         * A listener hears changes only. The phone app is often installed and set up before this
+-         * one, and its settings then sit in the Data Layer with nothing to announce them, so the
+-         * first screen came up with the factory look until the phone app happened to start again.
++         * A listener hears changes only. Recover a DataItem that predates installation or whose
++         * message reached the watch before the previous process stopped. A newer delivery during
++         * this read still wins through the normal receiver's sequence check.
+          */
+-        suspend fun applyStoredIfNeverSynced(context: Context) {
+-            if (WatchPreferenceReceiver.hasReceivedAny(context)) return
++        suspend fun applyStoredIfNeeded(context: Context) {
++            if (!WatchPreferenceReceiver.needsStoredSnapshot(context)) return
+             try {
+@@ -71,3 +68,4 @@ class PreferencesReceiver : WearableListenerService() {
+             if (dataMap.containsKey(WatchPreferenceSyncProtocol.COMPACT_KEY)) {
+-                compactSnapshot(dataMap)
++                compactPreferenceSnapshot(
++                        dataMap.getByteArray(WatchPreferenceSyncProtocol.COMPACT_KEY), sharedSequence)
+             } else {
+@@ -94,17 +92,16 @@ class PreferencesReceiver : WearableListenerService() {
+         }
++    }
++}
+ 
+-        /** The compressed form. It is durable like the other one: what it does not name is removed. */
+-        private fun compactSnapshot(dataMap: DataMap): ReceivedPreferenceSnapshot {
+-            val snapshot = requireNotNull(WatchPreferenceMessage.decode(
+-                    dataMap.getByteArray(WatchPreferenceSyncProtocol.COMPACT_KEY))) {
+-                "Unreadable compact preference snapshot"
+-            }
+-            require(snapshot.sequence == dataMap.getLong(WatchPreferenceSyncProtocol.SEQUENCE_KEY)) {
+-                "Compact preference snapshot under another sequence"
+-            }
+-            return ReceivedPreferenceSnapshot(
+-                    snapshot.values.filterKeys(WatchPreferenceReceiver::isPreferenceKey),
+-                    snapshot.sequence, durable = true, sharedProtocol = true)
+-        }
++/** The outer DataItem, encoded header and shared marker must name the same revision. */
++internal fun compactPreferenceSnapshot(bytes: ByteArray?, sequence: Long?): ReceivedPreferenceSnapshot {
++    val snapshot = requireNotNull(WatchPreferenceMessage.decode(bytes)) {
++        "Unreadable compact preference snapshot"
++    }
++    require(sequence == snapshot.sequence &&
++            snapshot.values[WatchPreferenceSyncProtocol.SEQUENCE_KEY] == snapshot.sequence) {
++        "Inconsistent compact preference snapshot sequence"
+     }
++    // WatchPreferenceReceiver strips transport metadata once for both delivery paths.
++    return ReceivedPreferenceSnapshot(snapshot.values, snapshot.sequence, durable = true, sharedProtocol = true)
+ }
+diff --git a/wear/src/main/java/com/svartifoss/snfell/watch/communication/QueueCovers.kt b/wear/src/main/java/com/svartifoss/snfell/watch/communication/QueueCovers.kt
+index 93c24c02..701669a8 100644
+--- a/wear/src/main/java/com/svartifoss/snfell/watch/communication/QueueCovers.kt
++++ b/wear/src/main/java/com/svartifoss/snfell/watch/communication/QueueCovers.kt
+@@ -3,2 +3,4 @@ package com.svartifoss.snfell.watch.communication
+ import android.graphics.Bitmap
++import kotlinx.coroutines.sync.Mutex
++import kotlinx.coroutines.sync.withLock
+ 
+@@ -40,2 +42,3 @@ internal class QueueCovers<S : Any, C : Any>(
+     private val late = LinkedHashMap<String, C>(16, .75f, true)
++    private val lateReads = mutableMapOf<String, Mutex>()
+ 
+@@ -73,2 +76,5 @@ internal class QueueCovers<S : Any, C : Any>(
+         sources = nextSources
++        lateReads.keys.retainAll(nextSources.keys)
++        // A promoted cover is already accounted for in the near budget.
++        nextNear.keys.forEach { late.remove(it) }
+         before.forEach { (id, cover) -> if (id in nextSources) keep(id, cover) }
+@@ -81,4 +87,15 @@ internal class QueueCovers<S : Any, C : Any>(
+         held(id)?.let { return it }
+-        val source = sources[id] ?: return null
+-        return read(source)?.also { keep(id, it) }
++        if (id !in sources) return null
++        // Several visible rows can name one album. Only serialize reads of the same picture.
++        // If the first row scrolls away, its cancellation releases the next row to try.
++        val lock = lateReads.getOrPut(id) { Mutex() }
++        return lock.withLock {
++            held(id)?.let { return it }
++            if (lateReads[id] !== lock) return null
++            val cover = read(sources.getValue(id)) ?: return null
++            // The list may have been released or replaced while the asset was being read.
++            if (lateReads[id] !== lock) return held(id)
++            keep(id, cover)
++            cover
++        }
+     }
+@@ -88,2 +105,3 @@ internal class QueueCovers<S : Any, C : Any>(
+         sources = emptyMap()
++        lateReads.clear()
+         late.clear()
+diff --git a/wear/src/main/java/com/svartifoss/snfell/watch/communication/WatchPreferenceReceiver.kt b/wear/src/main/java/com/svartifoss/snfell/watch/communication/WatchPreferenceReceiver.kt
+index 8b100eec..2f43aa16 100644
+--- a/wear/src/main/java/com/svartifoss/snfell/watch/communication/WatchPreferenceReceiver.kt
++++ b/wear/src/main/java/com/svartifoss/snfell/watch/communication/WatchPreferenceReceiver.kt
+@@ -28,6 +28,9 @@ internal object WatchPreferenceReceiver {
+ 
+-    /** False on a new install until the phone's first snapshot of either form arrives. */
+-    fun hasReceivedAny(context: Context): Boolean {
++    @Synchronized
++    fun needsStoredSnapshot(context: Context): Boolean {
+         val prefs = PreferenceManager.getDefaultSharedPreferences(context)
+-        return prefs.contains(KEY_SEQUENCE)
++        return shouldReadStoredPreferences(
++                sequence = if (prefs.contains(KEY_SEQUENCE)) prefs.getLong(KEY_SEQUENCE, Long.MIN_VALUE) else null,
++                durableSequence = prefs.getLong(KEY_DURABLE_SEQUENCE, Long.MIN_VALUE),
++                sharedProtocolSeen = prefs.getBoolean(KEY_PROTOCOL_SEEN, false))
+     }
+@@ -54,4 +57,7 @@ internal object WatchPreferenceReceiver {
+             PreferenceSnapshotReconciler.Result.CHANGED -> PreferencesBus.postValue(prefs)
+-            PreferenceSnapshotReconciler.Result.FAILED -> Timber.w("Could not commit received preference snapshot")
+-            else -> Unit
++            PreferenceSnapshotReconciler.Result.FAILED -> {
++                Timber.w("Could not commit received preference snapshot")
++                return
++            }
++            else -> return
+         }
+diff --git a/wear/src/test/java/com/svartifoss/snfell/watch/communication/PreferenceSnapshotReconcilerTest.kt b/wear/src/test/java/com/svartifoss/snfell/watch/communication/PreferenceSnapshotReconcilerTest.kt
+index e7b1a1d9..a020aadd 100644
+--- a/wear/src/test/java/com/svartifoss/snfell/watch/communication/PreferenceSnapshotReconcilerTest.kt
++++ b/wear/src/test/java/com/svartifoss/snfell/watch/communication/PreferenceSnapshotReconcilerTest.kt
+@@ -2,2 +2,4 @@ package com.svartifoss.snfell.watch.communication
+ 
++import com.svartifoss.snfell.common.WatchPreferenceMessage
++import com.svartifoss.snfell.common.WatchPreferenceSyncProtocol
+ import com.svartifoss.snfell.watch.communication.PreferenceSnapshotReconciler.Result
+@@ -5,2 +7,3 @@ import org.junit.Assert.assertEquals
+ import org.junit.Assert.assertFalse
++import org.junit.Assert.assertThrows
+ import org.junit.Assert.assertTrue
+@@ -68,2 +71,3 @@ class PreferenceSnapshotReconcilerTest {
+         original.receive(data(1, "custom" to "old"))
++        assertFalse(original.needsStoredSnapshot())
+         original.receive(message(3, "theme" to "latest"))
+@@ -71,5 +75,34 @@ class PreferenceSnapshotReconcilerTest {
+ 
++        assertTrue(restarted.needsStoredSnapshot())
+         assertEquals(Result.IGNORED, restarted.receive(data(2, "theme" to "intermediate")))
++        assertTrue(restarted.needsStoredSnapshot())
+         assertEquals(Result.CHANGED, restarted.receive(data(3, "theme" to "latest")))
+         assertEquals(mapOf("theme" to "latest"), restarted.values)
++        assertFalse(restarted.needsStoredSnapshot())
++    }
++
++    @Test
++    fun firstInstallAndMessageOnlyStartupReadStoredSettingsButLegacyCountersAreIndependent() {
++        assertTrue(shouldReadStoredPreferences(null, Long.MIN_VALUE, false))
++        val watch = Watch()
++        watch.receive(message(1, "theme" to "first").copy(sharedProtocol = false))
++        assertFalse(watch.needsStoredSnapshot())
++        watch.receive(message(2, "theme" to "second"))
++        assertTrue(watch.needsStoredSnapshot())
++        assertEquals(Result.UNCHANGED, watch.receive(data(2, "theme" to "second")))
++        assertFalse(watch.needsStoredSnapshot())
++    }
++
++    @Test
++    fun compactDataRequiresMatchingOuterSequenceHeaderAndMarker() {
++        fun encoded(marker: Long?) = WatchPreferenceMessage.encodeCompressed(0L,
++                mapOf(WatchPreferenceSyncProtocol.SEQUENCE_KEY to marker, "theme" to "latest"))
++
++        val valid = compactPreferenceSnapshot(encoded(0L), 0L)
++        assertTrue(valid.durable && valid.sharedProtocol)
++        assertEquals("latest", valid.values["theme"])
++        assertThrows(IllegalArgumentException::class.java) { compactPreferenceSnapshot(encoded(0L), null) }
++        assertThrows(IllegalArgumentException::class.java) { compactPreferenceSnapshot(encoded(0L), 1L) }
++        assertThrows(IllegalArgumentException::class.java) { compactPreferenceSnapshot(encoded(null), 0L) }
++        assertThrows(IllegalArgumentException::class.java) { compactPreferenceSnapshot(encoded(1L), 0L) }
+     }
+@@ -194,2 +227,6 @@ class PreferenceSnapshotReconcilerTest {
+ 
++        fun needsStoredSnapshot() = with(persistedState) {
++            shouldReadStoredPreferences(sequence, durableSequence, sharedProtocolSeen)
++        }
++
+         fun receive(snapshot: ReceivedPreferenceSnapshot): Result {
+diff --git a/wear/src/test/java/com/svartifoss/snfell/watch/communication/QueueCoversTest.kt b/wear/src/test/java/com/svartifoss/snfell/watch/communication/QueueCoversTest.kt
+index 40080746..76243ce8 100644
+--- a/wear/src/test/java/com/svartifoss/snfell/watch/communication/QueueCoversTest.kt
++++ b/wear/src/test/java/com/svartifoss/snfell/watch/communication/QueueCoversTest.kt
+@@ -2,2 +2,8 @@ package com.svartifoss.snfell.watch.communication
+ 
++import kotlinx.coroutines.CompletableDeferred
++import kotlinx.coroutines.CoroutineStart
++import kotlinx.coroutines.async
++import kotlinx.coroutines.awaitAll
++import kotlinx.coroutines.awaitCancellation
++import kotlinx.coroutines.delay
+ import kotlinx.coroutines.test.runTest
+@@ -57,2 +63,59 @@ class QueueCoversTest {
+ 
++    @Test
++    fun severalVisibleRowsOfAFarAlbumShareOneRead() = runTest {
++        val covers = QueueCovers<String, String>({ it }, { 1 }, {
++            reads += it
++            delay(10)
++            "cover of $it"
++        }, nearBytes = 1)
++        covers.readList(listOf("playing", "album", "album", "album"), 0)
++        reads.clear()
++        val requests = List(3) { async { covers.load("album") } }
++        assertEquals(List(3) { "cover of album" }, requests.awaitAll())
++        assertEquals(listOf("album"), reads)
++    }
++
++    @Test
++    fun scrollingTheFirstRowAwayLetsAnotherRowFinishItsCover() = runTest {
++        val covers = QueueCovers<String, String>({ it }, { 1 }, {
++            reads += it
++            if (reads.size == 1) awaitCancellation()
++            "cover of $it"
++        }, nearBytes = 0)
++        covers.readList(listOf("album", "album"), 0)
++        val first = async(start = CoroutineStart.UNDISPATCHED) { covers.load("album") }
++        val second = async(start = CoroutineStart.UNDISPATCHED) { covers.load("album") }
++        first.cancel()
++        assertEquals("cover of album", second.await())
++        assertEquals("cover of album", covers.held("album"))
++    }
++
++    @Test
++    fun movingACoverNearThePlayerFreesItsPlaceInTheScrollingCache() = runTest {
++        val covers = covers(each = 1, near = 1, late = 2)
++        covers.readList(rows(0..2), playing = 0)
++        covers.load("a2")
++        covers.load("a1")
++        covers.readList(rows(0..2), playing = 1)
++        assertEquals("cover of a2", covers.held("a2"))
++        assertEquals("cover of a0", covers.held("a0"))
++    }
++
++    @Test
++    fun aLateReadCannotRepopulateAClearedQueue() = runTest {
++        val started = CompletableDeferred<Unit>()
++        val finish = CompletableDeferred<String>()
++        val covers = QueueCovers<String, String>({ it }, { 1 }, {
++            started.complete(Unit)
++            finish.await()
++        }, nearBytes = 0)
++        covers.readList(listOf("album"), 0)
++        val request = async { covers.load("album") }
++        started.await()
++        covers.clear()
++        finish.complete("cover")
++        request.await()
++        assertNull(covers.held("album"))
++    }
++
+     @Test

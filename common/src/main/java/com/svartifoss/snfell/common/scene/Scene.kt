@@ -183,7 +183,18 @@ data class SceneLine(
         return minOf(maxOf(size * scale, min), tallest * scale / setting)
     }
 
+    /**
+     * This line with its time as [family], a key of the font picker, can write it. A line with a
+     * letter its font lacks is drawn whole in Google Sans, so a family without a minus sign gets a
+     * hyphen.
+     */
+    fun timedIn(family: String?): SceneLine =
+            if (part != Part.TIME || text == null || family !in WITHOUT_MINUS) this
+            else copy(text = text.replace('−', '-'))
+
     companion object {
+        private val WITHOUT_MINUS = setOf("acme", "press_start_2p", "russo_one", "silkscreen")
+
         /** How far capital letters rise above the baseline, with room for an accent. */
         private const val ABOVE_BASELINE = .8f
         private const val LINE_HEIGHT = 1.15f

@@ -1,20 +1,78 @@
 package com.svartifoss.snfell.watch.theme
 
 import android.content.SharedPreferences
+import androidx.compose.runtime.snapshots.Snapshot
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import com.svartifoss.snfell.common.CatalogFontContract
 import com.svartifoss.snfell.common.WatchTypography
 import com.svartifoss.snfell.watch.view.face.NowPlayingFaceState
+import com.svartifoss.snfell.watch.view.face.flexTimeFont
 import java.lang.reflect.Proxy
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotEquals
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 /** Pins the MiscPreferences.WEAR_FONT key -> FontFamily mapping every layout (classic, expressive,
  *  curated) resolves title/artist text through, so a picker value never silently falls through to
  *  the wrong family. */
 class WatchFontTest {
+    /** On "Follow the design" the time asks for no font, so each layout keeps the one it was drawn with. */
+    @Test
+    fun theTimeAsksForNoFontUntilOneIsChosen() {
+        val state = NowPlayingFaceState(fontKey = "inter", titleFontKey = "montserrat",
+                artistFontKey = "poppins")
+        for (choice in listOf(null, "", "follow")) {
+            assertNull(state.copy(trackTimeFontKey = choice).trackTimeFont)
+        }
+        assertEquals(GoogleSansFamily, state.copy(trackTimeFontKey = "google_sans").trackTimeFont)
+        assertEquals(MontserratFamily, state.copy(trackTimeFontKey = "montserrat").trackTimeFont)
+    }
+
+    /** The layouts both apps draw with one code were drawn with the time in the theme's font. */
+    @Test
+    fun aSceneInFlexGivesTheTimeTheAxesOfTheThemeAndItsOwnWeight() {
+        val state = NowPlayingFaceState(fontKey = WatchTypography.FLEX_FONT_KEY,
+                titleFontKey = "inter", trackTimeFontKey = "follow",
+                trackTimeTypography = WatchTypography.IDENTITY_TEXT.copy(weight = 650),
+                flexAxes = WatchTypography.IDENTITY_FLEX_AXES.copy(width = 120f),
+                trackTimeFlexAxes = WatchTypography.IDENTITY_FLEX_AXES.copy(roundness = 90f))
+        val inherited = flexTimeFont(state)
+        assertEquals(flexFontFamily(state.trackTimeTypography, state.flexAxes), inherited)
+
+        val own = state.copy(trackTimeFontKey = WatchTypography.FLEX_FONT_KEY)
+        assertEquals(flexFontFamily(own.trackTimeTypography, own.trackTimeFlexAxes), flexTimeFont(own))
+        assertNotEquals(inherited, flexTimeFont(own))
+    }
+
+    @Test
+    fun sceneAndComposeReadoutsObserveTheSamePendingFont() {
+        // Before delivery the preference already names the font. Only the file changes.
+        fun observed(resolve: () -> Unit) = mutableSetOf<Any>().apply {
+            Snapshot.observe(readObserver = { add(it) }, block = resolve)
+        }
+        val catalog = observed { FetchedFonts.fontFamily("oswald") }
+        val imported = observed { UserFont.fontFamily() }
+        assertTrue(catalog.isNotEmpty())
+        assertTrue(imported.isNotEmpty())
+        assertEquals(catalog, observed { FetchedFonts.typeface("oswald") })
+        assertEquals(imported, observed { UserFont.typeface() })
+    }
+
+    @Test
+    fun ambientTrackFontsInheritTheThemeAndRespectEachOverride() {
+        val themed = NowPlayingFaceState(ambient = true, fontKey = "inter",
+                titleFontKey = "follow", artistFontKey = "follow")
+        assertEquals(InterFamily, themed.titleFont)
+        assertEquals(InterFamily, themed.artistFont)
+
+        val overridden = themed.copy(titleFontKey = "montserrat", artistFontKey = "google_sans")
+        assertEquals(MontserratFamily, overridden.titleFont)
+        assertEquals(GoogleSansFamily, overridden.artistFont)
+    }
+
     @Test
     fun queueTrackFontMatchesPlayerWithoutAddingSyntheticBold() {
         val styles = watchTrackTextStyles(preferences(mapOf(

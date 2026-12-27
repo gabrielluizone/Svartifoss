@@ -324,6 +324,17 @@ object FaceScopedPreferences {
 
     fun scopedKey(baseKey: String, face: String): String = baseKey + SCOPE_SEPARATOR + face
 
+    /**
+     * The keys in [stored] that hold one of [baseKeys], for every face as well as for no face.
+     *
+     * A new install already stores thousands of settings, and both apps look through all of them
+     * while they start. So nothing is put together for each key that is looked at.
+     */
+    fun storedKeysOf(baseKeys: Collection<String>, stored: Iterable<String>): List<String> {
+        val scoped = baseKeys.map { it + SCOPE_SEPARATOR }
+        return stored.filter { key -> key in baseKeys || scoped.any { key.startsWith(it) } }
+    }
+
     fun scopeFor(context: AppearanceContext): String = when (context) {
         is AppearanceContext.BuiltIn -> context.baseFace
         is AppearanceContext.Custom -> ThemeAppearance.CUSTOM_SCOPE
@@ -754,7 +765,7 @@ object FaceScopedPreferences {
         is AppearanceContext.BuiltIn -> getInt(prefs, def, context.baseFace)
         is AppearanceContext.Custom -> {
             val scoped = scopedKey(def.key, ThemeAppearance.CUSTOM_SCOPE)
-            prefs.getStringIntSafe(scoped)
+            storedInt(prefs, scoped)
                     ?: perFaceDefault(context.baseFace, def.key)?.toIntOrNull()
                     ?: def.defaultValue
         }
@@ -800,16 +811,23 @@ object FaceScopedPreferences {
         null
     }
 
-    private fun SharedPreferences.getStringIntSafe(key: String): Int? {
-        val rawString = try {
-            getString(key, null)
+    /**
+     * The number stored under [key], or null when there is none.
+     *
+     * Numbers are stored as text (see wearutils `Preferences.putInt`), and only an older or debug
+     * path wrote plain ones. So the text is tried first: the other way round throws an exception for
+     * every number there is, which the phone's preview paid each time it read its settings.
+     */
+    fun storedInt(prefs: SharedPreferences, key: String): Int? {
+        val text = try {
+            prefs.getString(key, null)
         } catch (_: ClassCastException) {
             null
         }
-        if (rawString != null) return rawString.toIntOrNull()
+        if (text != null) return text.toIntOrNull()
 
         return try {
-            if (contains(key)) getInt(key, 0) else null
+            if (prefs.contains(key)) prefs.getInt(key, 0) else null
         } catch (_: ClassCastException) {
             null
         }

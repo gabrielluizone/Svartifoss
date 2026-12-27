@@ -1,6 +1,7 @@
 package com.svartifoss.snfell
 
 import android.app.Application
+import android.content.SharedPreferences
 import android.content.pm.ApplicationInfo
 import androidx.preference.PreferenceManager
 import com.svartifoss.snfell.common.CenterLongPressAction
@@ -99,8 +100,7 @@ class WearMusicCenter : Application(), HasAndroidInjector {
         }
 
         repairCenterLongPressPreference()
-        migrateRetiredArtistPhotoStyle()
-        migrateRetiredCoverShape()
+        migrateRetiredValues()
         LauncherIconController.apply(
                 this,
                 PreferenceManager.getDefaultSharedPreferences(this)
@@ -208,30 +208,14 @@ class WearMusicCenter : Application(), HasAndroidInjector {
      * on a cold start and can never fire twice on the same key. A flag would only add a second
      * thing that must stay right.
      */
-    private fun migrateRetiredArtistPhotoStyle() {
-        val prefs = PreferenceManager.getDefaultSharedPreferences(this)
+    private fun migrateRetiredArtistPhotoStyle(prefs: SharedPreferences, stored: Map<String, *>) {
         val styleKey = MiscPreferences.ALBUM_ART_STYLE.key
         val sourceKey = MiscPreferences.WEAR_ALBUM_ART_SOURCE.key
 
-        val stale = try {
-            prefs.all.keys.filter {
-                it == styleKey || it.startsWith("$styleKey${FaceScopedPreferences.SCOPE_SEPARATOR}")
-            }
-        } catch (e: RuntimeException) {
-            Timber.w(e, "Could not read preferences to migrate the retired artwork style")
-            return
-        }
-        if (stale.isEmpty()) return
-
         val editor = prefs.edit()
         var changed = false
-        stale.forEach { key ->
-            val current = try {
-                prefs.getString(key, null)
-            } catch (_: ClassCastException) {
-                null
-            }
-            val migrated = AlbumArtSource.migrate(current) ?: return@forEach
+        FaceScopedPreferences.storedKeysOf(listOf(styleKey), stored.keys).forEach { key ->
+            val migrated = AlbumArtSource.migrate(stored[key] as? String) ?: return@forEach
             // The scope travels with the key, so the source lands on the same face the style was
             // stored for - writing the bare source key would move every other face onto the
             // artist picture.
@@ -256,25 +240,27 @@ class WearMusicCenter : Application(), HasAndroidInjector {
      * [migrateRetiredArtistPhotoStyle]'s reason (it only ever matches a value it then replaces), so
      * it needs no one-shot flag.
      */
-    private fun migrateRetiredCoverShape() {
+    private fun migrateRetiredCoverShape(prefs: SharedPreferences, stored: Map<String, *>) {
+        val renamed = FaceScopedPreferences.storedKeysOf(MiscPreferences.COVER_SHAPE_KEYS, stored.keys)
+                .mapNotNull { key -> CoverShape.migrate(stored[key] as? String)?.let { key to it } }
+        if (renamed.isEmpty()) return
+        val editor = prefs.edit()
+        renamed.forEach { (key, shape) -> editor.putString(key, shape) }
+        editor.apply()
+        Timber.i("Migrated %d stored cover shape(s) to the superellipse's own value", renamed.size)
+    }
+
+    /** Both rewrites look through every stored setting, so they share one copy of them. */
+    private fun migrateRetiredValues() {
         val prefs = PreferenceManager.getDefaultSharedPreferences(this)
-        val stale = try {
-            prefs.all.entries.filter { (key, value) ->
-                value is String && MiscPreferences.COVER_SHAPE_KEYS.any { base ->
-                    key == base || key.startsWith("$base${FaceScopedPreferences.SCOPE_SEPARATOR}")
-                } && CoverShape.migrate(value) != null
-            }.map { it.key }
+        val stored = try {
+            prefs.all
         } catch (e: RuntimeException) {
-            Timber.w(e, "Could not read preferences to migrate the retired cover shape")
+            Timber.w(e, "Could not read the preferences to migrate retired values")
             return
         }
-        if (stale.isEmpty()) return
-        val editor = prefs.edit()
-        stale.forEach { key ->
-            CoverShape.migrate(prefs.getString(key, null))?.let { editor.putString(key, it) }
-        }
-        editor.apply()
-        Timber.i("Migrated %d stored cover shape(s) to the superellipse's own value", stale.size)
+        migrateRetiredArtistPhotoStyle(prefs, stored)
+        migrateRetiredCoverShape(prefs, stored)
     }
 
     private fun repairCenterLongPressPreference() {

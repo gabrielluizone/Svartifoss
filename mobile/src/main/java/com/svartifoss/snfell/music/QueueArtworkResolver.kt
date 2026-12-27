@@ -27,6 +27,8 @@ import timber.log.Timber
 import java.io.ByteArrayOutputStream
 import java.io.InputStream
 import java.net.HttpURLConnection
+import java.net.URI
+import java.net.URISyntaxException
 import java.net.URL
 import java.util.Locale
 
@@ -136,7 +138,8 @@ object QueueArtworkResolver {
             return it
         }
 
-        val candidates = buildList {
+        // A player can repeat the same address in iconUri and several metadata fields.
+        val candidates = buildSet {
             description.iconUri?.let { add(it) }
             val extras = description.extras
             if (extras != null) {
@@ -228,11 +231,18 @@ object QueueArtworkResolver {
      * (crop, quality, format) is preserved in place.
      */
     fun sizedArtworkUrl(url: String, targetPx: Int): String {
-        val queryStart = url.indexOf('?')
-        val path = if (queryStart >= 0) url.substring(0, queryStart) else url
-        val query = if (queryStart >= 0) url.substring(queryStart) else ""
+        val host = try {
+            URI(url).host?.lowercase(Locale.US) ?: return url
+        } catch (_: URISyntaxException) {
+            return url
+        }
+        fun onHost(domain: String) = host == domain || host.endsWith(".$domain")
+        // Keep the original spelling and escaping, including any query and fragment.
+        val end = url.indexOfAny(charArrayOf('?', '#')).let { if (it < 0) url.length else it }
+        val path = url.substring(0, end)
+        val suffix = url.substring(end)
 
-        if (GOOGLE_IMAGE_HOSTS.any { path.contains(it, ignoreCase = true) }) {
+        if (GOOGLE_IMAGE_HOSTS.any(::onHost)) {
             val eq = path.lastIndexOf('=')
             if (eq > 0) {
                 val options = path.substring(eq + 1).split('-')
@@ -248,7 +258,7 @@ object QueueArtworkResolver {
                     }
                 }
                 if (changed) {
-                    return path.substring(0, eq) + "=" + rewritten.joinToString("-") + query
+                    return path.substring(0, eq) + "=" + rewritten.joinToString("-") + suffix
                 }
             }
         }
@@ -258,7 +268,7 @@ object QueueArtworkResolver {
         // `original` is deliberately never requested: it is the one token that keeps the source
         // extension (.png), so swapping it in blind produces a 404 on a .jpg cover, and it is
         // unbounded in size, which is the wrong trade for a Bluetooth hop to a watch.
-        if (path.contains("sndcdn.com", ignoreCase = true)) {
+        if (onHost("sndcdn.com")) {
             val dot = path.lastIndexOf('.')
             val dash = if (dot > 0) path.lastIndexOf('-', dot) else -1
             if (dash > 0) {
@@ -273,7 +283,7 @@ object QueueArtworkResolver {
                             .firstOrNull { (SOUNDCLOUD_SIZES[it] ?: 0) >= targetPx }
                             ?: SOUNDCLOUD_LARGEST
                     if ((SOUNDCLOUD_SIZES[wanted] ?: 0) > currentPx) {
-                        return path.substring(0, dash + 1) + wanted + ".jpg" + query
+                        return path.substring(0, dash + 1) + wanted + ".jpg" + suffix
                     }
                 }
             }
@@ -282,16 +292,13 @@ object QueueArtworkResolver {
         // YouTube's static thumbnail host encodes the size in the filename instead. Only ever
         // upgraded, never downgraded: a caller asking for a small thumbnail can shrink a large
         // source, but nothing can recover detail from a 120px one.
-        val ytMatch = YTIMG_NAMES.firstOrNull { path.endsWith("/$it.jpg", ignoreCase = true) }
-        if (ytMatch != null && path.contains("ytimg.com", ignoreCase = true)) {
-            val wanted = when {
-                targetPx > 480 -> "maxresdefault"
-                targetPx > 320 -> "hqdefault"
-                targetPx > 120 -> "mqdefault"
-                else -> ytMatch
-            }
-            if (wanted != ytMatch) {
-                return path.removeSuffix("$ytMatch.jpg") + "$wanted.jpg" + query
+        if (onHost("ytimg.com")) {
+            val filename = path.substringAfterLast('/').lowercase(Locale.US)
+            val currentPx = YTIMG_SIZES[filename] ?: return url
+            if (targetPx > currentPx) {
+                val wanted = YTIMG_SIZES.entries.firstOrNull { it.value >= targetPx }?.key
+                        ?: "maxresdefault.jpg"
+                return path.substringBeforeLast('/') + "/" + wanted + suffix
             }
         }
         return url
@@ -335,7 +342,10 @@ object QueueArtworkResolver {
     private val SIZE_TOKENS = charArrayOf('w', 'h', 's')
 
     /** Ordered small-to-large; only the ones smaller than what we may ask for need listing. */
-    private val YTIMG_NAMES = listOf("default", "mqdefault", "hqdefault")
+    private val YTIMG_SIZES = linkedMapOf(
+            "default.jpg" to 120,
+            "mqdefault.jpg" to 320,
+            "hqdefault.jpg" to 480)
 
     /** Decodes a content/file/resource URI already readable by this process, at no more than
      *  roughly twice [targetPx] - see [decodeSampled]. */
@@ -478,7 +488,9 @@ object QueueArtworkResolver {
         // whose time runs out still leaves the cover on disk for the next publication.
         return remoteCovers.get("$targetPx $key") {
             RemoteArtworkCache.get(app, key)?.let { cached -> decodeSampled(cached, targetPx) }
-                    ?: download(key)?.let { bytes ->
+                    // Kept under the resized address even when the published one answered, so the
+                    // server is not asked again for a size it does not have.
+                    ?: download(listOf(key, uri.toString()).distinct())?.let { bytes ->
                         decodeSampled(bytes, targetPx)
                                 ?.also { RemoteArtworkCache.put(app, key, bytes) }
                     }
@@ -488,7 +500,24 @@ object QueueArtworkResolver {
     private val remoteCovers =
             SharedWork<Bitmap?>(CoroutineScope(SupervisorJob() + Dispatchers.IO))
 
-    private fun download(url: String): ByteArray? = try {
+    /**
+     * The picture at the first of [addresses] the server has one for.
+     *
+     * [sizedArtworkUrl] writes the size it wants into the address, and a server does not have to
+     * have it: YouTube keeps no `maxresdefault` for many videos, and an address that carries a
+     * signature may not be valid under another name. The address the player published is then still
+     * worth asking for - a smaller cover instead of none. Only a refusal leads to the next address.
+     * A connection that failed would fail for all of them, each after its own timeout.
+     */
+    internal fun download(addresses: List<String>): ByteArray? = try {
+        addresses.firstNotNullOfOrNull(::downloadFrom)
+    } catch (e: Exception) {
+        Timber.d(e, "Queue cover download failed")
+        null
+    }
+
+    /** Null when the server refuses or sends something too large to be a cover. */
+    private fun downloadFrom(url: String): ByteArray? {
         val connection = (URL(url).openConnection() as HttpURLConnection).apply {
             connectTimeout = CONNECT_TIMEOUT_MS
             readTimeout = READ_TIMEOUT_MS
@@ -506,28 +535,24 @@ object QueueArtworkResolver {
         try {
             if (connection.responseCode !in 200..299) {
                 Timber.d("Queue cover HTTP %d for %s", connection.responseCode, url)
-                null
-            } else {
-                connection.inputStream.use { input ->
-                    val buffer = ByteArrayOutputStream()
-                    val chunk = ByteArray(16 * 1024)
-                    var total = 0
-                    while (true) {
-                        val read = input.read(chunk)
-                        if (read <= 0) break
-                        total += read
-                        // A queue cover that large is not a cover; stop rather than buffer it.
-                        if (total > MAX_REMOTE_BYTES) return@use null
-                        buffer.write(chunk, 0, read)
-                    }
-                    buffer.toByteArray()
+                return null
+            }
+            return connection.inputStream.use { input ->
+                val buffer = ByteArrayOutputStream()
+                val chunk = ByteArray(16 * 1024)
+                var total = 0
+                while (true) {
+                    val read = input.read(chunk)
+                    if (read <= 0) break
+                    total += read
+                    // A queue cover that large is not a cover; stop rather than buffer it.
+                    if (total > MAX_REMOTE_BYTES) return@use null
+                    buffer.write(chunk, 0, read)
                 }
+                buffer.toByteArray()
             }
         } finally {
             connection.disconnect()
         }
-    } catch (e: Exception) {
-        Timber.d(e, "Queue cover download failed")
-        null
     }
 }

@@ -208,6 +208,9 @@ object MediaNotificationActions {
                 sessionToken != null ||
                 notification.extras?.containsKey(Notification.EXTRA_MEDIA_SESSION) == true
 
+        if (isMedia) NotificationArtwork.update(context, sbn, sessionToken)
+        else NotificationArtwork.remove(sbn.key)
+
         // Re-use an id only while the action really is the same. In particular, many players
         // replace the PendingIntent and icon in the same notification slot when play becomes
         // pause. A versioned id makes a delayed tap from the watch harmless: once the slot has
@@ -228,13 +231,8 @@ object MediaNotificationActions {
         // `takeIf { it.isNotEmpty() }` below: a media notification with no *actions* still carries
         // the app's glyph, and that glyph is wanted for a row whose whole purpose is launching an
         // app that is not playing. See AppGlyphStore for why it has to outlive this registry.
-        // Lazily, because update() runs for every notification on the phone and only a media one
-        // has icons to resolve - building another package's Contexts for a chat message would be
-        // pure cost. Local to this call, so the cheapest lazy mode is the correct one.
-        val publisherContexts by lazy(LazyThreadSafetyMode.NONE) {
-            publisherContexts(context, sbn.packageName)
-        }
-        val smallIconPng = if (isMedia) loadSmallIconPng(publisherContexts, sbn) else null
+        val icons = PublishedIcons(context, sbn.packageName)
+        val smallIconPng = if (isMedia) icons.ofStatusBar(notification) else null
         if (isMedia) AppGlyphStore.remember(context, sbn.packageName, smallIconPng)
 
         val stored = if (isMedia) {
@@ -245,9 +243,7 @@ object MediaNotificationActions {
                         val intent = action.actionIntent ?: return@mapNotNull null
                         val label = action.title?.toString().orEmpty()
                         val semantic = notificationActionSemantic(action, label)
-                        val iconPng = rasterizePng(
-                                actionDrawableCandidates(publisherContexts, action),
-                                fill = mediaIconFill(semantic))
+                        val iconPng = icons.ofAction(action, semantic)
                         val identity = mediaActionIdentity(
                                 sourceId = null,
                                 label = label,
@@ -284,7 +280,7 @@ object MediaNotificationActions {
                     .toList()
                     .let { compactCandidates ->
                         compactCandidates to playerButtonsOf(
-                                publisherContexts, notificationActions, compactCandidates)
+                                icons, notificationActions, compactCandidates)
                     }
                     .let { (compactCandidates, playerButtons) ->
                         discardDislikeActions(compactCandidates) { stored -> stored.publicAction.semantic }
@@ -344,6 +340,7 @@ object MediaNotificationActions {
                     }
 
     fun remove(notificationKey: String) {
+        NotificationArtwork.remove(notificationKey)
         val changed = synchronized(this) { notifications.remove(notificationKey) != null }
         if (changed) {
             notifyChanged()
@@ -352,6 +349,7 @@ object MediaNotificationActions {
     }
 
     fun clear() {
+        NotificationArtwork.clear()
         val changed = synchronized(this) {
             val hadEntries = notifications.isNotEmpty()
             notifications.clear()
@@ -412,7 +410,7 @@ object MediaNotificationActions {
      * compact actions so only the expanded ones cost a render.
      */
     private fun playerButtonsOf(
-            contexts: PublisherContexts,
+            icons: PublishedIcons,
             notificationActions: Array<out Notification.Action>,
             compact: List<StoredAction>
     ): List<PlayerNotificationButton> = notificationActions.withIndex().mapNotNull { (index, action) ->
@@ -423,8 +421,7 @@ object MediaNotificationActions {
         PlayerNotificationButton(
                 label = label,
                 semantic = semantic,
-                iconPng = rendered?.iconPng ?: rasterizePng(
-                        actionDrawableCandidates(contexts, action), fill = mediaIconFill(semantic)),
+                iconPng = rendered?.iconPng ?: icons.ofAction(action, semantic),
                 intent = intent)
     }
 
@@ -602,22 +599,73 @@ object MediaNotificationActions {
         match?.smallIconPng
     }
 
-    /** Rasterizes the notification's small icon. Shares [rasterizePng] with the action icons, so
-     * the glyph arrives on the same optical canvas and flat-white template tint the watch already
-     * knows how to tint. */
+    /**
+     * What [PublishedIcons] has already drawn. A failure is not kept: the next notification tries
+     * again, as it always has.
+     */
+    private val notificationIcons = RenderedIconCache(
+            maxEntries = 48,
+            retryFailedAfterMs = 0L,
+            clock = SystemClock::elapsedRealtime)
+
+    /**
+     * The icons of one notification, each drawn the first time this process meets it.
+     *
+     * A player posts its notification again at every change, some of them every second of playback,
+     * and all of its icons come back as new objects. Drawing one means loading it through several
+     * Contexts, looking for its pixels in each result and encoding the best one.
+     *
+     * The Contexts are only built for an icon that has to be drawn. [update] makes one of these for
+     * every notification on the phone, and a chat message has no use for them.
+     */
     @Suppress("DEPRECATION")
-    private fun loadSmallIconPng(
-            contexts: PublisherContexts,
-            sbn: StatusBarNotification
-    ): ByteArray? = try {
-        val notification = sbn.notification
-        val candidates = notification.smallIcon
-                ?.let { icon -> iconDrawableCandidates(contexts, icon) }
-                .orEmpty()
-                .ifEmpty { remoteResourceCandidates(contexts, notification.icon) }
-        rasterizePng(candidates, SOURCE_ICON_SIZE_PX)
-    } catch (_: Exception) {
-        null
+    private class PublishedIcons(private val context: Context, private val packageName: String) {
+        private val contexts by lazy(LazyThreadSafetyMode.NONE) { publisherContexts(context, packageName) }
+        private val version by lazy(LazyThreadSafetyMode.NONE) { packageUpdateStamp(context, packageName) }
+
+        fun ofAction(action: Notification.Action, semantic: String): ByteArray? {
+            val fill = mediaIconFill(semantic)
+            val icon = try {
+                action.getIcon()
+            } catch (_: Exception) {
+                null
+            }
+            return drawnOnce(icon, action.icon, "action/$fill") {
+                rasterizePng(actionDrawableCandidates(contexts, action), fill = fill)
+            }
+        }
+
+        /** The small icon shares [rasterizePng] with the action icons, so the glyph arrives on the
+         * same optical canvas and flat-white template tint the watch already knows how to tint. */
+        fun ofStatusBar(notification: Notification): ByteArray? = try {
+            drawnOnce(notification.smallIcon, notification.icon, "status") {
+                val candidates = notification.smallIcon
+                        ?.let { icon -> iconDrawableCandidates(contexts, icon) }
+                        .orEmpty()
+                        .ifEmpty { remoteResourceCandidates(contexts, notification.icon) }
+                rasterizePng(candidates, SOURCE_ICON_SIZE_PX)
+            }
+        } catch (_: Exception) {
+            null
+        }
+
+        private fun drawnOnce(
+                icon: Icon?, resourceId: Int, drawing: String, draw: () -> ByteArray?
+        ): ByteArray? {
+            val key = publishedIconKey(packageName, resourcePackageOf(icon), resourceId, drawing) { version }
+                    ?: return draw()
+            return notificationIcons.getOrRender(key, draw)
+        }
+
+        /** Public from API 28 only, see [iconCarriesItsOwnResources]. */
+        private fun resourcePackageOf(icon: Icon?): String {
+            if (icon == null || Build.VERSION.SDK_INT < Build.VERSION_CODES.P) return ""
+            return try {
+                if (icon.type == Icon.TYPE_RESOURCE) icon.resPackage.orEmpty() else ""
+            } catch (_: Exception) {
+                ""
+            }
+        }
     }
 
     private fun notifyChanged() {

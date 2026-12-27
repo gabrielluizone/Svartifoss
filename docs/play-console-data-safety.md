@@ -99,11 +99,7 @@ Messages, Videos, Audio files, Files and docs, Calendar, Contacts, Web browsing
 A few of these deserve a specific note since the app touches adjacent
 permissions:
 
-- **Messages / notifications**: the app requests notification access for
-  media-session metadata and, when the user selects "From current media app",
-  the active media notification's action labels/icons. Those controls travel
-  only to the paired watch and are not developer collection, so this should
-  **not** be marked as "Messages" data collection.
+- **Messages / notifications**: the app requests notification access for media-session metadata and, from the notifications of media players only, the cover with its title and artist, the action labels/icons and the app's small icon. Those travel only to the paired watch and are not developer collection, so this should **not** be marked as "Messages" data collection.
 - **Photos**: two distinct things, and only one of them is collection.
   Saving the current album art to the device's photo gallery is a local write
   the user initiates and the file never leaves the device — that alone would

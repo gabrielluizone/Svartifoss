@@ -278,9 +278,7 @@ class PlaybackQueueActivity : LyraActivity() {
         setIfChanged(views.artist, artist.orEmpty())
         views.artist.visibility = if (artist.isNullOrBlank()) View.GONE else View.VISIBLE
 
-        val cover = metadata?.getBitmap(MediaMetadata.METADATA_KEY_ART)
-                ?: metadata?.getBitmap(MediaMetadata.METADATA_KEY_ALBUM_ART)
-                ?: metadata?.description?.iconBitmap
+        val cover = sessions.artworkFor(controller, metadata)
         if (cover !== shownCover) {
             shownCover = cover
             if (cover != null) {

@@ -1,0 +1,14 @@
+// Opt in with -I tools/codex-review/resultados.gradle to keep the review's test results
+// separate from targeted Gradle runs in the same checkout.
+// The Android plugin sets its own report directories while registering the variant tasks.
+gradle.projectsEvaluated {
+    gradle.rootProject.allprojects { project ->
+        project.tasks.withType(org.gradle.api.tasks.testing.Test).configureEach { task ->
+            def suite = project.rootProject.layout.buildDirectory.dir(
+                    "codex-review/resultados/${project.name}/${task.name}")
+            task.reports.junitXml.outputLocation.set(suite.map { it.dir("xml") })
+            task.reports.html.outputLocation.set(suite.map { it.dir("html") })
+            task.binaryResultsDirectory.set(suite.map { it.dir("binary") })
+        }
+    }
+}

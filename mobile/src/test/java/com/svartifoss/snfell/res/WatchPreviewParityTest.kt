@@ -582,6 +582,29 @@ class WatchPreviewParityTest {
     }
 
     /**
+     * Some faces were drawn with the track time in the title's or the artist's font. The watch hands
+     * the time that family and nothing else, so a bold or italic artist must not bend the time here.
+     */
+    @Test
+    fun theTrackTimeTakesAFamilyAndNotALineOfTheTrack() {
+        val source = withoutComments(previewSource)
+        val calls = Regex("""(?<!fun )\b(?:drawTrackTimeText|trackTimeTypeface)\(""").findAll(source)
+                .map { call ->
+                    var depth = 1
+                    source.substring(call.range.last + 1).takeWhile {
+                        if (it == '(') depth++ else if (it == ')') depth--
+                        depth > 0
+                    }
+                }.toList()
+
+        assertTrue("Expected to find the track times of the miniature", calls.size > 10)
+        assertTrue(calls.any { "trackTextFamily(" in it })
+        assertEquals("These times would take the weight, slant and shadow of a line of the track",
+                emptyList<String>(),
+                calls.filter { Regex("""\b(?:title|artist)Typeface\(|textPaint\.typeface""") in it })
+    }
+
+    /**
      * Classic is View-based on the watch, so its available width and its artist overflow rule are
      * not inferred from the title. The preview needs to retain both parts of that layout contract:
      * BoxInsetLayout's round-screen chord and the artist's own smart two-line sizing.

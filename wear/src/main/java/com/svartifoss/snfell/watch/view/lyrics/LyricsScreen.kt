@@ -19,6 +19,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
@@ -54,6 +55,7 @@ import com.svartifoss.snfell.common.LyricLine
 import com.svartifoss.snfell.common.LyricsParser
 import com.svartifoss.snfell.common.MusicGlyphs
 import com.svartifoss.snfell.watch.theme.LocalWatchUiFontFamily
+import com.svartifoss.snfell.watch.view.rememberLineProgress
 import com.svartifoss.snfell.watch.view.compose.CurvedScrollIndicator
 import com.svartifoss.snfell.watch.view.compose.KaraokeLyricLine
 import com.svartifoss.snfell.watch.view.compose.LoadingBars
@@ -110,7 +112,10 @@ private val INSTRUMENTAL_MARKER = MusicGlyphs.INSTRUMENTAL_MARKER
 
 /** Width of the current line's progress bar, as a fraction of the row. Narrow on purpose: it marks
  *  the line rather than competing with it. */
-private const val LINE_PROGRESS_WIDTH = 0.38f
+internal const val LINE_PROGRESS_WIDTH = 0.38f
+
+/** Room kept free on each side of the words, in dp. */
+internal const val SIDE_PADDING_DP = 18
 
 /**
  * Lyrics for the phone's current track.
@@ -123,7 +128,12 @@ private const val LINE_PROGRESS_WIDTH = 0.38f
 @Composable
 fun LyricsScreen(
         state: LyricsUiState,
-        positionMs: Long,
+        /**
+         * Where the song is. A function, so that only what moves with it is composed again, four
+         * times a second. As a number it took the whole screen along, down to drawing the glow
+         * along the floor again.
+         */
+        positionMs: () -> Long,
         durationMs: Long,
         accentColor: Color,
         ambient: Boolean,
@@ -204,21 +214,28 @@ fun LyricsScreen(
 @Composable
 private fun SyncedLyrics(
         lines: List<LyricLine>,
-        positionMs: Long,
+        positionMs: () -> Long,
         durationMs: Long,
         accentColor: Color,
         ambient: Boolean,
         onSeekToLine: (LyricLine) -> Unit,
         fontFamily: FontFamily,
 ) {
-    val currentIndex = LyricsParser.indexAt(lines, positionMs)
+    val currentIndex by remember(lines, positionMs) {
+        derivedStateOf { LyricsParser.indexAt(lines, positionMs()) }
+    }
     val listState = rememberScalingLazyListState()
 
     // Only on a line change, never on every position tick - animating to the same index each tick
     // fights the user's own scrolling and never settles.
     LaunchedEffect(currentIndex) {
         if (currentIndex >= 0) {
-            listState.animateScrollToItem(currentIndex)
+            // Ambient is drawn about once a minute, so a scroll would be caught halfway.
+            if (ambient) {
+                listState.scrollToItem(currentIndex)
+            } else {
+                listState.animateScrollToItem(currentIndex)
+            }
         }
     }
 
@@ -226,7 +243,8 @@ private fun SyncedLyrics(
         ScalingLazyColumn(
                 state = listState,
                 modifier = Modifier.fillMaxSize(),
-                contentPadding = PaddingValues(horizontal = 18.dp, vertical = BAND_PADDING_DP.dp),
+                contentPadding = PaddingValues(
+                        horizontal = SIDE_PADDING_DP.dp, vertical = BAND_PADDING_DP.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.spacedBy(LINE_SPACING_DP.dp),
                 // Passed explicitly, and never null: the overload without it is a deprecated
@@ -249,24 +267,17 @@ private fun SyncedLyrics(
                         ambient = ambient,
                         fontFamily = fontFamily,
                         onSeek = { onSeekToLine(line) },
-                        // Only the current line moves with it. Handed to every row, it redrew all
-                        // of them four times a second.
-                        positionMs = if (index == currentIndex) positionMs else 0L,
+                        // Every row gets these two and only the current one reads them.
+                        positionMs = positionMs,
                         // Shared with the Verse face, which draws the same bar under its own current
                         // line - see LyricsParser.lineProgress.
-                        lineProgress = if (index == currentIndex) {
-                            LyricsParser.lineProgress(lines, index, positionMs, durationMs)
-                        } else {
-                            0f
+                        lineProgress = {
+                            LyricsParser.lineProgress(lines, index, positionMs(), durationMs)
                         },
                         // The word-level renderer needs the same end-of-line boundary the progress
                         // bar above already resolves, or the line's last word would run out at a
                         // different moment than the hairline beneath it does.
-                        lineEndMs = if (index == currentIndex) {
-                            LyricsParser.lineEnd(lines, index, durationMs) ?: positionMs
-                        } else {
-                            0L
-                        })
+                        lineEndMs = LyricsParser.lineEnd(lines, index, durationMs))
             }
         }
         // Wear OS quality guideline WO-V8: a scrolling view shows its scroll bar while the
@@ -286,10 +297,11 @@ private fun LyricRow(
         accentColor: Color,
         ambient: Boolean,
         fontFamily: FontFamily,
-        lineProgress: Float,
+        lineProgress: () -> Float,
         onSeek: () -> Unit,
-        positionMs: Long,
-        lineEndMs: Long,
+        positionMs: () -> Long,
+        /** Null when nothing says where the line ends: the last one of a track of unknown length. */
+        lineEndMs: Long?,
 ) {
     val target = when {
         // Ambient is outline-only: the accent would be a large block of lit colour on a panel
@@ -359,10 +371,11 @@ private fun LyricRow(
         // timing (see LyricLine.words - most tracks, even synced ones, do not), and never in
         // ambient, where the display barely refreshes and a mid-word colour would just be stuck.
         if (isCurrent && !ambient && line.words.isNotEmpty()) {
+            val now = positionMs()
             KaraokeLyricLine(
                     words = line.words,
-                    positionMs = positionMs,
-                    lineEndMs = lineEndMs,
+                    positionMs = now,
+                    lineEndMs = lineEndMs ?: now,
                     sungColor = color,
                     upcomingColor = Color.White.copy(alpha = INACTIVE_ALPHA),
                     fontFamily = fontFamily,
@@ -392,24 +405,28 @@ private fun LyricRow(
         // Only under the current line, and never in ambient, where it would be a lit bar redrawn
         // once a minute: wrong most of the time and burning in while it is.
         if (isCurrent && !ambient) {
-            val fraction by animateFloatAsState(
-                    targetValue = lineProgress,
-                    animationSpec = tween(durationMillis = 240),
-                    label = "lyricLineProgress")
             Spacer(Modifier.height(5.dp))
-            Box(
-                    modifier = Modifier
-                            .fillMaxWidth(LINE_PROGRESS_WIDTH)
-                            .height(1.dp)
-                            .drawBehind {
-                                drawRect(color = accentColor.copy(alpha = 0.18f))
-                                drawRect(
-                                        color = accentColor.copy(alpha = 0.85f),
-                                        topLeft = Offset.Zero,
-                                        size = Size(size.width * fraction, size.height))
-                            })
+            LineProgressBar(lineProgress, accentColor)
         }
     }
+}
+
+/** A composable of its own, so that a new position composes the bar again and not the words. */
+@Composable
+private fun LineProgressBar(progress: () -> Float, color: Color) {
+    // Eased and stepped like every progress element - see DrawnProgress.
+    val fraction = rememberLineProgress(progress(), label = "lyricLineProgress")
+    Box(
+            modifier = Modifier
+                    .fillMaxWidth(LINE_PROGRESS_WIDTH)
+                    .height(1.dp)
+                    .drawBehind {
+                        drawRect(color = color.copy(alpha = 0.18f))
+                        drawRect(
+                                color = color.copy(alpha = 0.85f),
+                                topLeft = Offset.Zero,
+                                size = Size(size.width * fraction.value, size.height))
+                    })
 }
 
 /**

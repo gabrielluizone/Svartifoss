@@ -1,5 +1,11 @@
 package com.svartifoss.snfell.watch.communication
 
+import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.CoroutineStart
+import kotlinx.coroutines.async
+import kotlinx.coroutines.awaitAll
+import kotlinx.coroutines.awaitCancellation
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
@@ -53,6 +59,63 @@ class QueueCoversTest {
         val list = covers(each = 1, near = 1).readList(List(30) { "sleeve" }, playing = 3)
         assertEquals(listOf("sleeve"), reads)
         assertTrue(list.all { it.cover == "cover of sleeve" })
+    }
+
+    @Test
+    fun severalVisibleRowsOfAFarAlbumShareOneRead() = runTest {
+        val covers = QueueCovers<String, String>({ it }, { 1 }, {
+            reads += it
+            delay(10)
+            "cover of $it"
+        }, nearBytes = 1)
+        covers.readList(listOf("playing", "album", "album", "album"), 0)
+        reads.clear()
+        val requests = List(3) { async { covers.load("album") } }
+        assertEquals(List(3) { "cover of album" }, requests.awaitAll())
+        assertEquals(listOf("album"), reads)
+    }
+
+    @Test
+    fun scrollingTheFirstRowAwayLetsAnotherRowFinishItsCover() = runTest {
+        val covers = QueueCovers<String, String>({ it }, { 1 }, {
+            reads += it
+            if (reads.size == 1) awaitCancellation()
+            "cover of $it"
+        }, nearBytes = 0)
+        covers.readList(listOf("album", "album"), 0)
+        val first = async(start = CoroutineStart.UNDISPATCHED) { covers.load("album") }
+        val second = async(start = CoroutineStart.UNDISPATCHED) { covers.load("album") }
+        first.cancel()
+        assertEquals("cover of album", second.await())
+        assertEquals("cover of album", covers.held("album"))
+    }
+
+    @Test
+    fun movingACoverNearThePlayerFreesItsPlaceInTheScrollingCache() = runTest {
+        val covers = covers(each = 1, near = 1, late = 2)
+        covers.readList(rows(0..2), playing = 0)
+        covers.load("a2")
+        covers.load("a1")
+        covers.readList(rows(0..2), playing = 1)
+        assertEquals("cover of a2", covers.held("a2"))
+        assertEquals("cover of a0", covers.held("a0"))
+    }
+
+    @Test
+    fun aLateReadCannotRepopulateAClearedQueue() = runTest {
+        val started = CompletableDeferred<Unit>()
+        val finish = CompletableDeferred<String>()
+        val covers = QueueCovers<String, String>({ it }, { 1 }, {
+            started.complete(Unit)
+            finish.await()
+        }, nearBytes = 0)
+        covers.readList(listOf("album"), 0)
+        val request = async { covers.load("album") }
+        started.await()
+        covers.clear()
+        finish.complete("cover")
+        request.await()
+        assertNull(covers.held("album"))
     }
 
     @Test

@@ -9,8 +9,12 @@ import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import com.svartifoss.snfell.common.CatalogFontContract
+import com.svartifoss.snfell.common.STAGED_FONT_SUFFIX
+import com.svartifoss.snfell.common.copyFontTo
+import com.svartifoss.snfell.common.deleteStagedFonts
 import java.io.File
 import java.io.IOException
+import java.io.InputStream
 import java.util.concurrent.ConcurrentHashMap
 import timber.log.Timber
 
@@ -29,8 +33,8 @@ object FetchedFonts {
     private val families = ConcurrentHashMap<String, FontFamily>()
     private val typefaces = ConcurrentHashMap<String, Typeface>()
 
-    /** Read by [fontFamily], so whatever is on screen in the fallback font is drawn again when its
-     *  own arrives: the face's state names the same font before and after, and is equal. */
+    /** Both Compose text and scenes drawn with a Typeface need repainting on delivery.
+     *  The face's state names the same font before and after, and is equal. */
     private var arrivals by mutableIntStateOf(0)
 
     fun initialize(context: Context) {
@@ -38,6 +42,7 @@ object FetchedFonts {
         val current = File(parent, CatalogFontContract.REVISION.toString())
         directory = current
         parent.listFiles()?.filter { it != current }?.forEach { it.deleteRecursively() }
+        current.deleteStagedFonts()
     }
 
     fun holds(key: String): Boolean = file(key) != null
@@ -47,13 +52,13 @@ object FetchedFonts {
 
     /** Keeps a family that arrived. False when it is not a font this watch can read. */
     @Synchronized
-    fun store(key: String, bytes: ByteArray, inUse: Set<String>): Boolean {
+    fun store(key: String, input: InputStream, inUse: () -> Set<String>): Boolean {
         val folder = directory ?: return false
-        if (!CatalogFontContract.isAcceptableSize(bytes.size)) return false
-        val incoming = File(folder, "$key.part")
+        val incoming = File(folder, key + STAGED_FONT_SUFFIX)
         try {
             folder.mkdirs()
-            incoming.writeBytes(bytes)
+            val size = incoming.outputStream().use { input.copyFontTo(it, CatalogFontContract.MAX_FONT_BYTES) }
+            if (!CatalogFontContract.isAcceptableSize(size.toInt())) return false
             // Read before it takes its name, so a file under that name is always a font. Platform
             // versions differ in how they say no: an exception, or the default typeface.
             val typeface = Typeface.createFromFile(incoming)
@@ -71,14 +76,15 @@ object FetchedFonts {
         families.remove(key)
         typefaces.remove(key)
         arrivals++
-        prune(folder, inUse + key)
+        prune(folder, inUse, key)
         return true
     }
 
-    private fun prune(folder: File, inUse: Set<String>) {
+    private fun prune(folder: File, inUse: () -> Set<String>, arrived: String) {
         val kept = folder.listFiles().orEmpty()
         if (kept.size <= MAX_KEPT) return
-        kept.filter { it.nameWithoutExtension !in inUse }.forEach {
+        val keep = inUse() + arrived
+        kept.filter { it.nameWithoutExtension !in keep }.forEach {
             it.delete()
             families.remove(it.nameWithoutExtension)
             typefaces.remove(it.nameWithoutExtension)
@@ -95,6 +101,7 @@ object FetchedFonts {
     }
 
     fun typeface(key: String): Typeface? {
+        arrivals
         typefaces[key]?.let { return it }
         val file = file(key) ?: return null
         return try {

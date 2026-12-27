@@ -580,8 +580,7 @@ class CommunityThemeDetailActivity : LyraActivity() {
     }
 
     private fun pushLocalArtwork(metadata: MediaMetadata?) {
-        val artwork = metadata?.getBitmap(MediaMetadata.METADATA_KEY_ALBUM_ART)
-                ?: metadata?.getBitmap(MediaMetadata.METADATA_KEY_ART)
+        val artwork = activeMediaSessionProvider.artworkFor(localArtworkController, metadata)
         previews { it.setNowPlaying(artwork, null, null) }
     }
 

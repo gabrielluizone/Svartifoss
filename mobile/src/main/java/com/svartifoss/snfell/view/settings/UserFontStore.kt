@@ -11,9 +11,27 @@ import com.google.android.gms.wearable.Wearable
 import com.svartifoss.snfell.common.CommPaths
 import com.svartifoss.snfell.common.MiscPreferences
 import com.svartifoss.snfell.common.UserFontContract
+import com.svartifoss.snfell.common.copyFontTo
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.tasks.await
 import timber.log.Timber
 import java.io.File
 import java.io.IOException
+
+/** Only an absent file tells the watch to clear its copy. A read failure leaves that copy intact. */
+internal fun readUserFontForPublication(file: File): ByteArray? {
+    if (!file.exists()) return null
+    if (!file.isFile || !UserFontContract.isAcceptableSize(file.length())) {
+        throw IOException("Invalid stored font")
+    }
+    return file.readBytes()
+}
 
 /**
  * The one typeface the user imported from their own storage: importing it, holding it, rendering
@@ -51,6 +69,23 @@ object UserFontStore {
      * nothing would say which one was live.
      */
     private const val FONT_FILE = "user_font.ttf"
+
+    // Startup, import and clear all publish the current file. Read it off the main thread and let
+    // a submitted put finish before another can replace it, even if the picker has since closed.
+    private val publications = Channel<Context>(Channel.CONFLATED)
+
+    init {
+        CoroutineScope(SupervisorJob() + Dispatchers.IO).launch {
+            for (app in publications) {
+                try {
+                    sendCurrentFont(app)
+                } catch (e: Exception) {
+                    currentCoroutineContext().ensureActive()
+                    Timber.w(e, "Could not send the imported font to the watch")
+                }
+            }
+        }
+    }
 
     /** Result of an import attempt, with enough detail for the settings screen to say what to do
      *  about it. Each case corresponds to a distinct message; none of them is "something failed". */
@@ -100,6 +135,7 @@ object UserFontStore {
      *
      * Blocking on I/O. Call it off the main thread.
      */
+    @Synchronized
     fun import(context: Context, uri: Uri): ImportResult {
         val appContext = context.applicationContext
         val directory = fontDirectory(appContext)
@@ -109,43 +145,32 @@ object UserFontStore {
         }
 
         val staging = File(directory, "$FONT_FILE.importing")
-        val bytes = try {
-            appContext.contentResolver.openInputStream(uri)?.use { it.readBytes() }
+        val size = try {
+            appContext.contentResolver.openInputStream(uri)?.use { input ->
+                staging.outputStream().use { output ->
+                    input.copyFontTo(output, UserFontContract.MAX_FONT_BYTES, countOversize = true)
+                }
+            }
         } catch (e: Exception) {
-            Timber.w(e, "Could not read the picked font")
+            staging.delete()
+            Timber.w(e, "Could not stage the picked font")
             null
         } ?: return ImportResult.Unreadable
 
-        if (bytes.size > UserFontContract.MAX_FONT_BYTES) {
-            return ImportResult.TooLarge(bytes.size.toLong())
-        }
-        if (!UserFontContract.isAcceptableSize(bytes.size.toLong())) {
-            return ImportResult.NotAFont
-        }
-
-        try {
-            staging.writeBytes(bytes)
-        } catch (e: IOException) {
-            Timber.w(e, "Could not stage the imported font")
+        if (size > UserFontContract.MAX_FONT_BYTES) {
             staging.delete()
-            return ImportResult.Unreadable
+            return ImportResult.TooLarge(size)
         }
-
-        if (!parsesAsFont(staging)) {
+        if (!UserFontContract.isAcceptableSize(size) || !parsesAsFont(staging)) {
             staging.delete()
             return ImportResult.NotAFont
         }
 
         val target = fontFile(appContext)
         if (!staging.renameTo(target)) {
-            // renameTo fails when the target exists on some filesystems, which is the ordinary
-            // re-import case rather than an error.
-            target.delete()
-            if (!staging.renameTo(target)) {
-                Timber.w("Could not promote the imported font into place")
-                staging.delete()
-                return ImportResult.Unreadable
-            }
+            Timber.w("Could not promote the imported font into place")
+            staging.delete()
+            return ImportResult.Unreadable
         }
 
         val displayName = readDisplayName(appContext, uri) ?: target.name
@@ -166,6 +191,7 @@ object UserFontStore {
      * which is the same behaviour a theme from a newer build gets, and it means re-importing a font
      * restores every face that was using one instead of requiring each to be set again.
      */
+    @Synchronized
     fun clear(context: Context) {
         val appContext = context.applicationContext
         fontFile(appContext).delete()
@@ -190,20 +216,11 @@ object UserFontStore {
      * holds a font needs to be told to stop using it.
      */
     fun publishToWatch(context: Context) {
-        val appContext = context.applicationContext
-        val file = fontFile(appContext)
-        val bytes = if (file.isFile && file.length() in
-                UserFontContract.MIN_FONT_BYTES.toLong()..UserFontContract.MAX_FONT_BYTES.toLong()) {
-            try {
-                file.readBytes()
-            } catch (e: IOException) {
-                Timber.w(e, "Could not read the stored font for transmission")
-                null
-            }
-        } else {
-            null
-        }
+        publications.trySend(context.applicationContext)
+    }
 
+    private suspend fun sendCurrentFont(appContext: Context) {
+        val bytes = readUserFontForPublication(fontFile(appContext))
         val request = PutDataRequest.create(CommPaths.DATA_USER_FONT).apply {
             // The fingerprint is the item's payload, so an unchanged font produces a byte-identical
             // DataItem that the Data Layer drops rather than re-delivering - which is what makes
@@ -212,10 +229,7 @@ object UserFontStore {
             bytes?.let { putAsset(CommPaths.ASSET_USER_FONT, Asset.createFromBytes(it)) }
             setUrgent()
         }
-        Wearable.getDataClient(appContext).putDataItem(request)
-                .addOnFailureListener { error ->
-                    Timber.w(error, "Could not send the imported font to the watch")
-                }
+        Wearable.getDataClient(appContext).putDataItem(request).await()
     }
 
     /**

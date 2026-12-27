@@ -77,8 +77,8 @@ object WatchPreferenceMessage {
             while (true) {
                 val read = input.read(buffer)
                 if (read < 0) break
+                require(read <= MAX_DECOMPRESSED_BYTES - out.size()) { "Preference snapshot too large" }
                 out.write(buffer, 0, read)
-                require(out.size() <= MAX_DECOMPRESSED_BYTES) { "Preference snapshot too large" }
             }
         }
         return out.toByteArray()
@@ -89,25 +89,22 @@ object WatchPreferenceMessage {
     fun decode(bytes: ByteArray?): Snapshot? {
         if (bytes == null || bytes.isEmpty()) return null
         return try {
-            if (bytes[0].toInt() == FORMAT_COMPRESSED) return decodePlain(decompress(bytes))
-            decodePlain(bytes)
-        } catch (e: Exception) {
-            null
-        }
-    }
-
-    private fun decodePlain(bytes: ByteArray): Snapshot? {
-        if (bytes.isEmpty()) return null
-        return try {
-            DataInputStream(ByteArrayInputStream(bytes)).use { stream ->
+            val plain = if (bytes[0].toInt() == FORMAT_COMPRESSED) decompress(bytes) else bytes
+            DataInputStream(ByteArrayInputStream(plain)).use { stream ->
                 if (stream.readByte().toInt() != FORMAT_VERSION) return null
                 val sequence = stream.readLong()
                 val count = stream.readInt()
+                // This is a byte array, so available() is exact. Even an empty key needs a
+                // two-byte length, a type and at least one value byte. Bound allocations first.
+                if (count !in 0..stream.available() / 4) return null
                 val values = HashMap<String, Any>(count)
                 repeat(count) {
                     val key = stream.readUTF()
-                    readValue(stream)?.let { values[key] = it }
+                    val value = readValue(stream) ?: return null
+                    if (values.put(key, value) != null) return null
                 }
+                // The durable form removes missing keys. Never accept a partial inventory.
+                if (stream.available() != 0) return null
                 Snapshot(sequence, values)
             }
         } catch (e: Exception) {
@@ -159,12 +156,18 @@ object WatchPreferenceMessage {
     private fun readValue(stream: DataInputStream): Any? = when (stream.readByte().toInt()) {
         TYPE_INT -> stream.readInt()
         TYPE_LONG -> stream.readLong()
-        TYPE_BOOLEAN -> stream.readBoolean()
+        TYPE_BOOLEAN -> when (stream.readUnsignedByte()) {
+            0 -> false
+            1 -> true
+            else -> null
+        }
         TYPE_FLOAT -> stream.readFloat()
         TYPE_STRING -> stream.readUTF()
         TYPE_STRING_SET -> {
             val size = stream.readInt()
-            HashSet<String>(size).apply { repeat(size) { add(stream.readUTF()) } }
+            // Each writeUTF has a two-byte length, even for an empty string.
+            if (size !in 0..stream.available() / 2) null
+            else HashSet<String>(size).apply { repeat(size) { add(stream.readUTF()) } }
         }
         else -> null
     }

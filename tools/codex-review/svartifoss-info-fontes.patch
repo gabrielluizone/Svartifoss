@@ -1,0 +1,1547 @@
+diff --git a/mobile/src/github/java/com/svartifoss/snfell/update/UpdateActivity.kt b/mobile/src/github/java/com/svartifoss/snfell/update/UpdateActivity.kt
+index 577b295a..ef5a9082 100644
+--- a/mobile/src/github/java/com/svartifoss/snfell/update/UpdateActivity.kt
++++ b/mobile/src/github/java/com/svartifoss/snfell/update/UpdateActivity.kt
+@@ -14,18 +14,17 @@ import androidx.core.content.ContextCompat
+ import androidx.lifecycle.lifecycleScope
+ import androidx.preference.PreferenceManager
+ import com.google.android.material.button.MaterialButton
+-import com.google.android.gms.wearable.Wearable
+ import com.svartifoss.snfell.BuildConfig
+ import com.svartifoss.snfell.R
+-import com.svartifoss.snfell.common.CommPaths
+-import com.svartifoss.snfell.proto.WatchInfo
++import com.svartifoss.snfell.config.reportedWatchVersion
+ import com.svartifoss.snfell.util.SimpleMarkdown
+ import com.svartifoss.snfell.view.LyraAccent
+ import com.svartifoss.snfell.view.LyraActivity
+ import kotlinx.coroutines.Dispatchers
+ import kotlinx.coroutines.TimeoutCancellationException
++import kotlinx.coroutines.currentCoroutineContext
++import kotlinx.coroutines.ensureActive
+ import kotlinx.coroutines.launch
+-import kotlinx.coroutines.tasks.await
+ import kotlinx.coroutines.withContext
+ import kotlinx.coroutines.withTimeout
+ import timber.log.Timber
+@@ -130,17 +129,9 @@ class UpdateActivity : LyraActivity() {
+     private fun loadWatchVersion() {
+         lifecycleScope.launch {
+             watchVersion = try {
+-                val dataItems = Wearable.getDataClient(this@UpdateActivity).dataItems.await()
+-                try {
+-                    dataItems
+-                            .firstOrNull { it.uri.path == CommPaths.DATA_WATCH_INFO }
+-                            ?.let { WatchInfo.parseFrom(it.data) }
+-                            ?.takeIf { it.hasAppVersionName() }
+-                            ?.appVersionName
+-                } finally {
+-                    dataItems.release()
+-                }
++                reportedWatchVersion(this@UpdateActivity)
+             } catch (e: Exception) {
++                currentCoroutineContext().ensureActive()
+                 Timber.w(e, "Could not read watch version")
+                 null
+             }
+diff --git a/mobile/src/main/java/com/svartifoss/snfell/config/WatchInfoProvider.kt b/mobile/src/main/java/com/svartifoss/snfell/config/WatchInfoProvider.kt
+index 12100989..e0b52f27 100644
+--- a/mobile/src/main/java/com/svartifoss/snfell/config/WatchInfoProvider.kt
++++ b/mobile/src/main/java/com/svartifoss/snfell/config/WatchInfoProvider.kt
+@@ -1,6 +1,7 @@
+ package com.svartifoss.snfell.config
+ 
+ import android.content.Context
++import android.graphics.Bitmap
+ import android.graphics.drawable.BitmapDrawable
+ import android.net.Uri
+ import androidx.lifecycle.LiveData
+@@ -8,13 +9,12 @@ import com.google.android.gms.common.api.ApiException
+ import com.google.android.gms.wearable.*
+ import com.svartifoss.snfell.common.CommPaths
+ import com.svartifoss.snfell.common.SampledBitmaps
+-import com.svartifoss.snfell.proto.WatchInfo
+ import com.svartifoss.snfell.util.WearableAvailability
+ import com.svartifoss.snfell.util.launchWithPlayServicesErrorHandling
+ import com.matejdro.wearutils.messages.getByteArrayAsset
+ import dagger.Reusable
+ import kotlinx.coroutines.*
+-import kotlinx.coroutines.tasks.await
++import timber.log.Timber
+ import javax.inject.Inject
+ 
+ @Reusable
+@@ -32,61 +32,50 @@ class WatchInfoProvider @Inject constructor(private val context: Context) :
+     val noWatchReported: Boolean
+         get() = isInitialized && value == null
+ 
+-    private var coroutineScope = CoroutineScope(Job())
+-
+-    private fun parseDataItem(dataItem: DataItem?) {
+-        if (dataItem == null) {
+-            this.postValue(null)
+-            return
+-        }
+-
+-        val watchInfo = WatchInfo.parseFrom(dataItem.data)
+-
+-        // Presence is already known from the DataItem; icon assets are optional decoration and
+-        // can take noticeably longer to download. Publish the watch immediately (reusing any
+-        // cached icons) so Settings never interprets "icons still loading" as "disconnected".
+-        postValue(WatchInfoWithIcons(watchInfo, value?.icons ?: emptyMap()))
+-
+-        val frozenDataItem = dataItem.freeze()
+-        coroutineScope.launchWithPlayServicesErrorHandling(context) {
+-            val icons = frozenDataItem.assets.keys
+-                    .filter { it.startsWith(CommPaths.ASSET_WATCH_INFO_BUTTON_PREFIX) }
+-                    .mapNotNull { assetPrefix ->
+-                        val buttonCode = assetPrefix.removePrefix(CommPaths.ASSET_WATCH_INFO_BUTTON_PREFIX + "/").toIntOrNull()
+-                                ?: return@mapNotNull null
+-
+-                        val buttonAssetName =
+-                                CommPaths.ASSET_WATCH_INFO_BUTTON_PREFIX + "/" + buttonCode
+-
+-                        val asset = frozenDataItem.assets[buttonAssetName] ?: return@mapNotNull null
+-
+-                        val iconBytes = dataClient.getByteArrayAsset(asset)
+-                        val icon = SampledBitmaps.decode(iconBytes,
+-                                SampledBitmaps.screenPx(this@WatchInfoProvider.context.resources))
+-
+-                        buttonCode to BitmapDrawable(this@WatchInfoProvider.context.resources, icon)
+-                    }
+-                    .toMap()
+-
+-            postValue(WatchInfoWithIcons(watchInfo, icons))
+-        }
+-    }
+-
+-    private fun retrieveCurrentValue() {
+-        coroutineScope.launchWithPlayServicesErrorHandling(context) {
+-            val items = try {
+-                dataClient.getDataItems(
+-                        Uri.parse("wear://*" + CommPaths.DATA_WATCH_INFO)
+-                ).await()
++    private var scope: CoroutineScope? = null
++    private var refresh: Job? = null
++    private val icons = WatchButtonIcons<Bitmap>()
++
++    /** Both the initial query and live events replace the previous read, including its icons. */
++    private fun update(report: WatchReport<DataItem>? = null) {
++        val active = scope ?: return
++        refresh?.cancel()
++        refresh = active.launchWithPlayServicesErrorHandling(context) {
++            val current = try {
++                report ?: dataClient.latestWatchReport()
+             } catch (e: ApiException) {
+-                // A phone without the Wear service gets no other answer: no watch can report to it.
+-                if (value == null && WearableAvailability.isApiUnavailable(e)) postValue(null)
++                currentCoroutineContext().ensureActive()
++                if (value == null && WearableAvailability.isApiUnavailable(e)) value = null
+                 throw e
+             }
+-
+-            val latestWatchData = items.maxByOrNull { WatchInfo.parseFrom(it.data).time }
+-            parseDataItem(latestWatchData)
+-            items.release()
++            val prefix = CommPaths.ASSET_WATCH_INFO_BUTTON_PREFIX + "/"
++            val assets = current?.source?.assets.orEmpty().mapNotNull { (key, asset) ->
++                if (!key.startsWith(prefix)) return@mapNotNull null
++                val code = key.removePrefix(prefix).toIntOrNull() ?: return@mapNotNull null
++                code to asset
++            }.toMap()
++            icons.update(assets.mapValues { it.value.id }, read = { code ->
++                try {
++                    // Let wearutils close the asset stream even when a live update supersedes us.
++                    val bytes = withContext(NonCancellable) {
++                        dataClient.getByteArrayAsset(assets.getValue(code))
++                    }
++                    withContext(Dispatchers.Default) {
++                        SampledBitmaps.decode(bytes, SampledBitmaps.screenPx(context.resources))
++                    }
++                } catch (e: Exception) {
++                    currentCoroutineContext().ensureActive()
++                    Timber.w(e, "Could not load watch button %d", code)
++                    null
++                }
++            }) { ready ->
++                // Each view tints its own drawable. Only the immutable pixels are shared.
++                value = current?.let {
++                    WatchInfoWithIcons(it.info, ready.mapValues { (_, bitmap) ->
++                        BitmapDrawable(context.resources, bitmap)
++                    })
++                }
++            }
+         }
+     }
+ 
+@@ -98,32 +87,41 @@ class WatchInfoProvider @Inject constructor(private val context: Context) :
+                     DataClient.FILTER_LITERAL
+             )
+         } catch (e: Exception) {
+-            timber.log.Timber.w(e, "Failed to register Wearable data client listener")
++            Timber.w(e, "Failed to register Wearable data client listener")
+         }
+     }
+ 
+     override fun onDataChanged(dataBuffer: DataEventBuffer) {
+-        dataBuffer
+-                .filter { it.type == DataEvent.TYPE_CHANGED }
+-                .map { it.dataItem }
+-                .firstOrNull()?.also(this::parseDataItem)
+-
+-        dataBuffer.release()
++        val report = try {
++            // After a deletion the last remaining watch, if any, may be outside this batch.
++            if (dataBuffer.any { it.type == DataEvent.TYPE_DELETED }) {
++                null
++            } else {
++                val latest = newestWatchReport(dataBuffer) { event ->
++                    if (event.type == DataEvent.TYPE_CHANGED) event.dataItem.data else null
++                } ?: return
++                WatchReport(latest.info, latest.source.dataItem.freeze())
++            }
++        } finally {
++            dataBuffer.release()
++        }
++        update(report)
+     }
+ 
+     override fun onInactive() {
+-        coroutineScope.cancel()
++        scope?.cancel()
++        scope = null
++        refresh = null
+         try {
+             dataClient.removeListener(this)
+         } catch (e: Exception) {
+-            timber.log.Timber.w(e, "Failed to remove Wearable data client listener")
++            Timber.w(e, "Failed to remove Wearable data client listener")
+         }
+     }
+ 
+     override fun onActive() {
+-        coroutineScope = CoroutineScope(Job())
+-
+-        retrieveCurrentValue()
++        scope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
+         registerListener()
++        update()
+     }
+ }
+diff --git a/mobile/src/main/java/com/svartifoss/snfell/view/settings/CatalogFontSender.kt b/mobile/src/main/java/com/svartifoss/snfell/view/settings/CatalogFontSender.kt
+index cacfe106..8186bda6 100644
+--- a/mobile/src/main/java/com/svartifoss/snfell/view/settings/CatalogFontSender.kt
++++ b/mobile/src/main/java/com/svartifoss/snfell/view/settings/CatalogFontSender.kt
+@@ -17,6 +17,18 @@ import kotlinx.coroutines.sync.withLock
+ import kotlinx.coroutines.tasks.await
+ import timber.log.Timber
+ 
++/** The manifest listener and the running service may see A, B, A, B for two requests. */
++internal class CatalogFontRequests {
++    private val answered = LinkedHashSet<Pair<String, Int>>()
++
++    @Synchronized
++    fun firstDelivery(node: String, request: Int): Boolean {
++        if (!answered.add(node to request)) return false
++        if (answered.size > 32) answered.remove(answered.first())
++        return true
++    }
++}
++
+ /**
+  * Sends the watch the font families it asked for (see [CatalogFontContract]).
+  *
+@@ -27,23 +39,17 @@ internal object CatalogFontSender {
+     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+     private val lock = Mutex()
+ 
+-    // The manifest listener and the running music service both receive the message.
+-    private var lastRequest: String? = null
+-
+-    @Synchronized
+-    private fun firstDelivery(event: MessageEvent): Boolean {
+-        val id = "${event.sourceNodeId}/${event.requestId}"
+-        if (id == lastRequest) return false
+-        lastRequest = id
+-        return true
+-    }
++    private val requests = CatalogFontRequests()
+ 
+     fun receive(context: Context, event: MessageEvent) {
+-        if (!firstDelivery(event)) return
++        val node = event.sourceNodeId ?: return
++        if (!requests.firstDelivery(node, event.requestId)) return
++        val keys = CatalogFontContract.decodeRequest(event.data)
++        if (keys.isEmpty()) return
+         val app = context.applicationContext
+         scope.launch {
+             lock.withLock {
+-                CatalogFontContract.decodeRequest(event.data).forEach { send(app, it) }
++                keys.forEach { send(app, it) }
+             }
+         }
+     }
+diff --git a/mobile/src/main/java/com/svartifoss/snfell/view/settings/UserFontStore.kt b/mobile/src/main/java/com/svartifoss/snfell/view/settings/UserFontStore.kt
+index 166751d9..1a442800 100644
+--- a/mobile/src/main/java/com/svartifoss/snfell/view/settings/UserFontStore.kt
++++ b/mobile/src/main/java/com/svartifoss/snfell/view/settings/UserFontStore.kt
+@@ -11,10 +11,28 @@ import com.google.android.gms.wearable.Wearable
+ import com.svartifoss.snfell.common.CommPaths
+ import com.svartifoss.snfell.common.MiscPreferences
+ import com.svartifoss.snfell.common.UserFontContract
++import com.svartifoss.snfell.common.copyFontTo
++import kotlinx.coroutines.CoroutineScope
++import kotlinx.coroutines.Dispatchers
++import kotlinx.coroutines.SupervisorJob
++import kotlinx.coroutines.channels.Channel
++import kotlinx.coroutines.currentCoroutineContext
++import kotlinx.coroutines.ensureActive
++import kotlinx.coroutines.launch
++import kotlinx.coroutines.tasks.await
+ import timber.log.Timber
+ import java.io.File
+ import java.io.IOException
+ 
++/** Only an absent file tells the watch to clear its copy. A read failure leaves that copy intact. */
++internal fun readUserFontForPublication(file: File): ByteArray? {
++    if (!file.exists()) return null
++    if (!file.isFile || !UserFontContract.isAcceptableSize(file.length())) {
++        throw IOException("Invalid stored font")
++    }
++    return file.readBytes()
++}
++
+ /**
+  * The one typeface the user imported from their own storage: importing it, holding it, rendering
+  * with it on the phone, and getting it onto the wrist.
+@@ -52,6 +70,23 @@ object UserFontStore {
+      */
+     private const val FONT_FILE = "user_font.ttf"
+ 
++    // Startup, import and clear all publish the current file. Read it off the main thread and let
++    // a submitted put finish before another can replace it, even if the picker has since closed.
++    private val publications = Channel<Context>(Channel.CONFLATED)
++
++    init {
++        CoroutineScope(SupervisorJob() + Dispatchers.IO).launch {
++            for (app in publications) {
++                try {
++                    sendCurrentFont(app)
++                } catch (e: Exception) {
++                    currentCoroutineContext().ensureActive()
++                    Timber.w(e, "Could not send the imported font to the watch")
++                }
++            }
++        }
++    }
++
+     /** Result of an import attempt, with enough detail for the settings screen to say what to do
+      *  about it. Each case corresponds to a distinct message; none of them is "something failed". */
+     sealed class ImportResult {
+@@ -100,6 +135,7 @@ object UserFontStore {
+      *
+      * Blocking on I/O. Call it off the main thread.
+      */
++    @Synchronized
+     fun import(context: Context, uri: Uri): ImportResult {
+         val appContext = context.applicationContext
+         val directory = fontDirectory(appContext)
+@@ -109,43 +145,32 @@ object UserFontStore {
+         }
+ 
+         val staging = File(directory, "$FONT_FILE.importing")
+-        val bytes = try {
+-            appContext.contentResolver.openInputStream(uri)?.use { it.readBytes() }
++        val size = try {
++            appContext.contentResolver.openInputStream(uri)?.use { input ->
++                staging.outputStream().use { output ->
++                    input.copyFontTo(output, UserFontContract.MAX_FONT_BYTES, countOversize = true)
++                }
++            }
+         } catch (e: Exception) {
+-            Timber.w(e, "Could not read the picked font")
++            staging.delete()
++            Timber.w(e, "Could not stage the picked font")
+             null
+         } ?: return ImportResult.Unreadable
+ 
+-        if (bytes.size > UserFontContract.MAX_FONT_BYTES) {
+-            return ImportResult.TooLarge(bytes.size.toLong())
+-        }
+-        if (!UserFontContract.isAcceptableSize(bytes.size.toLong())) {
+-            return ImportResult.NotAFont
+-        }
+-
+-        try {
+-            staging.writeBytes(bytes)
+-        } catch (e: IOException) {
+-            Timber.w(e, "Could not stage the imported font")
++        if (size > UserFontContract.MAX_FONT_BYTES) {
+             staging.delete()
+-            return ImportResult.Unreadable
++            return ImportResult.TooLarge(size)
+         }
+-
+-        if (!parsesAsFont(staging)) {
++        if (!UserFontContract.isAcceptableSize(size) || !parsesAsFont(staging)) {
+             staging.delete()
+             return ImportResult.NotAFont
+         }
+ 
+         val target = fontFile(appContext)
+         if (!staging.renameTo(target)) {
+-            // renameTo fails when the target exists on some filesystems, which is the ordinary
+-            // re-import case rather than an error.
+-            target.delete()
+-            if (!staging.renameTo(target)) {
+-                Timber.w("Could not promote the imported font into place")
+-                staging.delete()
+-                return ImportResult.Unreadable
+-            }
++            Timber.w("Could not promote the imported font into place")
++            staging.delete()
++            return ImportResult.Unreadable
+         }
+ 
+         val displayName = readDisplayName(appContext, uri) ?: target.name
+@@ -166,6 +191,7 @@ object UserFontStore {
+      * which is the same behaviour a theme from a newer build gets, and it means re-importing a font
+      * restores every face that was using one instead of requiring each to be set again.
+      */
++    @Synchronized
+     fun clear(context: Context) {
+         val appContext = context.applicationContext
+         fontFile(appContext).delete()
+@@ -190,20 +216,11 @@ object UserFontStore {
+      * holds a font needs to be told to stop using it.
+      */
+     fun publishToWatch(context: Context) {
+-        val appContext = context.applicationContext
+-        val file = fontFile(appContext)
+-        val bytes = if (file.isFile && file.length() in
+-                UserFontContract.MIN_FONT_BYTES.toLong()..UserFontContract.MAX_FONT_BYTES.toLong()) {
+-            try {
+-                file.readBytes()
+-            } catch (e: IOException) {
+-                Timber.w(e, "Could not read the stored font for transmission")
+-                null
+-            }
+-        } else {
+-            null
+-        }
++        publications.trySend(context.applicationContext)
++    }
+ 
++    private suspend fun sendCurrentFont(appContext: Context) {
++        val bytes = readUserFontForPublication(fontFile(appContext))
+         val request = PutDataRequest.create(CommPaths.DATA_USER_FONT).apply {
+             // The fingerprint is the item's payload, so an unchanged font produces a byte-identical
+             // DataItem that the Data Layer drops rather than re-delivering - which is what makes
+@@ -212,10 +229,7 @@ object UserFontStore {
+             bytes?.let { putAsset(CommPaths.ASSET_USER_FONT, Asset.createFromBytes(it)) }
+             setUrgent()
+         }
+-        Wearable.getDataClient(appContext).putDataItem(request)
+-                .addOnFailureListener { error ->
+-                    Timber.w(error, "Could not send the imported font to the watch")
+-                }
++        Wearable.getDataClient(appContext).putDataItem(request).await()
+     }
+ 
+     /**
+diff --git a/mobile/src/main/java/com/svartifoss/snfell/whatsnew/WhatsNewActivity.kt b/mobile/src/main/java/com/svartifoss/snfell/whatsnew/WhatsNewActivity.kt
+index 80f3e8b5..9dc21361 100644
+--- a/mobile/src/main/java/com/svartifoss/snfell/whatsnew/WhatsNewActivity.kt
++++ b/mobile/src/main/java/com/svartifoss/snfell/whatsnew/WhatsNewActivity.kt
+@@ -11,17 +11,16 @@ import android.widget.LinearLayout
+ import android.widget.TextView
+ import androidx.core.content.ContextCompat
+ import androidx.lifecycle.lifecycleScope
+-import com.google.android.gms.wearable.Wearable
+ import com.google.android.material.button.MaterialButton
+ import com.svartifoss.snfell.BuildConfig
+ import com.svartifoss.snfell.R
+ import com.svartifoss.snfell.common.AdaptiveTextContrast
+-import com.svartifoss.snfell.common.CommPaths
+-import com.svartifoss.snfell.proto.WatchInfo
++import com.svartifoss.snfell.config.reportedWatchVersion
+ import com.svartifoss.snfell.view.LyraAccent
+ import com.svartifoss.snfell.view.LyraActivity
++import kotlinx.coroutines.currentCoroutineContext
++import kotlinx.coroutines.ensureActive
+ import kotlinx.coroutines.launch
+-import kotlinx.coroutines.tasks.await
+ import timber.log.Timber
+ 
+ /**
+@@ -102,17 +101,9 @@ class WhatsNewActivity : LyraActivity() {
+     private fun loadWatchVersion() {
+         lifecycleScope.launch {
+             val version = try {
+-                val dataItems = Wearable.getDataClient(this@WhatsNewActivity).dataItems.await()
+-                try {
+-                    dataItems
+-                            .firstOrNull { it.uri.path == CommPaths.DATA_WATCH_INFO }
+-                            ?.let { WatchInfo.parseFrom(it.data) }
+-                            ?.takeIf { it.hasAppVersionName() }
+-                            ?.appVersionName
+-                } finally {
+-                    dataItems.release()
+-                }
++                reportedWatchVersion(this@WhatsNewActivity)
+             } catch (e: Exception) {
++                currentCoroutineContext().ensureActive()
+                 // No throwable on purpose: a phone with no watch paired is the ordinary case, and
+                 // Crashlytics should not be fed by it.
+                 Timber.i("Could not read the watch version: %s", e.message)
+diff --git a/wear/src/main/java/com/svartifoss/snfell/watch/communication/CatalogFontReceiver.kt b/wear/src/main/java/com/svartifoss/snfell/watch/communication/CatalogFontReceiver.kt
+index 44fce8c7..d65d1ce0 100644
+--- a/wear/src/main/java/com/svartifoss/snfell/watch/communication/CatalogFontReceiver.kt
++++ b/wear/src/main/java/com/svartifoss/snfell/watch/communication/CatalogFontReceiver.kt
+@@ -17,16 +17,29 @@ import com.svartifoss.snfell.common.FaceScopedPreferences
+ import com.svartifoss.snfell.common.ThemeAppearance
+ import com.svartifoss.snfell.watch.config.PreferencesBus
+ import com.svartifoss.snfell.watch.theme.FetchedFonts
+-import kotlinx.coroutines.CancellationException
+ import kotlinx.coroutines.CoroutineScope
+ import kotlinx.coroutines.Dispatchers
+ import kotlinx.coroutines.SupervisorJob
++import kotlinx.coroutines.channels.Channel
++import kotlinx.coroutines.currentCoroutineContext
++import kotlinx.coroutines.ensureActive
+ import kotlinx.coroutines.launch
+ import kotlinx.coroutines.sync.Mutex
+ import kotlinx.coroutines.sync.withLock
+ import kotlinx.coroutines.tasks.await
+ import timber.log.Timber
+ 
++/** A stored item and a live notification can describe the same revision of a font. */
++internal class CatalogFontTransfers(private val holds: (String) -> Boolean) {
++    private val lock = Mutex()
++
++    suspend fun receive(key: String, download: suspend () -> Unit) {
++        lock.withLock {
++            if (!holds(key)) download()
++        }
++    }
++}
++
+ /** Receives the font families this watch asked for (see [CatalogFontContract]). */
+ class CatalogFontReceiver : WearableListenerService() {
+ 
+@@ -43,41 +56,50 @@ class CatalogFontReceiver : WearableListenerService() {
+ 
+         /** Outlives the service, which is gone long before a font has crossed. */
+         private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+-        private val lock = Mutex()
++        private val transfers = CatalogFontTransfers(FetchedFonts::holds)
+         private val asked = HashMap<String, Long>()
++        private val requests = Channel<Context>(Channel.CONFLATED)
+ 
+-        /**
+-         * Asks the phone for the families the settings name and this watch does not have. Cheap when
+-         * there is none, so it runs whenever the settings change and whenever a screen opens - the
+-         * second for a phone that was out of reach the first time.
+-         */
+-        fun fetchMissing(context: Context) {
+-            val app = context.applicationContext
++        init {
++            // Always re-read the current settings. A burst while a download runs needs one recheck.
+             scope.launch {
+-                lock.withLock {
++                for (app in requests) {
+                     try {
+-                        if (missing().isEmpty()) return@withLock
+-                        readStored(app)
+-                        val now = SystemClock.elapsedRealtime()
+-                        val ask = missing()
+-                                .filter { key -> asked[key]?.let { now - it > ASK_AGAIN_MS } ?: true }
+-                                .take(CatalogFontContract.MAX_PER_REQUEST)
+-                        if (ask.isEmpty()) return@withLock
+-                        Wearable.getMessageClient(app).sendMessageToNearestClient(
+-                                Wearable.getNodeClient(app),
+-                                CommPaths.MESSAGE_REQUEST_CATALOG_FONTS,
+-                                CatalogFontContract.encodeRequest(ask))
+-                        ask.forEach { asked[it] = now }
+-                        Timber.i("Asked the phone for the fonts %s", ask)
+-                    } catch (e: CancellationException) {
+-                        throw e
++                        requestMissing(app)
+                     } catch (e: Exception) {
++                        currentCoroutineContext().ensureActive()
+                         Timber.i("Could not ask the phone for fonts: %s", e.message)
+                     }
+                 }
+             }
+         }
+ 
++        /**
++         * Asks the phone for the families the settings name and this watch does not have. Cheap when
++         * there is none, so it runs whenever the settings change and whenever a screen opens - the
++         * second for a phone that was out of reach the first time.
++         */
++        fun fetchMissing(context: Context) {
++            requests.trySend(context.applicationContext)
++        }
++
++        private suspend fun requestMissing(app: Context) {
++            val needed = missing()
++            if (needed.isEmpty()) return
++            readStored(app, needed.toSet())
++            val now = SystemClock.elapsedRealtime()
++            val ask = missing()
++                    .filter { key -> asked[key]?.let { now - it > ASK_AGAIN_MS } ?: true }
++                    .take(CatalogFontContract.MAX_PER_REQUEST)
++            if (ask.isEmpty()) return
++            Wearable.getMessageClient(app).sendMessageToNearestClient(
++                    Wearable.getNodeClient(app),
++                    CommPaths.MESSAGE_REQUEST_CATALOG_FONTS,
++                    CatalogFontContract.encodeRequest(ask))
++            ask.forEach { asked[it] = now }
++            Timber.i("Asked the phone for the fonts %s", ask)
++        }
++
+         private fun wanted(): List<String> {
+             val preferences = PreferencesBus.value ?: return emptyList()
+             return CatalogFontContract.wanted(preferences.all,
+@@ -87,13 +109,12 @@ class CatalogFontReceiver : WearableListenerService() {
+         private fun missing(): List<String> = wanted().filterNot(FetchedFonts::holds)
+ 
+         /** An item that arrived while its file could not be read, or before this app was reinstalled. */
+-        private suspend fun readStored(context: Context) {
+-            val needed = missing()
++        private suspend fun readStored(context: Context, needed: Set<String>) {
+             val items = Wearable.getDataClient(context).getDataItems(
+                     Uri.parse("wear://*${CommPaths.DATA_CATALOG_FONT_PREFIX}"),
+                     DataClient.FILTER_PREFIX).await()
+             val stored = try {
+-                items.mapNotNull(::fontIn).filter { (key, _) -> key in needed }
++                items.mapNotNull { fontIn(it, needed) }
+             } finally {
+                 items.release()
+             }
+@@ -101,25 +122,25 @@ class CatalogFontReceiver : WearableListenerService() {
+         }
+ 
+         /** Frozen, because the buffer it comes from is closed before the file is read. */
+-        private fun fontIn(item: DataItem): Pair<String, DataItemAsset>? {
++        private fun fontIn(item: DataItem, needed: Set<String>? = null): Pair<String, DataItemAsset>? {
+             val key = CatalogFontContract.keyFrom(item.uri.path) ?: return null
++            if (needed != null && key !in needed) return null
+             return item.freeze().assets[CommPaths.ASSET_CATALOG_FONT]?.let { key to it }
+         }
+ 
+         private suspend fun receive(context: Context, key: String, asset: DataItemAsset) {
+-            val bytes = try {
+-                Wearable.getDataClient(context).getFdForAsset(asset).await().inputStream
+-                        ?.use { it.readBytes() } ?: return
+-            } catch (e: CancellationException) {
+-                throw e
+-            } catch (e: Exception) {
+-                Timber.i("Could not read the font %s: %s", key, e.message)
+-                return
+-            }
+-            if (FetchedFonts.store(key, bytes, wanted().toSet())) {
++            transfers.receive(key) {
++                val stored = try {
++                    Wearable.getDataClient(context).getFdForAsset(asset).await().inputStream
++                            ?.use { input -> FetchedFonts.store(key, input) { wanted().toSet() } } ?: false
++                } catch (e: Exception) {
++                    currentCoroutineContext().ensureActive()
++                    Timber.i("Could not read the font %s: %s", key, e.message)
++                    false
++                }
+                 // The View layouts resolve their fonts when the settings are announced, and any
+                 // family still missing is asked for by the same signal.
+-                PreferencesBus.value?.let { PreferencesBus.postValue(it) }
++                if (stored) PreferencesBus.value?.let { PreferencesBus.postValue(it) }
+             }
+         }
+     }
+diff --git a/wear/src/main/java/com/svartifoss/snfell/watch/communication/UserFontListenerService.kt b/wear/src/main/java/com/svartifoss/snfell/watch/communication/UserFontListenerService.kt
+index 2e6cece4..16df34b5 100644
+--- a/wear/src/main/java/com/svartifoss/snfell/watch/communication/UserFontListenerService.kt
++++ b/wear/src/main/java/com/svartifoss/snfell/watch/communication/UserFontListenerService.kt
+@@ -37,7 +37,9 @@ class UserFontListenerService : WearableListenerService() {
+      * moment the transfer got going. The same reasoning `MusicService.SHUTDOWN_SCOPE` records for
+      * its shutdown notification.
+      */
+-    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
++    companion object {
++        private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
++    }
+ 
+     override fun onDataChanged(dataEvents: DataEventBuffer) {
+         super.onDataChanged(dataEvents)
+@@ -49,12 +51,13 @@ class UserFontListenerService : WearableListenerService() {
+                 ?.freeze()
+                 ?: return
+ 
++        val version = UserFont.nextUpdate()
+         val fingerprint = item.data?.toString(Charsets.UTF_8).orEmpty()
+         val asset = item.assets[CommPaths.ASSET_USER_FONT]
+         if (asset == null) {
+             // No asset on the item means the user cleared their font, which is a real instruction
+             // and not an empty delivery - a watch already rendering with it has to stop.
+-            if (UserFont.clear(this)) {
++            if (UserFont.clear(this, version)) {
+                 Timber.d("The phone cleared its imported font")
+                 republish()
+             }
+@@ -64,14 +67,14 @@ class UserFontListenerService : WearableListenerService() {
+ 
+         val context = applicationContext
+         scope.launch {
+-            val bytes = try {
++            val stored = try {
+                 Wearable.getDataClient(context).getFdForAsset(asset).await().inputStream
+-                        .use { it.readBytes() }
++                        ?.use { UserFont.store(context, it, fingerprint, version) } ?: false
+             } catch (e: Exception) {
+                 Timber.w(e, "Could not read the imported font from the phone")
+                 return@launch
+             }
+-            if (UserFont.store(context, bytes, fingerprint)) republish()
++            if (stored) republish()
+         }
+     }
+ 
+diff --git a/wear/src/main/java/com/svartifoss/snfell/watch/communication/WatchInfoSender.kt b/wear/src/main/java/com/svartifoss/snfell/watch/communication/WatchInfoSender.kt
+index 010f8433..235154d1 100644
+--- a/wear/src/main/java/com/svartifoss/snfell/watch/communication/WatchInfoSender.kt
++++ b/wear/src/main/java/com/svartifoss/snfell/watch/communication/WatchInfoSender.kt
+@@ -3,25 +3,51 @@ package com.svartifoss.snfell.watch.communication
+ import android.content.Context
+ import android.graphics.Point
+ import android.os.Build
+-import androidx.wear.input.WearableButtons
+ import android.view.KeyEvent
+ import android.view.WindowManager
++import androidx.wear.input.WearableButtons
+ import com.google.android.gms.wearable.Asset
+ import com.google.android.gms.wearable.PutDataRequest
+ import com.google.android.gms.wearable.Wearable
+ import com.google.android.wearable.input.WearableInputDevice
++import com.matejdro.wearutils.miscutils.BitmapUtils
+ import com.svartifoss.snfell.BuildConfig
+ import com.svartifoss.snfell.R
+ import com.svartifoss.snfell.common.CommPaths
+ import com.svartifoss.snfell.common.buttonconfig.SpecialButtonCodes
+-import com.svartifoss.snfell.watch.input.PinchInputs
+ import com.svartifoss.snfell.proto.WatchInfo
++import com.svartifoss.snfell.watch.input.PinchInputs
+ import com.svartifoss.snfell.watch.util.WatchLanguage
+-import com.matejdro.wearutils.miscutils.BitmapUtils
++import kotlinx.coroutines.Dispatchers
++import kotlinx.coroutines.NonCancellable
++import kotlinx.coroutines.currentCoroutineContext
++import kotlinx.coroutines.ensureActive
++import kotlinx.coroutines.sync.Mutex
++import kotlinx.coroutines.sync.withLock
+ import kotlinx.coroutines.tasks.await
++import kotlinx.coroutines.withContext
++import timber.log.Timber
++
++/** The player and the gesture service both update the same DataItem. */
++internal class WatchInfoDelivery {
++    private val lock = Mutex()
++
++    suspend fun <T> send(prepare: suspend () -> T, put: suspend (T) -> Unit) {
++        lock.withLock {
++            val request = prepare()
++            currentCoroutineContext().ensureActive()
++            // Cancelling await cannot retract a submitted put. Keep its place until it finishes.
++            withContext(NonCancellable) { put(request) }
++        }
++    }
++}
+ 
+ class WatchInfoSender(private val context: Context, private val urgent: Boolean) {
+-    suspend fun sendWatchInfoToPhone() {
++    suspend fun sendWatchInfoToPhone() = delivery.send(::buildRequest) { request ->
++        Wearable.getDataClient(context).putDataItem(request).await()
++    }
++
++    private suspend fun buildRequest(): PutDataRequest {
+         val builder = WatchInfo.newBuilder()
+ 
+         val putDataRequest = PutDataRequest.create(CommPaths.DATA_WATCH_INFO)
+@@ -58,33 +84,16 @@ class WatchInfoSender(private val context: Context, private val urgent: Boolean)
+             // otherwise a Portuguese phone lists its watch buttons in English. Kept separate from
+             // `context` above, which is read for display metrics rather than for resources.
+             val strings = WatchLanguage.localized(context)
+-            // Button count includes non-customizable primary button. Subtract one.
+             val buttons = getAvailableButtonsOnWatch(context)
+                     .map { buttonCode ->
+-                        val imageBytes: ByteArray?
+-                        var supportsLongPress = true
+-
+-                        when (buttonCode) {
+-                            in KeyEvent.KEYCODE_STEM_1..KeyEvent.KEYCODE_STEM_3 -> {
+-                                val buttonImage = WearableButtons.getButtonIcon(context, buttonCode)
+-                                imageBytes = BitmapUtils.serialize(BitmapUtils.getBitmap(buttonImage))
+-                            }
+-                            KeyEvent.KEYCODE_BACK -> {
+-                                imageBytes = null
+-                                supportsLongPress = false
+-                            }
+-                            SpecialButtonCodes.TURN_ROTARY_CW -> {
+-                                imageBytes = null
+-                                supportsLongPress = false
+-                            }
+-                            SpecialButtonCodes.TURN_ROTARY_CCW -> {
+-                                imageBytes = null
+-                                supportsLongPress = false
+-                            }
+-                            else -> imageBytes = null
++                        val supportsLongPress = when (buttonCode) {
++                            KeyEvent.KEYCODE_BACK,
++                            SpecialButtonCodes.TURN_ROTARY_CW,
++                            SpecialButtonCodes.TURN_ROTARY_CCW -> false
++                            else -> true
+                         }
+ 
+-                        if (imageBytes != null) {
++                        buttonIcon(buttonCode)?.let { imageBytes ->
+                             putDataRequest.putAsset(
+                                     CommPaths.ASSET_WATCH_INFO_BUTTON_PREFIX + "/" + buttonCode,
+                                     Asset.createFromBytes(imageBytes)
+@@ -107,12 +116,25 @@ class WatchInfoSender(private val context: Context, private val urgent: Boolean)
+         }
+ 
+         putDataRequest.data = builder.build().toByteArray()
+-        val client = Wearable.getDataClient(context)
++        return putDataRequest
++    }
+ 
+-        client.putDataItem(putDataRequest).await()
++    private suspend fun buttonIcon(code: Int): ByteArray? {
++        if (code !in KeyEvent.KEYCODE_STEM_1..KeyEvent.KEYCODE_STEM_3) return null
++        return withContext(Dispatchers.Default) {
++            try {
++                val image = WearableButtons.getButtonIcon(context, code)
++                BitmapUtils.serialize(BitmapUtils.getBitmap(image))
++            } catch (e: RuntimeException) {
++                Timber.w(e, "Could not render watch button %d", code)
++                null
++            }
++        }
+     }
+ 
+     companion object {
++        private val delivery = WatchInfoDelivery()
++
+         /** The name of a button on the case, in the language of [context]. */
+         fun getButtonLabel(context: Context, buttonCode: Int): String = when (buttonCode) {
+             in KeyEvent.KEYCODE_STEM_1..KeyEvent.KEYCODE_STEM_3 ->
+diff --git a/wear/src/main/java/com/svartifoss/snfell/watch/theme/FetchedFonts.kt b/wear/src/main/java/com/svartifoss/snfell/watch/theme/FetchedFonts.kt
+index ea22f2f4..5117d4a1 100644
+--- a/wear/src/main/java/com/svartifoss/snfell/watch/theme/FetchedFonts.kt
++++ b/wear/src/main/java/com/svartifoss/snfell/watch/theme/FetchedFonts.kt
+@@ -9,8 +9,10 @@ import androidx.compose.ui.text.font.Font
+ import androidx.compose.ui.text.font.FontFamily
+ import androidx.compose.ui.text.font.FontWeight
+ import com.svartifoss.snfell.common.CatalogFontContract
++import com.svartifoss.snfell.common.copyFontTo
+ import java.io.File
+ import java.io.IOException
++import java.io.InputStream
+ import java.util.concurrent.ConcurrentHashMap
+ import timber.log.Timber
+ 
+@@ -47,13 +49,13 @@ object FetchedFonts {
+ 
+     /** Keeps a family that arrived. False when it is not a font this watch can read. */
+     @Synchronized
+-    fun store(key: String, bytes: ByteArray, inUse: Set<String>): Boolean {
++    fun store(key: String, input: InputStream, inUse: () -> Set<String>): Boolean {
+         val folder = directory ?: return false
+-        if (!CatalogFontContract.isAcceptableSize(bytes.size)) return false
+         val incoming = File(folder, "$key.part")
+         try {
+             folder.mkdirs()
+-            incoming.writeBytes(bytes)
++            val size = incoming.outputStream().use { input.copyFontTo(it, CatalogFontContract.MAX_FONT_BYTES) }
++            if (!CatalogFontContract.isAcceptableSize(size.toInt())) return false
+             // Read before it takes its name, so a file under that name is always a font. Platform
+             // versions differ in how they say no: an exception, or the default typeface.
+             val typeface = Typeface.createFromFile(incoming)
+@@ -71,14 +73,15 @@ object FetchedFonts {
+         families.remove(key)
+         typefaces.remove(key)
+         arrivals++
+-        prune(folder, inUse + key)
++        prune(folder, inUse, key)
+         return true
+     }
+ 
+-    private fun prune(folder: File, inUse: Set<String>) {
++    private fun prune(folder: File, inUse: () -> Set<String>, arrived: String) {
+         val kept = folder.listFiles().orEmpty()
+         if (kept.size <= MAX_KEPT) return
+-        kept.filter { it.nameWithoutExtension !in inUse }.forEach {
++        val keep = inUse() + arrived
++        kept.filter { it.nameWithoutExtension !in keep }.forEach {
+             it.delete()
+             families.remove(it.nameWithoutExtension)
+             typefaces.remove(it.nameWithoutExtension)
+diff --git a/wear/src/main/java/com/svartifoss/snfell/watch/theme/UserFont.kt b/wear/src/main/java/com/svartifoss/snfell/watch/theme/UserFont.kt
+index 8811cdff..0471e497 100644
+--- a/wear/src/main/java/com/svartifoss/snfell/watch/theme/UserFont.kt
++++ b/wear/src/main/java/com/svartifoss/snfell/watch/theme/UserFont.kt
+@@ -4,10 +4,10 @@ import android.content.Context
+ import android.graphics.Typeface
+ import androidx.compose.ui.text.font.Font
+ import androidx.compose.ui.text.font.FontFamily
+-import com.svartifoss.snfell.common.UserFontContract
+ import timber.log.Timber
+ import java.io.File
+ import java.io.IOException
++import java.io.InputStream
+ 
+ /**
+  * The watch's copy of the typeface the user imported on their phone.
+@@ -34,6 +34,7 @@ object UserFont {
+ 
+     private const val FONT_DIRECTORY = "userFont"
+     private const val FONT_FILE = "user_font.ttf"
++    private val updates = UserFontUpdates()
+ 
+     /** Set once from `WearMusicCenter.onCreate`, so the context-free resolvers can reach storage. */
+     @Volatile
+@@ -48,7 +49,8 @@ object UserFont {
+     private var cachedTypefaceKey: String? = null
+     private var cachedFamilyKey: String? = null
+ 
+-    /** The fingerprint of the file currently on disk, as last written or last read. */
++    /** The fingerprint of the file installed by this process. */
++    @Volatile
+     private var storedFingerprint: String? = null
+ 
+     fun initialize(context: Context) {
+@@ -71,29 +73,15 @@ object UserFont {
+     fun holds(fingerprint: String): Boolean =
+             fingerprint.isNotEmpty() && storedFingerprint == fingerprint && isAvailable()
+ 
+-    /**
+-     * Stores newly received font [bytes] and drops the cached typeface built from the previous one.
+-     *
+-     * Returns true when the font changed, which the caller uses to decide whether anything on
+-     * screen needs redrawing - a redundant redelivery must not restyle a face mid-track.
+-     */
+-    fun store(context: Context, bytes: ByteArray, fingerprint: String): Boolean {
+-        if (!UserFontContract.isAcceptableSize(bytes.size.toLong())) {
+-            Timber.w("Received user font is %d bytes, outside the accepted range", bytes.size)
+-            return false
+-        }
+-        val file = fontFile(context)
+-        val directory = file.parentFile
+-        if (directory != null && !directory.isDirectory && !directory.mkdirs()) {
+-            Timber.w("Could not create the user font directory on the watch")
+-            return false
+-        }
++    /** Even a return to the font already on disk supersedes an in-flight replacement. */
++    fun nextUpdate(): Long = updates.next()
++
++    fun store(context: Context, input: InputStream, fingerprint: String, version: Long): Boolean {
+         return try {
+-            file.writeBytes(bytes)
+-            storedFingerprint = fingerprint
+-            invalidateCaches()
+-            Timber.d("Stored a user font of %d bytes", bytes.size)
+-            true
++            updates.store(version, input, fontFile(context)) {
++                storedFingerprint = fingerprint
++                invalidateCaches()
++            }
+         } catch (e: IOException) {
+             Timber.w(e, "Could not store the received user font")
+             false
+@@ -101,13 +89,12 @@ object UserFont {
+     }
+ 
+     /** Removes the font, after the phone reports that the user cleared theirs. */
+-    fun clear(context: Context): Boolean {
++    fun clear(context: Context, version: Long): Boolean = updates.commit(version) {
+         val file = fontFile(context)
+-        val existed = file.isFile
+-        file.delete()
++        val removed = file.delete()
+         storedFingerprint = null
+         invalidateCaches()
+-        return existed
++        removed
+     }
+ 
+     private fun invalidateCaches() {
+diff --git a/common/src/main/java/com/svartifoss/snfell/common/FontTransfer.kt b/common/src/main/java/com/svartifoss/snfell/common/FontTransfer.kt
+new file mode 100644
+index 00000000..d74a64d9
+--- /dev/null
++++ b/common/src/main/java/com/svartifoss/snfell/common/FontTransfer.kt
+@@ -0,0 +1,24 @@
++package com.svartifoss.snfell.common
++
++import java.io.InputStream
++import java.io.OutputStream
++
++/**
++ * Stream a font to a staging file with a fixed memory budget. Discard the file if the returned
++ * size exceeds [maxBytes]. Only the phone's picker needs to count the rest for its error message.
++ */
++fun InputStream.copyFontTo(output: OutputStream, maxBytes: Int, countOversize: Boolean = false): Long {
++    val buffer = ByteArray(DEFAULT_BUFFER_SIZE)
++    var size = 0L
++    while (true) {
++        val length = if (countOversize) buffer.size else minOf(buffer.size.toLong(), maxBytes - size + 1).toInt()
++        val count = read(buffer, 0, length)
++        if (count < 0) return size
++        size += count
++        if (size <= maxBytes) {
++            output.write(buffer, 0, count)
++        } else if (!countOversize) {
++            return size
++        }
++    }
++}
+diff --git a/common/src/test/java/com/svartifoss/snfell/common/FontTransferTest.kt b/common/src/test/java/com/svartifoss/snfell/common/FontTransferTest.kt
+new file mode 100644
+index 00000000..5644b7f6
+--- /dev/null
++++ b/common/src/test/java/com/svartifoss/snfell/common/FontTransferTest.kt
+@@ -0,0 +1,39 @@
++package com.svartifoss.snfell.common
++
++import java.io.ByteArrayInputStream
++import java.io.ByteArrayOutputStream
++import org.junit.Assert.assertArrayEquals
++import org.junit.Assert.assertEquals
++import org.junit.Assert.assertTrue
++import org.junit.Test
++
++class FontTransferTest {
++    @Test
++    fun exactLimitIsAcceptedEvenForShortReadsAndMisleadingAvailableCounts() {
++        val data = ByteArray(17_000) { it.toByte() }
++        val input = object : ByteArrayInputStream(data) {
++            override fun available(): Int = Int.MAX_VALUE
++            override fun read(bytes: ByteArray, off: Int, len: Int) = super.read(bytes, off, minOf(len, 23))
++        }
++        val staged = ByteArrayOutputStream()
++        assertEquals(data.size.toLong(), input.copyFontTo(staged, data.size))
++        assertArrayEquals(data, staged.toByteArray())
++    }
++
++    @Test
++    fun theWatchStopsAtTheFirstByteOverBudget() {
++        val input = ByteArray(25_000).inputStream()
++        val staged = ByteArrayOutputStream()
++        assertEquals(10_001L, input.copyFontTo(staged, 10_000))
++        assertEquals(14_999, input.available())
++        assertTrue(staged.size() <= 10_000)
++    }
++
++    @Test
++    fun thePhoneCountsAnOversizedFileWithoutKeepingTheExcess() {
++        val input = ByteArray(60_000).inputStream()
++        val staged = ByteArrayOutputStream()
++        assertEquals(60_000L, input.copyFontTo(staged, 10_000, countOversize = true))
++        assertTrue(staged.size() <= 10_000)
++    }
++}
+diff --git a/mobile/src/main/java/com/svartifoss/snfell/config/WatchReports.kt b/mobile/src/main/java/com/svartifoss/snfell/config/WatchReports.kt
+new file mode 100644
+index 00000000..6b129cd2
+--- /dev/null
++++ b/mobile/src/main/java/com/svartifoss/snfell/config/WatchReports.kt
+@@ -0,0 +1,86 @@
++package com.svartifoss.snfell.config
++
++import android.content.Context
++import android.net.Uri
++import com.google.android.gms.common.api.ApiException
++import com.google.android.gms.wearable.DataClient
++import com.google.android.gms.wearable.DataItem
++import com.google.android.gms.wearable.Wearable
++import com.google.protobuf.InvalidProtocolBufferException
++import com.svartifoss.snfell.common.CommPaths
++import com.svartifoss.snfell.proto.WatchInfo
++import kotlinx.coroutines.Dispatchers
++import kotlinx.coroutines.asExecutor
++import kotlinx.coroutines.currentCoroutineContext
++import kotlinx.coroutines.ensureActive
++import kotlinx.coroutines.tasks.await
++
++/** Keep the source with the parsed report so only the selected watch's assets are opened. */
++internal data class WatchReport<T>(val info: WatchInfo, val source: T)
++
++internal fun <T> newestWatchReport(items: Iterable<T>, bytes: (T) -> ByteArray?): WatchReport<T>? {
++    var latest: WatchReport<T>? = null
++    for (item in items) {
++        val data = bytes(item) ?: continue
++        val info = try {
++            WatchInfo.parseFrom(data)
++        } catch (_: InvalidProtocolBufferException) {
++            // A damaged report must not hide a valid one from another paired watch.
++            continue
++        }
++        if (latest == null || info.time >= latest.info.time) latest = WatchReport(info, item)
++    }
++    return latest
++}
++
++internal suspend fun DataClient.latestWatchReport(): WatchReport<DataItem>? {
++    val uri = Uri.parse("wear://*${CommPaths.DATA_WATCH_INFO}")
++    // The Play services task can outlive the observer. Close its buffer even if await is cancelled.
++    return getDataItems(uri, DataClient.FILTER_LITERAL).continueWith(Dispatchers.Default.asExecutor()) { task ->
++        val items = task.getResult(ApiException::class.java)
++        try {
++            newestWatchReport(items) { it.data }?.let { it.copy(source = it.source.freeze()) }
++        } finally {
++            items.release()
++        }
++    }.await()
++}
++
++internal suspend fun reportedWatchVersion(context: Context): String? =
++        Wearable.getDataClient(context).latestWatchReport()?.info
++                ?.takeIf { it.hasAppVersionName() }?.appVersionName
++
++/** The same asset id always names the same bitmap. Retain only the current report's icons. */
++internal class WatchButtonIcons<T : Any> {
++    private var cached = emptyMap<String, T>()
++
++    suspend fun update(
++            assets: Map<Int, String?>,
++            read: suspend (Int) -> T?,
++            publish: (Map<Int, T>) -> Unit
++    ) {
++        currentCoroutineContext().ensureActive()
++        val icons = mutableMapOf<Int, T>()
++        val next = mutableMapOf<String, T>()
++        for ((code, id) in assets) {
++            if (id.isNullOrEmpty()) continue
++            val icon = cached[id] ?: continue
++            icons[code] = icon
++            next[id] = icon
++        }
++        cached = next
++        // Presence and capabilities are usable before any new icon has crossed the link.
++        publish(icons.toMap())
++        val ready = icons.size
++        for ((code, id) in assets) {
++            if (code in icons) continue
++            currentCoroutineContext().ensureActive()
++            val icon = next[id] ?: read(code)
++            currentCoroutineContext().ensureActive()
++            if (icon == null) continue
++            icons[code] = icon
++            if (!id.isNullOrEmpty()) next[id] = icon
++        }
++        if (icons.size > ready) publish(icons)
++    }
++}
+diff --git a/mobile/src/test/java/com/svartifoss/snfell/config/WatchReportsTest.kt b/mobile/src/test/java/com/svartifoss/snfell/config/WatchReportsTest.kt
+new file mode 100644
+index 00000000..e4971352
+--- /dev/null
++++ b/mobile/src/test/java/com/svartifoss/snfell/config/WatchReportsTest.kt
+@@ -0,0 +1,102 @@
++package com.svartifoss.snfell.config
++
++import com.svartifoss.snfell.proto.WatchInfo
++import kotlinx.coroutines.CompletableDeferred
++import kotlinx.coroutines.NonCancellable
++import kotlinx.coroutines.launch
++import kotlinx.coroutines.test.runTest
++import kotlinx.coroutines.withContext
++import org.junit.Assert.assertEquals
++import org.junit.Assert.assertNull
++import org.junit.Test
++
++class WatchReportsTest {
++    private fun report(time: Long, version: String? = null): ByteArray =
++            WatchInfo.newBuilder().setTime(time).setRoundWatch(true).setDisplayDensity(2f)
++                    .setDisplayWidth(400).setDisplayHeight(400)
++                    .apply { if (version != null) appVersionName = version }
++                    .build().toByteArray()
++
++    @Test
++    fun newestValidWatchSuppliesBothVersionAndIconsRegardlessOfBatchOrder() {
++        val items = listOf(report(5, "old"), null, report(8, "current"), byteArrayOf(1), report(6))
++        val latest = newestWatchReport(items.indices.asIterable()) { items[it] }!!
++        assertEquals(2, latest.source)
++        assertEquals("current", latest.info.appVersionName)
++        assertEquals(8L, latest.info.time)
++        assertNull(newestWatchReport(listOf(null, byteArrayOf(1))) { it })
++        assertNull(newestWatchReport(emptyList<ByteArray>()) { it })
++    }
++
++    @Test
++    fun anOlderWatchVersionDoesNotSubstituteForAMissingVersionOnTheCurrentWatch() {
++        val latest = newestWatchReport(listOf(report(4, "old"), report(6))) { it }!!
++        assertEquals(false, latest.info.hasAppVersionName())
++    }
++
++    @Test
++    fun repeatedHardwareReportsReuseThePicturesAndPublishOnceWhenReady() = runTest {
++        val cache = WatchButtonIcons<String>()
++        val reads = mutableListOf<Int>()
++        val frames = mutableListOf<Map<Int, String>>()
++        val assets = mapOf(1 to "a", 2 to "a", 3 to "b")
++        cache.update(assets, {
++            reads += it
++            "icon$it"
++        }, frames::add)
++        val shown = mapOf(1 to "icon1", 2 to "icon1", 3 to "icon3")
++        assertEquals(listOf(emptyMap(), shown), frames)
++        assertEquals(listOf(1, 3), reads)
++        frames.clear()
++        cache.update(assets, { error("read the same icon again") }, frames::add)
++        assertEquals(listOf(shown), frames)
++    }
++
++    @Test
++    fun absentIdentifiersDoNotConflateUnrelatedImages() = runTest {
++        val cache = WatchButtonIcons<String>()
++        val assets = mapOf(1 to null, 2 to "", 3 to null)
++        val reads = mutableListOf<Int>()
++        repeat(2) {
++            cache.update(assets, { code ->
++                reads += code
++                "icon$code"
++            }) {}
++        }
++        assertEquals(listOf(1, 2, 3, 1, 2, 3), reads)
++    }
++
++    @Test
++    fun replacingAButtonNeverShowsThePreviousPictureAndMissingIconsCanRetry() = runTest {
++        val cache = WatchButtonIcons<String>()
++        val frames = mutableListOf<Map<Int, String>>()
++        cache.update(mapOf(1 to "a", 2 to "b"), { "old$it" }) {}
++        cache.update(mapOf(1 to "new", 2 to "b"), { null }, frames::add)
++        assertEquals(listOf(mapOf(2 to "old2")), frames)
++        cache.update(mapOf(1 to "new"), { "new$it" }, frames::add)
++        assertEquals(mapOf(1 to "new1"), frames.last())
++        cache.update(emptyMap(), { error("nothing to load") }, frames::add)
++        assertEquals(emptyMap<Int, String>(), frames.last())
++    }
++
++    @Test
++    fun aLateReadCannotReplaceTheNewWatchOrItsCache() = runTest {
++        val cache = WatchButtonIcons<String>()
++        val frames = mutableListOf<Map<Int, String>>()
++        val started = CompletableDeferred<Unit>()
++        val finish = CompletableDeferred<String>()
++        val slow = launch {
++            cache.update(mapOf(1 to "old"), {
++                started.complete(Unit)
++                withContext(NonCancellable) { finish.await() }
++            }, frames::add)
++        }
++        started.await()
++        slow.cancel()
++        cache.update(mapOf(1 to "new"), { "current" }, frames::add)
++        finish.complete("stale")
++        slow.join()
++        assertEquals(mapOf(1 to "current"), frames.last())
++        cache.update(mapOf(1 to "new"), { error("lost the current cache") }, frames::add)
++    }
++}
+diff --git a/mobile/src/test/java/com/svartifoss/snfell/view/settings/UserFontPublicationTest.kt b/mobile/src/test/java/com/svartifoss/snfell/view/settings/UserFontPublicationTest.kt
+new file mode 100644
+index 00000000..1470ec13
+--- /dev/null
++++ b/mobile/src/test/java/com/svartifoss/snfell/view/settings/UserFontPublicationTest.kt
+@@ -0,0 +1,36 @@
++package com.svartifoss.snfell.view.settings
++
++import com.svartifoss.snfell.common.UserFontContract
++import java.io.File
++import java.io.IOException
++import org.junit.Assert.assertArrayEquals
++import org.junit.Assert.assertNull
++import org.junit.Assert.assertTrue
++import org.junit.Rule
++import org.junit.Test
++import org.junit.rules.TemporaryFolder
++
++class UserFontPublicationTest {
++    @get:Rule val folder = TemporaryFolder()
++
++    @Test
++    fun onlyAMissingFilePublishesAClear() {
++        val font = File(folder.root, "font.ttf")
++        assertNull(readUserFontForPublication(font))
++        val bytes = ByteArray(UserFontContract.MIN_FONT_BYTES) { it.toByte() }
++        font.writeBytes(bytes)
++        assertArrayEquals(bytes, readUserFontForPublication(font))
++        assertTrue(font.delete())
++        assertNull(readUserFontForPublication(font))
++    }
++
++    @Test
++    fun anInvalidFileDoesNotSendARemovalToTheWatch() {
++        val font = folder.newFile("font.ttf")
++        for (size in listOf(0, UserFontContract.MIN_FONT_BYTES - 1, UserFontContract.MAX_FONT_BYTES + 1)) {
++            font.writeBytes(ByteArray(size))
++            val error = runCatching { readUserFontForPublication(font) }.exceptionOrNull()
++            assertTrue(error is IOException)
++        }
++    }
++}
+diff --git a/mobile/src/test/java/com/svartifoss/snfell/view/settings/CatalogFontRequestsTest.kt b/mobile/src/test/java/com/svartifoss/snfell/view/settings/CatalogFontRequestsTest.kt
+new file mode 100644
+index 00000000..efe44e51
+--- /dev/null
++++ b/mobile/src/test/java/com/svartifoss/snfell/view/settings/CatalogFontRequestsTest.kt
+@@ -0,0 +1,25 @@
++package com.svartifoss.snfell.view.settings
++
++import org.junit.Assert.assertFalse
++import org.junit.Assert.assertTrue
++import org.junit.Test
++
++class CatalogFontRequestsTest {
++    @Test
++    fun interleavedCopiesAreAnsweredOncePerWatch() {
++        val requests = CatalogFontRequests()
++        assertTrue(requests.firstDelivery("a", 7))
++        assertTrue(requests.firstDelivery("b", 7))
++        assertFalse(requests.firstDelivery("a", 7))
++        assertTrue(requests.firstDelivery("a", 8))
++        assertFalse(requests.firstDelivery("b", 7))
++    }
++
++    @Test
++    fun oldIdsCanBeReusedAfterTheHistoryFills() {
++        val requests = CatalogFontRequests()
++        repeat(33) { assertTrue(requests.firstDelivery("a", it)) }
++        assertTrue(requests.firstDelivery("a", 0))
++        assertFalse(requests.firstDelivery("a", 32))
++    }
++}
+diff --git a/wear/src/main/java/com/svartifoss/snfell/watch/theme/UserFontUpdates.kt b/wear/src/main/java/com/svartifoss/snfell/watch/theme/UserFontUpdates.kt
+new file mode 100644
+index 00000000..c2242258
+--- /dev/null
++++ b/wear/src/main/java/com/svartifoss/snfell/watch/theme/UserFontUpdates.kt
+@@ -0,0 +1,40 @@
++package com.svartifoss.snfell.watch.theme
++
++import com.svartifoss.snfell.common.UserFontContract
++import com.svartifoss.snfell.common.copyFontTo
++import java.io.File
++import java.io.IOException
++import java.io.InputStream
++
++/** Register each change on arrival, before a slow asset read can reorder imports and clears. */
++internal class UserFontUpdates {
++    @Volatile
++    private var latest = 0L
++
++    @Synchronized
++    fun next(): Long = ++latest
++
++    @Synchronized
++    fun commit(version: Long, change: () -> Boolean): Boolean = version == latest && change()
++
++    fun store(version: Long, input: InputStream, target: File, onStored: () -> Unit): Boolean {
++        if (version != latest) return false
++        val folder = target.parentFile ?: return false
++        if (!folder.isDirectory && !folder.mkdirs() && !folder.isDirectory) {
++            throw IOException("Could not create the imported font directory")
++        }
++        val staged = File.createTempFile("font", ".part", folder)
++        try {
++            val size = staged.outputStream().use { input.copyFontTo(it, UserFontContract.MAX_FONT_BYTES) }
++            if (!UserFontContract.isAcceptableSize(size)) return false
++            // Only the rename and cache change need to exclude a new selection.
++            return commit(version) {
++                if (!staged.renameTo(target)) throw IOException("Could not install the imported font")
++                onStored()
++                true
++            }
++        } finally {
++            staged.delete()
++        }
++    }
++}
+diff --git a/wear/src/test/java/com/svartifoss/snfell/watch/communication/CatalogFontTransfersTest.kt b/wear/src/test/java/com/svartifoss/snfell/watch/communication/CatalogFontTransfersTest.kt
+new file mode 100644
+index 00000000..640c6770
+--- /dev/null
++++ b/wear/src/test/java/com/svartifoss/snfell/watch/communication/CatalogFontTransfersTest.kt
+@@ -0,0 +1,39 @@
++package com.svartifoss.snfell.watch.communication
++
++import kotlinx.coroutines.CompletableDeferred
++import kotlinx.coroutines.CoroutineStart
++import kotlinx.coroutines.launch
++import kotlinx.coroutines.test.runTest
++import org.junit.Assert.assertEquals
++import org.junit.Test
++
++class CatalogFontTransfersTest {
++    @Test
++    fun liveAndStoredCopiesOpenOneAssetForTheSameFamily() = runTest {
++        val held = mutableSetOf<String>()
++        val transfers = CatalogFontTransfers(held::contains)
++        val finish = CompletableDeferred<Unit>()
++        val live = launch(start = CoroutineStart.UNDISPATCHED) {
++            transfers.receive("a") {
++                finish.await()
++                held += "a"
++            }
++        }
++        val stored = launch(start = CoroutineStart.UNDISPATCHED) {
++            transfers.receive("a") { error("opened the same font twice") }
++        }
++        finish.complete(Unit)
++        live.join()
++        stored.join()
++        transfers.receive("b") { held += "b" }
++        assertEquals(setOf("a", "b"), held)
++    }
++
++    @Test
++    fun aMissingFileCanBeReadAgainAfterAnUnsuccessfulDownload() = runTest {
++        val transfers = CatalogFontTransfers { false }
++        var reads = 0
++        repeat(2) { transfers.receive("a") { reads++ } }
++        assertEquals(2, reads)
++    }
++}
+diff --git a/wear/src/test/java/com/svartifoss/snfell/watch/communication/WatchInfoDeliveryTest.kt b/wear/src/test/java/com/svartifoss/snfell/watch/communication/WatchInfoDeliveryTest.kt
+new file mode 100644
+index 00000000..c67644ab
+--- /dev/null
++++ b/wear/src/test/java/com/svartifoss/snfell/watch/communication/WatchInfoDeliveryTest.kt
+@@ -0,0 +1,60 @@
++package com.svartifoss.snfell.watch.communication
++
++import kotlinx.coroutines.CompletableDeferred
++import kotlinx.coroutines.CoroutineStart
++import kotlinx.coroutines.NonCancellable
++import kotlinx.coroutines.launch
++import kotlinx.coroutines.test.runTest
++import kotlinx.coroutines.withContext
++import org.junit.Assert.assertEquals
++import org.junit.Assert.assertTrue
++import org.junit.Test
++
++class WatchInfoDeliveryTest {
++    @Test
++    fun aGestureChangeWaitsForThePlayerReportEvenIfThePlayerClosesDuringItsPut() = runTest {
++        val delivery = WatchInfoDelivery()
++        val sent = mutableListOf<String>()
++        val finish = CompletableDeferred<Unit>()
++        val player = launch(start = CoroutineStart.UNDISPATCHED) {
++            delivery.send({ "player" }) {
++                finish.await()
++                sent += it
++            }
++        }
++        player.cancel()
++        val gesture = launch(start = CoroutineStart.UNDISPATCHED) {
++            delivery.send({ "gesture" }) { sent += it }
++        }
++        assertTrue(sent.isEmpty())
++        finish.complete(Unit)
++        player.join()
++        gesture.join()
++        assertEquals(listOf("player", "gesture"), sent)
++    }
++
++    @Test
++    fun cancellationWhileRenderingAnIconSkipsTheObsoleteReport() = runTest {
++        val delivery = WatchInfoDelivery()
++        val sent = mutableListOf<String>()
++        val rendered = CompletableDeferred<String>()
++        val player = launch(start = CoroutineStart.UNDISPATCHED) {
++            delivery.send({ withContext(NonCancellable) { rendered.await() } }) { sent += it }
++        }
++        player.cancel()
++        rendered.complete("cancelled")
++        player.join()
++        delivery.send({ "current" }) { sent += it }
++        assertEquals(listOf("current"), sent)
++    }
++
++    @Test
++    fun aFailedPutDoesNotBlockTheNextReport() = runTest {
++        val delivery = WatchInfoDelivery()
++        val sent = mutableListOf<String>()
++        val failed = runCatching { delivery.send({ "old" }) { error("put failed") } }
++        assertTrue(failed.isFailure)
++        delivery.send({ "retry" }) { sent += it }
++        assertEquals(listOf("retry"), sent)
++    }
++}
+diff --git a/wear/src/test/java/com/svartifoss/snfell/watch/theme/UserFontUpdatesTest.kt b/wear/src/test/java/com/svartifoss/snfell/watch/theme/UserFontUpdatesTest.kt
+new file mode 100644
+index 00000000..aefd5963
+--- /dev/null
++++ b/wear/src/test/java/com/svartifoss/snfell/watch/theme/UserFontUpdatesTest.kt
+@@ -0,0 +1,60 @@
++package com.svartifoss.snfell.watch.theme
++
++import com.svartifoss.snfell.common.UserFontContract
++import java.io.ByteArrayInputStream
++import java.io.File
++import org.junit.Assert.assertArrayEquals
++import org.junit.Assert.assertEquals
++import org.junit.Assert.assertFalse
++import org.junit.Assert.assertTrue
++import org.junit.Rule
++import org.junit.Test
++import org.junit.rules.TemporaryFolder
++
++class UserFontUpdatesTest {
++    @get:Rule val folder = TemporaryFolder()
++    private val updates = UserFontUpdates()
++    private val old = ByteArray(UserFontContract.MIN_FONT_BYTES) { 1 }
++    private val fresh = ByteArray(UserFontContract.MIN_FONT_BYTES) { 2 }
++
++    @Test
++    fun clearingDuringACopyPreventsTheOldTransferFromRestoringTheFont() {
++        val target = folder.newFile("font.ttf").apply { writeBytes(old) }
++        val pending = updates.next()
++        val input = object : ByteArrayInputStream(fresh) {
++            override fun read(bytes: ByteArray, off: Int, len: Int): Int {
++                if (pos == 0) {
++                    assertArrayEquals(old, target.readBytes())
++                    assertTrue(updates.commit(updates.next()) { target.delete() })
++                }
++                return super.read(bytes, off, len)
++            }
++        }
++        assertFalse(updates.store(pending, input, target) { error("stale cache update") })
++        assertTrue(folder.root.listFiles()!!.isEmpty())
++    }
++
++    @Test
++    fun aSlowPreviousImportCannotOverwriteTheLatestFile() {
++        val target = File(folder.root, "font.ttf")
++        val pending = updates.next()
++        var changes = 0
++        assertTrue(updates.store(updates.next(), fresh.inputStream(), target) { changes++ })
++        assertFalse(updates.store(pending, old.inputStream(), target) { changes++ })
++        assertEquals(1, changes)
++        assertArrayEquals(fresh, target.readBytes())
++        assertEquals(listOf(target), folder.root.listFiles()!!.toList())
++    }
++
++    @Test
++    fun anInvalidSizeLeavesThePreviousFileAndNoPartialCopy() {
++        val target = folder.newFile("font.ttf").apply { writeBytes(old) }
++        for (size in listOf(0, UserFontContract.MIN_FONT_BYTES - 1, UserFontContract.MAX_FONT_BYTES + 1)) {
++            assertFalse(updates.store(updates.next(), ByteArray(size).inputStream(), target) {
++                error("invalid file installed")
++            })
++        }
++        assertArrayEquals(old, target.readBytes())
++        assertEquals(listOf(target), folder.root.listFiles()!!.toList())
++    }
++}

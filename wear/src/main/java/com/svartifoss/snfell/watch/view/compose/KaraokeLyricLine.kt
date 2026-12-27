@@ -1,6 +1,7 @@
 package com.svartifoss.snfell.watch.view.compose
 
 import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.snap
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
@@ -18,6 +19,8 @@ import androidx.compose.ui.unit.dp
 import androidx.wear.compose.material3.Text
 import com.svartifoss.snfell.common.LyricWord
 import com.svartifoss.snfell.common.LyricsParser
+import com.svartifoss.snfell.watch.util.WatchMotion
+import com.svartifoss.snfell.watch.view.DrawnProgress
 
 /** Gap between words, and between wrapped rows. Fixed rather than derived from [TextUnit] font
  *  size - the two call sites only ever differ by a few sp, and a word chip's own side bearings
@@ -77,7 +80,11 @@ fun KaraokeLyricLine(
             }
             val color by animateColorAsState(
                     targetValue = target,
-                    animationSpec = tween(durationMillis = 240),
+                    // The word being sung is aimed again at every sample, so this never rests
+                    // while the line lasts. Battery saver steps with the samples instead.
+                    animationSpec = if (WatchMotion.batterySaver) snap() else {
+                        tween(DrawnProgress.LINE_EASE_MS)
+                    },
                     label = "karaokeWord")
             Text(
                     text = rememberLyricText(word.text),

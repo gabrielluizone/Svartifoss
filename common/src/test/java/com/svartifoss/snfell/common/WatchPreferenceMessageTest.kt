@@ -4,6 +4,9 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import java.io.ByteArrayOutputStream
+import java.io.DataOutputStream
+import java.util.zip.GZIPOutputStream
 
 class WatchPreferenceMessageTest {
 
@@ -47,6 +50,72 @@ class WatchPreferenceMessageTest {
     }
 
     @Test
+    fun unknownLastValueCannotTurnADurableSnapshotIntoAPartialReset() {
+        val bytes = payload(2) {
+            writeUTF("theme")
+            writeByte(5)
+            writeUTF("classic")
+            writeUTF("language")
+            writeByte(99)
+        }
+        assertRejected(bytes)
+    }
+
+    @Test
+    fun countMustCoverTheEntirePayloadAndKeysMustBeUnique() {
+        val entry: DataOutputStream.() -> Unit = {
+            writeUTF("enabled")
+            writeByte(3)
+            writeBoolean(true)
+        }
+        assertRejected(payload(0, entry))
+        assertRejected(payload(2) {
+            entry()
+            entry()
+        })
+        assertRejected(payload(1) {
+            writeUTF("enabled")
+            writeByte(3)
+            writeByte(2)
+        })
+    }
+
+    @Test
+    fun emptyCollectionsRemainValidAndImpossibleSizesAreRejected() {
+        assertEquals(emptyMap<String, Any>(), WatchPreferenceMessage.decode(payload(0) {})!!.values)
+        val values = mapOf("" to false, "apps" to emptySet<String>(), "other" to setOf(""))
+        val encoded = WatchPreferenceMessage.encodeCompressed(1L, values)
+        assertEquals(values, WatchPreferenceMessage.decode(encoded)!!.values)
+        for (count in listOf(-1, Int.MAX_VALUE)) {
+            assertRejected(payload(count) {})
+            assertRejected(payload(1) {
+                writeUTF("apps")
+                writeByte(6)
+                writeInt(count)
+            })
+        }
+    }
+
+    private fun payload(count: Int, entries: DataOutputStream.() -> Unit): ByteArray {
+        val out = ByteArrayOutputStream()
+        DataOutputStream(out).use {
+            it.writeByte(1)
+            it.writeLong(42L)
+            it.writeInt(count)
+            it.entries()
+        }
+        return out.toByteArray()
+    }
+
+    private fun assertRejected(plain: ByteArray) {
+        val compressed = ByteArrayOutputStream()
+        compressed.write(2)
+        GZIPOutputStream(compressed).use { it.write(plain) }
+        assertNull(WatchPreferenceMessage.decode(plain))
+        assertNull(WatchPreferenceMessage.decode(compressed.toByteArray()))
+    }
+
+    @Test
     fun sequenceIsPreservedForOrderingGuard() {
         // The watch compares this to decide whether a message is newer; a later encode must carry
         // a larger sequence for that guard to work.
@@ -80,9 +149,9 @@ class WatchPreferenceMessageTest {
         assertNull(WatchPreferenceMessage.decode(good.copyOf(good.size / 2)))
         assertNull(WatchPreferenceMessage.decode(byteArrayOf(2)))
 
-        val bomb = java.io.ByteArrayOutputStream()
+        val bomb = ByteArrayOutputStream()
         bomb.write(2)
-        java.util.zip.GZIPOutputStream(bomb).use { it.write(ByteArray(4 * 1024 * 1024)) }
+        GZIPOutputStream(bomb).use { it.write(ByteArray(4 * 1024 * 1024)) }
         assertNull(WatchPreferenceMessage.decode(bomb.toByteArray()))
     }
 }

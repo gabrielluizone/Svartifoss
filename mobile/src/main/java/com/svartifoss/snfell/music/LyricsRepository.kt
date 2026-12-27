@@ -1,7 +1,11 @@
 package com.svartifoss.snfell.music
 
-import com.svartifoss.snfell.common.LyricsParser
+import com.svartifoss.snfell.common.LyricsLookupKey
 import com.svartifoss.snfell.common.LyricsStatus
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
 import timber.log.Timber
 
 /** What the phone answers a lyrics request with; maps straight onto `lyrics.proto`. */
@@ -25,36 +29,18 @@ data class LyricsAnswer(
  */
 object LyricsRepository {
 
-    private const val MAX_CACHED = 32
-
-    // accessOrder = true, so eviction drops the least recently *used*, not the oldest inserted.
-    private val cache = object : LinkedHashMap<String, LyricsAnswer>(0, 0.75f, true) {
-        override fun removeEldestEntry(eldest: MutableMap.MutableEntry<String, LyricsAnswer>?) =
-                size > MAX_CACHED
-    }
+    private val cache = LyricsCache()
 
     suspend fun lyricsFor(title: String?, artist: String?, durationMs: Long): LyricsAnswer {
         // LRCLIB matches on both, and a blank one would match some unrelated song rather than
         // nothing at all - the worst outcome available, since it looks like it worked.
         if (title.isNullOrBlank() || artist.isNullOrBlank()) return LyricsAnswer(LyricsStatus.NONE)
 
-        val key = cacheKey(title, artist, durationMs)
-        synchronized(cache) { cache[key] }?.let { return it }
-
-        val answer = resolve(title, artist, durationMs)
-
-        if (answer.status != LyricsStatus.FAILED) {
-            synchronized(cache) { cache[key] = answer }
-        }
-        return answer
+        val key = LyricsLookupKey.fromMillis(title, artist, durationMs)
+        return cache.getOrLoad(key) { resolve(title, artist, key.durationSec) }
     }
 
-    private suspend fun resolve(title: String, artist: String, durationMs: Long): LyricsAnswer {
-        // Song durations are seconds at LRCLIB and milliseconds in MusicState. Converting once,
-        // here, is the point: getting this wrong by 1000x does not fail, it silently matches
-        // nothing and the screen just says the track has no lyrics.
-        val durationSec = durationMs / 1000
-
+    private suspend fun resolve(title: String, artist: String, durationSec: Long): LyricsAnswer {
         val exact = try {
             LyricsFetcher.getExact(title, artist, durationSec)
         } catch (e: LyricsFetcher.LookupFailed) {
@@ -65,11 +51,7 @@ object LyricsRepository {
         // Take the exact answer only when it is genuinely synced *and* parses to something. Plain
         // lyrics from /api/get are not good enough to stop here: another upload of the same song
         // often carries timings, and following along is the whole reason this screen exists.
-        exact?.synced?.let { lrc ->
-            if (LyricsParser.parseSynced(lrc).isNotEmpty()) {
-                return LyricsAnswer(LyricsStatus.SYNCED, lrc = lrc)
-            }
-        }
+        exact?.synced?.let { return LyricsAnswer(LyricsStatus.SYNCED, lrc = it) }
 
         val best = try {
             LyricsFetcher.pickBest(LyricsFetcher.search(title, artist), durationSec)
@@ -81,11 +63,7 @@ object LyricsRepository {
             return LyricsAnswer(LyricsStatus.FAILED)
         }
 
-        best?.synced?.let { lrc ->
-            if (LyricsParser.parseSynced(lrc).isNotEmpty()) {
-                return LyricsAnswer(LyricsStatus.SYNCED, lrc = lrc)
-            }
-        }
+        best?.synced?.let { return LyricsAnswer(LyricsStatus.SYNCED, lrc = it) }
 
         // Fall back through the plain texts in order of trustworthiness: the exact endpoint's own
         // answer first, then the best search candidate's.
@@ -97,6 +75,50 @@ object LyricsRepository {
         return LyricsAnswer(LyricsStatus.NONE)
     }
 
-    private fun cacheKey(title: String, artist: String, durationMs: Long): String =
-            "$title|$artist|${durationMs / 1000}"
+}
+
+/** The Verse face, the lyrics screen and the watch's retry can ask while a lookup is running. */
+internal class LyricsCache(private val capacity: Int = 32) {
+    private val answers = object : LinkedHashMap<LyricsLookupKey, LyricsAnswer>(0, 0.75f, true) {
+        override fun removeEldestEntry(eldest: MutableMap.MutableEntry<LyricsLookupKey, LyricsAnswer>?) =
+                size > capacity
+    }
+    private val pending = mutableMapOf<LyricsLookupKey, CompletableDeferred<LyricsAnswer>>()
+
+    suspend fun getOrLoad(key: LyricsLookupKey, load: suspend () -> LyricsAnswer): LyricsAnswer {
+        while (true) {
+            var owner = false
+            val request = synchronized(answers) {
+                answers[key]?.let { return it }
+                pending.getOrPut(key) {
+                    owner = true
+                    CompletableDeferred()
+                }
+            }
+            if (!owner) {
+                try {
+                    return request.await()
+                } catch (e: CancellationException) {
+                    // A different caller owned the cancelled lookup. A live waiter can take over.
+                    currentCoroutineContext().ensureActive()
+                    continue
+                }
+            }
+
+            // Neither the network call nor resuming other callers holds the cache lock.
+            val answer = try {
+                load()
+            } catch (e: Throwable) {
+                synchronized(answers) { pending.remove(key) }
+                request.completeExceptionally(e)
+                throw e
+            }
+            synchronized(answers) {
+                pending.remove(key)
+                if (answer.status != LyricsStatus.FAILED) answers[key] = answer
+            }
+            request.complete(answer)
+            return answer
+        }
+    }
 }

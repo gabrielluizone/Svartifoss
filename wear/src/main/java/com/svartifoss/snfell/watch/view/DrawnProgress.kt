@@ -1,5 +1,6 @@
 package com.svartifoss.snfell.watch.view
 
+import androidx.compose.animation.core.AnimationSpec
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.snap
@@ -32,9 +33,19 @@ object DrawnProgress {
     /** Duration of the ease between two position ticks - see the class doc. */
     const val EASE_MS = 600
 
-    /** [progress] snapped to the nearest of [STEPS] positions. */
-    fun quantize(progress: Float): Float =
-            (progress.coerceIn(0f, 1f) * STEPS).roundToInt() / STEPS.toFloat()
+    /**
+     * Positions along the bar under the line being sung. It fills in seconds instead of minutes,
+     * so the steps of a ring would redraw it on every frame. At about 155px on the largest watch,
+     * each of these is just under one pixel of it.
+     */
+    const val LINE_STEPS = 160
+
+    /** Duration of its ease. The words that light up one by one take as long. */
+    const val LINE_EASE_MS = 240
+
+    /** [progress] snapped to the nearest of [steps] positions. */
+    fun quantize(progress: Float, steps: Int = STEPS): Float =
+            (progress.coerceIn(0f, 1f) * steps).roundToInt() / steps.toFloat()
 
     /** Whether moving from [drawn] to [next] is large enough to be worth a redraw. */
     fun visiblyMoved(drawn: Float, next: Float): Boolean = quantize(drawn) != quantize(next)
@@ -47,14 +58,32 @@ object DrawnProgress {
  * draw - when the eased value crosses a [DrawnProgress] step, instead of on every animation frame.
  */
 @Composable
-internal fun rememberDrawnProgress(target: Float, label: String): State<Float> {
+internal fun rememberDrawnProgress(target: Float, label: String): State<Float> =
+        rememberSteppedEase(
+                target, DrawnProgress.STEPS,
+                tween(DrawnProgress.EASE_MS, easing = LinearEasing), label)
+
+/** The same for the bar under the line being sung - see [DrawnProgress.LINE_STEPS]. */
+@Composable
+internal fun rememberLineProgress(target: Float, label: String): State<Float> =
+        rememberSteppedEase(
+                target, DrawnProgress.LINE_STEPS, tween(DrawnProgress.LINE_EASE_MS), label)
+
+@Composable
+private fun rememberSteppedEase(
+        target: Float,
+        steps: Int,
+        ease: AnimationSpec<Float>,
+        label: String,
+): State<Float> {
     val eased = animateFloatAsState(
             targetValue = target.coerceIn(0f, 1f),
-            // Battery saver steps with the samples: the ease lasts longer than the gap between
-            // two of them, so it keeps the frame clock running for as long as the music plays.
-            animationSpec = if (WatchMotion.batterySaver) snap() else {
-                tween(DrawnProgress.EASE_MS, easing = LinearEasing)
-            },
+            // Battery saver steps with the samples: the ease lasts about as long as the gap
+            // between two of them, or longer, so it keeps the frame clock running for as long as
+            // the music plays.
+            animationSpec = if (WatchMotion.batterySaver) snap() else ease,
             label = label)
-    return remember(eased) { derivedStateOf { DrawnProgress.quantize(eased.value) } }
+    return remember(eased, steps) {
+        derivedStateOf { DrawnProgress.quantize(eased.value, steps) }
+    }
 }

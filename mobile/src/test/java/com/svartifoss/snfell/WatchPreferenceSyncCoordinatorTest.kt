@@ -65,6 +65,12 @@ class WatchPreferenceSyncCoordinatorTest {
                 estimateWatchPreferenceSnapshotBytes(mapOf("é" to "🎵")))
     }
 
+    @Test
+    fun `sizes are counted as if the text had been encoded`() {
+        listOf("", "wear_title_font@now_playing", "é", "ß, ü", "音楽", "🎵", "a🎵é楽 b", "\u0000\u007F\u0080\u07FF\u0800\uFFFF")
+                .forEach { assertEquals(it, it.toByteArray(Charsets.UTF_8).size, utf8Size(it)) }
+    }
+
     /**
      * The auto-start blacklist is the one [Set] in the exportable registry, and it grows with the
      * number of apps the user picked. Counting it as zero understated exactly the entry a heavy

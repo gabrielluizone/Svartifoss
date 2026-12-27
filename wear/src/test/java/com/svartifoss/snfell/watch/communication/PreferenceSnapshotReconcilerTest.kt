@@ -1,8 +1,11 @@
 package com.svartifoss.snfell.watch.communication
 
+import com.svartifoss.snfell.common.WatchPreferenceMessage
+import com.svartifoss.snfell.common.WatchPreferenceSyncProtocol
 import com.svartifoss.snfell.watch.communication.PreferenceSnapshotReconciler.Result
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertThrows
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -66,12 +69,42 @@ class PreferenceSnapshotReconcilerTest {
     fun restartRetainsCrossTransportOrderingAndPendingRemovals() {
         val original = Watch()
         original.receive(data(1, "custom" to "old"))
+        assertFalse(original.needsStoredSnapshot())
         original.receive(message(3, "theme" to "latest"))
         val restarted = Watch(original.persistedState, original.values)
 
+        assertTrue(restarted.needsStoredSnapshot())
         assertEquals(Result.IGNORED, restarted.receive(data(2, "theme" to "intermediate")))
+        assertTrue(restarted.needsStoredSnapshot())
         assertEquals(Result.CHANGED, restarted.receive(data(3, "theme" to "latest")))
         assertEquals(mapOf("theme" to "latest"), restarted.values)
+        assertFalse(restarted.needsStoredSnapshot())
+    }
+
+    @Test
+    fun firstInstallAndMessageOnlyStartupReadStoredSettingsButLegacyCountersAreIndependent() {
+        assertTrue(shouldReadStoredPreferences(null, Long.MIN_VALUE, false))
+        val watch = Watch()
+        watch.receive(message(1, "theme" to "first").copy(sharedProtocol = false))
+        assertFalse(watch.needsStoredSnapshot())
+        watch.receive(message(2, "theme" to "second"))
+        assertTrue(watch.needsStoredSnapshot())
+        assertEquals(Result.UNCHANGED, watch.receive(data(2, "theme" to "second")))
+        assertFalse(watch.needsStoredSnapshot())
+    }
+
+    @Test
+    fun compactDataRequiresMatchingOuterSequenceHeaderAndMarker() {
+        fun encoded(marker: Long?) = WatchPreferenceMessage.encodeCompressed(0L,
+                mapOf(WatchPreferenceSyncProtocol.SEQUENCE_KEY to marker, "theme" to "latest"))
+
+        val valid = compactPreferenceSnapshot(encoded(0L), 0L)
+        assertTrue(valid.durable && valid.sharedProtocol)
+        assertEquals("latest", valid.values["theme"])
+        assertThrows(IllegalArgumentException::class.java) { compactPreferenceSnapshot(encoded(0L), null) }
+        assertThrows(IllegalArgumentException::class.java) { compactPreferenceSnapshot(encoded(0L), 1L) }
+        assertThrows(IllegalArgumentException::class.java) { compactPreferenceSnapshot(encoded(null), 0L) }
+        assertThrows(IllegalArgumentException::class.java) { compactPreferenceSnapshot(encoded(1L), 0L) }
     }
 
     @Test
@@ -191,6 +224,10 @@ class PreferenceSnapshotReconcilerTest {
         val reconciler = PreferenceSnapshotReconciler(initialState)
         var failNextCommit = false
         var refreshes = 0
+
+        fun needsStoredSnapshot() = with(persistedState) {
+            shouldReadStoredPreferences(sequence, durableSequence, sharedProtocolSeen)
+        }
 
         fun receive(snapshot: ReceivedPreferenceSnapshot): Result {
             val result = reconciler.receive(snapshot, values) { change ->

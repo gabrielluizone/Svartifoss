@@ -1,0 +1,32 @@
+JDK 21 em Linux, 27/12/2026. Antes: commit 653abdfa. Agora: diretório de trabalho com as três rodadas e esta revisão.
+
+Antes
+3850 settings stored, 652 sent, 20 layouts left out, hash -1010660695
+  one snapshot                     1.519 ms of CPU    1,525,624 bytes
+  comparison with the last one     0.042 ms of CPU           32 bytes
+Agora
+3850 settings stored, 652 sent, 20 layouts left out, hash -1010660695
+  one snapshot                     1.598 ms of CPU      922,448 bytes
+  comparison with the last one     0.043 ms of CPU           32 bytes
+Busca de valores antigos na abertura do app, mediana de 9 processos novos para cada versão
+  antes: 27.9 ms de CPU, 1,581,968 bytes, 105 chaves encontradas
+  agora: 16.5 ms de CPU, 406,080 bytes, 105 chaves encontradas
+400000 texts, 119592 with timed lines, 17904 with timed words, 167654 lines, all equal
+
+Barra do verso, com bash tools/claude-review/quadros.sh
+
+Barra do verso a 60 Hz: quadros pedidos e redesenhos por segundo
+Tela de letras, uma leitura a cada 250 ms
+  verso        antes          agora   com economia de bateria
+    2 s   53,0 /  50,5   53,0 /  35,5    7,5 /   4,0
+    3 s   55,3 /  53,0   55,3 /  33,7    7,7 /   4,0
+    4 s   56,3 /  54,0   56,3 /  26,4    7,7 /   4,0
+    6 s   57,7 /  55,5   57,7 /  24,5    7,8 /   4,0
+   10 s   58,6 /  56,5   58,6 /  15,7    7,9 /   4,0
+Layout Verse, uma leitura a cada 500 ms
+  verso        antes          agora   com economia de bateria
+    2 s   33,5 /  29,5   33,5 /  23,1    4,0 /   2,0
+    3 s   33,5 /  29,5   33,5 /  22,2    4,0 /   2,0
+    4 s   33,5 /  29,5   33,5 /  20,6    4,0 /   2,0
+    6 s   33,5 /  29,5   33,5 /  18,6    4,0 /   2,0
+   10 s   33,5 /  29,5   33,5 /  14,3    4,0 /   2,0

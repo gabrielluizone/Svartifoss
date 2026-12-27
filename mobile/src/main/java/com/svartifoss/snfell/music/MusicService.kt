@@ -99,6 +99,7 @@ import com.svartifoss.snfell.di.GlobalConfig
 import com.svartifoss.snfell.di.MusicServiceSubComponent
 import com.svartifoss.snfell.notifications.AppGlyphStore
 import com.svartifoss.snfell.notifications.MediaNotificationActions
+import com.svartifoss.snfell.notifications.NotificationArtwork
 import com.svartifoss.snfell.notifications.NotificationProvider
 import com.svartifoss.snfell.notifications.QuickActionSource
 import com.svartifoss.snfell.notifications.chooseQuickActionSource
@@ -240,6 +241,11 @@ class MusicService : LifecycleService(), MessageClient.OnMessageReceivedListener
 
         /** Smallest side a cover read from a content URI is decoded at - see [loadBitmapFromUri]. */
         private const val URI_ART_MIN_DECODE_PX = 512
+
+        /** The pauses between two tries for the larger copy of a playing cover, see [RetryPause]. */
+        private const val REMOTE_ART_FIRST_RETRY_MS = 1_000L
+        private const val REMOTE_ART_LONGEST_RETRY_MS = 60_000L
+
         private const val MAX_TRACK_HISTORY_SIZE = 20
 
         /** How many tracks the Recently played Tile is given, and how long after a track change. */
@@ -1197,19 +1203,10 @@ class MusicService : LifecycleService(), MessageClient.OnMessageReceivedListener
                 // "Force stop" ends the whole app, not just this service. Unbind the notification
                 // listener first so the system doesn't restart the process for it right away
                 // (it stays unbound until reboot or a listener-access toggle).
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
-                    // Straight at the connected listener instance: it lives in this same process,
-                    // so this takes effect immediately. The startService route only reaches it if
-                    // our own onStartCommand runs before the kill, a race this path regularly
-                    // loses, letting the system rebind the listener and revive the process.
-                    try {
-                        if (!NotificationService.requestUnbindNow()) {
-                            startService(Intent(this, NotificationService::class.java)
-                                    .setAction(NotificationService.ACTION_UNBIND_SERVICE))
-                        }
-                    } catch (e: RuntimeException) {
-                        Timber.w(e, "Listener unbind failed")
-                    }
+                try {
+                    NotificationService.requestUnbindNow()
+                } catch (e: RuntimeException) {
+                    Timber.w(e, "Listener unbind failed")
                 }
                 stopSelf()
                 // Kill once the watch has actually been told, rather than on a fixed delay: a
@@ -2151,6 +2148,7 @@ class MusicService : LifecycleService(), MessageClient.OnMessageReceivedListener
                     // Bitmap to reduce memory pressure. The system notification resolver handles
                     // these automatically; we need an explicit fallback to match.
                     ?: loadBitmapFromUriCached(artUriString)
+                    ?: NotificationArtwork.coverFor(mediaController, meta, mediaController.isOnlySessionOfItsPackage())
 
                 // A streaming client's bitmap is often a thumbnail sized for its own notification -
                 // SoundCloud's is 100px square - while transmitToWear scales whatever it gets up to
@@ -3246,6 +3244,8 @@ class MusicService : LifecycleService(), MessageClient.OnMessageReceivedListener
                 size > 2
     }
     private var remotePlayerArtInFlight: String? = null
+    private val remotePlayerArtRetry =
+            RetryPause(REMOTE_ART_FIRST_RETRY_MS, REMOTE_ART_LONGEST_RETRY_MS)
 
     /** Last line [reportQuickActionSource] emitted. */
     private var lastQuickActionSourceReport: String? = null
@@ -3294,7 +3294,8 @@ class MusicService : LifecycleService(), MessageClient.OnMessageReceivedListener
      * Never blocks the state build: a miss returns what we already have and downloads in the
      * background, then [scheduleStateRefresh] rebuilds the state so the next pass finds the cache
      * warm. That matters because this runs on every state tick, roughly once a second while a track
-     * plays. `remotePlayerArtInFlight` keeps those ticks from starting the same download repeatedly.
+     * plays. `remotePlayerArtInFlight` keeps those ticks from starting the same download repeatedly,
+     * and [remotePlayerArtRetry] spaces out the tries for one that keeps failing.
      *
      * **This is a network path**, gated on the same `queue_remote_artwork` preference (and disk
      * cache) as the queue's covers - keep `docs/privacy-policy.md` and the Data Safety draft in step
@@ -3347,7 +3348,8 @@ class MusicService : LifecycleService(), MessageClient.OnMessageReceivedListener
             }
         }
 
-        if (remotePlayerArtInFlight != uriString) {
+        if (remotePlayerArtInFlight != uriString &&
+                remotePlayerArtRetry.mayTry(uriString, android.os.SystemClock.elapsedRealtime())) {
             remotePlayerArtInFlight = uriString
             reportArtUpgrade("have $have, watch wants ${wanted}px - fetching $uriString")
             lifecycleScope.launch {

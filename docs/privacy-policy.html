@@ -435,7 +435,7 @@
   <div class="doc-wrap">
     <div class="eyebrow"><span class="dot">●</span> Legal</div>
     <h1>Privacy Policy</h1>
-    <p class="doc-updated">Last updated: 14-11-2026</p>
+    <p class="doc-updated">Last updated: 27-12-2026</p>
     <p class="doc-lede">Svartifoss ("the app", "we", "our") is a Wear OS companion app that lets a paired watch control music playback on your phone. This policy explains what information the app accesses, what it stores, and what — if anything — leaves your device.</p>
     <div class="callout">
       <p><strong>The short version:</strong> Svartifoss does not require an account for playback, watch control, or Community-theme browsing; does not operate its own backend server; and does not sell or share your data with advertisers. The phone and watch talk to each other directly over your local Bluetooth/Wi-Fi connection. Optional update checks and the opt-in Community themes gallery contact GitHub Pages. Liking a published Community theme, installing one, and reporting one all need no account: the app creates an anonymous Firebase Authentication account for them silently, and Google Cloud Firestore keeps the private record under that anonymous ID. <strong>Submitting</strong> a theme is the one action that asks you to sign in with Google, and even then your Google account name and email are not published. The phone app also includes Google Firebase Crashlytics and Analytics for diagnostics, plus Firebase Cloud Messaging for occasional developer announcements. Crash reporting and announcement notifications are both enabled by default and can each be disabled at any time — see <a href="#crash-reports">Crash reports</a> and <a href="#announcement-notifications">Announcement notifications</a> below. A separate, off-by-default setting can also fetch cover art for your saved playlist shortcuts directly from the streaming service — see <a href="#streaming-shortcut-artwork-optional">Streaming shortcut artwork</a> below. When a track has no cover at all (a YouTube video, for instance) the phone can also look one up, first in YouTube's Data API (a Google service) and then in Deezer, and it can look up lyrics in LRCLIB — see <a href="#artwork-online">Artwork looked up online</a> and <a href="#lyrics">Song lyrics</a> below. The Google Play build also lets you leave an optional tip, paid entirely through Google Play Billing and unlocking nothing — see <a href="#tips">Tips in the Play Store build</a> below. It may also, now and then, ask you to rate the app with Google Play's own review card — see <a href="#rating">Rating prompt in the Play Store build</a> below.</p>
@@ -471,7 +471,14 @@
       <h2>What the app needs access to, and why</h2>
 
       <h3>Notification access <em>(Android's "Notification access" permission)</em></h3>
-      <p>Svartifoss requests <strong>notification access</strong> so it can read which app is currently playing music and its media-session metadata (track title, artist, album art, playback position, shuffle/repeat state). If you select <strong>From current media app</strong> for the quick-actions panel, it also reads up to four action labels, icons and local button intents from that app's active media notification. The labels/icons are mirrored only to your paired watch; the button intents stay on the phone and are invoked only when you tap the matching watch button.</p>
+      <p>Svartifoss requests <strong>notification access</strong> so it can read which app is currently playing music and its media-session metadata (track title, artist, album art, playback position, shuffle/repeat state).</p>
+      <p>From the notifications of media players, and from no others, it also reads:</p>
+      <ul>
+        <li><strong>the cover, with the title and the artist shown beside it</strong>, for players that put their cover only there. The title and the artist are compared with the track that is playing, so that one song never shows the cover of another;</li>
+        <li><strong>the labels and icons of the player's buttons</strong>, so that the watch and the queue window can show the same controls. The action behind each button stays on the phone and runs only when you tap that button;</li>
+        <li><strong>the app's small icon</strong>, which the phone keeps so that your lists and shortcuts can show it.</li>
+      </ul>
+      <p>The covers, labels and icons are sent only to your paired watch.</p>
       <p>This permission is <strong>not</strong> used to read the content of your messages, emails, or unrelated notifications. Svartifoss does not store, transmit to a server or log such content.</p>
 
       <h3>Phone ⟷ watch communication</h3>
@@ -663,7 +670,7 @@
         <li>We don't run our own backend server that your data passes through.</li>
         <li>We don't sell, rent, or share your data with advertisers or data brokers.</li>
         <li>We don't show ads.</li>
-        <li>We don't read the content of unrelated notifications. For the current media app, only playback metadata and — when explicitly selected — its media action labels/icons are used.</li>
+        <li>We don't read the content of unrelated notifications. From a media player's notification, only the cover with its title and artist, the buttons and the app's icon are used.</li>
         <li>We don't capture your watch's screen. The only images Svartifoss ever publishes are ones you picked yourself and attached to a Community theme submission.</li>
         <li>We don't gate any feature behind a payment. A tip in the Play build unlocks nothing, and the price of a store listing pays for a pre-built, automatically updated binary and nothing else.</li>
         <li>We don't make a rating a condition of anything. The Play build's rating prompt is Google Play's card, can be dismissed, and changes nothing about what the app does.</li>

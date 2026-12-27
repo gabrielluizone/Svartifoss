@@ -17,6 +17,18 @@ import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.tasks.await
 import timber.log.Timber
 
+/** The manifest listener and the running service may see A, B, A, B for two requests. */
+internal class CatalogFontRequests {
+    private val answered = LinkedHashSet<Pair<String, Int>>()
+
+    @Synchronized
+    fun firstDelivery(node: String, request: Int): Boolean {
+        if (!answered.add(node to request)) return false
+        if (answered.size > 32) answered.remove(answered.first())
+        return true
+    }
+}
+
 /**
  * Sends the watch the font families it asked for (see [CatalogFontContract]).
  *
@@ -27,23 +39,17 @@ internal object CatalogFontSender {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     private val lock = Mutex()
 
-    // The manifest listener and the running music service both receive the message.
-    private var lastRequest: String? = null
-
-    @Synchronized
-    private fun firstDelivery(event: MessageEvent): Boolean {
-        val id = "${event.sourceNodeId}/${event.requestId}"
-        if (id == lastRequest) return false
-        lastRequest = id
-        return true
-    }
+    private val requests = CatalogFontRequests()
 
     fun receive(context: Context, event: MessageEvent) {
-        if (!firstDelivery(event)) return
+        val node = event.sourceNodeId ?: return
+        if (!requests.firstDelivery(node, event.requestId)) return
+        val keys = CatalogFontContract.decodeRequest(event.data)
+        if (keys.isEmpty()) return
         val app = context.applicationContext
         scope.launch {
             lock.withLock {
-                CatalogFontContract.decodeRequest(event.data).forEach { send(app, it) }
+                keys.forEach { send(app, it) }
             }
         }
     }

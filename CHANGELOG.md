@@ -81,6 +81,9 @@
 - **The panels that slide up have the same shape everywhere.** The song details, the quick panel blocks and the shortcut window are round at the top and go down to the end of the screen.
 - **More room while you edit the watch.** The four bottom tabs and the mini player hide while you edit a theme. Go back and they return. Settings now start right below the area tabs.
 - **Update your watch appearance shows what it changes.** It draws your layout now and after the update, and lists the settings that change, by area. It only appears when settings of an old version are still in use. Reset this layout shows the same before it resets.
+- **The quick panel keeps its actions between openings.** It built every row again each time. Now it only does that when the list, the colors or the font change.
+- **Less work for the phone while music plays.** The icons in a player's notification are drawn once, not at every update. The settings for the watch are read in the background, also while you move a slider.
+- **Less work for the watch while you follow the lyrics.** On the lyrics screen and on Verse, the bar under the line being sung is drawn again only when it moves by a pixel. With battery saver on it moves in steps, like the rest of the progress.
 
 ### Fixed
 
@@ -129,6 +132,14 @@
 - **Erasing the seconds of an action no longer closes the app.** Skip and Reverse by seconds keep the amount they had. Their field also shows its line again, and Reverse names it correctly.
 - **Desaturated color is calmer than the cover on every cover.** With the light theme it made no difference on green, blue and purple covers, and it made pale ones stronger.
 - **The names of the tabs stand in the middle of their row.** They were a little too high beside an icon.
+- **Settings keep reaching the watch.** If Google Play services dropped one delivery, the phone could stop sending them until its app started again.
+- **Songs without words say so.** An instrumental track could show the word “null” where its lyrics go.
+- **Lyrics come back when you turn them on.** Verse went on showing the title until the next song. The words now load the next time you raise your wrist.
+- **A cover without a large version still shows.** The app asked only for the large picture, which some YouTube videos do not have, and the row stayed empty.
+- **Covers that a player keeps only in its notification appear.** The app did not look there, so some players had no cover on the phone and the watch.
+- **The queue and the lyrics take the colors of the current song.** When songs changed quickly, the colors of the one before could stay.
+- **Frame and Ribbon keep your fonts on the always-on screen.** They always used Google Sans there.
+- **The track time uses the right font on every layout.** Metadata ignored the one you picked, and Glance and KitKat used the watch's own font until you picked one. On some layouts the preview also gave the time the weight and slant of the artist or the title.
 
 ## Unreleased
 

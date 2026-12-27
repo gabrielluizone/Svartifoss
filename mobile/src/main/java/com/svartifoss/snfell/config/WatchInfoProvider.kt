@@ -1,6 +1,7 @@
 package com.svartifoss.snfell.config
 
 import android.content.Context
+import android.graphics.Bitmap
 import android.graphics.drawable.BitmapDrawable
 import android.net.Uri
 import androidx.lifecycle.LiveData
@@ -8,13 +9,12 @@ import com.google.android.gms.common.api.ApiException
 import com.google.android.gms.wearable.*
 import com.svartifoss.snfell.common.CommPaths
 import com.svartifoss.snfell.common.SampledBitmaps
-import com.svartifoss.snfell.proto.WatchInfo
 import com.svartifoss.snfell.util.WearableAvailability
 import com.svartifoss.snfell.util.launchWithPlayServicesErrorHandling
 import com.matejdro.wearutils.messages.getByteArrayAsset
 import dagger.Reusable
 import kotlinx.coroutines.*
-import kotlinx.coroutines.tasks.await
+import timber.log.Timber
 import javax.inject.Inject
 
 @Reusable
@@ -32,61 +32,57 @@ class WatchInfoProvider @Inject constructor(private val context: Context) :
     val noWatchReported: Boolean
         get() = isInitialized && value == null
 
-    private var coroutineScope = CoroutineScope(Job())
+    private var scope: CoroutineScope? = null
+    private var refresh: Job? = null
+    private val icons = WatchButtonIcons<Bitmap>()
 
-    private fun parseDataItem(dataItem: DataItem?) {
-        if (dataItem == null) {
-            this.postValue(null)
-            return
-        }
-
-        val watchInfo = WatchInfo.parseFrom(dataItem.data)
-
-        // Presence is already known from the DataItem; icon assets are optional decoration and
-        // can take noticeably longer to download. Publish the watch immediately (reusing any
-        // cached icons) so Settings never interprets "icons still loading" as "disconnected".
-        postValue(WatchInfoWithIcons(watchInfo, value?.icons ?: emptyMap()))
-
-        val frozenDataItem = dataItem.freeze()
-        coroutineScope.launchWithPlayServicesErrorHandling(context) {
-            val icons = frozenDataItem.assets.keys
-                    .filter { it.startsWith(CommPaths.ASSET_WATCH_INFO_BUTTON_PREFIX) }
-                    .mapNotNull { assetPrefix ->
-                        val buttonCode = assetPrefix.removePrefix(CommPaths.ASSET_WATCH_INFO_BUTTON_PREFIX + "/").toIntOrNull()
-                                ?: return@mapNotNull null
-
-                        val buttonAssetName =
-                                CommPaths.ASSET_WATCH_INFO_BUTTON_PREFIX + "/" + buttonCode
-
-                        val asset = frozenDataItem.assets[buttonAssetName] ?: return@mapNotNull null
-
-                        val iconBytes = dataClient.getByteArrayAsset(asset)
-                        val icon = SampledBitmaps.decode(iconBytes,
-                                SampledBitmaps.screenPx(this@WatchInfoProvider.context.resources))
-
-                        buttonCode to BitmapDrawable(this@WatchInfoProvider.context.resources, icon)
-                    }
-                    .toMap()
-
-            postValue(WatchInfoWithIcons(watchInfo, icons))
-        }
-    }
-
-    private fun retrieveCurrentValue() {
-        coroutineScope.launchWithPlayServicesErrorHandling(context) {
-            val items = try {
-                dataClient.getDataItems(
-                        Uri.parse("wear://*" + CommPaths.DATA_WATCH_INFO)
-                ).await()
+    /**
+     * Reads what the watches reported. Replaces a read that is still running, including its icons.
+     *
+     * Every value goes through [postValue], although this already runs on the main thread. The
+     * error handling around it is for Play services, and it would also swallow an exception thrown
+     * by an observer. LiveData never delivers again after one escapes from a value being set.
+     */
+    private fun update() {
+        val active = scope ?: return
+        refresh?.cancel()
+        refresh = active.launchWithPlayServicesErrorHandling(context) {
+            val current = try {
+                dataClient.latestWatchReport()
             } catch (e: ApiException) {
+                currentCoroutineContext().ensureActive()
                 // A phone without the Wear service gets no other answer: no watch can report to it.
                 if (value == null && WearableAvailability.isApiUnavailable(e)) postValue(null)
                 throw e
             }
-
-            val latestWatchData = items.maxByOrNull { WatchInfo.parseFrom(it.data).time }
-            parseDataItem(latestWatchData)
-            items.release()
+            val prefix = CommPaths.ASSET_WATCH_INFO_BUTTON_PREFIX + "/"
+            val assets = current?.source?.assets.orEmpty().mapNotNull { (key, asset) ->
+                if (!key.startsWith(prefix)) return@mapNotNull null
+                val code = key.removePrefix(prefix).toIntOrNull() ?: return@mapNotNull null
+                code to asset
+            }.toMap()
+            icons.update(assets.mapValues { it.value.id }, read = { code ->
+                try {
+                    // Let wearutils close the asset stream even when a live update supersedes us.
+                    val bytes = withContext(NonCancellable) {
+                        dataClient.getByteArrayAsset(assets.getValue(code))
+                    }
+                    withContext(Dispatchers.Default) {
+                        SampledBitmaps.decode(bytes, SampledBitmaps.screenPx(context.resources))
+                    }
+                } catch (e: Exception) {
+                    currentCoroutineContext().ensureActive()
+                    Timber.w(e, "Could not load watch button %d", code)
+                    null
+                }
+            }) { ready ->
+                // Each view tints its own drawable. Only the immutable pixels are shared.
+                postValue(current?.let {
+                    WatchInfoWithIcons(it.info, ready.mapValues { (_, bitmap) ->
+                        BitmapDrawable(context.resources, bitmap)
+                    })
+                })
+            }
         }
     }
 
@@ -98,32 +94,31 @@ class WatchInfoProvider @Inject constructor(private val context: Context) :
                     DataClient.FILTER_LITERAL
             )
         } catch (e: Exception) {
-            timber.log.Timber.w(e, "Failed to register Wearable data client listener")
+            Timber.w(e, "Failed to register Wearable data client listener")
         }
     }
 
     override fun onDataChanged(dataBuffer: DataEventBuffer) {
-        dataBuffer
-                .filter { it.type == DataEvent.TYPE_CHANGED }
-                .map { it.dataItem }
-                .firstOrNull()?.also(this::parseDataItem)
-
         dataBuffer.release()
+        // All of the stored reports decide, not the ones in this batch. After a deletion another
+        // watch may be left, and a second watch can deliver late what it reported earlier.
+        update()
     }
 
     override fun onInactive() {
-        coroutineScope.cancel()
+        scope?.cancel()
+        scope = null
+        refresh = null
         try {
             dataClient.removeListener(this)
         } catch (e: Exception) {
-            timber.log.Timber.w(e, "Failed to remove Wearable data client listener")
+            Timber.w(e, "Failed to remove Wearable data client listener")
         }
     }
 
     override fun onActive() {
-        coroutineScope = CoroutineScope(Job())
-
-        retrieveCurrentValue()
+        scope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
         registerListener()
+        update()
     }
 }

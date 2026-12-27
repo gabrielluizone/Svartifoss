@@ -26,10 +26,13 @@ internal object WatchPreferenceReceiver {
     fun isPreferenceKey(key: String): Boolean =
             key != WatchPreferenceSyncProtocol.SEQUENCE_KEY && !key.startsWith(STATE_PREFIX)
 
-    /** False on a new install until the phone's first snapshot of either form arrives. */
-    fun hasReceivedAny(context: Context): Boolean {
+    @Synchronized
+    fun needsStoredSnapshot(context: Context): Boolean {
         val prefs = PreferenceManager.getDefaultSharedPreferences(context)
-        return prefs.contains(KEY_SEQUENCE)
+        return shouldReadStoredPreferences(
+                sequence = if (prefs.contains(KEY_SEQUENCE)) prefs.getLong(KEY_SEQUENCE, Long.MIN_VALUE) else null,
+                durableSequence = prefs.getLong(KEY_DURABLE_SEQUENCE, Long.MIN_VALUE),
+                sharedProtocolSeen = prefs.getBoolean(KEY_PROTOCOL_SEEN, false))
     }
 
     @Synchronized
@@ -52,8 +55,11 @@ internal object WatchPreferenceReceiver {
         }
         when (result) {
             PreferenceSnapshotReconciler.Result.CHANGED -> PreferencesBus.postValue(prefs)
-            PreferenceSnapshotReconciler.Result.FAILED -> Timber.w("Could not commit received preference snapshot")
-            else -> Unit
+            PreferenceSnapshotReconciler.Result.FAILED -> {
+                Timber.w("Could not commit received preference snapshot")
+                return
+            }
+            else -> return
         }
         // This is intentionally after the atomic preference commit. A phone change therefore
         // updates the watch's launcher using the same snapshot that the rest of the watch reads.

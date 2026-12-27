@@ -1,0 +1,1605 @@
+diff --git a/common/src/main/java/com/svartifoss/snfell/common/LyricsParser.kt b/common/src/main/java/com/svartifoss/snfell/common/LyricsParser.kt
+index aa79ad6f..5b455958 100644
+--- a/common/src/main/java/com/svartifoss/snfell/common/LyricsParser.kt
++++ b/common/src/main/java/com/svartifoss/snfell/common/LyricsParser.kt
+@@ -68,36 +68,39 @@ object LyricsParser {
+      */
+     private val WORD_TIMESTAMP = Regex("""<(\d{1,3}):(\d{1,2})(?:[.:](\d{1,3}))?>""")
+ 
++    /** The phone only needs to know whether the watch will find at least one timed line. */
++    fun hasTimedLine(lrc: String): Boolean =
++            lrc.lineSequence().any { it.startsWith('[') && TIMESTAMP.matchesAt(it, 0) }
++
+     fun parseSynced(lrc: String): List<LyricLine> {
+         val lines = mutableListOf<LyricLine>()
+         val offsetMs = OFFSET_TAG.find(lrc)?.groupValues?.get(1)?.toLongOrNull() ?: 0L
+ 
+         for (raw in lrc.lineSequence()) {
+-            val stamps = TIMESTAMP.findAll(raw).toList()
+-            if (stamps.isEmpty()) continue
++            if (!raw.startsWith('[')) continue
+ 
+             // Only the timestamps forming an unbroken run from the start of the line are prefixes.
+             // Anything later sits inside the lyric itself and is text, not timing - a line like
+             // "we met at [12:30] sharp" must keep those words rather than be re-timed by them.
+             var cursor = 0
+-            val prefixes = stamps.takeWhile { match ->
++            val prefixes = TIMESTAMP.findAll(raw).takeWhile { match ->
+                 (match.range.first == cursor).also { if (it) cursor = match.range.last + 1 }
+-            }
++            }.toList()
+             if (prefixes.isEmpty()) continue
+ 
+             val body = raw.substring(cursor)
+             // Collapse the whitespace the stripped word tags leave behind, so a karaoke-timed
+             // line does not come out double-spaced between every word.
+-            val text = WORD_TIMESTAMP.replace(body, "")
+-                    .replace(WHITESPACE_RUN, " ")
+-                    .trim()
++            val tagged = '<' in body
++            val stripped = if (tagged) WORD_TIMESTAMP.replace(body, "") else body
++            val text = stripped.replace(WHITESPACE_RUN, " ").trim()
+ 
+             // Word times are absolute, tied to the one occurrence of the line they were written
+             // against - reusing them for a `[00:12][01:30]same words` repeat would put the second
+             // occurrence's highlight wherever the first one's words happened to fall. A line that
+             // repeats via multiple leading timestamps is therefore never given word timing, only
+             // the line-level one every repeat already gets.
+-            val words = if (prefixes.size == 1) wordsIn(body, offsetMs) else emptyList()
++            val words = if (tagged && prefixes.size == 1) wordsIn(body, offsetMs) else emptyList()
+ 
+             for (stamp in prefixes) {
+                 // Clamped at zero: a large positive offset on a track whose first line is already
+@@ -108,7 +111,8 @@ object LyricsParser {
+             }
+         }
+ 
+-        return lines.sortedBy { it.timeMs }
++        lines.sortBy { it.timeMs }
++        return lines
+     }
+ 
+     /**
+diff --git a/common/src/test/java/com/svartifoss/snfell/common/LyricsParserTest.kt b/common/src/test/java/com/svartifoss/snfell/common/LyricsParserTest.kt
+index 074de213..6a9eb3c9 100644
+--- a/common/src/test/java/com/svartifoss/snfell/common/LyricsParserTest.kt
++++ b/common/src/test/java/com/svartifoss/snfell/common/LyricsParserTest.kt
+@@ -9,6 +9,16 @@ import org.junit.Test
+  * the artist's name as its first verse never reports an error, it just looks broken on the wrist.
+  */
+ class LyricsParserTest {
++    @Test
++    fun phoneProbeAndWatchParserAgreeOnPrefixesGapsAndMalformedTags() {
++        val samples = listOf("", "untimed", "text [00:05]", " [00:03]", "[00:1.2345]",
++                "[ar:artist]\n[offset:20]", "[00:01]", "[ti:name]\r\n[010:02:22]x",
++                "[00:01][00:02]x", "[00:01]<00:01>x", "x\r[1:2]x", "[ti:t][00:00]x")
++        for (sample in samples) {
++            assertEquals(sample, LyricsParser.parseSynced(sample).isNotEmpty(), LyricsParser.hasTimedLine(sample))
++        }
++    }
++
+ 
+     @Test
+     fun `parses minutes seconds and hundredths`() {
+diff --git a/mobile/src/main/java/com/svartifoss/snfell/music/LyricsFetcher.kt b/mobile/src/main/java/com/svartifoss/snfell/music/LyricsFetcher.kt
+index b769e66c..75f0bf8c 100644
+--- a/mobile/src/main/java/com/svartifoss/snfell/music/LyricsFetcher.kt
++++ b/mobile/src/main/java/com/svartifoss/snfell/music/LyricsFetcher.kt
+@@ -1,10 +1,11 @@
+ package com.svartifoss.snfell.music
+ 
++import com.svartifoss.snfell.common.LyricsParser
+ import kotlinx.coroutines.Dispatchers
+ import kotlinx.coroutines.withContext
+ import org.json.JSONArray
++import org.json.JSONException
+ import org.json.JSONObject
+-import timber.log.Timber
+ import java.io.IOException
+ import java.net.HttpURLConnection
+ import java.net.URL
+@@ -69,7 +70,7 @@ object LyricsFetcher {
+                 }
+                 when (val response = get(url)) {
+                     null -> null
+-                    else -> parseObject(JSONObject(response))
++                    else -> parseExact(response)
+                 }
+             }
+ 
+@@ -144,24 +145,37 @@ object LyricsFetcher {
+         }
+     }
+ 
+-    private fun parseArray(body: String): List<LyricsCandidate> = try {
++    internal fun parseExact(body: String): LyricsCandidate = try {
++        parseObject(JSONObject(body))
++    } catch (e: JSONException) {
++        throw LookupFailed("Unreadable exact response", e)
++    }
++
++    internal fun parseArray(body: String): List<LyricsCandidate> = try {
+         val array = JSONArray(body)
+-        (0 until array.length()).mapNotNull { index ->
++        val candidates = (0 until array.length()).mapNotNull { index ->
+             array.optJSONObject(index)?.let(::parseObject)
+         }
+-    } catch (e: Exception) {
+-        Timber.w(e, "Could not parse LRCLIB search response")
+-        emptyList()
++        if (array.length() > 0 && candidates.isEmpty()) throw LookupFailed("No readable search results")
++        candidates
++    } catch (e: JSONException) {
++        // An invalid response must not be remembered as a successful empty search.
++        throw LookupFailed("Unreadable search response", e)
+     }
+ 
++    // Android's optString can turn JSON null into the literal text "null".
++    private fun JSONObject.lyric(field: String): String? =
++            (opt(field) as? String)?.takeIf { it.isNotBlank() }?.take(MAX_LYRIC_CHARS)
++
+     private fun parseObject(item: JSONObject): LyricsCandidate = LyricsCandidate(
+             trackName = item.optString("trackName"),
+             artistName = item.optString("artistName"),
+             // Sent as a number that may carry a fraction.
+             durationSec = item.optDouble("duration", 0.0).toLong(),
+             instrumental = item.optBoolean("instrumental", false),
+-            plain = item.optString("plainLyrics").takeIf { it.isNotBlank() }?.take(MAX_LYRIC_CHARS),
+-            synced = item.optString("syncedLyrics").takeIf { it.isNotBlank() }?.take(MAX_LYRIC_CHARS))
++            plain = item.lyric("plainLyrics"),
++            // Check before ranking so a malformed record cannot hide a genuinely timed match.
++            synced = item.lyric("syncedLyrics")?.takeIf(LyricsParser::hasTimedLine))
+ 
+     private fun encode(value: String): String = URLEncoder.encode(value, "UTF-8")
+ }
+diff --git a/mobile/src/main/java/com/svartifoss/snfell/music/LyricsRepository.kt b/mobile/src/main/java/com/svartifoss/snfell/music/LyricsRepository.kt
+index 3d110939..be605b19 100644
+--- a/mobile/src/main/java/com/svartifoss/snfell/music/LyricsRepository.kt
++++ b/mobile/src/main/java/com/svartifoss/snfell/music/LyricsRepository.kt
+@@ -1,7 +1,11 @@
+ package com.svartifoss.snfell.music
+ 
+-import com.svartifoss.snfell.common.LyricsParser
++import com.svartifoss.snfell.common.LyricsLookupKey
+ import com.svartifoss.snfell.common.LyricsStatus
++import kotlinx.coroutines.CancellationException
++import kotlinx.coroutines.CompletableDeferred
++import kotlinx.coroutines.currentCoroutineContext
++import kotlinx.coroutines.ensureActive
+ import timber.log.Timber
+ 
+ /** What the phone answers a lyrics request with; maps straight onto `lyrics.proto`. */
+@@ -25,36 +29,18 @@ data class LyricsAnswer(
+  */
+ object LyricsRepository {
+ 
+-    private const val MAX_CACHED = 32
+-
+-    // accessOrder = true, so eviction drops the least recently *used*, not the oldest inserted.
+-    private val cache = object : LinkedHashMap<String, LyricsAnswer>(0, 0.75f, true) {
+-        override fun removeEldestEntry(eldest: MutableMap.MutableEntry<String, LyricsAnswer>?) =
+-                size > MAX_CACHED
+-    }
++    private val cache = LyricsCache()
+ 
+     suspend fun lyricsFor(title: String?, artist: String?, durationMs: Long): LyricsAnswer {
+         // LRCLIB matches on both, and a blank one would match some unrelated song rather than
+         // nothing at all - the worst outcome available, since it looks like it worked.
+         if (title.isNullOrBlank() || artist.isNullOrBlank()) return LyricsAnswer(LyricsStatus.NONE)
+ 
+-        val key = cacheKey(title, artist, durationMs)
+-        synchronized(cache) { cache[key] }?.let { return it }
+-
+-        val answer = resolve(title, artist, durationMs)
+-
+-        if (answer.status != LyricsStatus.FAILED) {
+-            synchronized(cache) { cache[key] = answer }
+-        }
+-        return answer
++        val key = LyricsLookupKey.fromMillis(title, artist, durationMs)
++        return cache.getOrLoad(key) { resolve(title, artist, key.durationSec) }
+     }
+ 
+-    private suspend fun resolve(title: String, artist: String, durationMs: Long): LyricsAnswer {
+-        // Song durations are seconds at LRCLIB and milliseconds in MusicState. Converting once,
+-        // here, is the point: getting this wrong by 1000x does not fail, it silently matches
+-        // nothing and the screen just says the track has no lyrics.
+-        val durationSec = durationMs / 1000
+-
++    private suspend fun resolve(title: String, artist: String, durationSec: Long): LyricsAnswer {
+         val exact = try {
+             LyricsFetcher.getExact(title, artist, durationSec)
+         } catch (e: LyricsFetcher.LookupFailed) {
+@@ -65,11 +51,7 @@ object LyricsRepository {
+         // Take the exact answer only when it is genuinely synced *and* parses to something. Plain
+         // lyrics from /api/get are not good enough to stop here: another upload of the same song
+         // often carries timings, and following along is the whole reason this screen exists.
+-        exact?.synced?.let { lrc ->
+-            if (LyricsParser.parseSynced(lrc).isNotEmpty()) {
+-                return LyricsAnswer(LyricsStatus.SYNCED, lrc = lrc)
+-            }
+-        }
++        exact?.synced?.let { return LyricsAnswer(LyricsStatus.SYNCED, lrc = it) }
+ 
+         val best = try {
+             LyricsFetcher.pickBest(LyricsFetcher.search(title, artist), durationSec)
+@@ -81,11 +63,7 @@ object LyricsRepository {
+             return LyricsAnswer(LyricsStatus.FAILED)
+         }
+ 
+-        best?.synced?.let { lrc ->
+-            if (LyricsParser.parseSynced(lrc).isNotEmpty()) {
+-                return LyricsAnswer(LyricsStatus.SYNCED, lrc = lrc)
+-            }
+-        }
++        best?.synced?.let { return LyricsAnswer(LyricsStatus.SYNCED, lrc = it) }
+ 
+         // Fall back through the plain texts in order of trustworthiness: the exact endpoint's own
+         // answer first, then the best search candidate's.
+@@ -97,6 +75,50 @@ object LyricsRepository {
+         return LyricsAnswer(LyricsStatus.NONE)
+     }
+ 
+-    private fun cacheKey(title: String, artist: String, durationMs: Long): String =
+-            "$title|$artist|${durationMs / 1000}"
++}
++
++/** The Verse face, the lyrics screen and the watch's retry can ask while a lookup is running. */
++internal class LyricsCache(private val capacity: Int = 32) {
++    private val answers = object : LinkedHashMap<LyricsLookupKey, LyricsAnswer>(0, 0.75f, true) {
++        override fun removeEldestEntry(eldest: MutableMap.MutableEntry<LyricsLookupKey, LyricsAnswer>?) =
++                size > capacity
++    }
++    private val pending = mutableMapOf<LyricsLookupKey, CompletableDeferred<LyricsAnswer>>()
++
++    suspend fun getOrLoad(key: LyricsLookupKey, load: suspend () -> LyricsAnswer): LyricsAnswer {
++        while (true) {
++            var owner = false
++            val request = synchronized(answers) {
++                answers[key]?.let { return it }
++                pending.getOrPut(key) {
++                    owner = true
++                    CompletableDeferred()
++                }
++            }
++            if (!owner) {
++                try {
++                    return request.await()
++                } catch (e: CancellationException) {
++                    // A different caller owned the cancelled lookup. A live waiter can take over.
++                    currentCoroutineContext().ensureActive()
++                    continue
++                }
++            }
++
++            // Neither the network call nor resuming other callers holds the cache lock.
++            val answer = try {
++                load()
++            } catch (e: Throwable) {
++                synchronized(answers) { pending.remove(key) }
++                request.completeExceptionally(e)
++                throw e
++            }
++            synchronized(answers) {
++                pending.remove(key)
++                if (answer.status != LyricsStatus.FAILED) answers[key] = answer
++            }
++            request.complete(answer)
++            return answer
++        }
++    }
+ }
+diff --git a/wear/src/main/java/com/svartifoss/snfell/watch/view/TrackLookup.kt b/wear/src/main/java/com/svartifoss/snfell/watch/view/TrackLookup.kt
+index 9791d0bd..29e2f107 100644
+--- a/wear/src/main/java/com/svartifoss/snfell/watch/view/TrackLookup.kt
++++ b/wear/src/main/java/com/svartifoss/snfell/watch/view/TrackLookup.kt
+@@ -7,10 +7,10 @@ package com.svartifoss.snfell.watch.view
+  * once per track, and only while a screen that shows them is on. A screen that comes back keeps the
+  * answer it has. One that left before the answer came, or that got a failure, asks again.
+  */
+-internal class TrackLookup {
++internal class TrackLookup<K : Any> {
+ 
+     /** The track the screen is about, or null with nothing playing. */
+-    var key: String? = null
++    var key: K? = null
+         private set
+ 
+     private var answered = false
+@@ -22,7 +22,7 @@ internal class TrackLookup {
+     }
+ 
+     /** Whether to ask about [track] now. A yes counts as asked. */
+-    fun shouldAsk(track: String): Boolean {
++    fun shouldAsk(track: K): Boolean {
+         if (track == key && (answered || askedThisVisit)) return false
+         key = track
+         answered = false
+@@ -32,8 +32,9 @@ internal class TrackLookup {
+ 
+     /** Whether an answer about [track] is for this screen. One that is not [usable] is asked for
+      *  again on the next visit. */
+-    fun accept(track: String, usable: Boolean = true): Boolean {
+-        if (track != key) return false
++    fun accept(track: K, usable: Boolean = true): Boolean {
++        // A late failure from a retry must not replace a usable answer.
++        if (track != key || (answered && !usable)) return false
+         answered = usable
+         return true
+     }
+diff --git a/wear/src/main/java/com/svartifoss/snfell/watch/view/lyrics/LyricsFeed.kt b/wear/src/main/java/com/svartifoss/snfell/watch/view/lyrics/LyricsFeed.kt
+index 92872596..68a76b16 100644
+--- a/wear/src/main/java/com/svartifoss/snfell/watch/view/lyrics/LyricsFeed.kt
++++ b/wear/src/main/java/com/svartifoss/snfell/watch/view/lyrics/LyricsFeed.kt
+@@ -3,6 +3,7 @@ package com.svartifoss.snfell.watch.view.lyrics
+ import androidx.lifecycle.LiveData
+ import androidx.lifecycle.MutableLiveData
+ import androidx.lifecycle.Observer
++import com.svartifoss.snfell.common.LyricsLookupKey
+ import com.svartifoss.snfell.common.LyricsParser
+ import com.svartifoss.snfell.common.LyricsStatus
+ import com.svartifoss.snfell.proto.LyricsResponse
+@@ -11,9 +12,10 @@ import com.svartifoss.snfell.watch.communication.PhoneConnection
+ import com.svartifoss.snfell.watch.view.TrackLookup
+ import com.matejdro.wearutils.lifecycle.Resource
+ import kotlinx.coroutines.CoroutineScope
++import kotlinx.coroutines.Dispatchers
+ import kotlinx.coroutines.Job
+-import kotlinx.coroutines.delay
+ import kotlinx.coroutines.launch
++import kotlinx.coroutines.withContext
+ 
+ /**
+  * Keeps [state] holding the lyrics for whatever the phone is currently playing.
+@@ -40,8 +42,10 @@ class LyricsFeed(
+     private var visible = true
+     private var following = false
+ 
+-    private val lookup = TrackLookup()
+-    private var timeoutJob: Job? = null
++    private val lookup = TrackLookup<LyricsLookupKey>()
++    private val request = LyricsRequest(scope) { _state.value = LyricsUiState.Failed }
++    private var parsing: Job? = null
++    private var lastResponse: LyricsResponse? = null
+ 
+     private val stateObserver = Observer<Resource<MusicState>?> { resource ->
+         onMusicState(resource?.data)
+@@ -63,7 +67,7 @@ class LyricsFeed(
+ 
+         follow()
+         if (!value) {
+-            lookup.forget()
++            forgetTrack()
+             _state.value = LyricsUiState.Loading
+         }
+     }
+@@ -92,13 +96,20 @@ class LyricsFeed(
+         } else {
+             phoneConnection.musicState.removeObserver(stateObserver)
+             phoneConnection.lyrics.removeObserver(lyricsObserver)
+-            timeoutJob?.cancel()
++            request.cancel()
+         }
+     }
+ 
++    private fun forgetTrack() {
++        request.cancel()
++        parsing?.cancel()
++        lastResponse = null
++        lookup.forget()
++    }
++
+     private fun onMusicState(state: MusicState?) {
+         if (state == null || (state.title.isNullOrBlank() && state.artist.isNullOrBlank())) {
+-            lookup.forget()
++            forgetTrack()
+             _state.value = LyricsUiState.NoTrack
+             return
+         }
+@@ -108,85 +119,38 @@ class LyricsFeed(
+         // for an answer that cannot have changed - so key on the track's identity, rounding the
+         // duration to seconds because the reported length wobbles by a few milliseconds between
+         // updates on some players.
+-        if (lookup.shouldAsk(trackKey(state.title, state.artist, state.durationMs))) {
++        if (lookup.shouldAsk(LyricsLookupKey.fromMillis(state.title, state.artist, state.durationMs))) {
++            parsing?.cancel()
++            lastResponse = null
+             _state.value = LyricsUiState.Loading
+-            request(state)
+-        }
+-    }
+-
+-    private fun request(state: MusicState) {
+-        val requestedFor = lookup.key
+-        scope.launch {
+-            try {
+-                phoneConnection.requestLyrics(state.title, state.artist, state.durationMs)
+-            } catch (e: Exception) {
+-                // Phone out of range, Play Services down. Nothing will answer, so say so now
+-                // instead of leaving the screen waiting until the timeout.
+-                if (lookup.key == requestedFor) _state.value = LyricsUiState.Failed
+-            }
+-        }
+-
+-        timeoutJob?.cancel()
+-        timeoutJob = scope.launch {
+-            // One retry, because there is a real case where the first request is simply lost: a
+-            // message arriving while the phone's MusicService is stopped reaches the manifest
+-            // listener, which *starts* that service but cannot hand it the payload - the service's
+-            // own listener is not registered yet. By the time this fires it is.
+-            delay(RETRY_MS)
+-            if (lookup.key != requestedFor || _state.value !is LyricsUiState.Loading) {
+-                return@launch
+-            }
+-            try {
+-                phoneConnection.requestLyrics(state.title, state.artist, state.durationMs)
+-            } catch (e: Exception) {
+-                _state.value = LyricsUiState.Failed
+-                return@launch
+-            }
+-
+-            delay(RESPONSE_TIMEOUT_MS - RETRY_MS)
+-            if (lookup.key == requestedFor && _state.value is LyricsUiState.Loading) {
+-                _state.value = LyricsUiState.Failed
+-            }
++            request.start { phoneConnection.requestLyrics(state.title, state.artist, state.durationMs) }
+         }
+     }
+ 
+     private fun onLyricsResponse(response: LyricsResponse) {
+-        // Discard an answer for a track already skipped past. The phone echoes the request's fields
+-        // precisely so this comparison is possible - without it, a slow lookup landing after two
+-        // skips would put the wrong song's words on screen, and nothing about them would look wrong.
+-        if (!lookup.accept(trackKey(response.title, response.artist, response.durationMs),
+-                        usable = response.status != LyricsStatus.FAILED)) {
+-            return
++        val key = LyricsLookupKey.fromMillis(response.title, response.artist, response.durationMs)
++        val usable = when (response.status) {
++            LyricsStatus.SYNCED, LyricsStatus.PLAIN, LyricsStatus.NONE, LyricsStatus.DISABLED -> true
++            else -> false
+         }
+-
+-        timeoutJob?.cancel()
+-
+-        _state.value = when (response.status) {
+-            LyricsStatus.SYNCED -> {
+-                val lines = LyricsParser.parseSynced(response.lrc.orEmpty())
+-                // The phone already checks the LRC parses before calling it synced, so this only
+-                // catches a disagreement between the two builds' parsers.
+-                if (lines.isNotEmpty()) {
+-                    LyricsUiState.Synced(lines)
+-                } else {
+-                    LyricsUiState.Plain(response.lrc.orEmpty())
++        if (!lookup.accept(key, usable)) return
++        request.cancel()
++        // LiveData replays its last value when the wrist comes up. Keep the existing parsed lines.
++        if (response == lastResponse) return
++        parsing?.cancel()
++        lastResponse = response
++        parsing = scope.launch {
++            _state.value = when (response.status) {
++                LyricsStatus.SYNCED -> withContext(Dispatchers.Default) {
++                    val lrc = response.lrc.orEmpty()
++                    val lines = LyricsParser.parseSynced(lrc)
++                    if (lines.isNotEmpty()) LyricsUiState.Synced(lines) else LyricsUiState.Plain(lrc)
+                 }
++                LyricsStatus.PLAIN -> LyricsUiState.Plain(response.plain.orEmpty())
++                LyricsStatus.NONE -> LyricsUiState.None
++                LyricsStatus.DISABLED -> LyricsUiState.Disabled
++                else -> LyricsUiState.Failed
+             }
+-            LyricsStatus.PLAIN -> LyricsUiState.Plain(response.plain.orEmpty())
+-            LyricsStatus.NONE -> LyricsUiState.None
+-            LyricsStatus.DISABLED -> LyricsUiState.Disabled
+-            LyricsStatus.FAILED -> LyricsUiState.Failed
+-            // A status from a newer phone build. "Could not complete" is the honest reading of a
+-            // result this build cannot interpret, and the one the user can act on.
+-            else -> LyricsUiState.Failed
+         }
+     }
+-
+-    private fun trackKey(title: String?, artist: String?, durationMs: Long): String =
+-            "${title.orEmpty()}|${artist.orEmpty()}|${durationMs / 1000}"
+-
+-    private companion object {
+-        const val RETRY_MS = 7_000L
+-        const val RESPONSE_TIMEOUT_MS = 25_000L
+-    }
+ }
+diff --git a/wear/src/main/java/com/svartifoss/snfell/watch/view/lyrics/LyricsViewModel.kt b/wear/src/main/java/com/svartifoss/snfell/watch/view/lyrics/LyricsViewModel.kt
+index 876342f3..8992a1c6 100644
+--- a/wear/src/main/java/com/svartifoss/snfell/watch/view/lyrics/LyricsViewModel.kt
++++ b/wear/src/main/java/com/svartifoss/snfell/watch/view/lyrics/LyricsViewModel.kt
+@@ -3,15 +3,12 @@ package com.svartifoss.snfell.watch.view.lyrics
+ import android.content.Context
+ import android.graphics.Bitmap
+ import androidx.lifecycle.LiveData
+-import androidx.lifecycle.MediatorLiveData
+ import androidx.lifecycle.MutableLiveData
+ import androidx.lifecycle.Observer
+ import androidx.lifecycle.ViewModel
+ import androidx.lifecycle.viewModelScope
+ import androidx.preference.PreferenceManager
+ import com.svartifoss.snfell.common.AdaptiveTextContrast
+-import com.svartifoss.snfell.common.AlbumAccentSource
+-import com.svartifoss.snfell.common.AlbumArtSource
+ import com.svartifoss.snfell.common.FaceScopedPreferences
+ import com.svartifoss.snfell.common.LyricLine
+ import com.svartifoss.snfell.common.MiscPreferences
+@@ -20,18 +17,12 @@ import com.svartifoss.snfell.common.ThemeAppearance
+ import com.svartifoss.snfell.proto.MusicState
+ import com.svartifoss.snfell.watch.communication.PhoneConnection
+ import com.svartifoss.snfell.watch.theme.WatchTheme
+-import com.svartifoss.snfell.watch.view.panel.AlbumPaletteCache
+-import com.svartifoss.snfell.watch.view.panel.AlbumPaletteExtraction
+ import com.svartifoss.snfell.watch.view.panel.PanelAppearanceResolver
++import com.svartifoss.snfell.watch.view.panel.PanelArtwork
+ import com.svartifoss.snfell.watch.view.panel.PanelTriad
+ import com.matejdro.wearutils.lifecycle.Resource
+ import dagger.hilt.android.lifecycle.HiltViewModel
+ import dagger.hilt.android.qualifiers.ApplicationContext
+-import kotlinx.coroutines.Dispatchers
+-import kotlinx.coroutines.Job
+-import kotlinx.coroutines.delay
+-import kotlinx.coroutines.isActive
+-import kotlinx.coroutines.launch
+ import javax.inject.Inject
+ 
+ /** What the lyrics screen is showing. */
+@@ -103,45 +94,13 @@ class LyricsViewModel @Inject constructor(
+      */
+     private val appearanceContext = ThemeAppearance.resolve(prefs)
+ 
+-    /** Whether a Material You treatment will read the cover's Material seed - see
+-     *  [PanelAppearanceResolver.materialSeedNeeded]. */
+-    private val needMaterialSeed: Boolean =
+-            PanelAppearanceResolver.materialSeedNeeded(prefs, appearanceContext)
+-
+-    private val albumAccentSource: AlbumAccentSource = AlbumAccentSource.fromPreference(
+-            FaceScopedPreferences.getString(
+-                    prefs,
+-                    MiscPreferences.WEAR_ALBUM_ACCENT_SOURCE,
+-                    appearanceContext))
+-
+-    /**
+-     * The same artwork MainActivity has selected for the active face.  Artist/online/custom
+-     * sources arrive as `backdropArt`; using `albumArt` here made Lyrics re-extract a colour from
+-     * the sleeve after opening with the player's correct accent.
+-     */
+-    val artwork = MediatorLiveData<Bitmap?>().apply {
+-        val source = AlbumArtSource.fromPref(FaceScopedPreferences.getString(
+-                prefs, MiscPreferences.WEAR_ALBUM_ART_SOURCE, appearanceContext))
+-        fun refresh() {
+-            value = source.effectiveArtwork(
+-                    phoneConnection.albumArt.value, phoneConnection.backdropArt.value)
+-        }
+-        value = source.effectiveArtwork(
+-                phoneConnection.albumArt.value, phoneConnection.backdropArt.value)
+-        addSource(phoneConnection.albumArt) { refresh() }
+-        addSource(phoneConnection.backdropArt) { refresh() }
+-    }
+-
+-    /** Stands in for a cover that carries no colour, or none at all. */
+-    private val fallbackTriad = PanelTriad(
+-            WatchTheme.ACCENT_DEFAULT,
+-            PanelAppearanceResolver.albumToneFallback(WatchTheme.ACCENT_DEFAULT, .42f),
+-            PanelAppearanceResolver.albumToneFallback(WatchTheme.ACCENT_DEFAULT, .68f))
++    private val panel = PanelArtwork(viewModelScope, phoneConnection, prefs, appearanceContext)
++    val artwork = panel.artwork
+ 
+     private var latestState: MusicState? = null
+     private var ambient = false
+ 
+-    private var tickerJob: Job? = null
++    private val ticker = LyricsTicker(viewModelScope, ::tick)
+ 
+     /** Whether this screen is on, and so follows the phone. */
+     private var following = false
+@@ -154,18 +113,13 @@ class LyricsViewModel @Inject constructor(
+         // opened: a fresh observer replayed the last state, re-anchored on it, and then nothing
+         // touched that anchor for the rest of the track. PhoneConnection.playbackClock holds one
+         // anchor for the whole app and keeps it corrected whether this screen exists or not.
+-        _track.value = state?.let { LyricsTrack(it.title, it.artist, it.durationMs) }
++        val track = state?.let { LyricsTrack(it.title, it.artist, it.durationMs) }
++        if (_track.value != track) _track.value = track
+         updateTicker()
+     }
+ 
+     private val artObserver = Observer<Bitmap?> { bitmap ->
+-        if (bitmap != null) {
+-            deriveAccent(bitmap)
+-        } else {
+-            // Still through the resolver: a chosen lyrics colour is a choice about this screen,
+-            // not about the cover, so it has to survive a track with no artwork.
+-            publishAccent(fallbackTriad)
+-        }
++        panel.resolve(bitmap, ::publishAccent)
+     }
+ 
+     init {
+@@ -194,6 +148,7 @@ class LyricsViewModel @Inject constructor(
+         } else {
+             phoneConnection.musicState.removeObserver(stateObserver)
+             artwork.removeObserver(artObserver)
++            panel.cancel()
+         }
+         updateTicker()
+     }
+@@ -212,15 +167,7 @@ class LyricsViewModel @Inject constructor(
+      * the wrist came up. Cancelling and relaunching makes the new cadence take effect now.
+      */
+     private fun updateTicker() {
+-        tickerJob?.cancel()
+-        tick()
+-        if (!following || state.value !is LyricsUiState.Synced || latestState?.playing != true) return
+-        tickerJob = viewModelScope.launch {
+-            while (isActive) {
+-                delay(if (ambient) AMBIENT_TICK_MS else TICK_MS)
+-                tick()
+-            }
+-        }
++        ticker.update(following, state.value is LyricsUiState.Synced, latestState?.playing == true, ambient)
+     }
+ 
+     /**
+@@ -268,26 +215,8 @@ class LyricsViewModel @Inject constructor(
+      */
+     private fun tick() {
+         if (latestState == null) return
+-        _positionMs.value = phoneConnection.playbackClock.positionNowMs()
+-    }
+-
+-    private fun deriveAccent(bitmap: Bitmap) {
+-        // The player has almost always extracted this very Bitmap already. Reusing its answer is
+-        // not only cheaper, it is what puts the right colour on the *first* frame - see
+-        // AlbumPaletteCache, which exists for the same flash on the Volume and Progress screens.
+-        AlbumPaletteCache.get(bitmap, albumAccentSource, needMaterialSeed)?.let { cached ->
+-            publishAccent(cached)
+-            return
+-        }
+-        viewModelScope.launch(Dispatchers.Default) {
+-            // The shared extraction, honouring the user's album-accent choice, so this screen picks
+-            // the same colour the player does rather than a fourth opinion of its own. Null means
+-            // the cover carried no colour information; keep whatever is showing.
+-            val raw = AlbumPaletteExtraction.extract(bitmap, albumAccentSource, needMaterialSeed)
+-                    ?: return@launch
+-            AlbumPaletteCache.put(bitmap, albumAccentSource, raw)
+-            postAccent(raw)
+-        }
++        val position = phoneConnection.playbackClock.positionNowMs()
++        if (_positionMs.value != position) _positionMs.value = position
+     }
+ 
+     /**
+@@ -314,13 +243,6 @@ class LyricsViewModel @Inject constructor(
+         _accentColor.value = legibleOnBlack(resolved.primary)
+     }
+ 
+-    /** The same, from the extraction coroutine - [deriveAccent] runs off the main thread. */
+-    private fun postAccent(raw: PanelTriad) {
+-        val resolved = resolveLyricsAccent(raw)
+-        _accentTriad.postValue(resolved)
+-        _accentColor.postValue(legibleOnBlack(resolved.primary))
+-    }
+-
+     /**
+      * Jump playback to where [line] begins.
+      *
+@@ -399,9 +321,6 @@ class LyricsViewModel @Inject constructor(
+     private fun legibleOnBlack(color: Int): Int =
+             AdaptiveTextContrast.adapt(color, BLACK_LUMINANCE)
+ 
+-    private fun trackKey(title: String?, artist: String?, durationMs: Long): String =
+-            "${title.orEmpty()}|${artist.orEmpty()}|${durationMs / 1000}"
+-
+     override fun onCleared() {
+         super.onCleared()
+         phoneConnection.setPositionViewer(this, false)
+@@ -410,15 +329,6 @@ class LyricsViewModel @Inject constructor(
+     }
+ 
+     private companion object {
+-        /** Fast enough that a line lands on the beat rather than after it, cheap enough to run
+-         *  while the screen is held on. */
+-        const val TICK_MS = 250L
+-
+-        /** Ambient redraws about once a minute, so anything faster than this is invisible work. */
+-        const val AMBIENT_TICK_MS = 30_000L
+-
+-        /** Long enough for a cold phone-side lookup (two HTTP round trips plus Bluetooth both
+-         *  ways) to be under way, short enough that a genuinely lost request is not left sitting. */
+         /** This screen's backdrop is pure black, so the luminance the accent is measured against
+          *  is a constant rather than something sampled from artwork. */
+         const val BLACK_LUMINANCE = 0f
+diff --git a/wear/src/main/java/com/svartifoss/snfell/watch/view/metadata/MetadataFeed.kt b/wear/src/main/java/com/svartifoss/snfell/watch/view/metadata/MetadataFeed.kt
+index e61891b2..0d4755fc 100644
+--- a/wear/src/main/java/com/svartifoss/snfell/watch/view/metadata/MetadataFeed.kt
++++ b/wear/src/main/java/com/svartifoss/snfell/watch/view/metadata/MetadataFeed.kt
+@@ -35,7 +35,7 @@ class MetadataFeed(
+     private var visible = true
+     private var following = false
+ 
+-    private val lookup = TrackLookup()
++    private val lookup = TrackLookup<Pair<String, String>>()
+ 
+     private val stateObserver = Observer<Resource<MusicState>?> { resource ->
+         onMusicState(resource?.data)
+@@ -122,6 +122,6 @@ class MetadataFeed(
+         _state.value = metadata
+     }
+ 
+-    private fun trackKey(title: String?, artist: String?): String =
+-            "${title.orEmpty().trim()}|${artist.orEmpty().trim()}"
++    private fun trackKey(title: String?, artist: String?) =
++            title.orEmpty().trim() to artist.orEmpty().trim()
+ }
+diff --git a/wear/src/main/java/com/svartifoss/snfell/watch/view/queue/QueueViewModel.kt b/wear/src/main/java/com/svartifoss/snfell/watch/view/queue/QueueViewModel.kt
+index a8aa1116..a70b3cb0 100644
+--- a/wear/src/main/java/com/svartifoss/snfell/watch/view/queue/QueueViewModel.kt
++++ b/wear/src/main/java/com/svartifoss/snfell/watch/view/queue/QueueViewModel.kt
+@@ -1,33 +1,26 @@
+ package com.svartifoss.snfell.watch.view.queue
+ 
+ import android.content.Context
+-import android.graphics.Bitmap
+ import androidx.lifecycle.MediatorLiveData
++import androidx.lifecycle.MutableLiveData
+ import androidx.lifecycle.ViewModel
+ import androidx.lifecycle.viewModelScope
+ import androidx.preference.PreferenceManager
+-import com.svartifoss.snfell.common.AlbumAccentSource
+-import com.svartifoss.snfell.common.AlbumArtSource
+ import com.svartifoss.snfell.common.CustomLists
+-import com.svartifoss.snfell.common.QueuePosition
+-import com.svartifoss.snfell.common.FaceScopedPreferences
+ import com.svartifoss.snfell.common.MiscPreferences
+-import com.svartifoss.snfell.common.PaletteTransforms
+ import com.svartifoss.snfell.common.QueuePaging
++import com.svartifoss.snfell.common.QueuePosition
+ import com.svartifoss.snfell.common.ThemeAppearance
+ import com.svartifoss.snfell.watch.communication.CustomListWithBitmaps
+ import com.svartifoss.snfell.watch.communication.LateCovers
+ import com.svartifoss.snfell.watch.communication.PhoneConnection
+ import com.svartifoss.snfell.watch.theme.WatchTheme
+-import com.svartifoss.snfell.watch.view.panel.AlbumPaletteCache
+-import com.svartifoss.snfell.watch.view.panel.AlbumPaletteExtraction
+ import com.svartifoss.snfell.watch.view.panel.PanelAppearanceResolver
++import com.svartifoss.snfell.watch.view.panel.PanelArtwork
+ import com.svartifoss.snfell.watch.view.panel.PanelTriad
+ import dagger.hilt.android.lifecycle.HiltViewModel
+ import dagger.hilt.android.qualifiers.ApplicationContext
+ import kotlinx.coroutines.CancellationException
+-import kotlinx.coroutines.Dispatchers
+-import kotlinx.coroutines.delay
+ import kotlinx.coroutines.launch
+ import timber.log.Timber
+ import javax.inject.Inject
+@@ -35,10 +28,6 @@ import javax.inject.Inject
+ /** Fallback accent used until the album art produces one - the app-wide default accent. */
+ const val DEFAULT_QUEUE_ACCENT: Int = WatchTheme.ACCENT_DEFAULT
+ 
+-/** How long a "load more" request may stay pending before the row becomes tappable again. Generous
+- *  because the reply carries a page of cover art across Bluetooth, which is genuinely slow. */
+-private const val LOAD_MORE_TIMEOUT_MS = 12_000L
+-
+ /** Now-playing track shown in the queue header. */
+ data class NowPlaying(val title: String, val artist: String, val playing: Boolean)
+ 
+@@ -59,54 +48,16 @@ class QueueViewModel @Inject constructor(
+     /** Read once: preferences are phone-owned and this screen lives for a single visit. */
+     private val appearanceContext = ThemeAppearance.resolve(prefs)
+ 
+-    /** The album triad stands in for a cover that carries no colour, or none at all. */
+-    private val fallbackTriad = PanelTriad(
+-            DEFAULT_QUEUE_ACCENT,
+-            PanelAppearanceResolver.albumToneFallback(DEFAULT_QUEUE_ACCENT, .42f),
+-            PanelAppearanceResolver.albumToneFallback(DEFAULT_QUEUE_ACCENT, .68f))
+-
+-    /** Whether a Material You treatment will read the cover's Material seed - see
+-     *  [PanelAppearanceResolver.materialSeedNeeded]. */
+-    private val needMaterialSeed: Boolean =
+-            PanelAppearanceResolver.materialSeedNeeded(prefs, appearanceContext)
+-
+-    private val albumAccentSource: AlbumAccentSource = AlbumAccentSource.fromPreference(
+-            FaceScopedPreferences.getString(
+-                    prefs,
+-                    MiscPreferences.WEAR_ALBUM_ACCENT_SOURCE,
+-                    appearanceContext))
+-
+-    /**
+-     * The image selected by the active face, rather than unconditionally its source sleeve.
+-     * Queue's tint and ScreenBackdrop must agree with the player when Artist, Online or a custom
+-     * artwork source supplies a replacement picture.
+-     */
+-    val artwork = MediatorLiveData<Bitmap?>().apply {
+-        val source = AlbumArtSource.fromPref(FaceScopedPreferences.getString(
+-                prefs, MiscPreferences.WEAR_ALBUM_ART_SOURCE, appearanceContext))
+-        fun refresh() {
+-            value = source.effectiveArtwork(
+-                    phoneConnection.albumArt.value, phoneConnection.backdropArt.value)
+-        }
+-        value = source.effectiveArtwork(
+-                phoneConnection.albumArt.value, phoneConnection.backdropArt.value)
+-        addSource(phoneConnection.albumArt) { refresh() }
+-        addSource(phoneConnection.backdropArt) { refresh() }
+-    }
+-
+-    /**
+-     * MainActivity has normally already extracted the current cover. Read that answer while this
+-     * ViewModel is constructed, before Compose draws its first loading frame, rather than waiting
+-     * for LiveData to dispatch the same Bitmap on the next main-loop turn.
+-     */
+-    private val cachedAccentTriad = AlbumPaletteCache
+-            .get(artwork.value, albumAccentSource, needMaterialSeed)
+-            ?.let(::resolveAccent)
++    private val panel = PanelArtwork(viewModelScope, phoneConnection, prefs, appearanceContext,
++            emptyPaletteFallback = DEFAULT_QUEUE_ACCENT)
++    val artwork = panel.artwork
+ 
+     /** Where a row far from the playing one reads its cover when it is drawn. */
+     val lateCovers: LateCovers = phoneConnection.lateQueueCovers
+ 
+     private var latestList: CustomListWithBitmaps? = null
++    val loadingMore = MutableLiveData(false)
++    private val page = QueuePageRequest(viewModelScope) { loadingMore.value = it }
+ 
+     val items = MediatorLiveData<List<QueueItemUi>>().apply {
+         addSource(phoneConnection.customList) { list ->
+@@ -120,6 +71,7 @@ class QueueViewModel @Inject constructor(
+             }
+ 
+             latestList = list
++            page.onList(list?.items?.size ?: 0, hasMorePages())
+             value = list?.items?.map { item ->
+                 QueueItemUi(
+                         entryId = item.listItem.entryId,
+@@ -162,38 +114,15 @@ class QueueViewModel @Inject constructor(
+      * installed synchronously, so the usual loading frame still opens in its real accent.
+      */
+     val accentTriad = MediatorLiveData<PanelTriad?>().apply {
+-        value = cachedAccentTriad
++        value = panel.cached()?.let(::resolveAccent)
+         addSource(artwork) { bitmap ->
+-            if (bitmap == null) {
+-                // Still through the resolver: a chosen queue colour is a choice about the queue,
+-                // not about the cover, so it has to survive a track with no artwork - publishing
+-                // the bare fallback here is what made a custom colour vanish on those tracks.
+-                publishAccent(fallbackTriad)
+-            } else {
+-                deriveAccent(bitmap)
++            panel.resolve(bitmap) { raw ->
++                val next = resolveAccent(raw)
++                if (value != next) value = next
+             }
+         }
+     }
+ 
+-    private fun deriveAccent(bitmap: Bitmap) {
+-        // The player has almost always extracted this very Bitmap already - see AlbumPaletteCache.
+-        AlbumPaletteCache.get(bitmap, albumAccentSource, needMaterialSeed)?.let {
+-            publishAccent(it)
+-            return
+-        }
+-        viewModelScope.launch(Dispatchers.Default) {
+-            // The shared extraction, honouring the user's album-accent choice. This screen used to
+-            // take the first named swatch outright, which is a fourth opinion about a question
+-            // AlbumAccentSelection exists to answer once: on a cover whose vibrant swatch is a
+-            // lens flare, the queue went red while the player stayed blue.
+-            val raw = AlbumPaletteExtraction.extract(
+-                    bitmap, albumAccentSource, needMaterialSeed, DEFAULT_QUEUE_ACCENT)
+-                    ?: return@launch
+-            AlbumPaletteCache.put(bitmap, albumAccentSource, raw)
+-            publishAccent(raw)
+-        }
+-    }
+-
+     /**
+      * Applies this screen's own colour settings to a raw album triad and publishes the result.
+      *
+@@ -211,17 +140,6 @@ class QueueViewModel @Inject constructor(
+                 raw,
+                 DEFAULT_QUEUE_ACCENT)
+ 
+-    private fun publishAccent(raw: PanelTriad) {
+-        val resolved = resolveAccent(raw)
+-        // Publish every swatch together. Aside from keeping styles such as Prism internally
+-        // consistent, this lets QueueActivity treat the palette as one readiness signal.
+-        accentTriad.postValue(resolved)
+-    }
+-
+-    /** Monochromatic covers still get two readable tones without fabricating another hue. */
+-    private fun sameHueTone(color: Int, lightness: Float): Int =
+-            PaletteTransforms.sameHueTone(color, lightness)
+-
+     /**
+      * Whether the phone is holding queue entries it hasn't sent yet, so the list should offer to
+      * fetch another page. False for the history fallback and the error row, which are never paged.
+@@ -264,52 +182,23 @@ class QueueViewModel @Inject constructor(
+         }
+     }
+ 
+-    /** True while a "load more" request is in flight, so the row can show progress and not fire
+-     *  twice. Cleared by the arriving list rather than by a timer - the phone answers by replacing
+-     *  the whole DataItem, so a longer list *is* the completion signal. */
+-    val loadingMore = MediatorLiveData<Boolean>().apply {
+-        value = false
+-        addSource(items) { value = false }
+-    }
+-
+-    /** Entries asked for in the most recent request. Grows by a page each time the user loads more,
+-     *  since the phone replaces the list rather than appending to it. */
+-    private var requestedLimit = QueuePaging.PAGE_SIZE
+-
+     private fun hasMorePages(): Boolean {
+         val list = latestList ?: return false
+         if (list.listId != CustomLists.PLAYLIST) return false
+-        return list.items.size < list.totalEntryCount
++        return list.items.size < minOf(list.totalEntryCount, QueuePaging.MAX_ENTRIES)
+     }
+ 
+     /** Asks the phone to send the current playback queue. */
+     fun requestQueue() {
+-        requestedLimit = QueuePaging.PAGE_SIZE
+-        val limit = requestedLimit
+-        viewModelScope.launch { reachedPhone { phoneConnection.openPlaybackQueue(limit) } }
++        page.cancel()
++        viewModelScope.launch { reachedPhone { phoneConnection.openPlaybackQueue(QueuePaging.PAGE_SIZE) } }
+     }
+ 
+     /** Asks for one more page. No-op when everything is already on screen. */
+     fun loadMore() {
+-        if (loadingMore.value == true || !hasMorePages()) return
++        if (!hasMorePages()) return
+         val loaded = latestList?.items?.size ?: return
+-        requestedLimit = QueuePaging.nextLimit(loaded)
+-        val limit = requestedLimit
+-        loadingMore.value = true
+-        viewModelScope.launch {
+-            if (!reachedPhone { phoneConnection.openPlaybackQueue(limit) }) {
+-                // Nothing is coming back from a request that never left, so there is no reason to
+-                // keep the row spinning for the full timeout before a retry is possible.
+-                loadingMore.value = false
+-                return@launch
+-            }
+-            // The arriving list is what normally clears this, but nothing arrives at all if the
+-            // phone is out of range or the request is dropped. Without a floor the row would keep
+-            // spinning forever and, because a request in flight suppresses taps, there would be no
+-            // way to retry short of leaving the screen.
+-            delay(LOAD_MORE_TIMEOUT_MS)
+-            if (loadingMore.value == true) loadingMore.value = false
+-        }
++        page.start(loaded) { limit -> reachedPhone { phoneConnection.openPlaybackQueue(limit) } }
+     }
+ 
+     /** Tells the phone to play the tapped queue entry. */
+diff --git a/wear/src/test/java/com/svartifoss/snfell/watch/view/TrackLookupTest.kt b/wear/src/test/java/com/svartifoss/snfell/watch/view/TrackLookupTest.kt
+index ec0af214..012639e4 100644
+--- a/wear/src/test/java/com/svartifoss/snfell/watch/view/TrackLookupTest.kt
++++ b/wear/src/test/java/com/svartifoss/snfell/watch/view/TrackLookupTest.kt
+@@ -9,7 +9,25 @@ import org.junit.Test
+ 
+ class TrackLookupTest {
+ 
+-    private val lookup = TrackLookup().apply { onVisit() }
++    private val lookup = TrackLookup<String>().apply { onVisit() }
++
++    @Test
++    fun aLateFailureCannotReplaceAnAnswerOrTriggerAnotherLookup() {
++        lookup.shouldAsk("a")
++        assertTrue(lookup.accept("a"))
++        assertFalse(lookup.accept("a", usable = false))
++        lookup.onVisit()
++        assertFalse(lookup.shouldAsk("a"))
++        assertTrue("an enrichment is still welcome", lookup.accept("a"))
++    }
++
++    @Test
++    fun aSeparatorInATitleCannotMatchOneInAnArtist() {
++        val metadata = TrackLookup<Pair<String, String>>()
++        assertTrue(metadata.shouldAsk("a|b" to "c"))
++        assertTrue(metadata.shouldAsk("a" to "b|c"))
++        assertFalse(metadata.accept("a|b" to "c"))
++    }
+ 
+     @Test
+     fun aTrackIsAskedForOncePerVisit() {
+diff --git a/common/src/main/java/com/svartifoss/snfell/common/LyricsLookupKey.kt b/common/src/main/java/com/svartifoss/snfell/common/LyricsLookupKey.kt
+new file mode 100644
+index 00000000..cdca69c0
+--- /dev/null
++++ b/common/src/main/java/com/svartifoss/snfell/common/LyricsLookupKey.kt
+@@ -0,0 +1,10 @@
++package com.svartifoss.snfell.common
++
++/** Keep the two text fields separate. A vertical bar is valid in either one. */
++data class LyricsLookupKey(val title: String, val artist: String, val durationSec: Long) {
++    companion object {
++        /** Both devices group small duration changes by the second used for the lookup. */
++        fun fromMillis(title: String?, artist: String?, durationMs: Long) =
++                LyricsLookupKey(title.orEmpty(), artist.orEmpty(), durationMs / 1000)
++    }
++}
+diff --git a/mobile/src/test/java/com/svartifoss/snfell/music/LyricsCacheTest.kt b/mobile/src/test/java/com/svartifoss/snfell/music/LyricsCacheTest.kt
+new file mode 100644
+index 00000000..00a98a45
+--- /dev/null
++++ b/mobile/src/test/java/com/svartifoss/snfell/music/LyricsCacheTest.kt
+@@ -0,0 +1,90 @@
++package com.svartifoss.snfell.music
++
++import com.svartifoss.snfell.common.LyricsLookupKey
++import com.svartifoss.snfell.common.LyricsStatus
++import kotlinx.coroutines.CompletableDeferred
++import kotlinx.coroutines.CoroutineStart
++import kotlinx.coroutines.async
++import kotlinx.coroutines.awaitCancellation
++import kotlinx.coroutines.cancelAndJoin
++import kotlinx.coroutines.launch
++import kotlinx.coroutines.test.runTest
++import org.junit.Assert.assertEquals
++import org.junit.Assert.assertSame
++import org.junit.Assert.assertTrue
++import org.junit.Test
++
++class LyricsCacheTest {
++    private val cache = LyricsCache(capacity = 2)
++    private val key = LyricsLookupKey.fromMillis("a|b", "c", 1000)
++    private val other = LyricsLookupKey.fromMillis("a", "b|c", 1000)
++    private val answer = LyricsAnswer(LyricsStatus.NONE)
++
++    @Test
++    fun simultaneousRequestsShareOneLookupAndLeaveOtherTracksFree() = runTest {
++        val result = CompletableDeferred<LyricsAnswer>()
++        val first = async(start = CoroutineStart.UNDISPATCHED) {
++            cache.getOrLoad(key) { result.await() }
++        }
++        val retry = async(start = CoroutineStart.UNDISPATCHED) {
++            val same = LyricsLookupKey.fromMillis("a|b", "c", 1999)
++            cache.getOrLoad(same) { error("duplicate lookup") }
++        }
++        val independent = LyricsAnswer(LyricsStatus.PLAIN, plain = "x")
++        assertSame(independent, cache.getOrLoad(other) { independent })
++        result.complete(answer)
++        assertSame(answer, first.await())
++        assertSame(answer, retry.await())
++        assertSame(answer, cache.getOrLoad(key) { error("not cached") })
++    }
++
++    @Test
++    fun aCancelledWaiterDoesNotCancelTheFirstLookup() = runTest {
++        val result = CompletableDeferred<LyricsAnswer>()
++        val first = async(start = CoroutineStart.UNDISPATCHED) { cache.getOrLoad(key) { result.await() } }
++        val waiter = launch(start = CoroutineStart.UNDISPATCHED) {
++            cache.getOrLoad(key) { error("unexpected retry") }
++        }
++        waiter.cancelAndJoin()
++        result.complete(answer)
++        assertSame(answer, first.await())
++    }
++
++    @Test
++    fun aLiveWaiterTakesOverIfTheFirstCallerLeaves() = runTest {
++        val first = launch(start = CoroutineStart.UNDISPATCHED) {
++            cache.getOrLoad(key) { awaitCancellation() }
++        }
++        val waiter = async(start = CoroutineStart.UNDISPATCHED) {
++            cache.getOrLoad(key) { answer }
++        }
++        first.cancelAndJoin()
++        assertSame(answer, waiter.await())
++    }
++
++    @Test
++    fun failuresAreSharedWithCurrentWaitersOnly() = runTest {
++        val result = CompletableDeferred<LyricsAnswer>()
++        val first = async(start = CoroutineStart.UNDISPATCHED) { cache.getOrLoad(key) { result.await() } }
++        val waiter = async(start = CoroutineStart.UNDISPATCHED) {
++            cache.getOrLoad(key) { error("unexpected retry") }
++        }
++        result.complete(LyricsAnswer(LyricsStatus.FAILED))
++        assertEquals(LyricsStatus.FAILED, first.await().status)
++        assertSame(first.await(), waiter.await())
++        val error = runCatching { cache.getOrLoad(key) { error("offline") } }.exceptionOrNull()
++        assertTrue(error is IllegalStateException)
++        assertSame(answer, cache.getOrLoad(key) { answer })
++    }
++
++    @Test
++    fun completedAnswersAreEvictedInOrderOfLastUse() = runTest {
++        cache.getOrLoad(key) { answer }
++        cache.getOrLoad(other) { answer }
++        cache.getOrLoad(key) { error("should be held") }
++        cache.getOrLoad(key.copy(durationSec = 2)) { answer }
++        assertSame(answer, cache.getOrLoad(key) { error("evicted the most recent entry") })
++        val newAnswer = LyricsAnswer(LyricsStatus.NONE)
++        assertSame(newAnswer, cache.getOrLoad(other) { newAnswer })
++    }
++}
+diff --git a/mobile/src/test/java/com/svartifoss/snfell/music/LyricsResponseParsingTest.kt b/mobile/src/test/java/com/svartifoss/snfell/music/LyricsResponseParsingTest.kt
+new file mode 100644
+index 00000000..6380e2a0
+--- /dev/null
++++ b/mobile/src/test/java/com/svartifoss/snfell/music/LyricsResponseParsingTest.kt
+@@ -0,0 +1,38 @@
++package com.svartifoss.snfell.music
++
++import org.junit.Assert.assertEquals
++import org.junit.Assert.assertNull
++import org.junit.Assert.assertTrue
++import org.junit.Test
++
++class LyricsResponseParsingTest {
++    @Test
++    fun invalidTimingCannotOutrankAValidSearchResult() {
++        val results = LyricsFetcher.parseArray("""[
++            {"duration":100,"plainLyrics":"x","syncedLyrics":"x [00:01]"},
++            {"duration":102,"syncedLyrics":"[00:01]y"}
++        ]""")
++        assertNull(results.first().synced)
++        assertEquals("x", results.first().plain)
++        assertEquals(102L, LyricsFetcher.pickBest(results, 100)?.durationSec)
++    }
++
++    @Test
++    fun nullAndNonTextFieldsAreNotDisplayedAsLyrics() {
++        val response = LyricsFetcher.parseExact("""{"plainLyrics":null,"syncedLyrics":null}""")
++        assertNull(response.plain)
++        assertNull(response.synced)
++        assertNull(LyricsFetcher.parseExact("""{"plainLyrics":false}""").plain)
++    }
++
++    @Test
++    fun onlyASuccessfulEmptySearchMeansNoMatches() {
++        assertTrue(LyricsFetcher.parseArray("[]").isEmpty())
++        for (bad in listOf("[", "[null]", "bad response")) {
++            val failure = runCatching { LyricsFetcher.parseArray(bad) }.exceptionOrNull()
++            assertTrue(failure is LyricsFetcher.LookupFailed)
++        }
++        val failure = runCatching { LyricsFetcher.parseExact("{") }.exceptionOrNull()
++        assertTrue(failure is LyricsFetcher.LookupFailed)
++    }
++}
+diff --git a/wear/src/main/java/com/svartifoss/snfell/watch/view/lyrics/LyricsRequest.kt b/wear/src/main/java/com/svartifoss/snfell/watch/view/lyrics/LyricsRequest.kt
+new file mode 100644
+index 00000000..434bb25b
+--- /dev/null
++++ b/wear/src/main/java/com/svartifoss/snfell/watch/view/lyrics/LyricsRequest.kt
+@@ -0,0 +1,41 @@
++package com.svartifoss.snfell.watch.view.lyrics
++
++import kotlinx.coroutines.CoroutineScope
++import kotlinx.coroutines.CoroutineStart
++import kotlinx.coroutines.Job
++import kotlinx.coroutines.awaitCancellation
++import kotlinx.coroutines.currentCoroutineContext
++import kotlinx.coroutines.delay
++import kotlinx.coroutines.ensureActive
++import kotlinx.coroutines.launch
++import kotlinx.coroutines.withTimeoutOrNull
++
++/** Both sends and the deadline belong to the same visible track. An answer cancels all three. */
++internal class LyricsRequest(private val scope: CoroutineScope, private val onFailure: () -> Unit) {
++    private var job: Job? = null
++
++    fun start(send: suspend () -> Unit) {
++        cancel()
++        val next = scope.launch(start = CoroutineStart.LAZY) {
++            try {
++                withTimeoutOrNull<Unit>(25_000L) {
++                    launch { send() }
++                    // A lost message gets one retry. The overall deadline includes time sending it.
++                    delay(7_000L)
++                    send()
++                    awaitCancellation()
++                }
++            } catch (e: Exception) {
++                currentCoroutineContext().ensureActive()
++            }
++            onFailure()
++        }
++        job = next
++        next.start()
++    }
++
++    fun cancel() {
++        job?.cancel()
++        job = null
++    }
++}
+diff --git a/wear/src/main/java/com/svartifoss/snfell/watch/view/lyrics/LyricsTicker.kt b/wear/src/main/java/com/svartifoss/snfell/watch/view/lyrics/LyricsTicker.kt
+new file mode 100644
+index 00000000..665a667d
+--- /dev/null
++++ b/wear/src/main/java/com/svartifoss/snfell/watch/view/lyrics/LyricsTicker.kt
+@@ -0,0 +1,34 @@
++package com.svartifoss.snfell.watch.view.lyrics
++
++import kotlinx.coroutines.CoroutineScope
++import kotlinx.coroutines.Job
++import kotlinx.coroutines.delay
++import kotlinx.coroutines.isActive
++import kotlinx.coroutines.launch
++
++/** A new playback sample can be a seek. Refresh now, but only reschedule a changed cadence. */
++internal class LyricsTicker(private val scope: CoroutineScope, private val tick: () -> Unit) {
++    private var job: Job? = null
++    private var interval: Long? = null
++
++    fun update(visible: Boolean, synced: Boolean, playing: Boolean, ambient: Boolean) {
++        val next = when {
++            !visible || !synced || !playing -> null
++            ambient -> 30_000L
++            else -> 250L
++        }
++        if (next != interval) {
++            job?.cancel()
++            interval = next
++            job = next?.let { period ->
++                scope.launch {
++                    while (isActive) {
++                        delay(period)
++                        tick()
++                    }
++                }
++            }
++        }
++        if (visible) tick()
++    }
++}
+diff --git a/wear/src/main/java/com/svartifoss/snfell/watch/view/panel/PanelArtwork.kt b/wear/src/main/java/com/svartifoss/snfell/watch/view/panel/PanelArtwork.kt
+new file mode 100644
+index 00000000..9fc51e22
+--- /dev/null
++++ b/wear/src/main/java/com/svartifoss/snfell/watch/view/panel/PanelArtwork.kt
+@@ -0,0 +1,82 @@
++package com.svartifoss.snfell.watch.view.panel
++
++import android.content.SharedPreferences
++import android.graphics.Bitmap
++import androidx.lifecycle.MediatorLiveData
++import com.svartifoss.snfell.common.AlbumAccentSource
++import com.svartifoss.snfell.common.AlbumArtSource
++import com.svartifoss.snfell.common.AppearanceContext
++import com.svartifoss.snfell.common.FaceScopedPreferences
++import com.svartifoss.snfell.common.MiscPreferences
++import com.svartifoss.snfell.watch.communication.PhoneConnection
++import com.svartifoss.snfell.watch.theme.WatchTheme
++import kotlinx.coroutines.CoroutineScope
++import kotlinx.coroutines.Dispatchers
++import kotlinx.coroutines.Job
++import kotlinx.coroutines.launch
++import kotlinx.coroutines.withContext
++
++/** The queue and lyrics follow the same sleeve or replacement image as the player. */
++internal class PanelArtwork(
++        private val scope: CoroutineScope,
++        phone: PhoneConnection,
++        prefs: SharedPreferences,
++        appearance: AppearanceContext,
++        private val emptyPaletteFallback: Int? = null
++) {
++    private val source = AlbumAccentSource.fromPreference(FaceScopedPreferences.getString(
++            prefs, MiscPreferences.WEAR_ALBUM_ACCENT_SOURCE, appearance))
++    private val needSeed = PanelAppearanceResolver.materialSeedNeeded(prefs, appearance)
++    private var extraction: Job? = null
++
++    val artwork = MediatorLiveData<Bitmap?>().apply {
++        val selection = AlbumArtSource.fromPref(FaceScopedPreferences.getString(
++                prefs, MiscPreferences.WEAR_ALBUM_ART_SOURCE, appearance))
++        fun selected() = selection.effectiveArtwork(phone.albumArt.value, phone.backdropArt.value)
++        fun refresh() {
++            val next = selected()
++            if (value !== next) value = next
++        }
++        value = selected()
++        addSource(phone.albumArt) { refresh() }
++        addSource(phone.backdropArt) { refresh() }
++    }
++
++    fun cached(): PanelTriad? = AlbumPaletteCache.get(artwork.value, source, needSeed)
++
++    fun cancel() {
++        extraction?.cancel()
++        extraction = null
++    }
++
++    fun resolve(bitmap: Bitmap?, publish: (PanelTriad) -> Unit) {
++        cancel()
++        if (bitmap == null || bitmap.isRecycled) {
++            publish(AlbumPaletteExtraction.fallbackTriad(WatchTheme.ACCENT_DEFAULT))
++            return
++        }
++        AlbumPaletteCache.get(bitmap, source, needSeed)?.let {
++            publish(it)
++            return
++        }
++        // Only pixel extraction runs off main. A superseded job cannot write to the shared
++        // single-entry cache or repaint this screen when its slow extraction finishes.
++        extraction = scope.launch {
++            val raw = withContext(Dispatchers.Default) {
++                try {
++                    AlbumPaletteExtraction.extract(bitmap, source, needSeed, emptyPaletteFallback)
++                } catch (e: RuntimeException) {
++                    // A bitmap can be recycled between the check and the Palette read.
++                    if (!bitmap.isRecycled) throw e
++                    null
++                }
++            }
++            if (bitmap.isRecycled) {
++                publish(AlbumPaletteExtraction.fallbackTriad(WatchTheme.ACCENT_DEFAULT))
++            } else if (raw != null) {
++                AlbumPaletteCache.put(bitmap, source, raw)
++                publish(raw)
++            }
++        }
++    }
++}
+diff --git a/wear/src/main/java/com/svartifoss/snfell/watch/view/queue/QueuePageRequest.kt b/wear/src/main/java/com/svartifoss/snfell/watch/view/queue/QueuePageRequest.kt
+new file mode 100644
+index 00000000..9f3854c5
+--- /dev/null
++++ b/wear/src/main/java/com/svartifoss/snfell/watch/view/queue/QueuePageRequest.kt
+@@ -0,0 +1,52 @@
++package com.svartifoss.snfell.watch.view.queue
++
++import com.svartifoss.snfell.common.QueuePaging
++import kotlinx.coroutines.CoroutineScope
++import kotlinx.coroutines.CoroutineStart
++import kotlinx.coroutines.Job
++import kotlinx.coroutines.awaitCancellation
++import kotlinx.coroutines.job
++import kotlinx.coroutines.launch
++import kotlinx.coroutines.withTimeoutOrNull
++
++/** The phone replaces the whole queue. Cover updates may repeat the old window mid-request. */
++internal class QueuePageRequest(
++        private val scope: CoroutineScope,
++        private val loading: (Boolean) -> Unit
++) {
++    private var pending: Job? = null
++    private var requested = 0
++
++    fun start(loaded: Int, send: suspend (Int) -> Boolean) {
++        if (pending != null || loaded >= QueuePaging.MAX_ENTRIES) return
++        val limit = QueuePaging.nextLimit(loaded)
++        val job = scope.launch(start = CoroutineStart.LAZY) {
++            try {
++                withTimeoutOrNull<Unit>(12_000L) {
++                    if (send(limit)) awaitCancellation()
++                }
++            } finally {
++                // An old send may finish after a second tap has started another page.
++                if (pending === coroutineContext.job) {
++                    pending = null
++                    loading(false)
++                }
++            }
++        }
++        requested = limit
++        pending = job
++        loading(true)
++        job.start()
++    }
++
++    fun onList(size: Int, hasMore: Boolean) {
++        if (!hasMore || size >= requested) cancel()
++    }
++
++    fun cancel() {
++        val old = pending ?: return
++        pending = null
++        old.cancel()
++        loading(false)
++    }
++}
+diff --git a/wear/src/test/java/com/svartifoss/snfell/watch/view/lyrics/LyricsRequestTest.kt b/wear/src/test/java/com/svartifoss/snfell/watch/view/lyrics/LyricsRequestTest.kt
+new file mode 100644
+index 00000000..3231b77a
+--- /dev/null
++++ b/wear/src/test/java/com/svartifoss/snfell/watch/view/lyrics/LyricsRequestTest.kt
+@@ -0,0 +1,69 @@
++package com.svartifoss.snfell.watch.view.lyrics
++
++import kotlinx.coroutines.ExperimentalCoroutinesApi
++import kotlinx.coroutines.awaitCancellation
++import kotlinx.coroutines.test.advanceTimeBy
++import kotlinx.coroutines.test.advanceUntilIdle
++import kotlinx.coroutines.test.currentTime
++import kotlinx.coroutines.test.runCurrent
++import kotlinx.coroutines.test.runTest
++import org.junit.Assert.assertEquals
++import org.junit.Test
++
++@OptIn(ExperimentalCoroutinesApi::class)
++class LyricsRequestTest {
++    @Test
++    fun anAnswerDuringTheRetryDoesNotTurnCancellationIntoAnError() = runTest {
++        var failures = 0
++        var sends = 0
++        val request = LyricsRequest(this) { failures++ }
++        request.start {
++            if (++sends == 2) awaitCancellation()
++        }
++        advanceTimeBy(7_000)
++        runCurrent()
++        assertEquals(2, sends)
++        request.cancel()
++        advanceUntilIdle()
++        assertEquals(0, failures)
++    }
++
++    @Test
++    fun theDeadlineAlsoCoversSuspendedSends() = runTest {
++        val sent = mutableListOf<Long>()
++        val failed = mutableListOf<Long>()
++        LyricsRequest(this) { failed += currentTime }.start {
++            sent += currentTime
++            awaitCancellation()
++        }
++        advanceUntilIdle()
++        assertEquals(listOf(0L, 7_000L), sent)
++        assertEquals(listOf(25_000L), failed)
++    }
++
++    @Test
++    fun skippingAndHidingCancelTheOriginalSendAndItsRetry() = runTest {
++        var failures = 0
++        val sent = mutableListOf<String>()
++        val request = LyricsRequest(this) { failures++ }
++        request.start {
++            sent += "first"
++            awaitCancellation()
++        }
++        runCurrent()
++        request.start { sent += "second" }
++        runCurrent()
++        request.cancel()
++        advanceUntilIdle()
++        assertEquals(listOf("first", "second"), sent)
++        assertEquals(0, failures)
++    }
++
++    @Test
++    fun aRealSendErrorFailsImmediatelyAndOnlyOnce() = runTest {
++        val failures = mutableListOf<Long>()
++        LyricsRequest(this) { failures += currentTime }.start { error("offline") }
++        advanceUntilIdle()
++        assertEquals(listOf(0L), failures)
++    }
++}
+diff --git a/wear/src/test/java/com/svartifoss/snfell/watch/view/lyrics/LyricsTickerTest.kt b/wear/src/test/java/com/svartifoss/snfell/watch/view/lyrics/LyricsTickerTest.kt
+new file mode 100644
+index 00000000..6b72b501
+--- /dev/null
++++ b/wear/src/test/java/com/svartifoss/snfell/watch/view/lyrics/LyricsTickerTest.kt
+@@ -0,0 +1,46 @@
++package com.svartifoss.snfell.watch.view.lyrics
++
++import kotlinx.coroutines.ExperimentalCoroutinesApi
++import kotlinx.coroutines.test.advanceTimeBy
++import kotlinx.coroutines.test.currentTime
++import kotlinx.coroutines.test.runTest
++import org.junit.Assert.assertEquals
++import org.junit.Test
++
++@OptIn(ExperimentalCoroutinesApi::class)
++class LyricsTickerTest {
++    @Test
++    fun anotherPlayingSampleRefreshesNowWithoutPostponingTheNextTick() = runTest {
++        val ticks = mutableListOf<Long>()
++        val ticker = LyricsTicker(backgroundScope) { ticks += currentTime }
++        ticker.update(visible = true, synced = true, playing = true, ambient = false)
++        advanceTimeBy(200)
++        ticker.update(visible = true, synced = true, playing = true, ambient = false)
++        advanceTimeBy(100)
++        assertEquals(listOf(0L, 200L, 250L), ticks)
++    }
++
++    @Test
++    fun wakingUpImmediatelyRestoresTheFastCadenceAndHidingStopsIt() = runTest {
++        val ticks = mutableListOf<Long>()
++        val ticker = LyricsTicker(backgroundScope) { ticks += currentTime }
++        ticker.update(visible = true, synced = true, playing = true, ambient = true)
++        advanceTimeBy(31_000)
++        ticker.update(visible = true, synced = true, playing = true, ambient = false)
++        advanceTimeBy(300)
++        ticker.update(visible = false, synced = true, playing = true, ambient = false)
++        advanceTimeBy(60_000)
++        assertEquals(listOf(0L, 30_000L, 31_000L, 31_250L), ticks)
++    }
++
++    @Test
++    fun pausedAndUntimedScreensOnlyRefreshOnDemand() = runTest {
++        val ticks = mutableListOf<Long>()
++        val ticker = LyricsTicker(backgroundScope) { ticks += currentTime }
++        ticker.update(visible = true, synced = true, playing = false, ambient = false)
++        advanceTimeBy(5_000)
++        ticker.update(visible = true, synced = false, playing = true, ambient = false)
++        advanceTimeBy(5_000)
++        assertEquals(listOf(0L, 5_000L), ticks)
++    }
++}
+diff --git a/wear/src/test/java/com/svartifoss/snfell/watch/view/queue/QueuePageRequestTest.kt b/wear/src/test/java/com/svartifoss/snfell/watch/view/queue/QueuePageRequestTest.kt
+new file mode 100644
+index 00000000..bda2e94e
+--- /dev/null
++++ b/wear/src/test/java/com/svartifoss/snfell/watch/view/queue/QueuePageRequestTest.kt
+@@ -0,0 +1,78 @@
++package com.svartifoss.snfell.watch.view.queue
++
++import com.svartifoss.snfell.common.QueuePaging
++import kotlinx.coroutines.CompletableDeferred
++import kotlinx.coroutines.ExperimentalCoroutinesApi
++import kotlinx.coroutines.NonCancellable
++import kotlinx.coroutines.awaitCancellation
++import kotlinx.coroutines.test.advanceTimeBy
++import kotlinx.coroutines.test.advanceUntilIdle
++import kotlinx.coroutines.test.currentTime
++import kotlinx.coroutines.test.runCurrent
++import kotlinx.coroutines.test.runTest
++import kotlinx.coroutines.withContext
++import org.junit.Assert.assertEquals
++import org.junit.Test
++
++@OptIn(ExperimentalCoroutinesApi::class)
++class QueuePageRequestTest {
++    @Test
++    fun anArtworkRefreshAndRepeatedTapsDoNotTriggerAnExtraPage() = runTest {
++        val loading = mutableListOf<Boolean>()
++        val requests = mutableListOf<Int>()
++        val page = QueuePageRequest(this, loading::add)
++        page.start(26) { requests.add(it) }
++        runCurrent()
++        page.onList(26, hasMore = true)
++        page.start(26) { requests.add(it) }
++        runCurrent()
++        assertEquals(listOf(46), requests)
++        assertEquals(listOf(true), loading)
++        page.onList(46, hasMore = true)
++        assertEquals(listOf(true, false), loading)
++    }
++
++    @Test
++    fun aPreviousTimeoutCannotReleaseTheNextRequest() = runTest {
++        val events = mutableListOf<Pair<Long, Boolean>>()
++        val page = QueuePageRequest(this) { events += currentTime to it }
++        page.start(20) { true }
++        advanceTimeBy(5_000)
++        page.onList(40, hasMore = true)
++        page.start(40) { awaitCancellation() }
++        advanceUntilIdle()
++        assertEquals(listOf(0L to true, 5_000L to false, 5_000L to true, 17_000L to false), events)
++    }
++
++    @Test
++    fun aLateFailedSendCannotEndTheNextRequest() = runTest {
++        val finish = CompletableDeferred<Boolean>()
++        val loading = mutableListOf<Boolean>()
++        val page = QueuePageRequest(this, loading::add)
++        page.start(20) { withContext(NonCancellable) { finish.await() } }
++        runCurrent()
++        page.onList(40, hasMore = true)
++        page.start(40) { true }
++        finish.complete(false)
++        runCurrent()
++        assertEquals(listOf(true, false, true), loading)
++        page.onList(43, hasMore = false)
++        assertEquals(listOf(true, false, true, false), loading)
++    }
++
++    @Test
++    fun failedRequestsAllowImmediateRetryAndTheMaximumIsRespected() = runTest {
++        val requests = mutableListOf<Int>()
++        val page = QueuePageRequest(this) {}
++        repeat(2) {
++            page.start(190) { limit ->
++                requests += limit
++                false
++            }
++            runCurrent()
++        }
++        page.start(QueuePaging.MAX_ENTRIES) { error("already full") }
++        assertEquals(listOf(200, 200), requests)
++        assertEquals(0L, currentTime)
++    }
++}

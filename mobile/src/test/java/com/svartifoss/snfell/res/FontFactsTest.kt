@@ -1,8 +1,11 @@
 package com.svartifoss.snfell.res
 
 import com.svartifoss.snfell.R
+import com.svartifoss.snfell.common.TrackTimeFormat
 import com.svartifoss.snfell.common.scene.FontFacts
 import com.svartifoss.snfell.common.scene.SceneFaces
+import com.svartifoss.snfell.common.scene.SceneLine
+import com.svartifoss.snfell.common.scene.SceneMoment
 import com.svartifoss.snfell.view.settings.WatchFontCatalog
 import java.io.File
 import org.junit.Assert.assertEquals
@@ -48,11 +51,38 @@ class FontFactsTest {
     }
 
     @Test
-    fun `it reads every font there is`() {
+    fun `it reads every font there is, and each can write a track time`() {
         val fonts = folder.listFiles { file -> file.extension in setOf("ttf", "otf") }!!
         assertTrue(fonts.size > 100)
         fonts.forEach { font ->
-            assertTrue("${font.name} has no letters", FontFacts.read { font.inputStream() }.draws("Abc 123"))
+            val facts = FontFacts.read { font.inputStream() }
+            assertTrue("${font.name} has no letters", facts.draws("Abc 123"))
+            assertTrue("${font.name} cannot write a track time", facts.draws("0123456789:/"))
+        }
+    }
+
+    /** A sign its font lacks would put the whole line in Google Sans. */
+    @Test
+    fun `every family writes the time that is left in its own letters`() {
+        val song = SceneMoment().apply { durationMs = 90_000L }
+        val left = SceneFaces.of("satellite")!!.scene.lines(song).single { it.part == SceneLine.Part.TIME }
+        val time = TrackTimeFormat.format(song.durationMs)
+        assertEquals("the sign of the approved drawing", "−$time", left.text)
+
+        val names = R.font::class.java.fields.associate { it.getInt(null) to it.name }
+        val picker = File(folder, "../values").listFiles()!!.firstNotNullOf {
+            Regex("<string-array name=\"wear_font_values\"[^>]*>(.*?)</string-array>", RegexOption.DOT_MATCHES_ALL)
+                    .find(it.readText())?.groupValues?.get(1)
+        }
+        val families = Regex("<item>([^<]+)</item>").findAll(picker).map { it.groupValues[1] }
+                .mapNotNull { key -> WatchFontCatalog.bundledResourceFor(key)?.let(names::get)?.let { key to it } }
+                .toList()
+        assertTrue(families.size > 100)
+        families.forEach { (family, file) ->
+            // A hyphen only where there is no minus sign. Every one of them has the hyphen.
+            val sign = if (facts(file).draws("−")) "−" else "-"
+            assertEquals(family, sign + time, left.timedIn(family).text)
+            assertTrue(family, facts(file).draws(sign))
         }
     }
 

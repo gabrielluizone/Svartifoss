@@ -37,7 +37,9 @@ class UserFontListenerService : WearableListenerService() {
      * moment the transfer got going. The same reasoning `MusicService.SHUTDOWN_SCOPE` records for
      * its shutdown notification.
      */
-    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+    companion object {
+        private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+    }
 
     override fun onDataChanged(dataEvents: DataEventBuffer) {
         super.onDataChanged(dataEvents)
@@ -49,12 +51,13 @@ class UserFontListenerService : WearableListenerService() {
                 ?.freeze()
                 ?: return
 
+        val version = UserFont.nextUpdate()
         val fingerprint = item.data?.toString(Charsets.UTF_8).orEmpty()
         val asset = item.assets[CommPaths.ASSET_USER_FONT]
         if (asset == null) {
             // No asset on the item means the user cleared their font, which is a real instruction
             // and not an empty delivery - a watch already rendering with it has to stop.
-            if (UserFont.clear(this)) {
+            if (UserFont.clear(this, version)) {
                 Timber.d("The phone cleared its imported font")
                 republish()
             }
@@ -64,14 +67,14 @@ class UserFontListenerService : WearableListenerService() {
 
         val context = applicationContext
         scope.launch {
-            val bytes = try {
+            val stored = try {
                 Wearable.getDataClient(context).getFdForAsset(asset).await().inputStream
-                        .use { it.readBytes() }
+                        ?.use { UserFont.store(context, it, fingerprint, version) } ?: false
             } catch (e: Exception) {
                 Timber.w(e, "Could not read the imported font from the phone")
                 return@launch
             }
-            if (UserFont.store(context, bytes, fingerprint)) republish()
+            if (stored) republish()
         }
     }
 
