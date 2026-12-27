@@ -7,6 +7,7 @@
 - **Basalt, the first of the new layouts.** The basalt columns behind the Svartifoss waterfall. The water falls where the song is, and the rock it has passed is lit by the cover. Every song has a wall of its own, and pausing turns the water to ice.
 - **Four more new layouts.** On Satellite the cover goes around the title once in a song and trails a ribbon of its colors, with the next cover waiting at the top. On Lunar the cover is a moon that is new when the song starts and full when it ends. Stars gives every song a constellation of its own, drawn line by line as it plays. On Kaleido sixteen wedges of the cover light up one after another and turn slowly around the title.
 - **And four that are objects.** Movement is a watch dial whose colored hand goes round once in a song. Cassette winds the cover from one spool to the other. Acoustic puts the text between the strings of a guitar, with the rosette as the progress. Tuner is the scale of a radio, where the next song is the next station.
+- **Buttons of glass.** The playback buttons and the mini buttons can be glass now. The cover shines through them and bends at their edges, and they take their color from the music. You choose the kind: light glass with dark icons, or dark glass with white ones. The playback buttons can also mix the two, light at the sides with a dark pause. On Glance and KitKat the three buttons part when the music starts and run together when it pauses. Frosted glass hides more of the cover and is easier to read. Find it under Watch → Player → Controls → Playback buttons, and under Watch → Mini buttons. The always-on screen has no glass.
 - **Learn the gestures on the watch.** A short lesson on the first opening shows each gesture as a drawing with what it does on your watch. The whole list stays in the actions menu, under How to use, and a tip appears now and then.
 - **Restart the track without looking.** The Restart track action answers with two short vibrations. In a podcast or an audiobook the first press asks, so a slip never loses your place.
 - **Act on the first tap of the always-on screen.** A new option under Always-on, off by default, for watches with Wear OS 5 or newer. The tap that wakes the screen then also counts.
@@ -49,6 +50,7 @@
 - **New switches in the phone app.** An outline and a knob in the app's colour when on, and grey when off or not available. They look the same on every screen.
 - **New notices on the phone.** The white bar at the bottom is now a wide pill that follows the app’s theme, on every screen. It shows what changed, with the cover when there is one, and a ring around the cover shows how long Undo is still there. Pull it in any direction to put it away.
 - **Small text on the watch is larger.** The artist and the track time were tiny on Poster, Studio, Aurora and a few other layouts. On a small watch, Glance draws its quick buttons slightly smaller so the time above them stays readable.
+- **Two mini-button backgrounds have clearer names.** Glass (uniform) is now Translucent black, and Glass (light) is Translucent white. They look the same as before.
 - **Play and pause match, and turn into each other.** The triangle opens into the two bars, as in Android's own media controls, where one icon used to fade into the other. Both are outlines now on every layout with a play button, Chat included. Glance and KitKat keep their filled pair, and you can pick another one under Watch → Player → Controls → Playback icons.
 - **The waves are the ones of Android's media player.** Same shape, size and speed, with a gap before the part that is left. They lie flat when the music pauses. This covers the progress ring, the progress bar shown while you seek, and the volume bar.
 - **A tap in the middle answers the same way on every layout.** Play or pause shows in the ring of the tap, where some layouts showed only the ring or nothing. **Flash icon on tap**, under Watch → Player → Controls, turns it off on all of them. A layout with its play button in the middle changes that button instead. The icons you pick for play and pause now apply to every layout too.
@@ -79,6 +81,7 @@
 
 ### Fixed
 
+- **The preview draws the playback buttons of Expressive and Material as the watch does.** Expressive's were too pale, and Material's side buttons sat too close to the middle.
 - **The preview shows Artist's own always-on screen.** The phone drew the classic one instead of the one on the watch.
 - **The heart matches SoundCloud.** It showed a track as liked when it was not, and the other way round.
 - **The mini-button curves look different from each other.** With three buttons, Soft, Medium and Curved drew the same row on the watch. Each now tilts its buttons its own amount.

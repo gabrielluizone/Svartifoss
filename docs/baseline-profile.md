@@ -19,7 +19,7 @@ tools/baseline-profile/make-rules.py phone phone.txt > mobile/src/main/baseline-
 - Use the debug build, because its names are the ones in the source. The release's names change with every build.
 - The watch needs Android 13 or newer and takes about 45 seconds. `OpenScreenReceiver`, in debug builds only, opens the screens that `adb` cannot start by itself.
 - The phone takes about a minute. On the Pixel 3 (Android 10) the first start after an install is not recorded: the file that Android writes to is missing until the app creates it, some seconds later. The script starts the app twice for that reason.
-- A recording shows only the layout that is chosen at that moment, while new installs open on Expressive. `make-rules.py` therefore adds the whole package of layouts on the watch and the whole preview on the phone. If either moves or gets another name, change it there too.
+- A recording shows only the layout that is chosen at that moment, while new installs open on Expressive. `make-rules.py` therefore adds the whole package of layouts on the watch, the whole preview on the phone and the glass buttons on both. The two files that ship were recorded before the glass, so it comes in with the next recording. If one of them moves or gets another name, change it there too.
 - **Do not record with method tracing** (`am start --start-profiler`). It was tried on the Pixel 3: a start took over 20 seconds and Android showed "Svartifoss isn't responding".
 
 Record again before a big release, or after a change that replaces the first screens. Rules for code that is gone do no harm, they only stop helping.

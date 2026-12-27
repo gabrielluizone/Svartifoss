@@ -6,14 +6,38 @@ Requested from comments on r/WearOS, December 2026. What is done, what is not, a
 
 - Always-on: the clock on every style, text and rings inside the glass, other screens give way to the player, first-tap option, cover and Up Next off for new installs.
 - Gestures: lesson, help screen in the actions menu, tips, restart with two vibrations and a question in long content, feedback on every control.
+- Glass, playback and mini buttons: see below.
 - Like, watch half: `LikeStatus`, `LikeLook`, optimistic drawing that goes back, messages, a question before a blind press removes a like.
 
 ## Not done
 
 1. **Like button picture.** `MusicState.likeButton` would let the watch show the player's own picture while the state is not known. The phone does not send it yet.
 2. **Gestures.** A card about the always-on screen in the phone guide.
-3. **Glass controls.** Proposed: a global `wear_control_material` (`material` by default, `glass`) with a reduce transparency switch, drawn by one function in `common`; the cover blurred once per track, a translucent fill, a thin light border and a highlight at the top; text never on clear glass; none of it in always-on. Call it Glass, since Liquid Glass is Apple's name.
+3. **Glass for the volume, the quick panel and the Up Next pill.** They still have their own styles only.
 4. **Checks.** Large font and 192 dp for the lesson, the help and the messages. Lit pixels after the change.
+
+## Glass
+
+Asked for as a choice between Material and Liquid Glass. The model is a concept video by a fan ([r/GoogleAndroidPixelHub, December 2026](https://www.reddit.com/r/GoogleAndroidPixelHub/comments/1yu3zza/)), not something Google has announced. The app calls it Glass, since Liquid Glass is Apple's name.
+
+- **Where it is chosen.** Player → Controls → Playback buttons, on Expressive, Material, Glance and KitKat, and Mini buttons → Mini buttons background, on every layout. It is a new value of those two settings and not a new setting, so every layout keeps its look and published themes keep working in older versions. The picture picker shows it on the cover before it is applied.
+- **Two tones.** Light glass always has dark icons, dark glass always has white ones. The playback buttons can also mix them as in the video: light at the sides, with a dark pause.
+- **Playing or paused by shape.** On Glance and KitKat the three buttons are one sheet that parts while the music plays and runs together when it pauses. It moves on a short spring and stands still after about half a second.
+- **Reduced transparency.** That is what frosted glass is for: at least 86% of its own colour instead of 56%, no bent picture.
+- **Readable on any cover.** The tint gets thicker where the cover works against the icon, until the contrast is 3.6:1. `GlassBakerTest` checks white, black, grey and busy covers. The guideline asks for 3:1.
+- **No blur in real time.** The cover is softened once for each song, away from the main thread, and the glass is worked out once and kept. The always-on screen has none.
+
+Measured on a Pixel 3 on its small cores at about 1.2 GHz, as a stand-in for the processor of a watch. Medians, with the code already warm:
+
+| What | Small cores | Large cores |
+| --- | --- | --- |
+| Softening the cover, once for each song, clear or frosted | 13 or 26 ms | 6.8 or 14.8 ms |
+| The row while it plays, once | 6.7 ms | 2.4 ms |
+| The row while it is paused, once | 8.1 ms | 2.6 ms |
+| The row while it parts, at each frame of the spring | 10.4 ms | 3.5 ms |
+| One mini button, once | 1.15 ms | 0.39 ms |
+
+The very first sheet takes 158 to 199 ms on a small core because its code is not translated yet, so the watch makes one in the background before it is needed. Not measured: a real watch, and the battery.
 
 ## Found
 

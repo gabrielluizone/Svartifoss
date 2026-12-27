@@ -9,10 +9,12 @@ import sys
 
 # Only in debug builds, so they would match nothing in a release.
 DEBUG_ONLY = re.compile(r"L(com/svartifoss/snfell/(watch/)?debug/|androidx/compose/ui/tooling/)")
-# A recording shows the one layout that was chosen. The others get the same treatment.
+# A recording shows the one layout that was chosen. The others get the same treatment, and so does the
+# glass, whose first picture takes many times as long while its code is not translated.
+GLASS = "HPLcom/svartifoss/snfell/common/glass/**->**(**)**"
 WHOLE = {
-    "watch": ["HPLcom/svartifoss/snfell/watch/view/face/**->**(**)**", "Lcom/svartifoss/snfell/watch/view/face/**;"],
-    "phone": ["HPLcom/svartifoss/snfell/view/watchface/WatchPreviewView;->**(**)**"],
+    "watch": ["HPLcom/svartifoss/snfell/watch/view/face/**->**(**)**", "Lcom/svartifoss/snfell/watch/view/face/**;", GLASS],
+    "phone": ["HPLcom/svartifoss/snfell/view/watchface/WatchPreviewView;->**(**)**", GLASS],
 }
 PRIMITIVES = dict(void="V", boolean="Z", byte="B", char="C", short="S", int="I", long="J", float="F", double="D")
 OLD_METHOD = re.compile(r"(\S+) ([^(]+)\.([^.(]+)\(([^)]*)\)")
