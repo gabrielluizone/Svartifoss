@@ -67,7 +67,7 @@
     "textShadowColorMode": ["black", "album", "white", "custom"],
     "textOutlineStyle": ["none", "hairline", "thin", "medium", "bold"],
     "textBackdropStyle": ["none", "highlight", "soft", "block"],
-    "seekStyle": ["plain", "pill", "expressive", "material", "white", "giant", "split", "glass_white", "translucent_album", "glow_album", "outline", "solid_theme", "solid_album", "micro", "shadow", "underline", "hairline", "giant_album", "mono", "tonal_dark", "terminal", "compact_pill", "square_album", "stacked_pill", "badge", "glass_bar", "lcd", "outline_square", "ribbon", "bubble_time", "split_tone"],
+    "seekStyle": ["plain", "pill", "expressive", "material", "white", "giant", "split", "glass_white", "translucent_album", "glow_album", "outline", "solid_theme", "solid_album", "micro", "shadow", "underline", "hairline", "giant_album", "mono", "tonal_dark", "terminal", "compact_pill", "square_album", "stacked_pill", "badge", "glass_bar", "lcd", "outline_square", "ribbon", "bubble_time", "split_tone", "basalt", "satellite", "movement", "swell", "cassette", "acoustic", "lunar", "departures", "cutout", "tuner", "countdown", "ticket", "transit", "side_a", "wheel", "stars", "encore", "bento", "eight_bit", "kaleido", "cookie"],
     "shadingColorMode": ["black", "album", "desaturated", "custom"],
     "splitPanel": ["blur", "solid"],
     "albumArtSource": ["local", "online", "artist"],

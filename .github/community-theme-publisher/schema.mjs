@@ -57,6 +57,7 @@ function valueMinimumAppVersions() {
             volumeStyle: layoutPanels50,
             quickPanelStyle: layoutPanels50,
             upNextPillStyle: layoutPanels50,
+            seekStyle: layoutPanels50,
             // The queue of Basalt is an older style, so it asks for nothing new.
             overlayStyle: layoutQueues50,
             seekLayout: Object.freeze(["edge_wave"]),
