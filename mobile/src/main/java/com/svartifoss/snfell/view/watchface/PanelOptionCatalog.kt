@@ -80,6 +80,7 @@ internal object PanelOptionCatalog {
 
     private val SKINNED = listOf(
             "wear_volume_style", "wear_quick_panel_style", "wear_up_next_pill_style",
+            "wear_seek_style",
             // Basalt's queue is older than the panels and keeps its own name and drawing.
             "wear_queue_style")
 

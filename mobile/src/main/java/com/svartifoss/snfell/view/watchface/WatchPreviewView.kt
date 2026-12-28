@@ -3,6 +3,7 @@ package com.svartifoss.snfell.view.watchface
 import com.svartifoss.snfell.common.panel.PanelColors
 import com.svartifoss.snfell.common.panel.PanelSkin
 import com.svartifoss.snfell.common.panel.PanelSkins
+import com.svartifoss.snfell.common.panel.SeekSkinMeter
 import com.svartifoss.snfell.common.panel.SkinPen
 import com.svartifoss.snfell.common.scene.SceneTypes
 import com.svartifoss.snfell.common.scene.SceneType
@@ -7750,14 +7751,32 @@ class WatchPreviewView @JvmOverloads constructor(
         // Mirrors applySeekPanelLayout on the watch: the edge family keeps the bezel ring and only
         // scales its stroke, while the remaining layouts author their own meter geometry.
         val edgeRing = seekLayout in setOf("edge", "edge_thin", "edge_thick", "edge_wave")
-        if (edgeRing) {
+        val strokeScale = when (seekLayout) {
+            "edge_thin" -> 0.5f
+            "edge_thick" -> 1.8f
+            else -> 1f
+        }
+        // A layout's seek style draws its own meter and plate, as on the watch.
+        val skin = PanelSkins.of(seekStyle)
+        val skinColors = PanelColors(progressAccent,
+                resolveSecondaryTint(progressMode, progressCustom, progressDesaturated),
+                resolveTertiaryTint(progressMode, progressCustom, progressDesaturated))
+        if (skin != null && SeekSkinMeter.drawsRing(seekLayout)) {
+            val metrics = edgeSeekRingMetrics(geometry.radius, dp, strokeScale)
+            SeekSkinMeter.ring(SkinPen(dp(1f)).on(canvas), skin, geometry.cx, geometry.cy,
+                    metrics.radius, metrics.stroke, metrics.startDegrees, metrics.sweepDegrees,
+                    progressFraction(), skinColors)
+        } else if (edgeRing) {
             drawEdgeSeekRing(canvas, geometry.cx, geometry.cy, geometry.radius, dp,
-                    strokeScale = when (seekLayout) {
-                        "edge_thin" -> 0.5f
-                        "edge_thick" -> 1.8f
-                        else -> 1f
-                    },
+                    strokeScale = strokeScale,
                     style = if (seekLayout == "edge_wave") "wave" else progressStyle)
+        } else if (skin != null && seekLayout != "wave_timeline") {
+            canvas.save()
+            canvas.translate(geometry.bounds.left, geometry.bounds.top)
+            SeekSkinMeter.panel(SkinPen(dp(1f)).on(canvas), skin, seekLayout,
+                    geometry.bounds.width(), geometry.bounds.height(), progressFraction(),
+                    skinColors)
+            canvas.restore()
         } else {
             when (seekLayout) {
                 "segments" -> drawPreviewSeekTimeline(
@@ -7799,10 +7818,38 @@ class WatchPreviewView @JvmOverloads constructor(
             canvas.save()
             canvas.translate(0f, readoutShift)
         }
-        drawOverlayReadout(
-                canvas, "1:07", seekStyle, geometry, dp, total = "3:12",
-                accent = progressAccent)
+        if (skin != null) {
+            drawSkinReadout(canvas, "1:07", skin, skinColors, geometry, dp)
+        } else {
+            drawOverlayReadout(
+                    canvas, "1:07", seekStyle, geometry, dp, total = "3:12",
+                    accent = progressAccent)
+        }
         if (readoutShift != 0f) canvas.restore()
+    }
+
+    /** The scrub time on a layout's own plate. */
+    private fun drawSkinReadout(
+            canvas: Canvas,
+            content: String,
+            skin: PanelSkin,
+            colors: PanelColors,
+            geometry: PreviewGeometry,
+            dp: (Float) -> Float
+    ) {
+        resetTrackTextPaint()
+        textPaint.style = Paint.Style.FILL
+        textPaint.typeface = watchUiTypeface(bold = true)
+        textPaint.textAlign = Paint.Align.CENTER
+        textPaint.textSize = dp(30f)
+        val pad = dp(14f)
+        val half = textPaint.measureText(content) / 2f + pad
+        val halfHeight = dp(27f)
+        skin.plate(SkinPen(dp(1f)).on(canvas), RectF(geometry.cx - half, geometry.cy - halfHeight,
+                geometry.cx + half, geometry.cy + halfHeight), colors)
+        textPaint.color = skin.ink(colors)
+        canvas.drawText(content, geometry.cx,
+                geometry.cy - (textPaint.ascent() + textPaint.descent()) / 2f, textPaint)
     }
 
     private fun drawOverlayReadout(
