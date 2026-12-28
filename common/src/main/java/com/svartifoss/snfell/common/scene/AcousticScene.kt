@@ -42,8 +42,11 @@ internal object AcousticScene : Scene() {
     private val STRINGS = listOf(StringOf(50.5f, 2.5f, 2.6f), StringOf(75.5f, 2.05f, 2.3f), StringOf(100f, 1.65f, 2f),
             StringOf(125f, 1.25f, 1.7f), StringOf(149.5f, 1f, 1.4f), StringOf(174f, .8f, 1.1f))
 
-    /** How many pieces of the rosette are lit: those whose middle the song has passed. */
-    fun litAt(heard: Float): Int = floor(heard * PIECES + .5f).toInt().coerceIn(0, PIECES)
+    /**
+     * How many steps of the rosette are lit. Each piece takes three: its diamond, then the triangle
+     * above the seam that follows it, then the one below.
+     */
+    fun stepsAt(heard: Float): Int = floor(heard * PIECES * 3 + .5f).toInt().coerceIn(0, PIECES * 3)
 
     override fun prepare(song: SceneSong, pen: ScenePen): Prepared = Acoustic(song, pen)
 
@@ -60,9 +63,9 @@ internal object AcousticScene : Scene() {
 
         override fun draw(pen: ScenePen, now: SceneMoment) {
             pen.picture(guitar)
-            val pieces = if (now.isMessage) 0 else litAt(now.heard)
-            if (pieces > 0) {
-                if (pieces != sliced) cut(pieces)
+            val steps = if (now.isMessage) 0 else stepsAt(now.heard)
+            if (steps > 0) {
+                if (steps != sliced) cut(steps)
                 pen.canvas.drawPath(slice, pen.shade(lit))
             }
             if (!now.acousticStrings) return
@@ -93,26 +96,38 @@ internal object AcousticScene : Scene() {
             cubicTo(CENTER - half / 3f, y + by * 4f / 3f, CENTER + half / 3f, y + by * 4f / 3f, CENTER + half, y)
         }
 
-        /** The part of the rosette that is lit. Its two ends run between the pieces and not through them. */
-        private fun cut(pieces: Int) {
-            sliced = pieces
+        /** The part of the rosette that is lit. Its ends run between the shapes and not through them. */
+        private fun cut(steps: Int) {
+            sliced = steps
             slice.rewind()
-            if (pieces == PIECES) {
+            if (steps == PIECES * 3) {
                 slice.addCircle(CENTER, CENTER, SceneMath.RADIUS, Path.Direction.CW)
                 return
             }
-            val end = pieces * 360f / PIECES
+            val diamonds = (steps + 2) / 3
+            val turn = diamonds * AROUND / PIECES
             val out = OUTSIDE + 1f
-            slice.moveTo(across(INSIDE - 1f, SEAM), up(INSIDE - 1f, SEAM))
+            val inside = INSIDE - 1f
+            // The band over the lit diamonds, with the seams between them, and no triangle at either end.
+            slice.moveTo(across(inside, SEAM), up(inside, SEAM))
             slice.lineTo(across(MIDDLE, 0f), up(MIDDLE, 0f))
             slice.lineTo(across(out, SEAM), up(out, SEAM))
-            slice.arcTo(CENTER - out, CENTER - out, CENTER + out, CENTER + out, SEAM * DEGREES - 90f, end, false)
-            val turn = end / DEGREES
+            slice.arcTo(CENTER - out, CENTER - out, CENTER + out, CENTER + out, SEAM * DEGREES - 90f,
+                    (turn - 2 * SEAM) * DEGREES, false)
             slice.lineTo(across(MIDDLE, turn), up(MIDDLE, turn))
-            slice.lineTo(across(INSIDE - 1f, turn + SEAM), up(INSIDE - 1f, turn + SEAM))
-            val inside = INSIDE - 1f
+            slice.lineTo(across(inside, turn - SEAM), up(inside, turn - SEAM))
             slice.arcTo(CENTER - inside, CENTER - inside, CENTER + inside, CENTER + inside,
-                    end + SEAM * DEGREES - 90f, -end, false)
+                    (turn - SEAM) * DEGREES - 90f, -(turn - 2 * SEAM) * DEGREES, false)
+            slice.close()
+            // Then the two at the seam after the last diamond, the upper one first.
+            if ((steps + 1) / 3 == diamonds) seam(turn, out)
+            if (steps / 3 == diamonds) seam(turn, inside)
+        }
+
+        private fun seam(turn: Float, foot: Float) {
+            slice.moveTo(across(foot, turn - SEAM), up(foot, turn - SEAM))
+            slice.lineTo(across(foot, turn + SEAM), up(foot, turn + SEAM))
+            slice.lineTo(across(MIDDLE, turn), up(MIDDLE, turn))
             slice.close()
         }
     }

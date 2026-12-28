@@ -103,6 +103,7 @@
 
 ### Fixed
 
+- **Acoustic lights its rosette in order.** The diamond, then the triangle above it, then the one below, where the two triangles came on together.
 - **A new artwork filter or style reaches the layouts at once.** The cover drawn inside a layout kept the previous treatment until the next song.
 - Watch covers and previews now detect black padding along the edges of video thumbnails without cropping dark album artwork.
 - **Cancelling a seek from the edge no longer flashes the ring.** Sliding to the center and lifting drew the default progress ring for an instant before the player came back.
