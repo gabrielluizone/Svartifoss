@@ -557,6 +557,8 @@ data class NowPlayingFaceState(
          *  announces “Previous” for a button configured as Volume, Search, etc. */
         val skipIconChoice: String = "follow",
         val centerIconOverride: androidx.compose.ui.graphics.ImageBitmap? = null,
+        /** Player-supplied play and pause, in that order. User-provided pictures stay independent. */
+        val playerTransport: Pair<android.graphics.Bitmap, android.graphics.Bitmap>? = null,
         val centerIconTintable: Boolean = true,
         val leftOverridesGlyph: Boolean = false,
         val rightOverridesGlyph: Boolean = false,

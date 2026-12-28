@@ -15,6 +15,7 @@ import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.scaleIn
+import androidx.compose.animation.scaleOut
 import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.togetherWith
 import androidx.compose.animation.core.FastOutLinearInEasing
@@ -3035,6 +3036,32 @@ internal fun PlayPauseIcon(
         pauseSize: Dp = size,
         playOffsetX: Dp = 0.dp
 ) {
+    state.playerTransport?.let { (play, pause) ->
+        val playImage = remember(play) { play.asImageBitmap() }
+        val pauseImage = remember(pause) { pause.asImageBitmap() }
+        val filter = ColorFilter.tint(tint())
+        // Key by playback alone. A fresh copy of the same icons or a tint change is not a tap.
+        if (WatchMotion.decoration) {
+            AnimatedContent(
+                    targetState = state.playing,
+                    modifier = modifier.size(maxOf(size, pauseSize)),
+                    contentAlignment = Alignment.Center,
+                    transitionSpec = {
+                        val motion = tween<Float>(TransportMorph.DURATION_MS, easing = PlayPauseEasing)
+                        (fadeIn(motion) + scaleIn(motion, initialScale = .88f)) togetherWith
+                                (fadeOut(motion) + scaleOut(motion, targetScale = .88f))
+                    },
+                    label = "playerPlayPause"
+            ) { playing ->
+                Image(if (playing) pauseImage else playImage, contentDescription = null,
+                        colorFilter = filter, modifier = Modifier.size(if (playing) pauseSize else size))
+            }
+        } else {
+            Image(if (state.playing) pauseImage else playImage, contentDescription = null,
+                    colorFilter = filter, modifier = modifier.size(if (state.playing) pauseSize else size))
+        }
+        return
+    }
     state.centerIconOverride?.let {
         Image(bitmap = it, contentDescription = null,
                 colorFilter = if (state.centerIconTintable) ColorFilter.tint(tint()) else null,

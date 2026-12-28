@@ -1335,6 +1335,10 @@ class MusicViewModel @Inject constructor(
     // Only play is optically centred, even when another action uses the very same PNG.
     private val decodedPlayerIcons = mutableMapOf<Pair<String, String>, Bitmap>()
 
+    /** Both drawings must be available together while Compose fades out the previous one. */
+    internal var playerTransport: Pair<Bitmap, Bitmap>? = null
+        private set
+
     private fun publishPlayerIcons() {
         val keys = latestMusicState?.playerIconKeysMap.orEmpty()
         decodedPlayerIcons.keys.removeAll { (action, key) -> keys[action] != key }
@@ -1349,6 +1353,9 @@ class MusicViewModel @Inject constructor(
                 put(action, bitmap)
             }
         }
+        val play = icons[StandardActions.ACTION_PLAY]
+        val pause = icons[StandardActions.ACTION_PAUSE]
+        playerTransport = if (play != null && pause != null) play to pause else null
         // Each set of buttons has the drawings of its own state from the start, so a pause only
         // changes the set and never waits for an icon.
         playbackConfig.playerIcons = playerIconsWhile(playing = true, icons)

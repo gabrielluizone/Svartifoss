@@ -3726,6 +3726,9 @@ class MainActivity : WearCompanionWatchActivity(),
                     centerIconOverride = center?.takeIf { action ->
                         action.overridesGlyph && CenterTapFeedback.mark(action.key, it.playing) != null
                     }?.icon?.toFaceIcon(),
+                    playerTransport = if (center?.usePlayerIcon == true &&
+                            CenterTapFeedback.mark(center.key, it.playing) != null &&
+                            center.key in config.playerIcons) viewModel.playerTransport else null,
                     centerIconTintable = center?.iconTintable ?: true,
                     leftOverridesGlyph = leftSide?.overridesGlyph == true,
                     rightOverridesGlyph = rightSide?.overridesGlyph == true,
