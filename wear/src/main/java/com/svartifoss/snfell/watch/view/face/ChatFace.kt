@@ -68,6 +68,7 @@ import com.svartifoss.snfell.common.MiniButtonSurfaces
 import com.svartifoss.snfell.common.glass.GlassBehind
 import com.svartifoss.snfell.common.glass.GlassShape
 import com.svartifoss.snfell.common.glass.GlassTint
+import com.svartifoss.snfell.watch.view.compose.moonShadow
 import com.svartifoss.snfell.watch.view.glass.glass
 import com.svartifoss.snfell.common.R as commonR
 import com.svartifoss.snfell.R
@@ -464,6 +465,7 @@ private fun Avatar(
             modifier = Modifier
                     .size(size)
                     .clip(shape.toComposeShape(size))
+                    .moonShadow(shape.isMoon, state.moonHeard)
                     .background(accent.copy(alpha = .55f)),
             contentAlignment = Alignment.Center
     ) {

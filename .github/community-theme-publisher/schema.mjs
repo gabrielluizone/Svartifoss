@@ -56,6 +56,8 @@ function valueMinimumAppVersions() {
         }),
         "5.0": Object.freeze({
             albumArtFilter: Object.freeze(["pixel"]),
+            coverShape: Object.freeze(["cookie", "moon"]),
+            queueCoverShape: Object.freeze(["cookie", "moon"]),
             volumeStyle: layoutPanels50,
             quickPanelStyle: layoutPanels50,
             upNextPillStyle: layoutPanels50,

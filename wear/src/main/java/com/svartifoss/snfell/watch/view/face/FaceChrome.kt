@@ -128,6 +128,7 @@ import com.svartifoss.snfell.common.ResolvedBackgroundLayer
 import com.svartifoss.snfell.common.SHADING_MAX_MULTIPLIER
 import com.svartifoss.snfell.watch.util.WatchMotion
 import com.svartifoss.snfell.watch.theme.GoogleSansFamily
+import com.svartifoss.snfell.watch.view.compose.LobesShape
 import com.svartifoss.snfell.watch.view.compose.SuperellipseShape
 import com.svartifoss.snfell.watch.view.compose.drawAccentFloorGlow
 import com.svartifoss.snfell.watch.view.compose.trackMarquee
@@ -1556,11 +1557,12 @@ internal fun ChronoAmbientFace(state: NowPlayingFaceState) {
  * cards, Note's disc, Chat's avatar and Metadata's thumbnail - and each corner is a *fraction* of
  * the size, so they must derive it the same way or the same choice reads as a different shape on
  * each. Absolute corners, matching the phone preview's Canvas - see [CoverShape]. The superellipse
- * is the one entry that is not a rounded rectangle, so it is answered first and never reaches the
- * corner arithmetic below.
+ * and the lobes are not rounded rectangles, so they are answered first and never reach the corner
+ * arithmetic below. A moon is cut here as a circle; its shadow is [moonShadow].
  */
 internal fun CoverShape.toComposeShape(size: Dp): Shape = when {
     isSuperellipse -> SuperellipseShape
+    isLobed -> LobesShape
     this == CoverShape.CIRCLE -> CircleShape
     isUniform -> RoundedCornerShape(size * topLeft)
     else -> AbsoluteRoundedCornerShape(

@@ -91,6 +91,7 @@ import androidx.wear.compose.material3.Text
 import com.svartifoss.snfell.R
 import com.svartifoss.snfell.common.BitmapBlur
 import com.svartifoss.snfell.common.CoverCorners
+import com.svartifoss.snfell.common.MoonPhase
 import com.svartifoss.snfell.common.QueueAppearance
 import com.svartifoss.snfell.common.QueuePosition
 import com.svartifoss.snfell.common.QueueRouteColors
@@ -116,8 +117,10 @@ import com.svartifoss.snfell.watch.view.compose.CurvedClock
 import com.svartifoss.snfell.watch.view.compose.CurvedScrollIndicator
 import com.svartifoss.snfell.watch.view.compose.EqualizerBars
 import com.svartifoss.snfell.watch.view.compose.LoadingBars
+import com.svartifoss.snfell.watch.view.compose.LobesShape
 import com.svartifoss.snfell.watch.view.compose.SuperellipseShape
 import com.svartifoss.snfell.watch.view.compose.CurvedListScaling
+import com.svartifoss.snfell.watch.view.compose.moonShadow
 import com.svartifoss.snfell.watch.view.compose.trackMarquee
 import com.svartifoss.snfell.watch.view.panel.PanelBackdropLayer
 import com.svartifoss.snfell.watch.view.panel.ScreenBackdrop
@@ -547,6 +550,7 @@ private data class CoverCornersShape(val corners: CoverCorners) : Shape {
         if (corners.superellipse) {
             return SuperellipseShape.createOutline(size, layoutDirection, density)
         }
+        if (corners.lobed) return LobesShape.createOutline(size, layoutDirection, density)
         val side = min(size.width, size.height)
         return Outline.Rounded(RoundRect(
                 left = 0f,
@@ -1116,6 +1120,7 @@ private fun QueueRow(
                     node = offset?.let(QueueShape::node),
                     size = metrics.artworkSize,
                     clip = coverClip,
+                    moon = appearance.coverCorners.moon,
                     colors = routeColors)
             Spacer(Modifier.width(10.dp))
         } else {
@@ -1137,6 +1142,7 @@ private fun QueueRow(
                                             Modifier
                                         })
                                 .clip(coverClip)
+                                .moonShadow(appearance.coverCorners.moon, MoonPhase.RESTING)
                 )
                 Spacer(Modifier.width(10.dp))
             }
@@ -1248,6 +1254,7 @@ private fun RouteStation(
         node: QueueShape.Node?,
         size: Dp,
         clip: Shape,
+        moon: Boolean,
         colors: QueueRouteColors
 ) {
     Box(Modifier.size(size), contentAlignment = Alignment.Center) {
@@ -1282,7 +1289,8 @@ private fun RouteStation(
                                         Modifier
                                     })
                             .clip(clip)
-                            .border(if (now) 2.5.dp else 1.5.dp, ring, clip))
+                            .border(if (now) 2.5.dp else 1.5.dp, ring, clip)
+                            .moonShadow(moon, MoonPhase.RESTING))
         } else {
             Canvas(Modifier.fillMaxSize()) { drawRouteNode(node, colors) }
         }

@@ -106,4 +106,15 @@ class CoverShapeTest {
         assertEquals(CoverShape.CIRCLE, CoverShape.fromPreference("hexagon", CoverShape.CIRCLE))
         assertEquals(CoverShape.ROUNDED, CoverShape.fromPreference(null))
     }
+
+    @Test
+    fun `the cookie and the moon keep a circle as their stand-in`() {
+        listOf(CoverShape.COOKIE, CoverShape.MOON).forEach { shape ->
+            assertArrayEquals("$shape", FloatArray(8) { 50f }, shape.radii(100f), 1e-4f)
+        }
+        assertFalse(CoverShape.COOKIE.isUniform)
+        assertTrue(CoverCorners.of(CoverShape.COOKIE).lobed)
+        assertTrue(CoverCorners.of(CoverShape.MOON).moon)
+        assertEquals(CoverShape.MOON, CoverShape.parse("moon"))
+    }
 }

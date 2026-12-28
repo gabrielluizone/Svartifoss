@@ -104,5 +104,7 @@
         <item>ส่วนโค้ง</item>
         <item>ก้อนกรวด</item>
         <item>โล่</item>
+        <item>@string/wear_cover_shape_cookie</item>
+        <item>@string/wear_cover_shape_moon</item>
     </string-array>
 </resources>

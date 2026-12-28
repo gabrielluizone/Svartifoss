@@ -23,10 +23,12 @@ package com.svartifoss.snfell.common
  * layout direction, and a leaf that mirrored in a right-to-left locale on the watch alone would be
  * the preview disagreeing with the wrist.
  *
- * One entry is not a rectangle at all: [SUPERELLIPSE] is a curve that bends the whole way round
- * (see [Superellipse]), which no radius at any corner can draw. It still carries a corner fraction
- * so a consumer that has not learned about it draws something close rather than nothing, but every
- * renderer here checks [isSuperellipse] first and draws the real outline.
+ * Two entries are not rectangles at all: [SUPERELLIPSE] is a curve that bends the whole way round
+ * (see [Superellipse]) and [COOKIE] has soft points ([Lobes]), which no radius at any corner can
+ * draw. They still carry a corner fraction so a consumer that has not learned about them draws
+ * something close rather than nothing, but every renderer here checks [isSuperellipse] and
+ * [isLobed] first and draws the real outline. [MOON] is cut as a circle, and whoever draws it also
+ * draws the shadow of [MoonPhase] over the picture.
  */
 enum class CoverShape(
         val preferenceValue: String,
@@ -36,7 +38,11 @@ enum class CoverShape(
         val bottomLeft: Float,
         /** Drawn as a [Superellipse] instead of a rounded rectangle; the corners are then only the
          *  nearest rounded-rectangle stand-in. */
-        val isSuperellipse: Boolean = false
+        val isSuperellipse: Boolean = false,
+        /** Drawn as [Lobes], with the circle as its stand-in. */
+        val isLobed: Boolean = false,
+        /** A disc with the shadow of [MoonPhase] over it, which follows the song. */
+        val isMoon: Boolean = false
 ) {
     /** A generously rounded square - the Carousel rail's reference look. */
     ROUNDED("rounded", 0.08f),
@@ -68,16 +74,22 @@ enum class CoverShape(
     PEBBLE("pebble", 0.42f, 0.24f, 0.36f, 0.14f),
 
     /** The arch turned over: a square top on a fully rounded base. */
-    SHIELD("shield", 0.06f, 0.06f, 0.5f, 0.5f);
+    SHIELD("shield", 0.06f, 0.06f, 0.5f, 0.5f),
+
+    /** The Cookie layout's frame: a circle with twelve soft points. */
+    COOKIE("cookie", 0.5f, 0.5f, 0.5f, 0.5f, isLobed = true),
+
+    /** The Lunar layout's moon: a disc that the song lights from dark to full. */
+    MOON("moon", 0.5f, 0.5f, 0.5f, 0.5f, isMoon = true);
 
     constructor(preferenceValue: String, corner: Float) :
             this(preferenceValue, corner, corner, corner, corner)
 
     /** Whether all four corners share one radius - such a shape can be drawn by the simplest
      *  primitive each renderer has, and a circle by its dedicated one. Never true of a
-     *  [Superellipse], whose uniform stand-in corners are not what is drawn. */
+     *  [Superellipse] or of [Lobes], whose uniform stand-in corners are not what is drawn. */
     val isUniform: Boolean
-        get() = !isSuperellipse && topLeft == topRight && topRight == bottomRight &&
+        get() = !isSuperellipse && !isLobed && topLeft == topRight && topRight == bottomRight &&
                 bottomRight == bottomLeft
 
     /**

@@ -207,6 +207,8 @@
         <item>Arch</item>
         <item>Pebble</item>
         <item>Shield</item>
+        <item>@string/wear_cover_shape_cookie</item>
+        <item>@string/wear_cover_shape_moon</item>
     </string-array>
     <string-array name="wear_cover_shape_extra_values" translatable="false">
         <item>leaf</item>
@@ -214,5 +216,7 @@
         <item>arch</item>
         <item>pebble</item>
         <item>shield</item>
+        <item>cookie</item>
+        <item>moon</item>
     </string-array>
 </resources>

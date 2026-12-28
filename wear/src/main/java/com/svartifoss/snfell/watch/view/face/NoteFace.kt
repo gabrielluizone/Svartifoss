@@ -35,6 +35,7 @@ import com.svartifoss.snfell.common.TextBlockPosition
 import com.svartifoss.snfell.common.color.SchemeProvenance
 import com.svartifoss.snfell.watch.theme.WatchTheme
 import com.svartifoss.snfell.watch.view.compose.FaceClock
+import com.svartifoss.snfell.watch.view.compose.moonShadow
 
 /**
  * Note: the track as a single line of text, the way a watch renders a message notification.
@@ -191,6 +192,7 @@ private fun CoverDisc(
             modifier = modifier
                     .size(size)
                     .clip(shape.toComposeShape(size))
+                    .moonShadow(shape.isMoon, state.moonHeard)
                     .background(Color(state.accentColor).copy(alpha = if (art == null) .5f else 1f)),
             contentAlignment = Alignment.Center
     ) {

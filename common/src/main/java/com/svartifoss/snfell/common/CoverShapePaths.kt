@@ -14,22 +14,31 @@ import android.graphics.RectF
  */
 object CoverShapePaths {
 
-    fun path(shape: CoverShape, rect: RectF): Path =
-            if (shape.isSuperellipse) superellipse(rect)
-            else rounded(rect, shape.radii(rect.width()))
+    fun path(shape: CoverShape, rect: RectF): Path = when {
+        shape.isSuperellipse -> superellipse(rect)
+        shape.isLobed -> lobes(rect)
+        else -> rounded(rect, shape.radii(rect.width()))
+    }
 
-    fun path(corners: CoverCorners, rect: RectF): Path =
-            if (corners.superellipse) superellipse(rect)
-            else rounded(rect, corners.radii(rect.width()))
+    fun path(corners: CoverCorners, rect: RectF): Path = when {
+        corners.superellipse -> superellipse(rect)
+        corners.lobed -> lobes(rect)
+        else -> rounded(rect, corners.radii(rect.width()))
+    }
 
     private fun rounded(rect: RectF, radii: FloatArray) = Path().apply {
         addRoundRect(rect, radii, Path.Direction.CW)
     }
 
-    private fun superellipse(rect: RectF) = Path().apply {
-        val points = Superellipse.outline(rect.left, rect.top, rect.right, rect.bottom)
+    private fun superellipse(rect: RectF) =
+            polygon(Superellipse.outline(rect.left, rect.top, rect.right, rect.bottom))
+
+    private fun lobes(rect: RectF) =
+            polygon(Lobes.outline(rect.left, rect.top, rect.right, rect.bottom))
+
+    private fun polygon(points: FloatArray) = Path().apply {
         moveTo(points[0], points[1])
-        for (index in 1 until Superellipse.POINT_COUNT) {
+        for (index in 1 until points.size / 2) {
             lineTo(points[index * 2], points[index * 2 + 1])
         }
         close()

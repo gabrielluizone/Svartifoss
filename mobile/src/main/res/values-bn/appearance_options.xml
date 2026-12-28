@@ -104,5 +104,7 @@
         <item>আর্চ</item>
         <item>নুড়ি</item>
         <item>শিল্ড</item>
+        <item>@string/wear_cover_shape_cookie</item>
+        <item>@string/wear_cover_shape_moon</item>
     </string-array>
 </resources>

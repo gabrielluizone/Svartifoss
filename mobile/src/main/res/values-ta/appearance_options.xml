@@ -104,5 +104,7 @@
         <item>வளைவு</item>
         <item>கூழாங்கல்</item>
         <item>கேடயம்</item>
+        <item>@string/wear_cover_shape_cookie</item>
+        <item>@string/wear_cover_shape_moon</item>
     </string-array>
 </resources>

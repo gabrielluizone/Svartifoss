@@ -46,7 +46,7 @@ class AppearanceOptionCatalogTest {
             listOf("wear_carousel_card_shape", "wear_note_cover_shape", "wear_chat_cover_shape",
                     "wear_metadata_cover_shape", "wear_queue_cover_shape").map { key ->
                 Catalog(key, "wear_cover_shape_extra_entries", "wear_cover_shape_extra_values",
-                        "coverShape", listOf("leaf", "drop", "arch", "pebble", "shield"))
+                        "coverShape", listOf("leaf", "drop", "arch", "pebble", "shield", "cookie", "moon"))
             }
 
     @Test

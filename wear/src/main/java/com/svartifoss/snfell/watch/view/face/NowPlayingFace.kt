@@ -8,6 +8,7 @@ import androidx.compose.ui.graphics.Shadow
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
+import com.svartifoss.snfell.common.MoonPhase
 import com.svartifoss.snfell.common.TransportColors
 import com.svartifoss.snfell.common.TransportRow
 import com.svartifoss.snfell.common.glass.GlassBehind
@@ -862,6 +863,10 @@ interface NowPlayingFaceListener {
 
 /** One press of previous or next. [count] tells two presses the same way apart. */
 data class SkipNudge(val next: Boolean, val count: Int)
+
+/** How far the song is for a cover cut as a moon, which stands still where nothing says. */
+internal val NowPlayingFaceState.moonHeard: Float
+    get() = if (live || durationMs <= 0L) MoonPhase.RESTING else progress
 
 internal fun NowPlayingFaceState.skipGlyph(next: Boolean): Int? =
         if (if (next) rightOverridesGlyph else leftOverridesGlyph) null

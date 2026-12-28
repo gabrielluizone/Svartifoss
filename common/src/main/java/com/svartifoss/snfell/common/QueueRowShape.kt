@@ -248,7 +248,9 @@ data class CoverCorners(
         val topRight: Float,
         val bottomRight: Float,
         val bottomLeft: Float,
-        val superellipse: Boolean = false
+        val superellipse: Boolean = false,
+        val lobed: Boolean = false,
+        val moon: Boolean = false
 ) {
 
     /** The eight Canvas radii for a cover [size] pixels across, in `Path.addRoundRect` order. */
@@ -271,7 +273,7 @@ data class CoverCorners(
             }
 
     val isUniform: Boolean
-        get() = !superellipse && topLeft == topRight && topRight == bottomRight &&
+        get() = !superellipse && !lobed && topLeft == topRight && topRight == bottomRight &&
                 bottomRight == bottomLeft
 
     companion object {
@@ -279,7 +281,7 @@ data class CoverCorners(
 
         fun of(shape: CoverShape) = CoverCorners(
                 shape.topLeft, shape.topRight, shape.bottomRight, shape.bottomLeft,
-                superellipse = shape.isSuperellipse)
+                superellipse = shape.isSuperellipse, lobed = shape.isLobed, moon = shape.isMoon)
     }
 }
 

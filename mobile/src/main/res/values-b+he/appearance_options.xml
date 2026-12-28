@@ -104,5 +104,7 @@
         <item>קשת</item>
         <item>חלוק אבן</item>
         <item>מגן</item>
+        <item>@string/wear_cover_shape_cookie</item>
+        <item>@string/wear_cover_shape_moon</item>
     </string-array>
 </resources>

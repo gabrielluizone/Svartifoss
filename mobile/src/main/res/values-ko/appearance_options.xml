@@ -104,5 +104,7 @@
         <item>아치</item>
         <item>자갈</item>
         <item>실드</item>
+        <item>@string/wear_cover_shape_cookie</item>
+        <item>@string/wear_cover_shape_moon</item>
     </string-array>
 </resources>

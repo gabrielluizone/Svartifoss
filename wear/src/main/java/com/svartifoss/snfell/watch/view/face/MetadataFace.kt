@@ -43,6 +43,7 @@ import com.svartifoss.snfell.common.TrackMetadataFields.Group
 import com.svartifoss.snfell.proto.TrackMetadata
 import com.svartifoss.snfell.watch.util.WatchMotion
 import com.svartifoss.snfell.watch.view.compose.FaceClock
+import com.svartifoss.snfell.watch.view.compose.moonShadow
 import kotlin.math.roundToInt
 import kotlinx.coroutines.delay
 
@@ -177,7 +178,8 @@ private fun Identity(
                 art = art,
                 modifier = Modifier
                         .size(size)
-                        .clip(coverShape.toComposeShape(size)))
+                        .clip(coverShape.toComposeShape(size))
+                        .moonShadow(coverShape.isMoon, state.moonHeard))
         Box(Modifier.height(screen * FaceGeometry.Metadata.COVER_GAP_FRACTION))
     }
 

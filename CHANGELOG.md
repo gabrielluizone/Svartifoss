@@ -4,6 +4,7 @@
 
 ### Added
 
+- **Cookie and Moon cover shapes.** The cover shape list of Carousel, Note, Chat, Metadata and the queue gained the twelve soft points of the Cookie layout and the Lunar layout's moon, which fills as the song plays.
 - **The 8-bit cover for any theme.** A new artwork filter, 8-bit, draws the cover in points and few shades, as the 8-bit layout does, on every layout and background. A blur chosen as the album art style now also reaches the covers drawn inside the layouts.
 - Countdown lets you place the title and artist independently on the left, right, top or bottom.
 - Acoustic can hide the guitar strings while the rosette continues to show playback progress.

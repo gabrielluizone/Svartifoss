@@ -104,5 +104,7 @@
         <item>拱形</item>
         <item>鵝卵石</item>
         <item>盾牌</item>
+        <item>@string/wear_cover_shape_cookie</item>
+        <item>@string/wear_cover_shape_moon</item>
     </string-array>
 </resources>

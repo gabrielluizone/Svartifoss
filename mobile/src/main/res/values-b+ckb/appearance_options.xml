@@ -104,5 +104,7 @@
         <item>کەوانە</item>
         <item>بەردۆکە</item>
         <item>قەڵغان</item>
+        <item>@string/wear_cover_shape_cookie</item>
+        <item>@string/wear_cover_shape_moon</item>
     </string-array>
 </resources>

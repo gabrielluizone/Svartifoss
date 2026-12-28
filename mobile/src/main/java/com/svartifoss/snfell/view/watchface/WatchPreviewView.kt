@@ -2,6 +2,8 @@ package com.svartifoss.snfell.view.watchface
 
 import com.svartifoss.snfell.common.CoverPixels
 import com.svartifoss.snfell.common.CoverTreatment
+import com.svartifoss.snfell.common.MoonPhase
+import com.svartifoss.snfell.common.MoonShadow
 import com.svartifoss.snfell.common.panel.PanelColors
 import com.svartifoss.snfell.common.panel.PanelSkin
 import com.svartifoss.snfell.common.panel.PanelSkins
@@ -480,6 +482,11 @@ class WatchPreviewView @JvmOverloads constructor(
     private val prefs: SharedPreferences = PreferenceManager.getDefaultSharedPreferences(context)
 
     private val fillPaint = Paint(Paint.ANTI_ALIAS_FLAG)
+
+    /** The shadow of a cover cut as a moon, mirroring the watch's `moonShadow`. One follows the
+     *  song and one stands still, so that neither is made again for the other. */
+    private val songMoon = MoonShadow()
+    private val restingMoon = MoonShadow()
     private val strokePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.STROKE }
     private val previewMeterPath = android.graphics.Path()
     private val textPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { textAlign = Paint.Align.CENTER }
@@ -10664,6 +10671,7 @@ class WatchPreviewView @JvmOverloads constructor(
         val saved = canvas.save()
         canvas.clipPath(CoverShapePaths.path(corners, box))
         drawArtwork(canvas, art, box, 255, filter = AlbumArtFilter.NONE)
+        if (corners.moon) restingMoon.draw(canvas, box, MoonPhase.RESTING)
         canvas.restoreToCount(saved)
     }
 
@@ -13987,6 +13995,10 @@ class WatchPreviewView @JvmOverloads constructor(
                         ColorUtils.setAlphaComponent(Color.BLACK, (shade * 255f).toInt())
                 canvas.drawRect(rect, fillPaint)
             }
+            if (shape.isMoon && art != null) {
+                if (dx == 0f) songMoon.draw(canvas, rect, progressFraction())
+                else restingMoon.draw(canvas, rect, MoonPhase.RESTING)
+            }
             canvas.restore()
         }
 
@@ -14649,6 +14661,7 @@ class WatchPreviewView @JvmOverloads constructor(
                 fillPaint.color = ColorUtils.setAlphaComponent(accent, 0x8C)
                 canvas.drawRect(avatarRect, fillPaint)
             }
+            if (avatarShape.isMoon) songMoon.draw(canvas, avatarRect, progressFraction())
             canvas.restore()
         }
 
@@ -15090,6 +15103,7 @@ class WatchPreviewView @JvmOverloads constructor(
             canvas.save()
             canvas.clipPath(CoverShapePaths.path(coverShape, rect))
             drawArtwork(canvas, art, rect, 255, filter = AlbumArtFilter.NONE)
+            if (coverShape.isMoon) songMoon.draw(canvas, rect, progressFraction())
             canvas.restore()
             y += coverSide + screen * geo.COVER_GAP_FRACTION
         }
@@ -15575,6 +15589,7 @@ class WatchPreviewView @JvmOverloads constructor(
                 fillPaint.color = ColorUtils.setAlphaComponent(accent, 0x80)
                 canvas.drawRect(discRect, fillPaint)
             }
+            if (discShape.isMoon) songMoon.draw(canvas, discRect, progressFraction())
             canvas.restore()
         }
 

@@ -2305,6 +2305,8 @@
     <string name="setting_wear_chat_show_cover">Cover art</string>
     <string name="setting_wear_metadata_cover_shape">Metadata cover shape</string>
     <string name="setting_wear_metadata_show_cover">Cover art</string>
+    <string name="wear_cover_shape_cookie">Cookie</string>
+    <string name="wear_cover_shape_moon">Moon phase</string>
     <string-array name="wear_cover_shape_entries">
         <item>Rounded</item>
         <item>Square</item>

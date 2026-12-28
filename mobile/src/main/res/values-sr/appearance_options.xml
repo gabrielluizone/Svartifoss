@@ -104,5 +104,7 @@
         <item>Лук</item>
         <item>Облутак</item>
         <item>Штит</item>
+        <item>@string/wear_cover_shape_cookie</item>
+        <item>@string/wear_cover_shape_moon</item>
     </string-array>
 </resources>

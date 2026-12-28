@@ -104,5 +104,7 @@
         <item>Дуга</item>
         <item>Галька</item>
         <item>Щит</item>
+        <item>@string/wear_cover_shape_cookie</item>
+        <item>@string/wear_cover_shape_moon</item>
     </string-array>
 </resources>

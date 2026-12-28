@@ -104,5 +104,7 @@
         <item>Bue</item>
         <item>Småstein</item>
         <item>Skjold</item>
+        <item>@string/wear_cover_shape_cookie</item>
+        <item>@string/wear_cover_shape_moon</item>
     </string-array>
 </resources>

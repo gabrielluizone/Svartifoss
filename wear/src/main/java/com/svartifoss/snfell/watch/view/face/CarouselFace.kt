@@ -44,8 +44,10 @@ import androidx.compose.ui.unit.sp
 import androidx.wear.compose.material3.Text
 import com.svartifoss.snfell.common.CoverShape
 import com.svartifoss.snfell.common.FaceGeometry
+import com.svartifoss.snfell.common.MoonPhase
 import com.svartifoss.snfell.common.RoundScreenText
 import com.svartifoss.snfell.watch.view.compose.FaceClock
+import com.svartifoss.snfell.watch.view.compose.moonShadow
 
 /**
  * Carousel: the queue *is* the screen.
@@ -162,6 +164,8 @@ private fun CarouselFrameContent(
     val nearOffset = screen * .17f
     val farOffset = screen * .32f
     val shape = cardShape.toComposeShape(cardSize)
+    // A neighbour is another song, so its moon does not follow this one.
+    val beside = MoonPhase.RESTING.takeIf { cardShape.isMoon }
 
     // How many lines the title settled on, fed back from its own layout pass. Without it the inset
     // would have to assume the worst case and permanently narrow single-line titles, which is the
@@ -257,20 +261,21 @@ private fun CarouselFrameContent(
         ) {
             // Painted outermost-first so each nearer card overlaps the one behind it.
             frame.farPreviousArt?.let {
-                CarouselCardImage(it, farSize, shape, Modifier.offset(x = -farOffset), FAR_SHADE)
+                CarouselCardImage(it, farSize, shape, Modifier.offset(x = -farOffset), FAR_SHADE, beside)
             }
             frame.farNextArt?.let {
-                CarouselCardImage(it, farSize, shape, Modifier.offset(x = farOffset), FAR_SHADE)
+                CarouselCardImage(it, farSize, shape, Modifier.offset(x = farOffset), FAR_SHADE, beside)
             }
             frame.previousArt?.let {
-                CarouselCardImage(it, nearSize, shape, Modifier.offset(x = -nearOffset), NEAR_SHADE)
+                CarouselCardImage(it, nearSize, shape, Modifier.offset(x = -nearOffset), NEAR_SHADE, beside)
             }
             frame.nextArt?.let {
-                CarouselCardImage(it, nearSize, shape, Modifier.offset(x = nearOffset), NEAR_SHADE)
+                CarouselCardImage(it, nearSize, shape, Modifier.offset(x = nearOffset), NEAR_SHADE, beside)
             }
 
             if (frame.heroArt != null) {
-                CarouselCardImage(frame.heroArt, cardSize, shape, Modifier)
+                CarouselCardImage(frame.heroArt, cardSize, shape, Modifier,
+                        moon = state.moonHeard.takeIf { cardShape.isMoon })
             } else {
                 Box(Modifier.size(cardSize).clip(shape).drawBehind {
                     drawRect(Color(state.accentColor).copy(alpha = .18f))
@@ -376,9 +381,11 @@ private fun CarouselCardImage(
         size: Dp,
         shape: Shape,
         modifier: Modifier,
-        shade: Float = 0f
+        shade: Float = 0f,
+        /** How far its moon is lit, or null when the card is not cut as one. */
+        moon: Float? = null
 ) {
-    Box(modifier.size(size).clip(shape)) {
+    Box(modifier.size(size).clip(shape).moonShadow(moon != null, moon ?: 0f)) {
         Image(
                 painter = BitmapPainter(art),
                 contentDescription = null,
