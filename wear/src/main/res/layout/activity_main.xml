@@ -498,6 +498,21 @@
             android:layout_height="match_parent"
             android:visibility="gone" />
 
+        <!-- Told on the first edge drags, where the finger can be taken to give the seek up.
+             Narrow enough to stay on the round glass where MainActivity moves it. -->
+        <TextView
+            android:id="@+id/seek_cancel_hint"
+            android:layout_width="112dp"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:gravity="center"
+            android:shadowColor="@color/black"
+            android:shadowRadius="4"
+            android:text="@string/seek_cancel_hint"
+            android:textColor="@color/white"
+            android:textSize="12sp"
+            android:visibility="gone" />
+
         <!-- Quick-actions panel: like/shuffle/repeat + a shortcut into the queue, opened by
              double-tapping center_tap_zone (single tap there still toggles play/pause). Sits on
              top of the same blur/dim overlay used by the volume and seek previews. Content uses

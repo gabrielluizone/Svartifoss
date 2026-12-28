@@ -310,4 +310,5 @@
     <string name="metadata_about">About</string>
     <string name="metadata_source">Playing in</string>
     <string name="quick_lyric_plain">These lyrics are not timed. Tap to read them.</string>
+    <string name="seek_cancel_hint">Slide to the center to cancel</string>
 </resources>

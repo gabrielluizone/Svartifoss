@@ -453,6 +453,8 @@ class MainActivity : WearCompanionWatchActivity(),
         private const val ROTARY_SEEK_COMMIT_DELAY_MS = 400L
         private const val SEEK_CANCEL_FADE_MS = 140L
         private const val SEEK_CANCEL_ENTER_SCALE = 0.7f
+        private const val SEEK_HINT_SEEN = "seek_cancel_hint_seen"
+        private const val SEEK_HINT_READ_MS = 700L
         /**
          * The smallest blur `Paint.setShadowLayer` will treat as a blur at all.
          *
@@ -720,6 +722,9 @@ class MainActivity : WearCompanionWatchActivity(),
     /** True from the first overlay frame until its fade-out completes. The bezel seek view sits
      * above the dim/blur views in z-order, so alpha alone cannot prevent it intercepting touch. */
     private var overlayActive = false
+    private var seekCancelArmed = false
+    private var seekCancelReached = false
+    private var seekHintShownAt = 0L
     private var titleLineIsStatus = false
 
     /** The artist of the song playing or paused, or null when there is no song. */
@@ -1149,15 +1154,22 @@ class MainActivity : WearCompanionWatchActivity(),
         binding.fourWayTouch.listener = this
         installComposeFullScreenSwipeBridge()
         binding.composeTapPulse.setImageDrawable(composeTapPulse)
-        binding.seekBar.onSeekPreview = { fraction -> showSeekOverlay(fraction) }
+        binding.seekBar.onSeekPreview = { fraction ->
+            showSeekOverlay(fraction)
+            showSeekCancelHint()
+        }
         binding.seekBar.onSeekFinished = { fraction ->
+            endSeekCancelHint()
             viewModel.seekTo(fraction)
             hideOverlay()
         }
         // Released inside the ring's cancel zone: the track keeps playing from wherever it already
         // was, so there is nothing to send - only the overlay to take down. The ring has already
         // put itself back on the live position, and the next position tick confirms it.
-        binding.seekBar.onSeekCancelled = { hideOverlay() }
+        binding.seekBar.onSeekCancelled = {
+            endSeekCancelHint()
+            hideOverlay()
+        }
         binding.seekBar.onCancelArmedChanged = { armed -> showSeekCancelAffordance(armed) }
         binding.volumeBar.onVolumeChanged = { fraction ->
             viewModel.updateVolume(fraction)
@@ -5823,6 +5835,7 @@ class MainActivity : WearCompanionWatchActivity(),
                     titleTypography = titleTypography,
                     artistTypography = artistTypography,
                     trackTimeTypography = trackTimeTypography,
+                    countdownDrain = faceBool(MiscPreferences.WEAR_COUNTDOWN_DRAIN),
                     timeCountsUp = TrackTimeFormat.countsUp(
                             preferences.getString(MiscPreferences.WEAR_TRACK_TIME_COUNT.key, null)),
                     sourceIconTypography = sourceIconTypography,
@@ -7954,6 +7967,7 @@ class MainActivity : WearCompanionWatchActivity(),
         // relying on the ring's own "armed = false" reaching us first.
         binding.seekCancelIcon.animate().cancel()
         binding.seekCancelIcon.visibility = View.GONE
+        binding.seekCancelHint.visibility = View.GONE
         binding.textSeekTime.animate().cancel()
         binding.textSeekTime.alpha = 1f
         overlayActive = false
@@ -9639,7 +9653,42 @@ class MainActivity : WearCompanionWatchActivity(),
      * happen. Tinted from the progress palette rather than left white, so it reads as part of the
      * same surface as the ring that armed it.
      */
+    /**
+     * Says during an edge drag that sliding to the centre gives the seek up, which nothing on the
+     * screen shows until the finger is already there. It stays until it was read once: a drag that
+     * lasted [SEEK_HINT_READ_MS], or one that reached the centre.
+     */
+    private fun showSeekCancelHint() {
+        val hint = binding.seekCancelHint
+        if (seekCancelArmed || localUiPrefs().getBoolean(SEEK_HINT_SEEN, false)) {
+            hint.visibility = View.GONE
+            return
+        }
+        if (seekHintShownAt == 0L) seekHintShownAt = SystemClock.elapsedRealtime()
+        // Clear of the time readout, which sits lower when the meter is along the top.
+        val below = seekPanelLayout == "timeline_top" || seekPanelLayout == "segments_top"
+        hint.translationY = (if (below) 62f else -62f) * resources.displayMetrics.density
+        hint.visibility = View.VISIBLE
+    }
+
+    private fun endSeekCancelHint() {
+        val shownAt = seekHintShownAt
+        if (shownAt != 0L && (seekCancelReached ||
+                        SystemClock.elapsedRealtime() - shownAt >= SEEK_HINT_READ_MS)) {
+            localUiPrefs().edit().putBoolean(SEEK_HINT_SEEN, true).apply()
+        }
+        seekHintShownAt = 0L
+        seekCancelReached = false
+        seekCancelArmed = false
+        binding.seekCancelHint.visibility = View.GONE
+    }
+
     private fun showSeekCancelAffordance(armed: Boolean) {
+        seekCancelArmed = armed
+        if (armed) {
+            seekCancelReached = true
+            binding.seekCancelHint.visibility = View.GONE
+        }
         val icon = binding.seekCancelIcon
         icon.animate().cancel()
         if (armed) {
