@@ -11,6 +11,7 @@ import android.graphics.RadialGradient
 import android.graphics.RectF
 import android.graphics.Shader
 import android.graphics.SweepGradient
+import com.svartifoss.snfell.common.WavyProgress
 import com.svartifoss.snfell.common.MeterTrack
 import kotlin.math.PI
 import kotlin.math.atan2
@@ -226,7 +227,11 @@ class SkinPen(val density: Float) {
             track.pointAt(t, point)
             track.normalAt(t, normal)
             var shift = inward
-            if (amplitude != 0f) shift += amplitude * sin(2.0 * PI * t * track.length / wavelength).toFloat()
+            if (amplitude != 0f) {
+                val length = span * track.length
+                val taper = WavyProgress.envelope(length * step / steps, length, wavelength / 2f)
+                shift = (inward + amplitude * sin(2.0 * PI * t * track.length / wavelength).toFloat()) * taper
+            }
             val x = point[0] + normal[0] * side * shift
             val y = point[1] + normal[1] * side * shift
             if (step == 0) trackPath.moveTo(x, y) else trackPath.lineTo(x, y)

@@ -3,10 +3,9 @@ package com.svartifoss.snfell.common
 import android.graphics.Canvas
 import android.graphics.Paint
 import android.graphics.Path
-import kotlin.math.abs
+import kotlin.math.PI
 import kotlin.math.ceil
-import kotlin.math.cos
-import kotlin.math.floor
+import kotlin.math.sin
 import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.roundToInt
@@ -23,7 +22,15 @@ import kotlin.math.roundToInt
 object WavyProgress {
 
     /** How long a crest takes to reach the place of the one before it. */
-    const val PERIOD_MS = 1000L
+    const val PERIOD_MS = 1800L
+    const val CYCLES_PER_SECOND = 1000f / PERIOD_MS
+    const val RADIANS_PER_SECOND = 2f * PI.toFloat() * CYCLES_PER_SECOND
+
+    /** Ease onto the baseline at both ends, even while the crests travel under it. */
+    internal fun envelope(along: Float, length: Float, fade: Float): Float {
+        val t = (min(along, length - along) / fade).coerceIn(0f, 1f)
+        return t * t * (3f - 2f * t)
+    }
 
     /** How long the wave takes to rise when the music starts, and to lie flat when it pauses. */
     const val CHANGE_MS = 500L
@@ -134,9 +141,7 @@ object WavyProgress {
         paint.color = fillColor
         if (played > 0f) {
             val wavelength = length / waves
-            // There is nothing to swing until half a wave fits.
-            val swing = amplitude * height * min(1f, played / (wavelength / 2f))
-            curve.build(track, played, swing, wavelength, phase)
+            curve.build(track, played, amplitude * height, wavelength, phase)
             path.reset()
             path.moveTo(curve.points[0], curve.points[1])
             for (piece in 0 until curve.pieces) {
@@ -178,8 +183,8 @@ object WavyProgress {
 }
 
 /**
- * The played part of a wave as the curves Android draws it with, one quadratic curve for each half
- * wave. On a line it swings to both sides of the track. On an arc its crests touch the track and the
+ * The played part of a wave as a smooth chain of quadratic curves. On a line it swings to
+ * both sides of the track. On an arc its crests touch the track and the
  * rest is inside, because a ring on the edge of the screen has no room outside it.
  *
  * Numbers only, so the shape is tested without a canvas.
@@ -200,68 +205,33 @@ class WavyCurve {
      * @param phase how far the wave has travelled towards the start, in waves
      */
     fun build(track: MeterTrack, played: Float, amplitude: Float, wavelength: Float, phase: Float) {
-        val half = wavelength / 2f
-        val travelled = phase * wavelength
-        val first = floor(travelled / half).toInt()
-        val last = max(first + 1, ceil((played + travelled) / half).toInt())
-        pieces = last - first
+        // Neighbouring control points share their midpoint. This keeps the tangent continuous
+        // through the taper as well as through the full-height part of the wave.
+        val length = track.length
+        pieces = max(2, ceil(played * 16f / wavelength).toInt())
         if (points.size < 2 + pieces * 4) points = FloatArray(2 + pieces * 4)
-
-        val middle = if (track is MeterTrack.Arc) -amplitude else 0f
+        track.pointAt(0f, points)
+        val inward = if (track is MeterTrack.Arc) 1f else 0f
         for (index in 0 until pieces) {
-            val number = first + index
-            val from = number * half - travelled
-            place(track, from, middle)
-            val ax = spot[0]
-            val ay = spot[1]
-            // The first half wave goes below a line and inside a ring, and then they alternate.
-            place(track, from + half / 2f,
-                    control(track, amplitude * if (number % 2 == 0) -1f else 1f, half))
-            val bx = spot[0]
-            val by = spot[1]
-            place(track, from + half, middle)
-            val cx = spot[0]
-            val cy = spot[1]
-
-            // The first and the last one are cut where the line starts and ends.
-            val t0 = (-from / half).coerceIn(0f, 1f)
-            val t1 = ((played - from) / half).coerceIn(t0, 1f)
-            if (index == 0) {
-                points[0] = between(ax, bx, cx, t0, t0)
-                points[1] = between(ay, by, cy, t0, t0)
-            }
+            val along = (index + .5f) * played / pieces
+            val fraction = along / length
+            track.pointAt(fraction, spot)
+            track.normalAt(fraction, normal)
+            val wave = sin(2.0 * PI * (phase + along / wavelength)).toFloat()
+            val offset = -amplitude * (wave + inward) *
+                    WavyProgress.envelope(along, played, wavelength / 2f)
             val at = 2 + index * 4
-            points[at] = between(ax, bx, cx, t0, t1)
-            points[at + 1] = between(ay, by, cy, t0, t1)
-            points[at + 2] = between(ax, bx, cx, t1, t1)
-            points[at + 3] = between(ay, by, cy, t1, t1)
+            points[at] = spot[0] + normal[0] * offset
+            points[at + 1] = spot[1] + normal[1] * offset
+            if (index > 0) {
+                points[at - 2] = (points[at - 4] + points[at]) / 2f
+                points[at - 1] = (points[at - 3] + points[at + 1]) / 2f
+            }
         }
+        track.pointAt(played / length, spot)
+        points[pieces * 4] = spot[0]
+        points[pieces * 4 + 1] = spot[1]
     }
-
-    /** The point [along] the track and [offset] outside it, or above it if it is a line. */
-    private fun place(track: MeterTrack, along: Float, offset: Float) {
-        val fraction = along / track.length
-        track.pointAt(fraction, spot)
-        track.normalAt(fraction, normal)
-        spot[0] += normal[0] * offset
-        spot[1] += normal[1] * offset
-    }
-
-    /**
-     * How far from the track the control point of a half wave is that swings by [swing]. A curve
-     * comes halfway to its control point, so on a line that is twice as far. On an arc it is where
-     * the lines leaving both ends meet, which keeps the wave smooth from one curve to the next.
-     */
-    private fun control(track: MeterTrack, swing: Float, half: Float): Float {
-        if (track !is MeterTrack.Arc) return 2f * swing
-        val radius = track.radius - abs(swing)
-        return radius / (cos(half / 2f / track.radius) - 2f * swing / radius) - track.radius
-    }
-
-    /** One coordinate of the part of a quadratic curve between [t0] and [t1]: its two ends when they
-     *  are equal, and its control point when they are not. */
-    private fun between(a: Float, b: Float, c: Float, t0: Float, t1: Float): Float =
-            (1f - t0) * (1f - t1) * a + ((1f - t0) * t1 + t0 * (1f - t1)) * b + t0 * t1 * c
 }
 
 /**

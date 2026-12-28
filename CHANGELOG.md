@@ -43,6 +43,7 @@
 
 ### Changed
 
+- Progress waves meet the track at both ends and travel at the slower Expressive rhythm.
 - **The time is on every always-on style.** Carousel, Split, Chat, Note, Frame, Ribbon and Artist had none. Long titles stay inside the glass, and the menu, the queue and the other screens give way to the player when the wrist goes down.
 - **A tap that wakes the always-on screen only wakes it.** On Wear OS 5 or newer it could also pause the music.
 - **New installs keep the cover and the Up Next button off the always-on screen.** It uses less battery and is kinder to the display.

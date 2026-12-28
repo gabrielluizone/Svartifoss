@@ -3,6 +3,7 @@ package com.svartifoss.snfell.common.panel
 import android.graphics.Paint
 import android.graphics.Path
 import android.graphics.RectF
+import com.svartifoss.snfell.common.WavyProgress
 import com.svartifoss.snfell.common.MeterTrack
 import com.svartifoss.snfell.common.color.Legibility
 import kotlin.math.PI
@@ -169,8 +170,9 @@ object SwellSkin : PanelSkin("swell") {
         pen.path.moveTo(r.left, y)
         var x = r.left
         while (x < r.right) {
-            x += pen.dp(3f)
-            pen.path.lineTo(x, y + amplitude * sin(x / pen.dp(7f) + turn))
+            x = minOf(r.right, x + pen.dp(3f))
+            val taper = WavyProgress.envelope(x - r.left, r.width(), pen.dp(14f))
+            pen.path.lineTo(x, y + amplitude * taper * sin(x / pen.dp(7f) + turn))
         }
         pen.strokePath(color, pen.dp(1.6f))
     }
@@ -222,7 +224,8 @@ object SwellSkin : PanelSkin("swell") {
             pen.path.reset()
             pen.path.moveTo(box.left, box.bottom)
             for (i in 0..12) {
-                pen.path.lineTo(box.left + step * i, level + sin(i * PI / 3).toFloat() * pen.dp(1.8f))
+                val taper = WavyProgress.envelope(i.toFloat(), 12f, 3f)
+                pen.path.lineTo(box.left + step * i, level + taper * sin(i * PI / 3).toFloat() * pen.dp(1.8f))
             }
             pen.path.lineTo(box.right, box.bottom)
             pen.path.close()

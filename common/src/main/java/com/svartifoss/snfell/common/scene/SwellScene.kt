@@ -6,6 +6,7 @@ import android.graphics.LinearGradient
 import android.graphics.Matrix
 import android.graphics.Path
 import android.graphics.Shader
+import com.svartifoss.snfell.common.WavyProgress
 import com.svartifoss.snfell.common.TrackTimeFormat
 import com.svartifoss.snfell.common.scene.SceneColors.Companion.faded
 import com.svartifoss.snfell.common.scene.SceneColors.Companion.mix
@@ -85,10 +86,13 @@ internal object SwellScene : Scene() {
         }
 
         private fun roll(level: Float, height: Float, phase: Float, seconds: Float) {
+            val half = halfWidth(level)
+            val turn = seconds * WavyProgress.RADIANS_PER_SECOND
             for (point in 0 until POINTS) {
                 val x = FIRST + point * STEP
-                heights[point] = level + height * (sin(x * .045f + seconds * 1.6f + phase) +
-                        .45f * sin(x * .097f - seconds * 2.1f + phase * 1.7f))
+                val taper = WavyProgress.envelope(x - CENTER + half, 2f * half, 30f)
+                heights[point] = level + height * taper * (sin(x * .045f + turn + phase) +
+                        .45f * sin(x * .097f - turn + phase * 1.7f))
             }
         }
 

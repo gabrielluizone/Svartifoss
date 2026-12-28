@@ -4,7 +4,6 @@ import kotlin.math.PI
 import kotlin.math.abs
 import kotlin.math.atan2
 import kotlin.math.hypot
-import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -38,7 +37,7 @@ class WavyProgressTest {
         assertEquals(3f, WavyProgress.amplitude(4f, 1f), 0f)
         assertEquals(10f, WavyProgress.waves(line, 4f, 1f), 1e-4f)
         assertEquals(4f, WavyProgress.gap(4f, 1f), 0f)
-        assertEquals(1000L, WavyProgress.PERIOD_MS)
+        assertEquals(1800L, WavyProgress.PERIOD_MS)
         // Its thick version keeps all of them.
         assertEquals(3f, WavyProgress.amplitude(8f, 1f), 0f)
         assertEquals(10f, WavyProgress.waves(line, 8f, 1f), 1e-4f)
@@ -51,19 +50,31 @@ class WavyProgressTest {
     }
 
     @Test
-    fun `half a wave on a line is the curve Android draws`() {
-        val points = curve(line, played = 400f).points
-        // From the middle down to twice the height and back, then the same upwards.
-        assertArrayEquals(floatArrayOf(0f, 0f, 10f, 6f, 20f, 0f, 30f, -6f, 40f, 0f),
-                points.copyOf(10), 1e-4f)
+    fun `both ends meet the track at every phase including a short and reversed arc`() {
+        for (track in listOf(line, ring, MeterTrack.Arc(20f, 30f, 80f, 270f, -125f))) {
+            for (phase in listOf(0f, .13f, .25f, .72f, .99f)) {
+                for (played in listOf(.3f, 9f, 37f, track.length)) {
+                    val drawn = curve(track, played, phase = phase)
+                    for (end in 0..1) {
+                        val expected = FloatArray(2)
+                        track.pointAt(end * played / track.length, expected)
+                        val at = end * drawn.pieces * 4
+                        assertEquals(expected[0], drawn.points[at], .001f)
+                        assertEquals(expected[1], drawn.points[at + 1], .001f)
+                    }
+                }
+            }
+        }
     }
 
     @Test
-    fun `the wave travels towards its start`() {
-        // The bottom of the first half wave is at 10. A quarter of a wave later it is at the start.
-        val bottom = curve(line, played = 400f, phase = .25f).samples(200).minByOrNull { hypot(it.first, it.second - 3f) }!!
-        assertEquals(0f, bottom.first, .2f)
-        assertEquals(3f, bottom.second, .01f)
+    fun `the wave travels towards its start without moving either tip`() {
+        val samples = curve(line, 400f, phase = .25f).samples()
+        assertEquals(3f, samples.minByOrNull { abs(it.first - 40f) }!!.second, .1f)
+        assertEquals(0f, samples.first().second, 0f)
+        assertEquals(0f, samples.last().second, 0f)
+        assertEquals(.5f, WavyProgress.envelope(10f, 100f, 20f), .001f)
+        assertEquals(.5f, WavyProgress.envelope(90f, 100f, 20f), .001f)
     }
 
     @Test
@@ -190,13 +201,13 @@ class WavyProgressTest {
     }
 
     @Test
-    fun `one wave a second, and no jump after a time off the screen`() {
+    fun `one wave every 1800 milliseconds, and no jump after a time off the screen`() {
         val clock = WaveClock()
         clock.advance(playing = true, animate = true, nowMs = 1_000L)
         clock.advance(playing = true, animate = true, nowMs = 1_050L)
-        assertEquals(.05f, clock.phase, 1e-5f)
+        assertEquals(50f / 1800f, clock.phase, 1e-5f)
         clock.advance(playing = true, animate = true, nowMs = 90_000L)
-        assertEquals(.05f + WaveClock.MAX_STEP_MS / 1000f, clock.phase, 1e-5f)
+        assertEquals((50f + WaveClock.MAX_STEP_MS) / 1800f, clock.phase, 1e-5f)
     }
 
     @Test

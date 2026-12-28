@@ -4,6 +4,7 @@ import android.graphics.Bitmap
 import android.graphics.LinearGradient
 import android.graphics.Path
 import android.graphics.Shader
+import com.svartifoss.snfell.common.WavyProgress
 import com.svartifoss.snfell.common.scene.SceneColors.Companion.faded
 import com.svartifoss.snfell.common.scene.SceneColors.Companion.mix
 import com.svartifoss.snfell.common.scene.SceneMath.lerp
@@ -41,7 +42,8 @@ internal object BasaltScene : Scene() {
         while (x < 232f) {
             val width = 13f + random.next() * 4.5f
             val middle = x + width / 2f
-            val bottom = 124f + high * sin(start + middle * waves) + (random.next() - .5f) * 11f +
+            val bottom = 124f + high * WavyProgress.envelope(middle, SceneMath.SIZE, 30f) *
+                    sin(start + middle * waves) + (random.next() - .5f) * 11f +
                     abs(middle - SceneMath.CENTER) * .04f
             add(Column(x, width, 33f + random.next() * 5f, bottom))
             x += width
@@ -191,7 +193,8 @@ internal object BasaltScene : Scene() {
                     val place = row.toFloat() / ROWS + copy + fallen
                     val along = place.coerceIn(0f, 1f)
                     val half = lerp(4.8f, spread, along * along) * if (turned) -1f else 1f
-                    val sway = .55f * along * along * now.flow * sin(now.seconds * 1.7f + start * 9f - along * 2.4f)
+                    val sway = .55f * along * along * now.flow * WavyProgress.envelope(along, 1f, .2f) *
+                            sin(now.seconds * WavyProgress.RADIANS_PER_SECOND + start * 9f - along * 2.4f)
                     // Straight down from the edge, then out to the pool.
                     val y = when {
                         place < 0f -> top + place * 62f
@@ -243,7 +246,7 @@ internal object BasaltScene : Scene() {
             -.74f, 104f, -1f, 115f)
     private const val ROWS = 12
     private const val RINGS = 4
-    private const val RINGS_PER_SECOND = .5f
+    private const val RINGS_PER_SECOND = WavyProgress.CYCLES_PER_SECOND
     private const val CLOUDS = 4
 
     private fun tint(song: SceneSong) = mix(song.colors.m[80], WHITE, .7f)
