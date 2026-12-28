@@ -3,6 +3,7 @@ package com.svartifoss.snfell.common.scene
 import android.graphics.LinearGradient
 import android.graphics.Path
 import android.graphics.Shader
+import com.svartifoss.snfell.common.Lobes
 import com.svartifoss.snfell.common.glass.GlassShape
 import com.svartifoss.snfell.common.scene.SceneColors.Companion.faded
 import com.svartifoss.snfell.common.scene.SceneColors.Companion.mix
@@ -26,11 +27,7 @@ import kotlin.math.sin
  * has the lines the widget has then, the same shape within itself again and again.
  */
 internal object CookieScene : Scene() {
-    private const val POINTS = 12
     private const val EDGE = 110f
-
-    /** How far the edge goes in between two points, as a part of its radius. */
-    private const val DEPTH = .064f
 
     /** Degrees a second. A turn takes a minute. */
     private const val PACE = 6f
@@ -83,13 +80,12 @@ internal object CookieScene : Scene() {
     private const val FRAME = 230f
 
     private const val AROUND = 2f * PI.toFloat()
-    private const val STEPS = 360
 
     /** The shape around a middle, clockwise from the top. */
     private fun Path.edge(x: Float, y: Float, radius: Float, turned: Float = 0f) {
-        for (step in 0 until STEPS) {
-            val angle = step * AROUND / STEPS
-            val reach = radius * (1f - DEPTH * ((1f - cos(POINTS * (angle - turned))) / 2f).pow(1.1f))
+        for (step in 0 until Lobes.STEPS) {
+            val angle = step * AROUND / Lobes.STEPS
+            val reach = radius * Lobes.reach(angle, turned)
             if (step == 0) moveTo(x, y - reach) else lineTo(x + reach * sin(angle), y - reach * cos(angle))
         }
         close()

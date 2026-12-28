@@ -2,6 +2,7 @@ package com.svartifoss.snfell.common.scene
 
 import android.graphics.Bitmap
 import android.graphics.Shader
+import com.svartifoss.snfell.common.MoonPhase
 import com.svartifoss.snfell.common.scene.SceneColors.Companion.faded
 import com.svartifoss.snfell.common.scene.SceneColors.Companion.mix
 import com.svartifoss.snfell.common.scene.SceneMath.CENTER
@@ -22,14 +23,8 @@ internal object LunarScene : Scene() {
     private const val MOON = 62f
     private const val MOON_Y = 91f
 
-    /** What is left of the light on the dark side. */
-    private const val NIGHT = .16f
-
-    /**
-     * Where the shadow ends on the equator, in parts of the radius from the middle: at 1 all of the
-     * moon is dark. It goes past the other side, so that none of its soft edge is left on a full one.
-     */
-    fun shadowAt(now: SceneMoment): Float = if (now.isMessage) 1.1f else lerp(1f, -1.08f, now.heard)
+    /** Where the shadow ends, as [MoonPhase.shadowAt] says. A message has the whole moon dark. */
+    fun shadowAt(now: SceneMoment): Float = if (now.isMessage) 1.1f else MoonPhase.shadowAt(now.heard)
 
     override fun prepare(song: SceneSong, pen: ScenePen): Prepared = Lunar(song, pen)
 
@@ -68,20 +63,7 @@ internal object LunarScene : Scene() {
         }
 
         private fun shadow(edge: Float): Shader {
-            for (row in 0 until ACROSS) {
-                val y = (row + .5f) / ACROSS * 2f - 1f
-                val half = sqrt(1f - y * y)
-                // The end of the shadow is half an ellipse. Its soft edge is as wide everywhere, so
-                // the distance to it is not simply the one to the side.
-                val slope = edge * y / half
-                val aside = MOON / sqrt(1f + slope * slope)
-                for (column in 0 until ACROSS) {
-                    val x = (column + .5f) / ACROSS * 2f - 1f
-                    val lit = smooth(-SOFT, SOFT, (-edge * half - x) * aside)
-                    val index = row * ACROSS + column
-                    shadow[index] = faded(BLACK, (1f - lit) * depth[index])
-                }
-            }
+            MoonPhase.shadow(edge, ACROSS, depth, shadow)
             return SceneCover(Bitmap.createBitmap(shadow, ACROSS, ACROSS, Bitmap.Config.ARGB_8888))
                     .shader(-MOON, -MOON, 2f * MOON, 2f * MOON)
         }
@@ -89,7 +71,6 @@ internal object LunarScene : Scene() {
 
     /** The shadow has one point for each dp, which its soft edge does not show. */
     private const val ACROSS = 124
-    private const val SOFT = 4.9f
 
     /** How dark the ball is towards its edge, from 0 in the light to 1, at a point of it from -1 to 1. */
     fun roundness(x: Float, y: Float): Float {
@@ -111,7 +92,7 @@ internal object LunarScene : Scene() {
     private fun depth() = FloatArray(ACROSS * ACROSS) {
         val x = (it % ACROSS + .5f) / ACROSS * 2f - 1f
         val y = (it / ACROSS + .5f) / ACROSS * 2f - 1f
-        1f - NIGHT / (1f - dimmed(roundness(x, y)))
+        1f - MoonPhase.NIGHT / (1f - dimmed(roundness(x, y)))
     }
 
     /** The whole moon in the light. */
