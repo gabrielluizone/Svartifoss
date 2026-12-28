@@ -10352,13 +10352,20 @@ class WatchPreviewView @JvmOverloads constructor(
     ) {
         val outline = appearance.outline
         val path = queueOutlinePath(outline, rect, unit)
-        fillPaint.style = Paint.Style.FILL
-        fillPaint.shader = queueFillShader(skin.fill, rect)
-        fillPaint.color = (skin.fill as? QueueRowFill.Solid)?.color ?: Color.WHITE
-        if (fillPaint.shader != null || Color.alpha(fillPaint.color) > 0) {
-            canvas.drawPath(path, fillPaint)
+        // A layout's queue is its skin's drawing, as on the watch.
+        val panel = skin.panel
+        val pen = panel?.let { SkinPen(unit).on(canvas) }
+        if (panel != null && pen != null) {
+            panel.row(pen, RectF(rect))
+        } else {
+            fillPaint.style = Paint.Style.FILL
+            fillPaint.shader = queueFillShader(skin.fill, rect)
+            fillPaint.color = (skin.fill as? QueueRowFill.Solid)?.color ?: Color.WHITE
+            if (fillPaint.shader != null || Color.alpha(fillPaint.color) > 0) {
+                canvas.drawPath(path, fillPaint)
+            }
+            fillPaint.shader = null
         }
-        fillPaint.shader = null
         if (appearance.style.fillsWithCover) drawQueueCover(canvas, path, rect)
         skin.border?.let { border ->
             strokePaint.style = Paint.Style.STROKE
@@ -10396,6 +10403,9 @@ class WatchPreviewView @JvmOverloads constructor(
             drawPreviewStation(canvas, coverBox, node, appearance.coverCorners, route, unit)
         } else if (appearance.style.drawsThumbnail) {
             drawQueueThumbnail(canvas, coverBox, appearance.coverCorners)
+            if (panel != null && pen != null && displayedArt() != null) {
+                panel.cover(pen, coverBox, Path(CoverShapePaths.path(appearance.coverCorners, coverBox)))
+            }
         }
 
         val onColor = skin.onColor
