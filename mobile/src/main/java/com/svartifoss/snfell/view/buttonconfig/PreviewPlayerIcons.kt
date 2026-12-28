@@ -7,7 +7,7 @@ import android.os.Looper
 import android.os.SystemClock
 import androidx.lifecycle.MediatorLiveData
 import androidx.preference.PreferenceManager
-import com.svartifoss.snfell.common.SampledBitmaps
+import com.svartifoss.snfell.common.PlayerIconBitmaps
 import com.svartifoss.snfell.common.TrackButtonJump
 import com.svartifoss.snfell.common.actions.StandardActions
 import com.svartifoss.snfell.config.buttons.PlayerControls
@@ -84,7 +84,7 @@ internal class PreviewIconSource(
             PlayerIconStore.save(context, packageName)
         }
         val drawn = icons.forActions(PlayerIconMemory.ALL_ACTIONS, jump).mapNotNull { (action, icon) ->
-            SampledBitmaps.decode(icon.png, 96)?.let { action to it }
+            PlayerIconBitmaps.decode(action, icon.png, 96)?.let { action to it }
         }
         value = PreviewPlayerIcons(drawn.toMap(), jump)
         icons.settlesInMs(now)?.let { main.postDelayed(refresh, it) }

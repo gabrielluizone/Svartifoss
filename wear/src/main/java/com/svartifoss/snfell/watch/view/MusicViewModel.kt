@@ -15,6 +15,7 @@ import androidx.lifecycle.viewModelScope
 import com.svartifoss.snfell.common.MiscPreferences
 import com.svartifoss.snfell.common.PlaybackPositionEstimate
 import com.svartifoss.snfell.common.PlaybackSpeeds
+import com.svartifoss.snfell.common.PlayerIconBitmaps
 import com.svartifoss.snfell.common.ScreenButtons
 import com.svartifoss.snfell.common.SleepTimerPolicy
 import com.svartifoss.snfell.common.TransportRefusal
@@ -1331,17 +1332,19 @@ class MusicViewModel @Inject constructor(
 
     // Retain decoded images only for this state, so that a late icon from a previous app cannot
     // replace the current player's controls.
-    private val decodedPlayerIcons = mutableMapOf<String, Bitmap>()
+    // Only play is optically centred, even when another action uses the very same PNG.
+    private val decodedPlayerIcons = mutableMapOf<Pair<String, String>, Bitmap>()
 
     private fun publishPlayerIcons() {
         val keys = latestMusicState?.playerIconKeysMap.orEmpty()
-        decodedPlayerIcons.keys.retainAll(keys.values)
+        decodedPlayerIcons.keys.removeAll { (action, key) -> keys[action] != key }
         val icons = buildMap {
             for ((action, key) in keys) {
-                val bitmap = decodedPlayerIcons[key] ?: run {
+                val cacheKey = action to key
+                val bitmap = decodedPlayerIcons[cacheKey] ?: run {
                     val png = actionIcons.value?.get(key) ?: return@run null
-                    SampledBitmaps.decode(png, SampledBitmaps.screenPx(application.resources))
-                            ?.also { decodedPlayerIcons[key] = it }
+                    PlayerIconBitmaps.decode(action, png, SampledBitmaps.screenPx(application.resources))
+                            ?.also { decodedPlayerIcons[cacheKey] = it }
                 } ?: continue
                 put(action, bitmap)
             }
