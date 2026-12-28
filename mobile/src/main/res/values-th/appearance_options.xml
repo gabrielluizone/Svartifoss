@@ -62,6 +62,7 @@
         <item>ป่า</item>
         <item>เงิน</item>
         <item>ลูกกวาด</item>
+        <item>8-bit</item>
     </string-array>
     <string-array name="player_shading_style_extra_entries">
         <item>จางด้านบน</item>

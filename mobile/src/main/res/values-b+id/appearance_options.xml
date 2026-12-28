@@ -62,6 +62,7 @@
         <item>Hutan</item>
         <item>Perak</item>
         <item>Permen</item>
+        <item>8-bit</item>
     </string-array>
     <string-array name="player_shading_style_extra_entries">
         <item>Pudar atas</item>

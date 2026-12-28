@@ -62,6 +62,7 @@
         <item>जंगल</item>
         <item>चांदी</item>
         <item>कँडी</item>
+        <item>8-bit</item>
     </string-array>
     <string-array name="player_shading_style_extra_entries">
         <item>वरचा फेड</item>

@@ -1,6 +1,7 @@
 package com.svartifoss.snfell.common.scene
 
 import kotlin.math.abs
+import com.svartifoss.snfell.common.CoverPixels
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -133,12 +134,12 @@ class DrawnTitleTest {
         val shades = setOf(0, 51, 102, 153, 204, 255)
         for (color in listOf(0x000000, 0xFFFFFF, 0x7F8081, 0x123456, 0xFEDCBA)) {
             for (point in 0 until 16) {
-                val shown = EightBitScene.dithered(color, point % 4, point / 4)
+                val shown = CoverPixels.dithered(color, point % 4, point / 4)
                 assertTrue(listOf(16, 8, 0).all { shown shr it and 0xFF in shades })
             }
         }
         // Over a small square they come out as the colour that was asked for.
-        val mean = (0 until 16).map { EightBitScene.dithered(0x808080, it % 4, it / 4) and 0xFF }.average()
+        val mean = (0 until 16).map { CoverPixels.dithered(0x808080, it % 4, it / 4) and 0xFF }.average()
         assertTrue("$mean", abs(mean - 128) < 10)
     }
 

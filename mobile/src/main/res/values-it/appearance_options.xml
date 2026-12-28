@@ -62,6 +62,7 @@
         <item>Foresta</item>
         <item>Argento</item>
         <item>Caramella</item>
+        <item>8-bit</item>
     </string-array>
     <string-array name="player_shading_style_extra_entries">
         <item>Dissolvenza superiore</item>

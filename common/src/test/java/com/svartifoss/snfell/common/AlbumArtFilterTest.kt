@@ -9,7 +9,7 @@ class AlbumArtFilterTest {
 
     @Test
     fun `every photo filter supplies a finite Android color matrix`() {
-        AlbumArtFilter.entries.filterNot { it == AlbumArtFilter.NONE }.forEach { filter ->
+        AlbumArtFilter.entries.filterNot { it == AlbumArtFilter.NONE || it == AlbumArtFilter.PIXEL }.forEach { filter ->
             val values = requireNotNull(filter.matrixValues)
             assertEquals(filter.name, 20, values.size)
             assertTrue(filter.name, values.all(Float::isFinite))

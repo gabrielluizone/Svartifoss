@@ -55,6 +55,7 @@ function valueMinimumAppVersions() {
             titleColorMode: colourTreatments442,
         }),
         "5.0": Object.freeze({
+            albumArtFilter: Object.freeze(["pixel"]),
             volumeStyle: layoutPanels50,
             quickPanelStyle: layoutPanels50,
             upNextPillStyle: layoutPanels50,

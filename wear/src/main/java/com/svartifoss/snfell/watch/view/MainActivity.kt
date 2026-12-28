@@ -98,6 +98,7 @@ import com.google.android.wearable.input.RotaryEncoderHelper
 import com.svartifoss.snfell.R
 import com.google.android.gms.wearable.MessageClient
 import com.google.android.gms.wearable.Wearable
+import com.svartifoss.snfell.common.CoverPixels
 import com.svartifoss.snfell.common.CenterTapFeedback
 import com.svartifoss.snfell.common.CenterTouchSize
 import com.svartifoss.snfell.common.TransportRow
@@ -578,6 +579,8 @@ class MainActivity : WearCompanionWatchActivity(),
     private var albumArtHidden: Boolean = false
     private var blurRadiusPx: Float = 35f
     private var overlayBlurRadiusPx: Float = 35f
+    private var cachedFrostedKind = 0
+    private var cachedFilteredBlur = false
     /** Frosted-rim composition and the exact bitmap it was built from - see [frostArtworkIfSelected]. */
     private var cachedFrostedArt: Bitmap? = null
     private var cachedFrostedSource: Bitmap? = null
@@ -3298,13 +3301,20 @@ class MainActivity : WearCompanionWatchActivity(),
      * needing a separate signal.
      */
     private fun frostArtworkIfSelected(source: Bitmap?): Bitmap? {
-        if (source == null || !playerBackgroundStyle.frostedEdges) return source
+        if (source == null) return null
+        // Both are baked into the picture, which every consumer of it then shows alike.
+        val frosts = playerBackgroundStyle.frostedEdges
+        val pixels = resolveAlbumArtFilter(albumArtFilter, playerBackgroundStyle) == AlbumArtFilter.PIXEL
+        if (!frosts && !pixels) return source
+        val kind = (if (frosts) 1 else 0) + (if (pixels) 2 else 0)
         cachedFrostedSource?.let { cached ->
-            if (cached === source) {
+            if (cached === source && cachedFrostedKind == kind) {
                 cachedFrostedArt?.takeIf { !it.isRecycled }?.let { return it }
             }
         }
-        val frosted = FrostedEdges.compose(source, blurRadiusPx)
+        var frosted = if (frosts) FrostedEdges.compose(source, blurRadiusPx) else source
+        if (pixels) frosted = CoverPixels.compose(frosted)
+        cachedFrostedKind = kind
         // Deliberately NOT recycling the previous composition. It is handed to two independent
         // consumers - the classic ImageView and, via face state, whichever Compose face is drawing
         // - and neither tells us when it has stopped using it. Recycling here crashed the watch
@@ -3350,15 +3360,22 @@ class MainActivity : WearCompanionWatchActivity(),
     private fun filteredArtworkForFace(source: Bitmap?): Bitmap? {
         val postFrost = frostArtworkIfSelected(source) ?: return null
         val filter = resolveAlbumArtFilter(albumArtFilter, playerBackgroundStyle)
-        if (filter == AlbumArtFilter.NONE) return postFrost
-        if (cachedFilteredSource === postFrost && cachedFilteredStyle == filter) {
+        // A blur chosen as the album art style is a treatment of the picture, so the covers drawn
+        // inside a layout take it too, not only the backdrop.
+        val blurs = playerBackgroundStyle.isPlainArtworkTreatment && playerBackgroundStyle.blurredArtwork
+        // The points of the 8-bit filter are already in the picture, see frostArtworkIfSelected.
+        val tints = filter != AlbumArtFilter.NONE && filter != AlbumArtFilter.PIXEL
+        if (!tints && !blurs) return postFrost
+        if (cachedFilteredSource === postFrost && cachedFilteredStyle == filter && cachedFilteredBlur == blurs) {
             cachedFilteredArt?.takeIf { !it.isRecycled }?.let { return it }
         }
-        return filter.applyTo(postFrost).also {
-            cachedFilteredSource = postFrost
-            cachedFilteredStyle = filter
-            cachedFilteredArt = it
-        }
+        var made = if (tints) filter.applyTo(postFrost) else postFrost
+        if (blurs) made = BitmapBlur.blur(made, blurRadiusPx)
+        cachedFilteredSource = postFrost
+        cachedFilteredStyle = filter
+        cachedFilteredBlur = blurs
+        cachedFilteredArt = made
+        return made
     }
 
     /** Low-level artwork renderer shared by interactive and ambient modes. Ambient treatment is

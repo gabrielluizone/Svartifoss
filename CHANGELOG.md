@@ -4,6 +4,7 @@
 
 ### Added
 
+- **The 8-bit cover for any theme.** A new artwork filter, 8-bit, draws the cover in points and few shades, as the 8-bit layout does, on every layout and background. A blur chosen as the album art style now also reaches the covers drawn inside the layouts.
 - Countdown lets you place the title and artist independently on the left, right, top or bottom.
 - Acoustic can hide the guitar strings while the rosette continues to show playback progress.
 - Countdown can keep the cover fully lit. Its digits are centered and the Track time font picker is available for drawn text.

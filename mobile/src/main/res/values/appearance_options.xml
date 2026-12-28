@@ -113,6 +113,7 @@
         <item>Forest</item>
         <item>Silver</item>
         <item>Candy</item>
+        <item>8-bit</item>
     </string-array>
     <string-array name="album_art_filter_extra_values" translatable="false">
         <item>moss</item>
@@ -127,6 +128,7 @@
         <item>forest</item>
         <item>silver</item>
         <item>candy</item>
+        <item>pixel</item>
     </string-array>
 
     <string-array name="player_shading_style_extra_entries">

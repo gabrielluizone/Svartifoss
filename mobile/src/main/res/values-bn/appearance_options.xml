@@ -62,6 +62,7 @@
         <item>বন</item>
         <item>রূপালি</item>
         <item>ক্যান্ডি</item>
+        <item>8-bit</item>
     </string-array>
     <string-array name="player_shading_style_extra_entries">
         <item>ওপরের ফেড</item>

@@ -62,6 +62,7 @@
         <item>Šuma</item>
         <item>Srebro</item>
         <item>Slatkiš</item>
+        <item>8-bit</item>
     </string-array>
     <string-array name="player_shading_style_extra_entries">
         <item>Gornje blijeđenje</item>

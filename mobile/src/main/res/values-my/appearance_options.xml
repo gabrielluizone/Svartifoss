@@ -62,6 +62,7 @@
         <item>တော</item>
         <item>ငွေရောင်</item>
         <item>Candy</item>
+        <item>8-bit</item>
     </string-array>
     <string-array name="player_shading_style_extra_entries">
         <item>အပေါ် fade</item>

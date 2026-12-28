@@ -62,6 +62,7 @@
         <item>יער</item>
         <item>כסף</item>
         <item>ממתק</item>
+        <item>8-bit</item>
     </string-array>
     <string-array name="player_shading_style_extra_entries">
         <item>עמעום עליון</item>

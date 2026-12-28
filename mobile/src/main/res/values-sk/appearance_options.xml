@@ -62,6 +62,7 @@
         <item>Les</item>
         <item>Strieborný</item>
         <item>Bonbón</item>
+        <item>8-bit</item>
     </string-array>
     <string-array name="player_shading_style_extra_entries">
         <item>Horné prolnutí</item>

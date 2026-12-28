@@ -62,6 +62,7 @@
         <item>காடு</item>
         <item>வெள்ளி</item>
         <item>கேண்டி</item>
+        <item>8-bit</item>
     </string-array>
     <string-array name="player_shading_style_extra_entries">
         <item>மேல் மங்கல்</item>

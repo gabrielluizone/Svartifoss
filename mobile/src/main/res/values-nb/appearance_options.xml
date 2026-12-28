@@ -62,6 +62,7 @@
         <item>Skog</item>
         <item>Sølv</item>
         <item>Godteri</item>
+        <item>8-bit</item>
     </string-array>
     <string-array name="player_shading_style_extra_entries">
         <item>Øvre toning</item>

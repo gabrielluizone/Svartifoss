@@ -95,6 +95,7 @@
         <item>Floresta</item>
         <item>Prata</item>
         <item>Doce</item>
+        <item>8-bit</item>
     </string-array>
 
     <string-array name="wear_cover_shape_extra_entries">

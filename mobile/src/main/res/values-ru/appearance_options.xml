@@ -62,6 +62,7 @@
         <item>Лес</item>
         <item>Серебро</item>
         <item>Конфета</item>
+        <item>8-bit</item>
     </string-array>
     <string-array name="player_shading_style_extra_entries">
         <item>Верхнее затухание</item>

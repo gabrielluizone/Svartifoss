@@ -2,6 +2,7 @@ package com.svartifoss.snfell.common.scene
 
 import com.svartifoss.snfell.common.TextCase
 import android.graphics.Bitmap
+import com.svartifoss.snfell.common.CoverPixels
 import android.graphics.Canvas
 import android.graphics.LinearGradient
 import android.graphics.Paint
@@ -16,19 +17,13 @@ import com.svartifoss.snfell.common.scene.SceneMath.SIZE
 import com.svartifoss.snfell.common.scene.SceneMath.halfWidth
 import com.svartifoss.snfell.common.scene.ScenePen.Companion.BLACK
 import com.svartifoss.snfell.common.scene.ScenePen.Companion.WHITE
-import kotlin.math.roundToInt
 
 /**
  * A level of an old console. The cover is where it takes place, the song speaks in the dialogue box,
  * and what is left of it is how much life there is.
  */
 internal object EightBitScene : Scene() {
-    /** How many points wide and high the cover is, and how far apart the shades of a colour are. */
-    private const val DOTS = 54
-    private const val SHADE = 51
-
-    /** The order in which the points of a small square take the next shade. */
-    private val PATTERN = intArrayOf(0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5)
+    private const val DOTS = CoverPixels.DOTS
 
     private val LETTERS = Lettering(SceneFont("press_start_2p"), SceneMath.LEAST_TEXT)
     private val PAUSE = LETTERS.sized(17f)
@@ -103,7 +98,7 @@ internal object EightBitScene : Scene() {
                     song.colors.m[12], song.colors.m[35], Shader.TileMode.CLAMP)))
         })
         val points = cover.colors(DOTS)
-        for (index in points.indices) points[index] = dithered(points[index], index % DOTS, index / DOTS)
+        for (index in points.indices) points[index] = CoverPixels.dithered(points[index], index % DOTS, index / DOTS)
         // Without a filter, so that every point stays a square.
         canvas.drawBitmap(Bitmap.createBitmap(points, DOTS, DOTS, Bitmap.Config.ARGB_8888), null,
                 RectF(0f, 0f, SIZE, SIZE), Paint())
@@ -136,14 +131,6 @@ internal object EightBitScene : Scene() {
         }
         cut(x, y, width, height, WHITE)
         cut(x + POINT, y + POINT, width - 2f * POINT, height - 2f * POINT, color)
-    }
-
-    /** [color] in the few shades of an old screen. Its neighbours make up for what is lost. */
-    internal fun dithered(color: Int, x: Int, y: Int): Int {
-        val lift = (PATTERN[(y and 3) * 4 + (x and 3)] / 16f - .47f) * 46f
-        fun shade(shift: Int): Int =
-                (((color shr shift and 0xFF) + lift) / SHADE).roundToInt().coerceIn(0, 255 / SHADE) * SHADE shl shift
-        return 0xFF shl 24 or shade(16) or shade(8) or shade(0)
     }
 
     override fun lines(now: SceneMoment): List<SceneLine> = listOf(

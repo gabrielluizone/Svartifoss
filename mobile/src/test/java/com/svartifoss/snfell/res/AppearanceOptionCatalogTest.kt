@@ -30,7 +30,7 @@ class AppearanceOptionCatalogTest {
                             "midnight", "smoke", "tideline")),
             Catalog("album_art_filter", "album_art_filter_extra_entries", "album_art_filter_extra_values", "albumArtFilter",
                     listOf("moss", "lavender", "cherry", "deep_sea", "dust", "bleach", "moonlight",
-                            "dream", "infrared", "forest", "silver", "candy")),
+                            "dream", "infrared", "forest", "silver", "candy", "pixel")),
             Catalog("wear_player_shading_style", "player_shading_style_extra_entries",
                     "player_shading_style_extra_values", "playerShadingStyle",
                     listOf("top_fade", "center_spotlight", "diagonal", "left_curtain", "right_curtain", "center_band", "crossfade")),

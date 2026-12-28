@@ -1,5 +1,6 @@
 package com.svartifoss.snfell.view.watchface
 
+import com.svartifoss.snfell.common.CoverPixels
 import com.svartifoss.snfell.common.panel.PanelColors
 import com.svartifoss.snfell.common.panel.PanelSkin
 import com.svartifoss.snfell.common.panel.PanelSkins
@@ -2340,8 +2341,20 @@ class WatchPreviewView @JvmOverloads constructor(
 
     /** Gallery cards and moderation previews remain deterministic. A detail page may opt in to
      * the current cover only; its other media fields still use the bundled sample below. */
-    private fun displayedArt(): Bitmap? =
-            if (usesSyntheticGalleryMedia()) sampleArt else liveArt ?: sampleArt
+    private var pixelSource: Bitmap? = null
+    private var pixelArt: Bitmap? = null
+
+    /** The cover, already in points under the 8-bit filter, which no paint could do at the draw. */
+    private fun displayedArt(): Bitmap? {
+        val art = (if (usesSyntheticGalleryMedia()) sampleArt else liveArt ?: sampleArt) ?: return null
+        val filter = resolveAlbumArtFilter(artFilter, PlayerBackgroundStyle.fromPreference(artStyle))
+        if (filter != AlbumArtFilter.PIXEL || art.isRecycled) return art
+        if (pixelSource !== art) {
+            pixelArt = CoverPixels.compose(art)
+            pixelSource = art
+        }
+        return pixelArt
+    }
 
     private fun displayedBlurredArt(): Bitmap? =
             if (usesSyntheticGalleryMedia()) sampleArtBlurred else liveArtBlurred ?: sampleArtBlurred
@@ -13516,7 +13529,10 @@ class WatchPreviewView @JvmOverloads constructor(
         val background = PlayerBackgroundStyle.fromPreference(artStyle)
         // One that lies on the cover has none where the background hides it.
         val cover = if (!face.drawsCover && background.hidesArtwork) null
-                else scenes.coverOf(displayedArt(), resolveAlbumArtFilter(artFilter, background))
+                else scenes.coverOf(
+                        // As on the watch, a blur chosen as the style reaches the covers too.
+                        if (background.isPlainArtworkTreatment && background.blurredArtwork) displayedBlurredArt()
+                        else displayedArt(), resolveAlbumArtFilter(artFilter, background))
         val song = face.song(now.title, now.artist, cover, now.colors, ScenePreview.scaleOf(screen),
                 titleInk = resolvedTitleColor(), artistInk = if (artistColorChosen()) artistTextColor() else null,
                 showTitle = now.showTitle, showArtist = now.showArtist, type = sceneTypes())

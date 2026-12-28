@@ -115,7 +115,8 @@ enum class AlbumArtFilter(
             blueOffset = 4f)),
     CANDY("candy", photoMatrix(saturation = 1.08f, contrast = .88f, brightness = 16f,
             redScale = 1.08f, greenScale = .94f, blueScale = 1.08f,
-            redOffset = 8f, blueOffset = 8f));
+            redOffset = 8f, blueOffset = 8f)),
+    PIXEL("pixel", null);
 
     /** Lazily built because JVM policy tests inspect the matrices without Android graphics. */
     val androidColorFilter: ColorMatrixColorFilter? by lazy {
@@ -124,6 +125,8 @@ enum class AlbumArtFilter(
 
     /** Bakes this filter into a bitmap for Compose-owned cover windows. */
     fun applyTo(source: Bitmap): Bitmap {
+        // Not a colour change: the picture itself is drawn again.
+        if (this == PIXEL) return CoverPixels.compose(source)
         val filter = androidColorFilter ?: return source
         val output = Bitmap.createBitmap(source.width, source.height, Bitmap.Config.ARGB_8888)
         Canvas(output).drawBitmap(source, 0f, 0f, Paint(Paint.ANTI_ALIAS_FLAG).apply {

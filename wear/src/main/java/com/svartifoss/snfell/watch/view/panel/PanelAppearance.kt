@@ -5,6 +5,7 @@ import android.graphics.Bitmap
 import android.graphics.Color
 import com.matejdro.wearutils.preferences.definition.PreferenceDefinition
 import com.matejdro.wearutils.preferences.definition.Preferences
+import com.svartifoss.snfell.common.CoverPixels
 import com.svartifoss.snfell.common.AccentFloorStyle
 import com.svartifoss.snfell.common.AlbumAccentSource
 import com.svartifoss.snfell.common.AppearanceContext
@@ -115,14 +116,17 @@ data class PanelBackdrop(
      * the composition costs several allocations plus the blur passes.
      */
     fun frostedArtwork(source: Bitmap?): Bitmap? {
-        if (source == null || !albumArtStyle.frostedEdges) return source
+        val pixels = albumArtFilter == AlbumArtFilter.PIXEL
+        if (source == null || (!albumArtStyle.frostedEdges && !pixels)) return source
         cachedFrostSource?.let { cached ->
             if (cached === source) {
                 cachedFrostResult?.takeIf { !it.isRecycled }?.let { return it }
             }
         }
-        val frosted = runCatching { FrostedEdges.compose(source, blurRadiusPx) }.getOrNull()
-                ?: return source
+        val frosted = runCatching {
+            val base = if (albumArtStyle.frostedEdges) FrostedEdges.compose(source, blurRadiusPx) else source
+            if (pixels) CoverPixels.compose(base) else base
+        }.getOrNull() ?: return source
         cachedFrostSource = source
         cachedFrostResult = frosted
         return frosted
