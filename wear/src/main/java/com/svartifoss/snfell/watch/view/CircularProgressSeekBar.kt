@@ -719,9 +719,7 @@ class CircularProgressSeekBar : View {
 
         // A visually hidden ring remains a usable bezel target. Reveal it only for the lifetime of
         // an active drag, giving position feedback without changing the user's resting appearance.
-        // `cancelReveal > 0` keeps the ring up for the affordance's fade-out after the finger has
-        // already lifted, so the cancel does not vanish in the same frame it takes effect.
-        val gestureVisible = isDragging || cancelReveal > 0f
+        val gestureVisible = isDragging
         // A layout's meter is part of its seek panel, so it shows while that is up even where the
         // edge ring is off at rest.
         if (panelSkin == null && !shouldDrawEdgeProgress(seekable, drawProgress, gestureVisible)) {
@@ -1400,12 +1398,14 @@ class CircularProgressSeekBar : View {
 
                 if (cancelArmed || event.action == MotionEvent.ACTION_CANCEL) {
                     // Nothing is sent to the phone: the position was never changed, so putting the
-                    // ring back on the live value is the entire undo. The affordance fades out
-                    // rather than disappearing with the finger, which is what makes a cancel look
-                    // deliberate rather than like the gesture having failed.
+                    // ring back on the live value is the entire undo. The ring must not outlive
+                    // the finger: the seek panel closes now and gives it its resting style back,
+                    // so a fade here drew the default ring for an instant, even where the edge
+                    // ring is switched off.
                     cancelArmed = false
                     displayProgress = dragOriginProgress
-                    animateCancelReveal(false)
+                    cancelAnimator?.cancel()
+                    cancelReveal = 0f
                     invalidate()
                     onCancelArmedChanged?.invoke(false)
                     onSeekCancelled?.invoke()

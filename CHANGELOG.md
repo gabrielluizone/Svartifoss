@@ -96,6 +96,7 @@
 
 ### Fixed
 
+- **Cancelling a seek from the edge no longer flashes the ring.** Sliding to the center and lifting drew the default progress ring for an instant before the player came back.
 - Bento keeps the playback tile on the right. Tapping it now runs your right-side action, which skips to the next track by default.
 - The note on the Text page sits evenly in its card, including when the layout keeps track time visible.
 - **The preview draws the playback buttons of Expressive and Material as the watch does.** Expressive's were too pale, and Material's side buttons sat too close to the middle.
