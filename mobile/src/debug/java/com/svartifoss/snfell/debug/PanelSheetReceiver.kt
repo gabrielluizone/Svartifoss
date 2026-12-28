@@ -29,7 +29,8 @@ import timber.log.Timber
  * adb shell am broadcast -n com.svartifoss.snfell/.debug.PanelSheetReceiver \
  *     [--es layouts cassette] [--es colors ff8a80,80cbc4,ffd54f] [--ei size 300] [--ef level .62]
  * With `--ez preview true` each layout is instead the Watch tab's miniature of it, showing its
- * volume and its quick panel; `--es cover /data/local/tmp/cover.png` gives it a song's cover.
+ * volume and its quick panel; `--es cover /data/local/tmp/cover.png` gives it a song's cover, and
+ * `--es keys wear_queue_style --ei per 6` shows other style settings, that many layouts a line.
  * adb shell run-as com.svartifoss.snfell cat files/panel_sheet.png > panel_sheet.png
  * ```
  */
@@ -43,7 +44,10 @@ class PanelSheetReceiver : BroadcastReceiver() {
         val size = intent.getIntExtra("size", 300)
         if (intent.getBooleanExtra("preview", false)) {
             miniatures(context.applicationContext, skins.map { it.key }, size,
-                    intent.getStringExtra("cover")?.let { BitmapFactory.decodeFile(it) })
+                    intent.getStringExtra("cover")?.let { BitmapFactory.decodeFile(it) },
+                    intent.getStringExtra("keys")?.split(',')
+                            ?: listOf("wear_volume_style", "wear_quick_panel_style"),
+                    intent.getIntExtra("per", 3))
             return
         }
         val level = intent.getFloatExtra("level", .62f)
@@ -115,10 +119,10 @@ class PanelSheetReceiver : BroadcastReceiver() {
         Timber.i("Panel sheet ready: %d skins", skins)
     }
 
-    /** The miniature's volume and quick panel of each layout, three layouts to a line. */
-    private fun miniatures(app: Context, layouts: List<String>, size: Int, cover: Bitmap?) {
-        val perLine = 3
-        val sheet = Bitmap.createBitmap(size * 2 * perLine,
+    /** The miniature's screens of each layout named by [keys], [perLine] layouts to a line. */
+    private fun miniatures(app: Context, layouts: List<String>, size: Int, cover: Bitmap?,
+                           keys: List<String>, perLine: Int) {
+        val sheet = Bitmap.createBitmap(size * keys.size * perLine,
                 size * ((layouts.size + perLine - 1) / perLine), Bitmap.Config.ARGB_8888)
         val canvas = Canvas(sheet).apply { drawColor(0xFF2A2A2E.toInt()) }
         val preview = WatchPreviewView(ContextThemeWrapper(app, R.style.AppTheme)).apply {
@@ -129,10 +133,11 @@ class PanelSheetReceiver : BroadcastReceiver() {
         }
         preview.setNowPlaying(cover, "Harbour Lights", "The Long Weekend")
         layouts.forEachIndexed { index, layout ->
-            listOf("wear_volume_style", "wear_quick_panel_style").forEachIndexed { column, key ->
+            keys.forEachIndexed { column, key ->
                 preview.showPreference(key, layout, mapOf(MiscPreferences.WEAR_SCREEN_FACE.key to layout))
                 canvas.save()
-                canvas.translate(((index % perLine) * 2 + column) * size.toFloat(), (index / perLine) * size.toFloat())
+                canvas.translate(((index % perLine) * keys.size + column) * size.toFloat(),
+                        (index / perLine) * size.toFloat())
                 preview.draw(canvas)
                 canvas.restore()
             }
