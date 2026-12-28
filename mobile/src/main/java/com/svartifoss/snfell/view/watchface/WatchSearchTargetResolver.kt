@@ -188,6 +188,8 @@ internal object WatchSearchTargetResolver {
                 key == "wear_chat_show_cover" && face != "chat" ||
                 // wear_metadata_cover_shape / wear_metadata_show_cover need no entry here: the
                 // "wear_metadata_" prefix check above already redirects both.
+                key == "wear_countdown_title_position" && face != "countdown" ||
+                key == "wear_countdown_artist_position" && face != "countdown" ||
                 key == "wear_countdown_drain" && face != "countdown" ||
                 key == "wear_acoustic_strings" && face != "acoustic" ||
                 key == "wear_split_panel" && face != "split" ||

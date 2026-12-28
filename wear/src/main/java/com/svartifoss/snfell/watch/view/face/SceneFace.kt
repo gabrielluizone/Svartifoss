@@ -328,6 +328,8 @@ private fun ScenePictures(
 
 /** What is chosen for the texts, for a scene that draws some of them by itself. */
 private fun typesOf(state: NowPlayingFaceState): SceneTypes = SceneTypes(
+        countdownArtistPosition = state.countdownArtistPosition,
+        countdownTitlePosition = state.countdownTitlePosition,
         title = SceneType.of(WatchTypography.titleFontKey(state.titleFontKey, state.fontKey), state.titleTypography),
         artist = SceneType.of(WatchTypography.artistFontKey(state.artistFontKey, state.fontKey),
                 state.artistTypography),

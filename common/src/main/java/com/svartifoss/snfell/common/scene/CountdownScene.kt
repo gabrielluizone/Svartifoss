@@ -17,7 +17,7 @@ import com.svartifoss.snfell.common.scene.ScenePen.Companion.WHITE
 
 /**
  * The time that is left, as large as the glass allows. The cover drains out of it from the top, like
- * water out of a tank. The title and the artist run around its two sides.
+ * water out of a tank. The title and artist can follow the sides or sit above or below the digits.
  */
 internal object CountdownScene : Scene() {
     private const val GAP = 4f
@@ -50,10 +50,54 @@ internal object CountdownScene : Scene() {
                 designed.tracking)
     }
 
+    /** The sides are arcs. Top and bottom are horizontal, with room below for the clock. */
+    internal class Layout(type: SceneTypes, private val showTitle: Boolean, private val showArtist: Boolean) {
+        private fun position(value: String, fallback: String) = when (value) {
+            "left", "right", "top", "bottom" -> value
+            else -> fallback
+        }
+
+        val title = position(type.countdownTitlePosition, "left")
+        val artist = position(type.countdownArtistPosition, "right")
+        val together = showTitle && showArtist && title == artist
+        private fun has(edge: String) = (showTitle && title == edge) || (showArtist && artist == edge)
+
+        // When the two lines share a side, the title stays outside the artist. On a horizontal
+        // edge the title is always read first, including at the bottom.
+        val titleY = if (title == "top") 25f else if (together) 163f else 183f
+        val artistY = if (artist == "bottom") 183f else if (together) 45f else 25f
+        val rowWidth = if (together && (title == "left" || title == "right")) 84f else ROW_WIDTH
+        val rowHeight = minOf(ROW_HEIGHT,
+                if (has("top")) CENTER - GAP / 2f - (if (together) 45f else 25f) - 13f else ROW_HEIGHT,
+                if (has("bottom")) (if (together) 163f else 183f) - 13f - CENTER - GAP / 2f else ROW_HEIGHT)
+    }
+
+    /** Fit the chosen font once per song. No measuring or shortening on animation frames. */
+    private class Label(
+            pen: ScenePen, text: String, letters: Lettering, place: String, y: Float,
+            inner: Boolean, minimum: Float
+    ) {
+        private val curved = place == "left" || place == "right"
+        private val arc = if (curved) ArcText(pen, text, letters,
+                if (inner) 72f else AROUND, if (place == "left") LEFT else RIGHT, SPAN, minimum) else null
+        private val room = if (y == 25f) 94f else if (y == 183f) 122f else 142f
+        private val ink = if (curved) null else pen.inkOf(text, letters.font)
+        private val fitting = if (ink == null) letters else pen.fitted(text,
+                letters.sized(minOf(letters.size, 17f / (ink.above + ink.below).coerceAtLeast(.1f))), room, minimum)
+        private val line = if (curved) "" else pen.cut(text, fitting, room)
+        private val baseline = if (ink == null) y else y + (ink.above - ink.below) * fitting.size / 2f
+
+        fun draw(pen: ScenePen, color: Int) {
+            if (arc != null) arc.draw(pen, color) else pen.text(line, CENTER, baseline, fitting, color)
+        }
+    }
+
     /** A common size and baseline for every digit, including families with old-style figures. */
-    internal class Rows(font: SceneFont, time: SceneType, width: Float, above: Float, below: Float) {
+    internal class Rows(
+            font: SceneFont, time: SceneType, width: Float, above: Float, below: Float, layout: Layout
+    ) {
         private val tracking = DIGITS.tracking / DIGITS.size + time.trackingEm
-        private val size = minOf(ROW_HEIGHT / (above + below), ROW_WIDTH / (width + tracking.coerceAtLeast(0f))) *
+        private val size = minOf(layout.rowHeight / (above + below), layout.rowWidth / (width + tracking.coerceAtLeast(0f))) *
                 time.scale.coerceIn(.5f, 1f)
         val letters = Lettering(font, size, tracking * size)
         val top = CENTER - GAP / 2f - (above + below) * size
@@ -62,12 +106,12 @@ internal object CountdownScene : Scene() {
         val lower = CENTER + GAP / 2f + above * size
     }
 
-    private fun rows(pen: ScenePen, time: SceneType): Rows {
+    private fun rows(pen: ScenePen, time: SceneType, layout: Layout): Rows {
         val font = time.font(DIGITS.font)
         val digits = (0..9).map { pen.inkOf(it.toString(), font) }
         val width = maxOf(digits.maxOf { it.width } * 2f, pen.inkOf("88", font).width, .1f)
         return Rows(font, time, width, digits.maxOf { it.above }.coerceAtLeast(.1f),
-                digits.maxOf { it.below }.coerceAtLeast(0f))
+                digits.maxOf { it.below }.coerceAtLeast(0f), layout)
     }
 
     override fun prepare(song: SceneSong, pen: ScenePen): Prepared = Tank(song, pen)
@@ -77,14 +121,17 @@ internal object CountdownScene : Scene() {
         private val still = filling(song, pen, paused = true)
         private val dark = song.colors.m[16]
         private val time = song.type.time
-        private val rows = rows(pen, time)
+        private val layout = Layout(song.type, song.showTitle, song.showArtist)
+        private val rows = rows(pen, time, layout)
         private val digits = rows.letters
         private val upper = rows.upper
         private val lower = rows.lower
-        private val title = ArcText(pen, song.type.title.said(song.title), song.type.title.lettering(TITLE, most = 1.2f),
-                AROUND, LEFT, SPAN, SceneMath.LEAST_TITLE)
-        private val artist = ArcText(pen, song.type.artist.said(song.artist),
-                song.type.artist.lettering(ARTIST, most = 1.2f), AROUND, RIGHT, SPAN)
+        private val title = Label(pen, song.type.title.said(song.title),
+                song.type.title.lettering(TITLE, most = 1.2f), layout.title, layout.titleY,
+                inner = false, minimum = SceneMath.LEAST_TITLE)
+        private val artist = Label(pen, song.type.artist.said(song.artist),
+                song.type.artist.lettering(ARTIST, most = 1.2f), layout.artist, layout.artistY,
+                inner = layout.together, minimum = SceneMath.LEAST_TEXT)
         private val titleInk = song.type.title.ink(song.titleInk ?: WHITE)
         private val artistInk = song.type.artist.ink(song.artistInk ?: song.colors.m[80])
 

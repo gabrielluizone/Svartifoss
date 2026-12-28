@@ -88,6 +88,8 @@ internal enum class PlayerControl {
     CHAT_SHOW_COVER,
     METADATA_COVER_SHAPE,
     METADATA_SHOW_COVER,
+    COUNTDOWN_TITLE_POSITION,
+    COUNTDOWN_ARTIST_POSITION,
     COUNTDOWN_DRAIN,
     ACOUSTIC_STRINGS,
     SPLIT_PANEL,
@@ -297,6 +299,16 @@ internal object PlayerEditorModel {
                     MiscPreferences.WEAR_METADATA_SHOW_COVER,
                     PlayerSlot.LAYOUT,
                     PlayerControl.METADATA_SHOW_COVER),
+            choice(
+                    MiscPreferences.WEAR_COUNTDOWN_TITLE_POSITION,
+                    PlayerSlot.LAYOUT,
+                    PlayerControl.COUNTDOWN_TITLE_POSITION,
+                    R.string.setting_wear_countdown_title_position_description),
+            choice(
+                    MiscPreferences.WEAR_COUNTDOWN_ARTIST_POSITION,
+                    PlayerSlot.LAYOUT,
+                    PlayerControl.COUNTDOWN_ARTIST_POSITION,
+                    R.string.setting_wear_countdown_artist_position_description),
             toggle(
                     MiscPreferences.WEAR_COUNTDOWN_DRAIN,
                     PlayerSlot.LAYOUT,
@@ -548,6 +560,8 @@ internal object PlayerEditorModel {
         PlayerControl.NOTE_COVER_SHAPE, PlayerControl.NOTE_SHOW_COVER -> face == "note"
         PlayerControl.CHAT_COVER_SHAPE, PlayerControl.CHAT_SHOW_COVER -> face == "chat"
         PlayerControl.METADATA_COVER_SHAPE, PlayerControl.METADATA_SHOW_COVER -> face == "metadata"
+        PlayerControl.COUNTDOWN_TITLE_POSITION,
+        PlayerControl.COUNTDOWN_ARTIST_POSITION,
         PlayerControl.COUNTDOWN_DRAIN -> face == "countdown"
         PlayerControl.ACOUSTIC_STRINGS -> face == "acoustic"
         PlayerControl.SPLIT_PANEL -> face == "split"

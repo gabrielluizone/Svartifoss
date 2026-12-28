@@ -4,6 +4,7 @@
 
 ### Added
 
+- Countdown lets you place the title and artist independently on the left, right, top or bottom.
 - Acoustic can hide the guitar strings while the rosette continues to show playback progress.
 - Countdown can keep the cover fully lit. Its digits are centered and the Track time font picker is available for drawn text.
 - **The watch says how to give up a seek.** The first time the edge ring is dragged, a line says that sliding to the center cancels.

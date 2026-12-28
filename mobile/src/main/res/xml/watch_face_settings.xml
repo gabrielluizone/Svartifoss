@@ -193,6 +193,26 @@
             android:title="@string/setting_wear_metadata_show_cover"
             android:layout="@layout/pref_switch_item" />
 
+        <ListPreference
+            android:defaultValue="left"
+            android:key="wear_countdown_title_position"
+            android:icon="@drawable/ic_music_note"
+            android:title="@string/setting_wear_countdown_title_position"
+            android:summary="%s"
+            android:entries="@array/wear_countdown_position_entries"
+            android:entryValues="@array/wear_countdown_position_values"
+            android:layout="@layout/pref_item" />
+
+        <ListPreference
+            android:defaultValue="right"
+            android:key="wear_countdown_artist_position"
+            android:icon="@drawable/ic_music_note"
+            android:title="@string/setting_wear_countdown_artist_position"
+            android:summary="%s"
+            android:entries="@array/wear_countdown_position_entries"
+            android:entryValues="@array/wear_countdown_position_values"
+            android:layout="@layout/pref_item" />
+
         <com.matejdro.wearutils.preferences.compat.SwitchPreferenceEx
             android:defaultValue="true"
             android:key="wear_countdown_drain"

@@ -124,7 +124,7 @@ class SceneFacesTest {
         val clock = CountdownScene.lines(SceneMoment()).single()
         for (screen in screens) for (width in listOf(.8f, 1.6f)) for (scale in listOf(.5f, 1f, 1.5f)) {
             val rows = CountdownScene.Rows(SceneFont("alegreya"), SceneType(scale = scale, trackingEm = .1f),
-                    width, .72f, .08f)
+                    width, .72f, .08f, CountdownScene.Layout(SceneTypes(), true, true))
             val unit = screen / SceneMath.SIZE
             val size = rows.letters.size
             val top = rows.upper - .72f * size
@@ -134,6 +134,31 @@ class SceneFacesTest {
             assertTrue(rows.upper + .08f * size < rows.lower - .72f * size)
             assertTrue(width * size + rows.letters.tracking <= 112.01f)
             assertTrue(SceneMath.halfWidth(top, 3f) >= 56f)
+        }
+    }
+
+    @Test
+    fun `every Countdown title and artist pairing leaves room for the digits and clock`() {
+        val edges = listOf("top", "right", "bottom", "left")
+        val clock = CountdownScene.lines(SceneMoment()).single()
+        for (title in edges) for (artist in edges) {
+            val types = SceneTypes(countdownTitlePosition = title, countdownArtistPosition = artist)
+            val layout = CountdownScene.Layout(types, true, true)
+            val rows = CountdownScene.Rows(SceneFont("alegreya"), SceneType(), .8f, .7f, .1f, layout)
+            assertEquals(title, layout.title)
+            assertEquals(artist, layout.artist)
+            assertEquals(SceneMath.CENTER, (rows.top + rows.bottom) / 2f, .001f)
+            for ((edge, y) in listOf(title to layout.titleY, artist to layout.artistY)) {
+                when (edge) {
+                    "top" -> assertTrue(y + 9f < rows.top)
+                    "bottom" -> assertTrue(y - 9f > rows.bottom && y + 9f < clock.top)
+                    else -> if (layout.together) assertTrue(layout.rowWidth < 90f)
+                }
+            }
+            if (title == artist && title in listOf("top", "bottom")) {
+                assertTrue(layout.artistY - layout.titleY >= 18f)
+                assertTrue(CountdownScene.Layout(types, true, false).rowHeight > layout.rowHeight)
+            }
         }
     }
 

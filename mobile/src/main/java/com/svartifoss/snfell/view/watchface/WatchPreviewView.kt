@@ -630,6 +630,8 @@ class WatchPreviewView @JvmOverloads constructor(
     private var wearTrackTimeFontKey = WatchTypography.TRACK_TIME_FONT_FOLLOW
     private var timeCountsUp: Boolean? = null
     private var acousticStrings = true
+    private var countdownTitlePosition = "left"
+    private var countdownArtistPosition = "right"
     private var countdownDrain = true
     private var artStyle = "cover"
     private var artFilter = "none"
@@ -1714,6 +1716,8 @@ class WatchPreviewView @JvmOverloads constructor(
         wearLyricsFontKey = readString("wear_lyrics_font", WatchTypography.LYRICS_FONT_FOLLOW)
         wearTrackTimeFontKey = readString(
                 "wear_track_time_font", WatchTypography.TRACK_TIME_FONT_FOLLOW)
+        countdownTitlePosition = readString("wear_countdown_title_position", "left")
+        countdownArtistPosition = readString("wear_countdown_artist_position", "right")
         countdownDrain = readBoolean("wear_countdown_drain", true)
         acousticStrings = readBoolean("wear_acoustic_strings", true)
         timeCountsUp = TrackTimeFormat.countsUp(readString("wear_track_time_count", "design"))
@@ -13530,6 +13534,8 @@ class WatchPreviewView @JvmOverloads constructor(
 
     /** What is chosen for the texts, for a scene that draws some of them by itself. */
     private fun sceneTypes() = SceneTypes(
+            countdownArtistPosition = countdownArtistPosition,
+            countdownTitlePosition = countdownTitlePosition,
             title = SceneType.of(WatchTypography.titleFontKey(wearTitleFontKey, wearFontKey), titleTypographySpec),
             artist = SceneType.of(WatchTypography.artistFontKey(wearArtistFontKey, wearFontKey), artistTypographySpec),
             time = SceneType.of(WatchTypography.trackTimeFontKey(wearTrackTimeFontKey) ?: wearFontKey,

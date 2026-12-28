@@ -3155,6 +3155,22 @@
     <string name="setting_wear_metadata_credits_description">Composer, writer and author, where the player publishes them.</string>
     <string name="setting_wear_metadata_technical">File details</string>
     <string name="setting_wear_metadata_technical_description">Format, bitrate, sample rate, channels and size. Local tracks only.</string>
+    <string-array name="wear_countdown_position_entries">
+        <item>Left</item>
+        <item>Right</item>
+        <item>Top</item>
+        <item>Bottom</item>
+    </string-array>
+    <string-array name="wear_countdown_position_values" translatable="false">
+        <item>left</item>
+        <item>right</item>
+        <item>top</item>
+        <item>bottom</item>
+    </string-array>
+    <string name="setting_wear_countdown_title_position">Title position</string>
+    <string name="setting_wear_countdown_title_position_description">Curve the song title along a side or show it in a straight line above or below the digits.</string>
+    <string name="setting_wear_countdown_artist_position">Artist position</string>
+    <string name="setting_wear_countdown_artist_position_description">Curve the artist name along a side or show it in a straight line above or below the digits.</string>
     <string name="setting_wear_countdown_drain">Drain cover</string>
     <string name="setting_wear_countdown_drain_description">Let the cover drain out of the digits as the song plays. Turn off to keep them filled.</string>
     <string name="setting_wear_acoustic_strings">Guitar strings</string>

@@ -306,6 +306,8 @@ class PlayerEditorModelTest {
         mapOf(
                 PlayerControl.CAROUSEL_SHAPE to "carousel",
                 PlayerControl.NOTE_COVER_SHAPE to "note",
+                PlayerControl.COUNTDOWN_TITLE_POSITION to "countdown",
+                PlayerControl.COUNTDOWN_ARTIST_POSITION to "countdown",
                 PlayerControl.COUNTDOWN_DRAIN to "countdown",
                 PlayerControl.ACOUSTIC_STRINGS to "acoustic",
                 PlayerControl.SPLIT_PANEL to "split",

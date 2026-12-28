@@ -582,6 +582,12 @@ object MiscPreferences {
     val WEAR_CUSTOM_THEME_REVISION: PreferenceDefinition<Int> =
             SimplePreferenceDefinition("wear_custom_theme_revision", 0)
 
+    val WEAR_COUNTDOWN_TITLE_POSITION: PreferenceDefinition<String> =
+            SimplePreferenceDefinition("wear_countdown_title_position", "left")
+
+    val WEAR_COUNTDOWN_ARTIST_POSITION: PreferenceDefinition<String> =
+            SimplePreferenceDefinition("wear_countdown_artist_position", "right")
+
     val WEAR_COUNTDOWN_DRAIN: PreferenceDefinition<Boolean> =
             SimplePreferenceDefinition("wear_countdown_drain", true)
 
@@ -1781,6 +1787,8 @@ object MiscPreferences {
             WEAR_CLOCK_FONT_TRACKING, WEAR_LYRICS_FONT,
             WEAR_METADATA_SHOW_CORE, WEAR_METADATA_SHOW_RELEASE, WEAR_METADATA_SHOW_CREDITS,
             WEAR_METADATA_SHOW_IDENTIFIERS, WEAR_METADATA_SHOW_TECHNICAL,
+            WEAR_COUNTDOWN_TITLE_POSITION,
+            WEAR_COUNTDOWN_ARTIST_POSITION,
             WEAR_COUNTDOWN_DRAIN,
             WEAR_ACOUSTIC_STRINGS,
             WEAR_METADATA_SHOW_PLAYBACK, WEAR_SPLIT_PANEL,

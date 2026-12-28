@@ -228,6 +228,8 @@ const STRING_SETTINGS = [
     "wear_seek_style",
     "wear_shading_color_mode",
     "wear_shading_custom_color",
+    "wear_countdown_title_position",
+    "wear_countdown_artist_position",
     "wear_split_panel",
     "wear_album_art_source",
     "wear_artist_text_mode",
@@ -375,7 +377,8 @@ export const SETTING_KEYS = Object.freeze(Object.keys(SETTING_TYPES).sort());
 
 // Queued profiles must match a complete released vocabulary before defaults are added.
 const KEYS_444 = SETTING_KEYS.filter((key) =>
-    !["wear_countdown_drain", "wear_acoustic_strings"].includes(key));
+    !["wear_countdown_drain", "wear_acoustic_strings",
+        "wear_countdown_title_position", "wear_countdown_artist_position"].includes(key));
 
 export function has444Settings(face, sortedKeys) {
     return ALLOWED_BASE_FACES.includes(face) &&
@@ -978,6 +981,8 @@ const DEFAULT_VALUES = Object.freeze({
     wear_shading_custom_color: "",
     wear_show_source_icon: true,
     wear_show_track_artist: true,
+    wear_countdown_title_position: "left",
+    wear_countdown_artist_position: "right",
     wear_countdown_drain: true,
     wear_acoustic_strings: true,
     wear_show_track_title: true,

@@ -54,5 +54,7 @@ data class SceneTypes(
         val title: SceneType = SceneType(),
         val artist: SceneType = SceneType(),
         val time: SceneType = SceneType(),
-        val clock: SceneType = SceneType()
+        val clock: SceneType = SceneType(),
+        val countdownArtistPosition: String = "right",
+        val countdownTitlePosition: String = "left"
 )

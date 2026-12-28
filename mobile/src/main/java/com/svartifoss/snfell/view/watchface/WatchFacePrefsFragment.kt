@@ -5778,6 +5778,8 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
         findPreference<Preference>("album_art_style")?.isVisible = true
         findPreference<Preference>("album_art_filter")?.isVisible = true
         val face = overrideFace ?: readStringPreference("wear_screen_face", "classic")
+        findPreference<Preference>("wear_countdown_title_position")?.isVisible = face == "countdown"
+        findPreference<Preference>("wear_countdown_artist_position")?.isVisible = face == "countdown"
         findPreference<Preference>("wear_countdown_drain")?.isVisible = face == "countdown"
         findPreference<Preference>("wear_acoustic_strings")?.isVisible = face == "acoustic"
         findPreference<Preference>("wear_split_panel")?.isVisible = face == "split"
