@@ -148,7 +148,12 @@ internal object CassetteScene : Scene() {
     }
 
     /** A paused song has one more, with the triangle in it. */
-    private fun cellsOf(now: SceneMoment) = lengthOf(now.positionMs) + if (now.playing) 0 else 1
+    private fun cellsOf(now: SceneMoment): Int {
+        // Time left has a sign before it.
+        val left = now.countsUp == false && now.progress != null && now.durationMs > 0L
+        val length = if (left) lengthOf(now.durationMs - now.positionMs) + 1 else lengthOf(now.positionMs)
+        return length + if (now.playing) 0 else 1
+    }
 
     /** A full spool, of which each frame shows as much as is wound on it. */
     private fun tape(song: SceneSong, pen: ScenePen, grey: Boolean): Shader {
@@ -193,7 +198,7 @@ internal object CassetteScene : Scene() {
         if (now.progress == null) {
             add(digit(null, CENTER, 110f))
         } else {
-            val time = TrackTimeFormat.format(now.positionMs)
+            val time = now.time(drawnUp = true)
             val from = CENTER + CELL * (cellsOf(now) / 2f - time.length)
             time.forEachIndexed { index, letter -> add(digit(letter.toString(), from + CELL * (index + .5f), CELL)) }
         }

@@ -1,5 +1,6 @@
 package com.svartifoss.snfell.common.scene
 
+import com.svartifoss.snfell.common.TextCase
 import android.graphics.Bitmap
 import android.graphics.Paint
 import com.svartifoss.snfell.common.WatchTypography
@@ -56,19 +57,23 @@ internal object EncoreScene : Scene() {
     private class Line(val text: String, val lettering: Lettering, val baseline: Float)
 
     /** [text] as large as [largest], or smaller where its letters are higher than capitals. */
-    private fun lineOf(text: String, pen: ScenePen, width: Float, largest: Float): Line {
-        val ink = pen.inkOf(text, font(width))
+    private fun lineOf(text: String, pen: ScenePen, width: Float, largest: Float, type: SceneType): Line {
+        val face = type.font(font(width))
+        val ink = pen.inkOf(text, face)
         val above = maxOf(CAPITALS, ink.above - .02f)
         val below = maxOf(0f, ink.below - .06f)
         val size = min(largest, ROOM / (above + below))
-        return Line(text, Lettering(font(width), size, -.3f * size / LARGEST), (above - below) / 2f * size)
+        return Line(text, Lettering(face, size, -.3f * size / LARGEST + type.trackingEm * size),
+                (above - below) / 2f * size)
     }
 
     private class Bill(song: SceneSong, pen: ScenePen) : Prepared() {
-        private val title = song.title.uppercase()
-        private val ink = song.titleInk?.let { Legibility.on(it, BLACK) } ?: song.colors.m[80]
-        private val covered = Legibility.on(DARK, ink)
-        private val still = Legibility.on(DARK, PAUSED)
+        private val type = song.type.title
+        private val title = type.said(song.title, TextCase.UPPERCASE)
+        private val solidInk = song.titleInk?.let { Legibility.on(it, BLACK) } ?: song.colors.m[80]
+        private val ink = type.ink(solidInk)
+        private val covered = type.ink(Legibility.on(DARK, solidInk))
+        private val still = type.ink(Legibility.on(DARK, PAUSED))
 
         private var filled: Bitmap? = null
         private var outlined: Bitmap? = null
@@ -81,14 +86,15 @@ internal object EncoreScene : Scene() {
 
         init {
             if (title.isNotBlank()) {
-                val wide = lineOf(title, pen, WIDTHS[0], LARGEST).let { Line(pen.cut(title, it.lettering, LONGEST), it.lettering, it.baseline) }
+                val wide = lineOf(title, pen, WIDTHS[0], LARGEST, type).let { Line(pen.cut(title, it.lettering, LONGEST), it.lettering, it.baseline) }
                 period = ceil((pen.widthOf(wide.text, wide.lettering) + GAP) * song.scale) / song.scale
                 val baseline = BAND / 2f + wide.baseline
                 filled = pen.paint(song.scale, period, BAND) {
-                    text(wide.text, GAP / 2f, baseline, wide.lettering, faded(ink, .92f), Paint.Align.LEFT)
+                    text(wide.text, GAP / 2f, baseline, wide.lettering, type.ink(faded(solidInk, .92f)), Paint.Align.LEFT)
                 }
                 outlined = pen.paint(song.scale, period, BAND) {
-                    outline(wide.text, GAP / 2f, baseline, wide.lettering, faded(ink, .42f), .8f, Paint.Align.LEFT)
+                    outline(wide.text, GAP / 2f, baseline, wide.lettering, type.ink(faded(solidInk, .42f)), .8f,
+                            Paint.Align.LEFT)
                 }
                 solid = (0 until BANDS).map { fitted(it, pen) }
             }
@@ -100,12 +106,12 @@ internal object EncoreScene : Scene() {
             var largest = LARGEST
             while (largest >= 20f) {
                 for (width in WIDTHS) {
-                    val tried = lineOf(title, pen, width, largest)
+                    val tried = lineOf(title, pen, width, largest, type)
                     if (pen.widthOf(title, tried.lettering) <= room) return tried
                 }
                 largest -= 1.5f
             }
-            val narrow = lineOf(title, pen, WIDTHS.last(), 20f)
+            val narrow = lineOf(title, pen, WIDTHS.last(), 20f, type)
             val fitting = pen.fitted(title, narrow.lettering, room, SceneMath.LEAST_TITLE)
             return Line(pen.cut(title, fitting, room), fitting, narrow.baseline * fitting.size / narrow.lettering.size)
         }
@@ -174,7 +180,7 @@ internal object EncoreScene : Scene() {
         }
         now.clock?.let { pen.text(it, CENTER, 46f, Lettering(SceneFont(now.clockFamily), 27f), now.ink(.9f)) }
         val title = now.title.uppercase()
-        val wide = lineOf(title, pen, WIDTHS[0], LARGEST)
+        val wide = lineOf(title, pen, WIDTHS[0], LARGEST, SceneType(family = now.titleFamily))
         // What is longer runs out of the glass at both sides, and need not be drawn there.
         val shape = pen.shapeOf(pen.cut(title, wide.lettering, 2f * SIZE), CENTER, 0f, wide.lettering)
         val current = if (now.showProgress) min(LINES - 1, (now.heard * LINES).toInt()) else -1

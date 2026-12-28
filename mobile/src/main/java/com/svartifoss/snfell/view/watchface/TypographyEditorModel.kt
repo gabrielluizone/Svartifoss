@@ -153,7 +153,15 @@ internal object TypographyEditorModel {
     /** Whether [control] of [target] has anything to act on in [face]'s composition. */
     fun appliesToFace(target: TypographyTarget, control: TypographyControl, face: String): Boolean = when {
         control in GLOBAL -> true
-        isPictured(target, face) -> control == TypographyControl.VISIBILITY && !isFixed(target, face)
+        isPictured(target, face) -> when (control) {
+            TypographyControl.VISIBILITY -> !isFixed(target, face)
+            TypographyControl.ELEMENT_FONT, TypographyControl.WEIGHT, TypographyControl.ITALIC,
+            TypographyControl.OPACITY, TypographyControl.CASE -> true
+            TypographyControl.SIZE, TypographyControl.TRACKING ->
+                partOf(target)?.let { FaceElements.isFilled(face, it) } != true
+            // Outline, shadow, backdrop, line breaks and the Flex axes are not part of a drawing.
+            else -> false
+        }
         else -> !(face == "note" && target == TypographyTarget.ARTIST &&
                 control in NOTE_ARTIST_FROM_TITLE)
     }

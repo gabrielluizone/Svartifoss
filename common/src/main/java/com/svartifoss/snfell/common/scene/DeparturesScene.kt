@@ -2,6 +2,7 @@ package com.svartifoss.snfell.common.scene
 
 import android.graphics.LinearGradient
 import android.graphics.Shader
+import com.svartifoss.snfell.common.TextCase
 import com.svartifoss.snfell.common.TrackTimeFormat
 import com.svartifoss.snfell.common.color.Legibility
 import com.svartifoss.snfell.common.scene.SceneColors.Companion.faded
@@ -100,7 +101,7 @@ internal object DeparturesScene : Scene() {
     }
 
     /** A row and what it says. */
-    private class Row(private val place: Place) {
+    private class Row(private val place: Place, private val font: SceneFont = FONT) {
         private val top = place.y
         private val height = place.height
         private val middle = top + height / 2f
@@ -113,7 +114,7 @@ internal object DeparturesScene : Scene() {
         var flaps = 0
             private set
         private var start = 0f
-        private var lettering = Lettering(FONT, place.size)
+        private var lettering = Lettering(font, place.size)
 
         /** The letters from the first flap on, and how much narrower one has to be. */
         private var letters: List<String> = emptyList()
@@ -129,7 +130,7 @@ internal object DeparturesScene : Scene() {
             this.cell = cell
             flaps = place.flaps(cell)
             start = CENTER - (flaps * (cell + GAP) - GAP) / 2f
-            lettering = Lettering(FONT, size)
+            lettering = Lettering(font, size)
             letters = emptyList()
             whole = ""
             if (text.isEmpty()) return
@@ -205,16 +206,17 @@ internal object DeparturesScene : Scene() {
     override fun prepare(song: SceneSong, pen: ScenePen): Prepared = Board(song, pen)
 
     private class Board(song: SceneSong, pen: ScenePen) : Prepared() {
-        private val clock = Row(CLOCK)
-        private val upper = Row(UPPER)
-        private val lower = Row(LOWER)
-        private val artist = Row(ARTIST)
+        private val type = song.type
+        private val clock = Row(CLOCK, type.clock.font(FONT))
+        private val upper = Row(UPPER, type.title.font(FONT))
+        private val lower = Row(LOWER, type.title.font(FONT))
+        private val artist = Row(ARTIST, type.artist.font(FONT))
         private val progress = Row(PROGRESS)
-        private val times = Row(TIMES)
-        private val next = Row(NEXT)
+        private val times = Row(TIMES, type.time.font(FONT))
+        private val next = Row(NEXT, type.title.face(FONT))
 
-        private val titleInk = song.titleInk?.let { Legibility.on(it, FLAP) } ?: INK
-        private val artistInk = song.artistInk?.let { Legibility.on(it, FLAP) } ?: song.colors.m[80]
+        private val titleInk = type.title.ink(song.titleInk?.let { Legibility.on(it, FLAP) } ?: INK)
+        private val artistInk = type.artist.ink(song.artistInk?.let { Legibility.on(it, FLAP) } ?: song.colors.m[80])
         private val light = song.colors.m[60]
 
         // A frame that says the same as the one before makes no new text.
@@ -226,10 +228,10 @@ internal object DeparturesScene : Scene() {
         private var nextCell = 0f
 
         init {
-            val title = titleOf(if (song.showTitle) song.title.uppercase() else "")
+            val title = titleOf(if (song.showTitle) type.title.said(song.title, TextCase.UPPERCASE) else "")
             upper.say(pen, title.upper, title.cell)
             lower.say(pen, title.lower, title.cell)
-            val name = if (song.showArtist) song.artist.uppercase() else ""
+            val name = if (song.showArtist) type.artist.said(song.artist, TextCase.UPPERCASE) else ""
             val cell = ARTIST.cellFor(lettersIn(name), CELL, 10.6f)
             artist.say(pen, cut(name, ARTIST.flaps(cell)), cell, ARTIST.size * cell / CELL)
             progress.say(pen, "", CELL)
@@ -250,10 +252,10 @@ internal object DeparturesScene : Scene() {
                     if (now.flow < .5f) PAUSED else light)
             times.say(pen, if (now.showTime && !now.isMessage) timeOf(now) else "", CELL,
                     paused = !now.playing && now.showTime && !now.isMessage)
-            times.draw(pen, faded(INK, .72f), since)
+            times.draw(pen, type.time.ink(faded(INK, .72f)), since)
             if (now.nextTitle != following) {
                 following = now.nextTitle
-                val title = now.nextTitle.uppercase()
+                val title = type.title.said(now.nextTitle, TextCase.UPPERCASE)
                 nextCell = NEXT.cellFor(lettersIn(title), 10.3f, 8.6f)
                 follower = cut(title, NEXT.flaps(nextCell))
             }
@@ -267,7 +269,7 @@ internal object DeparturesScene : Scene() {
             if (at != second || ends != length) {
                 second = at
                 length = ends
-                val position = TrackTimeFormat.format(now.positionMs)
+                val position = now.time(drawnUp = true)
                 val end = if (ends > 0L) TrackTimeFormat.format(ends) else now.live.uppercase()
                 val both = "$position $end"
                 // Two flaps are for the triangle of a paused song.
@@ -292,7 +294,7 @@ internal object DeparturesScene : Scene() {
     override fun drawAlwaysOn(pen: ScenePen, now: SceneMoment) {
         now.clock?.let { outlined(pen, it, if (now.showTitle) 54f else 86f, 40f, 29f, now.clockFamily, now.ink(.9f), now) }
         if (now.showTitle) {
-            outlined(pen, cut(now.title.uppercase(), DASHES), 118f, 18f, 13f, FONT.family, now.ink(.66f), now)
+            outlined(pen, cut(now.title.uppercase(), DASHES), 118f, 18f, 13f, now.titleFamily, now.ink(.66f), now)
         }
         if (now.showProgress && !now.isMessage) {
             for (dash in 0 until DASHES) {

@@ -1,5 +1,6 @@
 package com.svartifoss.snfell.common.scene
 
+import com.svartifoss.snfell.common.TextCase
 import android.graphics.LinearGradient
 import android.graphics.Paint
 import android.graphics.Path
@@ -61,13 +62,18 @@ internal object TicketScene : Scene() {
         })).shader(TEAR, TOP, -LEFT - TEAR, HEIGHT, zoom = 1.1f)
 
         private val ink = song.colors.m[12]
-        private val titleInk = Legibility.on(song.titleInk ?: ink, paper)
-        private val artistInk = song.artistInk?.let { Legibility.on(it, paper) } ?: faded(ink, .8f)
-        private val title = if (song.title.isBlank()) TextFit.Fitted(TITLE.size, emptyList())
-                else fitted(song.title.uppercase(), pen)
-        private val lettering = TITLE.sized(title.size)
-        private val artist = pen.fitted(song.artist.uppercase(), SMALL, ROOM - 34f, SceneMath.LEAST_TEXT)
-        private val by = pen.cut(song.artist.uppercase(), artist, ROOM - 34f)
+        private val heading = song.type.title.lettering(TITLE, most = 1.15f)
+        private val small = Lettering(song.type.time.face(LENGTH.font), LENGTH.size, LENGTH.tracking)
+        private val titleInk = song.type.title.ink(Legibility.on(song.titleInk ?: ink, paper))
+        private val artistInk = song.type.artist.ink(
+                song.artistInk?.let { Legibility.on(it, paper) } ?: faded(ink, .8f))
+        private val title = if (song.title.isBlank()) TextFit.Fitted(heading.size, emptyList())
+                else fitted(song.type.title.said(song.title, TextCase.UPPERCASE), pen)
+        private val lettering = heading.sized(title.size)
+        private val name = song.type.artist.said(song.artist, TextCase.UPPERCASE)
+        private val artist = pen.fitted(name, song.type.artist.lettering(SMALL, most = 1.15f), ROOM - 34f,
+                SceneMath.LEAST_TEXT)
+        private val by = pen.cut(name, artist, ROOM - 34f)
         private val bars = barsOf(song.title, song.artist)
         private var length = -1L
         private var says = ""
@@ -98,9 +104,9 @@ internal object TicketScene : Scene() {
                 says = TrackTimeFormat.format(length)
             }
             if (now.progress == null) {
-                pen.text(now.live.uppercase(), TEAR - 11f, TOP + 19f, LENGTH, faded(ink, .8f), Paint.Align.RIGHT)
+                pen.text(now.live.uppercase(), TEAR - 11f, TOP + 19f, small, faded(ink, .8f), Paint.Align.RIGHT)
             } else if (length > 0L) {
-                pen.text(says, TEAR - 11f, TOP + 19f, LENGTH, faded(ink, .8f), Paint.Align.RIGHT)
+                pen.text(says, TEAR - 11f, TOP + 19f, small, faded(ink, .8f), Paint.Align.RIGHT)
             }
             canvas.drawRect(PRINT, TOP + 24.5f, PRINT + ROOM, TOP + 25.4f, pen.fill(faded(ink, .35f)))
             if (now.showTitle) {
@@ -118,9 +124,9 @@ internal object TicketScene : Scene() {
         }
 
         private fun fitted(title: String, pen: ScenePen): TextFit.Fitted {
-            val width = { text: String, size: Float -> pen.widthOf(text, TITLE.sized(size)) }
-            return if (width(title, ONE_LINE) <= ROOM) TextFit.fit(title, TITLE.size, ONE_LINE, 1, width = width) { _, _ -> ROOM }
-                    else TextFit.fit(title, 31f, 17f, 2, width = width) { _, _ -> ROOM }
+            val width = { text: String, size: Float -> pen.widthOf(text, heading.sized(size)) }
+            return if (width(title, ONE_LINE) <= ROOM) TextFit.fit(title, heading.size, minOf(ONE_LINE, heading.size), 1, width = width) { _, _ -> ROOM }
+                    else TextFit.fit(title, minOf(31f, heading.size), 17f, 2, width = width) { _, _ -> ROOM }
         }
     }
 
@@ -159,7 +165,7 @@ internal object TicketScene : Scene() {
 
     override fun lines(now: SceneMoment): List<SceneLine> = listOf(
             SceneLine(SceneLine.Part.CLOCK, y = 27f, size = 17f, color = WHITE, width = 2f * halfWidth(15f, 6f), top = 11f),
-            SceneLine(SceneLine.Part.TIME, TrackTimeFormat.format(now.positionMs), y = 207f, size = 16f,
+            SceneLine(SceneLine.Part.TIME, now.time(drawnUp = true), y = 207f, size = 16f,
                     color = faded(WHITE, .7f), width = 2f * halfWidth(207f, 7f), top = 190f, marksPause = true))
 
     /** What there is to say stands on the ticket, but straight. */
@@ -177,7 +183,7 @@ internal object TicketScene : Scene() {
             canvas.drawLine(-83f, 34f, -83f + 166f * now.heard, 34f, pen.stroke(now.ink(.95f), 2f))
         }
         if (now.showTitle) {
-            pen.line(now.title.uppercase(), 0f, 10f, Lettering(SceneFont("bebas_neue"), 30f), now.ink(.7f), 160f,
+            pen.line(now.title.uppercase(), 0f, 10f, Lettering(SceneFont(now.titleFamily), 30f), now.ink(.7f), 160f,
                     SceneMath.LEAST_TITLE)
         }
         canvas.restore()

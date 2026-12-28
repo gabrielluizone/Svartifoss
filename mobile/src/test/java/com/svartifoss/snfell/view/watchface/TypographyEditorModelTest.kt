@@ -310,14 +310,21 @@ class TypographyEditorModelTest {
 
     /** Letters a layout draws as a part of its picture have a font and a size of their own. */
     @Test
-    fun `text that is part of a picture only has a switch`() {
+    fun `text that is part of a picture takes a font and no effects`() {
         for (target in listOf(TypographyTarget.TITLE, TypographyTarget.ARTIST)) {
-            for (control in listOf(TypographyControl.WEIGHT, TypographyControl.SIZE, TypographyControl.SHADOW)) {
-                assertFalse("$target $control", TypographyEditorModel.appliesToFace(target, control, "side_a"))
-                assertTrue("$target $control", TypographyEditorModel.appliesToFace(target, control, "transit"))
+            for (control in listOf(TypographyControl.ELEMENT_FONT, TypographyControl.WEIGHT,
+                    TypographyControl.SIZE, TypographyControl.CASE, TypographyControl.VISIBILITY)) {
+                assertTrue("$target $control", TypographyEditorModel.appliesToFace(target, control, "side_a"))
             }
-            assertTrue(TypographyEditorModel.appliesToFace(target, TypographyControl.VISIBILITY, "side_a"))
+            assertFalse(TypographyEditorModel.appliesToFace(target, TypographyControl.SHADOW, "side_a"))
+            assertTrue(TypographyEditorModel.appliesToFace(target, TypographyControl.SHADOW, "transit"))
         }
+        // The drawing says how large the title is, which also cannot be switched off.
+        assertFalse(TypographyEditorModel.appliesToFace(TypographyTarget.TITLE, TypographyControl.SIZE, "cutout"))
+        assertFalse(TypographyEditorModel.appliesToFace(TypographyTarget.TITLE, TypographyControl.VISIBILITY, "cutout"))
+        assertTrue(TypographyEditorModel.appliesToFace(TypographyTarget.TITLE, TypographyControl.ELEMENT_FONT, "cutout"))
+        assertTrue("the digits of Countdown take the settings of the track time",
+                TypographyEditorModel.appliesToFace(TypographyTarget.TRACK_TIME, TypographyControl.ELEMENT_FONT, "countdown"))
         assertTrue("the clock of Side A is ordinary text",
                 TypographyEditorModel.appliesToFace(TypographyTarget.CLOCK, TypographyControl.SIZE, "side_a"))
         assertTrue("the font of everything else is on the same page",

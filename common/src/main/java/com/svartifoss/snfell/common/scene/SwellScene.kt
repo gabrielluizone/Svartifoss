@@ -52,10 +52,12 @@ internal object SwellScene : Scene() {
         private val heights = FloatArray(POINTS)
 
         private val words = Words(song, pen).takeUnless { it.isEmpty }
-        private val dry = words?.picture(song, pen, song.titleInk ?: song.colors.m[80],
-                song.artistInk ?: faded(song.colors.m[80], .72f), wet = false)
+        private val dry = words?.picture(song, pen,
+                song.type.title.ink(song.titleInk ?: song.colors.m[80]),
+                song.type.artist.ink(song.artistInk ?: faded(song.colors.m[80], .72f)), wet = false)
         private val wet = words?.let {
-            val picture = it.picture(song, pen, song.titleInk ?: WHITE, song.artistInk ?: faded(WHITE, .86f), wet = true)
+            val picture = it.picture(song, pen, song.type.title.ink(song.titleInk ?: WHITE),
+                    song.type.artist.ink(song.artistInk ?: faded(WHITE, .86f)), wet = true)
             BitmapShader(picture, Shader.TileMode.CLAMP, Shader.TileMode.CLAMP).apply {
                 setLocalMatrix(Matrix().apply {
                     setScale(1f / song.scale, 1f / song.scale)
@@ -105,19 +107,21 @@ internal object SwellScene : Scene() {
 
     /** The title over the artist, broken into lines once and drawn twice. */
     private class Words(song: SceneSong, pen: ScenePen) {
-        private val title = if (!song.showTitle || song.title.isBlank()) TextFit.Fitted(TITLE.size, emptyList())
-                else TextFit.fit(song.title, TITLE.size, 19f, 3, leading = 1f,
-                        width = { text, size -> pen.widthOf(text, TITLE.sized(size)) }) { line, size ->
+        private val heading = song.type.title.lettering(TITLE, most = 1.2f)
+        private val under = song.type.artist.lettering(ARTIST, most = 1.2f)
+        private val title = if (!song.showTitle || song.title.isBlank()) TextFit.Fitted(heading.size, emptyList())
+                else TextFit.fit(song.type.title.said(song.title), heading.size, 19f, 3, leading = 1f,
+                        width = { text, size -> pen.widthOf(text, heading.sized(size)) }) { line, size ->
                     2f * halfWidth(CENTER - 10f + (line - .5f) * size, 24f)
                 }
-        private val artist = song.artist.takeIf { song.showArtist && it.isNotBlank() }
+        private val artist = song.type.artist.said(song.artist).takeIf { song.showArtist && it.isNotBlank() }
         private val first = if (title.lines.isEmpty()) CENTER + 5f
                 else CENTER - (title.lines.size - 1) * title.size / 2f + title.size * .3f - 7f
         private val last = if (title.lines.isEmpty()) first else first + title.size * (title.lines.size - .16f)
 
         val isEmpty = title.lines.isEmpty() && artist == null
-        val top = first - (if (title.lines.isEmpty()) ARTIST.size else title.size * 1.1f) - SHADOW
-        val height = last + ARTIST.size * .4f + SHADOW - top
+        val top = first - (if (title.lines.isEmpty()) under.size else title.size * 1.1f) - SHADOW
+        val height = last + under.size * .4f + SHADOW - top
 
         fun picture(song: SceneSong, pen: ScenePen, ink: Int, under: Int, wet: Boolean): Bitmap =
                 pen.paint(song.scale, SIZE, height) {
@@ -126,11 +130,11 @@ internal object SwellScene : Scene() {
                 }
 
         private fun write(pen: ScenePen, ink: Int, under: Int) {
-            val lettering = TITLE.sized(title.size)
+            val lettering = heading.sized(title.size)
             title.lines.forEachIndexed { line, text ->
                 pen.text(text, CENTER, first + line * title.size, lettering, ink)
             }
-            artist?.let { pen.line(it, CENTER, last, ARTIST, under, 150f, SceneMath.LEAST_TEXT) }
+            artist?.let { pen.line(it, CENTER, last, this.under, under, 150f, SceneMath.LEAST_TEXT) }
         }
     }
 
@@ -139,7 +143,7 @@ internal object SwellScene : Scene() {
     override fun lines(now: SceneMoment): List<SceneLine> = listOf(
             SceneLine(SceneLine.Part.CLOCK, y = 19f, size = 13f, color = faded(WHITE, .72f),
                     width = 2f * halfWidth(10f, 6f), top = 7f),
-            SceneLine(SceneLine.Part.TIME, TrackTimeFormat.format(now.positionMs), y = 205f, size = 12f,
+            SceneLine(SceneLine.Part.TIME, now.time(drawnUp = true), y = 205f, size = 12f,
                     color = faded(WHITE, .9f), width = 2f * halfWidth(205f, 8f), top = 192f, marksPause = true))
 
     override fun block(now: SceneMoment): SceneBlock? = message(now, top = 66f, bottom = 158f, width = 164f)
@@ -154,7 +158,7 @@ internal object SwellScene : Scene() {
     private const val WAVES = 35f
 
     override fun drawAlwaysOn(pen: ScenePen, now: SceneMoment) {
-        val title = Lettering(SceneFont("urbanist", 500), 14.5f)
+        val title = Lettering(SceneFont(now.titleFamily, 500), 14.5f)
         val clock = Lettering(SceneFont(now.clockFamily), 40f)
         if (now.showProgress && !now.isMessage) {
             val level = levelAt(now.heard)

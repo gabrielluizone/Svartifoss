@@ -1,5 +1,6 @@
 package com.svartifoss.snfell.common.scene
 
+import com.svartifoss.snfell.common.TextCase
 import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.LinearGradient
@@ -117,12 +118,14 @@ internal object EightBitScene : Scene() {
 
         box(canvas, LEFT, TOP, WIDTH, HEIGHT, INSIDE)
         if (!song.showArtist || song.artist.isBlank()) return
-        val name = song.artist.uppercase()
-        val said = cut(name, LETTERS, 150f)
-        val width = widthOf(said, LETTERS) + 13f
+        val name = song.type.artist.said(song.artist, TextCase.UPPERCASE)
+        val letters = song.type.artist.lettering(LETTERS, most = 1.2f)
+        val said = cut(name, letters, 150f)
+        val width = widthOf(said, letters) + 13f
         val ground = mix(INSIDE, song.colors.m[40], .75f)
         box(canvas, LEFT + 9f, TOP - 11f, width, TAG, ground)
-        text(said, LEFT + 9f + width / 2f, TOP + 4.2f, LETTERS, Legibility.on(song.artistInk ?: WHITE, ground))
+        text(said, LEFT + 9f + width / 2f, TOP + 4.2f, letters,
+                song.type.artist.ink(Legibility.on(song.artistInk ?: WHITE, ground)))
     }
 
     /** A white box with cut corners, [color] inside. */
@@ -146,7 +149,7 @@ internal object EightBitScene : Scene() {
     override fun lines(now: SceneMoment): List<SceneLine> = listOf(
             SceneLine(SceneLine.Part.CLOCK, y = 24f, size = 10.5f, color = WHITE, width = 2f * halfWidth(13f, 4f),
                     top = 10f),
-            SceneLine(SceneLine.Part.TIME, if (now.progress == null) now.live else TrackTimeFormat.format(now.positionMs),
+            SceneLine(SceneLine.Part.TIME, if (now.progress == null) now.live else now.time(drawnUp = true),
                     y = 203f, size = 10.5f, color = WHITE, width = 2f * halfWidth(203f, 6f), top = 188f))
 
     /** A message has nobody's name above it, so it takes the whole height of the box. */

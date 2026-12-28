@@ -37,6 +37,9 @@ object FetchedFonts {
      *  The face's state names the same font before and after, and is equal. */
     private var arrivals by mutableIntStateOf(0)
 
+    /** Rises with every font that arrives, for drawings that have to be made again. */
+    val revision: Int get() = arrivals
+
     fun initialize(context: Context) {
         val parent = File(context.applicationContext.filesDir, "catalogFonts")
         val current = File(parent, CatalogFontContract.REVISION.toString())

@@ -188,7 +188,8 @@ internal object CookieScene : Scene() {
                     x = TEXT, side = SceneLine.Side.START, lines = 2),
             SceneLine(SceneLine.Part.ARTIST, y = 172.5f, size = 12.5f, color = faded(WHITE, .88f), width = 98f,
                     top = 159.5f, x = TEXT, side = SceneLine.Side.START),
-            SceneLine(SceneLine.Part.TIME, y = 187.5f, size = 11f, color = faded(WHITE, .74f), width = 88f,
+            // The host writes both times, unless one of the two was chosen.
+            SceneLine(SceneLine.Part.TIME, now.countsUp?.let { now.time(drawnUp = true) }, y = 187.5f, size = 11f, color = faded(WHITE, .74f), width = 88f,
                     top = 176f, x = TEXT, side = SceneLine.Side.START,
                     // The play button says it, unless it is hidden.
                     marksPause = !now.showButtons))

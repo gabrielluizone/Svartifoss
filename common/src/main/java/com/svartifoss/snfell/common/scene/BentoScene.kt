@@ -81,7 +81,7 @@ internal object BentoScene : Scene() {
                     top = 155f),
             SceneLine(SceneLine.Part.ARTIST, y = 192f, size = 13.5f, color = now.colors.m[80],
                     width = 2f * halfWidth(193f, 16f), top = 178f),
-            SceneLine(SceneLine.Part.TIME, "−" + TrackTimeFormat.format(now.durationMs - now.positionMs), y = 208f,
+            SceneLine(SceneLine.Part.TIME, now.time(drawnUp = false), y = 208f,
                     size = 11.5f, color = faded(WHITE, .6f), width = 2f * halfWidth(208f, 3f), top = 195f))
 
     override fun speed(now: SceneMoment): Float =

@@ -188,7 +188,7 @@ internal object AcousticScene : Scene() {
             SceneLine(SceneLine.Part.CLOCK, y = 68f, size = 13.5f, color = faded(WHITE, .82f), width = 110f, top = 53f),
             SceneLine(SceneLine.Part.TITLE, y = 119.5f, size = 21f, color = WHITE, width = 156f, top = 101f),
             SceneLine(SceneLine.Part.ARTIST, y = 142f, size = 14f, color = now.colors.m[80], width = 146f, top = 126.5f),
-            SceneLine(SceneLine.Part.TIME, TrackTimeFormat.format(now.positionMs), y = 166.5f, size = 12f,
+            SceneLine(SceneLine.Part.TIME, now.time(drawnUp = true), y = 166.5f, size = 12f,
                     color = faded(WHITE, .7f), width = 110f, top = 151f, marksPause = true))
 
     /** The strings, and without them the rosette, one piece at a time. */

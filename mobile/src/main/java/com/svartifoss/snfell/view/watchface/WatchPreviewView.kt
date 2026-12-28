@@ -1,5 +1,7 @@
 package com.svartifoss.snfell.view.watchface
 
+import com.svartifoss.snfell.common.scene.SceneTypes
+import com.svartifoss.snfell.common.scene.SceneType
 import android.content.Context
 import android.content.SharedPreferences
 import android.graphics.Bitmap
@@ -621,6 +623,7 @@ class WatchPreviewView @JvmOverloads constructor(
     private var wearClockFontKey = WatchTypography.CLOCK_FONT_FOLLOW
     private var wearLyricsFontKey = WatchTypography.LYRICS_FONT_FOLLOW
     private var wearTrackTimeFontKey = WatchTypography.TRACK_TIME_FONT_FOLLOW
+    private var timeCountsUp: Boolean? = null
     private var artStyle = "cover"
     private var artFilter = "none"
     private var accentFloor = AccentFloorStyle.DEFAULT
@@ -1704,6 +1707,7 @@ class WatchPreviewView @JvmOverloads constructor(
         wearLyricsFontKey = readString("wear_lyrics_font", WatchTypography.LYRICS_FONT_FOLLOW)
         wearTrackTimeFontKey = readString(
                 "wear_track_time_font", WatchTypography.TRACK_TIME_FONT_FOLLOW)
+        timeCountsUp = TrackTimeFormat.countsUp(readString("wear_track_time_count", "design"))
         artStyle = readString("album_art_style", "cover")
         artFilter = readString("album_art_filter", "none")
         accentFloor = AccentFloorStyle.fromPreference(
@@ -13318,6 +13322,7 @@ class WatchPreviewView @JvmOverloads constructor(
         showTitle = showTrackTitle || SceneLine.Part.TITLE in scene.fixed
         showArtist = showTrackArtist
         showTime = scene.drawsTime && trackTimeVisible()
+        countsUp = timeCountsUp
         showButtons = playerControlsVisible && screenThemeSpec().iconAlpha > 0f
         next = scenes.nextOf(sampleAlternateArt)
         nextTitle = context.getString(R.string.preview_sample_next_title)
@@ -13365,7 +13370,7 @@ class WatchPreviewView @JvmOverloads constructor(
                 else scenes.coverOf(displayedArt(), resolveAlbumArtFilter(artFilter, background))
         val song = face.song(now.title, now.artist, cover, now.colors, ScenePreview.scaleOf(screen),
                 titleInk = resolvedTitleColor(), artistInk = if (artistColorChosen()) artistTextColor() else null,
-                showTitle = now.showTitle, showArtist = now.showArtist)
+                showTitle = now.showTitle, showArtist = now.showArtist, type = sceneTypes())
         scenes.draw(canvas, face.scene, song, geometry.cx - geometry.radius, geometry.cy - geometry.radius, screen, wait = !moves)
         textPaint.style = Paint.Style.FILL
         val timeFamily = WatchTypography.trackTimeFontKey(wearTrackTimeFontKey) ?: wearFontKey
@@ -13377,6 +13382,14 @@ class WatchPreviewView @JvmOverloads constructor(
         face.scene.buttons?.takeIf { now.showButtons }?.let { drawSceneButtons(canvas, geometry, dp, key, it) }
         drawBottomChrome(canvas, geometry.cx, geometry.cy, geometry.radius, dp, key)
     }
+
+    /** What is chosen for the texts, for a scene that draws some of them by itself. */
+    private fun sceneTypes() = SceneTypes(
+            title = SceneType.of(WatchTypography.titleFontKey(wearTitleFontKey, wearFontKey), titleTypographySpec),
+            artist = SceneType.of(WatchTypography.artistFontKey(wearArtistFontKey, wearFontKey), artistTypographySpec),
+            time = SceneType.of(WatchTypography.trackTimeFontKey(wearTrackTimeFontKey) ?: wearFontKey,
+                    trackTimeTypographySpec),
+            clock = SceneType.of(WatchTypography.clockFontKey(wearClockFontKey, wearFontKey), clockTypographySpec))
 
     /** Play and the pill for previous and next, where a scene has them. */
     private fun drawSceneButtons(

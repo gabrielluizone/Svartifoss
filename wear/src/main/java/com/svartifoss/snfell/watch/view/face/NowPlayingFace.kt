@@ -225,6 +225,8 @@ data class NowPlayingFaceState(
         /** Whether the "1:23 / 3:45" line should show - already combines the phone-synced
          *  track-time mode with whether a usable position exists, or the session is live. */
         val showTrackTime: Boolean = false,
+        /** Whether the time of a drawn layout counts up, or null for the way it was drawn. */
+        val timeCountsUp: Boolean? = null,
         /**
          * A stream with no length. The track-time line then reads [liveLabel] instead of
          * "1:23 / 3:45" - `TrackTimeText` makes that swap, so no face has to know - and the

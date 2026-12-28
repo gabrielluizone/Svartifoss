@@ -43,6 +43,8 @@ class SceneFace internal constructor(
          * the colour and the switch reach it.
          */
         val pictured: Set<SceneLine.Part> = emptySet(),
+        /** The text of [pictured] whose letters are as large as the drawing makes them. */
+        val filled: Set<SceneLine.Part> = emptySet(),
         /** The text the drawing is made of, which cannot be switched off. */
         val fixed: Set<SceneLine.Part> = emptySet(),
         own: Map<String, String> = emptyMap(),
@@ -79,17 +81,20 @@ class SceneFace internal constructor(
 
     /**
      * What its pictures are made from. The chosen colours and the switches are left out where they
-     * change nothing in them, or the pictures would be made again for no reason.
+     * change nothing in them, or the pictures would be made again for no reason. [type] is given to
+     * every scene, since the names around a drawing follow the fonts too.
      */
     fun song(
             title: String, artist: String, cover: SceneCover?, colors: SceneColors, scale: Float,
-            titleInk: Int?, artistInk: Int?, showTitle: Boolean, showArtist: Boolean
+            titleInk: Int?, artistInk: Int?, showTitle: Boolean, showArtist: Boolean,
+            type: SceneTypes = SceneTypes(), fontRevision: Int = 0
     ): SceneSong {
         val drawsTitle = SceneLine.Part.TITLE in pictured
         val drawsArtist = SceneLine.Part.ARTIST in pictured
         return SceneSong(title, artist, cover, colors, scale,
                 titleInk.takeIf { drawsTitle }, artistInk.takeIf { drawsArtist },
-                showTitle || !drawsTitle || SceneLine.Part.TITLE in fixed, showArtist || !drawsArtist)
+                showTitle || !drawsTitle || SceneLine.Part.TITLE in fixed, showArtist || !drawsArtist,
+                type, fontRevision)
     }
 
     fun weightOf(part: SceneLine.Part): Int = when (part) {
@@ -164,22 +169,28 @@ object SceneFaces {
             SceneFace("lunar", R.string.scene_lunar, font = "marcellus", drawsTime = false) { LunarScene },
             SceneFace("departures", R.string.scene_departures, font = "saira",
                     titleWeight = 600, artistWeight = 600, clockWeight = 600, timeWeight = 600,
-                    drawsCover = false, pictured = SceneLine.Part.entries.toSet(),
+                    drawsCover = false, pictured = SceneLine.Part.entries.toSet(), filled = SceneLine.Part.entries.toSet(),
                     own = mapOf(
+                            MiscPreferences.WEAR_TITLE_TEXT_CASE.key to TextCase.UPPERCASE.preferenceValue,
+                            MiscPreferences.WEAR_ARTIST_TEXT_CASE.key to TextCase.UPPERCASE.preferenceValue,
                             MiscPreferences.WEAR_CLOCK_COLOR_MODE.key to "custom",
                             MiscPreferences.WEAR_CLOCK_CUSTOM_COLOR.key to "#F3EFE2")) { DeparturesScene },
             SceneFace("cutout", R.string.scene_cutout, font = WatchTypography.FLEX_FONT_KEY,
                     titleWeight = 900, artistWeight = 600, clockWeight = 500, drawsTime = false,
-                    pictured = TITLE, fixed = TITLE) { CutoutScene },
+                    pictured = TITLE, filled = TITLE, fixed = TITLE,
+                    own = mapOf(MiscPreferences.WEAR_TITLE_TEXT_CASE.key to TextCase.UPPERCASE.preferenceValue)) { CutoutScene },
             SceneFace("tuner", R.string.scene_tuner, font = "saira",
                     titleWeight = 600, titleWidth = 87.5f, clockWeight = 500) { TunerScene },
             SceneFace("countdown", R.string.scene_countdown, font = WatchTypography.FLEX_FONT_KEY,
-                    titleWeight = 700, artistWeight = 500, clockWeight = 500,
-                    // The large digits are the drawing. There is no other track time to switch off.
-                    drawsTime = false, pictured = SONG,
+                    titleWeight = 700, artistWeight = 500, clockWeight = 500, timeWeight = 900,
+                    // The large digits are the drawing, and take the settings of the track time.
+                    pictured = setOf(SceneLine.Part.TITLE, SceneLine.Part.ARTIST, SceneLine.Part.TIME),
+                    fixed = setOf(SceneLine.Part.TIME),
                     own = mapOf(MiscPreferences.WEAR_CLOCK_OPACITY.key to "75")) { CountdownScene },
             SceneFace("ticket", R.string.scene_ticket, font = "bebas_neue", pictured = SONG,
                     own = mapOf(
+                            MiscPreferences.WEAR_TITLE_TEXT_CASE.key to TextCase.UPPERCASE.preferenceValue,
+                            MiscPreferences.WEAR_ARTIST_TEXT_CASE.key to TextCase.UPPERCASE.preferenceValue,
                             MiscPreferences.WEAR_CLOCK_OPACITY.key to "100",
                             MiscPreferences.WEAR_CLOCK_FONT_TRACKING.key to "4",
                             MiscPreferences.WEAR_TRACK_TIME_FONT_TRACKING.key to "3")) { TicketScene },
@@ -188,7 +199,10 @@ object SceneFaces {
                     own = mapOf(MiscPreferences.WEAR_TITLE_FONT_TRACKING.key to "-2")) { TransitScene },
             SceneFace("side_a", R.string.scene_side_a, font = "jost",
                     titleWeight = 600, clockWeight = 500, drawsTime = false, pictured = SONG,
-                    own = mapOf(MiscPreferences.WEAR_CLOCK_OPACITY.key to "100")) { SideAScene },
+                    own = mapOf(
+                            MiscPreferences.WEAR_TITLE_TEXT_CASE.key to TextCase.UPPERCASE.preferenceValue,
+                            MiscPreferences.WEAR_ARTIST_TEXT_CASE.key to TextCase.UPPERCASE.preferenceValue,
+                            MiscPreferences.WEAR_CLOCK_OPACITY.key to "100")) { SideAScene },
             SceneFace("wheel", R.string.scene_wheel, font = AppSceneFonts.GOOGLE_SANS,
                     titleWeight = 700, drawsTime = false,
                     own = mapOf(MiscPreferences.WEAR_CLOCK_OPACITY.key to "100")) { WheelScene },
@@ -198,8 +212,10 @@ object SceneFaces {
                             MiscPreferences.WEAR_ARTIST_FONT_TRACKING.key to "2")) { StarsScene },
             SceneFace("encore", R.string.scene_encore, font = WatchTypography.FLEX_FONT_KEY,
                     titleWeight = 900, artistWeight = 600, clockWeight = 600, drawsTime = false, drawsCover = false,
-                    pictured = TITLE, fixed = TITLE,
-                    own = mapOf(MiscPreferences.WEAR_CLOCK_OPACITY.key to "75")) { EncoreScene },
+                    pictured = TITLE, filled = TITLE, fixed = TITLE,
+                    own = mapOf(
+                            MiscPreferences.WEAR_TITLE_TEXT_CASE.key to TextCase.UPPERCASE.preferenceValue,
+                            MiscPreferences.WEAR_CLOCK_OPACITY.key to "75")) { EncoreScene },
             SceneFace("bento", R.string.scene_bento, font = AppSceneFonts.GOOGLE_SANS,
                     titleWeight = 700, own = mapOf(MiscPreferences.WEAR_CLOCK_OPACITY.key to "100")) { BentoScene },
             SceneFace("eight_bit", R.string.scene_eight_bit, font = "press_start_2p", coversGlass = true,
@@ -207,6 +223,7 @@ object SceneFaces {
                     own = mapOf(
                             MiscPreferences.WEAR_CLOCK_OPACITY.key to "100",
                             MiscPreferences.WEAR_TITLE_TEXT_CASE.key to TextCase.UPPERCASE.preferenceValue,
+                            MiscPreferences.WEAR_ARTIST_TEXT_CASE.key to TextCase.UPPERCASE.preferenceValue,
                             // Its letters are as wide as they are high, and would cut most of a menu.
                             MiscPreferences.WEAR_FONT_ALL_SCREENS.key to "false")) { EightBitScene },
             SceneFace("kaleido", R.string.scene_kaleido, font = "outfit", titleWeight = 600) { KaleidoScene },

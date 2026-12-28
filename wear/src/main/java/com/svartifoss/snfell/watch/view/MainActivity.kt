@@ -5811,6 +5811,8 @@ class MainActivity : WearCompanionWatchActivity(),
                     titleTypography = titleTypography,
                     artistTypography = artistTypography,
                     trackTimeTypography = trackTimeTypography,
+                    timeCountsUp = TrackTimeFormat.countsUp(
+                            preferences.getString(MiscPreferences.WEAR_TRACK_TIME_COUNT.key, null)),
                     sourceIconTypography = sourceIconTypography,
                     clockTypography = clockTypography,
                     flexAxes = flexAxes,

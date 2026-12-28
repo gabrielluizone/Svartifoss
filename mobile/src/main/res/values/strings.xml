@@ -445,7 +445,7 @@
     <string name="category_wf_typography_title">Title</string>
     <string name="category_wf_typography_artist">Artist</string>
     <string name="category_wf_typography_icon">App icon</string>
-    <string name="typography_pictured_hint">This layout draws this text as part of its picture. You can still pick its color under Colors.</string>
+    <string name="typography_pictured_hint">This layout draws this text as part of its picture, so it has no outline or shadow. Pick its color under Colors.</string>
     <string name="category_wf_typography_flex">Google Sans Flex axes</string>
     <string name="category_wf_metadata">Metadata face content</string>
     <string name="category_wf_typography_secondary">Text on other screens</string>

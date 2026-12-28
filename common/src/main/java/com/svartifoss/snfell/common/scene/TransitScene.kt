@@ -53,8 +53,8 @@ internal object TransitScene : Scene() {
             lineTo(LINE, 192f)
             lineTo(LINE + 36f, 228f)
         }
-        private val before = SceneLabel(BEFORE_NAME, 118f)
-        private val next = SceneLabel(NEXT_NAME, 112f)
+        private val before = SceneLabel(Lettering(song.type.title.face(BEFORE_NAME.font), BEFORE_NAME.size), 118f)
+        private val next = SceneLabel(Lettering(song.type.title.face(NEXT_NAME.font), NEXT_NAME.size), 112f)
 
         override fun draw(pen: ScenePen, now: SceneMoment) {
             val canvas = pen.canvas
@@ -106,7 +106,8 @@ internal object TransitScene : Scene() {
             SceneLine(SceneLine.Part.CLOCK, x = CENTER + 18f, y = 22f, size = 12.5f, color = faded(WHITE, .72f),
                     width = 54f, top = 9f),
             // It stays beside the train, but between the names of the two songs.
-            SceneLine(SceneLine.Part.TIME, TrackTimeFormat.format(now.durationMs - now.positionMs),
+            SceneLine(SceneLine.Part.TIME, TrackTimeFormat.format(
+                    if (now.countsUp == true) now.positionMs else now.durationMs - now.positionMs),
                     x = NAMES, side = SceneLine.Side.START,
                     y = (lerp(LEAVES, ARRIVES, now.progress ?: 0f) + 4.4f).coerceIn(BLOCK_BOTTOM + 14f, NEXT - 11f),
                     size = 12f, color = faded(WHITE, .72f), width = 90f, top = BLOCK_BOTTOM))

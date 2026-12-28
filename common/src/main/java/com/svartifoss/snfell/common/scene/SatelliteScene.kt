@@ -130,7 +130,7 @@ internal object SatelliteScene : Scene() {
     override fun lines(now: SceneMoment): List<SceneLine> = listOf(
             SceneLine(SceneLine.Part.CLOCK, y = CENTER - 39f, size = 13f, color = faded(WHITE, .66f),
                     width = 66f, top = CENTER - 53f),
-            SceneLine(SceneLine.Part.TIME, "−" + TrackTimeFormat.format(now.durationMs - now.positionMs),
+            SceneLine(SceneLine.Part.TIME, now.time(drawnUp = false),
                     y = CENTER + 50f, size = 11.5f, color = faded(WHITE, .55f), width = 70f, top = CENTER + 38f))
 
     override fun block(now: SceneMoment) = SceneBlock(

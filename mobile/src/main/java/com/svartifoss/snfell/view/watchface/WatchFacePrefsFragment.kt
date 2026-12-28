@@ -754,7 +754,7 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
                 TypographyTarget.TRACK_TIME -> FaceElements.drawsTrackTime(face)
                 TypographyTarget.ICON -> FaceElements.drawsSourceIcon(face)
                 TypographyTarget.CLOCK -> FaceElements.writesClock(face)
-                else -> !TypographyEditorModel.isFixed(target, face)
+                else -> true
             }
 
     private fun renderTypographyEditor(root: View) {

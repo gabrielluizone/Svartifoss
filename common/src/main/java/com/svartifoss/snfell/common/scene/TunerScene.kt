@@ -64,6 +64,8 @@ internal object TunerScene : Scene() {
                     -90f - NAMES_END * DEGREES, 2f * NAMES_END * DEGREES)
         }
         private val times = SparseArray<String>()
+        private val dialTimes = Lettering(song.type.time.face(TIMES.font), TIMES.size)
+        private val stations = Lettering(song.type.title.face(STATIONS.font), STATIONS.size, STATIONS.tracking)
 
         override fun draw(pen: ScenePen, now: SceneMoment) {
             val canvas = pen.canvas
@@ -125,7 +127,7 @@ internal object TunerScene : Scene() {
             }
             pen.canvas.save()
             pen.canvas.rotate(away * TURN * DEGREES, CENTER, HUB_Y)
-            pen.text(time, CENTER, HUB_Y - OUTER + 33f, TIMES, faded(PRINT, shown))
+            pen.text(time, CENTER, HUB_Y - OUTER + 33f, dialTimes, faded(PRINT, shown))
             pen.canvas.restore()
         }
 
@@ -133,7 +135,7 @@ internal object TunerScene : Scene() {
         private fun name(pen: ScenePen, name: String, away: Float, ink: Shader) {
             val from = away * TURN
             if (name.isEmpty() || from > NAMES_END || from < -LONGEST) return
-            pen.textAlong(name, circle, (from + NAMES_END) * NAMES, STATIONS, ink)
+            pen.textAlong(name, circle, (from + NAMES_END) * NAMES, stations, ink)
         }
     }
 

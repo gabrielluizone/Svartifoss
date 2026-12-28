@@ -1,5 +1,6 @@
 package com.svartifoss.snfell.common.scene
 
+import com.svartifoss.snfell.common.TextCase
 import android.graphics.Bitmap
 import android.graphics.ColorMatrix
 import android.graphics.ColorMatrixColorFilter
@@ -57,7 +58,7 @@ internal object CutoutScene : Scene() {
     }
 
     /** A title as it is broken and placed, with the shapes of its lines. */
-    private class Lockup(val title: String, val rows: List<Row>, val shapes: List<Path>) {
+    private class Lockup(val title: String, val type: SceneType, val rows: List<Row>, val shapes: List<Path>) {
         val length = rows.sumOf { it.room.toDouble() }.toFloat()
         val backwards = readsFromRight(title)
 
@@ -83,14 +84,15 @@ internal object CutoutScene : Scene() {
     @Volatile
     private var last: Lockup? = null
 
-    private fun lockupOf(title: String, pen: ScenePen): Lockup =
-            last?.takeIf { it.title == title } ?: run {
-                val rows = arrange(title.uppercase()) { text, font -> pen.inkOf(text, FONTS[font]) }
-                Lockup(title, rows, rows.map { shapeOf(it, pen) }).also { last = it }
+    private fun lockupOf(title: String, pen: ScenePen, type: SceneType): Lockup =
+            last?.takeIf { it.title == title && it.type == type } ?: run {
+                val fonts = FONTS.map(type::font)
+                val rows = arrange(type.said(title, TextCase.UPPERCASE)) { text, font -> pen.inkOf(text, fonts[font]) }
+                Lockup(title, type, rows, rows.map { shapeOf(it, pen, fonts) }).also { last = it }
             }
 
-    private fun shapeOf(row: Row, pen: ScenePen): Path =
-            pen.shapeOf(row.text, 0f, 0f, Lettering(FONTS[row.font], row.size), Paint.Align.LEFT).apply {
+    private fun shapeOf(row: Row, pen: ScenePen, fonts: List<SceneFont>): Path =
+            pen.shapeOf(row.text, 0f, 0f, Lettering(fonts[row.font], row.size), Paint.Align.LEFT).apply {
                 transform(Matrix().apply {
                     setTranslate(-(row.ink.left + row.ink.width / 2f) * row.size, 0f)
                     postScale(row.stretch, 1f)
@@ -202,7 +204,7 @@ internal object CutoutScene : Scene() {
     override fun prepare(song: SceneSong, pen: ScenePen): Prepared = Window(song, pen)
 
     private class Window(song: SceneSong, pen: ScenePen) : Prepared() {
-        private val lockup = lockupOf(song.title, pen)
+        private val lockup = lockupOf(song.title, pen, song.type.title)
         private val top = (lockup.rows.firstOrNull()?.top ?: TOP) - GAP / 2f
         private val bottom = (lockup.rows.lastOrNull()?.bottom ?: BOTTOM)
         private val height = bottom + GAP / 2f - top
@@ -235,6 +237,7 @@ internal object CutoutScene : Scene() {
                         song.titleInk != null -> null
                         else -> washed(song.colors.m[80])
                     }
+                    paint.alpha = (paint.alpha * song.type.title.alpha).toInt()
                     lockup.shapes.forEach { canvas.drawPath(it, paint) }
                     paint.colorFilter = null
                 }
@@ -289,7 +292,7 @@ internal object CutoutScene : Scene() {
             }
             return
         }
-        val lockup = lockupOf(now.title, pen)
+        val lockup = lockupOf(now.title, pen, SceneType(family = now.titleFamily))
         for (shape in lockup.shapes) pen.canvas.drawPath(shape, pen.stroke(now.ink(.45f), 1f, round = true))
         if (now.showProgress) {
             lockup.lit(pen, now.heard) {

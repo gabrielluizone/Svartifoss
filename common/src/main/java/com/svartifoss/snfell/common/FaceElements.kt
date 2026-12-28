@@ -72,6 +72,10 @@ object FaceElements {
     fun isPictured(face: String?, part: SceneLine.Part): Boolean =
             SceneFaces.of(face)?.pictured?.contains(part) == true
 
+    /** Whether the drawing of [face] says how large [part] is, so that no size is offered for it. */
+    fun isFilled(face: String?, part: SceneLine.Part): Boolean =
+            SceneFaces.of(face)?.filled?.contains(part) == true
+
     /** Whether [face] is made of [part], which cannot be switched off then. */
     fun isFixed(face: String?, part: SceneLine.Part): Boolean =
             SceneFaces.of(face)?.fixed?.contains(part) == true

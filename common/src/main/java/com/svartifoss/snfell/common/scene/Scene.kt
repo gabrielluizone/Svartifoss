@@ -1,5 +1,6 @@
 package com.svartifoss.snfell.common.scene
 
+import com.svartifoss.snfell.common.TrackTimeFormat
 import com.svartifoss.snfell.common.ScreenQuadrant
 import com.svartifoss.snfell.common.TitleTextMode
 import com.svartifoss.snfell.common.TransportMorph
@@ -85,7 +86,11 @@ data class SceneSong(
         val titleInk: Int? = null,
         val artistInk: Int? = null,
         val showTitle: Boolean = true,
-        val showArtist: Boolean = true
+        val showArtist: Boolean = true,
+        /** The chosen lettering of the text the scene draws, and of the names around it. */
+        val type: SceneTypes = SceneTypes(),
+        /** Raised when a font arrives that was not on the device, to draw the pictures again. */
+        val fontRevision: Int = 0
 )
 
 /**
@@ -112,6 +117,8 @@ class SceneMoment {
     /** Whether things may move only to look good. */
     var decorated = true
 
+    /** Whether the time counts up, where somebody chose. Each drawing has its own way otherwise. */
+    var countsUp: Boolean? = null
     /** The song after this one, where it is known. */
     var next: SceneCover? = null
     var nextTitle = ""
@@ -159,6 +166,14 @@ class SceneMoment {
     var showProgress = true
 
     fun ink(alpha: Float): Int = SceneColors.faded(ink, alpha * brightness)
+
+    /**
+     * The time as written: how much was heard where [drawnUp] or the user says so, how much is left
+     * otherwise. A stream has only the first.
+     */
+    fun time(drawnUp: Boolean): String =
+            if ((countsUp ?: drawnUp) || progress == null || durationMs <= 0L) TrackTimeFormat.format(positionMs)
+            else "−" + TrackTimeFormat.format((durationMs - positionMs).coerceAtLeast(0L))
 
     /** How much of the song has been heard, with a stream at the end of its road. */
     val heard: Float get() = progress ?: 1f

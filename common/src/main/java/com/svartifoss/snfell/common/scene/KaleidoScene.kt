@@ -89,7 +89,7 @@ internal object KaleidoScene : Scene() {
     override fun lines(now: SceneMoment): List<SceneLine> = listOf(
             SceneLine(SceneLine.Part.CLOCK, y = CENTER - 39f, size = 13f, color = faded(WHITE, .7f),
                     width = 66f, top = CENTER - 53f),
-            SceneLine(SceneLine.Part.TIME, TrackTimeFormat.format(now.positionMs), y = CENTER + 50f, size = 11.5f,
+            SceneLine(SceneLine.Part.TIME, now.time(drawnUp = true), y = CENTER + 50f, size = 11.5f,
                     color = faded(WHITE, .55f), width = 68f, top = CENTER + 38f, marksPause = true))
 
     override fun block(now: SceneMoment) = SceneBlock(

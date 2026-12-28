@@ -42,12 +42,16 @@ class SceneSheetReceiver : BroadcastReceiver() {
         val covers = intent.getStringExtra("covers")?.split(',').orEmpty()
                 .mapNotNull { BitmapFactory.decodeFile(it) }
         val size = intent.getIntExtra("size", 300)
+        // Settings for every cell, "key=value,key=value", and the columns to draw.
+        val set = intent.getStringExtra("set")?.split(',').orEmpty()
+                .mapNotNull { it.split('=', limit = 2).takeIf { pair -> pair.size == 2 }?.let { pair -> pair[0] to pair[1] } }
+        val columns = intent.getStringExtra("states")?.split(',')?.map { it.toInt() } ?: STATES.indices.toList()
         if (layouts.isEmpty() || covers.isEmpty()) {
             Timber.w("Scene sheet: %d layouts and %d covers", layouts.size, covers.size)
             return
         }
 
-        val sheet = Bitmap.createBitmap(size * STATES.size, size * layouts.size, Bitmap.Config.ARGB_8888)
+        val sheet = Bitmap.createBitmap(size * columns.size, size * layouts.size, Bitmap.Config.ARGB_8888)
         val canvas = Canvas(sheet).apply { drawColor(0xFF2A2A2E.toInt()) }
         val preview = WatchPreviewView(ContextThemeWrapper(app, R.style.AppTheme)).apply {
             setModerationPreviewMode(true)
@@ -56,7 +60,7 @@ class SceneSheetReceiver : BroadcastReceiver() {
             layout(0, 0, size, size)
         }
         val cells = layouts.flatMapIndexed { row, layout ->
-            STATES.mapIndexed { column, state -> Cell(layout, state, row, column) }
+            columns.mapIndexed { column, index -> Cell(layout, STATES[index], row, column) }
         }.iterator()
 
         // One a message, so that the main thread is never held for long.
@@ -77,6 +81,7 @@ class SceneSheetReceiver : BroadcastReceiver() {
             val shown = if (state.alwaysOn) MiscPreferences.WEAR_AOD_STYLE.key to "follow"
                     else MiscPreferences.WEAR_SCREEN_FACE.key to cell.layout
             val settings = mutableMapOf(MiscPreferences.WEAR_SCREEN_FACE.key to cell.layout)
+            settings.putAll(set)
             // The miniature has a cover of its own for a song without one, so a layout that lies on
             // the ordinary background only shows what it does without a cover when that one hides it.
             if (!state.cover && SceneFaces.of(cell.layout)?.drawsCover == false) {

@@ -40,6 +40,8 @@ class TitleTextEffectsTest {
          * borrows the title's family for text that is not the title.
          */
         val ALLOWED_BARE_TITLE_FONT = mapOf(
+                "typesOf" to "the family for a layout that draws the title into its picture, which " +
+                        "takes no effect",
                 "AmbientTrackBlock" to "AOD variant - the shared text block of the minute-ring and " +
                         "hex-frame always-on faces",
                 "ArtistAmbient" to "AOD variant",

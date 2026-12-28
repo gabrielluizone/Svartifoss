@@ -1,5 +1,6 @@
 package com.svartifoss.snfell.common.scene
 
+import com.svartifoss.snfell.common.TextCase
 import android.graphics.Bitmap
 import android.graphics.LinearGradient
 import android.graphics.Shader
@@ -41,12 +42,14 @@ internal object SideAScene : Scene() {
         private val label = label(song, pen)
         private val letters = song.title.length
         private val others = song.artist.length
-        private val title = ArcText(pen, song.title.uppercase(), Lettering(SceneFont("jost", 600), 21f, 3.2f),
+        private val title = ArcText(pen, song.type.title.said(song.title, TextCase.UPPERCASE),
+                song.type.title.lettering(Lettering(SceneFont("jost", 600), 21f, 3.2f), most = 1.2f),
                 TITLE_RADIUS, UP, TITLE_SPAN, SceneMath.LEAST_TITLE)
-                .Light(song.titleInk ?: WHITE, faded(WHITE, UNLIT))
-        private val artist = ArcText(pen, song.artist.uppercase(), Lettering(SceneFont("jost"), 17f, 3f),
+                .Light(song.type.title.ink(song.titleInk ?: WHITE), faded(WHITE, UNLIT))
+        private val artist = ArcText(pen, song.type.artist.said(song.artist, TextCase.UPPERCASE),
+                song.type.artist.lettering(Lettering(SceneFont("jost"), 17f, 3f), most = 1.2f),
                 ARTIST_RADIUS, DOWN, ARTIST_SPAN, clockwise = false)
-                .Light(song.artistInk ?: song.colors.m[80], faded(WHITE, UNLIT))
+                .Light(song.type.artist.ink(song.artistInk ?: song.colors.m[80]), faded(WHITE, UNLIT))
 
         override fun draw(pen: ScenePen, now: SceneMoment) {
             pen.picture(label, CENTER - LABEL, CENTER - LABEL, 2f * LABEL, 2f * LABEL)
@@ -106,11 +109,11 @@ internal object SideAScene : Scene() {
                     false, pen.stroke(now.ink(.85f), 1.6f))
         }
         if (now.showTitle) {
-            ArcText(pen, now.title.uppercase(), Lettering(SceneFont("jost"), 18f, 3f), TITLE_RADIUS, UP, TITLE_SPAN,
+            ArcText(pen, now.title.uppercase(), Lettering(SceneFont(now.titleFamily), 18f, 3f), TITLE_RADIUS, UP, TITLE_SPAN,
                     SceneMath.LEAST_TITLE).draw(pen, now.ink(.75f))
         }
         if (now.showArtist) {
-            ArcText(pen, now.artist.uppercase(), Lettering(SceneFont("jost", 300), 15f, 3f), ARTIST_RADIUS, DOWN,
+            ArcText(pen, now.artist.uppercase(), Lettering(SceneFont(now.titleFamily, 300), 15f, 3f), ARTIST_RADIUS, DOWN,
                     ARTIST_SPAN, clockwise = false).draw(pen, now.ink(.5f))
         }
         now.clock?.let {

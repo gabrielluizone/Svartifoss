@@ -38,6 +38,25 @@ internal object CountdownScene : Scene() {
     private const val LONG = 100
 
     private val DIGITS = Lettering(SceneFont(WatchTypography.FLEX_FONT_KEY, 900, 88f, 144f), 112f, -2.4f)
+    private val TITLE = Lettering(SceneFont(WatchTypography.FLEX_FONT_KEY, 700), 17f, .3f)
+    private val ARTIST = Lettering(SceneFont(WatchTypography.FLEX_FONT_KEY, 500), 15f, .3f)
+
+    /**
+     * [designed] digits in [font], at the size at which two of them take the room that the drawn ones
+     * do. Without that, a wide family would run off the glass and a narrow one would leave it empty.
+     */
+    private fun digitsIn(pen: ScenePen, designed: Lettering, font: SceneFont): Lettering {
+        val drawn = pen.inkOf("88", designed.font)
+        val other = pen.inkOf("88", font)
+        if (other.width <= 0f || other.above <= 0f) return designed
+        return Lettering(font, designed.size * minOf(drawn.width / other.width, drawn.above / other.above),
+                designed.tracking)
+    }
+
+    /** The baseline that leaves [digits] around the middle of where the [designed] ones stand. */
+    private fun centred(pen: ScenePen, baseline: Float, designed: Lettering, digits: Lettering): Float =
+            baseline - (pen.inkOf("88", designed.font).above * designed.size -
+                    pen.inkOf("88", digits.font).above * digits.size) / 2f
 
     override fun prepare(song: SceneSong, pen: ScenePen): Prepared = Tank(song, pen)
 
@@ -45,12 +64,19 @@ internal object CountdownScene : Scene() {
         private val filled = filling(song, pen, paused = false)
         private val still = filling(song, pen, paused = true)
         private val dark = song.colors.m[16]
-        private val title = ArcText(pen, song.title, Lettering(SceneFont(WatchTypography.FLEX_FONT_KEY, 700), 17f, .3f),
+        private val time = song.type.time
+        // Smaller where asked, and never larger than the glass.
+        private val digits = digitsIn(pen, DIGITS, time.font(DIGITS.font)).let {
+            Lettering(it.font, it.size * time.scale.coerceIn(.5f, 1f), it.tracking + time.trackingEm * it.size)
+        }
+        private val upper = centred(pen, UPPER, DIGITS, digits)
+        private val lower = centred(pen, LOWER, DIGITS, digits)
+        private val title = ArcText(pen, song.type.title.said(song.title), song.type.title.lettering(TITLE, most = 1.2f),
                 AROUND, LEFT, SPAN, SceneMath.LEAST_TITLE)
-        private val artist = ArcText(pen, song.artist, Lettering(SceneFont(WatchTypography.FLEX_FONT_KEY, 500), 15f, .3f),
-                AROUND, RIGHT, SPAN)
-        private val titleInk = song.titleInk ?: WHITE
-        private val artistInk = song.artistInk ?: song.colors.m[80]
+        private val artist = ArcText(pen, song.type.artist.said(song.artist),
+                song.type.artist.lettering(ARTIST, most = 1.2f), AROUND, RIGHT, SPAN)
+        private val titleInk = song.type.title.ink(song.titleInk ?: WHITE)
+        private val artistInk = song.type.artist.ink(song.artistInk ?: song.colors.m[80])
 
         // The digits change once a second, and a frame that shows the same ones makes no new text.
         private var number = -1
@@ -65,23 +91,23 @@ internal object CountdownScene : Scene() {
                 below = digits(said % 100)
             }
             if (now.isMessage) {
-                pen.text(above, CENTER, UPPER, DIGITS, dark)
-                pen.text(below, CENTER, LOWER, DIGITS, dark)
+                pen.text(above, CENTER, upper, digits, dark)
+                pen.text(below, CENTER, lower, digits, dark)
                 return
             }
             val cover = if (now.flow < .5f) still else filled
-            write(pen, cover, .27f)
+            write(pen, cover, .27f * time.alpha)
             pen.canvas.save()
             pen.canvas.clipRect(0f, lerp(FULL, EMPTY, if (now.progress == null) 0f else now.heard), SIZE, SIZE)
-            write(pen, cover, 1f)
+            write(pen, cover, time.alpha)
             pen.canvas.restore()
             if (now.showTitle) title.draw(pen, titleInk)
             if (now.showArtist) artist.draw(pen, artistInk)
         }
 
         private fun write(pen: ScenePen, cover: Shader, alpha: Float) {
-            pen.text(above, CENTER, UPPER, DIGITS, cover, alpha)
-            pen.text(below, CENTER, LOWER, DIGITS, cover, alpha)
+            pen.text(above, CENTER, upper, digits, cover, alpha)
+            pen.text(below, CENTER, lower, digits, cover, alpha)
         }
     }
 
@@ -119,6 +145,7 @@ internal object CountdownScene : Scene() {
             if (now.clock != null) return pair(now.minuteOfDay)
             return pair((now.positionMs / 1000L).toInt())
         }
+        if (now.countsUp == true) return pair((now.positionMs / 1000L).toInt())
         // The last second is still one.
         return pair(((now.durationMs - now.positionMs).coerceAtLeast(0L) + 999L).div(1000L).toInt())
     }
@@ -149,7 +176,8 @@ internal object CountdownScene : Scene() {
         val top = foot - 57f
         val level = if (now.showProgress && !now.isMessage) lerp(top, foot, now.heard) else top
         now.clock?.let { clock ->
-            val digits = Lettering(SceneFont(WatchTypography.FLEX_FONT_KEY, 900, 50f, 144f), 80f, 3f)
+            val drawn = Lettering(SceneFont(WatchTypography.FLEX_FONT_KEY, 900, 50f, 144f), 80f, 3f)
+            val digits = digitsIn(pen, drawn, drawn.font.copy(family = now.clockFamily))
             for (drained in listOf(true, false)) {
                 canvas.save()
                 if (drained) canvas.clipRect(0f, 0f, SIZE, level) else canvas.clipRect(0f, level, SIZE, SIZE)
@@ -163,7 +191,7 @@ internal object CountdownScene : Scene() {
             }
         }
         if (now.showTitle) {
-            pen.line(now.title, CENTER, CENTER + 42f, Lettering(SceneFont(WatchTypography.FLEX_FONT_KEY, 500), 15f),
+            pen.line(now.title, CENTER, CENTER + 42f, Lettering(SceneFont(now.titleFamily, 500), 15f),
                     now.ink(.6f), 160f, SceneMath.LEAST_TITLE)
         }
     }

@@ -1,5 +1,8 @@
 package com.svartifoss.snfell.watch.view.face
 
+import com.svartifoss.snfell.watch.theme.FetchedFonts
+import com.svartifoss.snfell.common.scene.SceneTypes
+import com.svartifoss.snfell.common.scene.SceneType
 import android.content.Context
 import android.graphics.Paint
 import android.graphics.Typeface
@@ -191,6 +194,7 @@ private fun SceneMoment.take(face: SceneFace, state: NowPlayingFaceState, colors
     showTitle = state.showTitle || song == null || SceneLine.Part.TITLE in face.fixed
     showArtist = if (song != null) song.showArtist else state.artist.isNotBlank()
     showTime = face.drawsTime && state.showTrackTime && song != null
+    countsUp = state.timeCountsUp
     showButtons = state.showsButtons
     // The queue has an order while it is shuffled too, and the player does not follow it.
     nextTitle = if (state.shuffled) "" else state.upNextTitle
@@ -302,7 +306,8 @@ private fun ScenePictures(
     val picture = remember(cover) { cover?.asAndroidBitmap()?.let(::SceneCover) }
     val song = face.song(title, artist, picture, colors, scale, titleInk = state.titleColor,
             artistInk = state.song?.artistColor?.takeIf { state.artistColorChosen },
-            showTitle = state.showTitle, showArtist = state.song?.showArtist != false)
+            showTitle = state.showTitle, showArtist = state.song?.showArtist != false,
+            type = typesOf(state), fontRevision = FetchedFonts.revision)
     val shown = SceneStudio.shown
     LaunchedEffect(face, song, shown == null) {
         // A new song brings its name, its cover and its colours one after the other.
@@ -339,6 +344,14 @@ private fun ScenePictures(
         }
     }
 }
+
+/** What is chosen for the texts, for a scene that draws some of them by itself. */
+private fun typesOf(state: NowPlayingFaceState): SceneTypes = SceneTypes(
+        title = SceneType.of(WatchTypography.titleFontKey(state.titleFontKey, state.fontKey), state.titleTypography),
+        artist = SceneType.of(WatchTypography.artistFontKey(state.artistFontKey, state.fontKey),
+                state.artistTypography),
+        time = SceneType.of(timeFamily(state), state.trackTimeTypography),
+        clock = SceneType.of(WatchTypography.clockFontKey(state.clockFontKey, state.fontKey), state.clockTypography))
 
 /** What a layout has over its text, for the song on screen. */
 @Composable

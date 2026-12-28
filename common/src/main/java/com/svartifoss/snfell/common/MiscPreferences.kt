@@ -1214,6 +1214,13 @@ object MiscPreferences {
     val WEAR_TRACK_TIME_MODE: PreferenceDefinition<String> =
             SimplePreferenceDefinition("wear_track_time_mode", "always")
 
+    /**
+     * What the time of the drawn layouts counts: "design" keeps each drawing's own way, "elapsed"
+     * counts up and "remaining" counts down. How a person reads a time, so not scoped to a face.
+     */
+    val WEAR_TRACK_TIME_COUNT: PreferenceDefinition<String> =
+            SimplePreferenceDefinition("wear_track_time_count", "design")
+
     /** When the edge ring's position tick is drawn - see [SeekMarkerVisibility] for what each
      *  value means and why the default is the one that only appears during a seek. */
     val WEAR_SEEK_MARKER: PreferenceDefinition<String> =
@@ -1799,7 +1806,7 @@ object MiscPreferences {
             WEAR_TITLE_TEXT_BG_CUSTOM_COLOR, WEAR_TITLE_TEXT_BG_OPACITY,
             WEAR_ARTIST_TEXT_BG_STYLE, WEAR_ARTIST_TEXT_BG_COLOR_MODE,
             WEAR_ARTIST_TEXT_BG_CUSTOM_COLOR, WEAR_ARTIST_TEXT_BG_OPACITY,
-            WEAR_TRACK_TIME_MODE, WEAR_SEEK_MARKER,
+            WEAR_TRACK_TIME_MODE, WEAR_TRACK_TIME_COUNT, WEAR_SEEK_MARKER,
             WEAR_PLAY_ICON, WEAR_PAUSE_ICON,
             WEAR_TRACK_TIME_FONT, WEAR_TRACK_TIME_FONT_WEIGHT,
             WEAR_TRACK_TIME_FONT_ITALIC, WEAR_TRACK_TIME_FONT_SCALE,

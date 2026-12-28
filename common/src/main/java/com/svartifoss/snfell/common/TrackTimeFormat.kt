@@ -41,4 +41,11 @@ object TrackTimeFormat {
             String.format(locale, "%d:%02d", minutes, seconds)
         }
     }
+
+    /** What [MiscPreferences.WEAR_TRACK_TIME_COUNT] asks for: up, down, or null for the drawing's way. */
+    fun countsUp(choice: String?): Boolean? = when (choice) {
+        "elapsed" -> true
+        "remaining" -> false
+        else -> null
+    }
 }
