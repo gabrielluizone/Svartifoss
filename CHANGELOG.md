@@ -48,6 +48,7 @@
 
 ### Changed
 
+- **Bento's tiles let the background through.** On black they look as before; with a background chosen it shows behind them.
 - Playback icons supplied by the player fade and scale when playback changes, following the watch motion settings.
 - Progress waves meet the track at both ends and travel at the slower Expressive rhythm.
 - **The time is on every always-on style.** Carousel, Split, Chat, Note, Frame, Ribbon and Artist had none. Long titles stay inside the glass, and the menu, the queue and the other screens give way to the player when the wrist goes down.

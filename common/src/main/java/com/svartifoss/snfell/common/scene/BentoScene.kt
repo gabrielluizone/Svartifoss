@@ -17,7 +17,8 @@ import com.svartifoss.snfell.common.scene.ScenePen.Companion.WHITE
  */
 internal object BentoScene : Scene() {
     private const val CORNER = 5f
-    private const val TILE = 0xFF1B1B1D.toInt()
+    /** A veil and not a gray: on black it looks solid, and a chosen background shows through it. */
+    private const val TILE = 0x1CFFFFFF
 
     /** The tiles reach past the glass, so that only the corners between them can be seen. */
     private const val OUTSIDE = -6f
