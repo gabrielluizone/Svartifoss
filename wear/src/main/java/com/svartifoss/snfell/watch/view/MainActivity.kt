@@ -5910,6 +5910,11 @@ class MainActivity : WearCompanionWatchActivity(),
         applyScreenFace()
 
         updateDynamicAccentFromArt(latestAlbumArt)
+        // The palette of a cover that is still the same is not asked for again, but the filter or
+        // the style that treats the picture may just have changed.
+        updateFaceState { state ->
+            if (state.albumArt == null) state else state.copy(albumArt = faceArtwork(latestAlbumArt))
+        }
 
         if (!ambientObserver.isAmbient) {
             applyMainAlbumArtDisplay(latestAlbumArt, forceBlur = blurAlbumArtBackground)
