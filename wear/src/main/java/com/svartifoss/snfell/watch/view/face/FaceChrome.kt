@@ -1,5 +1,8 @@
 package com.svartifoss.snfell.watch.view.face
 
+import androidx.compose.ui.geometry.Rect
+import androidx.compose.foundation.shape.GenericShape
+import com.svartifoss.snfell.common.CoverFrame
 import com.svartifoss.snfell.common.panel.SkinPen
 import androidx.compose.ui.draw.drawBehind
 import kotlin.math.min
@@ -281,10 +284,25 @@ internal fun coverTransition(motion: CoverMotion): ContentTransform {
 internal fun PlayerBackgroundTreatment(state: NowPlayingFaceState) {
     val palette = backgroundWashPalette(state)
     val layers = state.backgroundLayers
-    if (layers.isEmpty()) return
+    if (layers.isNotEmpty()) {
+        Canvas(Modifier.fillMaxSize()) {
+            layers.forEach { layer -> drawBackgroundLayer(layer, palette, ambient = state.ambient) }
+        }
+    }
+    CoverFrameLayer(state)
+}
 
+/**
+ * Darkens what lies outside the chosen cover shape, over the background and under the content, on a
+ * layout that has no window of its own to cut.
+ */
+@Composable
+internal fun CoverFrameLayer(state: NowPlayingFaceState) {
+    val shape = state.frameShape ?: return
+    if (state.ambient) return
+    val frame = remember { CoverFrame() }
     Canvas(Modifier.fillMaxSize()) {
-        layers.forEach { layer -> drawBackgroundLayer(layer, palette, ambient = state.ambient) }
+        drawIntoCanvas { frame.draw(it.nativeCanvas, shape, size.width, state.moonHeard) }
     }
 }
 
@@ -1548,6 +1566,16 @@ internal fun ChronoAmbientFace(state: NowPlayingFaceState) {
             }
         }
     }
+}
+
+/** [toComposeShape] for a window of any proportion: corners are parts of its shorter side. */
+internal fun CoverShape.toWindowShape(shorterSide: Dp): Shape =
+        if (isMoon) CentredCircle else toComposeShape(shorterSide)
+
+/** A disc in the middle of a window of any proportion, for a moon. */
+private val CentredCircle = GenericShape { size, _ ->
+    val radius = size.minDimension / 2f
+    addOval(Rect(Offset(size.width / 2f, size.height / 2f), radius))
 }
 
 /**

@@ -116,6 +116,7 @@
       "wear_quadrant_tap_flash": ["classic"],
       "wear_countdown_title_position": [],
       "wear_countdown_artist_position": [],
+      "wear_cover_shape": ["classic", "expressive", "poster", "studio", "aurora", "eclipse", "spectrum", "material", "immersive", "split", "verse", "artist", "ribbon", "frame", "matejdro", "now_playing", "kitkat"],
       "wear_countdown_drain": [],
       "wear_acoustic_strings": [],
       "wear_split_panel": ["split"]
@@ -497,6 +498,7 @@
     "wear_queue_style": { "type": "string", "valueSet": "overlayStyle" },
     "wear_queue_row_shape": { "type": "string", "valueSet": "queueRowShape" },
     "wear_queue_cover_shape": { "type": "string", "valueSet": "queueCoverShape" },
+    "wear_cover_shape": { "type": "string", "valueSet": "queueCoverShape" },
     "wear_lyrics_color_mode": { "type": "string", "valueSet": "componentColorTreatment" },
     "wear_lyrics_custom_color": { "type": "string", "colorRule": "empty-or-uppercase-hex-rgb" },
     "wear_queue_color_mode": { "type": "string", "valueSet": "componentColorTreatment" },

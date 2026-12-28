@@ -1,5 +1,8 @@
 package com.svartifoss.snfell.watch.view
 
+import com.svartifoss.snfell.common.MoonPhase
+import com.svartifoss.snfell.common.CoverShape
+import com.svartifoss.snfell.common.CoverFrame
 import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.ColorFilter
@@ -40,7 +43,9 @@ class PlayerBackgroundDrawable(
         /** Only the drawn patterns need it, but they need a *real* one: their dot pitch and line
          *  weights are in dp, and `Resources.getSystem()` reports the default display rather than
          *  the watch's. */
-        private val density: Float
+        private val density: Float,
+        /** The cover shape chosen for a layout without a window of its own, see [CoverFrame]. */
+        private val frame: CoverShape? = null
 ) : Drawable() {
     private val paint = Paint(Paint.ANTI_ALIAS_FLAG)
     private val stroke = Paint(Paint.ANTI_ALIAS_FLAG).apply {
@@ -48,6 +53,15 @@ class PlayerBackgroundDrawable(
         strokeCap = Paint.Cap.ROUND
     }
     private var drawableAlpha = 255
+    private val coverFrame = CoverFrame()
+
+    /** How much of a moon is lit. Only a frame cut as one is drawn again for it. */
+    var heard = MoonPhase.RESTING
+        set(value) {
+            if (field == value) return
+            field = value
+            if (frame?.isMoon == true) invalidateSelf()
+        }
 
     private fun fixedAlpha(base: Float): Int =
             (255f * base * drawableAlpha / 255f).toInt().coerceIn(0, 255)
@@ -72,6 +86,12 @@ class PlayerBackgroundDrawable(
                 is ResolvedBackgroundLayer.Floor ->
                     drawAccentFloor(canvas, layer.style, layer.color, layer.strength)
             }
+        }
+        frame?.let {
+            canvas.save()
+            canvas.translate(bounds.left.toFloat(), bounds.top.toFloat())
+            coverFrame.draw(canvas, it, bounds.width().toFloat(), heard, drawableAlpha)
+            canvas.restore()
         }
     }
 

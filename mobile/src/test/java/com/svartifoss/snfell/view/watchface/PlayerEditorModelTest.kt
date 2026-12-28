@@ -1,5 +1,6 @@
 package com.svartifoss.snfell.view.watchface
 
+import com.svartifoss.snfell.common.CoverCut
 import com.svartifoss.snfell.common.scene.SceneLine
 import com.svartifoss.snfell.common.FaceElements
 import com.svartifoss.snfell.common.FaceScopedPreferences
@@ -227,13 +228,13 @@ class PlayerEditorModelTest {
     }
 
     @Test
-    fun `only the faces that own a layout control have a layout card`() {
+    fun `the layout card holds what a face owns, and the cover shape where it has none`() {
         val owners = setOf("carousel", "note", "chat", "metadata", "split", "countdown", "acoustic")
         ThemeAppearance.ALLOWED_BASE_FACES.forEach { face ->
-            assertEquals(
-                    "Layout card for $face",
-                    face in owners,
-                    PlayerEditorModel.visibleIn(PlayerSlot.LAYOUT, face).isNotEmpty())
+            val card = PlayerEditorModel.visibleIn(PlayerSlot.LAYOUT, face).map { it.control }
+            assertEquals("Layout card for $face", face in owners || CoverCut.isOffered(face),
+                    card.isNotEmpty())
+            assertEquals("Cover shape for $face", CoverCut.isOffered(face), PlayerControl.COVER_SHAPE in card)
         }
     }
 

@@ -1,5 +1,6 @@
 package com.svartifoss.snfell.watch.view.face
 
+import com.svartifoss.snfell.common.CoverFrame
 import com.svartifoss.snfell.watch.theme.FetchedFonts
 import com.svartifoss.snfell.common.scene.SceneTypes
 import com.svartifoss.snfell.common.scene.SceneType
@@ -288,7 +289,7 @@ private fun ScenePictures(
     val song = face.song(title, artist, picture, colors, scale, titleInk = state.titleColor,
             artistInk = state.song?.artistColor?.takeIf { state.artistColorChosen },
             showTitle = state.showTitle, showArtist = state.song?.showArtist != false,
-            type = typesOf(state), fontRevision = FetchedFonts.revision)
+            type = typesOf(state), fontRevision = FetchedFonts.revision, coverShape = state.windowShape)
     val shown = SceneStudio.shown
     LaunchedEffect(face, song, shown == null) {
         // A new song brings its name, its cover and its colours one after the other.
@@ -302,6 +303,7 @@ private fun ScenePictures(
     }
     val marks = rememberMarks(state)
     val decorated = WatchMotion.decoration
+    val frame = remember { CoverFrame() }
     AnimatedContent(
             targetState = shown?.takeIf { it.scene === face.scene },
             transitionSpec = {
@@ -325,6 +327,10 @@ private fun ScenePictures(
             }
             with(frames) { if (current) now.move(state.playbackSpeed) else now.rest() }
             draw(frames.pen) { made.pictures.draw(frames.pen, now) }
+            // A layout without a window of its own is cut as a whole, its drawing with it.
+            state.frameShape?.let { shape ->
+                drawIntoCanvas { frame.draw(it.nativeCanvas, shape, size.width, state.moonHeard) }
+            }
         }
     }
 }

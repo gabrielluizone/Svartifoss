@@ -1,5 +1,6 @@
 package com.svartifoss.snfell.watch.view.face
 
+import com.svartifoss.snfell.watch.view.compose.moonShadow
 import com.svartifoss.snfell.watch.view.rememberDrawnProgress
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.animateFloatAsState
@@ -132,14 +133,17 @@ private fun BoxWithConstraintsScope.RibbonQueueRails(state: NowPlayingFaceState,
 private fun BoxWithConstraintsScope.RibbonArtwork(state: NowPlayingFaceState, screen: Dp) {
     val width = screen * FaceGeometry.Ribbon.CENTER_COVER_WIDTH_FRACTION
     val height = screen * FaceGeometry.Ribbon.CENTER_COVER_HEIGHT_FRACTION
-    val shape = RoundedCornerShape(width * FaceGeometry.Ribbon.CENTER_COVER_CORNER_FRACTION)
+    val window = state.windowShape
+    val shape = window?.toWindowShape(minOf(width, height))
+            ?: RoundedCornerShape(width * FaceGeometry.Ribbon.CENTER_COVER_CORNER_FRACTION)
     Box(
             modifier = Modifier
                     .align(Alignment.TopCenter)
                     .padding(top = screen * FaceGeometry.Ribbon.CENTER_COVER_TOP_FRACTION)
                     .size(width = width, height = height)
                     .clip(shape)
-                    .background(Color(state.accentColor).copy(alpha = .62f)),
+                    .background(Color(state.accentColor).copy(alpha = .62f))
+                    .moonShadow(window?.isMoon == true, state.moonHeard),
             contentAlignment = Alignment.Center
     ) {
         // This is a composition-owned cover, like Note's disc. The default backdrop is HIDDEN,

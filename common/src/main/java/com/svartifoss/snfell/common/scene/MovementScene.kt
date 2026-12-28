@@ -1,5 +1,6 @@
 package com.svartifoss.snfell.common.scene
 
+import android.graphics.RectF
 import android.graphics.Bitmap
 import android.graphics.Matrix
 import android.graphics.RadialGradient
@@ -39,13 +40,15 @@ internal object MovementScene : Scene() {
     override fun prepare(song: SceneSong, pen: ScenePen): Prepared = Movement(song, pen)
 
     private class Movement(song: SceneSong, pen: ScenePen) : Prepared() {
-        private val dial = dial(song, pen)
+        private val window = song.coverShape?.let { CoverWindow(it, CENTER, COVER_Y, COVER) }
+        private val dial = dial(song, pen, window)
         private val hours = Hand(pen, song.scale, length = 54f, half = 3.4f, tail = 9f)
         private val minutes = Hand(pen, song.scale, length = 83f, half = 2.7f, tail = 10f)
         private val song = SongHand(pen, song.scale, song.colors.m[60])
 
         override fun draw(pen: ScenePen, now: SceneMoment) {
             pen.picture(dial)
+            window?.night(pen.canvas, now.moonHeard)
             val seconds = if (now.isMessage) 0f else now.positionMs / 1000f
             smallHand(pen, SECONDS_X, seconds % 60f / 60f)
             smallHand(pen, MINUTES_X, seconds / 600f % 1f)
@@ -144,7 +147,7 @@ internal object MovementScene : Scene() {
     private const val PIN = 0xFF111111.toInt()
 
     /** Everything on the dial that never moves, the cover included. */
-    private fun dial(song: SceneSong, pen: ScenePen): Bitmap = pen.paint(song.scale) {
+    private fun dial(song: SceneSong, pen: ScenePen, window: CoverWindow?): Bitmap = pen.paint(song.scale) {
         val bright = mix(BLACK, song.colors.m[30], .78f)
         val dark = mix(BLACK, song.colors.m[20], .42f)
         canvas.drawCircle(CENTER, CENTER, RADIUS, shade(brushed(CENTER, CENTER, bright, dark, 28.6f - 90f)))
@@ -173,13 +176,27 @@ internal object MovementScene : Scene() {
         smallDial(this, SECONDS_X, marks = 12, large = 3)
         smallDial(this, MINUTES_X, marks = 10, large = 1)
 
-        canvas.drawCircle(CENTER, COVER_Y, COVER + 1.6f, fill(faded(BLACK, .6f)))
-        val cover = song.cover?.shader(CENTER - COVER, COVER_Y - COVER, 2f * COVER, 2f * COVER)
+        val box = window?.box ?: RectF(CENTER - COVER, COVER_Y - COVER, CENTER + COVER, COVER_Y + COVER)
+        val cover = song.cover?.shader(box.left, box.top, box.width(), box.height())
         // Without a cover it is one more plate of the same metal.
                 ?: brushed(CENTER, COVER_Y, song.colors.m[40], song.colors.m[20], 20f)
-        canvas.drawCircle(CENTER, COVER_Y, COVER, shade(cover))
-        if (song.cover == null) grooves(this, CENTER, COVER_Y, COVER, faded(BLACK, .16f))
-        canvas.drawCircle(CENTER, COVER_Y, COVER + .6f, stroke(faded(WHITE, .5f), 1f))
+        if (window == null) {
+            canvas.drawCircle(CENTER, COVER_Y, COVER + 1.6f, fill(faded(BLACK, .6f)))
+            canvas.drawCircle(CENTER, COVER_Y, COVER, shade(cover))
+            if (song.cover == null) grooves(this, CENTER, COVER_Y, COVER, faded(BLACK, .16f))
+            canvas.drawCircle(CENTER, COVER_Y, COVER + .6f, stroke(faded(WHITE, .5f), 1f))
+        } else {
+            canvas.drawPath(window.path(1.6f), fill(faded(BLACK, .6f)))
+            val outline = window.path()
+            canvas.drawPath(outline, shade(cover))
+            if (song.cover == null) {
+                canvas.save()
+                canvas.clipPath(outline)
+                grooves(this, CENTER, COVER_Y, COVER, faded(BLACK, .16f))
+                canvas.restore()
+            }
+            canvas.drawPath(window.path(.6f), stroke(faded(WHITE, .5f), 1f))
+        }
     }
 
     /** Metal brushed around a point, which catches the light four times. */

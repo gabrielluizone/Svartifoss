@@ -1,5 +1,6 @@
 package com.svartifoss.snfell.watch.view.face
 
+import com.svartifoss.snfell.watch.view.compose.moonShadow
 import com.svartifoss.snfell.watch.view.rememberDrawnProgress
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.animateFloatAsState
@@ -221,27 +222,35 @@ private fun BoxScope.FrameArtwork(state: NowPlayingFaceState, screen: Dp, conten
     val height = screen *
             (FaceGeometry.Frame.ARTWORK_BOTTOM_FRACTION - FaceGeometry.Frame.ARTWORK_TOP_FRACTION)
     val shape = RoundedCornerShape(screen * FaceGeometry.Frame.artworkCornerFraction())
+    // Another cover shape cuts the picture alone, or it would take the ends off the progress bar.
+    val window = state.windowShape
     Box(
             modifier = Modifier
                     .align(Alignment.TopCenter)
                     .padding(top = screen * (FaceGeometry.Frame.ARTWORK_TOP_FRACTION -
                             FaceGeometry.Frame.CARD_TOP_FRACTION))
                     .size(width = width, height = height)
-                    .clip(shape)
-                    .background(Color(state.accentColor).copy(alpha = .55f)),
+                    .then(if (window == null) Modifier.clip(shape) else Modifier),
             contentAlignment = Alignment.Center
     ) {
-        // Frame's artwork is authored inside its card, just as Note's cover disc is. HIDDEN is
-        // the default *backdrop* for this face, not an instruction to remove the card's subject.
-        FaceCoverImage(
-                state = state,
-                art = state.albumArt,
-                modifier = Modifier.fillMaxSize()
-        ) {
-            Canvas(Modifier.fillMaxSize()) {
-                drawRect(Brush.linearGradient(listOf(
-                        Color(state.secondaryAccentColor).copy(alpha = .72f),
-                        Color(state.accentColor).copy(alpha = .42f))))
+        Box(Modifier
+                .fillMaxSize()
+                .then(if (window == null) Modifier
+                        else Modifier.clip(window.toWindowShape(minOf(width, height))))
+                .background(Color(state.accentColor).copy(alpha = .55f))
+                .moonShadow(window?.isMoon == true, state.moonHeard)) {
+            // Frame's artwork is authored inside its card, just as Note's cover disc is. HIDDEN is
+            // the default *backdrop* for this face, not an instruction to remove the card's subject.
+            FaceCoverImage(
+                    state = state,
+                    art = state.albumArt,
+                    modifier = Modifier.fillMaxSize()
+            ) {
+                Canvas(Modifier.fillMaxSize()) {
+                    drawRect(Brush.linearGradient(listOf(
+                            Color(state.secondaryAccentColor).copy(alpha = .72f),
+                            Color(state.accentColor).copy(alpha = .42f))))
+                }
             }
         }
         FrameProgress(state)

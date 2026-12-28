@@ -1,5 +1,6 @@
 package com.svartifoss.snfell.common.scene
 
+import android.graphics.Path
 import android.graphics.Bitmap
 import com.svartifoss.snfell.common.TrackTimeFormat
 import com.svartifoss.snfell.common.scene.SceneColors.Companion.faded
@@ -29,8 +30,10 @@ internal object SatelliteScene : Scene() {
 
     private class Satellite(song: SceneSong, pen: ScenePen) : Prepared() {
         private val cover = song.cover ?: SceneCover(planet(song, pen))
-        private val disc = CoverDisc(COVER)
-        private val next = CoverDisc(NEXT)
+        private val disc = CoverDisc(COVER, song.coverShape)
+        private val next = CoverDisc(NEXT, song.coverShape)
+        private val ground = song.coverShape?.let { CoverWindow(it, 0f, 0f, COVER).path(2.2f) }
+        private val nextGround = song.coverShape?.let { CoverWindow(it, 0f, 0f, NEXT).path(2f) }
         private val ribbon = ribbon(cover)
         private val bent = FloatArray((BENDS + 1) * 4)
         private var bentTo = 0f
@@ -43,7 +46,7 @@ internal object SatelliteScene : Scene() {
             if (now.isMessage) return
 
             now.next?.let {
-                canvas.drawCircle(CENTER, CENTER - ORBIT, NEXT + 2f, pen.fill(BLACK))
+                under(pen, nextGround, CENTER, CENTER - ORBIT, NEXT + 2f)
                 next.draw(pen, it, CENTER, CENTER - ORBIT)
             }
             // A stream has no end to go to, so its cover rests at the top.
@@ -51,9 +54,22 @@ internal object SatelliteScene : Scene() {
             trail(pen, angle)
             val x = CENTER + ORBIT * sin(angle)
             val y = CENTER - ORBIT * cos(angle)
-            canvas.drawCircle(x, y, COVER + 2.2f, pen.fill(BLACK))
-            disc.draw(pen, cover, x, y)
+            under(pen, ground, x, y, COVER + 2.2f)
+            disc.draw(pen, cover, x, y, heard = now.moonHeard)
             pen.pausedMark(x, y, COVER, shown = 1f - now.flow)
+        }
+
+        /** The black under a cover, which parts it from the ribbon. */
+        private fun under(pen: ScenePen, outline: Path?, x: Float, y: Float, radius: Float) {
+            val canvas = pen.canvas
+            if (outline == null) {
+                canvas.drawCircle(x, y, radius, pen.fill(BLACK))
+                return
+            }
+            canvas.save()
+            canvas.translate(x, y)
+            canvas.drawPath(outline, pen.fill(BLACK))
+            canvas.restore()
         }
 
         /** The ribbon lies straight in its picture. It is bent once and then turns with the cover. */

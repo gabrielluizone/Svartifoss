@@ -1,5 +1,7 @@
 package com.svartifoss.snfell.view.watchface
 
+import com.svartifoss.snfell.common.CoverFrame
+import com.svartifoss.snfell.common.CoverCut
 import com.svartifoss.snfell.common.CoverPixels
 import com.svartifoss.snfell.common.CoverTreatment
 import com.svartifoss.snfell.common.MoonPhase
@@ -806,6 +808,8 @@ class WatchPreviewView @JvmOverloads constructor(
     /** The queue rows' outline and cover cut, apart from [queueStyle] - see QueueAppearance. */
     private var queueRowShape = QueueAppearance.FOLLOW
     private var queueCoverShape = QueueAppearance.FOLLOW
+    private var coverShapeValue = CoverCut.AS_DESIGNED
+    private val coverFrame = CoverFrame()
     private var queueDimPlayed = false
     private var listRowSize = "normal"
 
@@ -1878,6 +1882,7 @@ class WatchPreviewView @JvmOverloads constructor(
         textBlockPosition = TextBlockPlacementSupport.resolvePosition(
                 face, TextBlockPosition.fromPref(readString("wear_text_block_position", "follow")))
         chatCoverShape = readString("wear_chat_cover_shape", "circle")
+        coverShapeValue = readString("wear_cover_shape", CoverCut.AS_DESIGNED)
         chatShowCover = readBoolean("wear_chat_show_cover", true)
         metadataCoverShape = readString("wear_metadata_cover_shape", "rounded")
         metadataShowCover = readBoolean("wear_metadata_show_cover", true)
@@ -3708,7 +3713,7 @@ class WatchPreviewView @JvmOverloads constructor(
     private fun composedKey(w: Int, h: Int): List<Any?> = listOf(
             displayedArt()?.let { System.identityHashCode(it) },
             displayedBlurredArt()?.let { System.identityHashCode(it) },
-            artStyle, artFilter, focusedPreference, backgroundLayers,
+            artStyle, artFilter, focusedPreference, backgroundLayers, face, coverShapeValue,
             albumAccent(), albumSecondaryAccent(), albumTertiaryAccent(), w, h, deviceRound)
 
     /**
@@ -3738,6 +3743,7 @@ class WatchPreviewView @JvmOverloads constructor(
         try {
             drawPlayerBackdrop(canvas, geometry) { value -> value * scale }
             drawBackgroundLayers(canvas, geometry)
+            drawCoverFrame(canvas, geometry, face)
         } finally {
             paints.forEachIndexed { index, paint -> paint.set(saved[index]) }
         }
@@ -3970,6 +3976,7 @@ class WatchPreviewView @JvmOverloads constructor(
             PreviewElement.ARTWORK -> {
                 drawPlayerBackdrop(canvas, geometry, dp)
                 drawBackgroundLayers(canvas, geometry)
+                drawCoverFrame(canvas, geometry, face)
             }
         }
 
@@ -4120,6 +4127,7 @@ class WatchPreviewView @JvmOverloads constructor(
         // opaque backdrop of its own, so its stack goes on afterwards, from inside its own draw.
         if (demonstratedFace != "split") {
             drawBackgroundLayers(canvas, geometry)
+            drawCoverFrame(canvas, geometry, demonstratedFace)
         }
         when (demonstratedFace) {
             "expressive" -> drawExpressive(
@@ -4221,6 +4229,22 @@ class WatchPreviewView @JvmOverloads constructor(
         }
 
     }
+
+    /**
+     * The chosen cover shape cut out of the whole picture, as the watch does on a layout without a
+     * window of its own ([CoverCut]).
+     */
+    private fun drawCoverFrame(canvas: Canvas, geometry: PreviewGeometry, drawn: String) {
+        val shape = CoverCut.shapeOf(drawn, coverShapeValue)?.takeUnless { CoverCut.hasWindow(drawn) } ?: return
+        canvas.save()
+        canvas.translate(geometry.cx - geometry.radius, geometry.cy - geometry.radius)
+        coverFrame.draw(canvas, shape, geometry.radius * 2f, progressFraction())
+        canvas.restore()
+    }
+
+    /** The chosen cover shape where it cuts the window [drawn] shows the cover in. */
+    private fun windowShape(drawn: String): CoverShape? =
+            CoverCut.shapeOf(drawn, coverShapeValue)?.takeIf { CoverCut.hasWindow(drawn) }
 
     /**
      * Every treatment between the artwork and the face, in the order the user put them in.
@@ -5347,10 +5371,11 @@ class WatchPreviewView @JvmOverloads constructor(
             alpha: Int = 255,
             grayscale: Boolean = false,
             filter: AlbumArtFilter = AlbumArtFilter.NONE,
-            fallbackColor: Int? = null
+            fallbackColor: Int? = null,
+            window: CoverShape? = null
     ) {
         val saved = canvas.save()
-        canvas.clipPath(Path().apply {
+        canvas.clipPath(if (window != null) CoverShapePaths.path(window, bounds) else Path().apply {
             addRoundRect(bounds, cornerRadius, cornerRadius, Path.Direction.CW)
         })
         if (bitmap != null) {
@@ -5359,6 +5384,11 @@ class WatchPreviewView @JvmOverloads constructor(
             fillPaint.shader = null
             fillPaint.color = fallbackColor
             canvas.drawRect(bounds, fillPaint)
+        }
+        if (window?.isMoon == true) {
+            val side = min(bounds.width(), bounds.height())
+            songMoon.draw(canvas, RectF(bounds.centerX() - side / 2f, bounds.centerY() - side / 2f,
+                    bounds.centerX() + side / 2f, bounds.centerY() + side / 2f), progressFraction())
         }
         canvas.restoreToCount(saved)
     }
@@ -13429,6 +13459,7 @@ class WatchPreviewView @JvmOverloads constructor(
         if (ground == null) {
             drawPlayerBackdrop(canvas, geometry, dp)
             drawBackgroundLayers(canvas, geometry)
+            drawCoverFrame(canvas, geometry, face)
         } else {
             fillPaint.shader = null
             fillPaint.color = ground
@@ -13602,8 +13633,11 @@ class WatchPreviewView @JvmOverloads constructor(
                 else scenes.coverOf(faceArtwork())
         val song = face.song(now.title, now.artist, cover, now.colors, ScenePreview.scaleOf(screen),
                 titleInk = resolvedTitleColor(), artistInk = if (artistColorChosen()) artistTextColor() else null,
-                showTitle = now.showTitle, showArtist = now.showArtist, type = sceneTypes())
+                showTitle = now.showTitle, showArtist = now.showArtist, type = sceneTypes(),
+                coverShape = windowShape(key))
         scenes.draw(canvas, face.scene, song, geometry.cx - geometry.radius, geometry.cy - geometry.radius, screen, wait = !moves)
+        // Cut as a whole, its drawing with it, where it has no window.
+        drawCoverFrame(canvas, geometry, key)
         textPaint.style = Paint.Style.FILL
         val timeFamily = WatchTypography.trackTimeFontKey(wearTrackTimeFontKey) ?: wearFontKey
         scenes.linesOf(face.scene).forEach { drawSceneLine(canvas, geometry, dp, it.timedIn(timeFamily), now) }
@@ -14132,7 +14166,8 @@ class WatchPreviewView @JvmOverloads constructor(
                 art,
                 cover,
                 min(coverWidth, coverHeight) * FaceGeometry.Ribbon.CENTER_COVER_CORNER_FRACTION,
-                fallbackColor = 0xFF242426.toInt()
+                fallbackColor = 0xFF242426.toInt(),
+                window = windowShape("ribbon")
         )
 
         // The hairline the watch draws in the gap between the rail and the title. Same switch,
@@ -14385,20 +14420,25 @@ class WatchPreviewView @JvmOverloads constructor(
                 screenTop + screen * FaceGeometry.Frame.ARTWORK_BOTTOM_FRACTION
         )
         val artworkCorner = screen * FaceGeometry.Frame.artworkCornerFraction()
+        val window = windowShape("frame")
         drawClippedFaceArtwork(
                 canvas,
                 faceArtwork(),
                 artwork,
                 artworkCorner,
-                fallbackColor = tunedPreviewColor(albumAccent(), .30f, .56f)
+                fallbackColor = tunedPreviewColor(albumAccent(), .30f, .56f),
+                window = window
         )
         // FrameProgress: inside the cover's clip, so it takes the same rounded corners.
         if (internalProgressVisible) {
             val barHeight = dp(FaceGeometry.Frame.PROGRESS_THICKNESS_DP)
             canvas.save()
-            canvas.clipPath(Path().apply {
-                addRoundRect(artwork, artworkCorner, artworkCorner, Path.Direction.CW)
-            })
+            // Another cover shape cuts the picture alone, not the bar under it.
+            if (window == null) {
+                canvas.clipPath(Path().apply {
+                    addRoundRect(artwork, artworkCorner, artworkCorner, Path.Direction.CW)
+                })
+            }
             fillPaint.shader = null
             fillPaint.color = 0x6B000000
             canvas.drawRect(
@@ -15759,6 +15799,7 @@ class WatchPreviewView @JvmOverloads constructor(
         // Split owns an opaque backdrop, so the shared layers must be placed after it or they
         // are completely covered. Keep them below the card's text and badge, matching the face.
         drawBackgroundLayers(canvas, geometry)
+        drawCoverFrame(canvas, geometry, "split")
 
         // Artist over title, left-aligned, inset for the narrowing round chord.
         val inset = RoundScreenText.sideInsetFor(

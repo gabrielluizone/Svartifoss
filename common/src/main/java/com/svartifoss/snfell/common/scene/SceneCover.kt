@@ -4,6 +4,8 @@ import android.graphics.Bitmap
 import android.graphics.BitmapShader
 import android.graphics.Matrix
 import android.graphics.Shader
+import com.svartifoss.snfell.common.CoverShape
+import com.svartifoss.snfell.common.MoonPhase
 import com.svartifoss.snfell.common.color.Legibility
 import kotlin.math.ceil
 import kotlin.math.max
@@ -117,22 +119,37 @@ class SceneCover(val bitmap: Bitmap) {
 }
 
 /**
- * A cover cut to a disc with this [radius], which another cover may take the place of at any time.
- * Only then is it made small again.
+ * A cover cut to a disc with this [radius], or to another [shape] inside it, which another cover
+ * may take the place of at any time. Only then is it made small again.
  */
-class CoverDisc(private val radius: Float) {
+class CoverDisc(private val radius: Float, shape: CoverShape? = null) {
+    private val window = shape?.let { CoverWindow(it, 0f, 0f, radius) }
+    private val outline = window?.path()
     private var cover: SceneCover? = null
     private var shader: Shader? = null
 
-    fun draw(pen: ScenePen, cover: SceneCover, x: Float, y: Float, alpha: Float = 1f) {
+    /** [heard] is for a cover cut as a moon. */
+    fun draw(
+            pen: ScenePen, cover: SceneCover, x: Float, y: Float, alpha: Float = 1f,
+            heard: Float = MoonPhase.RESTING
+    ) {
         val drawn = shader?.takeIf { cover == this.cover }
                 ?: cover.small(ceil(2f * radius * pen.scale).toInt())
-                        .shader(-radius, -radius, 2f * radius, 2f * radius)
+                        .let {
+                            val box = window?.box
+                            if (box == null) it.shader(-radius, -radius, 2f * radius, 2f * radius)
+                            else it.shader(box.left, box.top, box.width(), box.height())
+                        }
                         .also { shader = it; this.cover = cover }
         val canvas = pen.canvas
         canvas.save()
         canvas.translate(x, y)
-        canvas.drawCircle(0f, 0f, radius, pen.shade(drawn, alpha))
+        if (outline == null) {
+            canvas.drawCircle(0f, 0f, radius, pen.shade(drawn, alpha))
+        } else {
+            canvas.drawPath(outline, pen.shade(drawn, alpha))
+            window?.night(canvas, heard)
+        }
         canvas.restore()
     }
 }

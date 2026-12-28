@@ -1,5 +1,6 @@
 package com.svartifoss.snfell.common.scene
 
+import android.graphics.RectF
 import android.graphics.LinearGradient
 import android.graphics.Shader
 import com.svartifoss.snfell.common.TrackTimeFormat
@@ -38,8 +39,13 @@ internal object BentoScene : Scene() {
     override fun prepare(song: SceneSong, pen: ScenePen): Prepared = Tiles(song)
 
     private class Tiles(song: SceneSong) : Prepared() {
-        private val cover = song.cover?.shader(-4f, -4f, 131f, 154f)
-                ?: LinearGradient(0f, 0f, 100f, 150f, song.colors.m[40], song.colors.m[12], Shader.TileMode.CLAMP)
+        /** Another cover shape stands where the tile shows of the glass. */
+        private val window = song.coverShape?.let { CoverWindow(it, RectF(10f, 24f, 122f, 136f)) }
+        private val outline = window?.path()
+        private val cover = song.cover?.let {
+            val box = window?.box
+            if (box == null) it.shader(-4f, -4f, 131f, 154f) else it.shader(box.left, box.top, box.width(), box.height())
+        } ?: LinearGradient(0f, 0f, 100f, 150f, song.colors.m[40], song.colors.m[12], Shader.TileMode.CLAMP)
         private val ahead = mix(BLACK, song.colors.m[40], .55f)
         private val heard = song.colors.m[80]
         private val markAhead = song.colors.m[90]
@@ -47,7 +53,12 @@ internal object BentoScene : Scene() {
 
         override fun draw(pen: ScenePen, now: SceneMoment) {
             val canvas = pen.canvas
-            canvas.drawRoundRect(-4f, -4f, 125f, PLAY_BOTTOM, CORNER, CORNER, pen.shade(cover))
+            if (outline == null) {
+                canvas.drawRoundRect(-4f, -4f, 125f, PLAY_BOTTOM, CORNER, CORNER, pen.shade(cover))
+            } else {
+                canvas.drawPath(outline, pen.shade(cover))
+                window?.night(canvas, now.moonHeard)
+            }
             canvas.drawRoundRect(OUTSIDE, 152f, SIZE - OUTSIDE, 242f, CORNER, CORNER, pen.fill(TILE))
             if (now.clock != null) {
                 canvas.drawRoundRect(RIGHT, OUTSIDE, SIZE - OUTSIDE, CLOCK_BOTTOM, CORNER, CORNER, pen.fill(TILE))

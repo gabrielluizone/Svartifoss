@@ -41,7 +41,9 @@ internal object TransitScene : Scene() {
         private val heard = song.colors.m[60]
         private val ahead = mix(BLACK, heard, .42f)
         private val cover = song.cover ?: SceneCover(sign(song, pen))
-        private val disc = CoverDisc(COVER)
+        private val disc = CoverDisc(COVER, song.coverShape)
+        private val ring = song.coverShape?.let { CoverWindow(it, LINE, HERE, COVER).path(3.6f) }
+        private val gap = song.coverShape?.let { CoverWindow(it, LINE, HERE, COVER).path(1f) }
         private val from = Path().apply {
             moveTo(LINE + 34f, -2f)
             lineTo(LINE + 34f, 2f)
@@ -73,9 +75,14 @@ internal object TransitScene : Scene() {
             } else {
                 canvas.drawRoundRect(LINE - 11f, NEXT - 2.6f, LINE + 11f, NEXT + 2.6f, 2.6f, 2.6f, pen.fill(WHITE))
             }
-            canvas.drawCircle(LINE, HERE, COVER + 3.6f, pen.fill(WHITE))
-            canvas.drawCircle(LINE, HERE, COVER + 1f, pen.fill(BLACK))
-            disc.draw(pen, cover, LINE, HERE)
+            if (ring == null || gap == null) {
+                canvas.drawCircle(LINE, HERE, COVER + 3.6f, pen.fill(WHITE))
+                canvas.drawCircle(LINE, HERE, COVER + 1f, pen.fill(BLACK))
+            } else {
+                canvas.drawPath(ring, pen.fill(WHITE))
+                canvas.drawPath(gap, pen.fill(BLACK))
+            }
+            disc.draw(pen, cover, LINE, HERE, heard = now.moonHeard)
             if (now.isMessage) return
 
             pen.pausedMark(LINE, HERE, COVER, shown = 1f - now.flow)

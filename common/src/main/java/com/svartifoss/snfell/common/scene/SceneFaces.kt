@@ -3,6 +3,7 @@ package com.svartifoss.snfell.common.scene
 import androidx.annotation.StringRes
 import com.svartifoss.snfell.common.ActivityVisibility
 import com.svartifoss.snfell.common.FaceScopedPreferences
+import com.svartifoss.snfell.common.CoverShape
 import com.svartifoss.snfell.common.MiscPreferences
 import com.svartifoss.snfell.common.PlayerBackgroundStyle
 import com.svartifoss.snfell.common.R
@@ -38,6 +39,8 @@ class SceneFace internal constructor(
         val background: PlayerBackgroundStyle = PlayerBackgroundStyle.HIDDEN,
         /** Whether it has playback buttons, [Scene.buttons]. */
         val hasButtons: Boolean = false,
+        /** Whether it cuts the cover into a window of its own, which takes the chosen cover shape. */
+        val hasCoverWindow: Boolean = false,
         /**
          * The text it draws by itself, as a part of its picture. Of all the settings of that text only
          * the colour and the switch reach it.
@@ -94,14 +97,14 @@ class SceneFace internal constructor(
     fun song(
             title: String, artist: String, cover: SceneCover?, colors: SceneColors, scale: Float,
             titleInk: Int?, artistInk: Int?, showTitle: Boolean, showArtist: Boolean,
-            type: SceneTypes = SceneTypes(), fontRevision: Int = 0
+            type: SceneTypes = SceneTypes(), fontRevision: Int = 0, coverShape: CoverShape? = null
     ): SceneSong {
         val drawsTitle = SceneLine.Part.TITLE in pictured
         val drawsArtist = SceneLine.Part.ARTIST in pictured
         return SceneSong(title, artist, cover, colors, scale,
                 titleInk.takeIf { drawsTitle }, artistInk.takeIf { drawsArtist },
                 showTitle || !drawsTitle || SceneLine.Part.TITLE in fixed, showArtist || !drawsArtist,
-                type, fontRevision)
+                type, fontRevision, coverShape.takeIf { hasCoverWindow })
     }
 
     fun weightOf(part: SceneLine.Part): Int = when (part) {
@@ -153,9 +156,9 @@ object SceneFaces {
             SceneFace("basalt", R.string.scene_basalt, font = "space_grotesk",
                     titleWeight = 600, drawsTime = false) { BasaltScene },
             SceneFace("satellite", R.string.scene_satellite, font = "outfit",
-                    titleWeight = 600) { SatelliteScene },
+                    titleWeight = 600, hasCoverWindow = true) { SatelliteScene },
             SceneFace("movement", R.string.scene_movement, font = "marcellus", drawsTime = false,
-                    writesClock = false, coversGlass = true) { MovementScene },
+                    writesClock = false, coversGlass = true, hasCoverWindow = true) { MovementScene },
             SceneFace("swell", R.string.scene_swell, font = "urbanist",
                     titleWeight = 800, artistWeight = 600, clockWeight = 600, timeWeight = 600,
                     pictured = SONG) { SwellScene },
@@ -163,13 +166,14 @@ object SceneFaces {
                     clockFont = AppSceneFonts.GOOGLE_SANS, aodClockFont = "caveat", timeFont = "fira_code",
                     titleWeight = 700, artistWeight = 500, timeWeight = 500) { CassetteScene },
             SceneFace("acoustic", R.string.scene_acoustic, font = "fraunces",
-                    titleWeight = 600, clockWeight = 500,
+                    titleWeight = 600, clockWeight = 500, hasCoverWindow = true,
                     own = mapOf(
                             MiscPreferences.WEAR_TITLE_SHADOW_STYLE.key to TextShadowStyle.GLOW.preferenceValue,
                             MiscPreferences.WEAR_ARTIST_SHADOW_STYLE.key to TextShadowStyle.GLOW.preferenceValue)) {
                 AcousticScene
             },
-            SceneFace("lunar", R.string.scene_lunar, font = "marcellus", drawsTime = false) { LunarScene },
+            SceneFace("lunar", R.string.scene_lunar, font = "marcellus", drawsTime = false,
+                    hasCoverWindow = true) { LunarScene },
             SceneFace("departures", R.string.scene_departures, font = "saira",
                     titleWeight = 600, artistWeight = 600, clockWeight = 600, timeWeight = 600,
                     drawsCover = false, pictured = SceneLine.Part.entries.toSet(), filled = SceneLine.Part.entries.toSet(),
@@ -190,7 +194,7 @@ object SceneFaces {
                     pictured = setOf(SceneLine.Part.TITLE, SceneLine.Part.ARTIST, SceneLine.Part.TIME),
                     fixed = setOf(SceneLine.Part.TIME),
                     own = mapOf(MiscPreferences.WEAR_CLOCK_OPACITY.key to "75")) { CountdownScene },
-            SceneFace("ticket", R.string.scene_ticket, font = "bebas_neue", pictured = SONG,
+            SceneFace("ticket", R.string.scene_ticket, font = "bebas_neue", pictured = SONG, hasCoverWindow = true,
                     own = mapOf(
                             MiscPreferences.WEAR_TITLE_TEXT_CASE.key to TextCase.UPPERCASE.preferenceValue,
                             MiscPreferences.WEAR_ARTIST_TEXT_CASE.key to TextCase.UPPERCASE.preferenceValue,
@@ -198,16 +202,16 @@ object SceneFaces {
                             MiscPreferences.WEAR_CLOCK_FONT_TRACKING.key to "4",
                             MiscPreferences.WEAR_TRACK_TIME_FONT_TRACKING.key to "3")) { TicketScene },
             SceneFace("transit", R.string.scene_transit, font = "inter",
-                    titleWeight = 750, artistWeight = 500, clockWeight = 500, timeWeight = 600,
+                    titleWeight = 750, artistWeight = 500, clockWeight = 500, timeWeight = 600, hasCoverWindow = true,
                     own = mapOf(MiscPreferences.WEAR_TITLE_FONT_TRACKING.key to "-2")) { TransitScene },
             SceneFace("side_a", R.string.scene_side_a, font = "jost",
-                    titleWeight = 600, clockWeight = 500, drawsTime = false, pictured = SONG,
+                    titleWeight = 600, clockWeight = 500, drawsTime = false, pictured = SONG, hasCoverWindow = true,
                     own = mapOf(
                             MiscPreferences.WEAR_TITLE_TEXT_CASE.key to TextCase.UPPERCASE.preferenceValue,
                             MiscPreferences.WEAR_ARTIST_TEXT_CASE.key to TextCase.UPPERCASE.preferenceValue,
                             MiscPreferences.WEAR_CLOCK_OPACITY.key to "100")) { SideAScene },
             SceneFace("wheel", R.string.scene_wheel, font = AppSceneFonts.GOOGLE_SANS,
-                    titleWeight = 700, drawsTime = false,
+                    titleWeight = 700, drawsTime = false, hasCoverWindow = true,
                     own = mapOf(MiscPreferences.WEAR_CLOCK_OPACITY.key to "100")) { WheelScene },
             SceneFace("stars", R.string.scene_stars, font = "marcellus", drawsTime = false, drawsCover = false,
                     own = mapOf(
@@ -220,7 +224,8 @@ object SceneFaces {
                             MiscPreferences.WEAR_TITLE_TEXT_CASE.key to TextCase.UPPERCASE.preferenceValue,
                             MiscPreferences.WEAR_CLOCK_OPACITY.key to "75")) { EncoreScene },
             SceneFace("bento", R.string.scene_bento, font = AppSceneFonts.GOOGLE_SANS,
-                    titleWeight = 700, own = mapOf(MiscPreferences.WEAR_CLOCK_OPACITY.key to "100")) { BentoScene },
+                    titleWeight = 700, hasCoverWindow = true,
+                    own = mapOf(MiscPreferences.WEAR_CLOCK_OPACITY.key to "100")) { BentoScene },
             SceneFace("eight_bit", R.string.scene_eight_bit, font = "press_start_2p", coversGlass = true,
                     pictured = setOf(SceneLine.Part.ARTIST),
                     own = mapOf(
@@ -231,7 +236,7 @@ object SceneFaces {
                             MiscPreferences.WEAR_FONT_ALL_SCREENS.key to "false")) { EightBitScene },
             SceneFace("kaleido", R.string.scene_kaleido, font = "outfit", titleWeight = 600) { KaleidoScene },
             SceneFace("cookie", R.string.scene_cookie, font = AppSceneFonts.GOOGLE_SANS, titleWeight = 700,
-                    drawsCover = false, background = PlayerBackgroundStyle.COVER, hasButtons = true,
+                    drawsCover = false, background = PlayerBackgroundStyle.COVER, hasButtons = true, hasCoverWindow = true,
                     // It has a shade of its own, where its text is.
                     own = mapOf(MiscPreferences.DIM_ALBUM_ART.key to "false")) { CookieScene })
 

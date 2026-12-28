@@ -1,5 +1,8 @@
 package com.svartifoss.snfell.watch.view
 
+import com.svartifoss.snfell.watch.view.face.moonHeard
+import com.svartifoss.snfell.common.MoonPhase
+import com.svartifoss.snfell.common.CoverCut
 import com.svartifoss.snfell.watch.view.face.withSystemFontScale
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.platform.LocalDensity
@@ -1024,6 +1027,8 @@ class MainActivity : WearCompanionWatchActivity(),
 
     private fun updateFaceState(transform: (NowPlayingFaceState) -> NowPlayingFaceState) {
         faceState.value = transform(faceState.value)
+        // A moon cut into the background of a View face follows the song too.
+        (binding.playerBackground.background as? PlayerBackgroundDrawable)?.heard = faceState.value.moonHeard
     }
 
     /** Face events route into the exact same pipelines the classic face's inputs use, so both
@@ -5707,9 +5712,13 @@ class MainActivity : WearCompanionWatchActivity(),
         } else {
             screenTheme
         }
+        val coverShape = CoverCut.shapeOf(screenFace, faceString(MiscPreferences.WEAR_COVER_SHAPE))
+        val cutsWindow = CoverCut.hasWindow(screenFace)
         updateFaceState {
             it.copy(
                     screenTheme = effectiveFaceTheme,
+                    frameShape = coverShape.takeUnless { cutsWindow },
+                    windowShape = coverShape.takeIf { cutsWindow },
                     centerTouchScale = centerScale,
                     transportStyle = faceString(MiscPreferences.WEAR_TRANSPORT_STYLE),
                     // Resolved here, against this face, so every face draws what the registry says
@@ -6017,6 +6026,7 @@ class MainActivity : WearCompanionWatchActivity(),
                 blurPx = if (blurAlbumArtBackground) blurRadiusPx else 0f,
                 squareCorner = playerBackgroundStyle.squareCornerRadiusFraction,
                 layers = playerBackgroundLayers(),
+                frame = faceState.value.frameShape,
                 primary = accent,
                 secondary = resolvedSecondaryAccent(),
                 tertiary = resolvedTertiaryAccent(),
@@ -6056,15 +6066,17 @@ class MainActivity : WearCompanionWatchActivity(),
 
     private fun playerBackgroundDrawable(
             layers: List<ResolvedBackgroundLayer>,
-            density: Float
+            density: Float,
+            heard: Float = faceState.value.moonHeard
     ): PlayerBackgroundDrawable = PlayerBackgroundDrawable(
             layers = layers,
+            frame = faceState.value.frameShape,
             primary = currentAccentColor.takeIf { it != 0 } ?: defaultSeekBarColor,
             secondary = resolvedSecondaryAccent(),
             tertiary = resolvedTertiaryAccent(),
             materialSurface = currentAccentColor.takeIf { it != 0 } ?: defaultSeekBarColor,
             materialSurfaceSoftened = colorTreatment == "desaturated",
-            density = density)
+            density = density).also { it.heard = heard }
 
     /** Keep the bezel scrubber inert whenever another full-screen surface owns input. Merely
      * fading the ring to alpha=0 is insufficient because an invisible View remains hit-testable. */
@@ -6875,7 +6887,7 @@ class MainActivity : WearCompanionWatchActivity(),
         val blurred = blurAlbumArtBackground || playerBackgroundStyle.blurredArtwork
         val key = listOf(
                 art?.let { System.identityHashCode(it) }, art?.generationId, albumArtHidden,
-                playerBackgroundStyle, filter, blurred, layers, currentAccentColor,
+                playerBackgroundStyle, filter, blurred, layers, faceState.value.frameShape, currentAccentColor,
                 resolvedSecondaryAccent(), resolvedTertiaryAccent(), colorTreatment)
         composedBackdropCache?.takeIf { !it.isRecycled && key == composedBackdropKey }?.let {
             return it
@@ -6903,7 +6915,8 @@ class MainActivity : WearCompanionWatchActivity(),
             }
         }
         val screen = resources.displayMetrics.widthPixels.coerceAtLeast(1)
-        playerBackgroundDrawable(layers, resources.displayMetrics.density * size / screen).apply {
+        // Where the song is does not matter to the text, so a moon is measured as it rests.
+        playerBackgroundDrawable(layers, resources.displayMetrics.density * size / screen, MoonPhase.RESTING).apply {
             setBounds(0, 0, size, size)
         }.draw(canvas)
         composedBackdropCache = bitmap

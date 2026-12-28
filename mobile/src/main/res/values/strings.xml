@@ -2301,6 +2301,8 @@
     <string name="mini_button_control_opacity">Opacity</string>
     <string name="mini_button_assign_action">Assign actions</string>
     <string name="mini_button_gestures_note">Swipe up, down and left on the player. Swipe right is always the system\'s dismiss gesture and is never intercepted.</string>
+    <string name="wear_cover_shape_designed">As designed</string>
+    <string name="setting_wear_cover_shape_description">Cuts the cover where the layout frames it, and the whole picture behind the text where it does not.</string>
     <string name="setting_wear_chat_cover_shape">Chat avatar shape</string>
     <string name="setting_wear_chat_show_cover">Cover art</string>
     <string name="setting_wear_metadata_cover_shape">Metadata cover shape</string>

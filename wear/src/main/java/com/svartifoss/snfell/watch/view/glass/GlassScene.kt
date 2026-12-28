@@ -1,5 +1,6 @@
 package com.svartifoss.snfell.watch.view.glass
 
+import com.svartifoss.snfell.common.CoverShape
 import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.Color
@@ -38,6 +39,8 @@ internal sealed interface GlassScene {
              *  part of its side. Null for every other style. */
             val squareCorner: Float?,
             val layers: List<ResolvedBackgroundLayer>,
+            /** The cover shape the background is cut to, see PlayerBackgroundDrawable. */
+            val frame: CoverShape?,
             val primary: Int,
             val secondary: Int,
             val tertiary: Int,
@@ -58,7 +61,7 @@ internal sealed interface GlassScene {
             PlayerBackgroundDrawable(
                     layers = layers, primary = primary, secondary = secondary, tertiary = tertiary,
                     materialSurface = primary, materialSurfaceSoftened = softened,
-                    density = density * scale).apply { setBounds(0, 0, width, height) }.draw(canvas)
+                    density = density * scale, frame = frame).apply { setBounds(0, 0, width, height) }.draw(canvas)
             return read(bitmap, scale).also { bitmap.recycle() }
         }
 

@@ -1686,13 +1686,20 @@ object MiscPreferences {
             SimplePreferenceDefinition("wear_queue_cover_shape", "follow")
 
     /**
+     * The cover shape of a layout without a shape setting of its own, see [CoverCut]. A
+     * [CoverShape] token, or [CoverCut.AS_DESIGNED].
+     */
+    val WEAR_COVER_SHAPE: PreferenceDefinition<String> =
+            SimplePreferenceDefinition("wear_cover_shape", "follow")
+
+    /**
      * Every preference whose value is a [CoverShape] token, base key only (each is stored once per
-     * face scope as well). What [CoverShape.migrate] sweeps. Declared after all five so it can
+     * face scope as well). What [CoverShape.migrate] sweeps. Declared after all of them so it can
      * name them - an `object` initialises in textual order.
      */
     val COVER_SHAPE_KEYS: List<String> = listOf(
             WEAR_CAROUSEL_CARD_SHAPE, WEAR_NOTE_COVER_SHAPE, WEAR_CHAT_COVER_SHAPE,
-            WEAR_METADATA_COVER_SHAPE, WEAR_QUEUE_COVER_SHAPE).map { it.key }
+            WEAR_METADATA_COVER_SHAPE, WEAR_QUEUE_COVER_SHAPE, WEAR_COVER_SHAPE).map { it.key }
 
     /** When [WEAR_QUEUE_STYLE] is a Cover variant, whether an eligible quick-panel action row
      *  (one whose icon is genuine fetched cover art - e.g. a streaming shortcut's cached
@@ -1858,7 +1865,7 @@ object MiscPreferences {
             WEAR_QUICK_PANEL_STYLE, WEAR_QUICK_PANEL_LAYOUT, WEAR_UP_NEXT_PILL_STYLE,
             WEAR_SHOW_UP_NEXT_PILL,
             WEAR_QUICK_PANEL_SOURCE, WEAR_QUICK_PANEL_BLOCKS, WEAR_QUEUE_STYLE,
-            WEAR_QUEUE_ROW_SHAPE, WEAR_QUEUE_COVER_SHAPE, WEAR_QUEUE_DIM_PLAYED,
+            WEAR_QUEUE_ROW_SHAPE, WEAR_QUEUE_COVER_SHAPE, WEAR_QUEUE_DIM_PLAYED, WEAR_COVER_SHAPE,
             WEAR_QUICK_PANEL_SHORTCUT_COVER,
             WEAR_LIST_ROW_SIZE,
             WEAR_PROGRESS_STYLE, WEAR_PROGRESS_LAYOUT, WEAR_PROGRESS_WEIGHT, WEAR_SEEK_STYLE,

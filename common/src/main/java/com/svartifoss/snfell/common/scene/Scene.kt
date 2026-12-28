@@ -1,5 +1,7 @@
 package com.svartifoss.snfell.common.scene
 
+import com.svartifoss.snfell.common.CoverShape
+import com.svartifoss.snfell.common.MoonPhase
 import com.svartifoss.snfell.common.TrackTimeFormat
 import com.svartifoss.snfell.common.ScreenQuadrant
 import com.svartifoss.snfell.common.TitleTextMode
@@ -86,7 +88,9 @@ data class SceneSong(
         /** The chosen lettering of the text the scene draws, and of the names around it. */
         val type: SceneTypes = SceneTypes(),
         /** Raised when a font arrives that was not on the device, to draw the pictures again. */
-        val fontRevision: Int = 0
+        val fontRevision: Int = 0,
+        /** The chosen shape of the window a scene shows the cover in, or null for its own. */
+        val coverShape: CoverShape? = null
 )
 
 /**
@@ -175,6 +179,9 @@ class SceneMoment {
 
     /** How much of the song has been heard, with a stream at the end of its road. */
     val heard: Float get() = progress ?: 1f
+
+    /** How much of a cover cut as a moon is lit. It stands still where nothing says how far the song is. */
+    val moonHeard: Float get() = if (isMessage) MoonPhase.RESTING else progress ?: MoonPhase.RESTING
 
     /**
      * How fast something moves that covers [length] dp in the course of the song, for [Scene.speed].

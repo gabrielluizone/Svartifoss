@@ -1,5 +1,7 @@
 package com.svartifoss.snfell.common.scene
 
+import android.graphics.RectF
+import android.graphics.Paint
 import com.svartifoss.snfell.common.TextCase
 import android.graphics.Bitmap
 import android.graphics.LinearGradient
@@ -39,7 +41,8 @@ internal object SideAScene : Scene() {
     override fun prepare(song: SceneSong, pen: ScenePen): Prepared = Record(song, pen)
 
     private class Record(song: SceneSong, pen: ScenePen) : Prepared() {
-        private val label = label(song, pen)
+        private val window = song.coverShape?.let { CoverWindow(it, LABEL, LABEL, LABEL) }
+        private val label = label(song, pen, window)
         private val letters = song.title.length
         private val others = song.artist.length
         private val title = ArcText(pen, song.type.title.said(song.title, TextCase.UPPERCASE),
@@ -53,6 +56,12 @@ internal object SideAScene : Scene() {
 
         override fun draw(pen: ScenePen, now: SceneMoment) {
             pen.picture(label, CENTER - LABEL, CENTER - LABEL, 2f * LABEL, 2f * LABEL)
+            if (window != null) {
+                pen.canvas.save()
+                pen.canvas.translate(CENTER - LABEL, CENTER - LABEL)
+                window.night(pen.canvas, now.moonHeard)
+                pen.canvas.restore()
+            }
             pen.canvas.drawCircle(CENTER, CENTER, LABEL + 4.5f, pen.stroke(faded(WHITE, .22f), .9f))
             pen.zone(now, ScreenQuadrant.LEFT, CENTER - ICON_X)
             pen.zone(now, ScreenQuadrant.RIGHT, CENTER + ICON_X)
@@ -77,17 +86,21 @@ internal object SideAScene : Scene() {
             ((heard * letters - before) / count).coerceIn(0f, 1f)
 
     /** The cover, dark where the clock is. Without one it is a plain label with the hole in its middle. */
-    private fun label(song: SceneSong, pen: ScenePen): Bitmap = pen.paint(song.scale, 2f * LABEL, 2f * LABEL) {
-        val paper = song.cover?.shader(0f, 0f, 2f * LABEL, 2f * LABEL)
+    private fun label(song: SceneSong, pen: ScenePen, window: CoverWindow?): Bitmap = pen.paint(song.scale, 2f * LABEL, 2f * LABEL) {
+        val outline = window?.path()
+        fun disc(paint: Paint) =
+                if (outline == null) canvas.drawCircle(LABEL, LABEL, LABEL, paint) else canvas.drawPath(outline, paint)
+        val box = window?.box ?: RectF(0f, 0f, 2f * LABEL, 2f * LABEL)
+        val paper = song.cover?.shader(box.left, box.top, box.width(), box.height())
                 ?: LinearGradient(0f, 0f, 0f, 2f * LABEL, song.colors.m[40], song.colors.m[25], Shader.TileMode.CLAMP)
-        canvas.drawCircle(LABEL, LABEL, LABEL, shade(paper))
+        disc(shade(paper))
         if (song.cover == null) {
             canvas.drawCircle(LABEL, LABEL, 57f, stroke(faded(song.colors.m[80], .3f), .9f))
             canvas.drawCircle(LABEL, LABEL, 24f, stroke(faded(song.colors.m[80], .3f), .9f))
             canvas.drawCircle(LABEL, LABEL, 4f, fill(BLACK))
         }
         val clock = song.cover?.let { veil(it.lightest(.36f, .05f, .64f, .14f), CLOCK_DARK) } ?: CLOCK_DARK
-        canvas.drawCircle(LABEL, LABEL, LABEL, shade(LinearGradient(0f, 0f, 0f, 44f,
+        disc(shade(LinearGradient(0f, 0f, 0f, 44f,
                 intArrayOf(faded(BLACK, max(.62f, clock)), faded(BLACK, clock), faded(BLACK, 0f)),
                 floatArrayOf(0f, .4f, 1f), Shader.TileMode.CLAMP)))
     }

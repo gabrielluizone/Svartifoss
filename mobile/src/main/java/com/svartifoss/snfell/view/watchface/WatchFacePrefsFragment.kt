@@ -1,5 +1,6 @@
 package com.svartifoss.snfell.view.watchface
 
+import com.svartifoss.snfell.common.CoverCut
 import android.annotation.SuppressLint
 import android.content.Intent
 import android.content.SharedPreferences
@@ -3518,7 +3519,10 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
         // After the additive catalog: it appends the extra backdrops to the shared picker, and
         // the per-surface pickers are built from whatever that picker ends up offering.
         applySurfaceBackdropEntries()
-        applyQueueCoverShapeEntries()
+        applyShapeEntries(MiscPreferences.WEAR_QUEUE_COVER_SHAPE.key,
+                R.string.wear_queue_shape_follow, QueueAppearance.FOLLOW)
+        applyShapeEntries(MiscPreferences.WEAR_COVER_SHAPE.key,
+                R.string.wear_cover_shape_designed, CoverCut.AS_DESIGNED)
         AppearanceOptionCatalog.apply(resources) { key -> findPreference(key) }
 
         // The per-surface pickers are copies of the shared one, so they have to be rebuilt
@@ -3542,18 +3546,18 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
     }
 
     /**
-     * Builds the queue's cover-shape picker from the cover shapes every face's cover uses, with
-     * "follow the queue style" on top. Derived rather than declared for [applyTitleColorEntries]'s
-     * reason: the shape names are already translated everywhere, and a second copy would fall
-     * behind. AppearanceOptionCatalog then appends the newer shapes, as it does for the faces.
+     * Builds a cover-shape picker that can also be left alone (the queue's follows its style, the
+     * layouts' stay as designed) from the cover shapes every face's cover uses, with that choice on
+     * top. Derived rather than declared for [applyTitleColorEntries]'s reason: the shape names are
+     * already translated everywhere, and a second copy would fall behind.
+     * AppearanceOptionCatalog then appends the newer shapes, as it does for the faces.
      */
-    private fun applyQueueCoverShapeEntries() {
-        val pref = findPreference<ListPreference>(MiscPreferences.WEAR_QUEUE_COVER_SHAPE.key) ?: return
+    private fun applyShapeEntries(key: String, @StringRes leftAlone: Int, leftAloneValue: String) {
+        val pref = findPreference<ListPreference>(key) ?: return
         val entries = resources.getStringArray(R.array.wear_cover_shape_entries)
         val values = resources.getStringArray(R.array.wear_cover_shape_values)
-        pref.entries = (listOf(getString(R.string.wear_queue_shape_follow)) + entries.toList())
-                .toTypedArray()
-        pref.entryValues = (listOf(QueueAppearance.FOLLOW) + values.toList()).toTypedArray()
+        pref.entries = (listOf(getString(leftAlone)) + entries.toList()).toTypedArray()
+        pref.entryValues = (listOf(leftAloneValue) + values.toList()).toTypedArray()
     }
 
     /**
@@ -5783,6 +5787,7 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
         findPreference<Preference>("wear_countdown_drain")?.isVisible = face == "countdown"
         findPreference<Preference>("wear_acoustic_strings")?.isVisible = face == "acoustic"
         findPreference<Preference>("wear_split_panel")?.isVisible = face == "split"
+        findPreference<Preference>("wear_cover_shape")?.isVisible = CoverCut.isOffered(face)
         updateBlurRadiusEnabled()
 
         listOf(

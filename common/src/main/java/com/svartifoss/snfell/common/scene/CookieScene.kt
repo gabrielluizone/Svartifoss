@@ -1,5 +1,8 @@
 package com.svartifoss.snfell.common.scene
 
+import com.svartifoss.snfell.common.CoverShape
+import com.svartifoss.snfell.common.CoverCut
+import android.graphics.Matrix
 import android.graphics.LinearGradient
 import android.graphics.Path
 import android.graphics.Shader
@@ -42,22 +45,31 @@ internal object CookieScene : Scene() {
 
     private class Cookie(song: SceneSong, pen: ScenePen) : Prepared() {
         private val lined = song.cover == null
+        /** Cut as Cookie, it is the shape it always had. */
+        private val cut = song.coverShape?.takeUnless { it.isLobed }
+        private val window = cut?.let { CoverWindow(it, CENTER, CENTER, EDGE) }
         private val frame = pen.paint(song.scale, FRAME, FRAME) {
             canvas.translate(FRAME / 2f - CENTER, FRAME / 2f - CENTER)
-            if (lined) nested(this, song.colors)
-            canvas.drawPath(shape {
+            if (lined) nested(this, song.colors, cut)
+            val outside = if (window == null) shape {
                 // Drawn the other way round than the edge, so that this is what is left outside it.
                 addRect(CENTER - FRAME, CENTER - FRAME, CENTER + FRAME, CENTER + FRAME, Path.Direction.CCW)
                 edge(CENTER, CENTER, EDGE)
-            }, fill(BLACK))
+            } else Path().apply {
+                fillType = Path.FillType.EVEN_ODD
+                addRect(CENTER - FRAME, CENTER - FRAME, CENTER + FRAME, CENTER + FRAME, Path.Direction.CW)
+                addPath(window.path())
+            }
+            canvas.drawPath(outside, fill(BLACK))
             // On a dark cover this line is all there is to see of the shape.
-            canvas.drawPath(shape { edge(CENTER, CENTER, EDGE - .5f) },
+            canvas.drawPath(window?.path(-.5f) ?: shape { edge(CENTER, CENTER, EDGE - .5f) },
                     stroke(faded(song.colors.m[80], .34f), 1f, round = true))
         }
         private val shade = shade(song)
 
         override fun draw(pen: ScenePen, now: SceneMoment) {
             val canvas = pen.canvas
+            window?.night(canvas, now.moonHeard)
             if (!lined) shade(pen)
             if (now.flow < 1f) {
                 canvas.drawRect(0f, 0f, SIZE, SIZE, pen.fill(faded(BLACK, PAUSED * (1f - now.flow))))
@@ -94,12 +106,19 @@ internal object CookieScene : Scene() {
     private const val LINES = 8
 
     /** From a small one at the upper left out to the edge, each turned a little further. */
-    private fun nested(pen: ScenePen, colors: SceneColors) {
+    private fun nested(pen: ScenePen, colors: SceneColors, shape: CoverShape?) {
         for (line in 0 until LINES) {
             val out = (line.toFloat() / LINES).pow(1.1f)
-            pen.canvas.drawPath(pen.shape {
-                edge(lerp(80f, CENTER, out), lerp(102f, CENTER, out), lerp(45f, EDGE, out), line * .17f)
-            }, pen.stroke(mix(colors.t[60], colors.m[70], line.toFloat() / LINES), 1.5f, round = true))
+            val x = lerp(80f, CENTER, out)
+            val y = lerp(102f, CENTER, out)
+            val radius = lerp(45f, EDGE, out)
+            val turned = line * .17f
+            val path = if (shape == null) pen.shape { edge(x, y, radius, turned) }
+            else CoverCut.discPath(shape, x, y, radius).apply {
+                transform(Matrix().apply { setRotate(turned * 360f / AROUND, x, y) })
+            }
+            pen.canvas.drawPath(path,
+                    pen.stroke(mix(colors.t[60], colors.m[70], line.toFloat() / LINES), 1.5f, round = true))
         }
     }
 

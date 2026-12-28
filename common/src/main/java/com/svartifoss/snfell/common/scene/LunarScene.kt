@@ -29,13 +29,18 @@ internal object LunarScene : Scene() {
     override fun prepare(song: SceneSong, pen: ScenePen): Prepared = Lunar(song, pen)
 
     private class Lunar(song: SceneSong, pen: ScenePen) : Prepared() {
-        private val moon = moon(song, pen)
+        /** Cut as a moon it is the moon it always was. */
+        private val window = song.coverShape?.takeUnless { it.isMoon }?.let { CoverWindow(it, 0f, 0f, MOON) }
+        private val shaded = window?.path(.4f)
+        private val outline = window?.path(-.3f)
+        private val moon = moon(song, pen, window)
         private val stars = starsOf(song.title, song.artist)
         private val light = song.colors.m[60]
         private val rim = faded(song.colors.m[80], .22f)
 
         private val shadow = IntArray(ACROSS * ACROSS)
-        private val depth = depth()
+        // Only the round one is shaded as a ball.
+        private val depth = if (window == null) depth() else FloatArray(ACROSS * ACROSS) { 1f - MoonPhase.NIGHT }
         private var shader: Shader? = null
         private var madeAt = 0f
 
@@ -55,10 +60,11 @@ internal object LunarScene : Scene() {
                     ?: shadow(edge).also { shader = it; madeAt = edge }
             canvas.save()
             canvas.translate(CENTER, MOON_Y)
-            canvas.drawCircle(0f, 0f, MOON + .4f, pen.shade(made))
+            if (shaded == null) canvas.drawCircle(0f, 0f, MOON + .4f, pen.shade(made))
+            else canvas.drawPath(shaded, pen.shade(made))
+            if (outline == null) canvas.drawCircle(0f, 0f, MOON - .3f, pen.stroke(rim, .6f))
+            else canvas.drawPath(outline, pen.stroke(rim, .6f))
             canvas.restore()
-
-            canvas.drawCircle(CENTER, MOON_Y, MOON - .3f, pen.stroke(rim, .6f))
             if (!now.isMessage) pen.pausedMark(CENTER, MOON_Y, 21f, shown = 1f - now.flow)
         }
 
@@ -96,9 +102,15 @@ internal object LunarScene : Scene() {
     }
 
     /** The whole moon in the light. */
-    private fun moon(song: SceneSong, pen: ScenePen): Bitmap =
+    private fun moon(song: SceneSong, pen: ScenePen, window: CoverWindow?): Bitmap =
             pen.paint(song.scale, 2f * MOON, 2f * MOON) {
                 val cover = song.cover ?: SceneCover(surface(song, pen))
+                if (window != null) {
+                    canvas.translate(MOON, MOON)
+                    val box = window.box
+                    canvas.drawPath(window.path(), shade(cover.shader(box.left, box.top, box.width(), box.height())))
+                    return@paint
+                }
                 canvas.drawCircle(MOON, MOON, MOON, shade(cover.shader(0f, 0f, 2f * MOON, 2f * MOON)))
                 val ball = dots(1f, 2f * MOON, 2f * MOON) { x, y ->
                     val round = roundness(x / MOON - 1f, y / MOON - 1f)

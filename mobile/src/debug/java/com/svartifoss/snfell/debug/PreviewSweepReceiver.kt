@@ -14,6 +14,7 @@ import android.view.View
 import androidx.preference.ListPreference
 import androidx.preference.PreferenceManager
 import com.svartifoss.snfell.R
+import com.svartifoss.snfell.common.CoverCut
 import com.svartifoss.snfell.common.AccentFloorStyle
 import com.svartifoss.snfell.common.AppearanceNumericRanges
 import com.svartifoss.snfell.common.AppearanceContext
@@ -435,10 +436,11 @@ internal object PreviewSweep {
             val fonts = app.resources.getStringArray(R.array.wear_font_values)
             prefixed(MiscPreferences.WEAR_TITLE_FONT.key, "follow", fonts)
             prefixed(MiscPreferences.WEAR_ARTIST_FONT.key, "follow", fonts)
-            prefixed(MiscPreferences.WEAR_QUEUE_COVER_SHAPE.key, QueueAppearance.FOLLOW,
-                    (app.resources.getStringArray(R.array.wear_cover_shape_values).toList() +
-                            app.resources.getStringArray(R.array.wear_cover_shape_extra_values))
-                            .distinct().toTypedArray())
+            val shapes = (app.resources.getStringArray(R.array.wear_cover_shape_values).toList() +
+                    app.resources.getStringArray(R.array.wear_cover_shape_extra_values))
+                    .distinct().toTypedArray()
+            prefixed(MiscPreferences.WEAR_QUEUE_COVER_SHAPE.key, QueueAppearance.FOLLOW, shapes)
+            prefixed(MiscPreferences.WEAR_COVER_SHAPE.key, CoverCut.AS_DESIGNED, shapes)
             prefixed(MiscPreferences.WEAR_TITLE_COLOR_MODE.key, MiscPreferences.TITLE_COLOR_FACE_DEFAULT,
                     app.resources.getStringArray(R.array.wear_component_color_treatment_values))
             listOf(MiscPreferences.WEAR_TITLE_COLOR_MODIFIER, MiscPreferences.WEAR_ARTIST_COLOR_MODIFIER,

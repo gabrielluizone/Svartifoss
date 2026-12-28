@@ -1,5 +1,7 @@
 package com.svartifoss.snfell.common.scene
 
+import android.graphics.Paint
+import android.graphics.RectF
 import android.graphics.Bitmap
 import android.graphics.Path
 import android.graphics.RadialGradient
@@ -51,7 +53,8 @@ internal object AcousticScene : Scene() {
     override fun prepare(song: SceneSong, pen: ScenePen): Prepared = Acoustic(song, pen)
 
     private class Acoustic(song: SceneSong, pen: ScenePen) : Prepared() {
-        private val guitar = guitar(song, pen)
+        private val window = song.coverShape?.let { CoverWindow(it, CENTER, CENTER, MOUTH) }
+        private val guitar = guitar(song, pen, window)
         private val lit = SceneCover(pen.paint(song.scale) { rosette(this, song.colors, lit = true) })
                 .shader(0f, 0f, SceneMath.SIZE, SceneMath.SIZE)
         private val slice = Path()
@@ -63,6 +66,7 @@ internal object AcousticScene : Scene() {
 
         override fun draw(pen: ScenePen, now: SceneMoment) {
             pen.picture(guitar)
+            window?.night(pen.canvas, now.moonHeard)
             val steps = if (now.isMessage) 0 else stepsAt(now.heard)
             if (steps > 0) {
                 if (steps != sliced) cut(steps)
@@ -142,11 +146,15 @@ internal object AcousticScene : Scene() {
     private fun up(radius: Float, turn: Float) = CENTER - radius * cos(turn)
 
     /** The cover in the dark of the mouth, and the rosette before anything of it is lit. */
-    private fun guitar(song: SceneSong, pen: ScenePen): Bitmap = pen.paint(song.scale) {
+    private fun guitar(song: SceneSong, pen: ScenePen, window: CoverWindow?): Bitmap = pen.paint(song.scale) {
         val inside = song.cover ?: SceneCover(wood(song, pen))
-        canvas.drawCircle(CENTER, CENTER, MOUTH, shade(inside.shader(CENTER - MOUTH, CENTER - MOUTH, 2f * MOUTH, 2f * MOUTH)))
+        val outline = window?.path()
+        fun mouth(paint: Paint) =
+                if (outline == null) canvas.drawCircle(CENTER, CENTER, MOUTH, paint) else canvas.drawPath(outline, paint)
+        val box = window?.box ?: RectF(CENTER - MOUTH, CENTER - MOUTH, CENTER + MOUTH, CENTER + MOUTH)
+        mouth(shade(inside.shader(box.left, box.top, box.width(), box.height())))
         val dark = song.cover?.let { darkFor(it, song.colors) } ?: DARK
-        canvas.drawCircle(CENTER, CENTER, MOUTH, shade(RadialGradient(CENTER, CENTER, MOUTH + 1f,
+        mouth(shade(RadialGradient(CENTER, CENTER, MOUTH + 1f,
                 intArrayOf(faded(BLACK, if (dark > DARK) dark else .5f), faded(BLACK, max(.6f, dark)), faded(BLACK, .93f)),
                 floatArrayOf(.2f, .776f, 1f), Shader.TileMode.CLAMP)))
         val line = song.colors.m[80]

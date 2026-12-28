@@ -1,5 +1,6 @@
 package com.svartifoss.snfell.view.watchface
 
+import com.svartifoss.snfell.common.CoverCut
 import com.svartifoss.snfell.common.scene.SceneLine
 import com.svartifoss.snfell.common.scene.SceneFaces
 import com.svartifoss.snfell.common.FaceElements
@@ -193,6 +194,7 @@ internal object WatchSearchTargetResolver {
                 key == "wear_countdown_drain" && face != "countdown" ||
                 key == "wear_acoustic_strings" && face != "acoustic" ||
                 key == "wear_split_panel" && face != "split" ||
+                key == "wear_cover_shape" && !CoverCut.isOffered(face) ||
                 key == "wear_classic_icons_visible" && face !in PlayerEditorModel.PLAYER_CONTROLS_FACES ||
                 key == "wear_internal_progress_visible" && face !in PlayerEditorModel.INTERNAL_PROGRESS_FACES ||
                 key in setOf("screen_buttons_curve_style", "screen_buttons_shape") &&

@@ -1,5 +1,6 @@
 package com.svartifoss.snfell.common.scene
 
+import android.graphics.RectF
 import com.svartifoss.snfell.common.TextCase
 import android.graphics.LinearGradient
 import android.graphics.Paint
@@ -56,10 +57,19 @@ internal object TicketScene : Scene() {
         // A ticket that was not sold yet is grey.
         private val paper = song.colors.m[80]
         private val blank = song.colors.m[16]
+        /** With another cover shape the stub is paper, and the cover a window in it. */
+        private val window = song.coverShape?.let {
+            CoverWindow(it, RectF(TEAR + 5f, TOP + 9f, -LEFT - 5f, -TOP - 9f))
+        }
+        private val outline = window?.path()
         private val picture = (song.cover ?: SceneCover(pen.paint(1f, 24f, 24f) {
             canvas.drawRect(0f, 0f, 24f, 24f, shade(LinearGradient(0f, 0f, 24f, 24f,
                     song.colors.m[50], song.colors.m[25], Shader.TileMode.CLAMP)))
-        })).shader(TEAR, TOP, -LEFT - TEAR, HEIGHT, zoom = 1.1f)
+        })).let {
+            val box = window?.box
+            if (box == null) it.shader(TEAR, TOP, -LEFT - TEAR, HEIGHT, zoom = 1.1f)
+            else it.shader(box.left, box.top, box.width(), box.height())
+        }
 
         private val ink = song.colors.m[12]
         private val heading = song.type.title.lettering(TITLE, most = 1.15f)
@@ -84,7 +94,10 @@ internal object TicketScene : Scene() {
             canvas.translate(CENTER, MIDDLE_Y)
             canvas.rotate(TILT)
             canvas.drawPath(shape, pen.fill(if (now.isMessage) blank else paper))
-            if (!now.isMessage) canvas.drawPath(stub, pen.shade(picture))
+            if (!now.isMessage) {
+                canvas.drawPath(outline ?: stub, pen.shade(picture))
+                window?.night(canvas, now.moonHeard)
+            }
             var at = TOP + NOTCH + 2f
             while (at < -TOP - NOTCH - 2f) {
                 canvas.drawLine(TEAR, at, TEAR, at + 2.6f, pen.stroke(BLACK, 1.6f))

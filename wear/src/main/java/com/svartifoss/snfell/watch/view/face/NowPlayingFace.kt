@@ -1,5 +1,6 @@
 package com.svartifoss.snfell.watch.view.face
 
+import com.svartifoss.snfell.common.CoverShape
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
@@ -373,6 +374,11 @@ data class NowPlayingFaceState(
         /** Raw universal progress-ring style (solid/dashed/dots/hairline/comet). Interactive
          *  bezel and low-power visual rings consume the same choice; AOD has no duplicate picker. */
         val progressRingStyle: String = "solid",
+        /** The chosen cover shape where it cuts the picture behind the text, on a layout without a
+         *  window of its own. See [com.svartifoss.snfell.common.CoverCut]. */
+        val frameShape: CoverShape? = null,
+        /** The chosen cover shape where it cuts the window the layout shows the cover in. */
+        val windowShape: CoverShape? = null,
         /** True while the user has no mini buttons configured - faces with a default bottom
          *  button trio (queue/volume/overflow) may show it; configured mini buttons own that
          *  part of the screen otherwise. */

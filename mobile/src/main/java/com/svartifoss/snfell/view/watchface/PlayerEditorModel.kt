@@ -1,5 +1,6 @@
 package com.svartifoss.snfell.view.watchface
 
+import com.svartifoss.snfell.common.CoverCut
 import com.svartifoss.snfell.common.scene.SceneLine
 import androidx.annotation.StringRes
 import com.matejdro.wearutils.preferences.definition.PreferenceDefinition
@@ -79,6 +80,7 @@ internal enum class PlayerControl {
     RING_GRADIENT,
     ALWAYS_SHOW_TIME,
     CAROUSEL_SHAPE,
+    COVER_SHAPE,
     TITLE_CENTERED,
     TEXT_BLOCK_ALIGN,
     TEXT_BLOCK_POSITION,
@@ -269,8 +271,13 @@ internal object PlayerEditorModel {
                     PlayerSlot.IDENTITY,
                     PlayerControl.SCREEN_THEME),
 
-            // How this one face is composed. Each control belongs to a single face, so this card
-            // is absent everywhere else.
+            // How this one face is composed. Most controls belong to a single face; the cover
+            // shape is for every face without one of its own.
+            choice(
+                    MiscPreferences.WEAR_COVER_SHAPE,
+                    PlayerSlot.LAYOUT,
+                    PlayerControl.COVER_SHAPE,
+                    R.string.setting_wear_cover_shape_description),
             choice(
                     MiscPreferences.WEAR_CAROUSEL_CARD_SHAPE,
                     PlayerSlot.LAYOUT,
@@ -557,6 +564,7 @@ internal object PlayerEditorModel {
         PlayerControl.TEXT_BLOCK_ALIGN -> face in TEXT_BLOCK_ALIGN_FACES
         PlayerControl.TEXT_BLOCK_POSITION -> face in TEXT_BLOCK_POSITION_FACES
         PlayerControl.CAROUSEL_SHAPE -> face == "carousel"
+        PlayerControl.COVER_SHAPE -> CoverCut.isOffered(face)
         PlayerControl.NOTE_COVER_SHAPE, PlayerControl.NOTE_SHOW_COVER -> face == "note"
         PlayerControl.CHAT_COVER_SHAPE, PlayerControl.CHAT_SHOW_COVER -> face == "chat"
         PlayerControl.METADATA_COVER_SHAPE, PlayerControl.METADATA_SHOW_COVER -> face == "metadata"

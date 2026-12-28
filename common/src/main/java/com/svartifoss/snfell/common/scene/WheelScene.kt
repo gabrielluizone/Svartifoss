@@ -1,5 +1,6 @@
 package com.svartifoss.snfell.common.scene
 
+import android.graphics.Paint
 import android.graphics.Bitmap
 import android.graphics.LinearGradient
 import android.graphics.Path
@@ -45,7 +46,8 @@ internal object WheelScene : Scene() {
     override fun prepare(song: SceneSong, pen: ScenePen): Prepared = Wheel(song, pen)
 
     private class Wheel(song: SceneSong, pen: ScenePen) : Prepared() {
-        private val still = still(song, pen)
+        private val window = song.coverShape?.let { CoverWindow(it, CENTER, CENTER, HUB) }
+        private val still = still(song, pen, window)
         private val heard = SceneCover(pen.paint(song.scale) {
             pieces { canvas.drawPath(it, fill(mix(BLACK, song.colors.m[40], .92f))) }
         }).shader(0f, 0f, SIZE, SIZE)
@@ -56,6 +58,7 @@ internal object WheelScene : Scene() {
         override fun draw(pen: ScenePen, now: SceneMoment) {
             val canvas = pen.canvas
             pen.picture(still)
+            window?.night(canvas, now.moonHeard)
             val turn = if (now.isMessage) 0f else now.heard * 4f * QUARTER
             if (turn > 0f) {
                 canvas.drawArc(whole, -90f, turn * DEGREES, true, pen.shade(heard))
@@ -80,19 +83,27 @@ internal object WheelScene : Scene() {
     }
 
     /** Everything that does not move: the ring before any of it was heard, and the cover inside it. */
-    private fun still(song: SceneSong, pen: ScenePen): Bitmap = pen.paint(song.scale) {
+    private fun still(song: SceneSong, pen: ScenePen, window: CoverWindow?): Bitmap = pen.paint(song.scale) {
         pieces { canvas.drawPath(it, fill(mix(BLACK, song.colors.m[20], .78f))) }
         val top = CENTER - HUB
         val bottom = CENTER + HUB
-        val cover = song.cover?.shader(top, top, 2f * HUB, 2f * HUB)
+        val box = window?.box ?: RectF(top, top, bottom, bottom)
+        val cover = song.cover?.shader(box.left, box.top, box.width(), box.height())
                 ?: LinearGradient(0f, top - 1f, 0f, bottom + 1f, song.colors.m[30], song.colors.m[9], Shader.TileMode.CLAMP)
-        canvas.drawCircle(CENTER, CENTER, HUB, shade(cover))
+        val outline = window?.path()
+        val wider = window?.path(.3f)
+        fun hub(paint: Paint, over: Boolean = true) {
+            val path = if (over) wider else outline
+            if (path == null) canvas.drawCircle(CENTER, CENTER, if (over) HUB + .3f else HUB, paint)
+            else canvas.drawPath(path, paint)
+        }
+        hub(shade(cover), over = false)
         // Dark at both ends, where the text is. A hair wider, so that none of the cover shows round it.
-        canvas.drawCircle(CENTER, CENTER, HUB + .3f, shade(LinearGradient(0f, CENTER - 6f, 0f, bottom,
+        hub(shade(LinearGradient(0f, CENTER - 6f, 0f, bottom,
                 intArrayOf(faded(BLACK, 0f), faded(BLACK, .66f), faded(BLACK, .92f)), floatArrayOf(0f, .45f, 1f),
                 Shader.TileMode.CLAMP)))
         val clock = song.cover?.let { veil(it.lightest(.36f, .07f, .64f, .15f), CLOCK_DARK) } ?: CLOCK_DARK
-        canvas.drawCircle(CENTER, CENTER, HUB + .3f, shade(LinearGradient(0f, top, 0f, top + 38f,
+        hub(shade(LinearGradient(0f, top, 0f, top + 38f,
                 intArrayOf(faded(BLACK, max(.6f, clock)), faded(BLACK, clock), faded(BLACK, 0f)),
                 floatArrayOf(0f, .55f, 1f), Shader.TileMode.CLAMP)))
     }

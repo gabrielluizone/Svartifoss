@@ -225,6 +225,7 @@ object FaceScopedPreferences {
             "wear_chat_show_cover",
             "wear_metadata_cover_shape",
             "wear_metadata_show_cover",
+            "wear_cover_shape",
             "wear_internal_progress_visible",
             "wear_accent_floor_color_mode",
             "wear_accent_floor_custom_color",

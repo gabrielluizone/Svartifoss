@@ -229,6 +229,18 @@
             android:summary="@string/setting_wear_acoustic_strings_description"
             android:layout="@layout/pref_switch_item" />
 
+        <!-- The cover shape of a layout without a shape setting of its own, see CoverCut. "As
+             designed" is put on top of the shared shape list at run time. -->
+        <ListPreference
+            android:defaultValue="follow"
+            android:key="wear_cover_shape"
+            android:icon="@drawable/ic_album"
+            android:title="@string/setting_wear_queue_cover_shape"
+            android:summary="%s"
+            android:entries="@array/wear_cover_shape_entries"
+            android:entryValues="@array/wear_cover_shape_values"
+            android:layout="@layout/pref_item" />
+
         <!-- Split paints its own lower panel. Keep this layout-specific control beside the face
              picker; it is hidden for every renderer that cannot consume it. -->
         <ListPreference
