@@ -1,5 +1,6 @@
 package com.svartifoss.snfell.view.watchface
 
+import com.svartifoss.snfell.common.scene.SceneLine
 import com.svartifoss.snfell.common.FaceElements
 import com.svartifoss.snfell.common.FaceScopedPreferences
 import com.svartifoss.snfell.common.MiscPreferences
@@ -73,14 +74,15 @@ class PlayerEditorModelTest {
     fun `only the documented keys escape face scoping`() {
         // Scoping the face selector by face would be circular; everything else on an appearance
         // page must be per-face or it silently repaints every face at once. The one other
-        // exception is the ring's weight, kept out of the public theme contract on purpose - see
-        // MiscPreferences.WEAR_PROGRESS_WEIGHT.
+        // exceptions are the ring's weight and what the time counts, kept out of the public theme
+        // contract on purpose - see MiscPreferences.WEAR_PROGRESS_WEIGHT and WEAR_TRACK_TIME_COUNT.
         val unscoped = PlayerEditorModel.keys
                 .filter { PlayerEditorModel.specFor(it)?.persisted == true }
                 .filterNot(FaceScopedPreferences::isScoped)
 
         assertEquals(
-                setOf(MiscPreferences.WEAR_SCREEN_FACE.key, MiscPreferences.WEAR_PROGRESS_WEIGHT.key),
+                setOf(MiscPreferences.WEAR_SCREEN_FACE.key, MiscPreferences.WEAR_PROGRESS_WEIGHT.key,
+                        MiscPreferences.WEAR_TRACK_TIME_COUNT.key),
                 unscoped.toSet())
     }
 
@@ -625,10 +627,12 @@ class PlayerEditorModelTest {
                     PlayerEditorModel.appliesToFace(PlayerControl.SOURCE_ICON, face))
             assertEquals(
                     "track time on $face",
-                    FaceElements.drawsTrackTime(face),
+                    FaceElements.drawsTrackTime(face) && !FaceElements.isFixed(face, SceneLine.Part.TIME),
                     PlayerEditorModel.appliesToFace(PlayerControl.TRACK_TIME_MODE, face))
         }
         assertFalse(PlayerEditorModel.appliesToFace(PlayerControl.SOURCE_ICON, "note"))
         assertFalse(PlayerEditorModel.appliesToFace(PlayerControl.TRACK_TIME_MODE, "carousel"))
+        assertTrue(PlayerEditorModel.appliesToFace(PlayerControl.TRACK_TIME_COUNT, "countdown"))
+        assertFalse(PlayerEditorModel.appliesToFace(PlayerControl.TRACK_TIME_COUNT, "classic"))
     }
 }

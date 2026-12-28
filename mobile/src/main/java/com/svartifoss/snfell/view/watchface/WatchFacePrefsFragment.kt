@@ -593,6 +593,7 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
             "wear_transport_style",
             "wear_title_text_mode",
             "wear_track_time_mode",
+            "wear_track_time_count",
             "wear_aod_style",
             "wear_aod_art_treatment",
             "wear_aod_color_mode",

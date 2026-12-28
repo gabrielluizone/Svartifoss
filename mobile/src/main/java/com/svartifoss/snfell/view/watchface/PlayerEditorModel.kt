@@ -1,5 +1,6 @@
 package com.svartifoss.snfell.view.watchface
 
+import com.svartifoss.snfell.common.scene.SceneLine
 import androidx.annotation.StringRes
 import com.matejdro.wearutils.preferences.definition.PreferenceDefinition
 import com.svartifoss.snfell.R
@@ -91,6 +92,7 @@ internal enum class PlayerControl {
     EXPRESSIVE_SEEK,
     SEEK_MARKER,
     TRACK_TIME_MODE,
+    TRACK_TIME_COUNT,
     METADATA_GROUPS,
     KEEP_SCREEN_ON,
     RESET_FACE
@@ -382,6 +384,11 @@ internal object PlayerEditorModel {
                     MiscPreferences.WEAR_TRACK_TIME_MODE,
                     PlayerSlot.PROGRESS,
                     PlayerControl.TRACK_TIME_MODE),
+            choice(
+                    MiscPreferences.WEAR_TRACK_TIME_COUNT,
+                    PlayerSlot.PROGRESS,
+                    PlayerControl.TRACK_TIME_COUNT,
+                    R.string.setting_wear_track_time_count_description),
 
             PlayerSettingSpec(
                     MiscPreferences.WEAR_CENTER_TOUCH_SIZE.key,
@@ -539,7 +546,11 @@ internal object PlayerEditorModel {
         // Two elements a handful of faces have no place for - see FaceElements. Offered there they
         // moved nothing, which a theme author cannot tell from a broken setting.
         PlayerControl.SOURCE_ICON -> FaceElements.drawsSourceIcon(face)
-        PlayerControl.TRACK_TIME_MODE -> FaceElements.drawsTrackTime(face)
+        // The digits of a layout that is made of its time are always there.
+        PlayerControl.TRACK_TIME_MODE ->
+            FaceElements.drawsTrackTime(face) && !FaceElements.isFixed(face, SceneLine.Part.TIME)
+        // Only the drawn layouts write one time, which can count up or down.
+        PlayerControl.TRACK_TIME_COUNT -> SceneFaces.of(face) != null && FaceElements.drawsTrackTime(face)
         else -> true
     }
 

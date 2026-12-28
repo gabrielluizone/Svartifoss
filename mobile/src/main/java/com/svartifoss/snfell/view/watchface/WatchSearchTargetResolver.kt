@@ -1,5 +1,7 @@
 package com.svartifoss.snfell.view.watchface
 
+import com.svartifoss.snfell.common.scene.SceneLine
+import com.svartifoss.snfell.common.scene.SceneFaces
 import com.svartifoss.snfell.common.FaceElements
 import com.svartifoss.snfell.common.AlbumArtSource
 
@@ -140,6 +142,11 @@ internal object WatchSearchTargetResolver {
         }
         // Before the switch check below: on a face with no mark at all the switch is not offered
         // either, so pointing at it would point at nothing - see FaceElements.
+        if (key == "wear_track_time_mode" && FaceElements.isFixed(face, SceneLine.Part.TIME) ||
+                key == "wear_track_time_count" &&
+                (SceneFaces.of(face) == null || !FaceElements.drawsTrackTime(face))) {
+            return redirect(WatchFacePrefsFragment.SECTION_STYLE, "wear_screen_face")
+        }
         if (key in sourceIconRows && !FaceElements.drawsSourceIcon(face) ||
                 isTrackTimeRow(key) && !FaceElements.drawsTrackTime(face) ||
                 key.startsWith("wear_clock_") && !FaceElements.writesClock(face) ||

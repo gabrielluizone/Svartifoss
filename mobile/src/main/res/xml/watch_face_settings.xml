@@ -354,6 +354,16 @@
             android:entryValues="@array/wear_track_time_mode_values"
             android:layout="@layout/pref_item" />
 
+        <ListPreference
+            android:key="wear_track_time_count"
+            android:icon="@drawable/ic_history"
+            android:defaultValue="design"
+            android:title="@string/setting_wear_track_time_count"
+            android:summary="%s"
+            android:entries="@array/wear_track_time_count_entries"
+            android:entryValues="@array/wear_track_time_count_values"
+            android:layout="@layout/pref_item" />
+
         <com.matejdro.wearutils.preferences.compat.SwitchPreferenceEx
             android:defaultValue="false"
             android:key="always_show_time"

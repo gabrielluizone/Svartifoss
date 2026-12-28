@@ -26,6 +26,8 @@ class AppearancePreferenceScopingTest {
         val DELIBERATELY_GLOBAL = setOf(
                 // The face selector - scoping it by face would be circular.
                 "wear_screen_face",
+                // How a person reads a time, the same on every layout that writes one.
+                "wear_track_time_count",
                 // Drives a phone-side binding (whether notification media actions are mirrored),
                 // which has no per-face notion.
                 "wear_quick_panel_source",
