@@ -182,6 +182,7 @@ const BOOLEAN_SETTINGS = [
   "wear_show_source_icon",
   "wear_show_track_artist",
   "wear_countdown_drain",
+  "wear_acoustic_strings",
   "wear_show_track_title",
   "wear_show_up_next_pill",
   "wear_title_adaptive_contrast",
@@ -257,7 +258,7 @@ export const SETTING_KEYS = Object.freeze(Object.keys(SETTING_TYPES).sort());
 
 // Queued profiles must match a complete released vocabulary before defaults are added.
 const KEYS_444 = SETTING_KEYS.filter((key) =>
-  !["wear_countdown_drain"].includes(key));
+  !["wear_countdown_drain", "wear_acoustic_strings"].includes(key));
 
 export function has444Settings(face, sortedKeys) {
   return ALLOWED_BASE_FACES.includes(face) &&

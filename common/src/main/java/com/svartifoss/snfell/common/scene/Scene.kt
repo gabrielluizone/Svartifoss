@@ -115,6 +115,7 @@ class SceneMoment {
 
     /** Whether the time counts up, where somebody chose. Each drawing has its own way otherwise. */
     var countsUp: Boolean? = null
+    var acousticStrings = true
     var countdownDrain = true
     /** The song after this one, where it is known. */
     var next: SceneCover? = null

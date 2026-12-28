@@ -201,6 +201,14 @@
             android:summary="@string/setting_wear_countdown_drain_description"
             android:layout="@layout/pref_switch_item" />
 
+        <com.matejdro.wearutils.preferences.compat.SwitchPreferenceEx
+            android:defaultValue="true"
+            android:key="wear_acoustic_strings"
+            android:icon="@drawable/ic_album"
+            android:title="@string/setting_wear_acoustic_strings"
+            android:summary="@string/setting_wear_acoustic_strings_description"
+            android:layout="@layout/pref_switch_item" />
+
         <!-- Split paints its own lower panel. Keep this layout-specific control beside the face
              picker; it is hidden for every renderer that cannot consume it. -->
         <ListPreference

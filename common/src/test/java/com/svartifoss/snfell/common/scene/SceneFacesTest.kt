@@ -250,6 +250,23 @@ class SceneFacesTest {
     // ------------------------------------------------------------ its frames
 
     @Test
+    fun `hiding Acoustic strings leaves the rosette running at its own speed`() {
+        val now = SceneMoment().apply {
+            playing = true
+            durationMs = 180_000L
+            progress = .5f
+        }
+        val ringing = AcousticScene.speed(now)
+        now.acousticStrings = false
+        val progress = AcousticScene.speed(now)
+        assertTrue(progress > 0f && progress < ringing)
+        now.decorated = false
+        assertEquals(progress, AcousticScene.speed(now), 0f)
+        now.playing = false
+        assertEquals(0f, AcousticScene.speed(now), 0f)
+    }
+
+    @Test
     fun `nothing asks for frames while the song is paused`() {
         SceneFaces.ALL.forEach { face ->
             moments().filterNot { it.playing }.forEach { now ->

@@ -228,7 +228,7 @@ class PlayerEditorModelTest {
 
     @Test
     fun `only the faces that own a layout control have a layout card`() {
-        val owners = setOf("carousel", "note", "chat", "metadata", "split")
+        val owners = setOf("carousel", "note", "chat", "metadata", "split", "countdown", "acoustic")
         ThemeAppearance.ALLOWED_BASE_FACES.forEach { face ->
             assertEquals(
                     "Layout card for $face",
@@ -307,6 +307,7 @@ class PlayerEditorModelTest {
                 PlayerControl.CAROUSEL_SHAPE to "carousel",
                 PlayerControl.NOTE_COVER_SHAPE to "note",
                 PlayerControl.COUNTDOWN_DRAIN to "countdown",
+                PlayerControl.ACOUSTIC_STRINGS to "acoustic",
                 PlayerControl.SPLIT_PANEL to "split",
                 PlayerControl.EXPRESSIVE_SEEK to "expressive"
         ).forEach { (control, owner) ->

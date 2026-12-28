@@ -65,6 +65,7 @@ internal object AcousticScene : Scene() {
                 if (pieces != sliced) cut(pieces)
                 pen.canvas.drawPath(slice, pen.shade(lit))
             }
+            if (!now.acousticStrings) return
             val ringing = if (now.isMessage || !now.decorated) 0f else now.flow
             for (index in STRINGS.indices) string(pen, now, index, ringing)
         }
@@ -194,14 +195,14 @@ internal object AcousticScene : Scene() {
     /** The strings, and without them the rosette, one piece at a time. */
     override fun speed(now: SceneMoment): Float = when {
         !now.playing -> 0f
-        now.decorated -> 80f
+        now.acousticStrings && now.decorated -> 80f
         now.progress == null || now.durationMs <= 0L -> 0f
         else -> AROUND * OUTSIDE * 1000f / now.durationMs
     }
 
     override fun drawAlwaysOn(pen: ScenePen, now: SceneMoment) {
         val canvas = pen.canvas
-        for (string in STRINGS) {
+        if (now.acousticStrings) for (string in STRINGS) {
             val half = SceneMath.halfWidth(string.y, 24f)
             canvas.drawLine(CENTER - half, string.y, CENTER + half, string.y,
                     pen.stroke(now.ink(.4f), .4f + string.width * .48f))

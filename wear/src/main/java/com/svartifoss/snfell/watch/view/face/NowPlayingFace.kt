@@ -229,6 +229,7 @@ data class NowPlayingFaceState(
         val showTrackTime: Boolean = false,
         /** Whether the time of a drawn layout counts up, or null for the way it was drawn. */
         val timeCountsUp: Boolean? = null,
+        val acousticStrings: Boolean = true,
         val countdownDrain: Boolean = true,
         /**
          * A stream with no length. The track-time line then reads [liveLabel] instead of
