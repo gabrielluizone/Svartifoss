@@ -5,7 +5,6 @@ import com.svartifoss.snfell.common.ScreenQuadrant
 import com.svartifoss.snfell.common.TitleTextMode
 import com.svartifoss.snfell.common.TransportMorph
 import com.svartifoss.snfell.common.WatchTextSize
-import com.svartifoss.snfell.common.glass.GlassShape
 
 /**
  * One layout, drawn by the same code on the watch and in the phone's preview.
@@ -43,9 +42,6 @@ abstract class Scene {
 
     /** The playback buttons, for a scene that has some. They lie over everything else. */
     open val buttons: SceneButtons? get() = null
-
-    /** A part of the drawing that is a play button, besides the middle of the screen. */
-    open fun playArea(now: SceneMoment): GlassShape? = null
 
     /**
      * What the player says in the place of a song, such as "Nothing playing", for a scene that draws

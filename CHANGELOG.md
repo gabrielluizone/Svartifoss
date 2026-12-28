@@ -95,6 +95,7 @@
 
 ### Fixed
 
+- Bento keeps the playback tile on the right. Tapping it now runs your right-side action, which skips to the next track by default.
 - The note on the Text page sits evenly in its card, including when the layout keeps track time visible.
 - **The preview draws the playback buttons of Expressive and Material as the watch does.** Expressive's were too pale, and Material's side buttons sat too close to the middle.
 - **The preview shows Artist's own always-on screen.** The phone drew the classic one instead of the one on the watch.

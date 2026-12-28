@@ -3,7 +3,6 @@ package com.svartifoss.snfell.common.scene
 import android.graphics.LinearGradient
 import android.graphics.Shader
 import com.svartifoss.snfell.common.TrackTimeFormat
-import com.svartifoss.snfell.common.glass.GlassShape
 import com.svartifoss.snfell.common.scene.SceneColors.Companion.faded
 import com.svartifoss.snfell.common.scene.SceneColors.Companion.mix
 import com.svartifoss.snfell.common.scene.SceneMath.CENTER
@@ -14,7 +13,7 @@ import com.svartifoss.snfell.common.scene.ScenePen.Companion.WHITE
 
 /**
  * Everything at a glance, each on a tile of its own: the cover, the clock, the play button and the
- * song. The play button is also the progress, and takes the place of the clock where that is off.
+ * song. The playback tile also shows progress. Taps belong to the ordinary side and centre zones.
  */
 internal object BentoScene : Scene() {
     private const val CORNER = 5f
@@ -52,7 +51,7 @@ internal object BentoScene : Scene() {
             if (now.clock != null) {
                 canvas.drawRoundRect(RIGHT, OUTSIDE, SIZE - OUTSIDE, CLOCK_BOTTOM, CORNER, CORNER, pen.fill(TILE))
             }
-            val top = top(now)
+            val top = playTop(now)
             canvas.drawRoundRect(RIGHT, top, SIZE - OUTSIDE, PLAY_BOTTOM, CORNER, CORNER, pen.fill(ahead))
             mark(pen, now, markAhead)
             if (now.isMessage) return
@@ -66,14 +65,12 @@ internal object BentoScene : Scene() {
         private fun mark(pen: ScenePen, now: SceneMoment, color: Int) {
             val marks = now.marks ?: return
             // The glass leaves less of the tile the higher it reaches.
-            val middle = (maxOf(top(now), 18f) + PLAY_BOTTOM) / 2f
+            val middle = (maxOf(playTop(now), 18f) + PLAY_BOTTOM) / 2f
             pen.marks(marks, MARK_X, middle, MARK, now.flow, color)
         }
     }
 
-    private fun top(now: SceneMoment): Float = if (now.clock != null) PLAY_TOP else OUTSIDE
-
-    override fun playArea(now: SceneMoment) = GlassShape(RIGHT, maxOf(top(now), 0f), SIZE, PLAY_BOTTOM, CORNER)
+    internal fun playTop(now: SceneMoment): Float = if (now.clock != null) PLAY_TOP else OUTSIDE
 
     override fun lines(now: SceneMoment): List<SceneLine> = listOf(
             SceneLine(SceneLine.Part.CLOCK, x = 163.5f, y = 59f, size = 24f, color = WHITE, width = 65f, top = 35f),

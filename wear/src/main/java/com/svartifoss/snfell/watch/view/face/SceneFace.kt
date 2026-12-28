@@ -13,11 +13,9 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.absoluteOffset
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.Stable
@@ -132,31 +130,12 @@ internal fun ScenePlayerFace(key: String, state: NowPlayingFaceState, listener: 
                 SceneText(face, state, clock, screen)
                 if (face.scene.drawsOver) SceneOver(face, state, clock, frames)
                 CenterGestureRegion(listener, touchScale = state.centerTouchScale, size = screen * .5f)
-                ScenePlayArea(face, state, listener, clock, screen)
             }
         }
         if (buttons != null) SceneControls(key, buttons, screen, state, listener)
     }
 }
 
-/** The part of a drawing that looks like a play button and so has to be one. */
-@Composable
-private fun ScenePlayArea(
-        face: SceneFace, state: NowPlayingFaceState, listener: NowPlayingFaceListener, clock: String?, screen: Dp
-) {
-    val now = remember { SceneMoment() }
-    now.take(face, state, rememberSceneColors(state))
-    now.clock = clock
-    val area = face.scene.playArea(now) ?: return
-    val scale = screen.value / SceneMath.SIZE
-    FaceTapTarget(
-            width = (area.width * scale).dp, height = (area.height * scale).dp,
-            shape = RoundedCornerShape((area.topLeft * scale).dp),
-            modifier = Modifier.absoluteOffset((area.left * scale).dp, (area.top * scale).dp),
-            background = Color.Transparent,
-            label = stringResource(if (state.playing) R.string.action_name_pause else R.string.action_name_play),
-            onClick = listener::onPlayButtonTap) {}
-}
 
 /**
  * Letters on a canvas say nothing to a screen reader, so all of it is described as one thing. It is
