@@ -318,10 +318,13 @@ class ActiveMediaSessionProvider @Inject constructor(private val context: Contex
                     ?: metadata?.getBitmap(MediaMetadata.METADATA_KEY_ART)
                     ?: metadata?.getBitmap(MediaMetadata.METADATA_KEY_DISPLAY_ICON)
 
-    fun artworkFor(controller: MediaController?, metadata: MediaMetadata?): Bitmap? =
-            embeddedArt(metadata) ?: if (controller != null && metadata != null) {
-                NotificationArtwork.coverFor(controller, metadata, isOnlySessionOfPackage(controller.packageName))
-            } else null
+    fun artworkFor(controller: MediaController?, metadata: MediaMetadata?): Bitmap? {
+        val art = embeddedArt(metadata) ?: if (controller != null && metadata != null) {
+            NotificationArtwork.coverFor(controller, metadata, isOnlySessionOfPackage(controller.packageName))
+        } else null
+        val video = VideoThumbnail.isVideo(controller?.packageName, metadata?.getLong(ContentKind.TYPE_KEY) ?: 0L)
+        return art?.let { VideoThumbnail.unbox(it, video) }
+    }
 
     private val artworkChanged: (String?) -> Unit = { pkg ->
         val controller = value?.data

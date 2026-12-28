@@ -2440,6 +2440,7 @@ class MusicService : LifecycleService(), MessageClient.OnMessageReceivedListener
         previousSourceIconBytes = sourceIconBytes
         previousBackdropArtBytes = backdropArt
         transmitToWear(musicState, previousAlbumArt, sourceIconBytes, backdropArt, actionIcons,
+                VideoThumbnail.isVideo(mediaController?.packageName, meta?.getLong(ContentKind.TYPE_KEY) ?: 0L),
                 "why: $why | via: $trigger | session: ${mediaController.logLabel()}")
 
         // Keep the watch's queue data (QueueActivity + the quick panel's "Up Next" preview)
@@ -2570,7 +2571,11 @@ class MusicService : LifecycleService(), MessageClient.OnMessageReceivedListener
 
                 val encoded = coroutineScope {
                     neighbours.map { (_, _, description) ->
-                        async { encodeAdjacentCover(description) }
+                        async {
+                            val video = VideoThumbnail.isVideo(controller.packageName,
+                                    description.extras?.getLong(ContentKind.TYPE_KEY) ?: 0L)
+                            encodeAdjacentCover(description, video)
+                        }
                     }.map { it.await() }
                 }
                 val covers = encoded.map { it?.bytes }
@@ -2625,7 +2630,7 @@ class MusicService : LifecycleService(), MessageClient.OnMessageReceivedListener
     /** One neighbour's cover, resolved and encoded exactly as the playing track's is, or null when
      *  nothing could be resolved for it in time. */
     private suspend fun encodeAdjacentCover(
-            description: android.media.MediaDescription
+            description: android.media.MediaDescription, video: Boolean
     ): WatchCover? {
         val targetPx = watchInfoProvider.value?.watchInfo?.displayWidth
                 ?.takeIf { it > 0 }
@@ -2638,7 +2643,7 @@ class MusicService : LifecycleService(), MessageClient.OnMessageReceivedListener
                     targetPx = targetPx)
         } ?: return null
         return withContext(Dispatchers.Default) {
-            encodeArtworkForWatch(cover, description.title?.toString())
+            encodeArtworkForWatch(cover, description.title?.toString(), video)
         }
     }
 
@@ -2910,8 +2915,8 @@ class MusicService : LifecycleService(), MessageClient.OnMessageReceivedListener
      * no encode here, no transfer, and on the watch the very bitmap already on screen. Null (or
      * blank) for a picture that belongs to no track, which is then always encoded.
      */
-    private fun encodeArtworkForWatch(source: Bitmap, title: String?): WatchCover? = try {
-        var albumArt = source
+    private fun encodeArtworkForWatch(source: Bitmap, title: String?, video: Boolean): WatchCover? = try {
+        var albumArt = VideoThumbnail.unbox(source, video)
         val watchInfo = watchInfoProvider.value?.watchInfo
         if (watchInfo != null) {
             // Square styles show the cover uncropped, letterboxed inside a square inset - the
@@ -2981,6 +2986,7 @@ class MusicService : LifecycleService(), MessageClient.OnMessageReceivedListener
             sourceIconBytes: ByteArray?,
             backdropArtBytes: ByteArray?,
             actionIcons: Map<String, ByteArray>,
+            video: Boolean,
             reason: String
     ) {
         val mySequence = ++transmitSequence
@@ -3037,7 +3043,7 @@ class MusicService : LifecycleService(), MessageClient.OnMessageReceivedListener
                 originalAlbumArt == null -> null
                 !artChanged -> lastSerializedArt
                 else -> withContext(Dispatchers.Default) {
-                    encodeArtworkForWatch(originalAlbumArt, versionedState.title)
+                    encodeArtworkForWatch(originalAlbumArt, versionedState.title, video)
                 }.also { encodedNow = it }?.bytes
             }
 

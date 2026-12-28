@@ -87,7 +87,7 @@ enum class ContentKind(val jump: TrackButtonJump?) {
         private const val TYPE_NEWS = 5L
 
         /** A video, a trailer, a film and an episode of a series. */
-        private val VIDEO_TYPES = 6L..9L
+        internal val VIDEO_TYPES = 6L..9L
 
         /**
          * An address that says what it is: `spotify:episode:…`, `…/podcast/…`, or a file in the

@@ -99,6 +99,7 @@
 
 ### Fixed
 
+- Watch covers and previews now detect black padding along the edges of video thumbnails without cropping dark album artwork.
 - **Cancelling a seek from the edge no longer flashes the ring.** Sliding to the center and lifting drew the default progress ring for an instant before the player came back.
 - Bento keeps the playback tile on the right. Tapping it now runs your right-side action, which skips to the next track by default.
 - The note on the Text page sits evenly in its card, including when the layout keeps track time visible.
