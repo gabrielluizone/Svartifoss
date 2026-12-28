@@ -1,6 +1,7 @@
 package com.svartifoss.snfell.view.watchface
 
 import com.svartifoss.snfell.common.CoverPixels
+import com.svartifoss.snfell.common.CoverTreatment
 import com.svartifoss.snfell.common.panel.PanelColors
 import com.svartifoss.snfell.common.panel.PanelSkin
 import com.svartifoss.snfell.common.panel.PanelSkins
@@ -636,6 +637,7 @@ class WatchPreviewView @JvmOverloads constructor(
     private var countdownDrain = true
     private var artStyle = "cover"
     private var artFilter = "none"
+    private var coverTreatment = CoverTreatment()
     private var accentFloor = AccentFloorStyle.DEFAULT
     /**
      * The resolved background stack - see [BackgroundLayerStack].
@@ -1731,6 +1733,8 @@ class WatchPreviewView @JvmOverloads constructor(
         splitPanel = SplitPanelStyle.fromPref(
                 readString("wear_split_panel", SplitPanelStyle.DEFAULT.preferenceValue))
         albumBlurRadius = readInt("album_art_blur_radius", 35).coerceIn(5, 120)
+        coverTreatment = CoverTreatment.resolve(
+                PlayerBackgroundStyle.fromPreference(artStyle), artFilter, albumBlurRadius.toFloat())
         dimArt = readBoolean("dim_album_art", true)
         dimStrength = readInt("album_art_dim_strength", 80).coerceIn(0, SHADING_MAX_PERCENT)
         playerShadingStyle = PlayerShadingStyle.fromPreference(
@@ -1798,7 +1802,7 @@ class WatchPreviewView @JvmOverloads constructor(
         // it) shows up here the way every other appearance preference does.
         titleTypographySpec = WatchTypography.TextSpec(
                 weight = WatchTypography.normalizeWeight(readInt("wear_title_font_weight", 400)),
-                italic = readBoolean("wear_title_font_italic", false),
+                italic = face == "aurora" || readBoolean("wear_title_font_italic", false),
                 scale = WatchTypography.normalizeScale(readInt("wear_title_font_scale", 100)),
                 alpha = WatchTypography.normalizeOpacity(readInt("wear_title_font_opacity", 100)),
                 trackingEm = WatchTypography.normalizeTracking(readInt("wear_title_font_tracking", 0)),
@@ -2212,6 +2216,12 @@ class WatchPreviewView @JvmOverloads constructor(
     }
 
     private fun rebuildLiveArt() {
+        faceArt = null
+        faceArtSource = null
+        panelBlurSource = null
+        panelBlur = null
+        pixelArt = null
+        pixelSource = null
         recycleOwned(liveArt)
         recycleOwned(liveArtBlurred)
         // The frosted copy is derived from liveArt, so it dies with it.
@@ -2341,12 +2351,18 @@ class WatchPreviewView @JvmOverloads constructor(
 
     /** Gallery cards and moderation previews remain deterministic. A detail page may opt in to
      * the current cover only; its other media fields still use the bundled sample below. */
+    private var faceArtSource: Bitmap? = null
+    private var faceArtTreatment: CoverTreatment? = null
+    private var faceArt: Bitmap? = null
     private var pixelSource: Bitmap? = null
     private var pixelArt: Bitmap? = null
 
+    private fun rawArt(): Bitmap? =
+            if (usesSyntheticGalleryMedia()) sampleArt else liveArt ?: sampleArt
+
     /** The cover, already in points under the 8-bit filter, which no paint could do at the draw. */
     private fun displayedArt(): Bitmap? {
-        val art = (if (usesSyntheticGalleryMedia()) sampleArt else liveArt ?: sampleArt) ?: return null
+        val art = rawArt() ?: return null
         val filter = resolveAlbumArtFilter(artFilter, PlayerBackgroundStyle.fromPreference(artStyle))
         if (filter != AlbumArtFilter.PIXEL || art.isRecycled) return art
         if (pixelSource !== art) {
@@ -2356,8 +2372,52 @@ class WatchPreviewView @JvmOverloads constructor(
         return pixelArt
     }
 
+    /** The finished foreground picture. Draw it without a second paint filter. */
+    private fun faceArtwork(): Bitmap? {
+        val source = rawArt()?.takeUnless { it.isRecycled } ?: return null
+        if (source === faceArtSource && faceArtTreatment == coverTreatment) {
+            faceArt?.takeUnless { it.isRecycled }?.let { return it }
+        }
+        // Reuse the gallery's shared sample blur and frost wherever the order allows it.
+        val result = when {
+            coverTreatment.blurRadius > 0f && coverTreatment.filter == AlbumArtFilter.NONE ->
+                displayedBlurredArt() ?: coverTreatment.applyTo(source)
+            coverTreatment.frostRadius > 0f && coverTreatment.filter != AlbumArtFilter.PIXEL ->
+                coverTreatment.finish(frostedPreviewArt() ?: source)
+            coverTreatment.frostRadius > 0f -> coverTreatment.applyTo(source)
+            else -> coverTreatment.finish(displayedArt() ?: source)
+        }
+        faceArtSource = source
+        faceArtTreatment = coverTreatment
+        faceArt = result
+        return result
+    }
+
     private fun displayedBlurredArt(): Bitmap? =
             if (usesSyntheticGalleryMedia()) sampleArtBlurred else liveArtBlurred ?: sampleArtBlurred
+
+    private var panelBlurSource: Bitmap? = null
+    private var panelBlurRadius = 0
+    private var panelBlur: Bitmap? = null
+
+    /** Split blurs its lower panel over the treated cover. Square and other blurred
+     * backdrops also need a separate pass when their input is an 8-bit picture. */
+    private fun blurredPanel(source: Bitmap?, radius: Int): Bitmap? {
+        if (source == null || source.isRecycled) return null
+        if (source === rawArt() && radius == albumBlurRadius) return displayedBlurredArt()
+        if (panelBlurSource === source && panelBlurRadius == radius) {
+            panelBlur?.takeUnless { it.isRecycled }?.let { return it }
+        }
+        panelBlurSource = source
+        panelBlurRadius = radius
+        return BitmapBlur.blur(source, radius.toFloat()).also { panelBlur = it }
+    }
+
+    private fun blurredBackdrop(): Bitmap? = when {
+        coverTreatment.filter != AlbumArtFilter.PIXEL -> displayedBlurredArt()
+        coverTreatment.blurRadius > 0f -> faceArtwork()
+        else -> blurredPanel(displayedArt(), albumBlurRadius)
+    }
 
     private fun displayedOverlayBlurredArt(): Bitmap? =
             if (usesSyntheticGalleryMedia()) sampleOverlayArtBlurred
@@ -2625,7 +2685,7 @@ class WatchPreviewView @JvmOverloads constructor(
      * preference sync.
      */
     private fun frostedPreviewArt(): Bitmap? {
-        val base = displayedArt() ?: return null
+        val base = rawArt() ?: return null
         if (frostedPreviewSource === base && frostedPreviewRadius == albumBlurRadius) {
             frostedPreviewArt?.takeIf { !it.isRecycled }?.let { return it }
         }
@@ -2638,7 +2698,7 @@ class WatchPreviewView @JvmOverloads constructor(
         } else {
             FrostedEdges.compose(base, albumBlurRadius.toFloat())
         }
-        // Not recycled, for the same reason the watch does not - see frostArtworkIfSelected. The
+        // Not recycled, for the same reason the watch does not - see preparedArtwork. The
         // previous composition may still be the one a queued draw pass is about to paint.
         frostedPreviewSource = base
         frostedPreviewRadius = albumBlurRadius
@@ -4129,20 +4189,22 @@ class WatchPreviewView @JvmOverloads constructor(
                         canvas, first, second, geometry.bounds,
                         resolveAlbumArtFilter(artFilter, backgroundStyle))
             } else if (backgroundStyle.squareCornerRadiusFraction != null) {
-                drawArtwork(canvas, displayedBlurredArt(), geometry.bounds, 255,
+                drawArtwork(canvas, blurredBackdrop(), geometry.bounds, 255,
                         filter = resolveAlbumArtFilter(artFilter, backgroundStyle))
-                // The true original source, not liveArt - that copy is already center-cropped to
-                // a square for every other style's use, which would silently defeat the "never
-                // crop" point of this one for any source that isn't already square.
+                // Keep the original aspect ratio unless the filter itself produced a square
+                // picture. The watch passes that same pixel grid to the inset and backdrop.
                 drawSquareInsetArtwork(
-                        canvas, displayedSourceArt(), geometry.bounds,
+                        canvas,
+                        if (coverTreatment.filter == AlbumArtFilter.PIXEL) displayedArt() else displayedSourceArt(),
+                        geometry.bounds,
                         backgroundStyle.squareCornerRadiusFraction ?: 0.10f,
                         resolveAlbumArtFilter(artFilter, backgroundStyle)
                 )
             } else {
                 val art = when {
+                    backgroundStyle.frostedEdges && coverTreatment.filter == AlbumArtFilter.PIXEL -> faceArtwork()
                     backgroundStyle.frostedEdges -> frostedPreviewArt()
-                    blurred -> displayedBlurredArt()
+                    blurred -> blurredBackdrop()
                     else -> displayedArt()
                 }
                 drawArtwork(
@@ -13486,7 +13548,7 @@ class WatchPreviewView @JvmOverloads constructor(
         acousticStrings = this@WatchPreviewView.acousticStrings
         countdownDrain = this@WatchPreviewView.countdownDrain
         showButtons = playerControlsVisible && screenThemeSpec().iconAlpha > 0f
-        next = scenes.nextOf(sampleAlternateArt)
+        next = if (scene.key == "satellite") scenes.nextOf(sampleAlternateArt, coverTreatment) else null
         nextTitle = context.getString(R.string.preview_sample_next_title)
         previousTitle = context.getString(R.string.preview_sample_title)
         marks = scenes.marksOf(
@@ -13529,10 +13591,7 @@ class WatchPreviewView @JvmOverloads constructor(
         val background = PlayerBackgroundStyle.fromPreference(artStyle)
         // One that lies on the cover has none where the background hides it.
         val cover = if (!face.drawsCover && background.hidesArtwork) null
-                else scenes.coverOf(
-                        // As on the watch, a blur chosen as the style reaches the covers too.
-                        if (background.isPlainArtworkTreatment && background.blurredArtwork) displayedBlurredArt()
-                        else displayedArt(), resolveAlbumArtFilter(artFilter, background))
+                else scenes.coverOf(faceArtwork())
         val song = face.song(now.title, now.artist, cover, now.colors, ScenePreview.scaleOf(screen),
                 titleInk = resolvedTitleColor(), artistInk = if (artistColorChosen()) artistTextColor() else null,
                 showTitle = now.showTitle, showArtist = now.showArtist, type = sceneTypes())
@@ -13905,7 +13964,7 @@ class WatchPreviewView @JvmOverloads constructor(
         val screen = radius * 2f
         val screenTop = cy - radius
 
-        val art = displayedArt()
+        val art = faceArtwork()
         val shape = CoverShape.fromPreference(carouselCardShape)
         val railCenterY = screenTop + screen * CAROUSEL_RAIL_CENTER
 
@@ -13916,7 +13975,7 @@ class WatchPreviewView @JvmOverloads constructor(
             canvas.save()
             canvas.clipPath(CoverShapePaths.path(shape, rect))
             if (art != null) {
-                drawArtwork(canvas, art, rect, 255)
+                drawArtwork(canvas, art, rect, 255, filter = AlbumArtFilter.NONE)
             } else {
                 fillPaint.shader = null
                 fillPaint.color = ColorUtils.setAlphaComponent(albumAccent(), 0x2E)
@@ -14030,7 +14089,7 @@ class WatchPreviewView @JvmOverloads constructor(
         val innerCenter = screenLeft + screen * FaceGeometry.Ribbon.INNER_COLUMN_CENTER_X
         val rightInnerCenter = screenLeft + screen * (1f - FaceGeometry.Ribbon.INNER_COLUMN_CENTER_X)
         val rightOuterCenter = screenLeft + screen * (1f - FaceGeometry.Ribbon.OUTER_COLUMN_CENTER_X)
-        val art = displayedArt()
+        val art = faceArtwork()
         listOf(outerCenter, innerCenter, rightInnerCenter, rightOuterCenter).forEach { centerX ->
             val column = RectF(
                     centerX - columnWidth / 2f,
@@ -14316,7 +14375,7 @@ class WatchPreviewView @JvmOverloads constructor(
         val artworkCorner = screen * FaceGeometry.Frame.artworkCornerFraction()
         drawClippedFaceArtwork(
                 canvas,
-                displayedArt(),
+                faceArtwork(),
                 artwork,
                 artworkCorner,
                 fallbackColor = tunedPreviewColor(albumAccent(), .30f, .56f)
@@ -14578,14 +14637,14 @@ class WatchPreviewView @JvmOverloads constructor(
                 bubbleLeft + dp(CHAT_VOICE_HORIZONTAL_PADDING_DP) + avatarSize,
                 (bubbleTop + bubbleBottom) / 2f + avatarSize / 2f)
         if (chatShowCover) {
-            val art = displayedArt()
+            val art = faceArtwork()
             // A round-rect at half the (square) side is a perfect circle, same as drawNotePlayer's
             // disc - no separate CIRCLE case needed.
             val avatarShape = CoverShape.fromPreference(chatCoverShape, CoverShape.CIRCLE)
             canvas.save()
             canvas.clipPath(CoverShapePaths.path(avatarShape, avatarRect))
             if (art != null) {
-                drawArtwork(canvas, art, avatarRect, 255)
+                drawArtwork(canvas, art, avatarRect, 255, filter = AlbumArtFilter.NONE)
             } else {
                 fillPaint.color = ColorUtils.setAlphaComponent(accent, 0x8C)
                 canvas.drawRect(avatarRect, fillPaint)
@@ -14989,7 +15048,8 @@ class WatchPreviewView @JvmOverloads constructor(
         // Cover, small on purpose: this is the one face where the artwork is the caption and the
         // table is the subject. Hidden entirely is a layout choice, not a shape - see NoteFace's
         // showCover - so the column simply closes up without it.
-        val art = displayedArt().takeIf { metadataShowCover }
+        val art = if (metadataShowCover && !PlayerBackgroundStyle.fromPreference(artStyle).hidesArtwork)
+            faceArtwork() else null
         val coverSide = screen * geo.COVER_FRACTION
 
         // MetadataFace caps the title at two lines whatever the text mode says: it is this
@@ -15029,7 +15089,7 @@ class WatchPreviewView @JvmOverloads constructor(
             val coverShape = CoverShape.fromPreference(metadataCoverShape, CoverShape.ROUNDED)
             canvas.save()
             canvas.clipPath(CoverShapePaths.path(coverShape, rect))
-            drawArtwork(canvas, art, rect, 255)
+            drawArtwork(canvas, art, rect, 255, filter = AlbumArtFilter.NONE)
             canvas.restore()
             y += coverSide + screen * geo.COVER_GAP_FRACTION
         }
@@ -15125,7 +15185,7 @@ class WatchPreviewView @JvmOverloads constructor(
             rows.add(PreviewMetadataRow(resources.getString(label), value, lines, wide))
         }
         val playback = group(TrackMetadataFields.Group.PLAYBACK)
-        if (playback) {
+        if (playback && trackTimeVisible()) {
             // A frozen sample rather than a running counter: the miniature redraws on preference
             // changes, not on a ticker, and animating it here would be a second clock to keep in
             // step with the wrist's for no gain. The point of the row in a preview is that it is
@@ -15498,7 +15558,7 @@ class WatchPreviewView @JvmOverloads constructor(
             else -> cy - blockHeight / 2f
         }
         val discCy = blockTop + discSize / 2f
-        val art = displayedArt()
+        val art = faceArtwork()
         if (noteShowCover) {
             val discRect = RectF(
                     cx - discSize / 2f, discCy - discSize / 2f,
@@ -15510,7 +15570,7 @@ class WatchPreviewView @JvmOverloads constructor(
             canvas.save()
             canvas.clipPath(CoverShapePaths.path(discShape, discRect))
             if (art != null) {
-                drawArtwork(canvas, art, discRect, 255)
+                drawArtwork(canvas, art, discRect, 255, filter = AlbumArtFilter.NONE)
             } else {
                 fillPaint.color = ColorUtils.setAlphaComponent(accent, 0x80)
                 canvas.drawRect(discRect, fillPaint)
@@ -15637,7 +15697,7 @@ class WatchPreviewView @JvmOverloads constructor(
         val screenRect = RectF(cx - radius, screenTop, cx + radius, cy + radius)
         val coverRect = RectF(cx - radius, screenTop, cx + radius, seamY)
         val panelRect = RectF(cx - radius, seamY, cx + radius, cy + radius)
-        val art = displayedArt()
+        val art = faceArtwork()
         val artVisible = art != null && !PlayerBackgroundStyle.fromPreference(artStyle).hidesArtwork
 
         if (splitPanel == SplitPanelStyle.BLUR && artVisible) {
@@ -15647,7 +15707,7 @@ class WatchPreviewView @JvmOverloads constructor(
             // to the panel would crop it differently and the seam would stop being one picture.
             canvas.save()
             canvas.clipRect(coverRect)
-            drawArtwork(canvas, art, screenRect, 255)
+            drawArtwork(canvas, art, screenRect, 255, filter = AlbumArtFilter.NONE)
             canvas.restore()
 
             canvas.save()
@@ -15659,9 +15719,10 @@ class WatchPreviewView @JvmOverloads constructor(
             canvas.drawRect(panelRect, fillPaint)
             drawArtwork(
                     canvas,
-                    displayedBlurredArt() ?: art,
+                    blurredPanel(art, albumBlurRadius.coerceAtLeast(26)),
                     screenRect,
-                    SPLIT_PANEL_ART_ALPHA)
+                    SPLIT_PANEL_ART_ALPHA,
+                    filter = AlbumArtFilter.NONE)
             canvas.restore()
         } else {
             // Cover band. Painted over a panel-tinted base so a transparent or absent cover still
@@ -15671,7 +15732,7 @@ class WatchPreviewView @JvmOverloads constructor(
             if (artVisible) {
                 canvas.save()
                 canvas.clipRect(coverRect)
-                drawArtwork(canvas, art, coverRect, 255)
+                drawArtwork(canvas, art, coverRect, 255, filter = AlbumArtFilter.NONE)
                 canvas.restore()
             }
 
@@ -16128,10 +16189,6 @@ class WatchPreviewView @JvmOverloads constructor(
             withTextFit(fit) { headerText(topY, compact, showArtist) }
         }
 
-        // Mirrors the watch's AlbumArtwork(): honors ALBUM_ART_STYLE instead of always drawing
-        // the sharp cover - "hidden" falls back to the same palette gradient used when no art has
-        // arrived yet, "bw"/"blur_bw" desaturate, "blur"/"blur_bw" reuse the already-blurred
-        // bitmap this view precomputes for the classic face's own blur style.
         fun artwork(rect: RectF, corner: Float, circle: Boolean = false) {
             val path = Path().apply {
                 if (circle) addCircle(rect.centerX(), rect.centerY(), rect.width() / 2f, Path.Direction.CW)
@@ -16139,15 +16196,10 @@ class WatchPreviewView @JvmOverloads constructor(
             }
             canvas.save()
             canvas.clipPath(path)
-            val selectedBackground = PlayerBackgroundStyle.fromPreference(artStyle)
-            val hidden = selectedBackground.hidesArtwork
-            val blurred = selectedBackground.blurredArtwork
-            val grayscale = selectedBackground.grayscaleArtwork
-            val filter = resolveAlbumArtFilter(artFilter, selectedBackground)
-            val art = if (hidden) null else if (blurred) displayedBlurredArt() else displayedArt()
-            if (art != null) drawArtwork(canvas, art, rect, 255,
-                    grayscale = grayscale && filter == AlbumArtFilter.NONE,
-                    filter = filter) else {
+            val art = if (PlayerBackgroundStyle.fromPreference(artStyle).hidesArtwork) null else faceArtwork()
+            if (art != null) {
+                drawArtwork(canvas, art, rect, 255, filter = AlbumArtFilter.NONE)
+            } else {
                 fillPaint.shader = LinearGradient(rect.left, rect.top, rect.right, rect.bottom,
                         intArrayOf(primary, secondary, tertiary), null, Shader.TileMode.CLAMP)
                 canvas.drawRect(rect, fillPaint)
@@ -16182,6 +16234,8 @@ class WatchPreviewView @JvmOverloads constructor(
 
         when (kind) {
             "depth" -> {
+                // Depth owns a full-screen cover even on a hidden backdrop.
+                drawArtwork(canvas, faceArtwork(), geometry.bounds, 255, filter = AlbumArtFilter.NONE)
                 // Mirrors DepthComposition: two off-axis album hazes, the vignette that makes the
                 // rim recede, the floor gradient, grounded text and the hairline progress. Those
                 // layers are the whole difference from Immersive at a glance, so the preview has
@@ -16569,24 +16623,17 @@ class WatchPreviewView @JvmOverloads constructor(
                         else context.getString(R.string.preview_playback_stopped).uppercase()
                         drawArtistLine(
                                 canvas, artistLabel, columnLeft, lineY, columnWidth,
-                                0xB3FFFFFF.toInt(), dp(FaceGeometry.CuratedText.CAPTION_SP),
+                                ColorUtils.setAlphaComponent(artistColor, 179), dp(FaceGeometry.CuratedText.CAPTION_SP),
                                 designedTracking = FaceGeometry.CuratedText.AURORA_ARTIST_TRACKING_EM,
                                 align = Paint.Align.LEFT,
                                 sourceGlyph = true, glyphSize = dp(10f))
                         lineY += dp(12f)
                     }
                     if (titleVisible) {
-                        textPaint.typeface = WatchFontCatalog.styledTypefaceFor(
-                                context, titleTypeface(bold = true), Typeface.ITALIC)
-                        textPaint.textSize = dp(21f)
-                        textPaint.color = Color.WHITE
-                        val baseline = lineY + dp(14f)
-                        val line = blockLine(Paint.Align.LEFT, columnLeft, columnWidth,
-                                baseline + textPaint.fontMetrics.ascent,
-                                baseline + textPaint.fontMetrics.descent)
-                        textPaint.textAlign = line.align
-                        canvas.drawText(ellipsize(displayTitle(), line.width), line.x,
-                                baseline, textPaint)
+                        drawAdaptiveTitle(
+                                canvas, columnLeft, lineY + dp(14f), columnWidth, dp(19f),
+                                titleAlpha(Color.WHITE), bold = false,
+                                align = Paint.Align.LEFT, lineHeight = dp(20f))
                     }
                     textPaint.textAlign = Paint.Align.CENTER
                 }

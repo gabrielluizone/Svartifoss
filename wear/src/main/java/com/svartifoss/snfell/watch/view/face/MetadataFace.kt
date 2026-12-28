@@ -237,7 +237,7 @@ private fun MetadataTable(state: NowPlayingFaceState) {
     // The live position is drawn separately from the rest, and by its own composable, so that the
     // ~16 updates a second it needs invalidate that one row instead of rebuilding the whole table
     // around it. It leads because it is the only row that is *about right now*.
-    val showsPosition = TrackMetadataFields.Group.PLAYBACK in state.metadataGroups &&
+    val showsPosition = state.showTrackTime && TrackMetadataFields.Group.PLAYBACK in state.metadataGroups &&
             (state.durationMs > 0L || state.positionMs > 0L)
 
     if (rows.isEmpty() && !showsPosition) {

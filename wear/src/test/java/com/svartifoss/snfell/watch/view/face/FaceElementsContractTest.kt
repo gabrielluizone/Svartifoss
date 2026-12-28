@@ -96,6 +96,16 @@ class FaceElementsContractTest {
     }
 
     @Test
+    fun everyTrackTimeOfferedByAComposeFaceHonoursItsVisibility() {
+        ENTRY_POINTS.forEach { (face, entry) ->
+            if (FaceElements.drawsTrackTime(face)) {
+                val body = awakeComposition(entry.first, entry.second)
+                assertTrue("$face ignores the track time mode", "state.showTrackTime" in body)
+            }
+        }
+    }
+
+    @Test
     fun theRegistryMatchesTheFacesThatDrawTheTrackTime() {
         ENTRY_POINTS.forEach { (face, entry) ->
             assertEquals(

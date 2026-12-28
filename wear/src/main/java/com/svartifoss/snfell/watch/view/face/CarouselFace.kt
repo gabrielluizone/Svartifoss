@@ -92,11 +92,11 @@ fun CarouselFace(
         // Animating the cover while the text swapped instantly was the desync: two updates arriving
         // in the same frame but only one of them animated reads as the card lagging behind.
         val frame = CarouselFrame(
-                heroArt = state.albumArt ?: cardAt(0)?.art,
-                previousArt = cardAt(-1)?.art,
-                nextArt = cardAt(1)?.art,
-                farPreviousArt = cardAt(-2)?.art,
-                farNextArt = cardAt(2)?.art,
+                heroArt = state.albumArt ?: state.queueArtwork(cardAt(0)?.art),
+                previousArt = state.queueArtwork(cardAt(-1)?.art),
+                nextArt = state.queueArtwork(cardAt(1)?.art),
+                farPreviousArt = state.queueArtwork(cardAt(-2)?.art),
+                farNextArt = state.queueArtwork(cardAt(2)?.art),
                 title = state.title,
                 artist = artistOrStatus(state))
 

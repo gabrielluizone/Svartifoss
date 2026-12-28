@@ -39,15 +39,12 @@ import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
-import androidx.compose.ui.draw.blur
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.ColorFilter
-import androidx.compose.ui.graphics.ColorMatrix
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.Shape
@@ -1693,28 +1690,10 @@ private fun InteractiveFocus(
 @Composable
 private fun AlbumArtwork(state: NowPlayingFaceState, shape: Shape, p: CuratedPalette) {
     Box(Modifier.fillMaxSize().clip(shape), contentAlignment = Alignment.Center) {
-        val density = LocalDensity.current
-        val grayscaleFilter = remember(state.albumArtGrayscale) {
-            if (state.albumArtGrayscale) {
-                ColorFilter.colorMatrix(ColorMatrix().apply { setToSaturation(0f) })
-            } else {
-                null
-            }
-        }
-        val blurModifier = if (state.albumArtBlurred) {
-            Modifier.blur(with(density) { state.albumArtBlurRadiusPx.toDp() })
-        } else {
-            Modifier
-        }
-        // The shared transition, not a local one: this used to be a plain 300 ms Crossfade of its
-        // own, which meant the mini cover and the full-screen backdrop behind it eased at
-        // different rates the moment either was retuned. The blur rides the container rather than
-        // the Image so both frames and the fallback gradient are blurred by one pass.
         FaceCoverImage(
                 state = state,
                 art = state.albumArt.takeUnless { state.albumArtHidden },
-                modifier = Modifier.fillMaxSize().then(blurModifier),
-                colorFilter = grayscaleFilter
+                modifier = Modifier.fillMaxSize()
         ) {
             Canvas(Modifier.fillMaxSize()) {
                 drawRect(brush = Brush.linearGradient(listOf(p.primary, p.secondary, p.tertiary)))

@@ -2844,6 +2844,15 @@ internal fun CenterGestureRegion(listener: NowPlayingFaceListener, touchScale: F
     }
 }
 
+/** Queue cards are raw. Treat just the visible neighbours, never the entire queue. */
+@Composable
+internal fun NowPlayingFaceState.queueArtwork(source: ImageBitmap?): ImageBitmap? =
+        remember(source, coverTreatment) {
+            source?.asAndroidBitmap()?.takeUnless { it.isRecycled }?.let {
+                coverTreatment.applyTo(it).asImageBitmap()
+            }
+        }
+
 /**
  * A blurred copy of a cover, made once per cover and radius.
  *

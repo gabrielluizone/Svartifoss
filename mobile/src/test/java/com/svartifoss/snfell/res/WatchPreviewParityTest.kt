@@ -148,6 +148,22 @@ class WatchPreviewParityTest {
 
     // ------------------------------------------------------------------ faces
 
+    /** A changing backdrop can mask an unchanged cover in a whole-screen pixel comparison. */
+    @Test
+    fun everyForegroundCoverUsesTheSelectedImageTreatment() {
+        val source = withoutComments(previewSource)
+        val players = listOf("Carousel", "Ribbon", "Frame", "Chat", "Metadata", "Note", "Split",
+                "Curated", "Scene")
+        for (player in players) {
+            val body = functionBody(source, "draw${player}Player")
+            assertTrue("$player bypasses the treated cover", "faceArtwork()" in body)
+            assertFalse("$player draws an untreated cover", "displayedArt()" in body || "rawArt()" in body)
+        }
+        val cover = functionBody(source, "faceArtwork")
+        assertTrue("The selected filter must reach the picture", "coverTreatment.finish(" in cover)
+        assertTrue("A paused track must respond to edits", "faceArtTreatment == coverTreatment" in cover)
+    }
+
     /**
      * A face registered in [ThemeAppearance.ALLOWED_BASE_FACES] but missing from the preview's
      * dispatch falls through to `else` and is previewed as Classic - so the Watch tab shows the

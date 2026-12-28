@@ -20,6 +20,7 @@ import com.svartifoss.snfell.common.ResolvedBackgroundLayer
 import com.svartifoss.snfell.common.MiniButtonSurfaces
 import com.svartifoss.snfell.common.SplitPanelStyle
 import com.svartifoss.snfell.common.LyricLine
+import com.svartifoss.snfell.common.CoverTreatment
 import com.svartifoss.snfell.common.PlayerBackgroundStyle
 import com.svartifoss.snfell.common.TrackMetadataFields
 import com.svartifoss.snfell.common.SpecialEliteKeywordPolicy
@@ -465,10 +466,7 @@ data class NowPlayingFaceState(
          * ambient photo treatment already applied. Ignored while [ambient] is false.
          */
         val ambientAlbumArt: androidx.compose.ui.graphics.ImageBitmap? = null,
-        /** Whether [ambientAlbumArt] is to be blurred by whoever draws it. The blur stays a flag
-         *  rather than being baked in for the same reason [albumArtBlurred] does: the face knows
-         *  the size it is drawing at, and on API 31+ the host's own backdrop blurs with a
-         *  RenderEffect that produces no bitmap to hand over. */
+        /** Ambient covers have their own treatment, independent of the awake player. */
         val ambientAlbumArtBlurred: Boolean = false,
         /** How visible [ambientAlbumArt] should be
          *  (MiscPreferences.AMBIENT_ALBUM_ART_OPACITY), the same 0..1 the host applies to its own
@@ -524,14 +522,9 @@ data class NowPlayingFaceState(
         /** Whether the selected [backgroundStyle] suppresses artwork (Hidden/Eclipse). Curated
          *  layouts with their own small cover shape fall back to the palette gradient. */
         val albumArtHidden: Boolean = false,
-        /** Whether [backgroundStyle] requests monochrome artwork. */
-        val albumArtGrayscale: Boolean = false,
-        /** Whether [backgroundStyle] requests blurred artwork. */
-        val albumArtBlurred: Boolean = false,
-        /** Raw blur radius in pixels (MiscPreferences.ALBUM_ART_BLUR_RADIUS) - only meaningful
-         *  together with [albumArtBlurred]. Kept in px, matching the host's own RenderEffect
-         *  radius, rather than pre-converted to Dp so every consumer applies the same density
-         *  conversion the platform blur itself expects. */
+        /** Already applied to [albumArt]. Queue neighbours arrive as raw pictures. */
+        val coverTreatment: CoverTreatment = CoverTreatment(),
+        /** Ambient covers and Split's lower panel also use this radius independently. */
         val albumArtBlurRadiusPx: Float = 35f,
         /** Mirrors MiscPreferences.WEAR_ALBUM_ART_FADE, and gates the whole cover transition -
          *  the host's full-screen artwork and every composition-owned cover alike, all of which

@@ -27,8 +27,6 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.ColorFilter
-import androidx.compose.ui.graphics.ColorMatrix
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.painter.BitmapPainter
 import androidx.compose.ui.layout.ContentScale
@@ -107,7 +105,7 @@ private fun BoxWithConstraintsScope.RibbonQueueRails(state: NowPlayingFaceState,
             1f - FaceGeometry.Ribbon.OUTER_COLUMN_CENTER_X)
 
     centers.forEachIndexed { index, centerX ->
-        val art = railCards[index]?.art
+        val art = state.queueArtwork(railCards[index]?.art)
         Box(
                 modifier = Modifier
                         .align(Alignment.TopStart)
@@ -146,16 +144,10 @@ private fun BoxWithConstraintsScope.RibbonArtwork(state: NowPlayingFaceState, sc
     ) {
         // This is a composition-owned cover, like Note's disc. The default backdrop is HIDDEN,
         // and applying that background choice to this hero would make Ribbon ship without music.
-        val grayscale = if (state.albumArtGrayscale) {
-            ColorFilter.colorMatrix(ColorMatrix().apply { setToSaturation(0f) })
-        } else {
-            null
-        }
         FaceCoverImage(
                 state = state,
                 art = state.albumArt,
-                modifier = Modifier.fillMaxSize(),
-                colorFilter = grayscale
+                modifier = Modifier.fillMaxSize()
         ) {
             Canvas(Modifier.fillMaxSize()) {
                 drawRect(Brush.verticalGradient(listOf(

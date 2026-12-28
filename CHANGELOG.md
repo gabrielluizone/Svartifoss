@@ -103,6 +103,7 @@
 
 ### Fixed
 
+- Layout covers now follow the selected artwork treatment in the preview and on the watch. Aurora previews honor text styling, and Metadata respects track time visibility.
 - **Acoustic lights its rosette in order.** The diamond, then the triangle above it, then the one below, where the two triangles came on together.
 - **A new artwork filter or style reaches the layouts at once.** The cover drawn inside a layout kept the previous treatment until the next song.
 - Watch covers and previews now detect black padding along the edges of video thumbnails without cropping dark album artwork.

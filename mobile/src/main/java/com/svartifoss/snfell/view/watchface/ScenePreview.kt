@@ -8,7 +8,7 @@ import androidx.annotation.DrawableRes
 import androidx.appcompat.content.res.AppCompatResources
 import androidx.core.graphics.drawable.toBitmap
 import com.svartifoss.snfell.R
-import com.svartifoss.snfell.common.AlbumArtFilter
+import com.svartifoss.snfell.common.CoverTreatment
 import com.svartifoss.snfell.common.ScreenQuadrant
 import com.svartifoss.snfell.common.TransportGlyph
 import com.svartifoss.snfell.common.TransportMorph
@@ -42,30 +42,32 @@ internal class ScenePreview(private val context: Context, redraw: () -> Unit) {
     private val stage = SceneStage(fonts, redraw)
 
     private var filteredFrom: Bitmap? = null
-    private var filter = AlbumArtFilter.NONE
     private var cover: SceneCover? = null
     private var lastColors: SceneColors? = null
 
-    /** [bitmap] through the filter chosen for the artwork. The same one every time for the same two. */
-    fun coverOf(bitmap: Bitmap?, filter: AlbumArtFilter): SceneCover? {
+    /** A scene worker can still be drawing when the preview frees its copy. */
+    fun coverOf(bitmap: Bitmap?): SceneCover? {
         if (bitmap == null || bitmap.isRecycled) return null
-        if (cover == null || filteredFrom !== bitmap || this.filter != filter) {
-            // A copy, because the preview frees its own pictures while these may still be made.
-            cover = SceneCover(if (filter == AlbumArtFilter.NONE) bitmap.copy(Bitmap.Config.ARGB_8888, false)
-                    else filter.applyTo(bitmap))
+        if (cover == null || filteredFrom !== bitmap) {
+            cover = SceneCover(bitmap.copy(Bitmap.Config.ARGB_8888, false))
             filteredFrom = bitmap
-            this.filter = filter
         }
         return cover
     }
 
     private var next: SceneCover? = null
+    private var nextSource: Bitmap? = null
+    private var nextTreatment: CoverTreatment? = null
 
-    /** The cover of the next song. The preview has no queue, so it is one of its samples. */
-    fun nextOf(bitmap: Bitmap?): SceneCover? = when {
-        bitmap == null || bitmap.isRecycled -> null
-        next?.bitmap === bitmap -> next
-        else -> SceneCover(bitmap).also { next = it }
+    /** Satellite's next song uses another sample with the same treatment. */
+    fun nextOf(bitmap: Bitmap?, treatment: CoverTreatment): SceneCover? {
+        if (bitmap == null || bitmap.isRecycled) return null
+        if (nextSource !== bitmap || nextTreatment != treatment) {
+            next = SceneCover(treatment.applyTo(bitmap))
+            nextSource = bitmap
+            nextTreatment = treatment
+        }
+        return next
     }
 
     private var marks: TransportMorph? = null

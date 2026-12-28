@@ -21,6 +21,8 @@ import com.svartifoss.snfell.common.ArchivedFaces
 import com.svartifoss.snfell.common.BackgroundLayerColor
 import com.svartifoss.snfell.common.BackgroundLayerStack
 import com.svartifoss.snfell.common.ColorModifier
+import com.svartifoss.snfell.common.FaceElements
+import com.svartifoss.snfell.common.scene.SceneLine
 import com.svartifoss.snfell.common.OverlayBackdropResolver
 import com.svartifoss.snfell.common.QueueAppearance
 import com.svartifoss.snfell.common.MiscPreferences
@@ -32,6 +34,7 @@ import com.svartifoss.snfell.view.watchface.AlbumArtStylePick
 import com.svartifoss.snfell.view.watchface.AppearanceOptionCatalog
 import com.svartifoss.snfell.view.watchface.PanelOptionCatalog
 import com.svartifoss.snfell.view.watchface.MiniButtonIconLoader
+import com.svartifoss.snfell.view.watchface.PlayerEditorModel
 import com.svartifoss.snfell.view.watchface.VisualChoiceCatalog
 import com.svartifoss.snfell.view.watchface.WatchPreviewView
 import com.svartifoss.snfell.view.watchface.theme.WatchThemeProfile
@@ -52,7 +55,8 @@ import kotlin.math.abs
  * Each value goes through [WatchPreviewView.showPreference], the call a row, a dialog and a picker
  * grid all make, so a setting reported dead here is one whose preview a user sees not move. Whether
  * that is the preview lying or the watch ignoring the value too is for the reader to decide - this
- * only measures.
+ * only measures. The options run in scripts/check-player-options.sh also flags controls
+ * offered by the editor that produce a single picture across all their probes.
  *
  * ```
  * adb shell am broadcast -n com.svartifoss.snfell/.debug.PreviewSweepReceiver --es mode faces
@@ -149,7 +153,16 @@ internal object PreviewSweep {
             val spec = View.MeasureSpec.makeMeasureSpec(SIZE, View.MeasureSpec.EXACTLY)
             measure(spec, spec)
             layout(0, 0, SIZE, SIZE)
-            setButtonIcons(icons)
+            // A fixed source mark and a free bottom band exercise both the source switch
+            // and Poster's progress line independently of the phone's current session.
+            if (mode == "options") {
+                setSourceGlyph(Bitmap.createBitmap(16, 16, Bitmap.Config.ARGB_8888).apply {
+                    eraseColor(Color.WHITE)
+                }, true)
+                setButtonIcons(icons.copy(miniButtons = emptyList()))
+            } else {
+                setButtonIcons(icons)
+            }
             setMenuEntries(menu)
         }
         private val bitmap = Bitmap.createBitmap(SIZE, SIZE, Bitmap.Config.ARGB_8888)
@@ -255,6 +268,15 @@ internal object PreviewSweep {
             current = null
             val spec = result.spec
             val sweepContext = contexts.getOrNull(contextIndex) ?: return
+            if (mode == "options" && result.error == null && offered(sweepContext.face, spec.key)) {
+                val expected = when (spec.key) {
+                    "album_art_style", "album_art_filter" -> spec.values.size
+                    else -> 2
+                }
+                if (result.coarse.toSet().size < expected) {
+                    result.error = "Expected at least $expected different pictures"
+                }
+            }
             val groups = spec.values.indices
                     .groupBy { result.crcs.getOrNull(it) }
                     .values
@@ -281,6 +303,16 @@ internal object PreviewSweep {
                     groups
             ).joinToString("\t")
             out.appendText(line + "\n")
+        }
+
+        /** The options run supplies visible artwork, a source mark and an empty bottom band. */
+        private fun offered(face: String, key: String): Boolean {
+            val spec = PlayerEditorModel.specFor(key)
+            return when (key) {
+                "wear_show_track_title" -> !FaceElements.isFixed(face, SceneLine.Part.TITLE)
+                "wear_show_track_artist" -> !FaceElements.isFixed(face, SceneLine.Part.ARTIST)
+                else -> spec == null || PlayerEditorModel.appliesToFace(spec.control, face)
+            }
         }
 
         private fun render(
@@ -400,6 +432,9 @@ internal object PreviewSweep {
             fun prefixed(key: String, first: String, values: Array<String>) {
                 lists[key]?.entryValues = (listOf(first) + values.toList()).toTypedArray()
             }
+            val fonts = app.resources.getStringArray(R.array.wear_font_values)
+            prefixed(MiscPreferences.WEAR_TITLE_FONT.key, "follow", fonts)
+            prefixed(MiscPreferences.WEAR_ARTIST_FONT.key, "follow", fonts)
             prefixed(MiscPreferences.WEAR_QUEUE_COVER_SHAPE.key, QueueAppearance.FOLLOW,
                     (app.resources.getStringArray(R.array.wear_cover_shape_values).toList() +
                             app.resources.getStringArray(R.array.wear_cover_shape_extra_values))
@@ -423,7 +458,18 @@ internal object PreviewSweep {
                         ?: lists[raw.key]?.entryValues?.map(CharSequence::toString)?.distinct()
                         ?: return@mapNotNull null
                 if (all.isEmpty()) return@mapNotNull null
-                val values = if (VisualChoiceCatalog.isVisual(raw.key) || all.size <= cap) {
+                // A short, repeatable cross-layout check. Include the formats that need
+                // bitmap work as well as the filters a paint can apply.
+                val probes = if (mode == "options") when (raw.key) {
+                    "album_art_style" -> listOf("cover", "blur", "frosted", "bw", "blur_bw")
+                    "album_art_filter" -> listOf("none", "monochrome", "pixel")
+                    "wear_font", "wear_title_font", "wear_artist_font" -> listOf("google_sans", "casual")
+                    "wear_progress_style" -> listOf("solid", "dots")
+                    else -> null
+                } else null
+                val values = if (probes != null) {
+                    probes
+                } else if (VisualChoiceCatalog.isVisual(raw.key) || all.size <= cap) {
                     all
                 } else {
                     (0 until cap).map { all[it * (all.size - 1) / (cap - 1)] }.distinct()

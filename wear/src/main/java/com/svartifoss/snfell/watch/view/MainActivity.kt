@@ -98,7 +98,7 @@ import com.google.android.wearable.input.RotaryEncoderHelper
 import com.svartifoss.snfell.R
 import com.google.android.gms.wearable.MessageClient
 import com.google.android.gms.wearable.Wearable
-import com.svartifoss.snfell.common.CoverPixels
+import com.svartifoss.snfell.common.CoverTreatment
 import com.svartifoss.snfell.common.CenterTapFeedback
 import com.svartifoss.snfell.common.CenterTouchSize
 import com.svartifoss.snfell.common.TransportRow
@@ -124,7 +124,6 @@ import com.svartifoss.snfell.common.TransportGlyph
 import com.svartifoss.snfell.common.TransportGlyphs
 import com.svartifoss.snfell.common.FaceElements
 import com.svartifoss.snfell.common.FaceGeometry
-import com.svartifoss.snfell.common.FrostedEdges
 import com.svartifoss.snfell.common.BitmapBlur
 import com.svartifoss.snfell.common.ActivityVisibility
 import com.svartifoss.snfell.common.MiniButtonCorners
@@ -575,18 +574,14 @@ class MainActivity : WearCompanionWatchActivity(),
     private var accentFloorColorMode: String = "album"
     private var accentFloorCustomColor: String = ""
     private var blurAlbumArtBackground: Boolean = false
-    private var albumArtGrayscale: Boolean = false
     private var albumArtHidden: Boolean = false
     private var blurRadiusPx: Float = 35f
     private var overlayBlurRadiusPx: Float = 35f
-    private var cachedFrostedKind = 0
-    private var cachedFilteredBlur = false
-    /** Frosted-rim composition and the exact bitmap it was built from - see [frostArtworkIfSelected]. */
-    private var cachedFrostedArt: Bitmap? = null
-    private var cachedFrostedSource: Bitmap? = null
+    private var coverTreatment = CoverTreatment()
+    private var cachedTreatment: CoverTreatment? = null
+    private var cachedCoverSource: Bitmap? = null
+    private var cachedPreparedArt: Bitmap? = null
     private var cachedFilteredArt: Bitmap? = null
-    private var cachedFilteredSource: Bitmap? = null
-    private var cachedFilteredStyle: AlbumArtFilter = AlbumArtFilter.NONE
     /** The same pairing for the *ambient* cover, which resolves its own filter - see
      *  [ambientArtworkForFace]. Kept apart from the awake cache so entering and leaving ambient
      *  does not evict the one the awake face is about to ask for again. */
@@ -786,6 +781,7 @@ class MainActivity : WearCompanionWatchActivity(),
     }
 
     private var paletteGeneration = 0
+    private var publishedPaletteGeneration = -1
     private var lastPaletteArt: Bitmap? = null
 
     /**
@@ -2562,6 +2558,7 @@ class MainActivity : WearCompanionWatchActivity(),
             // two extractions agree exactly (down to the fallback), so handing this one over is
             // not an approximation of theirs, it is the same answer computed once.
             AlbumPaletteCache.put(art, albumAccentSource, triad)
+            publishedPaletteGeneration = generation
             rawMaterialSeed = triad.materialSeed
             applyAccentColor(
                     triad.primary, triad.secondary, triad.tertiary, art = art, publishArt = true)
@@ -3283,7 +3280,7 @@ class MainActivity : WearCompanionWatchActivity(),
      *  user setting. */
     private fun applyMainAlbumArtDisplay(source: Bitmap?, forceBlur: Boolean) {
         applyAlbumArtDisplay(
-                source = frostArtworkIfSelected(source),
+                source = preparedArtwork(source),
                 blurred = forceBlur,
                 artworkFilter = resolveAlbumArtFilter(albumArtFilter, playerBackgroundStyle),
                 hidden = albumArtHidden,
@@ -3292,38 +3289,19 @@ class MainActivity : WearCompanionWatchActivity(),
     }
 
     /**
-     * Composes the frosted-rim artwork when that background style is selected, caching the result
-     * against the exact bitmap it was built from.
-     *
-     * Cached because this runs on every artwork *display* pass - preference changes, ambient exits,
-     * face swaps - not only on a track change, and the composition costs several bitmap allocations
-     * plus the blur passes. The cache key is bitmap identity, so a new cover invalidates it without
-     * needing a separate signal.
+     * The host paints colour and blur itself. Faces need those baked into the bitmap, but can
+     * reuse the host's frost and pixels. Drop references only, as Compose can still draw the
+     * previous frame during a transition.
      */
-    private fun frostArtworkIfSelected(source: Bitmap?): Bitmap? {
-        if (source == null) return null
-        // Both are baked into the picture, which every consumer of it then shows alike.
-        val frosts = playerBackgroundStyle.frostedEdges
-        val pixels = resolveAlbumArtFilter(albumArtFilter, playerBackgroundStyle) == AlbumArtFilter.PIXEL
-        if (!frosts && !pixels) return source
-        val kind = (if (frosts) 1 else 0) + (if (pixels) 2 else 0)
-        cachedFrostedSource?.let { cached ->
-            if (cached === source && cachedFrostedKind == kind) {
-                cachedFrostedArt?.takeIf { !it.isRecycled }?.let { return it }
-            }
+    private fun preparedArtwork(source: Bitmap?): Bitmap? {
+        if (source == null || source.isRecycled) return null
+        if (cachedCoverSource === source && cachedTreatment == coverTreatment) {
+            cachedPreparedArt?.takeUnless { it.isRecycled }?.let { return it }
         }
-        var frosted = if (frosts) FrostedEdges.compose(source, blurRadiusPx) else source
-        if (pixels) frosted = CoverPixels.compose(frosted)
-        cachedFrostedKind = kind
-        // Deliberately NOT recycling the previous composition. It is handed to two independent
-        // consumers - the classic ImageView and, via face state, whichever Compose face is drawing
-        // - and neither tells us when it has stopped using it. Recycling here crashed the watch
-        // ("trying to use a recycled bitmap") whenever one of them still held the old frame, which
-        // is exactly what happens on a style change. Since minSdk 26 the pixels live on the native
-        // heap tied to the object, so dropping the reference is enough.
-        cachedFrostedSource = source
-        cachedFrostedArt = frosted
-        return frosted
+        cachedTreatment = coverTreatment
+        cachedCoverSource = source
+        cachedFilteredArt = null
+        return coverTreatment.prepare(source).also { cachedPreparedArt = it }
     }
 
     /**
@@ -3335,47 +3313,24 @@ class MainActivity : WearCompanionWatchActivity(),
      * identity. Compose compares by identity, so every face re-read its cover and, now that a
      * cover change is a movement rather than a dissolve, would have replayed the whole settle
      * against the picture it was already showing.
-     *
-     * Keyed on the *filtered* bitmap rather than the source: [filteredArtworkForFace] already
-     * caches on identity, so an unchanged cover comes back as the same object through both caches.
      */
     private var cachedFaceArtSource: Bitmap? = null
     private var cachedFaceArt: androidx.compose.ui.graphics.ImageBitmap? = null
 
     private fun faceArtwork(source: Bitmap?): androidx.compose.ui.graphics.ImageBitmap? {
-        val filtered = filteredArtworkForFace(source)
-        if (filtered == null) {
+        val prepared = preparedArtwork(source)
+        if (prepared == null) {
             cachedFaceArtSource = null
             cachedFaceArt = null
             return null
         }
+        val filtered = cachedFilteredArt?.takeUnless { it.isRecycled }
+                ?: coverTreatment.finish(prepared).also { cachedFilteredArt = it }
         cachedFaceArt?.let { if (cachedFaceArtSource === filtered) return it }
         return filtered.asImageBitmap().also {
             cachedFaceArtSource = filtered
             cachedFaceArt = it
         }
-    }
-
-    /** Bakes the chosen filter once for cover windows drawn inside Compose faces. */
-    private fun filteredArtworkForFace(source: Bitmap?): Bitmap? {
-        val postFrost = frostArtworkIfSelected(source) ?: return null
-        val filter = resolveAlbumArtFilter(albumArtFilter, playerBackgroundStyle)
-        // A blur chosen as the album art style is a treatment of the picture, so the covers drawn
-        // inside a layout take it too, not only the backdrop.
-        val blurs = playerBackgroundStyle.isPlainArtworkTreatment && playerBackgroundStyle.blurredArtwork
-        // The points of the 8-bit filter are already in the picture, see frostArtworkIfSelected.
-        val tints = filter != AlbumArtFilter.NONE && filter != AlbumArtFilter.PIXEL
-        if (!tints && !blurs) return postFrost
-        if (cachedFilteredSource === postFrost && cachedFilteredStyle == filter && cachedFilteredBlur == blurs) {
-            cachedFilteredArt?.takeIf { !it.isRecycled }?.let { return it }
-        }
-        var made = if (tints) filter.applyTo(postFrost) else postFrost
-        if (blurs) made = BitmapBlur.blur(made, blurRadiusPx)
-        cachedFilteredSource = postFrost
-        cachedFilteredStyle = filter
-        cachedFilteredBlur = blurs
-        cachedFilteredArt = made
-        return made
     }
 
     /** Low-level artwork renderer shared by interactive and ambient modes. Ambient treatment is
@@ -3505,7 +3460,7 @@ class MainActivity : WearCompanionWatchActivity(),
      * [latestAlbumArt] with the *ambient* photo treatment applied, cached on the pair it was
      * built from.
      *
-     * Deliberately the raw cover rather than [filteredArtworkForFace]'s: the always-on treatment
+     * Deliberately the raw cover rather than [faceArtwork]'s: the always-on treatment
      * is an independent control, so the interactive filter (and the frosted rim, which is an
      * artwork *style*) must not ride along underneath it. Ambient BLUR/CLEAR/MONOCHROME each
      * state the whole answer, and FOLLOW resolves to the interactive filter here, once.
@@ -5474,8 +5429,10 @@ class MainActivity : WearCompanionWatchActivity(),
         albumArtSource = AlbumArtSource.fromPref(
                 faceString(MiscPreferences.WEAR_ALBUM_ART_SOURCE))
         blurAlbumArtBackground = playerBackgroundStyle.blurredArtwork
-        albumArtGrayscale = resolveAlbumArtFilter(
-                albumArtFilter, playerBackgroundStyle) == AlbumArtFilter.MONOCHROME
+        albumArtHidden = playerBackgroundStyle.hidesArtwork
+        blurRadiusPx = faceInt(MiscPreferences.ALBUM_ART_BLUR_RADIUS)
+                .coerceIn(5, 120).toFloat()
+        coverTreatment = CoverTreatment.resolve(playerBackgroundStyle, albumArtFilter, blurRadiusPx)
         // After the style flags above, not before: this re-renders the backdrop, and running it
         // first applied the *previous* style's blur and filter to the new picture.
         //
@@ -5483,9 +5440,6 @@ class MainActivity : WearCompanionWatchActivity(),
         // and neither LiveData fires when only the preference changes - they already delivered
         // whatever they held.
         applyBackdropArtwork(resolveBackdropArtwork())
-        albumArtHidden = playerBackgroundStyle.hidesArtwork
-        blurRadiusPx = faceInt(MiscPreferences.ALBUM_ART_BLUR_RADIUS)
-                .coerceIn(5, 120).toFloat()
         accentFloor = AccentFloorStyle.fromPreference(
                 faceString(MiscPreferences.WEAR_ACCENT_FLOOR))
         accentFloorColorMode = faceString(MiscPreferences.WEAR_ACCENT_FLOOR_COLOR_MODE)
@@ -5501,8 +5455,7 @@ class MainActivity : WearCompanionWatchActivity(),
                     splitPanelStyle = SplitPanelStyle.fromPref(
                             faceString(MiscPreferences.WEAR_SPLIT_PANEL)),
                     albumArtHidden = albumArtHidden,
-                    albumArtGrayscale = albumArtGrayscale,
-                    albumArtBlurred = blurAlbumArtBackground,
+                    coverTreatment = coverTreatment,
                     albumArtBlurRadiusPx = blurRadiusPx
             )
         }
@@ -5910,10 +5863,10 @@ class MainActivity : WearCompanionWatchActivity(),
         applyScreenFace()
 
         updateDynamicAccentFromArt(latestAlbumArt)
-        // The palette of a cover that is still the same is not asked for again, but the filter or
-        // the style that treats the picture may just have changed.
-        updateFaceState { state ->
-            if (state.albumArt == null) state else state.copy(albumArt = faceArtwork(latestAlbumArt))
+        // The same track can acquire a new treatment without a new palette. During an
+        // extraction the callback must still publish the new art and its accent together.
+        if (publishedPaletteGeneration == paletteGeneration) {
+            updateFaceState { it.copy(albumArt = faceArtwork(latestAlbumArt)) }
         }
 
         if (!ambientObserver.isAmbient) {
@@ -6059,7 +6012,7 @@ class MainActivity : WearCompanionWatchActivity(),
         }
         val metrics = resources.displayMetrics
         return GlassScene.Cover(
-                art = frostArtworkIfSelected(latestAlbumArt).takeUnless { albumArtHidden },
+                art = preparedArtwork(latestAlbumArt).takeUnless { albumArtHidden },
                 filter = resolveAlbumArtFilter(albumArtFilter, playerBackgroundStyle),
                 blurPx = if (blurAlbumArtBackground) blurRadiusPx else 0f,
                 squareCorner = playerBackgroundStyle.squareCornerRadiusFraction,

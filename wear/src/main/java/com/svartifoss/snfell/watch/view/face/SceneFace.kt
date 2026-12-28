@@ -296,7 +296,10 @@ private fun ScenePictures(
         SceneStudio.show(context, face, song)
     }
 
-    val next = remember(state.upNextCover) { state.upNextCover?.let(::SceneCover) }
+    val next = remember(face, state.upNextCover, state.coverTreatment) {
+        if (face.key == "satellite") state.upNextCover?.takeUnless { it.isRecycled }
+                ?.let { SceneCover(state.coverTreatment.applyTo(it)) } else null
+    }
     val marks = rememberMarks(state)
     val decorated = WatchMotion.decoration
     AnimatedContent(

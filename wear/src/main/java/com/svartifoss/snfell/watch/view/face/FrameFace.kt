@@ -29,8 +29,6 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.ColorFilter
-import androidx.compose.ui.graphics.ColorMatrix
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -235,16 +233,10 @@ private fun BoxScope.FrameArtwork(state: NowPlayingFaceState, screen: Dp, conten
     ) {
         // Frame's artwork is authored inside its card, just as Note's cover disc is. HIDDEN is
         // the default *backdrop* for this face, not an instruction to remove the card's subject.
-        val grayscale = if (state.albumArtGrayscale) {
-            ColorFilter.colorMatrix(ColorMatrix().apply { setToSaturation(0f) })
-        } else {
-            null
-        }
         FaceCoverImage(
                 state = state,
                 art = state.albumArt,
-                modifier = Modifier.fillMaxSize(),
-                colorFilter = grayscale
+                modifier = Modifier.fillMaxSize()
         ) {
             Canvas(Modifier.fillMaxSize()) {
                 drawRect(Brush.linearGradient(listOf(
