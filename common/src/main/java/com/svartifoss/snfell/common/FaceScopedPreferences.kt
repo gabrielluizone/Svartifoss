@@ -124,6 +124,7 @@ object FaceScopedPreferences {
             "wear_metadata_show_playback",
             // Split's own backdrop control. Scoped like every other appearance key, so a saved
             // theme built on Split carries the panel treatment it was designed with.
+            "wear_countdown_drain",
             "wear_split_panel",
             "wear_clock_font_weight",
             "wear_clock_font_italic",

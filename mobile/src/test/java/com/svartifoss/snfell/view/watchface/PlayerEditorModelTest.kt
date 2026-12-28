@@ -306,6 +306,7 @@ class PlayerEditorModelTest {
         mapOf(
                 PlayerControl.CAROUSEL_SHAPE to "carousel",
                 PlayerControl.NOTE_COVER_SHAPE to "note",
+                PlayerControl.COUNTDOWN_DRAIN to "countdown",
                 PlayerControl.SPLIT_PANEL to "split",
                 PlayerControl.EXPRESSIVE_SEEK to "expressive"
         ).forEach { (control, owner) ->

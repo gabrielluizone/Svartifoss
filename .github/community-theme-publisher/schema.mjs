@@ -9,7 +9,7 @@ import { readFileSync } from "node:fs";
 export const PROFILE_SCHEMA_VERSION = 1;
 export const SUBMISSION_SCHEMA_VERSION = 2;
 export const PROFILE_REVISION = 1;
-export const MINIMUM_APP_VERSION = "4.4.4";
+export const MINIMUM_APP_VERSION = "5.0";
 
 /**
  * Every minimum app version a theme already in the catalogue may carry.
@@ -24,8 +24,9 @@ export const MINIMUM_APP_VERSION = "4.4.4";
 export const PUBLISHED_APP_VERSIONS = Object.freeze([
     "4.0",
     "4.3",
+    "4.4.4",
     MINIMUM_APP_VERSION,
-    ...Object.keys(valueMinimumAppVersions()),
+    ...Object.keys(valueMinimumAppVersions()).filter((version) => version !== MINIMUM_APP_VERSION),
 ]);
 
 /**
@@ -296,6 +297,7 @@ const BOOLEAN_SETTINGS = [
     "wear_quick_panel_shortcut_cover",
     "wear_show_source_icon",
     "wear_show_track_artist",
+    "wear_countdown_drain",
     "wear_show_track_title",
     "wear_show_up_next_pill",
     "wear_title_adaptive_contrast",
@@ -370,9 +372,17 @@ export const SETTING_TYPES = Object.freeze(Object.fromEntries([
 /** Sorted once so both JSON output and canonical digests are independent of input map order. */
 export const SETTING_KEYS = Object.freeze(Object.keys(SETTING_TYPES).sort());
 
-// A submission already in the queue at upgrade time has the complete 4.4.3 vocabulary.
-// Accept exactly that set on the layouts available then. Partial submissions still fail.
-const KEYS_443 = SETTING_KEYS.filter((key) =>
+// Queued profiles must match a complete released vocabulary before defaults are added.
+const KEYS_444 = SETTING_KEYS.filter((key) =>
+    !["wear_countdown_drain"].includes(key));
+
+export function has444Settings(face, sortedKeys) {
+    return ALLOWED_BASE_FACES.includes(face) &&
+        sortedKeys.length === 203 && KEYS_444.length === 203 &&
+        sortedKeys.every((key, index) => key === KEYS_444[index]);
+}
+
+const KEYS_443 = KEYS_444.filter((key) =>
     !["wear_center_touch_size", "wear_transport_style", "wear_skip_icon"].includes(key));
 
 export function has443Settings(face, sortedKeys) {
@@ -967,6 +977,7 @@ const DEFAULT_VALUES = Object.freeze({
     wear_shading_custom_color: "",
     wear_show_source_icon: true,
     wear_show_track_artist: true,
+    wear_countdown_drain: true,
     wear_show_track_title: true,
     wear_show_up_next_pill: false,
     wear_source_icon_opacity: 100,

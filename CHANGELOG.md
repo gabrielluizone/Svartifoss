@@ -4,6 +4,7 @@
 
 ### Added
 
+- Countdown can keep the cover fully lit. Its digits are centered and the Track time font picker is available for drawn text.
 - **The watch says how to give up a seek.** The first time the edge ring is dragged, a line says that sliding to the center cancels.
 - **Basalt, the first of the new layouts.** The basalt columns behind the Svartifoss waterfall. The water falls where the song is, and the rock it has passed is lit by the cover. Every song has a wall of its own, and pausing turns the water to ice.
 - **Four more new layouts.** On Satellite the cover goes around the title once in a song and trails a ribbon of its colors, with the next cover waiting at the top. On Lunar the cover is a moon that is new when the song starts and full when it ends. Stars gives every song a constellation of its own, drawn line by line as it plays. On Kaleido sixteen wedges of the cover light up one after another and turn slowly around the title.

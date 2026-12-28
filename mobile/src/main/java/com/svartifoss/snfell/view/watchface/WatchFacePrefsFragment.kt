@@ -817,7 +817,7 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
             store.getBoolean(key, defaultValue)
         } ?: true
 
-        val elementFontKey = elementFontKey(typographyTarget).takeUnless { pictured }
+        val elementFontKey = settingKey(typographyTarget, TypographyControl.ELEMENT_FONT)
         val elementFontButton = root.findViewById<MaterialButton>(R.id.typography_element_font_button)
         elementFontButton.isVisible = elementFontKey != null
         if (elementFontKey != null) {
@@ -837,7 +837,7 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
         }
 
         val toolbar = root.findViewById<View>(R.id.typography_toolbar_scroll)
-        toolbar.isVisible = typographyTarget != TypographyTarget.LYRICS && !pictured
+        toolbar.isVisible = typographyTarget != TypographyTarget.LYRICS
 
         val weightKey = settingKey(typographyTarget, TypographyControl.WEIGHT)
         val weightButton = root.findViewById<MaterialButton>(R.id.typography_weight_button)
@@ -5777,8 +5777,9 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
         // Material or Expressive here must work without replacing the structural renderer.
         findPreference<Preference>("album_art_style")?.isVisible = true
         findPreference<Preference>("album_art_filter")?.isVisible = true
-        findPreference<Preference>("wear_split_panel")?.isVisible =
-                (overrideFace ?: readStringPreference("wear_screen_face", "classic")) == "split"
+        val face = overrideFace ?: readStringPreference("wear_screen_face", "classic")
+        findPreference<Preference>("wear_countdown_drain")?.isVisible = face == "countdown"
+        findPreference<Preference>("wear_split_panel")?.isVisible = face == "split"
         updateBlurRadiusEnabled()
 
         listOf(

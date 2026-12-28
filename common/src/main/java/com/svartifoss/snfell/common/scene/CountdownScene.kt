@@ -20,12 +20,9 @@ import com.svartifoss.snfell.common.scene.ScenePen.Companion.WHITE
  * water out of a tank. The title and the artist run around its two sides.
  */
 internal object CountdownScene : Scene() {
-    private const val UPPER = 102f
-    private const val LOWER = 186.5f
-
-    /** The top of the upper digits and the foot of the lower ones, which is where the draining ends. */
-    private const val FULL = 21f
-    private const val EMPTY = 187f
+    private const val GAP = 4f
+    private const val ROW_HEIGHT = 77f
+    private const val ROW_WIDTH = 112f
 
     private const val AROUND = 95f
 
@@ -53,10 +50,25 @@ internal object CountdownScene : Scene() {
                 designed.tracking)
     }
 
-    /** The baseline that leaves [digits] around the middle of where the [designed] ones stand. */
-    private fun centred(pen: ScenePen, baseline: Float, designed: Lettering, digits: Lettering): Float =
-            baseline - (pen.inkOf("88", designed.font).above * designed.size -
-                    pen.inkOf("88", digits.font).above * digits.size) / 2f
+    /** A common size and baseline for every digit, including families with old-style figures. */
+    internal class Rows(font: SceneFont, time: SceneType, width: Float, above: Float, below: Float) {
+        private val tracking = DIGITS.tracking / DIGITS.size + time.trackingEm
+        private val size = minOf(ROW_HEIGHT / (above + below), ROW_WIDTH / (width + tracking.coerceAtLeast(0f))) *
+                time.scale.coerceIn(.5f, 1f)
+        val letters = Lettering(font, size, tracking * size)
+        val top = CENTER - GAP / 2f - (above + below) * size
+        val bottom = SIZE - top
+        val upper = CENTER - GAP / 2f - below * size
+        val lower = CENTER + GAP / 2f + above * size
+    }
+
+    private fun rows(pen: ScenePen, time: SceneType): Rows {
+        val font = time.font(DIGITS.font)
+        val digits = (0..9).map { pen.inkOf(it.toString(), font) }
+        val width = maxOf(digits.maxOf { it.width } * 2f, pen.inkOf("88", font).width, .1f)
+        return Rows(font, time, width, digits.maxOf { it.above }.coerceAtLeast(.1f),
+                digits.maxOf { it.below }.coerceAtLeast(0f))
+    }
 
     override fun prepare(song: SceneSong, pen: ScenePen): Prepared = Tank(song, pen)
 
@@ -65,12 +77,10 @@ internal object CountdownScene : Scene() {
         private val still = filling(song, pen, paused = true)
         private val dark = song.colors.m[16]
         private val time = song.type.time
-        // Smaller where asked, and never larger than the glass.
-        private val digits = digitsIn(pen, DIGITS, time.font(DIGITS.font)).let {
-            Lettering(it.font, it.size * time.scale.coerceIn(.5f, 1f), it.tracking + time.trackingEm * it.size)
-        }
-        private val upper = centred(pen, UPPER, DIGITS, digits)
-        private val lower = centred(pen, LOWER, DIGITS, digits)
+        private val rows = rows(pen, time)
+        private val digits = rows.letters
+        private val upper = rows.upper
+        private val lower = rows.lower
         private val title = ArcText(pen, song.type.title.said(song.title), song.type.title.lettering(TITLE, most = 1.2f),
                 AROUND, LEFT, SPAN, SceneMath.LEAST_TITLE)
         private val artist = ArcText(pen, song.type.artist.said(song.artist),
@@ -95,12 +105,16 @@ internal object CountdownScene : Scene() {
                 pen.text(below, CENTER, lower, digits, dark)
                 return
             }
-            val cover = if (now.flow < .5f) still else filled
-            write(pen, cover, .27f * time.alpha)
-            pen.canvas.save()
-            pen.canvas.clipRect(0f, lerp(FULL, EMPTY, if (now.progress == null) 0f else now.heard), SIZE, SIZE)
-            write(pen, cover, time.alpha)
-            pen.canvas.restore()
+            if (now.countdownDrain && now.progress != null) {
+                val cover = if (now.flow < .5f) still else filled
+                write(pen, cover, .27f * time.alpha)
+                pen.canvas.save()
+                pen.canvas.clipRect(0f, lerp(rows.top, rows.bottom, now.heard), SIZE, SIZE)
+                write(pen, cover, time.alpha)
+                pen.canvas.restore()
+            } else {
+                write(pen, if (now.countdownDrain && now.flow < .5f) still else filled, time.alpha)
+            }
             if (now.showTitle) title.draw(pen, titleInk)
             if (now.showArtist) artist.draw(pen, artistInk)
         }
@@ -114,7 +128,7 @@ internal object CountdownScene : Scene() {
     /** What the digits are filled with. A paused song has no colours. */
     private fun filling(song: SceneSong, pen: ScenePen, paused: Boolean): Shader {
         val picture: Bitmap = pen.paint(song.scale) {
-            val cover = song.cover?.shader(0f, 0f, SIZE, SIZE) ?: LinearGradient(0f, FULL, 0f, EMPTY,
+            val cover = song.cover?.shader(0f, 0f, SIZE, SIZE) ?: LinearGradient(0f, CENTER - ROW_HEIGHT, 0f, CENTER + ROW_HEIGHT,
                     song.colors.m[70], song.colors.m[40], Shader.TileMode.CLAMP)
             val paint = shade(cover)
             if (paused) paint.colorFilter = GREY
@@ -163,7 +177,7 @@ internal object CountdownScene : Scene() {
 
     override fun lines(now: SceneMoment): List<SceneLine> = if (showsClock(now)) emptyList() else listOf(
             SceneLine(SceneLine.Part.CLOCK, y = 209f, size = 13f, color = faded(WHITE, .75f),
-                    width = 2f * halfWidth(209f, 6f), top = 194f, marksPause = true))
+                    width = 2f * halfWidth(209f, 6f), top = 196f, marksPause = true))
 
     override fun block(now: SceneMoment): SceneBlock? = message(now, top = 66f, bottom = 158f, width = 164f)
 

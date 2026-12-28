@@ -582,6 +582,9 @@ object MiscPreferences {
     val WEAR_CUSTOM_THEME_REVISION: PreferenceDefinition<Int> =
             SimplePreferenceDefinition("wear_custom_theme_revision", 0)
 
+    val WEAR_COUNTDOWN_DRAIN: PreferenceDefinition<Boolean> =
+            SimplePreferenceDefinition("wear_countdown_drain", true)
+
     /** Show the current song title on the interactive player. Status/error messages are kept
      *  visible even when this is off so disabling metadata never hides important feedback. */
     val WEAR_SHOW_TRACK_TITLE: PreferenceDefinition<Boolean> =
@@ -1775,6 +1778,7 @@ object MiscPreferences {
             WEAR_CLOCK_FONT_TRACKING, WEAR_LYRICS_FONT,
             WEAR_METADATA_SHOW_CORE, WEAR_METADATA_SHOW_RELEASE, WEAR_METADATA_SHOW_CREDITS,
             WEAR_METADATA_SHOW_IDENTIFIERS, WEAR_METADATA_SHOW_TECHNICAL,
+            WEAR_COUNTDOWN_DRAIN,
             WEAR_METADATA_SHOW_PLAYBACK, WEAR_SPLIT_PANEL,
             METADATA_LOOKUP_ENABLED,
             WEAR_ARTIST_ADAPTIVE_CONTRAST, WEAR_CLOCK_ADAPTIVE_CONTRAST, WEAR_PROGRESS_GRADIENT,

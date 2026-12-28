@@ -188,6 +188,7 @@ internal object WatchSearchTargetResolver {
                 key == "wear_chat_show_cover" && face != "chat" ||
                 // wear_metadata_cover_shape / wear_metadata_show_cover need no entry here: the
                 // "wear_metadata_" prefix check above already redirects both.
+                key == "wear_countdown_drain" && face != "countdown" ||
                 key == "wear_split_panel" && face != "split" ||
                 key == "wear_classic_icons_visible" && face !in PlayerEditorModel.PLAYER_CONTROLS_FACES ||
                 key == "wear_internal_progress_visible" && face !in PlayerEditorModel.INTERNAL_PROGRESS_FACES ||

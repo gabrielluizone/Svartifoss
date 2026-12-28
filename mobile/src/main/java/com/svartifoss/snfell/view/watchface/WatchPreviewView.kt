@@ -629,6 +629,7 @@ class WatchPreviewView @JvmOverloads constructor(
     private var wearLyricsFontKey = WatchTypography.LYRICS_FONT_FOLLOW
     private var wearTrackTimeFontKey = WatchTypography.TRACK_TIME_FONT_FOLLOW
     private var timeCountsUp: Boolean? = null
+    private var countdownDrain = true
     private var artStyle = "cover"
     private var artFilter = "none"
     private var accentFloor = AccentFloorStyle.DEFAULT
@@ -1712,6 +1713,7 @@ class WatchPreviewView @JvmOverloads constructor(
         wearLyricsFontKey = readString("wear_lyrics_font", WatchTypography.LYRICS_FONT_FOLLOW)
         wearTrackTimeFontKey = readString(
                 "wear_track_time_font", WatchTypography.TRACK_TIME_FONT_FOLLOW)
+        countdownDrain = readBoolean("wear_countdown_drain", true)
         timeCountsUp = TrackTimeFormat.countsUp(readString("wear_track_time_count", "design"))
         artStyle = readString("album_art_style", "cover")
         artFilter = readString("album_art_filter", "none")
@@ -13462,6 +13464,7 @@ class WatchPreviewView @JvmOverloads constructor(
         showArtist = showTrackArtist
         showTime = scene.drawsTime && trackTimeVisible()
         countsUp = timeCountsUp
+        countdownDrain = this@WatchPreviewView.countdownDrain
         showButtons = playerControlsVisible && screenThemeSpec().iconAlpha > 0f
         next = scenes.nextOf(sampleAlternateArt)
         nextTitle = context.getString(R.string.preview_sample_next_title)

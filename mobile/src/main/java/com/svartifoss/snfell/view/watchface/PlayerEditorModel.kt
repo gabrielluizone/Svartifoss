@@ -88,6 +88,7 @@ internal enum class PlayerControl {
     CHAT_SHOW_COVER,
     METADATA_COVER_SHAPE,
     METADATA_SHOW_COVER,
+    COUNTDOWN_DRAIN,
     SPLIT_PANEL,
     EXPRESSIVE_SEEK,
     SEEK_MARKER,
@@ -295,6 +296,10 @@ internal object PlayerEditorModel {
                     MiscPreferences.WEAR_METADATA_SHOW_COVER,
                     PlayerSlot.LAYOUT,
                     PlayerControl.METADATA_SHOW_COVER),
+            toggle(
+                    MiscPreferences.WEAR_COUNTDOWN_DRAIN,
+                    PlayerSlot.LAYOUT,
+                    PlayerControl.COUNTDOWN_DRAIN),
             choice(
                     MiscPreferences.WEAR_SPLIT_PANEL,
                     PlayerSlot.LAYOUT,
@@ -538,6 +543,7 @@ internal object PlayerEditorModel {
         PlayerControl.NOTE_COVER_SHAPE, PlayerControl.NOTE_SHOW_COVER -> face == "note"
         PlayerControl.CHAT_COVER_SHAPE, PlayerControl.CHAT_SHOW_COVER -> face == "chat"
         PlayerControl.METADATA_COVER_SHAPE, PlayerControl.METADATA_SHOW_COVER -> face == "metadata"
+        PlayerControl.COUNTDOWN_DRAIN -> face == "countdown"
         PlayerControl.SPLIT_PANEL -> face == "split"
         PlayerControl.EXPRESSIVE_SEEK -> face == "expressive"
         PlayerControl.PLAYER_CONTROLS -> face in PLAYER_CONTROLS_FACES

@@ -6,6 +6,7 @@ import test from "node:test";
 import {
     ALLOWED_BASE_FACES as ADMIN_ALLOWED_BASE_FACES,
     has443Settings as adminHas443Settings,
+    has444Settings as adminHas444Settings,
     SETTING_KEYS as ADMIN_SETTING_KEYS,
     SETTING_TYPES as ADMIN_SETTING_TYPES,
 } from "../../docs/admin/theme-profile-schema.mjs";
@@ -14,6 +15,7 @@ import {
     COMMUNITY_THEME_CONSTRAINTS,
     defaultSettingsForFace,
     has443Settings,
+    has444Settings,
     isOriginalityApplicableSetting,
     MINIMUM_APP_VERSION,
     minimumAppVersionForSettings,
@@ -571,7 +573,7 @@ test("individual title and artist fonts retain their Flex contracts", () => {
 test("the published vocabulary is pinned to the app version that can read it", () => {
     assert.deepEqual(
         { settings: SETTING_KEYS.length, minimumAppVersion: MINIMUM_APP_VERSION },
-        { settings: 203, minimumAppVersion: "4.4.4" },
+        { settings: 204, minimumAppVersion: "5.0" },
     );
 });
 
@@ -636,20 +638,39 @@ test("every per-value version names values the vocabulary really has", () => {
 test("a complete approved intake creates a preview-free public profile", () => {
     const candidate = validateApprovedDocument(approvedDocument());
 
-    assert.equal(SETTING_KEYS.length, 203);
+    assert.equal(SETTING_KEYS.length, 204);
     assert.equal(candidate.id, ID);
     assert.equal(candidate.publicProfile.author, "Theme maker");
     assert.equal(candidate.publicProfile.publishedAt, PUBLISHED_AT);
-    assert.equal(candidate.summary.minimumAppVersion, "4.4.4");
+    assert.equal(candidate.summary.minimumAppVersion, "5.0");
     assert.equal(Object.hasOwn(candidate.publicProfile, "moderationPreviewWebpBase64"), false);
     assert.deepEqual(Object.keys(candidate.publicProfile.settings), SETTING_KEYS);
+});
+
+const SCENE_SETTINGS = ["wear_countdown_drain"];
+
+test("queued 4.4.4 profiles gain the scene defaults after their original digest is checked", () => {
+    const document = approvedDocument({ clientVersion: "4.4.4" });
+    const current = validateApprovedDocument(document);
+    const profile = JSON.parse(document.data.profileJson);
+    for (const key of SCENE_SETTINGS) delete profile.settings[key];
+    const keys = Object.keys(profile.settings).sort();
+    for (const accepts of [has444Settings, adminHas444Settings]) {
+        assert.equal(accepts(profile.baseFace, keys), true);
+        assert.equal(accepts("kitkat", keys), true);
+        assert.equal(accepts(profile.baseFace, keys.slice(1)), false);
+    }
+    document.data.profileJson = JSON.stringify(profile);
+    assertValidationCode(() => validateApprovedDocument(document), "settings-digest-mismatch");
+    document.data.settingsDigest = canonicalSettingsDigest(profile.baseFace, profile.settings);
+    assert.deepEqual(validateApprovedDocument(document), current);
 });
 
 test("queued 4.4.3 profiles keep their fingerprint check and gain the current defaults", () => {
     const document = approvedDocument({ clientVersion: "4.4.3" });
     const current = validateApprovedDocument(document);
     const profile = JSON.parse(document.data.profileJson);
-    for (const key of ["wear_skip_icon", "wear_center_touch_size", "wear_transport_style"]) {
+    for (const key of [...SCENE_SETTINGS, "wear_skip_icon", "wear_center_touch_size", "wear_transport_style"]) {
         delete profile.settings[key];
     }
     const keys = Object.keys(profile.settings).sort();

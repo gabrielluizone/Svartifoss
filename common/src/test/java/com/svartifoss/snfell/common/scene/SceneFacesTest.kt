@@ -120,6 +120,24 @@ class SceneFacesTest {
     private val screens = listOf(192f, 213f, 225f, 240f)
 
     @Test
+    fun `countdown centres both rows between the arcs and above the clock at every size`() {
+        val clock = CountdownScene.lines(SceneMoment()).single()
+        for (screen in screens) for (width in listOf(.8f, 1.6f)) for (scale in listOf(.5f, 1f, 1.5f)) {
+            val rows = CountdownScene.Rows(SceneFont("alegreya"), SceneType(scale = scale, trackingEm = .1f),
+                    width, .72f, .08f)
+            val unit = screen / SceneMath.SIZE
+            val size = rows.letters.size
+            val top = rows.upper - .72f * size
+            val bottom = rows.lower + .08f * size
+            assertEquals(screen / 2f, unit * (top + bottom) / 2f, .001f)
+            assertTrue(bottom < clock.top)
+            assertTrue(rows.upper + .08f * size < rows.lower - .72f * size)
+            assertTrue(width * size + rows.letters.tracking <= 112.01f)
+            assertTrue(SceneMath.halfWidth(top, 3f) >= 56f)
+        }
+    }
+
+    @Test
     fun `every line has its room inside the glass on every watch`() {
         forEachLine { face, line, scale ->
             val size = line.sizeAt(scale, setting = 1f) / scale

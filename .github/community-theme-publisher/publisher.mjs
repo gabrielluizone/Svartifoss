@@ -11,6 +11,7 @@ import {
     compareAppVersions,
     defaultSettingsForFace,
     has443Settings,
+    has444Settings,
     MAX_PROFILE_JSON_BYTES,
     MAX_PUBLIC_TEXT_LENGTH,
     MAX_SETTING_TEXT_LENGTH,
@@ -460,6 +461,7 @@ function validateSubmissionProfile(rawProfile, expectedId, expectedName, expecte
     const createdAt = assertTimestampMillis(profile.createdAt, "invalid-profile-created-at");
     const updatedAt = assertTimestampMillis(profile.updatedAt, "invalid-profile-updated-at");
     if (updatedAt < createdAt) fail("invalid-profile-timestamps");
+    const keys = Object.keys(profile.settings ?? {}).sort();
     assertExactInteger(profile.revision, PROFILE_REVISION, "unsupported-profile-revision");
 
     return {
@@ -471,7 +473,7 @@ function validateSubmissionProfile(rawProfile, expectedId, expectedName, expecte
         updatedAt,
         revision: PROFILE_REVISION,
         settings: validateSettingsInternal(profile.settings, {
-            requireComplete: !has443Settings(baseFace, Object.keys(profile.settings ?? {}).sort()),
+            requireComplete: !has443Settings(baseFace, keys) && !has444Settings(baseFace, keys),
         }),
     };
 }

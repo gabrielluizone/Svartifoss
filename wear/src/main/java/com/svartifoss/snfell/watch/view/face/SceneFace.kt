@@ -174,6 +174,7 @@ private fun SceneMoment.take(face: SceneFace, state: NowPlayingFaceState, colors
     showArtist = if (song != null) song.showArtist else state.artist.isNotBlank()
     showTime = face.drawsTime && state.showTrackTime && song != null
     countsUp = state.timeCountsUp
+    countdownDrain = state.countdownDrain
     showButtons = state.showsButtons
     // The queue has an order while it is shuffled too, and the player does not follow it.
     nextTitle = if (state.shuffled) "" else state.upNextTitle
