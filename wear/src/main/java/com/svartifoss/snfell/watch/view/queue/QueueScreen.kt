@@ -1,6 +1,7 @@
 package com.svartifoss.snfell.watch.view.queue
 
 import android.graphics.Bitmap
+import android.graphics.RectF
 import android.util.LruCache
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
@@ -36,6 +37,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.RoundRect
@@ -44,14 +46,19 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.Outline
+import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.graphics.addOutline
+import androidx.compose.ui.graphics.asAndroidPath
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.drawOutline
+import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.translate
+import androidx.compose.ui.graphics.nativeCanvas
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalDensity
@@ -93,7 +100,9 @@ import com.svartifoss.snfell.common.QueueRowLayout
 import com.svartifoss.snfell.common.QueueRowOutline
 import com.svartifoss.snfell.common.QueueRowShape
 import com.svartifoss.snfell.common.QueueRowSkin
+import com.svartifoss.snfell.common.QueuePanelRow
 import com.svartifoss.snfell.common.QueueRowSkins
+import com.svartifoss.snfell.common.panel.SkinPen
 import com.svartifoss.snfell.common.QueueShape
 import com.svartifoss.snfell.common.QueueShortcutLink
 import com.svartifoss.snfell.common.QueueStyleSpec
@@ -219,7 +228,29 @@ enum class QueueStyle(val token: String) {
     STRATA("strata"),
     /** The queue as a route: every cover a station on one line through the list, the stretch
      *  already played in the album's colour and the playing entry held in a soft capsule. */
-    ROUTE("route");
+    ROUTE("route"),
+
+    /** The queues of the newer layouts, drawn by their panel skins. Basalt has its own above. */
+    SATELLITE("satellite"),
+    MOVEMENT("movement"),
+    SWELL("swell"),
+    CASSETTE("cassette"),
+    ACOUSTIC("acoustic"),
+    LUNAR("lunar"),
+    DEPARTURES("departures"),
+    CUTOUT("cutout"),
+    TUNER("tuner"),
+    COUNTDOWN("countdown"),
+    TICKET("ticket"),
+    TRANSIT("transit"),
+    SIDE_A("side_a"),
+    WHEEL("wheel"),
+    STARS("stars"),
+    ENCORE("encore"),
+    BENTO("bento"),
+    EIGHT_BIT("eight_bit"),
+    KALEIDO("kaleido"),
+    COOKIE("cookie");
 
     companion object {
         fun fromPref(value: String?): QueueStyle = when (value) {
@@ -253,7 +284,7 @@ enum class QueueStyle(val token: String) {
             "basalt" -> BASALT
             "strata" -> STRATA
             "route" -> ROUTE
-            else -> GLASS
+            else -> entries.firstOrNull { it.token == value } ?: GLASS
         }
 
         /** Every variation that fills the pill with the entry's artwork. */
@@ -982,6 +1013,8 @@ private fun QueueRow(
     }
     val background = remember(skin) { skin.fill.toBrush() }
     val onRow = Color(skin.onColor)
+    val panel = skin.panel
+    val pen = rememberSkinPen(panel)
 
     // background(shape) draws an anti-aliased outline directly; the previous
     // clip(RoundedCornerShape) forced an offscreen saveLayer PER ROW on every scroll frame
@@ -1011,7 +1044,9 @@ private fun QueueRow(
             modifier = Modifier
                     .fillMaxWidth()
                     .then(if (rowAlpha < 1f) Modifier.alpha(rowAlpha) else Modifier)
-                    .background(background, shape)
+                    .then(
+                            if (panel != null && pen != null) Modifier.panelRow(panel, pen)
+                            else Modifier.background(background, shape))
                     .then(
                             if (coverImage != null) {
                                 // Only this style pays for the clip (and its per-row saveLayer,
@@ -1095,6 +1130,12 @@ private fun QueueRow(
                         contentScale = ContentScale.Crop,
                         modifier = Modifier
                                 .size(metrics.artworkSize)
+                                .then(
+                                        if (panel != null && pen != null) {
+                                            Modifier.panelCover(panel, pen, coverClip)
+                                        } else {
+                                            Modifier
+                                        })
                                 .clip(coverClip)
                 )
                 Spacer(Modifier.width(10.dp))
@@ -1136,6 +1177,30 @@ private fun QueueRow(
         }
     }
 }
+
+/** What a layout's queue row draws with, or null for every other style. */
+@Composable
+private fun rememberSkinPen(panel: QueuePanelRow?): SkinPen? {
+    val density = LocalDensity.current.density
+    return remember(panel == null, density) { panel?.let { SkinPen(density) } }
+}
+
+private fun Modifier.panelRow(panel: QueuePanelRow, pen: SkinPen): Modifier = drawBehind {
+    drawIntoCanvas { panel.row(pen.on(it.nativeCanvas), RectF(0f, 0f, size.width, size.height)) }
+}
+
+/** The layout's decoration, drawn over the cover and free to reach just past it. */
+private fun Modifier.panelCover(panel: QueuePanelRow, pen: SkinPen, clip: Shape): Modifier =
+        drawWithCache {
+            val outline = Path().apply {
+                addOutline(clip.createOutline(size, layoutDirection, this@drawWithCache))
+            }.asAndroidPath()
+            val box = RectF(0f, 0f, size.width, size.height)
+            onDrawWithContent {
+                drawContent()
+                drawIntoCanvas { panel.cover(pen.on(it.nativeCanvas), box, outline) }
+            }
+        }
 
 /** A row's cover, or that it is still being read. */
 private class RowCover(val picture: Bitmap?, val awaited: Boolean = false)
@@ -1390,10 +1455,14 @@ private fun LoadMoreRow(
     val background = remember(skin) { skin.fill.toBrush() }
     val shape = remember(appearance.outline) { QueueOutlineShape(appearance.outline) }
     val border = skin.border
+    val panel = skin.panel
+    val pen = rememberSkinPen(panel)
     Box(
             modifier = Modifier
                     .fillMaxWidth()
-                    .background(background, shape)
+                    .then(
+                            if (panel != null && pen != null) Modifier.panelRow(panel, pen)
+                            else Modifier.background(background, shape))
                     .then(
                             if (border != null) {
                                 Modifier.border(border.widthDp.dp, Color(border.color), shape)

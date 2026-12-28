@@ -1,5 +1,6 @@
 package com.svartifoss.snfell.common.panel
 
+import com.svartifoss.snfell.common.QueueStyles
 import com.svartifoss.snfell.common.color.Legibility
 import com.svartifoss.snfell.common.scene.SceneFaces
 import org.junit.Assert.assertEquals
@@ -30,5 +31,13 @@ class PanelSkinsTest {
                 assertTrue("${skin.key} on", Legibility.meets(skin.onInk(colors), skin.onFill(colors), Legibility.GLYPH))
             }
         }
+    }
+
+    @Test
+    fun everyLayoutHasAQueueUnderItsOwnKey() {
+        SceneFaces.KEYS.forEach { assertTrue(it, QueueStyles.isKnown(it)) }
+        // Basalt's queue is older than the panels and is drawn by the queue itself.
+        assertEquals(SceneFaces.KEYS.toSet() - "basalt",
+                QueueStyles.ALL.filter { it.skinned }.map { it.token }.toSet())
     }
 }

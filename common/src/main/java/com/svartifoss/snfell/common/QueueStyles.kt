@@ -42,7 +42,12 @@ data class QueueStyleSpec(
          *  backdrop is soft enough for the two not to read as the same picture twice. */
         val keepsThumbnailOverCover: Boolean = false,
         /** Strings every entry's cover on one line through the queue: the Route style. */
-        val route: Boolean = false
+        val route: Boolean = false,
+        /**
+         * The queue of a layout, drawn by the panel skin of the same name, outline and all. Its
+         * [outline] then only says where the cover and the text go.
+         */
+        val skinned: Boolean = false
 ) {
     /** Whether the rows lead with the entry's own thumbnail, which is what a cover shape cuts. */
     val drawsThumbnail: Boolean
@@ -68,10 +73,14 @@ object QueueStyles {
             drawsOutline: Boolean = true,
             fillsWithCover: Boolean = false,
             keepsThumbnailOverCover: Boolean = false,
-            route: Boolean = false
+            route: Boolean = false,
+            skinned: Boolean = false
     ) = QueueStyleSpec(
             token, outline, verticalPadding, spacing, coverCorner,
-            drawsOutline, fillsWithCover, keepsThumbnailOverCover, route)
+            drawsOutline, fillsWithCover, keepsThumbnailOverCover, route, skinned)
+
+    private fun layout(token: String, radius: Float, coverCorner: Float) =
+            spec(token, rounded(radius), 12f, 6f, coverCorner, skinned = true)
 
     val ALL: List<QueueStyleSpec> = listOf(
             spec("glass", rounded(26f), 12f, 6f, .5f),
@@ -112,7 +121,28 @@ object QueueStyles {
             spec("strata", rounded(6f), 12f, 3f, .2f),
             // Only the playing row has an outline to draw - the soft capsule around "you are
             // here" - and the covers are stations, so they default to circles on the line.
-            spec(ROUTE_TOKEN, rounded(QueueRowOutline.STADIUM), 10f, 2f, .5f, route = true))
+            spec(ROUTE_TOKEN, rounded(QueueRowOutline.STADIUM), 10f, 2f, .5f, route = true),
+            // The queues of the newer layouts. Basalt has its own above.
+            layout("satellite", QueueRowOutline.STADIUM, .5f),
+            layout("movement", QueueRowOutline.STADIUM, .5f),
+            layout("swell", 22f, .35f),
+            layout("cassette", 9f, .12f),
+            layout("acoustic", 11f, .5f),
+            layout("lunar", 13f, .5f),
+            layout("departures", 7f, .1f),
+            layout("cutout", 4f, .16f),
+            layout("tuner", 10f, .5f),
+            layout("countdown", QueueRowOutline.STADIUM, .5f),
+            layout("ticket", 9f, .14f),
+            layout("transit", 9f, .5f),
+            layout("side_a", QueueRowOutline.STADIUM, .5f),
+            layout("wheel", 20f, .5f),
+            layout("stars", QueueRowOutline.STADIUM, .5f),
+            layout("encore", 4f, .06f),
+            layout("bento", 17f, .28f),
+            layout("eight_bit", 4f, 0f),
+            layout("kaleido", 12f, .2f),
+            layout("cookie", QueueRowOutline.STADIUM, .5f))
 
     private val BY_TOKEN: Map<String, QueueStyleSpec> = ALL.associateBy { it.token }.also {
         check(it.size == ALL.size) { "Queue style tokens must be unique" }
@@ -135,7 +165,9 @@ object QueueStyles {
  * Each choice is honoured only where it can be seen, and the reconciliation lives here so that
  * the watch, the phone's miniature and the settings screen cannot disagree about it:
  *  - the pill shape is ignored for a style that draws no outline ([QueueStyleSpec.drawsOutline]),
- *    whose rows would look the same whatever it said, and the picker is hidden beside it;
+ *    whose rows would look the same whatever it said, and for a layout's queue
+ *    ([QueueStyleSpec.skinned]), whose outline is part of its drawing. The picker is hidden beside
+ *    both;
  *  - the cover shape is ignored for a style that fills the row with the cover instead of leading
  *    with a thumbnail, which leaves nothing for it to cut.
  * A choice that does not apply is left stored, not cleared, so going back to a style it suits
@@ -167,7 +199,7 @@ object QueueAppearance {
             coverShapeToken: String?
     ): QueueRowAppearance {
         val style = QueueStyles.spec(styleToken)
-        val rowShapeApplies = style.drawsOutline
+        val rowShapeApplies = style.drawsOutline && !style.skinned
         val coverShapeApplies = style.drawsThumbnail
         val outline = QueueRowShape.fromPreference(rowShapeToken).outline
                 ?.takeIf { rowShapeApplies }
@@ -189,7 +221,8 @@ object QueueAppearance {
     fun coverShape(value: String?): CoverShape? = CoverShape.parse(value)
 
     /** Whether the pill-shape picker has anything to act on beside [styleToken]. */
-    fun rowShapeApplies(styleToken: String?): Boolean = QueueStyles.spec(styleToken).drawsOutline
+    fun rowShapeApplies(styleToken: String?): Boolean =
+            QueueStyles.spec(styleToken).let { it.drawsOutline && !it.skinned }
 
     /** Whether the cover-shape picker has anything to act on beside [styleToken]. */
     fun coverShapeApplies(styleToken: String?): Boolean =

@@ -1,7 +1,13 @@
 package com.svartifoss.snfell.common
 
+import android.graphics.Path
+import android.graphics.RectF
 import androidx.core.graphics.ColorUtils
 import com.svartifoss.snfell.common.color.Legibility
+import com.svartifoss.snfell.common.panel.PanelColors
+import com.svartifoss.snfell.common.panel.PanelSkin
+import com.svartifoss.snfell.common.panel.PanelSkins
+import com.svartifoss.snfell.common.panel.SkinPen
 import kotlin.math.roundToInt
 
 /** How a queue row is filled. Transparent is a [Solid] of `0`. */
@@ -51,7 +57,31 @@ data class QueueRowSkin(
         /** A stroke along the foot of the row, independent of [border]. */
         val underline: QueueRowStroke? = null,
         /** Layers laid along the foot of the row, lowest first (Strata). */
-        val strata: List<Int>? = null)
+        val strata: List<Int>? = null,
+        /** Set on a layout's queue, which its skin draws instead of [fill] and the marks. */
+        val panel: QueuePanelRow? = null)
+
+/** A queue row of a layout: what its [PanelSkin] draws for the row and on the cover. */
+class QueuePanelRow(
+        private val skin: PanelSkin,
+        private val colors: PanelColors,
+        /** How far a row that is not playing sits back. */
+        private val dim: Float,
+        private val playing: Boolean
+) {
+    fun row(pen: SkinPen, r: RectF) {
+        pen.dim(dim)
+        skin.row(pen, r, colors, quiet = !(playing && skin.queueOrnaments))
+        pen.dim(0f)
+    }
+
+    /** What goes on the cover in [box], cut along [outline]. */
+    fun cover(pen: SkinPen, box: RectF, outline: Path) {
+        pen.dim(dim)
+        skin.coverFrame(pen, box, outline, colors, skin.fill(colors), playing)
+        pen.dim(0f)
+    }
+}
 
 /**
  * The colours the Route style draws its line and its stations with.
@@ -100,6 +130,25 @@ object QueueRowSkins {
     /** What a transparent row shows through to: the queue screen's black. */
     private const val QUEUE_GROUND = BLACK
 
+    /** How far the rows of a layout's queue that are not playing sit back: a dark surface takes
+     *  more than a paper one before it reads as set apart rather than switched off. */
+    private const val LAYOUT_ROW_DIM = .34f
+    private const val LAYOUT_PAPER_DIM = .2f
+    private const val PAPER_LUMINANCE = .3
+
+    private fun layoutRow(skin: PanelSkin, isPlaying: Boolean, colors: PanelColors): QueueRowSkin {
+        val dim = when {
+            isPlaying -> 0f
+            ColorUtils.calculateLuminance(skin.fill(colors)) > PAPER_LUMINANCE -> LAYOUT_PAPER_DIM
+            else -> LAYOUT_ROW_DIM
+        }
+        val surface = ColorUtils.blendARGB(skin.fill(colors), BLACK, dim)
+        return QueueRowSkin(
+                fill = QueueRowFill.Solid(surface),
+                onColor = Legibility.on(skin.ink(colors), surface, Legibility.TEXT),
+                panel = QueuePanelRow(skin, colors, dim, isPlaying))
+    }
+
     /**
      * The skin of one row of style [token], for the playing entry or any other ([isPlaying]),
      * from the queue's resolved [accent] and its two companions.
@@ -113,6 +162,10 @@ object QueueRowSkins {
     ): QueueRowSkin {
         val lit = PaletteTransforms.surfaceAccent(accent)
         val style = QueueStyles.spec(token)
+        val layoutSkin = if (style.skinned) PanelSkins.of(style.token) else null
+        if (layoutSkin != null) {
+            return layoutRow(layoutSkin, isPlaying, PanelColors(accent, secondary, tertiary))
+        }
         if (style.fillsWithCover) {
             // The cover itself is painted by the row, under a scrim (see coverScrim); this is the
             // fill that shows where an entry has no artwork, matching Glass so an art-less row is
