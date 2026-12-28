@@ -2,6 +2,7 @@ package com.svartifoss.snfell.common
 
 import android.graphics.Path
 import android.graphics.RectF
+import kotlin.math.min
 
 /**
  * A cover's silhouette as an `android.graphics.Path`, for the places that draw with a Canvas (the
@@ -14,20 +15,27 @@ import android.graphics.RectF
  */
 object CoverShapePaths {
 
+    /** A window of any proportion: the corners are parts of its shorter side, and Cookie and Moon stay round. */
     fun path(shape: CoverShape, rect: RectF): Path = when {
         shape.isSuperellipse -> superellipse(rect)
         shape.isLobed -> lobes(rect)
-        else -> rounded(rect, shape.radii(rect.width()))
+        shape.isMoon -> disc(rect)
+        else -> rounded(rect, shape.radii(min(rect.width(), rect.height())))
     }
 
     fun path(corners: CoverCorners, rect: RectF): Path = when {
         corners.superellipse -> superellipse(rect)
         corners.lobed -> lobes(rect)
-        else -> rounded(rect, corners.radii(rect.width()))
+        corners.moon -> disc(rect)
+        else -> rounded(rect, corners.radii(min(rect.width(), rect.height())))
     }
 
     private fun rounded(rect: RectF, radii: FloatArray) = Path().apply {
         addRoundRect(rect, radii, Path.Direction.CW)
+    }
+
+    private fun disc(rect: RectF) = Path().apply {
+        addCircle(rect.centerX(), rect.centerY(), min(rect.width(), rect.height()) / 2f, Path.Direction.CW)
     }
 
     private fun superellipse(rect: RectF) =

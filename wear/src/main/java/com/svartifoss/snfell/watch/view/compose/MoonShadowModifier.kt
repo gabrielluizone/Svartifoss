@@ -20,7 +20,10 @@ fun Modifier.moonShadow(moon: Boolean, heard: Float): Modifier {
     val box = remember { RectF() }
     return drawWithContent {
         drawContent()
-        box.set(0f, 0f, size.width, size.height)
+        // The moon is round, also in a window that is not square.
+        val side = size.minDimension
+        box.set((size.width - side) / 2f, (size.height - side) / 2f,
+                (size.width + side) / 2f, (size.height + side) / 2f)
         drawIntoCanvas { shadow.draw(it.nativeCanvas, box, heard) }
     }
 }
