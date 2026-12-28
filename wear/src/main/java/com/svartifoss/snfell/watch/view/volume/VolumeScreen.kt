@@ -38,6 +38,8 @@ import com.svartifoss.snfell.common.R as commonR
 import com.svartifoss.snfell.watch.view.CircularVolumeBar
 import com.svartifoss.snfell.watch.view.VolumeControlAxis
 import com.svartifoss.snfell.watch.view.VolumeLayout
+import com.svartifoss.snfell.common.panel.PanelColors
+import com.svartifoss.snfell.common.panel.PanelSkins
 import com.svartifoss.snfell.watch.view.VolumeStyle
 import com.svartifoss.snfell.watch.view.panel.PanelAppearance
 import com.svartifoss.snfell.watch.view.panel.PanelBackdrop
@@ -100,6 +102,7 @@ fun VolumeScreen(
                 modifier = Modifier.fillMaxSize(),
                 factory = { CircularVolumeBar(it) },
                 update = { bar ->
+                    bar.skin = PanelSkins.of(appearance.volumeStyle)
                     bar.barStyle = VolumeStyle.fromPref(appearance.volumeStyle)
                     bar.barLayout = layout
                     bar.centeredMeter = centeredMeter
@@ -134,7 +137,13 @@ fun VolumeScreen(
                                 },
                                 y = readoutY),
                 lightArcBehind = VolumeStyle.fromPref(appearance.volumeStyle) == VolumeStyle.LIGHT,
-                afterStyle = { PanelReadout.applyAudioBlock(it, audioBlock, percent) })
+                afterStyle = {
+                    PanelSkins.of(appearance.volumeStyle)?.let { skin ->
+                        PanelReadout.applySkinPlate(it, skin, PanelColors(appearance.triad.primary,
+                                appearance.triad.secondary, appearance.triad.tertiary))
+                    }
+                    PanelReadout.applyAudioBlock(it, audioBlock, percent)
+                })
 
         if (centeredMeter) {
             PanelCenterPlayPauseTarget(onClick = onTogglePlayPause,

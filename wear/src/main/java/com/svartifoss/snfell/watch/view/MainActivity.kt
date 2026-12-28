@@ -238,6 +238,10 @@ import com.svartifoss.snfell.watch.view.panel.PanelReadout
 import com.svartifoss.snfell.watch.view.panel.QuickPanelBlockViews
 import com.svartifoss.snfell.watch.view.panel.QuickPanelFavorite
 import com.svartifoss.snfell.watch.view.panel.QuickPanelHost
+import com.svartifoss.snfell.common.panel.PanelColors
+import com.svartifoss.snfell.common.panel.PanelSkin
+import com.svartifoss.snfell.common.panel.PanelSkins
+import com.svartifoss.snfell.watch.view.panel.PanelSkinDrawable
 import com.svartifoss.snfell.watch.view.panel.QuickPanelSkin
 import com.svartifoss.snfell.watch.view.progress.ProgressActivity
 import com.svartifoss.snfell.watch.view.volume.VolumeActivity
@@ -2787,6 +2791,8 @@ class MainActivity : WearCompanionWatchActivity(),
                     // The awake Up Next pill's colours follow the accent, so refresh them here too.
                     upNextPillFill = upNextPillFillColor(),
                     upNextPillTextColor = awakeUpNextPillTint(),
+                    upNextPillSkin = awakeUpNextPillSkin(),
+                    upNextPillColors = quickPanelSkinColors(),
                     // Track changes can land mid-ambient - keep the AOD's album-mode tint
                     // following the new art's accent.
                     ambientTint = resolvedAodTint()
@@ -5558,6 +5564,7 @@ class MainActivity : WearCompanionWatchActivity(),
         progressBackdropStyle = faceString(MiscPreferences.WEAR_PROGRESS_BACKDROP_STYLE)
         quickPanelBackdropStyle = faceString(MiscPreferences.WEAR_QUICK_PANEL_BACKDROP_STYLE)
 
+        binding.volumeBar.skin = PanelSkins.of(faceString(MiscPreferences.WEAR_VOLUME_STYLE))
         binding.volumeBar.barStyle = VolumeStyle.fromPref(
                 faceString(MiscPreferences.WEAR_VOLUME_STYLE))
         binding.volumeBar.barLayout = VolumeLayout.fromPref(
@@ -5585,7 +5592,8 @@ class MainActivity : WearCompanionWatchActivity(),
         // The awake player pill shares the quick-panel Up Next style; refresh its resolved colours
         // so a style change updates the player pill too, not only the quick panel.
         updateFaceState {
-            it.copy(upNextPillFill = upNextPillFillColor(), upNextPillTextColor = awakeUpNextPillTint())
+            it.copy(upNextPillFill = upNextPillFillColor(), upNextPillTextColor = awakeUpNextPillTint(),
+                    upNextPillSkin = awakeUpNextPillSkin(), upNextPillColors = quickPanelSkinColors())
         }
         quickPanelLayout = faceString(MiscPreferences.WEAR_QUICK_PANEL_LAYOUT)
         // One switch drives every cover-capable pill (queue, menu, quick panel) rather than a
@@ -7844,7 +7852,8 @@ class MainActivity : WearCompanionWatchActivity(),
      * only when the compatibility "follow" option is selected. */
     private fun applyOverlayBackdrop(kind: OverlayKind): Boolean {
         val contentStyle = when (kind) {
-            OverlayKind.VOLUME -> binding.volumeBar.barStyle.name.lowercase()
+            OverlayKind.VOLUME -> binding.volumeBar.skin?.key
+                    ?: binding.volumeBar.barStyle.name.lowercase()
             OverlayKind.QUICK_ACTIONS -> quickPanelStyle
             OverlayKind.SEEK -> OverlayBackdropResolver.seekContentStyle(seekOverlayStyle)
         }
@@ -8307,11 +8316,7 @@ class MainActivity : WearCompanionWatchActivity(),
         override fun roundBackground() = inactiveQuickButtonBackground()
         override fun activeRoundBackground() = activeQuickButtonBackground()
         override fun tint() = quickPanelInactiveTint()
-        override fun activeTint() = if (quickPanelStyle in setOf("prism", "chrome", "holo", "sunset")) {
-            Color.WHITE
-        } else {
-            contrastingIconColor(activeQuickFillColor())
-        }
+        override fun activeTint() = activeQuickTint()
         override fun accent() = resolvedQuickPanelAccent()
         override fun typeface() = quickPanelTypeface()
         override fun rowHeightPx() = listRowHeightPx()
@@ -8825,6 +8830,9 @@ class MainActivity : WearCompanionWatchActivity(),
     /** Inactive background of a round quick-panel slot button, per [quickPanelStyle]. The active
      *  (accent-filled) look stays shared across styles. */
     private fun inactiveQuickButtonBackground(): android.graphics.drawable.Drawable {
+        PanelSkins.of(quickPanelStyle)?.let {
+            return PanelSkinDrawable.button(it, false, quickPanelSkinColors(), resources.displayMetrics.density)
+        }
         val d = resources.displayMetrics.density
         val hairline = (1.25f * d).roundToInt().coerceAtLeast(1)
         return when (quickPanelStyle) {
@@ -8987,7 +8995,17 @@ class MainActivity : WearCompanionWatchActivity(),
         else -> QUICK_PANEL_ROW_CORNER_DP * resources.displayMetrics.density
     }
 
+    private fun quickPanelSkinColors() = PanelColors(
+            resolvedQuickPanelAccent(),
+            resolvedQuickPanelSecondaryAccent(),
+            resolvedQuickPanelTertiaryAccent())
+
+    /** A layout's own panel surface, when the chosen style is one. */
+    private fun skinRow(skin: PanelSkin): android.graphics.drawable.Drawable =
+            PanelSkinDrawable.row(skin, quickPanelSkinColors(), resources.displayMetrics.density)
+
     private fun quickPanelRowBackground(): android.graphics.drawable.Drawable {
+        PanelSkins.of(quickPanelStyle)?.let { return skinRow(it) }
         val d = resources.displayMetrics.density
         val hairline = (1.25f * d).roundToInt().coerceAtLeast(1)
         val r = quickPanelRowCornerPx()
@@ -9049,6 +9067,7 @@ class MainActivity : WearCompanionWatchActivity(),
      */
     private fun upNextPillBackground(): android.graphics.drawable.Drawable {
         if (upNextPillStyle == "follow") return quickPanelRowBackground()
+        PanelSkins.of(upNextPillStyle)?.let { return skinRow(it) }
         val r = quickPanelRowCornerPx()
         val d = resources.displayMetrics.density
         if (upNextPillStyle == "outline_album") {
@@ -9071,6 +9090,7 @@ class MainActivity : WearCompanionWatchActivity(),
      *  pill so both look identical for a given style. */
     private fun upNextPillFillColor(): Int {
         val accent = resolvedQuickPanelAccent()
+        PanelSkins.of(upNextPillStyle)?.let { return it.fill(quickPanelSkinColors()) }
         return when (upNextPillStyle) {
             "accent" -> accent
             "translucent" -> 0x40FFFFFF
@@ -9093,13 +9113,18 @@ class MainActivity : WearCompanionWatchActivity(),
     /** Text/icon colour for the Up Next pill, contrasting with [upNextPillBackground] - and, for
      *  the translucent and outline styles, with the backdrop showing through it. Delegates to the
      *  quick-panel tint in "follow" mode. */
+    /** The layout panel look the awake pill takes: its own style, or the panel's it follows. */
+    private fun awakeUpNextPillSkin(): PanelSkin? = PanelSkins.of(
+            if (upNextPillStyle == "follow") quickPanelStyle else upNextPillStyle)
+
     private fun upNextPillTint(): Int {
         val designed = designedUpNextPillTint()
         if (upNextPillStyle == "follow" || upNextPillStyle == "gradient_album") return designed
         return QuickPanelInk.legible(designed, upNextPillFillColor(), quickPanelBackdropColor())
     }
 
-    private fun designedUpNextPillTint(): Int = when (upNextPillStyle) {
+    private fun designedUpNextPillTint(): Int = PanelSkins.of(upNextPillStyle)
+            ?.ink(quickPanelSkinColors()) ?: when (upNextPillStyle) {
         "follow" -> quickPanelInactiveTint()
         "white", "white_blur" -> LIGHT_PANEL_ON
         "translucent", "transparent", "outline_album", "glass_album", "neon_outline" -> Color.WHITE
@@ -9115,6 +9140,7 @@ class MainActivity : WearCompanionWatchActivity(),
     /** The awake player pill's text colour, resolved from the same style as the quick-panel pill.
      *  "follow" uses white here (the pill sits over the player art, not the panel backdrop). */
     private fun awakeUpNextPillTint(): Int {
+        awakeUpNextPillSkin()?.let { return it.ink(quickPanelSkinColors()) }
         val designed = if (upNextPillStyle == "follow") Color.WHITE else designedUpNextPillTint()
         // This pill sits over the player's own backdrop, not the quick panel's, so it is measured
         // there - its fill over the band at the foot of the screen where it rests.
@@ -9141,6 +9167,7 @@ class MainActivity : WearCompanionWatchActivity(),
      * ones are composited over the backdrop by [QuickPanelInk.legible].
      */
     private fun quickPanelRowFill(): Int? {
+        PanelSkins.of(quickPanelStyle)?.let { return it.fill(quickPanelSkinColors()) }
         val accent = resolvedQuickPanelAccent()
         return when (quickPanelStyle) {
             "glass_white" -> 0xB3FFFFFF.toInt()
@@ -9177,7 +9204,8 @@ class MainActivity : WearCompanionWatchActivity(),
         return QuickPanelInk.legible(designed, fill, quickPanelBackdropColor())
     }
 
-    private fun designedQuickPanelInactiveTint(): Int = when (quickPanelStyle) {
+    private fun designedQuickPanelInactiveTint(): Int = PanelSkins.of(quickPanelStyle)
+            ?.ink(quickPanelSkinColors()) ?: when (quickPanelStyle) {
         "light", "glass_white", "outline_glass_white" -> LIGHT_PANEL_ON
         "neon" -> resolvedQuickPanelAccent()
         "terminal" -> TERMINAL_GREEN
@@ -9195,7 +9223,13 @@ class MainActivity : WearCompanionWatchActivity(),
 
     /** Fill colour of an *active* quick-panel button, per [quickPanelStyle]. Most styles use the
      *  album accent; the monochrome styles keep their own palette so the accent never leaks in. */
-    private fun activeQuickFillColor(): Int = when (quickPanelStyle) {
+    /** The glyph colour on a button that is on. */
+    private fun activeQuickTint(): Int = PanelSkins.of(quickPanelStyle)?.onInk(quickPanelSkinColors())
+            ?: if (quickPanelStyle in setOf("prism", "chrome", "holo", "sunset")) Color.WHITE
+            else contrastingIconColor(activeQuickFillColor())
+
+    private fun activeQuickFillColor(): Int = PanelSkins.of(quickPanelStyle)
+            ?.onFill(quickPanelSkinColors()) ?: when (quickPanelStyle) {
         "contrast" -> Color.WHITE
         "terminal" -> TERMINAL_GREEN
         "mono" -> MONO_PANEL_ACTIVE
@@ -9204,7 +9238,9 @@ class MainActivity : WearCompanionWatchActivity(),
     }
 
     private fun activeQuickButtonBackground(): android.graphics.drawable.Drawable =
-            when (quickPanelStyle) {
+            PanelSkins.of(quickPanelStyle)?.let {
+                PanelSkinDrawable.button(it, true, quickPanelSkinColors(), resources.displayMetrics.density)
+            } ?: when (quickPanelStyle) {
                 "prism" -> prismCapsule(active = true)
                 "chrome" -> chromeCapsule(active = true)
                 "holo" -> holoCapsule(active = true)
@@ -9235,16 +9271,15 @@ class MainActivity : WearCompanionWatchActivity(),
         if (active) {
             view.background = activeQuickButtonBackground()
             if (tintable) {
-                view.setColorFilter(if (quickPanelStyle in setOf(
-                                "prism", "chrome", "holo", "sunset")) Color.WHITE
-                else contrastingIconColor(activeQuickFillColor()))
+                view.setColorFilter(activeQuickTint())
             } else {
                 view.clearColorFilter()
             }
         } else {
             view.background = inactiveQuickButtonBackground()
             if (tintable) {
-                view.setColorFilter(quickPanelInactiveTint())
+                view.setColorFilter(PanelSkins.of(quickPanelStyle)?.buttonInk(quickPanelSkinColors())
+                        ?: quickPanelInactiveTint())
             } else {
                 view.clearColorFilter()
             }
@@ -9686,6 +9721,10 @@ class MainActivity : WearCompanionWatchActivity(),
                 binding.textVolumePercent,
                 seekOverlayStyle,
                 binding.volumeBar.barStyle == VolumeStyle.LIGHT)
+        binding.volumeBar.skin?.let { skin ->
+            PanelReadout.applySkinPlate(binding.textVolumePercent, skin, PanelColors(
+                    resolvedVolumeAccent(), resolvedVolumeSecondaryAccent(), resolvedVolumeTertiaryAccent()))
+        }
         // Why the phone may not be heard, said by the readout itself - a glyph in place of the
         // number, or under it - so it follows every readout style and layout with nothing to place.
         PanelReadout.applyAudioBlock(

@@ -11,6 +11,8 @@ import androidx.compose.ui.unit.sp
 import com.svartifoss.snfell.common.TransportColors
 import com.svartifoss.snfell.common.TransportRow
 import com.svartifoss.snfell.common.glass.GlassBehind
+import com.svartifoss.snfell.common.panel.PanelColors
+import com.svartifoss.snfell.common.panel.PanelSkin
 import com.svartifoss.snfell.common.AccentFloorStyle
 import com.svartifoss.snfell.common.TransportGlyph
 import com.svartifoss.snfell.common.scene.SceneIcon
@@ -408,6 +410,9 @@ data class NowPlayingFaceState(
          *  WEAR_UP_NEXT_PILL_STYLE (a transparent fill is a valid choice). */
         val upNextPillFill: Int = 0x38FFFFFF,
         val upNextPillTextColor: Int = WatchTheme.COLOR_WHITE,
+        /** A layout's own panel look for the pill, which then paints it instead of [upNextPillFill]. */
+        val upNextPillSkin: PanelSkin? = null,
+        val upNextPillColors: PanelColors? = null,
         /** Fully-resolved ARGB colour (opacity already baked in) for the awake clock, so both the
          *  Compose [FaceClock] and the Classic View clock consume the identical value. The host
          *  resolves it from the clock colour-mode/opacity prefs, sampling the artwork region under

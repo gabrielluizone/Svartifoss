@@ -1,5 +1,7 @@
 package com.svartifoss.snfell.watch.view.face
 
+import com.svartifoss.snfell.common.panel.SkinPen
+import androidx.compose.ui.draw.drawBehind
 import kotlin.math.min
 import kotlin.math.max
 import kotlin.math.sqrt
@@ -1423,11 +1425,24 @@ internal fun AwakeUpNextPill(
     val detail = state.upNextArtist.takeIf(String::isNotBlank)?.let { "$title · $it" } ?: title
     val pillHeight = (screen * .25f).coerceIn(44.dp, 52.dp)
     val content = Color(state.upNextPillTextColor)
+    val density = LocalDensity.current.density
+    val pen = remember(density) { SkinPen(density) }
+    val skin = state.upNextPillSkin
+    val colors = state.upNextPillColors
+    val surface = if (skin != null && colors != null) {
+        // A layout's own look draws its shape itself, so nothing clips it.
+        Modifier.drawBehind {
+            drawIntoCanvas {
+                skin.row(pen.on(it.nativeCanvas), android.graphics.RectF(0f, 0f, size.width, size.height), colors)
+            }
+        }
+    } else {
+        Modifier.clip(RoundedCornerShape(50)).background(Color(state.upNextPillFill))
+    }
     Row(
             modifier = modifier
                     .size(width = upNextPillWidth(screen, pillHeight, screen * .84f), height = pillHeight)
-                    .clip(RoundedCornerShape(50))
-                    .background(Color(state.upNextPillFill))
+                    .then(surface)
                     .clickable(onClick = onClick)
                     .padding(horizontal = 12.dp),
             verticalAlignment = Alignment.CenterVertically

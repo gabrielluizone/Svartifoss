@@ -17,6 +17,9 @@ import com.svartifoss.snfell.R
 import com.svartifoss.snfell.common.MeterShape
 import com.svartifoss.snfell.common.MeterTrack
 import com.svartifoss.snfell.common.VolumeFx
+import com.svartifoss.snfell.common.panel.PanelColors
+import com.svartifoss.snfell.common.panel.PanelSkin
+import com.svartifoss.snfell.common.panel.SkinPen
 import com.svartifoss.snfell.common.WavyProgress
 import kotlin.math.atan2
 import kotlin.math.cos
@@ -238,6 +241,15 @@ class CircularVolumeBar : android.view.View {
 
     /** Moves [VolumeStyle.WAVE], for as long as the bar is on the screen. */
     private val wave = WaveFrames(this)
+
+    /** A layout's own meter, which then takes the place of the arc and bar drawings. */
+    var skin: PanelSkin? = null
+        set(value) {
+            field = value
+            invalidate()
+        }
+
+    private val skinPen by lazy { SkinPen(resources.displayMetrics.density) }
     private val touchBand = resources.getDimension(R.dimen.seek_bar_touch_band)
 
     private val nominalStroke = resources.getDimension(R.dimen.seek_bar_width)
@@ -458,6 +470,7 @@ class CircularVolumeBar : android.view.View {
     }
 
     private fun drawVolume(canvas: Canvas) {
+        skin?.let { if (drawSkin(canvas, it)) return }
         when (barLayout) {
             VolumeLayout.METER,
             VolumeLayout.METER_TOP,
@@ -587,6 +600,35 @@ class CircularVolumeBar : android.view.View {
         if (barLayout == VolumeLayout.DIAL) {
             drawDialNeedle(canvas)
         }
+    }
+
+    /** False for the basalt columns, a layout of their own that keeps its drawing. */
+    private fun drawSkin(canvas: Canvas, chosen: PanelSkin): Boolean {
+        val pen = skinPen.on(canvas)
+        val colors = PanelColors(accentColorInt, secondaryColorInt, tertiaryColorInt)
+        val cx = measuredWidth / 2f
+        val cy = measuredHeight / 2f
+        when (barLayout) {
+            VolumeLayout.METER,
+            VolumeLayout.METER_TOP,
+            VolumeLayout.METER_BOTTOM -> {
+                val bounds = activeHorizontalMeterBounds()
+                chosen.meter(pen, lineTrack(bounds, false), volume,
+                        min(bounds.width(), bounds.height()), cx, cy, colors)
+            }
+            VolumeLayout.VERTICAL_LEFT,
+            VolumeLayout.VERTICAL_RIGHT,
+            VolumeLayout.PILLAR -> {
+                val bounds = activeVerticalMeterBounds()
+                chosen.meter(pen, lineTrack(bounds, true), volume,
+                        min(bounds.width(), bounds.height()), cx, cy, colors)
+            }
+            VolumeLayout.BASALT -> return false
+            else -> activeArcGeometries().forEach { geometry ->
+                chosen.meter(pen, arcTrack(geometry), volume, baseStroke * 1.6f, cx, cy, colors)
+            }
+        }
+        return true
     }
 
     private fun arcTrack(geometry: ArcGeometry): MeterTrack = MeterTrack.Arc(

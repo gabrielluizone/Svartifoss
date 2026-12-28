@@ -16,6 +16,8 @@ import android.text.style.RelativeSizeSpan
 import android.text.style.ReplacementSpan
 import android.view.Gravity
 import android.widget.TextView
+import com.svartifoss.snfell.common.panel.PanelColors
+import com.svartifoss.snfell.common.panel.PanelSkin
 import androidx.annotation.DrawableRes
 import androidx.appcompat.content.res.AppCompatResources
 import androidx.core.graphics.ColorUtils
@@ -474,6 +476,17 @@ object PanelReadout {
      * Shared so the transient volume overlay and the dedicated volume screen make the same call -
      * the screen would otherwise show white-on-pale for exactly the arc style the rule exists for.
      */
+    fun applySkinPlate(text: TextView, skin: PanelSkin, colors: PanelColors) {
+        val density = text.resources.displayMetrics.density
+        text.paint.shader = null
+        text.setShadowLayer(0f, 0f, 0f, Color.TRANSPARENT)
+        text.background = PanelSkinDrawable.plate(skin, colors, density)
+        text.setTextColor(skin.ink(colors))
+        val padH = (20 * density).toInt()
+        val padV = (9 * density).toInt()
+        text.setPadding(padH, padV, padH, padV)
+    }
+
     fun applyLightArcContrast(text: TextView, readoutStyle: String, volumeStyleIsLight: Boolean) {
         if (volumeStyleIsLight && readoutStyle !in STYLES_WITH_OWN_CONTAINER) {
             text.setTextColor(LIGHT_PANEL_ON)
