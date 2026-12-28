@@ -95,6 +95,7 @@
 
 ### Fixed
 
+- The note on the Text page sits evenly in its card, including when the layout keeps track time visible.
 - **The preview draws the playback buttons of Expressive and Material as the watch does.** Expressive's were too pale, and Material's side buttons sat too close to the middle.
 - **The preview shows Artist's own always-on screen.** The phone drew the classic one instead of the one on the watch.
 - **The heart matches SoundCloud.** It showed a track as liked when it was not, and the other way round.
