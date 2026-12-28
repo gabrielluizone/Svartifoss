@@ -1,5 +1,7 @@
 package com.svartifoss.snfell.common
 
+import com.svartifoss.snfell.common.panel.PanelSkins
+
 /**
  * Background treatment shared by the volume, seek and quick-actions overlays.
  *
@@ -360,6 +362,7 @@ object OverlayBackdropResolver {
         "ribbon" -> "gradient"
         "lcd" -> "terminal"
         "compact_pill", "badge", "glass_bar", "outline_square" -> "glass"
-        else -> "glass"
+        // A layout's own seek panel sits on black, as its other panels do.
+        else -> seekOverlayStyle?.takeIf { PanelSkins.of(it) != null } ?: "glass"
     }
 }

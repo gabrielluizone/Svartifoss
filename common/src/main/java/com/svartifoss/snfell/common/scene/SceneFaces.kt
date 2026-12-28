@@ -66,7 +66,9 @@ class SceneFace internal constructor(
                 // is the older style of the same name.
                 MiscPreferences.WEAR_VOLUME_STYLE.key to key,
                 MiscPreferences.WEAR_QUICK_PANEL_STYLE.key to key,
-                MiscPreferences.WEAR_QUEUE_STYLE.key to key) + own
+                MiscPreferences.WEAR_QUEUE_STYLE.key to key,
+                // Which also draws the time, the meter and the buttons of the progress screen.
+                MiscPreferences.WEAR_SEEK_STYLE.key to key) + own
     }
 
     internal val settings: Set<String> get() = look.keys
@@ -127,8 +129,7 @@ class SceneFace internal constructor(
                     MiscPreferences.WEAR_MINI_BUTTONS_MODE.key to ActivityVisibility.NEVER,
                     MiscPreferences.WEAR_EDGE_PROGRESS_VISIBLE.key to "false",
                     MiscPreferences.WEAR_FONT_ALL_SCREENS.key to "true",
-                    MiscPreferences.WEAR_ARTIST_TEXT_MODE.key to "shrink",
-                    MiscPreferences.WEAR_SEEK_STYLE.key to "expressive")
+                    MiscPreferences.WEAR_ARTIST_TEXT_MODE.key to "shrink")
         }
 
         val ORDINARY: Map<String, String> by lazy {

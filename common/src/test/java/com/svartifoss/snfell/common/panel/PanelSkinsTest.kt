@@ -1,5 +1,7 @@
 package com.svartifoss.snfell.common.panel
 
+import com.svartifoss.snfell.common.MiscPreferences
+import com.svartifoss.snfell.common.OverlayBackdropResolver
 import com.svartifoss.snfell.common.QueueStyles
 import com.svartifoss.snfell.common.color.Legibility
 import com.svartifoss.snfell.common.scene.SceneFaces
@@ -39,5 +41,14 @@ class PanelSkinsTest {
         // Basalt's queue is older than the panels and is drawn by the queue itself.
         assertEquals(SceneFaces.KEYS.toSet() - "basalt",
                 QueueStyles.ALL.filter { it.skinned }.map { it.token }.toSet())
+    }
+
+    @Test
+    fun everyLayoutHasItsOwnProgressScreen() {
+        SceneFaces.ALL.forEach { face ->
+            val style = face.defaultFor(MiscPreferences.WEAR_SEEK_STYLE.key)
+            assertEquals(face.key, style)
+            assertEquals(face.key, OverlayBackdropResolver.seekContentStyle(style))
+        }
     }
 }
