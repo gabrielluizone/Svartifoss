@@ -1,5 +1,9 @@
 package com.svartifoss.snfell.view.watchface
 
+import com.svartifoss.snfell.common.panel.PanelColors
+import com.svartifoss.snfell.common.panel.PanelSkin
+import com.svartifoss.snfell.common.panel.PanelSkins
+import com.svartifoss.snfell.common.panel.SkinPen
 import com.svartifoss.snfell.common.scene.SceneTypes
 import com.svartifoss.snfell.common.scene.SceneType
 import android.content.Context
@@ -7708,15 +7712,31 @@ class WatchPreviewView @JvmOverloads constructor(
             canvas.save()
             canvas.translate(readoutShiftX, readoutShiftY)
         }
-        drawOverlayReadout(
-                canvas,
-                "65%",
-                if (seekStyle == "split") "plain" else seekStyle,
-                geometry,
-                dp,
-                plainColor = chromeColor,
-                accent = volumeAccent()
-        )
+        val readoutSkin = PanelSkins.of(volumeStyle)
+        if (readoutSkin != null) {
+            val colors = volumeSkinColors()
+            resetTrackTextPaint()
+            textPaint.style = Paint.Style.FILL
+            textPaint.typeface = watchUiTypeface(bold = true)
+            textPaint.textAlign = Paint.Align.CENTER
+            textPaint.textSize = dp(26f)
+            val half = textPaint.measureText("65%") / 2f + dp(20f)
+            readoutSkin.plate(SkinPen(dp(1f)).on(canvas),
+                    RectF(geometry.cx - half, geometry.cy - dp(24f), geometry.cx + half, geometry.cy + dp(24f)),
+                    colors)
+            textPaint.color = readoutSkin.ink(colors)
+            canvas.drawText("65%", geometry.cx, geometry.cy + dp(9f), textPaint)
+        } else {
+            drawOverlayReadout(
+                    canvas,
+                    "65%",
+                    if (seekStyle == "split") "plain" else seekStyle,
+                    geometry,
+                    dp,
+                    plainColor = chromeColor,
+                    accent = volumeAccent()
+            )
+        }
         if (readoutShiftY != 0f || readoutShiftX != 0f) canvas.restore()
     }
 
@@ -8267,6 +8287,13 @@ class WatchPreviewView @JvmOverloads constructor(
         val secondary = volumeSecondaryAccent()
         val tertiary = volumeTertiaryAccent()
 
+        PanelSkins.of(volumeStyle)?.let { chosen ->
+            volumeArcTracks(bounds).forEach {
+                drawSkinMeter(canvas, chosen, it, baseStroke * 1.6f, geometry, dp)
+            }
+            return
+        }
+
         when (volumeStyle) {
             "minimal" -> drawVolumeArcPass(canvas, bounds, baseStroke * 0.5f,
                     Paint.Cap.ROUND, 0x22FFFFFF, accent)
@@ -8620,7 +8647,21 @@ class WatchPreviewView @JvmOverloads constructor(
         val bounds = RectF(
                 geometry.cx - width / 2f, cy - height / 2f,
                 geometry.cx + width / 2f, cy + height / 2f)
+        PanelSkins.of(volumeStyle)?.let {
+            drawSkinMeter(canvas, it, previewLineTrack(bounds, false), height, geometry, dp)
+            return
+        }
         drawPreviewLinearVolumeMeter(canvas, bounds, vertical = false, dp = dp)
+    }
+
+    private fun volumeSkinColors() =
+            PanelColors(volumeAccent(), volumeSecondaryAccent(), volumeTertiaryAccent())
+
+    /** A layout's own meter, the watch's drawing on the watch's track. */
+    private fun drawSkinMeter(canvas: Canvas, skin: PanelSkin, track: MeterTrack, band: Float,
+                              geometry: PreviewGeometry, dp: (Float) -> Float) {
+        skin.meter(SkinPen(dp(1f)).on(canvas), track, SAMPLE_VOLUME, band, geometry.cx, geometry.cy,
+                volumeSkinColors())
     }
 
     private fun drawPreviewVerticalVolumeMeter(
@@ -8645,6 +8686,10 @@ class WatchPreviewView @JvmOverloads constructor(
         val bounds = RectF(
                 cx - width / 2f, geometry.cy - height / 2f,
                 cx + width / 2f, geometry.cy + height / 2f)
+        PanelSkins.of(volumeStyle)?.let {
+            drawSkinMeter(canvas, it, previewLineTrack(bounds, true), min(width, height), geometry, dp)
+            return
+        }
         drawPreviewLinearVolumeMeter(canvas, bounds, vertical = true, dp = dp)
     }
 
@@ -9074,7 +9119,12 @@ class WatchPreviewView @JvmOverloads constructor(
             val gradientTop: Int? = null,
             val gradientMiddle: Int? = null,
             val gradientBottom: Int? = null,
-            val keylineColor: Int = Color.TRANSPARENT
+            val keylineColor: Int = Color.TRANSPARENT,
+            /** A layout's own panel look, which then draws the whole surface. */
+            val skin: PanelSkin? = null,
+            val skinColors: PanelColors? = null,
+            val skinRound: Boolean = false,
+            val skinOn: Boolean = false
     )
 
     /**
@@ -9778,6 +9828,9 @@ class WatchPreviewView @JvmOverloads constructor(
     }
 
     private fun designedUpNextRowSkin(accent: Int): PreviewSkin {
+        if (PanelSkins.of(upNextPillStyle) != null) {
+            return quickSkin(upNextPillStyle, active = false, row = true, accent = accent)
+        }
         val corner = quickPanelRowCornerDp(quickPanelStyle)
         return when (upNextPillStyle) {
             "transparent" -> PreviewSkin(fill = Color.TRANSPARENT, onColor = Color.WHITE, cornerDp = corner)
@@ -9857,6 +9910,21 @@ class WatchPreviewView @JvmOverloads constructor(
     ): PreviewSkin {
         val secondary = albumSecondaryAccent()
         val tertiary = albumTertiaryAccent()
+        PanelSkins.of(style)?.let { chosen ->
+            val colors = PanelColors(accent, secondary, tertiary)
+            val on = active && !row
+            return PreviewSkin(
+                    fill = if (on) chosen.onFill(colors) else chosen.fill(colors),
+                    onColor = when {
+                        on -> chosen.onInk(colors)
+                        row -> chosen.ink(colors)
+                        else -> chosen.buttonInk(colors)
+                    },
+                    skin = chosen,
+                    skinColors = colors,
+                    skinRound = !row,
+                    skinOn = on)
+        }
         // Round slot buttons stay full-stadium; full-width rows use each style's authored
         // silhouette. Terminal keeps its square corners. Mirrors
         // quickPanelRowBackground() / inactiveQuickButtonBackground() on the watch.
@@ -10599,6 +10667,13 @@ class WatchPreviewView @JvmOverloads constructor(
             skin: PreviewSkin,
             dp: (Float) -> Float
     ) {
+        val chosen = skin.skin
+        val colors = skin.skinColors
+        if (chosen != null && colors != null) {
+            val pen = SkinPen(dp(1f)).on(canvas)
+            if (skin.skinRound) chosen.button(pen, rect, skin.skinOn, colors) else chosen.row(pen, rect, colors)
+            return
+        }
         val corner = if (skin.cornerDp >= 900f) rect.height() / 2f else dp(skin.cornerDp)
         val bottomLeftCorner = skin.bottomLeftCornerDp?.let(dp)
         fun asymmetricPath(bounds: RectF, inset: Float = 0f): Path? {
@@ -12537,17 +12612,24 @@ class WatchPreviewView @JvmOverloads constructor(
     /** The awake player Up Next pill, honouring the shared Up Next pill style (mirrors the watch's
      *  AwakeUpNextPill, which now reads the resolved colours from the face state). */
     private fun drawAwakeUpNextPill(canvas: Canvas, cx: Float, cy: Float, radius: Float, dp: (Float) -> Float) {
-        val (fill, onColor) = awakePillColors()
+        val chosen = PanelSkins.of(if (upNextPillStyle == "follow") quickPanelStyle else upNextPillStyle)
+        val colors = PanelColors(quickPanelAccent(), albumSecondaryAccent(), albumTertiaryAccent())
+        val (fill, onColor) = if (chosen != null) {
+            Color.TRANSPARENT to chosen.ink(colors)
+        } else {
+            awakePillColors()
+        }
         val width = radius * 2f * .84f
         val height = (radius * 2f * .25f).coerceIn(dp(44f), dp(52f))
         val centerY = cy + radius - dp(14f) - height / 2f
         val rect = RectF(cx - width / 2f, centerY - height / 2f, cx + width / 2f, centerY + height / 2f)
+        chosen?.row(SkinPen(dp(1f)).on(canvas), rect, colors)
         if (Color.alpha(fill) > 0) {
             fillPaint.shader = null
             fillPaint.color = fill
             canvas.drawRoundRect(rect, height / 2f, height / 2f, fillPaint)
         }
-        if (upNextPillStyle == "outline_album" || upNextPillStyle == "neon_outline") {
+        if (chosen == null && (upNextPillStyle == "outline_album" || upNextPillStyle == "neon_outline")) {
             strokePaint.shader = null
             strokePaint.pathEffect = null
             strokePaint.style = Paint.Style.STROKE

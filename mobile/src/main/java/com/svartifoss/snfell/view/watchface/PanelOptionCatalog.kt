@@ -4,6 +4,8 @@ import android.content.res.Resources
 import androidx.annotation.ArrayRes
 import androidx.preference.ListPreference
 import com.svartifoss.snfell.R
+import com.svartifoss.snfell.common.panel.PanelSkins
+import com.svartifoss.snfell.common.scene.SceneFaces
 
 /**
  * Appends the expanded Panel catalog without copying every already-translated legacy array.
@@ -69,7 +71,15 @@ internal object PanelOptionCatalog {
                     resources.getStringArray(extension.entries),
                     resources.getStringArray(extension.values))
         }
+        // The layouts' own panels, named after the layouts in every language.
+        val names = SceneFaces.ALL.associate { it.key to resources.getString(it.label) }
+        val values = PanelSkins.ALL.map { it.key }.toTypedArray()
+        val entries = values.map { names.getValue(it) }.toTypedArray()
+        SKINNED.forEach { key -> preferenceFor(key)?.let { append(it, entries, values) } }
     }
+
+    private val SKINNED = listOf(
+            "wear_volume_style", "wear_quick_panel_style", "wear_up_next_pill_style")
 
     private fun append(
             preference: ListPreference,

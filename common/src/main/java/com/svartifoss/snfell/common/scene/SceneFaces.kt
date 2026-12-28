@@ -61,7 +61,10 @@ class SceneFace internal constructor(
                 MiscPreferences.WEAR_TITLE_FONT_WEIGHT.key to titleWeight.toString(),
                 MiscPreferences.WEAR_ARTIST_FONT_WEIGHT.key to artistWeight.toString(),
                 MiscPreferences.WEAR_CLOCK_FONT_WEIGHT.key to clockWeight.toString(),
-                MiscPreferences.WEAR_TRACK_TIME_FONT_WEIGHT.key to timeWeight.toString()) + own
+                MiscPreferences.WEAR_TRACK_TIME_FONT_WEIGHT.key to timeWeight.toString(),
+                // Its own panels, drawn under its key by [PanelSkins].
+                MiscPreferences.WEAR_VOLUME_STYLE.key to key,
+                MiscPreferences.WEAR_QUICK_PANEL_STYLE.key to key) + own
     }
 
     internal val settings: Set<String> get() = look.keys
@@ -123,9 +126,7 @@ class SceneFace internal constructor(
                     MiscPreferences.WEAR_EDGE_PROGRESS_VISIBLE.key to "false",
                     MiscPreferences.WEAR_FONT_ALL_SCREENS.key to "true",
                     MiscPreferences.WEAR_ARTIST_TEXT_MODE.key to "shrink",
-                    MiscPreferences.WEAR_QUICK_PANEL_STYLE.key to "tonal",
                     MiscPreferences.WEAR_QUEUE_STYLE.key to "tonal",
-                    MiscPreferences.WEAR_VOLUME_STYLE.key to "tonal",
                     MiscPreferences.WEAR_SEEK_STYLE.key to "expressive")
         }
 

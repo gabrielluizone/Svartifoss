@@ -44,6 +44,8 @@ export const VALUE_MINIMUM_APP_VERSIONS = valueMinimumAppVersions();
 function valueMinimumAppVersions() {
     const colourTreatments442 = Object.freeze(["material_you", "vivid", "true_color", "subtle"]);
     const oneToneGlass50 = ["clear_glass_light", "clear_glass_dark", "frosted_glass_light", "frosted_glass_dark"];
+    // The panels that come with the new layouts, under the layouts' own keys.
+    const layoutPanels50 = Object.freeze(["basalt", "satellite", "movement", "swell", "cassette", "acoustic", "lunar", "departures", "cutout", "tuner", "countdown", "ticket", "transit", "side_a", "wheel", "stars", "encore", "bento", "eight_bit", "kaleido", "cookie"]);
     return Object.freeze({
         "4.4.2": Object.freeze({
             colorTreatment: colourTreatments442,
@@ -51,6 +53,9 @@ function valueMinimumAppVersions() {
             titleColorMode: colourTreatments442,
         }),
         "5.0": Object.freeze({
+            volumeStyle: layoutPanels50,
+            quickPanelStyle: layoutPanels50,
+            upNextPillStyle: layoutPanels50,
             seekLayout: Object.freeze(["edge_wave"]),
             transportStyle: Object.freeze(["dark_sides", "dark_center", "two_colors", "full_color", "white",
                 "translucent", "icons_only", "clear_glass", "frosted_glass", ...oneToneGlass50]),
