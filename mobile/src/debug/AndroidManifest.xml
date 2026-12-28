@@ -33,5 +33,9 @@
             android:name="com.svartifoss.snfell.debug.SceneSheetReceiver"
             android:exported="true"
             android:permission="android.permission.DUMP" />
+        <receiver
+            android:name="com.svartifoss.snfell.debug.PanelSheetReceiver"
+            android:exported="true"
+            android:permission="android.permission.DUMP" />
     </application>
 </manifest>
