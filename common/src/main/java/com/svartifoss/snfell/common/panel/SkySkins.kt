@@ -141,6 +141,20 @@ object SatelliteSkin : PanelSkin("satellite") {
             pen.oval(0f, 0f, band * 1.12f, band * .34f, white(.8f), pen.dp(1.3f))
         }
     }
+
+    override fun coverFrame(pen: SkinPen, box: RectF, outline: Path, colors: PanelColors,
+                            surface: Int, playing: Boolean) {
+        // The near half of an orbit around the cover, and its moon.
+        val radius = box.width() / 2f
+        val cx = box.centerX()
+        val cy = box.centerY()
+        val orbit = if (playing) colors.lit else white(.55f)
+        pen.canvas.save()
+        pen.canvas.rotate(-18f, cx, cy)
+        pen.arc(cx, cy, radius + pen.dp(3f), radius * .36f, 0f, 180f, orbit, pen.dp(1.4f))
+        pen.disc(cx - radius - pen.dp(3f), cy, pen.dp(2.4f), orbit)
+        pen.canvas.restore()
+    }
 }
 
 /** The sea at sunset: bands of water with a half sun, and two waves that fill up. */
@@ -195,6 +209,26 @@ object SwellSkin : PanelSkin("swell") {
         pen.strokePath(colors.lit, band * .42f, pen.trackLine(track, 0f, level,
                 towardX, towardY, inward = -band * .04f, amplitude = band * .24f, wavelength = length))
         pen.at(track, level, towardX, towardY) { pen.disc(0f, 0f, band * .42f, colors.lit) }
+    }
+
+    override val queueOrnaments = false
+
+    override fun coverFrame(pen: SkinPen, box: RectF, outline: Path, colors: PanelColors,
+                            surface: Int, playing: Boolean) {
+        // The cover stands in the water, higher for the song that plays.
+        pen.clipped(outline) {
+            val level = box.bottom - box.height() * if (playing) .28f else .18f
+            val step = box.width() / 12f
+            pen.path.reset()
+            pen.path.moveTo(box.left, box.bottom)
+            for (i in 0..12) {
+                pen.path.lineTo(box.left + step * i, level + sin(i * PI / 3).toFloat() * pen.dp(1.8f))
+            }
+            pen.path.lineTo(box.right, box.bottom)
+            pen.path.close()
+            pen.fillPath(faded(colors.lit, .62f))
+            pen.strokePath(white(.5f), pen.dp(1f))
+        }
     }
 }
 
@@ -257,6 +291,22 @@ object LunarSkin : PanelSkin("lunar") {
             }
         }
     }
+
+    override fun coverFrame(pen: SkinPen, box: RectF, outline: Path, colors: PanelColors,
+                            surface: Int, playing: Boolean) {
+        // The cover as a moon: a crescent of light while it waits, all of it lit while it plays.
+        val rim = pen.inset(outline, box, pen.dp(1.1f))
+        if (playing) {
+            pen.strokePath(MOON, pen.dp(2.2f), rim)
+        } else {
+            val reach = pen.dp(3f)
+            pen.canvas.save()
+            pen.canvas.clipRect(box.left - reach, box.top - reach, box.centerX() - box.width() * .12f,
+                    box.bottom + reach)
+            pen.strokePath(MOON, pen.dp(2.2f), rim)
+            pen.canvas.restore()
+        }
+    }
 }
 
 /** A constellation: stars joined by hairlines, lighting one after the other. */
@@ -287,6 +337,12 @@ object StarsSkin : PanelSkin("stars") {
         val h = r.height()
         val xs = floatArrayOf(r.right - h * 1.9f, r.right - h * 1.35f, r.right - h * .95f, r.right - h * .45f)
         val ys = floatArrayOf(r.top + h * .74f, r.top + h * .3f, r.top + h * .58f, r.top + h * .26f)
+        pen.clipped(pen.roundPath(r, corner)) {
+            for (i in 0 until 9) {
+                pen.disc(r.left + r.width() * pen.noise(i + 11), r.top + r.height() * pen.noise(i + 50),
+                        pen.dp(.7f), white(.32f))
+            }
+        }
         if (!quiet) pen.clipped(pen.roundPath(r, corner)) {
             for (i in 0 until 3) pen.line(xs[i], ys[i], xs[i + 1], ys[i + 1], white(.2f), pen.dp(.9f))
             for (i in 0 until 3) pen.disc(xs[i], ys[i], pen.dp(1.4f), white(.6f))
@@ -337,5 +393,18 @@ object StarsSkin : PanelSkin("stars") {
             previousX = x
             previousY = y
         }
+    }
+
+    // The constellation would run through a long title; the cover's star says it instead.
+    override val queueOrnaments = false
+
+    override fun coverFrame(pen: SkinPen, box: RectF, outline: Path, colors: PanelColors,
+                            surface: Int, playing: Boolean) {
+        // A star beside the cover, bright for the song that plays.
+        pen.strokePath(white(.24f), pen.dp(1f), pen.inset(outline, box, 0f))
+        sparkle(pen, box.right - pen.dp(3f), box.top + pen.dp(3f), pen.dp(if (playing) 7f else 4.5f),
+                if (playing) colors.lit else white(.8f))
+        pen.disc(box.left + pen.dp(2f), box.bottom - pen.dp(7f), pen.dp(1.2f), white(.85f))
+        pen.disc(box.left + pen.dp(7f), box.bottom - pen.dp(2f), pen.dp(.8f), white(.65f))
     }
 }

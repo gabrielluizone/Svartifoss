@@ -1,5 +1,7 @@
 package com.svartifoss.snfell.common.panel
 
+import android.graphics.Paint
+import android.graphics.Path
 import android.graphics.RectF
 import com.svartifoss.snfell.common.MeterTrack
 import com.svartifoss.snfell.common.WavyProgress
@@ -59,6 +61,13 @@ object CountdownSkin : PanelSkin("countdown") {
                         hueAt(colors, t), pen.dp(1.6f))
             }
         }
+    }
+
+    override fun coverFrame(pen: SkinPen, box: RectF, outline: Path, colors: PanelColors,
+                            surface: Int, playing: Boolean) {
+        // The countdown's ring of colour, heavier for the song that plays.
+        pen.strokeShader(pen.sweep(box.centerX(), box.centerY(), hues(colors) + colors.lit),
+                pen.dp(if (playing) 2.8f else 1.6f), pen.inset(outline, box, pen.dp(1.3f)))
     }
 }
 
@@ -128,6 +137,20 @@ object BentoSkin : PanelSkin("bento") {
             }
             pen.at(track, t, towardX, towardY) { pen.rect(-half, -half, half, half, color, half * .5f) }
         }
+    }
+
+    override val queueOrnaments = false
+
+    override fun coverFrame(pen: SkinPen, box: RectF, outline: Path, colors: PanelColors,
+                            surface: Int, playing: Boolean) {
+        // Cut into the compartments of a box.
+        pen.clipped(outline) {
+            val x = box.left + box.width() * .64f
+            val y = box.top + box.height() * .5f
+            pen.line(x, box.top, x, box.bottom, TRAY, pen.dp(2f), Paint.Cap.BUTT)
+            pen.line(x, y, box.right, y, TRAY, pen.dp(2f), Paint.Cap.BUTT)
+        }
+        if (playing) pen.disc(box.right - pen.dp(5f), box.top + pen.dp(5f), pen.dp(2.8f), colors.lit)
     }
 }
 
@@ -201,6 +224,23 @@ object KaleidoSkin : PanelSkin("kaleido") {
             }
         }
     }
+
+    override val queueOrnaments = false
+
+    override fun coverFrame(pen: SkinPen, box: RectF, outline: Path, colors: PanelColors,
+                            surface: Int, playing: Boolean) {
+        // Facets of the kaleidoscope at the corners.
+        pen.strokePath(faded(colors.litThird, .9f), pen.dp(1.6f), pen.inset(outline, box, pen.dp(.8f)))
+        pen.clipped(outline) {
+            val leg = box.width() * if (playing) .36f else .27f
+            val first = faded(colors.lit, .85f)
+            val second = faded(colors.litSecond, .85f)
+            facet(pen, box.left, box.top, box.left + leg, box.top, box.left, box.top + leg, first)
+            facet(pen, box.right, box.top, box.right - leg, box.top, box.right, box.top + leg, second)
+            facet(pen, box.left, box.bottom, box.left + leg, box.bottom, box.left, box.bottom - leg, second)
+            facet(pen, box.right, box.bottom, box.right - leg, box.bottom, box.right, box.bottom - leg, first)
+        }
+    }
 }
 
 /** A cookie from the Material shapes: scalloped buttons and the thick travelling wave. */
@@ -230,5 +270,20 @@ object CookieSkin : PanelSkin("cookie") {
         val wave = android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG)
         WavyProgress.draw(pen.canvas, track, level, band * .78f, pen.density,
                 white(.22f), colors.lit, wave, pen.path, 1f, 0f)
+    }
+
+    override val queueOrnaments = false
+
+    override fun coverFrame(pen: SkinPen, box: RectF, outline: Path, colors: PanelColors,
+                            surface: Int, playing: Boolean) {
+        // Cut out like a cookie.
+        val radius = box.width() / 2f
+        val crumbs = pen.scallop(box.centerX(), box.centerY(), radius + pen.dp(.4f), 12, .13f)
+        crumbs.addPath(outline)
+        crumbs.fillType = Path.FillType.EVEN_ODD
+        pen.fillPath(surface)
+        crumbs.fillType = Path.FillType.WINDING
+        pen.strokePath(faded(colors.lit, if (playing) 1f else .55f), pen.dp(1.4f),
+                pen.scallop(box.centerX(), box.centerY(), radius, 12, .13f))
     }
 }

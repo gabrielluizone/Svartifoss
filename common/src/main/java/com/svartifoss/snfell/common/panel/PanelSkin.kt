@@ -1,5 +1,6 @@
 package com.svartifoss.snfell.common.panel
 
+import android.graphics.Path
 import android.graphics.RectF
 import com.svartifoss.snfell.common.MeterTrack
 import com.svartifoss.snfell.common.color.Legibility
@@ -61,6 +62,20 @@ abstract class PanelSkin(val key: String) {
 
     /** The plate behind the volume readout. */
     open fun plate(pen: SkinPen, r: RectF, colors: PanelColors) = row(pen, r, colors, true)
+
+    /**
+     * Whether the playing row of the queue keeps the ornaments at the ends of [row]. Where they
+     * would lie under a long title the row is drawn quiet, and the cover alone says whose it is.
+     */
+    open val queueOrnaments: Boolean get() = true
+
+    /**
+     * What the layout puts on a cover in the queue: [box] is the cover, [outline] its cut,
+     * [surface] the row's colour behind it and [playing] marks the current song. It may reach a
+     * few dp outside [box], which the row leaves free.
+     */
+    open fun coverFrame(pen: SkinPen, box: RectF, outline: Path, colors: PanelColors,
+                        surface: Int, playing: Boolean) = Unit
 }
 
 /** Every layout's panel skin, under the layout's own key. */

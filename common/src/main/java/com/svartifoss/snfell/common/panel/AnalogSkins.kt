@@ -1,6 +1,7 @@
 package com.svartifoss.snfell.common.panel
 
 import android.graphics.Paint
+import android.graphics.Path
 import android.graphics.RectF
 import com.svartifoss.snfell.common.MeterTrack
 import com.svartifoss.snfell.common.color.Legibility
@@ -65,6 +66,22 @@ object CassetteSkin : PanelSkin("cassette") {
             pen.disc(0f, 0f, radius * .14f, PAPER)
         }
     }
+
+    override fun coverFrame(pen: SkinPen, box: RectF, outline: Path, colors: PanelColors,
+                            surface: Int, playing: Boolean) {
+        // The foot of the cover is a tape's window, with its two reels.
+        pen.clipped(outline) {
+            val top = box.bottom - box.height() * .32f
+            pen.rect(box.left, top, box.right, box.bottom, PRINT)
+            pen.rect(box.left, top, box.right, top + pen.dp(2f), colors.lit)
+            val y = (top + box.bottom) / 2f + pen.dp(.8f)
+            for (side in intArrayOf(-1, 1)) {
+                val x = box.centerX() + side * box.width() * .19f
+                pen.disc(x, y, box.width() * .095f, PAPER)
+                pen.disc(x, y, box.width() * .04f, if (playing) colors.lit else PRINT)
+            }
+        }
+    }
 }
 
 /** A radio set: brushed plates with a lamp, knurled knobs, a graduated dial and its needle. */
@@ -126,6 +143,30 @@ object TunerSkin : PanelSkin("tuner") {
         pen.at(track, level, towardX, towardY) {
             pen.line(0f, -band * .6f, 0f, band * 1.55f, colors.lit, pen.dp(2.2f))
             pen.disc(0f, band * 1.55f, pen.dp(2.6f), colors.lit)
+        }
+    }
+
+    override fun coverFrame(pen: SkinPen, box: RectF, outline: Path, colors: PanelColors,
+                            surface: Int, playing: Boolean) {
+        // A tuning dial over the top of the cover, its needle on the song that plays.
+        val radius = box.width() / 2f
+        val cx = box.centerX()
+        val cy = box.centerY()
+        pen.strokePath(BEZEL, pen.dp(1.6f), pen.inset(outline, box, 0f))
+        for (i in 0..8) {
+            val a = PI * (200 + i * 17.5) / 180
+            val c = cos(a).toFloat()
+            val s = sin(a).toFloat()
+            val inner = radius - pen.dp(if (i % 4 == 0) 5.6f else 4.2f)
+            pen.line(cx + c * inner, cy + s * inner, cx + c * (radius - pen.dp(1.6f)),
+                    cy + s * (radius - pen.dp(1.6f)), white(.75f), pen.dp(1f))
+        }
+        if (playing) {
+            val a = PI * 291 / 180
+            val c = cos(a).toFloat()
+            val s = sin(a).toFloat()
+            pen.line(cx + c * radius * .3f, cy + s * radius * .3f, cx + c * (radius - pen.dp(1f)),
+                    cy + s * (radius - pen.dp(1f)), colors.lit, pen.dp(2f))
         }
     }
 }
@@ -198,6 +239,25 @@ object MovementSkin : PanelSkin("movement") {
             pen.line(0f, -band * .2f, 0f, band * 1.55f, black(.35f), pen.dp(1f))
         }
     }
+
+    override fun coverFrame(pen: SkinPen, box: RectF, outline: Path, colors: PanelColors,
+                            surface: Int, playing: Boolean) {
+        // A bezel with its hour marks.
+        val radius = box.width() / 2f
+        val cx = box.centerX()
+        val cy = box.centerY()
+        pen.strokePath(STEEL, pen.dp(1.8f), pen.inset(outline, box, 0f))
+        for (i in 0 until 12) {
+            val a = PI * 2 * i / 12
+            val c = cos(a).toFloat()
+            val s = sin(a).toFloat()
+            pen.line(cx + c * (radius - pen.dp(4.2f)), cy + s * (radius - pen.dp(4.2f)),
+                    cx + c * (radius - pen.dp(2f)), cy + s * (radius - pen.dp(2f)), white(.8f), pen.dp(1f))
+        }
+        if (playing) {
+            pen.line(cx, cy - radius + pen.dp(1.5f), cx, cy - radius + pen.dp(6.5f), colors.lit, pen.dp(2.6f))
+        }
+    }
 }
 
 /** A record: grooved sleeves, little discs with a coloured label and a tonearm's head. */
@@ -258,6 +318,22 @@ object SideASkin : PanelSkin("side_a") {
             pen.line(0f, -band * .5f, 0f, -band * .1f, colors.lit, pen.dp(1.6f))
         }
     }
+
+    override val queueOrnaments = false
+
+    override fun coverFrame(pen: SkinPen, box: RectF, outline: Path, colors: PanelColors,
+                            surface: Int, playing: Boolean) {
+        // A picture disc: the black rim and its grooves round the cover, its label.
+        val rim = box.width() * .15f
+        pen.strokePath(VINYL, rim, pen.inset(outline, box, rim / 2f))
+        pen.strokePath(white(.22f), pen.dp(.7f), pen.inset(outline, box, rim * .34f))
+        pen.strokePath(white(.16f), pen.dp(.7f), pen.inset(outline, box, rim * .68f))
+        pen.strokePath(if (playing) colors.lit else white(.35f), pen.dp(1f), pen.inset(outline, box, rim))
+        if (playing) {
+            pen.disc(box.centerX(), box.centerY(), pen.dp(3.4f), VINYL)
+            pen.disc(box.centerX(), box.centerY(), pen.dp(1.3f), colors.lit)
+        }
+    }
 }
 
 /** A click wheel: glossy plastic in the cover's colour and the wheel's ring in blocks. */
@@ -301,6 +377,22 @@ object WheelSkin : PanelSkin("wheel") {
             if (part) pen.strokePathButt(colors.lit, width,
                     pen.trackLine(track, from, level, towardX, towardY))
         }
+    }
+
+    override fun coverFrame(pen: SkinPen, box: RectF, outline: Path, colors: PanelColors,
+                            surface: Int, playing: Boolean) {
+        // A click wheel, the cover its middle button.
+        val band = box.width() * .2f
+        pen.strokePath(faded(plastic(colors), .93f), band, pen.inset(outline, box, band / 2f))
+        val cx = box.centerX()
+        val cy = box.centerY()
+        val at = box.width() / 2f - band / 2f
+        val mark = pen.dp(1.3f)
+        pen.disc(cx, cy - at, mark, white(.9f))
+        pen.disc(cx, cy + at, mark, white(.9f))
+        pen.disc(cx - at, cy, mark, white(.9f))
+        pen.disc(cx + at, cy, mark, white(.9f))
+        pen.strokePath(if (playing) colors.lit else white(.3f), pen.dp(1.4f), pen.inset(outline, box, band))
     }
 }
 
@@ -366,5 +458,13 @@ object AcousticSkin : PanelSkin("acoustic") {
             pen.disc(0f, 0f, band * .4f, 0xFFFFF6E8.toInt())
             pen.ring(0f, 0f, band * .4f, colors.lit, pen.dp(1.4f))
         }
+    }
+
+    override fun coverFrame(pen: SkinPen, box: RectF, outline: Path, colors: PanelColors,
+                            surface: Int, playing: Boolean) {
+        // A soundhole's rosette.
+        pen.strokePath(INLAY, pen.dp(1.8f), pen.inset(outline, box, pen.dp(.9f)))
+        pen.strokePath(if (playing) colors.lit else faded(INLAY, .6f), pen.dp(1f),
+                pen.inset(outline, box, pen.dp(3.8f)))
     }
 }

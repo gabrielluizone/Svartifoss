@@ -2,8 +2,11 @@ package com.svartifoss.snfell.common.panel
 
 import android.graphics.Canvas
 import android.graphics.LinearGradient
+import android.graphics.Matrix
 import android.graphics.Paint
 import android.graphics.Path
+import android.graphics.PorterDuff
+import android.graphics.PorterDuffColorFilter
 import android.graphics.RadialGradient
 import android.graphics.RectF
 import android.graphics.Shader
@@ -31,10 +34,32 @@ class SkinPen(val density: Float) {
     private val box = RectF()
     private val point = FloatArray(2)
     private val normal = FloatArray(2)
+    private val matrix = Matrix()
+    private val insetPath = Path()
+    private var dimmedBy = 0f
+    private var dimFilter: PorterDuffColorFilter? = null
 
     fun on(target: Canvas) = apply { canvas = target }
 
     fun dp(value: Float) = value * density
+
+    /** Darkens everything drawn from here on by [amount], 0 to 1, until it is called with 0. */
+    fun dim(amount: Float) {
+        if (amount > 0f && amount != dimmedBy) {
+            dimmedBy = amount
+            dimFilter = PorterDuffColorFilter(black(amount), PorterDuff.Mode.SRC_ATOP)
+        }
+        paint.colorFilter = if (amount > 0f) dimFilter else null
+    }
+
+    /** [outline] of a cover filling [box], moved [by] pixels towards its middle. */
+    fun inset(outline: Path, box: RectF, by: Float): Path {
+        matrix.reset()
+        matrix.setScale((box.width() - by * 2f) / box.width(), (box.height() - by * 2f) / box.height(),
+                box.centerX(), box.centerY())
+        outline.transform(matrix, insetPath)
+        return insetPath
+    }
 
     private fun filled(color: Int): Paint = paint.apply {
         style = Paint.Style.FILL

@@ -95,6 +95,20 @@ object CutoutSkin : PanelSkin("cutout") {
             }
         }
     }
+
+    override fun coverFrame(pen: SkinPen, box: RectF, outline: Path, colors: PanelColors,
+                            surface: Int, playing: Boolean) {
+        // A strip of tape holds the cover's corner down.
+        val x = box.left + box.width() * .17f
+        val y = box.top + box.height() * .17f
+        val long = box.width() * .3f
+        val wide = box.height() * .09f
+        pen.canvas.save()
+        pen.canvas.rotate(-45f, x, y)
+        pen.rect(x - long, y - wide, x + long, y + wide,
+                faded(if (playing) colors.lit else colors.litSecond, .9f))
+        pen.canvas.restore()
+    }
 }
 
 /** An admission ticket: a notched stub with its perforation, and a scalloped stamp. */
@@ -163,6 +177,24 @@ object TicketSkin : PanelSkin("ticket") {
             }
         }
     }
+
+    override val queueOrnaments = false
+
+    override fun coverFrame(pen: SkinPen, box: RectF, outline: Path, colors: PanelColors,
+                            surface: Int, playing: Boolean) {
+        // Punched like the stub it is printed on.
+        val notch = box.width() * .12f
+        pen.clipped(outline) {
+            var x = box.left + pen.dp(2f)
+            while (x < box.right - pen.dp(2f)) {
+                pen.line(x, box.top + pen.dp(2.4f), x + pen.dp(2.2f), box.top + pen.dp(2.4f), white(.85f), pen.dp(1f))
+                pen.line(x, box.bottom - pen.dp(2.4f), x + pen.dp(2.2f), box.bottom - pen.dp(2.4f), white(.85f), pen.dp(1f))
+                x += pen.dp(5.2f)
+            }
+        }
+        pen.disc(box.left, box.centerY(), notch, surface)
+        pen.disc(box.right, box.centerY(), notch, surface)
+    }
 }
 
 /** A metro line: station signs, station markers and a train at the volume's level. */
@@ -216,6 +248,19 @@ object TransitSkin : PanelSkin("transit") {
             pen.disc(half * .32f, half * .42f, pen.dp(1.1f), SIGN)
         }
     }
+
+    override fun coverFrame(pen: SkinPen, box: RectF, outline: Path, colors: PanelColors,
+                            surface: Int, playing: Boolean) {
+        // The cover as a station on the line.
+        pen.strokePath(WHITE, pen.dp(2.2f), pen.inset(outline, box, pen.dp(1.1f)))
+        pen.strokePath(colors.lit, pen.dp(1.4f), pen.inset(outline, box, pen.dp(3.4f)))
+        if (playing) {
+            val x = box.right - pen.dp(3f)
+            val y = box.bottom - pen.dp(3f)
+            pen.disc(x, y, pen.dp(5f), WHITE)
+            pen.disc(x, y, pen.dp(3f), colors.lit)
+        }
+    }
 }
 
 /** A typographic poster: solid blocks with a printed rule, and bars like condensed strokes. */
@@ -264,6 +309,19 @@ object EncoreSkin : PanelSkin("encore") {
                 pen.rect(-width / 2f, -band * .75f, width / 2f, band * (.5f + pen.noise(i + 50) * .9f),
                         if (lit) sheet(colors) else white(.17f))
             }
+        }
+    }
+
+    override val queueOrnaments = false
+
+    override fun coverFrame(pen: SkinPen, box: RectF, outline: Path, colors: PanelColors,
+                            surface: Int, playing: Boolean) {
+        // Matted and framed like the bill it is on.
+        pen.strokePath(sheet(colors), pen.dp(2.6f), pen.inset(outline, box, pen.dp(2f)))
+        pen.strokePath(PRINT, pen.dp(1.8f), pen.inset(outline, box, pen.dp(.4f)))
+        if (playing) {
+            pen.disc(box.right - pen.dp(2f), box.top + pen.dp(2f), pen.dp(4.4f), PRINT)
+            pen.disc(box.right - pen.dp(2f), box.top + pen.dp(2f), pen.dp(2.4f), colors.lit)
         }
     }
 }

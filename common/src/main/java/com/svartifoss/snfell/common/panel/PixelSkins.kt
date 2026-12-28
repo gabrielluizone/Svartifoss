@@ -1,6 +1,7 @@
 package com.svartifoss.snfell.common.panel
 
 import android.graphics.Path
+import android.graphics.Paint
 import android.graphics.RectF
 import com.svartifoss.snfell.common.MeterTrack
 import kotlin.math.floor
@@ -76,6 +77,21 @@ object EightBitSkin : PanelSkin("eight_bit") {
             }
         }
     }
+
+    override fun coverFrame(pen: SkinPen, box: RectF, outline: Path, colors: PanelColors,
+                            surface: Int, playing: Boolean) {
+        // A border of pixels, its corners stepped.
+        val px = (box.width() / 16f).coerceAtLeast(2f)
+        val corners = box(pen, box, px)
+        corners.addPath(outline)
+        corners.fillType = Path.FillType.EVEN_ODD
+        pen.fillPath(surface)
+        corners.fillType = Path.FillType.WINDING
+        val edge = RectF(box).apply { inset(px / 2f, px / 2f) }
+        pen.clipped(outline) {
+            pen.strokePath(if (playing) colors.lit else white(.82f), px, box(pen, edge, px))
+        }
+    }
 }
 
 /** A split-flap board: hinged cells at the ends of a row, square flaps and a row of them. */
@@ -128,5 +144,18 @@ object DeparturesSkin : PanelSkin("departures") {
                 flap(pen, RectF(-half, -band * .85f, half, band * .85f), if (lit) colors.lit else FLAP, .8f)
             }
         }
+    }
+
+    override val queueOrnaments = false
+
+    override fun coverFrame(pen: SkinPen, box: RectF, outline: Path, colors: PanelColors,
+                            surface: Int, playing: Boolean) {
+        // The cover on a split flap: the seam across it and the hinges at its ends.
+        val y = box.centerY()
+        pen.strokePath(FLAP, pen.dp(2f), pen.inset(outline, box, pen.dp(.5f)))
+        pen.clipped(outline) { pen.line(box.left, y, box.right, y, black(.82f), pen.dp(1.4f), Paint.Cap.BUTT) }
+        val pin = if (playing) colors.lit else 0xFF8A8A92.toInt()
+        pen.rect(box.left - pen.dp(1.5f), y - pen.dp(3f), box.left + pen.dp(2f), y + pen.dp(3f), pin, pen.dp(1f))
+        pen.rect(box.right - pen.dp(2f), y - pen.dp(3f), box.right + pen.dp(1.5f), y + pen.dp(3f), pin, pen.dp(1f))
     }
 }
