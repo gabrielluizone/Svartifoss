@@ -11,6 +11,10 @@ import android.view.View
 import androidx.core.graphics.ColorUtils
 import com.svartifoss.snfell.common.MeterTrack
 import com.svartifoss.snfell.common.WavyProgress
+import com.svartifoss.snfell.common.panel.PanelColors
+import com.svartifoss.snfell.common.panel.PanelSkin
+import com.svartifoss.snfell.common.panel.SeekSkinMeter
+import com.svartifoss.snfell.common.panel.SkinPen
 import kotlin.math.cos
 import kotlin.math.min
 import kotlin.math.sin
@@ -24,22 +28,33 @@ class OverlayProgressMeter @JvmOverloads constructor(
         defStyleAttr: Int = 0
 ) : View(context, attrs, defStyleAttr) {
 
-    enum class Mode {
-        TIMELINE,
-        SEGMENTS,
-        TIMELINE_TOP,
-        TIMELINE_BOTTOM,
-        SEGMENTS_TOP,
-        SEGMENTS_BOTTOM,
-        CENTER_STACK,
-        VERTICAL_LEFT,
-        VERTICAL_RIGHT,
-        DIAL,
-        TWIN,
+    /** [layout] is the value of `wear_seek_layout` that asks for it. */
+    enum class Mode(val layout: String) {
+        TIMELINE("timeline"),
+        SEGMENTS("segments"),
+        TIMELINE_TOP("timeline_top"),
+        TIMELINE_BOTTOM("timeline_bottom"),
+        SEGMENTS_TOP("segments_top"),
+        SEGMENTS_BOTTOM("segments_bottom"),
+        CENTER_STACK("center_stack"),
+        VERTICAL_LEFT("vertical_left"),
+        VERTICAL_RIGHT("vertical_right"),
+        DIAL("dial"),
+        TWIN("twin"),
 
         /** The timeline's place, drawn as a travelling wave - see [playing]. */
-        WAVE
+        WAVE("wave_timeline")
     }
+
+    /** A layout's own meter, which takes the place of every drawing but the wave. */
+    var skin: PanelSkin? = null
+        set(value) {
+            if (field !== value) {
+                field = value
+                invalidate()
+            }
+        }
+    private val skinPen by lazy { SkinPen(resources.displayMetrics.density) }
 
     private val paint = Paint(Paint.ANTI_ALIAS_FLAG)
     private val bounds = RectF()
@@ -81,9 +96,22 @@ class OverlayProgressMeter @JvmOverloads constructor(
             invalidate()
         }
 
+    /** Only a [skin] reads it. */
+    var tertiaryColor: Int = Color.WHITE
+        set(value) {
+            field = value
+            invalidate()
+        }
+
     override fun onDraw(canvas: Canvas) {
         super.onDraw(canvas)
         val density = resources.displayMetrics.density
+        skin?.takeIf { mode != Mode.WAVE }?.let { chosen ->
+            SeekSkinMeter.panel(
+                    skinPen.on(canvas), chosen, mode.layout, width.toFloat(), height.toFloat(),
+                    progress, PanelColors(accentColor, secondaryColor, tertiaryColor))
+            return
+        }
         when (mode) {
             Mode.TIMELINE -> {
                 setHorizontalBounds(density, height / 2f + 25f * density, segmented = false)

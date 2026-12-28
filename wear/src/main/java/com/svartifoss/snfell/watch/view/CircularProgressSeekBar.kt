@@ -31,6 +31,10 @@ import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.sin
 import com.svartifoss.snfell.common.R as commonR
+import com.svartifoss.snfell.common.panel.PanelColors
+import com.svartifoss.snfell.common.panel.PanelSkin
+import com.svartifoss.snfell.common.panel.SeekSkinMeter
+import com.svartifoss.snfell.common.panel.SkinPen
 
 /**
  * Thin ring drawn around the very edge of the screen showing playback progress.
@@ -443,6 +447,16 @@ class CircularProgressSeekBar : View {
 
     private val shownStyle: RingStyle get() = panelStyle ?: ringStyle
 
+    /** A layout's own meter along the ring, while a seek panel of that style is up. */
+    var panelSkin: PanelSkin? = null
+        set(value) {
+            if (field !== value) {
+                field = value
+                invalidate()
+            }
+        }
+    private val skinPen by lazy { SkinPen(resources.displayMetrics.density) }
+
     var ringLayout: ProgressRingLayout = ProgressRingLayout.EDGE
         set(value) {
             if (field != value) {
@@ -708,13 +722,22 @@ class CircularProgressSeekBar : View {
         // `cancelReveal > 0` keeps the ring up for the affordance's fade-out after the finger has
         // already lifted, so the cancel does not vanish in the same frame it takes effect.
         val gestureVisible = isDragging || cancelReveal > 0f
-        if (!shouldDrawEdgeProgress(seekable, drawProgress, gestureVisible)) {
+        // A layout's meter is part of its seek panel, so it shows while that is up even where the
+        // edge ring is off at rest.
+        if (panelSkin == null && !shouldDrawEdgeProgress(seekable, drawProgress, gestureVisible)) {
+            return
+        }
+
+        val baseWidth = effectiveStrokeWidth()
+        // A wave is the layout's shape asked for by name, so it stays a wave under any style.
+        val skin = panelSkin.takeIf { panelStyle == null }
+        if (skin != null) {
+            drawSkinRing(canvas, skin, baseWidth)
             return
         }
 
         if (shownStyle == RingStyle.WAVE) wave.next(playing)
 
-        val baseWidth = effectiveStrokeWidth()
         drawRingStyle(canvas, circleBounds, baseWidth, allowPaletteGradient = true)
 
         if (ringLayout.drawsSecondRing) {
@@ -734,6 +757,19 @@ class CircularProgressSeekBar : View {
         if (gestureVisible ||
                 SeekMarkerVisibility.shouldDraw(markerVisibility, isDragging, playing)) {
             drawSeekOriginMarker(canvas, baseWidth)
+        }
+    }
+
+    private fun drawSkinRing(canvas: Canvas, skin: PanelSkin, baseWidth: Float) {
+        val outer = circleBounds.width() / 2f + baseWidth / 2f
+        val secondary = resolvedSecondaryColor()
+        SeekSkinMeter.ring(
+                skinPen.on(canvas), skin, circleBounds.centerX(), circleBounds.centerY(), outer,
+                baseWidth, ringLayout.startAngle, ringLayout.sweepAngle, displayProgress,
+                PanelColors(progressColor, secondary, tertiaryColorInt.takeIf { it != 0 } ?: secondary))
+        // The meter marks the chosen position itself; the tick says where the track still is.
+        if (isDragging) {
+            drawSeekOriginMarker(canvas, baseWidth, SeekSkinMeter.ringRadius(outer, baseWidth))
         }
     }
 
@@ -759,11 +795,11 @@ class CircularProgressSeekBar : View {
      * and reads as a playhead. Anchoring it to [dragOriginProgress] in both cases would leave a
      * stale mark frozen wherever the last drag started.
      */
-    private fun drawSeekOriginMarker(canvas: Canvas, baseWidth: Float) {
+    private fun drawSeekOriginMarker(
+            canvas: Canvas, baseWidth: Float, radius: Float = circleBounds.width() / 2f) {
         markerPaint.style = Paint.Style.STROKE
         markerPaint.pathEffect = null
         val density = resources.displayMetrics.density
-        val radius = circleBounds.width() / 2f
         val markerProgress = if (isDragging) dragOriginProgress else displayProgress
         val angle = Math.toRadians(
                 (ringLayout.startAngle + markerProgress * ringLayout.sweepAngle).toDouble())

@@ -33,9 +33,11 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.Dp
@@ -48,6 +50,10 @@ import com.svartifoss.snfell.R
 import com.svartifoss.snfell.common.ProgressShape
 import com.svartifoss.snfell.common.R as commonR
 import com.svartifoss.snfell.common.TrackTimeFormat
+import com.svartifoss.snfell.common.panel.PanelColors
+import com.svartifoss.snfell.common.panel.PanelSkin
+import com.svartifoss.snfell.common.panel.PanelSkins
+import com.svartifoss.snfell.common.panel.SeekSkinMeter
 import com.svartifoss.snfell.watch.view.CircularProgressSeekBar
 import com.svartifoss.snfell.watch.view.OverlayProgressMeter
 import com.svartifoss.snfell.watch.view.ProgressRingLayout
@@ -58,6 +64,8 @@ import com.svartifoss.snfell.watch.view.panel.PanelCenterPlayPauseTarget
 import com.svartifoss.snfell.watch.view.panel.PanelReadout
 import com.svartifoss.snfell.watch.view.panel.PanelReadoutText
 import com.svartifoss.snfell.watch.view.panel.PanelScaffold
+import com.svartifoss.snfell.watch.view.panel.skinButton
+import com.svartifoss.snfell.watch.view.panel.skinRow
 import java.util.Locale
 
 /** Seek layouts drawn by [OverlayProgressMeter] instead of by the edge ring - the same split
@@ -120,6 +128,11 @@ fun ProgressScreen(
         val fraction = fractionOf(livePositionMs)
         val ringFraction = fractionOf(ringPositionMs)
         val customMeter = appearance.seekLayout !in EDGE_SEEK_LAYOUTS
+        // A layout's seek style draws the meter, the time's plate and every control here.
+        val skin = PanelSkins.of(appearance.readoutStyle)
+        val skinColors = PanelColors(appearance.triad.primary, appearance.triad.secondary,
+                appearance.triad.tertiary)
+        val plateWidth = with(LocalDensity.current) { (screenWidth * PLATE_WIDTH_FRACTION).roundToPx() }
 
         AndroidView(
                 modifier = Modifier.fillMaxSize(),
@@ -128,6 +141,8 @@ fun ProgressScreen(
                     ring.ringStyle = RingStyle.fromPref(appearance.progressStyle)
                     ring.panelStyle =
                             RingStyle.WAVE.takeIf { appearance.seekLayout == "edge_wave" }
+                    ring.panelSkin =
+                            skin.takeIf { SeekSkinMeter.drawsRing(appearance.seekLayout) }
                     ring.ringLayout = ProgressRingLayout.fromPref(appearance.progressLayout)
                     ring.gradientEnabled = appearance.progressGradient
                     ring.weightScale = ProgressShape.weightScale(appearance.progressWeight)
@@ -174,6 +189,8 @@ fun ProgressScreen(
                         meter.progress = fraction
                         meter.accentColor = appearance.triad.primary
                         meter.secondaryColor = appearance.triad.secondary
+                        meter.tertiaryColor = appearance.triad.tertiary
+                        meter.skin = skin
                         meter.mode = when (appearance.seekLayout) {
                             "segments" -> OverlayProgressMeter.Mode.SEGMENTS
                             "timeline_top" -> OverlayProgressMeter.Mode.TIMELINE_TOP
@@ -197,7 +214,14 @@ fun ProgressScreen(
                 appearance = appearance,
                 modifier = Modifier
                         .align(Alignment.Center)
-                        .offset(y = screenHeight * -SPEED_VERTICAL_OFFSET_FRACTION),
+                        // A layout's plate is taller than the plain time, so the pill moves up.
+                        .offset(y = screenHeight * -(if (skin == null) {
+                            SPEED_VERTICAL_OFFSET_FRACTION
+                        } else {
+                            SPEED_OVER_PLATE_OFFSET_FRACTION
+                        })),
+                skin = skin,
+                skinColors = skinColors,
                 onClick = onCycleSpeed,
                 onLongClick = onOpenFineSpeed)
         // "split"/"stacked_pill" stack the target over the total; every other style is the single
@@ -222,7 +246,12 @@ fun ProgressScreen(
                         secondaryColor = appearance.triad.secondary,
                         themeAccentColor = themeAccentColor,
                         screenFace = screenFace,
-                        typeface = uiTypeface)
+                        typeface = uiTypeface,
+                        afterStyle = { view ->
+                            skin?.let {
+                                PanelReadout.applySkinPlate(view, it, skinColors, plateWidth)
+                            }
+                        })
             }
             AnimatedVisibility(
                     visible = cancelArmed,
@@ -249,6 +278,8 @@ fun ProgressScreen(
                         .align(Alignment.CenterStart)
                         .padding(start = screenWidth * SKIP_COLUMN_SIDE_INSET_FRACTION),
                 appearance = appearance,
+                skin = skin,
+                skinColors = skinColors,
                 fiveIcon = commonR.drawable.action_replay_5,
                 tenIcon = commonR.drawable.action_replay_10,
                 thirtyIcon = commonR.drawable.action_reverse_30_seconds,
@@ -266,6 +297,8 @@ fun ProgressScreen(
                         .align(Alignment.CenterEnd)
                         .padding(end = screenWidth * SKIP_COLUMN_SIDE_INSET_FRACTION),
                 appearance = appearance,
+                skin = skin,
+                skinColors = skinColors,
                 fiveIcon = commonR.drawable.action_forward_5,
                 tenIcon = commonR.drawable.action_forward_10,
                 thirtyIcon = commonR.drawable.action_skip_30_seconds,
@@ -288,6 +321,8 @@ fun ProgressScreen(
             FineSpeedPanel(
                     speed = shownSpeed,
                     appearance = appearance,
+                    skin = skin,
+                    skinColors = skinColors,
                     onStep = onStepSpeed,
                     onReset = onResetSpeed,
                     onClose = onCloseFineSpeed)
@@ -301,11 +336,14 @@ fun ProgressScreen(
  */
 /** Centres the speed pill in the free space immediately above the centred time readout. */
 private const val SPEED_VERTICAL_OFFSET_FRACTION = 0.20f
+private const val SPEED_OVER_PLATE_OFFSET_FRACTION = 0.225f
 // Pulls each three-button group slightly toward the centre without entering the 64dp centre tap
 // zone. A fixed gap keeps 5/10/30 equally close on small and large watches without touching.
 private const val SKIP_COLUMN_SIDE_INSET_FRACTION = 0.045f
 /** Top/bottom buttons sit where the round glass is narrower, so they step toward the centre. */
 private const val SKIP_EDGE_BUTTON_INWARD_FRACTION = 0.045f
+/** A layout's plate behind the time keeps to the room between the two columns. */
+private const val PLATE_WIDTH_FRACTION = 0.42f
 
 private const val SKIP_FIVE_MS = 5_000L
 private const val SKIP_TEN_MS = 10_000L
@@ -327,16 +365,22 @@ private val SKIP_BUTTON_GAP = 4.dp
 private fun SpeedChip(
         speed: Float,
         appearance: PanelAppearance,
+        skin: PanelSkin?,
+        skinColors: PanelColors,
         modifier: Modifier = Modifier,
         onClick: () -> Unit,
         onLongClick: () -> Unit
 ) {
     val fill = PanelReadout.tonalSurface(appearance.triad.primary, .34f)
     val description = stringResource(R.string.progress_screen_speed_description, PlaybackSpeeds.label(speed))
+    val surface = if (skin == null) {
+        Modifier.clip(RoundedCornerShape(50)).background(Color(fill))
+    } else {
+        Modifier.skinRow(skin, skinColors).clip(RoundedCornerShape(50))
+    }
     Box(
             modifier = modifier
-                    .clip(RoundedCornerShape(50))
-                    .background(Color(fill))
+                    .then(surface)
                     .combinedClickable(onClick = onClick, onLongClick = onLongClick)
                     .semantics { contentDescription = description }
                     .padding(horizontal = 8.dp, vertical = 4.dp),
@@ -344,7 +388,7 @@ private fun SpeedChip(
     ) {
         Text(
                 text = PlaybackSpeeds.label(speed),
-                color = Color(PanelReadout.contrastingIconColor(fill)),
+                color = Color(skin?.ink(skinColors) ?: PanelReadout.contrastingIconColor(fill)),
                 fontSize = 10.sp)
     }
 }
@@ -361,12 +405,15 @@ private fun SpeedChip(
 private fun FineSpeedPanel(
         speed: Float,
         appearance: PanelAppearance,
+        skin: PanelSkin?,
+        skinColors: PanelColors,
         onStep: (Int) -> Unit,
         onReset: () -> Unit,
         onClose: () -> Unit
 ) {
     val fill = PanelReadout.tonalSurface(appearance.triad.primary, .34f)
-    val onFill = Color(PanelReadout.contrastingIconColor(fill))
+    val onFill = Color(skin?.ink(skinColors) ?: PanelReadout.contrastingIconColor(fill))
+    val onButton = Color(skin?.buttonInk(skinColors) ?: PanelReadout.contrastingIconColor(fill))
     val atNormal = kotlin.math.abs(speed - 1f) < 0.001f
     // A stem press closes the control, not the screen under it.
     BackHandler(onBack = onClose)
@@ -395,7 +442,9 @@ private fun FineSpeedPanel(
                         description = stringResource(R.string.progress_screen_speed_slower),
                         enabled = speed > PlaybackSpeeds.FINE_MIN + 0.001f,
                         fill = fill,
-                        onFill = onFill,
+                        onFill = onButton,
+                        skin = skin,
+                        skinColors = skinColors,
                         onClick = { onStep(-1) })
                 // A fixed width, so "1×" and "2.75×" leave the two buttons where the finger
                 // already is: a row that re-centred on every step moved its own targets.
@@ -413,13 +462,23 @@ private fun FineSpeedPanel(
                         description = stringResource(R.string.progress_screen_speed_faster),
                         enabled = speed < PlaybackSpeeds.FINE_MAX - 0.001f,
                         fill = fill,
-                        onFill = onFill,
+                        onFill = onButton,
+                        skin = skin,
+                        skinColors = skinColors,
                         onClick = { onStep(1) })
             }
+            val resetSurface = if (skin == null) {
+                Modifier
+                        .clip(RoundedCornerShape(50))
+                        .background(Color(fill).copy(alpha = if (atNormal) .4f else 1f))
+            } else {
+                Modifier
+                        .alpha(if (atNormal) .5f else 1f)
+                        .skinRow(skin, skinColors)
+                        .clip(RoundedCornerShape(50))
+            }
             Box(
-                    modifier = Modifier
-                            .clip(RoundedCornerShape(50))
-                            .background(Color(fill).copy(alpha = if (atNormal) .4f else 1f))
+                    modifier = resetSurface
                             .clickable(enabled = !atNormal, onClick = onReset)
                             .padding(horizontal = 12.dp, vertical = 5.dp),
                     contentAlignment = Alignment.Center
@@ -440,13 +499,19 @@ private fun FineSpeedButton(
         enabled: Boolean,
         fill: Int,
         onFill: Color,
+        skin: PanelSkin?,
+        skinColors: PanelColors,
         onClick: () -> Unit
 ) {
+    val surface = if (skin == null) {
+        Modifier.clip(CircleShape).background(Color(fill).copy(alpha = if (enabled) 1f else .4f))
+    } else {
+        Modifier.alpha(if (enabled) 1f else .4f).skinButton(skin, skinColors).clip(CircleShape)
+    }
     Box(
             modifier = Modifier
                     .size(FINE_SPEED_BUTTON_SIZE)
-                    .clip(CircleShape)
-                    .background(Color(fill).copy(alpha = if (enabled) 1f else .4f))
+                    .then(surface)
                     .clickable(enabled = enabled, onClick = onClick)
                     .semantics { contentDescription = description },
             contentAlignment = Alignment.Center
@@ -469,6 +534,8 @@ private fun formatDuration(ms: Long): String = TrackTimeFormat.format(ms, Locale
 private fun SkipColumn(
         modifier: Modifier,
         appearance: PanelAppearance,
+        skin: PanelSkin?,
+        skinColors: PanelColors,
         fiveIcon: Int,
         tenIcon: Int,
         thirtyIcon: Int,
@@ -490,6 +557,8 @@ private fun SkipColumn(
                 description = fiveDescription,
                 size = SKIP_BUTTON_SIZE,
                 appearance = appearance,
+                skin = skin,
+                skinColors = skinColors,
                 modifier = Modifier.offset(x = edgeButtonInwardOffset),
                 onClick = onFive)
         IconStepButton(
@@ -497,12 +566,16 @@ private fun SkipColumn(
                 description = tenDescription,
                 size = FEATURED_SKIP_BUTTON_SIZE,
                 appearance = appearance,
+                skin = skin,
+                skinColors = skinColors,
                 onClick = onTen)
         IconStepButton(
                 icon = thirtyIcon,
                 description = thirtyDescription,
                 size = SKIP_BUTTON_SIZE,
                 appearance = appearance,
+                skin = skin,
+                skinColors = skinColors,
                 modifier = Modifier.offset(x = edgeButtonInwardOffset),
                 onClick = onThirty)
     }
@@ -514,22 +587,28 @@ private fun IconStepButton(
         description: String,
         size: Dp,
         appearance: PanelAppearance,
+        skin: PanelSkin?,
+        skinColors: PanelColors,
         modifier: Modifier = Modifier,
         onClick: () -> Unit
 ) {
     val fill = PanelReadout.tonalSurface(appearance.triad.primary, .34f)
+    val surface = if (skin == null) {
+        Modifier.clip(CircleShape).background(Color(fill))
+    } else {
+        Modifier.skinButton(skin, skinColors).clip(CircleShape)
+    }
     Box(
             modifier = modifier
                     .size(size)
-                    .clip(CircleShape)
-                    .background(Color(fill))
+                    .then(surface)
                     .clickable(onClick = onClick),
             contentAlignment = Alignment.Center
     ) {
         Icon(
                 painter = painterResource(icon),
                 contentDescription = description,
-                tint = Color(PanelReadout.contrastingIconColor(fill)),
+                tint = Color(skin?.buttonInk(skinColors) ?: PanelReadout.contrastingIconColor(fill)),
                 modifier = Modifier.size(size * .55f))
     }
 }

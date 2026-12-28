@@ -14,6 +14,7 @@ import android.text.Spanned
 import android.text.style.ForegroundColorSpan
 import android.text.style.RelativeSizeSpan
 import android.text.style.ReplacementSpan
+import android.util.TypedValue
 import android.view.Gravity
 import android.widget.TextView
 import com.svartifoss.snfell.common.panel.PanelColors
@@ -476,15 +477,24 @@ object PanelReadout {
      * Shared so the transient volume overlay and the dedicated volume screen make the same call -
      * the screen would otherwise show white-on-pale for exactly the arc style the rule exists for.
      */
-    fun applySkinPlate(text: TextView, skin: PanelSkin, colors: PanelColors) {
+    fun applySkinPlate(text: TextView, skin: PanelSkin, colors: PanelColors, maxWidth: Int = 0) {
         val density = text.resources.displayMetrics.density
         text.paint.shader = null
         text.setShadowLayer(0f, 0f, 0f, Color.TRANSPARENT)
         text.background = PanelSkinDrawable.plate(skin, colors, density)
         text.setTextColor(skin.ink(colors))
-        val padH = (20 * density).toInt()
-        val padV = (9 * density).toInt()
+        val padH = ((if (maxWidth > 0) 14 else 20) * density).toInt()
+        val padV = ((if (maxWidth > 0) 6 else 9) * density).toInt()
         text.setPadding(padH, padV, padH, padV)
+        if (maxWidth > 0) fitWidth(text, maxWidth - padH * 2)
+    }
+
+    /** Shrinks a readout until its longest line fits in [room], whatever its font and length. */
+    private fun fitWidth(text: TextView, room: Int) {
+        val widest = text.text.toString().split('\n').maxOf { text.paint.measureText(it) }
+        if (room > 0 && widest > room) {
+            text.setTextSize(TypedValue.COMPLEX_UNIT_PX, text.textSize * room / widest)
+        }
     }
 
     fun applyLightArcContrast(text: TextView, readoutStyle: String, volumeStyleIsLight: Boolean) {

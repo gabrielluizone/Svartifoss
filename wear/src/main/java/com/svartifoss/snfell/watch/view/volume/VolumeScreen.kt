@@ -48,6 +48,7 @@ import com.svartifoss.snfell.common.PhoneAudioBlock
 import com.svartifoss.snfell.watch.view.panel.PanelReadout
 import com.svartifoss.snfell.watch.view.panel.PanelReadoutText
 import com.svartifoss.snfell.watch.view.panel.PanelScaffold
+import com.svartifoss.snfell.watch.view.panel.skinButton
 import com.svartifoss.snfell.watch.view.panel.roundSideInsetFraction
 import kotlin.math.roundToInt
 
@@ -230,18 +231,26 @@ internal fun StepButton(
         onClick: () -> Unit
 ) {
     val fill = PanelReadout.tonalSurface(appearance.triad.primary, .34f)
+    // The buttons belong to the meter between them, so they are of its layout too.
+    val skin = PanelSkins.of(appearance.volumeStyle)
+    val skinColors = PanelColors(appearance.triad.primary, appearance.triad.secondary,
+            appearance.triad.tertiary)
+    val surface = if (skin == null) {
+        Modifier.clip(CircleShape).background(Color(fill))
+    } else {
+        Modifier.skinButton(skin, skinColors).clip(CircleShape)
+    }
     Box(
             modifier = Modifier
                     .size(BUTTON_SIZE)
-                    .clip(CircleShape)
-                    .background(Color(fill))
+                    .then(surface)
                     .clickable(onClick = onClick),
             contentAlignment = Alignment.Center
     ) {
         Icon(
                 painter = painterResource(icon),
                 contentDescription = description,
-                tint = Color(PanelReadout.contrastingIconColor(fill)),
+                tint = Color(skin?.buttonInk(skinColors) ?: PanelReadout.contrastingIconColor(fill)),
                 modifier = Modifier.size(BUTTON_SIZE * .5f))
     }
 }

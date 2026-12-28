@@ -241,6 +241,7 @@ import com.svartifoss.snfell.watch.view.panel.QuickPanelHost
 import com.svartifoss.snfell.common.panel.PanelColors
 import com.svartifoss.snfell.common.panel.PanelSkin
 import com.svartifoss.snfell.common.panel.PanelSkins
+import com.svartifoss.snfell.common.panel.SeekSkinMeter
 import com.svartifoss.snfell.watch.view.panel.PanelSkinDrawable
 import com.svartifoss.snfell.watch.view.panel.QuickPanelSkin
 import com.svartifoss.snfell.watch.view.progress.ProgressActivity
@@ -361,6 +362,9 @@ class MainActivity : WearCompanionWatchActivity(),
     companion object {
         /** Side of the picture [composedBackdrop] measures the text bands on. */
         private const val COMPOSED_BACKDROP_PX = 48
+
+        /** The widest a layout's plate behind the scrub time grows, as a share of the screen. */
+        private const val SEEK_PLATE_WIDTH = .62f
 
         /** Side the cover is drawn at, then stretched back, to stand in for a blur. */
         private const val BLUR_PROXY_PX = 8
@@ -9708,6 +9712,12 @@ class MainActivity : WearCompanionWatchActivity(),
         }
 
         applyPillReadoutStyle(text, seekOverlayStyle, position, resolvedProgressAccent())
+        // A layout's own seek panel keeps the time on its own plate.
+        PanelSkins.of(seekOverlayStyle)?.let { skin ->
+            PanelReadout.applySkinPlate(text, skin, PanelColors(resolvedProgressAccent(),
+                    resolvedProgressSecondaryAccent(), resolvedProgressTertiaryAccent()),
+                    (resources.displayMetrics.widthPixels * SEEK_PLATE_WIDTH).toInt())
+        }
     }
 
     /** Same [MiscPreferences.WEAR_SEEK_STYLE] options, applied to the volume-percentage readout
@@ -9853,6 +9863,7 @@ class MainActivity : WearCompanionWatchActivity(),
     private fun restoreEdgeRing() {
         binding.seekBar.edgeStrokeScale = 1f
         binding.seekBar.panelStyle = null
+        binding.seekBar.panelSkin = null
     }
 
     private fun applySeekPanelLayout(fraction: Float) {
@@ -9869,6 +9880,8 @@ class MainActivity : WearCompanionWatchActivity(),
                 seekPanelLayout !in setOf("edge", "edge_thin", "edge_thick", "edge_wave")
         binding.seekBar.edgeStrokeScale = edgeStrokeScale
         binding.seekBar.panelStyle = RingStyle.WAVE.takeIf { seekPanelLayout == "edge_wave" }
+        val skin = PanelSkins.of(seekOverlayStyle)
+        binding.seekBar.panelSkin = skin.takeIf { SeekSkinMeter.drawsRing(seekPanelLayout) }
         binding.seekBar.animate().cancel()
         binding.seekBar.alpha = if (customMeter) 0f else 1f
         binding.textSeekTime.translationY = when (seekPanelLayout) {
@@ -9882,6 +9895,8 @@ class MainActivity : WearCompanionWatchActivity(),
             progress = fraction
             accentColor = binding.seekBar.progressColor
             secondaryColor = resolvedProgressSecondaryAccent()
+            tertiaryColor = resolvedProgressTertiaryAccent()
+            this.skin = skin
             mode = when (seekPanelLayout) {
                 "segments" -> OverlayProgressMeter.Mode.SEGMENTS
                 "timeline_top" -> OverlayProgressMeter.Mode.TIMELINE_TOP
