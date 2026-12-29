@@ -679,23 +679,61 @@
         <item>سفید</item>
         <item>رنگ آلبوم</item>
         <item>رنگ سفارشی</item>
+        <item>خاکستری</item>
+        <item>سفید گرم</item>
+        <item>سفید سرد</item>
+        <item>طلایی</item>
+        <item>کهربایی</item>
+        <item>صورتی</item>
+        <item>نعنایی</item>
+        <item>آبی آسمانی</item>
+        <item>اسطوخودوسی</item>
     </string-array>
     <string-array name="wear_aod_color_values">
         <item>white</item>
         <item>album</item>
         <item>custom</item>
+        <item>grey</item>
+        <item>warm_white</item>
+        <item>cool_white</item>
+        <item>gold</item>
+        <item>amber</item>
+        <item>rose</item>
+        <item>mint</item>
+        <item>sky</item>
+        <item>lavender</item>
     </string-array>
     <string-array name="wear_clock_color_entries">
         <item>سفید</item>
         <item>پویا (بر اساس ناحیه زیر ساعت)</item>
         <item>رنگ آلبوم</item>
         <item>رنگ سفارشی</item>
+        <item>سیاه</item>
+        <item>خاکستری</item>
+        <item>سفید گرم</item>
+        <item>سفید سرد</item>
+        <item>طلایی</item>
+        <item>کهربایی</item>
+        <item>صورتی</item>
+        <item>نعنایی</item>
+        <item>آبی آسمانی</item>
+        <item>اسطوخودوسی</item>
     </string-array>
     <string-array name="wear_clock_color_values">
         <item>white</item>
         <item>dynamic</item>
         <item>album</item>
         <item>custom</item>
+        <item>black</item>
+        <item>grey</item>
+        <item>warm_white</item>
+        <item>cool_white</item>
+        <item>gold</item>
+        <item>amber</item>
+        <item>rose</item>
+        <item>mint</item>
+        <item>sky</item>
+        <item>lavender</item>
     </string-array>
     <string-array name="wear_up_next_pill_entries">
         <item>پیروی از سبک پنل</item>

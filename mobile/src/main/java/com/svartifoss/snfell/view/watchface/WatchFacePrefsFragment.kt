@@ -2031,7 +2031,7 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
                 "white" -> Color.WHITE
                 "custom" -> customHex?.let(::parseHexOrDefault)
                 "album" -> resolveEditorTriad("expressive", customColorKey = null).first
-                else -> null
+                else -> com.svartifoss.snfell.common.FixedInk.of(mode)
             }
         }
         if (mode == "custom" || mode == "normal") {

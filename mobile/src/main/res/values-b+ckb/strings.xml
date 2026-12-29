@@ -1074,12 +1074,31 @@
         <item>سپی</item>
         <item>ڕەنگی ئەلبوم</item>
         <item>ڕەنگی تایبەت</item>
+        <item>خۆڵەمێشی</item>
+        <item>سپیی گەرم</item>
+        <item>سپیی سارد</item>
+        <item>زێڕین</item>
+        <item>کەهرەبایی</item>
+        <item>پەمەیی</item>
+        <item>پونگی</item>
+        <item>شینی ئاسمانی</item>
+        <item>لاڤەندەر</item>
     </string-array>
     <string-array name="wear_clock_color_entries">
         <item>سپی</item>
         <item>Dynamic (بەپێی ناوچەی ژێر کاتژمێر)</item>
         <item>ڕەنگی ئەلبوم</item>
         <item>ڕەنگی تایبەت</item>
+        <item>ڕەش</item>
+        <item>خۆڵەمێشی</item>
+        <item>سپیی گەرم</item>
+        <item>سپیی سارد</item>
+        <item>زێڕین</item>
+        <item>کەهرەبایی</item>
+        <item>پەمەیی</item>
+        <item>پونگی</item>
+        <item>شینی ئاسمانی</item>
+        <item>لاڤەندەر</item>
     </string-array>
     <string-array name="wear_up_next_pill_entries">
         <item>شوێن شێوازی panel بکەوە</item>

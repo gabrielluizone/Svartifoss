@@ -764,23 +764,61 @@
         <item>לבן</item>
         <item>צבע אלבום</item>
         <item>צבע מותאם אישית</item>
+        <item>אפור</item>
+        <item>לבן חם</item>
+        <item>לבן קר</item>
+        <item>זהב</item>
+        <item>ענבר</item>
+        <item>ורוד</item>
+        <item>מנטה</item>
+        <item>תכלת</item>
+        <item>לבנדר</item>
     </string-array>
     <string-array name="wear_aod_color_values">
         <item>white</item>
         <item>album</item>
         <item>custom</item>
+        <item>grey</item>
+        <item>warm_white</item>
+        <item>cool_white</item>
+        <item>gold</item>
+        <item>amber</item>
+        <item>rose</item>
+        <item>mint</item>
+        <item>sky</item>
+        <item>lavender</item>
     </string-array>
     <string-array name="wear_clock_color_entries">
         <item>לבן</item>
         <item>דינמי (לפי האזור שמתחת לשעון)</item>
         <item>צבע אלבום</item>
         <item>צבע מותאם אישית</item>
+        <item>שחור</item>
+        <item>אפור</item>
+        <item>לבן חם</item>
+        <item>לבן קר</item>
+        <item>זהב</item>
+        <item>ענבר</item>
+        <item>ורוד</item>
+        <item>מנטה</item>
+        <item>תכלת</item>
+        <item>לבנדר</item>
     </string-array>
     <string-array name="wear_clock_color_values">
         <item>white</item>
         <item>dynamic</item>
         <item>album</item>
         <item>custom</item>
+        <item>black</item>
+        <item>grey</item>
+        <item>warm_white</item>
+        <item>cool_white</item>
+        <item>gold</item>
+        <item>amber</item>
+        <item>rose</item>
+        <item>mint</item>
+        <item>sky</item>
+        <item>lavender</item>
     </string-array>
     <string-array name="wear_up_next_pill_entries">
         <item>לפי סגנון הלוח</item>

@@ -63,6 +63,7 @@ import com.svartifoss.snfell.common.BitmapBlur
 import com.svartifoss.snfell.common.FaceElements
 import com.svartifoss.snfell.common.FaceGeometry
 import com.svartifoss.snfell.common.FaceScopedPreferences
+import com.svartifoss.snfell.common.FixedInk
 import com.svartifoss.snfell.common.FrostedEdges
 import com.svartifoss.snfell.common.MeterShape
 import com.svartifoss.snfell.common.MeterTrack
@@ -5463,7 +5464,7 @@ class WatchPreviewView @JvmOverloads constructor(
     private fun resolvedAodTint(): Int = when (aodColorMode) {
         "album" -> accentForText(albumAccent())
         "custom" -> accentForText(parseHexOrNull(aodCustomColor) ?: Color.WHITE)
-        else -> Color.WHITE
+        else -> FixedInk.forAmbient(aodColorMode)?.let(::accentForText) ?: Color.WHITE
     }
 
     private fun ambientColor(color: Int, multiplier: Float = 1f): Int =
@@ -12525,7 +12526,7 @@ class WatchPreviewView @JvmOverloads constructor(
             }
             "custom" -> parseHexOrNull(clockCustomColor) ?: Color.WHITE
             "dynamic" -> clockBand()?.let(Legibility::inkOver) ?: Color.WHITE
-            else -> Color.WHITE
+            else -> FixedInk.of(clockColorMode) ?: Color.WHITE
         }
         val alpha = (clockOpacity.coerceIn(10, 100) / 100f * 255f).toInt()
         return ColorUtils.setAlphaComponent(base, alpha)

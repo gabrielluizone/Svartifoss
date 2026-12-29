@@ -1074,12 +1074,31 @@
         <item>पांढरा</item>
         <item>अल्बम रंग</item>
         <item>सानुकूल रंग</item>
+        <item>राखाडी</item>
+        <item>उबदार पांढरा</item>
+        <item>थंड पांढरा</item>
+        <item>सोनेरी</item>
+        <item>अंबर</item>
+        <item>गुलाबी</item>
+        <item>पुदिना</item>
+        <item>आकाशी निळा</item>
+        <item>लॅव्हेंडर</item>
     </string-array>
     <string-array name="wear_clock_color_entries">
         <item>पांढरा</item>
         <item>Dynamic (घड्याळाखालील क्षेत्रानुसार)</item>
         <item>अल्बम रंग</item>
         <item>सानुकूल रंग</item>
+        <item>काळा</item>
+        <item>राखाडी</item>
+        <item>उबदार पांढरा</item>
+        <item>थंड पांढरा</item>
+        <item>सोनेरी</item>
+        <item>अंबर</item>
+        <item>गुलाबी</item>
+        <item>पुदिना</item>
+        <item>आकाशी निळा</item>
+        <item>लॅव्हेंडर</item>
     </string-array>
     <string-array name="wear_up_next_pill_entries">
         <item>पॅनेल शैलीचे अनुसरण करा</item>

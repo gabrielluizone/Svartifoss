@@ -121,6 +121,7 @@ import com.svartifoss.snfell.common.AodArtTreatment
 import com.svartifoss.snfell.common.ArmGesture
 import com.svartifoss.snfell.common.AppearanceContext
 import com.svartifoss.snfell.common.FaceScopedPreferences
+import com.svartifoss.snfell.common.FixedInk
 import com.svartifoss.snfell.common.TrackTimeFormat
 import com.svartifoss.snfell.common.TransportMark
 import com.svartifoss.snfell.common.TransportGlyph
@@ -6756,7 +6757,7 @@ class MainActivity : WearCompanionWatchActivity(),
     private fun resolvedAodTint(): Int = when (aodColorMode) {
         "album" -> liftForAodLegibility(currentAccentColor.takeIf { it != 0 } ?: defaultSeekBarColor)
         "custom" -> parseHexColorOrNull(aodCustomColor)?.let(::liftForAodLegibility) ?: Color.WHITE
-        else -> Color.WHITE
+        else -> FixedInk.forAmbient(aodColorMode)?.let(::liftForAodLegibility) ?: Color.WHITE
     }
 
     private fun liftForAodLegibility(color: Int): Int {
@@ -6793,7 +6794,7 @@ class MainActivity : WearCompanionWatchActivity(),
                             ?: defaultSeekBarColor)
             "custom" -> parseHexColorOrNull(clockCustomColor) ?: Color.WHITE
             "dynamic" -> dynamicClockInk()
-            else -> Color.WHITE
+            else -> FixedInk.of(clockColorMode) ?: Color.WHITE
         }
         val alpha = (clockOpacity.coerceIn(10, 100) / 100f * 255f).roundToInt()
         return ColorUtils.setAlphaComponent(base, alpha)

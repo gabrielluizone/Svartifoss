@@ -1074,12 +1074,31 @@
         <item>తెలుపు</item>
         <item>ఆల్బమ్ రంగు</item>
         <item>కస్టమ్ రంగు</item>
+        <item>బూడిద</item>
+        <item>వెచ్చని తెలుపు</item>
+        <item>చల్లని తెలుపు</item>
+        <item>బంగారు</item>
+        <item>అంబర్</item>
+        <item>గులాబీ</item>
+        <item>పుదీనా</item>
+        <item>ఆకాశ నీలం</item>
+        <item>లావెండర్</item>
     </string-array>
     <string-array name="wear_clock_color_entries">
         <item>తెలుపు</item>
         <item>Dynamic (గడియారం కింద ఉన్న ప్రాంతం ఆధారంగా)</item>
         <item>ఆల్బమ్ రంగు</item>
         <item>కస్టమ్ రంగు</item>
+        <item>నలుపు</item>
+        <item>బూడిద</item>
+        <item>వెచ్చని తెలుపు</item>
+        <item>చల్లని తెలుపు</item>
+        <item>బంగారు</item>
+        <item>అంబర్</item>
+        <item>గులాబీ</item>
+        <item>పుదీనా</item>
+        <item>ఆకాశ నీలం</item>
+        <item>లావెండర్</item>
     </string-array>
     <string-array name="wear_up_next_pill_entries">
         <item>ప్యానెల్ శైలిని అనుసరించు</item>

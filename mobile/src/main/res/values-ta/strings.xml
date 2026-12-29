@@ -1074,12 +1074,31 @@
         <item>வெள்ளை</item>
         <item>ஆல்பம் நிறம்</item>
         <item>தனிப்பயன் நிறம்</item>
+        <item>சாம்பல்</item>
+        <item>வெதுவெதுப்பான வெள்ளை</item>
+        <item>குளிர் வெள்ளை</item>
+        <item>தங்கம்</item>
+        <item>அம்பர்</item>
+        <item>ரோஜா</item>
+        <item>புதினா</item>
+        <item>வான நீலம்</item>
+        <item>லாவெண்டர்</item>
     </string-array>
     <string-array name="wear_clock_color_entries">
         <item>வெள்ளை</item>
         <item>Dynamic (கடிகாரத்தின் கீழுள்ள பகுதியைப் பொறுத்து)</item>
         <item>ஆல்பம் நிறம்</item>
         <item>தனிப்பயன் நிறம்</item>
+        <item>கருப்பு</item>
+        <item>சாம்பல்</item>
+        <item>வெதுவெதுப்பான வெள்ளை</item>
+        <item>குளிர் வெள்ளை</item>
+        <item>தங்கம்</item>
+        <item>அம்பர்</item>
+        <item>ரோஜா</item>
+        <item>புதினா</item>
+        <item>வான நீலம்</item>
+        <item>லாவெண்டர்</item>
     </string-array>
     <string-array name="wear_up_next_pill_entries">
         <item>பேனல் பாணியைப் பின்பற்று</item>

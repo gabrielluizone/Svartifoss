@@ -762,23 +762,61 @@
         <item>白</item>
         <item>アルバムカラー</item>
         <item>カスタムカラー</item>
+        <item>グレー</item>
+        <item>暖かい白</item>
+        <item>冷たい白</item>
+        <item>ゴールド</item>
+        <item>アンバー</item>
+        <item>ローズ</item>
+        <item>ミント</item>
+        <item>スカイブルー</item>
+        <item>ラベンダー</item>
     </string-array>
     <string-array name="wear_aod_color_values">
         <item>white</item>
         <item>album</item>
         <item>custom</item>
+        <item>grey</item>
+        <item>warm_white</item>
+        <item>cool_white</item>
+        <item>gold</item>
+        <item>amber</item>
+        <item>rose</item>
+        <item>mint</item>
+        <item>sky</item>
+        <item>lavender</item>
     </string-array>
     <string-array name="wear_clock_color_entries">
         <item>白</item>
         <item>動的（時計下の領域による）</item>
         <item>アルバムカラー</item>
         <item>カスタムカラー</item>
+        <item>黒</item>
+        <item>グレー</item>
+        <item>暖かい白</item>
+        <item>冷たい白</item>
+        <item>ゴールド</item>
+        <item>アンバー</item>
+        <item>ローズ</item>
+        <item>ミント</item>
+        <item>スカイブルー</item>
+        <item>ラベンダー</item>
     </string-array>
     <string-array name="wear_clock_color_values">
         <item>white</item>
         <item>dynamic</item>
         <item>album</item>
         <item>custom</item>
+        <item>black</item>
+        <item>grey</item>
+        <item>warm_white</item>
+        <item>cool_white</item>
+        <item>gold</item>
+        <item>amber</item>
+        <item>rose</item>
+        <item>mint</item>
+        <item>sky</item>
+        <item>lavender</item>
     </string-array>
     <string-array name="wear_up_next_pill_entries">
         <item>パネルスタイルに従う</item>

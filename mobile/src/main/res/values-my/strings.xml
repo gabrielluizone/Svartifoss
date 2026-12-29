@@ -1074,12 +1074,31 @@
         <item>အဖြူ</item>
         <item>Album အရောင်</item>
         <item>စိတ်ကြိုက်အရောင်</item>
+        <item>မီးခိုး</item>
+        <item>နွေးသောအဖြူ</item>
+        <item>အေးသောအဖြူ</item>
+        <item>ရွှေ</item>
+        <item>ပယင်း</item>
+        <item>နှင်းဆီ</item>
+        <item>ပူစီနံ</item>
+        <item>မိုးပြာ</item>
+        <item>လာဗင်ဒါ</item>
     </string-array>
     <string-array name="wear_clock_color_entries">
         <item>အဖြူ</item>
         <item>Dynamic (နာရီအောက်ရှိဧရိယာအလိုက်)</item>
         <item>Album အရောင်</item>
         <item>စိတ်ကြိုက်အရောင်</item>
+        <item>အနက်</item>
+        <item>မီးခိုး</item>
+        <item>နွေးသောအဖြူ</item>
+        <item>အေးသောအဖြူ</item>
+        <item>ရွှေ</item>
+        <item>ပယင်း</item>
+        <item>နှင်းဆီ</item>
+        <item>ပူစီနံ</item>
+        <item>မိုးပြာ</item>
+        <item>လာဗင်ဒါ</item>
     </string-array>
     <string-array name="wear_up_next_pill_entries">
         <item>Panel ပုံစံအတိုင်း လိုက်နာရန်</item>

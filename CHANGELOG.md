@@ -4,6 +4,7 @@
 
 ### Added
 
+- **New colors for the clock and the always-on screen.** Clock color and Always-on color gained Grey, Warm white, Cool white, Gold, Amber, Rose, Mint, Sky blue and Lavender, and the clock can also be black for light covers.
 - **More always-on and title choices.** The always-on screen can dim only in the evening, darker late at night, darkest in the small hours, or all day, and its burn-in shift has two wider steps. The title can wrap to four lines.
 - **Six more queue row shapes.** Subtle corners, Mirrored leaf, Bullet on either side, Tab and Banner, for the rows of every queue style.
 - **More mini button looks.** Seven new shapes (Cushion, Reverse pebble, Bullet on either side, Tab, Banner and Teardrop) and four new arrangements (Low arc, High arc, Subtle curve and Strong curve).

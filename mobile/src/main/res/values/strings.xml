@@ -1131,23 +1131,61 @@
         <item>White</item>
         <item>Album color</item>
         <item>Custom color</item>
+        <item>Grey</item>
+        <item>Warm white</item>
+        <item>Cool white</item>
+        <item>Gold</item>
+        <item>Amber</item>
+        <item>Rose</item>
+        <item>Mint</item>
+        <item>Sky blue</item>
+        <item>Lavender</item>
     </string-array>
     <string-array name="wear_aod_color_values">
         <item>white</item>
         <item>album</item>
         <item>custom</item>
+        <item>grey</item>
+        <item>warm_white</item>
+        <item>cool_white</item>
+        <item>gold</item>
+        <item>amber</item>
+        <item>rose</item>
+        <item>mint</item>
+        <item>sky</item>
+        <item>lavender</item>
     </string-array>
     <string-array name="wear_clock_color_entries">
         <item>White</item>
         <item>Dynamic (by area under clock)</item>
         <item>Album color</item>
         <item>Custom color</item>
+        <item>Black</item>
+        <item>Grey</item>
+        <item>Warm white</item>
+        <item>Cool white</item>
+        <item>Gold</item>
+        <item>Amber</item>
+        <item>Rose</item>
+        <item>Mint</item>
+        <item>Sky blue</item>
+        <item>Lavender</item>
     </string-array>
     <string-array name="wear_clock_color_values">
         <item>white</item>
         <item>dynamic</item>
         <item>album</item>
         <item>custom</item>
+        <item>black</item>
+        <item>grey</item>
+        <item>warm_white</item>
+        <item>cool_white</item>
+        <item>gold</item>
+        <item>amber</item>
+        <item>rose</item>
+        <item>mint</item>
+        <item>sky</item>
+        <item>lavender</item>
     </string-array>
     <string-array name="wear_up_next_pill_entries">
         <item>Follow panel style</item>
