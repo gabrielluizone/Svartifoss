@@ -242,6 +242,13 @@
         <item>Shield</item>
         <item>Reverse arch</item>
         <item>Reverse shield</item>
+        <item>Cushion</item>
+        <item>Reverse pebble</item>
+        <item>Bullet (left)</item>
+        <item>Bullet (right)</item>
+        <item>Tab</item>
+        <item>Banner</item>
+        <item>Teardrop</item>
     </string-array>
     <string-array name="screen_buttons_shape_extra_values" translatable="false">
         <item>leaf_reverse</item>
@@ -251,6 +258,13 @@
         <item>shield</item>
         <item>arch_reverse</item>
         <item>shield_reverse</item>
+        <item>cushion</item>
+        <item>pebble_reverse</item>
+        <item>bullet</item>
+        <item>bullet_right</item>
+        <item>tab</item>
+        <item>banner</item>
+        <item>teardrop</item>
     </string-array>
 
     <string-array name="wear_accent_floor_extra_entries">

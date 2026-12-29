@@ -123,6 +123,13 @@
         <item>Scut</item>
         <item>Arc invers</item>
         <item>Scut invers</item>
+        <item>Pernă</item>
+        <item>Pietricică inversată</item>
+        <item>Glonț (stânga)</item>
+        <item>Glonț (dreapta)</item>
+        <item>Filă</item>
+        <item>Banner</item>
+        <item>Lacrimă</item>
     </string-array>
     <string-array name="wear_accent_floor_extra_entries">
         <item>Șoaptă</item>

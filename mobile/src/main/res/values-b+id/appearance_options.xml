@@ -123,6 +123,13 @@
         <item>Perisai</item>
         <item>Lengkung terbalik</item>
         <item>Perisai terbalik</item>
+        <item>Bantal</item>
+        <item>Kerikil terbalik</item>
+        <item>Peluru (kiri)</item>
+        <item>Peluru (kanan)</item>
+        <item>Tab</item>
+        <item>Spanduk</item>
+        <item>Tetesan air mata</item>
     </string-array>
     <string-array name="wear_accent_floor_extra_entries">
         <item>Bisikan</item>

@@ -1745,6 +1745,10 @@
         <item>Lijevi rub</item>
         <item>Desni rub</item>
         <item>Oba ruba</item>
+        <item>Nizak luk</item>
+        <item>Visok luk</item>
+        <item>Blaga krivulja</item>
+        <item>Jaka krivulja</item>
     </string-array>
     <string-array name="screen_buttons_curve_values">
         <item>flat</item>
@@ -1758,6 +1762,10 @@
         <item>side_left</item>
         <item>side_right</item>
         <item>side_split</item>
+        <item>arc_low</item>
+        <item>arc_high</item>
+        <item>curved_subtle</item>
+        <item>curved_strong</item>
     </string-array>
     <string-array name="screen_buttons_bg_entries">
         <item>Zadana pozadina</item>

@@ -123,6 +123,13 @@
         <item>Щит</item>
         <item>Зворотна дуга</item>
         <item>Зворотний щит</item>
+        <item>Подушка</item>
+        <item>Перевернута галька</item>
+        <item>Куля (ліворуч)</item>
+        <item>Куля (праворуч)</item>
+        <item>Вкладка</item>
+        <item>Банер</item>
+        <item>Сльоза</item>
     </string-array>
     <string-array name="wear_accent_floor_extra_entries">
         <item>Шепіт</item>

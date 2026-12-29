@@ -1743,6 +1743,10 @@
         <item>左側邊緣</item>
         <item>右側邊緣</item>
         <item>兩側邊緣</item>
+        <item>低弧</item>
+        <item>高弧</item>
+        <item>微彎</item>
+        <item>強彎</item>
     </string-array>
     <string-array name="screen_buttons_curve_values">
         <item>flat</item>
@@ -1756,6 +1760,10 @@
         <item>side_left</item>
         <item>side_right</item>
         <item>side_split</item>
+        <item>arc_low</item>
+        <item>arc_high</item>
+        <item>curved_subtle</item>
+        <item>curved_strong</item>
     </string-array>
     <string-array name="screen_buttons_bg_entries">
         <item>背景預設</item>

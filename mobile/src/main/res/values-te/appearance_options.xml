@@ -123,6 +123,13 @@
         <item>షీల్డ్</item>
         <item>రివర్స్ ఆర్క్</item>
         <item>రివర్స్ షీల్డ్</item>
+        <item>దిండు</item>
+        <item>తిరగబడిన గులకరాయి</item>
+        <item>బుల్లెట్ (ఎడమ)</item>
+        <item>బుల్లెట్ (కుడి)</item>
+        <item>ట్యాబ్</item>
+        <item>బ్యానర్</item>
+        <item>కన్నీటి బిందువు</item>
     </string-array>
     <string-array name="wear_accent_floor_extra_entries">
         <item>విస్పర్</item>

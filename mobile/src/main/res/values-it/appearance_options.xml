@@ -123,6 +123,13 @@
         <item>Scudo</item>
         <item>Arco inverso</item>
         <item>Scudo inverso</item>
+        <item>Cuscino</item>
+        <item>Ciottolo invertito</item>
+        <item>Proiettile (sinistra)</item>
+        <item>Proiettile (destra)</item>
+        <item>Linguetta</item>
+        <item>Stendardo</item>
+        <item>Lacrima</item>
     </string-array>
     <string-array name="wear_accent_floor_extra_entries">
         <item>Sussurro</item>

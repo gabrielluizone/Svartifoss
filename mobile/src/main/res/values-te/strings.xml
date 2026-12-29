@@ -1891,6 +1891,10 @@
         <item>ఎడమ అంచు</item>
         <item>కుడి అంచు</item>
         <item>రెండు అంచులు</item>
+        <item>తక్కువ చాపం</item>
+        <item>ఎత్తైన చాపం</item>
+        <item>సూక్ష్మ వంపు</item>
+        <item>బలమైన వంపు</item>
     </string-array>
     <string-array name="screen_buttons_bg_entries">
         <item>డిఫాల్ట్ నేపథ్యం</item>

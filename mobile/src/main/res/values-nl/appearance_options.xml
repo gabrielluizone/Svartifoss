@@ -123,6 +123,13 @@
         <item>Schild</item>
         <item>Omgekeerde boog</item>
         <item>Omgekeerd schild</item>
+        <item>Kussen</item>
+        <item>Omgekeerde kiezel</item>
+        <item>Kogel (links)</item>
+        <item>Kogel (rechts)</item>
+        <item>Tabblad</item>
+        <item>Banier</item>
+        <item>Traan</item>
     </string-array>
     <string-array name="wear_accent_floor_extra_entries">
         <item>Fluistering</item>

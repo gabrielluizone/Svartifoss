@@ -1891,6 +1891,10 @@
         <item>डावी कड</item>
         <item>उजवी कड</item>
         <item>दोन्ही कडा</item>
+        <item>कमी कमान</item>
+        <item>उंच कमान</item>
+        <item>सूक्ष्म वक्र</item>
+        <item>तीव्र वक्र</item>
     </string-array>
     <string-array name="screen_buttons_bg_entries">
         <item>डीफॉल्ट पार्श्वभूमी</item>

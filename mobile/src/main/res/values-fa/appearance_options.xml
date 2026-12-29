@@ -123,6 +123,13 @@
         <item>سپر</item>
         <item>قوس وارونه</item>
         <item>سپر وارونه</item>
+        <item>بالش</item>
+        <item>سنگریزه وارونه</item>
+        <item>گلوله (چپ)</item>
+        <item>گلوله (راست)</item>
+        <item>زبانه</item>
+        <item>بنر</item>
+        <item>اشک</item>
     </string-array>
     <string-array name="wear_accent_floor_extra_entries">
         <item>نجوا</item>

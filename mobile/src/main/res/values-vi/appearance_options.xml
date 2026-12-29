@@ -123,6 +123,13 @@
         <item>Khiên</item>
         <item>Vòm ngược</item>
         <item>Khiên ngược</item>
+        <item>Gối</item>
+        <item>Sỏi đảo ngược</item>
+        <item>Viên đạn (trái)</item>
+        <item>Viên đạn (phải)</item>
+        <item>Thẻ</item>
+        <item>Băng rôn</item>
+        <item>Giọt lệ</item>
     </string-array>
     <string-array name="wear_accent_floor_extra_entries">
         <item>Thì thầm</item>

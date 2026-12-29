@@ -1744,6 +1744,10 @@
         <item>বাম প্রান্ত</item>
         <item>ডান প্রান্ত</item>
         <item>দুই প্রান্ত</item>
+        <item>নিচু বাঁক</item>
+        <item>উঁচু বাঁক</item>
+        <item>সূক্ষ্ম বাঁক</item>
+        <item>তীব্র বাঁক</item>
     </string-array>
     <string-array name="screen_buttons_curve_values">
         <item>flat</item>
@@ -1757,6 +1761,10 @@
         <item>side_left</item>
         <item>side_right</item>
         <item>side_split</item>
+        <item>arc_low</item>
+        <item>arc_high</item>
+        <item>curved_subtle</item>
+        <item>curved_strong</item>
     </string-array>
     <string-array name="screen_buttons_bg_entries">
         <item>ডিফল্ট ব্যাকগ্রাউন্ড</item>

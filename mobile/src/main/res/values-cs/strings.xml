@@ -1767,6 +1767,10 @@ Pokud se s tím setkáváte, můžete touto možností dvojité stisknutí v amb
         <item>Levý okraj</item>
         <item>Pravý okraj</item>
         <item>Oba okraje</item>
+        <item>Nízký oblouk</item>
+        <item>Vysoký oblouk</item>
+        <item>Jemné zakřivení</item>
+        <item>Silné zakřivení</item>
     </string-array>
     <string-array name="screen_buttons_curve_values">
         <item>flat</item>
@@ -1780,6 +1784,10 @@ Pokud se s tím setkáváte, můžete touto možností dvojité stisknutí v amb
         <item>side_left</item>
         <item>side_right</item>
         <item>side_split</item>
+        <item>arc_low</item>
+        <item>arc_high</item>
+        <item>curved_subtle</item>
+        <item>curved_strong</item>
     </string-array>
     <string-array name="screen_buttons_bg_entries">
         <item>Výchozí pozadí</item>

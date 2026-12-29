@@ -123,6 +123,13 @@
         <item>Schild</item>
         <item>Umgekehrter Bogen</item>
         <item>Umgekehrter Schild</item>
+        <item>Kissen</item>
+        <item>Umgekehrter Kiesel</item>
+        <item>Geschoss (links)</item>
+        <item>Geschoss (rechts)</item>
+        <item>Reiter</item>
+        <item>Banner</item>
+        <item>Träne</item>
     </string-array>
     <string-array name="wear_accent_floor_extra_entries">
         <item>Hauch</item>

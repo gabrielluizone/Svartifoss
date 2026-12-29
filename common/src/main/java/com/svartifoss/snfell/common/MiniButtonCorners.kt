@@ -25,9 +25,26 @@ object MiniButtonCorners {
             "shield" -> listOf(4f, 4f, 18f, 18f)
             "shield_reverse" -> listOf(18f, 18f, 4f, 4f)
             "circle" -> all(half)
+            "cushion" -> all(18f)
+            "pebble_reverse" -> listOf(10f, 18f, 6f, 14f)
+            "bullet" -> listOf(half, 6f, 6f, half)
+            "bullet_right" -> listOf(6f, half, half, 6f)
+            "tab" -> listOf(14f, 14f, 2f, 2f)
+            "banner" -> listOf(2f, 2f, 14f, 14f)
+            "teardrop" -> listOf(3f, half, half, half)
             else -> all(PILL)
         }
     }
+
+    /**
+     * Shapes drawn as wide as they are tall. The watch and the preview both size the row from
+     * this one set, so a new shape cannot be square on one and a pill on the other.
+     */
+    val EQUAL_ASPECT: Set<String> = setOf(
+            "circle", "square", "rounded_square_soft", "rounded_square_medium", "drop", "squircle",
+            "leaf", "leaf_reverse", "drop_reverse", "pebble", "arch", "shield", "arch_reverse",
+            "shield_reverse", "cushion", "pebble_reverse", "bullet", "bullet_right", "tab", "banner",
+            "teardrop")
 
     private fun all(radius: Float) = List(4) { radius }
 }

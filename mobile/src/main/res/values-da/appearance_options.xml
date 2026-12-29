@@ -123,6 +123,13 @@
         <item>Skjold</item>
         <item>Omvendt bue</item>
         <item>Omvendt skjold</item>
+        <item>Pude</item>
+        <item>Omvendt sten</item>
+        <item>Kugle (venstre)</item>
+        <item>Kugle (højre)</item>
+        <item>Fane</item>
+        <item>Banner</item>
+        <item>Tåre</item>
     </string-array>
     <string-array name="wear_accent_floor_extra_entries">
         <item>Hvisken</item>

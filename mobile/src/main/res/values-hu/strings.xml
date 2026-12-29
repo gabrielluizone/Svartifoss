@@ -1765,6 +1765,10 @@ Ha ezt tapasztalja, bekapcsolhatja ezt az opciót, hogy ambient módban teljesen
         <item>Bal szél</item>
         <item>Jobb szél</item>
         <item>Mindkét szél</item>
+        <item>Alacsony ív</item>
+        <item>Magas ív</item>
+        <item>Finom ív</item>
+        <item>Erős ív</item>
     </string-array>
     <string-array name="screen_buttons_curve_values">
         <item>flat</item>
@@ -1778,6 +1782,10 @@ Ha ezt tapasztalja, bekapcsolhatja ezt az opciót, hogy ambient módban teljesen
         <item>side_left</item>
         <item>side_right</item>
         <item>side_split</item>
+        <item>arc_low</item>
+        <item>arc_high</item>
+        <item>curved_subtle</item>
+        <item>curved_strong</item>
     </string-array>
     <string-array name="screen_buttons_bg_entries">
         <item>Alapértelmezett háttér</item>

@@ -123,6 +123,13 @@
         <item>Щит</item>
         <item>Обратна дъга</item>
         <item>Обратен щит</item>
+        <item>Възглавница</item>
+        <item>Обърнато камъче</item>
+        <item>Куршум (ляво)</item>
+        <item>Куршум (дясно)</item>
+        <item>Раздел</item>
+        <item>Банер</item>
+        <item>Сълза</item>
     </string-array>
     <string-array name="wear_accent_floor_extra_entries">
         <item>Шепот</item>

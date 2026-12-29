@@ -123,6 +123,13 @@
         <item>Bouclier</item>
         <item>Arc inversé</item>
         <item>Bouclier inversé</item>
+        <item>Coussin</item>
+        <item>Galet inversé</item>
+        <item>Balle (gauche)</item>
+        <item>Balle (droite)</item>
+        <item>Onglet</item>
+        <item>Bannière</item>
+        <item>Larme</item>
     </string-array>
     <string-array name="wear_accent_floor_extra_entries">
         <item>Murmure</item>

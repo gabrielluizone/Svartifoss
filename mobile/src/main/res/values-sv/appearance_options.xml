@@ -123,6 +123,13 @@
         <item>Sköld</item>
         <item>Omvänd båge</item>
         <item>Omvänd sköld</item>
+        <item>Kudde</item>
+        <item>Omvänd sten</item>
+        <item>Kula (vänster)</item>
+        <item>Kula (höger)</item>
+        <item>Flik</item>
+        <item>Banderoll</item>
+        <item>Tår</item>
     </string-array>
     <string-array name="wear_accent_floor_extra_entries">
         <item>Viskning</item>

@@ -123,6 +123,13 @@
         <item>מגן</item>
         <item>קשת הפוכה</item>
         <item>מגן הפוך</item>
+        <item>כרית</item>
+        <item>חלוק הפוך</item>
+        <item>קליע (שמאל)</item>
+        <item>קליע (ימין)</item>
+        <item>לשונית</item>
+        <item>כרזה</item>
+        <item>דמעה</item>
     </string-array>
     <string-array name="wear_accent_floor_extra_entries">
         <item>לחישה</item>

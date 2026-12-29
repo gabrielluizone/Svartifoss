@@ -123,6 +123,13 @@
         <item>ဒိုင်း</item>
         <item>ပြောင်းပြန်ကွေး</item>
         <item>ပြောင်းပြန်ဒိုင်း</item>
+        <item>ကူရှင်</item>
+        <item>ပြောင်းပြန်ကျောက်စရစ်</item>
+        <item>ကျည် (ဘယ်)</item>
+        <item>ကျည် (ညာ)</item>
+        <item>တဘ်</item>
+        <item>နဖူးစည်း</item>
+        <item>မျက်ရည်စက်</item>
     </string-array>
     <string-array name="wear_accent_floor_extra_entries">
         <item>တိုးတိုး</item>

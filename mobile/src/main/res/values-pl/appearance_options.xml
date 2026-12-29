@@ -123,6 +123,13 @@
         <item>Tarcza</item>
         <item>Odwrócony łuk</item>
         <item>Odwrócona tarcza</item>
+        <item>Poduszka</item>
+        <item>Odwrócony kamyk</item>
+        <item>Pocisk (lewy)</item>
+        <item>Pocisk (prawy)</item>
+        <item>Karta</item>
+        <item>Baner</item>
+        <item>Łza</item>
     </string-array>
     <string-array name="wear_accent_floor_extra_entries">
         <item>Szept</item>

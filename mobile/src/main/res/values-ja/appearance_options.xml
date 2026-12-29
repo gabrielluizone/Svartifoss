@@ -123,6 +123,13 @@
         <item>シールド</item>
         <item>逆アーチ</item>
         <item>逆シールド</item>
+        <item>クッション</item>
+        <item>反転した小石</item>
+        <item>弾丸（左）</item>
+        <item>弾丸（右）</item>
+        <item>タブ</item>
+        <item>バナー</item>
+        <item>涙形</item>
     </string-array>
     <string-array name="wear_accent_floor_extra_entries">
         <item>ウィスパー</item>

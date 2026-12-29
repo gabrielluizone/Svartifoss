@@ -1891,6 +1891,10 @@
         <item>இடது விளிம்பு</item>
         <item>வலது விளிம்பு</item>
         <item>இரு விளிம்புகளும்</item>
+        <item>தாழ்ந்த வளைவு</item>
+        <item>உயர்ந்த வளைவு</item>
+        <item>நுட்பமான வளைவு</item>
+        <item>வலுவான வளைவு</item>
     </string-array>
     <string-array name="screen_buttons_bg_entries">
         <item>இயல்புநிலை பின்னணி</item>

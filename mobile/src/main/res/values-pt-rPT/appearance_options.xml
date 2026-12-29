@@ -123,6 +123,13 @@
         <item>Escudo</item>
         <item>Arco invertido</item>
         <item>Escudo invertido</item>
+        <item>Almofada</item>
+        <item>Seixo invertido</item>
+        <item>Bala (esquerda)</item>
+        <item>Bala (direita)</item>
+        <item>Separador</item>
+        <item>Faixa</item>
+        <item>Lágrima</item>
     </string-array>
     <string-array name="wear_accent_floor_extra_entries">
         <item>Sussurro</item>

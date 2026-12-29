@@ -61,7 +61,19 @@ enum class MiniButtonPlacement(
      * Split between both walls: the first pill on the left, the rest down the right, so nothing
      * sits over the middle of the artwork at all.
      */
-    SIDE_SPLIT("side_split", tiltFraction = 0f, riseScale = 1.0f, axis = Axis.SPLIT_RAILS);
+    SIDE_SPLIT("side_split", tiltFraction = 0f, riseScale = 1.0f, axis = Axis.SPLIT_RAILS),
+
+    /** Half the rise of Arc, icons upright. */
+    ARC_LOW("arc_low", tiltFraction = 0f, riseScale = 0.5f),
+
+    /** A taller arc than Arc, icons upright. */
+    ARC_HIGH("arc_high", tiltFraction = 0f, riseScale = 1.3f),
+
+    /** The faintest curve with a slight tilt. */
+    CURVED_SUBTLE("curved_subtle", tiltFraction = 0.12f, riseScale = 0.35f),
+
+    /** Between Curved and Extreme. */
+    CURVED_STRONG("curved_strong", tiltFraction = 1.15f, riseScale = 1.2f);
 
     /** How the row is laid out, as opposed to how much it bends. */
     enum class Axis { BOTTOM_ROW, BOTTOM_ROW_SPREAD, LEFT_RAIL, RIGHT_RAIL, SPLIT_RAILS }

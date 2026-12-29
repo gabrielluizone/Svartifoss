@@ -123,6 +123,13 @@
         <item>Штит</item>
         <item>Обрнути лук</item>
         <item>Обрнути штит</item>
+        <item>Јастук</item>
+        <item>Обрнути каменчић</item>
+        <item>Метак (лево)</item>
+        <item>Метак (десно)</item>
+        <item>Картица</item>
+        <item>Барјак</item>
+        <item>Суза</item>
     </string-array>
     <string-array name="wear_accent_floor_extra_entries">
         <item>Шапат</item>

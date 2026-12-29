@@ -123,6 +123,13 @@
         <item>शील्ड</item>
         <item>रिवर्स आर्च</item>
         <item>रिवर्स शील्ड</item>
+        <item>गद्दी</item>
+        <item>उलटा कंकड़</item>
+        <item>गोली (बाएँ)</item>
+        <item>गोली (दाएँ)</item>
+        <item>टैब</item>
+        <item>बैनर</item>
+        <item>आँसू</item>
     </string-array>
     <string-array name="wear_accent_floor_extra_entries">
         <item>फुसफुसाहट</item>

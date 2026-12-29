@@ -123,6 +123,13 @@
         <item>Skjöldur</item>
         <item>Öfugur bogi</item>
         <item>Öfugur skjöldur</item>
+        <item>Púði</item>
+        <item>Öfugur steinn</item>
+        <item>Kúla (vinstri)</item>
+        <item>Kúla (hægri)</item>
+        <item>Flipi</item>
+        <item>Borði</item>
+        <item>Tár</item>
     </string-array>
     <string-array name="wear_accent_floor_extra_entries">
         <item>Hvísl</item>

@@ -123,6 +123,13 @@
         <item>Kilpi</item>
         <item>Käänteinen kaari</item>
         <item>Käänteinen kilpi</item>
+        <item>Tyyny</item>
+        <item>Käänteinen kivi</item>
+        <item>Luoti (vasen)</item>
+        <item>Luoti (oikea)</item>
+        <item>Välilehti</item>
+        <item>Viiri</item>
+        <item>Kyynel</item>
     </string-array>
     <string-array name="wear_accent_floor_extra_entries">
         <item>Kuiskaus</item>

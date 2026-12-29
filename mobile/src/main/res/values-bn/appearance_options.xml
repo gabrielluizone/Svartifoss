@@ -123,6 +123,13 @@
         <item>শিল্ড</item>
         <item>উল্টো আর্চ</item>
         <item>উল্টো শিল্ড</item>
+        <item>কুশন</item>
+        <item>উল্টো নুড়ি</item>
+        <item>বুলেট (বাম)</item>
+        <item>বুলেট (ডান)</item>
+        <item>ট্যাব</item>
+        <item>ব্যানার</item>
+        <item>অশ্রুবিন্দু</item>
     </string-array>
     <string-array name="wear_accent_floor_extra_entries">
         <item>ফিসফিস</item>

@@ -123,6 +123,13 @@
         <item>실드</item>
         <item>역방향 아치</item>
         <item>역방향 실드</item>
+        <item>쿠션</item>
+        <item>반전된 조약돌</item>
+        <item>총알(왼쪽)</item>
+        <item>총알(오른쪽)</item>
+        <item>탭</item>
+        <item>배너</item>
+        <item>눈물방울</item>
     </string-array>
     <string-array name="wear_accent_floor_extra_entries">
         <item>위스퍼</item>

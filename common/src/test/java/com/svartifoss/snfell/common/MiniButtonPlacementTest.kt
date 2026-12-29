@@ -150,4 +150,27 @@ class MiniButtonPlacementTest {
                 }
         assertFalse(MiniButtonPlacement.isHostedByFace(null))
     }
+
+    @Test
+    fun theLaterCurvesSitBetweenTheOnesTheyAreNamedAfter() {
+        assertTrue(MiniButtonPlacement.ARC_LOW.riseScale < MiniButtonPlacement.ARC.riseScale)
+        assertTrue(MiniButtonPlacement.ARC_HIGH.riseScale > MiniButtonPlacement.ARC.riseScale)
+        assertEquals(0f, MiniButtonPlacement.ARC_LOW.tiltFraction, 1e-4f)
+        assertEquals(0f, MiniButtonPlacement.ARC_HIGH.tiltFraction, 1e-4f)
+        assertTrue(MiniButtonPlacement.CURVED_SUBTLE.tiltFraction <
+                MiniButtonPlacement.CURVED_GENTLE.tiltFraction)
+        assertTrue(MiniButtonPlacement.CURVED_STRONG.maxRotationDegrees >
+                MiniButtonPlacement.CURVED.maxRotationDegrees)
+        assertTrue(MiniButtonPlacement.CURVED_STRONG.maxRotationDegrees <
+                MiniButtonPlacement.CURVED_EXTREME.maxRotationDegrees)
+    }
+
+    @Test
+    fun everyEqualAspectShapeHasItsOwnCorners() {
+        MiniButtonCorners.EQUAL_ASPECT.forEach { shape ->
+            val corners = MiniButtonCorners.of(shape, 42f)
+            assertEquals(shape, 4, corners.size)
+            assertTrue(shape, corners.none { it == MiniButtonCorners.PILL })
+        }
+    }
 }

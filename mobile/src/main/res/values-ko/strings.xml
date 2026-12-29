@@ -1743,6 +1743,10 @@
         <item>왼쪽 가장자리</item>
         <item>오른쪽 가장자리</item>
         <item>양쪽 가장자리</item>
+        <item>낮은 호</item>
+        <item>높은 호</item>
+        <item>미세한 곡선</item>
+        <item>강한 곡선</item>
     </string-array>
     <string-array name="screen_buttons_curve_values">
         <item>flat</item>
@@ -1756,6 +1760,10 @@
         <item>side_left</item>
         <item>side_right</item>
         <item>side_split</item>
+        <item>arc_low</item>
+        <item>arc_high</item>
+        <item>curved_subtle</item>
+        <item>curved_strong</item>
     </string-array>
     <string-array name="screen_buttons_bg_entries">
         <item>배경 기본값</item>

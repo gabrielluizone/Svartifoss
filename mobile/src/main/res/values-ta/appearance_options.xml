@@ -123,6 +123,13 @@
         <item>கேடயம்</item>
         <item>மறுமுனை வளைவு</item>
         <item>மறுமுனை கேடயம்</item>
+        <item>மெத்தை</item>
+        <item>தலைகீழ் கூழாங்கல்</item>
+        <item>குண்டு (இடது)</item>
+        <item>குண்டு (வலது)</item>
+        <item>தாவல்</item>
+        <item>பதாகை</item>
+        <item>கண்ணீர்த்துளி</item>
     </string-array>
     <string-array name="wear_accent_floor_extra_entries">
         <item>இசைவு</item>

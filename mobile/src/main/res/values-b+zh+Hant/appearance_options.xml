@@ -123,6 +123,13 @@
         <item>盾牌</item>
         <item>反向拱形</item>
         <item>反向盾牌</item>
+        <item>靠墊</item>
+        <item>反向卵石</item>
+        <item>子彈（左）</item>
+        <item>子彈（右）</item>
+        <item>標籤頁</item>
+        <item>橫幅</item>
+        <item>淚滴</item>
     </string-array>
     <string-array name="wear_accent_floor_extra_entries">
         <item>低語</item>

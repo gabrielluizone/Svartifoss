@@ -123,6 +123,13 @@
         <item>ढाल</item>
         <item>उलटी कमान</item>
         <item>उलटी ढाल</item>
+        <item>उशी</item>
+        <item>उलटा खडा</item>
+        <item>गोळी (डावी)</item>
+        <item>गोळी (उजवी)</item>
+        <item>टॅब</item>
+        <item>बॅनर</item>
+        <item>अश्रू</item>
     </string-array>
     <string-array name="wear_accent_floor_extra_entries">
         <item>कुजबुज</item>

@@ -1743,6 +1743,10 @@
         <item>ขอบซ้าย</item>
         <item>ขอบขวา</item>
         <item>ทั้งสองขอบ</item>
+        <item>โค้งต่ำ</item>
+        <item>โค้งสูง</item>
+        <item>โค้งเล็กน้อย</item>
+        <item>โค้งมาก</item>
     </string-array>
     <string-array name="screen_buttons_curve_values">
         <item>flat</item>
@@ -1756,6 +1760,10 @@
         <item>side_left</item>
         <item>side_right</item>
         <item>side_split</item>
+        <item>arc_low</item>
+        <item>arc_high</item>
+        <item>curved_subtle</item>
+        <item>curved_strong</item>
     </string-array>
     <string-array name="screen_buttons_bg_entries">
         <item>พื้นหลังเริ่มต้น</item>

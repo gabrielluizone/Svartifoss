@@ -123,6 +123,13 @@
         <item>Қалқан</item>
         <item>Кері доға</item>
         <item>Кері қалқан</item>
+        <item>Жастық</item>
+        <item>Төңкерілген малтатас</item>
+        <item>Оқ (сол)</item>
+        <item>Оқ (оң)</item>
+        <item>Қойынды</item>
+        <item>Баннер</item>
+        <item>Көз жасы</item>
     </string-array>
     <string-array name="wear_accent_floor_extra_entries">
         <item>Сыбыр</item>

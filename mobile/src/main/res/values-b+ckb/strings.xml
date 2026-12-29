@@ -1891,6 +1891,10 @@
         <item>لێواری چەپ</item>
         <item>لێواری ڕاست</item>
         <item>هەردوو لێوار</item>
+        <item>کەوانەی نزم</item>
+        <item>کەوانەی بەرز</item>
+        <item>چەمانەوەی سووک</item>
+        <item>چەمانەوەی بەهێز</item>
     </string-array>
     <string-array name="screen_buttons_bg_entries">
         <item>پاشبنەمای بنەڕەت</item>

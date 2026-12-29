@@ -123,6 +123,13 @@
         <item>درع</item>
         <item>قوس معكوس</item>
         <item>درع معكوس</item>
+        <item>وسادة</item>
+        <item>حصاة معكوسة</item>
+        <item>رصاصة (يسار)</item>
+        <item>رصاصة (يمين)</item>
+        <item>لسان</item>
+        <item>لافتة</item>
+        <item>دمعة</item>
     </string-array>
     <string-array name="wear_accent_floor_extra_entries">
         <item>همس</item>

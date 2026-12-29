@@ -123,6 +123,13 @@
         <item>Štit</item>
         <item>Obrnuti luk</item>
         <item>Obrnuti štit</item>
+        <item>Jastuk</item>
+        <item>Obrnuti kamenčić</item>
+        <item>Metak (lijevo)</item>
+        <item>Metak (desno)</item>
+        <item>Kartica</item>
+        <item>Zastavica</item>
+        <item>Suza</item>
     </string-array>
     <string-array name="wear_accent_floor_extra_entries">
         <item>Šapat</item>

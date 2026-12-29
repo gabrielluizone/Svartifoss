@@ -123,6 +123,13 @@
         <item>Ασπίδα</item>
         <item>Αντίστροφο τόξο</item>
         <item>Αντίστροφη ασπίδα</item>
+        <item>Μαξιλάρι</item>
+        <item>Ανεστραμμένο βότσαλο</item>
+        <item>Σφαίρα (αριστερά)</item>
+        <item>Σφαίρα (δεξιά)</item>
+        <item>Καρτέλα</item>
+        <item>Πανό</item>
+        <item>Δάκρυ</item>
     </string-array>
     <string-array name="wear_accent_floor_extra_entries">
         <item>Ψίθυρος</item>

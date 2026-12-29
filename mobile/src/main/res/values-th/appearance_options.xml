@@ -123,6 +123,13 @@
         <item>โล่</item>
         <item>ส่วนโค้งกลับด้าน</item>
         <item>โล่กลับด้าน</item>
+        <item>เบาะ</item>
+        <item>ก้อนกรวดกลับด้าน</item>
+        <item>กระสุน (ซ้าย)</item>
+        <item>กระสุน (ขวา)</item>
+        <item>แท็บ</item>
+        <item>แบนเนอร์</item>
+        <item>หยดน้ำตา</item>
     </string-array>
     <string-array name="wear_accent_floor_extra_entries">
         <item>กระซิบ</item>

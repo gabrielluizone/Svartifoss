@@ -1891,6 +1891,10 @@
         <item>ဘယ်အစွန်း</item>
         <item>ညာအစွန်း</item>
         <item>အစွန်းနှစ်ဖက်</item>
+        <item>နိမ့်သောလေး</item>
+        <item>မြင့်သောလေး</item>
+        <item>အနည်းငယ်ကွေး</item>
+        <item>အလွန်ကွေး</item>
     </string-array>
     <string-array name="screen_buttons_bg_entries">
         <item>ပုံသေ နောက်ခံ</item>

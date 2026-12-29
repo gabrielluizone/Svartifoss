@@ -4265,9 +4265,7 @@ class MainActivity : WearCompanionWatchActivity(),
         var baseH = if (compact) 38f else 42f
 
         when (screenButtonsShape) {
-            "circle", "square", "rounded_square_soft", "rounded_square_medium", "drop", "squircle", "leaf",
-            "leaf_reverse", "drop_reverse", "pebble", "arch", "shield",
-            "arch_reverse", "shield_reverse" -> {
+            in MiniButtonCorners.EQUAL_ASPECT -> {
                 baseW = if (compact) 38f else 42f
                 baseH = if (compact) 38f else 42f
             }
@@ -4303,10 +4301,7 @@ class MainActivity : WearCompanionWatchActivity(),
             val contentWidthPx = binding.contentFrame.width.takeIf { it > 0 }
                     ?: resources.displayMetrics.widthPixels
             val contentWidthDp = contentWidthPx / density
-            val equalAspectShape = screenButtonsShape in setOf(
-                    "circle", "square", "rounded_square_soft", "rounded_square_medium",
-                    "drop", "squircle", "leaf", "leaf_reverse", "drop_reverse", "pebble",
-                    "arch", "shield", "arch_reverse", "shield_reverse")
+            val equalAspectShape = screenButtonsShape in MiniButtonCorners.EQUAL_ASPECT
 
             when (visibleCount) {
                 2 -> {

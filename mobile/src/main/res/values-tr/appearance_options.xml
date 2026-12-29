@@ -123,6 +123,13 @@
         <item>Kalkan</item>
         <item>Ters yay</item>
         <item>Ters kalkan</item>
+        <item>Yastık</item>
+        <item>Ters çakıl</item>
+        <item>Mermi (sol)</item>
+        <item>Mermi (sağ)</item>
+        <item>Sekme</item>
+        <item>Afiş</item>
+        <item>Gözyaşı</item>
     </string-array>
     <string-array name="wear_accent_floor_extra_entries">
         <item>Fısıltı</item>

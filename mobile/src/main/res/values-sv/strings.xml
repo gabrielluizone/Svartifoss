@@ -1765,6 +1765,10 @@ Om du upplever detta kan du aktivera alternativet för att helt inaktivera dubbe
         <item>Vänster kant</item>
         <item>Höger kant</item>
         <item>Båda kanterna</item>
+        <item>Låg båge</item>
+        <item>Hög båge</item>
+        <item>Diskret kurva</item>
+        <item>Stark kurva</item>
     </string-array>
     <string-array name="screen_buttons_curve_values">
         <item>flat</item>
@@ -1778,6 +1782,10 @@ Om du upplever detta kan du aktivera alternativet för att helt inaktivera dubbe
         <item>side_left</item>
         <item>side_right</item>
         <item>side_split</item>
+        <item>arc_low</item>
+        <item>arc_high</item>
+        <item>curved_subtle</item>
+        <item>curved_strong</item>
     </string-array>
     <string-array name="screen_buttons_bg_entries">
         <item>Standardbakgrund</item>

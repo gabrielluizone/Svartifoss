@@ -123,6 +123,13 @@
         <item>Pajzs</item>
         <item>Fordított ív</item>
         <item>Fordított pajzs</item>
+        <item>Párna</item>
+        <item>Fordított kavics</item>
+        <item>Lövedék (bal)</item>
+        <item>Lövedék (jobb)</item>
+        <item>Fül</item>
+        <item>Szalag</item>
+        <item>Könnycsepp</item>
     </string-array>
     <string-array name="wear_accent_floor_extra_entries">
         <item>Suttogás</item>

@@ -123,6 +123,13 @@
         <item>Štít</item>
         <item>Obrácený oblouk</item>
         <item>Obrácený štít</item>
+        <item>Vankúš</item>
+        <item>Obrátený kamienok</item>
+        <item>Náboj (vľavo)</item>
+        <item>Náboj (vpravo)</item>
+        <item>Záložka</item>
+        <item>Pruh</item>
+        <item>Slza</item>
     </string-array>
     <string-array name="wear_accent_floor_extra_entries">
         <item>Šepot</item>

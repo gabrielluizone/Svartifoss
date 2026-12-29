@@ -123,6 +123,13 @@
         <item>قەڵغان</item>
         <item>کەوانەی پێچەوانە</item>
         <item>قەڵغانی پێچەوانە</item>
+        <item>سەرین</item>
+        <item>بەردی پێچەوانە</item>
+        <item>فیشەک (چەپ)</item>
+        <item>فیشەک (ڕاست)</item>
+        <item>تاب</item>
+        <item>ئاڵا</item>
+        <item>فرمێسک</item>
     </string-array>
     <string-array name="wear_accent_floor_extra_entries">
         <item>چرپە</item>
