@@ -1686,6 +1686,19 @@
         <item>柔和</item>
         <item>暖色</item>
         <item>冷色</item>
+        <item>柔和</item>
+        <item>浓郁</item>
+        <item>明亮</item>
+        <item>霓虹</item>
+        <item>灰阶</item>
+        <item>大地</item>
+        <item>冰冷</item>
+        <item>日落</item>
+        <item>金色</item>
+        <item>玫瑰</item>
+        <item>紫罗兰</item>
+        <item>翠绿</item>
+        <item>海洋</item>
     </string-array>
     <string-array name="wear_color_modifier_values">
         <item>none</item>
@@ -1693,6 +1706,19 @@
         <item>pastel</item>
         <item>warm</item>
         <item>cool</item>
+        <item>muted</item>
+        <item>deep</item>
+        <item>bright</item>
+        <item>neon</item>
+        <item>greyscale</item>
+        <item>earthy</item>
+        <item>icy</item>
+        <item>sunset</item>
+        <item>golden</item>
+        <item>rosy</item>
+        <item>violet</item>
+        <item>verdant</item>
+        <item>oceanic</item>
     </string-array>
     <string-array name="wear_cover_shape_entries">
         <item>圆角</item>

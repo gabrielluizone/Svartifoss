@@ -956,6 +956,19 @@
         <item>Pastelowy</item>
         <item>Ciepły</item>
         <item>Chłodny</item>
+        <item>Stonowany</item>
+        <item>Głęboki</item>
+        <item>Jasny</item>
+        <item>Neon</item>
+        <item>Skala szarości</item>
+        <item>Ziemisty</item>
+        <item>Lodowy</item>
+        <item>Zachód słońca</item>
+        <item>Złoty</item>
+        <item>Różany</item>
+        <item>Fioletowy</item>
+        <item>Zielony</item>
+        <item>Oceaniczny</item>
     </string-array>
     <string-array name="wear_color_modifier_values">
         <item>none</item>
@@ -963,6 +976,19 @@
         <item>pastel</item>
         <item>warm</item>
         <item>cool</item>
+        <item>muted</item>
+        <item>deep</item>
+        <item>bright</item>
+        <item>neon</item>
+        <item>greyscale</item>
+        <item>earthy</item>
+        <item>icy</item>
+        <item>sunset</item>
+        <item>golden</item>
+        <item>rosy</item>
+        <item>violet</item>
+        <item>verdant</item>
+        <item>oceanic</item>
     </string-array>
     <string-array name="wear_volume_layout_entries">
         <item>Łuk krawędziowy (lewy)</item>

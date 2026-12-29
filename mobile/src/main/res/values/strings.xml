@@ -1392,6 +1392,19 @@
         <item>Pastel</item>
         <item>Warm</item>
         <item>Cool</item>
+        <item>Muted</item>
+        <item>Deep</item>
+        <item>Bright</item>
+        <item>Neon</item>
+        <item>Greyscale</item>
+        <item>Earthy</item>
+        <item>Icy</item>
+        <item>Sunset</item>
+        <item>Golden</item>
+        <item>Rosy</item>
+        <item>Violet</item>
+        <item>Verdant</item>
+        <item>Oceanic</item>
     </string-array>
     <string-array name="wear_color_modifier_values">
         <item>none</item>
@@ -1399,6 +1412,19 @@
         <item>pastel</item>
         <item>warm</item>
         <item>cool</item>
+        <item>muted</item>
+        <item>deep</item>
+        <item>bright</item>
+        <item>neon</item>
+        <item>greyscale</item>
+        <item>earthy</item>
+        <item>icy</item>
+        <item>sunset</item>
+        <item>golden</item>
+        <item>rosy</item>
+        <item>violet</item>
+        <item>verdant</item>
+        <item>oceanic</item>
     </string-array>
     <string-array name="wear_volume_layout_entries">
         <item>Edge arc (left)</item>

@@ -953,6 +953,19 @@
         <item>พาสเทล</item>
         <item>อุ่น</item>
         <item>เย็น</item>
+        <item>หม่น</item>
+        <item>เข้ม</item>
+        <item>สว่าง</item>
+        <item>นีออน</item>
+        <item>ระดับสีเทา</item>
+        <item>สีดิน</item>
+        <item>เย็นเยียบ</item>
+        <item>พระอาทิตย์ตก</item>
+        <item>ทอง</item>
+        <item>ชมพู</item>
+        <item>ม่วง</item>
+        <item>เขียวขจี</item>
+        <item>มหาสมุทร</item>
     </string-array>
     <string-array name="wear_color_modifier_values">
         <item>none</item>
@@ -960,6 +973,19 @@
         <item>pastel</item>
         <item>warm</item>
         <item>cool</item>
+        <item>muted</item>
+        <item>deep</item>
+        <item>bright</item>
+        <item>neon</item>
+        <item>greyscale</item>
+        <item>earthy</item>
+        <item>icy</item>
+        <item>sunset</item>
+        <item>golden</item>
+        <item>rosy</item>
+        <item>violet</item>
+        <item>verdant</item>
+        <item>oceanic</item>
     </string-array>
     <string-array name="wear_volume_layout_entries">
         <item>ส่วนโค้งขอบ (ซ้าย)</item>

@@ -1843,6 +1843,19 @@
         <item>Pastel</item>
         <item>Quente</item>
         <item>Frio</item>
+        <item>Suave</item>
+        <item>Profundo</item>
+        <item>Claro</item>
+        <item>Néon</item>
+        <item>Tons de cinzento</item>
+        <item>Terroso</item>
+        <item>Gélido</item>
+        <item>Pôr do sol</item>
+        <item>Dourado</item>
+        <item>Rosado</item>
+        <item>Violeta</item>
+        <item>Verdejante</item>
+        <item>Oceânico</item>
     </string-array>
     <string-array name="wear_color_modifier_values">
         <item>none</item>
@@ -1850,6 +1863,19 @@
         <item>pastel</item>
         <item>warm</item>
         <item>cool</item>
+        <item>muted</item>
+        <item>deep</item>
+        <item>bright</item>
+        <item>neon</item>
+        <item>greyscale</item>
+        <item>earthy</item>
+        <item>icy</item>
+        <item>sunset</item>
+        <item>golden</item>
+        <item>rosy</item>
+        <item>violet</item>
+        <item>verdant</item>
+        <item>oceanic</item>
     </string-array>
     <string-array name="wear_cover_shape_entries">
         <item>Arredondado</item>

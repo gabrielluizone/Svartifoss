@@ -954,6 +954,19 @@
         <item>Pastelli</item>
         <item>Lämmin</item>
         <item>Viileä</item>
+        <item>Hillitty</item>
+        <item>Syvä</item>
+        <item>Kirkas</item>
+        <item>Neon</item>
+        <item>Harmaasävy</item>
+        <item>Maanläheinen</item>
+        <item>Jäinen</item>
+        <item>Auringonlasku</item>
+        <item>Kultainen</item>
+        <item>Ruusuinen</item>
+        <item>Violetti</item>
+        <item>Vehreä</item>
+        <item>Valtameri</item>
     </string-array>
     <string-array name="wear_color_modifier_values">
         <item>none</item>
@@ -961,6 +974,19 @@
         <item>pastel</item>
         <item>warm</item>
         <item>cool</item>
+        <item>muted</item>
+        <item>deep</item>
+        <item>bright</item>
+        <item>neon</item>
+        <item>greyscale</item>
+        <item>earthy</item>
+        <item>icy</item>
+        <item>sunset</item>
+        <item>golden</item>
+        <item>rosy</item>
+        <item>violet</item>
+        <item>verdant</item>
+        <item>oceanic</item>
     </string-array>
     <string-array name="wear_volume_layout_entries">
         <item>Reunakaari (vasen)</item>

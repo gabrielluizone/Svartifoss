@@ -916,6 +916,19 @@
         <item>Pastel</item>
         <item>Hlýtt</item>
         <item>Svalt</item>
+        <item>Daufur</item>
+        <item>Djúpur</item>
+        <item>Bjartur</item>
+        <item>Neon</item>
+        <item>Grátóna</item>
+        <item>Jarðlitur</item>
+        <item>Ískaldur</item>
+        <item>Sólsetur</item>
+        <item>Gullinn</item>
+        <item>Bleikur</item>
+        <item>Fjólublár</item>
+        <item>Grænn</item>
+        <item>Hafblár</item>
     </string-array>
     <string-array name="wear_color_modifier_values">
         <item>none</item>
@@ -923,6 +936,19 @@
         <item>pastel</item>
         <item>warm</item>
         <item>cool</item>
+        <item>muted</item>
+        <item>deep</item>
+        <item>bright</item>
+        <item>neon</item>
+        <item>greyscale</item>
+        <item>earthy</item>
+        <item>icy</item>
+        <item>sunset</item>
+        <item>golden</item>
+        <item>rosy</item>
+        <item>violet</item>
+        <item>verdant</item>
+        <item>oceanic</item>
     </string-array>
     <string-array name="wear_volume_layout_entries">
         <item>Jaðarbogi (vinstri)</item>

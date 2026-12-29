@@ -975,6 +975,19 @@ Ha ezt tapasztalja, bekapcsolhatja ezt az opciót, hogy ambient módban teljesen
         <item>Pasztell</item>
         <item>Meleg</item>
         <item>Hűvös</item>
+        <item>Tompa</item>
+        <item>Mély</item>
+        <item>Világos</item>
+        <item>Neon</item>
+        <item>Szürkeárnyalatos</item>
+        <item>Földszínű</item>
+        <item>Jeges</item>
+        <item>Naplemente</item>
+        <item>Arany</item>
+        <item>Rózsás</item>
+        <item>Ibolya</item>
+        <item>Zöldellő</item>
+        <item>Óceán</item>
     </string-array>
     <string-array name="wear_color_modifier_values">
         <item>none</item>
@@ -982,6 +995,19 @@ Ha ezt tapasztalja, bekapcsolhatja ezt az opciót, hogy ambient módban teljesen
         <item>pastel</item>
         <item>warm</item>
         <item>cool</item>
+        <item>muted</item>
+        <item>deep</item>
+        <item>bright</item>
+        <item>neon</item>
+        <item>greyscale</item>
+        <item>earthy</item>
+        <item>icy</item>
+        <item>sunset</item>
+        <item>golden</item>
+        <item>rosy</item>
+        <item>violet</item>
+        <item>verdant</item>
+        <item>oceanic</item>
     </string-array>
     <string-array name="wear_volume_layout_entries">
         <item>Széli ív (bal)</item>

@@ -953,6 +953,19 @@
         <item>파스텔</item>
         <item>따뜻함</item>
         <item>차가움</item>
+        <item>차분함</item>
+        <item>딥</item>
+        <item>밝음</item>
+        <item>네온</item>
+        <item>그레이스케일</item>
+        <item>어스</item>
+        <item>아이시</item>
+        <item>노을</item>
+        <item>골드</item>
+        <item>로지</item>
+        <item>바이올렛</item>
+        <item>초록</item>
+        <item>오션</item>
     </string-array>
     <string-array name="wear_color_modifier_values">
         <item>none</item>
@@ -960,6 +973,19 @@
         <item>pastel</item>
         <item>warm</item>
         <item>cool</item>
+        <item>muted</item>
+        <item>deep</item>
+        <item>bright</item>
+        <item>neon</item>
+        <item>greyscale</item>
+        <item>earthy</item>
+        <item>icy</item>
+        <item>sunset</item>
+        <item>golden</item>
+        <item>rosy</item>
+        <item>violet</item>
+        <item>verdant</item>
+        <item>oceanic</item>
     </string-array>
     <string-array name="wear_volume_layout_entries">
         <item>가장자리 호(왼쪽)</item>

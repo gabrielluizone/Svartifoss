@@ -1691,6 +1691,19 @@
         <item>Pastell</item>
         <item>Warm</item>
         <item>Kühl</item>
+        <item>Gedämpft</item>
+        <item>Tief</item>
+        <item>Hell</item>
+        <item>Neon</item>
+        <item>Graustufen</item>
+        <item>Erdig</item>
+        <item>Eisig</item>
+        <item>Sonnenuntergang</item>
+        <item>Golden</item>
+        <item>Rosig</item>
+        <item>Violett</item>
+        <item>Grün</item>
+        <item>Ozean</item>
     </string-array>
     <string-array name="wear_color_modifier_values">
         <item>none</item>
@@ -1698,6 +1711,19 @@
         <item>pastel</item>
         <item>warm</item>
         <item>cool</item>
+        <item>muted</item>
+        <item>deep</item>
+        <item>bright</item>
+        <item>neon</item>
+        <item>greyscale</item>
+        <item>earthy</item>
+        <item>icy</item>
+        <item>sunset</item>
+        <item>golden</item>
+        <item>rosy</item>
+        <item>violet</item>
+        <item>verdant</item>
+        <item>oceanic</item>
     </string-array>
     <string-array name="wear_cover_shape_entries">
         <item>Abgerundet</item>

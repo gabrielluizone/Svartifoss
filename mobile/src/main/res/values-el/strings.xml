@@ -1688,6 +1688,19 @@
         <item>Παστέλ</item>
         <item>Θερμό</item>
         <item>Ψυχρό</item>
+        <item>Σιγασμένο</item>
+        <item>Βαθύ</item>
+        <item>Φωτεινό</item>
+        <item>Νέον</item>
+        <item>Κλίμακα γκρι</item>
+        <item>Γήινο</item>
+        <item>Παγωμένο</item>
+        <item>Ηλιοβασίλεμα</item>
+        <item>Χρυσαφένιο</item>
+        <item>Ροδαλό</item>
+        <item>Βιολετί</item>
+        <item>Καταπράσινο</item>
+        <item>Ωκεάνιο</item>
     </string-array>
     <string-array name="wear_color_modifier_values">
         <item>none</item>
@@ -1695,6 +1708,19 @@
         <item>pastel</item>
         <item>warm</item>
         <item>cool</item>
+        <item>muted</item>
+        <item>deep</item>
+        <item>bright</item>
+        <item>neon</item>
+        <item>greyscale</item>
+        <item>earthy</item>
+        <item>icy</item>
+        <item>sunset</item>
+        <item>golden</item>
+        <item>rosy</item>
+        <item>violet</item>
+        <item>verdant</item>
+        <item>oceanic</item>
     </string-array>
     <string-array name="wear_paused_hold_entries">
         <item>@string/wear_paused_hold_off</item>

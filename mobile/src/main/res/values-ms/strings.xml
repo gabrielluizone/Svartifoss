@@ -953,6 +953,19 @@
         <item>Pastel</item>
         <item>Hangat</item>
         <item>Sejuk</item>
+        <item>Pudar</item>
+        <item>Pekat</item>
+        <item>Cerah</item>
+        <item>Neon</item>
+        <item>Skala kelabu</item>
+        <item>Tanah</item>
+        <item>Berais</item>
+        <item>Senja</item>
+        <item>Keemasan</item>
+        <item>Merah jambu</item>
+        <item>Ungu</item>
+        <item>Hijau segar</item>
+        <item>Lautan</item>
     </string-array>
     <string-array name="wear_color_modifier_values">
         <item>none</item>
@@ -960,6 +973,19 @@
         <item>pastel</item>
         <item>warm</item>
         <item>cool</item>
+        <item>muted</item>
+        <item>deep</item>
+        <item>bright</item>
+        <item>neon</item>
+        <item>greyscale</item>
+        <item>earthy</item>
+        <item>icy</item>
+        <item>sunset</item>
+        <item>golden</item>
+        <item>rosy</item>
+        <item>violet</item>
+        <item>verdant</item>
+        <item>oceanic</item>
     </string-array>
     <string-array name="wear_volume_layout_entries">
         <item>Arka tepi (kiri)</item>

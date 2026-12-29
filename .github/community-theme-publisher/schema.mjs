@@ -68,6 +68,8 @@ function valueMinimumAppVersions() {
             transportStyle: Object.freeze(["dark_sides", "dark_center", "two_colors", "full_color", "white",
                 "translucent", "icons_only", "clear_glass", "frosted_glass", ...oneToneGlass50]),
             buttonBackground: Object.freeze(oneToneGlass50),
+            colorModifier: Object.freeze(["muted", "deep", "bright", "neon", "greyscale", "earthy", "icy", "sunset", "golden", "rosy", "violet", "verdant", "oceanic"]),
+            elementColorModifier: Object.freeze(["muted", "deep", "bright", "neon", "greyscale", "earthy", "icy", "sunset", "golden", "rosy", "violet", "verdant", "oceanic"]),
         }),
     });
 }

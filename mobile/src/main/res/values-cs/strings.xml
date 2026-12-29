@@ -977,6 +977,19 @@ Pokud se s tím setkáváte, můžete touto možností dvojité stisknutí v amb
         <item>Pastelová</item>
         <item>Teplá</item>
         <item>Studená</item>
+        <item>Tlumený</item>
+        <item>Sytý</item>
+        <item>Jasný</item>
+        <item>Neon</item>
+        <item>Odstíny šedi</item>
+        <item>Zemitý</item>
+        <item>Ledový</item>
+        <item>Západ slunce</item>
+        <item>Zlatý</item>
+        <item>Růžový</item>
+        <item>Fialový</item>
+        <item>Zelený</item>
+        <item>Oceánský</item>
     </string-array>
     <string-array name="wear_color_modifier_values">
         <item>none</item>
@@ -984,6 +997,19 @@ Pokud se s tím setkáváte, můžete touto možností dvojité stisknutí v amb
         <item>pastel</item>
         <item>warm</item>
         <item>cool</item>
+        <item>muted</item>
+        <item>deep</item>
+        <item>bright</item>
+        <item>neon</item>
+        <item>greyscale</item>
+        <item>earthy</item>
+        <item>icy</item>
+        <item>sunset</item>
+        <item>golden</item>
+        <item>rosy</item>
+        <item>violet</item>
+        <item>verdant</item>
+        <item>oceanic</item>
     </string-array>
     <string-array name="wear_volume_layout_entries">
         <item>Okrajový oblouk (vlevo)</item>

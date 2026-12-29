@@ -974,6 +974,19 @@ Nếu gặp tình trạng này, bạn có thể bật tùy chọn để tắt ho
         <item>Pastel</item>
         <item>Ấm</item>
         <item>Mát</item>
+        <item>Dịu</item>
+        <item>Đậm</item>
+        <item>Sáng</item>
+        <item>Neon</item>
+        <item>Thang xám</item>
+        <item>Màu đất</item>
+        <item>Băng giá</item>
+        <item>Hoàng hôn</item>
+        <item>Vàng kim</item>
+        <item>Hồng</item>
+        <item>Tím</item>
+        <item>Xanh lá</item>
+        <item>Đại dương</item>
     </string-array>
     <string-array name="wear_color_modifier_values">
         <item>none</item>
@@ -981,6 +994,19 @@ Nếu gặp tình trạng này, bạn có thể bật tùy chọn để tắt ho
         <item>pastel</item>
         <item>warm</item>
         <item>cool</item>
+        <item>muted</item>
+        <item>deep</item>
+        <item>bright</item>
+        <item>neon</item>
+        <item>greyscale</item>
+        <item>earthy</item>
+        <item>icy</item>
+        <item>sunset</item>
+        <item>golden</item>
+        <item>rosy</item>
+        <item>violet</item>
+        <item>verdant</item>
+        <item>oceanic</item>
     </string-array>
     <string-array name="wear_volume_layout_entries">
         <item>Cung cạnh (trái)</item>

@@ -956,6 +956,19 @@
         <item>Пастельний</item>
         <item>Теплий</item>
         <item>Холодний</item>
+        <item>Приглушений</item>
+        <item>Глибокий</item>
+        <item>Яскравий</item>
+        <item>Неон</item>
+        <item>Відтінки сірого</item>
+        <item>Землистий</item>
+        <item>Крижаний</item>
+        <item>Захід сонця</item>
+        <item>Золотистий</item>
+        <item>Рожевий</item>
+        <item>Фіолетовий</item>
+        <item>Зелений</item>
+        <item>Океанський</item>
     </string-array>
     <string-array name="wear_color_modifier_values">
         <item>none</item>
@@ -963,6 +976,19 @@
         <item>pastel</item>
         <item>warm</item>
         <item>cool</item>
+        <item>muted</item>
+        <item>deep</item>
+        <item>bright</item>
+        <item>neon</item>
+        <item>greyscale</item>
+        <item>earthy</item>
+        <item>icy</item>
+        <item>sunset</item>
+        <item>golden</item>
+        <item>rosy</item>
+        <item>violet</item>
+        <item>verdant</item>
+        <item>oceanic</item>
     </string-array>
     <string-array name="wear_volume_layout_entries">
         <item>Дуга по краю (ліворуч)</item>

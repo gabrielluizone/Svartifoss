@@ -1229,6 +1229,19 @@
         <item>پاستێل</item>
         <item>گەرم</item>
         <item>سارد</item>
+        <item>کاڵ</item>
+        <item>قووڵ</item>
+        <item>گەش</item>
+        <item>نیۆن</item>
+        <item>خۆڵەمێشی</item>
+        <item>خاکی</item>
+        <item>سەهۆڵین</item>
+        <item>ئاوابوون</item>
+        <item>زێڕین</item>
+        <item>پەمەیی</item>
+        <item>وەنەوشەیی</item>
+        <item>سەوزی گەش</item>
+        <item>زەریایی</item>
     </string-array>
     <string-array name="wear_volume_layout_entries">
         <item>کەوانی لێوار (چەپ)</item>

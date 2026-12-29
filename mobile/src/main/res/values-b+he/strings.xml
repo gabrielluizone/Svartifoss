@@ -955,6 +955,19 @@
         <item>פסטל</item>
         <item>חם</item>
         <item>קריר</item>
+        <item>מעומעם</item>
+        <item>עמוק</item>
+        <item>בהיר</item>
+        <item>ניאון</item>
+        <item>גווני אפור</item>
+        <item>אדמתי</item>
+        <item>קפוא</item>
+        <item>שקיעה</item>
+        <item>זהוב</item>
+        <item>ורדרד</item>
+        <item>סגול</item>
+        <item>ירוק עד</item>
+        <item>אוקייני</item>
     </string-array>
     <string-array name="wear_color_modifier_values">
         <item>none</item>
@@ -962,6 +975,19 @@
         <item>pastel</item>
         <item>warm</item>
         <item>cool</item>
+        <item>muted</item>
+        <item>deep</item>
+        <item>bright</item>
+        <item>neon</item>
+        <item>greyscale</item>
+        <item>earthy</item>
+        <item>icy</item>
+        <item>sunset</item>
+        <item>golden</item>
+        <item>rosy</item>
+        <item>violet</item>
+        <item>verdant</item>
+        <item>oceanic</item>
     </string-array>
     <string-array name="wear_volume_layout_entries">
         <item>קשת קצה (שמאל)</item>

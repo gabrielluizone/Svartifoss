@@ -956,6 +956,19 @@
         <item>Pastelové</item>
         <item>Teplé</item>
         <item>Chladné</item>
+        <item>Tlmený</item>
+        <item>Sýty</item>
+        <item>Jasný</item>
+        <item>Neón</item>
+        <item>Odtiene sivej</item>
+        <item>Zemitý</item>
+        <item>Ľadový</item>
+        <item>Západ slnka</item>
+        <item>Zlatý</item>
+        <item>Ružový</item>
+        <item>Fialový</item>
+        <item>Zelený</item>
+        <item>Oceánsky</item>
     </string-array>
     <string-array name="wear_color_modifier_values">
         <item>none</item>
@@ -963,6 +976,19 @@
         <item>pastel</item>
         <item>warm</item>
         <item>cool</item>
+        <item>muted</item>
+        <item>deep</item>
+        <item>bright</item>
+        <item>neon</item>
+        <item>greyscale</item>
+        <item>earthy</item>
+        <item>icy</item>
+        <item>sunset</item>
+        <item>golden</item>
+        <item>rosy</item>
+        <item>violet</item>
+        <item>verdant</item>
+        <item>oceanic</item>
     </string-array>
     <string-array name="wear_volume_layout_entries">
         <item>Okrajový oblúk (vľavo)</item>

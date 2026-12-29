@@ -974,6 +974,19 @@ Svartifoss хабарландыруларыңыздың мазмұнын ешқ�
         <item>Пастель</item>
         <item>Жылы</item>
         <item>Салқын</item>
+        <item>Бәсең</item>
+        <item>Терең</item>
+        <item>Жарық</item>
+        <item>Неон</item>
+        <item>Сұр реңк</item>
+        <item>Топырақ</item>
+        <item>Мұзды</item>
+        <item>Күн батуы</item>
+        <item>Алтын</item>
+        <item>Қызғылт</item>
+        <item>Күлгін</item>
+        <item>Жасыл</item>
+        <item>Мұхит</item>
     </string-array>
     <string-array name="wear_color_modifier_values">
         <item>none</item>
@@ -981,6 +994,19 @@ Svartifoss хабарландыруларыңыздың мазмұнын ешқ�
         <item>pastel</item>
         <item>warm</item>
         <item>cool</item>
+        <item>muted</item>
+        <item>deep</item>
+        <item>bright</item>
+        <item>neon</item>
+        <item>greyscale</item>
+        <item>earthy</item>
+        <item>icy</item>
+        <item>sunset</item>
+        <item>golden</item>
+        <item>rosy</item>
+        <item>violet</item>
+        <item>verdant</item>
+        <item>oceanic</item>
     </string-array>
     <string-array name="wear_volume_layout_entries">
         <item>Жиек доғасы (сол)</item>

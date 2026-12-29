@@ -975,6 +975,19 @@ Kung nararanasan mo ito, maaari mong i-enable ang opsyong ito para tuluyang i-di
         <item>Pastel</item>
         <item>Mainit</item>
         <item>Malamig</item>
+        <item>Mahina</item>
+        <item>Malalim</item>
+        <item>Maliwanag</item>
+        <item>Neon</item>
+        <item>Kulay-abo</item>
+        <item>Makalupa</item>
+        <item>Nagyeyelo</item>
+        <item>Paglubog ng araw</item>
+        <item>Ginintuan</item>
+        <item>Rosas</item>
+        <item>Lila</item>
+        <item>Luntian</item>
+        <item>Pandagat</item>
     </string-array>
     <string-array name="wear_color_modifier_values">
         <item>none</item>
@@ -982,6 +995,19 @@ Kung nararanasan mo ito, maaari mong i-enable ang opsyong ito para tuluyang i-di
         <item>pastel</item>
         <item>warm</item>
         <item>cool</item>
+        <item>muted</item>
+        <item>deep</item>
+        <item>bright</item>
+        <item>neon</item>
+        <item>greyscale</item>
+        <item>earthy</item>
+        <item>icy</item>
+        <item>sunset</item>
+        <item>golden</item>
+        <item>rosy</item>
+        <item>violet</item>
+        <item>verdant</item>
+        <item>oceanic</item>
     </string-array>
     <string-array name="wear_volume_layout_entries">
         <item>Edge arc (kaliwa)</item>

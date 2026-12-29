@@ -1229,6 +1229,19 @@
         <item>Pastel</item>
         <item>နွေး</item>
         <item>အေး</item>
+        <item>မှိန်</item>
+        <item>နက်</item>
+        <item>တောက်ပ</item>
+        <item>နီယွန်</item>
+        <item>မီးခိုးရောင်</item>
+        <item>မြေရောင်</item>
+        <item>ရေခဲလို</item>
+        <item>နေဝင်</item>
+        <item>ရွှေရောင်</item>
+        <item>ပန်းရောင်</item>
+        <item>ခရမ်း</item>
+        <item>စိမ်းလန်း</item>
+        <item>သမုဒ္ဒရာ</item>
     </string-array>
     <string-array name="wear_volume_layout_entries">
         <item>Edge arc (ဘယ်)</item>

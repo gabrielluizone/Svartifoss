@@ -1688,6 +1688,19 @@
         <item>Pastello</item>
         <item>Calda</item>
         <item>Fredda</item>
+        <item>Tenue</item>
+        <item>Profondo</item>
+        <item>Luminoso</item>
+        <item>Neon</item>
+        <item>Scala di grigi</item>
+        <item>Terroso</item>
+        <item>Gelido</item>
+        <item>Tramonto</item>
+        <item>Dorato</item>
+        <item>Rosato</item>
+        <item>Viola</item>
+        <item>Verdeggiante</item>
+        <item>Oceanico</item>
     </string-array>
     <string-array name="wear_color_modifier_values">
         <item>none</item>
@@ -1695,6 +1708,19 @@
         <item>pastel</item>
         <item>warm</item>
         <item>cool</item>
+        <item>muted</item>
+        <item>deep</item>
+        <item>bright</item>
+        <item>neon</item>
+        <item>greyscale</item>
+        <item>earthy</item>
+        <item>icy</item>
+        <item>sunset</item>
+        <item>golden</item>
+        <item>rosy</item>
+        <item>violet</item>
+        <item>verdant</item>
+        <item>oceanic</item>
     </string-array>
     <string-array name="wear_paused_hold_entries">
         <item>@string/wear_paused_hold_off</item>

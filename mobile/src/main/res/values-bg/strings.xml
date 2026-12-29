@@ -954,6 +954,19 @@
         <item>Пастелно</item>
         <item>Топло</item>
         <item>Студено</item>
+        <item>Приглушен</item>
+        <item>Наситен</item>
+        <item>Ярък</item>
+        <item>Неон</item>
+        <item>Сива скала</item>
+        <item>Земен</item>
+        <item>Леден</item>
+        <item>Залез</item>
+        <item>Златист</item>
+        <item>Розов</item>
+        <item>Виолетов</item>
+        <item>Зелен</item>
+        <item>Океански</item>
     </string-array>
     <string-array name="wear_color_modifier_values">
         <item>none</item>
@@ -961,6 +974,19 @@
         <item>pastel</item>
         <item>warm</item>
         <item>cool</item>
+        <item>muted</item>
+        <item>deep</item>
+        <item>bright</item>
+        <item>neon</item>
+        <item>greyscale</item>
+        <item>earthy</item>
+        <item>icy</item>
+        <item>sunset</item>
+        <item>golden</item>
+        <item>rosy</item>
+        <item>violet</item>
+        <item>verdant</item>
+        <item>oceanic</item>
     </string-array>
     <string-array name="wear_volume_layout_entries">
         <item>Дъга по ръба (ляво)</item>

@@ -378,8 +378,9 @@ class AlbumColorScheme private constructor(
         // Computed once: the CAM16 hues of the HSL anchors ColorModifier's Warm and Cool pull
         // towards (amber 35 degrees, azure 205 degrees), so the bias heads for the same colours in
         // both colour spaces.
-        private val WARM_ANCHOR_HUE: Double by lazy { Hct.fromInt(0xFFFF9500.toInt()).hue }
-        private val COOL_ANCHOR_HUE: Double by lazy { Hct.fromInt(0xFF0095FF.toInt()).hue }
+        /** HCT hue of a tone's anchor colour, worked out once per colour. */
+        private val anchorHues = java.util.concurrent.ConcurrentHashMap<Int, Double>()
+        private fun anchorHue(color: Int): Double = anchorHues.getOrPut(color) { Hct.fromInt(color).hue }
 
         private const val CACHE_SIZE = 24
 
@@ -435,10 +436,14 @@ class AlbumColorScheme private constructor(
             return obtain(variant, source.hue, source.chroma, source.tone, pair, fixedChromaScale)
         }
 
+        /**
+         * A tone's chroma factor as a Double. Vibrant and Pastel name their constants rather than
+         * widening the Float, which would move every saved Vibrant palette by a few millionths.
+         */
         private fun chromaScaleOf(modifier: ColorModifier): Double = when (modifier) {
             ColorModifier.VIBRANT -> VIBRANT_CHROMA_SCALE
             ColorModifier.PASTEL -> PASTEL_CHROMA_SCALE
-            else -> 1.0
+            else -> modifier.chromaScale.toDouble()
         }
 
         /** The Content scheme whose seed has [hue], [chroma] and [tone]. */
@@ -473,18 +478,22 @@ class AlbumColorScheme private constructor(
             if (chromatic && hueShiftDegrees != 0f) {
                 hue = ColorMath.sanitizeDegreesDouble(hue + hueShiftDegrees)
             }
-            when (modifier) {
-                ColorModifier.NONE -> Unit
-                ColorModifier.VIBRANT -> chroma *= VIBRANT_CHROMA_SCALE
-                ColorModifier.PASTEL -> chroma *= PASTEL_CHROMA_SCALE
-                ColorModifier.WARM -> if (chromatic) {
-                    hue = ColorModifier.biasHue(hue.toFloat(), WARM_ANCHOR_HUE.toFloat()).toDouble()
+            var tone = hct.tone
+            if (modifier != ColorModifier.NONE) {
+                chroma *= chromaScaleOf(modifier)
+                val anchor = modifier.hctAnchorColor
+                if (chromatic && anchor != null) {
+                    hue = ColorModifier.biasHue(hue.toFloat(), anchorHue(anchor).toFloat(),
+                            modifier.hueStrength).toDouble()
                 }
-                ColorModifier.COOL -> if (chromatic) {
-                    hue = ColorModifier.biasHue(hue.toFloat(), COOL_ANCHOR_HUE.toFloat()).toDouble()
+                // Only the tones that are about lightness move the seed's tone; Vibrant and Pastel
+                // never did here, and the schemes they feed were tuned without it.
+                if (modifier.movesSchemeTone) {
+                    tone = tone.coerceIn(toneForHslLightness(modifier.lightnessMin),
+                            toneForHslLightness(modifier.lightnessMax))
                 }
             }
-            return Seed(hue, chroma, hct.tone)
+            return Seed(hue, chroma, tone)
         }
 
         private fun obtain(

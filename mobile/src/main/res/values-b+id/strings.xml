@@ -1686,6 +1686,19 @@
         <item>Pastel</item>
         <item>Hangat</item>
         <item>Sejuk</item>
+        <item>Redup</item>
+        <item>Pekat</item>
+        <item>Cerah</item>
+        <item>Neon</item>
+        <item>Abu-abu</item>
+        <item>Bersahaja</item>
+        <item>Dingin es</item>
+        <item>Senja</item>
+        <item>Keemasan</item>
+        <item>Merah muda</item>
+        <item>Violet</item>
+        <item>Hijau segar</item>
+        <item>Samudra</item>
     </string-array>
     <string-array name="wear_color_modifier_values">
         <item>none</item>
@@ -1693,6 +1706,19 @@
         <item>pastel</item>
         <item>warm</item>
         <item>cool</item>
+        <item>muted</item>
+        <item>deep</item>
+        <item>bright</item>
+        <item>neon</item>
+        <item>greyscale</item>
+        <item>earthy</item>
+        <item>icy</item>
+        <item>sunset</item>
+        <item>golden</item>
+        <item>rosy</item>
+        <item>violet</item>
+        <item>verdant</item>
+        <item>oceanic</item>
     </string-array>
     <string-array name="wear_cover_shape_entries">
         <item>Membulat</item>

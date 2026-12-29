@@ -1229,6 +1229,19 @@
         <item>పాస్టెల్</item>
         <item>వెచ్చని</item>
         <item>చల్లని</item>
+        <item>మసక</item>
+        <item>గాఢమైన</item>
+        <item>ప్రకాశవంతం</item>
+        <item>నియాన్</item>
+        <item>గ్రేస్కేల్</item>
+        <item>మట్టి రంగు</item>
+        <item>మంచులా</item>
+        <item>సూర్యాస్తమయం</item>
+        <item>బంగారు</item>
+        <item>గులాబీ</item>
+        <item>ఊదా</item>
+        <item>పచ్చని</item>
+        <item>సముద్ర</item>
     </string-array>
     <string-array name="wear_volume_layout_entries">
         <item>అంచు ఆర్క్ (ఎడమ)</item>

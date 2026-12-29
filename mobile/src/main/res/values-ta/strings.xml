@@ -1229,6 +1229,19 @@
         <item>பாஸ்டல்</item>
         <item>சூடான</item>
         <item>குளிர்ந்த</item>
+        <item>மங்கல்</item>
+        <item>அடர்</item>
+        <item>பிரகாசம்</item>
+        <item>நியான்</item>
+        <item>சாம்பல்</item>
+        <item>மண் நிறம்</item>
+        <item>பனிக்குளிர்</item>
+        <item>சூரிய அஸ்தமனம்</item>
+        <item>தங்கம்</item>
+        <item>ரோஜா</item>
+        <item>ஊதா</item>
+        <item>பசுமை</item>
+        <item>கடல்</item>
     </string-array>
     <string-array name="wear_volume_layout_entries">
         <item>விளிம்பு வளைவு (இடது)</item>

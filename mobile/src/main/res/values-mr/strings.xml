@@ -1229,6 +1229,19 @@
         <item>पेस्टल</item>
         <item>उबदार</item>
         <item>थंड</item>
+        <item>मंद</item>
+        <item>गडद</item>
+        <item>उजळ</item>
+        <item>निऑन</item>
+        <item>ग्रेस्केल</item>
+        <item>मातीसारखा</item>
+        <item>बर्फाळ</item>
+        <item>सूर्यास्त</item>
+        <item>सोनेरी</item>
+        <item>गुलाबी</item>
+        <item>जांभळा</item>
+        <item>हिरवागार</item>
+        <item>सागरी</item>
     </string-array>
     <string-array name="wear_volume_layout_entries">
         <item>कडेकडची कमान (डावी)</item>

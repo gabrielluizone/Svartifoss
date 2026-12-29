@@ -1624,6 +1624,19 @@
         <item>Pastel</item>
         <item>Cálido</item>
         <item>Frío</item>
+        <item>Apagado</item>
+        <item>Profundo</item>
+        <item>Luminoso</item>
+        <item>Neón</item>
+        <item>Escala de grises</item>
+        <item>Terroso</item>
+        <item>Helado</item>
+        <item>Atardecer</item>
+        <item>Dorado</item>
+        <item>Rosado</item>
+        <item>Violeta</item>
+        <item>Verde</item>
+        <item>Oceánico</item>
     </string-array>
     <string-array name="wear_color_modifier_values">
         <item>none</item>
@@ -1631,6 +1644,19 @@
         <item>pastel</item>
         <item>warm</item>
         <item>cool</item>
+        <item>muted</item>
+        <item>deep</item>
+        <item>bright</item>
+        <item>neon</item>
+        <item>greyscale</item>
+        <item>earthy</item>
+        <item>icy</item>
+        <item>sunset</item>
+        <item>golden</item>
+        <item>rosy</item>
+        <item>violet</item>
+        <item>verdant</item>
+        <item>oceanic</item>
     </string-array>
     <string name="setting_wear_paused_hold">Mantener la app activa tras pausar</string>
     <string name="setting_wear_paused_hold_description">Cuánto tiempo la app del reloj permanece accesible desde la esfera después de pausar, para que puedas reanudar levantando la muñeca en lugar de volver a abrirla. Los ajustes más largos mantienen un servicio en segundo plano en ejecución.</string>

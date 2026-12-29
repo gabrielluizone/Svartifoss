@@ -975,6 +975,19 @@ Hvis du opplever dette, kan du aktivere dette alternativet for å deaktivere dob
         <item>Pastell</item>
         <item>Varm</item>
         <item>Kjølig</item>
+        <item>Dempet</item>
+        <item>Dyp</item>
+        <item>Lys</item>
+        <item>Neon</item>
+        <item>Gråtoner</item>
+        <item>Jordfarget</item>
+        <item>Iskald</item>
+        <item>Solnedgang</item>
+        <item>Gyllen</item>
+        <item>Rosa</item>
+        <item>Fiolett</item>
+        <item>Grønn</item>
+        <item>Hav</item>
     </string-array>
     <string-array name="wear_color_modifier_values">
         <item>none</item>
@@ -982,6 +995,19 @@ Hvis du opplever dette, kan du aktivere dette alternativet for å deaktivere dob
         <item>pastel</item>
         <item>warm</item>
         <item>cool</item>
+        <item>muted</item>
+        <item>deep</item>
+        <item>bright</item>
+        <item>neon</item>
+        <item>greyscale</item>
+        <item>earthy</item>
+        <item>icy</item>
+        <item>sunset</item>
+        <item>golden</item>
+        <item>rosy</item>
+        <item>violet</item>
+        <item>verdant</item>
+        <item>oceanic</item>
     </string-array>
     <string-array name="wear_volume_layout_entries">
         <item>Kantbue (venstre)</item>

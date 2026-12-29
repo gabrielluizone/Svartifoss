@@ -974,6 +974,19 @@ Bunu yaşıyorsanız ortam modunda çift tıklamaları tamamen devre dışı bı
         <item>Pastel</item>
         <item>Sıcak</item>
         <item>Soğuk</item>
+        <item>Soluk</item>
+        <item>Derin</item>
+        <item>Parlak</item>
+        <item>Neon</item>
+        <item>Gri tonlama</item>
+        <item>Toprak</item>
+        <item>Buz gibi</item>
+        <item>Gün batımı</item>
+        <item>Altın</item>
+        <item>Pembe</item>
+        <item>Mor</item>
+        <item>Yeşil</item>
+        <item>Okyanus</item>
     </string-array>
     <string-array name="wear_color_modifier_values">
         <item>none</item>
@@ -981,6 +994,19 @@ Bunu yaşıyorsanız ortam modunda çift tıklamaları tamamen devre dışı bı
         <item>pastel</item>
         <item>warm</item>
         <item>cool</item>
+        <item>muted</item>
+        <item>deep</item>
+        <item>bright</item>
+        <item>neon</item>
+        <item>greyscale</item>
+        <item>earthy</item>
+        <item>icy</item>
+        <item>sunset</item>
+        <item>golden</item>
+        <item>rosy</item>
+        <item>violet</item>
+        <item>verdant</item>
+        <item>oceanic</item>
     </string-array>
     <string-array name="wear_volume_layout_entries">
         <item>Kenar yayı (sol)</item>

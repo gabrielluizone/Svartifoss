@@ -975,6 +975,19 @@ Om du upplever detta kan du aktivera alternativet för att helt inaktivera dubbe
         <item>Pastell</item>
         <item>Varm</item>
         <item>Kall</item>
+        <item>Dämpad</item>
+        <item>Djup</item>
+        <item>Ljus</item>
+        <item>Neon</item>
+        <item>Gråskala</item>
+        <item>Jordnära</item>
+        <item>Isig</item>
+        <item>Solnedgång</item>
+        <item>Gyllene</item>
+        <item>Rosa</item>
+        <item>Violett</item>
+        <item>Grönskande</item>
+        <item>Hav</item>
     </string-array>
     <string-array name="wear_color_modifier_values">
         <item>none</item>
@@ -982,6 +995,19 @@ Om du upplever detta kan du aktivera alternativet för att helt inaktivera dubbe
         <item>pastel</item>
         <item>warm</item>
         <item>cool</item>
+        <item>muted</item>
+        <item>deep</item>
+        <item>bright</item>
+        <item>neon</item>
+        <item>greyscale</item>
+        <item>earthy</item>
+        <item>icy</item>
+        <item>sunset</item>
+        <item>golden</item>
+        <item>rosy</item>
+        <item>violet</item>
+        <item>verdant</item>
+        <item>oceanic</item>
     </string-array>
     <string-array name="wear_volume_layout_entries">
         <item>Kantbåge (vänster)</item>

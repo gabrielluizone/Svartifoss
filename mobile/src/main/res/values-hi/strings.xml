@@ -975,6 +975,19 @@ Svartifoss कभी भी आपके नोटिफ़िकेशन क�
         <item>पेस्टल</item>
         <item>गर्म</item>
         <item>ठंडा</item>
+        <item>मंद</item>
+        <item>गहरा</item>
+        <item>चमकीला</item>
+        <item>नियॉन</item>
+        <item>ग्रेस्केल</item>
+        <item>मिट्टी जैसा</item>
+        <item>बर्फ़ीला</item>
+        <item>सूर्यास्त</item>
+        <item>सुनहरा</item>
+        <item>गुलाबी</item>
+        <item>बैंगनी</item>
+        <item>हरा-भरा</item>
+        <item>समुद्री</item>
     </string-array>
     <string-array name="wear_color_modifier_values">
         <item>none</item>
@@ -982,6 +995,19 @@ Svartifoss कभी भी आपके नोटिफ़िकेशन क�
         <item>pastel</item>
         <item>warm</item>
         <item>cool</item>
+        <item>muted</item>
+        <item>deep</item>
+        <item>bright</item>
+        <item>neon</item>
+        <item>greyscale</item>
+        <item>earthy</item>
+        <item>icy</item>
+        <item>sunset</item>
+        <item>golden</item>
+        <item>rosy</item>
+        <item>violet</item>
+        <item>verdant</item>
+        <item>oceanic</item>
     </string-array>
     <string-array name="wear_volume_layout_entries">
         <item>किनारा आर्क (बायाँ)</item>
