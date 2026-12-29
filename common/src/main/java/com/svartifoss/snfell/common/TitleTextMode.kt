@@ -33,6 +33,7 @@ object TitleTextMode {
         "static" -> 1
         "wrap" -> 2
         "wrap3" -> 3
+        "wrap4" -> 4
         "wrap5" -> 5
         else -> null
     }

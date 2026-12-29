@@ -28,10 +28,16 @@
         <item>Mati</item>
         <item>Malam · 22:00–07:00</item>
         <item>Senja hingga subuh · 19:00–08:00</item>
+        <item>Petang · 18:00–23:00</item>
+        <item>Lewat malam, lebih gelap · 23:00–06:00</item>
+        <item>Awal pagi, paling gelap · 01:00–06:00</item>
+        <item>Sepanjang hari</item>
     </string-array>
     <string-array name="wear_aod_shift_entries">
         <item>Lembut</item>
         <item>Biasa</item>
         <item>Luas</item>
+        <item>Lebih lebar</item>
+        <item>Paling lebar</item>
     </string-array>
 </resources>

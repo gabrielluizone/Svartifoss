@@ -28,10 +28,16 @@
         <item>Kapalı</item>
         <item>Gece · 22:00–07:00</item>
         <item>Alacakaranlıktan şafağa · 19:00–08:00</item>
+        <item>Akşam · 18:00–23:00</item>
+        <item>Gece geç saat, daha koyu · 23:00–06:00</item>
+        <item>Gece yarısından sonra, en koyu · 01:00–06:00</item>
+        <item>Tüm gün</item>
     </string-array>
     <string-array name="wear_aod_shift_entries">
         <item>Hafif</item>
         <item>Normal</item>
         <item>Geniş</item>
+        <item>Daha geniş</item>
+        <item>En geniş</item>
     </string-array>
 </resources>

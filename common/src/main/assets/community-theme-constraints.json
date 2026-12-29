@@ -77,7 +77,7 @@
     "textBlockPosition": ["follow", "top", "middle", "bottom"],
     "textCase": ["normal", "uppercase", "lowercase", "title_case", "sentence", "alternating", "inverted"],
     "titleColorMode": ["face", "follow", "normal", "desaturated", "expressive", "complementary", "triadic", "analogous", "monochrome", "duotone", "material_you", "vivid", "true_color", "subtle"],
-    "titleTextMode": ["smart", "marquee", "wrap", "wrap3", "wrap5", "static", "shrink"],
+    "titleTextMode": ["smart", "marquee", "wrap", "wrap3", "wrap5", "static", "shrink", "wrap4"],
     "upNextPillStyle": ["follow", "transparent", "accent", "translucent", "white", "white_blur", "black", "dynamic", "outline_album", "gradient_album", "secondary", "glass_album", "tertiary", "neon_outline", "basalt", "satellite", "movement", "swell", "cassette", "acoustic", "lunar", "departures", "cutout", "tuner", "countdown", "ticket", "transit", "side_a", "wheel", "stars", "encore", "bento", "eight_bit", "kaleido", "cookie"],
     "volumeLayout": ["edge", "edge_tall", "edge_right", "edge_top", "edge_bottom", "ring", "halo", "meter", "double_edge", "vertical_left", "vertical_right", "meter_top", "meter_bottom", "dial", "halo_top", "halo_bottom", "pillar", "basalt"],
     "volumeStyle": ["glass", "minimal", "material", "tonal", "neon", "light", "gradient", "mono", "outline", "duotone", "prism", "contrast", "terminal", "frost", "segments", "aurora", "ink", "groove", "beads", "dual", "pulse", "chrome", "spectrum", "steps", "candy", "ghost", "wave", "ruler", "basalt", "satellite", "movement", "swell", "cassette", "acoustic", "lunar", "departures", "cutout", "tuner", "countdown", "ticket", "transit", "side_a", "wheel", "stars", "encore", "bento", "eight_bit", "kaleido", "cookie"]

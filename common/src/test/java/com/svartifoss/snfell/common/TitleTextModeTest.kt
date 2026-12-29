@@ -18,6 +18,7 @@ class TitleTextModeTest {
         assertEquals(1, TitleTextMode.wrapLines("static"))
         assertEquals(2, TitleTextMode.wrapLines("wrap"))
         assertEquals(3, TitleTextMode.wrapLines("wrap3"))
+        assertEquals(4, TitleTextMode.wrapLines("wrap4"))
         assertEquals(5, TitleTextMode.wrapLines("wrap5"))
     }
 

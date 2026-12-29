@@ -596,6 +596,7 @@
         <item>換行為五行</item>
         <item>靜態（單行，不捲動也不縮小）</item>
         <item>縮小以適合</item>
+        <item>換行為四行</item>
     </string-array>
     <string-array name="wear_title_text_mode_values">
         <item>smart</item>
@@ -605,6 +606,7 @@
         <item>wrap5</item>
         <item>static</item>
         <item>shrink</item>
+        <item>wrap4</item>
     </string-array>
 
     <string name="setting_wear_artist_color">演出者文字顏色</string>

@@ -618,6 +618,7 @@ Si cela vous arrive, vous pouvez activer cette option pour désactiver complète
         <item>Retour à la ligne sur cinq lignes</item>
         <item>Statique (une ligne, sans défilement ni réduction)</item>
         <item>Réduire pour adapter</item>
+        <item>Sur quatre lignes</item>
     </string-array>
     <string-array name="wear_title_text_mode_values">
         <item>smart</item>
@@ -627,6 +628,7 @@ Si cela vous arrive, vous pouvez activer cette option pour désactiver complète
         <item>wrap5</item>
         <item>static</item>
         <item>shrink</item>
+        <item>wrap4</item>
     </string-array>
 
     <string name="setting_wear_artist_color">Couleur du texte de l’artiste</string>

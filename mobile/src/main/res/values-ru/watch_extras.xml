@@ -28,10 +28,16 @@
         <item>Выкл.</item>
         <item>Ночь · 22:00–07:00</item>
         <item>От сумерек до рассвета · 19:00–08:00</item>
+        <item>Вечер · 18:00–23:00</item>
+        <item>Поздняя ночь, темнее · 23:00–06:00</item>
+        <item>Предрассветные часы, темнее всего · 01:00–06:00</item>
+        <item>Весь день</item>
     </string-array>
     <string-array name="wear_aod_shift_entries">
         <item>Мягкий</item>
         <item>Обычный</item>
         <item>Широкий</item>
+        <item>Шире</item>
+        <item>Шире всего</item>
     </string-array>
 </resources>

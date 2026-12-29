@@ -597,6 +597,7 @@
         <item>Пренасяне на пет реда</item>
         <item>Статично (един ред, без превъртане или свиване)</item>
         <item>Свиване до побиране</item>
+        <item>Пренасяне на четири реда</item>
     </string-array>
     <string-array name="wear_title_text_mode_values">
         <item>smart</item>
@@ -606,6 +607,7 @@
         <item>wrap5</item>
         <item>static</item>
         <item>shrink</item>
+        <item>wrap4</item>
     </string-array>
 
     <string name="setting_wear_artist_color">Цвят на текста на изпълнителя</string>

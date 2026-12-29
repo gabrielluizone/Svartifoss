@@ -28,10 +28,16 @@
         <item>關閉</item>
         <item>夜間 · 22:00–07:00</item>
         <item>黃昏至黎明 · 19:00–08:00</item>
+        <item>傍晚 · 18:00–23:00</item>
+        <item>深夜，更暗 · 23:00–06:00</item>
+        <item>凌晨，最暗 · 01:00–06:00</item>
+        <item>全天</item>
     </string-array>
     <string-array name="wear_aod_shift_entries">
         <item>輕微</item>
         <item>標準</item>
         <item>寬</item>
+        <item>更寬</item>
+        <item>最寬</item>
     </string-array>
 </resources>

@@ -28,10 +28,16 @@
         <item>ပိတ်</item>
         <item>ည · 22:00–07:00</item>
         <item>ညနေမှ နံနက်အထိ · 19:00–08:00</item>
+        <item>ညနေ · 18:00–23:00</item>
+        <item>ညနက်၊ ပိုမှောင် · 23:00–06:00</item>
+        <item>မိုးမလင်းမီ၊ အမှောင်ဆုံး · 01:00–06:00</item>
+        <item>တစ်နေ့လုံး</item>
     </string-array>
     <string-array name="wear_aod_shift_entries">
         <item>ပျော့</item>
         <item>ပုံမှန်</item>
         <item>ကျယ်</item>
+        <item>ပိုကျယ်</item>
+        <item>အကျယ်ဆုံး</item>
     </string-array>
 </resources>

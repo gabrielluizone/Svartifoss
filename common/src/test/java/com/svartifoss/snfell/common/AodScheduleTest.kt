@@ -67,4 +67,24 @@ class AodScheduleTest {
         (AodStandaloneStyles.ALL + SceneFaces.KEYS).forEach { assertTrue(it, AodStandaloneStyles.hasOwnClock(it)) }
         listOf("classic", "expressive", "poster").forEach { assertFalse(it, AodStandaloneStyles.hasOwnClock(it)) }
     }
+
+    @Test
+    fun `the later dimming windows cover the hours they are named for`() {
+        assertTrue(AodNightDim.EVENING.covers(20))
+        assertFalse(AodNightDim.EVENING.covers(23))
+        assertTrue(AodNightDim.LATE_NIGHT.covers(2))
+        assertFalse(AodNightDim.LATE_NIGHT.covers(12))
+        assertTrue(AodNightDim.SMALL_HOURS.covers(3))
+        assertFalse(AodNightDim.SMALL_HOURS.covers(0))
+        (0..23).forEach { assertTrue(AodNightDim.ALL_DAY.covers(it)) }
+        assertTrue(AodNightDim.SMALL_HOURS.factor < AodNightDim.NIGHT.factor)
+        AodNightDim.entries.forEach { assertEquals(it, AodNightDim.fromPref(it.token)) }
+    }
+
+    @Test
+    fun `the shift widths grow along the list`() {
+        val widths = AodShift.entries.map { it.maxPixels }
+        assertEquals(widths.sorted(), widths)
+        AodShift.entries.forEach { assertEquals(it, AodShift.fromPref(it.token)) }
+    }
 }

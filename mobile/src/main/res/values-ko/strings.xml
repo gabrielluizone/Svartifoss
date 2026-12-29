@@ -596,6 +596,7 @@
         <item>5줄로 줄바꿈</item>
         <item>고정(한 줄, 스크롤 또는 축소 없음)</item>
         <item>맞도록 축소</item>
+        <item>네 줄로 줄바꿈</item>
     </string-array>
     <string-array name="wear_title_text_mode_values">
         <item>smart</item>
@@ -605,6 +606,7 @@
         <item>wrap5</item>
         <item>static</item>
         <item>shrink</item>
+        <item>wrap4</item>
     </string-array>
 
     <string name="setting_wear_artist_color">아티스트 텍스트 색상</string>

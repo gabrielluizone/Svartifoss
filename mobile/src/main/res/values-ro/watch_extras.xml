@@ -28,10 +28,16 @@
         <item>Dezactivat</item>
         <item>Noapte · 22:00–07:00</item>
         <item>De la amurg la zori · 19:00–08:00</item>
+        <item>Seară · 18:00–23:00</item>
+        <item>Noapte târzie, mai întunecat · 23:00–06:00</item>
+        <item>Orele mici, cel mai întunecat · 01:00–06:00</item>
+        <item>Toată ziua</item>
     </string-array>
     <string-array name="wear_aod_shift_entries">
         <item>Ușor</item>
         <item>Normal</item>
         <item>Larg</item>
+        <item>Mai larg</item>
+        <item>Cel mai larg</item>
     </string-array>
 </resources>

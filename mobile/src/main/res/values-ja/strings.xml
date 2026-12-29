@@ -596,6 +596,7 @@
         <item>5行に折り返す</item>
         <item>固定（1行、スクロール・縮小なし）</item>
         <item>収まるように縮小</item>
+        <item>4行に折り返す</item>
     </string-array>
     <string-array name="wear_title_text_mode_values">
         <item>smart</item>
@@ -605,6 +606,7 @@
         <item>wrap5</item>
         <item>static</item>
         <item>shrink</item>
+        <item>wrap4</item>
     </string-array>
 
     <string name="setting_wear_artist_color">アーティスト文字色</string>

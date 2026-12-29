@@ -28,10 +28,16 @@
         <item>ปิด</item>
         <item>กลางคืน · 22:00–07:00</item>
         <item>ตั้งแต่พลบค่ำถึงรุ่งเช้า · 19:00–08:00</item>
+        <item>ช่วงเย็น · 18:00–23:00</item>
+        <item>ดึก มืดกว่า · 23:00–06:00</item>
+        <item>เช้ามืด มืดที่สุด · 01:00–06:00</item>
+        <item>ทั้งวัน</item>
     </string-array>
     <string-array name="wear_aod_shift_entries">
         <item>เบา</item>
         <item>ปกติ</item>
         <item>กว้าง</item>
+        <item>กว้างขึ้น</item>
+        <item>กว้างที่สุด</item>
     </string-array>
 </resources>

@@ -596,6 +596,7 @@
         <item>ตัดเป็นห้าบรรทัด</item>
         <item>คงที่ (หนึ่งบรรทัด ไม่เลื่อนหรือย่อ)</item>
         <item>ย่อให้พอดี</item>
+        <item>ตัดเป็นสี่บรรทัด</item>
     </string-array>
     <string-array name="wear_title_text_mode_values">
         <item>smart</item>
@@ -605,6 +606,7 @@
         <item>wrap5</item>
         <item>static</item>
         <item>shrink</item>
+        <item>wrap4</item>
     </string-array>
 
     <string name="setting_wear_artist_color">สีข้อความศิลปิน</string>

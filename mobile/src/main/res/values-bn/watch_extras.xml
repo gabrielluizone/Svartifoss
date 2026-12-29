@@ -28,10 +28,16 @@
         <item>বন্ধ</item>
         <item>রাত · 22:00–07:00</item>
         <item>গোধূলি থেকে ভোর · 19:00–08:00</item>
+        <item>সন্ধ্যা · 18:00–23:00</item>
+        <item>গভীর রাত, আরও গাঢ় · 23:00–06:00</item>
+        <item>শেষ রাত, সবচেয়ে গাঢ় · 01:00–06:00</item>
+        <item>সারাদিন</item>
     </string-array>
     <string-array name="wear_aod_shift_entries">
         <item>মৃদু</item>
         <item>সাধারণ</item>
         <item>প্রশস্ত</item>
+        <item>আরও প্রশস্ত</item>
+        <item>সবচেয়ে প্রশস্ত</item>
     </string-array>
 </resources>

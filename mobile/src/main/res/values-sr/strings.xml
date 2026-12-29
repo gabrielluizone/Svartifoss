@@ -598,6 +598,7 @@
         <item>Преломи у пет редова</item>
         <item>Статично (један ред, без померања или смањивања)</item>
         <item>Смањи да стане</item>
+        <item>Прелом у четири реда</item>
     </string-array>
     <string-array name="wear_title_text_mode_values">
         <item>smart</item>
@@ -607,6 +608,7 @@
         <item>wrap5</item>
         <item>static</item>
         <item>shrink</item>
+        <item>wrap4</item>
     </string-array>
 
     <string name="setting_wear_artist_color">Боја текста извођача</string>

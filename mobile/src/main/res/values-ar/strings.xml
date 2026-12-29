@@ -622,6 +622,7 @@ Svartifoss — أعمدة بازلت سوداء
         <item>التفاف إلى خمسة أسطر</item>
         <item>ثابت (سطر واحد، بلا تمرير أو تصغير)</item>
         <item>تصغير ليلائم</item>
+        <item>التفاف إلى أربعة أسطر</item>
     </string-array>
     <string-array name="wear_title_text_mode_values">
         <item>smart</item>
@@ -631,6 +632,7 @@ Svartifoss — أعمدة بازلت سوداء
         <item>wrap5</item>
         <item>static</item>
         <item>shrink</item>
+        <item>wrap4</item>
     </string-array>
 
     <string name="setting_wear_artist_color">لون نص الفنان</string>

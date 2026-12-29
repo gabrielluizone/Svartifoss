@@ -965,6 +965,7 @@
         <item>Wrap to five lines</item>
         <item>Static (one line, no scroll or shrink)</item>
         <item>Shrink to fit</item>
+        <item>Wrap to four lines</item>
     </string-array>
     <string-array name="wear_title_text_mode_values">
         <item>smart</item>
@@ -974,6 +975,7 @@
         <item>wrap5</item>
         <item>static</item>
         <item>shrink</item>
+        <item>wrap4</item>
     </string-array>
 
     <string name="setting_wear_artist_color">Artist text color</string>

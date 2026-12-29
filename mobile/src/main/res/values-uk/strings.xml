@@ -599,6 +599,7 @@
         <item>Переносити на п’ять рядків</item>
         <item>Статично (один рядок, без прокручування чи зменшення)</item>
         <item>Зменшити до розміру</item>
+        <item>Перенос на чотири рядки</item>
     </string-array>
     <string-array name="wear_title_text_mode_values">
         <item>smart</item>
@@ -608,6 +609,7 @@
         <item>wrap5</item>
         <item>static</item>
         <item>shrink</item>
+        <item>wrap4</item>
     </string-array>
 
     <string name="setting_wear_artist_color">Колір тексту виконавця</string>

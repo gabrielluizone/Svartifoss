@@ -618,6 +618,7 @@ Svartifoss कभी भी आपके नोटिफ़िकेशन क�
         <item>पाँच पंक्तियों में रैप</item>
         <item>स्थिर (एक पंक्ति, स्क्रॉल या छोटा नहीं)</item>
         <item>फ़िट होने तक छोटा करें</item>
+        <item>चार पंक्तियों में लपेटें</item>
     </string-array>
     <string-array name="wear_title_text_mode_values">
         <item>smart</item>
@@ -627,6 +628,7 @@ Svartifoss कभी भी आपके नोटिफ़िकेशन क�
         <item>wrap5</item>
         <item>static</item>
         <item>shrink</item>
+        <item>wrap4</item>
     </string-array>
 
     <string name="setting_wear_artist_color">कलाकार टेक्स्ट का रंग</string>

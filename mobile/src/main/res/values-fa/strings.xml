@@ -513,6 +513,7 @@
         <item>سطربندی به پنج خط</item>
         <item>ثابت (یک خط، بدون پیمایش یا کوچک شدن)</item>
         <item>کوچک شدن برای جا شدن</item>
+        <item>شکستن در چهار خط</item>
     </string-array>
     <string-array name="wear_title_text_mode_values">
         <item>smart</item>
@@ -522,6 +523,7 @@
         <item>wrap5</item>
         <item>static</item>
         <item>shrink</item>
+        <item>wrap4</item>
     </string-array>
 
     <string name="setting_wear_artist_color">رنگ متن خواننده</string>

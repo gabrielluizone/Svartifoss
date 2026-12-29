@@ -28,10 +28,16 @@
         <item>Ανενεργό</item>
         <item>Νύχτα · 22:00–07:00</item>
         <item>Από το σούρουπο ως την αυγή · 19:00–08:00</item>
+        <item>Βράδυ · 18:00–23:00</item>
+        <item>Αργά τη νύχτα, πιο σκοτεινό · 23:00–06:00</item>
+        <item>Μικρές ώρες, το πιο σκοτεινό · 01:00–06:00</item>
+        <item>Όλη μέρα</item>
     </string-array>
     <string-array name="wear_aod_shift_entries">
         <item>Ήπιο</item>
         <item>Κανονικό</item>
         <item>Ευρύ</item>
+        <item>Πλατύτερο</item>
+        <item>Το πλατύτερο</item>
     </string-array>
 </resources>

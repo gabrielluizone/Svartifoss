@@ -28,10 +28,16 @@
         <item>Tắt</item>
         <item>Ban đêm · 22:00–07:00</item>
         <item>Từ hoàng hôn đến bình minh · 19:00–08:00</item>
+        <item>Buổi tối · 18:00–23:00</item>
+        <item>Khuya, tối hơn · 23:00–06:00</item>
+        <item>Rạng sáng, tối nhất · 01:00–06:00</item>
+        <item>Cả ngày</item>
     </string-array>
     <string-array name="wear_aod_shift_entries">
         <item>Nhẹ</item>
         <item>Thường</item>
         <item>Rộng</item>
+        <item>Rộng hơn</item>
+        <item>Rộng nhất</item>
     </string-array>
 </resources>

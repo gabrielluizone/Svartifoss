@@ -617,6 +617,7 @@ Nếu gặp tình trạng này, bạn có thể bật tùy chọn để tắt ho
         <item>Xuống năm dòng</item>
         <item>Tĩnh (một dòng, không cuộn hoặc thu nhỏ)</item>
         <item>Thu nhỏ cho vừa</item>
+        <item>Ngắt thành bốn dòng</item>
     </string-array>
     <string-array name="wear_title_text_mode_values">
         <item>smart</item>
@@ -626,6 +627,7 @@ Nếu gặp tình trạng này, bạn có thể bật tùy chọn để tắt ho
         <item>wrap5</item>
         <item>static</item>
         <item>shrink</item>
+        <item>wrap4</item>
     </string-array>
 
     <string name="setting_wear_artist_color">Màu văn bản nghệ sĩ</string>

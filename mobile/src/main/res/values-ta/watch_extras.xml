@@ -28,10 +28,16 @@
         <item>முடக்கம்</item>
         <item>இரவு · 22:00–07:00</item>
         <item>அந்தியிலிருந்து விடியல் வரை · 19:00–08:00</item>
+        <item>மாலை · 18:00–23:00</item>
+        <item>நள்ளிரவுக்குப் பின், அடர் · 23:00–06:00</item>
+        <item>அதிகாலை, மிக அடர் · 01:00–06:00</item>
+        <item>நாள் முழுவதும்</item>
     </string-array>
     <string-array name="wear_aod_shift_entries">
         <item>மென்மையான</item>
         <item>வழக்கமான</item>
         <item>அகலமான</item>
+        <item>இன்னும் அகலம்</item>
+        <item>மிக அகலம்</item>
     </string-array>
 </resources>

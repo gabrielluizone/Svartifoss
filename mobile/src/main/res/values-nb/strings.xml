@@ -618,6 +618,7 @@ Hvis du opplever dette, kan du aktivere dette alternativet for å deaktivere dob
         <item>Bryt til fem linjer</item>
         <item>Statisk (én linje, ingen rulling eller krymping)</item>
         <item>Krymp for å passe</item>
+        <item>Bryt til fire linjer</item>
     </string-array>
     <string-array name="wear_title_text_mode_values">
         <item>smart</item>
@@ -627,6 +628,7 @@ Hvis du opplever dette, kan du aktivere dette alternativet for å deaktivere dob
         <item>wrap5</item>
         <item>static</item>
         <item>shrink</item>
+        <item>wrap4</item>
     </string-array>
 
     <string name="setting_wear_artist_color">Farge på artisttekst</string>

@@ -505,6 +505,7 @@
         <item>Ajustar a cinco líneas</item>
         <item>Estático (una línea, sin desplazamiento ni reducción)</item>
         <item>Reducir para ajustar</item>
+        <item>Ajustar a cuatro líneas</item>
     </string-array>
     <string-array name="wear_title_text_mode_values">
         <item>smart</item>
@@ -514,6 +515,7 @@
         <item>wrap5</item>
         <item>static</item>
         <item>shrink</item>
+        <item>wrap4</item>
     </string-array>
 
     <string name="setting_wear_artist_color">Color de texto del artista</string>

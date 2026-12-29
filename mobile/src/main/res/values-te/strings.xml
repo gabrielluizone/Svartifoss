@@ -982,6 +982,7 @@
         <item>ఐదు పంక్తులకు wrap చేయి</item>
         <item>స్థిరం (ఒక పంక్తి, scroll లేదా shrink లేదు)</item>
         <item>సరిపడేలా చిన్నది చేయి</item>
+        <item>నాలుగు పంక్తులకు చుట్టు</item>
     </string-array>
     <string name="setting_wear_artist_color">కళాకారుడి పాఠ్య రంగు</string>
     <string name="setting_wear_artist_custom_color">కళాకారుడి కస్టమ్ రంగు</string>

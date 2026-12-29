@@ -28,10 +28,16 @@
         <item>إيقاف</item>
         <item>ليل · 22:00–07:00</item>
         <item>من الغروب إلى الفجر · 19:00–08:00</item>
+        <item>المساء · 18:00–23:00</item>
+        <item>آخر الليل، أغمق · 23:00–06:00</item>
+        <item>ساعات الفجر الأولى، الأغمق · 01:00–06:00</item>
+        <item>طوال اليوم</item>
     </string-array>
     <string-array name="wear_aod_shift_entries">
         <item>خفيف</item>
         <item>عادي</item>
         <item>واسع</item>
+        <item>أوسع</item>
+        <item>الأوسع</item>
     </string-array>
 </resources>

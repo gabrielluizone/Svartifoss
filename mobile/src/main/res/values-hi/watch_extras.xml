@@ -28,10 +28,16 @@
         <item>बंद</item>
         <item>रात · 22:00–07:00</item>
         <item>शाम से भोर तक · 19:00–08:00</item>
+        <item>शाम · 18:00–23:00</item>
+        <item>देर रात, और गहरा · 23:00–06:00</item>
+        <item>तड़के, सबसे गहरा · 01:00–06:00</item>
+        <item>पूरे दिन</item>
     </string-array>
     <string-array name="wear_aod_shift_entries">
         <item>हल्का</item>
         <item>सामान्य</item>
         <item>चौड़ा</item>
+        <item>और चौड़ा</item>
+        <item>सबसे चौड़ा</item>
     </string-array>
 </resources>

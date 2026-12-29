@@ -28,10 +28,16 @@
         <item>ఆఫ్</item>
         <item>రాత్రి · 22:00–07:00</item>
         <item>సంధ్య నుండి వేకువ వరకు · 19:00–08:00</item>
+        <item>సాయంత్రం · 18:00–23:00</item>
+        <item>అర్ధరాత్రి తర్వాత, మరింత ముదురు · 23:00–06:00</item>
+        <item>తెల్లవారుజాము, అత్యంత ముదురు · 01:00–06:00</item>
+        <item>రోజంతా</item>
     </string-array>
     <string-array name="wear_aod_shift_entries">
         <item>సున్నితమైన</item>
         <item>సాధారణ</item>
         <item>విశాలమైన</item>
+        <item>మరింత వెడల్పు</item>
+        <item>అత్యంత వెడల్పు</item>
     </string-array>
 </resources>

@@ -982,6 +982,7 @@
         <item>ငါးကြောင်း wrap လုပ်ရန်</item>
         <item>Static (တစ်ကြောင်း၊ scroll သို့မဟုတ် shrink မရှိ)</item>
         <item>ဆံ့အောင် shrink လုပ်ရန်</item>
+        <item>လေးကြောင်းအထိ ခေါက်</item>
     </string-array>
     <string name="setting_wear_artist_color">Artist စာသားအရောင်</string>
     <string name="setting_wear_artist_custom_color">Artist စိတ်ကြိုက်အရောင်</string>

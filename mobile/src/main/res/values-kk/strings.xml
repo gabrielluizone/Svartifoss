@@ -617,6 +617,7 @@ Svartifoss хабарландыруларыңыздың мазмұнын ешқ�
         <item>Бес жолға бөлу</item>
         <item>Тұрақты (бір жол, айналдыру не кішірейту жоқ)</item>
         <item>Сыйғанша кішірейту</item>
+        <item>Төрт жолға тасымалдау</item>
     </string-array>
     <string-array name="wear_title_text_mode_values">
         <item>smart</item>
@@ -626,6 +627,7 @@ Svartifoss хабарландыруларыңыздың мазмұнын ешқ�
         <item>wrap5</item>
         <item>static</item>
         <item>shrink</item>
+        <item>wrap4</item>
     </string-array>
 
     <string name="setting_wear_artist_color">Орындаушы мәтінінің түсі</string>

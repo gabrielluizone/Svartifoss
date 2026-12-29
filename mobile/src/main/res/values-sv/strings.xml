@@ -618,6 +618,7 @@ Om du upplever detta kan du aktivera alternativet för att helt inaktivera dubbe
         <item>Radbryt till fem rader</item>
         <item>Statisk (en rad, ingen rullning eller förminskning)</item>
         <item>Förminska för att passa</item>
+        <item>Radbryt till fyra rader</item>
     </string-array>
     <string-array name="wear_title_text_mode_values">
         <item>smart</item>
@@ -627,6 +628,7 @@ Om du upplever detta kan du aktivera alternativet för att helt inaktivera dubbe
         <item>wrap5</item>
         <item>static</item>
         <item>shrink</item>
+        <item>wrap4</item>
     </string-array>
 
     <string name="setting_wear_artist_color">Artisttextens färg</string>

@@ -28,10 +28,16 @@
         <item>خاموش</item>
         <item>شب · 22:00–07:00</item>
         <item>از غروب تا سپیده‌دم · 19:00–08:00</item>
+        <item>عصر · 18:00–23:00</item>
+        <item>دیروقت شب، تیره‌تر · 23:00–06:00</item>
+        <item>ساعات پایانی شب، تیره‌ترین · 01:00–06:00</item>
+        <item>تمام روز</item>
     </string-array>
     <string-array name="wear_aod_shift_entries">
         <item>ملایم</item>
         <item>معمولی</item>
         <item>گسترده</item>
+        <item>پهن‌تر</item>
+        <item>پهن‌ترین</item>
     </string-array>
 </resources>

@@ -28,10 +28,16 @@
         <item>बंद</item>
         <item>रात्र · 22:00–07:00</item>
         <item>संध्याकाळपासून पहाटेपर्यंत · 19:00–08:00</item>
+        <item>संध्याकाळ · 18:00–23:00</item>
+        <item>उशिरा रात्र, अधिक गडद · 23:00–06:00</item>
+        <item>पहाटेचे तास, सर्वात गडद · 01:00–06:00</item>
+        <item>दिवसभर</item>
     </string-array>
     <string-array name="wear_aod_shift_entries">
         <item>सौम्य</item>
         <item>सामान्य</item>
         <item>रुंद</item>
+        <item>अधिक रुंद</item>
+        <item>सर्वात रुंद</item>
     </string-array>
 </resources>

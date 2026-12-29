@@ -982,6 +982,7 @@
         <item>पाच ओळींत गुंडाळा</item>
         <item>स्थिर (एक ओळ, स्क्रोल किंवा shrink नाही)</item>
         <item>बसण्यासाठी लहान करा</item>
+        <item>चार ओळींत गुंडाळा</item>
     </string-array>
     <string name="setting_wear_artist_color">कलाकार मजकूर रंग</string>
     <string name="setting_wear_artist_custom_color">कलाकार सानुकूल रंग</string>

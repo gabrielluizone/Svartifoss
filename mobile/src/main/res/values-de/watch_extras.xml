@@ -28,10 +28,16 @@
         <item>Aus</item>
         <item>Nacht · 22:00–07:00</item>
         <item>Dämmerung bis Morgengrauen · 19:00–08:00</item>
+        <item>Abend · 18:00–23:00</item>
+        <item>Späte Nacht, dunkler · 23:00–06:00</item>
+        <item>Frühe Morgenstunden, am dunkelsten · 01:00–06:00</item>
+        <item>Ganztägig</item>
     </string-array>
     <string-array name="wear_aod_shift_entries">
         <item>Sanft</item>
         <item>Normal</item>
         <item>Weit</item>
+        <item>Weiter</item>
+        <item>Am weitesten</item>
     </string-array>
 </resources>

@@ -982,6 +982,7 @@
         <item>ஐந்து வரிகளாக wrap செய்</item>
         <item>நிலையானது (ஒரு வரி, scroll அல்லது shrink இல்லை)</item>
         <item>பொருந்துமாறு சுருக்கு</item>
+        <item>நான்கு வரிகளில் மடி</item>
     </string-array>
     <string name="setting_wear_artist_color">கலைஞர் உரை நிறம்</string>
     <string name="setting_wear_artist_custom_color">கலைஞர் தனிப்பயன் நிறம்</string>

@@ -28,10 +28,16 @@
         <item>כבוי</item>
         <item>לילה · 22:00–07:00</item>
         <item>משקיעה עד שחר · 19:00–08:00</item>
+        <item>ערב · 18:00–23:00</item>
+        <item>שעות הלילה המאוחרות, כהה יותר · 23:00–06:00</item>
+        <item>השעות הקטנות, הכהה ביותר · 01:00–06:00</item>
+        <item>כל היום</item>
     </string-array>
     <string-array name="wear_aod_shift_entries">
         <item>עדין</item>
         <item>רגיל</item>
         <item>רחב</item>
+        <item>רחב יותר</item>
+        <item>הרחב ביותר</item>
     </string-array>
 </resources>

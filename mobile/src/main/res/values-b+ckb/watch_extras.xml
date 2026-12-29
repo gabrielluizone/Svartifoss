@@ -28,10 +28,16 @@
         <item>کوژاوە</item>
         <item>شەو · 22:00–07:00</item>
         <item>لە ئێوارە تا بەیانی · 19:00–08:00</item>
+        <item>ئێوارە · 18:00–23:00</item>
+        <item>درەنگی شەو، تاریکتر · 23:00–06:00</item>
+        <item>کاتژمێرە بچووکەکان، تاریکترین · 01:00–06:00</item>
+        <item>هەموو ڕۆژ</item>
     </string-array>
     <string-array name="wear_aod_shift_entries">
         <item>ئارام</item>
         <item>ئاسایی</item>
         <item>فراوان</item>
+        <item>فراوانتر</item>
+        <item>فراوانترین</item>
     </string-array>
 </resources>

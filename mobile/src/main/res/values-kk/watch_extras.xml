@@ -28,10 +28,16 @@
         <item>Өшірулі</item>
         <item>Түн · 22:00–07:00</item>
         <item>Ымыртқа дейін таң · 19:00–08:00</item>
+        <item>Кеш · 18:00–23:00</item>
+        <item>Түн ортасынан кейін, қоюырақ · 23:00–06:00</item>
+        <item>Таң алдындағы сағаттар, ең қою · 01:00–06:00</item>
+        <item>Күні бойы</item>
     </string-array>
     <string-array name="wear_aod_shift_entries">
         <item>Жеңіл</item>
         <item>Қалыпты</item>
         <item>Кең</item>
+        <item>Кеңірек</item>
+        <item>Ең кең</item>
     </string-array>
 </resources>

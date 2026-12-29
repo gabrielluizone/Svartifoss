@@ -598,6 +598,7 @@
         <item>גלוש לחמש שורות</item>
         <item>סטטי (שורה אחת, ללא גלילה או כיווץ)</item>
         <item>כווץ להתאמה</item>
+        <item>גלישה לארבע שורות</item>
     </string-array>
     <string-array name="wear_title_text_mode_values">
         <item>smart</item>
@@ -607,6 +608,7 @@
         <item>wrap5</item>
         <item>static</item>
         <item>shrink</item>
+        <item>wrap4</item>
     </string-array>
 
     <string name="setting_wear_artist_color">צבע טקסט האמן</string>

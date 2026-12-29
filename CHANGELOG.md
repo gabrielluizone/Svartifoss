@@ -4,6 +4,7 @@
 
 ### Added
 
+- **More always-on and title choices.** The always-on screen can dim only in the evening, darker late at night, darkest in the small hours, or all day, and its burn-in shift has two wider steps. The title can wrap to four lines.
 - **Six more queue row shapes.** Subtle corners, Mirrored leaf, Bullet on either side, Tab and Banner, for the rows of every queue style.
 - **More mini button looks.** Seven new shapes (Cushion, Reverse pebble, Bullet on either side, Tab, Banner and Teardrop) and four new arrangements (Low arc, High arc, Subtle curve and Strong curve).
 - **12 more cover shapes.** Every cover shape list (Cover shape, Carousel, Note, Chat, Metadata and the queue) gained Soft corners, Rounder, Cushion, Mirrored leaf, Mirrored pebble, the drop pointing to each of the other corners, Bullet on either side, Tab and Banner.

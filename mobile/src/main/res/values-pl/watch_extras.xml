@@ -28,10 +28,16 @@
         <item>Wyłączone</item>
         <item>Noc · 22:00–07:00</item>
         <item>Od zmierzchu do świtu · 19:00–08:00</item>
+        <item>Wieczór · 18:00–23:00</item>
+        <item>Późna noc, ciemniej · 23:00–06:00</item>
+        <item>Wczesne godziny, najciemniej · 01:00–06:00</item>
+        <item>Cały dzień</item>
     </string-array>
     <string-array name="wear_aod_shift_entries">
         <item>Łagodne</item>
         <item>Normalny</item>
         <item>Szerokie</item>
+        <item>Szerzej</item>
+        <item>Najszerzej</item>
     </string-array>
 </resources>

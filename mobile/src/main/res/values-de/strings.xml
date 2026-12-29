@@ -514,6 +514,7 @@
         <item>Auf fünf Zeilen umbrechen</item>
         <item>Statisch (eine Zeile, kein Scrollen oder Verkleinern)</item>
         <item>Zum Passen verkleinern</item>
+        <item>Auf vier Zeilen umbrechen</item>
     </string-array>
     <string-array name="wear_title_text_mode_values">
         <item>smart</item>
@@ -523,6 +524,7 @@
         <item>wrap5</item>
         <item>static</item>
         <item>shrink</item>
+        <item>wrap4</item>
     </string-array>
 
     <string name="setting_wear_artist_color">Interpret-Textfarbe</string>

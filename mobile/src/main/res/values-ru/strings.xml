@@ -515,6 +515,7 @@
         <item>Перенос на пять строк</item>
         <item>Статичный (одна строка, без прокрутки или уменьшения)</item>
         <item>Уменьшить до размера</item>
+        <item>Перенос на четыре строки</item>
     </string-array>
     <string-array name="wear_title_text_mode_values">
         <item>smart</item>
@@ -524,6 +525,7 @@
         <item>wrap5</item>
         <item>static</item>
         <item>shrink</item>
+        <item>wrap4</item>
     </string-array>
 
     <string name="setting_wear_artist_color">Цвет текста исполнителя</string>

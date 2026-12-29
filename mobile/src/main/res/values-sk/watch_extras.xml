@@ -28,10 +28,16 @@
         <item>Vypnuté</item>
         <item>Noc · 22:00–07:00</item>
         <item>Od súmraku do úsvitu · 19:00–08:00</item>
+        <item>Večer · 18:00–23:00</item>
+        <item>Neskorá noc, tmavšie · 23:00–06:00</item>
+        <item>Skoré ranné hodiny, najtmavšie · 01:00–06:00</item>
+        <item>Celý deň</item>
     </string-array>
     <string-array name="wear_aod_shift_entries">
         <item>Jemný</item>
         <item>Bežný</item>
         <item>Široký</item>
+        <item>Širšie</item>
+        <item>Najširšie</item>
     </string-array>
 </resources>

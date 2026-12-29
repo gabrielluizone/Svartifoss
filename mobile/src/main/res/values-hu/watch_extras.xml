@@ -28,10 +28,16 @@
         <item>Ki</item>
         <item>Éjszaka · 22:00–07:00</item>
         <item>Alkonyattól hajnalig · 19:00–08:00</item>
+        <item>Este · 18:00–23:00</item>
+        <item>Késő éjszaka, sötétebb · 23:00–06:00</item>
+        <item>Hajnali órák, legsötétebb · 01:00–06:00</item>
+        <item>Egész nap</item>
     </string-array>
     <string-array name="wear_aod_shift_entries">
         <item>Enyhe</item>
         <item>Normál</item>
         <item>Széles</item>
+        <item>Szélesebb</item>
+        <item>Legszélesebb</item>
     </string-array>
 </resources>

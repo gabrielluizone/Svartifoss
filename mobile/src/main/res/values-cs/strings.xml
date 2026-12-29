@@ -620,6 +620,7 @@ Pokud se s tím setkáváte, můžete touto možností dvojité stisknutí v amb
         <item>Zalomit na pět řádků</item>
         <item>Staticky (jeden řádek, bez posouvání a zmenšování)</item>
         <item>Zmenšit, aby se vešlo</item>
+        <item>Zalomit na čtyři řádky</item>
     </string-array>
     <string-array name="wear_title_text_mode_values">
         <item>smart</item>
@@ -629,6 +630,7 @@ Pokud se s tím setkáváte, můžete touto možností dvojité stisknutí v amb
         <item>wrap5</item>
         <item>static</item>
         <item>shrink</item>
+        <item>wrap4</item>
     </string-array>
 
     <string name="setting_wear_artist_color">Barva textu interpreta</string>

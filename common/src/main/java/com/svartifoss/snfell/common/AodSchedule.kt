@@ -22,7 +22,19 @@ enum class AodNightDim(val token: String, private val fromHour: Int, private val
     NIGHT("night", 22, 7, 0.5f),
 
     /** From 19:00 to 08:00, at three-fifths brightness: dusk to well after dawn. */
-    LONG_NIGHT("long_night", 19, 8, 0.6f);
+    LONG_NIGHT("long_night", 19, 8, 0.6f),
+
+    /** The evening only, before bed. */
+    EVENING("evening", 18, 23, 0.6f),
+
+    /** Darker than Night, over the late hours. */
+    LATE_NIGHT("late_night", 23, 6, 0.4f),
+
+    /** The darkest, only in the small hours. */
+    SMALL_HOURS("small_hours", 1, 6, 0.3f),
+
+    /** Dimmed at every hour. */
+    ALL_DAY("all_day", 0, 24, 0.6f);
 
     /** True when [hourOfDay] (0-23) falls inside this schedule. A schedule that wraps midnight is one window. */
     fun covers(hourOfDay: Int): Boolean {
@@ -50,7 +62,9 @@ enum class AodNightDim(val token: String, private val fromHour: Int, private val
 enum class AodShift(val token: String, val maxPixels: Int) {
     GENTLE("gentle", 3),
     STANDARD("standard", 5),
-    WIDE("wide", 9);
+    WIDE("wide", 9),
+    WIDER("wider", 13),
+    WIDEST("widest", 18);
 
     companion object {
         fun fromPref(value: String?): AodShift = entries.firstOrNull { it.token == value } ?: STANDARD

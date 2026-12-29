@@ -514,6 +514,7 @@
         <item>Încadrare pe cinci linii</item>
         <item>Static (o linie, fără derulare sau micșorare)</item>
         <item>Micșorare pentru a se încadra</item>
+        <item>Încadrare pe patru rânduri</item>
     </string-array>
     <string-array name="wear_title_text_mode_values">
         <item>smart</item>
@@ -523,6 +524,7 @@
         <item>wrap5</item>
         <item>static</item>
         <item>shrink</item>
+        <item>wrap4</item>
     </string-array>
 
     <string name="setting_wear_artist_color">Culoare text artist</string>

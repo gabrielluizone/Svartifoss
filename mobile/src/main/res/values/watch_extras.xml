@@ -28,11 +28,17 @@
         <item>Off</item>
         <item>Night · 22:00–07:00</item>
         <item>Dusk to dawn · 19:00–08:00</item>
+        <item>Evening · 18:00–23:00</item>
+        <item>Late night, darker · 23:00–06:00</item>
+        <item>Small hours, darkest · 01:00–06:00</item>
+        <item>All day</item>
     </string-array>
     <string-array name="wear_aod_shift_entries">
         <item>Gentle</item>
         <item>Standard</item>
         <item>Wide</item>
+        <item>Wider</item>
+        <item>Widest</item>
     </string-array>
     <string-array name="wear_volume_haptics_values" translatable="false">
         <item>off</item>
@@ -49,10 +55,16 @@
         <item>off</item>
         <item>night</item>
         <item>long_night</item>
+        <item>evening</item>
+        <item>late_night</item>
+        <item>small_hours</item>
+        <item>all_day</item>
     </string-array>
     <string-array name="wear_aod_shift_values" translatable="false">
         <item>gentle</item>
         <item>standard</item>
         <item>wide</item>
+        <item>wider</item>
+        <item>widest</item>
     </string-array>
 </resources>

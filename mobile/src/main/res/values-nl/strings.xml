@@ -518,6 +518,7 @@
         <item>Afbreken naar vijf regels</item>
         <item>Statisch (één regel, geen scrollen of verkleinen)</item>
         <item>Verkleinen om te passen</item>
+        <item>Afbreken op vier regels</item>
     </string-array>
     <string-array name="wear_title_text_mode_values">
         <item>smart</item>
@@ -527,6 +528,7 @@
         <item>wrap5</item>
         <item>static</item>
         <item>shrink</item>
+        <item>wrap4</item>
     </string-array>
 
     <string name="setting_wear_artist_color">Tekstkleur artiest</string>

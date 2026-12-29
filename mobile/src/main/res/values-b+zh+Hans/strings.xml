@@ -512,6 +512,7 @@
         <item>换行为五行</item>
         <item>静态（单行，不滚动或缩小）</item>
         <item>缩小以适应</item>
+        <item>换行为四行</item>
     </string-array>
     <string-array name="wear_title_text_mode_values">
         <item>smart</item>
@@ -521,6 +522,7 @@
         <item>wrap5</item>
         <item>static</item>
         <item>shrink</item>
+        <item>wrap4</item>
     </string-array>
 
     <string name="setting_wear_artist_color">艺术家文字颜色</string>

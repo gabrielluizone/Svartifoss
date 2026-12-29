@@ -28,10 +28,16 @@
         <item>Av</item>
         <item>Natt · 22:00–07:00</item>
         <item>Från skymning till gryning · 19:00–08:00</item>
+        <item>Kväll · 18:00–23:00</item>
+        <item>Sen natt, mörkare · 23:00–06:00</item>
+        <item>Småtimmarna, mörkast · 01:00–06:00</item>
+        <item>Hela dagen</item>
     </string-array>
     <string-array name="wear_aod_shift_entries">
         <item>Lätt</item>
         <item>Normal</item>
         <item>Bred</item>
+        <item>Bredare</item>
+        <item>Bredast</item>
     </string-array>
 </resources>

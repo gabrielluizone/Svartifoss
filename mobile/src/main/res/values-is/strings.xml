@@ -566,6 +566,7 @@
         <item>Skipta í fimm línur</item>
         <item>Fast (ein lína, hvorki skrun né minnkun)</item>
         <item>Minnka til að passa</item>
+        <item>Brjóta í fjórar línur</item>
     </string-array>
     <string-array name="wear_title_text_mode_values">
         <item>smart</item>
@@ -575,6 +576,7 @@
         <item>wrap5</item>
         <item>static</item>
         <item>shrink</item>
+        <item>wrap4</item>
     </string-array>
 
     <string name="setting_wear_artist_color">Litur flytjandatexta</string>

@@ -28,10 +28,16 @@
         <item>Изкл.</item>
         <item>Нощ · 22:00–07:00</item>
         <item>От здрач до зазоряване · 19:00–08:00</item>
+        <item>Вечер · 18:00–23:00</item>
+        <item>Късна нощ, по-тъмно · 23:00–06:00</item>
+        <item>Малките часове, най-тъмно · 01:00–06:00</item>
+        <item>Цял ден</item>
     </string-array>
     <string-array name="wear_aod_shift_entries">
         <item>Лек</item>
         <item>Нормален</item>
         <item>Широк</item>
+        <item>По-широко</item>
+        <item>Най-широко</item>
     </string-array>
 </resources>

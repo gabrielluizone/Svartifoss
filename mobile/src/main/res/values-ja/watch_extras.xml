@@ -28,10 +28,16 @@
         <item>オフ</item>
         <item>夜 · 22:00–07:00</item>
         <item>夕暮れから夜明け · 19:00–08:00</item>
+        <item>夕方 · 18:00–23:00</item>
+        <item>深夜、より暗く · 23:00–06:00</item>
+        <item>明け方前、最も暗く · 01:00–06:00</item>
+        <item>終日</item>
     </string-array>
     <string-array name="wear_aod_shift_entries">
         <item>ゆるやか</item>
         <item>標準</item>
         <item>広い</item>
+        <item>さらに広く</item>
+        <item>最大</item>
     </string-array>
 </resources>

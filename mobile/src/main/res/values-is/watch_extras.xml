@@ -28,10 +28,16 @@
         <item>Slökkt</item>
         <item>Nótt · 22:00–07:00</item>
         <item>Frá kvöldi til dögunar · 19:00–08:00</item>
+        <item>Kvöld · 18:00–23:00</item>
+        <item>Seint um nótt, dekkra · 23:00–06:00</item>
+        <item>Smátímar nætur, dekkst · 01:00–06:00</item>
+        <item>Allan daginn</item>
     </string-array>
     <string-array name="wear_aod_shift_entries">
         <item>Mildur</item>
         <item>Venjulegur</item>
         <item>Víður</item>
+        <item>Breiðara</item>
+        <item>Breiðast</item>
     </string-array>
 </resources>

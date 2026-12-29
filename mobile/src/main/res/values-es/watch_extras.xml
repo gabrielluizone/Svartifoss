@@ -28,10 +28,16 @@
         <item>Desactivado</item>
         <item>Noche · 22:00–07:00</item>
         <item>Del atardecer al amanecer · 19:00–08:00</item>
+        <item>Tarde-noche · 18:00–23:00</item>
+        <item>Madrugada, más oscuro · 23:00–06:00</item>
+        <item>Altas horas, lo más oscuro · 01:00–06:00</item>
+        <item>Todo el día</item>
     </string-array>
     <string-array name="wear_aod_shift_entries">
         <item>Suave</item>
         <item>Normal</item>
         <item>Amplio</item>
+        <item>Más amplio</item>
+        <item>El más amplio</item>
     </string-array>
 </resources>

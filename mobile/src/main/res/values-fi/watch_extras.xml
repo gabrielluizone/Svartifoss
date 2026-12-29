@@ -28,10 +28,16 @@
         <item>Pois</item>
         <item>Yö · 22:00–07:00</item>
         <item>Hämärästä aamunkoittoon · 19:00–08:00</item>
+        <item>Ilta · 18:00–23:00</item>
+        <item>Myöhäinen yö, tummempi · 23:00–06:00</item>
+        <item>Aamuyö, tummin · 01:00–06:00</item>
+        <item>Koko päivän</item>
     </string-array>
     <string-array name="wear_aod_shift_entries">
         <item>Lievä</item>
         <item>Tavallinen</item>
         <item>Laaja</item>
+        <item>Leveämpi</item>
+        <item>Levein</item>
     </string-array>
 </resources>

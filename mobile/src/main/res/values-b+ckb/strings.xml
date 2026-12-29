@@ -982,6 +982,7 @@
         <item>بۆ پێنج دێڕ wrap بکە</item>
         <item>جێگیر (یەک دێڕ، بێ scroll یان shrink)</item>
         <item>Shrink بکە بۆ جێبوونەوە</item>
+        <item>پێچانەوە بۆ چوار هێڵ</item>
     </string-array>
     <string name="setting_wear_artist_color">ڕەنگی دەقی هونەرمەند</string>
     <string name="setting_wear_artist_custom_color">ڕەنگی تایبەتی هونەرمەند</string>

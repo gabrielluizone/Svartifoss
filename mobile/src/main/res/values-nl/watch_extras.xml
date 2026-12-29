@@ -28,10 +28,16 @@
         <item>Uit</item>
         <item>Nacht · 22:00–07:00</item>
         <item>Van schemering tot dageraad · 19:00–08:00</item>
+        <item>Avond · 18:00–23:00</item>
+        <item>Late nacht, donkerder · 23:00–06:00</item>
+        <item>Kleine uurtjes, donkerst · 01:00–06:00</item>
+        <item>De hele dag</item>
     </string-array>
     <string-array name="wear_aod_shift_entries">
         <item>Zacht</item>
         <item>Normaal</item>
         <item>Breed</item>
+        <item>Breder</item>
+        <item>Breedst</item>
     </string-array>
 </resources>

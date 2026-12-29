@@ -28,10 +28,16 @@
         <item>Naka-off</item>
         <item>Gabi · 22:00–07:00</item>
         <item>Takipsilim hanggang bukang-liwayway · 19:00–08:00</item>
+        <item>Gabi-gabi · 18:00–23:00</item>
+        <item>Hatinggabi, mas madilim · 23:00–06:00</item>
+        <item>Madaling-araw, pinakamadilim · 01:00–06:00</item>
+        <item>Buong araw</item>
     </string-array>
     <string-array name="wear_aod_shift_entries">
         <item>Banayad</item>
         <item>Karaniwan</item>
         <item>Malawak</item>
+        <item>Mas malawak</item>
+        <item>Pinakamalawak</item>
     </string-array>
 </resources>

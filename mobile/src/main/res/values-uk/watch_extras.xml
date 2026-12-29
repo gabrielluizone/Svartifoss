@@ -28,10 +28,16 @@
         <item>Вимк.</item>
         <item>Ніч · 22:00–07:00</item>
         <item>Від сутінків до світанку · 19:00–08:00</item>
+        <item>Вечір · 18:00–23:00</item>
+        <item>Пізня ніч, темніше · 23:00–06:00</item>
+        <item>Передсвітанкові години, найтемніше · 01:00–06:00</item>
+        <item>Увесь день</item>
     </string-array>
     <string-array name="wear_aod_shift_entries">
         <item>М’який</item>
         <item>Звичайний</item>
         <item>Широкий</item>
+        <item>Ширше</item>
+        <item>Найширше</item>
     </string-array>
 </resources>

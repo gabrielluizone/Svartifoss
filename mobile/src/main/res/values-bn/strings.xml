@@ -597,6 +597,7 @@
         <item>পাঁচ লাইনে ভাঙুন</item>
         <item>স্থির (এক লাইন, স্ক্রল বা ছোট করা নয়)</item>
         <item>ফিট করতে ছোট করুন</item>
+        <item>চার লাইনে মোড়ানো</item>
     </string-array>
     <string-array name="wear_title_text_mode_values">
         <item>smart</item>
@@ -606,6 +607,7 @@
         <item>wrap5</item>
         <item>static</item>
         <item>shrink</item>
+        <item>wrap4</item>
     </string-array>
 
     <string name="setting_wear_artist_color">শিল্পীর টেক্সটের রং</string>

@@ -513,6 +513,7 @@
         <item>Αναδίπλωση σε πέντε γραμμές</item>
         <item>Στατικό (μία γραμμή, χωρίς κύλιση ή συρρίκνωση)</item>
         <item>Συρρίκνωση για προσαρμογή</item>
+        <item>Αναδίπλωση σε τέσσερις γραμμές</item>
     </string-array>
     <string-array name="wear_title_text_mode_values">
         <item>smart</item>
@@ -522,6 +523,7 @@
         <item>wrap5</item>
         <item>static</item>
         <item>shrink</item>
+        <item>wrap4</item>
     </string-array>
 
     <string name="setting_wear_artist_color">Χρώμα κειμένου καλλιτέχνη</string>
