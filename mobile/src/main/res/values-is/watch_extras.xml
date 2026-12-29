@@ -23,6 +23,9 @@
         <item>Venjulegur</item>
         <item>Þykkur</item>
         <item>Mjög þykkur</item>
+        <item>Örþunnt</item>
+        <item>Létt</item>
+        <item>Svart</item>
     </string-array>
     <string-array name="wear_aod_night_dim_entries">
         <item>Slökkt</item>

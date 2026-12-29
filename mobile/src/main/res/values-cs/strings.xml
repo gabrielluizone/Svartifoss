@@ -1247,12 +1247,16 @@ Pokud se s tím setkáváte, můžete touto možností dvojité stisknutí v amb
         <item>Normální</item>
         <item>Vysoké</item>
         <item>Extra vysoké</item>
+        <item>Těsná</item>
+        <item>Prostorná</item>
     </string-array>
     <string-array name="wear_list_row_size_values">
         <item>compact</item>
         <item>normal</item>
         <item>tall</item>
         <item>xtall</item>
+        <item>snug</item>
+        <item>roomy</item>
     </string-array>
 
     <string-array name="wear_overlay_style_entries">

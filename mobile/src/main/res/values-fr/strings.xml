@@ -1245,12 +1245,16 @@ Si cela vous arrive, vous pouvez activer cette option pour désactiver complète
         <item>Normal</item>
         <item>Grand</item>
         <item>Très grand</item>
+        <item>Serré</item>
+        <item>Aéré</item>
     </string-array>
     <string-array name="wear_list_row_size_values">
         <item>compact</item>
         <item>normal</item>
         <item>tall</item>
         <item>xtall</item>
+        <item>snug</item>
+        <item>roomy</item>
     </string-array>
 
     <string-array name="wear_overlay_style_entries">

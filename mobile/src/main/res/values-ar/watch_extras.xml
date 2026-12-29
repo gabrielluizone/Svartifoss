@@ -23,6 +23,9 @@
         <item>عادي</item>
         <item>سميك</item>
         <item>عريض جدًا</item>
+        <item>هزيل جدًا</item>
+        <item>خفيف</item>
+        <item>أسود ثقيل</item>
     </string-array>
     <string-array name="wear_aod_night_dim_entries">
         <item>إيقاف</item>

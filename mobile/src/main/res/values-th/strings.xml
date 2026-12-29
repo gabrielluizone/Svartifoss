@@ -1223,12 +1223,16 @@
         <item>ปกติ</item>
         <item>สูง</item>
         <item>สูงมาก</item>
+        <item>กระชับ</item>
+        <item>โปร่ง</item>
     </string-array>
     <string-array name="wear_list_row_size_values">
         <item>compact</item>
         <item>normal</item>
         <item>tall</item>
         <item>xtall</item>
+        <item>snug</item>
+        <item>roomy</item>
     </string-array>
 
     <string-array name="wear_overlay_style_entries">

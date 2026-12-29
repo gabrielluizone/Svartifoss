@@ -1365,6 +1365,8 @@
         <item>சாதாரண</item>
         <item>உயரமான</item>
         <item>மிக உயரமான</item>
+        <item>நெருக்கமான</item>
+        <item>விசாலமான</item>
     </string-array>
     <string-array name="wear_overlay_style_entries">
         <item>கண்ணாடி</item>

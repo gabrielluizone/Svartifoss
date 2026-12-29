@@ -1365,6 +1365,8 @@
         <item>సాధారణ</item>
         <item>ఎత్తైన</item>
         <item>అదనపు ఎత్తు</item>
+        <item>దగ్గరగా</item>
+        <item>విశాలంగా</item>
     </string-array>
     <string-array name="wear_overlay_style_entries">
         <item>గ్లాస్</item>

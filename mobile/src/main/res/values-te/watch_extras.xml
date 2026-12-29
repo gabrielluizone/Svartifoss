@@ -23,6 +23,9 @@
         <item>సాధారణ</item>
         <item>మందపాటి</item>
         <item>చాలా మందపాటి</item>
+        <item>చాలా సన్నని</item>
+        <item>తేలికైన</item>
+        <item>అత్యంత మందమైన</item>
     </string-array>
     <string-array name="wear_aod_night_dim_entries">
         <item>ఆఫ్</item>

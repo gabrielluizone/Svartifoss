@@ -23,6 +23,9 @@
         <item>Běžný</item>
         <item>Silný</item>
         <item>Velmi silný</item>
+        <item>Vlasová</item>
+        <item>Lehká</item>
+        <item>Nejtučnější</item>
     </string-array>
     <string-array name="wear_aod_night_dim_entries">
         <item>Vypnuto</item>

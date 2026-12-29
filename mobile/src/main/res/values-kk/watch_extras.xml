@@ -23,6 +23,9 @@
         <item>Қалыпты</item>
         <item>Қалың</item>
         <item>Өте қалың</item>
+        <item>Өте жіңішке</item>
+        <item>Жеңіл</item>
+        <item>Ең қалың</item>
     </string-array>
     <string-array name="wear_aod_night_dim_entries">
         <item>Өшірулі</item>

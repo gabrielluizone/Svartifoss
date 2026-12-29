@@ -23,6 +23,9 @@
         <item>常规</item>
         <item>粗</item>
         <item>特粗</item>
+        <item>极细</item>
+        <item>轻</item>
+        <item>特粗</item>
     </string-array>
     <string-array name="wear_aod_night_dim_entries">
         <item>关闭</item>

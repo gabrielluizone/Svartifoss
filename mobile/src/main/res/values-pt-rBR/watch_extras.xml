@@ -23,6 +23,9 @@
         <item>Normal</item>
         <item>Grosso</item>
         <item>Muito grosso</item>
+        <item>Finíssimo</item>
+        <item>Leve</item>
+        <item>Extranegrito</item>
     </string-array>
     <string-array name="wear_aod_night_dim_entries">
         <item>Desligado</item>

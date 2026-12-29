@@ -1249,12 +1249,16 @@ Svartifoss — أعمدة بازلت سوداء
         <item>عادي</item>
         <item>طويل</item>
         <item>طويل جدًا</item>
+        <item>متقارب</item>
+        <item>فسيح</item>
     </string-array>
     <string-array name="wear_list_row_size_values">
         <item>compact</item>
         <item>normal</item>
         <item>tall</item>
         <item>xtall</item>
+        <item>snug</item>
+        <item>roomy</item>
     </string-array>
 
     <string-array name="wear_overlay_style_entries">

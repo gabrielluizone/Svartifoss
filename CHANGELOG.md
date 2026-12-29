@@ -4,6 +4,7 @@
 
 ### Added
 
+- **Progress ring weights and queue row sizes.** The progress ring can be Hairline, Light or Black besides Thin, Regular, Heavy and Bold, and the queue rows can be Snug or Roomy between the sizes they had.
 - **Two more ways to take the album color.** Besides Balanced and Most vibrant, the accent can come from the largest area of the cover, even a grey one, or from its most colorful area, however small.
 - **New colors for the clock and the always-on screen.** Clock color and Always-on color gained Grey, Warm white, Cool white, Gold, Amber, Rose, Mint, Sky blue and Lavender, and the clock can also be black for light covers.
 - **More always-on and title choices.** The always-on screen can dim only in the evening, darker late at night, darkest in the small hours, or all day, and its burn-in shift has two wider steps. The title can wrap to four lines.

@@ -23,6 +23,9 @@
         <item>רגיל</item>
         <item>עבה</item>
         <item>עבה מאוד</item>
+        <item>דק מאוד</item>
+        <item>קל</item>
+        <item>שחור עבה</item>
     </string-array>
     <string-array name="wear_aod_night_dim_entries">
         <item>כבוי</item>

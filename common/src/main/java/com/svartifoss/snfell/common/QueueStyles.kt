@@ -265,6 +265,8 @@ data class QueueRowLayout(
          *  values are the normal size, what every install drew before the size was a choice. */
         fun contentHeightDp(rowSize: String?): Float = when (rowSize) {
             "compact" -> 22f
+            "snug" -> 26f
+            "roomy" -> 40f
             "tall" -> 52f
             "xtall" -> 78f
             else -> 30f

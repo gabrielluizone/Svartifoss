@@ -1245,12 +1245,16 @@ Ha ezt tapasztalja, bekapcsolhatja ezt az opciót, hogy ambient módban teljesen
         <item>Normál</item>
         <item>Magas</item>
         <item>Extra magas</item>
+        <item>Szoros</item>
+        <item>Tágas</item>
     </string-array>
     <string-array name="wear_list_row_size_values">
         <item>compact</item>
         <item>normal</item>
         <item>tall</item>
         <item>xtall</item>
+        <item>snug</item>
+        <item>roomy</item>
     </string-array>
 
     <string-array name="wear_overlay_style_entries">

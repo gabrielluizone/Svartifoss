@@ -1225,12 +1225,16 @@
         <item>רגיל</item>
         <item>גבוה</item>
         <item>גבוה במיוחד</item>
+        <item>צפוף</item>
+        <item>מרווח</item>
     </string-array>
     <string-array name="wear_list_row_size_values">
         <item>compact</item>
         <item>normal</item>
         <item>tall</item>
         <item>xtall</item>
+        <item>snug</item>
+        <item>roomy</item>
     </string-array>
 
     <string-array name="wear_overlay_style_entries">

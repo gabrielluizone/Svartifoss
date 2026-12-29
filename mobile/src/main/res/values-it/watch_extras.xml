@@ -23,6 +23,9 @@
         <item>Normale</item>
         <item>Spesso</item>
         <item>Molto spesso</item>
+        <item>Sottilissimo</item>
+        <item>Leggero</item>
+        <item>Extra spesso</item>
     </string-array>
     <string-array name="wear_aod_night_dim_entries">
         <item>Disattivato</item>

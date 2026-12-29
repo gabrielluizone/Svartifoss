@@ -1365,6 +1365,8 @@
         <item>ပုံမှန်</item>
         <item>အမြင့်</item>
         <item>အလွန်မြင့်</item>
+        <item>ကျစ်လစ်</item>
+        <item>ကျယ်ဝန်း</item>
     </string-array>
     <string-array name="wear_overlay_style_entries">
         <item>Glass</item>

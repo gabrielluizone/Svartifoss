@@ -1245,12 +1245,16 @@ Kung nararanasan mo ito, maaari mong i-enable ang opsyong ito para tuluyang i-di
         <item>Normal</item>
         <item>Matangkad</item>
         <item>Sobrang tangkad</item>
+        <item>Siksik</item>
+        <item>Maluwag</item>
     </string-array>
     <string-array name="wear_list_row_size_values">
         <item>compact</item>
         <item>normal</item>
         <item>tall</item>
         <item>xtall</item>
+        <item>snug</item>
+        <item>roomy</item>
     </string-array>
 
     <string-array name="wear_overlay_style_entries">

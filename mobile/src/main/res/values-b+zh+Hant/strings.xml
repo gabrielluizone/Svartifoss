@@ -1223,12 +1223,16 @@
         <item>一般</item>
         <item>高</item>
         <item>超高</item>
+        <item>緊湊適中</item>
+        <item>寬鬆</item>
     </string-array>
     <string-array name="wear_list_row_size_values">
         <item>compact</item>
         <item>normal</item>
         <item>tall</item>
         <item>xtall</item>
+        <item>snug</item>
+        <item>roomy</item>
     </string-array>
 
     <string-array name="wear_overlay_style_entries">

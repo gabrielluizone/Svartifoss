@@ -1365,6 +1365,8 @@
         <item>सामान्य</item>
         <item>उंच</item>
         <item>अतिरिक्त उंच</item>
+        <item>घट्ट</item>
+        <item>मोकळे</item>
     </string-array>
     <string-array name="wear_overlay_style_entries">
         <item>काच</item>

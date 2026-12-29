@@ -23,6 +23,9 @@
         <item>Κανονικό</item>
         <item>Χονδρό</item>
         <item>Πολύ χονδρό</item>
+        <item>Πολύ λεπτό</item>
+        <item>Ελαφρύ</item>
+        <item>Πολύ έντονο</item>
     </string-array>
     <string-array name="wear_aod_night_dim_entries">
         <item>Ανενεργό</item>

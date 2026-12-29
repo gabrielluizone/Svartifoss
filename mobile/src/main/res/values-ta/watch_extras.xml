@@ -23,6 +23,9 @@
         <item>வழக்கமான</item>
         <item>தடிமனான</item>
         <item>மிகத் தடிமனான</item>
+        <item>மிக மெல்லிய</item>
+        <item>லேசான</item>
+        <item>மிக தடிமன்</item>
     </string-array>
     <string-array name="wear_aod_night_dim_entries">
         <item>முடக்கம்</item>

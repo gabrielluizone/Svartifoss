@@ -1365,6 +1365,8 @@
         <item>ئاسایی</item>
         <item>بەرز</item>
         <item>زۆر بەرز</item>
+        <item>نزیک</item>
+        <item>فراوان</item>
     </string-array>
     <string-array name="wear_overlay_style_entries">
         <item>Glass</item>

@@ -142,9 +142,12 @@ object ProgressShape {
 
     /** Stroke-weight multiplier for the ring's stored choice; unknown values are the default. */
     fun weightScale(value: String?): Float = when (value) {
+        "hairline" -> 0.35f
         "thin" -> 0.6f
+        "light" -> 0.8f
         "heavy" -> 1.5f
         "bold" -> 2.0f
+        "black" -> 2.5f
         else -> 1f
     }
 }

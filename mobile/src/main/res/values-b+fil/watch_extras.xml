@@ -23,6 +23,9 @@
         <item>Karaniwan</item>
         <item>Makapal</item>
         <item>Napakakapal</item>
+        <item>Napakanipis</item>
+        <item>Magaan</item>
+        <item>Pinakamakapal</item>
     </string-array>
     <string-array name="wear_aod_night_dim_entries">
         <item>Naka-off</item>

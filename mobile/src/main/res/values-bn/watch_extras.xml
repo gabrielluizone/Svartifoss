@@ -23,6 +23,9 @@
         <item>সাধারণ</item>
         <item>মোটা</item>
         <item>অত্যন্ত মোটা</item>
+        <item>খুব সরু</item>
+        <item>হালকা</item>
+        <item>সবচেয়ে মোটা</item>
     </string-array>
     <string-array name="wear_aod_night_dim_entries">
         <item>বন্ধ</item>

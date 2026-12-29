@@ -1223,12 +1223,16 @@
         <item>보통</item>
         <item>세로형</item>
         <item>매우 세로형</item>
+        <item>촘촘하게</item>
+        <item>여유롭게</item>
     </string-array>
     <string-array name="wear_list_row_size_values">
         <item>compact</item>
         <item>normal</item>
         <item>tall</item>
         <item>xtall</item>
+        <item>snug</item>
+        <item>roomy</item>
     </string-array>
 
     <string-array name="wear_overlay_style_entries">

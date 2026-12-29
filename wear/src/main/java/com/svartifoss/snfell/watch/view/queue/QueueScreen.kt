@@ -328,11 +328,15 @@ enum class QueueRowSize(val contentHeight: Dp) {
     COMPACT(22.dp),
     NORMAL(QUEUE_ROW_CONTENT_HEIGHT),
     TALL(52.dp),
-    XTALL(78.dp);
+    XTALL(78.dp),
+    SNUG(26.dp),
+    ROOMY(40.dp);
 
     companion object {
         fun fromPref(value: String?): QueueRowSize = when (value) {
             "compact" -> COMPACT
+            "snug" -> SNUG
+            "roomy" -> ROOMY
             "tall" -> TALL
             "xtall" -> XTALL
             else -> NORMAL

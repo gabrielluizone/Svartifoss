@@ -1245,12 +1245,16 @@ Om du upplever detta kan du aktivera alternativet för att helt inaktivera dubbe
         <item>Normal</item>
         <item>Hög</item>
         <item>Extra hög</item>
+        <item>Tät</item>
+        <item>Rymlig</item>
     </string-array>
     <string-array name="wear_list_row_size_values">
         <item>compact</item>
         <item>normal</item>
         <item>tall</item>
         <item>xtall</item>
+        <item>snug</item>
+        <item>roomy</item>
     </string-array>
 
     <string-array name="wear_overlay_style_entries">
