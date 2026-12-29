@@ -762,4 +762,244 @@
         <copyright>Copyright 2017, The Mozilla Foundation</copyright>
         <license>SIL Open Font License v1.1</license>
     </notice>
+    <notice>
+        <name>Doto</name>
+        <url>https://github.com/google/fonts/tree/main/ofl/doto</url>
+        <copyright>Copyright 2024 The Doto Project Authors (https://github.com/oliverlalan/Doto)</copyright>
+        <license>SIL Open Font License v1.1</license>
+    </notice>
+    <notice>
+        <name>Pixelify Sans</name>
+        <url>https://github.com/google/fonts/tree/main/ofl/pixelifysans</url>
+        <copyright>Copyright 2021 The Pixelify Sans Project Authors (https://github.com/eifetx/Pixelify-Sans)</copyright>
+        <license>SIL Open Font License v1.1</license>
+    </notice>
+    <notice>
+        <name>Chakra Petch</name>
+        <url>https://github.com/google/fonts/tree/main/ofl/chakrapetch</url>
+        <copyright>Copyright 2018 The Chakra Petch Project Authors (https://github.com/m4rc1e/Chakra-Petch.git)</copyright>
+        <license>SIL Open Font License v1.1</license>
+    </notice>
+    <notice>
+        <name>Tektur</name>
+        <url>https://github.com/google/fonts/tree/main/ofl/tektur</url>
+        <copyright>Copyright 2023 The Tektur Project Authors (https://www.github.com/hyvyys/Tektur)</copyright>
+        <license>SIL Open Font License v1.1</license>
+    </notice>
+    <notice>
+        <name>Michroma</name>
+        <url>https://github.com/google/fonts/tree/main/ofl/michroma</url>
+        <copyright>Copyright 2011 The Michroma Project Authors (https://github.com/googlefonts/Michroma-font)</copyright>
+        <license>SIL Open Font License v1.1</license>
+    </notice>
+    <notice>
+        <name>Audiowide</name>
+        <url>https://github.com/google/fonts/tree/main/ofl/audiowide</url>
+        <copyright>Copyright (c) 2012, Brian J. Bonislawsky DBA Astigmatic (AOETI) (astigma@astigmatic.com), with Reserved Font Names "Audiowide"</copyright>
+        <license>SIL Open Font License v1.1</license>
+    </notice>
+    <notice>
+        <name>Share Tech Mono</name>
+        <url>https://github.com/google/fonts/tree/main/ofl/sharetechmono</url>
+        <copyright>Copyright (c) 2012, Carrois Type Design, Ralph du Carrois (post@carrois.com www.carrois.com), with Reserved Font Name 'Share'</copyright>
+        <license>SIL Open Font License v1.1</license>
+    </notice>
+    <notice>
+        <name>VT323</name>
+        <url>https://github.com/google/fonts/tree/main/ofl/vt323</url>
+        <copyright>Copyright 2011, The VT323 Project Authors (peter.hull@oikoi.com)</copyright>
+        <license>SIL Open Font License v1.1</license>
+    </notice>
+    <notice>
+        <name>Major Mono Display</name>
+        <url>https://github.com/google/fonts/tree/main/ofl/majormonodisplay</url>
+        <copyright>Copyright 2018 The Major Mono Project Authors (https://github.com/googlefonts/majormono)</copyright>
+        <license>SIL Open Font License v1.1</license>
+    </notice>
+    <notice>
+        <name>Bungee</name>
+        <url>https://github.com/google/fonts/tree/main/ofl/bungee</url>
+        <copyright>Copyright 2023 The Bungee Project Authors (https://github.com/djrrb/Bungee)</copyright>
+        <license>SIL Open Font License v1.1</license>
+    </notice>
+    <notice>
+        <name>Monoton</name>
+        <url>https://github.com/google/fonts/tree/main/ofl/monoton</url>
+        <copyright>Copyright (c) 2011 by vernon adams (vern@newtypography.co.uk),</copyright>
+        <license>SIL Open Font License v1.1</license>
+    </notice>
+    <notice>
+        <name>JetBrains Mono</name>
+        <url>https://github.com/google/fonts/tree/main/ofl/jetbrainsmono</url>
+        <copyright>Copyright 2020 The JetBrains Mono Project Authors (https://github.com/JetBrains/JetBrainsMono)</copyright>
+        <license>SIL Open Font License v1.1</license>
+    </notice>
+    <notice>
+        <name>Martian Mono</name>
+        <url>https://github.com/google/fonts/tree/main/ofl/martianmono</url>
+        <copyright>Copyright 2021 The Martian Mono Project Authors (https://github.com/evilmartians/mono)</copyright>
+        <license>SIL Open Font License v1.1</license>
+    </notice>
+    <notice>
+        <name>DM Mono</name>
+        <url>https://github.com/google/fonts/tree/main/ofl/dmmono</url>
+        <copyright>Copyright 2020 The DM Mono Project Authors (https://www.github.com/googlefonts/dm-mono)</copyright>
+        <license>SIL Open Font License v1.1</license>
+    </notice>
+    <notice>
+        <name>Geist Mono</name>
+        <url>https://github.com/google/fonts/tree/main/ofl/geistmono</url>
+        <copyright>Copyright 2024 The Geist Project Authors (https://github.com/vercel/geist-font.git)</copyright>
+        <license>SIL Open Font License v1.1</license>
+    </notice>
+    <notice>
+        <name>Azeret Mono</name>
+        <url>https://github.com/google/fonts/tree/main/ofl/azeretmono</url>
+        <copyright>Copyright 2021 The Azeret Project Authors (https://github.com/displaay/azeret)</copyright>
+        <license>SIL Open Font License v1.1</license>
+    </notice>
+    <notice>
+        <name>Geist</name>
+        <url>https://github.com/google/fonts/tree/main/ofl/geist</url>
+        <copyright>Copyright 2024 The Geist Project Authors (https://github.com/vercel/geist-font.git)</copyright>
+        <license>SIL Open Font License v1.1</license>
+    </notice>
+    <notice>
+        <name>Onest</name>
+        <url>https://github.com/google/fonts/tree/main/ofl/onest</url>
+        <copyright>Copyright 2021 The Onest Project Authors (https://github.com/googlefonts/onest)</copyright>
+        <license>SIL Open Font License v1.1</license>
+    </notice>
+    <notice>
+        <name>Hanken Grotesk</name>
+        <url>https://github.com/google/fonts/tree/main/ofl/hankengrotesk</url>
+        <copyright>Copyright 2021 The Hanken Grotesk Project Authors (https://github.com/marcologous/hanken-grotesk)</copyright>
+        <license>SIL Open Font License v1.1</license>
+    </notice>
+    <notice>
+        <name>Schibsted Grotesk</name>
+        <url>https://github.com/google/fonts/tree/main/ofl/schibstedgrotesk</url>
+        <copyright>Copyright 2023 The Schibsted-Grotesk Project Authors (https://github.com/schibsted/schibsted-grotesk)</copyright>
+        <license>SIL Open Font License v1.1</license>
+    </notice>
+    <notice>
+        <name>Albert Sans</name>
+        <url>https://github.com/google/fonts/tree/main/ofl/albertsans</url>
+        <copyright>Copyright 2021 The Albert Sans Project Authors (https://github.com/usted/Albert-Sans)</copyright>
+        <license>SIL Open Font License v1.1</license>
+    </notice>
+    <notice>
+        <name>Archivo</name>
+        <url>https://github.com/google/fonts/tree/main/ofl/archivo</url>
+        <copyright>Copyright 2020 The Archivo Project Authors (https://github.com/Omnibus-Type/Archivo)</copyright>
+        <license>SIL Open Font License v1.1</license>
+    </notice>
+    <notice>
+        <name>Epilogue</name>
+        <url>https://github.com/google/fonts/tree/main/ofl/epilogue</url>
+        <copyright>Copyright 2020 The Epilogue Project Authors (https://github.com/Etcetera-Type-Co/Epilogue)</copyright>
+        <license>SIL Open Font License v1.1</license>
+    </notice>
+    <notice>
+        <name>Nunito Sans</name>
+        <url>https://github.com/google/fonts/tree/main/ofl/nunitosans</url>
+        <copyright>Copyright 2016 The Nunito Sans Project Authors (https://github.com/Fonthausen/NunitoSans)</copyright>
+        <license>SIL Open Font License v1.1</license>
+    </notice>
+    <notice>
+        <name>Comfortaa</name>
+        <url>https://github.com/google/fonts/tree/main/ofl/comfortaa</url>
+        <copyright>Copyright 2011 The Comfortaa Project Authors (https://github.com/alexeiva/comfortaa), with Reserved Font Name "Comfortaa".</copyright>
+        <license>SIL Open Font License v1.1</license>
+    </notice>
+    <notice>
+        <name>Fredoka</name>
+        <url>https://github.com/google/fonts/tree/main/ofl/fredoka</url>
+        <copyright>Copyright 2016 The Fredoka Project Authors (https://github.com/hafontia/Fredoka-One)</copyright>
+        <license>SIL Open Font License v1.1</license>
+    </notice>
+    <notice>
+        <name>Big Shoulders</name>
+        <url>https://github.com/google/fonts/tree/main/ofl/bigshoulders</url>
+        <copyright>Copyright 2019 The Big Shoulders Project Authors (https://github.com/xotypeco/big_shoulders)</copyright>
+        <license>SIL Open Font License v1.1</license>
+    </notice>
+    <notice>
+        <name>Antonio</name>
+        <url>https://github.com/google/fonts/tree/main/ofl/antonio</url>
+        <copyright>Copyright 2013 The Antonio Project Authors (https://github.com/googlefonts/antonioFont)</copyright>
+        <license>SIL Open Font License v1.1</license>
+    </notice>
+    <notice>
+        <name>Fjalla One</name>
+        <url>https://github.com/google/fonts/tree/main/ofl/fjallaone</url>
+        <copyright>Copyright 2012 The Fjalla One Project Authors (https://github.com/SorkinType/FjallaOne)</copyright>
+        <license>SIL Open Font License v1.1</license>
+    </notice>
+    <notice>
+        <name>EB Garamond</name>
+        <url>https://github.com/google/fonts/tree/main/ofl/ebgaramond</url>
+        <copyright>Copyright 2017 The EB Garamond Project Authors (https://github.com/octaviopardo/EBGaramond12)</copyright>
+        <license>SIL Open Font License v1.1</license>
+    </notice>
+    <notice>
+        <name>Newsreader</name>
+        <url>https://github.com/google/fonts/tree/main/ofl/newsreader</url>
+        <copyright>Copyright 2020 The Newsreader Project Authors (http://github.com/productiontype/Newsreader)</copyright>
+        <license>SIL Open Font License v1.1</license>
+    </notice>
+    <notice>
+        <name>Young Serif</name>
+        <url>https://github.com/google/fonts/tree/main/ofl/youngserif</url>
+        <copyright>Copyright 2023 The Young Serif Project Authors (https://github.com/noirblancrouge/YoungSerif)</copyright>
+        <license>SIL Open Font License v1.1</license>
+    </notice>
+    <notice>
+        <name>Instrument Serif</name>
+        <url>https://github.com/google/fonts/tree/main/ofl/instrumentserif</url>
+        <copyright>Copyright 2022 The Instrument Serif Project Authors (https://github.com/Instrument/instrument-serif)</copyright>
+        <license>SIL Open Font License v1.1</license>
+    </notice>
+    <notice>
+        <name>Bodoni Moda</name>
+        <url>https://github.com/google/fonts/tree/main/ofl/bodonimoda</url>
+        <copyright>Copyright 2020 The Bodoni Moda Project Authors (https://github.com/indestructible-type/Bodoni)</copyright>
+        <license>SIL Open Font License v1.1</license>
+    </notice>
+    <notice>
+        <name>Cinzel</name>
+        <url>https://github.com/google/fonts/tree/main/ofl/cinzel</url>
+        <copyright>Copyright 2020 The Cinzel Project Authors (https://github.com/NDISCOVER/Cinzel)</copyright>
+        <license>SIL Open Font License v1.1</license>
+    </notice>
+    <notice>
+        <name>Literata</name>
+        <url>https://github.com/google/fonts/tree/main/ofl/literata</url>
+        <copyright>Copyright 2017 The Literata Project Authors (https://github.com/googlefonts/literata)</copyright>
+        <license>SIL Open Font License v1.1</license>
+    </notice>
+    <notice>
+        <name>Gloock</name>
+        <url>https://github.com/google/fonts/tree/main/ofl/gloock</url>
+        <copyright>Copyright 2022 The Gloock Project Authors (https://github.com/duartp/gloock)</copyright>
+        <license>SIL Open Font License v1.1</license>
+    </notice>
+    <notice>
+        <name>Pacifico</name>
+        <url>https://github.com/google/fonts/tree/main/ofl/pacifico</url>
+        <copyright>Copyright 2018 The Pacifico Project Authors (https://github.com/googlefonts/Pacifico)</copyright>
+        <license>SIL Open Font License v1.1</license>
+    </notice>
+    <notice>
+        <name>Great Vibes</name>
+        <url>https://github.com/google/fonts/tree/main/ofl/greatvibes</url>
+        <copyright>Copyright 2015 The Great Vibes Pro Project Authors (https://github.com/googlefonts/great-vibes)</copyright>
+        <license>SIL Open Font License v1.1</license>
+    </notice>
+    <notice>
+        <name>Shadows Into Light</name>
+        <url>https://github.com/google/fonts/tree/main/ofl/shadowsintolight</url>
+        <copyright>Copyright (c) 2010, Kimberly Geswein (kimberlygeswein.com)</copyright>
+        <license>SIL Open Font License v1.1</license>
+    </notice>
 </notices>

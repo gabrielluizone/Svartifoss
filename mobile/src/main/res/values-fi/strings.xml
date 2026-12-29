@@ -1528,6 +1528,46 @@
 
 
         <item>@string/wear_font_assistant</item>
+        <item>@string/wear_font_doto</item>
+        <item>@string/wear_font_pixelify_sans</item>
+        <item>@string/wear_font_chakra_petch</item>
+        <item>@string/wear_font_tektur</item>
+        <item>@string/wear_font_michroma</item>
+        <item>@string/wear_font_audiowide</item>
+        <item>@string/wear_font_share_tech_mono</item>
+        <item>@string/wear_font_vt323</item>
+        <item>@string/wear_font_major_mono_display</item>
+        <item>@string/wear_font_bungee</item>
+        <item>@string/wear_font_monoton</item>
+        <item>@string/wear_font_jetbrains_mono</item>
+        <item>@string/wear_font_martian_mono</item>
+        <item>@string/wear_font_dm_mono</item>
+        <item>@string/wear_font_geist_mono</item>
+        <item>@string/wear_font_azeret_mono</item>
+        <item>@string/wear_font_geist</item>
+        <item>@string/wear_font_onest</item>
+        <item>@string/wear_font_hanken_grotesk</item>
+        <item>@string/wear_font_schibsted_grotesk</item>
+        <item>@string/wear_font_albert_sans</item>
+        <item>@string/wear_font_archivo</item>
+        <item>@string/wear_font_epilogue</item>
+        <item>@string/wear_font_nunito_sans</item>
+        <item>@string/wear_font_comfortaa</item>
+        <item>@string/wear_font_fredoka</item>
+        <item>@string/wear_font_big_shoulders</item>
+        <item>@string/wear_font_antonio</item>
+        <item>@string/wear_font_fjalla_one</item>
+        <item>@string/wear_font_eb_garamond</item>
+        <item>@string/wear_font_newsreader</item>
+        <item>@string/wear_font_young_serif</item>
+        <item>@string/wear_font_instrument_serif</item>
+        <item>@string/wear_font_bodoni_moda</item>
+        <item>@string/wear_font_cinzel</item>
+        <item>@string/wear_font_literata</item>
+        <item>@string/wear_font_gloock</item>
+        <item>@string/wear_font_pacifico</item>
+        <item>@string/wear_font_great_vibes</item>
+        <item>@string/wear_font_shadows_into_light</item>
         <item>@string/wear_font_roboto_thin</item>
         <item>@string/wear_font_roboto_light</item>
         <item>@string/wear_font_roboto_medium</item>
@@ -1674,6 +1714,46 @@
 
 
         <item>@string/wear_font_assistant_description</item>
+        <item>@string/wear_font_doto_description</item>
+        <item>@string/wear_font_pixelify_sans_description</item>
+        <item>@string/wear_font_chakra_petch_description</item>
+        <item>@string/wear_font_tektur_description</item>
+        <item>@string/wear_font_michroma_description</item>
+        <item>@string/wear_font_audiowide_description</item>
+        <item>@string/wear_font_share_tech_mono_description</item>
+        <item>@string/wear_font_vt323_description</item>
+        <item>@string/wear_font_major_mono_display_description</item>
+        <item>@string/wear_font_bungee_description</item>
+        <item>@string/wear_font_monoton_description</item>
+        <item>@string/wear_font_jetbrains_mono_description</item>
+        <item>@string/wear_font_martian_mono_description</item>
+        <item>@string/wear_font_dm_mono_description</item>
+        <item>@string/wear_font_geist_mono_description</item>
+        <item>@string/wear_font_azeret_mono_description</item>
+        <item>@string/wear_font_geist_description</item>
+        <item>@string/wear_font_onest_description</item>
+        <item>@string/wear_font_hanken_grotesk_description</item>
+        <item>@string/wear_font_schibsted_grotesk_description</item>
+        <item>@string/wear_font_albert_sans_description</item>
+        <item>@string/wear_font_archivo_description</item>
+        <item>@string/wear_font_epilogue_description</item>
+        <item>@string/wear_font_nunito_sans_description</item>
+        <item>@string/wear_font_comfortaa_description</item>
+        <item>@string/wear_font_fredoka_description</item>
+        <item>@string/wear_font_big_shoulders_description</item>
+        <item>@string/wear_font_antonio_description</item>
+        <item>@string/wear_font_fjalla_one_description</item>
+        <item>@string/wear_font_eb_garamond_description</item>
+        <item>@string/wear_font_newsreader_description</item>
+        <item>@string/wear_font_young_serif_description</item>
+        <item>@string/wear_font_instrument_serif_description</item>
+        <item>@string/wear_font_bodoni_moda_description</item>
+        <item>@string/wear_font_cinzel_description</item>
+        <item>@string/wear_font_literata_description</item>
+        <item>@string/wear_font_gloock_description</item>
+        <item>@string/wear_font_pacifico_description</item>
+        <item>@string/wear_font_great_vibes_description</item>
+        <item>@string/wear_font_shadows_into_light_description</item>
         <item>@string/wear_font_roboto_thin_description</item>
         <item>@string/wear_font_roboto_light_description</item>
         <item>@string/wear_font_roboto_medium_description</item>
@@ -2799,6 +2879,86 @@
     <string name="wear_font_alegreya_description">Eloisa kalligrafinen antiikva kirjallisella luonteella</string>
     <string name="wear_font_assistant">Assistant</string>
     <string name="wear_font_assistant_description">Puhdas humanistinen groteski erinomaisella käyttöliittymäluettavuudella</string>
+    <string name="wear_font_doto">Doto</string>
+    <string name="wear_font_doto_description">Pistematriisikirjaimet kuin vanhassa näytössä</string>
+    <string name="wear_font_pixelify_sans">Pixelify Sans</string>
+    <string name="wear_font_pixelify_sans_description">Tukevat pikselikirjaimet retropelien henkeen</string>
+    <string name="wear_font_chakra_petch">Chakra Petch</string>
+    <string name="wear_font_chakra_petch_description">Kulmikas teknohenkinen sans leikatuin kulmin</string>
+    <string name="wear_font_tektur">Tektur</string>
+    <string name="wear_font_tektur_description">Teräväreunainen scifi-näyttökirjasin</string>
+    <string name="wear_font_michroma">Michroma</string>
+    <string name="wear_font_michroma_description">Leveät, kulmikkaat kirjaimet avaruusajalta</string>
+    <string name="wear_font_audiowide">Audiowide</string>
+    <string name="wear_font_audiowide_description">Leveät, pyöreät kirjaimet hifi-henkeen</string>
+    <string name="wear_font_share_tech_mono">Share Tech Mono</string>
+    <string name="wear_font_share_tech_mono_description">Tiivis tekninen tasalevyinen kirjasin</string>
+    <string name="wear_font_vt323">VT323</string>
+    <string name="wear_font_vt323_description">Vanhan päätteen hehkuvat kirjaimet</string>
+    <string name="wear_font_major_mono_display">Major Mono Display</string>
+    <string name="wear_font_major_mono_display_description">Geometrinen tasalevyinen, joka sekoittaa isoja ja pieniä kirjaimia</string>
+    <string name="wear_font_bungee">Bungee</string>
+    <string name="wear_font_bungee_description">Vahvat kylttikirjaimet lyhyille sanoille</string>
+    <string name="wear_font_monoton">Monoton</string>
+    <string name="wear_font_monoton_description">Moniviivaiset ääriviivat kuin neonputket</string>
+    <string name="wear_font_jetbrains_mono">JetBrains Mono</string>
+    <string name="wear_font_jetbrains_mono_description">Selkeä ohjelmoijan tasalevyinen korkein kirjaimin</string>
+    <string name="wear_font_martian_mono">Martian Mono</string>
+    <string name="wear_font_martian_mono_description">Leveä, ilmava tasalevyinen modernilla otteella</string>
+    <string name="wear_font_dm_mono">DM Mono</string>
+    <string name="wear_font_dm_mono_description">Pehmeä, ystävällinen tasalevyinen</string>
+    <string name="wear_font_geist_mono">Geist Mono</string>
+    <string name="wear_font_geist_mono_description">Puhdas sveitsiläistyylinen tasalevyinen</string>
+    <string name="wear_font_azeret_mono">Azeret Mono</string>
+    <string name="wear_font_azeret_mono_description">Tarkka tasalevyinen mekaanisella rytmillä</string>
+    <string name="wear_font_geist">Geist</string>
+    <string name="wear_font_geist_description">Neutraali sveitsiläistyylinen sans käyttöliittymiin</string>
+    <string name="wear_font_onest">Onest</string>
+    <string name="wear_font_onest_description">Avoin, ystävällinen sans, joka on helppolukuinen joka koossa</string>
+    <string name="wear_font_hanken_grotesk">Hanken Grotesk</string>
+    <string name="wear_font_hanken_grotesk_description">Yksinkertainen groteski kevyellä otteella</string>
+    <string name="wear_font_schibsted_grotesk">Schibsted Grotesk</string>
+    <string name="wear_font_schibsted_grotesk_description">Itsevarma groteski uutistoimituksesta</string>
+    <string name="wear_font_albert_sans">Albert Sans</string>
+    <string name="wear_font_albert_sans_description">Geometrinen sans skandinaavisella tunnelmalla</string>
+    <string name="wear_font_archivo">Archivo</string>
+    <string name="wear_font_archivo_description">Tukeva groteski otsikoita varten</string>
+    <string name="wear_font_epilogue">Epilogue</string>
+    <string name="wear_font_epilogue_description">Vahva toimituksellinen sans, jossa on luonnetta</string>
+    <string name="wear_font_nunito_sans">Nunito Sans</string>
+    <string name="wear_font_nunito_sans_description">Tasapainoinen, pehmeä sans pitkään lukemiseen</string>
+    <string name="wear_font_comfortaa">Comfortaa</string>
+    <string name="wear_font_comfortaa_description">Pyöreät, ilmavat kirjaimet lempeällä tunnelmalla</string>
+    <string name="wear_font_fredoka">Fredoka</string>
+    <string name="wear_font_fredoka_description">Pulleat, pyöreät kirjaimet täynnä leikkiä</string>
+    <string name="wear_font_big_shoulders">Big Shoulders</string>
+    <string name="wear_font_big_shoulders_description">Korkeat kapeat kirjaimet suurkaupungin tunnelmalla</string>
+    <string name="wear_font_antonio">Antonio</string>
+    <string name="wear_font_antonio_description">Kapea, korkea sans tiiviisiin riveihin</string>
+    <string name="wear_font_fjalla_one">Fjalla One</string>
+    <string name="wear_font_fjalla_one_description">Iskevä kapea otsikko-sans</string>
+    <string name="wear_font_eb_garamond">EB Garamond</string>
+    <string name="wear_font_eb_garamond_description">Klassinen vanhan tyylin kirjakirjasin</string>
+    <string name="wear_font_newsreader">Newsreader</string>
+    <string name="wear_font_newsreader_description">Sulava serif uutisten lukemiseen</string>
+    <string name="wear_font_young_serif">Young Serif</string>
+    <string name="wear_font_young_serif_description">Lämmin, vahva serif pehmein kaarin</string>
+    <string name="wear_font_instrument_serif">Instrument Serif</string>
+    <string name="wear_font_instrument_serif_description">Hoikka, tyylikäs serif korostusriveille</string>
+    <string name="wear_font_bodoni_moda">Bodoni Moda</string>
+    <string name="wear_font_bodoni_moda_description">Muotilehden suurikontrastinen serif</string>
+    <string name="wear_font_cinzel">Cinzel</string>
+    <string name="wear_font_cinzel_description">Roomalaiset versaalit kuin kiveen hakatut</string>
+    <string name="wear_font_literata">Literata</string>
+    <string name="wear_font_literata_description">Rauhallinen, näytöille suunniteltu kirjakirjasin</string>
+    <string name="wear_font_gloock">Gloock</string>
+    <string name="wear_font_gloock_description">Vahva, terävä serif suurella kontrastilla</string>
+    <string name="wear_font_pacifico">Pacifico</string>
+    <string name="wear_font_pacifico_description">Rento sivellinkirjoitus surffihenkeen</string>
+    <string name="wear_font_great_vibes">Great Vibes</string>
+    <string name="wear_font_great_vibes_description">Virtaava juhlava kalligrafia</string>
+    <string name="wear_font_shadows_into_light">Shadows Into Light</string>
+    <string name="wear_font_shadows_into_light_description">Kevyt, siisti käsiala</string>
     <string name="setting_wear_note_show_cover">Kansikuva</string>
     <string name="aod_element_artwork">Kansikuva</string>
     <string name="aod_element_clock">Kello</string>

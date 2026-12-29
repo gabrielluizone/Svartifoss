@@ -328,6 +328,86 @@
     <string name="wear_font_alegreya_description">စာပေဆန်သော စရိုက်ရှိသည့် လှုပ်ရှားသက်ဝင်သော calligraphic serif</string>
     <string name="wear_font_assistant">Assistant</string>
     <string name="wear_font_assistant_description">Interface တွင် ဖတ်ရလွယ်ကူမှုကောင်းမွန်သည့် သန့်ရှင်းသော humanist sans</string>
+    <string name="wear_font_doto">Doto</string>
+    <string name="wear_font_doto_description">ဟောင်းနွမ်းသော မျက်နှာပြင်ကဲ့သို့ အစက်မက်ထရစ် စာလုံးများ</string>
+    <string name="wear_font_pixelify_sans">Pixelify Sans</string>
+    <string name="wear_font_pixelify_sans_description">ရီထရိုဂိမ်း အငွေ့အသက်ပါသည့် ထူထဲသော ပစ်ဇယ် စာလုံးများ</string>
+    <string name="wear_font_chakra_petch">Chakra Petch</string>
+    <string name="wear_font_chakra_petch_description">ထောင့်များ ဖြတ်ထားသည့် ထောင့်ချွန် တက်ခ်နို sans</string>
+    <string name="wear_font_tektur">Tektur</string>
+    <string name="wear_font_tektur_description">အနားသွားထက်သော သိပ္ပံစိတ်ကူးယဉ် display ဖောင့်</string>
+    <string name="wear_font_michroma">Michroma</string>
+    <string name="wear_font_michroma_description">အာကာသခေတ်မှ ကျယ်ပြန့်၍ လေးထောင့်ကျသော စာလုံးများ</string>
+    <string name="wear_font_audiowide">Audiowide</string>
+    <string name="wear_font_audiowide_description">hi-fi အငွေ့အသက်ပါသည့် ကျယ်ပြန့်၍ ဝိုင်းသော စာလုံးများ</string>
+    <string name="wear_font_share_tech_mono">Share Tech Mono</string>
+    <string name="wear_font_share_tech_mono_description">ကျစ်လျစ်သော နည်းပညာဆိုင်ရာ monospace</string>
+    <string name="wear_font_vt323">VT323</string>
+    <string name="wear_font_vt323_description">ဟောင်းနွမ်းသော terminal ၏ တောက်ပသော စာလုံးများ</string>
+    <string name="wear_font_major_mono_display">Major Mono Display</string>
+    <string name="wear_font_major_mono_display_description">စာလုံးကြီးနှင့် စာလုံးသေး ရောနှောသည့် ဂျီသြမေတြီ monospace</string>
+    <string name="wear_font_bungee">Bungee</string>
+    <string name="wear_font_bungee_description">စကားလုံးတိုများအတွက် အားကောင်းသော ဆိုင်းဘုတ် စာလုံးများ</string>
+    <string name="wear_font_monoton">Monoton</string>
+    <string name="wear_font_monoton_description">နီယွန်ပြွန်များကဲ့သို့ မျဉ်းများစွာပါသည့် အနားသတ်များ</string>
+    <string name="wear_font_jetbrains_mono">JetBrains Mono</string>
+    <string name="wear_font_jetbrains_mono_description">မြင့်သော စာလုံးများပါသည့် ပြတ်သားသော coding monospace</string>
+    <string name="wear_font_martian_mono">Martian Mono</string>
+    <string name="wear_font_martian_mono_description">ခေတ်မီအထိအတွေ့ပါသည့် ကျယ်ပြန့်၍ လေဝင်လေထွက်ကောင်းသော monospace</string>
+    <string name="wear_font_dm_mono">DM Mono</string>
+    <string name="wear_font_dm_mono_description">နူးညံ့၍ ဖော်ရွေသော monospace</string>
+    <string name="wear_font_geist_mono">Geist Mono</string>
+    <string name="wear_font_geist_mono_description">ဆွစ်ဇာလန်ပုံစံ သန့်ရှင်းသော monospace</string>
+    <string name="wear_font_azeret_mono">Azeret Mono</string>
+    <string name="wear_font_azeret_mono_description">စက်ပိုင်းဆိုင်ရာ စည်းချက်ပါသည့် တိကျသော monospace</string>
+    <string name="wear_font_geist">Geist</string>
+    <string name="wear_font_geist_description">interface များအတွက် ဆွစ်ဇာလန်ပုံစံ ကြားနေ sans</string>
+    <string name="wear_font_onest">Onest</string>
+    <string name="wear_font_onest_description">မည်သည့်အရွယ်တွင်မဆို ဖတ်ရလွယ်သော ပွင့်လင်းဖော်ရွေသည့် sans</string>
+    <string name="wear_font_hanken_grotesk">Hanken Grotesk</string>
+    <string name="wear_font_hanken_grotesk_description">ပေါ့ပါးသော အထိအတွေ့ပါသည့် ရိုးရှင်းသော grotesque</string>
+    <string name="wear_font_schibsted_grotesk">Schibsted Grotesk</string>
+    <string name="wear_font_schibsted_grotesk_description">သတင်းခန်းမှ ယုံကြည်မှုရှိသော grotesque</string>
+    <string name="wear_font_albert_sans">Albert Sans</string>
+    <string name="wear_font_albert_sans_description">စကင်ဒီနေးဗီးယား အငွေ့အသက်ပါသည့် ဂျီသြမေတြီ sans</string>
+    <string name="wear_font_archivo">Archivo</string>
+    <string name="wear_font_archivo_description">ခေါင်းစဉ်များအတွက် ပြုလုပ်ထားသည့် ခိုင်ခံ့သော grotesque</string>
+    <string name="wear_font_epilogue">Epilogue</string>
+    <string name="wear_font_epilogue_description">ကိုယ်ပိုင်စရိုက်ပါသည့် အားကောင်းသော အယ်ဒီတာ sans</string>
+    <string name="wear_font_nunito_sans">Nunito Sans</string>
+    <string name="wear_font_nunito_sans_description">ကြာရှည်ဖတ်ရန် မျှတ၍ နူးညံ့သော sans</string>
+    <string name="wear_font_comfortaa">Comfortaa</string>
+    <string name="wear_font_comfortaa_description">နူးညံ့သော ခံစားမှုပါသည့် ဝိုင်း၍ လေဝင်လေထွက်ကောင်းသော စာလုံးများ</string>
+    <string name="wear_font_fredoka">Fredoka</string>
+    <string name="wear_font_fredoka_description">ကစားချင်စိတ် ပြည့်နေသည့် ဖောင်းဖောင်း ဝိုင်းဝိုင်း စာလုံးများ</string>
+    <string name="wear_font_big_shoulders">Big Shoulders</string>
+    <string name="wear_font_big_shoulders_description">မြို့ကြီးအငွေ့အသက်ပါသည့် မြင့်၍ ကျဉ်းသော စာလုံးများ</string>
+    <string name="wear_font_antonio">Antonio</string>
+    <string name="wear_font_antonio_description">ကျစ်လျစ်သော စာကြောင်းများအတွက် ကျဉ်း၍ မြင့်သော sans</string>
+    <string name="wear_font_fjalla_one">Fjalla One</string>
+    <string name="wear_font_fjalla_one_description">ခေါင်းစဉ်များအတွက် အားကောင်းသော ကျဉ်း sans</string>
+    <string name="wear_font_eb_garamond">EB Garamond</string>
+    <string name="wear_font_eb_garamond_description">ခေတ်ဟောင်းပုံစံ ဂန္ထဝင် စာအုပ် serif</string>
+    <string name="wear_font_newsreader">Newsreader</string>
+    <string name="wear_font_newsreader_description">သတင်းဖတ်ရန် ပြုလုပ်ထားသည့် ခန့်ညားသော serif</string>
+    <string name="wear_font_young_serif">Young Serif</string>
+    <string name="wear_font_young_serif_description">နူးညံ့သော အကွေးများပါသည့် နွေးထွေး၍ ထူထဲသော serif</string>
+    <string name="wear_font_instrument_serif">Instrument Serif</string>
+    <string name="wear_font_instrument_serif_description">ထင်ရှားသော စာကြောင်းများအတွက် ပါး၍ ခန့်ညားသော serif</string>
+    <string name="wear_font_bodoni_moda">Bodoni Moda</string>
+    <string name="wear_font_bodoni_moda_description">ဖက်ရှင်မဂ္ဂဇင်းကဲ့သို့ ဆန့်ကျင်ဘက်အရောင် မြင့်သော serif</string>
+    <string name="wear_font_cinzel">Cinzel</string>
+    <string name="wear_font_cinzel_description">ကျောက်တွင် ထွင်းထားသကဲ့သို့ ရောမ စာလုံးကြီးများ</string>
+    <string name="wear_font_literata">Literata</string>
+    <string name="wear_font_literata_description">မျက်နှာပြင်များအတွက် ဒီဇိုင်းထုတ်ထားသည့် တည်ငြိမ်သော စာအုပ် serif</string>
+    <string name="wear_font_gloock">Gloock</string>
+    <string name="wear_font_gloock_description">ဆန့်ကျင်ဘက်အရောင် မြင့်သော ထူထဲ၍ ချွန်ထက်သည့် serif</string>
+    <string name="wear_font_pacifico">Pacifico</string>
+    <string name="wear_font_pacifico_description">ရေလှိုင်းစီး အငွေ့အသက်ပါသည့် ပေါ့ပါးသော စုတ်တံ လက်ရေး</string>
+    <string name="wear_font_great_vibes">Great Vibes</string>
+    <string name="wear_font_great_vibes_description">စီးဆင်းသော တရားဝင် လက်ရေးလှ</string>
+    <string name="wear_font_shadows_into_light">Shadows Into Light</string>
+    <string name="wear_font_shadows_into_light_description">ပေါ့ပါး၍ သပ်ရပ်သော လက်ရေး</string>
     <string name="setting_wear_note_show_cover">အဖုံးအနုပညာ</string>
     <string name="aod_element_artwork">အနုပညာပုံ</string>
     <string name="aod_element_clock">နာရီ</string>
@@ -1608,6 +1688,46 @@
         <item>@string/wear_font_kumbh_sans</item>
         <item>@string/wear_font_alegreya</item>
         <item>@string/wear_font_assistant</item>
+        <item>@string/wear_font_doto</item>
+        <item>@string/wear_font_pixelify_sans</item>
+        <item>@string/wear_font_chakra_petch</item>
+        <item>@string/wear_font_tektur</item>
+        <item>@string/wear_font_michroma</item>
+        <item>@string/wear_font_audiowide</item>
+        <item>@string/wear_font_share_tech_mono</item>
+        <item>@string/wear_font_vt323</item>
+        <item>@string/wear_font_major_mono_display</item>
+        <item>@string/wear_font_bungee</item>
+        <item>@string/wear_font_monoton</item>
+        <item>@string/wear_font_jetbrains_mono</item>
+        <item>@string/wear_font_martian_mono</item>
+        <item>@string/wear_font_dm_mono</item>
+        <item>@string/wear_font_geist_mono</item>
+        <item>@string/wear_font_azeret_mono</item>
+        <item>@string/wear_font_geist</item>
+        <item>@string/wear_font_onest</item>
+        <item>@string/wear_font_hanken_grotesk</item>
+        <item>@string/wear_font_schibsted_grotesk</item>
+        <item>@string/wear_font_albert_sans</item>
+        <item>@string/wear_font_archivo</item>
+        <item>@string/wear_font_epilogue</item>
+        <item>@string/wear_font_nunito_sans</item>
+        <item>@string/wear_font_comfortaa</item>
+        <item>@string/wear_font_fredoka</item>
+        <item>@string/wear_font_big_shoulders</item>
+        <item>@string/wear_font_antonio</item>
+        <item>@string/wear_font_fjalla_one</item>
+        <item>@string/wear_font_eb_garamond</item>
+        <item>@string/wear_font_newsreader</item>
+        <item>@string/wear_font_young_serif</item>
+        <item>@string/wear_font_instrument_serif</item>
+        <item>@string/wear_font_bodoni_moda</item>
+        <item>@string/wear_font_cinzel</item>
+        <item>@string/wear_font_literata</item>
+        <item>@string/wear_font_gloock</item>
+        <item>@string/wear_font_pacifico</item>
+        <item>@string/wear_font_great_vibes</item>
+        <item>@string/wear_font_shadows_into_light</item>
         <item>@string/wear_font_roboto_thin</item>
         <item>@string/wear_font_roboto_light</item>
         <item>@string/wear_font_roboto_medium</item>
@@ -1752,6 +1872,46 @@
         <item>@string/wear_font_kumbh_sans_description</item>
         <item>@string/wear_font_alegreya_description</item>
         <item>@string/wear_font_assistant_description</item>
+        <item>@string/wear_font_doto_description</item>
+        <item>@string/wear_font_pixelify_sans_description</item>
+        <item>@string/wear_font_chakra_petch_description</item>
+        <item>@string/wear_font_tektur_description</item>
+        <item>@string/wear_font_michroma_description</item>
+        <item>@string/wear_font_audiowide_description</item>
+        <item>@string/wear_font_share_tech_mono_description</item>
+        <item>@string/wear_font_vt323_description</item>
+        <item>@string/wear_font_major_mono_display_description</item>
+        <item>@string/wear_font_bungee_description</item>
+        <item>@string/wear_font_monoton_description</item>
+        <item>@string/wear_font_jetbrains_mono_description</item>
+        <item>@string/wear_font_martian_mono_description</item>
+        <item>@string/wear_font_dm_mono_description</item>
+        <item>@string/wear_font_geist_mono_description</item>
+        <item>@string/wear_font_azeret_mono_description</item>
+        <item>@string/wear_font_geist_description</item>
+        <item>@string/wear_font_onest_description</item>
+        <item>@string/wear_font_hanken_grotesk_description</item>
+        <item>@string/wear_font_schibsted_grotesk_description</item>
+        <item>@string/wear_font_albert_sans_description</item>
+        <item>@string/wear_font_archivo_description</item>
+        <item>@string/wear_font_epilogue_description</item>
+        <item>@string/wear_font_nunito_sans_description</item>
+        <item>@string/wear_font_comfortaa_description</item>
+        <item>@string/wear_font_fredoka_description</item>
+        <item>@string/wear_font_big_shoulders_description</item>
+        <item>@string/wear_font_antonio_description</item>
+        <item>@string/wear_font_fjalla_one_description</item>
+        <item>@string/wear_font_eb_garamond_description</item>
+        <item>@string/wear_font_newsreader_description</item>
+        <item>@string/wear_font_young_serif_description</item>
+        <item>@string/wear_font_instrument_serif_description</item>
+        <item>@string/wear_font_bodoni_moda_description</item>
+        <item>@string/wear_font_cinzel_description</item>
+        <item>@string/wear_font_literata_description</item>
+        <item>@string/wear_font_gloock_description</item>
+        <item>@string/wear_font_pacifico_description</item>
+        <item>@string/wear_font_great_vibes_description</item>
+        <item>@string/wear_font_shadows_into_light_description</item>
         <item>@string/wear_font_roboto_thin_description</item>
         <item>@string/wear_font_roboto_light_description</item>
         <item>@string/wear_font_roboto_medium_description</item>

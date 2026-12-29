@@ -328,6 +328,86 @@
     <string name="wear_font_alegreya_description">Calligraphic serif ـێکی زیندوو بە کارەکتەری ئەدەبی</string>
     <string name="wear_font_assistant">Assistant</string>
     <string name="wear_font_assistant_description">Humanist sans ـێکی پاک بە خوێندنەوەی زۆر باش بۆ interface</string>
+    <string name="wear_font_doto">Doto</string>
+    <string name="wear_font_doto_description">پیتی ماتریکسی خاڵ، وەک شاشەیەکی کۆن</string>
+    <string name="wear_font_pixelify_sans">Pixelify Sans</string>
+    <string name="wear_font_pixelify_sans_description">پیتی پیکسڵی ئەستوور بە هەستی یاری ڕێترۆ</string>
+    <string name="wear_font_chakra_petch">Chakra Petch</string>
+    <string name="wear_font_chakra_petch_description">Sans ـێکی تەکنۆی گۆشەدار بە گۆشەی بڕاو</string>
+    <string name="wear_font_tektur">Tektur</string>
+    <string name="wear_font_tektur_description">فۆنتێکی پیشاندانی زانستی-خەیاڵی بە لێواری تیژ</string>
+    <string name="wear_font_michroma">Michroma</string>
+    <string name="wear_font_michroma_description">پیتی پان و چوارگۆشە لە سەردەمی بۆشایی ئاسمانەوە</string>
+    <string name="wear_font_audiowide">Audiowide</string>
+    <string name="wear_font_audiowide_description">پیتی پان و خڕ بە هەستی hi-fi</string>
+    <string name="wear_font_share_tech_mono">Share Tech Mono</string>
+    <string name="wear_font_share_tech_mono_description">Monospace ـێکی تەکنیکیی چڕ</string>
+    <string name="wear_font_vt323">VT323</string>
+    <string name="wear_font_vt323_description">پیتە درەوشاوەکانی تێرمیناڵێکی کۆن</string>
+    <string name="wear_font_major_mono_display">Major Mono Display</string>
+    <string name="wear_font_major_mono_display_description">Monospace ـێکی ئەندازەیی کە پیتی گەورە و بچووک تێکەڵ دەکات</string>
+    <string name="wear_font_bungee">Bungee</string>
+    <string name="wear_font_bungee_description">پیتی تابلۆی بەهێز بۆ وشەی کورت</string>
+    <string name="wear_font_monoton">Monoton</string>
+    <string name="wear_font_monoton_description">هێڵی دەوری فرەهێڵی وەک بۆڕی نیۆن</string>
+    <string name="wear_font_jetbrains_mono">JetBrains Mono</string>
+    <string name="wear_font_jetbrains_mono_description">Monospace ـێکی ڕوونی پرۆگرامسازی بە پیتی بەرز</string>
+    <string name="wear_font_martian_mono">Martian Mono</string>
+    <string name="wear_font_martian_mono_description">Monospace ـێکی پان و کراوە بە دەستکارییەکی مۆدێرن</string>
+    <string name="wear_font_dm_mono">DM Mono</string>
+    <string name="wear_font_dm_mono_description">Monospace ـێکی نەرم و دۆستانە</string>
+    <string name="wear_font_geist_mono">Geist Mono</string>
+    <string name="wear_font_geist_mono_description">Monospace ـێکی پاک بە شێوازی سویسری</string>
+    <string name="wear_font_azeret_mono">Azeret Mono</string>
+    <string name="wear_font_azeret_mono_description">Monospace ـێکی ورد بە ڕیتمێکی میکانیکی</string>
+    <string name="wear_font_geist">Geist</string>
+    <string name="wear_font_geist_description">Sans ـێکی بێلایەن بە شێوازی سویسری بۆ ڕووکارەکان</string>
+    <string name="wear_font_onest">Onest</string>
+    <string name="wear_font_onest_description">Sans ـێکی کراوە و دۆستانە کە لە هەموو قەبارەیەک دەخوێنرێتەوە</string>
+    <string name="wear_font_hanken_grotesk">Hanken Grotesk</string>
+    <string name="wear_font_hanken_grotesk_description">Grotesque ـێکی سادە بە هەستێکی سووک</string>
+    <string name="wear_font_schibsted_grotesk">Schibsted Grotesk</string>
+    <string name="wear_font_schibsted_grotesk_description">Grotesque ـێکی بەمتمانە لە ژووری هەواڵەوە</string>
+    <string name="wear_font_albert_sans">Albert Sans</string>
+    <string name="wear_font_albert_sans_description">Sans ـێکی ئەندازەیی بە هەستی سکەندیناڤی</string>
+    <string name="wear_font_archivo">Archivo</string>
+    <string name="wear_font_archivo_description">Grotesque ـێکی پتەو بۆ سەردێڕەکان</string>
+    <string name="wear_font_epilogue">Epilogue</string>
+    <string name="wear_font_epilogue_description">Sans ـێکی سەرنووسەریی بەهێز و خاوەن کەسایەتی</string>
+    <string name="wear_font_nunito_sans">Nunito Sans</string>
+    <string name="wear_font_nunito_sans_description">Sans ـێکی هاوسەنگ و نەرم بۆ خوێندنەوەی درێژ</string>
+    <string name="wear_font_comfortaa">Comfortaa</string>
+    <string name="wear_font_comfortaa_description">پیتی خڕ و کراوە بە هەستێکی نەرم</string>
+    <string name="wear_font_fredoka">Fredoka</string>
+    <string name="wear_font_fredoka_description">پیتی قەڵەو و خڕ پڕ لە یاریکردن</string>
+    <string name="wear_font_big_shoulders">Big Shoulders</string>
+    <string name="wear_font_big_shoulders_description">پیتی بەرز و تەسک بە هەستی شاری گەورە</string>
+    <string name="wear_font_antonio">Antonio</string>
+    <string name="wear_font_antonio_description">Sans ـێکی تەسک و بەرز بۆ دێڕی چڕ</string>
+    <string name="wear_font_fjalla_one">Fjalla One</string>
+    <string name="wear_font_fjalla_one_description">Sans ـێکی تەسکی بەهێز بۆ سەردێڕ</string>
+    <string name="wear_font_eb_garamond">EB Garamond</string>
+    <string name="wear_font_eb_garamond_description">Serif ـێکی کلاسیکیی کتێب بە شێوازی کۆن</string>
+    <string name="wear_font_newsreader">Newsreader</string>
+    <string name="wear_font_newsreader_description">Serif ـێکی ناسک بۆ خوێندنەوەی هەواڵ</string>
+    <string name="wear_font_young_serif">Young Serif</string>
+    <string name="wear_font_young_serif_description">Serif ـێکی گەرم و ئەستوور بە چەمانەوەی نەرم</string>
+    <string name="wear_font_instrument_serif">Instrument Serif</string>
+    <string name="wear_font_instrument_serif_description">Serif ـێکی باریک و جوان بۆ دێڕی پیشاندان</string>
+    <string name="wear_font_bodoni_moda">Bodoni Moda</string>
+    <string name="wear_font_bodoni_moda_description">Serif ـێکی دژبەری بەرز وەک گۆڤاری مۆدە</string>
+    <string name="wear_font_cinzel">Cinzel</string>
+    <string name="wear_font_cinzel_description">پیتی گەورەی ڕۆمانی، وەک لە بەرد هەڵکەندرابن</string>
+    <string name="wear_font_literata">Literata</string>
+    <string name="wear_font_literata_description">Serif ـێکی ئارامی کتێب کە بۆ شاشە دیزاین کراوە</string>
+    <string name="wear_font_gloock">Gloock</string>
+    <string name="wear_font_gloock_description">Serif ـێکی ئەستوور و تیژ بە دژبەریی بەرز</string>
+    <string name="wear_font_pacifico">Pacifico</string>
+    <string name="wear_font_pacifico_description">نووسینی فڵچەیی ئاسوودە بە هەستی سێرف</string>
+    <string name="wear_font_great_vibes">Great Vibes</string>
+    <string name="wear_font_great_vibes_description">خۆشنووسیی فەرمیی ڕەوان</string>
+    <string name="wear_font_shadows_into_light">Shadows Into Light</string>
+    <string name="wear_font_shadows_into_light_description">دەستنووسێکی سووک و ڕێکوپێک</string>
     <string name="setting_wear_note_show_cover">وێنەی بەرگ</string>
     <string name="aod_element_artwork">وێنەی هونەری</string>
     <string name="aod_element_clock">کاتژمێر</string>
@@ -1608,6 +1688,46 @@
         <item>@string/wear_font_kumbh_sans</item>
         <item>@string/wear_font_alegreya</item>
         <item>@string/wear_font_assistant</item>
+        <item>@string/wear_font_doto</item>
+        <item>@string/wear_font_pixelify_sans</item>
+        <item>@string/wear_font_chakra_petch</item>
+        <item>@string/wear_font_tektur</item>
+        <item>@string/wear_font_michroma</item>
+        <item>@string/wear_font_audiowide</item>
+        <item>@string/wear_font_share_tech_mono</item>
+        <item>@string/wear_font_vt323</item>
+        <item>@string/wear_font_major_mono_display</item>
+        <item>@string/wear_font_bungee</item>
+        <item>@string/wear_font_monoton</item>
+        <item>@string/wear_font_jetbrains_mono</item>
+        <item>@string/wear_font_martian_mono</item>
+        <item>@string/wear_font_dm_mono</item>
+        <item>@string/wear_font_geist_mono</item>
+        <item>@string/wear_font_azeret_mono</item>
+        <item>@string/wear_font_geist</item>
+        <item>@string/wear_font_onest</item>
+        <item>@string/wear_font_hanken_grotesk</item>
+        <item>@string/wear_font_schibsted_grotesk</item>
+        <item>@string/wear_font_albert_sans</item>
+        <item>@string/wear_font_archivo</item>
+        <item>@string/wear_font_epilogue</item>
+        <item>@string/wear_font_nunito_sans</item>
+        <item>@string/wear_font_comfortaa</item>
+        <item>@string/wear_font_fredoka</item>
+        <item>@string/wear_font_big_shoulders</item>
+        <item>@string/wear_font_antonio</item>
+        <item>@string/wear_font_fjalla_one</item>
+        <item>@string/wear_font_eb_garamond</item>
+        <item>@string/wear_font_newsreader</item>
+        <item>@string/wear_font_young_serif</item>
+        <item>@string/wear_font_instrument_serif</item>
+        <item>@string/wear_font_bodoni_moda</item>
+        <item>@string/wear_font_cinzel</item>
+        <item>@string/wear_font_literata</item>
+        <item>@string/wear_font_gloock</item>
+        <item>@string/wear_font_pacifico</item>
+        <item>@string/wear_font_great_vibes</item>
+        <item>@string/wear_font_shadows_into_light</item>
         <item>@string/wear_font_roboto_thin</item>
         <item>@string/wear_font_roboto_light</item>
         <item>@string/wear_font_roboto_medium</item>
@@ -1752,6 +1872,46 @@
         <item>@string/wear_font_kumbh_sans_description</item>
         <item>@string/wear_font_alegreya_description</item>
         <item>@string/wear_font_assistant_description</item>
+        <item>@string/wear_font_doto_description</item>
+        <item>@string/wear_font_pixelify_sans_description</item>
+        <item>@string/wear_font_chakra_petch_description</item>
+        <item>@string/wear_font_tektur_description</item>
+        <item>@string/wear_font_michroma_description</item>
+        <item>@string/wear_font_audiowide_description</item>
+        <item>@string/wear_font_share_tech_mono_description</item>
+        <item>@string/wear_font_vt323_description</item>
+        <item>@string/wear_font_major_mono_display_description</item>
+        <item>@string/wear_font_bungee_description</item>
+        <item>@string/wear_font_monoton_description</item>
+        <item>@string/wear_font_jetbrains_mono_description</item>
+        <item>@string/wear_font_martian_mono_description</item>
+        <item>@string/wear_font_dm_mono_description</item>
+        <item>@string/wear_font_geist_mono_description</item>
+        <item>@string/wear_font_azeret_mono_description</item>
+        <item>@string/wear_font_geist_description</item>
+        <item>@string/wear_font_onest_description</item>
+        <item>@string/wear_font_hanken_grotesk_description</item>
+        <item>@string/wear_font_schibsted_grotesk_description</item>
+        <item>@string/wear_font_albert_sans_description</item>
+        <item>@string/wear_font_archivo_description</item>
+        <item>@string/wear_font_epilogue_description</item>
+        <item>@string/wear_font_nunito_sans_description</item>
+        <item>@string/wear_font_comfortaa_description</item>
+        <item>@string/wear_font_fredoka_description</item>
+        <item>@string/wear_font_big_shoulders_description</item>
+        <item>@string/wear_font_antonio_description</item>
+        <item>@string/wear_font_fjalla_one_description</item>
+        <item>@string/wear_font_eb_garamond_description</item>
+        <item>@string/wear_font_newsreader_description</item>
+        <item>@string/wear_font_young_serif_description</item>
+        <item>@string/wear_font_instrument_serif_description</item>
+        <item>@string/wear_font_bodoni_moda_description</item>
+        <item>@string/wear_font_cinzel_description</item>
+        <item>@string/wear_font_literata_description</item>
+        <item>@string/wear_font_gloock_description</item>
+        <item>@string/wear_font_pacifico_description</item>
+        <item>@string/wear_font_great_vibes_description</item>
+        <item>@string/wear_font_shadows_into_light_description</item>
         <item>@string/wear_font_roboto_thin_description</item>
         <item>@string/wear_font_roboto_light_description</item>
         <item>@string/wear_font_roboto_medium_description</item>

@@ -1958,6 +1958,46 @@
 
 
         <item>@string/wear_font_assistant</item>
+        <item>@string/wear_font_doto</item>
+        <item>@string/wear_font_pixelify_sans</item>
+        <item>@string/wear_font_chakra_petch</item>
+        <item>@string/wear_font_tektur</item>
+        <item>@string/wear_font_michroma</item>
+        <item>@string/wear_font_audiowide</item>
+        <item>@string/wear_font_share_tech_mono</item>
+        <item>@string/wear_font_vt323</item>
+        <item>@string/wear_font_major_mono_display</item>
+        <item>@string/wear_font_bungee</item>
+        <item>@string/wear_font_monoton</item>
+        <item>@string/wear_font_jetbrains_mono</item>
+        <item>@string/wear_font_martian_mono</item>
+        <item>@string/wear_font_dm_mono</item>
+        <item>@string/wear_font_geist_mono</item>
+        <item>@string/wear_font_azeret_mono</item>
+        <item>@string/wear_font_geist</item>
+        <item>@string/wear_font_onest</item>
+        <item>@string/wear_font_hanken_grotesk</item>
+        <item>@string/wear_font_schibsted_grotesk</item>
+        <item>@string/wear_font_albert_sans</item>
+        <item>@string/wear_font_archivo</item>
+        <item>@string/wear_font_epilogue</item>
+        <item>@string/wear_font_nunito_sans</item>
+        <item>@string/wear_font_comfortaa</item>
+        <item>@string/wear_font_fredoka</item>
+        <item>@string/wear_font_big_shoulders</item>
+        <item>@string/wear_font_antonio</item>
+        <item>@string/wear_font_fjalla_one</item>
+        <item>@string/wear_font_eb_garamond</item>
+        <item>@string/wear_font_newsreader</item>
+        <item>@string/wear_font_young_serif</item>
+        <item>@string/wear_font_instrument_serif</item>
+        <item>@string/wear_font_bodoni_moda</item>
+        <item>@string/wear_font_cinzel</item>
+        <item>@string/wear_font_literata</item>
+        <item>@string/wear_font_gloock</item>
+        <item>@string/wear_font_pacifico</item>
+        <item>@string/wear_font_great_vibes</item>
+        <item>@string/wear_font_shadows_into_light</item>
         <item>@string/wear_font_roboto_thin</item>
         <item>@string/wear_font_roboto_light</item>
         <item>@string/wear_font_roboto_medium</item>
@@ -2104,6 +2144,46 @@
 
 
         <item>@string/wear_font_assistant_description</item>
+        <item>@string/wear_font_doto_description</item>
+        <item>@string/wear_font_pixelify_sans_description</item>
+        <item>@string/wear_font_chakra_petch_description</item>
+        <item>@string/wear_font_tektur_description</item>
+        <item>@string/wear_font_michroma_description</item>
+        <item>@string/wear_font_audiowide_description</item>
+        <item>@string/wear_font_share_tech_mono_description</item>
+        <item>@string/wear_font_vt323_description</item>
+        <item>@string/wear_font_major_mono_display_description</item>
+        <item>@string/wear_font_bungee_description</item>
+        <item>@string/wear_font_monoton_description</item>
+        <item>@string/wear_font_jetbrains_mono_description</item>
+        <item>@string/wear_font_martian_mono_description</item>
+        <item>@string/wear_font_dm_mono_description</item>
+        <item>@string/wear_font_geist_mono_description</item>
+        <item>@string/wear_font_azeret_mono_description</item>
+        <item>@string/wear_font_geist_description</item>
+        <item>@string/wear_font_onest_description</item>
+        <item>@string/wear_font_hanken_grotesk_description</item>
+        <item>@string/wear_font_schibsted_grotesk_description</item>
+        <item>@string/wear_font_albert_sans_description</item>
+        <item>@string/wear_font_archivo_description</item>
+        <item>@string/wear_font_epilogue_description</item>
+        <item>@string/wear_font_nunito_sans_description</item>
+        <item>@string/wear_font_comfortaa_description</item>
+        <item>@string/wear_font_fredoka_description</item>
+        <item>@string/wear_font_big_shoulders_description</item>
+        <item>@string/wear_font_antonio_description</item>
+        <item>@string/wear_font_fjalla_one_description</item>
+        <item>@string/wear_font_eb_garamond_description</item>
+        <item>@string/wear_font_newsreader_description</item>
+        <item>@string/wear_font_young_serif_description</item>
+        <item>@string/wear_font_instrument_serif_description</item>
+        <item>@string/wear_font_bodoni_moda_description</item>
+        <item>@string/wear_font_cinzel_description</item>
+        <item>@string/wear_font_literata_description</item>
+        <item>@string/wear_font_gloock_description</item>
+        <item>@string/wear_font_pacifico_description</item>
+        <item>@string/wear_font_great_vibes_description</item>
+        <item>@string/wear_font_shadows_into_light_description</item>
         <item>@string/wear_font_roboto_thin_description</item>
         <item>@string/wear_font_roboto_light_description</item>
         <item>@string/wear_font_roboto_medium_description</item>
@@ -2782,6 +2862,86 @@
     <string name="wear_font_alegreya_description">یک serif خوشنویسانه و پرجنب‌وجوش با شخصیت ادبی</string>
     <string name="wear_font_assistant">Assistant</string>
     <string name="wear_font_assistant_description">یک sans انسان‌گرا و تمیز با خوانایی عالی برای رابط کاربری</string>
+    <string name="wear_font_doto">Doto</string>
+    <string name="wear_font_doto_description">حروف ماتریس نقطه‌ای، مثل یک نمایشگر قدیمی</string>
+    <string name="wear_font_pixelify_sans">Pixelify Sans</string>
+    <string name="wear_font_pixelify_sans_description">حروف پیکسلی پُر با حال‌وهوای بازی‌های قدیمی</string>
+    <string name="wear_font_chakra_petch">Chakra Petch</string>
+    <string name="wear_font_chakra_petch_description">یک sans تکنو زاویه‌دار با گوشه‌های بریده</string>
+    <string name="wear_font_tektur">Tektur</string>
+    <string name="wear_font_tektur_description">یک فونت نمایشی علمی‌تخیلی با لبه‌های تیز</string>
+    <string name="wear_font_michroma">Michroma</string>
+    <string name="wear_font_michroma_description">حروف پهن و چهارگوش از عصر فضا</string>
+    <string name="wear_font_audiowide">Audiowide</string>
+    <string name="wear_font_audiowide_description">حروف پهن و گرد با حال‌وهوای های‌فای</string>
+    <string name="wear_font_share_tech_mono">Share Tech Mono</string>
+    <string name="wear_font_share_tech_mono_description">یک monospace فنی و جمع‌وجور</string>
+    <string name="wear_font_vt323">VT323</string>
+    <string name="wear_font_vt323_description">حروف درخشان یک ترمینال قدیمی</string>
+    <string name="wear_font_major_mono_display">Major Mono Display</string>
+    <string name="wear_font_major_mono_display_description">یک monospace هندسی که حروف بزرگ و کوچک را می‌آمیزد</string>
+    <string name="wear_font_bungee">Bungee</string>
+    <string name="wear_font_bungee_description">حروف تابلویی پرقدرت برای واژه‌های کوتاه</string>
+    <string name="wear_font_monoton">Monoton</string>
+    <string name="wear_font_monoton_description">خطوط دورگیر چندخطی مثل لوله‌های نئون</string>
+    <string name="wear_font_jetbrains_mono">JetBrains Mono</string>
+    <string name="wear_font_jetbrains_mono_description">یک monospace واضح برنامه‌نویسی با حروف بلند</string>
+    <string name="wear_font_martian_mono">Martian Mono</string>
+    <string name="wear_font_martian_mono_description">یک monospace پهن و دلباز با حسی مدرن</string>
+    <string name="wear_font_dm_mono">DM Mono</string>
+    <string name="wear_font_dm_mono_description">یک monospace نرم و دوستانه</string>
+    <string name="wear_font_geist_mono">Geist Mono</string>
+    <string name="wear_font_geist_mono_description">یک monospace تمیز به سبک سوئیسی</string>
+    <string name="wear_font_azeret_mono">Azeret Mono</string>
+    <string name="wear_font_azeret_mono_description">یک monospace دقیق با ریتمی مکانیکی</string>
+    <string name="wear_font_geist">Geist</string>
+    <string name="wear_font_geist_description">یک sans خنثی به سبک سوئیسی برای رابط‌ها</string>
+    <string name="wear_font_onest">Onest</string>
+    <string name="wear_font_onest_description">یک sans باز و دوستانه که در هر اندازه خوانده می‌شود</string>
+    <string name="wear_font_hanken_grotesk">Hanken Grotesk</string>
+    <string name="wear_font_hanken_grotesk_description">یک grotesque ساده با حسی سبک</string>
+    <string name="wear_font_schibsted_grotesk">Schibsted Grotesk</string>
+    <string name="wear_font_schibsted_grotesk_description">یک grotesque مطمئن از اتاق خبر</string>
+    <string name="wear_font_albert_sans">Albert Sans</string>
+    <string name="wear_font_albert_sans_description">یک sans هندسی با حال‌وهوای اسکاندیناوی</string>
+    <string name="wear_font_archivo">Archivo</string>
+    <string name="wear_font_archivo_description">یک grotesque محکم ساخته‌شده برای تیترها</string>
+    <string name="wear_font_epilogue">Epilogue</string>
+    <string name="wear_font_epilogue_description">یک sans سردبیری پرقدرت و باشخصیت</string>
+    <string name="wear_font_nunito_sans">Nunito Sans</string>
+    <string name="wear_font_nunito_sans_description">یک sans متعادل و نرم برای خواندن طولانی</string>
+    <string name="wear_font_comfortaa">Comfortaa</string>
+    <string name="wear_font_comfortaa_description">حروف گرد و دلباز با حسی لطیف</string>
+    <string name="wear_font_fredoka">Fredoka</string>
+    <string name="wear_font_fredoka_description">حروف تپل و گرد پر از بازیگوشی</string>
+    <string name="wear_font_big_shoulders">Big Shoulders</string>
+    <string name="wear_font_big_shoulders_description">حروف بلند و باریک با حال‌وهوای شهر بزرگ</string>
+    <string name="wear_font_antonio">Antonio</string>
+    <string name="wear_font_antonio_description">یک sans باریک و بلند برای سطرهای فشرده</string>
+    <string name="wear_font_fjalla_one">Fjalla One</string>
+    <string name="wear_font_fjalla_one_description">یک sans باریک و کوبنده برای تیترها</string>
+    <string name="wear_font_eb_garamond">EB Garamond</string>
+    <string name="wear_font_eb_garamond_description">یک serif کلاسیک کتاب به سبک قدیم</string>
+    <string name="wear_font_newsreader">Newsreader</string>
+    <string name="wear_font_newsreader_description">یک serif برازنده برای خواندن اخبار</string>
+    <string name="wear_font_young_serif">Young Serif</string>
+    <string name="wear_font_young_serif_description">یک serif گرم و ضخیم با منحنی‌های نرم</string>
+    <string name="wear_font_instrument_serif">Instrument Serif</string>
+    <string name="wear_font_instrument_serif_description">یک serif باریک و ظریف برای سطرهای نمایشی</string>
+    <string name="wear_font_bodoni_moda">Bodoni Moda</string>
+    <string name="wear_font_bodoni_moda_description">یک serif پرکنتراست مجله‌های مد</string>
+    <string name="wear_font_cinzel">Cinzel</string>
+    <string name="wear_font_cinzel_description">حروف بزرگ رومی، گویی بر سنگ حک شده‌اند</string>
+    <string name="wear_font_literata">Literata</string>
+    <string name="wear_font_literata_description">یک serif آرام کتاب که برای صفحه‌نمایش طراحی شده</string>
+    <string name="wear_font_gloock">Gloock</string>
+    <string name="wear_font_gloock_description">یک serif ضخیم و تیز با کنتراست بالا</string>
+    <string name="wear_font_pacifico">Pacifico</string>
+    <string name="wear_font_pacifico_description">خط قلم‌مویی سبک با حال‌وهوای موج‌سواری</string>
+    <string name="wear_font_great_vibes">Great Vibes</string>
+    <string name="wear_font_great_vibes_description">خوشنویسی رسمی و روان</string>
+    <string name="wear_font_shadows_into_light">Shadows Into Light</string>
+    <string name="wear_font_shadows_into_light_description">دست‌خطی سبک و مرتب</string>
     <string name="setting_wear_note_show_cover">جلد آلبوم</string>
     <string name="aod_element_artwork">اثر هنری</string>
     <string name="aod_element_clock">ساعت</string>

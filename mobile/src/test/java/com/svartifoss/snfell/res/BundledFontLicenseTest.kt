@@ -65,7 +65,47 @@ class BundledFontLicenseTest {
             "hind_madurai",
             "kumbh_sans",
             "alegreya",
-            "assistant")
+            "assistant",
+            "doto",
+            "pixelify_sans",
+            "chakra_petch",
+            "tektur",
+            "michroma",
+            "audiowide",
+            "share_tech_mono",
+            "vt323",
+            "major_mono_display",
+            "bungee",
+            "monoton",
+            "jetbrains_mono",
+            "martian_mono",
+            "dm_mono",
+            "geist_mono",
+            "azeret_mono",
+            "geist",
+            "onest",
+            "hanken_grotesk",
+            "schibsted_grotesk",
+            "albert_sans",
+            "archivo",
+            "epilogue",
+            "nunito_sans",
+            "comfortaa",
+            "fredoka",
+            "big_shoulders",
+            "antonio",
+            "fjalla_one",
+            "eb_garamond",
+            "newsreader",
+            "young_serif",
+            "instrument_serif",
+            "bodoni_moda",
+            "cinzel",
+            "literata",
+            "gloock",
+            "pacifico",
+            "great_vibes",
+            "shadows_into_light")
 
     @Test
     fun `every added font has matching APK copies and an OFL notice`() {
@@ -111,6 +151,9 @@ class BundledFontLicenseTest {
         word.replaceFirstChar(Char::uppercaseChar)
     }.replace("Ibm", "IBM")
             .replace("Dm ", "DM ")
+            .replace("Eb ", "EB ")
+            .replace("Jetbrains", "JetBrains")
+            .replace("Vt323", "VT323")
 
     private fun resolve(relative: String): File = listOf(
             File(relative),

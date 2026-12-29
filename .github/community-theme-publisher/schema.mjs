@@ -87,6 +87,8 @@ function valueMinimumAppVersions() {
             aodColorMode: Object.freeze(["grey", "warm_white", "cool_white", "gold", "amber", "rose", "mint", "sky", "lavender"]),
             albumAccentSource: Object.freeze(["dominant", "colorful"]),
             listRowSize: Object.freeze(["snug", "roomy"]),
+            font: Object.freeze(["doto", "pixelify_sans", "chakra_petch", "tektur", "michroma", "audiowide", "share_tech_mono", "vt323", "major_mono_display", "bungee", "monoton", "jetbrains_mono", "martian_mono", "dm_mono", "geist_mono", "azeret_mono", "geist", "onest", "hanken_grotesk", "schibsted_grotesk", "albert_sans", "archivo", "epilogue", "nunito_sans", "comfortaa", "fredoka", "big_shoulders", "antonio", "fjalla_one", "eb_garamond", "newsreader", "young_serif", "instrument_serif", "bodoni_moda", "cinzel", "literata", "gloock", "pacifico", "great_vibes", "shadows_into_light"]),
+            fontWithFollow: Object.freeze(["doto", "pixelify_sans", "chakra_petch", "tektur", "michroma", "audiowide", "share_tech_mono", "vt323", "major_mono_display", "bungee", "monoton", "jetbrains_mono", "martian_mono", "dm_mono", "geist_mono", "azeret_mono", "geist", "onest", "hanken_grotesk", "schibsted_grotesk", "albert_sans", "archivo", "epilogue", "nunito_sans", "comfortaa", "fredoka", "big_shoulders", "antonio", "fjalla_one", "eb_garamond", "newsreader", "young_serif", "instrument_serif", "bodoni_moda", "cinzel", "literata", "gloock", "pacifico", "great_vibes", "shadows_into_light"]),
         }),
     });
 }

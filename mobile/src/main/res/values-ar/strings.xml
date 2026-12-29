@@ -1553,6 +1553,46 @@ Svartifoss — أعمدة بازلت سوداء
 
 
         <item>@string/wear_font_assistant</item>
+        <item>@string/wear_font_doto</item>
+        <item>@string/wear_font_pixelify_sans</item>
+        <item>@string/wear_font_chakra_petch</item>
+        <item>@string/wear_font_tektur</item>
+        <item>@string/wear_font_michroma</item>
+        <item>@string/wear_font_audiowide</item>
+        <item>@string/wear_font_share_tech_mono</item>
+        <item>@string/wear_font_vt323</item>
+        <item>@string/wear_font_major_mono_display</item>
+        <item>@string/wear_font_bungee</item>
+        <item>@string/wear_font_monoton</item>
+        <item>@string/wear_font_jetbrains_mono</item>
+        <item>@string/wear_font_martian_mono</item>
+        <item>@string/wear_font_dm_mono</item>
+        <item>@string/wear_font_geist_mono</item>
+        <item>@string/wear_font_azeret_mono</item>
+        <item>@string/wear_font_geist</item>
+        <item>@string/wear_font_onest</item>
+        <item>@string/wear_font_hanken_grotesk</item>
+        <item>@string/wear_font_schibsted_grotesk</item>
+        <item>@string/wear_font_albert_sans</item>
+        <item>@string/wear_font_archivo</item>
+        <item>@string/wear_font_epilogue</item>
+        <item>@string/wear_font_nunito_sans</item>
+        <item>@string/wear_font_comfortaa</item>
+        <item>@string/wear_font_fredoka</item>
+        <item>@string/wear_font_big_shoulders</item>
+        <item>@string/wear_font_antonio</item>
+        <item>@string/wear_font_fjalla_one</item>
+        <item>@string/wear_font_eb_garamond</item>
+        <item>@string/wear_font_newsreader</item>
+        <item>@string/wear_font_young_serif</item>
+        <item>@string/wear_font_instrument_serif</item>
+        <item>@string/wear_font_bodoni_moda</item>
+        <item>@string/wear_font_cinzel</item>
+        <item>@string/wear_font_literata</item>
+        <item>@string/wear_font_gloock</item>
+        <item>@string/wear_font_pacifico</item>
+        <item>@string/wear_font_great_vibes</item>
+        <item>@string/wear_font_shadows_into_light</item>
         <item>@string/wear_font_roboto_thin</item>
         <item>@string/wear_font_roboto_light</item>
         <item>@string/wear_font_roboto_medium</item>
@@ -1699,6 +1739,46 @@ Svartifoss — أعمدة بازلت سوداء
 
 
         <item>@string/wear_font_assistant_description</item>
+        <item>@string/wear_font_doto_description</item>
+        <item>@string/wear_font_pixelify_sans_description</item>
+        <item>@string/wear_font_chakra_petch_description</item>
+        <item>@string/wear_font_tektur_description</item>
+        <item>@string/wear_font_michroma_description</item>
+        <item>@string/wear_font_audiowide_description</item>
+        <item>@string/wear_font_share_tech_mono_description</item>
+        <item>@string/wear_font_vt323_description</item>
+        <item>@string/wear_font_major_mono_display_description</item>
+        <item>@string/wear_font_bungee_description</item>
+        <item>@string/wear_font_monoton_description</item>
+        <item>@string/wear_font_jetbrains_mono_description</item>
+        <item>@string/wear_font_martian_mono_description</item>
+        <item>@string/wear_font_dm_mono_description</item>
+        <item>@string/wear_font_geist_mono_description</item>
+        <item>@string/wear_font_azeret_mono_description</item>
+        <item>@string/wear_font_geist_description</item>
+        <item>@string/wear_font_onest_description</item>
+        <item>@string/wear_font_hanken_grotesk_description</item>
+        <item>@string/wear_font_schibsted_grotesk_description</item>
+        <item>@string/wear_font_albert_sans_description</item>
+        <item>@string/wear_font_archivo_description</item>
+        <item>@string/wear_font_epilogue_description</item>
+        <item>@string/wear_font_nunito_sans_description</item>
+        <item>@string/wear_font_comfortaa_description</item>
+        <item>@string/wear_font_fredoka_description</item>
+        <item>@string/wear_font_big_shoulders_description</item>
+        <item>@string/wear_font_antonio_description</item>
+        <item>@string/wear_font_fjalla_one_description</item>
+        <item>@string/wear_font_eb_garamond_description</item>
+        <item>@string/wear_font_newsreader_description</item>
+        <item>@string/wear_font_young_serif_description</item>
+        <item>@string/wear_font_instrument_serif_description</item>
+        <item>@string/wear_font_bodoni_moda_description</item>
+        <item>@string/wear_font_cinzel_description</item>
+        <item>@string/wear_font_literata_description</item>
+        <item>@string/wear_font_gloock_description</item>
+        <item>@string/wear_font_pacifico_description</item>
+        <item>@string/wear_font_great_vibes_description</item>
+        <item>@string/wear_font_shadows_into_light_description</item>
         <item>@string/wear_font_roboto_thin_description</item>
         <item>@string/wear_font_roboto_light_description</item>
         <item>@string/wear_font_roboto_medium_description</item>
@@ -2838,6 +2918,86 @@ Svartifoss — أعمدة بازلت سوداء
     <string name="wear_font_alegreya_description">خط serif خطّي نابض بالحياة بطابع أدبي</string>
     <string name="wear_font_assistant">Assistant</string>
     <string name="wear_font_assistant_description">خط sans إنساني نظيف بوضوح ممتاز للواجهات</string>
+    <string name="wear_font_doto">Doto</string>
+    <string name="wear_font_doto_description">حروف بمصفوفة نقطية، كشاشة قديمة</string>
+    <string name="wear_font_pixelify_sans">Pixelify Sans</string>
+    <string name="wear_font_pixelify_sans_description">حروف بكسل ممتلئة بروح ألعاب الفيديو القديمة</string>
+    <string name="wear_font_chakra_petch">Chakra Petch</string>
+    <string name="wear_font_chakra_petch_description">خط sans تقني زاوي بزوايا مقصوصة</string>
+    <string name="wear_font_tektur">Tektur</string>
+    <string name="wear_font_tektur_description">خط عرض بطابع الخيال العلمي وحواف حادة</string>
+    <string name="wear_font_michroma">Michroma</string>
+    <string name="wear_font_michroma_description">حروف عريضة مربعة من عصر الفضاء</string>
+    <string name="wear_font_audiowide">Audiowide</string>
+    <string name="wear_font_audiowide_description">حروف عريضة مستديرة بروح أجهزة الصوت</string>
+    <string name="wear_font_share_tech_mono">Share Tech Mono</string>
+    <string name="wear_font_share_tech_mono_description">خط monospace تقني ومدمج</string>
+    <string name="wear_font_vt323">VT323</string>
+    <string name="wear_font_vt323_description">الحروف المتوهجة لطرفية قديمة</string>
+    <string name="wear_font_major_mono_display">Major Mono Display</string>
+    <string name="wear_font_major_mono_display_description">خط monospace هندسي يمزج الأحرف الكبيرة والصغيرة</string>
+    <string name="wear_font_bungee">Bungee</string>
+    <string name="wear_font_bungee_description">حروف لافتات قوية للكلمات القصيرة</string>
+    <string name="wear_font_monoton">Monoton</string>
+    <string name="wear_font_monoton_description">خطوط محيطية متعددة كأنابيب النيون</string>
+    <string name="wear_font_jetbrains_mono">JetBrains Mono</string>
+    <string name="wear_font_jetbrains_mono_description">خط monospace واضح للبرمجة بحروف طويلة</string>
+    <string name="wear_font_martian_mono">Martian Mono</string>
+    <string name="wear_font_martian_mono_description">خط monospace عريض ورحب بلمسة عصرية</string>
+    <string name="wear_font_dm_mono">DM Mono</string>
+    <string name="wear_font_dm_mono_description">خط monospace ناعم وودود</string>
+    <string name="wear_font_geist_mono">Geist Mono</string>
+    <string name="wear_font_geist_mono_description">خط monospace نظيف بالطراز السويسري</string>
+    <string name="wear_font_azeret_mono">Azeret Mono</string>
+    <string name="wear_font_azeret_mono_description">خط monospace دقيق بإيقاع ميكانيكي</string>
+    <string name="wear_font_geist">Geist</string>
+    <string name="wear_font_geist_description">خط sans محايد بالطراز السويسري للواجهات</string>
+    <string name="wear_font_onest">Onest</string>
+    <string name="wear_font_onest_description">خط sans منفتح وودود يُقرأ بأي حجم</string>
+    <string name="wear_font_hanken_grotesk">Hanken Grotesk</string>
+    <string name="wear_font_hanken_grotesk_description">خط grotesque بسيط بلمسة خفيفة</string>
+    <string name="wear_font_schibsted_grotesk">Schibsted Grotesk</string>
+    <string name="wear_font_schibsted_grotesk_description">خط grotesque واثق من غرفة الأخبار</string>
+    <string name="wear_font_albert_sans">Albert Sans</string>
+    <string name="wear_font_albert_sans_description">خط sans هندسي بروح إسكندنافية</string>
+    <string name="wear_font_archivo">Archivo</string>
+    <string name="wear_font_archivo_description">خط grotesque متين مصنوع للعناوين</string>
+    <string name="wear_font_epilogue">Epilogue</string>
+    <string name="wear_font_epilogue_description">خط sans تحريري قوي ذو شخصية</string>
+    <string name="wear_font_nunito_sans">Nunito Sans</string>
+    <string name="wear_font_nunito_sans_description">خط sans متوازن وناعم للقراءة الطويلة</string>
+    <string name="wear_font_comfortaa">Comfortaa</string>
+    <string name="wear_font_comfortaa_description">حروف مستديرة رحبة بإحساس رقيق</string>
+    <string name="wear_font_fredoka">Fredoka</string>
+    <string name="wear_font_fredoka_description">حروف ممتلئة مستديرة مليئة بالمرح</string>
+    <string name="wear_font_big_shoulders">Big Shoulders</string>
+    <string name="wear_font_big_shoulders_description">حروف طويلة ضيقة بروح المدينة الكبيرة</string>
+    <string name="wear_font_antonio">Antonio</string>
+    <string name="wear_font_antonio_description">خط sans ضيق وطويل للأسطر المتراصة</string>
+    <string name="wear_font_fjalla_one">Fjalla One</string>
+    <string name="wear_font_fjalla_one_description">خط sans ضيق وقوي للعناوين</string>
+    <string name="wear_font_eb_garamond">EB Garamond</string>
+    <string name="wear_font_eb_garamond_description">خط serif كلاسيكي للكتب بالطراز القديم</string>
+    <string name="wear_font_newsreader">Newsreader</string>
+    <string name="wear_font_newsreader_description">خط serif أنيق مصنوع لقراءة الأخبار</string>
+    <string name="wear_font_young_serif">Young Serif</string>
+    <string name="wear_font_young_serif_description">خط serif دافئ وثقيل بمنحنيات ناعمة</string>
+    <string name="wear_font_instrument_serif">Instrument Serif</string>
+    <string name="wear_font_instrument_serif_description">خط serif نحيف وأنيق لأسطر العرض</string>
+    <string name="wear_font_bodoni_moda">Bodoni Moda</string>
+    <string name="wear_font_bodoni_moda_description">خط serif عالي التباين كمجلات الأزياء</string>
+    <string name="wear_font_cinzel">Cinzel</string>
+    <string name="wear_font_cinzel_description">أحرف رومانية كبيرة، كأنها منحوتة في الحجر</string>
+    <string name="wear_font_literata">Literata</string>
+    <string name="wear_font_literata_description">خط serif هادئ للكتب صُمم للشاشات</string>
+    <string name="wear_font_gloock">Gloock</string>
+    <string name="wear_font_gloock_description">خط serif عريض وحاد بتباين عالٍ</string>
+    <string name="wear_font_pacifico">Pacifico</string>
+    <string name="wear_font_pacifico_description">خط فرشاة مرح بروح ركوب الأمواج</string>
+    <string name="wear_font_great_vibes">Great Vibes</string>
+    <string name="wear_font_great_vibes_description">خط زخرفي رسمي منساب</string>
+    <string name="wear_font_shadows_into_light">Shadows Into Light</string>
+    <string name="wear_font_shadows_into_light_description">خط يدوي خفيف ومرتب</string>
     <string name="setting_wear_note_show_cover">غلاف الألبوم</string>
     <string name="aod_element_artwork">العمل الفني</string>
     <string name="aod_element_clock">الساعة</string>

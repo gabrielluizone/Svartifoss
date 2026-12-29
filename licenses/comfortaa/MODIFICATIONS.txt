@@ -1,0 +1,44 @@
+Modifications to comfortaa_regular.ttf
+======================================
+
+The SIL Open Font License permits modification and does not require this notice,
+but it is recorded for the same reason `special-elite/MODIFICATIONS.txt` in this
+repository is: a binary font file carries no diff, so without a written record a
+future re-download of the upstream release would silently undo the fix.
+
+The bundled copy of this font (mobile/src/main/res/font/comfortaa_regular.ttf; the
+watch is sent this same file by the phone) has been modified from the upstream
+release at https://github.com/google/fonts/tree/main/ofl/comfortaa. Only the vertical
+metrics were changed; no glyph outline, character mapping, name table or Reserved
+Font Name was touched.
+
+  hhea.ascent            881  ->   1040
+  hhea.descent          -234  ->   -258
+  hhea.lineGap             0  ->      0   (unchanged)
+  OS/2.sTypoAscender     881  ->   1040
+  OS/2.sTypoDescender   -234  ->   -258
+  OS/2.sTypoLineGap        0  ->      0   (unchanged)
+  OS/2.usWinAscent      1285  ->   1285   (unchanged)
+  OS/2.usWinDescent      332  ->    332   (unchanged)
+
+Why
+---
+
+Every renderer centres a line of text by its line box. Upstream, this font's box
+centre sat 0.067 em below the middle of its own flat capital letters (E, F, H, I,
+L), so text in this face read as sitting high in a centred pill or chip. The
+correction moves the baseline so that the box centres on those letters.
+
+The box grows, as it does for the few fonts named in BundledFontMetricsTest's
+GROWN_BOX_FONTS: upstream's descent already sat on the bottom of its own lowercase
+descenders (g, j, p, q, y), so sliding the baseline up to centre the capitals would
+have clipped those everyday letters. The total goes from 1115 to 1298 units in this
+font's 1000-unit em, the smallest growth that centres the capitals and still clears
+those descenders by 0.02 em.
+
+usWinAscent/usWinDescent were left as they were, or widened only as far as the new
+ascent and descent, so no weight of the variable font is clipped on platforms that read
+them.
+
+Pinned by BundledFontMetricsTest, so a re-download from upstream fails the build
+rather than silently reverting the fix.

@@ -1,0 +1,41 @@
+Modifications to antonio_regular.ttf
+====================================
+
+The SIL Open Font License permits modification and does not require this notice,
+but it is recorded for the same reason `special-elite/MODIFICATIONS.txt` in this
+repository is: a binary font file carries no diff, so without a written record a
+future re-download of the upstream release would silently undo the fix.
+
+The bundled copy of this font (mobile/src/main/res/font/antonio_regular.ttf; the
+watch is sent this same file by the phone) has been modified from the upstream
+release at https://github.com/google/fonts/tree/main/ofl/antonio. Only the vertical
+metrics were changed; no glyph outline, character mapping, name table or Reserved
+Font Name was touched.
+
+  hhea.ascent           2365  ->   2205
+  hhea.descent          -285  ->   -445
+  hhea.lineGap             0  ->      0   (unchanged)
+  OS/2.sTypoAscender    2365  ->   2205
+  OS/2.sTypoDescender   -285  ->   -445
+  OS/2.sTypoLineGap        0  ->      0   (unchanged)
+  OS/2.usWinAscent      2365  ->   2365   (unchanged)
+  OS/2.usWinDescent      689  ->    689   (unchanged)
+
+Why
+---
+
+Every renderer centres a line of text by its line box. Upstream, this font's box
+centre sat 0.078 em above the middle of its own flat capital letters (E, F, H, I,
+L), so text in this face read as sitting low in a centred pill or chip. The
+correction moves the baseline so that the box centres on those letters.
+
+ascent + |descent| is unchanged (2650 units in this font's 2048-unit em), so line
+height, spacing, wrapping and every reserved height are the same as upstream;
+only where the ink sits inside that box moves.
+
+usWinAscent/usWinDescent were left as they were, or widened only as far as the new
+ascent and descent, so no weight of the variable font is clipped on platforms that read
+them.
+
+Pinned by BundledFontMetricsTest, so a re-download from upstream fails the build
+rather than silently reverting the fix.

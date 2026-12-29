@@ -6,7 +6,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Test
 
 /**
- * Fifty-six bundled fonts carry corrected vertical metrics, and must keep carrying them.
+ * Sixty-two bundled fonts carry corrected vertical metrics, and must keep carrying them.
  *
  * Every renderer centres a line of text by its line box - Compose measures ascent..descent, a
  * `TextView` sized `wrap_content` is that box, and the phone preview's Canvas sites all place a
@@ -30,7 +30,7 @@ import org.junit.Test
  * Hence this.
  *
  * **Three bundled fonts were measured and deliberately left untouched**, because the same
- * mechanical correction that helps the fifty-seven above would have made one of these worse or
+ * mechanical correction that helps the sixty-two above would have made one of these worse or
  * introduced a new defect rather than fixing one:
  * - `lobster_regular.ttf` - its digits already centre within 0.003 em; the earlier alarm on this
  *   font came from averaging its *capital letters*, and Lobster's capital L carries a decorative
@@ -56,7 +56,7 @@ class BundledFontMetricsTest {
     /**
      * name -> (ascent, descent), both in the font's own units.
      *
-     * For every font except the two named in [GROWN_BOX_FONTS], ascent - descent is exactly the
+     * For every font except those named in [GROWN_BOX_FONTS], ascent - descent is exactly the
      * font's own upstream total - line height, spacing, wrapping and every reserved height are
      * therefore unchanged, and only the baseline's position within the box moves. See
      * [upstreamTotals] for what "unchanged" means for each font, since several already carried
@@ -118,7 +118,13 @@ class BundledFontMetricsTest {
             "league_spartan_regular.ttf" to (1800 to -480),
             "libre_baskerville_regular.ttf" to (1050 to -280),
             "questrial_regular.ttf" to (888 to -226),
-            "domine_regular.ttf" to (950 to -230))
+            "domine_regular.ttf" to (950 to -230),
+            "antonio_regular.ttf" to (2205 to -445),
+            "literata_regular.ttf" to (1092 to -393),
+            "michroma_regular.ttf" to (2224 to -688),
+            "comfortaa_regular.ttf" to (1040 to -258),
+            "epilogue_regular.ttf" to (1968 to -494),
+            "newsreader_regular.ttf" to (1906 to -570))
 
     /**
      * The corrections that could not preserve their font's original box height - see each one's
@@ -132,7 +138,8 @@ class BundledFontMetricsTest {
     private val GROWN_BOX_FONTS = setOf(
             "oxanium_regular.ttf", "yanone_kaffeesatz_regular.ttf", "league_spartan_regular.ttf",
             "libre_baskerville_regular.ttf", "questrial_regular.ttf",
-            "domine_regular.ttf")
+            "domine_regular.ttf", "comfortaa_regular.ttf", "epilogue_regular.ttf",
+            "newsreader_regular.ttf")
 
     /**
      * Bundled fonts this project has never had a `licenses/<name>/` entry for at all - a gap that
@@ -170,7 +177,7 @@ class BundledFontMetricsTest {
     }
 
     /**
-     * Every correction preserves its own font's original line-box height *except* the two in
+     * Every correction preserves its own font's original line-box height *except* those in
      * [GROWN_BOX_FONTS], which grow by exactly the documented amount and no more. This does not
      * assert one shared total - several of these faces already carried more than one em of
      * headroom upstream, for their own ascenders/descenders, and that headroom is inherited rather
@@ -234,7 +241,13 @@ class BundledFontMetricsTest {
                 "league_spartan_regular.ttf" to 1840,
                 "libre_baskerville_regular.ttf" to 1240,
                 "questrial_regular.ttf" to 1030,
-                "domine_regular.ttf" to 1140)
+                "domine_regular.ttf" to 1140,
+                "antonio_regular.ttf" to 2650,
+                "literata_regular.ttf" to 1485,
+                "michroma_regular.ttf" to 2912,
+                "comfortaa_regular.ttf" to 1115,
+                "epilogue_regular.ttf" to 2050,
+                "newsreader_regular.ttf" to 2000)
         // The exact new total for each grown-box font, so a future edit cannot creep the growth
         // past what its MODIFICATIONS.txt actually documents.
         val grownTotals = mapOf(
@@ -243,7 +256,10 @@ class BundledFontMetricsTest {
                 "league_spartan_regular.ttf" to 2280,
                 "libre_baskerville_regular.ttf" to 1330,
                 "questrial_regular.ttf" to 1114,
-                "domine_regular.ttf" to 1180)
+                "domine_regular.ttf" to 1180,
+                "comfortaa_regular.ttf" to 1298,
+                "epilogue_regular.ttf" to 2462,
+                "newsreader_regular.ttf" to 2476)
         corrected.forEach { (name, expected) ->
             val (ascent, descent) = expected
             val expectedTotal = if (name in GROWN_BOX_FONTS) {

@@ -1,0 +1,40 @@
+Modifications to michroma_regular.ttf
+=====================================
+
+The SIL Open Font License permits modification and does not require this notice,
+but it is recorded for the same reason `special-elite/MODIFICATIONS.txt` in this
+repository is: a binary font file carries no diff, so without a written record a
+future re-download of the upstream release would silently undo the fix.
+
+The bundled copy of this font (mobile/src/main/res/font/michroma_regular.ttf; the
+watch is sent this same file by the phone) has been modified from the upstream
+release at https://github.com/google/fonts/tree/main/ofl/michroma. Only the vertical
+metrics were changed; no glyph outline, character mapping, name table or Reserved
+Font Name was touched.
+
+  hhea.ascent           2368  ->   2224
+  hhea.descent          -544  ->   -688
+  hhea.lineGap             0  ->      0   (unchanged)
+  OS/2.sTypoAscender    2368  ->   2224
+  OS/2.sTypoDescender   -544  ->   -688
+  OS/2.sTypoLineGap        0  ->      0   (unchanged)
+  OS/2.usWinAscent      3040  ->   3040   (unchanged)
+  OS/2.usWinDescent      576  ->    688
+
+Why
+---
+
+Every renderer centres a line of text by its line box. Upstream, this font's box
+centre sat 0.070 em above the middle of its own flat capital letters (E, F, H, I,
+L), so text in this face read as sitting low in a centred pill or chip. The
+correction moves the baseline so that the box centres on those letters.
+
+ascent + |descent| is unchanged (2912 units in this font's 2048-unit em), so line
+height, spacing, wrapping and every reserved height are the same as upstream;
+only where the ink sits inside that box moves.
+
+usWinAscent/usWinDescent were left as they were, or widened only as far as the new
+ascent and descent, so no letter is clipped on platforms that read them.
+
+Pinned by BundledFontMetricsTest, so a re-download from upstream fails the build
+rather than silently reverting the fix.
