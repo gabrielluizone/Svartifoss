@@ -155,5 +155,17 @@
         <item>Штит</item>
         <item>@string/wear_cover_shape_cookie</item>
         <item>@string/wear_cover_shape_moon</item>
+        <item>Меки углови</item>
+        <item>Заобљеније</item>
+        <item>Јастук</item>
+        <item>Огледални лист</item>
+        <item>Кап (горе десно)</item>
+        <item>Кап (доле десно)</item>
+        <item>Кап (доле лево)</item>
+        <item>Метак (лево)</item>
+        <item>Метак (десно)</item>
+        <item>Картица</item>
+        <item>Барјак</item>
+        <item>Огледални каменчић</item>
     </string-array>
 </resources>

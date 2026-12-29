@@ -55,7 +55,10 @@ class AppearanceOptionCatalogTest {
             listOf("wear_carousel_card_shape", "wear_note_cover_shape", "wear_chat_cover_shape",
                     "wear_metadata_cover_shape", "wear_queue_cover_shape").map { key ->
                 Catalog(key, "wear_cover_shape_extra_entries", "wear_cover_shape_extra_values",
-                        "coverShape", listOf("leaf", "drop", "arch", "pebble", "shield", "cookie", "moon"))
+                        "coverShape", listOf("leaf", "drop", "arch", "pebble", "shield", "cookie", "moon",
+                                "soft", "rounder", "cushion", "leaf_mirrored", "drop_top_right",
+                                "drop_bottom_right", "drop_bottom_left", "bullet", "bullet_right",
+                                "tab", "banner", "pebble_mirrored"))
             }
 
     @Test

@@ -155,5 +155,17 @@
         <item>Schild</item>
         <item>@string/wear_cover_shape_cookie</item>
         <item>@string/wear_cover_shape_moon</item>
+        <item>Weiche Ecken</item>
+        <item>Runder</item>
+        <item>Kissen</item>
+        <item>Gespiegeltes Blatt</item>
+        <item>Tropfen (oben rechts)</item>
+        <item>Tropfen (unten rechts)</item>
+        <item>Tropfen (unten links)</item>
+        <item>Geschoss (links)</item>
+        <item>Geschoss (rechts)</item>
+        <item>Reiter</item>
+        <item>Banner</item>
+        <item>Gespiegelter Kiesel</item>
     </string-array>
 </resources>

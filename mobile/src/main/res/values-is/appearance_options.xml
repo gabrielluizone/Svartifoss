@@ -155,5 +155,17 @@
         <item>Skjöldur</item>
         <item>@string/wear_cover_shape_cookie</item>
         <item>@string/wear_cover_shape_moon</item>
+        <item>Mjúk horn</item>
+        <item>Hringlaga</item>
+        <item>Púði</item>
+        <item>Spegluð lauf</item>
+        <item>Dropi (efst til hægri)</item>
+        <item>Dropi (neðst til hægri)</item>
+        <item>Dropi (neðst til vinstri)</item>
+        <item>Kúla (vinstri)</item>
+        <item>Kúla (hægri)</item>
+        <item>Flipi</item>
+        <item>Borði</item>
+        <item>Speglaður steinn</item>
     </string-array>
 </resources>

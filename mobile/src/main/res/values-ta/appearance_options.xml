@@ -155,5 +155,17 @@
         <item>கேடயம்</item>
         <item>@string/wear_cover_shape_cookie</item>
         <item>@string/wear_cover_shape_moon</item>
+        <item>மென்மையான மூலைகள்</item>
+        <item>அதிக வட்டம்</item>
+        <item>மெத்தை</item>
+        <item>கண்ணாடி இலை</item>
+        <item>துளி (மேல் வலது)</item>
+        <item>துளி (கீழ் வலது)</item>
+        <item>துளி (கீழ் இடது)</item>
+        <item>குண்டு (இடது)</item>
+        <item>குண்டு (வலது)</item>
+        <item>தாவல்</item>
+        <item>பதாகை</item>
+        <item>கண்ணாடி கூழாங்கல்</item>
     </string-array>
 </resources>

@@ -155,5 +155,17 @@
         <item>盾牌</item>
         <item>@string/wear_cover_shape_cookie</item>
         <item>@string/wear_cover_shape_moon</item>
+        <item>柔角</item>
+        <item>更圆</item>
+        <item>靠垫</item>
+        <item>镜像叶形</item>
+        <item>水滴（右上）</item>
+        <item>水滴（右下）</item>
+        <item>水滴（左下）</item>
+        <item>子弹（左）</item>
+        <item>子弹（右）</item>
+        <item>标签页</item>
+        <item>横幅</item>
+        <item>镜像卵石</item>
     </string-array>
 </resources>

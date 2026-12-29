@@ -155,5 +155,17 @@
         <item>शील्ड</item>
         <item>@string/wear_cover_shape_cookie</item>
         <item>@string/wear_cover_shape_moon</item>
+        <item>नरम कोने</item>
+        <item>अधिक गोल</item>
+        <item>गद्दी</item>
+        <item>उलटी पत्ती</item>
+        <item>बूँद (ऊपर दाएँ)</item>
+        <item>बूँद (नीचे दाएँ)</item>
+        <item>बूँद (नीचे बाएँ)</item>
+        <item>गोली (बाएँ)</item>
+        <item>गोली (दाएँ)</item>
+        <item>टैब</item>
+        <item>बैनर</item>
+        <item>उलटा कंकड़</item>
     </string-array>
 </resources>

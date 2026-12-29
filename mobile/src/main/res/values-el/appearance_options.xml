@@ -155,5 +155,17 @@
         <item>Ασπίδα</item>
         <item>@string/wear_cover_shape_cookie</item>
         <item>@string/wear_cover_shape_moon</item>
+        <item>Μαλακές γωνίες</item>
+        <item>Πιο στρογγυλό</item>
+        <item>Μαξιλάρι</item>
+        <item>Καθρεφτισμένο φύλλο</item>
+        <item>Σταγόνα (πάνω δεξιά)</item>
+        <item>Σταγόνα (κάτω δεξιά)</item>
+        <item>Σταγόνα (κάτω αριστερά)</item>
+        <item>Σφαίρα (αριστερά)</item>
+        <item>Σφαίρα (δεξιά)</item>
+        <item>Καρτέλα</item>
+        <item>Πανό</item>
+        <item>Καθρεφτισμένο βότσαλο</item>
     </string-array>
 </resources>

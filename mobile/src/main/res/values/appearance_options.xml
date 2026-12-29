@@ -307,6 +307,18 @@
         <item>Shield</item>
         <item>@string/wear_cover_shape_cookie</item>
         <item>@string/wear_cover_shape_moon</item>
+        <item>Soft corners</item>
+        <item>Rounder</item>
+        <item>Cushion</item>
+        <item>Mirrored leaf</item>
+        <item>Drop (top right)</item>
+        <item>Drop (bottom right)</item>
+        <item>Drop (bottom left)</item>
+        <item>Bullet (left)</item>
+        <item>Bullet (right)</item>
+        <item>Tab</item>
+        <item>Banner</item>
+        <item>Mirrored pebble</item>
     </string-array>
     <string-array name="wear_cover_shape_extra_values" translatable="false">
         <item>leaf</item>
@@ -316,5 +328,17 @@
         <item>shield</item>
         <item>cookie</item>
         <item>moon</item>
+        <item>soft</item>
+        <item>rounder</item>
+        <item>cushion</item>
+        <item>leaf_mirrored</item>
+        <item>drop_top_right</item>
+        <item>drop_bottom_right</item>
+        <item>drop_bottom_left</item>
+        <item>bullet</item>
+        <item>bullet_right</item>
+        <item>tab</item>
+        <item>banner</item>
+        <item>pebble_mirrored</item>
     </string-array>
 </resources>

@@ -155,5 +155,17 @@
         <item>실드</item>
         <item>@string/wear_cover_shape_cookie</item>
         <item>@string/wear_cover_shape_moon</item>
+        <item>부드러운 모서리</item>
+        <item>더 둥글게</item>
+        <item>쿠션</item>
+        <item>반전된 잎</item>
+        <item>물방울(오른쪽 위)</item>
+        <item>물방울(오른쪽 아래)</item>
+        <item>물방울(왼쪽 아래)</item>
+        <item>총알(왼쪽)</item>
+        <item>총알(오른쪽)</item>
+        <item>탭</item>
+        <item>배너</item>
+        <item>반전된 조약돌</item>
     </string-array>
 </resources>

@@ -155,5 +155,17 @@
         <item>షీల్డ్</item>
         <item>@string/wear_cover_shape_cookie</item>
         <item>@string/wear_cover_shape_moon</item>
+        <item>మృదువైన మూలలు</item>
+        <item>మరింత గుండ్రంగా</item>
+        <item>దిండు</item>
+        <item>తిరగబడిన ఆకు</item>
+        <item>బిందువు (పై కుడి)</item>
+        <item>బిందువు (కింది కుడి)</item>
+        <item>బిందువు (కింది ఎడమ)</item>
+        <item>బుల్లెట్ (ఎడమ)</item>
+        <item>బుల్లెట్ (కుడి)</item>
+        <item>ట్యాబ్</item>
+        <item>బ్యానర్</item>
+        <item>తిరగబడిన గులకరాయి</item>
     </string-array>
 </resources>

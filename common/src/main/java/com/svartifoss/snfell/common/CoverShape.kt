@@ -80,7 +80,39 @@ enum class CoverShape(
     COOKIE("cookie", 0.5f, 0.5f, 0.5f, 0.5f, isLobed = true),
 
     /** The Lunar layout's moon: a disc that the song lights from dark to full. */
-    MOON("moon", 0.5f, 0.5f, 0.5f, 0.5f, isMoon = true);
+    MOON("moon", 0.5f, 0.5f, 0.5f, 0.5f, isMoon = true),
+
+    /** Barely rounded: a square with its sharpness taken off. */
+    SOFT("soft", 0.04f),
+
+    /** Between Rounded and Squircle. */
+    ROUNDER("rounder", 0.13f),
+
+    /** Big round corners on a square: a cushion, not a circle. */
+    CUSHION("cushion", 0.30f),
+
+    /** The leaf turned the other way. */
+    LEAF_MIRRORED("leaf_mirrored", 0.06f, 0.42f, 0.06f, 0.42f),
+
+    /** The drop with its point in each of the other three corners. */
+    DROP_TOP_RIGHT("drop_top_right", 0.5f, 0.06f, 0.5f, 0.5f),
+    DROP_BOTTOM_RIGHT("drop_bottom_right", 0.5f, 0.5f, 0.06f, 0.5f),
+    DROP_BOTTOM_LEFT("drop_bottom_left", 0.5f, 0.5f, 0.5f, 0.06f),
+
+    /** Fully round on the left, nearly square on the right. */
+    BULLET("bullet", 0.5f, 0.10f, 0.10f, 0.5f),
+
+    /** Fully round on the right, nearly square on the left. */
+    BULLET_RIGHT("bullet_right", 0.10f, 0.5f, 0.5f, 0.10f),
+
+    /** Rounded at the top only, like a folder tab. */
+    TAB("tab", 0.24f, 0.24f, 0.04f, 0.04f),
+
+    /** Rounded at the bottom only. */
+    BANNER("banner", 0.04f, 0.04f, 0.24f, 0.24f),
+
+    /** The pebble turned the other way. */
+    PEBBLE_MIRRORED("pebble_mirrored", 0.24f, 0.42f, 0.14f, 0.36f);
 
     constructor(preferenceValue: String, corner: Float) :
             this(preferenceValue, corner, corner, corner, corner)

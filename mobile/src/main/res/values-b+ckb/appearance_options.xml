@@ -155,5 +155,17 @@
         <item>قەڵغان</item>
         <item>@string/wear_cover_shape_cookie</item>
         <item>@string/wear_cover_shape_moon</item>
+        <item>گۆشەی نەرم</item>
+        <item>خڕتر</item>
+        <item>سەرین</item>
+        <item>گەڵای پێچەوانە</item>
+        <item>دڵۆپ (سەرەوەی ڕاست)</item>
+        <item>دڵۆپ (خوارەوەی ڕاست)</item>
+        <item>دڵۆپ (خوارەوەی چەپ)</item>
+        <item>فیشەک (چەپ)</item>
+        <item>فیشەک (ڕاست)</item>
+        <item>تاب</item>
+        <item>ئاڵا</item>
+        <item>بەردی پێچەوانە</item>
     </string-array>
 </resources>

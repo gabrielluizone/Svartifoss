@@ -155,5 +155,17 @@
         <item>سپر</item>
         <item>@string/wear_cover_shape_cookie</item>
         <item>@string/wear_cover_shape_moon</item>
+        <item>گوشه‌های نرم</item>
+        <item>گردتر</item>
+        <item>بالش</item>
+        <item>برگ قرینه</item>
+        <item>قطره (بالا راست)</item>
+        <item>قطره (پایین راست)</item>
+        <item>قطره (پایین چپ)</item>
+        <item>گلوله (چپ)</item>
+        <item>گلوله (راست)</item>
+        <item>زبانه</item>
+        <item>بنر</item>
+        <item>سنگریزه قرینه</item>
     </string-array>
 </resources>

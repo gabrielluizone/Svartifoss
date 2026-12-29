@@ -155,5 +155,17 @@
         <item>Щит</item>
         <item>@string/wear_cover_shape_cookie</item>
         <item>@string/wear_cover_shape_moon</item>
+        <item>Меки ъгли</item>
+        <item>По-заоблен</item>
+        <item>Възглавница</item>
+        <item>Огледален лист</item>
+        <item>Капка (горе вдясно)</item>
+        <item>Капка (долу вдясно)</item>
+        <item>Капка (долу вляво)</item>
+        <item>Куршум (ляво)</item>
+        <item>Куршум (дясно)</item>
+        <item>Раздел</item>
+        <item>Банер</item>
+        <item>Огледално камъче</item>
     </string-array>
 </resources>

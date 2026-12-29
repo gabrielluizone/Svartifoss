@@ -155,5 +155,17 @@
         <item>Scut</item>
         <item>@string/wear_cover_shape_cookie</item>
         <item>@string/wear_cover_shape_moon</item>
+        <item>Colțuri moi</item>
+        <item>Mai rotunjit</item>
+        <item>Pernă</item>
+        <item>Frunză în oglindă</item>
+        <item>Picătură (dreapta sus)</item>
+        <item>Picătură (dreapta jos)</item>
+        <item>Picătură (stânga jos)</item>
+        <item>Glonț (stânga)</item>
+        <item>Glonț (dreapta)</item>
+        <item>Filă</item>
+        <item>Banner</item>
+        <item>Pietricică în oglindă</item>
     </string-array>
 </resources>

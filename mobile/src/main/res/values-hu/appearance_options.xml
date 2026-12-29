@@ -155,5 +155,17 @@
         <item>Pajzs</item>
         <item>@string/wear_cover_shape_cookie</item>
         <item>@string/wear_cover_shape_moon</item>
+        <item>Lágy sarkok</item>
+        <item>Kerekebb</item>
+        <item>Párna</item>
+        <item>Tükrözött levél</item>
+        <item>Csepp (jobb felső)</item>
+        <item>Csepp (jobb alsó)</item>
+        <item>Csepp (bal alsó)</item>
+        <item>Lövedék (bal)</item>
+        <item>Lövedék (jobb)</item>
+        <item>Fül</item>
+        <item>Szalag</item>
+        <item>Tükrözött kavics</item>
     </string-array>
 </resources>

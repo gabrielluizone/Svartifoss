@@ -155,5 +155,17 @@
         <item>Khiên</item>
         <item>@string/wear_cover_shape_cookie</item>
         <item>@string/wear_cover_shape_moon</item>
+        <item>Góc mềm</item>
+        <item>Tròn hơn</item>
+        <item>Gối</item>
+        <item>Lá đối xứng</item>
+        <item>Giọt (trên phải)</item>
+        <item>Giọt (dưới phải)</item>
+        <item>Giọt (dưới trái)</item>
+        <item>Viên đạn (trái)</item>
+        <item>Viên đạn (phải)</item>
+        <item>Thẻ</item>
+        <item>Băng rôn</item>
+        <item>Sỏi đối xứng</item>
     </string-array>
 </resources>

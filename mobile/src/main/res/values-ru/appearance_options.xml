@@ -155,5 +155,17 @@
         <item>Щит</item>
         <item>@string/wear_cover_shape_cookie</item>
         <item>@string/wear_cover_shape_moon</item>
+        <item>Мягкие углы</item>
+        <item>Круглее</item>
+        <item>Подушка</item>
+        <item>Зеркальный лист</item>
+        <item>Капля (вверху справа)</item>
+        <item>Капля (внизу справа)</item>
+        <item>Капля (внизу слева)</item>
+        <item>Пуля (слева)</item>
+        <item>Пуля (справа)</item>
+        <item>Вкладка</item>
+        <item>Баннер</item>
+        <item>Зеркальная галька</item>
     </string-array>
 </resources>

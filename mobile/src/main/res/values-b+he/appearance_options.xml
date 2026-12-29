@@ -155,5 +155,17 @@
         <item>מגן</item>
         <item>@string/wear_cover_shape_cookie</item>
         <item>@string/wear_cover_shape_moon</item>
+        <item>פינות רכות</item>
+        <item>מעוגל יותר</item>
+        <item>כרית</item>
+        <item>עלה הפוך</item>
+        <item>טיפה (למעלה מימין)</item>
+        <item>טיפה (למטה מימין)</item>
+        <item>טיפה (למטה משמאל)</item>
+        <item>קליע (שמאל)</item>
+        <item>קליע (ימין)</item>
+        <item>לשונית</item>
+        <item>כרזה</item>
+        <item>חלוק הפוך</item>
     </string-array>
 </resources>

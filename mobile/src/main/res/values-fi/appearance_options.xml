@@ -155,5 +155,17 @@
         <item>Kilpi</item>
         <item>@string/wear_cover_shape_cookie</item>
         <item>@string/wear_cover_shape_moon</item>
+        <item>Pehmeät kulmat</item>
+        <item>Pyöreämpi</item>
+        <item>Tyyny</item>
+        <item>Peilattu lehti</item>
+        <item>Pisara (oikea ylä)</item>
+        <item>Pisara (oikea ala)</item>
+        <item>Pisara (vasen ala)</item>
+        <item>Luoti (vasen)</item>
+        <item>Luoti (oikea)</item>
+        <item>Välilehti</item>
+        <item>Viiri</item>
+        <item>Peilattu kivi</item>
     </string-array>
 </resources>

@@ -155,5 +155,17 @@
         <item>ဒိုင်း</item>
         <item>@string/wear_cover_shape_cookie</item>
         <item>@string/wear_cover_shape_moon</item>
+        <item>နူးညံ့သောထောင့်</item>
+        <item>ပိုဝိုင်း</item>
+        <item>ကူရှင်</item>
+        <item>ပြောင်းပြန်အရွက်</item>
+        <item>စက် (ညာအပေါ်)</item>
+        <item>စက် (ညာအောက်)</item>
+        <item>စက် (ဘယ်အောက်)</item>
+        <item>ကျည် (ဘယ်)</item>
+        <item>ကျည် (ညာ)</item>
+        <item>တဘ်</item>
+        <item>နဖူးစည်း</item>
+        <item>ပြောင်းပြန်ကျောက်စရစ်</item>
     </string-array>
 </resources>

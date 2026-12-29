@@ -155,5 +155,17 @@
         <item>Shield</item>
         <item>@string/wear_cover_shape_cookie</item>
         <item>@string/wear_cover_shape_moon</item>
+        <item>Malambot na sulok</item>
+        <item>Mas bilugan</item>
+        <item>Unan</item>
+        <item>Baligtad na dahon</item>
+        <item>Patak (kanang itaas)</item>
+        <item>Patak (kanang ibaba)</item>
+        <item>Patak (kaliwang ibaba)</item>
+        <item>Bala (kaliwa)</item>
+        <item>Bala (kanan)</item>
+        <item>Tab</item>
+        <item>Banner</item>
+        <item>Baligtad na bato</item>
     </string-array>
 </resources>

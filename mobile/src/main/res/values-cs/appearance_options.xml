@@ -155,5 +155,17 @@
         <item>Štít</item>
         <item>@string/wear_cover_shape_cookie</item>
         <item>@string/wear_cover_shape_moon</item>
+        <item>Měkké rohy</item>
+        <item>Kulatější</item>
+        <item>Polštář</item>
+        <item>Zrcadlený list</item>
+        <item>Kapka (vpravo nahoře)</item>
+        <item>Kapka (vpravo dole)</item>
+        <item>Kapka (vlevo dole)</item>
+        <item>Náboj (vlevo)</item>
+        <item>Náboj (vpravo)</item>
+        <item>Záložka</item>
+        <item>Pruh</item>
+        <item>Zrcadlený oblázek</item>
     </string-array>
 </resources>

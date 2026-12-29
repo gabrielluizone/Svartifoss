@@ -155,5 +155,17 @@
         <item>Bouclier</item>
         <item>@string/wear_cover_shape_cookie</item>
         <item>@string/wear_cover_shape_moon</item>
+        <item>Coins doux</item>
+        <item>Plus arrondi</item>
+        <item>Coussin</item>
+        <item>Feuille inversée</item>
+        <item>Goutte (haut droite)</item>
+        <item>Goutte (bas droite)</item>
+        <item>Goutte (bas gauche)</item>
+        <item>Balle (gauche)</item>
+        <item>Balle (droite)</item>
+        <item>Onglet</item>
+        <item>Bannière</item>
+        <item>Galet inversé</item>
     </string-array>
 </resources>

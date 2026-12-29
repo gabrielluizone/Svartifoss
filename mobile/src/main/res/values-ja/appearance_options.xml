@@ -155,5 +155,17 @@
         <item>シールド</item>
         <item>@string/wear_cover_shape_cookie</item>
         <item>@string/wear_cover_shape_moon</item>
+        <item>ソフトな角</item>
+        <item>より丸く</item>
+        <item>クッション</item>
+        <item>反転した葉</item>
+        <item>しずく（右上）</item>
+        <item>しずく（右下）</item>
+        <item>しずく（左下）</item>
+        <item>弾丸（左）</item>
+        <item>弾丸（右）</item>
+        <item>タブ</item>
+        <item>バナー</item>
+        <item>反転した小石</item>
     </string-array>
 </resources>

@@ -4,6 +4,7 @@
 
 ### Added
 
+- **12 more cover shapes.** Every cover shape list (Cover shape, Carousel, Note, Chat, Metadata and the queue) gained Soft corners, Rounder, Cushion, Mirrored leaf, Mirrored pebble, the drop pointing to each of the other corners, Bullet on either side, Tab and Banner.
 - **14 more background shadings and 7 accent floors.** Shading gained the three missing corners, Soft vignette, Deep floor, Low horizon, Letterbox, Pillarbox, Top and Bottom spotlight, Diagonal band, Ring, Light filter and Heavy filter. Accent floor gained Hint, Gentle, Rich, Blaze, Horizon, Tide and Ember. Both lists are also offered for the layers of the background stack.
 - **More ways to style the title and artist.** Seven new shadows (Deep, Halo, Neon, Crisp, Drift, Mist and Stamp), three outlines (Fine, Heavy and Poster), three backdrops (Veil, Medium and Dense) and three text cases (Sentence case, aLtErNaTiNg and iNVERTED). Shadows, outlines and backdrops can also be grey or a light or dark shade of the album color.
 - **13 more color tones.** The Tone of the whole palette, and the Title, Artist and Clock tones, gained Muted, Deep, Bright, Neon, Greyscale, Earthy, Icy, Sunset, Golden, Rosy, Violet, Verdant and Oceanic. They work with every color treatment, on the watch and in the preview.

@@ -155,5 +155,17 @@
         <item>Kalkan</item>
         <item>@string/wear_cover_shape_cookie</item>
         <item>@string/wear_cover_shape_moon</item>
+        <item>Yumuşak köşeler</item>
+        <item>Daha yuvarlak</item>
+        <item>Yastık</item>
+        <item>Aynalı yaprak</item>
+        <item>Damla (sağ üst)</item>
+        <item>Damla (sağ alt)</item>
+        <item>Damla (sol alt)</item>
+        <item>Mermi (sol)</item>
+        <item>Mermi (sağ)</item>
+        <item>Sekme</item>
+        <item>Afiş</item>
+        <item>Aynalı çakıl</item>
     </string-array>
 </resources>

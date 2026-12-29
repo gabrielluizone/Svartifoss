@@ -155,5 +155,17 @@
         <item>ढाल</item>
         <item>@string/wear_cover_shape_cookie</item>
         <item>@string/wear_cover_shape_moon</item>
+        <item>मऊ कोपरे</item>
+        <item>अधिक गोल</item>
+        <item>उशी</item>
+        <item>उलटे पान</item>
+        <item>थेंब (वर उजवीकडे)</item>
+        <item>थेंब (खाली उजवीकडे)</item>
+        <item>थेंब (खाली डावीकडे)</item>
+        <item>गोळी (डावी)</item>
+        <item>गोळी (उजवी)</item>
+        <item>टॅब</item>
+        <item>बॅनर</item>
+        <item>उलटा खडा</item>
     </string-array>
 </resources>

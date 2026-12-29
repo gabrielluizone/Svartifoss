@@ -155,5 +155,17 @@
         <item>Perisai</item>
         <item>@string/wear_cover_shape_cookie</item>
         <item>@string/wear_cover_shape_moon</item>
+        <item>Sudut lembut</item>
+        <item>Lebih bulat</item>
+        <item>Kusyen</item>
+        <item>Daun cermin</item>
+        <item>Titisan (kanan atas)</item>
+        <item>Titisan (kanan bawah)</item>
+        <item>Titisan (kiri bawah)</item>
+        <item>Peluru (kiri)</item>
+        <item>Peluru (kanan)</item>
+        <item>Tab</item>
+        <item>Sepanduk</item>
+        <item>Batu kelikir cermin</item>
     </string-array>
 </resources>

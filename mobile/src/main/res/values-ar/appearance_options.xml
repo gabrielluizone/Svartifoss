@@ -155,5 +155,17 @@
         <item>درع</item>
         <item>@string/wear_cover_shape_cookie</item>
         <item>@string/wear_cover_shape_moon</item>
+        <item>زوايا ناعمة</item>
+        <item>أكثر استدارة</item>
+        <item>وسادة</item>
+        <item>ورقة معكوسة</item>
+        <item>قطرة (أعلى اليمين)</item>
+        <item>قطرة (أسفل اليمين)</item>
+        <item>قطرة (أسفل اليسار)</item>
+        <item>رصاصة (يسار)</item>
+        <item>رصاصة (يمين)</item>
+        <item>لسان</item>
+        <item>لافتة</item>
+        <item>حصاة معكوسة</item>
     </string-array>
 </resources>

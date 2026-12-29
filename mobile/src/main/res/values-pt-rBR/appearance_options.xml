@@ -155,5 +155,17 @@
         <item>Escudo</item>
         <item>@string/wear_cover_shape_cookie</item>
         <item>@string/wear_cover_shape_moon</item>
+        <item>Cantos suaves</item>
+        <item>Mais arredondado</item>
+        <item>Almofada</item>
+        <item>Folha espelhada</item>
+        <item>Gota (canto superior direito)</item>
+        <item>Gota (canto inferior direito)</item>
+        <item>Gota (canto inferior esquerdo)</item>
+        <item>Bala (esquerda)</item>
+        <item>Bala (direita)</item>
+        <item>Aba</item>
+        <item>Faixa</item>
+        <item>Seixo espelhado</item>
     </string-array>
 </resources>

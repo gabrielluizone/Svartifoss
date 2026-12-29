@@ -155,5 +155,17 @@
         <item>Schild</item>
         <item>@string/wear_cover_shape_cookie</item>
         <item>@string/wear_cover_shape_moon</item>
+        <item>Zachte hoeken</item>
+        <item>Ronder</item>
+        <item>Kussen</item>
+        <item>Gespiegeld blad</item>
+        <item>Druppel (rechtsboven)</item>
+        <item>Druppel (rechtsonder)</item>
+        <item>Druppel (linksonder)</item>
+        <item>Kogel (links)</item>
+        <item>Kogel (rechts)</item>
+        <item>Tabblad</item>
+        <item>Banier</item>
+        <item>Gespiegelde kiezel</item>
     </string-array>
 </resources>

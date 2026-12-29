@@ -155,5 +155,17 @@
         <item>Қалқан</item>
         <item>@string/wear_cover_shape_cookie</item>
         <item>@string/wear_cover_shape_moon</item>
+        <item>Жұмсақ бұрыштар</item>
+        <item>Дөңгелегірек</item>
+        <item>Жастық</item>
+        <item>Айналы жапырақ</item>
+        <item>Тамшы (жоғарғы оң)</item>
+        <item>Тамшы (төменгі оң)</item>
+        <item>Тамшы (төменгі сол)</item>
+        <item>Оқ (сол)</item>
+        <item>Оқ (оң)</item>
+        <item>Қойынды</item>
+        <item>Баннер</item>
+        <item>Айналы малтатас</item>
     </string-array>
 </resources>

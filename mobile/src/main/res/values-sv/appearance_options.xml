@@ -155,5 +155,17 @@
         <item>Sköld</item>
         <item>@string/wear_cover_shape_cookie</item>
         <item>@string/wear_cover_shape_moon</item>
+        <item>Mjuka hörn</item>
+        <item>Rundare</item>
+        <item>Kudde</item>
+        <item>Spegelvänt blad</item>
+        <item>Droppe (uppe till höger)</item>
+        <item>Droppe (nere till höger)</item>
+        <item>Droppe (nere till vänster)</item>
+        <item>Kula (vänster)</item>
+        <item>Kula (höger)</item>
+        <item>Flik</item>
+        <item>Banderoll</item>
+        <item>Spegelvänd sten</item>
     </string-array>
 </resources>

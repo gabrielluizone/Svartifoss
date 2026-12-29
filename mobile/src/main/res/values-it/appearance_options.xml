@@ -155,5 +155,17 @@
         <item>Scudo</item>
         <item>@string/wear_cover_shape_cookie</item>
         <item>@string/wear_cover_shape_moon</item>
+        <item>Angoli morbidi</item>
+        <item>Più arrotondato</item>
+        <item>Cuscino</item>
+        <item>Foglia speculare</item>
+        <item>Goccia (in alto a destra)</item>
+        <item>Goccia (in basso a destra)</item>
+        <item>Goccia (in basso a sinistra)</item>
+        <item>Proiettile (sinistra)</item>
+        <item>Proiettile (destra)</item>
+        <item>Linguetta</item>
+        <item>Stendardo</item>
+        <item>Ciottolo speculare</item>
     </string-array>
 </resources>

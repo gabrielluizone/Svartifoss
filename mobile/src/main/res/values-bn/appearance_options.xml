@@ -155,5 +155,17 @@
         <item>শিল্ড</item>
         <item>@string/wear_cover_shape_cookie</item>
         <item>@string/wear_cover_shape_moon</item>
+        <item>নরম কোণ</item>
+        <item>আরও গোলাকার</item>
+        <item>কুশন</item>
+        <item>উল্টো পাতা</item>
+        <item>ফোঁটা (উপরে ডানে)</item>
+        <item>ফোঁটা (নিচে ডানে)</item>
+        <item>ফোঁটা (নিচে বামে)</item>
+        <item>বুলেট (বাম)</item>
+        <item>বুলেট (ডান)</item>
+        <item>ট্যাব</item>
+        <item>ব্যানার</item>
+        <item>উল্টো নুড়ি</item>
     </string-array>
 </resources>

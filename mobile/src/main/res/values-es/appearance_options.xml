@@ -155,5 +155,17 @@
         <item>Escudo</item>
         <item>@string/wear_cover_shape_cookie</item>
         <item>@string/wear_cover_shape_moon</item>
+        <item>Esquinas suaves</item>
+        <item>Más redondeado</item>
+        <item>Cojín</item>
+        <item>Hoja reflejada</item>
+        <item>Gota (arriba derecha)</item>
+        <item>Gota (abajo derecha)</item>
+        <item>Gota (abajo izquierda)</item>
+        <item>Bala (izquierda)</item>
+        <item>Bala (derecha)</item>
+        <item>Pestaña</item>
+        <item>Banderola</item>
+        <item>Guijarro reflejado</item>
     </string-array>
 </resources>

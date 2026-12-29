@@ -155,5 +155,17 @@
         <item>Skjold</item>
         <item>@string/wear_cover_shape_cookie</item>
         <item>@string/wear_cover_shape_moon</item>
+        <item>Bløde hjørner</item>
+        <item>Rundere</item>
+        <item>Pude</item>
+        <item>Spejlet blad</item>
+        <item>Dråbe (øverst til højre)</item>
+        <item>Dråbe (nederst til højre)</item>
+        <item>Dråbe (nederst til venstre)</item>
+        <item>Kugle (venstre)</item>
+        <item>Kugle (højre)</item>
+        <item>Fane</item>
+        <item>Banner</item>
+        <item>Spejlet sten</item>
     </string-array>
 </resources>

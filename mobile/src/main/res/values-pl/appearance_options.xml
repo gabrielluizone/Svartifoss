@@ -155,5 +155,17 @@
         <item>Tarcza</item>
         <item>@string/wear_cover_shape_cookie</item>
         <item>@string/wear_cover_shape_moon</item>
+        <item>Miękkie rogi</item>
+        <item>Bardziej zaokrąglony</item>
+        <item>Poduszka</item>
+        <item>Odbity liść</item>
+        <item>Kropla (prawy górny)</item>
+        <item>Kropla (prawy dolny)</item>
+        <item>Kropla (lewy dolny)</item>
+        <item>Pocisk (lewy)</item>
+        <item>Pocisk (prawy)</item>
+        <item>Karta</item>
+        <item>Baner</item>
+        <item>Odbity kamyk</item>
     </string-array>
 </resources>

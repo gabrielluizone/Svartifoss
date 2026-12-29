@@ -155,5 +155,17 @@
         <item>โล่</item>
         <item>@string/wear_cover_shape_cookie</item>
         <item>@string/wear_cover_shape_moon</item>
+        <item>มุมนุ่ม</item>
+        <item>กลมขึ้น</item>
+        <item>เบาะ</item>
+        <item>ใบไม้กลับด้าน</item>
+        <item>หยดน้ำ (ขวาบน)</item>
+        <item>หยดน้ำ (ขวาล่าง)</item>
+        <item>หยดน้ำ (ซ้ายล่าง)</item>
+        <item>กระสุน (ซ้าย)</item>
+        <item>กระสุน (ขวา)</item>
+        <item>แท็บ</item>
+        <item>แบนเนอร์</item>
+        <item>ก้อนกรวดกลับด้าน</item>
     </string-array>
 </resources>

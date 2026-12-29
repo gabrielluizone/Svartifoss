@@ -155,5 +155,17 @@
         <item>Щит</item>
         <item>@string/wear_cover_shape_cookie</item>
         <item>@string/wear_cover_shape_moon</item>
+        <item>М\'які кути</item>
+        <item>Заокругленіше</item>
+        <item>Подушка</item>
+        <item>Дзеркальний лист</item>
+        <item>Крапля (угорі праворуч)</item>
+        <item>Крапля (унизу праворуч)</item>
+        <item>Крапля (унизу ліворуч)</item>
+        <item>Куля (ліворуч)</item>
+        <item>Куля (праворуч)</item>
+        <item>Вкладка</item>
+        <item>Банер</item>
+        <item>Дзеркальна галька</item>
     </string-array>
 </resources>

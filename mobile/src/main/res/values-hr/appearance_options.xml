@@ -155,5 +155,17 @@
         <item>Štit</item>
         <item>@string/wear_cover_shape_cookie</item>
         <item>@string/wear_cover_shape_moon</item>
+        <item>Mekani kutovi</item>
+        <item>Zaobljenije</item>
+        <item>Jastuk</item>
+        <item>Zrcaljeni list</item>
+        <item>Kap (gore desno)</item>
+        <item>Kap (dolje desno)</item>
+        <item>Kap (dolje lijevo)</item>
+        <item>Metak (lijevo)</item>
+        <item>Metak (desno)</item>
+        <item>Kartica</item>
+        <item>Zastavica</item>
+        <item>Zrcaljeni kamenčić</item>
     </string-array>
 </resources>
