@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-28T13:25:27.458Z",
+  "generatedAt": "2026-12-29T12:49:22.109Z",
   "themes": [
     {
       "id": "d2526016-fece-4049-9faf-7697696e5250",
@@ -12,7 +12,7 @@
       "minimumAppVersion": "4.3",
       "publishedAt": "2026-12-01T22:51:33.483Z",
       "likes": 0,
-      "settingsDigest": "sha256:ac57dac3e24ba7aa6ec5e2caa5550717c9721d3553aac9ecc3ac72ef8d62527b",
+      "settingsDigest": "sha256:8fc55700aab781629ea5fb03649a8e77c5cc81490ab1e779d9a263ae73d45139",
       "installs": 1
     },
     {
@@ -25,7 +25,7 @@
       "minimumAppVersion": "4.3",
       "publishedAt": "2026-10-29T10:57:53.121Z",
       "likes": 0,
-      "settingsDigest": "sha256:dbced4dbf4ececef01f0cebfc01b380c82f669dd72468297152e8299a8dd9168",
+      "settingsDigest": "sha256:149c62d1e7144d53947aee8c223044a40b04a3a66a8aa6855f8807c2ec04b69c",
       "installs": 7
     },
     {
@@ -38,7 +38,7 @@
       "minimumAppVersion": "4.3",
       "publishedAt": "2026-10-29T10:57:53.121Z",
       "likes": 0,
-      "settingsDigest": "sha256:eb7f914ca2597a2ef28f165ad33cb6b0640c83f478d465874effba44dfcce50b",
+      "settingsDigest": "sha256:2378079a7e99a3dff42c4e93e7f028be7c73ae2b199120b14f128deb81cac87e",
       "installs": 3
     },
     {
@@ -51,7 +51,7 @@
       "minimumAppVersion": "4.3",
       "publishedAt": "2026-10-29T10:57:53.121Z",
       "likes": 0,
-      "settingsDigest": "sha256:b71ea4b0f2dbe3b1b2d24bfb9af95d59071fa9e264438336bfd6f5f66e3214ba",
+      "settingsDigest": "sha256:61119597e22c99bcbdaa38581260a14b8a06ad9de6bd0ff54ee74dd6a88edbcd",
       "installs": 6
     },
     {
@@ -64,7 +64,7 @@
       "minimumAppVersion": "4.0",
       "publishedAt": "2026-09-21T03:00:29.510Z",
       "likes": 2,
-      "settingsDigest": "sha256:98acbfa63c2d45dc53efe725a771818eee393785a18aaf0572d5820ab1143868",
+      "settingsDigest": "sha256:5c8b287046d8897fdef05ededb0716c8378a066767beb46594af79298675f5b1",
       "installs": 9
     },
     {
@@ -77,7 +77,7 @@
       "minimumAppVersion": "4.0",
       "publishedAt": "2026-09-17T09:31:28.609Z",
       "likes": 2,
-      "settingsDigest": "sha256:96ecbeef19a982025a92644837f45bda81a5f4a0543a63f343cbbdfc4f1271bb",
+      "settingsDigest": "sha256:231ccd893ac499385df04be72b09ca047f54e88698d9efd29bddb83c18f0ed55",
       "installs": 7
     },
     {
@@ -90,7 +90,7 @@
       "minimumAppVersion": "4.0",
       "publishedAt": "2026-09-06T19:52:46.982Z",
       "likes": 0,
-      "settingsDigest": "sha256:891b7ee18e56e86924641d2aa72af508f0b3ccdf2629fad88d45caa1a77b9f77",
+      "settingsDigest": "sha256:02a9ee50c3a5572ef3b63c5991efc69ee8162e03fde8c13ac9d818b5306a01f0",
       "installs": 20
     },
     {
@@ -103,7 +103,7 @@
       "minimumAppVersion": "4.0",
       "publishedAt": "2026-09-06T06:46:37.724Z",
       "likes": 2,
-      "settingsDigest": "sha256:7c1f0540365230fe3a459e31b3f53a97480be8cf1c6638b8d7f4485960672550",
+      "settingsDigest": "sha256:8b2e87d88deabbc2b2ad8fa63f36fee28ae00d96979ab157d1470203264661de",
       "installs": 11
     },
     {
@@ -116,7 +116,7 @@
       "minimumAppVersion": "4.0",
       "publishedAt": "2026-09-06T06:46:37.724Z",
       "likes": 1,
-      "settingsDigest": "sha256:da2f48e3e46f094b6f8fdc1c6dc79188bfdc71f3ddeb973499faab2f567b569c",
+      "settingsDigest": "sha256:fbe75574c54efd0e6364dc6c93ae6204e69a8ca504233970c5427793bfb9bd19",
       "installs": 5
     },
     {
@@ -129,7 +129,7 @@
       "minimumAppVersion": "4.0",
       "publishedAt": "2026-08-28T03:12:39.323Z",
       "likes": 1,
-      "settingsDigest": "sha256:70a1b1e73cbdf2af79d8eff7fc598fcaca2f54c4aec8ef0910b2c2642d0ceea4",
+      "settingsDigest": "sha256:60a8dac953bdbddec8dfd8109594380cb03d11f24e2ead16e093f891576aa33d",
       "installs": 10
     },
     {
@@ -142,7 +142,7 @@
       "minimumAppVersion": "4.0",
       "publishedAt": "2026-08-24T00:00:00Z",
       "likes": 1,
-      "settingsDigest": "sha256:b934f8f5640cdc70e4c74cf5c2c83b2d14354a283227373a450d7192f5f75b90",
+      "settingsDigest": "sha256:59a8bbc4a6e0affe3825bc50f1d8b0f146dcd69fc5d69511129816b676bf29e4",
       "installs": 6
     },
     {
@@ -155,7 +155,7 @@
       "minimumAppVersion": "4.0",
       "publishedAt": "2026-08-24T00:00:00Z",
       "likes": 1,
-      "settingsDigest": "sha256:fb007e74ae5b606f54d70038304a0c74d5779a9d66d2a63708299638b5b9afb9",
+      "settingsDigest": "sha256:a45562373ecc5a8f995b0446bae42ea73358dbb8802d847b2b163a52a4bfeeff",
       "installs": 14
     },
     {
@@ -168,7 +168,7 @@
       "minimumAppVersion": "4.0",
       "publishedAt": "2026-08-24T00:00:00Z",
       "likes": 0,
-      "settingsDigest": "sha256:926307e0906ea4da9fa55bda45e7bde0c4f64e5e7865cffa99456a3576684bf8",
+      "settingsDigest": "sha256:0203ad95e05ff14ccbca4a9620681911e1e2f918f484e18edb988b3c3a97a225",
       "installs": 7
     },
     {
@@ -181,7 +181,7 @@
       "minimumAppVersion": "4.0",
       "publishedAt": "2026-08-24T00:00:00Z",
       "likes": 0,
-      "settingsDigest": "sha256:43662faee370dce4766c4943db7ecc9a0fe5f68d8710abab70d83962a82e0556",
+      "settingsDigest": "sha256:3e845b332c7dde9174ed255808993b409a456dbfe2264745e9a4f1f0c986cdeb",
       "installs": 6
     }
   ]
