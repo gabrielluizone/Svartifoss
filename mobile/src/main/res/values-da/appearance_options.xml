@@ -63,6 +63,34 @@
         <item>Sølv</item>
         <item>Slik</item>
         <item>8-bit</item>
+        <item>Noir</item>
+        <item>Selen</item>
+        <item>Polaroid-billede</item>
+        <item>Diasfilm</item>
+        <item>Retrofarver</item>
+        <item>Kakao</item>
+        <item>Legetøjskamera</item>
+        <item>Negativ</item>
+        <item>Fersken</item>
+        <item>Mynte</item>
+        <item>Gletsjer</item>
+        <item>Neon</item>
+        <item>Efterår</item>
+        <item>Kirsebærblomst</item>
+        <item>Lagune</item>
+        <item>Ørken</item>
+        <item>Smaragd</item>
+        <item>Rubin</item>
+        <item>Forgyldt</item>
+        <item>Rav</item>
+        <item>Terminalgrøn</item>
+        <item>Dis</item>
+        <item>Midnat</item>
+        <item>Fløjl</item>
+        <item>Byt farver</item>
+        <item>Krom</item>
+        <item>Indigo</item>
+        <item>Pop-duotone</item>
     </string-array>
     <string-array name="player_shading_style_extra_entries">
         <item>Øvre fade</item>

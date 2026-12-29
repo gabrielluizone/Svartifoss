@@ -63,6 +63,34 @@
         <item>Argento</item>
         <item>Caramella</item>
         <item>8-bit</item>
+        <item>Noir</item>
+        <item>Selenio</item>
+        <item>Foto istantanea</item>
+        <item>Diapositiva</item>
+        <item>Colori retrò</item>
+        <item>Cacao</item>
+        <item>Fotocamera giocattolo</item>
+        <item>Negativo</item>
+        <item>Pesca</item>
+        <item>Menta</item>
+        <item>Ghiacciaio</item>
+        <item>Neon</item>
+        <item>Autunno</item>
+        <item>Fiore di ciliegio</item>
+        <item>Laguna</item>
+        <item>Deserto</item>
+        <item>Smeraldo</item>
+        <item>Rubino</item>
+        <item>Dorato</item>
+        <item>Ambra</item>
+        <item>Verde terminale</item>
+        <item>Foschia</item>
+        <item>Mezzanotte</item>
+        <item>Velluto</item>
+        <item>Scambio di tinte</item>
+        <item>Cromo</item>
+        <item>Indaco</item>
+        <item>Bicromia pop</item>
     </string-array>
     <string-array name="player_shading_style_extra_entries">
         <item>Dissolvenza superiore</item>

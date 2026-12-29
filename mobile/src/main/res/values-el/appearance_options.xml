@@ -63,6 +63,34 @@
         <item>Ασημί</item>
         <item>Καραμέλα</item>
         <item>8-bit</item>
+        <item>Νουάρ</item>
+        <item>Σελήνιο</item>
+        <item>Στιγμιαία φωτογραφία</item>
+        <item>Φιλμ διαφανειών</item>
+        <item>Ρετρό χρώμα</item>
+        <item>Κακάο</item>
+        <item>Κάμερα παιχνίδι</item>
+        <item>Αρνητικό</item>
+        <item>Ροδάκινο</item>
+        <item>Μέντα</item>
+        <item>Παγετώνας</item>
+        <item>Νέον</item>
+        <item>Φθινόπωρο</item>
+        <item>Άνθος κερασιάς</item>
+        <item>Λιμνοθάλασσα</item>
+        <item>Έρημος</item>
+        <item>Σμαράγδι</item>
+        <item>Ρουμπίνι</item>
+        <item>Επίχρυσο</item>
+        <item>Κεχριμπάρι</item>
+        <item>Πράσινο τερματικού</item>
+        <item>Αχλή</item>
+        <item>Μεσάνυχτα</item>
+        <item>Βελούδο</item>
+        <item>Εναλλαγή χρωμάτων</item>
+        <item>Χρώμιο</item>
+        <item>Λουλακί</item>
+        <item>Ποπ δίχρωμο</item>
     </string-array>
     <string-array name="player_shading_style_extra_entries">
         <item>Επάνω εξασθένιση</item>

@@ -63,6 +63,34 @@
         <item>シルバー</item>
         <item>キャンディ</item>
         <item>8-bit</item>
+        <item>ノワール</item>
+        <item>セレニウム</item>
+        <item>インスタント写真</item>
+        <item>スライドフィルム</item>
+        <item>レトロカラー</item>
+        <item>ココア</item>
+        <item>トイカメラ</item>
+        <item>ネガ</item>
+        <item>ピーチ</item>
+        <item>ミント</item>
+        <item>氷河</item>
+        <item>ネオン</item>
+        <item>秋</item>
+        <item>桜</item>
+        <item>ラグーン</item>
+        <item>砂漠</item>
+        <item>エメラルド</item>
+        <item>ルビー</item>
+        <item>金箔</item>
+        <item>アンバー</item>
+        <item>ターミナルグリーン</item>
+        <item>ヘイズ</item>
+        <item>真夜中</item>
+        <item>ベルベット</item>
+        <item>色相入れ替え</item>
+        <item>クローム</item>
+        <item>インディゴ</item>
+        <item>ポップデュオトーン</item>
     </string-array>
     <string-array name="player_shading_style_extra_entries">
         <item>上部フェード</item>

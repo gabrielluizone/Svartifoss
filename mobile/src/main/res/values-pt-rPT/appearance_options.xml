@@ -63,6 +63,34 @@
         <item>Prata</item>
         <item>Doce</item>
         <item>8-bit</item>
+        <item>Noir</item>
+        <item>Selénio</item>
+        <item>Fotografia instantânea</item>
+        <item>Diapositivo</item>
+        <item>Cores retro</item>
+        <item>Cacau</item>
+        <item>Câmara de brincar</item>
+        <item>Negativo</item>
+        <item>Pêssego</item>
+        <item>Menta</item>
+        <item>Glaciar</item>
+        <item>Néon</item>
+        <item>Outono</item>
+        <item>Flor de cerejeira</item>
+        <item>Lagoa</item>
+        <item>Deserto</item>
+        <item>Esmeralda</item>
+        <item>Rubi</item>
+        <item>Dourado</item>
+        <item>Âmbar</item>
+        <item>Verde terminal</item>
+        <item>Neblina</item>
+        <item>Meia-noite</item>
+        <item>Veludo</item>
+        <item>Troca de matiz</item>
+        <item>Cromo</item>
+        <item>Índigo</item>
+        <item>Duotone pop</item>
     </string-array>
     <string-array name="player_shading_style_extra_entries">
         <item>Desvanecimento superior</item>

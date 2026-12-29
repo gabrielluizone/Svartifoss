@@ -63,6 +63,34 @@
         <item>כסף</item>
         <item>ממתק</item>
         <item>8-bit</item>
+        <item>נואר</item>
+        <item>סלניום</item>
+        <item>תמונה מיידית</item>
+        <item>סרט שקופיות</item>
+        <item>צבע רטרו</item>
+        <item>קקאו</item>
+        <item>מצלמת צעצוע</item>
+        <item>נגטיב</item>
+        <item>אפרסק</item>
+        <item>מנטה</item>
+        <item>קרחון</item>
+        <item>ניאון</item>
+        <item>סתיו</item>
+        <item>פריחת דובדבן</item>
+        <item>לגונה</item>
+        <item>מדבר</item>
+        <item>אזמרגד</item>
+        <item>אודם</item>
+        <item>מוזהב</item>
+        <item>ענבר</item>
+        <item>ירוק טרמינל</item>
+        <item>אובך</item>
+        <item>חצות</item>
+        <item>קטיפה</item>
+        <item>החלפת גוונים</item>
+        <item>כרום</item>
+        <item>אינדיגו</item>
+        <item>דו־גוון פופ</item>
     </string-array>
     <string-array name="player_shading_style_extra_entries">
         <item>עמעום עליון</item>

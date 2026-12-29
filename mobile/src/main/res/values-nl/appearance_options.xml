@@ -63,6 +63,34 @@
         <item>Zilver</item>
         <item>Snoep</item>
         <item>8-bit</item>
+        <item>Noir</item>
+        <item>Selenium</item>
+        <item>Instantfoto</item>
+        <item>Diafilm</item>
+        <item>Retrokleuren</item>
+        <item>Cacao</item>
+        <item>Speelgoedcamera</item>
+        <item>Negatief</item>
+        <item>Perzik</item>
+        <item>Munt</item>
+        <item>Gletsjer</item>
+        <item>Neon</item>
+        <item>Herfst</item>
+        <item>Kersenbloesem</item>
+        <item>Lagune</item>
+        <item>Woestijn</item>
+        <item>Smaragd</item>
+        <item>Robijn</item>
+        <item>Verguld</item>
+        <item>Amber</item>
+        <item>Terminalgroen</item>
+        <item>Nevel</item>
+        <item>Middernacht</item>
+        <item>Fluweel</item>
+        <item>Kleurwissel</item>
+        <item>Chroom</item>
+        <item>Indigo</item>
+        <item>Pop-duotoon</item>
     </string-array>
     <string-array name="player_shading_style_extra_entries">
         <item>Bovenste vervaging</item>

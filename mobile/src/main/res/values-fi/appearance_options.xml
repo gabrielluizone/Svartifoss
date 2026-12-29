@@ -63,6 +63,34 @@
         <item>Hopea</item>
         <item>Karkki</item>
         <item>8-bit</item>
+        <item>Noir</item>
+        <item>Seleeni</item>
+        <item>Pikakuva</item>
+        <item>Diafilmi</item>
+        <item>Retrovärit</item>
+        <item>Kaakao</item>
+        <item>Lelukamera</item>
+        <item>Negatiivi</item>
+        <item>Persikka</item>
+        <item>Minttu</item>
+        <item>Jäätikkö</item>
+        <item>Neon</item>
+        <item>Syksy</item>
+        <item>Kirsikankukka</item>
+        <item>Laguuni</item>
+        <item>Aavikko</item>
+        <item>Smaragdi</item>
+        <item>Rubiini</item>
+        <item>Kullattu</item>
+        <item>Meripihka</item>
+        <item>Päätteenvihreä</item>
+        <item>Usva</item>
+        <item>Keskiyö</item>
+        <item>Sametti</item>
+        <item>Värien vaihto</item>
+        <item>Kromi</item>
+        <item>Indigo</item>
+        <item>Pop-kaksisävy</item>
     </string-array>
     <string-array name="player_shading_style_extra_entries">
         <item>Ylähäivytys</item>

@@ -63,6 +63,34 @@
         <item>Bạc</item>
         <item>Kẹo</item>
         <item>8-bit</item>
+        <item>Noir</item>
+        <item>Selen</item>
+        <item>Ảnh lấy liền</item>
+        <item>Phim dương bản</item>
+        <item>Màu hoài cổ</item>
+        <item>Ca cao</item>
+        <item>Máy ảnh đồ chơi</item>
+        <item>Âm bản</item>
+        <item>Đào</item>
+        <item>Bạc hà</item>
+        <item>Sông băng</item>
+        <item>Neon</item>
+        <item>Mùa thu</item>
+        <item>Hoa anh đào</item>
+        <item>Đầm phá</item>
+        <item>Sa mạc</item>
+        <item>Ngọc lục bảo</item>
+        <item>Hồng ngọc</item>
+        <item>Mạ vàng</item>
+        <item>Hổ phách</item>
+        <item>Xanh terminal</item>
+        <item>Sương mờ</item>
+        <item>Nửa đêm</item>
+        <item>Nhung</item>
+        <item>Đổi sắc</item>
+        <item>Crôm</item>
+        <item>Chàm</item>
+        <item>Song sắc pop</item>
     </string-array>
     <string-array name="player_shading_style_extra_entries">
         <item>Mờ dần phía trên</item>

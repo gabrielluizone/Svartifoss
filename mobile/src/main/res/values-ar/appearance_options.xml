@@ -63,6 +63,34 @@
         <item>فضي</item>
         <item>حلوى</item>
         <item>8-bit</item>
+        <item>نوار</item>
+        <item>سيلينيوم</item>
+        <item>صورة فورية</item>
+        <item>فيلم شرائح</item>
+        <item>ألوان قديمة</item>
+        <item>كاكاو</item>
+        <item>كاميرا لعبة</item>
+        <item>سلبي</item>
+        <item>خوخ</item>
+        <item>نعناع</item>
+        <item>جليد</item>
+        <item>نيون</item>
+        <item>خريف</item>
+        <item>زهر الكرز</item>
+        <item>بحيرة</item>
+        <item>صحراء</item>
+        <item>زمرد</item>
+        <item>ياقوت</item>
+        <item>مذهّب</item>
+        <item>كهرماني</item>
+        <item>أخضر الطرفية</item>
+        <item>ضباب</item>
+        <item>منتصف الليل</item>
+        <item>مخمل</item>
+        <item>تبديل الألوان</item>
+        <item>كروم</item>
+        <item>نيلي</item>
+        <item>ثنائي اللون</item>
     </string-array>
     <string-array name="player_shading_style_extra_entries">
         <item>تلاشي علوي</item>

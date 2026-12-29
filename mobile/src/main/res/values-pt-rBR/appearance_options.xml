@@ -96,6 +96,34 @@
         <item>Prata</item>
         <item>Doce</item>
         <item>8-bit</item>
+        <item>Noir</item>
+        <item>Selênio</item>
+        <item>Foto instantânea</item>
+        <item>Slide</item>
+        <item>Cores retrô</item>
+        <item>Cacau</item>
+        <item>Câmera de brinquedo</item>
+        <item>Negativo</item>
+        <item>Pêssego</item>
+        <item>Menta</item>
+        <item>Geleira</item>
+        <item>Neon</item>
+        <item>Outono</item>
+        <item>Flor de cerejeira</item>
+        <item>Lagoa</item>
+        <item>Deserto</item>
+        <item>Esmeralda</item>
+        <item>Rubi</item>
+        <item>Dourado</item>
+        <item>Âmbar</item>
+        <item>Verde terminal</item>
+        <item>Névoa</item>
+        <item>Meia-noite</item>
+        <item>Veludo</item>
+        <item>Troca de matiz</item>
+        <item>Cromo</item>
+        <item>Índigo</item>
+        <item>Duotone pop</item>
     </string-array>
 
     <string-array name="wear_cover_shape_extra_entries">

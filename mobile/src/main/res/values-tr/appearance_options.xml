@@ -63,6 +63,34 @@
         <item>Gümüş</item>
         <item>Şeker</item>
         <item>8-bit</item>
+        <item>Noir</item>
+        <item>Selenyum</item>
+        <item>Anlık fotoğraf</item>
+        <item>Slayt filmi</item>
+        <item>Retro renkler</item>
+        <item>Kakao</item>
+        <item>Oyuncak kamera</item>
+        <item>Negatif</item>
+        <item>Şeftali</item>
+        <item>Nane</item>
+        <item>Buzul</item>
+        <item>Neon</item>
+        <item>Sonbahar</item>
+        <item>Kiraz çiçeği</item>
+        <item>Lagün</item>
+        <item>Çöl</item>
+        <item>Zümrüt</item>
+        <item>Yakut</item>
+        <item>Yaldızlı</item>
+        <item>Kehribar</item>
+        <item>Terminal yeşili</item>
+        <item>Pus</item>
+        <item>Gece yarısı</item>
+        <item>Kadife</item>
+        <item>Renk değişimi</item>
+        <item>Krom</item>
+        <item>Çivit</item>
+        <item>Pop çift ton</item>
     </string-array>
     <string-array name="player_shading_style_extra_entries">
         <item>Üst solma</item>

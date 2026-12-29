@@ -114,6 +114,34 @@
         <item>Silver</item>
         <item>Candy</item>
         <item>8-bit</item>
+        <item>Noir</item>
+        <item>Selenium</item>
+        <item>Instant photo</item>
+        <item>Slide film</item>
+        <item>Retro color</item>
+        <item>Cocoa</item>
+        <item>Toy camera</item>
+        <item>Negative</item>
+        <item>Peach</item>
+        <item>Mint</item>
+        <item>Glacier</item>
+        <item>Neon</item>
+        <item>Autumn</item>
+        <item>Cherry blossom</item>
+        <item>Lagoon</item>
+        <item>Desert</item>
+        <item>Emerald</item>
+        <item>Ruby</item>
+        <item>Gilded</item>
+        <item>Amber</item>
+        <item>Terminal green</item>
+        <item>Haze</item>
+        <item>Midnight</item>
+        <item>Velvet</item>
+        <item>Hue swap</item>
+        <item>Chrome</item>
+        <item>Indigo</item>
+        <item>Pop duotone</item>
     </string-array>
     <string-array name="album_art_filter_extra_values" translatable="false">
         <item>moss</item>
@@ -129,6 +157,34 @@
         <item>silver</item>
         <item>candy</item>
         <item>pixel</item>
+        <item>noir</item>
+        <item>selenium</item>
+        <item>instant</item>
+        <item>slide_film</item>
+        <item>retro_color</item>
+        <item>cocoa</item>
+        <item>toy_camera</item>
+        <item>negative</item>
+        <item>peach</item>
+        <item>mint</item>
+        <item>glacier</item>
+        <item>neon</item>
+        <item>autumn</item>
+        <item>blossom</item>
+        <item>lagoon</item>
+        <item>desert</item>
+        <item>emerald</item>
+        <item>ruby</item>
+        <item>gilded</item>
+        <item>amber</item>
+        <item>terminal</item>
+        <item>haze</item>
+        <item>midnight</item>
+        <item>velvet</item>
+        <item>hue_swap</item>
+        <item>chrome</item>
+        <item>indigo</item>
+        <item>pop_duotone</item>
     </string-array>
 
     <string-array name="player_shading_style_extra_entries">

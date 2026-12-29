@@ -63,6 +63,34 @@
         <item>Сребро</item>
         <item>Бонбон</item>
         <item>8-bit</item>
+        <item>Ноар</item>
+        <item>Селен</item>
+        <item>Моментна снимка</item>
+        <item>Диапозитив</item>
+        <item>Ретро цвят</item>
+        <item>Какао</item>
+        <item>Камера играчка</item>
+        <item>Негатив</item>
+        <item>Праскова</item>
+        <item>Мента</item>
+        <item>Ледник</item>
+        <item>Неон</item>
+        <item>Есен</item>
+        <item>Черешов цвят</item>
+        <item>Лагуна</item>
+        <item>Пустиня</item>
+        <item>Изумруд</item>
+        <item>Рубин</item>
+        <item>Позлатено</item>
+        <item>Кехлибар</item>
+        <item>Терминално зелено</item>
+        <item>Мъгла</item>
+        <item>Полунощ</item>
+        <item>Кадифе</item>
+        <item>Размяна на цветове</item>
+        <item>Хром</item>
+        <item>Индиго</item>
+        <item>Поп двуцветно</item>
     </string-array>
     <string-array name="player_shading_style_extra_entries">
         <item>Горно избледняване</item>

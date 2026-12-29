@@ -4,6 +4,7 @@
 
 ### Added
 
+- **28 more artwork filters.** Watch → Background → Album filter gained Noir, Selenium, Instant photo, Slide film, Retro color, Cocoa, Toy camera, Negative, Peach, Mint, Glacier, Neon, Autumn, Cherry blossom, Desert, Haze, Midnight, Velvet, Hue swap and Chrome, plus eight two-ink duotones: Lagoon, Emerald, Ruby, Gilded, Amber, Terminal green, Indigo and Pop duotone. Each one is a single color pass, so the watch draws them as cheaply as the others, and the preview shows the same picture.
 - **Cookie and Moon cover shapes.** The cover shape list of Carousel, Note, Chat, Metadata and the queue gained the twelve soft points of the Cookie layout and the Lunar layout's moon, which fills as the song plays.
 - **A cover shape for every layout.** A new Cover shape setting on the Player page cuts the cover of any layout. Where a layout shows the cover in a window, such as Bento, Ticket or Frame, the window takes the shape; where the cover fills the background, the picture behind the text is cut, as Cookie draws it. Each layout stays as designed until you pick a shape. Carousel, Note, Chat and Metadata keep their own cover shape settings.
 - **The 8-bit cover for any theme.** A new artwork filter, 8-bit, draws the cover in points and few shades, as the 8-bit layout does, on every layout and background. A blur chosen as the album art style now also reaches the covers drawn inside the layouts.

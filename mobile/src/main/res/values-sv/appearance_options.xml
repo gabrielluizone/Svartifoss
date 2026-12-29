@@ -63,6 +63,34 @@
         <item>Silver</item>
         <item>Godis</item>
         <item>8-bit</item>
+        <item>Noir</item>
+        <item>Selen</item>
+        <item>Direktbild</item>
+        <item>Diafilm</item>
+        <item>Retrofärger</item>
+        <item>Kakao</item>
+        <item>Leksakskamera</item>
+        <item>Negativ</item>
+        <item>Persika</item>
+        <item>Mynta</item>
+        <item>Glaciär</item>
+        <item>Neon</item>
+        <item>Höst</item>
+        <item>Körsbärsblom</item>
+        <item>Lagun</item>
+        <item>Öken</item>
+        <item>Smaragd</item>
+        <item>Rubin</item>
+        <item>Förgylld</item>
+        <item>Bärnsten</item>
+        <item>Terminalgrön</item>
+        <item>Dis</item>
+        <item>Midnatt</item>
+        <item>Sammet</item>
+        <item>Byt färger</item>
+        <item>Krom</item>
+        <item>Indigo</item>
+        <item>Pop-duoton</item>
     </string-array>
     <string-array name="player_shading_style_extra_entries">
         <item>Övre toning</item>

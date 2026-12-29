@@ -33,6 +33,20 @@ private fun photoMatrix(
 }
 
 /**
+ * Maps the picture's luminance onto a straight line from [shadow] to [highlight] (both `0xRRGGBB`):
+ * a two-ink print. Still one 4x5 matrix, so it costs the watch exactly what any other filter does.
+ */
+private fun duotoneMatrix(shadow: Int, highlight: Int): FloatArray {
+    fun channel(color: Int, shift: Int) = ((color shr shift) and 0xFF).toFloat()
+    fun row(shift: Int): List<Float> {
+        val low = channel(shadow, shift)
+        val span = (channel(highlight, shift) - low) / 255f
+        return listOf(.299f * span, .587f * span, .114f * span, 0f, low)
+    }
+    return (row(16) + row(8) + row(0) + listOf(0f, 0f, 0f, 1f, 0f)).toFloatArray()
+}
+
+/**
  * Lightweight photo-editor treatments for album artwork. The same 4x5 matrices feed Android
  * Views on the watch and Canvas in the phone preview, so a filter never becomes a second bitmap
  * pipeline that can drift between the two devices.
@@ -116,7 +130,76 @@ enum class AlbumArtFilter(
     CANDY("candy", photoMatrix(saturation = 1.08f, contrast = .88f, brightness = 16f,
             redScale = 1.08f, greenScale = .94f, blueScale = 1.08f,
             redOffset = 8f, blueOffset = 8f)),
-    PIXEL("pixel", null);
+    PIXEL("pixel", null),
+    NOIR("noir", photoMatrix(saturation = 0f, contrast = 1.42f, brightness = -10f)),
+    SELENIUM("selenium", duotoneMatrix(0x1D1424, 0xF1E8EE)),
+    INSTANT("instant", floatArrayOf(
+            1.44f, -.06f, -.06f, 0f, -8f,
+            -.12f, 1.38f, -.12f, 0f, -8f,
+            -.02f, -.02f, 1.48f, 0f, -8f,
+            0f, 0f, 0f, 1f, 0f)),
+    SLIDE_FILM("slide_film", floatArrayOf(
+            1.13f, -.40f, -.04f, 0f, 63.7f,
+            -.16f, 1.08f, -.05f, 0f, 24.7f,
+            -.17f, -.56f, 1.60f, 0f, 35.6f,
+            0f, 0f, 0f, 1f, 0f)),
+    RETRO_COLOR("retro_color", floatArrayOf(
+            1.91f, -.85f, -.09f, 0f, 11.8f,
+            -.31f, 1.77f, -.11f, 0f, -70.4f,
+            -.23f, -.75f, 1.85f, 0f, 31f,
+            0f, 0f, 0f, 1f, 0f)),
+    COCOA("cocoa", floatArrayOf(
+            .60f, .35f, -.27f, 0f, 47.4f,
+            -.04f, .86f, .15f, 0f, -37f,
+            .24f, -.07f, .45f, 0f, -7.6f,
+            0f, 0f, 0f, 1f, 0f)),
+    TOY_CAMERA("toy_camera", photoMatrix(saturation = 1.34f, contrast = 1.28f, brightness = -6f,
+            redScale = 1.04f, greenScale = 1.06f, blueScale = .90f, greenOffset = 4f)),
+    NEGATIVE("negative", floatArrayOf(
+            -1f, 0f, 0f, 0f, 255f,
+            0f, -1f, 0f, 0f, 255f,
+            0f, 0f, -1f, 0f, 255f,
+            0f, 0f, 0f, 1f, 0f)),
+    PEACH("peach", photoMatrix(saturation = .94f, contrast = .92f, brightness = 12f,
+            redScale = 1.10f, greenScale = 1.0f, blueScale = .92f,
+            redOffset = 10f, greenOffset = 4f)),
+    MINT("mint", photoMatrix(saturation = .84f, contrast = .94f, brightness = 10f,
+            redScale = .90f, greenScale = 1.08f, blueScale = 1.02f,
+            greenOffset = 8f, blueOffset = 4f)),
+    GLACIER("glacier", photoMatrix(saturation = .48f, contrast = 1.04f, brightness = 8f,
+            redScale = .88f, greenScale = 1.0f, blueScale = 1.14f, blueOffset = 12f)),
+    NEON("neon", photoMatrix(saturation = 1.70f, contrast = 1.18f, brightness = -8f,
+            redScale = 1.06f, greenScale = .92f, blueScale = 1.10f)),
+    AUTUMN("autumn", photoMatrix(saturation = 1.12f, contrast = 1.06f, brightness = -2f,
+            redScale = 1.16f, greenScale = .98f, blueScale = .74f,
+            redOffset = 6f, greenOffset = 2f)),
+    BLOSSOM("blossom", photoMatrix(saturation = .82f, contrast = .90f, brightness = 14f,
+            redScale = 1.12f, greenScale = .94f, blueScale = 1.04f,
+            redOffset = 12f, blueOffset = 6f)),
+    LAGOON("lagoon", duotoneMatrix(0x00303A, 0x8FFFE0)),
+    DESERT("desert", photoMatrix(saturation = .58f, contrast = .94f, brightness = 8f,
+            redScale = 1.12f, greenScale = 1.02f, blueScale = .80f,
+            redOffset = 8f, greenOffset = 4f)),
+    EMERALD("emerald", duotoneMatrix(0x02210F, 0x9CF5C2)),
+    RUBY("ruby", duotoneMatrix(0x1C0007, 0xFF7E98)),
+    GILDED("gilded", duotoneMatrix(0x2B1A05, 0xFFDB80)),
+    AMBER("amber", duotoneMatrix(0x1A0C00, 0xFFB54D)),
+    TERMINAL("terminal", duotoneMatrix(0x001400, 0x62FF86)),
+    HAZE("haze", photoMatrix(saturation = .80f, contrast = .62f, brightness = 32f)),
+    MIDNIGHT("midnight", photoMatrix(saturation = .70f, contrast = 1.20f, brightness = -26f,
+            redScale = .70f, greenScale = .82f, blueScale = 1.18f, blueOffset = 6f)),
+    VELVET("velvet", photoMatrix(saturation = 1.18f, contrast = 1.10f, brightness = -8f,
+            redScale = 1.10f, greenScale = .80f, blueScale = 1.04f,
+            redOffset = 4f, blueOffset = 6f)),
+    HUE_SWAP("hue_swap", floatArrayOf(
+            0f, 0f, 1f, 0f, 0f,
+            1f, 0f, 0f, 0f, 0f,
+            0f, 1f, 0f, 0f, 0f,
+            0f, 0f, 0f, 1f, 0f)),
+    CHROME("chrome", photoMatrix(saturation = .36f, contrast = 1.30f, brightness = -2f,
+            redScale = .98f, greenScale = 1.0f, blueScale = 1.06f, blueOffset = 3f)),
+    INDIGO("indigo", duotoneMatrix(0x0B0733, 0xAFBFFF)),
+    POP_DUOTONE("pop_duotone", duotoneMatrix(0x2C0B40, 0xFF80C8));
 
     /** Lazily built because JVM policy tests inspect the matrices without Android graphics. */
     val androidColorFilter: ColorMatrixColorFilter? by lazy {

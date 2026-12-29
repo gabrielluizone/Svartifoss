@@ -63,6 +63,34 @@
         <item>Ezüst</item>
         <item>Cukorka</item>
         <item>8-bit</item>
+        <item>Noir</item>
+        <item>Szelén</item>
+        <item>Instant fotó</item>
+        <item>Diafilm</item>
+        <item>Retró színek</item>
+        <item>Kakaó</item>
+        <item>Játékfényképező</item>
+        <item>Negatív</item>
+        <item>Barack</item>
+        <item>Menta</item>
+        <item>Gleccser</item>
+        <item>Neon</item>
+        <item>Ősz</item>
+        <item>Cseresznyevirág</item>
+        <item>Lagúna</item>
+        <item>Sivatag</item>
+        <item>Smaragd</item>
+        <item>Rubin</item>
+        <item>Aranyozott</item>
+        <item>Borostyán</item>
+        <item>Terminálzöld</item>
+        <item>Pára</item>
+        <item>Éjfél</item>
+        <item>Bársony</item>
+        <item>Színcsere</item>
+        <item>Króm</item>
+        <item>Indigó</item>
+        <item>Pop kéttónusú</item>
     </string-array>
     <string-array name="player_shading_style_extra_entries">
         <item>Felső elhalványítás</item>

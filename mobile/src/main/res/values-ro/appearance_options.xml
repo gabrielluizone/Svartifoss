@@ -63,6 +63,34 @@
         <item>Argintiu</item>
         <item>Bomboană</item>
         <item>8-bit</item>
+        <item>Noir</item>
+        <item>Seleniu</item>
+        <item>Fotografie instant</item>
+        <item>Diapozitiv</item>
+        <item>Culori retro</item>
+        <item>Cacao</item>
+        <item>Aparat de jucărie</item>
+        <item>Negativ</item>
+        <item>Piersică</item>
+        <item>Mentă</item>
+        <item>Ghețar</item>
+        <item>Neon</item>
+        <item>Toamnă</item>
+        <item>Floare de cireș</item>
+        <item>Lagună</item>
+        <item>Deșert</item>
+        <item>Smarald</item>
+        <item>Rubin</item>
+        <item>Aurit</item>
+        <item>Chihlimbar</item>
+        <item>Verde de terminal</item>
+        <item>Pâclă</item>
+        <item>Miezul nopții</item>
+        <item>Catifea</item>
+        <item>Schimb de nuanțe</item>
+        <item>Crom</item>
+        <item>Indigo</item>
+        <item>Pop bicolor</item>
     </string-array>
     <string-array name="player_shading_style_extra_entries">
         <item>Estompare sus</item>

@@ -63,6 +63,34 @@
         <item>Sølv</item>
         <item>Godteri</item>
         <item>8-bit</item>
+        <item>Noir</item>
+        <item>Selen</item>
+        <item>Øyeblikksbilde</item>
+        <item>Diasfilm</item>
+        <item>Retrofarger</item>
+        <item>Kakao</item>
+        <item>Leketøyskamera</item>
+        <item>Negativ</item>
+        <item>Fersken</item>
+        <item>Mynte</item>
+        <item>Isbre</item>
+        <item>Neon</item>
+        <item>Høst</item>
+        <item>Kirsebærblomst</item>
+        <item>Lagune</item>
+        <item>Ørken</item>
+        <item>Smaragd</item>
+        <item>Rubin</item>
+        <item>Forgylt</item>
+        <item>Rav</item>
+        <item>Terminalgrønn</item>
+        <item>Dis</item>
+        <item>Midnatt</item>
+        <item>Fløyel</item>
+        <item>Bytt farger</item>
+        <item>Krom</item>
+        <item>Indigo</item>
+        <item>Pop-duotone</item>
     </string-array>
     <string-array name="player_shading_style_extra_entries">
         <item>Øvre toning</item>

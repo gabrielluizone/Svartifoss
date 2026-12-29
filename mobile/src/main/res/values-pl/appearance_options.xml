@@ -63,6 +63,34 @@
         <item>Srebro</item>
         <item>Cukierkowy</item>
         <item>8-bit</item>
+        <item>Noir</item>
+        <item>Selen</item>
+        <item>Zdjęcie natychmiastowe</item>
+        <item>Slajd</item>
+        <item>Kolory retro</item>
+        <item>Kakao</item>
+        <item>Aparat-zabawka</item>
+        <item>Negatyw</item>
+        <item>Brzoskwinia</item>
+        <item>Mięta</item>
+        <item>Lodowiec</item>
+        <item>Neon</item>
+        <item>Jesień</item>
+        <item>Kwiat wiśni</item>
+        <item>Laguna</item>
+        <item>Pustynia</item>
+        <item>Szmaragd</item>
+        <item>Rubin</item>
+        <item>Złocenie</item>
+        <item>Bursztyn</item>
+        <item>Zieleń terminala</item>
+        <item>Mgiełka</item>
+        <item>Północ</item>
+        <item>Aksamit</item>
+        <item>Zamiana barw</item>
+        <item>Chrom</item>
+        <item>Indygo</item>
+        <item>Pop dwutonowy</item>
     </string-array>
     <string-array name="player_shading_style_extra_entries">
         <item>Górne zanikanie</item>

@@ -63,6 +63,34 @@
         <item>เงิน</item>
         <item>ลูกกวาด</item>
         <item>8-bit</item>
+        <item>นัวร์</item>
+        <item>ซีลีเนียม</item>
+        <item>ภาพโพลารอยด์</item>
+        <item>ฟิล์มสไลด์</item>
+        <item>สีย้อนยุค</item>
+        <item>โกโก้</item>
+        <item>กล้องของเล่น</item>
+        <item>เนกาทีฟ</item>
+        <item>พีช</item>
+        <item>มินต์</item>
+        <item>ธารน้ำแข็ง</item>
+        <item>นีออน</item>
+        <item>ฤดูใบไม้ร่วง</item>
+        <item>ซากุระ</item>
+        <item>ลากูน</item>
+        <item>ทะเลทราย</item>
+        <item>มรกต</item>
+        <item>ทับทิม</item>
+        <item>ปิดทอง</item>
+        <item>อำพัน</item>
+        <item>เขียวเทอร์มินัล</item>
+        <item>หมอกบาง</item>
+        <item>เที่ยงคืน</item>
+        <item>กำมะหยี่</item>
+        <item>สลับสี</item>
+        <item>โครม</item>
+        <item>คราม</item>
+        <item>ป๊อปดูโอโทน</item>
     </string-array>
     <string-array name="player_shading_style_extra_entries">
         <item>จางด้านบน</item>

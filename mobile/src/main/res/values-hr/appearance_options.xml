@@ -63,6 +63,34 @@
         <item>Srebro</item>
         <item>Slatkiš</item>
         <item>8-bit</item>
+        <item>Noir</item>
+        <item>Selen</item>
+        <item>Trenutna fotografija</item>
+        <item>Dijapozitiv</item>
+        <item>Retro boje</item>
+        <item>Kakao</item>
+        <item>Kamera igračka</item>
+        <item>Negativ</item>
+        <item>Breskva</item>
+        <item>Metvica</item>
+        <item>Ledenjak</item>
+        <item>Neon</item>
+        <item>Jesen</item>
+        <item>Cvijet trešnje</item>
+        <item>Laguna</item>
+        <item>Pustinja</item>
+        <item>Smaragd</item>
+        <item>Rubin</item>
+        <item>Pozlaćeno</item>
+        <item>Jantar</item>
+        <item>Terminalska zelena</item>
+        <item>Izmaglica</item>
+        <item>Ponoć</item>
+        <item>Baršun</item>
+        <item>Zamjena boja</item>
+        <item>Krom</item>
+        <item>Indigo</item>
+        <item>Pop dvobojno</item>
     </string-array>
     <string-array name="player_shading_style_extra_entries">
         <item>Gornje blijeđenje</item>

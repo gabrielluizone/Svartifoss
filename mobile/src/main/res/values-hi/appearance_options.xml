@@ -63,6 +63,34 @@
         <item>सिल्वर</item>
         <item>कैंडी</item>
         <item>8-bit</item>
+        <item>नोआर</item>
+        <item>सेलेनियम</item>
+        <item>इंस्टेंट फ़ोटो</item>
+        <item>स्लाइड फ़िल्म</item>
+        <item>रेट्रो रंग</item>
+        <item>कोको</item>
+        <item>खिलौना कैमरा</item>
+        <item>नेगेटिव</item>
+        <item>आड़ू</item>
+        <item>पुदीना</item>
+        <item>ग्लेशियर</item>
+        <item>नियॉन</item>
+        <item>पतझड़</item>
+        <item>चेरी ब्लॉसम</item>
+        <item>लैगून</item>
+        <item>रेगिस्तान</item>
+        <item>पन्ना</item>
+        <item>माणिक</item>
+        <item>सुनहरा</item>
+        <item>एम्बर</item>
+        <item>टर्मिनल हरा</item>
+        <item>धुंध</item>
+        <item>आधी रात</item>
+        <item>मखमल</item>
+        <item>रंग अदला-बदली</item>
+        <item>क्रोम</item>
+        <item>नील</item>
+        <item>पॉप डुओटोन</item>
     </string-array>
     <string-array name="player_shading_style_extra_entries">
         <item>ऊपरी फ़ेड</item>

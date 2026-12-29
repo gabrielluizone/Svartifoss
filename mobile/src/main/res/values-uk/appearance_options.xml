@@ -63,6 +63,34 @@
         <item>Срібло</item>
         <item>Цукерка</item>
         <item>8-bit</item>
+        <item>Нуар</item>
+        <item>Селен</item>
+        <item>Миттєве фото</item>
+        <item>Слайд</item>
+        <item>Ретрокольори</item>
+        <item>Какао</item>
+        <item>Іграшкова камера</item>
+        <item>Негатив</item>
+        <item>Персик</item>
+        <item>М\'ята</item>
+        <item>Льодовик</item>
+        <item>Неон</item>
+        <item>Осінь</item>
+        <item>Цвіт вишні</item>
+        <item>Лагуна</item>
+        <item>Пустеля</item>
+        <item>Смарагд</item>
+        <item>Рубін</item>
+        <item>Позолота</item>
+        <item>Бурштин</item>
+        <item>Зелений термінал</item>
+        <item>Серпанок</item>
+        <item>Північ</item>
+        <item>Оксамит</item>
+        <item>Обмін відтінків</item>
+        <item>Хром</item>
+        <item>Індиго</item>
+        <item>Поп-дуотон</item>
     </string-array>
     <string-array name="player_shading_style_extra_entries">
         <item>Верхнє згасання</item>

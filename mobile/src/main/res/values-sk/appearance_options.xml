@@ -63,6 +63,34 @@
         <item>Strieborný</item>
         <item>Bonbón</item>
         <item>8-bit</item>
+        <item>Noir</item>
+        <item>Selén</item>
+        <item>Okamžitá fotka</item>
+        <item>Diapozitív</item>
+        <item>Retro farby</item>
+        <item>Kakao</item>
+        <item>Hračkový fotoaparát</item>
+        <item>Negatív</item>
+        <item>Broskyňa</item>
+        <item>Mäta</item>
+        <item>Ľadovec</item>
+        <item>Neón</item>
+        <item>Jeseň</item>
+        <item>Čerešňový kvet</item>
+        <item>Lagúna</item>
+        <item>Púšť</item>
+        <item>Smaragd</item>
+        <item>Rubín</item>
+        <item>Pozlátené</item>
+        <item>Jantár</item>
+        <item>Terminálová zelená</item>
+        <item>Opar</item>
+        <item>Polnoc</item>
+        <item>Zamat</item>
+        <item>Výmena farieb</item>
+        <item>Chróm</item>
+        <item>Indigo</item>
+        <item>Pop dvojfarebný</item>
     </string-array>
     <string-array name="player_shading_style_extra_entries">
         <item>Horné prolnutí</item>

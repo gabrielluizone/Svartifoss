@@ -63,6 +63,34 @@
         <item>실버</item>
         <item>캔디</item>
         <item>8-bit</item>
+        <item>누아르</item>
+        <item>셀레늄</item>
+        <item>즉석 사진</item>
+        <item>슬라이드 필름</item>
+        <item>레트로 컬러</item>
+        <item>코코아</item>
+        <item>토이 카메라</item>
+        <item>네거티브</item>
+        <item>피치</item>
+        <item>민트</item>
+        <item>빙하</item>
+        <item>네온</item>
+        <item>가을</item>
+        <item>벚꽃</item>
+        <item>라군</item>
+        <item>사막</item>
+        <item>에메랄드</item>
+        <item>루비</item>
+        <item>금박</item>
+        <item>앰버</item>
+        <item>터미널 그린</item>
+        <item>헤이즈</item>
+        <item>한밤중</item>
+        <item>벨벳</item>
+        <item>색상 교환</item>
+        <item>크롬</item>
+        <item>인디고</item>
+        <item>팝 듀오톤</item>
     </string-array>
     <string-array name="player_shading_style_extra_entries">
         <item>상단 페이드</item>

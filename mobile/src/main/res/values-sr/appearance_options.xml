@@ -63,6 +63,34 @@
         <item>Сребро</item>
         <item>Бомбона</item>
         <item>8-bit</item>
+        <item>Ноар</item>
+        <item>Селен</item>
+        <item>Тренутна фотографија</item>
+        <item>Дијапозитив</item>
+        <item>Ретро боје</item>
+        <item>Какао</item>
+        <item>Камера играчка</item>
+        <item>Негатив</item>
+        <item>Бресква</item>
+        <item>Нана</item>
+        <item>Глечер</item>
+        <item>Неон</item>
+        <item>Јесен</item>
+        <item>Цвет трешње</item>
+        <item>Лагуна</item>
+        <item>Пустиња</item>
+        <item>Смарагд</item>
+        <item>Рубин</item>
+        <item>Позлаћено</item>
+        <item>Ћилибар</item>
+        <item>Терминал зелена</item>
+        <item>Измаглица</item>
+        <item>Поноћ</item>
+        <item>Сомот</item>
+        <item>Замена боја</item>
+        <item>Хром</item>
+        <item>Индиго</item>
+        <item>Поп двобојно</item>
     </string-array>
     <string-array name="player_shading_style_extra_entries">
         <item>Горње блеђење</item>

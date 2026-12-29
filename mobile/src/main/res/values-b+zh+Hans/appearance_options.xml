@@ -63,6 +63,34 @@
         <item>银色</item>
         <item>糖果</item>
         <item>8-bit</item>
+        <item>黑色电影</item>
+        <item>硒调</item>
+        <item>拍立得</item>
+        <item>幻灯片胶片</item>
+        <item>复古色彩</item>
+        <item>可可</item>
+        <item>玩具相机</item>
+        <item>负片</item>
+        <item>蜜桃</item>
+        <item>薄荷</item>
+        <item>冰川</item>
+        <item>霓虹</item>
+        <item>秋色</item>
+        <item>樱花</item>
+        <item>泻湖</item>
+        <item>沙漠</item>
+        <item>祖母绿</item>
+        <item>红宝石</item>
+        <item>鎏金</item>
+        <item>琥珀</item>
+        <item>终端绿</item>
+        <item>薄雾</item>
+        <item>午夜</item>
+        <item>丝绒</item>
+        <item>色相互换</item>
+        <item>铬</item>
+        <item>靛蓝</item>
+        <item>波普双色</item>
     </string-array>
     <string-array name="player_shading_style_extra_entries">
         <item>顶部淡化</item>

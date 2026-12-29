@@ -63,6 +63,34 @@
         <item>Argent</item>
         <item>Bonbon</item>
         <item>8-bit</item>
+        <item>Noir</item>
+        <item>Sélénium</item>
+        <item>Photo instantanée</item>
+        <item>Diapositive</item>
+        <item>Couleurs rétro</item>
+        <item>Cacao</item>
+        <item>Appareil jouet</item>
+        <item>Négatif</item>
+        <item>Pêche</item>
+        <item>Menthe</item>
+        <item>Glacier</item>
+        <item>Néon</item>
+        <item>Automne</item>
+        <item>Fleur de cerisier</item>
+        <item>Lagon</item>
+        <item>Désert</item>
+        <item>Émeraude</item>
+        <item>Rubis</item>
+        <item>Doré</item>
+        <item>Ambre</item>
+        <item>Vert terminal</item>
+        <item>Brume</item>
+        <item>Minuit</item>
+        <item>Velours</item>
+        <item>Échange de teintes</item>
+        <item>Chrome</item>
+        <item>Indigo</item>
+        <item>Bichromie pop</item>
     </string-array>
     <string-array name="player_shading_style_extra_entries">
         <item>Fondu supérieur</item>

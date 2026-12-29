@@ -63,6 +63,34 @@
         <item>Plata</item>
         <item>Caramelo</item>
         <item>8-bit</item>
+        <item>Noir</item>
+        <item>Selenio</item>
+        <item>Foto instantánea</item>
+        <item>Diapositiva</item>
+        <item>Color retro</item>
+        <item>Cacao</item>
+        <item>Cámara de juguete</item>
+        <item>Negativo</item>
+        <item>Melocotón</item>
+        <item>Menta</item>
+        <item>Glaciar</item>
+        <item>Neón</item>
+        <item>Otoño</item>
+        <item>Flor de cerezo</item>
+        <item>Laguna</item>
+        <item>Desierto</item>
+        <item>Esmeralda</item>
+        <item>Rubí</item>
+        <item>Dorado</item>
+        <item>Ámbar</item>
+        <item>Verde terminal</item>
+        <item>Bruma</item>
+        <item>Medianoche</item>
+        <item>Terciopelo</item>
+        <item>Intercambio de tonos</item>
+        <item>Cromo</item>
+        <item>Índigo</item>
+        <item>Duotono pop</item>
     </string-array>
     <string-array name="player_shading_style_extra_entries">
         <item>Fundido superior</item>
