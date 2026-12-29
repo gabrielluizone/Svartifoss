@@ -2290,12 +2290,22 @@
         <item>درخشش</item>
         <item>برجسته</item>
         <item>ملایم</item>
+        <item>عمیق</item>
+        <item>هاله</item>
+        <item>نئون</item>
+        <item>تیز</item>
+        <item>شناور</item>
+        <item>مه</item>
+        <item>مهر</item>
     </string-array>
     <string-array name="wear_text_shadow_color_entries">
         <item>سیاه</item>
         <item>رنگ آلبوم</item>
         <item>سفید</item>
         <item>سفارشی</item>
+        <item>خاکستری</item>
+        <item>رنگ روشن آلبوم</item>
+        <item>رنگ تیره آلبوم</item>
     </string-array>
 
     <!-- Title/artist outline. Entries pair with the untranslated
@@ -2312,6 +2322,9 @@
         <item>نازک</item>
         <item>متوسط</item>
         <item>ضخیم</item>
+        <item>ظریف</item>
+        <item>ضخیم</item>
+        <item>پوستر</item>
     </string-array>
 
     <!-- Title/artist text backdrop. Entries pair with the untranslated
@@ -2330,6 +2343,9 @@
         <item>هایلایت</item>
         <item>ملایم</item>
         <item>توپر</item>
+        <item>پرده</item>
+        <item>متوسط</item>
+        <item>غلیظ</item>
     </string-array>
 
     <string-array name="wear_text_block_align_entries">
@@ -2737,6 +2753,9 @@
         <item>حروف بزرگ</item>
         <item>حروف کوچک</item>
         <item>حالت عنوان</item>
+        <item>مانند جمله</item>
+        <item>حروف متناوب</item>
+        <item>حروف وارونه</item>
     </string-array>
     <string name="wear_text_font_follow">پیروی از قلم سراسری</string>
     <string name="category_wf_typography_track_time">زمان قطعه</string>

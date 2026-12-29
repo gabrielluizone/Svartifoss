@@ -31,9 +31,12 @@ class TextBackdropTest {
     @Test
     fun `the styles are ordered from faintest to most opaque`() {
         val alphas = listOf(
+                TextBackdropStyle.VEIL,
                 TextBackdropStyle.SOFT,
                 TextBackdropStyle.HIGHLIGHT,
-                TextBackdropStyle.BLOCK
+                TextBackdropStyle.MEDIUM,
+                TextBackdropStyle.BLOCK,
+                TextBackdropStyle.DENSE
         ).map { spec(it, opacity = 100).alpha }
 
         assertEquals(alphas.sorted(), alphas)

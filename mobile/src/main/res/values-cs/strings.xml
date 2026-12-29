@@ -2338,12 +2338,22 @@ Kdykoli Vibration Center zavibruje hodinkami, Svartifoss zobrazí vyskakovací o
         <item>Záře</item>
         <item>Nadzvednutý</item>
         <item>Jemný</item>
+        <item>Hluboký</item>
+        <item>Svatozář</item>
+        <item>Neon</item>
+        <item>Ostrý</item>
+        <item>Vzdálený</item>
+        <item>Mlha</item>
+        <item>Razítko</item>
     </string-array>
     <string-array name="wear_text_shadow_color_entries">
         <item>Černá</item>
         <item>Barva alba</item>
         <item>Bílá</item>
         <item>Vlastní</item>
+        <item>Šedá</item>
+        <item>Světlá barva alba</item>
+        <item>Tmavá barva alba</item>
     </string-array>
 
     <!-- Title/artist outline. Entries pair with the untranslated
@@ -2360,6 +2370,9 @@ Kdykoli Vibration Center zavibruje hodinkami, Svartifoss zobrazí vyskakovací o
         <item>Tenký</item>
         <item>Střední</item>
         <item>Tlustý</item>
+        <item>Jemný</item>
+        <item>Těžký</item>
+        <item>Plakát</item>
     </string-array>
 
     <!-- Title/artist text backdrop. Entries pair with the untranslated
@@ -2378,6 +2391,9 @@ Kdykoli Vibration Center zavibruje hodinkami, Svartifoss zobrazí vyskakovací o
         <item>Zvýrazňovač</item>
         <item>Jemný</item>
         <item>Blok</item>
+        <item>Závoj</item>
+        <item>Střední</item>
+        <item>Hustý</item>
     </string-array>
 
     <string-array name="wear_text_block_align_entries">
@@ -2785,6 +2801,9 @@ Kdykoli Vibration Center zavibruje hodinkami, Svartifoss zobrazí vyskakovací o
         <item>VELKÁ PÍSMENA</item>
         <item>malá písmena</item>
         <item>Velká počáteční písmena</item>
+        <item>Jako věta</item>
+        <item>sTřÍdAvĚ</item>
+        <item>oBRÁCENĚ</item>
     </string-array>
     <string name="wear_text_font_follow">Použít globální písmo</string>
     <string name="category_wf_typography_track_time">Čas skladby</string>

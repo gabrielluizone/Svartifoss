@@ -2326,12 +2326,22 @@ Mỗi khi Vibration Center làm đồng hồ rung, Svartifoss sẽ hiển thị 
         <item>Phát sáng</item>
         <item>Nổi lên</item>
         <item>Nhẹ</item>
+        <item>Đậm</item>
+        <item>Quầng sáng</item>
+        <item>Neon</item>
+        <item>Sắc nét</item>
+        <item>Lơ lửng</item>
+        <item>Sương</item>
+        <item>Con dấu</item>
     </string-array>
     <string-array name="wear_text_shadow_color_entries">
         <item>Đen</item>
         <item>Màu album</item>
         <item>Trắng</item>
         <item>Tùy chỉnh</item>
+        <item>Xám</item>
+        <item>Màu album sáng</item>
+        <item>Màu album tối</item>
     </string-array>
 
     <!-- Title/artist outline. Entries pair with the untranslated
@@ -2348,6 +2358,9 @@ Mỗi khi Vibration Center làm đồng hồ rung, Svartifoss sẽ hiển thị 
         <item>Mỏng</item>
         <item>Vừa</item>
         <item>Dày</item>
+        <item>Mảnh</item>
+        <item>Dày</item>
+        <item>Áp phích</item>
     </string-array>
 
     <!-- Title/artist text backdrop. Entries pair with the untranslated
@@ -2366,6 +2379,9 @@ Mỗi khi Vibration Center làm đồng hồ rung, Svartifoss sẽ hiển thị 
         <item>Bút dạ quang</item>
         <item>Nhẹ</item>
         <item>Khối</item>
+        <item>Mạng che</item>
+        <item>Vừa</item>
+        <item>Dày đặc</item>
     </string-array>
 
     <string-array name="wear_text_block_align_entries">
@@ -2773,6 +2789,9 @@ Mỗi khi Vibration Center làm đồng hồ rung, Svartifoss sẽ hiển thị 
         <item>CHỮ HOA</item>
         <item>chữ thường</item>
         <item>Viết Hoa Chữ Cái Đầu</item>
+        <item>Như câu văn</item>
+        <item>xEn Kẽ</item>
+        <item>đẢO nGƯỢC</item>
     </string-array>
     <string name="wear_text_font_follow">Theo kiểu chữ toàn cục</string>
     <string name="category_wf_typography_track_time">Thời gian bài hát</string>

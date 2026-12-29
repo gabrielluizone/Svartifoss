@@ -2298,12 +2298,22 @@
         <item>Свечение</item>
         <item>Приподнятая</item>
         <item>Едва заметная</item>
+        <item>Глубокая</item>
+        <item>Ореол</item>
+        <item>Неон</item>
+        <item>Чёткая</item>
+        <item>Парящая</item>
+        <item>Дымка</item>
+        <item>Штамп</item>
     </string-array>
     <string-array name="wear_text_shadow_color_entries">
         <item>Чёрный</item>
         <item>Цвет альбома</item>
         <item>Белый</item>
         <item>Свой</item>
+        <item>Серый</item>
+        <item>Светлый цвет альбома</item>
+        <item>Тёмный цвет альбома</item>
     </string-array>
 
     <!-- Title/artist outline. Entries pair with the untranslated
@@ -2320,6 +2330,9 @@
         <item>Тонкая</item>
         <item>Средняя</item>
         <item>Толстая</item>
+        <item>Тонкий</item>
+        <item>Толстый</item>
+        <item>Плакат</item>
     </string-array>
 
     <!-- Title/artist text backdrop. Entries pair with the untranslated
@@ -2338,6 +2351,9 @@
         <item>Маркер</item>
         <item>Лёгкая</item>
         <item>Блок</item>
+        <item>Вуаль</item>
+        <item>Средний</item>
+        <item>Плотный</item>
     </string-array>
 
     <string-array name="wear_text_block_align_entries">
@@ -2745,6 +2761,9 @@
         <item>ПРОПИСНЫЕ</item>
         <item>строчные</item>
         <item>Начальные Прописные</item>
+        <item>Как в предложении</item>
+        <item>чЕрЕдУюЩиЕсЯ</item>
+        <item>иНВЕРСИЯ</item>
     </string-array>
     <string name="wear_text_font_follow">Следовать глобальному шрифту</string>
     <string name="category_wf_typography_track_time">Время трека</string>

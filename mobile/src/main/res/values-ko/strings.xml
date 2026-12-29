@@ -2303,12 +2303,22 @@
         <item>발광</item>
         <item>떠오름</item>
         <item>은은하게</item>
+        <item>딥</item>
+        <item>후광</item>
+        <item>네온</item>
+        <item>선명</item>
+        <item>떠 있는</item>
+        <item>안개</item>
+        <item>스탬프</item>
     </string-array>
     <string-array name="wear_text_shadow_color_entries">
         <item>검정</item>
         <item>앨범 색상</item>
         <item>흰색</item>
         <item>사용자 지정</item>
+        <item>회색</item>
+        <item>밝은 앨범 색</item>
+        <item>어두운 앨범 색</item>
     </string-array>
 
     <!-- Title/artist outline. Entries pair with the untranslated
@@ -2325,6 +2335,9 @@
         <item>얇게</item>
         <item>보통</item>
         <item>두껍게</item>
+        <item>가늘게</item>
+        <item>두껍게</item>
+        <item>포스터</item>
     </string-array>
 
     <!-- Title/artist text backdrop. Entries pair with the untranslated
@@ -2343,6 +2356,9 @@
         <item>형광펜</item>
         <item>은은하게</item>
         <item>블록</item>
+        <item>베일</item>
+        <item>중간</item>
+        <item>진하게</item>
     </string-array>
 
     <string-array name="wear_text_block_align_entries">
@@ -2750,6 +2766,9 @@
         <item>대문자</item>
         <item>소문자</item>
         <item>제목 형식</item>
+        <item>문장형</item>
+        <item>대소문자 번갈아</item>
+        <item>대소문자 반전</item>
     </string-array>
     <string name="wear_text_font_follow">전역 서체 따르기</string>
     <string name="category_wf_typography_track_time">트랙 시간</string>

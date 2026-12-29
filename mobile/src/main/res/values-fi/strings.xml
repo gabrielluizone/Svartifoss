@@ -2307,12 +2307,22 @@
         <item>Hehku</item>
         <item>Kohotettu</item>
         <item>Hienovarainen</item>
+        <item>Syvä</item>
+        <item>Sädekehä</item>
+        <item>Neon</item>
+        <item>Terävä</item>
+        <item>Leijuva</item>
+        <item>Usva</item>
+        <item>Leima</item>
     </string-array>
     <string-array name="wear_text_shadow_color_entries">
         <item>Musta</item>
         <item>Albumin väri</item>
         <item>Valkoinen</item>
         <item>Oma</item>
+        <item>Harmaa</item>
+        <item>Vaalea albumin väri</item>
+        <item>Tumma albumin väri</item>
     </string-array>
 
     <!-- Title/artist outline. Entries pair with the untranslated
@@ -2329,6 +2339,9 @@
         <item>Ohut</item>
         <item>Keskipaksu</item>
         <item>Paksu</item>
+        <item>Hieno</item>
+        <item>Paksu</item>
+        <item>Juliste</item>
     </string-array>
 
     <!-- Title/artist text backdrop. Entries pair with the untranslated
@@ -2347,6 +2360,9 @@
         <item>Korostus</item>
         <item>Pehmeä</item>
         <item>Palkki</item>
+        <item>Harso</item>
+        <item>Keskitaso</item>
+        <item>Tiheä</item>
     </string-array>
 
     <string-array name="wear_text_block_align_entries">
@@ -2754,6 +2770,9 @@
         <item>ISOT KIRJAIMET</item>
         <item>pienet kirjaimet</item>
         <item>Otsikkotyyli</item>
+        <item>Kuin lause</item>
+        <item>vUoRoTeLlEn</item>
+        <item>kÄÄNTEINEN</item>
     </string-array>
     <string name="wear_text_font_follow">Noudata yleistä kirjasintyyppiä</string>
     <string name="category_wf_typography_track_time">Kappaleen aika</string>

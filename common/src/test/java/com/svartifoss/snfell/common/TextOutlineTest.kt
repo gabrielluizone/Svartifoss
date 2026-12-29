@@ -60,9 +60,12 @@ class TextOutlineTest {
     fun `the styles are ordered from thinnest to heaviest`() {
         val widths = listOf(
                 TextOutlineStyle.HAIRLINE,
+                TextOutlineStyle.FINE,
                 TextOutlineStyle.THIN,
                 TextOutlineStyle.MEDIUM,
-                TextOutlineStyle.BOLD
+                TextOutlineStyle.BOLD,
+                TextOutlineStyle.HEAVY,
+                TextOutlineStyle.POSTER
         ).map { spec(it).strokeWidthPx(textSizePx = 200f, density = 1f) }
 
         assertEquals(widths.sorted(), widths)

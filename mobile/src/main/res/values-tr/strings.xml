@@ -2326,12 +2326,22 @@ Vibration Center saati titrettiğinde Svartifoss bildirim metnini bir açılır 
         <item>Parıltı</item>
         <item>Yükseltilmiş</item>
         <item>İnce</item>
+        <item>Derin</item>
+        <item>Hale</item>
+        <item>Neon</item>
+        <item>Keskin</item>
+        <item>Süzülen</item>
+        <item>Sis</item>
+        <item>Damga</item>
     </string-array>
     <string-array name="wear_text_shadow_color_entries">
         <item>Siyah</item>
         <item>Albüm rengi</item>
         <item>Beyaz</item>
         <item>Özel</item>
+        <item>Gri</item>
+        <item>Açık albüm rengi</item>
+        <item>Koyu albüm rengi</item>
     </string-array>
 
     <!-- Title/artist outline. Entries pair with the untranslated
@@ -2348,6 +2358,9 @@ Vibration Center saati titrettiğinde Svartifoss bildirim metnini bir açılır 
         <item>İnce</item>
         <item>Orta</item>
         <item>Kalın</item>
+        <item>İnce</item>
+        <item>Kalın</item>
+        <item>Afiş</item>
     </string-array>
 
     <!-- Title/artist text backdrop. Entries pair with the untranslated
@@ -2366,6 +2379,9 @@ Vibration Center saati titrettiğinde Svartifoss bildirim metnini bir açılır 
         <item>Vurgu</item>
         <item>Hafif</item>
         <item>Blok</item>
+        <item>Tül</item>
+        <item>Orta</item>
+        <item>Yoğun</item>
     </string-array>
 
     <string-array name="wear_text_block_align_entries">
@@ -2773,6 +2789,9 @@ Vibration Center saati titrettiğinde Svartifoss bildirim metnini bir açılır 
         <item>BÜYÜK HARF</item>
         <item>küçük harf</item>
         <item>Başlık Biçimi</item>
+        <item>Cümle düzeni</item>
+        <item>dEğİşMeLi</item>
+        <item>tERS</item>
     </string-array>
     <string name="wear_text_font_follow">Genel yazı tipini izle</string>
     <string name="category_wf_typography_track_time">Parça süresi</string>

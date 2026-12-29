@@ -2311,12 +2311,22 @@
         <item>Сјај</item>
         <item>Подигнута</item>
         <item>Суптилна</item>
+        <item>Дубока</item>
+        <item>Ореол</item>
+        <item>Неон</item>
+        <item>Оштра</item>
+        <item>Лебдећа</item>
+        <item>Магла</item>
+        <item>Печат</item>
     </string-array>
     <string-array name="wear_text_shadow_color_entries">
         <item>Црна</item>
         <item>Боја албума</item>
         <item>Бела</item>
         <item>Прилагођена</item>
+        <item>Сива</item>
+        <item>Светла боја албума</item>
+        <item>Тамна боја албума</item>
     </string-array>
 
     <!-- Title/artist outline. Entries pair with the untranslated
@@ -2333,6 +2343,9 @@
         <item>Танак</item>
         <item>Средњи</item>
         <item>Дебео</item>
+        <item>Фино</item>
+        <item>Дебело</item>
+        <item>Плакат</item>
     </string-array>
 
     <!-- Title/artist text backdrop. Entries pair with the untranslated
@@ -2351,6 +2364,9 @@
         <item>Маркер</item>
         <item>Блага</item>
         <item>Блок</item>
+        <item>Вео</item>
+        <item>Средње</item>
+        <item>Густо</item>
     </string-array>
 
     <string-array name="wear_text_block_align_entries">
@@ -2758,6 +2774,9 @@
         <item>ВЕЛИКА СЛОВА</item>
         <item>мала слова</item>
         <item>Почетно Велико Слово</item>
+        <item>Као реченица</item>
+        <item>нАиЗмЕнИчНо</item>
+        <item>оБРНУТО</item>
     </string-array>
     <string name="wear_text_font_follow">Прати глобалну типографију</string>
     <string name="category_wf_typography_track_time">Време песме</string>

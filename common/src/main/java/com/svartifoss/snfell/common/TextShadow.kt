@@ -36,7 +36,28 @@ enum class TextShadowStyle(
     LIFT("lift", 5f, 2.5f, .60f),
 
     /** Barely there. For a face whose composition is already dark enough to carry the text. */
-    WHISPER("whisper", 2f, .5f, .35f);
+    WHISPER("whisper", 2f, .5f, .35f),
+
+    /** Dark and close under the letters, for busy covers that Soft cannot carry. */
+    DEEP("deep", 4f, 2.5f, .85f),
+
+    /** A wide, centred light around the text, softer and larger than Glow. */
+    HALO("halo", 9f, 0f, .55f),
+
+    /** A tight glow at full strength: the text looks lit from inside. */
+    NEON("neon", 4f, 0f, 1f),
+
+    /** A sharp shadow a hair below the letters, for small text. */
+    CRISP("crisp", 0f, .75f, .9f),
+
+    /** Far below and very soft, as if the text floated well above the cover. */
+    DRIFT("drift", 8f, 4f, .5f),
+
+    /** A cloud of shade with almost no offset. */
+    MIST("mist", 9f, 1f, .42f),
+
+    /** A hard copy set well below the letters, like a rubber stamp printed twice. */
+    STAMP("stamp", 0f, 3f, .85f);
 
     val isNone: Boolean get() = this == NONE
 
@@ -64,7 +85,16 @@ enum class TextShadowColorMode(val preferenceValue: String) {
     /** White — for dark text on a light face, where black would do nothing. */
     WHITE("white"),
 
-    CUSTOM("custom");
+    CUSTOM("custom"),
+
+    /** A neutral grey, between black and white. */
+    GREY("grey"),
+
+    /** The album accent lifted halfway to white. */
+    ALBUM_LIGHT("album_light"),
+
+    /** The album accent lowered halfway to black. */
+    ALBUM_DARK("album_dark");
 
     companion object {
         fun fromPreference(value: String?): TextShadowColorMode =
@@ -154,6 +184,16 @@ data class TextShadowSpec(
             TextShadowColorMode.WHITE -> OPAQUE_WHITE
             TextShadowColorMode.ALBUM -> accent?.let { it or ALPHA_MASK } ?: OPAQUE_BLACK
             TextShadowColorMode.CUSTOM -> parseHexRgb(customColor) ?: OPAQUE_BLACK
+            TextShadowColorMode.GREY -> OPAQUE_GREY
+            TextShadowColorMode.ALBUM_LIGHT -> accent?.let { mix(it, OPAQUE_WHITE) } ?: OPAQUE_WHITE
+            TextShadowColorMode.ALBUM_DARK -> accent?.let { mix(it, OPAQUE_BLACK) } ?: OPAQUE_BLACK
+        }
+
+        /** Halfway from [color] to [toward], channel by channel, opaque. */
+        fun mix(color: Int, toward: Int): Int {
+            fun channel(value: Int, shift: Int) = (value shr shift) and 0xFF
+            fun half(shift: Int) = (channel(color, shift) + channel(toward, shift)) / 2
+            return ALPHA_MASK or (half(16) shl 16) or (half(8) shl 8) or half(0)
         }
 
         /** `#RRGGBB` (or a bare `RRGGBB`) to opaque ARGB, or null for anything else. */
@@ -176,5 +216,6 @@ data class TextShadowSpec(
         private const val ALPHA_MASK = 0xFF000000.toInt()
         private const val OPAQUE_BLACK = 0xFF000000.toInt()
         private const val OPAQUE_WHITE = 0xFFFFFFFF.toInt()
+        private const val OPAQUE_GREY = 0xFF808080.toInt()
     }
 }

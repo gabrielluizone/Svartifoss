@@ -2311,12 +2311,22 @@
         <item>זוהר</item>
         <item>מורם</item>
         <item>עדין</item>
+        <item>עמוק</item>
+        <item>הילה</item>
+        <item>ניאון</item>
+        <item>חד</item>
+        <item>מרחף</item>
+        <item>ערפל</item>
+        <item>חותמת</item>
     </string-array>
     <string-array name="wear_text_shadow_color_entries">
         <item>שחור</item>
         <item>צבע האלבום</item>
         <item>לבן</item>
         <item>מותאם</item>
+        <item>אפור</item>
+        <item>צבע אלבום בהיר</item>
+        <item>צבע אלבום כהה</item>
     </string-array>
 
     <!-- Title/artist outline. Entries pair with the untranslated
@@ -2333,6 +2343,9 @@
         <item>דק</item>
         <item>בינוני</item>
         <item>עבה</item>
+        <item>דק מאוד</item>
+        <item>עבה</item>
+        <item>פוסטר</item>
     </string-array>
 
     <!-- Title/artist text backdrop. Entries pair with the untranslated
@@ -2351,6 +2364,9 @@
         <item>הדגשה</item>
         <item>עדין</item>
         <item>מלא</item>
+        <item>הינומה</item>
+        <item>בינוני</item>
+        <item>דחוס</item>
     </string-array>
 
     <string-array name="wear_text_block_align_entries">
@@ -2758,6 +2774,9 @@
         <item>אותיות גדולות</item>
         <item>אותיות קטנות</item>
         <item>רישיות כותרת</item>
+        <item>כמו משפט</item>
+        <item>אותיות מתחלפות</item>
+        <item>אותיות הפוכות</item>
     </string-array>
     <string name="wear_text_font_follow">שימוש בגופן הכללי</string>
     <string name="category_wf_typography_track_time">זמן רצועה</string>

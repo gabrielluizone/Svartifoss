@@ -2330,12 +2330,22 @@ Tuwing pina-vibrate ng Vibration Center ang relo, magpapakita ang Svartifoss ng 
         <item>Liwanag</item>
         <item>Nakaangat</item>
         <item>Banayad</item>
+        <item>Malalim</item>
+        <item>Halo</item>
+        <item>Neon</item>
+        <item>Matalas</item>
+        <item>Lumulutang</item>
+        <item>Ulap</item>
+        <item>Tatak</item>
     </string-array>
     <string-array name="wear_text_shadow_color_entries">
         <item>Itim</item>
         <item>Kulay ng album</item>
         <item>Puti</item>
         <item>Custom</item>
+        <item>Abo</item>
+        <item>Mapusyaw na kulay ng album</item>
+        <item>Madilim na kulay ng album</item>
     </string-array>
 
     <!-- Title/artist outline. Entries pair with the untranslated
@@ -2352,6 +2362,9 @@ Tuwing pina-vibrate ng Vibration Center ang relo, magpapakita ang Svartifoss ng 
         <item>Manipis</item>
         <item>Katamtaman</item>
         <item>Makapal</item>
+        <item>Pino</item>
+        <item>Makapal</item>
+        <item>Poster</item>
     </string-array>
 
     <!-- Title/artist text backdrop. Entries pair with the untranslated
@@ -2370,6 +2383,9 @@ Tuwing pina-vibrate ng Vibration Center ang relo, magpapakita ang Svartifoss ng 
         <item>Highlight</item>
         <item>Banayad</item>
         <item>Solido</item>
+        <item>Belo</item>
+        <item>Katamtaman</item>
+        <item>Siksik</item>
     </string-array>
 
     <string-array name="wear_text_block_align_entries">
@@ -2777,6 +2793,9 @@ Tuwing pina-vibrate ng Vibration Center ang relo, magpapakita ang Svartifoss ng 
         <item>UPPERCASE</item>
         <item>lowercase</item>
         <item>Title Case</item>
+        <item>Pangungusap</item>
+        <item>sAlItAn</item>
+        <item>bALIKTAD</item>
     </string-array>
     <string name="wear_text_font_follow">Sundin ang global na typeface</string>
     <string name="category_wf_typography_track_time">Oras ng track</string>

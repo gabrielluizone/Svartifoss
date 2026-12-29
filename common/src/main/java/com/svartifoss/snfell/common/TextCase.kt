@@ -15,7 +15,13 @@ enum class TextCase(val preferenceValue: String) {
     NORMAL("normal"),
     UPPERCASE("uppercase"),
     LOWERCASE("lowercase"),
-    TITLE_CASE("title_case");
+    TITLE_CASE("title_case"),
+    /** Only the first letter capital: "Like a sentence". */
+    SENTENCE("sentence"),
+    /** Every other letter capital, starting low: "aLtErNaTiNg". */
+    ALTERNATING("alternating"),
+    /** Each letter in the other case: "sWAP". */
+    INVERTED("inverted");
 
     fun apply(text: String): String = when (this) {
         NORMAL -> text
@@ -23,6 +29,32 @@ enum class TextCase(val preferenceValue: String) {
         LOWERCASE -> text.lowercase()
         TITLE_CASE -> text.lowercase().replace(TITLE_CASE_WORD_START) { match ->
             match.groupValues[1] + match.groupValues[2] + match.groupValues[3].uppercase()
+        }
+        SENTENCE -> text.lowercase().let { lower ->
+            val first = lower.indexOfFirst(Char::isLetter)
+            if (first < 0) lower
+            else lower.substring(0, first) + lower.substring(first, first + 1).uppercase() +
+                    lower.substring(first + 1)
+        }
+        ALTERNATING -> buildString(text.length) {
+            var upper = false
+            for (character in text) {
+                if (character.isLetter()) {
+                    append(if (upper) character.uppercaseChar() else character.lowercaseChar())
+                    upper = !upper
+                } else {
+                    append(character)
+                }
+            }
+        }
+        INVERTED -> buildString(text.length) {
+            for (character in text) {
+                append(when {
+                    character.isUpperCase() -> character.lowercaseChar()
+                    character.isLowerCase() -> character.uppercaseChar()
+                    else -> character
+                })
+            }
         }
     }
 

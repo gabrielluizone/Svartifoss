@@ -2294,12 +2294,22 @@
         <item>Strălucire</item>
         <item>Ridicată</item>
         <item>Discretă</item>
+        <item>Adâncă</item>
+        <item>Aură</item>
+        <item>Neon</item>
+        <item>Clară</item>
+        <item>Plutitoare</item>
+        <item>Ceață</item>
+        <item>Ștampilă</item>
     </string-array>
     <string-array name="wear_text_shadow_color_entries">
         <item>Negru</item>
         <item>Culoarea albumului</item>
         <item>Alb</item>
         <item>Personalizată</item>
+        <item>Gri</item>
+        <item>Culoarea albumului deschisă</item>
+        <item>Culoarea albumului închisă</item>
     </string-array>
 
     <!-- Title/artist outline. Entries pair with the untranslated
@@ -2316,6 +2326,9 @@
         <item>Subțire</item>
         <item>Mediu</item>
         <item>Gros</item>
+        <item>Fin</item>
+        <item>Gros</item>
+        <item>Afiș</item>
     </string-array>
 
     <!-- Title/artist text backdrop. Entries pair with the untranslated
@@ -2334,6 +2347,9 @@
         <item>Evidențiere</item>
         <item>Discret</item>
         <item>Bloc</item>
+        <item>Voal</item>
+        <item>Mediu</item>
+        <item>Dens</item>
     </string-array>
 
     <string-array name="wear_text_block_align_entries">
@@ -2741,6 +2757,9 @@
         <item>MAJUSCULE</item>
         <item>litere mici</item>
         <item>Inițiale Majuscule</item>
+        <item>Ca o propoziție</item>
+        <item>aLtErNaT</item>
+        <item>iNVERSAT</item>
     </string-array>
     <string name="wear_text_font_follow">Urmează tipul de literă global</string>
     <string name="category_wf_typography_track_time">Timp piesă</string>

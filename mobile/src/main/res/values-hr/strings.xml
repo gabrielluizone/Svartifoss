@@ -2311,12 +2311,22 @@
         <item>Sjaj</item>
         <item>Podignuta</item>
         <item>Suptilna</item>
+        <item>Duboka</item>
+        <item>Aureola</item>
+        <item>Neon</item>
+        <item>Oštra</item>
+        <item>Lebdeća</item>
+        <item>Magla</item>
+        <item>Pečat</item>
     </string-array>
     <string-array name="wear_text_shadow_color_entries">
         <item>Crna</item>
         <item>Boja albuma</item>
         <item>Bijela</item>
         <item>Prilagođena</item>
+        <item>Siva</item>
+        <item>Svijetla boja albuma</item>
+        <item>Tamna boja albuma</item>
     </string-array>
 
     <!-- Title/artist outline. Entries pair with the untranslated
@@ -2333,6 +2343,9 @@
         <item>Tanak</item>
         <item>Srednji</item>
         <item>Debeo</item>
+        <item>Fino</item>
+        <item>Debelo</item>
+        <item>Plakat</item>
     </string-array>
 
     <!-- Title/artist text backdrop. Entries pair with the untranslated
@@ -2351,6 +2364,9 @@
         <item>Marker</item>
         <item>Blaga</item>
         <item>Blok</item>
+        <item>Veo</item>
+        <item>Srednje</item>
+        <item>Gusto</item>
     </string-array>
 
     <string-array name="wear_text_block_align_entries">
@@ -2758,6 +2774,9 @@
         <item>VELIKA SLOVA</item>
         <item>mala slova</item>
         <item>Početno Veliko Slovo</item>
+        <item>Kao rečenica</item>
+        <item>nAiZmJeNiČnO</item>
+        <item>oBRNUTO</item>
     </string-array>
     <string name="wear_text_font_follow">Prati globalnu tipografiju</string>
     <string name="category_wf_typography_track_time">Vrijeme pjesme</string>

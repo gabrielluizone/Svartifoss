@@ -355,6 +355,9 @@
         <item>UPPERCASE</item>
         <item>lowercase</item>
         <item>Title Case</item>
+        <item>వాక్యం లాగా</item>
+        <item>మారే అక్షరాలు</item>
+        <item>తిరగబడిన అక్షరాలు</item>
     </string-array>
     <string name="wear_text_font_follow">గ్లోబల్ టైప్‌ఫేస్‌ను అనుసరించు</string>
     <string name="category_wf_typography_track_time">ట్రాక్ సమయం</string>
@@ -1788,12 +1791,22 @@
         <item>గ్లో</item>
         <item>ఎత్తిన</item>
         <item>సూక్ష్మ</item>
+        <item>గాఢమైన</item>
+        <item>కాంతివలయం</item>
+        <item>నియాన్</item>
+        <item>పదునైన</item>
+        <item>తేలియాడే</item>
+        <item>పొగమంచు</item>
+        <item>ముద్ర</item>
     </string-array>
     <string-array name="wear_text_shadow_color_entries">
         <item>నలుపు</item>
         <item>ఆల్బమ్ రంగు</item>
         <item>తెలుపు</item>
         <item>అనుకూల</item>
+        <item>బూడిద</item>
+        <item>లేత ఆల్బమ్ రంగు</item>
+        <item>ముదురు ఆల్బమ్ రంగు</item>
     </string-array>
     <string name="setting_wear_title_outline_style">శీర్షిక అవుట్‌లైన్</string>
     <string name="setting_wear_title_outline_color">శీర్షిక అవుట్‌లైన్ రంగు</string>
@@ -1807,6 +1820,9 @@
         <item>సన్నని</item>
         <item>మధ్యస్థ</item>
         <item>బోల్డ్</item>
+        <item>సన్నని</item>
+        <item>మందమైన</item>
+        <item>పోస్టర్</item>
     </string-array>
     <string name="setting_wear_title_text_bg_style">శీర్షిక బ్యాక్‌డ్రాప్</string>
     <string name="setting_wear_title_text_bg_color">శీర్షిక బ్యాక్‌డ్రాప్ రంగు</string>
@@ -1822,6 +1838,9 @@
         <item>హైలైట్</item>
         <item>మృదువైన</item>
         <item>బ్లాక్</item>
+        <item>ముసుగు</item>
+        <item>మధ్యస్థం</item>
+        <item>దట్టమైన</item>
     </string-array>
     <string name="setting_wear_seek_marker">స్థానం గుర్తు</string>
     <string name="setting_wear_seek_marker_description">ట్రాక్ ఎక్కడ ఉందో చూపే progress ring పై చిన్న గీత స్క్రీన్‌పై ఎప్పుడు ఉంటుందో.</string>

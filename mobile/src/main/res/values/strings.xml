@@ -2350,6 +2350,9 @@
         <item>UPPERCASE</item>
         <item>lowercase</item>
         <item>Title Case</item>
+        <item>Sentence case</item>
+        <item>aLtErNaTiNg</item>
+        <item>iNVERTED</item>
     </string-array>
 
     <string name="setting_wear_font_all_screens">Use font everywhere</string>
@@ -2402,6 +2405,13 @@
         <item>Glow</item>
         <item>Lift</item>
         <item>Subtle</item>
+        <item>Deep</item>
+        <item>Halo</item>
+        <item>Neon</item>
+        <item>Crisp</item>
+        <item>Drift</item>
+        <item>Mist</item>
+        <item>Stamp</item>
     </string-array>
     <string-array name="wear_text_shadow_style_values">
         <item>none</item>
@@ -2410,18 +2420,31 @@
         <item>glow</item>
         <item>lift</item>
         <item>whisper</item>
+        <item>deep</item>
+        <item>halo</item>
+        <item>neon</item>
+        <item>crisp</item>
+        <item>drift</item>
+        <item>mist</item>
+        <item>stamp</item>
     </string-array>
     <string-array name="wear_text_shadow_color_entries">
         <item>Black</item>
         <item>Album color</item>
         <item>White</item>
         <item>Custom</item>
+        <item>Grey</item>
+        <item>Light album color</item>
+        <item>Dark album color</item>
     </string-array>
     <string-array name="wear_text_shadow_color_values">
         <item>black</item>
         <item>album</item>
         <item>white</item>
         <item>custom</item>
+        <item>grey</item>
+        <item>album_light</item>
+        <item>album_dark</item>
     </string-array>
     <string name="setting_wear_title_outline_style">Title outline</string>
     <string name="setting_wear_title_outline_color">Title outline color</string>
@@ -2435,6 +2458,9 @@
         <item>Thin</item>
         <item>Medium</item>
         <item>Bold</item>
+        <item>Fine</item>
+        <item>Heavy</item>
+        <item>Poster</item>
     </string-array>
     <string-array name="wear_text_outline_style_values">
         <item>none</item>
@@ -2442,6 +2468,9 @@
         <item>thin</item>
         <item>medium</item>
         <item>bold</item>
+        <item>fine</item>
+        <item>heavy</item>
+        <item>poster</item>
     </string-array>
     <string name="setting_wear_title_text_bg_style">Title backdrop</string>
     <string name="setting_wear_title_text_bg_color">Title backdrop color</string>
@@ -2457,12 +2486,18 @@
         <item>Highlight</item>
         <item>Soft</item>
         <item>Block</item>
+        <item>Veil</item>
+        <item>Medium</item>
+        <item>Dense</item>
     </string-array>
     <string-array name="wear_text_backdrop_style_values">
         <item>none</item>
         <item>highlight</item>
         <item>soft</item>
         <item>block</item>
+        <item>veil</item>
+        <item>medium</item>
+        <item>dense</item>
     </string-array>
     <string name="setting_wear_seek_marker">Position mark</string>
     <string name="setting_wear_seek_marker_description">When the short line across the progress ring marking where the track is stays on screen.</string>

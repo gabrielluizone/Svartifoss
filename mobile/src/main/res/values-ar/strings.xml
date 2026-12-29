@@ -2346,12 +2346,22 @@ Svartifoss — أعمدة بازلت سوداء
         <item>توهّج</item>
         <item>مرتفع</item>
         <item>خفيف</item>
+        <item>عميق</item>
+        <item>هالة</item>
+        <item>نيون</item>
+        <item>حاد</item>
+        <item>منجرف</item>
+        <item>ضباب</item>
+        <item>ختم</item>
     </string-array>
     <string-array name="wear_text_shadow_color_entries">
         <item>أسود</item>
         <item>لون الألبوم</item>
         <item>أبيض</item>
         <item>مخصص</item>
+        <item>رمادي</item>
+        <item>لون الألبوم الفاتح</item>
+        <item>لون الألبوم الداكن</item>
     </string-array>
 
     <!-- Title/artist outline. Entries pair with the untranslated
@@ -2368,6 +2378,9 @@ Svartifoss — أعمدة بازلت سوداء
         <item>رفيع</item>
         <item>متوسط</item>
         <item>سميك</item>
+        <item>دقيق</item>
+        <item>سميك</item>
+        <item>ملصق</item>
     </string-array>
 
     <!-- Title/artist text backdrop. Entries pair with the untranslated
@@ -2386,6 +2399,9 @@ Svartifoss — أعمدة بازلت سوداء
         <item>تظليل</item>
         <item>خفيفة</item>
         <item>كتلة</item>
+        <item>ستار</item>
+        <item>متوسط</item>
+        <item>كثيف</item>
     </string-array>
 
     <string-array name="wear_text_block_align_entries">
@@ -2793,6 +2809,9 @@ Svartifoss — أعمدة بازلت سوداء
         <item>أحرف كبيرة</item>
         <item>أحرف صغيرة</item>
         <item>حالة عنوان</item>
+        <item>حالة الجملة</item>
+        <item>أحرف متناوبة</item>
+        <item>حالة معكوسة</item>
     </string-array>
     <string name="wear_text_font_follow">اتباع نوع الخط العام</string>
     <string name="category_wf_typography_track_time">وقت المقطع</string>

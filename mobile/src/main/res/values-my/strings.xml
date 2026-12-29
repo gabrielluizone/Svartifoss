@@ -355,6 +355,9 @@
         <item>UPPERCASE</item>
         <item>lowercase</item>
         <item>Title Case</item>
+        <item>ဝါကျပုံစံ</item>
+        <item>စာလုံးအလှည့်ကျ</item>
+        <item>စာလုံးပြောင်းပြန်</item>
     </string-array>
     <string name="wear_text_font_follow">ကမ္ဘာလုံးဆိုင်ရာ စာလုံးပုံစံကို လိုက်မည်</string>
     <string name="category_wf_typography_track_time">သီချင်းအချိန်</string>
@@ -1788,12 +1791,22 @@
         <item>တောက်ပမှု</item>
         <item>မြှင့်ထားသော</item>
         <item>သိမ်မွေ့</item>
+        <item>နက်</item>
+        <item>အရောင်အဝန်း</item>
+        <item>နီယွန်</item>
+        <item>ပြတ်သား</item>
+        <item>လွင့်</item>
+        <item>မြူ</item>
+        <item>တံဆိပ်</item>
     </string-array>
     <string-array name="wear_text_shadow_color_entries">
         <item>အနက်</item>
         <item>Album အရောင်</item>
         <item>အဖြူ</item>
         <item>စိတ်ကြိုက်</item>
+        <item>မီးခိုး</item>
+        <item>အယ်လ်ဘမ်အရောင်နု</item>
+        <item>အယ်လ်ဘမ်အရောင်ရင့်</item>
     </string-array>
     <string name="setting_wear_title_outline_style">ခေါင်းစဉ် outline</string>
     <string name="setting_wear_title_outline_color">ခေါင်းစဉ် outline အရောင်</string>
@@ -1807,6 +1820,9 @@
         <item>ပါး</item>
         <item>အလယ်အလတ်</item>
         <item>ထူ</item>
+        <item>သေး</item>
+        <item>ထူ</item>
+        <item>ပိုစတာ</item>
     </string-array>
     <string name="setting_wear_title_text_bg_style">ခေါင်းစဉ် နောက်ခံ</string>
     <string name="setting_wear_title_text_bg_color">ခေါင်းစဉ် နောက်ခံအရောင်</string>
@@ -1822,6 +1838,9 @@
         <item>Highlight</item>
         <item>နူးညံ့</item>
         <item>Block</item>
+        <item>ကုလားကာ</item>
+        <item>အလယ်အလတ်</item>
+        <item>သိပ်သည်း</item>
     </string-array>
     <string name="setting_wear_seek_marker">နေရာမှတ်</string>
     <string name="setting_wear_seek_marker_description">Track နေရာကိုပြသသည့် progress ring ပေါ်ရှိ မျဉ်းတိုသည် screen ပေါ်တွင် ဘယ်အချိန်ရှိမည်ကို သတ်မှတ်သည်။</string>

@@ -2315,12 +2315,22 @@
         <item>Poświata</item>
         <item>Uniesiony</item>
         <item>Subtelny</item>
+        <item>Głęboki</item>
+        <item>Aureola</item>
+        <item>Neon</item>
+        <item>Ostry</item>
+        <item>Unoszący</item>
+        <item>Mgła</item>
+        <item>Pieczątka</item>
     </string-array>
     <string-array name="wear_text_shadow_color_entries">
         <item>Czarny</item>
         <item>Kolor albumu</item>
         <item>Biały</item>
         <item>Własny</item>
+        <item>Szary</item>
+        <item>Jasny kolor albumu</item>
+        <item>Ciemny kolor albumu</item>
     </string-array>
 
     <!-- Title/artist outline. Entries pair with the untranslated
@@ -2337,6 +2347,9 @@
         <item>Cienki</item>
         <item>Średni</item>
         <item>Gruby</item>
+        <item>Cienki</item>
+        <item>Gruby</item>
+        <item>Plakat</item>
     </string-array>
 
     <!-- Title/artist text backdrop. Entries pair with the untranslated
@@ -2355,6 +2368,9 @@
         <item>Zakreślacz</item>
         <item>Delikatne</item>
         <item>Blok</item>
+        <item>Woal</item>
+        <item>Średni</item>
+        <item>Gęsty</item>
     </string-array>
 
     <string-array name="wear_text_block_align_entries">
@@ -2762,6 +2778,9 @@
         <item>WIELKIE LITERY</item>
         <item>małe litery</item>
         <item>Jak W Tytule</item>
+        <item>Jak zdanie</item>
+        <item>nApRzEmIeNnIe</item>
+        <item>oDWRÓCONE</item>
     </string-array>
     <string name="wear_text_font_follow">Użyj globalnego kroju pisma</string>
     <string name="category_wf_typography_track_time">Czas utworu</string>

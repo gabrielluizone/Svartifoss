@@ -2303,12 +2303,22 @@
         <item>グロー</item>
         <item>浮き上がり</item>
         <item>ごく淡く</item>
+        <item>ディープ</item>
+        <item>ハロー</item>
+        <item>ネオン</item>
+        <item>シャープ</item>
+        <item>ドリフト</item>
+        <item>ミスト</item>
+        <item>スタンプ</item>
     </string-array>
     <string-array name="wear_text_shadow_color_entries">
         <item>黒</item>
         <item>アルバムの色</item>
         <item>白</item>
         <item>カスタム</item>
+        <item>グレー</item>
+        <item>明るいアルバムカラー</item>
+        <item>暗いアルバムカラー</item>
     </string-array>
 
     <!-- Title/artist outline. Entries pair with the untranslated
@@ -2325,6 +2335,9 @@
         <item>細い</item>
         <item>中くらい</item>
         <item>太い</item>
+        <item>極細</item>
+        <item>極太</item>
+        <item>ポスター</item>
     </string-array>
 
     <!-- Title/artist text backdrop. Entries pair with the untranslated
@@ -2343,6 +2356,9 @@
         <item>マーカー</item>
         <item>淡く</item>
         <item>ベタ</item>
+        <item>ベール</item>
+        <item>中</item>
+        <item>濃い</item>
     </string-array>
 
     <string-array name="wear_text_block_align_entries">
@@ -2750,6 +2766,9 @@
         <item>大文字</item>
         <item>小文字</item>
         <item>タイトルケース</item>
+        <item>文頭のみ大文字</item>
+        <item>大小交互</item>
+        <item>大小反転</item>
     </string-array>
     <string name="wear_text_font_follow">グローバル書体に従う</string>
     <string name="category_wf_typography_track_time">曲の時間</string>

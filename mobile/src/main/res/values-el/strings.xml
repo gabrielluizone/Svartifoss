@@ -2290,12 +2290,22 @@
         <item>Λάμψη</item>
         <item>Ανασηκωμένη</item>
         <item>Διακριτική</item>
+        <item>Βαθιά</item>
+        <item>Φωτοστέφανο</item>
+        <item>Νέον</item>
+        <item>Ευκρινής</item>
+        <item>Αιωρούμενη</item>
+        <item>Ομίχλη</item>
+        <item>Σφραγίδα</item>
     </string-array>
     <string-array name="wear_text_shadow_color_entries">
         <item>Μαύρο</item>
         <item>Χρώμα άλμπουμ</item>
         <item>Λευκό</item>
         <item>Προσαρμοσμένο</item>
+        <item>Γκρι</item>
+        <item>Ανοιχτό χρώμα άλμπουμ</item>
+        <item>Σκούρο χρώμα άλμπουμ</item>
     </string-array>
 
     <!-- Title/artist outline. Entries pair with the untranslated
@@ -2312,6 +2322,9 @@
         <item>Λεπτό</item>
         <item>Μεσαίο</item>
         <item>Χοντρό</item>
+        <item>Λεπτό</item>
+        <item>Βαρύ</item>
+        <item>Αφίσα</item>
     </string-array>
 
     <!-- Title/artist text backdrop. Entries pair with the untranslated
@@ -2330,6 +2343,9 @@
         <item>Επισήμανση</item>
         <item>Απαλό</item>
         <item>Πλήρες</item>
+        <item>Πέπλο</item>
+        <item>Μεσαίο</item>
+        <item>Πυκνό</item>
     </string-array>
 
     <string-array name="wear_text_block_align_entries">
@@ -2737,6 +2753,9 @@
         <item>ΚΕΦΑΛΑΙΑ</item>
         <item>πεζά</item>
         <item>Κεφαλαία Τίτλου</item>
+        <item>Σαν πρόταση</item>
+        <item>εΝαΛλΑξ</item>
+        <item>αΝΤΕΣΤΡΑΜΜΕΝΑ</item>
     </string-array>
     <string name="wear_text_font_follow">Ακολούθηση καθολικής γραμματοσειράς</string>
     <string name="category_wf_typography_track_time">Χρόνος κομματιού</string>

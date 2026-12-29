@@ -2291,12 +2291,22 @@
         <item>Schein</item>
         <item>Erhoben</item>
         <item>Dezent</item>
+        <item>Tief</item>
+        <item>Halo</item>
+        <item>Neon</item>
+        <item>Scharf</item>
+        <item>Schwebend</item>
+        <item>Nebel</item>
+        <item>Stempel</item>
     </string-array>
     <string-array name="wear_text_shadow_color_entries">
         <item>Schwarz</item>
         <item>Albumfarbe</item>
         <item>Weiß</item>
         <item>Eigene</item>
+        <item>Grau</item>
+        <item>Helle Albumfarbe</item>
+        <item>Dunkle Albumfarbe</item>
     </string-array>
 
     <!-- Title/artist outline. Entries pair with the untranslated
@@ -2313,6 +2323,9 @@
         <item>Dünn</item>
         <item>Mittel</item>
         <item>Dick</item>
+        <item>Fein</item>
+        <item>Kräftig</item>
+        <item>Plakat</item>
     </string-array>
 
     <!-- Title/artist text backdrop. Entries pair with the untranslated
@@ -2331,6 +2344,9 @@
         <item>Markierung</item>
         <item>Zart</item>
         <item>Block</item>
+        <item>Schleier</item>
+        <item>Mittel</item>
+        <item>Dicht</item>
     </string-array>
 
     <string-array name="wear_text_block_align_entries">
@@ -2738,6 +2754,9 @@
         <item>GROSSBUCHSTABEN</item>
         <item>kleinschreibung</item>
         <item>Titelschreibweise</item>
+        <item>Wie ein Satz</item>
+        <item>aBwEcHsElNd</item>
+        <item>uMGEKEHRT</item>
     </string-array>
     <string name="wear_text_font_follow">Globale Schriftart übernehmen</string>
     <string name="category_wf_typography_track_time">Titelzeit</string>

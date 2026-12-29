@@ -903,7 +903,10 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
                 com.svartifoss.snfell.common.TextCase.UPPERCASE -> R.drawable.ic_uppercase
                 com.svartifoss.snfell.common.TextCase.LOWERCASE -> R.drawable.ic_lowercase
                 com.svartifoss.snfell.common.TextCase.TITLE_CASE -> R.drawable.ic_titlecase
-                com.svartifoss.snfell.common.TextCase.NORMAL -> R.drawable.ic_match_case
+                com.svartifoss.snfell.common.TextCase.NORMAL,
+                com.svartifoss.snfell.common.TextCase.SENTENCE,
+                com.svartifoss.snfell.common.TextCase.ALTERNATING,
+                com.svartifoss.snfell.common.TextCase.INVERTED -> R.drawable.ic_match_case
             })
             caseButton.contentDescription =
                     buildPreferenceDescription(key, choiceLabel(key, value))

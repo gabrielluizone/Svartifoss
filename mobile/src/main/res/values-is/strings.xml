@@ -2301,12 +2301,22 @@
         <item>Ljómi</item>
         <item>Upplyftur</item>
         <item>Fíngerður</item>
+        <item>Djúpur</item>
+        <item>Geislabaugur</item>
+        <item>Neon</item>
+        <item>Skarpur</item>
+        <item>Svífandi</item>
+        <item>Mistur</item>
+        <item>Stimpill</item>
     </string-array>
     <string-array name="wear_text_shadow_color_entries">
         <item>Svartur</item>
         <item>Litur plötunnar</item>
         <item>Hvítur</item>
         <item>Sérsniðinn</item>
+        <item>Grár</item>
+        <item>Ljós albúmlitur</item>
+        <item>Dökkur albúmlitur</item>
     </string-array>
 
     <!-- Title/artist outline. Entries pair with the untranslated
@@ -2323,6 +2333,9 @@
         <item>Þunn</item>
         <item>Meðal</item>
         <item>Þykk</item>
+        <item>Fínn</item>
+        <item>Þykkur</item>
+        <item>Veggspjald</item>
     </string-array>
 
     <!-- Title/artist text backdrop. Entries pair with the untranslated
@@ -2341,6 +2354,9 @@
         <item>Áherslulitur</item>
         <item>Mjúkur</item>
         <item>Heill</item>
+        <item>Slæða</item>
+        <item>Miðlungs</item>
+        <item>Þéttur</item>
     </string-array>
 
     <string-array name="wear_text_block_align_entries">
@@ -2748,6 +2764,9 @@
         <item>HÁSTAFIR</item>
         <item>lágstafir</item>
         <item>Titilstíll</item>
+        <item>Eins og setning</item>
+        <item>sKiPtIsT</item>
+        <item>öFUGT</item>
     </string-array>
     <string name="wear_text_font_follow">Fylgja alþjóðlegri leturgerð</string>
     <string name="category_wf_typography_track_time">Lagatími</string>

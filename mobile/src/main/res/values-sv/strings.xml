@@ -2330,12 +2330,22 @@ När Vibration Center får klockan att vibrera visar Svartifoss en popup med avi
         <item>Sken</item>
         <item>Lyft</item>
         <item>Diskret</item>
+        <item>Djup</item>
+        <item>Gloria</item>
+        <item>Neon</item>
+        <item>Skarp</item>
+        <item>Svävande</item>
+        <item>Dimma</item>
+        <item>Stämpel</item>
     </string-array>
     <string-array name="wear_text_shadow_color_entries">
         <item>Svart</item>
         <item>Albumets färg</item>
         <item>Vit</item>
         <item>Egen</item>
+        <item>Grå</item>
+        <item>Ljus albumfärg</item>
+        <item>Mörk albumfärg</item>
     </string-array>
 
     <!-- Title/artist outline. Entries pair with the untranslated
@@ -2352,6 +2362,9 @@ När Vibration Center får klockan att vibrera visar Svartifoss en popup med avi
         <item>Tunn</item>
         <item>Mellan</item>
         <item>Tjock</item>
+        <item>Fin</item>
+        <item>Kraftig</item>
+        <item>Affisch</item>
     </string-array>
 
     <!-- Title/artist text backdrop. Entries pair with the untranslated
@@ -2370,6 +2383,9 @@ När Vibration Center får klockan att vibrera visar Svartifoss en popup med avi
         <item>Överstrykning</item>
         <item>Mjuk</item>
         <item>Block</item>
+        <item>Slöja</item>
+        <item>Mellan</item>
+        <item>Tät</item>
     </string-array>
 
     <string-array name="wear_text_block_align_entries">
@@ -2777,6 +2793,9 @@ När Vibration Center får klockan att vibrera visar Svartifoss en popup med avi
         <item>VERSALER</item>
         <item>gemener</item>
         <item>Titelstil</item>
+        <item>Som en mening</item>
+        <item>vÄxLaNdE</item>
+        <item>oMVÄND</item>
     </string-array>
     <string name="wear_text_font_follow">Följ globalt typsnitt</string>
     <string name="category_wf_typography_track_time">Spårtid</string>

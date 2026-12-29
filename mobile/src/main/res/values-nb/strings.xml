@@ -2330,12 +2330,22 @@ Når Vibration Center får klokken til å vibrere, viser Svartifoss en popup med
         <item>Skjær</item>
         <item>Løftet</item>
         <item>Diskré</item>
+        <item>Dyp</item>
+        <item>Glorie</item>
+        <item>Neon</item>
+        <item>Skarp</item>
+        <item>Svevende</item>
+        <item>Tåke</item>
+        <item>Stempel</item>
     </string-array>
     <string-array name="wear_text_shadow_color_entries">
         <item>Svart</item>
         <item>Albumfarge</item>
         <item>Hvit</item>
         <item>Egen</item>
+        <item>Grå</item>
+        <item>Lys albumfarge</item>
+        <item>Mørk albumfarge</item>
     </string-array>
 
     <!-- Title/artist outline. Entries pair with the untranslated
@@ -2352,6 +2362,9 @@ Når Vibration Center får klokken til å vibrere, viser Svartifoss en popup med
         <item>Tynn</item>
         <item>Middels</item>
         <item>Tykk</item>
+        <item>Fin</item>
+        <item>Kraftig</item>
+        <item>Plakat</item>
     </string-array>
 
     <!-- Title/artist text backdrop. Entries pair with the untranslated
@@ -2370,6 +2383,9 @@ Når Vibration Center får klokken til å vibrere, viser Svartifoss en popup med
         <item>Merking</item>
         <item>Myk</item>
         <item>Blokk</item>
+        <item>Slør</item>
+        <item>Middels</item>
+        <item>Tett</item>
     </string-array>
 
     <string-array name="wear_text_block_align_entries">
@@ -2777,6 +2793,9 @@ Når Vibration Center får klokken til å vibrere, viser Svartifoss en popup med
         <item>STORE BOKSTAVER</item>
         <item>små bokstaver</item>
         <item>Tittelstil</item>
+        <item>Som en setning</item>
+        <item>vEkSlEnDe</item>
+        <item>oMVENDT</item>
     </string-array>
     <string name="wear_text_font_follow">Følg global skrifttype</string>
     <string name="category_wf_typography_track_time">Sportid</string>

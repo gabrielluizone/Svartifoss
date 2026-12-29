@@ -2290,12 +2290,22 @@
         <item>Gloed</item>
         <item>Opgetild</item>
         <item>Subtiel</item>
+        <item>Diep</item>
+        <item>Halo</item>
+        <item>Neon</item>
+        <item>Scherp</item>
+        <item>Zwevend</item>
+        <item>Mist</item>
+        <item>Stempel</item>
     </string-array>
     <string-array name="wear_text_shadow_color_entries">
         <item>Zwart</item>
         <item>Albumkleur</item>
         <item>Wit</item>
         <item>Aangepast</item>
+        <item>Grijs</item>
+        <item>Lichte albumkleur</item>
+        <item>Donkere albumkleur</item>
     </string-array>
 
     <!-- Title/artist outline. Entries pair with the untranslated
@@ -2312,6 +2322,9 @@
         <item>Dun</item>
         <item>Gemiddeld</item>
         <item>Dik</item>
+        <item>Fijn</item>
+        <item>Zwaar</item>
+        <item>Poster</item>
     </string-array>
 
     <!-- Title/artist text backdrop. Entries pair with the untranslated
@@ -2330,6 +2343,9 @@
         <item>Markering</item>
         <item>Zacht</item>
         <item>Blok</item>
+        <item>Sluier</item>
+        <item>Gemiddeld</item>
+        <item>Dicht</item>
     </string-array>
 
     <string-array name="wear_text_block_align_entries">
@@ -2737,6 +2753,9 @@
         <item>HOOFDLETTERS</item>
         <item>kleine letters</item>
         <item>Titelhoofdletters</item>
+        <item>Als een zin</item>
+        <item>aFwIsSeLeNd</item>
+        <item>oMGEKEERD</item>
     </string-array>
     <string name="wear_text_font_follow">Globaal lettertype volgen</string>
     <string name="category_wf_typography_track_time">Nummerduur</string>

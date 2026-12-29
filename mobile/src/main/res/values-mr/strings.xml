@@ -355,6 +355,9 @@
         <item>UPPERCASE</item>
         <item>lowercase</item>
         <item>Title Case</item>
+        <item>वाक्यासारखे</item>
+        <item>आलटून पालटून अक्षरे</item>
+        <item>उलटी अक्षरे</item>
     </string-array>
     <string name="wear_text_font_follow">जागतिक टाइपफेस वापरा</string>
     <string name="category_wf_typography_track_time">ट्रॅक वेळ</string>
@@ -1788,12 +1791,22 @@
         <item>चमक</item>
         <item>उचललेले</item>
         <item>सूक्ष्म</item>
+        <item>गडद</item>
+        <item>प्रभावळ</item>
+        <item>निऑन</item>
+        <item>धारदार</item>
+        <item>तरंगती</item>
+        <item>धुके</item>
+        <item>शिक्का</item>
     </string-array>
     <string-array name="wear_text_shadow_color_entries">
         <item>काळा</item>
         <item>अल्बम रंग</item>
         <item>पांढरा</item>
         <item>सानुकूल</item>
+        <item>राखाडी</item>
+        <item>फिकट अल्बम रंग</item>
+        <item>गडद अल्बम रंग</item>
     </string-array>
     <string name="setting_wear_title_outline_style">शीर्षक बाह्यरेषा</string>
     <string name="setting_wear_title_outline_color">शीर्षक बाह्यरेषेचा रंग</string>
@@ -1807,6 +1820,9 @@
         <item>पातळ</item>
         <item>मध्यम</item>
         <item>ठळक</item>
+        <item>बारीक</item>
+        <item>जाड</item>
+        <item>पोस्टर</item>
     </string-array>
     <string name="setting_wear_title_text_bg_style">शीर्षक पार्श्वभूमी</string>
     <string name="setting_wear_title_text_bg_color">शीर्षक पार्श्वभूमीचा रंग</string>
@@ -1822,6 +1838,9 @@
         <item>हायलाइट</item>
         <item>मऊ</item>
         <item>ब्लॉक</item>
+        <item>पडदा</item>
+        <item>मध्यम</item>
+        <item>दाट</item>
     </string-array>
     <string name="setting_wear_seek_marker">स्थान चिन्ह</string>
     <string name="setting_wear_seek_marker_description">ट्रॅक कुठे आहे हे दाखवणारी प्रगती रिंगवरील छोटी रेषा स्क्रीनवर कधी राहते.</string>

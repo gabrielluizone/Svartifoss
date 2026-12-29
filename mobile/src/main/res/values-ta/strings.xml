@@ -355,6 +355,9 @@
         <item>UPPERCASE</item>
         <item>lowercase</item>
         <item>Title Case</item>
+        <item>வாக்கியம் போல</item>
+        <item>மாறிமாறி எழுத்து</item>
+        <item>தலைகீழ் எழுத்து</item>
     </string-array>
     <string name="wear_text_font_follow">உலகளாவிய எழுத்துருவைப் பின்பற்று</string>
     <string name="category_wf_typography_track_time">பாடல் நேரம்</string>
@@ -1788,12 +1791,22 @@
         <item>ஒளிர்வு</item>
         <item>உயர்த்தல்</item>
         <item>மென்மையான</item>
+        <item>அடர்</item>
+        <item>ஒளிவட்டம்</item>
+        <item>நியான்</item>
+        <item>கூர்மை</item>
+        <item>மிதக்கும்</item>
+        <item>மூடுபனி</item>
+        <item>முத்திரை</item>
     </string-array>
     <string-array name="wear_text_shadow_color_entries">
         <item>கருப்பு</item>
         <item>ஆல்பம் நிறம்</item>
         <item>வெள்ளை</item>
         <item>தனிப்பயன்</item>
+        <item>சாம்பல்</item>
+        <item>வெளிர் ஆல்பம் நிறம்</item>
+        <item>அடர் ஆல்பம் நிறம்</item>
     </string-array>
     <string name="setting_wear_title_outline_style">தலைப்பு வெளிக்கோடு</string>
     <string name="setting_wear_title_outline_color">தலைப்பு வெளிக்கோடு நிறம்</string>
@@ -1807,6 +1820,9 @@
         <item>மெல்லிய</item>
         <item>நடுத்தரம்</item>
         <item>தடித்த</item>
+        <item>நுண்ணிய</item>
+        <item>தடிமன்</item>
+        <item>சுவரொட்டி</item>
     </string-array>
     <string name="setting_wear_title_text_bg_style">தலைப்பு பின்னணி</string>
     <string name="setting_wear_title_text_bg_color">தலைப்பு பின்னணி நிறம்</string>
@@ -1822,6 +1838,9 @@
         <item>Highlight</item>
         <item>மென்மையான</item>
         <item>Block</item>
+        <item>திரை</item>
+        <item>நடுத்தரம்</item>
+        <item>அடர்த்தி</item>
     </string-array>
     <string name="setting_wear_seek_marker">நிலை குறி</string>
     <string name="setting_wear_seek_marker_description">பாடல் எந்த இடத்தில் உள்ளது என்பதைக் குறிக்கும் progress ring-இன் குறுகிய கோடு திரையில் எப்போது இருக்கும்.</string>

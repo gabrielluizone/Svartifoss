@@ -2303,12 +2303,22 @@
         <item>Cahaya</item>
         <item>Terangkat</item>
         <item>Halus</item>
+        <item>Pekat</item>
+        <item>Halo</item>
+        <item>Neon</item>
+        <item>Tajam</item>
+        <item>Terapung</item>
+        <item>Kabus</item>
+        <item>Cop</item>
     </string-array>
     <string-array name="wear_text_shadow_color_entries">
         <item>Hitam</item>
         <item>Warna album</item>
         <item>Putih</item>
         <item>Tersuai</item>
+        <item>Kelabu</item>
+        <item>Warna album cerah</item>
+        <item>Warna album gelap</item>
     </string-array>
 
     <!-- Title/artist outline. Entries pair with the untranslated
@@ -2325,6 +2335,9 @@
         <item>Nipis</item>
         <item>Sederhana</item>
         <item>Tebal</item>
+        <item>Halus</item>
+        <item>Tebal</item>
+        <item>Poster</item>
     </string-array>
 
     <!-- Title/artist text backdrop. Entries pair with the untranslated
@@ -2343,6 +2356,9 @@
         <item>Sorotan</item>
         <item>Halus</item>
         <item>Blok</item>
+        <item>Tirai</item>
+        <item>Sederhana</item>
+        <item>Padat</item>
     </string-array>
 
     <string-array name="wear_text_block_align_entries">
@@ -2750,6 +2766,9 @@
         <item>HURUF BESAR</item>
         <item>huruf kecil</item>
         <item>Huruf Awal Besar</item>
+        <item>Huruf ayat</item>
+        <item>hUrUf BeRsElAnG</item>
+        <item>hURUF tERBALIK</item>
     </string-array>
     <string name="wear_text_font_follow">Ikuti rupa taip global</string>
     <string name="category_wf_typography_track_time">Masa trek</string>

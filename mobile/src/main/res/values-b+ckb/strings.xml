@@ -355,6 +355,9 @@
         <item>UPPERCASE</item>
         <item>lowercase</item>
         <item>Title Case</item>
+        <item>وەک ڕستە</item>
+        <item>پیتی گۆڕاو</item>
+        <item>پیتی پێچەوانە</item>
     </string-array>
     <string name="wear_text_font_follow">فۆنتی گشتی پەیڕەو بکە</string>
     <string name="category_wf_typography_track_time">کاتی تراک</string>
@@ -1788,12 +1791,22 @@
         <item>درەوشانەوە</item>
         <item>بەرزکراوە</item>
         <item>ناسک</item>
+        <item>قووڵ</item>
+        <item>هاڵە</item>
+        <item>نیۆن</item>
+        <item>تیژ</item>
+        <item>دوور</item>
+        <item>تەم</item>
+        <item>مۆر</item>
     </string-array>
     <string-array name="wear_text_shadow_color_entries">
         <item>ڕەش</item>
         <item>ڕەنگی ئەلبوم</item>
         <item>سپی</item>
         <item>تایبەت</item>
+        <item>خۆڵەمێشی</item>
+        <item>ڕەنگی کاڵی ئەلبووم</item>
+        <item>ڕەنگی تاریکی ئەلبووم</item>
     </string-array>
     <string name="setting_wear_title_outline_style">هێڵی دەوری ناونیشان</string>
     <string name="setting_wear_title_outline_color">ڕەنگی هێڵی دەوری ناونیشان</string>
@@ -1807,6 +1820,9 @@
         <item>باریک</item>
         <item>مامناوەند</item>
         <item>بۆڵد</item>
+        <item>باریک</item>
+        <item>ئەستوور</item>
+        <item>پۆستەر</item>
     </string-array>
     <string name="setting_wear_title_text_bg_style">پاشبنەمای ناونیشان</string>
     <string name="setting_wear_title_text_bg_color">ڕەنگی پاشبنەمای ناونیشان</string>
@@ -1822,6 +1838,9 @@
         <item>Highlight</item>
         <item>نەرم</item>
         <item>Block</item>
+        <item>پەردە</item>
+        <item>مامناوەند</item>
+        <item>چڕ</item>
     </string-array>
     <string name="setting_wear_seek_marker">نیشانەی شوێن</string>
     <string name="setting_wear_seek_marker_description">کەی هێڵە کورتەکەی سەر progress ring کە شوێنی track نیشان دەدات لەسەر شاشە دەمێنێتەوە.</string>

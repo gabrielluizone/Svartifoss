@@ -2315,12 +2315,22 @@
         <item>Žiara</item>
         <item>Nadvihnutý</item>
         <item>Jemný</item>
+        <item>Hlboký</item>
+        <item>Svätožiara</item>
+        <item>Neón</item>
+        <item>Ostrý</item>
+        <item>Vzdialený</item>
+        <item>Hmla</item>
+        <item>Pečiatka</item>
     </string-array>
     <string-array name="wear_text_shadow_color_entries">
         <item>Čierna</item>
         <item>Farba albumu</item>
         <item>Biela</item>
         <item>Vlastná</item>
+        <item>Sivá</item>
+        <item>Svetlá farba albumu</item>
+        <item>Tmavá farba albumu</item>
     </string-array>
 
     <!-- Title/artist outline. Entries pair with the untranslated
@@ -2337,6 +2347,9 @@
         <item>Tenký</item>
         <item>Stredný</item>
         <item>Hrubý</item>
+        <item>Jemný</item>
+        <item>Ťažký</item>
+        <item>Plagát</item>
     </string-array>
 
     <!-- Title/artist text backdrop. Entries pair with the untranslated
@@ -2355,6 +2368,9 @@
         <item>Zvýrazňovač</item>
         <item>Jemný</item>
         <item>Blok</item>
+        <item>Závoj</item>
+        <item>Stredný</item>
+        <item>Hustý</item>
     </string-array>
 
     <string-array name="wear_text_block_align_entries">
@@ -2762,6 +2778,9 @@
         <item>VEĽKÉ PÍSMENÁ</item>
         <item>malé písmená</item>
         <item>Velká počáteční písmená</item>
+        <item>Ako veta</item>
+        <item>sTrIeDaVo</item>
+        <item>oBRÁTENE</item>
     </string-array>
     <string name="wear_text_font_follow">Použiť globálne písmo</string>
     <string name="category_wf_typography_track_time">Čas skladby</string>

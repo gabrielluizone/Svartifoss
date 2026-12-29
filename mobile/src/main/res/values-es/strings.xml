@@ -2289,12 +2289,22 @@
         <item>Resplandor</item>
         <item>Elevada</item>
         <item>Sutil</item>
+        <item>Profunda</item>
+        <item>Halo</item>
+        <item>Neón</item>
+        <item>Nítida</item>
+        <item>Flotante</item>
+        <item>Niebla</item>
+        <item>Sello</item>
     </string-array>
     <string-array name="wear_text_shadow_color_entries">
         <item>Negro</item>
         <item>Color del álbum</item>
         <item>Blanco</item>
         <item>Personalizado</item>
+        <item>Gris</item>
+        <item>Color del álbum claro</item>
+        <item>Color del álbum oscuro</item>
     </string-array>
 
     <!-- Title/artist outline. Entries pair with the untranslated
@@ -2311,6 +2321,9 @@
         <item>Fino</item>
         <item>Medio</item>
         <item>Grueso</item>
+        <item>Fino</item>
+        <item>Grueso</item>
+        <item>Póster</item>
     </string-array>
 
     <!-- Title/artist text backdrop. Entries pair with the untranslated
@@ -2329,6 +2342,9 @@
         <item>Resaltado</item>
         <item>Suave</item>
         <item>Bloque</item>
+        <item>Velo</item>
+        <item>Medio</item>
+        <item>Denso</item>
     </string-array>
 
     <string-array name="wear_text_block_align_entries">
@@ -2736,6 +2752,9 @@
         <item>MAYÚSCULAS</item>
         <item>minúsculas</item>
         <item>Tipo Título</item>
+        <item>Como una frase</item>
+        <item>aLtErNaDo</item>
+        <item>iNVERTIDO</item>
     </string-array>
     <string name="wear_text_font_follow">Seguir tipografía global</string>
     <string name="category_wf_typography_track_time">Tiempo de pista</string>

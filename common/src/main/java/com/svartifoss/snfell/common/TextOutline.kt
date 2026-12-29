@@ -27,7 +27,16 @@ enum class TextOutlineStyle(
     MEDIUM("medium", .075f),
 
     /** Heavy enough to read as a deliberate treatment rather than as separation. */
-    BOLD("bold", .115f);
+    BOLD("bold", .115f),
+
+    /** Between Hairline and Thin. */
+    FINE("fine", .033f),
+
+    /** Thicker than Bold, for a short title on a busy cover. */
+    HEAVY("heavy", .15f),
+
+    /** The thickest: letters set in a band of colour, as on a poster. */
+    POSTER("poster", .2f);
 
     val isNone: Boolean get() = this == NONE
 

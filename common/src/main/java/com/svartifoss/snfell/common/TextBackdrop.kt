@@ -30,7 +30,16 @@ enum class TextBackdropStyle(
     SOFT("soft", .22f),
 
     /** Nearly opaque — the artwork behind the line is effectively replaced. */
-    BLOCK("block", .82f);
+    BLOCK("block", .82f),
+
+    /** The faintest band, just enough to settle the line. */
+    VEIL("veil", .12f),
+
+    /** Halfway between Highlight and Block. */
+    MEDIUM("medium", .62f),
+
+    /** Nearly a solid label, with the cover still faintly there. */
+    DENSE("dense", .94f);
 
     val isNone: Boolean get() = this == NONE
 

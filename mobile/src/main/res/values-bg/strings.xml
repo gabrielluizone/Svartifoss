@@ -2307,12 +2307,22 @@
         <item>Сияние</item>
         <item>Повдигната</item>
         <item>Едва доловима</item>
+        <item>Дълбока</item>
+        <item>Ореол</item>
+        <item>Неон</item>
+        <item>Остра</item>
+        <item>Отместена</item>
+        <item>Мъгла</item>
+        <item>Печат</item>
     </string-array>
     <string-array name="wear_text_shadow_color_entries">
         <item>Черно</item>
         <item>Цвят на албума</item>
         <item>Бяло</item>
         <item>Собствен</item>
+        <item>Сиво</item>
+        <item>Светъл цвят на албума</item>
+        <item>Тъмен цвят на албума</item>
     </string-array>
 
     <!-- Title/artist outline. Entries pair with the untranslated
@@ -2329,6 +2339,9 @@
         <item>Тънък</item>
         <item>Среден</item>
         <item>Дебел</item>
+        <item>Фин</item>
+        <item>Плътен</item>
+        <item>Плакат</item>
     </string-array>
 
     <!-- Title/artist text backdrop. Entries pair with the untranslated
@@ -2347,6 +2360,9 @@
         <item>Маркер</item>
         <item>Лек</item>
         <item>Блок</item>
+        <item>Воал</item>
+        <item>Среден</item>
+        <item>Гъст</item>
     </string-array>
 
     <string-array name="wear_text_block_align_entries">
@@ -2754,6 +2770,9 @@
         <item>ГЛАВНИ БУКВИ</item>
         <item>малки букви</item>
         <item>Главни Начални Букви</item>
+        <item>Като изречение</item>
+        <item>рЕдУвАщИ</item>
+        <item>оБЪРНАТИ</item>
     </string-array>
     <string name="wear_text_font_follow">Следване на глобалния шрифт</string>
     <string name="category_wf_typography_track_time">Време на песента</string>

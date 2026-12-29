@@ -2286,12 +2286,22 @@
         <item>辉光</item>
         <item>浮起</item>
         <item>轻微</item>
+        <item>浓重</item>
+        <item>光晕</item>
+        <item>霓虹</item>
+        <item>锐利</item>
+        <item>漂浮</item>
+        <item>雾气</item>
+        <item>印章</item>
     </string-array>
     <string-array name="wear_text_shadow_color_entries">
         <item>黑色</item>
         <item>专辑颜色</item>
         <item>白色</item>
         <item>自定义</item>
+        <item>灰色</item>
+        <item>浅专辑色</item>
+        <item>深专辑色</item>
     </string-array>
 
     <!-- Title/artist outline. Entries pair with the untranslated
@@ -2308,6 +2318,9 @@
         <item>细</item>
         <item>中等</item>
         <item>粗</item>
+        <item>细</item>
+        <item>粗重</item>
+        <item>海报</item>
     </string-array>
 
     <!-- Title/artist text backdrop. Entries pair with the untranslated
@@ -2326,6 +2339,9 @@
         <item>荧光笔</item>
         <item>轻微</item>
         <item>实底</item>
+        <item>薄纱</item>
+        <item>中等</item>
+        <item>浓密</item>
     </string-array>
 
     <string-array name="wear_text_block_align_entries">
@@ -2733,6 +2749,9 @@
         <item>大写</item>
         <item>小写</item>
         <item>首字母大写</item>
+        <item>句首大写</item>
+        <item>大小写交替</item>
+        <item>大小写反转</item>
     </string-array>
     <string name="wear_text_font_follow">跟随全局字体</string>
     <string name="category_wf_typography_track_time">曲目时间</string>

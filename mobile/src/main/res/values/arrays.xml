@@ -75,6 +75,9 @@
         <item>uppercase</item>
         <item>lowercase</item>
         <item>title_case</item>
+        <item>sentence</item>
+        <item>alternating</item>
+        <item>inverted</item>
     </string-array>
     <string-array name="wear_rotary_action_values" translatable="false">
         <item>volume</item>

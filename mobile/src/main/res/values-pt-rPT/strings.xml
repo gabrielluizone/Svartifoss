@@ -1889,6 +1889,9 @@
         <item>CAIXA ALTA</item>
         <item>caixa baixa</item>
         <item>Iniciais Maiúsculas</item>
+        <item>Como uma frase</item>
+        <item>aLtErNaDo</item>
+        <item>iNVERTIDO</item>
     </string-array>
     <string-array name="auto_start_modes_descriptions">
         <item>Desativado</item>
@@ -2452,12 +2455,22 @@
         <item>Brilho</item>
         <item>Elevada</item>
         <item>Subtil</item>
+        <item>Profunda</item>
+        <item>Halo</item>
+        <item>Néon</item>
+        <item>Nítida</item>
+        <item>Flutuante</item>
+        <item>Névoa</item>
+        <item>Carimbo</item>
     </string-array>
     <string-array name="wear_text_shadow_color_entries">
         <item>Preto</item>
         <item>Cor do álbum</item>
         <item>Branco</item>
         <item>Personalizada</item>
+        <item>Cinzento</item>
+        <item>Cor do álbum clara</item>
+        <item>Cor do álbum escura</item>
     </string-array>
 
     <!-- Title/artist outline. Entries pair with the untranslated
@@ -2474,6 +2487,9 @@
         <item>Fino</item>
         <item>Médio</item>
         <item>Grosso</item>
+        <item>Fino</item>
+        <item>Grosso</item>
+        <item>Cartaz</item>
     </string-array>
 
     <!-- Title/artist text backdrop. Entries pair with the untranslated
@@ -2492,6 +2508,9 @@
         <item>Marcador</item>
         <item>Suave</item>
         <item>Bloco</item>
+        <item>Véu</item>
+        <item>Médio</item>
+        <item>Denso</item>
     </string-array>
 
     <string-array name="wear_text_block_align_entries">

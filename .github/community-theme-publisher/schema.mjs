@@ -70,6 +70,11 @@ function valueMinimumAppVersions() {
             buttonBackground: Object.freeze(oneToneGlass50),
             colorModifier: Object.freeze(["muted", "deep", "bright", "neon", "greyscale", "earthy", "icy", "sunset", "golden", "rosy", "violet", "verdant", "oceanic"]),
             elementColorModifier: Object.freeze(["muted", "deep", "bright", "neon", "greyscale", "earthy", "icy", "sunset", "golden", "rosy", "violet", "verdant", "oceanic"]),
+            textShadowStyle: Object.freeze(["deep", "halo", "neon", "crisp", "drift", "mist", "stamp"]),
+            textShadowColorMode: Object.freeze(["grey", "album_light", "album_dark"]),
+            textOutlineStyle: Object.freeze(["fine", "heavy", "poster"]),
+            textBackdropStyle: Object.freeze(["veil", "medium", "dense"]),
+            textCase: Object.freeze(["sentence", "alternating", "inverted"]),
         }),
     });
 }

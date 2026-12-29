@@ -2307,12 +2307,22 @@
         <item>দীপ্তি</item>
         <item>উঁচু</item>
         <item>মৃদু</item>
+        <item>গাঢ়</item>
+        <item>আভা</item>
+        <item>নিয়ন</item>
+        <item>তীক্ষ্ণ</item>
+        <item>ভাসমান</item>
+        <item>কুয়াশা</item>
+        <item>স্ট্যাম্প</item>
     </string-array>
     <string-array name="wear_text_shadow_color_entries">
         <item>কালো</item>
         <item>অ্যালবামের রং</item>
         <item>সাদা</item>
         <item>কাস্টম</item>
+        <item>ধূসর</item>
+        <item>হালকা অ্যালবাম রং</item>
+        <item>গাঢ় অ্যালবাম রং</item>
     </string-array>
 
     <!-- Title/artist outline. Entries pair with the untranslated
@@ -2329,6 +2339,9 @@
         <item>সরু</item>
         <item>মাঝারি</item>
         <item>মোটা</item>
+        <item>সূক্ষ্ম</item>
+        <item>ভারী</item>
+        <item>পোস্টার</item>
     </string-array>
 
     <!-- Title/artist text backdrop. Entries pair with the untranslated
@@ -2347,6 +2360,9 @@
         <item>হাইলাইট</item>
         <item>মৃদু</item>
         <item>নিরেট</item>
+        <item>ওড়না</item>
+        <item>মাঝারি</item>
+        <item>ঘন</item>
     </string-array>
 
     <string-array name="wear_text_block_align_entries">
@@ -2754,6 +2770,9 @@
         <item>বড় হাতের অক্ষর</item>
         <item>ছোট হাতের অক্ষর</item>
         <item>টাইটেল কেস</item>
+        <item>বাক্যের মতো</item>
+        <item>পর্যায়ক্রমিক অক্ষর</item>
+        <item>উল্টো অক্ষর</item>
     </string-array>
     <string name="wear_text_font_follow">গ্লোবাল টাইপফেস অনুসরণ করুন</string>
     <string name="category_wf_typography_track_time">ট্র্যাকের সময়</string>

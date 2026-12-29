@@ -2330,12 +2330,22 @@ Chaque fois que Vibration Center fait vibrer la montre, Svartifoss affiche une f
         <item>Halo</item>
         <item>Décollée</item>
         <item>Discrète</item>
+        <item>Profonde</item>
+        <item>Halo</item>
+        <item>Néon</item>
+        <item>Nette</item>
+        <item>Flottante</item>
+        <item>Brume</item>
+        <item>Tampon</item>
     </string-array>
     <string-array name="wear_text_shadow_color_entries">
         <item>Noir</item>
         <item>Couleur de l’album</item>
         <item>Blanc</item>
         <item>Personnalisée</item>
+        <item>Gris</item>
+        <item>Couleur de l’album claire</item>
+        <item>Couleur de l’album sombre</item>
     </string-array>
 
     <!-- Title/artist outline. Entries pair with the untranslated
@@ -2352,6 +2362,9 @@ Chaque fois que Vibration Center fait vibrer la montre, Svartifoss affiche une f
         <item>Fin</item>
         <item>Moyen</item>
         <item>Épais</item>
+        <item>Fin</item>
+        <item>Épais</item>
+        <item>Affiche</item>
     </string-array>
 
     <!-- Title/artist text backdrop. Entries pair with the untranslated
@@ -2370,6 +2383,9 @@ Chaque fois que Vibration Center fait vibrer la montre, Svartifoss affiche une f
         <item>Surlignage</item>
         <item>Léger</item>
         <item>Bloc</item>
+        <item>Voile</item>
+        <item>Moyen</item>
+        <item>Dense</item>
     </string-array>
 
     <string-array name="wear_text_block_align_entries">
@@ -2777,6 +2793,9 @@ Chaque fois que Vibration Center fait vibrer la montre, Svartifoss affiche une f
         <item>MAJUSCULES</item>
         <item>minuscules</item>
         <item>Casse De Titre</item>
+        <item>Comme une phrase</item>
+        <item>aLtErNé</item>
+        <item>iNVERSÉ</item>
     </string-array>
     <string name="wear_text_font_follow">Suivre la police globale</string>
     <string name="category_wf_typography_track_time">Temps du titre</string>

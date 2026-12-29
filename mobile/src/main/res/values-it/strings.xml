@@ -2290,12 +2290,22 @@
         <item>Bagliore</item>
         <item>Sollevata</item>
         <item>Sottile</item>
+        <item>Profonda</item>
+        <item>Alone</item>
+        <item>Neon</item>
+        <item>Netta</item>
+        <item>Fluttuante</item>
+        <item>Nebbia</item>
+        <item>Timbro</item>
     </string-array>
     <string-array name="wear_text_shadow_color_entries">
         <item>Nero</item>
         <item>Colore dell’album</item>
         <item>Bianco</item>
         <item>Personalizzato</item>
+        <item>Grigio</item>
+        <item>Colore album chiaro</item>
+        <item>Colore album scuro</item>
     </string-array>
 
     <!-- Title/artist outline. Entries pair with the untranslated
@@ -2312,6 +2322,9 @@
         <item>Sottile</item>
         <item>Medio</item>
         <item>Spesso</item>
+        <item>Sottile</item>
+        <item>Spesso</item>
+        <item>Poster</item>
     </string-array>
 
     <!-- Title/artist text backdrop. Entries pair with the untranslated
@@ -2330,6 +2343,9 @@
         <item>Evidenziatore</item>
         <item>Leggero</item>
         <item>Blocco</item>
+        <item>Velo</item>
+        <item>Medio</item>
+        <item>Denso</item>
     </string-array>
 
     <string-array name="wear_text_block_align_entries">
@@ -2737,6 +2753,9 @@
         <item>MAIUSCOLO</item>
         <item>minuscolo</item>
         <item>Iniziali Maiuscole</item>
+        <item>Come una frase</item>
+        <item>aLtErNaTo</item>
+        <item>iNVERTITO</item>
     </string-array>
     <string name="wear_text_font_follow">Segui carattere globale</string>
     <string name="category_wf_typography_track_time">Tempo brano</string>

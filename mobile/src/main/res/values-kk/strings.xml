@@ -2326,12 +2326,22 @@ Vibration Center сағатты дірілдеткен сайын, Svartifoss х
         <item>Жарқырау</item>
         <item>Көтерілген</item>
         <item>Байқалмайтын</item>
+        <item>Терең</item>
+        <item>Нұр</item>
+        <item>Неон</item>
+        <item>Айқын</item>
+        <item>Қалқымалы</item>
+        <item>Тұман</item>
+        <item>Мөр</item>
     </string-array>
     <string-array name="wear_text_shadow_color_entries">
         <item>Қара</item>
         <item>Альбом түсі</item>
         <item>Ақ</item>
         <item>Өз түсі</item>
+        <item>Сұр</item>
+        <item>Альбомның ашық түсі</item>
+        <item>Альбомның қою түсі</item>
     </string-array>
 
     <!-- Title/artist outline. Entries pair with the untranslated
@@ -2348,6 +2358,9 @@ Vibration Center сағатты дірілдеткен сайын, Svartifoss х
         <item>Жіңішке</item>
         <item>Орташа</item>
         <item>Қалың</item>
+        <item>Жұқа</item>
+        <item>Қалың</item>
+        <item>Плакат</item>
     </string-array>
 
     <!-- Title/artist text backdrop. Entries pair with the untranslated
@@ -2366,6 +2379,9 @@ Vibration Center сағатты дірілдеткен сайын, Svartifoss х
         <item>Маркер</item>
         <item>Жеңіл</item>
         <item>Тұтас</item>
+        <item>Перде</item>
+        <item>Орташа</item>
+        <item>Тығыз</item>
     </string-array>
 
     <string-array name="wear_text_block_align_entries">
@@ -2773,6 +2789,9 @@ Vibration Center сағатты дірілдеткен сайын, Svartifoss х
         <item>БАС ӘРІПТЕР</item>
         <item>кіші әріптер</item>
         <item>Әр Сөз Бас Әріппен</item>
+        <item>Сөйлем сияқты</item>
+        <item>аУыСпАлЫ</item>
+        <item>кЕРІСІНШЕ</item>
     </string-array>
     <string name="wear_text_font_follow">Жалпы қаріп гарнитурасын қолдану</string>
     <string name="category_wf_typography_track_time">Трек уақыты</string>

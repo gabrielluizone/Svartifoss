@@ -2330,12 +2330,22 @@ Amikor a Vibration Center megrezegteti az órát, a Svartifoss felugró ablakban
         <item>Ragyogás</item>
         <item>Megemelt</item>
         <item>Finom</item>
+        <item>Mély</item>
+        <item>Glória</item>
+        <item>Neon</item>
+        <item>Éles</item>
+        <item>Lebegő</item>
+        <item>Köd</item>
+        <item>Pecsét</item>
     </string-array>
     <string-array name="wear_text_shadow_color_entries">
         <item>Fekete</item>
         <item>Album színe</item>
         <item>Fehér</item>
         <item>Egyéni</item>
+        <item>Szürke</item>
+        <item>Világos albumszín</item>
+        <item>Sötét albumszín</item>
     </string-array>
 
     <!-- Title/artist outline. Entries pair with the untranslated
@@ -2352,6 +2362,9 @@ Amikor a Vibration Center megrezegteti az órát, a Svartifoss felugró ablakban
         <item>Vékony</item>
         <item>Közepes</item>
         <item>Vastag</item>
+        <item>Finom</item>
+        <item>Vastag</item>
+        <item>Plakát</item>
     </string-array>
 
     <!-- Title/artist text backdrop. Entries pair with the untranslated
@@ -2370,6 +2383,9 @@ Amikor a Vibration Center megrezegteti az órát, a Svartifoss felugró ablakban
         <item>Kiemelő</item>
         <item>Halvány</item>
         <item>Tömb</item>
+        <item>Fátyol</item>
+        <item>Közepes</item>
+        <item>Sűrű</item>
     </string-array>
 
     <string-array name="wear_text_block_align_entries">
@@ -2777,6 +2793,9 @@ Amikor a Vibration Center megrezegteti az órát, a Svartifoss felugró ablakban
         <item>NAGYBETŰ</item>
         <item>kisbetű</item>
         <item>Címstílus</item>
+        <item>Mondatszerű</item>
+        <item>vÁlTaKoZó</item>
+        <item>fORDÍTOTT</item>
     </string-array>
     <string name="wear_text_font_follow">Globális betűtípus követése</string>
     <string name="category_wf_typography_track_time">Szám ideje</string>

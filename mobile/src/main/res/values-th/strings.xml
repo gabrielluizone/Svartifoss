@@ -2303,12 +2303,22 @@
         <item>เรืองแสง</item>
         <item>ยกลอย</item>
         <item>บางเบา</item>
+        <item>เข้ม</item>
+        <item>รัศมี</item>
+        <item>นีออน</item>
+        <item>คมชัด</item>
+        <item>ลอย</item>
+        <item>หมอก</item>
+        <item>ตราประทับ</item>
     </string-array>
     <string-array name="wear_text_shadow_color_entries">
         <item>ดำ</item>
         <item>สีจากอัลบั้ม</item>
         <item>ขาว</item>
         <item>กำหนดเอง</item>
+        <item>เทา</item>
+        <item>สีอัลบั้มอ่อน</item>
+        <item>สีอัลบั้มเข้ม</item>
     </string-array>
 
     <!-- Title/artist outline. Entries pair with the untranslated
@@ -2325,6 +2335,9 @@
         <item>บาง</item>
         <item>ปานกลาง</item>
         <item>หนา</item>
+        <item>บาง</item>
+        <item>หนา</item>
+        <item>โปสเตอร์</item>
     </string-array>
 
     <!-- Title/artist text backdrop. Entries pair with the untranslated
@@ -2342,6 +2355,9 @@
         <item>ไม่มี</item>
         <item>ไฮไลต์</item>
         <item>บางเบา</item>
+        <item>ทึบ</item>
+        <item>ม่าน</item>
+        <item>ปานกลาง</item>
         <item>ทึบ</item>
     </string-array>
 
@@ -2750,6 +2766,9 @@
         <item>ตัวพิมพ์ใหญ่</item>
         <item>ตัวพิมพ์เล็ก</item>
         <item>ตัวพิมพ์ใหญ่ต้นคำ</item>
+        <item>แบบประโยค</item>
+        <item>สลับตัวพิมพ์</item>
+        <item>กลับตัวพิมพ์</item>
     </string-array>
     <string name="wear_text_font_follow">ใช้แบบอักษรส่วนกลาง</string>
     <string name="category_wf_typography_track_time">เวลาของเพลง</string>

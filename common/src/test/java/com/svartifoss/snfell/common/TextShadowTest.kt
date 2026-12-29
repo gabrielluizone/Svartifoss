@@ -122,4 +122,29 @@ class TextShadowTest {
             colorMode = TextShadowColorMode.BLACK,
             customColor = "",
             strengthPercent = strength)
+
+    @Test
+    fun `the album shades lean halfway to white and to black`() {
+        val accent = 0xFF3366CC.toInt()
+        assertEquals(0xFF99B2E5.toInt(),
+                TextShadowSpec.resolveColor(TextShadowColorMode.ALBUM_LIGHT, "", accent))
+        assertEquals(0xFF193366.toInt(),
+                TextShadowSpec.resolveColor(TextShadowColorMode.ALBUM_DARK, "", accent))
+        assertEquals(0xFF808080.toInt(),
+                TextShadowSpec.resolveColor(TextShadowColorMode.GREY, "", accent))
+        // While the accent is on its way, each falls back to the end it leans toward.
+        assertEquals(0xFFFFFFFF.toInt(),
+                TextShadowSpec.resolveColor(TextShadowColorMode.ALBUM_LIGHT, "", null))
+        assertEquals(0xFF000000.toInt(),
+                TextShadowSpec.resolveColor(TextShadowColorMode.ALBUM_DARK, "", null))
+    }
+
+    @Test
+    fun `every shadow stays a shadow at full strength`() {
+        TextShadowStyle.entries.filterNot { it.isNone }.forEach { style ->
+            assertTrue(style.name, style.baseAlpha in 0.3f..1f)
+            assertTrue(style.name, style.radiusDp <= 10f)
+            assertTrue(style.name, style.offsetDp <= 4f)
+        }
+    }
 }

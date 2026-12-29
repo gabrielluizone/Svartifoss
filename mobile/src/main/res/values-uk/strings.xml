@@ -2315,12 +2315,22 @@
         <item>Сяйво</item>
         <item>Піднята</item>
         <item>Ледь помітна</item>
+        <item>Глибока</item>
+        <item>Ореол</item>
+        <item>Неон</item>
+        <item>Чітка</item>
+        <item>Ширяюча</item>
+        <item>Серпанок</item>
+        <item>Штамп</item>
     </string-array>
     <string-array name="wear_text_shadow_color_entries">
         <item>Чорний</item>
         <item>Колір альбому</item>
         <item>Білий</item>
         <item>Свій</item>
+        <item>Сірий</item>
+        <item>Світлий колір альбому</item>
+        <item>Темний колір альбому</item>
     </string-array>
 
     <!-- Title/artist outline. Entries pair with the untranslated
@@ -2337,6 +2347,9 @@
         <item>Тонке</item>
         <item>Середнє</item>
         <item>Товсте</item>
+        <item>Тонкий</item>
+        <item>Товстий</item>
+        <item>Плакат</item>
     </string-array>
 
     <!-- Title/artist text backdrop. Entries pair with the untranslated
@@ -2355,6 +2368,9 @@
         <item>Маркер</item>
         <item>Легка</item>
         <item>Блок</item>
+        <item>Вуаль</item>
+        <item>Середній</item>
+        <item>Щільний</item>
     </string-array>
 
     <string-array name="wear_text_block_align_entries">
@@ -2762,6 +2778,9 @@
         <item>ВЕЛИКІ ЛІТЕРИ</item>
         <item>малі літери</item>
         <item>З Великої Літери</item>
+        <item>Як у реченні</item>
+        <item>чЕрГуЮтЬсЯ</item>
+        <item>іНВЕРСІЯ</item>
     </string-array>
     <string name="wear_text_font_follow">Використовувати глобальний шрифт</string>
     <string name="category_wf_typography_track_time">Час композиції</string>

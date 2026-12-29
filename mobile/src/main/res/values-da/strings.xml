@@ -2307,12 +2307,22 @@
         <item>Skær</item>
         <item>Løftet</item>
         <item>Diskret</item>
+        <item>Dyb</item>
+        <item>Glorie</item>
+        <item>Neon</item>
+        <item>Skarp</item>
+        <item>Svævende</item>
+        <item>Tåge</item>
+        <item>Stempel</item>
     </string-array>
     <string-array name="wear_text_shadow_color_entries">
         <item>Sort</item>
         <item>Albummets farve</item>
         <item>Hvid</item>
         <item>Egen</item>
+        <item>Grå</item>
+        <item>Lys albumfarve</item>
+        <item>Mørk albumfarve</item>
     </string-array>
 
     <!-- Title/artist outline. Entries pair with the untranslated
@@ -2329,6 +2339,9 @@
         <item>Tynd</item>
         <item>Mellem</item>
         <item>Tyk</item>
+        <item>Fin</item>
+        <item>Kraftig</item>
+        <item>Plakat</item>
     </string-array>
 
     <!-- Title/artist text backdrop. Entries pair with the untranslated
@@ -2347,6 +2360,9 @@
         <item>Overstregning</item>
         <item>Blød</item>
         <item>Blok</item>
+        <item>Slør</item>
+        <item>Mellem</item>
+        <item>Tæt</item>
     </string-array>
 
     <string-array name="wear_text_block_align_entries">
@@ -2754,6 +2770,9 @@
         <item>STORE BOGSTAVER</item>
         <item>små bogstaver</item>
         <item>Titeltypografi</item>
+        <item>Som en sætning</item>
+        <item>sKiFtEnDe</item>
+        <item>oMVENDT</item>
     </string-array>
     <string name="wear_text_font_follow">Følg global skrifttype</string>
     <string name="category_wf_typography_track_time">Sportid</string>

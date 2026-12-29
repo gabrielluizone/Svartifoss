@@ -2330,12 +2330,22 @@ Svartifoss कभी भी आपके नोटिफ़िकेशन क�
         <item>आभा</item>
         <item>उठी हुई</item>
         <item>हल्की</item>
+        <item>गहरी</item>
+        <item>प्रभामंडल</item>
+        <item>नियॉन</item>
+        <item>तीखी</item>
+        <item>तैरती</item>
+        <item>धुंध</item>
+        <item>मुहर</item>
     </string-array>
     <string-array name="wear_text_shadow_color_entries">
         <item>काला</item>
         <item>एल्बम का रंग</item>
         <item>सफ़ेद</item>
         <item>कस्टम</item>
+        <item>धूसर</item>
+        <item>हल्का एल्बम रंग</item>
+        <item>गहरा एल्बम रंग</item>
     </string-array>
 
     <!-- Title/artist outline. Entries pair with the untranslated
@@ -2352,6 +2362,9 @@ Svartifoss कभी भी आपके नोटिफ़िकेशन क�
         <item>पतली</item>
         <item>मध्यम</item>
         <item>मोटी</item>
+        <item>बारीक</item>
+        <item>भारी</item>
+        <item>पोस्टर</item>
     </string-array>
 
     <!-- Title/artist text backdrop. Entries pair with the untranslated
@@ -2370,6 +2383,9 @@ Svartifoss कभी भी आपके नोटिफ़िकेशन क�
         <item>हाइलाइट</item>
         <item>हल्की</item>
         <item>ठोस</item>
+        <item>घूंघट</item>
+        <item>मध्यम</item>
+        <item>घना</item>
     </string-array>
 
     <string-array name="wear_text_block_align_entries">
@@ -2777,6 +2793,9 @@ Svartifoss कभी भी आपके नोटिफ़िकेशन क�
         <item>बड़े अक्षर</item>
         <item>छोटे अक्षर</item>
         <item>टाइटल केस</item>
+        <item>वाक्य जैसा</item>
+        <item>बारी-बारी अक्षर</item>
+        <item>उलटे अक्षर</item>
     </string-array>
     <string name="wear_text_font_follow">ग्लोबल टाइपफ़ेस का अनुसरण करें</string>
     <string name="category_wf_typography_track_time">ट्रैक समय</string>
