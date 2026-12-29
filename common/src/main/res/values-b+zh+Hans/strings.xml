@@ -6,4 +6,10 @@
     <string name="app_name">Svartifoss</string>
     <string name="app_name_short">Svartifoss</string>
     <string name="music_control">Svartifoss</string>
+    <string name="panel_skin_neon_tube">霓虹灯管</string>
+    <string name="panel_skin_brushed">拉丝钢</string>
+    <string name="panel_skin_jelly">果冻</string>
+    <string name="panel_skin_blueprint">蓝图</string>
+    <string name="panel_skin_stitched">缝线</string>
+    <string name="panel_skin_pager">寻呼机</string>
 </resources>

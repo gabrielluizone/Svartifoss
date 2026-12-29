@@ -4,4 +4,10 @@
 
     <string name="music_control">Svartifoss</string>
     <string name="music_control_active">Svartifoss aktif</string>
+    <string name="panel_skin_neon_tube">Tiub neon</string>
+    <string name="panel_skin_brushed">Keluli berus</string>
+    <string name="panel_skin_jelly">Jeli</string>
+    <string name="panel_skin_blueprint">Pelan biru</string>
+    <string name="panel_skin_stitched">Jahitan</string>
+    <string name="panel_skin_pager">Alat kelui</string>
 </resources>

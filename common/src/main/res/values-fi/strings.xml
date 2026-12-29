@@ -4,4 +4,10 @@
 
     <string name="music_control">Svartifoss</string>
     <string name="music_control_active">Svartifoss aktiivinen</string>
+    <string name="panel_skin_neon_tube">Neonputki</string>
+    <string name="panel_skin_brushed">Harjattu teräs</string>
+    <string name="panel_skin_jelly">Hyytelö</string>
+    <string name="panel_skin_blueprint">Sinikopio</string>
+    <string name="panel_skin_stitched">Ommeltu</string>
+    <string name="panel_skin_pager">Hakulaite</string>
 </resources>

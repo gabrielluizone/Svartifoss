@@ -4,4 +4,10 @@
     <string name="app_name_short">Svartifoss</string>
     <string name="music_control">Svartifoss</string>
     <string name="music_control_active">Svartifoss အသုံးပြုနေသည်</string>
+    <string name="panel_skin_neon_tube">နီယွန်ပြွန်</string>
+    <string name="panel_skin_brushed">ပွတ်တိုက်သံမဏိ</string>
+    <string name="panel_skin_jelly">ဂျယ်လီ</string>
+    <string name="panel_skin_blueprint">ပုံစံကြမ်း</string>
+    <string name="panel_skin_stitched">ချုပ်ရိုး</string>
+    <string name="panel_skin_pager">ပေဂျာ</string>
 </resources>

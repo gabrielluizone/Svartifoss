@@ -4,4 +4,10 @@
 
     <string name="music_control">Svartifoss</string>
     <string name="music_control_active">Svartifoss aktywny</string>
+    <string name="panel_skin_neon_tube">Rurka neonowa</string>
+    <string name="panel_skin_brushed">Szczotkowana stal</string>
+    <string name="panel_skin_jelly">Galaretka</string>
+    <string name="panel_skin_blueprint">Plan techniczny</string>
+    <string name="panel_skin_stitched">Przeszycie</string>
+    <string name="panel_skin_pager">Pager</string>
 </resources>

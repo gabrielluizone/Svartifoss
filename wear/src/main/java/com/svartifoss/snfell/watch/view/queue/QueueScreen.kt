@@ -253,7 +253,15 @@ enum class QueueStyle(val token: String) {
     BENTO("bento"),
     EIGHT_BIT("eight_bit"),
     KALEIDO("kaleido"),
-    COOKIE("cookie");
+    COOKIE("cookie"),
+
+    /** The looks that belong to no layout, drawn by their panel skins too. */
+    NEON_TUBE("neon_tube"),
+    BRUSHED("brushed"),
+    JELLY("jelly"),
+    BLUEPRINT("blueprint"),
+    STITCHED("stitched"),
+    PAGER("pager");
 
     companion object {
         fun fromPref(value: String?): QueueStyle = when (value) {

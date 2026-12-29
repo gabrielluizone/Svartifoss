@@ -6,4 +6,10 @@
     <string name="app_name">Svartifoss</string>
     <string name="app_name_short">Svartifoss</string>
     <string name="music_control">Svartifoss</string>
+    <string name="panel_skin_neon_tube">Неоновая трубка</string>
+    <string name="panel_skin_brushed">Шлифованная сталь</string>
+    <string name="panel_skin_jelly">Желе</string>
+    <string name="panel_skin_blueprint">Чертёж</string>
+    <string name="panel_skin_stitched">Строчка</string>
+    <string name="panel_skin_pager">Пейджер</string>
 </resources>

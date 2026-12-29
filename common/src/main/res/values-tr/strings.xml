@@ -4,4 +4,10 @@
 
     <string name="music_control">Svartifoss</string>
     <string name="music_control_active">Svartifoss etkin</string>
+    <string name="panel_skin_neon_tube">Neon tüp</string>
+    <string name="panel_skin_brushed">Fırçalanmış çelik</string>
+    <string name="panel_skin_jelly">Jöle</string>
+    <string name="panel_skin_blueprint">Teknik çizim</string>
+    <string name="panel_skin_stitched">Dikişli</string>
+    <string name="panel_skin_pager">Çağrı cihazı</string>
 </resources>

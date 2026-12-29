@@ -26,8 +26,20 @@ class PanelSkinsTest {
     }
 
     @Test
+    fun theLooksOfNoLayoutHaveTheirOwnKeysAndNames() {
+        val extra = PanelSkins.EXTRA.map { it.key }
+        assertEquals(extra.size, extra.distinct().size)
+        assertTrue(extra.none { it in SceneFaces.KEYS })
+        PanelSkins.EXTRA.forEach {
+            assertTrue(it.key, it.label != 0)
+            assertEquals(it, PanelSkins.of(it.key))
+        }
+        PanelSkins.ALL.forEach { assertEquals(it.key, 0, it.label) }
+    }
+
+    @Test
     fun textAndGlyphsReadOnEverySurfaceForAnyCover() {
-        PanelSkins.ALL.forEach { skin ->
+        (PanelSkins.ALL + PanelSkins.EXTRA).forEach { skin ->
             covers.forEach { colors ->
                 assertTrue("${skin.key} row", Legibility.meets(skin.ink(colors), skin.fill(colors), Legibility.GLYPH))
                 assertTrue("${skin.key} on", Legibility.meets(skin.onInk(colors), skin.onFill(colors), Legibility.GLYPH))
@@ -38,8 +50,9 @@ class PanelSkinsTest {
     @Test
     fun everyLayoutHasAQueueUnderItsOwnKey() {
         SceneFaces.KEYS.forEach { assertTrue(it, QueueStyles.isKnown(it)) }
-        // Basalt's queue is older than the panels and is drawn by the queue itself.
-        assertEquals(SceneFaces.KEYS.toSet() - "basalt",
+        // Basalt's queue is older than the panels and is drawn by the queue itself. The looks that
+        // belong to no layout have their queues too.
+        assertEquals(SceneFaces.KEYS.toSet() - "basalt" + PanelSkins.EXTRA.map { it.key },
                 QueueStyles.ALL.filter { it.skinned }.map { it.token }.toSet())
     }
 

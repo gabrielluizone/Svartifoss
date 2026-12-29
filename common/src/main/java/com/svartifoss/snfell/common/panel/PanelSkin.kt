@@ -2,6 +2,7 @@ package com.svartifoss.snfell.common.panel
 
 import android.graphics.Path
 import android.graphics.RectF
+import androidx.annotation.StringRes
 import com.svartifoss.snfell.common.MeterTrack
 import com.svartifoss.snfell.common.color.Legibility
 
@@ -28,6 +29,13 @@ data class PanelColors(val accent: Int, val secondary: Int, val tertiary: Int) {
  * mixed with any layout, font or colour without anything overlapping.
  */
 abstract class PanelSkin(val key: String) {
+    /**
+     * The name of a look that belongs to no layout, in every language. A layout's own look is
+     * named after the layout and leaves this 0.
+     */
+    @get:StringRes
+    open val label: Int get() = 0
+
     /**
      * A row, chip or pill filling [r]. [quiet] leaves out the ornaments at its ends, for a plate
      * that has a number across all of it.
@@ -119,7 +127,15 @@ object PanelSkins {
                 KaleidoSkin, CookieSkin)
     }
 
-    private val byKey by lazy { ALL.associateBy { it.key } }
+    /**
+     * Looks that belong to no layout, offered after the layouts' own wherever those are. Kept out
+     * of [ALL], which is exactly one look for each layout.
+     */
+    val EXTRA: List<PanelSkin> by lazy {
+        listOf(NeonTubeSkin, BrushedSkin, JellySkin, BlueprintSkin, StitchedSkin, PagerSkin)
+    }
+
+    private val byKey by lazy { (ALL + EXTRA).associateBy { it.key } }
 
     fun of(value: String?): PanelSkin? = if (value == null) null else byKey[value]
 }

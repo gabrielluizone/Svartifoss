@@ -5,4 +5,10 @@
     <string name="app_name">Svartifoss</string>
     <string name="app_name_short">Svartifoss</string>
     <string name="music_control">Svartifoss</string>
+    <string name="panel_skin_neon_tube">Neonbuis</string>
+    <string name="panel_skin_brushed">Geborsteld staal</string>
+    <string name="panel_skin_jelly">Gelei</string>
+    <string name="panel_skin_blueprint">Blauwdruk</string>
+    <string name="panel_skin_stitched">Gestikt</string>
+    <string name="panel_skin_pager">Pieper</string>
 </resources>

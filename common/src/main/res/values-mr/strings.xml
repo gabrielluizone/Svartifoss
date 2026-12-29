@@ -4,4 +4,10 @@
     <string name="app_name_short">Svartifoss</string>
     <string name="music_control">Svartifoss</string>
     <string name="music_control_active">Svartifoss सक्रिय</string>
+    <string name="panel_skin_neon_tube">निऑन ट्यूब</string>
+    <string name="panel_skin_brushed">ब्रश्ड स्टील</string>
+    <string name="panel_skin_jelly">जेली</string>
+    <string name="panel_skin_blueprint">ब्लूप्रिंट</string>
+    <string name="panel_skin_stitched">शिवण</string>
+    <string name="panel_skin_pager">पेजर</string>
 </resources>

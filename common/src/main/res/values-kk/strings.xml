@@ -4,4 +4,10 @@
 
     <string name="music_control">Svartifoss</string>
     <string name="music_control_active">Svartifoss белсенді</string>
+    <string name="panel_skin_neon_tube">Неон түтік</string>
+    <string name="panel_skin_brushed">Тегістелген болат</string>
+    <string name="panel_skin_jelly">Желе</string>
+    <string name="panel_skin_blueprint">Сызба</string>
+    <string name="panel_skin_stitched">Тігілген</string>
+    <string name="panel_skin_pager">Пейджер</string>
 </resources>

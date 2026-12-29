@@ -4,4 +4,10 @@
 
     <string name="music_control">Svartifoss</string>
     <string name="music_control_active">Svartifoss פעיל</string>
+    <string name="panel_skin_neon_tube">צינור ניאון</string>
+    <string name="panel_skin_brushed">פלדה מוברשת</string>
+    <string name="panel_skin_jelly">ג׳לי</string>
+    <string name="panel_skin_blueprint">שרטוט</string>
+    <string name="panel_skin_stitched">תפור</string>
+    <string name="panel_skin_pager">זימונית</string>
 </resources>

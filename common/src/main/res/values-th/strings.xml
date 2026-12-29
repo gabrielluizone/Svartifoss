@@ -4,4 +4,10 @@
 
     <string name="music_control">Svartifoss</string>
     <string name="music_control_active">Svartifoss ทำงานอยู่</string>
+    <string name="panel_skin_neon_tube">หลอดนีออน</string>
+    <string name="panel_skin_brushed">เหล็กขัดลาย</string>
+    <string name="panel_skin_jelly">เยลลี่</string>
+    <string name="panel_skin_blueprint">พิมพ์เขียว</string>
+    <string name="panel_skin_stitched">ลายเย็บ</string>
+    <string name="panel_skin_pager">เพจเจอร์</string>
 </resources>

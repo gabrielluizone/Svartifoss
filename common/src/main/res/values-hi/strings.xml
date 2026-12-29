@@ -4,4 +4,10 @@
 
     <string name="music_control">Svartifoss</string>
     <string name="music_control_active">Svartifoss सक्रिय है</string>
+    <string name="panel_skin_neon_tube">नियॉन ट्यूब</string>
+    <string name="panel_skin_brushed">ब्रश्ड स्टील</string>
+    <string name="panel_skin_jelly">जेली</string>
+    <string name="panel_skin_blueprint">ब्लूप्रिंट</string>
+    <string name="panel_skin_stitched">सिलाई</string>
+    <string name="panel_skin_pager">पेजर</string>
 </resources>

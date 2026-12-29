@@ -4,4 +4,10 @@
 
     <string name="music_control">Svartifoss</string>
     <string name="music_control_active">Svartifoss نشط</string>
+    <string name="panel_skin_neon_tube">أنبوب نيون</string>
+    <string name="panel_skin_brushed">فولاذ مصقول</string>
+    <string name="panel_skin_jelly">هلام</string>
+    <string name="panel_skin_blueprint">مخطط أزرق</string>
+    <string name="panel_skin_stitched">مخيط</string>
+    <string name="panel_skin_pager">جهاز نداء</string>
 </resources>

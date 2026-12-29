@@ -6,4 +6,10 @@
     <string name="app_name">Svartifoss</string>
     <string name="app_name_short">Svartifoss</string>
     <string name="music_control">Svartifoss</string>
+    <string name="panel_skin_neon_tube">Neonrör</string>
+    <string name="panel_skin_brushed">Burstað stál</string>
+    <string name="panel_skin_jelly">Hlaup</string>
+    <string name="panel_skin_blueprint">Teikning</string>
+    <string name="panel_skin_stitched">Saumað</string>
+    <string name="panel_skin_pager">Símboði</string>
 </resources>

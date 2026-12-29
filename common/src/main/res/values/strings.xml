@@ -27,4 +27,10 @@
     <string name="scene_encore">Encore</string>
     <string name="scene_eight_bit">8-bit</string>
     <string name="scene_bento">Bento</string>
+    <string name="panel_skin_neon_tube">Neon tube</string>
+    <string name="panel_skin_brushed">Brushed steel</string>
+    <string name="panel_skin_jelly">Jelly</string>
+    <string name="panel_skin_blueprint">Blueprint</string>
+    <string name="panel_skin_stitched">Stitched</string>
+    <string name="panel_skin_pager">Pager</string>
 </resources>

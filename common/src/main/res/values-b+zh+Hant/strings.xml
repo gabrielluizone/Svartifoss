@@ -4,4 +4,10 @@
 
     <string name="music_control">Svartifoss</string>
     <string name="music_control_active">Svartifoss 使用中</string>
+    <string name="panel_skin_neon_tube">霓虹燈管</string>
+    <string name="panel_skin_brushed">髮絲鋼</string>
+    <string name="panel_skin_jelly">果凍</string>
+    <string name="panel_skin_blueprint">藍圖</string>
+    <string name="panel_skin_stitched">縫線</string>
+    <string name="panel_skin_pager">呼叫器</string>
 </resources>

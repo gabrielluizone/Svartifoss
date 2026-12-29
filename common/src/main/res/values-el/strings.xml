@@ -6,4 +6,10 @@
     <string name="app_name">Svartifoss</string>
     <string name="app_name_short">Svartifoss</string>
     <string name="music_control">Svartifoss</string>
+    <string name="panel_skin_neon_tube">Σωλήνας νέον</string>
+    <string name="panel_skin_brushed">Βουρτσισμένο ατσάλι</string>
+    <string name="panel_skin_jelly">Ζελέ</string>
+    <string name="panel_skin_blueprint">Σχέδιο</string>
+    <string name="panel_skin_stitched">Ραφή</string>
+    <string name="panel_skin_pager">Βομβητής</string>
 </resources>

@@ -75,7 +75,15 @@ internal object PanelOptionCatalog {
         val names = SceneFaces.ALL.associate { it.key to resources.getString(it.label) }
         val values = PanelSkins.ALL.map { it.key }.toTypedArray()
         val entries = values.map { names.getValue(it) }.toTypedArray()
-        SKINNED.forEach { key -> preferenceFor(key)?.let { append(it, entries, values) } }
+        // Then the looks that belong to no layout, each under its own name.
+        val extraValues = PanelSkins.EXTRA.map { it.key }.toTypedArray()
+        val extraEntries = PanelSkins.EXTRA.map { resources.getString(it.label) }.toTypedArray()
+        SKINNED.forEach { key ->
+            preferenceFor(key)?.let {
+                append(it, entries, values)
+                append(it, extraEntries, extraValues)
+            }
+        }
     }
 
     private val SKINNED = listOf(

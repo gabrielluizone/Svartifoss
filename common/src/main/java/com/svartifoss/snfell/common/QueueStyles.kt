@@ -142,7 +142,14 @@ object QueueStyles {
             layout("bento", 17f, .28f),
             layout("eight_bit", 4f, 0f),
             layout("kaleido", 12f, .2f),
-            layout("cookie", QueueRowOutline.STADIUM, .5f))
+            layout("cookie", QueueRowOutline.STADIUM, .5f),
+            // The looks that belong to no layout, offered with the layouts' own.
+            layout("neon_tube", QueueRowOutline.STADIUM, .5f),
+            layout("brushed", 10f, .2f),
+            layout("jelly", QueueRowOutline.STADIUM, .5f),
+            layout("blueprint", 6f, .1f),
+            layout("stitched", 12f, .3f),
+            layout("pager", 8f, .12f))
 
     private val BY_TOKEN: Map<String, QueueStyleSpec> = ALL.associateBy { it.token }.also {
         check(it.size == ALL.size) { "Queue style tokens must be unique" }

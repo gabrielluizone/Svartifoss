@@ -4,4 +4,10 @@
 
     <string name="music_control">Svartifoss</string>
     <string name="music_control_active">Svartifoss がアクティブ</string>
+    <string name="panel_skin_neon_tube">ネオン管</string>
+    <string name="panel_skin_brushed">ヘアライン鋼</string>
+    <string name="panel_skin_jelly">ゼリー</string>
+    <string name="panel_skin_blueprint">青図</string>
+    <string name="panel_skin_stitched">ステッチ</string>
+    <string name="panel_skin_pager">ポケベル</string>
 </resources>

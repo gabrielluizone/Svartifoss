@@ -4,4 +4,10 @@
 
     <string name="music_control">Svartifoss</string>
     <string name="music_control_active">Svartifoss đang hoạt động</string>
+    <string name="panel_skin_neon_tube">Ống neon</string>
+    <string name="panel_skin_brushed">Thép xước</string>
+    <string name="panel_skin_jelly">Thạch</string>
+    <string name="panel_skin_blueprint">Bản vẽ kỹ thuật</string>
+    <string name="panel_skin_stitched">Đường may</string>
+    <string name="panel_skin_pager">Máy nhắn tin</string>
 </resources>

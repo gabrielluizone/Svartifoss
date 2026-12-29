@@ -4,4 +4,10 @@
     <string name="app_name_short">Svartifoss</string>
     <string name="music_control">Svartifoss</string>
     <string name="music_control_active">Svartifoss செயலில் உள்ளது</string>
+    <string name="panel_skin_neon_tube">நியான் குழாய்</string>
+    <string name="panel_skin_brushed">தேய்த்த எஃகு</string>
+    <string name="panel_skin_jelly">ஜெல்லி</string>
+    <string name="panel_skin_blueprint">வரைபடம்</string>
+    <string name="panel_skin_stitched">தையல்</string>
+    <string name="panel_skin_pager">பேஜர்</string>
 </resources>

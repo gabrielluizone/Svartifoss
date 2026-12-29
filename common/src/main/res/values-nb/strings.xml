@@ -4,4 +4,10 @@
 
     <string name="music_control">Svartifoss</string>
     <string name="music_control_active">Svartifoss aktiv</string>
+    <string name="panel_skin_neon_tube">Neonrør</string>
+    <string name="panel_skin_brushed">Børstet stål</string>
+    <string name="panel_skin_jelly">Gelé</string>
+    <string name="panel_skin_blueprint">Blåkopi</string>
+    <string name="panel_skin_stitched">Sydd</string>
+    <string name="panel_skin_pager">Personsøker</string>
 </resources>

@@ -4,4 +4,10 @@
 
     <string name="music_control">Svartifoss</string>
     <string name="music_control_active">Svartifoss je aktivní</string>
+    <string name="panel_skin_neon_tube">Neonová trubice</string>
+    <string name="panel_skin_brushed">Broušená ocel</string>
+    <string name="panel_skin_jelly">Želé</string>
+    <string name="panel_skin_blueprint">Výkres</string>
+    <string name="panel_skin_stitched">Prošívání</string>
+    <string name="panel_skin_pager">Pager</string>
 </resources>

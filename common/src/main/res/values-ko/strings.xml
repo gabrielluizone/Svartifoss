@@ -4,4 +4,10 @@
 
     <string name="music_control">Svartifoss</string>
     <string name="music_control_active">Svartifoss 활성</string>
+    <string name="panel_skin_neon_tube">네온관</string>
+    <string name="panel_skin_brushed">브러시드 스틸</string>
+    <string name="panel_skin_jelly">젤리</string>
+    <string name="panel_skin_blueprint">청사진</string>
+    <string name="panel_skin_stitched">스티치</string>
+    <string name="panel_skin_pager">삐삐</string>
 </resources>

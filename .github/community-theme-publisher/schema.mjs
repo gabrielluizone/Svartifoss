@@ -91,6 +91,11 @@ function valueMinimumAppVersions() {
             fontWithFollow: Object.freeze(["doto", "pixelify_sans", "chakra_petch", "tektur", "michroma", "audiowide", "share_tech_mono", "vt323", "major_mono_display", "bungee", "monoton", "jetbrains_mono", "martian_mono", "dm_mono", "geist_mono", "azeret_mono", "geist", "onest", "hanken_grotesk", "schibsted_grotesk", "albert_sans", "archivo", "epilogue", "nunito_sans", "comfortaa", "fredoka", "big_shoulders", "antonio", "fjalla_one", "eb_garamond", "newsreader", "young_serif", "instrument_serif", "bodoni_moda", "cinzel", "literata", "gloock", "pacifico", "great_vibes", "shadows_into_light"]),
             overlayBackdrop: Object.freeze(["halftone", "pinstripe", "honeycomb", "checker", "equalizer", "sunburst", "grooves"]),
             surfaceOverlayBackdrop: Object.freeze(["halftone", "pinstripe", "honeycomb", "checker", "equalizer", "sunburst", "grooves"]),
+            volumeStyle: Object.freeze(["neon_tube", "brushed", "jelly", "blueprint", "stitched", "pager"]),
+            quickPanelStyle: Object.freeze(["neon_tube", "brushed", "jelly", "blueprint", "stitched", "pager"]),
+            seekStyle: Object.freeze(["neon_tube", "brushed", "jelly", "blueprint", "stitched", "pager"]),
+            upNextPillStyle: Object.freeze(["neon_tube", "brushed", "jelly", "blueprint", "stitched", "pager"]),
+            overlayStyle: Object.freeze(["neon_tube", "brushed", "jelly", "blueprint", "stitched", "pager"]),
         }),
     });
 }

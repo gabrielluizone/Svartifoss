@@ -4,4 +4,10 @@
 
     <string name="music_control">Svartifoss</string>
     <string name="music_control_active">Svartifoss је активан</string>
+    <string name="panel_skin_neon_tube">Неонска цев</string>
+    <string name="panel_skin_brushed">Брушени челик</string>
+    <string name="panel_skin_jelly">Желе</string>
+    <string name="panel_skin_blueprint">Нацрт</string>
+    <string name="panel_skin_stitched">Прошивено</string>
+    <string name="panel_skin_pager">Пејџер</string>
 </resources>
