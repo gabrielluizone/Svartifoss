@@ -56,6 +56,13 @@
         <item>Poster</item>
         <item>Studio</item>
         <item>Spectrum</item>
+        <item>خاڵی چاپ</item>
+        <item>هێڵی باریک</item>
+        <item>شانەی هەنگ</item>
+        <item>تەختەی شەترەنج</item>
+        <item>هاوسەنگکەری دەنگ</item>
+        <item>تیشکی خۆر</item>
+        <item>هێڵەکانی پلاک</item>
     </string-array>
     <string-array name="wear_volume_style_extra_entries">
         <item>دانەکان</item>

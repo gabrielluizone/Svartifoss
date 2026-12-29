@@ -56,6 +56,13 @@
         <item>ملصق</item>
         <item>استوديو</item>
         <item>طيف</item>
+        <item>نقاط الطباعة</item>
+        <item>خطوط رفيعة</item>
+        <item>خلية نحل</item>
+        <item>رقعة شطرنج</item>
+        <item>معادل صوت</item>
+        <item>أشعة الشمس</item>
+        <item>أخاديد أسطوانة</item>
     </string-array>
     <string-array name="wear_volume_style_extra_entries">
         <item>خرز</item>

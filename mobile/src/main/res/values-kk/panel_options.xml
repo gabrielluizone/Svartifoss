@@ -56,6 +56,13 @@
         <item>Постер</item>
         <item>Студия</item>
         <item>Спектр</item>
+        <item>Растр</item>
+        <item>Жіңішке жолақ</item>
+        <item>Ара ұясы</item>
+        <item>Шахмат тақтасы</item>
+        <item>Эквалайзер</item>
+        <item>Күн шуағы</item>
+        <item>Пластинка ойықтары</item>
     </string-array>
     <string-array name="wear_volume_style_extra_entries">
         <item>Моншақтар</item>

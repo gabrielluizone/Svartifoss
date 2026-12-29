@@ -62,6 +62,13 @@
         <item>Poster</item>
         <item>Studio</item>
         <item>Spectrum</item>
+        <item>Halftone</item>
+        <item>Pinstripe</item>
+        <item>Honeycomb</item>
+        <item>Checkerboard</item>
+        <item>Equalizer</item>
+        <item>Sunburst</item>
+        <item>Record grooves</item>
     </string-array>
     <string-array name="wear_overlay_backdrop_extra_values" translatable="false">
         <item>transparent</item>
@@ -118,6 +125,13 @@
         <item>poster</item>
         <item>studio</item>
         <item>spectrum</item>
+        <item>halftone</item>
+        <item>pinstripe</item>
+        <item>honeycomb</item>
+        <item>checker</item>
+        <item>equalizer</item>
+        <item>sunburst</item>
+        <item>grooves</item>
     </string-array>
 
     <string-array name="wear_volume_style_extra_entries">

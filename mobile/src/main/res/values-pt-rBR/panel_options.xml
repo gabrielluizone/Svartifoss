@@ -57,6 +57,13 @@
         <item>Pôster</item>
         <item>Estúdio</item>
         <item>Espectro</item>
+        <item>Retícula</item>
+        <item>Risca de giz</item>
+        <item>Colmeia</item>
+        <item>Xadrez</item>
+        <item>Equalizador</item>
+        <item>Raios de sol</item>
+        <item>Sulcos do vinil</item>
     </string-array>
 
     <string-array name="wear_volume_style_extra_entries">

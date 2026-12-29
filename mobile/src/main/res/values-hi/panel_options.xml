@@ -56,6 +56,13 @@
         <item>पोस्टर</item>
         <item>स्टूडियो</item>
         <item>स्पेक्ट्रम</item>
+        <item>हाफ़टोन</item>
+        <item>बारीक धारियाँ</item>
+        <item>मधुकोश</item>
+        <item>शतरंज की बिसात</item>
+        <item>इक्वलाइज़र</item>
+        <item>सूर्य किरणें</item>
+        <item>रिकॉर्ड की खाँचें</item>
     </string-array>
     <string-array name="wear_volume_style_extra_entries">
         <item>मोती</item>

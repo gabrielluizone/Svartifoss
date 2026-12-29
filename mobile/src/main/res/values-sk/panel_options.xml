@@ -56,6 +56,13 @@
         <item>Plakát</item>
         <item>Studio</item>
         <item>Spektrum</item>
+        <item>Raster</item>
+        <item>Prúžky</item>
+        <item>Plást</item>
+        <item>Šachovnica</item>
+        <item>Ekvalizér</item>
+        <item>Slnečné lúče</item>
+        <item>Drážky platne</item>
     </string-array>
     <string-array name="wear_volume_style_extra_entries">
         <item>Korálky</item>

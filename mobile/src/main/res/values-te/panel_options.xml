@@ -56,6 +56,13 @@
         <item>పోస్టర్</item>
         <item>స్టూడియో</item>
         <item>స్పెక్ట్రం</item>
+        <item>హాఫ్‌టోన్</item>
+        <item>సన్నని చారలు</item>
+        <item>తేనెపట్టు</item>
+        <item>చదరంగం బోర్డు</item>
+        <item>ఈక్వలైజర్</item>
+        <item>సూర్యకిరణాలు</item>
+        <item>రికార్డు గాడులు</item>
     </string-array>
     <string-array name="wear_volume_style_extra_entries">
         <item>పూసలు</item>

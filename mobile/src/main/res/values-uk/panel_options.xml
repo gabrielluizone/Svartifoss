@@ -56,6 +56,13 @@
         <item>Постер</item>
         <item>Студія</item>
         <item>Спектр</item>
+        <item>Растр</item>
+        <item>Тонка смужка</item>
+        <item>Стільники</item>
+        <item>Шахова дошка</item>
+        <item>Еквалайзер</item>
+        <item>Сонячні промені</item>
+        <item>Борозенки платівки</item>
     </string-array>
     <string-array name="wear_volume_style_extra_entries">
         <item>Намистини</item>

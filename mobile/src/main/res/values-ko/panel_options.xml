@@ -56,6 +56,13 @@
         <item>포스터</item>
         <item>스튜디오</item>
         <item>스펙트럼</item>
+        <item>망점</item>
+        <item>핀스트라이프</item>
+        <item>벌집</item>
+        <item>체커보드</item>
+        <item>이퀄라이저</item>
+        <item>햇살</item>
+        <item>레코드 홈</item>
     </string-array>
     <string-array name="wear_volume_style_extra_entries">
         <item>구슬</item>

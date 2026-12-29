@@ -56,6 +56,13 @@
         <item>Αφίσα</item>
         <item>Στούντιο</item>
         <item>Φάσμα</item>
+        <item>Ράστερ</item>
+        <item>Λεπτή ρίγα</item>
+        <item>Κηρήθρα</item>
+        <item>Σκακιέρα</item>
+        <item>Ισοσταθμιστής</item>
+        <item>Ηλιαχτίδες</item>
+        <item>Αυλάκια δίσκου</item>
     </string-array>
     <string-array name="wear_volume_style_extra_entries">
         <item>Χάντρες</item>

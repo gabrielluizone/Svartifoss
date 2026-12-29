@@ -56,6 +56,13 @@
         <item>Poster</item>
         <item>Studio</item>
         <item>Spectrum</item>
+        <item>Halftone</item>
+        <item>Pinstripe</item>
+        <item>Pulot-pukyutan</item>
+        <item>Checkerboard</item>
+        <item>Equalizer</item>
+        <item>Sinag ng araw</item>
+        <item>Uka ng plaka</item>
     </string-array>
     <string-array name="wear_volume_style_extra_entries">
         <item>Mga butil</item>

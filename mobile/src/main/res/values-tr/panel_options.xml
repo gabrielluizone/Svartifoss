@@ -56,6 +56,13 @@
         <item>Poster</item>
         <item>Stüdyo</item>
         <item>Spektrum</item>
+        <item>Yarım ton</item>
+        <item>İnce çizgili</item>
+        <item>Bal peteği</item>
+        <item>Dama tahtası</item>
+        <item>Ekolayzır</item>
+        <item>Güneş ışınları</item>
+        <item>Plak olukları</item>
     </string-array>
     <string-array name="wear_volume_style_extra_entries">
         <item>Boncuklar</item>

@@ -113,6 +113,9 @@ object QuickPanelInk {
         // centre happens to land in. The middle of the tone band the facets are drawn from is
         // the honest answer for a contrast decision, which does not need to be exact.
         OverlayBackdrop.FACETED -> PaletteTransforms.tonalSurface(accent, .22f)
+        OverlayBackdrop.HALFTONE, OverlayBackdrop.PINSTRIPE, OverlayBackdrop.HONEYCOMB,
+        OverlayBackdrop.CHECKER, OverlayBackdrop.EQUALIZER, OverlayBackdrop.SUNBURST,
+        OverlayBackdrop.GROOVES -> OverlayBackdropTextures.centreTone(backdrop, accent)
     }
 
     /**

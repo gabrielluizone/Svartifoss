@@ -72,7 +72,14 @@ class OverlayBackdropTest {
             "material" to OverlayBackdrop.MATERIAL,
             "poster" to OverlayBackdrop.POSTER,
             "studio" to OverlayBackdrop.STUDIO,
-            "spectrum" to OverlayBackdrop.SPECTRUM
+            "spectrum" to OverlayBackdrop.SPECTRUM,
+            "halftone" to OverlayBackdrop.HALFTONE,
+            "pinstripe" to OverlayBackdrop.PINSTRIPE,
+            "honeycomb" to OverlayBackdrop.HONEYCOMB,
+            "checker" to OverlayBackdrop.CHECKER,
+            "equalizer" to OverlayBackdrop.EQUALIZER,
+            "sunburst" to OverlayBackdrop.SUNBURST,
+            "grooves" to OverlayBackdrop.GROOVES
     )
 
     @Test

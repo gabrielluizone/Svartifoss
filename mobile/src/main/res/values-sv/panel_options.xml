@@ -56,6 +56,13 @@
         <item>Affisch</item>
         <item>Studio</item>
         <item>Spektrum</item>
+        <item>Raster</item>
+        <item>Kritstreck</item>
+        <item>Bikupa</item>
+        <item>Schackbräde</item>
+        <item>Equalizer</item>
+        <item>Solstrålar</item>
+        <item>Skivspår</item>
     </string-array>
     <string-array name="wear_volume_style_extra_entries">
         <item>Pärlor</item>

@@ -4,6 +4,7 @@
 
 ### Added
 
+- **Seven textured panel backdrops.** Behind the volume, seek and quick panels you can now pick Halftone, Pinstripe, Honeycomb, Checkerboard, Equalizer, Sunburst or Record grooves, each drawn from the album colors and shown the same in the phone's preview as on the watch.
 - **40 more fonts.** The font pickers gained Doto, Pixelify Sans, Chakra Petch, Tektur, Michroma, Audiowide, Share Tech Mono, VT323, Major Mono Display, Bungee, Monoton, JetBrains Mono, Martian Mono, DM Mono, Geist Mono, Azeret Mono, Geist, Onest, Hanken Grotesk, Schibsted Grotesk, Albert Sans, Archivo, Epilogue, Nunito Sans, Comfortaa, Fredoka, Big Shoulders, Antonio, Fjalla One, EB Garamond, Newsreader, Young Serif, Instrument Serif, Bodoni Moda, Cinzel, Literata, Gloock, Pacifico, Great Vibes and Shadows Into Light, all from the Google Fonts repository under the SIL Open Font License and credited in the Licenses screen. The phone sends each one to the watch when it is chosen. Six of them have their line box moved so that text sits centred in pills and chips, as recorded in their MODIFICATIONS.txt. Described in every language and accepted by community themes.
 - **Progress ring weights and queue row sizes.** The progress ring can be Hairline, Light or Black besides Thin, Regular, Heavy and Bold, and the queue rows can be Snug or Roomy between the sizes they had.
 - **Two more ways to take the album color.** Besides Balanced and Most vibrant, the accent can come from the largest area of the cover, even a grey one, or from its most colorful area, however small.

@@ -56,6 +56,13 @@
         <item>Póster</item>
         <item>Estudio</item>
         <item>Espectro</item>
+        <item>Semitono</item>
+        <item>Raya diplomática</item>
+        <item>Panal</item>
+        <item>Tablero de ajedrez</item>
+        <item>Ecualizador</item>
+        <item>Rayos de sol</item>
+        <item>Surcos de vinilo</item>
     </string-array>
     <string-array name="wear_volume_style_extra_entries">
         <item>Cuentas</item>

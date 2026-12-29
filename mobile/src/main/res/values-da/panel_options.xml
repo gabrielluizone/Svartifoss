@@ -56,6 +56,13 @@
         <item>Plakat</item>
         <item>Studie</item>
         <item>Spektrum</item>
+        <item>Raster</item>
+        <item>Nålestriber</item>
+        <item>Bikube</item>
+        <item>Skakbræt</item>
+        <item>Equalizer</item>
+        <item>Solstråler</item>
+        <item>Pladeriller</item>
     </string-array>
     <string-array name="wear_volume_style_extra_entries">
         <item>Perler</item>

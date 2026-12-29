@@ -13,6 +13,7 @@ import android.graphics.drawable.LayerDrawable
 import androidx.core.graphics.ColorUtils
 import com.svartifoss.snfell.common.OverlayBackdrop
 import com.svartifoss.snfell.common.OverlayBackdropPatterns
+import com.svartifoss.snfell.common.OverlayBackdropTextures
 import com.svartifoss.snfell.common.PaletteTransforms
 import kotlin.math.roundToInt
 
@@ -483,6 +484,11 @@ object OverlayBackdropDrawables {
                     baseColor = tonalSurface(accent, .09f),
                     lineColor = tonalSurface(secondary, .60f),
                     accent = accent)
+        }
+        OverlayBackdrop.HALFTONE, OverlayBackdrop.PINSTRIPE, OverlayBackdrop.HONEYCOMB,
+        OverlayBackdrop.CHECKER, OverlayBackdrop.EQUALIZER, OverlayBackdrop.SUNBURST,
+        OverlayBackdrop.GROOVES -> PatternDrawable { canvas, bounds ->
+            OverlayBackdropTextures.draw(backdrop, canvas, bounds, density, accent, secondary, tertiary)
         }
         OverlayBackdrop.FACETED -> PatternDrawable { canvas, bounds ->
             OverlayBackdropPatterns.drawFacetedCrystal(

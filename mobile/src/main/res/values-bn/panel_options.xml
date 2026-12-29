@@ -56,6 +56,13 @@
         <item>পোস্টার</item>
         <item>স্টুডিও</item>
         <item>স্পেকট্রাম</item>
+        <item>হাফটোন</item>
+        <item>সরু ডোরা</item>
+        <item>মৌচাক</item>
+        <item>দাবার ছক</item>
+        <item>ইকুয়ালাইজার</item>
+        <item>সূর্যরশ্মি</item>
+        <item>রেকর্ডের খাঁজ</item>
     </string-array>
     <string-array name="wear_volume_style_extra_entries">
         <item>পুঁতি</item>

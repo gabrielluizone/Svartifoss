@@ -200,7 +200,32 @@ enum class OverlayBackdrop {
     STUDIO,
 
     /** Spectrum's stacked bands falling from the album surface to black. */
-    SPECTRUM;
+    SPECTRUM,
+
+    /*
+     * Textures drawn by [OverlayBackdropTextures], once for the watch and the phone's picture.
+     */
+
+    /** Dots that grow from the top left to the bottom right, as in a print. */
+    HALFTONE,
+
+    /** Fine diagonal stripes, every fourth one brighter. */
+    PINSTRIPE,
+
+    /** Outlined hexagons whose lines fade toward the rim. */
+    HONEYCOMB,
+
+    /** A quiet checkerboard of two dark album tones. */
+    CHECKER,
+
+    /** The bars of a level meter along the foot, their heights read from the album colour. */
+    EQUALIZER,
+
+    /** Wedges rising from below the foot, two dark tones taking turns. */
+    SUNBURST,
+
+    /** The grooves of a record with an album-coloured label in the middle. */
+    GROOVES;
 
     companion object {
         const val HORIZON_BASE_COLOR = 0xFF070B12.toInt()
@@ -270,6 +295,13 @@ enum class OverlayBackdrop {
             "poster" -> POSTER
             "studio" -> STUDIO
             "spectrum" -> SPECTRUM
+            "halftone" -> HALFTONE
+            "pinstripe" -> PINSTRIPE
+            "honeycomb" -> HONEYCOMB
+            "checker" -> CHECKER
+            "equalizer" -> EQUALIZER
+            "sunburst" -> SUNBURST
+            "grooves" -> GROOVES
             else -> FOLLOW_STYLE
         }
     }

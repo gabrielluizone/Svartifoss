@@ -56,6 +56,13 @@
         <item>โปสเตอร์</item>
         <item>สตูดิโอ</item>
         <item>สเปกตรัม</item>
+        <item>ฮาล์ฟโทน</item>
+        <item>ลายเส้นเข็ม</item>
+        <item>รังผึ้ง</item>
+        <item>ตารางหมากรุก</item>
+        <item>อีควอไลเซอร์</item>
+        <item>รัศมีแสงอาทิตย์</item>
+        <item>ร่องแผ่นเสียง</item>
     </string-array>
     <string-array name="wear_volume_style_extra_entries">
         <item>ลูกปัด</item>

@@ -56,6 +56,13 @@
         <item>ポスター</item>
         <item>スタジオ</item>
         <item>スペクトラム</item>
+        <item>網点</item>
+        <item>ピンストライプ</item>
+        <item>ハニカム</item>
+        <item>市松模様</item>
+        <item>イコライザー</item>
+        <item>サンバースト</item>
+        <item>レコードの溝</item>
     </string-array>
     <string-array name="wear_volume_style_extra_entries">
         <item>ビーズ</item>

@@ -56,6 +56,13 @@
         <item>پوستر</item>
         <item>استودیو</item>
         <item>طیف</item>
+        <item>هافتون</item>
+        <item>راه‌راه ظریف</item>
+        <item>کندوی عسل</item>
+        <item>صفحهٔ شطرنج</item>
+        <item>اکولایزر</item>
+        <item>پرتوهای خورشید</item>
+        <item>شیارهای صفحه</item>
     </string-array>
     <string-array name="wear_volume_style_extra_entries">
         <item>مهره‌ها</item>

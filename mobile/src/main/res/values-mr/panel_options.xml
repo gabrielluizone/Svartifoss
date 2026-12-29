@@ -56,6 +56,13 @@
         <item>पोस्टर</item>
         <item>स्टुडिओ</item>
         <item>स्पेक्ट्रम</item>
+        <item>हाफटोन</item>
+        <item>बारीक पट्टे</item>
+        <item>मधमाशांचे पोळे</item>
+        <item>बुद्धिबळ पट</item>
+        <item>इक्वलायझर</item>
+        <item>सूर्यकिरणे</item>
+        <item>रेकॉर्डच्या खाचा</item>
     </string-array>
     <string-array name="wear_volume_style_extra_entries">
         <item>मणी</item>

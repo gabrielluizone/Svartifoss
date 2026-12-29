@@ -56,6 +56,13 @@
         <item>Affiche</item>
         <item>Studio</item>
         <item>Spectre</item>
+        <item>Trame</item>
+        <item>Rayures tennis</item>
+        <item>Nid d’abeille</item>
+        <item>Damier</item>
+        <item>Égaliseur</item>
+        <item>Rayons de soleil</item>
+        <item>Sillons de vinyle</item>
     </string-array>
     <string-array name="wear_volume_style_extra_entries">
         <item>Perles</item>

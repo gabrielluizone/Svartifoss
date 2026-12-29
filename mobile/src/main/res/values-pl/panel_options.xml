@@ -56,6 +56,13 @@
         <item>Plakat</item>
         <item>Studio</item>
         <item>Widmo</item>
+        <item>Raster</item>
+        <item>Prążki</item>
+        <item>Plaster miodu</item>
+        <item>Szachownica</item>
+        <item>Korektor</item>
+        <item>Promienie słońca</item>
+        <item>Rowki płyty</item>
     </string-array>
     <string-array name="wear_volume_style_extra_entries">
         <item>Koraliki</item>

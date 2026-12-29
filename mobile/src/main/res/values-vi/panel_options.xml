@@ -56,6 +56,13 @@
         <item>Áp phích</item>
         <item>Studio</item>
         <item>Quang phổ</item>
+        <item>Bán sắc</item>
+        <item>Sọc kim</item>
+        <item>Tổ ong</item>
+        <item>Bàn cờ</item>
+        <item>Bộ cân bằng âm</item>
+        <item>Tia nắng</item>
+        <item>Rãnh đĩa than</item>
     </string-array>
     <string-array name="wear_volume_style_extra_entries">
         <item>Hạt</item>

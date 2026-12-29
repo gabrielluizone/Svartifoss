@@ -56,6 +56,13 @@
         <item>Poster</item>
         <item>Studio</item>
         <item>Spektrum</item>
+        <item>Halftone</item>
+        <item>Jalur halus</item>
+        <item>Sarang lebah</item>
+        <item>Papan catur</item>
+        <item>Penyama</item>
+        <item>Sinar matahari</item>
+        <item>Alur piring hitam</item>
     </string-array>
     <string-array name="wear_volume_style_extra_entries">
         <item>Manik-manik</item>

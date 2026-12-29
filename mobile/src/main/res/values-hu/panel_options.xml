@@ -56,6 +56,13 @@
         <item>Poszter</item>
         <item>Stúdió</item>
         <item>Spektrum</item>
+        <item>Raszter</item>
+        <item>Tűcsík</item>
+        <item>Méhsejt</item>
+        <item>Sakktábla</item>
+        <item>Hangszínszabályzó</item>
+        <item>Napsugár</item>
+        <item>Lemezbarázdák</item>
     </string-array>
     <string-array name="wear_volume_style_extra_entries">
         <item>Gyöngyök</item>

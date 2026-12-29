@@ -56,6 +56,13 @@
         <item>Плакат</item>
         <item>Студио</item>
         <item>Спектар</item>
+        <item>Растер</item>
+        <item>Танке пруге</item>
+        <item>Саће</item>
+        <item>Шаховска табла</item>
+        <item>Еквилајзер</item>
+        <item>Сунчеви зраци</item>
+        <item>Жлебови плоче</item>
     </string-array>
     <string-array name="wear_volume_style_extra_entries">
         <item>Перле</item>

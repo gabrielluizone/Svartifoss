@@ -56,6 +56,13 @@
         <item>Постер</item>
         <item>Студия</item>
         <item>Спектр</item>
+        <item>Растр</item>
+        <item>Тонкая полоска</item>
+        <item>Соты</item>
+        <item>Шахматная доска</item>
+        <item>Эквалайзер</item>
+        <item>Солнечные лучи</item>
+        <item>Бороздки пластинки</item>
     </string-array>
     <string-array name="wear_volume_style_extra_entries">
         <item>Бусины</item>

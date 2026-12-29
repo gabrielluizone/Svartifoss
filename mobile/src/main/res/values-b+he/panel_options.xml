@@ -56,6 +56,13 @@
         <item>פוסטר</item>
         <item>סטודיו</item>
         <item>ספקטרום</item>
+        <item>רסטר נקודות</item>
+        <item>פסי סיכה</item>
+        <item>כוורת</item>
+        <item>לוח שחמט</item>
+        <item>אקולייזר</item>
+        <item>קרני שמש</item>
+        <item>חריצי תקליט</item>
     </string-array>
     <string-array name="wear_volume_style_extra_entries">
         <item>חרוזים</item>

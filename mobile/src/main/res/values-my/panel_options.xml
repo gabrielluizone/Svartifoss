@@ -56,6 +56,13 @@
         <item>Poster</item>
         <item>Studio</item>
         <item>Spectrum</item>
+        <item>အစက်ပုံ</item>
+        <item>မျဉ်းကြောင်းပါး</item>
+        <item>ပျားအုံ</item>
+        <item>စစ်တုရင်ကွက်</item>
+        <item>အီကွလိုက်ဇာ</item>
+        <item>နေရောင်ခြည်</item>
+        <item>ဓာတ်ပြားကြောင်းများ</item>
     </string-array>
     <string-array name="wear_volume_style_extra_entries">
         <item>ပုတီးများ</item>

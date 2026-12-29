@@ -56,6 +56,13 @@
         <item>Plakat</item>
         <item>Studio</item>
         <item>Spektar</item>
+        <item>Raster</item>
+        <item>Tanke pruge</item>
+        <item>Saće</item>
+        <item>Šahovnica</item>
+        <item>Ekvilizator</item>
+        <item>Sunčeve zrake</item>
+        <item>Žljebovi ploče</item>
     </string-array>
     <string-array name="wear_volume_style_extra_entries">
         <item>Perle</item>

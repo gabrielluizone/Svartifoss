@@ -56,6 +56,13 @@
         <item>Juliste</item>
         <item>Studio</item>
         <item>Spektri</item>
+        <item>Rasteri</item>
+        <item>Liituraita</item>
+        <item>Hunajakenno</item>
+        <item>Shakkiruudukko</item>
+        <item>Taajuuskorjain</item>
+        <item>Auringonsäteet</item>
+        <item>Levyn urat</item>
     </string-array>
     <string-array name="wear_volume_style_extra_entries">
         <item>Helmet</item>

@@ -56,6 +56,13 @@
         <item>Veggspjald</item>
         <item>Stúdíó</item>
         <item>Litróf</item>
+        <item>Rastaprent</item>
+        <item>Nálarendur</item>
+        <item>Býflugnabú</item>
+        <item>Skákborð</item>
+        <item>Tónjafnari</item>
+        <item>Sólargeislar</item>
+        <item>Plöturákir</item>
     </string-array>
     <string-array name="wear_volume_style_extra_entries">
         <item>Perlur</item>

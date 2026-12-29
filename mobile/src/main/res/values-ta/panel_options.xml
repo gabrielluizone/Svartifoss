@@ -56,6 +56,13 @@
         <item>போஸ்டர்</item>
         <item>ஸ்டுடியோ</item>
         <item>நிறமாலை</item>
+        <item>ஹாஃப்டோன்</item>
+        <item>மெல்லிய கோடுகள்</item>
+        <item>தேன்கூடு</item>
+        <item>சதுரங்கப் பலகை</item>
+        <item>சமநிலைப்படுத்தி</item>
+        <item>சூரியக் கதிர்கள்</item>
+        <item>இசைத்தட்டுப் பள்ளங்கள்</item>
     </string-array>
     <string-array name="wear_volume_style_extra_entries">
         <item>மணிகள்</item>

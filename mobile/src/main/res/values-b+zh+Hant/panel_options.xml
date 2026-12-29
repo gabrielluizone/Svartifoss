@@ -56,6 +56,13 @@
         <item>海報</item>
         <item>工作室</item>
         <item>光譜</item>
+        <item>半色調</item>
+        <item>細條紋</item>
+        <item>蜂巢</item>
+        <item>棋盤格</item>
+        <item>等化器</item>
+        <item>放射光芒</item>
+        <item>唱片紋路</item>
     </string-array>
     <string-array name="wear_volume_style_extra_entries">
         <item>珠粒</item>

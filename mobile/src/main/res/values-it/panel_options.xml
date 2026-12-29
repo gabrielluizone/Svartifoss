@@ -56,6 +56,13 @@
         <item>Poster</item>
         <item>Studio</item>
         <item>Spettro</item>
+        <item>Retino</item>
+        <item>Gessato</item>
+        <item>Nido d’ape</item>
+        <item>Scacchiera</item>
+        <item>Equalizzatore</item>
+        <item>Raggiera</item>
+        <item>Solchi del vinile</item>
     </string-array>
     <string-array name="wear_volume_style_extra_entries">
         <item>Perline</item>

@@ -56,6 +56,13 @@
         <item>Плакат</item>
         <item>Студио</item>
         <item>Спектър</item>
+        <item>Растер</item>
+        <item>Тънко райе</item>
+        <item>Пчелна пита</item>
+        <item>Шахматна дъска</item>
+        <item>Еквалайзер</item>
+        <item>Слънчеви лъчи</item>
+        <item>Жлебове на плоча</item>
     </string-array>
     <string-array name="wear_volume_style_extra_entries">
         <item>Мъниста</item>

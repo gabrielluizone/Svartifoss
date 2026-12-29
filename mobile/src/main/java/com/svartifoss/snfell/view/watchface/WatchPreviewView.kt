@@ -76,6 +76,7 @@ import com.svartifoss.snfell.common.ProgressFx
 import com.svartifoss.snfell.common.ProgressScale
 import com.svartifoss.snfell.common.ProgressShape
 import com.svartifoss.snfell.common.OverlayBackdropPatterns
+import com.svartifoss.snfell.common.OverlayBackdropTextures
 import com.svartifoss.snfell.common.OverlayBackdropResolver
 import com.svartifoss.snfell.common.PaletteTransforms
 import com.svartifoss.snfell.common.glass.GlassBehind
@@ -7242,6 +7243,15 @@ class WatchPreviewView @JvmOverloads constructor(
                         baseColor = tonal(accent, .09f, .25f, .60f),
                         lineColor = tonal(secondary, .60f, .25f, .60f),
                         accent = accent)
+                fillPaint.shader = null
+                fillPaint.color = Color.TRANSPARENT
+            }
+            // Drawn whole by the same textures the watch's Drawable calls.
+            OverlayBackdrop.HALFTONE, OverlayBackdrop.PINSTRIPE, OverlayBackdrop.HONEYCOMB,
+            OverlayBackdrop.CHECKER, OverlayBackdrop.EQUALIZER, OverlayBackdrop.SUNBURST,
+            OverlayBackdrop.GROOVES -> {
+                OverlayBackdropTextures.draw(backdrop, canvas, geometry.bounds, geometry.dpScale,
+                        accent, secondary, tertiary)
                 fillPaint.shader = null
                 fillPaint.color = Color.TRANSPARENT
             }
