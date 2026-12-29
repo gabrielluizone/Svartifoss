@@ -157,6 +157,23 @@ class PlayerShadingDrawable(
                             Color.TRANSPARENT,
                             ColorUtils.setAlphaComponent(shadingColor, scaledAlpha(.78f))),
                     floatArrayOf(0f, .5f, 1f), Shader.TileMode.CLAMP)
+
+            else -> style.recipe?.let { recipe ->
+                val colors = IntArray(recipe.alphas.size) {
+                    ColorUtils.setAlphaComponent(shadingColor, scaledAlpha(recipe.alphas[it]))
+                }
+                val width = b.width().toFloat()
+                val height = b.height().toFloat()
+                if (recipe.radial) {
+                    RadialGradient(left + width * recipe.x0, top + height * recipe.y0,
+                            maxOf(width, height) * recipe.x1, colors, recipe.stops,
+                            Shader.TileMode.CLAMP)
+                } else {
+                    LinearGradient(left + width * recipe.x0, top + height * recipe.y0,
+                            left + width * recipe.x1, top + height * recipe.y1, colors,
+                            recipe.stops, Shader.TileMode.CLAMP)
+                }
+            }
         }
 
         paint.color = when (style) {

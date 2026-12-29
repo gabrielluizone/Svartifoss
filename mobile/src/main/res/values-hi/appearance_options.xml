@@ -100,6 +100,20 @@
         <item>दायाँ पर्दा</item>
         <item>बीच का बैंड</item>
         <item>क्रॉसफ़ेड</item>
+        <item>ऊपरी बायाँ कोना</item>
+        <item>ऊपरी दायाँ कोना</item>
+        <item>निचला बायाँ कोना</item>
+        <item>हल्का विनेट</item>
+        <item>गहरा फ़र्श</item>
+        <item>नीचा क्षितिज</item>
+        <item>लेटरबॉक्स</item>
+        <item>पिलरबॉक्स</item>
+        <item>ऊपर से स्पॉटलाइट</item>
+        <item>नीचे से स्पॉटलाइट</item>
+        <item>तिरछी पट्टी</item>
+        <item>वलय</item>
+        <item>हल्का फ़िल्टर</item>
+        <item>भारी फ़िल्टर</item>
     </string-array>
     <string-array name="screen_buttons_shape_extra_entries">
         <item>रिवर्स लीफ़</item>
@@ -116,6 +130,13 @@
         <item>फ़्लड</item>
         <item>झिलमिलाहट</item>
         <item>डीप ग्लो</item>
+        <item>झलक</item>
+        <item>कोमल</item>
+        <item>भरपूर</item>
+        <item>ज्वाला</item>
+        <item>क्षितिज</item>
+        <item>ज्वार</item>
+        <item>अंगारा</item>
     </string-array>
     <string-array name="wear_up_next_pill_extra_entries">
         <item>एल्बम आउटलाइन</item>

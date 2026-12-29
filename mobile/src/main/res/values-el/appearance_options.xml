@@ -100,6 +100,20 @@
         <item>Δεξιά κουρτίνα</item>
         <item>Κεντρική ζώνη</item>
         <item>Σταδιακή μετάβαση</item>
+        <item>Πάνω αριστερή γωνία</item>
+        <item>Πάνω δεξιά γωνία</item>
+        <item>Κάτω αριστερή γωνία</item>
+        <item>Απαλή βινιέτα</item>
+        <item>Βαθύ δάπεδο</item>
+        <item>Χαμηλός ορίζοντας</item>
+        <item>Ταινίες κινηματογράφου</item>
+        <item>Πλευρικές ταινίες</item>
+        <item>Προβολέας από πάνω</item>
+        <item>Προβολέας από κάτω</item>
+        <item>Διαγώνια λωρίδα</item>
+        <item>Δακτύλιος</item>
+        <item>Ελαφρύ φίλτρο</item>
+        <item>Βαρύ φίλτρο</item>
     </string-array>
     <string-array name="screen_buttons_shape_extra_entries">
         <item>Αντίστροφο φύλλο</item>
@@ -116,6 +130,13 @@
         <item>Πλημμύρα</item>
         <item>Λαμπύρισμα</item>
         <item>Βαθιά λάμψη</item>
+        <item>Υπόνοια</item>
+        <item>Ήπιο</item>
+        <item>Πλούσιο</item>
+        <item>Φλόγα</item>
+        <item>Ορίζοντας</item>
+        <item>Παλίρροια</item>
+        <item>Θράκα</item>
     </string-array>
     <string-array name="wear_up_next_pill_extra_entries">
         <item>Περίγραμμα άλμπουμ</item>

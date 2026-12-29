@@ -100,6 +100,20 @@
         <item>Hægra fortjald</item>
         <item>Miðband</item>
         <item>Krossblöndun</item>
+        <item>Efra vinstra horn</item>
+        <item>Efra hægra horn</item>
+        <item>Neðra vinstra horn</item>
+        <item>Mjúk skygging</item>
+        <item>Djúpur botn</item>
+        <item>Lágur sjóndeildarhringur</item>
+        <item>Bíórendur</item>
+        <item>Hliðarrendur</item>
+        <item>Ljóskastari að ofan</item>
+        <item>Ljóskastari að neðan</item>
+        <item>Skáband</item>
+        <item>Hringur</item>
+        <item>Létt sía</item>
+        <item>Þung sía</item>
     </string-array>
     <string-array name="screen_buttons_shape_extra_entries">
         <item>Öfugt lauf</item>
@@ -116,6 +130,13 @@
         <item>Flóð</item>
         <item>Glit</item>
         <item>Djúpur ljómi</item>
+        <item>Vottur</item>
+        <item>Mildur</item>
+        <item>Ríkulegur</item>
+        <item>Bál</item>
+        <item>Sjóndeildarhringur</item>
+        <item>Flóð</item>
+        <item>Glóð</item>
     </string-array>
     <string-array name="wear_up_next_pill_extra_entries">
         <item>Útlína plötu</item>

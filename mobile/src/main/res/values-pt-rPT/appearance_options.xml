@@ -100,6 +100,20 @@
         <item>Cortina direita</item>
         <item>Faixa central</item>
         <item>Transição cruzada</item>
+        <item>Canto superior esquerdo</item>
+        <item>Canto superior direito</item>
+        <item>Canto inferior esquerdo</item>
+        <item>Vinheta suave</item>
+        <item>Chão profundo</item>
+        <item>Horizonte baixo</item>
+        <item>Faixas de cinema</item>
+        <item>Faixas laterais</item>
+        <item>Projetor em cima</item>
+        <item>Projetor em baixo</item>
+        <item>Faixa diagonal</item>
+        <item>Anel</item>
+        <item>Filtro leve</item>
+        <item>Filtro forte</item>
     </string-array>
     <string-array name="screen_buttons_shape_extra_entries">
         <item>Folha invertida</item>
@@ -116,6 +130,13 @@
         <item>Inundação</item>
         <item>Cintilação</item>
         <item>Brilho profundo</item>
+        <item>Indício</item>
+        <item>Suave</item>
+        <item>Intenso</item>
+        <item>Labareda</item>
+        <item>Horizonte</item>
+        <item>Maré</item>
+        <item>Brasa</item>
     </string-array>
     <string-array name="wear_up_next_pill_extra_entries">
         <item>Contorno do álbum</item>

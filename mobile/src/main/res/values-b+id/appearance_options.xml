@@ -100,6 +100,20 @@
         <item>Tirai kanan</item>
         <item>Pita tengah</item>
         <item>Crossfade</item>
+        <item>Sudut kiri atas</item>
+        <item>Sudut kanan atas</item>
+        <item>Sudut kiri bawah</item>
+        <item>Vinyet lembut</item>
+        <item>Lantai dalam</item>
+        <item>Cakrawala rendah</item>
+        <item>Letterbox</item>
+        <item>Pillarbox</item>
+        <item>Sorotan atas</item>
+        <item>Sorotan bawah</item>
+        <item>Pita diagonal</item>
+        <item>Cincin</item>
+        <item>Filter ringan</item>
+        <item>Filter berat</item>
     </string-array>
     <string-array name="screen_buttons_shape_extra_entries">
         <item>Daun terbalik</item>
@@ -116,6 +130,13 @@
         <item>Banjir</item>
         <item>Kilau</item>
         <item>Cahaya dalam</item>
+        <item>Sentuhan</item>
+        <item>Lembut</item>
+        <item>Kaya</item>
+        <item>Kobaran</item>
+        <item>Cakrawala</item>
+        <item>Pasang</item>
+        <item>Bara</item>
     </string-array>
     <string-array name="wear_up_next_pill_extra_entries">
         <item>Garis luar album</item>

@@ -100,6 +100,20 @@
         <item>Rèm phải</item>
         <item>Dải giữa</item>
         <item>Chuyển mờ</item>
+        <item>Góc trên bên trái</item>
+        <item>Góc trên bên phải</item>
+        <item>Góc dưới bên trái</item>
+        <item>Viền tối nhẹ</item>
+        <item>Nền sâu</item>
+        <item>Chân trời thấp</item>
+        <item>Viền điện ảnh</item>
+        <item>Viền hai bên</item>
+        <item>Đèn rọi trên</item>
+        <item>Đèn rọi dưới</item>
+        <item>Dải chéo</item>
+        <item>Vòng</item>
+        <item>Bộ lọc nhẹ</item>
+        <item>Bộ lọc đậm</item>
     </string-array>
     <string-array name="screen_buttons_shape_extra_entries">
         <item>Lá ngược</item>
@@ -116,6 +130,13 @@
         <item>Tràn màu</item>
         <item>Lấp lánh</item>
         <item>Ánh sáng sâu</item>
+        <item>Thoáng</item>
+        <item>Dịu</item>
+        <item>Đậm đà</item>
+        <item>Bùng cháy</item>
+        <item>Chân trời</item>
+        <item>Thủy triều</item>
+        <item>Than hồng</item>
     </string-array>
     <string-array name="wear_up_next_pill_extra_entries">
         <item>Viền album</item>

@@ -5296,7 +5296,21 @@ class WatchPreviewView @JvmOverloads constructor(
                     bounds.left, bounds.top, bounds.right, bounds.bottom,
                     intArrayOf(shade(.78f), Color.TRANSPARENT, shade(.78f)),
                     floatArrayOf(0f, .5f, 1f), Shader.TileMode.CLAMP)
-            else -> null
+            else -> style.recipe?.let { recipe ->
+                val colors = IntArray(recipe.alphas.size) { shade(recipe.alphas[it]) }
+                if (recipe.radial) {
+                    RadialGradient(bounds.left + bounds.width() * recipe.x0,
+                            bounds.top + bounds.height() * recipe.y0,
+                            maxOf(bounds.width(), bounds.height()) * recipe.x1, colors,
+                            recipe.stops, Shader.TileMode.CLAMP)
+                } else {
+                    LinearGradient(bounds.left + bounds.width() * recipe.x0,
+                            bounds.top + bounds.height() * recipe.y0,
+                            bounds.left + bounds.width() * recipe.x1,
+                            bounds.top + bounds.height() * recipe.y1, colors, recipe.stops,
+                            Shader.TileMode.CLAMP)
+                }
+            }
         }
         fillPaint.color = when (style) {
             PlayerShadingStyle.FULL_FILTER -> shade(.55f)

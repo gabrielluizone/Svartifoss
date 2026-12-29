@@ -100,6 +100,20 @@
         <item>پەردەی ڕاست</item>
         <item>پشتێنی ناوەڕاست</item>
         <item>Crossfade</item>
+        <item>گۆشەی سەرەوەی چەپ</item>
+        <item>گۆشەی سەرەوەی ڕاست</item>
+        <item>گۆشەی خوارەوەی چەپ</item>
+        <item>تاریکیی نەرمی لێوار</item>
+        <item>زەوی قووڵ</item>
+        <item>ئاسۆی نزم</item>
+        <item>شریتی سینەمایی</item>
+        <item>شریتی لاتەنیشت</item>
+        <item>ڕووناکی سەرەوە</item>
+        <item>ڕووناکی خوارەوە</item>
+        <item>شریتی لار</item>
+        <item>ئەڵقە</item>
+        <item>فلتەری سووک</item>
+        <item>فلتەری قورس</item>
     </string-array>
     <string-array name="screen_buttons_shape_extra_entries">
         <item>گەڵای پێچەوانە</item>
@@ -116,6 +130,13 @@
         <item>Flood</item>
         <item>درەوشانەوە</item>
         <item>ڕووناکی قووڵ</item>
+        <item>ئاماژە</item>
+        <item>نەرم</item>
+        <item>دەوڵەمەند</item>
+        <item>گڕ</item>
+        <item>ئاسۆ</item>
+        <item>هەڵکشان</item>
+        <item>پشکۆ</item>
     </string-array>
     <string-array name="wear_up_next_pill_extra_entries">
         <item>هێڵی دەرەوەی ئالبوم</item>

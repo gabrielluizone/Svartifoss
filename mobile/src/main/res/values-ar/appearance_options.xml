@@ -100,6 +100,20 @@
         <item>ستار أيمن</item>
         <item>شريط وسطي</item>
         <item>تلاشي متقاطع</item>
+        <item>الزاوية العلوية اليسرى</item>
+        <item>الزاوية العلوية اليمنى</item>
+        <item>الزاوية السفلية اليسرى</item>
+        <item>تظليل حواف ناعم</item>
+        <item>أرضية عميقة</item>
+        <item>أفق منخفض</item>
+        <item>أشرطة سينمائية</item>
+        <item>أشرطة جانبية</item>
+        <item>ضوء من الأعلى</item>
+        <item>ضوء من الأسفل</item>
+        <item>شريط مائل</item>
+        <item>حلقة</item>
+        <item>مرشح خفيف</item>
+        <item>مرشح قوي</item>
     </string-array>
     <string-array name="screen_buttons_shape_extra_entries">
         <item>ورقة معكوسة</item>
@@ -116,6 +130,13 @@
         <item>غمر</item>
         <item>وميض</item>
         <item>توهج عميق</item>
+        <item>لمحة</item>
+        <item>لطيف</item>
+        <item>غني</item>
+        <item>لهيب</item>
+        <item>أفق</item>
+        <item>مد</item>
+        <item>جمر</item>
     </string-array>
     <string-array name="wear_up_next_pill_extra_entries">
         <item>حدود الألبوم</item>

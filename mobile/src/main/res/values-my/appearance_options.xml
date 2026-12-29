@@ -100,6 +100,20 @@
         <item>ညာဘက် ကန့်လန့်ကာ</item>
         <item>အလယ် တန်း</item>
         <item>Crossfade</item>
+        <item>ဘယ်ဘက်အပေါ်ထောင့်</item>
+        <item>ညာဘက်အပေါ်ထောင့်</item>
+        <item>ဘယ်ဘက်အောက်ထောင့်</item>
+        <item>နူးညံ့သောအနားမှောင်</item>
+        <item>နက်ရှိုင်းသောကြမ်း</item>
+        <item>နိမ့်သောမိုးကုပ်စက်ဝိုင်း</item>
+        <item>ရုပ်ရှင်ဘား</item>
+        <item>ဘေးဘား</item>
+        <item>အပေါ်မီးမောင်း</item>
+        <item>အောက်မီးမောင်း</item>
+        <item>ထောင့်ဖြတ်တန်း</item>
+        <item>ကွင်း</item>
+        <item>ပေါ့သောစစ်ထုတ်</item>
+        <item>ပြင်းသောစစ်ထုတ်</item>
     </string-array>
     <string-array name="screen_buttons_shape_extra_entries">
         <item>ပြောင်းပြန်ရွက်</item>
@@ -116,6 +130,13 @@
         <item>ပြည့်လျှံ</item>
         <item>တဖျတ်ဖျတ်</item>
         <item>နက်ရှိုင်းတောက်ပမှု</item>
+        <item>အရိပ်အမြွက်</item>
+        <item>နူးညံ့</item>
+        <item>ပြည့်ဝ</item>
+        <item>မီးလျှံ</item>
+        <item>မိုးကုပ်စက်ဝိုင်း</item>
+        <item>ဒီရေ</item>
+        <item>မီးခဲ</item>
     </string-array>
     <string-array name="wear_up_next_pill_extra_entries">
         <item>အယ်လ်ဘမ် အနားသတ်</item>

@@ -100,6 +100,20 @@
         <item>ม่านขวา</item>
         <item>แถบตรงกลาง</item>
         <item>ครอสเฟด</item>
+        <item>มุมบนซ้าย</item>
+        <item>มุมบนขวา</item>
+        <item>มุมล่างซ้าย</item>
+        <item>ขอบมืดนุ่ม</item>
+        <item>พื้นเข้ม</item>
+        <item>ขอบฟ้าต่ำ</item>
+        <item>แถบภาพยนตร์</item>
+        <item>แถบด้านข้าง</item>
+        <item>สปอตไลต์ด้านบน</item>
+        <item>สปอตไลต์ด้านล่าง</item>
+        <item>แถบทแยง</item>
+        <item>วงแหวน</item>
+        <item>ฟิลเตอร์อ่อน</item>
+        <item>ฟิลเตอร์เข้ม</item>
     </string-array>
     <string-array name="screen_buttons_shape_extra_entries">
         <item>ใบไม้กลับด้าน</item>
@@ -116,6 +130,13 @@
         <item>ท่วม</item>
         <item>ประกายระยิบ</item>
         <item>เรืองแสงลึก</item>
+        <item>แผ่วเบา</item>
+        <item>นุ่มนวล</item>
+        <item>เข้มข้น</item>
+        <item>เปลวเพลิง</item>
+        <item>ขอบฟ้า</item>
+        <item>น้ำขึ้น</item>
+        <item>ถ่านแดง</item>
     </string-array>
     <string-array name="wear_up_next_pill_extra_entries">
         <item>เส้นขอบอัลบั้ม</item>

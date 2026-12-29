@@ -4,6 +4,7 @@
 
 ### Added
 
+- **14 more background shadings and 7 accent floors.** Shading gained the three missing corners, Soft vignette, Deep floor, Low horizon, Letterbox, Pillarbox, Top and Bottom spotlight, Diagonal band, Ring, Light filter and Heavy filter. Accent floor gained Hint, Gentle, Rich, Blaze, Horizon, Tide and Ember. Both lists are also offered for the layers of the background stack.
 - **More ways to style the title and artist.** Seven new shadows (Deep, Halo, Neon, Crisp, Drift, Mist and Stamp), three outlines (Fine, Heavy and Poster), three backdrops (Veil, Medium and Dense) and three text cases (Sentence case, aLtErNaTiNg and iNVERTED). Shadows, outlines and backdrops can also be grey or a light or dark shade of the album color.
 - **13 more color tones.** The Tone of the whole palette, and the Title, Artist and Clock tones, gained Muted, Deep, Bright, Neon, Greyscale, Earthy, Icy, Sunset, Golden, Rosy, Violet, Verdant and Oceanic. They work with every color treatment, on the watch and in the preview.
 - **28 more artwork filters.** Watch → Background → Album filter gained Noir, Selenium, Instant photo, Slide film, Retro color, Cocoa, Toy camera, Negative, Peach, Mint, Glacier, Neon, Autumn, Cherry blossom, Desert, Haze, Midnight, Velvet, Hue swap and Chrome, plus eight two-ink duotones: Lagoon, Emerald, Ruby, Gilded, Amber, Terminal green, Indigo and Pop duotone. Each one is a single color pass, so the watch draws them as cheaply as the others, and the preview shows the same picture.

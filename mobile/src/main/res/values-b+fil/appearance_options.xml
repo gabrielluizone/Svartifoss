@@ -100,6 +100,20 @@
         <item>Kanang curtain</item>
         <item>Banda sa gitna</item>
         <item>Crossfade</item>
+        <item>Kaliwang itaas na sulok</item>
+        <item>Kanang itaas na sulok</item>
+        <item>Kaliwang ibabang sulok</item>
+        <item>Malambot na vignette</item>
+        <item>Malalim na sahig</item>
+        <item>Mababang abot-tanaw</item>
+        <item>Letterbox</item>
+        <item>Pillarbox</item>
+        <item>Ilaw sa itaas</item>
+        <item>Ilaw sa ibaba</item>
+        <item>Pahilis na guhit</item>
+        <item>Singsing</item>
+        <item>Magaan na filter</item>
+        <item>Mabigat na filter</item>
     </string-array>
     <string-array name="screen_buttons_shape_extra_entries">
         <item>Baligtad na leaf</item>
@@ -116,6 +130,13 @@
         <item>Flood</item>
         <item>Kislap</item>
         <item>Malalim na glow</item>
+        <item>Bahid</item>
+        <item>Banayad</item>
+        <item>Mayaman</item>
+        <item>Liyab</item>
+        <item>Abot-tanaw</item>
+        <item>Taog</item>
+        <item>Baga</item>
     </string-array>
     <string-array name="wear_up_next_pill_extra_entries">
         <item>Outline ng album</item>

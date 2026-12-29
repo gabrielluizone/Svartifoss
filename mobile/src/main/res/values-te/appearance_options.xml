@@ -100,6 +100,20 @@
         <item>కుడి కర్టెన్</item>
         <item>సెంటర్ బ్యాండ్</item>
         <item>క్రాస్‌ఫేడ్</item>
+        <item>ఎగువ ఎడమ మూల</item>
+        <item>ఎగువ కుడి మూల</item>
+        <item>దిగువ ఎడమ మూల</item>
+        <item>మృదువైన విగ్నెట్</item>
+        <item>లోతైన నేల</item>
+        <item>తక్కువ దిగంతం</item>
+        <item>లెటర్‌బాక్స్</item>
+        <item>పిల్లర్‌బాక్స్</item>
+        <item>పైనుండి వెలుగు</item>
+        <item>కిందినుండి వెలుగు</item>
+        <item>వాలు పట్టీ</item>
+        <item>వలయం</item>
+        <item>తేలికపాటి ఫిల్టర్</item>
+        <item>గాఢమైన ఫిల్టర్</item>
     </string-array>
     <string-array name="screen_buttons_shape_extra_entries">
         <item>రివర్స్ లీఫ్</item>
@@ -116,6 +130,13 @@
         <item>ఫ్లడ్</item>
         <item>గ్లిమర్</item>
         <item>డీప్ గ్లో</item>
+        <item>సూచన</item>
+        <item>సున్నితం</item>
+        <item>సమృద్ధం</item>
+        <item>జ్వాల</item>
+        <item>దిగంతం</item>
+        <item>పోటు</item>
+        <item>నిప్పు కణిక</item>
     </string-array>
     <string-array name="wear_up_next_pill_extra_entries">
         <item>ఆల్బమ్ అవుట్‌లైన్</item>

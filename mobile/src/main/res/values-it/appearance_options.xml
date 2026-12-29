@@ -100,6 +100,20 @@
         <item>Tenda destra</item>
         <item>Banda centrale</item>
         <item>Dissolvenza incrociata</item>
+        <item>Angolo in alto a sinistra</item>
+        <item>Angolo in alto a destra</item>
+        <item>Angolo in basso a sinistra</item>
+        <item>Vignettatura morbida</item>
+        <item>Fondo profondo</item>
+        <item>Orizzonte basso</item>
+        <item>Bande cinema</item>
+        <item>Bande laterali</item>
+        <item>Riflettore in alto</item>
+        <item>Riflettore in basso</item>
+        <item>Fascia diagonale</item>
+        <item>Anello</item>
+        <item>Filtro leggero</item>
+        <item>Filtro intenso</item>
     </string-array>
     <string-array name="screen_buttons_shape_extra_entries">
         <item>Foglia inversa</item>
@@ -116,6 +130,13 @@
         <item>Inondazione</item>
         <item>Scintillio</item>
         <item>Bagliore profondo</item>
+        <item>Accenno</item>
+        <item>Delicato</item>
+        <item>Ricco</item>
+        <item>Fiammata</item>
+        <item>Orizzonte</item>
+        <item>Marea</item>
+        <item>Brace</item>
     </string-array>
     <string-array name="wear_up_next_pill_extra_entries">
         <item>Contorno album</item>

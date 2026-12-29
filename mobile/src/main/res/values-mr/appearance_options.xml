@@ -100,6 +100,20 @@
         <item>उजवा पडदा</item>
         <item>मध्य पट्टा</item>
         <item>क्रॉसफेड</item>
+        <item>वरचा डावा कोपरा</item>
+        <item>वरचा उजवा कोपरा</item>
+        <item>खालचा डावा कोपरा</item>
+        <item>हलका विनेट</item>
+        <item>खोल तळ</item>
+        <item>खालचे क्षितिज</item>
+        <item>लेटरबॉक्स</item>
+        <item>पिलरबॉक्स</item>
+        <item>वरून स्पॉटलाइट</item>
+        <item>खालून स्पॉटलाइट</item>
+        <item>तिरकी पट्टी</item>
+        <item>कडे</item>
+        <item>हलका फिल्टर</item>
+        <item>जड फिल्टर</item>
     </string-array>
     <string-array name="screen_buttons_shape_extra_entries">
         <item>उलटे पान</item>
@@ -116,6 +130,13 @@
         <item>फ्लड</item>
         <item>झगमग</item>
         <item>गडद चमक</item>
+        <item>झलक</item>
+        <item>सौम्य</item>
+        <item>भरगच्च</item>
+        <item>ज्वाला</item>
+        <item>क्षितिज</item>
+        <item>भरती</item>
+        <item>निखारा</item>
     </string-array>
     <string-array name="wear_up_next_pill_extra_entries">
         <item>अल्बम बाह्यरेषा</item>

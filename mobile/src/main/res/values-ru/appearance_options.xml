@@ -100,6 +100,20 @@
         <item>Правая штора</item>
         <item>Центральная полоса</item>
         <item>Перекрёстное затухание</item>
+        <item>Верхний левый угол</item>
+        <item>Верхний правый угол</item>
+        <item>Нижний левый угол</item>
+        <item>Мягкая виньетка</item>
+        <item>Глубокое дно</item>
+        <item>Низкий горизонт</item>
+        <item>Киношные полосы</item>
+        <item>Боковые полосы</item>
+        <item>Свет сверху</item>
+        <item>Свет снизу</item>
+        <item>Диагональная полоса</item>
+        <item>Кольцо</item>
+        <item>Лёгкий фильтр</item>
+        <item>Сильный фильтр</item>
     </string-array>
     <string-array name="screen_buttons_shape_extra_entries">
         <item>Обратный лист</item>
@@ -116,6 +130,13 @@
         <item>Поток</item>
         <item>Мерцание</item>
         <item>Глубокое свечение</item>
+        <item>Намёк</item>
+        <item>Нежный</item>
+        <item>Насыщенный</item>
+        <item>Пламя</item>
+        <item>Горизонт</item>
+        <item>Прилив</item>
+        <item>Угли</item>
     </string-array>
     <string-array name="wear_up_next_pill_extra_entries">
         <item>Контур альбома</item>

@@ -49,7 +49,28 @@ enum class AccentFloorStyle(
     FLOOD("flood", 0.92f, 0.27f, 0.35f),
 
     /** A dense, low floor that is darker and more contained than Flood. */
-    DEEP("deep", 0.86f, 0.40f, 0.56f);
+    DEEP("deep", 0.86f, 0.40f, 0.56f),
+
+    /** The faintest trace of colour, only at the very rim. */
+    HINT("hint", 0.08f, 0.80f, 0.86f),
+
+    /** Between Soft and Standard. */
+    GENTLE("gentle", 0.34f, 0.58f, 0.66f),
+
+    /** Fuller than Bold, without reaching as high as Radiant. */
+    RICH("rich", 0.70f, 0.42f, 0.48f),
+
+    /** All the colour there is, rising past the centre of the screen. */
+    BLAZE("blaze", 0.96f, 0.22f, 0.28f),
+
+    /** A thin, strong band of colour low on the screen, like light on the horizon. */
+    HORIZON("horizon", 0.64f, 0.70f, 0.80f),
+
+    /** A faint wash that rises very high, as the tide comes in. */
+    TIDE("tide", 0.40f, 0.30f, 0.22f),
+
+    /** A bright glow kept low, like coals. */
+    EMBER("ember", 0.82f, 0.62f, 0.70f);
 
     val isVisible: Boolean get() = this != OFF
 

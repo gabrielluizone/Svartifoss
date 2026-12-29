@@ -100,6 +100,20 @@
         <item>Prawa kurtyna</item>
         <item>Środkowe pasmo</item>
         <item>Przenikanie</item>
+        <item>Lewy górny róg</item>
+        <item>Prawy górny róg</item>
+        <item>Lewy dolny róg</item>
+        <item>Delikatna winieta</item>
+        <item>Głębokie dno</item>
+        <item>Niski horyzont</item>
+        <item>Pasy kinowe</item>
+        <item>Pasy boczne</item>
+        <item>Reflektor z góry</item>
+        <item>Reflektor z dołu</item>
+        <item>Pas ukośny</item>
+        <item>Pierścień</item>
+        <item>Lekki filtr</item>
+        <item>Mocny filtr</item>
     </string-array>
     <string-array name="screen_buttons_shape_extra_entries">
         <item>Odwrócony liść</item>
@@ -116,6 +130,13 @@
         <item>Zalanie</item>
         <item>Migotanie</item>
         <item>Głęboka poświata</item>
+        <item>Odrobina</item>
+        <item>Łagodny</item>
+        <item>Bogaty</item>
+        <item>Płomień</item>
+        <item>Horyzont</item>
+        <item>Przypływ</item>
+        <item>Żar</item>
     </string-array>
     <string-array name="wear_up_next_pill_extra_entries">
         <item>Obrys albumu</item>

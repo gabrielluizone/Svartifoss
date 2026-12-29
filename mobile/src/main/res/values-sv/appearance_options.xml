@@ -100,6 +100,20 @@
         <item>Höger ridå</item>
         <item>Mittband</item>
         <item>Övertoning</item>
+        <item>Övre vänstra hörnet</item>
+        <item>Övre högra hörnet</item>
+        <item>Nedre vänstra hörnet</item>
+        <item>Mjuk vinjett</item>
+        <item>Djup botten</item>
+        <item>Låg horisont</item>
+        <item>Letterbox</item>
+        <item>Pillarbox</item>
+        <item>Spot uppifrån</item>
+        <item>Spot nedifrån</item>
+        <item>Diagonalt band</item>
+        <item>Ring</item>
+        <item>Lätt filter</item>
+        <item>Kraftigt filter</item>
     </string-array>
     <string-array name="screen_buttons_shape_extra_entries">
         <item>Omvänt blad</item>
@@ -116,6 +130,13 @@
         <item>Flod</item>
         <item>Skimmer</item>
         <item>Djupt sken</item>
+        <item>Aning</item>
+        <item>Mild</item>
+        <item>Fyllig</item>
+        <item>Flamma</item>
+        <item>Horisont</item>
+        <item>Tidvatten</item>
+        <item>Glöd</item>
     </string-array>
     <string-array name="wear_up_next_pill_extra_entries">
         <item>Albumkontur</item>

@@ -195,6 +195,20 @@
         <item>Right curtain</item>
         <item>Center band</item>
         <item>Crossfade</item>
+        <item>Top-left corner</item>
+        <item>Top-right corner</item>
+        <item>Bottom-left corner</item>
+        <item>Soft vignette</item>
+        <item>Deep floor</item>
+        <item>Low horizon</item>
+        <item>Letterbox</item>
+        <item>Pillarbox</item>
+        <item>Top spotlight</item>
+        <item>Bottom spotlight</item>
+        <item>Diagonal band</item>
+        <item>Ring</item>
+        <item>Light filter</item>
+        <item>Heavy filter</item>
     </string-array>
     <string-array name="player_shading_style_extra_values" translatable="false">
         <item>top_fade</item>
@@ -204,6 +218,20 @@
         <item>right_curtain</item>
         <item>center_band</item>
         <item>crossfade</item>
+        <item>top_left_corner</item>
+        <item>top_right_corner</item>
+        <item>bottom_left_corner</item>
+        <item>soft_vignette</item>
+        <item>deep_floor</item>
+        <item>low_horizon</item>
+        <item>letterbox</item>
+        <item>pillarbox</item>
+        <item>top_spotlight</item>
+        <item>bottom_spotlight</item>
+        <item>diagonal_band</item>
+        <item>ring</item>
+        <item>light_filter</item>
+        <item>heavy_filter</item>
     </string-array>
 
     <string-array name="screen_buttons_shape_extra_entries">
@@ -231,6 +259,13 @@
         <item>Flood</item>
         <item>Glimmer</item>
         <item>Deep glow</item>
+        <item>Hint</item>
+        <item>Gentle</item>
+        <item>Rich</item>
+        <item>Blaze</item>
+        <item>Horizon</item>
+        <item>Tide</item>
+        <item>Ember</item>
     </string-array>
     <string-array name="wear_accent_floor_extra_values" translatable="false">
         <item>whisper</item>
@@ -238,6 +273,13 @@
         <item>flood</item>
         <item>glimmer</item>
         <item>deep</item>
+        <item>hint</item>
+        <item>gentle</item>
+        <item>rich</item>
+        <item>blaze</item>
+        <item>horizon</item>
+        <item>tide</item>
+        <item>ember</item>
     </string-array>
 
     <string-array name="wear_up_next_pill_extra_entries">

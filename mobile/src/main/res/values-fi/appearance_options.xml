@@ -100,6 +100,20 @@
         <item>Oikea verho</item>
         <item>Keskikaista</item>
         <item>Ristihäivytys</item>
+        <item>Vasen yläkulma</item>
+        <item>Oikea yläkulma</item>
+        <item>Vasen alakulma</item>
+        <item>Pehmeä vinjetti</item>
+        <item>Syvä pohja</item>
+        <item>Matala horisontti</item>
+        <item>Elokuvapalkit</item>
+        <item>Sivupalkit</item>
+        <item>Kohdevalo ylhäältä</item>
+        <item>Kohdevalo alhaalta</item>
+        <item>Vino raita</item>
+        <item>Rengas</item>
+        <item>Kevyt suodin</item>
+        <item>Voimakas suodin</item>
     </string-array>
     <string-array name="screen_buttons_shape_extra_entries">
         <item>Käänteinen lehti</item>
@@ -116,6 +130,13 @@
         <item>Tulva</item>
         <item>Kimallus</item>
         <item>Syvä hehku</item>
+        <item>Häivähdys</item>
+        <item>Lempeä</item>
+        <item>Täyteläinen</item>
+        <item>Roihu</item>
+        <item>Horisontti</item>
+        <item>Vuorovesi</item>
+        <item>Hiillos</item>
     </string-array>
     <string-array name="wear_up_next_pill_extra_entries">
         <item>Albumin ääriviiva</item>

@@ -100,6 +100,20 @@
         <item>Rechter Vorhang</item>
         <item>Mittleres Band</item>
         <item>Überblendung</item>
+        <item>Ecke oben links</item>
+        <item>Ecke oben rechts</item>
+        <item>Ecke unten links</item>
+        <item>Sanfte Vignette</item>
+        <item>Tiefer Boden</item>
+        <item>Tiefer Horizont</item>
+        <item>Letterbox</item>
+        <item>Pillarbox</item>
+        <item>Spot von oben</item>
+        <item>Spot von unten</item>
+        <item>Diagonales Band</item>
+        <item>Ring</item>
+        <item>Leichter Filter</item>
+        <item>Starker Filter</item>
     </string-array>
     <string-array name="screen_buttons_shape_extra_entries">
         <item>Umgekehrtes Blatt</item>
@@ -116,6 +130,13 @@
         <item>Flut</item>
         <item>Schimmer</item>
         <item>Tiefes Leuchten</item>
+        <item>Hauch</item>
+        <item>Sanft</item>
+        <item>Satt</item>
+        <item>Lodern</item>
+        <item>Horizont</item>
+        <item>Flut</item>
+        <item>Glut</item>
     </string-array>
     <string-array name="wear_up_next_pill_extra_entries">
         <item>Albumkontur</item>

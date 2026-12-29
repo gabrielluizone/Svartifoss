@@ -100,6 +100,20 @@
         <item>پرده راست</item>
         <item>نوار میانی</item>
         <item>محو متقاطع</item>
+        <item>گوشه بالا چپ</item>
+        <item>گوشه بالا راست</item>
+        <item>گوشه پایین چپ</item>
+        <item>سایه‌روشن نرم لبه</item>
+        <item>کف عمیق</item>
+        <item>افق پایین</item>
+        <item>نوار سینمایی</item>
+        <item>نوار کناری</item>
+        <item>نورافکن بالا</item>
+        <item>نورافکن پایین</item>
+        <item>نوار مورب</item>
+        <item>حلقه</item>
+        <item>فیلتر سبک</item>
+        <item>فیلتر سنگین</item>
     </string-array>
     <string-array name="screen_buttons_shape_extra_entries">
         <item>برگ وارونه</item>
@@ -116,6 +130,13 @@
         <item>سیلاب</item>
         <item>سوسو</item>
         <item>درخشش عمیق</item>
+        <item>اشاره</item>
+        <item>ملایم</item>
+        <item>پررنگ</item>
+        <item>شعله</item>
+        <item>افق</item>
+        <item>مد</item>
+        <item>اخگر</item>
     </string-array>
     <string-array name="wear_up_next_pill_extra_entries">
         <item>خط دور آلبوم</item>

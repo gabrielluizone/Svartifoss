@@ -100,6 +100,20 @@
         <item>Høyre gardin</item>
         <item>Midtbånd</item>
         <item>Kryssfade</item>
+        <item>Øvre venstre hjørne</item>
+        <item>Øvre høyre hjørne</item>
+        <item>Nedre venstre hjørne</item>
+        <item>Myk vignett</item>
+        <item>Dyp bunn</item>
+        <item>Lav horisont</item>
+        <item>Letterbox</item>
+        <item>Pillarbox</item>
+        <item>Spot ovenfra</item>
+        <item>Spot nedenfra</item>
+        <item>Diagonalt bånd</item>
+        <item>Ring</item>
+        <item>Lett filter</item>
+        <item>Kraftig filter</item>
     </string-array>
     <string-array name="screen_buttons_shape_extra_entries">
         <item>Omvendt blad</item>
@@ -116,6 +130,13 @@
         <item>Flom</item>
         <item>Skimmer</item>
         <item>Dyp glød</item>
+        <item>Antydning</item>
+        <item>Mild</item>
+        <item>Fyldig</item>
+        <item>Flamme</item>
+        <item>Horisont</item>
+        <item>Tidevann</item>
+        <item>Glør</item>
     </string-array>
     <string-array name="wear_up_next_pill_extra_entries">
         <item>Albumomriss</item>

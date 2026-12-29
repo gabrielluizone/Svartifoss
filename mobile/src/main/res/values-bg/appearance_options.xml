@@ -100,6 +100,20 @@
         <item>Дясна завеса</item>
         <item>Централна лента</item>
         <item>Преливане</item>
+        <item>Горен ляв ъгъл</item>
+        <item>Горен десен ъгъл</item>
+        <item>Долен ляв ъгъл</item>
+        <item>Мека винетка</item>
+        <item>Дълбоко дъно</item>
+        <item>Нисък хоризонт</item>
+        <item>Кино ленти</item>
+        <item>Странични ленти</item>
+        <item>Прожектор отгоре</item>
+        <item>Прожектор отдолу</item>
+        <item>Диагонална лента</item>
+        <item>Пръстен</item>
+        <item>Лек филтър</item>
+        <item>Плътен филтър</item>
     </string-array>
     <string-array name="screen_buttons_shape_extra_entries">
         <item>Обратно листо</item>
@@ -116,6 +130,13 @@
         <item>Заливане</item>
         <item>Проблясък</item>
         <item>Дълбоко сияние</item>
+        <item>Намек</item>
+        <item>Нежен</item>
+        <item>Наситен</item>
+        <item>Пламък</item>
+        <item>Хоризонт</item>
+        <item>Прилив</item>
+        <item>Жарава</item>
     </string-array>
     <string-array name="wear_up_next_pill_extra_entries">
         <item>Контур на албума</item>

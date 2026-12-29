@@ -100,6 +100,20 @@
         <item>Cortina derecha</item>
         <item>Banda central</item>
         <item>Fundido cruzado</item>
+        <item>Esquina superior izquierda</item>
+        <item>Esquina superior derecha</item>
+        <item>Esquina inferior izquierda</item>
+        <item>Viñeta suave</item>
+        <item>Suelo profundo</item>
+        <item>Horizonte bajo</item>
+        <item>Bandas de cine</item>
+        <item>Bandas laterales</item>
+        <item>Foco superior</item>
+        <item>Foco inferior</item>
+        <item>Banda diagonal</item>
+        <item>Anillo</item>
+        <item>Filtro ligero</item>
+        <item>Filtro intenso</item>
     </string-array>
     <string-array name="screen_buttons_shape_extra_entries">
         <item>Hoja invertida</item>
@@ -116,6 +130,13 @@
         <item>Inundación</item>
         <item>Destello</item>
         <item>Resplandor profundo</item>
+        <item>Indicio</item>
+        <item>Suave</item>
+        <item>Intenso</item>
+        <item>Llamarada</item>
+        <item>Horizonte</item>
+        <item>Marea</item>
+        <item>Brasa</item>
     </string-array>
     <string-array name="wear_up_next_pill_extra_entries">
         <item>Contorno del álbum</item>

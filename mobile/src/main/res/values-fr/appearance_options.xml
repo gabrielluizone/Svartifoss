@@ -100,6 +100,20 @@
         <item>Rideau droit</item>
         <item>Bande centrale</item>
         <item>Fondu enchaîné</item>
+        <item>Coin supérieur gauche</item>
+        <item>Coin supérieur droit</item>
+        <item>Coin inférieur gauche</item>
+        <item>Vignette douce</item>
+        <item>Sol profond</item>
+        <item>Horizon bas</item>
+        <item>Bandes cinéma</item>
+        <item>Bandes latérales</item>
+        <item>Projecteur en haut</item>
+        <item>Projecteur en bas</item>
+        <item>Bande diagonale</item>
+        <item>Anneau</item>
+        <item>Filtre léger</item>
+        <item>Filtre intense</item>
     </string-array>
     <string-array name="screen_buttons_shape_extra_entries">
         <item>Feuille inversée</item>
@@ -116,6 +130,13 @@
         <item>Inondation</item>
         <item>Scintillement</item>
         <item>Lueur profonde</item>
+        <item>Soupçon</item>
+        <item>Doux</item>
+        <item>Riche</item>
+        <item>Embrasement</item>
+        <item>Horizon</item>
+        <item>Marée</item>
+        <item>Braise</item>
     </string-array>
     <string-array name="wear_up_next_pill_extra_entries">
         <item>Contour de l’album</item>

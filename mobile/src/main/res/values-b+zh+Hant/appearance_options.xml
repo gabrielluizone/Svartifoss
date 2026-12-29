@@ -100,6 +100,20 @@
         <item>右側幕簾</item>
         <item>中央色帶</item>
         <item>交叉淡化</item>
+        <item>左上角</item>
+        <item>右上角</item>
+        <item>左下角</item>
+        <item>柔和暗角</item>
+        <item>深色底部</item>
+        <item>低地平線</item>
+        <item>上下黑邊</item>
+        <item>左右黑邊</item>
+        <item>頂部聚光</item>
+        <item>底部聚光</item>
+        <item>斜向條帶</item>
+        <item>圓環</item>
+        <item>輕度濾鏡</item>
+        <item>重度濾鏡</item>
     </string-array>
     <string-array name="screen_buttons_shape_extra_entries">
         <item>反向葉片</item>
@@ -116,6 +130,13 @@
         <item>漫灌</item>
         <item>微光</item>
         <item>深層輝光</item>
+        <item>微光</item>
+        <item>溫和</item>
+        <item>濃郁</item>
+        <item>烈焰</item>
+        <item>地平線</item>
+        <item>潮汐</item>
+        <item>餘燼</item>
     </string-array>
     <string-array name="wear_up_next_pill_extra_entries">
         <item>專輯輪廓</item>

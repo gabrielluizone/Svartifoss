@@ -100,6 +100,20 @@
         <item>Sağ perde</item>
         <item>Orta bant</item>
         <item>Çapraz geçiş</item>
+        <item>Sol üst köşe</item>
+        <item>Sağ üst köşe</item>
+        <item>Sol alt köşe</item>
+        <item>Yumuşak vinyet</item>
+        <item>Derin zemin</item>
+        <item>Alçak ufuk</item>
+        <item>Sinema bantları</item>
+        <item>Yan bantlar</item>
+        <item>Üstten spot</item>
+        <item>Alttan spot</item>
+        <item>Çapraz bant</item>
+        <item>Halka</item>
+        <item>Hafif filtre</item>
+        <item>Yoğun filtre</item>
     </string-array>
     <string-array name="screen_buttons_shape_extra_entries">
         <item>Ters yaprak</item>
@@ -116,6 +130,13 @@
         <item>Taşkın</item>
         <item>Işıltı</item>
         <item>Derin parıltı</item>
+        <item>İz</item>
+        <item>Nazik</item>
+        <item>Zengin</item>
+        <item>Alev</item>
+        <item>Ufuk</item>
+        <item>Gelgit</item>
+        <item>Kor</item>
     </string-array>
     <string-array name="wear_up_next_pill_extra_entries">
         <item>Albüm ana hattı</item>

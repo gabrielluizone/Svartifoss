@@ -100,6 +100,20 @@
         <item>Pravá opona</item>
         <item>Stredový pás</item>
         <item>Prolínání</item>
+        <item>Ľavý horný roh</item>
+        <item>Pravý horný roh</item>
+        <item>Ľavý dolný roh</item>
+        <item>Jemná vinetácia</item>
+        <item>Hlboké dno</item>
+        <item>Nízky horizont</item>
+        <item>Filmové pásy</item>
+        <item>Bočné pásy</item>
+        <item>Svetlo zhora</item>
+        <item>Svetlo zdola</item>
+        <item>Šikmý pás</item>
+        <item>Prstenec</item>
+        <item>Ľahký filter</item>
+        <item>Silný filter</item>
     </string-array>
     <string-array name="screen_buttons_shape_extra_entries">
         <item>Obrácený list</item>
@@ -116,6 +130,13 @@
         <item>Záplava</item>
         <item>Záblesk</item>
         <item>Hluboká záře</item>
+        <item>Náznak</item>
+        <item>Jemný</item>
+        <item>Bohatý</item>
+        <item>Plameň</item>
+        <item>Horizont</item>
+        <item>Príliv</item>
+        <item>Žeravé uhlíky</item>
     </string-array>
     <string-array name="wear_up_next_pill_extra_entries">
         <item>Obrys alba</item>

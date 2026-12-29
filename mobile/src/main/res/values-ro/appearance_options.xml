@@ -100,6 +100,20 @@
         <item>Cortină dreaptă</item>
         <item>Bandă centrală</item>
         <item>Tranziție încrucișată</item>
+        <item>Colțul stânga sus</item>
+        <item>Colțul dreapta sus</item>
+        <item>Colțul stânga jos</item>
+        <item>Vignetă moale</item>
+        <item>Bază adâncă</item>
+        <item>Orizont jos</item>
+        <item>Benzi de cinema</item>
+        <item>Benzi laterale</item>
+        <item>Reflector sus</item>
+        <item>Reflector jos</item>
+        <item>Bandă diagonală</item>
+        <item>Inel</item>
+        <item>Filtru ușor</item>
+        <item>Filtru puternic</item>
     </string-array>
     <string-array name="screen_buttons_shape_extra_entries">
         <item>Frunză inversă</item>
@@ -116,6 +130,13 @@
         <item>Inundație</item>
         <item>Licărire</item>
         <item>Strălucire profundă</item>
+        <item>Nuanță</item>
+        <item>Blând</item>
+        <item>Bogat</item>
+        <item>Vâlvătaie</item>
+        <item>Orizont</item>
+        <item>Flux</item>
+        <item>Jar</item>
     </string-array>
     <string-array name="wear_up_next_pill_extra_entries">
         <item>Contur album</item>

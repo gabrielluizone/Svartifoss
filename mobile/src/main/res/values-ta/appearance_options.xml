@@ -100,6 +100,20 @@
         <item>வலது திரை</item>
         <item>மையப் பட்டை</item>
         <item>குறுக்கு மங்கல்</item>
+        <item>மேல் இடது மூலை</item>
+        <item>மேல் வலது மூலை</item>
+        <item>கீழ் இடது மூலை</item>
+        <item>மென்மையான விக்னெட்</item>
+        <item>ஆழமான தளம்</item>
+        <item>தாழ்ந்த அடிவானம்</item>
+        <item>லெட்டர்பாக்ஸ்</item>
+        <item>பில்லர்பாக்ஸ்</item>
+        <item>மேல் ஒளிக்கற்றை</item>
+        <item>கீழ் ஒளிக்கற்றை</item>
+        <item>குறுக்கு பட்டை</item>
+        <item>வளையம்</item>
+        <item>லேசான வடிகட்டி</item>
+        <item>அடர் வடிகட்டி</item>
     </string-array>
     <string-array name="screen_buttons_shape_extra_entries">
         <item>மறுமுனை இலை</item>
@@ -116,6 +130,13 @@
         <item>வெள்ள நிரப்பு</item>
         <item>மினுமினுப்பு</item>
         <item>ஆழ்ந்த ஒளிர்வு</item>
+        <item>சாயல்</item>
+        <item>மென்மை</item>
+        <item>செழுமை</item>
+        <item>தீப்பிழம்பு</item>
+        <item>அடிவானம்</item>
+        <item>அலை</item>
+        <item>தணல்</item>
     </string-array>
     <string-array name="wear_up_next_pill_extra_entries">
         <item>ஆல்பம் வெளிக்கோடு</item>

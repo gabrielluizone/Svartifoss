@@ -75,6 +75,10 @@ function valueMinimumAppVersions() {
             textOutlineStyle: Object.freeze(["fine", "heavy", "poster"]),
             textBackdropStyle: Object.freeze(["veil", "medium", "dense"]),
             textCase: Object.freeze(["sentence", "alternating", "inverted"]),
+            playerShadingStyle: Object.freeze(["top_left_corner", "top_right_corner", "bottom_left_corner", "soft_vignette", "deep_floor", "low_horizon", "letterbox", "pillarbox", "top_spotlight", "bottom_spotlight", "diagonal_band", "ring", "light_filter", "heavy_filter"]),
+            backgroundLayerShade: Object.freeze(["top_left_corner", "top_right_corner", "bottom_left_corner", "soft_vignette", "deep_floor", "low_horizon", "letterbox", "pillarbox", "top_spotlight", "bottom_spotlight", "diagonal_band", "ring", "light_filter", "heavy_filter"]),
+            accentFloor: Object.freeze(["hint", "gentle", "rich", "blaze", "horizon", "tide", "ember"]),
+            backgroundLayerFloor: Object.freeze(["hint", "gentle", "rich", "blaze", "horizon", "tide", "ember"]),
         }),
     });
 }

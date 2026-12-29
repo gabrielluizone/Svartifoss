@@ -100,6 +100,20 @@
         <item>Права завіса</item>
         <item>Центральна смуга</item>
         <item>Перехресне згасання</item>
+        <item>Верхній лівий кут</item>
+        <item>Верхній правий кут</item>
+        <item>Нижній лівий кут</item>
+        <item>М\'яка віньєтка</item>
+        <item>Глибоке дно</item>
+        <item>Низький горизонт</item>
+        <item>Кіносмуги</item>
+        <item>Бічні смуги</item>
+        <item>Світло згори</item>
+        <item>Світло знизу</item>
+        <item>Діагональна смуга</item>
+        <item>Кільце</item>
+        <item>Легкий фільтр</item>
+        <item>Сильний фільтр</item>
     </string-array>
     <string-array name="screen_buttons_shape_extra_entries">
         <item>Зворотний листок</item>
@@ -116,6 +130,13 @@
         <item>Заливка</item>
         <item>Мерехтіння</item>
         <item>Глибоке світіння</item>
+        <item>Натяк</item>
+        <item>Ніжний</item>
+        <item>Насичений</item>
+        <item>Полум\'я</item>
+        <item>Горизонт</item>
+        <item>Приплив</item>
+        <item>Жар</item>
     </string-array>
     <string-array name="wear_up_next_pill_extra_entries">
         <item>Контур альбому</item>

@@ -100,6 +100,20 @@
         <item>오른쪽 커튼</item>
         <item>중앙 밴드</item>
         <item>크로스페이드</item>
+        <item>왼쪽 위 모서리</item>
+        <item>오른쪽 위 모서리</item>
+        <item>왼쪽 아래 모서리</item>
+        <item>부드러운 비네트</item>
+        <item>깊은 바닥</item>
+        <item>낮은 지평선</item>
+        <item>레터박스</item>
+        <item>필러박스</item>
+        <item>위쪽 스포트라이트</item>
+        <item>아래쪽 스포트라이트</item>
+        <item>대각선 띠</item>
+        <item>링</item>
+        <item>약한 필터</item>
+        <item>강한 필터</item>
     </string-array>
     <string-array name="screen_buttons_shape_extra_entries">
         <item>역방향 리프</item>
@@ -116,6 +130,13 @@
         <item>플러드</item>
         <item>희미한 빛</item>
         <item>딥 글로우</item>
+        <item>힌트</item>
+        <item>은은함</item>
+        <item>풍부함</item>
+        <item>불꽃</item>
+        <item>지평선</item>
+        <item>밀물</item>
+        <item>잉걸불</item>
     </string-array>
     <string-array name="wear_up_next_pill_extra_entries">
         <item>앨범 윤곽선</item>

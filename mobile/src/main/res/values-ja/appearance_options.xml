@@ -100,6 +100,20 @@
         <item>右カーテン</item>
         <item>中央バンド</item>
         <item>クロスフェード</item>
+        <item>左上の隅</item>
+        <item>右上の隅</item>
+        <item>左下の隅</item>
+        <item>ソフトビネット</item>
+        <item>深い床</item>
+        <item>低い地平線</item>
+        <item>レターボックス</item>
+        <item>ピラーボックス</item>
+        <item>上からのスポット</item>
+        <item>下からのスポット</item>
+        <item>斜めの帯</item>
+        <item>リング</item>
+        <item>弱いフィルター</item>
+        <item>強いフィルター</item>
     </string-array>
     <string-array name="screen_buttons_shape_extra_entries">
         <item>逆リーフ</item>
@@ -116,6 +130,13 @@
         <item>フラッド</item>
         <item>きらめき</item>
         <item>ディープグロー</item>
+        <item>ほのか</item>
+        <item>やさしい</item>
+        <item>リッチ</item>
+        <item>炎</item>
+        <item>地平線</item>
+        <item>潮</item>
+        <item>残り火</item>
     </string-array>
     <string-array name="wear_up_next_pill_extra_entries">
         <item>アルバム輪郭</item>

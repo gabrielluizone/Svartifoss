@@ -100,6 +100,20 @@
         <item>Десна завеса</item>
         <item>Средишња трака</item>
         <item>Претапање</item>
+        <item>Горњи леви угао</item>
+        <item>Горњи десни угао</item>
+        <item>Доњи леви угао</item>
+        <item>Блага вињета</item>
+        <item>Дубоко дно</item>
+        <item>Низак хоризонт</item>
+        <item>Филмске траке</item>
+        <item>Бочне траке</item>
+        <item>Рефлектор одозго</item>
+        <item>Рефлектор одоздо</item>
+        <item>Дијагонална трака</item>
+        <item>Прстен</item>
+        <item>Благи филтер</item>
+        <item>Јак филтер</item>
     </string-array>
     <string-array name="screen_buttons_shape_extra_entries">
         <item>Обрнути лист</item>
@@ -116,6 +130,13 @@
         <item>Поплава</item>
         <item>Светлуцање</item>
         <item>Дубоки сјај</item>
+        <item>Наговештај</item>
+        <item>Нежно</item>
+        <item>Богато</item>
+        <item>Пламен</item>
+        <item>Хоризонт</item>
+        <item>Плима</item>
+        <item>Жар</item>
     </string-array>
     <string-array name="wear_up_next_pill_extra_entries">
         <item>Обрис албума</item>

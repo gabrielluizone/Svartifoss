@@ -1220,6 +1220,21 @@ private fun DrawScope.drawShadingTreatment(
             // Never reaches a layer: `follow` is the absence of a choice, and the stack resolves
             // it to the neutral bottom fade before a layer is ever built from it.
             PlayerShadingStyle.FOLLOW -> Unit
+
+            else -> style.recipe?.let { recipe ->
+                val stops = Array(recipe.stops.size) {
+                    recipe.stops[it] to shaded(recipe.alphas[it])
+                }
+                drawRect(brush = if (recipe.radial) {
+                    Brush.radialGradient(*stops,
+                            center = Offset(size.width * recipe.x0, size.height * recipe.y0),
+                            radius = size.maxDimension * recipe.x1)
+                } else {
+                    Brush.linearGradient(*stops,
+                            start = Offset(size.width * recipe.x0, size.height * recipe.y0),
+                            end = Offset(size.width * recipe.x1, size.height * recipe.y1))
+                })
+            }
         }
     }
 }

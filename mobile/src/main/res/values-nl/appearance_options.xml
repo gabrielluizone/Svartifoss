@@ -100,6 +100,20 @@
         <item>Rechtergordijn</item>
         <item>Middenband</item>
         <item>Overvloeiing</item>
+        <item>Hoek linksboven</item>
+        <item>Hoek rechtsboven</item>
+        <item>Hoek linksonder</item>
+        <item>Zachte vignet</item>
+        <item>Diepe bodem</item>
+        <item>Lage horizon</item>
+        <item>Letterbox</item>
+        <item>Pillarbox</item>
+        <item>Spot van boven</item>
+        <item>Spot van onder</item>
+        <item>Diagonale band</item>
+        <item>Ring</item>
+        <item>Licht filter</item>
+        <item>Zwaar filter</item>
     </string-array>
     <string-array name="screen_buttons_shape_extra_entries">
         <item>Omgekeerd blad</item>
@@ -116,6 +130,13 @@
         <item>Overstroming</item>
         <item>Glimmer</item>
         <item>Diepe gloed</item>
+        <item>Zweem</item>
+        <item>Zacht</item>
+        <item>Rijk</item>
+        <item>Gloed</item>
+        <item>Horizon</item>
+        <item>Vloed</item>
+        <item>Smeulend</item>
     </string-array>
     <string-array name="wear_up_next_pill_extra_entries">
         <item>Albumomtrek</item>

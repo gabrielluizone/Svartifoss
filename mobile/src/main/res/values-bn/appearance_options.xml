@@ -100,6 +100,20 @@
         <item>ডান পর্দা</item>
         <item>মধ্যের ব্যান্ড</item>
         <item>ক্রসফেড</item>
+        <item>উপরের বাম কোণ</item>
+        <item>উপরের ডান কোণ</item>
+        <item>নিচের বাম কোণ</item>
+        <item>নরম ভিনিয়েট</item>
+        <item>গভীর মেঝে</item>
+        <item>নিচু দিগন্ত</item>
+        <item>লেটারবক্স</item>
+        <item>পিলারবক্স</item>
+        <item>উপরের স্পটলাইট</item>
+        <item>নিচের স্পটলাইট</item>
+        <item>কোণাকুণি ফিতা</item>
+        <item>বলয়</item>
+        <item>হালকা ফিল্টার</item>
+        <item>ভারী ফিল্টার</item>
     </string-array>
     <string-array name="screen_buttons_shape_extra_entries">
         <item>উল্টো পাতা</item>
@@ -116,6 +130,13 @@
         <item>ফ্লাড</item>
         <item>ঝিলিক</item>
         <item>ডিপ গ্লো</item>
+        <item>আভাস</item>
+        <item>কোমল</item>
+        <item>সমৃদ্ধ</item>
+        <item>শিখা</item>
+        <item>দিগন্ত</item>
+        <item>জোয়ার</item>
+        <item>অঙ্গার</item>
     </string-array>
     <string-array name="wear_up_next_pill_extra_entries">
         <item>অ্যালবাম আউটলাইন</item>

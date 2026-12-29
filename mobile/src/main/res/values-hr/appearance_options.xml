@@ -100,6 +100,20 @@
         <item>Desna zavjesa</item>
         <item>Središnja traka</item>
         <item>Pretapanje</item>
+        <item>Gornji lijevi kut</item>
+        <item>Gornji desni kut</item>
+        <item>Donji lijevi kut</item>
+        <item>Blaga vinjeta</item>
+        <item>Duboko dno</item>
+        <item>Nizak horizont</item>
+        <item>Filmske trake</item>
+        <item>Bočne trake</item>
+        <item>Reflektor odozgo</item>
+        <item>Reflektor odozdo</item>
+        <item>Dijagonalna traka</item>
+        <item>Prsten</item>
+        <item>Lagani filtar</item>
+        <item>Jaki filtar</item>
     </string-array>
     <string-array name="screen_buttons_shape_extra_entries">
         <item>Obrnuti list</item>
@@ -116,6 +130,13 @@
         <item>Poplava</item>
         <item>Svjetlucanje</item>
         <item>Duboki sjaj</item>
+        <item>Naznaka</item>
+        <item>Nježno</item>
+        <item>Bogato</item>
+        <item>Plamen</item>
+        <item>Horizont</item>
+        <item>Plima</item>
+        <item>Žar</item>
     </string-array>
     <string-array name="wear_up_next_pill_extra_entries">
         <item>Obris albuma</item>

@@ -100,6 +100,20 @@
         <item>Оң жақ перде</item>
         <item>Ортаңғы жолақ</item>
         <item>Айқас өшу</item>
+        <item>Жоғарғы сол бұрыш</item>
+        <item>Жоғарғы оң бұрыш</item>
+        <item>Төменгі сол бұрыш</item>
+        <item>Жұмсақ виньетка</item>
+        <item>Терең түп</item>
+        <item>Төмен көкжиек</item>
+        <item>Кино жолақтары</item>
+        <item>Бүйір жолақтары</item>
+        <item>Жоғарыдан жарық</item>
+        <item>Төменнен жарық</item>
+        <item>Қиғаш жолақ</item>
+        <item>Сақина</item>
+        <item>Жеңіл сүзгі</item>
+        <item>Күшті сүзгі</item>
     </string-array>
     <string-array name="screen_buttons_shape_extra_entries">
         <item>Кері жапырақ</item>
@@ -116,6 +130,13 @@
         <item>Тасқын</item>
         <item>Жылтыл</item>
         <item>Терең жарқыл</item>
+        <item>Белгі</item>
+        <item>Нәзік</item>
+        <item>Бай</item>
+        <item>Жалын</item>
+        <item>Көкжиек</item>
+        <item>Тасқын</item>
+        <item>Шоқ</item>
     </string-array>
     <string-array name="wear_up_next_pill_extra_entries">
         <item>Альбом контуры</item>

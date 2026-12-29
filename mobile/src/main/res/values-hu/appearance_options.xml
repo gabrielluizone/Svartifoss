@@ -100,6 +100,20 @@
         <item>Jobb függöny</item>
         <item>Középső sáv</item>
         <item>Keresztátmenet</item>
+        <item>Bal felső sarok</item>
+        <item>Jobb felső sarok</item>
+        <item>Bal alsó sarok</item>
+        <item>Lágy vignetta</item>
+        <item>Mély alj</item>
+        <item>Alacsony horizont</item>
+        <item>Mozicsíkok</item>
+        <item>Oldalsávok</item>
+        <item>Reflektor felülről</item>
+        <item>Reflektor alulról</item>
+        <item>Átlós sáv</item>
+        <item>Gyűrű</item>
+        <item>Enyhe szűrő</item>
+        <item>Erős szűrő</item>
     </string-array>
     <string-array name="screen_buttons_shape_extra_entries">
         <item>Fordított levél</item>
@@ -116,6 +130,13 @@
         <item>Áradás</item>
         <item>Csillogás</item>
         <item>Mély ragyogás</item>
+        <item>Leheletnyi</item>
+        <item>Gyengéd</item>
+        <item>Telt</item>
+        <item>Lángolás</item>
+        <item>Horizont</item>
+        <item>Dagály</item>
+        <item>Parázs</item>
     </string-array>
     <string-array name="wear_up_next_pill_extra_entries">
         <item>Albumkörvonal</item>
