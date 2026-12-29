@@ -15,5 +15,11 @@
         <item>Levél</item>
         <item>Szövegbuborék</item>
         <item>Hatszög</item>
+        <item>Enyhén lekerekített</item>
+        <item>Tükrözött levél</item>
+        <item>Lövedék (bal)</item>
+        <item>Lövedék (jobb)</item>
+        <item>Fül</item>
+        <item>Szalag</item>
     </string-array>
 </resources>

@@ -15,5 +15,11 @@
         <item>Лист</item>
         <item>Речевой пузырь</item>
         <item>Шестиугольник</item>
+        <item>Слегка скруглённые</item>
+        <item>Зеркальный лист</item>
+        <item>Пуля (слева)</item>
+        <item>Пуля (справа)</item>
+        <item>Вкладка</item>
+        <item>Баннер</item>
     </string-array>
 </resources>

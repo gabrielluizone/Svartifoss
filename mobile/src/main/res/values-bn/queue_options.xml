@@ -15,5 +15,11 @@
         <item>পাতা</item>
         <item>কথার বুদবুদ</item>
         <item>ষড়ভুজ</item>
+        <item>হালকা গোল কোণ</item>
+        <item>উল্টো পাতা</item>
+        <item>বুলেট (বাম)</item>
+        <item>বুলেট (ডান)</item>
+        <item>ট্যাব</item>
+        <item>ব্যানার</item>
     </string-array>
 </resources>

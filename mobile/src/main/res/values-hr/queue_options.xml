@@ -15,5 +15,11 @@
         <item>List</item>
         <item>Oblačić</item>
         <item>Šesterokut</item>
+        <item>Blago zaobljeno</item>
+        <item>Zrcaljeni list</item>
+        <item>Metak (lijevo)</item>
+        <item>Metak (desno)</item>
+        <item>Kartica</item>
+        <item>Zastavica</item>
     </string-array>
 </resources>

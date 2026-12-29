@@ -15,5 +15,11 @@
         <item>Folha</item>
         <item>Balão de fala</item>
         <item>Hexágono</item>
+        <item>Ligeiramente arredondado</item>
+        <item>Folha espelhada</item>
+        <item>Bala (esquerda)</item>
+        <item>Bala (direita)</item>
+        <item>Separador</item>
+        <item>Faixa</item>
     </string-array>
 </resources>

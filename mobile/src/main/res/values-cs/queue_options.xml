@@ -15,5 +15,11 @@
         <item>List</item>
         <item>Bublina</item>
         <item>Šestiúhelník</item>
+        <item>Lehce zaoblené</item>
+        <item>Zrcadlený list</item>
+        <item>Náboj (vlevo)</item>
+        <item>Náboj (vpravo)</item>
+        <item>Záložka</item>
+        <item>Pruh</item>
     </string-array>
 </resources>

@@ -15,5 +15,11 @@
         <item>Liść</item>
         <item>Dymek</item>
         <item>Sześciokąt</item>
+        <item>Lekko zaokrąglony</item>
+        <item>Odbity liść</item>
+        <item>Pocisk (lewy)</item>
+        <item>Pocisk (prawy)</item>
+        <item>Karta</item>
+        <item>Baner</item>
     </string-array>
 </resources>

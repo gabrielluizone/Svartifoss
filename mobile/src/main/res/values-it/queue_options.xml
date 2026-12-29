@@ -15,5 +15,11 @@
         <item>Foglia</item>
         <item>Fumetto</item>
         <item>Esagono</item>
+        <item>Leggermente arrotondato</item>
+        <item>Foglia speculare</item>
+        <item>Proiettile (sinistra)</item>
+        <item>Proiettile (destra)</item>
+        <item>Linguetta</item>
+        <item>Stendardo</item>
     </string-array>
 </resources>

@@ -15,5 +15,11 @@
         <item>Φύλλο</item>
         <item>Συννεφάκι διαλόγου</item>
         <item>Εξάγωνο</item>
+        <item>Ελαφρώς στρογγυλεμένο</item>
+        <item>Καθρεφτισμένο φύλλο</item>
+        <item>Σφαίρα (αριστερά)</item>
+        <item>Σφαίρα (δεξιά)</item>
+        <item>Καρτέλα</item>
+        <item>Πανό</item>
     </string-array>
 </resources>

@@ -15,5 +15,11 @@
         <item>Lehti</item>
         <item>Puhekupla</item>
         <item>Kuusikulmio</item>
+        <item>Hieman pyöristetty</item>
+        <item>Peilattu lehti</item>
+        <item>Luoti (vasen)</item>
+        <item>Luoti (oikea)</item>
+        <item>Välilehti</item>
+        <item>Viiri</item>
     </string-array>
 </resources>

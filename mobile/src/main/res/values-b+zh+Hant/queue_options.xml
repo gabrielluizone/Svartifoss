@@ -15,5 +15,11 @@
         <item>葉形</item>
         <item>對話泡泡</item>
         <item>六邊形</item>
+        <item>微圓角</item>
+        <item>鏡像葉形</item>
+        <item>子彈（左）</item>
+        <item>子彈（右）</item>
+        <item>標籤頁</item>
+        <item>橫幅</item>
     </string-array>
 </resources>

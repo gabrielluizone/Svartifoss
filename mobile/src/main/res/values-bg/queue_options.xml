@@ -15,5 +15,11 @@
         <item>Листо</item>
         <item>Балонче</item>
         <item>Шестоъгълник</item>
+        <item>Леко заоблени</item>
+        <item>Огледален лист</item>
+        <item>Куршум (ляво)</item>
+        <item>Куршум (дясно)</item>
+        <item>Раздел</item>
+        <item>Банер</item>
     </string-array>
 </resources>

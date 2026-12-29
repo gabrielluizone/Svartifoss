@@ -15,5 +15,11 @@
         <item>나뭇잎</item>
         <item>말풍선</item>
         <item>육각형</item>
+        <item>살짝 둥근 모서리</item>
+        <item>반전된 잎</item>
+        <item>총알(왼쪽)</item>
+        <item>총알(오른쪽)</item>
+        <item>탭</item>
+        <item>배너</item>
     </string-array>
 </resources>

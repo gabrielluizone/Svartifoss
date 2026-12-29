@@ -15,5 +15,11 @@
         <item>Blad</item>
         <item>Tekstballon</item>
         <item>Zeshoek</item>
+        <item>Licht afgerond</item>
+        <item>Gespiegeld blad</item>
+        <item>Kogel (links)</item>
+        <item>Kogel (rechts)</item>
+        <item>Tabblad</item>
+        <item>Banier</item>
     </string-array>
 </resources>

@@ -15,5 +15,11 @@
         <item>Yaprak</item>
         <item>Konuşma balonu</item>
         <item>Altıgen</item>
+        <item>Hafif yuvarlak</item>
+        <item>Aynalı yaprak</item>
+        <item>Mermi (sol)</item>
+        <item>Mermi (sağ)</item>
+        <item>Sekme</item>
+        <item>Afiş</item>
     </string-array>
 </resources>

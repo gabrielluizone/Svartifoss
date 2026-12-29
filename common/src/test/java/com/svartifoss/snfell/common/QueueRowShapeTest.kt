@@ -153,4 +153,12 @@ class QueueRowShapeTest {
         const val STADIUM_ROW = 54f
         const val CLEARANCE = QueueRowOutline.COVER_CLEARANCE_DP
     }
+
+    @Test
+    fun `every shape but follow has an outline of its own`() {
+        val outlines = QueueRowShape.entries.filter { it != QueueRowShape.FOLLOW }.map { it.outline }
+        assertTrue(outlines.all { it != null })
+        assertEquals(outlines.size, outlines.toSet().size)
+        assertEquals(QueueRowShape.entries.size, QueueRowShape.entries.map { it.token }.toSet().size)
+    }
 }

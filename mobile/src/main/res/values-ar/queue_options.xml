@@ -15,5 +15,11 @@
         <item>ورقة</item>
         <item>فقاعة كلام</item>
         <item>سداسية</item>
+        <item>زوايا خفيفة الاستدارة</item>
+        <item>ورقة معكوسة</item>
+        <item>رصاصة (يسار)</item>
+        <item>رصاصة (يمين)</item>
+        <item>لسان</item>
+        <item>لافتة</item>
     </string-array>
 </resources>

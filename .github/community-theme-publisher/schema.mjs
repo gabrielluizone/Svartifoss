@@ -81,6 +81,7 @@ function valueMinimumAppVersions() {
             backgroundLayerFloor: Object.freeze(["hint", "gentle", "rich", "blaze", "horizon", "tide", "ember"]),
             buttonShape: Object.freeze(["cushion", "pebble_reverse", "bullet", "bullet_right", "tab", "banner", "teardrop"]),
             buttonCurve: Object.freeze(["arc_low", "arc_high", "curved_subtle", "curved_strong"]),
+            queueRowShape: Object.freeze(["subtle", "leaf_mirrored", "bullet", "bullet_right", "tab", "banner"]),
         }),
     });
 }

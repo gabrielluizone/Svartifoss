@@ -19,6 +19,12 @@
         <item>Leaf</item>
         <item>Speech bubble</item>
         <item>Hexagon</item>
+        <item>Subtle corners</item>
+        <item>Mirrored leaf</item>
+        <item>Bullet (left)</item>
+        <item>Bullet (right)</item>
+        <item>Tab</item>
+        <item>Banner</item>
     </string-array>
     <string-array name="wear_queue_row_shape_values" translatable="false">
         <item>follow</item>
@@ -29,5 +35,11 @@
         <item>leaf</item>
         <item>bubble</item>
         <item>hexagon</item>
+        <item>subtle</item>
+        <item>leaf_mirrored</item>
+        <item>bullet</item>
+        <item>bullet_right</item>
+        <item>tab</item>
+        <item>banner</item>
     </string-array>
 </resources>

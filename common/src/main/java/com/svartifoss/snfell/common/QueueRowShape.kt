@@ -47,7 +47,25 @@ enum class QueueRowShape(val token: String) {
 
     /** A basalt column on its side, pointed at both ends - the outline the Basalt style is drawn
      *  with. */
-    HEXAGON("hexagon");
+    HEXAGON("hexagon"),
+
+    /** Barely rounded, between Soft corners and Square. */
+    SUBTLE("subtle"),
+
+    /** The leaf the other way round. */
+    LEAF_MIRRORED("leaf_mirrored"),
+
+    /** Round at the left end, nearly square at the right. */
+    BULLET("bullet"),
+
+    /** Round at the right end, nearly square at the left. */
+    BULLET_RIGHT("bullet_right"),
+
+    /** Rounded on top, nearly square below, like a folder tab. */
+    TAB("tab"),
+
+    /** Nearly square on top, rounded below. */
+    BANNER("banner");
 
     /**
      * The outline this choice draws, or null for [FOLLOW], whose outline is the style's to say.
@@ -67,6 +85,15 @@ enum class QueueRowShape(val token: String) {
                     QueueRowOutline.STADIUM, 6f, QueueRowOutline.STADIUM, 6f)
             BUBBLE -> QueueRowOutline.speechBubble()
             HEXAGON -> QueueRowOutline.Hexagon(QueueRowOutline.BASALT_POINT_DP)
+            SUBTLE -> QueueRowOutline.Rounded.uniform(5f)
+            LEAF_MIRRORED -> QueueRowOutline.Rounded(
+                    6f, QueueRowOutline.STADIUM, 6f, QueueRowOutline.STADIUM)
+            BULLET -> QueueRowOutline.Rounded(
+                    QueueRowOutline.STADIUM, 6f, 6f, QueueRowOutline.STADIUM)
+            BULLET_RIGHT -> QueueRowOutline.Rounded(
+                    6f, QueueRowOutline.STADIUM, QueueRowOutline.STADIUM, 6f)
+            TAB -> QueueRowOutline.Rounded(16f, 16f, 3f, 3f)
+            BANNER -> QueueRowOutline.Rounded(3f, 3f, 16f, 16f)
         }
 
     companion object {

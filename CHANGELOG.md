@@ -4,6 +4,7 @@
 
 ### Added
 
+- **Six more queue row shapes.** Subtle corners, Mirrored leaf, Bullet on either side, Tab and Banner, for the rows of every queue style.
 - **More mini button looks.** Seven new shapes (Cushion, Reverse pebble, Bullet on either side, Tab, Banner and Teardrop) and four new arrangements (Low arc, High arc, Subtle curve and Strong curve).
 - **12 more cover shapes.** Every cover shape list (Cover shape, Carousel, Note, Chat, Metadata and the queue) gained Soft corners, Rounder, Cushion, Mirrored leaf, Mirrored pebble, the drop pointing to each of the other corners, Bullet on either side, Tab and Banner.
 - **14 more background shadings and 7 accent floors.** Shading gained the three missing corners, Soft vignette, Deep floor, Low horizon, Letterbox, Pillarbox, Top and Bottom spotlight, Diagonal band, Ring, Light filter and Heavy filter. Accent floor gained Hint, Gentle, Rich, Blaze, Horizon, Tide and Ember. Both lists are also offered for the layers of the background stack.

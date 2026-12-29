@@ -15,5 +15,11 @@
         <item>Blatt</item>
         <item>Sprechblase</item>
         <item>Sechseck</item>
+        <item>Leicht abgerundet</item>
+        <item>Gespiegeltes Blatt</item>
+        <item>Geschoss (links)</item>
+        <item>Geschoss (rechts)</item>
+        <item>Reiter</item>
+        <item>Banner</item>
     </string-array>
 </resources>

@@ -15,5 +15,11 @@
         <item>リーフ</item>
         <item>吹き出し</item>
         <item>六角形</item>
+        <item>わずかに丸い角</item>
+        <item>反転した葉</item>
+        <item>弾丸（左）</item>
+        <item>弾丸（右）</item>
+        <item>タブ</item>
+        <item>バナー</item>
     </string-array>
 </resources>

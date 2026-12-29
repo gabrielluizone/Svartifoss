@@ -15,5 +15,11 @@
         <item>Hoja</item>
         <item>Bocadillo</item>
         <item>Hexágono</item>
+        <item>Ligeramente redondeado</item>
+        <item>Hoja reflejada</item>
+        <item>Bala (izquierda)</item>
+        <item>Bala (derecha)</item>
+        <item>Pestaña</item>
+        <item>Banderola</item>
     </string-array>
 </resources>

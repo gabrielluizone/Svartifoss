@@ -15,5 +15,11 @@
         <item>Feuille</item>
         <item>Bulle</item>
         <item>Hexagone</item>
+        <item>Légèrement arrondi</item>
+        <item>Feuille inversée</item>
+        <item>Balle (gauche)</item>
+        <item>Balle (droite)</item>
+        <item>Onglet</item>
+        <item>Bannière</item>
     </string-array>
 </resources>
