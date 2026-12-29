@@ -2215,6 +2215,8 @@
     <string-array name="wear_album_accent_source_entries">
         <item>မျှတ</item>
         <item>အတောက်ပဆုံး</item>
+        <item>အကြီးဆုံးနေရာ</item>
+        <item>အရောင်အစုံဆုံးနေရာ</item>
     </string-array>
     <string-array name="wear_accent_floor_entries">
         <item>ပိတ်</item>

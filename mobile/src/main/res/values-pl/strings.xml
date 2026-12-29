@@ -2278,10 +2278,14 @@
     <string-array name="wear_album_accent_source_entries">
         <item>Zrównoważony</item>
         <item>Najbardziej nasycony</item>
+        <item>Największy obszar</item>
+        <item>Najbardziej kolorowy obszar</item>
     </string-array>
     <string-array name="wear_album_accent_source_values">
         <item>balanced</item>
         <item>vibrant</item>
+        <item>dominant</item>
+        <item>colorful</item>
     </string-array>
     <string-array name="wear_accent_floor_entries">
         <item>Wyłączone</item>

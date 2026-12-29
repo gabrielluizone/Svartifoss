@@ -2215,6 +2215,8 @@
     <string-array name="wear_album_accent_source_entries">
         <item>సమతుల్యం</item>
         <item>అత్యంత ప్రకాశవంతమైన</item>
+        <item>అతిపెద్ద ప్రాంతం</item>
+        <item>అత్యంత రంగుల ప్రాంతం</item>
     </string-array>
     <string-array name="wear_accent_floor_entries">
         <item>ఆఫ్</item>

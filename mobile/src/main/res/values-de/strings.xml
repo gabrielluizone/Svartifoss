@@ -1575,10 +1575,14 @@
     <string-array name="wear_album_accent_source_entries">
         <item>Ausgewogen</item>
         <item>Kräftigste Farbe</item>
+        <item>Größte Fläche</item>
+        <item>Farbigste Fläche</item>
     </string-array>
     <string-array name="wear_album_accent_source_values">
         <item>balanced</item>
         <item>vibrant</item>
+        <item>dominant</item>
+        <item>colorful</item>
     </string-array>
     <string name="setting_wear_normal_color_multi">Farbpalette verwenden</string>
     <string name="setting_wear_normal_color_multi_description">An: Der Bildschirm nutzt eine Hauptfarbe und zwei ergänzende Töne. Aus: Überall wird eine einzige Farbe verwendet — die des Albums oder die von dir gewählte.</string>

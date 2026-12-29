@@ -2215,6 +2215,8 @@
     <string-array name="wear_album_accent_source_entries">
         <item>هاوسەنگ</item>
         <item>زیاترین تۆخ</item>
+        <item>گەورەترین ڕووبەر</item>
+        <item>ڕەنگاوڕەنگترین ڕووبەر</item>
     </string-array>
     <string-array name="wear_accent_floor_entries">
         <item>ناچالاک</item>

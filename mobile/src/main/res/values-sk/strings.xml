@@ -2278,10 +2278,14 @@
     <string-array name="wear_album_accent_source_entries">
         <item>Vyvážené</item>
         <item>Najživšie</item>
+        <item>Najväčšia plocha</item>
+        <item>Najfarebnejšia plocha</item>
     </string-array>
     <string-array name="wear_album_accent_source_values">
         <item>balanced</item>
         <item>vibrant</item>
+        <item>dominant</item>
+        <item>colorful</item>
     </string-array>
     <string-array name="wear_accent_floor_entries">
         <item>Vypnuté</item>

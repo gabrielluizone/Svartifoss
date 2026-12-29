@@ -2301,10 +2301,14 @@ Kdykoli Vibration Center zavibruje hodinkami, Svartifoss zobrazí vyskakovací o
     <string-array name="wear_album_accent_source_entries">
         <item>Vyvážený</item>
         <item>Nejsytější</item>
+        <item>Největší plocha</item>
+        <item>Nejbarevnější plocha</item>
     </string-array>
     <string-array name="wear_album_accent_source_values">
         <item>balanced</item>
         <item>vibrant</item>
+        <item>dominant</item>
+        <item>colorful</item>
     </string-array>
     <string-array name="wear_accent_floor_entries">
         <item>Vypnuto</item>

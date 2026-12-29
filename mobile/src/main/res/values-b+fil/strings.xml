@@ -2293,10 +2293,14 @@ Tuwing pina-vibrate ng Vibration Center ang relo, magpapakita ang Svartifoss ng 
     <string-array name="wear_album_accent_source_entries">
         <item>Balansyado</item>
         <item>Pinaka-vibrant</item>
+        <item>Pinakamalaking bahagi</item>
+        <item>Pinakamakulay na bahagi</item>
     </string-array>
     <string-array name="wear_album_accent_source_values">
         <item>balanced</item>
         <item>vibrant</item>
+        <item>dominant</item>
+        <item>colorful</item>
     </string-array>
     <string-array name="wear_accent_floor_entries">
         <item>Naka-off</item>

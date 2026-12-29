@@ -2270,10 +2270,14 @@
     <string-array name="wear_album_accent_source_entries">
         <item>Балансирано</item>
         <item>Най-наситен</item>
+        <item>Най-голяма площ</item>
+        <item>Най-цветна площ</item>
     </string-array>
     <string-array name="wear_album_accent_source_values">
         <item>balanced</item>
         <item>vibrant</item>
+        <item>dominant</item>
+        <item>colorful</item>
     </string-array>
     <string-array name="wear_accent_floor_entries">
         <item>Изключено</item>

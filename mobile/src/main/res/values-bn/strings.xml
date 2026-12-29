@@ -2270,10 +2270,14 @@
     <string-array name="wear_album_accent_source_entries">
         <item>ভারসাম্যপূর্ণ</item>
         <item>সবচেয়ে উজ্জ্বল</item>
+        <item>সবচেয়ে বড় এলাকা</item>
+        <item>সবচেয়ে রঙিন এলাকা</item>
     </string-array>
     <string-array name="wear_album_accent_source_values">
         <item>balanced</item>
         <item>vibrant</item>
+        <item>dominant</item>
+        <item>colorful</item>
     </string-array>
     <string-array name="wear_accent_floor_entries">
         <item>বন্ধ</item>

@@ -2274,10 +2274,14 @@
     <string-array name="wear_album_accent_source_entries">
         <item>Уравнотежено</item>
         <item>Најживље</item>
+        <item>Највећа површина</item>
+        <item>Најшаренија површина</item>
     </string-array>
     <string-array name="wear_album_accent_source_values">
         <item>balanced</item>
         <item>vibrant</item>
+        <item>dominant</item>
+        <item>colorful</item>
     </string-array>
     <string-array name="wear_accent_floor_entries">
         <item>Искључено</item>

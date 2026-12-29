@@ -2215,6 +2215,8 @@
     <string-array name="wear_album_accent_source_entries">
         <item>சமநிலை</item>
         <item>மிகத் துடிப்பான</item>
+        <item>பெரிய பகுதி</item>
+        <item>அதிக வண்ணப் பகுதி</item>
     </string-array>
     <string-array name="wear_accent_floor_entries">
         <item>முடக்கு</item>

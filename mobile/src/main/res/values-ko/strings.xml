@@ -2266,10 +2266,14 @@
     <string-array name="wear_album_accent_source_entries">
         <item>균형</item>
         <item>가장 선명하게</item>
+        <item>가장 넓은 영역</item>
+        <item>가장 다채로운 영역</item>
     </string-array>
     <string-array name="wear_album_accent_source_values">
         <item>balanced</item>
         <item>vibrant</item>
+        <item>dominant</item>
+        <item>colorful</item>
     </string-array>
     <string-array name="wear_accent_floor_entries">
         <item>끄기</item>

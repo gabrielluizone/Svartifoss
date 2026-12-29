@@ -2293,10 +2293,14 @@ När Vibration Center får klockan att vibrera visar Svartifoss en popup med avi
     <string-array name="wear_album_accent_source_entries">
         <item>Balanserad</item>
         <item>Mest livfull</item>
+        <item>Största ytan</item>
+        <item>Mest färgstarka ytan</item>
     </string-array>
     <string-array name="wear_album_accent_source_values">
         <item>balanced</item>
         <item>vibrant</item>
+        <item>dominant</item>
+        <item>colorful</item>
     </string-array>
     <string-array name="wear_accent_floor_entries">
         <item>Av</item>

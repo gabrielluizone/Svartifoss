@@ -32,17 +32,37 @@ enum class AlbumAccentSource {
      * what colour a cover is, at the cost of occasionally latching onto a small bright detail -
      * which is exactly the trade [BALANCED] refuses to make.
      */
-    VIBRANT;
+    VIBRANT,
+
+    /**
+     * The colour that covers the most of the cover, even a grey or a near-black: the accent is
+     * whatever the picture mostly is.
+     */
+    DOMINANT,
+
+    /**
+     * The most colourful area of the cover, weighed by how much of it there is and how strong its
+     * colour is, however small its share. Falls back to the dominant colour on a cover with no
+     * colour at all.
+     */
+    COLORFUL;
 
     companion object {
         const val BALANCED_VALUE = "balanced"
         const val VIBRANT_VALUE = "vibrant"
+        const val DOMINANT_VALUE = "dominant"
+        const val COLORFUL_VALUE = "colorful"
 
         /** Unknown values resolve to [BALANCED]: it is the behaviour every existing install already
          *  renders, so a value from a newer phone, or a corrupted one, cannot silently repaint a
          *  watch that never opted into anything. */
         fun fromPreference(value: String?): AlbumAccentSource =
-                if (value?.trim()?.lowercase() == VIBRANT_VALUE) VIBRANT else BALANCED
+                when (value?.trim()?.lowercase()) {
+                    VIBRANT_VALUE -> VIBRANT
+                    DOMINANT_VALUE -> DOMINANT
+                    COLORFUL_VALUE -> COLORFUL
+                    else -> BALANCED
+                }
     }
 }
 
@@ -97,6 +117,13 @@ fun selectPrimaryAccent(
 ): Int? {
     if (vibrant != null && source == AlbumAccentSource.VIBRANT) return vibrant.rgb
     val dominant = swatches.maxByOrNull { it.population } ?: return vibrant?.rgb
+    if (source == AlbumAccentSource.DOMINANT) return dominant.rgb
+    if (source == AlbumAccentSource.COLORFUL) {
+        return swatches.filter { hasVisibleColour(it.rgb) }
+                .maxByOrNull { it.population.toLong() * colourSpread(it.rgb) }?.rgb
+                ?: vibrant?.rgb?.takeIf(::hasVisibleColour)
+                ?: dominant.rgb
+    }
     if (vibrant != null && vibrant.population >= dominant.population * minShare) return vibrant.rgb
     if (hasVisibleColour(dominant.rgb)) return dominant.rgb
     return (strongestColour(swatches) ?: dominant).rgb

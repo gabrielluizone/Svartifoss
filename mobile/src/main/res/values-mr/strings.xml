@@ -2215,6 +2215,8 @@
     <string-array name="wear_album_accent_source_entries">
         <item>संतुलित</item>
         <item>सर्वात उठावदार</item>
+        <item>सर्वात मोठा भाग</item>
+        <item>सर्वात रंगीत भाग</item>
     </string-array>
     <string-array name="wear_accent_floor_entries">
         <item>बंद</item>

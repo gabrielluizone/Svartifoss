@@ -2293,10 +2293,14 @@ Svartifoss कभी भी आपके नोटिफ़िकेशन क�
     <string-array name="wear_album_accent_source_entries">
         <item>संतुलित</item>
         <item>सबसे चटख</item>
+        <item>सबसे बड़ा हिस्सा</item>
+        <item>सबसे रंगीन हिस्सा</item>
     </string-array>
     <string-array name="wear_album_accent_source_values">
         <item>balanced</item>
         <item>vibrant</item>
+        <item>dominant</item>
+        <item>colorful</item>
     </string-array>
     <string-array name="wear_accent_floor_entries">
         <item>बंद</item>

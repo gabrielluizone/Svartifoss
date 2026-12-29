@@ -2289,10 +2289,14 @@ Vibration Center сағатты дірілдеткен сайын, Svartifoss х
     <string-array name="wear_album_accent_source_entries">
         <item>Теңгерімді</item>
         <item>Ең жарқын</item>
+        <item>Ең үлкен аймақ</item>
+        <item>Ең түрлі-түсті аймақ</item>
     </string-array>
     <string-array name="wear_album_accent_source_values">
         <item>balanced</item>
         <item>vibrant</item>
+        <item>dominant</item>
+        <item>colorful</item>
     </string-array>
     <string-array name="wear_accent_floor_entries">
         <item>Өшірулі</item>

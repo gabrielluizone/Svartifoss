@@ -2270,10 +2270,14 @@
     <string-array name="wear_album_accent_source_entries">
         <item>Afbalanceret</item>
         <item>Mest levende</item>
+        <item>Største område</item>
+        <item>Mest farverige område</item>
     </string-array>
     <string-array name="wear_album_accent_source_values">
         <item>balanced</item>
         <item>vibrant</item>
+        <item>dominant</item>
+        <item>colorful</item>
     </string-array>
     <string-array name="wear_accent_floor_entries">
         <item>Fra</item>

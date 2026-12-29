@@ -67,7 +67,7 @@ class AlbumAccentSelectionTest {
         // never opted into anything - so everything unrecognised lands on the long-standing default.
         assertEquals(AlbumAccentSource.BALANCED, AlbumAccentSource.fromPreference(null))
         assertEquals(AlbumAccentSource.BALANCED, AlbumAccentSource.fromPreference(""))
-        assertEquals(AlbumAccentSource.BALANCED, AlbumAccentSource.fromPreference("dominant"))
+        assertEquals(AlbumAccentSource.BALANCED, AlbumAccentSource.fromPreference("hue"))
         assertEquals(AlbumAccentSource.BALANCED, AlbumAccentSource.fromPreference("balanced"))
         assertEquals(AlbumAccentSource.VIBRANT, AlbumAccentSource.fromPreference("vibrant"))
         assertEquals(AlbumAccentSource.VIBRANT, AlbumAccentSource.fromPreference("  VIBRANT "))
@@ -106,5 +106,31 @@ class AlbumAccentSelectionTest {
 
         assertEquals(navy.rgb, selectPrimaryAccent(null, swatches))
         assertEquals(listOf(cream.rgb), companionCandidates(navy.rgb, listOf(cream.rgb), swatches))
+    }
+
+    @Test
+    fun dominantTakesTheLargestAreaEvenWhenItIsGrey() {
+        val vibrant = SwatchInfo(0xFFE53935.toInt(), population = 400)
+        val grey = SwatchInfo(0xFF808080.toInt(), population = 1000)
+        assertEquals(grey.rgb, selectPrimaryAccent(vibrant, listOf(grey, vibrant),
+                AlbumAccentSource.DOMINANT))
+    }
+
+    @Test
+    fun colorfulTakesTheStrongestColourWhateverItsShare() {
+        val grey = SwatchInfo(0xFF808080.toInt(), population = 1000)
+        val faintBlue = SwatchInfo(0xFF6A7080.toInt(), population = 300)
+        val red = SwatchInfo(0xFFE53935.toInt(), population = 60)
+        assertEquals(red.rgb, selectPrimaryAccent(null, listOf(grey, faintBlue, red),
+                AlbumAccentSource.COLORFUL))
+        // With no colour anywhere it is the dominant colour.
+        assertEquals(grey.rgb, selectPrimaryAccent(null, listOf(grey), AlbumAccentSource.COLORFUL))
+    }
+
+    @Test
+    fun everySourceReadsBackFromItsStoredValue() {
+        assertEquals(AlbumAccentSource.DOMINANT, AlbumAccentSource.fromPreference("dominant"))
+        assertEquals(AlbumAccentSource.COLORFUL, AlbumAccentSource.fromPreference(" Colorful "))
+        assertEquals(AlbumAccentSource.BALANCED, AlbumAccentSource.fromPreference("from_a_newer_build"))
     }
 }

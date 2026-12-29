@@ -2289,10 +2289,14 @@ Mỗi khi Vibration Center làm đồng hồ rung, Svartifoss sẽ hiển thị 
     <string-array name="wear_album_accent_source_entries">
         <item>Cân bằng</item>
         <item>Rực nhất</item>
+        <item>Vùng lớn nhất</item>
+        <item>Vùng nhiều màu nhất</item>
     </string-array>
     <string-array name="wear_album_accent_source_values">
         <item>balanced</item>
         <item>vibrant</item>
+        <item>dominant</item>
+        <item>colorful</item>
     </string-array>
     <string-array name="wear_accent_floor_entries">
         <item>Tắt</item>

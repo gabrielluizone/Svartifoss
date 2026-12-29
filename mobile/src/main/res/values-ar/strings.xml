@@ -2309,10 +2309,14 @@ Svartifoss — أعمدة بازلت سوداء
     <string-array name="wear_album_accent_source_entries">
         <item>متوازن</item>
         <item>الأكثر حيوية</item>
+        <item>المساحة الأكبر</item>
+        <item>المساحة الأكثر لونًا</item>
     </string-array>
     <string-array name="wear_album_accent_source_values">
         <item>balanced</item>
         <item>vibrant</item>
+        <item>dominant</item>
+        <item>colorful</item>
     </string-array>
     <string-array name="wear_accent_floor_entries">
         <item>متوقف</item>

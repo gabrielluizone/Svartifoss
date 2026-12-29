@@ -2266,10 +2266,14 @@
     <string-array name="wear_album_accent_source_entries">
         <item>平衡</item>
         <item>最鮮豔</item>
+        <item>面積最大</item>
+        <item>色彩最濃</item>
     </string-array>
     <string-array name="wear_album_accent_source_values">
         <item>balanced</item>
         <item>vibrant</item>
+        <item>dominant</item>
+        <item>colorful</item>
     </string-array>
     <string-array name="wear_accent_floor_entries">
         <item>關閉</item>

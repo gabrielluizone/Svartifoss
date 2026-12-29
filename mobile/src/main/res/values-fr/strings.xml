@@ -2293,10 +2293,14 @@ Chaque fois que Vibration Center fait vibrer la montre, Svartifoss affiche une f
     <string-array name="wear_album_accent_source_entries">
         <item>Équilibré</item>
         <item>Le plus vibrant</item>
+        <item>Plus grande zone</item>
+        <item>Zone la plus colorée</item>
     </string-array>
     <string-array name="wear_album_accent_source_values">
         <item>balanced</item>
         <item>vibrant</item>
+        <item>dominant</item>
+        <item>colorful</item>
     </string-array>
     <string-array name="wear_accent_floor_entries">
         <item>Désactivé</item>

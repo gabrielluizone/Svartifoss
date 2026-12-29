@@ -2266,10 +2266,14 @@
     <string-array name="wear_album_accent_source_entries">
         <item>バランス</item>
         <item>最も鮮やか</item>
+        <item>最も広い領域</item>
+        <item>最も鮮やかな領域</item>
     </string-array>
     <string-array name="wear_album_accent_source_values">
         <item>balanced</item>
         <item>vibrant</item>
+        <item>dominant</item>
+        <item>colorful</item>
     </string-array>
     <string-array name="wear_accent_floor_entries">
         <item>オフ</item>

@@ -85,6 +85,7 @@ function valueMinimumAppVersions() {
             titleTextMode: Object.freeze(["wrap4"]),
             clockColorMode: Object.freeze(["black", "grey", "warm_white", "cool_white", "gold", "amber", "rose", "mint", "sky", "lavender"]),
             aodColorMode: Object.freeze(["grey", "warm_white", "cool_white", "gold", "amber", "rose", "mint", "sky", "lavender"]),
+            albumAccentSource: Object.freeze(["dominant", "colorful"]),
         }),
     });
 }

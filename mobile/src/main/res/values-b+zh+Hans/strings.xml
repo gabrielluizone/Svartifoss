@@ -1570,10 +1570,14 @@
     <string-array name="wear_album_accent_source_entries">
         <item>平衡</item>
         <item>最鲜艳</item>
+        <item>面积最大</item>
+        <item>色彩最浓</item>
     </string-array>
     <string-array name="wear_album_accent_source_values">
         <item>balanced</item>
         <item>vibrant</item>
+        <item>dominant</item>
+        <item>colorful</item>
     </string-array>
     <string name="setting_wear_normal_color_multi">使用调色板</string>
     <string name="setting_wear_normal_color_multi_description">开启时，屏幕使用一种主色加两种辅助色调。关闭时，全部只用一种颜色——专辑本身的颜色，或您选择的颜色。</string>

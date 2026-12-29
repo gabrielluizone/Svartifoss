@@ -1743,10 +1743,14 @@
     <string-array name="wear_album_accent_source_entries">
         <item>Equilibrado</item>
         <item>Mais vibrante</item>
+        <item>Maior área</item>
+        <item>Área mais colorida</item>
     </string-array>
     <string-array name="wear_album_accent_source_values">
         <item>balanced</item>
         <item>vibrant</item>
+        <item>dominant</item>
+        <item>colorful</item>
     </string-array>
     <string name="setting_wear_normal_color_multi">Usar paleta de cores</string>
     <string name="setting_wear_normal_color_multi_description">Ligado, o ecrã usa uma cor principal mais dois tons de apoio. Desligado, é usada uma única cor em tudo — a do próprio álbum, ou a que escolheu.</string>

@@ -1578,10 +1578,14 @@
     <string-array name="wear_album_accent_source_entries">
         <item>Echilibrat</item>
         <item>Cea mai vie</item>
+        <item>Cea mai mare zonă</item>
+        <item>Cea mai colorată zonă</item>
     </string-array>
     <string-array name="wear_album_accent_source_values">
         <item>balanced</item>
         <item>vibrant</item>
+        <item>dominant</item>
+        <item>colorful</item>
     </string-array>
 
     <string name="watch_section_typography">Text</string>
