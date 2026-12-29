@@ -9,6 +9,9 @@ import kotlin.math.min
 
 /** A role-playing game's boxes: stepped pixel corners and a bar of pixel blocks. */
 object EightBitSkin : PanelSkin("eight_bit") {
+    /** The pixel box is as wide as the panel lays the button out. */
+    override val wideControl = true
+
     private const val NIGHT = 0xFF17153A.toInt()
 
     override fun fill(colors: PanelColors) = NIGHT
@@ -53,7 +56,7 @@ object EightBitSkin : PanelSkin("eight_bit") {
 
     override fun button(pen: SkinPen, r: RectF, on: Boolean, colors: PanelColors) {
         val radius = pen.radius(r) * .94f
-        val body = RectF(r.centerX() - radius, r.centerY() - radius, r.centerX() + radius, r.centerY() + radius)
+        val body = body(pen, r, .94f)
         val px = floor(radius / 5f).coerceAtLeast(2f)
         pen.fillPath(WHITE, box(pen, body, px))
         val inner = RectF(body).apply { inset(px * .75f, px * .75f) }
@@ -96,6 +99,9 @@ object EightBitSkin : PanelSkin("eight_bit") {
 
 /** A split-flap board: hinged cells at the ends of a row, square flaps and a row of them. */
 object DeparturesSkin : PanelSkin("departures") {
+    /** A split flap is as wide as the panel lays the button out. */
+    override val wideControl = true
+
     private const val BOARD = 0xFF19191D.toInt()
     private const val FLAP = 0xFF2A2A30.toInt()
     private const val SEAM = 0xFF050506.toInt()
@@ -125,7 +131,7 @@ object DeparturesSkin : PanelSkin("departures") {
 
     override fun button(pen: SkinPen, r: RectF, on: Boolean, colors: PanelColors) {
         val radius = pen.radius(r) * .92f
-        val body = RectF(r.centerX() - radius, r.centerY() - radius, r.centerX() + radius, r.centerY() + radius)
+        val body = body(pen, r, .92f)
         pen.rect(body, if (on) onFill(colors) else FLAP, radius * .3f)
         pen.rect(body.left, body.centerY(), body.right, body.bottom, black(.12f), 0f)
         pen.line(body.left, body.centerY(), body.right, body.centerY(), faded(SEAM, if (on) .25f else .55f), pen.dp(1.2f))

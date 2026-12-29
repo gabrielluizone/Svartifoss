@@ -376,6 +376,9 @@ class MainActivity : WearCompanionWatchActivity(),
         /** How far a mini button of glass swells under the finger, and how long that takes. */
         private const val GLASS_SWELL = 1.1f
         private const val GLASS_SWELL_MS = 140L
+        /** How far a panel button sinks under the finger, and how fast. */
+        private const val PRESS_SCALE = .94f
+        private const val PRESS_MS = 90L
 
         const val EXTRA_OPEN_VOICE_SEARCH = "OpenVoiceSearch"
         const val EXTRA_OPEN_LYRICS = "OpenLyrics"
@@ -8717,12 +8720,6 @@ class MainActivity : WearCompanionWatchActivity(),
     // Same stadium/capsule shape as glass_pill_background.xml (the inactive state) - this used
     // to be a plain oval, which made the active button look like a different shape from the
     // other two instead of just a different color.
-    private fun accentCircleDrawable(): GradientDrawable = GradientDrawable().apply {
-        shape = GradientDrawable.RECTANGLE
-        cornerRadius = 999f
-        setColor(resolvedQuickPanelAccent())
-    }
-
     /** Material Design 2 surface grey shared by the material quick-panel chrome. */
     private val materialSurfaceColor = 0xFF2A2A2A.toInt()
     private val LIGHT_PANEL_SURFACE = 0xFFECECEC.toInt()
@@ -9424,25 +9421,25 @@ class MainActivity : WearCompanionWatchActivity(),
             // Glass answers by swelling a little, as the glass playback buttons do.
             MotionEvent.ACTION_DOWN -> if (imageView.background is GlassButtonDrawable) {
                 swellGlass(imageView, GLASS_SWELL)
+            } else if (screenButtonViews().any { it.second === imageView }) {
+                showMiniButtonPressed(imageView)
             } else {
-                imageView.background = accentCircleDrawable()
+                // A panel button answers in its own style - the look it has when switched on, a
+                // touch smaller - so a layout's skin or a capsule style keeps its shape and its
+                // colours under the finger. It used to turn into an accent pill on every style.
+                imageView.background = activeQuickButtonBackground()
                 val quickIndex = quickPanelViews().indexOf(imageView)
-                val miniSlot = screenButtonViews().firstOrNull { it.second === imageView }?.first
-                val tintable = when {
-                    quickIndex >= 0 -> !quickSlotUsesRealIcon[quickIndex]
-                    miniSlot != null -> screenButtonIconTintable[miniSlot] ?: true
-                    else -> true
-                }
-                val forceMonochromeMini = miniSlot != null && screenButtonsBgStyle in setOf(
-                        "glow_album", "glow_exp", "outline_exp", "outline_exp_album", "icon_exp",
-                        "solid_exp_album")
-                if (tintable || forceMonochromeMini) {
-                    imageView.setColorFilter(contrastingIconColor(currentAccentColor))
-                } else {
-                    imageView.clearColorFilter()
-                }
+                val tintable = quickIndex < 0 || !quickSlotUsesRealIcon[quickIndex]
+                if (tintable) imageView.setColorFilter(activeQuickTint()) else imageView.clearColorFilter()
+                imageView.animate().scaleX(PRESS_SCALE).scaleY(PRESS_SCALE).setDuration(PRESS_MS)
+                        .setInterpolator(DecelerateInterpolator())
             }
-            MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> when (imageView) {
+            MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> {
+                if (imageView.background !is GlassButtonDrawable) {
+                    imageView.animate().scaleX(1f).scaleY(1f).setDuration(PRESS_MS)
+                            .setInterpolator(DecelerateInterpolator())
+                }
+                when (imageView) {
                 // Panel buttons restore per their current slot mode (state ring or inactive
                 // glass) - which toggle lives where is user-configurable now.
                 binding.quickActionLike, binding.quickActionShuffle, binding.quickActionRepeat ->
@@ -9455,9 +9452,36 @@ class MainActivity : WearCompanionWatchActivity(),
                     if (imageView.background is GlassButtonDrawable) swellGlass(imageView, 1f)
                 }
                 else -> setQuickActionButtonActive(imageView, false)
+                }
             }
         }
         false
+    }
+
+    /**
+     * A mini button under the finger, in its own shape and style: a filled style darkens or
+     * lightens a little, and a clear one gets a wash of its glyph's colour. It used to become an
+     * accent pill whatever the shape and style were.
+     */
+    private fun showMiniButtonPressed(button: ImageView) {
+        val density = resources.displayMetrics.density
+        val surface = MiniButtonSurfaces.resolve(screenButtonsBgStyle, miniButtonPalette())
+        val fill = surface.fillArgb
+        val pressed = if (Color.alpha(fill) < 0x60) {
+            ColorUtils.setAlphaComponent(surface.iconTintArgb ?: Color.WHITE, 0x5C)
+        } else {
+            ColorUtils.blendARGB(fill, contrastingIconColor(fill), .24f)
+        }
+        val heightPx = (button.layoutParams?.height ?: 0).takeIf { it > 0 }?.toFloat()
+                ?: if (button.height > 0) button.height.toFloat()
+                else (if (screenFace in composeFaces) 38f else 42f) * density
+        button.background = GradientDrawable().apply {
+            setColor(pressed)
+            if (surface.strokeArgb != 0 && surface.strokeWidthDp > 0f) {
+                setStroke((surface.strokeWidthDp * density).roundToInt(), surface.strokeArgb)
+            }
+            applyButtonShape(this, heightPx, density)
+        }
     }
 
     private fun swellGlass(button: View, scale: Float) {

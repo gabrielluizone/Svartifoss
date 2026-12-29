@@ -34,7 +34,7 @@ class PanelSkinDrawable private constructor(
                 PanelSkinDrawable(density) { pen, box -> skin.row(pen, box, colors) }
 
         fun button(skin: PanelSkin, on: Boolean, colors: PanelColors, density: Float) =
-                PanelSkinDrawable(density) { pen, box -> skin.button(pen, box, on, colors) }
+                PanelSkinDrawable(density) { pen, box -> skin.control(pen, box, on, colors) }
 
         fun plate(skin: PanelSkin, colors: PanelColors, density: Float) =
                 PanelSkinDrawable(density) { pen, box -> skin.plate(pen, box, colors) }

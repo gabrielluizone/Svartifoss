@@ -116,6 +116,7 @@
 
 ### Fixed
 
+- **Panel buttons in the style of each layout.** The like, shuffle and repeat buttons of the new layouts' quick panels are as wide as those of the other styles: a block, key, tile or flap stretches across, and a round control stands on the layout's own row. Pressing a panel button now shows that style's own look for a switched-on button instead of a blue pill, and a mini button keeps its shape and style under the finger.
 - Layout covers now follow the selected artwork treatment in the preview and on the watch. Aurora previews honor text styling, and Metadata respects track time visibility.
 - **Acoustic lights its rosette in order.** The diamond, then the triangle above it, then the one below, where the two triangles came on together.
 - **A new artwork filter or style reaches the layouts at once.** The cover drawn inside a layout kept the previous treatment until the next song.

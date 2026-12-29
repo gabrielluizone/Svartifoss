@@ -12,6 +12,9 @@ import kotlin.math.sin
 
 /** A tape box: the J-card's stripes on the rows, deck keys for buttons, tape and a reel. */
 object CassetteSkin : PanelSkin("cassette") {
+    /** A deck's key is as wide as the panel lays the button out. */
+    override val wideControl = true
+
     private const val PAPER = 0xFFEDE3CC.toInt()
     private const val PRINT = 0xFF2B2220.toInt()
     private const val TAPE = 0xFF5D3526.toInt()
@@ -36,10 +39,8 @@ object CassetteSkin : PanelSkin("cassette") {
 
     override fun button(pen: SkinPen, r: RectF, on: Boolean, colors: PanelColors) {
         val radius = pen.radius(r) * .9f
-        val cx = r.centerX()
-        val cy = r.centerY()
         val face = if (on) onFill(colors) else KEY
-        val body = RectF(cx - radius, cy - radius, cx + radius, cy + radius)
+        val body = body(pen, r, .9f)
         pen.rect(body, if (on) mix(colors.lit, BLACK, .35f) else LIP, radius * .26f)
         pen.rect(body.left, body.top, body.right, body.bottom - radius * .24f, face, radius * .26f)
         pen.line(body.left + radius * .3f, body.top + pen.dp(2f), body.right - radius * .3f,

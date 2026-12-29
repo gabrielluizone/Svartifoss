@@ -38,6 +38,35 @@ abstract class PanelSkin(val key: String) {
     abstract fun button(pen: SkinPen, r: RectF, on: Boolean, colors: PanelColors)
 
     /**
+     * A control filling [r] as the panel lays it out, which is usually wider than tall. A skin
+     * whose own button is a block or a key stretches it across ([wideControl]); a round one stands
+     * on the skin's own row, with its usual button at the centre under the glyph. Either way the
+     * buttons of the panel are as wide as those of every other style and still look like the
+     * layout. A box about as wide as it is tall gets the plain [button].
+     */
+    fun control(pen: SkinPen, r: RectF, on: Boolean, colors: PanelColors) {
+        if (wideControl || r.width() <= r.height() * WIDE_ENOUGH) {
+            button(pen, r, on, colors)
+            return
+        }
+        row(pen, r, colors, true)
+        val half = r.height() / 2f
+        button(pen, RectF(r.centerX() - half, r.top, r.centerX() + half, r.bottom), on, colors)
+    }
+
+    /** Whether [button] fills the whole of a wide box itself rather than the circle inside it. */
+    open val wideControl: Boolean get() = false
+
+    /**
+     * The body of a block or key button: the circle of [button] grown sideways to fill [r], kept
+     * [scale] of its height. In a square box it is the square the circle fits.
+     */
+    protected fun body(pen: SkinPen, r: RectF, scale: Float): RectF {
+        val inset = pen.radius(r) * (1f - scale)
+        return RectF(r.left + inset, r.top + inset, r.right - inset, r.bottom - inset)
+    }
+
+    /**
      * The volume along [track], [band] pixels wide, lit up to [level]. ([towardX], [towardY]) is
      * the side of the track that points into the screen.
      */
@@ -77,6 +106,9 @@ abstract class PanelSkin(val key: String) {
     open fun coverFrame(pen: SkinPen, box: RectF, outline: Path, colors: PanelColors,
                         surface: Int, playing: Boolean) = Unit
 }
+
+/** Wider than this, against its height, a control is drawn wide. */
+private const val WIDE_ENOUGH = 1.15f
 
 /** Every layout's panel skin, under the layout's own key. */
 object PanelSkins {

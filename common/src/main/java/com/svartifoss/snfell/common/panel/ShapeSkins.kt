@@ -73,6 +73,9 @@ object CountdownSkin : PanelSkin("countdown") {
 
 /** A lunch box of tiles in the cover's three colours, with a halftone corner. */
 object BentoSkin : PanelSkin("bento") {
+    /** A tile is as wide as the panel lays the button out. */
+    override val wideControl = true
+
     private const val TRAY = 0xFF1A1A1F.toInt()
 
     override fun fill(colors: PanelColors) = TRAY
@@ -111,13 +114,11 @@ object BentoSkin : PanelSkin("bento") {
 
     override fun button(pen: SkinPen, r: RectF, on: Boolean, colors: PanelColors) {
         val radius = pen.radius(r) * .94f
-        val cx = r.centerX()
-        val cy = r.centerY()
-        val body = RectF(cx - radius, cy - radius, cx + radius, cy + radius)
+        val body = body(pen, r, .94f)
         val corner = radius * .46f
         pen.rect(body, if (on) onFill(colors) else tile(colors), corner)
         pen.clipped(pen.roundPath(body, corner)) {
-            halftone(pen, RectF(cx + radius * .1f, cy - radius, cx + radius, cy - radius * .1f),
+            halftone(pen, RectF(body.right - radius * .9f, body.top, body.right, body.top + radius * .9f),
                     white(if (on) .5f else .28f))
         }
     }

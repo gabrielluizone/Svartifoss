@@ -10864,7 +10864,7 @@ class WatchPreviewView @JvmOverloads constructor(
         val colors = skin.skinColors
         if (chosen != null && colors != null) {
             val pen = SkinPen(dp(1f)).on(canvas)
-            if (skin.skinRound) chosen.button(pen, rect, skin.skinOn, colors) else chosen.row(pen, rect, colors)
+            if (skin.skinRound) chosen.control(pen, rect, skin.skinOn, colors) else chosen.row(pen, rect, colors)
             return
         }
         val corner = if (skin.cornerDp >= 900f) rect.height() / 2f else dp(skin.cornerDp)

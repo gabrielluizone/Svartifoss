@@ -265,6 +265,9 @@ object TransitSkin : PanelSkin("transit") {
 
 /** A typographic poster: solid blocks with a printed rule, and bars like condensed strokes. */
 object EncoreSkin : PanelSkin("encore") {
+    /** The printed block is as wide as the panel lays the button out. */
+    override val wideControl = true
+
     private const val PRINT = 0xFF0E0C16.toInt()
 
     private fun sheet(colors: PanelColors) = mix(colors.lit, WHITE, .34f)
@@ -288,10 +291,7 @@ object EncoreSkin : PanelSkin("encore") {
     }
 
     override fun button(pen: SkinPen, r: RectF, on: Boolean, colors: PanelColors) {
-        val radius = pen.radius(r) * .9f
-        val cx = r.centerX()
-        val cy = r.centerY()
-        val block = RectF(cx - radius, cy - radius, cx + radius, cy + radius)
+        val block = body(pen, r, .9f)
         pen.rect(block, if (on) sheet(colors) else PRINT, pen.dp(5f))
         pen.rect(RectF(block).apply { inset(pen.dp(3f), pen.dp(3f)) },
                 if (on) PRINT else sheet(colors), pen.dp(3f))
