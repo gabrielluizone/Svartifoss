@@ -7,6 +7,34 @@
   var root = document.documentElement;
   root.classList.add('mo-js');
 
+  // ---- Opening the page on a #section link ----
+  // Images above the target keep loading after the jump and push it down,
+  // so keep the target in place for a few seconds unless the reader scrolls on their own.
+  function holdHashTarget() {
+    if (window.location.hash.length < 2) return;
+    var target = document.getElementById(decodeURIComponent(window.location.hash.slice(1)));
+    if (!target) return;
+    var until = Date.now() + 6000;
+    var released = false;
+    ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(function (type) {
+      window.addEventListener(type, function () { released = true; }, { once: true, passive: true });
+    });
+    function settle() {
+      if (released || Date.now() > until) return;
+      target.scrollIntoView({ behavior: 'instant' });
+    }
+    if ('ResizeObserver' in window) {
+      var watch = new ResizeObserver(function () {
+        if (released || Date.now() > until) { watch.disconnect(); return; }
+        settle();
+      });
+      watch.observe(document.body);
+    }
+    document.addEventListener('load', function (event) { if (event.target.tagName === 'IMG') settle(); }, true);
+    window.addEventListener('load', settle);
+    requestAnimationFrame(settle);
+  }
+
   // ---- Nav: reading progress and a shadow once the page has scrolled ----
   var nav = document.querySelector('.nav');
   var bar = null;
@@ -83,6 +111,8 @@
     items.forEach(function (item) { item.classList.add('mo-in'); });
     rows.forEach(function (row) { row.classList.add('mo-in'); });
   }
+
+  holdHashTarget();
 
   if (reduce || !('IntersectionObserver' in window)) {
     items.forEach(function (item) { item.classList.add('mo-reveal', 'mo-in'); });
