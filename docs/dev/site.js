@@ -151,6 +151,14 @@
   }
   // A jump link must never land on a still-hidden section.
   window.addEventListener('hashchange', function () { revealItems.forEach(function (item) { item.classList.add('is-visible'); }); });
+  // Opening the page on a #section link: land there again once images and fonts have settled the layout.
+  if (window.location.hash.length > 1) {
+    revealItems.forEach(function (item) { item.classList.add('is-visible'); });
+    window.addEventListener('load', function () {
+      var target = document.getElementById(decodeURIComponent(window.location.hash.slice(1)));
+      if (target && window.scrollY < 4 + target.getBoundingClientRect().top + window.scrollY) target.scrollIntoView({ behavior: 'instant' });
+    });
+  }
 
   // ---- Tabs for the overlay wardrobe (all panels stay visible without JavaScript). ----
   document.querySelectorAll('[data-tabs]').forEach(function (container) {
