@@ -124,7 +124,9 @@ object PanelSkins {
         listOf(BasaltSkin, SatelliteSkin, MovementSkin, SwellSkin, CassetteSkin, AcousticSkin,
                 LunarSkin, DeparturesSkin, CutoutSkin, TunerSkin, CountdownSkin, TicketSkin,
                 TransitSkin, SideASkin, WheelSkin, StarsSkin, EncoreSkin, BentoSkin, EightBitSkin,
-                KaleidoSkin, CookieSkin)
+                KaleidoSkin, CookieSkin,
+                GeysirSkin, HourglassSkin, SonarSkin, InstantSkin, RoseWindowSkin, LavaSkin, NeonSignSkin,
+                ConsoleSkin, ContourSkin, EnsoSkin)
     }
 
     /**

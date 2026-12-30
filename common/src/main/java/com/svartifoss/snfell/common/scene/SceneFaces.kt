@@ -238,7 +238,42 @@ object SceneFaces {
             SceneFace("cookie", R.string.scene_cookie, font = AppSceneFonts.GOOGLE_SANS, titleWeight = 700,
                     drawsCover = false, background = PlayerBackgroundStyle.COVER, hasButtons = true, hasCoverWindow = true,
                     // It has a shade of its own, where its text is.
-                    own = mapOf(MiscPreferences.DIM_ALBUM_ART.key to "false")) { CookieScene })
+                    own = mapOf(MiscPreferences.DIM_ALBUM_ART.key to "false")) { CookieScene },
+            // The ten the owner chose on 2026-12-30, from a preview of each.
+            SceneFace("geysir", R.string.scene_geysir, font = "sora", titleWeight = 600, coversGlass = true) {
+                GeysirScene
+            },
+            SceneFace("hourglass", R.string.scene_hourglass, font = "cormorant_garamond",
+                    titleWeight = 600, artistWeight = 500, clockWeight = 600, drawsTime = false) { HourglassScene },
+            SceneFace("sonar", R.string.scene_sonar, font = "oxanium", clockFont = "share_tech_mono",
+                    timeFont = "share_tech_mono", titleWeight = 600, coversGlass = true, hasCoverWindow = true,
+                    own = mapOf(MiscPreferences.WEAR_ARTIST_TEXT_CASE.key to TextCase.UPPERCASE.preferenceValue)) {
+                SonarScene
+            },
+            SceneFace("instant", R.string.scene_instant, font = "shadows_into_light", clockFont = "dm_sans",
+                    clockWeight = 500, coversGlass = true) { InstantScene },
+            SceneFace("rose_window", R.string.scene_rose_window, font = "cinzel", titleWeight = 700,
+                    artistWeight = 500, clockWeight = 500, drawsTime = false, coversGlass = true, hasCoverWindow = true,
+                    own = mapOf(
+                            MiscPreferences.WEAR_TITLE_TEXT_CASE.key to TextCase.UPPERCASE.preferenceValue,
+                            MiscPreferences.WEAR_ARTIST_TEXT_CASE.key to TextCase.UPPERCASE.preferenceValue)) {
+                RoseWindowScene
+            },
+            SceneFace("lava", R.string.scene_lava, font = "shrikhand", clockFont = "dm_sans", clockWeight = 500,
+                    drawsTime = false) { LavaScene },
+            SceneFace("neon_sign", R.string.scene_neon_sign, font = "pacifico", clockFont = "monoton",
+                    timeFont = "dm_sans", drawsCover = false, coversGlass = true,
+                    own = mapOf(
+                            MiscPreferences.WEAR_TITLE_SHADOW_STYLE.key to TextShadowStyle.GLOW.preferenceValue,
+                            MiscPreferences.WEAR_ARTIST_SHADOW_STYLE.key to TextShadowStyle.GLOW.preferenceValue)) {
+                NeonSignScene
+            },
+            SceneFace("console", R.string.scene_console, font = "vt323", drawsCover = false, coversGlass = true) {
+                ConsoleScene
+            },
+            SceneFace("contour", R.string.scene_contour, font = "overpass", clockFont = "space_mono",
+                    timeFont = "space_mono", titleWeight = 800, drawsCover = false, coversGlass = true) { ContourScene },
+            SceneFace("enso", R.string.scene_enso, font = "instrument_serif", coversGlass = true) { EnsoScene })
 
     private val byKey = ALL.associateBy { it.key }
 

@@ -42,7 +42,7 @@ class CoverCutTest {
         assertEquals(CoverShape.MOON, CoverCut.shapeOf("classic", "moon"))
         assertNull(CoverCut.shapeOf("classic", CoverCut.AS_DESIGNED))
         assertEquals(setOf("satellite", "movement", "acoustic", "lunar", "ticket", "transit",
-                "side_a", "wheel", "bento", "cookie"),
+                "side_a", "wheel", "bento", "cookie", "sonar", "rose_window"),
                 SceneFaces.ALL.filter { it.hasCoverWindow }.map { it.key }.toSet())
     }
 }

@@ -46,8 +46,9 @@ function valueMinimumAppVersions() {
     const colourTreatments442 = Object.freeze(["material_you", "vivid", "true_color", "subtle"]);
     const oneToneGlass50 = ["clear_glass_light", "clear_glass_dark", "frosted_glass_light", "frosted_glass_dark"];
     // The panels that come with the new layouts, under the layouts' own keys.
-    const layoutQueues50 = Object.freeze(["satellite", "movement", "swell", "cassette", "acoustic", "lunar", "departures", "cutout", "tuner", "countdown", "ticket", "transit", "side_a", "wheel", "stars", "encore", "bento", "eight_bit", "kaleido", "cookie"]);
-    const layoutPanels50 = Object.freeze(["basalt", "satellite", "movement", "swell", "cassette", "acoustic", "lunar", "departures", "cutout", "tuner", "countdown", "ticket", "transit", "side_a", "wheel", "stars", "encore", "bento", "eight_bit", "kaleido", "cookie"]);
+    const layoutQueues50 = Object.freeze(["satellite", "movement", "swell", "cassette", "acoustic", "lunar", "departures", "cutout", "tuner", "countdown", "ticket", "transit", "side_a", "wheel", "stars", "encore", "bento", "eight_bit", "kaleido", "cookie", "geysir", "hourglass", "sonar", "instant", "rose_window", "lava", "neon_sign", "console", "contour", "enso"]);
+    const standalonePanels50 = Object.freeze(["neon_tube", "brushed", "jelly", "blueprint", "stitched", "pager"]);
+    const layoutPanels50 = Object.freeze(["basalt", "satellite", "movement", "swell", "cassette", "acoustic", "lunar", "departures", "cutout", "tuner", "countdown", "ticket", "transit", "side_a", "wheel", "stars", "encore", "bento", "eight_bit", "kaleido", "cookie", "geysir", "hourglass", "sonar", "instant", "rose_window", "lava", "neon_sign", "console", "contour", "enso"]);
     return Object.freeze({
         "4.4.2": Object.freeze({
             colorTreatment: colourTreatments442,
@@ -58,12 +59,14 @@ function valueMinimumAppVersions() {
             albumArtFilter: Object.freeze(["pixel", "noir", "selenium", "instant", "slide_film", "retro_color", "cocoa", "toy_camera", "negative", "peach", "mint", "glacier", "neon", "autumn", "blossom", "lagoon", "desert", "emerald", "ruby", "gilded", "amber", "terminal", "haze", "midnight", "velvet", "hue_swap", "chrome", "indigo", "pop_duotone"]),
             coverShape: Object.freeze(["cookie", "moon", "soft", "rounder", "cushion", "leaf_mirrored", "drop_top_right", "drop_bottom_right", "drop_bottom_left", "bullet", "bullet_right", "tab", "banner", "pebble_mirrored"]),
             queueCoverShape: Object.freeze(["cookie", "moon", "soft", "rounder", "cushion", "leaf_mirrored", "drop_top_right", "drop_bottom_right", "drop_bottom_left", "bullet", "bullet_right", "tab", "banner", "pebble_mirrored"]),
-            volumeStyle: layoutPanels50,
-            quickPanelStyle: layoutPanels50,
-            upNextPillStyle: layoutPanels50,
-            seekStyle: layoutPanels50,
+            // A key named twice in this object keeps only the second value, so the looks that
+            // belong to no layout are listed with the layouts' own.
+            volumeStyle: Object.freeze([...layoutPanels50, ...standalonePanels50]),
+            quickPanelStyle: Object.freeze([...layoutPanels50, ...standalonePanels50]),
+            upNextPillStyle: Object.freeze([...layoutPanels50, ...standalonePanels50]),
+            seekStyle: Object.freeze([...layoutPanels50, ...standalonePanels50]),
             // The queue of Basalt is an older style, so it asks for nothing new.
-            overlayStyle: layoutQueues50,
+            overlayStyle: Object.freeze([...layoutQueues50, ...standalonePanels50]),
             seekLayout: Object.freeze(["edge_wave"]),
             transportStyle: Object.freeze(["dark_sides", "dark_center", "two_colors", "full_color", "white",
                 "translucent", "icons_only", "clear_glass", "frosted_glass", ...oneToneGlass50]),
@@ -91,11 +94,6 @@ function valueMinimumAppVersions() {
             fontWithFollow: Object.freeze(["doto", "pixelify_sans", "chakra_petch", "tektur", "michroma", "audiowide", "share_tech_mono", "vt323", "major_mono_display", "bungee", "monoton", "jetbrains_mono", "martian_mono", "dm_mono", "geist_mono", "azeret_mono", "geist", "onest", "hanken_grotesk", "schibsted_grotesk", "albert_sans", "archivo", "epilogue", "nunito_sans", "comfortaa", "fredoka", "big_shoulders", "antonio", "fjalla_one", "eb_garamond", "newsreader", "young_serif", "instrument_serif", "bodoni_moda", "cinzel", "literata", "gloock", "pacifico", "great_vibes", "shadows_into_light"]),
             overlayBackdrop: Object.freeze(["halftone", "pinstripe", "honeycomb", "checker", "equalizer", "sunburst", "grooves"]),
             surfaceOverlayBackdrop: Object.freeze(["halftone", "pinstripe", "honeycomb", "checker", "equalizer", "sunburst", "grooves"]),
-            volumeStyle: Object.freeze(["neon_tube", "brushed", "jelly", "blueprint", "stitched", "pager"]),
-            quickPanelStyle: Object.freeze(["neon_tube", "brushed", "jelly", "blueprint", "stitched", "pager"]),
-            seekStyle: Object.freeze(["neon_tube", "brushed", "jelly", "blueprint", "stitched", "pager"]),
-            upNextPillStyle: Object.freeze(["neon_tube", "brushed", "jelly", "blueprint", "stitched", "pager"]),
-            overlayStyle: Object.freeze(["neon_tube", "brushed", "jelly", "blueprint", "stitched", "pager"]),
         }),
     });
 }

@@ -27,6 +27,16 @@
     <string name="scene_encore">Encore</string>
     <string name="scene_eight_bit">8-bit</string>
     <string name="scene_bento">Bento</string>
+    <string name="scene_geysir">Geysir</string>
+    <string name="scene_hourglass">Hourglass</string>
+    <string name="scene_sonar">Sonar</string>
+    <string name="scene_instant">Instant</string>
+    <string name="scene_rose_window">Rose Window</string>
+    <string name="scene_lava">Lava Lamp</string>
+    <string name="scene_neon_sign">Neon Sign</string>
+    <string name="scene_console">Console</string>
+    <string name="scene_contour">Contour</string>
+    <string name="scene_enso">Ensō</string>
     <string name="panel_skin_neon_tube">Neon tube</string>
     <string name="panel_skin_brushed">Brushed steel</string>
     <string name="panel_skin_jelly">Jelly</string>

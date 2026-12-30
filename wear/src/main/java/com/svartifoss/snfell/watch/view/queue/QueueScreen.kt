@@ -254,6 +254,16 @@ enum class QueueStyle(val token: String) {
     EIGHT_BIT("eight_bit"),
     KALEIDO("kaleido"),
     COOKIE("cookie"),
+    GEYSIR("geysir"),
+    HOURGLASS("hourglass"),
+    SONAR("sonar"),
+    INSTANT("instant"),
+    ROSE_WINDOW("rose_window"),
+    LAVA("lava"),
+    NEON_SIGN("neon_sign"),
+    CONSOLE("console"),
+    CONTOUR("contour"),
+    ENSO("enso"),
 
     /** The looks that belong to no layout, drawn by their panel skins too. */
     NEON_TUBE("neon_tube"),
