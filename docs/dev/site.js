@@ -151,13 +151,26 @@
   }
   // A jump link must never land on a still-hidden section.
   window.addEventListener('hashchange', function () { revealItems.forEach(function (item) { item.classList.add('is-visible'); }); });
-  // Opening the page on a #section link: land there again once images and fonts have settled the layout.
+  // Opening the page on a #section link: lazy images above the target can still load and push it down,
+  // so keep the target in place for a few seconds unless the reader starts scrolling on their own.
   if (window.location.hash.length > 1) {
     revealItems.forEach(function (item) { item.classList.add('is-visible'); });
-    window.addEventListener('load', function () {
-      var target = document.getElementById(decodeURIComponent(window.location.hash.slice(1)));
-      if (target && window.scrollY < 4 + target.getBoundingClientRect().top + window.scrollY) target.scrollIntoView({ behavior: 'instant' });
-    });
+    var hashTarget = document.getElementById(decodeURIComponent(window.location.hash.slice(1)));
+    if (hashTarget) {
+      var holdUntil = Date.now() + 4000;
+      var released = false;
+      var release = function () { released = true; };
+      ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(function (type) {
+        window.addEventListener(type, release, { once: true, passive: true });
+      });
+      var settle = function () {
+        if (released || Date.now() > holdUntil) return;
+        hashTarget.scrollIntoView({ behavior: 'instant' });
+      };
+      document.addEventListener('load', function (event) { if (event.target.tagName === 'IMG') settle(); }, true);
+      window.addEventListener('load', settle);
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(settle);
+    }
   }
 
   // ---- Tabs for the overlay wardrobe (all panels stay visible without JavaScript). ----
