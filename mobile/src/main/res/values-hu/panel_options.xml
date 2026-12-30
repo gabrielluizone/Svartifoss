@@ -63,6 +63,11 @@
         <item>Hangszínszabályzó</item>
         <item>Napsugár</item>
         <item>Lemezbarázdák</item>
+        <item>Téglafal</item>
+        <item>Ólomüveg</item>
+        <item>Fodrozódás</item>
+        <item>Homok</item>
+        <item>Lávaviasz</item>
     </string-array>
     <string-array name="wear_volume_style_extra_entries">
         <item>Gyöngyök</item>

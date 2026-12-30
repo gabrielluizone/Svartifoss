@@ -63,6 +63,11 @@
         <item>אקולייזר</item>
         <item>קרני שמש</item>
         <item>חריצי תקליט</item>
+        <item>קיר לבנים</item>
+        <item>ויטראז׳</item>
+        <item>אדוות</item>
+        <item>חול</item>
+        <item>שעוות לבה</item>
     </string-array>
     <string-array name="wear_volume_style_extra_entries">
         <item>חרוזים</item>

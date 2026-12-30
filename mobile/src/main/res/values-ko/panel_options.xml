@@ -63,6 +63,11 @@
         <item>이퀄라이저</item>
         <item>햇살</item>
         <item>레코드 홈</item>
+        <item>벽돌 벽</item>
+        <item>스테인드글라스</item>
+        <item>물결</item>
+        <item>모래</item>
+        <item>라바 왁스</item>
     </string-array>
     <string-array name="wear_volume_style_extra_entries">
         <item>구슬</item>

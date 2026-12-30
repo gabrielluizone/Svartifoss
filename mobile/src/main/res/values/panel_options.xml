@@ -69,6 +69,11 @@
         <item>Equalizer</item>
         <item>Sunburst</item>
         <item>Record grooves</item>
+        <item>Brick wall</item>
+        <item>Stained glass</item>
+        <item>Ripples</item>
+        <item>Sand</item>
+        <item>Lava wax</item>
     </string-array>
     <string-array name="wear_overlay_backdrop_extra_values" translatable="false">
         <item>transparent</item>
@@ -132,6 +137,11 @@
         <item>equalizer</item>
         <item>sunburst</item>
         <item>grooves</item>
+        <item>bricks</item>
+        <item>stained_glass</item>
+        <item>ripples</item>
+        <item>sand</item>
+        <item>wax</item>
     </string-array>
 
     <string-array name="wear_volume_style_extra_entries">

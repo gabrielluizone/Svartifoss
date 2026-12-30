@@ -63,6 +63,11 @@
         <item>ইকুয়ালাইজার</item>
         <item>সূর্যরশ্মি</item>
         <item>রেকর্ডের খাঁজ</item>
+        <item>ইটের দেয়াল</item>
+        <item>রঙিন কাচ</item>
+        <item>ঢেউ</item>
+        <item>বালি</item>
+        <item>লাভা মোম</item>
     </string-array>
     <string-array name="wear_volume_style_extra_entries">
         <item>পুঁতি</item>

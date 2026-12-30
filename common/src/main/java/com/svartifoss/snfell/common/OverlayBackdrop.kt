@@ -225,7 +225,22 @@ enum class OverlayBackdrop {
     SUNBURST,
 
     /** The grooves of a record with an album-coloured label in the middle. */
-    GROOVES;
+    GROOVES,
+
+    /** Neon Sign's wall: dark bricks in courses. */
+    BRICKS,
+
+    /** Rose Window's glass: diamond panes of the album colours in black lead. */
+    STAINED_GLASS,
+
+    /** Geysir's water: rings spreading from the middle. */
+    RIPPLES,
+
+    /** Hourglass's sand: fine grains and the lines of dunes. */
+    SAND,
+
+    /** Lava Lamp's wax: soft drops of the album colour in a dark liquid. */
+    WAX;
 
     companion object {
         const val HORIZON_BASE_COLOR = 0xFF070B12.toInt()
@@ -302,6 +317,11 @@ enum class OverlayBackdrop {
             "equalizer" -> EQUALIZER
             "sunburst" -> SUNBURST
             "grooves" -> GROOVES
+            "bricks" -> BRICKS
+            "stained_glass" -> STAINED_GLASS
+            "ripples" -> RIPPLES
+            "sand" -> SAND
+            "wax" -> WAX
             else -> FOLLOW_STYLE
         }
     }

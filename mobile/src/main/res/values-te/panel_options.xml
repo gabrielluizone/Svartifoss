@@ -63,6 +63,11 @@
         <item>ఈక్వలైజర్</item>
         <item>సూర్యకిరణాలు</item>
         <item>రికార్డు గాడులు</item>
+        <item>ఇటుక గోడ</item>
+        <item>రంగుల గాజు</item>
+        <item>అలలు</item>
+        <item>ఇసుక</item>
+        <item>లావా మైనం</item>
     </string-array>
     <string-array name="wear_volume_style_extra_entries">
         <item>పూసలు</item>

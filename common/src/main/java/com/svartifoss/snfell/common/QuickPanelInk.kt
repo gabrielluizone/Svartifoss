@@ -115,7 +115,9 @@ object QuickPanelInk {
         OverlayBackdrop.FACETED -> PaletteTransforms.tonalSurface(accent, .22f)
         OverlayBackdrop.HALFTONE, OverlayBackdrop.PINSTRIPE, OverlayBackdrop.HONEYCOMB,
         OverlayBackdrop.CHECKER, OverlayBackdrop.EQUALIZER, OverlayBackdrop.SUNBURST,
-        OverlayBackdrop.GROOVES -> OverlayBackdropTextures.centreTone(backdrop, accent)
+        OverlayBackdrop.GROOVES, OverlayBackdrop.BRICKS, OverlayBackdrop.STAINED_GLASS,
+        OverlayBackdrop.RIPPLES, OverlayBackdrop.SAND,
+        OverlayBackdrop.WAX -> OverlayBackdropTextures.centreTone(backdrop, accent)
     }
 
     /**

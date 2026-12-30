@@ -63,6 +63,11 @@
         <item>اکولایزر</item>
         <item>پرتوهای خورشید</item>
         <item>شیارهای صفحه</item>
+        <item>دیوار آجری</item>
+        <item>شیشه رنگی</item>
+        <item>موج‌های ریز</item>
+        <item>شن</item>
+        <item>موم گدازه</item>
     </string-array>
     <string-array name="wear_volume_style_extra_entries">
         <item>مهره‌ها</item>

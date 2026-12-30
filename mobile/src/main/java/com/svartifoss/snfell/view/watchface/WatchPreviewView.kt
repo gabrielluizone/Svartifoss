@@ -7249,7 +7249,8 @@ class WatchPreviewView @JvmOverloads constructor(
             // Drawn whole by the same textures the watch's Drawable calls.
             OverlayBackdrop.HALFTONE, OverlayBackdrop.PINSTRIPE, OverlayBackdrop.HONEYCOMB,
             OverlayBackdrop.CHECKER, OverlayBackdrop.EQUALIZER, OverlayBackdrop.SUNBURST,
-            OverlayBackdrop.GROOVES -> {
+            OverlayBackdrop.GROOVES, OverlayBackdrop.BRICKS, OverlayBackdrop.STAINED_GLASS,
+            OverlayBackdrop.RIPPLES, OverlayBackdrop.SAND, OverlayBackdrop.WAX -> {
                 OverlayBackdropTextures.draw(backdrop, canvas, geometry.bounds, geometry.dpScale,
                         accent, secondary, tertiary)
                 fillPaint.shader = null

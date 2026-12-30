@@ -63,6 +63,11 @@
         <item>均衡器</item>
         <item>放射光芒</item>
         <item>唱片纹路</item>
+        <item>砖墙</item>
+        <item>彩色玻璃</item>
+        <item>涟漪</item>
+        <item>沙粒</item>
+        <item>熔岩蜡</item>
     </string-array>
     <string-array name="wear_volume_style_extra_entries">
         <item>珠粒</item>

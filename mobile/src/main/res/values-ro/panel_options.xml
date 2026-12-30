@@ -63,6 +63,11 @@
         <item>Egalizator</item>
         <item>Raze de soare</item>
         <item>Șanțuri de vinil</item>
+        <item>Zid de cărămidă</item>
+        <item>Vitraliu</item>
+        <item>Unduiri</item>
+        <item>Nisip</item>
+        <item>Ceară de lavă</item>
     </string-array>
     <string-array name="wear_volume_style_extra_entries">
         <item>Mărgele</item>

@@ -63,6 +63,11 @@
         <item>Equalizer</item>
         <item>Solstrålar</item>
         <item>Skivspår</item>
+        <item>Tegelvägg</item>
+        <item>Blyinfattat glas</item>
+        <item>Krusningar</item>
+        <item>Sand</item>
+        <item>Lavavax</item>
     </string-array>
     <string-array name="wear_volume_style_extra_entries">
         <item>Pärlor</item>

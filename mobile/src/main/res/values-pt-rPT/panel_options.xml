@@ -63,6 +63,11 @@
         <item>Equalizador</item>
         <item>Raios de sol</item>
         <item>Sulcos do vinil</item>
+        <item>Parede de tijolos</item>
+        <item>Vitral</item>
+        <item>Ondulações</item>
+        <item>Areia</item>
+        <item>Cera de lava</item>
     </string-array>
     <string-array name="wear_volume_style_extra_entries">
         <item>Contas</item>

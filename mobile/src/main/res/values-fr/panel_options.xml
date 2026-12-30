@@ -63,6 +63,11 @@
         <item>Égaliseur</item>
         <item>Rayons de soleil</item>
         <item>Sillons de vinyle</item>
+        <item>Mur de briques</item>
+        <item>Vitrail</item>
+        <item>Ondulations</item>
+        <item>Sable</item>
+        <item>Cire de lave</item>
     </string-array>
     <string-array name="wear_volume_style_extra_entries">
         <item>Perles</item>

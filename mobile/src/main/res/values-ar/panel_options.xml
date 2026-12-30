@@ -63,6 +63,11 @@
         <item>معادل صوت</item>
         <item>أشعة الشمس</item>
         <item>أخاديد أسطوانة</item>
+        <item>جدار من الطوب</item>
+        <item>زجاج معشق</item>
+        <item>تموجات</item>
+        <item>رمل</item>
+        <item>شمع الحمم</item>
     </string-array>
     <string-array name="wear_volume_style_extra_entries">
         <item>خرز</item>

@@ -63,6 +63,11 @@
         <item>Ekvalizér</item>
         <item>Slnečné lúče</item>
         <item>Drážky platne</item>
+        <item>Tehlová stena</item>
+        <item>Vitráž</item>
+        <item>Vlnky</item>
+        <item>Piesok</item>
+        <item>Lávový vosk</item>
     </string-array>
     <string-array name="wear_volume_style_extra_entries">
         <item>Korálky</item>

@@ -487,7 +487,8 @@ object OverlayBackdropDrawables {
         }
         OverlayBackdrop.HALFTONE, OverlayBackdrop.PINSTRIPE, OverlayBackdrop.HONEYCOMB,
         OverlayBackdrop.CHECKER, OverlayBackdrop.EQUALIZER, OverlayBackdrop.SUNBURST,
-        OverlayBackdrop.GROOVES -> PatternDrawable { canvas, bounds ->
+        OverlayBackdrop.GROOVES, OverlayBackdrop.BRICKS, OverlayBackdrop.STAINED_GLASS,
+        OverlayBackdrop.RIPPLES, OverlayBackdrop.SAND, OverlayBackdrop.WAX -> PatternDrawable { canvas, bounds ->
             OverlayBackdropTextures.draw(backdrop, canvas, bounds, density, accent, secondary, tertiary)
         }
         OverlayBackdrop.FACETED -> PatternDrawable { canvas, bounds ->

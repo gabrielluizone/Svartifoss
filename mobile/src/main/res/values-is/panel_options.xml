@@ -63,6 +63,11 @@
         <item>Tónjafnari</item>
         <item>Sólargeislar</item>
         <item>Plöturákir</item>
+        <item>Múrsteinsveggur</item>
+        <item>Steindur gluggi</item>
+        <item>Gárur</item>
+        <item>Sandur</item>
+        <item>Hraunvax</item>
     </string-array>
     <string-array name="wear_volume_style_extra_entries">
         <item>Perlur</item>

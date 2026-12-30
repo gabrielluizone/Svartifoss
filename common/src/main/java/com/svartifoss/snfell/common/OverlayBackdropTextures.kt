@@ -33,7 +33,8 @@ object OverlayBackdropTextures {
     val ALL: Set<OverlayBackdrop> = setOf(
             OverlayBackdrop.HALFTONE, OverlayBackdrop.PINSTRIPE, OverlayBackdrop.HONEYCOMB,
             OverlayBackdrop.CHECKER, OverlayBackdrop.EQUALIZER, OverlayBackdrop.SUNBURST,
-            OverlayBackdrop.GROOVES)
+            OverlayBackdrop.GROOVES, OverlayBackdrop.BRICKS, OverlayBackdrop.STAINED_GLASS,
+            OverlayBackdrop.RIPPLES, OverlayBackdrop.SAND, OverlayBackdrop.WAX)
 
     /** The colour under the middle of the panel, where its text sits. */
     fun centreTone(backdrop: OverlayBackdrop, accent: Int): Int = when (backdrop) {
@@ -45,6 +46,11 @@ object OverlayBackdropTextures {
         OverlayBackdrop.SUNBURST -> tone(accent, .12f)
         // The label in the middle of the record is what the text is over.
         OverlayBackdrop.GROOVES -> tone(accent, .30f)
+        OverlayBackdrop.BRICKS -> tone(accent, .12f)
+        OverlayBackdrop.STAINED_GLASS -> tone(accent, .24f)
+        OverlayBackdrop.RIPPLES -> tone(accent, .10f)
+        OverlayBackdrop.SAND -> tone(accent, .14f)
+        OverlayBackdrop.WAX -> tone(accent, .14f)
         else -> Color.BLACK
     }
 
@@ -66,6 +72,11 @@ object OverlayBackdropTextures {
             OverlayBackdrop.EQUALIZER -> equalizer(canvas, bounds, density, accent, secondary)
             OverlayBackdrop.SUNBURST -> sunburst(canvas, bounds, accent, tertiary)
             OverlayBackdrop.GROOVES -> grooves(canvas, bounds, density, accent)
+            OverlayBackdrop.BRICKS -> bricks(canvas, bounds, density, accent)
+            OverlayBackdrop.STAINED_GLASS -> stainedGlass(canvas, bounds, density, accent, secondary, tertiary)
+            OverlayBackdrop.RIPPLES -> ripples(canvas, bounds, density, accent, secondary)
+            OverlayBackdrop.SAND -> sand(canvas, bounds, density, accent, secondary)
+            OverlayBackdrop.WAX -> wax(canvas, bounds, accent, secondary, tertiary)
             else -> Unit
         }
     }
@@ -258,6 +269,159 @@ object OverlayBackdropTextures {
         paint.style = Paint.Style.FILL
         paint.color = tone(accent, .04f)
         canvas.drawCircle(cx, cy, max(2.5f * density, label * .09f), paint)
+    }
+
+    /*
+     * The grounds of the layouts chosen on 2026-12-30, offered here so that any panel can have them:
+     * Neon Sign's wall, Rose Window's glass, Geysir's water, Hourglass's sand and Lava Lamp's wax.
+     */
+
+    /** A wall of dark bricks in courses, each a little lighter or darker than the next. */
+    private fun bricks(canvas: Canvas, b: RectF, density: Float, accent: Int) {
+        fill(canvas, b, tone(accent, .06f))
+        val tall = 9f * density
+        val long = 20f * density
+        val gap = 1.2f * density
+        val brick = Paint(Paint.ANTI_ALIAS_FLAG)
+        var row = 0
+        var y = b.top
+        while (y < b.bottom) {
+            var column = 0
+            var x = b.left - if (row % 2 == 0) 0f else long / 2f
+            while (x < b.right) {
+                brick.color = tone(accent, .10f + .03f * scatter(row * 31 + column))
+                canvas.drawRect(x + gap / 2f, y + gap / 2f, x + long - gap / 2f, y + tall - gap / 2f, brick)
+                x += long
+                column++
+            }
+            y += tall
+            row++
+        }
+        vignette(canvas, b, 0x60)
+    }
+
+    /** Diamond panes of the three album colours, set in black lead. */
+    private fun stainedGlass(canvas: Canvas, b: RectF, density: Float, accent: Int, secondary: Int, tertiary: Int) {
+        fill(canvas, b, Color.rgb(11, 11, 11))
+        val step = 18f * density
+        val tones = intArrayOf(accent, secondary, tertiary)
+        val pane = Paint(Paint.ANTI_ALIAS_FLAG)
+        val lead = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            style = Paint.Style.STROKE
+            strokeWidth = 1.6f * density
+            color = Color.rgb(11, 11, 11)
+        }
+        val path = Path()
+        var row = 0
+        var y = b.top - step
+        while (y <= b.bottom + step) {
+            var column = 0
+            var x = b.left - step + if (row % 2 == 0) 0f else step / 2f
+            while (x <= b.right + step) {
+                path.rewind()
+                path.moveTo(x, y - step / 2f)
+                path.lineTo(x + step / 2f, y)
+                path.lineTo(x, y + step / 2f)
+                path.lineTo(x - step / 2f, y)
+                path.close()
+                pane.color = tone(tones[(row + column) % 3], .20f + .08f * scatter(row * 17 + column * 5))
+                canvas.drawPath(path, pane)
+                canvas.drawPath(path, lead)
+                x += step
+                column++
+            }
+            y += step / 2f
+            row++
+        }
+        vignette(canvas, b, 0x70)
+    }
+
+    /** Rings spreading from the middle, as on still water where something has fallen in. */
+    private fun ripples(canvas: Canvas, b: RectF, density: Float, accent: Int, secondary: Int) {
+        fill(canvas, b, tone(accent, .10f))
+        val ring = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            style = Paint.Style.STROKE
+            strokeWidth = 1f * density
+        }
+        val ink = tone(secondary, .62f)
+        val reach = hypot(b.width(), b.height()) / 2f
+        var radius = 6f * density
+        while (radius < reach) {
+            val near = 1f - radius / reach
+            ring.color = ColorUtils.setAlphaComponent(ink, (0x12 + 0x48 * near).toInt())
+            canvas.drawCircle(b.centerX(), b.centerY(), radius, ring)
+            radius += 9f * density * (1f + .25f * (1f - near))
+        }
+    }
+
+    /** Fine grains of light and dark, with the soft lines of dunes across them. */
+    private fun sand(canvas: Canvas, b: RectF, density: Float, accent: Int, secondary: Int) {
+        fill(canvas, b, tone(accent, .14f))
+        val dune = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            style = Paint.Style.STROKE
+            strokeWidth = 1.2f * density
+            color = ColorUtils.setAlphaComponent(tone(secondary, .55f), 0x30)
+        }
+        val path = Path()
+        for (line in 0 until 5) {
+            path.rewind()
+            val base = b.top + b.height() * (line + .5f) / 5f
+            var x = b.left
+            while (x <= b.right) {
+                val y = base + sin((x - b.left) / (26f * density) + line * 1.7f) * 5f * density
+                if (x == b.left) path.moveTo(x, y) else path.lineTo(x, y)
+                x += 3f * density
+            }
+            canvas.drawPath(path, dune)
+        }
+        val grain = Paint(Paint.ANTI_ALIAS_FLAG)
+        val step = 3.2f * density
+        var row = 0
+        var y = b.top
+        while (y < b.bottom) {
+            var column = 0
+            var x = b.left + if (row % 2 == 0) 0f else step / 2f
+            while (x < b.right) {
+                val pick = scatter(row * 131 + column)
+                if (pick < .18f || pick > .82f) {
+                    grain.color = if (pick > .5f) ColorUtils.setAlphaComponent(Color.WHITE, 0x22)
+                            else ColorUtils.setAlphaComponent(Color.BLACK, 0x30)
+                    canvas.drawCircle(x, y, .55f * density, grain)
+                }
+                x += step
+                column++
+            }
+            y += step
+            row++
+        }
+    }
+
+    /** Soft drops of wax in the album colour, rising through a dark liquid. */
+    private fun wax(canvas: Canvas, b: RectF, accent: Int, secondary: Int, tertiary: Int) {
+        fill(canvas, b, tone(secondary, .08f))
+        val blob = Paint(Paint.ANTI_ALIAS_FLAG)
+        val size = min(b.width(), b.height())
+        val drops = floatArrayOf(.18f, .78f, .26f, .62f, .30f, .20f, .82f, .70f, .22f, .48f, .52f, .16f, .9f, .34f, .12f)
+        for (index in 0 until drops.size / 3) {
+            val cx = b.left + b.width() * drops[index * 3]
+            val cy = b.top + b.height() * drops[index * 3 + 1]
+            val radius = size * drops[index * 3 + 2]
+            val color = tone(if (index % 2 == 0) accent else tertiary, .34f)
+            blob.shader = RadialGradient(cx, cy, radius,
+                    intArrayOf(color, ColorUtils.setAlphaComponent(color, 0xB0), Color.TRANSPARENT),
+                    floatArrayOf(0f, .7f, 1f), Shader.TileMode.CLAMP)
+            canvas.drawCircle(cx, cy, radius, blob)
+        }
+        vignette(canvas, b, 0x50)
+    }
+
+    /** The same scatter for the same [seed], from 0 to 1, so a texture is the same every time. */
+    private fun scatter(seed: Int): Float {
+        var h = seed * -0x61c88647
+        h = h xor (h ushr 15)
+        h *= 0x2c1b3c6d
+        h = h xor (h ushr 12)
+        return (h ushr 8) / 16_777_216f
     }
 
     private fun fill(canvas: Canvas, b: RectF, color: Int) {

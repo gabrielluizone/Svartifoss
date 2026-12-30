@@ -63,6 +63,11 @@
         <item>هاوسەنگکەری دەنگ</item>
         <item>تیشکی خۆر</item>
         <item>هێڵەکانی پلاک</item>
+        <item>دیواری خشت</item>
+        <item>شووشەی ڕەنگاوڕەنگ</item>
+        <item>شەپۆلۆکە</item>
+        <item>لم</item>
+        <item>مۆمی لاڤا</item>
     </string-array>
     <string-array name="wear_volume_style_extra_entries">
         <item>دانەکان</item>

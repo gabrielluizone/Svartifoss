@@ -63,6 +63,11 @@
         <item>อีควอไลเซอร์</item>
         <item>รัศมีแสงอาทิตย์</item>
         <item>ร่องแผ่นเสียง</item>
+        <item>กำแพงอิฐ</item>
+        <item>กระจกสี</item>
+        <item>ระลอกคลื่น</item>
+        <item>ทราย</item>
+        <item>ขี้ผึ้งลาวา</item>
     </string-array>
     <string-array name="wear_volume_style_extra_entries">
         <item>ลูกปัด</item>

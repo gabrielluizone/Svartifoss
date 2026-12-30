@@ -63,6 +63,11 @@
         <item>इक्वलाइज़र</item>
         <item>सूर्य किरणें</item>
         <item>रिकॉर्ड की खाँचें</item>
+        <item>ईंट की दीवार</item>
+        <item>रंगीन काँच</item>
+        <item>लहरें</item>
+        <item>रेत</item>
+        <item>लावा मोम</item>
     </string-array>
     <string-array name="wear_volume_style_extra_entries">
         <item>मोती</item>

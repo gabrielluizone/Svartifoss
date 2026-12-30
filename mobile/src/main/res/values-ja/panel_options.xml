@@ -63,6 +63,11 @@
         <item>イコライザー</item>
         <item>サンバースト</item>
         <item>レコードの溝</item>
+        <item>レンガの壁</item>
+        <item>ステンドグラス</item>
+        <item>波紋</item>
+        <item>砂</item>
+        <item>ラバワックス</item>
     </string-array>
     <string-array name="wear_volume_style_extra_entries">
         <item>ビーズ</item>

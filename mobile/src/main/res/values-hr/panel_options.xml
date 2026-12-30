@@ -63,6 +63,11 @@
         <item>Ekvilizator</item>
         <item>Sunčeve zrake</item>
         <item>Žljebovi ploče</item>
+        <item>Zid od opeke</item>
+        <item>Vitraj</item>
+        <item>Valići</item>
+        <item>Pijesak</item>
+        <item>Lava vosak</item>
     </string-array>
     <string-array name="wear_volume_style_extra_entries">
         <item>Perle</item>

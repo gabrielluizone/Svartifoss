@@ -63,6 +63,11 @@
         <item>சமநிலைப்படுத்தி</item>
         <item>சூரியக் கதிர்கள்</item>
         <item>இசைத்தட்டுப் பள்ளங்கள்</item>
+        <item>செங்கல் சுவர்</item>
+        <item>வண்ணக் கண்ணாடி</item>
+        <item>அலைகள்</item>
+        <item>மணல்</item>
+        <item>லாவா மெழுகு</item>
     </string-array>
     <string-array name="wear_volume_style_extra_entries">
         <item>மணிகள்</item>

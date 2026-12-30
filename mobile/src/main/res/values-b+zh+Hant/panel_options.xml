@@ -63,6 +63,11 @@
         <item>等化器</item>
         <item>放射光芒</item>
         <item>唱片紋路</item>
+        <item>磚牆</item>
+        <item>彩繪玻璃</item>
+        <item>漣漪</item>
+        <item>沙粒</item>
+        <item>熔岩蠟</item>
     </string-array>
     <string-array name="wear_volume_style_extra_entries">
         <item>珠粒</item>

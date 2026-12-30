@@ -63,6 +63,11 @@
         <item>Penyama</item>
         <item>Sinar matahari</item>
         <item>Alur piring hitam</item>
+        <item>Dinding bata</item>
+        <item>Kaca berwarna</item>
+        <item>Riak</item>
+        <item>Pasir</item>
+        <item>Lilin lava</item>
     </string-array>
     <string-array name="wear_volume_style_extra_entries">
         <item>Manik-manik</item>

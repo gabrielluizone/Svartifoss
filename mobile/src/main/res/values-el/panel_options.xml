@@ -63,6 +63,11 @@
         <item>Ισοσταθμιστής</item>
         <item>Ηλιαχτίδες</item>
         <item>Αυλάκια δίσκου</item>
+        <item>Τοίχος από τούβλα</item>
+        <item>Βιτρό</item>
+        <item>Κυματισμοί</item>
+        <item>Άμμος</item>
+        <item>Κερί λάβας</item>
     </string-array>
     <string-array name="wear_volume_style_extra_entries">
         <item>Χάντρες</item>

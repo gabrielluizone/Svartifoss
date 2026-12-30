@@ -63,6 +63,11 @@
         <item>Ekolayzır</item>
         <item>Güneş ışınları</item>
         <item>Plak olukları</item>
+        <item>Tuğla duvar</item>
+        <item>Vitray</item>
+        <item>Dalgacıklar</item>
+        <item>Kum</item>
+        <item>Lav mumu</item>
     </string-array>
     <string-array name="wear_volume_style_extra_entries">
         <item>Boncuklar</item>

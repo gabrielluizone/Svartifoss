@@ -63,6 +63,11 @@
         <item>Equalizer</item>
         <item>Zonnestralen</item>
         <item>Plaatgroeven</item>
+        <item>Bakstenen muur</item>
+        <item>Glas-in-lood</item>
+        <item>Rimpelingen</item>
+        <item>Zand</item>
+        <item>Lavawas</item>
     </string-array>
     <string-array name="wear_volume_style_extra_entries">
         <item>Kralen</item>

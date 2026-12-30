@@ -63,6 +63,11 @@
         <item>Taajuuskorjain</item>
         <item>Auringonsäteet</item>
         <item>Levyn urat</item>
+        <item>Tiiliseinä</item>
+        <item>Lasimaalaus</item>
+        <item>Väreet</item>
+        <item>Hiekka</item>
+        <item>Laavavaha</item>
     </string-array>
     <string-array name="wear_volume_style_extra_entries">
         <item>Helmet</item>

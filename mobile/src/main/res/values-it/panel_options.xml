@@ -63,6 +63,11 @@
         <item>Equalizzatore</item>
         <item>Raggiera</item>
         <item>Solchi del vinile</item>
+        <item>Muro di mattoni</item>
+        <item>Vetrata</item>
+        <item>Increspature</item>
+        <item>Sabbia</item>
+        <item>Cera lavica</item>
     </string-array>
     <string-array name="wear_volume_style_extra_entries">
         <item>Perline</item>

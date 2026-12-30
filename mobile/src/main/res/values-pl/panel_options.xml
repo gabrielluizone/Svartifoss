@@ -63,6 +63,11 @@
         <item>Korektor</item>
         <item>Promienie słońca</item>
         <item>Rowki płyty</item>
+        <item>Ceglany mur</item>
+        <item>Witraż</item>
+        <item>Fale</item>
+        <item>Piasek</item>
+        <item>Wosk lawy</item>
     </string-array>
     <string-array name="wear_volume_style_extra_entries">
         <item>Koraliki</item>

@@ -63,6 +63,11 @@
         <item>Эквалайзер</item>
         <item>Солнечные лучи</item>
         <item>Бороздки пластинки</item>
+        <item>Кирпичная стена</item>
+        <item>Витраж</item>
+        <item>Рябь</item>
+        <item>Песок</item>
+        <item>Воск лава-лампы</item>
     </string-array>
     <string-array name="wear_volume_style_extra_entries">
         <item>Бусины</item>

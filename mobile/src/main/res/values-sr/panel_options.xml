@@ -63,6 +63,11 @@
         <item>Еквилајзер</item>
         <item>Сунчеви зраци</item>
         <item>Жлебови плоче</item>
+        <item>Зид од цигле</item>
+        <item>Витраж</item>
+        <item>Таласићи</item>
+        <item>Песак</item>
+        <item>Восак лаве</item>
     </string-array>
     <string-array name="wear_volume_style_extra_entries">
         <item>Перле</item>

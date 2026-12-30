@@ -63,6 +63,11 @@
         <item>Еквалайзер</item>
         <item>Сонячні промені</item>
         <item>Борозенки платівки</item>
+        <item>Цегляна стіна</item>
+        <item>Вітраж</item>
+        <item>Брижі</item>
+        <item>Пісок</item>
+        <item>Віск лава-лампи</item>
     </string-array>
     <string-array name="wear_volume_style_extra_entries">
         <item>Намистини</item>

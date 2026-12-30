@@ -63,6 +63,11 @@
         <item>Equalizer</item>
         <item>Sonnenstrahlen</item>
         <item>Plattenrillen</item>
+        <item>Ziegelwand</item>
+        <item>Buntglas</item>
+        <item>Wellen</item>
+        <item>Sand</item>
+        <item>Lavawachs</item>
     </string-array>
     <string-array name="wear_volume_style_extra_entries">
         <item>Perlen</item>

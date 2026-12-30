@@ -63,6 +63,11 @@
         <item>Эквалайзер</item>
         <item>Күн шуағы</item>
         <item>Пластинка ойықтары</item>
+        <item>Кірпіш қабырға</item>
+        <item>Витраж</item>
+        <item>Толқындар</item>
+        <item>Құм</item>
+        <item>Лава балауызы</item>
     </string-array>
     <string-array name="wear_volume_style_extra_entries">
         <item>Моншақтар</item>

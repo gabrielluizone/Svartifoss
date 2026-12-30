@@ -63,6 +63,11 @@
         <item>Еквалайзер</item>
         <item>Слънчеви лъчи</item>
         <item>Жлебове на плоча</item>
+        <item>Тухлена стена</item>
+        <item>Витраж</item>
+        <item>Вълнички</item>
+        <item>Пясък</item>
+        <item>Лава восък</item>
     </string-array>
     <string-array name="wear_volume_style_extra_entries">
         <item>Мъниста</item>

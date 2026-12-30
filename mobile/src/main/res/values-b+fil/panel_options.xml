@@ -63,6 +63,11 @@
         <item>Equalizer</item>
         <item>Sinag ng araw</item>
         <item>Uka ng plaka</item>
+        <item>Pader na ladrilyo</item>
+        <item>Makulay na salamin</item>
+        <item>Mga alon</item>
+        <item>Buhangin</item>
+        <item>Wax ng lava</item>
     </string-array>
     <string-array name="wear_volume_style_extra_entries">
         <item>Mga butil</item>

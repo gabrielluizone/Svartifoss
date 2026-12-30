@@ -79,7 +79,12 @@ class OverlayBackdropTest {
             "checker" to OverlayBackdrop.CHECKER,
             "equalizer" to OverlayBackdrop.EQUALIZER,
             "sunburst" to OverlayBackdrop.SUNBURST,
-            "grooves" to OverlayBackdrop.GROOVES
+            "grooves" to OverlayBackdrop.GROOVES,
+            "bricks" to OverlayBackdrop.BRICKS,
+            "stained_glass" to OverlayBackdrop.STAINED_GLASS,
+            "ripples" to OverlayBackdrop.RIPPLES,
+            "sand" to OverlayBackdrop.SAND,
+            "wax" to OverlayBackdrop.WAX
     )
 
     @Test
