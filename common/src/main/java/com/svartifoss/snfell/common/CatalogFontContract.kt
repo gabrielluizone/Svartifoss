@@ -21,7 +21,10 @@ object CatalogFontContract {
             "alfa_slab_one", "archivo_black", "bebas_neue", "caveat", "fira_code", "fraunces", "inter",
             "jost", "marcellus", "montserrat", "outfit", "plus_jakarta_sans", "poppins",
             "press_start_2p", "righteous", "roboto_mono", "rowdies", "russo_one", "saira", "space_grotesk", "staatliches",
-            "urbanist", "varela_round")
+            "urbanist", "varela_round",
+            // The families of the ten layouts the owner chose on 2026-12-30.
+            "cinzel", "cormorant_garamond", "dm_sans", "instrument_serif", "monoton", "overpass", "oxanium",
+            "pacifico", "shadows_into_light", "share_tech_mono", "shrikhand", "sora", "space_mono", "vt323")
 
     /** Families that come with the system. */
     val SYSTEM: Set<String> = setOf(

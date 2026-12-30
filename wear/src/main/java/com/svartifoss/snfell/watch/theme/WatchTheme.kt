@@ -200,7 +200,22 @@ private val ExpandedBundledFontResources: Map<String, Int> = mapOf(
         "saira" to R.font.saira_regular,
         "staatliches" to R.font.staatliches_regular,
         "urbanist" to R.font.urbanist_regular,
-        "varela_round" to R.font.varela_round_regular
+        "varela_round" to R.font.varela_round_regular,
+        // The families of the ten layouts the owner chose on 2026-12-30.
+        "cinzel" to R.font.cinzel_regular,
+        "cormorant_garamond" to R.font.cormorant_garamond_regular,
+        "dm_sans" to R.font.dm_sans_regular,
+        "instrument_serif" to R.font.instrument_serif_regular,
+        "monoton" to R.font.monoton_regular,
+        "overpass" to R.font.overpass_regular,
+        "oxanium" to R.font.oxanium_regular,
+        "pacifico" to R.font.pacifico_regular,
+        "shadows_into_light" to R.font.shadows_into_light_regular,
+        "share_tech_mono" to R.font.share_tech_mono_regular,
+        "shrikhand" to R.font.shrikhand_regular,
+        "sora" to R.font.sora_regular,
+        "space_mono" to R.font.space_mono_regular,
+        "vt323" to R.font.vt323_regular
 )
 
 /** The file of a family that is in this app, for whoever builds a font of it by itself. */
