@@ -157,7 +157,7 @@
     revealItems.forEach(function (item) { item.classList.add('is-visible'); });
     var hashTarget = document.getElementById(decodeURIComponent(window.location.hash.slice(1)));
     if (hashTarget) {
-      var holdUntil = Date.now() + 4000;
+      var holdUntil = Date.now() + 6000;
       var released = false;
       var release = function () { released = true; };
       ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(function (type) {
@@ -168,6 +168,16 @@
         hashTarget.scrollIntoView({ behavior: 'instant' });
       };
       document.addEventListener('load', function (event) { if (event.target.tagName === 'IMG') settle(); }, true);
+      // Any reflow above the target (late images, fonts, a resized window) moves it, so follow the page's height too.
+      if ('ResizeObserver' in window) {
+        var heightWatch = new ResizeObserver(function () {
+          if (released || Date.now() > holdUntil) { heightWatch.disconnect(); return; }
+          settle();
+        });
+        heightWatch.observe(document.body);
+      }
+      window.addEventListener('resize', settle);
+      requestAnimationFrame(settle);
       window.addEventListener('load', settle);
       if (document.fonts && document.fonts.ready) document.fonts.ready.then(settle);
     }
