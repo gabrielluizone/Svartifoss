@@ -613,10 +613,10 @@ object EnsoSkin : PanelSkin("enso") {
 
     override val wideControl: Boolean get() = true
 
-    private fun ink(colors: PanelColors) = mix(INK, colors.lit, .3f)
+    private fun brush(colors: PanelColors) = mix(INK, colors.lit, .3f)
 
     override fun fill(colors: PanelColors) = PAPER
-    override fun onFill(colors: PanelColors) = ink(colors)
+    override fun onFill(colors: PanelColors) = brush(colors)
 
     private fun stroke(pen: SkinPen, x0: Float, x1: Float, y: Float, width: Float, color: Int, seed: Int) {
         val path = Path().apply {
@@ -628,13 +628,13 @@ object EnsoSkin : PanelSkin("enso") {
 
     override fun row(pen: SkinPen, r: RectF, colors: PanelColors, quiet: Boolean) {
         pen.rect(r, PAPER, r.height() / 2f)
-        stroke(pen, r.left + pen.dp(6f), r.right - pen.dp(8f), r.bottom - pen.dp(2f), pen.dp(1.8f), faded(ink(colors), .5f), 4)
+        stroke(pen, r.left + pen.dp(6f), r.right - pen.dp(8f), r.bottom - pen.dp(2f), pen.dp(1.8f), faded(brush(colors), .5f), 4)
         if (!quiet) stroke(pen, r.left + pen.dp(8f), r.right - pen.dp(12f), r.top + pen.dp(2f), pen.dp(1.2f),
-                faded(ink(colors), .25f), 9)
+                faded(brush(colors), .25f), 9)
     }
 
     override fun button(pen: SkinPen, r: RectF, on: Boolean, colors: PanelColors) {
-        val color = ink(colors)
+        val color = brush(colors)
         if (on) {
             val strokes = 7
             val width = (r.height() - pen.dp(6f)) / strokes * 1.6f
@@ -653,8 +653,8 @@ object EnsoSkin : PanelSkin("enso") {
 
     override fun meter(pen: SkinPen, track: MeterTrack, level: Float, band: Float,
                        towardX: Float, towardY: Float, colors: PanelColors) {
-        pen.strokePath(faded(ink(colors), .12f), band * .5f, pen.trackLine(track, 0f, 1f, towardX, towardY))
-        if (level > .005f) pen.strokePath(ink(colors), band * .6f, pen.trackLine(track, 0f, level, towardX, towardY))
+        pen.strokePath(faded(brush(colors), .12f), band * .5f, pen.trackLine(track, 0f, 1f, towardX, towardY))
+        if (level > .005f) pen.strokePath(brush(colors), band * .6f, pen.trackLine(track, 0f, level, towardX, towardY))
     }
 
     override fun coverFrame(pen: SkinPen, box: RectF, outline: Path, colors: PanelColors,
