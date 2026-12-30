@@ -38,7 +38,7 @@ internal object RoseWindowScene : Scene() {
     private fun y(radius: Float, angle: Float) = WINDOW_Y + radius * sin(angle)
 
     /** The pointed petals, made once. */
-    private val petals: List<Path> = List(PETALS) { petal ->
+    private val petals: List<Path> by lazy { List(PETALS) { petal ->
         val a = angleOf(petal)
         val w = PETAL_HALF
         Path().apply {
@@ -49,7 +49,7 @@ internal object RoseWindowScene : Scene() {
                     (a + w) * 180f / PI.toFloat(), -2f * w * 180f / PI.toFloat(), false)
             close()
         }
-    }
+    } }
 
     override fun prepare(song: SceneSong, pen: ScenePen): Prepared = RoseWindow(song, pen)
 

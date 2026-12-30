@@ -31,12 +31,14 @@ internal object LavaScene : Scene() {
     /** How fast the wax moves, in dp a second. */
     private const val DRIFT = 10f
 
-    val lamp: Path = Path().apply {
+    val lamp: Path by lazy {
+        Path().apply {
         moveTo(CENTER - NARROW, TOP)
         cubicTo(CENTER - NARROW - 4f, TOP + 50f, CENTER - WIDE - 4f, FOOT - 40f, CENTER - WIDE, FOOT)
         lineTo(CENTER + WIDE, FOOT)
         cubicTo(CENTER + WIDE + 4f, FOOT - 40f, CENTER + NARROW + 4f, TOP + 50f, CENTER + NARROW, TOP)
         close()
+        }
     }
 
     /** The width of the band on the base. */

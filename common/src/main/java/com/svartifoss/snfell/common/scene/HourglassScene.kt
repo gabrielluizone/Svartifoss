@@ -23,7 +23,8 @@ internal object HourglassScene : Scene() {
     private const val GRAINS = 8f
 
     /** The outline of the glass, which every part of the sand is cut to. */
-    val glass: Path = Path().apply {
+    val glass: Path by lazy {
+        Path().apply {
         moveTo(CENTER - HALF, TOP)
         cubicTo(CENTER - HALF, TOP + 38f, CENTER - 4f, NECK - 14f, CENTER - 3f, NECK)
         cubicTo(CENTER - 4f, NECK + 14f, CENTER - HALF, FOOT - 38f, CENTER - HALF, FOOT)
@@ -31,6 +32,7 @@ internal object HourglassScene : Scene() {
         cubicTo(CENTER + HALF, FOOT - 38f, CENTER + 4f, NECK + 14f, CENTER + 3f, NECK)
         cubicTo(CENTER + 4f, NECK - 14f, CENTER + HALF, TOP + 38f, CENTER + HALF, TOP)
         close()
+        }
     }
 
     /** Where the sand above is, from its top at the start to the neck at the end. */
