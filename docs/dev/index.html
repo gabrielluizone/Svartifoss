@@ -1,0 +1,1438 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Svartifoss — control your music from your wrist</title>
+<meta name="description" content="Svartifoss is a free, open-source Wear OS companion that puts playback, search, queue, lyrics, metadata and deeply customizable media controls on your wrist.">
+<!-- Design preview: the published landing page is ../index.html. Keep this copy out of search results. -->
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://gabrielluizone.github.io/Svartifoss/">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Svartifoss — control your music from your wrist">
+<meta property="og:description" content="Customize your Wear OS music controls. Explore layouts, lyrics and queues, then install Svartifoss on your phone and watch.">
+<meta property="og:image" content="https://gabrielluizone.github.io/Svartifoss/images/banner.png">
+<meta name="theme-color" content="#0e1211">
+<meta name="color-scheme" content="dark light">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" type="image/png" href="../images/favicon-light.png" media="(prefers-color-scheme: light)">
+<link rel="icon" type="image/png" href="../images/favicon-dark.png" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" href="../images/app-icon-512.png">
+<link rel="preload" href="../fonts/google_sans_regular.ttf" as="font" type="font/ttf" crossorigin>
+
+<script>
+  // Apply the saved theme before the first paint so the page never flashes the other one.
+  (function () {
+    try {
+      var saved = window.localStorage.getItem('svartifoss-theme');
+      if (saved === 'light' || saved === 'dark') document.documentElement.setAttribute('data-theme', saved);
+    } catch (ignore) {}
+    document.documentElement.classList.add('js');
+  })();
+</script>
+
+<style>
+  @font-face {
+    font-family: "Google Sans";
+    src: url("../fonts/google_sans_regular.ttf") format("truetype");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: "Google Sans";
+    src: url("../fonts/google_sans_bold.ttf") format("truetype");
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+  }
+
+  /* ================= MATERIAL 3 TOKENS (sage seed) ================= */
+  :root, [data-theme="dark"] {
+    --primary: #98c3b7;
+    --on-primary: #08302a;
+    --primary-container: #224039;
+    --on-primary-container: #c6eadf;
+    --secondary-container: #2a3532;
+    --on-secondary-container: #d3e4de;
+    --tertiary: #c3c1e8;
+    --surface: #0e1211;
+    --surface-lowest: #090c0b;
+    --surface-low: #131817;
+    --surface-container: #171c1b;
+    --surface-high: #1e2423;
+    --surface-highest: #282f2d;
+    --on-surface: #e1e6e4;
+    --on-surface-variant: #b2bfbb;
+    --outline: #84918d;
+    --outline-variant: #2f3836;
+    --scrim: rgba(0, 0, 0, 0.62);
+    --disc: radial-gradient(circle at 50% 35%, #1b1f1e, #0c0e0e 72%);
+    --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.3), 0 1px 3px 1px rgba(0, 0, 0, 0.15);
+    --shadow-3: 0 4px 8px 3px rgba(0, 0, 0, 0.15), 0 1px 3px rgba(0, 0, 0, 0.3);
+    --art-shadow: drop-shadow(0 28px 48px rgba(0, 0, 0, 0.55));
+    color-scheme: dark;
+  }
+  [data-theme="light"] {
+    --primary: #3b6a60;
+    --on-primary: #ffffff;
+    --primary-container: #c0ebde;
+    --on-primary-container: #00201a;
+    --secondary-container: #d2e6df;
+    --on-secondary-container: #0e1f1b;
+    --tertiary: #5c5b7e;
+    --surface: #f5faf7;
+    --surface-lowest: #ffffff;
+    --surface-low: #eff4f1;
+    --surface-container: #e9efec;
+    --surface-high: #e3e9e6;
+    --surface-highest: #dde4e1;
+    --on-surface: #171d1b;
+    --on-surface-variant: #3f4946;
+    --outline: #6f7976;
+    --outline-variant: #c3ccc8;
+    --scrim: rgba(0, 0, 0, 0.42);
+    --disc: radial-gradient(circle at 50% 35%, #1b1f1e, #0c0e0e 72%);
+    --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.12), 0 1px 3px 1px rgba(0, 0, 0, 0.06);
+    --shadow-3: 0 4px 10px 3px rgba(0, 0, 0, 0.08), 0 1px 3px rgba(0, 0, 0, 0.12);
+    --art-shadow: drop-shadow(0 26px 40px rgba(20, 40, 35, 0.28));
+    color-scheme: light;
+  }
+  :root {
+    --face: "Google Sans", "Product Sans", Roboto, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --shape-xs: 8px;
+    --shape-sm: 12px;
+    --shape-md: 16px;
+    --shape-lg: 24px;
+    --shape-xl: 28px;
+    --shape-full: 999px;
+    --edge: clamp(20px, 5vw, 64px);
+    --col-w: 1200px;
+    --bar-h: 64px;
+    --ease: cubic-bezier(0.2, 0, 0, 1);
+    --ease-emph: cubic-bezier(0.05, 0.7, 0.1, 1);
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: calc(var(--bar-h) + 16px); -webkit-text-size-adjust: 100%; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
+  }
+  body {
+    margin: 0;
+    background: var(--surface);
+    color: var(--on-surface);
+    font-family: var(--face);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    transition: background-color 0.3s var(--ease), color 0.3s var(--ease);
+  }
+  img { max-width: 100%; height: auto; display: block; }
+  a { color: var(--primary); text-underline-offset: 4px; }
+  ::selection { background: var(--primary); color: var(--on-primary); }
+  :focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
+  svg.icon { width: 1em; height: 1em; fill: currentColor; flex: none; }
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+  .wrap { max-width: var(--col-w); margin: 0 auto; padding-left: var(--edge); padding-right: var(--edge); }
+
+  h1, h2, h3 { font-family: var(--face); margin: 0; color: var(--on-surface); }
+  /* Material type scale: display & headline in regular weight, titles bold. */
+  .display { font-weight: 400; font-size: clamp(56px, 8.4vw, 104px); line-height: 0.98; letter-spacing: -0.035em; }
+  .headline { font-weight: 400; font-size: clamp(30px, 4.2vw, 48px); line-height: 1.12; letter-spacing: -0.02em; text-wrap: balance; }
+  .title-l { font-weight: 700; font-size: 20px; line-height: 1.3; letter-spacing: -0.005em; }
+  .title-m { font-weight: 700; font-size: 16px; line-height: 1.4; }
+  .label { font-weight: 700; font-size: 13px; line-height: 1.3; letter-spacing: 0.02em; color: var(--primary); }
+  .body-l { font-size: 17px; line-height: 1.65; color: var(--on-surface-variant); }
+  .body-m { font-size: 14.5px; line-height: 1.6; color: var(--on-surface-variant); }
+
+  /* ---- basalt column motif, kept from the published page but quieter ---- */
+  .columns-bg { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
+  .columns-bg span { position: absolute; top: -10%; bottom: -10%; width: 1px; background: linear-gradient(180deg, transparent 0%, var(--outline-variant) 20%, var(--outline-variant) 80%, transparent 100%); opacity: 0.55; }
+  @media (prefers-reduced-motion: no-preference) { .columns-bg span { animation: cascade 9s ease-in-out infinite; } }
+  @keyframes cascade { 0%, 100% { opacity: 0.25; } 50% { opacity: 0.7; } }
+
+  /* ================= STATE LAYERS & RIPPLE ================= */
+  .btn, .icon-btn, .nav-link, .drawer-link, .tab, .compare-face-swatch .thumb, .chip-link {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .btn::before, .icon-btn::before, .nav-link::before, .drawer-link::before, .tab::before, .chip-link::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: currentColor;
+    opacity: 0;
+    transition: opacity 0.2s var(--ease);
+    z-index: -1;
+    pointer-events: none;
+  }
+  .btn:hover::before, .icon-btn:hover::before, .nav-link:hover::before, .drawer-link:hover::before, .tab:hover::before, .chip-link:hover::before { opacity: 0.08; }
+  .btn:focus-visible::before, .icon-btn:focus-visible::before, .nav-link:focus-visible::before, .drawer-link:focus-visible::before, .tab:focus-visible::before { opacity: 0.12; }
+  .btn:active::before, .icon-btn:active::before, .nav-link:active::before, .drawer-link:active::before, .tab:active::before, .chip-link:active::before { opacity: 0.12; }
+  .ripple { position: absolute; border-radius: 50%; background: currentColor; opacity: 0.16; transform: scale(0); pointer-events: none; z-index: -1; animation: ripple 0.55s var(--ease) forwards; }
+  @keyframes ripple { to { transform: scale(1); opacity: 0; } }
+
+  /* ================= BUTTONS ================= */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 48px;
+    padding: 12px 24px;
+    border: 0;
+    border-radius: var(--shape-full);
+    font-family: var(--face);
+    font-weight: 700;
+    font-size: 15px;
+    line-height: 1.3;
+    letter-spacing: 0.01em;
+    text-decoration: none;
+    text-align: center;
+    cursor: pointer;
+    transition: box-shadow 0.2s var(--ease), background-color 0.2s var(--ease), color 0.2s var(--ease);
+  }
+  .btn svg.icon { width: 18px; height: 18px; }
+  .btn-filled { background: var(--primary); color: var(--on-primary); }
+  .btn-filled:hover { box-shadow: var(--shadow-1); }
+  .btn-tonal { background: var(--secondary-container); color: var(--on-secondary-container); }
+  .btn-outlined { background: transparent; color: var(--primary); box-shadow: inset 0 0 0 1px var(--outline); }
+  .btn-text { background: transparent; color: var(--primary); padding-left: 12px; padding-right: 12px; }
+  .btn-lg { min-height: 56px; padding: 16px 28px; font-size: 16px; }
+  .icon-btn {
+    display: inline-grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    flex: none;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--on-surface-variant);
+    cursor: pointer;
+  }
+  .icon-btn svg.icon { width: 22px; height: 22px; }
+  .icon-btn.outlined { box-shadow: inset 0 0 0 1px var(--outline-variant); }
+
+  /* ================= TOP APP BAR ================= */
+  .skip-link { position: fixed; top: 8px; left: 16px; z-index: 100; padding: 12px 18px; background: var(--primary); color: var(--on-primary); border-radius: var(--shape-full); transform: translateY(-160%); font-weight: 700; text-decoration: none; transition: transform 0.2s var(--ease); }
+  .skip-link:focus { transform: translateY(0); }
+  .app-bar {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    background: var(--surface);
+    background: color-mix(in srgb, var(--surface) 88%, transparent);
+    backdrop-filter: saturate(1.4) blur(18px);
+    -webkit-backdrop-filter: saturate(1.4) blur(18px);
+    transition: background-color 0.25s var(--ease), box-shadow 0.25s var(--ease);
+  }
+  .app-bar.is-scrolled { background: var(--surface-container); background: color-mix(in srgb, var(--surface-container) 92%, transparent); box-shadow: 0 1px 0 var(--outline-variant); }
+  .app-bar .wrap { display: flex; align-items: center; gap: 12px; min-height: var(--bar-h); }
+  .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px; color: var(--on-surface); text-decoration: none; flex-shrink: 0; margin-right: auto; }
+  .brand img { width: 28px; height: 28px; border-radius: 8px; }
+  .nav-links { display: flex; align-items: center; gap: 2px; padding: 4px; border-radius: var(--shape-full); background: var(--surface-low); box-shadow: inset 0 0 0 1px var(--outline-variant); }
+  .nav-link { display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; border-radius: var(--shape-full); color: var(--on-surface-variant); font-size: 14px; font-weight: 700; text-decoration: none; white-space: nowrap; transition: background-color 0.25s var(--ease), color 0.25s var(--ease); }
+  .nav-link[aria-current] { background: var(--secondary-container); color: var(--on-secondary-container); }
+  .bar-actions { display: flex; align-items: center; gap: 6px; margin-left: 12px; }
+  .language-picker { position: relative; display: inline-flex; align-items: center; }
+  .language-picker select {
+    appearance: none;
+    -webkit-appearance: none;
+    min-height: 40px;
+    padding: 0 30px 0 14px;
+    border: 0;
+    border-radius: var(--shape-full);
+    box-shadow: inset 0 0 0 1px var(--outline-variant);
+    background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%2384918d'%3E%3Cpath d='M7 10l5 5 5-5z'/%3E%3C/svg%3E") no-repeat right 8px center / 18px;
+    color: var(--on-surface-variant);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .language-picker select:hover { box-shadow: inset 0 0 0 1px var(--outline); }
+  .language-picker select option { background: var(--surface-high); color: var(--on-surface); }
+  .bar-download { min-height: 40px; padding: 8px 20px; font-size: 14px; }
+  .menu-btn { display: none; }
+  .theme-btn .when-light, [data-theme="light"] .theme-btn .when-dark { display: none; }
+  [data-theme="light"] .theme-btn .when-light { display: block; }
+  .scroll-progress { position: absolute; left: 0; bottom: -1px; height: 2px; width: 100%; transform-origin: 0 50%; transform: scaleX(0); background: var(--primary); opacity: 0.9; pointer-events: none; }
+  @media (max-width: 1080px) {
+    .nav-links, .bar-actions .language-picker, .bar-actions .theme-btn { display: none; }
+    .menu-btn { display: inline-grid; }
+    .bar-actions { margin-left: 0; }
+  }
+  @media (max-width: 420px) {
+    .brand { font-size: 16px; gap: 8px; }
+    .brand img { width: 24px; height: 24px; }
+    .bar-download { padding: 8px 14px; }
+  }
+
+  /* ================= NAVIGATION DRAWER ================= */
+  .drawer {
+    width: min(360px, calc(100vw - 56px));
+    max-width: none;
+    height: 100%;
+    max-height: none;
+    margin: 0 auto 0 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0 var(--shape-lg) var(--shape-lg) 0;
+    background: var(--surface-low);
+    color: var(--on-surface);
+  }
+  .drawer::backdrop { background: var(--scrim); }
+  .drawer[open] { animation: drawer-in 0.35s var(--ease-emph); }
+  .drawer[open]::backdrop { animation: fade-in 0.3s var(--ease); }
+  @keyframes drawer-in { from { transform: translateX(-100%); } to { transform: none; } }
+  @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+  .drawer-shell { display: flex; flex-direction: column; min-height: 100%; padding: 12px; }
+  .drawer-head { display: flex; align-items: center; justify-content: space-between; padding: 6px 4px 14px 16px; }
+  .drawer-head .brand { margin: 0; }
+  .drawer-nav { display: grid; gap: 2px; }
+  .drawer-link { display: flex; align-items: center; gap: 14px; min-height: 56px; padding: 0 20px; border-radius: var(--shape-full); color: var(--on-surface-variant); font-size: 15px; font-weight: 700; text-decoration: none; }
+  .drawer-link svg.icon { width: 22px; height: 22px; }
+  .drawer-link[aria-current] { background: var(--secondary-container); color: var(--on-secondary-container); }
+  .drawer-divider { height: 1px; margin: 12px 16px; background: var(--outline-variant); }
+  .drawer-settings { display: flex; align-items: center; gap: 10px; padding: 8px 12px 8px 20px; }
+  .drawer-settings .language-picker select { min-height: 44px; }
+  .drawer-foot { margin-top: auto; padding: 16px 8px 8px; }
+  .drawer-foot .btn { width: 100%; }
+
+  /* ================= SECTIONS ================= */
+  main section { position: relative; padding: clamp(64px, 9vw, 112px) 0; }
+  .section-head { max-width: 720px; margin-bottom: clamp(32px, 4vw, 48px); }
+  .section-head .headline { margin-top: 12px; }
+  .section-head > p { margin: 18px 0 0; max-width: 60ch; }
+  .section-head.center { margin-left: auto; margin-right: auto; text-align: center; }
+  .section-head.center > p { margin-left: auto; margin-right: auto; }
+  .tint { background: var(--surface-low); }
+  .rounded-band { margin: 0 clamp(0px, 1.4vw, 16px); border-radius: clamp(28px, 4vw, 48px); }
+  .sub-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px 24px; margin: clamp(48px, 6vw, 72px) 0 24px; }
+  .sub-head .title-l { font-size: clamp(20px, 2.2vw, 26px); font-weight: 400; letter-spacing: -0.01em; }
+  .sub-head p { margin: 6px 0 0; }
+
+  /* Reveal on scroll (only once JavaScript is known to run). */
+  .js .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.7s var(--ease), transform 0.8s var(--ease-emph); }
+  .js .reveal.is-visible { opacity: 1; transform: none; }
+
+  /* ================= CARDS ================= */
+  .card { border-radius: var(--shape-xl); background: var(--surface-container); }
+  .card-outlined { border-radius: var(--shape-xl); background: transparent; box-shadow: inset 0 0 0 1px var(--outline-variant); }
+  .disclosure { border-radius: var(--shape-lg); background: var(--surface-container); padding: 0 22px; transition: background-color 0.2s var(--ease); }
+  .disclosure summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 56px; color: var(--on-surface); font-weight: 700; cursor: pointer; list-style: none; }
+  .disclosure summary::-webkit-details-marker { display: none; }
+  .disclosure summary::after { content: ""; flex: none; width: 10px; height: 10px; margin-right: 4px; border-right: 2px solid var(--on-surface-variant); border-bottom: 2px solid var(--on-surface-variant); transform: rotate(45deg) translateY(-3px); transition: transform 0.25s var(--ease); }
+  .disclosure[open] summary::after { transform: rotate(-135deg) translateY(-2px); }
+  .disclosure p { color: var(--on-surface-variant); font-size: 14.5px; line-height: 1.7; margin: 0 0 20px; }
+
+  /* ================= HERO ================= */
+  .hero { position: relative; overflow: hidden; padding: clamp(40px, 7vw, 96px) 0 clamp(56px, 8vw, 104px); }
+  .hero .wrap { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr); gap: clamp(32px, 5vw, 72px); align-items: center; }
+  .assist-chip { display: inline-flex; align-items: center; gap: 8px; min-height: 32px; padding: 6px 14px; border-radius: var(--shape-xs); box-shadow: inset 0 0 0 1px var(--outline-variant); color: var(--on-surface-variant); font-size: 13px; font-weight: 700; }
+  .assist-chip .dot { color: var(--primary); font-size: 8px; }
+  .hero h1 { margin: 24px 0 20px; }
+  .hero-tagline { margin: 0 0 14px; font-size: clamp(21px, 2.5vw, 28px); line-height: 1.32; color: var(--on-surface); max-width: 26ch; }
+  .hero-sub { margin: 0 0 32px; max-width: 46ch; }
+  .hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; }
+  .hero-requirements { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; margin: 18px 0 0; color: var(--on-surface-variant); font-size: 13px; }
+  .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 40px; max-width: 520px; }
+  .stat { padding: 16px 18px; border-radius: var(--shape-md); background: var(--surface-low); box-shadow: inset 0 0 0 1px var(--outline-variant); min-width: 0; }
+  .stat .num { display: block; font-size: 24px; line-height: 1.1; color: var(--on-surface); text-decoration: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  a.stat-link { text-decoration: underline; text-decoration-color: var(--outline-variant); text-underline-offset: 5px; }
+  a.stat-link:hover { text-decoration-color: var(--primary); }
+  .stat .stat-label { margin-top: 6px; font-size: 12px; line-height: 1.35; color: var(--on-surface-variant); }
+  .hero-art { position: relative; display: grid; place-items: center; aspect-ratio: 1 / 1; }
+  .hero-art .halo { position: absolute; inset: 4%; border-radius: 50%; background: radial-gradient(circle at 50% 42%, color-mix(in srgb, var(--primary-container) 92%, transparent), color-mix(in srgb, var(--primary-container) 30%, transparent) 62%, transparent 72%); }
+  .hero-art .orbit { position: absolute; inset: 0; border-radius: 50%; box-shadow: inset 0 0 0 1px var(--outline-variant); }
+  .hero-art .orbit.two { inset: 13%; opacity: 0.6; }
+  .hero-art img { position: relative; width: min(92%, 500px); filter: var(--art-shadow); }
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-art .orbit::after { content: ""; position: absolute; top: 50%; left: -4px; width: 8px; height: 8px; margin-top: -4px; border-radius: 50%; background: var(--primary); box-shadow: 0 0 16px var(--primary); }
+    .hero-art .orbit { animation: orbit 40s linear infinite; }
+    .hero-art .orbit.two { animation-duration: 28s; animation-direction: reverse; }
+    @keyframes orbit { to { transform: rotate(360deg); } }
+  }
+  @media (max-width: 900px) {
+    .hero .wrap { grid-template-columns: 1fr; }
+    .hero-art { order: -1; width: min(100%, 420px); margin: 0 auto; }
+  }
+  @media (max-width: 560px) {
+    .hero-ctas { display: grid; grid-template-columns: 1fr; }
+    .stats { gap: 6px; }
+    .stat { padding: 12px; }
+    .stat .num { font-size: 19px; }
+    .stat .stat-label { font-size: 11px; }
+    .hero-requirements .sep { display: none; }
+  }
+
+  /* ================= HOW IT WORKS ================= */
+  .sync-layout { display: grid; grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr); gap: clamp(32px, 5vw, 72px); align-items: center; }
+  .sync-layout .section-head { margin-bottom: 0; }
+  .sync-layout .disclosure { margin-top: 28px; }
+  .sync-stage { padding: clamp(18px, 3vw, 32px); }
+  .sync-pair { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: clamp(12px, 2vw, 24px); }
+  .sync-frame { min-width: 0; }
+  .slideshow { position: relative; width: 100%; overflow: hidden; }
+  .slideshow.phone { aspect-ratio: 1080 / 2160; border-radius: var(--shape-md); box-shadow: inset 0 0 0 1px var(--outline-variant); background: var(--surface-lowest); }
+  .slideshow.watch { aspect-ratio: 1 / 1; border-radius: 50%; background: var(--disc); }
+  .slideshow img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 0.9s var(--ease); }
+  .slideshow img.is-active { opacity: 1; }
+  .sync-frame .cap { margin-top: 14px; text-align: center; font-size: 13px; font-weight: 700; color: var(--on-surface-variant); }
+  .sync-arrow { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: var(--primary-container); color: var(--on-primary-container); }
+  .sync-arrow svg.icon { width: 22px; height: 22px; }
+  .slideshow-toggle { display: block; min-height: 36px; margin: 10px auto 0; padding: 6px 14px; border: 0; border-radius: var(--shape-full); color: var(--on-surface-variant); background: transparent; box-shadow: inset 0 0 0 1px var(--outline-variant); font: inherit; font-size: 12px; font-weight: 700; cursor: pointer; }
+  .slideshow-toggle:hover { color: var(--on-surface); box-shadow: inset 0 0 0 1px var(--outline); }
+  @media (max-width: 900px) { .sync-layout { grid-template-columns: 1fr; } }
+  @media (max-width: 480px) {
+    .sync-pair { gap: 10px; }
+    .sync-arrow { width: 36px; height: 36px; }
+    .sync-frame .cap { font-size: 11.5px; }
+  }
+
+  /* ================= FACES ================= */
+  .compare-tool { padding: clamp(18px, 3vw, 32px); }
+  .compare-top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 20px; margin-bottom: 20px; }
+  .compare-top .title-l { font-weight: 400; font-size: clamp(20px, 2.2vw, 26px); letter-spacing: -0.01em; }
+  .compare-top p { margin: 4px 0 0; }
+  .compare-faces { display: flex; flex-wrap: wrap; gap: 10px 6px; padding-bottom: 24px; margin-bottom: 26px; border-bottom: 1px solid var(--outline-variant); }
+  .compare-face-swatch { display: flex; flex-direction: column; align-items: center; gap: 8px; width: 74px; padding: 4px 0; border: 0; background: none; color: var(--on-surface-variant); font: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .compare-face-swatch .thumb { position: relative; display: block; width: 56px; height: 56px; border-radius: 50%; overflow: hidden; background: var(--surface-lowest); box-shadow: 0 0 0 1px var(--outline-variant); transition: box-shadow 0.2s var(--ease), border-radius 0.35s var(--ease-emph), transform 0.2s var(--ease); }
+  .compare-face-swatch .thumb img { width: 100%; height: 100%; object-fit: cover; }
+  .compare-face-swatch span:last-child { font-size: 12px; font-weight: 700; line-height: 1.2; text-align: center; }
+  .compare-face-swatch:hover .thumb { transform: translateY(-2px); box-shadow: 0 0 0 1px var(--outline); }
+  /* Selected: the Material shape morph from circle to rounded square, plus the primary ring. */
+  .compare-face-swatch.is-active { color: var(--on-surface); }
+  .compare-face-swatch.is-active .thumb { border-radius: 18px; box-shadow: 0 0 0 3px var(--primary); }
+  .compare-face-swatch.is-loading .thumb { box-shadow: 0 0 0 2px var(--primary); animation: pulse 1s ease-in-out infinite; }
+  @keyframes pulse { 50% { opacity: 0.55; } }
+  .compare-status { margin: 0 0 18px; min-height: 22px; color: var(--primary); font-size: 13px; font-weight: 700; }
+  .compare-tracks { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(14px, 2.4vw, 28px); }
+  .compare-track { margin: 0; text-align: center; }
+  .compare-disc { position: relative; width: 100%; aspect-ratio: 1 / 1; border-radius: 50%; overflow: hidden; background: var(--disc); }
+  .compare-disc img { width: 100%; height: 100%; object-fit: cover; transition: opacity 0.2s var(--ease); }
+  .compare-track figcaption { margin-top: 14px; font-size: 13px; color: var(--on-surface-variant); }
+  .compare-track figcaption strong { display: block; margin-bottom: 1px; color: var(--on-surface); font-size: 14.5px; }
+  .compare-track .dot { display: inline-block; width: 8px; height: 8px; margin-right: 6px; border-radius: 50%; vertical-align: middle; }
+  .dot-blue { background: #5b9bd5; } .dot-red { background: #e0645f; } .dot-yellow { background: #e0b64a; } .dot-green { background: #6fae6a; }
+  @media (max-width: 760px) { .compare-tracks { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 14px; } }
+  @media (max-width: 640px) {
+    .compare-faces { flex-wrap: nowrap; overflow-x: auto; margin-left: calc(clamp(18px, 3vw, 32px) * -1); margin-right: calc(clamp(18px, 3vw, 32px) * -1); padding: 6px clamp(18px, 3vw, 32px) 20px; scroll-snap-type: x proximity; scrollbar-width: none; }
+    .compare-faces::-webkit-scrollbar { display: none; }
+    .compare-face-swatch { flex: 0 0 68px; scroll-snap-align: start; }
+  }
+
+  /* ================= CAROUSELS ================= */
+  .filmstrip-wrap { position: relative; }
+  .filmstrip-controls { display: flex; gap: 8px; }
+  .film-nav { display: inline-grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: var(--surface-high); color: var(--on-surface); cursor: pointer; transition: opacity 0.2s var(--ease), background-color 0.2s var(--ease); }
+  .film-nav:hover { background: var(--surface-highest); }
+  .film-nav:disabled { opacity: 0.38; cursor: default; }
+  .film-nav svg.icon { width: 20px; height: 20px; }
+  .filmstrip { display: flex; gap: 18px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; scroll-padding-inline: var(--edge); margin: 0 calc(var(--edge) * -1); padding: 6px var(--edge) 22px; scrollbar-width: thin; scrollbar-color: var(--outline-variant) transparent; cursor: grab; user-select: none; }
+  .filmstrip.dragging { cursor: grabbing; scroll-snap-type: none; }
+  .filmstrip::-webkit-scrollbar { height: 6px; }
+  .filmstrip::-webkit-scrollbar-thumb { background: var(--outline-variant); border-radius: 3px; }
+  .film-card, .face-tile { flex: 0 0 auto; scroll-snap-align: start; text-align: center; }
+  .face-tile { width: 196px; }
+  .face-tile .disc, .film-card .disc { width: 100%; aspect-ratio: 1 / 1; border-radius: 50%; overflow: hidden; background: var(--disc); transition: transform 0.35s var(--ease-emph), border-radius 0.35s var(--ease-emph); }
+  .face-tile .disc img, .film-card .disc img { width: 100%; height: 100%; object-fit: cover; }
+  .face-tile:hover .disc, .film-card:hover .disc { transform: scale(1.03); }
+  .face-tile .style { margin-top: 14px; font-weight: 700; font-size: 14.5px; color: var(--on-surface); }
+  .face-tile .track { margin-top: 1px; font-size: 12.5px; color: var(--on-surface-variant); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .film-card { width: 172px; }
+  .film-card .cap { margin-top: 12px; font-size: 13px; color: var(--on-surface-variant); font-weight: 700; }
+  .film-card.tall { width: 150px; }
+  .film-card.tall .disc { aspect-ratio: 1080 / 2160; border-radius: var(--shape-lg); background: var(--surface-lowest); box-shadow: inset 0 0 0 1px var(--outline-variant); }
+  .film-card.tall:hover .disc { transform: translateY(-4px); }
+  .film-card.tall .cap { font-size: 12.5px; line-height: 1.35; }
+  @media (max-width: 640px) {
+    .face-tile { width: 150px; }
+    .film-card { width: 150px; }
+    .film-card.tall { width: 128px; }
+  }
+
+  /* ================= FEATURES ================= */
+  .feature-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+  .feature { padding: 26px 24px 28px; border-radius: var(--shape-lg); background: var(--surface-container); transition: background-color 0.25s var(--ease), transform 0.35s var(--ease-emph); }
+  .feature:hover { background: var(--surface-high); }
+  .icon-badge { display: grid; place-items: center; width: 48px; height: 48px; margin-bottom: 20px; border-radius: var(--shape-md); background: var(--primary-container); color: var(--on-primary-container); transition: border-radius 0.35s var(--ease-emph); }
+  .feature:hover .icon-badge { border-radius: 50%; }
+  .icon-badge svg.icon { width: 24px; height: 24px; }
+  .feature h3 { margin-bottom: 8px; }
+  .feature p { margin: 0; }
+  @media (max-width: 1080px) { .feature-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 600px) { .feature-grid { grid-template-columns: 1fr; } .feature { padding: 22px; } }
+
+  /* ================= CONTROL ================= */
+  .control-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); align-items: center; }
+  .control-showcase { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.62fr); gap: 12px; padding: 12px; }
+  .control-shot { margin: 0; }
+  .control-shot-main { display: grid; grid-template-rows: auto 1fr; gap: 12px; }
+  .control-shot-main .control-shot { position: relative; overflow: hidden; border-radius: var(--shape-lg); background: var(--surface-lowest); }
+  .control-shot-main-mini { aspect-ratio: 16 / 9; }
+  .control-shot-main-mini img { width: 100%; height: 100%; object-fit: cover; object-position: center 58%; }
+  .control-shot-main-player { display: grid; place-items: center; padding: 28px 18px 56px; background: var(--disc) !important; }
+  .control-shot-main-player img { width: min(88%, 300px); filter: drop-shadow(0 20px 28px rgba(0, 0, 0, 0.4)); }
+  .control-shot figcaption { font-size: 12px; line-height: 1.35; color: var(--on-surface-variant); }
+  .control-shot figcaption strong, .control-shot figcaption span { display: block; }
+  .control-shot figcaption strong { color: var(--on-surface); font-size: 13px; }
+  .control-shot-main figcaption { position: absolute; left: 12px; bottom: 12px; z-index: 2; padding: 8px 12px; border-radius: var(--shape-sm); background: var(--surface-high); background: color-mix(in srgb, var(--surface-high) 88%, transparent); backdrop-filter: blur(8px); }
+  .control-shot-main figcaption strong { color: var(--on-surface); }
+  .control-shot-rail { display: grid; grid-template-rows: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .control-shot-rail .control-shot { display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: 8px; padding: 14px; border-radius: var(--shape-lg); background: var(--surface-high); text-align: center; }
+  .control-shot-rail img { justify-self: center; align-self: center; width: min(100%, 136px); border-radius: 50%; }
+  .control-head-row { display: flex; justify-content: space-between; gap: 12px; padding: 6px 8px 2px; grid-column: 1 / -1; color: var(--on-surface-variant); font-size: 12px; font-weight: 700; }
+  .story-list { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; }
+  .story-item { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 18px; padding: 22px 0; border-bottom: 1px solid var(--outline-variant); }
+  .story-item:first-child { padding-top: 0; }
+  .story-item:last-child { border-bottom: 0; }
+  .story-index { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--secondary-container); color: var(--on-secondary-container); font-size: 13px; font-weight: 700; }
+  .story-item h3 { margin: 6px 0 6px; }
+  .story-item p { margin: 0; }
+  @media (max-width: 960px) { .control-layout { grid-template-columns: 1fr; } }
+  @media (max-width: 560px) {
+    .control-showcase { grid-template-columns: 1fr; }
+    .control-shot-rail { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: none; }
+    .control-shot-rail .control-shot { padding: 10px 8px; }
+    .control-shot-rail figcaption strong { font-size: 11.5px; }
+    .control-shot-rail figcaption span { font-size: 10.5px; }
+  }
+
+  /* ================= CONTENT ================= */
+  .content-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .content-card { display: flex; flex-direction: column; padding: clamp(24px, 3vw, 36px); border-radius: var(--shape-xl); background: var(--surface-container); }
+  .content-card h3 { margin: 10px 0 8px; font-size: clamp(20px, 2vw, 24px); font-weight: 400; letter-spacing: -0.01em; }
+  .content-card p { margin: 0; }
+  .content-shot { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; margin: 28px 0 0; text-align: center; }
+  .content-shot img { width: auto; max-width: min(100%, 300px); max-height: 300px; object-fit: contain; filter: drop-shadow(0 18px 24px rgba(0, 0, 0, 0.3)); }
+  .content-shot figcaption { margin-top: 14px; color: var(--on-surface-variant); font-size: 12px; font-weight: 700; }
+  .chip-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+  .chip { display: inline-flex; align-items: center; min-height: 32px; padding: 4px 12px; border-radius: var(--shape-xs); box-shadow: inset 0 0 0 1px var(--outline-variant); color: var(--on-surface-variant); font-size: 12.5px; font-weight: 700; }
+  @media (max-width: 760px) { .content-grid { grid-template-columns: 1fr; } .content-shot img { max-height: 250px; } }
+
+  /* ================= CUSTOMIZE (tabs + wardrobe) ================= */
+  .tabs { display: flex; gap: 0; overflow-x: auto; scrollbar-width: none; border-bottom: 1px solid var(--outline-variant); }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab { flex: 1 0 auto; min-height: 48px; padding: 0 22px; border: 0; background: transparent; color: var(--on-surface-variant); font: inherit; font-size: 14.5px; font-weight: 700; cursor: pointer; transition: color 0.2s var(--ease); }
+  .tab[aria-selected="true"] { color: var(--primary); }
+  .tab::after { content: ""; position: absolute; left: 50%; bottom: 0; width: 0; height: 3px; border-radius: 3px 3px 0 0; background: var(--primary); transform: translateX(-50%); transition: width 0.35s var(--ease-emph); }
+  .tab[aria-selected="true"]::after { width: min(64px, 70%); }
+  .wardrobe { padding: clamp(18px, 3vw, 32px); }
+  .wardrobe-panel { padding-top: 26px; }
+  .wardrobe-panel + .wardrobe-panel { margin-top: 28px; }
+  .js .tabs-ready .wardrobe-panel + .wardrobe-panel { margin-top: 0; }
+  .wardrobe-panel .k { margin: 0 0 18px; font-size: 13.5px; color: var(--on-surface-variant); }
+  .wardrobe-panel .panel-title { margin-bottom: 4px; }
+  .tabs-ready .wardrobe-panel .panel-title { display: none; }
+  .mural-row { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 20px 14px; }
+  .js .tabs-ready .wardrobe-panel[hidden] { display: none; }
+  .js .tabs-ready .wardrobe-panel:not([hidden]) .mural-cell { animation: rise 0.45s var(--ease-emph) both; }
+  .js .tabs-ready .wardrobe-panel .mural-cell:nth-child(2) { animation-delay: 30ms; }
+  .js .tabs-ready .wardrobe-panel .mural-cell:nth-child(3) { animation-delay: 60ms; }
+  .js .tabs-ready .wardrobe-panel .mural-cell:nth-child(4) { animation-delay: 90ms; }
+  .js .tabs-ready .wardrobe-panel .mural-cell:nth-child(5) { animation-delay: 120ms; }
+  .js .tabs-ready .wardrobe-panel .mural-cell:nth-child(6) { animation-delay: 150ms; }
+  @keyframes rise { from { opacity: 0; transform: translateY(10px) scale(0.97); } to { opacity: 1; transform: none; } }
+  .mural-cell { text-align: center; }
+  .mural-disc { width: 100%; aspect-ratio: 1 / 1; border-radius: 50%; overflow: hidden; background: var(--disc); transition: transform 0.35s var(--ease-emph); }
+  .mural-disc img { width: 100%; height: 100%; object-fit: cover; }
+  .mural-cell:hover .mural-disc { transform: scale(1.04); }
+  .mural-cell .cap { margin-top: 10px; font-size: 12.5px; font-weight: 700; color: var(--on-surface-variant); }
+  @media (max-width: 900px) { .mural-row { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 420px) { .mural-row { gap: 16px 10px; } .tab { padding: 0 16px; font-size: 13.5px; } }
+  .detail-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
+  .detail-card { display: flex; flex-direction: column; padding: 14px 14px 22px; border-radius: var(--shape-xl); background: var(--surface-container); }
+  .detail-card-thumb { height: 180px; margin-bottom: 18px; overflow: hidden; border-radius: var(--shape-lg); background: var(--surface-lowest); }
+  .detail-card-thumb img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+  .detail-card-thumb.round { display: grid; place-items: center; background: var(--disc); }
+  .detail-card-thumb.round img { width: 150px; height: 150px; border-radius: 50%; object-fit: cover; }
+  .detail-card .label, .detail-card h3, .detail-card p { padding: 0 8px; }
+  .detail-card h3 { margin: 8px 0 6px; }
+  .detail-card p { margin: 0; }
+  @media (max-width: 1080px) { .detail-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 600px) { .detail-grid { grid-template-columns: 1fr; } }
+
+  /* ================= COMMUNITY ================= */
+  .community-layout { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(24px, 4vw, 56px); align-items: center; }
+  .community-showcase { position: relative; min-height: 500px; overflow: hidden; }
+  .showcase-tags { position: absolute; top: 20px; left: 20px; right: 20px; z-index: 3; display: flex; justify-content: space-between; gap: 8px; }
+  .showcase-tags span { padding: 6px 12px; border-radius: var(--shape-xs); background: var(--surface-high); background: color-mix(in srgb, var(--surface-high) 86%, transparent); color: var(--on-surface-variant); font-size: 12px; font-weight: 700; backdrop-filter: blur(6px); }
+  .theme-stack { position: absolute; inset: 72px 28px 28px; }
+  .theme-card-preview { position: absolute; width: 56%; aspect-ratio: 0.5; overflow: hidden; border-radius: var(--shape-lg); background: var(--surface-lowest); box-shadow: var(--shadow-3), inset 0 0 0 1px var(--outline-variant); transition: transform 0.5s var(--ease-emph); }
+  .theme-card-preview img { width: 100%; height: 100%; object-fit: cover; }
+  .theme-card-preview::after { content: ""; position: absolute; inset: auto 0 0 0; height: 44%; background: linear-gradient(0deg, rgba(0, 0, 0, 0.78), transparent); pointer-events: none; }
+  .preview-caption { position: absolute; left: 16px; bottom: 16px; z-index: 1; }
+  .preview-caption strong, .preview-caption span { display: block; }
+  .preview-caption strong { color: #f1f4f3; font-size: 15px; }
+  .preview-caption span { color: rgba(241, 244, 243, 0.72); font-size: 11.5px; margin-top: 2px; }
+  .theme-card-preview.first { top: 8px; left: 4%; transform: rotate(-5deg); }
+  .theme-card-preview.second { z-index: 2; bottom: 0; right: 4%; transform: rotate(4deg); }
+  .community-showcase:hover .theme-card-preview.first { transform: rotate(-8deg) translateX(-8px); }
+  .community-showcase:hover .theme-card-preview.second { transform: rotate(6deg) translateX(8px); }
+  @media (max-width: 960px) { .community-layout { grid-template-columns: 1fr; } .community-showcase { min-height: 440px; } }
+  @media (max-width: 460px) { .community-showcase { min-height: 380px; } .theme-stack { inset: 64px 16px 20px; } }
+
+  /* ================= PRIVACY / COMPATIBILITY ================= */
+  .compat-layout { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 12px; align-items: stretch; }
+  .local-first { position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 32px; overflow: hidden; padding: clamp(24px, 3vw, 36px); border-radius: var(--shape-xl); background: var(--primary-container); color: var(--on-primary-container); }
+  .local-first .label { color: var(--on-primary-container); opacity: 0.8; }
+  .local-first h3 { margin: 12px 0 10px; color: var(--on-primary-container); font-size: clamp(22px, 2.2vw, 28px); font-weight: 400; line-height: 1.22; letter-spacing: -0.01em; }
+  .local-first p { margin: 0; color: var(--on-primary-container); opacity: 0.82; font-size: 15px; }
+  .local-first::after { content: ""; position: absolute; width: 280px; height: 280px; top: -140px; right: -120px; border-radius: 50%; box-shadow: 0 0 0 1px color-mix(in srgb, var(--on-primary-container) 18%, transparent), 0 0 0 36px color-mix(in srgb, var(--on-primary-container) 4%, transparent), 0 0 0 72px color-mix(in srgb, var(--on-primary-container) 3%, transparent); pointer-events: none; }
+  .local-link { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 10px; }
+  .local-device { padding: 14px 16px; border-radius: var(--shape-md); background: rgba(0,0,0,0.18); background: color-mix(in srgb, var(--surface) 22%, transparent); }
+  [data-theme="light"] .local-device { background: color-mix(in srgb, #ffffff 55%, transparent); }
+  .local-device span, .local-device strong { display: block; }
+  .local-device span { font-size: 12px; opacity: 0.75; }
+  .local-device strong { margin-top: 18px; font-size: 15px; }
+  .local-wire { position: relative; width: 34px; height: 2px; border-radius: 2px; background: currentColor; opacity: 0.55; }
+  .compat-list { margin: 0; padding: 8px 0; list-style: none; border-radius: var(--shape-xl); background: var(--surface-container); }
+  .compat-row { display: grid; grid-template-columns: 40px minmax(130px, 0.6fr) minmax(0, 1.4fr); gap: 16px; align-items: start; padding: 16px 24px; }
+  .compat-row + .compat-row { border-top: 1px solid var(--outline-variant); }
+  .compat-row .tick { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--secondary-container); color: var(--on-secondary-container); }
+  .compat-row .tick svg.icon { width: 18px; height: 18px; }
+  .compat-row strong { padding-top: 5px; color: var(--on-surface); font-size: 14.5px; }
+  .compat-row span.desc { padding-top: 5px; color: var(--on-surface-variant); font-size: 14px; line-height: 1.55; }
+  .note-strip { display: flex; gap: 14px; margin-top: 12px; padding: 18px 22px; border-radius: var(--shape-lg); background: var(--surface-container); color: var(--on-surface-variant); font-size: 14.5px; }
+  .note-strip > svg.icon { width: 22px; height: 22px; margin-top: 1px; color: var(--primary); }
+  .note-strip strong { color: var(--on-surface); }
+  @media (max-width: 960px) { .compat-layout { grid-template-columns: 1fr; } }
+  @media (max-width: 600px) {
+    .compat-row { grid-template-columns: 32px minmax(0, 1fr); gap: 4px 14px; padding: 16px 18px; }
+    .compat-row span.desc { grid-column: 2; padding-top: 0; }
+  }
+
+  /* ================= INSTALL ================= */
+  .install-hero { position: relative; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); gap: 32px; align-items: center; padding: clamp(28px, 5vw, 56px); border-radius: clamp(28px, 4vw, 40px); background: var(--primary-container); color: var(--on-primary-container); }
+  .install-hero .label { color: var(--on-primary-container); opacity: 0.8; }
+  .install-hero h2 { margin: 14px 0 0; color: var(--on-primary-container); }
+  .install-hero > div > p { margin: 16px 0 0; color: var(--on-primary-container); opacity: 0.85; font-size: 16.5px; max-width: 54ch; }
+  .install-card { display: flex; flex-direction: column; gap: 14px; padding: 24px; border-radius: var(--shape-xl); background: var(--surface); color: var(--on-surface); box-shadow: var(--shadow-1); }
+  .install-card h3 { font-size: 20px; }
+  .install-card p { margin: 0; color: var(--on-surface-variant); font-size: 14.5px; }
+  .install-card .install-requirements { font-size: 12.5px; font-weight: 700; color: var(--on-surface-variant); }
+  .install-card .btn { width: 100%; }
+  .test-note { margin: 0; font-size: 13px; line-height: 1.6; }
+  .install-more { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; margin-top: 12px; }
+  .sideload-options > p { max-width: 70ch; }
+  .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 4px 0 18px; counter-reset: step; }
+  .step { padding: 20px; border-radius: var(--shape-lg); background: var(--surface-high); }
+  .step .num { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--secondary-container); color: var(--on-secondary-container); font-size: 13px; font-weight: 700; counter-increment: step; }
+  .step .num::before { content: counter(step, decimal-leading-zero); }
+  .step h3 { margin: 14px 0 6px; font-size: 16px; }
+  .step p { margin: 0; font-size: 14px; color: var(--on-surface-variant); }
+  .downloads { display: flex; flex-wrap: wrap; gap: 16px 24px; padding: 18px 0 22px; border-top: 1px solid var(--outline-variant); }
+  .dl-group { display: flex; flex-direction: column; gap: 8px; }
+  .dl-group > span { font-size: 12.5px; font-weight: 700; color: var(--on-surface-variant); }
+  .install-help { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; font-size: 14px; color: var(--on-surface-variant); }
+  @media (max-width: 860px) { .install-hero { grid-template-columns: 1fr; } }
+  @media (max-width: 760px) { .steps { grid-template-columns: 1fr; } .dl-group, .dl-group .btn { width: 100%; } }
+
+  /* ================= NAME ================= */
+  .story { overflow: hidden; text-align: center; }
+  .story-inner { position: relative; z-index: 1; max-width: 640px; margin: 0 auto; }
+  .story h2 { margin: 14px 0 24px; font-weight: 400; font-size: clamp(40px, 6vw, 72px); line-height: 1.02; letter-spacing: -0.03em; }
+  .story p { margin: 0; font-size: clamp(17px, 1.8vw, 19px); line-height: 1.75; color: var(--on-surface-variant); }
+  .story p strong { color: var(--on-surface); }
+
+  /* ================= FOOTER ================= */
+  footer { padding: 0 0 calc(40px + env(safe-area-inset-bottom)); }
+  .footer-card { padding: clamp(24px, 4vw, 40px); border-radius: var(--shape-xl); background: var(--surface-low); }
+  .footer-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px 32px; padding-bottom: 24px; margin-bottom: 20px; border-bottom: 1px solid var(--outline-variant); }
+  .footer-links { display: flex; flex-wrap: wrap; gap: 4px; }
+  .chip-link { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 14px; border-radius: var(--shape-full); color: var(--on-surface-variant); font-size: 14px; font-weight: 700; text-decoration: none; }
+  .chip-link svg.icon { width: 14px; height: 14px; opacity: 0.7; }
+  .footer-meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; font-size: 13px; color: var(--on-surface-variant); }
+
+  /* ================= FAB & LIGHTBOX ================= */
+  .to-top { position: fixed; right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom)); z-index: 25; display: grid; place-items: center; width: 56px; height: 56px; border: 0; border-radius: var(--shape-md); background: var(--primary-container); color: var(--on-primary-container); box-shadow: var(--shadow-3); cursor: pointer; opacity: 0; transform: scale(0.6); pointer-events: none; transition: opacity 0.25s var(--ease), transform 0.35s var(--ease-emph); }
+  .to-top.is-shown { opacity: 1; transform: none; pointer-events: auto; }
+  .to-top svg.icon { width: 24px; height: 24px; transform: rotate(90deg); }
+  .zoom-surface { cursor: zoom-in; }
+  .zoom-surface:focus-visible { outline: 2px solid var(--primary); outline-offset: 4px; border-radius: var(--shape-md); }
+  .image-lightbox { width: min(980px, calc(100vw - 32px)); max-width: none; max-height: calc(100vh - 32px); margin: auto; padding: 0; overflow: hidden; border: 0; border-radius: var(--shape-xl); background: var(--surface-high); color: var(--on-surface); box-shadow: var(--shadow-3); }
+  .image-lightbox[open] { animation: dialog-in 0.35s var(--ease-emph); }
+  @keyframes dialog-in { from { opacity: 0; transform: scale(0.94); } to { opacity: 1; transform: none; } }
+  .image-lightbox::backdrop { background: var(--scrim); backdrop-filter: blur(6px); }
+  .lightbox-shell { position: relative; display: grid; max-height: calc(100vh - 32px); }
+  .lightbox-shell img { max-width: 100%; max-height: calc(100vh - 104px); object-fit: contain; margin: auto; background: #090b0b; }
+  .lightbox-caption { margin: 0; padding: 16px 64px 18px 22px; color: var(--on-surface-variant); font-size: 14px; }
+  .lightbox-close { position: absolute; top: 12px; right: 12px; z-index: 2; background: var(--surface-high); background: color-mix(in srgb, var(--surface-high) 80%, transparent); color: var(--on-surface); backdrop-filter: blur(8px); }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- Inline icon sprite (Material Symbols, from icons/) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-send-mobile" viewBox="0 0 24 24"><path d="M18,8l4,4l-4,4l-1.41-1.41L18.17,13H13v-2h5.17l-1.59-1.59L18,8z M7,1.01L17,1c1.1,0,2,0.9,2,2v4h-2V6H7v12h10v-1h2v4 c0,1.1-0.9,2-2,2H7c-1.1,0-2-0.9-2-2V3C5,1.9,5.9,1.01,7,1.01z M7,21h10v-1H7V21z M7,4h10V3H7V4z"/></symbol>
+    <symbol id="i-watch-down" viewBox="0 -960 960 960"><path d="M480-340 340-480l56-56 44 42v-126h80v126l44-42 56 56-140 140Zm-60-460h120-120Zm0 640h120-120Zm-60 80-54-182q-48-38-77-95t-29-123q0-66 29-123t77-95l54-182h240l54 182q48 38 77 95t29 123q0 66-29 123t-77 95L600-80H360Zm261.5-258.5Q680-397 680-480t-58.5-141.5Q563-680 480-680t-141.5 58.5Q280-563 280-480t58.5 141.5Q397-280 480-280t141.5-58.5ZM404-750q20-5 38.5-8t37.5-3q19 0 37.5 3t38.5 8l-16-50H420l-16 50Zm16 590h120l16-50q-20 5-38.5 7.5T480-200q-19 0-37.5-2.5T404-210l16 50Z"/></symbol>
+    <symbol id="i-open-new" viewBox="0 0 24 24"><path d="M19 19H5V5h7V3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z"/></symbol>
+    <symbol id="i-album" viewBox="0 -960 960 960"><path d="M480-300q75 0 127.5-52.5T660-480q0-75-52.5-127.5T480-660q-75 0-127.5 52.5T300-480q0 75 52.5 127.5T480-300Zm-28.5-151.5Q440-463 440-480t11.5-28.5Q463-520 480-520t28.5 11.5Q520-497 520-480t-11.5 28.5Q497-440 480-440t-28.5-11.5ZM480-80q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Zm0-80q134 0 227-93t93-227q0-134-93-227t-227-93q-134 0-227 93t-93 227q0 134 93 227t227 93Zm0-320Z"/></symbol>
+    <symbol id="i-watch-vibration" viewBox="0 -960 960 960"><path d="M99-260q-28-49-43.5-104.5T40-480q0-60 15.5-115.5T99-700l69 40q-23 40-35.5 85.5T120-480q0 49 12.5 94.5T168-300l-69 40Zm762 0-69-40q23-40 35.5-85.5T840-480q0-49-12.5-94.5T792-660l69-40q28 49 43.5 104.5T920-480q0 60-15.5 115.5T861-260ZM420-800h120-120Zm0 640h120-120Zm-60 80-54-182q-48-38-77-95t-29-123q0-66 29-123t77-95l54-182h240l54 182q48 38 77 95t29 123q0 66-29 123t-77 95L600-80H360Zm261.5-258.5Q680-397 680-480t-58.5-141.5Q563-680 480-680t-141.5 58.5Q280-563 280-480t58.5 141.5Q397-280 480-280t141.5-58.5ZM404-750q20-5 38.5-8t37.5-3q19 0 37.5 3t38.5 8l-16-50H420l-16 50Zm16 590h120l16-50q-20 5-38.5 7.5T480-200q-19 0-37.5-2.5T404-210l16 50Z"/></symbol>
+    <symbol id="i-bolt" viewBox="0 -960 960 960"><path d="m422-232 207-248H469l29-227-185 267h139l-30 208ZM320-80l40-280H160l360-520h80l-40 320h240L400-80h-80Zm151-390Z"/></symbol>
+    <symbol id="i-queue-music" viewBox="0 -960 960 960"><path d="M640-160q-50 0-85-35t-35-85q0-50 35-85t85-35q11 0 21 1.5t19 6.5v-328h200v80H760v360q0 50-35 85t-85 35ZM120-320v-80h320v80H120Zm0-160v-80h480v80H120Zm0-160v-80h480v80H120Z"/></symbol>
+    <symbol id="i-watch-screentime" viewBox="0 -960 960 960"><path d="M360-400v-160h60v160h-60Zm90 0v-120h60v120h-60Zm90 0v-80h60v80h-60ZM420-800h120-120Zm0 640h120-120Zm-60 80-54-182q-48-38-77-95t-29-123q0-66 29-123t77-95l54-182h240l54 182q48 38 77 95t29 123q0 66-29 123t-77 95L600-80H360Zm261.5-258.5Q680-397 680-480t-58.5-141.5Q563-680 480-680t-141.5 58.5Q280-563 280-480t58.5 141.5Q397-280 480-280t141.5-58.5ZM404-750q20-5 38.5-8t37.5-3q19 0 37.5 3t38.5 8l-16-50H420l-16 50Zm16 590h120l16-50q-20 5-38.5 7.5T480-200q-19 0-37.5-2.5T404-210l16 50Z"/></symbol>
+    <symbol id="i-playlist-play" viewBox="0 -960 960 960"><path d="M120-320v-80h320v80H120Zm0-160v-80h480v80H120Zm0-160v-80h480v80H120Zm520 520v-320l240 160-240 160Z"/></symbol>
+    <symbol id="i-headphones" viewBox="0 -960 960 960"><path d="M360-120H200q-33 0-56.5-23.5T120-200v-280q0-75 28.5-140.5t77-114q48.5-48.5 114-77T480-840q75 0 140.5 28.5t114 77q48.5 48.5 77 114T840-480v280q0 33-23.5 56.5T760-120H600v-320h160v-40q0-117-81.5-198.5T480-760q-117 0-198.5 81.5T200-480v40h160v320Zm-80-240h-80v160h80v-160Zm400 0v160h80v-160h-80Zm-400 0h-80 80Zm400 0h80-80Z"/></symbol>
+    <symbol id="i-category" viewBox="0 0 24 24"><path d="M12 2l-5.5 9h11L12 2zm0 3.84L13.93 9h-3.87L12 5.84zM17.5 13c-2.49 0-4.5 2.01-4.5 4.5s2.01 4.5 4.5 4.5 4.5-2.01 4.5-4.5-2.01-4.5-4.5-4.5zm0 7c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5zM3 21.5h8v-8H3v8zm2-6h4v4H5v-4z"/></symbol>
+    <symbol id="i-arrow-outward" viewBox="0 -960 960 960"><path d="m256-240-56-56 384-384H240v-80h480v480h-80v-344L256-240Z"/></symbol>
+    <symbol id="i-arrow-back" viewBox="0 -960 960 960"><path d="m313-440 224 224-57 56-320-320 320-320 57 56-224 224h487v80H313Z"/></symbol>
+    <symbol id="i-arrow-forward" viewBox="0 -960 960 960"><path d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"/></symbol>
+    <symbol id="i-google-play" viewBox="0 0 24 24"><path fill-rule="evenodd" clip-rule="evenodd" d="M2 3.65629C2 2.15127 3.59967 1.18549 4.93149 1.88645L20.7844 10.2301C22.2091 10.9799 22.2091 13.0199 20.7844 13.7698L4.9315 22.1134C3.59968 22.8144 2 21.8486 2 20.3436V3.65629ZM19.8529 11.9999L16.2682 10.1132L14.2243 11.9999L16.2682 13.8866L19.8529 11.9999ZM14.3903 14.875L12.75 13.3608L6.75782 18.8921L14.3903 14.875ZM12.75 10.639L14.3903 9.12488L6.75782 5.10777L12.75 10.639ZM4 5.28391L11.2757 11.9999L4 18.7159V5.28391Z"/></symbol>
+    <symbol id="i-menu" viewBox="0 -960 960 960"><path d="M120-240v-80h720v80H120Zm0-200v-80h720v80H120Zm0-200v-80h720v80H120Z"/></symbol>
+    <symbol id="i-close" viewBox="0 -960 960 960"><path d="m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z"/></symbol>
+    <symbol id="i-dark-mode" viewBox="0 -960 960 960"><path d="M480-120q-150 0-255-105T120-480q0-150 105-255t255-105q14 0 27.5 1t26.5 3q-41 29-65.5 75.5T444-660q0 90 63 153t153 63q55 0 101-24.5t75-65.5q2 13 3 26.5t1 27.5q0 150-105 255T480-120Zm0-80q88 0 158-48.5T740-375q-20 5-40 8t-40 3q-123 0-209.5-86.5T364-660q0-20 3-40t8-40q-78 32-126.5 102T200-480q0 116 82 198t198 82Zm-10-270Z"/></symbol>
+    <symbol id="i-light-mode" viewBox="0 -960 960 960"><path d="M565-395q35-35 35-85t-35-85q-35-35-85-35t-85 35q-35 35-35 85t35 85q35 35 85 35t85-35Zm-226.5 56.5Q280-397 280-480t58.5-141.5Q397-680 480-680t141.5 58.5Q680-563 680-480t-58.5 141.5Q563-280 480-280t-141.5-58.5ZM200-440H40v-80h160v80Zm720 0H760v-80h160v80ZM440-760v-160h80v160h-80Zm0 720v-160h80v160h-80ZM256-650l-101-97 57-59 96 100-52 56Zm492 496-97-101 53-55 101 97-57 59Zm-98-550 97-101 59 57-100 96-56-52ZM154-212l101-97 55 53-97 101-59-57Zm326-268Z"/></symbol>
+    <symbol id="i-check" viewBox="0 -960 960 960"><path d="M382-240 154-468l57-57 171 171 367-367 57 57-424 424Z"/></symbol>
+    <symbol id="i-shield" viewBox="0 -960 960 960"><path d="m438-338 226-226-57-57-169 169-84-84-57 57 141 141Zm42 258q-139-35-229.5-159.5T160-516v-244l320-120 320 120v244q0 152-90.5 276.5T480-80Zm0-84q104-33 172-132t68-220v-189l-240-90-240 90v189q0 121 68 220t172 132Zm0-316Z"/></symbol>
+    <symbol id="i-palette" viewBox="0 -960 960 960"><path d="M480-80q-82 0-155-31.5t-127.5-86Q143-252 111.5-325T80-480q0-83 32.5-156t88-127Q256-817 330-848.5T488-880q80 0 151 27.5t124.5 76q53.5 48.5 85 115T880-518q0 115-70 176.5T640-280h-74q-9 0-12.5 5t-3.5 11q0 12 15 34.5t15 51.5q0 50-27.5 74T480-80Zm0-400Zm-220 40q26 0 43-17t17-43q0-26-17-43t-43-17q-26 0-43 17t-17 43q0 26 17 43t43 17Zm120-160q26 0 43-17t17-43q0-26-17-43t-43-17q-26 0-43 17t-17 43q0 26 17 43t43 17Zm200 0q26 0 43-17t17-43q0-26-17-43t-43-17q-26 0-43 17t-17 43q0 26 17 43t43 17Zm120 160q26 0 43-17t17-43q0-26-17-43t-43-17q-26 0-43 17t-17 43q0 26 17 43t43 17ZM480-160q9 0 14.5-5t5.5-13q0-14-15-33t-15-57q0-42 29-67t71-25h70q66 0 113-38.5T800-518q0-121-92.5-201.5T488-800q-136 0-232 93t-96 227q0 133 93.5 226.5T480-160Z"/></symbol>
+    <symbol id="i-photo" viewBox="0 -960 960 960"><path d="M200-120q-33 0-56.5-23.5T120-200v-560q0-33 23.5-56.5T200-840h560q33 0 56.5 23.5T840-760v560q0 33-23.5 56.5T760-120H200Zm0-80h560v-560H200v560Zm40-80h480L570-480 450-320l-90-120-120 160Zm-40 80v-560 560Z"/></symbol>
+    <symbol id="i-history" viewBox="0 -960 960 960"><path d="M480-120q-138 0-240.5-91.5T122-440h82q14 104 92.5 172T480-200q117 0 198.5-81.5T760-480q0-117-81.5-198.5T480-760q-69 0-129 32t-101 88h110v80H120v-240h80v94q51-64 124.5-99T480-840q75 0 140.5 28.5t114 77q48.5 48.5 77 114T840-480q0 75-28.5 140.5t-77 114q-48.5 48.5-114 77T480-120Zm112-192L440-464v-216h80v184l128 128-56 56Z"/></symbol>
+    <symbol id="i-code" viewBox="0 -960 960 960"><path d="M320-240 80-480l240-240 57 57-184 184 183 183-56 56Zm320 0-57-57 184-184-183-183 56-56 240 240-240 240Z"/></symbol>
+    <symbol id="i-info" viewBox="0 -960 960 960"><path d="M440-280h80v-240h-80v240Zm68.5-331.5Q520-623 520-640t-11.5-28.5Q497-680 480-680t-28.5 11.5Q440-657 440-640t11.5 28.5Q463-600 480-600t28.5-11.5ZM480-80q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Zm0-80q134 0 227-93t93-227q0-134-93-227t-227-93q-134 0-227 93t-93 227q0 134 93 227t227 93Zm0-320Z"/></symbol>
+  </defs>
+</svg>
+
+<header class="app-bar">
+  <div class="wrap">
+    <a class="brand" href="#top"><img decoding="async" src="../images/app-icon-512.png" alt="" width="28" height="28">Svartifoss</a>
+    <nav class="nav-links" id="site-menu" aria-label="Main navigation" data-i18n-aria-label="Main navigation">
+      <a class="nav-link" href="#faces">Faces</a>
+      <a class="nav-link" href="#features">Features</a>
+      <a class="nav-link" href="#customize">Customize</a>
+      <a class="nav-link" href="#gallery">Gallery</a>
+      <a class="nav-link" href="#compatibility">Compatibility</a>
+      <a class="nav-link" href="../changelog.html">Changelog</a>
+    </nav>
+    <div class="bar-actions">
+      <button class="icon-btn theme-btn" type="button" aria-label="Switch theme" data-i18n-aria-label="Switch theme" data-theme-toggle>
+        <svg class="icon when-dark" aria-hidden="true"><use href="#i-light-mode"/></svg>
+        <svg class="icon when-light" aria-hidden="true"><use href="#i-dark-mode"/></svg>
+      </button>
+      <label class="language-picker">
+        <span class="sr-only">Language</span>
+        <select id="language-select" aria-label="Language">
+          <option value="en" lang="en">EN</option>
+          <option value="pt-BR" lang="pt-BR">PT-BR</option>
+          <option value="es" lang="es">ES</option>
+          <option value="is" lang="is">IS</option>
+        </select>
+      </label>
+      <a class="btn btn-filled bar-download" href="#install" data-i18n="Download">Download</a>
+      <button class="icon-btn menu-btn" type="button" aria-controls="drawer" aria-expanded="false" aria-label="Open menu" data-i18n-aria-label="Open menu"><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg></button>
+    </div>
+  </div>
+  <div class="scroll-progress" aria-hidden="true"></div>
+</header>
+
+<dialog class="drawer" id="drawer" aria-label="Menu" data-i18n-aria-label="Menu">
+  <div class="drawer-shell">
+    <div class="drawer-head">
+      <a class="brand" href="#top" data-drawer-link><img decoding="async" src="../images/app-icon-512.png" alt="" width="28" height="28">Svartifoss</a>
+      <button class="icon-btn drawer-close" type="button" aria-label="Close menu" data-i18n-aria-label="Close menu"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+    </div>
+    <nav class="drawer-nav" aria-label="Main navigation" data-i18n-aria-label="Main navigation">
+      <a class="drawer-link" href="#faces" data-drawer-link><svg class="icon" aria-hidden="true"><use href="#i-album"/></svg><span>Faces</span></a>
+      <a class="drawer-link" href="#features" data-drawer-link><svg class="icon" aria-hidden="true"><use href="#i-category"/></svg><span>Features</span></a>
+      <a class="drawer-link" href="#customize" data-drawer-link><svg class="icon" aria-hidden="true"><use href="#i-palette"/></svg><span>Customize</span></a>
+      <a class="drawer-link" href="#gallery" data-drawer-link><svg class="icon" aria-hidden="true"><use href="#i-photo"/></svg><span>Gallery</span></a>
+      <a class="drawer-link" href="#compatibility" data-drawer-link><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg><span>Compatibility</span></a>
+      <div class="drawer-divider" role="presentation"></div>
+      <a class="drawer-link" href="../changelog.html"><svg class="icon" aria-hidden="true"><use href="#i-history"/></svg><span>Changelog</span></a>
+      <a class="drawer-link" href="https://github.com/gabrielluizone/Svartifoss"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg><span>GitHub</span></a>
+    </nav>
+    <div class="drawer-divider" role="presentation"></div>
+    <div class="drawer-settings">
+      <label class="language-picker">
+        <span class="sr-only">Language</span>
+        <select id="drawer-language-select" aria-label="Language">
+          <option value="en" lang="en">EN</option>
+          <option value="pt-BR" lang="pt-BR">PT-BR</option>
+          <option value="es" lang="es">ES</option>
+          <option value="is" lang="is">IS</option>
+        </select>
+      </label>
+      <button class="icon-btn outlined theme-btn" type="button" aria-label="Switch theme" data-i18n-aria-label="Switch theme" data-theme-toggle>
+        <svg class="icon when-dark" aria-hidden="true"><use href="#i-light-mode"/></svg>
+        <svg class="icon when-light" aria-hidden="true"><use href="#i-dark-mode"/></svg>
+      </button>
+    </div>
+    <div class="drawer-foot">
+      <a class="btn btn-filled" data-i18n-html="download.play" href="https://play.google.com/store/apps/details?id=com.svartifoss.snfell"><svg class="icon" aria-hidden="true"><use href="#i-google-play"/></svg> Get it on Google Play</a>
+    </div>
+  </div>
+</dialog>
+
+<main id="main" tabindex="-1">
+
+<!-- ================= HERO ================= -->
+<section class="hero" id="top">
+  <div class="columns-bg" aria-hidden="true">
+    <span style="left:6%; animation-delay:0s;"></span>
+    <span style="left:18%; animation-delay:1.2s;"></span>
+    <span style="left:31%; animation-delay:.4s;"></span>
+    <span style="left:69%; animation-delay:2s;"></span>
+    <span style="left:82%; animation-delay:.8s;"></span>
+    <span style="left:94%; animation-delay:1.6s;"></span>
+  </div>
+  <div class="wrap">
+    <div class="hero-copy">
+      <div class="assist-chip" data-i18n-html="hero.badge"><span class="dot" aria-hidden="true">●</span> Open source · Made for Wear OS</div>
+      <h1 class="display" data-i18n-html="hero.title">Svartifoss</h1>
+      <p class="hero-tagline">Media controls for Wear OS, made yours.</p>
+      <p class="hero-sub body-l">Control music, follow lyrics and make every gesture your own. Svartifoss connects the player on your phone to a watch that feels like you.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-filled btn-lg" href="https://play.google.com/store/apps/details?id=com.svartifoss.snfell" data-i18n-html="download.play"><svg class="icon" aria-hidden="true"><use href="#i-google-play"/></svg> Get it on Google Play</a>
+        <a class="btn btn-tonal btn-lg" href="#faces">Explore the layouts</a>
+      </div>
+      <p class="hero-requirements"><span data-i18n="Android phone + Wear OS watch">Android phone + Wear OS watch</span><span class="sep" aria-hidden="true">·</span><a href="#install" data-i18n="Installation options">Installation options</a></p>
+      <div class="stats">
+        <div class="stat"><a class="num stat-link" data-stat="version" data-i18n-dynamic href="https://github.com/gabrielluizone/Svartifoss/releases/latest">See releases</a><div class="stat-label">Latest version</div></div>
+        <div class="stat"><div class="num" data-stat="downloads" data-i18n-dynamic>–</div><div class="stat-label" data-i18n="GitHub downloads">GitHub downloads</div></div>
+        <div class="stat"><div class="num">17</div><div class="stat-label">Player layouts</div></div>
+      </div>
+    </div>
+    <div class="hero-art">
+      <div class="halo" aria-hidden="true"></div>
+      <div class="orbit" aria-hidden="true"></div>
+      <div class="orbit two" aria-hidden="true"></div>
+      <img width="811" height="744" src="../images/watch-hero.png" fetchpriority="high" decoding="async" alt="Svartifoss now-playing screen on a Wear OS watch">
+    </div>
+  </div>
+</section>
+
+<!-- ================= HOW IT WORKS ================= -->
+<section id="sync" class="tint rounded-band">
+  <div class="wrap sync-layout">
+    <div class="section-head reveal">
+      <div class="label">How it works</div>
+      <h2 class="headline" data-i18n-html="sync.title">Set it up on your phone.<br>It's on your watch instantly.</h2>
+      <p class="body-l">Choose your controls and style on the phone. Your paired watch updates automatically, with no Svartifoss account needed.</p>
+      <details class="disclosure"><summary>Connection &amp; privacy details</summary><p>Every button, gesture, and screen is yours to assign from the phone app. The watch mirrors it over the local Wearable Data Layer — no account or Svartifoss server. Beyond your two devices, the app talks to GitHub for the optional update check and only when you explicitly open the Community themes gallery, to Firebase for diagnostics and occasional developer announcement notifications, and — only if you opt in — to the streaming service itself to fetch a saved shortcut's cover art. Crashlytics reports, announcement notifications, and shortcut artwork can all be switched off under Data &amp; support → Privacy or Apps.</p></details>
+    </div>
+    <div class="card sync-stage reveal">
+      <div class="sync-pair">
+        <div class="sync-frame">
+          <div class="slideshow phone" data-slideshow="phone" role="img" aria-label="Configuring Svartifoss on the phone app">
+            <img loading="lazy" decoding="async" width="1080" height="2160" class="is-active" src="../images/phone-albumart-style.jpg" alt="">
+            <img loading="lazy" decoding="async" width="1080" height="2160" src="../images/phone-color-treatment2.jpg" alt="">
+            <img loading="lazy" decoding="async" width="1080" height="2160" src="../images/phone-queue-style2.jpg" alt="">
+            <img loading="lazy" decoding="async" width="1080" height="2160" src="../images/phone-volume-style2.jpg" alt="">
+            <img loading="lazy" decoding="async" width="1080" height="2160" src="../images/phone-panel-style.jpg" alt="">
+            <img loading="lazy" decoding="async" width="1080" height="2160" src="../images/phone-typeface-picker.jpg" alt="">
+          </div>
+          <div class="cap">Assign on the phone</div>
+        </div>
+        <div class="sync-arrow" aria-hidden="true"><svg class="icon"><use href="#i-arrow-forward"/></svg></div>
+        <div class="sync-frame">
+          <div class="slideshow watch" data-slideshow="watch" role="img" aria-label="The configured now-playing screen live on the watch, cycling through faces">
+            <img loading="lazy" decoding="async" width="329" height="329" class="is-active" src="../images/watch-sync-live.jpg" alt="">
+            <img loading="lazy" decoding="async" width="329" height="329" src="../images/face-frame-keane.png" alt="">
+            <img loading="lazy" decoding="async" width="329" height="329" src="../images/face-expressive-muse.png" alt="">
+            <img loading="lazy" decoding="async" width="329" height="329" src="../images/face-artist-deer.png" alt="">
+            <img loading="lazy" decoding="async" width="329" height="329" src="../images/face-carousel-brandi.png" alt="">
+            <img loading="lazy" decoding="async" width="329" height="329" src="../images/face-metadata-betrayal.png" alt="">
+          </div>
+          <div class="cap">Live on the watch</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FACES (layouts + try-it tool) ================= -->
+<section id="faces">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="label">Faces</div>
+      <h2 class="headline">Seventeen layouts. One player.</h2>
+      <p class="body-l">These are in-app now-playing layouts, not separate Wear OS watch-face packages. Immersive, Poster, Studio, Expressive, Classic and more rebuild their palette, gradients and progress from the cover that's playing. Pick one per playback state and preview it live from the phone.</p>
+    </div>
+
+    <div class="card compare-tool reveal" id="compare">
+      <div class="compare-top">
+        <div>
+          <h3 class="title-l">Pick a face. See it on four real tracks.</h3>
+          <p class="body-m">Choose one of 15 sample layouts to see how it adapts to four album covers. These are real captures from a watch.</p>
+        </div>
+      </div>
+      <div class="compare-faces" role="group" aria-label="Choose a now-playing face" data-i18n-aria-label="Choose a now-playing face">
+        <button class="compare-face-swatch is-active" type="button" data-face="classic" aria-pressed="true"><span class="thumb"><img decoding="async" width="329" height="329" src="../images/compare-classic-escapism.png" alt="" loading="lazy"></span><span>Classic</span></button>
+        <button class="compare-face-swatch" type="button" data-face="expressive" aria-pressed="false"><span class="thumb"><img decoding="async" width="329" height="329" src="../images/compare-expressive-escapism.png" alt="" loading="lazy"></span><span>Expressive</span></button>
+        <button class="compare-face-swatch" type="button" data-face="poster" aria-pressed="false"><span class="thumb"><img decoding="async" width="329" height="329" src="../images/compare-poster-escapism.png" alt="" loading="lazy"></span><span>Poster</span></button>
+        <button class="compare-face-swatch" type="button" data-face="studio" aria-pressed="false"><span class="thumb"><img decoding="async" width="329" height="329" src="../images/compare-studio-escapism.png" alt="" loading="lazy"></span><span>Studio</span></button>
+        <button class="compare-face-swatch" type="button" data-face="material" aria-pressed="false"><span class="thumb"><img decoding="async" width="329" height="329" src="../images/compare-material-escapism.png" alt="" loading="lazy"></span><span>Material</span></button>
+        <button class="compare-face-swatch" type="button" data-face="immersive" aria-pressed="false"><span class="thumb"><img decoding="async" width="329" height="329" src="../images/compare-immersive-escapism.png" alt="" loading="lazy"></span><span>Immersive</span></button>
+        <button class="compare-face-swatch" type="button" data-face="carousel" aria-pressed="false"><span class="thumb"><img decoding="async" width="329" height="329" src="../images/compare-carousel-escapism.png" alt="" loading="lazy"></span><span>Carousel</span></button>
+        <button class="compare-face-swatch" type="button" data-face="chat" aria-pressed="false"><span class="thumb"><img decoding="async" width="329" height="329" src="../images/compare-chat-escapism.png" alt="" loading="lazy"></span><span>Chat</span></button>
+        <button class="compare-face-swatch" type="button" data-face="split" aria-pressed="false"><span class="thumb"><img decoding="async" width="329" height="329" src="../images/compare-split-escapism.png" alt="" loading="lazy"></span><span>Split</span></button>
+        <button class="compare-face-swatch" type="button" data-face="note" aria-pressed="false"><span class="thumb"><img decoding="async" width="329" height="329" src="../images/compare-note-escapism.png" alt="" loading="lazy"></span><span>Note</span></button>
+        <button class="compare-face-swatch" type="button" data-face="verse" aria-pressed="false"><span class="thumb"><img decoding="async" width="329" height="329" src="../images/compare-verse-escapism.png" alt="" loading="lazy"></span><span>Verse</span></button>
+        <button class="compare-face-swatch" type="button" data-face="metadata" aria-pressed="false"><span class="thumb"><img decoding="async" width="329" height="329" src="../images/compare-metadata-escapism.png" alt="" loading="lazy"></span><span>Metadata</span></button>
+        <button class="compare-face-swatch" type="button" data-face="artist" aria-pressed="false"><span class="thumb"><img decoding="async" width="329" height="329" src="../images/compare-artist-escapism.png" alt="" loading="lazy"></span><span>Artist</span></button>
+        <button class="compare-face-swatch" type="button" data-face="ribbon" aria-pressed="false"><span class="thumb"><img decoding="async" width="329" height="329" src="../images/compare-ribbon-escapism.png" alt="" loading="lazy"></span><span>Ribbon</span></button>
+        <button class="compare-face-swatch" type="button" data-face="frame" aria-pressed="false"><span class="thumb"><img decoding="async" width="329" height="329" src="../images/compare-frame-escapism.png" alt="" loading="lazy"></span><span>Frame</span></button>
+      </div>
+      <p class="compare-status" id="compare-status" role="status" data-i18n-dynamic></p>
+      <div class="compare-tracks">
+        <figure class="compare-track" data-track="escapism">
+          <div class="compare-disc"><img decoding="async" width="329" height="329" src="../images/compare-classic-escapism.png" alt="Classic face, escapism by far.north" loading="lazy"></div>
+          <figcaption><span class="dot dot-blue" aria-hidden="true"></span><strong>escapism</strong><span>far.north</span></figcaption>
+        </figure>
+        <figure class="compare-track" data-track="breaks">
+          <div class="compare-disc"><img decoding="async" width="329" height="329" src="../images/compare-classic-breaks.png" alt="Classic face, Before It Breaks by Brandi Carlile" loading="lazy"></div>
+          <figcaption><span class="dot dot-red" aria-hidden="true"></span><strong>Before It Breaks</strong><span>Brandi Carlile</span></figcaption>
+        </figure>
+        <figure class="compare-track" data-track="sirens">
+          <div class="compare-disc"><img decoding="async" width="329" height="329" src="../images/compare-classic-sirens.png" alt="Classic face, Talking to Sirens by Thirteen Senses" loading="lazy"></div>
+          <figcaption><span class="dot dot-yellow" aria-hidden="true"></span><strong>Talking to Sirens</strong><span>Thirteen Senses</span></figcaption>
+        </figure>
+        <figure class="compare-track" data-track="comatose">
+          <div class="compare-disc"><img decoding="async" width="329" height="329" src="../images/compare-classic-comatose.png" alt="Classic face, Comatose by Skillet" loading="lazy"></div>
+          <figcaption><span class="dot dot-green" aria-hidden="true"></span><strong>Comatose</strong><span>Skillet</span></figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <div class="sub-head">
+      <div>
+        <h3 class="title-l">All layouts</h3>
+        <p class="body-m">Swipe or use the arrows to browse. Select an image to enlarge.</p>
+      </div>
+      <div class="filmstrip-controls" data-strip="faces-strip">
+        <button class="film-nav prev" type="button" aria-label="Previous images" data-i18n-aria-label="Previous images"><svg class="icon" aria-hidden="true"><use href="#i-arrow-back"/></svg></button>
+        <button class="film-nav next" type="button" aria-label="Next images" data-i18n-aria-label="Next images"><svg class="icon" aria-hidden="true"><use href="#i-arrow-forward"/></svg></button>
+      </div>
+    </div>
+    <div class="filmstrip-wrap">
+      <div class="filmstrip" id="faces-strip">
+        <div class="face-tile"><div class="disc"><img decoding="async" width="384" height="384" src="../images/face-kitkat.png" alt="KitKat layout with a blue progress bar" loading="lazy"></div><div class="style">KitKat</div><div class="track">Golden Hour</div></div>
+        <div class="face-tile"><div class="disc"><img decoding="async" width="329" height="329" src="../images/gallery-watch-poster-coffee.png" alt="Poster face, Before It Breaks by Brandi Carlile" loading="lazy"></div><div class="style">Poster</div><div class="track">Before It Breaks</div></div>
+        <div class="face-tile"><div class="disc"><img decoding="async" width="329" height="329" src="../images/face-expressive-muse.png" alt="Expressive face, Hysteria by Muse" loading="lazy"></div><div class="style">Expressive</div><div class="track">Hysteria</div></div>
+        <div class="face-tile"><div class="disc"><img decoding="async" width="329" height="329" src="../images/face-artist-deer.png" alt="Artist face, October by Adri&#225;n Berenguer" loading="lazy"></div><div class="style">Artist</div><div class="track">October</div></div>
+        <div class="face-tile"><div class="disc"><img decoding="async" width="329" height="329" src="../images/face-carousel-brandi.png" alt="Carousel face, The Story by Brandi Carlile" loading="lazy"></div><div class="style">Carousel</div><div class="track">The Story</div></div>
+        <div class="face-tile"><div class="disc"><img decoding="async" width="329" height="329" src="../images/face-metadata-betrayal.png" alt="Metadata face, betrayal by &#216;neheart" loading="lazy"></div><div class="style">Metadata</div><div class="track">betrayal</div></div>
+        <div class="face-tile"><div class="disc"><img decoding="async" width="329" height="329" src="../images/face-split-cranberries.png" alt="Split face, When You're Gone by The Cranberries" loading="lazy"></div><div class="style">Split</div><div class="track">When You're Gone</div></div>
+        <div class="face-tile"><div class="disc"><img decoding="async" width="329" height="329" src="../images/face-immersive-dave.png" alt="Immersive face, Let Me Love You by DAVE" loading="lazy"></div><div class="style">Immersive</div><div class="track">Let Me Love You</div></div>
+        <div class="face-tile"><div class="disc"><img decoding="async" width="329" height="329" src="../images/face-frame-keane.png" alt="Frame face, Dirt by Keane" loading="lazy"></div><div class="style">Frame</div><div class="track">Dirt</div></div>
+        <div class="face-tile"><div class="disc"><img decoding="async" width="329" height="329" src="../images/face-classic-decode.jpg" alt="Classic face, Decode by Paramore" loading="lazy"></div><div class="style">Classic</div><div class="track">Decode</div></div>
+        <div class="face-tile"><div class="disc"><img decoding="async" width="329" height="329" src="../images/face-verse-muse.png" alt="Verse face, Eternally Missed by Muse" loading="lazy"></div><div class="style">Verse</div><div class="track">Eternally Missed</div></div>
+        <div class="face-tile"><div class="disc"><img decoding="async" width="329" height="329" src="../images/compare-studio-escapism.png" alt="Studio face, escapism by far.north" loading="lazy"></div><div class="style">Studio</div><div class="track">escapism</div></div>
+        <div class="face-tile"><div class="disc"><img decoding="async" width="329" height="329" src="../images/compare-material-comatose.png" alt="Material face, Comatose by Skillet" loading="lazy"></div><div class="style">Material</div><div class="track">Comatose</div></div>
+        <div class="face-tile"><div class="disc"><img decoding="async" width="329" height="329" src="../images/compare-chat-breaks.png" alt="Chat face, Before It Breaks by Brandi Carlile" loading="lazy"></div><div class="style">Chat</div><div class="track">Before It Breaks</div></div>
+        <div class="face-tile"><div class="disc"><img decoding="async" width="329" height="329" src="../images/compare-note-sirens.png" alt="Note face, Talking to Sirens by Thirteen Senses" loading="lazy"></div><div class="style">Note</div><div class="track">Talking to Sirens</div></div>
+        <div class="face-tile"><div class="disc"><img decoding="async" width="329" height="329" src="../images/compare-ribbon-comatose.png" alt="Ribbon face, Comatose by Skillet" loading="lazy"></div><div class="style">Ribbon</div><div class="track">Comatose</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FEATURES ================= -->
+<section id="features" class="tint rounded-band">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="label">What you get</div>
+      <h2 class="headline">Every surface, configurable.</h2>
+      <p class="body-l">Nothing about Svartifoss is fixed. Pick what each input does, how the screen looks, and what shows up when nothing's bound to a button.</p>
+    </div>
+    <div class="feature-grid reveal">
+      <article class="feature">
+        <div class="icon-badge"><svg class="icon" aria-hidden="true"><use href="#i-album"/></svg></div>
+        <h3 class="title-m">Now-playing screen</h3>
+        <p class="body-m">Album art, live position, transport controls and a draggable seek surface. Choose from seventeen in-app faces, including Classic, Expressive, Poster, Studio, Carousel, Verse, Metadata and the performer-forward Artist — each one rebuilt around the cover that's playing.</p>
+      </article>
+      <article class="feature">
+        <div class="icon-badge"><svg class="icon" aria-hidden="true"><use href="#i-watch-vibration"/></svg></div>
+        <h3 class="title-m">Configurable input</h3>
+        <p class="body-m">Physical buttons, screen quadrants, swipes, the center tap, digital crown, bezel, mini buttons and supported double-pinch gestures can all run different actions while music is playing or stopped.</p>
+      </article>
+      <article class="feature">
+        <div class="icon-badge"><svg class="icon" aria-hidden="true"><use href="#i-bolt"/></svg></div>
+        <h3 class="title-m">Quick-actions panel</h3>
+        <p class="body-m">Double-tap to open a configurable panel with three round slots and one wide row. Pick an action for every slot, or mirror the real actions and icons published by the current player's notification.</p>
+      </article>
+      <article class="feature">
+        <div class="icon-badge"><svg class="icon" aria-hidden="true"><use href="#i-queue-music"/></svg></div>
+        <h3 class="title-m">Queue &amp; history</h3>
+        <p class="body-m">Browse a live queue with paging and artwork when the player exposes one, jump to an exact item, or fall back honestly to locally tracked listening history when it doesn't.</p>
+      </article>
+      <article class="feature">
+        <div class="icon-badge"><svg class="icon" aria-hidden="true"><use href="#i-watch-screentime"/></svg></div>
+        <h3 class="title-m">Glanceable surfaces</h3>
+        <p class="body-m">A media Tile with transport and ±10-second seek, a second Tile for saved streaming shortcuts, and an album-art/title complication for the watch face you're already using.</p>
+      </article>
+      <article class="feature">
+        <div class="icon-badge"><svg class="icon" aria-hidden="true"><use href="#i-playlist-play"/></svg></div>
+        <h3 class="title-m">Search &amp; playlists</h3>
+        <p class="body-m">Search by voice or keyboard, browse the player's library, replay or remove search history, and open saved links to tracks, albums, playlists, artists, shows and mixes.</p>
+      </article>
+      <article class="feature">
+        <div class="icon-badge"><svg class="icon" aria-hidden="true"><use href="#i-category"/></svg></div>
+        <h3 class="title-m">Full action menu</h3>
+        <p class="body-m">A full-screen list for anything not bound to a button or gesture — nothing is ever more than one extra tap away.</p>
+      </article>
+      <article class="feature">
+        <div class="icon-badge"><svg class="icon" aria-hidden="true"><use href="#i-headphones"/></svg></div>
+        <h3 class="title-m">Works with any player</h3>
+        <p class="body-m">Any app exposing a standard Android media session can provide basic control. Queues, libraries, search, likes and other extras appear when that player publishes the relevant Android capability.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTROL ================= -->
+<section id="control">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="label">Control</div>
+      <h2 class="headline">Every action, on your terms.</h2>
+      <p class="body-l">Svartifoss is not a fixed three-button remote. It gives the watch a complete action catalogue, then lets you decide which input should run which command.</p>
+    </div>
+    <div class="control-layout">
+      <div class="card control-showcase reveal">
+        <div class="control-head-row"><span>Real player surfaces</span><span>Tap any image to enlarge</span></div>
+        <div class="control-shot-main">
+          <figure class="control-shot control-shot-main-mini">
+            <img decoding="async" width="1080" height="2160" src="../images/gallery-phone-minibuttons-tab.jpg" alt="Svartifoss phone app showing the Mini buttons configuration" loading="lazy">
+            <figcaption><strong>Mini buttons</strong><span>Choose each action</span></figcaption>
+          </figure>
+          <figure class="control-shot control-shot-main-player">
+            <img decoding="async" width="329" height="329" src="../images/watch-minibuttons.png" alt="Svartifoss player on a round Wear OS watch with three mini buttons" loading="lazy">
+            <figcaption><strong>Mini buttons</strong><span>Real player surface</span></figcaption>
+          </figure>
+        </div>
+        <div class="control-shot-rail">
+          <figure class="control-shot">
+            <img decoding="async" width="329" height="329" src="../images/mural-seek-glow.png" alt="Svartifoss round player showing a glowing edge seek arc" loading="lazy">
+            <figcaption><strong>Edge seek</strong><span>Drag around the bezel</span></figcaption>
+          </figure>
+          <figure class="control-shot">
+            <img decoding="async" width="329" height="329" src="../images/mural-panel-upnext.png" alt="Svartifoss quick-actions panel with an Up Next preview" loading="lazy">
+            <figcaption><strong>Quick actions</strong><span>Double-tap from the player</span></figcaption>
+          </figure>
+          <figure class="control-shot">
+            <img decoding="async" width="329" height="329" src="../images/watch-minimal.png" alt="Svartifoss now-playing screen with transport controls on a Wear OS watch" loading="lazy">
+            <figcaption><strong>Full player</strong><span>The essentials in view</span></figcaption>
+          </figure>
+        </div>
+      </div>
+      <ol class="story-list reveal">
+        <li class="story-item"><span class="story-index" aria-hidden="true">01</span><div><div class="label">Playback</div><h3 class="title-l">More than play and pause.</h3><p class="body-m">Skip, restart, stop, seek by percentage, jump forward or back, change playback speed, choose shuffle and repeat modes, or run a player-specific like action.</p></div></li>
+        <li class="story-item"><span class="story-index" aria-hidden="true">02</span><div><div class="label">Inputs</div><h3 class="title-l">Use the controls your watch actually has.</h3><p class="body-m">Physical buttons, single/double/long presses, touch zones, swipes, center actions, mini buttons and — on compatible watches — crown, bezel or double-pinch input.</p></div></li>
+        <li class="story-item"><span class="story-index" aria-hidden="true">03</span><div><div class="label">States</div><h3 class="title-l">One setup while playing. Another when idle.</h3><p class="body-m">Music playing and No playback are separate configurations. The same input can skip a track now and open a saved playlist when playback has stopped.</p></div></li>
+        <li class="story-item"><span class="story-index" aria-hidden="true">04</span><div><div class="label">Action menu</div><h3 class="title-l">Keep the rest one tap away.</h3><p class="body-m">Open queue, lyrics, volume, progress or face picker; browse a library; launch an app; run Tasker; or start a streaming shortcut without reserving a physical button.</p></div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTENT ================= -->
+<section id="content" class="tint rounded-band">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="label">Content on your wrist</div>
+      <h2 class="headline">More than a now-playing screen.</h2>
+      <p class="body-l">Svartifoss stays honest about what the active player makes available: a live queue when there is one, history when there is not, and optional search, lyrics and details only where the phone can retrieve them.</p>
+    </div>
+    <div class="content-grid">
+      <article class="content-card reveal">
+        <div class="label">Queue &amp; history</div>
+        <h3>Use the player's queue when it exists.</h3>
+        <p class="body-m">Browse the current playback queue, request more items and jump to a track. If the active player does not publish a queue, Svartifoss shows its locally tracked listening history instead.</p>
+        <figure class="content-shot"><img decoding="async" width="329" height="329" src="../images/mural-queue-coral.png" alt="Svartifoss playback queue on the watch, Sia playing" loading="lazy"><figcaption>Actual queue screen</figcaption></figure>
+      </article>
+      <article class="content-card reveal">
+        <div class="label">Search, library &amp; lists</div>
+        <h3>Ask the player for what it knows.</h3>
+        <p class="body-m">Search by voice or keyboard, replay recent searches, browse a MediaBrowser library when the app offers one, and keep saved playlist shortcuts reachable from the watch.</p>
+        <figure class="content-shot"><img decoding="async" width="329" height="329" src="../images/watch-search-results.png" alt="Svartifoss search results on the watch, with thumbnails" loading="lazy"><figcaption>Real search results</figcaption></figure>
+      </article>
+      <article class="content-card reveal">
+        <div class="label">Lyrics &amp; Metadata</div>
+        <h3>Optional, on-demand detail.</h3>
+        <p class="body-m">Lyrics are requested only when a lyrics surface or Verse needs them. Metadata is built from player tags, local-file details where permitted, and optional MusicBrainz enrichment — it never invents information the source does not provide.</p>
+        <div class="chip-row"><span class="chip">Synced lyrics</span><span class="chip">Track tags</span><span class="chip">File details</span><span class="chip">Output route</span><span class="chip">Optional lookup</span></div>
+        <figure class="content-shot"><img decoding="async" width="329" height="329" src="../images/watch-verse-glow.png" alt="Synced lyrics glowing on the watch's Verse face" loading="lazy"><figcaption>Verse, synced live</figcaption></figure>
+      </article>
+      <article class="content-card reveal">
+        <div class="label">Streaming shortcuts</div>
+        <h3>Save a link. Let the phone do the rest.</h3>
+        <p class="body-m">Share or paste a track, album, artist, playlist, show, episode or mix. On the watch it opens with its cover and a choice of Play or Shuffle. Svartifoss first attempts the contracts the target app supports and opens the link visibly only when direct playback is unavailable.</p>
+        <div class="chip-row" aria-label="Recognized streaming services"><span class="chip">YouTube Music</span><span class="chip">Spotify</span><span class="chip">Deezer</span><span class="chip">TIDAL</span><span class="chip">Apple Music</span><span class="chip">Amazon Music</span><span class="chip">SoundCloud</span><span class="chip">Qobuz</span><span class="chip">Bandcamp</span><span class="chip">Audiomack</span><span class="chip">Mixcloud</span><span class="chip">Pandora</span></div>
+        <figure class="content-shot"><img decoding="async" width="1080" height="2160" src="../images/phone-shortcuts.jpg" alt="Streaming shortcuts screen on the phone, six saved shortcuts" loading="lazy"><figcaption>Saved on the phone</figcaption></figure>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CUSTOMIZE ================= -->
+<section id="customize">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="label">Depth</div>
+      <h2 class="headline">Not a coat of paint — every surface, really tunable.</h2>
+      <p class="body-l">Save a look as a named theme and switch between them in one tap. Each profile can combine a base face, typography, colors, artwork, background layers, progress, overlays, panels, mini buttons and the always-on display. Every gallery miniature is rendered on your phone from the theme data against a built-in sample track.</p>
+    </div>
+
+    <div class="card wardrobe reveal" id="possibilities" data-tabs>
+      <div class="compare-top">
+        <div>
+          <h3 class="title-l">Every overlay is its own wardrobe.</h3>
+          <p class="body-m">Volume, seek, the quick-actions panel, the queue and the lyrics screen each carry a full catalog of styles — a sample of each is below. Mix and match them freely; none of it is tied to whichever face is running underneath.</p>
+        </div>
+      </div>
+      <div class="tabs" role="tablist" aria-label="Overlay styles" data-i18n-aria-label="Overlay styles" hidden>
+        <button class="tab" type="button" role="tab" id="tab-volume" aria-controls="panel-volume" aria-selected="true">Volume</button>
+        <button class="tab" type="button" role="tab" id="tab-seek" aria-controls="panel-seek" aria-selected="false" tabindex="-1">Seek</button>
+        <button class="tab" type="button" role="tab" id="tab-panel" aria-controls="panel-panel" aria-selected="false" tabindex="-1">Quick panel</button>
+        <button class="tab" type="button" role="tab" id="tab-queue" aria-controls="panel-queue" aria-selected="false" tabindex="-1">Queue</button>
+        <button class="tab" type="button" role="tab" id="tab-lyrics" aria-controls="panel-lyrics" aria-selected="false" tabindex="-1">Lyrics</button>
+      </div>
+      <div class="wardrobe-panel" id="panel-volume" role="tabpanel" aria-labelledby="tab-volume">
+        <h4 class="title-m panel-title">Volume</h4>
+        <p class="k">6 of the readout styles</p>
+        <div class="mural-row">
+          <div class="mural-cell"><div class="mural-disc"><img decoding="async" width="329" height="329" src="../images/mural-volume-halo.png" alt="Volume overlay: pale arc ring over a warm backdrop" loading="lazy"></div><div class="cap">Arc ring</div></div>
+          <div class="mural-cell"><div class="mural-disc"><img decoding="async" width="329" height="329" src="../images/mural-volume-gradient.png" alt="Volume overlay: maroon-to-indigo gradient ring" loading="lazy"></div><div class="cap">Gradient ring</div></div>
+          <div class="mural-cell"><div class="mural-disc"><img decoding="async" width="329" height="329" src="../images/mural-volume-noir.png" alt="Volume overlay: pastel pink arc on pure black" loading="lazy"></div><div class="cap">High contrast</div></div>
+          <div class="mural-cell"><div class="mural-disc"><img decoding="async" width="329" height="329" src="../images/mural-volume-ring.jpg" alt="Volume overlay: thin arc ring" loading="lazy"></div><div class="cap">Ring</div></div>
+          <div class="mural-cell"><div class="mural-disc"><img decoding="async" width="329" height="329" src="../images/mural-volume-dotted.jpg" alt="Volume overlay: dotted arc with pill readout" loading="lazy"></div><div class="cap">Dotted</div></div>
+          <div class="mural-cell"><div class="mural-disc"><img decoding="async" width="329" height="329" src="../images/mural-volume-pillbar.jpg" alt="Volume overlay: horizontal pill bar" loading="lazy"></div><div class="cap">Pill bar</div></div>
+        </div>
+      </div>
+      <div class="wardrobe-panel" id="panel-seek" role="tabpanel" aria-labelledby="tab-seek">
+        <h4 class="title-m panel-title">Seek</h4>
+        <p class="k">scrub &amp; progress</p>
+        <div class="mural-row">
+          <div class="mural-cell"><div class="mural-disc"><img decoding="async" width="329" height="329" src="../images/mural-seek-ticks.png" alt="Seek overlay: tick-mark bezel ring around an elapsed-time pill" loading="lazy"></div><div class="cap">Tick bezel</div></div>
+          <div class="mural-cell"><div class="mural-disc"><img decoding="async" width="329" height="329" src="../images/mural-seek-glow.png" alt="Seek overlay: glowing arc segment along the bezel" loading="lazy"></div><div class="cap">Glow arc</div></div>
+          <div class="mural-cell"><div class="mural-disc"><img decoding="async" width="329" height="329" src="../images/mural-seek-dial.jpg" alt="Seek overlay: clock-dial ticks" loading="lazy"></div><div class="cap">Clock dial</div></div>
+          <div class="mural-cell"><div class="mural-disc"><img decoding="async" width="329" height="329" src="../images/mural-seek-linear.jpg" alt="Seek overlay: linear scrub bar over album art" loading="lazy"></div><div class="cap">Linear</div></div>
+          <div class="mural-cell"><div class="mural-disc"><img decoding="async" width="329" height="329" src="../images/mural-seek-dotted-blue.jpg" alt="Seek overlay: dotted ring with pill readout" loading="lazy"></div><div class="cap">Dotted</div></div>
+          <div class="mural-cell"><div class="mural-disc"><img decoding="async" width="329" height="329" src="../images/mural-seek-ring.jpg" alt="Seek overlay: thin AMOLED ring" loading="lazy"></div><div class="cap">Thin ring</div></div>
+        </div>
+      </div>
+      <div class="wardrobe-panel" id="panel-panel" role="tabpanel" aria-labelledby="tab-panel">
+        <h4 class="title-m panel-title">Quick panel</h4>
+        <p class="k">double-tap actions</p>
+        <div class="mural-row">
+          <div class="mural-cell"><div class="mural-disc"><img decoding="async" width="329" height="329" src="../images/mural-panel-indigo.png" alt="Quick panel: like/shuffle/repeat row over a blurred indigo cover" loading="lazy"></div><div class="cap">Indigo blur</div></div>
+          <div class="mural-cell"><div class="mural-disc"><img decoding="async" width="329" height="329" src="../images/mural-panel-teal.png" alt="Quick panel: shuffle/add/cast row on a dark teal gradient" loading="lazy"></div><div class="cap">Teal gradient</div></div>
+          <div class="mural-cell"><div class="mural-disc"><img decoding="async" width="329" height="329" src="../images/mural-panel-upnext.png" alt="Quick panel: Up Next row with a colorful thumbnail" loading="lazy"></div><div class="cap">Up Next preview</div></div>
+          <div class="mural-cell"><div class="mural-disc"><img decoding="async" width="329" height="329" src="../images/mural-panel-olive.png" alt="Quick panel: heart/shuffle/repeat row on olive-green" loading="lazy"></div><div class="cap">Album tint</div></div>
+          <div class="mural-cell"><div class="mural-disc"><img decoding="async" width="329" height="329" src="../images/mural-panel-cyrillic.png" alt="Quick panel: warm brown blur with a peach like button" loading="lazy"></div><div class="cap">Warm blur</div></div>
+          <div class="mural-cell"><div class="mural-disc"><img decoding="async" width="329" height="329" src="../images/mural-panel-blur.png" alt="Quick panel: glass icon pills over a dark blurred cover" loading="lazy"></div><div class="cap">Glass pills</div></div>
+        </div>
+      </div>
+      <div class="wardrobe-panel" id="panel-queue" role="tabpanel" aria-labelledby="tab-queue">
+        <h4 class="title-m panel-title">Queue</h4>
+        <p class="k">up-next &amp; history</p>
+        <div class="mural-row">
+          <div class="mural-cell"><div class="mural-disc"><img decoding="async" width="329" height="329" src="../images/mural-queue-handpan.png" alt="Queue: warm rows with a pink playing-row highlight" loading="lazy"></div><div class="cap">Pink highlight</div></div>
+          <div class="mural-cell"><div class="mural-disc"><img decoding="async" width="329" height="329" src="../images/mural-queue-coral.png" alt="Queue: coral-pink playing row with circular thumbnails" loading="lazy"></div><div class="cap">Coral rows</div></div>
+          <div class="mural-cell"><div class="mural-disc"><img decoding="async" width="329" height="329" src="../images/mural-queue-sepia.png" alt="Queue: sepia album thumbnails on a black list" loading="lazy"></div><div class="cap">Sepia rows</div></div>
+          <div class="mural-cell"><div class="mural-disc"><img decoding="async" width="329" height="329" src="../images/mural-queue-photos.jpg" alt="Queue: album-tinted rows with cover thumbnails" loading="lazy"></div><div class="cap">Cover rows</div></div>
+          <div class="mural-cell"><div class="mural-disc"><img decoding="async" width="329" height="329" src="../images/mural-queue-select.jpg" alt="Queue: AMOLED rows with selected highlight" loading="lazy"></div><div class="cap">AMOLED</div></div>
+          <div class="mural-cell"><div class="mural-disc"><img decoding="async" width="329" height="329" src="../images/mural-queue-tonal.jpg" alt="Queue: tonal gradient cards" loading="lazy"></div><div class="cap">Tonal cards</div></div>
+        </div>
+      </div>
+      <div class="wardrobe-panel" id="panel-lyrics" role="tabpanel" aria-labelledby="tab-lyrics">
+        <h4 class="title-m panel-title">Lyrics</h4>
+        <p class="k">the Verse face, synced live</p>
+        <div class="mural-row">
+          <div class="mural-cell"><div class="mural-disc"><img decoding="async" width="329" height="329" src="../images/watch-verse-glow.png" alt="Lyrics: glowing current line, note glyph" loading="lazy"></div><div class="cap">Glow</div></div>
+          <div class="mural-cell"><div class="mural-disc"><img decoding="async" width="329" height="329" src="../images/gallery-watch-verse-red.png" alt="Lyrics: current line highlighted red" loading="lazy"></div><div class="cap">Red highlight</div></div>
+          <div class="mural-cell"><div class="mural-disc"><img decoding="async" width="329" height="329" src="../images/gallery-watch-verse-gold-a.png" alt="Lyrics: current line highlighted gold" loading="lazy"></div><div class="cap">Gold highlight</div></div>
+          <div class="mural-cell"><div class="mural-disc"><img decoding="async" width="329" height="329" src="../images/gallery-watch-verse-gold-b.png" alt="Lyrics: short line highlighted gold" loading="lazy"></div><div class="cap">Gold, short line</div></div>
+          <div class="mural-cell"><div class="mural-disc"><img decoding="async" width="329" height="329" src="../images/gallery-watch-verse-underline.png" alt="Lyrics: bold underlined current line" loading="lazy"></div><div class="cap">Underline</div></div>
+          <div class="mural-cell"><div class="mural-disc"><img decoding="async" width="329" height="329" src="../images/gallery-watch-verse-eternally-missed.png" alt="Lyrics: icy blue current line" loading="lazy"></div><div class="cap">Blue highlight</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sub-head">
+      <div>
+        <h3 class="title-l">On the phone</h3>
+        <p class="body-m">Swipe or use the arrows to browse. Select an image to enlarge.</p>
+      </div>
+      <div class="filmstrip-controls" data-strip="phone-strip">
+        <button class="film-nav prev" type="button" aria-label="Scroll left" data-i18n-aria-label="Scroll left"><svg class="icon" aria-hidden="true"><use href="#i-arrow-back"/></svg></button>
+        <button class="film-nav next" type="button" aria-label="Scroll right" data-i18n-aria-label="Scroll right"><svg class="icon" aria-hidden="true"><use href="#i-arrow-forward"/></svg></button>
+      </div>
+    </div>
+    <div class="filmstrip-wrap">
+      <div class="filmstrip" id="phone-strip">
+        <div class="film-card tall"><div class="disc"><img decoding="async" width="1080" height="2160" src="../images/phone-albumart-style.jpg" alt="Album art style picker with over a dozen treatments" loading="lazy"></div><div class="cap">A dozen+ album art treatments</div></div>
+        <div class="film-card tall"><div class="disc"><img decoding="async" width="1080" height="2160" src="../images/phone-color-treatment2.jpg" alt="Watch color treatment picker with live color swatches" loading="lazy"></div><div class="cap">Color treatment, previewed as swatches</div></div>
+        <div class="film-card tall"><div class="disc"><img decoding="async" width="1080" height="2160" src="../images/phone-typeface-picker.jpg" alt="Typeface picker, each font rendered in itself" loading="lazy"></div><div class="cap">Every font, set in itself</div></div>
+        <div class="film-card tall"><div class="disc"><img decoding="async" width="1080" height="2160" src="../images/phone-panel-style.jpg" alt="Panel background style picker" loading="lazy"></div><div class="cap">A dozen+ panel backgrounds</div></div>
+        <div class="film-card tall"><div class="disc"><img decoding="async" width="1080" height="2160" src="../images/phone-queue-style2.jpg" alt="Long list of queue styles" loading="lazy"></div><div class="cap">A dozen+ queue styles</div></div>
+        <div class="film-card tall"><div class="disc"><img decoding="async" width="1080" height="2160" src="../images/phone-volume-style2.jpg" alt="Long list of volume readout styles" loading="lazy"></div><div class="cap">A dozen+ volume styles</div></div>
+        <div class="film-card tall"><div class="disc"><img decoding="async" width="1080" height="2160" src="../images/phone-aod-style.jpg" alt="Always-on display style picker, one option per face" loading="lazy"></div><div class="cap">Always-on, styled per face</div></div>
+        <div class="film-card tall"><div class="disc"><img decoding="async" width="1080" height="2160" src="../images/phone-button-shapes.jpg" alt="Mini buttons shape picker" loading="lazy"></div><div class="cap">Pill, circle, squircle, leaf, drop&hellip;</div></div>
+      </div>
+    </div>
+
+    <div class="detail-grid">
+      <article class="detail-card reveal">
+        <div class="detail-card-thumb"><img decoding="async" width="1080" height="2160" src="../images/phone-haibane-colors.jpg" alt="Colors tab for a custom theme, album-derived swatches" loading="lazy"></div>
+        <div class="label">Per-face editing</div>
+        <h3 class="title-m">One watch, different moods.</h3>
+        <p class="body-m">Store appearance independently for each face instead of forcing one global look. Change title, artist, clock, lyrics and track-time typography; choose album treatments, color harmony, progress style, panel layout and custom button shapes.</p>
+      </article>
+      <article class="detail-card reveal">
+        <div class="detail-card-thumb round"><img decoding="async" width="329" height="329" src="../images/watch-aod-chrono.png" alt="Chrono always-on display, a large clock on pure black" loading="lazy"></div>
+        <div class="label">Always-on display</div>
+        <h3 class="title-m">Designed for the low-power screen too.</h3>
+        <p class="body-m">Choose an always-on presentation, artwork treatment, dim level, visibility and typography separately from the interactive player. The phone preview lets you check the ambient result before it reaches the watch.</p>
+      </article>
+      <article class="detail-card reveal">
+        <div class="detail-card-thumb"><img decoding="async" width="1080" height="2160" src="../images/phone-text-artist.jpg" alt="Artist text controls: weight, italic, size and shadow" loading="lazy"></div>
+        <div class="label">Readable by design</div>
+        <h3 class="title-m">Make text hold its ground.</h3>
+        <p class="body-m">Use album-aware or custom colors, adjustable opacity, shadow, outline and backdrop treatments for the title and artist. The same visual system also covers volume, seek, panels and queue rows.</p>
+      </article>
+      <article class="detail-card reveal">
+        <div class="detail-card-thumb"><img decoding="async" width="1080" height="2160" src="../images/gallery-phone-player-tab-poster.jpg" alt="Watch tab live preview above the Player editor" loading="lazy"></div>
+        <div class="label">On the phone</div>
+        <h3 class="title-m">Preview before you send.</h3>
+        <p class="body-m">The Watch tab mirrors the current track or a built-in sample and updates as you edit. Apply, duplicate, rename or delete profiles without changing the others.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= COMMUNITY ================= -->
+<section id="community" class="tint rounded-band">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="label">Community themes</div>
+      <h2 class="headline">Borrow a look. Make it yours.</h2>
+      <p class="body-l">Browse a public catalogue of appearance profiles from the phone, inspect the full set of local previews and install only what you choose. A community theme is a starting point, not a locked preset.</p>
+    </div>
+    <div class="community-layout">
+      <div class="card community-showcase reveal" aria-label="Real screenshots of the community themes gallery and My themes library">
+        <div class="showcase-tags"><span>Community catalogue</span><span>Real screenshots</span></div>
+        <div class="theme-stack">
+          <div class="theme-card-preview first"><img decoding="async" width="1080" height="2160" src="../images/phone-themes-library.jpg" alt="My themes library with a theme applied" loading="lazy"><div class="preview-caption"><strong>Install</strong><span>Then make it yours</span></div></div>
+          <div class="theme-card-preview second"><img decoding="async" width="1080" height="2160" src="../images/phone-community-gallery.jpg" alt="Community themes gallery grid, browsable and filterable" loading="lazy"><div class="preview-caption"><strong>Browse</strong><span>Search, filter, sort</span></div></div>
+        </div>
+      </div>
+      <ol class="story-list reveal">
+        <li class="story-item"><span class="story-index" aria-hidden="true">01</span><div><h3 class="title-l">Discover a starting point.</h3><p class="body-m">Search by theme or author, filter by base face, sort by newest, likes or installs, and inspect the full local previews before adding anything to your library.</p></div></li>
+        <li class="story-item"><span class="story-index" aria-hidden="true">02</span><div><h3 class="title-l">Install, then make it yours.</h3><p class="body-m">Preview Player, always-on, Volume, Progress, Quick panel and Queue. Installing creates a local copy you can apply, edit, duplicate or remove independently.</p></div></li>
+        <li class="story-item"><span class="story-index" aria-hidden="true">03</span><div><h3 class="title-l">Share your own work.</h3><p class="body-m">Submit a user-owned theme for review with a public name and pseudonym or Anonymous label. Authors can optionally attach one real watch photo.</p></div></li>
+        <li class="story-item"><span class="story-index" aria-hidden="true">04</span><div><h3 class="title-l">Keep public publishing accountable.</h3><p class="body-m">Browsing and installing need no account. Likes, installs and reports are private, while approved profiles reach the static catalogue through moderation.</p></div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ================= GALLERY ================= -->
+<section id="gallery">
+  <div class="wrap">
+    <div class="sub-head reveal" style="margin-top:0">
+      <div class="section-head" style="margin-bottom:0">
+        <div class="label">Every screen, for real</div>
+        <h2 class="headline">Not mockups. Screenshots.</h2>
+        <p class="body-l">Explore real watch captures, from album-inspired layouts to lyrics and quick controls. Browse at your own pace and open any image for a closer look.</p>
+      </div>
+      <div class="filmstrip-controls" data-strip="gallery-strip">
+        <button class="film-nav prev" type="button" aria-label="Previous images" data-i18n-aria-label="Previous images"><svg class="icon" aria-hidden="true"><use href="#i-arrow-back"/></svg></button>
+        <button class="film-nav next" type="button" aria-label="Next images" data-i18n-aria-label="Next images"><svg class="icon" aria-hidden="true"><use href="#i-arrow-forward"/></svg></button>
+      </div>
+    </div>
+    <div class="filmstrip-wrap">
+      <div class="filmstrip" id="gallery-strip">
+        <div class="film-card"><div class="disc"><img decoding="async" width="329" height="329" src="../images/gallery-watch-immersive-forest.png" alt="Your Eyes, foggy forest backdrop, no controls" loading="lazy"></div><div class="cap">Immersive</div></div>
+        <div class="film-card"><div class="disc"><img decoding="async" width="329" height="329" src="../images/gallery-watch-poster-forest.png" alt="Your Eyes, foggy forest with a progress bar" loading="lazy"></div><div class="cap">Poster</div></div>
+        <div class="film-card"><div class="disc"><img decoding="async" width="329" height="329" src="../images/gallery-watch-zombie.png" alt="Zombie, sage-tinted band photo" loading="lazy"></div><div class="cap">Zombie</div></div>
+        <div class="film-card"><div class="disc"><img decoding="async" width="329" height="329" src="../images/gallery-watch-poster-grayscale-rain.png" alt="grayscale rain photo" loading="lazy"></div><div class="cap">Poster</div></div>
+        <div class="film-card"><div class="disc"><img decoding="async" width="329" height="329" src="../images/gallery-watch-am-i-one.png" alt="glitch-textured anime art" loading="lazy"></div><div class="cap">Am I One?</div></div>
+        <div class="film-card"><div class="disc"><img decoding="async" width="329" height="329" src="../images/gallery-watch-poster-muse-stopped.png" alt="Muse, stopped state" loading="lazy"></div><div class="cap">Poster</div></div>
+        <div class="film-card"><div class="disc"><img decoding="async" width="329" height="329" src="../images/gallery-watch-let-it-slide.png" alt="Let It Slide, wave illustration" loading="lazy"></div><div class="cap">Let It Slide</div></div>
+        <div class="film-card"><div class="disc"><img decoding="async" width="329" height="329" src="../images/gallery-watch-poster-coffee.png" alt="Before It Breaks, coffee photo" loading="lazy"></div><div class="cap">Poster</div></div>
+        <div class="film-card"><div class="disc"><img decoding="async" width="329" height="329" src="../images/gallery-watch-expressive-butterflies.png" alt="Muse, teal cookie control" loading="lazy"></div><div class="cap">Expressive</div></div>
+        <div class="film-card"><div class="disc"><img decoding="async" width="329" height="329" src="../images/gallery-watch-expressive-dido.png" alt="Dido, rose-pink control" loading="lazy"></div><div class="cap">Expressive</div></div>
+        <div class="film-card"><div class="disc"><img decoding="async" width="329" height="329" src="../images/gallery-watch-expressive-rose.png" alt="Haibane Renmei, tonal rose" loading="lazy"></div><div class="cap">Expressive</div></div>
+        <div class="film-card"><div class="disc"><img decoding="async" width="329" height="329" src="../images/gallery-watch-immersive-anime.png" alt="anime artwork, no controls" loading="lazy"></div><div class="cap">Immersive</div></div>
+        <div class="film-card"><div class="disc"><img decoding="async" width="329" height="329" src="../images/gallery-watch-immersive-desert.png" alt="sepia desert scene" loading="lazy"></div><div class="cap">Immersive</div></div>
+        <div class="film-card"><div class="disc"><img decoding="async" width="329" height="329" src="../images/gallery-watch-verse-red.png" alt="current line highlighted red" loading="lazy"></div><div class="cap">Verse</div></div>
+        <div class="film-card"><div class="disc"><img decoding="async" width="329" height="329" src="../images/gallery-watch-verse-gold-a.png" alt="current line highlighted gold" loading="lazy"></div><div class="cap">Verse</div></div>
+        <div class="film-card"><div class="disc"><img decoding="async" width="329" height="329" src="../images/gallery-watch-verse-gold-b.png" alt="short line highlighted gold" loading="lazy"></div><div class="cap">Verse</div></div>
+        <div class="film-card"><div class="disc"><img decoding="async" width="329" height="329" src="../images/gallery-watch-verse-underline.png" alt="bold underlined current line" loading="lazy"></div><div class="cap">Verse</div></div>
+        <div class="film-card"><div class="disc"><img decoding="async" width="329" height="329" src="../images/gallery-watch-verse-eternally-missed.png" alt="Eternally Missed, icy blue line" loading="lazy"></div><div class="cap">Verse</div></div>
+        <div class="film-card"><div class="disc"><img decoding="async" width="329" height="329" src="../images/gallery-watch-face-picker.png" alt="My themes &amp; built-in faces" loading="lazy"></div><div class="cap">Face picker</div></div>
+        <div class="film-card"><div class="disc"><img decoding="async" width="329" height="329" src="../images/gallery-watch-quickpanel-thescientist.png" alt="The Scientist, teal like icon" loading="lazy"></div><div class="cap">Quick actions panel</div></div>
+        <div class="film-card"><div class="disc"><img decoding="async" width="329" height="329" src="../images/gallery-watch-menu-shortcuts-brown.png" alt="saved playlist shortcuts" loading="lazy"></div><div class="cap">Menu</div></div>
+        <div class="film-card"><div class="disc"><img decoding="async" width="329" height="329" src="../images/gallery-watch-menu-root-olive.png" alt="root actions, olive rows" loading="lazy"></div><div class="cap">Menu</div></div>
+        <div class="film-card"><div class="disc"><img decoding="async" width="329" height="329" src="../images/gallery-watch-menu-streaming-a.png" alt="streaming app shortcuts" loading="lazy"></div><div class="cap">Menu</div></div>
+        <div class="film-card"><div class="disc"><img decoding="async" width="329" height="329" src="../images/gallery-watch-menu-streaming-b.png" alt="streaming app shortcuts" loading="lazy"></div><div class="cap">Menu</div></div>
+        <div class="film-card"><div class="disc"><img decoding="async" width="329" height="329" src="../images/gallery-watch-menu-pink-pills.png" alt="Retro Music, pink pill rows" loading="lazy"></div><div class="cap">Menu</div></div>
+        <div class="film-card"><div class="disc"><img decoding="async" width="329" height="329" src="../images/gallery-watch-chandelier.png" alt="Chandelier by Sia over a wig portrait" loading="lazy"></div><div class="cap">Chandelier</div></div>
+        <div class="film-card"><div class="disc"><img decoding="async" width="329" height="329" src="../images/gallery-watch-no-surprises.png" alt="No Surprises by Radiohead, OK Computer cover" loading="lazy"></div><div class="cap">No Surprises</div></div>
+        <div class="film-card"><div class="disc"><img decoding="async" width="329" height="329" src="../images/gallery-watch-immersive-sia-egg.png" alt="Immersive face, Courage to Change by Sia" loading="lazy"></div><div class="cap">Immersive</div></div>
+        <div class="film-card"><div class="disc"><img decoding="async" width="329" height="329" src="../images/gallery-watch-repeat-until-death.png" alt="Repeat Until Death, dark floral backdrop" loading="lazy"></div><div class="cap">Repeat Until Death</div></div>
+        <div class="film-card"><div class="disc"><img decoding="async" width="329" height="329" src="../images/gallery-watch-ember.png" alt="Ember by Ardie Son, iceberg illustration" loading="lazy"></div><div class="cap">Ember</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= COMPATIBILITY & PRIVACY ================= -->
+<section id="compatibility" class="tint rounded-band">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="label">Compatibility &amp; privacy</div>
+      <h2 class="headline">Built around Android's media standards.</h2>
+      <p class="body-l">Svartifoss does not replace your music app, stream audio or ask for a Svartifoss cloud account. It connects the phone and watch locally, then uses the media contracts each installed player makes available.</p>
+    </div>
+    <div class="compat-layout">
+      <aside class="local-first reveal">
+        <div>
+          <div class="label">Local first</div>
+          <h3>Your controls do not pass through a Svartifoss server.</h3>
+          <p>The phone and watch talk over the local Wearable Data Layer. Ordinary control works without creating an account or giving a third party your listening activity.</p>
+        </div>
+        <div class="local-link" aria-label="Phone and watch connected locally">
+          <div class="local-device"><span>Phone</span><strong>Media session</strong></div>
+          <span class="local-wire" aria-hidden="true"></span>
+          <div class="local-device"><span>Wear OS watch</span><strong>Your inputs</strong></div>
+        </div>
+      </aside>
+      <ul class="compat-list reveal">
+        <li class="compat-row"><span class="tick" aria-hidden="true"><svg class="icon"><use href="#i-check"/></svg></span><strong>Basic playback</strong><span class="desc">A usable Android MediaSession provides play, pause, skip, position and other transport commands.</span></li>
+        <li class="compat-row"><span class="tick" aria-hidden="true"><svg class="icon"><use href="#i-check"/></svg></span><strong>Queue</strong><span class="desc">The player must publish a queue. Otherwise Svartifoss falls back to recent track history.</span></li>
+        <li class="compat-row"><span class="tick" aria-hidden="true"><svg class="icon"><use href="#i-check"/></svg></span><strong>Library &amp; search</strong><span class="desc">Browsing and in-app search depend on a discoverable MediaBrowserService or compatible search command.</span></li>
+        <li class="compat-row"><span class="tick" aria-hidden="true"><svg class="icon"><use href="#i-check"/></svg></span><strong>Like, shuffle &amp; repeat</strong><span class="desc">Extra actions appear when the notification or media session publishes them.</span></li>
+        <li class="compat-row"><span class="tick" aria-hidden="true"><svg class="icon"><use href="#i-check"/></svg></span><strong>Rich metadata</strong><span class="desc">Tags come from the player; local file details need media access; optional MusicBrainz lookup is off by default.</span></li>
+        <li class="compat-row"><span class="tick" aria-hidden="true"><svg class="icon"><use href="#i-check"/></svg></span><strong>Streaming shortcuts</strong><span class="desc">Direct playback depends on the target service. If it declines, Svartifoss opens the link in that service or a browser.</span></li>
+      </ul>
+    </div>
+    <div class="note-strip reveal"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><div data-i18n-html="compat.note"><strong>What stays local:</strong> phone-to-watch control uses the Wearable Data Layer and needs no Svartifoss account. Network features are opt-in or explicit: updates, the Community themes catalogue, optional diagnostics, announcements, lyrics, metadata enrichment and shortcut artwork can be controlled in the app's settings.</div></div>
+  </div>
+</section>
+
+<!-- ================= INSTALL ================= -->
+<section id="install">
+  <div class="wrap">
+    <div class="install-hero reveal">
+      <div>
+        <div class="label" data-i18n="Get started">Get started</div>
+        <h2 class="headline" data-i18n="Your next track is a tap away.">Your next track is a tap away.</h2>
+        <p data-i18n="Install Svartifoss on both your Android phone and Wear OS watch, then open both apps to get connected.">Install Svartifoss on both your Android phone and Wear OS watch, then open both apps to get connected.</p>
+      </div>
+      <div class="install-card">
+        <div class="label" data-i18n="Recommended">Recommended</div>
+        <h3 data-i18n="One listing. Both devices.">One listing. Both devices.</h3>
+        <p data-i18n="Get the phone and watch apps from Google Play. On your phone, allow notification access so Svartifoss can find your music player.">Get the phone and watch apps from Google Play. On your phone, allow notification access so Svartifoss can find your music player.</p>
+        <p class="install-requirements" data-i18n="Android 7.0+ · Wear OS 2 or newer">Android 7.0+ · Wear OS 2 or newer</p>
+        <a class="btn btn-filled btn-lg" data-i18n-html="download.play" href="https://play.google.com/store/apps/details?id=com.svartifoss.snfell"><svg class="icon" aria-hidden="true"><use href="#i-google-play"/></svg> Get it on Google Play</a>
+        <p class="test-note body-m" data-i18n="On Google Play, Svartifoss is a paid app: one purchase covers your phone and watch and supports development. The source code and the free APKs stay on GitHub.">On Google Play, Svartifoss is a paid app: one purchase covers your phone and watch and supports development. The source code and the free APKs stay on GitHub.</p>
+      </div>
+    </div>
+    <div class="install-more">
+      <details class="sideload-options disclosure">
+        <summary>Prefer APKs? Install from GitHub</summary>
+        <p data-i18n="Download both APKs for a manual installation. Open the phone app and allow notification access, then open the watch app.">Download both APKs for a manual installation. Open the phone app and allow notification access, then open the watch app.</p>
+        <div class="steps">
+          <div class="step">
+            <div class="num"></div>
+            <h3>Install on your phone</h3>
+            <p>Download the phone APK below and open it. Android may ask you to allow installs from your browser first.</p>
+          </div>
+          <div class="step">
+            <div class="num"></div>
+            <h3>Install on your watch</h3>
+            <p data-i18n-html="install.watch.step">Download the watch APK and sideload it to your Wear OS watch — easiest with <a href="https://www.xda-developers.com/wear-installer-sideload-wear-os-apps/">Wear Installer <svg class="icon"><use href="#i-open-new"/></svg></a>.</p>
+          </div>
+          <div class="step">
+            <div class="num"></div>
+            <h3>Open both apps</h3>
+            <p>They find each other automatically over the Wearable Data Layer — no account, no pairing code, nothing else to configure.</p>
+          </div>
+        </div>
+        <div class="downloads">
+          <div class="dl-group">
+            <span>Phone · Android 6.0+ (sideload)</span>
+            <a class="btn btn-outlined" data-i18n-html="download.phone" data-dl="mobile" href="https://github.com/gabrielluizone/Svartifoss/releases/latest"><svg class="icon"><use href="#i-send-mobile"/></svg> Download phone APK</a>
+          </div>
+          <div class="dl-group">
+            <span>Watch · Wear OS 2 or newer (sideload)</span>
+            <a class="btn btn-outlined" data-i18n-html="download.watch" data-dl="wear" href="https://github.com/gabrielluizone/Svartifoss/releases/latest"><svg class="icon"><use href="#i-watch-down"/></svg> Download watch APK</a>
+          </div>
+        </div>
+      </details>
+      <div class="install-help"><span>Check your setup</span><a class="btn btn-text" href="#compatibility">Compatibility &amp; privacy</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= THE NAME ================= -->
+<section class="story" id="name">
+  <div class="columns-bg" aria-hidden="true">
+    <span style="left:15%;"></span>
+    <span style="left:30%;"></span>
+    <span style="left:45%;"></span>
+    <span style="left:60%;"></span>
+    <span style="left:75%;"></span>
+    <span style="left:90%;"></span>
+  </div>
+  <div class="wrap story-inner reveal">
+    <div class="label">The name</div>
+    <h2>Black Falls</h2>
+    <p data-i18n-html="story.description"><strong>Svartifoss</strong> means "Black Falls" in Icelandic — named after the waterfall in Vatnajökull National Park, where dark basalt columns frame a narrow cascade. Like water over stone, music flows through the app.</p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-card">
+      <div class="footer-top">
+        <a class="brand" href="#top"><img decoding="async" width="512" height="512" src="../images/app-icon-512.png" alt="">Svartifoss</a>
+        <div class="footer-links">
+          <a class="chip-link" href="https://github.com/gabrielluizone/Svartifoss">GitHub <svg class="icon"><use href="#i-open-new"/></svg></a>
+          <a class="chip-link" data-i18n-html="footer.releases" href="https://github.com/gabrielluizone/Svartifoss/releases">Releases <svg class="icon"><use href="#i-open-new"/></svg></a>
+          <a class="chip-link" data-i18n-html="footer.coffee" href="https://buymeacoffee.com/gabrielsvafoss">Buy Me a Coffee <svg class="icon"><use href="#i-open-new"/></svg></a>
+          <a class="chip-link" href="https://ko-fi.com/gabrielsvafoss">Ko-fi <svg class="icon"><use href="#i-open-new"/></svg></a>
+          <a class="chip-link" data-i18n="License" href="https://github.com/gabrielluizone/Svartifoss/blob/master/COPYING">License</a>
+          <a class="chip-link" href="../changelog.html">Changelog</a>
+          <a class="chip-link" data-i18n="Privacy Policy" href="../privacy-policy.html">Privacy Policy</a>
+        </div>
+      </div>
+      <div class="footer-meta">
+        <span>com.svartifoss.snfell · GPL-3.0</span>
+        <span data-i18n-html="footer.continuation">A continuation of <a href="https://github.com/matejdro/WearMusicCenter">Music Center for Wear</a> by matejdro</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" type="button" aria-label="Back to top" data-i18n-aria-label="Back to top"><svg class="icon" aria-hidden="true"><use href="#i-arrow-back"/></svg></button>
+
+<dialog class="image-lightbox" id="image-lightbox" aria-labelledby="lightbox-caption">
+  <div class="lightbox-shell">
+    <button class="icon-btn lightbox-close" type="button" aria-label="Close enlarged image"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+    <img id="lightbox-image" alt="">
+    <p class="lightbox-caption" id="lightbox-caption"></p>
+  </div>
+</dialog>
+
+<script src="languages.js"></script>
+<script src="site.js"></script>
+
+</body>
+</html>
