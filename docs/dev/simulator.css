@@ -157,7 +157,7 @@
 .sim-upnext strong { font-size: calc(var(--s) * 0.048); max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
 /* Gesture toast */
-.sim-toast { top: 17%; left: 50%; translate: -50% 0; padding: 4px 11px; border-radius: 999px; background: rgba(0, 0, 0, 0.62); backdrop-filter: blur(6px); color: #fff; font-size: calc(var(--s) * 0.034); font-weight: 700; white-space: nowrap; opacity: 0; transform: translateY(-6px); transition: opacity 0.2s ease, transform 0.25s ease; pointer-events: none; z-index: 5; }
+.sim-toast { top: 5.5%; left: 50%; translate: -50% 0; padding: 4px 11px; border-radius: 999px; background: rgba(0, 0, 0, 0.62); backdrop-filter: blur(6px); color: #fff; font-size: calc(var(--s) * 0.034); font-weight: 700; white-space: nowrap; opacity: 0; transform: translateY(-6px); transition: opacity 0.2s ease, transform 0.25s ease; pointer-events: none; z-index: 5; }
 .sim-toast.is-on { opacity: 1; transform: none; }
 
 /* Track change */

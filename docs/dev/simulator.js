@@ -298,9 +298,9 @@
 
   // ---- Buttons on the watch and beside it ----
   document.querySelector('#simulator').addEventListener('click', function (event) {
-    var button = event.target.closest('[data-sim], [data-face], [data-track]');
+    var button = event.target.closest('button[data-sim], .sim-chip[data-face], .sim-track[data-track]');
     if (!button || button === el.crown) return;
-    if (button.hasAttribute('data-face')) {
+    if (button.classList.contains('sim-chip')) {
       var face = button.getAttribute('data-face');
       screen.setAttribute('data-face', face);
       document.querySelectorAll('.sim-chip').forEach(function (chip) {
@@ -311,7 +311,7 @@
       announce(button.textContent.trim());
       return;
     }
-    if (button.hasAttribute('data-track')) { pick(Number(button.getAttribute('data-track'))); return; }
+    if (button.classList.contains('sim-track')) { pick(Number(button.getAttribute('data-track'))); return; }
     var action = button.getAttribute('data-sim');
     var onWatch = screen.contains(button);
     switch (action) {
