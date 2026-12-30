@@ -1,0 +1,247 @@
+/* Svartifoss live demo: a simulated watch running a simplified player. */
+
+.sim-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: 40px;
+  align-items: center;
+  padding: 36px;
+  border: 1px solid var(--carbon-soft);
+  border-radius: 20px;
+  background:
+    radial-gradient(circle at 28% 50%, var(--sage-wash), transparent 55%),
+    var(--shadow);
+}
+.sim-device-wrap { display: grid; justify-items: center; }
+
+/* ---- Device ---- */
+.sim-device {
+  --s: min(70vw, 330px);
+  --bezel: calc(var(--s) * 0.075);
+  position: relative;
+  width: calc(var(--s) + var(--bezel) * 2);
+  aspect-ratio: 1;
+  margin: calc(var(--s) * 0.2) 0;
+}
+.sim-strap {
+  position: absolute;
+  left: 50%;
+  width: 54%;
+  height: 34%;
+  translate: -50% 0;
+  background: linear-gradient(90deg, #151716, #222524 50%, #151716);
+  z-index: 0;
+}
+.sim-strap.top { top: -22%; border-radius: 22px 22px 8px 8px; }
+.sim-strap.bottom { bottom: -22%; border-radius: 8px 8px 22px 22px; }
+.sim-strap::after { content: ""; position: absolute; inset: 12% 18%; border-radius: 12px; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.04); }
+.sim-crown {
+  position: absolute;
+  top: 34%;
+  right: calc(var(--bezel) * -0.55);
+  width: calc(var(--bezel) * 1.05);
+  height: 16%;
+  padding: 0;
+  border: 0;
+  border-radius: 6px 10px 10px 6px;
+  background: repeating-linear-gradient(180deg, #4a4f4d 0 2px, #2b2f2d 2px 4px);
+  box-shadow: inset -2px 0 3px rgba(0, 0, 0, 0.5);
+  cursor: ns-resize;
+  z-index: 0;
+  transition: transform 0.15s ease, filter 0.15s ease;
+}
+.sim-crown:hover { filter: brightness(1.25); }
+.sim-crown:active { transform: translateX(-2px); }
+.sim-crown:focus-visible { outline: 2px solid var(--sage); outline-offset: 3px; }
+.sim-body {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  padding: var(--bezel);
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 25%, #3a3e3c, #151716 62%, #0c0d0d);
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.6), inset 0 1px 1px rgba(255, 255, 255, 0.12), inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+}
+
+/* ---- Screen ---- */
+.sim-screen {
+  --acc: #9aa9d6;
+  --p: 0;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  overflow: hidden;
+  background: #000;
+  color: #fff;
+  font-family: var(--face);
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: pointer;
+  box-shadow: 0 0 0 2px #050505;
+}
+.sim-screen:focus-visible { outline: 2px solid var(--sage); outline-offset: calc(var(--bezel) * 0.6); }
+.sim-screen > * { position: absolute; }
+
+.sim-art {
+  inset: -6%;
+  background-size: 175%;
+  background-position: 50% 21%;
+  background-repeat: no-repeat;
+  transition: filter 0.5s ease, opacity 0.6s ease;
+}
+.sim-art.next { opacity: 0; }
+.sim-art.next.is-in { opacity: 1; }
+.sim-scrim { inset: 0; transition: background 0.5s ease; }
+
+.sim-ring { inset: 0; width: 100%; height: 100%; rotate: -90deg; transition: opacity 0.3s ease; pointer-events: none; }
+.sim-ring circle { fill: none; stroke-width: 3.2; }
+.sim-ring .track { stroke: rgba(255, 255, 255, 0.16); }
+.sim-ring .fill { stroke: var(--acc); stroke-linecap: round; stroke-dasharray: 597px; stroke-dashoffset: calc(597px - 597px * var(--p)); transition: stroke 0.5s ease; }
+.sim-screen.is-seeking .sim-ring { opacity: 1 !important; filter: drop-shadow(0 0 6px var(--acc)); }
+.sim-screen.is-seeking .sim-ring circle { stroke-width: 5; }
+
+.sim-clock { top: 7%; left: 0; right: 0; text-align: center; font-weight: 700; font-size: calc(var(--s) * 0.052); letter-spacing: 0.02em; color: rgba(255, 255, 255, 0.92); pointer-events: none; }
+.sim-meta { left: 12%; right: 12%; text-align: center; pointer-events: none; transition: top 0.4s ease; }
+.sim-artist { color: var(--acc); font-weight: 700; transition: color 0.5s ease; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sim-title { font-weight: 700; line-height: 1.02; letter-spacing: -0.02em; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.sim-time { left: 0; right: 0; text-align: center; font-size: calc(var(--s) * 0.042); color: rgba(255, 255, 255, 0.85); font-variant-numeric: tabular-nums; pointer-events: none; }
+.sim-screen.is-seeking .sim-time { color: #fff; font-weight: 700; }
+
+.sim-controls { left: 0; right: 0; display: flex; justify-content: center; align-items: center; gap: calc(var(--s) * 0.03); }
+.sim-btn { display: grid; place-items: center; padding: 0; border: 0; cursor: pointer; color: #1a1a1a; transition: transform 0.15s ease, background 0.5s ease, border-radius 0.3s ease; }
+.sim-btn svg { width: 46%; height: 46%; fill: currentColor; }
+.sim-btn:active { transform: scale(0.92); }
+.sim-btn:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.sim-screen .i-pause { display: none; }
+.sim-screen.is-playing .sim-btn .i-play { display: none; }
+.sim-screen.is-playing .sim-btn .i-pause { display: block; }
+
+.sim-linear { left: 25%; right: 25%; height: calc(var(--s) * 0.012); border-radius: 99px; background: rgba(255, 255, 255, 0.22); overflow: hidden; pointer-events: none; }
+.sim-linear span { position: absolute; inset: 0; background: var(--acc); transform-origin: 0 50%; transform: scaleX(var(--p)); border-radius: inherit; transition: background 0.5s ease; }
+
+/* Play / pause flash for faces without visible buttons. */
+.sim-flash { top: 50%; left: 50%; width: 26%; aspect-ratio: 1; translate: -50% -50%; display: grid; place-items: center; border-radius: 50%; background: rgba(0, 0, 0, 0.45); backdrop-filter: blur(6px); opacity: 0; pointer-events: none; }
+.sim-flash svg { width: 50%; height: 50%; fill: #fff; grid-area: 1 / 1; }
+.sim-flash .i-play { display: none; }
+.sim-flash.show-play .i-play { display: block; }
+.sim-flash.show-play .i-pause { display: none; }
+.sim-flash.show-pause .i-pause { display: block; }
+.sim-flash.is-on { animation: sim-flash 0.7s ease forwards; }
+@keyframes sim-flash { 0% { opacity: 0; scale: 0.8; } 25% { opacity: 1; scale: 1; } 100% { opacity: 0; scale: 1.15; } }
+
+/* Volume overlay */
+.sim-volume { inset: 0; display: grid; place-items: center; background: rgba(0, 0, 0, 0.55); opacity: 0; transition: opacity 0.25s ease; pointer-events: none; }
+.sim-volume svg { position: absolute; inset: 0; width: 100%; height: 100%; rotate: 135deg; }
+.sim-volume circle { fill: none; stroke-width: 7; stroke-linecap: round; stroke-dasharray: 553px; }
+.sim-volume .track { stroke: rgba(255, 255, 255, 0.16); stroke-dashoffset: 138px; }
+.sim-volume .fill { stroke: var(--acc); stroke-dashoffset: calc(553px - 415px * var(--v, 0.6)); transition: stroke-dashoffset 0.15s ease; }
+.sim-volume-label { display: grid; justify-items: center; gap: 4px; }
+.sim-volume-label svg { position: static; width: calc(var(--s) * 0.1); height: calc(var(--s) * 0.1); rotate: none; fill: #fff; }
+.sim-volume-label strong { font-size: calc(var(--s) * 0.09); font-variant-numeric: tabular-nums; }
+.sim-screen.show-volume .sim-volume { opacity: 1; }
+
+/* Quick panel */
+.sim-panel { inset: 0; display: grid; align-content: center; justify-items: center; gap: calc(var(--s) * 0.05); background: rgba(8, 9, 9, 0.72); backdrop-filter: blur(14px); opacity: 0; visibility: hidden; transform: scale(1.06); transition: opacity 0.25s ease, transform 0.35s cubic-bezier(0.05, 0.7, 0.1, 1), visibility 0s linear 0.25s; }
+.sim-screen.show-panel .sim-panel { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+.sim-panel-row { display: flex; gap: calc(var(--s) * 0.04); }
+.sim-slot { display: grid; place-items: center; width: calc(var(--s) * 0.19); aspect-ratio: 1; padding: 0; border: 0; border-radius: 50%; background: rgba(255, 255, 255, 0.12); color: #fff; cursor: pointer; transition: background 0.2s ease, color 0.2s ease, transform 0.15s ease; }
+.sim-slot svg { width: 44%; height: 44%; fill: currentColor; }
+.sim-slot.is-on { background: var(--acc); color: #111; }
+.sim-slot:active { transform: scale(0.92); }
+.sim-upnext { display: grid; justify-items: center; width: 62%; padding: calc(var(--s) * 0.03) calc(var(--s) * 0.05); border: 0; border-radius: 999px; background: rgba(255, 255, 255, 0.12); color: #fff; font: inherit; cursor: pointer; }
+.sim-upnext .k { font-size: calc(var(--s) * 0.032); color: var(--acc); font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; }
+.sim-upnext strong { font-size: calc(var(--s) * 0.048); max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* Gesture toast */
+.sim-toast { top: 17%; left: 50%; translate: -50% 0; padding: 4px 11px; border-radius: 999px; background: rgba(0, 0, 0, 0.62); backdrop-filter: blur(6px); color: #fff; font-size: calc(var(--s) * 0.034); font-weight: 700; white-space: nowrap; opacity: 0; transform: translateY(-6px); transition: opacity 0.2s ease, transform 0.25s ease; pointer-events: none; z-index: 5; }
+.sim-toast.is-on { opacity: 1; transform: none; }
+
+/* Track change */
+.sim-meta.slide-next { animation: sim-next 0.45s cubic-bezier(0.05, 0.7, 0.1, 1); }
+.sim-meta.slide-prev { animation: sim-prev 0.45s cubic-bezier(0.05, 0.7, 0.1, 1); }
+@keyframes sim-next { from { opacity: 0; transform: translateX(18%); } to { opacity: 1; transform: none; } }
+@keyframes sim-prev { from { opacity: 0; transform: translateX(-18%); } to { opacity: 1; transform: none; } }
+
+/* ---- Faces ---- */
+/* Classic: big title, artist in the accent color, progress around the edge. */
+.sim-screen[data-face="classic"] .sim-art { filter: brightness(0.5) saturate(1.1); }
+.sim-screen[data-face="classic"] .sim-scrim { background: radial-gradient(circle at 50% 50%, rgba(0, 0, 0, 0.15), rgba(0, 0, 0, 0.55)); }
+.sim-screen[data-face="classic"] .sim-meta { top: 22%; }
+.sim-screen[data-face="classic"] .sim-artist { font-size: calc(var(--s) * 0.06); margin-bottom: 2%; }
+.sim-screen[data-face="classic"] .sim-title { font-size: calc(var(--s) * 0.15); }
+.sim-screen[data-face="classic"] .sim-time { top: 74%; }
+.sim-screen[data-face="classic"] .sim-controls,
+.sim-screen[data-face="classic"] .sim-linear { display: none; }
+
+/* Expressive: tonal pill controls over a soft, blurred cover. */
+.sim-screen[data-face="expressive"] .sim-art { filter: blur(14px) brightness(0.42) saturate(1.2); }
+.sim-screen[data-face="expressive"] .sim-scrim { background: radial-gradient(circle at 50% 45%, transparent, rgba(0, 0, 0, 0.5)); }
+.sim-screen[data-face="expressive"] .sim-ring { opacity: 0; }
+.sim-screen[data-face="expressive"] .sim-meta { top: 16%; }
+.sim-screen[data-face="expressive"] .sim-title { font-size: calc(var(--s) * 0.068); -webkit-line-clamp: 1; display: block; white-space: nowrap; text-overflow: ellipsis; }
+.sim-screen[data-face="expressive"] .sim-artist { font-size: calc(var(--s) * 0.045); margin-top: 2%; order: 2; }
+.sim-screen[data-face="expressive"] .sim-meta { display: flex; flex-direction: column; }
+.sim-screen[data-face="expressive"] .sim-controls { top: 37%; }
+.sim-screen[data-face="expressive"] .sim-btn.prev,
+.sim-screen[data-face="expressive"] .sim-btn.next { width: calc(var(--s) * 0.19); height: calc(var(--s) * 0.21); border-radius: 38%; background: var(--acc); }
+.sim-screen[data-face="expressive"] .sim-btn.play { width: calc(var(--s) * 0.27); height: calc(var(--s) * 0.27); border-radius: 36%; background: color-mix(in srgb, var(--acc) 45%, #fff); box-shadow: 0 0 0 calc(var(--s) * 0.014) rgba(255, 255, 255, 0.18); }
+.sim-screen[data-face="expressive"].is-playing .sim-btn.play { border-radius: 50%; animation: sim-breathe 2.4s ease-in-out infinite; }
+@keyframes sim-breathe { 50% { box-shadow: 0 0 0 calc(var(--s) * 0.03) rgba(255, 255, 255, 0.1); } }
+.sim-screen[data-face="expressive"] .sim-time { top: 66%; }
+.sim-screen[data-face="expressive"] .sim-linear { top: 74%; left: 32%; right: 32%; }
+.sim-screen[data-face="expressive"] .sim-flash { display: none; }
+
+/* Immersive: the cover fills the screen; text sits low over a gradient. */
+.sim-screen[data-face="immersive"] .sim-art { filter: brightness(0.92); }
+.sim-screen[data-face="immersive"] .sim-scrim { background: linear-gradient(180deg, rgba(0, 0, 0, 0.35) 0%, transparent 22%, transparent 45%, rgba(0, 0, 0, 0.85) 82%); }
+.sim-screen[data-face="immersive"] .sim-ring { opacity: 0; }
+.sim-screen[data-face="immersive"] .sim-clock { color: var(--acc); }
+.sim-screen[data-face="immersive"] .sim-meta { top: 60%; display: flex; flex-direction: column; }
+.sim-screen[data-face="immersive"] .sim-title { font-size: calc(var(--s) * 0.08); -webkit-line-clamp: 1; display: block; white-space: nowrap; text-overflow: ellipsis; }
+.sim-screen[data-face="immersive"] .sim-artist { order: 2; font-size: calc(var(--s) * 0.05); margin-top: 1.5%; }
+.sim-screen[data-face="immersive"] .sim-linear { top: 81%; }
+.sim-screen[data-face="immersive"] .sim-time { top: 84%; font-size: calc(var(--s) * 0.036); }
+.sim-screen[data-face="immersive"] .sim-controls { display: none; }
+
+.sim-screen:not(.is-playing) .sim-art { filter: brightness(0.35) saturate(0.7); }
+.sim-screen[data-face="expressive"]:not(.is-playing) .sim-art { filter: blur(14px) brightness(0.3) saturate(0.8); }
+
+/* ---- Side panel ---- */
+.sim-side { display: grid; gap: 22px; }
+.sim-group h3 { font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ash); margin-bottom: 10px; }
+.sim-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.sim-chip { min-height: 40px; padding: 8px 16px; border: 1px solid var(--carbon-soft); border-radius: 999px; background: transparent; color: var(--snow); font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease; }
+.sim-chip:hover { border-color: var(--sage); }
+.sim-chip.is-active { background: var(--sage); border-color: var(--sage); color: var(--void); }
+.sim-queue, .sim-hints { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.sim-track { display: grid; grid-template-columns: 10px minmax(0, 1fr) auto; align-items: center; gap: 12px; width: 100%; min-height: 44px; padding: 8px 14px; border: 1px solid transparent; border-radius: var(--r-sm); background: transparent; color: var(--snow); font: inherit; text-align: left; cursor: pointer; transition: background 0.2s ease, border-color 0.2s ease; }
+.sim-track .dot { width: 8px; height: 8px; border-radius: 50%; }
+.sim-track strong { font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sim-track span:last-child { color: var(--ash-dim); font-size: 13px; }
+.sim-track:hover { background: var(--sage-wash); }
+.sim-track.is-active { border-color: var(--carbon-soft); background: var(--carbon); }
+.sim-track.is-active strong { color: var(--sage); }
+.sim-hint { display: flex; justify-content: space-between; gap: 12px; width: 100%; padding: 9px 14px; border: 0; border-radius: var(--r-sm); background: transparent; color: var(--snow); font: inherit; font-size: 14px; text-align: left; cursor: pointer; transition: background 0.2s ease; }
+.sim-hint:hover { background: var(--sage-wash); }
+.sim-hint .a { color: var(--ash-dim); text-align: right; }
+.sim-sound { justify-self: start; display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 10px 18px; border: 1px solid var(--carbon-soft); border-radius: var(--r-sm); background: transparent; color: var(--snow); font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease; }
+.sim-sound svg { width: 18px; height: 18px; fill: currentColor; }
+.sim-sound:hover { border-color: var(--sage); }
+.sim-sound[aria-pressed="true"] { background: var(--sage-wash); border-color: var(--sage); color: var(--sage); }
+.sim-note { margin: 0; color: var(--ash-dim); font-size: 13px; max-width: 46ch; }
+.sim-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
+
+@media (max-width: 900px) {
+  .sim-stage { grid-template-columns: 1fr; padding: 24px 18px; gap: 8px; }
+  .sim-side { max-width: 520px; width: 100%; justify-self: center; }
+}
+@media (max-width: 480px) {
+  .sim-device { --s: min(72vw, 300px); }
+  .sim-hint { font-size: 13px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sim-meta.slide-next, .sim-meta.slide-prev, .sim-flash.is-on, .sim-screen[data-face="expressive"].is-playing .sim-btn.play { animation: none; }
+}

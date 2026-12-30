@@ -1,0 +1,141 @@
+/* Svartifoss site motion layer.
+   Adds movement on top of the existing layout without changing it:
+   scroll reveals, ripples, a reading-progress line, a sliding nav underline,
+   hero orbits and softer dialogs. Everything is skipped for reduced motion. */
+
+:root {
+  --mo-ease: cubic-bezier(0.2, 0, 0, 1);
+  --mo-ease-emph: cubic-bezier(0.05, 0.7, 0.1, 1);
+}
+
+/* ---- Reading progress under the sticky nav ---- */
+.mo-progress {
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: 100%;
+  height: 2px;
+  background: var(--sage);
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  pointer-events: none;
+}
+.nav { transition: box-shadow 0.3s var(--mo-ease), background 0.3s var(--mo-ease); }
+.nav.mo-scrolled { box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35); }
+
+/* ---- Nav links: an underline that slides in instead of popping ---- */
+.nav-menu a { position: relative; transition: color 0.2s var(--mo-ease); }
+.nav-menu a[aria-current] { text-decoration: none; }
+.nav-menu a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 8px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--sage);
+  transform: scaleX(0);
+  transform-origin: 50% 50%;
+  transition: transform 0.35s var(--mo-ease-emph);
+}
+.nav-menu a:hover::after { transform: scaleX(0.4); }
+.nav-menu a[aria-current]::after { transform: scaleX(1); }
+
+/* ---- Ripple on buttons and chips ---- */
+.mo-ripple-host { position: relative; overflow: hidden; isolation: isolate; }
+.mo-ripple {
+  position: absolute;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.22;
+  transform: scale(0);
+  pointer-events: none;
+  z-index: -1;
+  animation: mo-ripple 0.6s var(--mo-ease) forwards;
+}
+@keyframes mo-ripple { to { transform: scale(1); opacity: 0; } }
+
+/* Buttons press in slightly. */
+.btn, .nav-download, .compare-face-swatch { transition-property: background, color, border-color, transform, box-shadow; }
+.btn:active, .nav-download:active, .compare-face-swatch:active { transform: scale(0.97); }
+
+/* ---- Scroll reveal ---- */
+.mo-js .mo-reveal {
+  opacity: 0;
+  transform: translateY(26px);
+  transition: opacity 0.7s var(--mo-ease), transform 0.85s var(--mo-ease-emph);
+  transition-delay: var(--mo-delay, 0s);
+}
+.mo-js .mo-reveal.mo-in { opacity: 1; transform: none; }
+
+/* ---- Hero: staggered entrance, orbiting rings and a gently floating watch ---- */
+.mo-js .hero-copy > * { animation: mo-rise 0.8s var(--mo-ease-emph) both; }
+.mo-js .hero-copy > *:nth-child(2) { animation-delay: 0.06s; }
+.mo-js .hero-copy > *:nth-child(3) { animation-delay: 0.12s; }
+.mo-js .hero-copy > *:nth-child(4) { animation-delay: 0.18s; }
+.mo-js .hero-copy > *:nth-child(5) { animation-delay: 0.24s; }
+.mo-js .hero-copy > *:nth-child(6) { animation-delay: 0.3s; }
+.mo-js .hero-copy > *:nth-child(7) { animation-delay: 0.36s; }
+.mo-js .hero-art { animation: mo-zoom 1.1s var(--mo-ease-emph) 0.1s both; }
+@keyframes mo-rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+@keyframes mo-zoom { from { opacity: 0; transform: scale(0.94); } to { opacity: 1; transform: none; } }
+
+.hero-art .mo-orbit {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(108%, 520px);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px var(--carbon-soft);
+  pointer-events: none;
+}
+.hero-art .mo-orbit.two { width: min(84%, 404px); opacity: 0.7; }
+.hero-art .mo-orbit::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: -4px;
+  width: 8px;
+  height: 8px;
+  margin-top: -4px;
+  border-radius: 50%;
+  background: var(--sage);
+  box-shadow: 0 0 18px var(--sage);
+}
+.hero-art .mo-orbit.two::after { left: auto; right: -3px; width: 6px; height: 6px; margin-top: -3px; }
+.hero-art img { animation: mo-float 7s ease-in-out 1.2s infinite; }
+@media (prefers-reduced-motion: no-preference) {
+  .hero-art .mo-orbit { animation: mo-orbit 42s linear infinite; }
+  .hero-art .mo-orbit.two { animation-duration: 30s; animation-direction: reverse; }
+}
+@keyframes mo-orbit { to { rotate: 360deg; } }
+@keyframes mo-float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -8px; } }
+
+/* ---- Compare tool: loading pulse on the chosen face ---- */
+.compare-face-swatch.is-loading .thumb { animation: mo-pulse 1s ease-in-out infinite; }
+@keyframes mo-pulse { 50% { opacity: 0.5; } }
+
+/* ---- Wardrobe rows: tiles rise in one after another ---- */
+.mo-js .mural-row.mo-in > * { animation: mo-tile 0.5s var(--mo-ease-emph) both; animation-delay: calc(var(--mo-i, 0) * 45ms); }
+@keyframes mo-tile { from { opacity: 0; transform: translateY(12px) scale(0.96); } to { opacity: 1; transform: none; } }
+
+/* ---- Lightbox opens with a soft zoom ---- */
+.image-lightbox[open] { animation: mo-dialog 0.38s var(--mo-ease-emph); }
+.image-lightbox[open]::backdrop { animation: mo-fade 0.3s var(--mo-ease); }
+@keyframes mo-dialog { from { opacity: 0; transform: scale(0.94); } to { opacity: 1; transform: none; } }
+@keyframes mo-fade { from { opacity: 0; } to { opacity: 1; } }
+
+/* ---- Mobile menu slides down ---- */
+@media (max-width: 1100px) {
+  .nav-ready.is-open .nav-menu { animation: mo-menu 0.32s var(--mo-ease-emph); }
+}
+@keyframes mo-menu { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .mo-js .mo-reveal { opacity: 1; transform: none; transition: none; }
+  .mo-js .hero-copy > *, .mo-js .hero-art, .hero-art img, .hero-art .mo-orbit, .mo-js .mural-row.mo-in > * { animation: none; }
+  .mo-ripple { display: none; }
+}

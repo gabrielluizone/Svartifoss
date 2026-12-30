@@ -1,7 +1,6 @@
 (function () {
   'use strict';
 
-  var root = document.documentElement;
   var motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
   var reduceMotion = motionQuery.matches;
   function t(key) {
@@ -13,208 +12,72 @@
     else query.addListener(callback);
   }
 
-  // ---- Theme: dark by default (the app's own look), light on request, remembered per browser. ----
-  var themeColor = document.querySelector('meta[name="theme-color"]');
-  function applyTheme(theme) {
-    root.setAttribute('data-theme', theme);
-    if (themeColor) themeColor.setAttribute('content', theme === 'light' ? '#f5faf7' : '#0e1211');
-    document.querySelectorAll('[data-theme-toggle]').forEach(function (button) {
-      button.setAttribute('aria-pressed', String(theme === 'light'));
-    });
+  // The menu stays visible without JavaScript; only a working toggle collapses it.
+  var nav = document.querySelector('.nav');
+  var navToggle = document.querySelector('.nav-toggle');
+  var narrowNav = window.matchMedia('(max-width: 1100px)');
+  function closeNav(restoreFocus) {
+    if (!nav || !navToggle) return;
+    nav.classList.remove('is-open');
+    navToggle.setAttribute('aria-expanded', 'false');
+    if (restoreFocus) navToggle.focus();
   }
-  applyTheme(root.getAttribute('data-theme') === 'light' ? 'light' : 'dark');
-  document.querySelectorAll('[data-theme-toggle]').forEach(function (button) {
-    button.addEventListener('click', function () {
-      var next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
-      applyTheme(next);
-      try { window.localStorage.setItem('svartifoss-theme', next); } catch (ignore) {}
+  if (nav && navToggle) {
+    nav.classList.add('nav-ready');
+    navToggle.addEventListener('click', function () {
+      var isOpen = nav.classList.toggle('is-open');
+      navToggle.setAttribute('aria-expanded', String(isOpen));
     });
-  });
-
-  // ---- Language: the drawer carries a second picker that drives the one languages.js listens to. ----
-  var languageSelect = document.getElementById('language-select');
-  var drawerLanguage = document.getElementById('drawer-language-select');
-  if (languageSelect && drawerLanguage) {
-    drawerLanguage.value = languageSelect.value;
-    drawerLanguage.addEventListener('change', function () {
-      languageSelect.value = drawerLanguage.value;
-      languageSelect.dispatchEvent(new Event('change'));
-    });
-  }
-
-  // ---- Material ripple on buttons, tabs and links that look like buttons. ----
-  document.addEventListener('pointerdown', function (event) {
-    if (reduceMotion || event.button !== 0) return;
-    var host = event.target.closest('.btn, .icon-btn, .nav-link, .drawer-link, .tab, .chip-link, .film-nav');
-    if (!host || host.disabled) return;
-    var rect = host.getBoundingClientRect();
-    var size = Math.max(rect.width, rect.height) * 2.2;
-    var ripple = document.createElement('span');
-    ripple.className = 'ripple';
-    ripple.style.width = ripple.style.height = size + 'px';
-    ripple.style.left = (event.clientX - rect.left - size / 2) + 'px';
-    ripple.style.top = (event.clientY - rect.top - size / 2) + 'px';
-    if (window.getComputedStyle(host).position === 'static') host.style.position = 'relative';
-    host.style.overflow = 'hidden';
-    host.appendChild(ripple);
-    ripple.addEventListener('animationend', function () { ripple.remove(); });
-  });
-
-  // ---- Navigation drawer (modal on narrow screens). ----
-  var drawer = document.getElementById('drawer');
-  var menuButton = document.querySelector('.menu-btn');
-  var drawerClose = drawer && drawer.querySelector('.drawer-close');
-  function openDrawer() {
-    if (!drawer || drawer.open) return;
-    if (drawerLanguage && languageSelect) drawerLanguage.value = languageSelect.value;
-    if (typeof drawer.showModal === 'function') drawer.showModal();
-    else drawer.setAttribute('open', '');
-    if (menuButton) menuButton.setAttribute('aria-expanded', 'true');
-  }
-  function closeDrawer() {
-    if (!drawer || !drawer.open) return;
-    if (typeof drawer.close === 'function') drawer.close();
-    else drawer.removeAttribute('open');
-  }
-  if (drawer && menuButton) {
-    menuButton.addEventListener('click', openDrawer);
-    if (drawerClose) drawerClose.addEventListener('click', closeDrawer);
-    drawer.addEventListener('close', function () { menuButton.setAttribute('aria-expanded', 'false'); });
-    drawer.addEventListener('click', function (event) {
-      // A click on the backdrop lands on the dialog element itself.
-      if (event.target === drawer) closeDrawer();
-    });
-    drawer.querySelectorAll('[data-drawer-link]').forEach(function (link) {
+    nav.querySelectorAll('a[href^="#"]').forEach(function (link) {
       link.addEventListener('click', function () {
-        closeDrawer();
+        var wasOpen = narrowNav.matches && nav.classList.contains('is-open');
+        closeNav(false);
+        // Continue keyboard navigation at the destination after its menu link disappears.
         var target = document.getElementById(link.getAttribute('href').slice(1));
-        if (target) {
+        if (wasOpen && target) {
           if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
-          window.setTimeout(function () { target.focus({ preventScroll: true }); }, 0);
+          target.focus({ preventScroll: true });
         }
       });
     });
-    onMediaChange(window.matchMedia('(min-width: 1081px)'), function (query) { if (query.matches) closeDrawer(); });
+    document.addEventListener('click', function (event) {
+      if (!nav.contains(event.target)) closeNav(false);
+    });
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && nav.classList.contains('is-open')) {
+        event.preventDefault();
+        closeNav(true);
+      }
+    });
+    onMediaChange(narrowNav, function () { if (!narrowNav.matches) closeNav(false); });
   }
 
-  // ---- App bar: tonal when scrolled, plus reading progress; back-to-top FAB. ----
-  var appBar = document.querySelector('.app-bar');
-  var progress = document.querySelector('.scroll-progress');
-  var toTop = document.querySelector('.to-top');
-  var navLinks = Array.prototype.slice.call(document.querySelectorAll('.nav-link[href^="#"], .drawer-link[href^="#"]'));
-  var navSections = navLinks.map(function (link) {
+  // Identify the linked section currently being read without moving keyboard focus.
+  var navSections = Array.prototype.map.call(document.querySelectorAll('.nav-menu a[href^="#"]'), function (link) {
     return { link: link, section: document.getElementById(link.getAttribute('href').slice(1)) };
   }).filter(function (item) { return item.section; });
-  var framePending = false;
-  function onFrame() {
-    framePending = false;
-    var y = window.scrollY;
-    var max = document.documentElement.scrollHeight - window.innerHeight;
-    if (appBar) appBar.classList.toggle('is-scrolled', y > 8);
-    if (progress) progress.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, y / max) : 0) + ')';
-    if (toTop) toTop.classList.toggle('is-shown', y > window.innerHeight * 1.2);
+  var navFramePending = false;
+  function updateCurrentSection() {
+    navFramePending = false;
     if (lightbox && lightbox.open) return;
-    var marker = (appBar ? appBar.getBoundingClientRect().bottom : 0) + Math.min(window.innerHeight * 0.25, 200);
+    var marker = (nav ? nav.getBoundingClientRect().bottom : 0) + Math.min(window.innerHeight * 0.2, 160);
     navSections.forEach(function (item) {
       var bounds = item.section.getBoundingClientRect();
       if (bounds.top <= marker && bounds.bottom > marker) item.link.setAttribute('aria-current', 'location');
       else item.link.removeAttribute('aria-current');
     });
   }
-  function schedule() {
-    if (framePending) return;
-    framePending = true;
-    window.requestAnimationFrame(onFrame);
+  function scheduleCurrentSection() {
+    if (navFramePending) return;
+    navFramePending = true;
+    window.requestAnimationFrame(updateCurrentSection);
   }
-  window.addEventListener('scroll', schedule, { passive: true });
-  window.addEventListener('resize', schedule);
-  window.addEventListener('load', schedule);
-  if (toTop) toTop.addEventListener('click', function () {
-    window.scrollTo({ top: 0, behavior: scrollBehavior() });
-    var brand = document.querySelector('.app-bar .brand');
-    if (brand) brand.focus({ preventScroll: true });
-  });
+  window.addEventListener('scroll', scheduleCurrentSection, { passive: true });
+  window.addEventListener('resize', scheduleCurrentSection);
+  window.addEventListener('load', scheduleCurrentSection);
+  scheduleCurrentSection();
 
-  // ---- Reveal on scroll. Everything is visible without JavaScript or with reduced motion. ----
-  var revealItems = document.querySelectorAll('.reveal');
-  if (!reduceMotion && 'IntersectionObserver' in window) {
-    var revealObserver = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (!entry.isIntersecting) return;
-        entry.target.classList.add('is-visible');
-        revealObserver.unobserve(entry.target);
-      });
-    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.06 });
-    revealItems.forEach(function (item) { revealObserver.observe(item); });
-  } else {
-    revealItems.forEach(function (item) { item.classList.add('is-visible'); });
-  }
-  // A jump link must never land on a still-hidden section.
-  window.addEventListener('hashchange', function () { revealItems.forEach(function (item) { item.classList.add('is-visible'); }); });
-  // Opening the page on a #section link: lazy images above the target can still load and push it down,
-  // so keep the target in place for a few seconds unless the reader starts scrolling on their own.
-  if (window.location.hash.length > 1) {
-    revealItems.forEach(function (item) { item.classList.add('is-visible'); });
-    var hashTarget = document.getElementById(decodeURIComponent(window.location.hash.slice(1)));
-    if (hashTarget) {
-      var holdUntil = Date.now() + 6000;
-      var released = false;
-      var release = function () { released = true; };
-      ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(function (type) {
-        window.addEventListener(type, release, { once: true, passive: true });
-      });
-      var settle = function () {
-        if (released || Date.now() > holdUntil) return;
-        hashTarget.scrollIntoView({ behavior: 'instant' });
-      };
-      document.addEventListener('load', function (event) { if (event.target.tagName === 'IMG') settle(); }, true);
-      // Any reflow above the target (late images, fonts, a resized window) moves it, so follow the page's height too.
-      if ('ResizeObserver' in window) {
-        var heightWatch = new ResizeObserver(function () {
-          if (released || Date.now() > holdUntil) { heightWatch.disconnect(); return; }
-          settle();
-        });
-        heightWatch.observe(document.body);
-      }
-      window.addEventListener('resize', settle);
-      requestAnimationFrame(settle);
-      window.addEventListener('load', settle);
-      if (document.fonts && document.fonts.ready) document.fonts.ready.then(settle);
-    }
-  }
-
-  // ---- Tabs for the overlay wardrobe (all panels stay visible without JavaScript). ----
-  document.querySelectorAll('[data-tabs]').forEach(function (container) {
-    var list = container.querySelector('[role="tablist"]');
-    if (!list) return;
-    var tabs = Array.prototype.slice.call(list.querySelectorAll('[role="tab"]'));
-    function select(tab, focus) {
-      tabs.forEach(function (item) {
-        var active = item === tab;
-        item.setAttribute('aria-selected', String(active));
-        item.tabIndex = active ? 0 : -1;
-        var panel = document.getElementById(item.getAttribute('aria-controls'));
-        if (panel) panel.hidden = !active;
-      });
-      if (focus) tab.focus();
-    }
-    tabs.forEach(function (tab, index) {
-      tab.addEventListener('click', function () { select(tab, false); });
-      tab.addEventListener('keydown', function (event) {
-        var next = null;
-        if (event.key === 'ArrowRight') next = tabs[(index + 1) % tabs.length];
-        else if (event.key === 'ArrowLeft') next = tabs[(index - 1 + tabs.length) % tabs.length];
-        else if (event.key === 'Home') next = tabs[0];
-        else if (event.key === 'End') next = tabs[tabs.length - 1];
-        if (next) { event.preventDefault(); select(next, true); }
-      });
-    });
-    list.hidden = false;
-    container.classList.add('tabs-ready');
-    select(tabs.filter(function (tab) { return tab.getAttribute('aria-selected') === 'true'; })[0] || tabs[0], false);
-  });
-
-  // ---- Accessible screenshot preview. Source labels are kept separate from button labels. ----
+  // Accessible screenshot preview. Source labels are kept separate from button labels.
   var lightbox = document.getElementById('image-lightbox');
   var lightboxImage = document.getElementById('lightbox-image');
   var lightboxCaption = document.getElementById('lightbox-caption');
@@ -238,6 +101,7 @@
     var img = imageForSurface(surface);
     if (!img) return;
     surface.setAttribute('aria-label', t('Open enlarged image') + ': ' + labelForSurface(surface, img));
+    surface.setAttribute('data-zoom-label', t('Expand'));
   }
   function lockBodyScroll() {
     if (bodyScrollState) return;
@@ -270,7 +134,7 @@
     if (!lightbox || !lightboxImage || lightbox.open) return;
     var img = imageForSurface(surface);
     if (!img) return;
-    closeDrawer();
+    closeNav(false);
     lightboxOpener = surface;
     var label = labelForSurface(surface, img);
     lightboxImage.src = img.currentSrc || img.src;
@@ -299,9 +163,10 @@
       finishLightboxClose();
     }
   }
-  document.querySelectorAll('.hero-art, .slideshow, .face-tile, .mural-cell, .film-card, .control-shot, .content-shot, .compare-track, .detail-card-thumb, .theme-card-preview').forEach(function (surface) {
+  document.querySelectorAll('.hero-art, .slideshow, .face-tile, .mural-cell, .spec-card, .film-card, .control-shot, .content-shot, .compare-track').forEach(function (surface) {
     if (surface.closest('[aria-hidden="true"]') || !imageForSurface(surface)) return;
-    surface.setAttribute('data-preview-label', surface.getAttribute('aria-label') || 'Svartifoss preview');
+    surface.setAttribute('data-preview-label', surface.getAttribute('data-i18n-aria-label-source') ||
+      surface.getAttribute('aria-label') || 'Svartifoss preview');
     surface.classList.add('zoom-surface');
     surface.setAttribute('tabindex', '0');
     surface.setAttribute('role', 'button');
@@ -326,7 +191,7 @@
   }
   if (lightboxClose) lightboxClose.addEventListener('click', closeLightbox);
 
-  // ---- Slides pause while being inspected, in background tabs, and for reduced motion. ----
+  // Slides pause while being inspected, in background tabs, and for reduced motion.
   var slideshows = [];
   function initSlideshow(el, intervalMs) {
     if (!el) return;
@@ -352,7 +217,7 @@
       toggle.textContent = t(isPaused() ? 'Play slideshow' : 'Pause slideshow');
       toggle.setAttribute('aria-pressed', String(isPaused()));
     }
-    function scheduleSlide() {
+    function schedule() {
       window.clearTimeout(timer);
       timer = null;
       if (isPaused() || hovered || focused || document.hidden || (lightbox && lightbox.open)) return;
@@ -364,10 +229,8 @@
           index = next;
           slides[index].classList.add('is-active');
           updateSurfaceLabel(el);
-        } else if (slides[next].loading === 'lazy') {
-          slides[next].loading = 'eager';
         }
-        scheduleSlide();
+        schedule();
       }, intervalMs);
     }
     toggle.addEventListener('click', function () {
@@ -375,27 +238,27 @@
       userPaused = !playing;
       motionOverride = playing;
       updateToggle();
-      scheduleSlide();
+      schedule();
     });
     el.addEventListener('pointerenter', function (event) {
       if (event.pointerType === 'touch') return;
       hovered = true;
-      scheduleSlide();
+      schedule();
     });
-    el.addEventListener('pointerleave', function () { hovered = false; scheduleSlide(); });
-    el.addEventListener('focusin', function () { focused = true; scheduleSlide(); });
+    el.addEventListener('pointerleave', function () { hovered = false; schedule(); });
+    el.addEventListener('focusin', function () { focused = true; schedule(); });
     el.addEventListener('focusout', function (event) {
       focused = el.contains(event.relatedTarget);
-      scheduleSlide();
+      schedule();
     });
-    document.addEventListener('visibilitychange', scheduleSlide);
-    if (lightbox) lightbox.addEventListener('close', scheduleSlide);
+    document.addEventListener('visibilitychange', schedule);
+    if (lightbox) lightbox.addEventListener('close', schedule);
     slideshows.push({
       updateLabel: updateToggle,
-      motionChanged: function () { motionOverride = false; updateToggle(); scheduleSlide(); }
+      motionChanged: function () { motionOverride = false; updateToggle(); schedule(); }
     });
     updateToggle();
-    scheduleSlide();
+    schedule();
   }
   initSlideshow(document.querySelector('[data-slideshow="watch"]'), 4000);
   initSlideshow(document.querySelector('[data-slideshow="phone"]'), 4800);
@@ -404,7 +267,7 @@
     slideshows.forEach(function (slideshow) { slideshow.motionChanged(); });
   });
 
-  // ---- Commit the comparison only after all four images load; stale requests never win. ----
+  // Commit the comparison only after all four images load; stale requests never win.
   var FACE_DISPLAY_NAMES = {
     classic: 'Classic', expressive: 'Expressive', poster: 'Poster', studio: 'Studio',
     material: 'Material', immersive: 'Immersive', carousel: 'Carousel', chat: 'Chat',
@@ -492,7 +355,7 @@
     });
   }
 
-  // ---- Horizontal strips keep native wheel/touch scrolling and support deliberate mouse drags. ----
+  // Horizontal strips keep native wheel/touch scrolling and support deliberate mouse drags.
   function enableMouseDrag(strip) {
     var pointer = null;
     var startX = 0;
@@ -544,18 +407,17 @@
       suppressClick = false;
     }, true);
   }
-  document.querySelectorAll('.filmstrip').forEach(function (strip) {
+  document.querySelectorAll('.filmstrip-wrap').forEach(function (wrap) {
+    var strip = wrap.querySelector('.filmstrip');
+    var previous = wrap.querySelector('.film-nav.prev');
+    var next = wrap.querySelector('.film-nav.next');
+    if (!strip) return;
     enableMouseDrag(strip);
-    var controls = document.querySelector('[data-strip="' + strip.id + '"]');
-    if (!controls) return;
-    var previous = controls.querySelector('.film-nav.prev');
-    var next = controls.querySelector('.film-nav.next');
     if (!previous || !next) return;
     function step() {
       var card = strip.querySelector('.film-card, .face-tile');
-      var gap = parseFloat(window.getComputedStyle(strip).columnGap) || 18;
-      var perView = card ? Math.max(1, Math.floor(strip.clientWidth / (card.offsetWidth + gap)) - 1) : 2;
-      return card ? (card.offsetWidth + gap) * perView : 300;
+      var gap = parseFloat(window.getComputedStyle(strip).gap) || 18;
+      return card ? (card.offsetWidth + gap) * 2 : 300;
     }
     function updateNavState() {
       previous.disabled = strip.scrollLeft <= 1;
@@ -569,8 +431,6 @@
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(updateNavState);
     updateNavState();
   });
-
-  // ---- Release facts from GitHub (same sources and rules as the published page). ----
   function setText(key, value) {
     document.querySelectorAll('[data-stat="' + key + '"]').forEach(function (el) {
       el.setAttribute('data-i18n-dynamic', '');
@@ -605,7 +465,9 @@
     })
     .catch(function () { setText('version', t('See releases')); });
 
-  // Phone APK downloads across every GitHub release (about one per installation), as on the published page.
+  // Downloads of the phone APK across every GitHub release, prereleases included. The phone app is the one file
+  // every installation needs, so it counts about one download per installation; adding the watch APK would count
+  // the same person twice. The page is 100 releases and the repository has about 20, so there is no paging.
   var githubDownloads = null;
   function renderDownloads() {
     setText('downloads', githubDownloads === null ? '–' : githubDownloads.toLocaleString(document.documentElement.lang || 'en'));
@@ -622,6 +484,7 @@
       releases.forEach(function (release) {
         if (!release || release.draft) return;
         (release.assets || []).forEach(function (asset) {
+          // Besides mobile-release.apk, the pre-2.0 builds were named MusicCenter-mobile-… and SvartMusicCenter-mobile-….
           if (!/mobile.*\.apk$/i.test(asset.name) || !Number.isFinite(asset.download_count)) return;
           total += asset.download_count;
           counted = true;
@@ -634,7 +497,6 @@
     .catch(function () {});
 
   document.addEventListener('svartifoss:languagechange', function () {
-    if (drawerLanguage && languageSelect) drawerLanguage.value = languageSelect.value;
     updateCompareLabels();
     updateCompareStatus(compareMessage);
     zoomSurfaces.forEach(updateSurfaceLabel);
@@ -642,6 +504,4 @@
     setText('version', releaseVersion || t('See releases'));
     renderDownloads();
   });
-
-  schedule();
 })();

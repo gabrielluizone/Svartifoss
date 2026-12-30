@@ -301,14 +301,52 @@
   add("Configuring Svartifoss on the phone app", "Configuração do Svartifoss no app do telefone", "Configuración de Svartifoss en la app del teléfono", "Stillingar Svartifoss í símaforritinu");
   add("The configured now-playing screen live on the watch, cycling through faces", "Layouts do player configurados no relógio", "Diseños del reproductor configurados en el reloj", "Stillt útlit spilarans, í beinni í úrinu, skiptir á milli skífa");
 
-  // Strings used only by the redesigned preview in docs/dev/.
-  add('All layouts', 'Todos os layouts', 'Todos los diseños', 'Öll útlit');
-  add('Switch theme', 'Alternar tema claro/escuro', 'Cambiar tema claro/oscuro', 'Skipta á milli ljóss og dökks þema');
-  add('Open menu', 'Abrir menu', 'Abrir menú', 'Opna valmynd');
-  add('Close menu', 'Fechar menu', 'Cerrar menú', 'Loka valmynd');
-  add('Back to top', 'Voltar ao topo', 'Volver arriba', 'Aftur efst');
-  add('Overlay styles', 'Estilos das sobreposições', 'Estilos de las superposiciones', 'Stílar yfirlaga');
-  add('Changelog', 'Novidades', 'Novedades', 'Breytingaskrá');
+  add('Live demo', 'Demonstração', 'Demostración', 'Prufa');
+  add('A watch on the page. Press play.', 'Um relógio na página. Aperte o play.', 'Un reloj en la página. Dale a reproducir.', 'Úr á síðunni. Ýttu á spila.');
+  add('This is a simulated Svartifoss player running in your browser. Tap, swipe and turn the crown to feel the controls before you install anything.', 'Este é um player do Svartifoss simulado no seu navegador. Toque, deslize e gire a coroa para sentir os controles antes de instalar qualquer coisa.', 'Este es un reproductor de Svartifoss simulado en tu navegador. Toca, desliza y gira la corona para probar los controles antes de instalar nada.', 'Þetta er hermdur Svartifoss-spilari sem keyrir í vafranum þínum. Pikkaðu, strjúktu og snúðu krónunni til að prófa stjórnunina áður en þú setur nokkuð upp.');
+  add('Face', 'Face', 'Esfera', 'Skífa');
+  add('Queue', 'Fila', 'Cola', 'Biðröð');
+  add('Try it', 'Experimente', 'Pruébalo', 'Prófaðu');
+  add('Tap the center', 'Toque no centro', 'Toca el centro', 'Pikkaðu í miðjuna');
+  add('Play / pause', 'Tocar / pausar', 'Reproducir / pausar', 'Spila / gera hlé');
+  add('Swipe left or right', 'Deslize para os lados', 'Desliza a los lados', 'Strjúktu til hliðar');
+  add('Next / previous track', 'Próxima / faixa anterior', 'Pista siguiente / anterior', 'Næsta / fyrra lag');
+  add('Drag along the edge', 'Arraste pela borda', 'Arrastra por el borde', 'Dragðu eftir brúninni');
+  add('Seek', 'Avançar ou voltar', 'Buscar', 'Spóla');
+  add('Scroll or turn the crown', 'Role ou gire a coroa', 'Desplaza o gira la corona', 'Skrunaðu eða snúðu krónunni');
+  add('Volume', 'Volume', 'Volumen', 'Hljóðstyrkur');
+  add('Double-tap', 'Toque duplo', 'Doble toque', 'Tvípikk');
+  add('Quick panel', 'Painel rápido', 'Panel rápido', 'Flýtispjald');
+  add('Play a demo tune', 'Tocar uma música de demonstração', 'Reproducir una melodía de prueba', 'Spila prufulag');
+  add('Stop the demo tune', 'Parar a música de demonstração', 'Detener la melodía de prueba', 'Stöðva prufulagið');
+  add('The demo tune is generated in your browser, not the real song. In the app, every one of these inputs can run a different action, and there are seventeen faces to choose from.', 'A música de demonstração é gerada no seu navegador, não é a faixa real. No app, cada um desses comandos pode executar uma ação diferente, e há dezessete faces para escolher.', 'La melodía de prueba se genera en tu navegador, no es la canción real. En la app, cada uno de estos gestos puede ejecutar una acción distinta y hay diecisiete esferas para elegir.', 'Prufulagið er búið til í vafranum þínum, ekki raunverulega lagið. Í forritinu getur hver þessara inntaka keyrt mismunandi aðgerð og það eru sautján skífur í boði.');
+  add('Up next', 'A seguir', 'A continuación', 'Næst');
+  add('Crown: press to play or pause, scroll to change volume', 'Coroa: pressione para tocar ou pausar, role para mudar o volume', 'Corona: pulsa para reproducir o pausar, desplaza para cambiar el volumen', 'Króna: ýttu til að spila eða gera hlé, skrunaðu til að breyta hljóðstyrk');
+  add('Simulated watch. Space plays or pauses, arrow keys skip tracks and change volume, Q opens the quick panel.', 'Relógio simulado. Espaço toca ou pausa, as setas trocam de faixa e mudam o volume, Q abre o painel rápido.', 'Reloj simulado. Espacio reproduce o pausa, las flechas cambian de pista y de volumen, Q abre el panel rápido.', 'Hermt úr. Bilslá spilar eða gerir hlé, örvar skipta um lag og breyta hljóðstyrk, Q opnar flýtispjaldið.');
+  add('Previous track', 'Faixa anterior', 'Pista anterior', 'Fyrra lag');
+  add('Play or pause', 'Tocar ou pausar', 'Reproducir o pausar', 'Spila eða gera hlé');
+  add('Next track', 'Próxima faixa', 'Pista siguiente', 'Næsta lag');
+  add('Shuffle', 'Aleatório', 'Aleatorio', 'Stokka');
+  add('Like', 'Curtir', 'Me gusta', 'Líkar');
+  add('Repeat', 'Repetir', 'Repetir', 'Endurtaka');
+  add('Choose a face', 'Escolha uma face', 'Elige una esfera', 'Veldu skífu');
+  add('Tap', 'Toque', 'Toque', 'Pikk');
+  add('Play', 'Tocar', 'Reproducir', 'Spila');
+  add('Pause', 'Pausar', 'Pausar', 'Hlé');
+  add('Swipe left', 'Deslizar à esquerda', 'Deslizar a la izquierda', 'Strjúka til vinstri');
+  add('Swipe right', 'Deslizar à direita', 'Deslizar a la derecha', 'Strjúka til hægri');
+  add('Edge drag', 'Arrastar na borda', 'Arrastrar el borde', 'Draga brún');
+  add('Crown', 'Coroa', 'Corona', 'Króna');
+  add('Crown press', 'Pressionar a coroa', 'Pulsar la corona', 'Ýta á krónu');
+  add('Shuffle on', 'Aleatório ligado', 'Aleatorio activado', 'Stokkun á');
+  add('Shuffle off', 'Aleatório desligado', 'Aleatorio desactivado', 'Stokkun af');
+  add('Repeat one on', 'Repetir faixa ligado', 'Repetir pista activado', 'Endurtaka lag á');
+  add('Repeat off', 'Repetir desligado', 'Repetir desactivado', 'Endurtaka af');
+  add('Liked', 'Curtida', 'Te gusta', 'Líkað');
+  add('Like removed', 'Curtida removida', 'Me gusta quitado', 'Hætt við líkar');
+  add('Now playing', 'Tocando agora', 'Reproduciendo', 'Í spilun');
+  add('Playing', 'Tocando', 'Reproduciendo', 'Í spilun');
+  add('Paused', 'Pausado', 'En pausa', 'Í hléi');
 
   var htmlCopy = {
     'hero.badge': {
