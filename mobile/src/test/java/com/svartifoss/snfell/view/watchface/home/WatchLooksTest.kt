@@ -25,8 +25,9 @@ class WatchLooksTest {
     private fun build(
             profiles: List<WatchThemeProfile> = mine,
             showArchived: Boolean = false,
-            active: AppearanceContext = AppearanceContext.BuiltIn("classic")
-    ) = WatchLooks.build(profiles, faces, archived, showArchived, active)
+            active: AppearanceContext = AppearanceContext.BuiltIn("classic"),
+            favorites: List<String> = emptyList()
+    ) = WatchLooks.build(profiles, faces, archived, showArchived, active, favorites)
 
     private fun List<WatchLookTile>.keys() = map { it.look.key }
 
@@ -69,6 +70,25 @@ class WatchLooksTest {
     fun `an active theme missing from the library marks its layout`() {
         val tiles = build(active = AppearanceContext.Custom("lost", "verse", schema = 1, revision = 1))
         assertEquals(listOf("verse"), tiles.filter { it.applied }.map { it.look.key })
+    }
+
+    @Test
+    fun `favorites lead in their own order and are not repeated`() {
+        val tiles = build(favorites = listOf("studio", "custom:b"))
+        assertEquals(
+                listOf("studio", "custom:b", "custom:a", "classic", "expressive", "verse", "community"),
+                tiles.keys())
+        assertEquals(listOf("studio", "custom:b"), tiles.filter { it.favorite }.map { it.look.key })
+    }
+
+    @Test
+    fun `an archived layout that is a favorite is not hidden`() {
+        assertEquals("vinyl", build(favorites = listOf("vinyl")).keys().first())
+    }
+
+    @Test
+    fun `a favorite that was deleted leaves no tile`() {
+        assertEquals(build().keys(), build(favorites = listOf("custom:gone")).keys())
     }
 
     @Test

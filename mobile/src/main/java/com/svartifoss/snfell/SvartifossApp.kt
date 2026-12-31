@@ -27,6 +27,7 @@ import com.matejdro.wearutils.logging.FileLogger
 import dagger.android.AndroidInjector
 import dagger.android.DispatchingAndroidInjector
 import dagger.android.HasAndroidInjector
+import com.svartifoss.snfell.view.watchface.theme.ThemeRecency
 import com.svartifoss.snfell.view.watchface.theme.WatchThemeRepository
 import com.svartifoss.snfell.view.settings.AppLanguage
 import com.svartifoss.snfell.view.Notice
@@ -123,6 +124,7 @@ class SvartifossApp : Application(), HasAndroidInjector {
         } catch (e: RuntimeException) {
             Timber.w(e, "Could not publish the custom theme list to the watch")
         }
+        ThemeRecency.start(this)
         // Same once-per-process republish, for the same reason: a font imported while the watch was
         // unreachable - or by a build from before this path existed - has no other occasion to be
         // sent. It is free when nothing changed, since the DataItem's payload is the font's own

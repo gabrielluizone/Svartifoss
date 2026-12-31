@@ -5,6 +5,7 @@ import android.content.Intent
 import android.content.res.ColorStateList
 import android.graphics.Color
 import android.os.Bundle
+import android.view.HapticFeedbackConstants
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -17,23 +18,34 @@ import android.widget.TextView
 import androidx.appcompat.app.AlertDialog
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.graphics.ColorUtils
+import androidx.core.view.AccessibilityDelegateCompat
+import androidx.core.view.ViewCompat
+import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
 import androidx.core.widget.doAfterTextChanged
 import androidx.lifecycle.lifecycleScope
 import androidx.preference.PreferenceManager
+import androidx.recyclerview.widget.DiffUtil
+import androidx.recyclerview.widget.ItemTouchHelper
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.svartifoss.snfell.view.Notice
 import kotlinx.coroutines.launch
 import com.google.android.material.button.MaterialButton
 import com.google.android.material.card.MaterialCardView
+import com.google.android.material.chip.Chip
 import com.google.android.material.textfield.TextInputEditText
 import com.google.android.material.textfield.TextInputLayout
 import com.svartifoss.snfell.R
 import com.svartifoss.snfell.common.AppearanceContext
+import com.svartifoss.snfell.common.FavoriteThemes
+import com.svartifoss.snfell.common.FavoriteThemesOrder
 import com.svartifoss.snfell.common.ThemeAppearance
+import com.svartifoss.snfell.common.ThemeKey
+import com.svartifoss.snfell.common.ThemeSections
 import com.svartifoss.snfell.view.SvtfsAccent
 import com.svartifoss.snfell.view.SvtfsActivity
 import com.svartifoss.snfell.view.SystemBars
+import com.svartifoss.snfell.view.applySvtfsDialogStyling
 import com.svartifoss.snfell.view.watchface.WatchPreviewView
 import com.svartifoss.snfell.view.watchface.home.WatchLookThumbnailer
 import kotlin.math.roundToInt
@@ -54,6 +66,11 @@ class WatchThemesActivity : SvtfsActivity() {
     private lateinit var preview: WatchPreviewView
     private lateinit var activeName: TextView
     private lateinit var activeLayout: TextView
+    private lateinit var themeList: RecyclerView
+    private lateinit var favorites: ThemeFavorites
+    /** When each theme was last worn, as it stood when this screen came to the front: a favorite
+     *  that jumped to the top the moment it was tapped would move the list under the finger. */
+    private var lastUsed: Map<String, Long> = emptyMap()
     private var accentColor: Int = Color.WHITE
     private val accountRepository = CommunityThemeAccountRepository()
 
@@ -95,6 +112,8 @@ class WatchThemesActivity : SvtfsActivity() {
 
         repository = WatchThemeRepository(this)
         defaultPrefs = PreferenceManager.getDefaultSharedPreferences(this)
+        favorites = ThemeFavorites(defaultPrefs)
+        lastUsed = ThemeRecency.timestamps(this)
         repository.captureActive(defaultPrefs)
         accentColor = SvtfsAccent.contrastSafe(this, SvtfsAccent.resolve(this))
 
@@ -122,15 +141,19 @@ class WatchThemesActivity : SvtfsActivity() {
                 onApplyBuiltIn = ::applyBuiltIn,
                 onApplyCustom = ::applyCustom,
                 onMoreBuiltIn = ::showBuiltInMenu,
-                onMoreCustom = ::showCustomMenu)
+                onMoreCustom = ::showCustomMenu,
+                onFavorite = ::toggleFavorite,
+                onOrder = ::showFavoritesOrderDialog)
         pictures = WatchLookThumbnailer(this).also { renderer ->
             renderer.listener = WatchLookThumbnailer.Listener { key, _ -> adapter.redraw(key) }
         }
-        SystemBars.runBehind(this, findViewById(R.id.theme_list))
-        findViewById<RecyclerView>(R.id.theme_list).apply {
+        themeList = findViewById(R.id.theme_list)
+        SystemBars.runBehind(this, themeList)
+        themeList.apply {
             layoutManager = LinearLayoutManager(this@WatchThemesActivity)
             adapter = this@WatchThemesActivity.adapter
         }
+        ItemTouchHelper(FavoriteDrag()).attachToRecyclerView(themeList)
         refreshScreen()
         // Fetched once per screen visit, not per row: this is a Firestore read, and every custom
         // row shares the same name. Rows show "Custom theme" until it resolves (or forever, if
@@ -150,6 +173,7 @@ class WatchThemesActivity : SvtfsActivity() {
         super.onResume()
         if (::repository.isInitialized) {
             repository.captureActive(defaultPrefs)
+            lastUsed = ThemeRecency.timestamps(this)
             // Anything can have been edited while another screen was in front; the old pictures
             // stay up until each new one is drawn.
             pictures?.invalidateAll()
@@ -163,7 +187,8 @@ class WatchThemesActivity : SvtfsActivity() {
         super.onDestroy()
     }
 
-    private fun refreshScreen() {
+    /** [keepPlace] keeps the rows on screen where they are and moves only the ones that changed. */
+    private fun refreshScreen(keepPlace: Boolean = false) {
         val appearance = ThemeAppearance.resolve(defaultPrefs)
         val profiles = repository.load()
         val activeProfile = (appearance as? AppearanceContext.Custom)?.let { custom ->
@@ -182,25 +207,153 @@ class WatchThemesActivity : SvtfsActivity() {
                 R.string.watch_theme_preview_description) + ". " + displayName
         preview.refresh()
 
+        val favoriteKeys = favorites.ordered(lastUsed)
+        val sections = ThemeSections.of<ThemeRow.Theme>(
+                favorites = favoriteKeys,
+                custom = profiles.map { ThemeRow.Custom(it) },
+                builtIn = listedBuiltInFaces(
+                        allowedFaces = ThemeAppearance.ALLOWED_BASE_FACES,
+                        archivedFaces = ArchivedFaces.KEYS,
+                        showArchived = defaultPrefs.getBoolean(
+                                QuickThemeSwitch.SHOW_ARCHIVED_PREF, false),
+                        activeFace = appearance.baseFace,
+                        favorites = favoriteKeys)
+                        .map { ThemeRow.BuiltIn(it) },
+                keyOf = ThemeRow.Theme::key)
         val rows = buildList<ThemeRow> {
-            // The user's own themes lead, ahead of the eighteen built-in faces, matching the
+            // Favorites lead, then the user's own themes, ahead of the built-in faces, matching the
             // on-watch picker. Someone who has saved themes is almost always switching between
             // *those*, and behind the whole built-in list they were a scroll away every time.
-            // The header is omitted when there are none: an empty titled section promises content
-            // that never arrives, and the Create button above already offers the way in.
-            if (profiles.isNotEmpty()) {
-                add(ThemeRow.Header(getString(R.string.watch_theme_custom_section)))
-                profiles.forEach { add(ThemeRow.Custom(it)) }
+            // A header is omitted when its section is empty: an empty titled section promises
+            // content that never arrives. The Create button above already offers the way in to a
+            // theme of one's own, and the star on every row the way in to the favorites.
+            if (sections.favorites.isNotEmpty()) {
+                add(ThemeRow.FavoritesHeader(favorites.order, sections.favorites.size))
+                sections.favorites.forEach { add(it.asFavorite()) }
             }
-            add(ThemeRow.Header(getString(R.string.watch_theme_built_in_section)))
-            listedBuiltInFaces(
-                    allowedFaces = ThemeAppearance.ALLOWED_BASE_FACES,
-                    archivedFaces = ArchivedFaces.KEYS,
-                    showArchived = defaultPrefs.getBoolean(QuickThemeSwitch.SHOW_ARCHIVED_PREF, false),
-                    activeFace = appearance.baseFace)
-                    .forEach { face -> add(ThemeRow.BuiltIn(face)) }
+            if (sections.custom.isNotEmpty()) {
+                add(ThemeRow.Header(getString(R.string.watch_theme_custom_section)))
+                addAll(sections.custom)
+            }
+            if (sections.builtIn.isNotEmpty()) {
+                add(ThemeRow.Header(getString(R.string.watch_theme_built_in_section)))
+                addAll(sections.builtIn)
+            }
         }
-        adapter.submit(rows, appearance)
+        // A list resting at its top stays there, or a first favorite would appear above the screen
+        // with nothing to say that it did.
+        val atTop = !themeList.canScrollVertically(-1)
+        adapter.submit(rows, appearance, keepPlace)
+        if (keepPlace && atTop) themeList.scrollToPosition(0)
+    }
+
+    private fun toggleFavorite(row: ThemeRow.Theme) {
+        val name = when (row) {
+            is ThemeRow.BuiltIn -> WatchThemeRepository.displayNameForFace(this, row.face)
+            is ThemeRow.Custom -> row.profile.name
+        }
+        favorites.toggle(
+                this, row.key, favorite = !row.favorite, name = name,
+                picture = pictures?.picture(row.key)) {
+            if (!isDestroyed) refreshScreen(keepPlace = true)
+        }
+        refreshScreen(keepPlace = true)
+    }
+
+    /** The same stock single-choice dialog as the community gallery's sort. */
+    private fun showFavoritesOrderDialog() {
+        val orders = FavoriteThemesOrder.values()
+        val dialog = AlertDialog.Builder(this)
+                .setTitle(R.string.watch_theme_favorites_order)
+                .setSingleChoiceItems(
+                        orders.map { getString(orderLabel(it)) }.toTypedArray(),
+                        orders.indexOf(favorites.order)) { shown, position ->
+                    favorites.order = orders[position]
+                    lastUsed = ThemeRecency.timestamps(this)
+                    refreshScreen(keepPlace = true)
+                    shown.dismiss()
+                }
+                .setNegativeButton(android.R.string.cancel, null)
+                .create()
+        dialog.setOnShowListener {
+            dialog.applySvtfsDialogStyling(accent = SvtfsAccent.resolve(this))
+        }
+        dialog.show()
+    }
+
+    private fun orderLabel(order: FavoriteThemesOrder): Int = when (order) {
+        FavoriteThemesOrder.MANUAL -> R.string.watch_theme_favorites_order_manual
+        FavoriteThemesOrder.LAST_USED -> R.string.watch_theme_favorites_order_last_used
+    }
+
+    /** Moves the favorite [key] by one place: the way to reorder without dragging. */
+    private fun moveFavorite(key: String, steps: Int): Boolean {
+        val shown = adapter.favoriteKeys()
+        val moved = FavoriteThemes.moved(shown, key, steps)
+        if (moved == shown) return false
+        favorites.reorder(moved)
+        refreshScreen(keepPlace = true)
+        themeList.announceForAccessibility(getString(
+                R.string.actions_moved_to_position,
+                adapter.nameOf(key), moved.indexOf(key) + 1, moved.size))
+        return true
+    }
+
+    /** Adds Move up and Move down to a favorite's menu while the order is the user's own. */
+    private fun PopupMenu.addMoves(key: String) {
+        if (favorites.order != FavoriteThemesOrder.MANUAL) return
+        val shown = adapter.favoriteKeys()
+        val position = shown.indexOf(key)
+        if (position > 0) menu.add(0, MENU_MOVE_UP, 10, R.string.actions_move_up)
+        if (position in 0 until shown.lastIndex) {
+            menu.add(0, MENU_MOVE_DOWN, 11, R.string.actions_move_down)
+        }
+    }
+
+    /**
+     * Touch and hold on a favorite, then drag it to its place among the favorites. Nothing else on
+     * the screen moves, and neither does a favorite while the order is the last used one.
+     */
+    private inner class FavoriteDrag : ItemTouchHelper.SimpleCallback(
+            ItemTouchHelper.UP or ItemTouchHelper.DOWN, 0) {
+
+        private var moved = false
+
+        override fun getDragDirs(list: RecyclerView, holder: RecyclerView.ViewHolder): Int =
+                if (adapter.canDrag(holder.bindingAdapterPosition)) super.getDragDirs(list, holder) else 0
+
+        override fun canDropOver(
+                list: RecyclerView,
+                current: RecyclerView.ViewHolder,
+                target: RecyclerView.ViewHolder
+        ): Boolean = adapter.canDrag(target.bindingAdapterPosition)
+
+        override fun onMove(
+                list: RecyclerView,
+                holder: RecyclerView.ViewHolder,
+                target: RecyclerView.ViewHolder
+        ): Boolean {
+            moved = adapter.move(holder.bindingAdapterPosition, target.bindingAdapterPosition) || moved
+            return true
+        }
+
+        override fun onSwiped(holder: RecyclerView.ViewHolder, direction: Int) = Unit
+
+        override fun onSelectedChanged(holder: RecyclerView.ViewHolder?, state: Int) {
+            super.onSelectedChanged(holder, state)
+            // A picture that arrives redraws its row, which would drop the one being dragged.
+            pictures?.hold(state == ItemTouchHelper.ACTION_STATE_DRAG)
+            if (state == ItemTouchHelper.ACTION_STATE_DRAG) {
+                holder?.itemView?.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS)
+            }
+        }
+
+        override fun clearView(list: RecyclerView, holder: RecyclerView.ViewHolder) {
+            super.clearView(list, holder)
+            if (!moved) return
+            moved = false
+            favorites.reorder(adapter.favoriteKeys())
+        }
     }
 
     private fun applyBuiltIn(face: String) {
@@ -275,6 +428,8 @@ class WatchThemesActivity : SvtfsActivity() {
             menu.add(0, MENU_RENAME, 2, R.string.watch_theme_rename)
             menu.add(0, MENU_DUPLICATE, 3, R.string.watch_theme_duplicate)
             menu.add(0, MENU_DELETE, 4, R.string.watch_theme_delete)
+            val key = ThemeKey.custom(profile.id)
+            addMoves(key)
             setOnMenuItemClickListener { item ->
                 when (item.itemId) {
                     MENU_CUSTOMIZE -> customize(profile)
@@ -282,6 +437,8 @@ class WatchThemesActivity : SvtfsActivity() {
                     MENU_RENAME -> showRenameDialog(profile)
                     MENU_DUPLICATE -> duplicate(profile)
                     MENU_DELETE -> confirmDelete(profile)
+                    MENU_MOVE_UP -> moveFavorite(key, -1)
+                    MENU_MOVE_DOWN -> moveFavorite(key, 1)
                 }
                 true
             }
@@ -292,13 +449,14 @@ class WatchThemesActivity : SvtfsActivity() {
     private fun showBuiltInMenu(anchor: View, face: String) {
         PopupMenu(this, anchor).apply {
             menu.add(0, MENU_DUPLICATE, 0, R.string.watch_theme_duplicate)
+            addMoves(face)
             setOnMenuItemClickListener { item ->
-                if (item.itemId == MENU_DUPLICATE) {
-                    duplicateBuiltIn(face)
-                    true
-                } else {
-                    false
+                when (item.itemId) {
+                    MENU_DUPLICATE -> duplicateBuiltIn(face)
+                    MENU_MOVE_UP -> moveFavorite(face, -1)
+                    MENU_MOVE_DOWN -> moveFavorite(face, 1)
                 }
+                true
             }
             show()
         }
@@ -501,48 +659,120 @@ class WatchThemesActivity : SvtfsActivity() {
 
     private sealed class ThemeRow {
         data class Header(val title: String) : ThemeRow()
-        data class BuiltIn(val face: String) : ThemeRow()
-        data class Custom(val profile: WatchThemeProfile) : ThemeRow()
+
+        /** The Favorites heading, with what puts them in order. */
+        data class FavoritesHeader(val order: FavoriteThemesOrder, val count: Int) : ThemeRow()
+
+        /** A theme that can be applied, whichever section it is in. */
+        sealed class Theme : ThemeRow() {
+            /** The theme's name everywhere, which its picture is drawn under too. */
+            abstract val key: String
+            abstract val favorite: Boolean
+            abstract fun asFavorite(): Theme
+        }
+
+        data class BuiltIn(val face: String, override val favorite: Boolean = false) : Theme() {
+            override val key: String get() = face
+            override fun asFavorite() = copy(favorite = true)
+        }
+
+        data class Custom(
+                val profile: WatchThemeProfile,
+                override val favorite: Boolean = false
+        ) : Theme() {
+            override val key: String get() = ThemeKey.custom(profile.id)
+            override fun asFavorite() = copy(favorite = true)
+        }
     }
 
     private inner class ThemeAdapter(
             private val onApplyBuiltIn: (String) -> Unit,
             private val onApplyCustom: (WatchThemeProfile) -> Unit,
             private val onMoreBuiltIn: (View, String) -> Unit,
-            private val onMoreCustom: (View, WatchThemeProfile) -> Unit
+            private val onMoreCustom: (View, WatchThemeProfile) -> Unit,
+            private val onFavorite: (ThemeRow.Theme) -> Unit,
+            private val onOrder: () -> Unit
     ) : RecyclerView.Adapter<RecyclerView.ViewHolder>() {
 
         private var rows: List<ThemeRow> = emptyList()
         private var active: AppearanceContext = AppearanceContext.BuiltIn(ThemeAppearance.DEFAULT_FACE)
 
-        fun submit(newRows: List<ThemeRow>, newActive: AppearanceContext) {
+        fun submit(newRows: List<ThemeRow>, newActive: AppearanceContext, keepPlace: Boolean) {
+            val oldRows = rows
             rows = newRows
             active = newActive
-            notifyDataSetChanged()
+            if (!keepPlace) {
+                notifyDataSetChanged()
+                return
+            }
+            DiffUtil.calculateDiff(object : DiffUtil.Callback() {
+                override fun getOldListSize() = oldRows.size
+                override fun getNewListSize() = newRows.size
+
+                override fun areItemsTheSame(old: Int, new: Int): Boolean =
+                        rowId(oldRows[old]) == rowId(newRows[new])
+
+                // Only a row's star and the favorites' heading change without a full rebind.
+                override fun areContentsTheSame(old: Int, new: Int): Boolean {
+                    val before = oldRows[old]
+                    val after = newRows[new]
+                    return if (before is ThemeRow.Theme && after is ThemeRow.Theme) {
+                        before.favorite == after.favorite
+                    } else {
+                        before == after
+                    }
+                }
+            }).dispatchUpdatesTo(this)
+        }
+
+        private fun rowId(row: ThemeRow): String = when (row) {
+            is ThemeRow.Header -> "heading " + row.title
+            is ThemeRow.FavoritesHeader -> "favorites"
+            is ThemeRow.Theme -> row.key
         }
 
         /** [key]'s picture has been drawn; rebinds the row showing it. */
         fun redraw(key: String) {
-            val index = rows.indexOfFirst { pictureKey(it) == key }
+            val index = rows.indexOfFirst { (it as? ThemeRow.Theme)?.key == key }
             if (index >= 0) notifyItemChanged(index)
         }
 
-        /** The name a row's picture is drawn under - the theme strip's names for the same themes. */
-        private fun pictureKey(row: ThemeRow): String? = when (row) {
-            is ThemeRow.Header -> null
-            is ThemeRow.BuiltIn -> row.face
-            is ThemeRow.Custom -> QuickThemeSwitch.CUSTOM_PREFIX + row.profile.id
+        /** The favorites on screen, in the order on screen. */
+        fun favoriteKeys(): List<String> =
+                rows.mapNotNull { row -> (row as? ThemeRow.Theme)?.takeIf { it.favorite }?.key }
+
+        fun nameOf(key: String): String = when (
+                val row = rows.firstOrNull { (it as? ThemeRow.Theme)?.key == key }) {
+            is ThemeRow.Custom -> row.profile.name
+            else -> WatchThemeRepository.displayNameForFace(this@WatchThemesActivity, key)
         }
 
-        override fun getItemViewType(position: Int): Int =
-                if (rows[position] is ThemeRow.Header) VIEW_HEADER else VIEW_THEME
+        /** Whether the row at [position] can be dragged, or have another dropped in its place. */
+        fun canDrag(position: Int): Boolean =
+                (rows.getOrNull(position) as? ThemeRow.Theme)?.favorite == true &&
+                        favorites.order == FavoriteThemesOrder.MANUAL
+
+        fun move(from: Int, to: Int): Boolean {
+            if (from == to || !canDrag(from) || !canDrag(to)) return false
+            rows = rows.toMutableList().apply { add(to, removeAt(from)) }
+            notifyItemMoved(from, to)
+            return true
+        }
+
+        override fun getItemViewType(position: Int): Int = when (rows[position]) {
+            is ThemeRow.Header -> VIEW_HEADER
+            is ThemeRow.FavoritesHeader -> VIEW_FAVORITES
+            is ThemeRow.Theme -> VIEW_THEME
+        }
 
         override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): RecyclerView.ViewHolder {
             val inflater = LayoutInflater.from(parent.context)
-            return if (viewType == VIEW_HEADER) {
-                HeaderHolder(inflater.inflate(R.layout.item_watch_theme_section, parent, false))
-            } else {
-                ThemeHolder(inflater.inflate(R.layout.item_watch_theme, parent, false))
+            return when (viewType) {
+                VIEW_HEADER ->
+                    HeaderHolder(inflater.inflate(R.layout.item_watch_theme_section, parent, false))
+                VIEW_FAVORITES -> FavoritesHolder(
+                        inflater.inflate(R.layout.item_watch_theme_favorites_header, parent, false))
+                else -> ThemeHolder(inflater.inflate(R.layout.item_watch_theme, parent, false))
             }
         }
 
@@ -551,8 +781,35 @@ class WatchThemesActivity : SvtfsActivity() {
         override fun onBindViewHolder(holder: RecyclerView.ViewHolder, position: Int) {
             when (val row = rows[position]) {
                 is ThemeRow.Header -> (holder as HeaderHolder).title.text = row.title
-                is ThemeRow.BuiltIn -> (holder as ThemeHolder).bindBuiltIn(row.face)
-                is ThemeRow.Custom -> (holder as ThemeHolder).bindCustom(row.profile)
+                is ThemeRow.FavoritesHeader -> (holder as FavoritesHolder).bind(row)
+                is ThemeRow.BuiltIn -> (holder as ThemeHolder).bindBuiltIn(row)
+                is ThemeRow.Custom -> (holder as ThemeHolder).bindCustom(row)
+            }
+        }
+
+        private inner class FavoritesHolder(view: View) : RecyclerView.ViewHolder(view) {
+            private val order: Chip = view.findViewById(R.id.favorites_order)
+            private val hint: TextView = view.findViewById(R.id.favorites_hint)
+
+            init {
+                order.chipBackgroundColor = ColorStateList.valueOf(getColor(R.color.svtfs_surface))
+                order.chipStrokeColor = ColorStateList.valueOf(getColor(R.color.svtfs_divider))
+                order.setTextColor(getColor(R.color.svtfs_on_surface))
+                order.chipIconTint = ColorStateList.valueOf(accentColor)
+                order.setOnClickListener { onOrder() }
+            }
+
+            fun bind(row: ThemeRow.FavoritesHeader) {
+                // One favorite has no order to choose.
+                order.visibility = if (row.count > 1) View.VISIBLE else View.GONE
+                order.setText(orderLabel(row.order))
+                order.contentDescription = getString(
+                        R.string.online_theme_sort_selected, getString(orderLabel(row.order)))
+                hint.setText(when {
+                    row.count == 1 -> R.string.watch_theme_favorites_hint_one
+                    row.order == FavoriteThemesOrder.MANUAL -> R.string.watch_theme_favorites_hint_manual
+                    else -> R.string.watch_theme_favorites_hint_last_used
+                })
             }
         }
 
@@ -567,13 +824,48 @@ class WatchThemesActivity : SvtfsActivity() {
             private val subtitle: TextView = view.findViewById(R.id.theme_subtitle)
             private val status: TextView = view.findViewById(R.id.theme_status)
             private val selected: ImageView = view.findViewById(R.id.theme_selected)
+            private val star: ImageButton = view.findViewById(R.id.theme_favorite)
             private val more: ImageButton = view.findViewById(R.id.theme_more)
 
-            fun bindBuiltIn(face: String) {
+            init {
+                // Dragging is a gesture a screen reader cannot make, so a favorite offers the same
+                // two moves as its menu.
+                ViewCompat.setAccessibilityDelegate(card, object : AccessibilityDelegateCompat() {
+                    override fun onInitializeAccessibilityNodeInfo(
+                            host: View,
+                            info: AccessibilityNodeInfoCompat
+                    ) {
+                        super.onInitializeAccessibilityNodeInfo(host, info)
+                        val position = bindingAdapterPosition
+                        if (!canDrag(position)) return
+                        if (canDrag(position - 1)) {
+                            info.addAction(AccessibilityNodeInfoCompat.AccessibilityActionCompat(
+                                    R.id.accessibility_action_move_up, getString(R.string.actions_move_up)))
+                        }
+                        if (canDrag(position + 1)) {
+                            info.addAction(AccessibilityNodeInfoCompat.AccessibilityActionCompat(
+                                    R.id.accessibility_action_move_down, getString(R.string.actions_move_down)))
+                        }
+                    }
+
+                    override fun performAccessibilityAction(host: View, action: Int, args: Bundle?): Boolean {
+                        val steps = when (action) {
+                            R.id.accessibility_action_move_up -> -1
+                            R.id.accessibility_action_move_down -> 1
+                            else -> return super.performAccessibilityAction(host, action, args)
+                        }
+                        val row = rows.getOrNull(bindingAdapterPosition) as? ThemeRow.Theme ?: return false
+                        return moveFavorite(row.key, steps)
+                    }
+                })
+            }
+
+            fun bindBuiltIn(row: ThemeRow.BuiltIn) {
+                val face = row.face
                 val display = WatchThemeRepository.displayNameForFace(this@WatchThemesActivity, face)
                 val description = getString(R.string.watch_theme_builtin_subtitle, display)
                 val applied = active is AppearanceContext.BuiltIn && active.baseFace == face
-                bindCommon(display, description, applied)
+                bindCommon(display, description, applied, row)
                 bindPicture(face, applied) {
                     repository.previewProfile(defaultPrefs, AppearanceContext.BuiltIn(face))
                 }
@@ -582,7 +874,8 @@ class WatchThemesActivity : SvtfsActivity() {
                 card.setOnClickListener { onApplyBuiltIn(face) }
             }
 
-            fun bindCustom(profile: WatchThemeProfile) {
+            fun bindCustom(row: ThemeRow.Custom) {
+                val profile = row.profile
                 val layout = WatchThemeRepository.displayNameForFace(
                         this@WatchThemesActivity, profile.baseFace)
                 // The author name (once loaded) replaces the generic "Custom theme" label - a
@@ -596,9 +889,9 @@ class WatchThemesActivity : SvtfsActivity() {
                     getString(R.string.watch_theme_custom_subtitle, layout)
                 }
                 val applied = (active as? AppearanceContext.Custom)?.themeId == profile.id
-                bindCommon(profile.name, description, applied)
+                bindCommon(profile.name, description, applied, row)
                 val current = active
-                bindPicture(QuickThemeSwitch.CUSTOM_PREFIX + profile.id, applied) {
+                bindPicture(row.key, applied) {
                     // The applied theme is drawn from the live values, edits not yet captured
                     // included, so its picture matches the preview at the top of this screen.
                     if (current is AppearanceContext.Custom && current.themeId == profile.id) {
@@ -639,8 +932,25 @@ class WatchThemesActivity : SvtfsActivity() {
                 if (renderer != null && !renderer.isFresh(key)) renderer.request(key, profile)
             }
 
-            private fun bindCommon(display: String, description: String, applied: Boolean) {
+            private fun bindCommon(
+                    display: String,
+                    description: String,
+                    applied: Boolean,
+                    row: ThemeRow.Theme
+            ) {
                 name.text = display
+                star.setImageResource(
+                        if (row.favorite) com.svartifoss.snfell.common.R.drawable.ic_star
+                        else R.drawable.ic_star_border)
+                star.imageTintList = ColorStateList.valueOf(
+                        if (row.favorite) accentColor else getColor(R.color.svtfs_text_secondary))
+                star.isSelected = row.favorite
+                val starLabel = getString(
+                        if (row.favorite) R.string.watch_theme_favorite_remove
+                        else R.string.watch_theme_favorite_add)
+                star.contentDescription =
+                        getString(R.string.playlist_subtitle_format, display, starLabel)
+                star.setOnClickListener { onFavorite(row) }
                 subtitle.text = description
                 status.visibility = if (applied) View.VISIBLE else View.GONE
                 selected.visibility = if (applied) View.VISIBLE else View.GONE
@@ -665,6 +975,7 @@ class WatchThemesActivity : SvtfsActivity() {
     private companion object {
         const val VIEW_HEADER = 0
         const val VIEW_THEME = 1
+        const val VIEW_FAVORITES = 2
         /** The palette glyph's inset inside its circle, matching item_watch_theme.xml. */
         const val GLYPH_PADDING_DP = 15
         const val MENU_CUSTOMIZE = 1
@@ -672,5 +983,7 @@ class WatchThemesActivity : SvtfsActivity() {
         const val MENU_DUPLICATE = 3
         const val MENU_DELETE = 4
         const val MENU_SUBMIT = 5
+        const val MENU_MOVE_UP = 6
+        const val MENU_MOVE_DOWN = 7
     }
 }

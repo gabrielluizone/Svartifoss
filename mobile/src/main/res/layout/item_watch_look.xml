@@ -5,6 +5,7 @@
 
      The whole tile is the touch target and the accessibility node; the picture, ring and check are
      decoration, since the description says the name, the kind of theme and whether it is applied.
+     The star over the picture marks a favorite; touching and holding the tile adds or removes it.
 
      The name is one line, ellipsized. The strip is a wrap_content RecyclerView, so it is as tall as
      the tiles it laid out first: a name that wrapped to a second line was cut off when its tile
@@ -61,6 +62,16 @@
             android:contentDescription="@null"
             android:padding="2dp"
             android:src="@drawable/ic_check_circle"
+            android:visibility="gone" />
+
+        <ImageView
+            android:id="@+id/watch_look_favorite"
+            android:layout_width="22dp"
+            android:layout_height="22dp"
+            android:layout_gravity="top|end"
+            android:contentDescription="@null"
+            android:padding="3dp"
+            android:src="@drawable/ic_star"
             android:visibility="gone" />
 
     </FrameLayout>

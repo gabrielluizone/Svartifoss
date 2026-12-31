@@ -571,6 +571,16 @@ object MiscPreferences {
     val WEAR_AVAILABLE_CUSTOM_THEMES: PreferenceDefinition<String> =
             SimplePreferenceDefinition("wear_available_custom_themes", "[]")
 
+    /** The user's favorite themes, in their own order: names of [ThemeKey] separated by commas.
+     *  Read and written through [FavoriteThemes]. */
+    val WEAR_FAVORITE_THEMES: PreferenceDefinition<String> =
+            SimplePreferenceDefinition("wear_favorite_themes", "")
+
+    /** What puts the favorites in order, on the phone and on the watch: [FavoriteThemesOrder]. */
+    val WEAR_FAVORITE_THEMES_ORDER: PreferenceDefinition<String> =
+            SimplePreferenceDefinition(
+                    "wear_favorite_themes_order", FavoriteThemesOrder.MANUAL.preferenceValue)
+
     /** Schema of the materialized custom-theme snapshot. Stored as a string, like every other
      *  wearutils integer preference. A custom snapshot is accepted only when it exactly matches
      *  [ThemeAppearance.CURRENT_SCHEMA]. */
@@ -1818,6 +1828,7 @@ object MiscPreferences {
             WEAR_TITLE_COLOR_MODE, WEAR_TITLE_CUSTOM_COLOR, WEAR_TITLE_ADAPTIVE_CONTRAST,
             WEAR_CENTER_LONG_PRESS_QUEUE, WEAR_CENTER_LONG_PRESS, WEAR_SCREEN_FACE,
             WEAR_ACTIVE_CUSTOM_THEME_ID, WEAR_AVAILABLE_CUSTOM_THEMES, WEAR_CUSTOM_THEME_SCHEMA,
+            WEAR_FAVORITE_THEMES, WEAR_FAVORITE_THEMES_ORDER,
             WEAR_CUSTOM_THEME_COMPLETE, WEAR_CUSTOM_THEME_REVISION,
             WEAR_SHOW_TRACK_TITLE, WEAR_SHOW_TRACK_ARTIST,
             WEAR_PLAYER_CONTROLS_VISIBLE, WEAR_INTERNAL_PROGRESS_VISIBLE,

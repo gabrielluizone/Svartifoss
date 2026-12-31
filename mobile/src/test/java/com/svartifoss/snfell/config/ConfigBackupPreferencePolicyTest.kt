@@ -50,6 +50,11 @@ class ConfigBackupPreferencePolicyTest {
                 ConfigBackup.sectionForPreference("wear_normal_color@expressive"))
         assertEquals(ConfigBackupSection.WATCH_APPEARANCE,
                 ConfigBackup.sectionForPreference("wear_screen_face"))
+        // Beside the theme library, whose themes the favorites name.
+        assertEquals(ConfigBackupSection.WATCH_APPEARANCE,
+                ConfigBackup.sectionForPreference(MiscPreferences.WEAR_FAVORITE_THEMES.key))
+        assertEquals(ConfigBackupSection.WATCH_APPEARANCE,
+                ConfigBackup.sectionForPreference(MiscPreferences.WEAR_FAVORITE_THEMES_ORDER.key))
         assertEquals(ConfigBackupSection.APP_SETTINGS,
                 ConfigBackup.sectionForPreference("custom_accent_color"))
         assertEquals(ConfigBackupSection.APP_SETTINGS,

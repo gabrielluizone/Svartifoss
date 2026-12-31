@@ -103,6 +103,9 @@ object ConfigBackup {
             MiscPreferences.WEAR_SCREEN_FACE.key,
             MiscPreferences.WEAR_ACTIVE_CUSTOM_THEME_ID.key,
             MiscPreferences.WEAR_AVAILABLE_CUSTOM_THEMES.key,
+            // Beside the library they name, so a restore never brings one without the other.
+            MiscPreferences.WEAR_FAVORITE_THEMES.key,
+            MiscPreferences.WEAR_FAVORITE_THEMES_ORDER.key,
             MiscPreferences.WEAR_CUSTOM_THEME_SCHEMA.key,
             MiscPreferences.WEAR_CUSTOM_THEME_COMPLETE.key,
             MiscPreferences.WEAR_CUSTOM_THEME_REVISION.key
