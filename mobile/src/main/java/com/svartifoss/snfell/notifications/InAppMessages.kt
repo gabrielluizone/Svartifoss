@@ -1,5 +1,6 @@
 package com.svartifoss.snfell.notifications
 
+import android.app.Activity
 import android.app.Dialog
 import android.content.res.ColorStateList
 import android.graphics.Bitmap
@@ -160,19 +161,18 @@ object InAppMessages : FirebaseInAppMessagingDisplay {
 
     private fun done(message: Pending) = pending.compareAndSet(message, null)
 
-    private fun press(activity: AppCompatActivity, message: Pending, link: InAppNote.Link) {
+    private fun press(screen: Activity, message: Pending, link: InAppNote.Link) {
         message.callbacks.messageClicked(message.actions[link.action])
-        link.url?.let { openAnnouncementLink(activity, it) }
+        link.url?.let { openAnnouncementLink(screen, it) }
     }
 
     private fun passBy(activity: AppCompatActivity, message: Pending) {
         val note = message.note
-        val link = (note.buttons + listOfNotNull(note.pictureLink)).firstOrNull { it.url != null }
+        val action = (note.buttons + listOfNotNull(note.pictureLink)).firstOrNull { it.url != null }?.let { link ->
+            Notice.Action(R.string.announcement_view) { screen -> press(screen, message, link) }
+        }
         Notice.info(activity, note.title.ifEmpty { note.body },
-                detail = note.body.takeIf { note.title.isNotEmpty() },
-                action = link?.let {
-                    Notice.Action(R.string.announcement_view) { press(activity, message, it) }
-                })
+                detail = note.body.takeIf { note.title.isNotEmpty() }, action = action)
     }
 
     private fun openSheet(activity: AppCompatActivity, message: Pending, picture: Bitmap?) {
