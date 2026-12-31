@@ -13,8 +13,8 @@ index 577b295a..ef5a9082 100644
 -import com.svartifoss.snfell.proto.WatchInfo
 +import com.svartifoss.snfell.config.reportedWatchVersion
  import com.svartifoss.snfell.util.SimpleMarkdown
- import com.svartifoss.snfell.view.LyraAccent
- import com.svartifoss.snfell.view.LyraActivity
+ import com.svartifoss.snfell.view.SvtfsAccent
+ import com.svartifoss.snfell.view.SvtfsActivity
  import kotlinx.coroutines.Dispatchers
  import kotlinx.coroutines.TimeoutCancellationException
 +import kotlinx.coroutines.currentCoroutineContext
@@ -24,7 +24,7 @@ index 577b295a..ef5a9082 100644
  import kotlinx.coroutines.withContext
  import kotlinx.coroutines.withTimeout
  import timber.log.Timber
-@@ -130,17 +129,9 @@ class UpdateActivity : LyraActivity() {
+@@ -130,17 +129,9 @@ class UpdateActivity : SvtfsActivity() {
      private fun loadWatchVersion() {
          lifecycleScope.launch {
              watchVersion = try {
@@ -465,8 +465,8 @@ index 80f3e8b5..9dc21361 100644
 -import com.svartifoss.snfell.common.CommPaths
 -import com.svartifoss.snfell.proto.WatchInfo
 +import com.svartifoss.snfell.config.reportedWatchVersion
- import com.svartifoss.snfell.view.LyraAccent
- import com.svartifoss.snfell.view.LyraActivity
+ import com.svartifoss.snfell.view.SvtfsAccent
+ import com.svartifoss.snfell.view.SvtfsActivity
 +import kotlinx.coroutines.currentCoroutineContext
 +import kotlinx.coroutines.ensureActive
  import kotlinx.coroutines.launch
@@ -474,7 +474,7 @@ index 80f3e8b5..9dc21361 100644
  import timber.log.Timber
  
  /**
-@@ -102,17 +101,9 @@ class WhatsNewActivity : LyraActivity() {
+@@ -102,17 +101,9 @@ class WhatsNewActivity : SvtfsActivity() {
      private fun loadWatchVersion() {
          lifecycleScope.launch {
              val version = try {
