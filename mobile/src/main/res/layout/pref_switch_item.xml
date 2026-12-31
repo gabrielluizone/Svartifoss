@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Same geometry as pref_item.xml (20dp + 36dp icon frame = 56dp text indent, icon anchored
-     to the title's top line) with a switch widget at the end. -->
-<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<!-- Same geometry as pref_item.xml (20dp + 36dp icon frame = 56dp text indent, icon level
+     with the title's first line, IconRowLayout) with a switch widget at the end. -->
+<com.svartifoss.snfell.view.IconRowLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
@@ -61,4 +61,4 @@
         tools:ignore="ContentDescription,UseAppTint"
         tools:src="@drawable/ic_palette" />
 
-</RelativeLayout>
+</com.svartifoss.snfell.view.IconRowLayout>
