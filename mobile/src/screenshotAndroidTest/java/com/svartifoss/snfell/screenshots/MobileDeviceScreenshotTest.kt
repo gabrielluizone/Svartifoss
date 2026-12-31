@@ -40,11 +40,36 @@ class MobileDeviceScreenshotTest {
 
             shootWelcome(suffix)
             shootActivity("credits$suffix", intentFor(com.svartifoss.snfell.view.credits.CreditsActivity::class.java))
+            shootSettingsData(suffix)
         }
         shell("cmd uimode night no")
         // No check on DeviceScreenshots.failures: a first-run redirect is a picture worth having,
         // not a broken build. The `__failed` pictures show what was on screen instead.
         DeviceScreenshots.failures.forEach { android.util.Log.w("Screenshots", it) }
+    }
+
+    /** Settings, Data & support, opened as a search result for its About rows, then scrolled up
+     *  a little so the rows with and without a description show together. */
+    private fun shootSettingsData(suffix: String) {
+        try {
+            androidx.test.core.app.ActivityScenario.launch<MainActivity>(intentFor(MainActivity::class.java)).use { scenario ->
+                SystemClock.sleep(4_000)
+                scenario.onActivity { activity ->
+                    val target = android.content.Intent()
+                            .putExtra(SettingsSearchActivity.EXTRA_TARGET_TAB, SettingsSearchActivity.TAB_SETTINGS)
+                            .putExtra(SettingsSearchActivity.EXTRA_TARGET_SECTION, com.svartifoss.snfell.view.settings.MiscSettingsFragment.SECTION_DATA)
+                            .putExtra(SettingsSearchActivity.EXTRA_TARGET_KEY, "licenses")
+                    MainActivity::class.java.getDeclaredMethod("openSearchResult", android.content.Intent::class.java)
+                            .apply { isAccessible = true }
+                            .invoke(activity, target)
+                }
+                SystemClock.sleep(4_000)
+                DeviceScreenshots.capture("settings_data$suffix")
+            }
+        } catch (e: Throwable) {
+            DeviceScreenshots.capture("settings_data${suffix}__failed")
+            DeviceScreenshots.failures += "settings_data$suffix: ${e.javaClass.simpleName}: ${e.message}"
+        }
     }
 
     /** The welcome screen's photos change every few seconds; one picture on each of three. */

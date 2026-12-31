@@ -107,19 +107,6 @@ class PhoneScreensScreenshotTest {
     @Config(qualifiers = "+night")
     fun creditsDark() = shootActivity("credits_dark", com.svartifoss.snfell.view.credits.CreditsActivity::class.java)
 
-    /** Data & support whole, on a phone tall enough for its last rows (About, Credits, licenses). */
-    @Test
-    @Config(qualifiers = "w393dp-h3200dp-xhdpi")
-    fun settingsDataWhole() = shootFragment("settings_data_whole") {
-        MiscSettingsFragment.newInstance(MiscSettingsFragment.SECTION_DATA)
-    }
-
-    @Test
-    @Config(qualifiers = "w393dp-h3200dp-xhdpi-night")
-    fun settingsDataWholeDark() = shootFragment("settings_data_whole_dark") {
-        MiscSettingsFragment.newInstance(MiscSettingsFragment.SECTION_DATA)
-    }
-
     @Test
     fun quickStart() = shootActivity("quick_start", QuickStartActivity::class.java)
 

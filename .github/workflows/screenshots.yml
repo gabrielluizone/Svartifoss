@@ -68,7 +68,7 @@ jobs:
           set -o pipefail
           mkdir -p build/screenshots
           for attempt in 1 2 3; do
-            if ./gradlew :mobile:testGithubDebugUnitTest -Pscreenshots --tests "*PhoneScreensScreenshotTest.welcome*" --tests "*PhoneScreensScreenshotTest.credits*" --tests "*PhoneScreensScreenshotTest.settingsDataWhole*" --continue --stacktrace 2>&1 | tee build/screenshots/gradle.log; then
+            if ./gradlew :mobile:testGithubDebugUnitTest -Pscreenshots --tests "*PhoneScreensScreenshotTest.welcome*" --tests "*PhoneScreensScreenshotTest.credits*" --continue --stacktrace 2>&1 | tee build/screenshots/gradle.log; then
               exit 0
             fi
             echo "::warning::Attempt $attempt failed"
