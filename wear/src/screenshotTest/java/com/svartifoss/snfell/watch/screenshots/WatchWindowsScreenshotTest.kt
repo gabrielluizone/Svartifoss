@@ -49,7 +49,7 @@ import com.svartifoss.snfell.watch.view.panel.rememberPanelPalette
 import com.svartifoss.snfell.watch.view.panel.rememberWindowTheme
 import com.svartifoss.snfell.watch.view.progress.ProgressScreen
 import com.svartifoss.snfell.watch.view.progress.ProgressUiState
-import com.svartifoss.snfell.watch.view.shortcut.ShortcutDetailScreen
+import com.svartifoss.snfell.watch.view.shortcut.ShortcutDetailContent
 import com.svartifoss.snfell.watch.view.shortcut.ShortcutDetailUi
 import com.svartifoss.snfell.watch.view.volume.VolumeScreen
 import org.junit.Before
@@ -120,7 +120,7 @@ class WatchWindowsScreenshotTest {
             attempt("${look.name}_players") { Windowed(art) { Menu(MenuContent.Custom(players()), it) } }
             attempt("${look.name}_menu") { Windowed(art) { Menu(MenuContent.Actions(actions()), it) } }
             attempt("${look.name}_detail") { Windowed(art) {
-                ShortcutDetailScreen(ShortcutDetailUi("1", "Morning mix", "YouTube Music • Playlist", true),
+                ShortcutDetailContent(ShortcutDetailUi("1", "Morning mix", "YouTube Music • Playlist", true),
                         it, {}, {})
             } }
         }
