@@ -1,0 +1,76 @@
+
+===== setup
+adb root restarting adbd as root
+adb wait-for-device 
+$ settings put global hide_error_dialogs 1; settings put global anr_show_background 0; settings put system screen_off_timeout 1800000
+adb install -r -g mobile/build/outputs/apk/github/debug/mobile-github-debug.apk Performing Streamed Install
+Success
+adb push /tmp/p.xml /data/local/tmp/p.xml /tmp/p.xml: 1 file pushed, 0 skipped. 1.7 MB/s (107 bytes in 0.000s)
+$ mkdir -p /data/data/com.svartifoss.snfell/shared_prefs; cp /data/local/tmp/p.xml /data/data/com.svartifoss.snfell/shared_prefs/quick_start.xml; U=$(stat -c %u /data/data/com.svartifoss.snfell); chown -R $U:$U /data/data/com.svartifoss.snfell/shared_prefs; restorecon -R /data/data/com.svartifoss.snfe
+   SELinux: Loaded file context from:
+   		/system/etc/selinux/plat_file_contexts
+   		/system_ext/etc/selinux/system_ext_file_contexts
+   		/vendor/etc/selinux/vendor_file_contexts
+adb push /tmp/p.xml /data/local/tmp/p.xml /tmp/p.xml: 1 file pushed, 0 skipped. 2.0 MB/s (131 bytes in 0.000s)
+$ mkdir -p /data/data/com.svartifoss.snfell/shared_prefs; cp /data/local/tmp/p.xml /data/data/com.svartifoss.snfell/shared_prefs/com.svartifoss.snfell_preferences.xml; U=$(stat -c %u /data/data/com.svartifoss.snfell); chown -R $U:$U /data/data/com.svartifoss.snfell/shared_prefs; restorecon -R /data/da
+   SELinux: Loaded file context from:
+   		/system/etc/selinux/plat_file_contexts
+   		/system_ext/etc/selinux/system_ext_file_contexts
+   		/vendor/etc/selinux/vendor_file_contexts
+$ input keyevent KEYCODE_HOME
+
+===== titles
+$ wm density 480
+$ cmd locale set-app-locales com.svartifoss.snfell --user 0 --locales pt-BR
+$ am force-stop com.svartifoss.snfell
+$ am start -W -n com.svartifoss.snfell/.view.mainactivity.MainActivity 
+   Starting: Intent { cmp=com.svartifoss.snfell/.view.mainactivity.MainActivity }
+   Status: timeout
+   LaunchState: UNKNOWN (-1)
+   Activity: com.svartifoss.snfell/.view.mainactivity.MainActivity
+   WaitTime: 10805
+   Complete
+$ input tap 945 2215
+SHOT 22_pt-BR_4settings 260123
+$ input tap 675 2215
+SHOT 22_pt-BR_3actions 220909
+$ input tap 405 2215
+SHOT 22_pt-BR_2controls 189644
+$ input tap 135 2215
+SHOT 22_pt-BR_1watch 307347
+$ cmd locale set-app-locales com.svartifoss.snfell --user 0 --locales de
+$ am force-stop com.svartifoss.snfell
+$ am start -W -n com.svartifoss.snfell/.view.mainactivity.MainActivity 
+   Starting: Intent { cmp=com.svartifoss.snfell/.view.mainactivity.MainActivity }
+   Status: ok
+   LaunchState: WARM
+   Activity: com.svartifoss.snfell/.view.mainactivity.MainActivity
+   TotalTime: 3898
+   WaitTime: 3924
+   Complete
+$ input tap 945 2215
+SHOT 22_de_4settings 251735
+$ input tap 675 2215
+SHOT 22_de_3actions 255175
+$ input tap 405 2215
+SHOT 22_de_2controls 195284
+$ input tap 135 2215
+SHOT 22_de_1watch 362879
+$ cmd locale set-app-locales com.svartifoss.snfell --user 0 --locales ru
+$ am force-stop com.svartifoss.snfell
+$ am start -W -n com.svartifoss.snfell/.view.mainactivity.MainActivity 
+   Starting: Intent { cmp=com.svartifoss.snfell/.view.mainactivity.MainActivity }
+   Status: ok
+   LaunchState: COLD
+   Activity: com.svartifoss.snfell/.view.mainactivity.MainActivity
+   TotalTime: 3045
+   WaitTime: 3063
+   Complete
+$ input tap 945 2215
+SHOT 22_ru_4settings 248719
+$ input tap 675 2215
+SHOT 22_ru_3actions 222192
+$ input tap 405 2215
+SHOT 22_ru_2controls 189315
+$ input tap 135 2215
+SHOT 22_ru_1watch 390450
