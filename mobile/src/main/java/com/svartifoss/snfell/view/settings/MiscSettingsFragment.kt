@@ -1207,7 +1207,7 @@ class MiscSettingsFragment : PreferenceFragmentCompatEx() {
         LogRetrievalTask(activity,
                 CommPaths.MESSAGE_SEND_LOGS,
                 "gabrielsvafoss@gmail.com",
-                "com.svartifoss.snfell.logs").execute(null as Void?)
+                "${com.svartifoss.snfell.BuildConfig.APPLICATION_ID}.logs").execute(null as Void?)
     }
 
     @Deprecated("Deprecated in Java")

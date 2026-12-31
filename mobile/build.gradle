@@ -380,3 +380,9 @@ if (playCredentials.exists()) {
         resolutionStrategy.set(com.github.triplet.gradle.androidpublisher.ResolutionStrategy.FAIL)
     }
 }
+
+// Pictures of the screens, only with -Pscreenshots (see the file).
+apply from: rootProject.file("gradle/screenshots.gradle")
+
+// A personal test copy that installs beside the real app, only with -PtestClone (see the file).
+apply from: rootProject.file("gradle/test-clone.gradle")
