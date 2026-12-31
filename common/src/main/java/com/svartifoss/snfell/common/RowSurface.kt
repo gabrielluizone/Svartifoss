@@ -80,6 +80,23 @@ object RowSurface {
         else -> (resting(accent, ground) and 0x00FFFFFF) or (GLASS_ALPHA shl 24)
     }
 
+    /**
+     * What a style draws on the ground itself, an outline, a film or a marker, in the [color] it has
+     * on a dark one. On a light [ground] white turns black and a colour goes as deep as it has to,
+     * with as much of the ground through it as before.
+     */
+    fun mark(color: Int, ground: BackdropBand): Int =
+            if (!isLight(ground)) color
+            else (WindowColors.onGround(color, ground, Legibility.GLYPH) and 0x00FFFFFF) or
+                    (color and OPAQUE)
+
+    /** A button that is on, beside others filled with [resting]: the theme's [accent], which among
+     *  light ones is made as deep as it is in a list's row in use. */
+    fun active(accent: Int, resting: Int, ground: BackdropBand): Int {
+        val beside = WindowColors.groundUnder(QueueRowFill.Solid(resting), ground)
+        return if (isLight(ground) && isLight(beside)) mark(accent, beside) else accent
+    }
+
     /** The theme's colour as an opaque surface of its own, light or dark whatever the ground. */
     fun tinted(accent: Int, tone: Double, light: Boolean): Int {
         val color = Hct.fromInt(accent or OPAQUE)

@@ -245,6 +245,10 @@ class WatchPreviewView @JvmOverloads constructor(
         /** The quick-panel styles whose rows are gradients with a fixed white ink. */
         val QUICK_GRADIENT_STYLES = setOf("gradient", "prism", "chrome", "holo", "sunset")
 
+        /** The ones that are an outline or a film on the panel's ground, see [RowSurface.mark]. */
+        val QUICK_STYLES_ON_THE_GROUND = setOf("minimal", "neon", "outline", "outline_album",
+                "terminal", "frost", "ghost", "dot", "mist", "ink")
+
         /** Side of the picture [composedBackdrop] measures the text bands on, as on the watch. */
         const val COMPOSED_BACKDROP_PX = 48
 
@@ -10147,7 +10151,8 @@ class WatchPreviewView @JvmOverloads constructor(
                 PreviewSkin(fill = fill, onColor = contrastingColor(fill), cornerDp = corner)
             }
             "outline_album" -> PreviewSkin(onColor = Color.WHITE, cornerDp = corner,
-                    strokeColor = accent, strokeDp = 1.5f)
+                    strokeColor = RowSurface.mark(accent, panelReading(PreviewSurface.QUICK_PANEL)),
+                    strokeDp = 1.5f)
             "gradient_album" -> PreviewSkin(onColor = contrastingColor(accent), cornerDp = corner,
                     gradientTop = accent, gradientBottom = albumSecondaryAccent())
             "secondary" -> albumSecondaryAccent().let {
@@ -10243,6 +10248,7 @@ class WatchPreviewView @JvmOverloads constructor(
             }
         }
         val bottomLeftCorner = if (style == "bubble") 6f else null
+        val ground = panelReading(PreviewSurface.QUICK_PANEL)
 
         if (active && !row) {
             when (style) {
@@ -10294,9 +10300,11 @@ class WatchPreviewView @JvmOverloads constructor(
         if (active && !row) {
             val fill = when (style) {
                 "contrast" -> Color.WHITE
-                "terminal" -> TERMINAL_GREEN
+                "terminal" -> RowSurface.mark(TERMINAL_GREEN, ground)
                 "mono" -> MONO_ACTIVE
-                else -> accent
+                in QUICK_GRADIENT_STYLES -> accent
+                else -> RowSurface.active(accent,
+                        quickSkin(style, active = false, row = true, accent = accent).fill, ground)
             }
             return PreviewSkin(
                     fill = fill,
@@ -10309,7 +10317,7 @@ class WatchPreviewView @JvmOverloads constructor(
         // the watch's quickPanelInactiveTint through the shared QuickPanelInk. The gradient styles
         // keep their fixed white, as on the watch; an active one returned above already chose its
         // ink for its own fill.
-        val surface = RowSurface.ofPanel(style, accent, panelReading(PreviewSurface.QUICK_PANEL))
+        val surface = RowSurface.ofPanel(style, accent, ground)
         val designed = when (style) {
             "glass_white" -> PreviewSkin(
                     fill = 0xB3FFFFFF.toInt(), onColor = LIGHT_ON, cornerDp = corner)
@@ -10422,8 +10430,11 @@ class WatchPreviewView @JvmOverloads constructor(
             else -> PreviewSkin(fill = surface, cornerDp = corner)
         }
         if (style in QUICK_GRADIENT_STYLES) return designed
-        return designed.copy(onColor = QuickPanelInk.legible(
-                designed.onColor, designed.fill, quickPanelBackdropTone()))
+        val placed = if (style !in QUICK_STYLES_ON_THE_GROUND) designed else designed.copy(
+                fill = RowSurface.mark(designed.fill, ground),
+                strokeColor = RowSurface.mark(designed.strokeColor, ground))
+        return placed.copy(onColor = QuickPanelInk.legible(
+                placed.onColor, placed.fill, quickPanelBackdropTone()))
     }
 
     private fun quickPanelRowCornerDp(style: String): Float = when (style) {
