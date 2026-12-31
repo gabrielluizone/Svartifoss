@@ -534,13 +534,18 @@ class MainActivity : WearCompanionPhoneActivity(),
         return true
     }
 
-    /** Shows a green "update available" toolbar action next to help while a checked release is
+    /** Shows an "update available" toolbar action, in the accent, next to help while a checked release is
      *  newer than what's installed - a nudge for someone who dismissed or missed the one-shot
      *  update notification. Re-evaluated every time the menu is invalidated (see onResume), so it
      *  picks up both a fresh background check and an update just installed via the updater.
      *  Always hidden on the Play build ([UpdateGateway.hasPendingUpdate] is a no-op there). */
     override fun onPrepareOptionsMenu(menu: android.view.Menu): Boolean {
-        menu.findItem(R.id.menu_update_available)?.isVisible = UpdateGateway.hasPendingUpdate(this)
+        menu.findItem(R.id.menu_update_available)?.let { item ->
+            item.isVisible = UpdateGateway.hasPendingUpdate(this)
+            // The accent on screen, also below Android 11 and after a cover changed it, where the
+            // drawable's own svtfs_accent cannot have followed (see applyAccentColor).
+            item.icon = item.icon?.mutate()?.apply { setTint(accentTextColor(currentAccentColor())) }
+        }
         // A setting should be discoverable before the user knows whether it lives under Watch or
         // Settings. Keep search available from every primary tab; choosing a result performs the
         // cross-tab navigation and opens its owning section.
@@ -837,6 +842,10 @@ class MainActivity : WearCompanionPhoneActivity(),
         }
 
         applyAccentColorToFragmentView(currentFragment, color)
+        // The update badge takes the accent when the menu is prepared, so a new accent asks for it.
+        if (lastAppliedAccentColor != color && UpdateGateway.hasPendingUpdate(this)) {
+            invalidateOptionsMenu()
+        }
         lastAppliedAccentColor = color
     }
 

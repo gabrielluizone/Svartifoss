@@ -48,11 +48,6 @@
     <color name="svtfs_nav_inactive">@color/svtfs_pewter</color>
     <color name="svtfs_pref_summary">#767676</color>
 
-    <!-- Pending-update badge (toolbar help icon, see MainActivity.refreshHelpIcon). Kept fixed
-         (not accent-derived) so it always reads as a status color regardless of the user's
-         chosen accent - same reasoning as svtfs_ripple. -->
-    <color name="svtfs_update_badge">#4CAF6B</color>
-
     <color name="black">#000000</color>
     <color name="white">#FFFFFF</color>
     <color name="watch_background">#DEDEDE</color>
