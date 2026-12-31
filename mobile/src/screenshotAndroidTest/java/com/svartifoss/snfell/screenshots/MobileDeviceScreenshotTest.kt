@@ -1,0 +1,82 @@
+package com.svartifoss.snfell.screenshots
+
+import android.os.SystemClock
+import androidx.preference.PreferenceManager
+import androidx.test.ext.junit.runners.AndroidJUnit4
+import com.svartifoss.snfell.quickstart.QuickStartActivity
+import com.svartifoss.snfell.quickstart.WelcomeActivity
+import com.svartifoss.snfell.screenshots.DeviceScreenshots.context
+import com.svartifoss.snfell.screenshots.DeviceScreenshots.intentFor
+import com.svartifoss.snfell.screenshots.DeviceScreenshots.shell
+import com.svartifoss.snfell.screenshots.DeviceScreenshots.shootActivity
+import com.svartifoss.snfell.view.mainactivity.MainActivity
+import com.svartifoss.snfell.view.settings.SettingsSearchActivity
+import com.svartifoss.snfell.view.watchface.theme.CommunityGalleryView
+import com.svartifoss.snfell.view.watchface.theme.OnlineThemesActivity
+import com.svartifoss.snfell.view.watchface.theme.WatchThemesActivity
+import com.svartifoss.snfell.whatsnew.WhatsNewActivity
+import org.junit.Test
+import org.junit.runner.RunWith
+
+/**
+ * The real phone app on an emulator, `SvartifossApp` and all: the opening and main screen, the
+ * theme library, Community themes in each of its four views (live catalogue from GitHub Pages),
+ * the welcome screen, the quick guide, What's new and Settings search, in light and then dark. Run by the emulator
+ * workflow; pictures are pulled from [DeviceScreenshots.DIR].
+ */
+@RunWith(AndroidJUnit4::class)
+class MobileDeviceScreenshotTest {
+
+    @Test
+    fun screens() {
+        DeviceScreenshots.prepare()
+        // With notification access the main screen shows what a set-up phone shows, not the
+        // banner asking for it.
+        shell("cmd notification allow_listener com.svartifoss.snfell/com.svartifoss.snfell.NotificationService")
+        for (dark in listOf(false, true)) {
+            shell("cmd uimode night ${if (dark) "yes" else "no"}")
+            SystemClock.sleep(1_000)
+            val suffix = if (dark) "_dark" else ""
+
+            // The first open plays the opening animation; the later picture is the main screen.
+            val main = intentFor(MainActivity::class.java)
+            shootActivity("main_opening$suffix", main, settleMs = 600)
+            shootActivity("main$suffix", main, settleMs = 5_000)
+
+            shootActivity("themes$suffix", intentFor(WatchThemesActivity::class.java), settleMs = 4_000)
+            for (view in CommunityGalleryView.values()) {
+                PreferenceManager.getDefaultSharedPreferences(context).edit()
+                        .putString(CommunityGalleryView.PREFERENCE_KEY, view.preferenceValue)
+                        .commit()
+                shootActivity("community_${view.preferenceValue}$suffix",
+                        intentFor(OnlineThemesActivity::class.java), settleMs = 9_000)
+            }
+            shootWelcome(suffix)
+            shootActivity("quick_start$suffix", intentFor(QuickStartActivity::class.java))
+            shootActivity("whats_new$suffix", intentFor(WhatsNewActivity::class.java))
+            shootActivity("settings_search$suffix", intentFor(SettingsSearchActivity::class.java))
+        }
+        shell("cmd uimode night no")
+        // No check on DeviceScreenshots.failures: a first-run redirect is a picture worth having,
+        // not a broken build. The `__failed` pictures show what was on screen instead.
+        DeviceScreenshots.failures.forEach { android.util.Log.w("Screenshots", it) }
+    }
+
+    /** The welcome screen's photos change every few seconds; one picture on each of three. */
+    private fun shootWelcome(suffix: String) {
+        try {
+            androidx.test.core.app.ActivityScenario.launch<android.app.Activity>(
+                    intentFor(WelcomeActivity::class.java)).use {
+                SystemClock.sleep(2_500)
+                DeviceScreenshots.capture("welcome$suffix")
+                SystemClock.sleep(7_500)
+                DeviceScreenshots.capture("welcome_photo2$suffix")
+                SystemClock.sleep(7_500)
+                DeviceScreenshots.capture("welcome_photo3$suffix")
+            }
+        } catch (e: Throwable) {
+            DeviceScreenshots.capture("welcome${suffix}__failed")
+            DeviceScreenshots.failures += "welcome$suffix: ${e.javaClass.simpleName}"
+        }
+    }
+}

@@ -239,3 +239,6 @@ if (playCredentials.exists()) {
         resolutionStrategy.set(com.github.triplet.gradle.androidpublisher.ResolutionStrategy.FAIL)
     }
 }
+
+// Pictures of the screens, only with -Pscreenshots (see the file).
+apply from: rootProject.file("gradle/screenshots.gradle")

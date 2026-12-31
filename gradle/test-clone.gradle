@@ -1,0 +1,57 @@
+// A personal test copy of the phone app, installed beside the real one instead of updating it.
+// Applied by `mobile` only, and off unless Gradle is given `-PtestClone`, so no ordinary build,
+// test task or published app changes.
+//
+//     ./gradlew :mobile:assembleGithubCloneTest -PtestClone
+//
+// gives `mobile-github-cloneTest.apk`: package `com.svartifoss.snfell.test`, named
+// "Svartifoss Teste" in every language, version name ending in `-teste`. A different package is
+// what lets it sit beside the installed app, and it is also why it cannot talk to the watch: the
+// Data Layer only pairs apps with the same package (see CLAUDE.md, "Package naming gotchas").
+// It needs a google-services.json that names the `.test` package under `src/cloneTest/`.
+// Never publish it anywhere.
+
+if (!project.hasProperty('testClone')) {
+    return
+}
+
+def cloneName = 'Svartifoss Teste'
+def generatedRes = layout.buildDirectory.dir('generated/testCloneRes').get().asFile
+
+// Every language folder that names the app gets the clone's name, or a phone in that language
+// would still show "Svartifoss".
+def mainRes = file('src/main/res')
+generatedRes.deleteDir()
+mainRes.eachDirMatch(~/values.*/) { folder ->
+    def names = []
+    folder.eachFileMatch(~/.*\.xml/) { xml ->
+        def text = xml.getText('UTF-8')
+        ['app_name', 'app_name_short'].each { key ->
+            if (text.contains("name=\"${key}\"")) names << key
+        }
+    }
+    names = names.unique()
+    if (!names.isEmpty()) {
+        def out = new File(generatedRes, folder.name)
+        out.mkdirs()
+        def body = names.collect { "    <string name=\"${it}\" translatable=\"false\">${cloneName}</string>" }.join('\n')
+        new File(out, 'test_clone_name.xml').setText(
+                "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<resources>\n${body}\n</resources>\n", 'UTF-8')
+    }
+}
+
+android {
+    buildTypes {
+        cloneTest {
+            initWith android.buildTypes.debug
+            applicationIdSuffix '.test'
+            versionNameSuffix '-teste'
+            matchingFallbacks = ['debug']
+        }
+    }
+    sourceSets {
+        cloneTest {
+            res.srcDir generatedRes
+        }
+    }
+}
