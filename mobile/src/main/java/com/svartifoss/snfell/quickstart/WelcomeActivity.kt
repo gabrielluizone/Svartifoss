@@ -5,7 +5,6 @@ import android.animation.PropertyValuesHolder
 import android.animation.ValueAnimator
 import android.app.Activity
 import android.content.Intent
-import android.content.res.ColorStateList
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.graphics.Color
@@ -33,7 +32,6 @@ import androidx.lifecycle.repeatOnLifecycle
 import androidx.preference.PreferenceManager
 import com.google.android.material.button.MaterialButton
 import com.svartifoss.snfell.R
-import com.svartifoss.snfell.common.AdaptiveTextContrast
 import com.svartifoss.snfell.config.ConfigImport
 import com.svartifoss.snfell.view.Notice
 import com.svartifoss.snfell.view.SvtfsAccent
@@ -59,6 +57,9 @@ import kotlin.math.roundToInt
  * quick start alone. The photos come from Unsplash ([WelcomeSlideshow.photos], credited under the
  * buttons and in `licenses/unsplash/`) and change slowly while the screen is up, unless the system's
  * animations are off. It is always dark, whatever the app's theme, because it stands on a photo.
+ *
+ * The buttons carry no colour of the app: each is a pane of frosted glass over the photo
+ * ([WelcomeGlass]), the stronger one for Get started.
  */
 class WelcomeActivity : SvtfsActivity(), SystemBars.Handled {
 
@@ -87,6 +88,10 @@ class WelcomeActivity : SvtfsActivity(), SystemBars.Handled {
     private var drift: ObjectAnimator? = null
     private var insets: WindowInsetsCompat? = null
 
+    /** What the glass shows of each photo view, while that view holds a photo. */
+    private val glassLayers = HashMap<ImageView, GlassLayer>()
+    private var glasses: List<View> = emptyList()
+
     private val restoreLauncher = registerForActivityResult(
             ActivityResultContracts.OpenDocument()
     ) { uri -> uri?.let(::restoreFrom) }
@@ -109,15 +114,16 @@ class WelcomeActivity : SvtfsActivity(), SystemBars.Handled {
         layOutAroundBars()
 
         accent = SvtfsAccent.resolve(this)
-        findViewById<MaterialButton>(R.id.welcome_start).apply {
-            backgroundTintList = ColorStateList.valueOf(accent)
-            // The style's label is white, which is unreadable on a light accent.
-            setTextColor(if (AdaptiveTextContrast.prefersDarkText(accent)) Color.BLACK else Color.WHITE)
-            setOnClickListener { openQuickStart() }
-        }
+        // Glass rather than a colour: the buttons take the photo's own colours, blurred.
+        val density = resources.displayMetrics.density
+        glasses = listOf(
+                glass(R.id.welcome_start_glass, veil = 0x33FFFFFF, edge = 0x59FFFFFF, density = density),
+                glass(R.id.welcome_restore_glass, veil = 0x14FFFFFF, edge = 0x3DFFFFFF, density = density))
+        findViewById<MaterialButton>(R.id.welcome_start).setOnClickListener { openQuickStart() }
         findViewById<MaterialButton>(R.id.welcome_restore).setOnClickListener {
             restoreLauncher.launch(arrayOf("application/json", "*/*"))
         }
+        findViewById<View>(R.id.welcome_scroll).setOnScrollChangeListener { _, _, _, _, _ -> refreshGlass() }
         findViewById<MaterialButton>(R.id.welcome_skip).setOnClickListener { finish() }
 
         lifecycleScope.launch {
@@ -200,36 +206,42 @@ class WelcomeActivity : SvtfsActivity(), SystemBars.Handled {
      */
     private suspend fun show(at: Int, first: Boolean) {
         val photo = photos[at]
-        val bitmap = decode(photo)
-        if (bitmap == null) {
+        val decoded = decode(photo)
+        if (decoded == null) {
             if (first) reveal()
             return
         }
         val incoming = if (shown === front) back else front
         val outgoing = shown
-        incoming.setImageBitmap(bitmap)
+        incoming.setImageBitmap(decoded.photo)
+        glassLayers.remove(incoming)
+        decoded.blur?.let { glassLayers[incoming] = GlassLayer(incoming, decoded.photo, it) }
         incoming.scaleX = 1f
         incoming.scaleY = 1f
         val fade = if (first) FIRST_FADE_MS else WelcomeSlideshow.FADE_MS
         if (incoming === front) {
             front.animate().cancel()
             if (animate) front.animate().alpha(1f).setDuration(fade)
-                    .setInterpolator(FastOutSlowInInterpolator()).start()
+                    .setInterpolator(FastOutSlowInInterpolator()).setUpdateListener { refreshGlass() }.start()
             else front.alpha = 1f
         } else {
             back.alpha = 1f
             front.animate().cancel()
             if (animate) front.animate().alpha(0f).setDuration(fade)
-                    .setInterpolator(FastOutSlowInInterpolator()).start()
+                    .setInterpolator(FastOutSlowInInterpolator()).setUpdateListener { refreshGlass() }.start()
             else front.alpha = 0f
         }
         shown = incoming
+        refreshGlass()
         startDrift(incoming)
         showCredit(photo, animated = animate && !first)
         if (first) reveal()
         else if (outgoing != null && outgoing !== incoming) outgoing.postDelayed({
             // The photo that left keeps no bitmap it no longer shows.
-            if (shown !== outgoing) outgoing.setImageDrawable(null)
+            if (shown !== outgoing) {
+                outgoing.setImageDrawable(null)
+                glassLayers.remove(outgoing)
+            }
         }, fade + 50L)
     }
 
@@ -241,6 +253,7 @@ class WelcomeActivity : SvtfsActivity(), SystemBars.Handled {
                 PropertyValuesHolder.ofFloat(View.SCALE_Y, view.scaleY, WelcomeSlideshow.DRIFT_SCALE)).apply {
             duration = WelcomeSlideshow.HOLD_MS + 2 * WelcomeSlideshow.FADE_MS
             interpolator = LinearInterpolator()
+            addUpdateListener { refreshGlass() }
             start()
         }
     }
@@ -271,12 +284,17 @@ class WelcomeActivity : SvtfsActivity(), SystemBars.Handled {
         body.translationY = rise
         brand.animate().alpha(1f).translationY(0f).setStartDelay(REVEAL_DELAY_MS)
                 .setDuration(REVEAL_MS).setInterpolator(FastOutSlowInInterpolator()).start()
+        // The glass shows the photo behind wherever the button is, so it follows the rise.
         body.animate().alpha(1f).translationY(0f).setStartDelay(REVEAL_DELAY_MS + REVEAL_STAGGER_MS)
-                .setDuration(REVEAL_MS).setInterpolator(FastOutSlowInInterpolator()).start()
+                .setDuration(REVEAL_MS).setInterpolator(FastOutSlowInInterpolator())
+                .setUpdateListener { refreshGlass() }.start()
     }
 
-    /** Decodes off the main thread, divided down only as far as the screen still needs. */
-    private suspend fun decode(photo: WelcomePhoto): Bitmap? {
+    private class Decoded(val photo: Bitmap, val blur: Bitmap?)
+
+    /** Decodes off the main thread, divided down only as far as the screen still needs, with the
+     *  blurred copy the glass shows. */
+    private suspend fun decode(photo: WelcomePhoto): Decoded? {
         val id = drawables.getValue(photo.key)
         val metrics = resources.displayMetrics
         val width = root.width.takeIf { it > 0 } ?: metrics.widthPixels
@@ -289,13 +307,36 @@ class WelcomeActivity : SvtfsActivity(), SystemBars.Handled {
                 val options = BitmapFactory.Options().apply {
                     inSampleSize = WelcomeSlideshow.sampleSize(bounds.outWidth, bounds.outHeight, width, height)
                 }
-                BitmapFactory.decodeResource(res, id, options)
+                val bitmap = BitmapFactory.decodeResource(res, id, options) ?: return@withContext null
+                Decoded(bitmap, blurOf(bitmap))
             } catch (e: OutOfMemoryError) {
                 Timber.w(e, "Could not decode the welcome photo %s", photo.key)
                 null
             }
         }
     }
+
+    private fun blurOf(photo: Bitmap): Bitmap? = try {
+        val width = GlassBlur.WIDTH.coerceAtMost(photo.width)
+        val height = max(1, (photo.height.toLong() * width / photo.width).toInt())
+        val small = Bitmap.createScaledBitmap(photo, width, height, true)
+        val pixels = IntArray(width * height)
+        small.getPixels(pixels, 0, width, 0, 0, width, height)
+        if (small !== photo) small.recycle()
+        GlassBlur.blur(pixels, width, height)
+        Bitmap.createBitmap(pixels, width, height, Bitmap.Config.ARGB_8888)
+    } catch (e: RuntimeException) {
+        Timber.w(e, "Could not blur a welcome photo")
+        null
+    }
+
+    private fun glass(id: Int, veil: Int, edge: Int, density: Float): View =
+            findViewById<View>(id).also { frame ->
+                frame.background = WelcomeGlass(frame, root, { listOfNotNull(glassLayers[back], glassLayers[front]) },
+                        cornerRadius = 16 * density, veil = veil, edge = edge, edgeWidth = density)
+            }
+
+    private fun refreshGlass() = glasses.forEach(View::invalidate)
 
     private fun openQuickStart() {
         startActivity(Intent(this, QuickStartActivity::class.java))
