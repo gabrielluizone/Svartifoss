@@ -215,4 +215,9 @@
     <string name="quick_lyric_plain">Lirik ini tidak bermasa. Ketik untuk membacanya.</string>
     <string name="playback_live">LANGSUNG</string>
     <string name="queue_add_shortcut">Tambahkan trek ini ke pintasan</string>
+
+    <string name="no_phone_app_description">Pasang Svartifoss pada telefon untuk menggunakan aplikasi ini pada jam tangan.</string>
+    <string name="no_phone_app_button">Buka pada telefon</string>
+    <string name="github_page_opened">Dibuka pada telefon</string>
+    <string name="github_page_opening_failed">Tidak dapat dibuka pada telefon</string>
 </resources>

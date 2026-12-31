@@ -215,4 +215,9 @@
     <string name="quick_lyric_plain">Bu sözlerde zamanlama yok. Okumak için dokunun.</string>
     <string name="playback_live">CANLI</string>
     <string name="queue_add_shortcut">Bu parçayı kısayollara ekle</string>
+
+    <string name="no_phone_app_description">Bu uygulamayı saatte kullanmak için Svartifoss’u telefona yükle.</string>
+    <string name="no_phone_app_button">Telefonda aç</string>
+    <string name="github_page_opened">Telefonda açıldı</string>
+    <string name="github_page_opening_failed">Telefonda açılamadı</string>
 </resources>

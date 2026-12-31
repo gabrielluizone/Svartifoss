@@ -195,4 +195,9 @@
     <string name="quick_lyric_plain">У этого текста нет отметок времени. Нажмите, чтобы прочитать.</string>
     <string name="playback_live">ПРЯМОЙ ЭФИР</string>
     <string name="queue_add_shortcut">Добавить этот трек в ярлыки</string>
+
+    <string name="no_phone_app_description">Установите Svartifoss на телефон, чтобы пользоваться этим приложением на часах.</string>
+    <string name="no_phone_app_button">Открыть на телефоне</string>
+    <string name="github_page_opened">Открыто на телефоне</string>
+    <string name="github_page_opening_failed">Не удалось открыть на телефоне</string>
 </resources>

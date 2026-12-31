@@ -118,11 +118,19 @@ fun rememberScreenBackdrop(
         PanelAppearanceResolver.resolveBackdrop(prefs, appearanceContext, rawTriad, themeAccent)
     }
     val overlay = remember(contentStyle, backdropStyle) {
-        OverlayBackdropResolver.resolveSurface(
-                FaceScopedPreferences.getString(prefs, backdropStyle, appearanceContext),
-                FaceScopedPreferences.getString(
-                        prefs, MiscPreferences.WEAR_OVERLAY_BACKDROP_STYLE, appearanceContext),
-                contentStyle)
+        screenOverlay(prefs, appearanceContext, contentStyle, backdropStyle)
     }
     return ScreenBackdrop(overlay, triad, backdrop, albumArt)
 }
+
+/** The panel background a screen asks for with [backdropStyle], or the shared one. */
+internal fun screenOverlay(
+        prefs: SharedPreferences,
+        appearanceContext: AppearanceContext,
+        contentStyle: String?,
+        backdropStyle: PreferenceDefinition<String>
+): OverlayBackdrop = OverlayBackdropResolver.resolveSurface(
+        FaceScopedPreferences.getString(prefs, backdropStyle, appearanceContext),
+        FaceScopedPreferences.getString(
+                prefs, MiscPreferences.WEAR_OVERLAY_BACKDROP_STYLE, appearanceContext),
+        contentStyle)

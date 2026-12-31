@@ -195,4 +195,9 @@
     <string name="quick_lyric_plain">این متن ترانه زمان‌بندی ندارد. برای خواندن ضربه بزنید.</string>
     <string name="playback_live">زنده</string>
     <string name="queue_add_shortcut">افزودن این آهنگ به میان‌برها</string>
+
+    <string name="no_phone_app_description">برای استفاده از این برنامه روی ساعت، Svartifoss را روی تلفن نصب کنید.</string>
+    <string name="no_phone_app_button">باز کردن در تلفن</string>
+    <string name="github_page_opened">در تلفن باز شد</string>
+    <string name="github_page_opening_failed">باز کردن در تلفن ممکن نشد</string>
 </resources>

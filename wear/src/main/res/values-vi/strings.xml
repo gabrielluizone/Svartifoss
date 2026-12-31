@@ -215,4 +215,9 @@
     <string name="quick_lyric_plain">Lời bài hát này không có mốc thời gian. Chạm để đọc.</string>
     <string name="playback_live">TRỰC TIẾP</string>
     <string name="queue_add_shortcut">Thêm bài này vào lối tắt</string>
+
+    <string name="no_phone_app_description">Cài Svartifoss trên điện thoại để dùng ứng dụng này trên đồng hồ.</string>
+    <string name="no_phone_app_button">Mở trên điện thoại</string>
+    <string name="github_page_opened">Đã mở trên điện thoại</string>
+    <string name="github_page_opening_failed">Không thể mở trên điện thoại</string>
 </resources>

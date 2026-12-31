@@ -289,6 +289,30 @@ fun rememberWindowTheme(prefs: SharedPreferences, albumArt: Bitmap?): WindowThem
 }
 
 /**
+ * The theme for a window with no player behind it and no Compose in it: the notice that the phone
+ * app is missing. What [rememberWindowTheme] gives while there is no cover, worked out once.
+ */
+internal fun windowThemeWithoutCover(context: Context, prefs: SharedPreferences): WindowTheme {
+    val look = WindowLook.read(context, prefs)
+    val raw = AlbumPaletteExtraction.fallbackTriad(look.themeAccent)
+    val triad = PanelAppearanceResolver.componentTriad(
+            prefs,
+            look.appearance,
+            MiscPreferences.WEAR_QUEUE_COLOR_MODE,
+            MiscPreferences.WEAR_QUEUE_CUSTOM_COLOR,
+            raw,
+            look.themeAccent)
+    val screen = ScreenBackdrop(
+            overlay = screenOverlay(prefs, look.appearance, look.contentStyle,
+                    MiscPreferences.WEAR_QUEUE_BACKDROP_STYLE),
+            triad = triad,
+            backdrop = PanelAppearanceResolver.resolveBackdrop(
+                    prefs, look.appearance, raw, look.themeAccent),
+            albumArt = null)
+    return WindowTheme(look, triad, screen, WindowColors.BLACK_GROUND) {}
+}
+
+/**
  * A window: the theme's ground, and [content] over it.
  *
  * Clipped to the glass like the queue, because a list still draws inside a square viewport.

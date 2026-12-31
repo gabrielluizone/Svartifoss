@@ -84,4 +84,21 @@ class WindowThemeContractTest {
     private fun strip(source: String): String = source
             .replace(Regex("""/\*.*?\*/""", RegexOption.DOT_MATCHES_ALL), "")
             .replace(Regex("""//.*"""), "")
+
+    /** The activity is the library's, so all that is this app's is the layout and its colours. */
+    @Test
+    fun `the notice that the phone app is missing wears the theme too`() {
+        val layout = File("src/main/res/layout/activity_phone_app_notice.xml").readText()
+        assertTrue(layout.contains("<com.svartifoss.snfell.watch.view.notice.PhoneNoticeLayout"))
+        // What wearutils' activity looks up.
+        listOf("@+id/no_phone_error_view", "@+id/progress", "android:onClick=\"openGithub\"").forEach {
+            assertTrue(it, layout.contains(it))
+        }
+        val root = codeOf("view/notice/PhoneNoticeLayout.kt")
+        assertTrue(root.contains("windowThemeWithoutCover("))
+        assertEquals(emptyList<String>(), OWN_COLOURS.findAll(root).map { it.value }.toList())
+        assertTrue("the library's blue is back",
+                File("src/main/res/values/colors.xml").readText()
+                        .contains("<color name=\"notice_accent\">@color/theme_accent</color>"))
+    }
 }

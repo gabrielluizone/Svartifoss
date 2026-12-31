@@ -292,4 +292,15 @@
     <string name="metadata_source">Playing in</string>
     <string name="quick_lyric_plain">These lyrics are not timed. Tap to read them.</string>
     <string name="seek_cancel_hint">Slide to the center to cancel</string>
+
+    <!-- The notice shown while the phone app is missing. wearutils has it in English alone and its
+         button named GitHub, a site and not what the press does, so both flavours say it here.
+         Only the page it opens on the phone is the play flavour's own.
+
+         The sentence is short on purpose: it has to fit, with the button under it, on a 192dp round
+         watch without scrolling (see res/layout/activity_phone_app_notice.xml). -->
+    <string name="no_phone_app_description">Install the Svartifoss phone app to use this watch app.</string>
+    <string name="no_phone_app_button">Open on phone</string>
+    <string name="github_page_opened">Opened on phone</string>
+    <string name="github_page_opening_failed">Could not open on phone</string>
 </resources>

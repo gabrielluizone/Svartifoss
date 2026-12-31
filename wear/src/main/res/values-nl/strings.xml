@@ -194,4 +194,9 @@
     <string name="quick_lyric_plain">Deze songtekst heeft geen tijdcodes. Tik om hem te lezen.</string>
     <string name="playback_live">LIVE</string>
     <string name="queue_add_shortcut">Dit nummer aan snelkoppelingen toevoegen</string>
+
+    <string name="no_phone_app_description">Installeer Svartifoss op je telefoon om deze app op je horloge te gebruiken.</string>
+    <string name="no_phone_app_button">Openen op telefoon</string>
+    <string name="github_page_opened">Geopend op telefoon</string>
+    <string name="github_page_opening_failed">Kon niet worden geopend op telefoon</string>
 </resources>
