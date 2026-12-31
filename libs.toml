@@ -63,6 +63,12 @@ junit4 = "4.13.2"
 json = "20240303"
 unmock-gradle = "0.7.9"
 unmock-androidSource = "13-robolectric-9030017"
+# Screenshot tests only (`-Pscreenshots`, see gradle/screenshots.gradle): nothing ships with these.
+robolectric = "4.18.1"
+roborazzi = "1.85.0"
+androidx-test-core = "1.7.0"
+androidx-test-ext-junit = "1.3.0"
+androidx-test-runner = "1.7.0"
 
 [libraries]
 kotlin-coroutines = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-android", version.ref = "kotlin-coroutines" }
@@ -155,3 +161,12 @@ junit4 = { module = "junit:junit", version.ref = "junit4" }
 json = { module = "org.json:json", version.ref = "json" }
 unmock-gradle = { module = "com.github.bjoernq:unmockplugin", version.ref = "unmock.gradle" }
 unmock-androidSource = { module = "org.robolectric:android-all", version.ref = "unmock.androidSource" }
+
+robolectric = { module = "org.robolectric:robolectric", version.ref = "robolectric" }
+roborazzi = { module = "io.github.takahirom.roborazzi:roborazzi", version.ref = "roborazzi" }
+roborazzi-compose = { module = "io.github.takahirom.roborazzi:roborazzi-compose", version.ref = "roborazzi" }
+androidx-test-core = { module = "androidx.test:core-ktx", version.ref = "androidx-test-core" }
+androidx-test-ext-junit = { module = "androidx.test.ext:junit-ktx", version.ref = "androidx-test-ext-junit" }
+androidx-compose-ui-test-junit4 = { module = "androidx.compose.ui:ui-test-junit4" }
+androidx-compose-ui-test-manifest = { module = "androidx.compose.ui:ui-test-manifest" }
+androidx-test-runner = { module = "androidx.test:runner", version.ref = "androidx-test-runner" }

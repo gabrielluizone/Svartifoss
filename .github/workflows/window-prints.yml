@@ -1,0 +1,52 @@
+name: Window prints
+
+on:
+  push:
+    branches: ["claude/watch-windows-prints"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: window-prints
+  cancel-in-progress: true
+
+jobs:
+  prints:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          cache-read-only: true
+      - run: |
+          sdkmanager="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          yes | "$sdkmanager" --licenses > /dev/null || true
+          "$sdkmanager" "platforms;android-36" "platforms;android-36.1" "build-tools;35.0.0"
+      - run: cp .github/ci/google-services.placeholder.json mobile/google-services.json
+      - name: Draw the windows
+        shell: bash
+        run: |
+          set -o pipefail
+          mkdir -p build/screenshots
+          for attempt in 1 2 3; do
+            if ./gradlew :wear:testGithubDebugUnitTest -Pscreenshots --stacktrace 2>&1 | tee build/screenshots/gradle.log; then exit 0; fi
+            grep -q "e: file\|There were failing tests" build/screenshots/gradle.log && exit 1
+            sleep 30
+          done
+          exit 1
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: prints
+          path: |
+            build/screenshots
+            wear/build/reports/tests
+          retention-days: 3
