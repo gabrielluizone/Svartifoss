@@ -120,6 +120,9 @@ class SceneMoment {
     /** Whether the time counts up, where somebody chose. Each drawing has its own way otherwise. */
     var countsUp: Boolean? = null
     var acousticStrings = true
+    /** Whether a layout of [SceneFaces.DRESSED] draws its own ground, and its extras. */
+    var ground = true
+    var details = true
     var countdownDrain = true
     /** The song after this one, where it is known. */
     var next: SceneCover? = null

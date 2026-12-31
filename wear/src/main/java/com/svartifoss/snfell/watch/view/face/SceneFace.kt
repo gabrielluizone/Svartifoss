@@ -2,6 +2,7 @@ package com.svartifoss.snfell.watch.view.face
 
 import com.svartifoss.snfell.common.CoverFrame
 import com.svartifoss.snfell.watch.theme.FetchedFonts
+import com.svartifoss.snfell.watch.theme.UserFont
 import com.svartifoss.snfell.common.scene.SceneTypes
 import com.svartifoss.snfell.common.scene.SceneType
 import android.content.Context
@@ -176,6 +177,8 @@ private fun SceneMoment.take(face: SceneFace, state: NowPlayingFaceState, colors
     showTime = face.drawsTime && state.showTrackTime && song != null
     countsUp = state.timeCountsUp
     acousticStrings = state.acousticStrings
+    ground = state.sceneGround
+    details = state.sceneDetails
     countdownDrain = state.countdownDrain
     showButtons = state.showsButtons
     // The queue has an order while it is shuffled too, and the player does not follow it.
@@ -289,7 +292,7 @@ private fun ScenePictures(
     val song = face.song(title, artist, picture, colors, scale, titleInk = state.titleColor,
             artistInk = state.song?.artistColor?.takeIf { state.artistColorChosen },
             showTitle = state.showTitle, showArtist = state.song?.showArtist != false,
-            type = typesOf(state), fontRevision = FetchedFonts.revision, coverShape = state.windowShape)
+            type = typesOf(state), fontRevision = FetchedFonts.revision * 31 + UserFont.changes, coverShape = state.windowShape)
     val shown = SceneStudio.shown
     LaunchedEffect(face, song, shown == null) {
         // A new song brings its name, its cover and its colours one after the other.
@@ -298,7 +301,7 @@ private fun ScenePictures(
     }
 
     val next = remember(face, state.upNextCover, state.coverTreatment) {
-        if (face.key == "satellite") state.upNextCover?.takeUnless { it.isRecycled }
+        if (face.key in SceneFaces.SHOWS_NEXT) state.upNextCover?.takeUnless { it.isRecycled }
                 ?.let { SceneCover(state.coverTreatment.applyTo(it)) } else null
     }
     val marks = rememberMarks(state)

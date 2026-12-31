@@ -42,6 +42,9 @@ object UserFont {
     // Imports and clears leave the preference key unchanged. Wake both kinds of Compose reader.
     private var revision by mutableIntStateOf(0)
 
+    /** Raised by every font that arrives or is cleared, for pictures that have its letters in them. */
+    val changes: Int get() = revision
+
     /** Set once from `WearMusicCenter.onCreate`, so the context-free resolvers can reach storage. */
     @Volatile
     private var appContext: Context? = null

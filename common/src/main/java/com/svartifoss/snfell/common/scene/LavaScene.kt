@@ -81,7 +81,7 @@ internal object LavaScene : Scene() {
 
         override fun draw(pen: ScenePen, now: SceneMoment) {
             val canvas = pen.canvas
-            pen.glow(CENTER, 110f, 120f, warmth, .2f + .15f * now.flow)
+            if (now.details) pen.glow(CENTER, 110f, 120f, warmth, .2f + .15f * now.flow)
             canvas.save()
             canvas.clipPath(lamp)
             canvas.drawRect(0f, TOP, SIZE, FOOT, pen.shade(liquid))

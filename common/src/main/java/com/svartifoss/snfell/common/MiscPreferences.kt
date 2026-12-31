@@ -594,6 +594,17 @@ object MiscPreferences {
     val WEAR_ACOUSTIC_STRINGS: PreferenceDefinition<Boolean> =
             SimplePreferenceDefinition("wear_acoustic_strings", true)
 
+    /** Whether a layout that brings a ground of its own (the stone of Rose Window, the table of
+     *  Instant, the paper of Ensō...) draws it. Off, the chosen Background shows behind the layout.
+     *  Face-scoped; offered on the layouts of [com.svartifoss.snfell.common.scene.SceneFaces.DRESSED]. */
+    val WEAR_SCENE_GROUND: PreferenceDefinition<Boolean> =
+            SimplePreferenceDefinition("wear_scene_ground", true)
+
+    /** Whether such a layout draws the extras around the song: Ensō's seal, Geysir's steam, the
+     *  scan lines of Console and so on. Face-scoped, offered where [WEAR_SCENE_GROUND] is. */
+    val WEAR_SCENE_DETAILS: PreferenceDefinition<Boolean> =
+            SimplePreferenceDefinition("wear_scene_details", true)
+
     /** Show the current song title on the interactive player. Status/error messages are kept
      *  visible even when this is off so disabling metadata never hides important feedback. */
     val WEAR_SHOW_TRACK_TITLE: PreferenceDefinition<Boolean> =
@@ -1798,6 +1809,8 @@ object MiscPreferences {
             WEAR_COUNTDOWN_ARTIST_POSITION,
             WEAR_COUNTDOWN_DRAIN,
             WEAR_ACOUSTIC_STRINGS,
+            WEAR_SCENE_GROUND,
+            WEAR_SCENE_DETAILS,
             WEAR_METADATA_SHOW_PLAYBACK, WEAR_SPLIT_PANEL,
             METADATA_LOOKUP_ENABLED,
             WEAR_ARTIST_ADAPTIVE_CONTRAST, WEAR_CLOCK_ADAPTIVE_CONTRAST, WEAR_PROGRESS_GRADIENT,

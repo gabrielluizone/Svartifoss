@@ -5820,6 +5820,8 @@ class MainActivity : WearCompanionWatchActivity(),
                     countdownArtistPosition = faceString(MiscPreferences.WEAR_COUNTDOWN_ARTIST_POSITION),
                     countdownDrain = faceBool(MiscPreferences.WEAR_COUNTDOWN_DRAIN),
                     acousticStrings = faceBool(MiscPreferences.WEAR_ACOUSTIC_STRINGS),
+                    sceneGround = faceBool(MiscPreferences.WEAR_SCENE_GROUND),
+                    sceneDetails = faceBool(MiscPreferences.WEAR_SCENE_DETAILS),
                     timeCountsUp = TrackTimeFormat.countsUp(
                             preferences.getString(MiscPreferences.WEAR_TRACK_TIME_COUNT.key, null)),
                     sourceIconTypography = sourceIconTypography,

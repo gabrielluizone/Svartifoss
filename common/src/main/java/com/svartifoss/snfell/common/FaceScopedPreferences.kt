@@ -128,6 +128,8 @@ object FaceScopedPreferences {
             "wear_countdown_artist_position",
             "wear_countdown_drain",
             "wear_acoustic_strings",
+            "wear_scene_ground",
+            "wear_scene_details",
             "wear_split_panel",
             "wear_clock_font_weight",
             "wear_clock_font_italic",

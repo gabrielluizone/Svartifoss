@@ -39,7 +39,7 @@ internal object GeysirScene : Scene() {
 
         override fun draw(pen: ScenePen, now: SceneMoment) {
             val canvas = pen.canvas
-            pen.picture(ground)
+            if (now.ground) pen.picture(ground)
             pen.picture(pool, CENTER - POOL, POOL_Y - POOL, 2f * POOL, 2f * POOL)
             val flow = now.flow * if (now.decorated) 1f else 0f
             if (flow > 0f) {
@@ -54,10 +54,10 @@ internal object GeysirScene : Scene() {
                 val heard = now.heard.coerceIn(.004f, 1f)
                 canvas.drawArc(box, -90f, 360f * heard, false, pen.stroke(sinter, 6f, round = true))
                 val end = -PI.toFloat() / 2f + 2f * PI.toFloat() * heard
-                pen.glow(CENTER + RIM * cos(end), POOL_Y + RIM * sin(end), 10f, spark, .5f)
+                if (now.details) pen.glow(CENTER + RIM * cos(end), POOL_Y + RIM * sin(end), 10f, spark, .5f)
             }
             // Steam, which rises more slowly once the song stops.
-            for (puff in 0 until 7) {
+            if (now.details) for (puff in 0 until 7) {
                 val rise = (now.seconds * .12f + puff / 7f) % 1f
                 val x = CENTER + sin(puff * 2.3f + now.seconds * .25f) * 32f
                 pen.glow(x, POOL_Y + 26f - rise * 92f, 16f + rise * 18f, WHITE, .09f * (1f - rise) * (.35f + .65f * now.flow))

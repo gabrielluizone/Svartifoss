@@ -30,7 +30,7 @@ internal object NeonSignScene : Scene() {
 
         override fun draw(pen: ScenePen, now: SceneMoment) {
             val canvas = pen.canvas
-            pen.picture(wall)
+            if (now.ground) pen.picture(wall)
             pen.glow(CENTER, 105f, 110f, glow, .3f * now.flow)
             canvas.drawLine(TUBE_FROM, TUBE_Y, TUBE_TO, TUBE_Y, pen.stroke(cold, 3f, round = true))
             if (!now.isMessage) {
@@ -39,7 +39,7 @@ internal object NeonSignScene : Scene() {
                 canvas.drawLine(TUBE_FROM, TUBE_Y, end, TUBE_Y, pen.stroke(faded(tube, .5f), 5f, round = true))
                 canvas.drawLine(TUBE_FROM, TUBE_Y, end, TUBE_Y, pen.stroke(mix(tube, WHITE, .55f), 2.2f, round = true))
             }
-            for (x in floatArrayOf(TUBE_FROM - 6f, TUBE_TO + 6f)) canvas.drawCircle(x, TUBE_Y, 1.6f, pen.fill(0xFF6B6560.toInt()))
+            if (now.details) for (x in floatArrayOf(TUBE_FROM - 6f, TUBE_TO + 6f)) canvas.drawCircle(x, TUBE_Y, 1.6f, pen.fill(0xFF6B6560.toInt()))
         }
     }
 

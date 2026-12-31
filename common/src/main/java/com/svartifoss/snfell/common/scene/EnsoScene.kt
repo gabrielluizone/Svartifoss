@@ -18,7 +18,7 @@ import kotlin.math.sin
 
 /**
  * An ensō, the circle of Zen painted in one stroke of a dry brush. It is painted over the song, the
- * title stands inside it, and the cover is the artist's red seal.
+ * title stands inside it, and the artist's initial is pressed beside it as a red seal.
  */
 internal object EnsoScene : Scene() {
     private const val CIRCLE_Y = 100f
@@ -64,9 +64,11 @@ internal object EnsoScene : Scene() {
                 val dry = .55f + random.next() * .4f
                 brushes[strand].apply {
                     style = Paint.Style.STROKE
-                    strokeWidth = 1.6f
+                    // Wide enough for the hairs to touch: thinner ones left lines of light between
+                    // them, and the stroke read as a ribbed tube rather than ink.
+                    strokeWidth = 2.5f
                     strokeCap = Paint.Cap.ROUND
-                    color = faded(ink, .55f + .4f * (1f - abs(strand - 4) / 4f))
+                    color = faded(ink, .7f + .25f * (1f - abs(strand - 4) / 4f))
                     // Every third hair runs dry for a while, which leaves the gaps of a real brush.
                     if (strand % 3 == 0) {
                         val gap = lengths[strand] * (.1f + random.next() * .15f)
@@ -78,19 +80,19 @@ internal object EnsoScene : Scene() {
 
         override fun draw(pen: ScenePen, now: SceneMoment) {
             val canvas = pen.canvas
-            pen.picture(paper)
+            if (now.ground) pen.picture(paper)
             val heard = if (now.isMessage) 0f else now.heard.coerceIn(.01f, 1f)
             for (strand in 0 until STRANDS) {
                 painted.rewind()
                 measures[strand].getSegment(0f, lengths[strand] * heard, painted, true)
                 canvas.drawPath(painted, brushes[strand])
             }
-            if (!now.isMessage && heard < .999f && now.flow > .01f) {
+            if (!now.isMessage && heard < .999f && now.flow > .01f && now.details) {
                 val angle = (START + SPAN * heard) * PI.toFloat() / 180f
                 pen.glow(CENTER + CIRCLE * cos(angle), CIRCLE_Y + CIRCLE * sin(angle), 9f, ink, .35f * now.flow)
             }
-            pen.picture(seal, SEAL_X, SEAL_Y, SEAL, SEAL)
-            if (!now.isMessage) pen.pausedMark(SEAL_X + SEAL / 2f, SEAL_Y + SEAL / 2f, 9f, shown = 1f - now.flow)
+            if (now.details) pen.picture(seal, SEAL_X, SEAL_Y, SEAL, SEAL)
+            if (!now.isMessage) pen.pausedMark(CENTER, CIRCLE_Y + CIRCLE - 12f, 9f, shown = 1f - now.flow)
         }
     }
 
@@ -107,20 +109,22 @@ internal object EnsoScene : Scene() {
         }
     }
 
-    /** The cover pressed into red ink, as a seal. */
-    private fun seal(song: SceneSong, pen: ScenePen): Bitmap {
-        val colors = stillCover(song, pen).colors(30)
-        return pen.dots(song.scale.coerceAtMost(3f), SEAL, SEAL) { x, y ->
-            val column = (x / SEAL * 30f).toInt().coerceIn(0, 29)
-            val row = (y / SEAL * 30f).toInt().coerceIn(0, 29)
-            val edge = x < 1.6f || y < 1.6f || x > SEAL - 1.6f || y > SEAL - 1.6f
-            val frame = !edge && (x < 2.6f || y < 2.6f || x > SEAL - 2.6f || y > SEAL - 2.6f)
-            when {
-                frame -> faded(0xFFFFE6DC.toInt(), .55f)
-                else -> mix(0xFF5E1610.toInt(), 0xFFD8473A.toInt(), lightOf(colors[row * 30 + column]))
-            }
-        }
+    /**
+     * The seal: the artist's initial, cut out of vermilion. It used to be the cover pressed into red,
+     * a small dark square that read as a mistake in the corner rather than a seal.
+     */
+    private fun seal(song: SceneSong, pen: ScenePen): Bitmap = pen.paint(song.scale, SEAL, SEAL) {
+        val red = mix(0xFFC8372D.toInt(), song.colors.m[50], .12f)
+        canvas.drawRoundRect(0f, 0f, SEAL, SEAL, 3f, 3f, fill(red))
+        canvas.drawRoundRect(2f, 2f, SEAL - 2f, SEAL - 2f, 2f, 2f, stroke(faded(0xFFFFEDE4.toInt(), .8f), .9f))
+        text(initialOf(song), SEAL / 2f, SEAL / 2f + 5.5f, Lettering(SceneFont("instrument_serif"), 16f),
+                faded(0xFFFFF4EC.toInt(), .92f))
     }
+
+    /** The letter on the seal: the artist's first, or the title's for a song without one. */
+    fun initialOf(song: SceneSong): String =
+            song.artist.trim().ifEmpty { song.title.trim() }.firstOrNull { it.isLetterOrDigit() }
+                    ?.uppercaseChar()?.toString() ?: "\u266A"
 
     override fun lines(now: SceneMoment): List<SceneLine> = listOf(
             SceneLine(SceneLine.Part.CLOCK, y = 24f, size = 14f, color = faded(WHITE, .72f),

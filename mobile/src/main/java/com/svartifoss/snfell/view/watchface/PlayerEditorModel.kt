@@ -94,6 +94,8 @@ internal enum class PlayerControl {
     COUNTDOWN_ARTIST_POSITION,
     COUNTDOWN_DRAIN,
     ACOUSTIC_STRINGS,
+    SCENE_GROUND,
+    SCENE_DETAILS,
     SPLIT_PANEL,
     EXPRESSIVE_SEEK,
     SEEK_MARKER,
@@ -324,6 +326,14 @@ internal object PlayerEditorModel {
                     MiscPreferences.WEAR_ACOUSTIC_STRINGS,
                     PlayerSlot.LAYOUT,
                     PlayerControl.ACOUSTIC_STRINGS),
+            toggle(
+                    MiscPreferences.WEAR_SCENE_GROUND,
+                    PlayerSlot.LAYOUT,
+                    PlayerControl.SCENE_GROUND),
+            toggle(
+                    MiscPreferences.WEAR_SCENE_DETAILS,
+                    PlayerSlot.LAYOUT,
+                    PlayerControl.SCENE_DETAILS),
             choice(
                     MiscPreferences.WEAR_SPLIT_PANEL,
                     PlayerSlot.LAYOUT,
@@ -572,6 +582,8 @@ internal object PlayerEditorModel {
         PlayerControl.COUNTDOWN_ARTIST_POSITION,
         PlayerControl.COUNTDOWN_DRAIN -> face == "countdown"
         PlayerControl.ACOUSTIC_STRINGS -> face == "acoustic"
+        PlayerControl.SCENE_GROUND -> face in SceneFaces.GROUNDED
+        PlayerControl.SCENE_DETAILS -> face in SceneFaces.DRESSED
         PlayerControl.SPLIT_PANEL -> face == "split"
         PlayerControl.EXPRESSIVE_SEEK -> face == "expressive"
         PlayerControl.PLAYER_CONTROLS -> face in PLAYER_CONTROLS_FACES

@@ -10,6 +10,7 @@ import com.svartifoss.snfell.common.scene.SceneMath.CENTER
 import com.svartifoss.snfell.common.scene.SceneMath.lerp
 import com.svartifoss.snfell.common.scene.SceneMath.smooth
 import com.svartifoss.snfell.common.scene.ScenePen.Companion.WHITE
+import kotlin.math.sin
 
 /** An hourglass in a brass frame. Its sand is the cover, and it runs down over the song. */
 internal object HourglassScene : Scene() {
@@ -53,7 +54,7 @@ internal object HourglassScene : Scene() {
 
         override fun draw(pen: ScenePen, now: SceneMoment) {
             val canvas = pen.canvas
-            pen.glow(CENTER, 100f, 110f, light, .35f)
+            if (now.details) pen.glow(CENTER, 100f, 110f, light, .35f)
             val heard = if (now.isMessage) 0f else now.heard
             val surface = surfaceAt(heard)
             upper.rewind()
@@ -85,7 +86,7 @@ internal object HourglassScene : Scene() {
 
             if (!now.isMessage && heard < .999f && now.flow > .01f) {
                 canvas.drawRect(CENTER - .7f, NECK, CENTER + .7f, FOOT - high, pen.fill(faded(stream, now.flow)))
-                if (now.decorated) {
+                if (now.decorated && now.details) {
                     val tick = (now.seconds * 8f).toInt()
                     for (grain in 0 until 10) {
                         val x = CENTER - 2f + scatter(tick * 31 + grain) * 4f
@@ -99,22 +100,40 @@ internal object HourglassScene : Scene() {
         }
     }
 
-    /** The cover in grains: a coarse copy of it with a little light and dark scattered over it. */
+    /**
+     * The cover as sand: its colours from top to bottom, laid in soft wavy layers, with grains of
+     * light and dark in them. It used to be a coarse copy of the cover itself, which looked like a
+     * picture broken into squares rather than sand.
+     */
     private fun sand(song: SceneSong, pen: ScenePen): Bitmap {
-        val colors = stillCover(song, pen).colors(22)
-        val random = SongRandom.of(song.title, song.artist)
-        val specks = FloatArray(700 * 3) { random.next() }
+        val layers = layersOf(stillCover(song, pen).colors(LAYERS), LAYERS)
         return pen.dots(song.scale.coerceAtMost(2f), 80f, 130f) { x, y ->
-            val column = ((x / 5f).toInt() + 3).coerceIn(0, 21)
-            val row = ((y / 5f).toInt() % 22).coerceIn(0, 21)
-            val base = colors[row * 22 + column]
-            val index = ((x * 3.1f + y * 7.7f).toInt() % 700) * 3
+            val depth = (y + sin(x * .17f + y * .045f) * 2.6f) / 130f * (LAYERS - 1)
+            val layer = depth.toInt().coerceIn(0, LAYERS - 2)
+            val base = mix(layers[layer], layers[layer + 1], smooth(0f, 1f, depth - layer))
+            val grain = scatter((x * 9f).toInt() * 7919 + (y * 9f).toInt())
             when {
-                specks[index] < .04f -> mix(base, WHITE, .18f)
-                specks[index] > .96f -> mix(base, ScenePen.BLACK, .22f)
+                grain < .07f -> mix(base, WHITE, .2f)
+                grain > .93f -> mix(base, ScenePen.BLACK, .25f)
                 else -> base
             }
         }
+    }
+
+    private const val LAYERS = 16
+
+    /** The colour of each row of [colors], a picture [across] wide, lifted a little like dry sand. */
+    fun layersOf(colors: IntArray, across: Int): IntArray = IntArray(colors.size / across) { row ->
+        var red = 0
+        var green = 0
+        var blue = 0
+        for (column in 0 until across) {
+            val color = colors[row * across + column]
+            red += color shr 16 and 0xFF
+            green += color shr 8 and 0xFF
+            blue += color and 0xFF
+        }
+        mix(-0x1000000 or (red / across shl 16) or (green / across shl 8) or (blue / across), 0xFFE8D2A8.toInt(), .18f)
     }
 
     /** The glass, its light, and the brass around it, which lie over the sand. */

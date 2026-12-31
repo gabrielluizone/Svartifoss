@@ -58,9 +58,10 @@ class ChosenScenesTest {
     }
 
     @Test
-    fun `the photo develops in the first half and stays developed`() {
-        assertEquals(0f, InstantScene.developed(0f), 0f)
-        assertEquals(1f, InstantScene.developed(.6f), 0f)
-        assertEquals(1f, InstantScene.developed(1f), 0f)
+    fun `the photo develops in its first seconds and stays developed`() {
+        assertEquals(0f, InstantScene.developed(0L), 0f)
+        assertTrue(InstantScene.developed(InstantScene.DEVELOPING_MS / 2) in .3f..0.7f)
+        assertEquals(1f, InstantScene.developed(InstantScene.DEVELOPING_MS), 0f)
+        assertEquals(1f, InstantScene.developed(10 * 60_000L), 0f)
     }
 }

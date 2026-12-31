@@ -3673,26 +3673,19 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
     }
 
     /**
-     * The imported font's picker row, or null when it should not be offered.
+     * The imported font's picker row, or null without a context.
      *
-     * **Archived**, like [archivedAlbumArtSources] and for the same reason: it shipped and did not
-     * work in practice, so it is hidden rather than removed and comes back with the developer
-     * "Show archived options" switch. It has no entry in an `archived*` set because it has no entry
-     * in `wear_font_values` either - the row is injected here at runtime, since whether an imported
-     * font exists is a property of this phone rather than of the catalogue.
-     *
-     * Two states keep it listed with the switch off, both following the rule the archived pickers
-     * already follow - a value that is *currently in use* stays selectable, because a picker with
-     * nothing checked cannot be understood and the only way out of it would be to guess. A face
-     * still set to `user_font`, and a phone that still holds an imported file, are each that state:
-     * the second matters because removing the font is only reachable from the row this list backs.
+     * It was archived once, behind the developer "Show archived options" switch, and is offered on
+     * every install again. It has no entry in `wear_font_values`: the row is injected here at
+     * runtime, since whether an imported font exists is a property of this phone rather than of the
+     * catalogue. Before an import it reads "Import a font..." and opens the file picker.
      */
+    @Suppress("UNUSED_PARAMETER")
     private fun importedFontChoice(showArchived: Boolean, current: String): Pair<String, String>? {
         val context = context ?: return null
         val name = UserFontStore.displayName(context)
-        if (!showArchived && name == null && current != DeviceLocalAppearance.USER_FONT_KEY) {
-            return null
-        }
+        // Offered on every install again, since 2026-12-31: the owner asked for it back, and the
+        // row is how an import starts from inside any font list.
         return (name ?: getString(R.string.wear_font_user_import)) to
                 DeviceLocalAppearance.USER_FONT_KEY
     }
@@ -5424,20 +5417,14 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
     private fun refreshUserFontRow() {
         val preference = findPreference<Preference>("user_font_import") ?: return
         val name = context?.let(UserFontStore::displayName)
-        // Archived along with the picker row it feeds, and visible on the same two terms: with the
-        // developer switch on, or while this phone still holds a font - because removing one is
-        // only reachable from here, and hiding the row unconditionally would strand it.
-        preference.isVisible = archivedOptionsVisible() || name != null
+        // No longer archived: the import is offered to everyone, beside the font lists it feeds.
+        preference.isVisible = true
         preference.summary = if (name == null) {
             getString(R.string.setting_user_font_empty)
         } else {
             getString(R.string.setting_user_font_loaded, name)
         }
     }
-
-    /** The developer "Show archived options" switch, read the same way
-     *  [applyArchivedOptionFilters] reads it. */
-    private fun archivedOptionsVisible(): Boolean = rawPrefs.getBoolean("dev_show_archived", false)
 
     /** Opens the picker for each device-local artwork source, and keeps both summaries current. */
     private fun initCustomArtworkRows() {
@@ -5789,6 +5776,8 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
         findPreference<Preference>("wear_countdown_artist_position")?.isVisible = face == "countdown"
         findPreference<Preference>("wear_countdown_drain")?.isVisible = face == "countdown"
         findPreference<Preference>("wear_acoustic_strings")?.isVisible = face == "acoustic"
+        findPreference<Preference>("wear_scene_ground")?.isVisible = face in SceneFaces.GROUNDED
+        findPreference<Preference>("wear_scene_details")?.isVisible = face in SceneFaces.DRESSED
         findPreference<Preference>("wear_split_panel")?.isVisible = face == "split"
         findPreference<Preference>("wear_cover_shape")?.isVisible = CoverCut.isOffered(face)
         updateBlurRadiusEnabled()

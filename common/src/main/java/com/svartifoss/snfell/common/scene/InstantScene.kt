@@ -14,7 +14,7 @@ import kotlin.math.sin
 
 /**
  * An instant photo lying on a table, with the next song's under it. The photo develops in the first
- * half of the song, and the title is written by hand on its margin.
+ * seconds of the song, and the title is written by hand on its margin.
  */
 internal object InstantScene : Scene() {
     private const val CARD_Y = 104f
@@ -30,8 +30,14 @@ internal object InstantScene : Scene() {
     const val PAPER = 0xFFF3EFE6.toInt()
     const val PEN = 0xFF26221D.toInt()
 
-    /** How far the photo has developed. */
-    fun developed(heard: Float): Float = smooth(0f, .55f, heard)
+    /** How long a photo takes to develop, in milliseconds of the song. */
+    const val DEVELOPING_MS = 8_000L
+
+    /**
+     * How far the photo has developed after [positionMs] of the song. It used to take half the song,
+     * which left the cover in the dark for minutes: nobody could see what was playing.
+     */
+    fun developed(positionMs: Long): Float = smooth(0f, 1f, positionMs / DEVELOPING_MS.toFloat())
 
     override fun prepare(song: SceneSong, pen: ScenePen): Prepared = Instant(song, pen)
 
@@ -42,23 +48,24 @@ internal object InstantScene : Scene() {
 
         override fun draw(pen: ScenePen, now: SceneMoment) {
             val canvas = pen.canvas
-            pen.picture(table)
+            if (now.ground) pen.picture(table)
             val next = now.next
-            if (next != null && !now.isMessage) {
+            if (next != null && !now.isMessage && now.details) {
                 canvas.save()
                 canvas.rotate(UNDER_TILT, CENTER, CENTER_Y)
                 pen.picture(blank, CENTER - WIDE / 2f - SHADOW, CENTER_Y - TALL / 2f - SHADOW, WIDE + 2f * SHADOW, TALL + 2f * SHADOW)
                 pen.picture(next.bitmap, CENTER - PHOTO / 2f, CENTER_Y - TALL / 2f + EDGE, PHOTO, PHOTO)
                 canvas.restore()
             }
-            val sway = if (now.decorated) sin(now.seconds * .9f) * .7f * now.flow else 0f
+            val sway = if (now.decorated && now.details) sin(now.seconds * .9f) * .7f * now.flow else 0f
             canvas.save()
             canvas.rotate(TILT + sway, CENTER, CENTER_Y)
             pen.picture(if (now.isMessage) blank else photo, CENTER - WIDE / 2f - SHADOW, CENTER_Y - TALL / 2f - SHADOW,
                     WIDE + 2f * SHADOW, TALL + 2f * SHADOW)
             val left = CENTER - PHOTO / 2f
             val top = CENTER_Y - TALL / 2f + EDGE
-            val dark = 1f - if (now.isMessage) 1f else developed(now.heard)
+            // A stream has no start to count from, so its photo is there at once.
+            val dark = 1f - if (now.isMessage || now.progress == null) 1f else developed(now.positionMs)
             if (dark > 0f) {
                 canvas.drawRect(left, top, left + PHOTO, top + PHOTO, pen.fill(faded(0xFF26241E.toInt(), dark * .92f)))
                 canvas.drawRect(left, top, left + PHOTO, top + PHOTO, pen.fill(faded(0xFF5A786E.toInt(), dark * .25f)))
@@ -109,6 +116,8 @@ internal object InstantScene : Scene() {
 
     override fun speed(now: SceneMoment): Float = when {
         !now.playing || now.isMessage -> 0f
+        // Fast while the photo develops, then as slow as the sway needs.
+        now.positionMs < DEVELOPING_MS -> 12f
         now.decorated -> maxOf(1f, now.pace(PHOTO))
         else -> now.pace(PHOTO)
     }

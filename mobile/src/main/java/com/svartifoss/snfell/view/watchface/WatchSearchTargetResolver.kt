@@ -193,6 +193,8 @@ internal object WatchSearchTargetResolver {
                 key == "wear_countdown_artist_position" && face != "countdown" ||
                 key == "wear_countdown_drain" && face != "countdown" ||
                 key == "wear_acoustic_strings" && face != "acoustic" ||
+                key == "wear_scene_ground" && face !in SceneFaces.GROUNDED ||
+                key == "wear_scene_details" && face !in SceneFaces.DRESSED ||
                 key == "wear_split_panel" && face != "split" ||
                 key == "wear_cover_shape" && !CoverCut.isOffered(face) ||
                 key == "wear_classic_icons_visible" && face !in PlayerEditorModel.PLAYER_CONTROLS_FACES ||

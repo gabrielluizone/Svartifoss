@@ -70,6 +70,15 @@ object UserFontStore {
      */
     private const val FONT_FILE = "user_font.ttf"
 
+    /**
+     * Raised by every import and clear. The drawn layouts keep pictures with their text in them and
+     * make them again only when what they are drawn from changes; the imported font changes without
+     * any setting changing, so the preview kept the old letters until this was part of it.
+     */
+    @Volatile
+    var revision = 0
+        private set
+
     // Startup, import and clear all publish the current file. Read it off the main thread and let
     // a submitted put finish before another can replace it, even if the picker has since closed.
     private val publications = Channel<Context>(Channel.CONFLATED)
@@ -179,6 +188,7 @@ object UserFontStore {
                 .apply()
         cachedTypeface = null
         cachedTypefaceFingerprint = null
+        revision++
         publishToWatch(appContext)
         return ImportResult.Imported(displayName)
     }
@@ -200,6 +210,7 @@ object UserFontStore {
                 .apply()
         cachedTypeface = null
         cachedTypefaceFingerprint = null
+        revision++
         publishToWatch(appContext)
     }
 

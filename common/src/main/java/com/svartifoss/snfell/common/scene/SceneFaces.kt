@@ -42,6 +42,14 @@ class SceneFace internal constructor(
         /** Whether it cuts the cover into a window of its own, which takes the chosen cover shape. */
         val hasCoverWindow: Boolean = false,
         /**
+         * Whether it has a ground of its own and extras around the song, which the person can switch
+         * off: [SceneMoment.ground] and [SceneMoment.details]. Off, the ground leaves the chosen
+         * background to be seen, so none of these covers the glass.
+         */
+        val dressed: Boolean = false,
+        /** Whether, of those, it has a ground to switch off. Lava and Hourglass lie on the background. */
+        val grounded: Boolean = false,
+        /**
          * The text it draws by itself, as a part of its picture. Of all the settings of that text only
          * the colour and the switch reach it.
          */
@@ -240,44 +248,57 @@ object SceneFaces {
                     // It has a shade of its own, where its text is.
                     own = mapOf(MiscPreferences.DIM_ALBUM_ART.key to "false")) { CookieScene },
             // The ten the owner chose on 2026-12-30, from a preview of each.
-            SceneFace("geysir", R.string.scene_geysir, font = "sora", titleWeight = 600, coversGlass = true) {
+            SceneFace(dressed = true, grounded = true, key = "geysir", label = R.string.scene_geysir, font = "sora", titleWeight = 600) {
                 GeysirScene
             },
-            SceneFace("hourglass", R.string.scene_hourglass, font = "cormorant_garamond",
+            SceneFace(dressed = true, key = "hourglass", label = R.string.scene_hourglass, font = "cormorant_garamond",
                     titleWeight = 600, artistWeight = 500, clockWeight = 600, drawsTime = false) { HourglassScene },
-            SceneFace("sonar", R.string.scene_sonar, font = "oxanium", clockFont = "share_tech_mono",
-                    timeFont = "share_tech_mono", titleWeight = 600, coversGlass = true, hasCoverWindow = true,
+            SceneFace(dressed = true, grounded = true, key = "sonar", label = R.string.scene_sonar, font = "oxanium", clockFont = "share_tech_mono",
+                    timeFont = "share_tech_mono", titleWeight = 600, hasCoverWindow = true,
                     own = mapOf(MiscPreferences.WEAR_ARTIST_TEXT_CASE.key to TextCase.UPPERCASE.preferenceValue)) {
                 SonarScene
             },
-            SceneFace("instant", R.string.scene_instant, font = "shadows_into_light", clockFont = "dm_sans",
-                    clockWeight = 500, coversGlass = true) { InstantScene },
-            SceneFace("rose_window", R.string.scene_rose_window, font = "cinzel", titleWeight = 700,
-                    artistWeight = 500, clockWeight = 500, drawsTime = false, coversGlass = true, hasCoverWindow = true,
+            SceneFace(dressed = true, grounded = true, key = "instant", label = R.string.scene_instant, font = "shadows_into_light", clockFont = "dm_sans",
+                    clockWeight = 500) { InstantScene },
+            SceneFace(dressed = true, grounded = true, key = "rose_window", label = R.string.scene_rose_window, font = "cinzel", titleWeight = 700,
+                    artistWeight = 500, clockWeight = 500, drawsTime = false, hasCoverWindow = true,
                     own = mapOf(
                             MiscPreferences.WEAR_TITLE_TEXT_CASE.key to TextCase.UPPERCASE.preferenceValue,
                             MiscPreferences.WEAR_ARTIST_TEXT_CASE.key to TextCase.UPPERCASE.preferenceValue)) {
                 RoseWindowScene
             },
-            SceneFace("lava", R.string.scene_lava, font = "shrikhand", clockFont = "dm_sans", clockWeight = 500,
+            SceneFace(dressed = true, key = "lava", label = R.string.scene_lava, font = "shrikhand", clockFont = "dm_sans", clockWeight = 500,
                     drawsTime = false) { LavaScene },
-            SceneFace("neon_sign", R.string.scene_neon_sign, font = "pacifico", clockFont = "monoton",
-                    timeFont = "dm_sans", drawsCover = false, coversGlass = true,
+            SceneFace(dressed = true, grounded = true, key = "neon_sign", label = R.string.scene_neon_sign, font = "pacifico", clockFont = "monoton",
+                    timeFont = "dm_sans", drawsCover = false,
                     own = mapOf(
                             MiscPreferences.WEAR_TITLE_SHADOW_STYLE.key to TextShadowStyle.GLOW.preferenceValue,
                             MiscPreferences.WEAR_ARTIST_SHADOW_STYLE.key to TextShadowStyle.GLOW.preferenceValue)) {
                 NeonSignScene
             },
-            SceneFace("console", R.string.scene_console, font = "vt323", drawsCover = false, coversGlass = true) {
+            SceneFace(dressed = true, grounded = true, key = "console", label = R.string.scene_console, font = "vt323", drawsCover = false) {
                 ConsoleScene
             },
-            SceneFace("contour", R.string.scene_contour, font = "overpass", clockFont = "space_mono",
-                    timeFont = "space_mono", titleWeight = 800, drawsCover = false, coversGlass = true) { ContourScene },
-            SceneFace("enso", R.string.scene_enso, font = "instrument_serif", coversGlass = true) { EnsoScene })
+            SceneFace(dressed = true, grounded = true, key = "contour", label = R.string.scene_contour, font = "overpass", clockFont = "space_mono",
+                    timeFont = "space_mono", titleWeight = 800, drawsCover = false) { ContourScene },
+            SceneFace(dressed = true, grounded = true, key = "enso", label = R.string.scene_enso, font = "instrument_serif") { EnsoScene })
 
     private val byKey = ALL.associateBy { it.key }
 
     val KEYS: Set<String> = byKey.keys
+
+    /** The ones whose extras can be switched off, see [SceneFace.dressed]. */
+    val DRESSED: Set<String> = ALL.filter { it.dressed }.map { it.key }.toSet()
+
+    /** The ones whose own ground can be switched off, see [SceneFace.grounded]. */
+    val GROUNDED: Set<String> = ALL.filter { it.grounded }.map { it.key }.toSet()
+
+    /**
+     * The ones that draw the next song's cover, [SceneMoment.next]. Both apps hand it only to these,
+     * since it is a picture to be kept in memory; Instant and Sonar were left out once, and their
+     * next photo and contact never showed on the watch.
+     */
+    val SHOWS_NEXT: Set<String> = setOf("satellite", "instant", "sonar")
 
     /** The ones with playback buttons of their own. */
     val WITH_BUTTONS: Set<String> = ALL.filter { it.hasButtons }.map { it.key }.toSet()

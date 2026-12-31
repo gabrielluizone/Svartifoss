@@ -97,6 +97,7 @@ internal object ContourScene : Scene() {
             }
         }
         private val map = map(song, pen, lines)
+        private val paper = mix(0xFF0C110E.toInt(), song.colors.m[6], .5f)
         private val whole = Path().apply {
             moveTo(stops[0], stops[1])
             for (stop in 1 until STOPS) lineTo(stops[stop * 2], stops[stop * 2 + 1])
@@ -111,6 +112,7 @@ internal object ContourScene : Scene() {
 
         override fun draw(pen: ScenePen, now: SceneMoment) {
             val canvas = pen.canvas
+            if (now.ground) canvas.drawColor(paper)
             pen.picture(map)
             canvas.drawPath(whole, dashes)
             if (now.isMessage) return
@@ -133,7 +135,7 @@ internal object ContourScene : Scene() {
                 break
             }
             canvas.drawPath(walked, pen.stroke(trail, 2.2f, round = true))
-            if (now.decorated && now.flow > .01f) {
+            if (now.decorated && now.details && now.flow > .01f) {
                 val spread = (now.seconds * PULSE / 10f) % 1f
                 canvas.drawCircle(x, y, 4f + spread * 10f, pen.stroke(faded(trail, (1f - spread) * now.flow), 1.2f))
             }
@@ -147,7 +149,6 @@ internal object ContourScene : Scene() {
             val cell = SIZE / (GRID - 1)
             val pieces = (1 until LEVELS).map { level -> level to contour(values, GRID, level / LEVELS.toFloat(), cell) }
             return pen.paint(song.scale) {
-                canvas.drawRect(0f, 0f, SIZE, SIZE, fill(mix(0xFF0C110E.toInt(), song.colors.m[6], .5f)))
                 for ((level, ends) in pieces) {
                     val major = level % 4 == 0
                     canvas.drawLines(ends, stroke(faded(lines, if (major) .75f else .38f), if (major) 1.1f else .6f, round = true))
@@ -157,8 +158,9 @@ internal object ContourScene : Scene() {
                 canvas.drawPath(polygon(endX, endY - 7f, endX + 4f, endY, endX - 4f, endY), fill(faded(WHITE, .85f)))
                 canvas.drawPath(polygon(168f, 33f, 171f, 41f, 165f, 41f), fill(faded(WHITE, .7f)))
                 text("N", 168f, 50f, Lettering(SceneFont("space_mono", 700), 9f), faded(WHITE, .7f))
-                canvas.drawRoundRect(42f, 158f, 183f, 210f, 5f, 5f, fill(faded(0xFF080C0A.toInt(), .86f)))
-                canvas.drawRoundRect(42f, 158f, 183f, 210f, 5f, 5f, stroke(faded(lines, .6f), 1f))
+                // Its lower corners follow the round screen, which cut the old square ones off.
+                canvas.drawRoundRect(48f, 156f, 178f, 210f, 20f, 20f, fill(faded(0xFF080C0A.toInt(), .86f)))
+                canvas.drawRoundRect(48f, 156f, 178f, 210f, 20f, 20f, stroke(faded(lines, .6f), 1f))
             }
         }
     }

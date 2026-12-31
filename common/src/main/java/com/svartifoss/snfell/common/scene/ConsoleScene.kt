@@ -47,8 +47,8 @@ internal object ConsoleScene : Scene() {
         private var written = ""
 
         override fun draw(pen: ScenePen, now: SceneMoment) {
-            pen.canvas.drawColor(mix(0xFF050403.toInt(), song6, .4f))
-            pen.picture(art, alpha = .2f)
+            if (now.ground) pen.canvas.drawColor(mix(0xFF050403.toInt(), song6, .4f))
+            if (now.details) pen.picture(art, alpha = .2f)
             pen.text(prompt, LEFT - 4f, PROMPT_Y, letters, faded(ink, .7f), Paint.Align.LEFT)
             if (now.isMessage) return
             val cells = (now.heard.coerceIn(0f, 1f) * BAR).roundToInt()
@@ -67,7 +67,9 @@ internal object ConsoleScene : Scene() {
 
         private val song6 = song.colors.m[6]
 
-        override fun drawOver(pen: ScenePen, now: SceneMoment) = pen.picture(glass)
+        override fun drawOver(pen: ScenePen, now: SceneMoment) {
+            if (now.details) pen.picture(glass)
+        }
     }
 
     override val drawsOver: Boolean get() = true

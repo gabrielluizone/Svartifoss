@@ -573,7 +573,7 @@ test("individual title and artist fonts retain their Flex contracts", () => {
 test("the published vocabulary is pinned to the app version that can read it", () => {
     assert.deepEqual(
         { settings: SETTING_KEYS.length, minimumAppVersion: MINIMUM_APP_VERSION },
-        { settings: 208, minimumAppVersion: "5.0" },
+        { settings: 210, minimumAppVersion: "5.0" },
     );
 });
 
@@ -638,7 +638,7 @@ test("every per-value version names values the vocabulary really has", () => {
 test("a complete approved intake creates a preview-free public profile", () => {
     const candidate = validateApprovedDocument(approvedDocument());
 
-    assert.equal(SETTING_KEYS.length, 208);
+    assert.equal(SETTING_KEYS.length, 210);
     assert.equal(candidate.id, ID);
     assert.equal(candidate.publicProfile.author, "Theme maker");
     assert.equal(candidate.publicProfile.publishedAt, PUBLISHED_AT);
@@ -650,6 +650,7 @@ test("a complete approved intake creates a preview-free public profile", () => {
 const SCENE_SETTINGS = [
     "wear_countdown_drain", "wear_acoustic_strings",
     "wear_countdown_title_position", "wear_countdown_artist_position", "wear_cover_shape",
+    "wear_scene_ground", "wear_scene_details",
 ];
 
 test("queued 4.4.4 profiles gain the scene defaults after their original digest is checked", () => {

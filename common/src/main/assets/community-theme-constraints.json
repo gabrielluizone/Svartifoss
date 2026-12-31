@@ -119,6 +119,8 @@
       "wear_cover_shape": ["classic", "expressive", "poster", "studio", "aurora", "eclipse", "spectrum", "material", "immersive", "split", "verse", "artist", "ribbon", "frame", "matejdro", "now_playing", "kitkat"],
       "wear_countdown_drain": [],
       "wear_acoustic_strings": [],
+      "wear_scene_ground": [],
+      "wear_scene_details": [],
       "wear_split_panel": ["split"]
     }
   },
@@ -522,6 +524,8 @@
     "wear_countdown_artist_position": { "type": "string", "valueSet": "countdownPosition" },
     "wear_countdown_drain": { "type": "boolean" },
     "wear_acoustic_strings": { "type": "boolean" },
+    "wear_scene_ground": { "type": "boolean" },
+    "wear_scene_details": { "type": "boolean" },
     "wear_show_track_title": { "type": "boolean" },
     "wear_show_up_next_pill": { "type": "boolean" },
     "wear_source_icon_opacity": { "type": "int", "min": 20, "max": 100 },

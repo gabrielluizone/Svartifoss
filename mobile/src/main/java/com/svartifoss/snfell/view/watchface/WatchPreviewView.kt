@@ -44,6 +44,7 @@ import androidx.palette.graphics.Palette
 import androidx.preference.PreferenceManager
 import com.svartifoss.snfell.R
 import com.svartifoss.snfell.view.settings.WatchFontCatalog
+import com.svartifoss.snfell.view.settings.UserFontStore
 import com.svartifoss.snfell.view.watchface.theme.WatchThemeProfile
 import com.svartifoss.snfell.view.watchface.theme.WatchThemeValue
 import com.svartifoss.snfell.common.CenterTouchSize
@@ -643,6 +644,8 @@ class WatchPreviewView @JvmOverloads constructor(
     private var wearTrackTimeFontKey = WatchTypography.TRACK_TIME_FONT_FOLLOW
     private var timeCountsUp: Boolean? = null
     private var acousticStrings = true
+    private var sceneGround = true
+    private var sceneDetails = true
     private var countdownTitlePosition = "left"
     private var countdownArtistPosition = "right"
     private var countdownDrain = true
@@ -1736,6 +1739,8 @@ class WatchPreviewView @JvmOverloads constructor(
         countdownArtistPosition = readString("wear_countdown_artist_position", "right")
         countdownDrain = readBoolean("wear_countdown_drain", true)
         acousticStrings = readBoolean("wear_acoustic_strings", true)
+        sceneGround = readBoolean("wear_scene_ground", true)
+        sceneDetails = readBoolean("wear_scene_details", true)
         timeCountsUp = TrackTimeFormat.countsUp(readString("wear_track_time_count", "design"))
         artStyle = readString("album_art_style", "cover")
         artFilter = readString("album_art_filter", "none")
@@ -3888,8 +3893,10 @@ class WatchPreviewView @JvmOverloads constructor(
                     if (MiniButtonPlacement.isHostedByFace(face)) ELEMENT_HOSTED_BUTTON_HEIGHT_DP
                     else ELEMENT_BUTTON_HEIGHT_DP)
             PreviewElement.BUTTON_ARRANGEMENT, PreviewElement.RING, PreviewElement.BACKDROP -> disc
-            // Split paints an opaque backdrop of its own, which no artwork style reaches.
-            PreviewElement.ARTWORK -> if (face == "split") null else disc
+            // Split paints an opaque backdrop of its own, which no artwork style reaches. A layout
+            // of the shared drawings lays its whole picture over the artwork, so a cell with the
+            // artwork alone would show a screen the watch never draws: those cells are the watch.
+            PreviewElement.ARTWORK -> if (face == "split" || face in SceneFaces.KEYS) null else disc
             PreviewElement.TRANSPORT_ROW -> transportRowSizeDp()?.let {
                 SizeF(it.width + ELEMENT_ROOM_DP, it.height + ELEMENT_ROOM_DP)
             }
@@ -10910,7 +10917,10 @@ class WatchPreviewView @JvmOverloads constructor(
                     skin.gradientTop, skin.gradientBottom, Shader.TileMode.CLAMP)
             else -> null
         }
-        fillPaint.color = skin.fill
+        // A gradient takes its alpha from the paint's colour, and a skin made of a gradient alone
+        // has a transparent fill: drawn with it, the album gradient pill vanished in the preview
+        // while the watch showed it.
+        fillPaint.color = if (fillPaint.shader != null && Color.alpha(skin.fill) == 0) Color.BLACK else skin.fill
         if (fillPaint.shader != null || Color.alpha(skin.fill) > 0) {
             val path = asymmetricPath(rect)
             if (path != null) {
@@ -13605,9 +13615,11 @@ class WatchPreviewView @JvmOverloads constructor(
         showTime = scene.drawsTime && trackTimeVisible()
         countsUp = timeCountsUp
         acousticStrings = this@WatchPreviewView.acousticStrings
+        ground = this@WatchPreviewView.sceneGround
+        details = this@WatchPreviewView.sceneDetails
         countdownDrain = this@WatchPreviewView.countdownDrain
         showButtons = playerControlsVisible && screenThemeSpec().iconAlpha > 0f
-        next = if (scene.key == "satellite") scenes.nextOf(sampleAlternateArt, coverTreatment) else null
+        next = if (scene.key in SceneFaces.SHOWS_NEXT) scenes.nextOf(sampleAlternateArt, coverTreatment) else null
         nextTitle = context.getString(R.string.preview_sample_next_title)
         previousTitle = context.getString(R.string.preview_sample_title)
         marks = scenes.marksOf(
@@ -13654,7 +13666,7 @@ class WatchPreviewView @JvmOverloads constructor(
         val song = face.song(now.title, now.artist, cover, now.colors, ScenePreview.scaleOf(screen),
                 titleInk = resolvedTitleColor(), artistInk = if (artistColorChosen()) artistTextColor() else null,
                 showTitle = now.showTitle, showArtist = now.showArtist, type = sceneTypes(),
-                coverShape = windowShape(key))
+                fontRevision = UserFontStore.revision, coverShape = windowShape(key))
         scenes.draw(canvas, face.scene, song, geometry.cx - geometry.radius, geometry.cy - geometry.radius, screen, wait = !moves)
         // Cut as a whole, its drawing with it, where it has no window.
         drawCoverFrame(canvas, geometry, key)

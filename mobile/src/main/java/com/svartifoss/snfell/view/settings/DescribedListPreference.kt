@@ -7,7 +7,13 @@ import android.util.AttributeSet
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.text.Editable
+import android.text.InputType
+import android.text.TextWatcher
 import android.widget.BaseAdapter
+import android.widget.EditText
+import android.widget.LinearLayout
+import android.widget.ListView
 import android.widget.ImageView
 import android.widget.TextView
 import androidx.appcompat.app.AlertDialog
@@ -89,6 +95,14 @@ class DescribedListPreference @JvmOverloads constructor(
 
     class DescribedListPreferenceDialog : PreferenceDialogFragmentCompat() {
         companion object {
+            /** Lists longer than this get a search field, when they are a font list. */
+            private const val SEARCH_FROM = 20
+
+            /** [text] in lower case and without accents, so "Ensō" is found by "enso". */
+            internal fun fold(text: CharSequence): String =
+                    java.text.Normalizer.normalize(text.toString().trim().lowercase(), java.text.Normalizer.Form.NFD)
+                            .replace(Regex("\\p{Mn}+"), "")
+
             fun create(key: String) = DescribedListPreferenceDialog().apply {
                 arguments = Bundle(1).apply { putString(ARG_KEY, key) }
             }
@@ -102,12 +116,15 @@ class DescribedListPreference @JvmOverloads constructor(
             val accent = LyraAccent.contrastSafe(requireContext(), LyraAccent.resolve(requireContext()))
             val onSurface = ContextCompat.getColor(requireContext(), R.color.lyra_on_surface)
 
+            // The rows on show, as indices into the entries. All of them until a search narrows it.
+            var shown = entries.indices.toList()
             val adapter = object : BaseAdapter() {
-                override fun getCount() = entries.size
-                override fun getItem(position: Int): Any = entries[position]
-                override fun getItemId(position: Int) = position.toLong()
+                override fun getCount() = shown.size
+                override fun getItem(row: Int): Any = entries[shown[row]]
+                override fun getItemId(row: Int) = shown[row].toLong()
 
-                override fun getView(position: Int, convertView: View?, parent: ViewGroup): View {
+                override fun getView(row: Int, convertView: View?, parent: ViewGroup): View {
+                    val position = shown[row]
                     val row = convertView ?: LayoutInflater.from(parent.context)
                             .inflate(R.layout.item_described_choice, parent, false)
                     val title = row.findViewById<TextView>(R.id.choice_title)
@@ -138,12 +155,71 @@ class DescribedListPreference @JvmOverloads constructor(
                 }
             }
 
-            builder.setSingleChoiceItems(adapter, selectedIndex) { dialog, which ->
-                pref.applyChoice(values[which].toString())
-                dialog.dismiss()
+            if (pref.previewTypeface && entries.size > SEARCH_FROM) {
+                // A font list runs past a hundred and fifty names, so it can be searched by name.
+                builder.setView(searchableList(pref, entries, values, adapter, selectedIndex, accent) { filtered ->
+                    shown = filtered
+                    adapter.notifyDataSetChanged()
+                })
+            } else {
+                builder.setSingleChoiceItems(adapter, selectedIndex) { dialog, which ->
+                    pref.applyChoice(values[shown[which]].toString())
+                    dialog.dismiss()
+                }
             }
             // Selecting a row commits and closes; only Cancel remains, like a stock ListPreference.
             builder.setPositiveButton(null, null)
+        }
+
+        /**
+         * A search field over the list. A row commits and closes as in the plain list; the field
+         * matches any part of a name, without regard to case or accents.
+         */
+        private fun searchableList(
+                pref: DescribedListPreference,
+                entries: Array<CharSequence>,
+                values: Array<CharSequence>,
+                adapter: BaseAdapter,
+                selectedIndex: Int,
+                accent: Int,
+                show: (List<Int>) -> Unit
+        ): View {
+            val context = requireContext()
+            val density = context.resources.displayMetrics.density
+            val search = EditText(context).apply {
+                hint = context.getString(R.string.font_search_hint)
+                inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS
+                isSingleLine = true
+                setTextColor(ContextCompat.getColor(context, R.color.lyra_on_surface))
+                LyraAccent.applyToEditText(this, accent)
+            }
+            val list = ListView(context).apply {
+                this.adapter = adapter
+                divider = null
+                setOnItemClickListener { _, _, _, id ->
+                    pref.applyChoice(values[id.toInt()].toString())
+                    dialog?.dismiss()
+                }
+            }
+            val names = entries.map { fold(it) }
+            search.addTextChangedListener(object : TextWatcher {
+                override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) = Unit
+                override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) = Unit
+                override fun afterTextChanged(text: Editable?) {
+                    val wanted = fold(text ?: "")
+                    show(if (wanted.isEmpty()) entries.indices.toList()
+                            else names.indices.filter { names[it].contains(wanted) })
+                }
+            })
+            if (selectedIndex >= 0) list.setSelection(selectedIndex)
+            return LinearLayout(context).apply {
+                orientation = LinearLayout.VERTICAL
+                val side = (20 * density).toInt()
+                addView(search, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
+                        ViewGroup.LayoutParams.WRAP_CONTENT).apply { setMargins(side, side / 2, side, 0) })
+                addView(list, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
+                        (420 * density).toInt()))
+            }
         }
 
         override fun onDialogClosed(positiveResult: Boolean) {

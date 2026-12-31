@@ -229,6 +229,23 @@
             android:summary="@string/setting_wear_acoustic_strings_description"
             android:layout="@layout/pref_switch_item" />
 
+        <!-- The ground and the extras of the layouts in SceneFaces.DRESSED. -->
+        <com.matejdro.wearutils.preferences.compat.SwitchPreferenceEx
+            android:defaultValue="true"
+            android:key="wear_scene_ground"
+            android:icon="@drawable/ic_album"
+            android:title="@string/setting_wear_scene_ground"
+            android:summary="@string/setting_wear_scene_ground_description"
+            android:layout="@layout/pref_switch_item" />
+
+        <com.matejdro.wearutils.preferences.compat.SwitchPreferenceEx
+            android:defaultValue="true"
+            android:key="wear_scene_details"
+            android:icon="@drawable/ic_album"
+            android:title="@string/setting_wear_scene_details"
+            android:summary="@string/setting_wear_scene_details_description"
+            android:layout="@layout/pref_switch_item" />
+
         <!-- The cover shape of a layout without a shape setting of its own, see CoverCut. "As
              designed" is put on top of the shared shape list at run time. -->
         <ListPreference

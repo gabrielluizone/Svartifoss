@@ -54,11 +54,13 @@ internal object SonarScene : Scene() {
                 faded(0xFF010A06.toInt(), .78f), faded(0xFF010A06.toInt(), .78f)), floatArrayOf(0f, .35f, 1f),
                 Shader.TileMode.CLAMP)
         private val label = Lettering(SceneFont("share_tech_mono"), 7.5f)
+        private val glass = mix(0xFF020C07.toInt(), song.colors.m[6], .3f)
         private var named = ""
         private var written = ""
 
         override fun draw(pen: ScenePen, now: SceneMoment) {
             val canvas = pen.canvas
+            if (now.ground) canvas.drawColor(glass)
             pen.picture(grid)
             if (!now.isMessage) {
                 canvas.drawArc(box, -90f, 360f * now.heard.coerceIn(.004f, 1f), false, pen.stroke(lit, 2.2f))
@@ -71,7 +73,7 @@ internal object SonarScene : Scene() {
             canvas.drawLine(CENTER, CENTER, CENTER + SWEEP * cos(angle), CENTER + SWEEP * sin(angle),
                     pen.stroke(faded(lit, .9f), 1.2f))
 
-            if (!now.isMessage && now.next != null) {
+            if (!now.isMessage && now.next != null && now.details) {
                 for (contact in 0 until 2) {
                     val at = contacts[contact * 2]
                     val away = contacts[contact * 2 + 1]
@@ -86,20 +88,24 @@ internal object SonarScene : Scene() {
                             named = now.nextTitle
                             written = "NEXT · " + named.uppercase().take(12)
                         }
-                        pen.text(written, x + 5f, y - 5f, label, faded(lit, .4f + .5f * shine), android.graphics.Paint.Align.LEFT)
+                        // To the right of the contact where the round screen leaves room, to its
+                        // left otherwise: a contact near the edge cut its name off.
+                        val room = CENTER + SceneMath.halfWidth(y - 5f) - 8f - (x + 5f)
+                        val right = room >= pen.widthOf(written, label)
+                        pen.text(written, if (right) x + 5f else x - 5f, y - 5f, label, faded(lit, .4f + .5f * shine),
+                                if (right) android.graphics.Paint.Align.LEFT else android.graphics.Paint.Align.RIGHT)
                     }
                 }
             }
             disc.draw(pen, cover, CENTER, DISC_Y, heard = now.moonHeard)
             canvas.drawCircle(CENTER, DISC_Y, DISC, pen.stroke(faded(lit, .6f), 1f))
             if (!now.isMessage) pen.pausedMark(CENTER, DISC_Y, 14f, shown = 1f - now.flow)
-            canvas.drawRect(0f, 132f, SIZE, 212f, pen.shade(fade))
+            if (now.ground) canvas.drawRect(0f, 132f, SIZE, 212f, pen.shade(fade))
         }
     }
 
     /** The scope: dark green glass, its rings, its cross and the degrees around its edge. */
     private fun grid(song: SceneSong, pen: ScenePen, lit: Int): Bitmap = pen.paint(song.scale) {
-        canvas.drawRect(0f, 0f, SIZE, SIZE, fill(mix(0xFF020C07.toInt(), song.colors.m[6], .3f)))
         canvas.drawCircle(CENTER, CENTER, RADIUS, shade(RadialGradient(CENTER, CENTER, RADIUS,
                 intArrayOf(faded(lit, .1f), faded(lit, 0f)), null, Shader.TileMode.CLAMP)))
         for (radius in floatArrayOf(30f, 58f, 86f)) canvas.drawCircle(CENTER, CENTER, radius, stroke(faded(lit, .18f), .8f))

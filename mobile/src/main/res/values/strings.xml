@@ -344,6 +344,7 @@
     <string name="icon_selection_title">Icon selection</string>
     <string name="icon_selection_gallery">From gallery</string>
     <string name="icon_selection_search_hint">Search icons</string>
+    <string name="font_search_hint">Search fonts</string>
     <string name="icon_selection_search_empty">No icons match your search</string>
     <string name="icon_selection_no_icon_pack">This feature allows you to pick custom icon for your action from
         installed icon pack.\n\nUnfortunately it appears you do not have any icon packs installed.</string>
@@ -3455,6 +3456,10 @@
     <string name="setting_wear_countdown_drain">Drain cover</string>
     <string name="setting_wear_countdown_drain_description">Let the cover drain out of the digits as the song plays. Turn off to keep them filled.</string>
     <string name="setting_wear_acoustic_strings">Guitar strings</string>
+    <string name="setting_wear_scene_ground">Layout background</string>
+    <string name="setting_wear_scene_ground_description">Draw this layout\'s own ground, such as stone, paper, a table or a wall. Turn off to see your Background choice behind the layout.</string>
+    <string name="setting_wear_scene_details">Layout details</string>
+    <string name="setting_wear_scene_details_description">Draw the extras around the song, such as Ensō\'s seal, Geysir\'s steam or the scan lines of Console.</string>
     <string name="setting_wear_acoustic_strings_description">Draw strings over the cover. The ring still shows progress when the strings are hidden.</string>
     <string name="setting_split_panel">Split panel</string>
     <string name="setting_split_panel_description">What fills the lower half of the Split face. Blurred artwork continues the same cover behind the text; solid colour is the notification-card look.</string>

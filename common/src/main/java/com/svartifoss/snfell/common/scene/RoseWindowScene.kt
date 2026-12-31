@@ -55,14 +55,16 @@ internal object RoseWindowScene : Scene() {
 
     private class RoseWindow(song: SceneSong, pen: ScenePen) : Prepared() {
         private val tones = arrayOf(song.colors.m, song.colors.s, song.colors.t)
-        private val stone = stone(song, pen, tones)
+        private val stone = stone(song, pen)
+        private val glass = glass(song, pen, tones)
         private val lead = lead(song, pen)
         private val oculus = CoverDisc(OCULUS, song.coverShape)
         private val cover = stillCover(song, pen)
 
         override fun draw(pen: ScenePen, now: SceneMoment) {
             val canvas = pen.canvas
-            pen.picture(stone)
+            if (now.ground) pen.picture(stone)
+            pen.picture(glass, CENTER - WINDOW - 4f, WINDOW_Y - WINDOW - 4f, 2f * (WINDOW + 4f), 2f * (WINDOW + 4f))
             val lit = if (now.isMessage) 0f else litAt(now.heard)
             for (petal in 0 until PETALS) {
                 val on = (lit - petal).coerceIn(0f, 1f)
@@ -70,21 +72,21 @@ internal object RoseWindowScene : Scene() {
                 val tone = tones[petal % 3]
                 val a = angleOf(petal)
                 canvas.drawPath(petals[petal], pen.fill(mix(tone[20], tone[60], on)))
-                val shimmer = if (now.decorated) .12f * sin(now.seconds * 1.6f + petal * 1.3f) else 0f
+                val shimmer = if (now.decorated && now.details) .12f * sin(now.seconds * 1.6f + petal * 1.3f) else 0f
                 canvas.save()
                 canvas.clipPath(petals[petal])
                 pen.glow(x(57f, a), y(57f, a), 22f, tone[90], (.45f + shimmer) * on)
                 canvas.restore()
             }
             if (!now.isMessage) oculus.draw(pen, cover, CENTER, WINDOW_Y, heard = now.moonHeard)
-            if (now.decorated) pen.glow(CENTER - 8f, WINDOW_Y - 10f, 30f, WHITE, .12f + .06f * sin(now.seconds * 1.6f) * now.flow)
+            if (now.decorated && now.details) pen.glow(CENTER - 8f, WINDOW_Y - 10f, 30f, WHITE, .12f + .06f * sin(now.seconds * 1.6f) * now.flow)
             pen.picture(lead)
             if (!now.isMessage) pen.pausedMark(CENTER, WINDOW_Y, 15f, shown = 1f - now.flow)
         }
     }
 
-    /** The stone around the window, the dark behind it and the glass where no light comes yet. */
-    private fun stone(song: SceneSong, pen: ScenePen, tones: Array<SceneTones>): Bitmap = pen.paint(song.scale) {
+    /** The stone around the window: its ground, which the person can switch off. */
+    private fun stone(song: SceneSong, pen: ScenePen): Bitmap = pen.paint(song.scale) {
         canvas.drawRect(0f, 0f, SIZE, SIZE, shade(RadialGradient(CENTER, WINDOW_Y, RADIUS * 1.1f,
                 intArrayOf(0xFF3B3630.toInt(), 0xFF14120F.toInt()), null, Shader.TileMode.CLAMP)))
         val random = SongRandom(7)
@@ -93,6 +95,12 @@ internal object RoseWindowScene : Scene() {
             val y = random.next() * SIZE
             canvas.drawRect(x, y, x + 1.2f, y + 1.2f, fill(faded(WHITE, random.next() * .05f)))
         }
+    }
+
+    /** The dark behind the window and the glass where no light comes yet, kept without the stone. */
+    private fun glass(song: SceneSong, pen: ScenePen, tones: Array<SceneTones>): Bitmap =
+            pen.paint(song.scale, 2f * (WINDOW + 4f), 2f * (WINDOW + 4f)) {
+        canvas.translate(WINDOW + 4f - CENTER, WINDOW + 4f - WINDOW_Y)
         canvas.drawCircle(CENTER, WINDOW_Y, WINDOW + 2f, fill(0xFF0A0A0A.toInt()))
         for (petal in 0 until PETALS) {
             canvas.drawPath(petals[petal], fill(tones[petal % 3][20]))
