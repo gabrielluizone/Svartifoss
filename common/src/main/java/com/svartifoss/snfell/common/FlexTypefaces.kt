@@ -121,8 +121,15 @@ object FlexTypefaces {
         extracted[name]?.takeIf { it.length() > 0L }?.let { return it }
         val target = File(context.applicationContext.cacheDir, "${name}_variable.ttf")
         if (!target.exists() || target.length() == 0L) {
+            // Written beside it and renamed only once whole: a process killed mid-copy left a
+            // truncated font that the size check took as good from then on.
+            val partial = File(target.parentFile, target.name + ".tmp")
             context.resources.openRawResource(font).use { input ->
-                target.outputStream().use { output -> input.copyTo(output) }
+                partial.outputStream().use { output -> input.copyTo(output) }
+            }
+            if (!partial.renameTo(target)) {
+                partial.copyTo(target, overwrite = true)
+                partial.delete()
             }
         }
         extracted[name] = target

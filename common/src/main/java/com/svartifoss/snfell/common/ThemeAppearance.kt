@@ -105,19 +105,6 @@ object ThemeAppearance {
      */
     val QUEUE_ART_FACES: Set<String> = setOf("carousel", "ribbon")
 
-    /**
-     * Faces that draw a picture of the *performer* rather than the record sleeve.
-     *
-     * The one registry the artist-artwork lookup is gated on, and the reason that lookup is
-     * acceptable: it is the app's only network call made on behalf of a purely visual choice, so
-     * nothing may run for the great majority of users who have never selected such a face. The
-     * phone reads it to decide whether to look one up at all (`MusicService.artistFaceSelected`),
-     * and the phone's preview reads it to decide whether to draw a stand-in picture; a face added
-     * to the enum and not to this set simply never receives an artist picture, with nothing on
-     * either device to say why.
-     */
-    val ARTIST_ART_FACES: Set<String> = setOf("artist")
-
     fun normalizeBaseFace(face: String?): String =
             face?.takeIf { it in ALLOWED_BASE_FACES } ?: DEFAULT_FACE
 

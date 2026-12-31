@@ -1,6 +1,5 @@
 package com.svartifoss.snfell.common.panel
 
-import android.graphics.DashPathEffect
 import android.graphics.Paint
 import android.graphics.Path
 import android.graphics.RectF
@@ -17,17 +16,6 @@ import kotlin.math.min
  * Their buttons are as wide as the panel lays them out ([wideControl]), and a button that is on is
  * the layout's own lit state, which is also what a pressed button shows.
  */
-
-/** A stroke with gaps, for traced routes and the dashed boxes of a text screen. */
-private fun SkinPen.gapped(color: Int, width: Float, on: Float, off: Float, shape: Path) {
-    canvas.drawPath(shape, Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        style = Paint.Style.STROKE
-        strokeWidth = width
-        strokeCap = Paint.Cap.ROUND
-        this.color = color
-        pathEffect = DashPathEffect(floatArrayOf(on, off), 0f)
-    })
-}
 
 /** Water seen from above: shallow pills with rings in them, lit with the cover where they are on. */
 object GeysirSkin : PanelSkin("geysir") {
@@ -514,7 +502,7 @@ object ConsoleSkin : PanelSkin("console") {
             brackets(pen, r, SCREEN)
         } else {
             pen.rect(r, SCREEN)
-            pen.gapped(lit, pen.dp(1.1f), pen.dp(3f), pen.dp(2f),
+            pen.dashed(lit, pen.dp(1.1f), pen.dp(3f), pen.dp(2f),
                     pen.roundPath(RectF(r).apply { inset(pen.dp(.6f), pen.dp(.6f)) }, 0f))
             brackets(pen, r, lit)
         }
@@ -583,13 +571,13 @@ object ContourSkin : PanelSkin("contour") {
         pen.clipped(shape) {
             contours(pen, r, if (on) black(.25f) else faded(lines(colors), .3f), (r.left / pen.dp(10f)).toInt())
         }
-        if (on) pen.gapped(colors.litThird, pen.dp(1.6f), pen.dp(3f), pen.dp(2f), shape)
+        if (on) pen.dashed(colors.litThird, pen.dp(1.6f), pen.dp(3f), pen.dp(2f), shape)
         else pen.frame(r, faded(lines(colors), .6f), pen.dp(1f), corner)
     }
 
     override fun meter(pen: SkinPen, track: MeterTrack, level: Float, band: Float,
                        towardX: Float, towardY: Float, colors: PanelColors) {
-        pen.gapped(faded(colors.litThird, .5f), band * .32f, band * .5f, band * .5f,
+        pen.dashed(faded(colors.litThird, .5f), band * .32f, band * .5f, band * .5f,
                 pen.trackLine(track, 0f, 1f, towardX, towardY))
         if (level > .005f) {
             pen.strokePath(colors.litThird, band * .4f, pen.trackLine(track, 0f, level, towardX, towardY))
@@ -602,7 +590,7 @@ object ContourSkin : PanelSkin("contour") {
 
     override fun coverFrame(pen: SkinPen, box: RectF, outline: Path, colors: PanelColors,
                             surface: Int, playing: Boolean) {
-        if (playing) pen.gapped(colors.litThird, pen.dp(1.4f), pen.dp(3f), pen.dp(2f), pen.inset(outline, box, -pen.dp(1.4f)))
+        if (playing) pen.dashed(colors.litThird, pen.dp(1.4f), pen.dp(3f), pen.dp(2f), pen.inset(outline, box, -pen.dp(1.4f)))
     }
 }
 

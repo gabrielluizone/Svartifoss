@@ -1,7 +1,5 @@
 package com.svartifoss.snfell.common.panel
 
-import android.graphics.DashPathEffect
-import android.graphics.Paint
 import android.graphics.Path
 import android.graphics.RectF
 import com.svartifoss.snfell.common.MeterTrack
@@ -16,17 +14,6 @@ import kotlin.math.sin
  * those are - the volume, seek and quick panels, the Up Next pill and the queue - and are drawn by
  * the same code on the watch and in the phone's picture of it.
  */
-
-/** A dashed stroke, for the outlines that are sewn or drafted rather than drawn. */
-private fun SkinPen.dashed(color: Int, width: Float, on: Float, off: Float, shape: Path) {
-    canvas.drawPath(shape, Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        style = Paint.Style.STROKE
-        strokeWidth = width
-        strokeCap = Paint.Cap.ROUND
-        this.color = color
-        pathEffect = DashPathEffect(floatArrayOf(on, off), 0f)
-    })
-}
 
 /** Glass tubes lit from inside, with the cover's colour as the gas. */
 object NeonTubeSkin : PanelSkin("neon_tube") {

@@ -115,13 +115,6 @@ class SceneFace internal constructor(
                 type, fontRevision, coverShape.takeIf { hasCoverWindow })
     }
 
-    fun weightOf(part: SceneLine.Part): Int = when (part) {
-        SceneLine.Part.TITLE -> titleWeight
-        SceneLine.Part.ARTIST -> artistWeight
-        SceneLine.Part.CLOCK -> clockWeight
-        SceneLine.Part.TIME -> timeWeight
-    }
-
     /** [family] as this layout sets [part] in it. Its own family has the width it was designed with. */
     fun fontOf(part: SceneLine.Part, family: String, weight: Int, italic: Boolean, size: Float?) =
             SceneFont(family, weight, italic = italic, opticalSize = size,

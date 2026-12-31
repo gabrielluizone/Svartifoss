@@ -12,7 +12,6 @@ package com.svartifoss.snfell.common
  * the one gesture every watch owner already expects to work everywhere.
  */
 object SwipeGesture {
-    val NAMES = arrayOf("Swipe up", "Swipe down", "Swipe left")
 
     const val UP = 4
     const val DOWN = 5

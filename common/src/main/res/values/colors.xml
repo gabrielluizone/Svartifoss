@@ -5,8 +5,6 @@
          flash/ring animation and would otherwise double-dim whatever's passed in here. -->
     <color name="music_screen_ripple">#FFFFFFFF</color>
 
-    <color name="primary">#87A89F</color>
-    <color name="primary_dark">#6B9088</color>
     <color name="accent">#87A89F</color>
 
     <color name="ic_launcher_background">#FFFFFF</color>

@@ -622,11 +622,6 @@ object MiscPreferences {
     val WEAR_PLAYER_CONTROLS_VISIBLE: PreferenceDefinition<Boolean> =
             SimplePreferenceDefinition("wear_classic_icons_visible", true)
 
-    /** Source-compatible alias for code that still uses the old, Classic-only name. Do not add
-     *  this alias separately to [EXPORTABLE] because it points at the exact same stored value. */
-    @Deprecated("Use WEAR_PLAYER_CONTROLS_VISIBLE")
-    val WEAR_CLASSIC_ICONS_VISIBLE: PreferenceDefinition<Boolean> = WEAR_PLAYER_CONTROLS_VISIBLE
-
     /** Show optional progress indicators owned by curated compositions, such as Studio's line.
      *  Expressive's cookie ring and Material's center-control ring are structural and deliberately
      *  ignore this preference. The bezel arc remains independently controlled by

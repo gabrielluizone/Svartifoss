@@ -65,23 +65,28 @@ class MoonShadow {
     private val depth = FloatArray(ACROSS * ACROSS) { 1f - MoonPhase.NIGHT }
     private val paint = Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG)
     private val matrix = Matrix()
-    private var shader: BitmapShader? = null
+    // One picture, rewritten in place when the edge moves. A new bitmap and shader each time made
+    // a few hundred 60 KB pictures of garbage over one song, on the thread that draws.
+    // Made on the first draw, since many owners hold one for a cover shape that may never be moon.
+    private val picture by lazy { Bitmap.createBitmap(ACROSS, ACROSS, Bitmap.Config.ARGB_8888) }
+    private val shader by lazy { BitmapShader(picture, Shader.TileMode.CLAMP, Shader.TileMode.CLAMP) }
+    private var made = false
     private var madeAt = 0f
 
     /** Draws it on the disc that fills [box], where [heard] is how far the song is, from 0 to 1. */
     fun draw(canvas: Canvas, box: RectF, heard: Float) {
         val edge = MoonPhase.shadowAt(heard.coerceIn(0f, 1f))
         // Made again only when it has moved by a pixel.
-        val made = shader?.takeIf { abs(edge - madeAt) * box.width() / 2f < 1f }
-                ?: run {
-                    MoonPhase.shadow(edge, ACROSS, depth, pixels)
-                    BitmapShader(Bitmap.createBitmap(pixels, ACROSS, ACROSS, Bitmap.Config.ARGB_8888),
-                            Shader.TileMode.CLAMP, Shader.TileMode.CLAMP)
-                }.also { shader = it; madeAt = edge }
+        if (!made || abs(edge - madeAt) * box.width() / 2f >= 1f) {
+            MoonPhase.shadow(edge, ACROSS, depth, pixels)
+            picture.setPixels(pixels, 0, ACROSS, 0, 0, ACROSS, ACROSS)
+            made = true
+            madeAt = edge
+        }
         matrix.setScale(box.width() / ACROSS, box.height() / ACROSS)
         matrix.postTranslate(box.left, box.top)
-        made.setLocalMatrix(matrix)
-        paint.shader = made
+        shader.setLocalMatrix(matrix)
+        paint.shader = shader
         canvas.drawOval(box, paint)
     }
 

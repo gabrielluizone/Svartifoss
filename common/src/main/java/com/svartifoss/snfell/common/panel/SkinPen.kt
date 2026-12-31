@@ -1,6 +1,7 @@
 package com.svartifoss.snfell.common.panel
 
 import android.graphics.Canvas
+import android.graphics.DashPathEffect
 import android.graphics.LinearGradient
 import android.graphics.Matrix
 import android.graphics.Paint
@@ -60,6 +61,26 @@ class SkinPen(val density: Float) {
                 box.centerX(), box.centerY())
         outline.transform(matrix, insetPath)
         return insetPath
+    }
+
+    private val dashPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        style = Paint.Style.STROKE
+        strokeCap = Paint.Cap.ROUND
+    }
+    private val dashEffects = HashMap<Long, DashPathEffect>()
+
+    /**
+     * A dashed stroke along [shape], for outlines that are sewn, drafted or traced. Takes the
+     * pen's dimming like everything else it draws: the skins used to build their own paint for
+     * this, so a dimmed queue row kept its seam at full brightness, and each call allocated.
+     */
+    fun dashed(color: Int, width: Float, on: Float, off: Float, shape: Path) {
+        val key = (on.toRawBits().toLong() shl 32) or (off.toRawBits().toLong() and 0xFFFFFFFFL)
+        dashPaint.color = color
+        dashPaint.strokeWidth = width
+        dashPaint.pathEffect = dashEffects.getOrPut(key) { DashPathEffect(floatArrayOf(on, off), 0f) }
+        dashPaint.colorFilter = paint.colorFilter
+        canvas.drawPath(shape, dashPaint)
     }
 
     private fun filled(color: Int): Paint = paint.apply {

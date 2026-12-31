@@ -272,9 +272,6 @@ class AlbumColorScheme private constructor(
     /** The play button's fill (A1-100). */
     val accentPrimary: Int get() = color(Role.PRIMARY, 90.0)
 
-    /** The output-switcher chip (A1-200). */
-    val accentSecondary: Int get() = color(Role.PRIMARY, 80.0)
-
     /** The album-art frame and chip text (A2-800). */
     val surface: Int get() = color(Role.SECONDARY, 20.0)
 
@@ -445,10 +442,6 @@ class AlbumColorScheme private constructor(
             ColorModifier.PASTEL -> PASTEL_CHROMA_SCALE
             else -> modifier.chromaScale.toDouble()
         }
-
-        /** The Content scheme whose seed has [hue], [chroma] and [tone]. */
-        fun forSource(hue: Double, chroma: Double, tone: Double): AlbumColorScheme =
-                obtain(SchemeVariant.CONTENT, hue, chroma, tone, null)
 
         /**
          * Of [candidates], the colourful one furthest in hue from [seed], or null when none is at
