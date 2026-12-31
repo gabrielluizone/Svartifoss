@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notifications_title">Pemberitahuan</string>
+    <string name="announcement_new">Pengumuman baharu</string>
+    <string name="notifications_empty_title">Belum ada pengumuman</string>
+    <string name="notifications_empty_text">Berita daripada pembangun, seperti versi baharu, akan muncul dan kekal di sini.</string>
+    <string name="announcement_open_link">Buka pautan</string>
+    <string name="announcement_view">Lihat</string>
+    <string name="announcements_off">Pengumuman dimatikan</string>
+    <string name="announcements_off_text">Hidupkannya untuk mengetahui versi baharu dan berita lain daripada pembangun.</string>
+    <string name="announcements_turn_on">Hidupkan</string>
+</resources>

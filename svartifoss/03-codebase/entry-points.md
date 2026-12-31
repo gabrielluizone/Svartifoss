@@ -17,7 +17,7 @@ summary: Android component entry points and the shortest source route for common
 | Notification posted/removed | `NotificationService` | active-session/media-action tracking, `MusicService` |
 | Watch message arrives | `WatchListenerService` | `MusicService.onMessageReceived` |
 | Foreground media runtime starts | `music/MusicService` | controller observation, state transmit, command switch |
-| FCM announcement arrives | `notifications/AnnouncementMessagingService` | local notification rendering |
+| FCM announcement arrives | `notifications/AnnouncementMessagingService` | history (`AnnouncementStore`), then local notification rendering |
 | Shared link enters app | `view/settings/PlaylistShortcutsActivity` | streaming-link inspection/storage |
 | Update screen opens | `update/UpdateActivity` | `UpdateChecker`, installers, `WatchApkPusher` |
 | Phone package replaced | `update/PhoneInstallResultReceiver` | install cleanup/status |

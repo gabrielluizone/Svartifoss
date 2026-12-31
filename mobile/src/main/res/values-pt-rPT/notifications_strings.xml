@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notifications_title">Notificações</string>
+    <string name="announcement_new">Anúncio novo</string>
+    <string name="notifications_empty_title">Ainda não há anúncios</string>
+    <string name="notifications_empty_text">As novidades do programador, como uma nova versão, aparecem e ficam guardadas aqui.</string>
+    <string name="announcement_open_link">Abrir ligação</string>
+    <string name="announcement_view">Ver</string>
+    <string name="announcements_off">Os anúncios estão desativados</string>
+    <string name="announcements_off_text">Ativa-os para saberes de novas versões e outras novidades do programador.</string>
+    <string name="announcements_turn_on">Ativar</string>
+</resources>

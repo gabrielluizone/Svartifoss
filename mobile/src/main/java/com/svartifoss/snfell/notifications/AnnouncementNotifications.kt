@@ -17,6 +17,9 @@ import timber.log.Timber
  * [com.svartifoss.snfell.logging.CrashReporting]'s shape: a single object that reads the
  * preference at startup and on every change, so there is exactly one place that can leave the
  * subscription state inconsistent with the user's choice.
+ *
+ * The same switch decides about Firebase In-App Messaging ([InAppMessages]), the developer's other
+ * way of saying something, which asks Firebase for messages only while this is on.
  */
 object AnnouncementNotifications : SharedPreferences.OnSharedPreferenceChangeListener {
     /** Every install shares this topic; there is no per-user or per-segment targeting. */
@@ -26,6 +29,7 @@ object AnnouncementNotifications : SharedPreferences.OnSharedPreferenceChangeLis
     private const val STATE_PREFS = "announcement_subscription"
     private const val KEY_SUBSCRIBED = "subscribed"
     private const val KEY_APPLIED_AT = "applied_at"
+    private const val KEY_DELEGATION_OFF = "delegation_off"
 
     private var preferences: SharedPreferences? = null
     private var state: SharedPreferences? = null
@@ -37,6 +41,32 @@ object AnnouncementNotifications : SharedPreferences.OnSharedPreferenceChangeLis
         preferences = prefs
         prefs.registerOnSharedPreferenceChangeListener(this)
         applyPreference(prefs, force = false)
+        drawOwnNotifications()
+        InAppMessages.install()
+    }
+
+    fun isEnabled(context: Context): Boolean = Preferences.getBoolean(
+            PreferenceManager.getDefaultSharedPreferences(context), MiscPreferences.ANNOUNCEMENTS_ENABLED)
+
+    fun enable(context: Context) = PreferenceManager.getDefaultSharedPreferences(context).edit()
+            .putBoolean(MiscPreferences.ANNOUNCEMENTS_ENABLED.key, true)
+            .apply()
+
+    /**
+     * Keeps Play services from drawing an announcement in the app's place.
+     *
+     * From Android 10 on Firebase lets it, unless told otherwise, for a message the phone had
+     * downgraded from high priority. It then never starts the app, so the announcement would be in
+     * the shade and missing from the history. What it costs is that such a message waits for the
+     * phone to wake up. The manifest says the same, but Firebase reads that only on an install's
+     * very first start, so one that is being updated has to be told here, once.
+     */
+    private fun drawOwnNotifications() {
+        val state = state ?: return
+        if (state.getBoolean(KEY_DELEGATION_OFF, false)) return
+        FirebaseMessaging.getInstance().setNotificationDelegationEnabled(false)
+                .addOnSuccessListener { state.edit().putBoolean(KEY_DELEGATION_OFF, true).apply() }
+                .addOnFailureListener { e -> Timber.w(e, "Could not turn off notification delegation") }
     }
 
     /**
@@ -61,6 +91,7 @@ object AnnouncementNotifications : SharedPreferences.OnSharedPreferenceChangeLis
             state: SharedPreferences? = this.state
     ) {
         val enabled = Preferences.getBoolean(sharedPreferences, MiscPreferences.ANNOUNCEMENTS_ENABLED)
+        InAppMessages.follow(enabled)
         val recorded = state?.takeIf { it.contains(KEY_SUBSCRIBED) }?.getBoolean(KEY_SUBSCRIBED, false)
         val appliedAt = state?.getLong(KEY_APPLIED_AT, 0L) ?: 0L
         val now = System.currentTimeMillis()

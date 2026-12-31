@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notifications_title">Oznámení</string>
+    <string name="announcement_new">Nová zpráva od vývojáře</string>
+    <string name="notifications_empty_title">Zatím žádné zprávy od vývojáře</string>
+    <string name="notifications_empty_text">Novinky od vývojáře, například nová verze, se objeví zde a zůstanou tu.</string>
+    <string name="announcement_open_link">Otevřít odkaz</string>
+    <string name="announcement_view">Zobrazit</string>
+    <string name="announcements_off">Zprávy od vývojáře jsou vypnuté</string>
+    <string name="announcements_off_text">Zapněte je, abyste se dozvěděli o nových verzích a dalších novinkách od vývojáře.</string>
+    <string name="announcements_turn_on">Zapnout</string>
+</resources>

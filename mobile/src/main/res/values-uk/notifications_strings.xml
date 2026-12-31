@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notifications_title">Сповіщення</string>
+    <string name="announcement_new">Нове оголошення</string>
+    <string name="notifications_empty_title">Оголошень поки немає</string>
+    <string name="notifications_empty_text">Новини від розробника, наприклад про нову версію, з’являтимуться й зберігатимуться тут.</string>
+    <string name="announcement_open_link">Відкрити посилання</string>
+    <string name="announcement_view">Переглянути</string>
+    <string name="announcements_off">Оголошення вимкнено</string>
+    <string name="announcements_off_text">Увімкніть їх, щоб дізнаватися про нові версії та інші новини від розробника.</string>
+    <string name="announcements_turn_on">Увімкнути</string>
+</resources>

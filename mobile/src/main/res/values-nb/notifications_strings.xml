@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notifications_title">Varsler</string>
+    <string name="announcement_new">Ny kunngjøring</string>
+    <string name="notifications_empty_title">Ingen kunngjøringer ennå</string>
+    <string name="notifications_empty_text">Nyheter fra utvikleren, som en ny versjon, vises her og blir værende her.</string>
+    <string name="announcement_open_link">Åpne lenke</string>
+    <string name="announcement_view">Vis</string>
+    <string name="announcements_off">Kunngjøringer er av</string>
+    <string name="announcements_off_text">Slå dem på for å få vite om nye versjoner og andre nyheter fra utvikleren.</string>
+    <string name="announcements_turn_on">Slå på</string>
+</resources>

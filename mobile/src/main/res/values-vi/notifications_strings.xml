@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notifications_title">Thông báo</string>
+    <string name="announcement_new">Tin mới từ nhà phát triển</string>
+    <string name="notifications_empty_title">Chưa có tin nào</string>
+    <string name="notifications_empty_text">Tin từ nhà phát triển, chẳng hạn một phiên bản mới, sẽ xuất hiện và được giữ lại ở đây.</string>
+    <string name="announcement_open_link">Mở liên kết</string>
+    <string name="announcement_view">Xem</string>
+    <string name="announcements_off">Tin từ nhà phát triển đang tắt</string>
+    <string name="announcements_off_text">Bật để biết về các phiên bản mới và tin khác từ nhà phát triển.</string>
+    <string name="announcements_turn_on">Bật</string>
+</resources>

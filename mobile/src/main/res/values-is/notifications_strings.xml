@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notifications_title">Tilkynningar</string>
+    <string name="announcement_new">Ný tilkynning</string>
+    <string name="notifications_empty_title">Engar tilkynningar enn</string>
+    <string name="notifications_empty_text">Fréttir frá forritaranum, eins og ný útgáfa, birtast hér og geymast hér.</string>
+    <string name="announcement_open_link">Opna tengil</string>
+    <string name="announcement_view">Skoða</string>
+    <string name="announcements_off">Slökkt er á tilkynningum um fréttir</string>
+    <string name="announcements_off_text">Kveiktu á þeim til að frétta af nýjum útgáfum og öðru frá forritaranum.</string>
+    <string name="announcements_turn_on">Kveikja</string>
+</resources>

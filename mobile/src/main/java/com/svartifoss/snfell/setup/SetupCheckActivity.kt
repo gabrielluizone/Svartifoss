@@ -48,7 +48,7 @@ import timber.log.Timber
 /**
  * Shows where the chain from the player on the phone to the screen of the watch stands, with the
  * button that fixes each link. Opened once on a new install, and any time from the guide, from
- * Settings and from the banner that says the access is missing. It checks; it does not teach.
+ * Settings and from the window behind the bell while the access is missing. It checks; it does not teach.
  *
  * What it finds is decided by [SetupCheck]. This reads the inputs again every two seconds while the
  * screen is in front, because most of them change on another screen or on another device.

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notifications_title">Notificações</string>
+    <string name="announcement_new">Aviso novo</string>
+    <string name="notifications_empty_title">Nenhum aviso ainda</string>
+    <string name="notifications_empty_text">As novidades do desenvolvedor, como uma nova versão, aparecem e ficam guardadas aqui.</string>
+    <string name="announcement_open_link">Abrir link</string>
+    <string name="announcement_view">Ver</string>
+    <string name="announcements_off">Os avisos estão desativados</string>
+    <string name="announcements_off_text">Ative para saber de novas versões e outras novidades do desenvolvedor.</string>
+    <string name="announcements_turn_on">Ativar</string>
+</resources>

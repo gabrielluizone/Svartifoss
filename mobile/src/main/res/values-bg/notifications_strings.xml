@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notifications_title">Известия</string>
+    <string name="announcement_new">Ново съобщение</string>
+    <string name="notifications_empty_title">Все още няма съобщения</string>
+    <string name="notifications_empty_text">Новините от разработчика, например нова версия, ще се появяват тук и ще остават тук.</string>
+    <string name="announcement_open_link">Отваряне на връзката</string>
+    <string name="announcement_view">Преглед</string>
+    <string name="announcements_off">Съобщенията са изключени</string>
+    <string name="announcements_off_text">Включете ги, за да научавате за нови версии и други новини от разработчика.</string>
+    <string name="announcements_turn_on">Включване</string>
+</resources>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notifications_title">알림</string>
+    <string name="announcement_new">새 공지</string>
+    <string name="notifications_empty_title">아직 공지가 없습니다</string>
+    <string name="notifications_empty_text">새 버전 등 개발자가 전하는 소식이 여기에 표시되고 보관됩니다.</string>
+    <string name="announcement_open_link">링크 열기</string>
+    <string name="announcement_view">보기</string>
+    <string name="announcements_off">공지가 꺼져 있습니다</string>
+    <string name="announcements_off_text">새 버전과 개발자의 다른 소식을 받으려면 켜세요.</string>
+    <string name="announcements_turn_on">켜기</string>
+</resources>

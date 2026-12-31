@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notifications_title">ئاگادارکردنەوەکان</string>
+    <string name="announcement_new">ڕاگەیاندنی نوێ</string>
+    <string name="notifications_empty_title">هێشتا هیچ ڕاگەیاندنێک نییە</string>
+    <string name="notifications_empty_text">هەواڵەکانی گەشەپێدەر، وەک وەشانێکی نوێ، لێرە دەردەکەون و لێرە دەمێننەوە.</string>
+    <string name="announcement_open_link">کردنەوەی بەستەر</string>
+    <string name="announcement_view">بینین</string>
+    <string name="announcements_off">ڕاگەیاندنەکان ناچالاکن</string>
+    <string name="announcements_off_text">چالاکیان بکە بۆ ئاگاداربوون لە وەشانە نوێیەکان و هەواڵەکانی تری گەشەپێدەر.</string>
+    <string name="announcements_turn_on">چالاککردن</string>
+</resources>

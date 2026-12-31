@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notifications_title">Notificări</string>
+    <string name="announcement_new">Anunț nou</string>
+    <string name="notifications_empty_title">Încă nu există anunțuri</string>
+    <string name="notifications_empty_text">Noutățile de la dezvoltator, cum ar fi o versiune nouă, vor apărea aici și vor rămâne aici.</string>
+    <string name="announcement_open_link">Deschideți linkul</string>
+    <string name="announcement_view">Vedeți</string>
+    <string name="announcements_off">Anunțurile sunt dezactivate</string>
+    <string name="announcements_off_text">Activați-le pentru a afla despre versiuni noi și alte noutăți de la dezvoltator.</string>
+    <string name="announcements_turn_on">Activați</string>
+</resources>

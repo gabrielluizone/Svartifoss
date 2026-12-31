@@ -178,6 +178,9 @@ dependencies {
     implementation libs.google.firebase.crashlytics
     implementation libs.google.firebase.analytics
     implementation libs.google.firebase.messaging
+    // Without its companion firebase-inappmessaging-display, which draws the messages in Google's
+    // look: notifications/InAppMessages draws them in the app's.
+    implementation libs.google.firebase.inappmessaging
     implementation libs.google.firebase.auth
     implementation libs.google.firebase.firestore
     implementation libs.google.identity.googleid

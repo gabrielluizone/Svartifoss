@@ -43,7 +43,7 @@ Do not copy Hilt conventions from the watch module into this graph without an ex
 - bottom navigation among Watch, Controls, Actions, and Settings;
 - toolbar, help/search/update actions, and a small about drawer;
 - mini player bound to the active session;
-- notification-access prompt and persistent banner;
+- notification-access prompt, and the toolbar's bell, which is marked while the access is missing or an announcement is unread and opens `view/notifications/NotificationsActivity`;
 - shared FAB dispatch to the visible fragment;
 - settings-search result routing.
 
@@ -78,7 +78,7 @@ The `music/` package contains:
 - search/track history;
 - the central `MusicService`.
 
-The `notifications/` package extracts media notification actions, stores persistent source glyphs, sends FCM announcements, and preserves an AIDL bridge for Wear Vibration Center.
+The `notifications/` package extracts media notification actions, stores persistent source glyphs, receives FCM announcements and Firebase in-app messages, keeps the history of both on the phone, and preserves an AIDL bridge for Wear Vibration Center.
 
 ## Persistence and configuration
 

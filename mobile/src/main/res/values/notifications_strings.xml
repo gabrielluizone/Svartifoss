@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The toolbar's bell and the window it opens (view/notifications). Every locale carries all of
+         these, which NotificationCenterContractTest checks. The section's own name is
+         announcement_notification_channel, and the missing access is worded by
+         error_service_not_enabled and notification_access_banner_summary. -->
+    <string name="notifications_title">Notifications</string>
+    <string name="announcement_new">New announcement</string>
+    <string name="notifications_empty_title">No announcements yet</string>
+    <string name="notifications_empty_text">News from the developer, such as a new version, will appear here and stay here.</string>
+    <string name="announcement_open_link">Open link</string>
+    <string name="announcement_view">View</string>
+    <string name="announcements_off">Announcements are off</string>
+    <string name="announcements_off_text">Turn them on to hear about new versions and other news from the developer.</string>
+    <string name="announcements_turn_on">Turn on</string>
+</resources>

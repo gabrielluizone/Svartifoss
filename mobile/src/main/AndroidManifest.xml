@@ -166,6 +166,18 @@
             android:name="com.google.firebase.messaging.default_notification_icon"
             android:resource="@drawable/ic_notification_brand"/>
 
+        <!-- Announcements are drawn by the app and never by Play services in its place, which would
+             leave them out of the history (see AnnouncementNotifications.drawOwnNotifications). -->
+        <meta-data
+            android:name="firebase_messaging_notification_delegation_enabled"
+            android:value="false" />
+
+        <!-- In-App Messaging asks Firebase for nothing until the announcement switch has been read
+             (InAppMessages.follow), the same way Crashlytics starts. -->
+        <meta-data
+            android:name="firebase_inapp_messaging_auto_data_collection_enabled"
+            android:value="false" />
+
         <service
             android:name="pl.tajchert.exceptionwear.ExceptionDataListenerService"
             android:exported="true"
@@ -301,6 +313,14 @@
             android:name=".quickstart.QuickStartActivity"
             android:exported="false"
             android:label="@string/quick_start_title" />
+
+        <!-- The toolbar's bell: what the app needs, and the developer's announcements. -->
+        <activity
+            android:name=".view.notifications.NotificationsActivity"
+            android:exported="false"
+            android:label="@string/notifications_title"
+            android:parentActivityName=".view.mainactivity.MainActivity"
+            android:theme="@style/AppTheme.NoActionBar" />
 
         <activity
             android:name=".view.mainactivity.HelpActivity"

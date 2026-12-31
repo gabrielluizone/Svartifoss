@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notifications_title">Ilmoitukset</string>
+    <string name="announcement_new">Uusi tiedote</string>
+    <string name="notifications_empty_title">Ei vielä tiedotteita</string>
+    <string name="notifications_empty_text">Kehittäjän uutiset, kuten uusi versio, näkyvät täällä ja säilyvät täällä.</string>
+    <string name="announcement_open_link">Avaa linkki</string>
+    <string name="announcement_view">Näytä</string>
+    <string name="announcements_off">Tiedotteet ovat pois päältä</string>
+    <string name="announcements_off_text">Ota ne käyttöön, niin kuulet uusista versioista ja muista kehittäjän uutisista.</string>
+    <string name="announcements_turn_on">Ota käyttöön</string>
+</resources>

@@ -9,12 +9,16 @@ import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
 import android.os.SystemClock
+import android.text.TextPaint
+import android.util.TypedValue
 import android.view.View
 import android.view.ViewGroup
 import android.view.Gravity
 import android.view.animation.Interpolator
 import androidx.activity.viewModels
 import androidx.appcompat.app.ActionBarDrawerToggle
+import androidx.appcompat.content.res.AppCompatResources
+import androidx.appcompat.widget.ActionMenuView
 import androidx.appcompat.widget.SwitchCompat
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.FragmentManager
@@ -32,6 +36,9 @@ import com.svartifoss.snfell.common.TrackTimeFormat
 import com.svartifoss.snfell.databinding.ActivityMainBinding
 import com.svartifoss.snfell.di.InjectableViewModelFactory
 import com.svartifoss.snfell.music.isPlaying
+import com.svartifoss.snfell.notifications.AnnouncementHistory
+import com.svartifoss.snfell.notifications.AnnouncementStore
+import com.svartifoss.snfell.notifications.InAppMessages
 import com.svartifoss.snfell.review.ReviewPrompt
 import com.svartifoss.snfell.quickstart.QuickStartPrompt
 import com.svartifoss.snfell.support.DrawerSupportSection
@@ -45,6 +52,9 @@ import com.svartifoss.snfell.view.SvtfsSheet
 import com.svartifoss.snfell.view.TitledActivity
 import com.svartifoss.snfell.view.actionlist.ActionsFragment
 import com.svartifoss.snfell.view.buttonconfig.ControlsFragment
+import com.svartifoss.snfell.view.notifications.BellDrawable
+import com.svartifoss.snfell.view.notifications.BellMark
+import com.svartifoss.snfell.view.notifications.NotificationsActivity
 import com.svartifoss.snfell.view.settings.SettingsHomeFragment
 import com.svartifoss.snfell.view.settings.SettingsSearchActivity
 import androidx.activity.result.contract.ActivityResultContracts
@@ -58,6 +68,7 @@ import android.widget.ImageView
 import android.widget.LinearLayout
 import androidx.core.content.ContextCompat
 import androidx.core.graphics.drawable.DrawableCompat
+import androidx.core.view.MenuItemCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.children
 import androidx.core.view.isVisible
@@ -69,9 +80,11 @@ import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.google.android.material.tabs.TabLayout
 import androidx.interpolator.view.animation.FastOutLinearInInterpolator
 import androidx.interpolator.view.animation.LinearOutSlowInInterpolator
+import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
 import com.svartifoss.snfell.update.UpdateGateway
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -331,6 +344,12 @@ class MainActivity : WearCompanionPhoneActivity(),
         // setup check (see showNotificationServiceWarning). Updates get the greeting above instead.
         QuickStartPrompt.attach(this)
 
+        // The developer's messages that appear inside the app, over this screen.
+        InAppMessages.attach(this)
+
+        // Opened by a tap on an announcement in the notification shade.
+        if (savedInstanceState == null) NotificationsActivity.openTapped(this, intent)
+
         opening.show(this, savedInstanceState == null) { behindSplash ->
             createContent(behindSplash)
             // The legacy splash defers inflation until after onResume.
@@ -366,6 +385,14 @@ class MainActivity : WearCompanionPhoneActivity(),
         setSupportActionBar(binding.toolbar)
         supportActionBar?.setDisplayShowTitleEnabled(true)
         alignToolbarTitleWithNavigationIcon()
+        // After every layout, because the actions beside the title come and go.
+        binding.toolbar.addOnLayoutChangeListener { _, _, _, _, _, _, _, _, _ -> fitToolbarTitle() }
+        lifecycleScope.launch {
+            repeatOnLifecycle(Lifecycle.State.STARTED) {
+                // An announcement can arrive with the app open, and marks the bell at once.
+                AnnouncementStore.history(this@MainActivity).collect { invalidateOptionsMenu() }
+            }
+        }
 
         // Apply accent color as soon as each fragment's view is ready (commit() is async)
         supportFragmentManager.registerFragmentLifecycleCallbacks(object : FragmentManager.FragmentLifecycleCallbacks() {
@@ -488,7 +515,6 @@ class MainActivity : WearCompanionPhoneActivity(),
             }
         }
 
-        binding.notificationAccessBanner.setOnClickListener { openSetupCheck() }
         updateCurrentFragment(supportFragmentManager.findFragmentById(R.id.fragment_container))
 
         // Default landing screen on a fresh launch (no fragment restored by the FragmentManager
@@ -550,7 +576,29 @@ class MainActivity : WearCompanionPhoneActivity(),
         // Settings. Keep search available from every primary tab; choosing a result performs the
         // cross-tab navigation and opens its owning section.
         menu.findItem(R.id.menu_search_settings)?.isVisible = true
+        menu.findItem(R.id.menu_notifications)?.let(::showBellMark)
         return super.onPrepareOptionsMenu(menu)
+    }
+
+    /**
+     * What the bell has to say without being opened: that the notification access is missing, which
+     * the app cannot read any media session without, or that there is an announcement to read. The
+     * first used to be a card fixed over every tab until it was granted. Asked again whenever the
+     * menu is, so coming back from the system's settings with the access granted clears it.
+     */
+    private fun showBellMark(item: android.view.MenuItem) {
+        val mark = BellMark.of(
+                accessGranted = NotificationService.isEnabled(this),
+                hasUnread = AnnouncementHistory.hasUnread(AnnouncementStore.history(this).value))
+        val bell = AppCompatResources.getDrawable(this, R.drawable.ic_notifications) ?: return
+        val color = SvtfsAccent.contrastSafe(this, currentAccentColor())
+        item.icon = BellDrawable(bell.mutate(), mark, color, SvtfsAccent.foregroundFor(color))
+        val title = getString(R.string.notifications_title)
+        MenuItemCompat.setContentDescription(item, when (mark) {
+            BellMark.NONE -> title
+            BellMark.NEW -> "$title. ${getString(R.string.announcement_new)}"
+            BellMark.NEEDS_YOU -> "$title. ${getString(R.string.error_service_not_enabled)}"
+        })
     }
 
     override fun onOptionsItemSelected(item: android.view.MenuItem): Boolean {
@@ -562,6 +610,10 @@ class MainActivity : WearCompanionPhoneActivity(),
             }
             R.id.menu_community_themes -> {
                 openCommunityGallery()
+                return true
+            }
+            R.id.menu_notifications -> {
+                startActivity(NotificationsActivity.intent(this))
                 return true
             }
             R.id.menu_help -> {
@@ -815,7 +867,6 @@ class MainActivity : WearCompanionPhoneActivity(),
         binding.fabPlay.imageTintList = fabIconCsl
         binding.fab.backgroundTintList = csl
         binding.fab.imageTintList = fabIconCsl
-        binding.notificationAccessBannerIcon.imageTintList = csl
         detailSeekBar?.progressTintList = csl
         detailSeekBar?.thumbTintList = csl
         detailPlayPause?.imageTintList = csl
@@ -842,10 +893,9 @@ class MainActivity : WearCompanionPhoneActivity(),
         }
 
         applyAccentColorToFragmentView(currentFragment, color)
-        // The update badge takes the accent when the menu is prepared, so a new accent asks for it.
-        if (lastAppliedAccentColor != color && UpdateGateway.hasPendingUpdate(this)) {
-            invalidateOptionsMenu()
-        }
+        // The update badge and the bell's mark take the accent when the menu is prepared, so a new
+        // accent asks for it.
+        if (lastAppliedAccentColor != color) invalidateOptionsMenu()
         lastAppliedAccentColor = color
     }
 
@@ -1561,15 +1611,12 @@ class MainActivity : WearCompanionPhoneActivity(),
      * Surfaces the missing notification-access permission, which the app cannot read any media
      * session without. The explaining dialog interrupts **once** per install - it is worth one
      * interruption because nothing in the app works until it is granted - and from then on the
-     * state lives in the persistent banner instead. Re-showing the modal on every [onResume] (the
-     * previous behavior) taxed exactly the user who had already read it and chosen to grant it
-     * later, since the dialog is dismissible and the condition therefore stays true.
-     *
-     * Both paths open the same dialog, so the explanation of *why* the permission is needed is
-     * never more than one tap away.
+     * state lives in the mark on the toolbar's bell and in the window it opens ([showBellMark]).
+     * Re-showing the modal on every [onResume] (the previous behavior) taxed exactly the user who
+     * had already read it and chosen to grant it later, since the dialog is dismissible and the
+     * condition therefore stays true.
      */
     private fun showNotificationServiceWarning() {
-        refreshNotificationAccessBanner()
         if (NotificationService.isEnabled(this)) return
         // The quick start comes first and ends at the setup check itself; this waits for it.
         if (QuickStartPrompt.isDue(this)) return
@@ -1579,13 +1626,6 @@ class MainActivity : WearCompanionPhoneActivity(),
         prefs.edit().putBoolean(NOTIFICATION_ACCESS_PROMPTED_PREF, true).apply()
 
         openSetupCheck()
-    }
-
-    /** Visible exactly while the permission is missing. Driven from [onResume], so returning from
-     *  the system settings screen with it granted clears the banner with no further interaction. */
-    private fun refreshNotificationAccessBanner() {
-        binding.notificationAccessBanner.visibility =
-                if (NotificationService.isEnabled(this)) View.GONE else View.VISIBLE
     }
 
     private fun openSetupCheck() {
@@ -1654,14 +1694,38 @@ class MainActivity : WearCompanionPhoneActivity(),
         alignToolbarTitleWithNavigationIcon()
     }
 
+    private fun toolbarTitle(): TextView? =
+            binding.toolbar.findViewById(androidx.appcompat.R.id.action_bar_title)
+                    ?: binding.toolbar.children.filterIsInstance<TextView>()
+                            .firstOrNull { it.text == binding.toolbar.title }
+
+    /** The size the style gives the title, before [fitToolbarTitle] ever changed it. */
+    private var toolbarTitleSize = 0f
+
+    /**
+     * Makes the title smaller where it would end in an ellipsis. Four actions leave it little more
+     * than 110dp on a narrow phone, and "Configurações" and a dozen others are longer than that.
+     */
+    private fun fitToolbarTitle() {
+        val title = toolbarTitle() ?: return
+        val toolbar = binding.toolbar
+        val actions = toolbar.children.firstOrNull { it is ActionMenuView } ?: return
+        val navigation = toolbar.children.firstOrNull { it is ImageButton }?.width ?: 0
+        if (toolbarTitleSize == 0f) toolbarTitleSize = title.textSize
+        val wanted = TextPaint(title.paint).apply { textSize = toolbarTitleSize }
+                .measureText(title.text.toString())
+        val room = toolbar.width - toolbar.paddingLeft - toolbar.paddingRight - actions.width -
+                maxOf(navigation, toolbar.contentInsetStartWithNavigation)
+        val size = ToolbarTitleFit.size(wanted, room.toFloat(), toolbarTitleSize)
+        // Not while the toolbar is still being laid out, which would ignore it.
+        if (size != title.textSize) title.post { title.setTextSize(TypedValue.COMPLEX_UNIT_PX, size) }
+    }
+
     private fun alignToolbarTitleWithNavigationIcon() {
         binding.toolbar.post {
             // Toolbar can create its own title without an ID. The font's extra top and
             // bottom padding no longer fits the app bar at larger accessibility sizes.
-            val titleTextView = binding.toolbar.findViewById<TextView>(
-                androidx.appcompat.R.id.action_bar_title
-            ) ?: binding.toolbar.children.filterIsInstance<TextView>()
-                    .firstOrNull { it.text == binding.toolbar.title } ?: return@post
+            val titleTextView = toolbarTitle() ?: return@post
             titleTextView.gravity = Gravity.CENTER_VERTICAL
             titleTextView.includeFontPadding = false
             val params = titleTextView.layoutParams as? androidx.appcompat.widget.Toolbar.LayoutParams

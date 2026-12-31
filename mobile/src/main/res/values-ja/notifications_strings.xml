@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notifications_title">通知</string>
+    <string name="announcement_new">新しいお知らせ</string>
+    <string name="notifications_empty_title">お知らせはまだありません</string>
+    <string name="notifications_empty_text">新しいバージョンなど、開発者からのお知らせがここに表示され、残ります。</string>
+    <string name="announcement_open_link">リンクを開く</string>
+    <string name="announcement_view">表示</string>
+    <string name="announcements_off">お知らせはオフです</string>
+    <string name="announcements_off_text">オンにすると、新しいバージョンなど開発者からのお知らせが届きます。</string>
+    <string name="announcements_turn_on">オンにする</string>
+</resources>

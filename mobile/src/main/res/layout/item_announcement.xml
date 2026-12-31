@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One announcement in the notifications window. The dot by the title is there until the window has
+     been closed once with the announcement in it. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="10dp"
+    android:background="@drawable/update_card_bg"
+    android:orientation="vertical"
+    android:padding="16dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/announcement_title"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:fontFamily="@font/google_sans"
+            android:includeFontPadding="false"
+            android:textColor="@color/svtfs_on_surface"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            tools:text="Svartifoss 5 is coming in 2027" />
+
+        <!-- As far down as the middle of the title's first line. -->
+        <View
+            android:id="@+id/announcement_unread"
+            android:layout_width="8dp"
+            android:layout_height="8dp"
+            android:layout_marginStart="12dp"
+            android:layout_marginTop="6dp"
+            android:background="@drawable/update_status_badge_bg"
+            android:contentDescription="@string/announcement_new" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/announcement_body"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:autoLink="web|email"
+        android:fontFamily="@font/google_sans"
+        android:includeFontPadding="false"
+        android:lineSpacingExtra="3dp"
+        android:textColor="@color/svtfs_text_secondary"
+        android:textSize="14sp"
+        tools:text="A Big Update is on the way, with 21 new layouts for your watch and much more." />
+
+    <com.google.android.material.imageview.ShapeableImageView
+        android:id="@+id/announcement_image"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:adjustViewBounds="true"
+        android:contentDescription="@null"
+        android:importantForAccessibility="no"
+        android:maxHeight="220dp"
+        android:scaleType="centerCrop"
+        android:visibility="gone"
+        app:shapeAppearanceOverlay="@style/ShapeAppearance.Svartifoss.Picture" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/announcement_date"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:fontFamily="@font/google_sans"
+            android:includeFontPadding="false"
+            android:textColor="@color/svtfs_text_secondary"
+            android:textSize="12sp"
+            tools:text="Dec 27, 6:08 PM" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/announcement_link"
+            style="@style/Widget.MaterialComponents.Button.TextButton"
+            android:layout_width="wrap_content"
+            android:layout_height="48dp"
+            android:layout_marginTop="-12dp"
+            android:layout_marginEnd="-12dp"
+            android:layout_marginBottom="-12dp"
+            android:fontFamily="@font/google_sans"
+            android:includeFontPadding="false"
+            android:letterSpacing="0"
+            android:text="@string/announcement_open_link"
+            android:textAllCaps="false"
+            android:textSize="14sp" />
+    </LinearLayout>
+</LinearLayout>

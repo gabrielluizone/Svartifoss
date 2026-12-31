@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notifications_title">Ειδοποιήσεις</string>
+    <string name="announcement_new">Νέα ανακοίνωση</string>
+    <string name="notifications_empty_title">Δεν υπάρχουν ακόμη ανακοινώσεις</string>
+    <string name="notifications_empty_text">Τα νέα από τον προγραμματιστή, όπως μια νέα έκδοση, θα εμφανίζονται εδώ και θα μένουν εδώ.</string>
+    <string name="announcement_open_link">Άνοιγμα συνδέσμου</string>
+    <string name="announcement_view">Προβολή</string>
+    <string name="announcements_off">Οι ανακοινώσεις είναι απενεργοποιημένες</string>
+    <string name="announcements_off_text">Ενεργοποιήστε τις για να μαθαίνετε για νέες εκδόσεις και άλλα νέα από τον προγραμματιστή.</string>
+    <string name="announcements_turn_on">Ενεργοποίηση</string>
+</resources>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notifications_title">การแจ้งเตือน</string>
+    <string name="announcement_new">ประกาศใหม่</string>
+    <string name="notifications_empty_title">ยังไม่มีประกาศ</string>
+    <string name="notifications_empty_text">ข่าวจากผู้พัฒนา เช่น เวอร์ชันใหม่ จะแสดงและเก็บไว้ที่นี่</string>
+    <string name="announcement_open_link">เปิดลิงก์</string>
+    <string name="announcement_view">ดู</string>
+    <string name="announcements_off">ปิดประกาศอยู่</string>
+    <string name="announcements_off_text">เปิดเพื่อรับข่าวเวอร์ชันใหม่และข่าวอื่นๆ จากผู้พัฒนา</string>
+    <string name="announcements_turn_on">เปิด</string>
+</resources>

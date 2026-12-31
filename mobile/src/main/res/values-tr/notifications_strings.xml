@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notifications_title">Bildirimler</string>
+    <string name="announcement_new">Yeni duyuru</string>
+    <string name="notifications_empty_title">Henüz duyuru yok</string>
+    <string name="notifications_empty_text">Yeni bir sürüm gibi geliştirici haberleri burada görünür ve burada kalır.</string>
+    <string name="announcement_open_link">Bağlantıyı aç</string>
+    <string name="announcement_view">Görüntüle</string>
+    <string name="announcements_off">Duyurular kapalı</string>
+    <string name="announcements_off_text">Yeni sürümlerden ve geliştiricinin diğer haberlerinden haberdar olmak için duyuruları açın.</string>
+    <string name="announcements_turn_on">Aç</string>
+</resources>
