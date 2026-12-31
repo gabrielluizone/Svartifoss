@@ -64,13 +64,17 @@ internal class GestureGuide(
             val armGesture: String? = null
     )
 
-    /** The first-run lesson: the player's own gestures, one group per page. */
+    /**
+     * The first-run lesson: the player's own gestures, one group per page, then where to find them
+     * all again.
+     */
     fun lesson(centerHold: CenterLongPressAction, asksForNotifications: Boolean): List<GuidePage> =
             buildList {
                 add(center(centerHold))
                 add(edges(everyPress = false))
                 add(swipes())
                 add(alwaysOn())
+                add(GuidePage(text(R.string.guide_any_time), note = text(R.string.guide_any_time_note)))
                 if (asksForNotifications) {
                     add(GuidePage(text(R.string.guide_notifications),
                             note = text(R.string.hint_notifications)))
@@ -80,7 +84,7 @@ internal class GestureGuide(
     /** Everything there is, for the screen that stays in the actions menu. */
     fun help(centerHold: CenterLongPressAction, hardware: Hardware): List<GuidePage> =
             listOf(center(centerHold), edges(everyPress = true), swipes(), miniButtons(),
-                    hardware(hardware), hands(hardware), alwaysOn())
+                    hardware(hardware), hands(hardware), alwaysOn(), outsideTheApp())
                     .filter { it.lines.isNotEmpty() || it.note != null }
 
     private fun center(hold: CenterLongPressAction) = GuidePage(
@@ -155,6 +159,10 @@ internal class GestureGuide(
 
     private fun alwaysOn() =
             GuidePage(text(R.string.guide_always_on), note = text(R.string.guide_always_on_note))
+
+    /** The tiles and the complications, which the player itself never shows. */
+    private fun outsideTheApp() =
+            GuidePage(text(R.string.guide_outside), note = text(R.string.guide_outside_note))
 
     private fun controlLine(code: Int, place: GesturePlace, press: Int): GuideLine? =
             nameOrMove(ButtonInfo(false, code, press))?.let { line(place, press, it) }

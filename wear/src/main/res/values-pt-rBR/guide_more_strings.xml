@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="guide_any_time">Sempre à mão</string>
+    <string name="guide_any_time_note">Como usar, o último item do menu de ações, mostra tudo isso de novo, com os botões do seu relógio.</string>
+    <string name="guide_outside">Blocos e mostrador</string>
+    <string name="guide_outside_note">Deslize para o lado a partir do mostrador para adicionar os blocos Tocando agora, Atalhos e Tocadas recentemente. O mostrador também pode mostrar a capa ou um botão de tocar e pausar.</string>
+</resources>

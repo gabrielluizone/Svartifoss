@@ -71,6 +71,21 @@ class GestureGuideTest {
     }
 
     @Test
+    fun `the lesson ends by saying where to find it again, before the notification question`() {
+        val titles = guide().lesson(CenterLongPressAction.NONE, asksForNotifications = true).map { it.title }
+        assertEquals(listOf("${R.string.guide_any_time}", "${R.string.guide_notifications}"), titles.takeLast(2))
+        assertEquals("${R.string.guide_any_time}",
+                guide().lesson(CenterLongPressAction.NONE, asksForNotifications = false).last().title)
+    }
+
+    @Test
+    fun `the help screen ends with the tiles and the watch face`() {
+        val last = guide().help(CenterLongPressAction.NONE, GestureGuide.Hardware()).last()
+        assertEquals("${R.string.guide_outside}", last.title)
+        assertEquals("${R.string.guide_outside_note}", last.note)
+    }
+
+    @Test
     fun `tips wait, take turns and stop`() {
         val all = GestureTip.entries.toSet()
         assertNull(GestureTips(openings = 2).pick(all))

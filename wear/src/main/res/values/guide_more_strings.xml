@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The last page of the first-run lesson, before the question about notifications. The title
+         shares one line with the page dots on a 192dp watch, so keep it to a word or two. -->
+    <string name="guide_any_time">Any time</string>
+    <string name="guide_any_time_note">How to use, the last item of the actions menu, shows all of this again, with your watch\'s own buttons.</string>
+    <!-- The last section of How to use: the places outside the app. -->
+    <string name="guide_outside">Tiles and watch face</string>
+    <string name="guide_outside_note">Swipe sideways from the watch face to add the Now playing, Shortcuts and Recently played tiles. Your watch face can also show the cover or a play and pause button.</string>
+</resources>
