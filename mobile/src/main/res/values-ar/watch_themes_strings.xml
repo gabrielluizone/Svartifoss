@@ -21,7 +21,6 @@
     <string name="watch_theme_copy_name">نسخة من %1$s</string>
     <string name="watch_theme_built_in_section">سمات مضمّنة</string>
     <string name="watch_theme_custom_section">سماتي</string>
-    <string name="watch_theme_applied">مطبّقة</string>
     <string name="watch_theme_apply_success">تم تطبيق %1$s على ساعتك</string>
     <string name="watch_theme_apply_error">تعذّر تطبيق هذه السمة</string>
     <string name="watch_theme_more_options">المزيد من خيارات السمة</string>

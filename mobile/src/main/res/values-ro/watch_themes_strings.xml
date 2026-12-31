@@ -20,7 +20,6 @@
     <string name="watch_theme_copy_name">Copie a %1$s</string>
     <string name="watch_theme_built_in_section">Teme predefinite</string>
     <string name="watch_theme_custom_section">Temele mele</string>
-    <string name="watch_theme_applied">APLICATĂ</string>
     <string name="watch_theme_apply_success">%1$s aplicată ceasului dvs.</string>
     <string name="watch_theme_apply_error">Această temă nu a putut fi aplicată</string>
     <string name="watch_theme_more_options">Mai multe opțiuni pentru temă</string>

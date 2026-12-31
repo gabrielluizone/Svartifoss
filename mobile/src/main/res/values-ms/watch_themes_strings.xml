@@ -21,7 +21,6 @@
     <string name="watch_theme_copy_name">Salinan %1$s</string>
     <string name="watch_theme_built_in_section">Tema terbina dalam</string>
     <string name="watch_theme_custom_section">Tema saya</string>
-    <string name="watch_theme_applied">DIGUNAKAN</string>
     <string name="watch_theme_apply_success">%1$s digunakan pada jam anda</string>
     <string name="watch_theme_apply_error">Tema ini tidak dapat digunakan</string>
     <string name="watch_theme_more_options">Lebih banyak pilihan tema</string>

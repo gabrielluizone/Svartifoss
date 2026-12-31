@@ -21,7 +21,6 @@
     <string name="watch_theme_copy_name">%1$s のコピー</string>
     <string name="watch_theme_built_in_section">組み込みテーマ</string>
     <string name="watch_theme_custom_section">マイテーマ</string>
-    <string name="watch_theme_applied">適用中</string>
     <string name="watch_theme_apply_success">%1$s をウォッチに適用しました</string>
     <string name="watch_theme_apply_error">このテーマを適用できませんでした</string>
     <string name="watch_theme_more_options">その他のテーマオプション</string>

@@ -21,7 +21,6 @@
     <string name="watch_theme_copy_name">Kopija %1$s</string>
     <string name="watch_theme_built_in_section">Ugrađene teme</string>
     <string name="watch_theme_custom_section">Moje teme</string>
-    <string name="watch_theme_applied">PRIMIJENJENO</string>
     <string name="watch_theme_apply_success">%1$s je primijenjeno na vaš sat</string>
     <string name="watch_theme_apply_error">Nije moguće primijeniti ovu temu</string>
     <string name="watch_theme_more_options">Više opcija teme</string>

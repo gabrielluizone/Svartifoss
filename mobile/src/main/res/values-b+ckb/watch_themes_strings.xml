@@ -192,7 +192,6 @@
     <string name="watch_theme_copy_name">کۆپی %1$s</string>
     <string name="watch_theme_built_in_section">theme ـە ناوخۆییەکان</string>
     <string name="watch_theme_custom_section">theme ـەکانی من</string>
-    <string name="watch_theme_applied">جێبەجێکراو</string>
     <string name="watch_theme_apply_success">%1$s لە کاتژمێرەکەت جێبەجێ کرا</string>
     <string name="watch_theme_apply_error">نەتوانرا ئەم theme ـە جێبەجێ بکرێت</string>
     <string name="watch_theme_more_options">هەڵبژاردەی theme ـی زیاتر</string>

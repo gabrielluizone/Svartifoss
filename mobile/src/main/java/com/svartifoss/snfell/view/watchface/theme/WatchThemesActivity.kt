@@ -10,6 +10,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.ArrayAdapter
+import android.widget.Button
 import android.widget.ImageButton
 import android.widget.ImageView
 import android.widget.LinearLayout
@@ -32,7 +33,6 @@ import com.svartifoss.snfell.view.Notice
 import kotlinx.coroutines.launch
 import com.google.android.material.button.MaterialButton
 import com.google.android.material.card.MaterialCardView
-import com.google.android.material.chip.Chip
 import com.google.android.material.textfield.TextInputEditText
 import com.google.android.material.textfield.TextInputLayout
 import com.svartifoss.snfell.R
@@ -788,15 +788,22 @@ class WatchThemesActivity : SvtfsActivity() {
         }
 
         private inner class FavoritesHolder(view: View) : RecyclerView.ViewHolder(view) {
-            private val order: Chip = view.findViewById(R.id.favorites_order)
+            private val order: TextView = view.findViewById(R.id.favorites_order)
             private val hint: TextView = view.findViewById(R.id.favorites_hint)
 
             init {
-                order.chipBackgroundColor = ColorStateList.valueOf(getColor(R.color.svtfs_surface))
-                order.chipStrokeColor = ColorStateList.valueOf(getColor(R.color.svtfs_divider))
-                order.setTextColor(getColor(R.color.svtfs_on_surface))
-                order.chipIconTint = ColorStateList.valueOf(accentColor)
+                order.setTextColor(accentColor)
                 order.setOnClickListener { onOrder() }
+                // A bare word on screen, but a screen reader still has to call it a button.
+                ViewCompat.setAccessibilityDelegate(order, object : AccessibilityDelegateCompat() {
+                    override fun onInitializeAccessibilityNodeInfo(
+                            host: View,
+                            info: AccessibilityNodeInfoCompat
+                    ) {
+                        super.onInitializeAccessibilityNodeInfo(host, info)
+                        info.className = Button::class.java.name
+                    }
+                })
             }
 
             fun bind(row: ThemeRow.FavoritesHeader) {
@@ -822,8 +829,6 @@ class WatchThemesActivity : SvtfsActivity() {
             private val icon: ImageView = view.findViewById(R.id.theme_icon)
             private val name: TextView = view.findViewById(R.id.theme_name)
             private val subtitle: TextView = view.findViewById(R.id.theme_subtitle)
-            private val status: TextView = view.findViewById(R.id.theme_status)
-            private val selected: ImageView = view.findViewById(R.id.theme_selected)
             private val star: ImageButton = view.findViewById(R.id.theme_favorite)
             private val more: ImageButton = view.findViewById(R.id.theme_more)
 
@@ -908,7 +913,7 @@ class WatchThemesActivity : SvtfsActivity() {
 
             /**
              * The theme's picture, or the palette glyph every row used to show until the picture
-             * is drawn. The applied state stays with the check and the status line, as it was.
+             * is drawn. The applied theme is told by the row's outline, not by its picture.
              */
             private fun bindPicture(
                     key: String,
@@ -954,16 +959,12 @@ class WatchThemesActivity : SvtfsActivity() {
                         getString(R.string.playlist_subtitle_format, display, starLabel)
                 star.setOnClickListener { onFavorite(row) }
                 subtitle.text = description
-                status.visibility = if (applied) View.VISIBLE else View.GONE
-                selected.visibility = if (applied) View.VISIBLE else View.GONE
-                status.setTextColor(accentColor)
-                selected.imageTintList = ColorStateList.valueOf(accentColor)
-                // Selection is already communicated by the checkmark/status and accent icon.
-                // Keep the card outline neutral so a custom theme row never gains the coloured
-                // frame the user explicitly asked to remove.
-                card.strokeColor = getColor(R.color.svtfs_divider)
-                val oneDp = (resources.displayMetrics.density + 0.5f).toInt().coerceAtLeast(1)
-                card.strokeWidth = oneDp
+                // The outline alone marks the applied theme, as asked, so the row keeps the same
+                // height and the same room for its name as the others. A screen reader hears it in
+                // the description.
+                card.strokeColor = if (applied) accentColor else getColor(R.color.svtfs_divider)
+                card.strokeWidth = (resources.displayMetrics.density *
+                        if (applied) APPLIED_OUTLINE_DP else OUTLINE_DP).roundToInt().coerceAtLeast(1)
                 card.isSelected = applied
                 card.contentDescription = getString(
                         if (applied) R.string.watch_theme_row_description_applied
@@ -980,6 +981,8 @@ class WatchThemesActivity : SvtfsActivity() {
         const val VIEW_FAVORITES = 2
         /** The palette glyph's inset inside its circle, matching item_watch_theme.xml. */
         const val GLYPH_PADDING_DP = 15
+        const val OUTLINE_DP = 1
+        const val APPLIED_OUTLINE_DP = 2
         const val MENU_CUSTOMIZE = 1
         const val MENU_RENAME = 2
         const val MENU_DUPLICATE = 3

@@ -21,7 +21,6 @@
     <string name="watch_theme_copy_name">עותק של %1$s</string>
     <string name="watch_theme_built_in_section">ערכות נושא מובנות</string>
     <string name="watch_theme_custom_section">ערכות הנושא שלי</string>
-    <string name="watch_theme_applied">הוחל</string>
     <string name="watch_theme_apply_success">%1$s הוחל על השעון שלך</string>
     <string name="watch_theme_apply_error">לא ניתן להחיל את ערכת הנושא הזו</string>
     <string name="watch_theme_more_options">אפשרויות נוספות לערכת הנושא</string>

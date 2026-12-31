@@ -20,7 +20,6 @@
     <string name="watch_theme_copy_name">Копия %1$s</string>
     <string name="watch_theme_built_in_section">Встроенные темы</string>
     <string name="watch_theme_custom_section">Мои темы</string>
-    <string name="watch_theme_applied">ПРИМЕНЕНО</string>
     <string name="watch_theme_apply_success">%1$s применена к вашим часам</string>
     <string name="watch_theme_apply_error">Не удалось применить эту тему</string>
     <string name="watch_theme_more_options">Другие параметры темы</string>

@@ -21,7 +21,6 @@
     <string name="watch_theme_copy_name">Kopia %1$s</string>
     <string name="watch_theme_built_in_section">Motywy wbudowane</string>
     <string name="watch_theme_custom_section">Moje motywy</string>
-    <string name="watch_theme_applied">ZASTOSOWANO</string>
     <string name="watch_theme_apply_success">%1$s zastosowano na zegarku</string>
     <string name="watch_theme_apply_error">Nie udało się zastosować tego motywu</string>
     <string name="watch_theme_more_options">Więcej opcji motywu</string>

@@ -21,7 +21,6 @@
     <string name="watch_theme_copy_name">Kópia %1$s</string>
     <string name="watch_theme_built_in_section">Vstavané témy</string>
     <string name="watch_theme_custom_section">Moje témy</string>
-    <string name="watch_theme_applied">POUŽITÉ</string>
     <string name="watch_theme_apply_success">%1$s bolo použité na vašich hodinkách</string>
     <string name="watch_theme_apply_error">Túto tému sa nepodarilo použiť</string>
     <string name="watch_theme_more_options">Ďalšie možnosti témy</string>
