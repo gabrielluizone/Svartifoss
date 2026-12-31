@@ -67,6 +67,7 @@ import com.svartifoss.snfell.watch.view.panel.PanelCenterPlayPauseTarget
 import com.svartifoss.snfell.watch.view.panel.PanelControl
 import com.svartifoss.snfell.watch.view.panel.PanelReadout
 import com.svartifoss.snfell.watch.view.panel.PanelReadoutText
+import com.svartifoss.snfell.watch.view.panel.fitInto
 import com.svartifoss.snfell.watch.view.panel.PanelScaffold
 import com.svartifoss.snfell.watch.view.panel.onGround
 import com.svartifoss.snfell.watch.view.panel.skinButton
@@ -225,6 +226,8 @@ fun ProgressScreen(
                         themeAccentColor = themeAccentColor,
                         screenFace = screenFace,
                         typeface = uiTypeface,
+                        modifier = Modifier.fitInto(
+                                SeekPanelPlaces.readoutRoom(appearance.seekLayout, diameter).dp),
                         afterStyle = { view ->
                             skin?.let {
                                 PanelReadout.applySkinPlate(view, it, skinColors, plateWidth)

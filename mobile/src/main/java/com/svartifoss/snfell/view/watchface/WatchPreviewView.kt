@@ -4869,14 +4869,7 @@ class WatchPreviewView @JvmOverloads constructor(
                         Triple(.55f, secondary, .08f),
                         Triple(.76f, tertiary, .06f)
                 ).forEachIndexed { index, (y, color, width) ->
-                    val wave = Path().apply {
-                        moveTo(bounds.left, bounds.top + bounds.height() * y)
-                        cubicTo(bounds.left + bounds.width() * .24f,
-                                bounds.top + bounds.height() * (y - .11f + index * .02f),
-                                bounds.left + bounds.width() * .70f,
-                                bounds.top + bounds.height() * (y + .10f),
-                                bounds.right, bounds.top + bounds.height() * (y - .03f))
-                    }
+                    val wave = OverlayBackdropPatterns.tidalWave(bounds, y, index)
                     strokePaint.color = color
                     strokePaint.strokeWidth = radius * width
                     strokePaint.alpha = authoredAlpha(.78f)

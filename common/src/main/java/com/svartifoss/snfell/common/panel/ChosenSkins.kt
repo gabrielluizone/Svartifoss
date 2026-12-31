@@ -225,6 +225,7 @@ object SonarSkin : PanelSkin("sonar") {
 object InstantSkin : PanelSkin("instant") {
     private const val PAPER = 0xFFF3EFE6.toInt()
     private const val BLANK = 0xFFE4DDD0.toInt()
+    private const val DEVELOPED = 3.0
 
     override val wideControl: Boolean get() = true
 
@@ -255,13 +256,15 @@ object InstantSkin : PanelSkin("instant") {
                        towardX: Float, towardY: Float, colors: PanelColors) {
         val frames = 8
         val size = min(band * 1.1f, pen.piece(track, frames) * .7f)
+        // A pale cover would develop into a photo as blank as the ones still to come.
+        val developed = Legibility.on(onFill(colors), BLANK, DEVELOPED)
         for (i in 0 until frames) {
             val t = (i + .5f) / frames
             val part = (level * frames - i).coerceIn(0f, 1f)
             pen.at(track, t, towardX, towardY) {
                 pen.rect(-size / 2f, -size / 2f, size / 2f, size / 2f, PAPER, pen.dp(1f))
                 val inner = size * .36f
-                pen.rect(-inner, -inner, inner, inner * .6f, mix(BLANK, onFill(colors), part))
+                pen.rect(-inner, -inner, inner, inner * .6f, mix(BLANK, developed, part))
             }
         }
     }

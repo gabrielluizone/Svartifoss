@@ -108,7 +108,7 @@ class MeterInkTest {
         GROUNDS.forEach { (name, ground) ->
             val ink = MeterInk.on(ground, ownColours = true)
             val under = seen(ink, ground)
-            if (ink.mirrored) assertTrue("$name is too dark for it", under.darkest > .55f)
+            if (ink.mirrored) assertTrue("$name is too dark for it", under.darkest > .75f)
             else assertTrue("$name is too light for it", under.lightest < .04f)
         }
         assertEquals("a black ground needs no strip", 0,

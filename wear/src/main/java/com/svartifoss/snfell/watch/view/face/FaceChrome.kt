@@ -78,6 +78,7 @@ import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.PathFillType
+import androidx.compose.ui.graphics.asComposePath
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
@@ -710,12 +711,8 @@ private fun DrawScope.drawBackgroundWash(
             PlayerBackgroundStyle.TIDAL -> {
                 drawRect(Color.Black.copy(alpha = authoredOpacity(.20f)))
                 listOf(.34f to primary, .55f to secondary, .76f to tertiary).forEachIndexed { index, (y, color) ->
-                    val wave = Path().apply {
-                        moveTo(0f, size.height * y)
-                        cubicTo(size.width * .24f, size.height * (y - .11f + index * .02f),
-                                size.width * .70f, size.height * (y + .10f),
-                                size.width, size.height * (y - .03f))
-                    }
+                    val wave = OverlayBackdropPatterns.tidalWave(patternBounds(), y, index)
+                            .asComposePath()
                     drawPath(wave, color = color, style = Stroke(size.minDimension *
                             (.11f - index * .03f)), alpha = authoredOpacity(.78f))
                 }

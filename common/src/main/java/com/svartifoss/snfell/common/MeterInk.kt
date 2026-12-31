@@ -89,7 +89,7 @@ class MeterInk private constructor(
 
         /** How dark, or turned over how light, the ground of a meter with colours of its own is. */
         private const val DARK_ENOUGH = .035
-        private const val LIGHT_ENOUGH = .6
+        private const val LIGHT_ENOUGH = .8
 
         private const val MAX_STEPS = 12
         private const val SLACK = .05
@@ -132,12 +132,11 @@ class MeterInk private constructor(
             return MeterInk(seen, bed, Legibility.inkOver(seen) == Legibility.BLACK)
         }
 
-        private fun plain(ground: BackdropBand): Int =
-                if (Legibility.inkOver(ground) == Legibility.BLACK) {
-                    GroundVeil.lighten(ground, LIGHT_ENOUGH)
-                } else {
-                    GroundVeil.darken(ground, DARK_ENOUGH)
-                }
+        private fun plain(ground: BackdropBand): Int {
+            val darker = GroundVeil.darken(ground, DARK_ENOUGH)
+            val lighter = GroundVeil.lighten(ground, LIGHT_ENOUGH)
+            return if (darker ushr 24 <= lighter ushr 24) darker else lighter
+        }
 
         /** Whether some colour stands out along all of a meter on [ground]. */
         private fun canBeSeen(ground: BackdropBand): Boolean =
