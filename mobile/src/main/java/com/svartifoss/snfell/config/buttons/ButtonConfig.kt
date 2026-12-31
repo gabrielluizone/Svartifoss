@@ -14,8 +14,3 @@ interface ButtonConfig {
      *  [com.svartifoss.snfell.config.actionlist.ActionList.retransmit]. */
     fun retransmit()
 }
-
-fun ButtonConfig.getScreenActionFallback(context: Context, buttonInfo: ButtonInfo): PhoneAction {
-    val action = getScreenAction(buttonInfo)
-    return action ?: NullAction(context)
-}
