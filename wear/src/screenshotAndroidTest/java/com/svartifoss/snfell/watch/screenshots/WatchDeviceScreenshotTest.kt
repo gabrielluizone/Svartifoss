@@ -1,5 +1,6 @@
 package com.svartifoss.snfell.watch.screenshots
 
+import android.content.Context
 import android.content.Intent
 import android.graphics.Bitmap
 import android.graphics.Canvas
@@ -75,29 +76,43 @@ class WatchDeviceScreenshotTest {
             })
             cover.outputStream().use { picture.compress(Bitmap.CompressFormat.PNG, 100, it) }
             try {
-                ActivityScenario.launch<MainActivity>(intentFor(MainActivity::class.java)).use {
-                    SystemClock.sleep(1_500)
-                    InstrumentationRegistry.getInstrumentation().runOnMainSync {
-                        SimulatedSongReceiver().onReceive(context, Intent()
-                                .putExtra("title", "Harbour Lights").putExtra("artist", "The Long Weekend")
-                                .putExtra("cover", cover.path).putExtra("position", 83_000L)
-                                .putExtra("duration", 236_000L).putExtra("playing", true))
-                    }
-                    SystemClock.sleep(2_500)
+                // The notice about the missing phone closes the player after some five seconds, so
+                // each panel has a player of its own.
+                overASong(cover) {
                     DeviceScreenshots.capture("song_${name}_player")
                     turnCrown()
-                    SystemClock.sleep(500)
+                    SystemClock.sleep(400)
                     DeviceScreenshots.capture("song_${name}_volume")
-                    SystemClock.sleep(3_500)
+                }
+                overASong(cover) {
                     tap()
                     tap()
-                    SystemClock.sleep(1_200)
+                    SystemClock.sleep(900)
                     DeviceScreenshots.capture("song_${name}_quick_panel")
                 }
             } catch (e: Throwable) {
                 android.util.Log.w("Screenshots", "The panels over the $name cover", e)
                 DeviceScreenshots.capture("song_${name}__failed")
             }
+        }
+    }
+
+    private fun overASong(cover: File, shoot: () -> Unit) {
+        val context = InstrumentationRegistry.getInstrumentation().targetContext
+        // The lesson of a new install would lie over the player.
+        context.getSharedPreferences("local_ui_state", Context.MODE_PRIVATE).edit()
+                .putInt("gesture_guide_version", 99).commit()
+        InstrumentationRegistry.getInstrumentation().uiAutomation
+                .grantRuntimePermission(context.packageName, "android.permission.POST_NOTIFICATIONS")
+        ActivityScenario.launch<MainActivity>(intentFor(MainActivity::class.java)).use {
+            InstrumentationRegistry.getInstrumentation().runOnMainSync {
+                SimulatedSongReceiver().onReceive(context, Intent()
+                        .putExtra("title", "Harbour Lights").putExtra("artist", "The Long Weekend")
+                        .putExtra("cover", cover.path).putExtra("position", 83_000L)
+                        .putExtra("duration", 236_000L).putExtra("playing", true))
+            }
+            SystemClock.sleep(2_200)
+            shoot()
         }
     }
 

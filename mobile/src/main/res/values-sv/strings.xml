@@ -3224,4 +3224,5 @@ När Vibration Center får klockan att vibrera visar Svartifoss en popup med avi
     <string name="queue_window_played">Spelade · %1$d</string>
     <string name="queue_window_search_hint">Sök i kön</string>
     <string name="queue_window_no_matches">Inga spår matchar</string>
+    <string name="please_wait">Vänta</string>
 </resources>

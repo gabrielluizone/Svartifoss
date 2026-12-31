@@ -21,7 +21,6 @@
     <string name="watch_theme_copy_name">Bản sao của %1$s</string>
     <string name="watch_theme_built_in_section">Chủ đề tích hợp sẵn</string>
     <string name="watch_theme_custom_section">Chủ đề của tôi</string>
-    <string name="watch_theme_applied">ĐÃ ÁP DỤNG</string>
     <string name="watch_theme_apply_success">Đã áp dụng %1$s cho đồng hồ của bạn</string>
     <string name="watch_theme_apply_error">Không thể áp dụng chủ đề này</string>
     <string name="watch_theme_more_options">Thêm tùy chọn chủ đề</string>

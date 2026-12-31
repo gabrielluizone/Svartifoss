@@ -21,7 +21,6 @@
     <string name="watch_theme_copy_name">สำเนา %1$s</string>
     <string name="watch_theme_built_in_section">ธีมในตัว</string>
     <string name="watch_theme_custom_section">ธีมของฉัน</string>
-    <string name="watch_theme_applied">ใช้แล้ว</string>
     <string name="watch_theme_apply_success">ใช้ %1$s กับนาฬิกาแล้ว</string>
     <string name="watch_theme_apply_error">ใช้ธีมนี้ไม่ได้</string>
     <string name="watch_theme_more_options">ตัวเลือกธีมเพิ่มเติม</string>

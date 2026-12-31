@@ -3180,4 +3180,5 @@
     <string name="queue_window_played">已播放 · %1$d</string>
     <string name="queue_window_search_hint">搜索播放队列</string>
     <string name="queue_window_no_matches">没有匹配的曲目</string>
+    <string name="please_wait">请稍候</string>
 </resources>

@@ -59,6 +59,7 @@ import com.svartifoss.snfell.util.WearableAvailability
 import com.svartifoss.snfell.util.launchWithPlayServicesErrorHandling
 import com.svartifoss.snfell.view.Notice
 import com.svartifoss.snfell.view.TitledActivity
+import com.svartifoss.snfell.view.credits.CreditsActivity
 import com.svartifoss.snfell.view.applySvtfsDialogStyling
 import com.svartifoss.snfell.view.settings.dev.buildAppearanceResolutionReport
 import com.svartifoss.snfell.view.settings.dev.buildDataLayerReport
@@ -75,7 +76,6 @@ import com.matejdro.wearutils.preferences.compat.PreferenceFragmentCompatEx
 import com.matejdro.wearutils.preferences.definition.Preferences
 import com.svartifoss.snfell.SvartifossApp
 import dagger.android.support.AndroidSupportInjection
-import de.psdev.licensesdialog.LicensesDialog
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -902,11 +902,13 @@ class MiscSettingsFragment : PreferenceFragmentCompatEx() {
 
         findPreference<Preference>("licenses")!!.onPreferenceClickListener =
             Preference.OnPreferenceClickListener {
-                LicensesDialog.Builder(activity)
-                        .setNotices(R.raw.notices)
-                        .setIncludeOwnLicense(true)
-                        .build()
-                        .show()
+                OpenSourceLicenses.show(requireActivity())
+                true
+            }
+
+        findPreference<Preference>("credits")?.onPreferenceClickListener =
+            Preference.OnPreferenceClickListener {
+                startActivity(Intent(requireContext(), CreditsActivity::class.java))
                 true
             }
 

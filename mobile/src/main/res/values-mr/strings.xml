@@ -2563,4 +2563,5 @@
     <string name="queue_window_played">वाजवलेले · %1$d</string>
     <string name="queue_window_search_hint">रांगेत शोधा</string>
     <string name="queue_window_no_matches">जुळणारे ट्रॅक नाहीत</string>
+    <string name="please_wait">कृपया प्रतीक्षा करा</string>
 </resources>

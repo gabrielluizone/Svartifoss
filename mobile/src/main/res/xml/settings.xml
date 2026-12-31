@@ -733,6 +733,15 @@
             android:layout="@layout/pref_item" />
 
         <Preference
+            android:key="credits"
+            android:icon="@drawable/ic_favorite_border"
+            android:title="@string/credits_title"
+            android:summary="@string/credits_summary"
+            android:persistent="false"
+            android:layout="@layout/pref_item"
+            android:widgetLayout="@layout/pref_widget_chevron" />
+
+        <Preference
             android:key="licenses"
             android:icon="@drawable/ic_open_in_new"
             android:title="@string/licenses"

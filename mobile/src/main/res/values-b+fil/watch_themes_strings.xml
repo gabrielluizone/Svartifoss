@@ -21,7 +21,6 @@
     <string name="watch_theme_copy_name">Kopya ng %1$s</string>
     <string name="watch_theme_built_in_section">Mga built-in na theme</string>
     <string name="watch_theme_custom_section">Mga theme ko</string>
-    <string name="watch_theme_applied">NAKA-APPLY</string>
     <string name="watch_theme_apply_success">Na-apply ang %1$s sa relo mo</string>
     <string name="watch_theme_apply_error">Hindi ma-apply ang theme na ito</string>
     <string name="watch_theme_more_options">Higit pang opsyon sa theme</string>

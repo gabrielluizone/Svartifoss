@@ -19,7 +19,6 @@
     <string name="watch_theme_copy_name">Afrit af %1$s</string>
     <string name="watch_theme_built_in_section">Innbyggð þemu</string>
     <string name="watch_theme_custom_section">Mín þemu</string>
-    <string name="watch_theme_applied">VIRKT</string>
     <string name="watch_theme_apply_success">%1$s virkjað á úrinu þínu</string>
     <string name="watch_theme_apply_error">Ekki tókst að virkja þetta þema</string>
     <string name="watch_theme_more_options">Fleiri valkostir þema</string>

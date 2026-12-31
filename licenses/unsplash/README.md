@@ -7,7 +7,8 @@ as WebP, for the app.
 
 They are used under the [Unsplash License](https://unsplash.com/license), which allows them to be
 copied, modified and used for free, commercially too, without asking permission. Credit is not
-required, but it is given: the screen names the photographer under its buttons, as listed here.
+required, but it is given: the app's Credits screen (Settings → Data & support → Credits) names
+each photographer, as listed here.
 The licence does not allow selling the photos as they are, unchanged, or compiling them into a
 competing photo service.
 

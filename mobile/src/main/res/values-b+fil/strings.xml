@@ -3224,4 +3224,5 @@ Tuwing pina-vibrate ng Vibration Center ang relo, magpapakita ang Svartifoss ng 
     <string name="queue_window_played">Napatugtog na · %1$d</string>
     <string name="queue_window_search_hint">Maghanap sa queue</string>
     <string name="queue_window_no_matches">Walang tumugmang track</string>
+    <string name="please_wait">Pakihintay</string>
 </resources>
