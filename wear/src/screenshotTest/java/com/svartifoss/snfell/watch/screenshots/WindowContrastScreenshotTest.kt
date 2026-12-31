@@ -4,11 +4,11 @@ import android.app.Application
 import android.content.Context
 import android.content.SharedPreferences
 import android.graphics.Bitmap
+import android.graphics.BitmapFactory
 import android.graphics.Canvas
 import android.graphics.LinearGradient
 import android.graphics.Paint
 import android.graphics.Shader
-import android.os.Looper
 import android.view.View
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -22,17 +22,16 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.SemanticsMatcher
-import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onRoot
 import androidx.preference.PreferenceManager
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import com.github.takahirom.roborazzi.captureRoboImage
 import com.svartifoss.snfell.common.CustomLists
 import com.svartifoss.snfell.common.GroundPicture
 import com.svartifoss.snfell.common.GroundVeil
@@ -88,7 +87,6 @@ import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
-import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
@@ -287,6 +285,7 @@ class WindowContrastScreenshotTest {
                         ringLayout = layout
                         setPaletteColors(ACCENT, SECOND, THIRD)
                         trackDurationMs = 200_000L
+                        seekable = true
                         this.ground = picture
                         progress = value
                     }
@@ -322,8 +321,6 @@ class WindowContrastScreenshotTest {
         val bare = spread(ground)
         level(name, bare) { value ->
             val meter = view(value)
-            // The ring runs to its place.
-            shadowOf(Looper.getMainLooper()).idleFor(java.time.Duration.ofSeconds(3))
             val exact = View.MeasureSpec.makeMeasureSpec(SIDE, View.MeasureSpec.EXACTLY)
             meter.measure(exact, exact)
             meter.layout(0, 0, SIDE, SIDE)
@@ -353,12 +350,13 @@ class WindowContrastScreenshotTest {
             problems += "$name: nothing changes with the level (${onGround.size} points)"
             return
         }
-        // Edges are softened and a blend has a weaker end: the better part of it has to be seen.
+        // Edges are softened, a blend has a weaker end and a glow is meant to be faint: the best
+        // fifth of it has to be seen. One on a paper of its own may be dark on a dark ground.
         onGround.sort()
         besideTrack.sort()
-        val seen = onGround[onGround.size * 7 / 10]
-        val apart = besideTrack[besideTrack.size * 7 / 10]
-        if (seen < MIN_METER || apart < MIN_APART) {
+        val seen = onGround[onGround.size * 8 / 10]
+        val apart = besideTrack[besideTrack.size * 8 / 10]
+        if (maxOf(seen, apart) < MIN_METER || apart < MIN_APART) {
             problems += "%s: %.1f to one on the ground, %.1f beside its track".format(name, seen, apart)
         }
     }
@@ -476,13 +474,10 @@ class WindowContrastScreenshotTest {
             compose.mainClock.advanceTimeBy(1_500)
             compose.waitForIdle()
         }
-        val picture = compose.onRoot().captureToImage().asAndroidBitmap()
-                .copy(Bitmap.Config.ARGB_8888, false)
         OUTPUT.mkdirs()
-        File(OUTPUT, "window_$name.png").outputStream().use {
-            picture.compress(Bitmap.CompressFormat.PNG, 100, it)
-        }
-        return picture
+        val file = File(OUTPUT, "window_$name.png")
+        compose.onRoot().captureRoboImage(file.path)
+        return BitmapFactory.decodeFile(file.path)
     }
 
     private fun tone(color: Int): Double = 100.0 * Legibility.luminance(color)

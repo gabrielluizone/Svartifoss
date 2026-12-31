@@ -249,6 +249,8 @@ object InstantSkin : PanelSkin("instant") {
 
     override fun ink(colors: PanelColors) = 0xFF3B352D.toInt()
 
+    override val meterOnPlate: Boolean get() = true
+
     override fun meter(pen: SkinPen, track: MeterTrack, level: Float, band: Float,
                        towardX: Float, towardY: Float, colors: PanelColors) {
         val frames = 8

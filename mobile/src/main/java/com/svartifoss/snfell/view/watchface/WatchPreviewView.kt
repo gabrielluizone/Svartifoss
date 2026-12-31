@@ -290,6 +290,8 @@ class WatchPreviewView @JvmOverloads constructor(
 
         const val TERMINAL_GREEN = 0xFF33FF66.toInt()
         const val LIGHT_ON = 0xFF111111.toInt()
+        /** The track of the Light volume style. */
+        const val LIGHT_TRACK = 0x88CCCCCC.toInt()
         const val MONO_SURFACE = 0xFF262626.toInt()
         const val MONO_ACTIVE = 0xFFE0E0E0.toInt()
         /** The tight corner of the "slab" quick-panel style. */
@@ -3580,6 +3582,8 @@ class WatchPreviewView @JvmOverloads constructor(
 
     private fun lit(vararg colors: Int): IntArray = IntArray(colors.size) { lit(colors[it]) }
 
+    private fun onLightTrack(color: Int): Int = meterInk?.lit(color, LIGHT_TRACK) ?: color
+
     private fun rawSecondaryAccent(): Int = when {
         usesSyntheticGalleryMedia() -> SAMPLE_ALBUM_SECONDARY
         liveAccent != null -> liveSecondaryAccent ?: sameHueTone(liveAccent!!, .42f)
@@ -3848,23 +3852,27 @@ class WatchPreviewView @JvmOverloads constructor(
             panel: PreviewSurface,
             tracks: List<MeterTrack>,
             strokePx: Float,
+            skin: PanelSkin?,
             draw: () -> Unit
     ) {
         val ground = panelGround(panel)?.picture
-        if (ground == null) {
+        if (ground == null || skin?.meterOnPlate == true) {
             draw()
             return
         }
         val bounds = geometry.bounds
         val ink = MeterInk.on(
-                ground.along(tracks, bounds.width(), bounds.height(), bounds.left, bounds.top))
+                ground.along(tracks, bounds.width(), bounds.height(), bounds.left, bounds.top),
+                ownColours = skin != null)
         if (ink.bed != 0) {
             tracks.forEach {
-                VolumeFx.bed(canvas, it, strokePx * 2.2f, ink.bed, strokePaint, previewMeterPath)
+                VolumeFx.bed(canvas, it, strokePx * (if (skin == null) 2.2f else 2.8f), ink.bed,
+                        strokePaint, previewMeterPath)
             }
         }
         val layer = if (ink.mirrored) canvas.saveLayer(null, turnedOver) else -1
-        meterInk = ink
+        // As on the watch, a layout's own meter is only given other colours where it is turned over.
+        meterInk = ink.takeIf { skin == null || it.mirrored }
         draw()
         meterInk = null
         if (layer >= 0) canvas.restoreToCount(layer)
@@ -7911,7 +7919,9 @@ class WatchPreviewView @JvmOverloads constructor(
         // composition here so the phone preview is faithful.
         drawPanelGround(canvas, geometry, PreviewSurface.VOLUME)
         drawMeterOn(canvas, geometry, PreviewSurface.VOLUME, volumeMeterTracks(geometry, dp),
-                volumeBaseStroke(dp)) { drawVolumeArc(canvas, geometry, dp) }
+                volumeBaseStroke(dp), PanelSkins.of(volumeStyle).takeIf { volumeLayout != "basalt" }) {
+            drawVolumeArc(canvas, geometry, dp)
+        }
         val plainColor = if (volumeStyle == "terminal") TERMINAL_GREEN else Color.WHITE
         val chromeColor = WindowColors.onGround(plainColor, panelReading(PreviewSurface.VOLUME))
         // The glyphs and the percentage stand where the watch keeps them.
@@ -7979,7 +7989,8 @@ class WatchPreviewView @JvmOverloads constructor(
         val ring = MeterTrack.Arc(geometry.cx, geometry.cy, metrics.radius - metrics.stroke / 2f,
                 metrics.startDegrees, metrics.sweepDegrees)
         drawMeterOn(canvas, geometry, PreviewSurface.SEEK,
-                if (onEdge) listOf(ring) else emptyList(), metrics.stroke) {
+                if (onEdge) listOf(ring) else emptyList(), metrics.stroke,
+                skin.takeIf { seekLayout != "wave_timeline" }) {
             drawSeekMeter(canvas, geometry, dp)
         }
         val readoutShift = dp(SeekPanelPlaces.readoutY(seekLayout))
@@ -8607,7 +8618,7 @@ class WatchPreviewView @JvmOverloads constructor(
             "neon" -> drawVolumeArcPass(canvas, bounds, baseStroke * 0.8f,
                     Paint.Cap.ROUND, ColorUtils.setAlphaComponent(accent, 0x40), accent)
             "light" -> drawVolumeArcPass(canvas, bounds, baseStroke,
-                    Paint.Cap.ROUND, 0x88CCCCCC.toInt(), accent)
+                    Paint.Cap.ROUND, LIGHT_TRACK, onLightTrack(accent))
             "gradient" -> drawVolumeArcPass(canvas, bounds, baseStroke * 1.2f,
                     Paint.Cap.ROUND, tonal(accent, 0.18f, 0.25f, 0.60f), 0,
                     LinearGradient(bounds.left, bounds.top, bounds.left, bounds.bottom,
@@ -8696,9 +8707,7 @@ class WatchPreviewView @JvmOverloads constructor(
                     0x30FFFFFF, Color.TRANSPARENT,
                     SweepGradient(
                             bounds.centerX(), bounds.centerY(),
-                            intArrayOf(
-                                    0xFF62666D.toInt(), Color.WHITE,
-                                    0xFF888D96.toInt(), Color.WHITE,
+                            lit(0xFF62666D.toInt(), Color.WHITE, 0xFF888D96.toInt(), Color.WHITE,
                                     0xFF62666D.toInt()),
                             null))
             "spectrum" -> drawVolumeArcPass(
@@ -8813,7 +8822,7 @@ class WatchPreviewView @JvmOverloads constructor(
     }
 
     private fun previewMeterTrackColor(): Int = when (volumeStyle) {
-        "light" -> 0x88CCCCCC.toInt()
+        "light" -> LIGHT_TRACK
         "terminal" -> ColorUtils.setAlphaComponent(TERMINAL_GREEN, 0x40)
         "duotone" -> tonal(volumeSecondaryAccent(), .30f, .25f, .60f)
         "tonal" -> tonal(volumeAccent(), .22f, .25f, .60f)
@@ -8827,6 +8836,7 @@ class WatchPreviewView @JvmOverloads constructor(
         "terminal" -> TERMINAL_GREEN
         "tonal" -> tonal(volumeAccent(), .72f, .25f, .60f)
         "ghost" -> 0xD9FFFFFF.toInt()
+        "light" -> onLightTrack(volumeAccent())
         else -> volumeAccent()
     }
 
@@ -8868,7 +8878,8 @@ class WatchPreviewView @JvmOverloads constructor(
             canvas.drawArc(bounds, previewVolumeArcStart, previewVolumeArcSweep, false, strokePaint)
         }
         strokePaint.shader = fillShader
-        strokePaint.color = fillColor
+        // A blend is drawn as clear as the paint's own colour.
+        strokePaint.color = if (fillShader != null) Color.BLACK else fillColor
         if (fillShader != null || Color.alpha(fillColor) > 0) {
             canvas.drawArc(
                     bounds, previewVolumeArcStart,
@@ -9017,10 +9028,11 @@ class WatchPreviewView @JvmOverloads constructor(
             "terminal" -> TERMINAL_GREEN
             "tonal" -> tonal(accent, .72f, .25f, .60f)
             "ghost" -> 0xD9FFFFFF.toInt()
+            "light" -> onLightTrack(accent)
             else -> accent
         }
         val trackColor = when (volumeStyle) {
-            "light" -> 0x88CCCCCC.toInt()
+            "light" -> LIGHT_TRACK
             "terminal" -> ColorUtils.setAlphaComponent(TERMINAL_GREEN, 0x40)
             "duotone" -> tonal(secondary, .30f, .25f, .60f)
             "tonal" -> tonal(accent, .22f, .25f, .60f)

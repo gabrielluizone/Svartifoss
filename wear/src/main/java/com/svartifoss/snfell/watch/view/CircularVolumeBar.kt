@@ -227,6 +227,7 @@ class CircularVolumeBar : android.view.View {
         private const val HALO_SWEEP_DEG = 270f
         private const val DIAL_START_DEG = 120f
         private const val DIAL_SWEEP_DEG = 300f
+        private const val LIGHT_TRACK = 0x88CCCCCC.toInt()
     }
 
     private data class ArcGeometry(
@@ -465,7 +466,8 @@ class CircularVolumeBar : android.view.View {
         // volume.
         if (barStyle == VolumeStyle.WAVE) wave.next(playing = true)
         meterGround.draw(canvas, width, height, baseStroke, listOf(barLayout, centeredMeter, thickness),
-                ::meterTracks) { ink ->
+                // The basalt columns are a layout of their own and take no skin.
+                skin.takeIf { barLayout != VolumeLayout.BASALT }, ::meterTracks) { ink ->
             // A layout's own meter keeps the colours it was made for, unless it is turned over.
             if (ink == null || (skin != null && !ink.mirrored)) {
                 drawVolume(canvas)
@@ -501,6 +503,9 @@ class CircularVolumeBar : android.view.View {
     private fun lit(color: Int): Int = shownInk?.lit(color) ?: color
 
     private fun lit(vararg colors: Int): IntArray = IntArray(colors.size) { lit(colors[it]) }
+
+    /** The Light style's track is strong enough to swallow a fill of its own tone. */
+    private fun onLightTrack(color: Int): Int = shownInk?.lit(color, LIGHT_TRACK) ?: color
 
     private fun meterTracks(): List<MeterTrack> = when (barLayout) {
         VolumeLayout.METER,
@@ -571,7 +576,7 @@ class CircularVolumeBar : android.view.View {
                 drawArc(canvas, baseStroke * 0.8f, Paint.Cap.ROUND,
                         ColorUtils.setAlphaComponent(accentColorInt, 0x40), accentColorInt)
             VolumeStyle.LIGHT ->
-                drawArc(canvas, baseStroke, Paint.Cap.ROUND, 0x88CCCCCC.toInt(), accentColorInt)
+                drawArc(canvas, baseStroke, Paint.Cap.ROUND, LIGHT_TRACK, onLightTrack(accentColorInt))
             VolumeStyle.GRADIENT ->
                 drawArc(canvas, baseStroke * 1.2f, Paint.Cap.ROUND,
                         tonal(accentColorInt, 0.18f), 0, fillShader = verticalArcShader())
@@ -752,7 +757,7 @@ class CircularVolumeBar : android.view.View {
                 bounds.top,
                 bounds.right,
                 bounds.bottom,
-                intArrayOf(
+                lit(
                         0xFF62666B.toInt(),
                         0xFFF8FAFC.toInt(),
                         0xFF8B9097.toInt(),
@@ -821,6 +826,9 @@ class CircularVolumeBar : android.view.View {
         if (volume > 0.001f) {
             if (fillShader != null) {
                 strokePaint.shader = fillShader
+                // A blend is drawn as clear as the paint's own colour, which was still the track's:
+                // Aurora, Spectrum and Candy were a seventh of themselves.
+                strokePaint.color = Color.BLACK
             } else {
                 strokePaint.shader = null
                 strokePaint.color = fillColor
@@ -1044,7 +1052,7 @@ class CircularVolumeBar : android.view.View {
 
     /** The unfilled part of a linear meter, per style. Shared with the basalt columns. */
     private fun meterTrackColor(): Int = when (barStyle) {
-        VolumeStyle.LIGHT -> 0x88CCCCCC.toInt()
+        VolumeStyle.LIGHT -> LIGHT_TRACK
         VolumeStyle.TERMINAL -> ColorUtils.setAlphaComponent(TERMINAL_GREEN, 0x40)
         VolumeStyle.DUOTONE -> tonal(secondaryColorInt, .30f)
         VolumeStyle.TONAL -> tonal(accentColorInt, .22f)
@@ -1059,6 +1067,7 @@ class CircularVolumeBar : android.view.View {
         VolumeStyle.TERMINAL -> lit(TERMINAL_GREEN)
         VolumeStyle.TONAL -> lit(tonal(accentColorInt, .72f))
         VolumeStyle.GHOST -> 0xD9FFFFFF.toInt()
+        VolumeStyle.LIGHT -> onLightTrack(accentColorInt)
         else -> accentColorInt
     }
 
@@ -1189,7 +1198,7 @@ class CircularVolumeBar : android.view.View {
                     tertiaryColorInt, secondaryColorInt, Shader.TileMode.CLAMP)
         }
         VolumeStyle.CHROME -> {
-            val colors = intArrayOf(
+            val colors = lit(
                     0xFF555A60.toInt(), 0xFFF8FAFC.toInt(), 0xFF81868D.toInt(),
                     0xFFFFFFFF.toInt(), 0xFF4D5258.toInt())
             val stops = floatArrayOf(0f, .2f, .48f, .72f, 1f)

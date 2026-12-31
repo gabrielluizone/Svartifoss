@@ -731,7 +731,8 @@ class CircularProgressSeekBar : View {
 
         val baseWidth = effectiveStrokeWidth()
         meterGround.draw(canvas, width, height, baseWidth,
-                listOf(ringLayout, edgeStrokeScale, weightScale), ::tracks) { ink ->
+                listOf(ringLayout, edgeStrokeScale, weightScale),
+                panelSkin.takeIf { panelStyle == null }, ::tracks) { ink ->
             // A layout's own meter keeps the colours it was made for, unless it is turned over.
             if (ink == null || (panelSkin != null && panelStyle == null && !ink.mirrored)) {
                 drawRing(canvas, baseWidth, gestureVisible)

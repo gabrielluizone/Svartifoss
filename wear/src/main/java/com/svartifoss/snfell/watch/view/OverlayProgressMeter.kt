@@ -149,7 +149,8 @@ class OverlayProgressMeter @JvmOverloads constructor(
 
     override fun onDraw(canvas: Canvas) {
         super.onDraw(canvas)
-        meterGround.draw(canvas, width, height, 7f * resources.displayMetrics.density, mode, ::tracks) { ink ->
+        meterGround.draw(canvas, width, height, 7f * resources.displayMetrics.density, mode,
+                skin.takeIf { mode != Mode.WAVE }, ::tracks) { ink ->
             // A layout's own meter keeps the colours it was made for, unless it is turned over.
             if (ink == null || (skin != null && mode != Mode.WAVE && !ink.mirrored)) {
                 drawMeter(canvas)

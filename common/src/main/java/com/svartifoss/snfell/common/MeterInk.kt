@@ -33,28 +33,29 @@ class MeterInk private constructor(
 
     /**
      * [color] for the part of a meter that carries its value, to be drawn as if on a dark ground:
-     * where the drawing is [mirrored], it comes out legible after that.
+     * where the drawing is [mirrored], it comes out legible after that. [track] is what the meter
+     * draws beside it, where that is more than the usual hint of white.
      */
-    fun lit(color: Int): Int {
+    fun lit(color: Int, track: Int = TRACK): Int {
         val opaque = color or OPAQUE
-        val shown = if (mirrored) dark(opaque) else light(opaque)
+        val shown = if (mirrored) dark(opaque, track) else light(opaque, track)
         return (shown and 0x00FFFFFF) or (color and OPAQUE)
     }
 
     /** [color] as it is seen in the end, for whatever is not part of the turned drawing. */
     fun shown(color: Int): Int = if (mirrored) mirror(lit(color)) else lit(color)
 
-    private fun light(color: Int): Int {
-        val track = through(ground.lightest, 1f)
+    private fun light(color: Int, track: Int): Int {
+        val beside = GroundVeil.under(track, BackdropBand.uniform(ground.lightest)).mean
         // Three to one on the ground, and two to one beside its own track.
-        val needed = max((ground.lightest + .05) * ON_DARK, (track + .05) * BESIDE_TRACK) / ON_DARK - .05
+        val needed = max((ground.lightest + .05) * ON_DARK, (beside + .05) * BESIDE_TRACK) / ON_DARK - .05
         return Legibility.over(
                 color, BackdropBand(needed.toFloat(), 0f, needed.toFloat()), ON_DARK)
     }
 
-    private fun dark(color: Int): Int {
-        val track = through(ground.darkest, 0f)
-        val allowed = (min((ground.darkest + .05) / ON_LIGHT, (track + .05) / BESIDE_TRACK) * ON_LIGHT - .05)
+    private fun dark(color: Int, track: Int): Int {
+        val beside = GroundVeil.under(mirror(track), BackdropBand.uniform(ground.darkest)).mean
+        val allowed = (min((ground.darkest + .05) / ON_LIGHT, (beside + .05) / BESIDE_TRACK) * ON_LIGHT - .05)
                 .coerceAtLeast(0.0)
         var target = Legibility.over(
                 color, BackdropBand(allowed.toFloat(), allowed.toFloat(), 1f), ON_LIGHT)
@@ -72,11 +73,6 @@ class MeterInk private constructor(
     private fun tone(color: Int): Double =
             com.svartifoss.snfell.common.color.ColorMath.lstarFromArgb(color)
 
-    /** How light the ground is with a meter's track over it, white on a dark ground and black on a
-     *  light one. */
-    private fun through(luminance: Float, track: Float): Float = GroundVeil.under(
-            if (track > 0f) TRACK_WHITE else TRACK_BLACK, BackdropBand.uniform(luminance)).mean
-
     companion object {
         /** WCAG's ratio for a control's parts, which the meters were drawn to on black. */
         const val ON_DARK = 3.0
@@ -88,9 +84,12 @@ class MeterInk private constructor(
 
         private const val OPAQUE = 0xFF000000.toInt()
 
-        /** The clearest track most meters have, and the same one turned over. */
-        private const val TRACK_WHITE = 0x35FFFFFF
-        private const val TRACK_BLACK = 0x35000000
+        /** The clearest track most meters have. */
+        private const val TRACK = 0x35FFFFFF
+
+        /** How dark, or turned over how light, the ground of a meter with colours of its own is. */
+        private const val DARK_ENOUGH = .035
+        private const val LIGHT_ENOUGH = .6
 
         private const val MAX_STEPS = 12
         private const val SLACK = .05
@@ -116,12 +115,29 @@ class MeterInk private constructor(
                     (channel(red) shl 16) or (channel(green) shl 8) or channel(blue)
         }
 
-        /** The inks for a meter lying on [ground], the part of the screen under it. */
-        fun on(ground: BackdropBand): MeterInk {
-            val bed = if (canBeSeen(ground)) 0 else GroundVeil.of(ground)
+        /**
+         * The inks for a meter lying on [ground], the part of the screen under it.
+         *
+         * One with [ownColours] is a layout's own drawing: brass, neon or parchment, which [lit]
+         * has no say in. It was made for black, so on a ground in between it is given one close to
+         * black, or to white where it is turned over.
+         */
+        fun on(ground: BackdropBand, ownColours: Boolean = false): MeterInk {
+            val bed = when {
+                ownColours -> plain(ground)
+                canBeSeen(ground) -> 0
+                else -> GroundVeil.of(ground)
+            }
             val seen = GroundVeil.under(bed, ground)
             return MeterInk(seen, bed, Legibility.inkOver(seen) == Legibility.BLACK)
         }
+
+        private fun plain(ground: BackdropBand): Int =
+                if (Legibility.inkOver(ground) == Legibility.BLACK) {
+                    GroundVeil.lighten(ground, LIGHT_ENOUGH)
+                } else {
+                    GroundVeil.darken(ground, DARK_ENOUGH)
+                }
 
         /** Whether some colour stands out along all of a meter on [ground]. */
         private fun canBeSeen(ground: BackdropBand): Boolean =

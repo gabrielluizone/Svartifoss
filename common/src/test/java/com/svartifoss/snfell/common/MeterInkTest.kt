@@ -102,6 +102,35 @@ class MeterInkTest {
                 100.0 * seen(ink, both).mean) >= MeterInk.ON_DARK)
     }
 
+    /** Brass, neon and parchment are fixed, so it is their ground that moves. */
+    @Test
+    fun `a layout's own meter lies on a ground close to the one it was drawn for`() {
+        GROUNDS.forEach { (name, ground) ->
+            val ink = MeterInk.on(ground, ownColours = true)
+            val under = seen(ink, ground)
+            if (ink.mirrored) assertTrue("$name is too dark for it", under.darkest > .55f)
+            else assertTrue("$name is too light for it", under.lightest < .04f)
+        }
+        assertEquals("a black ground needs no strip", 0,
+                MeterInk.on(WindowColors.BLACK_GROUND, ownColours = true).bed)
+    }
+
+    @Test
+    fun `beside a strong track the fill goes further`() {
+        GROUNDS.forEach { (name, ground) ->
+            val ink = MeterInk.on(ground)
+            val strong = 0x88CCCCCC.toInt()
+            val track = GroundVeil.under(
+                    if (ink.mirrored) MeterInk.mirror(strong) else strong, seen(ink, ground))
+            ACCENTS.forEach { accent ->
+                val fill = ink.lit(accent, strong)
+                val shown = if (ink.mirrored) MeterInk.mirror(fill) else fill
+                assertTrue("%08x on %s".format(accent, name),
+                        worst(shown, track) >= MeterInk.BESIDE_TRACK - .2)
+            }
+        }
+    }
+
     private companion object {
         val PALE = 0xFFF6F1E7.toInt()
 
