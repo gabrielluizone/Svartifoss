@@ -21,7 +21,6 @@
     <string name="watch_theme_copy_name">Копія %1$s</string>
     <string name="watch_theme_built_in_section">Вбудовані теми</string>
     <string name="watch_theme_custom_section">Мої теми</string>
-    <string name="watch_theme_applied">ЗАСТОСОВАНО</string>
     <string name="watch_theme_apply_success">%1$s застосовано на годиннику</string>
     <string name="watch_theme_apply_error">Не вдалося застосувати цю тему</string>
     <string name="watch_theme_more_options">Додаткові параметри теми</string>

@@ -4,8 +4,5 @@
     <string name="welcome_title">Your music,\non your wrist.</string>
     <string name="welcome_subtitle">Control what plays on your phone from your Wear OS watch, with themes, lyrics and controls of your own.</string>
     <string name="welcome_start">Get started</string>
-    <string name="welcome_restore">Restore a backup</string>
-    <string name="welcome_skip">Skip the introduction</string>
-    <!-- %1$s is the photographer's name, as Unsplash shows it. -->
-    <string name="welcome_photo_credit">Photo: %1$s on Unsplash</string>
+    <string name="welcome_restore">Restore backup</string>
 </resources>

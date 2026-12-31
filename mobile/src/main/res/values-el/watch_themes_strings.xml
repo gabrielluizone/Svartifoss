@@ -20,7 +20,6 @@
     <string name="watch_theme_copy_name">Αντίγραφο %1$s</string>
     <string name="watch_theme_built_in_section">Ενσωματωμένα θέματα</string>
     <string name="watch_theme_custom_section">Τα θέματά μου</string>
-    <string name="watch_theme_applied">ΕΦΑΡΜΟΣΜΕΝΟ</string>
     <string name="watch_theme_apply_success">Το %1$s εφαρμόστηκε στο ρολόι σας</string>
     <string name="watch_theme_apply_error">Δεν ήταν δυνατή η εφαρμογή αυτού του θέματος</string>
     <string name="watch_theme_more_options">Περισσότερες επιλογές θέματος</string>

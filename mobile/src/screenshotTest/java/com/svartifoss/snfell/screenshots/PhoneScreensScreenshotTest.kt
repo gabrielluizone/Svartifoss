@@ -62,7 +62,7 @@ class PhoneScreensScreenshotTest {
             FirebaseApp.initializeApp(context, FirebaseOptions.Builder()
                     .setApplicationId("1:000000000000:android:0000000000000000000000")
                     .setProjectId("placeholder-for-screenshots")
-                    .setApiKey("placeholder")
+                    .setApiKey("A" + "0".repeat(38)) // Firebase checks only the shape: "A" and 38 more.
                     .build())
         }
     }

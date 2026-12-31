@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The Credits screen (CreditsActivity), opened from Settings → Data & support. English only for
+     now: the keys wait in the list of translations still to do. -->
+<resources>
+    <string name="credits_title">Credits</string>
+    <string name="credits_summary">The people and projects Svartifoss is built on</string>
+
+    <string name="credits_origin_category">Where Svartifoss began</string>
+    <string name="credits_music_center" translatable="false">Music Center for Wear</string>
+    <string name="credits_music_center_summary">By matejdro. Svartifoss continues this app, with a new name and a modernized phone and Wear OS experience.</string>
+    <string name="credits_wearutils" translatable="false">WearUtils</string>
+    <string name="credits_wearutils_summary">By matejdro. The Wear OS helpers both apps are built on.</string>
+
+    <string name="credits_photos_category">Welcome screen photos</string>
+    <plurals name="credits_photos_summary">
+        <item quantity="one">%1$d photo on Unsplash</item>
+        <item quantity="other">%1$d photos on Unsplash</item>
+    </plurals>
+
+    <string name="credits_lyrics_category">Lyrics</string>
+    <string name="credits_lrclib" translatable="false">LRCLIB</string>
+    <string name="credits_lrclib_summary">The synced lyrics, looked up by track, artist and length.</string>
+
+    <string name="credits_code_category">Fonts, libraries and code</string>
+    <string name="credits_licenses_summary">Every typeface, library and piece of code the app includes, with its license</string>
+</resources>

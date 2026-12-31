@@ -322,6 +322,14 @@
             android:parentActivityName=".view.mainactivity.MainActivity"
             android:theme="@style/AppTheme.NoActionBar" />
 
+        <!-- Who and what the app is built on, from Settings → Data & support. -->
+        <activity
+            android:name=".view.credits.CreditsActivity"
+            android:exported="false"
+            android:label="@string/credits_title"
+            android:parentActivityName=".view.mainactivity.MainActivity"
+            android:theme="@style/AppTheme.NoActionBar" />
+
         <activity
             android:name=".view.mainactivity.HelpActivity"
             android:exported="false"

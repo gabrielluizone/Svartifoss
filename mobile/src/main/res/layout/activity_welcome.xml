@@ -56,38 +56,66 @@
             android:layout_height="wrap_content"
             android:orientation="vertical">
 
-            <LinearLayout
+            <!-- The logo at the start and Skip at the end, in the place the quick start that
+                 follows keeps its own Skip. -->
+            <FrameLayout
                 android:id="@+id/welcome_brand"
-                android:layout_width="wrap_content"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_gravity="center_horizontal"
-                android:layout_marginTop="20dp"
+                android:layout_marginTop="12dp"
                 android:alpha="0"
-                android:gravity="center_vertical"
-                android:orientation="horizontal">
+                android:minHeight="48dp">
 
-                <ImageView
-                    android:layout_width="34dp"
-                    android:layout_height="34dp"
-                    android:importantForAccessibility="no"
-                    android:src="@drawable/welcome_mark" />
-
-                <com.svartifoss.snfell.view.CenteredLabel
-                    android:id="@+id/welcome_wordmark"
+                <LinearLayout
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="12dp"
-                    android:accessibilityHeading="true"
+                    android:layout_gravity="start|center_vertical"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <ImageView
+                        android:layout_width="30dp"
+                        android:layout_height="30dp"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/welcome_mark" />
+
+                    <com.svartifoss.snfell.view.CenteredLabel
+                        android:id="@+id/welcome_wordmark"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="10dp"
+                        android:accessibilityHeading="true"
+                        android:fontFamily="@font/google_sans"
+                        android:includeFontPadding="false"
+                        android:letterSpacing="0.02"
+                        android:text="@string/app_name"
+                        android:textColor="#FFFFFFFF"
+                        android:textSize="23sp"
+                        android:textStyle="bold"
+                        tools:ignore="UnusedAttribute" />
+
+                </LinearLayout>
+
+                <!-- A text button pads its label by 8dp; the negative margin lines the label up
+                     with the column's edge, as the logo is on the other side. -->
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/welcome_skip"
+                    style="@style/Widget.MaterialComponents.Button.TextButton"
+                    android:layout_width="wrap_content"
+                    android:layout_height="48dp"
+                    android:layout_gravity="end|center_vertical"
+                    android:layout_marginEnd="-8dp"
                     android:fontFamily="@font/google_sans"
                     android:includeFontPadding="false"
-                    android:letterSpacing="0.02"
-                    android:text="@string/app_name"
+                    android:letterSpacing="0"
+                    android:minWidth="0dp"
+                    android:text="@string/quick_start_skip"
+                    android:textAllCaps="false"
                     android:textColor="#FFFFFFFF"
-                    android:textSize="26sp"
-                    android:textStyle="bold"
-                    tools:ignore="UnusedAttribute" />
+                    android:textSize="15sp"
+                    app:rippleColor="#33FFFFFF" />
 
-            </LinearLayout>
+            </FrameLayout>
 
             <Space
                 android:layout_width="match_parent"
@@ -124,66 +152,50 @@
                     android:textColor="#D9FFFFFF"
                     android:textSize="16sp" />
 
-                <!-- Each button sits on a pane of frosted glass (WelcomeGlass), drawn by
-                     WelcomeActivity as the frame's background; the button itself is clear. -->
-                <FrameLayout
-                    android:id="@+id/welcome_start_glass"
-                    android:layout_width="match_parent"
-                    android:layout_height="50dp"
-                    android:layout_marginTop="24dp">
-
-                    <com.google.android.material.button.MaterialButton
-                        android:id="@+id/welcome_start"
-                        style="@style/SvtfsWelcomeGlassButton"
-                        android:layout_width="match_parent"
-                        android:layout_height="match_parent"
-                        android:text="@string/welcome_start"
-                        android:textStyle="bold" />
-
-                </FrameLayout>
-
-                <FrameLayout
-                    android:id="@+id/welcome_restore_glass"
-                    android:layout_width="match_parent"
-                    android:layout_height="50dp"
-                    android:layout_marginTop="10dp">
-
-                    <com.google.android.material.button.MaterialButton
-                        android:id="@+id/welcome_restore"
-                        style="@style/SvtfsWelcomeGlassButton"
-                        android:layout_width="match_parent"
-                        android:layout_height="match_parent"
-                        android:text="@string/welcome_restore" />
-
-                </FrameLayout>
-
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/welcome_skip"
-                    style="@style/Widget.MaterialComponents.Button.TextButton"
-                    android:layout_width="wrap_content"
-                    android:layout_height="48dp"
-                    android:layout_gravity="center_horizontal"
-                    android:layout_marginTop="6dp"
-                    android:fontFamily="@font/google_sans"
-                    android:includeFontPadding="false"
-                    android:letterSpacing="0"
-                    android:text="@string/welcome_skip"
-                    android:textAllCaps="false"
-                    android:textColor="#FFFFFFFF"
-                    android:textSize="15sp"
-                    app:rippleColor="#33FFFFFF" />
-
-                <TextView
-                    android:id="@+id/welcome_credit"
+                <!-- Side by side, each on the same pane of frosted glass (WelcomeGlass), drawn by
+                     WelcomeActivity as the frame's background; the buttons themselves are clear.
+                     WelcomeButtonRow stacks them when a label would not fit in half the width. -->
+                <com.svartifoss.snfell.quickstart.WelcomeButtonRow
+                    android:id="@+id/welcome_buttons"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="2dp"
-                    android:layout_marginBottom="12dp"
-                    android:fontFamily="@font/google_sans"
-                    android:gravity="center_horizontal"
-                    android:textColor="#99FFFFFF"
-                    android:textSize="12sp"
-                    tools:text="Photo: Sean Gatz on Unsplash" />
+                    android:layout_marginTop="28dp"
+                    android:layout_marginBottom="24dp"
+                    android:orientation="horizontal">
+
+                    <FrameLayout
+                        android:id="@+id/welcome_restore_glass"
+                        android:layout_width="0dp"
+                        android:layout_height="50dp"
+                        android:layout_weight="1">
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/welcome_restore"
+                            style="@style/SvtfsWelcomeGlassButton"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:text="@string/welcome_restore" />
+
+                    </FrameLayout>
+
+                    <FrameLayout
+                        android:id="@+id/welcome_start_glass"
+                        android:layout_width="0dp"
+                        android:layout_height="50dp"
+                        android:layout_marginStart="10dp"
+                        android:layout_weight="1">
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/welcome_start"
+                            style="@style/SvtfsWelcomeGlassButton"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:text="@string/welcome_start"
+                            android:textStyle="bold" />
+
+                    </FrameLayout>
+
+                </com.svartifoss.snfell.quickstart.WelcomeButtonRow>
 
             </LinearLayout>
 

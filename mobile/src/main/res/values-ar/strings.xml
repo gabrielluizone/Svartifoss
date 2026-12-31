@@ -3240,4 +3240,5 @@ Svartifoss — أعمدة بازلت سوداء
     <string name="queue_window_played">تم تشغيلها · %1$d</string>
     <string name="queue_window_search_hint">ابحث في قائمة الانتظار</string>
     <string name="queue_window_no_matches">لا توجد مقاطع مطابقة</string>
+    <string name="please_wait">يرجى الانتظار</string>
 </resources>
