@@ -20,7 +20,6 @@
     <string name="watch_theme_copy_name">Copia de %1$s</string>
     <string name="watch_theme_built_in_section">Temas integrados</string>
     <string name="watch_theme_custom_section">Mis temas</string>
-    <string name="watch_theme_applied">APLICADO</string>
     <string name="watch_theme_apply_success">%1$s aplicado a tu reloj</string>
     <string name="watch_theme_apply_error">No se pudo aplicar este tema</string>
     <string name="watch_theme_more_options">Más opciones del tema</string>

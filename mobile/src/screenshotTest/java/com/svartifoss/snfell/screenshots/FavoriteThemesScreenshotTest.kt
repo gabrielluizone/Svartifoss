@@ -16,6 +16,7 @@ import androidx.recyclerview.widget.RecyclerView
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.github.takahirom.roborazzi.captureRoboImage
+import com.google.android.material.card.MaterialCardView
 import com.google.firebase.FirebaseApp
 import com.google.firebase.FirebaseOptions
 import com.svartifoss.snfell.R
@@ -104,6 +105,43 @@ class FavoriteThemesScreenshotTest {
         WatchThemeRepository(context).applyBuiltIn(prefs, "verse")
         assertTrue("verse" in ThemeRecency.timestamps(context))
         shoot("themes_favorites_last_used")
+    }
+
+    /** A theme of the user's own is on, with a name too long for its row. */
+    @Test
+    fun applied() {
+        apply(seed()[3])
+        shoot("themes_applied")
+    }
+
+    @Test
+    @Config(qualifiers = "+night")
+    fun appliedDark() {
+        apply(seed()[3])
+        shoot("themes_applied_dark")
+    }
+
+    /** Only the outline tells the applied theme, so it has to be there and on that row alone. */
+    @Test
+    fun onlyTheAppliedThemeIsOutlined() {
+        apply(seed()[3])
+        withActivity { activity ->
+            val list = activity.findViewById<RecyclerView>(R.id.theme_list)
+            val cards = (0 until list.childCount)
+                    .mapNotNull { list.getChildAt(it).findViewById<MaterialCardView>(R.id.theme_card) }
+            assertTrue(cards.size > 3)
+            val (applied, others) = cards.partition { it.isSelected }
+            assertEquals(1, applied.size)
+            assertEquals(1, others.map { it.strokeWidth to it.strokeColor }.distinct().size)
+            assertTrue(applied.single().strokeWidth > others.first().strokeWidth)
+            assertTrue(applied.single().strokeColor != others.first().strokeColor)
+            assertEquals("the rows differ in height", 1, cards.map { it.height }.distinct().size)
+        }
+    }
+
+    private fun apply(key: String) {
+        val repository = WatchThemeRepository(context)
+        repository.applyProfile(prefs, repository.load().first { "custom:${it.id}" == key })
     }
 
     /** Drag, unstar, star, move by accessibility action, delete: what each leaves stored. */

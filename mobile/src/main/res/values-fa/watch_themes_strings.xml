@@ -20,7 +20,6 @@
     <string name="watch_theme_copy_name">کپی %1$s</string>
     <string name="watch_theme_built_in_section">تم‌های داخلی</string>
     <string name="watch_theme_custom_section">تم‌های من</string>
-    <string name="watch_theme_applied">اعمال‌شده</string>
     <string name="watch_theme_apply_success">%1$s روی ساعت شما اعمال شد</string>
     <string name="watch_theme_apply_error">این تم اعمال نشد</string>
     <string name="watch_theme_more_options">گزینه‌های بیشتر تم</string>

@@ -390,15 +390,6 @@
         <item name="rippleColor">@color/svtfs_ripple</item>
     </style>
 
-    <!-- A chip draws its own text and takes the font from its text appearance alone: an
-         android:fontFamily on the chip or its style is ignored. -->
-    <style name="SvtfsChipText" parent="TextAppearance.MaterialComponents.Body2">
-        <item name="fontFamily">@font/google_sans</item>
-        <item name="android:fontFamily">@font/google_sans</item>
-        <item name="android:textSize">13sp</item>
-        <item name="android:letterSpacing">0</item>
-    </style>
-
     <style name="SvtfsDialogButton" parent="Widget.MaterialComponents.Button.TextButton.Dialog">
         <item name="rippleColor">@color/svtfs_ripple</item>
         <item name="android:includeFontPadding">false</item>

@@ -21,7 +21,6 @@
     <string name="watch_theme_copy_name">Copie de %1$s</string>
     <string name="watch_theme_built_in_section">Thèmes intégrés</string>
     <string name="watch_theme_custom_section">Mes thèmes</string>
-    <string name="watch_theme_applied">APPLIQUÉ</string>
     <string name="watch_theme_apply_success">%1$s appliqué à votre montre</string>
     <string name="watch_theme_apply_error">Impossible d’appliquer ce thème</string>
     <string name="watch_theme_more_options">Plus d’options de thème</string>

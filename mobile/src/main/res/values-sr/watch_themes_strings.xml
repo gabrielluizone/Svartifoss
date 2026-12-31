@@ -21,7 +21,6 @@
     <string name="watch_theme_copy_name">Копија %1$s</string>
     <string name="watch_theme_built_in_section">Уграђене теме</string>
     <string name="watch_theme_custom_section">Моје теме</string>
-    <string name="watch_theme_applied">ПРИМЕЊЕНО</string>
     <string name="watch_theme_apply_success">%1$s је примењено на вашем сату</string>
     <string name="watch_theme_apply_error">Није могуће применити ову тему</string>
     <string name="watch_theme_more_options">Још опција теме</string>
