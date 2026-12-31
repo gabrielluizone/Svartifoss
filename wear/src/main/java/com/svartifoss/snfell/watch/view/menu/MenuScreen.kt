@@ -512,8 +512,8 @@ private fun ActionRow(action: ButtonAction, theme: WindowTheme, onClick: () -> U
                     maxLines = 3,
                     overflow = TextOverflow.Ellipsis
             )
-            // A playlist entry says which service and what kind it is, as the same playlist does
-            // in the shortcut list - the phone sends it for exactly those entries.
+            // A playlist entry says which service it is from, as the same playlist does in the
+            // shortcut list - the phone sends it for exactly those entries.
             val subtitle = action.shortcutSubtitle?.takeIf { it.isNotBlank() }
                     ?: if (action.possible) null else stringResource(R.string.like_not_offered)
             subtitle?.let {
@@ -522,7 +522,8 @@ private fun ActionRow(action: ButtonAction, theme: WindowTheme, onClick: () -> U
                         color = ink.copy(alpha = SUBTITLE_ALPHA),
                         fontFamily = LocalWatchUiFontFamily.current,
                         fontSize = 12.sp,
-                        maxLines = 2,
+                        // The name of an app. Only the reason a like is missing is a sentence.
+                        maxLines = if (action.possible) 1 else 2,
                         overflow = TextOverflow.Ellipsis
                 )
             }
@@ -561,7 +562,8 @@ private fun CustomEntryRow(
     val coverImage = rememberCoverImage(cover, coverStyle)
     val showsThumbnail = icon != null && (coverImage == null || coverStyle.coverKeepsThumbnail)
     val outline = theme.appearance.outline
-    val ink = theme.inkOn(theme.row)
+    // A row filled with its cover is written over the cover's own shade.
+    val ink = if (coverImage != null) theme.inkOnCover else theme.inkOn(theme.row)
     Row(
             modifier = Modifier
                     .fillMaxWidth()
@@ -624,7 +626,7 @@ private fun CustomEntryRow(
                         color = ink.copy(alpha = SUBTITLE_ALPHA),
                         fontFamily = LocalWatchUiFontFamily.current,
                         fontSize = 12.sp,
-                        maxLines = 2,
+                        maxLines = 1,
                         overflow = TextOverflow.Ellipsis
                 )
             }

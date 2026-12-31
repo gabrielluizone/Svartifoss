@@ -70,7 +70,9 @@ object OverlayBackdropTextures {
             density: Float,
             accent: Int,
             secondary: Int,
-            tertiary: Int
+            tertiary: Int,
+            /** Whether the glass is round, for a drawing that follows its edge. */
+            round: Boolean
     ) {
         when (backdrop) {
             OverlayBackdrop.HALFTONE -> halftone(canvas, bounds, density, accent, secondary)
@@ -85,7 +87,7 @@ object OverlayBackdropTextures {
             OverlayBackdrop.RIPPLES -> ripples(canvas, bounds, density, accent, secondary)
             OverlayBackdrop.SAND -> sand(canvas, bounds, density, accent, secondary)
             OverlayBackdrop.WAX -> wax(canvas, bounds, accent, secondary, tertiary)
-            OverlayBackdrop.LEATHER -> leather(canvas, bounds, density, accent, secondary)
+            OverlayBackdrop.LEATHER -> leather(canvas, bounds, density, accent, secondary, round)
             OverlayBackdrop.CONCRETE -> concrete(canvas, bounds, density, accent)
             OverlayBackdrop.PAVEMENT -> pavement(canvas, bounds, density, accent, secondary)
             OverlayBackdrop.LED_WALL -> ledWall(canvas, bounds, density, accent, secondary, tertiary)
@@ -436,7 +438,8 @@ object OverlayBackdropTextures {
      */
 
     /** A dark hide with a grain, and a seam sewn round its edge in the second album colour. */
-    private fun leather(canvas: Canvas, b: RectF, density: Float, accent: Int, secondary: Int) {
+    private fun leather(
+            canvas: Canvas, b: RectF, density: Float, accent: Int, secondary: Int, round: Boolean) {
         fill(canvas, b, tone(accent, .13f))
         val grain = Paint(Paint.ANTI_ALIAS_FLAG)
         val step = 3.4f * density
@@ -463,9 +466,7 @@ object OverlayBackdropTextures {
             color = ColorUtils.setAlphaComponent(tone(secondary, .62f), 0x90)
             pathEffect = android.graphics.DashPathEffect(floatArrayOf(2.6f * density, 2.2f * density), 0f)
         }
-        val inset = 5f * density
-        canvas.drawRoundRect(b.left + inset, b.top + inset, b.right - inset, b.bottom - inset,
-                8f * density, 8f * density, seam)
+        GlassEdge.draw(canvas, b, inset = 5f * density, corner = 8f * density, round, seam)
         vignette(canvas, b, 0x70)
     }
 

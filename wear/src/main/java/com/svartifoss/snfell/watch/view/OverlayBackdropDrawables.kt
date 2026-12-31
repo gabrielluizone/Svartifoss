@@ -11,6 +11,7 @@ import android.graphics.drawable.Drawable
 import android.graphics.drawable.GradientDrawable
 import android.graphics.drawable.LayerDrawable
 import androidx.core.graphics.ColorUtils
+import com.svartifoss.snfell.common.GlassEdge
 import com.svartifoss.snfell.common.OverlayBackdrop
 import com.svartifoss.snfell.common.OverlayBackdropPatterns
 import com.svartifoss.snfell.common.OverlayBackdropTextures
@@ -491,7 +492,8 @@ object OverlayBackdropDrawables {
         OverlayBackdrop.RIPPLES, OverlayBackdrop.SAND, OverlayBackdrop.WAX, OverlayBackdrop.LEATHER,
         OverlayBackdrop.CONCRETE, OverlayBackdrop.PAVEMENT, OverlayBackdrop.LED_WALL, OverlayBackdrop.SPEAKER_CLOTH,
         OverlayBackdrop.PIPES -> PatternDrawable { canvas, bounds ->
-            OverlayBackdropTextures.draw(backdrop, canvas, bounds, density, accent, secondary, tertiary)
+            OverlayBackdropTextures.draw(
+                    backdrop, canvas, bounds, density, accent, secondary, tertiary, isScreenRound)
         }
         OverlayBackdrop.FACETED -> PatternDrawable { canvas, bounds ->
             OverlayBackdropPatterns.drawFacetedCrystal(
@@ -544,11 +546,7 @@ object OverlayBackdropDrawables {
                     // The fine inset rule the player draws inside its cream veil.
                     val inset = bounds.width() * .065f
                     val stroke = (bounds.width() * .009f).coerceAtLeast(density)
-                    canvas.drawRect(
-                            bounds.left + inset,
-                            bounds.top + inset,
-                            bounds.right - inset,
-                            bounds.bottom - inset,
+                    GlassEdge.draw(canvas, bounds, inset, corner = 0f, isScreenRound,
                             Paint(Paint.ANTI_ALIAS_FLAG).apply {
                                 style = Paint.Style.STROKE
                                 strokeWidth = stroke

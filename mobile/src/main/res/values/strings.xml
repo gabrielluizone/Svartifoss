@@ -3245,6 +3245,8 @@
     <string name="playlist_shortcut_name_hint">Name</string>
     <string name="playlist_shortcut_play_choice">You pick Play or Shuffle on the watch each time you start it.</string>
     <string name="playlist_source_yt_music">YouTube Music</string>
+    <!-- The same app by its short name, for the second line of a pill on the watch. -->
+    <string name="playlist_source_yt_music_short" translatable="false">YT Music</string>
     <string name="playlist_source_spotify">Spotify</string>
     <string name="playlist_source_deezer">Deezer</string>
     <string name="playlist_source_tidal">TIDAL</string>

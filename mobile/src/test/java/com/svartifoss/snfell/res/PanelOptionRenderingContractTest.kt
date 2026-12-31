@@ -83,7 +83,9 @@ class PanelOptionRenderingContractTest {
 
         val previewBackdrop = functionBody(preview, "drawConfiguredOverlayBackdrop")
         val wearBackdrop = functionBody(backdropDrawables, "build")
-        val previewVolume = functionBody(preview, "drawVolumeArc")
+        // The arcs' geometry is a function of its own: the ground under them is measured with it.
+        val previewVolume = functionBody(preview, "drawVolumeArc") +
+                functionBody(preview, "layVolumeArc") + functionBody(preview, "volumeMeterTracks")
         // The ring used to be one function and is now three: a wrapper that also draws the
         // position mark, the style table, and the layout geometry both of those read. Both
         // halves are joined back together here so this contract keeps covering exactly what
@@ -92,7 +94,8 @@ class PanelOptionRenderingContractTest {
         val previewRing = functionBody(preview, "drawEdgeSeekRingStyle") +
                 functionBody(preview, "edgeSeekRingMetrics")
         val previewReadout = functionBody(preview, "drawOverlayReadout")
-        val previewSeekLayout = functionBody(preview, "drawSeekSurface")
+        val previewSeekLayout = functionBody(preview, "drawSeekSurface") +
+                functionBody(preview, "drawSeekMeter")
         val previewQuickStyle = functionBody(preview, "quickSkin")
         val previewQuickLayout = functionBody(preview, "previewQuickSlotRect")
         // The queue has no second table to check against any more: the watch and the miniature

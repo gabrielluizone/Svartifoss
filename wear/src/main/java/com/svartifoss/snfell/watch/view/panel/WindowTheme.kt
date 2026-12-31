@@ -41,6 +41,7 @@ import com.svartifoss.snfell.common.QueueRowLayout
 import com.svartifoss.snfell.common.QueueRowSkin
 import com.svartifoss.snfell.common.QueueRowSkins
 import com.svartifoss.snfell.common.QueueStyles
+import com.svartifoss.snfell.common.RowSurface
 import com.svartifoss.snfell.common.ThemeAppearance
 import com.svartifoss.snfell.common.WindowColors
 import com.svartifoss.snfell.common.color.BackdropBand
@@ -95,7 +96,8 @@ data class WindowTheme(
                 playing = skin(triad, active = true),
                 idle = row,
                 accent = triad.primary,
-                lit = PaletteTransforms.surfaceAccent(triad.primary))
+                lit = PaletteTransforms.surfaceAccent(triad.primary),
+                ground = ground)
     }
 
     /** Text straight on the ground. */
@@ -108,21 +110,22 @@ data class WindowTheme(
     val accentOnBlack: Color = Color(
             Legibility.on(triad?.primary ?: WatchTheme.COLOR_WHITE, Legibility.BLACK, Legibility.TEXT))
 
-    /** A soft disc of that colour behind a heading's glyph, and the glyph on it. */
-    val badge: Color = accent.copy(alpha = .26f)
-    val onBadge: Color = Color(Legibility.overFill(
-            accent.toArgb(), badge.toArgb(), ground, Legibility.GLYPH))
-
     /** Its second colour, for the same places. */
     val secondary: Color = label(triad?.secondary)
 
     private val surfaceArgb: Int = flatFill(row)
-            ?: PaletteTransforms.tonalSurface(triad?.primary ?: look.themeAccent, .2f)
+            ?: (RowSurface.resting(triad?.primary ?: look.themeAccent, ground) or OPAQUE)
 
     /** A flat surface for a control that is not a row, where [row] may paint no fill at all. */
     val surface: Color = Color(surfaceArgb)
 
     val onSurface: Color = Color(Legibility.ink(surfaceArgb))
+
+    /** The disc behind a heading's glyph is a small pill, and the glyph on it wears the theme's
+     *  colour. */
+    val badge: Color = surface
+    val onBadge: Color = triad?.let { Color(Legibility.on(it.primary, surfaceArgb, Legibility.GLYPH)) }
+            ?: onSurface
 
     /** The flat colour of the button the screen is about, and the ink on it. */
     private val primaryArgb: Int = flatFill(markedRow)
@@ -136,6 +139,9 @@ data class WindowTheme(
 
     fun inkOn(skin: QueueRowSkin): Color = Color(WindowColors.rowInk(skin, ground))
 
+    /** Text over a cover that fills its row, which is darkened for it whatever the ground is. */
+    val inkOnCover: Color get() = Color(Legibility.WHITE)
+
     /** Where a row's cover starts and how its text is inset, at the height these windows use. */
     val coverStart: Dp get() = look.layout.coverStartDp.dp
     val textInset: Dp get() = look.layout.textInsetDp.dp
@@ -145,17 +151,23 @@ data class WindowTheme(
     internal fun groundMeasured(band: BackdropBand) = onGround(band)
 
     private fun skin(triad: PanelTriad, active: Boolean) = QueueRowSkins.resolve(
-            look.rowToken, active, triad.primary, triad.secondary, triad.tertiary)
+            look.rowToken, active, triad.primary, triad.secondary, triad.tertiary, ground)
 
     /** [skin]'s fill when it is one opaque colour that nothing is drawn over. */
     private fun flatFill(skin: QueueRowSkin): Int? = (skin.fill as? QueueRowFill.Solid)?.color
-            ?.takeIf { skin.panel == null && (it ushr 24) == 0xFF }
+            ?.takeIf { skin.panel == null && (it ushr 24) >= NEARLY_OPAQUE }
+            ?.let { it or OPAQUE }
 
     private fun label(color: Int?): Color = if (color == null) ink else Color(
             Legibility.over(color, ground, Legibility.TEXT))
 
     private companion object {
-        /** Rows before the theme's colours are known: the default style's grey, which has none. */
+        const val OPAQUE = 0xFF000000.toInt()
+
+        /** From here on a fill counts as a colour of its own and not as a tint of the ground. */
+        const val NEARLY_OPAQUE = 0xC0
+
+        /** Rows before the theme's colours are known: a grey, which promises none. */
         val NEUTRAL_ROW = QueueRowSkin(
                 fill = QueueRowFill.Solid(WatchTheme.SURFACE_DARK), onColor = WatchTheme.COLOR_WHITE)
 
@@ -339,7 +351,7 @@ fun WindowSurface(
 @Composable
 fun WindowGround(theme: WindowTheme) {
     Box(Modifier.fillMaxSize().background(Color.Black)) {
-        theme.screen?.let { PanelBackdropLayer(it, onGround = theme::groundMeasured) }
+        theme.screen?.let { PanelBackdropLayer(it, onGround = { theme.groundMeasured(it.reading) }) }
     }
 }
 

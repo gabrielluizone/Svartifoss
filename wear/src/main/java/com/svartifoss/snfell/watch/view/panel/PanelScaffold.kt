@@ -24,10 +24,13 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.TransformOrigin
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
@@ -37,6 +40,7 @@ import com.svartifoss.snfell.R
 import com.svartifoss.snfell.common.PanelPlace
 import com.svartifoss.snfell.common.panel.PanelColors
 import com.svartifoss.snfell.common.panel.PanelSkin
+import kotlin.math.roundToInt
 
 /**
  * The shell every dedicated panel screen (volume, progress) is built in: the player's own backdrop
@@ -133,9 +137,22 @@ fun PanelReadoutText(
                 PanelReadout.apply(
                         view, style, content, accentColor, secondaryColor, themeAccentColor,
                         screenFace, view.resources.displayMetrics.density, typeface)
-                PanelReadout.applyGround(view, ground)
+                PanelReadout.applyGround(view, style, ground)
                 afterStyle(view)
             })
+}
+
+/** Draws a readout smaller where it is wider than [room], and leaves every other as it is. */
+fun Modifier.fitInto(room: Dp): Modifier = layout { measurable, _ ->
+    val placeable = measurable.measure(Constraints())
+    val scale = (room.toPx() / placeable.width.coerceAtLeast(1)).coerceAtMost(1f)
+    layout((placeable.width * scale).roundToInt(), (placeable.height * scale).roundToInt()) {
+        placeable.placeWithLayer(0, 0) {
+            scaleX = scale
+            scaleY = scale
+            transformOrigin = TransformOrigin(0f, 0f)
+        }
+    }
 }
 
 /**

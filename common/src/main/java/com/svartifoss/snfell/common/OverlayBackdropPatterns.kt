@@ -285,8 +285,7 @@ object OverlayBackdropPatterns {
      * Here rather than in either renderer because the control points *are* the treatment: a wave
      * re-typed into the watch's Drawable and the phone's Canvas is two chances to get a cubic
      * slightly wrong, and the difference would show as the preview lying about the wrist rather
-     * than as anything throwing. The player's Compose face still draws its own, since Compose
-     * cannot share a `Path` builder with these two - but the numbers below are its numbers.
+     * than as anything throwing. The player's own Tidal takes its waves from [tidalWave] too.
      */
     fun drawTidalWaves(
             canvas: Canvas,
@@ -300,20 +299,26 @@ object OverlayBackdropPatterns {
         val span = minOf(bounds.width(), bounds.height())
         val stroke = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.STROKE }
         floatArrayOf(.34f, .55f, .76f).forEachIndexed { index, y ->
-            val path = Path().apply {
-                moveTo(bounds.left, bounds.top + bounds.height() * y)
-                cubicTo(
-                        bounds.left + bounds.width() * .24f,
-                        bounds.top + bounds.height() * (y - .11f + index * .02f),
-                        bounds.left + bounds.width() * .70f,
-                        bounds.top + bounds.height() * (y + .10f),
-                        bounds.right,
-                        bounds.top + bounds.height() * (y - .03f))
-            }
             stroke.color = waveColors[index]
             stroke.strokeWidth = span * (.11f - index * .03f)
-            canvas.drawPath(path, stroke)
+            canvas.drawPath(tidalWave(bounds, y, index), stroke)
         }
+    }
+
+    /**
+     * One wave of Tidal across [bounds], [y] of the way down. It goes on along its own slope past
+     * both sides: a stroke that stops at the side of a square ends with its cut corner in view.
+     */
+    fun tidalWave(bounds: RectF, y: Float, index: Int): Path = Path().apply {
+        fun x(at: Float) = bounds.left + bounds.width() * at
+        fun down(at: Float) = bounds.top + bounds.height() * at
+        val dip = y - .11f + index * .02f
+        val crest = y + .10f
+        val end = y - .03f
+        moveTo(x(-.24f * PAST_THE_SIDE), down(y + (y - dip) * PAST_THE_SIDE))
+        lineTo(x(0f), down(y))
+        cubicTo(x(.24f), down(dip), x(.70f), down(crest), x(1f), down(end))
+        lineTo(x(1f + .30f * PAST_THE_SIDE), down(end + (end - crest) * PAST_THE_SIDE))
     }
 
     /** Nocturne's four points of light. Same reasoning as [drawTidalWaves]. */
@@ -447,4 +452,7 @@ object OverlayBackdropPatterns {
     private const val CONTOUR_AMPLITUDE_PRIMARY = 0.05f
     private const val CONTOUR_AMPLITUDE_SECONDARY = 0.025f
     private const val FACET_GRID_SIZE = 7
+
+    /** How far a wave of Tidal goes on beyond the side, in lengths of its last bend. */
+    private const val PAST_THE_SIDE = .5f
 }

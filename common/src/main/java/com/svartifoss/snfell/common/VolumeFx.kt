@@ -175,6 +175,19 @@ object VolumeFx {
         }
     }
 
+    /** The soft strip under a meter that lies across light and dark - see [MeterInk.bed]. */
+    fun bed(canvas: Canvas, track: MeterTrack, widthPx: Float, color: Int, paint: Paint, path: Path) {
+        paint.style = Paint.Style.STROKE
+        paint.strokeCap = Paint.Cap.ROUND
+        paint.strokeJoin = Paint.Join.ROUND
+        paint.pathEffect = null
+        paint.shader = null
+        paint.strokeWidth = widthPx
+        paint.color = color
+        buildPath(path, track, 0f, 1f)
+        canvas.drawPath(path, paint)
+    }
+
     private fun alphaOf(color: Int): Int = (color ushr 24) and 0xFF
 
     /** The column's silhouette and the lower edges of its cap, as one hairline. */

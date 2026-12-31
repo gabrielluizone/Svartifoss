@@ -60,12 +60,14 @@ import com.svartifoss.snfell.watch.view.CircularProgressSeekBar
 import com.svartifoss.snfell.watch.view.OverlayProgressMeter
 import com.svartifoss.snfell.watch.view.ProgressRingLayout
 import com.svartifoss.snfell.watch.view.RingStyle
+import com.svartifoss.snfell.watch.view.panel.LocalGroundPicture
 import com.svartifoss.snfell.watch.view.panel.PanelAppearance
 import com.svartifoss.snfell.watch.view.panel.PanelBackdrop
 import com.svartifoss.snfell.watch.view.panel.PanelCenterPlayPauseTarget
 import com.svartifoss.snfell.watch.view.panel.PanelControl
 import com.svartifoss.snfell.watch.view.panel.PanelReadout
 import com.svartifoss.snfell.watch.view.panel.PanelReadoutText
+import com.svartifoss.snfell.watch.view.panel.fitInto
 import com.svartifoss.snfell.watch.view.panel.PanelScaffold
 import com.svartifoss.snfell.watch.view.panel.onGround
 import com.svartifoss.snfell.watch.view.panel.skinButton
@@ -138,10 +140,12 @@ fun ProgressScreen(
         val controls = SeekPanelPlaces.controls(appearance.seekLayout, diameter, plated = skin != null)
         val plateWidth = with(LocalDensity.current) { (screenWidth * PLATE_WIDTH_FRACTION).roundToPx() }
 
+        val ground = LocalGroundPicture.current
         AndroidView(
                 modifier = Modifier.fillMaxSize(),
                 factory = { CircularProgressSeekBar(it) },
                 update = { ring ->
+                    ring.ground = ground
                     ring.ringStyle = RingStyle.fromPref(appearance.progressStyle)
                     ring.panelStyle =
                             RingStyle.WAVE.takeIf { appearance.seekLayout == "edge_wave" }
@@ -188,6 +192,7 @@ fun ProgressScreen(
                         }
                     },
                     update = { meter ->
+                        meter.ground = ground
                         meter.progress = fraction
                         meter.accentColor = appearance.triad.primary
                         meter.secondaryColor = appearance.triad.secondary
@@ -221,6 +226,8 @@ fun ProgressScreen(
                         themeAccentColor = themeAccentColor,
                         screenFace = screenFace,
                         typeface = uiTypeface,
+                        modifier = Modifier.fitInto(
+                                SeekPanelPlaces.readoutRoom(appearance.seekLayout, diameter).dp),
                         afterStyle = { view ->
                             skin?.let {
                                 PanelReadout.applySkinPlate(view, it, skinColors, plateWidth)

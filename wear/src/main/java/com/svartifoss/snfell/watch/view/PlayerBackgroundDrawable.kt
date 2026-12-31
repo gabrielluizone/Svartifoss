@@ -19,6 +19,7 @@ import android.graphics.drawable.Drawable
 import androidx.core.graphics.ColorUtils
 import com.svartifoss.snfell.common.AccentFloorStyle
 import com.svartifoss.snfell.common.AlbumFillSlot
+import com.svartifoss.snfell.common.GlassEdge
 import com.svartifoss.snfell.common.OverlayBackdropPatterns
 import com.svartifoss.snfell.common.PaletteTransforms
 import com.svartifoss.snfell.common.PlayerBackgroundStyle
@@ -45,7 +46,9 @@ class PlayerBackgroundDrawable(
          *  the watch's. */
         private val density: Float,
         /** The cover shape chosen for a layout without a window of its own, see [CoverFrame]. */
-        private val frame: CoverShape? = null
+        private val frame: CoverShape? = null,
+        /** Whether the glass is round, for a wash that draws a line along its edge. */
+        private val round: Boolean = true
 ) : Drawable() {
     private val paint = Paint(Paint.ANTI_ALIAS_FLAG)
     private val stroke = Paint(Paint.ANTI_ALIAS_FLAG).apply {
@@ -516,17 +519,12 @@ class PlayerBackgroundDrawable(
                 paint.color = ColorUtils.setAlphaComponent(Color.BLACK, authoredAlpha(.20f))
                 canvas.drawRect(left, top, right, bottom, paint)
                 listOf(Triple(.34f, tunedPrimary, .11f), Triple(.55f, tunedSecondary, .08f),
-                        Triple(.76f, tunedTertiary, .06f)).forEachIndexed { index, (y, color, width) ->
-                    val wave = Path().apply {
-                        moveTo(left, top + height * y)
-                        cubicTo(left + width * .24f, top + height * (y - .11f + index * .02f),
-                                left + width * .70f, top + height * (y + .10f),
-                                right, top + height * (y - .03f))
-                    }
+                        Triple(.76f, tunedTertiary, .06f)).forEachIndexed { index, (y, color, thick) ->
                     stroke.color = color
-                    stroke.strokeWidth = minDimension * width
+                    stroke.strokeWidth = minDimension * thick
                     stroke.alpha = authoredAlpha(.78f)
-                    canvas.drawPath(wave, stroke)
+                    canvas.drawPath(OverlayBackdropPatterns.tidalWave(
+                            RectF(left, top, right, bottom), y, index), stroke)
                 }
                 stroke.alpha = 255
             }
@@ -543,8 +541,8 @@ class PlayerBackgroundDrawable(
                 stroke.style = Paint.Style.STROKE
                 stroke.strokeWidth = minDimension * .009f
                 stroke.alpha = fixedAlpha(.44f)
-                canvas.drawRect(left + minDimension * .065f, top + minDimension * .065f,
-                        right - minDimension * .065f, bottom - minDimension * .065f, stroke)
+                GlassEdge.draw(canvas, RectF(left, top, right, bottom),
+                        inset = minDimension * .065f, corner = 0f, round, stroke)
                 stroke.style = Paint.Style.FILL
                 stroke.alpha = 255
             }

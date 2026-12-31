@@ -79,7 +79,6 @@ import androidx.compose.ui.graphics.Shadow as ComposeShadow
 import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.core.graphics.drawable.toBitmap
-import androidx.core.content.ContextCompat
 import androidx.core.content.res.ResourcesCompat
 import androidx.core.graphics.ColorUtils
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
@@ -154,6 +153,10 @@ import com.svartifoss.snfell.common.TitleBand
 import com.svartifoss.snfell.common.SeekMarkerVisibility
 import com.svartifoss.snfell.common.SeekPanelPlaces
 import com.svartifoss.snfell.common.VolumePanelPlaces
+import com.svartifoss.snfell.common.GroundPicture
+import com.svartifoss.snfell.common.GroundVeil
+import com.svartifoss.snfell.common.RowSurface
+import com.svartifoss.snfell.common.WindowColors
 import com.svartifoss.snfell.common.ScreenSwipeDirection
 import com.svartifoss.snfell.common.ScreenSwipeResolver
 import com.svartifoss.snfell.common.FavoritesMode
@@ -237,6 +240,7 @@ import com.svartifoss.snfell.watch.view.glass.GlassScene
 import com.svartifoss.snfell.watch.view.panel.ActionRowsLook
 import com.svartifoss.snfell.watch.view.panel.AlbumPaletteCache
 import com.svartifoss.snfell.watch.view.panel.AlbumPaletteExtraction
+import com.svartifoss.snfell.watch.view.panel.GroundReader
 import com.svartifoss.snfell.watch.view.panel.PanelAppearanceResolver
 import com.svartifoss.snfell.watch.theme.watchUiTypeface
 import com.svartifoss.snfell.watch.view.panel.PanelReadout
@@ -5876,6 +5880,7 @@ class MainActivity : WearCompanionWatchActivity(),
             activeOverlayUsesBlur = applyOverlayBackdrop(kind)
             binding.overlayBlurImage.visibility =
                     if (activeOverlayUsesBlur) View.VISIBLE else View.GONE
+            settlePanelGround(kind)
             when (kind) {
                 OverlayKind.VOLUME -> {
                     applyVolumeOverlayStyle()
@@ -6013,6 +6018,20 @@ class MainActivity : WearCompanionWatchActivity(),
         binding.playerBackground.background = playerBackgroundDrawable(
                 playerBackgroundLayers(), resources.displayMetrics.density)
         updateGlass()
+        if (!overlayActive) binding.seekBar.ground = playerRingGround()
+    }
+
+    /**
+     * What the player's own ring lies on where all of that is light: a pale cover that nothing
+     * darkens, on which a ring in the cover's colours is pale too. Null anywhere else, and the ring
+     * is drawn as its style has it.
+     */
+    private fun playerRingGround(): GroundPicture? {
+        if (screenFace in BackgroundLayerStack.SELF_BACKDROP_FACES) return null
+        val small = composedBackdrop()
+        val pixels = IntArray(small.width * small.height)
+        small.getPixels(pixels, 0, small.width, 0, 0, small.width, small.height)
+        return GroundPicture(small.width, small.height, pixels).takeIf { it.ringInk != null }
     }
 
     private val glassBackdrop by lazy(LazyThreadSafetyMode.NONE) {
@@ -6097,7 +6116,8 @@ class MainActivity : WearCompanionWatchActivity(),
             tertiary = resolvedTertiaryAccent(),
             materialSurface = currentAccentColor.takeIf { it != 0 } ?: defaultSeekBarColor,
             materialSurfaceSoftened = colorTreatment == "desaturated",
-            density = density).also { it.heard = heard }
+            density = density,
+            round = resources.configuration.isScreenRound).also { it.heard = heard }
 
     /** Keep the bezel scrubber inert whenever another full-screen surface owns input. Merely
      * fading the ring to alpha=0 is insufficient because an invisible View remains hit-testable. */
@@ -7490,6 +7510,7 @@ class MainActivity : WearCompanionWatchActivity(),
                     overlayActive = false
                     WatchMotion.faceObscured = false
                     activeOverlayKind = null
+                    bringBackViewFace()
 
                     handler.removeMessages(MESSAGE_UPDATE_CLOCK)
                     updateClock()
@@ -7944,6 +7965,53 @@ class MainActivity : WearCompanionWatchActivity(),
         return backdrop.usesAlbumBlur
     }
 
+    /** What the open panel lies on, or null where it could not be read. */
+    private var panelGround: GroundPicture? = null
+
+    /** The part of it the panel's text and glyphs stand on. */
+    private val panelReadingBand: BackdropBand
+        get() = panelGround?.reading ?: WindowColors.BLACK_GROUND
+
+    /**
+     * Reads the ground of the panel that is opening, for its meter and its text, and lays a
+     * [GroundVeil] on one that no ink could be read all over.
+     *
+     * The panels used to count on a dark ground. With a clear or a light background over a pale
+     * cover there is none, and the crown's panel wrote white on it. This is what the volume and
+     * progress screens do with theirs, see [PanelBackdropView.settleGround]. The player's views are
+     * read rather than its face: a Compose face has faded out by the time the panel is up.
+     */
+    private fun settlePanelGround(kind: OverlayKind) {
+        val frame = binding.contentFrame
+        val width = frame.width
+        val height = frame.height
+        val backdrop = binding.overlayBackdrop
+        if (width > 0 && binding.overlayBlurImage.width != width) {
+            // Nothing in a hidden group is laid out, and this one has never been shown.
+            backdrop.measure(
+                    View.MeasureSpec.makeMeasureSpec(width, View.MeasureSpec.EXACTLY),
+                    View.MeasureSpec.makeMeasureSpec(height, View.MeasureSpec.EXACTLY))
+            backdrop.layout(0, 0, width, height)
+        }
+        val picture = GroundReader.read(width, height) { canvas ->
+            listOf(binding.albumArt, binding.albumArtSquareInset, binding.playerBackground)
+                    .filter { it.visibility == View.VISIBLE && it.alpha > 0f }
+                    .forEach { it.draw(canvas) }
+            if (activeOverlayUsesBlur) binding.overlayBlurImage.draw(canvas)
+            binding.overlayDim.background?.let {
+                it.setBounds(0, 0, width, height)
+                it.draw(canvas)
+            }
+        }
+        val veil = picture?.let { GroundVeil.of(it.reading) } ?: 0
+        binding.overlayDim.foreground = if (veil == 0) null else ColorDrawable(veil)
+        panelGround = picture?.under(veil)
+        binding.volumeBar.ground = panelGround
+        binding.seekOverlayMeter.ground = panelGround
+        // The edge ring is the player's own, which the seek panel borrows.
+        if (kind == OverlayKind.SEEK) binding.seekBar.ground = panelGround
+    }
+
     private fun rotaryAction(): RotaryAction = RotaryAction.resolve(
             Preferences.getString(preferences, MiscPreferences.WEAR_ROTARY_ACTION),
             Preferences.getBoolean(preferences, MiscPreferences.ROTARY_SEEK))
@@ -7966,7 +8034,10 @@ class MainActivity : WearCompanionWatchActivity(),
         val useBlur = if (continuingSameOverlay) {
             activeOverlayUsesBlur
         } else {
-            applyOverlayBackdrop(kind).also { activeOverlayUsesBlur = it }
+            applyOverlayBackdrop(kind).also {
+                activeOverlayUsesBlur = it
+                settlePanelGround(kind)
+            }
         }
         binding.overlayBlurImage.alpha = 1f
         binding.overlayBlurImage.visibility = if (useBlur) View.VISIBLE else View.GONE
@@ -7992,6 +8063,14 @@ class MainActivity : WearCompanionWatchActivity(),
             // classic album art beneath it for the backdrop's fade-in - read as the cover
             // flashing before the blur appeared. Crossfade it out over the same duration instead:
             // the opaque face keeps occluding the album art until the backdrop has faded fully in.
+            if (screenFace !in composeFaces) {
+                // What the View faces write goes with it: a clear background showed the title and
+                // the time through the panel's own.
+                viewFaceContent.forEach {
+                    it.animate().cancel()
+                    it.animate().alpha(0f).setDuration(OVERLAY_FADE_IN_MS).start()
+                }
+            }
             if (screenFace in composeFaces) {
                 binding.expressiveFace.animate().cancel()
                 binding.expressiveFace.animate()
@@ -8009,6 +8088,17 @@ class MainActivity : WearCompanionWatchActivity(),
         }
     }
 
+    /** The words and the glyphs of the faces made of Views, over their background. */
+    private val viewFaceContent by lazy {
+        listOf(binding.classicTextBlock, binding.idleStateGroup, binding.fourWayTouch)
+    }
+
+    private fun bringBackViewFace() = viewFaceContent.forEach {
+        it.animate().cancel()
+        // The always-on screen gives the text a brightness of its own.
+        if (it !== binding.classicTextBlock || !inAmbient) it.alpha = 1f
+    }
+
     private fun hideOverlay() {
         val quickPanelWasShowing = isQuickActionsPanelShowing()
         // The drag may end with the overlay, so clear the cancel glyph unconditionally rather than
@@ -8022,6 +8112,7 @@ class MainActivity : WearCompanionWatchActivity(),
         WatchMotion.faceObscured = false
         activeOverlayKind = null
         updateDeveloperOverlay()
+        bringBackViewFace()
         // Bring the Compose face and the persistent chrome back (hidden in showOverlay). Ambient
         // handles its own visibility, so only restore when interactive.
         if (!ambientObserver.isAmbient) {
@@ -8780,9 +8871,14 @@ class MainActivity : WearCompanionWatchActivity(),
     // Same stadium/capsule shape as glass_pill_background.xml (the inactive state) - this used
     // to be a plain oval, which made the active button look like a different shape from the
     // other two instead of just a different color.
-    /** Material Design 2 surface grey shared by the material quick-panel chrome. */
-    private val materialSurfaceColor = 0xFF2A2A2A.toInt()
-    private val LIGHT_PANEL_SURFACE = 0xFFECECEC.toInt()
+    /** What the rows and the slots at rest are made of, in the styles that have no colour of their
+     *  own for it: the theme's, one step off the panel's ground, as in every list of the app. */
+    private fun quickPanelSurface(): Int =
+            RowSurface.ofPanel(quickPanelStyle, resolvedQuickPanelAccent(), panelReadingBand)
+    private fun lightPanelSurface(): Int = RowSurface.light(resolvedQuickPanelAccent())
+
+    /** An outline or a film straight on the panel's ground, see [RowSurface.mark]. */
+    private fun onPanel(color: Int): Int = RowSurface.mark(color, panelReadingBand)
     private val LIGHT_PANEL_ON = 0xFF111111.toInt()
     private val MONO_PANEL_SURFACE = 0xFF262626.toInt()
     private val MONO_PANEL_ACTIVE = 0xFFE0E0E0.toInt()
@@ -8904,29 +9000,30 @@ class MainActivity : WearCompanionWatchActivity(),
             "glass_white" -> capsule(0xB3FFFFFF.toInt())
             "glass_tonal" -> capsule(ColorUtils.setAlphaComponent(
                     expressiveSurface(resolvedQuickPanelAccent()), 0xB3))
-            "minimal" -> capsule(Color.TRANSPARENT, hairline, 0x66FFFFFF)
-            "material" -> capsule(materialSurfaceColor)
+            "minimal" -> capsule(Color.TRANSPARENT, hairline, onPanel(0x66FFFFFF))
+            "material" -> capsule(quickPanelSurface())
             "tonal" -> capsule(expressiveSurface(resolvedQuickPanelAccent()))
-            "neon" -> capsule(Color.TRANSPARENT, (2f * resources.displayMetrics.density).toInt(), resolvedQuickPanelAccent())
-            "light" -> capsule(LIGHT_PANEL_SURFACE)
+            "neon" -> capsule(Color.TRANSPARENT, (2f * resources.displayMetrics.density).toInt(),
+                    onPanel(resolvedQuickPanelAccent()))
+            "light" -> capsule(lightPanelSurface())
             "gradient" -> gradientCapsule(tonalSurface(resolvedQuickPanelAccent(), 0.34f), tonalSurface(resolvedQuickPanelSecondaryAccent(), 0.16f))
             "mono" -> capsule(MONO_PANEL_SURFACE)
-            "outline" -> capsule(Color.TRANSPARENT, hairline, Color.WHITE)
+            "outline" -> capsule(Color.TRANSPARENT, hairline, onPanel(Color.WHITE))
             "outline_glass_white" -> capsule(0x80FFFFFF.toInt(), hairline, Color.WHITE)
             "prism" -> prismCapsule()
             "duotone" -> capsule(tonalSurface(resolvedQuickPanelSecondaryAccent()))
             "contrast" -> capsule(Color.BLACK, (2f * resources.displayMetrics.density).toInt(), Color.WHITE)
-            "terminal" -> capsule(Color.TRANSPARENT, hairline, TERMINAL_GREEN, radiusPx = 0f)
-            "frost" -> capsule(0x33FFFFFF)
+            "terminal" -> capsule(Color.TRANSPARENT, hairline, onPanel(TERMINAL_GREEN), radiusPx = 0f)
+            "frost" -> capsule(onPanel(0x33FFFFFF))
             // --- Reduced styles. These drop the container rather than restyling it, so the icon
             // itself becomes the control; the touch target is unchanged in every case.
             "ghost" -> capsule(Color.TRANSPARENT)
-            "mist" -> capsule(0x14FFFFFF)
-            "slab" -> capsule(SLAB_SURFACE, radiusPx = SLAB_CORNER_DP * d)
+            "mist" -> capsule(onPanel(0x14FFFFFF))
+            "slab" -> capsule(quickPanelSurface(), radiusPx = SLAB_CORNER_DP * d)
             "ink" -> underlineDrawable(
-                    liftedAccent(resolvedQuickPanelAccent()), (2f * d).roundToInt())
+                    onPanel(liftedAccent(resolvedQuickPanelAccent())), (2f * d).roundToInt())
             "dot" -> markerDrawable(
-                    liftedAccent(resolvedQuickPanelAccent()), (5f * d).roundToInt())
+                    onPanel(liftedAccent(resolvedQuickPanelAccent())), (5f * d).roundToInt())
             "soft" -> capsule(expressiveSurface(resolvedQuickPanelAccent()))
             "chrome" -> chromeCapsule()
             "holo" -> holoCapsule()
@@ -8938,14 +9035,12 @@ class MainActivity : WearCompanionWatchActivity(),
                     radiusPx = 6f * d)
             "sunset" -> sunsetCapsule()
             "outline_album" -> capsule(Color.TRANSPARENT, (2f * d).roundToInt(),
-                    liftedAccent(resolvedQuickPanelAccent()))
+                    onPanel(liftedAccent(resolvedQuickPanelAccent())))
             "glass_dark" -> capsule(0x9905090F.toInt(), hairline, 0x70FFFFFF)
-            else -> AppCompatResources.getDrawable(this, R.drawable.glass_pill_background)!!
+            else -> capsule(quickPanelSurface())
         }
     }
 
-    /** Neutral flat surface for the "slab" style - a single tone, no stroke, no gradient. */
-    private val SLAB_SURFACE = 0xFF1E1E20.toInt()
     private val SLAB_CORNER_DP = 10f
 
     /**
@@ -9079,30 +9174,32 @@ class MainActivity : WearCompanionWatchActivity(),
             "glass_tonal" -> capsule(
                     ColorUtils.setAlphaComponent(expressiveSurface(resolvedQuickPanelAccent()), 0xB3),
                     radiusPx = r)
-            "minimal" -> capsule(Color.TRANSPARENT, hairline, 0x66FFFFFF, radiusPx = r)
-            "material" -> capsule(materialSurfaceColor, radiusPx = r)
+            "minimal" -> capsule(Color.TRANSPARENT, hairline, onPanel(0x66FFFFFF), radiusPx = r)
+            "material" -> capsule(quickPanelSurface(), radiusPx = r)
             "tonal" -> capsule(expressiveSurface(resolvedQuickPanelAccent()), radiusPx = r)
-            "neon" -> capsule(Color.TRANSPARENT, (2f * d).toInt(), resolvedQuickPanelAccent(), radiusPx = r)
-            "light" -> capsule(LIGHT_PANEL_SURFACE, radiusPx = r)
+            "neon" -> capsule(Color.TRANSPARENT, (2f * d).toInt(),
+                    onPanel(resolvedQuickPanelAccent()), radiusPx = r)
+            "light" -> capsule(lightPanelSurface(), radiusPx = r)
             "gradient" -> gradientCapsule(tonalSurface(resolvedQuickPanelAccent(), 0.34f), tonalSurface(resolvedQuickPanelSecondaryAccent(), 0.16f), radiusPx = r)
             "mono" -> capsule(MONO_PANEL_SURFACE, radiusPx = r)
-            "outline" -> capsule(Color.TRANSPARENT, hairline, Color.WHITE, radiusPx = r)
+            "outline" -> capsule(Color.TRANSPARENT, hairline, onPanel(Color.WHITE), radiusPx = r)
             "outline_glass_white" -> capsule(0x80FFFFFF.toInt(), hairline, Color.WHITE, radiusPx = r)
             "duotone" -> capsule(tonalSurface(resolvedQuickPanelSecondaryAccent()), radiusPx = r)
             "contrast" -> capsule(Color.BLACK, (2f * d).toInt(), Color.WHITE, radiusPx = r)
             "prism" -> prismCapsule(radiusPx = r)
-            "terminal" -> capsule(Color.TRANSPARENT, hairline, TERMINAL_GREEN, radiusPx = 0f)
-            "frost" -> capsule(0x33FFFFFF, radiusPx = r)
+            "terminal" -> capsule(Color.TRANSPARENT, hairline, onPanel(TERMINAL_GREEN), radiusPx = 0f)
+            "frost" -> capsule(onPanel(0x33FFFFFF), radiusPx = r)
             // The reduced styles keep a faint surface on the full-width rows even where the round
             // slots have none: a row is a list item, and with zero chrome its tap area would be
             // completely invisible against the backdrop.
-            "ghost" -> capsule(0x0DFFFFFF, radiusPx = r)
-            "mist" -> capsule(0x14FFFFFF, radiusPx = r)
-            "slab" -> capsule(SLAB_SURFACE, radiusPx = r)
-            "ink" -> capsule(0x0DFFFFFF, hairline,
-                    ColorUtils.setAlphaComponent(liftedAccent(resolvedQuickPanelAccent()), 0xB3),
+            "ghost" -> capsule(onPanel(0x0DFFFFFF), radiusPx = r)
+            "mist" -> capsule(onPanel(0x14FFFFFF), radiusPx = r)
+            "slab" -> capsule(quickPanelSurface(), radiusPx = r)
+            "ink" -> capsule(onPanel(0x0DFFFFFF), hairline,
+                    ColorUtils.setAlphaComponent(
+                            onPanel(liftedAccent(resolvedQuickPanelAccent())), 0xB3),
                     radiusPx = r)
-            "dot" -> capsule(0x0DFFFFFF, radiusPx = r)
+            "dot" -> capsule(onPanel(0x0DFFFFFF), radiusPx = r)
             "soft" -> capsule(expressiveSurface(resolvedQuickPanelAccent()), radiusPx = r)
             "chrome" -> chromeCapsule(radiusPx = r)
             "holo" -> holoCapsule(radiusPx = r)
@@ -9115,9 +9212,9 @@ class MainActivity : WearCompanionWatchActivity(),
                     radiusPx = r)
             "sunset" -> sunsetCapsule(radiusPx = r)
             "outline_album" -> capsule(Color.TRANSPARENT, (2f * d).roundToInt(),
-                    liftedAccent(resolvedQuickPanelAccent()), radiusPx = r)
+                    onPanel(liftedAccent(resolvedQuickPanelAccent())), radiusPx = r)
             "glass_dark" -> capsule(0x9905090F.toInt(), hairline, 0x70FFFFFF, radiusPx = r)
-            else -> capsule(ContextCompat.getColor(this, R.color.glass_surface_fill), radiusPx = r)
+            else -> capsule(quickPanelSurface(), radiusPx = r)
         }
     }
 
@@ -9137,7 +9234,7 @@ class MainActivity : WearCompanionWatchActivity(),
         val d = resources.displayMetrics.density
         if (upNextPillStyle == "outline_album") {
             return capsule(Color.TRANSPARENT, (1.5f * d).roundToInt(),
-                    resolvedQuickPanelAccent(), radiusPx = r)
+                    onPanel(resolvedQuickPanelAccent()), radiusPx = r)
         }
         if (upNextPillStyle == "neon_outline") {
             return capsule(ColorUtils.setAlphaComponent(Color.BLACK, 0x66),
@@ -9217,8 +9314,12 @@ class MainActivity : WearCompanionWatchActivity(),
      *  on - the full-screen overlay backdrop, NOT the button capsules. Mirrors the drawables built
      *  in [applyOverlayBackdrop] (for gradients, the accent-toned stop, which is what sits behind
      *  the centered text). Used for contrast decisions so the metadata text auto-flips light/dark
-     *  with the backdrop instead of following the capsule chrome tint. */
-    private fun quickPanelBackdropColor(): Int = QuickPanelInk.backdropCentreTone(
+     *  with the backdrop instead of following the capsule chrome tint.
+     *
+     *  Once the panel is up this is what its ground really came out as: a clear background has no
+     *  tone of its own, and over a pale cover it was taken for black. */
+    private fun quickPanelBackdropColor(): Int = panelGround?.centre
+            ?.takeIf { activeOverlayKind == OverlayKind.QUICK_ACTIONS } ?: QuickPanelInk.backdropCentreTone(
             OverlayBackdropResolver.resolveSurface(
                     quickPanelBackdropStyle, overlayBackdropStyle, quickPanelStyle),
             resolvedQuickPanelAccent(),
@@ -9238,22 +9339,22 @@ class MainActivity : WearCompanionWatchActivity(),
             "glass_white" -> 0xB3FFFFFF.toInt()
             "glass_tonal" -> ColorUtils.setAlphaComponent(expressiveSurface(accent), 0xB3)
             "minimal", "neon", "outline", "terminal", "outline_album" -> Color.TRANSPARENT
-            "material" -> materialSurfaceColor
+            "material" -> quickPanelSurface()
             "tonal", "soft" -> expressiveSurface(accent)
-            "light" -> LIGHT_PANEL_SURFACE
+            "light" -> lightPanelSurface()
             "mono" -> MONO_PANEL_SURFACE
             "outline_glass_white" -> 0x80FFFFFF.toInt()
             "duotone" -> tonalSurface(resolvedQuickPanelSecondaryAccent())
             "contrast" -> Color.BLACK
-            "frost" -> 0x33FFFFFF
-            "ghost", "ink", "dot" -> 0x0DFFFFFF
-            "mist" -> 0x14FFFFFF
-            "slab" -> SLAB_SURFACE
+            "frost" -> onPanel(0x33FFFFFF)
+            "ghost", "ink", "dot" -> onPanel(0x0DFFFFFF)
+            "mist" -> onPanel(0x14FFFFFF)
+            "slab" -> quickPanelSurface()
             "bubble" -> expressiveSurface(resolvedQuickPanelSecondaryAccent())
             "rail" -> tonalSurface(accent, .18f)
             "glass_dark" -> 0x9905090F.toInt()
             "gradient", "prism", "chrome", "holo", "sunset" -> null
-            else -> ContextCompat.getColor(this, R.color.glass_surface_fill)
+            else -> quickPanelSurface()
         }
     }
 
@@ -9296,10 +9397,12 @@ class MainActivity : WearCompanionWatchActivity(),
     private fun activeQuickFillColor(): Int = PanelSkins.of(quickPanelStyle)
             ?.onFill(quickPanelSkinColors()) ?: when (quickPanelStyle) {
         "contrast" -> Color.WHITE
-        "terminal" -> TERMINAL_GREEN
+        "terminal" -> onPanel(TERMINAL_GREEN)
         "mono" -> MONO_PANEL_ACTIVE
         "soft", "bubble" -> expressiveSurface(resolvedQuickPanelAccent())
-        else -> resolvedQuickPanelAccent()
+        else -> quickPanelRowFill()?.let {
+            RowSurface.active(resolvedQuickPanelAccent(), it, panelReadingBand)
+        } ?: resolvedQuickPanelAccent()
     }
 
     private fun activeQuickButtonBackground(): android.graphics.drawable.Drawable =
@@ -9705,7 +9808,8 @@ class MainActivity : WearCompanionWatchActivity(),
         binding.textVolumePercent.visibility = View.VISIBLE
         applyVolumeOverlayStyle()
         applyVolumePanelLayout()
-        val volumeChromeTint = binding.volumeBar.barStyle.glyphInk
+        val volumeChromeTint = WindowColors.onGround(
+                binding.volumeBar.barStyle.glyphInk, panelReadingBand)
         binding.volumeIconTop.setColorFilter(volumeChromeTint)
         binding.volumeIconBottom.setColorFilter(volumeChromeTint)
         binding.volumeIconTop.visibility = View.VISIBLE
@@ -9738,6 +9842,9 @@ class MainActivity : WearCompanionWatchActivity(),
         // Clear of the time readout, which sits lower when the meter is along the top.
         val below = seekPanelLayout == "timeline_top" || seekPanelLayout == "segments_top"
         hint.translationY = (if (below) 62f else -62f) * resources.displayMetrics.density
+        val ink = Legibility.inkOver(panelReadingBand)
+        hint.setTextColor(ink)
+        hint.setShadowLayer(4f, 0f, 0f, Legibility.ink(ink))
         hint.visibility = View.VISIBLE
     }
 
@@ -9762,7 +9869,8 @@ class MainActivity : WearCompanionWatchActivity(),
         val icon = binding.seekCancelIcon
         icon.animate().cancel()
         if (armed) {
-            icon.setColorFilter(liftedAccent(resolvedProgressTertiaryAccent()))
+            icon.setColorFilter(WindowColors.onGround(
+                    liftedAccent(resolvedProgressTertiaryAccent()), panelReadingBand))
             icon.alpha = 0f
             icon.scaleX = SEEK_CANCEL_ENTER_SCALE
             icon.scaleY = SEEK_CANCEL_ENTER_SCALE
@@ -9887,6 +9995,7 @@ class MainActivity : WearCompanionWatchActivity(),
 
     /** Gives the ring back the look it has on the player, once the seek panel is gone. */
     private fun restoreEdgeRing() {
+        binding.seekBar.ground = playerRingGround()
         binding.seekBar.edgeStrokeScale = 1f
         binding.seekBar.panelStyle = null
         binding.seekBar.panelSkin = null
@@ -9931,15 +10040,18 @@ class MainActivity : WearCompanionWatchActivity(),
             style: String,
             content: String,
             accentColor: Int
-    ) = PanelReadout.apply(
-            text, style, content, accentColor,
-            secondaryColor = resolvedProgressSecondaryAccent(),
-            themeAccentColor = defaultSeekBarColor,
-            screenFace = screenFace,
-            density = resources.displayMetrics.density,
-            // This readout was the last piece of chrome still drawing in the platform default
-            // while everything around it followed the chosen font.
-            typeface = watchUiTypeface(this, preferences))
+    ) {
+        PanelReadout.apply(
+                text, style, content, accentColor,
+                secondaryColor = resolvedProgressSecondaryAccent(),
+                themeAccentColor = defaultSeekBarColor,
+                screenFace = screenFace,
+                density = resources.displayMetrics.density,
+                // This readout was the last piece of chrome still drawing in the platform default
+                // while everything around it followed the chosen font.
+                typeface = watchUiTypeface(this, preferences))
+        PanelReadout.applyGround(text, style, panelReadingBand)
+    }
 
     /** Light, saturated tint of the album accent - the "expressive" pill style's fill. Lightness
      *  is high enough that dark text stays legible regardless of the accent's own hue. */

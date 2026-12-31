@@ -235,8 +235,12 @@ object ZineSkin : PanelSkin("zine") {
         }
     }
 
+    override val meterOnPlate: Boolean get() = true
+
     override fun meter(pen: SkinPen, track: MeterTrack, level: Float, band: Float,
                        towardX: Float, towardY: Float, colors: PanelColors) {
+        // Ink needs its paper: on the dark panels it was black on black.
+        pen.strokePath(fill(colors), band * 1.15f, pen.trackLine(track, 0f, 1f, towardX, towardY))
         pen.dashed(faded(INK, .35f), pen.dp(1f), pen.dp(3f), pen.dp(2.5f), pen.trackLine(track, 0f, 1f, towardX, towardY))
         if (level > .005f) pen.strokePath(mix(INK, colors.accent, .25f), band * .45f,
                 pen.trackLine(track, 0f, level, towardX, towardY, amplitude = band * .1f, wavelength = pen.dp(9f)))

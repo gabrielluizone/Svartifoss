@@ -135,6 +135,15 @@ class PanelPlacesTest {
     }
 
     @Test
+    fun `the plain time has its full size between the skips`() = WATCHES.forEach { d ->
+        SEEK_LAYOUTS.forEach { layout ->
+            val room = SeekPanelPlaces.readoutRoom(layout, d)
+            assertTrue("$layout on $d has only $room", room >= 2f * TIME_HALF_WIDTH)
+            assertTrue("$layout on $d is wider than the glass", room <= d)
+        }
+    }
+
+    @Test
     fun `the dial is left alone`() = WATCHES.forEach { d ->
         val controls = SeekPanelPlaces.controls("dial", d)
         // Its arc and thumb, all the way round but for the gap at the bottom.

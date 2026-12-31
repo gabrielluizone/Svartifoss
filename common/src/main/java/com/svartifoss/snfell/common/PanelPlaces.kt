@@ -1,5 +1,6 @@
 package com.svartifoss.snfell.common
 
+import kotlin.math.abs
 import kotlin.math.hypot
 import kotlin.math.min
 
@@ -173,12 +174,32 @@ object SeekPanelPlaces {
     /** The watch the places are written for; any other scales them with its glass. */
     private const val REFERENCE_DP = 192f
 
+    /** Half of the largest skip as it is drawn, and what is kept free between it and the time. */
+    private const val SKIP_GLYPH_HALF_DP = 13f
+    private const val READOUT_GAP_DP = 3f
+
+    /** A skip this close to the time's own height stands beside it and not over or under it. */
+    private const val READOUT_REACH_DP = 26f
+
     /** How far the time gives way to the meter, in dp from the middle. */
     fun readoutY(layout: String): Float = when (layout) {
         "timeline", "segments", "timeline_bottom", "segments_bottom", "wave_timeline" -> -18f
         "timeline_top", "segments_top" -> 20f
         "dial" -> -42f
         else -> 0f
+    }
+
+    /**
+     * How wide the time may be between the skips beside it on a glass [diameter] wide. The large
+     * styles and the ones on a plate are wider than that, and are drawn smaller here than in the
+     * player's panel, which has no buttons at its sides.
+     */
+    fun readoutRoom(layout: String, diameter: Float): Float {
+        val controls = controls(layout, diameter)
+        val beside = (controls.back.all + controls.forward.all)
+                .filter { abs(it.y - readoutY(layout)) < READOUT_REACH_DP }
+        return beside.minOfOrNull { 2f * (abs(it.x) - SKIP_GLYPH_HALF_DP - READOUT_GAP_DP) }
+                ?: diameter
     }
 
     /** The weight of the edge ring while it is the panel's meter. */

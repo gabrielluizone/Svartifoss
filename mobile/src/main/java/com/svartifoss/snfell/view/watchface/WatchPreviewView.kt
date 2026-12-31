@@ -18,6 +18,7 @@ import android.content.SharedPreferences
 import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.Color
+import android.graphics.ColorMatrixColorFilter
 import android.graphics.DashPathEffect
 import android.graphics.LinearGradient
 import android.graphics.Matrix
@@ -78,6 +79,13 @@ import com.svartifoss.snfell.common.ProgressFx
 import com.svartifoss.snfell.common.ProgressScale
 import com.svartifoss.snfell.common.ProgressShape
 import com.svartifoss.snfell.common.OverlayBackdropPatterns
+import com.svartifoss.snfell.common.GlassEdge
+import com.svartifoss.snfell.common.GroundPicture
+import com.svartifoss.snfell.common.GroundVeil
+import com.svartifoss.snfell.common.MeterInk
+import com.svartifoss.snfell.common.ReadoutPlates
+import com.svartifoss.snfell.common.RowSurface
+import com.svartifoss.snfell.common.WindowColors
 import com.svartifoss.snfell.common.OverlayBackdropTextures
 import com.svartifoss.snfell.common.OverlayBackdropResolver
 import com.svartifoss.snfell.common.PaletteTransforms
@@ -237,6 +245,10 @@ class WatchPreviewView @JvmOverloads constructor(
         /** The quick-panel styles whose rows are gradients with a fixed white ink. */
         val QUICK_GRADIENT_STYLES = setOf("gradient", "prism", "chrome", "holo", "sunset")
 
+        /** The ones that are an outline or a film on the panel's ground, see [RowSurface.mark]. */
+        val QUICK_STYLES_ON_THE_GROUND = setOf("minimal", "neon", "outline", "outline_album",
+                "terminal", "frost", "ghost", "dot", "mist", "ink")
+
         /** Side of the picture [composedBackdrop] measures the text bands on, as on the watch. */
         const val COMPOSED_BACKDROP_PX = 48
 
@@ -281,13 +293,12 @@ class WatchPreviewView @JvmOverloads constructor(
         const val MODERATION_PREVIEW_CLOCK = "10:09"
 
         const val TERMINAL_GREEN = 0xFF33FF66.toInt()
-        const val MATERIAL_SURFACE = 0xFF2A2A2A.toInt()
-        const val LIGHT_SURFACE = 0xFFECECEC.toInt()
         const val LIGHT_ON = 0xFF111111.toInt()
+        /** The track of the Light volume style. */
+        const val LIGHT_TRACK = 0x88CCCCCC.toInt()
         const val MONO_SURFACE = 0xFF262626.toInt()
         const val MONO_ACTIVE = 0xFFE0E0E0.toInt()
-        /** Flat neutral surface + tight corner of the "slab" quick-panel style. */
-        const val SLAB_SURFACE = 0xFF1E1E20.toInt()
+        /** The tight corner of the "slab" quick-panel style. */
         const val SLAB_CORNER_DP = 10f
 
         /**
@@ -3553,7 +3564,7 @@ class WatchPreviewView @JvmOverloads constructor(
             custom: String,
             legacyDesaturated: Boolean,
             modifier: ColorModifier = ColorModifier.fromPreference(colorModifier)
-    ): Int = surfaceTriad(mode, custom, legacyDesaturated, modifier).primary
+    ): Int = lit(surfaceTriad(mode, custom, legacyDesaturated, modifier).primary)
 
     private fun volumeAccent(): Int =
             resolveTint(volumeColorMode, volumeCustomColor, legacyDesaturated = false)
@@ -3562,10 +3573,20 @@ class WatchPreviewView @JvmOverloads constructor(
             resolveTint(quickPanelColorMode, quickPanelCustomColor, legacyDesaturated = false)
 
     private fun resolveSecondaryTint(mode: String, custom: String, legacyDesaturated: Boolean): Int =
-            surfaceTriad(mode, custom, legacyDesaturated).secondary
+            lit(surfaceTriad(mode, custom, legacyDesaturated).secondary)
 
     private fun resolveTertiaryTint(mode: String, custom: String, legacyDesaturated: Boolean): Int =
-            surfaceTriad(mode, custom, legacyDesaturated).tertiary
+            lit(surfaceTriad(mode, custom, legacyDesaturated).tertiary)
+
+    /** The inks of the volume or progress meter being drawn over a panel's own ground, which every
+     *  colour of the meter goes through. Null anywhere else. */
+    private var meterInk: MeterInk? = null
+
+    private fun lit(color: Int): Int = meterInk?.lit(color) ?: color
+
+    private fun lit(vararg colors: Int): IntArray = IntArray(colors.size) { lit(colors[it]) }
+
+    private fun onLightTrack(color: Int): Int = meterInk?.lit(color, LIGHT_TRACK) ?: color
 
     private fun rawSecondaryAccent(): Int = when {
         usesSyntheticGalleryMedia() -> SAMPLE_ALBUM_SECONDARY
@@ -3739,15 +3760,22 @@ class WatchPreviewView @JvmOverloads constructor(
             artStyle, artFilter, focusedPreference, backgroundLayers, face, coverShapeValue,
             albumAccent(), albumSecondaryAccent(), albumTertiaryAccent(), w, h, deviceRound)
 
+    /** Fills [bitmap] with the player's backdrop. */
+    private fun composeBackdrop(bitmap: Bitmap) = drawSmall(bitmap) { canvas, geometry ->
+        drawPlayerBackdrop(canvas, geometry) { value -> value * geometry.dpScale }
+        drawBackgroundLayers(canvas, geometry)
+        drawCoverFrame(canvas, geometry, face)
+    }
+
     /**
-     * Fills [bitmap] with the backdrop, drawn by this view's own backdrop functions, so the picture
+     * Fills [bitmap] with a backdrop, drawn by this view's own backdrop functions, so the picture
      * measured is the picture shown.
      *
      * Those functions share this view's Paints, and a text colour can be asked for in the middle
      * of a face's drawing, between a Paint being set up and used; the Paints are therefore put back
      * exactly as they were.
      */
-    private fun composeBackdrop(bitmap: Bitmap) {
+    private fun drawSmall(bitmap: Bitmap, draw: (Canvas, PreviewGeometry) -> Unit) {
         val w = bitmap.width
         val h = bitmap.height
         bitmap.eraseColor(Color.BLACK)
@@ -3764,12 +3792,136 @@ class WatchPreviewView @JvmOverloads constructor(
         val paints = listOf(fillPaint, strokePaint, bitmapPaint, textPaint)
         val saved = paints.map { Paint(it) }
         try {
-            drawPlayerBackdrop(canvas, geometry) { value -> value * scale }
-            drawBackgroundLayers(canvas, geometry)
-            drawCoverFrame(canvas, geometry, face)
+            draw(canvas, geometry)
         } finally {
             paints.forEachIndexed { index, paint -> paint.set(saved[index]) }
         }
+    }
+
+    // --- What a panel lies on. The watch reads its panels' grounds in PanelBackdropView and
+    // MainActivity.settlePanelGround; this is the same reading of this view's own drawing. ---
+
+    /** The ground of [panel] with the veil on it, and that veil. */
+    private class PanelGround(val key: List<Any?>, val picture: GroundPicture, val veil: Int)
+
+    private var panelGroundRead: PanelGround? = null
+
+    private val turnedOver by lazy {
+        Paint().apply { colorFilter = ColorMatrixColorFilter(MeterInk.MIRROR) }
+    }
+
+    private fun panelGround(panel: PreviewSurface): PanelGround? {
+        if (deviceWidthDp <= 0f || deviceHeightDp <= 0f) return null
+        val w = GroundPicture.SIDE_PX
+        val h = composedHeight(w)
+        val key = composedKey(w, h) + listOf(
+                panel, overlayBackdropStyle, volumeStyle, volumeBackdropStyle, seekStyle,
+                progressStyle, progressBackdropStyle, quickPanelStyle, quickPanelBackdropStyle,
+                queueStyle, queueBackdropStyle, lyricsBackdropStyle, volumeAccent(),
+                resolveTint(progressMode, progressCustom, progressDesaturated),
+                quickPanelAccent(), queueAccent(), lyricsAccent())
+        panelGroundRead?.takeIf { it.key == key }?.let { return it }
+        val bitmap = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
+        drawSmall(bitmap) { canvas, geometry -> drawPanelBackdrop(canvas, geometry, panel) }
+        val pixels = IntArray(w * h)
+        bitmap.getPixels(pixels, 0, w, 0, 0, w, h)
+        bitmap.recycle()
+        val bare = GroundPicture(w, h, pixels)
+        val veil = GroundVeil.of(bare.reading)
+        return PanelGround(key, bare.under(veil), veil).also { panelGroundRead = it }
+    }
+
+    /** Where [panel] writes, or black where its ground cannot be read. */
+    private fun panelReading(panel: PreviewSurface): BackdropBand =
+            panelGround(panel)?.picture?.reading ?: WindowColors.BLACK_GROUND
+
+    /** The ground of [panel] as the watch shows it, with the veil that lets its text be read. */
+    private fun drawPanelGround(canvas: Canvas, geometry: PreviewGeometry, panel: PreviewSurface) {
+        drawPanelBackdrop(canvas, geometry, panel)
+        val veil = panelGround(panel)?.veil ?: 0
+        if (veil == 0) return
+        fillPaint.shader = null
+        fillPaint.style = Paint.Style.FILL
+        fillPaint.color = veil
+        canvas.drawRect(geometry.bounds, fillPaint)
+    }
+
+    /**
+     * Runs [draw], a meter along [tracks], in inks that are seen on the ground of [panel]. Mirrors
+     * the watch's MeterGround. Without tracks the meter is taken to lie in the middle.
+     */
+    private inline fun drawMeterOn(
+            canvas: Canvas,
+            geometry: PreviewGeometry,
+            panel: PreviewSurface,
+            tracks: List<MeterTrack>,
+            strokePx: Float,
+            skin: PanelSkin?,
+            draw: () -> Unit
+    ) {
+        val ground = panelGround(panel)?.picture
+        if (ground == null || skin?.meterOnPlate == true) {
+            draw()
+            return
+        }
+        val bounds = geometry.bounds
+        val ink = MeterInk.on(
+                ground.along(tracks, bounds.width(), bounds.height(), bounds.left, bounds.top),
+                ownColours = skin != null)
+        if (ink.bed != 0) {
+            tracks.forEach {
+                VolumeFx.bed(canvas, it, strokePx * (if (skin == null) 2.2f else 2.8f), ink.bed,
+                        strokePaint, previewMeterPath)
+            }
+        }
+        val layer = if (ink.mirrored) canvas.saveLayer(null, turnedOver) else -1
+        // As on the watch, a layout's own meter is only given other colours where it is turned over.
+        meterInk = ink.takeIf { skin == null || it.mirrored }
+        draw()
+        meterInk = null
+        if (layer >= 0) canvas.restoreToCount(layer)
+    }
+
+    /** The player's own ring, in inks that are seen where all of the cover round it is light.
+     *  Mirrors the watch's `playerRingGround`. */
+    private fun drawPlayerRing(canvas: Canvas, geometry: PreviewGeometry, dp: (Float) -> Float) {
+        val ink = playerRingInk()
+        val layer = if (ink == null) -1 else canvas.saveLayer(null, turnedOver)
+        meterInk = ink
+        drawEdgeSeekRing(canvas, geometry.cx, geometry.cy, geometry.radius, dp)
+        meterInk = null
+        if (layer >= 0) canvas.restoreToCount(layer)
+    }
+
+    private var ringInkRead: MeterInk? = null
+    private var ringInkKey: List<Any?>? = null
+
+    /** Read again only when the backdrop has been drawn again. */
+    private fun playerRingInk(): MeterInk? {
+        if (face in BackgroundLayerStack.SELF_BACKDROP_FACES) return null
+        val small = composedBackdrop() ?: return null
+        if (ringInkKey !== composedBackdropKey) {
+            ringInkKey = composedBackdropKey
+            val pixels = IntArray(small.width * small.height)
+            small.getPixels(pixels, 0, small.width, 0, 0, small.width, small.height)
+            ringInkRead = GroundPicture(small.width, small.height, pixels).ringInk
+        }
+        return ringInkRead
+    }
+
+    /** Runs [draw], a readout of [style], turned over where [ReadoutPlates] and the ground of
+     *  [panel] ask for it. */
+    private inline fun drawReadoutOn(
+            canvas: Canvas,
+            panel: PreviewSurface,
+            style: String,
+            draw: () -> Unit
+    ) {
+        val turned = ReadoutPlates.showsGround(style) &&
+                Legibility.inkOver(panelReading(panel)) == Legibility.BLACK
+        val layer = if (turned) canvas.saveLayer(null, turnedOver) else -1
+        draw()
+        if (layer >= 0) canvas.restoreToCount(layer)
     }
 
     private fun tonal(accent: Int, lightness: Float, minSat: Float, maxSat: Float): Int =
@@ -3983,10 +4135,10 @@ class WatchPreviewView @JvmOverloads constructor(
                 }
                 canvas.restore()
             }
-            PreviewElement.RING -> drawEdgeSeekRing(canvas, cx, cy, geometry.radius, dp)
+            PreviewElement.RING -> drawPlayerRing(canvas, geometry, dp)
             PreviewElement.QUEUE_ROW -> drawElementQueueRow(canvas, geometry, dp)
             PreviewElement.UP_NEXT_ROW -> {
-                drawPanelBackdrop(canvas, geometry, PreviewSurface.QUICK_PANEL)
+                drawPanelGround(canvas, geometry, PreviewSurface.QUICK_PANEL)
                 val size = upNextRowSizeDp()
                 drawQuickPanelUpNextRow(canvas, RectF(cx - dp(size.width) / 2f,
                         cy - dp(size.height) / 2f, cx + dp(size.width) / 2f,
@@ -4060,7 +4212,8 @@ class WatchPreviewView @JvmOverloads constructor(
     }
 
     private fun drawElementQueueRow(canvas: Canvas, geometry: PreviewGeometry, dp: (Float) -> Float) {
-        drawPanelBackdrop(canvas, geometry, PreviewSurface.QUEUE)
+        drawPanelGround(canvas, geometry, PreviewSurface.QUEUE)
+        val ground = panelReading(PreviewSurface.QUEUE)
         val (appearance, layout) = queueRowPlan()
         val unit = dp(1f) * QUEUE_PREVIEW_ROW_SCALE
         val width = dp(queueRowWidthDp())
@@ -4068,14 +4221,14 @@ class WatchPreviewView @JvmOverloads constructor(
         val rect = RectF(geometry.cx - width / 2f, geometry.cy - height / 2f,
                 geometry.cx + width / 2f, geometry.cy + height / 2f)
         val accent = queueAccent()
-        val route = if (appearance.style.route) QueueRowSkins.routeColors(accent) else null
+        val route = if (appearance.style.route) QueueRowSkins.routeColors(accent, ground) else null
         route?.let {
             drawPreviewRoute(canvas, listOf(rect.left + layout.stationCenterDp * unit to rect.centerY()),
                     playingIndex = 0, colors = it, unit = unit)
         }
         drawQueueRow(canvas, rect, appearance, layout,
                 QueueRowSkins.resolve(queueStyle, true, accent, queueSecondaryAccent(),
-                        queueTertiaryAccent()),
+                        queueTertiaryAccent(), ground),
                 unit, true, QueueShape.node(0), displayTitle(), displayArtist(), route, dp)
     }
 
@@ -4173,9 +4326,7 @@ class WatchPreviewView @JvmOverloads constructor(
                 drawCuratedPlayer(canvas, geometry, dp, demonstratedFace)
             else -> drawClassic(canvas, geometry, dp)
         }
-        if (edgeProgressVisible || ringPreviewForced()) {
-            drawEdgeSeekRing(canvas, geometry.cx, geometry.cy, geometry.radius, dp)
-        }
+        if (edgeProgressVisible || ringPreviewForced()) drawPlayerRing(canvas, geometry, dp)
         if (centerGuideVisible && focusedPreference == MiscPreferences.WEAR_CENTER_TOUCH_SIZE.key) {
             drawCenterTouchArea(canvas, geometry, dp)
         }
@@ -4747,14 +4898,7 @@ class WatchPreviewView @JvmOverloads constructor(
                         Triple(.55f, secondary, .08f),
                         Triple(.76f, tertiary, .06f)
                 ).forEachIndexed { index, (y, color, width) ->
-                    val wave = Path().apply {
-                        moveTo(bounds.left, bounds.top + bounds.height() * y)
-                        cubicTo(bounds.left + bounds.width() * .24f,
-                                bounds.top + bounds.height() * (y - .11f + index * .02f),
-                                bounds.left + bounds.width() * .70f,
-                                bounds.top + bounds.height() * (y + .10f),
-                                bounds.right, bounds.top + bounds.height() * (y - .03f))
-                    }
+                    val wave = OverlayBackdropPatterns.tidalWave(bounds, y, index)
                     strokePaint.color = color
                     strokePaint.strokeWidth = radius * width
                     strokePaint.alpha = authoredAlpha(.78f)
@@ -4776,8 +4920,8 @@ class WatchPreviewView @JvmOverloads constructor(
                 strokePaint.style = Paint.Style.STROKE
                 strokePaint.strokeWidth = radius * .018f
                 strokePaint.alpha = alpha(.44f)
-                canvas.drawRect(bounds.left + radius * .13f, bounds.top + radius * .13f,
-                        bounds.right - radius * .13f, bounds.bottom - radius * .13f, strokePaint)
+                GlassEdge.draw(canvas, bounds, inset = radius * .13f, corner = 0f,
+                        geometry.round, strokePaint)
                 strokePaint.style = Paint.Style.FILL
                 strokePaint.alpha = 255
             }
@@ -7277,7 +7421,7 @@ class WatchPreviewView @JvmOverloads constructor(
             OverlayBackdrop.CONCRETE, OverlayBackdrop.PAVEMENT, OverlayBackdrop.LED_WALL, OverlayBackdrop.SPEAKER_CLOTH,
             OverlayBackdrop.PIPES -> {
                 OverlayBackdropTextures.draw(backdrop, canvas, geometry.bounds, geometry.dpScale,
-                        accent, secondary, tertiary)
+                        accent, secondary, tertiary, geometry.round)
                 fillPaint.shader = null
                 fillPaint.color = Color.TRANSPARENT
             }
@@ -7545,12 +7689,7 @@ class WatchPreviewView @JvmOverloads constructor(
             strokePaint.style = Paint.Style.STROKE
             strokePaint.strokeWidth = stroke
             strokePaint.color = ColorUtils.setAlphaComponent(Color.WHITE, 0x70)
-            canvas.drawRect(
-                    geometry.bounds.left + inset,
-                    geometry.bounds.top + inset,
-                    geometry.bounds.right - inset,
-                    geometry.bounds.bottom - inset,
-                    strokePaint)
+            GlassEdge.draw(canvas, geometry.bounds, inset, corner = 0f, geometry.round, strokePaint)
         }
 
         if (backdrop == OverlayBackdrop.MONOLITH) {
@@ -7800,9 +7939,13 @@ class WatchPreviewView @JvmOverloads constructor(
     ) {
         // Runtime volume always keeps the album blur below its style tint; force the same
         // composition here so the phone preview is faithful.
-        drawPanelBackdrop(canvas, geometry, PreviewSurface.VOLUME)
-        drawVolumeArc(canvas, geometry, dp)
-        val chromeColor = if (volumeStyle == "terminal") TERMINAL_GREEN else Color.WHITE
+        drawPanelGround(canvas, geometry, PreviewSurface.VOLUME)
+        drawMeterOn(canvas, geometry, PreviewSurface.VOLUME, volumeMeterTracks(geometry, dp),
+                volumeBaseStroke(dp), PanelSkins.of(volumeStyle).takeIf { volumeLayout != "basalt" }) {
+            drawVolumeArc(canvas, geometry, dp)
+        }
+        val plainColor = if (volumeStyle == "terminal") TERMINAL_GREEN else Color.WHITE
+        val chromeColor = WindowColors.onGround(plainColor, panelReading(PreviewSurface.VOLUME))
         // The glyphs and the percentage stand where the watch keeps them.
         val centeredMeter = face in TransportRow.faces
         val width = geometry.bounds.width() / dp(1f)
@@ -7836,15 +7979,18 @@ class WatchPreviewView @JvmOverloads constructor(
             textPaint.color = readoutSkin.ink(colors)
             canvas.drawText("65%", geometry.cx, geometry.cy + dp(9f), textPaint)
         } else {
-            drawOverlayReadout(
-                    canvas,
-                    "65%",
-                    if (seekStyle == "split") "plain" else seekStyle,
-                    geometry,
-                    dp,
-                    plainColor = chromeColor,
-                    accent = volumeAccent()
-            )
+            val readoutStyle = if (seekStyle == "split") "plain" else seekStyle
+            drawReadoutOn(canvas, PreviewSurface.VOLUME, readoutStyle) {
+                drawOverlayReadout(
+                        canvas,
+                        "65%",
+                        readoutStyle,
+                        geometry,
+                        dp,
+                        plainColor = plainColor,
+                        accent = volumeAccent()
+                )
+            }
         }
         if (readoutShiftY != 0f || readoutShiftX != 0f) canvas.restore()
     }
@@ -7855,16 +8001,50 @@ class WatchPreviewView @JvmOverloads constructor(
             dp: (Float) -> Float
     ) {
         val progressAccent = resolveTint(progressMode, progressCustom, progressDesaturated)
-        drawPanelBackdrop(canvas, geometry, PreviewSurface.SEEK)
+        drawPanelGround(canvas, geometry, PreviewSurface.SEEK)
+        // A layout's seek style draws its own meter and plate, as on the watch.
+        val skin = PanelSkins.of(seekStyle)
+        val skinColors = seekSkinColors()
+        val onEdge = seekLayout in SeekPanelPlaces.EDGE_LAYOUTS
+        val metrics = edgeSeekRingMetrics(
+                geometry.radius, dp, SeekPanelPlaces.edgeStroke(seekLayout))
+        val ring = MeterTrack.Arc(geometry.cx, geometry.cy, metrics.radius - metrics.stroke / 2f,
+                metrics.startDegrees, metrics.sweepDegrees)
+        drawMeterOn(canvas, geometry, PreviewSurface.SEEK,
+                if (onEdge) listOf(ring) else emptyList(), metrics.stroke,
+                skin.takeIf { seekLayout != "wave_timeline" }) {
+            drawSeekMeter(canvas, geometry, dp)
+        }
+        val readoutShift = dp(SeekPanelPlaces.readoutY(seekLayout))
+        if (readoutShift != 0f) {
+            canvas.save()
+            canvas.translate(0f, readoutShift)
+        }
+        if (skin != null) {
+            drawSkinReadout(canvas, "1:07", skin, skinColors, geometry, dp)
+        } else {
+            drawReadoutOn(canvas, PreviewSurface.SEEK, seekStyle) {
+                drawOverlayReadout(
+                        canvas, "1:07", seekStyle, geometry, dp, total = "3:12",
+                        accent = progressAccent)
+            }
+        }
+        if (readoutShift != 0f) canvas.restore()
+    }
+
+    private fun seekSkinColors() = PanelColors(
+            resolveTint(progressMode, progressCustom, progressDesaturated),
+            resolveSecondaryTint(progressMode, progressCustom, progressDesaturated),
+            resolveTertiaryTint(progressMode, progressCustom, progressDesaturated))
+
+    private fun drawSeekMeter(canvas: Canvas, geometry: PreviewGeometry, dp: (Float) -> Float) {
         // Mirrors applySeekPanelLayout on the watch: the edge family keeps the bezel ring and only
         // scales its stroke, while the remaining layouts author their own meter geometry.
         val edgeRing = seekLayout in SeekPanelPlaces.EDGE_LAYOUTS
         val strokeScale = SeekPanelPlaces.edgeStroke(seekLayout)
         // A layout's seek style draws its own meter and plate, as on the watch.
         val skin = PanelSkins.of(seekStyle)
-        val skinColors = PanelColors(progressAccent,
-                resolveSecondaryTint(progressMode, progressCustom, progressDesaturated),
-                resolveTertiaryTint(progressMode, progressCustom, progressDesaturated))
+        val skinColors = seekSkinColors()
         if (skin != null && SeekSkinMeter.drawsRing(seekLayout)) {
             val metrics = edgeSeekRingMetrics(geometry.radius, dp, strokeScale)
             SeekSkinMeter.ring(SkinPen(dp(1f)).on(canvas), skin, geometry.cx, geometry.cy,
@@ -7911,19 +8091,6 @@ class WatchPreviewView @JvmOverloads constructor(
                 else -> drawPreviewSeekTimeline(canvas, geometry, dp, segmented = false)
             }
         }
-        val readoutShift = dp(SeekPanelPlaces.readoutY(seekLayout))
-        if (readoutShift != 0f) {
-            canvas.save()
-            canvas.translate(0f, readoutShift)
-        }
-        if (skin != null) {
-            drawSkinReadout(canvas, "1:07", skin, skinColors, geometry, dp)
-        } else {
-            drawOverlayReadout(
-                    canvas, "1:07", seekStyle, geometry, dp, total = "3:12",
-                    accent = progressAccent)
-        }
-        if (readoutShift != 0f) canvas.restore()
     }
 
     /** The scrub time on a layout's own plate. */
@@ -8365,24 +8532,22 @@ class WatchPreviewView @JvmOverloads constructor(
         }
     }
 
-    private fun drawVolumeArc(
-            canvas: Canvas,
+    private fun volumeBaseStroke(dp: (Float) -> Float): Float =
+            dp(6f) * MeterShape.thicknessScale(volumeThickness)
+
+    /** Where the arcs of the chosen layout run. Empty for one that lies in the middle. */
+    private fun volumeMeterTracks(
             geometry: PreviewGeometry,
             dp: (Float) -> Float
-    ) {
-        if (volumeLayout in setOf("meter", "meter_top", "meter_bottom")) {
-            drawPreviewVolumeMeter(canvas, geometry, dp)
-            return
-        }
-        if (volumeLayout in setOf("vertical_left", "vertical_right", "pillar")) {
-            drawPreviewVerticalVolumeMeter(canvas, geometry, dp)
-            return
-        }
-        if (volumeLayout == "basalt") {
-            drawPreviewBasaltVolume(canvas, geometry, dp)
-            return
-        }
-        val baseStroke = dp(6f) * MeterShape.thicknessScale(volumeThickness)
+    ): List<MeterTrack> = when (volumeLayout) {
+        "meter", "meter_top", "meter_bottom", "vertical_left", "vertical_right", "pillar",
+        "basalt" -> emptyList()
+        else -> volumeArcTracks(layVolumeArc(geometry, dp))
+    }
+
+    /** The square of the chosen layout's arc, whose ends it leaves in [previewVolumeArcStart] and
+     *  [previewVolumeArcSweep]. */
+    private fun layVolumeArc(geometry: PreviewGeometry, dp: (Float) -> Float): RectF {
         // Reserves room for the heaviest stroke the setting allows, and never less than the
         // default - the same rule CircularVolumeBar uses, so thin does not shift the arc inwards.
         val maxStroke = dp(6f) * 1.7f * MeterShape.reservedScale(volumeThickness)
@@ -8423,12 +8588,33 @@ class WatchPreviewView @JvmOverloads constructor(
             "halo_bottom" -> dp(VolumePanelPlaces.haloShift(watchSize))
             else -> 0f
         }
-        val bounds = RectF(
+        return RectF(
                 geometry.cx - diameter / 2f,
                 geometry.cy + haloOffset - diameter / 2f,
                 geometry.cx + diameter / 2f,
                 geometry.cy + haloOffset + diameter / 2f
         )
+    }
+
+    private fun drawVolumeArc(
+            canvas: Canvas,
+            geometry: PreviewGeometry,
+            dp: (Float) -> Float
+    ) {
+        if (volumeLayout in setOf("meter", "meter_top", "meter_bottom")) {
+            drawPreviewVolumeMeter(canvas, geometry, dp)
+            return
+        }
+        if (volumeLayout in setOf("vertical_left", "vertical_right", "pillar")) {
+            drawPreviewVerticalVolumeMeter(canvas, geometry, dp)
+            return
+        }
+        if (volumeLayout == "basalt") {
+            drawPreviewBasaltVolume(canvas, geometry, dp)
+            return
+        }
+        val baseStroke = volumeBaseStroke(dp)
+        val bounds = layVolumeArc(geometry, dp)
         val accent = volumeAccent()
         val secondary = volumeSecondaryAccent()
         val tertiary = volumeTertiaryAccent()
@@ -8454,7 +8640,7 @@ class WatchPreviewView @JvmOverloads constructor(
             "neon" -> drawVolumeArcPass(canvas, bounds, baseStroke * 0.8f,
                     Paint.Cap.ROUND, ColorUtils.setAlphaComponent(accent, 0x40), accent)
             "light" -> drawVolumeArcPass(canvas, bounds, baseStroke,
-                    Paint.Cap.ROUND, 0x88CCCCCC.toInt(), accent)
+                    Paint.Cap.ROUND, LIGHT_TRACK, onLightTrack(accent))
             "gradient" -> drawVolumeArcPass(canvas, bounds, baseStroke * 1.2f,
                     Paint.Cap.ROUND, tonal(accent, 0.18f, 0.25f, 0.60f), 0,
                     LinearGradient(bounds.left, bounds.top, bounds.left, bounds.bottom,
@@ -8543,9 +8729,7 @@ class WatchPreviewView @JvmOverloads constructor(
                     0x30FFFFFF, Color.TRANSPARENT,
                     SweepGradient(
                             bounds.centerX(), bounds.centerY(),
-                            intArrayOf(
-                                    0xFF62666D.toInt(), Color.WHITE,
-                                    0xFF888D96.toInt(), Color.WHITE,
+                            lit(0xFF62666D.toInt(), Color.WHITE, 0xFF888D96.toInt(), Color.WHITE,
                                     0xFF62666D.toInt()),
                             null))
             "spectrum" -> drawVolumeArcPass(
@@ -8553,8 +8737,7 @@ class WatchPreviewView @JvmOverloads constructor(
                     0x24FFFFFF, Color.TRANSPARENT,
                     SweepGradient(
                             bounds.centerX(), bounds.centerY(),
-                            intArrayOf(
-                                    0xFFFF4D6D.toInt(), 0xFFFFC857.toInt(),
+                            lit(0xFFFF4D6D.toInt(), 0xFFFFC857.toInt(),
                                     0xFF49D17D.toInt(), 0xFF5BC0EB.toInt(),
                                     0xFF9B5DE5.toInt(), 0xFFFF4D6D.toInt()),
                             null))
@@ -8570,7 +8753,7 @@ class WatchPreviewView @JvmOverloads constructor(
                     canvas, bounds, baseStroke * 1.35f, Paint.Cap.ROUND,
                     0x24FFFFFF, Color.TRANSPARENT,
                     LinearGradient(bounds.left, bounds.bottom, bounds.right, bounds.top,
-                            intArrayOf(0xFFFF4F9A.toInt(), 0xFFFFC857.toInt(), 0xFF65D6FF.toInt()),
+                            lit(0xFFFF4F9A.toInt(), 0xFFFFC857.toInt(), 0xFF65D6FF.toInt()),
                             null, Shader.TileMode.CLAMP))
             "wave" -> volumeArcTracks(bounds).forEach { track ->
                 drawPreviewVolumeWave(canvas, track, baseStroke * 0.95f, dp, 0x35FFFFFF, accent)
@@ -8661,7 +8844,7 @@ class WatchPreviewView @JvmOverloads constructor(
     }
 
     private fun previewMeterTrackColor(): Int = when (volumeStyle) {
-        "light" -> 0x88CCCCCC.toInt()
+        "light" -> LIGHT_TRACK
         "terminal" -> ColorUtils.setAlphaComponent(TERMINAL_GREEN, 0x40)
         "duotone" -> tonal(volumeSecondaryAccent(), .30f, .25f, .60f)
         "tonal" -> tonal(volumeAccent(), .22f, .25f, .60f)
@@ -8675,6 +8858,7 @@ class WatchPreviewView @JvmOverloads constructor(
         "terminal" -> TERMINAL_GREEN
         "tonal" -> tonal(volumeAccent(), .72f, .25f, .60f)
         "ghost" -> 0xD9FFFFFF.toInt()
+        "light" -> onLightTrack(volumeAccent())
         else -> volumeAccent()
     }
 
@@ -8716,7 +8900,8 @@ class WatchPreviewView @JvmOverloads constructor(
             canvas.drawArc(bounds, previewVolumeArcStart, previewVolumeArcSweep, false, strokePaint)
         }
         strokePaint.shader = fillShader
-        strokePaint.color = fillColor
+        // A blend is drawn as clear as the paint's own colour.
+        strokePaint.color = if (fillShader != null) Color.BLACK else fillColor
         if (fillShader != null || Color.alpha(fillColor) > 0) {
             canvas.drawArc(
                     bounds, previewVolumeArcStart,
@@ -8865,10 +9050,11 @@ class WatchPreviewView @JvmOverloads constructor(
             "terminal" -> TERMINAL_GREEN
             "tonal" -> tonal(accent, .72f, .25f, .60f)
             "ghost" -> 0xD9FFFFFF.toInt()
+            "light" -> onLightTrack(accent)
             else -> accent
         }
         val trackColor = when (volumeStyle) {
-            "light" -> 0x88CCCCCC.toInt()
+            "light" -> LIGHT_TRACK
             "terminal" -> ColorUtils.setAlphaComponent(TERMINAL_GREEN, 0x40)
             "duotone" -> tonal(secondary, .30f, .25f, .60f)
             "tonal" -> tonal(accent, .22f, .25f, .60f)
@@ -9315,7 +9501,7 @@ class WatchPreviewView @JvmOverloads constructor(
             dp: (Float) -> Float
     ) {
         val accent = quickPanelAccent()
-        drawPanelBackdrop(canvas, geometry, PreviewSurface.QUICK_PANEL)
+        drawPanelGround(canvas, geometry, PreviewSurface.QUICK_PANEL)
         // A composed panel is drawn block by block; without one, everything below is the original.
         QuickPanelStack.parse(quickPanelBlocksRaw)?.let { blocks ->
             drawQuickPanelBlocks(canvas, geometry, dp, blocks)
@@ -9990,7 +10176,8 @@ class WatchPreviewView @JvmOverloads constructor(
                 PreviewSkin(fill = fill, onColor = contrastingColor(fill), cornerDp = corner)
             }
             "outline_album" -> PreviewSkin(onColor = Color.WHITE, cornerDp = corner,
-                    strokeColor = accent, strokeDp = 1.5f)
+                    strokeColor = RowSurface.mark(accent, panelReading(PreviewSurface.QUICK_PANEL)),
+                    strokeDp = 1.5f)
             "gradient_album" -> PreviewSkin(onColor = contrastingColor(accent), cornerDp = corner,
                     gradientTop = accent, gradientBottom = albumSecondaryAccent())
             "secondary" -> albumSecondaryAccent().let {
@@ -10041,7 +10228,8 @@ class WatchPreviewView @JvmOverloads constructor(
     }
 
     /** Mirrors the watch's `quickPanelBackdropColor`, through the same shared table. */
-    private fun quickPanelBackdropTone(): Int = QuickPanelInk.backdropCentreTone(
+    private fun quickPanelBackdropTone(): Int = panelGround(PreviewSurface.QUICK_PANEL)
+            ?.picture?.centre ?: QuickPanelInk.backdropCentreTone(
             OverlayBackdropResolver.resolveSurface(
                     quickPanelBackdropStyle, overlayBackdropStyle, quickPanelStyle),
             quickPanelAccent(),
@@ -10085,6 +10273,7 @@ class WatchPreviewView @JvmOverloads constructor(
             }
         }
         val bottomLeftCorner = if (style == "bubble") 6f else null
+        val ground = panelReading(PreviewSurface.QUICK_PANEL)
 
         if (active && !row) {
             when (style) {
@@ -10136,9 +10325,11 @@ class WatchPreviewView @JvmOverloads constructor(
         if (active && !row) {
             val fill = when (style) {
                 "contrast" -> Color.WHITE
-                "terminal" -> TERMINAL_GREEN
+                "terminal" -> RowSurface.mark(TERMINAL_GREEN, ground)
                 "mono" -> MONO_ACTIVE
-                else -> accent
+                in QUICK_GRADIENT_STYLES -> accent
+                else -> RowSurface.active(accent,
+                        quickSkin(style, active = false, row = true, accent = accent).fill, ground)
             }
             return PreviewSkin(
                     fill = fill,
@@ -10151,6 +10342,7 @@ class WatchPreviewView @JvmOverloads constructor(
         // the watch's quickPanelInactiveTint through the shared QuickPanelInk. The gradient styles
         // keep their fixed white, as on the watch; an active one returned above already chose its
         // ink for its own fill.
+        val surface = RowSurface.ofPanel(style, accent, ground)
         val designed = when (style) {
             "glass_white" -> PreviewSkin(
                     fill = 0xB3FFFFFF.toInt(), onColor = LIGHT_ON, cornerDp = corner)
@@ -10162,14 +10354,15 @@ class WatchPreviewView @JvmOverloads constructor(
             }
             "minimal" -> PreviewSkin(cornerDp = corner,
                     strokeColor = 0x66FFFFFF, strokeDp = 1.5f)
-            "material" -> PreviewSkin(fill = MATERIAL_SURFACE, cornerDp = corner)
+            "material" -> PreviewSkin(fill = surface, cornerDp = corner)
             "tonal" -> {
                 val fill = tonal(accent, .74f, .40f, .92f)
                 PreviewSkin(fill = fill, onColor = contrastingColor(fill), cornerDp = corner)
             }
             "neon" -> PreviewSkin(onColor = accent, cornerDp = corner,
                     strokeColor = accent, strokeDp = 2f)
-            "light" -> PreviewSkin(fill = LIGHT_SURFACE, onColor = LIGHT_ON, cornerDp = corner)
+            "light" -> PreviewSkin(
+                    fill = RowSurface.light(accent), onColor = LIGHT_ON, cornerDp = corner)
             "gradient" -> PreviewSkin(cornerDp = corner,
                     gradientTop = tonal(accent, 0.34f, 0.25f, 0.60f),
                     gradientBottom = tonal(secondary, 0.16f, 0.25f, 0.60f))
@@ -10201,7 +10394,7 @@ class WatchPreviewView @JvmOverloads constructor(
             "ghost", "dot" -> PreviewSkin(
                     fill = if (row) 0x0DFFFFFF else Color.TRANSPARENT, cornerDp = corner)
             "mist" -> PreviewSkin(fill = 0x14FFFFFF, cornerDp = corner)
-            "slab" -> PreviewSkin(fill = SLAB_SURFACE, cornerDp = corner)
+            "slab" -> PreviewSkin(fill = surface, cornerDp = corner)
             "soft" -> {
                 val fill = tonal(accent, .27f, .18f, .60f)
                 PreviewSkin(
@@ -10259,11 +10452,14 @@ class WatchPreviewView @JvmOverloads constructor(
             } else {
                 PreviewSkin(fill = Color.TRANSPARENT, cornerDp = corner)
             }
-            else -> PreviewSkin(fill = 0xB3161619.toInt(), cornerDp = corner)
+            else -> PreviewSkin(fill = surface, cornerDp = corner)
         }
         if (style in QUICK_GRADIENT_STYLES) return designed
-        return designed.copy(onColor = QuickPanelInk.legible(
-                designed.onColor, designed.fill, quickPanelBackdropTone()))
+        val placed = if (style !in QUICK_STYLES_ON_THE_GROUND) designed else designed.copy(
+                fill = RowSurface.mark(designed.fill, ground),
+                strokeColor = RowSurface.mark(designed.strokeColor, ground))
+        return placed.copy(onColor = QuickPanelInk.legible(
+                placed.onColor, placed.fill, quickPanelBackdropTone()))
     }
 
     private fun quickPanelRowCornerDp(style: String): Float = when (style) {
@@ -10316,11 +10512,13 @@ class WatchPreviewView @JvmOverloads constructor(
             dp: (Float) -> Float
     ) {
         val accent = lyricsAccent()
-        drawPanelBackdrop(canvas, geometry, PreviewSurface.LYRICS)
+        drawPanelGround(canvas, geometry, PreviewSurface.LYRICS)
+        val ground = panelReading(PreviewSurface.LYRICS)
         // Shared with the Verse face on the watch - see AccentFloorGlow.
         drawAccentFloor(canvas, geometry, AccentFloorStyle.STANDARD, accent, alphaScale = 1f)
 
-        drawSmallClock(canvas, geometry.cx, geometry.bounds.top + dp(22f), dp, sizeSp = 16f)
+        drawSmallClock(canvas, geometry.cx, geometry.bounds.top + dp(22f), dp, sizeSp = 16f,
+                ground = ground)
 
         val lines = listOf(
                 context.getString(R.string.preview_sample_lyric_previous),
@@ -10341,9 +10539,10 @@ class WatchPreviewView @JvmOverloads constructor(
             val current = index == 1
             textPaint.textSize = dp(sizes[index])
             textPaint.color = if (current) {
-                accent
+                WindowColors.onGround(accent, ground)
             } else {
-                ColorUtils.setAlphaComponent(Color.WHITE, (alphas[index] * 255).toInt())
+                ColorUtils.setAlphaComponent(
+                        Legibility.inkOver(ground), (alphas[index] * 255).toInt())
             }
             canvas.drawText(ellipsize(lines[index], maxWidth), geometry.cx, y, textPaint)
             y += dp(sizes[index] + LYRIC_LINE_SPACING_DP)
@@ -10410,20 +10609,23 @@ class WatchPreviewView @JvmOverloads constructor(
             geometry: PreviewGeometry,
             dp: (Float) -> Float
     ) {
-        drawPanelBackdrop(canvas, geometry, PreviewSurface.QUEUE)
-        drawSmallClock(canvas, geometry.cx, geometry.bounds.top + dp(20f), dp, sizeSp = 16f)
+        drawPanelGround(canvas, geometry, PreviewSurface.QUEUE)
+        val ground = panelReading(PreviewSurface.QUEUE)
+        val ink = Legibility.inkOver(ground)
+        drawSmallClock(canvas, geometry.cx, geometry.bounds.top + dp(20f), dp, sizeSp = 16f,
+                ground = ground)
 
         textPaint.style = Paint.Style.FILL
         textPaint.textAlign = Paint.Align.CENTER
         textPaint.typeface = watchUiTypeface(bold = true)
         textPaint.textSize = dp(QueueRowLayout.HEADER_TITLE_SP)
-        textPaint.color = Color.WHITE
+        textPaint.color = ink
         canvas.drawText(ellipsize(displayTitle(), geometry.radius * 1.45f),
                 geometry.cx, geometry.bounds.top + dp(38f), textPaint)
         textPaint.typeface = watchUiTypeface(bold = false)
         textPaint.textSize = dp(QueueRowLayout.HEADER_ARTIST_SP)
         textPaint.color = ColorUtils.setAlphaComponent(
-                Color.WHITE, (QueueRowLayout.HEADER_ARTIST_ALPHA * 255f).roundToInt())
+                ink, (QueueRowLayout.HEADER_ARTIST_ALPHA * 255f).roundToInt())
         canvas.drawText(ellipsize(displayArtist(), geometry.radius * 1.45f),
                 geometry.cx, geometry.bounds.top + dp(52f), textPaint)
 
@@ -10442,7 +10644,7 @@ class WatchPreviewView @JvmOverloads constructor(
         val accent = queueAccent()
         val secondary = queueSecondaryAccent()
         val tertiary = queueTertiaryAccent()
-        val route = if (appearance.style.route) QueueRowSkins.routeColors(accent) else null
+        val route = if (appearance.style.route) QueueRowSkins.routeColors(accent, ground) else null
         val rows = titles.indices.map { index ->
             val y = firstCenter + index * (rowHeight + spacing)
             RectF(geometry.cx - availableWidth / 2f, y - rowHeight / 2f,
@@ -10468,7 +10670,8 @@ class WatchPreviewView @JvmOverloads constructor(
             }
             drawQueueRow(
                     canvas, rect, appearance, layout,
-                    QueueRowSkins.resolve(queueStyle, active, accent, secondary, tertiary),
+                    QueueRowSkins.resolve(
+                            queueStyle, active, accent, secondary, tertiary, ground),
                     unit, active, QueueShape.node(offset), titles[index], subtitles[index],
                     route, dp)
             if (layer >= 0) canvas.restoreToCount(layer)
@@ -12496,7 +12699,8 @@ class WatchPreviewView @JvmOverloads constructor(
             else -> FixedInk.of(clockColorMode) ?: Color.WHITE
         }
         val alpha = (clockOpacity.coerceIn(10, 100) / 100f * 255f).toInt()
-        return ColorUtils.setAlphaComponent(base, alpha)
+        val chosen = ColorUtils.setAlphaComponent(base, alpha)
+        return sceneLine?.takeIf { it.part == SceneLine.Part.CLOCK }?.clockIn(chosen) ?: chosen
     }
 
     private fun drawSmallClock(
@@ -12505,13 +12709,18 @@ class WatchPreviewView @JvmOverloads constructor(
             y: Float,
             dp: (Float) -> Float,
             alpha: Float = 1f,
-            sizeSp: Float = CLASSIC_CLOCK_SP
+            sizeSp: Float = CLASSIC_CLOCK_SP,
+            /** What a panel with a ground of its own has behind the clock. */
+            ground: BackdropBand? = null
     ) {
         textPaint.style = Paint.Style.FILL
         textPaint.textAlign = Paint.Align.CENTER
         textPaint.typeface = clockTypeface(clockTypographySpec)
         textPaint.letterSpacing = clockTypographySpec.trackingEm
-        val resolved = resolveClockColor()
+        val resolved = resolveClockColor().let {
+            if (ground == null) it
+            else ColorUtils.setAlphaComponent(WindowColors.onGround(it, ground), Color.alpha(it))
+        }
         textPaint.color = ColorUtils.setAlphaComponent(
                 resolved,
                 (Color.alpha(resolved) * alpha).toInt().coerceIn(0, 255)

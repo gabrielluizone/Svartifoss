@@ -36,6 +36,9 @@ jobs:
             tasks: ":wear:testGithubDebugUnitTest :wear:testPlayDebugUnitTest"
           - name: Shared
             tasks: ":common:testDebugUnitTest"
+          # Draws the watch's windows over dark, pale and mixed covers and measures that they read.
+          - name: Watch windows
+            tasks: ":wear:testGithubDebugUnitTest -Pscreenshots --tests *WindowContrastScreenshotTest"
 
     steps:
       - name: Check out, with wearutils

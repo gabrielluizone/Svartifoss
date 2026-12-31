@@ -96,7 +96,7 @@ data class ShortcutDetailUi(
         /** The launch target the phone plays - a list entry id, or a menu entry's remote URI. */
         val entryId: String,
         val title: String,
-        /** Service and kind ("YouTube Music • Playlist"), as the phone described it. */
+        /** The app it opens in ("YT Music"), as the phone named it. */
         val subtitle: String?,
         /** Whether Shuffle is offered beside Play - a collection, on a phone that honours it. */
         val shuffleable: Boolean,
@@ -428,8 +428,8 @@ private fun DrawScope.drawGlow(image: ImageBitmap, alpha: Float) {
 }
 
 /**
- * The name in bold, and under it the service line ("YouTube Music • Playlist") that says what
- * kind of thing it is, in a tone of the cover's colour chosen against the backdrop behind it.
+ * The name in bold, and under it the line that says which app it opens in ("YT Music"), in a tone
+ * of the cover's colour chosen against the backdrop behind it.
  *
  * [minHeight] keeps the buttons where the page puts them whether or not the service line exists;
  * a name of two lines is taller than it and pushes them down. [onSubtitlePlaced] reports where

@@ -124,9 +124,11 @@ import com.svartifoss.snfell.watch.view.compose.SuperellipseShape
 import com.svartifoss.snfell.watch.view.compose.CurvedListScaling
 import com.svartifoss.snfell.watch.view.compose.moonShadow
 import com.svartifoss.snfell.watch.view.compose.trackMarquee
+import com.svartifoss.snfell.watch.view.panel.LocalGround
 import com.svartifoss.snfell.watch.view.panel.MeasuredBackdrop
 import com.svartifoss.snfell.watch.view.panel.ScreenBackdrop
 import com.svartifoss.snfell.watch.view.panel.groundInk
+import com.svartifoss.snfell.watch.view.panel.onGround
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.collectLatest
@@ -819,7 +821,8 @@ private fun QueueList(
     val listState = rememberScalingLazyListState()
     val metrics = remember(appearance, rowSize) { queueRowMetrics(appearance, rowSize) }
     val routeColors = if (appearance.style.route) {
-        remember(accentColor) { QueueRowSkins.routeColors(accentColor.toArgb()) }
+        val ground = LocalGround.current
+        remember(accentColor, ground) { QueueRowSkins.routeColors(accentColor.toArgb(), ground) }
     } else {
         null
     }
@@ -1027,7 +1030,7 @@ private fun QueueHeader(
             // the header rather than as a row.
             Text(
                     text = stringResource(R.string.queue_position, position.position, position.size),
-                    color = Color(WatchTheme.accentForText(accentColor.toArgb())),
+                    color = onGround(Color(WatchTheme.accentForText(accentColor.toArgb()))),
                     style = LocalWatchTrackTextStyles.current.artist,
                     fontSize = 11.sp,
                     textAlign = TextAlign.Center,
@@ -1066,17 +1069,18 @@ private fun QueueRow(
 ) {
     // The lightened accent / tonal surfaces keep black or accent text readable regardless of the
     // album's hue - see QueueRowSkins for how each style paints the row.
+    val ground = LocalGround.current
     val skin = remember(appearance.style, item.isPlaying, accentColor, secondaryAccentColor,
-            tertiaryAccentColor) {
+            tertiaryAccentColor, ground) {
         QueueRowSkins.resolve(
                 appearance.style.token,
                 item.isPlaying,
                 accentColor.toArgb(),
                 secondaryAccentColor.toArgb(),
-                tertiaryAccentColor.toArgb())
+                tertiaryAccentColor.toArgb(),
+                ground)
     }
     val background = remember(skin) { skin.fill.toBrush() }
-    val onRow = Color(skin.onColor)
     val panel = skin.panel
     val pen = rememberSkinPen(panel)
 
@@ -1094,6 +1098,8 @@ private fun QueueRow(
     // cover-style row whose entry has no artwork - which then renders as a plain Glass pill.
     val cover = rememberRowCover(item, lateCovers)
     val coverImage = rememberCoverImage(cover.picture.takeIf { style.isCover }, style)
+    // A row filled with its cover is written over the cover's own shade.
+    val onRow = if (coverImage != null) Color.White else Color(skin.onColor)
     val hasThumbnail = !style.isCover || style.coverKeepsThumbnail
     val showsThumbnail = cover.picture != null && hasThumbnail
     // The place of a cover on its way is kept, so that the text does not move when it arrives.
@@ -1547,9 +1553,10 @@ private fun LoadMoreRow(
     // Never the cover treatment: this row has no artwork of its own, and the cover styles fall back
     // to the Glass pill in exactly that case anyway.
     val token = if (style.isCover) QueueStyles.DEFAULT_TOKEN else appearance.style.token
-    val skin = remember(token, accentColor) {
+    val ground = LocalGround.current
+    val skin = remember(token, accentColor, ground) {
         val accent = accentColor.toArgb()
-        QueueRowSkins.resolve(token, isPlaying = false, accent, accent, accent)
+        QueueRowSkins.resolve(token, isPlaying = false, accent, accent, accent, ground)
     }
     Box(
             modifier = Modifier

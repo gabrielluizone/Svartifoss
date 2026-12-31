@@ -7,6 +7,7 @@ import com.svartifoss.snfell.common.ScreenQuadrant
 import com.svartifoss.snfell.common.TitleTextMode
 import com.svartifoss.snfell.common.TransportMorph
 import com.svartifoss.snfell.common.WatchTextSize
+import com.svartifoss.snfell.common.color.Legibility
 
 /**
  * One layout, drawn by the same code on the watch and in the phone's preview.
@@ -269,7 +270,16 @@ data class SceneLine(
             if (part != Part.TIME || text == null || family !in WITHOUT_MINUS) this
             else copy(text = text.replace('−', '-'))
 
+    /**
+     * The colour of the clock where the settings make it [chosen]. The white it starts with is lost
+     * on a scene that brings light paper, and there it takes the ink this line is written in.
+     */
+    fun clockIn(chosen: Int): Int =
+            if ((chosen or OPAQUE) != Legibility.WHITE || Legibility.prefersDarkInk(color or OPAQUE)) chosen
+            else (color and 0x00FFFFFF) or (chosen and OPAQUE)
+
     companion object {
+        private const val OPAQUE = 0xFF000000.toInt()
         private val WITHOUT_MINUS = setOf("acme", "press_start_2p", "russo_one", "silkscreen")
 
         /** How far capital letters rise above the baseline, with room for an accent. */
