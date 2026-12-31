@@ -102,7 +102,10 @@ class PanelPlacesTest {
 
     @Test
     fun `no two skips share a place`() = everySeekPanel { name, _, _, controls ->
-        val all = steps(controls)
+        // What a finger hits, which reaches past what is drawn.
+        val all = steps(controls).map { (place, radius) ->
+            place to maxOf(radius, SeekPanelPlaces.STEP_TARGET_DP / 2f)
+        }
         all.forEachIndexed { index, (a, radiusA) ->
             all.drop(index + 1).forEach { (b, radiusB) ->
                 assertTrue("$name: $a and $b",

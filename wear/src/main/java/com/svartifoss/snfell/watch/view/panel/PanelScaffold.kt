@@ -4,8 +4,11 @@ import android.graphics.Bitmap
 import android.graphics.Typeface
 import android.view.View
 import android.widget.TextView
+import androidx.compose.foundation.LocalIndication
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.indication
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.fillMaxSize
@@ -159,7 +162,7 @@ private val PANEL_CENTER_TAP_SIZE = 64.dp
  *
  * A bare glyph, as the panels that open over the player draw theirs: these screens put filled discs
  * in its place, which were the first thing to tell a screen from the panel it is meant to be. A
- * [skin] with buttons of its own keeps them, [size] wide.
+ * [skin] with buttons of its own keeps them.
  */
 @Composable
 internal fun BoxScope.PanelControl(
@@ -168,28 +171,40 @@ internal fun BoxScope.PanelControl(
         place: PanelPlace,
         /** The side of the glyph when it stands alone. */
         glyph: Dp,
-        /** The side of the button, and of what a finger may hit. */
+        /** The side of the button a skin draws. */
         size: Dp,
+        /** The side of what a finger may hit, which is more than either draws. */
+        target: Dp,
         colors: PanelColors,
         skin: PanelSkin?,
         ink: Int = android.graphics.Color.WHITE,
         onClick: () -> Unit
 ) {
-    val surface = if (skin == null) Modifier else Modifier.skinButton(skin, colors)
+    val presses = remember { MutableInteractionSource() }
     Box(
             modifier = Modifier
                     .align(Alignment.Center)
                     .offset(place.x.dp, place.y.dp)
-                    .size(size)
-                    .then(surface)
-                    .clip(CircleShape)
-                    .clickable(onClick = onClick),
+                    .size(target)
+                    .clickable(interactionSource = presses, indication = null, onClick = onClick),
             contentAlignment = Alignment.Center
     ) {
-        Icon(
-                painter = painterResource(icon),
-                contentDescription = description,
-                tint = Color(skin?.buttonInk(colors) ?: ink),
-                modifier = Modifier.size(if (skin == null) glyph else size * .55f))
+        val drawn = if (skin == null) {
+            Modifier.size(target)
+        } else {
+            Modifier.size(size).skinButton(skin, colors)
+        }
+        Box(
+                modifier = drawn
+                        .clip(CircleShape)
+                        .indication(presses, LocalIndication.current),
+                contentAlignment = Alignment.Center
+        ) {
+            Icon(
+                    painter = painterResource(icon),
+                    contentDescription = description,
+                    tint = Color(skin?.buttonInk(colors) ?: ink),
+                    modifier = Modifier.size(if (skin == null) glyph else size * .55f))
+        }
     }
 }
