@@ -107,9 +107,10 @@ def seed():
 def dark_missing():
     sh(f'cmd notification disallow_listener {PKG}/{PKG}.NotificationService'); sh('cmd uimode night yes'); time.sleep(2); sh(f'am force-stop {PKG}'); start(MAIN,10); shot('17_dark_main_missing'); bell(6); shot('18_dark_window_missing')
 def titles():
-    sh(f'cmd locale set-app-locales {PKG} --user 0 --locales pt-BR'); sh('wm density 480'); time.sleep(3); start(MAIN,14)
-    for n,x in (('watch',135),('settings',945),('actions',675),('controls',405),('watch_again',135)):
-        sh(f'input tap {x} 2215'); time.sleep(4); shot('20_360dp_'+n)
-    sh('wm density 540'); time.sleep(3); start(MAIN,8); shot('21_320dp_watch'); sh('input tap 945 2200'); time.sleep(4); shot('21_320dp_settings')
+    sh('wm density 480'); time.sleep(3)
+    for lang in ('pt-BR','de','ru'):
+        sh(f'cmd locale set-app-locales {PKG} --user 0 --locales {lang}'); time.sleep(2); sh(f'am force-stop {PKG}'); start(MAIN,12)
+        for n,x in (('4settings',945),('3actions',675),('2controls',405),('1watch',135)):
+            sh(f'input tap {x} 2215'); time.sleep(5); shot(f'22_{lang}_{n}')
 for f in [setup,titles]: step(f)
 open(f'{OUT}/logcat.txt','w').write(subprocess.run(['adb','logcat','-d','-v','time'],capture_output=True,text=True,errors='replace').stdout[-1500000:])
