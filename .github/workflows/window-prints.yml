@@ -5,7 +5,7 @@ on:
     branches: ["claude/watch-windows-prints"]
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: window-prints
@@ -42,11 +42,13 @@ jobs:
             sleep 30
           done
           exit 1
+      # To a branch of their own, replaced on every run: the pictures are looked at with git.
       - if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: prints
-          path: |
-            build/screenshots
-            wear/build/reports/tests
-          retention-days: 3
+        run: |
+          set -eu
+          mkdir -p /tmp/pictures && cp -r build/screenshots/. /tmp/pictures/ && cd /tmp/pictures
+          git init -q -b claude/watch-windows-pictures
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A && git commit -q -m "Pictures of ${{ github.sha }}"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" claude/watch-windows-pictures
