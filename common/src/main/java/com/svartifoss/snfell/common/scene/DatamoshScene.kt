@@ -41,6 +41,7 @@ internal object DatamoshScene : Scene() {
         private val dripWide = FloatArray(DRIPS)
         private val dripLong = FloatArray(DRIPS)
         private val dripColor = IntArray(DRIPS)
+        private val chop = SongRandom(0)
 
         init {
             val random = SongRandom(seed + 9)
@@ -64,7 +65,7 @@ internal object DatamoshScene : Scene() {
             val step = stepOf(now, tempo)
             val chopped = now.details && now.decorated && now.playing && !now.isMessage
             if (chopped) {
-                val random = SongRandom(seed + step * 31)
+                val random = chop.reset(seed + step * 31)
                 canvas.save()
                 cover.clip(pen)
                 for (slice in 0 until 5) {

@@ -50,6 +50,9 @@ object SceneMath {
 class SongRandom(seed: Int) {
     private var state = seed
 
+    /** Starts again from [seed], for what draws a new scatter each frame without making one. */
+    fun reset(seed: Int): SongRandom = apply { state = seed }
+
     /** The next number, from 0 up to 1. */
     fun next(): Float = nextDouble().toFloat()
 

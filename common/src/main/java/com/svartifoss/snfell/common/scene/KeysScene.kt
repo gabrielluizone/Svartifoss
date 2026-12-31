@@ -58,6 +58,7 @@ internal object KeysScene : Scene() {
             }
         }
         private val down = FloatArray(KEYS * 2)
+        private val struck = SongRandom(0)
         private val arc = RectF(CENTER - INNER + 4f, CENTER - INNER + 4f, CENTER + INNER - 4f, CENTER + INNER - 4f)
 
         override fun draw(pen: ScenePen, now: SceneMoment) {
@@ -68,7 +69,7 @@ internal object KeysScene : Scene() {
                 val step = stepOf(now, tempo)
                 val since = (now.seconds * tempo / 30f) % 1f
                 for (back in 0..1) {
-                    val random = SongRandom(seed + (step - back) * 13)
+                    val random = struck.reset(seed + (step - back) * 13)
                     val strength = exp(-(since + back) * 2.2f) * now.flow
                     val count = 1 + (random.next() * 3f).toInt()
                     repeat(count) {

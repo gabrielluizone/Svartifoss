@@ -18,8 +18,9 @@ import kotlin.math.min
 import kotlin.math.sin
 
 /**
- * Seven [OverlayBackdrop] treatments that are a texture rather than a wash: a halftone, pinstripes,
- * a honeycomb, a checkerboard, an equalizer, a sunburst and the grooves of a record.
+ * The [OverlayBackdrop] treatments that are a texture rather than a wash: a halftone, pinstripes,
+ * a honeycomb, a checkerboard, an equalizer, a sunburst, the grooves of a record, and the grounds
+ * of the layouts, offered here so that any panel can have them.
  *
  * Like [OverlayBackdropPatterns], each is drawn here once with plain [Canvas] calls, and the
  * watch's `OverlayBackdropDrawables` and the phone's `WatchPreviewView` both call [draw], so the
