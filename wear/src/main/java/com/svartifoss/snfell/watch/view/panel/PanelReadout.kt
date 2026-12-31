@@ -28,6 +28,7 @@ import com.svartifoss.snfell.common.color.Legibility
 import com.svartifoss.snfell.common.PaletteTransforms
 import com.svartifoss.snfell.common.PhoneAudioBlock
 import com.svartifoss.snfell.common.R as commonR
+import com.svartifoss.snfell.common.WindowColors
 import com.svartifoss.snfell.watch.view.volume.phoneAudioBlockText
 import kotlin.math.max
 import kotlin.math.min
@@ -476,7 +477,7 @@ object PanelReadout {
     fun applyGround(text: TextView, ground: BackdropBand) {
         if (text.background != null || text.paint.shader != null) return
         fun legible(color: Int) = ColorUtils.setAlphaComponent(
-                Legibility.over(color, ground, Legibility.TEXT), Color.alpha(color))
+                WindowColors.onGround(color, ground), Color.alpha(color))
         text.setTextColor(legible(text.currentTextColor))
         val content = text.text as? Spanned ?: return
         val spans = content.getSpans(0, content.length, ForegroundColorSpan::class.java)

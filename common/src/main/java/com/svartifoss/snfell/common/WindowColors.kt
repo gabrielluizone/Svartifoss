@@ -49,6 +49,17 @@ object WindowColors {
                 else Legibility.over(skin.onColor, groundUnder(skin.fill, ground), Legibility.TEXT)
     }
 
+    /**
+     * [color] as text straight on [ground], opaque. White gives way to black where the ground is
+     * light, instead of stopping at the first grey that can be read; a colour keeps its hue and
+     * moves in tone only as far as it has to.
+     */
+    fun onGround(color: Int, ground: BackdropBand): Int {
+        val solid = color or OPAQUE
+        return if (solid == Legibility.WHITE) Legibility.inkOver(ground)
+                else Legibility.over(solid, ground, Legibility.TEXT)
+    }
+
     /** What is behind the text of a row filled with [fill] that lies on [ground]. */
     fun groundUnder(fill: QueueRowFill, ground: BackdropBand): BackdropBand {
         val stops = when (fill) {

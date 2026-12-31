@@ -64,7 +64,7 @@ internal fun groundInk(): Color = Color(Legibility.inkOver(LocalGround.current))
 @Composable
 @ReadOnlyComposable
 internal fun onGround(color: Color): Color =
-        Color(Legibility.over(color.toArgb(), LocalGround.current, Legibility.TEXT))
+        Color(WindowColors.onGround(color.toArgb(), LocalGround.current))
 
 /** [screen] painted under [content], which finds in [LocalGround] how light it came out. */
 @Composable
