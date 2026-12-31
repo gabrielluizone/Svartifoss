@@ -73,6 +73,8 @@
 
 ### Changed
 
+- **Svartifoss all the way through.** The last names left from before the app was Svartifoss are gone from the code: the phone's design system (once called Lyra) is now svtfs, and the app classes, the log tag and the folder saved album art goes to (now Pictures/Svartifoss) carry the Svartifoss name. Nothing you set changes, and an older watch or phone still finds the other one.
+- **One setting that did nothing is gone.** Settings no longer offers "Nothing playing button": the watch's idle button it chose was removed earlier, and the layouts draw their own idle screen.
 - **Bento's tiles let the background through.** On black they look as before; with a background chosen it shows behind them.
 - Playback icons supplied by the player fade and scale when playback changes, following the watch motion settings.
 - Progress waves meet the track at both ends and travel at the slower Expressive rhythm.
@@ -128,6 +130,20 @@
 
 ### Fixed
 
+- **A full review of both apps.** Among what it fixed:
+  - With the notification timeout set to 0 (never close), the popup on the watch never appeared. It now opens and stays until dismissed, and a long notification ends in an ellipsis instead of running out of the card.
+  - The crown on the volume and progress screens follows your crown sensitivity, like the player's own overlays. It used to be about two and a half times faster.
+  - The watch no longer crashes when it opens the phone's shortcut editor with no phone around, or when a button config or icon has not fully arrived, and a failed phone lookup at start no longer leaves an error screen until the app is reopened.
+  - The system media controls no longer show an empty Svartifoss entry when nothing plays, and animated layouts stop animating while a panel covers them.
+  - Undo after removing a quick panel block can no longer add a second copy of it, which made the watch throw the whole custom panel away.
+  - Opening a community theme no longer creates an anonymous account; that happens only on your first like. A theme that needs a newer Svartifoss says so instead of blaming the connection.
+  - Rotating the phone no longer loses picks in the gesture picker, opens a second action picker, or reports a submitted theme as cancelled.
+  - The queue window no longer reads the player on every animation frame, and a new playlist no longer shows the previous one's covers.
+  - Saving the album art works on Android 6 to 9, where it always failed.
+  - Reset on a numeric watch setting returns to the current layout's own default.
+  - The touch-zone and button pickers are titled in your language instead of English.
+  - The Chat layout's buttons answer to a full-size touch area even when they are drawn small.
+  - Removed classes, functions, about eighty texts and thirteen images that nothing used any more.
 - **The preview's album colors match the watch on nearly grey covers.** The phone read the colors from its own copy of the cover while the watch read them from the compressed copy it is sent, and on a cover with almost no color that alone could change the main color: one cover was olive in the preview and mint on the watch. The preview now reads the very picture the watch gets.
 - **Panel buttons in the style of each layout.** The like, shuffle and repeat buttons of the new layouts' quick panels are as wide as those of the other styles: a block, key, tile or flap stretches across, and a round control stands on the layout's own row. Pressing a panel button now shows that style's own look for a switched-on button instead of a blue pill, and a mini button keeps its shape and style under the finger.
 - Layout covers now follow the selected artwork treatment in the preview and on the watch. Aurora previews honor text styling, and Metadata respects track time visibility.
