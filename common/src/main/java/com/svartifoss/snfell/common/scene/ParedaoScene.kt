@@ -26,6 +26,8 @@ internal object ParedaoScene : Scene() {
     private const val COVER = 20f
     const val SEGMENTS = 22
     private const val METER_Y = 151f
+    private const val ALONE = 44f
+    private const val ALONE_Y = 88f
 
     /** The rhythm of the beat: which sixteenths are hit, the way the drums of this music go. */
     private val PATTERN = booleanArrayOf(true, false, false, true, false, false, true, false,
@@ -54,6 +56,7 @@ internal object ParedaoScene : Scene() {
         private val ground = ground(song, pen)
         private val cover = stillCover(song, pen)
         private val disc = CoverDisc(COVER, song.coverShape)
+        private val alone = CoverDisc(ALONE, song.coverShape)
         private val tempo = tempoOf(song, 125f, 135f)
         private val lights = intArrayOf(song.colors.m[65], song.colors.s[65], song.colors.t[65])
         private val meter = IntArray(SEGMENTS) { meterColor(song.colors, it) }
@@ -64,6 +67,13 @@ internal object ParedaoScene : Scene() {
         override fun draw(pen: ScenePen, now: SceneMoment) {
             val canvas = pen.canvas
             if (now.ground) pen.picture(ground)
+            if (!now.ground && !now.details) {
+                // With neither the wall nor its lights, the cover stands by itself over the meter.
+                alone.draw(pen, cover, CENTER, ALONE_Y, heard = now.moonHeard)
+                drawMeter(pen, now)
+                if (!now.isMessage) pen.pausedMark(CENTER, ALONE_Y, 14f, shown = 1f - now.flow)
+                return
+            }
             val moving = now.details && now.decorated && now.flow > 0f
             val step = if (moving) stepOf(now, tempo * 2f) else 0
             val beat = if (now.details) beatOf(now, tempo * 2f, PATTERN, decay = 4f) else 0f
@@ -96,6 +106,12 @@ internal object ParedaoScene : Scene() {
                     }
                 }
             }
+            drawMeter(pen, now)
+            if (!now.isMessage) pen.pausedMark(CENTER, LOW_ROW, 12f, shown = 1f - now.flow)
+        }
+
+        private fun drawMeter(pen: ScenePen, now: SceneMoment) {
+            val canvas = pen.canvas
             val lit = if (now.isMessage) 0 else litAt(now.heard)
             val gap = 1.2f
             val width = (meterRight - meterLeft - gap * (SEGMENTS - 1)) / SEGMENTS
@@ -105,7 +121,6 @@ internal object ParedaoScene : Scene() {
                 val on = index < lit
                 canvas.drawRoundRect(segment, 1f, 1f, pen.fill(if (on) meter[index] else faded(meter[index], .16f)))
             }
-            if (!now.isMessage) pen.pausedMark(CENTER, LOW_ROW, 12f, shown = 1f - now.flow)
         }
     }
 

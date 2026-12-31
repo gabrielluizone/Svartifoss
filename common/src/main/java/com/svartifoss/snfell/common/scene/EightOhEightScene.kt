@@ -38,6 +38,7 @@ internal object EightOhEightScene : Scene() {
         private val speaker = speaker(song, pen)
         private val cover = stillCover(song, pen)
         private val cap = CoverDisc(CAP, song.coverShape)
+        private val bare = CoverDisc(CONE, song.coverShape)
         private val capEdge = coverEdge(song, CENTER, CONE_Y, CAP, 0f)
         private val shine = RadialGradient(CENTER - 8f, CONE_Y - 10f, CAP,
                 intArrayOf(faded(WHITE, .25f), faded(BLACK, .35f)), null, Shader.TileMode.CLAMP)
@@ -67,8 +68,13 @@ internal object EightOhEightScene : Scene() {
             val pump = 1f + .05f * hit
             canvas.save()
             canvas.scale(pump, pump, CENTER, CONE_Y)
-            pen.picture(speaker, CENTER - EDGE, CONE_Y - EDGE, 2f * EDGE, 2f * EDGE)
-            cap.draw(pen, cover, CENTER, CONE_Y, heard = now.moonHeard)
+            // The speaker is one of the extras. Without them the cover fills the cone by itself.
+            if (now.details) {
+                pen.picture(speaker, CENTER - EDGE, CONE_Y - EDGE, 2f * EDGE, 2f * EDGE)
+                cap.draw(pen, cover, CENTER, CONE_Y, heard = now.moonHeard)
+            } else {
+                bare.draw(pen, cover, CENTER, CONE_Y, heard = now.moonHeard)
+            }
             if (now.details) {
                 canvas.save()
                 canvas.clipPath(capEdge)
@@ -129,7 +135,7 @@ internal object EightOhEightScene : Scene() {
             pen.text(it, CENTER, CONE_Y + 10f, Lettering(SceneFont(now.clockFamily), 26f), now.ink(.85f))
         }
         if (now.showTitle) {
-            pen.line(now.title, CENTER, 180f, Lettering(SceneFont(now.titleFamily), 11f), now.ink(.5f), 150f, min = 12f)
+            pen.line(now.title, CENTER, 180f, Lettering(SceneFont(now.titleFamily), 12f), now.ink(.5f), 150f, min = 12f)
         }
     }
 }

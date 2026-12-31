@@ -12,10 +12,10 @@ class SceneFontFamiliesTest {
     /** Compose keeps what it loaded for a family under that family, and asks again for another. */
     @Test
     fun theFontIsLoadedAgainOnlyWhenWhatIsShownChanges() {
-        val waiting = sceneFontFamily("oswald", GoogleSansFamily)
-        assertEquals(waiting, sceneFontFamily("oswald", GoogleSansFamily))
-        assertEquals(waiting.hashCode(), sceneFontFamily("oswald", GoogleSansFamily).hashCode())
-        assertNotEquals(waiting, sceneFontFamily("oswald", InterFamily))
+        val waiting = sceneFontFamily("lora", GoogleSansFamily)
+        assertEquals(waiting, sceneFontFamily("lora", GoogleSansFamily))
+        assertEquals(waiting.hashCode(), sceneFontFamily("lora", GoogleSansFamily).hashCode())
+        assertNotEquals(waiting, sceneFontFamily("lora", InterFamily))
         assertNotEquals(waiting, sceneFontFamily("acme", GoogleSansFamily))
         assertEquals(sceneFontFamily("outfit"), sceneFontFamily("outfit"))
     }
@@ -26,8 +26,8 @@ class SceneFontFamiliesTest {
         fun observed(resolve: () -> Unit) = mutableSetOf<Any>().apply {
             Snapshot.observe(readObserver = { add(it) }, block = resolve)
         }
-        val arrivals = observed { FetchedFonts.fontFamily("oswald") }
+        val arrivals = observed { FetchedFonts.fontFamily("lora") }
         assertTrue(arrivals.isNotEmpty())
-        assertEquals(arrivals, observed { sceneFontFamily("oswald") })
+        assertEquals(arrivals, observed { sceneFontFamily("lora") })
     }
 }

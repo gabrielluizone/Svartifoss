@@ -51,7 +51,7 @@ internal object DatamoshScene : Scene() {
                 val along = drips.next()
                 dripX[drip] = along
                 dripWide[drip] = 2.2f + drips.next() * 2f
-                dripLong[drip] = 6f + drips.next() * 26f
+                dripLong[drip] = 4f + drips.next() * 9f
                 dripColor[drip] = edge[23 * 24 + (along * 23).toInt().coerceIn(0, 23)]
             }
         }
@@ -97,7 +97,7 @@ internal object DatamoshScene : Scene() {
             val current = (now.heard.coerceIn(0f, 1f) * BARS).toInt()
             for (bar in 0 until BARS) {
                 val color = when {
-                    bar == current && now.playing && now.decorated -> if (step % 2 == 0) cyan else magenta
+                    bar == current && now.playing && now.decorated && now.details -> if (step % 2 == 0) cyan else magenta
                     (bar + .5f) / BARS <= now.heard -> WHITE
                     else -> faded(WHITE, .18f)
                 }

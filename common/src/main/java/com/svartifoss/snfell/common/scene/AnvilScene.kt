@@ -76,9 +76,11 @@ internal object AnvilScene : Scene() {
             val canvas = pen.canvas
             if (now.ground) pen.picture(ground)
             val beat = if (now.details) beatOf(now, tempo, decay = 7f) else 0f
-            canvas.drawPath(frame, pen.fill(faded(BLACK, .55f)))
-            canvas.drawPath(frame, pen.shade(frameShade))
-            canvas.drawPath(frame, pen.stroke(faded(WHITE, .35f), .7f))
+            if (now.details) {
+                canvas.drawPath(frame, pen.fill(faded(BLACK, .55f)))
+                canvas.drawPath(frame, pen.shade(frameShade))
+                canvas.drawPath(frame, pen.stroke(faded(WHITE, .35f), .7f))
+            }
             disc.draw(pen, cover, CENTER, COVER_Y, heard = now.moonHeard)
             if (beat > 0f) {
                 canvas.save()

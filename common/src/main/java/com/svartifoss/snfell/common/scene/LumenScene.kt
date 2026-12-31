@@ -64,11 +64,12 @@ internal object LumenScene : Scene() {
             val canvas = pen.canvas
             if (now.ground) pen.picture(ground)
             val strength = .45f + .55f * now.flow
-            canvas.save()
-            canvas.translate(CENTER, -8f)
-            canvas.rotate(sin(now.seconds * .25f) * 2.8f)
-            canvas.drawPath(shape, pen.shade(beam, strength))
+            // The beam is one of the extras: without them the cover hangs on whatever is behind it.
             if (now.details) {
+                canvas.save()
+                canvas.translate(CENTER, -8f)
+                canvas.rotate(sin(now.seconds * .25f) * 2.8f)
+                canvas.drawPath(shape, pen.shade(beam, strength))
                 val tall = SIZE + 20f
                 for (mote in 0 until MOTES) {
                     val y = ((moteY[mote] - now.seconds * moteRise[mote]) % tall + tall) % tall
@@ -76,8 +77,8 @@ internal object LumenScene : Scene() {
                     val shimmer = (.25f + .5f * abs(sin(now.seconds * .8f + mote))) * strength
                     canvas.drawCircle(x, y, moteSize[mote], pen.fill(faded(light, shimmer)))
                 }
+                canvas.restore()
             }
-            canvas.restore()
             if (now.details) pen.glow(CENTER, COVER_Y, 70f, halo, .35f)
             cover.draw(pen, now)
             if (now.details) {
@@ -120,7 +121,7 @@ internal object LumenScene : Scene() {
 
     override fun speed(now: SceneMoment): Float = when {
         !now.playing || now.isMessage -> 0f
-        now.decorated -> 8f
+        now.decorated && now.details -> 8f
         else -> now.pace(LINE)
     }
 

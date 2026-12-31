@@ -166,13 +166,16 @@ internal object ZineScene : Scene() {
 
     override fun lines(now: SceneMoment): List<SceneLine> {
         val ink = inkOn(now.ground)
-        return listOf(
-                SceneLine(SceneLine.Part.CLOCK, y = 22f, size = 12f, color = ink,
-                        width = SceneMath.lineWidth(22f, 12f, 10f), top = 10f),
+        val clock = SceneLine(SceneLine.Part.CLOCK, y = 22f, size = 12f, color = ink,
+                width = SceneMath.lineWidth(22f, 12f, 10f), top = 10f)
+        val time = SceneLine(SceneLine.Part.TIME, now.time(drawnUp = false), y = 203f, size = 10f,
+                color = faded(ink, .75f), width = SceneMath.lineWidth(203f, 10f, 12f), top = 193f)
+        // A message is written with its second line in the block, where the title would be cut out.
+        if (now.isMessage) return listOf(clock, time)
+        return listOf(clock,
                 SceneLine(SceneLine.Part.ARTIST, y = 175f, size = 11.5f, color = mix(ink, now.colors.m[50], .15f),
                         width = SceneMath.lineWidth(175f, 11.5f, 22f), top = 163f),
-                SceneLine(SceneLine.Part.TIME, now.time(drawnUp = false), y = 203f, size = 10f,
-                        color = faded(ink, .75f), width = SceneMath.lineWidth(203f, 10f, 12f), top = 193f))
+                time)
     }
 
     override fun block(now: SceneMoment): SceneBlock? = message(now, top = 136f, bottom = 162f, width = 150f)

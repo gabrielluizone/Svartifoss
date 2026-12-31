@@ -189,7 +189,7 @@ internal object HerbariumScene : Scene() {
 
     override fun speed(now: SceneMoment): Float = when {
         !now.playing || now.isMessage -> 0f
-        now.decorated -> 6f
+        now.decorated && now.details -> 6f
         else -> now.pace(length)
     }
 

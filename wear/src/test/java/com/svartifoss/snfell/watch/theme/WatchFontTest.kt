@@ -53,11 +53,11 @@ class WatchFontTest {
         fun observed(resolve: () -> Unit) = mutableSetOf<Any>().apply {
             Snapshot.observe(readObserver = { add(it) }, block = resolve)
         }
-        val catalog = observed { FetchedFonts.fontFamily("oswald") }
+        val catalog = observed { FetchedFonts.fontFamily("lora") }
         val imported = observed { UserFont.fontFamily() }
         assertTrue(catalog.isNotEmpty())
         assertTrue(imported.isNotEmpty())
-        assertEquals(catalog, observed { FetchedFonts.typeface("oswald") })
+        assertEquals(catalog, observed { FetchedFonts.typeface("lora") })
         assertEquals(imported, observed { UserFont.typeface() })
     }
 
@@ -203,6 +203,6 @@ class WatchFontTest {
         assertEquals(GoogleSansFamily, watchFontFamily(null))
         assertEquals(GoogleSansFamily, watchFontFamily("nonsense"))
         // One of the picker's, before the phone sent it.
-        assertEquals(GoogleSansFamily, watchFontFamily("oswald"))
+        assertEquals(GoogleSansFamily, watchFontFamily("lora"))
     }
 }
