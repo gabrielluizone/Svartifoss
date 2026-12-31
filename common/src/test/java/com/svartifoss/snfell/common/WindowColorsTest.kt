@@ -1,0 +1,96 @@
+package com.svartifoss.snfell.common
+
+import com.svartifoss.snfell.common.color.BackdropBand
+import com.svartifoss.snfell.common.color.Legibility
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotEquals
+import org.junit.Assert.assertSame
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+/**
+ * Pins the colours of a watch window that is not the player: a marked row in the theme's own colour,
+ * whatever that colour is, and ink that reads on whatever ground the theme puts under it.
+ */
+class WindowColorsTest {
+
+    private val idle = QueueRowSkin(QueueRowFill.Solid(IDLE), WHITE)
+
+    /** The queue's playing row in a style that only fills it. */
+    private fun playing(lit: Int) = QueueRowSkin(QueueRowFill.Solid(lit), BLACK)
+
+    private fun fillOf(skin: QueueRowSkin) = (skin.fill as QueueRowFill.Solid).color
+
+    @Test
+    fun `the marked row is the theme's colour and not a lighter one`() {
+        val marked = WindowColors.marked(playing(MINT), idle, accent = SAGE, lit = MINT)
+        assertEquals(SAGE, fillOf(marked))
+        assertEquals(BLACK, marked.onColor)
+    }
+
+    @Test
+    fun `a marked row stands apart from the others and can be read, whatever the cover`() {
+        ACCENTS.forEach { accent ->
+            listOf(IDLE, PALE).forEach { rest ->
+                val marked = WindowColors.marked(
+                        playing(MINT), QueueRowSkin(QueueRowFill.Solid(rest), WHITE), accent, MINT)
+                val fill = fillOf(marked)
+                val name = "%08x on %08x".format(accent, rest)
+                assertTrue("$name is lost among the rows", Legibility.meets(fill, rest, Legibility.GLYPH))
+                assertTrue("$name cannot be read", Legibility.meets(marked.onColor, fill, Legibility.TEXT))
+            }
+        }
+    }
+
+    @Test
+    fun `a style that draws its playing row keeps its drawing`() {
+        val drawn = QueueRowSkin(
+                QueueRowFill.Solid(0), SAGE, keyline = QueueRowKeyline(SAGE))
+        assertSame(drawn, WindowColors.marked(drawn, idle, accent = SAGE, lit = MINT))
+        val blend = QueueRowSkin(
+                QueueRowFill.Gradient(QueueRowFill.Direction.VERTICAL, listOf(MINT, SAGE)), BLACK)
+        assertSame(blend, WindowColors.marked(blend, idle, accent = SAGE, lit = MINT))
+    }
+
+    @Test
+    fun `a row that lets the ground through is read on that ground`() {
+        val bare = QueueRowSkin(QueueRowFill.Solid(0), WHITE)
+        assertEquals(WHITE, WindowColors.rowInk(bare, WindowColors.BLACK_GROUND))
+        val paper = BackdropBand.uniform(Legibility.luminance(PALE).toFloat())
+        val ink = WindowColors.rowInk(bare, paper)
+        assertNotEquals(WHITE, ink)
+        assertTrue(Legibility.isLegibleOver(ink, paper, Legibility.TEXT))
+    }
+
+    @Test
+    fun `an opaque row keeps the ink it was designed with`() {
+        val paper = BackdropBand.uniform(.9f)
+        assertEquals(WHITE, WindowColors.rowInk(idle, paper))
+    }
+
+    @Test
+    fun `half a fill leaves half the ground`() {
+        val ground = BackdropBand(.5f, .2f, .8f)
+        val under = WindowColors.groundUnder(QueueRowFill.Solid(0x80000000.toInt()), ground)
+        assertEquals(.5f * (1f - 0x80 / 255f), under.mean, .001f)
+        assertEquals(.2f * (1f - 0x80 / 255f), under.darkest, .001f)
+        assertEquals(.8f * (1f - 0x80 / 255f), under.lightest, .001f)
+    }
+
+    private companion object {
+        const val WHITE = 0xFFFFFFFF.toInt()
+        const val BLACK = 0xFF000000.toInt()
+        const val IDLE = 0xFF1E1E20.toInt()
+        /** The idle row of a light theme. */
+        const val PALE = 0xFFECECEC.toInt()
+        const val SAGE = 0xFF87A89F.toInt()
+        /** What the sage becomes when it is lifted for a row that shines. */
+        const val MINT = 0xFF74CBB4.toInt()
+
+        /** A dark cover, a light one, greys of every depth and a few plain colours. */
+        val ACCENTS = listOf(
+                SAGE, 0xFF0A1450.toInt(), 0xFFFAE8B0.toInt(), 0xFF101010.toInt(),
+                0xFF808080.toInt(), 0xFF8A8784.toInt(), 0xFFF5F5F5.toInt(),
+                0xFFE53935.toInt(), 0xFF1ED760.toInt(), 0xFF8C70F6.toInt())
+    }
+}

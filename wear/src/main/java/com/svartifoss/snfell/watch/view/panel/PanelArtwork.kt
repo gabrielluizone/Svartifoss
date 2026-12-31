@@ -9,7 +9,6 @@ import com.svartifoss.snfell.common.AppearanceContext
 import com.svartifoss.snfell.common.FaceScopedPreferences
 import com.svartifoss.snfell.common.MiscPreferences
 import com.svartifoss.snfell.watch.communication.PhoneConnection
-import com.svartifoss.snfell.watch.theme.WatchTheme
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -22,6 +21,8 @@ internal class PanelArtwork(
         phone: PhoneConnection,
         prefs: SharedPreferences,
         appearance: AppearanceContext,
+        /** What a screen with no cover is coloured from - see `PanelAppearanceResolver.staticAccent`. */
+        private val themeAccent: Int,
         private val emptyPaletteFallback: Int? = null
 ) {
     private val source = AlbumAccentSource.fromPreference(FaceScopedPreferences.getString(
@@ -52,7 +53,7 @@ internal class PanelArtwork(
     fun resolve(bitmap: Bitmap?, publish: (PanelTriad) -> Unit) {
         cancel()
         if (bitmap == null || bitmap.isRecycled) {
-            publish(AlbumPaletteExtraction.fallbackTriad(WatchTheme.ACCENT_DEFAULT))
+            publish(AlbumPaletteExtraction.fallbackTriad(themeAccent))
             return
         }
         AlbumPaletteCache.get(bitmap, source, needSeed)?.let {
@@ -72,7 +73,7 @@ internal class PanelArtwork(
                 }
             }
             if (bitmap.isRecycled) {
-                publish(AlbumPaletteExtraction.fallbackTriad(WatchTheme.ACCENT_DEFAULT))
+                publish(AlbumPaletteExtraction.fallbackTriad(themeAccent))
             } else if (raw != null) {
                 AlbumPaletteCache.put(bitmap, source, raw)
                 publish(raw)

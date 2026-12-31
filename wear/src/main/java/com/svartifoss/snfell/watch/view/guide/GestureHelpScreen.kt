@@ -1,8 +1,6 @@
 package com.svartifoss.snfell.watch.view.guide
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -19,7 +17,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -41,6 +38,8 @@ import com.svartifoss.snfell.watch.theme.LocalWatchUiFontFamily
 import com.svartifoss.snfell.watch.view.compose.CurvedClock
 import com.svartifoss.snfell.watch.view.compose.CurvedListScaling
 import com.svartifoss.snfell.watch.view.compose.CurvedScrollIndicator
+import com.svartifoss.snfell.watch.view.panel.WindowSurface
+import com.svartifoss.snfell.watch.view.panel.WindowTheme
 
 /**
  * Every gesture this watch has and what each of them does now, with the drawings of the lesson.
@@ -49,7 +48,8 @@ import com.svartifoss.snfell.watch.view.compose.CurvedScrollIndicator
  * surface of their own, which on every other list here means "tap me".
  */
 @Composable
-internal fun GestureHelpScreen(sections: List<GuidePage>, accent: Color, onDismiss: () -> Unit) {
+internal fun GestureHelpScreen(
+        sections: List<GuidePage>, theme: WindowTheme, onDismiss: () -> Unit) {
     // Same guard as the queue screen: the system dismiss and the Compose gesture can both fire.
     var dismissed by remember { mutableStateOf(false) }
     SwipeToDismissBox(onDismissed = {
@@ -57,8 +57,7 @@ internal fun GestureHelpScreen(sections: List<GuidePage>, accent: Color, onDismi
     }) { isBackground ->
         if (isBackground) return@SwipeToDismissBox
         val listState = rememberScalingLazyListState(initialCenterItemIndex = 0)
-        Box(Modifier.fillMaxSize().background(Color.Black).background(Brush.verticalGradient(
-                0f to accent.copy(alpha = .20f), .45f to Color.Transparent))) {
+        WindowSurface(theme) {
             ScalingLazyColumn(
                     modifier = Modifier.fillMaxSize(),
                     state = listState,
@@ -70,22 +69,22 @@ internal fun GestureHelpScreen(sections: List<GuidePage>, accent: Color, onDismi
                             scrollableState = listState)
             ) {
                 item {
-                    HelpText(stringResource(R.string.hint_title), 15f, Color.White, FontWeight.Bold,
+                    HelpText(stringResource(R.string.hint_title), 15f, theme.ink, FontWeight.Bold,
                             Modifier.semantics { heading() })
                 }
                 sections.forEach { section ->
                     item {
-                        HelpText(section.title, 12f, accent, FontWeight.Bold,
+                        HelpText(section.title, 12f, theme.accent, FontWeight.Bold,
                                 Modifier.padding(top = 8.dp).semantics { heading() })
                     }
-                    items(section.lines) { HelpRow(it, accent) }
+                    items(section.lines) { HelpRow(it, theme) }
                     section.note?.let { note ->
-                        item { HelpText(note, 12f, Color.White.copy(alpha = .75f)) }
+                        item { HelpText(note, 12f, theme.ink.copy(alpha = .75f)) }
                     }
                 }
                 item {
                     HelpText(stringResource(R.string.guide_change_on_phone), 11f,
-                            Color.White.copy(alpha = .6f), modifier = Modifier.padding(top = 8.dp))
+                            theme.ink.copy(alpha = .6f), modifier = Modifier.padding(top = 8.dp))
                 }
             }
             // The clock sits where the rows pass at the top, so it shows with the list at rest.
@@ -97,23 +96,23 @@ internal fun GestureHelpScreen(sections: List<GuidePage>, accent: Color, onDismi
 }
 
 @Composable
-private fun HelpRow(line: GuideLine, accent: Color) = Row(
+private fun HelpRow(line: GuideLine, theme: WindowTheme) = Row(
         Modifier.fillMaxWidth().padding(horizontal = 6.dp, vertical = 2.dp)
                 .clearAndSetSemantics { contentDescription = line.spoken },
         verticalAlignment = Alignment.CenterVertically
 ) {
-    GestureDrawing(line, accent, 30.dp)
+    GestureDrawing(line, theme.accentOnBlack, 30.dp)
     Spacer(Modifier.width(10.dp))
     Column(Modifier.weight(1f)) {
         Text(
                 text = line.action,
-                color = Color.White,
+                color = theme.ink,
                 fontFamily = LocalWatchUiFontFamily.current,
                 fontWeight = FontWeight.Medium,
                 fontSize = 14.sp)
         Text(
                 text = line.gesture,
-                color = Color.White.copy(alpha = .65f),
+                color = theme.ink.copy(alpha = .65f),
                 fontFamily = LocalWatchUiFontFamily.current,
                 fontSize = 11.sp)
     }

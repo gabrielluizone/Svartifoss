@@ -11,6 +11,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.viewinterop.AndroidView
+import androidx.core.view.doOnLayout
 import com.matejdro.wearutils.preferences.definition.PreferenceDefinition
 import com.svartifoss.snfell.common.AlbumAccentSource
 import com.svartifoss.snfell.common.AppearanceContext
@@ -18,9 +19,11 @@ import com.svartifoss.snfell.common.FaceScopedPreferences
 import com.svartifoss.snfell.common.MiscPreferences
 import com.svartifoss.snfell.common.OverlayBackdrop
 import com.svartifoss.snfell.common.OverlayBackdropResolver
+import com.svartifoss.snfell.common.color.BackdropBand
 
 /**
- * The configured ground for a full screen that is not a panel - the queue and the lyrics screen.
+ * The configured ground for a full screen that is not a panel: the queue, the lyrics screen and,
+ * through [WindowTheme], every other window.
  *
  * Those two were the only surfaces in the app painting a flat black field: the player draws the
  * whole background stack, and the volume, progress and quick-action panels draw that stack with
@@ -47,7 +50,12 @@ data class ScreenBackdrop(
  * dismiss gestures on one screen.
  */
 @Composable
-fun PanelBackdropLayer(screen: ScreenBackdrop, modifier: Modifier = Modifier) {
+fun PanelBackdropLayer(
+        screen: ScreenBackdrop,
+        modifier: Modifier = Modifier,
+        /** Told how light the ground came out, for a window whose text lies straight on it. */
+        onGround: ((BackdropBand) -> Unit)? = null
+) {
     // The update runs again on every recomposition of the screen above it, and a render builds new
     // drawables and starts the blur over. Only a ground that changed is painted again.
     val painted = remember { arrayOfNulls<ScreenBackdrop>(1) }
@@ -58,6 +66,9 @@ fun PanelBackdropLayer(screen: ScreenBackdrop, modifier: Modifier = Modifier) {
                 if (painted[0] != screen) {
                     painted[0] = screen
                     it.render(screen.overlay, screen.triad, screen.backdrop, screen.albumArt)
+                    if (onGround != null) {
+                        it.doOnLayout { _ -> it.groundBand()?.let(onGround) }
+                    }
                 }
             })
 }

@@ -478,6 +478,8 @@ class MainActivity : WearCompanionWatchActivity(),
         private const val TIP_DELAY_MS = 2_000L
         private const val TIP_MS = 4_500L
         private const val MESSAGE_FADE_MS = 180L
+        /** The lightness of what is said over the player, as dark as the grey it used to be. */
+        private const val NOTICE_TONE = .11f
 
         /** The glass is this wide where the message rests, with its corners inside it. */
         private const val MESSAGE_WIDTH_FRACTION = .68f
@@ -541,7 +543,7 @@ class MainActivity : WearCompanionWatchActivity(),
     private var notificationDismissDeadline: Long = Long.MAX_VALUE
     /** The lesson over the player, for whoever has not been through it. */
     private val lesson by lazy {
-        LessonOverlay(binding.gestureLesson, preferences,
+        LessonOverlay(binding.gestureLesson, preferences, ::guideAccent,
                 asksNext = { !mayPostNotifications() }, onClosed = ::onLessonClosed)
     }
     private val restartGuard = RestartGuard()
@@ -2710,6 +2712,7 @@ class MainActivity : WearCompanionWatchActivity(),
         currentAccentColor = globalTriad.primary
         currentSecondaryAccentColor = globalTriad.secondary
         currentTertiaryAccentColor = globalTriad.tertiary
+        lesson.updateAccent()
         // "face" means the title keeps whatever colour each face designed, so there is nothing to
         // derive - the state's titleColor stays null and every face falls back to its own.
         val titlePalette = if (titleColorMode == MiscPreferences.TITLE_COLOR_FACE_DEFAULT) {
@@ -2768,6 +2771,7 @@ class MainActivity : WearCompanionWatchActivity(),
         // player palette is resolved it must follow it too; otherwise it is the lone green mark
         // on a phone-custom-colour idle screen.
         binding.idleStateIcon.imageTintList = ColorStateList.valueOf(currentAccentColor)
+        tintNotices()
         // Artist name uses the same dark-theme-adapted (lightened) accent as the queue's now-playing row.
         binding.textArtist.setTextColor(resolvedArtistTextColor())
         // The title too, for the View faces (Classic, Matejdro). Its colour used to be applied
@@ -6672,10 +6676,12 @@ class MainActivity : WearCompanionWatchActivity(),
         GestureTips.noteUsed(localUiPrefs(), GestureTip.HELP)
         GestureHelpActivity.open(
                 this,
-                gestureGuide().help(centerLongPressAction, guideHardware()),
-                WatchTheme.accentForText(
-                        currentAccentColor.takeIf { it != 0 } ?: WatchTheme.ACCENT_DEFAULT))
+                gestureGuide().help(centerLongPressAction, guideHardware()))
     }
+
+    /** The player's colour as the lesson writes with it, on black. */
+    private fun guideAccent(): Int =
+            WatchTheme.accentForText(currentAccentColor.takeIf { it != 0 } ?: defaultSeekBarColor)
 
     private var tipPending = false
 
@@ -6732,6 +6738,19 @@ class MainActivity : WearCompanionWatchActivity(),
         message.visibility = View.VISIBLE
         message.animate().alpha(1f).setDuration(MESSAGE_FADE_MS).withEndAction(null).start()
         handler.postDelayed(hideMessage, durationMs)
+    }
+
+    /** What is said over the player - a tip, a notification - in the theme's own dark tone. Both
+     *  were one fixed grey, the only thing on a tinted screen that belonged to no theme. */
+    private fun tintNotices() {
+        val tone = PaletteTransforms.tonalSurface(
+                currentAccentColor.takeIf { it != 0 } ?: defaultSeekBarColor, NOTICE_TONE)
+        fun tint(view: View, alpha: Int) {
+            (view.background?.mutate() as? GradientDrawable)
+                    ?.setColor(ColorUtils.setAlphaComponent(tone, alpha))
+        }
+        tint(binding.playerMessage, 0xE6)
+        tint(binding.notificationPopup.solidBackground, 0xB3)
     }
 
     private fun hidePlayerMessage(atOnce: Boolean = false) {
@@ -7633,6 +7652,7 @@ class MainActivity : WearCompanionWatchActivity(),
                                     this@MainActivity,
                                     R.drawable.notification_popup_background
                             )
+                    tintNotices()
 
                     if (viewModel.musicState.value == null || (viewModel.musicState.value as Resource<MusicState>).status == Resource.Status.LOADING) {
                         binding.loadingIndicator.visibility = View.VISIBLE

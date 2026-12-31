@@ -569,7 +569,7 @@ internal fun queueRowMetrics(appearance: QueueRowAppearance, rowSize: QueueRowSi
  * and the phone's miniature round them with the same arithmetic - see [QueueRowOutline.Rounded.radii]
  * for why that cannot be left to each toolkit.
  */
-private data class QueueOutlineShape(val outline: QueueRowOutline) : Shape {
+internal data class QueueOutlineShape(val outline: QueueRowOutline) : Shape {
     override fun createOutline(size: Size, layoutDirection: LayoutDirection, density: Density): Outline =
             when (outline) {
                 is QueueRowOutline.Rounded -> {
@@ -596,7 +596,7 @@ private data class QueueOutlineShape(val outline: QueueRowOutline) : Shape {
 }
 
 /** A cover's cut ([CoverCorners]) as a Compose [Shape], each corner a fraction of the cover. */
-private data class CoverCornersShape(val corners: CoverCorners) : Shape {
+internal data class CoverCornersShape(val corners: CoverCorners) : Shape {
     override fun createOutline(size: Size, layoutDirection: LayoutDirection, density: Density): Outline {
         if (corners.superellipse) {
             return SuperellipseShape.createOutline(size, layoutDirection, density)
@@ -1243,6 +1243,36 @@ private fun QueueRow(
     }
 }
 
+/**
+ * A row's fill, stroke and marks in [skin], cut to [outline], with [cover] between the fill and the
+ * stroke: everything the queue paints under a row that is not one of its tracks. The other windows'
+ * rows are painted with it too, so a style looks the same wherever it is worn - see `WindowTheme`.
+ */
+@Composable
+internal fun Modifier.queueRowSurface(
+        skin: QueueRowSkin,
+        outline: QueueRowOutline,
+        cover: Modifier = Modifier
+): Modifier {
+    val background = remember(skin) { skin.fill.toBrush() }
+    val shape = remember(outline) { QueueOutlineShape(outline) }
+    val border = skin.border
+    val panel = skin.panel
+    val pen = rememberSkinPen(panel)
+    return this
+            .then(
+                    if (panel != null && pen != null) Modifier.panelRow(panel, pen)
+                    else Modifier.background(background, shape))
+            .then(cover)
+            .then(
+                    if (border != null) {
+                        Modifier.border(border.widthDp.dp, Color(border.color), shape)
+                    } else {
+                        Modifier
+                    })
+            .queueSkinMarks(skin, outline)
+}
+
 /** What a layout's queue row draws with, or null for every other style. */
 @Composable
 private fun rememberSkinPen(panel: QueuePanelRow?): SkinPen? {
@@ -1519,25 +1549,10 @@ private fun LoadMoreRow(
         val accent = accentColor.toArgb()
         QueueRowSkins.resolve(token, isPlaying = false, accent, accent, accent)
     }
-    val background = remember(skin) { skin.fill.toBrush() }
-    val shape = remember(appearance.outline) { QueueOutlineShape(appearance.outline) }
-    val border = skin.border
-    val panel = skin.panel
-    val pen = rememberSkinPen(panel)
     Box(
             modifier = Modifier
                     .fillMaxWidth()
-                    .then(
-                            if (panel != null && pen != null) Modifier.panelRow(panel, pen)
-                            else Modifier.background(background, shape))
-                    .then(
-                            if (border != null) {
-                                Modifier.border(border.widthDp.dp, Color(border.color), shape)
-                            } else {
-                                Modifier
-                            }
-                    )
-                    .queueSkinMarks(skin, appearance.outline)
+                    .queueRowSurface(skin, appearance.outline)
                     // Taps are swallowed while a request is already in flight, so an impatient
                     // double tap cannot queue up two pages.
                     .clickable(enabled = !loading) { onClick() }

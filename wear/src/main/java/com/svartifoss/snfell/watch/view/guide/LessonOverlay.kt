@@ -10,7 +10,6 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.ComposeView
-import com.svartifoss.snfell.R
 import com.svartifoss.snfell.watch.theme.LocalWatchUiFontFamily
 import com.svartifoss.snfell.watch.theme.watchUiFontFamily
 
@@ -22,6 +21,8 @@ import com.svartifoss.snfell.watch.theme.watchUiFontFamily
 internal class LessonOverlay(
         private val stub: ViewStub,
         private val preferences: SharedPreferences,
+        /** The player's colour at the moment, which is also what "How to use" shows. */
+        private val accent: () -> Int,
         /** Whether the system has a question about notifications to ask once this ends. */
         private val asksNext: () -> Boolean,
         /** True when the lesson was finished or skipped, false when the person went back out. */
@@ -32,12 +33,14 @@ internal class LessonOverlay(
 
     private var pages by mutableStateOf(emptyList<GuidePage>())
     private var page by mutableIntStateOf(0)
+    private var shownAccent by mutableIntStateOf(0)
     private var view: ComposeView? = null
 
     fun open(pages: List<GuidePage>) {
         isOpen = true
         page = 0
         this.pages = pages
+        shownAccent = accent()
         val view = view ?: inflate().also { view = it }
         // A little late, so that it comes over a settled screen and not over the app's own
         // entrance. It takes the touches from the moment it is there.
@@ -51,6 +54,11 @@ internal class LessonOverlay(
         if (!isOpen) return
         this.pages = pages
         page = page.coerceIn(pages.indices)
+    }
+
+    /** The player's colour changed under it: a cover arrived, or the phone sent its accent. */
+    fun updateAccent() {
+        if (isOpen) shownAccent = accent()
     }
 
     /** Bright text would burn in on the always-on screen. It is back with the wrist. */
@@ -88,10 +96,9 @@ internal class LessonOverlay(
     }
 
     private fun inflate(): ComposeView = (stub.inflate() as ComposeView).apply {
-        val accent = Color(context.getColor(R.color.theme_accent))
         setContent {
             CompositionLocalProvider(LocalWatchUiFontFamily provides watchUiFontFamily(preferences)) {
-                GestureLesson(pages, page, accent, asksNext(),
+                GestureLesson(pages, page, Color(shownAccent), asksNext(),
                         onSkip = ::skip, onBack = ::back, onNext = ::next)
             }
         }

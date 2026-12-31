@@ -16,7 +16,6 @@ import com.svartifoss.snfell.common.SurfaceColorTreatment
 import com.svartifoss.snfell.common.ThemeAppearance
 import com.svartifoss.snfell.proto.MusicState
 import com.svartifoss.snfell.watch.communication.PhoneConnection
-import com.svartifoss.snfell.watch.theme.WatchTheme
 import com.svartifoss.snfell.watch.view.panel.PanelAppearanceResolver
 import com.svartifoss.snfell.watch.view.panel.PanelArtwork
 import com.svartifoss.snfell.watch.view.panel.PanelTriad
@@ -74,7 +73,12 @@ class LyricsViewModel @Inject constructor(
     private val _positionMs = MutableLiveData(0L)
     val positionMs: LiveData<Long> = _positionMs
 
-    private val _accentColor = MutableLiveData(WatchTheme.ACCENT_DEFAULT)
+    private val prefs = PreferenceManager.getDefaultSharedPreferences(context)
+
+    /** The colour of words whose cover gives none: the phone's accent, like the player's. */
+    private val themeAccent = PanelAppearanceResolver.staticAccent(context, prefs)
+
+    private val _accentColor = MutableLiveData(legibleOnBlack(themeAccent))
     val accentColor: LiveData<Int> = _accentColor
 
     /**
@@ -86,15 +90,14 @@ class LyricsViewModel @Inject constructor(
     private val _accentTriad = MutableLiveData<PanelTriad>()
     val accentTriad: LiveData<PanelTriad> = _accentTriad
 
-    private val prefs = PreferenceManager.getDefaultSharedPreferences(context)
-
     /**
      * Read once, like the accent source below: preferences are phone-owned and this screen lives
      * for one visit, so re-reading them per frame would buy nothing.
      */
     private val appearanceContext = ThemeAppearance.resolve(prefs)
 
-    private val panel = PanelArtwork(viewModelScope, phoneConnection, prefs, appearanceContext)
+    private val panel = PanelArtwork(
+            viewModelScope, phoneConnection, prefs, appearanceContext, themeAccent)
     val artwork = panel.artwork
 
     private var latestState: MusicState? = null
@@ -234,7 +237,7 @@ class LyricsViewModel @Inject constructor(
                     MiscPreferences.WEAR_LYRICS_COLOR_MODE,
                     MiscPreferences.WEAR_LYRICS_CUSTOM_COLOR,
                     raw,
-                    WatchTheme.ACCENT_DEFAULT)
+                    themeAccent)
 
     /** Publishes both products of one resolution, from the main thread. */
     private fun publishAccent(raw: PanelTriad) {

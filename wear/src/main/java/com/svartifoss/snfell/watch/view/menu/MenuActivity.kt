@@ -2,8 +2,6 @@ package com.svartifoss.snfell.watch.view.menu
 
 import android.content.Context
 import android.content.Intent
-import android.content.SharedPreferences
-import android.graphics.Bitmap
 import android.os.Build
 import android.os.Bundle
 import android.os.Vibrator
@@ -12,21 +10,15 @@ import android.view.View
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.viewModels
-import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
-import androidx.compose.runtime.LaunchedEffect
 import com.svartifoss.snfell.watch.theme.LocalWatchUiFontFamily
 import com.svartifoss.snfell.watch.theme.watchUiFontFamily
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.livedata.observeAsState
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.graphics.Color
 import androidx.preference.PreferenceManager
 import androidx.wear.input.WearableButtons
-import com.svartifoss.snfell.R
-import com.svartifoss.snfell.common.AlbumAccentSource
 import com.svartifoss.snfell.common.CustomLists
 import com.svartifoss.snfell.common.LibraryEntry
 import com.svartifoss.snfell.common.MiscPreferences
@@ -37,9 +29,7 @@ import com.svartifoss.snfell.watch.communication.WatchMusicService
 import com.svartifoss.snfell.watch.input.PinchGestures
 import com.svartifoss.snfell.watch.util.WatchLanguage
 import com.svartifoss.snfell.watch.util.giveWayInAmbient
-import com.svartifoss.snfell.watch.view.panel.AlbumPaletteCache
-import com.svartifoss.snfell.watch.view.panel.PanelAppearanceResolver
-import com.svartifoss.snfell.watch.view.panel.PanelTriad
+import com.svartifoss.snfell.watch.view.panel.rememberWindowTheme
 import com.svartifoss.snfell.watch.view.shortcut.ShortcutDetailActivity
 import com.svartifoss.snfell.watch.view.shortcut.ShortcutDetailUi
 import com.svartifoss.snfell.watch.view.shortcut.ShortcutScreenPolicy
@@ -50,9 +40,6 @@ import com.svartifoss.snfell.watch.view.shortcut.toShortcutDetail
 import com.matejdro.wearutils.miscutils.VibratorCompat
 import com.matejdro.wearutils.preferences.definition.Preferences
 import dagger.hilt.android.AndroidEntryPoint
-import com.svartifoss.snfell.common.ThemeAppearance
-import com.svartifoss.snfell.common.FaceScopedPreferences
-import com.svartifoss.snfell.watch.view.queue.QueueStyle
 
 /**
  * Full-screen Compose menu replacing the old bottom drawer: shows either the configurable
@@ -130,13 +117,13 @@ class MenuActivity : ComponentActivity() {
             }
         }
 
+        val prefs = PreferenceManager.getDefaultSharedPreferences(this)
         setContent {
             val actions by viewModel.actions.observeAsState()
             val customList by viewModel.customList.observeAsState()
             val streamingShortcuts by viewModel.streamingShortcuts.observeAsState()
             val askedList by viewModel.askedList.observeAsState()
             val preferences by viewModel.preferences.observeAsState()
-            val albumArt by viewModel.albumArt.observeAsState()
 
             val content = if (showCustomList) {
                 when (requestedCustomListId) {
@@ -152,19 +139,9 @@ class MenuActivity : ComponentActivity() {
                 Preferences.getBoolean(it, MiscPreferences.ALWAYS_SELECT_CENTER_ACTION)
             } ?: false
 
-            // The menu has no style picker of its own; it follows the queue's, so the two
-            // browse-style lists stay visually consistent. Only the cover treatment is read -
-            // every other queue style leaves these rows on their standard pill.
-            val coverStyle = preferences?.let {
-                QueueStyle.fromPref(FaceScopedPreferences.getString(
-                        it, MiscPreferences.WEAR_QUEUE_STYLE, ThemeAppearance.resolve(it)
-                ))
-            } ?: QueueStyle.GLASS
-            val appearance = preferences?.let(ThemeAppearance::resolve)
-            val accentSource = preferences?.let {
-                PanelAppearanceResolver.accentSource(it, appearance!!)
-            } ?: AlbumAccentSource.BALANCED
-            val accent = rememberPlayingAccent(albumArt, preferences, appearance, accentSource)
+            // The menu has no look of its own to pick; it wears the queue's, ground and rows, so
+            // the lists stay one family whatever the theme - see WindowTheme.
+            val theme = rememberWindowTheme(prefs, viewModel.albumArt, viewModel.backdropArt)
 
             val openShortcut = shortcutDetail
             val shortcutTracks = rememberShortcutTracks(
@@ -176,10 +153,8 @@ class MenuActivity : ComponentActivity() {
             MenuScreen(
                     content = content,
                     alwaysPickCenter = alwaysPickCenter,
-                    coverStyle = coverStyle,
-                    accentColor = accent,
+                    theme = theme,
                     detail = shortcutDetail,
-                    accentSource = accentSource,
                     onActionClick = { index -> returnAction(index) },
                     onHelpClick = { returnHelp() },
                     onEntryClick = { listId, entryId -> returnCustomEntry(listId, entryId) },
@@ -196,49 +171,6 @@ class MenuActivity : ComponentActivity() {
             )
             }
         }
-    }
-
-    /**
-     * The playing album's colour, seeded from [AlbumPaletteCache] so a menu opened over a cover the
-     * player has already read is in that colour from its first frame, as the panel screens are.
-     * The raw album palette is then put through the face's colour treatment, Normal colour and
-     * Tone, exactly like the now-playing screen. With no cover, the app accent follows that same
-     * route rather than falling back to the fixed resource green.
-     */
-    @Composable
-    private fun rememberPlayingAccent(
-            art: Bitmap?,
-            prefs: SharedPreferences?,
-            appearance: com.svartifoss.snfell.common.AppearanceContext?,
-            source: AlbumAccentSource
-    ): Color {
-        val themeAccent = prefs?.let {
-            PanelAppearanceResolver.parseHexColorOrNull(
-                    Preferences.getString(it, MiscPreferences.WEAR_PHONE_ACCENT_COLOR))
-        } ?: getColor(R.color.theme_accent)
-        val fallbackTriad = PanelTriad(
-                themeAccent,
-                PanelAppearanceResolver.albumToneFallback(themeAccent, .42f),
-                PanelAppearanceResolver.albumToneFallback(themeAccent, .68f))
-        val needSeed = prefs != null && appearance != null &&
-                PanelAppearanceResolver.materialSeedNeeded(prefs, appearance)
-        val seed = AlbumPaletteCache.get(art, source, needSeed)
-        fun resolve(raw: PanelTriad): Color = Color(
-                if (prefs != null && appearance != null) {
-                    PanelAppearanceResolver.globalTriad(prefs, appearance, raw, themeAccent).primary
-                } else {
-                    raw.primary
-                })
-        var accent by remember(art, prefs, appearance, source, themeAccent) {
-            mutableStateOf(resolve(seed ?: fallbackTriad))
-        }
-        LaunchedEffect(art, prefs, appearance, source, themeAccent) {
-            if (seed != null || art == null) return@LaunchedEffect
-            PanelAppearanceResolver.albumTriad(art, source, themeAccent, needSeed) { triad ->
-                accent = resolve(triad)
-            }
-        }
-        return accent
     }
 
     /** singleTop: a custom list arriving while the actions menu is open swaps the content in

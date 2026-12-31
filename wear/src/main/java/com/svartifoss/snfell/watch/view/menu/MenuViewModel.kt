@@ -115,6 +115,7 @@ class MenuViewModel @Inject constructor(
 
     /** The playing cover, for the album colour the menu is washed in. */
     val albumArt = phoneConnection.albumArt
+    val backdropArt = phoneConnection.backdropArt
 
     /** Where the open shortcut's screen asks the phone for its songs. */
     val shortcutTracksSource = ShortcutTracksSource(phoneConnection.shortcutTracks) { link, explicit, id ->
