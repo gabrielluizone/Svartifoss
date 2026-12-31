@@ -864,6 +864,8 @@
     <string name="wear_color_treatment_description_subtle">Quasi grigio, con un tocco del colore della copertina</string>
     <string name="wear_color_treatment_name_backdrop">Colore dello sfondo</string>
     <string name="wear_color_treatment_description_backdrop">Il colore dello sfondo della copertina, in primo piano</string>
+    <string name="wear_color_treatment_name_highlight">Colore in risalto</string>
+    <string name="wear_color_treatment_description_highlight">La parte più colorata della copertina, anche se piccola</string>
     <string-array name="wear_volume_layout_entries">
         <item>Arco ai bordi (sinistra)</item>
         <item>Arco ai bordi (alto)</item>
@@ -1373,6 +1375,8 @@
     <string name="setting_dynamic_accent_color_description">Se attivato, il colore accento (SeekBar, elemento attivo della coda) si adatta automaticamente al colore dominante della copertina attuale.</string>
     <string name="setting_desaturated_color">Colore desaturato</string>
     <string name="setting_desaturated_color_description">Regola la saturazione e la luminosità del colore estratto per garantire alta leggibilità e contrasto a seconda del tema attivo.</string>
+    <string name="setting_accent_follows_watch">Come i colori dell’orologio</string>
+    <string name="setting_accent_follows_watch_description">Usa il colore principale che il tema attuale dell’orologio dà alla copertina, così app e orologio si somigliano</string>
 
     <string name="queue_header">Coda di riproduzione</string>
     <string name="queue_unavailable">Coda non disponibile</string>

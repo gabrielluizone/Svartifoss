@@ -856,6 +856,8 @@
     <string name="wear_color_treatment_description_subtle">Casi gris, con un toque del color de la portada</string>
     <string name="wear_color_treatment_name_backdrop">Color de fondo</string>
     <string name="wear_color_treatment_description_backdrop">El color del fondo de la portada, en primer plano</string>
+    <string name="wear_color_treatment_name_highlight">Color destacado</string>
+    <string name="wear_color_treatment_description_highlight">La parte más colorida de la portada, aunque sea pequeña</string>
     <string-array name="wear_volume_layout_entries">
         <item>Arco de borde (izquierda)</item>
         <item>Arco de borde (alto)</item>
@@ -1365,6 +1367,8 @@
     <string name="setting_dynamic_accent_color_description">Cuando está activado, el color de acento (barra de búsqueda, elemento activo de la cola) se adapta automáticamente al color dominante de la carátula actual.</string>
     <string name="setting_desaturated_color">Color desaturado</string>
     <string name="setting_desaturated_color_description">Ajusta la saturación y el brillo del color extraído para garantizar alta legibilidad y contraste según el tema activo.</string>
+    <string name="setting_accent_follows_watch">Igual que el reloj</string>
+    <string name="setting_accent_follows_watch_description">Usa el color principal que el tema actual del reloj da a la portada, para que la app y el reloj se vean iguales</string>
 
     <string name="queue_header">Cola de reproducción</string>
     <string name="queue_unavailable">Cola no disponible</string>

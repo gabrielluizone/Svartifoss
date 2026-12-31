@@ -958,6 +958,8 @@
     <string name="wear_color_treatment_description_subtle">近乎灰色，帶一點封面的顏色</string>
     <string name="wear_color_treatment_name_backdrop">背景色</string>
     <string name="wear_color_treatment_description_backdrop">封面背景的顏色，凸顯出來</string>
+    <string name="wear_color_treatment_name_highlight">亮點色</string>
+    <string name="wear_color_treatment_description_highlight">封面上顏色最鮮明的部分，哪怕很小</string>
     <string name="setting_wear_title_font_weight">標題字重</string>
     <string name="setting_wear_title_font_italic">標題斜體</string>
     <string name="setting_wear_title_font_scale">標題大小</string>
@@ -2127,6 +2129,8 @@
     <string name="setting_dynamic_accent_color_description">啟用後，強調色（搜尋列、作用中的佇列項目）會自動配合目前專輯封面的主要顏色。</string>
     <string name="setting_desaturated_color">低飽和顏色</string>
     <string name="setting_desaturated_color_description">調整擷取顏色的飽和度與亮度，以依目前主題確保高可讀性與對比。</string>
+    <string name="setting_accent_follows_watch">與手錶配色一致</string>
+    <string name="setting_accent_follows_watch_description">使用手錶目前主題為封面給出的主色，讓應用程式和手錶看起來一樣</string>
 
     <string name="queue_header">播放佇列</string>
     <string name="queue_unavailable">佇列無法使用</string>

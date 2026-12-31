@@ -29,6 +29,7 @@ internal object ColorTreatmentCatalog {
         "material_you" -> R.string.wear_color_treatment_name_material_you
         "expressive" -> R.string.wear_color_treatment_name_expressive
         "backdrop" -> R.string.wear_color_treatment_name_backdrop
+        "highlight" -> R.string.wear_color_treatment_name_highlight
         "vivid" -> R.string.wear_color_treatment_name_vivid
         "true_color" -> R.string.wear_color_treatment_name_true_color
         "subtle" -> R.string.wear_color_treatment_name_subtle
@@ -52,6 +53,7 @@ internal object ColorTreatmentCatalog {
         "material_you" -> R.string.wear_color_treatment_description_material_you
         "expressive" -> R.string.wear_color_treatment_description_expressive
         "backdrop" -> R.string.wear_color_treatment_description_backdrop
+        "highlight" -> R.string.wear_color_treatment_description_highlight
         "vivid" -> R.string.wear_color_treatment_description_vivid
         "true_color" -> R.string.wear_color_treatment_description_true_color
         "subtle" -> R.string.wear_color_treatment_description_subtle

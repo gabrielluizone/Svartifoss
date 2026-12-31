@@ -961,6 +961,8 @@
     <string name="wear_color_treatment_description_subtle">Майже сірий, з відтінком кольору обкладинки</string>
     <string name="wear_color_treatment_name_backdrop">Колір тла</string>
     <string name="wear_color_treatment_description_backdrop">Колір тла обкладинки, виведений наперед</string>
+    <string name="wear_color_treatment_name_highlight">Яскравий колір</string>
+    <string name="wear_color_treatment_description_highlight">Найбарвистіша частина обкладинки, навіть невелика</string>
     <string name="setting_wear_title_font_weight">Насиченість назви</string>
     <string name="setting_wear_title_font_italic">Курсивна назва</string>
     <string name="setting_wear_title_font_scale">Розмір назви</string>
@@ -2130,6 +2132,8 @@
     <string name="setting_dynamic_accent_color_description">Якщо ввімкнено, акцентний колір (смуга перемотування, активний елемент черги) автоматично адаптується до домінантного кольору поточної обкладинки.</string>
     <string name="setting_desaturated_color">Приглушений колір</string>
     <string name="setting_desaturated_color_description">Регулює насиченість і яскравість виділеного кольору, щоб гарантувати високу читабельність і контраст залежно від активної теми.</string>
+    <string name="setting_accent_follows_watch">Як кольори годинника</string>
+    <string name="setting_accent_follows_watch_description">Використовує основний колір, який поточна тема годинника дає обкладинці, щоб застосунок і годинник виглядали однаково</string>
 
     <string name="queue_header">Черга відтворення</string>
     <string name="queue_unavailable">Черга недоступна</string>

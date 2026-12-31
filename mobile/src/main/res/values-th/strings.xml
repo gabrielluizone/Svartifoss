@@ -958,6 +958,8 @@
     <string name="wear_color_treatment_description_subtle">เกือบเป็นสีเทา มีสีของปกแฝงอยู่เล็กน้อย</string>
     <string name="wear_color_treatment_name_backdrop">สีพื้นหลัง</string>
     <string name="wear_color_treatment_description_backdrop">สีพื้นหลังของปก นำมาไว้ด้านหน้า</string>
+    <string name="wear_color_treatment_name_highlight">สีเด่น</string>
+    <string name="wear_color_treatment_description_highlight">ส่วนที่มีสีสันที่สุดของปก แม้จะเล็กก็ตาม</string>
     <string name="setting_wear_title_font_weight">น้ำหนักชื่อเพลง</string>
     <string name="setting_wear_title_font_italic">ชื่อเพลงตัวเอียง</string>
     <string name="setting_wear_title_font_scale">ขนาดชื่อเพลง</string>
@@ -2127,6 +2129,8 @@
     <string name="setting_dynamic_accent_color_description">เมื่อเปิด สีเน้น (แถบเลื่อนตำแหน่ง, รายการคิวที่ใช้งาน) จะปรับตามสีเด่นของภาพปกปัจจุบันโดยอัตโนมัติ</string>
     <string name="setting_desaturated_color">สีลดความอิ่มตัว</string>
     <string name="setting_desaturated_color_description">ปรับความอิ่มตัวและความสว่างของสีที่ดึงมาเพื่อให้มั่นใจว่าอ่านง่ายและมีคอนทราสต์สูงตามธีมที่ใช้งาน</string>
+    <string name="setting_accent_follows_watch">ใช้สีตามนาฬิกา</string>
+    <string name="setting_accent_follows_watch_description">ใช้สีหลักที่ธีมปัจจุบันของนาฬิกาให้กับปก เพื่อให้แอปและนาฬิกาดูเหมือนกัน</string>
 
     <string name="queue_header">คิวการเล่น</string>
     <string name="queue_unavailable">คิวไม่พร้อมใช้งาน</string>

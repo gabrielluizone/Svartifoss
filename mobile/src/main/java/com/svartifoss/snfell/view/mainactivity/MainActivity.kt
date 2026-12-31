@@ -38,6 +38,7 @@ import com.svartifoss.snfell.view.ActivityResultReceiver
 import com.svartifoss.snfell.view.CoverAccent
 import com.svartifoss.snfell.view.FabFragment
 import com.svartifoss.snfell.view.LyraAccent
+import com.svartifoss.snfell.view.watchface.WatchThemeAccent
 import com.svartifoss.snfell.view.LyraSheet
 import com.svartifoss.snfell.view.TitledActivity
 import com.svartifoss.snfell.view.actionlist.ActionsFragment
@@ -70,7 +71,9 @@ import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.lifecycleScope
 import com.svartifoss.snfell.update.UpdateGateway
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import com.matejdro.wearutils.companionnotice.WearCompanionPhoneActivity
 import com.matejdro.wearutils.preferences.definition.Preferences
 import dagger.android.AndroidInjection
@@ -240,7 +243,12 @@ class MainActivity : WearCompanionPhoneActivity(),
     }
 
     private val preferenceChangeListener = android.content.SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
-        if (key == "dynamic_accent_color" || key == "desaturated_color" || key == "custom_accent_color") {
+        val followsWatch = key == LyraAccent.FOLLOWS_WATCH_PREF ||
+                (WatchThemeAccent.affectedBy(key) &&
+                        PreferenceManager.getDefaultSharedPreferences(this)
+                                .getBoolean(LyraAccent.FOLLOWS_WATCH_PREF, false))
+        if (key == "dynamic_accent_color" || key == "desaturated_color" || key == "custom_accent_color" ||
+                followsWatch) {
             // Same artwork, a different rule for turning it into a colour: forget the last
             // extraction so it runs again instead of being recognised as already done.
             lastPaletteArt = null
@@ -901,6 +909,28 @@ class MainActivity : WearCompanionPhoneActivity(),
         }
 
         val generation = ++paletteGeneration
+        if (prefs.getBoolean(LyraAccent.FOLLOWS_WATCH_PREF, false)) {
+            // The colour the watch's current theme gives this cover, worked out the way the watch
+            // does it (WatchThemeAccent), so the app and the wrist wear the same colour.
+            val watchSide = connectedWatchInfo().value?.watchInfo
+                    ?.let { minOf(it.displayWidth, it.displayHeight) }?.coerceAtLeast(0) ?: 0
+            lifecycleScope.launch {
+                val watchColor = withContext(Dispatchers.Default) {
+                    runCatching { WatchThemeAccent.of(prefs, art, watchSide) }.getOrNull()
+                }
+                if (generation != paletteGeneration || art !== lastPaletteArt) return@launch
+                // Moved only as far as a mark needs to be seen on the app's background: softening
+                // it as well would undo the match.
+                val extracted = CoverAccent.of(
+                        watchColor ?: resolveDefaultAccent(),
+                        desaturated = false,
+                        background = PhoneTheme.background(this@MainActivity))
+                val alreadyShowing = extracted == dynamicAccentColor && extracted == lastAppliedAccentColor
+                dynamicAccentColor = extracted
+                if (!alreadyShowing) applyAccentColor(extracted)
+            }
+            return
+        }
         Palette.from(art).generate { palette ->
             if (generation != paletteGeneration || art !== lastPaletteArt) {
                 return@generate

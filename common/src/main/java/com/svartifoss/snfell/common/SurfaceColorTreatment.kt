@@ -25,7 +25,8 @@ import com.svartifoss.snfell.common.color.SchemeVariant
  *    the app's original look, kept exactly as it was, including the quirk that a colourless cover
  *    is given a colour (see [ColorHarmony.promoteNeutralAccent]). Expressive is the default.
  *    [BACKDROP] ("Backdrop color") is the third classic treatment: the same swatches, led by the
- *    colour of the cover's background rather than by its most striking colour.
+ *    colour of the cover's background rather than by its most striking colour, and [HIGHLIGHT]
+ *    ("Highlight color") is its counterpart, led by the most colourful part of the cover.
  *
  * [NORMAL] is neither: one colour the user picked. An older watch that receives a value it does not
  * know parses it as the [fromPreference] default (Expressive for the face-wide setting), the
@@ -71,7 +72,17 @@ enum class SurfaceColorTreatment {
      * behind pale olive figures, where Album palette's choice between the two was a near tie and
      * the wrist landed on the background, as a lively mint. Here it is a choice instead of a tie.
      */
-    BACKDROP;
+    BACKDROP,
+
+    /**
+     * The most colourful part of the cover ([selectHighlightColour]: the visible colour with the
+     * widest spread between its channels, as long as it is more than a speck) leads, brought up
+     * the same way; the cover's own colours follow. Stored as `highlight`.
+     *
+     * [BACKDROP]'s counterpart, asked for on the same cover: where that one always takes the
+     * grey-green room of Sukkubys' *Promise*, this one always takes the pale olive of its figures.
+     */
+    HIGHLIGHT;
 
     /** True when this treatment builds its palette from the album art rather than a fixed color. */
     val isAlbumDerived: Boolean
@@ -92,7 +103,7 @@ enum class SurfaceColorTreatment {
             ANALOGOUS -> SchemeVariant.ANALOGOUS
             MONOCHROME -> SchemeVariant.MONOCHROME
             DUOTONE -> SchemeVariant.DUOTONE
-            FOLLOW, NORMAL, DESATURATED, EXPRESSIVE, BACKDROP -> null
+            FOLLOW, NORMAL, DESATURATED, EXPRESSIVE, BACKDROP, HIGHLIGHT -> null
         }
 
     fun resolveAgainst(global: SurfaceColorTreatment): SurfaceColorTreatment =
@@ -109,6 +120,9 @@ enum class SurfaceColorTreatment {
 
         /** The stored value of [BACKDROP]. */
         const val BACKDROP_VALUE = "backdrop"
+
+        /** The stored value of [HIGHLIGHT]. */
+        const val HIGHLIGHT_VALUE = "highlight"
 
         /**
          * Whether any of [values] - the stored face-wide and per-element treatment settings -
@@ -139,6 +153,7 @@ enum class SurfaceColorTreatment {
             TRUE_COLOR_VALUE -> TRUE_COLOR
             SUBTLE_VALUE -> SUBTLE
             BACKDROP_VALUE -> BACKDROP
+            HIGHLIGHT_VALUE -> HIGHLIGHT
             "album" -> if (legacyDesaturated) DESATURATED else EXPRESSIVE
             else -> default
         }

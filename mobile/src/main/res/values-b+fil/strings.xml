@@ -980,6 +980,8 @@ Kung nararanasan mo ito, maaari mong i-enable ang opsyong ito para tuluyang i-di
     <string name="wear_color_treatment_description_subtle">Halos kulay abo, may bahid ng kulay ng cover</string>
     <string name="wear_color_treatment_name_backdrop">Kulay ng likuran</string>
     <string name="wear_color_treatment_description_backdrop">Ang kulay ng likuran ng cover, inilabas sa harap</string>
+    <string name="wear_color_treatment_name_highlight">Kulay ng tampok</string>
+    <string name="wear_color_treatment_description_highlight">Ang pinakamakulay na bahagi ng cover, kahit maliit</string>
     <string name="setting_wear_title_font_weight">Weight ng title</string>
     <string name="setting_wear_title_font_italic">Italic na title</string>
     <string name="setting_wear_title_font_scale">Laki ng title</string>
@@ -2151,6 +2153,8 @@ Tuwing pina-vibrate ng Vibration Center ang relo, magpapakita ang Svartifoss ng 
     <string name="setting_dynamic_accent_color_description">Kapag enabled, awtomatikong umaangkop ang accent color (SeekBar, active queue item) sa dominanteng kulay ng kasalukuyang album art.</string>
     <string name="setting_desaturated_color">Desaturated na kulay</string>
     <string name="setting_desaturated_color_description">Ina-adjust ang saturation at brightness ng nakuhang kulay para matiyak ang mataas na readability at contrast ayon sa aktibong theme.</string>
+    <string name="setting_accent_follows_watch">Itugma sa kulay ng relo</string>
+    <string name="setting_accent_follows_watch_description">Ginagamit ang pangunahing kulay na ibinibigay ng kasalukuyang tema ng relo sa cover, para magkamukha ang app at ang relo</string>
 
     <string name="queue_header">Mga nakapilang tugtugin</string>
     <string name="queue_unavailable">Hindi available ang queue</string>

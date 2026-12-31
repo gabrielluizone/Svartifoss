@@ -958,6 +958,8 @@
     <string name="wear_color_treatment_description_subtle">Hampir kelabu, dengan sedikit warna kulit album</string>
     <string name="wear_color_treatment_name_backdrop">Warna latar</string>
     <string name="wear_color_treatment_description_backdrop">Warna latar kulit album, ditonjolkan</string>
+    <string name="wear_color_treatment_name_highlight">Warna sorotan</string>
+    <string name="wear_color_treatment_description_highlight">Bahagian kulit album yang paling berwarna, walaupun kecil</string>
     <string name="setting_wear_title_font_weight">Ketebalan tajuk</string>
     <string name="setting_wear_title_font_italic">Tajuk condong</string>
     <string name="setting_wear_title_font_scale">Saiz tajuk</string>
@@ -2127,6 +2129,8 @@
     <string name="setting_dynamic_accent_color_description">Apabila didayakan, warna aksen (bar carian, item giliran aktif) menyesuaikan diri secara automatik dengan warna dominan seni album semasa.</string>
     <string name="setting_desaturated_color">Warna kurang tepu</string>
     <string name="setting_desaturated_color_description">Melaraskan ketepuan dan kecerahan warna yang diekstrak untuk menjamin kebolehbacaan dan kontras tinggi bergantung pada tema aktif.</string>
+    <string name="setting_accent_follows_watch">Padankan warna jam</string>
+    <string name="setting_accent_follows_watch_description">Menggunakan warna utama yang diberi tema jam semasa kepada kulit album, supaya apl dan jam kelihatan sama</string>
 
     <string name="queue_header">Giliran main balik</string>
     <string name="queue_unavailable">Giliran tidak tersedia</string>

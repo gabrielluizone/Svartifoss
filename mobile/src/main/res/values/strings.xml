@@ -1332,8 +1332,10 @@
     <string name="wear_color_treatment_description_subtle">Almost gray, with a hint of the cover’s color</string>
     <string name="wear_color_treatment_name_backdrop">Backdrop color</string>
     <string name="wear_color_treatment_description_backdrop">The color of the cover’s background, brought forward</string>
+    <string name="wear_color_treatment_name_highlight">Highlight color</string>
+    <string name="wear_color_treatment_description_highlight">The most colorful part of the cover, even a small one</string>
     <!-- The order is the picker's: Normal, the soft classic, Material You, the classic album
-         palette and its backdrop-led sibling, Android's other Material styles (Vivid, True color, Subtle), then the
+         palette and its backdrop- and highlight-led siblings, Android's other Material styles (Vivid, True color, Subtle), then the
          harmonies. Values are stored, never renamed; labels live in the strings
          above so no locale carries a copy of these arrays to fall out of step with them. -->
     <string-array name="wear_color_treatment_entries">
@@ -1342,6 +1344,7 @@
         <item>@string/wear_color_treatment_name_material_you</item>
         <item>@string/wear_color_treatment_name_expressive</item>
         <item>@string/wear_color_treatment_name_backdrop</item>
+        <item>@string/wear_color_treatment_name_highlight</item>
         <item>@string/wear_color_treatment_name_vivid</item>
         <item>@string/wear_color_treatment_name_true_color</item>
         <item>@string/wear_color_treatment_name_subtle</item>
@@ -1358,6 +1361,7 @@
         <item>@string/wear_color_treatment_name_material_you</item>
         <item>@string/wear_color_treatment_name_expressive</item>
         <item>@string/wear_color_treatment_name_backdrop</item>
+        <item>@string/wear_color_treatment_name_highlight</item>
         <item>@string/wear_color_treatment_name_vivid</item>
         <item>@string/wear_color_treatment_name_true_color</item>
         <item>@string/wear_color_treatment_name_subtle</item>
@@ -1374,6 +1378,7 @@
         <item>material_you</item>
         <item>expressive</item>
         <item>backdrop</item>
+        <item>highlight</item>
         <item>vivid</item>
         <item>true_color</item>
         <item>subtle</item>
@@ -1389,6 +1394,7 @@
         <item>material_you</item>
         <item>expressive</item>
         <item>backdrop</item>
+        <item>highlight</item>
         <item>vivid</item>
         <item>true_color</item>
         <item>subtle</item>
@@ -3125,6 +3131,8 @@
     <string name="setting_dynamic_accent_color_description">When enabled, the accent color (SeekBar, active queue item) automatically adapts to the dominant color of the current album art.</string>
     <string name="setting_desaturated_color">Desaturated color</string>
     <string name="setting_desaturated_color_description">Adjusts the saturation and brightness of the extracted color to guarantee high readability and contrast depending on the active theme.</string>
+    <string name="setting_accent_follows_watch">Match the watch\'s colors</string>
+    <string name="setting_accent_follows_watch_description">Uses the main color the watch\'s current theme gives the cover, so the app and the watch look the same</string>
 
     <string name="queue_item_now_playing">Now playing</string>
     <string name="queue_item_unknown_title">Unknown track</string>

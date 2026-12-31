@@ -1297,6 +1297,8 @@
     <string name="wear_color_treatment_description_subtle">கிட்டத்தட்ட சாம்பல், அட்டையின் நிறத்தின் லேசான சாயலுடன்</string>
     <string name="wear_color_treatment_name_backdrop">பின்னணி நிறம்</string>
     <string name="wear_color_treatment_description_backdrop">அட்டையின் பின்னணி நிறம், முன்னிறுத்தப்பட்டது</string>
+    <string name="wear_color_treatment_name_highlight">தனித்த நிறம்</string>
+    <string name="wear_color_treatment_description_highlight">அட்டையின் மிக வண்ணமயமான பகுதி, சிறியதாக இருந்தாலும்</string>
     <string name="setting_wear_title_font_weight">தலைப்பு எடை</string>
     <string name="setting_wear_title_font_italic">சாய்வு தலைப்பு</string>
     <string name="setting_wear_title_font_scale">தலைப்பு அளவு</string>
@@ -2162,6 +2164,8 @@
     <string name="setting_dynamic_accent_color_description">இதை இயக்கினால் accent நிறம் (SeekBar, செயலில் உள்ள queue item) தற்போதைய album artwork-இன் ஆதிக்க நிறத்துக்கு தானாக ஏற்படும்.</string>
     <string name="setting_desaturated_color">நிறச்செறிவு குறைந்த நிறம்</string>
     <string name="setting_desaturated_color_description">செயலில் உள்ள theme-க்கு ஏற்ப அதிக வாசிப்புத்திறன் மற்றும் மாறுபாட்டை உறுதிப்படுத்த எடுக்கப்பட்ட நிறத்தின் saturation மற்றும் brightness-ஐச் சரிசெய்கிறது.</string>
+    <string name="setting_accent_follows_watch">கடிகாரத்தின் நிறங்களுக்கு இணையாக</string>
+    <string name="setting_accent_follows_watch_description">கடிகாரத்தின் தற்போதைய தீம் அட்டைக்குத் தரும் முதன்மை நிறத்தைப் பயன்படுத்துகிறது, ஆப்பும் கடிகாரமும் ஒன்றுபோல் தெரிய</string>
     <string name="queue_header">வரிசை இயக்கம்</string>
     <string name="queue_unavailable">Queue கிடைக்கவில்லை</string>
     <string name="setting_custom_accent_color">Accent நிறம்</string>

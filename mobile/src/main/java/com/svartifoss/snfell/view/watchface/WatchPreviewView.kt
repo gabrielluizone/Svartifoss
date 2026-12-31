@@ -144,10 +144,6 @@ import android.os.Build
 import com.svartifoss.snfell.common.AlbumAccentSource
 import com.svartifoss.snfell.common.AlbumArtFilter
 import com.svartifoss.snfell.common.ColorHarmony
-import com.svartifoss.snfell.common.SwatchInfo
-import com.svartifoss.snfell.common.companionCandidates
-import com.svartifoss.snfell.common.selectBackdropColour
-import com.svartifoss.snfell.common.selectPrimaryAccent
 import com.svartifoss.snfell.common.color.AlbumSeedExtraction
 import com.svartifoss.snfell.common.color.BackdropBand
 import com.svartifoss.snfell.common.color.Legibility
@@ -571,6 +567,8 @@ class WatchPreviewView @JvmOverloads constructor(
     private var liveTertiaryAccent: Int? = null
     /** The colour of the live cover's background, for the Backdrop color treatment. */
     private var liveBackdrop: Int? = null
+    /** The most colourful part of the live cover, for the Highlight color treatment. */
+    private var liveHighlight: Int? = null
     private var livePlaying: Boolean? = null
     private var livePositionMs: Long = -1
     private var liveDurationMs: Long = -1
@@ -2343,42 +2341,17 @@ class WatchPreviewView @JvmOverloads constructor(
         liveSecondaryAccent = null
         liveTertiaryAccent = null
         liveBackdrop = null
+        liveHighlight = null
         liveAccentSource = albumAccentSource
         updateLiveMaterialSeed()
-        readColors { bitmap ->
-            val p = Palette.from(bitmap).generate()
-            val preferredColors = listOfNotNull(
-                    p.vibrantSwatch,
-                    p.mutedSwatch,
-                    p.lightVibrantSwatch,
-                    p.darkVibrantSwatch,
-                    p.lightMutedSwatch,
-                    p.darkMutedSwatch,
-                    p.dominantSwatch
-            ).map { it.rgb }.distinct()
-            val swatches = p.swatches.map { SwatchInfo(it.rgb, it.population) }
-            val primary = selectPrimaryAccent(
-                    p.vibrantSwatch?.let { SwatchInfo(it.rgb, it.population) },
-                    swatches,
-                    AlbumAccentSource.fromPreference(albumAccentSource)
-            ) ?: preferredColors.firstOrNull() ?: return@readColors
-            val albumColors = p.swatches.sortedByDescending { it.population }
-                    .map { it.rgb }
-                    .distinct()
-            // Named tonal swatches first (Palette specifically chooses them to be distinct from
-            // each other), population-ranked raw swatches only as a fallback - mirrors the
-            // watch's selectAlbumCompanionColors ordering, see MainActivity.kt's palette
-            // extraction for why: two of the most-populous swatches are often near-duplicate
-            // shades of the same dominant hue.
-            val companions = companionCandidates(primary, preferredColors + albumColors, swatches)
-                    .distinct().filter { it != primary }
-            val secondary = companions.getOrNull(0)
-            val tertiary = companions.getOrNull(1)
-            liveAccent = primary
-            liveSecondaryAccent = secondary
-            liveTertiaryAccent = tertiary
-            liveBackdrop = selectBackdropColour(swatches)
-        }
+        val colors = readColors { bitmap ->
+            WatchAlbumColors.read(bitmap, AlbumAccentSource.fromPreference(albumAccentSource))
+        } ?: return
+        liveAccent = colors.primary
+        liveSecondaryAccent = colors.secondary
+        liveTertiaryAccent = colors.tertiary
+        liveBackdrop = colors.backdrop
+        liveHighlight = colors.highlight
     }
 
     private fun candidateFor(key: String): Any? = when {
@@ -2810,7 +2783,8 @@ class WatchPreviewView @JvmOverloads constructor(
             colorHueShift,
             normalColorMulti,
             rawMaterialSeed(),
-            rawBackdrop())
+            rawBackdrop(),
+            rawHighlight())
 
     private fun albumAccent(): Int = globalTriad().primary
 
@@ -3574,7 +3548,8 @@ class WatchPreviewView @JvmOverloads constructor(
                 colorHueShift,
                 normalColorMulti,
                 rawMaterialSeed(),
-                rawBackdrop())
+                rawBackdrop(),
+                rawHighlight())
     }
 
     private fun resolveTint(
@@ -3622,6 +3597,14 @@ class WatchPreviewView @JvmOverloads constructor(
 
     /** [rawBackdrop], for the treatment picker's swatches. */
     fun currentBackdrop(): Int? = rawBackdrop()
+
+    /** The live cover's most colourful part, read by the Highlight color treatment; null for the
+     *  sample media, like [rawBackdrop]. */
+    private fun rawHighlight(): Int? =
+            if (usesSyntheticGalleryMedia() || liveAccent == null) null else liveHighlight
+
+    /** [rawHighlight], for the treatment picker's swatches. */
+    fun currentHighlight(): Int? = rawHighlight()
 
     private fun volumeSecondaryAccent(): Int =
             resolveSecondaryTint(volumeColorMode, volumeCustomColor, false)

@@ -960,6 +960,8 @@
     <string name="wear_color_treatment_description_subtle">כמעט אפור, עם נגיעה מצבע העטיפה</string>
     <string name="wear_color_treatment_name_backdrop">צבע הרקע</string>
     <string name="wear_color_treatment_description_backdrop">צבע הרקע של העטיפה, בקדמת הבמה</string>
+    <string name="wear_color_treatment_name_highlight">צבע בולט</string>
+    <string name="wear_color_treatment_description_highlight">החלק הצבעוני ביותר בעטיפה, גם אם הוא קטן</string>
     <string name="setting_wear_title_font_weight">משקל כותרת</string>
     <string name="setting_wear_title_font_italic">כותרת נטויה</string>
     <string name="setting_wear_title_font_scale">גודל כותרת</string>
@@ -2129,6 +2131,8 @@
     <string name="setting_dynamic_accent_color_description">כאשר מופעל, צבע ההדגשה (סרגל חיפוש, פריט תור פעיל) מותאם אוטומטית לצבע הדומיננטי של עטיפת האלבום הנוכחית.</string>
     <string name="setting_desaturated_color">צבע מופחת רוויה</string>
     <string name="setting_desaturated_color_description">מתאים את הרוויה והבהירות של הצבע שחולץ כדי להבטיח קריאות וניגודיות גבוהות בהתאם לערכת הנושא הפעילה.</string>
+    <string name="setting_accent_follows_watch">התאמה לצבעי השעון</string>
+    <string name="setting_accent_follows_watch_description">משתמש בצבע הראשי שערכת הנושא הנוכחית של השעון נותנת לעטיפה, כדי שהאפליקציה והשעון ייראו אותו דבר</string>
 
     <string name="queue_header">תור השמעה</string>
     <string name="queue_unavailable">התור אינו זמין</string>

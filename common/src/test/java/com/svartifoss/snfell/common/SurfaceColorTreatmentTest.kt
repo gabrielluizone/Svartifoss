@@ -219,6 +219,9 @@ class SurfaceColorTreatmentTest {
         assertNull(SurfaceColorTreatment.BACKDROP.materialVariant)
         assertTrue(SurfaceColorTreatment.BACKDROP.isAlbumDerived)
         assertFalse(SurfaceColorTreatment.needsMaterialSeed(listOf("backdrop")))
+        assertEquals(SurfaceColorTreatment.HIGHLIGHT, SurfaceColorTreatment.fromPreference("highlight"))
+        assertNull(SurfaceColorTreatment.HIGHLIGHT.materialVariant)
+        assertTrue(SurfaceColorTreatment.HIGHLIGHT.isAlbumDerived)
     }
 
     @Test
@@ -228,9 +231,9 @@ class SurfaceColorTreatmentTest {
         val pale = 0xC8D0B0
         // The usual accent is the olive: it follows the room, then the next colour.
         assertEquals(listOf(olive, pale),
-                SurfacePaletteResolver.backdropCompanions(room, olive, pale, room))
+                SurfacePaletteResolver.companionsAfter(room, olive, pale, room))
         // When the background already is the accent, nothing is listed twice.
         assertEquals(listOf(pale),
-                SurfacePaletteResolver.backdropCompanions(room, room, pale, pale))
+                SurfacePaletteResolver.companionsAfter(room, room, pale, pale))
     }
 }

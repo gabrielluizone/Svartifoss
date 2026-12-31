@@ -13,7 +13,8 @@ internal object SettingsSearchTargetResolver {
     data class Target(val key: String, val redirected: Boolean)
 
     /** What the app's accent is made of, while the system does not give it. */
-    val OWN_ACCENT_ROWS = setOf("dynamic_accent_color", "desaturated_color", "custom_accent_color")
+    val OWN_ACCENT_ROWS = setOf(
+            "dynamic_accent_color", "desaturated_color", "accent_follows_watch", "custom_accent_color")
 
     fun resolve(
             key: String,
@@ -25,7 +26,7 @@ internal object SettingsSearchTargetResolver {
             key in OWN_ACCENT_ROWS && usesSystemColors -> PhoneTheme.SYSTEM_COLORS_KEY
             key == "update_include_prereleases" &&
                     !readBoolean("update_check_enabled", true) -> "update_check_enabled"
-            key == "desaturated_color" &&
+            (key == "desaturated_color" || key == "accent_follows_watch") &&
                     !readBoolean("dynamic_accent_color", true) -> "dynamic_accent_color"
             key == PlaybackNotificationPolicy.CLOSE_KEY &&
                     readString(PlaybackNotificationPolicy.DURATION_KEY, PlaybackNotificationPolicy.DEFAULT) ==

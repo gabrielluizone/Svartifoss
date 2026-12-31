@@ -139,6 +139,14 @@
             android:dependency="dynamic_accent_color"
             android:layout="@layout/pref_switch_item" />
 
+        <com.matejdro.wearutils.preferences.compat.SwitchPreferenceEx
+            android:key="accent_follows_watch"
+            android:defaultValue="false"
+            android:title="@string/setting_accent_follows_watch"
+            android:summary="@string/setting_accent_follows_watch_description"
+            android:dependency="dynamic_accent_color"
+            android:layout="@layout/pref_switch_item" />
+
         <com.svartifoss.snfell.view.settings.ColorDotPreference
             android:key="custom_accent_color"
             android:icon="@drawable/ic_palette"

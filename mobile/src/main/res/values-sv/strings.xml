@@ -980,6 +980,8 @@ Om du upplever detta kan du aktivera alternativet för att helt inaktivera dubbe
     <string name="wear_color_treatment_description_subtle">Nästan grå, med en antydan av omslagets färg</string>
     <string name="wear_color_treatment_name_backdrop">Bakgrundsfärg</string>
     <string name="wear_color_treatment_description_backdrop">Färgen i omslagets bakgrund, framlyft</string>
+    <string name="wear_color_treatment_name_highlight">Framhävningsfärg</string>
+    <string name="wear_color_treatment_description_highlight">Den mest färgstarka delen av omslaget, även en liten</string>
     <string name="setting_wear_title_font_weight">Titelvikt</string>
     <string name="setting_wear_title_font_italic">Kursiv titel</string>
     <string name="setting_wear_title_font_scale">Titelstorlek</string>
@@ -2151,6 +2153,8 @@ När Vibration Center får klockan att vibrera visar Svartifoss en popup med avi
     <string name="setting_dynamic_accent_color_description">När detta är aktiverat anpassas accentfärgen (SeekBar, aktiv köpost) automatiskt till den dominerande färgen i det aktuella albumomslaget.</string>
     <string name="setting_desaturated_color">Nedtonad färg</string>
     <string name="setting_desaturated_color_description">Justerar mättnad och ljusstyrka för den extraherade färgen för att garantera hög läsbarhet och kontrast beroende på det aktiva temat.</string>
+    <string name="setting_accent_follows_watch">Följ klockans färger</string>
+    <string name="setting_accent_follows_watch_description">Använder huvudfärgen som klockans nuvarande tema ger omslaget, så att appen och klockan ser likadana ut</string>
 
     <string name="queue_header">Uppspelningskö</string>
     <string name="queue_unavailable">Kön är inte tillgänglig</string>

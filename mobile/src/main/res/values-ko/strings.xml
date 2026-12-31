@@ -958,6 +958,8 @@
     <string name="wear_color_treatment_description_subtle">거의 회색에 커버 색상이 살짝</string>
     <string name="wear_color_treatment_name_backdrop">배경 색</string>
     <string name="wear_color_treatment_description_backdrop">커버 배경의 색을 앞으로</string>
+    <string name="wear_color_treatment_name_highlight">강조 색</string>
+    <string name="wear_color_treatment_description_highlight">커버에서 가장 색이 진한 부분, 작더라도</string>
     <string name="setting_wear_title_font_weight">제목 굵기</string>
     <string name="setting_wear_title_font_italic">제목 기울임꼴</string>
     <string name="setting_wear_title_font_scale">제목 크기</string>
@@ -2127,6 +2129,8 @@
     <string name="setting_dynamic_accent_color_description">활성화하면 강조색(탐색 막대, 활성 대기열 항목)이 현재 앨범 아트의 주요 색상에 자동으로 맞춰집니다.</string>
     <string name="setting_desaturated_color">채도를 낮춘 색상</string>
     <string name="setting_desaturated_color_description">추출된 색상의 채도와 밝기를 조정하여 활성 테마에 따라 높은 가독성과 대비를 보장합니다.</string>
+    <string name="setting_accent_follows_watch">워치 색상과 맞추기</string>
+    <string name="setting_accent_follows_watch_description">워치의 현재 테마가 커버에 주는 주요 색을 사용해 앱과 워치가 같아 보이게 합니다</string>
 
     <string name="queue_header">재생 대기열</string>
     <string name="queue_unavailable">대기열을 사용할 수 없음</string>

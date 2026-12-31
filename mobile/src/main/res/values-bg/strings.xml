@@ -959,6 +959,8 @@
     <string name="wear_color_treatment_description_subtle">Почти сиво, с нюанс от цвета на обложката</string>
     <string name="wear_color_treatment_name_backdrop">Цвят на фона</string>
     <string name="wear_color_treatment_description_backdrop">Цветът на фона на обложката, изведен напред</string>
+    <string name="wear_color_treatment_name_highlight">Акцентен цвят</string>
+    <string name="wear_color_treatment_description_highlight">Най-цветната част на обложката, дори да е малка</string>
     <string name="setting_wear_title_font_weight">Тегло на заглавието</string>
     <string name="setting_wear_title_font_italic">Курсивно заглавие</string>
     <string name="setting_wear_title_font_scale">Размер на заглавието</string>
@@ -2128,6 +2130,8 @@
     <string name="setting_dynamic_accent_color_description">Когато е включено, акцентният цвят (лентата за превъртане, активният елемент в опашката) автоматично се адаптира към доминиращия цвят на текущата обложка.</string>
     <string name="setting_desaturated_color">Ненаситен цвят</string>
     <string name="setting_desaturated_color_description">Регулира наситеността и яркостта на извлечения цвят, за да гарантира висока четливост и контраст според активната тема.</string>
+    <string name="setting_accent_follows_watch">Като цветовете на часовника</string>
+    <string name="setting_accent_follows_watch_description">Използва основния цвят, който текущата тема на часовника дава на обложката, за да изглеждат приложението и часовникът еднакво</string>
 
     <string name="queue_header">Опашка за възпроизвеждане</string>
     <string name="queue_unavailable">Опашката не е достъпна</string>

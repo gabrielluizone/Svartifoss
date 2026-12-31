@@ -24,8 +24,14 @@ import kotlin.math.roundToInt
  */
 object LyraAccent {
     const val CURRENT_ACCENT_PREF = "current_accent_color"
+
+    /** With the dynamic accent on, take the colour the watch's current theme gives the cover
+     *  ([com.svartifoss.snfell.view.watchface.WatchThemeAccent]) rather than reading the cover on
+     *  the phone's own terms. Off by default. */
+    const val FOLLOWS_WATCH_PREF = "accent_follows_watch"
     private val AFFECTING_PREFERENCES = setOf(
             CURRENT_ACCENT_PREF,
+            FOLLOWS_WATCH_PREF,
             "custom_accent_color",
             "dynamic_accent_color",
             "desaturated_color",

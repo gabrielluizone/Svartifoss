@@ -984,6 +984,8 @@ Svartifoss — أعمدة بازلت سوداء
     <string name="wear_color_treatment_description_subtle">رمادي تقريبًا، مع لمسة من لون الغلاف</string>
     <string name="wear_color_treatment_name_backdrop">لون الخلفية</string>
     <string name="wear_color_treatment_description_backdrop">لون خلفية الغلاف، في المقدمة</string>
+    <string name="wear_color_treatment_name_highlight">لون البروز</string>
+    <string name="wear_color_treatment_description_highlight">أكثر أجزاء الغلاف لونًا، حتى لو كان صغيرًا</string>
     <string name="setting_wear_title_font_weight">وزن العنوان</string>
     <string name="setting_wear_title_font_italic">عنوان مائل</string>
     <string name="setting_wear_title_font_scale">حجم العنوان</string>
@@ -2155,6 +2157,8 @@ Svartifoss — أعمدة بازلت سوداء
     <string name="setting_dynamic_accent_color_description">عند التفعيل، يتكيف لون التمييز (SeekBar، عنصر قائمة الانتظار النشط) تلقائيًا مع اللون الغالب في صورة الألبوم الحالية.</string>
     <string name="setting_desaturated_color">لون منخفض التشبع</string>
     <string name="setting_desaturated_color_description">يضبط تشبع وسطوع اللون المستخرج لضمان وضوح وتباين مرتفعين وفق السمة النشطة.</string>
+    <string name="setting_accent_follows_watch">مطابقة ألوان الساعة</string>
+    <string name="setting_accent_follows_watch_description">يستخدم اللون الرئيسي الذي يمنحه سمة الساعة الحالية للغلاف، ليبدو التطبيق والساعة متشابهين</string>
 
     <string name="queue_header">قائمة انتظار التشغيل</string>
     <string name="queue_unavailable">قائمة الانتظار غير متاحة</string>

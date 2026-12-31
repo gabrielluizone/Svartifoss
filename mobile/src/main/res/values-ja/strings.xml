@@ -958,6 +958,8 @@
     <string name="wear_color_treatment_description_subtle">ほぼグレーに、カバーの色をほんのり</string>
     <string name="wear_color_treatment_name_backdrop">背景の色</string>
     <string name="wear_color_treatment_description_backdrop">カバーの背景の色を引き立てて使用</string>
+    <string name="wear_color_treatment_name_highlight">ハイライトの色</string>
+    <string name="wear_color_treatment_description_highlight">カバーでいちばん色の濃い部分を、小さくても使用</string>
     <string name="setting_wear_title_font_weight">タイトルの太さ</string>
     <string name="setting_wear_title_font_italic">タイトルを斜体にする</string>
     <string name="setting_wear_title_font_scale">タイトルサイズ</string>
@@ -2127,6 +2129,8 @@
     <string name="setting_dynamic_accent_color_description">有効にすると、アクセントカラー（シークバー、アクティブなキュー項目）が現在のアルバムアートの主要色に自動的に適応します。</string>
     <string name="setting_desaturated_color">彩度を抑えた色</string>
     <string name="setting_desaturated_color_description">抽出した色の彩度と明るさを調整し、使用中のテーマに応じて高い可読性とコントラストを確保します。</string>
+    <string name="setting_accent_follows_watch">ウォッチの色に合わせる</string>
+    <string name="setting_accent_follows_watch_description">ウォッチの現在のテーマがカバーに付ける主な色を使い、アプリとウォッチの見た目をそろえます</string>
 
     <string name="queue_header">再生キュー</string>
     <string name="queue_unavailable">キューを利用できません</string>

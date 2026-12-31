@@ -959,6 +959,8 @@
     <string name="wear_color_treatment_description_subtle">প্রায় ধূসর, কভারের রঙের হালকা ছোঁয়া সহ</string>
     <string name="wear_color_treatment_name_backdrop">পটভূমির রং</string>
     <string name="wear_color_treatment_description_backdrop">কভারের পটভূমির রং, সামনে আনা</string>
+    <string name="wear_color_treatment_name_highlight">উজ্জ্বল রং</string>
+    <string name="wear_color_treatment_description_highlight">কভারের সবচেয়ে রঙিন অংশ, ছোট হলেও</string>
     <string name="setting_wear_title_font_weight">শিরোনামের ওজন</string>
     <string name="setting_wear_title_font_italic">ইটালিক শিরোনাম</string>
     <string name="setting_wear_title_font_scale">শিরোনামের আকার</string>
@@ -2128,6 +2130,8 @@
     <string name="setting_dynamic_accent_color_description">চালু থাকলে অ্যাকসেন্ট রং (সিকবার, সক্রিয় কিউ আইটেম) বর্তমান অ্যালবাম আর্টের প্রধান রঙের সঙ্গে স্বয়ংক্রিয়ভাবে মানিয়ে নেয়।</string>
     <string name="setting_desaturated_color">কম স্যাচুরেটেড রং</string>
     <string name="setting_desaturated_color_description">সক্রিয় থিম অনুযায়ী ভালো পাঠযোগ্যতা ও কনট্রাস্ট নিশ্চিত করতে তোলা রঙের স্যাচুরেশন ও উজ্জ্বলতা সামঞ্জস্য করে।</string>
+    <string name="setting_accent_follows_watch">ঘড়ির রঙের সাথে মেলান</string>
+    <string name="setting_accent_follows_watch_description">ঘড়ির বর্তমান থিম কভারকে যে প্রধান রং দেয় সেটিই ব্যবহার করে, যাতে অ্যাপ ও ঘড়ি একই রকম দেখায়</string>
 
     <string name="queue_header">প্লেব্যাক কিউ</string>
     <string name="queue_unavailable">কিউ উপলভ্য নয়</string>

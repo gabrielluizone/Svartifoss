@@ -980,6 +980,8 @@ Si cela vous arrive, vous pouvez activer cette option pour désactiver complète
     <string name="wear_color_treatment_description_subtle">Presque gris, avec une touche de la couleur de la pochette</string>
     <string name="wear_color_treatment_name_backdrop">Couleur de fond</string>
     <string name="wear_color_treatment_description_backdrop">La couleur du fond de la pochette, mise en avant</string>
+    <string name="wear_color_treatment_name_highlight">Couleur vive</string>
+    <string name="wear_color_treatment_description_highlight">La partie la plus colorée de la pochette, même petite</string>
     <string name="setting_wear_title_font_weight">Graisse du titre</string>
     <string name="setting_wear_title_font_italic">Titre en italique</string>
     <string name="setting_wear_title_font_scale">Taille du titre</string>
@@ -2151,6 +2153,8 @@ Chaque fois que Vibration Center fait vibrer la montre, Svartifoss affiche une f
     <string name="setting_dynamic_accent_color_description">Lorsque cette option est activée, la couleur d’accentuation (SeekBar, élément actif de la file d’attente) s’adapte automatiquement à la couleur dominante de la pochette actuelle.</string>
     <string name="setting_desaturated_color">Couleur désaturée</string>
     <string name="setting_desaturated_color_description">Ajuste la saturation et la luminosité de la couleur extraite pour garantir une lisibilité et un contraste élevés selon le thème actif.</string>
+    <string name="setting_accent_follows_watch">Couleurs de la montre</string>
+    <string name="setting_accent_follows_watch_description">Utilise la couleur principale que le thème actuel de la montre donne à la pochette, pour que l’app et la montre se ressemblent</string>
 
     <string name="queue_header">File d’attente de lecture</string>
     <string name="queue_unavailable">File d’attente indisponible</string>

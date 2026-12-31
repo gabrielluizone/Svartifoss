@@ -18,6 +18,10 @@ class SettingsSearchTargetResolverTest {
                         "dynamic_accent_color" to false)),
                 "dynamic_accent_color")
         assertRedirect(
+                resolve("accent_follows_watch", booleans = mapOf(
+                        "dynamic_accent_color" to false)),
+                "dynamic_accent_color")
+        assertRedirect(
                 resolve("close_controls_after_pause", strings = mapOf("playback_notification_duration" to "always")),
                 "playback_notification_duration")
         assertDirect(resolve("close_controls_after_pause"))
@@ -58,7 +62,8 @@ class SettingsSearchTargetResolverTest {
 
     @Test
     fun `the system's colors stand in for the app's accent`() {
-        for (row in listOf("dynamic_accent_color", "desaturated_color", "custom_accent_color")) {
+        for (row in listOf("dynamic_accent_color", "desaturated_color", "accent_follows_watch",
+                "custom_accent_color")) {
             assertRedirect(resolve(row, usesSystemColors = true), "app_system_colors")
             assertDirect(resolve(row))
         }

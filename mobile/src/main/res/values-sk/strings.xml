@@ -961,6 +961,8 @@
     <string name="wear_color_treatment_description_subtle">Takmer sivá, s náznakom farby obalu</string>
     <string name="wear_color_treatment_name_backdrop">Farba pozadia</string>
     <string name="wear_color_treatment_description_backdrop">Farba pozadia obalu, vytiahnutá do popredia</string>
+    <string name="wear_color_treatment_name_highlight">Farba zvýraznenia</string>
+    <string name="wear_color_treatment_description_highlight">Najfarebnejšia časť obalu, aj keď je malá</string>
     <string name="setting_wear_title_font_weight">Hrúbka názvu</string>
     <string name="setting_wear_title_font_italic">Kurzíva názvu</string>
     <string name="setting_wear_title_font_scale">Veľkosť názvu</string>
@@ -2130,6 +2132,8 @@
     <string name="setting_dynamic_accent_color_description">Keď je zapnuté, akcentová farba (panel posúvania, aktívna položka poradia) sa automaticky prispôsobí dominantnej farbe aktuálneho obalu.</string>
     <string name="setting_desaturated_color">Odsýtená farba</string>
     <string name="setting_desaturated_color_description">Upraví sýtosť a jas získanej farby, aby zaručil vysokú čitateľnosť a kontrast podľa aktívnej témy.</string>
+    <string name="setting_accent_follows_watch">Podľa farieb hodiniek</string>
+    <string name="setting_accent_follows_watch_description">Použije hlavnú farbu, ktorú obalu dáva aktuálna téma hodiniek, aby aplikácia aj hodinky vyzerali rovnako</string>
 
     <string name="queue_header">Poradie prehrávania</string>
     <string name="queue_unavailable">Poradie nie je k dispozícii</string>

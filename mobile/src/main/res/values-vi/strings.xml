@@ -979,6 +979,8 @@ Nếu gặp tình trạng này, bạn có thể bật tùy chọn để tắt ho
     <string name="wear_color_treatment_description_subtle">Gần như xám, phảng phất màu của bìa</string>
     <string name="wear_color_treatment_name_backdrop">Màu nền</string>
     <string name="wear_color_treatment_description_backdrop">Màu nền của bìa, được làm nổi bật</string>
+    <string name="wear_color_treatment_name_highlight">Màu nổi bật</string>
+    <string name="wear_color_treatment_description_highlight">Phần nhiều màu sắc nhất của bìa, dù nhỏ</string>
     <string name="setting_wear_title_font_weight">Độ đậm tiêu đề</string>
     <string name="setting_wear_title_font_italic">Tiêu đề nghiêng</string>
     <string name="setting_wear_title_font_scale">Kích thước tiêu đề</string>
@@ -2150,6 +2152,8 @@ Mỗi khi Vibration Center làm đồng hồ rung, Svartifoss sẽ hiển thị 
     <string name="setting_dynamic_accent_color_description">Khi bật, màu nhấn (SeekBar, mục hàng đợi đang hoạt động) tự động thích ứng với màu chủ đạo của ảnh album hiện tại.</string>
     <string name="setting_desaturated_color">Màu giảm bão hòa</string>
     <string name="setting_desaturated_color_description">Điều chỉnh độ bão hòa và độ sáng của màu trích xuất để đảm bảo khả năng đọc và độ tương phản cao theo chủ đề đang dùng.</string>
+    <string name="setting_accent_follows_watch">Theo màu của đồng hồ</string>
+    <string name="setting_accent_follows_watch_description">Dùng màu chính mà giao diện hiện tại của đồng hồ dành cho bìa, để ứng dụng và đồng hồ trông giống nhau</string>
 
     <string name="queue_header">Hàng đợi phát</string>
     <string name="queue_unavailable">Hàng đợi không khả dụng</string>

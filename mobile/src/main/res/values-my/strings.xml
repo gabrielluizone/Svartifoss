@@ -1297,6 +1297,8 @@
     <string name="wear_color_treatment_description_subtle">မီးခိုးရောင်နီးပါး၊ အဖုံးအရောင် အနည်းငယ်ပါ</string>
     <string name="wear_color_treatment_name_backdrop">နောက်ခံအရောင်</string>
     <string name="wear_color_treatment_description_backdrop">အဖုံး၏ နောက်ခံအရောင်ကို ရှေ့သို့ထုတ်ထားသည်</string>
+    <string name="wear_color_treatment_name_highlight">ထင်ရှားသောအရောင်</string>
+    <string name="wear_color_treatment_description_highlight">အဖုံး၏ အရောင်အစုံဆုံးအပိုင်း၊ သေးငယ်လျှင်ပင်</string>
     <string name="setting_wear_title_font_weight">ခေါင်းစဉ် weight</string>
     <string name="setting_wear_title_font_italic">ခေါင်းစဉ် italic</string>
     <string name="setting_wear_title_font_scale">ခေါင်းစဉ်အရွယ်</string>
@@ -2162,6 +2164,8 @@
     <string name="setting_dynamic_accent_color_description">ဖွင့်ထားပါက accent အရောင် (SeekBar, active queue item) သည် လက်ရှိ album artwork ၏ အဓိကအရောင်နှင့် အလိုအလျောက် ကိုက်ညီမည်။</string>
     <string name="setting_desaturated_color">Saturation လျှော့ထားသောအရောင်</string>
     <string name="setting_desaturated_color_description">အသုံးပြုနေသော theme အလိုက် ဖတ်ရှုရလွယ်ကူမှုနှင့် contrast ကောင်းစေရန် ထုတ်ယူထားသောအရောင်၏ saturation နှင့် brightness ကို ချိန်ညှိသည်။</string>
+    <string name="setting_accent_follows_watch">နာရီ၏ အရောင်များနှင့် ကိုက်ညီစေရန်</string>
+    <string name="setting_accent_follows_watch_description">နာရီ၏ လက်ရှိ အပြင်အဆင်က အဖုံးအတွက် ပေးသော အဓိကအရောင်ကို သုံးပြီး အက်ပ်နှင့် နာရီကို တူညီစေသည်</string>
     <string name="queue_header">ဖွင့်ရန် တန်းစီထားသော သီချင်းများ</string>
     <string name="queue_unavailable">Queue မရနိုင်ပါ</string>
     <string name="setting_custom_accent_color">Accent အရောင်</string>

@@ -1058,6 +1058,8 @@
     <string name="wear_color_treatment_description_subtle">Quase cinza, com um toque da cor da capa</string>
     <string name="wear_color_treatment_name_backdrop">Cor do fundo</string>
     <string name="wear_color_treatment_description_backdrop">A cor do fundo da capa, em destaque</string>
+    <string name="wear_color_treatment_name_highlight">Cor mais viva</string>
+    <string name="wear_color_treatment_description_highlight">A parte mais colorida da capa, mesmo que pequena</string>
     <string-array name="wear_volume_layout_entries">
         <item>Arco na borda (esquerda)</item>
         <item>Arco na borda (alongado)</item>
@@ -1605,6 +1607,8 @@
     <string name="setting_dynamic_accent_color_description">Quando ativado, a cor de destaque (barra de busca, item ativo da fila) se adapta automaticamente à cor predominante da capa do álbum atual.</string>
     <string name="setting_desaturated_color">Cor dessaturada</string>
     <string name="setting_desaturated_color_description">Ajusta a saturação e o brilho da cor extraída para garantir alta legibilidade e contraste dependendo do tema ativo.</string>
+    <string name="setting_accent_follows_watch">Igual às cores do relógio</string>
+    <string name="setting_accent_follows_watch_description">Usa a cor principal que o tema atual do relógio dá à capa, para o app e o relógio ficarem iguais</string>
 
     <string name="queue_header">Fila de reprodução</string>
     <string name="queue_unavailable">Fila indisponível</string>

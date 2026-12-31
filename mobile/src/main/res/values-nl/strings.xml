@@ -869,6 +869,8 @@
     <string name="wear_color_treatment_description_subtle">Bijna grijs, met een vleugje hoeskleur</string>
     <string name="wear_color_treatment_name_backdrop">Achtergrondkleur</string>
     <string name="wear_color_treatment_description_backdrop">De kleur van de achtergrond van de hoes, naar voren gehaald</string>
+    <string name="wear_color_treatment_name_highlight">Accentkleur</string>
+    <string name="wear_color_treatment_description_highlight">Het kleurrijkste deel van de hoes, ook als het klein is</string>
     <string-array name="wear_volume_layout_entries">
         <item>Randboog (links)</item>
         <item>Randboog (hoog)</item>
@@ -1378,6 +1380,8 @@
     <string name="setting_dynamic_accent_color_description">Indien ingeschakeld, past de accentkleur (SeekBar, actief wachtrij-item) zich automatisch aan de dominante kleur van de huidige albumhoes aan.</string>
     <string name="setting_desaturated_color">Ontsatureerde kleur</string>
     <string name="setting_desaturated_color_description">Past de verzadiging en helderheid van de geëxtraheerde kleur aan om hoge leesbaarheid en contrast te garanderen, afhankelijk van het actieve thema.</string>
+    <string name="setting_accent_follows_watch">Kleuren van het horloge</string>
+    <string name="setting_accent_follows_watch_description">Gebruikt de hoofdkleur die het huidige thema van het horloge aan de hoes geeft, zodat app en horloge er hetzelfde uitzien</string>
 
     <string name="queue_header">Afspeelwachtrij</string>
     <string name="queue_unavailable">Wachtrij niet beschikbaar</string>

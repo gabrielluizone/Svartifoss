@@ -921,6 +921,8 @@
     <string name="wear_color_treatment_description_subtle">Næstum grátt, með keim af lit umslagsins</string>
     <string name="wear_color_treatment_name_backdrop">Bakgrunnslitur</string>
     <string name="wear_color_treatment_description_backdrop">Litur bakgrunns umslagsins, dreginn fram</string>
+    <string name="wear_color_treatment_name_highlight">Áherslulitur</string>
+    <string name="wear_color_treatment_description_highlight">Litríkasti hluti umslagsins, þótt hann sé lítill</string>
     <string name="setting_wear_title_font_weight">Leturþykkt titils</string>
     <string name="setting_wear_title_font_italic">Skáletraður titill</string>
     <string name="setting_wear_title_font_scale">Stærð titils</string>
@@ -2087,6 +2089,8 @@
     <string name="setting_dynamic_accent_color_description">Þegar þetta er virkt aðlagast áherslulitur (spólustika, virkt biðraðaratriði) sjálfkrafa að ríkjandi lit núverandi plötuumslags.</string>
     <string name="setting_desaturated_color">Afmettaður litur</string>
     <string name="setting_desaturated_color_description">Stillir mettun og birtu litarins sem dreginn er út til að tryggja mikinn læsileika og birtuskil eftir virku þema.</string>
+    <string name="setting_accent_follows_watch">Fylgja litum úrsins</string>
+    <string name="setting_accent_follows_watch_description">Notar aðallitinn sem núverandi þema úrsins gefur umslaginu, svo appið og úrið líti eins út</string>
 
     <string name="queue_header">Spilunarbiðröð</string>
     <string name="queue_unavailable">Biðröð ekki tiltæk</string>

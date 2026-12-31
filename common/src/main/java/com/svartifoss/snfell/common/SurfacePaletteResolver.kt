@@ -52,6 +52,8 @@ object SurfacePaletteResolver {
      * @param backdrop the colour of the cover's background ([selectBackdropColour]), read only by
      *   [SurfaceColorTreatment.BACKDROP]. Null when the cover has no visible colour or the caller
      *   has none, in which case that treatment leads with [rawPrimary] like Album palette.
+     * @param highlight the most colourful part of the cover ([selectHighlightColour]), read only by
+     *   [SurfaceColorTreatment.HIGHLIGHT], with the same fallback.
      */
     fun derive(
             treatment: SurfaceColorTreatment,
@@ -63,7 +65,8 @@ object SurfacePaletteResolver {
             hueShiftDegrees: Float = 0f,
             multiColor: Boolean = true,
             materialSeed: Int? = null,
-            backdrop: Int? = null
+            backdrop: Int? = null,
+            highlight: Int? = null
     ): ColorHarmony.Triad {
         // First, and before the neutral promotion below, because promotion is precisely what the
         // Material engine refuses: it is the step that gives a grey cover a hue. Everything here
@@ -116,9 +119,11 @@ object SurfacePaletteResolver {
             SurfaceColorTreatment.FOLLOW ->
                 ColorHarmony.Triad(rawPrimary, rawSecondary, rawTertiary)
 
-            SurfaceColorTreatment.BACKDROP -> {
-                val lead = backdrop?.let(ColorHarmony::promoteNeutralAccent) ?: rawPrimary
-                val companions = backdropCompanions(lead, rawPrimary, rawSecondary, rawTertiary)
+            SurfaceColorTreatment.BACKDROP,
+            SurfaceColorTreatment.HIGHLIGHT -> {
+                val chosen = if (treatment == SurfaceColorTreatment.BACKDROP) backdrop else highlight
+                val lead = chosen?.let(ColorHarmony::promoteNeutralAccent) ?: rawPrimary
+                val companions = companionsAfter(lead, rawPrimary, rawSecondary, rawTertiary)
                 ColorHarmony.Triad(
                         lead,
                         companions.getOrNull(0) ?: PaletteTransforms.sameHueTone(lead, .42f),
@@ -156,11 +161,12 @@ object SurfacePaletteResolver {
     }
 
     /**
-     * The colours that follow the background colour [lead] under [SurfaceColorTreatment.BACKDROP]:
+     * The colours that follow a chosen [lead] under [SurfaceColorTreatment.BACKDROP] and
+     * [SurfaceColorTreatment.HIGHLIGHT]:
      * the cover's own three in their order, without the one that is already leading. Pure, so a
      * JVM test can pin it; the caller fills a missing slot with a tone of [lead].
      */
-    fun backdropCompanions(lead: Int, primary: Int, secondary: Int, tertiary: Int): List<Int> =
+    fun companionsAfter(lead: Int, primary: Int, secondary: Int, tertiary: Int): List<Int> =
             listOf(primary, secondary, tertiary).distinct().filter { it != lead }
 
     /**

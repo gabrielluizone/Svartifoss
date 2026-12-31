@@ -979,6 +979,8 @@ Bunu yaşıyorsanız ortam modunda çift tıklamaları tamamen devre dışı bı
     <string name="wear_color_treatment_description_subtle">Neredeyse gri, kapak renginden bir iz ile</string>
     <string name="wear_color_treatment_name_backdrop">Arka plan rengi</string>
     <string name="wear_color_treatment_description_backdrop">Kapağın arka planındaki renk, öne çıkarılmış</string>
+    <string name="wear_color_treatment_name_highlight">Vurgu rengi</string>
+    <string name="wear_color_treatment_description_highlight">Kapağın en renkli kısmı, küçük olsa bile</string>
     <string name="setting_wear_title_font_weight">Başlık kalınlığı</string>
     <string name="setting_wear_title_font_italic">İtalik başlık</string>
     <string name="setting_wear_title_font_scale">Başlık boyutu</string>
@@ -2150,6 +2152,8 @@ Vibration Center saati titrettiğinde Svartifoss bildirim metnini bir açılır 
     <string name="setting_dynamic_accent_color_description">Etkinleştirildiğinde vurgu rengi (SeekBar, etkin kuyruk öğesi) geçerli albüm görselinin baskın rengine otomatik olarak uyum sağlar.</string>
     <string name="setting_desaturated_color">Doygunluğu azaltılmış renk</string>
     <string name="setting_desaturated_color_description">Etkin temaya göre yüksek okunabilirlik ve kontrast sağlamak için çıkarılan rengin doygunluğunu ve parlaklığını ayarlar.</string>
+    <string name="setting_accent_follows_watch">Saatin renklerine uy</string>
+    <string name="setting_accent_follows_watch_description">Saatin geçerli temasının kapağa verdiği ana rengi kullanır, böylece uygulama ve saat aynı görünür</string>
 
     <string name="queue_header">Oynatma kuyruğu</string>
     <string name="queue_unavailable">Kuyruk kullanılamıyor</string>

@@ -1297,6 +1297,8 @@
     <string name="wear_color_treatment_description_subtle">जवळजवळ राखाडी, कव्हरच्या रंगाच्या हलक्या छटेसह</string>
     <string name="wear_color_treatment_name_backdrop">पार्श्वभूमीचा रंग</string>
     <string name="wear_color_treatment_description_backdrop">कव्हरच्या पार्श्वभूमीचा रंग, उठावदार</string>
+    <string name="wear_color_treatment_name_highlight">ठळक रंग</string>
+    <string name="wear_color_treatment_description_highlight">कव्हरचा सर्वात रंगीत भाग, लहान असला तरी</string>
     <string name="setting_wear_title_font_weight">शीर्षक वजन</string>
     <string name="setting_wear_title_font_italic">तिरपे शीर्षक</string>
     <string name="setting_wear_title_font_scale">शीर्षक आकार</string>
@@ -2162,6 +2164,8 @@
     <string name="setting_dynamic_accent_color_description">सक्षम केल्यावर अॅक्सेंट रंग (SeekBar, सक्रिय queue item) सध्याच्या अल्बम artwork च्या प्रमुख रंगाशी आपोआप जुळतो.</string>
     <string name="setting_desaturated_color">कमी संपृक्त रंग</string>
     <string name="setting_desaturated_color_description">सक्रिय थीमनुसार उच्च वाचनक्षमता आणि कॉन्ट्रास्ट राखण्यासाठी काढलेल्या रंगाची saturation आणि brightness समायोजित करते.</string>
+    <string name="setting_accent_follows_watch">घड्याळाच्या रंगांशी जुळवा</string>
+    <string name="setting_accent_follows_watch_description">घड्याळाची सध्याची थीम कव्हरला जो मुख्य रंग देते तोच वापरते, जेणेकरून अॅप आणि घड्याळ सारखे दिसतील</string>
     <string name="queue_header">प्लेबॅक रांग</string>
     <string name="queue_unavailable">रांग उपलब्ध नाही</string>
     <string name="setting_custom_accent_color">अॅक्सेंट रंग</string>

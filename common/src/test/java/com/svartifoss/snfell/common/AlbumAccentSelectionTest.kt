@@ -157,4 +157,24 @@ class AlbumAccentSelectionTest {
         assertNull(selectBackdropColour(swatches))
         assertNull(selectBackdropColour(emptyList()))
     }
+
+    @Test
+    fun theHighlightIsTheStrongestColourThatIsMoreThanASpeck() {
+        val black = SwatchInfo(0xFF101018.toInt(), population = 2100)
+        val room = SwatchInfo(0xFF506058.toInt(), population = 600)
+        val olive = SwatchInfo(0xFFB0B080.toInt(), population = 60)
+        // Strong but a speck: well under half a percent of the cover.
+        val speck = SwatchInfo(0xFFE53935.toInt(), population = 5)
+        val swatches = listOf(black, room, olive, speck)
+
+        // The room wins Balanced by area; the highlight is the figures' olive every time.
+        assertEquals(room.rgb, selectPrimaryAccent(null, swatches))
+        assertEquals(olive.rgb, selectHighlightColour(swatches))
+        assertEquals(room.rgb, selectBackdropColour(swatches))
+    }
+
+    @Test
+    fun aCoverWithNoVisibleColourHasNoHighlight() {
+        assertNull(selectHighlightColour(listOf(SwatchInfo(0xFF202020.toInt(), population = 900))))
+    }
 }

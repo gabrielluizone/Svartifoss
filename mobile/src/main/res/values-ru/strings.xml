@@ -866,6 +866,8 @@
     <string name="wear_color_treatment_description_subtle">Почти серый, с оттенком цвета обложки</string>
     <string name="wear_color_treatment_name_backdrop">Цвет фона</string>
     <string name="wear_color_treatment_description_backdrop">Цвет фона обложки, выведенный вперёд</string>
+    <string name="wear_color_treatment_name_highlight">Яркий цвет</string>
+    <string name="wear_color_treatment_description_highlight">Самая красочная часть обложки, даже небольшая</string>
     <string-array name="wear_volume_layout_entries">
         <item>Дуга по краю (слева)</item>
         <item>Дуга по краю (высокая)</item>
@@ -1375,6 +1377,8 @@
     <string name="setting_dynamic_accent_color_description">При включении акцентный цвет (полоса перемотки, активный элемент очереди) автоматически подстраивается под доминирующий цвет текущей обложки альбома.</string>
     <string name="setting_desaturated_color">Приглушённый цвет</string>
     <string name="setting_desaturated_color_description">Регулирует насыщенность и яркость извлечённого цвета для обеспечения высокой читаемости и контраста в зависимости от активной темы.</string>
+    <string name="setting_accent_follows_watch">Как цвета часов</string>
+    <string name="setting_accent_follows_watch_description">Использует основной цвет, который текущая тема часов даёт обложке, чтобы приложение и часы выглядели одинаково</string>
 
     <string name="queue_header">Очередь воспроизведения</string>
     <string name="queue_unavailable">Очередь недоступна</string>

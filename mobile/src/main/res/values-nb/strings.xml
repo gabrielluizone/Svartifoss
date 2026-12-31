@@ -980,6 +980,8 @@ Hvis du opplever dette, kan du aktivere dette alternativet for å deaktivere dob
     <string name="wear_color_treatment_description_subtle">Nesten grå, med et snev av coverets farge</string>
     <string name="wear_color_treatment_name_backdrop">Bakgrunnsfarge</string>
     <string name="wear_color_treatment_description_backdrop">Fargen i coverets bakgrunn, trukket fram</string>
+    <string name="wear_color_treatment_name_highlight">Fremhevingsfarge</string>
+    <string name="wear_color_treatment_description_highlight">Den mest fargerike delen av coveret, også en liten</string>
     <string name="setting_wear_title_font_weight">Tittelvekt</string>
     <string name="setting_wear_title_font_italic">Kursiv tittel</string>
     <string name="setting_wear_title_font_scale">Tittelstørrelse</string>
@@ -2151,6 +2153,8 @@ Når Vibration Center får klokken til å vibrere, viser Svartifoss en popup med
     <string name="setting_dynamic_accent_color_description">Når dette er aktivert, tilpasser aksentfargen (SeekBar, aktiv køoppføring) seg automatisk til den dominerende fargen i gjeldende albumomslag.</string>
     <string name="setting_desaturated_color">Dempet farge</string>
     <string name="setting_desaturated_color_description">Justerer metning og lysstyrke for den utledede fargen for å sikre høy lesbarhet og kontrast avhengig av det aktive temaet.</string>
+    <string name="setting_accent_follows_watch">Følg klokkens farger</string>
+    <string name="setting_accent_follows_watch_description">Bruker hovedfargen klokkens nåværende tema gir coveret, så appen og klokken ser like ut</string>
 
     <string name="queue_header">Avspillingskø</string>
     <string name="queue_unavailable">Kø utilgjengelig</string>

@@ -979,6 +979,8 @@ Svartifoss хабарландыруларыңыздың мазмұнын ешқ�
     <string name="wear_color_treatment_description_subtle">Сұрға жақын, мұқаба түсінің аздаған реңкімен</string>
     <string name="wear_color_treatment_name_backdrop">Фон түсі</string>
     <string name="wear_color_treatment_description_backdrop">Мұқаба фонының түсі, алдыңғы қатарда</string>
+    <string name="wear_color_treatment_name_highlight">Ерекше түс</string>
+    <string name="wear_color_treatment_description_highlight">Мұқабаның ең түрлі-түсті бөлігі, кішкентай болса да</string>
     <string name="setting_wear_title_font_weight">Атау қалыңдығы</string>
     <string name="setting_wear_title_font_italic">Көлбеу атау</string>
     <string name="setting_wear_title_font_scale">Атау өлшемі</string>
@@ -2150,6 +2152,8 @@ Vibration Center сағатты дірілдеткен сайын, Svartifoss х
     <string name="setting_dynamic_accent_color_description">Қосылғанда екпін түсі (SeekBar, белсенді кезек элементі) ағымдағы альбом суретінің басым түсіне автоматты бейімделеді.</string>
     <string name="setting_desaturated_color">Қанықтығы төмен түс</string>
     <string name="setting_desaturated_color_description">Белсенді тақырыпқа қарай жоғары оқылымдылық пен контрастты қамтамасыз ету үшін алынған түстің қанықтығы мен жарықтығын реттейді.</string>
+    <string name="setting_accent_follows_watch">Сағат түстеріне сәйкестендіру</string>
+    <string name="setting_accent_follows_watch_description">Сағаттың қазіргі тақырыбы мұқабаға беретін негізгі түсті қолданады, қолданба мен сағат бірдей көрінуі үшін</string>
 
     <string name="queue_header">Ойнату кезегі</string>
     <string name="queue_unavailable">Кезек қолжетімсіз</string>

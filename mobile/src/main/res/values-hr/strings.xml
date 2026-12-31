@@ -960,6 +960,8 @@
     <string name="wear_color_treatment_description_subtle">Gotovo siva, s naznakom boje omota</string>
     <string name="wear_color_treatment_name_backdrop">Boja pozadine</string>
     <string name="wear_color_treatment_description_backdrop">Boja pozadine omota, izvučena u prvi plan</string>
+    <string name="wear_color_treatment_name_highlight">Boja isticanja</string>
+    <string name="wear_color_treatment_description_highlight">Najšareniji dio omota, čak i ako je malen</string>
     <string name="setting_wear_title_font_weight">Težina naslova</string>
     <string name="setting_wear_title_font_italic">Kurzivni naslov</string>
     <string name="setting_wear_title_font_scale">Veličina naslova</string>
@@ -2129,6 +2131,8 @@
     <string name="setting_dynamic_accent_color_description">Kada je uključeno, akcentna boja (traka za premotavanje, aktivna stavka reda čekanja) automatski se prilagođava dominantnoj boji trenutačne naslovnice.</string>
     <string name="setting_desaturated_color">Desaturirana boja</string>
     <string name="setting_desaturated_color_description">Prilagođava zasićenost i svjetlinu izdvojene boje kako bi osigurao visoku čitljivost i kontrast ovisno o aktivnoj temi.</string>
+    <string name="setting_accent_follows_watch">Prema bojama sata</string>
+    <string name="setting_accent_follows_watch_description">Koristi glavnu boju koju trenutna tema sata daje omotu, da aplikacija i sat izgledaju jednako</string>
 
     <string name="queue_header">Red čekanja reprodukcije</string>
     <string name="queue_unavailable">Red čekanja nije dostupan</string>

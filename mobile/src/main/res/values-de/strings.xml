@@ -865,6 +865,8 @@
     <string name="wear_color_treatment_description_subtle">Fast grau, mit einem Hauch der Cover-Farbe</string>
     <string name="wear_color_treatment_name_backdrop">Hintergrundfarbe</string>
     <string name="wear_color_treatment_description_backdrop">Die Farbe des Cover-Hintergrunds, nach vorn geholt</string>
+    <string name="wear_color_treatment_name_highlight">Akzentfarbe des Motivs</string>
+    <string name="wear_color_treatment_description_highlight">Der farbigste Teil des Covers, auch wenn er klein ist</string>
     <string-array name="wear_volume_layout_entries">
         <item>Rand-Bogen (links)</item>
         <item>Rand-Bogen (hoch)</item>
@@ -1374,6 +1376,8 @@
     <string name="setting_dynamic_accent_color_description">Wenn aktiviert, passt sich die Akzentfarbe (SeekBar, aktives Warteschlangenelement) automatisch der dominanten Farbe des aktuellen Albumcovers an.</string>
     <string name="setting_desaturated_color">Entsättigte Farbe</string>
     <string name="setting_desaturated_color_description">Passt Sättigung und Helligkeit der extrahierten Farbe an, um je nach aktivem Design hohe Lesbarkeit und Kontrast zu gewährleisten.</string>
+    <string name="setting_accent_follows_watch">Farben der Uhr übernehmen</string>
+    <string name="setting_accent_follows_watch_description">Nutzt die Hauptfarbe, die das aktuelle Design der Uhr dem Cover gibt, damit App und Uhr gleich aussehen</string>
 
     <string name="queue_header">Wiedergabe-Warteschlange</string>
     <string name="queue_unavailable">Warteschlange nicht verfügbar</string>

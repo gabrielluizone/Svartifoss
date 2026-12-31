@@ -959,6 +959,8 @@
     <string name="wear_color_treatment_description_subtle">Lähes harmaa, ripaus kannen väriä</string>
     <string name="wear_color_treatment_name_backdrop">Taustan väri</string>
     <string name="wear_color_treatment_description_backdrop">Kannen taustan väri nostettuna esiin</string>
+    <string name="wear_color_treatment_name_highlight">Korostusväri</string>
+    <string name="wear_color_treatment_description_highlight">Kannen värikkäin kohta, vaikka se olisi pieni</string>
     <string name="setting_wear_title_font_weight">Otsikon vahvuus</string>
     <string name="setting_wear_title_font_italic">Kursivoitu otsikko</string>
     <string name="setting_wear_title_font_scale">Otsikon koko</string>
@@ -2128,6 +2130,8 @@
     <string name="setting_dynamic_accent_color_description">Kun käytössä, korostusväri (hakupalkki, aktiivinen jonokohde) mukautuu automaattisesti nykyisen albumikuvan hallitsevaan väriin.</string>
     <string name="setting_desaturated_color">Vähäkylläinen väri</string>
     <string name="setting_desaturated_color_description">Säätää poimitun värin kylläisyyttä ja kirkkautta varmistaakseen hyvän luettavuuden ja kontrastin käytössä olevan teeman mukaan.</string>
+    <string name="setting_accent_follows_watch">Kellon värien mukaan</string>
+    <string name="setting_accent_follows_watch_description">Käyttää pääväriä, jonka kellon nykyinen teema antaa kannelle, jotta sovellus ja kello näyttävät samalta</string>
 
     <string name="queue_header">Toistojono</string>
     <string name="queue_unavailable">Jono ei ole käytettävissä</string>

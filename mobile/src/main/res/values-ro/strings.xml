@@ -865,6 +865,8 @@
     <string name="wear_color_treatment_description_subtle">Aproape gri, cu o urmă din culoarea copertei</string>
     <string name="wear_color_treatment_name_backdrop">Culoarea fundalului</string>
     <string name="wear_color_treatment_description_backdrop">Culoarea fundalului copertei, adusă în prim-plan</string>
+    <string name="wear_color_treatment_name_highlight">Culoare de evidențiere</string>
+    <string name="wear_color_treatment_description_highlight">Cea mai colorată parte a copertei, chiar dacă e mică</string>
     <string-array name="wear_volume_layout_entries">
         <item>Arc de margine (stânga)</item>
         <item>Arc de margine (înalt)</item>
@@ -1374,6 +1376,8 @@
     <string name="setting_dynamic_accent_color_description">Când este activată, culoarea de accent (bara de căutare, elementul activ al cozii) se adaptează automat la culoarea dominantă a copertei albumului curent.</string>
     <string name="setting_desaturated_color">Culoare desaturată</string>
     <string name="setting_desaturated_color_description">Ajustează saturația și luminozitatea culorii extrase pentru a garanta lizibilitate și contrast ridicat în funcție de tema activă.</string>
+    <string name="setting_accent_follows_watch">Ca culorile ceasului</string>
+    <string name="setting_accent_follows_watch_description">Folosește culoarea principală pe care tema actuală a ceasului o dă copertei, ca aplicația și ceasul să arate la fel</string>
 
     <string name="queue_header">Coada de redare</string>
     <string name="queue_unavailable">Coadă indisponibilă</string>

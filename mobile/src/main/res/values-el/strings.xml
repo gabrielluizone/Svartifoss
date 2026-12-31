@@ -864,6 +864,8 @@
     <string name="wear_color_treatment_description_subtle">Σχεδόν γκρι, με μια νότα από το χρώμα του εξωφύλλου</string>
     <string name="wear_color_treatment_name_backdrop">Χρώμα φόντου</string>
     <string name="wear_color_treatment_description_backdrop">Το χρώμα του φόντου του εξωφύλλου, σε πρώτο πλάνο</string>
+    <string name="wear_color_treatment_name_highlight">Χρώμα έμφασης</string>
+    <string name="wear_color_treatment_description_highlight">Το πιο χρωματιστό σημείο του εξωφύλλου, ακόμη κι αν είναι μικρό</string>
     <string-array name="wear_volume_layout_entries">
         <item>Τόξο άκρου (αριστερά)</item>
         <item>Τόξο άκρου (ψηλό)</item>
@@ -1373,6 +1375,8 @@
     <string name="setting_dynamic_accent_color_description">Όταν είναι ενεργοποιημένο, το χρώμα τόνου (SeekBar, ενεργό στοιχείο ουράς) προσαρμόζεται αυτόματα στο κυρίαρχο χρώμα του τρέχοντος εξωφύλλου άλμπουμ.</string>
     <string name="setting_desaturated_color">Αποκορεσμένο χρώμα</string>
     <string name="setting_desaturated_color_description">Προσαρμόζει τον κορεσμό και τη φωτεινότητα του εξαγόμενου χρώματος για να εξασφαλίσει υψηλή αναγνωσιμότητα και αντίθεση ανάλογα με το ενεργό θέμα.</string>
+    <string name="setting_accent_follows_watch">Ίδια χρώματα με το ρολόι</string>
+    <string name="setting_accent_follows_watch_description">Χρησιμοποιεί το κύριο χρώμα που δίνει στο εξώφυλλο το τρέχον θέμα του ρολογιού, ώστε εφαρμογή και ρολόι να μοιάζουν</string>
 
     <string name="queue_header">Ουρά αναπαραγωγής</string>
     <string name="queue_unavailable">Η ουρά δεν είναι διαθέσιμη</string>

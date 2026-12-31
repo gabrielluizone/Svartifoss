@@ -959,6 +959,8 @@
     <string name="wear_color_treatment_description_subtle">Næsten grå, med et strejf af coverets farve</string>
     <string name="wear_color_treatment_name_backdrop">Baggrundsfarve</string>
     <string name="wear_color_treatment_description_backdrop">Farven i coverets baggrund, trukket frem</string>
+    <string name="wear_color_treatment_name_highlight">Fremhævningsfarve</string>
+    <string name="wear_color_treatment_description_highlight">Den mest farverige del af coveret, også en lille</string>
     <string name="setting_wear_title_font_weight">Titelvægt</string>
     <string name="setting_wear_title_font_italic">Kursiv titel</string>
     <string name="setting_wear_title_font_scale">Titelstørrelse</string>
@@ -2128,6 +2130,8 @@
     <string name="setting_dynamic_accent_color_description">Når aktiveret tilpasser accentfarven (søgelinje, aktivt køelement) sig automatisk til den dominerende farve i det aktuelle albumcover.</string>
     <string name="setting_desaturated_color">Dæmpet farve</string>
     <string name="setting_desaturated_color_description">Justerer mætning og lysstyrke for den udtrukne farve for at sikre høj læsbarhed og kontrast afhængigt af det aktive tema.</string>
+    <string name="setting_accent_follows_watch">Følg urets farver</string>
+    <string name="setting_accent_follows_watch_description">Bruger den hovedfarve, urets nuværende tema giver coveret, så appen og uret ser ens ud</string>
 
     <string name="queue_header">Afspilningskø</string>
     <string name="queue_unavailable">Kø utilgængelig</string>

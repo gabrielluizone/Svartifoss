@@ -863,6 +863,8 @@
     <string name="wear_color_treatment_description_subtle">Hampir abu-abu, dengan sedikit warna sampul</string>
     <string name="wear_color_treatment_name_backdrop">Warna latar</string>
     <string name="wear_color_treatment_description_backdrop">Warna latar sampul, dimunculkan ke depan</string>
+    <string name="wear_color_treatment_name_highlight">Warna sorotan</string>
+    <string name="wear_color_treatment_description_highlight">Bagian sampul yang paling berwarna, meski kecil</string>
     <string-array name="wear_volume_layout_entries">
         <item>Busur tepi (kiri)</item>
         <item>Busur tepi (tinggi)</item>
@@ -1372,6 +1374,8 @@
     <string name="setting_dynamic_accent_color_description">Ketika diaktifkan, warna aksen (SeekBar, item antrean aktif) secara otomatis beradaptasi dengan warna dominan sampul album saat ini.</string>
     <string name="setting_desaturated_color">Warna desaturasi</string>
     <string name="setting_desaturated_color_description">Menyesuaikan saturasi dan kecerahan warna yang diekstraksi untuk menjamin keterbacaan dan kontras yang tinggi tergantung pada tema aktif.</string>
+    <string name="setting_accent_follows_watch">Samakan dengan warna jam</string>
+    <string name="setting_accent_follows_watch_description">Memakai warna utama yang diberikan tema jam saat ini pada sampul, agar aplikasi dan jam terlihat sama</string>
 
     <string name="queue_header">Antrean pemutaran</string>
     <string name="queue_unavailable">Antrean tidak tersedia</string>

@@ -980,6 +980,8 @@ Ha ezt tapasztalja, bekapcsolhatja ezt az opciót, hogy ambient módban teljesen
     <string name="wear_color_treatment_description_subtle">Szinte szürke, a borító színének egy árnyalatával</string>
     <string name="wear_color_treatment_name_backdrop">Háttérszín</string>
     <string name="wear_color_treatment_description_backdrop">A borító hátterének színe, előtérbe hozva</string>
+    <string name="wear_color_treatment_name_highlight">Kiemelő szín</string>
+    <string name="wear_color_treatment_description_highlight">A borító legszínesebb része, még ha kicsi is</string>
     <string name="setting_wear_title_font_weight">Cím vastagsága</string>
     <string name="setting_wear_title_font_italic">Dőlt cím</string>
     <string name="setting_wear_title_font_scale">Cím mérete</string>
@@ -2151,6 +2153,8 @@ Amikor a Vibration Center megrezegteti az órát, a Svartifoss felugró ablakban
     <string name="setting_dynamic_accent_color_description">Bekapcsolva a kiemelőszín (SeekBar, aktív lejátszásisor-elem) automatikusan az aktuális albumborító domináns színéhez igazodik.</string>
     <string name="setting_desaturated_color">Telítetlen szín</string>
     <string name="setting_desaturated_color_description">Az aktív témától függően módosítja a kinyert szín telítettségét és fényerejét a jó olvashatóság és kontraszt érdekében.</string>
+    <string name="setting_accent_follows_watch">Az óra színei szerint</string>
+    <string name="setting_accent_follows_watch_description">Az óra jelenlegi témája által a borítóhoz adott fő színt használja, hogy az app és az óra egyformán nézzen ki</string>
 
     <string name="queue_header">Lejátszási sor</string>
     <string name="queue_unavailable">A lejátszási sor nem érhető el</string>

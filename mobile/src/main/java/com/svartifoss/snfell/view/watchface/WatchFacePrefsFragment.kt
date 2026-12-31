@@ -2002,7 +2002,8 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
                         MiscPreferences.WEAR_NORMAL_COLOR_MULTI.key,
                         MiscPreferences.WEAR_NORMAL_COLOR_MULTI.defaultValue),
                 (parentFragment as? WatchFaceFragment)?.currentMaterialSeed(),
-                (parentFragment as? WatchFaceFragment)?.currentBackdrop())
+                (parentFragment as? WatchFaceFragment)?.currentBackdrop(),
+                (parentFragment as? WatchFaceFragment)?.currentHighlight())
         // Verbatim. The resolver promotes a colourless accent before deriving, so these dots are
         // the colours the watch resolves - there is no second correction to apply here, and a
         // swatch rule sitting at this end could only ever match one of the surfaces.
@@ -3330,6 +3331,7 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
                 ?: Triple(DEFAULT_SWATCH_COLOR, DEFAULT_SWATCH_COLOR, DEFAULT_SWATCH_COLOR)
         pref.albumMaterialSeed = (parentFragment as? WatchFaceFragment)?.currentMaterialSeed()
         pref.albumBackdrop = (parentFragment as? WatchFaceFragment)?.currentBackdrop()
+        pref.albumHighlight = (parentFragment as? WatchFaceFragment)?.currentHighlight()
         pref.globalTreatmentValue = readStringPreference("wear_color_treatment", "expressive")
         pref.colorModifierValue = readStringPreference("wear_color_modifier", "none")
         pref.colorHueShiftValue = store.getString("wear_color_hue_shift", null)?.toIntOrNull() ?: 0

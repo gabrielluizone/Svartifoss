@@ -1297,6 +1297,8 @@
     <string name="wear_color_treatment_description_subtle">نزیکەی خۆڵەمێشی، لەگەڵ کەمێک لە ڕەنگی بەرگ</string>
     <string name="wear_color_treatment_name_backdrop">ڕەنگی پاشبنەما</string>
     <string name="wear_color_treatment_description_backdrop">ڕەنگی پاشبنەمای بەرگەکە، هێنراوەتە پێشەوە</string>
+    <string name="wear_color_treatment_name_highlight">ڕەنگی دیار</string>
+    <string name="wear_color_treatment_description_highlight">ڕەنگینترین بەشی بەرگەکە، تەنانەت ئەگەر بچووکیش بێت</string>
     <string name="setting_wear_title_font_weight">کێشی ناونیشان</string>
     <string name="setting_wear_title_font_italic">ناونیشانی italic</string>
     <string name="setting_wear_title_font_scale">قەبارەی ناونیشان</string>
@@ -2162,6 +2164,8 @@
     <string name="setting_dynamic_accent_color_description">کاتێک چالاک بێت، ڕەنگی accent (SeekBar، queue item ـی چالاک) خۆکارانە لەگەڵ ڕەنگی زاڵی artwork ـی ئەلبوومی ئێستا دەگونجێت.</string>
     <string name="setting_desaturated_color">ڕەنگی کەم‌تێر</string>
     <string name="setting_desaturated_color_description">Saturation و brightness ـی ڕەنگی دەرهێنراو ڕێکدەخات بۆ دڵنیابوون لە خوێندنەوە و کۆنتراستی بەرز بەپێی theme ـی چالاک.</string>
+    <string name="setting_accent_follows_watch">هاوشێوەکردنی ڕەنگەکانی کاتژمێر</string>
+    <string name="setting_accent_follows_watch_description">ڕەنگی سەرەکی کە ڕووکاری ئێستای کاتژمێرەکە دەیداتە بەرگەکە بەکاردەهێنێت، تا ئەپ و کاتژمێر وەک یەک دەربکەون</string>
     <string name="queue_header">ڕیزی پخش</string>
     <string name="queue_unavailable">Queue بەردەست نییە</string>
     <string name="setting_custom_accent_color">ڕەنگی accent</string>

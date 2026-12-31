@@ -982,6 +982,8 @@ Pokud se s tím setkáváte, můžete touto možností dvojité stisknutí v amb
     <string name="wear_color_treatment_description_subtle">Téměř šedá, s náznakem barvy obalu</string>
     <string name="wear_color_treatment_name_backdrop">Barva pozadí</string>
     <string name="wear_color_treatment_description_backdrop">Barva pozadí obalu, vytažená do popředí</string>
+    <string name="wear_color_treatment_name_highlight">Barva zvýraznění</string>
+    <string name="wear_color_treatment_description_highlight">Nejbarevnější část obalu, i když je malá</string>
     <string name="setting_wear_title_font_weight">Tloušťka názvu</string>
     <string name="setting_wear_title_font_italic">Název kurzívou</string>
     <string name="setting_wear_title_font_scale">Velikost názvu</string>
@@ -2153,6 +2155,8 @@ Kdykoli Vibration Center zavibruje hodinkami, Svartifoss zobrazí vyskakovací o
     <string name="setting_dynamic_accent_color_description">Když je zapnuto, barva akcentu (SeekBar, aktivní položka fronty) se automaticky přizpůsobuje dominantní barvě aktuálního obalu alba.</string>
     <string name="setting_desaturated_color">Odsycená barva</string>
     <string name="setting_desaturated_color_description">Upravuje sytost a jas získané barvy tak, aby zajistila vysokou čitelnost a kontrast podle aktivního motivu.</string>
+    <string name="setting_accent_follows_watch">Podle barev hodinek</string>
+    <string name="setting_accent_follows_watch_description">Použije hlavní barvu, kterou obalu dává aktuální motiv hodinek, aby aplikace i hodinky vypadaly stejně</string>
 
     <string name="queue_header">Fronta přehrávání</string>
     <string name="queue_unavailable">Fronta není dostupná</string>

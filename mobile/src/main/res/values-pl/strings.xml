@@ -961,6 +961,8 @@
     <string name="wear_color_treatment_description_subtle">Prawie szary, z nutą koloru okładki</string>
     <string name="wear_color_treatment_name_backdrop">Kolor tła</string>
     <string name="wear_color_treatment_description_backdrop">Kolor tła okładki, wydobyty na pierwszy plan</string>
+    <string name="wear_color_treatment_name_highlight">Kolor wyróżnienia</string>
+    <string name="wear_color_treatment_description_highlight">Najbardziej kolorowa część okładki, nawet mała</string>
     <string name="setting_wear_title_font_weight">Grubość tytułu</string>
     <string name="setting_wear_title_font_italic">Kursywa tytułu</string>
     <string name="setting_wear_title_font_scale">Rozmiar tytułu</string>
@@ -2130,6 +2132,8 @@
     <string name="setting_dynamic_accent_color_description">Po włączeniu kolor akcentu (pasek przewijania, aktywny element kolejki) automatycznie dopasowuje się do dominującego koloru bieżącej okładki.</string>
     <string name="setting_desaturated_color">Kolor odbarwiony</string>
     <string name="setting_desaturated_color_description">Dostosowuje nasycenie i jasność wyodrębnionego koloru, aby zapewnić dobrą czytelność i kontrast zależnie od aktywnego motywu.</string>
+    <string name="setting_accent_follows_watch">Jak kolory zegarka</string>
+    <string name="setting_accent_follows_watch_description">Używa głównego koloru, który obecny motyw zegarka nadaje okładce, by aplikacja i zegarek wyglądały tak samo</string>
 
     <string name="queue_header">Kolejka odtwarzania</string>
     <string name="queue_unavailable">Kolejka niedostępna</string>

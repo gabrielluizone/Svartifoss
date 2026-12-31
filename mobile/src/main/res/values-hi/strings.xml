@@ -980,6 +980,8 @@ Svartifoss कभी भी आपके नोटिफ़िकेशन क�
     <string name="wear_color_treatment_description_subtle">लगभग धूसर, कवर के रंग की हल्की झलक के साथ</string>
     <string name="wear_color_treatment_name_backdrop">पृष्ठभूमि का रंग</string>
     <string name="wear_color_treatment_description_backdrop">कवर की पृष्ठभूमि का रंग, उभारकर</string>
+    <string name="wear_color_treatment_name_highlight">उभरा रंग</string>
+    <string name="wear_color_treatment_description_highlight">कवर का सबसे रंगीन हिस्सा, भले ही छोटा हो</string>
     <string name="setting_wear_title_font_weight">शीर्षक वज़न</string>
     <string name="setting_wear_title_font_italic">इटैलिक शीर्षक</string>
     <string name="setting_wear_title_font_scale">शीर्षक आकार</string>
@@ -2151,6 +2153,8 @@ Svartifoss कभी भी आपके नोटिफ़िकेशन क�
     <string name="setting_dynamic_accent_color_description">सक्षम होने पर एक्सेंट रंग (SeekBar, सक्रिय कतार आइटम) मौजूदा एल्बम आर्ट के प्रमुख रंग के अनुसार अपने-आप ढलता है।</string>
     <string name="setting_desaturated_color">कम संतृप्त रंग</string>
     <string name="setting_desaturated_color_description">निकाले गए रंग की संतृप्ति और चमक समायोजित करता है ताकि सक्रिय थीम के अनुसार उच्च पठनीयता और कंट्रास्ट सुनिश्चित हो।</string>
+    <string name="setting_accent_follows_watch">घड़ी के रंगों जैसा</string>
+    <string name="setting_accent_follows_watch_description">घड़ी की मौजूदा थीम कवर को जो मुख्य रंग देती है वही इस्तेमाल करता है, ताकि ऐप और घड़ी एक जैसे दिखें</string>
 
     <string name="queue_header">प्लेबैक कतार</string>
     <string name="queue_unavailable">कतार उपलब्ध नहीं</string>

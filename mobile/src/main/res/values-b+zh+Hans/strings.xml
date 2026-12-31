@@ -863,6 +863,8 @@
     <string name="wear_color_treatment_description_subtle">近乎灰色，带一点封面的颜色</string>
     <string name="wear_color_treatment_name_backdrop">背景色</string>
     <string name="wear_color_treatment_description_backdrop">封面背景的颜色，凸显出来</string>
+    <string name="wear_color_treatment_name_highlight">亮点色</string>
+    <string name="wear_color_treatment_description_highlight">封面上颜色最鲜明的部分，哪怕很小</string>
     <string-array name="wear_volume_layout_entries">
         <item>边缘弧（左）</item>
         <item>边缘弧（高）</item>
@@ -1372,6 +1374,8 @@
     <string name="setting_dynamic_accent_color_description">启用后，强调色（进度条、活动队列项）会自动适配当前专辑封面的主色调。</string>
     <string name="setting_desaturated_color">去饱和颜色</string>
     <string name="setting_desaturated_color_description">调整提取颜色的饱和度和亮度，以根据当前主题确保高可读性和对比度。</string>
+    <string name="setting_accent_follows_watch">与手表配色一致</string>
+    <string name="setting_accent_follows_watch_description">使用手表当前主题为封面给出的主色，让应用和手表看起来一样</string>
 
     <string name="queue_header">播放队列</string>
     <string name="queue_unavailable">队列不可用</string>

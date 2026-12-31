@@ -960,6 +960,8 @@
     <string name="wear_color_treatment_description_subtle">Скоро сива, са примесом боје омота</string>
     <string name="wear_color_treatment_name_backdrop">Боја позадине</string>
     <string name="wear_color_treatment_description_backdrop">Боја позадине омота, извучена у први план</string>
+    <string name="wear_color_treatment_name_highlight">Боја истицања</string>
+    <string name="wear_color_treatment_description_highlight">Најшаренији део омота, чак и ако је мали</string>
     <string name="setting_wear_title_font_weight">Тежина наслова</string>
     <string name="setting_wear_title_font_italic">Курзивни наслов</string>
     <string name="setting_wear_title_font_scale">Величина наслова</string>
@@ -2129,6 +2131,8 @@
     <string name="setting_dynamic_accent_color_description">Када је укључено, акцентна боја (трака за премотавање, активна ставка реда) аутоматски се прилагођава доминантној боји тренутног омота.</string>
     <string name="setting_desaturated_color">Десатурисана боја</string>
     <string name="setting_desaturated_color_description">Подешава засићеност и осветљеност издвојене боје како би обезбедио високу читљивост и контраст у зависности од активне теме.</string>
+    <string name="setting_accent_follows_watch">Према бојама сата</string>
+    <string name="setting_accent_follows_watch_description">Користи главну боју коју тренутна тема сата даје омоту, да апликација и сат изгледају исто</string>
 
     <string name="queue_header">Ред репродукције</string>
     <string name="queue_unavailable">Ред није доступан</string>

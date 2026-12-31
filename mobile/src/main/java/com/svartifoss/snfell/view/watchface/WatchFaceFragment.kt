@@ -1006,6 +1006,10 @@ class WatchFaceFragment : Fragment() {
      *  cover. */
     internal fun currentBackdrop(): Int? = preview?.currentBackdrop()
 
+    /** The live cover's most colourful part, for the Highlight color swatches; null with no live
+     *  cover. */
+    internal fun currentHighlight(): Int? = preview?.currentHighlight()
+
     private fun tintNavigation() {
         val activity = activity as? MainActivity ?: return
         activity.applyAccentToView(binding.watchTabs)

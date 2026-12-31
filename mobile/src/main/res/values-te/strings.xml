@@ -1297,6 +1297,8 @@
     <string name="wear_color_treatment_description_subtle">దాదాపు బూడిద రంగు, కవర్ రంగు స్వల్ప ఛాయతో</string>
     <string name="wear_color_treatment_name_backdrop">నేపథ్య రంగు</string>
     <string name="wear_color_treatment_description_backdrop">కవర్ నేపథ్యపు రంగు, ముందుకు తెచ్చి</string>
+    <string name="wear_color_treatment_name_highlight">ప్రత్యేక రంగు</string>
+    <string name="wear_color_treatment_description_highlight">కవర్‌లో అత్యంత రంగురంగుల భాగం, చిన్నదైనా</string>
     <string name="setting_wear_title_font_weight">శీర్షిక బరువు</string>
     <string name="setting_wear_title_font_italic">ఇటాలిక్ శీర్షిక</string>
     <string name="setting_wear_title_font_scale">శీర్షిక పరిమాణం</string>
@@ -2162,6 +2164,8 @@
     <string name="setting_dynamic_accent_color_description">ఎనేబుల్ చేసినప్పుడు యాక్సెంట్ రంగు (SeekBar, యాక్టివ్ queue item) ప్రస్తుత ఆల్బమ్ artwork ప్రధాన రంగుకు స్వయంచాలకంగా సరిపోతుంది.</string>
     <string name="setting_desaturated_color">డీసాచురేటెడ్ రంగు</string>
     <string name="setting_desaturated_color_description">యాక్టివ్ థీమ్ ఆధారంగా మంచి చదవగలిగే స్థాయి మరియు కాంట్రాస్ట్ కోసం తీసుకున్న రంగు saturation మరియు brightness‌ను సర్దుబాటు చేస్తుంది.</string>
+    <string name="setting_accent_follows_watch">వాచ్ రంగులకు సరిపోల్చు</string>
+    <string name="setting_accent_follows_watch_description">వాచ్ ప్రస్తుత థీమ్ కవర్‌కు ఇచ్చే ప్రధాన రంగును వాడుతుంది, యాప్ మరియు వాచ్ ఒకేలా కనిపించేలా</string>
     <string name="queue_header">ప్లేబ్యాక్ క్యూ</string>
     <string name="queue_unavailable">క్యూ అందుబాటులో లేదు</string>
     <string name="setting_custom_accent_color">యాక్సెంట్ రంగు</string>

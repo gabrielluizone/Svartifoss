@@ -152,3 +152,24 @@ fun companionCandidates(primary: Int, ranked: List<Int>, swatches: List<SwatchIn
  */
 fun selectBackdropColour(swatches: List<SwatchInfo>): Int? =
         swatches.filter { hasVisibleColour(it.rgb) }.maxByOrNull { it.population }?.rgb
+
+/** A highlight must cover at least this share of what Palette counted, so a speck cannot lead. */
+private const val HIGHLIGHT_MIN_SHARE = 0.005f
+
+/**
+ * The most colourful part of the cover, for [SurfaceColorTreatment.HIGHLIGHT]: of the swatches with
+ * a visible colour that are more than a speck, the one whose channels are furthest apart, the
+ * larger one on a tie. Null when no swatch has a visible colour, in which case the treatment leads
+ * with the usual accent.
+ *
+ * The counterpart of [selectBackdropColour]: strength alone, where that one is area alone, so on a
+ * cover of faint colours the two name its two sides - the pale olive figures of Sukkubys' *Promise*
+ * here, the grey-green room behind them there - instead of the near tie [selectPrimaryAccent] has
+ * to settle between them.
+ */
+fun selectHighlightColour(swatches: List<SwatchInfo>): Int? {
+    val coloured = swatches.filter { hasVisibleColour(it.rgb) }
+    val total = swatches.sumOf { it.population.toLong() }
+    val sizeable = coloured.filter { it.population >= total * HIGHLIGHT_MIN_SHARE }.ifEmpty { coloured }
+    return sizeable.maxWithOrNull(compareBy<SwatchInfo>({ colourSpread(it.rgb) }, { it.population }))?.rgb
+}

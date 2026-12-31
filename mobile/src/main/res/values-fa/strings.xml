@@ -864,6 +864,8 @@
     <string name="wear_color_treatment_description_subtle">تقریباً خاکستری، با ته‌رنگی از رنگ جلد</string>
     <string name="wear_color_treatment_name_backdrop">رنگ پس‌زمینه</string>
     <string name="wear_color_treatment_description_backdrop">رنگ پس‌زمینهٔ جلد، در پیش‌زمینه</string>
+    <string name="wear_color_treatment_name_highlight">رنگ برجسته</string>
+    <string name="wear_color_treatment_description_highlight">رنگی‌ترین بخش جلد، حتی اگر کوچک باشد</string>
     <string-array name="wear_volume_layout_entries">
         <item>قوس لبه (چپ)</item>
         <item>قوس لبه (بلند)</item>
@@ -1373,6 +1375,8 @@
     <string name="setting_dynamic_accent_color_description">در صورت فعال بودن، رنگ تأکید (نوار جست‌وجو، مورد فعال صف) به‌طور خودکار با رنگ غالب جلد آلبوم فعلی تطبیق می‌یابد.</string>
     <string name="setting_desaturated_color">رنگ کم‌رنگ‌شده</string>
     <string name="setting_desaturated_color_description">اشباع و روشنایی رنگ استخراج‌شده را تنظیم می‌کند تا خوانایی و کنتراست بالا بسته به پوسته فعال تضمین شود.</string>
+    <string name="setting_accent_follows_watch">هماهنگ با رنگ‌های ساعت</string>
+    <string name="setting_accent_follows_watch_description">از رنگ اصلی‌ای که پوستهٔ فعلی ساعت به جلد می‌دهد استفاده می‌کند تا برنامه و ساعت یکسان دیده شوند</string>
 
     <string name="queue_header">صف پخش</string>
     <string name="queue_unavailable">صف در دسترس نیست</string>
