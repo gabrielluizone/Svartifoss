@@ -48,10 +48,18 @@ data class ScreenBackdrop(
  */
 @Composable
 fun PanelBackdropLayer(screen: ScreenBackdrop, modifier: Modifier = Modifier) {
+    // The update runs again on every recomposition of the screen above it, and a render builds new
+    // drawables and starts the blur over. Only a ground that changed is painted again.
+    val painted = remember { arrayOfNulls<ScreenBackdrop>(1) }
     AndroidView(
             modifier = modifier.fillMaxSize(),
             factory = { PanelBackdropView(it) },
-            update = { it.render(screen.overlay, screen.triad, screen.backdrop, screen.albumArt) })
+            update = {
+                if (painted[0] != screen) {
+                    painted[0] = screen
+                    it.render(screen.overlay, screen.triad, screen.backdrop, screen.albumArt)
+                }
+            })
 }
 
 /**

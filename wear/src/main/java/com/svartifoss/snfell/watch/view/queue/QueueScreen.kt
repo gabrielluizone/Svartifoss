@@ -24,7 +24,9 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.State
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -132,7 +134,14 @@ import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.roundToInt
 
-/** View model for one queue row. [isPlaying] marks the entry the phone reports as currently active. */
+/**
+ * View model for one queue row. [isPlaying] marks the entry the phone reports as currently active.
+ *
+ * Immutable, so that a row whose entry did not change skips recomposing when the phone sends the
+ * list again on a track change. The cover is compared by identity, and the watch keeps one decoded
+ * bitmap per cover, so an unchanged row compares equal.
+ */
+@Immutable
 data class QueueItemUi(
         val entryId: String,
         val title: String,
@@ -803,7 +812,12 @@ private fun QueueList(
     // stays switched off for as long as the screen is open. Position is the honest signal: any
     // change restarts the wait (collectLatest), so the delay can only complete once nothing has
     // moved for SCROLL_SETTLE_MS, whatever the flag says.
-    var listAtRest by remember { mutableStateOf(true) }
+    //
+    // Handed down as a State and read only by the header and the playing row, which are the only
+    // ones with a marquee. Passed as a plain Boolean it was a new argument for every row, so each
+    // visible row recomposed at the start of every scroll and again when it settled: the hitch
+    // felt at the start of a scroll.
+    val listAtRest = remember { mutableStateOf(true) }
     LaunchedEffect(listState) {
         snapshotFlow {
             Triple(
@@ -811,9 +825,9 @@ private fun QueueList(
                     listState.centerItemIndex,
                     listState.centerItemScrollOffset)
         }.collectLatest { (scrolling, _, _) ->
-            if (scrolling) listAtRest = false
+            if (scrolling) listAtRest.value = false
             delay(SCROLL_SETTLE_MS)
-            listAtRest = true
+            listAtRest.value = true
         }
     }
 
@@ -912,7 +926,7 @@ private fun QueueList(
                             style = style,
                             appearance = appearance,
                             metrics = metrics,
-                            offset = offsets?.getOrNull(index),
+                            node = offsets?.getOrNull(index)?.let(QueueShape::node),
                             dimPlayed = dimPlayed,
                             routeColors = routeColors,
                             routeAbove = index > 0,
@@ -951,7 +965,7 @@ private fun QueueHeader(
         artist: String?,
         position: QueuePosition?,
         accentColor: Color,
-        marquee: Boolean
+        marquee: State<Boolean>
 ) {
     Column(
             modifier = Modifier.fillMaxWidth().padding(start = 14.dp, end = 14.dp, bottom = 6.dp),
@@ -971,7 +985,7 @@ private fun QueueHeader(
                     // Scrolls only when it overflows, and its ends dissolve only while it moves,
                     // so a title at rest keeps every glyph sharp (see trackMarquee).
                     modifier = Modifier.fillMaxWidth().then(
-                            if (marquee && !largeFont) Modifier.trackMarquee() else Modifier)
+                            if (!largeFont && marquee.value) Modifier.trackMarquee() else Modifier)
             )
         }
         if (!artist.isNullOrBlank()) {
@@ -1012,12 +1026,14 @@ private fun QueueRow(
         tertiaryAccentColor: Color,
         onItemClick: (String) -> Unit,
         onItemLongClick: (QueueItemUi) -> Unit,
-        marquee: Boolean,
+        marquee: State<Boolean>,
         musicPlaying: Boolean,
         style: QueueStyle,
         appearance: QueueRowAppearance,
         metrics: QueueRowMetrics,
-        offset: Int? = null,
+        /** Where the entry is against the playing one, or null when nothing is playing. Passed
+         *  instead of the distance itself, which changes for every row on each track change. */
+        node: QueueShape.Node? = null,
         dimPlayed: Boolean = false,
         /** The Route style's colours, or null for every other style. */
         routeColors: QueueRouteColors? = null,
@@ -1065,7 +1081,7 @@ private fun QueueRow(
     val leadsWithStation = routeColors != null
     val shortcutLink = QueueShortcutLink.candidate(item.mediaUri)
     val addShortcutLabel = stringResource(R.string.queue_add_shortcut)
-    val rowAlpha = QueueShape.rowAlpha(offset ?: 0, dimPlayed)
+    val rowAlpha = QueueShape.rowAlpha(if (node == QueueShape.Node.PAST) -1 else 0, dimPlayed)
     Row(
             modifier = Modifier
                     .fillMaxWidth()
@@ -1139,7 +1155,7 @@ private fun QueueRow(
         if (routeColors != null) {
             RouteStation(
                     artwork = cover.picture,
-                    node = offset?.let(QueueShape::node),
+                    node = node,
                     size = metrics.artworkSize,
                     clip = coverClip,
                     moon = appearance.coverCorners.moon,
@@ -1171,7 +1187,8 @@ private fun QueueRow(
         }
         // A larger font wraps instead of being cut; the playing row then stops scrolling.
         val largeFont = LocalDensity.current.fontScale > 1f
-        val scrolls = item.isPlaying && marquee && !largeFont
+        // The playing row alone reads the state, so only it recomposes when the list settles.
+        val scrolls = item.isPlaying && !largeFont && marquee.value
         Column(Modifier.weight(1f)) {
             Text(
                     text = item.title,
