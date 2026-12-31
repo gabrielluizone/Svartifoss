@@ -1,0 +1,105 @@
+name: Test copy
+
+# Builds the personal test copy of the phone app (gradle/test-clone.gradle): another package and
+# another name, so it installs beside the real app. Started by hand only. The repository is public,
+# so the APK never leaves this job as itself: it is encrypted for one RSA key, whose private half
+# is not in the repository, and only that encrypted file is added to the screenshots branch (the
+# next Screenshots run replaces that branch, which removes it). Nothing here is a release.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: screenshots-branch
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build the test copy
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - name: Check out, with wearutils
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          cache-read-only: true
+
+      - name: Install the Android platforms
+        run: |
+          sdkmanager="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          yes | "$sdkmanager" --licenses > /dev/null || true
+          "$sdkmanager" "platforms;android-36" "platforms;android-36.1" "build-tools;35.0.0"
+
+      # The placeholder names one more client, for the test copy's package. Firebase features
+      # (likes, sign-in, crash reports) reach no project in this copy.
+      - name: Placeholder Firebase settings for both packages
+        run: |
+          jq '.client += [(.client[0] | .client_info.android_client_info.package_name = "com.svartifoss.snfell.test")]' \
+            .github/ci/google-services.placeholder.json > mobile/google-services.json
+
+      - name: Build
+        shell: bash
+        run: |
+          set -o pipefail
+          for attempt in 1 2 3; do
+            ./gradlew :mobile:assembleGithubCloneTest -PtestClone --stacktrace && exit 0
+            sleep 30
+          done
+          exit 1
+
+      - name: Encrypt it for the one key that may open it
+        env:
+          PUBLIC_KEY: |
+            -----BEGIN PUBLIC KEY-----
+            MIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEAz+a55aK3odDocOmrezdl
+            jY0SNYATaiDfAHgP1HYBHaDO7rDYC6n8JaQe/0bP9K4mH8qIUN+UR9PYcTgmdIO/
+            b9deYqHu7DlYCmEXCVp5+LSIhWM+mpoS+motKOnt56b1ybsb/4LLKsxadoeXtUAg
+            6rUFOSgh0AFVH92c8dcVRwa0vejjMv+8uJ2y7bHBL2BxFEaCr0hzr3OIMKOTgdJb
+            O1q2cjVe8yWcjXjzPScv6Jcc+FssA7IyaOs3RpU/XSphnU4xDF/6KW1q18c8p1ev
+            F7Zy2Hfb5z5aE3M8jyMDA2rrhJZhO18KKHfqo0Dw0EpsasX8VaAEQPe7brHSMcAF
+            8pmyNOxWM1MFYy9G1KY7Z1z8BsffA4PsL7LcgWYrmU6Q88k3eXyKV+wB9A81YAMh
+            nVw0OysfQ4flDsAc9LsK72FzTA5Xzj9Evm+WwVFBmhN3sJqrUsHjPemT2ptF2/Th
+            jV1MR60xy5zcp7cKKbn/jwC/1M14Il9rldxKpTDEFZ+vAgMBAAE=
+            -----END PUBLIC KEY-----
+        run: |
+          set -eu
+          apk=$(ls mobile/build/outputs/apk/github/cloneTest/*.apk | head -n 1)
+          mkdir -p out
+          printf '%s\n' "$PUBLIC_KEY" > public.pem
+          openssl rand -hex 32 > secret.txt
+          openssl enc -aes-256-cbc -pbkdf2 -iter 200000 -salt -pass file:secret.txt -in "$apk" -out out/svartifoss-teste.apk.enc
+          openssl pkeyutl -encrypt -pubin -inkey public.pem -pkeyopt rsa_padding_mode:oaep -in secret.txt -out out/key.enc
+          sha256sum "$apk" | cut -d' ' -f1 > out/svartifoss-teste.apk.sha256
+          rm -f secret.txt "$apk"
+
+      - name: Add the encrypted file to the screenshots branch
+        env:
+          SHA: ${{ github.sha }}
+        run: |
+          set -eu
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          url="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          if git clone -q --depth 1 -b screenshots "$url" branch; then :; else
+            mkdir branch && cd branch && git init -q -b screenshots && cd ..
+          fi
+          mkdir -p branch/test-clone
+          cp out/* branch/test-clone/
+          cd branch
+          git add -A
+          git commit -q -m "Encrypted test copy of $SHA"
+          git push -q "$url" HEAD:screenshots
