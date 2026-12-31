@@ -1,7 +1,7 @@
 package com.svartifoss.snfell.di
 
 import android.app.Application
-import com.svartifoss.snfell.WearMusicCenter
+import com.svartifoss.snfell.SvartifossApp
 import com.svartifoss.snfell.actions.PhoneAction
 import dagger.BindsInstance
 import dagger.Component
@@ -20,6 +20,6 @@ interface AppComponent {
     }
 
 
-    fun inject(wearMusicCenter: WearMusicCenter)
+    fun inject(app: SvartifossApp)
     fun inject(phoneAction: PhoneAction)
 }

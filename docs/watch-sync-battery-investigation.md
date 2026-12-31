@@ -88,7 +88,7 @@ Preparation:
 
 - Run `adb devices -l`. The watch may be attached over wireless debugging, so pass `-s <phone>` to every command.
 - The test phone keeps a 1 MiB log buffer, which held only ~14 min of logs. Run `adb -s <phone> logcat -G 16M` before reproducing; it lasts until the next reboot.
-- Count transmissions: `adb -s <phone> logcat -v time -s WearMusicCenter:D | grep TransmittingToWear`.
+- Count transmissions: `adb -s <phone> logcat -v time -s Svartifoss:D | grep TransmittingToWear`.
 
 Take a snapshot before and after each scenario:
 

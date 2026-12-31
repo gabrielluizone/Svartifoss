@@ -1216,7 +1216,7 @@ class MainActivity : WearCompanionPhoneActivity(),
                     put(android.provider.MediaStore.Images.Media.DISPLAY_NAME, filename)
                     put(android.provider.MediaStore.Images.Media.MIME_TYPE, "image/jpeg")
                     put(android.provider.MediaStore.Images.Media.RELATIVE_PATH,
-                        android.os.Environment.DIRECTORY_PICTURES + "/WearMusicCenter")
+                        android.os.Environment.DIRECTORY_PICTURES + "/Svartifoss")
                 }
                 val uri = contentResolver.insert(
                     android.provider.MediaStore.Images.Media.EXTERNAL_CONTENT_URI, values)

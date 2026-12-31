@@ -264,7 +264,7 @@ internal fun selectWatchPreferenceSnapshot(
  * The old listeners lived in individual Settings/Watch fragments. Leaving a screen, opening a
  * dialog/activity, or a lifecycle cancellation could therefore strand the latest edit until a
  * later watch-side event caused state to be read again. This coordinator is registered once from
- * [WearMusicCenter], coalesces bulk edits, and uses an application-owned coroutine so delivery no
+ * [SvartifossApp], coalesces bulk edits, and uses an application-owned coroutine so delivery no
  * longer depends on which mobile screen happens to be STARTED.
  */
 internal class WatchPreferenceSyncCoordinator(context: Context) {

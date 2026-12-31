@@ -72,7 +72,7 @@ import com.svartifoss.snfell.view.watchface.theme.CommunityThemeAccountState
 import com.matejdro.wearutils.logging.LogRetrievalTask
 import com.matejdro.wearutils.preferences.compat.PreferenceFragmentCompatEx
 import com.matejdro.wearutils.preferences.definition.Preferences
-import com.svartifoss.snfell.WearMusicCenter
+import com.svartifoss.snfell.SvartifossApp
 import com.google.android.gms.wearable.Wearable
 import dagger.android.support.AndroidSupportInjection
 import de.psdev.licensesdialog.LicensesDialog
@@ -1198,7 +1198,7 @@ class MiscSettingsFragment : PreferenceFragmentCompatEx() {
 
     private fun forceSyncWatchSettings() {
         lifecycleScope.launchWithPlayServicesErrorHandling(requireContext().applicationContext) {
-            (requireContext().applicationContext as WearMusicCenter).syncWatchPreferences()
+            (requireContext().applicationContext as SvartifossApp).syncWatchPreferences()
             Notice.done(requireContext(), R.string.dev_sync_watch_done)
         }
     }

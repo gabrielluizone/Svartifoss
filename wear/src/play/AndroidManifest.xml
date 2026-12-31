@@ -145,7 +145,7 @@
             tools:node="remove" />
 
         <service
-            android:name="com.svartifoss.snfell.watch.communication.MusicCenterLogRequestReceiver"
+            android:name="com.svartifoss.snfell.watch.communication.SvartifossLogRequestReceiver"
             tools:node="remove" />
     </application>
 

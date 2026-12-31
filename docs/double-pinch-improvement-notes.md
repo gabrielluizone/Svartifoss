@@ -72,7 +72,7 @@ Variants that were tried and dropped: plain threshold crossings without the enve
 ## Next steps, in order
 
 1. Port `f3` to `common/.../ExperimentalPinch.kt` with a deterministic Kotlin generator in the tests; label those tests as simulation, never as accuracy.
-2. Build the gesture centre, the scope policy and the event merger as pure functions with JVM tests, then wire `MainActivity`, `WatchMusicService`, `WearMusicCenter` and `PinchCalibrationActivity`.
+2. Build the gesture centre, the scope policy and the event merger as pure functions with JVM tests, then wire `MainActivity`, `WatchMusicService`, `SvartifossWatchApp` and `PinchCalibrationActivity`.
 3. Rewrite `MobvoiPinchEventFilter.acceptLive` around the event timestamp and extend `MobvoiPinchEventFilterTest`.
 4. Phone: mode and scope in `PinchSettingsDialog`, the new key in `MiscPreferences.EXPORTABLE`, the hint strings, 44 locales on each side.
 5. Update `docs/ticwatch-double-pinch.md`, the `CLAUDE.md` section and `CHANGELOG.md` in the same change.

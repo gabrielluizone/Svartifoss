@@ -13,7 +13,7 @@ summary: Android component entry points and the shortest source route for common
 | Event | First component | Continue into |
 | --- | --- | --- |
 | Phone app launch | `view/mainactivity/MainActivity` | fragments, `MainActivityViewModel`, session mini player |
-| Process initialization | `WearMusicCenter` | Dagger, preference sync, diagnostics/privacy, repairs |
+| Process initialization | `SvartifossApp` | Dagger, preference sync, diagnostics/privacy, repairs |
 | Notification posted/removed | `NotificationService` | active-session/media-action tracking, `MusicService` |
 | Watch message arrives | `WatchListenerService` | `MusicService.onMessageReceived` |
 | Foreground media runtime starts | `music/MusicService` | controller observation, state transmit, command switch |
@@ -27,7 +27,7 @@ summary: Android component entry points and the shortest source route for common
 | Event | First component | Continue into |
 | --- | --- | --- |
 | Watch app launch | `view/MainActivity` | `MusicViewModel`, `PhoneConnection`, active face |
-| Process initialization | `watch/WearMusicCenter` | Hilt and watch setup |
+| Process initialization | `watch/SvartifossWatchApp` | Hilt and watch setup |
 | Runtime service starts | `communication/WatchMusicService` | `PhoneConnection`, `WatchMediaSession`, ongoing activity |
 | Music DataItem changes while idle | `communication/MusicStateListenerService` | surfaces refresh, possible service revival |
 | Action config changes while idle | `communication/ConfigListenerService` | raw config LiveData/providers |

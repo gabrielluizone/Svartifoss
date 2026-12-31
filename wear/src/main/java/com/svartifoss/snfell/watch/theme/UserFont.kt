@@ -21,7 +21,7 @@ import java.io.InputStream
  * [watchFontFamily] resolves a catalog key to a Compose [FontFamily] and takes no [Context] - it is
  * called from about thirty places across the faces, the chrome and the panels, and threading a
  * context through all of them to serve one catalog entry would be a large change to the wrong
- * places. So this holds an application context, seeded once in `WearMusicCenter.onCreate`, the same
+ * places. So this holds an application context, seeded once in `SvartifossWatchApp.onCreate`, the same
  * shape `AlbumPaletteCache` uses for the same reason. A resolve before that seeding returns null
  * and the caller falls through to its ordinary unknown-key fallback, which is correct rather than
  * merely safe: on a watch that has never been sent a font, that is the honest answer.
@@ -45,7 +45,7 @@ object UserFont {
     /** Raised by every font that arrives or is cleared, for pictures that have its letters in them. */
     val changes: Int get() = revision
 
-    /** Set once from `WearMusicCenter.onCreate`, so the context-free resolvers can reach storage. */
+    /** Set once from `SvartifossWatchApp.onCreate`, so the context-free resolvers can reach storage. */
     @Volatile
     private var appContext: Context? = null
 

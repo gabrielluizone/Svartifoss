@@ -58,7 +58,7 @@ class WatchMediaSession(
                 }
             }
 
-    private val session = MediaSessionCompat(context, "WatchMusicCenter").apply {
+    private val session = MediaSessionCompat(context, "SvartifossWatch").apply {
         // Flags tell the system this session handles both transport controls (play/pause/skip) and
         // hardware media buttons. Without them, Wear OS recents doesn't show the current track
         // under the app name (the system only surfaces metadata from flagged, active sessions).

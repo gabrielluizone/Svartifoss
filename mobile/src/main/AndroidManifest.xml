@@ -101,7 +101,7 @@
     </queries>
 
     <application
-        android:name=".WearMusicCenter"
+        android:name=".SvartifossApp"
         android:allowBackup="false"
         android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name"

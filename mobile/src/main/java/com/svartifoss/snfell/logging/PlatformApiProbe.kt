@@ -25,7 +25,7 @@ object PlatformApiProbe {
     /**
      * Runs the probe and records the verdict.
      *
-     * Called once from `WearMusicCenter.onCreate`, after Timber is planted so a warning has
+     * Called once from `SvartifossApp.onCreate`, after Timber is planted so a warning has
      * somewhere to go and after [CrashReporting] has read the user's choice: a device fact is
      * still telemetry, so an opt-out silences it like everything else.
      *

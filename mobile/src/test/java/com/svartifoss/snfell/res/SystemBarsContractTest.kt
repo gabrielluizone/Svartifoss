@@ -18,7 +18,7 @@ class SystemBarsContractTest {
     @Test
     fun `every screen is looked after from the start of the app`() {
         assertTrue("SystemBars.install(this)" in
-                File("src/main/java/com/svartifoss/snfell/WearMusicCenter.kt").readText())
+                File("src/main/java/com/svartifoss/snfell/SvartifossApp.kt").readText())
     }
 
     @Test

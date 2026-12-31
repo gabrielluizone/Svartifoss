@@ -9,7 +9,7 @@ private const val MAX_REPORT_CHARS = 12_000
 
 /**
  * Reads what Timber has already been writing to disk via the [FileLogger] tree planted at process
- * start (`WearMusicCenter.onCreate`), so this is the log an ordinary run already produced - not a
+ * start (`SvartifossApp.onCreate`), so this is the log an ordinary run already produced - not a
  * new capture mechanism. Files rotate by index (`log_0.log` .. `log_3.log`, ~30 KB each), so they
  * are ordered here by last-modified time rather than by index to reconstruct chronological order.
  * A `log_watch_*.log` file only exists after "Send logs" has fetched the watch's own log at least

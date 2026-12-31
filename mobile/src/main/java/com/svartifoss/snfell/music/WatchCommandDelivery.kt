@@ -10,7 +10,7 @@ import androidx.core.content.ContextCompat
 import com.google.android.gms.wearable.MessageEvent
 import com.google.android.gms.wearable.Wearable
 import com.google.protobuf.InvalidProtocolBufferException
-import com.svartifoss.snfell.WearMusicCenter
+import com.svartifoss.snfell.SvartifossApp
 import com.svartifoss.snfell.common.CommPaths
 import com.svartifoss.snfell.common.buttonconfig.ButtonInfo
 import com.svartifoss.snfell.proto.WatchActions
@@ -133,7 +133,7 @@ internal object WatchCommandDelivery {
             control: DirectTransportControl,
             command: WatchCommand
     ): DirectTransportCommand? {
-        val config = (context.applicationContext as? WearMusicCenter)?.globalConfig?.get()
+        val config = (context.applicationContext as? SvartifossApp)?.globalConfig?.get()
                 ?: return null
         val button = try {
             ButtonInfo(WatchActions.ProtoButtonInfo.parseFrom(command.data))

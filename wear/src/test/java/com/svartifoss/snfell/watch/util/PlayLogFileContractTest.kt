@@ -11,7 +11,7 @@ class PlayLogFileContractTest {
         val manifest = File("src/play/AndroidManifest.xml").readText()
         assertTrue("The Play watch app can send its log again, so it has to write it again.",
                 Regex("""LogTransmitter"\s+tools:node="remove"""").containsMatchIn(manifest))
-        val app = File("src/main/java/com/svartifoss/snfell/watch/WearMusicCenter.kt").readText()
+        val app = File("src/main/java/com/svartifoss/snfell/watch/SvartifossWatchApp.kt").readText()
         assertTrue(Regex("""if \(isDebuggable \|\| BuildConfig\.FLAVOR != "play"\) \{\s+val fileLogger""")
                 .containsMatchIn(app))
     }

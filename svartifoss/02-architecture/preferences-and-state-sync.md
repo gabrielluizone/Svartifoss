@@ -19,7 +19,7 @@ The watch keeps a local `SharedPreferences` projection so it can render while di
 
 ## Process-wide coordinator
 
-`WatchPreferenceSyncCoordinator`, started by phone `WearMusicCenter.onCreate`, observes default preferences for the entire phone process. It debounces/conflates edits, retries with exponential backoff, and republishes once at process start to repair stale watches.
+`WatchPreferenceSyncCoordinator`, started by phone `SvartifossApp.onCreate`, observes default preferences for the entire phone process. It debounces/conflates edits, retries with exponential backoff, and republishes once at process start to repair stale watches.
 
 This replaced screen-lifecycle listeners. A user can leave a fragment immediately after changing a setting; synchronization cannot depend on that fragment remaining alive.
 

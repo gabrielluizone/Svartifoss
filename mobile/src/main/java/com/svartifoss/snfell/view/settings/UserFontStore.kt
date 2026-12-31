@@ -217,7 +217,7 @@ object UserFontStore {
     /**
      * Puts the current font - or its absence - on the Data Layer for the watch.
      *
-     * Called on import, on clear, and once per process start from `WearMusicCenter`. That last one
+     * Called on import, on clear, and once per process start from `SvartifossApp`. That last one
      * is not redundant: a font imported by a build before this path existed, or while the watch was
      * unreachable, has no other occasion to be sent, which is the staleness
      * `WatchThemeRepository.publishAvailableThemes` exists to repair for the theme list.

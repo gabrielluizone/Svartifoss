@@ -13,7 +13,7 @@ summary: Logging architecture, privacy gates, and symptom-driven cross-device di
 
 The phone uses Timber and Firebase Crashlytics integration under `mobile/.../logging/`. Crash report upload is governed by `CrashReporting`; automatic collection remains disabled until the app has read the current user choice, and opting out deletes queued unsent reports.
 
-The watch uses Timber and WearUtils logging. `MusicCenterLogRequestReceiver`/`LogTransmitter` can send watch logs to the phone over `/SendLogs` and `/Channel/Logs`, allowing watch failures to accompany phone-side diagnostics. Keep log messages useful without including user media content or secrets unnecessarily.
+The watch uses Timber and WearUtils logging. `SvartifossLogRequestReceiver`/`LogTransmitter` can send watch logs to the phone over `/SendLogs` and `/Channel/Logs`, allowing watch failures to accompany phone-side diagnostics. Keep log messages useful without including user media content or secrets unnecessarily.
 
 Firebase Analytics and FCM announcements are separate from crash reporting. Announcement subscription is one topic and follows its own preference. Public privacy documentation must reflect all three.
 
@@ -70,7 +70,7 @@ Explicitly test:
 - `mobile/.../logging/TimberCrashlytics.kt`
 - `mobile/.../logging/CrashReporting.kt`
 - `mobile/.../logging/CrashlyticsExceptionWearHandler.kt`
-- `wear/.../communication/MusicCenterLogRequestReceiver.kt`
+- `wear/.../communication/SvartifossLogRequestReceiver.kt`
 - `wearutils/` logging classes
 
 ## Related notes

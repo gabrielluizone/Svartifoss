@@ -14,7 +14,7 @@ summary: The Wear OS application's architecture, Hilt graph, UI stacks, communic
 
 ## Application and runtime
 
-- `watch/WearMusicCenter.kt` is the Hilt application and watch-side initialization root.
+- `watch/SvartifossWatchApp.kt` is the Hilt application and watch-side initialization root.
 - `communication/PhoneConnection.kt` is the singleton Data Layer hub and exposes observable state.
 - `view/MusicViewModel.kt` combines connection state, active action configuration, playback prediction, and UI events.
 - `communication/WatchMusicService.kt` is the foreground lifecycle service that owns the proxy media session and keeps the connection active when required.
@@ -85,7 +85,7 @@ These surfaces read the Data Layer directly because the foreground service may b
 
 - `wear/build.gradle`
 - `wear/src/main/AndroidManifest.xml`
-- `wear/src/main/java/com/svartifoss/snfell/watch/WearMusicCenter.kt`
+- `wear/src/main/java/com/svartifoss/snfell/watch/SvartifossWatchApp.kt`
 - `wear/src/main/java/com/svartifoss/snfell/watch/communication/PhoneConnection.kt`
 - `wear/src/main/java/com/svartifoss/snfell/watch/view/MainActivity.kt`
 - `wear/src/main/java/com/svartifoss/snfell/watch/view/MusicViewModel.kt`

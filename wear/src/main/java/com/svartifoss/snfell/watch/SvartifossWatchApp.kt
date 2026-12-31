@@ -31,13 +31,13 @@ import timber.log.Timber
 
 
 @HiltAndroidApp
-class WearMusicCenter : android.app.Application() {
+class SvartifossWatchApp : android.app.Application() {
     override fun onCreate() {
         super.onCreate()
 
 
         val isDebuggable = applicationInfo.flags and ApplicationInfo.FLAG_DEBUGGABLE != 0
-        Timber.setAppTag("WearMusicCenter")
+        Timber.setAppTag("Svartifoss")
         // In release, logcat keeps warnings and errors only - and ReleaseLogcatTree skips the work
         // of formatting the rest, which the plain AndroidDebugTree(false) did before dropping it.
         Timber.plant(if (isDebuggable) Timber.AndroidDebugTree(true) else ReleaseLogcatTree())
@@ -79,14 +79,14 @@ class WearMusicCenter : android.app.Application() {
         // Recover missing durable settings on first install or after a message-only update.
         val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
         scope.launch {
-            PreferencesReceiver.applyStoredIfNeeded(this@WearMusicCenter)
+            PreferencesReceiver.applyStoredIfNeeded(this@SvartifossWatchApp)
         }
 
         PreferencesBus.observeForever { CatalogFontReceiver.fetchMissing(this) }
         scope.launch {
             FrontActivity.anyVisible.collectLatest { visible ->
                 if (visible) {
-                    CatalogFontReceiver.fetchMissing(this@WearMusicCenter)
+                    CatalogFontReceiver.fetchMissing(this@SvartifossWatchApp)
                 } else {
                     // Both are found by the very bitmap they were made from, and the lists let go
                     // of theirs after the same wait, so from then on nothing could find them.

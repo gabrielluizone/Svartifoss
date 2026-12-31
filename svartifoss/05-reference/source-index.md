@@ -29,7 +29,7 @@ Paths are relative to the repository root.
 
 | Concern | Source |
 | --- | --- |
-| Application initialization | `mobile/src/main/java/com/svartifoss/snfell/WearMusicCenter.kt` |
+| Application initialization | `mobile/src/main/java/com/svartifoss/snfell/SvartifossApp.kt` |
 | Watch message ingress | `mobile/src/main/java/com/svartifoss/snfell/WatchListenerService.kt` |
 | Notification/session ingress | `mobile/src/main/java/com/svartifoss/snfell/NotificationService.kt` |
 | Media/action hub | `mobile/src/main/java/com/svartifoss/snfell/music/MusicService.kt` |
@@ -41,7 +41,7 @@ Paths are relative to the repository root.
 
 | Concern | Source |
 | --- | --- |
-| Application initialization | `wear/src/main/java/com/svartifoss/snfell/watch/WearMusicCenter.kt` |
+| Application initialization | `wear/src/main/java/com/svartifoss/snfell/watch/SvartifossWatchApp.kt` |
 | Data Layer hub | `wear/src/main/java/com/svartifoss/snfell/watch/communication/PhoneConnection.kt` |
 | Foreground service | `wear/src/main/java/com/svartifoss/snfell/watch/communication/WatchMusicService.kt` |
 | Proxy media session | `wear/src/main/java/com/svartifoss/snfell/watch/communication/WatchMediaSession.kt` |

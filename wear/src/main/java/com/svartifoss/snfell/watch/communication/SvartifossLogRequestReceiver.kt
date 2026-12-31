@@ -5,7 +5,7 @@ import com.svartifoss.snfell.common.CommPaths
 import com.matejdro.wearutils.logging.WearLogRequestReceiver
 import timber.log.Timber
 
-class MusicCenterLogRequestReceiver : WearLogRequestReceiver() {
+class SvartifossLogRequestReceiver : WearLogRequestReceiver() {
     override fun getLogsChannelPath(): String = CommPaths.CHANNEL_LOGS
 
     /**

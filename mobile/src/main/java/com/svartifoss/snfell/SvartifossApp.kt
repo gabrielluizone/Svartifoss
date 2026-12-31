@@ -38,7 +38,7 @@ import timber.log.Timber
 import javax.inject.Inject
 
 
-class WearMusicCenter : Application(), HasAndroidInjector {
+class SvartifossApp : Application(), HasAndroidInjector {
     @Inject
     lateinit var androidInjector: DispatchingAndroidInjector<Any>
 
@@ -67,7 +67,7 @@ class WearMusicCenter : Application(), HasAndroidInjector {
         CrashReporting.initialize(this)
         AnnouncementNotifications.initialize(this)
 
-        Timber.setAppTag("WearMusicCenter")
+        Timber.setAppTag("Svartifoss")
 
         val isDebuggable = applicationInfo.flags and ApplicationInfo.FLAG_DEBUGGABLE != 0
         // In release, logcat keeps warnings and errors only - and ReleaseLogcatTree skips the work

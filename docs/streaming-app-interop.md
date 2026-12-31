@@ -209,7 +209,7 @@ adb shell dumpsys package com.soundcloud.android | grep -E "SHORTCUT_PLAY_LIKES|
 adb shell dumpsys package com.amazon.mp3 | grep -E "scheme|MediaBrowserService"
 adb shell dumpsys media_session | grep -A12 "package=com.spotify.music"
 # debug build only (release drops these lines); the app logs under one tag, class in brackets
-adb logcat -s WearMusicCenter | grep -iE "playDeepLink|hand-off"
+adb logcat -s Svartifoss | grep -iE "playDeepLink|hand-off"
 ```
 
 ### 5.3 Black-box tests (these start music: ask before running them on someone's phone)

@@ -16,7 +16,7 @@ summary: The phone application's architecture, packages, UI, services, and major
 
 | Class | Role |
 | --- | --- |
-| `WearMusicCenter` | application initialization, Dagger root, logging/privacy gates, repairs, process-wide preference sync, theme-list publication |
+| `SvartifossApp` | application initialization, Dagger root, logging/privacy gates, repairs, process-wide preference sync, theme-list publication |
 | `NotificationService` | Android `NotificationListenerService`; media/action discovery, auto-start logic, notification interop |
 | `WatchListenerService` | manifest message ingress from the watch; starts/forwards to `MusicService` |
 | `MusicService` | foreground runtime hub for state, media control, lists, requests, and watch communication |
@@ -98,7 +98,7 @@ The phone manifest declares notification listener, wearable listener, foreground
 
 - `mobile/build.gradle`
 - `mobile/src/main/AndroidManifest.xml`
-- `mobile/src/main/java/com/svartifoss/snfell/WearMusicCenter.kt`
+- `mobile/src/main/java/com/svartifoss/snfell/SvartifossApp.kt`
 - `mobile/src/main/java/com/svartifoss/snfell/music/MusicService.kt`
 - `mobile/src/main/java/com/svartifoss/snfell/view/mainactivity/MainActivity.kt`
 - `mobile/src/main/java/com/svartifoss/snfell/di/AppComponent.kt`
