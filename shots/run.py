@@ -99,5 +99,12 @@ def dark():
     sh(f'am force-stop {PKG}; rm -f /data/data/{PKG}/shared_prefs/announcement_history.xml'); start(MAIN,9); bell(4); shot('15_dark_empty')
     sh('cmd uimode night no'); time.sleep(4); shot('16_empty')
 
-for f in [setup,access_missing,closed_app_push,link_from_shade,narrow,dark]: step(f)
+def seed():
+    sh(f'cmd locale set-app-locales {PKG} --user 0 --locales pt-BR'); time.sleep(1); start(MAIN,12); sh(f'cmd notification allow_listener {PKG}/{PKG}.NotificationService'); home(); close()
+    push('0:1001%local','Svartifoss 5 chegou','Uma grande atualização, com 21 layouts novos para o seu relógio e muito mais.',ago=3600*26)
+    push('0:1003%local','Temas novos na loja','Dez temas feitos por outras pessoas entraram na loja esta semana.',url='https://github.com/gabrielluizone/Svartifoss/releases', image='https://raw.githubusercontent.com/gabrielluizone/Svartifoss/master/docs/images/Svartifoss-4-Poster.jpg',wait=8)
+    start(MAIN,12); shot('04_main_unread'); bell(8); shot('05_window_history')
+def dark_missing():
+    sh(f'cmd notification disallow_listener {PKG}/{PKG}.NotificationService'); sh('cmd uimode night yes'); time.sleep(2); sh(f'am force-stop {PKG}'); start(MAIN,10); shot('17_dark_main_missing'); bell(6); shot('18_dark_window_missing')
+for f in [setup,seed,narrow,dark_missing]: step(f)
 open(f'{OUT}/logcat.txt','w').write(subprocess.run(['adb','logcat','-d','-v','time'],capture_output=True,text=True,errors='replace').stdout[-1500000:])
