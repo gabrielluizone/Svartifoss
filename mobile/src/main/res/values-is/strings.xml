@@ -3195,4 +3195,5 @@
     <string name="queue_window_played">Spilað · %1$d</string>
     <string name="queue_window_search_hint">Leita í biðröð</string>
     <string name="queue_window_no_matches">Engin lög passa</string>
+    <string name="please_wait">Bíddu aðeins</string>
 </resources>
