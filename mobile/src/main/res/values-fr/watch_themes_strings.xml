@@ -49,9 +49,7 @@
     <string name="online_theme_filter_author">Thèmes de %1$s</string>
     <string name="online_theme_filter_author_selected">Affichage des thèmes de %1$s</string>
     <string name="online_theme_row_description">%1$s par %2$s. Disposition %3$s.</string>
-    <string name="online_theme_apply">Ajouter et appliquer</string>
     <string name="online_theme_loading">Chargement des thèmes de la communauté…</string>
-    <string name="online_theme_loading_preview">Chargement de l’aperçu…</string>
     <string name="online_theme_empty">Aucun thème de la communauté n’est encore disponible.</string>
     <string name="online_theme_load_error">Impossible de charger les thèmes de la communauté. Vérifiez votre connexion et réessayez.</string>
     <string name="online_theme_retry">Réessayer</string>
@@ -123,7 +121,6 @@
     <string name="online_theme_filter_liked">Aimés</string>
     <string name="online_theme_filter_liked_selected">Affichage des thèmes aimés</string>
     <string name="online_theme_filter_liked_loading">Chargement des J’aime…</string>
-    <string name="online_theme_filter_liked_sign_in_cancelled">La connexion Google a été annulée. Les thèmes que vous aimez n’ont pas été chargés.</string>
     <string name="online_theme_filter_liked_error">Impossible de charger les thèmes que vous aimez. Vérifiez votre connexion et réessayez.</string>
     <string name="online_theme_sort">Trier les thèmes de la communauté</string>
     <string name="online_theme_sort_selected">Tri : %1$s</string>

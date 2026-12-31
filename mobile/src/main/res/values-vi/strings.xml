@@ -2141,7 +2141,6 @@ Mỗi khi Vibration Center làm đồng hồ rung, Svartifoss sẽ hiển thị 
     <string name="setting_always_select_center_action">Luôn chọn hành động ở giữa</string>
     <string name="setting_always_select_center_action_description">Khi bật, chạm vào danh sách hành động sẽ luôn chọn tùy chọn ở giữa (được tô sáng), bất kể bạn chạm tùy chọn nào.</string>
     <string name="change_icon">Đổi biểu tượng</string>
-    <string name="please_wait">Vui lòng chờ</string>
 
     <string name="error_playlist_not_supported">Ứng dụng phương tiện này không hỗ trợ</string>
     <string name="error_search_no_results">Không tìm thấy kết quả</string>

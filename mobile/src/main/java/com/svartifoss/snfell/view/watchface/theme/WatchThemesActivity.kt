@@ -38,20 +38,14 @@ import com.svartifoss.snfell.view.watchface.WatchPreviewView
 import com.svartifoss.snfell.view.watchface.home.WatchLookThumbnailer
 import kotlin.math.roundToInt
 
-/** Full-screen catalog for built-in presets and phone-local user themes. Tapping a row is an
- * explicit apply action; the repository performs one atomic preference materialization and the
- * application-level sync coordinator delivers it independently of this Activity's lifecycle. */
-/**
- * Faces hidden from every picker unless the developer "Show archived options" switch is on.
- *
- * A single object because the face picker and the Watch themes list each used to keep their own
- * copy, and they drifted: a face archived in one kept showing in the other.
- */
 /** Moved to `common` so the on-watch picker shares one list - see
  *  [com.svartifoss.snfell.common.ArchivedFaces]. Kept as an alias so the phone's call sites and
  *  their history stay put. */
 typealias ArchivedFaces = com.svartifoss.snfell.common.ArchivedFaces
 
+/** Full-screen catalog for built-in presets and phone-local user themes. Tapping a row is an
+ * explicit apply action; the repository performs one atomic preference materialization and the
+ * application-level sync coordinator delivers it independently of this Activity's lifecycle. */
 class WatchThemesActivity : SvtfsActivity() {
 
     private lateinit var repository: WatchThemeRepository
@@ -404,7 +398,14 @@ class WatchThemesActivity : SvtfsActivity() {
             Notice.error(this, R.string.watch_theme_apply_error)
             return
         }
-        repository.delete(profile)
+        if (!repository.delete(profile)) {
+            // The built-in layout was only a step towards deleting the active theme. If the
+            // delete itself failed, put the user's theme back rather than report it gone.
+            if (active) repository.applyProfile(defaultPrefs, profile)
+            refreshScreen()
+            Notice.error(this, R.string.watch_theme_apply_error)
+            return
+        }
         refreshScreen()
         Notice.done(this, R.string.watch_theme_deleted)
         if (active) {
@@ -587,7 +588,8 @@ class WatchThemesActivity : SvtfsActivity() {
                 // The author name (once loaded) replaces the generic "Custom theme" label - a
                 // local profile has no stored provenance of its own, so this is this device's
                 // *signed* community identity standing in for it, not per-theme authorship.
-                val author = communityAuthorName
+                // Never on a theme installed from the gallery: someone else made that one.
+                val author = communityAuthorName.takeIf { profile.publishedTheme == null }
                 val description = if (author != null) {
                     getString(R.string.watch_theme_custom_subtitle_authored, author, layout)
                 } else {

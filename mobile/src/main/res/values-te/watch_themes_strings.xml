@@ -11,7 +11,6 @@
     <string name="online_theme_filter_liked">లైక్ చేసినవి</string>
     <string name="online_theme_filter_liked_selected">లైక్ చేసిన థీమ్‌లను చూపిస్తోంది</string>
     <string name="online_theme_filter_liked_loading">లైక్‌లను లోడ్ చేస్తోంది…</string>
-    <string name="online_theme_filter_liked_sign_in_cancelled">Google సైన్-ఇన్ రద్దు చేయబడింది. మీరు లైక్ చేసిన థీమ్‌లు లోడ్ కాలేదు.</string>
     <string name="online_theme_filter_liked_error">మీరు లైక్ చేసిన థీమ్‌లను లోడ్ చేయలేకపోయాం. కనెక్షన్‌ను తనిఖీ చేసి మళ్లీ ప్రయత్నించండి.</string>
     <string name="online_theme_sort">Community థీమ్‌లను క్రమబద్ధీకరించు</string>
     <string name="online_theme_sort_selected">క్రమం: %1$s</string>
@@ -214,14 +213,12 @@
     <string name="online_theme_filter_author">%1$s యొక్క థీమ్‌లు</string>
     <string name="online_theme_filter_author_selected">%1$s యొక్క థీమ్‌లు చూపబడుతున్నాయి</string>
     <string name="online_theme_row_description">%2$s ద్వారా %1$s. %3$s లేఅవుట్.</string>
-    <string name="online_theme_apply">జోడించి వర్తింపజేయండి</string>
     <string name="online_theme_filter_not_installed">నాకు కొత్తవి</string>
     <string name="online_theme_filter_not_installed_selected">మీరు ఇప్పటికే జోడించిన థీమ్‌లు దాచబడుతున్నాయి</string>
     <string name="online_theme_filter_not_installed_off">మీరు ఇప్పటికే జోడించిన థీమ్‌లు చూపబడుతున్నాయి</string>
     <string name="online_theme_search_empty_all_installed">మీరు ప్రతి community theme‌ను ఇప్పటికే జోడించారు.</string>
     <string name="online_theme_search_empty_all_installed_hint">వాటిని మళ్లీ చూడటానికి “New to me” ఆఫ్ చేయండి.</string>
     <string name="online_theme_loading">Community themes లోడ్ అవుతున్నాయి…</string>
-    <string name="online_theme_loading_preview">Preview లోడ్ అవుతోంది…</string>
     <string name="online_theme_empty">Community themes ఇంకా అందుబాటులో లేవు.</string>
     <string name="online_theme_load_error">Community themes‌ను లోడ్ చేయలేకపోయాం. కనెక్షన్‌ను తనిఖీ చేసి మళ్లీ ప్రయత్నించండి.</string>
     <string name="online_theme_retry">మళ్లీ ప్రయత్నించండి</string>

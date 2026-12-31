@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="community_theme_detail_title">Theme details</string>
-    <string name="community_theme_detail_preview_screen">Preview screen</string>
     <string name="community_theme_detail_surface_player">Player</string>
     <string name="community_theme_detail_surface_aod">Always-on</string>
     <string name="community_theme_detail_surface_volume">Volume</string>
@@ -15,7 +14,6 @@
     <string name="community_theme_detail_information">Theme information</string>
     <string name="community_theme_detail_byline">By %1$s</string>
     <string name="community_theme_detail_layout">Base layout</string>
-    <string name="community_theme_detail_revision">Revision</string>
     <string name="community_theme_detail_minimum_version">Minimum Svartifoss version</string>
     <string name="community_theme_detail_published">Published</string>
     <string name="community_theme_detail_visual_settings">Visual settings</string>
@@ -31,12 +29,9 @@
     <string name="community_theme_detail_remove_message">This saved copy and any edits you made to it will be permanently removed. If it is currently applied, your watch will return to its built-in base layout.</string>
     <string name="community_theme_detail_removed">Theme removed from My themes</string>
     <string name="community_theme_detail_remove_error">Couldn’t remove this theme</string>
-    <string name="community_theme_detail_like">Like</string>
-    <string name="community_theme_detail_unlike">Unlike</string>
     <string name="community_theme_detail_like_loading">Checking…</string>
     <string name="community_theme_detail_like_description">Like %1$s. %2$s</string>
     <string name="community_theme_detail_unlike_description">Unlike %1$s. %2$s</string>
-    <string name="community_theme_detail_like_sign_in_cancelled">Google sign-in was cancelled. Your like was not saved.</string>
     <string name="community_theme_detail_like_error">Couldn’t save your like. Check your connection and try again.</string>
     <string name="community_theme_detail_like_not_ready">Likes for this theme are not ready yet. Refresh Community themes after the next publication.</string>
     <string name="community_theme_detail_like_saved">Your like was saved. Public counts update with the next catalogue publication.</string>

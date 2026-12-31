@@ -11,7 +11,6 @@
     <string name="online_theme_filter_liked">விரும்பியவை</string>
     <string name="online_theme_filter_liked_selected">விரும்பிய தீம்களை காட்டுகிறது</string>
     <string name="online_theme_filter_liked_loading">விருப்பங்களை ஏற்றுகிறது…</string>
-    <string name="online_theme_filter_liked_sign_in_cancelled">Google உள்நுழைவு ரத்து செய்யப்பட்டது. நீங்கள் விரும்பிய தீம்கள் ஏற்றப்படவில்லை.</string>
     <string name="online_theme_filter_liked_error">நீங்கள் விரும்பிய தீம்களை ஏற்ற முடியவில்லை. இணைப்பைச் சரிபார்த்து மீண்டும் முயற்சிக்கவும்.</string>
     <string name="online_theme_sort">Community தீம்களை வரிசைப்படுத்து</string>
     <string name="online_theme_sort_selected">வரிசை: %1$s</string>
@@ -214,14 +213,12 @@
     <string name="online_theme_filter_author">%1$s-இன் themes</string>
     <string name="online_theme_filter_author_selected">%1$s-இன் themes காட்டப்படுகின்றன</string>
     <string name="online_theme_row_description">%2$s மூலம் %1$s. %3$s layout.</string>
-    <string name="online_theme_apply">சேர்த்து பயன்படுத்து</string>
     <string name="online_theme_filter_not_installed">எனக்கு புதியவை</string>
     <string name="online_theme_filter_not_installed_selected">நீங்கள் ஏற்கனவே சேர்த்த themes மறைக்கப்படுகின்றன</string>
     <string name="online_theme_filter_not_installed_off">நீங்கள் ஏற்கனவே சேர்த்த themes காட்டப்படுகின்றன</string>
     <string name="online_theme_search_empty_all_installed">நீங்கள் எல்லா community theme-களையும் ஏற்கனவே சேர்த்துவிட்டீர்கள்.</string>
     <string name="online_theme_search_empty_all_installed_hint">அவற்றை மீண்டும் பார்க்க “New to me”-ஐ முடக்கவும்.</string>
     <string name="online_theme_loading">Community themes ஏற்றப்படுகின்றன…</string>
-    <string name="online_theme_loading_preview">Preview ஏற்றப்படுகிறது…</string>
     <string name="online_theme_empty">Community themes இன்னும் கிடைக்கவில்லை.</string>
     <string name="online_theme_load_error">Community themes-ஐ ஏற்ற முடியவில்லை. இணைப்பைச் சரிபார்த்து மீண்டும் முயற்சிக்கவும்.</string>
     <string name="online_theme_retry">மீண்டும் முயற்சிக்கவும்</string>

@@ -2155,7 +2155,6 @@
     <string name="setting_always_select_center_action">नेहमी मध्यवर्ती क्रिया निवडा</string>
     <string name="setting_always_select_center_action_description">सक्षम केल्यावर action list वर कुठेही टॅप केले तरी तुम्ही टॅप केलेल्या पर्यायाऐवजी नेहमी मध्यवर्ती (हायलाइट केलेला) पर्याय निवडला जाईल.</string>
     <string name="change_icon">आयकॉन बदला</string>
-    <string name="please_wait">कृपया प्रतीक्षा करा</string>
     <string name="error_playlist_not_supported">या मीडिया अॅपद्वारे समर्थित नाही</string>
     <string name="error_search_no_results">कोणतेही परिणाम सापडले नाहीत</string>
     <string name="seconds_to_skip">पुढे जाण्यासाठी सेकंद:</string>

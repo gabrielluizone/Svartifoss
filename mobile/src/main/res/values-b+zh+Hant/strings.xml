@@ -2118,7 +2118,6 @@
     <string name="setting_always_select_center_action">一律選取中央動作</string>
     <string name="setting_always_select_center_action_description">啟用後，點按動作清單時一律選取中央（反白）的選項，不論你實際點了哪一項。</string>
     <string name="change_icon">變更圖示</string>
-    <string name="please_wait">請稍候</string>
 
     <string name="error_playlist_not_supported">此媒體應用程式不支援</string>
     <string name="error_search_no_results">找不到結果</string>

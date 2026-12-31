@@ -1365,7 +1365,6 @@
     <string name="setting_always_select_center_action">Immer mittlere Aktion wählen</string>
     <string name="setting_always_select_center_action_description">Wenn aktiviert, wählt das Tippen auf die Aktionsliste immer die mittlere (hervorgehobene) Option, egal welche Option du getippt hast.</string>
     <string name="change_icon">Symbol ändern</string>
-    <string name="please_wait">Bitte warten</string>
 
     <string name="error_playlist_not_supported">Von dieser Medien-App nicht unterstützt</string>
     <string name="error_search_no_results">Keine Ergebnisse gefunden</string>

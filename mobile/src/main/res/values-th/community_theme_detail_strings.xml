@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="community_theme_detail_title">รายละเอียดธีม</string>
-    <string name="community_theme_detail_preview_screen">หน้าจอตัวอย่าง</string>
     <string name="community_theme_detail_surface_player">เครื่องเล่น</string>
     <string name="community_theme_detail_surface_aod">เปิดตลอดเวลา</string>
     <string name="community_theme_detail_surface_volume">ระดับเสียง</string>
@@ -14,7 +13,6 @@
     <string name="community_theme_detail_information">ข้อมูลธีม</string>
     <string name="community_theme_detail_byline">โดย %1$s</string>
     <string name="community_theme_detail_layout">เค้าโครงพื้นฐาน</string>
-    <string name="community_theme_detail_revision">รุ่นแก้ไข</string>
     <string name="community_theme_detail_minimum_version">เวอร์ชัน Svartifoss ขั้นต่ำ</string>
     <string name="community_theme_detail_published">เผยแพร่แล้ว</string>
     <string name="community_theme_detail_visual_settings">การตั้งค่าภาพ</string>
@@ -29,12 +27,9 @@
     <string name="community_theme_detail_remove_message">สำเนาที่บันทึกไว้นี้และการแก้ไขทั้งหมดที่คุณทำจะถูกนำออกอย่างถาวร หากกำลังใช้อยู่ นาฬิกาจะกลับไปใช้เค้าโครงพื้นฐานที่มีมาให้</string>
     <string name="community_theme_detail_removed">นำธีมออกจากธีมของฉันแล้ว</string>
     <string name="community_theme_detail_remove_error">นำธีมนี้ออกไม่ได้</string>
-    <string name="community_theme_detail_like">ถูกใจ</string>
-    <string name="community_theme_detail_unlike">เลิกถูกใจ</string>
     <string name="community_theme_detail_like_loading">กำลังตรวจสอบ…</string>
     <string name="community_theme_detail_like_description">ถูกใจ %1$s %2$s</string>
     <string name="community_theme_detail_unlike_description">เลิกถูกใจ %1$s %2$s</string>
-    <string name="community_theme_detail_like_sign_in_cancelled">ยกเลิกการลงชื่อเข้าใช้ Google แล้ว การถูกใจของคุณไม่ได้รับการบันทึก</string>
     <string name="community_theme_detail_like_error">บันทึกการถูกใจไม่ได้ ตรวจสอบการเชื่อมต่อแล้วลองอีกครั้ง</string>
     <string name="community_theme_detail_like_not_ready">การถูกใจสำหรับธีมนี้ยังไม่พร้อม รีเฟรชธีมจากชุมชนหลังการเผยแพร่ครั้งถัดไป</string>
     <string name="community_theme_detail_like_saved">บันทึกการถูกใจแล้ว จำนวนสาธารณะจะอัปเดตพร้อมการเผยแพร่แคตตาล็อกครั้งถัดไป</string>

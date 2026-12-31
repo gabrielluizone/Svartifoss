@@ -49,7 +49,6 @@
     <string name="online_theme_filter_author">Temas de %1$s</string>
     <string name="online_theme_filter_author_selected">Exibindo os temas de %1$s</string>
     <string name="online_theme_row_description">%1$s por %2$s. Layout %3$s.</string>
-    <string name="online_theme_apply">Adicionar e aplicar</string>
     <string name="online_theme_opening_details">Abrindo…</string>
     <string name="online_theme_search_hint">Pesquisar temas ou autores</string>
     <string name="online_theme_filter_layout">Layout</string>
@@ -59,7 +58,6 @@
     <string name="online_theme_filter_liked">Curtidos</string>
     <string name="online_theme_filter_liked_selected">Exibindo temas curtidos</string>
     <string name="online_theme_filter_liked_loading">Carregando curtidas…</string>
-    <string name="online_theme_filter_liked_sign_in_cancelled">O login do Google foi cancelado. Seus temas curtidos não foram carregados.</string>
     <string name="online_theme_filter_liked_error">Não foi possível carregar seus temas curtidos. Verifique a conexão e tente novamente.</string>
     <string name="online_theme_sort">Ordenar temas da comunidade</string>
     <string name="online_theme_sort_selected">Ordenar: %1$s</string>
@@ -76,7 +74,6 @@
     <string name="online_theme_search_empty">Nenhum tema da comunidade corresponde a estes filtros.</string>
     <string name="online_theme_search_empty_hint">Tente outra busca ou limpe os filtros ativos.</string>
     <string name="online_theme_loading">Carregando temas da comunidade…</string>
-    <string name="online_theme_loading_preview">Carregando prévia…</string>
     <string name="online_theme_empty">Ainda não há temas da comunidade disponíveis.</string>
     <string name="online_theme_empty_hint">Novos temas publicados aparecerão aqui automaticamente.</string>
     <string name="online_theme_load_error">Não foi possível carregar os temas da comunidade. Verifique sua conexão e tente novamente.</string>

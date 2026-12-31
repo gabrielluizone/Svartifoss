@@ -49,9 +49,7 @@
     <string name="online_theme_filter_author">سمات %1$s</string>
     <string name="online_theme_filter_author_selected">عرض سمات %1$s</string>
     <string name="online_theme_row_description">%1$s بواسطة %2$s. تخطيط %3$s.</string>
-    <string name="online_theme_apply">أضف وطبّق</string>
     <string name="online_theme_loading">جارٍ تحميل سمات المجتمع…</string>
-    <string name="online_theme_loading_preview">جارٍ تحميل المعاينة…</string>
     <string name="online_theme_empty">لا تتوفر سمات مجتمع بعد.</string>
     <string name="online_theme_load_error">تعذّر تحميل سمات المجتمع. تحقّق من اتصالك وحاول مرة أخرى.</string>
     <string name="online_theme_retry">حاول مرة أخرى</string>
@@ -123,7 +121,6 @@
     <string name="online_theme_filter_liked">أعجبتني</string>
     <string name="online_theme_filter_liked_selected">عرض السمات التي أعجبتك</string>
     <string name="online_theme_filter_liked_loading">جارٍ تحميل الإعجابات…</string>
-    <string name="online_theme_filter_liked_sign_in_cancelled">تم إلغاء تسجيل الدخول باستخدام Google. لم يتم تحميل السمات التي أعجبتك.</string>
     <string name="online_theme_filter_liked_error">تعذّر تحميل السمات التي أعجبتك. تحقّق من اتصالك وحاول مرة أخرى.</string>
     <string name="online_theme_sort">ترتيب سمات المجتمع</string>
     <string name="online_theme_sort_selected">الترتيب: %1$s</string>

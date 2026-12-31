@@ -11,7 +11,6 @@
     <string name="online_theme_filter_liked">आवडलेल्या</string>
     <string name="online_theme_filter_liked_selected">आवडलेल्या थीम दाखवत आहे</string>
     <string name="online_theme_filter_liked_loading">आवडी लोड करत आहे…</string>
-    <string name="online_theme_filter_liked_sign_in_cancelled">Google साइन-इन रद्द करण्यात आले. तुमच्या आवडलेल्या थीम लोड झाल्या नाहीत.</string>
     <string name="online_theme_filter_liked_error">तुमच्या आवडलेल्या थीम लोड करता आल्या नाहीत. तुमचे कनेक्शन तपासा आणि पुन्हा प्रयत्न करा.</string>
     <string name="online_theme_sort">कम्युनिटी थीम क्रमबद्ध करा</string>
     <string name="online_theme_sort_selected">क्रम: %1$s</string>
@@ -214,14 +213,12 @@
     <string name="online_theme_filter_author">%1$s यांच्या थीम्स</string>
     <string name="online_theme_filter_author_selected">%1$s यांच्या थीम्स दाखवत आहे</string>
     <string name="online_theme_row_description">%2$s कडून %1$s. %3$s मांडणी.</string>
-    <string name="online_theme_apply">जोडा आणि लागू करा</string>
     <string name="online_theme_filter_not_installed">माझ्यासाठी नवीन</string>
     <string name="online_theme_filter_not_installed_selected">तुम्ही आधीच जोडलेल्या थीम्स लपवत आहे</string>
     <string name="online_theme_filter_not_installed_off">तुम्ही आधीच जोडलेल्या थीम्स दाखवत आहे</string>
     <string name="online_theme_search_empty_all_installed">तुम्ही प्रत्येक community theme आधीच जोडली आहे.</string>
     <string name="online_theme_search_empty_all_installed_hint">त्या पुन्हा पाहण्यासाठी “New to me” बंद करा.</string>
     <string name="online_theme_loading">community themes लोड होत आहेत…</string>
-    <string name="online_theme_loading_preview">preview लोड होत आहे…</string>
     <string name="online_theme_empty">अजून community themes उपलब्ध नाहीत.</string>
     <string name="online_theme_load_error">community themes लोड करता आल्या नाहीत. कनेक्शन तपासा आणि पुन्हा प्रयत्न करा.</string>
     <string name="online_theme_retry">पुन्हा प्रयत्न करा</string>

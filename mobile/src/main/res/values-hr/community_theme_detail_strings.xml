@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="community_theme_detail_title">Pojedinosti teme</string>
-    <string name="community_theme_detail_preview_screen">Zaslon pretpregleda</string>
     <string name="community_theme_detail_surface_player">Reproduktor</string>
     <string name="community_theme_detail_surface_aod">Uvijek uključeno</string>
     <string name="community_theme_detail_surface_volume">Glasnoća</string>
@@ -14,7 +13,6 @@
     <string name="community_theme_detail_information">Informacije o temi</string>
     <string name="community_theme_detail_byline">Autor: %1$s</string>
     <string name="community_theme_detail_layout">Osnovni raspored</string>
-    <string name="community_theme_detail_revision">Revizija</string>
     <string name="community_theme_detail_minimum_version">Najniža verzija Svartifossa</string>
     <string name="community_theme_detail_published">Objavljeno</string>
     <string name="community_theme_detail_visual_settings">Vizualne postavke</string>
@@ -29,12 +27,9 @@
     <string name="community_theme_detail_remove_message">Ova spremljena kopija i sve vaše izmjene trajno će se ukloniti. Ako je trenutačno primijenjena, sat će se vratiti na ugrađeni osnovni raspored.</string>
     <string name="community_theme_detail_removed">Tema je uklonjena iz Mojih tema</string>
     <string name="community_theme_detail_remove_error">Nije moguće ukloniti ovu temu</string>
-    <string name="community_theme_detail_like">Sviđa mi se</string>
-    <string name="community_theme_detail_unlike">Više mi se ne sviđa</string>
     <string name="community_theme_detail_like_loading">Provjera…</string>
     <string name="community_theme_detail_like_description">Označi da vam se sviđa %1$s. %2$s</string>
     <string name="community_theme_detail_unlike_description">Ukloni oznaku sviđanja za %1$s. %2$s</string>
-    <string name="community_theme_detail_like_sign_in_cancelled">Prijava putem Googlea je otkazana. Oznaka sviđanja nije spremljena.</string>
     <string name="community_theme_detail_like_error">Nije moguće spremiti oznaku sviđanja. Provjerite vezu i pokušajte ponovno.</string>
     <string name="community_theme_detail_like_not_ready">Oznake sviđanja za ovu temu još nisu spremne. Osvježite Teme zajednice nakon sljedeće objave.</string>
     <string name="community_theme_detail_like_saved">Vaša je oznaka sviđanja spremljena. Javni se broj ažurira pri sljedećoj objavi kataloga.</string>

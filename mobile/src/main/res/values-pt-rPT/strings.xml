@@ -1517,7 +1517,6 @@
     <string name="setting_always_select_center_action">Selecionar sempre a ação central</string>
     <string name="setting_always_select_center_action_description">Quando ativado, tocar na lista de ações seleciona sempre a opção central (destacada), independentemente da opção em que tocaste.</string>
     <string name="change_icon">Mudar ícone</string>
-    <string name="please_wait">Aguarda</string>
 
     <string name="error_playlist_not_supported">Não suportado por esta aplicação de multimédia</string>
     <string name="error_search_no_results">Nenhum resultado encontrado</string>

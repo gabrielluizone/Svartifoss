@@ -1369,7 +1369,6 @@
     <string name="setting_always_select_center_action">Altijd centrale actie selecteren</string>
     <string name="setting_always_select_center_action_description">Indien ingeschakeld, selecteert het tikken op de actielijst altijd de centrale (gemarkeerde) optie, ongeacht welke optie je aantikte.</string>
     <string name="change_icon">Pictogram wijzigen</string>
-    <string name="please_wait">Even geduld</string>
 
     <string name="error_playlist_not_supported">Niet ondersteund door deze media-app</string>
     <string name="error_search_no_results">Geen resultaten gevonden</string>

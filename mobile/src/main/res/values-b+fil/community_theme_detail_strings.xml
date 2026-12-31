@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="community_theme_detail_title">Mga detalye ng theme</string>
-    <string name="community_theme_detail_preview_screen">Preview screen</string>
     <string name="community_theme_detail_surface_player">Player</string>
     <string name="community_theme_detail_surface_aod">Always-on</string>
     <string name="community_theme_detail_surface_volume">Volume</string>
@@ -14,7 +13,6 @@
     <string name="community_theme_detail_information">Impormasyon ng theme</string>
     <string name="community_theme_detail_byline">Ni %1$s</string>
     <string name="community_theme_detail_layout">Base layout</string>
-    <string name="community_theme_detail_revision">Revision</string>
     <string name="community_theme_detail_minimum_version">Pinakamababang bersyon ng Svartifoss</string>
     <string name="community_theme_detail_published">Na-publish</string>
     <string name="community_theme_detail_visual_settings">Mga visual setting</string>
@@ -29,12 +27,9 @@
     <string name="community_theme_detail_remove_message">Permanenteng aalisin ang naka-save na kopyang ito at anumang edit na ginawa mo rito. Kung kasalukuyan itong naka-apply, babalik ang relo mo sa built-in na base layout nito.</string>
     <string name="community_theme_detail_removed">Inalis ang theme sa Mga theme ko</string>
     <string name="community_theme_detail_remove_error">Hindi maalis ang theme na ito</string>
-    <string name="community_theme_detail_like">I-like</string>
-    <string name="community_theme_detail_unlike">Alisin ang like</string>
     <string name="community_theme_detail_like_loading">Sinusuri…</string>
     <string name="community_theme_detail_like_description">I-like ang %1$s. %2$s</string>
     <string name="community_theme_detail_unlike_description">Alisin ang like sa %1$s. %2$s</string>
-    <string name="community_theme_detail_like_sign_in_cancelled">Kinansela ang pag-sign in sa Google. Hindi na-save ang like mo.</string>
     <string name="community_theme_detail_like_error">Hindi ma-save ang like mo. Suriin ang koneksyon at subukang muli.</string>
     <string name="community_theme_detail_like_not_ready">Hindi pa handa ang mga like para sa theme na ito. I-refresh ang mga theme ng komunidad pagkatapos ng susunod na publication.</string>
     <string name="community_theme_detail_like_saved">Na-save ang like mo. Maa-update ang public counts sa susunod na publication ng catalog.</string>

@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="community_theme_detail_title">Dettagli tema</string>
-    <string name="community_theme_detail_preview_screen">Schermata di anteprima</string>
     <string name="community_theme_detail_surface_player">Player</string>
     <string name="community_theme_detail_surface_aod">Sempre attivo</string>
     <string name="community_theme_detail_surface_volume">Volume</string>
@@ -14,7 +13,6 @@
     <string name="community_theme_detail_information">Informazioni sul tema</string>
     <string name="community_theme_detail_byline">Di %1$s</string>
     <string name="community_theme_detail_layout">Layout di base</string>
-    <string name="community_theme_detail_revision">Revisione</string>
     <string name="community_theme_detail_minimum_version">Versione minima di Svartifoss</string>
     <string name="community_theme_detail_published">Pubblicato</string>
     <string name="community_theme_detail_visual_settings">Impostazioni visive</string>
@@ -29,12 +27,9 @@
     <string name="community_theme_detail_remove_message">Questa copia salvata e tutte le modifiche apportate verranno rimosse definitivamente. Se è attualmente applicata, l’orologio tornerà al layout di base integrato.</string>
     <string name="community_theme_detail_removed">Tema rimosso da I miei temi</string>
     <string name="community_theme_detail_remove_error">Impossibile rimuovere questo tema</string>
-    <string name="community_theme_detail_like">Mi piace</string>
-    <string name="community_theme_detail_unlike">Non mi piace più</string>
     <string name="community_theme_detail_like_loading">Controllo…</string>
     <string name="community_theme_detail_like_description">Mi piace %1$s. %2$s</string>
     <string name="community_theme_detail_unlike_description">Rimuovi Mi piace da %1$s. %2$s</string>
-    <string name="community_theme_detail_like_sign_in_cancelled">L’accesso con Google è stato annullato. Il tuo Mi piace non è stato salvato.</string>
     <string name="community_theme_detail_like_error">Impossibile salvare il tuo Mi piace. Controlla la connessione e riprova.</string>
     <string name="community_theme_detail_like_not_ready">I Mi piace per questo tema non sono ancora disponibili. Aggiorna Temi della community dopo la prossima pubblicazione.</string>
     <string name="community_theme_detail_like_saved">Il tuo Mi piace è stato salvato. I conteggi pubblici si aggiorneranno con la prossima pubblicazione del catalogo.</string>

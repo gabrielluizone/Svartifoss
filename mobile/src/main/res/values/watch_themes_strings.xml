@@ -57,7 +57,6 @@
     <string name="online_theme_filter_author">Themes by %1$s</string>
     <string name="online_theme_filter_author_selected">Showing themes by %1$s</string>
     <string name="online_theme_row_description">%1$s by %2$s. %3$s layout.</string>
-    <string name="online_theme_apply">Add and apply</string>
     <string name="online_theme_opening_details">Opening…</string>
     <string name="online_theme_search_hint">Search themes or authors</string>
     <string name="online_theme_filter_layout">Layout</string>
@@ -72,7 +71,6 @@
     <string name="online_theme_filter_liked">Liked</string>
     <string name="online_theme_filter_liked_selected">Showing liked themes</string>
     <string name="online_theme_filter_liked_loading">Loading likes…</string>
-    <string name="online_theme_filter_liked_sign_in_cancelled">Google sign-in was cancelled. Your liked themes were not loaded.</string>
     <string name="online_theme_filter_liked_error">Couldn’t load your liked themes. Check your connection and try again.</string>
     <string name="online_theme_sort">Sort community themes</string>
     <string name="online_theme_sort_selected">Sort: %1$s</string>
@@ -89,7 +87,6 @@
     <string name="online_theme_search_empty">No community themes match these filters.</string>
     <string name="online_theme_search_empty_hint">Try another search or clear the active filters.</string>
     <string name="online_theme_loading">Loading community themes…</string>
-    <string name="online_theme_loading_preview">Loading preview…</string>
     <string name="online_theme_empty">No community themes are available yet.</string>
     <string name="online_theme_empty_hint">New published themes will appear here automatically.</string>
     <string name="online_theme_load_error">Couldn’t load community themes. Check your connection and try again.</string>

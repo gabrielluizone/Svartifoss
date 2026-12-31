@@ -49,9 +49,7 @@
     <string name="online_theme_filter_author">%1$s тақырыптары</string>
     <string name="online_theme_filter_author_selected">%1$s тақырыптары көрсетілуде</string>
     <string name="online_theme_row_description">%1$s, авторы %2$s. %3$s орналасуы.</string>
-    <string name="online_theme_apply">Қосу және қолдану</string>
     <string name="online_theme_loading">Қауымдастық тақырыптары жүктелуде…</string>
-    <string name="online_theme_loading_preview">Алдын ала қарау жүктелуде…</string>
     <string name="online_theme_empty">Қауымдастық тақырыптары әлі қолжетімді емес.</string>
     <string name="online_theme_load_error">Қауымдастық тақырыптарын жүктеу мүмкін болмады. Қосылымды тексеріп, әрекетті қайталаңыз.</string>
     <string name="online_theme_retry">Қайталау</string>
@@ -123,7 +121,6 @@
     <string name="online_theme_filter_liked">Ұнатылған</string>
     <string name="online_theme_filter_liked_selected">Ұнатылған тақырыптар көрсетілуде</string>
     <string name="online_theme_filter_liked_loading">Ұнатулар жүктелуде…</string>
-    <string name="online_theme_filter_liked_sign_in_cancelled">Google арқылы кіру тоқтатылды. Ұнатқан тақырыптарыңыз жүктелмеді.</string>
     <string name="online_theme_filter_liked_error">Ұнатқан тақырыптарыңызды жүктеу мүмкін болмады. Қосылымды тексеріп, қайталап көріңіз.</string>
     <string name="online_theme_sort">Қауымдастық тақырыптарын сұрыптау</string>
     <string name="online_theme_sort_selected">Сұрыптау: %1$s</string>

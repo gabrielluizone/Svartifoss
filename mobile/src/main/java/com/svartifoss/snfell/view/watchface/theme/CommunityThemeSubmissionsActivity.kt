@@ -18,6 +18,7 @@ import com.svartifoss.snfell.view.SvtfsActivity
 import com.svartifoss.snfell.view.MusicLoadingBarsView
 import com.svartifoss.snfell.view.SystemBars
 import com.svartifoss.snfell.view.applySvtfsDialogStyling
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 import timber.log.Timber
 
@@ -41,6 +42,7 @@ class CommunityThemeSubmissionsActivity : SvtfsActivity() {
     private lateinit var container: LinearLayout
     private lateinit var message: TextView
     private lateinit var progress: MusicLoadingBarsView
+    private var loadJob: Job? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -65,16 +67,20 @@ class CommunityThemeSubmissionsActivity : SvtfsActivity() {
     }
 
     private fun load() {
+        // One load at a time: two that overlapped (a quick return to the screen, a removal that
+        // reloads) each added a full set of rows, so the list showed every submission twice.
+        loadJob?.cancel()
         container.removeAllViews()
         message.visibility = View.GONE
         progress.visibility = View.VISIBLE
-        lifecycleScope.launch {
+        loadJob = lifecycleScope.launch {
             val state = submissions.mySubmissions()
             // Counts come from the public catalogue, so a submission still in review simply has
             // none rather than a zero that would read as "nobody liked it".
             val likes = onlineThemes.publishedLikeCounts()
             val installs = onlineThemes.publishedInstallCounts()
             progress.visibility = View.GONE
+            container.removeAllViews()
             when (state) {
                 is CommunityThemeSubmissionsState.Loaded ->
                     render(CommunityThemeSubmissionOrder.withPublicCounts(

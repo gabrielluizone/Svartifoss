@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="community_theme_detail_title">သီမ် အသေးစိတ်</string>
-    <string name="community_theme_detail_preview_screen">အကြိုကြည့်ရှု မျက်နှာပြင်</string>
     <string name="community_theme_detail_surface_player">ပလေယာ</string>
     <string name="community_theme_detail_surface_aod">အမြဲဖွင့်</string>
     <string name="community_theme_detail_surface_volume">အသံအတိုးအကျယ်</string>
@@ -14,7 +13,6 @@
     <string name="community_theme_detail_information">သီမ် အချက်အလက်</string>
     <string name="community_theme_detail_byline">%1$s မှ</string>
     <string name="community_theme_detail_layout">အခြေခံ အပြင်အဆင်</string>
-    <string name="community_theme_detail_revision">ပြင်ဆင်ချက်</string>
     <string name="community_theme_detail_minimum_version">အနည်းဆုံး Svartifoss ဗားရှင်း</string>
     <string name="community_theme_detail_published">ထုတ်ဝေပြီး</string>
     <string name="community_theme_detail_visual_settings">မြင်ကွင်း ဆက်တင်များ</string>
@@ -29,12 +27,9 @@
     <string name="community_theme_detail_remove_message">သိမ်းထားသော ဤမိတ္တူနှင့် သင်ပြုလုပ်ထားသည့် ပြင်ဆင်မှုအားလုံးကို အပြီးတိုင် ဖယ်ရှားပါမည်။ လက်ရှိအသုံးပြုထားပါက သင့်နာရီသည် မူလပါရှိသော အခြေခံ အပြင်အဆင်သို့ ပြန်သွားပါမည်။</string>
     <string name="community_theme_detail_removed">My themes မှသီမ်ကို ဖယ်ရှားပြီးပါပြီ</string>
     <string name="community_theme_detail_remove_error">ဤသီမ်ကို ဖယ်ရှား၍ မရပါ</string>
-    <string name="community_theme_detail_like">နှစ်သက်မှု</string>
-    <string name="community_theme_detail_unlike">နှစ်သက်မှု ဖြုတ်မည်</string>
     <string name="community_theme_detail_like_loading">စစ်ဆေးနေသည်…</string>
     <string name="community_theme_detail_like_description">%1$s ကို နှစ်သက်ပါ။ %2$s</string>
     <string name="community_theme_detail_unlike_description">%1$s ကို နှစ်သက်မှု ဖြုတ်ပါ။ %2$s</string>
-    <string name="community_theme_detail_like_sign_in_cancelled">Google အကောင့်ဝင်ခြင်းကို ပယ်ဖျက်လိုက်သည်။ သင့်နှစ်သက်မှုကို မသိမ်းဆည်းခဲ့ပါ။</string>
     <string name="community_theme_detail_like_error">သင့်နှစ်သက်မှုကို သိမ်းဆည်း၍ မရပါ။ ချိတ်ဆက်မှုကို စစ်ဆေးပြီး ထပ်မံကြိုးစားပါ။</string>
     <string name="community_theme_detail_like_not_ready">ဤသီမ်အတွက် နှစ်သက်မှုများ မပြင်ဆင်ရသေးပါ။ နောက်တစ်ကြိမ် ထုတ်ဝေပြီးနောက် Community themes ကို ပြန်လည်စတင်ပါ။</string>
     <string name="community_theme_detail_like_saved">သင့်နှစ်သက်မှုကို သိမ်းဆည်းပြီးပါပြီ။ အများမြင် အရေအတွက်များကို နောက်ကတ်တလောက် ထုတ်ဝေချိန်တွင် အပ်ဒိတ်လုပ်ပါမည်။</string>

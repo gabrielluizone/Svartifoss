@@ -36,12 +36,7 @@ enum class CommunityThemeReportReason(val wireValue: String) {
     /** A duplicate, an empty submission, or a listing made to occupy space in the gallery. */
     SPAM("spam"),
 
-    OTHER("other");
-
-    companion object {
-        fun fromWireValue(value: String?): CommunityThemeReportReason? =
-                entries.firstOrNull { it.wireValue == value }
-    }
+    OTHER("other")
 }
 
 /**
@@ -103,7 +98,8 @@ class CommunityThemeReportRepository(
             return CommunityThemeReportState.Failed(IllegalArgumentException("Invalid theme id"))
         }
         return try {
-            val uid = requireAccountUid()
+            // Only reads, so it never signs in: with no account nothing has been reported yet.
+            val uid = auth.currentUser?.uid ?: return CommunityThemeReportState.Loaded(false)
             CommunityThemeReportState.Loaded(reportDocument(themeId, uid).get().await().exists())
         } catch (error: CancellationException) {
             throw error

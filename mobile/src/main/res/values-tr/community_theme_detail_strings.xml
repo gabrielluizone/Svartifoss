@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="community_theme_detail_title">Tema ayrıntıları</string>
-    <string name="community_theme_detail_preview_screen">Önizleme ekranı</string>
     <string name="community_theme_detail_surface_player">Oynatıcı</string>
     <string name="community_theme_detail_surface_aod">Her zaman açık</string>
     <string name="community_theme_detail_surface_volume">Ses</string>
@@ -14,7 +13,6 @@
     <string name="community_theme_detail_information">Tema bilgileri</string>
     <string name="community_theme_detail_byline">%1$s tarafından</string>
     <string name="community_theme_detail_layout">Temel düzen</string>
-    <string name="community_theme_detail_revision">Revizyon</string>
     <string name="community_theme_detail_minimum_version">Minimum Svartifoss sürümü</string>
     <string name="community_theme_detail_published">Yayınlandı</string>
     <string name="community_theme_detail_visual_settings">Görsel ayarlar</string>
@@ -29,12 +27,9 @@
     <string name="community_theme_detail_remove_message">Kaydedilmiş bu kopya ve üzerinde yaptığınız tüm düzenlemeler kalıcı olarak silinecek. Şu anda uygulanıyorsa saatiniz yerleşik temel düzenine döner.</string>
     <string name="community_theme_detail_removed">Tema Temalarımdan kaldırıldı</string>
     <string name="community_theme_detail_remove_error">Bu tema kaldırılamadı</string>
-    <string name="community_theme_detail_like">Beğen</string>
-    <string name="community_theme_detail_unlike">Beğeniyi kaldır</string>
     <string name="community_theme_detail_like_loading">Kontrol ediliyor…</string>
     <string name="community_theme_detail_like_description">%1$s temasını beğen. %2$s</string>
     <string name="community_theme_detail_unlike_description">%1$s beğenisini kaldır. %2$s</string>
-    <string name="community_theme_detail_like_sign_in_cancelled">Google oturum açma iptal edildi. Beğeniniz kaydedilmedi.</string>
     <string name="community_theme_detail_like_error">Beğeniniz kaydedilemedi. Bağlantınızı kontrol edin ve tekrar deneyin.</string>
     <string name="community_theme_detail_like_not_ready">Bu temanın beğenileri henüz hazır değil. Bir sonraki yayından sonra Topluluk temalarını yenileyin.</string>
     <string name="community_theme_detail_like_saved">Beğeniniz kaydedildi. Herkese açık sayılar bir sonraki katalog yayınıyla güncellenir.</string>

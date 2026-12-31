@@ -808,10 +808,6 @@ class WatchThemeRepository(context: Context) {
     }
 
     @Synchronized
-    fun importFromJson(json: JSONObject, defaultPrefs: SharedPreferences): List<WatchThemeProfile> =
-            replaceFromJson(json, defaultPrefs)
-
-    @Synchronized
     fun deserialize(json: JSONObject, defaultPrefs: SharedPreferences): List<WatchThemeProfile> =
             parseState(json, defaultPrefs).profiles
 

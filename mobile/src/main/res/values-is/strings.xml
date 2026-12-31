@@ -2078,7 +2078,6 @@
     <string name="setting_always_select_center_action">Velja alltaf miðjuaðgerð</string>
     <string name="setting_always_select_center_action_description">Þegar þetta er virkt velur ýti á aðgerðalistann alltaf miðjuvalkostinn (upplýstan), óháð því á hvaða valkost var ýtt.</string>
     <string name="change_icon">Breyta táknmynd</string>
-    <string name="please_wait">Bíddu aðeins</string>
 
     <string name="error_playlist_not_supported">Ekki stutt af þessu miðlunarappi</string>
     <string name="error_search_no_results">Engar niðurstöður fundust</string>

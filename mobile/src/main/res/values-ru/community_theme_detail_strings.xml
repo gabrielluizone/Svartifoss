@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="community_theme_detail_title">Сведения о теме</string>
-    <string name="community_theme_detail_preview_screen">Экран предпросмотра</string>
     <string name="community_theme_detail_surface_player">Плеер</string>
     <string name="community_theme_detail_surface_aod">Всегда включено</string>
     <string name="community_theme_detail_surface_volume">Громкость</string>
@@ -14,7 +13,6 @@
     <string name="community_theme_detail_information">Информация о теме</string>
     <string name="community_theme_detail_byline">Автор: %1$s</string>
     <string name="community_theme_detail_layout">Базовый макет</string>
-    <string name="community_theme_detail_revision">Редакция</string>
     <string name="community_theme_detail_minimum_version">Минимальная версия Svartifoss</string>
     <string name="community_theme_detail_published">Опубликовано</string>
     <string name="community_theme_detail_visual_settings">Визуальные настройки</string>
@@ -29,12 +27,9 @@
     <string name="community_theme_detail_remove_message">Эта сохранённая копия и все внесённые в неё изменения будут удалены безвозвратно. Если она сейчас применяется, часы вернутся к встроенному базовому макету.</string>
     <string name="community_theme_detail_removed">Тема удалена из «Моих тем»</string>
     <string name="community_theme_detail_remove_error">Не удалось удалить эту тему</string>
-    <string name="community_theme_detail_like">Нравится</string>
-    <string name="community_theme_detail_unlike">Больше не нравится</string>
     <string name="community_theme_detail_like_loading">Проверка…</string>
     <string name="community_theme_detail_like_description">Отметить %1$s как понравившееся. %2$s</string>
     <string name="community_theme_detail_unlike_description">Убрать отметку «Нравится» с %1$s. %2$s</string>
-    <string name="community_theme_detail_like_sign_in_cancelled">Вход через Google отменён. Отметка «Нравится» не сохранена.</string>
     <string name="community_theme_detail_like_error">Не удалось сохранить отметку «Нравится». Проверьте подключение и повторите попытку.</string>
     <string name="community_theme_detail_like_not_ready">Отметки «Нравится» для этой темы пока недоступны. Обновите темы сообщества после следующей публикации.</string>
     <string name="community_theme_detail_like_saved">Отметка «Нравится» сохранена. Публичные счётчики обновятся при следующей публикации каталога.</string>

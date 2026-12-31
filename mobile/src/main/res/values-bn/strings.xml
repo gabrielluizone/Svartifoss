@@ -2119,7 +2119,6 @@
     <string name="setting_always_select_center_action">সবসময় মাঝের অ্যাকশন বেছে নিন</string>
     <string name="setting_always_select_center_action_description">চালু থাকলে অ্যাকশন তালিকায় ট্যাপ করলে আপনি যেটিই ট্যাপ করুন, মাঝের (হাইলাইট করা) অপশনই সবসময় নির্বাচিত হবে।</string>
     <string name="change_icon">আইকন পরিবর্তন করুন</string>
-    <string name="please_wait">অনুগ্রহ করে অপেক্ষা করুন</string>
 
     <string name="error_playlist_not_supported">এই মিডিয়া অ্যাপ এটি সমর্থন করে না</string>
     <string name="error_search_no_results">কোনো ফলাফল পাওয়া যায়নি</string>

@@ -2121,7 +2121,6 @@
     <string name="setting_always_select_center_action">Vždy vybrať strednú akciu</string>
     <string name="setting_always_select_center_action_description">Keď je zapnuté, klepnutie na zoznam akcií vždy vyberie strednú (zvýraznenú) možnosť bez ohľadu na to, na ktorú možnosť ste klepli.</string>
     <string name="change_icon">Zmeniť ikonu</string>
-    <string name="please_wait">Počkajte, prosím</string>
 
     <string name="error_playlist_not_supported">Táto mediálna aplikácia to nepodporuje</string>
     <string name="error_search_no_results">Nenašli sa žiadne výsledky</string>

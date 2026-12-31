@@ -2120,7 +2120,6 @@
     <string name="setting_always_select_center_action">Uvijek odaberi središnju radnju</string>
     <string name="setting_always_select_center_action_description">Kada je uključeno, dodir popisa radnji uvijek odabire središnju (istaknutu) opciju, bez obzira koju ste opciju dodirnuli.</string>
     <string name="change_icon">Promijeni ikonu</string>
-    <string name="please_wait">Pričekajte</string>
 
     <string name="error_playlist_not_supported">Ova medijska aplikacija ne podržava</string>
     <string name="error_search_no_results">Nema rezultata</string>

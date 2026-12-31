@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="community_theme_detail_title">Szczegóły motywu</string>
-    <string name="community_theme_detail_preview_screen">Ekran podglądu</string>
     <string name="community_theme_detail_surface_player">Odtwarzacz</string>
     <string name="community_theme_detail_surface_aod">Zawsze włączony</string>
     <string name="community_theme_detail_surface_volume">Głośność</string>
@@ -14,7 +13,6 @@
     <string name="community_theme_detail_information">Informacje o motywie</string>
     <string name="community_theme_detail_byline">Autor: %1$s</string>
     <string name="community_theme_detail_layout">Układ bazowy</string>
-    <string name="community_theme_detail_revision">Rewizja</string>
     <string name="community_theme_detail_minimum_version">Minimalna wersja Svartifoss</string>
     <string name="community_theme_detail_published">Opublikowano</string>
     <string name="community_theme_detail_visual_settings">Ustawienia wizualne</string>
@@ -29,12 +27,9 @@
     <string name="community_theme_detail_remove_message">Ta zapisana kopia oraz wszystkie wprowadzone w niej zmiany zostaną trwale usunięte. Jeśli jest obecnie zastosowana, zegarek wróci do wbudowanego układu bazowego.</string>
     <string name="community_theme_detail_removed">Motyw usunięty z Moich motywów</string>
     <string name="community_theme_detail_remove_error">Nie udało się usunąć tego motywu</string>
-    <string name="community_theme_detail_like">Lubię to</string>
-    <string name="community_theme_detail_unlike">Cofnij polubienie</string>
     <string name="community_theme_detail_like_loading">Sprawdzanie…</string>
     <string name="community_theme_detail_like_description">Polub %1$s. %2$s</string>
     <string name="community_theme_detail_unlike_description">Cofnij polubienie %1$s. %2$s</string>
-    <string name="community_theme_detail_like_sign_in_cancelled">Logowanie przez Google zostało anulowane. Polubienie nie zostało zapisane.</string>
     <string name="community_theme_detail_like_error">Nie udało się zapisać polubienia. Sprawdź połączenie i spróbuj ponownie.</string>
     <string name="community_theme_detail_like_not_ready">Polubienia tego motywu nie są jeszcze gotowe. Odśwież Motywy społeczności po kolejnej publikacji.</string>
     <string name="community_theme_detail_like_saved">Twoje polubienie zostało zapisane. Publiczne liczniki zaktualizują się przy następnej publikacji katalogu.</string>

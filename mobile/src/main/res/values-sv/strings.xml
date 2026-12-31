@@ -2142,7 +2142,6 @@ När Vibration Center får klockan att vibrera visar Svartifoss en popup med avi
     <string name="setting_always_select_center_action">Välj alltid mittåtgärden</string>
     <string name="setting_always_select_center_action_description">När detta är aktiverat väljer ett tryck i åtgärdslistan alltid det mittersta (markerade) alternativet, oavsett vilket alternativ du tryckte på.</string>
     <string name="change_icon">Byt ikon</string>
-    <string name="please_wait">Vänta</string>
 
     <string name="error_playlist_not_supported">Stöds inte av den här medieappen</string>
     <string name="error_search_no_results">Inga resultat hittades</string>

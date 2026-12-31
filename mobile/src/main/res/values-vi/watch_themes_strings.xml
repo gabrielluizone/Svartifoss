@@ -49,9 +49,7 @@
     <string name="online_theme_filter_author">Chủ đề của %1$s</string>
     <string name="online_theme_filter_author_selected">Đang hiển thị chủ đề của %1$s</string>
     <string name="online_theme_row_description">%1$s bởi %2$s. Bố cục %3$s.</string>
-    <string name="online_theme_apply">Thêm và áp dụng</string>
     <string name="online_theme_loading">Đang tải chủ đề cộng đồng…</string>
-    <string name="online_theme_loading_preview">Đang tải bản xem trước…</string>
     <string name="online_theme_empty">Chưa có chủ đề cộng đồng nào.</string>
     <string name="online_theme_load_error">Không thể tải chủ đề cộng đồng. Hãy kiểm tra kết nối rồi thử lại.</string>
     <string name="online_theme_retry">Thử lại</string>
@@ -123,7 +121,6 @@
     <string name="online_theme_filter_liked">Đã thích</string>
     <string name="online_theme_filter_liked_selected">Đang hiển thị các chủ đề đã thích</string>
     <string name="online_theme_filter_liked_loading">Đang tải lượt thích…</string>
-    <string name="online_theme_filter_liked_sign_in_cancelled">Đã hủy đăng nhập Google. Các chủ đề bạn đã thích chưa được tải.</string>
     <string name="online_theme_filter_liked_error">Không thể tải các chủ đề bạn đã thích. Hãy kiểm tra kết nối rồi thử lại.</string>
     <string name="online_theme_sort">Sắp xếp chủ đề cộng đồng</string>
     <string name="online_theme_sort_selected">Sắp xếp: %1$s</string>

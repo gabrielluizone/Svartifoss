@@ -49,9 +49,7 @@
     <string name="online_theme_filter_author">ערכות נושא מאת %1$s</string>
     <string name="online_theme_filter_author_selected">מוצגות ערכות הנושא מאת %1$s</string>
     <string name="online_theme_row_description">%1$s מאת %2$s. פריסת %3$s.</string>
-    <string name="online_theme_apply">הוספה והחלה</string>
     <string name="online_theme_loading">טוען ערכות נושא מהקהילה…</string>
-    <string name="online_theme_loading_preview">טוען תצוגה מקדימה…</string>
     <string name="online_theme_empty">אין עדיין ערכות נושא מהקהילה זמינות.</string>
     <string name="online_theme_load_error">לא ניתן לטעון ערכות נושא מהקהילה. בדקו את החיבור ונסו שוב.</string>
     <string name="online_theme_retry">נסו שוב</string>
@@ -123,7 +121,6 @@
     <string name="online_theme_filter_liked">אהבתי</string>
     <string name="online_theme_filter_liked_selected">מציג ערכות נושא שאהבת</string>
     <string name="online_theme_filter_liked_loading">טוען לייקים…</string>
-    <string name="online_theme_filter_liked_sign_in_cancelled">הכניסה עם Google בוטלה. ערכות הנושא שאהבת לא נטענו.</string>
     <string name="online_theme_filter_liked_error">לא ניתן לטעון את ערכות הנושא שאהבת. בדקו את החיבור ונסו שוב.</string>
     <string name="online_theme_sort">מיון ערכות נושא מהקהילה</string>
     <string name="online_theme_sort_selected">מיון: %1$s</string>

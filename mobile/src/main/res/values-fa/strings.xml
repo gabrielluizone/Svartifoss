@@ -1364,7 +1364,6 @@
     <string name="setting_always_select_center_action">همیشه اقدام مرکزی را انتخاب کن</string>
     <string name="setting_always_select_center_action_description">در صورت فعال بودن، ضربه زدن روی فهرست اقدامات همیشه گزینه مرکزی (برجسته‌شده) را انتخاب می‌کند، صرف‌نظر از اینکه روی کدام گزینه ضربه زده‌اید.</string>
     <string name="change_icon">تغییر نماد</string>
-    <string name="please_wait">لطفاً صبر کنید</string>
 
     <string name="error_playlist_not_supported">توسط این برنامه رسانه پشتیبانی نمی‌شود</string>
     <string name="error_search_no_results">هیچ نتیجه‌ای یافت نشد</string>

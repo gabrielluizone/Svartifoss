@@ -48,9 +48,7 @@
     <string name="online_theme_filter_author">Teme de %1$s</string>
     <string name="online_theme_filter_author_selected">Se afișează temele de %1$s</string>
     <string name="online_theme_row_description">%1$s de %2$s. Aspect %3$s.</string>
-    <string name="online_theme_apply">Adaugă și aplică</string>
     <string name="online_theme_loading">Se încarcă temele comunității…</string>
-    <string name="online_theme_loading_preview">Se încarcă previzualizarea…</string>
     <string name="online_theme_empty">Încă nu sunt disponibile teme ale comunității.</string>
     <string name="online_theme_load_error">Temele comunității nu au putut fi încărcate. Verifică conexiunea și încearcă din nou.</string>
     <string name="online_theme_retry">Încearcă din nou</string>
@@ -122,7 +120,6 @@
     <string name="online_theme_filter_liked">Apreciate</string>
     <string name="online_theme_filter_liked_selected">Se afișează temele apreciate</string>
     <string name="online_theme_filter_liked_loading">Se încarcă aprecierile…</string>
-    <string name="online_theme_filter_liked_sign_in_cancelled">Conectarea cu Google a fost anulată. Temele apreciate nu au fost încărcate.</string>
     <string name="online_theme_filter_liked_error">Temele apreciate nu au putut fi încărcate. Verifică conexiunea și încearcă din nou.</string>
     <string name="online_theme_sort">Sortează temele comunității</string>
     <string name="online_theme_sort_selected">Sortare: %1$s</string>

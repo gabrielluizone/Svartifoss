@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="community_theme_detail_title">테마 세부정보</string>
-    <string name="community_theme_detail_preview_screen">미리보기 화면</string>
     <string name="community_theme_detail_surface_player">플레이어</string>
     <string name="community_theme_detail_surface_aod">항상 켜짐</string>
     <string name="community_theme_detail_surface_volume">볼륨</string>
@@ -14,7 +13,6 @@
     <string name="community_theme_detail_information">테마 정보</string>
     <string name="community_theme_detail_byline">%1$s 제작</string>
     <string name="community_theme_detail_layout">기본 레이아웃</string>
-    <string name="community_theme_detail_revision">리비전</string>
     <string name="community_theme_detail_minimum_version">최소 Svartifoss 버전</string>
     <string name="community_theme_detail_published">게시됨</string>
     <string name="community_theme_detail_visual_settings">시각 설정</string>
@@ -29,12 +27,9 @@
     <string name="community_theme_detail_remove_message">저장된 사본과 수정한 내용이 모두 영구적으로 삭제됩니다. 현재 적용 중이라면 시계가 기본 내장 레이아웃으로 돌아갑니다.</string>
     <string name="community_theme_detail_removed">내 테마에서 테마가 삭제되었습니다</string>
     <string name="community_theme_detail_remove_error">이 테마를 삭제할 수 없습니다</string>
-    <string name="community_theme_detail_like">좋아요</string>
-    <string name="community_theme_detail_unlike">좋아요 취소</string>
     <string name="community_theme_detail_like_loading">확인 중…</string>
     <string name="community_theme_detail_like_description">%1$s에 좋아요. %2$s</string>
     <string name="community_theme_detail_unlike_description">%1$s 좋아요 취소. %2$s</string>
-    <string name="community_theme_detail_like_sign_in_cancelled">Google 로그인이 취소되었습니다. 좋아요가 저장되지 않았습니다.</string>
     <string name="community_theme_detail_like_error">좋아요를 저장할 수 없습니다. 연결을 확인하고 다시 시도하세요.</string>
     <string name="community_theme_detail_like_not_ready">이 테마의 좋아요 기능은 아직 준비되지 않았습니다. 다음 게시 후 커뮤니티 테마를 새로고침하세요.</string>
     <string name="community_theme_detail_like_saved">좋아요가 저장되었습니다. 공개 수치는 다음 카탈로그 게시 때 업데이트됩니다.</string>

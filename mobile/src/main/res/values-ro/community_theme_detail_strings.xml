@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="community_theme_detail_title">Detalii temă</string>
-    <string name="community_theme_detail_preview_screen">Ecran de previzualizare</string>
     <string name="community_theme_detail_surface_player">Player</string>
     <string name="community_theme_detail_surface_aod">Mereu activ</string>
     <string name="community_theme_detail_surface_volume">Volum</string>
@@ -14,7 +13,6 @@
     <string name="community_theme_detail_information">Informații despre temă</string>
     <string name="community_theme_detail_byline">De %1$s</string>
     <string name="community_theme_detail_layout">Aspect de bază</string>
-    <string name="community_theme_detail_revision">Revizie</string>
     <string name="community_theme_detail_minimum_version">Versiunea minimă Svartifoss</string>
     <string name="community_theme_detail_published">Publicat</string>
     <string name="community_theme_detail_visual_settings">Setări vizuale</string>
@@ -29,12 +27,9 @@
     <string name="community_theme_detail_remove_message">Această copie salvată și toate modificările făcute asupra ei vor fi eliminate definitiv. Dacă este aplicată în prezent, ceasul va reveni la aspectul de bază încorporat.</string>
     <string name="community_theme_detail_removed">Tema a fost eliminată din Temele mele</string>
     <string name="community_theme_detail_remove_error">Această temă nu a putut fi eliminată</string>
-    <string name="community_theme_detail_like">Apreciază</string>
-    <string name="community_theme_detail_unlike">Nu mai aprecia</string>
     <string name="community_theme_detail_like_loading">Se verifică…</string>
     <string name="community_theme_detail_like_description">Apreciază %1$s. %2$s</string>
     <string name="community_theme_detail_unlike_description">Elimină aprecierea pentru %1$s. %2$s</string>
-    <string name="community_theme_detail_like_sign_in_cancelled">Conectarea cu Google a fost anulată. Aprecierea ta nu a fost salvată.</string>
     <string name="community_theme_detail_like_error">Aprecierea ta nu a putut fi salvată. Verifică conexiunea și încearcă din nou.</string>
     <string name="community_theme_detail_like_not_ready">Aprecierile pentru această temă nu sunt încă disponibile. Reîmprospătează Temele comunității după următoarea publicare.</string>
     <string name="community_theme_detail_like_saved">Aprecierea ta a fost salvată. Numărătorile publice se actualizează la următoarea publicare a catalogului.</string>

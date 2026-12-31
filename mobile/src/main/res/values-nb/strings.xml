@@ -2142,7 +2142,6 @@ Når Vibration Center får klokken til å vibrere, viser Svartifoss en popup med
     <string name="setting_always_select_center_action">Velg alltid midthandlingen</string>
     <string name="setting_always_select_center_action_description">Når dette er aktivert, vil et trykk på handlingslisten alltid velge det midtre (markerte) alternativet, uansett hvilket alternativ du trykket på.</string>
     <string name="change_icon">Endre ikon</string>
-    <string name="please_wait">Vennligst vent</string>
 
     <string name="error_playlist_not_supported">Støttes ikke av denne medieappen</string>
     <string name="error_search_no_results">Ingen resultater funnet</string>

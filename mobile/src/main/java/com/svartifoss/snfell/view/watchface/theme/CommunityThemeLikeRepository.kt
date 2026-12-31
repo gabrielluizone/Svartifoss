@@ -60,7 +60,10 @@ class CommunityThemeLikeRepository(
             return CommunityThemeLikeState.Failed(IllegalArgumentException("Invalid theme id"))
         }
         return try {
-            val uid = requireAccountUid()
+            // Only reads. Opening a theme must not create an account: the identity is made by
+            // the first heart tap, as the privacy policy says, and with no account nothing can
+            // have been liked yet.
+            val uid = auth.currentUser?.uid ?: return CommunityThemeLikeState.Loaded(false)
             CommunityThemeLikeState.Loaded(likeDocument(themeId, uid).get().await().exists())
         } catch (error: CancellationException) {
             throw error

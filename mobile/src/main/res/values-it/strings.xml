@@ -1364,7 +1364,6 @@
     <string name="setting_always_select_center_action">Seleziona sempre azione centrale</string>
     <string name="setting_always_select_center_action_description">Se attivato, toccare l\'elenco azioni selezionerà sempre l\'opzione centrale (evidenziata), indipendentemente dall\'opzione toccata.</string>
     <string name="change_icon">Cambia icona</string>
-    <string name="please_wait">Attendi</string>
 
     <string name="error_playlist_not_supported">Non supportato da questa app multimediale</string>
     <string name="error_search_no_results">Nessun risultato trovato</string>

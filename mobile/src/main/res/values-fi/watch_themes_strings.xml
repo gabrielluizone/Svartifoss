@@ -49,9 +49,7 @@
     <string name="online_theme_filter_author">Tekijän %1$s teemat</string>
     <string name="online_theme_filter_author_selected">Näytetään tekijän %1$s teemat</string>
     <string name="online_theme_row_description">%1$s, tekijä %2$s. %3$s-asettelu.</string>
-    <string name="online_theme_apply">Lisää ja käytä</string>
     <string name="online_theme_loading">Ladataan yhteisöteemoja…</string>
-    <string name="online_theme_loading_preview">Ladataan esikatselua…</string>
     <string name="online_theme_empty">Yhteisöteemoja ei ole vielä saatavilla.</string>
     <string name="online_theme_load_error">Yhteisöteemojen lataaminen epäonnistui. Tarkista yhteytesi ja yritä uudelleen.</string>
     <string name="online_theme_retry">Yritä uudelleen</string>
@@ -123,7 +121,6 @@
     <string name="online_theme_filter_liked">Tykätyt</string>
     <string name="online_theme_filter_liked_selected">Näytetään tykätyt teemat</string>
     <string name="online_theme_filter_liked_loading">Ladataan tykkäyksiä…</string>
-    <string name="online_theme_filter_liked_sign_in_cancelled">Google-kirjautuminen peruutettiin. Tykkäämiäsi teemoja ei ladattu.</string>
     <string name="online_theme_filter_liked_error">Tykkäämiäsi teemoja ei voitu ladata. Tarkista yhteys ja yritä uudelleen.</string>
     <string name="online_theme_sort">Lajittele yhteisöteemat</string>
     <string name="online_theme_sort_selected">Lajittelu: %1$s</string>

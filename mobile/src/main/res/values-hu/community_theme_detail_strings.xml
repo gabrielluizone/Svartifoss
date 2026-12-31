@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="community_theme_detail_title">Téma részletei</string>
-    <string name="community_theme_detail_preview_screen">Előnézeti képernyő</string>
     <string name="community_theme_detail_surface_player">Lejátszó</string>
     <string name="community_theme_detail_surface_aod">Mindig bekapcsolva</string>
     <string name="community_theme_detail_surface_volume">Hangerő</string>
@@ -14,7 +13,6 @@
     <string name="community_theme_detail_information">Téma információi</string>
     <string name="community_theme_detail_byline">Készítette: %1$s</string>
     <string name="community_theme_detail_layout">Alap elrendezés</string>
-    <string name="community_theme_detail_revision">Revízió</string>
     <string name="community_theme_detail_minimum_version">Minimális Svartifoss-verzió</string>
     <string name="community_theme_detail_published">Közzétéve</string>
     <string name="community_theme_detail_visual_settings">Vizuális beállítások</string>
@@ -29,12 +27,9 @@
     <string name="community_theme_detail_remove_message">Ez a mentett másolat és minden rajta végzett módosítás véglegesen törlődik. Ha jelenleg alkalmazva van, az óra visszatér a beépített alap elrendezéshez.</string>
     <string name="community_theme_detail_removed">A téma eltávolítva a Saját témáimból</string>
     <string name="community_theme_detail_remove_error">Nem sikerült eltávolítani ezt a témát</string>
-    <string name="community_theme_detail_like">Tetszik</string>
-    <string name="community_theme_detail_unlike">Már nem tetszik</string>
     <string name="community_theme_detail_like_loading">Ellenőrzés…</string>
     <string name="community_theme_detail_like_description">%1$s kedvelése. %2$s</string>
     <string name="community_theme_detail_unlike_description">%1$s kedvelésének visszavonása. %2$s</string>
-    <string name="community_theme_detail_like_sign_in_cancelled">A Google-bejelentkezés megszakadt. A kedvelés nem lett mentve.</string>
     <string name="community_theme_detail_like_error">Nem sikerült menteni a kedvelést. Ellenőrizze a kapcsolatot, és próbálja újra.</string>
     <string name="community_theme_detail_like_not_ready">Ehhez a témához a kedvelések még nem állnak készen. Frissítse a közösségi témákat a következő közzététel után.</string>
     <string name="community_theme_detail_like_saved">A kedvelés mentve. A nyilvános számlálók a katalógus következő közzétételekor frissülnek.</string>

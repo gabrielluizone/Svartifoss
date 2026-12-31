@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="community_theme_detail_title">Подробности за темата</string>
-    <string name="community_theme_detail_preview_screen">Екран за визуализация</string>
     <string name="community_theme_detail_surface_player">Плейър</string>
     <string name="community_theme_detail_surface_aod">Винаги включен</string>
     <string name="community_theme_detail_surface_volume">Сила на звука</string>
@@ -14,7 +13,6 @@
     <string name="community_theme_detail_information">Информация за темата</string>
     <string name="community_theme_detail_byline">От %1$s</string>
     <string name="community_theme_detail_layout">Основно оформление</string>
-    <string name="community_theme_detail_revision">Ревизия</string>
     <string name="community_theme_detail_minimum_version">Минимална версия на Svartifoss</string>
     <string name="community_theme_detail_published">Публикувано</string>
     <string name="community_theme_detail_visual_settings">Визуални настройки</string>
@@ -29,12 +27,9 @@
     <string name="community_theme_detail_remove_message">Това запазено копие и всички направени по него промени ще бъдат премахнати завинаги. Ако в момента е приложено, часовникът ви ще се върне към вграденото основно оформление.</string>
     <string name="community_theme_detail_removed">Темата е премахната от „Моите теми“</string>
     <string name="community_theme_detail_remove_error">Тази тема не можа да бъде премахната</string>
-    <string name="community_theme_detail_like">Харесване</string>
-    <string name="community_theme_detail_unlike">Премахване на харесването</string>
     <string name="community_theme_detail_like_loading">Проверка…</string>
     <string name="community_theme_detail_like_description">Харесайте %1$s. %2$s</string>
     <string name="community_theme_detail_unlike_description">Премахнете харесването от %1$s. %2$s</string>
-    <string name="community_theme_detail_like_sign_in_cancelled">Входът с Google беше отменен. Харесването ви не беше запазено.</string>
     <string name="community_theme_detail_like_error">Харесването не можа да бъде запазено. Проверете връзката си и опитайте отново.</string>
     <string name="community_theme_detail_like_not_ready">Харесванията за тази тема все още не са готови. Обновете темите на общността след следващото публикуване.</string>
     <string name="community_theme_detail_like_saved">Харесването ви беше запазено. Публичните броячи се обновяват при следващото публикуване на каталога.</string>

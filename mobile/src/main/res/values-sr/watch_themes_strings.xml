@@ -49,9 +49,7 @@
     <string name="online_theme_filter_author">Теме аутора %1$s</string>
     <string name="online_theme_filter_author_selected">Приказују се теме аутора %1$s</string>
     <string name="online_theme_row_description">%1$s, аутор %2$s. Распоред %3$s.</string>
-    <string name="online_theme_apply">Додај и примени</string>
     <string name="online_theme_loading">Учитавање тема заједнице…</string>
-    <string name="online_theme_loading_preview">Учитавање прегледа…</string>
     <string name="online_theme_empty">Још нема доступних тема заједнице.</string>
     <string name="online_theme_load_error">Није могуће учитати теме заједнице. Проверите везу и покушајте поново.</string>
     <string name="online_theme_retry">Покушај поново</string>
@@ -123,7 +121,6 @@
     <string name="online_theme_filter_liked">Свиђа ми се</string>
     <string name="online_theme_filter_liked_selected">Приказују се теме које вам се свиђају</string>
     <string name="online_theme_filter_liked_loading">Учитавање ознака свиђања…</string>
-    <string name="online_theme_filter_liked_sign_in_cancelled">Пријава путем Googleа је отказана. Теме које вам се свиђају нису учитане.</string>
     <string name="online_theme_filter_liked_error">Није могуће учитати теме које вам се свиђају. Проверите везу и покушајте поново.</string>
     <string name="online_theme_sort">Поредај теме заједнице</string>
     <string name="online_theme_sort_selected">Поредај: %1$s</string>

@@ -2120,7 +2120,6 @@
     <string name="setting_always_select_center_action">Увек изабери централну радњу</string>
     <string name="setting_always_select_center_action_description">Када је укључено, додир листе радњи увек бира централну (истакнуту) опцију, без обзира коју сте опцију додирнули.</string>
     <string name="change_icon">Промени икону</string>
-    <string name="please_wait">Сачекајте</string>
 
     <string name="error_playlist_not_supported">Ова медијска апликација не подржава</string>
     <string name="error_search_no_results">Нема резултата</string>

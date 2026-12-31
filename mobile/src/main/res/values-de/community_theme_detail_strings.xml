@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="community_theme_detail_title">Theme-Details</string>
-    <string name="community_theme_detail_preview_screen">Vorschaubildschirm</string>
     <string name="community_theme_detail_surface_player">Player</string>
     <string name="community_theme_detail_surface_aod">Always-on</string>
     <string name="community_theme_detail_surface_volume">Lautstärke</string>
@@ -14,7 +13,6 @@
     <string name="community_theme_detail_information">Theme-Informationen</string>
     <string name="community_theme_detail_byline">Von %1$s</string>
     <string name="community_theme_detail_layout">Basislayout</string>
-    <string name="community_theme_detail_revision">Revision</string>
     <string name="community_theme_detail_minimum_version">Mindestens erforderliche Svartifoss-Version</string>
     <string name="community_theme_detail_published">Veröffentlicht</string>
     <string name="community_theme_detail_visual_settings">Visuelle Einstellungen</string>
@@ -29,12 +27,9 @@
     <string name="community_theme_detail_remove_message">Diese gespeicherte Kopie und alle daran vorgenommenen Änderungen werden dauerhaft entfernt. Falls sie derzeit angewendet ist, kehrt deine Uhr zu ihrem integrierten Basislayout zurück.</string>
     <string name="community_theme_detail_removed">Theme aus Meine Themes entfernt</string>
     <string name="community_theme_detail_remove_error">Dieses Theme konnte nicht entfernt werden</string>
-    <string name="community_theme_detail_like">Gefällt mir</string>
-    <string name="community_theme_detail_unlike">Gefällt mir nicht mehr</string>
     <string name="community_theme_detail_like_loading">Wird geprüft…</string>
     <string name="community_theme_detail_like_description">%1$s gefällt mir. %2$s</string>
     <string name="community_theme_detail_unlike_description">Gefällt mir für %1$s entfernen. %2$s</string>
-    <string name="community_theme_detail_like_sign_in_cancelled">Die Google-Anmeldung wurde abgebrochen. Dein Gefällt mir wurde nicht gespeichert.</string>
     <string name="community_theme_detail_like_error">Dein Gefällt mir konnte nicht gespeichert werden. Prüfe deine Verbindung und versuche es erneut.</string>
     <string name="community_theme_detail_like_not_ready">Gefällt-mir-Angaben für dieses Theme sind noch nicht verfügbar. Aktualisiere die Community-Themes nach der nächsten Veröffentlichung.</string>
     <string name="community_theme_detail_like_saved">Dein Gefällt mir wurde gespeichert. Die öffentlichen Zähler werden mit der nächsten Katalogveröffentlichung aktualisiert.</string>

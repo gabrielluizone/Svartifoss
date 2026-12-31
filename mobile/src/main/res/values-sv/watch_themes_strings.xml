@@ -49,9 +49,7 @@
     <string name="online_theme_filter_author">Teman av %1$s</string>
     <string name="online_theme_filter_author_selected">Visar teman av %1$s</string>
     <string name="online_theme_row_description">%1$s av %2$s. Layouten %3$s.</string>
-    <string name="online_theme_apply">Lägg till och använd</string>
     <string name="online_theme_loading">Läser in communityteman…</string>
-    <string name="online_theme_loading_preview">Läser in förhandsvisning…</string>
     <string name="online_theme_empty">Det finns inga communityteman ännu.</string>
     <string name="online_theme_load_error">Det gick inte att läsa in communityteman. Kontrollera anslutningen och försök igen.</string>
     <string name="online_theme_retry">Försök igen</string>
@@ -123,7 +121,6 @@
     <string name="online_theme_filter_liked">Gillade</string>
     <string name="online_theme_filter_liked_selected">Visar gillade teman</string>
     <string name="online_theme_filter_liked_loading">Läser in gilla-markeringar…</string>
-    <string name="online_theme_filter_liked_sign_in_cancelled">Google-inloggningen avbröts. Dina gillade teman lästes inte in.</string>
     <string name="online_theme_filter_liked_error">Det gick inte att läsa in dina gillade teman. Kontrollera anslutningen och försök igen.</string>
     <string name="online_theme_sort">Sortera Community-teman</string>
     <string name="online_theme_sort_selected">Sortering: %1$s</string>

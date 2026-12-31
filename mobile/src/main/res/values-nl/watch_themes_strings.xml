@@ -46,9 +46,7 @@
     <string name="online_theme_filter_author">Thema’s van %1$s</string>
     <string name="online_theme_filter_author_selected">Thema’s van %1$s worden getoond</string>
     <string name="online_theme_row_description">%1$s door %2$s. Lay-out %3$s.</string>
-    <string name="online_theme_apply">Toevoegen en toepassen</string>
     <string name="online_theme_loading">Communitythema\'s laden…</string>
-    <string name="online_theme_loading_preview">Voorbeeld laden…</string>
     <string name="online_theme_empty">Er zijn nog geen communitythema\'s beschikbaar.</string>
     <string name="online_theme_load_error">Communitythema\'s konden niet worden geladen. Controleer je verbinding en probeer het opnieuw.</string>
     <string name="online_theme_retry">Opnieuw proberen</string>
@@ -120,7 +118,6 @@
     <string name="online_theme_filter_liked">Leuk gevonden</string>
     <string name="online_theme_filter_liked_selected">Leuk gevonden thema’s tonen</string>
     <string name="online_theme_filter_liked_loading">Vind-ik-leuks laden…</string>
-    <string name="online_theme_filter_liked_sign_in_cancelled">Aanmelden met Google is geannuleerd. Je leuk gevonden thema’s zijn niet geladen.</string>
     <string name="online_theme_filter_liked_error">Je leuk gevonden thema’s konden niet worden geladen. Controleer je verbinding en probeer het opnieuw.</string>
     <string name="online_theme_sort">Communitythema’s sorteren</string>
     <string name="online_theme_sort_selected">Sorteren: %1$s</string>

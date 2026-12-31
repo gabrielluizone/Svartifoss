@@ -49,9 +49,7 @@
     <string name="online_theme_filter_author">%1$s 님의 테마</string>
     <string name="online_theme_filter_author_selected">%1$s 님의 테마 표시 중</string>
     <string name="online_theme_row_description">%1$s, %2$s 제작. %3$s 레이아웃.</string>
-    <string name="online_theme_apply">추가하고 적용</string>
     <string name="online_theme_loading">커뮤니티 테마를 불러오는 중…</string>
-    <string name="online_theme_loading_preview">미리보기를 불러오는 중…</string>
     <string name="online_theme_empty">아직 사용할 수 있는 커뮤니티 테마가 없습니다.</string>
     <string name="online_theme_load_error">커뮤니티 테마를 불러올 수 없습니다. 연결을 확인하고 다시 시도하세요.</string>
     <string name="online_theme_retry">다시 시도</string>
@@ -123,7 +121,6 @@
     <string name="online_theme_filter_liked">좋아요함</string>
     <string name="online_theme_filter_liked_selected">좋아요한 테마 표시 중</string>
     <string name="online_theme_filter_liked_loading">좋아요 불러오는 중…</string>
-    <string name="online_theme_filter_liked_sign_in_cancelled">Google 로그인이 취소되었습니다. 좋아요한 테마를 불러오지 않았습니다.</string>
     <string name="online_theme_filter_liked_error">좋아요한 테마를 불러올 수 없습니다. 연결을 확인하고 다시 시도하세요.</string>
     <string name="online_theme_sort">커뮤니티 테마 정렬</string>
     <string name="online_theme_sort_selected">정렬: %1$s</string>

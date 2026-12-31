@@ -213,6 +213,8 @@ class OnlineThemesActivity : SvtfsActivity() {
             val localProfiles = themeRepository.load()
             installedThemeIds = installedIdsOf(localProfiles)
             adapter.updateInstalled(localProfiles)
+            // Under "New to me" a theme just added has to leave the list straight away.
+            if (discoveryRequest.hideInstalled) applyDiscovery()
             val data = result.data
             val themeId = data?.getStringExtra(CommunityThemeDetailActivity.EXTRA_ID)
             val changedLike = data?.let { intent ->
@@ -1182,7 +1184,16 @@ class OnlineThemesActivity : SvtfsActivity() {
                 val profile = themeRepository.parsePublishedProfile(onlineTheme.profileJson)
                         ?: themeRepository.parseTrustedLegacyPhaseOneProfile(onlineTheme.profileJson)
                 if (profile == null) {
-                    Notice.error(this@OnlineThemesActivity, R.string.online_theme_preview_error)
+                    // A theme that needs a newer app holds a setting this build does not know,
+                    // which is exactly what makes it unreadable here. Say so, rather than blame
+                    // the connection.
+                    if (compatibility(summary) == OnlineThemeCompatibility.REQUIRES_NEWER_APP) {
+                        Notice.error(this@OnlineThemesActivity, getString(
+                                R.string.community_theme_detail_requires_app_version,
+                                summary.minimumAppVersion))
+                    } else {
+                        Notice.error(this@OnlineThemesActivity, R.string.online_theme_preview_error)
+                    }
                     return@launch
                 }
                 parsedProfiles[key] = profile
@@ -1615,6 +1626,10 @@ class OnlineThemesActivity : SvtfsActivity() {
                         cornerRadiusDp = 16f)
                 previewPlaceholder.setImageResource(when {
                     compatibility == OnlineThemeCompatibility.UNSUPPORTED -> R.drawable.ic_watch_off
+                    // Its profile names settings this build does not know, so it cannot be drawn;
+                    // a "no connection" glyph would point at the wrong cause.
+                    failed && compatibility == OnlineThemeCompatibility.REQUIRES_NEWER_APP ->
+                        R.drawable.ic_update_available
                     failed -> R.drawable.ic_signal_wifi_off
                     else -> R.drawable.ic_watch
                 })

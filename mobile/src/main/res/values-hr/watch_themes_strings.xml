@@ -49,9 +49,7 @@
     <string name="online_theme_filter_author">Teme autora %1$s</string>
     <string name="online_theme_filter_author_selected">Prikazuju se teme autora %1$s</string>
     <string name="online_theme_row_description">%1$s autora %2$s. Raspored %3$s.</string>
-    <string name="online_theme_apply">Dodaj i primijeni</string>
     <string name="online_theme_loading">Učitavanje tema zajednice…</string>
-    <string name="online_theme_loading_preview">Učitavanje pretpregleda…</string>
     <string name="online_theme_empty">Još nema dostupnih tema zajednice.</string>
     <string name="online_theme_load_error">Teme zajednice nije moguće učitati. Provjerite vezu i pokušajte ponovno.</string>
     <string name="online_theme_retry">Pokušajte ponovno</string>
@@ -123,7 +121,6 @@
     <string name="online_theme_filter_liked">Sviđa mi se</string>
     <string name="online_theme_filter_liked_selected">Prikazuju se teme koje vam se sviđaju</string>
     <string name="online_theme_filter_liked_loading">Učitavanje oznaka sviđanja…</string>
-    <string name="online_theme_filter_liked_sign_in_cancelled">Prijava putem Googlea je otkazana. Teme koje vam se sviđaju nisu učitane.</string>
     <string name="online_theme_filter_liked_error">Nije moguće učitati teme koje vam se sviđaju. Provjerite vezu i pokušajte ponovno.</string>
     <string name="online_theme_sort">Poredaj teme zajednice</string>
     <string name="online_theme_sort_selected">Poredaj: %1$s</string>

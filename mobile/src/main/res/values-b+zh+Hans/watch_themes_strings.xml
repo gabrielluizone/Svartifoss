@@ -46,9 +46,7 @@
     <string name="online_theme_filter_author">%1$s 的主题</string>
     <string name="online_theme_filter_author_selected">正在显示 %1$s 的主题</string>
     <string name="online_theme_row_description">%1$s，由 %2$s 创作。%3$s 布局。</string>
-    <string name="online_theme_apply">添加并应用</string>
     <string name="online_theme_loading">正在加载社区主题…</string>
-    <string name="online_theme_loading_preview">正在加载预览…</string>
     <string name="online_theme_empty">暂无可用的社区主题。</string>
     <string name="online_theme_load_error">无法加载社区主题。请检查网络连接后重试。</string>
     <string name="online_theme_retry">重试</string>
@@ -120,7 +118,6 @@
     <string name="online_theme_filter_liked">已喜欢</string>
     <string name="online_theme_filter_liked_selected">正在显示喜欢的主题</string>
     <string name="online_theme_filter_liked_loading">正在加载喜欢记录…</string>
-    <string name="online_theme_filter_liked_sign_in_cancelled">Google 登录已取消。未加载你喜欢的主题。</string>
     <string name="online_theme_filter_liked_error">无法加载你喜欢的主题。请检查网络连接后重试。</string>
     <string name="online_theme_sort">社区主题排序</string>
     <string name="online_theme_sort_selected">排序：%1$s</string>

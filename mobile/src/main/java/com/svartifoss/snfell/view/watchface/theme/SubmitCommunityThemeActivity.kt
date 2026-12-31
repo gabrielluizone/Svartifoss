@@ -91,6 +91,8 @@ class SubmitCommunityThemeActivity : SvtfsActivity() {
 
     private lateinit var profileId: String
     private var submissionInProgress = false
+    private var submitted = false
+    private var screenshotFailed = false
     private var authorIdentity: CommunityThemeAuthorIdentity? = null
     private var authorIdentityRequestUid: String? = null
     /** MainActivity can keep extracting a new album accent underneath this standalone Activity. */
@@ -156,6 +158,14 @@ class SubmitCommunityThemeActivity : SvtfsActivity() {
                     ActivityResultContracts.PickVisualMedia.ImageOnly))
         }
         removeScreenshotButton.setOnClickListener { clearScreenshot() }
+        // Recreated after the submission was accepted (a rotation while the success dialog was
+        // up): show that answer again rather than an empty form, which invited a second copy.
+        if (savedInstanceState?.getBoolean(STATE_SUBMITTED) == true) {
+            submitted = true
+            setResult(RESULT_OK)
+            showSuccess(screenshotFailed = savedInstanceState.getBoolean(STATE_SCREENSHOT_FAILED))
+            return
+        }
         savedInstanceState?.getString(STATE_SCREENSHOT_URI)?.let { saved ->
             // Silent on failure: the author did nothing wrong, and an error about a picture they
             // picked before a rotation explains nothing they can act on.
@@ -168,6 +178,8 @@ class SubmitCommunityThemeActivity : SvtfsActivity() {
     override fun onSaveInstanceState(outState: Bundle) {
         super.onSaveInstanceState(outState)
         pickedScreenshotUri?.let { outState.putString(STATE_SCREENSHOT_URI, it.toString()) }
+        outState.putBoolean(STATE_SUBMITTED, submitted)
+        outState.putBoolean(STATE_SCREENSHOT_FAILED, screenshotFailed)
     }
 
     override fun onStart() {
@@ -719,6 +731,11 @@ class SubmitCommunityThemeActivity : SvtfsActivity() {
     }
 
     private fun showSuccess(screenshotFailed: Boolean = false) {
+        // The theme is queued from here on, whatever happens to this screen: the gallery is told
+        // at once, not only when OK is pressed, so a recreation cannot report it as cancelled.
+        submitted = true
+        this.screenshotFailed = screenshotFailed
+        setResult(RESULT_OK)
         setLoading(false)
         val message = if (screenshotFailed) {
             getString(R.string.community_theme_submit_success_message) + "\n\n" +
@@ -794,6 +811,8 @@ class SubmitCommunityThemeActivity : SvtfsActivity() {
         const val EXTRA_PROFILE_ID = "community_theme_profile_id"
 
         private const val STATE_SCREENSHOT_URI = "community_theme_screenshot_uri"
+        private const val STATE_SUBMITTED = "community_theme_submitted"
+        private const val STATE_SCREENSHOT_FAILED = "community_theme_screenshot_failed"
         private const val MODERATION_PREVIEW_PIXELS = 200
         private const val MODERATION_PREVIEW_QUALITY = 84
         private const val DISABLED_CONTROL_ALPHA = 0.5f

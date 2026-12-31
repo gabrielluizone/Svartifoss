@@ -49,9 +49,7 @@
     <string name="online_theme_filter_author">%1$s tarafından yapılan temalar</string>
     <string name="online_theme_filter_author_selected">%1$s tarafından yapılan temalar gösteriliyor</string>
     <string name="online_theme_row_description">%1$s, %2$s tarafından. %3$s düzeni.</string>
-    <string name="online_theme_apply">Ekle ve uygula</string>
     <string name="online_theme_loading">Topluluk temaları yükleniyor…</string>
-    <string name="online_theme_loading_preview">Önizleme yükleniyor…</string>
     <string name="online_theme_empty">Henüz kullanılabilir topluluk teması yok.</string>
     <string name="online_theme_load_error">Topluluk temaları yüklenemedi. Bağlantınızı kontrol edin ve tekrar deneyin.</string>
     <string name="online_theme_retry">Tekrar dene</string>
@@ -123,7 +121,6 @@
     <string name="online_theme_filter_liked">Beğenilen</string>
     <string name="online_theme_filter_liked_selected">Beğenilen temalar gösteriliyor</string>
     <string name="online_theme_filter_liked_loading">Beğeniler yükleniyor…</string>
-    <string name="online_theme_filter_liked_sign_in_cancelled">Google oturum açma iptal edildi. Beğendiğiniz temalar yüklenmedi.</string>
     <string name="online_theme_filter_liked_error">Beğendiğiniz temalar yüklenemedi. Bağlantınızı kontrol edin ve tekrar deneyin.</string>
     <string name="online_theme_sort">Topluluk temalarını sırala</string>
     <string name="online_theme_sort_selected">Sırala: %1$s</string>

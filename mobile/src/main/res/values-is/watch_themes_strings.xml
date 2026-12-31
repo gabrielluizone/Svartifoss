@@ -46,9 +46,7 @@
     <string name="online_theme_filter_author">Þemu eftir %1$s</string>
     <string name="online_theme_filter_author_selected">Sýnir þemu eftir %1$s</string>
     <string name="online_theme_row_description">%1$s eftir %2$s. %3$s uppsetning.</string>
-    <string name="online_theme_apply">Bæta við og nota</string>
     <string name="online_theme_loading">Hleð inn samfélagsþemum…</string>
-    <string name="online_theme_loading_preview">Hleð inn forskoðun…</string>
     <string name="online_theme_empty">Engin samfélagsþemu eru tiltæk enn.</string>
     <string name="online_theme_load_error">Ekki tókst að hlaða inn samfélagsþemum. Athugaðu tenginguna þína og reyndu aftur.</string>
     <string name="online_theme_retry">Reyndu aftur</string>
@@ -120,7 +118,6 @@
     <string name="online_theme_filter_liked">Líkað við</string>
     <string name="online_theme_filter_liked_selected">Sýni þemu sem þú hefur líkað við</string>
     <string name="online_theme_filter_liked_loading">Hleð inn líkum…</string>
-    <string name="online_theme_filter_liked_sign_in_cancelled">Google-innskráningu var hætt. Þemu sem þú hefur líkað við voru ekki hlaðin.</string>
     <string name="online_theme_filter_liked_error">Ekki tókst að hlaða inn þemum sem þú hefur líkað við. Athugaðu tenginguna og reyndu aftur.</string>
     <string name="online_theme_sort">Raða samfélagsþemum</string>
     <string name="online_theme_sort_selected">Röðun: %1$s</string>

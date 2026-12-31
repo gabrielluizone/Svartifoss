@@ -2155,7 +2155,6 @@
     <string name="setting_always_select_center_action">هەمیشە کرداری ناوەڕاست هەڵبژێرە</string>
     <string name="setting_always_select_center_action_description">کاتێک چالاک بێت، هەر شوێنێک لە action list بدەیت هەمیشە هەڵبژاردەی ناوەڕاست (highlight کراو) هەڵدەبژێردرێت، بێ گوێدان بەوەی کامت لێداوە.</string>
     <string name="change_icon">ئایکۆن بگۆڕە</string>
-    <string name="please_wait">تکایە چاوەڕێ بکە</string>
     <string name="error_playlist_not_supported">لە لایەن ئەم media app ـە پشتگیری ناکرێت</string>
     <string name="error_search_no_results">هیچ ئەنجامێک نەدۆزرایەوە</string>
     <string name="seconds_to_skip">چرکە بۆ پەڕاندن:</string>

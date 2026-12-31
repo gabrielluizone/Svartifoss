@@ -1366,7 +1366,6 @@
     <string name="setting_always_select_center_action">Всегда выбирать центральное действие</string>
     <string name="setting_always_select_center_action_description">При включении касание списка действий всегда выбирает центральный (выделенный) вариант, независимо от того, на какой вариант вы нажали.</string>
     <string name="change_icon">Сменить значок</string>
-    <string name="please_wait">Подождите</string>
 
     <string name="error_playlist_not_supported">Не поддерживается этим медиаприложением</string>
     <string name="error_search_no_results">Результатов не найдено</string>

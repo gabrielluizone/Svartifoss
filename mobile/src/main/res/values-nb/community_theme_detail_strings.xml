@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="community_theme_detail_title">Temadetaljer</string>
-    <string name="community_theme_detail_preview_screen">Forhåndsvisningsskjerm</string>
     <string name="community_theme_detail_surface_player">Spiller</string>
     <string name="community_theme_detail_surface_aod">Alltid på</string>
     <string name="community_theme_detail_surface_volume">Volum</string>
@@ -14,7 +13,6 @@
     <string name="community_theme_detail_information">Temainformasjon</string>
     <string name="community_theme_detail_byline">Av %1$s</string>
     <string name="community_theme_detail_layout">Grunnoppsett</string>
-    <string name="community_theme_detail_revision">Revisjon</string>
     <string name="community_theme_detail_minimum_version">Minimum Svartifoss-versjon</string>
     <string name="community_theme_detail_published">Publisert</string>
     <string name="community_theme_detail_visual_settings">Visuelle innstillinger</string>
@@ -29,12 +27,9 @@
     <string name="community_theme_detail_remove_message">Denne lagrede kopien og alle endringer du har gjort i den, fjernes permanent. Hvis den er i bruk, går klokken tilbake til det innebygde grunnoppsettet.</string>
     <string name="community_theme_detail_removed">Tema fjernet fra Mine temaer</string>
     <string name="community_theme_detail_remove_error">Kunne ikke fjerne dette temaet</string>
-    <string name="community_theme_detail_like">Lik</string>
-    <string name="community_theme_detail_unlike">Fjern liker</string>
     <string name="community_theme_detail_like_loading">Kontrollerer…</string>
     <string name="community_theme_detail_like_description">Lik %1$s. %2$s</string>
     <string name="community_theme_detail_unlike_description">Fjern liker på %1$s. %2$s</string>
-    <string name="community_theme_detail_like_sign_in_cancelled">Google-påloggingen ble avbrutt. Likemarkeringen din ble ikke lagret.</string>
     <string name="community_theme_detail_like_error">Kunne ikke lagre likemarkeringen din. Kontroller tilkoblingen og prøv igjen.</string>
     <string name="community_theme_detail_like_not_ready">Likemarkeringer for dette temaet er ikke klare ennå. Oppdater Fellesskapstemaer etter neste publisering.</string>
     <string name="community_theme_detail_like_saved">Likemarkeringen din ble lagret. Offentlige antall oppdateres ved neste katalogpublisering.</string>

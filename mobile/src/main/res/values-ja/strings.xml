@@ -2118,7 +2118,6 @@
     <string name="setting_always_select_center_action">常に中央のアクションを選択</string>
     <string name="setting_always_select_center_action_description">有効にすると、アクションリストをタップしたとき、実際にタップした項目に関係なく中央の（強調表示された）オプションが常に選択されます。</string>
     <string name="change_icon">アイコンを変更</string>
-    <string name="please_wait">お待ちください</string>
 
     <string name="error_playlist_not_supported">このメディアアプリではサポートされていません</string>
     <string name="error_search_no_results">結果が見つかりません</string>

@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="community_theme_detail_title">Podrobnosti motívu</string>
-    <string name="community_theme_detail_preview_screen">Obrazovka ukážky</string>
     <string name="community_theme_detail_surface_player">Prehrávač</string>
     <string name="community_theme_detail_surface_aod">Vždy zapnuté</string>
     <string name="community_theme_detail_surface_volume">Hlasitosť</string>
@@ -14,7 +13,6 @@
     <string name="community_theme_detail_information">Informácie o motíve</string>
     <string name="community_theme_detail_byline">Od %1$s</string>
     <string name="community_theme_detail_layout">Základné rozloženie</string>
-    <string name="community_theme_detail_revision">Revízia</string>
     <string name="community_theme_detail_minimum_version">Minimálna verzia Svartifoss</string>
     <string name="community_theme_detail_published">Zverejnené</string>
     <string name="community_theme_detail_visual_settings">Vizuálne nastavenia</string>
@@ -29,12 +27,9 @@
     <string name="community_theme_detail_remove_message">Táto uložená kópia a všetky vaše úpravy budú natrvalo odstránené. Ak sa práve používa, hodinky sa vrátia k vstavanému základnému rozloženiu.</string>
     <string name="community_theme_detail_removed">Motív odstránený z Mojich motívov</string>
     <string name="community_theme_detail_remove_error">Tento motív sa nepodarilo odstrániť</string>
-    <string name="community_theme_detail_like">Páči sa mi</string>
-    <string name="community_theme_detail_unlike">Zrušiť Páči sa mi</string>
     <string name="community_theme_detail_like_loading">Kontroluje sa…</string>
     <string name="community_theme_detail_like_description">Označiť %1$s ako Páči sa mi. %2$s</string>
     <string name="community_theme_detail_unlike_description">Zrušiť Páči sa mi pre %1$s. %2$s</string>
-    <string name="community_theme_detail_like_sign_in_cancelled">Prihlásenie cez Google bolo zrušené. Vaše hodnotenie nebolo uložené.</string>
     <string name="community_theme_detail_like_error">Vaše označenie Páči sa mi sa nepodarilo uložiť. Skontrolujte pripojenie a skúste to znova.</string>
     <string name="community_theme_detail_like_not_ready">Hodnotenia Páči sa mi pre tento motív ešte nie sú pripravené. Po ďalšom zverejnení obnovte Komunitné motívy.</string>
     <string name="community_theme_detail_like_saved">Vaše hodnotenie Páči sa mi bolo uložené. Verejné počty sa aktualizujú pri ďalšom zverejnení katalógu.</string>

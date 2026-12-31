@@ -1363,7 +1363,6 @@
     <string name="setting_always_select_center_action">Selalu pilih aksi tengah</string>
     <string name="setting_always_select_center_action_description">Ketika diaktifkan, mengetuk daftar aksi akan selalu memilih opsi tengah (yang disorot), terlepas dari opsi mana yang Anda ketuk.</string>
     <string name="change_icon">Ubah ikon</string>
-    <string name="please_wait">Harap tunggu</string>
 
     <string name="error_playlist_not_supported">Tidak didukung oleh aplikasi media ini</string>
     <string name="error_search_no_results">Tidak ditemukan hasil</string>

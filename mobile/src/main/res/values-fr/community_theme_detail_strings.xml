@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="community_theme_detail_title">Détails du thème</string>
-    <string name="community_theme_detail_preview_screen">Écran d’aperçu</string>
     <string name="community_theme_detail_surface_player">Lecteur</string>
     <string name="community_theme_detail_surface_aod">Toujours activé</string>
     <string name="community_theme_detail_surface_volume">Volume</string>
@@ -14,7 +13,6 @@
     <string name="community_theme_detail_information">Informations sur le thème</string>
     <string name="community_theme_detail_byline">Par %1$s</string>
     <string name="community_theme_detail_layout">Mise en page de base</string>
-    <string name="community_theme_detail_revision">Révision</string>
     <string name="community_theme_detail_minimum_version">Version minimale de Svartifoss</string>
     <string name="community_theme_detail_published">Publié</string>
     <string name="community_theme_detail_visual_settings">Paramètres visuels</string>
@@ -29,12 +27,9 @@
     <string name="community_theme_detail_remove_message">Cette copie enregistrée et toutes les modifications que vous y avez apportées seront supprimées définitivement. Si elle est actuellement appliquée, votre montre reviendra à sa mise en page de base intégrée.</string>
     <string name="community_theme_detail_removed">Thème supprimé de Mes thèmes</string>
     <string name="community_theme_detail_remove_error">Impossible de supprimer ce thème</string>
-    <string name="community_theme_detail_like">J’aime</string>
-    <string name="community_theme_detail_unlike">Je n’aime plus</string>
     <string name="community_theme_detail_like_loading">Vérification…</string>
     <string name="community_theme_detail_like_description">Aimer %1$s. %2$s</string>
     <string name="community_theme_detail_unlike_description">Ne plus aimer %1$s. %2$s</string>
-    <string name="community_theme_detail_like_sign_in_cancelled">La connexion Google a été annulée. Votre J’aime n’a pas été enregistré.</string>
     <string name="community_theme_detail_like_error">Impossible d’enregistrer votre J’aime. Vérifiez votre connexion et réessayez.</string>
     <string name="community_theme_detail_like_not_ready">Les J’aime de ce thème ne sont pas encore disponibles. Actualisez les thèmes de la communauté après la prochaine publication.</string>
     <string name="community_theme_detail_like_saved">Votre J’aime a été enregistré. Les compteurs publics seront mis à jour lors de la prochaine publication du catalogue.</string>

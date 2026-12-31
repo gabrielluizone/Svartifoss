@@ -2141,7 +2141,6 @@ Vibration Center saati titrettiğinde Svartifoss bildirim metnini bir açılır 
     <string name="setting_always_select_center_action">Her zaman merkez eylemi seç</string>
     <string name="setting_always_select_center_action_description">Etkinleştirildiğinde eylem listesine dokunmak, hangi seçeneğe dokunduğunuza bakılmaksızın her zaman merkezdeki (vurgulanmış) seçeneği seçer.</string>
     <string name="change_icon">Simgeyi değiştir</string>
-    <string name="please_wait">Lütfen bekleyin</string>
 
     <string name="error_playlist_not_supported">Bu medya uygulaması tarafından desteklenmiyor</string>
     <string name="error_search_no_results">Sonuç bulunamadı</string>

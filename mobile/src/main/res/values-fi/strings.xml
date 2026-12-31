@@ -2119,7 +2119,6 @@
     <string name="setting_always_select_center_action">Valitse aina keskimmäinen toiminto</string>
     <string name="setting_always_select_center_action_description">Kun käytössä, toimintoluettelon napautus valitsee aina keskimmäisen (korostetun) vaihtoehdon riippumatta siitä, mitä vaihtoehtoa napautit.</string>
     <string name="change_icon">Vaihda kuvake</string>
-    <string name="please_wait">Odota hetki</string>
 
     <string name="error_playlist_not_supported">Tämä mediasovellus ei tue toimintoa</string>
     <string name="error_search_no_results">Tuloksia ei löytynyt</string>

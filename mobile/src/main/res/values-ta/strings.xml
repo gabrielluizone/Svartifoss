@@ -2155,7 +2155,6 @@
     <string name="setting_always_select_center_action">எப்போதும் மையச் செயலைத் தேர்ந்தெடு</string>
     <string name="setting_always_select_center_action_description">இதை இயக்கினால் action list-இல் எங்கு தட்டினாலும், நீங்கள் தட்டியதைப் பொருட்படுத்தாமல் மைய (highlight செய்யப்பட்ட) விருப்பமே தேர்ந்தெடுக்கப்படும்.</string>
     <string name="change_icon">Icon-ஐ மாற்று</string>
-    <string name="please_wait">தயவுசெய்து காத்திருக்கவும்</string>
     <string name="error_playlist_not_supported">இந்த media app ஆதரிக்கவில்லை</string>
     <string name="error_search_no_results">முடிவுகள் எதுவும் இல்லை</string>
     <string name="seconds_to_skip">முன்னே தாவ வேண்டிய விநாடிகள்:</string>

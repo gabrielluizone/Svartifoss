@@ -49,9 +49,7 @@
     <string name="online_theme_filter_author">%1$s 的主題</string>
     <string name="online_theme_filter_author_selected">正在顯示 %1$s 的主題</string>
     <string name="online_theme_row_description">%1$s，由 %2$s 製作。%3$s 版面配置。</string>
-    <string name="online_theme_apply">新增並套用</string>
     <string name="online_theme_loading">正在載入社群主題…</string>
-    <string name="online_theme_loading_preview">正在載入預覽…</string>
     <string name="online_theme_empty">目前尚無可用的社群主題。</string>
     <string name="online_theme_load_error">無法載入社群主題。請檢查網路連線後再試一次。</string>
     <string name="online_theme_retry">再試一次</string>
@@ -123,7 +121,6 @@
     <string name="online_theme_filter_liked">已喜歡</string>
     <string name="online_theme_filter_liked_selected">正在顯示喜歡的主題</string>
     <string name="online_theme_filter_liked_loading">正在載入喜歡記錄…</string>
-    <string name="online_theme_filter_liked_sign_in_cancelled">Google 登入已取消。未載入你喜歡的主題。</string>
     <string name="online_theme_filter_liked_error">無法載入你喜歡的主題。請檢查網路連線後重試。</string>
     <string name="online_theme_sort">社群主題排序</string>
     <string name="online_theme_sort_selected">排序：%1$s</string>

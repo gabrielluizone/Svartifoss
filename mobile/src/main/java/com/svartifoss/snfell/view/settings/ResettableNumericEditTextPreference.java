@@ -1,6 +1,7 @@
 package com.svartifoss.snfell.view.settings;
 
 import android.content.Context;
+import android.content.SharedPreferences;
 import android.content.res.TypedArray;
 import android.os.Bundle;
 import android.util.AttributeSet;
@@ -9,9 +10,12 @@ import android.widget.EditText;
 
 import androidx.appcompat.app.AlertDialog;
 import androidx.preference.PreferenceDialogFragmentCompat;
+import androidx.preference.PreferenceManager;
 
 import com.svartifoss.snfell.R;
 import com.svartifoss.snfell.common.AppearanceNumericRanges;
+import com.svartifoss.snfell.common.FaceScopedPreferences;
+import com.svartifoss.snfell.common.ThemeAppearance;
 import com.svartifoss.snfell.view.mainactivity.MainActivity;
 import com.matejdro.wearutils.preferences.compat.NumericEditTextPreference;
 
@@ -63,7 +67,21 @@ public class ResettableNumericEditTextPreference extends NumericEditTextPreferen
         }
     }
 
+    /**
+     * The value Reset writes. For a setting each layout scopes, that is the active layout's own
+     * default where it has one (Glance's title weight is 600, the XML's is 400), so Reset returns
+     * the field to what this layout draws with untouched rather than to a value it never used.
+     */
     public String getDefaultValueAsString() {
+        String key = getKey();
+        if (key != null && FaceScopedPreferences.INSTANCE.isScoped(key)) {
+            SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(getContext());
+            String face = ThemeAppearance.INSTANCE.resolve(prefs).getBaseFace();
+            String perFace = FaceScopedPreferences.INSTANCE.perFaceDefault(face, key);
+            if (perFace != null) {
+                return perFace;
+            }
+        }
         return defaultValueText != null ? defaultValueText : "";
     }
 

@@ -90,10 +90,10 @@
         <intent>
             <action android:name="android.media.action.MEDIA_PLAY_FROM_SEARCH" />
         </intent>
-        <!-- Lets the "which apps count as music" list (MusicAppListPreference) enumerate installed
-             apps that have a launcher icon on Android 11+ (API 30+), where getInstalledPackages()
-             is otherwise filtered to only the packages declared above. This is the Play-policy-safe
-             alternative to QUERY_ALL_PACKAGES. -->
+        <!-- Lets the installed-player lists (InstalledPlayers, StreamingShortcutRoutes) enumerate
+             installed apps that have a launcher icon on Android 11+ (API 30+), where
+             getInstalledPackages() is otherwise filtered to only the packages declared above. This
+             is the Play-policy-safe alternative to QUERY_ALL_PACKAGES. -->
         <intent>
             <action android:name="android.intent.action.MAIN" />
             <category android:name="android.intent.category.LAUNCHER" />

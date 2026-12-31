@@ -49,9 +49,7 @@
     <string name="online_theme_filter_author">%1$s की थीम</string>
     <string name="online_theme_filter_author_selected">%1$s की थीम दिखाई जा रही हैं</string>
     <string name="online_theme_row_description">%1$s, %2$s द्वारा। %3$s लेआउट।</string>
-    <string name="online_theme_apply">जोड़ें और लागू करें</string>
     <string name="online_theme_loading">कम्युनिटी थीम लोड हो रही हैं…</string>
-    <string name="online_theme_loading_preview">पूर्वावलोकन लोड हो रहा है…</string>
     <string name="online_theme_empty">अभी कोई कम्युनिटी थीम उपलब्ध नहीं है।</string>
     <string name="online_theme_load_error">कम्युनिटी थीम लोड नहीं हो सकीं। अपना कनेक्शन जांचें और फिर कोशिश करें।</string>
     <string name="online_theme_retry">फिर कोशिश करें</string>
@@ -123,7 +121,6 @@
     <string name="online_theme_filter_liked">पसंद की गई</string>
     <string name="online_theme_filter_liked_selected">पसंद की गई थीमें दिखाई जा रही हैं</string>
     <string name="online_theme_filter_liked_loading">पसंद लोड हो रही हैं…</string>
-    <string name="online_theme_filter_liked_sign_in_cancelled">Google साइन-इन रद्द कर दिया गया। आपकी पसंद की गई थीमें लोड नहीं हुईं।</string>
     <string name="online_theme_filter_liked_error">आपकी पसंद की गई थीमें लोड नहीं हो सकीं। अपना कनेक्शन जाँचें और फिर कोशिश करें।</string>
     <string name="online_theme_sort">कम्युनिटी थीम क्रमबद्ध करें</string>
     <string name="online_theme_sort_selected">क्रमबद्ध करें: %1$s</string>

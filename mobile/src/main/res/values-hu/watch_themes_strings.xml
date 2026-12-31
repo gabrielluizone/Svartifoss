@@ -49,9 +49,7 @@
     <string name="online_theme_filter_author">%1$s témái</string>
     <string name="online_theme_filter_author_selected">%1$s témáinak megjelenítése</string>
     <string name="online_theme_row_description">%1$s készítette: %2$s. %3$s elrendezés.</string>
-    <string name="online_theme_apply">Hozzáadás és alkalmazás</string>
     <string name="online_theme_loading">Közösségi témák betöltése…</string>
-    <string name="online_theme_loading_preview">Előnézet betöltése…</string>
     <string name="online_theme_empty">Még nem érhetők el közösségi témák.</string>
     <string name="online_theme_load_error">Nem sikerült betölteni a közösségi témákat. Ellenőrizze a kapcsolatot, és próbálja újra.</string>
     <string name="online_theme_retry">Próbálja újra</string>
@@ -123,7 +121,6 @@
     <string name="online_theme_filter_liked">Kedveltek</string>
     <string name="online_theme_filter_liked_selected">Kedvelt témák megjelenítése</string>
     <string name="online_theme_filter_liked_loading">Kedvelések betöltése…</string>
-    <string name="online_theme_filter_liked_sign_in_cancelled">A Google-bejelentkezés megszakadt. A kedvelt témák nem töltődtek be.</string>
     <string name="online_theme_filter_liked_error">Nem sikerült betölteni a kedvelt témáit. Ellenőrizze a kapcsolatot, és próbálja újra.</string>
     <string name="online_theme_sort">Közösségi témák rendezése</string>
     <string name="online_theme_sort_selected">Rendezés: %1$s</string>

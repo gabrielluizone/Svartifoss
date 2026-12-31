@@ -219,6 +219,10 @@ class CommunityThemeAccountActivity : SvtfsActivity() {
                     accountRepository.signOutFromThisDevice()
                     authorIdentity = null
                     authorIdentityLoaded = false
+                    // A pending deletion belongs to the account just disconnected. Left in place,
+                    // the screen kept saying so, hid Connect and offered a Disconnect that did
+                    // nothing until it was reopened.
+                    deletionState = CommunityThemeAccountDeletionState.None
                     error.visibility = View.GONE
                     renderAccount()
                     Notice.done(this, R.string.community_theme_account_disconnected)

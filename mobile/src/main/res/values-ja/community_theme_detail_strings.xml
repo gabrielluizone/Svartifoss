@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="community_theme_detail_title">テーマの詳細</string>
-    <string name="community_theme_detail_preview_screen">プレビュー画面</string>
     <string name="community_theme_detail_surface_player">プレーヤー</string>
     <string name="community_theme_detail_surface_aod">常時表示</string>
     <string name="community_theme_detail_surface_volume">音量</string>
@@ -14,7 +13,6 @@
     <string name="community_theme_detail_information">テーマ情報</string>
     <string name="community_theme_detail_byline">%1$s 作</string>
     <string name="community_theme_detail_layout">基本レイアウト</string>
-    <string name="community_theme_detail_revision">リビジョン</string>
     <string name="community_theme_detail_minimum_version">必要な Svartifoss の最小バージョン</string>
     <string name="community_theme_detail_published">公開済み</string>
     <string name="community_theme_detail_visual_settings">表示設定</string>
@@ -29,12 +27,9 @@
     <string name="community_theme_detail_remove_message">保存済みのこのコピーと加えた編集はすべて完全に削除されます。現在適用中の場合、ウォッチは内蔵の基本レイアウトに戻ります。</string>
     <string name="community_theme_detail_removed">テーマをマイテーマから削除しました</string>
     <string name="community_theme_detail_remove_error">このテーマを削除できませんでした</string>
-    <string name="community_theme_detail_like">いいね</string>
-    <string name="community_theme_detail_unlike">いいねを取り消す</string>
     <string name="community_theme_detail_like_loading">確認しています…</string>
     <string name="community_theme_detail_like_description">%1$s にいいね。%2$s</string>
     <string name="community_theme_detail_unlike_description">%1$s のいいねを取り消す。%2$s</string>
-    <string name="community_theme_detail_like_sign_in_cancelled">Google ログインがキャンセルされました。いいねは保存されませんでした。</string>
     <string name="community_theme_detail_like_error">いいねを保存できませんでした。接続を確認して、もう一度お試しください。</string>
     <string name="community_theme_detail_like_not_ready">このテーマのいいね機能はまだ準備できていません。次回公開後にコミュニティテーマを更新してください。</string>
     <string name="community_theme_detail_like_saved">いいねを保存しました。公開件数は次回のカタログ公開時に更新されます。</string>

@@ -49,9 +49,7 @@
     <string name="online_theme_filter_author">Tema oleh %1$s</string>
     <string name="online_theme_filter_author_selected">Menunjukkan tema oleh %1$s</string>
     <string name="online_theme_row_description">%1$s oleh %2$s. Reka letak %3$s.</string>
-    <string name="online_theme_apply">Tambah dan gunakan</string>
     <string name="online_theme_loading">Memuatkan tema komuniti…</string>
-    <string name="online_theme_loading_preview">Memuatkan pratonton…</string>
     <string name="online_theme_empty">Belum ada tema komuniti yang tersedia.</string>
     <string name="online_theme_load_error">Tidak dapat memuatkan tema komuniti. Semak sambungan anda dan cuba lagi.</string>
     <string name="online_theme_retry">Cuba lagi</string>
@@ -123,7 +121,6 @@
     <string name="online_theme_filter_liked">Disukai</string>
     <string name="online_theme_filter_liked_selected">Memaparkan tema yang disukai</string>
     <string name="online_theme_filter_liked_loading">Memuatkan suka…</string>
-    <string name="online_theme_filter_liked_sign_in_cancelled">Log masuk Google dibatalkan. Tema yang anda sukai tidak dimuatkan.</string>
     <string name="online_theme_filter_liked_error">Tidak dapat memuatkan tema yang anda sukai. Periksa sambungan dan cuba lagi.</string>
     <string name="online_theme_sort">Isih tema komuniti</string>
     <string name="online_theme_sort_selected">Isih: %1$s</string>

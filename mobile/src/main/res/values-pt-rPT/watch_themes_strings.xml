@@ -46,9 +46,7 @@
     <string name="online_theme_filter_author">Temas de %1$s</string>
     <string name="online_theme_filter_author_selected">A mostrar os temas de %1$s</string>
     <string name="online_theme_row_description">%1$s por %2$s. Esquema %3$s.</string>
-    <string name="online_theme_apply">Adicionar e aplicar</string>
     <string name="online_theme_loading">A carregar temas da comunidade…</string>
-    <string name="online_theme_loading_preview">A carregar pré-visualização…</string>
     <string name="online_theme_empty">Ainda não há temas da comunidade disponíveis.</string>
     <string name="online_theme_load_error">Não foi possível carregar os temas da comunidade. Verifique a sua ligação e tente novamente.</string>
     <string name="online_theme_retry">Tentar novamente</string>
@@ -120,7 +118,6 @@
     <string name="online_theme_filter_liked">Gostados</string>
     <string name="online_theme_filter_liked_selected">A mostrar temas de que gosta</string>
     <string name="online_theme_filter_liked_loading">A carregar Gostos…</string>
-    <string name="online_theme_filter_liked_sign_in_cancelled">O início de sessão com Google foi cancelado. Os temas de que gosta não foram carregados.</string>
     <string name="online_theme_filter_liked_error">Não foi possível carregar os temas de que gosta. Verifique a ligação e tente novamente.</string>
     <string name="online_theme_sort">Ordenar temas da comunidade</string>
     <string name="online_theme_sort_selected">Ordenar: %1$s</string>

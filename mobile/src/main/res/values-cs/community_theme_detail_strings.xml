@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="community_theme_detail_title">Podrobnosti motivu</string>
-    <string name="community_theme_detail_preview_screen">Obrazovka náhledu</string>
     <string name="community_theme_detail_surface_player">Přehrávač</string>
     <string name="community_theme_detail_surface_aod">Vždy zapnuto</string>
     <string name="community_theme_detail_surface_volume">Hlasitost</string>
@@ -14,7 +13,6 @@
     <string name="community_theme_detail_information">Informace o motivu</string>
     <string name="community_theme_detail_byline">Od %1$s</string>
     <string name="community_theme_detail_layout">Základní rozložení</string>
-    <string name="community_theme_detail_revision">Revize</string>
     <string name="community_theme_detail_minimum_version">Minimální verze Svartifoss</string>
     <string name="community_theme_detail_published">Publikováno</string>
     <string name="community_theme_detail_visual_settings">Vizuální nastavení</string>
@@ -29,12 +27,9 @@
     <string name="community_theme_detail_remove_message">Tato uložená kopie a všechny vaše úpravy budou trvale odstraněny. Pokud je právě použita, hodinky se vrátí k vestavěnému základnímu rozložení.</string>
     <string name="community_theme_detail_removed">Motiv odstraněn z Mých motivů</string>
     <string name="community_theme_detail_remove_error">Tento motiv se nepodařilo odstranit</string>
-    <string name="community_theme_detail_like">To se mi líbí</string>
-    <string name="community_theme_detail_unlike">Zrušit To se mi líbí</string>
     <string name="community_theme_detail_like_loading">Kontrola…</string>
     <string name="community_theme_detail_like_description">Označit %1$s jako To se mi líbí. %2$s</string>
     <string name="community_theme_detail_unlike_description">Zrušit To se mi líbí u %1$s. %2$s</string>
-    <string name="community_theme_detail_like_sign_in_cancelled">Přihlášení přes Google bylo zrušeno. Vaše hodnocení nebylo uloženo.</string>
     <string name="community_theme_detail_like_error">Vaše označení To se mi líbí se nepodařilo uložit. Zkontrolujte připojení a zkuste to znovu.</string>
     <string name="community_theme_detail_like_not_ready">Hodnocení To se mi líbí pro tento motiv ještě nejsou připravena. Po další publikaci obnovte Komunitní motivy.</string>
     <string name="community_theme_detail_like_saved">Vaše hodnocení To se mi líbí bylo uloženo. Veřejné počty se aktualizují při další publikaci katalogu.</string>

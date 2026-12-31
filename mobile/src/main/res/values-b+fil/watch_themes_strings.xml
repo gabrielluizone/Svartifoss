@@ -49,9 +49,7 @@
     <string name="online_theme_filter_author">Mga tema ni %1$s</string>
     <string name="online_theme_filter_author_selected">Ipinapakita ang mga tema ni %1$s</string>
     <string name="online_theme_row_description">%1$s ni %2$s. %3$s layout.</string>
-    <string name="online_theme_apply">Idagdag at i-apply</string>
     <string name="online_theme_loading">Naglo-load ng mga theme ng komunidad…</string>
-    <string name="online_theme_loading_preview">Naglo-load ng preview…</string>
     <string name="online_theme_empty">Wala pang available na theme ng komunidad.</string>
     <string name="online_theme_load_error">Hindi ma-load ang mga theme ng komunidad. Suriin ang koneksyon at subukang muli.</string>
     <string name="online_theme_retry">Subukan muli</string>
@@ -123,7 +121,6 @@
     <string name="online_theme_filter_liked">Mga ni-like</string>
     <string name="online_theme_filter_liked_selected">Ipinapakita ang mga ni-like na theme</string>
     <string name="online_theme_filter_liked_loading">Nilo-load ang mga like…</string>
-    <string name="online_theme_filter_liked_sign_in_cancelled">Kinansela ang pag-sign in sa Google. Hindi na-load ang mga ni-like mong theme.</string>
     <string name="online_theme_filter_liked_error">Hindi ma-load ang mga theme na ni-like mo. Suriin ang koneksyon at subukang muli.</string>
     <string name="online_theme_sort">I-sort ang mga theme ng komunidad</string>
     <string name="online_theme_sort_selected">Sort: %1$s</string>

@@ -2119,7 +2119,6 @@
     <string name="setting_always_select_center_action">Винаги избирай централното действие</string>
     <string name="setting_always_select_center_action_description">Когато е включено, докосването на списъка с действия винаги избира централната (маркирана) опция, независимо коя опция сте докоснали.</string>
     <string name="change_icon">Промяна на иконата</string>
-    <string name="please_wait">Моля, изчакайте</string>
 
     <string name="error_playlist_not_supported">Не се поддържа от това медийно приложение</string>
     <string name="error_search_no_results">Няма намерени резултати</string>

@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="community_theme_detail_title">Тақырып мәліметтері</string>
-    <string name="community_theme_detail_preview_screen">Алдын ала қарау экраны</string>
     <string name="community_theme_detail_surface_player">Ойнатқыш</string>
     <string name="community_theme_detail_surface_aod">Әрқашан қосулы</string>
     <string name="community_theme_detail_surface_volume">Дыбыс деңгейі</string>
@@ -14,7 +13,6 @@
     <string name="community_theme_detail_information">Тақырып туралы ақпарат</string>
     <string name="community_theme_detail_byline">Авторы: %1$s</string>
     <string name="community_theme_detail_layout">Негізгі орналасу</string>
-    <string name="community_theme_detail_revision">Нұсқа</string>
     <string name="community_theme_detail_minimum_version">Svartifoss ең төменгі нұсқасы</string>
     <string name="community_theme_detail_published">Жарияланды</string>
     <string name="community_theme_detail_visual_settings">Көрнекі баптаулар</string>
@@ -29,12 +27,9 @@
     <string name="community_theme_detail_remove_message">Бұл сақталған көшірме және оған жасаған барлық өзгерістеріңіз біржола жойылады. Егер ол қазір қолданылып тұрса, сағатыңыз кірістірілген негізгі орналасуына оралады.</string>
     <string name="community_theme_detail_removed">Тақырып Менің тақырыптарымнан жойылды</string>
     <string name="community_theme_detail_remove_error">Бұл тақырыпты жою мүмкін болмады</string>
-    <string name="community_theme_detail_like">Ұнату</string>
-    <string name="community_theme_detail_unlike">Ұнатудан бас тарту</string>
     <string name="community_theme_detail_like_loading">Тексерілуде…</string>
     <string name="community_theme_detail_like_description">%1$s ұнату. %2$s</string>
     <string name="community_theme_detail_unlike_description">%1$s ұнатуын алып тастау. %2$s</string>
-    <string name="community_theme_detail_like_sign_in_cancelled">Google жүйесіне кіру тоқтатылды. Ұнатуыңыз сақталмады.</string>
     <string name="community_theme_detail_like_error">Ұнатуыңызды сақтау мүмкін болмады. Қосылымды тексеріп, қайталап көріңіз.</string>
     <string name="community_theme_detail_like_not_ready">Бұл тақырыптың ұнатулары әлі дайын емес. Келесі жарияланымнан кейін қауымдастық тақырыптарын жаңартыңыз.</string>
     <string name="community_theme_detail_like_saved">Ұнатуыңыз сақталды. Жалпыға ортақ есептегіштер каталогтың келесі жарияланымында жаңартылады.</string>

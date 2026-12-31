@@ -2118,7 +2118,6 @@
     <string name="setting_always_select_center_action">เลือกการทำงานตรงกลางเสมอ</string>
     <string name="setting_always_select_center_action_description">เมื่อเปิด การแตะรายการการทำงานจะเลือกตัวเลือกตรงกลาง (ที่ไฮไลต์) เสมอ ไม่ว่าคุณจะแตะตัวเลือกใด</string>
     <string name="change_icon">เปลี่ยนไอคอน</string>
-    <string name="please_wait">โปรดรอสักครู่</string>
 
     <string name="error_playlist_not_supported">แอปสื่อนี้ไม่รองรับ</string>
     <string name="error_search_no_results">ไม่พบผลลัพธ์</string>

@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="community_theme_detail_title">وردەکارییەکانی ڕووکار</string>
-    <string name="community_theme_detail_preview_screen">شاشەی پێشبینین</string>
     <string name="community_theme_detail_surface_player">پڵەیەر</string>
     <string name="community_theme_detail_surface_aod">هەمیشە چالاک</string>
     <string name="community_theme_detail_surface_volume">دەنگ</string>
@@ -14,7 +13,6 @@
     <string name="community_theme_detail_information">زانیاری ڕووکار</string>
     <string name="community_theme_detail_byline">لە لایەن %1$s</string>
     <string name="community_theme_detail_layout">نەخشەی بنەڕەتی</string>
-    <string name="community_theme_detail_revision">پێداچوونەوە</string>
     <string name="community_theme_detail_minimum_version">کەمترین وەشانی Svartifoss</string>
     <string name="community_theme_detail_published">بڵاوکراوەتەوە</string>
     <string name="community_theme_detail_visual_settings">ڕێکخستنە بینراوەکان</string>
@@ -29,12 +27,9 @@
     <string name="community_theme_detail_remove_message">ئەم کۆپییە پاشەکەوتکراوە و هەموو دەستکارییەکانت بە هەمیشەیی دەسڕدرێنەوە. ئەگەر ئێستا جێبەجێ کرابێت، کاتژمێرەکەت دەگەڕێتەوە بۆ نەخشەی بنەڕەتی ناوخۆیی.</string>
     <string name="community_theme_detail_removed">ڕووکار لە ڕووکارەکانم سڕایەوە</string>
     <string name="community_theme_detail_remove_error">نەتوانرا ئەم ڕووکارە بسڕدرێتەوە</string>
-    <string name="community_theme_detail_like">حەزکردن</string>
-    <string name="community_theme_detail_unlike">حەزکردن لابەرە</string>
     <string name="community_theme_detail_like_loading">پشکنین…</string>
     <string name="community_theme_detail_like_description">حەز لە %1$s بکە. %2$s</string>
     <string name="community_theme_detail_unlike_description">حەزکردن لە %1$s لابەرە. %2$s</string>
-    <string name="community_theme_detail_like_sign_in_cancelled">چوونەژوورەوەی Google هەڵوەشێندرایەوە. حەزکردنەکەت پاشەکەوت نەکرا.</string>
     <string name="community_theme_detail_like_error">نەتوانرا حەزکردنەکەت پاشەکەوت بکرێت. پەیوەندییەکەت بپشکنە و دووبارە هەوڵ بدە.</string>
     <string name="community_theme_detail_like_not_ready">حەزکردنەکانی ئەم ڕووکارە هێشتا ئامادە نین. دوای بڵاوکردنەوەی داهاتوو Community themes نوێ بکەرەوە.</string>
     <string name="community_theme_detail_like_saved">حەزکردنەکەت پاشەکەوت کرا. ژمارە گشتییەکان لەگەڵ بڵاوکردنەوەی داهاتووی کاتەلۆگ نوێ دەبنەوە.</string>

@@ -30,6 +30,7 @@ import com.google.android.material.button.MaterialButtonToggleGroup
 import com.google.android.material.card.MaterialCardView
 import com.google.android.material.imageview.ShapeableImageView
 import com.svartifoss.snfell.R
+import com.svartifoss.snfell.common.ThemeAppearance
 import com.svartifoss.snfell.view.Notice
 import com.svartifoss.snfell.view.settings.PhoneTheme
 import com.svartifoss.snfell.common.CommunityThemeScreenshots
@@ -42,7 +43,9 @@ import com.svartifoss.snfell.view.applySvtfsDialogStyling
 import com.svartifoss.snfell.view.watchface.WatchPreviewFullScreen
 import com.svartifoss.snfell.view.watchface.WatchPreviewView
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import org.json.JSONObject
 import timber.log.Timber
 import java.text.NumberFormat
@@ -478,7 +481,7 @@ class CommunityThemeDetailActivity : SvtfsActivity() {
                     themeId,
                     CommunityThemeScreenshots.SURFACE_PLAYER)
             screenshotLoading = false
-            authorScreenshot = bytes?.let(::decodeScreenshot)
+            authorScreenshot = bytes?.let { withContext(Dispatchers.Default) { decodeScreenshot(it) } }
             authorScreenshot?.let(screenshotImage::setImageBitmap)
             applyPreviewSource()
         }
@@ -1178,7 +1181,10 @@ class CommunityThemeDetailActivity : SvtfsActivity() {
         val unavailable = getString(R.string.community_theme_detail_not_available)
         detailName.text = intent.textExtra(EXTRA_NAME) ?: unavailable
         renderAuthorLink(intent.textExtra(EXTRA_AUTHOR) ?: unavailable)
-        layoutValue.text = intent.textExtra(EXTRA_BASE_FACE) ?: unavailable
+        layoutValue.text = intent.textExtra(EXTRA_BASE_FACE)
+                ?.takeIf { it in ThemeAppearance.ALLOWED_BASE_FACES }
+                ?.let { WatchThemeRepository.displayNameForFace(this, it) }
+                ?: intent.textExtra(EXTRA_BASE_FACE) ?: unavailable
         minimumVersionValue.text = intent.textExtra(EXTRA_MINIMUM_APP_VERSION) ?: unavailable
         publishedValue.text = formatPublishedAt(intent.textExtra(EXTRA_PUBLISHED_AT) ?: unavailable)
         publishedLikes = intent.getIntExtra(EXTRA_LIKES, 0).coerceAtLeast(0)

@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="community_theme_detail_title">Detalles del tema</string>
-    <string name="community_theme_detail_preview_screen">Pantalla de vista previa</string>
     <string name="community_theme_detail_surface_player">Reproductor</string>
     <string name="community_theme_detail_surface_aod">Siempre activa</string>
     <string name="community_theme_detail_surface_volume">Volumen</string>
@@ -14,7 +13,6 @@
     <string name="community_theme_detail_information">Información del tema</string>
     <string name="community_theme_detail_byline">Por %1$s</string>
     <string name="community_theme_detail_layout">Diseño base</string>
-    <string name="community_theme_detail_revision">Revisión</string>
     <string name="community_theme_detail_minimum_version">Versión mínima de Svartifoss</string>
     <string name="community_theme_detail_published">Publicado</string>
     <string name="community_theme_detail_visual_settings">Ajustes visuales</string>
@@ -29,12 +27,9 @@
     <string name="community_theme_detail_remove_message">Esta copia guardada y cualquier cambio que hayas hecho se eliminarán de forma permanente. Si está aplicada actualmente, tu reloj volverá a su diseño base integrado.</string>
     <string name="community_theme_detail_removed">Tema eliminado de Mis temas</string>
     <string name="community_theme_detail_remove_error">No se pudo eliminar este tema</string>
-    <string name="community_theme_detail_like">Me gusta</string>
-    <string name="community_theme_detail_unlike">Ya no me gusta</string>
     <string name="community_theme_detail_like_loading">Comprobando…</string>
     <string name="community_theme_detail_like_description">Me gusta %1$s. %2$s</string>
     <string name="community_theme_detail_unlike_description">Quitar Me gusta de %1$s. %2$s</string>
-    <string name="community_theme_detail_like_sign_in_cancelled">Se canceló el inicio de sesión con Google. Tu Me gusta no se guardó.</string>
     <string name="community_theme_detail_like_error">No se pudo guardar tu Me gusta. Comprueba la conexión e inténtalo de nuevo.</string>
     <string name="community_theme_detail_like_not_ready">Los Me gusta de este tema aún no están disponibles. Actualiza Temas de la comunidad después de la próxima publicación.</string>
     <string name="community_theme_detail_like_saved">Tu Me gusta se ha guardado. Los recuentos públicos se actualizarán con la próxima publicación del catálogo.</string>

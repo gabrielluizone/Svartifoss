@@ -11,7 +11,6 @@
     <string name="online_theme_filter_liked">حەزکراوەکان</string>
     <string name="online_theme_filter_liked_selected">ڕووکارە حەزکراوەکان پیشان دەدرێن</string>
     <string name="online_theme_filter_liked_loading">حەزکردنەکان بار دەکرێن…</string>
-    <string name="online_theme_filter_liked_sign_in_cancelled">چوونەژوورەوەی Google هەڵوەشێندرایەوە. ڕووکارە حەزکراوەکانت بار نەکران.</string>
     <string name="online_theme_filter_liked_error">نەتوانرا ڕووکارە حەزکراوەکانت باربکرێن. پەیوەندییەکەت بپشکنە و دووبارە هەوڵ بدە.</string>
     <string name="online_theme_sort">ڕووکارەکانی Community ڕیز بکە</string>
     <string name="online_theme_sort_selected">ڕیزکردن: %1$s</string>
@@ -214,14 +213,12 @@
     <string name="online_theme_filter_author">theme ـەکانی %1$s</string>
     <string name="online_theme_filter_author_selected">theme ـەکانی %1$s پیشان دەدرێن</string>
     <string name="online_theme_row_description">%1$s لەلایەن %2$s. layout ـی %3$s.</string>
-    <string name="online_theme_apply">زیاد بکە و جێبەجێ بکە</string>
     <string name="online_theme_filter_not_installed">بۆ من نوێیە</string>
     <string name="online_theme_filter_not_installed_selected">theme ـەکانی پێشتر زیادکراوت شاردراونەتەوە</string>
     <string name="online_theme_filter_not_installed_off">theme ـەکانی پێشتر زیادکراوت پیشان دەدرێن</string>
     <string name="online_theme_search_empty_all_installed">هەموو community theme ـەکانت پێشتر زیاد کردووە.</string>
     <string name="online_theme_search_empty_all_installed_hint">بۆ دووبارە بینینیان “New to me” ناچالاک بکە.</string>
     <string name="online_theme_loading">community themes بار دەبن…</string>
-    <string name="online_theme_loading_preview">preview بار دەبێت…</string>
     <string name="online_theme_empty">هێشتا community themes بەردەست نین.</string>
     <string name="online_theme_load_error">نەتوانرا community themes بار بکرێن. پەیوەندییەکەت بپشکنە و دووبارە هەوڵ بدە.</string>
     <string name="online_theme_retry">دووبارە هەوڵ بدە</string>

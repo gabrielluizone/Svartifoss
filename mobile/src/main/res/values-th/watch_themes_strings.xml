@@ -49,9 +49,7 @@
     <string name="online_theme_filter_author">ธีมโดย %1$s</string>
     <string name="online_theme_filter_author_selected">กำลังแสดงธีมโดย %1$s</string>
     <string name="online_theme_row_description">%1$s โดย %2$s เลย์เอาต์ %3$s</string>
-    <string name="online_theme_apply">เพิ่มและใช้</string>
     <string name="online_theme_loading">กำลังโหลดธีมจากชุมชน…</string>
-    <string name="online_theme_loading_preview">กำลังโหลดตัวอย่าง…</string>
     <string name="online_theme_empty">ยังไม่มีธีมจากชุมชนให้ใช้</string>
     <string name="online_theme_load_error">โหลดธีมจากชุมชนไม่ได้ ตรวจสอบการเชื่อมต่อแล้วลองอีกครั้ง</string>
     <string name="online_theme_retry">ลองอีกครั้ง</string>
@@ -123,7 +121,6 @@
     <string name="online_theme_filter_liked">ถูกใจแล้ว</string>
     <string name="online_theme_filter_liked_selected">กำลังแสดงธีมที่ถูกใจ</string>
     <string name="online_theme_filter_liked_loading">กำลังโหลดการถูกใจ…</string>
-    <string name="online_theme_filter_liked_sign_in_cancelled">ยกเลิกการลงชื่อเข้าใช้ Google แล้ว ไม่ได้โหลดธีมที่คุณถูกใจ</string>
     <string name="online_theme_filter_liked_error">โหลดธีมที่คุณถูกใจไม่ได้ ตรวจสอบการเชื่อมต่อแล้วลองอีกครั้ง</string>
     <string name="online_theme_sort">จัดเรียงธีมจากชุมชน</string>
     <string name="online_theme_sort_selected">จัดเรียง: %1$s</string>

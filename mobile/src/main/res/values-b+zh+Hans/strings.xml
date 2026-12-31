@@ -1363,7 +1363,6 @@
     <string name="setting_always_select_center_action">始终选择中央操作</string>
     <string name="setting_always_select_center_action_description">启用后，无论你点按操作列表中的哪个选项，都会始终选中中央（高亮）的选项。</string>
     <string name="change_icon">更改图标</string>
-    <string name="please_wait">请稍候</string>
 
     <string name="error_playlist_not_supported">此媒体应用不支持</string>
     <string name="error_search_no_results">未找到结果</string>

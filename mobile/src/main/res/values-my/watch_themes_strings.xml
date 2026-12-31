@@ -11,7 +11,6 @@
     <string name="online_theme_filter_liked">နှစ်သက်ထားသော</string>
     <string name="online_theme_filter_liked_selected">နှစ်သက်ထားသောသီမ်များကို ပြနေသည်</string>
     <string name="online_theme_filter_liked_loading">နှစ်သက်မှုများကို ဖွင့်နေသည်…</string>
-    <string name="online_theme_filter_liked_sign_in_cancelled">Google အကောင့်ဝင်ခြင်းကို ပယ်ဖျက်ခဲ့သည်။ သင်နှစ်သက်ထားသောသီမ်များကို မဖွင့်နိုင်ခဲ့ပါ။</string>
     <string name="online_theme_filter_liked_error">သင်နှစ်သက်ထားသောသီမ်များကို ဖွင့်၍ မရပါ။ ချိတ်ဆက်မှုကို စစ်ဆေးပြီး ထပ်မံကြိုးစားပါ။</string>
     <string name="online_theme_sort">Community သီမ်များကို စီမည်</string>
     <string name="online_theme_sort_selected">စီခြင်း: %1$s</string>
@@ -214,14 +213,12 @@
     <string name="online_theme_filter_author">%1$s ၏ themes</string>
     <string name="online_theme_filter_author_selected">%1$s ၏ themes ကိုပြနေသည်</string>
     <string name="online_theme_row_description">%2$s မှ %1$s။ %3$s layout။</string>
-    <string name="online_theme_apply">ထည့်ပြီး အသုံးချပါ</string>
     <string name="online_theme_filter_not_installed">ကျွန်ုပ်အတွက် အသစ်</string>
     <string name="online_theme_filter_not_installed_selected">သင်ထည့်ထားပြီးသား themes ကို ဖျောက်ထားသည်</string>
     <string name="online_theme_filter_not_installed_off">သင်ထည့်ထားပြီးသား themes ကို ပြနေသည်</string>
     <string name="online_theme_search_empty_all_installed">Community theme အားလုံးကို ထည့်ထားပြီးပါပြီ။</string>
     <string name="online_theme_search_empty_all_installed_hint">ပြန်ကြည့်ရန် “New to me” ကိုပိတ်ပါ။</string>
     <string name="online_theme_loading">Community themes တင်နေသည်…</string>
-    <string name="online_theme_loading_preview">Preview တင်နေသည်…</string>
     <string name="online_theme_empty">Community themes မရနိုင်သေးပါ။</string>
     <string name="online_theme_load_error">Community themes တင်မရပါ။ Connection စစ်ပြီး ထပ်ကြိုးစားပါ။</string>
     <string name="online_theme_retry">ထပ်ကြိုးစားပါ</string>

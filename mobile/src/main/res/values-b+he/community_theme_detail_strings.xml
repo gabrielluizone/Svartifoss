@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="community_theme_detail_title">פרטי ערכת נושא</string>
-    <string name="community_theme_detail_preview_screen">מסך תצוגה מקדימה</string>
     <string name="community_theme_detail_surface_player">נגן</string>
     <string name="community_theme_detail_surface_aod">תמיד פעיל</string>
     <string name="community_theme_detail_surface_volume">עוצמת קול</string>
@@ -14,7 +13,6 @@
     <string name="community_theme_detail_information">פרטי ערכת הנושא</string>
     <string name="community_theme_detail_byline">מאת %1$s</string>
     <string name="community_theme_detail_layout">פריסת בסיס</string>
-    <string name="community_theme_detail_revision">גרסה</string>
     <string name="community_theme_detail_minimum_version">גרסת Svartifoss מינימלית</string>
     <string name="community_theme_detail_published">פורסם</string>
     <string name="community_theme_detail_visual_settings">הגדרות חזותיות</string>
@@ -29,12 +27,9 @@
     <string name="community_theme_detail_remove_message">העותק השמור הזה וכל שינוי שביצעת בו יוסרו לצמיתות. אם הוא מוחל כעת, השעון יחזור לפריסת הבסיס המובנית שלו.</string>
     <string name="community_theme_detail_removed">ערכת הנושא הוסרה מערכות הנושא שלי</string>
     <string name="community_theme_detail_remove_error">לא ניתן להסיר את ערכת הנושא הזו</string>
-    <string name="community_theme_detail_like">לייק</string>
-    <string name="community_theme_detail_unlike">הסרת לייק</string>
     <string name="community_theme_detail_like_loading">בודק…</string>
     <string name="community_theme_detail_like_description">לייק ל-%1$s. %2$s</string>
     <string name="community_theme_detail_unlike_description">הסרת לייק מ-%1$s. %2$s</string>
-    <string name="community_theme_detail_like_sign_in_cancelled">הכניסה עם Google בוטלה. הלייק שלך לא נשמר.</string>
     <string name="community_theme_detail_like_error">לא ניתן לשמור את הלייק שלך. בדקו את החיבור ונסו שוב.</string>
     <string name="community_theme_detail_like_not_ready">הלייקים לערכת הנושא הזו עדיין לא מוכנים. רעננו את ערכות הנושא מהקהילה אחרי הפרסום הבא.</string>
     <string name="community_theme_detail_like_saved">הלייק שלך נשמר. המונים הציבוריים יתעדכנו בפרסום הבא של הקטלוג.</string>

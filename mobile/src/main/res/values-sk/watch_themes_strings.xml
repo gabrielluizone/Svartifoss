@@ -49,9 +49,7 @@
     <string name="online_theme_filter_author">Motívy od %1$s</string>
     <string name="online_theme_filter_author_selected">Zobrazujú sa motívy od %1$s</string>
     <string name="online_theme_row_description">%1$s od %2$s. Rozloženie %3$s.</string>
-    <string name="online_theme_apply">Pridať a použiť</string>
     <string name="online_theme_loading">Načítavajú sa komunitné motívy…</string>
-    <string name="online_theme_loading_preview">Načítava sa ukážka…</string>
     <string name="online_theme_empty">Zatiaľ nie sú k dispozícii žiadne komunitné motívy.</string>
     <string name="online_theme_load_error">Komunitné motívy sa nepodarilo načítať. Skontrolujte pripojenie a skúste to znova.</string>
     <string name="online_theme_retry">Skúsiť znova</string>
@@ -123,7 +121,6 @@
     <string name="online_theme_filter_liked">Páči sa mi</string>
     <string name="online_theme_filter_liked_selected">Zobrazujú sa obľúbené motívy</string>
     <string name="online_theme_filter_liked_loading">Načítavajú sa hodnotenia…</string>
-    <string name="online_theme_filter_liked_sign_in_cancelled">Prihlásenie cez Google bolo zrušené. Vaše obľúbené motívy neboli načítané.</string>
     <string name="online_theme_filter_liked_error">Vaše obľúbené motívy sa nepodarilo načítať. Skontrolujte pripojenie a skúste to znova.</string>
     <string name="online_theme_sort">Zoradiť komunitné motívy</string>
     <string name="online_theme_sort_selected">Zoradenie: %1$s</string>

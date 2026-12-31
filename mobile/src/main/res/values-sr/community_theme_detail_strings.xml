@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="community_theme_detail_title">Појединости теме</string>
-    <string name="community_theme_detail_preview_screen">Екран претпрегледа</string>
     <string name="community_theme_detail_surface_player">Репродуктор</string>
     <string name="community_theme_detail_surface_aod">Увек укључено</string>
     <string name="community_theme_detail_surface_volume">Гласноћа</string>
@@ -14,7 +13,6 @@
     <string name="community_theme_detail_information">Информације о теми</string>
     <string name="community_theme_detail_byline">Аутор: %1$s</string>
     <string name="community_theme_detail_layout">Основни распоред</string>
-    <string name="community_theme_detail_revision">Ревизија</string>
     <string name="community_theme_detail_minimum_version">Најнижа верзија Svartifoss</string>
     <string name="community_theme_detail_published">Објављено</string>
     <string name="community_theme_detail_visual_settings">Визуелне подешавања</string>
@@ -29,12 +27,9 @@
     <string name="community_theme_detail_remove_message">Ова сачувана копија и све ваше измене трајно ће се уклонити. Ако је тренутно примењена, сат ће се вратити на уграђени основни распоред.</string>
     <string name="community_theme_detail_removed">Тема је уклоњена из Мојих тема</string>
     <string name="community_theme_detail_remove_error">Није могуће уклонити ову тему</string>
-    <string name="community_theme_detail_like">Свиђа ми се</string>
-    <string name="community_theme_detail_unlike">Више ми се не свиђа</string>
     <string name="community_theme_detail_like_loading">Провјера…</string>
     <string name="community_theme_detail_like_description">Означи да вам се свиђа %1$s. %2$s</string>
     <string name="community_theme_detail_unlike_description">Уклони ознаку свиђања за %1$s. %2$s</string>
-    <string name="community_theme_detail_like_sign_in_cancelled">Пријава путем Googleа је отказана. Ознака свиђања није сачувана.</string>
     <string name="community_theme_detail_like_error">Није могуће сачувати ознаку свиђања. Проверите везу и покушајте поново.</string>
     <string name="community_theme_detail_like_not_ready">Ознаке свиђања за ову тему још нису спремне. Освежите Теме заједнице након следеће објаве.</string>
     <string name="community_theme_detail_like_saved">Ваша је ознака свиђања сачувана. Јавни се број ажурира при следећој објави каталога.</string>

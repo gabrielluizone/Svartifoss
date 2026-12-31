@@ -1364,7 +1364,6 @@
     <string name="setting_always_select_center_action">Πάντα επιλογή κεντρικής ενέργειας</string>
     <string name="setting_always_select_center_action_description">Όταν είναι ενεργοποιημένο, το πάτημα στη λίστα ενεργειών θα επιλέγει πάντα την κεντρική (τονισμένη) επιλογή, ανεξάρτητα από την επιλογή που πατήσατε.</string>
     <string name="change_icon">Αλλαγή εικονιδίου</string>
-    <string name="please_wait">Παρακαλώ περιμένετε</string>
 
     <string name="error_playlist_not_supported">Δεν υποστηρίζεται από αυτή την εφαρμογή πολυμέσων</string>
     <string name="error_search_no_results">Δεν βρέθηκαν αποτελέσματα</string>

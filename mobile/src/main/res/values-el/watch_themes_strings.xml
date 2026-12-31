@@ -48,9 +48,7 @@
     <string name="online_theme_filter_author">Θέματα από %1$s</string>
     <string name="online_theme_filter_author_selected">Εμφανίζονται τα θέματα από %1$s</string>
     <string name="online_theme_row_description">%1$s από %2$s. Διάταξη %3$s.</string>
-    <string name="online_theme_apply">Προσθήκη και εφαρμογή</string>
     <string name="online_theme_loading">Φόρτωση θεμάτων κοινότητας…</string>
-    <string name="online_theme_loading_preview">Φόρτωση προεπισκόπησης…</string>
     <string name="online_theme_empty">Δεν υπάρχουν ακόμη διαθέσιμα θέματα κοινότητας.</string>
     <string name="online_theme_load_error">Δεν ήταν δυνατή η φόρτωση θεμάτων κοινότητας. Ελέγξτε τη σύνδεσή σας και δοκιμάστε ξανά.</string>
     <string name="online_theme_retry">Δοκιμάστε ξανά</string>
@@ -122,7 +120,6 @@
     <string name="online_theme_filter_liked">Μου αρέσουν</string>
     <string name="online_theme_filter_liked_selected">Εμφάνιση θεμάτων που σας αρέσουν</string>
     <string name="online_theme_filter_liked_loading">Φόρτωση προτιμήσεων…</string>
-    <string name="online_theme_filter_liked_sign_in_cancelled">Η σύνδεση με Google ακυρώθηκε. Τα θέματα που σας αρέσουν δεν φορτώθηκαν.</string>
     <string name="online_theme_filter_liked_error">Δεν ήταν δυνατή η φόρτωση των θεμάτων που σας αρέσουν. Ελέγξτε τη σύνδεσή σας και δοκιμάστε ξανά.</string>
     <string name="online_theme_sort">Ταξινόμηση θεμάτων κοινότητας</string>
     <string name="online_theme_sort_selected">Ταξινόμηση: %1$s</string>

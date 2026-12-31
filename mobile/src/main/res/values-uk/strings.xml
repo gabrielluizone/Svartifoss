@@ -2121,7 +2121,6 @@
     <string name="setting_always_select_center_action">Завжди вибирати центральну дію</string>
     <string name="setting_always_select_center_action_description">Якщо ввімкнено, торкання списку дій завжди вибирає центральний (виділений) варіант, незалежно від того, якого варіанта ви торкнулися.</string>
     <string name="change_icon">Змінити піктограму</string>
-    <string name="please_wait">Зачекайте</string>
 
     <string name="error_playlist_not_supported">Не підтримується цією медіапрограмою</string>
     <string name="error_search_no_results">Нічого не знайдено</string>

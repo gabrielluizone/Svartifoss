@@ -2146,7 +2146,6 @@ Svartifoss — أعمدة بازلت سوداء
     <string name="setting_always_select_center_action">تحديد إجراء الوسط دائمًا</string>
     <string name="setting_always_select_center_action_description">عند التفعيل، يؤدي النقر على قائمة الإجراءات دائمًا إلى تحديد الخيار الأوسط (المميز)، بغض النظر عن الخيار الذي نقرت عليه.</string>
     <string name="change_icon">تغيير الأيقونة</string>
-    <string name="please_wait">يرجى الانتظار</string>
 
     <string name="error_playlist_not_supported">غير مدعوم في تطبيق الوسائط هذا</string>
     <string name="error_search_no_results">لم يتم العثور على نتائج</string>

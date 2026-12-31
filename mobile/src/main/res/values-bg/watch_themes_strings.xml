@@ -49,9 +49,7 @@
     <string name="online_theme_filter_author">Теми от %1$s</string>
     <string name="online_theme_filter_author_selected">Показват се темите от %1$s</string>
     <string name="online_theme_row_description">%1$s от %2$s. Оформление %3$s.</string>
-    <string name="online_theme_apply">Добавяне и прилагане</string>
     <string name="online_theme_loading">Зареждат се темите на общността…</string>
-    <string name="online_theme_loading_preview">Зарежда се визуализация…</string>
     <string name="online_theme_empty">Все още няма налични теми на общността.</string>
     <string name="online_theme_load_error">Темите на общността не можаха да се заредят. Проверете връзката си и опитайте отново.</string>
     <string name="online_theme_retry">Опитайте отново</string>
@@ -123,7 +121,6 @@
     <string name="online_theme_filter_liked">Харесани</string>
     <string name="online_theme_filter_liked_selected">Показване на харесаните теми</string>
     <string name="online_theme_filter_liked_loading">Зареждане на харесванията…</string>
-    <string name="online_theme_filter_liked_sign_in_cancelled">Входът с Google беше отменен. Харесаните ви теми не бяха заредени.</string>
     <string name="online_theme_filter_liked_error">Харесаните ви теми не можаха да бъдат заредени. Проверете връзката си и опитайте отново.</string>
     <string name="online_theme_sort">Сортиране на темите на общността</string>
     <string name="online_theme_sort_selected">Сортиране: %1$s</string>

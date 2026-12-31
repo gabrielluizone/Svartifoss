@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="community_theme_detail_title">Temadetaljer</string>
-    <string name="community_theme_detail_preview_screen">Förhandsvisningsskärm</string>
     <string name="community_theme_detail_surface_player">Spelare</string>
     <string name="community_theme_detail_surface_aod">Alltid på</string>
     <string name="community_theme_detail_surface_volume">Volym</string>
@@ -14,7 +13,6 @@
     <string name="community_theme_detail_information">Temainformation</string>
     <string name="community_theme_detail_byline">Av %1$s</string>
     <string name="community_theme_detail_layout">Grundlayout</string>
-    <string name="community_theme_detail_revision">Revision</string>
     <string name="community_theme_detail_minimum_version">Lägsta Svartifoss-version</string>
     <string name="community_theme_detail_published">Publicerad</string>
     <string name="community_theme_detail_visual_settings">Visuella inställningar</string>
@@ -29,12 +27,9 @@
     <string name="community_theme_detail_remove_message">Den sparade kopian och alla ändringar du gjort i den tas bort permanent. Om den används just nu återgår klockan till sin inbyggda grundlayout.</string>
     <string name="community_theme_detail_removed">Temat togs bort från Mina teman</string>
     <string name="community_theme_detail_remove_error">Det gick inte att ta bort temat</string>
-    <string name="community_theme_detail_like">Gilla</string>
-    <string name="community_theme_detail_unlike">Sluta gilla</string>
     <string name="community_theme_detail_like_loading">Kontrollerar…</string>
     <string name="community_theme_detail_like_description">Gilla %1$s. %2$s</string>
     <string name="community_theme_detail_unlike_description">Sluta gilla %1$s. %2$s</string>
-    <string name="community_theme_detail_like_sign_in_cancelled">Google-inloggningen avbröts. Din gilla-markering sparades inte.</string>
     <string name="community_theme_detail_like_error">Det gick inte att spara din gilla-markering. Kontrollera anslutningen och försök igen.</string>
     <string name="community_theme_detail_like_not_ready">Gilla-markeringar för det här temat är inte klara än. Uppdatera Community-teman efter nästa publicering.</string>
     <string name="community_theme_detail_like_saved">Din gilla-markering sparades. Offentliga antal uppdateras vid nästa katalogpublicering.</string>

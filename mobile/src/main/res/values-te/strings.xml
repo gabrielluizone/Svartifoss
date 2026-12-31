@@ -2155,7 +2155,6 @@
     <string name="setting_always_select_center_action">ఎల్లప్పుడూ మధ్య చర్యను ఎంచుకోండి</string>
     <string name="setting_always_select_center_action_description">ఎనేబుల్ చేసినప్పుడు action list‌లో ఎక్కడ ట్యాప్ చేసినా, మీరు ట్యాప్ చేసిన ఎంపికతో సంబంధం లేకుండా మధ్య (హైలైట్ చేసిన) ఎంపికే ఎంచుకోబడుతుంది.</string>
     <string name="change_icon">ఐకాన్ మార్చండి</string>
-    <string name="please_wait">దయచేసి వేచి ఉండండి</string>
     <string name="error_playlist_not_supported">ఈ మీడియా యాప్ మద్దతు ఇవ్వదు</string>
     <string name="error_search_no_results">ఫలితాలు కనబడలేదు</string>
     <string name="seconds_to_skip">ముందుకు దాటాల్సిన సెకన్లు:</string>

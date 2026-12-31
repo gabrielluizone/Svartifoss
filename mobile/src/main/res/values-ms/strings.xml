@@ -2118,7 +2118,6 @@
     <string name="setting_always_select_center_action">Sentiasa pilih tindakan tengah</string>
     <string name="setting_always_select_center_action_description">Apabila didayakan, mengetik senarai tindakan akan sentiasa memilih pilihan tengah (diserlahkan), tanpa mengira pilihan yang anda ketik.</string>
     <string name="change_icon">Tukar ikon</string>
-    <string name="please_wait">Sila tunggu</string>
 
     <string name="error_playlist_not_supported">Tidak disokong oleh aplikasi media ini</string>
     <string name="error_search_no_results">Tiada hasil ditemui</string>

@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="community_theme_detail_title">Detalhes do tema</string>
-    <string name="community_theme_detail_preview_screen">Tela de prévia</string>
     <string name="community_theme_detail_surface_player">Player</string>
     <string name="community_theme_detail_surface_aod">Sempre ativa</string>
     <string name="community_theme_detail_surface_volume">Volume</string>
@@ -15,7 +14,6 @@
     <string name="community_theme_detail_information">Informações do tema</string>
     <string name="community_theme_detail_byline">Por %1$s</string>
     <string name="community_theme_detail_layout">Layout-base</string>
-    <string name="community_theme_detail_revision">Revisão</string>
     <string name="community_theme_detail_minimum_version">Versão mínima do Svartifoss</string>
     <string name="community_theme_detail_published">Publicado</string>
     <string name="community_theme_detail_visual_settings">Configurações visuais</string>
@@ -31,12 +29,9 @@
     <string name="community_theme_detail_remove_message">Esta cópia salva e todas as edições feitas nela serão removidas permanentemente. Se ela estiver aplicada, o relógio voltará ao layout-base predefinido.</string>
     <string name="community_theme_detail_removed">Tema removido de Meus temas</string>
     <string name="community_theme_detail_remove_error">Não foi possível remover este tema</string>
-    <string name="community_theme_detail_like">Curtir</string>
-    <string name="community_theme_detail_unlike">Descurtir</string>
     <string name="community_theme_detail_like_loading">Verificando…</string>
     <string name="community_theme_detail_like_description">Curtir %1$s. %2$s</string>
     <string name="community_theme_detail_unlike_description">Remover curtida de %1$s. %2$s</string>
-    <string name="community_theme_detail_like_sign_in_cancelled">O login do Google foi cancelado. Sua curtida não foi salva.</string>
     <string name="community_theme_detail_like_error">Não foi possível salvar sua curtida. Verifique a conexão e tente novamente.</string>
     <string name="community_theme_detail_like_not_ready">As curtidas deste tema ainda estão sendo preparadas. Atualize os temas da comunidade após a próxima publicação.</string>
     <string name="community_theme_detail_like_saved">Sua curtida foi salva. A contagem pública será atualizada na próxima publicação do catálogo.</string>

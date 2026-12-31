@@ -2155,7 +2155,6 @@
     <string name="setting_always_select_center_action">အလယ် action ကိုအမြဲရွေးပါ</string>
     <string name="setting_always_select_center_action_description">ဖွင့်ထားပါက action list ပေါ် ဘယ်နေရာကိုနှိပ်နှိပ်၊ နှိပ်ထားသည့် option မဟုတ်ဘဲ အလယ် (highlight) option ကို အမြဲရွေးမည်။</string>
     <string name="change_icon">Icon ပြောင်းပါ</string>
-    <string name="please_wait">ကျေးဇူးပြု၍ စောင့်ပါ</string>
     <string name="error_playlist_not_supported">ဤ media app မှ support မလုပ်ပါ</string>
     <string name="error_search_no_results">ရလဒ်မတွေ့ပါ</string>
     <string name="seconds_to_skip">ကျော်ရန် seconds:</string>

@@ -49,9 +49,7 @@
     <string name="online_theme_filter_author">Motywy autora %1$s</string>
     <string name="online_theme_filter_author_selected">Wyświetlane są motywy autora %1$s</string>
     <string name="online_theme_row_description">%1$s — autor: %2$s. Układ %3$s.</string>
-    <string name="online_theme_apply">Dodaj i zastosuj</string>
     <string name="online_theme_loading">Wczytywanie motywów społeczności…</string>
-    <string name="online_theme_loading_preview">Wczytywanie podglądu…</string>
     <string name="online_theme_empty">Nie ma jeszcze dostępnych motywów społeczności.</string>
     <string name="online_theme_load_error">Nie udało się wczytać motywów społeczności. Sprawdź połączenie i spróbuj ponownie.</string>
     <string name="online_theme_retry">Spróbuj ponownie</string>
@@ -123,7 +121,6 @@
     <string name="online_theme_filter_liked">Polubione</string>
     <string name="online_theme_filter_liked_selected">Wyświetlanie polubionych motywów</string>
     <string name="online_theme_filter_liked_loading">Wczytywanie polubień…</string>
-    <string name="online_theme_filter_liked_sign_in_cancelled">Logowanie przez Google zostało anulowane. Polubione motywy nie zostały wczytane.</string>
     <string name="online_theme_filter_liked_error">Nie udało się wczytać polubionych motywów. Sprawdź połączenie i spróbuj ponownie.</string>
     <string name="online_theme_sort">Sortuj Motywy społeczności</string>
     <string name="online_theme_sort_selected">Sortowanie: %1$s</string>

@@ -49,9 +49,7 @@
     <string name="online_theme_filter_author">%1$s-এর থিম</string>
     <string name="online_theme_filter_author_selected">%1$s-এর থিম দেখানো হচ্ছে</string>
     <string name="online_theme_row_description">%1$s, %2$s-এর তৈরি। %3$s লেআউট।</string>
-    <string name="online_theme_apply">যোগ করুন এবং প্রয়োগ করুন</string>
     <string name="online_theme_loading">কমিউনিটি থিম লোড হচ্ছে…</string>
-    <string name="online_theme_loading_preview">পূর্বদৃশ্য লোড হচ্ছে…</string>
     <string name="online_theme_empty">এখনও কোনো কমিউনিটি থিম উপলভ্য নেই।</string>
     <string name="online_theme_load_error">কমিউনিটি থিম লোড করা যায়নি। সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।</string>
     <string name="online_theme_retry">আবার চেষ্টা করুন</string>
@@ -123,7 +121,6 @@
     <string name="online_theme_filter_liked">লাইক করা</string>
     <string name="online_theme_filter_liked_selected">লাইক করা থিম দেখানো হচ্ছে</string>
     <string name="online_theme_filter_liked_loading">লাইক লোড করা হচ্ছে…</string>
-    <string name="online_theme_filter_liked_sign_in_cancelled">Google সাইন-ইন বাতিল করা হয়েছে। আপনার লাইক করা থিমগুলো লোড হয়নি।</string>
     <string name="online_theme_filter_liked_error">আপনার লাইক করা থিমগুলো লোড করা যায়নি। সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।</string>
     <string name="online_theme_sort">কমিউনিটি থিম সাজান</string>
     <string name="online_theme_sort_selected">সাজানো: %1$s</string>

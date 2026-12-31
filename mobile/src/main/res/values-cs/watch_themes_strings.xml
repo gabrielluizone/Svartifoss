@@ -49,9 +49,7 @@
     <string name="online_theme_filter_author">Motivy od %1$s</string>
     <string name="online_theme_filter_author_selected">Zobrazují se motivy od %1$s</string>
     <string name="online_theme_row_description">%1$s od %2$s. Rozvržení %3$s.</string>
-    <string name="online_theme_apply">Přidat a použít</string>
     <string name="online_theme_loading">Načítání komunitních motivů…</string>
-    <string name="online_theme_loading_preview">Načítání náhledu…</string>
     <string name="online_theme_empty">Zatím nejsou k dispozici žádné komunitní motivy.</string>
     <string name="online_theme_load_error">Komunitní motivy se nepodařilo načíst. Zkontrolujte připojení a zkuste to znovu.</string>
     <string name="online_theme_retry">Zkusit znovu</string>
@@ -123,7 +121,6 @@
     <string name="online_theme_filter_liked">To se mi líbí</string>
     <string name="online_theme_filter_liked_selected">Zobrazují se oblíbené motivy</string>
     <string name="online_theme_filter_liked_loading">Načítání hodnocení…</string>
-    <string name="online_theme_filter_liked_sign_in_cancelled">Přihlášení přes Google bylo zrušeno. Vaše oblíbené motivy nebyly načteny.</string>
     <string name="online_theme_filter_liked_error">Vaše oblíbené motivy se nepodařilo načíst. Zkontrolujte připojení a zkuste to znovu.</string>
     <string name="online_theme_sort">Seřadit komunitní motivy</string>
     <string name="online_theme_sort_selected">Řazení: %1$s</string>

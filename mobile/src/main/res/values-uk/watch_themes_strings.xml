@@ -49,9 +49,7 @@
     <string name="online_theme_filter_author">Теми від %1$s</string>
     <string name="online_theme_filter_author_selected">Показано теми від %1$s</string>
     <string name="online_theme_row_description">%1$s від %2$s. Макет %3$s.</string>
-    <string name="online_theme_apply">Додати й застосувати</string>
     <string name="online_theme_loading">Завантаження тем спільноти…</string>
-    <string name="online_theme_loading_preview">Завантаження попереднього перегляду…</string>
     <string name="online_theme_empty">Наразі немає доступних тем спільноти.</string>
     <string name="online_theme_load_error">Не вдалося завантажити теми спільноти. Перевірте підключення та повторіть спробу.</string>
     <string name="online_theme_retry">Спробувати ще раз</string>
@@ -123,7 +121,6 @@
     <string name="online_theme_filter_liked">Вподобані</string>
     <string name="online_theme_filter_liked_selected">Показано вподобані теми</string>
     <string name="online_theme_filter_liked_loading">Завантаження вподобайок…</string>
-    <string name="online_theme_filter_liked_sign_in_cancelled">Вхід через Google скасовано. Ваші вподобані теми не завантажено.</string>
     <string name="online_theme_filter_liked_error">Не вдалося завантажити вподобані теми. Перевірте з’єднання та повторіть спробу.</string>
     <string name="online_theme_sort">Сортувати теми спільноти</string>
     <string name="online_theme_sort_selected">Сортування: %1$s</string>

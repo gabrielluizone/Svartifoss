@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="community_theme_detail_title">थीमचे तपशील</string>
-    <string name="community_theme_detail_preview_screen">पूर्वदृश्य स्क्रीन</string>
     <string name="community_theme_detail_surface_player">प्लेअर</string>
     <string name="community_theme_detail_surface_aod">नेहमी चालू</string>
     <string name="community_theme_detail_surface_volume">आवाज</string>
@@ -14,7 +13,6 @@
     <string name="community_theme_detail_information">थीमची माहिती</string>
     <string name="community_theme_detail_byline">%1$s कडून</string>
     <string name="community_theme_detail_layout">मूलभूत लेआउट</string>
-    <string name="community_theme_detail_revision">आवृत्ती पुनरावलोकन</string>
     <string name="community_theme_detail_minimum_version">किमान Svartifoss आवृत्ती</string>
     <string name="community_theme_detail_published">प्रकाशित</string>
     <string name="community_theme_detail_visual_settings">दृश्य सेटिंग्ज</string>
@@ -29,12 +27,9 @@
     <string name="community_theme_detail_remove_message">ही जतन केलेली प्रत आणि तुम्ही केलेले सर्व बदल कायमचे काढले जातील. ती सध्या लागू असल्यास, तुमचे घड्याळ त्याच्या अंगभूत मूलभूत लेआउटवर परत जाईल.</string>
     <string name="community_theme_detail_removed">थीम माझ्या थीममधून काढली</string>
     <string name="community_theme_detail_remove_error">ही थीम काढता आली नाही</string>
-    <string name="community_theme_detail_like">आवडले</string>
-    <string name="community_theme_detail_unlike">आवड काढा</string>
     <string name="community_theme_detail_like_loading">तपासत आहे…</string>
     <string name="community_theme_detail_like_description">%1$s ला आवड दर्शवा. %2$s</string>
     <string name="community_theme_detail_unlike_description">%1$s वरील आवड काढा. %2$s</string>
-    <string name="community_theme_detail_like_sign_in_cancelled">Google साइन-इन रद्द करण्यात आले. तुमची आवड जतन झाली नाही.</string>
     <string name="community_theme_detail_like_error">तुमची आवड जतन करता आली नाही. तुमचे कनेक्शन तपासा आणि पुन्हा प्रयत्न करा.</string>
     <string name="community_theme_detail_like_not_ready">या थीमसाठी आवडी अद्याप तयार नाहीत. पुढील प्रकाशनानंतर Community themes रीफ्रेश करा.</string>
     <string name="community_theme_detail_like_saved">तुमची आवड जतन झाली. सार्वजनिक संख्या पुढील कॅटलॉग प्रकाशनासह अद्ययावत होईल.</string>

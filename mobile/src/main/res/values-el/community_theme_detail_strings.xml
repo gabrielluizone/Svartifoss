@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="community_theme_detail_title">Λεπτομέρειες θέματος</string>
-    <string name="community_theme_detail_preview_screen">Οθόνη προεπισκόπησης</string>
     <string name="community_theme_detail_surface_player">Αναπαραγωγή</string>
     <string name="community_theme_detail_surface_aod">Πάντα ενεργή οθόνη</string>
     <string name="community_theme_detail_surface_volume">Ένταση</string>
@@ -14,7 +13,6 @@
     <string name="community_theme_detail_information">Πληροφορίες θέματος</string>
     <string name="community_theme_detail_byline">Από %1$s</string>
     <string name="community_theme_detail_layout">Βασική διάταξη</string>
-    <string name="community_theme_detail_revision">Αναθεώρηση</string>
     <string name="community_theme_detail_minimum_version">Ελάχιστη έκδοση Svartifoss</string>
     <string name="community_theme_detail_published">Δημοσιεύτηκε</string>
     <string name="community_theme_detail_visual_settings">Οπτικές ρυθμίσεις</string>
@@ -29,12 +27,9 @@
     <string name="community_theme_detail_remove_message">Αυτό το αποθηκευμένο αντίγραφο και όλες οι αλλαγές που κάνατε σε αυτό θα καταργηθούν οριστικά. Αν εφαρμόζεται τώρα, το ρολόι σας θα επιστρέψει στην ενσωματωμένη βασική διάταξη.</string>
     <string name="community_theme_detail_removed">Το θέμα καταργήθηκε από τα Θέματά μου</string>
     <string name="community_theme_detail_remove_error">Δεν ήταν δυνατή η κατάργηση αυτού του θέματος</string>
-    <string name="community_theme_detail_like">Μου αρέσει</string>
-    <string name="community_theme_detail_unlike">Δεν μου αρέσει πλέον</string>
     <string name="community_theme_detail_like_loading">Έλεγχος…</string>
     <string name="community_theme_detail_like_description">Μου αρέσει το %1$s. %2$s</string>
     <string name="community_theme_detail_unlike_description">Αφαίρεση προτίμησης από το %1$s. %2$s</string>
-    <string name="community_theme_detail_like_sign_in_cancelled">Η σύνδεση με Google ακυρώθηκε. Η προτίμησή σας δεν αποθηκεύτηκε.</string>
     <string name="community_theme_detail_like_error">Δεν ήταν δυνατή η αποθήκευση της προτίμησής σας. Ελέγξτε τη σύνδεσή σας και δοκιμάστε ξανά.</string>
     <string name="community_theme_detail_like_not_ready">Οι προτιμήσεις για αυτό το θέμα δεν είναι ακόμη έτοιμες. Ανανεώστε τα θέματα κοινότητας μετά την επόμενη δημοσίευση.</string>
     <string name="community_theme_detail_like_saved">Η προτίμησή σας αποθηκεύτηκε. Οι δημόσιες μετρήσεις ενημερώνονται με την επόμενη δημοσίευση του καταλόγου.</string>

@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="community_theme_detail_title">Detail tema</string>
-    <string name="community_theme_detail_preview_screen">Layar pratinjau</string>
     <string name="community_theme_detail_surface_player">Pemutar</string>
     <string name="community_theme_detail_surface_aod">Selalu aktif</string>
     <string name="community_theme_detail_surface_volume">Volume</string>
@@ -14,7 +13,6 @@
     <string name="community_theme_detail_information">Informasi tema</string>
     <string name="community_theme_detail_byline">Oleh %1$s</string>
     <string name="community_theme_detail_layout">Tata letak dasar</string>
-    <string name="community_theme_detail_revision">Revisi</string>
     <string name="community_theme_detail_minimum_version">Versi minimum Svartifoss</string>
     <string name="community_theme_detail_published">Dipublikasikan</string>
     <string name="community_theme_detail_visual_settings">Pengaturan visual</string>
@@ -29,12 +27,9 @@
     <string name="community_theme_detail_remove_message">Salinan tersimpan ini dan setiap perubahan yang Anda buat akan dihapus permanen. Jika sedang diterapkan, jam tangan Anda akan kembali ke tata letak dasar bawaan.</string>
     <string name="community_theme_detail_removed">Tema dihapus dari Tema saya</string>
     <string name="community_theme_detail_remove_error">Tidak dapat menghapus tema ini</string>
-    <string name="community_theme_detail_like">Suka</string>
-    <string name="community_theme_detail_unlike">Batal suka</string>
     <string name="community_theme_detail_like_loading">Memeriksa…</string>
     <string name="community_theme_detail_like_description">Sukai %1$s. %2$s</string>
     <string name="community_theme_detail_unlike_description">Batalkan suka %1$s. %2$s</string>
-    <string name="community_theme_detail_like_sign_in_cancelled">Login Google dibatalkan. Tanda suka Anda tidak disimpan.</string>
     <string name="community_theme_detail_like_error">Tidak dapat menyimpan tanda suka Anda. Periksa koneksi dan coba lagi.</string>
     <string name="community_theme_detail_like_not_ready">Tanda suka untuk tema ini belum siap. Segarkan Tema komunitas setelah publikasi berikutnya.</string>
     <string name="community_theme_detail_like_saved">Tanda suka Anda telah disimpan. Jumlah publik diperbarui pada publikasi katalog berikutnya.</string>

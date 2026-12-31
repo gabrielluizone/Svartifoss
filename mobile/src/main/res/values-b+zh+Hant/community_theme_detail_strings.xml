@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="community_theme_detail_title">主題詳細資料</string>
-    <string name="community_theme_detail_preview_screen">預覽螢幕</string>
     <string name="community_theme_detail_surface_player">播放器</string>
     <string name="community_theme_detail_surface_aod">常亮</string>
     <string name="community_theme_detail_surface_volume">音量</string>
@@ -14,7 +13,6 @@
     <string name="community_theme_detail_information">主題資訊</string>
     <string name="community_theme_detail_byline">由 %1$s 製作</string>
     <string name="community_theme_detail_layout">基礎版面配置</string>
-    <string name="community_theme_detail_revision">修訂版</string>
     <string name="community_theme_detail_minimum_version">最低 Svartifoss 版本</string>
     <string name="community_theme_detail_published">已發布</string>
     <string name="community_theme_detail_visual_settings">視覺設定</string>
@@ -29,12 +27,9 @@
     <string name="community_theme_detail_remove_message">此已儲存副本以及你對它所做的任何編輯都將被永久刪除。如果它目前已套用，你的手錶將恢復到內建基礎版面配置。</string>
     <string name="community_theme_detail_removed">主題已從「我的主題」中移除</string>
     <string name="community_theme_detail_remove_error">無法移除此主題</string>
-    <string name="community_theme_detail_like">喜歡</string>
-    <string name="community_theme_detail_unlike">收回喜歡</string>
     <string name="community_theme_detail_like_loading">正在檢查…</string>
     <string name="community_theme_detail_like_description">喜歡 %1$s。%2$s</string>
     <string name="community_theme_detail_unlike_description">收回喜歡 %1$s。%2$s</string>
-    <string name="community_theme_detail_like_sign_in_cancelled">Google 登入已取消。你的喜歡未儲存。</string>
     <string name="community_theme_detail_like_error">無法儲存你的喜歡。請檢查網路連線後重試。</string>
     <string name="community_theme_detail_like_not_ready">此主題的喜歡功能尚未就緒。請在下一次發布後重新整理「社群主題」。</string>
     <string name="community_theme_detail_like_saved">你的喜歡已儲存。公開計數將在下一次目錄發布時更新。</string>

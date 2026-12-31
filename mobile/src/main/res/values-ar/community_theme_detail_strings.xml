@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="community_theme_detail_title">تفاصيل السمة</string>
-    <string name="community_theme_detail_preview_screen">شاشة المعاينة</string>
     <string name="community_theme_detail_surface_player">المشغّل</string>
     <string name="community_theme_detail_surface_aod">تشغيل دائم</string>
     <string name="community_theme_detail_surface_volume">مستوى الصوت</string>
@@ -14,7 +13,6 @@
     <string name="community_theme_detail_information">معلومات السمة</string>
     <string name="community_theme_detail_byline">بواسطة %1$s</string>
     <string name="community_theme_detail_layout">التخطيط الأساسي</string>
-    <string name="community_theme_detail_revision">المراجعة</string>
     <string name="community_theme_detail_minimum_version">الحد الأدنى لإصدار Svartifoss</string>
     <string name="community_theme_detail_published">منشورة</string>
     <string name="community_theme_detail_visual_settings">الإعدادات المرئية</string>
@@ -29,12 +27,9 @@
     <string name="community_theme_detail_remove_message">ستتم إزالة هذه النسخة المحفوظة وأي تعديلات أجريتها عليها نهائيًا. إذا كانت مطبّقة حاليًا، فستعود ساعتك إلى التخطيط الأساسي المضمّن.</string>
     <string name="community_theme_detail_removed">تمت إزالة السمة من سماتي</string>
     <string name="community_theme_detail_remove_error">تعذّرت إزالة هذه السمة</string>
-    <string name="community_theme_detail_like">إعجاب</string>
-    <string name="community_theme_detail_unlike">إلغاء الإعجاب</string>
     <string name="community_theme_detail_like_loading">جارٍ التحقق…</string>
     <string name="community_theme_detail_like_description">الإعجاب بـ %1$s. %2$s</string>
     <string name="community_theme_detail_unlike_description">إلغاء الإعجاب بـ %1$s. %2$s</string>
-    <string name="community_theme_detail_like_sign_in_cancelled">تم إلغاء تسجيل الدخول باستخدام Google. لم يتم حفظ إعجابك.</string>
     <string name="community_theme_detail_like_error">تعذّر حفظ إعجابك. تحقّق من اتصالك وحاول مرة أخرى.</string>
     <string name="community_theme_detail_like_not_ready">الإعجابات بهذه السمة ليست جاهزة بعد. حدّث سمات المجتمع بعد النشر التالي.</string>
     <string name="community_theme_detail_like_saved">تم حفظ إعجابك. يتم تحديث الأعداد العامة مع النشر التالي للكتالوج.</string>

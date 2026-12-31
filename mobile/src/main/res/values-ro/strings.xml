@@ -1365,7 +1365,6 @@
     <string name="setting_always_select_center_action">Selectează întotdeauna acțiunea centrală</string>
     <string name="setting_always_select_center_action_description">Când este activat, atingerea listei de acțiuni va selecta întotdeauna opțiunea centrală (evidențiată), indiferent de opțiunea pe care ați atins-o.</string>
     <string name="change_icon">Schimbă pictograma</string>
-    <string name="please_wait">Vă rugăm așteptați</string>
 
     <string name="error_playlist_not_supported">Neacceptat de această aplicație media</string>
     <string name="error_search_no_results">Niciun rezultat găsit</string>

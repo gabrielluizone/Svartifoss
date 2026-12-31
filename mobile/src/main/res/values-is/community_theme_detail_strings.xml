@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="community_theme_detail_title">Upplýsingar um þema</string>
-    <string name="community_theme_detail_preview_screen">Forskoðunarskjár</string>
     <string name="community_theme_detail_surface_player">Spilari</string>
     <string name="community_theme_detail_surface_aod">Alltaf kveikt</string>
     <string name="community_theme_detail_surface_volume">Hljóðstyrkur</string>
@@ -14,7 +13,6 @@
     <string name="community_theme_detail_information">Upplýsingar um þema</string>
     <string name="community_theme_detail_byline">Eftir %1$s</string>
     <string name="community_theme_detail_layout">Grunnútlit</string>
-    <string name="community_theme_detail_revision">Endurskoðun</string>
     <string name="community_theme_detail_minimum_version">Lágmarksútgáfa Svartifoss</string>
     <string name="community_theme_detail_published">Birt</string>
     <string name="community_theme_detail_visual_settings">Sjónrænar stillingar</string>
@@ -29,12 +27,9 @@
     <string name="community_theme_detail_remove_message">Þetta vistaða eintak og allar breytingar sem þú gerðir á því verða fjarlægðar varanlega. Ef það er nú í notkun fer úrið aftur í innbyggða grunnútlitið.</string>
     <string name="community_theme_detail_removed">Þema fjarlægt úr Mínum þemum</string>
     <string name="community_theme_detail_remove_error">Ekki tókst að fjarlægja þetta þema</string>
-    <string name="community_theme_detail_like">Líkar</string>
-    <string name="community_theme_detail_unlike">Fjarlægja líkar</string>
     <string name="community_theme_detail_like_loading">Athuga…</string>
     <string name="community_theme_detail_like_description">Líka við %1$s. %2$s</string>
     <string name="community_theme_detail_unlike_description">Fjarlægja líkar við %1$s. %2$s</string>
-    <string name="community_theme_detail_like_sign_in_cancelled">Google-innskráningu var hætt. Líkið þitt var ekki vistað.</string>
     <string name="community_theme_detail_like_error">Ekki tókst að vista líkið þitt. Athugaðu tenginguna og reyndu aftur.</string>
     <string name="community_theme_detail_like_not_ready">Lík við þetta þema eru ekki tilbúin enn. Endurnýjaðu Samfélagsþemu eftir næstu útgáfu.</string>
     <string name="community_theme_detail_like_saved">Líkið þitt var vistað. Opinberar tölur uppfærast við næstu útgáfu vörulistans.</string>

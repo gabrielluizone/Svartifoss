@@ -49,9 +49,7 @@
     <string name="online_theme_filter_author">Temaer af %1$s</string>
     <string name="online_theme_filter_author_selected">Viser temaer af %1$s</string>
     <string name="online_theme_row_description">%1$s af %2$s. Layoutet %3$s.</string>
-    <string name="online_theme_apply">Tilføj og anvend</string>
     <string name="online_theme_loading">Indlæser fællesskabstemaer…</string>
-    <string name="online_theme_loading_preview">Indlæser eksempel…</string>
     <string name="online_theme_empty">Der er endnu ingen fællesskabstemaer tilgængelige.</string>
     <string name="online_theme_load_error">Fællesskabstemaer kunne ikke indlæses. Kontrollér forbindelsen, og prøv igen.</string>
     <string name="online_theme_retry">Prøv igen</string>
@@ -123,7 +121,6 @@
     <string name="online_theme_filter_liked">Synes godt om</string>
     <string name="online_theme_filter_liked_selected">Viser likede temaer</string>
     <string name="online_theme_filter_liked_loading">Indlæser Synes godt om-markeringer…</string>
-    <string name="online_theme_filter_liked_sign_in_cancelled">Google-login blev annulleret. Dine likede temaer blev ikke indlæst.</string>
     <string name="online_theme_filter_liked_error">Kunne ikke indlæse dine likede temaer. Kontrollér forbindelsen, og prøv igen.</string>
     <string name="online_theme_sort">Sortér Community-temaer</string>
     <string name="online_theme_sort_selected">Sortering: %1$s</string>

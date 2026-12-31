@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="community_theme_detail_title">جزئیات تم</string>
-    <string name="community_theme_detail_preview_screen">صفحهٔ پیش‌نمایش</string>
     <string name="community_theme_detail_surface_player">پخش‌کننده</string>
     <string name="community_theme_detail_surface_aod">همیشه روشن</string>
     <string name="community_theme_detail_surface_volume">صدا</string>
@@ -14,7 +13,6 @@
     <string name="community_theme_detail_information">اطلاعات تم</string>
     <string name="community_theme_detail_byline">توسط %1$s</string>
     <string name="community_theme_detail_layout">چیدمان پایه</string>
-    <string name="community_theme_detail_revision">بازبینی</string>
     <string name="community_theme_detail_minimum_version">حداقل نسخهٔ Svartifoss</string>
     <string name="community_theme_detail_published">منتشرشده</string>
     <string name="community_theme_detail_visual_settings">تنظیمات بصری</string>
@@ -29,12 +27,9 @@
     <string name="community_theme_detail_remove_message">این نسخهٔ ذخیره‌شده و هر ویرایشی که روی آن انجام داده‌اید برای همیشه حذف می‌شود. اگر اکنون اعمال شده باشد، ساعت شما به چیدمان پایهٔ داخلی خود برمی‌گردد.</string>
     <string name="community_theme_detail_removed">تم از تم‌های من حذف شد</string>
     <string name="community_theme_detail_remove_error">این تم حذف نشد</string>
-    <string name="community_theme_detail_like">پسندیدن</string>
-    <string name="community_theme_detail_unlike">برداشتن پسند</string>
     <string name="community_theme_detail_like_loading">در حال بررسی…</string>
     <string name="community_theme_detail_like_description">پسندیدن %1$s. %2$s</string>
     <string name="community_theme_detail_unlike_description">برداشتن پسند از %1$s. %2$s</string>
-    <string name="community_theme_detail_like_sign_in_cancelled">ورود با Google لغو شد. پسند شما ذخیره نشد.</string>
     <string name="community_theme_detail_like_error">پسند شما ذخیره نشد. اتصال خود را بررسی کنید و دوباره تلاش کنید.</string>
     <string name="community_theme_detail_like_not_ready">پسندهای این تم هنوز آماده نیستند. پس از انتشار بعدی، تم‌های انجمن را تازه‌سازی کنید.</string>
     <string name="community_theme_detail_like_saved">پسند شما ذخیره شد. شمارنده‌های عمومی با انتشار بعدی فهرست به‌روزرسانی می‌شوند.</string>

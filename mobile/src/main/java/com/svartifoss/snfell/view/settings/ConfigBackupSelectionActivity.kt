@@ -8,6 +8,7 @@ import android.widget.ImageButton
 import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.lifecycle.lifecycleScope
 import androidx.preference.PreferenceManager
 import com.google.android.material.button.MaterialButton
 import com.google.android.material.card.MaterialCardView
@@ -18,6 +19,10 @@ import com.svartifoss.snfell.view.SvtfsAccent
 import com.svartifoss.snfell.view.SvtfsActivity
 import com.svartifoss.snfell.view.Notice
 import java.io.IOException
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import timber.log.Timber
 
 /**
@@ -107,27 +112,30 @@ class ConfigBackupSelectionActivity : SvtfsActivity() {
     }
 
     private fun exportTo(uri: android.net.Uri) {
-        try {
-            val json = ConfigBackup.export(
-                    this,
-                    PreferenceManager.getDefaultSharedPreferences(this),
-                    selectedSections)
-            contentResolver.openOutputStream(uri)?.use { output ->
-                output.write(json.toString(2).toByteArray(Charsets.UTF_8))
-            } ?: throw IOException("Could not open output stream")
+        lifecycleScope.launch {
+            try {
+                // Reading every file, encoding the imported font and writing through a document
+                // provider that may be in the cloud: none of it belongs on the main thread.
+                withContext(Dispatchers.IO) {
+                    val json = ConfigBackup.export(
+                            this@ConfigBackupSelectionActivity,
+                            PreferenceManager.getDefaultSharedPreferences(this@ConfigBackupSelectionActivity),
+                            selectedSections)
+                    contentResolver.openOutputStream(uri)?.use { output ->
+                        output.write(json.toString(2).toByteArray(Charsets.UTF_8))
+                    } ?: throw IOException("Could not open output stream")
+                }
 
-            Notice.done(this, R.string.export_config_done)
-            setResult(RESULT_OK)
-            finish()
-        } catch (e: Exception) {
-            Timber.e(e, "Config export failed")
-            val reason = e.message
-            val message = if (reason.isNullOrBlank()) {
-                getString(R.string.export_config_failed)
-            } else {
-                getString(R.string.export_config_failed_detail, reason)
+                Notice.done(this@ConfigBackupSelectionActivity, R.string.export_config_done)
+                setResult(RESULT_OK)
+                finish()
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                // The exception's own text is English and technical, so it stays in the log.
+                Timber.e(e, "Config export failed")
+                Notice.error(this@ConfigBackupSelectionActivity, R.string.export_config_failed)
             }
-            Notice.error(this, message)
         }
     }
 

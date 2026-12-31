@@ -49,9 +49,7 @@
     <string name="online_theme_filter_author">%1$s のテーマ</string>
     <string name="online_theme_filter_author_selected">%1$s のテーマを表示中</string>
     <string name="online_theme_row_description">%1$s（%2$s 作）。%3$s レイアウト。</string>
-    <string name="online_theme_apply">追加して適用</string>
     <string name="online_theme_loading">コミュニティテーマを読み込んでいます…</string>
-    <string name="online_theme_loading_preview">プレビューを読み込んでいます…</string>
     <string name="online_theme_empty">利用可能なコミュニティテーマはまだありません。</string>
     <string name="online_theme_load_error">コミュニティテーマを読み込めませんでした。接続を確認して、もう一度お試しください。</string>
     <string name="online_theme_retry">再試行</string>
@@ -123,7 +121,6 @@
     <string name="online_theme_filter_liked">いいね済み</string>
     <string name="online_theme_filter_liked_selected">いいねしたテーマを表示しています</string>
     <string name="online_theme_filter_liked_loading">いいねを読み込んでいます…</string>
-    <string name="online_theme_filter_liked_sign_in_cancelled">Google ログインがキャンセルされました。いいねしたテーマは読み込まれませんでした。</string>
     <string name="online_theme_filter_liked_error">いいねしたテーマを読み込めませんでした。接続を確認して、もう一度お試しください。</string>
     <string name="online_theme_sort">コミュニティテーマを並べ替え</string>
     <string name="online_theme_sort_selected">並べ替え: %1$s</string>
