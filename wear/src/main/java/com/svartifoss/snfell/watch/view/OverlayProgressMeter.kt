@@ -43,7 +43,12 @@ class OverlayProgressMeter @JvmOverloads constructor(
         TWIN("twin"),
 
         /** The timeline's place, drawn as a travelling wave - see [playing]. */
-        WAVE("wave_timeline")
+        WAVE("wave_timeline");
+
+        companion object {
+            /** What the player's panel and the progress screen both draw for [layout]. */
+            fun of(layout: String): Mode = entries.firstOrNull { it.layout == layout } ?: TIMELINE
+        }
     }
 
     /** A layout's own meter, which takes the place of every drawing but the wave. */

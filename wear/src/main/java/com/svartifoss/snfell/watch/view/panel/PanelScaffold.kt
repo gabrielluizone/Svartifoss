@@ -4,11 +4,15 @@ import android.graphics.Bitmap
 import android.graphics.Typeface
 import android.view.View
 import android.widget.TextView
+import androidx.compose.foundation.LocalIndication
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.indication
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.runtime.Composable
@@ -20,15 +24,19 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
+import androidx.wear.compose.material3.Icon
 import androidx.wear.compose.material3.SwipeToDismissBox
 import com.svartifoss.snfell.R
-import com.svartifoss.snfell.common.RoundScreenText
+import com.svartifoss.snfell.common.PanelPlace
+import com.svartifoss.snfell.common.panel.PanelColors
+import com.svartifoss.snfell.common.panel.PanelSkin
 
 /**
  * The shell every dedicated panel screen (volume, progress) is built in: the player's own backdrop
@@ -74,11 +82,14 @@ fun PanelScaffold(
                 contentAlignment = Alignment.Center
         ) {
             if (showBackdrop) {
-                AndroidView(
-                        modifier = Modifier.fillMaxSize(),
-                        factory = { PanelBackdropView(it) },
-                        update = { it.render(appearance, backdrop, albumArt) })
-                content()
+                // A layer that paints again only when the ground changes: these screens recompose
+                // on every step of the volume and every half second of the track, and each of those
+                // used to start the blur over.
+                val scope = this
+                MeasuredBackdrop(
+                        ScreenBackdrop(appearance.backdrop, appearance.triad, backdrop, albumArt)) {
+                    scope.content()
+                }
             }
         }
     }
@@ -102,13 +113,11 @@ fun PanelReadoutText(
         screenFace: String,
         typeface: Typeface?,
         modifier: Modifier = Modifier,
-        /** True while the volume arc is painted in the LIGHT style - see
-         *  [PanelReadout.applyLightArcContrast]. */
-        lightArcBehind: Boolean = false,
         /** Runs on the readout once it is styled - the volume screen puts the phone's audio state
          *  in it this way (see [PanelReadout.applyAudioBlock]). */
         afterStyle: (TextView) -> Unit = {}
 ) {
+    val ground = LocalGround.current
     AndroidView(
             modifier = modifier,
             factory = {
@@ -124,7 +133,7 @@ fun PanelReadoutText(
                 PanelReadout.apply(
                         view, style, content, accentColor, secondaryColor, themeAccentColor,
                         screenFace, view.resources.displayMetrics.density, typeface)
-                PanelReadout.applyLightArcContrast(view, style, lightArcBehind)
+                PanelReadout.applyGround(view, ground)
                 afterStyle(view)
             })
 }
@@ -153,14 +162,54 @@ fun PanelCenterPlayPauseTarget(
 private val PANEL_CENTER_TAP_SIZE = 64.dp
 
 /**
- * Side inset that keeps a row of controls spanning [top]..[bottom] (fractions of screen height,
- * measured from the top) inside a round display.
+ * One control of a panel screen, standing at [place].
  *
- * Both screens shipped with rows laid out as `fillMaxWidth()` plus a hand-picked horizontal
- * padding, which is only ever right at the vertical centre: the five-button transport row sat low
- * enough that the chord had narrowed well past it and the outer buttons were clipped by the bezel.
- * [RoundScreenText] already owns this geometry for text blocks; a control row has exactly the same
- * problem.
+ * A bare glyph, as the panels that open over the player draw theirs: these screens put filled discs
+ * in its place, which were the first thing to tell a screen from the panel it is meant to be. A
+ * [skin] with buttons of its own keeps them.
  */
-fun roundSideInsetFraction(top: Float, bottom: Float): Float =
-        RoundScreenText.sideInsetFor(top, bottom)
+@Composable
+internal fun BoxScope.PanelControl(
+        icon: Int,
+        description: String,
+        place: PanelPlace,
+        /** The side of the glyph when it stands alone. */
+        glyph: Dp,
+        /** The side of the button a skin draws. */
+        size: Dp,
+        /** The side of what a finger may hit, which is more than either draws. */
+        target: Dp,
+        colors: PanelColors,
+        skin: PanelSkin?,
+        ink: Int = android.graphics.Color.WHITE,
+        onClick: () -> Unit
+) {
+    val presses = remember { MutableInteractionSource() }
+    val tint = if (skin == null) onGround(Color(ink)) else Color(skin.buttonInk(colors))
+    Box(
+            modifier = Modifier
+                    .align(Alignment.Center)
+                    .offset(place.x.dp, place.y.dp)
+                    .size(target)
+                    .clickable(interactionSource = presses, indication = null, onClick = onClick),
+            contentAlignment = Alignment.Center
+    ) {
+        val drawn = if (skin == null) {
+            Modifier.size(target)
+        } else {
+            Modifier.size(size).skinButton(skin, colors)
+        }
+        Box(
+                modifier = drawn
+                        .clip(CircleShape)
+                        .indication(presses, LocalIndication.current),
+                contentAlignment = Alignment.Center
+        ) {
+            Icon(
+                    painter = painterResource(icon),
+                    contentDescription = description,
+                    tint = tint,
+                    modifier = Modifier.size(if (skin == null) glyph else size * .55f))
+        }
+    }
+}

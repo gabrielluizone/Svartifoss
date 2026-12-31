@@ -12,13 +12,11 @@ import android.view.View
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.runtime.CompositionLocalProvider
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.livedata.observeAsState
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.graphics.Color
 import androidx.preference.PreferenceManager
 import androidx.wear.activity.ConfirmationActivity
 import androidx.wear.compose.material3.SwipeToDismissBox
@@ -27,7 +25,6 @@ import com.matejdro.wearutils.miscutils.VibratorCompat
 import com.matejdro.wearutils.preferences.definition.Preferences
 import com.svartifoss.snfell.R
 import com.svartifoss.snfell.common.MiscPreferences
-import com.svartifoss.snfell.common.ThemeAppearance
 import com.svartifoss.snfell.proto.ShortcutPlayMode
 import com.svartifoss.snfell.watch.communication.CustomListItemWithIcon
 import com.svartifoss.snfell.watch.communication.PhoneConnection
@@ -37,13 +34,10 @@ import com.svartifoss.snfell.watch.communication.WatchMusicService
 import com.svartifoss.snfell.watch.input.PinchGestures
 import com.svartifoss.snfell.watch.config.ButtonAction
 import com.svartifoss.snfell.watch.theme.LocalWatchUiFontFamily
-import com.svartifoss.snfell.watch.theme.WatchTheme
 import com.svartifoss.snfell.watch.theme.watchUiFontFamily
 import com.svartifoss.snfell.watch.util.WatchLanguage
 import com.svartifoss.snfell.watch.util.giveWayInAmbient
-import com.svartifoss.snfell.watch.view.panel.AlbumPaletteCache
-import com.svartifoss.snfell.watch.view.panel.PanelAppearanceResolver
-import com.svartifoss.snfell.watch.view.panel.PanelTriad
+import com.svartifoss.snfell.watch.view.panel.rememberWindowTheme
 import dagger.hilt.android.AndroidEntryPoint
 import java.lang.ref.WeakReference
 import javax.inject.Inject
@@ -113,37 +107,11 @@ class ShortcutDetailActivity : ComponentActivity() {
         findCloseButton()
 
         val prefs = PreferenceManager.getDefaultSharedPreferences(this)
-        val appearance = ThemeAppearance.resolve(prefs)
-        val accentSource = PanelAppearanceResolver.accentSource(prefs, appearance)
-        // With no cover to take a colour from, follow the player underneath.  In particular this
-        // must go through the same treatment/Normal-colour/Tone pipeline as the player: reading
-        // the raw palette here used the old sage fallback for a shortcut launched directly from a
-        // Tile, even when the current face was configured with a different accent.
-        val themeAccent = PanelAppearanceResolver.parseHexColorOrNull(
-                Preferences.getString(prefs, MiscPreferences.WEAR_PHONE_ACCENT_COLOR))
-                ?: getColor(R.color.theme_accent)
-        val needSeed = PanelAppearanceResolver.materialSeedNeeded(prefs, appearance)
-        val rawTriad = AlbumPaletteCache.get(phoneConnection.albumArt.value, accentSource, needSeed)
-                ?: PanelTriad(
-                        themeAccent,
-                        PanelAppearanceResolver.albumToneFallback(themeAccent, .42f),
-                        PanelAppearanceResolver.albumToneFallback(themeAccent, .68f))
-        val fallbackAccent = PanelAppearanceResolver.globalTriad(
-                prefs, appearance, rawTriad, themeAccent).primary
-
         setContent {
-            // The connection is established in onStart, after this Activity's onCreate.  Reading
-            // albumArt above seeds the first frame, but observing it here is what replaces the
-            // static phone accent with the now-playing cover's accent once that first state lands.
-            val playingArt by phoneConnection.albumArt.observeAsState()
-            var displayedFallbackAccent by remember { mutableStateOf(Color(fallbackAccent)) }
-            LaunchedEffect(playingArt, accentSource) {
-                PanelAppearanceResolver.albumTriad(
-                        playingArt, accentSource, themeAccent, needSeed) { triad ->
-                    displayedFallbackAccent = Color(PanelAppearanceResolver.globalTriad(
-                            prefs, appearance, triad, themeAccent).primary)
-                }
-            }
+            // With no cover to take a colour from, the page is the theme's, over the cover that is
+            // playing. Observed, not read once: the connection is made in onStart, after this.
+            val theme = rememberWindowTheme(
+                    prefs, phoneConnection.albumArt, phoneConnection.backdropArt)
             // The saved list fills in whatever the caller could not pass: the Tile knows a
             // shortcut's name but not its cover, and the cover can also land after the screen
             // opened (the phone fetches it in the background when the opt-in lookup is on).
@@ -181,8 +149,7 @@ class ShortcutDetailActivity : ComponentActivity() {
                     if (!isBackground) {
                         ShortcutDetailContent(
                                 detail = shown,
-                                accentSource = accentSource,
-                                fallbackAccent = displayedFallbackAccent,
+                                theme = theme,
                                 onPlay = { mode -> choose(shown.entryId, mode, execute) },
                                 onOpenOnPhone = { openOnPhone(shown.entryId) },
                                 tracks = tracks.state,

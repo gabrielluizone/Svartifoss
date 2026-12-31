@@ -14,7 +14,6 @@ import com.svartifoss.snfell.common.ThemeAppearance
 import com.svartifoss.snfell.watch.communication.CustomListWithBitmaps
 import com.svartifoss.snfell.watch.communication.LateCovers
 import com.svartifoss.snfell.watch.communication.PhoneConnection
-import com.svartifoss.snfell.watch.theme.WatchTheme
 import com.svartifoss.snfell.watch.view.panel.PanelAppearanceResolver
 import com.svartifoss.snfell.watch.view.panel.PanelArtwork
 import com.svartifoss.snfell.watch.view.panel.PanelTriad
@@ -24,9 +23,6 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
 import timber.log.Timber
 import javax.inject.Inject
-
-/** Fallback accent used until the album art produces one - the app-wide default accent. */
-const val DEFAULT_QUEUE_ACCENT: Int = WatchTheme.ACCENT_DEFAULT
 
 /** Now-playing track shown in the queue header. */
 data class NowPlaying(val title: String, val artist: String, val playing: Boolean)
@@ -48,8 +44,11 @@ class QueueViewModel @Inject constructor(
     /** Read once: preferences are phone-owned and this screen lives for a single visit. */
     private val appearanceContext = ThemeAppearance.resolve(prefs)
 
+    /** The colour of a queue whose cover gives none: the phone's accent, like the player's. */
+    private val themeAccent = PanelAppearanceResolver.staticAccent(context, prefs)
+
     private val panel = PanelArtwork(viewModelScope, phoneConnection, prefs, appearanceContext,
-            emptyPaletteFallback = DEFAULT_QUEUE_ACCENT)
+            themeAccent, emptyPaletteFallback = themeAccent)
     val artwork = panel.artwork
 
     /** Where a row far from the playing one reads its cover when it is drawn. */
@@ -138,7 +137,7 @@ class QueueViewModel @Inject constructor(
                 MiscPreferences.WEAR_QUEUE_COLOR_MODE,
                 MiscPreferences.WEAR_QUEUE_CUSTOM_COLOR,
                 raw,
-                DEFAULT_QUEUE_ACCENT)
+                themeAccent)
 
     /**
      * Whether the phone is holding queue entries it hasn't sent yet, so the list should offer to

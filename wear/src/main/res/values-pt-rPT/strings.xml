@@ -194,4 +194,9 @@
     <string name="progress_screen_skip_back">Recuar %1$d segundos</string>
     <string name="progress_screen_skip_forward">Avançar %1$d segundos</string>
     <string name="quick_lyric_plain">Esta letra não tem tempos. Toque para a ler.</string>
+
+    <string name="no_phone_app_description">Instala o Svartifoss no telemóvel para usar esta aplicação no relógio.</string>
+    <string name="no_phone_app_button">Abrir no telemóvel</string>
+    <string name="github_page_opened">Abriu no telemóvel</string>
+    <string name="github_page_opening_failed">Não foi possível abrir no telemóvel</string>
 </resources>

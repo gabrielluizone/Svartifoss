@@ -215,4 +215,9 @@
     <string name="quick_lyric_plain">Цей текст не має позначок часу. Торкніться, щоб прочитати.</string>
     <string name="playback_live">НАЖИВО</string>
     <string name="queue_add_shortcut">Додати цей трек до ярликів</string>
+
+    <string name="no_phone_app_description">Установи Svartifoss на телефон, щоб користуватися цим застосунком на годиннику.</string>
+    <string name="no_phone_app_button">Відкрити на телефоні</string>
+    <string name="github_page_opened">Відкрито на телефоні</string>
+    <string name="github_page_opening_failed">Не вдалося відкрити на телефоні</string>
 </resources>

@@ -215,4 +215,9 @@
     <string name="quick_lyric_plain">Den här låttexten saknar tider. Tryck för att läsa den.</string>
     <string name="playback_live">LIVE</string>
     <string name="queue_add_shortcut">Lägg till det här spåret i genvägar</string>
+
+    <string name="no_phone_app_description">Installera Svartifoss på telefonen för att använda den här appen på klockan.</string>
+    <string name="no_phone_app_button">Öppna på telefonen</string>
+    <string name="github_page_opened">Öppnad på telefonen</string>
+    <string name="github_page_opening_failed">Det gick inte att öppna på telefonen</string>
 </resources>

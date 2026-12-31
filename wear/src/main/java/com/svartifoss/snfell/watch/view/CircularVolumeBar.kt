@@ -17,6 +17,7 @@ import com.svartifoss.snfell.R
 import com.svartifoss.snfell.common.MeterShape
 import com.svartifoss.snfell.common.MeterTrack
 import com.svartifoss.snfell.common.VolumeFx
+import com.svartifoss.snfell.common.VolumePanelPlaces
 import com.svartifoss.snfell.common.panel.PanelColors
 import com.svartifoss.snfell.common.panel.PanelSkin
 import com.svartifoss.snfell.common.panel.SkinPen
@@ -87,6 +88,12 @@ enum class VolumeStyle {
     WAVE,
     /** A graduated scale - a mark every 5 percent, a longer one every 25 - with a bright pointer. */
     RULER;
+
+    /**
+     * The glyphs beside the panel. White on every style, the percentage's own colour: the light one
+     * turned both dark, over grounds that are never light, and they could not be seen.
+     */
+    val glyphInk: Int get() = if (this == TERMINAL) TERMINAL_GREEN else Color.WHITE
 
     companion object {
         fun fromPref(value: String?): VolumeStyle = when (value) {
@@ -169,6 +176,9 @@ enum class VolumeLayout {
     PILLAR,
     /** Seven hexagonal basalt columns of uneven height, lit from the quiet end. */
     BASALT;
+
+    /** The stored value, which [VolumePanelPlaces] knows a layout by. */
+    val token: String get() = name.lowercase()
 
     companion object {
         fun fromPref(value: String?): VolumeLayout = when (value) {
@@ -365,14 +375,13 @@ class CircularVolumeBar : android.view.View {
         circleBounds.bottom = circleBounds.top + circleSize
 
         val density = resources.displayMetrics.density
-        val haloSize = min(viewSize - 52f * density, 138f * density)
-                .coerceAtLeast(80f * density)
+        val haloSize = VolumePanelPlaces.haloRadius(viewSize / density) * 2f * density
         haloBounds.set(
                 measuredWidth / 2f - haloSize / 2f,
                 measuredHeight / 2f - haloSize / 2f,
                 measuredWidth / 2f + haloSize / 2f,
                 measuredHeight / 2f + haloSize / 2f)
-        val haloShift = 34f * density
+        val haloShift = VolumePanelPlaces.haloShift(viewSize / density) * density
         haloTopBounds.set(haloBounds).also { haloTopBounds.offset(0f, -haloShift) }
         haloBottomBounds.set(haloBounds).also { haloBottomBounds.offset(0f, haloShift) }
 

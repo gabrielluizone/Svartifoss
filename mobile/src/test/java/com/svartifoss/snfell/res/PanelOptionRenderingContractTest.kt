@@ -3,6 +3,7 @@ package com.svartifoss.snfell.res
 import java.io.File
 import java.util.Locale
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Assert.fail
 import org.junit.Test
 
@@ -102,7 +103,15 @@ class PanelOptionRenderingContractTest {
         val queueSkins = functionBody(source(
                 "common/src/main/java/com/svartifoss/snfell/common/QueueRowSkins.kt"), "resolve")
         val wearReadout = functionBody(panelReadout, "apply")
-        val wearSeekLayout = functionBody(wearMain, "applySeekPanelLayout")
+        // The meters are named by the values that ask for them, once for the panel over the player
+        // and the progress screen. The ring's own layouts are still told apart in the panel.
+        val seekMeters = source(
+                "wear/src/main/java/com/svartifoss/snfell/watch/view/OverlayProgressMeter.kt")
+                .substringAfter("enum class Mode").substringBefore("companion object")
+        val seekPanel = functionBody(wearMain, "applySeekPanelLayout")
+        assertTrue("the seek panel no longer asks for its meter by layout",
+                seekPanel.contains("OverlayProgressMeter.Mode.of("))
+        val wearSeekLayout = seekPanel + seekMeters
         val wearQuickStyle = functionBody(wearMain, "inactiveQuickButtonBackground")
         val wearQuickLayout = functionBody(wearMain, "applyQuickPanelLayout")
 

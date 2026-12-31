@@ -215,4 +215,9 @@
     <string name="quick_lyric_plain">Ten tekst nie ma znaczników czasu. Dotknij, aby go przeczytać.</string>
     <string name="playback_live">NA ŻYWO</string>
     <string name="queue_add_shortcut">Dodaj ten utwór do skrótów</string>
+
+    <string name="no_phone_app_description">Zainstaluj Svartifoss na telefonie, aby używać tej aplikacji na zegarku.</string>
+    <string name="no_phone_app_button">Otwórz na telefonie</string>
+    <string name="github_page_opened">Otwarto na telefonie</string>
+    <string name="github_page_opening_failed">Nie udało się otworzyć na telefonie</string>
 </resources>

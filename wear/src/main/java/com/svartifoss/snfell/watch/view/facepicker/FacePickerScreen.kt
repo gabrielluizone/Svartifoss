@@ -2,10 +2,8 @@ package com.svartifoss.snfell.watch.view.facepicker
 
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.foundation.layout.heightIn
-import androidx.compose.ui.graphics.compositeOver
 import com.svartifoss.snfell.watch.view.compose.CurvedListScaling
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -20,7 +18,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -30,9 +27,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.selected
@@ -50,9 +44,11 @@ import androidx.wear.compose.material3.SwipeToDismissBox
 import androidx.wear.compose.material3.Text
 import com.svartifoss.snfell.R
 import com.svartifoss.snfell.watch.theme.LocalWatchUiFontFamily
-import com.svartifoss.snfell.watch.theme.WatchTheme
 import com.svartifoss.snfell.watch.view.compose.CurvedClock
 import com.svartifoss.snfell.watch.view.compose.CurvedScrollIndicator
+import com.svartifoss.snfell.watch.view.panel.WindowSurface
+import com.svartifoss.snfell.watch.view.panel.WindowTheme
+import com.svartifoss.snfell.watch.view.panel.windowRow
 
 /**
  * On-watch face picker: change the now-playing face from the wrist instead of from the phone app.
@@ -76,8 +72,7 @@ fun FacePickerScreen(
         builtIn: List<WatchFaceOption>,
         custom: List<WatchFaceOption>,
         selectedFace: String,
-        /** Null while a real cover's palette is still being extracted. */
-        accentColor: Color?,
+        theme: WindowTheme,
         phoneConnected: Boolean,
         onSelect: (WatchFaceOption) -> Unit,
         onDismiss: () -> Unit
@@ -88,22 +83,8 @@ fun FacePickerScreen(
         if (!dismissed) { dismissed = true; onDismiss() }
     }) { isBackground ->
         if (!isBackground) {
-            Box(
-                    Modifier
-                            .fillMaxSize()
-                            .background(Color.Black)
-                            // A faint wash of the playing album's colour, once it is known. A
-                            // neutral opening is preferable to briefly washing the screen sage.
-                            .then(accentColor?.let { accent ->
-                                Modifier.background(
-                                        Brush.verticalGradient(
-                                                listOf(
-                                                        accent.copy(alpha = .22f),
-                                                        Color.Transparent,
-                                                        Color.Transparent)))
-                            } ?: Modifier)
-            ) {
-                FaceList(builtIn, custom, selectedFace, accentColor, phoneConnected, onSelect)
+            WindowSurface(theme) {
+                FaceList(builtIn, custom, selectedFace, theme, phoneConnected, onSelect)
             }
         }
     }
@@ -114,7 +95,7 @@ private fun FaceList(
         builtIn: List<WatchFaceOption>,
         custom: List<WatchFaceOption>,
         selectedFace: String,
-        accentColor: Color?,
+        theme: WindowTheme,
         phoneConnected: Boolean,
         onSelect: (WatchFaceOption) -> Unit
 ) {
@@ -144,13 +125,13 @@ private fun FaceList(
                 state = listState,
                 contentPadding = PaddingValues(
                         start = 8.dp, end = 8.dp, top = 32.dp, bottom = 30.dp),
-                verticalArrangement = Arrangement.spacedBy(6.dp),
+                verticalArrangement = Arrangement.spacedBy(theme.spacing),
                 // Same reason as the queue and menu screens: the no-rotary overload is a deprecated
                 // shim whose legacy touch path breaks scrolling.
                 scalingParams = CurvedListScaling,
                 rotaryScrollableBehavior = RotaryScrollableDefaults.behavior(scrollableState = listState)
         ) {
-            item { PickerHeader(phoneConnected) }
+            item { PickerHeader(phoneConnected, theme) }
 
             // The user's own themes come first, ahead of the built-in list. Someone who has made
             // themes is almost always switching between *those*, and behind seventeen built-in
@@ -159,18 +140,18 @@ private fun FaceList(
             // is the only place themes can be made.
             if (custom.isNotEmpty()) {
                 item {
-                    SectionLabel(stringResource(R.string.face_picker_section_custom), accentColor)
+                    SectionLabel(stringResource(R.string.face_picker_section_custom), theme)
                 }
                 items(custom) { option ->
-                    FaceRow(option, selectedFace, accentColor, onSelect)
+                    FaceRow(option, selectedFace, theme, onSelect)
                 }
             }
 
             item {
-                SectionLabel(stringResource(R.string.face_picker_section_builtin), accentColor)
+                SectionLabel(stringResource(R.string.face_picker_section_builtin), theme)
             }
             items(builtIn) { option ->
-                FaceRow(option, selectedFace, accentColor, onSelect)
+                FaceRow(option, selectedFace, theme, onSelect)
             }
         }
 
@@ -195,14 +176,14 @@ private fun androidx.wear.compose.foundation.lazy.ScalingLazyListScope.items(
 }
 
 @Composable
-private fun PickerHeader(phoneConnected: Boolean) {
+private fun PickerHeader(phoneConnected: Boolean, theme: WindowTheme) {
     Column(
             modifier = Modifier.fillMaxWidth().padding(bottom = 2.dp),
             horizontalAlignment = Alignment.CenterHorizontally
     ) {
         Text(
                 text = stringResource(R.string.face_picker_title),
-                color = Color.White,
+                color = theme.ink,
                 fontFamily = LocalWatchUiFontFamily.current,
                 fontWeight = FontWeight.Bold,
                 fontSize = 15.sp,
@@ -216,7 +197,7 @@ private fun PickerHeader(phoneConnected: Boolean) {
             Spacer(Modifier.height(3.dp))
             Text(
                     text = stringResource(R.string.face_picker_offline),
-                    color = Color.White.copy(alpha = .55f),
+                    color = theme.ink.copy(alpha = .55f),
                     fontFamily = LocalWatchUiFontFamily.current,
                     fontSize = 10.sp,
                     textAlign = TextAlign.Center
@@ -226,10 +207,10 @@ private fun PickerHeader(phoneConnected: Boolean) {
 }
 
 @Composable
-private fun SectionLabel(text: String, accentColor: Color?) {
+private fun SectionLabel(text: String, theme: WindowTheme) {
     Text(
             text = text,
-            color = (accentColor ?: Color.White).copy(alpha = .85f),
+            color = theme.accent,
             fontFamily = LocalWatchUiFontFamily.current,
             fontWeight = FontWeight.Bold,
             fontSize = 11.sp,
@@ -245,38 +226,23 @@ private fun SectionLabel(text: String, accentColor: Color?) {
 private fun FaceRow(
         option: WatchFaceOption,
         selectedFace: String,
-        accentColor: Color?,
+        theme: WindowTheme,
         onSelect: (WatchFaceOption) -> Unit
 ) {
     val selected = option.key == selectedFace
     val label = option.customName ?: stringResource(option.labelRes)
-    val shape = RoundedCornerShape(26.dp)
-    // The active face is the accent pill; the rest are the near-black idle surface the queue and
-    // menu use, so the picker looks like part of the app rather than a system dialog.
-    // Until the cover's colour is known the selected row still has to stand out, or the picker
-    // opens on a face nobody can tell is the one in use: a lighter neutral pill, with the dot.
-    val background = when {
-        selected && accentColor != null -> Color(WatchTheme.accentForSurface(accentColor.toArgb()))
-        selected -> Color.White.copy(alpha = .18f).compositeOver(Color(WatchTheme.SURFACE_DARK))
-        else -> Color(WatchTheme.SURFACE_DARK)
-    }
-    val onSurface = if (selected && accentColor != null) Color.Black else Color.White
+    // The queue's rows, with the face in use marked in the theme's own colour. It used to be a
+    // colour of this screen's, forced light and saturated: a mint that was nowhere else.
+    val skin = if (selected) theme.markedRow else theme.row
+    val onSurface = theme.inkOn(skin)
     Row(
             modifier = Modifier
                     .fillMaxWidth()
-                    .clip(shape)
-                    .background(background)
-                    .then(
-                            if (selected && accentColor != null) {
-                                Modifier.border(1.dp, accentColor.copy(alpha = .6f), shape)
-                            } else {
-                                Modifier
-                            }
-                    )
+                    .windowRow(theme, skin)
                     .clickable { onSelect(option) }
                     .semantics { this.selected = selected }
                     .heightIn(min = 46.dp)
-                    .padding(horizontal = 14.dp, vertical = 4.dp),
+                    .padding(horizontal = theme.textInset, vertical = 4.dp),
             verticalAlignment = Alignment.CenterVertically
     ) {
         Icon(
@@ -317,8 +283,7 @@ private fun FaceRow(
                     modifier = Modifier
                             .size(8.dp)
                             .clip(CircleShape)
-                            .background(if (accentColor != null) Color.Black.copy(alpha = .55f)
-                                    else Color.White.copy(alpha = .8f))
+                            .background(onSurface.copy(alpha = .7f))
             )
         }
     }

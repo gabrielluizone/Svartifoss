@@ -124,8 +124,9 @@ import com.svartifoss.snfell.watch.view.compose.SuperellipseShape
 import com.svartifoss.snfell.watch.view.compose.CurvedListScaling
 import com.svartifoss.snfell.watch.view.compose.moonShadow
 import com.svartifoss.snfell.watch.view.compose.trackMarquee
-import com.svartifoss.snfell.watch.view.panel.PanelBackdropLayer
+import com.svartifoss.snfell.watch.view.panel.MeasuredBackdrop
 import com.svartifoss.snfell.watch.view.panel.ScreenBackdrop
+import com.svartifoss.snfell.watch.view.panel.groundInk
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.collectLatest
@@ -569,7 +570,7 @@ internal fun queueRowMetrics(appearance: QueueRowAppearance, rowSize: QueueRowSi
  * and the phone's miniature round them with the same arithmetic - see [QueueRowOutline.Rounded.radii]
  * for why that cannot be left to each toolkit.
  */
-private data class QueueOutlineShape(val outline: QueueRowOutline) : Shape {
+internal data class QueueOutlineShape(val outline: QueueRowOutline) : Shape {
     override fun createOutline(size: Size, layoutDirection: LayoutDirection, density: Density): Outline =
             when (outline) {
                 is QueueRowOutline.Rounded -> {
@@ -596,7 +597,7 @@ private data class QueueOutlineShape(val outline: QueueRowOutline) : Shape {
 }
 
 /** A cover's cut ([CoverCorners]) as a Compose [Shape], each corner a fraction of the cover. */
-private data class CoverCornersShape(val corners: CoverCorners) : Shape {
+internal data class CoverCornersShape(val corners: CoverCorners) : Shape {
     override fun createOutline(size: Size, layoutDirection: LayoutDirection, density: Density): Outline {
         if (corners.superellipse) {
             return SuperellipseShape.createOutline(size, layoutDirection, density)
@@ -761,28 +762,29 @@ fun QueueScreen(
             // viewport. Clip the entire surface to the same circle as the round backdrop.
             Box(Modifier.fillMaxSize().then(screenClip).background(Color.Black)) {
                 // Under the rows and above the black ground, exactly where the panels put it.
-                screenBackdrop?.let { PanelBackdropLayer(it) }
-                QueueList(
-                        items,
-                        accentColor,
-                        secondaryAccentColor,
-                        tertiaryAccentColor,
-                        nowPlayingTitle,
-                        nowPlayingArtist,
-                        musicPlaying,
-                        queuePosition,
-                        onItemClick,
-                        onItemLongClick,
-                        style,
-                        appearance,
-                        effectiveRowSize,
-                        dimPlayed,
-                        canLoadMore,
-                        loadingMore,
-                        isHistoryFallback,
-                        onLoadMore,
-                        lateCovers
-                )
+                MeasuredBackdrop(screenBackdrop) {
+                    QueueList(
+                            items,
+                            accentColor,
+                            secondaryAccentColor,
+                            tertiaryAccentColor,
+                            nowPlayingTitle,
+                            nowPlayingArtist,
+                            musicPlaying,
+                            queuePosition,
+                            onItemClick,
+                            onItemLongClick,
+                            style,
+                            appearance,
+                            effectiveRowSize,
+                            dimPlayed,
+                            canLoadMore,
+                            loadingMore,
+                            isHistoryFallback,
+                            onLoadMore,
+                            lateCovers
+                    )
+                }
             }
         }
     }
@@ -996,7 +998,7 @@ private fun QueueHeader(
         if (!title.isNullOrBlank()) {
             Text(
                     text = title,
-                    color = Color.White,
+                    color = groundInk(),
                     style = LocalWatchTrackTextStyles.current.title,
                     fontSize = QueueRowLayout.HEADER_TITLE_SP.sp,
                     textAlign = TextAlign.Center,
@@ -1011,7 +1013,7 @@ private fun QueueHeader(
         if (!artist.isNullOrBlank()) {
             Text(
                     text = artist,
-                    color = Color.White.copy(alpha = QueueRowLayout.HEADER_ARTIST_ALPHA),
+                    color = groundInk().copy(alpha = QueueRowLayout.HEADER_ARTIST_ALPHA),
                     style = LocalWatchTrackTextStyles.current.artist,
                     fontSize = QueueRowLayout.HEADER_ARTIST_SP.sp,
                     textAlign = TextAlign.Center,
@@ -1241,6 +1243,36 @@ private fun QueueRow(
             EqualizerBars(color = onRow, moving = musicPlaying && WatchMotion.decoration)
         }
     }
+}
+
+/**
+ * A row's fill, stroke and marks in [skin], cut to [outline], with [cover] between the fill and the
+ * stroke: everything the queue paints under a row that is not one of its tracks. The other windows'
+ * rows are painted with it too, so a style looks the same wherever it is worn - see `WindowTheme`.
+ */
+@Composable
+internal fun Modifier.queueRowSurface(
+        skin: QueueRowSkin,
+        outline: QueueRowOutline,
+        cover: Modifier = Modifier
+): Modifier {
+    val background = remember(skin) { skin.fill.toBrush() }
+    val shape = remember(outline) { QueueOutlineShape(outline) }
+    val border = skin.border
+    val panel = skin.panel
+    val pen = rememberSkinPen(panel)
+    return this
+            .then(
+                    if (panel != null && pen != null) Modifier.panelRow(panel, pen)
+                    else Modifier.background(background, shape))
+            .then(cover)
+            .then(
+                    if (border != null) {
+                        Modifier.border(border.widthDp.dp, Color(border.color), shape)
+                    } else {
+                        Modifier
+                    })
+            .queueSkinMarks(skin, outline)
 }
 
 /** What a layout's queue row draws with, or null for every other style. */
@@ -1484,7 +1516,7 @@ private fun QueueHistoryCaption(accentColor: Color) {
         )
         Text(
                 text = stringResource(R.string.queue_history_fallback_reason),
-                color = Color.White.copy(alpha = 0.55f),
+                color = groundInk().copy(alpha = 0.55f),
                 fontFamily = LocalWatchUiFontFamily.current,
                 fontSize = 11.sp,
                 textAlign = TextAlign.Center,
@@ -1519,25 +1551,10 @@ private fun LoadMoreRow(
         val accent = accentColor.toArgb()
         QueueRowSkins.resolve(token, isPlaying = false, accent, accent, accent)
     }
-    val background = remember(skin) { skin.fill.toBrush() }
-    val shape = remember(appearance.outline) { QueueOutlineShape(appearance.outline) }
-    val border = skin.border
-    val panel = skin.panel
-    val pen = rememberSkinPen(panel)
     Box(
             modifier = Modifier
                     .fillMaxWidth()
-                    .then(
-                            if (panel != null && pen != null) Modifier.panelRow(panel, pen)
-                            else Modifier.background(background, shape))
-                    .then(
-                            if (border != null) {
-                                Modifier.border(border.widthDp.dp, Color(border.color), shape)
-                            } else {
-                                Modifier
-                            }
-                    )
-                    .queueSkinMarks(skin, appearance.outline)
+                    .queueRowSurface(skin, appearance.outline)
                     // Taps are swallowed while a request is already in flight, so an impatient
                     // double tap cannot queue up two pages.
                     .clickable(enabled = !loading) { onClick() }
@@ -1577,13 +1594,13 @@ private fun QueueEmptyMessage() {
         Icon(
                 painter = painterResource(R.drawable.ic_queue_music),
                 contentDescription = null,
-                tint = Color.White.copy(alpha = 0.4f),
+                tint = groundInk().copy(alpha = 0.4f),
                 modifier = Modifier.size(26.dp)
         )
         Spacer(Modifier.height(8.dp))
         Text(
                 text = stringResource(R.string.queue_empty),
-                color = Color.White.copy(alpha = 0.65f),
+                color = groundInk().copy(alpha = 0.65f),
                 fontFamily = LocalWatchUiFontFamily.current,
                 fontSize = 13.sp,
                 textAlign = TextAlign.Center

@@ -49,14 +49,14 @@ import androidx.wear.compose.foundation.rotary.RotaryScrollableDefaults
 import androidx.wear.compose.material3.SwipeToDismissBox
 import androidx.wear.compose.material3.Text
 import com.svartifoss.snfell.R
-import com.svartifoss.snfell.common.PaletteTransforms
-import com.svartifoss.snfell.common.color.Legibility
 import com.svartifoss.snfell.watch.input.PinchCalibrationTimeline.Kind
 import com.svartifoss.snfell.watch.theme.GoogleSansFamily
-import com.svartifoss.snfell.watch.theme.WatchTheme
 import com.svartifoss.snfell.watch.view.compose.CurvedScrollIndicator
 import com.svartifoss.snfell.watch.view.compose.FitText
 import com.svartifoss.snfell.watch.view.compose.LoadingBars
+import com.svartifoss.snfell.watch.view.panel.WindowSurface
+import com.svartifoss.snfell.watch.view.panel.WindowTheme
+import com.svartifoss.snfell.watch.view.panel.windowRow
 
 /** What the calibration screen is doing; each has its own layout. */
 internal enum class CalibrationMode { IDLE, CAPTURING, TESTING, BUSY }
@@ -92,29 +92,6 @@ internal data class CalibrationUiState(
         /** No sample has arrived for a while - said on the graph instead of drawing a flat line. */
         val signalLost: Boolean
 )
-
-/**
- * The player's colours, so this screen reads as part of the same app rather than as a settings
- * page. Derived from the album triad the player itself extracted (see `AlbumPaletteCache`), with
- * the primary lifted for text on black the same way the player lifts its own labels.
- */
-internal data class CalibrationColors(
-        val accent: Color,
-        val secondary: Color,
-        val container: Color,
-        val onAccent: Color
-) {
-    companion object {
-        fun from(primary: Int, secondary: Int): CalibrationColors {
-            val accent = WatchTheme.accentForText(primary)
-            return CalibrationColors(
-                    accent = Color(accent),
-                    secondary = Color(WatchTheme.accentForText(secondary)),
-                    container = Color(PaletteTransforms.sameHueTone(primary, .16f)),
-                    onAccent = if (Legibility.prefersDarkInk(accent)) Color.Black else Color.White)
-        }
-    }
-}
 
 /**
  * The last few seconds of the motion signal, for the live graph.
@@ -162,7 +139,7 @@ internal class SignalTrace(val capacity: Int = 150) {
     private fun slot(index: Int) = (head - size + index + capacity) % capacity
 }
 
-private val TRACK = Color.White.copy(alpha = .12f)
+private const val TRACK_ALPHA = .12f
 private val ERROR = Color(0xFFFFB4A9)
 private val FONT = GoogleSansFamily
 
@@ -176,13 +153,14 @@ private val FONT = GoogleSansFamily
  * dot per attempt. Nothing is tappable while it runs, because a tap is exactly the kind of motion
  * the recording must not contain; a right swipe still leaves, as it does everywhere on Wear OS.
  *
+ * The ground, the colours and the buttons are the theme's, as in every other window ([WindowTheme]).
  * Always Google Sans rather than the configurable UI font: this is a diagnostic surface, and its
  * numbers and the graph legend have to stay legible whatever typeface the player wears.
  */
 @Composable
 internal fun PinchCalibrationScreen(
         state: CalibrationUiState,
-        colors: CalibrationColors,
+        theme: WindowTheme,
         trace: SignalTrace,
         onStart: () -> Unit,
         onTest: () -> Unit,
@@ -192,12 +170,12 @@ internal fun PinchCalibrationScreen(
     var dismissed by remember { mutableStateOf(false) }
     SwipeToDismissBox(onDismissed = { if (!dismissed) { dismissed = true; onClose() } }) { background ->
         if (background) return@SwipeToDismissBox
-        Box(Modifier.fillMaxSize().background(Color.Black)) {
+        WindowSurface(theme) {
             when (state.mode) {
-                CalibrationMode.CAPTURING -> CaptureView(state, colors, trace)
-                CalibrationMode.TESTING -> TestView(state, colors, trace)
+                CalibrationMode.CAPTURING -> CaptureView(state, theme, trace)
+                CalibrationMode.TESTING -> TestView(state, theme, trace)
                 CalibrationMode.IDLE, CalibrationMode.BUSY ->
-                    MenuView(state, colors, onStart, onTest, onSave, onClose)
+                    MenuView(state, theme, onStart, onTest, onSave, onClose)
             }
         }
     }
@@ -206,7 +184,7 @@ internal fun PinchCalibrationScreen(
 @Composable
 private fun MenuView(
         state: CalibrationUiState,
-        colors: CalibrationColors,
+        theme: WindowTheme,
         onStart: () -> Unit,
         onTest: () -> Unit,
         onSave: () -> Unit,
@@ -225,7 +203,7 @@ private fun MenuView(
             item {
                 Text(
                         text = stringResource(R.string.pinch_cal_title),
-                        color = colors.accent,
+                        color = theme.accent,
                         fontFamily = FONT,
                         fontWeight = FontWeight.Bold,
                         fontSize = 16.sp,
@@ -236,9 +214,9 @@ private fun MenuView(
                 Text(
                         text = state.message.text,
                         color = when (state.message.tone) {
-                            MessageTone.NEUTRAL -> Color.White.copy(alpha = .8f)
-                            MessageTone.SUCCESS -> colors.accent
-                            MessageTone.ERROR -> ERROR
+                            MessageTone.NEUTRAL -> theme.ink.copy(alpha = .8f)
+                            MessageTone.SUCCESS -> theme.accent
+                            MessageTone.ERROR -> theme.onGround(ERROR)
                         },
                         fontFamily = FONT,
                         fontSize = 13.sp,
@@ -250,7 +228,7 @@ private fun MenuView(
                 item {
                     Text(
                             text = detail,
-                            color = Color.White.copy(alpha = .6f),
+                            color = theme.ink.copy(alpha = .6f),
                             fontFamily = FONT,
                             fontSize = 11.sp,
                             lineHeight = 14.sp,
@@ -261,24 +239,24 @@ private fun MenuView(
             if (busy) {
                 item {
                     Box(Modifier.fillMaxWidth().height(40.dp), contentAlignment = Alignment.Center) {
-                        LoadingBars(colors.accent)
+                        LoadingBars(theme.accent)
                     }
                 }
             } else {
                 if (state.profileReady) {
-                    item { Pill(R.string.pinch_cal_save, PillStyle.PRIMARY, colors, onSave) }
-                    item { Pill(R.string.pinch_cal_test, PillStyle.SECONDARY, colors, onTest) }
-                    item { Pill(R.string.pinch_cal_restart, PillStyle.SECONDARY, colors, onStart) }
+                    item { Pill(R.string.pinch_cal_save, PillStyle.PRIMARY, theme, onSave) }
+                    item { Pill(R.string.pinch_cal_test, PillStyle.SECONDARY, theme, onTest) }
+                    item { Pill(R.string.pinch_cal_restart, PillStyle.SECONDARY, theme, onStart) }
                 } else {
                     item {
                         Pill(if (state.attempted) R.string.pinch_cal_restart else R.string.pinch_cal_start,
-                                PillStyle.PRIMARY, colors, onStart)
+                                PillStyle.PRIMARY, theme, onStart)
                     }
                     if (state.testable) {
-                        item { Pill(R.string.pinch_cal_test, PillStyle.SECONDARY, colors, onTest) }
+                        item { Pill(R.string.pinch_cal_test, PillStyle.SECONDARY, theme, onTest) }
                     }
                 }
-                item { Pill(R.string.pinch_cal_close, PillStyle.QUIET, colors, onClose) }
+                item { Pill(R.string.pinch_cal_close, PillStyle.QUIET, theme, onClose) }
             }
         }
         CurvedScrollIndicator(listState)
@@ -288,25 +266,24 @@ private fun MenuView(
 private enum class PillStyle { PRIMARY, SECONDARY, QUIET }
 
 @Composable
-private fun Pill(label: Int, style: PillStyle, colors: CalibrationColors, onClick: () -> Unit) {
-    val shape = RoundedCornerShape(24.dp)
-    val base = Modifier
-            .fillMaxWidth()
-            .height(48.dp)
-            .clip(shape)
-    val filled = when (style) {
-        PillStyle.PRIMARY -> base.background(colors.accent)
-        PillStyle.SECONDARY -> base.background(colors.container)
-        PillStyle.QUIET -> base.border(1.dp, colors.accent.copy(alpha = .35f), shape)
+private fun Pill(label: Int, style: PillStyle, theme: WindowTheme, onClick: () -> Unit) {
+    val skin = when (style) {
+        PillStyle.PRIMARY -> theme.markedRow
+        PillStyle.SECONDARY -> theme.row
+        PillStyle.QUIET -> null
     }
-    Box(filled.clickable(onClick = onClick).padding(horizontal = 16.dp),
+    val base = Modifier.fillMaxWidth().height(48.dp)
+    val shape = RoundedCornerShape(24.dp)
+    val filled = if (skin != null) base.windowRow(theme, skin)
+            else base.clip(shape).border(1.dp, theme.accent.copy(alpha = .35f), shape)
+    Box(filled.clickable(onClick = onClick).padding(horizontal = theme.textInset),
             contentAlignment = Alignment.Center) {
         FitText(
                 text = stringResource(label),
                 maxSize = 14.sp,
                 minSize = 10.sp,
                 maxLines = 2,
-                color = if (style == PillStyle.PRIMARY) colors.onAccent else Color.White,
+                color = skin?.let(theme::inkOn) ?: theme.ink,
                 fontWeight = FontWeight.Bold,
                 lineHeightRatio = 1.15f,
                 fontFamily = FONT)
@@ -314,18 +291,18 @@ private fun Pill(label: Int, style: PillStyle, colors: CalibrationColors, onClic
 }
 
 @Composable
-private fun CaptureView(state: CalibrationUiState, colors: CalibrationColors, trace: SignalTrace) {
+private fun CaptureView(state: CalibrationUiState, theme: WindowTheme, trace: SignalTrace) {
     val step = state.step
     val pinching = step.kind == Kind.PINCH
     Box(Modifier.fillMaxSize()) {
-        ProgressRing(step.stepProgress, if (pinching) colors.accent else Color.White.copy(alpha = .5f))
+        ProgressRing(step.stepProgress, if (pinching) theme.accent else theme.ink.copy(alpha = .5f), theme)
         BoxWithConstraints(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
             val screen = maxWidth
             Column(
                     modifier = Modifier.width(screen * .74f),
                     horizontalAlignment = Alignment.CenterHorizontally
             ) {
-                Caption(when (step.kind) {
+                Caption(theme, when (step.kind) {
                     Kind.PINCH, Kind.WAIT -> stringResource(R.string.pinch_cal_step_attempt,
                             step.attempt, PinchCalibrationTimeline.ATTEMPTS)
                     Kind.COUNTDOWN -> stringResource(R.string.pinch_cal_step_ready)
@@ -339,7 +316,7 @@ private fun CaptureView(state: CalibrationUiState, colors: CalibrationColors, tr
                         maxSize = if (step.kind == Kind.COUNTDOWN) 30.sp else 20.sp,
                         minSize = 12.sp,
                         maxLines = 1,
-                        color = if (pinching) colors.accent else Color.White,
+                        color = if (pinching) theme.accent else theme.ink,
                         fontWeight = FontWeight.Bold,
                         fontFamily = FONT)
                 Spacer(Modifier.height(2.dp))
@@ -348,47 +325,47 @@ private fun CaptureView(state: CalibrationUiState, colors: CalibrationColors, tr
                         maxSize = 11.sp,
                         minSize = 10.sp,
                         maxLines = 2,
-                        color = Color.White.copy(alpha = .7f),
+                        color = theme.ink.copy(alpha = .7f),
                         lineHeightRatio = 14f / 11f,
                         fontFamily = FONT)
                 Spacer(Modifier.height(6.dp))
-                SignalGraph(trace, state.targetLine, state.signalLost, colors, screen * .70f)
+                SignalGraph(trace, state.targetLine, state.signalLost, theme, screen * .70f)
                 Spacer(Modifier.height(6.dp))
-                AttemptDots(step, colors)
+                AttemptDots(step, theme)
             }
         }
     }
 }
 
 @Composable
-private fun TestView(state: CalibrationUiState, colors: CalibrationColors, trace: SignalTrace) {
+private fun TestView(state: CalibrationUiState, theme: WindowTheme, trace: SignalTrace) {
     Box(Modifier.fillMaxSize()) {
-        ProgressRing(state.testProgress, colors.accent)
+        ProgressRing(state.testProgress, theme.accent, theme)
         BoxWithConstraints(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
             val screen = maxWidth
             Column(
                     modifier = Modifier.width(screen * .74f),
                     horizontalAlignment = Alignment.CenterHorizontally
             ) {
-                Caption(stringResource(R.string.pinch_cal_testing))
+                Caption(theme, stringResource(R.string.pinch_cal_testing))
                 val (watch, calibrated) = state.counts
                 if (watch != null && calibrated != null) {
                     Row(Modifier.fillMaxWidth()) {
-                        Count(watch, R.string.pinch_cal_count_watch, colors, Modifier.weight(1f))
-                        Count(calibrated, R.string.pinch_cal_count_calibrated, colors, Modifier.weight(1f))
+                        Count(watch, R.string.pinch_cal_count_watch, theme, Modifier.weight(1f))
+                        Count(calibrated, R.string.pinch_cal_count_calibrated, theme, Modifier.weight(1f))
                     }
                 } else {
-                    Count(watch ?: calibrated ?: 0, R.string.pinch_cal_detections, colors)
+                    Count(watch ?: calibrated ?: 0, R.string.pinch_cal_detections, theme)
                 }
                 Spacer(Modifier.height(6.dp))
-                SignalGraph(trace, state.targetLine, state.signalLost, colors, screen * .70f)
+                SignalGraph(trace, state.targetLine, state.signalLost, theme, screen * .70f)
                 Spacer(Modifier.height(4.dp))
                 FitText(
                         text = stringResource(R.string.pinch_cal_test_hint, state.testSecondsLeft),
                         maxSize = 11.sp,
                         minSize = 10.sp,
                         maxLines = 2,
-                        color = Color.White.copy(alpha = .7f),
+                        color = theme.ink.copy(alpha = .7f),
                         fontFamily = FONT)
             }
         }
@@ -396,11 +373,11 @@ private fun TestView(state: CalibrationUiState, colors: CalibrationColors, trace
 }
 
 @Composable
-private fun Count(value: Int, label: Int, colors: CalibrationColors, modifier: Modifier = Modifier) {
+private fun Count(value: Int, label: Int, theme: WindowTheme, modifier: Modifier = Modifier) {
     Column(modifier, horizontalAlignment = Alignment.CenterHorizontally) {
         Text(
                 text = value.toString(),
-                color = colors.accent,
+                color = theme.accent,
                 fontFamily = FONT,
                 fontWeight = FontWeight.Bold,
                 fontSize = 34.sp,
@@ -410,7 +387,7 @@ private fun Count(value: Int, label: Int, colors: CalibrationColors, modifier: M
                 maxSize = 13.sp,
                 minSize = 10.sp,
                 maxLines = 1,
-                color = Color.White,
+                color = theme.ink,
                 fontWeight = FontWeight.Bold,
                 fontFamily = FONT)
     }
@@ -432,7 +409,7 @@ private fun SignalGraph(
         trace: SignalTrace,
         target: Float?,
         signalLost: Boolean,
-        colors: CalibrationColors,
+        theme: WindowTheme,
         width: Dp
 ) {
     Column(horizontalAlignment = Alignment.CenterHorizontally) {
@@ -441,7 +418,7 @@ private fun SignalGraph(
                         .width(width)
                         .height(36.dp)
                         .clip(RoundedCornerShape(10.dp))
-                        .background(Color.White.copy(alpha = .06f)),
+                        .background(theme.ink.copy(alpha = .06f)),
                 contentAlignment = Alignment.Center
         ) {
             Canvas(Modifier.fillMaxSize().padding(horizontal = 6.dp, vertical = 4.dp)) {
@@ -475,26 +452,26 @@ private fun SignalGraph(
                         motionPath.lineTo(x, y(trace.motionAt(i), motionScale))
                     }
                 }
-                drawPath(rotationPath, colors.secondary.copy(alpha = .55f),
+                drawPath(rotationPath, theme.secondary.copy(alpha = .55f),
                         style = Stroke(1.2.dp.toPx(), join = StrokeJoin.Round))
                 if (target != null) {
                     val lineY = y(target, motionScale)
-                    drawLine(Color.White.copy(alpha = .6f), Offset(0f, lineY), Offset(size.width, lineY),
+                    drawLine(theme.ink.copy(alpha = .6f), Offset(0f, lineY), Offset(size.width, lineY),
                             strokeWidth = 1.dp.toPx(),
                             pathEffect = PathEffect.dashPathEffect(floatArrayOf(4.dp.toPx(), 3.dp.toPx())))
                 }
-                drawPath(motionPath, colors.accent,
+                drawPath(motionPath, theme.accent,
                         style = Stroke(1.8.dp.toPx(), cap = StrokeCap.Round, join = StrokeJoin.Round))
                 for (i in 0 until count) {
                     if (trace.markedAt(i)) {
-                        drawCircle(colors.accent, 3.dp.toPx(), Offset(offset + i * step, 3.dp.toPx()))
+                        drawCircle(theme.accent, 3.dp.toPx(), Offset(offset + i * step, 3.dp.toPx()))
                     }
                 }
             }
             if (signalLost) {
                 Text(
                         text = stringResource(R.string.pinch_cal_no_signal),
-                        color = ERROR,
+                        color = theme.onGround(ERROR),
                         fontFamily = FONT,
                         fontWeight = FontWeight.Bold,
                         fontSize = 11.sp)
@@ -507,10 +484,10 @@ private fun SignalGraph(
                 modifier = Modifier.width(width),
                 horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally)
         ) {
-            LegendItem(colors.accent, stringResource(R.string.pinch_cal_legend_motion))
-            LegendItem(colors.secondary, stringResource(R.string.pinch_cal_legend_rotation))
+            LegendItem(theme.accent, stringResource(R.string.pinch_cal_legend_motion))
+            LegendItem(theme.secondary, stringResource(R.string.pinch_cal_legend_rotation))
             if (target != null) {
-                LegendItem(Color.White.copy(alpha = .7f), stringResource(R.string.pinch_cal_legend_target),
+                LegendItem(theme.ink.copy(alpha = .7f), stringResource(R.string.pinch_cal_legend_target),
                         dashed = true)
             }
         }
@@ -534,13 +511,13 @@ private fun LegendItem(color: Color, label: String, dashed: Boolean = false) {
 }
 
 @Composable
-private fun Caption(text: String) {
+private fun Caption(theme: WindowTheme, text: String) {
     FitText(
             text = text.uppercase(),
             maxSize = 11.sp,
             minSize = 10.sp,
             maxLines = 1,
-            color = Color.White.copy(alpha = .6f),
+            color = theme.ink.copy(alpha = .6f),
             fontWeight = FontWeight.Medium,
             letterSpacing = .6.sp,
             fontFamily = FONT)
@@ -548,7 +525,7 @@ private fun Caption(text: String) {
 
 /** One dot per guided attempt: filled once done, ringed while it is the current one. */
 @Composable
-private fun AttemptDots(step: PinchCalibrationTimeline.Step, colors: CalibrationColors) {
+private fun AttemptDots(step: PinchCalibrationTimeline.Step, theme: WindowTheme) {
     val done = when (step.kind) {
         Kind.COUNTDOWN, Kind.REST -> 0
         Kind.PINCH -> step.attempt - 1
@@ -560,9 +537,9 @@ private fun AttemptDots(step: PinchCalibrationTimeline.Step, colors: Calibration
         for (index in 1..PinchCalibrationTimeline.ATTEMPTS) {
             val modifier = Modifier.size(7.dp).clip(CircleShape)
             Box(when {
-                index <= done -> modifier.background(colors.accent)
-                index == current -> modifier.border(1.5.dp, colors.accent, CircleShape)
-                else -> modifier.background(TRACK)
+                index <= done -> modifier.background(theme.accent)
+                index == current -> modifier.border(1.5.dp, theme.accent, CircleShape)
+                else -> modifier.background(theme.ink.copy(alpha = TRACK_ALPHA))
             })
         }
     }
@@ -570,13 +547,14 @@ private fun AttemptDots(step: PinchCalibrationTimeline.Step, colors: Calibration
 
 /** A thin ring just inside the bezel - the round screen's own progress bar. */
 @Composable
-private fun ProgressRing(progress: Float, color: Color) {
+private fun ProgressRing(progress: Float, color: Color, theme: WindowTheme) {
+    val track = theme.ink.copy(alpha = TRACK_ALPHA)
     Canvas(Modifier.fillMaxSize().padding(5.dp)) {
         val stroke = 5.dp.toPx()
         val inset = stroke / 2f
         val arcSize = Size(size.width - stroke, size.height - stroke)
         val topLeft = Offset(inset, inset)
-        drawArc(TRACK, -90f, 360f, useCenter = false, topLeft = topLeft, size = arcSize,
+        drawArc(track, -90f, 360f, useCenter = false, topLeft = topLeft, size = arcSize,
                 style = Stroke(stroke))
         drawArc(color, -90f, 360f * progress.coerceIn(0f, 1f), useCenter = false,
                 topLeft = topLeft, size = arcSize, style = Stroke(stroke, cap = StrokeCap.Round))

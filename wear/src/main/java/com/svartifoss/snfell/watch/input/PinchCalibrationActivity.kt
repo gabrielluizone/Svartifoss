@@ -33,11 +33,9 @@ import com.svartifoss.snfell.common.PinchMotionFilter
 import com.svartifoss.snfell.watch.communication.PhoneConnection
 import com.svartifoss.snfell.watch.config.PreferencesBus
 import com.svartifoss.snfell.watch.input.PinchCalibrationTimeline.Kind
-import com.svartifoss.snfell.watch.theme.WatchTheme
 import com.svartifoss.snfell.watch.util.WatchLanguage
-import com.svartifoss.snfell.watch.view.panel.AlbumPaletteCache
-import com.svartifoss.snfell.watch.view.panel.PanelAppearanceResolver
-import com.svartifoss.snfell.watch.view.panel.PanelTriad
+import com.svartifoss.snfell.watch.view.panel.playerArtwork
+import com.svartifoss.snfell.watch.view.panel.rememberWindowTheme
 import dagger.hilt.android.AndroidEntryPoint
 import java.util.UUID
 import javax.inject.Inject
@@ -59,15 +57,13 @@ import timber.log.Timber
  */
 @AndroidEntryPoint
 class PinchCalibrationActivity : AppCompatActivity(), MessageClient.OnMessageReceivedListener {
-    /** Read, never observed: observing would open the phone connection just to borrow a colour. */
+    /** Read, never observed: observing would open the phone connection just to borrow a cover. */
     @Inject
     lateinit var phoneConnection: PhoneConnection
 
     private val handler = Handler(Looper.getMainLooper())
     private val trace = SignalTrace()
     private var lastSampleMs = 0L
-    private var colors by mutableStateOf(CalibrationColors.from(
-            WatchTheme.ACCENT_DEFAULT, WatchTheme.ACCENT_DEFAULT))
     private var input: PinchMotionInput? = null
     private var resumed = false
     private var startedMs = 0L
@@ -125,11 +121,13 @@ class PinchCalibrationActivity : AppCompatActivity(), MessageClient.OnMessageRec
                 profileReady = profile != null,
                 testable = canTest(),
                 attempted = profile != null)
-        resolvePlayerColors()
+        val prefs = PreferenceManager.getDefaultSharedPreferences(this)
+        val albumArt = playerArtwork(
+                prefs, phoneConnection.albumArt.value, phoneConnection.backdropArt.value)
         setContent {
             PinchCalibrationScreen(
                     state = ui,
-                    colors = colors,
+                    theme = rememberWindowTheme(prefs, albumArt),
                     trace = trace,
                     onStart = { beginCapture(false) },
                     onTest = { beginCapture(true) },
@@ -329,29 +327,6 @@ class PinchCalibrationActivity : AppCompatActivity(), MessageClient.OnMessageRec
         if (result.attemptPulses.isEmpty()) return null
         return getString(R.string.pinch_cal_detail, result.attemptsRecognized,
                 result.attemptPulses.size, result.attemptPulses.joinToString(" "))
-    }
-
-    /**
-     * The player's colours: the album triad the player already extracted, or the same extraction
-     * run on the same cover when it has not. The theme accent when nothing is playing.
-     */
-    private fun resolvePlayerColors() {
-        val prefs = PreferenceManager.getDefaultSharedPreferences(this)
-        val appearance = PanelAppearanceResolver.appearanceContext(prefs)
-        val source = PanelAppearanceResolver.accentSource(prefs, appearance)
-        val themeAccent = PanelAppearanceResolver.staticAccent(this, prefs)
-        val art = phoneConnection.albumArt.value
-        fun apply(triad: PanelTriad) {
-            colors = CalibrationColors.from(triad.primary, triad.secondary)
-        }
-        val cached = AlbumPaletteCache.get(art, source)
-        if (cached != null) {
-            apply(cached)
-        } else {
-            PanelAppearanceResolver.albumTriad(art, source, themeAccent) { triad ->
-                if (!isFinishing && !isDestroyed) apply(triad)
-            }
-        }
     }
 
     private fun failureText(failure: PinchCalibrationFailure?): String {

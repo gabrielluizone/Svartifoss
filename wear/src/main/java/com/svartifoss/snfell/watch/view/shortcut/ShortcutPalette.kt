@@ -32,6 +32,11 @@ internal object ShortcutPalette {
     /** The lightness of the dark tone - the Play glyph and a service line on a light ground. */
     const val DARK_TONE = .18f
 
+    /** The lightness of a surface - Shuffle, "Open on phone", a song's row - and the most colour
+     *  it may carry: dark enough for white text, and never as strong as the Play button. */
+    const val SURFACE_TONE = .17f
+    private const val MAX_SURFACE_SATURATION = .50f
+
     /** The saturation band the tones are held in: enough to read as the colour, never neon. */
     private const val MIN_TONE_SATURATION = .30f
     private const val MAX_TONE_SATURATION = .85f
@@ -39,6 +44,9 @@ internal object ShortcutPalette {
     /** The service line when the cover gives no colour: the neutral the screen had before. */
     const val NEUTRAL_LIGHT_TEXT = 0xB8FFFFFF.toInt()
     const val NEUTRAL_DARK_TEXT = 0xFF1E1E20.toInt()
+
+    /** A surface when the cover gives no colour. */
+    const val NEUTRAL_SURFACE = 0xFF1E1E20.toInt()
 
     private const val WHITE = 0xFFFFFFFF.toInt()
     private const val BLACK = 0xFF000000.toInt()
@@ -49,7 +57,14 @@ internal object ShortcutPalette {
             val subtitle: Int,
             /** The Play button's fill and its glyph. */
             val playContainer: Int,
-            val playContent: Int
+            val playContent: Int,
+            /** The name, the byline and the description. */
+            val ink: Int = WHITE,
+            /** "Songs", over the list. */
+            val heading: Int = playContainer,
+            /** Everything else there is to press, and what is written on it. */
+            val surface: Int = NEUTRAL_SURFACE,
+            val onSurface: Int = WHITE
     )
 
     /**
@@ -75,7 +90,8 @@ internal object ShortcutPalette {
         return Colors(
                 subtitle = if (groundIsLight) dark else light,
                 playContainer = if (neutralPlay) WHITE else light,
-                playContent = if (neutralPlay) BLACK else dark)
+                playContent = if (neutralPlay) BLACK else dark,
+                surface = surfaceTone(accent))
     }
 
     /**
@@ -95,6 +111,13 @@ internal object ShortcutPalette {
     fun lightTone(accent: Int): Int = tone(accent, LIGHT_TONE)
 
     fun darkTone(accent: Int): Int = tone(accent, DARK_TONE)
+
+    /** A dark surface in the cover's hue, so that what is not the Play button is of the same page
+     *  rather than the one grey thing on it. */
+    fun surfaceTone(accent: Int): Int {
+        val (hue, saturation) = hsl(accent)
+        return fromHsl(hue, saturation.coerceAtMost(MAX_SURFACE_SATURATION), SURFACE_TONE)
+    }
 
     private fun tone(accent: Int, lightness: Float): Int {
         val (hue, saturation) = hsl(accent)
