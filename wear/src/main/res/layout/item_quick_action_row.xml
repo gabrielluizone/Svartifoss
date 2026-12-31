@@ -51,7 +51,7 @@
             android:ellipsize="end"
             android:fontFamily="@font/google_sans"
             android:includeFontPadding="false"
-            android:maxLines="2"
+            android:maxLines="1"
             android:textColor="@color/white"
             android:textSize="12sp"
             android:visibility="gone" />

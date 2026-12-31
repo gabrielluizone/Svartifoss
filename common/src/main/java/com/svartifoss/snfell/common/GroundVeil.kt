@@ -34,13 +34,26 @@ object GroundVeil {
     /** The translucent black or white [band] needs over it, or 0 where it needs none. */
     fun of(band: BackdropBand): Int {
         if (reads(band)) return 0
-        val lightest = channel(band.lightest)
-        val darkest = channel(band.darkest)
-        val darker = 1.0 - channel(LIGHTEST_UNDER_WHITE.toFloat()) / lightest
-        val target = channel(DARKEST_UNDER_BLACK.toFloat())
-        val lighter = (target - darkest) / (1.0 - darkest)
+        val darker = blackTo(band, LIGHTEST_UNDER_WHITE)
+        val lighter = whiteTo(band, DARKEST_UNDER_BLACK)
         return if (darker <= lighter + LIGHT_VEIL_HANDICAP) withAlpha(Legibility.BLACK, darker)
                 else withAlpha(Legibility.WHITE, lighter)
+    }
+
+    /** The black under which nothing of [band] is lighter than [luminance], 0 where nothing is. */
+    fun darken(band: BackdropBand, luminance: Double): Int =
+            if (band.lightest <= luminance) 0 else withAlpha(Legibility.BLACK, blackTo(band, luminance))
+
+    /** The white under which nothing of [band] is darker than [luminance], 0 where nothing is. */
+    fun lighten(band: BackdropBand, luminance: Double): Int =
+            if (band.darkest >= luminance) 0 else withAlpha(Legibility.WHITE, whiteTo(band, luminance))
+
+    private fun blackTo(band: BackdropBand, luminance: Double): Double =
+            1.0 - channel(luminance.toFloat()) / channel(band.lightest)
+
+    private fun whiteTo(band: BackdropBand, luminance: Double): Double {
+        val darkest = channel(band.darkest)
+        return (channel(luminance.toFloat()) - darkest) / (1.0 - darkest)
     }
 
     /** [band] as it is under [veil]. */

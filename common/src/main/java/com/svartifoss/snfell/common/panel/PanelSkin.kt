@@ -82,6 +82,10 @@ abstract class PanelSkin(val key: String) {
             pen: SkinPen, track: MeterTrack, level: Float, band: Float,
             towardX: Float, towardY: Float, colors: PanelColors)
 
+    /** Whether [meter] lies on something of its own, a paper or a photo, and so can be seen on any
+     *  ground as it is. The others are drawn for a dark one, see [com.svartifoss.snfell.common.MeterInk]. */
+    open val meterOnPlate: Boolean get() = false
+
     /** What is behind the text of a row and of an idle button. */
     abstract fun fill(colors: PanelColors): Int
 

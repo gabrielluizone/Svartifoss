@@ -8,6 +8,7 @@ import com.svartifoss.snfell.common.GroundPicture
 import com.svartifoss.snfell.common.MeterInk
 import com.svartifoss.snfell.common.MeterTrack
 import com.svartifoss.snfell.common.VolumeFx
+import com.svartifoss.snfell.common.panel.PanelSkin
 
 /**
  * Lays a meter's drawing on the ground it is really over: the three views that draw one (the volume
@@ -42,7 +43,7 @@ internal class MeterGround {
      * Runs [draw] with the ink for this ground, or null for the meter's own colours.
      *
      * [shape] is whatever the [tracks] depend on besides the size: a wave is drawn on every frame,
-     * and its ground is measured once.
+     * and its ground is measured once. [skin] is the layout that draws the meter, if one does.
      */
     fun draw(
             canvas: Canvas,
@@ -50,23 +51,26 @@ internal class MeterGround {
             height: Int,
             strokePx: Float,
             shape: Any?,
+            skin: PanelSkin?,
             tracks: () -> List<MeterTrack>,
             draw: (MeterInk?) -> Unit
     ) {
         val ground = picture
-        if (ground == null) {
+        if (ground == null || skin?.meterOnPlate == true) {
             draw(null)
             return
         }
-        val key = listOf(width, height, shape)
+        val key = listOf(width, height, shape, skin?.key)
         if (key != measuredFor) {
             measuredFor = key
-            ink = MeterInk.on(ground.along(tracks(), width.toFloat(), height.toFloat()))
+            ink = MeterInk.on(ground.along(tracks(), width.toFloat(), height.toFloat()),
+                    ownColours = skin != null)
         }
         val inks = ink
         if (inks != null && inks.bed != 0) {
             tracks().forEach {
-                VolumeFx.bed(canvas, it, strokePx * BED_WIDTH, inks.bed, bedPaint, bedPath)
+                VolumeFx.bed(canvas, it, strokePx * (if (skin == null) BED_WIDTH else SKIN_BED_WIDTH),
+                        inks.bed, bedPaint, bedPath)
             }
         }
         if (inks?.mirrored != true) {
@@ -81,5 +85,8 @@ internal class MeterGround {
     private companion object {
         /** How much wider than the meter its bed is. */
         const val BED_WIDTH = 2.2f
+
+        /** A layout's meter is drawn wider than a plain bar, and swings to both sides. */
+        const val SKIN_BED_WIDTH = 2.8f
     }
 }
