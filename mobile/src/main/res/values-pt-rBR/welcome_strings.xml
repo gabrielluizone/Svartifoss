@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="welcome_title">Sua música,\nno seu pulso.</string>
+    <string name="welcome_subtitle">Controle o que toca no celular pelo relógio Wear OS, com temas, letras e controles do seu jeito.</string>
+    <string name="welcome_start">Começar</string>
+    <string name="welcome_restore">Restaurar um backup</string>
+    <string name="welcome_skip">Pular a introdução</string>
+    <string name="welcome_photo_credit">Foto: %1$s no Unsplash</string>
+</resources>

@@ -14,7 +14,9 @@ import kotlinx.coroutines.launch
 import timber.log.Timber
 
 /**
- * Opens [QuickStartActivity] once, the first time a new install is opened ([QuickStartPolicy]).
+ * Opens the welcome screen ([WelcomeActivity]) once, the first time a new install is opened
+ * ([QuickStartPolicy]). Its Get started goes on to [QuickStartActivity], so a new install sees the
+ * welcome and then the guide; the help screen opens the guide alone.
  *
  * The one thing kept is whether it was shown, in a preferences file of its own: not the default
  * file, which is mirrored to the watch. It is written before the guide opens, so once means once
@@ -55,8 +57,8 @@ object QuickStartPrompt {
                 delay(SETTLE_MS)
                 if (isShowable(activity)) {
                     remember(prefs(activity))
-                    Timber.i("Showing the quick start")
-                    QuickStartActivity.open(activity)
+                    Timber.i("Showing the welcome screen")
+                    WelcomeActivity.open(activity)
                     return
                 }
             }

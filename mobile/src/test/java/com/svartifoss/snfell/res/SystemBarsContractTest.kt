@@ -21,12 +21,18 @@ class SystemBarsContractTest {
                 File("src/main/java/com/svartifoss/snfell/SvartifossApp.kt").readText())
     }
 
+    /**
+     * The two screens that lay themselves out around the bars: the main screen, whose tabs reach
+     * the edge, and the welcome screen, whose photo goes on behind both bars.
+     */
+    private val handledScreens = setOf("MainActivity.kt", "WelcomeActivity.kt")
+
     @Test
     fun `no screen handles the bars a second time`() {
         val own = sources.filter { "setOnApplyWindowInsetsListener" in it.readText() }.map { it.name }
-        assertEquals(setOf("SystemBars.kt", "MainActivity.kt"), own.toSet())
+        assertEquals(setOf("SystemBars.kt") + handledScreens, own.toSet())
         val handled = sources.filter { "SystemBars.Handled" in it.readText() }.map { it.name }
-        assertEquals(listOf("MainActivity.kt"), handled)
+        assertEquals(handledScreens, handled.toSet())
 
         val layouts = listOf("main", "play", "github").flatMap { set ->
             File("src/$set/res").walkTopDown().filter { it.extension == "xml" }.toList()

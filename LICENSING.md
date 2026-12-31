@@ -75,3 +75,9 @@ invited to write to **gabrielsvafoss@gmail.com**.
 
 Third-party fonts bundled with the app carry their own licences, reproduced
 under [`licenses/`](licenses/).
+
+## Bundled photos
+
+The photos of the phone app's welcome screen come from Unsplash and are used under the Unsplash
+License. The photographers and the photos are listed in
+[`licenses/unsplash/README.md`](licenses/unsplash/README.md).

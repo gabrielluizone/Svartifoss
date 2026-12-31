@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Over the welcome photo, so the text and buttons read on any of them: clear in the upper half,
+     close to black where the buttons are. The top band behind the logo is welcome_scrim_top. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <gradient
+        android:angle="270"
+        android:centerColor="#8C05070A"
+        android:centerY="0.6"
+        android:endColor="#F205070A"
+        android:startColor="#0005070A"
+        android:type="linear" />
+</shape>

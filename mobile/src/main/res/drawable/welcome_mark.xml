@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The Svartifoss mark, filled, for the welcome screen: the three contours of the opening
+     animation (values/traco.xml) over a viewport cut to their bounds, so the drawing fills its
+     view. White, because it always stands on a photo. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="40dp"
+    android:height="40dp"
+    android:viewportWidth="156"
+    android:viewportHeight="156">
+    <group
+        android:translateX="1.5"
+        android:translateY="2.5">
+        <path
+            android:fillColor="#FFFFFFFF"
+            android:pathData="@string/traco_right" />
+        <path
+            android:fillColor="#FFFFFFFF"
+            android:pathData="@string/traco_middle" />
+        <path
+            android:fillColor="#FFFFFFFF"
+            android:pathData="@string/traco_note" />
+    </group>
+</vector>

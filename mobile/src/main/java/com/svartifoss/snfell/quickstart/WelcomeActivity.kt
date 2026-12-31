@@ -1,0 +1,352 @@
+package com.svartifoss.snfell.quickstart
+
+import android.animation.ObjectAnimator
+import android.animation.PropertyValuesHolder
+import android.animation.ValueAnimator
+import android.app.Activity
+import android.content.Intent
+import android.content.res.ColorStateList
+import android.graphics.Bitmap
+import android.graphics.BitmapFactory
+import android.graphics.Color
+import android.graphics.drawable.ColorDrawable
+import android.net.Uri
+import android.os.Build
+import android.os.Bundle
+import android.provider.Settings
+import android.view.View
+import android.view.animation.LinearInterpolator
+import android.widget.ImageView
+import android.widget.LinearLayout
+import android.widget.TextView
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.appcompat.app.AlertDialog
+import androidx.core.app.ActivityOptionsCompat
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.updatePadding
+import androidx.interpolator.view.animation.FastOutSlowInInterpolator
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
+import androidx.preference.PreferenceManager
+import com.google.android.material.button.MaterialButton
+import com.svartifoss.snfell.R
+import com.svartifoss.snfell.common.AdaptiveTextContrast
+import com.svartifoss.snfell.config.ConfigImport
+import com.svartifoss.snfell.view.Notice
+import com.svartifoss.snfell.view.SvtfsAccent
+import com.svartifoss.snfell.view.SvtfsActivity
+import com.svartifoss.snfell.view.SystemBars
+import com.svartifoss.snfell.view.applySvtfsDialogStyling
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import timber.log.Timber
+import kotlin.math.max
+import kotlin.math.roundToInt
+
+/**
+ * The first screen of a new install, before the quick start: a photo from edge to edge, the logo
+ * above and the ways in below, as the opening screens of banking apps do. Get started goes on to the
+ * quick start ([QuickStartActivity]); Restore a backup is for somebody who had Svartifoss before;
+ * Skip the introduction goes straight to the app, which then opens the setup check by itself when
+ * notification access is missing.
+ *
+ * [QuickStartPrompt] opens it once, in place of the quick start; the help screen still opens the
+ * quick start alone. The photos come from Unsplash ([WelcomeSlideshow.photos], credited under the
+ * buttons and in `licenses/unsplash/`) and change slowly while the screen is up, unless the system's
+ * animations are off. It is always dark, whatever the app's theme, because it stands on a photo.
+ */
+class WelcomeActivity : SvtfsActivity(), SystemBars.Handled {
+
+    private val drawables = mapOf(
+            "waterfall" to R.drawable.welcome_photo_waterfall,
+            "mist" to R.drawable.welcome_photo_mist,
+            "stars" to R.drawable.welcome_photo_stars,
+            "road" to R.drawable.welcome_photo_road,
+            "peak" to R.drawable.welcome_photo_peak,
+            "lamp" to R.drawable.welcome_photo_lamp,
+    )
+    private val photos = WelcomeSlideshow.photos.filter { it.key in drawables }
+
+    private lateinit var root: View
+    private lateinit var column: LinearLayout
+    private lateinit var brand: View
+    private lateinit var body: View
+    private lateinit var back: ImageView
+    private lateinit var front: ImageView
+    private lateinit var credit: TextView
+    private var accent = 0
+    private var animate = true
+
+    private var index = 0
+    private var shown: ImageView? = null
+    private var drift: ObjectAnimator? = null
+    private var insets: WindowInsetsCompat? = null
+
+    private val restoreLauncher = registerForActivityResult(
+            ActivityResultContracts.OpenDocument()
+    ) { uri -> uri?.let(::restoreFrom) }
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        window.setBackgroundDrawable(ColorDrawable(Color.BLACK))
+        setContentView(R.layout.activity_welcome)
+
+        root = findViewById(R.id.welcome_root)
+        column = findViewById(R.id.welcome_column)
+        brand = findViewById(R.id.welcome_brand)
+        body = findViewById(R.id.welcome_body)
+        back = findViewById(R.id.welcome_photo_back)
+        front = findViewById(R.id.welcome_photo_front)
+        credit = findViewById(R.id.welcome_credit)
+        animate = animationsEnabled()
+        index = savedInstanceState?.getInt(STATE_INDEX, 0)?.coerceIn(0, max(photos.lastIndex, 0)) ?: 0
+
+        layOutAroundBars()
+
+        accent = SvtfsAccent.resolve(this)
+        findViewById<MaterialButton>(R.id.welcome_start).apply {
+            backgroundTintList = ColorStateList.valueOf(accent)
+            // The style's label is white, which is unreadable on a light accent.
+            setTextColor(if (AdaptiveTextContrast.prefersDarkText(accent)) Color.BLACK else Color.WHITE)
+            setOnClickListener { openQuickStart() }
+        }
+        findViewById<MaterialButton>(R.id.welcome_restore).setOnClickListener {
+            restoreLauncher.launch(arrayOf("application/json", "*/*"))
+        }
+        findViewById<MaterialButton>(R.id.welcome_skip).setOnClickListener { finish() }
+
+        lifecycleScope.launch {
+            repeatOnLifecycle(Lifecycle.State.STARTED) { runSlideshow() }
+        }
+    }
+
+    override fun onStart() {
+        super.onStart()
+        // White marks on both bars: the screen is dark in the light theme too.
+        WindowCompat.getInsetsController(window, root).apply {
+            isAppearanceLightStatusBars = false
+            isAppearanceLightNavigationBars = false
+        }
+    }
+
+    override fun onStop() {
+        drift?.cancel()
+        super.onStop()
+    }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        outState.putInt(STATE_INDEX, index)
+    }
+
+    override fun finish() {
+        super.finish()
+        @Suppress("DEPRECATION")
+        overridePendingTransition(android.R.anim.fade_in, android.R.anim.fade_out)
+    }
+
+    /** The photo goes on behind both bars; the logo and the buttons stay clear of them, and on a
+     *  wide screen the column keeps to a readable width in the middle. */
+    private fun layOutAroundBars() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O_MR1) {
+            WindowCompat.setDecorFitsSystemWindows(window, false)
+            SystemBars.clear(window)
+        }
+        ViewCompat.setOnApplyWindowInsetsListener(root) { _, given ->
+            insets = given
+            placeColumn()
+            WindowInsetsCompat.CONSUMED
+        }
+        root.addOnLayoutChangeListener { _, left, _, right, _, oldLeft, _, oldRight, _ ->
+            if (right - left != oldRight - oldLeft) placeColumn()
+        }
+        ViewCompat.requestApplyInsets(root)
+    }
+
+    private fun placeColumn() {
+        val density = resources.displayMetrics.density
+        val taken = insets?.let(SystemBars::taken)
+        val margin = (24 * density).roundToInt()
+        val widest = (MAX_COLUMN_DP * density).roundToInt()
+        val centring = if (root.width > 0) max(0, (root.width - widest) / 2) else 0
+        column.updatePadding(
+                left = max(margin + (taken?.left ?: 0), centring),
+                right = max(margin + (taken?.right ?: 0), centring),
+                top = taken?.top ?: 0,
+                bottom = taken?.bottom ?: 0)
+    }
+
+    private suspend fun runSlideshow() {
+        if (photos.isEmpty()) return reveal()
+        if (shown == null) show(index, first = true)
+        else startDrift(shown!!)
+        if (!WelcomeSlideshow.rotates(photos.size, animate)) return
+        while (true) {
+            delay(WelcomeSlideshow.HOLD_MS)
+            index = WelcomeSlideshow.next(index, photos.size)
+            show(index, first = false)
+        }
+    }
+
+    /**
+     * Puts photo [at] on screen. The two image views take turns: the front one fades in over the
+     * back one, or the back one is filled under the front one and the front one fades out, so the
+     * change is a real crossfade either way.
+     */
+    private suspend fun show(at: Int, first: Boolean) {
+        val photo = photos[at]
+        val bitmap = decode(photo)
+        if (bitmap == null) {
+            if (first) reveal()
+            return
+        }
+        val incoming = if (shown === front) back else front
+        val outgoing = shown
+        incoming.setImageBitmap(bitmap)
+        incoming.scaleX = 1f
+        incoming.scaleY = 1f
+        val fade = if (first) FIRST_FADE_MS else WelcomeSlideshow.FADE_MS
+        if (incoming === front) {
+            front.animate().cancel()
+            if (animate) front.animate().alpha(1f).setDuration(fade)
+                    .setInterpolator(FastOutSlowInInterpolator()).start()
+            else front.alpha = 1f
+        } else {
+            back.alpha = 1f
+            front.animate().cancel()
+            if (animate) front.animate().alpha(0f).setDuration(fade)
+                    .setInterpolator(FastOutSlowInInterpolator()).start()
+            else front.alpha = 0f
+        }
+        shown = incoming
+        startDrift(incoming)
+        showCredit(photo, animated = animate && !first)
+        if (first) reveal()
+        else if (outgoing != null && outgoing !== incoming) outgoing.postDelayed({
+            // The photo that left keeps no bitmap it no longer shows.
+            if (shown !== outgoing) outgoing.setImageDrawable(null)
+        }, fade + 50L)
+    }
+
+    private fun startDrift(view: ImageView) {
+        drift?.cancel()
+        if (!animate) return
+        drift = ObjectAnimator.ofPropertyValuesHolder(view,
+                PropertyValuesHolder.ofFloat(View.SCALE_X, view.scaleX, WelcomeSlideshow.DRIFT_SCALE),
+                PropertyValuesHolder.ofFloat(View.SCALE_Y, view.scaleY, WelcomeSlideshow.DRIFT_SCALE)).apply {
+            duration = WelcomeSlideshow.HOLD_MS + 2 * WelcomeSlideshow.FADE_MS
+            interpolator = LinearInterpolator()
+            start()
+        }
+    }
+
+    private fun showCredit(photo: WelcomePhoto, animated: Boolean) {
+        val text = getString(R.string.welcome_photo_credit, photo.photographer)
+        if (!animated) {
+            credit.text = text
+            return
+        }
+        credit.animate().cancel()
+        credit.animate().alpha(0f).setDuration(CREDIT_FADE_MS).withEndAction {
+            credit.text = text
+            credit.animate().alpha(1f).setDuration(CREDIT_FADE_MS).start()
+        }.start()
+    }
+
+    /** The logo and then the column rise into place once the first photo is up. */
+    private fun reveal() {
+        if (brand.alpha == 1f && body.alpha == 1f) return
+        if (!animate) {
+            brand.alpha = 1f
+            body.alpha = 1f
+            return
+        }
+        val rise = 24 * resources.displayMetrics.density
+        brand.translationY = -rise / 2
+        body.translationY = rise
+        brand.animate().alpha(1f).translationY(0f).setStartDelay(REVEAL_DELAY_MS)
+                .setDuration(REVEAL_MS).setInterpolator(FastOutSlowInInterpolator()).start()
+        body.animate().alpha(1f).translationY(0f).setStartDelay(REVEAL_DELAY_MS + REVEAL_STAGGER_MS)
+                .setDuration(REVEAL_MS).setInterpolator(FastOutSlowInInterpolator()).start()
+    }
+
+    /** Decodes off the main thread, divided down only as far as the screen still needs. */
+    private suspend fun decode(photo: WelcomePhoto): Bitmap? {
+        val id = drawables.getValue(photo.key)
+        val metrics = resources.displayMetrics
+        val width = root.width.takeIf { it > 0 } ?: metrics.widthPixels
+        val height = root.height.takeIf { it > 0 } ?: metrics.heightPixels
+        val res = resources
+        return withContext(Dispatchers.Default) {
+            try {
+                val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+                BitmapFactory.decodeResource(res, id, bounds)
+                val options = BitmapFactory.Options().apply {
+                    inSampleSize = WelcomeSlideshow.sampleSize(bounds.outWidth, bounds.outHeight, width, height)
+                }
+                BitmapFactory.decodeResource(res, id, options)
+            } catch (e: OutOfMemoryError) {
+                Timber.w(e, "Could not decode the welcome photo %s", photo.key)
+                null
+            }
+        }
+    }
+
+    private fun openQuickStart() {
+        startActivity(Intent(this, QuickStartActivity::class.java))
+        finish()
+    }
+
+    private fun restoreFrom(uri: Uri) {
+        val sections = try {
+            ConfigImport.importFrom(this, PreferenceManager.getDefaultSharedPreferences(this), uri)
+        } catch (e: Exception) {
+            Timber.e(e, "Config import from the welcome screen failed")
+            Notice.error(this, R.string.import_config_failed)
+            return
+        }
+        val appContext = applicationContext
+        lifecycleScope.launch {
+            ConfigImport.clearWatchConfigIfNeeded(appContext, sections)
+            AlertDialog.Builder(this@WelcomeActivity)
+                    .setTitle(R.string.import_config_done_title)
+                    .setMessage(R.string.import_config_done_message)
+                    .setCancelable(false)
+                    .setPositiveButton(R.string.action_restart_now) { _, _ -> ConfigImport.restartApp(appContext) }
+                    .show()
+                    .applySvtfsDialogStyling(accent = accent)
+        }
+    }
+
+    private fun animationsEnabled(): Boolean =
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                ValueAnimator.areAnimatorsEnabled()
+            } else {
+                Settings.Global.getFloat(contentResolver, Settings.Global.ANIMATOR_DURATION_SCALE, 1f) > 0f
+            }
+
+    companion object {
+        private const val STATE_INDEX = "welcome_photo"
+
+        /** The column's widest, so the lines stay readable on a tablet or a phone on its side. */
+        private const val MAX_COLUMN_DP = 460
+
+        private const val FIRST_FADE_MS = 900L
+        private const val CREDIT_FADE_MS = 300L
+        private const val REVEAL_DELAY_MS = 250L
+        private const val REVEAL_STAGGER_MS = 120L
+        private const val REVEAL_MS = 650L
+
+        /** Opens the welcome screen over [activity], fading in. */
+        fun open(activity: Activity) {
+            val options = ActivityOptionsCompat.makeCustomAnimation(
+                    activity, android.R.anim.fade_in, android.R.anim.fade_out)
+            activity.startActivity(Intent(activity, WelcomeActivity::class.java), options.toBundle())
+        }
+    }
+}

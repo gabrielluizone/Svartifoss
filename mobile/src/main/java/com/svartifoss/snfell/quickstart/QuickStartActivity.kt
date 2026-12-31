@@ -31,7 +31,8 @@ import com.svartifoss.snfell.view.settings.PhoneTheme
 
 /**
  * The quick start: five short pages that show a new install how Svartifoss works on the phone and
- * on the watch ([QuickStartPages]). [QuickStartPrompt] opens it once by itself; the help screen
+ * on the watch ([QuickStartPages]). A new install reaches it once from the welcome screen
+ * ([WelcomeActivity], opened by [QuickStartPrompt]); the help screen
  * opens it again on request.
  *
  * Skip is always at hand, and Back goes to the previous page before it leaves. When the phone still
