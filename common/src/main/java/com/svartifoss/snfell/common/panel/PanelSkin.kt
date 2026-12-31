@@ -126,7 +126,10 @@ object PanelSkins {
                 TransitSkin, SideASkin, WheelSkin, StarsSkin, EncoreSkin, BentoSkin, EightBitSkin,
                 KaleidoSkin, CookieSkin,
                 GeysirSkin, HourglassSkin, SonarSkin, InstantSkin, RoseWindowSkin, LavaSkin, NeonSignSkin,
-                ConsoleSkin, ContourSkin, EnsoSkin)
+                ConsoleSkin, ContourSkin, EnsoSkin,
+                HerbariumSkin, SaddleSkin, StackSkin, ZineSkin, ChoirSkin, LumenSkin, DatamoshSkin, CypherSkin,
+                EightOhEightSkin, OvertureSkin, KeysSkin, HoarfrostSkin, PenzanceSkin, AnvilSkin, PorteiraSkin,
+                ParedaoSkin, CalcadaoSkin, LaserSkin, PhotocardSkin, LamplightSkin)
     }
 
     /**

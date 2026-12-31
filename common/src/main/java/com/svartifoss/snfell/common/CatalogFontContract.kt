@@ -24,7 +24,11 @@ object CatalogFontContract {
             "urbanist", "varela_round",
             // The families of the ten layouts the owner chose on 2026-12-30.
             "cinzel", "cormorant_garamond", "dm_sans", "instrument_serif", "monoton", "overpass", "oxanium",
-            "pacifico", "shadows_into_light", "share_tech_mono", "shrikhand", "sora", "space_mono", "vt323")
+            "pacifico", "shadows_into_light", "share_tech_mono", "shrikhand", "sora", "space_mono", "vt323",
+            // The families of the twenty layouts the owner chose on 2026-12-31.
+            "dm_serif_display", "zilla_slab", "anton", "oswald", "courier_prime", "playfair", "silkscreen", "dm_mono",
+            "unbounded", "bodoni_moda", "spectral", "libre_baskerville", "arvo", "bungee", "josefin_sans", "michroma",
+            "fredoka", "indie_flower", "nunito")
 
     /** Families that come with the system. */
     val SYSTEM: Set<String> = setOf(

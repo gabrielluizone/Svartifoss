@@ -215,7 +215,27 @@ private val ExpandedBundledFontResources: Map<String, Int> = mapOf(
         "shrikhand" to R.font.shrikhand_regular,
         "sora" to R.font.sora_regular,
         "space_mono" to R.font.space_mono_regular,
-        "vt323" to R.font.vt323_regular
+        "vt323" to R.font.vt323_regular,
+        // The families of the twenty layouts the owner chose on 2026-12-31, one for each kind of music.
+        "dm_serif_display" to R.font.dm_serif_display_regular,
+        "zilla_slab" to R.font.zilla_slab_regular,
+        "anton" to R.font.anton_regular,
+        "oswald" to R.font.oswald_regular,
+        "courier_prime" to R.font.courier_prime_regular,
+        "playfair" to R.font.playfair_display_regular,
+        "silkscreen" to R.font.silkscreen_regular,
+        "dm_mono" to R.font.dm_mono_regular,
+        "unbounded" to R.font.unbounded_regular,
+        "bodoni_moda" to R.font.bodoni_moda_regular,
+        "spectral" to R.font.spectral_regular,
+        "libre_baskerville" to R.font.libre_baskerville_regular,
+        "arvo" to R.font.arvo_regular,
+        "bungee" to R.font.bungee_regular,
+        "josefin_sans" to R.font.josefin_sans_regular,
+        "michroma" to R.font.michroma_regular,
+        "fredoka" to R.font.fredoka_regular,
+        "indie_flower" to R.font.indie_flower_regular,
+        "nunito" to R.font.nunito_regular
 )
 
 /** The file of a family that is in this app, for whoever builds a font of it by itself. */

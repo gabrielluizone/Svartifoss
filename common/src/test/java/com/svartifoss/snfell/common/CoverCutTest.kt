@@ -42,7 +42,11 @@ class CoverCutTest {
         assertEquals(CoverShape.MOON, CoverCut.shapeOf("classic", "moon"))
         assertNull(CoverCut.shapeOf("classic", CoverCut.AS_DESIGNED))
         assertEquals(setOf("satellite", "movement", "acoustic", "lunar", "ticket", "transit",
-                "side_a", "wheel", "bento", "cookie", "sonar", "rose_window"),
+                "side_a", "wheel", "bento", "cookie", "sonar", "rose_window",
+                // The twenty of 2026-12-31 all take the chosen shape.
+                "herbarium", "saddle", "stack", "zine", "choir", "lumen", "datamosh", "cypher", "eight_oh_eight",
+                "overture", "keys", "hoarfrost", "penzance", "anvil", "porteira", "paredao", "calcadao", "laser",
+                "photocard", "lamplight"),
                 SceneFaces.ALL.filter { it.hasCoverWindow }.map { it.key }.toSet())
     }
 }

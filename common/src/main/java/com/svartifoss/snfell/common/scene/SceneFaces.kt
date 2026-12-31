@@ -151,6 +151,7 @@ class SceneFace internal constructor(
 object SceneFaces {
     private val TITLE = setOf(SceneLine.Part.TITLE)
     private val SONG = setOf(SceneLine.Part.TITLE, SceneLine.Part.ARTIST)
+    private val UPPERCASE = TextCase.UPPERCASE.preferenceValue
 
     /** In the order they were approved in, which is the one the pickers have. */
     val ALL: List<SceneFace> = listOf(
@@ -274,7 +275,69 @@ object SceneFaces {
             },
             SceneFace(dressed = true, grounded = true, key = "contour", label = R.string.scene_contour, font = "overpass", clockFont = "space_mono",
                     timeFont = "space_mono", titleWeight = 800, drawsCover = false) { ContourScene },
-            SceneFace(dressed = true, grounded = true, key = "enso", label = R.string.scene_enso, font = "instrument_serif") { EnsoScene })
+            SceneFace(dressed = true, grounded = true, key = "enso", label = R.string.scene_enso, font = "instrument_serif") { EnsoScene },
+            // The twenty the owner chose on 2026-12-31, one for each kind of music. Each has its ground
+            // and its extras to switch off, and takes the chosen cover shape and filter; what they
+            // draw takes the cover's colours and moves with the song.
+            genre("herbarium", R.string.scene_herbarium, "dm_serif_display", clockFont = "dm_sans", timeFont = "dm_sans") {
+                HerbariumScene
+            },
+            genre("saddle", R.string.scene_saddle, "zilla_slab",
+                    own = mapOf(MiscPreferences.WEAR_TITLE_TEXT_CASE.key to UPPERCASE,
+                            MiscPreferences.WEAR_TITLE_FONT_TRACKING.key to "1")) { SaddleScene },
+            genre("stack", R.string.scene_stack, "anton", clockFont = "oswald", timeFont = "oswald",
+                    own = mapOf(MiscPreferences.WEAR_TITLE_TEXT_CASE.key to UPPERCASE,
+                            MiscPreferences.WEAR_TITLE_FONT_TRACKING.key to "1")) { StackScene },
+            genre("zine", R.string.scene_zine, "courier_prime", pictured = TITLE, filled = TITLE) { ZineScene },
+            genre("choir", R.string.scene_choir, "playfair", titleWeight = 700) { ChoirScene },
+            genre("lumen", R.string.scene_lumen, "montserrat",
+                    own = mapOf(MiscPreferences.WEAR_TITLE_FONT_TRACKING.key to "3",
+                            MiscPreferences.WEAR_ARTIST_TEXT_CASE.key to UPPERCASE,
+                            MiscPreferences.WEAR_ARTIST_FONT_TRACKING.key to "2")) { LumenScene },
+            genre("datamosh", R.string.scene_datamosh, "silkscreen", clockFont = "dm_mono", timeFont = "dm_mono",
+                    own = mapOf(MiscPreferences.WEAR_TITLE_TEXT_CASE.key to UPPERCASE)) { DatamoshScene },
+            genre("cypher", R.string.scene_cypher, "staatliches",
+                    own = mapOf(MiscPreferences.WEAR_TITLE_FONT_TRACKING.key to "1")) { CypherScene },
+            genre("eight_oh_eight", R.string.scene_eight_oh_eight, "unbounded", titleWeight = 800,
+                    own = mapOf(MiscPreferences.WEAR_TITLE_TEXT_CASE.key to UPPERCASE)) { EightOhEightScene },
+            genre("overture", R.string.scene_overture, "bodoni_moda", titleWeight = 500,
+                    own = mapOf(MiscPreferences.WEAR_ARTIST_TEXT_CASE.key to UPPERCASE,
+                            MiscPreferences.WEAR_ARTIST_FONT_TRACKING.key to "2")) { OvertureScene },
+            genre("keys", R.string.scene_keys, "spectral") { KeysScene },
+            genre("hoarfrost", R.string.scene_hoarfrost, "cormorant_garamond", titleWeight = 500, artistWeight = 500,
+                    own = mapOf(MiscPreferences.WEAR_TITLE_TEXT_CASE.key to UPPERCASE,
+                            MiscPreferences.WEAR_TITLE_FONT_TRACKING.key to "3",
+                            // Cold and grey until somebody chooses otherwise; the snow follows the cover.
+                            MiscPreferences.ALBUM_ART_FILTER.key to "moonlight")) { HoarfrostScene },
+            genre("penzance", R.string.scene_penzance, "libre_baskerville",
+                    own = mapOf(MiscPreferences.ALBUM_ART_FILTER.key to "vintage")) { PenzanceScene },
+            genre("anvil", R.string.scene_anvil, "russo_one",
+                    own = mapOf(MiscPreferences.WEAR_TITLE_TEXT_CASE.key to UPPERCASE,
+                            MiscPreferences.WEAR_TITLE_FONT_TRACKING.key to "1")) { AnvilScene },
+            genre("porteira", R.string.scene_porteira, "alfa_slab_one", clockFont = "arvo", timeFont = "arvo") { PorteiraScene },
+            genre("paredao", R.string.scene_paredao, "bungee", timeFont = "dm_sans", timeWeight = 500) { ParedaoScene },
+            genre("calcadao", R.string.scene_calcadao, "josefin_sans", titleWeight = 600, artistWeight = 300,
+                    clockWeight = 600) { CalcadaoScene },
+            genre("laser", R.string.scene_laser, "michroma",
+                    own = mapOf(MiscPreferences.WEAR_TITLE_TEXT_CASE.key to UPPERCASE,
+                            MiscPreferences.WEAR_TITLE_FONT_TRACKING.key to "2",
+                            MiscPreferences.WEAR_ARTIST_FONT_TRACKING.key to "1")) { LaserScene },
+            genre("photocard", R.string.scene_photocard, "fredoka", titleWeight = 600, clockWeight = 500) { PhotocardScene },
+            genre("lamplight", R.string.scene_lamplight, "indie_flower", clockFont = "nunito", timeFont = "nunito",
+                    clockWeight = 600) { LamplightScene })
+
+    /**
+     * One of the twenty layouts of 2026-12-31. All of them are pieces like the rest: their ground
+     * and extras switch off, and their cover takes the chosen shape and the chosen filter.
+     */
+    private fun genre(
+            key: String, @StringRes label: Int, font: String, clockFont: String = font, timeFont: String = font,
+            titleWeight: Int = 400, artistWeight: Int = 400, clockWeight: Int = 400, timeWeight: Int = 400,
+            pictured: Set<SceneLine.Part> = emptySet(), filled: Set<SceneLine.Part> = emptySet(),
+            own: Map<String, String> = emptyMap(), make: () -> Scene
+    ) = SceneFace(key, label, font = font, clockFont = clockFont, timeFont = timeFont, titleWeight = titleWeight,
+            artistWeight = artistWeight, clockWeight = clockWeight, timeWeight = timeWeight, hasCoverWindow = true,
+            dressed = true, grounded = true, pictured = pictured, filled = filled, own = own, make = make)
 
     private val byKey = ALL.associateBy { it.key }
 
