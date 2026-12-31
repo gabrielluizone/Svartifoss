@@ -35,8 +35,8 @@ fun attachPagerTabs(tabs: TabLayout, pager: ViewPager2,
     return mediator
 }
 
-/** Centres the names by their letters, as [CenteredLabel] does. TabLayout centres the line, which
- *  Google Sans fills to the top, so the names stood above an icon on the same row. */
+/** Centres the names by their letters, as [CenteredLabel] does. TabLayout centres the line, and
+ *  before Google Sans's padded box was corrected the names stood above an icon on the same row. */
 private fun centreNames(tabs: TabLayout) = tabs.addOnLayoutChangeListener { _, _, _, _, _, _, _, _, _ ->
     val strip = tabs.getChildAt(0) as? ViewGroup ?: return@addOnLayoutChangeListener
     for (tab in strip.children) {

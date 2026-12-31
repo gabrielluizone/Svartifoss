@@ -285,6 +285,7 @@
             android:layout_height="wrap_content"
             android:layout_gravity="center_horizontal|top"
             android:fontFamily="@font/google_sans"
+            android:includeFontPadding="false"
             android:paddingTop="5dp"
             android:textColor="@color/ambient_clock_color"
             android:textSize="15sp"

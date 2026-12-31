@@ -9,9 +9,11 @@ import androidx.appcompat.widget.AppCompatTextView
 /**
  * A text beside an icon, centered on the icon by its capitals.
  *
- * Google Sans keeps more room below the baseline than its capitals leave above them, so a line
- * centered by its box always rests a little high. Use this instead of a TextView for a text that
- * shares a row with an icon, and [CenteredTextBlock] when there is a description under it.
+ * A box is centred on the capitals only in fonts whose metrics put it there: the bundled Google
+ * Sans does since its correction (licenses/google-sans/MODIFICATIONS.txt), but a text may carry
+ * line spacing, or a font the user picked, that leaves its letters off the middle of the box.
+ * Use this instead of a TextView for a text that shares a row with an icon, and
+ * [CenteredTextBlock] when there is a description under it.
  */
 class CenteredLabel @JvmOverloads constructor(
         context: Context,

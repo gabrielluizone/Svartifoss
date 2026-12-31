@@ -3,10 +3,11 @@ package com.svartifoss.snfell.res
 import java.io.File
 import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 /**
- * Sixty-two bundled fonts carry corrected vertical metrics, and must keep carrying them.
+ * Sixty-five bundled fonts carry corrected vertical metrics, and must keep carrying them.
  *
  * Every renderer centres a line of text by its line box - Compose measures ascent..descent, a
  * `TextView` sized `wrap_content` is that box, and the phone preview's Canvas sites all place a
@@ -30,7 +31,7 @@ import org.junit.Test
  * Hence this.
  *
  * **Three bundled fonts were measured and deliberately left untouched**, because the same
- * mechanical correction that helps the sixty-two above would have made one of these worse or
+ * mechanical correction that helps the sixty-five above would have made one of these worse or
  * introduced a new defect rather than fixing one:
  * - `lobster_regular.ttf` - its digits already centre within 0.003 em; the earlier alarm on this
  *   font came from averaging its *capital letters*, and Lobster's capital L carries a decorative
@@ -124,7 +125,38 @@ class BundledFontMetricsTest {
             "michroma_regular.ttf" to (2224 to -688),
             "comfortaa_regular.ttf" to (1040 to -258),
             "epilogue_regular.ttf" to (1968 to -494),
-            "newsreader_regular.ttf" to (1906 to -570))
+            "newsreader_regular.ttf" to (1906 to -570),
+            // The app's own typeface: see licenses/google-sans/MODIFICATIONS.txt, and
+            // [paddedBoxes] for the second half of its correction.
+            "google_sans_regular.ttf" to (984 to -268),
+            "google_sans_bold.ttf" to (984 to -268),
+            "google_sans_flex.ttf" to (1968 to -536))
+
+    /**
+     * name -> (head.yMax, head.yMin): the box a `TextView` lays a line out in when
+     * `includeFontPadding` is on, which is every `TextView`, button, chip and tab that does not
+     * turn it off. Android takes that box from the font's bounding box, and upstream Google Sans
+     * gets its bounding box from a few Telugu conjuncts that hang almost a whole em below the
+     * baseline, so the box sat 0.22 em below the capitals' centre and every such label rose
+     * visibly inside its pill. Each is now centred on the flat capitals like the line box above,
+     * with its upstream height, so no padded line is any taller or shorter than it was.
+     */
+    private val paddedBoxes = mapOf(
+            "google_sans_regular.ttf" to (1484 to -768),
+            "google_sans_bold.ttf" to (1531 to -815),
+            "google_sans_flex.ttf" to (2124 to -691))
+
+    /** The height of each padded box upstream, which the correction keeps. */
+    private val upstreamPaddedTotals = mapOf(
+            "google_sans_regular.ttf" to 2252,
+            "google_sans_bold.ttf" to 2346,
+            "google_sans_flex.ttf" to 2815)
+
+    /** The flat capitals' height in each font's own units, which both boxes are centred on. */
+    private val capHeights = mapOf(
+            "google_sans_regular.ttf" to 716,
+            "google_sans_bold.ttf" to 716,
+            "google_sans_flex.ttf" to 1432)
 
     /**
      * The corrections that could not preserve their font's original box height - see each one's
@@ -247,7 +279,10 @@ class BundledFontMetricsTest {
                 "michroma_regular.ttf" to 2912,
                 "comfortaa_regular.ttf" to 1115,
                 "epilogue_regular.ttf" to 2050,
-                "newsreader_regular.ttf" to 2000)
+                "newsreader_regular.ttf" to 2000,
+                "google_sans_regular.ttf" to 1252,
+                "google_sans_bold.ttf" to 1252,
+                "google_sans_flex.ttf" to 2504)
         // The exact new total for each grown-box font, so a future edit cannot creep the growth
         // past what its MODIFICATIONS.txt actually documents.
         val grownTotals = mapOf(
@@ -325,6 +360,37 @@ class BundledFontMetricsTest {
                         metrics.descent)
             }
         }
+    }
+
+    @Test
+    fun `google sans centres its padded box on its capitals too`() {
+        paddedBoxes.forEach { (name, expected) ->
+            val (expectedTop, expectedBottom) = expected
+            val cap = capHeights.getValue(name)
+            fontCopies(name).forEach { file ->
+                val (top, bottom) = paddedBox(file)
+                assertEquals(
+                        "${file.path}: the font's bounding box is upstream's again, so every " +
+                                "label with font padding sits high in its pill. See " +
+                                "licenses/google-sans/MODIFICATIONS.txt.",
+                        expectedTop to expectedBottom,
+                        top to bottom)
+                assertEquals("$name: the padded box changed height",
+                        upstreamPaddedTotals.getValue(name), top - bottom)
+                assertTrue("$name: the padded box is not centred on the capitals",
+                        kotlin.math.abs(top + bottom - cap) <= 1)
+            }
+            val (ascent, descent) = corrected.getValue(name)
+            assertTrue("$name: the line box is not centred on the capitals",
+                    kotlin.math.abs(ascent + descent - cap) <= 1)
+        }
+    }
+
+    /** `head.yMax` and `head.yMin`, which Android reports as a font's top and bottom. */
+    private fun paddedBox(file: File): Pair<Int, Int> {
+        val bytes = file.readBytes()
+        val head = tableOffset(bytes, "head")
+        return bytes.int16(head + 42) to bytes.int16(head + 38)
     }
 
     /** Reads `head.unitsPerEm` and `hhea.ascent/descent` straight out of the TrueType tables. */

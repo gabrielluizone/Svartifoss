@@ -1,0 +1,68 @@
+Modifications to google_sans_regular.ttf and google_sans_bold.ttf
+=================================================================
+
+The SIL Open Font License permits modification and does not require this
+notice, but it is recorded for the same reason the other MODIFICATIONS.txt
+files in this repository are: a binary font file carries no diff, so without a
+written record a future re-download of the upstream release would silently
+undo the fix.
+
+The bundled copies of these fonts (mobile/src/main/res/font/ and
+wear/src/main/res/font/, byte-identical between the two apps) have been
+modified from the upstream release at https://github.com/googlefonts/googlesans.
+Only vertical metrics were changed; no glyph outline, character mapping, name
+table or Reserved Font Name was touched (this font declares none).
+
+  google_sans_regular.ttf
+  hhea.ascent           966  ->   984
+  hhea.descent         -286  ->  -268
+  OS/2.sTypoAscender    966  ->   984
+  OS/2.sTypoDescender  -286  ->  -268
+  head.yMax            1263  ->  1484
+  head.yMin            -989  ->  -768
+
+  google_sans_bold.ttf
+  hhea.ascent           966  ->   984
+  hhea.descent         -286  ->  -268
+  OS/2.sTypoAscender    966  ->   984
+  OS/2.sTypoDescender  -286  ->  -268
+  head.yMax            1319  ->  1531
+  head.yMin           -1027  ->  -815
+
+Why
+---
+
+Android lays a line of text out in one of two boxes. With includeFontPadding
+off (Compose, and the views that turn it off) the box is ascent..descent. With
+it on, which is the default for every TextView, button, chip and tab, the box
+is the font's bounding box (head.yMax..head.yMin). A centred label is centred
+by that box, so where the letters sit inside it decides whether they look
+centred.
+
+Upstream, the bounding box comes from a handful of Telugu below-base conjuncts
+that reach 989 units below the baseline (1027 in Bold). That put the padded
+box's centre 0.22 em below the centre of the capitals, so every label with
+font padding rose visibly inside its pill, chip or button: about 3 dp at 14 sp.
+The ascent..descent box was much closer, but still 0.018 em low.
+
+Both boxes are now centred on the flat capitals (E, F, H, I, L, 0..716), as
+in the other corrected fonts of this catalogue. Each keeps its upstream height
+(1252 and 2252 units in Regular, 1252 and 2346 in Bold), so no line, view or
+reserved height changes size; only where the letters sit inside the box moves.
+
+What it costs
+-------------
+
+Every Latin, Greek and Cyrillic letter and descender of Regular still fits
+inside both boxes (the deepest, Ç, reaches -237). In Bold the comma-below
+accents (Ģ, Ķ, Ļ, Ņ, Ŗ and the like) reach -285, 17 units
+past the new descent, a sliver a view with font padding off can cut at its
+bottom edge. The stacked Vietnamese accents reach 1000 and now pass the ascent
+by 16 units instead of 34. Twenty unencoded Telugu below-base forms reach past
+the new head.yMin, by at most 221 units, and can be cut by a padded view's
+bottom edge as they already were by every view with font padding off. The
+bounding box is no longer the exact union of every glyph; Android only uses it
+to pad lines.
+
+Pinned by BundledFontMetricsTest, so a re-download from upstream fails the
+build rather than silently reverting the fix.

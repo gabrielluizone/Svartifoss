@@ -1,0 +1,34 @@
+Modifications to google_sans_flex.ttf
+=====================================
+
+Recorded for the same reason as licenses/google-sans/MODIFICATIONS.txt, which
+explains the two boxes Android lays text out in. The bundled copies
+(mobile/src/main/res/font/ and wear/src/main/res/font/, byte-identical) have
+been modified from https://github.com/googlefonts/googlesans-flex. Only
+vertical metrics were changed; no outline, variation data, character mapping,
+name table or Reserved Font Name was touched (this font declares none).
+
+  hhea.ascent          1932  ->  1968
+  hhea.descent         -572  ->  -536
+  OS/2.sTypoAscender   1932  ->  1968
+  OS/2.sTypoDescender  -572  ->  -536
+  head.yMax            2210  ->  2124
+  head.yMin            -605  ->  -691
+
+Why
+---
+
+Both boxes are centred on the flat capitals (E, F, H, I, L, 0..1432 in this
+font's 2000-unit em), as for Google Sans. Upstream the ascent..descent box sat
+0.018 em low against them and the padded box 0.043 em high. Each keeps its
+upstream height (2504 and 2815 units), so nothing changes size.
+
+Every ordinary descender clears the new descent (Ç reaches -504). The
+comma-below accents (Ģ, Ķ, Ļ, Ņ, Ŗ and the like) reach -605, which already
+passed the old descent by 33 units and now passes the new one by 69, a sliver
+a view with font padding off can cut at its bottom edge. Every glyph still
+fits above head.yMin. The tallest marks reach 86 units above
+the new head.yMax, which only matters in a view with font padding on and no
+room above its text.
+
+Pinned by BundledFontMetricsTest.
