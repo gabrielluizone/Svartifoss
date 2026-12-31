@@ -293,6 +293,8 @@
         <item>split_tone</item>
     </string-array>
 
+    <string name="seek_acoustic_rosette">Acoustic rosette</string>
+    <string name="seek_ticket_barcode">Ticket barcode</string>
     <string-array name="wear_seek_layout_extra_entries">
         <item>Timeline (top)</item>
         <item>Timeline (bottom)</item>
@@ -305,6 +307,8 @@
         <item>Center stack</item>
         <item>Wave</item>
         <item>Edge ring (wave)</item>
+        <item>@string/seek_acoustic_rosette</item>
+        <item>@string/seek_ticket_barcode</item>
     </string-array>
     <string-array name="wear_seek_layout_extra_values" translatable="false">
         <item>timeline_top</item>
@@ -318,6 +322,8 @@
         <item>center_stack</item>
         <item>wave_timeline</item>
         <item>edge_wave</item>
+        <item>acoustic_rosette</item>
+        <item>ticket_barcode</item>
     </string-array>
 
     <string-array name="wear_quick_panel_style_extra_entries">

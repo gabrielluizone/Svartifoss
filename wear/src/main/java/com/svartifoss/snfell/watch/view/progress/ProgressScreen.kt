@@ -194,6 +194,7 @@ fun ProgressScreen(
                     update = { meter ->
                         meter.ground = ground
                         meter.progress = fraction
+                        meter.setSong(state.title, state.artist, state.durationMs)
                         meter.accentColor = appearance.triad.primary
                         meter.secondaryColor = appearance.triad.secondary
                         meter.tertiaryColor = appearance.triad.tertiary

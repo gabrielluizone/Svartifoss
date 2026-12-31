@@ -9,6 +9,7 @@ import com.svartifoss.snfell.common.MoonShadow
 import com.svartifoss.snfell.common.panel.PanelColors
 import com.svartifoss.snfell.common.panel.PanelSkin
 import com.svartifoss.snfell.common.panel.PanelSkins
+import com.svartifoss.snfell.common.meter.SongSeekMeter
 import com.svartifoss.snfell.common.panel.SeekSkinMeter
 import com.svartifoss.snfell.common.panel.SkinPen
 import com.svartifoss.snfell.common.scene.SceneTypes
@@ -8016,6 +8017,8 @@ class WatchPreviewView @JvmOverloads constructor(
         if (readoutShiftY != 0f || readoutShiftX != 0f) canvas.restore()
     }
 
+    private val songSeekMeter by lazy { SongSeekMeter() }
+
     private fun drawSeekSurface(
             canvas: Canvas,
             geometry: PreviewGeometry,
@@ -8031,10 +8034,21 @@ class WatchPreviewView @JvmOverloads constructor(
                 geometry.radius, dp, SeekPanelPlaces.edgeStroke(seekLayout))
         val ring = MeterTrack.Arc(geometry.cx, geometry.cy, metrics.radius - metrics.stroke / 2f,
                 metrics.startDegrees, metrics.sweepDegrees)
-        drawMeterOn(canvas, geometry, PreviewSurface.SEEK,
-                if (onEdge) listOf(ring) else emptyList(), metrics.stroke,
-                skin.takeIf { seekLayout != "wave_timeline" }) {
-            drawSeekMeter(canvas, geometry, dp)
+        val songTrack = when (seekLayout) {
+            "acoustic_rosette", "ticket_barcode" -> SongSeekMeter.track(
+                    seekLayout, geometry.cx, geometry.cy, geometry.radius * 2f, dp(1f))
+            else -> null
+        }
+        val tracks = if (onEdge) listOf(ring) else listOfNotNull(songTrack)
+        drawMeterOn(canvas, geometry, PreviewSurface.SEEK, tracks,
+                if (songTrack == null) metrics.stroke else dp(7f),
+                skin.takeIf { seekLayout != "wave_timeline" && songTrack == null }) {
+            if (songTrack == null) {
+                drawSeekMeter(canvas, geometry, dp)
+            } else {
+                songSeekMeter.draw(canvas, songTrack, songTitle(), songArtist(), progressFraction(),
+                        PanelColors(lit(skinColors.accent), lit(skinColors.secondary), lit(skinColors.tertiary)))
+            }
         }
         val readoutShift = dp(SeekPanelPlaces.readoutY(seekLayout))
         if (readoutShift != 0f) {

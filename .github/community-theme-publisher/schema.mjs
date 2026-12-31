@@ -70,7 +70,7 @@ function valueMinimumAppVersions() {
             seekStyle: Object.freeze([...layoutPanels50, ...standalonePanels50]),
             // The queue of Basalt is an older style, so it asks for nothing new.
             overlayStyle: Object.freeze([...layoutQueues50, ...standalonePanels50]),
-            seekLayout: Object.freeze(["edge_wave"]),
+            seekLayout: Object.freeze(["edge_wave", "acoustic_rosette", "ticket_barcode"]),
             transportStyle: Object.freeze(["dark_sides", "dark_center", "two_colors", "full_color", "white",
                 "translucent", "icons_only", "clear_glass", "frosted_glass", ...oneToneGlass50,
                 "glass_pill_light", "glass_pill_dark"]),

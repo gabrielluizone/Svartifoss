@@ -14,6 +14,7 @@ import com.svartifoss.snfell.common.MeterTrack
 import com.svartifoss.snfell.common.WavyProgress
 import com.svartifoss.snfell.common.panel.PanelColors
 import com.svartifoss.snfell.common.panel.PanelSkin
+import com.svartifoss.snfell.common.meter.SongSeekMeter
 import com.svartifoss.snfell.common.panel.SeekSkinMeter
 import com.svartifoss.snfell.common.panel.SkinPen
 import com.svartifoss.snfell.watch.view.panel.MeterGround
@@ -43,6 +44,8 @@ class OverlayProgressMeter @JvmOverloads constructor(
         VERTICAL_RIGHT("vertical_right"),
         DIAL("dial"),
         TWIN("twin"),
+        ROSETTE("acoustic_rosette"),
+        BARCODE("ticket_barcode"),
 
         /** The timeline's place, drawn as a travelling wave - see [playing]. */
         WAVE("wave_timeline");
@@ -115,6 +118,27 @@ class OverlayProgressMeter @JvmOverloads constructor(
         }
 
     private val meterGround = MeterGround()
+    private val songMeter by lazy { SongSeekMeter() }
+    private var title = ""
+    private var artist = ""
+    private var timed = false
+
+    fun setSong(title: String, artist: String, durationMs: Long) {
+        if (this.title == title && this.artist == artist && timed == (durationMs > 0L)) return
+        this.title = title
+        this.artist = artist
+        timed = durationMs > 0L
+        invalidate()
+    }
+
+    private fun songTrack() = SongSeekMeter.track(mode.layout, width / 2f, height / 2f,
+            min(width, height).toFloat(), resources.displayMetrics.density)
+
+    private val meterSkin: PanelSkin?
+        get() = when (mode) {
+            Mode.WAVE, Mode.ROSETTE, Mode.BARCODE -> null
+            else -> skin
+        }
 
     /** What the meter lies on - see [CircularVolumeBar.ground]. */
     var ground: GroundPicture?
@@ -133,6 +157,7 @@ class OverlayProgressMeter @JvmOverloads constructor(
             return MeterTrack.Line(x, height / 2f + half, x, height / 2f - half)
         }
         return when (mode) {
+            Mode.ROSETTE, Mode.BARCODE -> listOfNotNull(songTrack())
             Mode.TIMELINE, Mode.SEGMENTS, Mode.WAVE -> listOf(across(height / 2f + 25f * density))
             Mode.TIMELINE_TOP, Mode.SEGMENTS_TOP -> listOf(across(height * .27f))
             Mode.TIMELINE_BOTTOM, Mode.SEGMENTS_BOTTOM -> listOf(across(height * .73f))
@@ -150,9 +175,9 @@ class OverlayProgressMeter @JvmOverloads constructor(
     override fun onDraw(canvas: Canvas) {
         super.onDraw(canvas)
         meterGround.draw(canvas, width, height, 7f * resources.displayMetrics.density, mode,
-                skin.takeIf { mode != Mode.WAVE }, ::tracks) { ink ->
+                meterSkin, ::tracks) { ink ->
             // A layout's own meter keeps the colours it was made for, unless it is turned over.
-            if (ink == null || (skin != null && mode != Mode.WAVE && !ink.mirrored)) {
+            if (ink == null || (meterSkin != null && !ink.mirrored)) {
                 drawMeter(canvas)
             } else {
                 drawMeter(canvas, ink.lit(accentColor), ink.lit(secondaryColor), ink.lit(tertiaryColor))
@@ -169,13 +194,17 @@ class OverlayProgressMeter @JvmOverloads constructor(
         shownAccent = accentColor
         shownSecondary = secondaryColor
         val density = resources.displayMetrics.density
-        skin?.takeIf { mode != Mode.WAVE }?.let { chosen ->
+        meterSkin?.let { chosen ->
             SeekSkinMeter.panel(
                     skinPen.on(canvas), chosen, mode.layout, width.toFloat(), height.toFloat(),
                     progress, PanelColors(accentColor, secondaryColor, tertiaryColor))
             return
         }
         when (mode) {
+            Mode.ROSETTE, Mode.BARCODE -> songTrack()?.let { track ->
+                songMeter.draw(canvas, track, title, artist, progress.takeIf { timed },
+                        PanelColors(accentColor, secondaryColor, tertiaryColor))
+            }
             Mode.TIMELINE -> {
                 setHorizontalBounds(density, height / 2f + 25f * density, segmented = false)
                 drawTimeline(canvas, density)

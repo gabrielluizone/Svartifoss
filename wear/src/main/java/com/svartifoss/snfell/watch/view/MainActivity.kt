@@ -10039,6 +10039,7 @@ class MainActivity : WearCompanionWatchActivity(),
         binding.textSeekTime.translationY = SeekPanelPlaces.readoutY(seekPanelLayout) * density
         binding.seekOverlayMeter.apply {
             progress = fraction
+            setSong(classicTitleText, songArtist.orEmpty(), lastKnownDurationMs)
             accentColor = binding.seekBar.progressColor
             secondaryColor = resolvedProgressSecondaryAccent()
             tertiaryColor = resolvedProgressTertiaryAccent()

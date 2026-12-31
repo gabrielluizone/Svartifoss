@@ -183,7 +183,7 @@ object SeekPanelPlaces {
 
     /** How far the time gives way to the meter, in dp from the middle. */
     fun readoutY(layout: String): Float = when (layout) {
-        "timeline", "segments", "timeline_bottom", "segments_bottom", "wave_timeline" -> -18f
+        "timeline", "segments", "timeline_bottom", "segments_bottom", "wave_timeline", "ticket_barcode" -> -18f
         "timeline_top", "segments_top" -> 20f
         "dial" -> -42f
         else -> 0f
@@ -230,7 +230,9 @@ object SeekPanelPlaces {
                 Steps(five, ten, thirty).let { Controls(it.mirrored(), it, speed) }
 
         return when (layout) {
-            "timeline", "segments", "wave_timeline" ->
+            // Leave the outer band to Acoustic's diamonds, even on a 192 dp watch.
+            "acoustic_rosette" -> pairs(at(45f, -44f), at(59.5f, 0f), at(45f, 44f))
+            "timeline", "segments", "wave_timeline", "ticket_barcode" ->
                 pairs(at(52f, -50f), at(64f, -8f), at(44f, 56f))
             "timeline_bottom", "segments_bottom" ->
                 pairs(at(52f, -48f), at(64f, -4f), at(21f, 70f))

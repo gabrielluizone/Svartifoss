@@ -153,6 +153,8 @@
         <item>中央スタック</item>
         <item>波</item>
         <item>Edge ring (wave)</item>
+        <item>@string/seek_acoustic_rosette</item>
+        <item>@string/seek_ticket_barcode</item>
     </string-array>
     <string-array name="wear_quick_panel_style_extra_entries">
         <item>ソフト</item>

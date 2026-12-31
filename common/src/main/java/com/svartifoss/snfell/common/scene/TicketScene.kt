@@ -1,13 +1,14 @@
 package com.svartifoss.snfell.common.scene
 
-import android.graphics.RectF
-import com.svartifoss.snfell.common.TextCase
 import android.graphics.LinearGradient
 import android.graphics.Paint
 import android.graphics.Path
+import android.graphics.RectF
 import android.graphics.Shader
+import com.svartifoss.snfell.common.TextCase
 import com.svartifoss.snfell.common.TrackTimeFormat
 import com.svartifoss.snfell.common.color.Legibility
+import com.svartifoss.snfell.common.meter.Barcode
 import com.svartifoss.snfell.common.scene.SceneColors.Companion.faded
 import com.svartifoss.snfell.common.scene.SceneMath.CENTER
 import com.svartifoss.snfell.common.scene.SceneMath.halfWidth
@@ -34,8 +35,8 @@ internal object TicketScene : Scene() {
     private const val CORNER = 5f
 
     /** The room of the print. */
-    private const val PRINT = LEFT + 13f
-    private const val ROOM = TEAR - LEFT - 22f
+    internal const val PRINT = LEFT + 13f
+    internal const val ROOM = TEAR - LEFT - 22f
     private const val BARS_TOP = TOP + HEIGHT - 27f
     private const val BARS = 17f
 
@@ -84,7 +85,7 @@ internal object TicketScene : Scene() {
         private val artist = pen.fitted(name, song.type.artist.lettering(SMALL, most = 1.15f), ROOM - 34f,
                 SceneMath.LEAST_TEXT)
         private val by = pen.cut(name, artist, ROOM - 34f)
-        private val bars = barsOf(song.title, song.artist)
+        private val bars = Barcode.bars(song.title, song.artist, PRINT, ROOM)
         private var length = -1L
         private var says = ""
 
@@ -129,11 +130,7 @@ internal object TicketScene : Scene() {
                     pen.text(title.lines[line], PRINT, first + line * leading, lettering, titleInk, Paint.Align.LEFT)
                 }
             }
-            for (bar in bars.indices step 2) {
-                val inked = (bars[bar] - PRINT) / ROOM <= now.heard
-                canvas.drawRect(bars[bar], BARS_TOP, bars[bar] + bars[bar + 1], BARS_TOP + BARS,
-                        pen.fill(faded(ink, if (inked) 1f else .22f)))
-            }
+            Barcode.draw(canvas, pen.fill(ink), bars, PRINT, ROOM, BARS_TOP, BARS, ink, now.progress)
         }
 
         private fun fitted(title: String, pen: ScenePen): TextFit.Fitted {
@@ -141,20 +138,6 @@ internal object TicketScene : Scene() {
             return if (width(title, ONE_LINE) <= ROOM) TextFit.fit(title, heading.size, minOf(ONE_LINE, heading.size), 1, width = width) { _, _ -> ROOM }
                     else TextFit.fit(title, minOf(31f, heading.size), 17f, 2, width = width) { _, _ -> ROOM }
         }
-    }
-
-    /** The bars of a song from the left, each one as where it starts and how wide it is. */
-    internal fun barsOf(title: String, artist: String): FloatArray {
-        val random = SongRandom.of(title, artist)
-        val bars = ArrayList<Float>()
-        var x = PRINT
-        while (x < PRINT + ROOM - 1f) {
-            val width = .8f + (random.next() * 3f).toInt() * .9f
-            bars += x
-            bars += minOf(width, PRINT + ROOM - x)
-            x += width + 1f + (random.next() * 2f).toInt() * .9f
-        }
-        return bars.toFloatArray()
     }
 
     private fun paper(): Path = Path().apply {

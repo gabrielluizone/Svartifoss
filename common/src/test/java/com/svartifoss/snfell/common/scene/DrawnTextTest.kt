@@ -1,6 +1,7 @@
 package com.svartifoss.snfell.common.scene
 
 import com.svartifoss.snfell.common.FaceElements
+import com.svartifoss.snfell.common.meter.Barcode
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
@@ -138,9 +139,9 @@ class DrawnTextTest {
 
     @Test
     fun `the bar code fills its room and is the same one every time`() {
-        val bars = TicketScene.barsOf("Harbour Lights", "The Long Weekend")
-        assertTrue(bars.contentEquals(TicketScene.barsOf("Harbour Lights", "The Long Weekend")))
-        assertFalse(bars.contentEquals(TicketScene.barsOf("Harbour Lights", "Somebody Else")))
+        val bars = Barcode.bars("Harbour Lights", "The Long Weekend", 0f, 120f)
+        assertTrue(bars.contentEquals(Barcode.bars("Harbour Lights", "The Long Weekend", 0f, 120f)))
+        assertFalse(bars.contentEquals(Barcode.bars("Harbour Lights", "Somebody Else", 0f, 120f)))
         assertTrue("${bars.size / 2} bars", bars.size / 2 in 25..70)
         for (bar in 2 until bars.size step 2) {
             assertTrue("two bars touch", bars[bar] > bars[bar - 2] + bars[bar - 1])

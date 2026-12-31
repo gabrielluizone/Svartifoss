@@ -145,6 +145,8 @@
         <item>Bolha de tempo</item>
         <item>Tom dividido</item>
     </string-array>
+    <string name="seek_acoustic_rosette">Roseta do Acoustic</string>
+    <string name="seek_ticket_barcode">Código de barras do Ticket</string>
     <string-array name="wear_seek_layout_extra_entries">
         <item>Linha do tempo (superior)</item>
         <item>Linha do tempo (inferior)</item>
@@ -157,6 +159,8 @@
         <item>Pilha central</item>
         <item>Onda</item>
         <item>Edge ring (wave)</item>
+        <item>@string/seek_acoustic_rosette</item>
+        <item>@string/seek_ticket_barcode</item>
     </string-array>
 
     <string-array name="wear_quick_panel_style_extra_entries">

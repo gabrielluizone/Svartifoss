@@ -1,12 +1,13 @@
 package com.svartifoss.snfell.common.scene
 
-import android.graphics.Paint
-import android.graphics.RectF
 import android.graphics.Bitmap
+import android.graphics.Paint
 import android.graphics.Path
 import android.graphics.RadialGradient
+import android.graphics.RectF
 import android.graphics.Shader
 import com.svartifoss.snfell.common.TrackTimeFormat
+import com.svartifoss.snfell.common.meter.Rosette
 import com.svartifoss.snfell.common.scene.SceneColors.Companion.faded
 import com.svartifoss.snfell.common.scene.SceneColors.Companion.mix
 import com.svartifoss.snfell.common.scene.SceneColors.Companion.veil
@@ -16,8 +17,6 @@ import com.svartifoss.snfell.common.scene.SceneMath.smooth
 import com.svartifoss.snfell.common.scene.ScenePen.Companion.BLACK
 import com.svartifoss.snfell.common.scene.ScenePen.Companion.WHITE
 import kotlin.math.PI
-import kotlin.math.cos
-import kotlin.math.floor
 import kotlin.math.max
 import kotlin.math.sin
 
@@ -32,23 +31,10 @@ internal object AcousticScene : Scene() {
     private const val DARK = .56f
     private const val AROUND = 2f * PI.toFloat()
 
-    /** The rosette: [PIECES] diamonds between two circles, and a small triangle at each seam. */
-    private const val PIECES = 60
-    private const val INSIDE = 93.2f
-    private const val OUTSIDE = 105.4f
-    private const val MIDDLE = (INSIDE + OUTSIDE) / 2f
-    private const val SEAM = .05f
-
     private class StringOf(val y: Float, val width: Float, val swing: Float)
 
     private val STRINGS = listOf(StringOf(50.5f, 2.5f, 2.6f), StringOf(75.5f, 2.05f, 2.3f), StringOf(100f, 1.65f, 2f),
             StringOf(125f, 1.25f, 1.7f), StringOf(149.5f, 1f, 1.4f), StringOf(174f, .8f, 1.1f))
-
-    /**
-     * How many steps of the rosette are lit. Each piece takes three: its diamond, then the triangle
-     * above the seam that follows it, then the one below.
-     */
-    fun stepsAt(heard: Float): Int = floor(heard * PIECES * 3 + .5f).toInt().coerceIn(0, PIECES * 3)
 
     override fun prepare(song: SceneSong, pen: ScenePen): Prepared = Acoustic(song, pen)
 
@@ -67,9 +53,12 @@ internal object AcousticScene : Scene() {
         override fun draw(pen: ScenePen, now: SceneMoment) {
             pen.picture(guitar)
             window?.night(pen.canvas, now.moonHeard)
-            val steps = if (now.isMessage) 0 else stepsAt(now.heard)
+            val steps = if (now.isMessage) 0 else Rosette.stepsAt(now.progress)
             if (steps > 0) {
-                if (steps != sliced) cut(steps)
+                if (steps != sliced) {
+                    sliced = steps
+                    Rosette.litPart(slice, steps, CENTER, CENTER, 1f)
+                }
                 pen.canvas.drawPath(slice, pen.shade(lit))
             }
             if (!now.acousticStrings) return
@@ -99,51 +88,14 @@ internal object AcousticScene : Scene() {
             moveTo(CENTER - half, y)
             cubicTo(CENTER - half / 3f, y + by * 4f / 3f, CENTER + half / 3f, y + by * 4f / 3f, CENTER + half, y)
         }
-
-        /** The part of the rosette that is lit. Its ends run between the shapes and not through them. */
-        private fun cut(steps: Int) {
-            sliced = steps
-            slice.rewind()
-            if (steps == PIECES * 3) {
-                slice.addCircle(CENTER, CENTER, SceneMath.RADIUS, Path.Direction.CW)
-                return
-            }
-            val diamonds = (steps + 2) / 3
-            val turn = diamonds * AROUND / PIECES
-            val out = OUTSIDE + 1f
-            val inside = INSIDE - 1f
-            // The band over the lit diamonds, with the seams between them, and no triangle at either end.
-            slice.moveTo(across(inside, SEAM), up(inside, SEAM))
-            slice.lineTo(across(MIDDLE, 0f), up(MIDDLE, 0f))
-            slice.lineTo(across(out, SEAM), up(out, SEAM))
-            slice.arcTo(CENTER - out, CENTER - out, CENTER + out, CENTER + out, SEAM * DEGREES - 90f,
-                    (turn - 2 * SEAM) * DEGREES, false)
-            slice.lineTo(across(MIDDLE, turn), up(MIDDLE, turn))
-            slice.lineTo(across(inside, turn - SEAM), up(inside, turn - SEAM))
-            slice.arcTo(CENTER - inside, CENTER - inside, CENTER + inside, CENTER + inside,
-                    (turn - SEAM) * DEGREES - 90f, -(turn - 2 * SEAM) * DEGREES, false)
-            slice.close()
-            // Then the two at the seam after the last diamond, the upper one first.
-            if ((steps + 1) / 3 == diamonds) seam(turn, out)
-            if (steps / 3 == diamonds) seam(turn, inside)
-        }
-
-        private fun seam(turn: Float, foot: Float) {
-            slice.moveTo(across(foot, turn - SEAM), up(foot, turn - SEAM))
-            slice.lineTo(across(foot, turn + SEAM), up(foot, turn + SEAM))
-            slice.lineTo(across(MIDDLE, turn), up(MIDDLE, turn))
-            slice.close()
-        }
     }
-
-    private const val DEGREES = 360f / AROUND
 
     /** Where a string is seen while it rings: at its ends, and nearly there. */
     private val BLUR = floatArrayOf(-1f, -.6f, .6f, 1f)
 
-    /** A point at [radius], [turn] radians from the top. */
-    private fun across(radius: Float, turn: Float) = CENTER + radius * sin(turn)
-    private fun up(radius: Float, turn: Float) = CENTER - radius * cos(turn)
+    private fun rosette(pen: ScenePen, colors: SceneColors, lit: Boolean) = Rosette.draw(
+            pen.canvas, pen.fill(0), Path(), CENTER, CENTER, 1f, if (lit) Rosette.STEPS else 0,
+            colors.m[70], colors.s[80], colors.t[70])
 
     /** The cover in the dark of the mouth, and the rosette before anything of it is lit. */
     private fun guitar(song: SceneSong, pen: ScenePen, window: CoverWindow?): Bitmap = pen.paint(song.scale) {
@@ -171,31 +123,6 @@ internal object AcousticScene : Scene() {
             veil(cover.lightest(.3f, .59f, .7f, .67f), DARK, colors.m[80]),
             veil(cover.lightest(.4f, .74f, .6f, .82f), DARK, faded(WHITE, .7f)))
 
-    private fun rosette(pen: ScenePen, colors: SceneColors, lit: Boolean) {
-        for (piece in 0 until PIECES) {
-            val from = piece * AROUND / PIECES
-            val to = from + AROUND / PIECES
-            val middle = (from + to) / 2f
-            pen.canvas.drawPath(pen.shape {
-                moveTo(across(INSIDE, middle), up(INSIDE, middle))
-                lineTo(across(MIDDLE, to - .006f), up(MIDDLE, to - .006f))
-                lineTo(across(OUTSIDE, middle), up(OUTSIDE, middle))
-                lineTo(across(MIDDLE, from + .006f), up(MIDDLE, from + .006f))
-                close()
-            }, pen.fill(faded(if (piece % 2 == 1) colors.m[70] else colors.s[80], if (lit) 1f else .17f)))
-            for (inner in 0..1) {
-                val foot = if (inner == 0) INSIDE else OUTSIDE
-                val tip = MIDDLE + if (inner == 0) -1.6f else 1.6f
-                pen.canvas.drawPath(pen.shape {
-                    moveTo(across(foot, to - SEAM), up(foot, to - SEAM))
-                    lineTo(across(foot, to + SEAM), up(foot, to + SEAM))
-                    lineTo(across(tip, to), up(tip, to))
-                    close()
-                }, pen.fill(faded(colors.t[70], if (lit) .8f else .11f)))
-            }
-        }
-    }
-
     /** Without a cover one looks into the guitar itself: dark wood, its grain along the strings. */
     private fun wood(song: SceneSong, pen: ScenePen): Bitmap {
         val seed = SongRandom.seedOf(song.title, song.artist)
@@ -220,7 +147,7 @@ internal object AcousticScene : Scene() {
         !now.playing -> 0f
         now.acousticStrings && now.decorated -> 80f
         now.progress == null || now.durationMs <= 0L -> 0f
-        else -> AROUND * OUTSIDE * 1000f / now.durationMs
+        else -> AROUND * Rosette.OUTSIDE * 1000f / now.durationMs
     }
 
     override fun drawAlwaysOn(pen: ScenePen, now: SceneMoment) {

@@ -20,7 +20,7 @@ class PanelPlacesTest {
         val SEEK_LAYOUTS = listOf(
                 "edge", "edge_thin", "edge_thick", "edge_wave", "timeline", "timeline_top",
                 "timeline_bottom", "segments", "segments_top", "segments_bottom", "center_stack",
-                "vertical_left", "vertical_right", "dial", "twin", "wave_timeline")
+                "vertical_left", "vertical_right", "dial", "twin", "wave_timeline", "acoustic_rosette", "ticket_barcode")
 
         val VOLUME_LAYOUTS = listOf(
                 "edge", "edge_tall", "edge_right", "edge_top", "edge_bottom", "ring", "halo", "meter",
@@ -58,7 +58,7 @@ class PanelPlacesTest {
         val long = min(d * .68f, 132f) / 2f
         fun line(y: Float, half: Float, thick: Float) = Box(-half, y - thick, half, y + thick)
         return when (layout) {
-            "timeline", "segments", "wave_timeline" -> listOf(line(25f, long, 6.5f))
+            "timeline", "segments", "wave_timeline", "ticket_barcode" -> listOf(line(25f, long, 6.5f))
             "timeline_top", "segments_top" -> listOf(line(d * -.23f, long, 6.5f))
             "timeline_bottom", "segments_bottom" -> listOf(line(d * .23f, long, 6.5f))
             "twin" -> listOf(line(d * -.18f, long, 4f), line(d * .18f, long, 4f))

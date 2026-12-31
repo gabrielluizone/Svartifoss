@@ -7,6 +7,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.svartifoss.snfell.common.PlaybackPositionEstimate
 import com.svartifoss.snfell.common.PlaybackSpeeds
+import com.svartifoss.snfell.common.displayArtist
 import com.svartifoss.snfell.watch.communication.PhoneConnection
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.CancellationException
@@ -20,7 +21,9 @@ data class ProgressUiState(
         val positionMs: Long = 0L,
         val durationMs: Long = 0L,
         val playing: Boolean = false,
-        val speed: Float = 1f
+        val speed: Float = 1f,
+        val title: String = "",
+        val artist: String = ""
 )
 
 
@@ -47,7 +50,9 @@ class ProgressViewModel @Inject constructor(
                     positionMs = data.positionMs,
                     durationMs = data.durationMs,
                     playing = data.playing,
-                    speed = data.playbackSpeed)
+                    speed = data.playbackSpeed,
+                    title = data.title,
+                    artist = data.displayArtist())
         }
     }
 
