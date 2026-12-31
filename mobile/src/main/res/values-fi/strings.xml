@@ -1781,6 +1781,15 @@
     <string name="wear_font_orbitron_description">Kulmikas scifi-näyttöfontti — rohkea ja futuristinen</string>
     <string name="wear_font_caveat">Caveat</string>
     <string name="wear_font_caveat_description">Käsinkirjoitettu kaunokirjoitus — rento ja henkilökohtainen</string>
+    <string name="setting_wear_track_time_count">Ajan muoto</string>
+    <string name="setting_wear_track_time_count_description">Miten kappaleen aika näkyy jokaisessa asettelussa: kulunut aika, jäljellä oleva aika, pituuden kanssa tai kuten asettelu on piirretty.</string>
+    <string-array name="wear_track_time_count_entries">
+        <item>Kuten piirretty</item>
+        <item>Kulunut aika (2:00)</item>
+        <item>Jäljellä (−1:00)</item>
+        <item>Kulunut ja pituus (2:00 / 3:00)</item>
+        <item>Jäljellä, ilman miinusta (1:00)</item>
+    </string-array>
     <string name="setting_wear_track_time_mode">Kappaleajan näyttö</string>
     <string name="setting_wear_track_time_mode_description">Määrittää, milloin kappaleen sijainti (esim. 1:23 / 3:45) näkyy toistonäkymässä.</string>
     <string-array name="wear_track_time_mode_entries">

@@ -10,6 +10,7 @@ import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
 import com.svartifoss.snfell.common.MoonPhase
+import com.svartifoss.snfell.common.TrackTimeFormat
 import com.svartifoss.snfell.common.TransportColors
 import com.svartifoss.snfell.common.TransportRow
 import com.svartifoss.snfell.common.glass.GlassBehind
@@ -230,8 +231,8 @@ data class NowPlayingFaceState(
         /** Whether the "1:23 / 3:45" line should show - already combines the phone-synced
          *  track-time mode with whether a usable position exists, or the session is live. */
         val showTrackTime: Boolean = false,
-        /** Whether the time of a drawn layout counts up, or null for the way it was drawn. */
-        val timeCountsUp: Boolean? = null,
+        /** How every face writes its track time - see `TrackTimeFormat.readout` and [faceTrackTime]. */
+        val timeCount: TrackTimeFormat.Count = TrackTimeFormat.Count.DESIGN,
         val acousticStrings: Boolean = true,
         /** Whether a layout of `SceneFaces.DRESSED` draws its own ground, and its extras. */
         val sceneGround: Boolean = true,

@@ -2013,6 +2013,15 @@
         <item>لە کاتی seek و pause</item>
         <item>تەنها لە کاتی pause ـدا</item>
     </string-array>
+    <string name="setting_wear_track_time_count">شێوازی کات</string>
+    <string name="setting_wear_track_time_count_description">کاتی گۆرانی لە هەموو layoutێکدا چۆن دەردەکەوێت: کاتی ڕۆیشتوو، کاتی ماوە، لەگەڵ درێژی، یان وەک هەر layoutێک کێشراوە.</string>
+    <string-array name="wear_track_time_count_entries">
+        <item>وەک کێشراوە</item>
+        <item>کاتی ڕۆیشتوو (2:00)</item>
+        <item>کاتی ماوە (−1:00)</item>
+        <item>ڕۆیشتوو و درێژی (2:00 / 3:00)</item>
+        <item>کاتی ماوە، بێ نیشانەی کەم (1:00)</item>
+    </string-array>
     <string name="setting_wear_track_time_mode">پیشاندانی کاتی track</string>
     <string name="setting_wear_track_time_mode_description">کەی شوێنی track (بۆ نموونە 1:23 / 3:45) لە شاشەی now-playing پیشان بدرێت.</string>
     <string-array name="wear_track_time_mode_entries">

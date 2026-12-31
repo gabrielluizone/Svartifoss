@@ -1802,6 +1802,15 @@ Si cela vous arrive, vous pouvez activer cette option pour désactiver complète
     <string name="wear_font_orbitron_description">Affichage science-fiction anguleux — audacieux et futuriste</string>
     <string name="wear_font_caveat">Caveat</string>
     <string name="wear_font_caveat_description">Écriture manuscrite — décontractée et personnelle</string>
+    <string name="setting_wear_track_time_count">Format du temps</string>
+    <string name="setting_wear_track_time_count_description">Comment le temps du titre s’affiche dans chaque disposition : temps écoulé, temps restant, avec la durée, ou tel que chaque disposition a été dessinée.</string>
+    <string-array name="wear_track_time_count_entries">
+        <item>Tel que dessiné</item>
+        <item>Temps écoulé (2:00)</item>
+        <item>Temps restant (−1:00)</item>
+        <item>Écoulé et durée (2:00 / 3:00)</item>
+        <item>Restant, sans le moins (1:00)</item>
+    </string-array>
     <string name="setting_wear_track_time_mode">Affichage du temps du titre</string>
     <string name="setting_wear_track_time_mode_description">Moment où la position du titre (par ex. 1:23 / 3:45) est affichée sur l’écran de lecture.</string>
     <string-array name="wear_track_time_mode_entries">

@@ -32,6 +32,7 @@ import com.svartifoss.snfell.common.RoundScreenText
 import com.svartifoss.snfell.common.TextBlockPosition
 import com.svartifoss.snfell.common.TitleBand
 import com.svartifoss.snfell.R
+import com.svartifoss.snfell.common.TrackTimeFormat
 import com.svartifoss.snfell.watch.view.compose.FaceClock
 
 /**
@@ -297,11 +298,7 @@ private fun BoxScope.ArtistTextBlock(state: NowPlayingFaceState, screen: Dp) {
             }
             if (state.showTrackTime) {
                 TrackTimeText(
-                        stringResource(
-                                R.string.playback_time_format,
-                                formatFaceClockTime(state.positionMs),
-                                formatFaceClockTime(state.durationMs)
-                        ),
+                        faceTrackTime(state, TrackTimeFormat.Count.ELAPSED_WITH_LENGTH),
                         state = state,
                         color = Color.White.copy(alpha = .62f),
                         // The family this face *authored* the readout in, which is what

@@ -638,6 +638,10 @@ class PlayerEditorModelTest {
         assertFalse(PlayerEditorModel.appliesToFace(PlayerControl.SOURCE_ICON, "note"))
         assertFalse(PlayerEditorModel.appliesToFace(PlayerControl.TRACK_TIME_MODE, "carousel"))
         assertTrue(PlayerEditorModel.appliesToFace(PlayerControl.TRACK_TIME_COUNT, "countdown"))
-        assertFalse(PlayerEditorModel.appliesToFace(PlayerControl.TRACK_TIME_COUNT, "classic"))
+        // The time count reaches every face with a readout, not only the drawn layouts.
+        assertTrue(PlayerEditorModel.appliesToFace(PlayerControl.TRACK_TIME_COUNT, "classic"))
+        assertTrue(PlayerEditorModel.appliesToFace(PlayerControl.TRACK_TIME_COUNT, "expressive"))
+        assertFalse(PlayerEditorModel.appliesToFace(PlayerControl.TRACK_TIME_COUNT, "carousel"))
+        assertFalse(PlayerEditorModel.appliesToFace(PlayerControl.TRACK_TIME_COUNT, "metadata"))
     }
 }

@@ -1744,6 +1744,15 @@
     <string name="wear_font_orbitron_description">Ferningslaga vísindaskáldskaparbirtingarletur — djarft og framúrstefnulegt</string>
     <string name="wear_font_caveat">Caveat</string>
     <string name="wear_font_caveat_description">Handskrifuð skrautskrift — afslöppuð og persónuleg</string>
+    <string name="setting_wear_track_time_count">Tímasnið</string>
+    <string name="setting_wear_track_time_count_description">Hvernig tími lagsins birtist í hverju útliti: liðinn tími, tími eftir, með lengdinni eða eins og hvert útlit var teiknað.</string>
+    <string-array name="wear_track_time_count_entries">
+        <item>Eins og teiknað</item>
+        <item>Liðinn tími (2:00)</item>
+        <item>Tími eftir (−1:00)</item>
+        <item>Liðinn og lengd (2:00 / 3:00)</item>
+        <item>Tími eftir, án mínus (1:00)</item>
+    </string-array>
     <string name="setting_wear_track_time_mode">Birting lagtíma</string>
     <string name="setting_wear_track_time_mode_description">Hvenær lagstaða (t.d. 1:23 / 3:45) er sýnd á núspilunarskjánum.</string>
     <string-array name="wear_track_time_mode_entries">

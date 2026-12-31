@@ -1802,6 +1802,15 @@ Svartifoss कभी भी आपके नोटिफ़िकेशन क�
     <string name="wear_font_orbitron_description">चौकोर sci-fi डिस्प्ले — बोल्ड और भविष्यवादी</string>
     <string name="wear_font_caveat">Caveat</string>
     <string name="wear_font_caveat_description">हस्तलिखित स्क्रिप्ट — सहज और व्यक्तिगत</string>
+    <string name="setting_wear_track_time_count">समय का फ़ॉर्मैट</string>
+    <string name="setting_wear_track_time_count_description">हर लेआउट में ट्रैक का समय कैसे दिखे: बीता समय, बचा समय, अवधि के साथ, या जैसा हर लेआउट बनाया गया है।</string>
+    <string-array name="wear_track_time_count_entries">
+        <item>जैसा बनाया गया</item>
+        <item>बीता समय (2:00)</item>
+        <item>बचा समय (−1:00)</item>
+        <item>बीता समय और अवधि (2:00 / 3:00)</item>
+        <item>बचा समय, बिना माइनस (1:00)</item>
+    </string-array>
     <string name="setting_wear_track_time_mode">ट्रैक समय प्रदर्शन</string>
     <string name="setting_wear_track_time_mode_description">अभी चल रहे स्क्रीन पर ट्रैक की स्थिति (जैसे 1:23 / 3:45) कब दिखाई जाए।</string>
     <string-array name="wear_track_time_mode_entries">

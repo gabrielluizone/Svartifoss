@@ -1150,6 +1150,15 @@
         <item>slab</item>
     </string-array>
 
+    <string name="setting_wear_track_time_count">Zeitformat</string>
+    <string name="setting_wear_track_time_count_description">Wie die Titelzeit in jedem Layout erscheint: verstrichene Zeit, Restzeit, mit Länge oder so, wie das Layout gezeichnet ist.</string>
+    <string-array name="wear_track_time_count_entries">
+        <item>Wie gezeichnet</item>
+        <item>Verstrichen (2:00)</item>
+        <item>Restzeit (−1:00)</item>
+        <item>Verstrichen und Länge (2:00 / 3:00)</item>
+        <item>Restzeit ohne Minus (1:00)</item>
+    </string-array>
     <string name="setting_wear_track_time_mode">Anzeige der Titelzeit</string>
     <string name="setting_wear_track_time_mode_description">Wann die Titelposition (z. B. 1:23 / 3:45) auf dem Wiedergabebildschirm angezeigt wird.</string>
     <string-array name="wear_track_time_mode_entries">

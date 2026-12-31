@@ -149,9 +149,10 @@ internal object CassetteScene : Scene() {
 
     /** A paused song has one more, with the triangle in it. */
     private fun cellsOf(now: SceneMoment): Int {
-        // Time left has a sign before it.
+        // Time left has a sign before it, unless the user chose it without.
         val left = now.countsUp == false && now.progress != null && now.durationMs > 0L
-        val length = if (left) lengthOf(now.durationMs - now.positionMs) + 1 else lengthOf(now.positionMs)
+        val sign = if (now.timeCount.signed) 1 else 0
+        val length = if (left) lengthOf(now.durationMs - now.positionMs) + sign else lengthOf(now.positionMs)
         return length + if (now.playing) 0 else 1
     }
 
@@ -198,7 +199,8 @@ internal object CassetteScene : Scene() {
         if (now.progress == null) {
             add(digit(null, CENTER, 110f))
         } else {
-            val time = now.time(drawnUp = true)
+            // A tape counter has one number: with the length chosen, it counts up.
+            val time = now.time(drawnUp = true, withLength = false)
             val from = CENTER + CELL * (cellsOf(now) / 2f - time.length)
             time.forEachIndexed { index, letter -> add(digit(letter.toString(), from + CELL * (index + .5f), CELL)) }
         }

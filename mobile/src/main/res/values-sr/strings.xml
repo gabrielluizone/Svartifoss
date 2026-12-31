@@ -1782,6 +1782,15 @@
     <string name="wear_font_orbitron_description">Коцкасти sci-fi дисплеј — подебљан и футуристички</string>
     <string name="wear_font_caveat">Caveat</string>
     <string name="wear_font_caveat_description">Рукописни фонт — опуштен и личан</string>
+    <string name="setting_wear_track_time_count">Формат времена</string>
+    <string name="setting_wear_track_time_count_description">Како се време нумере приказује у сваком распореду: протекло, преостало, са трајањем или како је распоред нацртан.</string>
+    <string-array name="wear_track_time_count_entries">
+        <item>Како је нацртано</item>
+        <item>Протекло (2:00)</item>
+        <item>Преостало (−1:00)</item>
+        <item>Протекло и трајање (2:00 / 3:00)</item>
+        <item>Преостало, без минуса (1:00)</item>
+    </string-array>
     <string name="setting_wear_track_time_mode">Приказ времена нумере</string>
     <string name="setting_wear_track_time_mode_description">Одређује када се позиција нумере (нпр. 1:23 / 3:45) приказује на екрану за репродукцију.</string>
     <string-array name="wear_track_time_mode_entries">

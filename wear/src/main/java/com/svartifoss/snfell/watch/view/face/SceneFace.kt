@@ -1,6 +1,7 @@
 package com.svartifoss.snfell.watch.view.face
 
 import com.svartifoss.snfell.common.CoverFrame
+import com.svartifoss.snfell.common.TrackTimeFormat
 import com.svartifoss.snfell.watch.theme.FetchedFonts
 import com.svartifoss.snfell.watch.theme.UserFont
 import com.svartifoss.snfell.common.scene.SceneTypes
@@ -175,7 +176,7 @@ private fun SceneMoment.take(face: SceneFace, state: NowPlayingFaceState, colors
     showTitle = state.showTitle || song == null || SceneLine.Part.TITLE in face.fixed
     showArtist = if (song != null) song.showArtist else state.artist.isNotBlank()
     showTime = face.drawsTime && state.showTrackTime && song != null
-    countsUp = state.timeCountsUp
+    timeCount = state.timeCount
     acousticStrings = state.acousticStrings
     ground = state.sceneGround
     details = state.sceneDetails
@@ -520,8 +521,7 @@ private fun SceneText(
             }
         }
         SceneLine.Part.TIME -> {
-            val text = line.text ?: stringResource(R.string.playback_time_format,
-                    formatFaceClockTime(state.positionMs), formatFaceClockTime(state.durationMs))
+            val text = line.text ?: faceTrackTime(state, TrackTimeFormat.Count.ELAPSED_WITH_LENGTH)
             WithPausedMark(line, now, spec.scaled(size.value), place) {
                 // Its own family is given here at its real weight, which the setting alone is not.
                 TrackTimeText(

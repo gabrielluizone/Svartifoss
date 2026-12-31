@@ -1780,6 +1780,15 @@
     <string name="wear_font_orbitron_description">Paparan sci-fi bersegi — tebal dan futuristik</string>
     <string name="wear_font_caveat">Caveat</string>
     <string name="wear_font_caveat_description">Skrip tulisan tangan — santai dan peribadi</string>
+    <string name="setting_wear_track_time_count">Format masa</string>
+    <string name="setting_wear_track_time_count_description">Cara masa lagu dipaparkan pada setiap susun atur: masa berlalu, baki masa, dengan tempoh, atau seperti lukisan setiap susun atur.</string>
+    <string-array name="wear_track_time_count_entries">
+        <item>Seperti dilukis</item>
+        <item>Masa berlalu (2:00)</item>
+        <item>Baki masa (−1:00)</item>
+        <item>Berlalu dan tempoh (2:00 / 3:00)</item>
+        <item>Baki masa, tanpa tolak (1:00)</item>
+    </string-array>
     <string name="setting_wear_track_time_mode">Paparan masa trek</string>
     <string name="setting_wear_track_time_mode_description">Menentukan bila kedudukan trek (cth. 1:23 / 3:45) dipaparkan pada skrin sedang dimainkan.</string>
     <string-array name="wear_track_time_mode_entries">

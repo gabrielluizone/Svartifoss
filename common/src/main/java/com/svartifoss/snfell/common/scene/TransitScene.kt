@@ -113,8 +113,14 @@ internal object TransitScene : Scene() {
             SceneLine(SceneLine.Part.CLOCK, x = CENTER + 18f, y = 22f, size = 12.5f, color = faded(WHITE, .72f),
                     width = 54f, top = 9f),
             // It stays beside the train, but between the names of the two songs.
-            SceneLine(SceneLine.Part.TIME, TrackTimeFormat.format(
-                    if (now.countsUp == true) now.positionMs else now.durationMs - now.positionMs),
+            // It counts down without a sign, as the minutes to a station do, unless chosen otherwise.
+            SceneLine(SceneLine.Part.TIME,
+                    if (now.timeCount.withLength || now.timeCount == TrackTimeFormat.Count.REMAINING) {
+                        now.time(drawnUp = false)
+                    } else {
+                        TrackTimeFormat.format(
+                                if (now.countsUp == true) now.positionMs else now.durationMs - now.positionMs)
+                    },
                     x = NAMES, side = SceneLine.Side.START,
                     y = (lerp(LEAVES, ARRIVES, now.progress ?: 0f) + 4.4f).coerceIn(BLOCK_BOTTOM + 14f, NEXT - 11f),
                     size = 12f, color = faded(WHITE, .72f), width = 90f, top = BLOCK_BOTTOM))

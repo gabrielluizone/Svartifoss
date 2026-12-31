@@ -1239,7 +1239,18 @@ private fun DrawScope.drawShadingTreatment(
     }
 }
 
-internal fun formatFaceClockTime(timeMs: Long): String = TrackTimeFormat.format(timeMs)
+/**
+ * A face's track time as the user chose it ([NowPlayingFaceState.timeCount]), or as the face was
+ * [drawn] where nobody chose: [TrackTimeFormat.Count.ELAPSED_WITH_LENGTH] for the `1:23 / 3:45`
+ * faces, [TrackTimeFormat.Count.ELAPSED] for those that write the position alone. Every face writes
+ * its readout through this, as the phone's miniature does through the same `TrackTimeFormat.readout`,
+ * so a choice cannot reach one face and miss its neighbour.
+ */
+internal fun faceTrackTime(
+        state: NowPlayingFaceState,
+        drawn: TrackTimeFormat.Count,
+        positionMs: Long = state.positionMs
+): String = TrackTimeFormat.readout(state.timeCount, positionMs, state.durationMs, drawn)
 
 /**
  * Vertical offset shared by Expressive and Material for their interactive track-time readout.

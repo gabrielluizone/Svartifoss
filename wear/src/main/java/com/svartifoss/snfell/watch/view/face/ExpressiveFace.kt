@@ -331,11 +331,7 @@ fun ExpressiveFace(state: NowPlayingFaceState, listener: NowPlayingFaceListener)
             val timeOffset = centeredTransportTrackTimeOffset(
                     screen, state.miniButtonsTopFraction)
             TrackTimeText(
-                    text = stringResource(
-                            R.string.playback_time_format,
-                            formatFaceTime(shownPositionMs),
-                            formatFaceTime(state.durationMs)
-                    ),
+                    text = faceTrackTime(state, TrackTimeFormat.Count.ELAPSED_WITH_LENGTH, shownPositionMs),
                     state = state,
                     color = if (scrubbing) Color.White else Color.White.copy(alpha = 0.7f),
                     fontSize = FaceGeometry.CuratedText.TRANSPORT_TIME_SP.sp,
@@ -586,8 +582,6 @@ private fun AmbientCookie(
         }
     }
 }
-
-private fun formatFaceTime(timeMs: Long): String = TrackTimeFormat.format(timeMs)
 
 /** Polar angle of [pos] around [center] as a 0f..1f fraction, measured clockwise from 12
  *  o'clock - the same mapping the classic CircularProgressSeekBar uses, so a given finger

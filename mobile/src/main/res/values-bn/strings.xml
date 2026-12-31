@@ -1781,6 +1781,15 @@
     <string name="wear_font_orbitron_description">চৌকো সাই-ফাই ডিসপ্লে — মোটা ও ভবিষ্যতধর্মী</string>
     <string name="wear_font_caveat">Caveat</string>
     <string name="wear_font_caveat_description">হাতে লেখা স্ক্রিপ্ট — ক্যাজুয়াল ও ব্যক্তিগত</string>
+    <string name="setting_wear_track_time_count">সময়ের ফরম্যাট</string>
+    <string name="setting_wear_track_time_count_description">প্রতিটি লেআউটে ট্র্যাকের সময় কীভাবে দেখাবে: চলে যাওয়া সময়, বাকি সময়, দৈর্ঘ্যসহ, বা প্রতিটি লেআউট যেভাবে আঁকা।</string>
+    <string-array name="wear_track_time_count_entries">
+        <item>যেভাবে আঁকা</item>
+        <item>চলে যাওয়া সময় (2:00)</item>
+        <item>বাকি সময় (−1:00)</item>
+        <item>চলে যাওয়া ও দৈর্ঘ্য (2:00 / 3:00)</item>
+        <item>বাকি সময়, মাইনাস ছাড়া (1:00)</item>
+    </string-array>
     <string name="setting_wear_track_time_mode">ট্র্যাক সময় প্রদর্শন</string>
     <string name="setting_wear_track_time_mode_description">নাও-প্লেয়িং স্ক্রিনে ট্র্যাকের অবস্থান (যেমন 1:23 / 3:45) কখন দেখানো হবে।</string>
     <string-array name="wear_track_time_mode_entries">

@@ -1783,6 +1783,15 @@
     <string name="wear_font_orbitron_description">Hranaté sci-fi zobrazovacie písmo — výrazné a futuristické</string>
     <string name="wear_font_caveat">Caveat</string>
     <string name="wear_font_caveat_description">Ručne písané písmo — neformálne a osobné</string>
+    <string name="setting_wear_track_time_count">Formát času</string>
+    <string name="setting_wear_track_time_count_description">Ako sa čas skladby zobrazuje v každom rozložení: uplynutý, zostávajúci, s dĺžkou alebo tak, ako bolo rozloženie nakreslené.</string>
+    <string-array name="wear_track_time_count_entries">
+        <item>Podľa návrhu</item>
+        <item>Uplynutý čas (2:00)</item>
+        <item>Zostávajúci čas (−1:00)</item>
+        <item>Uplynutý a dĺžka (2:00 / 3:00)</item>
+        <item>Zostávajúci, bez mínus (1:00)</item>
+    </string-array>
     <string name="setting_wear_track_time_mode">Zobrazenie času skladby</string>
     <string name="setting_wear_track_time_mode_description">Určuje, kedy sa poloha skladby (napr. 1:23 / 3:45) zobrazuje na obrazovke prehrávania.</string>
     <string-array name="wear_track_time_mode_entries">

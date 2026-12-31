@@ -1780,6 +1780,15 @@
     <string name="wear_font_orbitron_description">角張ったSF風ディスプレイ — 太く未来的</string>
     <string name="wear_font_caveat">Caveat</string>
     <string name="wear_font_caveat_description">手書きスクリプト — カジュアルで個性的</string>
+    <string name="setting_wear_track_time_count">時間の表示形式</string>
+    <string name="setting_wear_track_time_count_description">各レイアウトでの再生時間の表示：経過時間、残り時間、曲の長さ付き、または各レイアウトのデザインどおり。</string>
+    <string-array name="wear_track_time_count_entries">
+        <item>デザインどおり</item>
+        <item>経過時間 (2:00)</item>
+        <item>残り時間 (−1:00)</item>
+        <item>経過時間と長さ (2:00 / 3:00)</item>
+        <item>残り時間、マイナスなし (1:00)</item>
+    </string-array>
     <string name="setting_wear_track_time_mode">トラック時間の表示</string>
     <string name="setting_wear_track_time_mode_description">再生画面でトラック位置（例: 1:23 / 3:45）を表示するタイミングです。</string>
     <string-array name="wear_track_time_mode_entries">

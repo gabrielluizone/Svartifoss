@@ -1780,6 +1780,15 @@
     <string name="wear_font_orbitron_description">方正科幻顯示字體 — 粗獷而未來感</string>
     <string name="wear_font_caveat">Caveat</string>
     <string name="wear_font_caveat_description">手寫字體 — 休閒且個人化</string>
+    <string name="setting_wear_track_time_count">時間格式</string>
+    <string name="setting_wear_track_time_count_description">每個版面配置中曲目時間的顯示方式：已播放、剩餘、附帶總長度，或依各版面配置的設計。</string>
+    <string-array name="wear_track_time_count_entries">
+        <item>依設計</item>
+        <item>已播放 (2:00)</item>
+        <item>剩餘 (−1:00)</item>
+        <item>已播放與總長度 (2:00 / 3:00)</item>
+        <item>剩餘，不含負號 (1:00)</item>
+    </string-array>
     <string name="setting_wear_track_time_mode">曲目時間顯示</string>
     <string name="setting_wear_track_time_mode_description">設定何時在播放中畫面顯示曲目位置（例如 1:23 / 3:45）。</string>
     <string-array name="wear_track_time_mode_entries">

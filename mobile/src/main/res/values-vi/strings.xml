@@ -1801,6 +1801,15 @@ Nếu gặp tình trạng này, bạn có thể bật tùy chọn để tắt ho
     <string name="wear_font_orbitron_description">Kiểu hiển thị khoa học viễn tưởng vuông vức — táo bạo và tương lai</string>
     <string name="wear_font_caveat">Caveat</string>
     <string name="wear_font_caveat_description">Chữ viết tay — gần gũi và cá nhân</string>
+    <string name="setting_wear_track_time_count">Định dạng thời gian</string>
+    <string name="setting_wear_track_time_count_description">Cách hiển thị thời gian bài hát trên mọi bố cục: thời gian đã phát, thời gian còn lại, kèm độ dài hoặc theo cách từng bố cục được vẽ.</string>
+    <string-array name="wear_track_time_count_entries">
+        <item>Theo cách vẽ</item>
+        <item>Đã phát (2:00)</item>
+        <item>Còn lại (−1:00)</item>
+        <item>Đã phát và độ dài (2:00 / 3:00)</item>
+        <item>Còn lại, không dấu trừ (1:00)</item>
+    </string-array>
     <string name="setting_wear_track_time_mode">Hiển thị thời gian bài hát</string>
     <string name="setting_wear_track_time_mode_description">Thời điểm vị trí bài hát (ví dụ 1:23 / 3:45) được hiển thị trên màn hình đang phát.</string>
     <string-array name="wear_track_time_mode_entries">

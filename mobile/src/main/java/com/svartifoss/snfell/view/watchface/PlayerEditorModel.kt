@@ -591,8 +591,8 @@ internal object PlayerEditorModel {
         // The digits of a layout that is made of its time are always there.
         PlayerControl.TRACK_TIME_MODE ->
             FaceElements.drawsTrackTime(face) && !FaceElements.isFixed(face, SceneLine.Part.TIME)
-        // Only the drawn layouts write one time, which can count up or down.
-        PlayerControl.TRACK_TIME_COUNT -> SceneFaces.of(face) != null && FaceElements.drawsTrackTime(face)
+        // Every face with a readout writes it the way chosen there - see FaceElements.countsTrackTime.
+        PlayerControl.TRACK_TIME_COUNT -> FaceElements.countsTrackTime(face)
         else -> true
     }
 

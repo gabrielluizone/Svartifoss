@@ -1151,6 +1151,15 @@
         <item>slab</item>
     </string-array>
 
+    <string name="setting_wear_track_time_count">Формат времени</string>
+    <string name="setting_wear_track_time_count_description">Как время трека показывается в каждой раскладке: прошедшее, оставшееся, вместе с длительностью или так, как нарисована раскладка.</string>
+    <string-array name="wear_track_time_count_entries">
+        <item>Как нарисовано</item>
+        <item>Прошло (2:00)</item>
+        <item>Осталось (−1:00)</item>
+        <item>Прошло и длительность (2:00 / 3:00)</item>
+        <item>Осталось, без минуса (1:00)</item>
+    </string-array>
     <string name="setting_wear_track_time_mode">Отображение времени трека</string>
     <string name="setting_wear_track_time_mode_description">Когда позиция трека (например, 1:23 / 3:45) отображается на экране воспроизведения.</string>
     <string-array name="wear_track_time_mode_entries">

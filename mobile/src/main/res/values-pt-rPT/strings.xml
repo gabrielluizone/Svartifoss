@@ -1297,6 +1297,15 @@
         <item>slab</item>
     </string-array>
 
+    <string name="setting_wear_track_time_count">Formato do tempo</string>
+    <string name="setting_wear_track_time_count_description">Como o tempo da faixa aparece em cada esquema: tempo decorrido, tempo restante, com a duração ou tal como cada esquema foi desenhado.</string>
+    <string-array name="wear_track_time_count_entries">
+        <item>Tal como desenhado</item>
+        <item>Tempo decorrido (2:00)</item>
+        <item>Tempo restante (−1:00)</item>
+        <item>Decorrido e duração (2:00 / 3:00)</item>
+        <item>Restante, sem o menos (1:00)</item>
+    </string-array>
     <string name="setting_wear_track_time_mode">Apresentação do tempo da faixa</string>
     <string name="setting_wear_track_time_mode_description">Quando a posição da faixa (por exemplo, 1:23 / 3:45) é mostrada no ecrã de reprodução.</string>
     <string-array name="wear_track_time_mode_entries">

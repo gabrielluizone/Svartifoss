@@ -1141,6 +1141,15 @@
         <item>slab</item>
     </string-array>
 
+    <string name="setting_wear_track_time_count">Formato del tiempo</string>
+    <string name="setting_wear_track_time_count_description">Cómo se muestra el tiempo de la pista en cada diseño: transcurrido, restante, con la duración o como se dibujó cada diseño.</string>
+    <string-array name="wear_track_time_count_entries">
+        <item>Como se dibujó</item>
+        <item>Transcurrido (2:00)</item>
+        <item>Restante (−1:00)</item>
+        <item>Transcurrido y duración (2:00 / 3:00)</item>
+        <item>Restante, sin signo menos (1:00)</item>
+    </string-array>
     <string name="setting_wear_track_time_mode">Visualización de tiempo de pista</string>
     <string name="setting_wear_track_time_mode_description">Cuándo se muestra la posición de la pista (por ejemplo, 1:23 / 3:45) en la pantalla de reproducción.</string>
     <string-array name="wear_track_time_mode_entries">

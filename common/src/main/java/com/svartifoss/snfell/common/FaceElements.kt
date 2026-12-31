@@ -117,4 +117,12 @@ object FaceElements {
     fun drawsSourceIcon(face: String?): Boolean = face in SOURCE_ICON_FACES
 
     fun drawsTrackTime(face: String?): Boolean = face in TRACK_TIME_FACES
+
+    /**
+     * Whether [face] writes its track time as a readout that the time count
+     * ([MiscPreferences.WEAR_TRACK_TIME_COUNT]) can change: every face that draws one but
+     * **metadata**, whose live position is a row of its table, labelled as the position and written
+     * to the millisecond, so a time left there would contradict its own label.
+     */
+    fun countsTrackTime(face: String?): Boolean = drawsTrackTime(face) && face != "metadata"
 }

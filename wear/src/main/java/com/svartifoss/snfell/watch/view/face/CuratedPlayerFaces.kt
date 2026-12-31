@@ -1,5 +1,6 @@
 package com.svartifoss.snfell.watch.view.face
 
+import com.svartifoss.snfell.common.TrackTimeFormat
 import com.svartifoss.snfell.watch.util.WatchMotion
 import com.svartifoss.snfell.watch.view.rememberDrawnProgress
 import androidx.compose.animation.core.LinearEasing
@@ -426,11 +427,7 @@ private fun BoxScope.ImmersiveComposition(
                 // Track time in the same MM:SS / MM:SS form as Poster/Studio (TrackFooter).
                 if (state.showTrackTime) {
                     TrackTimeText(
-                            stringResource(
-                                    R.string.playback_time_format,
-                                    formatFaceClockTime(state.positionMs),
-                                    formatFaceClockTime(state.durationMs)
-                            ),
+                            faceTrackTime(state, TrackTimeFormat.Count.ELAPSED_WITH_LENGTH),
                             state = state,
                             color = Color.White.copy(alpha = .70f),
                             fontSize = FaceGeometry.Immersive.TRACK_TIME_SP.sp,
@@ -1581,8 +1578,7 @@ private fun BoxScope.TrackFooter(
     // TitleBand holds the clamp so a block of text above this line can stop where it really is.
     val clampedY = screen * state.trackFooterOffset(y / screen, screen)
     TrackTimeText(
-            text = stringResource(R.string.playback_time_format,
-                    formatFaceClockTime(state.positionMs), formatFaceClockTime(state.durationMs)),
+            text = faceTrackTime(state, TrackTimeFormat.Count.ELAPSED_WITH_LENGTH),
             state = state,
             color = color, fontSize = fontSize, lineHeight = fontSize, fontFamily = fontFamily,
             letterSpacing = letterSpacing,
@@ -2174,11 +2170,7 @@ private fun BoxScope.MaterialComposition(
 
     if (state.showTrackTime) {
         TrackTimeText(
-                text = stringResource(
-                        R.string.playback_time_format,
-                        formatFaceClockTime(state.positionMs),
-                        formatFaceClockTime(state.durationMs)
-                ),
+                text = faceTrackTime(state, TrackTimeFormat.Count.ELAPSED_WITH_LENGTH),
                 state = state,
                 color = Color.White.copy(alpha = .70f),
                 fontSize = FaceGeometry.CuratedText.TRANSPORT_TIME_SP.sp,

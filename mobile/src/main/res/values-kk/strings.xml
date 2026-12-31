@@ -1801,6 +1801,15 @@ Svartifoss хабарландыруларыңыздың мазмұнын ешқ�
     <string name="wear_font_orbitron_description">Шаршы sci-fi дисплей — батыл және футуристік</string>
     <string name="wear_font_caveat">Caveat</string>
     <string name="wear_font_caveat_description">Қолжазба стиль — еркін және жеке</string>
+    <string name="setting_wear_track_time_count">Уақыт пішімі</string>
+    <string name="setting_wear_track_time_count_description">Әр орналасуда трек уақыты қалай көрсетіледі: өткен уақыт, қалған уақыт, ұзақтығымен бірге немесе әр орналасу салынғандай.</string>
+    <string-array name="wear_track_time_count_entries">
+        <item>Салынғандай</item>
+        <item>Өткен уақыт (2:00)</item>
+        <item>Қалған уақыт (−1:00)</item>
+        <item>Өткені және ұзақтығы (2:00 / 3:00)</item>
+        <item>Қалған уақыт, минуссыз (1:00)</item>
+    </string-array>
     <string name="setting_wear_track_time_mode">Трек уақытын көрсету</string>
     <string name="setting_wear_track_time_mode_description">Қазір ойнатылып жатқан экранда трек орны (мысалы, 1:23 / 3:45) қашан көрсетілетіні.</string>
     <string-array name="wear_track_time_mode_entries">

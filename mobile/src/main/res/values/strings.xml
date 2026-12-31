@@ -2704,17 +2704,21 @@
         <item>drag_paused</item>
         <item>paused</item>
     </string-array>
-    <string name="setting_wear_track_time_count">Time counts</string>
-    <string name="setting_wear_track_time_count_description">Up with the song, down to its end, or the way each layout was drawn.</string>
+    <string name="setting_wear_track_time_count">Time format</string>
+    <string name="setting_wear_track_time_count_description">How the track time reads on every layout: time played, time left, with the length, or the way each layout was drawn.</string>
     <string-array name="wear_track_time_count_entries">
         <item>As drawn</item>
-        <item>Up</item>
-        <item>Down</item>
+        <item>Time played (2:00)</item>
+        <item>Time left (−1:00)</item>
+        <item>Played and length (2:00 / 3:00)</item>
+        <item>Time left, no minus (1:00)</item>
     </string-array>
     <string-array name="wear_track_time_count_values" translatable="false">
         <item>design</item>
         <item>elapsed</item>
         <item>remaining</item>
+        <item>elapsed_total</item>
+        <item>remaining_unsigned</item>
     </string-array>
     <string name="setting_wear_track_time_mode">Track time display</string>
     <string name="setting_wear_track_time_mode_description">When the track position (e.g. 1:23 / 3:45) is shown on the now-playing screen.</string>

@@ -1782,6 +1782,15 @@
     <string name="wear_font_orbitron_description">תצוגת מדע בדיוני מרובעת — מודגשת ועתידנית</string>
     <string name="wear_font_caveat">Caveat</string>
     <string name="wear_font_caveat_description">כתב יד — קליל ואישי</string>
+    <string name="setting_wear_track_time_count">תבנית זמן</string>
+    <string name="setting_wear_track_time_count_description">איך זמן הרצועה מוצג בכל פריסה: זמן שעבר, זמן שנותר, עם האורך, או כפי שכל פריסה עוצבה.</string>
+    <string-array name="wear_track_time_count_entries">
+        <item>כפי שעוצב</item>
+        <item>זמן שעבר (2:00)</item>
+        <item>זמן שנותר (−1:00)</item>
+        <item>שעבר ואורך (2:00 / 3:00)</item>
+        <item>זמן שנותר, בלי מינוס (1:00)</item>
+    </string-array>
     <string name="setting_wear_track_time_mode">תצוגת זמן רצועה</string>
     <string name="setting_wear_track_time_mode_description">קובע מתי מיקום הרצועה (למשל 1:23 / 3:45) מוצג במסך ההשמעה.</string>
     <string-array name="wear_track_time_mode_entries">

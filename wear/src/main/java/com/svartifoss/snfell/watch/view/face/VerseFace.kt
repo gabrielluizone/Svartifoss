@@ -41,6 +41,7 @@ import com.svartifoss.snfell.common.LyricLine
 import com.svartifoss.snfell.common.LyricsParser
 import com.svartifoss.snfell.common.MusicGlyphs
 import com.svartifoss.snfell.common.RoundScreenText
+import com.svartifoss.snfell.common.TrackTimeFormat
 import com.svartifoss.snfell.watch.view.rememberLineProgress
 import com.svartifoss.snfell.watch.view.compose.KaraokeLyricLine
 import com.svartifoss.snfell.watch.view.compose.rememberLyricText
@@ -467,7 +468,7 @@ private fun androidx.compose.foundation.layout.BoxWithConstraintsScope.ElapsedTi
     if (!state.showTrackTime) return
 
     TrackTimeText(
-            text = formatFaceClockTime(state.positionMs),
+            text = faceTrackTime(state, TrackTimeFormat.Count.ELAPSED),
             state = state,
             color = Color.White.copy(alpha = 0.62f),
             fontSize = FaceGeometry.Verse.TIME_SP.sp,

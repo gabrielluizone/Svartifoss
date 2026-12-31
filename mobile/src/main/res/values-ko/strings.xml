@@ -1780,6 +1780,15 @@
     <string name="wear_font_orbitron_description">각진 SF 디스플레이 — 굵고 미래적</string>
     <string name="wear_font_caveat">Caveat</string>
     <string name="wear_font_caveat_description">손글씨 스크립트 — 캐주얼하고 개인적</string>
+    <string name="setting_wear_track_time_count">시간 형식</string>
+    <string name="setting_wear_track_time_count_description">모든 레이아웃에서 트랙 시간이 표시되는 방식: 경과 시간, 남은 시간, 전체 길이와 함께, 또는 각 레이아웃의 디자인대로.</string>
+    <string-array name="wear_track_time_count_entries">
+        <item>디자인대로</item>
+        <item>경과 시간 (2:00)</item>
+        <item>남은 시간 (−1:00)</item>
+        <item>경과 시간과 길이 (2:00 / 3:00)</item>
+        <item>남은 시간, 마이너스 없이 (1:00)</item>
+    </string-array>
     <string name="setting_wear_track_time_mode">트랙 시간 표시</string>
     <string name="setting_wear_track_time_mode_description">현재 재생 화면에서 트랙 위치(예: 1:23 / 3:45)가 표시되는 시점을 설정합니다.</string>
     <string-array name="wear_track_time_mode_entries">

@@ -1806,6 +1806,15 @@ Svartifoss — أعمدة بازلت سوداء
     <string name="wear_font_orbitron_description">عرض خيال علمي مربّع — جريء ومستقبلي</string>
     <string name="wear_font_caveat">Caveat</string>
     <string name="wear_font_caveat_description">خط يدوي — عفوي وشخصي</string>
+    <string name="setting_wear_track_time_count">تنسيق الوقت</string>
+    <string name="setting_wear_track_time_count_description">كيف يظهر وقت المقطع في كل تخطيط: الوقت المنقضي أو المتبقي، مع المدة، أو كما صُمم كل تخطيط.</string>
+    <string-array name="wear_track_time_count_entries">
+        <item>كما صُمم</item>
+        <item>الوقت المنقضي (2:00)</item>
+        <item>الوقت المتبقي (−1:00)</item>
+        <item>المنقضي والمدة (2:00 / 3:00)</item>
+        <item>المتبقي بلا علامة سالب (1:00)</item>
+    </string-array>
     <string name="setting_wear_track_time_mode">عرض وقت المقطع</string>
     <string name="setting_wear_track_time_mode_description">متى يظهر موضع المقطع (مثل 1:23 / 3:45) على شاشة «يتم التشغيل الآن».</string>
     <string-array name="wear_track_time_mode_entries">

@@ -1150,6 +1150,15 @@
         <item>slab</item>
     </string-array>
 
+    <string name="setting_wear_track_time_count">Formatul timpului</string>
+    <string name="setting_wear_track_time_count_description">Cum apare timpul piesei în fiecare aspect: timp scurs, timp rămas, cu durata sau așa cum a fost desenat fiecare aspect.</string>
+    <string-array name="wear_track_time_count_entries">
+        <item>Așa cum e desenat</item>
+        <item>Timp scurs (2:00)</item>
+        <item>Timp rămas (−1:00)</item>
+        <item>Scurs și durată (2:00 / 3:00)</item>
+        <item>Timp rămas, fără minus (1:00)</item>
+    </string-array>
     <string name="setting_wear_track_time_mode">Afișare timp piesă</string>
     <string name="setting_wear_track_time_mode_description">Când este afișată poziția piesei (de exemplu 1:23 / 3:45) pe ecranul de redare.</string>
     <string-array name="wear_track_time_mode_entries">

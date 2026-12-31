@@ -1,5 +1,6 @@
 package com.svartifoss.snfell.common.scene
 
+import com.svartifoss.snfell.common.TrackTimeFormat
 import org.junit.Assert.assertEquals
 import org.junit.Test
 
@@ -25,10 +26,34 @@ class SceneTypeTest {
         assertEquals("−2:22", now.time(drawnUp = false))
         assertEquals("Countdown is drawn counting down", 222, CountdownScene.numberOf(now))
 
-        now.countsUp = false
+        now.timeCount = TrackTimeFormat.Count.REMAINING
         assertEquals("−2:22", now.time(drawnUp = true))
-        now.countsUp = true
+        now.timeCount = TrackTimeFormat.Count.ELAPSED
         assertEquals("1:34", now.time(drawnUp = false))
         assertEquals(134, CountdownScene.numberOf(now))
+    }
+
+    @Test
+    fun `the two further choices reach every drawing`() {
+        val now = SceneMoment().apply {
+            progress = .4f
+            positionMs = 94_000L
+            durationMs = 236_000L
+        }
+        now.timeCount = TrackTimeFormat.Count.ELAPSED_WITH_LENGTH
+        assertEquals("1:34 / 3:56", now.time(drawnUp = false))
+        assertEquals("A drawing with room for one number counts up", "1:34",
+                now.time(drawnUp = false, withLength = false))
+        assertEquals(134, CountdownScene.numberOf(now))
+
+        now.timeCount = TrackTimeFormat.Count.REMAINING_UNSIGNED
+        assertEquals("2:22", now.time(drawnUp = true))
+        assertEquals(222, CountdownScene.numberOf(now))
+
+        // A stream has a position only, whatever was chosen.
+        now.progress = null
+        assertEquals("1:34", now.time(drawnUp = true))
+        now.timeCount = TrackTimeFormat.Count.ELAPSED_WITH_LENGTH
+        assertEquals("1:34", now.time(drawnUp = true))
     }
 }

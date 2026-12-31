@@ -32,6 +32,7 @@ import com.svartifoss.snfell.common.ColorHarmony
 import com.svartifoss.snfell.common.CoverShape
 import com.svartifoss.snfell.common.RoundScreenText
 import com.svartifoss.snfell.common.TextBlockPosition
+import com.svartifoss.snfell.common.TrackTimeFormat
 import com.svartifoss.snfell.common.color.SchemeProvenance
 import com.svartifoss.snfell.watch.theme.WatchTheme
 import com.svartifoss.snfell.watch.view.compose.FaceClock
@@ -117,8 +118,7 @@ fun NoteFace(
             // of remaining an unrelated footer. The Follow layout keeps the designed footer.
             if (state.showTrackTime && state.textBlockPosition != TextBlockPosition.FOLLOW) {
                 TrackTimeText(
-                        text = "${formatFaceClockTime(state.positionMs)} / " +
-                                formatFaceClockTime(state.durationMs),
+                        text = faceTrackTime(state, TrackTimeFormat.Count.ELAPSED_WITH_LENGTH),
                         state = state,
                         color = noteTitleColor(state).copy(alpha = .55f),
                         fontFamily = state.artistFont,
@@ -131,8 +131,7 @@ fun NoteFace(
 
         if (state.showTrackTime && state.textBlockPosition == TextBlockPosition.FOLLOW) {
             TrackTimeText(
-                    text = "${formatFaceClockTime(state.positionMs)} / " +
-                            formatFaceClockTime(state.durationMs),
+                    text = faceTrackTime(state, TrackTimeFormat.Count.ELAPSED_WITH_LENGTH),
                     state = state,
                     color = noteTitleColor(state).copy(alpha = .55f),
                     fontFamily = state.artistFont,

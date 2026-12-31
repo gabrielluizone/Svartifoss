@@ -1149,6 +1149,15 @@
         <item>slab</item>
     </string-array>
 
+    <string name="setting_wear_track_time_count">قالب زمان</string>
+    <string name="setting_wear_track_time_count_description">زمان آهنگ در هر چیدمان چگونه نمایش داده شود: زمان سپری‌شده، زمان باقی‌مانده، همراه با طول، یا همان‌طور که هر چیدمان کشیده شده است.</string>
+    <string-array name="wear_track_time_count_entries">
+        <item>طبق طراحی</item>
+        <item>سپری‌شده (2:00)</item>
+        <item>باقی‌مانده (−1:00)</item>
+        <item>سپری‌شده و طول (2:00 / 3:00)</item>
+        <item>باقی‌مانده، بدون علامت منفی (1:00)</item>
+    </string-array>
     <string name="setting_wear_track_time_mode">نمایش زمان آهنگ</string>
     <string name="setting_wear_track_time_mode_description">چه زمانی موقعیت آهنگ (مثلاً ۱:۲۳ / ۳:۴۵) در صفحه در حال پخش نمایش داده می‌شود.</string>
     <string-array name="wear_track_time_mode_entries">

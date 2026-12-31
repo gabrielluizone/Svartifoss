@@ -1802,6 +1802,15 @@ Hvis du opplever dette, kan du aktivere dette alternativet for å deaktivere dob
     <string name="wear_font_orbitron_description">Firkantet sci-fi-visningsskrift — dristig og futuristisk</string>
     <string name="wear_font_caveat">Caveat</string>
     <string name="wear_font_caveat_description">Håndskrevet skript — uformelt og personlig</string>
+    <string name="setting_wear_track_time_count">Tidsformat</string>
+    <string name="setting_wear_track_time_count_description">Hvordan sporets tid vises i hvert oppsett: medgått tid, gjenstående tid, med lengden, eller slik hvert oppsett er tegnet.</string>
+    <string-array name="wear_track_time_count_entries">
+        <item>Som tegnet</item>
+        <item>Medgått tid (2:00)</item>
+        <item>Gjenstående tid (−1:00)</item>
+        <item>Medgått og lengde (2:00 / 3:00)</item>
+        <item>Gjenstående, uten minus (1:00)</item>
+    </string-array>
     <string name="setting_wear_track_time_mode">Visning av sportid</string>
     <string name="setting_wear_track_time_mode_description">Når sporposisjonen (f.eks. 1:23 / 3:45) vises på Spilles nå-skjermen.</string>
     <string-array name="wear_track_time_mode_entries">

@@ -178,7 +178,7 @@ internal object TicketScene : Scene() {
 
     override fun lines(now: SceneMoment): List<SceneLine> = listOf(
             SceneLine(SceneLine.Part.CLOCK, y = 27f, size = 17f, color = WHITE, width = 2f * halfWidth(15f, 6f), top = 11f),
-            SceneLine(SceneLine.Part.TIME, now.time(drawnUp = true), y = 207f, size = 16f,
+            SceneLine(SceneLine.Part.TIME, now.time(drawnUp = true, withLength = false), y = 207f, size = 16f,
                     color = faded(WHITE, .7f), width = 2f * halfWidth(207f, 7f), top = 190f, marksPause = true))
 
     /** What there is to say stands on the ticket, but straight. */

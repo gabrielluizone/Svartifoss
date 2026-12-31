@@ -1148,6 +1148,15 @@
         <item>slab</item>
     </string-array>
 
+    <string name="setting_wear_track_time_count">Format waktu</string>
+    <string name="setting_wear_track_time_count_description">Cara waktu lagu ditampilkan di setiap tata letak: waktu berjalan, sisa waktu, dengan durasi, atau sesuai gambar tiap tata letak.</string>
+    <string-array name="wear_track_time_count_entries">
+        <item>Sesuai gambar</item>
+        <item>Waktu berjalan (2:00)</item>
+        <item>Sisa waktu (−1:00)</item>
+        <item>Berjalan dan durasi (2:00 / 3:00)</item>
+        <item>Sisa waktu, tanpa minus (1:00)</item>
+    </string-array>
     <string name="setting_wear_track_time_mode">Tampilan waktu trek</string>
     <string name="setting_wear_track_time_mode_description">Kapan posisi trek (misalnya 1:23 / 3:45) ditampilkan pada layar sedang diputar.</string>
     <string-array name="wear_track_time_mode_entries">

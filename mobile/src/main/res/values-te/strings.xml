@@ -2013,6 +2013,15 @@
         <item>Seek చేస్తున్నప్పుడు మరియు pause‌లో</item>
         <item>పాజ్‌లో ఉన్నప్పుడు మాత్రమే</item>
     </string-array>
+    <string name="setting_wear_track_time_count">సమయ ఫార్మాట్</string>
+    <string name="setting_wear_track_time_count_description">ప్రతి లేఅవుట్‌లో ట్రాక్ సమయం ఎలా కనిపించాలి: గడిచిన సమయం, మిగిలిన సమయం, నిడివితో, లేదా ప్రతి లేఅవుట్ గీసినట్లు.</string>
+    <string-array name="wear_track_time_count_entries">
+        <item>గీసినట్లు</item>
+        <item>గడిచిన సమయం (2:00)</item>
+        <item>మిగిలిన సమయం (−1:00)</item>
+        <item>గడిచినది మరియు నిడివి (2:00 / 3:00)</item>
+        <item>మిగిలినది, మైనస్ లేకుండా (1:00)</item>
+    </string-array>
     <string name="setting_wear_track_time_mode">ట్రాక్ సమయ ప్రదర్శన</string>
     <string name="setting_wear_track_time_mode_description">Now-playing స్క్రీన్‌పై ట్రాక్ స్థానం (ఉదా. 1:23 / 3:45) ఎప్పుడు చూపించాలో.</string>
     <string-array name="wear_track_time_mode_entries">

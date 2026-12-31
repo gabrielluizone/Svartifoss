@@ -117,8 +117,11 @@ class SceneMoment {
     /** Whether things may move only to look good. */
     var decorated = true
 
+    /** How the time is written, where somebody chose. Each drawing has its own way otherwise. */
+    var timeCount: TrackTimeFormat.Count = TrackTimeFormat.Count.DESIGN
+
     /** Whether the time counts up, where somebody chose. Each drawing has its own way otherwise. */
-    var countsUp: Boolean? = null
+    val countsUp: Boolean? get() = timeCount.countsUp
     var acousticStrings = true
     /** Whether a layout of [SceneFaces.DRESSED] draws its own ground, and its extras. */
     var ground = true
@@ -174,11 +177,16 @@ class SceneMoment {
 
     /**
      * The time as written: how much was heard where [drawnUp] or the user says so, how much is left
-     * otherwise. A stream has only the first.
+     * otherwise, with the length after it or without the minus where the user chose that. A stream
+     * has only the first.
+     *
+     * @param withLength false for a drawing that writes the length somewhere of its own, or has
+     *   room for one number only: the position stands alone there.
      */
-    fun time(drawnUp: Boolean): String =
-            if ((countsUp ?: drawnUp) || progress == null || durationMs <= 0L) TrackTimeFormat.format(positionMs)
-            else "−" + TrackTimeFormat.format((durationMs - positionMs).coerceAtLeast(0L))
+    fun time(drawnUp: Boolean, withLength: Boolean = true): String = TrackTimeFormat.readout(
+            if (!withLength && timeCount.withLength) TrackTimeFormat.Count.ELAPSED else timeCount,
+            positionMs, if (progress == null) 0L else durationMs,
+            drawn = if (drawnUp) TrackTimeFormat.Count.ELAPSED else TrackTimeFormat.Count.REMAINING)
 
     /** How much of the song has been heard, with a stream at the end of its road. */
     val heard: Float get() = progress ?: 1f

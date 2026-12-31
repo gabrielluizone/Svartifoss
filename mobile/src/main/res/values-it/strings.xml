@@ -1149,6 +1149,15 @@
         <item>slab</item>
     </string-array>
 
+    <string name="setting_wear_track_time_count">Formato del tempo</string>
+    <string name="setting_wear_track_time_count_description">Come appare il tempo del brano in ogni layout: trascorso, rimanente, con la durata o come è stato disegnato ogni layout.</string>
+    <string-array name="wear_track_time_count_entries">
+        <item>Come disegnato</item>
+        <item>Trascorso (2:00)</item>
+        <item>Rimanente (−1:00)</item>
+        <item>Trascorso e durata (2:00 / 3:00)</item>
+        <item>Rimanente, senza meno (1:00)</item>
+    </string-array>
     <string name="setting_wear_track_time_mode">Visualizzazione tempo traccia</string>
     <string name="setting_wear_track_time_mode_description">Quando viene mostrata la posizione della traccia (ad esempio 1:23 / 3:45) sulla schermata di riproduzione.</string>
     <string-array name="wear_track_time_mode_entries">

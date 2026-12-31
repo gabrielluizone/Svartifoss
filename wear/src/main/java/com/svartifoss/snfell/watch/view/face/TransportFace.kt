@@ -45,6 +45,7 @@ import androidx.wear.compose.material3.LocalTextStyle
 import com.svartifoss.snfell.R
 import com.svartifoss.snfell.common.R as commonR
 import com.svartifoss.snfell.common.TitleBand
+import com.svartifoss.snfell.common.TrackTimeFormat
 import com.svartifoss.snfell.common.TransportColors
 import com.svartifoss.snfell.common.TransportRow
 import com.svartifoss.snfell.common.WatchTextSize
@@ -65,8 +66,7 @@ internal fun TransportFace(face: String, state: NowPlayingFaceState, listener: N
         val time = when {
             !state.showTrackTime -> null
             state.live -> state.liveLabel
-            else -> stringResource(R.string.playback_time_format,
-                    formatFaceClockTime(state.positionMs), formatFaceClockTime(state.durationMs))
+            else -> faceTrackTime(state, TrackTimeFormat.Count.ELAPSED_WITH_LENGTH)
         }
         val timeWidth = if (time == null) 0f else transportTimeWidth(time, state)
         val layout = TransportRow.layout(face, !state.showDefaultBottomPills,

@@ -1801,6 +1801,15 @@ Bunu yaşıyorsanız ortam modunda çift tıklamaları tamamen devre dışı bı
     <string name="wear_font_orbitron_description">Karemsi bilimkurgu ekranı — cesur ve fütüristik</string>
     <string name="wear_font_caveat">Caveat</string>
     <string name="wear_font_caveat_description">El yazısı — rahat ve kişisel</string>
+    <string name="setting_wear_track_time_count">Zaman biçimi</string>
+    <string name="setting_wear_track_time_count_description">Parça süresinin her düzende nasıl görüneceği: geçen süre, kalan süre, uzunlukla birlikte ya da her düzenin çizildiği gibi.</string>
+    <string-array name="wear_track_time_count_entries">
+        <item>Çizildiği gibi</item>
+        <item>Geçen süre (2:00)</item>
+        <item>Kalan süre (−1:00)</item>
+        <item>Geçen ve uzunluk (2:00 / 3:00)</item>
+        <item>Kalan süre, eksi olmadan (1:00)</item>
+    </string-array>
     <string name="setting_wear_track_time_mode">Parça süresi gösterimi</string>
     <string name="setting_wear_track_time_mode_description">Parça konumunun (ör. 1:23 / 3:45) şu anda çalan ekranda ne zaman gösterileceği.</string>
     <string-array name="wear_track_time_mode_entries">

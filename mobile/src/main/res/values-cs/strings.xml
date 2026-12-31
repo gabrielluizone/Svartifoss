@@ -1804,6 +1804,15 @@ Pokud se s tím setkáváte, můžete touto možností dvojité stisknutí v amb
     <string name="wear_font_orbitron_description">Hranaté sci-fi zobrazovací písmo — výrazné a futuristické</string>
     <string name="wear_font_caveat">Caveat</string>
     <string name="wear_font_caveat_description">Ručně psaný skript — neformální a osobní</string>
+    <string name="setting_wear_track_time_count">Formát času</string>
+    <string name="setting_wear_track_time_count_description">Jak se čas skladby zobrazuje v každém rozložení: uplynulý, zbývající, s délkou, nebo tak, jak bylo rozložení nakresleno.</string>
+    <string-array name="wear_track_time_count_entries">
+        <item>Podle návrhu</item>
+        <item>Uplynulý čas (2:00)</item>
+        <item>Zbývající čas (−1:00)</item>
+        <item>Uplynulý a délka (2:00 / 3:00)</item>
+        <item>Zbývající, bez mínus (1:00)</item>
+    </string-array>
     <string name="setting_wear_track_time_mode">Zobrazení času skladby</string>
     <string name="setting_wear_track_time_mode_description">Kdy se na obrazovce právě přehrávané skladby zobrazí poloha skladby (např. 1:23 / 3:45).</string>
     <string-array name="wear_track_time_mode_entries">

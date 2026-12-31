@@ -1782,6 +1782,15 @@
     <string name="wear_font_orbitron_description">Kockasti sci-fi prikaz — podebljan i futuristički</string>
     <string name="wear_font_caveat">Caveat</string>
     <string name="wear_font_caveat_description">Rukopisni font — ležeran i osoban</string>
+    <string name="setting_wear_track_time_count">Format vremena</string>
+    <string name="setting_wear_track_time_count_description">Kako se vrijeme pjesme prikazuje u svakom rasporedu: proteklo, preostalo, s trajanjem ili kako je raspored nacrtan.</string>
+    <string-array name="wear_track_time_count_entries">
+        <item>Kako je nacrtano</item>
+        <item>Proteklo (2:00)</item>
+        <item>Preostalo (−1:00)</item>
+        <item>Proteklo i trajanje (2:00 / 3:00)</item>
+        <item>Preostalo, bez minusa (1:00)</item>
+    </string-array>
     <string name="setting_wear_track_time_mode">Prikaz vremena pjesme</string>
     <string name="setting_wear_track_time_mode_description">Određuje kada se položaj pjesme (npr. 1:23 / 3:45) prikazuje na zaslonu reprodukcije.</string>
     <string-array name="wear_track_time_mode_entries">

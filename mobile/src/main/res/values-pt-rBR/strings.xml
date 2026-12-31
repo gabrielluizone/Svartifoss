@@ -1342,6 +1342,15 @@
         <item>slab</item>
     </string-array>
 
+    <string name="setting_wear_track_time_count">Formato do tempo</string>
+    <string name="setting_wear_track_time_count_description">Como o tempo da faixa aparece em todos os layouts: tempo tocado, tempo restante, com a duração ou do jeito que cada layout foi desenhado.</string>
+    <string-array name="wear_track_time_count_entries">
+        <item>Como desenhado</item>
+        <item>Tempo tocado (2:00)</item>
+        <item>Tempo restante (−1:00)</item>
+        <item>Tocado e duração (2:00 / 3:00)</item>
+        <item>Restante, sem o menos (1:00)</item>
+    </string-array>
     <string name="setting_wear_track_time_mode">Exibição do tempo da faixa</string>
     <string name="setting_wear_track_time_mode_description">Quando a posição da faixa (ex: 1:23 / 3:45) é exibida na tela de reprodução.</string>
     <string-array name="wear_track_time_mode_entries">

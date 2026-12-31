@@ -1237,8 +1237,10 @@ object MiscPreferences {
             SimplePreferenceDefinition("wear_track_time_mode", "always")
 
     /**
-     * What the time of the drawn layouts counts: "design" keeps each drawing's own way, "elapsed"
-     * counts up and "remaining" counts down. How a person reads a time, so not scoped to a face.
+     * How every face writes its track time - see [TrackTimeFormat.Count]: "design" keeps each
+     * face's own way, "elapsed" counts up (`2:00`), "remaining" counts down (`−1:00`),
+     * "elapsed_total" adds the length (`2:00 / 3:00`) and "remaining_unsigned" counts down without
+     * the minus (`1:00`). How a person reads a time, so not scoped to a face.
      */
     val WEAR_TRACK_TIME_COUNT: PreferenceDefinition<String> =
             SimplePreferenceDefinition("wear_track_time_count", "design")

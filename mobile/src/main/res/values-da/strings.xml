@@ -1781,6 +1781,15 @@
     <string name="wear_font_orbitron_description">Firkantet sci-fi-display — fed og futuristisk</string>
     <string name="wear_font_caveat">Caveat</string>
     <string name="wear_font_caveat_description">Håndskrevet skrift — afslappet og personlig</string>
+    <string name="setting_wear_track_time_count">Tidsformat</string>
+    <string name="setting_wear_track_time_count_description">Hvordan nummerets tid vises i hvert layout: forløbet tid, resterende tid, med længden, eller som hvert layout er tegnet.</string>
+    <string-array name="wear_track_time_count_entries">
+        <item>Som tegnet</item>
+        <item>Forløbet tid (2:00)</item>
+        <item>Resterende tid (−1:00)</item>
+        <item>Forløbet og længde (2:00 / 3:00)</item>
+        <item>Resterende, uden minus (1:00)</item>
+    </string-array>
     <string name="setting_wear_track_time_mode">Visning af nummertid</string>
     <string name="setting_wear_track_time_mode_description">Bestemmer, hvornår nummerets position (f.eks. 1:23 / 3:45) vises på afspilningsskærmen.</string>
     <string-array name="wear_track_time_mode_entries">

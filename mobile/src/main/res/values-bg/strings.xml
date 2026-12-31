@@ -1781,6 +1781,15 @@
     <string name="wear_font_orbitron_description">Квадратен sci-fi дисплеен шрифт — удебелен и футуристичен</string>
     <string name="wear_font_caveat">Caveat</string>
     <string name="wear_font_caveat_description">Ръкописен шрифт — небрежен и личен</string>
+    <string name="setting_wear_track_time_count">Формат на времето</string>
+    <string name="setting_wear_track_time_count_description">Как се показва времето на песента във всяко оформление: изминало, оставащо, с дължината или както е нарисувано всяко оформление.</string>
+    <string-array name="wear_track_time_count_entries">
+        <item>Както е нарисувано</item>
+        <item>Изминало (2:00)</item>
+        <item>Оставащо (−1:00)</item>
+        <item>Изминало и дължина (2:00 / 3:00)</item>
+        <item>Оставащо, без минус (1:00)</item>
+    </string-array>
     <string name="setting_wear_track_time_mode">Показване на времето на песента</string>
     <string name="setting_wear_track_time_mode_description">Определя кога позицията на песента (напр. 1:23 / 3:45) се показва на екрана за възпроизвеждане.</string>
     <string-array name="wear_track_time_mode_entries">

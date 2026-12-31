@@ -1783,6 +1783,15 @@
     <string name="wear_font_orbitron_description">Kanciasty ekranowy krój sci-fi — odważny i futurystyczny</string>
     <string name="wear_font_caveat">Caveat</string>
     <string name="wear_font_caveat_description">Odręczne pismo — swobodne i osobiste</string>
+    <string name="setting_wear_track_time_count">Format czasu</string>
+    <string name="setting_wear_track_time_count_description">Jak czas utworu wygląda w każdym układzie: czas, który minął, czas pozostały, z długością albo tak, jak układ został narysowany.</string>
+    <string-array name="wear_track_time_count_entries">
+        <item>Jak narysowano</item>
+        <item>Upłynęło (2:00)</item>
+        <item>Pozostało (−1:00)</item>
+        <item>Upłynęło i długość (2:00 / 3:00)</item>
+        <item>Pozostało, bez minusa (1:00)</item>
+    </string-array>
     <string name="setting_wear_track_time_mode">Wyświetlanie czasu utworu</string>
     <string name="setting_wear_track_time_mode_description">Określa, kiedy pozycja utworu (np. 1:23 / 3:45) jest widoczna na ekranie odtwarzania.</string>
     <string-array name="wear_track_time_mode_entries">

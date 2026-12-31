@@ -1802,6 +1802,15 @@ Kung nararanasan mo ito, maaari mong i-enable ang opsyong ito para tuluyang i-di
     <string name="wear_font_orbitron_description">Squarish sci-fi display — bold at futuristic</string>
     <string name="wear_font_caveat">Caveat</string>
     <string name="wear_font_caveat_description">Handwritten script — casual at personal</string>
+    <string name="setting_wear_track_time_count">Format ng oras</string>
+    <string name="setting_wear_track_time_count_description">Kung paano lumalabas ang oras ng track sa bawat layout: oras na lumipas, natitirang oras, kasama ang haba, o gaya ng pagkakaguhit ng bawat layout.</string>
+    <string-array name="wear_track_time_count_entries">
+        <item>Gaya ng pagkakaguhit</item>
+        <item>Lumipas (2:00)</item>
+        <item>Natitira (−1:00)</item>
+        <item>Lumipas at haba (2:00 / 3:00)</item>
+        <item>Natitira, walang minus (1:00)</item>
+    </string-array>
     <string name="setting_wear_track_time_mode">Display ng oras ng track</string>
     <string name="setting_wear_track_time_mode_description">Kung kailan ipinapakita ang posisyon ng track (hal. 1:23 / 3:45) sa now-playing screen.</string>
     <string-array name="wear_track_time_mode_entries">

@@ -2013,6 +2013,15 @@
         <item>Seek လုပ်နေချိန်နှင့် pause ဖြစ်နေချိန်</item>
         <item>Pause ဖြစ်နေချိန်သာ</item>
     </string-array>
+    <string name="setting_wear_track_time_count">အချိန်ပုံစံ</string>
+    <string name="setting_wear_track_time_count_description">layout တိုင်းတွင် သီချင်းအချိန်ကို ပြသပုံ - ကုန်ဆုံးချိန်၊ ကျန်ချိန်၊ အရှည်နှင့်အတူ၊ သို့မဟုတ် layout တစ်ခုစီ ရေးဆွဲထားသည့်အတိုင်း။</string>
+    <string-array name="wear_track_time_count_entries">
+        <item>ရေးဆွဲထားသည့်အတိုင်း</item>
+        <item>ကုန်ဆုံးချိန် (2:00)</item>
+        <item>ကျန်ချိန် (−1:00)</item>
+        <item>ကုန်ဆုံးချိန်နှင့် အရှည် (2:00 / 3:00)</item>
+        <item>ကျန်ချိန်၊ အနုတ်လက္ခဏာမပါ (1:00)</item>
+    </string-array>
     <string name="setting_wear_track_time_mode">Track အချိန်ပြသမှု</string>
     <string name="setting_wear_track_time_mode_description">Now-playing screen တွင် track နေရာ (ဥပမာ 1:23 / 3:45) ကို ဘယ်အချိန်ပြမည်ကို သတ်မှတ်သည်။</string>
     <string-array name="wear_track_time_mode_entries">

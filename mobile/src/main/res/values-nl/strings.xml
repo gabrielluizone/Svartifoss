@@ -1154,6 +1154,15 @@
         <item>slab</item>
     </string-array>
 
+    <string name="setting_wear_track_time_count">Tijdnotatie</string>
+    <string name="setting_wear_track_time_count_description">Hoe de tijd van het nummer in elke indeling verschijnt: verstreken tijd, resterende tijd, met de lengte, of zoals elke indeling is getekend.</string>
+    <string-array name="wear_track_time_count_entries">
+        <item>Zoals getekend</item>
+        <item>Verstreken (2:00)</item>
+        <item>Resterend (−1:00)</item>
+        <item>Verstreken en lengte (2:00 / 3:00)</item>
+        <item>Resterend, zonder min (1:00)</item>
+    </string-array>
     <string name="setting_wear_track_time_mode">Weergave nummertijd</string>
     <string name="setting_wear_track_time_mode_description">Wanneer de nummerpositie (bijv. 1:23 / 3:45) wordt getoond op het nu-afspelend-scherm.</string>
     <string-array name="wear_track_time_mode_entries">

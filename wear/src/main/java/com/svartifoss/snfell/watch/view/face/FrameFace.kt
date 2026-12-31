@@ -1,5 +1,6 @@
 package com.svartifoss.snfell.watch.view.face
 
+import com.svartifoss.snfell.common.TrackTimeFormat
 import com.svartifoss.snfell.watch.view.compose.moonShadow
 import com.svartifoss.snfell.watch.view.rememberDrawnProgress
 import androidx.compose.animation.core.LinearEasing
@@ -166,8 +167,7 @@ private fun BoxScope.FrameHeaderRow(state: NowPlayingFaceState, screen: Dp, cont
         Spacer(Modifier.weight(1f))
         if (state.showTrackTime) {
             TrackTimeText(
-                    text = "${formatFaceClockTime(state.positionMs)} / " +
-                            formatFaceClockTime(state.durationMs),
+                    text = faceTrackTime(state, TrackTimeFormat.Count.ELAPSED_WITH_LENGTH),
                     state = state,
                     // The card is a dark tonal surface, so this is the one label here that reads
                     // against the card itself rather than against a filled chip.

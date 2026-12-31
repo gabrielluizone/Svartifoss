@@ -2013,6 +2013,15 @@
         <item>Seek செய்யும் போதும் pause-இலும்</item>
         <item>இடைநிறுத்தப்பட்ட போது மட்டும்</item>
     </string-array>
+    <string name="setting_wear_track_time_count">நேர வடிவம்</string>
+    <string name="setting_wear_track_time_count_description">ஒவ்வொரு தளவமைப்பிலும் பாடலின் நேரம் எப்படித் தெரிய வேண்டும்: கடந்த நேரம், மீதமுள்ள நேரம், நீளத்துடன், அல்லது ஒவ்வொரு தளவமைப்பும் வரையப்பட்டபடி.</string>
+    <string-array name="wear_track_time_count_entries">
+        <item>வரையப்பட்டபடி</item>
+        <item>கடந்த நேரம் (2:00)</item>
+        <item>மீதமுள்ள நேரம் (−1:00)</item>
+        <item>கடந்ததும் நீளமும் (2:00 / 3:00)</item>
+        <item>மீதமுள்ளது, கழித்தல் குறி இல்லாமல் (1:00)</item>
+    </string-array>
     <string name="setting_wear_track_time_mode">பாடல் நேரக் காட்சி</string>
     <string name="setting_wear_track_time_mode_description">Now-playing திரையில் பாடலின் நிலை (எ.கா. 1:23 / 3:45) எப்போது காட்டப்பட வேண்டும்.</string>
     <string-array name="wear_track_time_mode_entries">

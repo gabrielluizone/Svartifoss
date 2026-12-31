@@ -197,8 +197,10 @@ internal object TunerScene : Scene() {
             SceneLine(SceneLine.Part.TITLE, y = 147f, size = 27f, color = WHITE,
                     width = 2f * SceneMath.halfWidth(147f, 13f), top = 112f, min = 15f),
             SceneLine(SceneLine.Part.ARTIST, y = 166f, size = 14.5f, color = now.colors.m[80], width = 180f, top = 151f),
-            SceneLine(SceneLine.Part.TIME, TrackTimeFormat.format(now.positionMs) + "  /  " +
-                    TrackTimeFormat.format(now.durationMs), y = 187f, size = 12.5f, color = faded(WHITE, .62f),
+            // The dial is drawn with both times, which is also what the length chosen gives.
+            SceneLine(SceneLine.Part.TIME, if (now.countsUp == null || now.timeCount.withLength) {
+                TrackTimeFormat.format(now.positionMs) + "  /  " + TrackTimeFormat.format(now.durationMs)
+            } else now.time(drawnUp = true), y = 187f, size = 12.5f, color = faded(WHITE, .62f),
                     width = 2f * SceneMath.halfWidth(187f, 8f), top = 171f, marksPause = true))
 
     /** The rim of the wheel, which is slow. */

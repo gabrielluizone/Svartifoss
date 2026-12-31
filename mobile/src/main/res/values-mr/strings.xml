@@ -2013,6 +2013,15 @@
         <item>seek करताना आणि pause असताना</item>
         <item>फक्त पॉज असताना</item>
     </string-array>
+    <string name="setting_wear_track_time_count">वेळेचा फॉरमॅट</string>
+    <string name="setting_wear_track_time_count_description">प्रत्येक मांडणीत ट्रॅकची वेळ कशी दिसते: गेलेली वेळ, उरलेली वेळ, लांबीसह, किंवा प्रत्येक मांडणी जशी रेखाटली आहे तशी.</string>
+    <string-array name="wear_track_time_count_entries">
+        <item>रेखाटल्याप्रमाणे</item>
+        <item>गेलेली वेळ (2:00)</item>
+        <item>उरलेली वेळ (−1:00)</item>
+        <item>गेलेली वेळ आणि लांबी (2:00 / 3:00)</item>
+        <item>उरलेली वेळ, वजा चिन्हाशिवाय (1:00)</item>
+    </string-array>
     <string name="setting_wear_track_time_mode">ट्रॅक वेळ प्रदर्शन</string>
     <string name="setting_wear_track_time_mode_description">आता-वाजत-असलेल्या स्क्रीनवर ट्रॅकची स्थिती (उदा. 1:23 / 3:45) कधी दाखवायची.</string>
     <string-array name="wear_track_time_mode_entries">

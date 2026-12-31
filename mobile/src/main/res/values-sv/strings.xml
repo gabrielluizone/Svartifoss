@@ -1802,6 +1802,15 @@ Om du upplever detta kan du aktivera alternativet för att helt inaktivera dubbe
     <string name="wear_font_orbitron_description">Fyrkantig sci-fi-display — djärv och futuristisk</string>
     <string name="wear_font_caveat">Caveat</string>
     <string name="wear_font_caveat_description">Handskrivet skript — ledigt och personligt</string>
+    <string name="setting_wear_track_time_count">Tidsformat</string>
+    <string name="setting_wear_track_time_count_description">Hur spårets tid visas i varje layout: förfluten tid, återstående tid, med längden eller som varje layout är ritad.</string>
+    <string-array name="wear_track_time_count_entries">
+        <item>Som ritad</item>
+        <item>Förfluten tid (2:00)</item>
+        <item>Återstående tid (−1:00)</item>
+        <item>Förfluten och längd (2:00 / 3:00)</item>
+        <item>Återstående, utan minus (1:00)</item>
+    </string-array>
     <string name="setting_wear_track_time_mode">Visning av spårtid</string>
     <string name="setting_wear_track_time_mode_description">När spårets position (t.ex. 1:23 / 3:45) visas på skärmen Spelas nu.</string>
     <string-array name="wear_track_time_mode_entries">

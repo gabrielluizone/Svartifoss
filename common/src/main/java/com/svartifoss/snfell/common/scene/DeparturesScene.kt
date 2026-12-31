@@ -269,7 +269,8 @@ internal object DeparturesScene : Scene() {
             if (at != second || ends != length) {
                 second = at
                 length = ends
-                val position = now.time(drawnUp = true)
+                // The board writes the length itself, on its own flaps.
+                val position = now.time(drawnUp = true, withLength = false)
                 val end = if (ends > 0L) TrackTimeFormat.format(ends) else now.live.uppercase()
                 val both = "$position $end"
                 // Two flaps are for the triangle of a paused song.

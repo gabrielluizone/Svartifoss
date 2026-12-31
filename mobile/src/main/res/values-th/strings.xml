@@ -1780,6 +1780,15 @@
     <string name="wear_font_orbitron_description">ฟอนต์แสดงผลไซไฟทรงเหลี่ยม — หนาและล้ำอนาคต</string>
     <string name="wear_font_caveat">Caveat</string>
     <string name="wear_font_caveat_description">ลายมือ — ลำลองและเป็นส่วนตัว</string>
+    <string name="setting_wear_track_time_count">รูปแบบเวลา</string>
+    <string name="setting_wear_track_time_count_description">วิธีแสดงเวลาของเพลงในทุกเค้าโครง: เวลาที่เล่นไป เวลาที่เหลือ พร้อมความยาว หรือตามที่แต่ละเค้าโครงวาดไว้</string>
+    <string-array name="wear_track_time_count_entries">
+        <item>ตามที่วาดไว้</item>
+        <item>เวลาที่เล่นไป (2:00)</item>
+        <item>เวลาที่เหลือ (−1:00)</item>
+        <item>เล่นไปและความยาว (2:00 / 3:00)</item>
+        <item>เวลาที่เหลือ ไม่มีเครื่องหมายลบ (1:00)</item>
+    </string-array>
     <string name="setting_wear_track_time_mode">การแสดงเวลาเพลง</string>
     <string name="setting_wear_track_time_mode_description">กำหนดเวลาที่จะแสดงตำแหน่งเพลง (เช่น 1:23 / 3:45) บนหน้าจอกำลังเล่น</string>
     <string-array name="wear_track_time_mode_entries">

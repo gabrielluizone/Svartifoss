@@ -639,7 +639,8 @@ class WatchPreviewView @JvmOverloads constructor(
     private var wearClockFontKey = WatchTypography.CLOCK_FONT_FOLLOW
     private var wearLyricsFontKey = WatchTypography.LYRICS_FONT_FOLLOW
     private var wearTrackTimeFontKey = WatchTypography.TRACK_TIME_FONT_FOLLOW
-    private var timeCountsUp: Boolean? = null
+    /** How the track time reads, for every face as on the watch - see [TrackTimeFormat.readout]. */
+    private var timeCount: TrackTimeFormat.Count = TrackTimeFormat.Count.DESIGN
     private var acousticStrings = true
     private var sceneGround = true
     private var sceneDetails = true
@@ -1738,7 +1739,7 @@ class WatchPreviewView @JvmOverloads constructor(
         acousticStrings = readBoolean("wear_acoustic_strings", true)
         sceneGround = readBoolean("wear_scene_ground", true)
         sceneDetails = readBoolean("wear_scene_details", true)
-        timeCountsUp = TrackTimeFormat.countsUp(readString("wear_track_time_count", "design"))
+        timeCount = TrackTimeFormat.Count.fromPreference(readString("wear_track_time_count", "design"))
         val squareBefore = PlayerBackgroundStyle.fromPreference(artStyle).squareCornerRadiusFraction != null
         artStyle = readString("album_art_style", "cover")
         // A square style sends the watch the whole cover rather than a crop, so the colours are
@@ -2227,22 +2228,20 @@ class WatchPreviewView @JvmOverloads constructor(
         SAMPLE_PROGRESS
     }
 
-    private fun timeText(): String = if (themeProfile == null && liveDurationMs > 0) {
-        "${formatTime(livePositionMs.coerceAtLeast(0))} / ${formatTime(liveDurationMs)}"
-    } else {
-        "1:07 / 3:12"
-    }
+    /** The `1:07 / 3:12` readout of most faces, or what the user chose instead - as the watch's
+     * `faceTrackTime` writes it, through the same [TrackTimeFormat.readout]. */
+    private fun timeText(): String = previewTrackTime(TrackTimeFormat.Count.ELAPSED_WITH_LENGTH)
 
-    /** Chat's voice-note timestamp is elapsed time only. Its Compose face calls
-     * `formatFaceClockTime(positionMs)`, so reusing [timeText] here used to add a duration that
-     * never appears on the wrist. */
-    private fun chatElapsedTimeText(): String = if (themeProfile == null && liveDurationMs > 0) {
-        formatTime(livePositionMs.coerceAtLeast(0))
-    } else {
-        "1:07"
-    }
+    /** Chat's voice-note timestamp and Verse's running time are elapsed time only on the wrist, so
+     * reusing [timeText] for them added a duration the watch never shows. */
+    private fun elapsedTimeText(): String = previewTrackTime(TrackTimeFormat.Count.ELAPSED)
 
-    private fun formatTime(ms: Long): String = TrackTimeFormat.format(ms)
+    private fun previewTrackTime(drawn: TrackTimeFormat.Count): String {
+        val live = themeProfile == null && liveDurationMs > 0
+        return TrackTimeFormat.readout(timeCount,
+                if (live) livePositionMs.coerceAtLeast(0) else SAMPLE_SONG_POSITION_MS,
+                if (live) liveDurationMs else SAMPLE_SONG_DURATION_MS, drawn)
+    }
 
     /** Mirrors the watch's WEAR_TRACK_TIME_MODE handling against the shown playing state. */
     private fun trackTimeVisible(): Boolean = when (trackTimeMode) {
@@ -13628,7 +13627,7 @@ class WatchPreviewView @JvmOverloads constructor(
         showTitle = showTrackTitle || SceneLine.Part.TITLE in scene.fixed
         showArtist = showTrackArtist
         showTime = scene.drawsTime && trackTimeVisible()
-        countsUp = timeCountsUp
+        timeCount = this@WatchPreviewView.timeCount
         acousticStrings = this@WatchPreviewView.acousticStrings
         ground = this@WatchPreviewView.sceneGround
         details = this@WatchPreviewView.sceneDetails
@@ -14824,7 +14823,7 @@ class WatchPreviewView @JvmOverloads constructor(
             textPaint.textAlign = Paint.Align.RIGHT
             drawTrackTimeText(
                     canvas,
-                    chatElapsedTimeText(),
+                    elapsedTimeText(),
                     timeRight,
                     textTop - textPaint.fontMetrics.ascent,
                     dp(CHAT_TIME_SP),
@@ -15054,9 +15053,9 @@ class WatchPreviewView @JvmOverloads constructor(
 
         if (trackTimeVisible()) {
             // Back to the track font: the elapsed time is chrome, and the watch draws it through
-            // ArtistLineText rather than with the lyric lines.
+            // ArtistLineText rather than with the lyric lines. Elapsed only, as on the wrist.
             drawTrackTimeText(
-                    canvas, timeText(), cx,
+                    canvas, elapsedTimeText(), cx,
                     cy + radius - screen * geo.TIME_BOTTOM_FRACTION, dp(geo.TIME_SP),
                     ColorUtils.setAlphaComponent(Color.WHITE, 0x9E), trackTextFamily(title = false),
                     anchor = TimeAnchor.BOTTOM, designedTracking = geo.TIME_TRACKING_EM)

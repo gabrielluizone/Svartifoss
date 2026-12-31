@@ -509,6 +509,19 @@ class WatchSearchTargetResolverTest {
                             key = key,
                             strings = mapOf("wear_screen_face" to "studio")).redirected)
                 }
+        // How the time counts is offered on every face with a readout, drawn or not, and on none
+        // without one - nor on Metadata, whose position is a labelled table row.
+        listOf("classic", "studio", "chat", "countdown").forEach { face ->
+            assertFalse(face, resolve(
+                    key = "wear_track_time_count",
+                    strings = mapOf("wear_screen_face" to face)).redirected)
+        }
+        listOf("carousel", "metadata").forEach { face ->
+            assertRedirect(
+                    resolve(key = "wear_track_time_count", strings = mapOf("wear_screen_face" to face)),
+                    WatchFacePrefsFragment.SECTION_STYLE,
+                    "wear_screen_face")
+        }
     }
 
     @Test

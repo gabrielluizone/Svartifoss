@@ -65,6 +65,7 @@ import com.svartifoss.snfell.common.AdaptiveTextContrast
 import com.svartifoss.snfell.common.CoverShape
 import com.svartifoss.snfell.common.FaceGeometry
 import com.svartifoss.snfell.common.MiniButtonSurfaces
+import com.svartifoss.snfell.common.TrackTimeFormat
 import com.svartifoss.snfell.common.glass.GlassBehind
 import com.svartifoss.snfell.common.glass.GlassShape
 import com.svartifoss.snfell.common.glass.GlassTint
@@ -438,7 +439,7 @@ private fun VoiceBubble(
                     verticalAlignment = Alignment.CenterVertically
             ) {
                 TrackTimeText(
-                        text = formatFaceClockTime(state.positionMs),
+                        text = faceTrackTime(state, TrackTimeFormat.Count.ELAPSED),
                         state = state,
                         color = Color.White.copy(alpha = .60f),
                         fontFamily = state.artistFont,

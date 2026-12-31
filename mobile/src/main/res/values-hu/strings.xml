@@ -1802,6 +1802,15 @@ Ha ezt tapasztalja, bekapcsolhatja ezt az opciót, hogy ambient módban teljesen
     <string name="wear_font_orbitron_description">Szögletes sci-fi megjelenítő — merész és futurisztikus</string>
     <string name="wear_font_caveat">Caveat</string>
     <string name="wear_font_caveat_description">Kézírásos íráskép — laza és személyes</string>
+    <string name="setting_wear_track_time_count">Időformátum</string>
+    <string name="setting_wear_track_time_count_description">Hogyan jelenjen meg a szám ideje minden elrendezésben: eltelt idő, hátralévő idő, a hosszal együtt, vagy ahogy az elrendezést megrajzolták.</string>
+    <string-array name="wear_track_time_count_entries">
+        <item>Ahogy megrajzolták</item>
+        <item>Eltelt idő (2:00)</item>
+        <item>Hátralévő idő (−1:00)</item>
+        <item>Eltelt és hossz (2:00 / 3:00)</item>
+        <item>Hátralévő, mínusz nélkül (1:00)</item>
+    </string-array>
     <string name="setting_wear_track_time_mode">Számidő megjelenítése</string>
     <string name="setting_wear_track_time_mode_description">Mikor jelenjen meg a szám pozíciója (pl. 1:23 / 3:45) a Most játszott képernyőn.</string>
     <string-array name="wear_track_time_mode_entries">

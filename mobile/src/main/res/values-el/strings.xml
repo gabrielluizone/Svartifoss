@@ -1149,6 +1149,15 @@
         <item>slab</item>
     </string-array>
 
+    <string name="setting_wear_track_time_count">Μορφή χρόνου</string>
+    <string name="setting_wear_track_time_count_description">Πώς εμφανίζεται ο χρόνος του κομματιού σε κάθε διάταξη: χρόνος που πέρασε, χρόνος που απομένει, με τη διάρκεια ή όπως σχεδιάστηκε κάθε διάταξη.</string>
+    <string-array name="wear_track_time_count_entries">
+        <item>Όπως σχεδιάστηκε</item>
+        <item>Πέρασε (2:00)</item>
+        <item>Απομένει (−1:00)</item>
+        <item>Πέρασε και διάρκεια (2:00 / 3:00)</item>
+        <item>Απομένει, χωρίς μείον (1:00)</item>
+    </string-array>
     <string name="setting_wear_track_time_mode">Εμφάνιση χρόνου κομματιού</string>
     <string name="setting_wear_track_time_mode_description">Πότε εμφανίζεται η θέση του κομματιού (π.χ. 1:23 / 3:45) στην οθόνη αναπαραγωγής.</string>
     <string-array name="wear_track_time_mode_entries">

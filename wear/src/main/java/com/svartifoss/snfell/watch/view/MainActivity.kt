@@ -898,6 +898,10 @@ class MainActivity : WearCompanionWatchActivity(),
      *  [updatePlaybackTimeVisibility] - the single place that decides whether the track time
      *  ("1:23 / 3:45") line shows. */
     private var trackTimeMode: String = "always"
+
+    /** How the track time reads ([MiscPreferences.WEAR_TRACK_TIME_COUNT]): the Classic line here
+     *  and every Compose face's readout, through `TrackTimeFormat.readout`. */
+    private var trackTimeCount: TrackTimeFormat.Count = TrackTimeFormat.Count.DESIGN
     private var isMusicPlaying: Boolean = false
     private var hasPlaybackPosition: Boolean = false
 
@@ -5755,6 +5759,9 @@ class MainActivity : WearCompanionWatchActivity(),
         applyMetadataVisibility()
 
         trackTimeMode = faceString(MiscPreferences.WEAR_TRACK_TIME_MODE)
+        // Not scoped to a face: how somebody reads a time goes with them from face to face.
+        trackTimeCount = TrackTimeFormat.Count.fromPreference(
+                preferences.getString(MiscPreferences.WEAR_TRACK_TIME_COUNT.key, null))
         updatePlaybackTimeVisibility()
 
         val titleTextModePref = faceString(MiscPreferences.WEAR_TITLE_TEXT_MODE)
@@ -5833,8 +5840,7 @@ class MainActivity : WearCompanionWatchActivity(),
                     acousticStrings = faceBool(MiscPreferences.WEAR_ACOUSTIC_STRINGS),
                     sceneGround = faceBool(MiscPreferences.WEAR_SCENE_GROUND),
                     sceneDetails = faceBool(MiscPreferences.WEAR_SCENE_DETAILS),
-                    timeCountsUp = TrackTimeFormat.countsUp(
-                            preferences.getString(MiscPreferences.WEAR_TRACK_TIME_COUNT.key, null)),
+                    timeCount = trackTimeCount,
                     sourceIconTypography = sourceIconTypography,
                     clockTypography = clockTypography,
                     flexAxes = flexAxes,
@@ -6329,10 +6335,9 @@ class MainActivity : WearCompanionWatchActivity(),
         val text = if (isLiveStream) {
             getString(R.string.playback_live)
         } else {
-            getString(
-                    R.string.playback_time_format,
-                    formatPlaybackTime(lastKnownPositionMs),
-                    formatPlaybackTime(lastKnownDurationMs))
+            // Classic and Matejdro are drawn with both times, as the Compose faces mostly are.
+            TrackTimeFormat.readout(trackTimeCount, lastKnownPositionMs, lastKnownDurationMs,
+                    drawn = TrackTimeFormat.Count.ELAPSED_WITH_LENGTH)
         }
         if (binding.textPlaybackTime.text?.toString() != text) {
             binding.textPlaybackTime.text = text

@@ -1783,6 +1783,15 @@
     <string name="wear_font_orbitron_description">Квадратний sci-fi дисплейний шрифт — жирний і футуристичний</string>
     <string name="wear_font_caveat">Caveat</string>
     <string name="wear_font_caveat_description">Рукописний шрифт — невимушений і особистий</string>
+    <string name="setting_wear_track_time_count">Формат часу</string>
+    <string name="setting_wear_track_time_count_description">Як час треку показується в кожному макеті: минулий, залишок, разом із тривалістю або так, як намальовано макет.</string>
+    <string-array name="wear_track_time_count_entries">
+        <item>Як намальовано</item>
+        <item>Минуло (2:00)</item>
+        <item>Залишилось (−1:00)</item>
+        <item>Минуло і тривалість (2:00 / 3:00)</item>
+        <item>Залишилось, без мінуса (1:00)</item>
+    </string-array>
     <string name="setting_wear_track_time_mode">Відображення часу треку</string>
     <string name="setting_wear_track_time_mode_description">Визначає, коли позиція треку (наприклад, 1:23 / 3:45) відображається на екрані відтворення.</string>
     <string-array name="wear_track_time_mode_entries">
