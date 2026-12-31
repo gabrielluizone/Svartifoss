@@ -38,19 +38,20 @@ jobs:
           set -o pipefail
           rm wear/src/screenshotTest/java/com/svartifoss/snfell/watch/screenshots/WindowContrastScreenshotTest.kt
           rm wear/src/screenshotTest/java/com/svartifoss/snfell/watch/screenshots/{WatchFaces,FavoriteFaces}ScreenshotTest.kt
+          rm mobile/src/screenshotTest/java/com/svartifoss/snfell/screenshots/{PhoneScreens,FavoriteThemes}ScreenshotTest.kt
           mkdir -p /tmp/pictures/after /tmp/pictures/before
           draw() {
             rm -rf build/screenshots; mkdir -p build/screenshots
             for attempt in 1 2 3; do
-              if ./gradlew :wear:testGithubDebugUnitTest -Pscreenshots --stacktrace 2>&1 | tee "/tmp/pictures/$1/gradle.log"; then break; fi
+              if ./gradlew :wear:testGithubDebugUnitTest :mobile:testGithubDebugUnitTest -Pscreenshots --continue --stacktrace 2>&1 | tee "/tmp/pictures/$1/gradle.log"; then break; fi
               grep -q "e: file\|There were failing tests" "/tmp/pictures/$1/gradle.log" && break
               sleep 30
             done
             cp -r build/screenshots/. "/tmp/pictures/$1/"
           }
           draw after
-          rm -rf common/src/main wear/src/main
-          git checkout -q 5bf7075f6d5d -- common/src/main wear/src/main || git checkout -q origin/master -- common/src/main wear/src/main
+          rm -rf common/src/main wear/src/main mobile/src/main
+          git checkout -q 5bf7075f6d5d -- common/src/main wear/src/main mobile/src/main || git checkout -q origin/master -- common/src/main wear/src/main mobile/src/main
           export PRINTS_BEFORE=1
           draw before
       # To a branch of their own, replaced on every run: the pictures are looked at with git.
