@@ -8,6 +8,8 @@ name: Test copy
 
 on:
   workflow_dispatch:
+  push:
+    branches: ["claude/screenshots"]
 
 permissions:
   contents: write
@@ -61,6 +63,50 @@ jobs:
           done
           exit 1
 
+      # What the APK says about itself, read with the SDK's own tools; this text is not secret.
+      - name: Check the APK
+        shell: bash
+        run: |
+          set -euo pipefail
+          apk=$(ls mobile/build/outputs/apk/github/cloneTest/*.apk | head -n 1)
+          bt="$ANDROID_HOME/build-tools/35.0.0"
+          mkdir -p out
+          {
+            echo "size_bytes: $(stat -c %s "$apk")"
+            echo "sha256: $(sha256sum "$apk" | cut -d' ' -f1)"
+            "$bt/aapt2" dump badging "$apk" | grep -E "^(package|sdkVersion|targetSdkVersion|application-label|application:|launchable-activity)" || true
+            "$bt/apksigner" verify --verbose --print-certs "$apk" | grep -Ev "^WARNING" || true
+          } > out/info.txt
+          cat out/info.txt
+
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      # Android 10, the version of the phone it is for: install it, open it, see that it stays up.
+      - name: Install and open it on an Android 10 emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 29
+          target: google_apis
+          arch: x86_64
+          profile: pixel_3
+          force-avd-creation: false
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          disable-animations: false
+          script: |
+            adb shell settings put global hide_error_dialogs 1
+            sleep 20
+            adb install -r "$(ls mobile/build/outputs/apk/github/cloneTest/*.apk | head -n 1)" > out/install.txt 2>&1 || true
+            adb shell pm list packages com.svartifoss.snfell >> out/install.txt || true
+            adb shell monkey -p com.svartifoss.snfell.test -c android.intent.category.LAUNCHER 1 >> out/install.txt 2>&1 || true
+            sleep 10
+            adb shell pidof com.svartifoss.snfell.test > out/pid.txt || echo "not running" > out/pid.txt
+            adb exec-out screencap -p > out/opened.png || true
+            adb logcat -d -b crash > out/crash.txt || true
+
       - name: Encrypt it for the one key that may open it
         env:
           PUBLIC_KEY: |
@@ -87,6 +133,7 @@ jobs:
           rm -f secret.txt "$apk"
 
       - name: Add the encrypted file to the screenshots branch
+        shell: bash
         env:
           SHA: ${{ github.sha }}
         run: |
@@ -94,12 +141,19 @@ jobs:
           git config --global user.name "github-actions[bot]"
           git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
           url="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
-          if git clone -q --depth 1 -b screenshots "$url" branch; then :; else
-            mkdir branch && cd branch && git init -q -b screenshots && cd ..
-          fi
-          mkdir -p branch/test-clone
-          cp out/* branch/test-clone/
-          cd branch
-          git add -A
-          git commit -q -m "Encrypted test copy of $SHA"
-          git push -q "$url" HEAD:screenshots
+          for attempt in 1 2 3 4 5; do
+            rm -rf branch
+            if git clone -q --depth 1 -b screenshots "$url" branch; then old=$(git -C branch rev-parse HEAD); else
+              mkdir branch; git -C branch init -q -b screenshots; old=""; fi
+            rm -rf branch/test-clone; mkdir -p branch/test-clone
+            cp out/* branch/test-clone/
+            cd branch
+            git checkout -q --orphan fresh
+            git add -A
+            git commit -q -m "Encrypted test copy of $SHA"
+            if [ -n "$old" ]; then lease="--force-with-lease=screenshots:$old"; else lease="--force"; fi
+            if git push -q $lease "$url" fresh:screenshots; then exit 0; fi
+            cd ..
+            sleep $((attempt * 5))
+          done
+          exit 1
