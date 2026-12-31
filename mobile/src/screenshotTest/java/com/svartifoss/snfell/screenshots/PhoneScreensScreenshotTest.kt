@@ -13,6 +13,7 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.github.takahirom.roborazzi.captureRoboImage
 import com.svartifoss.snfell.R
 import com.svartifoss.snfell.quickstart.QuickStartActivity
+import com.svartifoss.snfell.quickstart.WelcomeActivity
 import com.svartifoss.snfell.view.SvtfsActivity
 import com.svartifoss.snfell.view.settings.MiscSettingsFragment
 import com.svartifoss.snfell.view.settings.SettingsSearchActivity
@@ -91,6 +92,9 @@ class PhoneScreensScreenshotTest {
     @Test
     @Config(qualifiers = "+night")
     fun communityThemesDark() = shootCommunity(CommunityGalleryView.GRID, suffix = "_dark")
+
+    @Test
+    fun welcome() = shootActivity("welcome", WelcomeActivity::class.java)
 
     @Test
     fun quickStart() = shootActivity("quick_start", QuickStartActivity::class.java)

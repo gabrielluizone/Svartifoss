@@ -4,6 +4,7 @@ import android.os.SystemClock
 import androidx.preference.PreferenceManager
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.svartifoss.snfell.quickstart.QuickStartActivity
+import com.svartifoss.snfell.quickstart.WelcomeActivity
 import com.svartifoss.snfell.screenshots.DeviceScreenshots.context
 import com.svartifoss.snfell.screenshots.DeviceScreenshots.intentFor
 import com.svartifoss.snfell.screenshots.DeviceScreenshots.shell
@@ -20,7 +21,7 @@ import org.junit.runner.RunWith
 /**
  * The real phone app on an emulator, `SvartifossApp` and all: the opening and main screen, the
  * theme library, Community themes in each of its four views (live catalogue from GitHub Pages),
- * the quick guide, What's new and Settings search, in light and then dark. Run by the emulator
+ * the welcome screen, the quick guide, What's new and Settings search, in light and then dark. Run by the emulator
  * workflow; pictures are pulled from [DeviceScreenshots.DIR].
  */
 @RunWith(AndroidJUnit4::class)
@@ -47,6 +48,7 @@ class MobileDeviceScreenshotTest {
                 shootActivity("community_${view.preferenceValue}$suffix",
                         intentFor(OnlineThemesActivity::class.java), settleMs = 6_000)
             }
+            shootActivity("welcome$suffix", intentFor(WelcomeActivity::class.java), settleMs = 3_000)
             shootActivity("quick_start$suffix", intentFor(QuickStartActivity::class.java))
             shootActivity("whats_new$suffix", intentFor(WhatsNewActivity::class.java))
             shootActivity("settings_search$suffix", intentFor(SettingsSearchActivity::class.java))
