@@ -12,4 +12,10 @@
     <string name="transport_outline">Contorno</string>
     <string name="playback_icons_custom">Personalizado</string>
     <string name="playback_icons_fallback">Se o Android não fornecer um ícone, o relógio usa sua imagem personalizada ou o ícone do tema.</string>
+    <string name="glass_look_pill_light">Cápsula de vidro claro</string>
+    <string name="glass_look_pill_dark">Cápsula de vidro escuro</string>
+    <string name="button_form_mixed">Formas variadas</string>
+    <string name="button_form_cookie">Biscoito</string>
+    <string name="button_form_clover">Trevo</string>
+    <string name="button_form_tilted_pill">Cápsula inclinada</string>
 </resources>
