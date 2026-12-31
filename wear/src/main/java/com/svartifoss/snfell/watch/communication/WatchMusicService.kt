@@ -179,7 +179,7 @@ class WatchMusicService : LifecycleService() {
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
-        val result = super.onStartCommand(intent, flags, startId)
+        super.onStartCommand(intent, flags, startId)
 
         // Every ContextCompat.startForegroundService() aimed at this service (IdleMessageListener,
         // MusicStateListenerService) must be answered with a startForeground() call - even when
@@ -194,7 +194,11 @@ class WatchMusicService : LifecycleService() {
         // watch's screen off, and that service has not heard so yet.
         phoneConnection.repeatClosedScreens()
 
-        return result
+        // Not sticky: a sticky restart after a low-memory kill arrives from the background,
+        // where startForeground is refused on Android 12+, and only leaves an unpromoted
+        // service holding sensors until it is killed again. The phone's start message and
+        // MusicStateListenerService already bring the service back when it is needed.
+        return START_NOT_STICKY
     }
 
     override fun onDestroy() {

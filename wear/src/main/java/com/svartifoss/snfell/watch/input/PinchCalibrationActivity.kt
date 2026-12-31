@@ -147,7 +147,9 @@ class PinchCalibrationActivity : AppCompatActivity(), MessageClient.OnMessageRec
     override fun onPause() {
         resumed = false
         interruptCapture()
-        sending?.cancel()
+        // The save is not cancelled here. Lowering the wrist or the screen timing out while the
+        // phone's acknowledgement is awaited is normal, and cancelling reported a failure for a
+        // profile that had usually reached the phone. onDestroy still cancels it.
         super.onPause()
     }
 

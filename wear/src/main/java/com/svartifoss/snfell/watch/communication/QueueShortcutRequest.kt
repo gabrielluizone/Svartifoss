@@ -6,6 +6,7 @@ import android.content.Intent
 import androidx.core.content.ContextCompat
 import androidx.wear.remote.interactions.RemoteActivityHelper
 import com.svartifoss.snfell.common.QueueShortcutImport
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -42,7 +43,11 @@ object QueueShortcutRequest {
                         ContextCompat.getMainExecutor(appContext)
                 ).startRemoteActivity(intent).await()
                 onOpened()
-            } catch (e: Exception) {
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Throwable) {
+                // With no companion node the future fails with a bare Throwable, which an
+                // Exception catch lets through to the default handler (see PhoneUriOpener).
                 Timber.w(e, "Could not open the phone shortcut editor")
             }
         }

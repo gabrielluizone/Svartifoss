@@ -26,6 +26,7 @@ import com.svartifoss.snfell.watch.communication.getIcon
 import com.svartifoss.snfell.watch.util.WatchLanguage
 import kotlinx.coroutines.*
 import kotlin.math.abs
+import timber.log.Timber
 
 /**
  * The player's drawings for the buttons in use while the music plays, or while it does not. The
@@ -150,7 +151,14 @@ class WatchActionConfigProvider(
             val newConfigMap =
                     SimpleArrayMap<ButtonInfo, ButtonAction>()
 
-            val actions = WatchActions.parseFrom(it.data)
+            val actions = try {
+                WatchActions.parseFrom(it.data)
+            } catch (e: Exception) {
+                // A malformed payload keeps the assignments already in use instead of crashing
+                // the ViewModel scope this runs in.
+                Timber.w(e, "Could not read the button config")
+                return@launch
+            }
 
             for (action in actions.actionsList) {
                 val buttonInfo = ButtonInfo(action)

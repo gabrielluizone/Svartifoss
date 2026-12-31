@@ -15,6 +15,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.launch
+import timber.log.Timber
 
 class WatchActionMenuProvider(context: Context, coroutineScope: CoroutineScope, private val rawData: LiveData<DataItem>) {
     private val dataClient = Wearable.getDataClient(context)
@@ -28,8 +29,12 @@ class WatchActionMenuProvider(context: Context, coroutineScope: CoroutineScope, 
         }
 
         decodeJob = coroutineScope.launch {
-            @Suppress("BlockingMethodInNonBlockingContext")
-            val listProto = WatchList.parseFrom(dataItem.data)
+            val listProto = try {
+                WatchList.parseFrom(dataItem.data)
+            } catch (e: Exception) {
+                Timber.w(e, "Could not read the action menu")
+                return@launch
+            }
 
             val actions = listProto.actionsList.withIndex().map {
                 val iconKey = CommPaths.ASSET_BUTTON_ICON_PREFIX + it.index

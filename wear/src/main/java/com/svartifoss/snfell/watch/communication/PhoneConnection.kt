@@ -384,12 +384,28 @@ class PhoneConnection @Inject constructor(@ApplicationContext private val contex
             // Quick Actions happened to request a fresh queue.
             seedFromCache("playback queue") { loadCurrentPlaybackQueue() }
 
-            val capabilities = capabilityClient.getCapability(
-                    CommPaths.PHONE_APP_CAPABILITY,
-                    CapabilityClient.FILTER_REACHABLE
-            ).await()
+            // Best effort as well. A lookup that threw (Play services updating, Wear unavailable)
+            // used to abandon the start before any listener below was registered, which left a
+            // dead error screen for the whole session. Treated as "no phone" instead, the
+            // capability listener recovers the connection on its own once the phone is found.
+            val capabilities = try {
+                capabilityClient.getCapability(
+                        CommPaths.PHONE_APP_CAPABILITY,
+                        CapabilityClient.FILTER_REACHABLE
+                ).await()
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                Timber.w(e, "Could not look up the phone, waiting for it to appear")
+                null
+            }
 
-            onWatchConnectionUpdated(capabilities)
+            if (capabilities != null) {
+                onWatchConnectionUpdated(capabilities)
+            } else {
+                musicState.postValue(Resource.error(
+                        WatchLanguage.localized(context).getString(R.string.no_phone), null))
+            }
 
             dataClient.addListener(this)
             capabilityClient.addListener(this, CommPaths.PHONE_APP_CAPABILITY)
@@ -409,7 +425,7 @@ class PhoneConnection @Inject constructor(@ApplicationContext private val contex
             // read the state (and the media session driven by it) could stay empty until the
             // next actual track/playback change. Only done while the phone is reachable: with no
             // phone around the stored state is stale and the error above is the truthful UI.
-            if (capabilities.nodes.any { it.isNearby }) {
+            if (capabilities?.nodes?.any { it.isNearby } == true) {
                 loadCurrentMusicState()
                 // And the covers the phone sent ahead for the tracks either side, for the same
                 // reason: the listener fires on future changes only, and the phone publishes those
@@ -838,10 +854,19 @@ class PhoneConnection @Inject constructor(@ApplicationContext private val contex
                         val dataItem = it.freeze()
                         val receivedNotification = Notification.parseFrom(dataItem.data)
 
-                        val pictureData = dataItem.assets[CommPaths.ASSET_NOTIFICATION_BACKGROUND]
-                                ?.let { asset -> dataClient.getByteArrayAsset(asset) }
-                        val picture = pictureData?.let { bytes ->
-                            withContext(Dispatchers.Default) { decodeFromPhone(bytes) }
+                        // The picture is decoration. One that cannot be read shows the card
+                        // without it, rather than replacing a working player with an error.
+                        val picture = try {
+                            dataItem.assets[CommPaths.ASSET_NOTIFICATION_BACKGROUND]
+                                    ?.let { asset -> dataClient.getByteArrayAsset(asset) }
+                                    ?.let { bytes ->
+                                        withContext(Dispatchers.Default) { decodeFromPhone(bytes) }
+                                    }
+                        } catch (e: CancellationException) {
+                            throw e
+                        } catch (e: Exception) {
+                            Timber.w(e, "Could not read the notification picture")
+                            null
                         }
 
                         val mergedNotification = com.svartifoss.snfell.watch.model.Notification(

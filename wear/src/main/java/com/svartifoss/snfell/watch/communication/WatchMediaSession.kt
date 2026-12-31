@@ -95,7 +95,10 @@ class WatchMediaSession(
 
     /** Pushes the latest phone state into the session. A null [state] deactivates the session. */
     fun update(state: MusicState?, albumArt: Bitmap?) {
-        if (state == null) {
+        // The phone publishes a valid state with every media field empty when no player is
+        // active. Activating the session for it put a blank Svartifoss entry in the system's
+        // media controls, so an error, or a stopped state with no track, deactivates it too.
+        if (state == null || state.error || (state.title.isBlank() && !state.playing)) {
             session.isActive = false
             return
         }
