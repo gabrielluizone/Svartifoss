@@ -102,6 +102,8 @@ class WatchDeviceScreenshotTest {
         // The lesson of a new install would lie over the player.
         context.getSharedPreferences("local_ui_state", Context.MODE_PRIVATE).edit()
                 .putInt("gesture_guide_version", 99).commit()
+        InstrumentationRegistry.getInstrumentation().uiAutomation
+                .grantRuntimePermission(context.packageName, "android.permission.POST_NOTIFICATIONS")
         ActivityScenario.launch<MainActivity>(intentFor(MainActivity::class.java)).use {
             InstrumentationRegistry.getInstrumentation().runOnMainSync {
                 SimulatedSongReceiver().onReceive(context, Intent()
