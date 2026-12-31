@@ -3201,4 +3201,5 @@
     <string name="queue_window_played">Soitettu · %1$d</string>
     <string name="queue_window_search_hint">Hae jonosta</string>
     <string name="queue_window_no_matches">Ei osuvia kappaleita</string>
+    <string name="please_wait">Odota hetki</string>
 </resources>

@@ -2563,4 +2563,5 @@
     <string name="queue_window_played">لێدراو · %1$d</string>
     <string name="queue_window_search_hint">لە نۆرەدا بگەڕێ</string>
     <string name="queue_window_no_matches">هیچ تراکێک ناگونجێت</string>
+    <string name="please_wait">تکایە چاوەڕێ بکە</string>
 </resources>

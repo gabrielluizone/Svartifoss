@@ -3220,4 +3220,5 @@ Vibration Center saati titrettiğinde Svartifoss bildirim metnini bir açılır 
     <string name="queue_window_played">Çalınanlar · %1$d</string>
     <string name="queue_window_search_hint">Kuyrukta ara</string>
     <string name="queue_window_no_matches">Eşleşen parça yok</string>
+    <string name="please_wait">Lütfen bekleyin</string>
 </resources>

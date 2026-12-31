@@ -3180,4 +3180,5 @@
     <string name="queue_window_played">Sudah diputar · %1$d</string>
     <string name="queue_window_search_hint">Cari di antrean</string>
     <string name="queue_window_no_matches">Tidak ada lagu yang cocok</string>
+    <string name="please_wait">Harap tunggu</string>
 </resources>
