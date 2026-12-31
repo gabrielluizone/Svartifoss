@@ -274,8 +274,14 @@ class AppIconStyleContractTest {
         assertEquals("1.0", fill.last().attr("android:value"))
         val fillStart = fill.takeWhile { it.attr("android:value") == "0.0" }.last()
         assertTrue(closed.attr("android:fraction").toFloat() <= fillStart.attr("android:fraction").toFloat())
+        assertEquals("The outline is half outside the path, so keep it under the fill",
+                "1.0", frames("strokeAlpha").last().attr("android:value"))
         val animation = text("mobile/src/main/java/com/svartifoss/snfell/view/mainactivity/OpeningAnimation.kt")
         assertFalse("Keep the same size, even during exit", ".scaleX(" in animation || ".scaleY(" in animation)
+        assertTrue("The system splash draws its icon 1.5 times its view, so the fill must too",
+                "finish(splash, icon, SvtfsAccent.resolve(activity), SYSTEM_ICON_DRAWN_SCALE)" in animation)
+        assertTrue("Our own overlay draws the loop over the view itself",
+                "finish(overlay, icon, accent, drawnScale = 1f)" in animation)
     }
 
     @Test

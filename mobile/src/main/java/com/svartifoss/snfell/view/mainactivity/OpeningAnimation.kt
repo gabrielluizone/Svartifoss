@@ -72,7 +72,7 @@ internal class OpeningAnimation {
                     activity.lifecycleScope.launch {
                         activity.lifecycle.withResumed {
                             loadContent(content)
-                            content.doOnPreDraw { finish(overlay, icon, accent) }
+                            content.doOnPreDraw { finish(overlay, icon, accent, drawnScale = 1f) }
                         }
                     }
                 }
@@ -85,13 +85,16 @@ internal class OpeningAnimation {
         activity.splashScreen.setOnExitAnimationListener { splash ->
             remove = { splash.remove() }
             val icon = splash.iconView
-            if (icon == null) dismiss() else finish(splash, icon, SvtfsAccent.resolve(activity))
+            if (icon == null) dismiss()
+            else finish(splash, icon, SvtfsAccent.resolve(activity), SYSTEM_ICON_DRAWN_SCALE)
         }
     }
 
-    /** Cover the gaps at the loop's current position. Both vectors share the same bounds.
+    /** Cover the gaps at the loop's current position with the same vector, drawn over the
+     *  same box the loop is drawn in. [drawnScale] is how much larger than its view that box
+     *  is: 1 for our own overlay, [SYSTEM_ICON_DRAWN_SCALE] for the system splash.
      *  A system icon can be a SurfaceView, so leave its drawable to the platform. */
-    private fun finish(splash: FrameLayout, icon: View, accent: Int) {
+    private fun finish(splash: FrameLayout, icon: View, accent: Int, drawnScale: Float) {
         val release = remove ?: return
         val fill = splash.context.getDrawable(R.drawable.traco_finish) as AnimatedVectorDrawable
         fill.setTint(accent)
@@ -99,8 +102,10 @@ internal class OpeningAnimation {
             importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
             setImageDrawable(fill)
         }
-        splash.addView(complete, FrameLayout.LayoutParams(icon.layoutParams.width,
-                icon.layoutParams.height, Gravity.CENTER))
+        val width = (icon.width.takeIf { it > 0 } ?: icon.layoutParams.width)
+        val height = (icon.height.takeIf { it > 0 } ?: icon.layoutParams.height)
+        splash.addView(complete, FrameLayout.LayoutParams(drawnSize(width, drawnScale),
+                drawnSize(height, drawnScale), Gravity.CENTER))
         remove = {
             splash.animate().cancel()
             icon.animate().cancel()
@@ -118,11 +123,24 @@ internal class OpeningAnimation {
             }
         })
         complete.doOnPreDraw {
+            centreOn(complete, icon)
             if (remove != null) {
                 fill.start()
                 icon.animate().alpha(0f).setDuration(100L).start()
             }
         }
+    }
+
+    /** The system splash's icon is not always in the middle of the window (a branding image or
+     *  the bars can move it), so put the fill's centre on the loop's centre. */
+    private fun centreOn(view: View, target: View) {
+        if (target.width <= 0 || target.height <= 0) return
+        val at = IntArray(2)
+        val goal = IntArray(2)
+        view.getLocationInWindow(at)
+        target.getLocationInWindow(goal)
+        view.translationX = (goal[0] + target.width / 2f) - (at[0] - view.translationX + view.width / 2f)
+        view.translationY = (goal[1] + target.height / 2f) - (at[1] - view.translationY + view.height / 2f)
     }
 
     fun dismiss() {
@@ -131,3 +149,15 @@ internal class OpeningAnimation {
         finish()
     }
 }
+
+/** The system splash draws `windowSplashScreenAnimatedIcon` the way it draws an adaptive icon's
+ *  foreground (SystemUI's SplashscreenIconDrawableFactory): over a box 1.5 times its icon view,
+ *  centred, so the view only shows the middle two thirds (the 72dp of a 108dp icon). An
+ *  ImageView the size of that view fits the whole viewport inside it instead, which drew the
+ *  finished mark at two thirds of the loop's size on every Android 12+ phone. */
+internal const val SYSTEM_ICON_DRAWN_SCALE = 1.5f
+
+/** Size of the box a vector is drawn over when its view is [viewSize] and the drawing is
+ *  [scale] times larger. A non-positive size (a layout constant) is passed through. */
+internal fun drawnSize(viewSize: Int, scale: Float): Int =
+        if (viewSize <= 0) viewSize else Math.round(viewSize * scale)

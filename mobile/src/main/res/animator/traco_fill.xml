@@ -1,13 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Close the three contours where the moving strokes left gaps, then fill the note once. -->
+<!-- Close the three contours where the moving strokes left gaps, then fill the note once.
+     The stroke stays on with the fill: the outline is drawn on the middle of the path, so without
+     it the finished mark loses half a stroke all round and reads as a step smaller than the loop. -->
 <objectAnimator xmlns:android="http://schemas.android.com/apk/res/android"
     android:duration="300"
     android:interpolator="@android:interpolator/linear">
     <propertyValuesHolder android:propertyName="strokeAlpha">
         <keyframe android:fraction="0" android:value="0.0" />
         <keyframe android:fraction="0.33" android:value="1.0" />
-        <keyframe android:fraction="0.6" android:value="1.0" />
-        <keyframe android:fraction="1" android:value="0.0" />
+        <keyframe android:fraction="1" android:value="1.0" />
     </propertyValuesHolder>
     <propertyValuesHolder android:propertyName="fillAlpha">
         <keyframe android:fraction="0" android:value="0.0" />
