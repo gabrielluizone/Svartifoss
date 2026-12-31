@@ -63,6 +63,7 @@ These legacy names remain live protocol identifiers.
 | `/Messages/RequestTrackMetadata` | `TrackMetadata` identity fields | request on-demand details |
 | `/Messages/RequestPlaybackSync` | 64-bit watch monotonic token | request a corrected position sample |
 | `/Messages/SetScreenFace` | UTF-8 face key or `custom:<id>` | make phone authority persist/apply wrist selection |
+| `/Messages/SetFavoriteTheme` | one byte (1 favorite, 0 not), then the UTF-8 face key or `custom:<id>` | make phone authority store a favorite changed on the wrist; handled without `MusicService` |
 
 ### Phone → watch, running consumer
 

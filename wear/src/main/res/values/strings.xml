@@ -104,6 +104,11 @@
     <string name="face_picker_section_custom">My themes</string>
     <!-- %1$s is the name of the built-in face a saved theme is based on, e.g. "Based on Expressive" -->
     <string name="face_picker_custom_base">Based on %1$s</string>
+    <!-- Under the picker's title until there is a first favorite. Keep it to two short lines. -->
+    <string name="face_picker_favorite_hint">Hold a theme to add it to Favorites</string>
+    <!-- What holding a row does, read by a screen reader. -->
+    <string name="face_picker_favorite_add">Add to Favorites</string>
+    <string name="face_picker_favorite_remove">Remove from Favorites</string>
     <string name="face_name_classic" translatable="false">Classic</string>
     <string name="face_name_expressive" translatable="false">Expressive</string>
     <string name="face_name_vinyl" translatable="false">Vinyl</string>
