@@ -978,6 +978,8 @@ Hvis du opplever dette, kan du aktivere dette alternativet for å deaktivere dob
     <string name="wear_color_treatment_description_vivid">Coverets farge i full styrke</string>
     <string name="wear_color_treatment_description_true_color">Coverets egen farge, like dyp som den er</string>
     <string name="wear_color_treatment_description_subtle">Nesten grå, med et snev av coverets farge</string>
+    <string name="wear_color_treatment_name_backdrop">Bakgrunnsfarge</string>
+    <string name="wear_color_treatment_description_backdrop">Fargen i coverets bakgrunn, trukket fram</string>
     <string name="setting_wear_title_font_weight">Tittelvekt</string>
     <string name="setting_wear_title_font_italic">Kursiv tittel</string>
     <string name="setting_wear_title_font_scale">Tittelstørrelse</string>

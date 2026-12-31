@@ -957,6 +957,8 @@
     <string name="wear_color_treatment_description_vivid">Цветът на обложката с пълна сила</string>
     <string name="wear_color_treatment_description_true_color">Собственият цвят на обложката, толкова дълбок, колкото е</string>
     <string name="wear_color_treatment_description_subtle">Почти сиво, с нюанс от цвета на обложката</string>
+    <string name="wear_color_treatment_name_backdrop">Цвят на фона</string>
+    <string name="wear_color_treatment_description_backdrop">Цветът на фона на обложката, изведен напред</string>
     <string name="setting_wear_title_font_weight">Тегло на заглавието</string>
     <string name="setting_wear_title_font_italic">Курсивно заглавие</string>
     <string name="setting_wear_title_font_scale">Размер на заглавието</string>

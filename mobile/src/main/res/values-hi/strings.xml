@@ -978,6 +978,8 @@ Svartifoss कभी भी आपके नोटिफ़िकेशन क�
     <string name="wear_color_treatment_description_vivid">कवर का रंग पूरी तीव्रता में</string>
     <string name="wear_color_treatment_description_true_color">कवर का अपना रंग, जितना गहरा है उतना ही</string>
     <string name="wear_color_treatment_description_subtle">लगभग धूसर, कवर के रंग की हल्की झलक के साथ</string>
+    <string name="wear_color_treatment_name_backdrop">पृष्ठभूमि का रंग</string>
+    <string name="wear_color_treatment_description_backdrop">कवर की पृष्ठभूमि का रंग, उभारकर</string>
     <string name="setting_wear_title_font_weight">शीर्षक वज़न</string>
     <string name="setting_wear_title_font_italic">इटैलिक शीर्षक</string>
     <string name="setting_wear_title_font_scale">शीर्षक आकार</string>

@@ -1295,6 +1295,8 @@
     <string name="wear_color_treatment_description_vivid">ڕەنگی بەرگ بە تەواوی هێزەوە</string>
     <string name="wear_color_treatment_description_true_color">ڕەنگی خودی بەرگ، بە قووڵیی ڕاستەقینەی خۆی</string>
     <string name="wear_color_treatment_description_subtle">نزیکەی خۆڵەمێشی، لەگەڵ کەمێک لە ڕەنگی بەرگ</string>
+    <string name="wear_color_treatment_name_backdrop">ڕەنگی پاشبنەما</string>
+    <string name="wear_color_treatment_description_backdrop">ڕەنگی پاشبنەمای بەرگەکە، هێنراوەتە پێشەوە</string>
     <string name="setting_wear_title_font_weight">کێشی ناونیشان</string>
     <string name="setting_wear_title_font_italic">ناونیشانی italic</string>
     <string name="setting_wear_title_font_scale">قەبارەی ناونیشان</string>

@@ -862,6 +862,8 @@
     <string name="wear_color_treatment_description_vivid">Il colore della copertina in tutta la sua forza</string>
     <string name="wear_color_treatment_description_true_color">Il colore della copertina, profondo quanto è davvero</string>
     <string name="wear_color_treatment_description_subtle">Quasi grigio, con un tocco del colore della copertina</string>
+    <string name="wear_color_treatment_name_backdrop">Colore dello sfondo</string>
+    <string name="wear_color_treatment_description_backdrop">Il colore dello sfondo della copertina, in primo piano</string>
     <string-array name="wear_volume_layout_entries">
         <item>Arco ai bordi (sinistra)</item>
         <item>Arco ai bordi (alto)</item>

@@ -140,3 +140,15 @@ fun companionCandidates(primary: Int, ranked: List<Int>, swatches: List<SwatchIn
     if (hasVisibleColour(dominant) || !hasVisibleColour(primary)) return ranked
     return ranked.filter(::hasVisibleColour)
 }
+
+/**
+ * The colour of the cover's background, for [SurfaceColorTreatment.BACKDROP]: of the swatches with
+ * a visible colour, the one that covers the most of the cover, however faint that colour is. Null
+ * when no swatch has a visible colour, in which case the treatment leads with the usual accent.
+ *
+ * Deliberately by area alone. [selectPrimaryAccent] weighs area against strength, which on a cover
+ * whose colours are all faint - a grey-green room behind pale olive figures - is a near tie that a
+ * few pixels decide; area alone names the background there, every time.
+ */
+fun selectBackdropColour(swatches: List<SwatchInfo>): Int? =
+        swatches.filter { hasVisibleColour(it.rgb) }.maxByOrNull { it.population }?.rgb

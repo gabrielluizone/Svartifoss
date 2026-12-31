@@ -8,6 +8,7 @@ import com.svartifoss.snfell.common.AlbumAccentSource
 import com.svartifoss.snfell.common.SwatchInfo
 import com.svartifoss.snfell.common.color.AlbumSeedExtraction
 import com.svartifoss.snfell.common.companionCandidates
+import com.svartifoss.snfell.common.selectBackdropColour
 import com.svartifoss.snfell.common.selectPrimaryAccent
 import com.svartifoss.snfell.watch.theme.selectAlbumCompanionColors
 import java.util.concurrent.Executors
@@ -75,7 +76,8 @@ object AlbumPaletteExtraction {
                 primary,
                 companions.secondary ?: PanelAppearanceResolver.albumToneFallback(primary, .42f),
                 companions.tertiary ?: PanelAppearanceResolver.albumToneFallback(primary, .68f),
-                materialSeed = if (withMaterialSeed) AlbumSeedExtraction.seedOf(art) else null)
+                materialSeed = if (withMaterialSeed) AlbumSeedExtraction.seedOf(art) else null,
+                backdrop = selectBackdropColour(swatches))
     }
 
     /**

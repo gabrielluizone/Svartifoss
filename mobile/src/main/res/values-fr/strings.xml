@@ -978,6 +978,8 @@ Si cela vous arrive, vous pouvez activer cette option pour désactiver complète
     <string name="wear_color_treatment_description_vivid">La couleur de la pochette dans toute sa force</string>
     <string name="wear_color_treatment_description_true_color">La couleur propre de la pochette, aussi profonde qu’elle l’est</string>
     <string name="wear_color_treatment_description_subtle">Presque gris, avec une touche de la couleur de la pochette</string>
+    <string name="wear_color_treatment_name_backdrop">Couleur de fond</string>
+    <string name="wear_color_treatment_description_backdrop">La couleur du fond de la pochette, mise en avant</string>
     <string name="setting_wear_title_font_weight">Graisse du titre</string>
     <string name="setting_wear_title_font_italic">Titre en italique</string>
     <string name="setting_wear_title_font_scale">Taille du titre</string>

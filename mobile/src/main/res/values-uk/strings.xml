@@ -959,6 +959,8 @@
     <string name="wear_color_treatment_description_vivid">Колір обкладинки на повну силу</string>
     <string name="wear_color_treatment_description_true_color">Власний колір обкладинки в усій його глибині</string>
     <string name="wear_color_treatment_description_subtle">Майже сірий, з відтінком кольору обкладинки</string>
+    <string name="wear_color_treatment_name_backdrop">Колір тла</string>
+    <string name="wear_color_treatment_description_backdrop">Колір тла обкладинки, виведений наперед</string>
     <string name="setting_wear_title_font_weight">Насиченість назви</string>
     <string name="setting_wear_title_font_italic">Курсивна назва</string>
     <string name="setting_wear_title_font_scale">Розмір назви</string>

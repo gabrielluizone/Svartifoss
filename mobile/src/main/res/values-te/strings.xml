@@ -1295,6 +1295,8 @@
     <string name="wear_color_treatment_description_vivid">కవర్ రంగు పూర్తి తీవ్రతతో</string>
     <string name="wear_color_treatment_description_true_color">కవర్ సొంత రంగు, దాని లోతుతో</string>
     <string name="wear_color_treatment_description_subtle">దాదాపు బూడిద రంగు, కవర్ రంగు స్వల్ప ఛాయతో</string>
+    <string name="wear_color_treatment_name_backdrop">నేపథ్య రంగు</string>
+    <string name="wear_color_treatment_description_backdrop">కవర్ నేపథ్యపు రంగు, ముందుకు తెచ్చి</string>
     <string name="setting_wear_title_font_weight">శీర్షిక బరువు</string>
     <string name="setting_wear_title_font_italic">ఇటాలిక్ శీర్షిక</string>
     <string name="setting_wear_title_font_scale">శీర్షిక పరిమాణం</string>

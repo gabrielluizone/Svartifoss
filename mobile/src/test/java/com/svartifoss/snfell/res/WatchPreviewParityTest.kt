@@ -490,6 +490,26 @@ class WatchPreviewParityTest {
     }
 
     /**
+     * ...and that picture is the one the watch decodes, sized by the same code and compressed by
+     * the same codec. On a nearly grey cover the compression alone changed the main colour: the
+     * preview showed the pale olive of Sukkubys' *Promise* while the wrist showed mint.
+     */
+    @Test
+    fun albumColoursAreReadFromThePictureTheWatchIsSent() {
+        val preview = repoFile(
+                "mobile/src/main/java/com/svartifoss/snfell/view/watchface/WatchPreviewView.kt")
+                .readText()
+        assertTrue(withoutComments(functionBody(preview, "<T> readColors"))
+                .contains("WatchCoverPicture.of("))
+        val service = repoFile("mobile/src/main/java/com/svartifoss/snfell/music/MusicService.kt")
+                .readText()
+        val encode = withoutComments(functionBody(service, "encodeArtworkForWatch"))
+        assertTrue(encode.contains("WatchCoverPicture.sized("))
+        assertTrue(encode.contains("WatchImageCodec.encode("))
+        assertFalse("the sizing must stay in one place", encode.contains("resizeAndCrop"))
+    }
+
+    /**
      * Chat is intentionally dense: a one- or two-dp drift in its timestamp, day chip or action
      * row pushes the whole bottom-anchored thread into a visibly different composition. Merely
      * checking that both renderers mention the face is not enough; these are the layout metrics

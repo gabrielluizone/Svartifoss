@@ -958,6 +958,8 @@
     <string name="wear_color_treatment_description_vivid">Боја омота пуном снагом</string>
     <string name="wear_color_treatment_description_true_color">Сопствена боја омота, дубока колико јесте</string>
     <string name="wear_color_treatment_description_subtle">Скоро сива, са примесом боје омота</string>
+    <string name="wear_color_treatment_name_backdrop">Боја позадине</string>
+    <string name="wear_color_treatment_description_backdrop">Боја позадине омота, извучена у први план</string>
     <string name="setting_wear_title_font_weight">Тежина наслова</string>
     <string name="setting_wear_title_font_italic">Курзивни наслов</string>
     <string name="setting_wear_title_font_scale">Величина наслова</string>

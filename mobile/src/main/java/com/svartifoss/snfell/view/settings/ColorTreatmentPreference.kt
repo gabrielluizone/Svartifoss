@@ -83,6 +83,10 @@ class ColorTreatmentPreference @JvmOverloads constructor(
      *  the owning fragment beside [albumAccents]. */
     var albumMaterialSeed: Int? = null
 
+    /** The live cover's background colour, which the Backdrop color row leads with; null leads
+     *  with the album accent, as the watch does without one. Set beside [albumAccents]. */
+    var albumBackdrop: Int? = null
+
     /** The color the "Normal" row's swatch would actually resolve to - [customColorKey]'s value
      *  if this target has one set, else the global Normal color. Set by the owning fragment. */
     var normalPreviewColor: Int = DEFAULT_COLOR
@@ -141,7 +145,8 @@ class ColorTreatmentPreference @JvmOverloads constructor(
                 normalPreviewColor,
                 colorHueShiftValue.toFloat(),
                 normalColorMulti,
-                albumMaterialSeed)
+                albumMaterialSeed,
+                albumBackdrop)
         return Triple(triad.primary, triad.secondary, triad.tertiary)
     }
 

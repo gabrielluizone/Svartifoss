@@ -208,4 +208,29 @@ class SurfaceColorTreatmentTest {
         // A palette is what every existing install already renders.
         assertEquals(true, MiscPreferences.WEAR_NORMAL_COLOR_MULTI.defaultValue)
     }
+
+    @Test
+    fun backdropColorIsAClassicAlbumTreatment() {
+        // Stored as "backdrop" in the phone's arrays, saved faces and published themes.
+        assertEquals(SurfaceColorTreatment.BACKDROP, SurfaceColorTreatment.fromPreference("backdrop"))
+        assertEquals("backdrop", SurfaceColorTreatment.BACKDROP_VALUE)
+        // Drawn from the Palette swatches like Album palette, so it needs the extraction but not
+        // the Material seed.
+        assertNull(SurfaceColorTreatment.BACKDROP.materialVariant)
+        assertTrue(SurfaceColorTreatment.BACKDROP.isAlbumDerived)
+        assertFalse(SurfaceColorTreatment.needsMaterialSeed(listOf("backdrop")))
+    }
+
+    @Test
+    fun theBackdropLeadsAndTheCoversOwnColoursFollowWithoutRepeatingIt() {
+        val room = 0x506058
+        val olive = 0xB0B080
+        val pale = 0xC8D0B0
+        // The usual accent is the olive: it follows the room, then the next colour.
+        assertEquals(listOf(olive, pale),
+                SurfacePaletteResolver.backdropCompanions(room, olive, pale, room))
+        // When the background already is the accent, nothing is listed twice.
+        assertEquals(listOf(pale),
+                SurfacePaletteResolver.backdropCompanions(room, room, pale, pale))
+    }
 }

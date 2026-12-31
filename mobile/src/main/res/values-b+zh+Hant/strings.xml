@@ -956,6 +956,8 @@
     <string name="wear_color_treatment_description_vivid">以最飽滿的方式呈現封面顏色</string>
     <string name="wear_color_treatment_description_true_color">封面本來的顏色，保留其原有深度</string>
     <string name="wear_color_treatment_description_subtle">近乎灰色，帶一點封面的顏色</string>
+    <string name="wear_color_treatment_name_backdrop">背景色</string>
+    <string name="wear_color_treatment_description_backdrop">封面背景的顏色，凸顯出來</string>
     <string name="setting_wear_title_font_weight">標題字重</string>
     <string name="setting_wear_title_font_italic">標題斜體</string>
     <string name="setting_wear_title_font_scale">標題大小</string>

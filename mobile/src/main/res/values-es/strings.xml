@@ -854,6 +854,8 @@
     <string name="wear_color_treatment_description_vivid">El color de la portada con toda su fuerza</string>
     <string name="wear_color_treatment_description_true_color">El color propio de la portada, tan profundo como es</string>
     <string name="wear_color_treatment_description_subtle">Casi gris, con un toque del color de la portada</string>
+    <string name="wear_color_treatment_name_backdrop">Color de fondo</string>
+    <string name="wear_color_treatment_description_backdrop">El color del fondo de la portada, en primer plano</string>
     <string-array name="wear_volume_layout_entries">
         <item>Arco de borde (izquierda)</item>
         <item>Arco de borde (alto)</item>

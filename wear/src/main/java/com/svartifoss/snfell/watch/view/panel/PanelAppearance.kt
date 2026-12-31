@@ -45,7 +45,9 @@ data class PanelTriad(
         val primary: Int,
         val secondary: Int,
         val tertiary: Int,
-        val materialSeed: Int? = null
+        val materialSeed: Int? = null,
+        /** The colour of the cover's background, for the Backdrop color treatment. */
+        val backdrop: Int? = null
 )
 
 /** Which panel a screen is drawing. The two differ only in which colour-mode and style keys they
@@ -328,7 +330,8 @@ object PanelAppearanceResolver {
                         prefs, MiscPreferences.WEAR_COLOR_HUE_SHIFT, context).toFloat(),
                 FaceScopedPreferences.getBoolean(
                         prefs, MiscPreferences.WEAR_NORMAL_COLOR_MULTI, context),
-                triad.materialSeed)
+                triad.materialSeed,
+                triad.backdrop)
         return PanelTriad(derived.primary, derived.secondary, derived.tertiary)
     }
 
@@ -426,7 +429,8 @@ object PanelAppearanceResolver {
                         prefs, MiscPreferences.WEAR_COLOR_HUE_SHIFT, context).toFloat(),
                 FaceScopedPreferences.getBoolean(
                         prefs, MiscPreferences.WEAR_NORMAL_COLOR_MULTI, context),
-                triad.materialSeed)
+                triad.materialSeed,
+                triad.backdrop)
         return PanelTriad(derived.primary, derived.secondary, derived.tertiary)
     }
 

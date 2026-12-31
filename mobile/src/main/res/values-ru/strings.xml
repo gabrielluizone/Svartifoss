@@ -864,6 +864,8 @@
     <string name="wear_color_treatment_description_vivid">Цвет обложки в полную силу</string>
     <string name="wear_color_treatment_description_true_color">Собственный цвет обложки во всей его глубине</string>
     <string name="wear_color_treatment_description_subtle">Почти серый, с оттенком цвета обложки</string>
+    <string name="wear_color_treatment_name_backdrop">Цвет фона</string>
+    <string name="wear_color_treatment_description_backdrop">Цвет фона обложки, выведенный вперёд</string>
     <string-array name="wear_volume_layout_entries">
         <item>Дуга по краю (слева)</item>
         <item>Дуга по краю (высокая)</item>

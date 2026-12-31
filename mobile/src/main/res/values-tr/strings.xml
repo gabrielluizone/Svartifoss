@@ -977,6 +977,8 @@ Bunu yaşıyorsanız ortam modunda çift tıklamaları tamamen devre dışı bı
     <string name="wear_color_treatment_description_vivid">Kapak rengi tüm gücüyle</string>
     <string name="wear_color_treatment_description_true_color">Kapağın kendi rengi, olduğu kadar koyu</string>
     <string name="wear_color_treatment_description_subtle">Neredeyse gri, kapak renginden bir iz ile</string>
+    <string name="wear_color_treatment_name_backdrop">Arka plan rengi</string>
+    <string name="wear_color_treatment_description_backdrop">Kapağın arka planındaki renk, öne çıkarılmış</string>
     <string name="setting_wear_title_font_weight">Başlık kalınlığı</string>
     <string name="setting_wear_title_font_italic">İtalik başlık</string>
     <string name="setting_wear_title_font_scale">Başlık boyutu</string>

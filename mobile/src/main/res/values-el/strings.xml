@@ -862,6 +862,8 @@
     <string name="wear_color_treatment_description_vivid">Το χρώμα του εξωφύλλου σε πλήρη ένταση</string>
     <string name="wear_color_treatment_description_true_color">Το ίδιο το χρώμα του εξωφύλλου, όσο βαθύ είναι</string>
     <string name="wear_color_treatment_description_subtle">Σχεδόν γκρι, με μια νότα από το χρώμα του εξωφύλλου</string>
+    <string name="wear_color_treatment_name_backdrop">Χρώμα φόντου</string>
+    <string name="wear_color_treatment_description_backdrop">Το χρώμα του φόντου του εξωφύλλου, σε πρώτο πλάνο</string>
     <string-array name="wear_volume_layout_entries">
         <item>Τόξο άκρου (αριστερά)</item>
         <item>Τόξο άκρου (ψηλό)</item>

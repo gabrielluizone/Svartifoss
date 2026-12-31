@@ -956,6 +956,8 @@
     <string name="wear_color_treatment_description_vivid">커버 색상을 가장 선명하게</string>
     <string name="wear_color_treatment_description_true_color">커버 본연의 색을 그 깊이 그대로</string>
     <string name="wear_color_treatment_description_subtle">거의 회색에 커버 색상이 살짝</string>
+    <string name="wear_color_treatment_name_backdrop">배경 색</string>
+    <string name="wear_color_treatment_description_backdrop">커버 배경의 색을 앞으로</string>
     <string name="setting_wear_title_font_weight">제목 굵기</string>
     <string name="setting_wear_title_font_italic">제목 기울임꼴</string>
     <string name="setting_wear_title_font_scale">제목 크기</string>

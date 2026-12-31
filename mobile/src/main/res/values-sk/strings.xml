@@ -959,6 +959,8 @@
     <string name="wear_color_treatment_description_vivid">Farba obalu v plnej sile</string>
     <string name="wear_color_treatment_description_true_color">Vlastná farba obalu v jej skutočnej hĺbke</string>
     <string name="wear_color_treatment_description_subtle">Takmer sivá, s náznakom farby obalu</string>
+    <string name="wear_color_treatment_name_backdrop">Farba pozadia</string>
+    <string name="wear_color_treatment_description_backdrop">Farba pozadia obalu, vytiahnutá do popredia</string>
     <string name="setting_wear_title_font_weight">Hrúbka názvu</string>
     <string name="setting_wear_title_font_italic">Kurzíva názvu</string>
     <string name="setting_wear_title_font_scale">Veľkosť názvu</string>

@@ -56,6 +56,9 @@ function valueMinimumAppVersions() {
             titleColorMode: colourTreatments442,
         }),
         "5.0": Object.freeze({
+            colorTreatment: Object.freeze(["backdrop"]),
+            componentColorTreatment: Object.freeze(["backdrop"]),
+            titleColorMode: Object.freeze(["backdrop"]),
             albumArtFilter: Object.freeze(["pixel", "noir", "selenium", "instant", "slide_film", "retro_color", "cocoa", "toy_camera", "negative", "peach", "mint", "glacier", "neon", "autumn", "blossom", "lagoon", "desert", "emerald", "ruby", "gilded", "amber", "terminal", "haze", "midnight", "velvet", "hue_swap", "chrome", "indigo", "pop_duotone"]),
             coverShape: Object.freeze(["cookie", "moon", "soft", "rounder", "cushion", "leaf_mirrored", "drop_top_right", "drop_bottom_right", "drop_bottom_left", "bullet", "bullet_right", "tab", "banner", "pebble_mirrored"]),
             queueCoverShape: Object.freeze(["cookie", "moon", "soft", "rounder", "cushion", "leaf_mirrored", "drop_top_right", "drop_bottom_right", "drop_bottom_left", "bullet", "bullet_right", "tab", "banner", "pebble_mirrored"]),

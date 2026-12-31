@@ -41,10 +41,10 @@ class ColorTreatmentCatalogTest {
 
     @Test
     fun materialYouSitsRightBelowTheSoftAlbumColor() {
-        // The order was asked for: Normal, the soft classic, Material You, the album palette;
-        // Android's other Material styles follow, then the harmonies.
+        // The order was asked for: Normal, the soft classic, Material You, the album palette and
+        // its backdrop-led sibling; Android's other Material styles follow, then the harmonies.
         assertEquals(
-                listOf("normal", "desaturated", "material_you", "expressive", "vivid",
+                listOf("normal", "desaturated", "material_you", "expressive", "backdrop", "vivid",
                         "true_color", "subtle", "complementary", "triadic", "analogous",
                         "monochrome", "duotone"),
                 items(base, "wear_color_treatment_values"))

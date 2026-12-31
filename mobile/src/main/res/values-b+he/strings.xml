@@ -958,6 +958,8 @@
     <string name="wear_color_treatment_description_vivid">צבע העטיפה במלוא העוצמה</string>
     <string name="wear_color_treatment_description_true_color">הצבע של העטיפה עצמה, בעומק האמיתי שלו</string>
     <string name="wear_color_treatment_description_subtle">כמעט אפור, עם נגיעה מצבע העטיפה</string>
+    <string name="wear_color_treatment_name_backdrop">צבע הרקע</string>
+    <string name="wear_color_treatment_description_backdrop">צבע הרקע של העטיפה, בקדמת הבמה</string>
     <string name="setting_wear_title_font_weight">משקל כותרת</string>
     <string name="setting_wear_title_font_italic">כותרת נטויה</string>
     <string name="setting_wear_title_font_scale">גודל כותרת</string>

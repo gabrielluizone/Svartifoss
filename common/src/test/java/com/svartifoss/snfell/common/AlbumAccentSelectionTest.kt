@@ -133,4 +133,28 @@ class AlbumAccentSelectionTest {
         assertEquals(AlbumAccentSource.COLORFUL, AlbumAccentSource.fromPreference(" Colorful "))
         assertEquals(AlbumAccentSource.BALANCED, AlbumAccentSource.fromPreference("from_a_newer_build"))
     }
+
+    @Test
+    fun theBackdropIsTheLargestVisibleColourHoweverFaint() {
+        // Sukkubys' Promise, roughly: near-black and grey fill most of it, a faint grey-green
+        // room is behind the figures, and the figures are a paler, stronger olive. Balanced weighs
+        // area against strength and lands on the olive here; the backdrop is the room either way.
+        val black = SwatchInfo(0xFF101018.toInt(), population = 2100)
+        val grey = SwatchInfo(0xFF202028.toInt(), population = 1800)
+        val room = SwatchInfo(0xFF506058.toInt(), population = 330)
+        val olive = SwatchInfo(0xFFB0B080.toInt(), population = 130)
+        val swatches = listOf(black, grey, room, olive)
+
+        assertEquals(olive.rgb, selectPrimaryAccent(null, swatches))
+        assertEquals(room.rgb, selectBackdropColour(swatches))
+    }
+
+    @Test
+    fun aCoverWithNoVisibleColourHasNoBackdrop() {
+        val swatches = listOf(
+                SwatchInfo(0xFF101018.toInt(), population = 2100),
+                SwatchInfo(0xFF808080.toInt(), population = 500))
+        assertNull(selectBackdropColour(swatches))
+        assertNull(selectBackdropColour(emptyList()))
+    }
 }

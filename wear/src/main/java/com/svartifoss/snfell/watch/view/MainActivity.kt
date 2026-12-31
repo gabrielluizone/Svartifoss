@@ -824,6 +824,8 @@ class MainActivity : WearCompanionWatchActivity(),
      * from it without extracting again.
      */
     private var rawMaterialSeed: Int? = null
+    /** The colour of the cover's background, for the Backdrop color treatment; null without one. */
+    private var rawBackdrop: Int? = null
     private var currentAccentColor: Int = 0
     /** Additional quantized colours taken from real album-art pixels. Multi-colour surfaces use
      * these instead of manufacturing a complementary/opposite hue from [currentAccentColor]. */
@@ -2519,6 +2521,7 @@ class MainActivity : WearCompanionWatchActivity(),
             paletteGeneration++
             lastPaletteArt = null
             rawMaterialSeed = null
+            rawBackdrop = null
             applyAccentColor(
                     defaultSeekBarColor,
                     albumToneFallback(defaultSeekBarColor, .42f),
@@ -2532,6 +2535,7 @@ class MainActivity : WearCompanionWatchActivity(),
             paletteGeneration++
             lastPaletteArt = null
             rawMaterialSeed = null
+            rawBackdrop = null
             applyAccentColor(
                     defaultSeekBarColor,
                     albumToneFallback(defaultSeekBarColor, .42f),
@@ -2569,6 +2573,7 @@ class MainActivity : WearCompanionWatchActivity(),
             AlbumPaletteCache.put(art, albumAccentSource, triad)
             publishedPaletteGeneration = generation
             rawMaterialSeed = triad.materialSeed
+            rawBackdrop = triad.backdrop
             applyAccentColor(
                     triad.primary, triad.secondary, triad.tertiary, art = art, publishArt = true)
         }
@@ -2614,7 +2619,7 @@ class MainActivity : WearCompanionWatchActivity(),
                 ?: defaultSeekBarColor
         val triad = SurfacePaletteResolver.derive(
                 treatment, modifier, rawPrimary, rawSecondary, rawTertiary, fixed,
-                colorHueShift, normalColorMulti, rawMaterialSeed)
+                colorHueShift, normalColorMulti, rawMaterialSeed, rawBackdrop)
         return SurfacePalette(
                 triad.primary,
                 triad.secondary,
@@ -2688,7 +2693,8 @@ class MainActivity : WearCompanionWatchActivity(),
                 parseHexColorOrNull(normalColor) ?: defaultSeekBarColor,
                 colorHueShift,
                 normalColorMulti,
-                rawMaterialSeed)
+                rawMaterialSeed,
+                rawBackdrop)
         currentAccentColor = globalTriad.primary
         currentSecondaryAccentColor = globalTriad.secondary
         currentTertiaryAccentColor = globalTriad.tertiary

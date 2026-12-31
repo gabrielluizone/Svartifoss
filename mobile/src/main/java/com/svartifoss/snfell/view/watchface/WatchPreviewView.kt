@@ -43,6 +43,7 @@ import androidx.core.graphics.ColorUtils
 import androidx.palette.graphics.Palette
 import androidx.preference.PreferenceManager
 import com.svartifoss.snfell.R
+import com.svartifoss.snfell.music.WatchCoverPicture
 import com.svartifoss.snfell.view.settings.WatchFontCatalog
 import com.svartifoss.snfell.view.settings.UserFontStore
 import com.svartifoss.snfell.view.watchface.theme.WatchThemeProfile
@@ -145,6 +146,7 @@ import com.svartifoss.snfell.common.AlbumArtFilter
 import com.svartifoss.snfell.common.ColorHarmony
 import com.svartifoss.snfell.common.SwatchInfo
 import com.svartifoss.snfell.common.companionCandidates
+import com.svartifoss.snfell.common.selectBackdropColour
 import com.svartifoss.snfell.common.selectPrimaryAccent
 import com.svartifoss.snfell.common.color.AlbumSeedExtraction
 import com.svartifoss.snfell.common.color.BackdropBand
@@ -567,6 +569,8 @@ class WatchPreviewView @JvmOverloads constructor(
     private var liveAccent: Int? = null
     private var liveSecondaryAccent: Int? = null
     private var liveTertiaryAccent: Int? = null
+    /** The colour of the live cover's background, for the Backdrop color treatment. */
+    private var liveBackdrop: Int? = null
     private var livePlaying: Boolean? = null
     private var livePositionMs: Long = -1
     private var liveDurationMs: Long = -1
@@ -1742,7 +1746,15 @@ class WatchPreviewView @JvmOverloads constructor(
         sceneGround = readBoolean("wear_scene_ground", true)
         sceneDetails = readBoolean("wear_scene_details", true)
         timeCountsUp = TrackTimeFormat.countsUp(readString("wear_track_time_count", "design"))
+        val squareBefore = PlayerBackgroundStyle.fromPreference(artStyle).squareCornerRadiusFraction != null
         artStyle = readString("album_art_style", "cover")
+        // A square style sends the watch the whole cover rather than a crop, so the colours are
+        // read from other pixels there too.
+        if (nowPlayingSource != null && squareBefore !=
+                (PlayerBackgroundStyle.fromPreference(artStyle).squareCornerRadiusFraction != null)) {
+            liveMaterialSeedFor = null
+            extractLiveAccent()
+        }
         artFilter = readString("album_art_filter", "none")
         accentFloor = AccentFloorStyle.fromPreference(
                 readString("wear_accent_floor", AccentFloorStyle.DEFAULT.preferenceValue))
@@ -2057,21 +2069,34 @@ class WatchPreviewView @JvmOverloads constructor(
     }
 
     /**
-     * Runs [read] on the picture the album colours come from: the cover at the size the watch is
-     * sent it, whatever size this view is drawn at. Read from the drawn crop, a small picture, a
-     * large preview and a view not yet measured each read other pixels, and one cover came out
-     * olive in one and lavender in the next. Null without a cover.
+     * Runs [read] on the picture the album colours come from: the very picture the watch reads
+     * them from ([WatchCoverPicture]), whatever size this view is drawn at. Read from the drawn
+     * crop, a small picture, a large preview and a view not yet measured each read other pixels,
+     * and one cover came out olive in one and lavender in the next. Reading the phone's own
+     * full-quality crop was not enough either: on a cover with almost no colour, the compression
+     * the cover goes through on its way to the watch moves enough pixels to change which swatch
+     * wins, and a dark grey-green cover was olive here and mint on the wrist. Null without a cover.
      */
     private fun <T> readColors(read: (Bitmap) -> T): T? {
         val source = nowPlayingSource ?: return null
-        val side = watchCoverSidePx
-        val picture = if (side > 0) centerCrop(source, side) else source
-        return try {
-            read(picture)
-        } finally {
-            if (picture !== source) picture.recycle()
-        }
+        val square = PlayerBackgroundStyle.fromPreference(artStyle).squareCornerRadiusFraction != null
+        val key = WatchCoverPicture.Key(source, watchCoverSidePx, square)
+        val picture = colorPicture?.takeIf { colorPictureKey == key && !it.isRecycled }
+                ?: WatchCoverPicture.of(source, watchCoverSidePx, square).also { made ->
+                    // Only a picture this view made: when nothing needed resizing or encoding it
+                    // is the caller's own cover, which is not this view's to recycle.
+                    colorPicture?.let { old ->
+                        if (old !== colorPictureKey?.source && old !== source && old !== made) old.recycle()
+                    }
+                    colorPicture = made
+                    colorPictureKey = key
+                }
+        return read(picture)
     }
+
+    /** The last picture [readColors] built, and what it was built from. */
+    private var colorPicture: Bitmap? = null
+    private var colorPictureKey: WatchCoverPicture.Key? = null
 
     private fun useWatchCoverSide(side: Int) {
         if (side == watchCoverSidePx) return
@@ -2317,6 +2342,7 @@ class WatchPreviewView @JvmOverloads constructor(
         liveAccent = null
         liveSecondaryAccent = null
         liveTertiaryAccent = null
+        liveBackdrop = null
         liveAccentSource = albumAccentSource
         updateLiveMaterialSeed()
         readColors { bitmap ->
@@ -2351,6 +2377,7 @@ class WatchPreviewView @JvmOverloads constructor(
             liveAccent = primary
             liveSecondaryAccent = secondary
             liveTertiaryAccent = tertiary
+            liveBackdrop = selectBackdropColour(swatches)
         }
     }
 
@@ -2782,7 +2809,8 @@ class WatchPreviewView @JvmOverloads constructor(
             parseHexOrNull(normalColor) ?: ACCENT_NEUTRAL,
             colorHueShift,
             normalColorMulti,
-            rawMaterialSeed())
+            rawMaterialSeed(),
+            rawBackdrop())
 
     private fun albumAccent(): Int = globalTriad().primary
 
@@ -3545,7 +3573,8 @@ class WatchPreviewView @JvmOverloads constructor(
                 fixed,
                 colorHueShift,
                 normalColorMulti,
-                rawMaterialSeed())
+                rawMaterialSeed(),
+                rawBackdrop())
     }
 
     private fun resolveTint(
@@ -3585,6 +3614,14 @@ class WatchPreviewView @JvmOverloads constructor(
      *  re-extracting their own, possibly different, palette. */
     fun currentAlbumAccents(): Triple<Int, Int, Int> =
             Triple(rawAlbumAccent(), rawSecondaryAccent(), rawTertiaryAccent())
+
+    /** The live cover's background colour, read by the Backdrop color treatment; null for the
+     *  sample media, where that treatment leads with [rawAlbumAccent] as the watch does without one. */
+    private fun rawBackdrop(): Int? =
+            if (usesSyntheticGalleryMedia() || liveAccent == null) null else liveBackdrop
+
+    /** [rawBackdrop], for the treatment picker's swatches. */
+    fun currentBackdrop(): Int? = rawBackdrop()
 
     private fun volumeSecondaryAccent(): Int =
             resolveSecondaryTint(volumeColorMode, volumeCustomColor, false)

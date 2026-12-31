@@ -956,6 +956,8 @@
     <string name="wear_color_treatment_description_vivid">カバーの色を最大限の鮮やかさで</string>
     <string name="wear_color_treatment_description_true_color">カバー本来の色を、その深みのまま</string>
     <string name="wear_color_treatment_description_subtle">ほぼグレーに、カバーの色をほんのり</string>
+    <string name="wear_color_treatment_name_backdrop">背景の色</string>
+    <string name="wear_color_treatment_description_backdrop">カバーの背景の色を引き立てて使用</string>
     <string name="setting_wear_title_font_weight">タイトルの太さ</string>
     <string name="setting_wear_title_font_italic">タイトルを斜体にする</string>
     <string name="setting_wear_title_font_scale">タイトルサイズ</string>

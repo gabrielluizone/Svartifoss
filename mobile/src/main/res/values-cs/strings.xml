@@ -980,6 +980,8 @@ Pokud se s tím setkáváte, můžete touto možností dvojité stisknutí v amb
     <string name="wear_color_treatment_description_vivid">Barva obalu v plné síle</string>
     <string name="wear_color_treatment_description_true_color">Vlastní barva obalu v její skutečné hloubce</string>
     <string name="wear_color_treatment_description_subtle">Téměř šedá, s náznakem barvy obalu</string>
+    <string name="wear_color_treatment_name_backdrop">Barva pozadí</string>
+    <string name="wear_color_treatment_description_backdrop">Barva pozadí obalu, vytažená do popředí</string>
     <string name="setting_wear_title_font_weight">Tloušťka názvu</string>
     <string name="setting_wear_title_font_italic">Název kurzívou</string>
     <string name="setting_wear_title_font_scale">Velikost názvu</string>

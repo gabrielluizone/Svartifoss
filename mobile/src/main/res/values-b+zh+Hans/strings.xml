@@ -861,6 +861,8 @@
     <string name="wear_color_treatment_description_vivid">以最饱满的方式呈现封面颜色</string>
     <string name="wear_color_treatment_description_true_color">封面本来的颜色，保留其原有深度</string>
     <string name="wear_color_treatment_description_subtle">近乎灰色，带一点封面的颜色</string>
+    <string name="wear_color_treatment_name_backdrop">背景色</string>
+    <string name="wear_color_treatment_description_backdrop">封面背景的颜色，凸显出来</string>
     <string-array name="wear_volume_layout_entries">
         <item>边缘弧（左）</item>
         <item>边缘弧（高）</item>

@@ -863,6 +863,8 @@
     <string name="wear_color_treatment_description_vivid">Die Cover-Farbe in voller Stärke</string>
     <string name="wear_color_treatment_description_true_color">Die eigene Farbe des Covers, so tief, wie sie ist</string>
     <string name="wear_color_treatment_description_subtle">Fast grau, mit einem Hauch der Cover-Farbe</string>
+    <string name="wear_color_treatment_name_backdrop">Hintergrundfarbe</string>
+    <string name="wear_color_treatment_description_backdrop">Die Farbe des Cover-Hintergrunds, nach vorn geholt</string>
     <string-array name="wear_volume_layout_entries">
         <item>Rand-Bogen (links)</item>
         <item>Rand-Bogen (hoch)</item>

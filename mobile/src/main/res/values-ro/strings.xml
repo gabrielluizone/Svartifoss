@@ -863,6 +863,8 @@
     <string name="wear_color_treatment_description_vivid">Culoarea copertei la intensitate maximă</string>
     <string name="wear_color_treatment_description_true_color">Culoarea proprie a copertei, atât de profundă cât este</string>
     <string name="wear_color_treatment_description_subtle">Aproape gri, cu o urmă din culoarea copertei</string>
+    <string name="wear_color_treatment_name_backdrop">Culoarea fundalului</string>
+    <string name="wear_color_treatment_description_backdrop">Culoarea fundalului copertei, adusă în prim-plan</string>
     <string-array name="wear_volume_layout_entries">
         <item>Arc de margine (stânga)</item>
         <item>Arc de margine (înalt)</item>

@@ -977,6 +977,8 @@ Nếu gặp tình trạng này, bạn có thể bật tùy chọn để tắt ho
     <string name="wear_color_treatment_description_vivid">Màu bìa ở mức mạnh nhất</string>
     <string name="wear_color_treatment_description_true_color">Màu của chính bìa, đậm đúng như vốn có</string>
     <string name="wear_color_treatment_description_subtle">Gần như xám, phảng phất màu của bìa</string>
+    <string name="wear_color_treatment_name_backdrop">Màu nền</string>
+    <string name="wear_color_treatment_description_backdrop">Màu nền của bìa, được làm nổi bật</string>
     <string name="setting_wear_title_font_weight">Độ đậm tiêu đề</string>
     <string name="setting_wear_title_font_italic">Tiêu đề nghiêng</string>
     <string name="setting_wear_title_font_scale">Kích thước tiêu đề</string>

@@ -1002,6 +1002,10 @@ class WatchFaceFragment : Fragment() {
     /** The live cover's Material seed, for the Material You swatches; null with no live cover. */
     internal fun currentMaterialSeed(): Int? = preview?.currentMaterialSeed()
 
+    /** The live cover's background colour, for the Backdrop color swatches; null with no live
+     *  cover. */
+    internal fun currentBackdrop(): Int? = preview?.currentBackdrop()
+
     private fun tintNavigation() {
         val activity = activity as? MainActivity ?: return
         activity.applyAccentToView(binding.watchTabs)

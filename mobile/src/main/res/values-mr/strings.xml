@@ -1295,6 +1295,8 @@
     <string name="wear_color_treatment_description_vivid">कव्हरचा रंग पूर्ण तीव्रतेने</string>
     <string name="wear_color_treatment_description_true_color">कव्हरचा स्वतःचा रंग, जितका गडद आहे तितकाच</string>
     <string name="wear_color_treatment_description_subtle">जवळजवळ राखाडी, कव्हरच्या रंगाच्या हलक्या छटेसह</string>
+    <string name="wear_color_treatment_name_backdrop">पार्श्वभूमीचा रंग</string>
+    <string name="wear_color_treatment_description_backdrop">कव्हरच्या पार्श्वभूमीचा रंग, उठावदार</string>
     <string name="setting_wear_title_font_weight">शीर्षक वजन</string>
     <string name="setting_wear_title_font_italic">तिरपे शीर्षक</string>
     <string name="setting_wear_title_font_scale">शीर्षक आकार</string>

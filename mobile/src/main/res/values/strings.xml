@@ -1330,8 +1330,10 @@
     <string name="wear_color_treatment_description_vivid">The cover’s color at full strength</string>
     <string name="wear_color_treatment_description_true_color">The cover’s own color, as deep as it is</string>
     <string name="wear_color_treatment_description_subtle">Almost gray, with a hint of the cover’s color</string>
+    <string name="wear_color_treatment_name_backdrop">Backdrop color</string>
+    <string name="wear_color_treatment_description_backdrop">The color of the cover’s background, brought forward</string>
     <!-- The order is the picker's: Normal, the soft classic, Material You, the classic album
-         palette, Android's other Material styles (Vivid, True color, Subtle), then the
+         palette and its backdrop-led sibling, Android's other Material styles (Vivid, True color, Subtle), then the
          harmonies. Values are stored, never renamed; labels live in the strings
          above so no locale carries a copy of these arrays to fall out of step with them. -->
     <string-array name="wear_color_treatment_entries">
@@ -1339,6 +1341,7 @@
         <item>@string/wear_color_treatment_name_desaturated</item>
         <item>@string/wear_color_treatment_name_material_you</item>
         <item>@string/wear_color_treatment_name_expressive</item>
+        <item>@string/wear_color_treatment_name_backdrop</item>
         <item>@string/wear_color_treatment_name_vivid</item>
         <item>@string/wear_color_treatment_name_true_color</item>
         <item>@string/wear_color_treatment_name_subtle</item>
@@ -1354,6 +1357,7 @@
         <item>@string/wear_color_treatment_name_desaturated</item>
         <item>@string/wear_color_treatment_name_material_you</item>
         <item>@string/wear_color_treatment_name_expressive</item>
+        <item>@string/wear_color_treatment_name_backdrop</item>
         <item>@string/wear_color_treatment_name_vivid</item>
         <item>@string/wear_color_treatment_name_true_color</item>
         <item>@string/wear_color_treatment_name_subtle</item>
@@ -1369,6 +1373,7 @@
         <item>desaturated</item>
         <item>material_you</item>
         <item>expressive</item>
+        <item>backdrop</item>
         <item>vivid</item>
         <item>true_color</item>
         <item>subtle</item>
@@ -1383,6 +1388,7 @@
         <item>desaturated</item>
         <item>material_you</item>
         <item>expressive</item>
+        <item>backdrop</item>
         <item>vivid</item>
         <item>true_color</item>
         <item>subtle</item>

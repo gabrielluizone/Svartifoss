@@ -1011,6 +1011,8 @@
     <string name="wear_color_treatment_description_vivid">A cor da capa com toda a força</string>
     <string name="wear_color_treatment_description_true_color">A própria cor da capa, tão profunda quanto é</string>
     <string name="wear_color_treatment_description_subtle">Quase cinzento, com um toque da cor da capa</string>
+    <string name="wear_color_treatment_name_backdrop">Cor do fundo</string>
+    <string name="wear_color_treatment_description_backdrop">A cor do fundo da capa, em destaque</string>
     <string-array name="wear_volume_layout_entries">
         <item>Arco de bordo (esquerda)</item>
         <item>Arco de bordo (alto)</item>

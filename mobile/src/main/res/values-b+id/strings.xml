@@ -861,6 +861,8 @@
     <string name="wear_color_treatment_description_vivid">Warna sampul dengan kekuatan penuh</string>
     <string name="wear_color_treatment_description_true_color">Warna asli sampul, sepekat aslinya</string>
     <string name="wear_color_treatment_description_subtle">Hampir abu-abu, dengan sedikit warna sampul</string>
+    <string name="wear_color_treatment_name_backdrop">Warna latar</string>
+    <string name="wear_color_treatment_description_backdrop">Warna latar sampul, dimunculkan ke depan</string>
     <string-array name="wear_volume_layout_entries">
         <item>Busur tepi (kiri)</item>
         <item>Busur tepi (tinggi)</item>

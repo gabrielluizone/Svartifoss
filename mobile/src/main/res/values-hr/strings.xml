@@ -958,6 +958,8 @@
     <string name="wear_color_treatment_description_vivid">Boja omota punom snagom</string>
     <string name="wear_color_treatment_description_true_color">Vlastita boja omota, duboka kakva jest</string>
     <string name="wear_color_treatment_description_subtle">Gotovo siva, s naznakom boje omota</string>
+    <string name="wear_color_treatment_name_backdrop">Boja pozadine</string>
+    <string name="wear_color_treatment_description_backdrop">Boja pozadine omota, izvučena u prvi plan</string>
     <string name="setting_wear_title_font_weight">Težina naslova</string>
     <string name="setting_wear_title_font_italic">Kurzivni naslov</string>
     <string name="setting_wear_title_font_scale">Veličina naslova</string>

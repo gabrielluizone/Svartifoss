@@ -978,6 +978,8 @@ Ha ezt tapasztalja, bekapcsolhatja ezt az opciót, hogy ambient módban teljesen
     <string name="wear_color_treatment_description_vivid">A borító színe teljes erejével</string>
     <string name="wear_color_treatment_description_true_color">A borító saját színe, olyan mélyen, amilyen</string>
     <string name="wear_color_treatment_description_subtle">Szinte szürke, a borító színének egy árnyalatával</string>
+    <string name="wear_color_treatment_name_backdrop">Háttérszín</string>
+    <string name="wear_color_treatment_description_backdrop">A borító hátterének színe, előtérbe hozva</string>
     <string name="setting_wear_title_font_weight">Cím vastagsága</string>
     <string name="setting_wear_title_font_italic">Dőlt cím</string>
     <string name="setting_wear_title_font_scale">Cím mérete</string>

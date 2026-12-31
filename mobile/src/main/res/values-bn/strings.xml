@@ -957,6 +957,8 @@
     <string name="wear_color_treatment_description_vivid">পূর্ণ শক্তিতে কভারের রং</string>
     <string name="wear_color_treatment_description_true_color">কভারের নিজস্ব রং, যতটা গাঢ় ঠিক ততটাই</string>
     <string name="wear_color_treatment_description_subtle">প্রায় ধূসর, কভারের রঙের হালকা ছোঁয়া সহ</string>
+    <string name="wear_color_treatment_name_backdrop">পটভূমির রং</string>
+    <string name="wear_color_treatment_description_backdrop">কভারের পটভূমির রং, সামনে আনা</string>
     <string name="setting_wear_title_font_weight">শিরোনামের ওজন</string>
     <string name="setting_wear_title_font_italic">ইটালিক শিরোনাম</string>
     <string name="setting_wear_title_font_scale">শিরোনামের আকার</string>

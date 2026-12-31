@@ -978,6 +978,8 @@ Om du upplever detta kan du aktivera alternativet för att helt inaktivera dubbe
     <string name="wear_color_treatment_description_vivid">Omslagets färg i full styrka</string>
     <string name="wear_color_treatment_description_true_color">Omslagets egen färg, lika djup som den är</string>
     <string name="wear_color_treatment_description_subtle">Nästan grå, med en antydan av omslagets färg</string>
+    <string name="wear_color_treatment_name_backdrop">Bakgrundsfärg</string>
+    <string name="wear_color_treatment_description_backdrop">Färgen i omslagets bakgrund, framlyft</string>
     <string name="setting_wear_title_font_weight">Titelvikt</string>
     <string name="setting_wear_title_font_italic">Kursiv titel</string>
     <string name="setting_wear_title_font_scale">Titelstorlek</string>

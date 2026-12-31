@@ -862,6 +862,8 @@
     <string name="wear_color_treatment_description_vivid">رنگ جلد با تمام قدرت</string>
     <string name="wear_color_treatment_description_true_color">رنگ خود جلد، به همان عمقی که هست</string>
     <string name="wear_color_treatment_description_subtle">تقریباً خاکستری، با ته‌رنگی از رنگ جلد</string>
+    <string name="wear_color_treatment_name_backdrop">رنگ پس‌زمینه</string>
+    <string name="wear_color_treatment_description_backdrop">رنگ پس‌زمینهٔ جلد، در پیش‌زمینه</string>
     <string-array name="wear_volume_layout_entries">
         <item>قوس لبه (چپ)</item>
         <item>قوس لبه (بلند)</item>

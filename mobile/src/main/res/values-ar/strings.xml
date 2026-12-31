@@ -982,6 +982,8 @@ Svartifoss — أعمدة بازلت سوداء
     <string name="wear_color_treatment_description_vivid">لون الغلاف بكامل قوته</string>
     <string name="wear_color_treatment_description_true_color">لون الغلاف الأصلي، بعمقه الحقيقي</string>
     <string name="wear_color_treatment_description_subtle">رمادي تقريبًا، مع لمسة من لون الغلاف</string>
+    <string name="wear_color_treatment_name_backdrop">لون الخلفية</string>
+    <string name="wear_color_treatment_description_backdrop">لون خلفية الغلاف، في المقدمة</string>
     <string name="setting_wear_title_font_weight">وزن العنوان</string>
     <string name="setting_wear_title_font_italic">عنوان مائل</string>
     <string name="setting_wear_title_font_scale">حجم العنوان</string>

@@ -1295,6 +1295,8 @@
     <string name="wear_color_treatment_description_vivid">အဖုံးအရောင်ကို အပြည့်အဝ တောက်ပစွာ</string>
     <string name="wear_color_treatment_description_true_color">အဖုံး၏ မူလအရောင်ကို ၎င်း၏ အနက်အတိုင်း</string>
     <string name="wear_color_treatment_description_subtle">မီးခိုးရောင်နီးပါး၊ အဖုံးအရောင် အနည်းငယ်ပါ</string>
+    <string name="wear_color_treatment_name_backdrop">နောက်ခံအရောင်</string>
+    <string name="wear_color_treatment_description_backdrop">အဖုံး၏ နောက်ခံအရောင်ကို ရှေ့သို့ထုတ်ထားသည်</string>
     <string name="setting_wear_title_font_weight">ခေါင်းစဉ် weight</string>
     <string name="setting_wear_title_font_italic">ခေါင်းစဉ် italic</string>
     <string name="setting_wear_title_font_scale">ခေါင်းစဉ်အရွယ်</string>

@@ -867,6 +867,8 @@
     <string name="wear_color_treatment_description_vivid">De hoeskleur op volle sterkte</string>
     <string name="wear_color_treatment_description_true_color">De eigen kleur van de hoes, zo diep als hij is</string>
     <string name="wear_color_treatment_description_subtle">Bijna grijs, met een vleugje hoeskleur</string>
+    <string name="wear_color_treatment_name_backdrop">Achtergrondkleur</string>
+    <string name="wear_color_treatment_description_backdrop">De kleur van de achtergrond van de hoes, naar voren gehaald</string>
     <string-array name="wear_volume_layout_entries">
         <item>Randboog (links)</item>
         <item>Randboog (hoog)</item>

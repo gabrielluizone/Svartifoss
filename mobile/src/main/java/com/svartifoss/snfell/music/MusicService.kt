@@ -126,7 +126,6 @@ import com.svartifoss.snfell.util.launchWithPlayServicesErrorHandling
 import com.matejdro.wearutils.messages.sendMessageToNearestClient
 import com.matejdro.wearutils.lifecycle.EmptyObserver
 import com.matejdro.wearutils.lifecycle.Resource
-import com.matejdro.wearutils.miscutils.BitmapUtils
 import com.matejdro.wearutils.preferences.definition.Preferences
 import com.matejdro.wearvibrationcenter.notificationprovider.ReceivedNotification
 import dagger.android.AndroidInjection
@@ -2925,16 +2924,13 @@ class MusicService : LifecycleService(), MessageClient.OnMessageReceivedListener
             // like every other style wants, would destroy exactly what Square is supposed to
             // preserve before the watch ever sees it - shrinkPreservingRatio keeps the whole image
             // instead, just scaled down for the transfer.
-            albumArt = if (isSquareAlbumArtStyle()) {
-                BitmapUtils.shrinkPreservingRatio(albumArt,
-                        watchInfo.displayWidth,
-                        watchInfo.displayHeight)
-            } else {
-                BitmapUtils.resizeAndCrop(albumArt,
-                        watchInfo.displayWidth,
-                        watchInfo.displayHeight,
-                        true)
-            }
+            //
+            // WatchCoverPicture holds the sizing so the Watch tab's preview reads its colours from
+            // the same pixels the watch does.
+            albumArt = WatchCoverPicture.sized(albumArt,
+                    watchInfo.displayWidth,
+                    watchInfo.displayHeight,
+                    isSquareAlbumArtStyle())
         }
 
         // Fingerprinted after sizing, so what is compared is the picture the watch would get.

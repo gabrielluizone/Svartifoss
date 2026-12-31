@@ -977,6 +977,8 @@ Svartifoss хабарландыруларыңыздың мазмұнын ешқ�
     <string name="wear_color_treatment_description_vivid">Мұқаба түсі толық күшімен</string>
     <string name="wear_color_treatment_description_true_color">Мұқабаның өз түсі, нақты тереңдігімен</string>
     <string name="wear_color_treatment_description_subtle">Сұрға жақын, мұқаба түсінің аздаған реңкімен</string>
+    <string name="wear_color_treatment_name_backdrop">Фон түсі</string>
+    <string name="wear_color_treatment_description_backdrop">Мұқаба фонының түсі, алдыңғы қатарда</string>
     <string name="setting_wear_title_font_weight">Атау қалыңдығы</string>
     <string name="setting_wear_title_font_italic">Көлбеу атау</string>
     <string name="setting_wear_title_font_scale">Атау өлшемі</string>

@@ -957,6 +957,8 @@
     <string name="wear_color_treatment_description_vivid">Kannen väri täydellä voimalla</string>
     <string name="wear_color_treatment_description_true_color">Kannen oma väri yhtä syvänä kuin se on</string>
     <string name="wear_color_treatment_description_subtle">Lähes harmaa, ripaus kannen väriä</string>
+    <string name="wear_color_treatment_name_backdrop">Taustan väri</string>
+    <string name="wear_color_treatment_description_backdrop">Kannen taustan väri nostettuna esiin</string>
     <string name="setting_wear_title_font_weight">Otsikon vahvuus</string>
     <string name="setting_wear_title_font_italic">Kursivoitu otsikko</string>
     <string name="setting_wear_title_font_scale">Otsikon koko</string>

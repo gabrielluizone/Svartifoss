@@ -956,6 +956,8 @@
     <string name="wear_color_treatment_description_vivid">สีของปกอย่างเต็มที่</string>
     <string name="wear_color_treatment_description_true_color">สีของปกเอง ลึกตามจริง</string>
     <string name="wear_color_treatment_description_subtle">เกือบเป็นสีเทา มีสีของปกแฝงอยู่เล็กน้อย</string>
+    <string name="wear_color_treatment_name_backdrop">สีพื้นหลัง</string>
+    <string name="wear_color_treatment_description_backdrop">สีพื้นหลังของปก นำมาไว้ด้านหน้า</string>
     <string name="setting_wear_title_font_weight">น้ำหนักชื่อเพลง</string>
     <string name="setting_wear_title_font_italic">ชื่อเพลงตัวเอียง</string>
     <string name="setting_wear_title_font_scale">ขนาดชื่อเพลง</string>

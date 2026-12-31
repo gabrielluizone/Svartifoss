@@ -956,6 +956,8 @@
     <string name="wear_color_treatment_description_vivid">Warna kulit album pada kekuatan penuh</string>
     <string name="wear_color_treatment_description_true_color">Warna asli kulit album, sedalam warnanya</string>
     <string name="wear_color_treatment_description_subtle">Hampir kelabu, dengan sedikit warna kulit album</string>
+    <string name="wear_color_treatment_name_backdrop">Warna latar</string>
+    <string name="wear_color_treatment_description_backdrop">Warna latar kulit album, ditonjolkan</string>
     <string name="setting_wear_title_font_weight">Ketebalan tajuk</string>
     <string name="setting_wear_title_font_italic">Tajuk condong</string>
     <string name="setting_wear_title_font_scale">Saiz tajuk</string>
