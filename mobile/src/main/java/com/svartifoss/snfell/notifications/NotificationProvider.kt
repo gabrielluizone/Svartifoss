@@ -38,7 +38,12 @@ class NotificationProvider @Inject constructor(private val context: Context) : L
 
         override fun onServiceConnected(name: ComponentName, service: IBinder) {
             providerService = INotificationProvider.Stub.asInterface(service)
-            providerService!!.startSendingNotifications(listener)
+            try {
+                providerService?.startSendingNotifications(listener)
+            } catch (e: android.os.RemoteException) {
+                // The other app's process died between binding and this call.
+                Timber.w(e, "Wear Vibration Center went away before it could send notifications")
+            }
         }
     }
 

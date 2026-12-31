@@ -10,10 +10,11 @@ import com.svartifoss.snfell.common.MiscPreferences
 /**
  * Single privacy gate for every Crashlytics entry point in the phone process.
  *
- * Automatic collection stays disabled permanently. Crashlytics may still finalize a crash locally,
- * but reports are uploaded only through [FirebaseCrashlytics.sendUnsentReports] after this object
- * has read the user's choice. The preference defaults to true; opting out gates every custom entry
- * point immediately and deletes reports that are still queued on the device.
+ * The manifest starts with collection off, so nothing is uploaded before this object has read the
+ * user's choice. It then sets Crashlytics' own collection flag to that choice, which Crashlytics
+ * keeps across launches: on (the default), reports upload automatically; off, nothing is collected
+ * and every custom entry point is gated at once, and reports still queued on the device are
+ * deleted so that changing one's mind later cannot upload them.
  */
 object CrashReporting : SharedPreferences.OnSharedPreferenceChangeListener {
     @Volatile
@@ -44,12 +45,11 @@ object CrashReporting : SharedPreferences.OnSharedPreferenceChangeListener {
         enabled = allowReports
 
         FirebaseCrashlytics.getInstance().apply {
-            // A collection flag controla toda a captura de dados e sessões do Crashlytics.
-            // Se for false, o Crashlytics é 100% desligado e não monitora a versão (Release Monitoring).
-            // Passamos o allowReports aqui. Como no Manifest a collection está desligada por padrão,
-            // o Crashlytics não fará upload de nada no startup até que esta linha rode com `true`.
+            // The collection flag governs all of Crashlytics' capture, sessions and release
+            // monitoring. The manifest leaves it off, so nothing uploads at startup until this
+            // line runs with true.
             setCrashlyticsCollectionEnabled(allowReports)
-            
+
             if (!allowReports) {
                 // An explicit opt-out removes reports queued while consent was enabled; they must
                 // not be uploaded if the user changes their mind again later.

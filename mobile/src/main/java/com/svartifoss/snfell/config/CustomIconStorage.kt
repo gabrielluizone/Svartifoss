@@ -232,7 +232,7 @@ class CustomIconStorage @Inject constructor(private val context: Context,
         return inSampleSize
     }
 
-    private fun decodeSampledBitmapFromFile(file: File, reqWidth: Int, reqHeight: Int): Bitmap {
+    private fun decodeSampledBitmapFromFile(file: File, reqWidth: Int, reqHeight: Int): Bitmap? {
 
         // First decode with inJustDecodeBounds=true to check dimensions
         val options = BitmapFactory.Options()

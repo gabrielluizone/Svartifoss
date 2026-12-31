@@ -40,36 +40,44 @@ class ButtonConfigTransmitter(buttonConfig: ButtonConfig,
 
     private fun resendIfNeeded(buttonConfig: ButtonConfig) {
         GlobalScope.launchWithPlayServicesErrorHandling(context) {
+            // A copy taken on the main thread, which is the one that edits the live map: iterated
+            // here on a background thread it could throw ConcurrentModificationException and skip
+            // the check.
+            val actions = withContext(Dispatchers.Main) {
+                buttonConfig.getAllActions().map { it.key to it.value }
+            }
             val dataOnWatch = dataClient.getDataItems(Uri.parse("wear://*$endpointPath")).await()
+            try {
+                // Exactly the assets this payload would put, so the check can never ask the watch
+                // for one that was correctly skipped. Asking by action *key* fired on every launch
+                // for the two repeat modes whose icon is the local vector and legitimately has no
+                // asset.
+                val expectedAssets = actions
+                        .filterNot { it.first.physicalButton }
+                        .filter { needsTransmittedIcon(it.second, actionKeyOf(it.second)) }
+                        .mapTo(mutableSetOf()) {
+                            CommPaths.ASSET_BUTTON_ICON_PREFIX + it.first.getKey()
+                        }
 
-            // Exactly the assets this payload would put, so the check can never ask the watch for
-            // one that was correctly skipped. Asking by action *key* fired on every launch for the
-            // two repeat modes whose icon is the local vector and legitimately has no asset.
-            val expectedAssets = buttonConfig.getAllActions()
-                    .filterNot { it.key.physicalButton }
-                    .filter { needsTransmittedIcon(it.value, actionKeyOf(it.value)) }
-                    .mapTo(mutableSetOf()) {
-                        CommPaths.ASSET_BUTTON_ICON_PREFIX + it.key.getKey()
+                val missingMetadata = dataOnWatch.any { item ->
+                    try {
+                        val sent = WatchActions.parseFrom(item.data).actionsList
+                        // Fewer than here: the storage fills in what was never assigned.
+                        sent.size != actions.size || sent.any { action ->
+                            (action.actionKey == PlayPlaylistShortcutAction::class.java.canonicalName &&
+                                    !action.hasRemoteUri()) ||
+                                    lacksSeekOffset(action.actionKey, action.hasSeekOffsetMs())
+                        } || expectedAssets.any { !item.assets.containsKey(it) }
+                    } catch (_: Exception) {
+                        true
                     }
-
-            val missingMetadata = dataOnWatch.any { item ->
-                try {
-                    val sent = WatchActions.parseFrom(item.data).actionsList
-                    // Fewer than here: the storage fills in what was never assigned.
-                    sent.size != buttonConfig.getAllActions().size || sent.any { action ->
-                        (action.actionKey == PlayPlaylistShortcutAction::class.java.canonicalName &&
-                                !action.hasRemoteUri()) ||
-                                lacksSeekOffset(action.actionKey, action.hasSeekOffsetMs())
-                    } || expectedAssets.any { !item.assets.containsKey(it) }
-                } catch (_: Exception) {
-                    true
                 }
+                if (!dataOnWatch.any() || missingMetadata) {
+                    withContext(Dispatchers.Main) { buttonConfig.retransmit() }
+                }
+            } finally {
+                dataOnWatch.release()
             }
-            if (!dataOnWatch.any() || missingMetadata) {
-                withContext(Dispatchers.Main) { buttonConfig.retransmit() }
-            }
-
-            dataOnWatch.release()
         }
     }
 

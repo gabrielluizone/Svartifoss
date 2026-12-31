@@ -1,7 +1,8 @@
 package com.svartifoss.snfell.config
 
-import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.launch
 
 /**
@@ -31,9 +32,12 @@ internal class ConfigSyncQueue(
                     saveRequested = false
                     try {
                         synchronize(save)
-                    } catch (e: CancellationException) {
-                        throw e
                     } catch (e: Exception) {
+                        // A cancelled Play services Task throws CancellationException from await()
+                        // while this worker is still active. Treated as the worker's own
+                        // cancellation it ended the loop and lost the request, so only a
+                        // cancelled worker ends it here.
+                        currentCoroutineContext().ensureActive()
                         onFailure(e)
                     }
                 }

@@ -1,7 +1,5 @@
 package com.svartifoss.snfell.config.buttons
 
-import android.content.Context
-import com.svartifoss.snfell.actions.NullAction
 import com.svartifoss.snfell.actions.PhoneAction
 import com.svartifoss.snfell.common.buttonconfig.ButtonInfo
 

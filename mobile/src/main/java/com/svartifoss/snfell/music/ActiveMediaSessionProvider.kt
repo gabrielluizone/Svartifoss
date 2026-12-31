@@ -254,18 +254,9 @@ class ActiveMediaSessionProvider @Inject constructor(private val context: Contex
      * actually playing, which is the right rule for transport control but can land on the sibling
      * that has no queue at all, leaving the watch to fall back to play history as though the app
      * exposed nothing. Returns null when no sibling has one, which is the honest common case.
-     */
-    fun siblingQueueForPackage(
-            packageName: String,
-            excluding: MediaController?
-    ): List<android.media.session.MediaSession.QueueItem>? =
-            siblingQueueSourceForPackage(packageName, excluding)?.items
-
-    /**
-     * [siblingQueueForPackage], keeping the controller that published the queue.
      *
-     * Acting on a queue entry needs this rather than the bare list: `queueId`s index the publishing
-     * session's own queue, so a `skipToQueueItem` aimed at the tracked (playing) session while the
+     * The controller that published the queue comes with it. Acting on a queue entry needs it
+     * rather than the bare list: `queueId`s index the publishing session's own queue, so a `skipToQueueItem` aimed at the tracked (playing) session while the
      * entries came from a sibling addresses a queue that session has never heard of. It is accepted
      * and silently does nothing, which reads as "tapping the queue is broken".
      */

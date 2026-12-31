@@ -49,7 +49,9 @@ internal class WatchCommandInbox(private val historyCapacity: Int = 512) {
     ) {
         val identity = command.identity()
         if (identity in recent || identity in pendingIdentities) return
-        if (receiver == null && runDirect(command)) {
+        // Only with nothing queued ahead: a skip or a volume step run directly while a queue jump
+        // waits for the service would run before it, and end on the wrong track or level.
+        if (receiver == null && pending.isEmpty() && runDirect(command)) {
             remember(identity)
             return
         }

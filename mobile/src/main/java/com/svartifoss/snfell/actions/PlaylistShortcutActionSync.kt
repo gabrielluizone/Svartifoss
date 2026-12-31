@@ -97,5 +97,9 @@ object PlaylistShortcutActionSync {
         it.customTitle = action.customTitle
         it.customIconUri = action.customIconUri
         it.inQuickPanel = action.inQuickPanel
+        // The same per-button choices SharedControls carries over; editing the shortcut used to
+        // drop these two from every assigned copy.
+        it.followsPlayer = action.followsPlayer
+        it.usePlayerIcon = action.usePlayerIcon
     }
 }

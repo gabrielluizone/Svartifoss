@@ -110,9 +110,9 @@
         android:theme="@style/AppTheme"
         android:localeConfig="@xml/locales_config"
         tools:ignore="AllowBackup,GoogleAppIndexingWarning">
-        <!-- Firebase's provider starts before Application.onCreate. Automatic Crashlytics upload
-             therefore stays off permanently; CrashReporting sends or deletes queued reports only
-             after reading the local privacy preference (which defaults to enabled). -->
+        <!-- Firebase's provider starts before Application.onCreate, so Crashlytics starts with
+             collection off. CrashReporting then sets collection to the local privacy preference
+             (which defaults to enabled) and deletes queued reports on an opt-out. -->
         <meta-data
             android:name="firebase_crashlytics_collection_enabled"
             android:value="false" />

@@ -1246,7 +1246,9 @@ class MusicService : LifecycleService(), MessageClient.OnMessageReceivedListener
         }
 
         super.onStartCommand(intent, flags, startId)
-        return Service.START_STICKY
+        // Not sticky: a sticky restart arrives with a null intent and stops itself just above,
+        // so all it ever did was restart the process and flash the notification.
+        return Service.START_NOT_STICKY
     }
 
     /**
@@ -1328,6 +1330,8 @@ class MusicService : LifecycleService(), MessageClient.OnMessageReceivedListener
         }
         volumeCheckHandler.removeCallbacksAndMessages(null)
         transportCheckHandler.removeCallbacksAndMessages(null)
+        stateRefreshHandler.removeCallbacksAndMessages(null)
+        likeCheckHandler.removeCallbacksAndMessages(null)
         recentTracksHandler.removeCallbacks(publishRecentTracks)
         cancelPacedTransmit()
 
@@ -3228,17 +3232,6 @@ class MusicService : LifecycleService(), MessageClient.OnMessageReceivedListener
         pausePlayback("The watch app was closed")
     }
 
-    /**
-     * Loads a [Bitmap] from a local content:// URI. Skips http/https URIs to avoid blocking the
-     * main thread on network I/O. Returns null on any error.
-     */
-    /**
-     * [loadBitmapFromUri] with a one-entry cache keyed by the URI string. Besides skipping a
-     * redundant decode on every state callback, this keeps the returned Bitmap
-     * *reference-stable* while the URI doesn't change - which is what the identity-based
-     * "did the art change" checks in [buildMusicStateAndTransmit]/[transmitToWear] need.
-     * A fresh decode per call made every state change look like it carried new art.
-     */
     /** Remote player covers already downloaded this process, keyed by the metadata address. Small
      *  because it only ever holds the current track's cover and the one before it. */
     private val remotePlayerArt = object : LinkedHashMap<String, Bitmap>(4, 0.75f, true) {
@@ -3385,6 +3378,13 @@ class MusicService : LifecycleService(), MessageClient.OnMessageReceivedListener
         return current
     }
 
+    /**
+     * [loadBitmapFromUri] with a one-entry cache keyed by the URI string. Besides skipping a
+     * redundant decode on every state callback, this keeps the returned Bitmap
+     * *reference-stable* while the URI doesn't change - which is what the identity-based
+     * "did the art change" checks in [buildMusicStateAndTransmit]/[transmitToWear] need.
+     * A fresh decode per call made every state change look like it carried new art.
+     */
     private fun loadBitmapFromUriCached(uriString: String?): Bitmap? {
         if (uriString.isNullOrEmpty()) return null
         if (uriString == lastArtUriString) return lastArtUriBitmap
@@ -3397,6 +3397,10 @@ class MusicService : LifecycleService(), MessageClient.OnMessageReceivedListener
         return bitmap
     }
 
+    /**
+     * Loads a [Bitmap] from a local content:// URI. Skips http/https URIs to avoid blocking the
+     * main thread on network I/O. Returns null on any error.
+     */
     private fun loadBitmapFromUri(uriString: String?): Bitmap? {
         if (uriString.isNullOrEmpty()) return null
         val uri = Uri.parse(uriString)
@@ -3431,8 +3435,12 @@ class MusicService : LifecycleService(), MessageClient.OnMessageReceivedListener
      *
      * [trigger] is logged with the transmission, as for [buildMusicStateAndTransmit].
      */
+    /** One handler, so onDestroy can drop a refresh still waiting instead of running it on a
+     *  destroyed service. */
+    private val stateRefreshHandler = Handler(Looper.getMainLooper())
+
     fun scheduleStateRefresh(delayMs: Long = 500L, trigger: String = "refresh after an action") {
-        Handler(Looper.getMainLooper()).postDelayed({
+        stateRefreshHandler.postDelayed({
             buildMusicStateAndTransmit(currentMediaController, trigger)
         }, delayMs)
     }
