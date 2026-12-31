@@ -24,7 +24,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.runtime.Composable
@@ -38,11 +37,9 @@ import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
-import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
@@ -62,7 +59,6 @@ import androidx.wear.compose.material3.Icon
 import androidx.wear.compose.material3.SwipeToDismissBox
 import androidx.wear.compose.material3.Text
 import com.svartifoss.snfell.R
-import com.svartifoss.snfell.common.AlbumAccentSource
 import com.svartifoss.snfell.common.CustomLists
 import com.svartifoss.snfell.common.LibraryEntry
 import com.svartifoss.snfell.common.UnfinishedEntry
@@ -71,14 +67,16 @@ import com.svartifoss.snfell.watch.communication.CustomListItemWithIcon
 import com.svartifoss.snfell.watch.communication.CustomListWithBitmaps
 import com.svartifoss.snfell.watch.config.ButtonAction
 import com.svartifoss.snfell.watch.theme.LocalWatchUiFontFamily
-import com.svartifoss.snfell.watch.theme.WatchTheme
 import com.svartifoss.snfell.watch.view.compose.CurvedClock
 import com.svartifoss.snfell.watch.view.compose.CurvedScrollIndicator
 import com.svartifoss.snfell.watch.view.compose.CurvedListScaling
 import com.svartifoss.snfell.watch.view.compose.LoadingBars
+import com.svartifoss.snfell.watch.view.panel.WindowSurface
+import com.svartifoss.snfell.watch.view.panel.WindowTheme
+import com.svartifoss.snfell.watch.view.panel.windowRow
 import com.svartifoss.snfell.watch.view.queue.LIST_ROW_HEIGHT
 import com.svartifoss.snfell.watch.view.queue.QUEUE_ARTWORK_INSET
-import com.svartifoss.snfell.watch.view.queue.QueueStyle
+import com.svartifoss.snfell.watch.view.queue.QueueOutlineShape
 import com.svartifoss.snfell.watch.view.queue.listRowArtworkSize
 import com.svartifoss.snfell.watch.view.queue.coverFill
 import com.svartifoss.snfell.watch.view.queue.rememberCoverImage
@@ -97,7 +95,6 @@ sealed interface MenuContent {
     data class Custom(val list: CustomListWithBitmaps) : MenuContent
 }
 
-private val PILL_COLOR = Color(WatchTheme.SURFACE_DARK)
 private const val SUBTITLE_ALPHA = 0.65f
 
 /**
@@ -120,14 +117,10 @@ private const val SUBTITLE_ALPHA = 0.65f
 fun MenuScreen(
         content: MenuContent?,
         alwaysPickCenter: Boolean,
-        /** The queue's list style. Its cover variations make custom-list rows whose entry has a
-         *  thumbnail render it full-bleed behind the label instead of as a 30dp circle. */
-        coverStyle: QueueStyle = QueueStyle.GLASS,
-        /** The playing album's colour, or null while it is still being worked out - the menu then
-         *  stays neutral rather than flashing the default accent first. */
-        accentColor: Color? = null,
+        /** The ground, the colours and the rows, which are the queue's. Its cover variations make
+         *  custom-list rows whose entry has a thumbnail render it full-bleed behind the label. */
+        theme: WindowTheme,
         detail: ShortcutDetailUi? = null,
-        accentSource: AlbumAccentSource = AlbumAccentSource.BALANCED,
         onActionClick: (index: Int) -> Unit,
         /** The last row of the actions, which lists every gesture and what it does. */
         onHelpClick: () -> Unit,
@@ -176,9 +169,8 @@ fun MenuScreen(
                     MenuListLayer(
                             content = content,
                             listState = listState,
-                            accentColor = accentColor,
+                            theme = theme,
                             alwaysPickCenter = alwaysPickCenter,
-                            coverStyle = coverStyle,
                             onActionClick = onActionClick,
                             onHelpClick = onHelpClick,
                             onEntryClick = onEntryClick,
@@ -197,8 +189,7 @@ fun MenuScreen(
                         if (!isDetailBackground) {
                             ShortcutDetailContent(
                                     detail = detail,
-                                    accentSource = accentSource,
-                                    fallbackAccent = accentColor ?: Color(WatchTheme.ACCENT_DEFAULT),
+                                    theme = theme,
                                     onPlay = onDetailPlay,
                                     onOpenOnPhone = onDetailOpenOnPhone,
                                     tracks = detailTracks,
@@ -216,9 +207,8 @@ fun MenuScreen(
 private fun MenuListLayer(
         content: MenuContent?,
         listState: ScalingLazyListState,
-        accentColor: Color?,
+        theme: WindowTheme,
         alwaysPickCenter: Boolean,
-        coverStyle: QueueStyle,
         onActionClick: (index: Int) -> Unit,
         onHelpClick: () -> Unit,
         onEntryClick: (listId: String, entryId: String) -> Unit,
@@ -226,19 +216,7 @@ private fun MenuListLayer(
         onCenterItemChanged: (Int) -> Unit,
         onCenterConfirm: () -> Unit
 ) {
-    Box(
-            Modifier
-                    .fillMaxSize()
-                    .background(Color.Black)
-                    // A faint wash of the playing album's colour from the top, as the face picker
-                    // has - the menu belongs to the player it was opened over, and on pure black
-                    // it read as a system screen instead.
-                    .then(accentColor?.let { accent ->
-                        Modifier.background(Brush.verticalGradient(
-                                0f to accent.copy(alpha = .20f),
-                                .45f to Color.Transparent))
-                    } ?: Modifier)
-    ) {
+    WindowSurface(theme) {
         // The old (no-rotary-param) ScalingLazyColumn overload is a deprecated compatibility
         // shim; besides leaving the crown unsupported, its legacy touch input path was also the
         // cause of swipes over the list not registering as a scroll (only the crown worked). The
@@ -256,41 +234,39 @@ private fun MenuListLayer(
             is MenuContent.Actions -> MenuHeader.ACTIONS
             is MenuContent.Custom -> MenuHeader.forList(content.list.listId)
         }
-        val tint = accentColor ?: Color(WatchTheme.ACCENT_DEFAULT)
 
         when {
-            content == null -> LoadingBars(
-                    accentColor ?: Color.White,
-                    Modifier.align(Alignment.Center))
+            content == null -> LoadingBars(theme.accent, Modifier.align(Alignment.Center))
             content is MenuContent.Custom && MenuListLayout.isOnlyMessage(
                     content.list.items.map { it.listItem.entryId }) -> MenuEmptyState(
                     header = header,
                     // The phone's own wording, which already says what to do about it ("add them
                     // in the phone app settings") - a hint of the watch's own repeated it.
                     message = content.list.items.first().listItem.entryTitle,
-                    accent = tint)
+                    theme = theme)
             else -> ScalingLazyColumn(
                     modifier = Modifier.fillMaxSize(),
                     state = listState,
                     contentPadding = PaddingValues(start = 10.dp, end = 10.dp, top = 30.dp, bottom = 26.dp),
-                    verticalArrangement = Arrangement.spacedBy(6.dp),
+                    verticalArrangement = Arrangement.spacedBy(theme.spacing),
                     scalingParams = CurvedListScaling,
                     rotaryScrollableBehavior = rotaryBehavior
             ) {
                 // Always present, even for a list this build cannot name, so the rows stay where
                 // MenuListLayout says they are: an untitled list gets an empty heading slot.
-                item(key = "header") { MenuHeading(header, tint) }
+                item(key = "header") { MenuHeading(header, theme) }
                 when (content) {
                     is MenuContent.Actions -> {
                         itemsIndexed(content.items) { index, action ->
                             ActionRow(
                                     action = action,
+                                    theme = theme,
                                     onClick = if (alwaysPickCenter) onCenterConfirm
                                               else { { onActionClick(index) } }
                             )
                         }
                         item(key = "help") {
-                            HelpRow(onClick = if (alwaysPickCenter) onCenterConfirm else onHelpClick)
+                            HelpRow(theme, if (alwaysPickCenter) onCenterConfirm else onHelpClick)
                         }
                     }
                     is MenuContent.Custom -> {
@@ -304,13 +280,13 @@ private fun MenuListLayer(
                             if (item.listItem.entryId == CustomLists.SPECIAL_ITEM_ERROR) {
                                 // An explanation among real rows (an empty folder under its "Up"
                                 // row): drawn as text, so it is not mistaken for something to tap.
-                                MenuMessageRow(item.listItem.entryTitle)
+                                MenuMessageRow(item.listItem.entryTitle, theme)
                             } else {
                                 val queueable = content.list.listId == CustomLists.SEARCH_RESULTS &&
                                         !LibraryEntry.isBrowsable(item.listItem.entryId)
                                 CustomEntryRow(
                                         item = item,
-                                        coverStyle = coverStyle,
+                                        theme = theme,
                                         appIcon = content.list.listId == CustomLists.OPEN_PLAYERS ||
                                                 content.list.listId == CustomLists.AUDIO_OUTPUTS,
                                         onClick = if (alwaysPickCenter) onCenterConfirm
@@ -341,11 +317,11 @@ private fun MenuListLayer(
 }
 
 /**
- * The list's heading: a small glyph in a disc of the album's colour over the list's name - the
+ * The list's heading: a small glyph in a disc of the theme's colour over the list's name - the
  * header the music apps on the watch put on a library page.
  */
 @Composable
-private fun MenuHeading(header: MenuHeader?, accent: Color) {
+private fun MenuHeading(header: MenuHeader?, theme: WindowTheme) {
     if (header == null) {
         Spacer(Modifier.height(1.dp))
         return
@@ -362,20 +338,20 @@ private fun MenuHeading(header: MenuHeader?, accent: Color) {
                 modifier = Modifier
                         .size(28.dp)
                         .clip(CircleShape)
-                        .background(accent.copy(alpha = .26f)),
+                        .background(theme.badge),
                 contentAlignment = Alignment.Center
         ) {
             Icon(
                     painter = painterResource(header.iconRes),
                     contentDescription = null,
-                    tint = Color(WatchTheme.accentForText(accent.toArgb())),
+                    tint = theme.onBadge,
                     modifier = Modifier.size(16.dp))
         }
         Spacer(Modifier.width(8.dp))
         Text(
                 modifier = Modifier.weight(1f, fill = false),
                 text = stringResource(header.titleRes),
-                color = Color.White,
+                color = theme.ink,
                 fontFamily = LocalWatchUiFontFamily.current,
                 fontWeight = FontWeight.Bold,
                 fontSize = 15.sp,
@@ -415,17 +391,17 @@ private val MenuHeader.titleRes: Int
  * message under the list's heading instead of as a row that looked tappable and did nothing.
  */
 @Composable
-private fun MenuEmptyState(header: MenuHeader?, message: String, accent: Color) {
+private fun MenuEmptyState(header: MenuHeader?, message: String, theme: WindowTheme) {
     Column(
             modifier = Modifier.fillMaxSize().padding(horizontal = 26.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Center
     ) {
-        MenuHeading(header, accent)
+        MenuHeading(header, theme)
         Spacer(Modifier.height(6.dp))
         Text(
                 text = message,
-                color = Color.White.copy(alpha = .78f),
+                color = theme.ink.copy(alpha = .78f),
                 fontFamily = LocalWatchUiFontFamily.current,
                 fontSize = 13.sp,
                 textAlign = TextAlign.Center,
@@ -435,10 +411,10 @@ private fun MenuEmptyState(header: MenuHeader?, message: String, accent: Color) 
 }
 
 @Composable
-private fun MenuMessageRow(text: String) {
+private fun MenuMessageRow(text: String, theme: WindowTheme) {
     Text(
             text = text,
-            color = Color.White.copy(alpha = .6f),
+            color = theme.ink.copy(alpha = .6f),
             fontFamily = LocalWatchUiFontFamily.current,
             fontSize = 12.sp,
             textAlign = TextAlign.Center,
@@ -480,38 +456,41 @@ private val APP_ICON_SIZE = 26.dp
 private val GLYPH_SIZE = 30.dp
 
 @Composable
-private fun ActionRow(action: ButtonAction, onClick: () -> Unit) {
+private fun ActionRow(action: ButtonAction, theme: WindowTheme, onClick: () -> Unit) {
+    val ink = theme.inkOn(theme.row)
     Row(
             modifier = Modifier
                     .fillMaxWidth()
-                    .clip(RoundedCornerShape(26.dp))
-                    .background(PILL_COLOR)
+                    .windowRow(theme)
                     .clickable(onClick = onClick)
                     // Artwork rows trade padding for cover: the pill keeps the same height either
                     // way, the cover just uses more of it. Glyph rows keep the wider inset, since a
                     // monochrome template icon blown up to fill the pill reads as a mistake.
                     .heightIn(min = LIST_ROW_HEIGHT)
                     .padding(
-                            start = if (action.leadsWithArtwork) QUEUE_ARTWORK_INSET else 16.dp,
-                            end = 16.dp,
+                            start = if (action.leadsWithArtwork) theme.coverStart else theme.textInset,
+                            end = theme.textInset,
                             top = QUEUE_ARTWORK_INSET,
                             bottom = QUEUE_ARTWORK_INSET),
             verticalAlignment = Alignment.CenterVertically
     ) {
         val icon = remember(action.icon) { action.icon?.toImageBitmapOrNull() }
-        val titleColor = if (action.possible) Color.White else Color.White.copy(alpha = SUBTITLE_ALPHA)
+        val titleColor = if (action.possible) ink else ink.copy(alpha = SUBTITLE_ALPHA)
         if (icon != null) {
-            // Genuine cover art (e.g. a streaming shortcut's fetched artwork) gets the circular
-            // clip + center-crop the custom-list rows use, so a rectangular or square thumbnail
-            // sits fully inside the circle instead of showing as a raw square. App icons and
+            // Genuine cover art (e.g. a streaming shortcut's fetched artwork) gets the theme's
+            // cover cut + center-crop the custom-list rows use, so a rectangular or square
+            // thumbnail sits fully inside it instead of showing as a raw square. App icons and
             // monochrome glyphs stay small and unclipped - see leadsWithArtwork.
             val isArtwork = action.leadsWithArtwork
             Image(
                     bitmap = icon,
                     contentDescription = null,
                     contentScale = if (isArtwork) ContentScale.Crop else ContentScale.Fit,
+                    // A template glyph is a stencil: it takes the row's ink, or it would stay
+                    // white on a light theme's pale rows.
+                    colorFilter = if (!isArtwork && action.iconTintable) ColorFilter.tint(ink) else null,
                     modifier = if (isArtwork) {
-                        Modifier.size(listRowArtworkSize(LIST_ROW_HEIGHT)).clip(CircleShape)
+                        Modifier.size(listRowArtworkSize(LIST_ROW_HEIGHT)).clip(theme.coverShape)
                     } else {
                         // No circular clip for either: an app icon already carries its own shape
                         // (and its own background), so cropping it to a circle would cut the
@@ -540,7 +519,7 @@ private fun ActionRow(action: ButtonAction, onClick: () -> Unit) {
             subtitle?.let {
                 Text(
                         text = subtitle,
-                        color = Color.White.copy(alpha = SUBTITLE_ALPHA),
+                        color = ink.copy(alpha = SUBTITLE_ALPHA),
                         fontFamily = LocalWatchUiFontFamily.current,
                         fontSize = 12.sp,
                         maxLines = 2,
@@ -552,20 +531,20 @@ private fun ActionRow(action: ButtonAction, onClick: () -> Unit) {
 }
 
 @Composable
-private fun HelpRow(onClick: () -> Unit) {
+private fun HelpRow(theme: WindowTheme, onClick: () -> Unit) {
     val context = LocalContext.current
     val title = stringResource(R.string.hint_title)
     ActionRow(
             remember(context, title) {
                 ButtonAction("help", AppCompatResources.getDrawable(context, R.drawable.ic_help), title)
-            }, onClick)
+            }, theme, onClick)
 }
 
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
 private fun CustomEntryRow(
         item: CustomListItemWithIcon,
-        coverStyle: QueueStyle,
+        theme: WindowTheme,
         /** The picture is an app's own mark, not a cover: it is drawn as an [ActionRow] draws one,
          *  and never fills the row. */
         appIcon: Boolean,
@@ -575,26 +554,25 @@ private fun CustomEntryRow(
     val title = item.listItem.entryTitle
     val subtitle = item.listItem.entrySubtitle.takeIf { item.listItem.hasEntrySubtitle() }
     val icon: Bitmap? = item.icon
+    val coverStyle = theme.coverStyle
     // Only a row that actually has a thumbnail can be cover-filled; the rest keep the plain pill,
     // which matters because shortcut artwork is opt-in and most entries have none.
     val cover = if (coverStyle.isCover && !appIcon) icon else null
     val coverImage = rememberCoverImage(cover, coverStyle)
     val showsThumbnail = icon != null && (coverImage == null || coverStyle.coverKeepsThumbnail)
+    val outline = theme.appearance.outline
+    val ink = theme.inkOn(theme.row)
     Row(
             modifier = Modifier
                     .fillMaxWidth()
-                    .clip(RoundedCornerShape(26.dp))
-                    .background(PILL_COLOR)
-                    .then(
-                            if (coverImage != null) {
-                                Modifier.coverFill(
-                                        coverImage,
-                                        RoundedCornerShape(26.dp),
-                                        coverScrimFor(coverStyle, Color(WatchTheme.ACCENT_DEFAULT)))
-                            } else {
-                                Modifier
-                            }
-                    )
+                    .windowRow(theme, cover = if (coverImage != null) {
+                        Modifier.coverFill(
+                                coverImage,
+                                remember(outline) { QueueOutlineShape(outline) },
+                                coverScrimFor(coverStyle, theme.accent))
+                    } else {
+                        Modifier
+                    })
                     .combinedClickable(
                             onClick = onClick,
                             onLongClick = onLongClick
@@ -603,8 +581,8 @@ private fun CustomEntryRow(
                     // wider inset for a larger thumbnail - see ActionRow for the glyph case.
                     .heightIn(min = LIST_ROW_HEIGHT)
                     .padding(
-                            start = if (showsThumbnail && !appIcon) QUEUE_ARTWORK_INSET else 16.dp,
-                            end = 16.dp,
+                            start = if (showsThumbnail && !appIcon) theme.coverStart else theme.textInset,
+                            end = theme.textInset,
                             top = QUEUE_ARTWORK_INSET,
                             bottom = QUEUE_ARTWORK_INSET),
             verticalAlignment = Alignment.CenterVertically
@@ -613,14 +591,19 @@ private fun CustomEntryRow(
             Image(
                     bitmap = thumbnail.asImageBitmap(),
                     contentDescription = null,
-                    // Circular clip + center-crop so album/cover thumbnails sit fully inside the
-                    // circle, and a rectangular source fills it without letterbox bars.
+                    // The theme's cover cut + center-crop, so album/cover thumbnails sit fully
+                    // inside it and a rectangular source fills it without letterbox bars.
                     contentScale = if (appIcon) ContentScale.Fit else ContentScale.Crop,
+                    colorFilter = if (appIcon && item.listItem.entryIconTintable) {
+                        ColorFilter.tint(ink)
+                    } else {
+                        null
+                    },
                     modifier = if (appIcon) {
                         Modifier.size(
                                 if (item.listItem.entryIconTintable) GLYPH_SIZE else APP_ICON_SIZE)
                     } else {
-                        Modifier.size(listRowArtworkSize(LIST_ROW_HEIGHT)).clip(CircleShape)
+                        Modifier.size(listRowArtworkSize(LIST_ROW_HEIGHT)).clip(theme.coverShape)
                     }
             )
             Spacer(Modifier.width(10.dp))
@@ -628,7 +611,7 @@ private fun CustomEntryRow(
         Column(Modifier.weight(1f)) {
             Text(
                     text = title,
-                    color = Color.White,
+                    color = ink,
                     fontFamily = LocalWatchUiFontFamily.current,
                     fontWeight = FontWeight.Bold,
                     fontSize = 15.sp,
@@ -638,7 +621,7 @@ private fun CustomEntryRow(
             if (!subtitle.isNullOrBlank()) {
                 Text(
                         text = subtitle,
-                        color = Color.White.copy(alpha = SUBTITLE_ALPHA),
+                        color = ink.copy(alpha = SUBTITLE_ALPHA),
                         fontFamily = LocalWatchUiFontFamily.current,
                         fontSize = 12.sp,
                         maxLines = 2,

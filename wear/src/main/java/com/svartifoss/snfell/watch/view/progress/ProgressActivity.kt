@@ -24,6 +24,7 @@ import com.svartifoss.snfell.common.MiscPreferences
 import com.svartifoss.snfell.watch.input.CrownSensitivity
 import com.svartifoss.snfell.watch.view.panel.PanelAppearanceResolver
 import com.svartifoss.snfell.watch.view.panel.PanelSurface
+import com.svartifoss.snfell.watch.view.panel.playerArtwork
 import com.svartifoss.snfell.watch.view.panel.rememberPanelPalette
 import com.svartifoss.snfell.watch.communication.UiOpenServiceConnection
 import com.svartifoss.snfell.watch.communication.WatchMusicService
@@ -186,7 +187,10 @@ class ProgressActivity : ComponentActivity() {
         setContent {
             val state by viewModel.state.observeAsState(ProgressUiState())
             val chosenSpeed by viewModel.chosenSpeed.observeAsState()
-            val albumArt by viewModel.albumArt.observeAsState()
+            val sleeve by viewModel.albumArt.observeAsState()
+            val backdropArt by viewModel.backdropArt.observeAsState()
+            // The picture the player shows - see VolumeActivity.
+            val albumArt = playerArtwork(prefs, sleeve, backdropArt)
             var livePositionMs by remember { mutableLongStateOf(state.positionMs) }
 
             var cancelArmed by remember { mutableStateOf(false) }

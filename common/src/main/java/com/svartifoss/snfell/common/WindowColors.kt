@@ -1,0 +1,85 @@
+package com.svartifoss.snfell.common
+
+import com.svartifoss.snfell.common.color.BackdropBand
+import com.svartifoss.snfell.common.color.Legibility
+
+/**
+ * The colours of a watch window that is neither the player nor one of its panels: the actions menu
+ * and its lists, the face picker, "How to use", the pinch calibration.
+ *
+ * Such a window wears the queue's rows ([QueueRowSkins]) on the theme's own ground. This holds the
+ * two things the queue has no answer for: a row that is marked without being the one playing, and
+ * ink on a ground that is not the queue's black. Pure, so a JVM test holds every style to it.
+ */
+object WindowColors {
+
+    /** The ground while nothing else is known: the window's own black. */
+    val BLACK_GROUND: BackdropBand = BackdropBand.uniform(0f)
+
+    /**
+     * The row in use (the face being worn, the button a screen is about), from the [playing] and
+     * [idle] rows of the queue's style.
+     *
+     * A style that draws its playing row keeps that drawing. Most styles only fill it with the
+     * album's colour, though, lifted and saturated ([lit], `PaletteTransforms.surfaceAccent`) so
+     * that it shines among tracks. In a window that is a colour nothing else on the screen has: the
+     * sage of a watch with no music came out as a bright mint. Here the row takes the theme's
+     * [accent] as it is, moved only as far as it needs to stand apart from the rows round it.
+     */
+    fun marked(playing: QueueRowSkin, idle: QueueRowSkin, accent: Int, lit: Int): QueueRowSkin {
+        if (playing.panel != null || playing.fill != QueueRowFill.Solid(lit)) return playing
+        val fill = Legibility.over(
+                accent or OPAQUE, groundUnder(idle.fill, BLACK_GROUND), Legibility.GLYPH)
+        return playing.copy(fill = QueueRowFill.Solid(fill), onColor = Legibility.ink(fill))
+    }
+
+    /**
+     * [skin]'s text colour over [ground].
+     *
+     * A row that lets the ground through was measured over black by [QueueRowSkins], which is where
+     * the queue usually is. Over any other ground its ink is measured again; an opaque row's is
+     * returned as it was designed.
+     */
+    fun rowInk(skin: QueueRowSkin, ground: BackdropBand): Int {
+        val opaque = when (val fill = skin.fill) {
+            is QueueRowFill.Solid -> isOpaque(fill.color)
+            is QueueRowFill.Gradient -> fill.colors.all(::isOpaque)
+        }
+        return if (opaque) skin.onColor
+                else Legibility.over(skin.onColor, groundUnder(skin.fill, ground), Legibility.TEXT)
+    }
+
+    /**
+     * [color] as text straight on [ground], opaque. White gives way to black where the ground is
+     * light, instead of stopping at the first grey that can be read; a colour keeps its hue and
+     * moves in tone only as far as it has to.
+     */
+    fun onGround(color: Int, ground: BackdropBand): Int {
+        val solid = color or OPAQUE
+        return if (solid == Legibility.WHITE) Legibility.inkOver(ground)
+                else Legibility.over(solid, ground, Legibility.TEXT)
+    }
+
+    /** What is behind the text of a row filled with [fill] that lies on [ground]. */
+    fun groundUnder(fill: QueueRowFill, ground: BackdropBand): BackdropBand {
+        val stops = when (fill) {
+            is QueueRowFill.Solid -> listOf(fill.color)
+            is QueueRowFill.Gradient -> fill.colors
+        }
+        if (stops.isEmpty()) return ground
+        val bands = stops.map { stop ->
+            val alpha = ((stop ushr 24) and 0xFF) / 255f
+            val own = Legibility.luminance(stop).toFloat()
+            fun through(under: Float) = own * alpha + under * (1f - alpha)
+            BackdropBand(through(ground.mean), through(ground.darkest), through(ground.lightest))
+        }
+        return BackdropBand(
+                bands.map { it.mean }.average().toFloat(),
+                bands.minOf { it.darkest },
+                bands.maxOf { it.lightest })
+    }
+
+    private fun isOpaque(color: Int) = (color ushr 24) == 0xFF
+
+    private const val OPAQUE = 0xFF000000.toInt()
+}

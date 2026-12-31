@@ -49,6 +49,7 @@ import com.svartifoss.snfell.common.FaceGeometry
 import com.svartifoss.snfell.watch.theme.GoogleSansFamily
 import com.svartifoss.snfell.watch.theme.LocalWatchUiFontFamily
 import com.svartifoss.snfell.watch.util.WatchMotion
+import com.svartifoss.snfell.watch.view.panel.groundInk
 import kotlinx.coroutines.delay
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -109,6 +110,7 @@ internal fun CurvedClock(
     // Read here: CurvedLayout's content lambda is a CurvedScope, not a composable context.
     val time = rememberWallClockTime()
     val fontFamily = LocalWatchUiFontFamily.current
+    val ink = groundInk()
 
     CurvedLayout(
             modifier = Modifier.graphicsLayer { alpha = clockAlpha.value },
@@ -119,7 +121,7 @@ internal fun CurvedClock(
                 text = time,
                 style = CurvedTextStyle(
                         fontSize = 16.sp,
-                        color = Color.White.copy(alpha = 0.75f),
+                        color = ink.copy(alpha = 0.75f),
                         fontFamily = fontFamily,
                         fontWeight = fontWeight
                 )
@@ -247,6 +249,7 @@ private fun CurvedScrollIndicatorArc(scrolling: Boolean, fraction: () -> Float?)
     // that the bar doesn't feel stretched vertically on the bezel.
     val arcSpan = 22f
     val thumbSweep = 5.5f
+    val ink = groundInk()
     Canvas(Modifier.fillMaxSize()) {
         val alpha = alphaState.value
         if (alpha <= 0.01f) return@Canvas
@@ -260,7 +263,7 @@ private fun CurvedScrollIndicatorArc(scrolling: Boolean, fraction: () -> Float?)
         val topLeft = Offset((size.width - side) / 2f, (size.height - side) / 2f)
 
         drawArc(
-                color = Color.White.copy(alpha = 0.12f * alpha),
+                color = ink.copy(alpha = 0.12f * alpha),
                 startAngle = -arcSpan / 2f,
                 sweepAngle = arcSpan,
                 useCenter = false,
@@ -271,7 +274,7 @@ private fun CurvedScrollIndicatorArc(scrolling: Boolean, fraction: () -> Float?)
 
         val thumbStart = -arcSpan / 2f + (arcSpan - thumbSweep) * scrollFraction
         drawArc(
-                color = Color.White.copy(alpha = 0.8f * alpha),
+                color = ink.copy(alpha = 0.8f * alpha),
                 startAngle = thumbStart,
                 sweepAngle = thumbSweep,
                 useCenter = false,

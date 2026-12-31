@@ -215,4 +215,9 @@
     <string name="quick_lyric_plain">هذه الكلمات غير متزامنة مع الوقت. انقر لقراءتها.</string>
     <string name="playback_live">مباشر</string>
     <string name="queue_add_shortcut">إضافة هذا المقطع إلى الاختصارات</string>
+
+    <string name="no_phone_app_description">ثبّت تطبيق Svartifoss على هاتفك لاستخدام هذا التطبيق على الساعة.</string>
+    <string name="no_phone_app_button">فتح على الهاتف</string>
+    <string name="github_page_opened">تم الفتح على الهاتف</string>
+    <string name="github_page_opening_failed">تعذّر الفتح على الهاتف</string>
 </resources>

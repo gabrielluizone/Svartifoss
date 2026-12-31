@@ -46,8 +46,10 @@ import androidx.wear.compose.foundation.requestFocusOnHierarchyActive
 import androidx.wear.compose.foundation.rotary.RotaryScrollableDefaults
 import androidx.wear.compose.foundation.rotary.rotaryScrollable
 import androidx.wear.compose.material3.SwipeToDismissBox
-import com.svartifoss.snfell.watch.view.panel.PanelBackdropLayer
+import com.svartifoss.snfell.watch.view.panel.MeasuredBackdrop
 import com.svartifoss.snfell.watch.view.panel.ScreenBackdrop
+import com.svartifoss.snfell.watch.view.panel.groundInk
+import com.svartifoss.snfell.watch.view.panel.onGround
 import androidx.wear.compose.material3.Text
 import com.svartifoss.snfell.R
 import com.svartifoss.snfell.common.AccentFloorStyle
@@ -172,40 +174,41 @@ fun LyricsScreen(
 
         // Beneath the accent floor and the words: the floor is this screen's own decoration and
         // has to sit over the ground, not under it.
-        screenBackdrop?.let { PanelBackdropLayer(it) }
-        Box(
-                modifier = modifier
-                        .fillMaxSize()
-                        .background(
-                                if (screenBackdrop == null) Color.Black else Color.Transparent)
-                        // Shared with the Verse face - see accentFloorGlow. Ambient drops
-                        // it: it is decoration, and decoration is what an always-on panel must
-                        // not burn in.
-                        // Fixed at STANDARD rather than following the face-scoped preference:
-                        // this screen belongs to no face, and it is the composition that piece was
-                        // designed for. See AccentFloorStyle.
-                        .accentFloorGlow(
-                                accentColor,
-                                AccentFloorStyle.STANDARD,
-                                enabled = !ambient),
-                contentAlignment = Alignment.Center
-        ) {
-            when (state) {
-                is LyricsUiState.Synced -> SyncedLyrics(
-                        lines = state.lines,
-                        positionMs = positionMs,
-                        durationMs = durationMs,
-                        accentColor = accentColor,
-                        ambient = ambient,
-                        onSeekToLine = onSeekToLine,
-                        fontFamily = lyricsFontFamily ?: LocalWatchUiFontFamily.current)
-                is LyricsUiState.Plain -> PlainLyrics(
-                        state.text, ambient, lyricsFontFamily ?: LocalWatchUiFontFamily.current)
-                LyricsUiState.Loading -> LoadingBars(color = accentColor)
-                LyricsUiState.None -> Message(stringResource(R.string.lyrics_none))
-                LyricsUiState.Failed -> Message(stringResource(R.string.lyrics_failed))
-                LyricsUiState.Disabled -> Message(stringResource(R.string.lyrics_disabled))
-                LyricsUiState.NoTrack -> Message(stringResource(R.string.lyrics_no_track))
+        MeasuredBackdrop(screenBackdrop) {
+            Box(
+                    modifier = modifier
+                            .fillMaxSize()
+                            .background(
+                                    if (screenBackdrop == null) Color.Black else Color.Transparent)
+                            // Shared with the Verse face - see accentFloorGlow. Ambient drops
+                            // it: it is decoration, and decoration is what an always-on panel must
+                            // not burn in.
+                            // Fixed at STANDARD rather than following the face-scoped preference:
+                            // this screen belongs to no face, and it is the composition that piece was
+                            // designed for. See AccentFloorStyle.
+                            .accentFloorGlow(
+                                    accentColor,
+                                    AccentFloorStyle.STANDARD,
+                                    enabled = !ambient),
+                    contentAlignment = Alignment.Center
+            ) {
+                when (state) {
+                    is LyricsUiState.Synced -> SyncedLyrics(
+                            lines = state.lines,
+                            positionMs = positionMs,
+                            durationMs = durationMs,
+                            accentColor = accentColor,
+                            ambient = ambient,
+                            onSeekToLine = onSeekToLine,
+                            fontFamily = lyricsFontFamily ?: LocalWatchUiFontFamily.current)
+                    is LyricsUiState.Plain -> PlainLyrics(
+                            state.text, ambient, lyricsFontFamily ?: LocalWatchUiFontFamily.current)
+                    LyricsUiState.Loading -> LoadingBars(color = accentColor)
+                    LyricsUiState.None -> Message(stringResource(R.string.lyrics_none))
+                    LyricsUiState.Failed -> Message(stringResource(R.string.lyrics_failed))
+                    LyricsUiState.Disabled -> Message(stringResource(R.string.lyrics_disabled))
+                    LyricsUiState.NoTrack -> Message(stringResource(R.string.lyrics_no_track))
+                }
             }
         }
     }
@@ -306,10 +309,10 @@ private fun LyricRow(
     val target = when {
         // Ambient is outline-only: the accent would be a large block of lit colour on a panel
         // that must stay dim, so the current line is carried by brightness alone.
-        isCurrent && ambient -> Color.White
-        isCurrent -> accentColor
-        isNeighbour -> Color.White.copy(alpha = NEIGHBOUR_ALPHA)
-        else -> Color.White.copy(alpha = INACTIVE_ALPHA)
+        isCurrent && ambient -> groundInk()
+        isCurrent -> onGround(accentColor)
+        isNeighbour -> groundInk().copy(alpha = NEIGHBOUR_ALPHA)
+        else -> groundInk().copy(alpha = INACTIVE_ALPHA)
     }
     // Animation is skipped in ambient, where the display refreshes about once a minute and a
     // tween would only ever be seen part-finished.
@@ -377,7 +380,7 @@ private fun LyricRow(
                     positionMs = now,
                     lineEndMs = lineEndMs ?: now,
                     sungColor = color,
-                    upcomingColor = Color.White.copy(alpha = INACTIVE_ALPHA),
+                    upcomingColor = groundInk().copy(alpha = INACTIVE_ALPHA),
                     fontFamily = fontFamily,
                     fontSize = fontSize.sp,
                     fontWeight = FontWeight.SemiBold,
@@ -472,7 +475,7 @@ private fun PlainLyrics(text: String, ambient: Boolean, fontFamily: FontFamily) 
                         .padding(horizontal = 20.dp, vertical = 52.dp),
                 horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            val plainColor = Color.White.copy(alpha = if (ambient) 0.6f else 0.86f)
+            val plainColor = groundInk().copy(alpha = if (ambient) 0.6f else 0.86f)
             Text(
                     text = rememberLyricText(text),
                     color = plainColor,
@@ -494,7 +497,7 @@ private fun PlainLyrics(text: String, ambient: Boolean, fontFamily: FontFamily) 
 private fun Message(text: String) {
     Text(
             text = text,
-            color = Color.White.copy(alpha = 0.72f),
+            color = groundInk().copy(alpha = 0.72f),
             fontFamily = LocalWatchUiFontFamily.current,
             fontSize = 15.sp,
             textAlign = TextAlign.Center,

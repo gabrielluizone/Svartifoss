@@ -99,17 +99,35 @@ class FlavorSideloadGuidanceIsolationTest {
 
     /**
      * The watch notice is the one whose text lives in `wearutils`, a submodule this repo forks but
-     * shares with another app - so the play override has to exist here rather than being fixed
-     * upstream, and its absence would silently fall back to the library's "View on GitHub".
+     * shares with another app - so the overrides have to exist here rather than being fixed
+     * upstream, and their absence would silently fall back to the library's "View on GitHub". The
+     * words are the same in both flavours and so in main; the page is the play flavour's own.
      */
     @Test
     fun thePlayWatchBuildOverridesTheLibrarysGithubNotice() {
-        val overridden = stringsIn(repoFile("wear/src/play/res")).map { it.first.substringAfter('/') }
-        listOf("no_phone_app_button", "no_phone_app_github_url", "no_phone_app_description").forEach {
+        fun overriddenIn(path: String) =
+                stringsIn(repoFile(path)).map { it.first.substringAfter('/') }
+        assertTrue("wear/src/play/res does not override the page the notice opens, so the play " +
+                "watch build leads to GitHub",
+                "no_phone_app_github_url" in overriddenIn("wear/src/play/res"))
+        val words = overriddenIn("wear/src/main/res")
+        listOf("no_phone_app_button", "no_phone_app_description").forEach {
             assertTrue(
-                    "wear/src/play/res does not override '$it', so the play watch build shows " +
+                    "wear/src/main/res does not override '$it', so the watch shows " +
                             "wearutils' GitHub wording",
-                    it in overridden)
+                    it in words)
+        }
+    }
+
+    /** Four sentences nobody sees twice, so a language without them would go unnoticed. */
+    @Test
+    fun theWatchNoticeIsWordedInEveryLanguage() {
+        val words = repoFile("wear/src/main/res")
+        val languages = localesDefining(words, listOf("volume_screen_title"))
+        assertTrue("$languages", languages.size > 40)
+        listOf("no_phone_app_description", "no_phone_app_button", "github_page_opened",
+                "github_page_opening_failed").forEach {
+            assertEquals(it, languages, localesDefining(words, listOf(it)))
         }
     }
 

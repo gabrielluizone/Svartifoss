@@ -17,8 +17,11 @@
      a small round watch without scrolling at all, which is the case that matters: nothing on this
      screen says "scroll". When it does scroll it shows the platform's scroll bar (on a round watch
      a curved one, only while the content moves): Wear OS quality guideline WO-V8 asks every
-     scrollable view for one, and this one first said "none". -->
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+     scrollable view for one, and this one first said "none".
+
+     The colours here are only what the inflater needs: PhoneNoticeLayout puts the theme's ground
+     under everything and the theme's inks and accent on it. -->
+<com.svartifoss.snfell.watch.view.notice.PhoneNoticeLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
@@ -52,6 +55,7 @@
                 android:paddingRight="4dp">
 
                 <TextView
+                    android:id="@+id/notice_description"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:fontFamily="@font/google_sans"
@@ -64,6 +68,7 @@
                 <!-- 48dp tall: the smallest touch target Wear OS asks for. 12sp and narrow padding
                      keep the button's words on one line, so it is whole at the largest font size. -->
                 <Button
+                    android:id="@+id/notice_button"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="8dp"
@@ -92,4 +97,4 @@
         android:indeterminateTint="@color/notice_accent"
         android:visibility="gone" />
 
-</FrameLayout>
+</com.svartifoss.snfell.watch.view.notice.PhoneNoticeLayout>

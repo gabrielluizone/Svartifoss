@@ -7,17 +7,19 @@ import android.view.View
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.runtime.CompositionLocalProvider
-import androidx.compose.ui.graphics.Color
 import androidx.core.content.IntentCompat
 import androidx.preference.PreferenceManager
+import com.svartifoss.snfell.watch.communication.PhoneConnection
 import com.svartifoss.snfell.watch.communication.UiOpenServiceConnection
 import com.svartifoss.snfell.watch.communication.WatchMusicService
 import com.svartifoss.snfell.watch.input.PinchGestures
 import com.svartifoss.snfell.watch.theme.LocalWatchUiFontFamily
-import com.svartifoss.snfell.watch.theme.WatchTheme
 import com.svartifoss.snfell.watch.theme.watchUiFontFamily
 import com.svartifoss.snfell.watch.util.WatchLanguage
 import com.svartifoss.snfell.watch.util.giveWayInAmbient
+import com.svartifoss.snfell.watch.view.panel.rememberWindowTheme
+import dagger.hilt.android.AndroidEntryPoint
+import javax.inject.Inject
 
 /**
  * "How to use", at the end of the actions menu: the lesson for whoever skipped it or forgot it.
@@ -25,7 +27,10 @@ import com.svartifoss.snfell.watch.util.giveWayInAmbient
  * The player hands over what to show ([open]), because it is the one that knows the controls in use
  * now, which are not the same with music and without.
  */
+@AndroidEntryPoint
 internal class GestureHelpActivity : ComponentActivity() {
+
+    @Inject lateinit var phoneConnection: PhoneConnection
 
     // ComponentActivity, so AppCompat's pre-33 locale backport would skip this screen - see
     // WatchLanguage, same as the queue and menu screens.
@@ -58,12 +63,15 @@ internal class GestureHelpActivity : ComponentActivity() {
         @Suppress("UNCHECKED_CAST")
         val sections = IntentCompat.getSerializableExtra(
                 intent, EXTRA_SECTIONS, ArrayList::class.java) as? List<GuidePage> ?: emptyList()
-        val accent = intent.getIntExtra(EXTRA_ACCENT, WatchTheme.ACCENT_DEFAULT)
         val prefs = PreferenceManager.getDefaultSharedPreferences(this)
 
         setContent {
             CompositionLocalProvider(LocalWatchUiFontFamily provides watchUiFontFamily(prefs)) {
-                GestureHelpScreen(sections, Color(accent), ::close)
+                GestureHelpScreen(
+                        sections,
+                        rememberWindowTheme(
+                                prefs, phoneConnection.albumArt, phoneConnection.backdropArt),
+                        ::close)
             }
         }
     }
@@ -79,11 +87,9 @@ internal class GestureHelpActivity : ComponentActivity() {
 
     companion object {
         private const val EXTRA_SECTIONS = "Sections"
-        private const val EXTRA_ACCENT = "Accent"
 
-        fun open(context: Context, sections: List<GuidePage>, accent: Int) = context.startActivity(
+        fun open(context: Context, sections: List<GuidePage>) = context.startActivity(
                 Intent(context, GestureHelpActivity::class.java)
-                        .putExtra(EXTRA_SECTIONS, ArrayList(sections))
-                        .putExtra(EXTRA_ACCENT, accent))
+                        .putExtra(EXTRA_SECTIONS, ArrayList(sections)))
     }
 }

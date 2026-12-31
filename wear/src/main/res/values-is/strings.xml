@@ -195,4 +195,9 @@
     <string name="quick_lyric_plain">Þessi söngtexti er ekki tímasettur. Ýttu til að lesa hann.</string>
     <string name="playback_live">BEINT</string>
     <string name="queue_add_shortcut">Bæta þessu lagi við flýtileiðir</string>
+
+    <string name="no_phone_app_description">Settu Svartifoss upp í símanum til að nota þetta forrit á úrinu.</string>
+    <string name="no_phone_app_button">Opna í síma</string>
+    <string name="github_page_opened">Opnað í síma</string>
+    <string name="github_page_opening_failed">Ekki tókst að opna í síma</string>
 </resources>

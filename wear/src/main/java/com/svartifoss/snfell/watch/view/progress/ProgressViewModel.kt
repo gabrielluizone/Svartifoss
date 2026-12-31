@@ -37,6 +37,9 @@ class ProgressViewModel @Inject constructor(
     /** See `VolumeViewModel.albumArt`. */
     val albumArt get() = phoneConnection.albumArt
 
+    /** The image a theme can put in the cover's place - see `playerArtwork`. */
+    val backdropArt get() = phoneConnection.backdropArt
+
     val state = MediatorLiveData<ProgressUiState>().apply {
         addSource(phoneConnection.musicState) { resource ->
             val data = resource?.data ?: return@addSource

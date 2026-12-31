@@ -79,6 +79,9 @@
 
 ### Changed
 
+- **Every window on the watch wears your theme.** Faces, the actions menu, Shortcuts, Switch player and the other lists, How to use, the pinch calibration and a shortcut without a cover were black with grey rows and a green of their own, whatever theme was on. They now lie on the theme's panel background, take its color from the cover and draw their rows the way your queue does, shape and cover corners included. The text is measured against the background it lands on, so it reads on a light theme too, in the queue and the lyrics as well. The quick lesson, the tips and the notification popup follow the color as well.
+- **The volume and progress screens look like the panels they open from.** The filled round buttons gave way to the same bare icons the crown's volume panel has, in the same places, for all eighteen volume layouts. The time and the percentage step aside for the meter as they do in the panels, the crown ticks on the volume screen as on the player, the position mark follows its setting, and the picture behind is the one the player shows. On the progress screen each layout has its own places for the 5, 10 and 30 second skips and the speed, so nothing lies across the bar any more. Styles that draw their own buttons keep them.
+- **The screen that asks for the phone app is no longer blue.** It wears the theme like the other windows, and its button says what it does, Open on phone, in every language.
 - **Svartifoss all the way through.** The last names left from before the app was Svartifoss are gone from the code: the phone's design system is now called svtfs, and the app classes, the log tag and the folder saved album art goes to (now Pictures/Svartifoss) carry the Svartifoss name. Nothing you set changes, and an older watch or phone still finds the other one.
 - **One setting that did nothing is gone.** Settings no longer offers "Nothing playing button": the watch's idle button it chose was removed earlier, and the layouts draw their own idle screen.
 - **Bento's tiles let the background through.** On black they look as before; with a background chosen it shows behind them.
@@ -136,6 +139,7 @@
 
 ### Fixed
 
+- **Volume panel details.** With the Light volume style the icons and the percentage were almost black on black and could not be seen. On larger watches the icons beside the upright meters ran over the rim, the raised and lowered halos were cut by the edge of small ones, and the louder icon lay across the halo. The phone's preview puts the icons where the watch does.
 - **The opening logo keeps its size.** On Android 12 and later the filled logo at the end of the opening animation was drawn at two thirds of the size of the outline before it, so the mark seemed to shrink as the app appeared. It now covers the outline exactly, in the same place, and on every Android version the outline stays under the fill, so it no longer loses its edge at the end.
 - **The quick panel and the queue scroll more smoothly on the watch.** Turning the crown on the quick panel no longer brakes and pulls away on every step, the player under the panel stops redrawing while it is covered, and the queue's rows no longer all redraw at the start and end of every scroll.
 - **A full review of both apps.** Among what it fixed:

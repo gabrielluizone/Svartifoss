@@ -98,7 +98,9 @@ object MeterShape {
     const val METER_TRACK_Y = .045f
     const val METER_STEP_X = .18f
     const val METER_STEP_Y = .275f
-    const val VOLUME_STEP_DP = 52f
+
+    /** A volume button drawn by a style that has buttons of its own. */
+    const val VOLUME_STEP_DP = 40f
 
     // ---- Wave ------------------------------------------------------------------------------
 

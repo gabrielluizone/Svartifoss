@@ -29,6 +29,9 @@ class VolumeViewModel @Inject constructor(
      *  belongs to `MainActivity` and is not alive while this screen is. */
     val albumArt get() = phoneConnection.albumArt
 
+    /** The image a theme can put in the cover's place - see `playerArtwork`. */
+    val backdropArt get() = phoneConnection.backdropArt
+
     val volume = MediatorLiveData<Float>().apply {
         addSource(phoneConnection.musicState) { resource ->
             resource?.data?.volume?.let { value = it }

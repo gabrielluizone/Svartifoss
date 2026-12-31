@@ -215,4 +215,9 @@
     <string name="quick_lyric_plain">Denne sangteksten har ikke tidsangivelser. Trykk for å lese den.</string>
     <string name="playback_live">DIREKTE</string>
     <string name="queue_add_shortcut">Legg dette sporet til snarveier</string>
+
+    <string name="no_phone_app_description">Installer Svartifoss på telefonen for å bruke denne appen på klokken.</string>
+    <string name="no_phone_app_button">Åpne på telefonen</string>
+    <string name="github_page_opened">Åpnet på telefonen</string>
+    <string name="github_page_opening_failed">Kunne ikke åpne på telefonen</string>
 </resources>

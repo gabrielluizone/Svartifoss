@@ -3,6 +3,8 @@
     <!-- Wear-only theme accent, overrides the shared (orange) common.accent for this module.
          Mirror of WatchTheme.ACCENT_DEFAULT - keep both in sync. -->
     <color name="theme_accent">#87A89F</color>
+    <!-- wearutils' own accent, a blue that belongs to the app the library was written for. -->
+    <color name="notice_accent">@color/theme_accent</color>
 
     <color name="music_screen_volume_bar_foreground_color">#87A89F</color>
     <color name="music_screen_volume_bar_background_color">#33FFFFFF</color>

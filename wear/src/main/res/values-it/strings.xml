@@ -195,4 +195,9 @@
     <string name="quick_lyric_plain">Questo testo non è sincronizzato. Tocca per leggerlo.</string>
     <string name="playback_live">LIVE</string>
     <string name="queue_add_shortcut">Aggiungi questo brano alle scorciatoie</string>
+
+    <string name="no_phone_app_description">Installa Svartifoss sul telefono per usare questa app sull’orologio.</string>
+    <string name="no_phone_app_button">Apri sul telefono</string>
+    <string name="github_page_opened">Aperto sul telefono</string>
+    <string name="github_page_opening_failed">Impossibile aprire sul telefono</string>
 </resources>

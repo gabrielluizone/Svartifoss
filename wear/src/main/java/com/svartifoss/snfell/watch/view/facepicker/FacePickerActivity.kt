@@ -6,15 +6,11 @@ import android.os.Bundle
 import android.view.View
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
-import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.graphics.Color
-import androidx.compose.runtime.livedata.observeAsState
 import androidx.lifecycle.lifecycleScope
 import androidx.preference.PreferenceManager
 import com.svartifoss.snfell.common.AppearanceContext
@@ -27,11 +23,7 @@ import com.svartifoss.snfell.watch.communication.UiOpenServiceConnection
 import com.svartifoss.snfell.watch.communication.WatchMusicService
 import com.svartifoss.snfell.watch.input.PinchGestures
 import com.svartifoss.snfell.watch.theme.LocalWatchUiFontFamily
-import com.svartifoss.snfell.watch.theme.WatchTheme
-import com.svartifoss.snfell.watch.view.panel.AlbumPaletteCache
-import com.svartifoss.snfell.watch.view.panel.AlbumPaletteExtraction
-import com.svartifoss.snfell.watch.view.panel.PanelAppearanceResolver
-import com.svartifoss.snfell.watch.view.panel.PanelTriad
+import com.svartifoss.snfell.watch.view.panel.rememberWindowTheme
 import com.svartifoss.snfell.watch.theme.watchUiFontFamily
 import com.svartifoss.snfell.watch.util.WatchLanguage
 import com.svartifoss.snfell.watch.util.giveWayInAmbient
@@ -111,8 +103,8 @@ class FacePickerActivity : ComponentActivity() {
             // remember, or every recomposition would reset the highlight back to the stored face
             // and the row the user just tapped would visibly snap back before the screen closes.
             var selected by remember { mutableStateOf(initialFace) }
-            val albumArt by phoneConnection.albumArt.observeAsState()
-            val accent = rememberAlbumAccent(albumArt, prefs, appearance)
+            val theme = rememberWindowTheme(
+                    prefs, phoneConnection.albumArt, phoneConnection.backdropArt)
 
             CompositionLocalProvider(
                     LocalWatchUiFontFamily provides watchUiFontFamily(prefs)) {
@@ -129,7 +121,7 @@ class FacePickerActivity : ComponentActivity() {
                                 customOptions,
                                 FaceRecency.timestamps(prefs, customOptions.map { it.key })),
                         selectedFace = selected,
-                        accentColor = accent,
+                        theme = theme,
                         phoneConnected = phoneConnected,
                         onSelect = { option ->
                             selected = option.key
@@ -140,47 +132,6 @@ class FacePickerActivity : ComponentActivity() {
                 )
             }
         }
-    }
-
-    /**
-     * The current cover's accent, so the picker is tinted like the player it belongs to.
-     *
-     * The player's own colour: the raw palette it already extracted (or the same extraction run on
-     * the same cover), put through the face's colour treatment, Normal colour and Tone, as the
-     * menu and the shortcut screen do. This used to take Palette's vibrant swatch outright - a
-     * fifth opinion about the cover that ignored the treatment entirely, which is how a grey album
-     * lit the picker's selection in a loud red or periwinkle while the player beside it was
-     * something else. A real cover starts as null so the picker stays neutral until its colour is
-     * known instead of flashing the default sage wash; with no artwork, the app accent is the
-     * final, intentional fallback.
-     */
-    @Composable
-    private fun rememberAlbumAccent(
-            art: android.graphics.Bitmap?,
-            prefs: android.content.SharedPreferences,
-            appearance: AppearanceContext
-    ): Color? {
-        val source = PanelAppearanceResolver.accentSource(prefs, appearance)
-        val needSeed = PanelAppearanceResolver.materialSeedNeeded(prefs, appearance)
-        fun resolve(raw: PanelTriad): Color = Color(PanelAppearanceResolver.globalTriad(
-                prefs, appearance, raw, WatchTheme.ACCENT_DEFAULT).primary)
-        val cached = AlbumPaletteCache.get(art, source, needSeed)
-        var accent by remember(art) {
-            mutableStateOf(when {
-                art == null -> resolve(AlbumPaletteExtraction.fallbackTriad(WatchTheme.ACCENT_DEFAULT))
-                cached != null -> resolve(cached)
-                else -> null
-            })
-        }
-        LaunchedEffect(art) {
-            if (art != null && cached == null) {
-                PanelAppearanceResolver.albumTriad(
-                        art, source, WatchTheme.ACCENT_DEFAULT, needSeed) { raw ->
-                    accent = resolve(raw)
-                }
-            }
-        }
-        return accent
     }
 
     /**

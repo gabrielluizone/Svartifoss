@@ -215,4 +215,9 @@
     <string name="quick_lyric_plain">Ces paroles ne sont pas synchronisées. Touchez pour les lire.</string>
     <string name="playback_live">DIRECT</string>
     <string name="queue_add_shortcut">Ajouter ce titre aux raccourcis</string>
+
+    <string name="no_phone_app_description">Installe Svartifoss sur ton téléphone pour utiliser cette application sur la montre.</string>
+    <string name="no_phone_app_button">Ouvrir sur le téléphone</string>
+    <string name="github_page_opened">Ouvert sur le téléphone</string>
+    <string name="github_page_opening_failed">Impossible d’ouvrir sur le téléphone</string>
 </resources>

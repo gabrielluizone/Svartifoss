@@ -194,4 +194,9 @@
     <string name="quick_lyric_plain">这段歌词没有时间轴。点按即可阅读。</string>
     <string name="playback_live">直播</string>
     <string name="queue_add_shortcut">将这首曲目添加到快捷方式</string>
+
+    <string name="no_phone_app_description">请先在手机上安装 Svartifoss，才能在手表上使用此应用。</string>
+    <string name="no_phone_app_button">在手机上打开</string>
+    <string name="github_page_opened">已在手机上打开</string>
+    <string name="github_page_opening_failed">无法在手机上打开</string>
 </resources>

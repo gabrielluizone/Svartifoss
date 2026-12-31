@@ -215,4 +215,9 @@
     <string name="quick_lyric_plain">Този текст не е синхронизиран. Докоснете, за да го прочетете.</string>
     <string name="playback_live">НАЖИВО</string>
     <string name="queue_add_shortcut">Добавяне на тази песен към преките пътища</string>
+
+    <string name="no_phone_app_description">Инсталирай Svartifoss на телефона си, за да използваш това приложение на часовника.</string>
+    <string name="no_phone_app_button">Отвори на телефона</string>
+    <string name="github_page_opened">Отворено на телефона</string>
+    <string name="github_page_opening_failed">Не може да се отвори на телефона</string>
 </resources>

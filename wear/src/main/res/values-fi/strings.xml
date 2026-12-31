@@ -215,4 +215,9 @@
     <string name="quick_lyric_plain">Näitä sanoja ei ole ajastettu. Lue ne napauttamalla.</string>
     <string name="playback_live">LIVE</string>
     <string name="queue_add_shortcut">Lisää tämä kappale pikavalintoihin</string>
+
+    <string name="no_phone_app_description">Asenna Svartifoss puhelimeen, jotta voit käyttää tätä sovellusta kellossa.</string>
+    <string name="no_phone_app_button">Avaa puhelimessa</string>
+    <string name="github_page_opened">Avattu puhelimessa</string>
+    <string name="github_page_opening_failed">Avaaminen puhelimessa ei onnistunut</string>
 </resources>

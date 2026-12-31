@@ -215,4 +215,9 @@
     <string name="quick_lyric_plain">Овај текст нема временске ознаке. Додирните да бисте га прочитали.</string>
     <string name="playback_live">УЖИВО</string>
     <string name="queue_add_shortcut">Додај ову нумеру у пречице</string>
+
+    <string name="no_phone_app_description">Instaliraj Svartifoss na telefon da bi koristio ovu aplikaciju na satu.</string>
+    <string name="no_phone_app_button">Otvori na telefonu</string>
+    <string name="github_page_opened">Otvoreno na telefonu</string>
+    <string name="github_page_opening_failed">Nije moguće otvoriti na telefonu</string>
 </resources>
