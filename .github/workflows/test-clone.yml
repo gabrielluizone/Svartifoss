@@ -8,8 +8,6 @@ name: Test copy
 
 on:
   workflow_dispatch:
-  push:
-    branches: ["claude/screenshots"]
 
 permissions:
   contents: write

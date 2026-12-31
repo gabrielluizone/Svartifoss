@@ -15,14 +15,14 @@ import com.svartifoss.snfell.R
 import com.svartifoss.snfell.quickstart.QuickStartActivity
 import com.svartifoss.snfell.quickstart.WelcomeActivity
 import com.svartifoss.snfell.view.SvtfsActivity
-import com.svartifoss.snfell.view.settings.MiscSettingsFragment
 import com.svartifoss.snfell.view.settings.SettingsSearchActivity
 import com.svartifoss.snfell.view.watchface.WatchFacePrefsFragment
 import com.svartifoss.snfell.view.watchface.theme.CommunityGalleryView
 import com.svartifoss.snfell.view.watchface.theme.OnlineThemesActivity
 import com.svartifoss.snfell.view.watchface.theme.OnlineThemesRepository
 import com.svartifoss.snfell.view.watchface.theme.WatchThemesActivity
-import com.svartifoss.snfell.whatsnew.WhatsNewActivity
+import com.google.firebase.FirebaseApp
+import com.google.firebase.FirebaseOptions
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -37,8 +37,9 @@ import java.io.File
  *
  * The app is started with a plain [Application] instead of `SvartifossApp`, because that one
  * builds the Dagger graph, Firebase and the watch sync on start. So screens that need the graph
- * (the main activity, the action editors) are not here; the emulator workflow opens those.
- * Settings pages are hosted on their own in [HostActivity].
+ * (the main activity, the Settings pages, the action editors) are not here, and neither is What's
+ * new, which never settles here; the emulator workflow opens those. The watch appearance pages are
+ * hosted on their own in [HostActivity].
  *
  * Community themes are read from the catalogue checked in under `docs/themes/`, put where the
  * app keeps its downloaded copy, so no network is involved. Its pictures of the themes are not
@@ -52,6 +53,19 @@ import java.io.File
 class PhoneScreensScreenshotTest {
 
     private val context: Context get() = ApplicationProvider.getApplicationContext()
+
+    @Before
+    fun startFirebase() {
+        // The theme screens ask for the Firebase account at creation; SvartifossApp would have
+        // started Firebase. These options reach no project.
+        if (FirebaseApp.getApps(context).isEmpty()) {
+            FirebaseApp.initializeApp(context, FirebaseOptions.Builder()
+                    .setApplicationId("1:000000000000:android:0000000000000000000000")
+                    .setProjectId("placeholder-for-screenshots")
+                    .setApiKey("placeholder")
+                    .build())
+        }
+    }
 
     @Before
     fun seedCommunityCatalogue() {
@@ -104,23 +118,7 @@ class PhoneScreensScreenshotTest {
     fun quickStartDark() = shootActivity("quick_start_dark", QuickStartActivity::class.java)
 
     @Test
-    fun whatsNew() = shootActivity("whats_new", WhatsNewActivity::class.java)
-
-    @Test
     fun settingsSearch() = shootActivity("settings_search", SettingsSearchActivity::class.java)
-
-    @Test
-    fun settings() {
-        for (section in SETTINGS_SECTIONS) {
-            shootFragment("settings_$section") { MiscSettingsFragment.newInstance(section) }
-        }
-    }
-
-    @Test
-    @Config(qualifiers = "+night")
-    fun settingsDark() = shootFragment("settings_general_dark") {
-        MiscSettingsFragment.newInstance(MiscSettingsFragment.SECTION_GENERAL)
-    }
 
     @Test
     fun watchAppearance() {
@@ -191,13 +189,6 @@ class PhoneScreensScreenshotTest {
 
     private companion object {
         val OUTPUT = File(System.getProperty("screenshots.dir") ?: "build/screenshots/mobile")
-
-        val SETTINGS_SECTIONS = listOf(
-                MiscSettingsFragment.SECTION_GENERAL,
-                MiscSettingsFragment.SECTION_WATCH,
-                MiscSettingsFragment.SECTION_AUTOMATION,
-                MiscSettingsFragment.SECTION_APPS,
-                MiscSettingsFragment.SECTION_DATA)
 
         val APPEARANCE_SECTIONS = listOf(
                 WatchFacePrefsFragment.SECTION_HOME,

@@ -13,7 +13,7 @@ name: Screenshots
 
 on:
   push:
-    branches: [master, "claude/screenshots"]
+    branches: [master, "claude/**"]
     paths-ignore:
       - "docs/themes/**"
   workflow_dispatch:
@@ -25,9 +25,14 @@ concurrency:
   group: screenshots-${{ github.ref }}
   cancel-in-progress: true
 
+# Every push to master takes pictures. A task branch (claude/...) takes them only when its newest
+# commit message contains [screenshots], so ordinary pushes there cost nothing. Pictures land in a
+# folder named after the branch, see docs/screenshots.md.
+
 jobs:
   jvm:
     name: JVM screenshots
+    if: github.ref == 'refs/heads/master' || github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[screenshots]')
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -91,7 +96,7 @@ jobs:
         if: always()
         shell: bash
         env:
-          FOLDER: jvm
+          FOLDER: ${{ github.ref_name }}/jvm
           SOURCE: build/screenshots
           SHA: ${{ github.sha }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
@@ -105,7 +110,7 @@ jobs:
             rm -rf branch
             if git clone -q --depth 1 -b screenshots "$url" branch; then old=$(git -C branch rev-parse HEAD); else
               mkdir branch; git -C branch init -q -b screenshots; old=""; fi
-            rm -rf "branch/$FOLDER" branch/screenshots-* branch/README.md; mkdir -p "branch/$FOLDER"
+            rm -rf "branch/$FOLDER" branch/screenshots-* branch/README.md branch/emulator-phone branch/emulator-watch branch/jvm; mkdir -p "branch/$FOLDER"
             cp -r "$SOURCE"/. "branch/$FOLDER/"
             printf '%s\n' "Taken from $SHA by $RUN_URL" > "branch/$FOLDER/SOURCE.txt"
             cd branch
@@ -129,6 +134,7 @@ jobs:
 
   emulator:
     name: Emulator screenshots (${{ matrix.name }})
+    if: github.ref == 'refs/heads/master' || github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[screenshots]')
     runs-on: ubuntu-latest
     timeout-minutes: 60
     strategy:
@@ -203,11 +209,17 @@ jobs:
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
           disable-animations: false
           # A launcher still settling after the boot shows "isn't responding" over every app, so
-          # error dialogs are hidden and the launcher is given time before the pictures.
+          # error dialogs are hidden and the launcher is given time before the pictures. The system
+          # bar is started again because after some boots it forgets the screen's rounded corners
+          # and draws the clock against the left edge of every picture.
           script: |
             adb shell settings put global hide_error_dialogs 1
             adb shell settings put global anr_show_background 0
             sleep 20
+            adb root || true
+            sleep 3
+            adb shell "pkill -f com.android.systemui || killall com.android.systemui" || true
+            sleep 15
             adb shell input keyevent KEYCODE_HOME
             adb shell rm -rf /data/local/tmp/svtfs-screenshots
             ./gradlew :${{ matrix.module }}:connectedGithubDebugAndroidTest -Pscreenshots --stacktrace > build/emulator-screenshots/${{ matrix.name }}/connected.log 2>&1 || echo "::warning::The ${{ matrix.name }} screenshot tests reported a failure; see the pictures and the report."
@@ -232,7 +244,7 @@ jobs:
         if: always()
         shell: bash
         env:
-          FOLDER: emulator-${{ matrix.name }}
+          FOLDER: ${{ github.ref_name }}/emulator-${{ matrix.name }}
           SOURCE: build/emulator-screenshots/${{ matrix.name }}
           SHA: ${{ github.sha }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
@@ -246,7 +258,7 @@ jobs:
             rm -rf branch
             if git clone -q --depth 1 -b screenshots "$url" branch; then old=$(git -C branch rev-parse HEAD); else
               mkdir branch; git -C branch init -q -b screenshots; old=""; fi
-            rm -rf "branch/$FOLDER" branch/screenshots-* branch/README.md; mkdir -p "branch/$FOLDER"
+            rm -rf "branch/$FOLDER" branch/screenshots-* branch/README.md branch/emulator-phone branch/emulator-watch branch/jvm; mkdir -p "branch/$FOLDER"
             cp -r "$SOURCE"/. "branch/$FOLDER/"
             printf '%s\n' "Taken from $SHA by $RUN_URL" > "branch/$FOLDER/SOURCE.txt"
             cd branch
