@@ -1,7 +1,6 @@
-4.4.4 — Edição KitKat
+Svartifoss 5.0
 
-• Glance leva controles no estilo do bloco ao player; KitKat traz capa em tela cheia, azul Holo e painéis grafite.
-• Escolha o estilo dos botões e ajuste a área de play/pausa de 1% a 100%.
-• Defina por quanto tempo a notificação fica após pausar e se os controles fecham ao fim.
-• No Google Play, escolha o ícone KitKat e outras sete opções.
-• A próxima versão será o Svartifoss 5, uma grande atualização prevista para 2027.
+• Explore 20 novos layouts para o relógio e deixe seus temas favoritos sempre à mão.
+• Dê um efeito de vidro aos controles de reprodução e experimente novos formatos para os minibotões.
+• Acompanhe a música com a roseta do Acoustic ou o código de barras do Ticket em qualquer tema.
+• Ao instalar em um celular novo, siga o guia inicial ou restaure um backup.

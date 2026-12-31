@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="whats_new_item_layouts">빠른 재생 제어 레이아웃과 Android 4.4.4에서 영감을 받은 KitKat을 사용해 보세요.</string>
-    <string name="whats_new_item_touch">곡을 넘길 때 실수로 일시 정지하지 않도록 중앙 터치 영역을 줄여 보세요.</string>
-    <string name="whats_new_item_next_major">다음 버전은 Svartifoss 5이며, 2027년에 선보일 대규모 업데이트입니다.</string>
+    <string name="whats_new_item_layouts">Explore 20 new watch layouts and keep your favorite themes within reach.</string>
+    <string name="whats_new_item_controls">Give your playback controls a glass finish and try new shapes for the mini buttons.</string>
+    <string name="whats_new_item_seek">Follow the music with the Acoustic rosette or the Ticket barcode in any theme.</string>
 </resources>

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="whats_new_item_layouts">দ্রুত প্লেব্যাক নিয়ন্ত্রণ বা Android 4.4.4 থেকে অনুপ্রাণিত KitKat লেআউট ব্যবহার করে দেখুন।</string>
-    <string name="whats_new_item_touch">গান বদলানোর সময় ভুল করে বিরতি দেওয়া এড়াতে মাঝের স্পর্শের জায়গা ছোট করুন।</string>
-    <string name="whats_new_item_next_major">পরের সংস্করণ হবে Svartifoss 5—২০২৭ সালের জন্য পরিকল্পিত একটি বড় আপডেট।</string>
+    <string name="whats_new_item_layouts">Explore 20 new watch layouts and keep your favorite themes within reach.</string>
+    <string name="whats_new_item_controls">Give your playback controls a glass finish and try new shapes for the mini buttons.</string>
+    <string name="whats_new_item_seek">Follow the music with the Acoustic rosette or the Ticket barcode in any theme.</string>
 </resources>

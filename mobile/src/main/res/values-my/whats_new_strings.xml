@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="whats_new_item_layouts">လျင်မြန်သော ဖွင့်ခြင်းထိန်းချုပ်မှုများ သို့မဟုတ် Android 4.4.4 မှ စိတ်ကူးရထားသော KitKat အပြင်အဆင်ကို စမ်းကြည့်ပါ။</string>
-    <string name="whats_new_item_touch">သီချင်းပြောင်းချိန်တွင် မတော်တဆ ခေတ္တရပ်ခြင်းမှ ကာကွယ်ရန် အလယ်ထိတွေ့ဧရိယာကို လျှော့ပါ။</string>
-    <string name="whats_new_item_next_major">နောက်ထွက်မယ့်ဗားရှင်းက Svartifoss 5 ဖြစ်ပြီး 2027 မှာ အကြီးစားအပ်ဒိတ်အဖြစ် ထွက်လာဖို့ စီစဉ်ထားပါတယ်။</string>
+    <string name="whats_new_item_layouts">Explore 20 new watch layouts and keep your favorite themes within reach.</string>
+    <string name="whats_new_item_controls">Give your playback controls a glass finish and try new shapes for the mini buttons.</string>
+    <string name="whats_new_item_seek">Follow the music with the Acoustic rosette or the Ticket barcode in any theme.</string>
 </resources>

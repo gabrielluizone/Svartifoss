@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="whats_new_item_layouts">再生中の曲をすぐに操作できるレイアウトと、Android 4.4.4 をイメージした KitKat が加わりました。</string>
-    <string name="whats_new_item_touch">中央のタッチ領域を小さくすると、曲をスキップするときの誤った一時停止を防げます。</string>
-    <string name="whats_new_item_next_major">次のバージョンはSvartifoss 5です。2027年に予定している大型アップデートです。</string>
+    <string name="whats_new_item_layouts">Explore 20 new watch layouts and keep your favorite themes within reach.</string>
+    <string name="whats_new_item_controls">Give your playback controls a glass finish and try new shapes for the mini buttons.</string>
+    <string name="whats_new_item_seek">Follow the music with the Acoustic rosette or the Ticket barcode in any theme.</string>
 </resources>

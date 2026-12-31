@@ -1,7 +1,5 @@
-4.4.4 — KitKat Edition
+Svartifoss 5.0
 
-• Lists, panels and players now fit small round watches and large text.
-• Glance brings Tile-style controls to the player; KitKat adds full-screen art, Holo blue and graphite panels.
-• Choose button styles and resize the play/pause area from 1% to 100%.
-• Set how long the phone notification stays after pausing and whether controls close on timeout.
-• Next up: Svartifoss 5, a major update planned for 2027.
+• Explore 20 new watch layouts and keep your favorite themes within reach.
+• Give your playback controls a glass finish and try new shapes for the mini buttons.
+• Follow the music with the Acoustic rosette or the Ticket barcode in any theme.

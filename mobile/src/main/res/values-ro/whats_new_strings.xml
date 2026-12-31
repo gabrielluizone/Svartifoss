@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="whats_new_item_layouts">Încearcă comenzile rapide de redare sau aspectul KitKat inspirat de Android 4.4.4.</string>
-    <string name="whats_new_item_touch">Micșorează zona tactilă centrală pentru a evita pauzele accidentale când schimbi piesa.</string>
-    <string name="whats_new_item_next_major">Următoarea versiune va fi Svartifoss 5, o actualizare majoră planificată pentru 2027.</string>
+    <string name="whats_new_item_layouts">Explore 20 new watch layouts and keep your favorite themes within reach.</string>
+    <string name="whats_new_item_controls">Give your playback controls a glass finish and try new shapes for the mini buttons.</string>
+    <string name="whats_new_item_seek">Follow the music with the Acoustic rosette or the Ticket barcode in any theme.</string>
 </resources>

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="whats_new_item_layouts">तेज़ प्लेबैक कंट्रोल या Android 4.4.4 से प्रेरित KitKat लेआउट आज़माएँ।</string>
-    <string name="whats_new_item_touch">गाना बदलते समय गलती से प्लेबैक रुकने से बचाने के लिए बीच का टच क्षेत्र छोटा करें।</string>
-    <string name="whats_new_item_next_major">अगला वर्शन Svartifoss 5 होगा—2027 के लिए एक बड़ा अपडेट तैयार किया जा रहा है।</string>
+    <string name="whats_new_item_layouts">Explore 20 new watch layouts and keep your favorite themes within reach.</string>
+    <string name="whats_new_item_controls">Give your playback controls a glass finish and try new shapes for the mini buttons.</string>
+    <string name="whats_new_item_seek">Follow the music with the Acoustic rosette or the Ticket barcode in any theme.</string>
 </resources>
