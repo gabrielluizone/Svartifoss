@@ -6290,9 +6290,16 @@ class MainActivity : WearCompanionWatchActivity(),
         // Duration is enough to draw progress; session seek capability only gates interaction.
         binding.seekBar.seekable = true
         updateEdgeSeekTouchState()
+        isLiveStream = false
+        hasPlaybackPosition = true
+
+        // Under the quick panel the face is out of sight, and each tick still recomposed it and
+        // redrew its ring twice a second, in the middle of the panel's scroll. The panel's own
+        // readout above keeps moving; hideOverlay hands the face the position it missed.
+        if (isQuickActionsPanelShowing()) return@Observer
+
         binding.seekBar.progress = position.positionMs.toFloat() / position.durationMs
 
-        isLiveStream = false
         updateFaceState {
             it.copy(
                     progress = position.positionMs.toFloat() / position.durationMs,
@@ -6303,7 +6310,6 @@ class MainActivity : WearCompanionWatchActivity(),
             )
         }
 
-        hasPlaybackPosition = true
         updatePlaybackTimeVisibility()
         renderPlaybackTimeText()
         updateDeveloperOverlay()
@@ -7980,6 +7986,7 @@ class MainActivity : WearCompanionWatchActivity(),
     }
 
     private fun hideOverlay() {
+        val quickPanelWasShowing = isQuickActionsPanelShowing()
         // The drag may end with the overlay, so clear the cancel glyph unconditionally rather than
         // relying on the ring's own "armed = false" reaching us first.
         binding.seekCancelIcon.animate().cancel()
@@ -8049,6 +8056,10 @@ class MainActivity : WearCompanionWatchActivity(),
         updateLyricsFeed()
 
         handler.removeMessages(MESSAGE_HIDE_VOLUME)
+        // The face skipped the position ticks while the quick panel covered it.
+        if (quickPanelWasShowing) {
+            viewModel.playbackPosition.value?.let(playbackPositionObserver::onChanged)
+        }
     }
 
     /** Opened by double-tapping center_tap_zone - like/shuffle/repeat shortcuts plus a way into

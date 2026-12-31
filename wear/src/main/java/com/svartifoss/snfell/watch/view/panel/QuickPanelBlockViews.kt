@@ -207,14 +207,8 @@ class QuickPanelBlockViews(
         seekBar?.fraction = if (known) positionMs.toFloat() / durationMs else 0f
         // Nothing to say about a track whose length is not known (a live stream, or no track):
         // both times go and the bar takes the row.
-        seekTime?.apply {
-            text = if (known) formatTime(positionMs) else ""
-            visibility = if (known) View.VISIBLE else View.GONE
-        }
-        seekDuration?.apply {
-            text = if (known) formatTime(durationMs) else ""
-            visibility = if (known) View.VISIBLE else View.GONE
-        }
+        seekTime?.let { showReadoutTime(it, if (known) formatTime(positionMs) else "") }
+        seekDuration?.let { showReadoutTime(it, if (known) formatTime(durationMs) else "") }
         if (changed) styleSeekChips()
         refreshLyric()
     }
@@ -993,6 +987,30 @@ class QuickPanelBlockViews(
     }
 
     private fun formatTime(timeMs: Long): String = TrackTimeFormat.format(timeMs)
+
+    /**
+     * Puts a time in one of the seek readout's two boxes without asking the panel for a layout.
+     *
+     * The position arrives twice a second. A box that wraps its text asks the whole window for a
+     * layout pass on every assignment, even of the same text, and that pass ran in the middle of a
+     * scroll of the panel. The box is now as wide as the widest time with this many characters, so
+     * it only changes size when the time gains a digit, and an unchanged time is not assigned.
+     */
+    private fun showReadoutTime(view: TextView, time: String) {
+        val visibility = if (time.isEmpty()) View.GONE else View.VISIBLE
+        if (view.visibility != visibility) view.visibility = visibility
+        if (view.text.toString() == time) return
+        val widest = (0..9).maxByOrNull { view.paint.measureText(it.toString()) } ?: 0
+        val sample = time.map { if (it.isDigit()) '0' + widest else it }.joinToString("")
+        val width = kotlin.math.ceil(view.paint.measureText(sample)).toInt() +
+                view.paddingLeft + view.paddingRight
+        val params = view.layoutParams
+        if (params != null && params.width != width && time.isNotEmpty()) {
+            params.width = width
+            view.layoutParams = params
+        }
+        view.text = time
+    }
 
     private companion object {
         const val CHIP_CORNER_DP = 18f

@@ -11,6 +11,7 @@ import android.view.MotionEvent
 import android.view.View
 import android.view.ViewConfiguration
 import android.view.ViewGroup
+import android.view.animation.DecelerateInterpolator
 import android.widget.OverScroller
 import android.widget.ScrollView
 import com.svartifoss.snfell.R
@@ -44,7 +45,10 @@ class CircularQuickActionsScrollView @JvmOverloads constructor(
     private val density = resources.displayMetrics.density
     private val hitRect = Rect()
     private val touchSlop = ViewConfiguration.get(context).scaledTouchSlop
-    private val rotaryScroller = OverScroller(context)
+    // Decelerating rather than OverScroller's default ease-in-out: a crown sends a new event every
+    // few milliseconds and each one restarts the animation, so a curve that starts slowly kept the
+    // list braking and pulling away again, a stutter felt on every turn of the crown.
+    private val rotaryScroller = OverScroller(context, DecelerateInterpolator(ROTARY_DECELERATION))
     private var rotaryTargetY = 0
     private var gestureStartX = 0f
     private var gestureStartY = 0f
@@ -195,6 +199,7 @@ class CircularQuickActionsScrollView @JvmOverloads constructor(
 
     private companion object {
         const val ROTARY_SCROLL_DURATION_MS = 160
+        const val ROTARY_DECELERATION = 1.5f
     }
 }
 

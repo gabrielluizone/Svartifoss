@@ -110,6 +110,13 @@ class OutlineTextView : AppCompatTextView {
 
     private val backdropPaint = Paint(Paint.ANTI_ALIAS_FLAG)
 
+    // Made again only when what they depend on changes: both used to be new objects on every
+    // frame of a scrolling title, which is garbage the watch has to collect mid-animation.
+    private var strokeFilter: PorterDuffColorFilter? = null
+    private var strokeFilterColor = 0
+    private var maskShader: LinearGradient? = null
+    private val maskKey = FloatArray(4)
+
     private var smartSizingEnabled = false
     private var smartMaxSizePx = 0f
     private var smartMinSizePx = 0f
@@ -546,12 +553,23 @@ class OutlineTextView : AppCompatTextView {
         if (offset > 0f) drawMarqueeCopy(canvas, line, secondX, lineTop.toFloat(), right, left)
         if (strength > 0f) {
             val edge = fadePx / viewport
-            val outer = Color.argb(((1f - strength) * 255f).toInt(), 0, 0, 0)
-            marqueeMaskPaint.shader = LinearGradient(
+            val outerAlpha = ((1f - strength) * 255f).toInt()
+            val outer = Color.argb(outerAlpha, 0, 0, 0)
+            val shader = maskShader?.takeIf {
+                maskKey[0] == left && maskKey[1] == right && maskKey[2] == edge &&
+                        maskKey[3] == outerAlpha.toFloat()
+            } ?: LinearGradient(
                     left, 0f, right, 0f,
                     intArrayOf(outer, Color.BLACK, Color.BLACK, outer),
                     floatArrayOf(0f, edge, 1f - edge, 1f),
-                    Shader.TileMode.CLAMP)
+                    Shader.TileMode.CLAMP).also {
+                maskShader = it
+                maskKey[0] = left
+                maskKey[1] = right
+                maskKey[2] = edge
+                maskKey[3] = outerAlpha.toFloat()
+            }
+            marqueeMaskPaint.shader = shader
             canvas.drawRect(left, 0f, right, height.toFloat(), marqueeMaskPaint)
             marqueeMaskPaint.shader = null
         }
@@ -671,7 +689,12 @@ class OutlineTextView : AppCompatTextView {
         paint.strokeWidth = strokeWidth
         paint.strokeJoin = Paint.Join.ROUND
         val previousFilter = paint.colorFilter
-        paint.colorFilter = PorterDuffColorFilter(strokeOutlineColor, PorterDuff.Mode.SRC_IN)
+        val filter = strokeFilter?.takeIf { strokeFilterColor == strokeOutlineColor }
+                ?: PorterDuffColorFilter(strokeOutlineColor, PorterDuff.Mode.SRC_IN).also {
+                    strokeFilter = it
+                    strokeFilterColor = strokeOutlineColor
+                }
+        paint.colorFilter = filter
         draw()
 
         paint.colorFilter = previousFilter
