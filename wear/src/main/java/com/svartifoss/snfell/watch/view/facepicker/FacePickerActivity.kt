@@ -2,6 +2,7 @@ package com.svartifoss.snfell.watch.view.facepicker
 
 import android.content.Context
 import android.content.Intent
+import android.content.SharedPreferences
 import android.os.Bundle
 import android.view.View
 import androidx.activity.ComponentActivity
@@ -13,10 +14,13 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.lifecycleScope
 import androidx.preference.PreferenceManager
-import com.svartifoss.snfell.common.AppearanceContext
+import com.svartifoss.snfell.common.FavoriteThemes
+import com.svartifoss.snfell.common.FavoriteThemesOrder
 import com.svartifoss.snfell.common.MiscPreferences
 import com.svartifoss.snfell.common.WatchFacePicks
 import com.svartifoss.snfell.common.ThemeAppearance
+import com.svartifoss.snfell.common.ThemeKey
+import com.svartifoss.snfell.common.ThemeSections
 import com.svartifoss.snfell.watch.communication.PhoneConnection
 import com.svartifoss.snfell.watch.config.PreferencesBus
 import com.svartifoss.snfell.watch.communication.UiOpenServiceConnection
@@ -28,6 +32,7 @@ import com.svartifoss.snfell.watch.theme.watchUiFontFamily
 import com.svartifoss.snfell.watch.util.WatchLanguage
 import com.svartifoss.snfell.watch.util.giveWayInAmbient
 import dagger.hilt.android.AndroidEntryPoint
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
 import timber.log.Timber
 import javax.inject.Inject
@@ -90,36 +95,27 @@ class FacePickerActivity : ComponentActivity() {
 
         // Read once on open, like QueueActivity's style: this activity is recreated each time the
         // picker opens (noHistory), so there is nothing to keep in sync while it is up.
-        val appearance = ThemeAppearance.resolve(prefs)
-        val initialFace = if (appearance is AppearanceContext.Custom) {
-            WatchFaceOption.CUSTOM_PREFIX + appearance.themeId
-        } else {
-            appearance.baseFace
-        }
-        val customThemesJson = prefs.getString(MiscPreferences.WEAR_AVAILABLE_CUSTOM_THEMES.key, "[]") ?: "[]"
+        val initialFace = ThemeKey.of(ThemeAppearance.resolve(prefs))
+        val initialFavorites = storedFavorites(prefs)
+        val sections = readSections(prefs, initialFace, initialFavorites)
         val phoneConnected = phoneConnection.isPhoneConnected()
 
         setContent {
             // remember, or every recomposition would reset the highlight back to the stored face
             // and the row the user just tapped would visibly snap back before the screen closes.
             var selected by remember { mutableStateOf(initialFace) }
+            // Only the star follows this. The rows stay where they are until the picker opens again,
+            // because a row that jumped to the top while it was being held would take the list, or
+            // the finger's next target, with it.
+            var favorites by remember { mutableStateOf(initialFavorites) }
             val theme = rememberWindowTheme(
                     prefs, phoneConnection.albumArt, phoneConnection.backdropArt)
 
             CompositionLocalProvider(
                     LocalWatchUiFontFamily provides watchUiFontFamily(prefs)) {
-                // Ordered per section, never across them: a saved theme sitting between two
-                // built-in faces on the strength of a timestamp is exactly what the two sections
-                // exist to prevent. See FaceRecency.
-                val builtInOptions = WatchFaceCatalog.builtInOptions(initialFace)
-                val customOptions = WatchFaceCatalog.customOptions(customThemesJson)
                 FacePickerScreen(
-                        builtIn = FaceRecency.ordered(
-                                builtInOptions,
-                                FaceRecency.timestamps(prefs, builtInOptions.map { it.key })),
-                        custom = FaceRecency.ordered(
-                                customOptions,
-                                FaceRecency.timestamps(prefs, customOptions.map { it.key })),
+                        sections = sections,
+                        favorites = favorites,
                         selectedFace = selected,
                         theme = theme,
                         phoneConnected = phoneConnected,
@@ -128,8 +124,67 @@ class FacePickerActivity : ComponentActivity() {
                             applyFace(prefs, option)
                             safeFinish()
                         },
+                        onFavorite = { option ->
+                            val add = option.key !in favorites
+                            fun store(favorite: Boolean) {
+                                favorites = FavoriteThemes.with(favorites, option.key, favorite)
+                                prefs.edit().putString(
+                                        MiscPreferences.WEAR_FAVORITE_THEMES.key,
+                                        FavoriteThemes.encode(favorites)).apply()
+                            }
+                            store(add)
+                            sendFavorite(option.key, add, undo = { store(!add) })
+                        },
                         onDismiss = { safeFinish() }
                 )
+            }
+        }
+    }
+
+    private fun storedFavorites(prefs: SharedPreferences): List<String> = FavoriteThemes.parse(
+            prefs.getString(MiscPreferences.WEAR_FAVORITE_THEMES.key, null))
+
+    /**
+     * The picker's three parts: favorites, the user's own and downloaded themes, and the built-in
+     * ones.
+     *
+     * The favorites keep the order they were given on the phone, or go by last used when that is
+     * what was chosen there. The other two always go by last used, each part on its own and never
+     * across them: a saved theme sitting between two built-in faces on the strength of a timestamp
+     * is exactly what the parts exist to prevent. See [FaceRecency].
+     */
+    private fun readSections(
+            prefs: SharedPreferences,
+            activeFace: String,
+            favorites: List<String>
+    ): ThemeSections<WatchFaceOption> {
+        val custom = WatchFaceCatalog.customOptions(
+                prefs.getString(MiscPreferences.WEAR_AVAILABLE_CUSTOM_THEMES.key, null) ?: "[]")
+        val builtIn = WatchFaceCatalog.builtInOptions(activeFace, favorites)
+        val lastUsed = FaceRecency.timestamps(prefs, (custom + builtIn).map { it.key })
+        val order = FavoriteThemesOrder.fromPreference(
+                prefs.getString(MiscPreferences.WEAR_FAVORITE_THEMES_ORDER.key, null))
+        return ThemeSections.of(
+                favorites = FavoriteThemes.ordered(favorites, order, lastUsed),
+                custom = FaceRecency.ordered(custom, lastUsed),
+                builtIn = FaceRecency.ordered(builtIn, lastUsed),
+                keyOf = WatchFaceOption::key)
+    }
+
+    /**
+     * Tells the phone about a favorite added or taken out here, which is what makes it last: the
+     * phone owns the setting and sends its own list back on the next sync. So when it could not be
+     * told, [undo] takes the star back rather than showing one that would vanish later.
+     */
+    private fun sendFavorite(key: String, favorite: Boolean, undo: () -> Unit) {
+        lifecycleScope.launch {
+            try {
+                phoneConnection.setFavoriteTheme(key, favorite)
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                Timber.w(e, "Could not tell the phone about the favorite")
+                undo()
             }
         }
     }
@@ -155,7 +210,7 @@ class FacePickerActivity : ComponentActivity() {
      * [WatchFacePicks]'s whole subject - see there for why picking a theme while another one was on
      * left the watch wearing the previous theme's colours.
      */
-    private fun applyFace(prefs: android.content.SharedPreferences, option: WatchFaceOption) {
+    private fun applyFace(prefs: SharedPreferences, option: WatchFaceOption) {
         // Recorded against the option's own key, so a saved theme and the built-in face it is based
         // on are remembered separately - they are different picks and appear in different sections.
         FaceRecency.recordUse(prefs, option.key)

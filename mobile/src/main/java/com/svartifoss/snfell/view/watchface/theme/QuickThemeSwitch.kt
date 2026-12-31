@@ -5,6 +5,7 @@ import android.content.SharedPreferences
 import com.svartifoss.snfell.R
 import com.svartifoss.snfell.common.AppearanceContext
 import com.svartifoss.snfell.common.ThemeAppearance
+import com.svartifoss.snfell.common.ThemeKey
 
 /** One row of the quick theme window: a heading, or a theme that can be picked. */
 sealed class QuickThemeRow {
@@ -60,26 +61,25 @@ internal fun buildQuickThemeRows(
 }
 
 /** The key the active appearance is listed under - see [QuickThemeRow.Choice.key]. */
-internal fun activeQuickThemeKey(appearance: AppearanceContext): String = when (appearance) {
-    is AppearanceContext.Custom -> QuickThemeSwitch.CUSTOM_PREFIX + appearance.themeId
-    is AppearanceContext.BuiltIn -> appearance.baseFace
-}
+internal fun activeQuickThemeKey(appearance: AppearanceContext): String = ThemeKey.of(appearance)
 
 /**
  * The built-in layouts a theme list offers, in registry order.
  *
  * Retired faces stay out, as on the Watch themes screen, unless the developer switch reveals them -
- * except the one in use, which a list that hid it would leave looking like nothing is applied. One
- * function for every list that offers themes (this window, the Watch tab's Home strip), so they
- * cannot disagree about which layouts exist.
+ * except the one in use, which a list that hid it would leave looking like nothing is applied, and
+ * the favorites, which somebody asked to have at hand. One function for every list that offers
+ * themes (this window, the Watch tab's Home strip), so they cannot disagree about which layouts
+ * exist.
  */
 internal fun listedBuiltInFaces(
         allowedFaces: Collection<String>,
         archivedFaces: Set<String>,
         showArchived: Boolean,
-        activeFace: String
+        activeFace: String,
+        favorites: Collection<String> = emptyList()
 ): List<String> = allowedFaces.filter { face ->
-    showArchived || face !in archivedFaces || face == activeFace
+    showArchived || face !in archivedFaces || face == activeFace || face in favorites
 }
 
 /**
@@ -89,7 +89,7 @@ internal fun listedBuiltInFaces(
  * the watch by `WatchPreferenceSyncCoordinator` like any other.
  */
 object QuickThemeSwitch {
-    const val CUSTOM_PREFIX = "custom:"
+    const val CUSTOM_PREFIX = ThemeKey.CUSTOM_PREFIX
 
     /** The developer switch that un-hides retired faces, the key the Watch themes screen reads. */
     const val SHOW_ARCHIVED_PREF = "dev_show_archived"

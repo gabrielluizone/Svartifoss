@@ -300,6 +300,16 @@ interface CommPaths {
          * it straight back, which is also what keeps the phone's own picker and preview honest.
          */
         const val MESSAGE_SET_SCREEN_FACE = "/Messages/SetScreenFace"
+
+        /**
+         * Watch -> phone: the user made a theme a favorite, or took it out, by holding its row in
+         * the on-watch picker. Payload is [FavoriteThemes.encodeChange].
+         *
+         * Sent for the reason [MESSAGE_SET_SCREEN_FACE] is: the phone owns the setting. It says
+         * which state is wanted rather than "toggle", so a message delivered twice changes nothing.
+         * A phone too old to know it ignores it, and the watch keeps the favorites it has.
+         */
+        const val MESSAGE_SET_FAVORITE_THEME = "/Messages/SetFavoriteTheme"
         // Phone -> watch. Must live under /IdleMessages so IdleMessageListener's manifest
         // path filter matches it even when the watch UI is not running.
         const val MESSAGE_OPEN_VOICE_SEARCH = "/IdleMessages/OpenVoiceSearch"

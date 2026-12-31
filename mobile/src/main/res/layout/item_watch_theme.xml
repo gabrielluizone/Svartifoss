@@ -92,13 +92,24 @@
 
         <ImageView
             android:id="@+id/theme_selected"
-            android:layout_width="40dp"
-            android:layout_height="40dp"
+            android:layout_width="28dp"
+            android:layout_height="28dp"
             android:contentDescription="@string/watch_theme_applied"
-            android:padding="8dp"
+            android:padding="2dp"
             android:src="@drawable/ic_check_circle"
             android:tint="@color/svtfs_accent"
             android:visibility="gone"
+            tools:ignore="UseAppTint" />
+
+        <ImageButton
+            android:id="@+id/theme_favorite"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:background="?selectableItemBackgroundBorderless"
+            android:contentDescription="@string/watch_theme_favorite_add"
+            android:padding="12dp"
+            android:src="@drawable/ic_star_border"
+            android:tint="@color/svtfs_text_secondary"
             tools:ignore="UseAppTint" />
 
         <ImageButton

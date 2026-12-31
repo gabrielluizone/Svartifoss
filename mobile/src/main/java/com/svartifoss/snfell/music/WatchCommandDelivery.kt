@@ -15,6 +15,7 @@ import com.svartifoss.snfell.common.CommPaths
 import com.svartifoss.snfell.common.buttonconfig.ButtonInfo
 import com.svartifoss.snfell.proto.WatchActions
 import com.svartifoss.snfell.view.settings.CatalogFontSender
+import com.svartifoss.snfell.view.watchface.theme.ThemeFavorites
 import timber.log.Timber
 
 /** Process-owned so listener races and service recreation share the same delivery history. */
@@ -36,6 +37,11 @@ internal object WatchCommandDelivery {
         }
         if (event.path == CommPaths.MESSAGE_REQUEST_CATALOG_FONTS) {
             CatalogFontSender.receive(context.applicationContext, event)
+            return
+        }
+        // A setting, which any process of the app can store and send back.
+        if (event.path == CommPaths.MESSAGE_SET_FAVORITE_THEME) {
+            ThemeFavorites.receive(context.applicationContext, event.data)
             return
         }
         val command = WatchCommand(event.sourceNodeId, event.requestId, event.path,

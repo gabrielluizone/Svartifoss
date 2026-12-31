@@ -66,8 +66,9 @@ object DefaultConfigExport {
      *   document it wrote would have turned them on for everyone.
      * - What names something only the author's phone has: picked pictures, the imported font, the
      *   apps they block from starting the watch app, the app they open each service's links in,
-     *   what previous and next do in each app, the colours they reached for recently, and the
-     *   theme they have applied. The theme library itself is emptied by [redact].
+     *   what previous and next do in each app, the colours they reached for recently, their
+     *   favorite themes and the theme they have applied. The theme library itself is emptied by
+     *   [redact].
      * - [MiscPreferences.WEAR_CENTER_LONG_PRESS_QUEUE] is retired; nothing reads it.
      */
     val EXCLUDED_PREFERENCE_KEYS: Set<String> = setOf(
@@ -86,6 +87,8 @@ object DefaultConfigExport {
             ColorHistory.PREFERENCE_KEY,
             MiscPreferences.WEAR_ACTIVE_CUSTOM_THEME_ID.key,
             MiscPreferences.WEAR_AVAILABLE_CUSTOM_THEMES.key,
+            MiscPreferences.WEAR_FAVORITE_THEMES.key,
+            MiscPreferences.WEAR_FAVORITE_THEMES_ORDER.key,
             MiscPreferences.WEAR_CUSTOM_THEME_SCHEMA.key,
             MiscPreferences.WEAR_CUSTOM_THEME_COMPLETE.key,
             MiscPreferences.WEAR_CUSTOM_THEME_REVISION.key,

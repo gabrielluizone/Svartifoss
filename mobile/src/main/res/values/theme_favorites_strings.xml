@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Favorite watch themes: the star on a theme, and the Favorites section of Watch themes. The
+     section's own name is quick_block_favorites, which every language already has. -->
+<resources>
+    <string name="watch_theme_favorite_add">Add to Favorites</string>
+    <string name="watch_theme_favorite_remove">Remove from Favorites</string>
+    <string name="watch_theme_favorite_added">Added to Favorites</string>
+    <string name="watch_theme_favorite_removed">Removed from Favorites</string>
+    <string name="watch_theme_favorites_order">Order your favorites by</string>
+    <string name="watch_theme_favorites_order_manual">My order</string>
+    <string name="watch_theme_favorites_order_last_used">Last used</string>
+    <string name="watch_theme_favorites_hint_one">Favorites come first on your watch.</string>
+    <string name="watch_theme_favorites_hint_manual">First on your watch, in this order. Touch and hold a theme to move it.</string>
+    <string name="watch_theme_favorites_hint_last_used">First on your watch, starting with the one you used last.</string>
+</resources>

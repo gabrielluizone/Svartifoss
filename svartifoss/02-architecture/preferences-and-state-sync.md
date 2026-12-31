@@ -62,6 +62,14 @@ The wrist picker writes a built-in base face locally for instant feedback and po
 
 Selecting a built-in face clears active-custom metadata. Otherwise the appearance resolver would continue returning the custom context and make the visible choice appear ineffective.
 
+## Favorite themes
+
+`wear_favorite_themes` holds the favorites' keys (a face key or `custom:<id>`, separated by commas) in the user's own order, and `wear_favorite_themes_order` says whether lists show that order (`manual`) or put the theme used last first (`last_used`). Both are phone-owned, synced and backed up beside the theme library. Read and change them only through `FavoriteThemes` in `common`.
+
+A key whose theme is gone is skipped when a list is drawn, because the library and the favorites can be read between two snapshots. Deleting a theme removes its key.
+
+When a theme was last used is never sent. The phone records it in `ThemeRecency` and the watch in `FaceRecency`, each from the applied theme changing on its own side, so a pick made on either device counts on both.
+
 ## Adding a setting
 
 A new watch-facing behavior usually needs:

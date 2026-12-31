@@ -99,6 +99,8 @@ class DefaultConfigExportTest {
         assertFalse(DefaultConfigExport.shipsPreference("wear_font@custom_active"))
         listOf(MiscPreferences.WEAR_ACTIVE_CUSTOM_THEME_ID,
                 MiscPreferences.WEAR_AVAILABLE_CUSTOM_THEMES,
+                MiscPreferences.WEAR_FAVORITE_THEMES,
+                MiscPreferences.WEAR_FAVORITE_THEMES_ORDER,
                 MiscPreferences.WEAR_CUSTOM_THEME_SCHEMA,
                 MiscPreferences.WEAR_CUSTOM_THEME_COMPLETE,
                 MiscPreferences.WEAR_CUSTOM_THEME_REVISION).forEach {

@@ -22,7 +22,7 @@ import kotlin.math.roundToInt
 
 /**
  * The theme strip's tiles: each theme as its picture and its name, the applied one ringed and
- * checked, and the community gallery last.
+ * checked, the favorites with a star, and the community gallery last.
  *
  * Pictures come from [thumbnailer], which draws them one at a time; a tile whose picture is not
  * drawn yet shows an empty watch of the same size, so nothing moves when it arrives. The adapter
@@ -33,7 +33,9 @@ internal class WatchLooksAdapter(
         private val thumbnailer: WatchLookThumbnailer,
         /** The look to draw for [WatchLook.key]; null for the community tile. */
         private val profileFor: (WatchLook) -> WatchThemeProfile?,
-        private val onPick: (WatchLookTile) -> Unit
+        private val onPick: (WatchLookTile) -> Unit,
+        /** Touch and hold: makes the theme a favorite, or no longer one. */
+        private val onFavorite: (WatchLookTile) -> Unit
 ) : RecyclerView.Adapter<WatchLooksAdapter.TileHolder>(),
         WatchLookThumbnailer.Listener {
 
@@ -105,6 +107,7 @@ internal class WatchLooksAdapter(
         private val icon: ImageView = view.findViewById(R.id.watch_look_icon)
         private val ring: View = view.findViewById(R.id.watch_look_ring)
         private val check: ImageView = view.findViewById(R.id.watch_look_check)
+        private val star: ImageView = view.findViewById(R.id.watch_look_favorite)
         private val label: TextView = view.findViewById(R.id.watch_look_label)
         private val context = view.context
 
@@ -115,6 +118,16 @@ internal class WatchLooksAdapter(
                 val position = bindingAdapterPosition
                 if (position != RecyclerView.NO_POSITION) onPick(tiles[position])
             }
+            if (tile.look is WatchLook.Community) {
+                itemView.setOnLongClickListener(null)
+                itemView.isLongClickable = false
+            } else {
+                itemView.setOnLongClickListener {
+                    val position = bindingAdapterPosition
+                    if (position != RecyclerView.NO_POSITION) onFavorite(tiles[position])
+                    position != RecyclerView.NO_POSITION
+                }
+            }
             ViewCompat.setAccessibilityDelegate(itemView, object : AccessibilityDelegateCompat() {
                 override fun onInitializeAccessibilityNodeInfo(
                         host: View,
@@ -123,6 +136,13 @@ internal class WatchLooksAdapter(
                     super.onInitializeAccessibilityNodeInfo(host, info)
                     info.className = Button::class.java.name
                     info.isSelected = tile.applied
+                    if (tile.look !is WatchLook.Community) {
+                        info.addAction(AccessibilityNodeInfoCompat.AccessibilityActionCompat(
+                                AccessibilityNodeInfoCompat.ACTION_LONG_CLICK,
+                                context.getString(
+                                        if (tile.favorite) R.string.watch_theme_favorite_remove
+                                        else R.string.watch_theme_favorite_add)))
+                    }
                 }
             })
             bindThumbnail(tile)
@@ -158,6 +178,14 @@ internal class WatchLooksAdapter(
                 }
                 check.imageTintList = ColorStateList.valueOf(accent)
                 check.background = GradientDrawable().apply {
+                    shape = GradientDrawable.OVAL
+                    setColor(background)
+                }
+            }
+            star.visibility = if (tile.favorite) View.VISIBLE else View.GONE
+            if (tile.favorite) {
+                star.imageTintList = ColorStateList.valueOf(accent)
+                star.background = GradientDrawable().apply {
                     shape = GradientDrawable.OVAL
                     setColor(background)
                 }
@@ -199,11 +227,13 @@ internal class WatchLooksAdapter(
                         WatchThemeRepository.displayNameForFace(context, look.profile.baseFace))
                 WatchLook.Community -> return context.getString(R.string.online_themes_title)
             }
-            return context.getString(
+            val description = context.getString(
                     if (tile.applied) R.string.watch_theme_row_description_applied
                     else R.string.watch_theme_row_description,
                     titleOf(look),
                     subtitle)
+            return if (!tile.favorite) description else
+                context.getString(R.string.quick_block_favorites) + ". " + description
         }
 
         private fun dp(value: Float): Int =

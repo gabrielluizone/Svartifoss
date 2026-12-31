@@ -105,6 +105,16 @@ object ThemeAppearance {
      */
     val QUEUE_ART_FACES: Set<String> = setOf("carousel", "ribbon")
 
+    /** The settings [resolve] reads, so a change to any other cannot be a change of theme. */
+    val SELECTION_KEYS: Set<String> by lazy {
+        setOf(
+                MiscPreferences.WEAR_SCREEN_FACE.key,
+                MiscPreferences.WEAR_ACTIVE_CUSTOM_THEME_ID.key,
+                MiscPreferences.WEAR_CUSTOM_THEME_COMPLETE.key,
+                MiscPreferences.WEAR_CUSTOM_THEME_SCHEMA.key,
+                MiscPreferences.WEAR_CUSTOM_THEME_REVISION.key)
+    }
+
     fun normalizeBaseFace(face: String?): String =
             face?.takeIf { it in ALLOWED_BASE_FACES } ?: DEFAULT_FACE
 

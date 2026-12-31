@@ -17,6 +17,7 @@ import com.svartifoss.snfell.common.DeviceLocalAppearance
 import com.svartifoss.snfell.common.FaceScopedPreferences
 import com.svartifoss.snfell.common.MiscPreferences
 import com.svartifoss.snfell.common.ThemeAppearance
+import com.svartifoss.snfell.common.ThemeKey
 import com.svartifoss.snfell.common.scene.SceneFaces
 import org.json.JSONArray
 import org.json.JSONException
@@ -643,9 +644,16 @@ class WatchThemeRepository(context: Context) {
         val state = loadState()
         val updated = state.profiles.filterNot { it.id == profileId }
         if (updated.size == state.profiles.size) return false
-        return saveState(state.copy(
+        val deleted = saveState(state.copy(
                 profiles = updated,
                 activeProfileId = state.activeProfileId.takeUnless { it == profileId }))
+        if (deleted) {
+            ThemeFavorites.forget(
+                    appContext,
+                    PreferenceManager.getDefaultSharedPreferences(appContext),
+                    ThemeKey.custom(profileId))
+        }
+        return deleted
     }
 
     /** Captures edits made by the normal Watch preference screen while a custom scope is active. */

@@ -7,9 +7,12 @@ import com.svartifoss.snfell.common.CommPaths
 import com.svartifoss.snfell.BuildConfig
 import com.svartifoss.snfell.common.LauncherIconController
 import com.svartifoss.snfell.common.MiscPreferences
+import com.svartifoss.snfell.common.ThemeAppearance
+import com.svartifoss.snfell.common.ThemeKey
 import com.svartifoss.snfell.common.WatchPreferenceMessage
 import com.svartifoss.snfell.common.WatchPreferenceSyncProtocol
 import com.svartifoss.snfell.watch.config.PreferencesBus
+import com.svartifoss.snfell.watch.view.facepicker.FaceRecency
 import timber.log.Timber
 
 /** Process-wide serialization for the two independent WearableListenerService callback threads. */
@@ -41,6 +44,7 @@ internal object WatchPreferenceReceiver {
         val receiver = reconciler ?: PreferenceSnapshotReconciler(readState(context, prefs)).also {
             reconciler = it
         }
+        val wornBefore = ThemeKey.of(ThemeAppearance.resolve(prefs))
         val safeSnapshot = snapshot.copy(values = snapshot.values.filterKeys(::isPreferenceKey))
         val result = receiver.receive(safeSnapshot, prefs.all) { change ->
             val editor = prefs.edit()
@@ -54,7 +58,13 @@ internal object WatchPreferenceReceiver {
                     .commit()
         }
         when (result) {
-            PreferenceSnapshotReconciler.Result.CHANGED -> PreferencesBus.postValue(prefs)
+            PreferenceSnapshotReconciler.Result.CHANGED -> {
+                // A theme put on from the phone was used as much as one picked here, so the picker's
+                // "last used" order has to hear of it too.
+                val worn = ThemeKey.of(ThemeAppearance.resolve(prefs))
+                if (worn != wornBefore) FaceRecency.recordUse(prefs, worn)
+                PreferencesBus.postValue(prefs)
+            }
             PreferenceSnapshotReconciler.Result.FAILED -> {
                 Timber.w("Could not commit received preference snapshot")
                 return

@@ -20,6 +20,7 @@ import com.google.android.gms.wearable.Wearable
 import com.svartifoss.snfell.R
 import com.svartifoss.snfell.common.BitmapBorderTrim
 import com.svartifoss.snfell.common.CommPaths
+import com.svartifoss.snfell.common.FavoriteThemes
 import com.svartifoss.snfell.common.MediaActionIcons
 import com.svartifoss.snfell.common.SleepTimerPolicy
 import com.svartifoss.snfell.common.TransportRefusal
@@ -1628,6 +1629,20 @@ class PhoneConnection @Inject constructor(@ApplicationContext private val contex
     suspend fun setScreenFace(face: String) {
         withContext(NonCancellable) {
             sendToPhone(CommPaths.MESSAGE_SET_SCREEN_FACE, face.toByteArray(Charsets.UTF_8))
+        }
+    }
+
+    /**
+     * Tells the phone that [themeKey] is now a favorite, or no longer one.
+     *
+     * Uncancellable like [setScreenFace], because holding a row and then swiping the picker away is
+     * one motion for whoever does it.
+     */
+    suspend fun setFavoriteTheme(themeKey: String, favorite: Boolean) {
+        withContext(NonCancellable) {
+            sendToPhone(
+                    CommPaths.MESSAGE_SET_FAVORITE_THEME,
+                    FavoriteThemes.encodeChange(themeKey, favorite))
         }
     }
 

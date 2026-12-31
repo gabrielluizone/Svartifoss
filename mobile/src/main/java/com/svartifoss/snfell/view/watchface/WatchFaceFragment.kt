@@ -80,6 +80,8 @@ import com.svartifoss.snfell.view.watchface.home.WatchLooksAdapter
 import com.svartifoss.snfell.view.watchface.home.WatchTabNavigation
 import com.svartifoss.snfell.view.watchface.home.WatchTabPlace
 import com.svartifoss.snfell.view.watchface.theme.QuickThemeSwitch
+import com.svartifoss.snfell.view.watchface.theme.ThemeFavorites
+import com.svartifoss.snfell.view.watchface.theme.ThemeRecency
 import com.svartifoss.snfell.view.watchface.theme.WatchThemeProfile
 import com.svartifoss.snfell.view.watchface.theme.WatchThemeRepository
 import com.svartifoss.snfell.view.watchface.theme.WatchThemesActivity
@@ -315,6 +317,8 @@ class WatchFaceFragment : Fragment() {
     private var looksList: RecyclerView? = null
     private var looksListState: Parcelable? = null
     private var looksScrolledToApplied = false
+    /** When each theme was last worn, as it stood when the strip came into view. */
+    private var themesLastUsed: Map<String, Long> = emptyMap()
     private var thumbnailArtwork: Bitmap? = null
     private val activeThumbnailRefresh = Runnable { redrawActiveThumbnail() }
 
@@ -384,7 +388,8 @@ class WatchFaceFragment : Fragment() {
     private val trimThumbnails = Runnable { thumbnailer?.trim() }
 
     private val prefListener = SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
-        if (key == QuickThemeSwitch.SHOW_ARCHIVED_PREF) {
+        if (key == QuickThemeSwitch.SHOW_ARCHIVED_PREF || key == MiscPreferences.WEAR_FAVORITE_THEMES.key ||
+                key == MiscPreferences.WEAR_FAVORITE_THEMES_ORDER.key) {
             refreshLooks()
             return@OnSharedPreferenceChangeListener
         }
@@ -679,7 +684,8 @@ class WatchFaceFragment : Fragment() {
         looksAdapter = WatchLooksAdapter(
                 thumbnailer = pictures,
                 profileFor = ::profileForLook,
-                onPick = ::onLookPicked)
+                onPick = ::onLookPicked,
+                onFavorite = ::toggleFavoriteLook)
         looksScrolledToApplied = false
         refreshLooks()
     }
@@ -729,7 +735,8 @@ class WatchFaceFragment : Fragment() {
                 allowedFaces = ThemeAppearance.ALLOWED_BASE_FACES,
                 archivedFaces = ArchivedFaces.KEYS,
                 showArchived = prefs.getBoolean(QuickThemeSwitch.SHOW_ARCHIVED_PREF, false),
-                active = ThemeAppearance.resolve(prefs)))
+                active = ThemeAppearance.resolve(prefs),
+                favorites = ThemeFavorites(prefs).ordered(themesLastUsed)))
     }
 
     /**
@@ -772,6 +779,20 @@ class WatchFaceFragment : Fragment() {
         val key = activeQuickThemeKey(ThemeAppearance.resolve(defaultPrefs))
         thumbnailer?.invalidate(key)
         looksAdapter?.redraw(key)
+    }
+
+    /** The strip follows the change by itself: [prefListener] hears it, Undo's included. */
+    private fun toggleFavoriteLook(tile: WatchLookTile) {
+        val context = context ?: return
+        val look = tile.look
+        val name = when (look) {
+            is WatchLook.BuiltIn -> WatchThemeRepository.displayNameForFace(context, look.face)
+            is WatchLook.Saved -> look.profile.name
+            WatchLook.Community -> return
+        }
+        ThemeFavorites(defaultPrefs).toggle(
+                context, look.key, favorite = !tile.favorite, name = name,
+                picture = thumbnailer?.picture(look.key))
     }
 
     private fun onLookPicked(tile: WatchLookTile) {
@@ -1378,6 +1399,9 @@ class WatchFaceFragment : Fragment() {
         registerMediaCallback()
         preview?.refresh()
         refreshCaptionName()
+        // Read as the strip comes into view and kept while it is there: a favorite that jumped to
+        // the front the moment it was tapped would move the strip under the finger.
+        context?.let { themesLastUsed = ThemeRecency.timestamps(it) }
         refreshLooks()
         tintNavigation()
         loadMiniButtons()

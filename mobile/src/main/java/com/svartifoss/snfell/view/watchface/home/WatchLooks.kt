@@ -1,6 +1,7 @@
 package com.svartifoss.snfell.view.watchface.home
 
 import com.svartifoss.snfell.common.AppearanceContext
+import com.svartifoss.snfell.common.ThemeSections
 import com.svartifoss.snfell.view.watchface.theme.QuickThemeSwitch
 import com.svartifoss.snfell.view.watchface.theme.WatchThemeProfile
 import com.svartifoss.snfell.view.watchface.theme.activeQuickThemeKey
@@ -36,15 +37,18 @@ internal sealed interface WatchLook {
     }
 }
 
-internal data class WatchLookTile(val look: WatchLook, val applied: Boolean)
+internal data class WatchLookTile(
+        val look: WatchLook,
+        val applied: Boolean,
+        val favorite: Boolean = false
+)
 
 /**
- * Lays out the theme strip: the user's own themes first, then the built-in ones in registry order,
- * then one tile that opens the community gallery.
+ * Lays out the theme strip: the favorites first, then the user's own themes, then the built-in ones
+ * in registry order, then one tile that opens the community gallery.
  *
- * The order the quick theme window and the Watch themes screen use, for the reason the window
- * gives: someone with saved themes is almost always switching between those. Which built-in
- * layouts appear is [listedBuiltInFaces], shared with that window.
+ * The order the Watch themes screen and the watch's own picker use ([ThemeSections]), so a theme is
+ * looked for in the same place everywhere. Which built-in layouts appear is [listedBuiltInFaces].
  */
 internal object WatchLooks {
 
@@ -53,19 +57,27 @@ internal object WatchLooks {
             allowedFaces: Collection<String>,
             archivedFaces: Set<String>,
             showArchived: Boolean,
-            active: AppearanceContext
+            active: AppearanceContext,
+            /** The favorites' keys, in the order to show them. */
+            favorites: List<String> = emptyList()
     ): List<WatchLookTile> {
-        val looks = buildList<WatchLook> {
-            profiles.forEach { add(WatchLook.Saved(it)) }
-            listedBuiltInFaces(allowedFaces, archivedFaces, showArchived, active.baseFace)
-                    .forEach { add(WatchLook.BuiltIn(it)) }
-        }
+        val sections = ThemeSections.of<WatchLook>(
+                favorites = favorites,
+                custom = profiles.map { WatchLook.Saved(it) },
+                builtIn = listedBuiltInFaces(
+                        allowedFaces, archivedFaces, showArchived, active.baseFace, favorites)
+                        .map { WatchLook.BuiltIn(it) },
+                keyOf = WatchLook::key)
+        val looks = sections.favorites + sections.custom + sections.builtIn
         val activeKey = activeQuickThemeKey(active)
         // Exactly one tile is marked. A saved theme can be active with no entry in the library
         // only through a broken restore; the watch is then drawing its layout, so that layout's
         // tile is the honest stand-in, and listedBuiltInFaces always keeps the active layout.
         val appliedKey = activeKey.takeIf { key -> looks.any { it.key == key } } ?: active.baseFace
-        return looks.map { WatchLookTile(it, applied = it.key == appliedKey) } +
-                WatchLookTile(WatchLook.Community, applied = false)
+        return looks.mapIndexed { index, look ->
+            WatchLookTile(look,
+                    applied = look.key == appliedKey,
+                    favorite = index < sections.favorites.size)
+        } + WatchLookTile(WatchLook.Community, applied = false)
     }
 }
