@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -330,7 +331,7 @@ fun WindowSurface(
     }
     Box(modifier.fillMaxSize().then(glass)) {
         WindowGround(theme)
-        content()
+        CompositionLocalProvider(LocalGround provides theme.ground) { content() }
     }
 }
 

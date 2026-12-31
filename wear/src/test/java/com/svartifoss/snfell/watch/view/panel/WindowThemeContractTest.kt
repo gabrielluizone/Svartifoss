@@ -38,7 +38,7 @@ class WindowThemeContractTest {
 
         /** The screens that may put a scrolling page on the glass, dressed by one of the three. */
         val DRESSED = Regex(
-                """\bWindowSurface\(|\bWindowGround\(|\bPanelBackdropLayer\(|\bPanelScaffold\(""")
+                """\bWindowSurface\(|\bWindowGround\(|\bPanelBackdropLayer\(|\bMeasuredBackdrop\(|\bPanelScaffold\(""")
         val PAGE = Regex("""\bSwipeToDismissBox\(""")
     }
 

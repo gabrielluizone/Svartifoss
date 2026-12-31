@@ -26,6 +26,7 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
@@ -77,11 +78,13 @@ import androidx.wear.compose.material3.Icon
 import androidx.wear.compose.material3.Text
 import com.svartifoss.snfell.R
 import com.svartifoss.snfell.common.R as commonR
+import com.svartifoss.snfell.common.WindowColors
 import com.svartifoss.snfell.proto.ShortcutPlayMode
 import com.svartifoss.snfell.watch.theme.LocalWatchUiFontFamily
 import com.svartifoss.snfell.watch.view.compose.CurvedClock
 import com.svartifoss.snfell.watch.view.compose.CurvedScrollIndicator
 import com.svartifoss.snfell.watch.view.compose.LoadingBars
+import com.svartifoss.snfell.watch.view.panel.LocalGround
 import com.svartifoss.snfell.watch.view.panel.WindowGround
 import com.svartifoss.snfell.watch.view.panel.WindowTheme
 import kotlinx.coroutines.Dispatchers
@@ -296,12 +299,16 @@ fun ShortcutDetailContent(
         // Over the title's top edge only while the page sits at rest at the top: the first pixel
         // of scroll starts carrying the title towards the clock, and the two must not overlap.
         val clockVisible by remember { derivedStateOf { !listState.canScrollBackward } }
-        CurvedClock(visible = clockVisible, fontWeight = FontWeight.Bold)
+        // A cover's backdrop is always dark at the rim, whatever the theme's ground is.
+        CompositionLocalProvider(
+                LocalGround provides if (detail.cover == null) theme.ground else WindowColors.BLACK_GROUND) {
+            CurvedClock(visible = clockVisible, fontWeight = FontWeight.Bold)
 
-        // A scrolling page says so, the way the queue and the menu do (Wear OS quality guideline
-        // WO-V8). This was the one scrolling screen without it, and the one Google's review
-        // scrolled when it rejected 4.4.2 for a missing scroll bar.
-        CurvedScrollIndicator(listState)
+            // A scrolling page says so, the way the queue and the menu do (Wear OS quality
+            // guideline WO-V8). This was the one scrolling screen without it, and the one Google's
+            // review scrolled when it rejected 4.4.2 for a missing scroll bar.
+            CurvedScrollIndicator(listState)
+        }
     }
 }
 

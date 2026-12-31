@@ -67,6 +67,7 @@ import com.svartifoss.snfell.watch.view.panel.PanelControl
 import com.svartifoss.snfell.watch.view.panel.PanelReadout
 import com.svartifoss.snfell.watch.view.panel.PanelReadoutText
 import com.svartifoss.snfell.watch.view.panel.PanelScaffold
+import com.svartifoss.snfell.watch.view.panel.onGround
 import com.svartifoss.snfell.watch.view.panel.skinButton
 import com.svartifoss.snfell.watch.view.panel.skinRow
 import java.util.Locale
@@ -234,7 +235,7 @@ fun ProgressScreen(
                 Icon(
                         painter = painterResource(commonR.drawable.action_close),
                         contentDescription = stringResource(R.string.progress_screen_cancel_seek),
-                        tint = Color(PanelReadout.liftedAccent(appearance.triad.tertiary)),
+                        tint = onGround(Color(PanelReadout.liftedAccent(appearance.triad.tertiary))),
                         modifier = Modifier.size(CANCEL_GLYPH_SIZE))
             }
         }

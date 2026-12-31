@@ -32,6 +32,7 @@ import com.svartifoss.snfell.watch.view.panel.PanelReadout
 import com.svartifoss.snfell.watch.view.panel.PanelReadoutText
 import com.svartifoss.snfell.watch.view.panel.PanelScaffold
 import kotlin.math.abs
+import kotlin.math.min
 import kotlin.math.roundToInt
 
 /**
@@ -88,12 +89,14 @@ fun VolumeScreen(
             louder = VolumePanelPlaces.louderButton(layout.token, centered, width, height)
             quieter = VolumePanelPlaces.quieterButton(layout.token, centered, width, height)
         }
-        // A plate with a button at each side has the room between them.
+        // A plate has the room between its buttons, or the inside of the halo.
         val plateRoom = with(LocalDensity.current) {
-            if (abs(louder.y - readout.y) < MeterShape.VOLUME_STEP_DP) {
-                (louder.x * 2f - MeterShape.VOLUME_STEP_DP).dp.roundToPx()
-            } else {
-                0
+            when {
+                abs(louder.y - readout.y) < MeterShape.VOLUME_STEP_DP ->
+                    (louder.x * 2f - MeterShape.VOLUME_STEP_DP).dp.roundToPx()
+                layout == VolumeLayout.HALO ->
+                    (VolumePanelPlaces.haloRadius(min(width, height)) * 2f - 30f).dp.roundToPx()
+                else -> 0
             }
         }
 

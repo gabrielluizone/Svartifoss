@@ -85,9 +85,11 @@ fun PanelScaffold(
                 // A layer that paints again only when the ground changes: these screens recompose
                 // on every step of the volume and every half second of the track, and each of those
                 // used to start the blur over.
-                PanelBackdropLayer(
-                        ScreenBackdrop(appearance.backdrop, appearance.triad, backdrop, albumArt))
-                content()
+                val scope = this
+                MeasuredBackdrop(
+                        ScreenBackdrop(appearance.backdrop, appearance.triad, backdrop, albumArt)) {
+                    scope.content()
+                }
             }
         }
     }
@@ -115,6 +117,7 @@ fun PanelReadoutText(
          *  in it this way (see [PanelReadout.applyAudioBlock]). */
         afterStyle: (TextView) -> Unit = {}
 ) {
+    val ground = LocalGround.current
     AndroidView(
             modifier = modifier,
             factory = {
@@ -130,6 +133,7 @@ fun PanelReadoutText(
                 PanelReadout.apply(
                         view, style, content, accentColor, secondaryColor, themeAccentColor,
                         screenFace, view.resources.displayMetrics.density, typeface)
+                PanelReadout.applyGround(view, ground)
                 afterStyle(view)
             })
 }
@@ -181,6 +185,7 @@ internal fun BoxScope.PanelControl(
         onClick: () -> Unit
 ) {
     val presses = remember { MutableInteractionSource() }
+    val tint = if (skin == null) onGround(Color(ink)) else Color(skin.buttonInk(colors))
     Box(
             modifier = Modifier
                     .align(Alignment.Center)
@@ -203,7 +208,7 @@ internal fun BoxScope.PanelControl(
             Icon(
                     painter = painterResource(icon),
                     contentDescription = description,
-                    tint = Color(skin?.buttonInk(colors) ?: ink),
+                    tint = tint,
                     modifier = Modifier.size(if (skin == null) glyph else size * .55f))
         }
     }

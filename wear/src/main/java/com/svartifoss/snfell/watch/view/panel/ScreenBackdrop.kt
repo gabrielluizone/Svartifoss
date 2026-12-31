@@ -4,12 +4,17 @@ import android.content.SharedPreferences
 import android.graphics.Bitmap
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.ReadOnlyComposable
+import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.core.view.doOnLayout
 import com.matejdro.wearutils.preferences.definition.PreferenceDefinition
@@ -19,7 +24,9 @@ import com.svartifoss.snfell.common.FaceScopedPreferences
 import com.svartifoss.snfell.common.MiscPreferences
 import com.svartifoss.snfell.common.OverlayBackdrop
 import com.svartifoss.snfell.common.OverlayBackdropResolver
+import com.svartifoss.snfell.common.WindowColors
 import com.svartifoss.snfell.common.color.BackdropBand
+import com.svartifoss.snfell.common.color.Legibility
 
 /**
  * The configured ground for a full screen that is not a panel: the queue, the lyrics screen and,
@@ -41,6 +48,33 @@ data class ScreenBackdrop(
         val backdrop: PanelBackdrop,
         val albumArt: Bitmap?
 )
+
+/**
+ * How light the ground under a screen came out, for what it writes straight on it. Whoever paints a
+ * ground measures it and provides it; black until then.
+ */
+val LocalGround = compositionLocalOf { WindowColors.BLACK_GROUND }
+
+/** White, or black where the theme painted the ground light. */
+@Composable
+@ReadOnlyComposable
+internal fun groundInk(): Color = Color(Legibility.inkOver(LocalGround.current))
+
+/** [color] as text on the ground, moved in tone only as far as it has to be read there. */
+@Composable
+@ReadOnlyComposable
+internal fun onGround(color: Color): Color =
+        Color(Legibility.over(color.toArgb(), LocalGround.current, Legibility.TEXT))
+
+/** [screen] painted under [content], which finds in [LocalGround] how light it came out. */
+@Composable
+fun MeasuredBackdrop(screen: ScreenBackdrop?, content: @Composable () -> Unit) {
+    var ground by remember { mutableStateOf(WindowColors.BLACK_GROUND) }
+    if (screen != null) PanelBackdropLayer(screen, onGround = { ground = it })
+    CompositionLocalProvider(
+            LocalGround provides if (screen == null) WindowColors.BLACK_GROUND else ground,
+            content = content)
+}
 
 /**
  * The player backdrop plus the *Shared panel appearance* background, as one full-screen layer.
