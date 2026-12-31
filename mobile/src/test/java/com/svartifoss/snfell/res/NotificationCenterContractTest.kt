@@ -108,9 +108,12 @@ class NotificationCenterContractTest {
         assertTrue(declaration!!.value.contains("android:exported=\"false\""))
     }
 
+    /** Texts of notifications_strings.xml that are only in English for now, to be translated together. */
+    private val pendingTranslation = emptySet<String>()
+
     @Test
     fun everyLocaleCarriesEveryText() {
-        val base = strings(File(res, "values/notifications_strings.xml"))
+        val base = strings(File(res, "values/notifications_strings.xml")) - pendingTranslation
         val folders = res.listFiles { f ->
             f.isDirectory && f.name.startsWith("values-") && File(f, "strings.xml").exists()
         }!!.sortedBy { it.name }
@@ -119,7 +122,7 @@ class NotificationCenterContractTest {
             val file = File(folder, "notifications_strings.xml")
             assertTrue("${folder.name} has no notifications_strings.xml", file.exists())
             val translated = strings(file)
-            assertEquals("${folder.name} must define exactly the base texts", base.keys, translated.keys)
+            assertEquals("${folder.name} must define exactly the base texts", base.keys, translated.keys - pendingTranslation)
             translated.forEach { (key, text) -> assertTrue("${folder.name}/$key is empty", text.isNotBlank()) }
         }
     }
