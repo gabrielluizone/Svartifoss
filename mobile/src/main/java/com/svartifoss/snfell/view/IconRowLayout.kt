@@ -21,6 +21,13 @@ class IconRowLayout @JvmOverloads constructor(
         attrs: AttributeSet? = null
 ) : RelativeLayout(context, attrs) {
 
+    init {
+        // The icon may be moved up into the row's top padding (a title with a description is
+        // taller than the icon only by a little), so neither the padding nor the row clips it.
+        clipToPadding = false
+        clipChildren = false
+    }
+
     override fun onLayout(changed: Boolean, left: Int, top: Int, right: Int, bottom: Int) {
         super.onLayout(changed, left, top, right, bottom)
         val icon = findViewById<View>(android.R.id.icon) ?: return

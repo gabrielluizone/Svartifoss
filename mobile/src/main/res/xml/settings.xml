@@ -743,7 +743,7 @@
 
         <Preference
             android:key="licenses"
-            android:icon="@drawable/ic_open_in_new"
+            android:icon="@drawable/ic_licenses"
             android:title="@string/licenses"
             android:layout="@layout/pref_item" />
 

@@ -8,7 +8,12 @@ import android.content.Intent
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.graphics.Color
+import android.graphics.LinearGradient
+import android.graphics.Shader
 import android.graphics.drawable.ColorDrawable
+import android.graphics.drawable.PaintDrawable
+import android.graphics.drawable.ShapeDrawable
+import android.graphics.drawable.shapes.RectShape
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
@@ -49,7 +54,7 @@ import kotlin.math.roundToInt
  * The first screen of a new install, before the quick start: a photo from edge to edge, the logo
  * above and the ways in below, as the opening screens of banking apps do. Get started goes on to the
  * quick start ([QuickStartActivity]); Restore a backup is for somebody who had Svartifoss before;
- * Skip goes straight to the app, which then opens the setup check by itself when
+ * the arrow at the top (Skip, to a screen reader) goes straight to the app, which then opens the setup check by itself when
  * notification access is missing.
  *
  * [QuickStartPrompt] opens it once, in place of the quick start; the help screen still opens the
@@ -58,8 +63,8 @@ import kotlin.math.roundToInt
  * the system's animations are off. It is always dark, whatever the app's theme, because it stands on a photo.
  *
  * The buttons carry no colour of the app: they sit side by side ([WelcomeButtonRow]), each on the
- * same pane of frosted glass over the photo ([WelcomeGlass]). Skip is at the top, where the quick
- * start keeps its own.
+ * same pane of frosted glass over the photo ([WelcomeGlass]), with no edge. The logo is in the
+ * middle at the top, and the skip arrow at its end, where the quick start keeps its own Skip.
  */
 class WelcomeActivity : SvtfsActivity(), SystemBars.Handled {
 
@@ -123,7 +128,8 @@ class WelcomeActivity : SvtfsActivity(), SystemBars.Handled {
             restoreLauncher.launch(arrayOf("application/json", "*/*"))
         }
         findViewById<View>(R.id.welcome_scroll).setOnScrollChangeListener { _, _, _, _, _ -> refreshGlass() }
-        findViewById<MaterialButton>(R.id.welcome_skip).setOnClickListener { finish() }
+        findViewById<View>(R.id.welcome_skip).setOnClickListener { finish() }
+        findViewById<View>(R.id.welcome_scrim).background = scrim()
 
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) { runSlideshow() }
@@ -318,10 +324,20 @@ class WelcomeActivity : SvtfsActivity(), SystemBars.Handled {
     private fun glass(id: Int, density: Float): View =
             findViewById<View>(id).also { frame ->
                 frame.background = WelcomeGlass(frame, root, { listOfNotNull(glassLayers[back], glassLayers[front]) },
-                        cornerRadius = 16 * density, veil = GLASS_VEIL, edge = GLASS_EDGE, edgeWidth = density)
+                        cornerRadius = GLASS_CORNER_DP * density, shade = GLASS_SHADE, veil = GLASS_VEIL)
             }
 
     private fun refreshGlass() = glasses.forEach(View::invalidate)
+
+    private fun scrim(): PaintDrawable = PaintDrawable().apply {
+        shape = RectShape()
+        shaderFactory = object : ShapeDrawable.ShaderFactory() {
+            override fun resize(width: Int, height: Int): Shader {
+                val colors = IntArray(SCRIM_ALPHAS.size) { (SCRIM_ALPHAS[it] * 255).roundToInt() shl 24 or SCRIM_RGB }
+                return LinearGradient(0f, 0f, 0f, height.toFloat(), colors, SCRIM_STOPS, Shader.TileMode.CLAMP)
+            }
+        }
+    }
 
     private fun openQuickStart() {
         startActivity(Intent(this, QuickStartActivity::class.java))
@@ -364,9 +380,21 @@ class WelcomeActivity : SvtfsActivity(), SystemBars.Handled {
 
         private const val FIRST_FADE_MS = 900L
 
-        /** The white veil and edge of both panes of glass. */
-        private const val GLASS_VEIL = 0x24FFFFFF
-        private const val GLASS_EDGE = 0x4DFFFFFF
+        /** Both panes of glass: a pill, shaded about as much as the photo around them (see
+         *  [SCRIM_STOPS]) with a light white veil. Measured on the six photos, white labels keep a
+         *  contrast above 10:1 on them, because every photo is dark where the buttons are. */
+        private const val GLASS_CORNER_DP = 26
+        private const val GLASS_SHADE = 0x3305070A
+        private const val GLASS_VEIL = 0x1FFFFFFF
+
+        /** The shade over the photo, from the top of the screen (0) to the bottom (1), as the
+         *  opacity of near black: none over the top third, deepest behind the headline and the
+         *  line under it, and light again by the buttons, so the photo reaches the bottom of the
+         *  screen. White text measured at least 4.9:1 on all but the brightest 0.1% of the six
+         *  photos wherever the words can fall, and the text's own soft shadow covers those. */
+        private val SCRIM_STOPS = floatArrayOf(0f, 0.34f, 0.56f, 0.80f, 1f)
+        private const val SCRIM_RGB = 0x05070A
+        private val SCRIM_ALPHAS = floatArrayOf(0f, 0f, 0.55f, 0.52f, 0.24f)
         private const val REVEAL_DELAY_MS = 250L
         private const val REVEAL_STAGGER_MS = 120L
         private const val REVEAL_MS = 650L
