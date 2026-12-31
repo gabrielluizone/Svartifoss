@@ -3209,4 +3209,5 @@
     <string name="queue_window_played">Prehrané · %1$d</string>
     <string name="queue_window_search_hint">Hľadať v poradí</string>
     <string name="queue_window_no_matches">Žiadne zodpovedajúce skladby</string>
+    <string name="please_wait">Počkajte, prosím</string>
 </resources>

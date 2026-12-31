@@ -3224,4 +3224,5 @@ Chaque fois que Vibration Center fait vibrer la montre, Svartifoss affiche une f
     <string name="queue_window_played">Écoutés · %1$d</string>
     <string name="queue_window_search_hint">Rechercher dans la file</string>
     <string name="queue_window_no_matches">Aucun titre ne correspond</string>
+    <string name="please_wait">Veuillez patienter</string>
 </resources>
