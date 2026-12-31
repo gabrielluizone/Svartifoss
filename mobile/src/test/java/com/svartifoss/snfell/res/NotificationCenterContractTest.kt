@@ -70,6 +70,14 @@ class NotificationCenterContractTest {
         assertFalse(repoFile("libs.toml").readText().contains("firebase-inappmessaging-display"))
     }
 
+    /** In-App Messaging starts with the process and throws on a key that does not look like one. */
+    @Test
+    fun aBuildWithThePlaceholderSettingsStillOpens() {
+        val key = Regex("\"current_key\":\\s*\"([^\"]*)\"")
+                .find(repoFile(".github/ci/google-services.placeholder.json").readText())!!.groupValues[1]
+        assertTrue("$key would crash every CI build of the app on opening", Regex("A[\\w-]{38}").matches(key))
+    }
+
     /** They hold what the developer wrote and what was read, which belong on this phone. */
     @Test
     fun theHistoryStaysOnThePhone() {
