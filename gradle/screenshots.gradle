@@ -1,0 +1,79 @@
+// Screenshot tests: pictures of the real screens drawn on the JVM by Robolectric and Roborazzi, so a
+// change can be looked at with no phone, watch or emulator. Applied by `mobile` and `wear`.
+//
+// Off unless Gradle is given `-Pscreenshots`. The ordinary unit tests then run exactly as before:
+// none of these libraries is on their classpath, `includeAndroidResources` stays off, and the
+// sources under `src/screenshotTest/` are not compiled. To take the pictures:
+//
+//     ./gradlew :wear:testGithubDebugUnitTest :mobile:testGithubDebugUnitTest -Pscreenshots
+//
+// They land in `build/screenshots/<module>/` at the root of the repository. The `Screenshots`
+// workflow (.github/workflows/screenshots.yml) runs the same command on every push to master.
+//
+// The same switch adds instrumented tests (`src/screenshotAndroidTest/`) that open the real apps
+// on an emulator and save screenshots to the device; that workflow runs them on a phone and on a
+// small round Wear OS emulator with `connectedGithubDebugAndroidTest -Pscreenshots`.
+//
+// Nothing here compares pictures with older ones, so the tests only fail when a screen can no
+// longer be drawn at all. The pictures are for a person to look at.
+
+if (!project.hasProperty('screenshots')) {
+    return
+}
+
+def catalog = project.extensions.getByType(VersionCatalogsExtension).named('libs')
+def lib = { String alias -> catalog.findLibrary(alias).get() }
+def outputDir = rootProject.layout.buildDirectory.dir("screenshots/${project.name}").get().asFile
+
+android {
+    sourceSets {
+        test {
+            java.srcDir 'src/screenshotTest/java'
+        }
+        androidTest {
+            java.srcDir 'src/screenshotAndroidTest/java'
+        }
+    }
+    defaultConfig {
+        testInstrumentationRunner 'androidx.test.runner.AndroidJUnitRunner'
+    }
+    testOptions {
+        unitTests {
+            includeAndroidResources = true
+        }
+    }
+}
+
+dependencies {
+    testImplementation lib('robolectric')
+    testImplementation lib('roborazzi')
+    testImplementation lib('roborazzi-compose')
+    testImplementation lib('androidx-test-core')
+    testImplementation lib('androidx-test-ext-junit')
+    testImplementation platform(lib('androidx-compose-bom'))
+    testImplementation lib('androidx-compose-ui-test-junit4')
+    androidTestImplementation lib('androidx-test-runner')
+    androidTestImplementation lib('androidx-test-core')
+    androidTestImplementation lib('androidx-test-ext-junit')
+    // The compose test rule starts a ComponentActivity, which has to be in the merged manifest.
+    // Only in this mode, so no build anybody installs ever carries it.
+    debugImplementation platform(lib('androidx-compose-bom'))
+    debugImplementation lib('androidx-compose-ui-test-manifest')
+}
+
+tasks.withType(Test).configureEach {
+    // Instrumented tests are not `Test` tasks, so this only touches the JVM ones.
+    filter {
+        includeTestsMatching '*ScreenshotTest'
+    }
+    systemProperty 'roborazzi.test.record', 'true'
+    systemProperty 'screenshots.dir', outputDir.absolutePath
+    systemProperty 'robolectric.graphicsMode', 'NATIVE'
+    systemProperty 'robolectric.pixelCopyRenderMode', 'hardware'
+    // The repository files the tests read (the community catalogue, for one) are inputs too.
+    inputs.dir("${rootProject.projectDir}/docs/themes").withPropertyName('screenshotCatalogue').optional()
+    outputs.dir(outputDir).withPropertyName('screenshots')
+    // Every run is a fresh set of pictures: a cached task would hand back none.
+    outputs.upToDateWhen { false }
+    maxHeapSize = '3g'
+}
