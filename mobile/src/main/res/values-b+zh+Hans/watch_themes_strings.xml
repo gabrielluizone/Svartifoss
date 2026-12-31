@@ -115,6 +115,12 @@
     <string name="online_theme_filter_all">全部</string>
     <string name="online_theme_filter_layout_dialog">按布局筛选</string>
     <string name="online_theme_filter_layout_selected">布局：%1$s</string>
+    <string name="online_theme_view_dialog">主题显示方式</string>
+    <string name="online_theme_view_selected">视图：%1$s</string>
+    <string name="online_theme_view_grid">网格</string>
+    <string name="online_theme_view_list">列表</string>
+    <string name="online_theme_view_showcase">大图展示</string>
+    <string name="online_theme_view_mosaic">马赛克</string>
     <string name="online_theme_filter_liked">已喜欢</string>
     <string name="online_theme_filter_liked_selected">正在显示喜欢的主题</string>
     <string name="online_theme_filter_liked_loading">正在加载喜欢记录…</string>

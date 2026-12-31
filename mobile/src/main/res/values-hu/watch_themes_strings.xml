@@ -118,6 +118,12 @@
     <string name="online_theme_filter_all">Összes</string>
     <string name="online_theme_filter_layout_dialog">Szűrés elrendezés szerint</string>
     <string name="online_theme_filter_layout_selected">Elrendezés: %1$s</string>
+    <string name="online_theme_view_dialog">Témák megjelenítése</string>
+    <string name="online_theme_view_selected">Nézet: %1$s</string>
+    <string name="online_theme_view_grid">Rács</string>
+    <string name="online_theme_view_list">Lista</string>
+    <string name="online_theme_view_showcase">Kirakat</string>
+    <string name="online_theme_view_mosaic">Mozaik</string>
     <string name="online_theme_filter_liked">Kedveltek</string>
     <string name="online_theme_filter_liked_selected">Kedvelt témák megjelenítése</string>
     <string name="online_theme_filter_liked_loading">Kedvelések betöltése…</string>

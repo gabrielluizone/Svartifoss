@@ -117,6 +117,12 @@
     <string name="online_theme_filter_all">Toate</string>
     <string name="online_theme_filter_layout_dialog">Filtrează după aspect</string>
     <string name="online_theme_filter_layout_selected">Aspect: %1$s</string>
+    <string name="online_theme_view_dialog">Afișează temele ca</string>
+    <string name="online_theme_view_selected">Vizualizare: %1$s</string>
+    <string name="online_theme_view_grid">Grilă</string>
+    <string name="online_theme_view_list">Listă</string>
+    <string name="online_theme_view_showcase">Vitrină</string>
+    <string name="online_theme_view_mosaic">Mozaic</string>
     <string name="online_theme_filter_liked">Apreciate</string>
     <string name="online_theme_filter_liked_selected">Se afișează temele apreciate</string>
     <string name="online_theme_filter_liked_loading">Se încarcă aprecierile…</string>

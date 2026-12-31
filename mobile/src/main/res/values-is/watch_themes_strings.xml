@@ -115,6 +115,12 @@
     <string name="online_theme_filter_all">Allt</string>
     <string name="online_theme_filter_layout_dialog">Sía eftir útliti</string>
     <string name="online_theme_filter_layout_selected">Útlit: %1$s</string>
+    <string name="online_theme_view_dialog">Sýna þemu sem</string>
+    <string name="online_theme_view_selected">Sýn: %1$s</string>
+    <string name="online_theme_view_grid">Reitir</string>
+    <string name="online_theme_view_list">Listi</string>
+    <string name="online_theme_view_showcase">Sýningargluggi</string>
+    <string name="online_theme_view_mosaic">Mósaík</string>
     <string name="online_theme_filter_liked">Líkað við</string>
     <string name="online_theme_filter_liked_selected">Sýni þemu sem þú hefur líkað við</string>
     <string name="online_theme_filter_liked_loading">Hleð inn líkum…</string>

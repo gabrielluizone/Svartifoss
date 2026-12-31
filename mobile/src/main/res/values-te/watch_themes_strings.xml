@@ -8,6 +8,12 @@
     <string name="online_theme_filter_all">అన్నీ</string>
     <string name="online_theme_filter_layout_dialog">లేఅవుట్ ప్రకారం ఫిల్టర్ చేయి</string>
     <string name="online_theme_filter_layout_selected">లేఅవుట్: %1$s</string>
+    <string name="online_theme_view_dialog">థీమ్‌లను ఇలా చూపించు</string>
+    <string name="online_theme_view_selected">వీక్షణ: %1$s</string>
+    <string name="online_theme_view_grid">గ్రిడ్</string>
+    <string name="online_theme_view_list">జాబితా</string>
+    <string name="online_theme_view_showcase">షోకేస్</string>
+    <string name="online_theme_view_mosaic">మొజాయిక్</string>
     <string name="online_theme_filter_liked">లైక్ చేసినవి</string>
     <string name="online_theme_filter_liked_selected">లైక్ చేసిన థీమ్‌లను చూపిస్తోంది</string>
     <string name="online_theme_filter_liked_loading">లైక్‌లను లోడ్ చేస్తోంది…</string>

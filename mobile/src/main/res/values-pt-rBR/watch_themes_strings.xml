@@ -55,6 +55,12 @@
     <string name="online_theme_filter_all">Todos</string>
     <string name="online_theme_filter_layout_dialog">Filtrar por layout</string>
     <string name="online_theme_filter_layout_selected">Layout: %1$s</string>
+    <string name="online_theme_view_dialog">Mostrar temas como</string>
+    <string name="online_theme_view_selected">Visualização: %1$s</string>
+    <string name="online_theme_view_grid">Grade</string>
+    <string name="online_theme_view_list">Lista</string>
+    <string name="online_theme_view_showcase">Vitrine</string>
+    <string name="online_theme_view_mosaic">Mosaico</string>
     <string name="online_theme_filter_liked">Curtidos</string>
     <string name="online_theme_filter_liked_selected">Exibindo temas curtidos</string>
     <string name="online_theme_filter_liked_loading">Carregando curtidas…</string>

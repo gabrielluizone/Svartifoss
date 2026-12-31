@@ -8,6 +8,12 @@
     <string name="online_theme_filter_all">सर्व</string>
     <string name="online_theme_filter_layout_dialog">लेआउटनुसार फिल्टर करा</string>
     <string name="online_theme_filter_layout_selected">लेआउट: %1$s</string>
+    <string name="online_theme_view_dialog">थीम अशा दाखवा</string>
+    <string name="online_theme_view_selected">दृश्य: %1$s</string>
+    <string name="online_theme_view_grid">ग्रिड</string>
+    <string name="online_theme_view_list">यादी</string>
+    <string name="online_theme_view_showcase">शोकेस</string>
+    <string name="online_theme_view_mosaic">मोझॅक</string>
     <string name="online_theme_filter_liked">आवडलेल्या</string>
     <string name="online_theme_filter_liked_selected">आवडलेल्या थीम दाखवत आहे</string>
     <string name="online_theme_filter_liked_loading">आवडी लोड करत आहे…</string>

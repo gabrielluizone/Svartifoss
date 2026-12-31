@@ -115,6 +115,12 @@
     <string name="online_theme_filter_all">Todos</string>
     <string name="online_theme_filter_layout_dialog">Filtrar por esquema</string>
     <string name="online_theme_filter_layout_selected">Esquema: %1$s</string>
+    <string name="online_theme_view_dialog">Mostrar temas como</string>
+    <string name="online_theme_view_selected">Vista: %1$s</string>
+    <string name="online_theme_view_grid">Grelha</string>
+    <string name="online_theme_view_list">Lista</string>
+    <string name="online_theme_view_showcase">Montra</string>
+    <string name="online_theme_view_mosaic">Mosaico</string>
     <string name="online_theme_filter_liked">Gostados</string>
     <string name="online_theme_filter_liked_selected">A mostrar temas de que gosta</string>
     <string name="online_theme_filter_liked_loading">A carregar Gostos…</string>

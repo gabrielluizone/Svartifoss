@@ -118,6 +118,12 @@
     <string name="online_theme_filter_all">ทั้งหมด</string>
     <string name="online_theme_filter_layout_dialog">กรองตามเค้าโครง</string>
     <string name="online_theme_filter_layout_selected">เค้าโครง: %1$s</string>
+    <string name="online_theme_view_dialog">แสดงธีมเป็น</string>
+    <string name="online_theme_view_selected">มุมมอง: %1$s</string>
+    <string name="online_theme_view_grid">ตาราง</string>
+    <string name="online_theme_view_list">รายการ</string>
+    <string name="online_theme_view_showcase">แสดงขนาดใหญ่</string>
+    <string name="online_theme_view_mosaic">โมเสก</string>
     <string name="online_theme_filter_liked">ถูกใจแล้ว</string>
     <string name="online_theme_filter_liked_selected">กำลังแสดงธีมที่ถูกใจ</string>
     <string name="online_theme_filter_liked_loading">กำลังโหลดการถูกใจ…</string>

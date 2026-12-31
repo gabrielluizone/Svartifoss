@@ -115,6 +115,12 @@
     <string name="online_theme_filter_all">Alle</string>
     <string name="online_theme_filter_layout_dialog">Filteren op lay-out</string>
     <string name="online_theme_filter_layout_selected">Lay-out: %1$s</string>
+    <string name="online_theme_view_dialog">Thema\'s tonen als</string>
+    <string name="online_theme_view_selected">Weergave: %1$s</string>
+    <string name="online_theme_view_grid">Raster</string>
+    <string name="online_theme_view_list">Lijst</string>
+    <string name="online_theme_view_showcase">Etalage</string>
+    <string name="online_theme_view_mosaic">Mozaïek</string>
     <string name="online_theme_filter_liked">Leuk gevonden</string>
     <string name="online_theme_filter_liked_selected">Leuk gevonden thema’s tonen</string>
     <string name="online_theme_filter_liked_loading">Vind-ik-leuks laden…</string>

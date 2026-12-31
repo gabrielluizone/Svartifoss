@@ -118,6 +118,12 @@
     <string name="online_theme_filter_all">Всички</string>
     <string name="online_theme_filter_layout_dialog">Филтриране по оформление</string>
     <string name="online_theme_filter_layout_selected">Оформление: %1$s</string>
+    <string name="online_theme_view_dialog">Показване на темите като</string>
+    <string name="online_theme_view_selected">Изглед: %1$s</string>
+    <string name="online_theme_view_grid">Мрежа</string>
+    <string name="online_theme_view_list">Списък</string>
+    <string name="online_theme_view_showcase">Витрина</string>
+    <string name="online_theme_view_mosaic">Мозайка</string>
     <string name="online_theme_filter_liked">Харесани</string>
     <string name="online_theme_filter_liked_selected">Показване на харесаните теми</string>
     <string name="online_theme_filter_liked_loading">Зареждане на харесванията…</string>

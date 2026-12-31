@@ -117,6 +117,12 @@
     <string name="online_theme_filter_all">Όλα</string>
     <string name="online_theme_filter_layout_dialog">Φιλτράρισμα κατά διάταξη</string>
     <string name="online_theme_filter_layout_selected">Διάταξη: %1$s</string>
+    <string name="online_theme_view_dialog">Εμφάνιση θεμάτων ως</string>
+    <string name="online_theme_view_selected">Προβολή: %1$s</string>
+    <string name="online_theme_view_grid">Πλέγμα</string>
+    <string name="online_theme_view_list">Λίστα</string>
+    <string name="online_theme_view_showcase">Βιτρίνα</string>
+    <string name="online_theme_view_mosaic">Μωσαϊκό</string>
     <string name="online_theme_filter_liked">Μου αρέσουν</string>
     <string name="online_theme_filter_liked_selected">Εμφάνιση θεμάτων που σας αρέσουν</string>
     <string name="online_theme_filter_liked_loading">Φόρτωση προτιμήσεων…</string>

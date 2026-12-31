@@ -118,6 +118,12 @@
     <string name="online_theme_filter_all">Alla</string>
     <string name="online_theme_filter_layout_dialog">Filtrera efter layout</string>
     <string name="online_theme_filter_layout_selected">Layout: %1$s</string>
+    <string name="online_theme_view_dialog">Visa teman som</string>
+    <string name="online_theme_view_selected">Vy: %1$s</string>
+    <string name="online_theme_view_grid">Rutnät</string>
+    <string name="online_theme_view_list">Lista</string>
+    <string name="online_theme_view_showcase">Skyltfönster</string>
+    <string name="online_theme_view_mosaic">Mosaik</string>
     <string name="online_theme_filter_liked">Gillade</string>
     <string name="online_theme_filter_liked_selected">Visar gillade teman</string>
     <string name="online_theme_filter_liked_loading">Läser in gilla-markeringar…</string>

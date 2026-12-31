@@ -118,6 +118,12 @@
     <string name="online_theme_filter_all">Kaikki</string>
     <string name="online_theme_filter_layout_dialog">Suodata asettelun mukaan</string>
     <string name="online_theme_filter_layout_selected">Asettelu: %1$s</string>
+    <string name="online_theme_view_dialog">Näytä teemat</string>
+    <string name="online_theme_view_selected">Näkymä: %1$s</string>
+    <string name="online_theme_view_grid">Ruudukko</string>
+    <string name="online_theme_view_list">Luettelo</string>
+    <string name="online_theme_view_showcase">Esittely</string>
+    <string name="online_theme_view_mosaic">Mosaiikki</string>
     <string name="online_theme_filter_liked">Tykätyt</string>
     <string name="online_theme_filter_liked_selected">Näytetään tykätyt teemat</string>
     <string name="online_theme_filter_liked_loading">Ladataan tykkäyksiä…</string>

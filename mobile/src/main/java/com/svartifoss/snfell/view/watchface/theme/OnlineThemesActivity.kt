@@ -1,5 +1,6 @@
 package com.svartifoss.snfell.view.watchface.theme
 
+import android.annotation.SuppressLint
 import android.content.Intent
 import android.content.SharedPreferences
 import android.content.res.ColorStateList
@@ -92,13 +93,12 @@ private fun TextView.setMetricIcon(@DrawableRes icon: Int, tint: Int) {
     setCompoundDrawablesRelative(drawable, null, null, null)
 }
 
-/** Adaptive grid policy kept pure so narrow phones and large text cannot create crushed cards. */
-internal fun communityGallerySpanCount(viewportWidthDp: Int, fontScale: Float): Int {
-    val horizontalListPaddingDp = 14
-    val minimumColumnWidthDp = if (fontScale >= 1.3f) 190 else 164
-    return ((viewportWidthDp - horizontalListPaddingDp) / minimumColumnWidthDp)
-            .coerceIn(1, 4)
-}
+/**
+ * Adaptive grid policy kept pure so narrow phones and large text cannot create crushed cards.
+ * The other gallery views keep their own policy in [CommunityGalleryView.spanCount].
+ */
+internal fun communityGallerySpanCount(viewportWidthDp: Int, fontScale: Float): Int =
+        CommunityGalleryView.GRID.spanCount(viewportWidthDp, fontScale)
 
 /** Whether this installed build can open a public profile and/or add it to My themes. */
 private enum class OnlineThemeCompatibility {
@@ -129,6 +129,7 @@ class OnlineThemesActivity : SvtfsActivity() {
     private lateinit var searchLayout: TextInputLayout
     private lateinit var searchInput: TextInputEditText
     private lateinit var filterScroll: View
+    private lateinit var galleryViewChip: Chip
     private lateinit var layoutFilterChip: Chip
     private lateinit var sortChip: Chip
     private lateinit var installedFilterChip: Chip
@@ -136,6 +137,9 @@ class OnlineThemesActivity : SvtfsActivity() {
     private lateinit var authorFilterChip: Chip
     private lateinit var clearFiltersChip: Chip
     private lateinit var galleryList: RecyclerView
+    private lateinit var galleryLayoutManager: GridLayoutManager
+    /** Grid, list, showcase or mosaic; remembered on this phone between visits. */
+    private var galleryView = CommunityGalleryView.DEFAULT
     private lateinit var refreshButton: ImageButton
     private lateinit var submitFab: FloatingActionButton
 
@@ -271,6 +275,8 @@ class OnlineThemesActivity : SvtfsActivity() {
         themeRepository = WatchThemeRepository(this)
         catalogRepository = OnlineThemesRepository(this)
         defaultPrefs = PreferenceManager.getDefaultSharedPreferences(this)
+        galleryView = CommunityGalleryView.fromPreference(
+                defaultPrefs.getString(CommunityGalleryView.PREFERENCE_KEY, null))
         savedInstanceState?.getBundle(STATE_LIKE_DELTAS)?.let { stored ->
             stored.keySet().forEach { id -> likeDeltas[id] = stored.getInt(id) }
         }
@@ -302,6 +308,7 @@ class OnlineThemesActivity : SvtfsActivity() {
         searchLayout = findViewById(R.id.community_gallery_search_box)
         searchInput = findViewById(R.id.community_gallery_search)
         filterScroll = findViewById(R.id.community_gallery_filter_scroll)
+        galleryViewChip = findViewById(R.id.community_gallery_view)
         layoutFilterChip = findViewById(R.id.community_gallery_layout_filter)
         sortChip = findViewById(R.id.community_gallery_sort)
         installedFilterChip = findViewById(R.id.community_gallery_installed_filter)
@@ -321,6 +328,7 @@ class OnlineThemesActivity : SvtfsActivity() {
         configureGalleryLayout()
 
         adapter = CommunityGalleryAdapter(
+                initialView = galleryView,
                 onPreviewRequired = ::loadPreview,
                 onScreenshotRequired = ::loadCardScreenshot,
                 showScreenshots = ::showAuthorScreenshots,
@@ -328,24 +336,16 @@ class OnlineThemesActivity : SvtfsActivity() {
                 onAuthor = ::filterByAuthor)
         adapter.stateRestorationPolicy =
                 RecyclerView.Adapter.StateRestorationPolicy.PREVENT_WHEN_EMPTY
+        galleryLayoutManager = GridLayoutManager(
+                this,
+                galleryView.spanCount(
+                        resources.configuration.screenWidthDp,
+                        resources.configuration.fontScale))
         galleryList.apply {
-            val gridLayoutManager = GridLayoutManager(
-                    this@OnlineThemesActivity,
-                    communityGallerySpanCount(
-                            resources.configuration.screenWidthDp,
-                            resources.configuration.fontScale))
-            layoutManager = gridLayoutManager
+            layoutManager = galleryLayoutManager
             adapter = this@OnlineThemesActivity.adapter
             itemAnimator = null
-            doOnLayout { list ->
-                val viewportWidthDp = (list.width / resources.displayMetrics.density).toInt()
-                val resolvedSpans = communityGallerySpanCount(
-                        viewportWidthDp,
-                        resources.configuration.fontScale)
-                if (gridLayoutManager.spanCount != resolvedSpans) {
-                    gridLayoutManager.spanCount = resolvedSpans
-                }
-            }
+            doOnLayout { updateGallerySpans() }
         }
 
         findViewById<ImageButton>(R.id.community_gallery_back).setOnClickListener { finish() }
@@ -354,6 +354,7 @@ class OnlineThemesActivity : SvtfsActivity() {
         retryButton.setOnClickListener { loadCatalog(true) }
         stateClearButton.setOnClickListener { clearDiscoveryControls() }
         clearFiltersChip.setOnClickListener { clearDiscoveryControls() }
+        galleryViewChip.setOnClickListener { showGalleryViewDialog() }
         layoutFilterChip.setOnClickListener { showLayoutFilterDialog() }
         sortChip.setOnClickListener { showSortDialog() }
         installedFilterChip.setOnClickListener { toggleInstalledFilter() }
@@ -528,6 +529,56 @@ class OnlineThemesActivity : SvtfsActivity() {
                 applyDiscovery(resetScroll = true)
             }
         }
+    }
+
+    private fun showGalleryViewDialog() {
+        val views = CommunityGalleryView.values()
+        showDiscoveryChoiceDialog(
+                title = getString(R.string.online_theme_view_dialog),
+                labels = views.map { getString(it.label) }.toTypedArray(),
+                selectedIndex = views.indexOf(galleryView)) { position ->
+            setGalleryView(views[position])
+        }
+    }
+
+    /**
+     * Switches the cards to another view and remembers it.
+     *
+     * The list keeps its place: the theme that was first on screen is first again in the new view,
+     * because switching to look at the same themes differently is the point, and landing back at
+     * the top would lose them.
+     */
+    private fun setGalleryView(view: CommunityGalleryView) {
+        if (view == galleryView) return
+        val firstVisible = galleryLayoutManager.findFirstVisibleItemPosition()
+        galleryView = view
+        defaultPrefs.edit()
+                .putString(CommunityGalleryView.PREFERENCE_KEY, view.preferenceValue)
+                .apply()
+        updateGallerySpans()
+        adapter.galleryView = view
+        updateGalleryViewControl()
+        if (firstVisible > 0) galleryList.scrollToPosition(firstVisible)
+    }
+
+    /** Columns for the current view, from the list's real width once it has one. */
+    private fun updateGallerySpans() {
+        val density = resources.displayMetrics.density
+        val viewportWidthDp = if (galleryList.width > 0) {
+            (galleryList.width / density).toInt()
+        } else {
+            resources.configuration.screenWidthDp
+        }
+        val spans = galleryView.spanCount(viewportWidthDp, resources.configuration.fontScale)
+        if (galleryLayoutManager.spanCount != spans) galleryLayoutManager.spanCount = spans
+    }
+
+    private fun updateGalleryViewControl() {
+        galleryViewChip.setText(galleryView.label)
+        galleryViewChip.setChipIconResource(galleryView.icon)
+        galleryViewChip.contentDescription = getString(
+                R.string.online_theme_view_selected,
+                getString(galleryView.label))
     }
 
     private fun showSortDialog() {
@@ -720,6 +771,7 @@ class OnlineThemesActivity : SvtfsActivity() {
     }
 
     private fun updateDiscoveryControls() {
+        updateGalleryViewControl()
         updateLayoutFilterControl()
         updateSortControl()
         updateInstalledFilterControl()
@@ -772,6 +824,8 @@ class OnlineThemesActivity : SvtfsActivity() {
         stateIcon.imageTintList = ColorStateList.valueOf(accentIconOnBackground)
         stateProgress.setBarsColor(accentIconOnBackground)
 
+        // A view is not a filter, so it never takes the selected look.
+        styleFilterChip(galleryViewChip, selected = false)
         styleFilterChip(
                 layoutFilterChip,
                 discoveryRequest.baseFace !is OnlineThemeBaseFaceFilter.All)
@@ -1336,6 +1390,7 @@ class OnlineThemesActivity : SvtfsActivity() {
     }
 
     private inner class CommunityGalleryAdapter(
+            initialView: CommunityGalleryView,
             private val onPreviewRequired: (OnlineThemeSummary) -> Unit,
             private val onScreenshotRequired: (OnlineThemeSummary) -> Unit,
             private val showScreenshots: () -> Boolean,
@@ -1360,6 +1415,15 @@ class OnlineThemesActivity : SvtfsActivity() {
         private val updates = mutableSetOf<String>()
         private var knownLikedIds: Set<String> = emptySet()
         private var knownLikeDeltas: Map<String, Int> = emptyMap()
+
+        /** Each view inflates its own card, so a change rebinds every row in the new one. */
+        var galleryView: CommunityGalleryView = initialView
+            @SuppressLint("NotifyDataSetChanged")
+            set(value) {
+                if (field == value) return
+                field = value
+                notifyDataSetChanged()
+            }
 
         /** Replaces downloaded source data; discovery changes below intentionally retain previews. */
         fun replaceCatalog(
@@ -1477,7 +1541,9 @@ class OnlineThemesActivity : SvtfsActivity() {
 
         override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ThemeHolder = ThemeHolder(
                 LayoutInflater.from(parent.context).inflate(
-                        R.layout.item_community_theme_card, parent, false))
+                        CommunityGalleryView.values()[viewType].itemLayout, parent, false))
+
+        override fun getItemViewType(position: Int): Int = galleryView.ordinal
 
         override fun getItemCount(): Int = themes.size
 
@@ -1507,6 +1573,8 @@ class OnlineThemesActivity : SvtfsActivity() {
             private val status: TextView = view.findViewById(R.id.community_theme_status)
             private val installedMarker: ImageView =
                     view.findViewById(R.id.community_theme_installed_marker)
+            /** The base layout's name; only the list and showcase cards have room for it. */
+            private val face: TextView? = view.findViewById(R.id.community_theme_face)
             private var boundKey: OnlineThemeKey? = null
 
             fun releaseScreenshot() {
@@ -1565,7 +1633,7 @@ class OnlineThemesActivity : SvtfsActivity() {
                         if (likedByUser) R.drawable.ic_favorite else R.drawable.ic_favorite_border,
                         likeColor)
                 likes.setTextColor(likeColor)
-                likes.visibility = View.VISIBLE
+                likes.visibility = if (galleryView.showsMetrics) View.VISIBLE else View.GONE
                 likes.contentDescription = if (likedByUser) {
                     getString(R.string.online_theme_liked_by_you, likeDescription)
                 } else {
@@ -1583,6 +1651,16 @@ class OnlineThemesActivity : SvtfsActivity() {
                         R.plurals.online_theme_downloads_count,
                         downloadCount,
                         formatCount(downloadCount))
+
+                face?.let { label ->
+                    // A theme named after its layout ("Minimal" on Minimal) would say it twice.
+                    val showFace = faceName.isNotBlank() &&
+                            !faceName.equals(summary.name.trim(), ignoreCase = true)
+                    label.text = faceName
+                    label.setTextColor(secondary)
+                    label.setMetricIcon(R.drawable.ic_watch, secondary)
+                    label.visibility = if (showFace) View.VISIBLE else View.GONE
+                }
 
                 val baseDescription = getString(
                         R.string.online_theme_row_description,

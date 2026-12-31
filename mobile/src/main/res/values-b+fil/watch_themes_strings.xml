@@ -118,6 +118,12 @@
     <string name="online_theme_filter_all">Lahat</string>
     <string name="online_theme_filter_layout_dialog">I-filter ayon sa layout</string>
     <string name="online_theme_filter_layout_selected">Layout: %1$s</string>
+    <string name="online_theme_view_dialog">Ipakita ang mga theme bilang</string>
+    <string name="online_theme_view_selected">View: %1$s</string>
+    <string name="online_theme_view_grid">Grid</string>
+    <string name="online_theme_view_list">Listahan</string>
+    <string name="online_theme_view_showcase">Showcase</string>
+    <string name="online_theme_view_mosaic">Mosaic</string>
     <string name="online_theme_filter_liked">Mga ni-like</string>
     <string name="online_theme_filter_liked_selected">Ipinapakita ang mga ni-like na theme</string>
     <string name="online_theme_filter_liked_loading">Nilo-load ang mga like…</string>

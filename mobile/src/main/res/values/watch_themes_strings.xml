@@ -63,6 +63,12 @@
     <string name="online_theme_filter_all">All</string>
     <string name="online_theme_filter_layout_dialog">Filter by layout</string>
     <string name="online_theme_filter_layout_selected">Layout: %1$s</string>
+    <string name="online_theme_view_dialog">Show themes as</string>
+    <string name="online_theme_view_selected">View: %1$s</string>
+    <string name="online_theme_view_grid">Grid</string>
+    <string name="online_theme_view_list">List</string>
+    <string name="online_theme_view_showcase">Showcase</string>
+    <string name="online_theme_view_mosaic">Mosaic</string>
     <string name="online_theme_filter_not_installed">New to me</string>
     <string name="online_theme_filter_not_installed_selected">Hiding themes you already added</string>
     <string name="online_theme_filter_not_installed_off">Showing themes you already added</string>

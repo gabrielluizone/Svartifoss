@@ -118,6 +118,12 @@
     <string name="online_theme_filter_all">Барлығы</string>
     <string name="online_theme_filter_layout_dialog">Орналасу бойынша сүзу</string>
     <string name="online_theme_filter_layout_selected">Орналасу: %1$s</string>
+    <string name="online_theme_view_dialog">Тақырыптарды көрсету түрі</string>
+    <string name="online_theme_view_selected">Көрініс: %1$s</string>
+    <string name="online_theme_view_grid">Тор</string>
+    <string name="online_theme_view_list">Тізім</string>
+    <string name="online_theme_view_showcase">Витрина</string>
+    <string name="online_theme_view_mosaic">Мозаика</string>
     <string name="online_theme_filter_liked">Ұнатылған</string>
     <string name="online_theme_filter_liked_selected">Ұнатылған тақырыптар көрсетілуде</string>
     <string name="online_theme_filter_liked_loading">Ұнатулар жүктелуде…</string>

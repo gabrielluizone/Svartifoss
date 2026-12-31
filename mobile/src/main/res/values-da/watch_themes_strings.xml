@@ -118,6 +118,12 @@
     <string name="online_theme_filter_all">Alle</string>
     <string name="online_theme_filter_layout_dialog">Filtrér efter layout</string>
     <string name="online_theme_filter_layout_selected">Layout: %1$s</string>
+    <string name="online_theme_view_dialog">Vis temaer som</string>
+    <string name="online_theme_view_selected">Visning: %1$s</string>
+    <string name="online_theme_view_grid">Gitter</string>
+    <string name="online_theme_view_list">Liste</string>
+    <string name="online_theme_view_showcase">Udstilling</string>
+    <string name="online_theme_view_mosaic">Mosaik</string>
     <string name="online_theme_filter_liked">Synes godt om</string>
     <string name="online_theme_filter_liked_selected">Viser likede temaer</string>
     <string name="online_theme_filter_liked_loading">Indlæser Synes godt om-markeringer…</string>

@@ -118,6 +118,12 @@
     <string name="online_theme_filter_all">Tất cả</string>
     <string name="online_theme_filter_layout_dialog">Lọc theo bố cục</string>
     <string name="online_theme_filter_layout_selected">Bố cục: %1$s</string>
+    <string name="online_theme_view_dialog">Hiển thị chủ đề dạng</string>
+    <string name="online_theme_view_selected">Chế độ xem: %1$s</string>
+    <string name="online_theme_view_grid">Lưới</string>
+    <string name="online_theme_view_list">Danh sách</string>
+    <string name="online_theme_view_showcase">Trưng bày</string>
+    <string name="online_theme_view_mosaic">Khảm</string>
     <string name="online_theme_filter_liked">Đã thích</string>
     <string name="online_theme_filter_liked_selected">Đang hiển thị các chủ đề đã thích</string>
     <string name="online_theme_filter_liked_loading">Đang tải lượt thích…</string>

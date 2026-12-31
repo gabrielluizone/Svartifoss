@@ -118,6 +118,12 @@
     <string name="online_theme_filter_all">الكل</string>
     <string name="online_theme_filter_layout_dialog">تصفية حسب التخطيط</string>
     <string name="online_theme_filter_layout_selected">التخطيط: %1$s</string>
+    <string name="online_theme_view_dialog">عرض السمات بشكل</string>
+    <string name="online_theme_view_selected">العرض: %1$s</string>
+    <string name="online_theme_view_grid">شبكة</string>
+    <string name="online_theme_view_list">قائمة</string>
+    <string name="online_theme_view_showcase">واجهة عرض</string>
+    <string name="online_theme_view_mosaic">فسيفساء</string>
     <string name="online_theme_filter_liked">أعجبتني</string>
     <string name="online_theme_filter_liked_selected">عرض السمات التي أعجبتك</string>
     <string name="online_theme_filter_liked_loading">جارٍ تحميل الإعجابات…</string>

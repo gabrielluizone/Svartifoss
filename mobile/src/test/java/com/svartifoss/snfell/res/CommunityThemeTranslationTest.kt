@@ -66,7 +66,15 @@ class CommunityThemeTranslationTest {
             "online_theme_filter_author_selected",
             // The Watch tab Home's last tile, which opens the gallery. Its name is one line, so it is
             // one short word rather than the title above; the cap is in the test below.
-            "online_themes_title_short"
+            "online_themes_title_short",
+            // The gallery's view chip and its dialog. The chip is labelled with the view's name
+            // alone, so an English fallback would be the one English word in the filter row.
+            "online_theme_view_dialog",
+            "online_theme_view_selected",
+            "online_theme_view_grid",
+            "online_theme_view_list",
+            "online_theme_view_showcase",
+            "online_theme_view_mosaic"
     )
 
     @Test

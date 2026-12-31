@@ -118,6 +118,12 @@
     <string name="online_theme_filter_all">הכול</string>
     <string name="online_theme_filter_layout_dialog">סינון לפי פריסה</string>
     <string name="online_theme_filter_layout_selected">פריסה: %1$s</string>
+    <string name="online_theme_view_dialog">הצגת ערכות הנושא בתור</string>
+    <string name="online_theme_view_selected">תצוגה: %1$s</string>
+    <string name="online_theme_view_grid">רשת</string>
+    <string name="online_theme_view_list">רשימה</string>
+    <string name="online_theme_view_showcase">חלון ראווה</string>
+    <string name="online_theme_view_mosaic">פסיפס</string>
     <string name="online_theme_filter_liked">אהבתי</string>
     <string name="online_theme_filter_liked_selected">מציג ערכות נושא שאהבת</string>
     <string name="online_theme_filter_liked_loading">טוען לייקים…</string>

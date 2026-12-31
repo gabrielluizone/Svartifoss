@@ -115,6 +115,12 @@
     <string name="online_theme_filter_all">Semua</string>
     <string name="online_theme_filter_layout_dialog">Filter berdasarkan tata letak</string>
     <string name="online_theme_filter_layout_selected">Tata letak: %1$s</string>
+    <string name="online_theme_view_dialog">Tampilkan tema sebagai</string>
+    <string name="online_theme_view_selected">Tampilan: %1$s</string>
+    <string name="online_theme_view_grid">Kisi</string>
+    <string name="online_theme_view_list">Daftar</string>
+    <string name="online_theme_view_showcase">Etalase</string>
+    <string name="online_theme_view_mosaic">Mozaik</string>
     <string name="online_theme_filter_liked">Disukai</string>
     <string name="online_theme_filter_liked_selected">Menampilkan tema yang disukai</string>
     <string name="online_theme_filter_liked_loading">Memuat tanda suka…</string>

@@ -118,6 +118,12 @@
     <string name="online_theme_filter_all">Semua</string>
     <string name="online_theme_filter_layout_dialog">Penapis berdasarkan susun atur</string>
     <string name="online_theme_filter_layout_selected">Susun atur: %1$s</string>
+    <string name="online_theme_view_dialog">Tunjukkan tema sebagai</string>
+    <string name="online_theme_view_selected">Paparan: %1$s</string>
+    <string name="online_theme_view_grid">Grid</string>
+    <string name="online_theme_view_list">Senarai</string>
+    <string name="online_theme_view_showcase">Pameran</string>
+    <string name="online_theme_view_mosaic">Mozek</string>
     <string name="online_theme_filter_liked">Disukai</string>
     <string name="online_theme_filter_liked_selected">Memaparkan tema yang disukai</string>
     <string name="online_theme_filter_liked_loading">Memuatkan suka…</string>

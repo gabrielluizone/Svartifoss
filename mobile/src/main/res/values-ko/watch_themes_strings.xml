@@ -118,6 +118,12 @@
     <string name="online_theme_filter_all">전체</string>
     <string name="online_theme_filter_layout_dialog">레이아웃으로 필터링</string>
     <string name="online_theme_filter_layout_selected">레이아웃: %1$s</string>
+    <string name="online_theme_view_dialog">테마 표시 방식</string>
+    <string name="online_theme_view_selected">보기: %1$s</string>
+    <string name="online_theme_view_grid">그리드</string>
+    <string name="online_theme_view_list">목록</string>
+    <string name="online_theme_view_showcase">크게 보기</string>
+    <string name="online_theme_view_mosaic">모자이크</string>
     <string name="online_theme_filter_liked">좋아요함</string>
     <string name="online_theme_filter_liked_selected">좋아요한 테마 표시 중</string>
     <string name="online_theme_filter_liked_loading">좋아요 불러오는 중…</string>

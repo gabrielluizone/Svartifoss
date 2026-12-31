@@ -118,6 +118,12 @@
     <string name="online_theme_filter_all">सभी</string>
     <string name="online_theme_filter_layout_dialog">लेआउट के अनुसार फ़िल्टर करें</string>
     <string name="online_theme_filter_layout_selected">लेआउट: %1$s</string>
+    <string name="online_theme_view_dialog">थीम इस तरह दिखाएं</string>
+    <string name="online_theme_view_selected">व्यू: %1$s</string>
+    <string name="online_theme_view_grid">ग्रिड</string>
+    <string name="online_theme_view_list">सूची</string>
+    <string name="online_theme_view_showcase">शोकेस</string>
+    <string name="online_theme_view_mosaic">मोज़ेक</string>
     <string name="online_theme_filter_liked">पसंद की गई</string>
     <string name="online_theme_filter_liked_selected">पसंद की गई थीमें दिखाई जा रही हैं</string>
     <string name="online_theme_filter_liked_loading">पसंद लोड हो रही हैं…</string>

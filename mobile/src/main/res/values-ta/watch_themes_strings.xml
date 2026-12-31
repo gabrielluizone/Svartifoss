@@ -8,6 +8,12 @@
     <string name="online_theme_filter_all">அனைத்தும்</string>
     <string name="online_theme_filter_layout_dialog">அமைப்பின்படி வடிகட்டு</string>
     <string name="online_theme_filter_layout_selected">அமைப்பு: %1$s</string>
+    <string name="online_theme_view_dialog">தோற்றங்களைக் காட்டும் விதம்</string>
+    <string name="online_theme_view_selected">காட்சி: %1$s</string>
+    <string name="online_theme_view_grid">கட்டம்</string>
+    <string name="online_theme_view_list">பட்டியல்</string>
+    <string name="online_theme_view_showcase">காட்சியகம்</string>
+    <string name="online_theme_view_mosaic">மொசைக்</string>
     <string name="online_theme_filter_liked">விரும்பியவை</string>
     <string name="online_theme_filter_liked_selected">விரும்பிய தீம்களை காட்டுகிறது</string>
     <string name="online_theme_filter_liked_loading">விருப்பங்களை ஏற்றுகிறது…</string>

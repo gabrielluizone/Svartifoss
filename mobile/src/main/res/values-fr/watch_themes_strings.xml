@@ -118,6 +118,12 @@
     <string name="online_theme_filter_all">Tous</string>
     <string name="online_theme_filter_layout_dialog">Filtrer par mise en page</string>
     <string name="online_theme_filter_layout_selected">Mise en page : %1$s</string>
+    <string name="online_theme_view_dialog">Afficher les thèmes en</string>
+    <string name="online_theme_view_selected">Affichage : %1$s</string>
+    <string name="online_theme_view_grid">Grille</string>
+    <string name="online_theme_view_list">Liste</string>
+    <string name="online_theme_view_showcase">Vitrine</string>
+    <string name="online_theme_view_mosaic">Mosaïque</string>
     <string name="online_theme_filter_liked">Aimés</string>
     <string name="online_theme_filter_liked_selected">Affichage des thèmes aimés</string>
     <string name="online_theme_filter_liked_loading">Chargement des J’aime…</string>

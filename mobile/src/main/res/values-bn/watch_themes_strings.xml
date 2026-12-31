@@ -118,6 +118,12 @@
     <string name="online_theme_filter_all">সব</string>
     <string name="online_theme_filter_layout_dialog">লেআউট অনুযায়ী ফিল্টার করুন</string>
     <string name="online_theme_filter_layout_selected">লেআউট: %1$s</string>
+    <string name="online_theme_view_dialog">থিম যেভাবে দেখাবে</string>
+    <string name="online_theme_view_selected">ভিউ: %1$s</string>
+    <string name="online_theme_view_grid">গ্রিড</string>
+    <string name="online_theme_view_list">তালিকা</string>
+    <string name="online_theme_view_showcase">শোকেস</string>
+    <string name="online_theme_view_mosaic">মোজাইক</string>
     <string name="online_theme_filter_liked">লাইক করা</string>
     <string name="online_theme_filter_liked_selected">লাইক করা থিম দেখানো হচ্ছে</string>
     <string name="online_theme_filter_liked_loading">লাইক লোড করা হচ্ছে…</string>

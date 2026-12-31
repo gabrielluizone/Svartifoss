@@ -118,6 +118,12 @@
     <string name="online_theme_filter_all">Vše</string>
     <string name="online_theme_filter_layout_dialog">Filtrovat podle rozložení</string>
     <string name="online_theme_filter_layout_selected">Rozložení: %1$s</string>
+    <string name="online_theme_view_dialog">Zobrazit motivy jako</string>
+    <string name="online_theme_view_selected">Zobrazení: %1$s</string>
+    <string name="online_theme_view_grid">Mřížka</string>
+    <string name="online_theme_view_list">Seznam</string>
+    <string name="online_theme_view_showcase">Výloha</string>
+    <string name="online_theme_view_mosaic">Mozaika</string>
     <string name="online_theme_filter_liked">To se mi líbí</string>
     <string name="online_theme_filter_liked_selected">Zobrazují se oblíbené motivy</string>
     <string name="online_theme_filter_liked_loading">Načítání hodnocení…</string>

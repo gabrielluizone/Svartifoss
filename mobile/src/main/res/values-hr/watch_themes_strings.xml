@@ -118,6 +118,12 @@
     <string name="online_theme_filter_all">Sve</string>
     <string name="online_theme_filter_layout_dialog">Filtriraj po rasporedu</string>
     <string name="online_theme_filter_layout_selected">Raspored: %1$s</string>
+    <string name="online_theme_view_dialog">Prikaži teme kao</string>
+    <string name="online_theme_view_selected">Prikaz: %1$s</string>
+    <string name="online_theme_view_grid">Rešetka</string>
+    <string name="online_theme_view_list">Popis</string>
+    <string name="online_theme_view_showcase">Izlog</string>
+    <string name="online_theme_view_mosaic">Mozaik</string>
     <string name="online_theme_filter_liked">Sviđa mi se</string>
     <string name="online_theme_filter_liked_selected">Prikazuju se teme koje vam se sviđaju</string>
     <string name="online_theme_filter_liked_loading">Učitavanje oznaka sviđanja…</string>

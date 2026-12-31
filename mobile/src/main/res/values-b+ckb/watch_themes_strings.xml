@@ -8,6 +8,12 @@
     <string name="online_theme_filter_all">هەموو</string>
     <string name="online_theme_filter_layout_dialog">بەپێی نەخشە فلتەر بکە</string>
     <string name="online_theme_filter_layout_selected">نەخشە: %1$s</string>
+    <string name="online_theme_view_dialog">پیشاندانی ڕووکارەکان وەک</string>
+    <string name="online_theme_view_selected">پیشاندان: %1$s</string>
+    <string name="online_theme_view_grid">تۆڕ</string>
+    <string name="online_theme_view_list">لیست</string>
+    <string name="online_theme_view_showcase">پێشانگا</string>
+    <string name="online_theme_view_mosaic">مۆزاییک</string>
     <string name="online_theme_filter_liked">حەزکراوەکان</string>
     <string name="online_theme_filter_liked_selected">ڕووکارە حەزکراوەکان پیشان دەدرێن</string>
     <string name="online_theme_filter_liked_loading">حەزکردنەکان بار دەکرێن…</string>

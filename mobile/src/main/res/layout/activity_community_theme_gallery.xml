@@ -148,6 +148,20 @@
                 app:chipSpacingHorizontal="8dp"
                 app:singleLine="true">
 
+                <!--
+                    How the cards are laid out (grid, list, showcase or mosaic), not a filter: it
+                    never narrows the list, so it is always drawn unselected and the Clear chip
+                    leaves it alone. Labelled with the view in use and its icon.
+                -->
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/community_gallery_view"
+                    style="@style/SvtfsCommunityGalleryChip"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/online_theme_view_grid"
+                    app:chipIcon="@drawable/ic_grid_view"
+                    app:chipIconVisible="true" />
+
                 <com.google.android.material.chip.Chip
                     android:id="@+id/community_gallery_layout_filter"
                     style="@style/SvtfsCommunityGalleryChip"

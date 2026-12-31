@@ -118,6 +118,12 @@
     <string name="online_theme_filter_all">Tümü</string>
     <string name="online_theme_filter_layout_dialog">Düzene göre filtrele</string>
     <string name="online_theme_filter_layout_selected">Düzen: %1$s</string>
+    <string name="online_theme_view_dialog">Temaları göster</string>
+    <string name="online_theme_view_selected">Görünüm: %1$s</string>
+    <string name="online_theme_view_grid">Izgara</string>
+    <string name="online_theme_view_list">Liste</string>
+    <string name="online_theme_view_showcase">Vitrin</string>
+    <string name="online_theme_view_mosaic">Mozaik</string>
     <string name="online_theme_filter_liked">Beğenilen</string>
     <string name="online_theme_filter_liked_selected">Beğenilen temalar gösteriliyor</string>
     <string name="online_theme_filter_liked_loading">Beğeniler yükleniyor…</string>

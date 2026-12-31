@@ -8,6 +8,12 @@
     <string name="online_theme_filter_all">အားလုံး</string>
     <string name="online_theme_filter_layout_dialog">အပြင်အဆင်အလိုက် filter လုပ်မည်</string>
     <string name="online_theme_filter_layout_selected">အပြင်အဆင်: %1$s</string>
+    <string name="online_theme_view_dialog">အပြင်အဆင်များကို ပြသမည့်ပုံစံ</string>
+    <string name="online_theme_view_selected">မြင်ကွင်း: %1$s</string>
+    <string name="online_theme_view_grid">ဇယားကွက်</string>
+    <string name="online_theme_view_list">စာရင်း</string>
+    <string name="online_theme_view_showcase">ပြခန်း</string>
+    <string name="online_theme_view_mosaic">မိုဆိုက်</string>
     <string name="online_theme_filter_liked">နှစ်သက်ထားသော</string>
     <string name="online_theme_filter_liked_selected">နှစ်သက်ထားသောသီမ်များကို ပြနေသည်</string>
     <string name="online_theme_filter_liked_loading">နှစ်သက်မှုများကို ဖွင့်နေသည်…</string>

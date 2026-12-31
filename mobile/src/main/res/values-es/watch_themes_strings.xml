@@ -117,6 +117,12 @@
     <string name="online_theme_filter_all">Todos</string>
     <string name="online_theme_filter_layout_dialog">Filtrar por diseño</string>
     <string name="online_theme_filter_layout_selected">Diseño: %1$s</string>
+    <string name="online_theme_view_dialog">Mostrar temas como</string>
+    <string name="online_theme_view_selected">Vista: %1$s</string>
+    <string name="online_theme_view_grid">Cuadrícula</string>
+    <string name="online_theme_view_list">Lista</string>
+    <string name="online_theme_view_showcase">Escaparate</string>
+    <string name="online_theme_view_mosaic">Mosaico</string>
     <string name="online_theme_filter_liked">Me gustan</string>
     <string name="online_theme_filter_liked_selected">Mostrando temas que te gustan</string>
     <string name="online_theme_filter_liked_loading">Cargando Me gusta…</string>

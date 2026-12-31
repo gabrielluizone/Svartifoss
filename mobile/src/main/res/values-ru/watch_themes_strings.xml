@@ -117,6 +117,12 @@
     <string name="online_theme_filter_all">Все</string>
     <string name="online_theme_filter_layout_dialog">Фильтр по макету</string>
     <string name="online_theme_filter_layout_selected">Макет: %1$s</string>
+    <string name="online_theme_view_dialog">Показывать темы как</string>
+    <string name="online_theme_view_selected">Вид: %1$s</string>
+    <string name="online_theme_view_grid">Сетка</string>
+    <string name="online_theme_view_list">Список</string>
+    <string name="online_theme_view_showcase">Витрина</string>
+    <string name="online_theme_view_mosaic">Мозаика</string>
     <string name="online_theme_filter_liked">Понравившиеся</string>
     <string name="online_theme_filter_liked_selected">Показаны понравившиеся темы</string>
     <string name="online_theme_filter_liked_loading">Загрузка отметок «Нравится»…</string>

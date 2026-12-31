@@ -117,6 +117,12 @@
     <string name="online_theme_filter_all">همه</string>
     <string name="online_theme_filter_layout_dialog">فیلتر بر اساس چیدمان</string>
     <string name="online_theme_filter_layout_selected">چیدمان: %1$s</string>
+    <string name="online_theme_view_dialog">نمایش تم‌ها به‌صورت</string>
+    <string name="online_theme_view_selected">نما: %1$s</string>
+    <string name="online_theme_view_grid">شبکه</string>
+    <string name="online_theme_view_list">فهرست</string>
+    <string name="online_theme_view_showcase">ویترین</string>
+    <string name="online_theme_view_mosaic">موزاییک</string>
     <string name="online_theme_filter_liked">پسندیده‌شده</string>
     <string name="online_theme_filter_liked_selected">نمایش تم‌های پسندیده‌شده</string>
     <string name="online_theme_filter_liked_loading">در حال بارگیری پسندها…</string>

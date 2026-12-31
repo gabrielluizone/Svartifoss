@@ -118,6 +118,12 @@
     <string name="online_theme_filter_all">Wszystkie</string>
     <string name="online_theme_filter_layout_dialog">Filtruj według układu</string>
     <string name="online_theme_filter_layout_selected">Układ: %1$s</string>
+    <string name="online_theme_view_dialog">Pokaż motywy jako</string>
+    <string name="online_theme_view_selected">Widok: %1$s</string>
+    <string name="online_theme_view_grid">Siatka</string>
+    <string name="online_theme_view_list">Lista</string>
+    <string name="online_theme_view_showcase">Witryna</string>
+    <string name="online_theme_view_mosaic">Mozaika</string>
     <string name="online_theme_filter_liked">Polubione</string>
     <string name="online_theme_filter_liked_selected">Wyświetlanie polubionych motywów</string>
     <string name="online_theme_filter_liked_loading">Wczytywanie polubień…</string>

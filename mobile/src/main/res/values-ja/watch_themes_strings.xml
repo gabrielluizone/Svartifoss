@@ -118,6 +118,12 @@
     <string name="online_theme_filter_all">すべて</string>
     <string name="online_theme_filter_layout_dialog">レイアウトで絞り込み</string>
     <string name="online_theme_filter_layout_selected">レイアウト: %1$s</string>
+    <string name="online_theme_view_dialog">テーマの表示方法</string>
+    <string name="online_theme_view_selected">表示: %1$s</string>
+    <string name="online_theme_view_grid">グリッド</string>
+    <string name="online_theme_view_list">リスト</string>
+    <string name="online_theme_view_showcase">大きく表示</string>
+    <string name="online_theme_view_mosaic">モザイク</string>
     <string name="online_theme_filter_liked">いいね済み</string>
     <string name="online_theme_filter_liked_selected">いいねしたテーマを表示しています</string>
     <string name="online_theme_filter_liked_loading">いいねを読み込んでいます…</string>
