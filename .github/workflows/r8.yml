@@ -1,0 +1,41 @@
+name: Notification center R8
+on:
+  push:
+    branches: ["claude/notification-center-r8"]
+permissions:
+  contents: write
+jobs:
+  r8:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          cache-read-only: true
+      - run: |
+          sdkmanager="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          yes | "$sdkmanager" --licenses > /dev/null || true
+          "$sdkmanager" "platforms;android-36" "platforms;android-36.1" "build-tools;35.0.0"
+      - run: cp .github/ci/google-services.placeholder.json mobile/google-services.json
+      - shell: bash
+        run: |
+          set -o pipefail
+          mkdir -p out
+          ./gradlew :mobile:minifyGithubReleaseWithR8 --stacktrace 2>&1 | tee out/r8.log
+          cp mobile/build/outputs/mapping/githubRelease/mapping.txt /tmp/m.txt || true
+          grep -E "^com.google.firebase.inappmessaging|^com.svartifoss.snfell.notifications" /tmp/m.txt > out/mapping-some.txt || true
+      - if: always()
+        run: |
+          cd out; tail -c 200000 r8.log > r8-tail.log; rm -f r8.log
+          git init -q -b r8
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A && git commit -q -m r8
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" r8:claude/notification-center-r8-log
