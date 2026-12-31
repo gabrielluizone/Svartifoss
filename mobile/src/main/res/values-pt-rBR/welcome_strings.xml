@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="welcome_headline">No seu ritmo</string>
+    <string name="welcome_headline">No seu Ritmo</string>
     <string name="welcome_lede">Organize a fila, acompanhe as letras em tempo real e personalize seu relógio com temas, gestos e atalhos</string>
     <string name="welcome_start">Começar</string>
     <string name="welcome_restore">Restaurar backup</string>
