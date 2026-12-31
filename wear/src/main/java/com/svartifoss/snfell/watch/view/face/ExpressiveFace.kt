@@ -866,7 +866,7 @@ private fun CookiePlayButton(
     // The repeat runs one full turn at a time, which is invisible: the contour is 360-periodic,
     // so the restart lands exactly where the previous turn ended.
     val spin = remember { Animatable(0f) }
-    val spins = state.playing && WatchMotion.decoration
+    val spins = state.playing && WatchMotion.faceDecoration
     LaunchedEffect(spins) {
         if (spins) {
             spin.animateTo(

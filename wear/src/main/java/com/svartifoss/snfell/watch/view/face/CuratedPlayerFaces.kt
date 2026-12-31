@@ -949,7 +949,7 @@ private fun BoxScope.SpectrumComposition(
     // This state is intentionally consumed only by the Canvas draw block. Frame updates
     // invalidate that draw layer without recomposing artwork, text or the interaction tree.
     val animationPhase = remember(trackSeed) { mutableFloatStateOf(0f) }
-    val moves = state.playing && WatchMotion.decoration
+    val moves = state.playing && WatchMotion.faceDecoration
     LaunchedEffect(moves, trackSeed) {
         if (!moves) return@LaunchedEffect
         var previousFrame = withFrameNanos { it }

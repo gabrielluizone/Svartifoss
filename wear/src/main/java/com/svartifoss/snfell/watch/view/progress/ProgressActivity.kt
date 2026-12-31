@@ -22,6 +22,7 @@ import androidx.compose.runtime.setValue
 import androidx.preference.PreferenceManager
 import com.svartifoss.snfell.common.FaceScopedPreferences
 import com.svartifoss.snfell.common.MiscPreferences
+import com.svartifoss.snfell.watch.input.CrownSensitivity
 import com.svartifoss.snfell.watch.view.panel.PanelAppearanceResolver
 import com.svartifoss.snfell.watch.view.panel.PanelSurface
 import com.svartifoss.snfell.watch.view.panel.rememberPanelPalette
@@ -42,9 +43,7 @@ import kotlinx.coroutines.delay
  *  not a stopwatch, so this can be far coarser than the millisecond ticker `MetadataFace` uses. */
 private const val POSITION_REFRESH_MS = 500L
 
-/** Same base scale `MainActivity`'s crown-to-seek mapping uses at default sensitivity, and the
- *  same settle delay before one turn becomes one seek. */
-private const val ROTARY_SEEK_SCALE = 0.0011f
+/** The same settle delay `MainActivity` uses before one crown turn becomes one seek. */
 private const val ROTARY_SEEK_COMMIT_DELAY_MS = 400L
 /** Crown travel per tenth while the fine speed control is open: about one volume step's worth, so
  *  a detent-by-detent turn moves the speed one tenth at a time on a typical crown. */
@@ -126,7 +125,9 @@ class ProgressActivity : ComponentActivity() {
                     RotaryEncoderHelper.getScaledScrollFactor(this)
             val base = pendingSeekFraction
                     ?: (viewModel.livePositionMs().toFloat() / duration).coerceIn(0f, 1f)
-            val next = (base + delta * ROTARY_SEEK_SCALE).coerceIn(0f, 1f)
+            val change = CrownSensitivity.scaled(delta, PreferenceManager.getDefaultSharedPreferences(this))
+            if (change == 0f) return true
+            val next = (base + change).coerceIn(0f, 1f)
             pendingSeekFraction = next
             previewSeekFraction.value = next
             handler.removeCallbacks(commitSeekRunnable)

@@ -438,6 +438,8 @@ class MainActivity : WearCompanionWatchActivity(),
         private const val MESSAGE_HIDE_VOLUME = 10
         private const val MESSAGE_UPDATE_CLOCK = 11
         private const val MESSAGE_DISMISS_NOTIFICATION = 12
+        /** How recent a notification must be to open the card when it never closes by itself. */
+        private const val UNTIMED_NOTIFICATION_FRESH_MS = 30_000L
         private const val REQUEST_CODE_POST_NOTIFICATIONS = 1001
 
         // Local-only prefs file. The default SharedPreferences can't be used for watch-side UI
@@ -1747,6 +1749,8 @@ class MainActivity : WearCompanionWatchActivity(),
     }
 
     override fun onDestroy() {
+        // A process-wide flag: a recreated player must not start with its face thought hidden.
+        WatchMotion.faceObscured = false
         viewModel.preferences.removeObserver(preferencesChangeObserver)
         super.onDestroy()
 
@@ -7456,6 +7460,7 @@ class MainActivity : WearCompanionWatchActivity(),
                     viewModel.setPositionLive(false)
                     stemButtonsManager.onEnterAmbient()
                     overlayActive = false
+                    WatchMotion.faceObscured = false
                     activeOverlayKind = null
 
                     handler.removeMessages(MESSAGE_UPDATE_CLOCK)
@@ -7838,11 +7843,19 @@ class MainActivity : WearCompanionWatchActivity(),
 
     private fun showNotification(notification: Notification) {
         val timeout = Preferences.getInt(preferences, MiscPreferences.NOTIFICATION_TIMEOUT)
-        val deadlineMs = timeout * 1000
+        val deadlineMs = timeout * 1000L
+        val now = System.currentTimeMillis()
 
-        notificationDismissDeadline = notification.time + deadlineMs
-        if (notificationDismissDeadline < System.currentTimeMillis()) {
-            return
+        if (timeout > 0) {
+            notificationDismissDeadline = notification.time + deadlineMs
+            if (notificationDismissDeadline < now) return
+        } else {
+            // 0 means "never close by itself". The deadline used to be the arrival time itself,
+            // already past when the observer ran, so the card never appeared at all. Only a
+            // fresh arrival opens it, so a notification replayed to a recreated screen after it
+            // was dismissed does not come back.
+            if (now - notification.time > UNTIMED_NOTIFICATION_FRESH_MS) return
+            notificationDismissDeadline = Long.MAX_VALUE
         }
 
         val card = binding.notificationPopup.notificationCard
@@ -7852,7 +7865,9 @@ class MainActivity : WearCompanionWatchActivity(),
 
         handler.removeMessages(MESSAGE_DISMISS_NOTIFICATION)
         if (timeout > 0) {
-            handler.sendEmptyMessageDelayed(MESSAGE_DISMISS_NOTIFICATION, deadlineMs.toLong())
+            // What is left of the deadline, so a replayed notification closes on time.
+            handler.sendEmptyMessageDelayed(MESSAGE_DISMISS_NOTIFICATION,
+                    (notificationDismissDeadline - now).coerceAtLeast(0L))
         }
     }
 
@@ -7961,7 +7976,10 @@ class MainActivity : WearCompanionWatchActivity(),
                         .alpha(0f)
                         .setDuration(OVERLAY_FADE_IN_MS)
                         .withEndAction {
-                            if (overlayActive) binding.expressiveFace.visibility = View.GONE
+                            if (overlayActive) {
+                                binding.expressiveFace.visibility = View.GONE
+                                WatchMotion.faceObscured = true
+                            }
                             binding.expressiveFace.alpha = 1f
                         }
                         .start()
@@ -7978,6 +7996,7 @@ class MainActivity : WearCompanionWatchActivity(),
         binding.textSeekTime.animate().cancel()
         binding.textSeekTime.alpha = 1f
         overlayActive = false
+        WatchMotion.faceObscured = false
         activeOverlayKind = null
         updateDeveloperOverlay()
         // Bring the Compose face and the persistent chrome back (hidden in showOverlay). Ambient

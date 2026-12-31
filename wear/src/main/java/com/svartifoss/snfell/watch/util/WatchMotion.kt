@@ -43,6 +43,16 @@ object WatchMotion {
     /** Motion that says nothing: a wave travelling along a bar, a cookie turning, dancing bars. */
     val decoration: Boolean get() = !batterySaver && !animationsRemoved
 
+    /**
+     * A volume, seek or quick-panel overlay covers the player face, which is then GONE. Compose
+     * keeps the frame clock running for a hidden view while its activity is started, so a face's
+     * decoration loop would ask for every frame with nothing visible. Set by the player activity.
+     */
+    var faceObscured: Boolean by mutableStateOf(false)
+
+    /** [decoration] for the player face itself: also off while an overlay covers it. */
+    val faceDecoration: Boolean get() = decoration && !faceObscured
+
     /** Called once, from the application: both settings are followed for the process's life. */
     fun start(context: Context) {
         val app = context.applicationContext

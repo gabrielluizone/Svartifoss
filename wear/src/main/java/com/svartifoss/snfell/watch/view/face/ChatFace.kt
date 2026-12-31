@@ -490,7 +490,7 @@ private fun Waveform(
 ) {
     // Null while nothing breathes. An infinite transition asks for every frame for as long as it is
     // composed, even one whose two ends are the same value - which is what a paused chat had.
-    val pulse = if (playing && WatchMotion.decoration) {
+    val pulse = if (playing && WatchMotion.faceDecoration) {
         rememberInfiniteTransition(label = "chatWave").animateFloat(
                 initialValue = FaceGeometry.Chat.WAVE_PLAYHEAD_PULSE_MIN_SCALE,
                 targetValue = 1f,

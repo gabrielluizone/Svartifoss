@@ -14,6 +14,7 @@ import androidx.compose.runtime.livedata.observeAsState
 import androidx.preference.PreferenceManager
 import com.svartifoss.snfell.common.FaceScopedPreferences
 import com.svartifoss.snfell.common.MiscPreferences
+import com.svartifoss.snfell.watch.input.CrownSensitivity
 import com.svartifoss.snfell.watch.view.panel.PanelAppearanceResolver
 import com.svartifoss.snfell.watch.view.panel.PanelSurface
 import com.svartifoss.snfell.watch.view.panel.rememberPanelPalette
@@ -82,8 +83,9 @@ class VolumeActivity : ComponentActivity() {
         if (ev.action == MotionEvent.ACTION_SCROLL && RotaryEncoderHelper.isFromRotaryEncoder(ev)) {
             val delta = -RotaryEncoderHelper.getRotaryAxisValue(ev) *
                     RotaryEncoderHelper.getScaledScrollFactor(this)
-            // Same base scale MainActivity's crown-to-volume mapping uses at default sensitivity.
-            viewModel.step(delta * ROTARY_VOLUME_SCALE)
+            // The player's own mapping: the user's sensitivity and deadzone included.
+            val change = CrownSensitivity.scaled(delta, PreferenceManager.getDefaultSharedPreferences(this))
+            if (change != 0f) viewModel.step(change)
             return true
         }
         return super.onGenericMotionEvent(ev)
@@ -145,9 +147,5 @@ class VolumeActivity : ComponentActivity() {
                         audioBlock = audioBlock)
             }
         }
-    }
-
-    private companion object {
-        const val ROTARY_VOLUME_SCALE = 0.0011f
     }
 }

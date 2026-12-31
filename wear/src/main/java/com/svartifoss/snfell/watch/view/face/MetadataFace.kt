@@ -280,7 +280,7 @@ private fun LivePositionRow(state: NowPlayingFaceState) {
     var elapsed by remember { mutableStateOf(0L) }
 
     // Battery saver keeps the host's own samples, two a second, and draws nothing in between.
-    val fills = playing && !WatchMotion.batterySaver
+    val fills = playing && !WatchMotion.batterySaver && !WatchMotion.faceObscured
     LaunchedEffect(sample, fills) {
         elapsed = 0L
         if (!fills) return@LaunchedEffect
