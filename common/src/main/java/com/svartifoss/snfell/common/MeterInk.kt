@@ -95,6 +95,9 @@ class MeterInk private constructor(
         private const val STRIP_DARK = .01
         private const val STRIP_LIGHT = .9
 
+        /** How much more black than white goes under it, of 255, to keep it in the colours it has. */
+        private const val TRUER_ON_DARK = 50
+
         private const val MAX_STEPS = 12
         private const val SLACK = .05
 
@@ -140,7 +143,7 @@ class MeterInk private constructor(
             if (ground.lightest <= DARK_ENOUGH || ground.darkest >= LIGHT_ENOUGH) return 0
             val darker = GroundVeil.darken(ground, STRIP_DARK)
             val lighter = GroundVeil.lighten(ground, STRIP_LIGHT)
-            return if (darker ushr 24 <= lighter ushr 24) darker else lighter
+            return if (darker ushr 24 <= (lighter ushr 24) + TRUER_ON_DARK) darker else lighter
         }
 
         /** Whether some colour stands out along all of a meter on [ground]. */
