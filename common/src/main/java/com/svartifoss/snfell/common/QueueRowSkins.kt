@@ -269,8 +269,9 @@ object QueueRowSkins {
                     keyline = if (isPlaying) QueueRowKeyline(lit, 4f, .12f) else null)
             "ink" -> QueueRowSkin(
                     fill = horizontal(listOf(
-                            withAlpha(WHITE, .045f),
-                            withAlpha(tonal(accent, .14f), .72f),
+                            withAlpha(Legibility.inkOver(ground), .045f),
+                            withAlpha(if (RowSurface.isLight(ground)) resting
+                                    else tonal(accent, .14f), .72f),
                             TRANSPARENT)),
                     onColor = if (isPlaying) lit else WHITE,
                     underline = if (isPlaying) {
@@ -387,14 +388,23 @@ object QueueRowSkins {
      * were made on the queue's black, so on a pale cover Outline drew white borders nobody saw.
      */
     private fun seenOn(ground: BackdropBand, designed: QueueRowSkin): QueueRowSkin {
-        val under = WindowColors.groundUnder(designed.fill, ground)
-        val seen = designed.copy(onColor = legibleOnColor(designed, ground))
+        val ink = legibleOnColor(designed, ground)
+        val seen = designed.copy(fill = readable(designed.fill, ink), onColor = ink)
+        val under = WindowColors.groundUnder(seen.fill, ground)
         if (!RowSurface.isLight(under)) return seen
         fun mark(color: Int) = withAlphaOf(color, WindowColors.onGround(color, under, Legibility.GLYPH))
         return seen.copy(
                 border = seen.border?.let { it.copy(color = mark(it.color)) },
                 keyline = seen.keyline?.let { it.copy(color = mark(it.color)) },
                 underline = seen.underline?.let { it.copy(color = mark(it.color)) })
+    }
+
+    /** A blend of the cover's colours can run into one that [ink] is lost on, and there is no ink
+     *  for both ends. That stop moves as far as it has to. */
+    private fun readable(fill: QueueRowFill, ink: Int): QueueRowFill {
+        if (fill !is QueueRowFill.Gradient || fill.colors.any { (it ushr 24) != 0xFF }) return fill
+        val behind = BackdropBand.uniform(Legibility.luminance(ink).toFloat())
+        return fill.copy(colors = fill.colors.map { Legibility.over(it, behind, Legibility.TEXT) })
     }
 
     private fun withAlphaOf(source: Int, color: Int): Int =
