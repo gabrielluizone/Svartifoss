@@ -3882,6 +3882,25 @@ class WatchPreviewView @JvmOverloads constructor(
         if (layer >= 0) canvas.restoreToCount(layer)
     }
 
+    /** The player's own ring, in inks that are seen where all of the cover round it is light.
+     *  Mirrors the watch's `playerRingGround`. */
+    private fun drawPlayerRing(canvas: Canvas, geometry: PreviewGeometry, dp: (Float) -> Float) {
+        val ink = playerRingInk()
+        val layer = if (ink == null) -1 else canvas.saveLayer(null, turnedOver)
+        meterInk = ink
+        drawEdgeSeekRing(canvas, geometry.cx, geometry.cy, geometry.radius, dp)
+        meterInk = null
+        if (layer >= 0) canvas.restoreToCount(layer)
+    }
+
+    private fun playerRingInk(): MeterInk? {
+        if (face in BackgroundLayerStack.SELF_BACKDROP_FACES) return null
+        val small = composedBackdrop() ?: return null
+        val pixels = IntArray(small.width * small.height)
+        small.getPixels(pixels, 0, small.width, 0, 0, small.width, small.height)
+        return GroundPicture(small.width, small.height, pixels).ringInk
+    }
+
     /** Runs [draw], a readout of [style], turned over where [ReadoutPlates] and the ground of
      *  [panel] ask for it. */
     private inline fun drawReadoutOn(
@@ -4108,7 +4127,7 @@ class WatchPreviewView @JvmOverloads constructor(
                 }
                 canvas.restore()
             }
-            PreviewElement.RING -> drawEdgeSeekRing(canvas, cx, cy, geometry.radius, dp)
+            PreviewElement.RING -> drawPlayerRing(canvas, geometry, dp)
             PreviewElement.QUEUE_ROW -> drawElementQueueRow(canvas, geometry, dp)
             PreviewElement.UP_NEXT_ROW -> {
                 drawPanelGround(canvas, geometry, PreviewSurface.QUICK_PANEL)
@@ -4299,9 +4318,7 @@ class WatchPreviewView @JvmOverloads constructor(
                 drawCuratedPlayer(canvas, geometry, dp, demonstratedFace)
             else -> drawClassic(canvas, geometry, dp)
         }
-        if (edgeProgressVisible || ringPreviewForced()) {
-            drawEdgeSeekRing(canvas, geometry.cx, geometry.cy, geometry.radius, dp)
-        }
+        if (edgeProgressVisible || ringPreviewForced()) drawPlayerRing(canvas, geometry, dp)
         if (centerGuideVisible && focusedPreference == MiscPreferences.WEAR_CENTER_TOUCH_SIZE.key) {
             drawCenterTouchArea(canvas, geometry, dp)
         }
@@ -12674,7 +12691,8 @@ class WatchPreviewView @JvmOverloads constructor(
             else -> FixedInk.of(clockColorMode) ?: Color.WHITE
         }
         val alpha = (clockOpacity.coerceIn(10, 100) / 100f * 255f).toInt()
-        return ColorUtils.setAlphaComponent(base, alpha)
+        val chosen = ColorUtils.setAlphaComponent(base, alpha)
+        return sceneLine?.takeIf { it.part == SceneLine.Part.CLOCK }?.clockIn(chosen) ?: chosen
     }
 
     private fun drawSmallClock(

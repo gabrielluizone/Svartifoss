@@ -515,7 +515,7 @@ private fun SceneText(
         SceneLine.Part.CLOCK -> {
             val text = now.clock.orEmpty()
             WithPausedMark(line, now, spec.scaled(size.value), place) {
-                Text(text = text, color = Color(state.clockColor), fontSize = spec.scaled(size.value).sp,
+                Text(text = text, color = Color(line.clockIn(state.clockColor)), fontSize = spec.scaled(size.value).sp,
                         fontFamily = sceneFont(face, line.part, text, line.size, state), maxLines = 1,
                         letterSpacing = if (spec.trackingEm == 0f) TextUnit.Unspecified else spec.trackingEm.em)
             }

@@ -7,6 +7,8 @@ import com.svartifoss.snfell.common.color.Legibility
 import kotlin.math.abs
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -129,6 +131,14 @@ class MeterInkTest {
                         worst(shown, track) >= MeterInk.BESIDE_TRACK - .2)
             }
         }
+    }
+
+    @Test
+    fun `the player's ring is only turned over where all of it lies on light`() {
+        fun ground(color: (Int) -> Long) = GroundPicture(48, 48, IntArray(48 * 48) { color(it).toInt() })
+        assertNotNull(ground { 0xFFF3EEE4 }.ringInk)
+        assertNull("a dark cover", ground { 0xFF2B1B4A }.ringInk)
+        assertNull("a cover that is dark at the bottom", ground { if (it < 48 * 24) 0xFFF3EEE4 else 0xFF15101A }.ringInk)
     }
 
     private companion object {

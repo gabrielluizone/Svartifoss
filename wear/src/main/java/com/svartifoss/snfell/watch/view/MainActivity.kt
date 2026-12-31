@@ -6018,6 +6018,20 @@ class MainActivity : WearCompanionWatchActivity(),
         binding.playerBackground.background = playerBackgroundDrawable(
                 playerBackgroundLayers(), resources.displayMetrics.density)
         updateGlass()
+        if (!overlayActive) binding.seekBar.ground = playerRingGround()
+    }
+
+    /**
+     * What the player's own ring lies on where all of that is light: a pale cover that nothing
+     * darkens, on which a ring in the cover's colours is pale too. Null anywhere else, and the ring
+     * is drawn as its style has it.
+     */
+    private fun playerRingGround(): GroundPicture? {
+        if (screenFace in BackgroundLayerStack.SELF_BACKDROP_FACES) return null
+        val small = composedBackdrop()
+        val pixels = IntArray(small.width * small.height)
+        small.getPixels(pixels, 0, small.width, 0, 0, small.width, small.height)
+        return GroundPicture(small.width, small.height, pixels).takeIf { it.ringInk != null }
     }
 
     private val glassBackdrop by lazy(LazyThreadSafetyMode.NONE) {
@@ -7496,6 +7510,7 @@ class MainActivity : WearCompanionWatchActivity(),
                     overlayActive = false
                     WatchMotion.faceObscured = false
                     activeOverlayKind = null
+                    bringBackViewFace()
 
                     handler.removeMessages(MESSAGE_UPDATE_CLOCK)
                     updateClock()
@@ -7993,8 +8008,8 @@ class MainActivity : WearCompanionWatchActivity(),
         panelGround = picture?.under(veil)
         binding.volumeBar.ground = panelGround
         binding.seekOverlayMeter.ground = panelGround
-        // The edge ring is the player's own, and only the seek panel lends it a ground.
-        binding.seekBar.ground = panelGround.takeIf { kind == OverlayKind.SEEK }
+        // The edge ring is the player's own, which the seek panel borrows.
+        if (kind == OverlayKind.SEEK) binding.seekBar.ground = panelGround
     }
 
     private fun rotaryAction(): RotaryAction = RotaryAction.resolve(
@@ -8048,6 +8063,14 @@ class MainActivity : WearCompanionWatchActivity(),
             // classic album art beneath it for the backdrop's fade-in - read as the cover
             // flashing before the blur appeared. Crossfade it out over the same duration instead:
             // the opaque face keeps occluding the album art until the backdrop has faded fully in.
+            if (screenFace !in composeFaces) {
+                // What the View faces write goes with it: a clear background showed the title and
+                // the time through the panel's own.
+                viewFaceContent.forEach {
+                    it.animate().cancel()
+                    it.animate().alpha(0f).setDuration(OVERLAY_FADE_IN_MS).start()
+                }
+            }
             if (screenFace in composeFaces) {
                 binding.expressiveFace.animate().cancel()
                 binding.expressiveFace.animate()
@@ -8065,6 +8088,17 @@ class MainActivity : WearCompanionWatchActivity(),
         }
     }
 
+    /** The words and the glyphs of the faces made of Views, over their background. */
+    private val viewFaceContent by lazy {
+        listOf(binding.classicTextBlock, binding.idleStateGroup, binding.fourWayTouch)
+    }
+
+    private fun bringBackViewFace() = viewFaceContent.forEach {
+        it.animate().cancel()
+        // The always-on screen gives the text a brightness of its own.
+        if (it !== binding.classicTextBlock || !inAmbient) it.alpha = 1f
+    }
+
     private fun hideOverlay() {
         val quickPanelWasShowing = isQuickActionsPanelShowing()
         // The drag may end with the overlay, so clear the cancel glyph unconditionally rather than
@@ -8078,6 +8112,7 @@ class MainActivity : WearCompanionWatchActivity(),
         WatchMotion.faceObscured = false
         activeOverlayKind = null
         updateDeveloperOverlay()
+        bringBackViewFace()
         // Bring the Compose face and the persistent chrome back (hidden in showOverlay). Ambient
         // handles its own visibility, so only restore when interactive.
         if (!ambientObserver.isAmbient) {
@@ -9960,7 +9995,7 @@ class MainActivity : WearCompanionWatchActivity(),
 
     /** Gives the ring back the look it has on the player, once the seek panel is gone. */
     private fun restoreEdgeRing() {
-        binding.seekBar.ground = null
+        binding.seekBar.ground = playerRingGround()
         binding.seekBar.edgeStrokeScale = 1f
         binding.seekBar.panelStyle = null
         binding.seekBar.panelSkin = null
