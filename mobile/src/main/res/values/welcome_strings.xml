@@ -2,8 +2,8 @@
 <!-- The welcome screen a new install opens on (WelcomeActivity). -->
 <resources>
     <!-- No full stops: a headline and a line under it, not sentences. -->
-    <string name="welcome_headline">Wear your music</string>
-    <string name="welcome_lede">Control every song, follow the lyrics and give your watch a look of its own</string>
+    <string name="welcome_headline">Music, your way</string>
+    <string name="welcome_lede">Queue songs, follow synced lyrics and customize your watch with themes, gestures and shortcuts</string>
     <string name="welcome_start">Get started</string>
     <string name="welcome_restore">Restore backup</string>
 </resources>

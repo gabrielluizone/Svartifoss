@@ -1,11 +1,23 @@
 package com.svartifoss.snfell.quickstart
 
+import androidx.annotation.DrawableRes
+import com.svartifoss.snfell.R
+
+/** Unsplash profiles, in the order they first appear in the slideshow. */
+internal enum class Photographer(val displayName: String, @DrawableRes val portrait: Int) {
+    FILIPKVASNAK("Filip Kvasnak", R.drawable.credit_filipkvasnak),
+    SEANGATZ("Sean Gatz", R.drawable.credit_seangatz),
+    DARKMOON_AFA("Alexander Fastovets", R.drawable.credit_darkmoon_afa),
+    TAMA66("Peter Herrmann", R.drawable.credit_tama66),
+    CHMYPHOTOGRAPHY("chmyphotography", R.drawable.credit_chmyphotography)
+}
+
 /**
  * One photo behind the welcome screen. [key] names its file, `res/drawable-nodpi/welcome_photo_<key>.webp`,
  * and [photographer] and [unsplashId] are its credit, shown in the Credits screen and kept in
  * `licenses/unsplash/README.md` (`WelcomePhotosTest` holds the three together).
  */
-internal data class WelcomePhoto(val key: String, val photographer: String, val unsplashId: String)
+internal data class WelcomePhoto(val key: String, val photographer: Photographer, val unsplashId: String)
 
 /**
  * The pure half of the welcome screen ([WelcomeActivity]): which photos it shows, in what order and
@@ -20,12 +32,12 @@ internal object WelcomeSlideshow {
      * subject is low in its frame, under the buttons, so it comes later in the round.
      */
     val photos: List<WelcomePhoto> = listOf(
-            WelcomePhoto("peak", "Filip Kvasnak", "dvpgwGK7HR8"),
-            WelcomePhoto("waterfall", "Sean Gatz", "8wNRDxo9BOk"),
-            WelcomePhoto("mist", "Filip Kvasnak", "MzXby629N3E"),
-            WelcomePhoto("lamp", "Alexander Fastovets", "HfRZQzAZ0cg"),
-            WelcomePhoto("stars", "Peter Herrmann", "F3J8xS_DlsA"),
-            WelcomePhoto("road", "chmyphotography", "qI5XixBb6TU"),
+            WelcomePhoto("peak", Photographer.FILIPKVASNAK, "dvpgwGK7HR8"),
+            WelcomePhoto("waterfall", Photographer.SEANGATZ, "8wNRDxo9BOk"),
+            WelcomePhoto("mist", Photographer.FILIPKVASNAK, "MzXby629N3E"),
+            WelcomePhoto("lamp", Photographer.DARKMOON_AFA, "HfRZQzAZ0cg"),
+            WelcomePhoto("stars", Photographer.TAMA66, "F3J8xS_DlsA"),
+            WelcomePhoto("road", Photographer.CHMYPHOTOGRAPHY, "qI5XixBb6TU"),
     )
 
     /** How long a photo stays before the next one fades in. */

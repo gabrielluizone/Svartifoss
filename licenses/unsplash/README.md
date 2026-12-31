@@ -23,3 +23,15 @@ competing photo service.
 
 A photo added to `WelcomeSlideshow.photos` needs a row here; `WelcomePhotosTest` checks the two
 against each other and against the files.
+
+## Credits pictures
+
+The Credits screen bundles these 150 × 150 profile pictures from Unsplash for attribution.
+
+- [Filip Kvasnak](https://unsplash.com/@filipkvasnak) (`credit_filipkvasnak.webp`)
+- [Sean Gatz](https://unsplash.com/@seangatz) (`credit_seangatz.webp`)
+- [Alexander Fastovets](https://unsplash.com/@darkmoon_afa) (`credit_darkmoon_afa.webp`)
+- [Peter Herrmann](https://unsplash.com/@tama66) (`credit_tama66.webp`)
+- [chmyphotography](https://unsplash.com/@chmyphotography) (`credit_chmyphotography.webp`)
+
+The [LRCLIB logo](https://lrclib.net/assets/lrclib-370c57eb.png) comes from [LRCLIB](https://lrclib.net/).

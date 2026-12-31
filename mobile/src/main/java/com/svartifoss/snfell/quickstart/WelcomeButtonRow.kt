@@ -36,8 +36,15 @@ class WelcomeButtonRow @JvmOverloads constructor(
             val params = getChildAt(index).layoutParams as LayoutParams
             params.width = if (sideBySide) 0 else LayoutParams.MATCH_PARENT
             params.weight = if (sideBySide) 1f else 0f
-            params.marginStart = if (sideBySide && index > 0) gap else 0
-            params.topMargin = if (!sideBySide && index > 0) gap else 0
+            // LinearLayout reads the physical margins during measurement. A start margin
+            // resolved before this pass can otherwise survive a change to stacked buttons.
+            val space = if (index == 0) 0 else gap
+            val rtl = layoutDirection == LAYOUT_DIRECTION_RTL
+            params.setMargins(
+                    if (sideBySide && !rtl) space else 0,
+                    if (sideBySide) 0 else space,
+                    if (sideBySide && rtl) space else 0,
+                    0)
         }
     }
 }

@@ -37,7 +37,7 @@ class WelcomePhotosTest {
         WelcomeSlideshow.photos.forEach { photo ->
             val row = credits.lines().firstOrNull { it.startsWith("| ${photo.key} |") }
             assertTrue("${photo.key} has no row in licenses/unsplash/README.md", row != null)
-            assertTrue("${photo.key}: credit to ${photo.photographer}", photo.photographer in row!!)
+            assertTrue("${photo.key}: credit to ${photo.photographer}", photo.photographer.displayName in row!!)
             assertTrue("${photo.key}: photo ${photo.unsplashId}", photo.unsplashId in row)
         }
     }

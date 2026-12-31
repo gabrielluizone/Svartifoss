@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- The Credits screen (CreditsActivity), opened from Settings → Data & support. English only for
-     now: the keys wait in the list of translations still to do. -->
+<!-- The Credits screen (CreditsActivity), opened from Settings → Data & support. The credits
+     include the welcome screen photographers. -->
 <resources>
     <string name="credits_title">Credits</string>
     <string name="credits_summary">The people and projects Svartifoss is built on</string>

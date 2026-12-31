@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="credits_title">Créditos</string>
+    <string name="credits_summary">Pessoas e projetos que deram vida ao Svartifoss</string>
+    <string name="credits_origin_category">Como tudo começou</string>
+    <string name="credits_music_center_summary">De matejdro. O Svartifoss dá continuidade a esse app com um novo nome e uma experiência renovada no celular e no Wear OS.</string>
+    <string name="credits_wearutils_summary">De matejdro. Biblioteca para Wear OS usada pelos dois apps.</string>
+    <string name="credits_photos_category">Fotos da tela de boas-vindas</string>
+    <plurals name="credits_photos_summary">
+        <item quantity="one">%1$d foto no Unsplash</item>
+        <item quantity="other">%1$d fotos no Unsplash</item>
+    </plurals>
+    <string name="credits_lyrics_category">Letras</string>
+    <string name="credits_lrclib_summary">Letras sincronizadas encontradas pelo nome da faixa, artista e duração.</string>
+    <string name="credits_code_category">Fontes, bibliotecas e código</string>
+    <string name="credits_licenses_summary">Fontes, bibliotecas e código incluídos no app e suas respectivas licenças</string>
+</resources>

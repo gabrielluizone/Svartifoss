@@ -3,7 +3,6 @@
      with the logo above and the ways in below. WelcomeActivity pads the column: clear of the bars,
      24dp from the sides, and narrowed to the middle on a wide screen. -->
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/welcome_root"
     android:layout_width="match_parent"
@@ -58,8 +57,6 @@
             android:layout_height="wrap_content"
             android:orientation="vertical">
 
-            <!-- The logo in the middle, and an arrow at the end that skips the introduction, in the
-                 place the quick start that follows keeps its own Skip. -->
             <FrameLayout
                 android:id="@+id/welcome_brand"
                 android:layout_width="match_parent"
@@ -97,21 +94,6 @@
                         tools:ignore="UnusedAttribute" />
 
                 </LinearLayout>
-
-                <!-- 48dp to touch around a 24dp arrow; the negative margin lines the arrow up with
-                     the column's edge. Screen readers read it as Skip. -->
-                <ImageButton
-                    android:id="@+id/welcome_skip"
-                    android:layout_width="48dp"
-                    android:layout_height="48dp"
-                    android:layout_gravity="end|center_vertical"
-                    android:layout_marginEnd="-12dp"
-                    android:background="@drawable/welcome_skip_ripple"
-                    android:contentDescription="@string/quick_start_skip"
-                    android:src="@drawable/ic_arrow_forward"
-                    android:tooltipText="@string/quick_start_skip"
-                    app:tint="#FFFFFFFF"
-                    tools:ignore="UnusedAttribute" />
 
             </FrameLayout>
 
@@ -184,7 +166,6 @@
                         android:id="@+id/welcome_start_glass"
                         android:layout_width="0dp"
                         android:layout_height="52dp"
-                        android:layout_marginStart="10dp"
                         android:layout_weight="1">
 
                         <com.google.android.material.button.MaterialButton

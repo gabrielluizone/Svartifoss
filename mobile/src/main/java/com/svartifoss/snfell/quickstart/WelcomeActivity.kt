@@ -22,6 +22,7 @@ import android.view.View
 import android.view.animation.LinearInterpolator
 import android.widget.ImageView
 import android.widget.LinearLayout
+import androidx.activity.addCallback
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AlertDialog
 import androidx.core.app.ActivityOptionsCompat
@@ -53,9 +54,7 @@ import kotlin.math.roundToInt
 /**
  * The first screen of a new install, before the quick start: a photo from edge to edge, the logo
  * above and the ways in below, as the opening screens of banking apps do. Get started goes on to the
- * quick start ([QuickStartActivity]); Restore a backup is for somebody who had Svartifoss before;
- * the arrow at the top (Skip, to a screen reader) goes straight to the app, which then opens the setup check by itself when
- * notification access is missing.
+ * quick start ([QuickStartActivity]). Restore backup brings back a previous setup.
  *
  * [QuickStartPrompt] opens it once, in place of the quick start; the help screen still opens the
  * quick start alone. The photos come from Unsplash ([WelcomeSlideshow.photos], credited in the
@@ -64,7 +63,7 @@ import kotlin.math.roundToInt
  *
  * The buttons carry no colour of the app: they sit side by side ([WelcomeButtonRow]), each on the
  * same pane of frosted glass over the photo ([WelcomeGlass]), with no edge. The logo is in the
- * middle at the top, and the skip arrow at its end, where the quick start keeps its own Skip.
+ * middle at the top.
  */
 class WelcomeActivity : SvtfsActivity(), SystemBars.Handled {
 
@@ -128,7 +127,8 @@ class WelcomeActivity : SvtfsActivity(), SystemBars.Handled {
             restoreLauncher.launch(arrayOf("application/json", "*/*"))
         }
         findViewById<View>(R.id.welcome_scroll).setOnScrollChangeListener { _, _, _, _, _ -> refreshGlass() }
-        findViewById<View>(R.id.welcome_skip).setOnClickListener { finish() }
+        // Back leaves the app at the welcome screen. Only the two actions lead into setup.
+        onBackPressedDispatcher.addCallback(this) { moveTaskToBack(true) }
         findViewById<View>(R.id.welcome_scrim).background = scrim()
 
         lifecycleScope.launch {
