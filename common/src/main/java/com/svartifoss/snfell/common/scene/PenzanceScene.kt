@@ -56,6 +56,8 @@ internal object PenzanceScene : Scene() {
         private val glintY = FloatArray(GLINTS)
         private val glintWide = FloatArray(GLINTS)
         private val glintPace = FloatArray(GLINTS)
+        // The rain falls as fast as the song goes.
+        private val pace = tempoOf(song, .7f, 1.3f)
 
         init {
             val random = SongRandom(SongRandom.seedOf(song.title, song.artist) + 13)
@@ -100,7 +102,7 @@ internal object PenzanceScene : Scene() {
             if (now.details) {
                 canvas.drawRect(0f, 0f, SIZE, SIZE, pen.fill(faded(rain, .05f)))
                 for (drop in 0 until DROPS) {
-                    val y = (dropStart[drop] + now.seconds * dropFall[drop]) % 260f - 20f
+                    val y = (dropStart[drop] + now.seconds * pace * dropFall[drop]) % 260f - 20f
                     val x = dropX[drop]
                     canvas.drawLine(x, y - dropTrail[drop], x + sin(drop.toFloat()) * .6f, y, pen.stroke(faded(rain, .13f), 1.1f))
                     canvas.drawCircle(x, y, dropSize[drop], pen.fill(faded(rain, .38f)))
@@ -146,7 +148,7 @@ internal object PenzanceScene : Scene() {
 
     override fun speed(now: SceneMoment): Float = when {
         !now.playing || now.isMessage -> 0f
-        now.decorated && now.details -> 18f
+        now.decorated && now.details -> 24f
         else -> now.pace(2f * PI.toFloat() * 104f)
     }
 

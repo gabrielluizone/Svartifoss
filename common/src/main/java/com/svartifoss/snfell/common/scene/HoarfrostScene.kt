@@ -60,6 +60,8 @@ internal object HoarfrostScene : Scene() {
         private val flakeFall = FloatArray(FLAKES)
         private val flakeSize = FloatArray(FLAKES)
         private val crystal = Path()
+        // A slow song lets its snow fall slowly, a fast one faster.
+        private val pace = tempoOf(song, .7f, 1.3f)
 
         init {
             val random = SongRandom(SongRandom.seedOf(song.title, song.artist) + 23)
@@ -75,7 +77,7 @@ internal object HoarfrostScene : Scene() {
             val canvas = pen.canvas
             if (now.ground) pen.picture(ground)
             if (now.details) {
-                val time = now.seconds
+                val time = now.seconds * pace
                 for (flake in 0 until FLAKES) {
                     val y = ((flakeY[flake] + time * flakeFall[flake]) % SIZE + SIZE) % SIZE
                     val x = flakeX[flake] + sin(time * .6f + flake) * 4f
@@ -153,7 +155,7 @@ internal object HoarfrostScene : Scene() {
 
     override fun speed(now: SceneMoment): Float = when {
         !now.playing || now.isMessage -> 0f
-        now.decorated && now.details -> 13f
+        now.decorated && now.details -> 17f
         else -> now.pace(right - left)
     }
 

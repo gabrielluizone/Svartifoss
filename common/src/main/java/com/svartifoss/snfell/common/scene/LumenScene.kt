@@ -49,6 +49,8 @@ internal object LumenScene : Scene() {
         private val moteX = FloatArray(MOTES)
         private val moteRise = FloatArray(MOTES)
         private val moteSize = FloatArray(MOTES)
+        // The dust rises as fast as the song goes.
+        private val pace = tempoOf(song, .7f, 1.3f)
 
         init {
             val random = SongRandom.of(song.title, song.artist)
@@ -72,7 +74,7 @@ internal object LumenScene : Scene() {
                 canvas.drawPath(shape, pen.shade(beam, strength))
                 val tall = SIZE + 20f
                 for (mote in 0 until MOTES) {
-                    val y = ((moteY[mote] - now.seconds * moteRise[mote]) % tall + tall) % tall
+                    val y = ((moteY[mote] - now.seconds * pace * moteRise[mote]) % tall + tall) % tall
                     val x = moteX[mote] * 2f * (9f + 63f * y / tall) * .9f
                     val shimmer = (.25f + .5f * abs(sin(now.seconds * .8f + mote))) * strength
                     canvas.drawCircle(x, y, moteSize[mote], pen.fill(faded(light, shimmer)))
@@ -121,7 +123,7 @@ internal object LumenScene : Scene() {
 
     override fun speed(now: SceneMoment): Float = when {
         !now.playing || now.isMessage -> 0f
-        now.decorated && now.details -> 8f
+        now.decorated && now.details -> 10f
         else -> now.pace(LINE)
     }
 

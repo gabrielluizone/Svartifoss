@@ -52,11 +52,13 @@ internal object CalcadaoScene : Scene() {
         private val plateShade = LinearGradient(0f, PLATE - 14f, 0f, PLATE + 18f, faded(0xFF0E1214.toInt(), 0f),
                 faded(0xFF0E1214.toInt(), .86f), Shader.TileMode.CLAMP)
         private val pill = RectF(CENTER - 26f, 12f, CENTER + 26f, 29f)
+        // The waves drift as fast as the song goes.
+        private val pace = tempoOf(song, .7f, 1.3f)
 
         override fun draw(pen: ScenePen, now: SceneMoment) {
             val canvas = pen.canvas
             if (now.ground) {
-                val drift = if (now.details) driftAt(now.seconds) else 0f
+                val drift = if (now.details) driftAt(now.seconds * pace) else 0f
                 pen.picture(waves, -drift, 0f, SIZE + PERIOD, SIZE)
                 canvas.drawPath(plate, pen.shade(plateShade))
                 canvas.drawRoundRect(pill, 8.5f, 8.5f, pen.fill(faded(0xFF0E1214.toInt(), .78f)))
@@ -116,7 +118,7 @@ internal object CalcadaoScene : Scene() {
 
     override fun speed(now: SceneMoment): Float = when {
         !now.playing || now.isMessage -> 0f
-        now.decorated && now.details -> DRIFT
+        now.decorated && now.details -> DRIFT * 1.3f
         else -> now.pace(lineRight - lineLeft)
     }
 

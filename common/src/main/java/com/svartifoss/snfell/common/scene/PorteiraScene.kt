@@ -51,6 +51,8 @@ internal object PorteiraScene : Scene() {
         private val flyX = FloatArray(FIREFLIES)
         private val flyY = FloatArray(FIREFLIES)
         private val flyPhase = FloatArray(FIREFLIES)
+        // The birds fly home as fast as the song goes.
+        private val pace = tempoOf(song, .7f, 1.3f)
 
         init {
             val random = SongRandom(SongRandom.seedOf(song.title, song.artist) + 47)
@@ -80,7 +82,7 @@ internal object PorteiraScene : Scene() {
             if (now.ground) canvas.restore()
             if (now.details) {
                 for (one in 0 until BIRDS) {
-                    val x = ((birdX[one] - now.seconds * birdPace[one]) % (SIZE + 20f) + SIZE + 20f) % (SIZE + 20f) - 10f
+                    val x = ((birdX[one] - now.seconds * pace * birdPace[one]) % (SIZE + 20f) + SIZE + 20f) % (SIZE + 20f) - 10f
                     val wing = 2.6f + 1.4f * sin(now.seconds * 5f + one)
                     bird.rewind()
                     bird.moveTo(x - 4f, birdY[one] - wing * .4f)
@@ -150,7 +152,7 @@ internal object PorteiraScene : Scene() {
 
     override fun speed(now: SceneMoment): Float = when {
         !now.playing || now.isMessage -> 0f
-        now.decorated && now.details -> 9f
+        now.decorated && now.details -> 12f
         else -> now.pace(148f - RISEN)
     }
 
