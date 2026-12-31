@@ -38,6 +38,7 @@ import com.svartifoss.snfell.common.RotaryAction
 import com.svartifoss.snfell.common.model.AutoStartMode
 import com.svartifoss.snfell.config.ConfigBackup
 import com.svartifoss.snfell.config.ConfigBackupSection
+import com.svartifoss.snfell.config.ConfigImport
 import com.svartifoss.snfell.config.DefaultConfigExport
 import com.svartifoss.snfell.config.ActionConfig
 import com.svartifoss.snfell.review.ReviewPrompt
@@ -73,16 +74,13 @@ import com.matejdro.wearutils.logging.LogRetrievalTask
 import com.matejdro.wearutils.preferences.compat.PreferenceFragmentCompatEx
 import com.matejdro.wearutils.preferences.definition.Preferences
 import com.svartifoss.snfell.SvartifossApp
-import com.google.android.gms.wearable.Wearable
 import dagger.android.support.AndroidSupportInjection
 import de.psdev.licensesdialog.LicensesDialog
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.tasks.await
 import kotlinx.coroutines.withContext
-import org.json.JSONObject
 import java.io.IOException
 import timber.log.Timber
 import javax.inject.Inject
@@ -832,65 +830,28 @@ class MiscSettingsFragment : PreferenceFragmentCompatEx() {
     private fun importConfigFrom(uri: Uri) {
         val importedSections: Set<ConfigBackupSection>
         try {
-            val text = requireContext().contentResolver.openInputStream(uri)?.use {
-                it.readBytes().toString(Charsets.UTF_8)
-            } ?: throw java.io.IOException("Could not open input stream")
-
-            importedSections = ConfigBackup.import(
-                    requireContext(), preferenceManager.sharedPreferences!!, JSONObject(text))
+            importedSections = ConfigImport.importFrom(
+                    requireContext(), preferenceManager.sharedPreferences!!, uri)
         } catch (e: Exception) {
             Timber.e(e, "Config import failed")
             Notice.error(requireContext(), R.string.import_config_failed)
             return
         }
 
-        // The button/action-list transmitters only push to the watch when their DataItem is
-        // missing (ButtonConfigTransmitter/ActionListTransmitter.resendIfNeeded). If either of
-        // those sections was imported, the items still hold the OLD config, so the watch would
-        // keep the old buttons until each config was hand-edited and re-saved. Clear them so the
-        // post-restart transmitters re-push the freshly imported config. Wait for the clear to
-        // finish before offering the restart so it isn't cut short by restartApp()'s process exit;
-        // a missing/disconnected watch no-ops.
+        // The watch keeps the old buttons until their DataItems are cleared; that waits for the
+        // clear before offering the restart (see ConfigImport.clearWatchConfigIfNeeded).
         val appContext = requireContext().applicationContext
         lifecycleScope.launch {
-            if (ConfigBackupSection.BUTTONS in importedSections ||
-                    ConfigBackupSection.ACTIONS in importedSections) {
-                try {
-                    clearWatchConfigDataItems(appContext)
-                } catch (e: Exception) {
-                    Timber.w(e, "Could not clear watch config DataItems after import")
-                }
-            }
+            ConfigImport.clearWatchConfigIfNeeded(appContext, importedSections)
 
             AlertDialog.Builder(requireContext())
                 .setTitle(R.string.import_config_done_title)
                 .setMessage(R.string.import_config_done_message)
                 .setCancelable(false)
-                .setPositiveButton(R.string.action_restart_now) { _, _ -> restartApp() }
+                .setPositiveButton(R.string.action_restart_now) { _, _ -> ConfigImport.restartApp(appContext) }
                 .show()
                 .applySvtfsDialogStyling(accent = svtfsRuntimeAccent())
         }
-    }
-
-    /** Removes the playing/stopped button configs and the action list from the watch so the
-     *  transmitters re-send the imported config on next launch (see [importConfigFrom]). */
-    private suspend fun clearWatchConfigDataItems(context: Context) {
-        val dataClient = Wearable.getDataClient(context)
-        for (path in listOf(
-                CommPaths.DATA_PLAYING_ACTION_CONFIG,
-                CommPaths.DATA_STOPPING_ACTION_CONFIG,
-                CommPaths.DATA_LIST_ITEMS
-        )) {
-            dataClient.deleteDataItems(Uri.parse("wear://*$path")).await()
-        }
-    }
-
-    private fun restartApp() {
-        val appContext = requireContext().applicationContext
-        val intent = appContext.packageManager.getLaunchIntentForPackage(appContext.packageName)
-        intent?.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
-        appContext.startActivity(intent)
-        Runtime.getRuntime().exit(0)
     }
 
     private fun initAboutSection() {
