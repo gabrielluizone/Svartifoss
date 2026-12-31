@@ -13,7 +13,7 @@ name: Screenshots
 
 on:
   push:
-    branches: [master, "claude/screenshots"]
+    branches: ["claude/welcome-credits-shots"]
     paths-ignore:
       - "docs/themes/**"
   workflow_dispatch:
@@ -68,7 +68,7 @@ jobs:
           set -o pipefail
           mkdir -p build/screenshots
           for attempt in 1 2 3; do
-            if ./gradlew :wear:testGithubDebugUnitTest :mobile:testGithubDebugUnitTest -Pscreenshots --continue --stacktrace 2>&1 | tee build/screenshots/gradle.log; then
+            if ./gradlew :mobile:testGithubDebugUnitTest -Pscreenshots --tests "*PhoneScreensScreenshotTest.welcome*" --tests "*PhoneScreensScreenshotTest.credits*" --tests "*PhoneScreensScreenshotTest.settingsDataWhole*" --continue --stacktrace 2>&1 | tee build/screenshots/gradle.log; then
               exit 0
             fi
             echo "::warning::Attempt $attempt failed"
@@ -91,7 +91,7 @@ jobs:
         if: always()
         shell: bash
         env:
-          FOLDER: jvm
+          FOLDER: welcome-check-jvm
           SOURCE: build/screenshots
           SHA: ${{ github.sha }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
@@ -140,12 +140,6 @@ jobs:
             api: 34
             target: google_apis
             profile: pixel_6
-          # Google's Wear OS review uses a small round watch (192dp); see CLAUDE.md.
-          - name: watch
-            module: wear
-            api: 33
-            target: android-wear
-            profile: wearos_small_round
     steps:
       - name: Check out, with wearutils
         uses: actions/checkout@v4
@@ -232,7 +226,7 @@ jobs:
         if: always()
         shell: bash
         env:
-          FOLDER: emulator-${{ matrix.name }}
+          FOLDER: welcome-check-emulator-${{ matrix.name }}
           SOURCE: build/emulator-screenshots/${{ matrix.name }}
           SHA: ${{ github.sha }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}

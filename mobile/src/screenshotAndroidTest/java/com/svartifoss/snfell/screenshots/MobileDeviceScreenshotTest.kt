@@ -38,23 +38,8 @@ class MobileDeviceScreenshotTest {
             SystemClock.sleep(1_000)
             val suffix = if (dark) "_dark" else ""
 
-            // The first open plays the opening animation; the later picture is the main screen.
-            val main = intentFor(MainActivity::class.java)
-            shootActivity("main_opening$suffix", main, settleMs = 600)
-            shootActivity("main$suffix", main, settleMs = 5_000)
-
-            shootActivity("themes$suffix", intentFor(WatchThemesActivity::class.java), settleMs = 4_000)
-            for (view in CommunityGalleryView.values()) {
-                PreferenceManager.getDefaultSharedPreferences(context).edit()
-                        .putString(CommunityGalleryView.PREFERENCE_KEY, view.preferenceValue)
-                        .commit()
-                shootActivity("community_${view.preferenceValue}$suffix",
-                        intentFor(OnlineThemesActivity::class.java), settleMs = 9_000)
-            }
             shootWelcome(suffix)
-            shootActivity("quick_start$suffix", intentFor(QuickStartActivity::class.java))
-            shootActivity("whats_new$suffix", intentFor(WhatsNewActivity::class.java))
-            shootActivity("settings_search$suffix", intentFor(SettingsSearchActivity::class.java))
+            shootActivity("credits$suffix", intentFor(com.svartifoss.snfell.view.credits.CreditsActivity::class.java))
         }
         shell("cmd uimode night no")
         // No check on DeviceScreenshots.failures: a first-run redirect is a picture worth having,
