@@ -311,7 +311,7 @@
 
 
         <provider
-            android:authorities="com.svartifoss.snfell.logs"
+            android:authorities="${applicationId}.logs"
             android:name="androidx.core.content.FileProvider"
             android:exported="false"
             android:grantUriPermissions="true">
