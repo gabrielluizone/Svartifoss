@@ -4,6 +4,7 @@ import androidx.annotation.StringRes
 import com.svartifoss.snfell.R
 import com.svartifoss.snfell.common.ArchivedFaces
 import com.svartifoss.snfell.common.ThemeAppearance
+import com.svartifoss.snfell.common.ThemeKey
 import com.svartifoss.snfell.common.scene.SceneFaces
 
 /** One selectable face in the on-watch picker. */
@@ -25,7 +26,7 @@ data class WatchFaceOption(
     val isCustomTheme: Boolean get() = key.startsWith(CUSTOM_PREFIX)
 
     companion object {
-        const val CUSTOM_PREFIX = "custom:"
+        const val CUSTOM_PREFIX = ThemeKey.CUSTOM_PREFIX
     }
 }
 
@@ -81,15 +82,20 @@ object WatchFaceCatalog {
      * Retired faces ([ArchivedFaces]) are dropped: they are hidden from the phone's picker too, and
      * offering a face that is known to misbehave is worse than a shorter list. The exception is the
      * face already in use - if someone is on an archived one, a picker that cannot show what they
-     * have reads as a bug. The phone can reveal the rest behind its developer switch; the watch
+     * have reads as a bug - and the favorites, which were asked for by name. The phone can reveal the rest behind its developer switch; the watch
      * cannot, since that key is phone-local and never synced.
      */
     /** The display name of one face, or null for a key with no label entry. */
     fun labelFor(faceKey: String): Int? = LABELS[faceKey] ?: SceneFaces.of(faceKey)?.label
 
-    fun builtInOptions(activeFace: String): List<WatchFaceOption> =
+    fun builtInOptions(
+            activeFace: String,
+            favorites: Collection<String> = emptyList()
+    ): List<WatchFaceOption> =
             ThemeAppearance.ALLOWED_BASE_FACES.mapNotNull { key ->
-                if (key in ArchivedFaces.KEYS && key != activeFace) return@mapNotNull null
+                if (key in ArchivedFaces.KEYS && key != activeFace && key !in favorites) {
+                    return@mapNotNull null
+                }
                 labelFor(key)?.let { WatchFaceOption(key, it, baseFace = key) }
             }
 

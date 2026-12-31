@@ -37,11 +37,13 @@ class WatchFaceCatalogTest {
     }
 
     @Test
-    fun `an archived face is offered only while it is the one in use`() {
+    fun `an archived face is offered only while it is in use or a favorite`() {
         val archived = ArchivedFaces.KEYS.first()
 
         assertTrue(archived !in WatchFaceCatalog.builtInOptions(activeFace = "classic").map { it.key })
         assertTrue(archived in WatchFaceCatalog.builtInOptions(activeFace = archived).map { it.key })
+        assertTrue(archived in WatchFaceCatalog
+                .builtInOptions(activeFace = "classic", favorites = listOf(archived)).map { it.key })
     }
 
     @Test
