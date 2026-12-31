@@ -130,6 +130,7 @@
 
 ### Fixed
 
+- **The quick panel and the queue scroll more smoothly on the watch.** Turning the crown on the quick panel no longer brakes and pulls away on every step, the player under the panel stops redrawing while it is covered, and the queue's rows no longer all redraw at the start and end of every scroll.
 - **A full review of both apps.** Among what it fixed:
   - With the notification timeout set to 0 (never close), the popup on the watch never appeared. It now opens and stays until dismissed, and a long notification ends in an ellipsis instead of running out of the card.
   - The crown on the volume and progress screens follows your crown sensitivity, like the player's own overlays. It used to be about two and a half times faster.
