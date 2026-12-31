@@ -3,6 +3,8 @@ package com.svartifoss.snfell.screenshots
 import android.os.SystemClock
 import androidx.preference.PreferenceManager
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import com.svartifoss.snfell.notifications.Announcement
+import com.svartifoss.snfell.notifications.AnnouncementStore
 import com.svartifoss.snfell.quickstart.QuickStartActivity
 import com.svartifoss.snfell.quickstart.WelcomeActivity
 import com.svartifoss.snfell.screenshots.DeviceScreenshots.context
@@ -11,6 +13,7 @@ import com.svartifoss.snfell.screenshots.DeviceScreenshots.shell
 import com.svartifoss.snfell.screenshots.DeviceScreenshots.shootActivity
 import com.svartifoss.snfell.view.credits.CreditsActivity
 import com.svartifoss.snfell.view.mainactivity.MainActivity
+import com.svartifoss.snfell.view.notifications.NotificationsActivity
 import com.svartifoss.snfell.view.settings.MiscSettingsFragment
 import com.svartifoss.snfell.view.settings.SettingsSearchActivity
 import com.svartifoss.snfell.view.watchface.theme.CommunityGalleryView
@@ -24,7 +27,7 @@ import org.junit.runner.RunWith
  * The real phone app on an emulator, `SvartifossApp` and all: the opening and main screen, the
  * theme library, Community themes in each of its four views (live catalogue from GitHub Pages),
  * the welcome screen with each of its photos, the quick guide, What's new, Settings search, Settings'
- * Data & support and Credits, in light and then dark, and the welcome screen once more with large
+ * Data & support, the bell's window and Credits, in light and then dark, and the welcome screen once more with large
  * text on a narrow screen. Run by the emulator
  * workflow; pictures are pulled from [DeviceScreenshots.DIR].
  */
@@ -56,6 +59,7 @@ class MobileDeviceScreenshotTest {
                         intentFor(OnlineThemesActivity::class.java), settleMs = 9_000)
             }
             shootSettingsData(suffix)
+            shootBell(suffix)
             shootWelcome(suffix, photos = WELCOME_PHOTOS)
             shootActivity("quick_start$suffix", intentFor(QuickStartActivity::class.java))
             shootActivity("whats_new$suffix", intentFor(WhatsNewActivity::class.java))
@@ -100,6 +104,21 @@ class MobileDeviceScreenshotTest {
             DeviceScreenshots.capture("settings_data${suffix}__failed")
             DeviceScreenshots.failures += "settings_data$suffix: ${e.javaClass.simpleName}: ${e.message}"
         }
+    }
+
+    /** The bell: its window with nothing in it, then two announcements (the main screen showing
+     *  the unread mark, and the window listing them). Ids carry [suffix], so the dark pass gets
+     *  unread ones of its own. */
+    private fun shootBell(suffix: String) {
+        if (suffix.isEmpty()) shootActivity("bell_empty", intentFor(NotificationsActivity::class.java))
+        val now = System.currentTimeMillis()
+        AnnouncementStore.record(context, Announcement(id = "older$suffix", title = "Svartifoss 4.4.4",
+                body = "Glance and KitKat are new player layouts, and the centre touch area can now be made smaller.",
+                url = "https://github.com/gabrielluizone/Svartifoss/releases", sentAt = now - 3 * 86_400_000L))
+        AnnouncementStore.record(context, Announcement(id = "newer$suffix", title = "Happy new year",
+                body = "Svartifoss 5 is on its way, with twenty new layouts drawn for the watch.", sentAt = now - 3_600_000L))
+        shootActivity("main_bell_unread$suffix", intentFor(MainActivity::class.java), settleMs = 4_000)
+        shootActivity("bell$suffix", intentFor(NotificationsActivity::class.java))
     }
 
     /** The welcome screen moves to its next photo every six seconds or so (a 6 s hold, plus the
