@@ -753,8 +753,8 @@ class CircularProgressSeekBar : View {
 
     private val meterGround = MeterGround()
 
-    /** What the ring lies on while a seek panel is up - see [CircularVolumeBar.ground]. Null on the
-     *  player, whose own ring is coloured by the face. */
+    /** What the ring lies on while a seek panel is up - see [CircularVolumeBar.ground]. On the
+     *  player it has one only where all of it is light. */
     var ground: GroundPicture?
         get() = meterGround.picture
         set(value) {

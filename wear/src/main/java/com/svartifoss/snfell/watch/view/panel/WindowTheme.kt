@@ -34,7 +34,6 @@ import com.svartifoss.snfell.common.AppearanceContext
 import com.svartifoss.snfell.common.FaceScopedPreferences
 import com.svartifoss.snfell.common.MiscPreferences
 import com.svartifoss.snfell.common.PaletteTransforms
-import com.svartifoss.snfell.common.RowSurface
 import com.svartifoss.snfell.common.QueueAppearance
 import com.svartifoss.snfell.common.QueueRowAppearance
 import com.svartifoss.snfell.common.QueueRowFill
@@ -42,6 +41,7 @@ import com.svartifoss.snfell.common.QueueRowLayout
 import com.svartifoss.snfell.common.QueueRowSkin
 import com.svartifoss.snfell.common.QueueRowSkins
 import com.svartifoss.snfell.common.QueueStyles
+import com.svartifoss.snfell.common.RowSurface
 import com.svartifoss.snfell.common.ThemeAppearance
 import com.svartifoss.snfell.common.WindowColors
 import com.svartifoss.snfell.common.color.BackdropBand

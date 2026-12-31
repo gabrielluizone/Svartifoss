@@ -47,4 +47,15 @@ class SceneLineTest {
         val two = line(SceneLine.Part.TITLE, y = 130f, size = 30f, top = 90f, lines = 2)
         assertTrue(two.sizeAt(1f, setting = 1f) < one.sizeAt(1f, setting = 1f))
     }
+
+    @Test
+    fun `the clock is written in the scene's ink on light paper, unless a colour was chosen for it`() {
+        val white = 0xB3FFFFFF.toInt()
+        val onPaper = line(SceneLine.Part.CLOCK, y = 20f, size = 12f, top = 9f).copy(color = 0x802A2016.toInt())
+        val onBlack = onPaper.copy(color = 0xB3FFF0DC.toInt())
+        assertEquals("as clear as the setting has it", 0xB32A2016.toInt(), onPaper.clockIn(white))
+        assertEquals(white, onBlack.clockIn(white))
+        val chosen = 0xFFE2504A.toInt()
+        assertEquals(chosen, onPaper.clockIn(chosen))
+    }
 }

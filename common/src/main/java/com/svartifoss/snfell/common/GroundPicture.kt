@@ -2,6 +2,7 @@ package com.svartifoss.snfell.common
 
 import com.svartifoss.snfell.common.color.BackdropBand
 import com.svartifoss.snfell.common.color.Legibility
+import kotlin.math.min
 
 /**
  * What a screen's ground came out as, read small: the cover, every wash and shading over it and the
@@ -58,6 +59,15 @@ class GroundPicture(val width: Int, val height: Int, private val pixels: IntArra
             }
         }
         return BackdropBand.of(samples, count) ?: reading
+    }
+
+    /** The inks of a ring drawn round the rim where all of that is light, so that it is only seen
+     *  turned over. Null where any of it is dark. */
+    val ringInk: MeterInk? by lazy {
+        val rim = along(
+                listOf(MeterTrack.Arc(width / 2f, height / 2f, min(width, height) * .48f, -90f, 360f)),
+                width.toFloat(), height.toFloat())
+        MeterInk.on(rim).takeIf { it.mirrored && it.bed == 0 }
     }
 
     /** The colour the middle of the screen averages to, for what lies there on a clear capsule. */

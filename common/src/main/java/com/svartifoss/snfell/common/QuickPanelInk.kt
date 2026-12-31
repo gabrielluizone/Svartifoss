@@ -124,8 +124,13 @@ object QuickPanelInk {
     /**
      * [ink] kept legible on a capsule of [fill] (any alpha, 0 for none) drawn over [under], keeping
      * its hue and chroma - unchanged when it already reads there ([Legibility.on]). Glyph contrast
-     * by default (WCAG 3:1, icons and large labels).
+     * by default (WCAG 3:1, icons and large labels). White and black have no hue to keep, so one
+     * gives way to the other instead of stopping at the first grey that can be made out.
      */
-    fun legible(ink: Int, fill: Int, under: Int, minRatio: Double = Legibility.GLYPH): Int =
-            Legibility.on(ink, Legibility.composite(fill, under or BLACK), minRatio)
+    fun legible(ink: Int, fill: Int, under: Int, minRatio: Double = Legibility.GLYPH): Int {
+        val behind = Legibility.composite(fill, under or BLACK)
+        val neutral = (ink shr 16 and 0xFF) == (ink and 0xFF) && (ink shr 8 and 0xFF) == (ink and 0xFF)
+        return if (neutral && !Legibility.meets(ink or BLACK, behind, minRatio)) Legibility.ink(behind)
+                else Legibility.on(ink, behind, minRatio)
+    }
 }
