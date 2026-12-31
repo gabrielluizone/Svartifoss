@@ -411,7 +411,6 @@
     <string name="setting_screen_buttons_opacity">Прозрачность мини-кнопок</string>
     <string name="setting_screen_buttons_opacity_description">Непрозрачность всей группы мини-кнопок (0–100%%). Сейчас <![CDATA[<b>%1$s%%</b>]]>.</string>
     <string name="quick_panel_row_title">Панель быстрых действий</string>
-    <string name="quick_panel_config_hint">Это кнопки панели, открываемой двойным касанием центра экрана часов. Нажмите на строку, чтобы выбрать её действие («Нет» скрывает её); удерживайте, чтобы восстановить значение по умолчанию.</string>
     <string name="quick_panel_slot_1">Кнопка 1</string>
     <string name="quick_panel_slot_2">Кнопка 2</string>
     <string name="quick_panel_slot_3">Кнопка 3</string>
@@ -3156,7 +3155,6 @@
     <string name="quick_sheet_actions_mode">Показать как</string>
     <string name="quick_sheet_actions_hint">В списке каждое действие на панели помещается в строку. Кнопка делает панель короткой: одна кнопка открывает полное меню. Чтобы вообще убрать меню из панели, удалите этот блок.</string>
     <string name="quick_sheet_remove">Удалить этот блок</string>
-    <string name="quick_sheet_done">Готово</string>
     <string name="quick_tool_speed">Скорость</string>
     <string name="quick_tool_sleep">Таймер сна</string>
     <string name="quick_tool_lyrics">Текст</string>

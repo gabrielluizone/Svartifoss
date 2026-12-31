@@ -497,7 +497,6 @@ Kung nararanasan mo ito, maaari mong i-enable ang opsyong ito para tuluyang i-di
     <string name="setting_screen_buttons_opacity_description">Opacity ng buong mini-button group (0–100%%). Kasalukuyang <![CDATA[<b>%1$s%%</b>]]>.</string>
     <string name="quick_panel_row_title">Panel ng mabilisang action</string>
     <string name="quick_panel_link_summary">I-double-tap ang gitna ng watch screen para buksan ito. I-tap dito para i-set up ang apat nitong slot sa Actions.</string>
-    <string name="quick_panel_config_hint">Ito ang mga button sa panel na binubuksan sa pag-double-tap sa gitna ng watch screen. I-tap ang row para piliin ang action nito (itatago ito ng \"None\"); long-press para ibalik ang default.</string>
     <string name="quick_panel_slot_1">Pindutan 1</string>
     <string name="quick_panel_slot_2">Pindutan 2</string>
     <string name="quick_panel_slot_3">Pindutan 3</string>
@@ -3188,7 +3187,6 @@ Tuwing pina-vibrate ng Vibration Center ang relo, magpapakita ang Svartifoss ng 
     <string name="quick_sheet_actions_mode">Ipakita bilang</string>
     <string name="quick_sheet_actions_hint">Inilalagay ng isang listahan ang bawat aksyon sa panel bilang isang hilera. Pinapanatili ng isang button na maikli ang panel: isang button na nagbubukas ng buong menu. Upang tuluyang lumabas ang menu sa panel, alisin ang block na ito.</string>
     <string name="quick_sheet_remove">Alisin ang block na ito</string>
-    <string name="quick_sheet_done">Tapos na</string>
     <string name="quick_tool_speed">Bilis</string>
     <string name="quick_tool_sleep">Timer ng pagtulog</string>
     <string name="quick_tool_lyrics">Mga liriko</string>

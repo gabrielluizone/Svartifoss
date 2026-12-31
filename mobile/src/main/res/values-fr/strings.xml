@@ -497,7 +497,6 @@ Si cela vous arrive, vous pouvez activer cette option pour désactiver complète
     <string name="setting_screen_buttons_opacity_description">Opacité de l’ensemble du groupe de mini-boutons (0–100%%). Valeur actuelle : <![CDATA[<b>%1$s%%</b>]]>.</string>
     <string name="quick_panel_row_title">Panneau d’actions rapides</string>
     <string name="quick_panel_link_summary">Touchez deux fois le centre de l’écran de la montre pour l’ouvrir. Touchez ici pour configurer ses quatre emplacements dans Actions.</string>
-    <string name="quick_panel_config_hint">Il s’agit des boutons du panneau ouvert par une double pression au centre de l’écran de la montre. Touchez une ligne pour choisir son action (« Aucun » la masque) ; appuyez longuement pour rétablir la valeur par défaut.</string>
     <string name="quick_panel_slot_1">Bouton 1</string>
     <string name="quick_panel_slot_2">Bouton 2</string>
     <string name="quick_panel_slot_3">Bouton 3</string>
@@ -3188,7 +3187,6 @@ Chaque fois que Vibration Center fait vibrer la montre, Svartifoss affiche une f
     <string name="quick_sheet_actions_mode">Afficher en tant que</string>
     <string name="quick_sheet_actions_hint">Une liste met chaque action sur le panneau sous forme de ligne. Un bouton maintient le panneau court : un bouton qui ouvre le menu complet. Pour quitter complètement le menu du panneau, supprimez ce bloc.</string>
     <string name="quick_sheet_remove">Supprimer ce bloc</string>
-    <string name="quick_sheet_done">Terminé</string>
     <string name="quick_tool_speed">Vitesse</string>
     <string name="quick_tool_sleep">Minuteur</string>
     <string name="quick_tool_lyrics">Paroles</string>

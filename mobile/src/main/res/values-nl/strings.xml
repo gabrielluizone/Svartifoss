@@ -414,7 +414,6 @@
     <string name="setting_screen_buttons_opacity">Dekking miniknoppen</string>
     <string name="setting_screen_buttons_opacity_description">Dekking van de hele groep miniknoppen (0–100%%). Momenteel <![CDATA[<b>%1$s%%</b>]]>.</string>
     <string name="quick_panel_row_title">Snelle-actiespaneel</string>
-    <string name="quick_panel_config_hint">Dit zijn de knoppen van het paneel dat wordt geopend door dubbel te tikken op het midden van het horlogescherm. Tik op een rij om de actie ervan te kiezen (\"Geen\" verbergt hem); houd vast om de standaard te herstellen.</string>
     <string name="quick_panel_slot_1">Knop 1</string>
     <string name="quick_panel_slot_2">Knop 2</string>
     <string name="quick_panel_slot_3">Knop 3</string>
@@ -3148,7 +3147,6 @@
     <string name="quick_sheet_actions_mode">Tonen als</string>
     <string name="quick_sheet_actions_hint">Een lijst zet elke actie op een rij op het paneel. Een knop houdt het paneel kort: één knop die het volledige menu opent. Om het menu helemaal uit het paneel te verwijderen, verwijdert u dit blok.</string>
     <string name="quick_sheet_remove">Verwijder dit blok</string>
-    <string name="quick_sheet_done">Klaar</string>
     <string name="quick_tool_speed">Snelheid</string>
     <string name="quick_tool_sleep">Slaaptimer</string>
     <string name="quick_tool_lyrics">Songteksten</string>

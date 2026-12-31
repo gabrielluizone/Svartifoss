@@ -477,7 +477,6 @@
     <string name="setting_screen_buttons_opacity_description">Neprozirnost cijele grupe mini gumba (0–100%%). Trenutačno <![CDATA[<b>%1$s%%</b>]]>.</string>
     <string name="quick_panel_row_title">Panel brzih radnji</string>
     <string name="quick_panel_link_summary">Otvorite dvostrukim dodirom sredine zaslona sata. Dodirnite ovdje da postavite njegova četiri mjesta u Radnjama.</string>
-    <string name="quick_panel_config_hint">Ovo su gumbi na ploči koja se otvara dvostrukim dodirom sredine zaslona sata. Dodirnite red za odabir radnje („Ništa“ je skriva); dugim pritiskom vratite zadano.</string>
     <string name="quick_panel_slot_1">Gumb 1</string>
     <string name="quick_panel_slot_2">Gumb 2</string>
     <string name="quick_panel_slot_3">Gumb 3</string>
@@ -3169,7 +3168,6 @@
     <string name="quick_sheet_actions_mode">Prikaži kao</string>
     <string name="quick_sheet_actions_hint">Popis stavlja svaku akciju na ploču kao redak. Gumb čini ploču kratkom: jedan gumb koja otvara cijeli izbornik. Da biste potpuno izostavili izbornik iz ploče, uklonite ovaj blok.</string>
     <string name="quick_sheet_remove">Ukloni ovaj blok</string>
-    <string name="quick_sheet_done">Gotovo</string>
     <string name="quick_tool_speed">Brzina</string>
     <string name="quick_tool_sleep">Mjerač vremena</string>
     <string name="quick_tool_lyrics">Tekstovi pjesama</string>

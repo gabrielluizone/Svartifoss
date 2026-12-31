@@ -499,7 +499,6 @@ Pokud se s tím setkáváte, můžete touto možností dvojité stisknutí v amb
     <string name="setting_screen_buttons_opacity_description">Krytí celé skupiny mini tlačítek (0–100%%). Aktuálně <![CDATA[<b>%1$s%%</b>]]>.</string>
     <string name="quick_panel_row_title">Panel rychlých akcí</string>
     <string name="quick_panel_link_summary">Dvojitým klepnutím na střed obrazovky hodinek jej otevřete. Klepnutím zde nastavíte jeho čtyři pozice v Akcích.</string>
-    <string name="quick_panel_config_hint">Toto jsou tlačítka na panelu otevřeném dvojitým klepnutím na střed obrazovky hodinek. Klepnutím na řádek zvolíte jeho akci (\"Žádná\" jej skryje); dlouhým stisknutím obnovíte výchozí hodnotu.</string>
     <string name="quick_panel_slot_1">Tlačítko 1</string>
     <string name="quick_panel_slot_2">Tlačítko 2</string>
     <string name="quick_panel_slot_3">Tlačítko 3</string>
@@ -3196,7 +3195,6 @@ Kdykoli Vibration Center zavibruje hodinkami, Svartifoss zobrazí vyskakovací o
     <string name="quick_sheet_actions_mode">Zobrazit jako</string>
     <string name="quick_sheet_actions_hint">Seznam umístí každou akci na panel jako řádek. Tlačítko udržuje panel krátký: jedno tlačítko, která otevírá celou nabídku. Chcete-li nabídku z panelu úplně opustit, odstraňte tento blok.</string>
     <string name="quick_sheet_remove">Odebrat tento blok</string>
-    <string name="quick_sheet_done">Hotovo</string>
     <string name="quick_tool_speed">Rychlost</string>
     <string name="quick_tool_sleep">Časovač</string>
     <string name="quick_tool_lyrics">texty</string>

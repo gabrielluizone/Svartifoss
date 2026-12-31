@@ -505,7 +505,6 @@
     <string name="setting_screen_buttons_opacity">Opacidade dos mini botões</string>
     <string name="setting_screen_buttons_opacity_description">Opacidade do conjunto inteiro de mini botões (0–100%%). Atualmente <![CDATA[<b>%1$s%%</b>]]>.</string>
     <string name="quick_panel_row_title">Painel de ações rápidas</string>
-    <string name="quick_panel_config_hint">Esses são os botões do painel aberto ao tocar duas vezes no centro da tela do relógio. Toque em uma linha para escolher sua ação (\"Nenhuma\" a esconde); toque e segure para restaurar o padrão.</string>
     <string name="quick_panel_slot_1">Botão 1</string>
     <string name="quick_panel_slot_2">Botão 2</string>
     <string name="quick_panel_slot_3">Botão 3</string>
@@ -593,7 +592,6 @@
     <string name="quick_sheet_actions_mode">Mostrar como</string>
     <string name="quick_sheet_actions_hint">A lista coloca cada ação no painel como uma linha. O botão deixa o painel curto: um botão que abre o menu completo. Para tirar o menu do painel de vez, remova este bloco.</string>
     <string name="quick_sheet_remove">Remover este bloco</string>
-    <string name="quick_sheet_done">Pronto</string>
 
     <string name="quick_tool_speed">Velocidade</string>
     <string name="quick_tool_sleep">Temporizador</string>

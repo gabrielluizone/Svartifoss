@@ -129,6 +129,8 @@ class QuickPanelEditorActivity : SvtfsActivity(),
     override fun onCreate(savedInstanceState: Bundle?) {
         AndroidInjection.inject(this)
         super.onCreate(savedInstanceState)
+        // The action picker can outlive this process; without this its answer had no slot to go to.
+        pendingSlot = savedInstanceState?.getInt(STATE_PENDING_SLOT, -1) ?: -1
         setContentView(R.layout.activity_quick_panel_editor)
 
         prefs = PreferenceManager.getDefaultSharedPreferences(this)
@@ -486,6 +488,9 @@ class QuickPanelEditorActivity : SvtfsActivity(),
                 }
                 addSwitchRow(content, R.string.quick_sheet_seek_bar, block.seekShowsBar) { checked ->
                     update(block.withOption(QuickPanelStack.OPTION_BAR, if (checked) "1" else "0"))
+                    // Rebuilt like every other row, so the next chip edits the block as it is now
+                    // rather than the copy captured before this switch, which undid it.
+                    buildSheetContent(content, type)
                 }
             }
 
@@ -697,8 +702,24 @@ class QuickPanelEditorActivity : SvtfsActivity(),
         persist()
         Notice.done(this, getString(R.string.quick_panel_editor_removed, getString(titleOf(type))),
                 action = Notice.Action(R.string.quick_panel_editor_undo) {
-                    blocks = ArrayList(blocks).also { it.add(index.coerceAtMost(it.size), removed) }
-                    persist()
+                    // Through the store, not this page's list: the editor may have been closed and
+                    // reopened since, and its old list would overwrite the edits made after. And
+                    // never a second copy of a block added back meanwhile - the stack parser
+                    // refuses duplicates, which would throw the whole layout away.
+                    val current = QuickPanelStack.editable(
+                            Preferences.getString(prefs, MiscPreferences.WEAR_QUICK_PANEL_BLOCKS))
+                    if (current.any { it.type == removed.type }) return@Action
+                    val restored = current.toMutableList()
+                    restored.add(index.coerceAtMost(restored.size), removed)
+                    prefs.edit()
+                            .putString(MiscPreferences.WEAR_QUICK_PANEL_BLOCKS.key,
+                                    QuickPanelStack.encode(restored))
+                            .apply()
+                    if (!isDestroyed) {
+                        blocks = restored
+                        preview.refresh(MiscPreferences.WEAR_QUICK_PANEL_BLOCKS.key)
+                        blockAdapter.notifyDataSetChanged()
+                    }
                 })
     }
 
@@ -823,7 +844,13 @@ class QuickPanelEditorActivity : SvtfsActivity(),
         return chip
     }
 
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        outState.putInt(STATE_PENDING_SLOT, pendingSlot)
+    }
+
     companion object {
+        private const val STATE_PENDING_SLOT = "pending_slot"
         private const val MENU_RESTORE = 1
         private const val EXTRA_SHOW_BLOCKS = "show_blocks"
 

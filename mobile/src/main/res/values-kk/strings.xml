@@ -496,7 +496,6 @@ Svartifoss хабарландыруларыңыздың мазмұнын ешқ�
     <string name="setting_screen_buttons_opacity_description">Бүкіл шағын түймелер тобының мөлдірлігі (0–100%%). Қазір <![CDATA[<b>%1$s%%</b>]]>.</string>
     <string name="quick_panel_row_title">Жылдам әрекеттер панелі</string>
     <string name="quick_panel_link_summary">Ашу үшін сағат экранының ортасын екі рет түртіңіз. Actions ішінде төрт ұясын баптау үшін осы жерді түртіңіз.</string>
-    <string name="quick_panel_config_hint">Бұл — сағат экранының ортасын екі рет түрткенде ашылатын панель түймелері. Әрекетін таңдау үшін жолды түртіңіз (\"Ешқайсысы\" оны жасырады); әдепкіні қайтару үшін ұзақ басыңыз.</string>
     <string name="quick_panel_slot_1">Түйме 1</string>
     <string name="quick_panel_slot_2">Түйме 2</string>
     <string name="quick_panel_slot_3">Түйме 3</string>
@@ -3184,7 +3183,6 @@ Vibration Center сағатты дірілдеткен сайын, Svartifoss х
     <string name="quick_sheet_actions_mode">ретінде көрсету</string>
     <string name="quick_sheet_actions_hint">Тізім панельдегі әрбір әрекетті жол ретінде қояды. Түйме панельді қысқа ұстайды: толық мәзірді ашатын бір түйме. Мәзірді панельден мүлдем шығару үшін осы блокты алып тастаңыз.</string>
     <string name="quick_sheet_remove">Бұл блокты жою</string>
-    <string name="quick_sheet_done">Дайын</string>
     <string name="quick_tool_speed">Жылдамдығы</string>
     <string name="quick_tool_sleep">Ұйқы таймері</string>
     <string name="quick_tool_lyrics">Ән мәтіні</string>

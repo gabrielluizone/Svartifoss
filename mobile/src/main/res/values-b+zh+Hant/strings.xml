@@ -475,7 +475,6 @@
     <string name="setting_screen_buttons_opacity_description">整個迷你按鈕群組的不透明度（0–100%%）。目前為 <![CDATA[<b>%1$s%%</b>]]>。</string>
     <string name="quick_panel_row_title">快速動作面板</string>
     <string name="quick_panel_link_summary">雙擊手錶螢幕中央即可開啟。點此在「動作」中設定四個欄位。</string>
-    <string name="quick_panel_config_hint">這些是雙擊手錶螢幕中央後開啟之面板上的按鈕。點按一列以選擇動作（「無」會隱藏）；長按可還原預設值。</string>
     <string name="quick_panel_slot_1">按鈕 1</string>
     <string name="quick_panel_slot_2">按鈕 2</string>
     <string name="quick_panel_slot_3">按鈕 3</string>
@@ -3161,7 +3160,6 @@
     <string name="quick_sheet_actions_mode">顯示為</string>
     <string name="quick_sheet_actions_hint">清單將面板上的每個操作作為一行。一個按鈕使面板變得簡短：一個按鈕即可開啟完整的選單。若要將選單完全保留在面板之外，請刪除此區塊。</string>
     <string name="quick_sheet_remove">刪除該區塊</string>
-    <string name="quick_sheet_done">完成</string>
     <string name="quick_tool_speed">速度</string>
     <string name="quick_tool_sleep">睡眠定時器</string>
     <string name="quick_tool_lyrics">歌詞</string>

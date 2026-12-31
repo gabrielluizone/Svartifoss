@@ -408,7 +408,6 @@
     <string name="setting_screen_buttons_opacity">迷你按钮不透明度</string>
     <string name="setting_screen_buttons_opacity_description">整个迷你按钮组的不透明度（0–100%%）。当前为 <![CDATA[<b>%1$s%%</b>]]>。</string>
     <string name="quick_panel_row_title">快捷操作面板</string>
-    <string name="quick_panel_config_hint">这些是双击手表屏幕中央打开的面板上的按钮。点按某一行可选择其操作（「无」会将其隐藏）；长按可恢复默认设置。</string>
     <string name="quick_panel_slot_1">按钮 1</string>
     <string name="quick_panel_slot_2">按钮 2</string>
     <string name="quick_panel_slot_3">按钮 3</string>
@@ -3144,7 +3143,6 @@
     <string name="quick_sheet_actions_mode">显示为</string>
     <string name="quick_sheet_actions_hint">列表将面板上的每个操作作为一行。一个按钮使面板变得简短：一个按钮即可打开完整的菜单。要将菜单完全保留在面板之外，请删除此块。</string>
     <string name="quick_sheet_remove">删除该块</string>
-    <string name="quick_sheet_done">完成</string>
     <string name="quick_tool_speed">速度</string>
     <string name="quick_tool_sleep">睡眠定时器</string>
     <string name="quick_tool_lyrics">歌词</string>

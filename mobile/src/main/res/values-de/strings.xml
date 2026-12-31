@@ -410,7 +410,6 @@
     <string name="setting_screen_buttons_opacity">Deckkraft der Mini-Tasten</string>
     <string name="setting_screen_buttons_opacity_description">Deckkraft der gesamten Mini-Tasten-Gruppe (0–100%%). Aktuell <![CDATA[<b>%1$s%%</b>]]>.</string>
     <string name="quick_panel_row_title">Schnellaktionspanel</string>
-    <string name="quick_panel_config_hint">Das sind die Tasten des Panels, das durch Doppeltippen in der Mitte des Uhrenbildschirms geöffnet wird. Tippe auf eine Zeile, um ihre Aktion zu wählen („Keine“ blendet sie aus); lang drücken, um den Standard wiederherzustellen.</string>
     <string name="quick_panel_slot_1">Taste 1</string>
     <string name="quick_panel_slot_2">Taste 2</string>
     <string name="quick_panel_slot_3">Taste 3</string>
@@ -3149,7 +3148,6 @@
     <string name="quick_sheet_actions_mode">Als</string>
     <string name="quick_sheet_actions_hint">Eine Liste stellt jede Aktion auf dem Panel als Zeile dar. Ein Knopf hält das Panel kurz: ein Knopf, der das vollständige Menü öffnet. Um das Menü ganz aus dem Panel zu entfernen, entfernen Sie diesen Block.</string>
     <string name="quick_sheet_remove">Entfernen Sie diesen Block</string>
-    <string name="quick_sheet_done">Fertig</string>
     <string name="quick_tool_speed">Geschwindigkeit</string>
     <string name="quick_tool_sleep">Timer</string>
     <string name="quick_tool_lyrics">Songtext</string>

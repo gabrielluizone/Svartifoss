@@ -475,7 +475,6 @@
     <string name="setting_screen_buttons_opacity_description">ความทึบของกลุ่มปุ่มขนาดเล็กทั้งหมด (0–100%%) ปัจจุบัน <![CDATA[<b>%1$s%%</b>]]></string>
     <string name="quick_panel_row_title">แผงการทำงานด่วน</string>
     <string name="quick_panel_link_summary">แตะสองครั้งตรงกลางหน้าจอนาฬิกาเพื่อเปิด แตะที่นี่เพื่อตั้งค่าสี่ช่องใน การทำงาน</string>
-    <string name="quick_panel_config_hint">นี่คือปุ่มบนแผงที่เปิดด้วยการแตะสองครั้งตรงกลางหน้าจอนาฬิกา แตะแถวเพื่อเลือกการทำงาน (\"ไม่มี\" จะซ่อนปุ่ม) กดค้างเพื่อคืนค่าเริ่มต้น</string>
     <string name="quick_panel_slot_1">ปุ่ม 1</string>
     <string name="quick_panel_slot_2">ปุ่ม 2</string>
     <string name="quick_panel_slot_3">ปุ่ม 3</string>
@@ -3161,7 +3160,6 @@
     <string name="quick_sheet_actions_mode">แสดงเป็น</string>
     <string name="quick_sheet_actions_hint">รายการจะทำให้ทุกการกระทำบนแผงเป็นแถว ปุ่มทำให้แผงควบคุมสั้น: ปุ่มเดียวที่เปิดเมนูทั้งหมด หากต้องการออกจากเมนูทั้งหมด ให้ลบบล็อกนี้ออก</string>
     <string name="quick_sheet_remove">ลบบล็อกนี้</string>
-    <string name="quick_sheet_done">เสร็จแล้ว</string>
     <string name="quick_tool_speed">ความเร็ว</string>
     <string name="quick_tool_sleep">ตั้งเวลาปิดเครื่อง</string>
     <string name="quick_tool_lyrics">เนื้อเพลง</string>

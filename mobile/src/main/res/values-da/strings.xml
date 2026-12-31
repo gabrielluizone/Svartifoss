@@ -476,7 +476,6 @@
     <string name="setting_screen_buttons_opacity_description">Opaciteten for hele gruppen af miniknapper (0–100%%). Aktuelt <![CDATA[<b>%1$s%%</b>]]>.</string>
     <string name="quick_panel_row_title">Panel med hurtige handlinger</string>
     <string name="quick_panel_link_summary">Dobbelttryk midt på urskærmen for at åbne det. Tryk her for at konfigurere de fire pladser under Handlinger.</string>
-    <string name="quick_panel_config_hint">Dette er knapperne i panelet, der åbnes ved at dobbelttrykke midt på urskærmen. Tryk på en række for at vælge handling (\"Ingen\" skjuler den); hold nede for at gendanne standarden.</string>
     <string name="quick_panel_slot_1">Knap 1</string>
     <string name="quick_panel_slot_2">Knap 2</string>
     <string name="quick_panel_slot_3">Knap 3</string>
@@ -3165,7 +3164,6 @@
     <string name="quick_sheet_actions_mode">Vis som</string>
     <string name="quick_sheet_actions_hint">En liste sætter hver handling på panelet som en række. En knap holder panelet kort: en knap, der åbner den fulde menu. Fjern denne blok for at forlade menuen helt fra panelet.</string>
     <string name="quick_sheet_remove">Fjern denne blok</string>
-    <string name="quick_sheet_done">Udført</string>
     <string name="quick_tool_speed">Hastighed</string>
     <string name="quick_tool_sleep">Sleep-timer</string>
     <string name="quick_tool_lyrics">Sangtekster</string>

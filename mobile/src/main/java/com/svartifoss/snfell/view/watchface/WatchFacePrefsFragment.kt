@@ -94,7 +94,6 @@ import com.svartifoss.snfell.view.settings.UserFontStore
 import com.svartifoss.snfell.common.WatchTypography
 import com.svartifoss.snfell.music.PlaylistShortcutStorage
 import androidx.core.content.ContextCompat
-import androidx.core.content.res.ResourcesCompat
 import com.svartifoss.snfell.view.SvtfsAccent
 import com.svartifoss.snfell.view.applySvtfsDialogStyling
 import com.svartifoss.snfell.view.lookup.OnlineLookup
@@ -4629,46 +4628,6 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
     }
 
     /**
-     * One generated picker row, matching the rows inflated from `SvtfsGestureButton`.
-     *
-     * The attribute belongs to the Material library's R, not the app's - the app's R.attr has no
-     * such entry and resolving it against the wrong one is a compile error, not a silently
-     * unstyled button.
-     */
-    private fun newEditorChoiceRow(key: String, onClick: () -> Unit): MaterialButton =
-            MaterialButton(
-                    requireContext(),
-                    null,
-                    com.google.android.material.R.attr.materialButtonOutlinedStyle).apply {
-                layoutParams = LinearLayout.LayoutParams(
-                        LinearLayout.LayoutParams.MATCH_PARENT,
-                        resources.getDimensionPixelSize(R.dimen.editor_row_height)
-                ).apply { topMargin = resources.getDimensionPixelSize(R.dimen.editor_row_gap) }
-                isAllCaps = false
-                maxLines = 1
-                ellipsize = android.text.TextUtils.TruncateAt.END
-                typeface = ResourcesCompat.getFont(requireContext(), R.font.google_sans)
-                // The same google_sans metric fix SvtfsGestureButton carries, and for the same
-                // reason: this font's ascent leaves the label riding a few dp high in a
-                // fixed-height row, so a picker row built here sat visibly higher in its box than
-                // the identical-looking rows inflated from that style.
-                includeFontPadding = false
-                // 12sp, and the insets zeroed to match SvtfsGestureButton. A MaterialButton keeps
-                // 6dp of inset top and bottom by default, which leaves a 48dp row only 36dp of
-                // content box; a 13sp line plus its font padding overran that, and an overrun is
-                // exactly what makes a button report a scroll range and paint a thumb down its own
-                // edge. Nothing here scrolls.
-                textSize = 12f
-                insetTop = 0
-                insetBottom = 0
-                isVerticalScrollBarEnabled = false
-                isHorizontalScrollBarEnabled = false
-                tag = key
-                setOnClickListener { onClick() }
-            }
-
-
-    /**
      * Replaces the eleven Background rows with the artwork underneath and the stack over it, on
      * the same terms as [initTypographyEditor] and its three siblings.
      */
@@ -5468,7 +5427,23 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
             Notice.error(context, R.string.custom_album_art_error)
             return
         }
-        PreferenceManager.getDefaultSharedPreferences(context.applicationContext).edit()
+        val prefs = PreferenceManager.getDefaultSharedPreferences(context.applicationContext)
+        // Android limits how many lasting grants an app holds, so the one this pick replaces is
+        // given back - unless the other custom-artwork row still points at it.
+        val previous = prefs.getString(key, null)
+        val otherKey = if (key == MiscPreferences.CUSTOM_ALBUM_ART_FOLDER.key) {
+            MiscPreferences.CUSTOM_ALBUM_ART_IMAGE.key
+        } else {
+            MiscPreferences.CUSTOM_ALBUM_ART_FOLDER.key
+        }
+        if (!previous.isNullOrBlank() && previous != uri.toString() &&
+                previous != prefs.getString(otherKey, null)) {
+            runCatching {
+                context.contentResolver.releasePersistableUriPermission(
+                        android.net.Uri.parse(previous), Intent.FLAG_GRANT_READ_URI_PERMISSION)
+            }
+        }
+        prefs.edit()
                 .putString(key, uri.toString())
                 .apply()
         Notice.done(context, if (key == MiscPreferences.CUSTOM_ALBUM_ART_FOLDER.key) {

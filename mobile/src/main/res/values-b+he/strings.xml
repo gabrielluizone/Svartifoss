@@ -477,7 +477,6 @@
     <string name="setting_screen_buttons_opacity_description">אטימות כל קבוצת הכפתורים הקטנים (0–100%%). כרגע <![CDATA[<b>%1$s%%</b>]]>.</string>
     <string name="quick_panel_row_title">חלונית פעולות מהירות</string>
     <string name="quick_panel_link_summary">הקש פעמיים על מרכז מסך השעון כדי לפתוח. הקש כאן כדי להגדיר את ארבעת המקומות ב\"פעולות\".</string>
-    <string name="quick_panel_config_hint">אלה הכפתורים בלוח שנפתח בהקשה כפולה על מרכז מסך השעון. הקש על שורה כדי לבחור פעולה (\"ללא\" מסתיר אותה); לחיצה ארוכה משחזרת את ברירת המחדל.</string>
     <string name="quick_panel_slot_1">כפתור 1</string>
     <string name="quick_panel_slot_2">כפתור 2</string>
     <string name="quick_panel_slot_3">כפתור 3</string>
@@ -3169,7 +3168,6 @@
     <string name="quick_sheet_actions_mode">הצג בתור</string>
     <string name="quick_sheet_actions_hint">רשימה מעמידה כל פעולה בלוח בתור שורה. כפתור שומר על הפאנל קצר: כפתור אחד שפותח את התפריט המלא. כדי להשאיר את התפריט מחוץ לחלונית לגמרי, הסר את החסימה הזו.</string>
     <string name="quick_sheet_remove">הסר את החסימה הזו</string>
-    <string name="quick_sheet_done">בוצע</string>
     <string name="quick_tool_speed">מהירות</string>
     <string name="quick_tool_sleep">טיימר שינה</string>
     <string name="quick_tool_lyrics">מילים</string>

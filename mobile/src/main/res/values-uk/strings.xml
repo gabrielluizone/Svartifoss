@@ -478,7 +478,6 @@
     <string name="setting_screen_buttons_opacity_description">Непрозорість усієї групи мінікнопок (0–100%%). Зараз <![CDATA[<b>%1$s%%</b>]]>.</string>
     <string name="quick_panel_row_title">Панель швидких дій</string>
     <string name="quick_panel_link_summary">Відкривається подвійним торканням центру екрана годинника. Торкніться тут, щоб налаштувати чотири слоти в розділі «Дії».</string>
-    <string name="quick_panel_config_hint">Це кнопки панелі, що відкривається подвійним торканням центру екрана годинника. Торкніться рядка, щоб вибрати дію («Немає» приховує її); довге натискання відновлює типове значення.</string>
     <string name="quick_panel_slot_1">Кнопка 1</string>
     <string name="quick_panel_slot_2">Кнопка 2</string>
     <string name="quick_panel_slot_3">Кнопка 3</string>
@@ -3173,7 +3172,6 @@
     <string name="quick_sheet_actions_mode">Показати як</string>
     <string name="quick_sheet_actions_hint">Список розміщує кожну дію на панелі у вигляді рядка. Кнопка робить панель короткою: одна кнопка відкриває повне меню. Щоб взагалі залишити меню поза панеллю, зніміть цей блок.</string>
     <string name="quick_sheet_remove">Видалити цей блок</string>
-    <string name="quick_sheet_done">Виконано</string>
     <string name="quick_tool_speed">Швидкість</string>
     <string name="quick_tool_sleep">Таймер сну</string>
     <string name="quick_tool_lyrics">Тексти пісень</string>

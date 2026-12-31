@@ -446,7 +446,6 @@
     <string name="setting_screen_buttons_opacity_description">Ógegnsæi alls smáhnappahópsins (0–100%%). Núna <![CDATA[<b>%1$s%%</b>]]>.</string>
     <string name="quick_panel_row_title">Flýtiaðgerðaspjald</string>
     <string name="quick_panel_link_summary">Tvísmelltu á miðju úraskjásins til að opna það. Ýttu hér til að setja upp fjóra reiti þess í Aðgerðum.</string>
-    <string name="quick_panel_config_hint">Þetta eru hnapparnir á spjaldinu sem opnast með tvísmelli á miðju úraskjásins. Ýttu á línu til að velja aðgerð hennar (\"Ekkert\" felur hana); haltu inni til að endurheimta sjálfgefið.</string>
     <string name="quick_panel_slot_1">Hnappur 1</string>
     <string name="quick_panel_slot_2">Hnappur 2</string>
     <string name="quick_panel_slot_3">Hnappur 3</string>
@@ -3159,7 +3158,6 @@
     <string name="quick_sheet_actions_mode">Sýna sem</string>
     <string name="quick_sheet_actions_hint">Listi setur allar aðgerðir á spjaldið sem röð. Hnappur heldur spjaldinu stuttum: einn hnappur sem opnar alla valmyndina. Til að sleppa valmyndinni alveg af spjaldinu skaltu fjarlægja þennan blokk.</string>
     <string name="quick_sheet_remove">Fjarlægðu þennan blokk</string>
-    <string name="quick_sheet_done">Lokið</string>
     <string name="quick_tool_speed">hraði</string>
     <string name="quick_tool_sleep">Svefntímamælir</string>
     <string name="quick_tool_lyrics">Textar</string>

@@ -477,7 +477,6 @@
     <string name="setting_screen_buttons_opacity_description">Непрозирност целе групе мини дугмади (0–100%%). Тренутно <![CDATA[<b>%1$s%%</b>]]>.</string>
     <string name="quick_panel_row_title">Панел брзих радњи</string>
     <string name="quick_panel_link_summary">Отворите двоструким додиром средине екрана сата. Додирните овде да подесите његова четири места у Радњама.</string>
-    <string name="quick_panel_config_hint">Ово су дугмад на панелу који се отвара двоструким додиром средине екрана сата. Додирните ред да изаберете радњу („Ништа“ је сакрива); дугим притиском вратите подразумевано.</string>
     <string name="quick_panel_slot_1">Дугме 1</string>
     <string name="quick_panel_slot_2">Дугме 2</string>
     <string name="quick_panel_slot_3">Дугме 3</string>
@@ -3169,7 +3168,6 @@
     <string name="quick_sheet_actions_mode">Прикажи као</string>
     <string name="quick_sheet_actions_hint">Листа ставља сваку радњу на панел као ред. Дугме држи таблу кратком: једно дугме која отвара цео мени. Да бисте потпуно изоставили мени ван панела, уклоните овај блок.</string>
     <string name="quick_sheet_remove">Уклоните овај блок</string>
-    <string name="quick_sheet_done">Готово</string>
     <string name="quick_tool_speed">Брзина</string>
     <string name="quick_tool_sleep">Тајмер за спавање</string>
     <string name="quick_tool_lyrics">Текстови песама</string>

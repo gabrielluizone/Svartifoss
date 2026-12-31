@@ -409,7 +409,6 @@
     <string name="setting_screen_buttons_opacity">Αδιαφάνεια μίνι κουμπιών</string>
     <string name="setting_screen_buttons_opacity_description">Αδιαφάνεια ολόκληρης της ομάδας μίνι κουμπιών (0–100%%). Αυτή τη στιγμή <![CDATA[<b>%1$s%%</b>]]>.</string>
     <string name="quick_panel_row_title">Πάνελ γρήγορων ενεργειών</string>
-    <string name="quick_panel_config_hint">Αυτά είναι τα κουμπιά του πάνελ που ανοίγει με διπλό πάτημα στο κέντρο της οθόνης του ρολογιού. Πατήστε μια γραμμή για να επιλέξετε την ενέργειά της (\"Καμία\" την αποκρύπτει)· κρατήστε πατημένο για επαναφορά της προεπιλογής.</string>
     <string name="quick_panel_slot_1">Κουμπί 1</string>
     <string name="quick_panel_slot_2">Κουμπί 2</string>
     <string name="quick_panel_slot_3">Κουμπί 3</string>
@@ -3148,7 +3147,6 @@
     <string name="quick_sheet_actions_mode">Εμφάνιση ως</string>
     <string name="quick_sheet_actions_hint">Μια λίστα τοποθετεί κάθε ενέργεια στον πίνακα ως μια σειρά. Ένα κουμπί κρατά τον πίνακα σύντομο: ένα κουμπί που ανοίγει το πλήρες μενού. Για να αφήσετε το μενού εντελώς έξω από τον πίνακα, αφαιρέστε αυτό το μπλοκ.</string>
     <string name="quick_sheet_remove">Κατάργηση αυτού του μπλοκ</string>
-    <string name="quick_sheet_done">Ολοκληρώθηκε</string>
     <string name="quick_tool_speed">Ταχύτητα</string>
     <string name="quick_tool_sleep">Χρονοδιακόπτης</string>
     <string name="quick_tool_lyrics">Στίχοι</string>

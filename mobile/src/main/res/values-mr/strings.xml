@@ -949,7 +949,6 @@
     <string name="setting_screen_buttons_opacity_description">संपूर्ण मिनी-बटण समूहाची अपारदर्शकता (0–100%%). सध्या &lt;b>%1$s%%&lt;/b>.</string>
     <string name="quick_panel_row_title">द्रुत क्रिया पॅनेल</string>
     <string name="quick_panel_link_summary">ते उघडण्यासाठी घड्याळाच्या स्क्रीनच्या मध्यभागी दोनदा टॅप करा. Actions मध्ये त्याचे चार स्लॉट सेट करण्यासाठी येथे टॅप करा.</string>
-    <string name="quick_panel_config_hint">ही त्या पॅनेलवरील बटणे आहेत जो घड्याळाच्या स्क्रीनच्या मध्यभागी दोनदा टॅप केल्यावर उघडतो. एखादी रांग टॅप करून तिची क्रिया निवडा (\"काहीही नाही\" ती लपवते); डीफॉल्ट परत आणण्यासाठी दीर्घ दाबा.</string>
     <string name="quick_panel_slot_1">बटण 1</string>
     <string name="quick_panel_slot_2">बटण 2</string>
     <string name="quick_panel_slot_3">बटण 3</string>
@@ -2525,7 +2524,6 @@
     <string name="quick_sheet_actions_mode">म्हणून दाखवा</string>
     <string name="quick_sheet_actions_hint">सूची पॅनेलवर प्रत्येक क्रिया एका ओळीत ठेवते. एक बटण पॅनेल लहान ठेवते: एक बटण जी पूर्ण मेनू उघडते. मेनू पूर्णपणे पॅनेलच्या बाहेर सोडण्यासाठी, हा ब्लॉक काढा.</string>
     <string name="quick_sheet_remove">हा ब्लॉक काढा</string>
-    <string name="quick_sheet_done">पूर्ण झाले</string>
     <string name="quick_tool_speed">गती</string>
     <string name="quick_tool_sleep">स्लीप टाइमर</string>
     <string name="quick_tool_lyrics">गीत</string>

@@ -475,7 +475,6 @@
     <string name="setting_screen_buttons_opacity_description">전체 미니 버튼 그룹의 불투명도(0~100%%)입니다. 현재 <![CDATA[<b>%1$s%%</b>]]>입니다.</string>
     <string name="quick_panel_row_title">빠른 동작 패널</string>
     <string name="quick_panel_link_summary">시계 화면 중앙을 두 번 탭하면 열립니다. 여기를 탭해 동작에서 4개의 슬롯을 설정하세요.</string>
-    <string name="quick_panel_config_hint">시계 화면 중앙을 두 번 탭해 여는 패널의 버튼입니다. 행을 탭하여 동작을 선택하세요(\"없음\"은 숨김). 길게 누르면 기본값으로 복원됩니다.</string>
     <string name="quick_panel_slot_1">버튼 1</string>
     <string name="quick_panel_slot_2">버튼 2</string>
     <string name="quick_panel_slot_3">버튼 3</string>
@@ -3161,7 +3160,6 @@
     <string name="quick_sheet_actions_mode">다음으로 표시</string>
     <string name="quick_sheet_actions_hint">목록은 패널의 모든 작업을 행으로 표시합니다. 버튼은 패널을 짧게 유지합니다. 전체 메뉴를 여는 버튼 하나입니다. 메뉴를 패널에서 완전히 없애려면 이 블록을 제거하세요.</string>
     <string name="quick_sheet_remove">이 블록을 제거하세요</string>
-    <string name="quick_sheet_done">완료</string>
     <string name="quick_tool_speed">속도</string>
     <string name="quick_tool_sleep">취침 타이머</string>
     <string name="quick_tool_lyrics">가사</string>

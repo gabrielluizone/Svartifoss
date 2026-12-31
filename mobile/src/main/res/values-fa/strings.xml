@@ -409,7 +409,6 @@
     <string name="setting_screen_buttons_opacity">شفافیت دکمه‌های کوچک</string>
     <string name="setting_screen_buttons_opacity_description">شفافیت کل گروه دکمه‌های کوچک (۰ تا ۱۰۰٪). اکنون <![CDATA[<b>%1$s٪</b>]]>.</string>
     <string name="quick_panel_row_title">پنل اقدامات سریع</string>
-    <string name="quick_panel_config_hint">این‌ها دکمه‌های پنلی هستند که با دو بار ضربه زدن به مرکز صفحه ساعت باز می‌شود. برای انتخاب اقدام هر ردیف روی آن ضربه بزنید («هیچ‌کدام» آن را پنهان می‌کند)؛ برای بازگرداندن پیش‌فرض نگه دارید.</string>
     <string name="quick_panel_slot_1">دکمه ۱</string>
     <string name="quick_panel_slot_2">دکمه ۲</string>
     <string name="quick_panel_slot_3">دکمه ۳</string>
@@ -3148,7 +3147,6 @@
     <string name="quick_sheet_actions_mode">نمایش به عنوان</string>
     <string name="quick_sheet_actions_hint">فهرستی هر عمل را در پانل به عنوان یک ردیف قرار می دهد. یک دکمه پانل را کوتاه نگه می دارد: یک دکمه که منوی کامل را باز می کند. برای اینکه منو به طور کلی از پانل خارج شود، این بلوک را حذف کنید.</string>
     <string name="quick_sheet_remove">حذف این بلوک</string>
-    <string name="quick_sheet_done">انجام شد</string>
     <string name="quick_tool_speed">سرعت</string>
     <string name="quick_tool_sleep">تایمر خواب</string>
     <string name="quick_tool_lyrics">متن ترانه</string>

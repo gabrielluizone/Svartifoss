@@ -476,7 +476,6 @@
     <string name="setting_screen_buttons_opacity_description">পুরো মিনি-বাটন গ্রুপের অপাসিটি (0–100%%)। বর্তমানে <![CDATA[<b>%1$s%%</b>]]>।</string>
     <string name="quick_panel_row_title">কুইক অ্যাকশন প্যানেল</string>
     <string name="quick_panel_link_summary">ঘড়ির স্ক্রিনের মাঝখানে ডাবল-ট্যাপ করে খুলুন। Actions-এ এর চারটি স্লট সেট করতে এখানে ট্যাপ করুন।</string>
-    <string name="quick_panel_config_hint">এগুলো ঘড়ির স্ক্রিনের মাঝখানে ডাবল-ট্যাপ করলে খোলা প্যানেলের বাটন। অ্যাকশন বাছতে একটি সারি ট্যাপ করুন (\"কিছু নয়\" লুকিয়ে দেয়); ডিফল্ট ফিরিয়ে আনতে দীর্ঘ-চাপ দিন।</string>
     <string name="quick_panel_slot_1">বাটন ১</string>
     <string name="quick_panel_slot_2">বাটন ২</string>
     <string name="quick_panel_slot_3">বাটন ৩</string>
@@ -3165,7 +3164,6 @@
     <string name="quick_sheet_actions_mode">হিসাবে দেখান</string>
     <string name="quick_sheet_actions_hint">একটি তালিকা প্যানেলের প্রতিটি ক্রিয়াকে সারি হিসাবে রাখে৷ একটি বোতাম প্যানেল ছোট রাখে: একটি বোতাম যা সম্পূর্ণ মেনু খোলে। প্যানেল থেকে মেনুটি সম্পূর্ণভাবে ছেড়ে দিতে, এই ব্লকটি সরান।</string>
     <string name="quick_sheet_remove">এই ব্লকটি সরান</string>
-    <string name="quick_sheet_done">হয়ে গেছে</string>
     <string name="quick_tool_speed">গতি</string>
     <string name="quick_tool_sleep">স্লিপ টাইমার</string>
     <string name="quick_tool_lyrics">গানের কথা</string>

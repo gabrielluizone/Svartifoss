@@ -166,10 +166,6 @@ internal data class RingState(
  */
 internal object PlayerEditorModel {
 
-    /** The Details rows, derived rather than declared. See the class doc. */
-    val metadataKeys: List<String> =
-            TrackMetadataFields.Group.entries.map { it.preferenceKey }
-
     /**
      * Faces whose own composition draws a resting inner progress element.
      *

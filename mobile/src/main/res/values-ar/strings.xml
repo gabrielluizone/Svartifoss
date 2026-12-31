@@ -501,7 +501,6 @@ Svartifoss — أعمدة بازلت سوداء
     <string name="setting_screen_buttons_opacity_description">شفافية مجموعة الأزرار المصغّرة بالكامل (0–100%%). حاليًا <![CDATA[<b>%1$s%%</b>]]>.</string>
     <string name="quick_panel_row_title">لوحة الإجراءات السريعة</string>
     <string name="quick_panel_link_summary">انقر نقرًا مزدوجًا على وسط شاشة الساعة لفتحها. انقر هنا لإعداد خاناتها الأربع في «الإجراءات».</string>
-    <string name="quick_panel_config_hint">هذه هي أزرار اللوحة التي تُفتح بالنقر المزدوج على وسط شاشة الساعة. انقر على صف لاختيار إجرائه (\"بلا\" يخفيه)؛ واضغط مطولًا لاستعادة الإعداد الافتراضي.</string>
     <string name="quick_panel_slot_1">الزر 1</string>
     <string name="quick_panel_slot_2">الزر 2</string>
     <string name="quick_panel_slot_3">الزر 3</string>
@@ -3204,7 +3203,6 @@ Svartifoss — أعمدة بازلت سوداء
     <string name="quick_sheet_actions_mode">إظهار كـ</string>
     <string name="quick_sheet_actions_hint">تقوم القائمة بوضع كل إجراء على اللوحة كصف. زر واحد يبقي اللوحة قصيرة: زر واحد يفتح القائمة الكاملة. لترك القائمة خارج اللوحة تمامًا، قم بإزالة هذه الكتلة.</string>
     <string name="quick_sheet_remove">قم بإزالة هذه الكتلة</string>
-    <string name="quick_sheet_done">تم</string>
     <string name="quick_tool_speed">السرعة</string>
     <string name="quick_tool_sleep">مؤقت النوم</string>
     <string name="quick_tool_lyrics">كلمات الأغاني</string>

@@ -949,7 +949,6 @@
     <string name="setting_screen_buttons_opacity_description">Opacity ـی هەموو گروپی mini-button (0–100%%). ئێستا &lt;b>%1$s%%&lt;/b>.</string>
     <string name="quick_panel_row_title">پانێڵی کردارە خێراکان</string>
     <string name="quick_panel_link_summary">بۆ کردنەوەی دووجار لە ناوەڕاستی شاشەی کاتژمێر بدە. لێرە بدە بۆ ڕێکخستنی چوار خانەکەی لە Actions.</string>
-    <string name="quick_panel_config_hint">ئەمانە دوگمەکانی ئەو panel ـەن کە بە دووجار دان لە ناوەڕاستی شاشەی کاتژمێر دەکرێتەوە. لە ڕیزێک بدە بۆ هەڵبژاردنی کردارەکەی (\"هیچ\" دەیشارێتەوە)؛ بۆ گەڕاندنەوەی بنەڕەت درێژ لێبدە.</string>
     <string name="quick_panel_slot_1">دوگمە 1</string>
     <string name="quick_panel_slot_2">دوگمە 2</string>
     <string name="quick_panel_slot_3">دوگمە 3</string>
@@ -2525,7 +2524,6 @@
     <string name="quick_sheet_actions_mode">وەک</string>
     <string name="quick_sheet_actions_hint">لیستێک هەموو کردارێک لەسەر پانێڵەکە وەک ڕیزێک دادەنێت. دوگمەیەک پانێڵەکە کورت دەکاتەوە: یەک دوگمە کە مینیوی تەواو دەکاتەوە. بۆ ئەوەی مینیوەکە بە تەواوی لە دەرەوەی پانێڵەکە بەجێبهێڵیت، ئەم بلۆکە لابەرە.</string>
     <string name="quick_sheet_remove">ئەم بلۆکە لابەرە</string>
-    <string name="quick_sheet_done">تەواو</string>
     <string name="quick_tool_speed">خێرایی</string>
     <string name="quick_tool_sleep">کاتی خەوتن</string>
     <string name="quick_tool_lyrics">تێکستەکان</string>

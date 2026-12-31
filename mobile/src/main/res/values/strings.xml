@@ -736,7 +736,6 @@
     <string name="setting_screen_buttons_opacity_description">Opacity of the entire mini-button group (0–100%%). Currently <![CDATA[<b>%1$s%%</b>]]>.</string>
     <string name="quick_panel_row_title">Quick actions panel</string>
     <string name="quick_panel_link_summary">Double-tap the centre of the watch screen to open it. Tap here to choose what it holds and in what order.</string>
-    <string name="quick_panel_config_hint">These are the buttons on the panel opened by double-tapping the center of the watch screen. Tap a row to choose its action (\"None\" hides it); long-press to restore the default.</string>
     <string name="quick_panel_slot_1">Button 1</string>
     <string name="quick_panel_slot_2">Button 2</string>
     <string name="quick_panel_slot_3">Button 3</string>
@@ -828,7 +827,6 @@
     <string name="quick_sheet_actions_mode">Show as</string>
     <string name="quick_sheet_actions_hint">A list puts every action on the panel as a row. A button keeps the panel short: one pill that opens the full menu. To leave the menu out of the panel altogether, remove this block.</string>
     <string name="quick_sheet_remove">Remove this block</string>
-    <string name="quick_sheet_done">Done</string>
 
     <string name="quick_tool_speed">Speed</string>
     <string name="quick_tool_sleep">Sleep</string>

@@ -1269,13 +1269,13 @@ class WatchFaceFragment : Fragment() {
         }
         val appContext = context.applicationContext
         viewLifecycleOwner.lifecycleScope.launch {
-            val bytes = withContext(Dispatchers.IO) {
+            // Read and decoded together off the main thread: the decode is artwork-sized.
+            val decoded = withContext(Dispatchers.IO) {
                 CustomArtworkSource.previewArtwork(appContext, source)
+                        ?.let { SampledBitmaps.decode(it, OnlineArtworkFetcher.MAX_ARTWORK_PX) }
             }
             if (_binding == null || key != customBackdropKey) return@launch
-            customBackdrop = bytes?.let {
-                SampledBitmaps.decode(it, OnlineArtworkFetcher.MAX_ARTWORK_PX)
-            }
+            customBackdrop = decoded
             pushNowPlaying(mediaController?.metadata)
         }
     }

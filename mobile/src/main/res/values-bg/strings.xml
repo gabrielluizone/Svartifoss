@@ -476,7 +476,6 @@
     <string name="setting_screen_buttons_opacity_description">Непрозрачност на цялата група мини бутони (0–100%%). В момента <![CDATA[<b>%1$s%%</b>]]>.</string>
     <string name="quick_panel_row_title">Панел за бързи действия</string>
     <string name="quick_panel_link_summary">Отворете с двойно докосване в центъра на екрана на часовника. Докоснете тук, за да настроите четирите му позиции в „Действия“.</string>
-    <string name="quick_panel_config_hint">Това са бутоните в панела, отварян с двойно докосване в центъра на екрана. Докоснете ред, за да изберете действие („Няма“ го скрива); задръжте, за да възстановите стойността по подразбиране.</string>
     <string name="quick_panel_slot_1">Бутон 1</string>
     <string name="quick_panel_slot_2">Бутон 2</string>
     <string name="quick_panel_slot_3">Бутон 3</string>
@@ -3165,7 +3164,6 @@
     <string name="quick_sheet_actions_mode">Показване като</string>
     <string name="quick_sheet_actions_hint">Списък поставя всяко действие на панела като ред. Бутон поддържа панела кратък: един бутон, което отваря пълното меню. За да оставите менюто извън панела, премахнете този блок.</string>
     <string name="quick_sheet_remove">Премахнете този блок</string>
-    <string name="quick_sheet_done">Готово</string>
     <string name="quick_tool_speed">Скорост</string>
     <string name="quick_tool_sleep">Таймер</string>
     <string name="quick_tool_lyrics">Текстове</string>

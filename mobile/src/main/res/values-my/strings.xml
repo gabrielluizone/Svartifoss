@@ -949,7 +949,6 @@
     <string name="setting_screen_buttons_opacity_description">Mini-button group တစ်ခုလုံး၏ opacity (0–100%%)။ လက်ရှိ &lt;b>%1$s%%&lt;/b>။</string>
     <string name="quick_panel_row_title">အမြန်လုပ်ဆောင်ချက် panel</string>
     <string name="quick_panel_link_summary">ဖွင့်ရန် နာရီမျက်နှာပြင်အလယ်ကို နှစ်ချက်နှိပ်ပါ။ Actions တွင် ၎င်း၏ slot လေးခုကို သတ်မှတ်ရန် ဤနေရာကို နှိပ်ပါ။</string>
-    <string name="quick_panel_config_hint">ဤခလုတ်များသည် နာရီမျက်နှာပြင်အလယ်ကို နှစ်ချက်နှိပ်သောအခါ ဖွင့်သည့် panel ထဲက ခလုတ်များဖြစ်သည်။ Row တစ်ခုကို နှိပ်ပြီး လုပ်ဆောင်ချက်ကို ရွေးပါ (\"မရှိ\" သတ်မှတ်လျှင် ဖျောက်မည်)။ Default ပြန်ယူရန် ကြာကြာနှိပ်ပါ။</string>
     <string name="quick_panel_slot_1">ခလုတ် 1</string>
     <string name="quick_panel_slot_2">ခလုတ် 2</string>
     <string name="quick_panel_slot_3">ခလုတ် 3</string>
@@ -2525,7 +2524,6 @@
     <string name="quick_sheet_actions_mode">ကို</string>
     <string name="quick_sheet_actions_hint">စာရင်းတစ်ခုသည် လုပ်ဆောင်ချက်တိုင်းကို အကန့်ပေါ်တွင် အတန်းတစ်ခုအဖြစ် ထည့်ထားသည်။ ခလုတ်တစ်ခုသည် အကန့်ကိုတိုစေသည်- မီနူးအပြည့်အစုံကိုဖွင့်သည့် ခလုတ်တစ်ခု။ မီနူးကို အကန့်အကန့်မှ လုံးဝထွက်သွားရန်၊ ဤပိတ်ဆို့ခြင်းကို ဖယ်ရှားပါ။</string>
     <string name="quick_sheet_remove">ဤပိတ်ဆို့</string>
-    <string name="quick_sheet_done">ပြီးပါပြီ</string>
     <string name="quick_tool_speed">မြန်နှုန်း</string>
     <string name="quick_tool_sleep">အိပ်ချိန်ချိန်စက်</string>
     <string name="quick_tool_lyrics">သီချင်းစာသား</string>

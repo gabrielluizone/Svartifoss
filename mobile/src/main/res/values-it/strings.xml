@@ -409,7 +409,6 @@
     <string name="setting_screen_buttons_opacity">Opacità mini pulsanti</string>
     <string name="setting_screen_buttons_opacity_description">Opacità dell\'intero gruppo di mini pulsanti (0–100%%). Attualmente <![CDATA[<b>%1$s%%</b>]]>.</string>
     <string name="quick_panel_row_title">Pannello azioni rapide</string>
-    <string name="quick_panel_config_hint">Questi sono i pulsanti del pannello aperto toccando due volte il centro dello schermo dell\'orologio. Tocca una riga per scegliere la sua azione (\"Nessuna\" la nasconde); tieni premuto per ripristinare il valore predefinito.</string>
     <string name="quick_panel_slot_1">Pulsante 1</string>
     <string name="quick_panel_slot_2">Pulsante 2</string>
     <string name="quick_panel_slot_3">Pulsante 3</string>
@@ -3148,7 +3147,6 @@
     <string name="quick_sheet_actions_mode">Mostra come</string>
     <string name="quick_sheet_actions_hint">Un elenco inserisce ogni azione sul pannello come una riga. Un pulsante mantiene il pannello breve: un pulsante che apre il menu completo. Per lasciare del tutto il menu fuori dal pannello, rimuovi questo blocco.</string>
     <string name="quick_sheet_remove">Rimuovi questo blocco</string>
-    <string name="quick_sheet_done">Fatto</string>
     <string name="quick_tool_speed">Velocità</string>
     <string name="quick_tool_sleep">Timer</string>
     <string name="quick_tool_lyrics">Testo</string>

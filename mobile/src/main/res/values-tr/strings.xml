@@ -496,7 +496,6 @@ Bunu yaşıyorsanız ortam modunda çift tıklamaları tamamen devre dışı bı
     <string name="setting_screen_buttons_opacity_description">Tüm mini düğme grubunun opaklığı (0–100%%). Geçerli değer: <![CDATA[<b>%1$s%%</b>]]>.</string>
     <string name="quick_panel_row_title">Hızlı eylemler paneli</string>
     <string name="quick_panel_link_summary">Açmak için saat ekranının ortasına çift dokunun. Eylemler’de dört yuvasını ayarlamak için buraya dokunun.</string>
-    <string name="quick_panel_config_hint">Bunlar, saat ekranının ortasına çift dokunarak açılan paneldeki düğmelerdir. Eylemini seçmek için bir satıra dokunun (“Yok” gizler); varsayılanı geri yüklemek için uzun basın.</string>
     <string name="quick_panel_slot_1">Düğme 1</string>
     <string name="quick_panel_slot_2">Düğme 2</string>
     <string name="quick_panel_slot_3">Düğme 3</string>
@@ -3184,7 +3183,6 @@ Vibration Center saati titrettiğinde Svartifoss bildirim metnini bir açılır 
     <string name="quick_sheet_actions_mode">Farklı göster</string>
     <string name="quick_sheet_actions_hint">Bir liste, paneldeki her eylemi bir satır olarak yerleştirir. Bir düğme paneli kısa tutar: tüm menüyü açan bir düğme. Menüyü panelin tamamen dışında bırakmak için bu bloğu kaldırın.</string>
     <string name="quick_sheet_remove">Bu bloğu kaldır</string>
-    <string name="quick_sheet_done">Bitti</string>
     <string name="quick_tool_speed">Hız</string>
     <string name="quick_tool_sleep">Uyku zamanlayıcısı</string>
     <string name="quick_tool_lyrics">Şarkı Sözleri</string>

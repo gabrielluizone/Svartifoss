@@ -497,7 +497,6 @@ Hvis du opplever dette, kan du aktivere dette alternativet for å deaktivere dob
     <string name="setting_screen_buttons_opacity_description">Opasiteten til hele miniknappgruppen (0–100%%). Nå <![CDATA[<b>%1$s%%</b>]]>.</string>
     <string name="quick_panel_row_title">Hurtighandlingspanel</string>
     <string name="quick_panel_link_summary">Dobbelttrykk midt på klokkeskjermen for å åpne den. Trykk her for å konfigurere de fire plassene under Handlinger.</string>
-    <string name="quick_panel_config_hint">Dette er knappene i panelet som åpnes ved å dobbelttrykke midt på klokkeskjermen. Trykk på en rad for å velge handlingen (\"Ingen\" skjuler den); langt trykk gjenoppretter standardverdien.</string>
     <string name="quick_panel_slot_1">Knapp 1</string>
     <string name="quick_panel_slot_2">Knapp 2</string>
     <string name="quick_panel_slot_3">Knapp 3</string>
@@ -3188,7 +3187,6 @@ Når Vibration Center får klokken til å vibrere, viser Svartifoss en popup med
     <string name="quick_sheet_actions_mode">Vis som</string>
     <string name="quick_sheet_actions_hint">En liste setter hver handling på panelet som en rad. En knapp holder panelet kort: én knapp som åpner hele menyen. Fjern denne blokken for å forlate menyen helt fra panelet.</string>
     <string name="quick_sheet_remove">Fjern denne blokken</string>
-    <string name="quick_sheet_done">Ferdig</string>
     <string name="quick_tool_speed">Hastighet</string>
     <string name="quick_tool_sleep">Sovetimer</string>
     <string name="quick_tool_lyrics">Tekster</string>

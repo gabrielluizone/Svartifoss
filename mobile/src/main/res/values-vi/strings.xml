@@ -496,7 +496,6 @@ Nếu gặp tình trạng này, bạn có thể bật tùy chọn để tắt ho
     <string name="setting_screen_buttons_opacity_description">Độ mờ của toàn bộ nhóm nút mini (0–100%%). Hiện tại <![CDATA[<b>%1$s%%</b>]]>.</string>
     <string name="quick_panel_row_title">Bảng hành động nhanh</string>
     <string name="quick_panel_link_summary">Nhấn đúp giữa màn hình đồng hồ để mở. Nhấn vào đây để thiết lập bốn ô trong Hành động.</string>
-    <string name="quick_panel_config_hint">Đây là các nút trên bảng mở bằng cách nhấn đúp giữa màn hình đồng hồ. Nhấn một hàng để chọn hành động (“Không có” sẽ ẩn); nhấn giữ để khôi phục mặc định.</string>
     <string name="quick_panel_slot_1">Nút 1</string>
     <string name="quick_panel_slot_2">Nút 2</string>
     <string name="quick_panel_slot_3">Nút 3</string>
@@ -3184,7 +3183,6 @@ Mỗi khi Vibration Center làm đồng hồ rung, Svartifoss sẽ hiển thị 
     <string name="quick_sheet_actions_mode">Hiển thị dưới dạng</string>
     <string name="quick_sheet_actions_hint">Một danh sách đặt mọi hành động trên bảng dưới dạng một hàng. Một nút giữ cho bảng điều khiển ngắn gọn: một nút mở ra menu đầy đủ. Để rời khỏi menu hoàn toàn khỏi bảng điều khiển, hãy xóa khối này.</string>
     <string name="quick_sheet_remove">Xóa khối này</string>
-    <string name="quick_sheet_done">Đã hoàn tất</string>
     <string name="quick_tool_speed">Tốc độ</string>
     <string name="quick_tool_sleep">Hẹn giờ ngủ</string>
     <string name="quick_tool_lyrics">Lời bài hát</string>

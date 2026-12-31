@@ -478,7 +478,6 @@
     <string name="setting_screen_buttons_opacity_description">Krycie całej grupy miniaturowych przycisków (0–100%%). Obecnie <![CDATA[<b>%1$s%%</b>]]>.</string>
     <string name="quick_panel_row_title">Panel szybkich akcji</string>
     <string name="quick_panel_link_summary">Otwórz panel, dwukrotnie dotykając środka ekranu zegarka. Dotknij tutaj, aby skonfigurować jego cztery miejsca w Akcjach.</string>
-    <string name="quick_panel_config_hint">To przyciski panelu otwieranego dwukrotnym dotknięciem środka ekranu zegarka. Dotknij wiersza, aby wybrać akcję („Brak” ukrywa przycisk); przytrzymaj, aby przywrócić wartość domyślną.</string>
     <string name="quick_panel_slot_1">Przycisk 1</string>
     <string name="quick_panel_slot_2">Przycisk 2</string>
     <string name="quick_panel_slot_3">Przycisk 3</string>
@@ -3173,7 +3172,6 @@
     <string name="quick_sheet_actions_mode">Pokaż jako</string>
     <string name="quick_sheet_actions_hint">Lista umieszcza każdą akcję na panelu w wierszu. Przycisk sprawia, że ​​panel jest krótki: jeden przycisk otwierająca pełne menu. Aby całkowicie opuścić menu poza panelem, usuń ten blok.</string>
     <string name="quick_sheet_remove">Usuń ten blok</string>
-    <string name="quick_sheet_done">Gotowe</string>
     <string name="quick_tool_speed">Szybkość</string>
     <string name="quick_tool_sleep">Timer uśpienia</string>
     <string name="quick_tool_lyrics">teksty</string>

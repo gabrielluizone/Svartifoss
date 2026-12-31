@@ -323,8 +323,6 @@ class WatchPreviewView @JvmOverloads constructor(
         // module boundary stopped being treated as a reason they had to be.
         private val CAROUSEL_CARD_FRACTION = FaceGeometry.Carousel.CARD_FRACTION
         private val CAROUSEL_RAIL_CENTER = FaceGeometry.Carousel.RAIL_CENTER
-        private val CAROUSEL_CARD_TOP = FaceGeometry.Carousel.CARD_TOP
-        private val CAROUSEL_CARD_BOTTOM = FaceGeometry.Carousel.CARD_BOTTOM
         private val CAROUSEL_ARTIST_ROW = FaceGeometry.Carousel.ARTIST_ROW_FRACTION
         private val CAROUSEL_ARTIST_TOP = FaceGeometry.Carousel.ARTIST_TOP
         private val CAROUSEL_TITLE_TOP = FaceGeometry.Carousel.TITLE_TOP
@@ -508,9 +506,6 @@ class WatchPreviewView @JvmOverloads constructor(
 
     private val fontRegular: Typeface? = WatchFontCatalog.bundledTypeface(context, R.font.google_sans_regular)
     private val fontBold: Typeface? = WatchFontCatalog.bundledTypeface(context, R.font.google_sans_bold)
-    private val fontPoppins: Typeface? = WatchFontCatalog.bundledTypeface(context, R.font.poppins_regular)
-    private val fontMontserrat: Typeface? = WatchFontCatalog.bundledTypeface(context, R.font.montserrat_regular)
-    private val fontMarcellus: Typeface? = WatchFontCatalog.bundledTypeface(context, R.font.marcellus_regular)
 
     private var sampleArt: Bitmap? = null
     private var sampleArtBlurred: Bitmap? = null
@@ -16199,19 +16194,9 @@ class WatchPreviewView @JvmOverloads constructor(
         val metadataVisible = titleVisible || artistVisible
         // Mini buttons overlay the layout without switching it to a different compact
         // composition; this mirrors the watch renderer and keeps each theme's identity intact.
-        val hasMiniButtons = false
         val screenTop = cy - radius
         val screenDiameter = radius * 2f
-        val curveSafety = if (deviceRound == false || buttonsCurveStyle == "flat") 0f else dp(8f)
-        val shortcutTop = if (hasMiniButtons) {
-            cy + radius - dp(24f) - dp(38f) - curveSafety
-        } else {
-            cy + radius
-        }
-        val compactCenterY = minOf(screenTop + screenDiameter * .38f, shortcutTop - dp(24f))
-                .coerceAtLeast(screenTop + screenDiameter * .29f)
-        val showCompactHeader = metadataVisible &&
-                (!hasMiniButtons || shortcutTop >= screenTop + screenDiameter * .50f)
+        val showCompactHeader = metadataVisible
 
         fillPaint.shader = null
         fun headerText(topY: Float, compact: Boolean, showArtist: Boolean) {
@@ -16478,9 +16463,9 @@ class WatchPreviewView @JvmOverloads constructor(
             }
             "vinyl" -> {
                 if (showCompactHeader) {
-                    header(cy - radius + dp(43f), compact = true, showArtist = !hasMiniButtons)
+                    header(cy - radius + dp(43f), compact = true, showArtist = true)
                 }
-                val discR = dp(if (hasMiniButtons) 28f else 44f)
+                val discR = dp(44f)
                 val discY = cy
                 val discRect = RectF(cx - discR, discY - discR, cx + discR, discY + discR)
                 fillPaint.shader = RadialGradient(cx, discY, discR,
@@ -16522,7 +16507,7 @@ class WatchPreviewView @JvmOverloads constructor(
                     strokePaint.color = progressColor
                     canvas.drawArc(discRect, -90f, progressFraction() * 360f, false, strokePaint)
                 }
-                playGlyph(cx, discY, dp(if (hasMiniButtons) 13f else 15f))
+                playGlyph(cx, discY, dp(15f))
                 if (trackTimeVisible()) {
                     drawFooterTime(canvas, geometry, FaceGeometry.CuratedText.VINYL_TIME_OFFSET, dp)
                 }
@@ -16644,9 +16629,9 @@ class WatchPreviewView @JvmOverloads constructor(
             }
             "halo" -> {
                 if (showCompactHeader) {
-                    header(cy - radius + dp(43f), compact = true, showArtist = !hasMiniButtons)
+                    header(cy - radius + dp(43f), compact = true, showArtist = true)
                 }
-                val artR = dp(if (hasMiniButtons) 26f else 41f)
+                val artR = dp(41f)
                 val artY = cy
                 repeat(3) { index ->
                     strokePaint.strokeWidth = dp(7f - index * 1.5f)
@@ -16788,12 +16773,12 @@ class WatchPreviewView @JvmOverloads constructor(
                 }
                 if (showCompactHeader) {
                     header(
-                            cy - radius + dp(if (hasMiniButtons) 43f else 49f),
-                            compact = hasMiniButtons,
-                            showArtist = !hasMiniButtons
+                            cy - radius + dp(49f),
+                            compact = false,
+                            showArtist = true
                     )
                 }
-                val coreR = dp(if (hasMiniButtons) 26f else 28f)
+                val coreR = dp(28f)
                 val coreY = cy
                 fillPaint.color = Color.BLACK; canvas.drawCircle(cx, coreY, coreR, fillPaint)
                 strokePaint.strokeWidth = dp(2f); strokePaint.shader = android.graphics.SweepGradient(
@@ -16823,7 +16808,7 @@ class WatchPreviewView @JvmOverloads constructor(
                         spectrumArtistY = spectrumTitleY + dp(12f) +
                                 blockHeight / plan.lines.size * (plan.lines.size - 1)
                     }
-                    if (!hasMiniButtons && artistVisible) {
+                    if (artistVisible) {
                         drawArtistLine(
                                 canvas,
                                 if (isPlayingShown()) displayArtist()
@@ -16839,7 +16824,7 @@ class WatchPreviewView @JvmOverloads constructor(
                 val playD = dp(54f)
                 val groupGap = dp(8f)
                 val fieldW = maxOf(dp(72f), groupW - playD - groupGap)
-                val fieldH = dp(if (hasMiniButtons) 52f else 65f)
+                val fieldH = dp(65f)
                 val fieldY = if (metadataVisible) cy + dp(10f) else cy
                 val playX = cx - groupW / 2f + playD / 2f
                 val fieldX = cx + groupW / 2f - fieldW / 2f

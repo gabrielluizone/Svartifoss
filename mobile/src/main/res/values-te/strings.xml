@@ -949,7 +949,6 @@
     <string name="setting_screen_buttons_opacity_description">మొత్తం mini-button గుంపు opacity (0–100%%). ప్రస్తుతం &lt;b>%1$s%%&lt;/b>.</string>
     <string name="quick_panel_row_title">త్వరిత చర్యల ప్యానెల్</string>
     <string name="quick_panel_link_summary">దాన్ని తెరవడానికి గడియారం స్క్రీన్ మధ్యలో double-tap చేయండి. Actions లో దాని నాలుగు slots ను సెట్ చేయడానికి ఇక్కడ ట్యాప్ చేయండి.</string>
-    <string name="quick_panel_config_hint">ఇవి గడియారం స్క్రీన్ మధ్యలో double-tap చేస్తే తెరుచుకునే panel లోని బటన్‌లు. ఒక row ను ట్యాప్ చేసి దాని చర్యను ఎంచుకోండి (\"ఏదీ లేదు\" దాన్ని దాచుతుంది); డిఫాల్ట్‌ను పునరుద్ధరించడానికి long-press చేయండి.</string>
     <string name="quick_panel_slot_1">బటన్ 1</string>
     <string name="quick_panel_slot_2">బటన్ 2</string>
     <string name="quick_panel_slot_3">బటన్ 3</string>
@@ -2525,7 +2524,6 @@
     <string name="quick_sheet_actions_mode">ఇలా చూపించు</string>
     <string name="quick_sheet_actions_hint">ఒక జాబితా ప్యానెల్‌లోని ప్రతి చర్యను వరుసగా ఉంచుతుంది. ఒక బటన్ ప్యానెల్‌ను చిన్నదిగా ఉంచుతుంది: పూర్తి మెనుని తెరిచే ఒక బటన్. ప్యానెల్ నుండి మెనుని పూర్తిగా వదిలివేయడానికి, ఈ బ్లాక్‌ను తీసివేయండి.</string>
     <string name="quick_sheet_remove">ఈ బ్లాక్‌ని తీసివేయండి</string>
-    <string name="quick_sheet_done">పూర్తయింది</string>
     <string name="quick_tool_speed">వేగం</string>
     <string name="quick_tool_sleep">స్లీప్ టైమర్</string>
     <string name="quick_tool_lyrics">సాహిత్యం</string>

@@ -497,7 +497,6 @@ Ha ezt tapasztalja, bekapcsolhatja ezt az opciót, hogy ambient módban teljesen
     <string name="setting_screen_buttons_opacity_description">A teljes minigombcsoport átlátszatlansága (0–100%%). Jelenleg <![CDATA[<b>%1$s%%</b>]]>.</string>
     <string name="quick_panel_row_title">Gyorsműveletek panel</string>
     <string name="quick_panel_link_summary">A megnyitásához koppintson duplán az óraképernyő közepére. Koppintson ide a négy hely beállításához a Műveletekben.</string>
-    <string name="quick_panel_config_hint">Ezek a gombok az óraképernyő közepére duplán koppintva megnyíló panelen találhatók. Koppintson egy sorra a művelet kiválasztásához (a \"Nincs\" elrejti); hosszan nyomva visszaáll az alapérték.</string>
     <string name="quick_panel_slot_1">1. gomb</string>
     <string name="quick_panel_slot_2">2. gomb</string>
     <string name="quick_panel_slot_3">3. gomb</string>
@@ -3188,7 +3187,6 @@ Amikor a Vibration Center megrezegteti az órát, a Svartifoss felugró ablakban
     <string name="quick_sheet_actions_mode">Megjelenítés mint</string>
     <string name="quick_sheet_actions_hint">A lista minden műveletet sorba helyez a panelen. Egy gomb röviden tartja a panelt: egy gomb, amely megnyitja a teljes menüt. Ha a menüt teljesen ki szeretné hagyni a panelen, távolítsa el ezt a blokkot.</string>
     <string name="quick_sheet_remove">blokk eltávolítása</string>
-    <string name="quick_sheet_done">Kész</string>
     <string name="quick_tool_speed">sebesség</string>
     <string name="quick_tool_sleep">Időzítő</string>
     <string name="quick_tool_lyrics">Dalszöveg</string>

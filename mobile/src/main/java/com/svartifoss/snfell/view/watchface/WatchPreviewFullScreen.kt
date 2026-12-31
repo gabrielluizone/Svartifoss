@@ -9,7 +9,8 @@ import android.view.View
 import android.view.ViewGroup
 import android.view.WindowManager
 import android.widget.FrameLayout
-import android.widget.TextView
+import androidx.lifecycle.DefaultLifecycleObserver
+import androidx.lifecycle.LifecycleOwner
 import com.google.android.material.imageview.ShapeableImageView
 import com.svartifoss.snfell.R
 
@@ -104,8 +105,19 @@ object WatchPreviewFullScreen {
             setCanceledOnTouchOutside(true)
         }
         content.setOnClickListener { dialog.dismiss() }
-        content.findViewById<TextView>(R.id.watch_preview_fullscreen_hint)
-        dialog.setOnDismissListener { onDismiss() }
+        // Closed with the screen that opened it: nobody else holds the dialog, so a rotation
+        // used to leak its window (WindowLeaked) after its live preview had already stopped.
+        val closeWithHost = object : DefaultLifecycleObserver {
+            override fun onDestroy(owner: LifecycleOwner) {
+                if (dialog.isShowing) dialog.dismiss()
+            }
+        }
+        val host = activity as? LifecycleOwner
+        host?.lifecycle?.addObserver(closeWithHost)
+        dialog.setOnDismissListener {
+            host?.lifecycle?.removeObserver(closeWithHost)
+            onDismiss()
+        }
         dialog.window?.apply {
             setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
             setLayout(

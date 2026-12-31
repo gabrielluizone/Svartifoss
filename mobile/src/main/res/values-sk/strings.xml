@@ -478,7 +478,6 @@
     <string name="setting_screen_buttons_opacity_description">Nepriehľadnosť celej skupiny mini tlačidiel (0–100%%). Aktuálne <![CDATA[<b>%1$s%%</b>]]>.</string>
     <string name="quick_panel_row_title">Panel rýchlych akcií</string>
     <string name="quick_panel_link_summary">Otvoríte ho dvojitým klepnutím na stred obrazovky hodiniek. Klepnutím sem nastavíte jeho štyri pozície v časti Akcie.</string>
-    <string name="quick_panel_config_hint">Toto sú tlačidlá na paneli otvorenom dvojitým klepnutím na stred obrazovky hodiniek. Klepnutím na riadok vyberte akciu („Žiadna“ ju skryje); dlhým stlačením obnovíte predvolenú hodnotu.</string>
     <string name="quick_panel_slot_1">Tlačidlo 1</string>
     <string name="quick_panel_slot_2">Tlačidlo 2</string>
     <string name="quick_panel_slot_3">Tlačidlo 3</string>
@@ -3173,7 +3172,6 @@
     <string name="quick_sheet_actions_mode">Zobraziť ako</string>
     <string name="quick_sheet_actions_hint">Zoznam umiestni každú akciu na panel ako riadok. Tlačidlo udržuje panel krátky: jedno tlačidlo, ktorá otvára celú ponuku. Ak chcete ponuku z panela úplne vynechať, odstráňte tento blok.</string>
     <string name="quick_sheet_remove">Odstrániť tento blok</string>
-    <string name="quick_sheet_done">Hotovo</string>
     <string name="quick_tool_speed">Rýchlosť</string>
     <string name="quick_tool_sleep">Časovač</string>
     <string name="quick_tool_lyrics">texty</string>

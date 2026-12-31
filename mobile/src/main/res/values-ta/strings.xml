@@ -949,7 +949,6 @@
     <string name="setting_screen_buttons_opacity_description">முழு mini-button குழுவின் opacity (0–100%%). தற்போது &lt;b>%1$s%%&lt;/b>.</string>
     <string name="quick_panel_row_title">பிரைவு செயல்கள் பேனல்</string>
     <string name="quick_panel_link_summary">அதைத் திறக்க கடிகாரத் திரையின் நடுப்பகுதியை இருமுறை தட்டவும். Actions இல் அதன் நான்கு slot-களை அமைக்க இங்கே தட்டவும்.</string>
-    <string name="quick_panel_config_hint">இவை கடிகாரத் திரையின் நடுப்பகுதியை இருமுறை தட்டும்போது திறக்கும் panel-இன் பொத்தான்கள். ஒரு row-ஐத் தட்டி அதன் செயலைத் தேர்வு செய்யுங்கள் (\"எதுவும் இல்லை\" அதை மறைக்கும்); இயல்புநிலையை மீட்டெடுக்க நீண்ட நேரம் அழுத்தவும்.</string>
     <string name="quick_panel_slot_1">பொத்தான் 1</string>
     <string name="quick_panel_slot_2">பொத்தான் 2</string>
     <string name="quick_panel_slot_3">பொத்தான் 3</string>
@@ -2525,7 +2524,6 @@
     <string name="quick_sheet_actions_mode">என காட்டு</string>
     <string name="quick_sheet_actions_hint">ஒரு பட்டியல் பேனலில் உள்ள ஒவ்வொரு செயலையும் வரிசையாக வைக்கிறது. ஒரு பொத்தான் பேனலைக் குறுகியதாக வைத்திருக்கும்: முழு மெனுவைத் திறக்கும் ஒரு பொத்தான். பேனலுக்கு வெளியே மெனுவை முழுவதுமாக விட்டுவிட, இந்தத் தடுப்பை அகற்றவும்.</string>
     <string name="quick_sheet_remove">இந்தத் தடுப்பை அகற்று</string>
-    <string name="quick_sheet_done">முடிந்தது</string>
     <string name="quick_tool_speed">வேகம்</string>
     <string name="quick_tool_sleep">ஸ்லீப் டைமர்</string>
     <string name="quick_tool_lyrics">பாடல் வரிகள்</string>

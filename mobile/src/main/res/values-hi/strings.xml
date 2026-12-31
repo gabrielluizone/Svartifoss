@@ -497,7 +497,6 @@ Svartifoss कभी भी आपके नोटिफ़िकेशन क�
     <string name="setting_screen_buttons_opacity_description">पूरे मिनी-बटन समूह की अपारदर्शिता (0–100%%)। अभी <![CDATA[<b>%1$s%%</b>]]>।</string>
     <string name="quick_panel_row_title">क्विक ऐक्शन पैनल</string>
     <string name="quick_panel_link_summary">इसे खोलने के लिए वॉच स्क्रीन के बीच में डबल-टैप करें। Actions में इसके चार स्लॉट सेट करने के लिए यहाँ टैप करें।</string>
-    <string name="quick_panel_config_hint">ये उस पैनल के बटन हैं जो वॉच स्क्रीन के बीच में डबल-टैप करने से खुलता है। ऐक्शन चुनने के लिए पंक्ति पर टैप करें (\"कोई नहीं\" इसे छिपाता है); डिफ़ॉल्ट बहाल करने के लिए दबाकर रखें।</string>
     <string name="quick_panel_slot_1">बटन 1</string>
     <string name="quick_panel_slot_2">बटन 2</string>
     <string name="quick_panel_slot_3">बटन 3</string>
@@ -3188,7 +3187,6 @@ Svartifoss कभी भी आपके नोटिफ़िकेशन क�
     <string name="quick_sheet_actions_mode">के रूप में दर्शाएं</string>
     <string name="quick_sheet_actions_hint">एक सूची प्रत्येक क्रिया को पैनल पर एक पंक्ति के रूप में रखती है। एक बटन पैनल को छोटा रखता है: एक बटन जो पूरा मेनू खोलती है। मेनू को पैनल से पूरी तरह बाहर करने के लिए, इस ब्लॉक को हटा दें।</string>
     <string name="quick_sheet_remove">इस ब्लॉक को हटाएं</string>
-    <string name="quick_sheet_done">हो गया</string>
     <string name="quick_tool_speed">स्पीड</string>
     <string name="quick_tool_sleep">स्लीप टाइमर</string>
     <string name="quick_tool_lyrics">गीत</string>

@@ -408,7 +408,6 @@
     <string name="setting_screen_buttons_opacity">Opasitas tombol mini</string>
     <string name="setting_screen_buttons_opacity_description">Opasitas seluruh grup tombol mini (0–100%%). Saat ini <![CDATA[<b>%1$s%%</b>]]>.</string>
     <string name="quick_panel_row_title">Panel aksi cepat</string>
-    <string name="quick_panel_config_hint">Ini adalah tombol pada panel yang dibuka dengan mengetuk dua kali tengah layar jam tangan. Ketuk baris untuk memilih aksinya (\"Tidak ada\" menyembunyikannya); tekan lama untuk memulihkan default.</string>
     <string name="quick_panel_slot_1">Tombol 1</string>
     <string name="quick_panel_slot_2">Tombol 2</string>
     <string name="quick_panel_slot_3">Tombol 3</string>
@@ -3144,7 +3143,6 @@
     <string name="quick_sheet_actions_mode">Tampilkan sebagai</string>
     <string name="quick_sheet_actions_hint">Daftar menempatkan setiap tindakan di panel sebagai satu baris. Sebuah tombol membuat panel tetap pendek: satu tombol yang membuka menu lengkap. Untuk membiarkan menu keluar dari panel sama sekali, hapus blok ini.</string>
     <string name="quick_sheet_remove">Hapus blok ini</string>
-    <string name="quick_sheet_done">Selesai</string>
     <string name="quick_tool_speed">Kecepatan</string>
     <string name="quick_tool_sleep">Timer tidur</string>
     <string name="quick_tool_lyrics">Lirik</string>

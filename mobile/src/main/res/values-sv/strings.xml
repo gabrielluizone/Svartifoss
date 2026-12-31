@@ -497,7 +497,6 @@ Om du upplever detta kan du aktivera alternativet för att helt inaktivera dubbe
     <string name="setting_screen_buttons_opacity_description">Opaciteten för hela miniknappsgruppen (0–100%%). Aktuellt <![CDATA[<b>%1$s%%</b>]]>.</string>
     <string name="quick_panel_row_title">Panelen Snabbåtgärder</string>
     <string name="quick_panel_link_summary">Dubbeltryck i mitten av klockskärmen för att öppna den. Tryck här för att konfigurera dess fyra platser under Åtgärder.</string>
-    <string name="quick_panel_config_hint">Det här är knapparna på panelen som öppnas genom att dubbeltrycka i mitten av klockskärmen. Tryck på en rad för att välja dess åtgärd (\"Ingen\" döljer den); långtryck för att återställa standardvärdet.</string>
     <string name="quick_panel_slot_1">Knapp 1</string>
     <string name="quick_panel_slot_2">Knapp 2</string>
     <string name="quick_panel_slot_3">Knapp 3</string>
@@ -3188,7 +3187,6 @@ När Vibration Center får klockan att vibrera visar Svartifoss en popup med avi
     <string name="quick_sheet_actions_mode">Visa som</string>
     <string name="quick_sheet_actions_hint">En lista placerar varje åtgärd på panelen som en rad. En knapp håller panelen kort: en knapp som öppnar hela menyn. Ta bort detta block för att lämna menyn helt och hållet från panelen.</string>
     <string name="quick_sheet_remove">Ta bort detta block</string>
-    <string name="quick_sheet_done">Klar</string>
     <string name="quick_tool_speed">Hastighet</string>
     <string name="quick_tool_sleep">Insomningstimer</string>
     <string name="quick_tool_lyrics">Text</string>
