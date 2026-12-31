@@ -10,7 +10,7 @@
     android:layout_height="match_parent"
     android:background="#FF05070A">
 
-    <!-- Two photos, so one can fade into the next. Decorative: the credit line says what they are. -->
+    <!-- Two photos, so one can fade into the next. Decorative; Settings → Credits names them. -->
     <ImageView
         android:id="@+id/welcome_photo_back"
         android:layout_width="match_parent"
@@ -27,10 +27,12 @@
         android:importantForAccessibility="no"
         android:scaleType="centerCrop" />
 
+    <!-- WelcomeActivity paints the shade: deepest behind the words, light again by the buttons,
+         so the photo shows through to the bottom of the screen. -->
     <View
+        android:id="@+id/welcome_scrim"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:background="@drawable/welcome_scrim"
         android:importantForAccessibility="no" />
 
     <View
@@ -56,8 +58,8 @@
             android:layout_height="wrap_content"
             android:orientation="vertical">
 
-            <!-- The logo at the start and Skip at the end, in the place the quick start that
-                 follows keeps its own Skip. -->
+            <!-- The logo in the middle, and an arrow at the end that skips the introduction, in the
+                 place the quick start that follows keeps its own Skip. -->
             <FrameLayout
                 android:id="@+id/welcome_brand"
                 android:layout_width="match_parent"
@@ -69,7 +71,7 @@
                 <LinearLayout
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_gravity="start|center_vertical"
+                    android:layout_gravity="center"
                     android:gravity="center_vertical"
                     android:orientation="horizontal">
 
@@ -96,24 +98,20 @@
 
                 </LinearLayout>
 
-                <!-- A text button pads its label by 8dp; the negative margin lines the label up
-                     with the column's edge, as the logo is on the other side. -->
-                <com.google.android.material.button.MaterialButton
+                <!-- 48dp to touch around a 24dp arrow; the negative margin lines the arrow up with
+                     the column's edge. Screen readers read it as Skip. -->
+                <ImageButton
                     android:id="@+id/welcome_skip"
-                    style="@style/Widget.MaterialComponents.Button.TextButton"
-                    android:layout_width="wrap_content"
+                    android:layout_width="48dp"
                     android:layout_height="48dp"
                     android:layout_gravity="end|center_vertical"
-                    android:layout_marginEnd="-8dp"
-                    android:fontFamily="@font/google_sans"
-                    android:includeFontPadding="false"
-                    android:letterSpacing="0"
-                    android:minWidth="0dp"
-                    android:text="@string/quick_start_skip"
-                    android:textAllCaps="false"
-                    android:textColor="#FFFFFFFF"
-                    android:textSize="15sp"
-                    app:rippleColor="#33FFFFFF" />
+                    android:layout_marginEnd="-12dp"
+                    android:background="@drawable/welcome_skip_ripple"
+                    android:contentDescription="@string/quick_start_skip"
+                    android:src="@drawable/ic_arrow_forward"
+                    android:tooltipText="@string/quick_start_skip"
+                    app:tint="#FFFFFFFF"
+                    tools:ignore="UnusedAttribute" />
 
             </FrameLayout>
 
@@ -135,9 +133,11 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:fontFamily="@font/google_sans"
-                    android:text="@string/welcome_title"
+                    android:shadowColor="#80000000"
+                    android:shadowRadius="24"
+                    android:text="@string/welcome_headline"
                     android:textColor="#FFFFFFFF"
-                    android:textSize="32sp"
+                    android:textSize="34sp"
                     android:textStyle="bold"
                     android:lineSpacingMultiplier="1.05" />
 
@@ -148,12 +148,14 @@
                     android:layout_marginTop="10dp"
                     android:fontFamily="@font/google_sans"
                     android:lineSpacingMultiplier="1.15"
-                    android:text="@string/welcome_subtitle"
-                    android:textColor="#D9FFFFFF"
+                    android:shadowColor="#80000000"
+                    android:shadowRadius="16"
+                    android:text="@string/welcome_lede"
+                    android:textColor="#E6FFFFFF"
                     android:textSize="16sp" />
 
-                <!-- Side by side, each on the same pane of frosted glass (WelcomeGlass), drawn by
-                     WelcomeActivity as the frame's background; the buttons themselves are clear.
+                <!-- Side by side, each on the same pane of frosted glass (WelcomeGlass), with no edge,
+                     drawn by WelcomeActivity as the frame's background; the buttons are clear.
                      WelcomeButtonRow stacks them when a label would not fit in half the width. -->
                 <com.svartifoss.snfell.quickstart.WelcomeButtonRow
                     android:id="@+id/welcome_buttons"
@@ -166,7 +168,7 @@
                     <FrameLayout
                         android:id="@+id/welcome_restore_glass"
                         android:layout_width="0dp"
-                        android:layout_height="50dp"
+                        android:layout_height="52dp"
                         android:layout_weight="1">
 
                         <com.google.android.material.button.MaterialButton
@@ -181,7 +183,7 @@
                     <FrameLayout
                         android:id="@+id/welcome_start_glass"
                         android:layout_width="0dp"
-                        android:layout_height="50dp"
+                        android:layout_height="52dp"
                         android:layout_marginStart="10dp"
                         android:layout_weight="1">
 

@@ -23,7 +23,8 @@ internal class GlassLayer(val view: ImageView, val photo: Bitmap, val blur: Bitm
 
 /**
  * The frosted glass behind a welcome button: the blurred photo exactly where the photo is behind
- * the button, darkened a little, a white veil over it and a fine white edge. Drawn by hand, so it
+ * the button, shaded about as much as the photo around it, and a light white veil over it, with no
+ * edge, so the pane reads as the photo frosted rather than a grey slab. Drawn by hand, so it
  * looks the same on Android 10, which has no platform blur, as on Android 16.
  *
  * It follows the photos as they drift and fade, so whoever moves them calls [View.invalidate] on
@@ -34,19 +35,13 @@ internal class WelcomeGlass(
         private val root: View,
         private val layers: () -> List<GlassLayer>,
         private val cornerRadius: Float,
-        veil: Int,
-        edge: Int,
-        private val edgeWidth: Float
+        shade: Int,
+        veil: Int
 ) : Drawable() {
 
     private val photoPaint = Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG)
-    private val shadePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = SHADE }
+    private val shadePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = shade }
     private val veilPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = veil }
-    private val edgePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        style = Paint.Style.STROKE
-        strokeWidth = edgeWidth
-        color = edge
-    }
     private val shape = RectF()
     private val matrix = Matrix()
     private val ownerAt = IntArray(2)
@@ -81,9 +76,6 @@ internal class WelcomeGlass(
         }
         canvas.drawRoundRect(shape, cornerRadius, cornerRadius, shadePaint)
         canvas.drawRoundRect(shape, cornerRadius, cornerRadius, veilPaint)
-        val inset = edgeWidth / 2
-        shape.inset(inset, inset)
-        canvas.drawRoundRect(shape, cornerRadius - inset, cornerRadius - inset, edgePaint)
     }
 
     override fun setAlpha(alpha: Int) = Unit
@@ -93,9 +85,4 @@ internal class WelcomeGlass(
     @Deprecated("Deprecated in Java")
     override fun getOpacity(): Int = PixelFormat.TRANSLUCENT
 
-    private companion object {
-        /** Under the white veil, so that white text reads on the brightest part of any photo where
-         *  the buttons are: measured on the six photos, that part is at most 17% luminance. */
-        const val SHADE = 0x4D05070A
-    }
 }

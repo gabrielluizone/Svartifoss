@@ -9,7 +9,9 @@ import com.svartifoss.snfell.screenshots.DeviceScreenshots.context
 import com.svartifoss.snfell.screenshots.DeviceScreenshots.intentFor
 import com.svartifoss.snfell.screenshots.DeviceScreenshots.shell
 import com.svartifoss.snfell.screenshots.DeviceScreenshots.shootActivity
+import com.svartifoss.snfell.view.credits.CreditsActivity
 import com.svartifoss.snfell.view.mainactivity.MainActivity
+import com.svartifoss.snfell.view.settings.MiscSettingsFragment
 import com.svartifoss.snfell.view.settings.SettingsSearchActivity
 import com.svartifoss.snfell.view.watchface.theme.CommunityGalleryView
 import com.svartifoss.snfell.view.watchface.theme.OnlineThemesActivity
@@ -21,7 +23,9 @@ import org.junit.runner.RunWith
 /**
  * The real phone app on an emulator, `SvartifossApp` and all: the opening and main screen, the
  * theme library, Community themes in each of its four views (live catalogue from GitHub Pages),
- * the welcome screen, the quick guide, What's new and Settings search, in light and then dark. Run by the emulator
+ * the welcome screen with each of its photos, the quick guide, What's new, Settings search, Settings'
+ * Data & support and Credits, in light and then dark, and the welcome screen once more with large
+ * text on a narrow screen. Run by the emulator
  * workflow; pictures are pulled from [DeviceScreenshots.DIR].
  */
 @RunWith(AndroidJUnit4::class)
@@ -51,32 +55,72 @@ class MobileDeviceScreenshotTest {
                 shootActivity("community_${view.preferenceValue}$suffix",
                         intentFor(OnlineThemesActivity::class.java), settleMs = 9_000)
             }
-            shootWelcome(suffix)
+            shootSettingsData(suffix)
+            shootWelcome(suffix, photos = WELCOME_PHOTOS)
             shootActivity("quick_start$suffix", intentFor(QuickStartActivity::class.java))
             shootActivity("whats_new$suffix", intentFor(WhatsNewActivity::class.java))
             shootActivity("settings_search$suffix", intentFor(SettingsSearchActivity::class.java))
+            shootActivity("credits$suffix", intentFor(CreditsActivity::class.java))
         }
+        // Large text on a narrow screen: a third more text, and a denser screen, which leaves
+        // fewer dp across. The words must still fit and stay clear of the buttons.
+        shell("cmd uimode night yes")
+        shell("settings put system font_scale 1.3")
+        shell("wm density 520")
+        SystemClock.sleep(2_000)
+        shootWelcome("_large", photos = 2)
+        shootActivity("credits_large", intentFor(CreditsActivity::class.java))
+        shell("wm density reset")
+        shell("settings put system font_scale 1.0")
         shell("cmd uimode night no")
         // No check on DeviceScreenshots.failures: a first-run redirect is a picture worth having,
         // not a broken build. The `__failed` pictures show what was on screen instead.
         DeviceScreenshots.failures.forEach { android.util.Log.w("Screenshots", it) }
     }
 
-    /** The welcome screen's photos change every few seconds; one picture on each of three. */
-    private fun shootWelcome(suffix: String) {
+    /** Settings, Data & support, opened as a search result for its About rows, so the rows with
+     *  and without a description show together. */
+    private fun shootSettingsData(suffix: String) {
+        try {
+            androidx.test.core.app.ActivityScenario.launch<MainActivity>(intentFor(MainActivity::class.java)).use { scenario ->
+                SystemClock.sleep(4_000)
+                scenario.onActivity { activity ->
+                    val target = android.content.Intent()
+                            .putExtra(SettingsSearchActivity.EXTRA_TARGET_TAB, SettingsSearchActivity.TAB_SETTINGS)
+                            .putExtra(SettingsSearchActivity.EXTRA_TARGET_SECTION, MiscSettingsFragment.SECTION_DATA)
+                            .putExtra(SettingsSearchActivity.EXTRA_TARGET_KEY, "licenses")
+                    MainActivity::class.java.getDeclaredMethod("openSearchResult", android.content.Intent::class.java)
+                            .apply { isAccessible = true }
+                            .invoke(activity, target)
+                }
+                SystemClock.sleep(4_000)
+                DeviceScreenshots.capture("settings_data$suffix")
+            }
+        } catch (e: Throwable) {
+            DeviceScreenshots.capture("settings_data${suffix}__failed")
+            DeviceScreenshots.failures += "settings_data$suffix: ${e.javaClass.simpleName}: ${e.message}"
+        }
+    }
+
+    /** The welcome screen's photos change every 7.4 seconds (a 6 s hold and a 1.4 s fade); one
+     *  picture in the middle of each hold, for the first [photos] of them. */
+    private fun shootWelcome(suffix: String, photos: Int) {
         try {
             androidx.test.core.app.ActivityScenario.launch<android.app.Activity>(
                     intentFor(WelcomeActivity::class.java)).use {
-                SystemClock.sleep(2_500)
-                DeviceScreenshots.capture("welcome$suffix")
-                SystemClock.sleep(7_500)
-                DeviceScreenshots.capture("welcome_photo2$suffix")
-                SystemClock.sleep(7_500)
-                DeviceScreenshots.capture("welcome_photo3$suffix")
+                SystemClock.sleep(3_000)
+                for (photo in 1..photos) {
+                    if (photo > 1) SystemClock.sleep(7_400)
+                    DeviceScreenshots.capture("welcome_photo$photo$suffix")
+                }
             }
         } catch (e: Throwable) {
             DeviceScreenshots.capture("welcome${suffix}__failed")
             DeviceScreenshots.failures += "welcome$suffix: ${e.javaClass.simpleName}"
         }
+    }
+
+    private companion object {
+        const val WELCOME_PHOTOS = 6
     }
 }

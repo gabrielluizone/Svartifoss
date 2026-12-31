@@ -302,8 +302,8 @@
         <item name="android:includeFontPadding">false</item>
     </style>
 
-    <!-- A button of the welcome screen: clear, white text, a white ripple, with no inset, so it fills
-         the frame whose background is its pane of frosted glass (WelcomeGlass). -->
+    <!-- A button of the welcome screen: clear, white text, a white pill-shaped ripple, no edge and no
+         inset, so it fills the frame whose background is its pane of frosted glass (WelcomeGlass). -->
     <style name="SvtfsWelcomeGlassButton" parent="Widget.MaterialComponents.Button.UnelevatedButton">
         <item name="android:textColor">#FFFFFFFF</item>
         <item name="android:textAllCaps">false</item>
@@ -320,7 +320,8 @@
         <item name="android:paddingEnd">12dp</item>
         <item name="backgroundTint">@android:color/transparent</item>
         <item name="rippleColor">#33FFFFFF</item>
-        <item name="cornerRadius">16dp</item>
+        <item name="cornerRadius">26dp</item>
+        <item name="strokeWidth">0dp</item>
         <item name="elevation">0dp</item>
     </style>
 

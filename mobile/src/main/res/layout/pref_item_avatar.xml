@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A credits row with a round picture: a profile photo, an app's icon, or initials in the accent
+     colour (CreditAvatar). Same 56dp text indent as pref_item, but the 28dp picture is centred on the
+     whole text block, as people lists do, and never tinted. A layout of its own so RecyclerView never
+     hands a tinted pref_item icon view to a photo, or this one to a plain icon. -->
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:minHeight="64dp"
+    android:background="?selectableItemBackground"
+    android:paddingStart="16dp"
+    android:paddingEnd="20dp"
+    android:paddingTop="10dp"
+    android:paddingBottom="10dp">
+
+    <ImageView
+        android:id="@android:id/icon"
+        android:layout_width="30dp"
+        android:layout_height="30dp"
+        android:layout_alignParentStart="true"
+        android:layout_centerVertical="true"
+        android:importantForAccessibility="no"
+        tools:ignore="ContentDescription" />
+
+    <com.svartifoss.snfell.view.CenteredTextBlock
+        android:id="@+id/pref_text_block"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_centerVertical="true"
+        android:layout_marginStart="40dp"
+        android:orientation="vertical">
+
+        <TextView
+            style="@style/SvtfsRowText"
+            android:id="@android:id/title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textSize="15sp"
+            android:textColor="?android:attr/textColorPrimary" />
+
+        <TextView
+            style="@style/SvtfsRowSummary"
+            android:id="@android:id/summary"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textSize="13sp"
+            android:textColor="@color/svtfs_pref_summary_selector" />
+
+    </com.svartifoss.snfell.view.CenteredTextBlock>
+
+</RelativeLayout>

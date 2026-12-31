@@ -81,3 +81,8 @@ under [`licenses/`](licenses/).
 The photos of the phone app's welcome screen come from Unsplash and are used under the Unsplash
 License. The photographers and the photos are listed in
 [`licenses/unsplash/README.md`](licenses/unsplash/README.md).
+
+The Credits screen also bundles two small round pictures: Music Center for Wear's launcher icon,
+taken from this repository's own history (Matej Drobnič's commit c0cc285b, part of the GPL-3.0
+code this app grew from), and matejdro's GitHub profile picture, shown beside the credit to his
+WearUtils library.
