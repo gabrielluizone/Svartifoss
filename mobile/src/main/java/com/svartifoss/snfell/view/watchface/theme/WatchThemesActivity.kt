@@ -827,37 +827,38 @@ class WatchThemesActivity : SvtfsActivity() {
             private val star: ImageButton = view.findViewById(R.id.theme_favorite)
             private val more: ImageButton = view.findViewById(R.id.theme_more)
 
-            init {
-                // Dragging is a gesture a screen reader cannot make, so a favorite offers the same
-                // two moves as its menu.
-                ViewCompat.setAccessibilityDelegate(card, object : AccessibilityDelegateCompat() {
-                    override fun onInitializeAccessibilityNodeInfo(
-                            host: View,
-                            info: AccessibilityNodeInfoCompat
-                    ) {
-                        super.onInitializeAccessibilityNodeInfo(host, info)
-                        val position = bindingAdapterPosition
-                        if (!canDrag(position)) return
-                        if (canDrag(position - 1)) {
-                            info.addAction(AccessibilityNodeInfoCompat.AccessibilityActionCompat(
-                                    R.id.accessibility_action_move_up, getString(R.string.actions_move_up)))
-                        }
-                        if (canDrag(position + 1)) {
-                            info.addAction(AccessibilityNodeInfoCompat.AccessibilityActionCompat(
-                                    R.id.accessibility_action_move_down, getString(R.string.actions_move_down)))
-                        }
+            /**
+             * Dragging is a gesture a screen reader cannot make, so a favorite offers the same two
+             * moves as its menu. Set on every bind, because RecyclerView takes a row's delegate
+             * away when it recycles the row.
+             */
+            private val moves = object : AccessibilityDelegateCompat() {
+                override fun onInitializeAccessibilityNodeInfo(
+                        host: View,
+                        info: AccessibilityNodeInfoCompat
+                ) {
+                    super.onInitializeAccessibilityNodeInfo(host, info)
+                    val position = bindingAdapterPosition
+                    if (!canDrag(position)) return
+                    if (canDrag(position - 1)) {
+                        info.addAction(AccessibilityNodeInfoCompat.AccessibilityActionCompat(
+                                R.id.accessibility_action_move_up, getString(R.string.actions_move_up)))
                     }
+                    if (canDrag(position + 1)) {
+                        info.addAction(AccessibilityNodeInfoCompat.AccessibilityActionCompat(
+                                R.id.accessibility_action_move_down, getString(R.string.actions_move_down)))
+                    }
+                }
 
-                    override fun performAccessibilityAction(host: View, action: Int, args: Bundle?): Boolean {
-                        val steps = when (action) {
-                            R.id.accessibility_action_move_up -> -1
-                            R.id.accessibility_action_move_down -> 1
-                            else -> return super.performAccessibilityAction(host, action, args)
-                        }
-                        val row = rows.getOrNull(bindingAdapterPosition) as? ThemeRow.Theme ?: return false
-                        return moveFavorite(row.key, steps)
+                override fun performAccessibilityAction(host: View, action: Int, args: Bundle?): Boolean {
+                    val steps = when (action) {
+                        R.id.accessibility_action_move_up -> -1
+                        R.id.accessibility_action_move_down -> 1
+                        else -> return super.performAccessibilityAction(host, action, args)
                     }
-                })
+                    val row = rows.getOrNull(bindingAdapterPosition) as? ThemeRow.Theme ?: return false
+                    return moveFavorite(row.key, steps)
+                }
             }
 
             fun bindBuiltIn(row: ThemeRow.BuiltIn) {
@@ -938,6 +939,7 @@ class WatchThemesActivity : SvtfsActivity() {
                     applied: Boolean,
                     row: ThemeRow.Theme
             ) {
+                ViewCompat.setAccessibilityDelegate(card, moves)
                 name.text = display
                 star.setImageResource(
                         if (row.favorite) com.svartifoss.snfell.common.R.drawable.ic_star
