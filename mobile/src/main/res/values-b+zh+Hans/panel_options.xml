@@ -68,6 +68,12 @@
         <item>涟漪</item>
         <item>沙粒</item>
         <item>熔岩蜡</item>
+        <item>皮革</item>
+        <item>混凝土</item>
+        <item>海滨步道波浪</item>
+        <item>LED 墙</item>
+        <item>音箱网布</item>
+        <item>管风琴音管</item>
     </string-array>
     <string-array name="wear_volume_style_extra_entries">
         <item>珠粒</item>

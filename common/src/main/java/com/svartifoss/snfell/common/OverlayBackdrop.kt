@@ -240,7 +240,25 @@ enum class OverlayBackdrop {
     SAND,
 
     /** Lava Lamp's wax: soft drops of the album colour in a dark liquid. */
-    WAX;
+    WAX,
+
+    /** Saddle's leather: a dark hide with a grain and a seam sewn round its edge. */
+    LEATHER,
+
+    /** Cypher's wall: concrete with specks and a few cracks. */
+    CONCRETE,
+
+    /** Calçadão's promenade: waves of two stones across the panel. */
+    PAVEMENT,
+
+    /** Laser's screen: rows of small lights in the album colours. */
+    LED_WALL,
+
+    /** Stack's grille: the woven cloth over a speaker. */
+    SPEAKER_CLOTH,
+
+    /** Choir's organ: pipes standing side by side, lit down their middle. */
+    PIPES;
 
     companion object {
         const val HORIZON_BASE_COLOR = 0xFF070B12.toInt()
@@ -322,6 +340,12 @@ enum class OverlayBackdrop {
             "ripples" -> RIPPLES
             "sand" -> SAND
             "wax" -> WAX
+            "leather" -> LEATHER
+            "concrete" -> CONCRETE
+            "pavement" -> PAVEMENT
+            "led_wall" -> LED_WALL
+            "speaker_cloth" -> SPEAKER_CLOTH
+            "pipes" -> PIPES
             else -> FOLLOW_STYLE
         }
     }

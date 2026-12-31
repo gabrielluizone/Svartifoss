@@ -68,6 +68,12 @@
         <item>तरंग</item>
         <item>वाळू</item>
         <item>लाव्हा मेण</item>
+        <item>चामडे</item>
+        <item>काँक्रीट</item>
+        <item>किनारपट्टीच्या लाटा</item>
+        <item>LED भिंत</item>
+        <item>स्पीकरचे कापड</item>
+        <item>ऑर्गनच्या नळ्या</item>
     </string-array>
     <string-array name="wear_volume_style_extra_entries">
         <item>मणी</item>

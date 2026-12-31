@@ -68,6 +68,12 @@
         <item>Rimpelingen</item>
         <item>Zand</item>
         <item>Lavawas</item>
+        <item>Leer</item>
+        <item>Beton</item>
+        <item>Golven van de boulevard</item>
+        <item>Ledwand</item>
+        <item>Luidsprekerdoek</item>
+        <item>Orgelpijpen</item>
     </string-array>
     <string-array name="wear_volume_style_extra_entries">
         <item>Kralen</item>

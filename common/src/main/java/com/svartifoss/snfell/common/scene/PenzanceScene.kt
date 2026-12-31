@@ -89,7 +89,7 @@ internal object PenzanceScene : Scene() {
                 }
                 // The cover on the water, upside down and faint.
                 canvas.save()
-                canvas.clipRect(0f, HORIZON + 2f, SIZE, HORIZON + 52f)
+                canvas.clipRect(0f, HORIZON + 2f, SIZE, HORIZON + 30f)
                 canvas.translate(0f, 2f * HORIZON + 4f)
                 canvas.scale(1f, -1f)
                 cover.draw(pen, now, .22f)

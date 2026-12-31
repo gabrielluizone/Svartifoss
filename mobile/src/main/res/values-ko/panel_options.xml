@@ -68,6 +68,12 @@
         <item>물결</item>
         <item>모래</item>
         <item>라바 왁스</item>
+        <item>가죽</item>
+        <item>콘크리트</item>
+        <item>산책로 물결</item>
+        <item>LED 월</item>
+        <item>스피커 그릴 천</item>
+        <item>파이프오르간</item>
     </string-array>
     <string-array name="wear_volume_style_extra_entries">
         <item>구슬</item>

@@ -68,6 +68,12 @@
         <item>Vlnky</item>
         <item>Piesok</item>
         <item>Lávový vosk</item>
+        <item>Koža</item>
+        <item>Betón</item>
+        <item>Vlny promenády</item>
+        <item>LED stena</item>
+        <item>Látka reproduktora</item>
+        <item>Organové píšťaly</item>
     </string-array>
     <string-array name="wear_volume_style_extra_entries">
         <item>Korálky</item>

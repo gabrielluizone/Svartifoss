@@ -68,6 +68,12 @@
         <item>Толқындар</item>
         <item>Құм</item>
         <item>Лава балауызы</item>
+        <item>Былғары</item>
+        <item>Бетон</item>
+        <item>Жағалау толқындары</item>
+        <item>LED қабырға</item>
+        <item>Динамик матасы</item>
+        <item>Орган құбырлары</item>
     </string-array>
     <string-array name="wear_volume_style_extra_entries">
         <item>Моншақтар</item>

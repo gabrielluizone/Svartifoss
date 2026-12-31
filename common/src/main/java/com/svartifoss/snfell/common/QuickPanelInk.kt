@@ -116,8 +116,9 @@ object QuickPanelInk {
         OverlayBackdrop.HALFTONE, OverlayBackdrop.PINSTRIPE, OverlayBackdrop.HONEYCOMB,
         OverlayBackdrop.CHECKER, OverlayBackdrop.EQUALIZER, OverlayBackdrop.SUNBURST,
         OverlayBackdrop.GROOVES, OverlayBackdrop.BRICKS, OverlayBackdrop.STAINED_GLASS,
-        OverlayBackdrop.RIPPLES, OverlayBackdrop.SAND,
-        OverlayBackdrop.WAX -> OverlayBackdropTextures.centreTone(backdrop, accent)
+        OverlayBackdrop.RIPPLES, OverlayBackdrop.SAND, OverlayBackdrop.WAX, OverlayBackdrop.LEATHER,
+        OverlayBackdrop.CONCRETE, OverlayBackdrop.PAVEMENT, OverlayBackdrop.LED_WALL, OverlayBackdrop.SPEAKER_CLOTH,
+        OverlayBackdrop.PIPES -> OverlayBackdropTextures.centreTone(backdrop, accent)
     }
 
     /**

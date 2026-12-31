@@ -68,6 +68,12 @@
         <item>Таласићи</item>
         <item>Песак</item>
         <item>Восак лаве</item>
+        <item>Кожа</item>
+        <item>Бетон</item>
+        <item>Таласи шеталишта</item>
+        <item>LED зид</item>
+        <item>Тканина звучника</item>
+        <item>Оргуљске цеви</item>
     </string-array>
     <string-array name="wear_volume_style_extra_entries">
         <item>Перле</item>

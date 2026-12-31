@@ -68,6 +68,12 @@
         <item>Krusningar</item>
         <item>Sand</item>
         <item>Lavavax</item>
+        <item>Läder</item>
+        <item>Betong</item>
+        <item>Strandpromenadens vågor</item>
+        <item>LED-vägg</item>
+        <item>Högtalartyg</item>
+        <item>Orgelpipor</item>
     </string-array>
     <string-array name="wear_volume_style_extra_entries">
         <item>Pärlor</item>

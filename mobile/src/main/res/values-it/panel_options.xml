@@ -68,6 +68,12 @@
         <item>Increspature</item>
         <item>Sabbia</item>
         <item>Cera lavica</item>
+        <item>Cuoio</item>
+        <item>Cemento</item>
+        <item>Onde del lungomare</item>
+        <item>Parete LED</item>
+        <item>Tela dell’altoparlante</item>
+        <item>Canne d’organo</item>
     </string-array>
     <string-array name="wear_volume_style_extra_entries">
         <item>Perline</item>

@@ -68,6 +68,12 @@
         <item>Riak</item>
         <item>Pasir</item>
         <item>Lilin lava</item>
+        <item>Kulit</item>
+        <item>Konkrit</item>
+        <item>Ombak pesiaran</item>
+        <item>Dinding LED</item>
+        <item>Kain pembesar suara</item>
+        <item>Paip organ</item>
     </string-array>
     <string-array name="wear_volume_style_extra_entries">
         <item>Manik-manik</item>

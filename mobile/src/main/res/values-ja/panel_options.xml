@@ -68,6 +68,12 @@
         <item>波紋</item>
         <item>砂</item>
         <item>ラバワックス</item>
+        <item>レザー</item>
+        <item>コンクリート</item>
+        <item>遊歩道の波模様</item>
+        <item>LEDウォール</item>
+        <item>スピーカーネット</item>
+        <item>パイプオルガン</item>
     </string-array>
     <string-array name="wear_volume_style_extra_entries">
         <item>ビーズ</item>

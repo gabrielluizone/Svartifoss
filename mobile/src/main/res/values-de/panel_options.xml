@@ -68,6 +68,12 @@
         <item>Wellen</item>
         <item>Sand</item>
         <item>Lavawachs</item>
+        <item>Leder</item>
+        <item>Beton</item>
+        <item>Promenadenwellen</item>
+        <item>LED-Wand</item>
+        <item>Lautsprecherstoff</item>
+        <item>Orgelpfeifen</item>
     </string-array>
     <string-array name="wear_volume_style_extra_entries">
         <item>Perlen</item>

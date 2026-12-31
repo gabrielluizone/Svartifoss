@@ -68,6 +68,12 @@
         <item>అలలు</item>
         <item>ఇసుక</item>
         <item>లావా మైనం</item>
+        <item>తోలు</item>
+        <item>కాంక్రీట్</item>
+        <item>తీర నడకదారి అలలు</item>
+        <item>LED గోడ</item>
+        <item>స్పీకర్ వస్త్రం</item>
+        <item>ఆర్గన్ గొట్టాలు</item>
     </string-array>
     <string-array name="wear_volume_style_extra_entries">
         <item>పూసలు</item>

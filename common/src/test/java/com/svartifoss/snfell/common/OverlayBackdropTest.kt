@@ -84,7 +84,13 @@ class OverlayBackdropTest {
             "stained_glass" to OverlayBackdrop.STAINED_GLASS,
             "ripples" to OverlayBackdrop.RIPPLES,
             "sand" to OverlayBackdrop.SAND,
-            "wax" to OverlayBackdrop.WAX
+            "wax" to OverlayBackdrop.WAX,
+            "leather" to OverlayBackdrop.LEATHER,
+            "concrete" to OverlayBackdrop.CONCRETE,
+            "pavement" to OverlayBackdrop.PAVEMENT,
+            "led_wall" to OverlayBackdrop.LED_WALL,
+            "speaker_cloth" to OverlayBackdrop.SPEAKER_CLOTH,
+            "pipes" to OverlayBackdrop.PIPES
     )
 
     @Test

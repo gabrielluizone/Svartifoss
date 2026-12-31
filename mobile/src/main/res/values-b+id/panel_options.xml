@@ -68,6 +68,12 @@
         <item>Riak</item>
         <item>Pasir</item>
         <item>Lilin lava</item>
+        <item>Kulit</item>
+        <item>Beton</item>
+        <item>Ombak trotoar</item>
+        <item>Dinding LED</item>
+        <item>Kain speaker</item>
+        <item>Pipa organ</item>
     </string-array>
     <string-array name="wear_volume_style_extra_entries">
         <item>Manik-manik</item>

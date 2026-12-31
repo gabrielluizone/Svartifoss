@@ -68,6 +68,12 @@
         <item>تموجات</item>
         <item>رمل</item>
         <item>شمع الحمم</item>
+        <item>جلد</item>
+        <item>خرسانة</item>
+        <item>أمواج الرصيف</item>
+        <item>جدار LED</item>
+        <item>قماش السماعة</item>
+        <item>أنابيب الأرغن</item>
     </string-array>
     <string-array name="wear_volume_style_extra_entries">
         <item>خرز</item>

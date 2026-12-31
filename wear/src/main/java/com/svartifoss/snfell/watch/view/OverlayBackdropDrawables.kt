@@ -488,7 +488,9 @@ object OverlayBackdropDrawables {
         OverlayBackdrop.HALFTONE, OverlayBackdrop.PINSTRIPE, OverlayBackdrop.HONEYCOMB,
         OverlayBackdrop.CHECKER, OverlayBackdrop.EQUALIZER, OverlayBackdrop.SUNBURST,
         OverlayBackdrop.GROOVES, OverlayBackdrop.BRICKS, OverlayBackdrop.STAINED_GLASS,
-        OverlayBackdrop.RIPPLES, OverlayBackdrop.SAND, OverlayBackdrop.WAX -> PatternDrawable { canvas, bounds ->
+        OverlayBackdrop.RIPPLES, OverlayBackdrop.SAND, OverlayBackdrop.WAX, OverlayBackdrop.LEATHER,
+        OverlayBackdrop.CONCRETE, OverlayBackdrop.PAVEMENT, OverlayBackdrop.LED_WALL, OverlayBackdrop.SPEAKER_CLOTH,
+        OverlayBackdrop.PIPES -> PatternDrawable { canvas, bounds ->
             OverlayBackdropTextures.draw(backdrop, canvas, bounds, density, accent, secondary, tertiary)
         }
         OverlayBackdrop.FACETED -> PatternDrawable { canvas, bounds ->

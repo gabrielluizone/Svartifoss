@@ -68,6 +68,12 @@
         <item>लहरें</item>
         <item>रेत</item>
         <item>लावा मोम</item>
+        <item>चमड़ा</item>
+        <item>कंक्रीट</item>
+        <item>सैरगाह की लहरें</item>
+        <item>LED दीवार</item>
+        <item>स्पीकर का कपड़ा</item>
+        <item>ऑर्गन की नलियाँ</item>
     </string-array>
     <string-array name="wear_volume_style_extra_entries">
         <item>मोती</item>

@@ -68,6 +68,12 @@
         <item>Valići</item>
         <item>Pijesak</item>
         <item>Lava vosak</item>
+        <item>Koža</item>
+        <item>Beton</item>
+        <item>Valovi šetnice</item>
+        <item>LED zid</item>
+        <item>Tkanina zvučnika</item>
+        <item>Orguljske cijevi</item>
     </string-array>
     <string-array name="wear_volume_style_extra_entries">
         <item>Perle</item>

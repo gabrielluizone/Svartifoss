@@ -68,6 +68,12 @@
         <item>Ondulações</item>
         <item>Areia</item>
         <item>Cera de lava</item>
+        <item>Couro</item>
+        <item>Betão</item>
+        <item>Ondas do calçadão</item>
+        <item>Painel de LED</item>
+        <item>Tela de coluna</item>
+        <item>Tubos de órgão</item>
     </string-array>
     <string-array name="wear_volume_style_extra_entries">
         <item>Contas</item>

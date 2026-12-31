@@ -68,6 +68,12 @@
         <item>அலைகள்</item>
         <item>மணல்</item>
         <item>லாவா மெழுகு</item>
+        <item>தோல்</item>
+        <item>கான்கிரீட்</item>
+        <item>கடற்கரை நடைபாதை அலைகள்</item>
+        <item>LED சுவர்</item>
+        <item>ஸ்பீக்கர் துணி</item>
+        <item>ஆர்கன் குழாய்கள்</item>
     </string-array>
     <string-array name="wear_volume_style_extra_entries">
         <item>மணிகள்</item>

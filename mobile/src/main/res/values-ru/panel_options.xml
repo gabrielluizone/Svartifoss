@@ -68,6 +68,12 @@
         <item>Рябь</item>
         <item>Песок</item>
         <item>Воск лава-лампы</item>
+        <item>Кожа</item>
+        <item>Бетон</item>
+        <item>Волны набережной</item>
+        <item>Светодиодная стена</item>
+        <item>Ткань динамика</item>
+        <item>Органные трубы</item>
     </string-array>
     <string-array name="wear_volume_style_extra_entries">
         <item>Бусины</item>

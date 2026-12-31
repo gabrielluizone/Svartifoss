@@ -68,6 +68,12 @@
         <item>ระลอกคลื่น</item>
         <item>ทราย</item>
         <item>ขี้ผึ้งลาวา</item>
+        <item>หนัง</item>
+        <item>คอนกรีต</item>
+        <item>ลายคลื่นทางเดินริมหาด</item>
+        <item>ผนัง LED</item>
+        <item>ผ้าหน้าลำโพง</item>
+        <item>ท่อออร์แกน</item>
     </string-array>
     <string-array name="wear_volume_style_extra_entries">
         <item>ลูกปัด</item>

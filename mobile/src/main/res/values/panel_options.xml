@@ -74,6 +74,12 @@
         <item>Ripples</item>
         <item>Sand</item>
         <item>Lava wax</item>
+        <item>Leather</item>
+        <item>Concrete</item>
+        <item>Promenade waves</item>
+        <item>LED wall</item>
+        <item>Speaker cloth</item>
+        <item>Organ pipes</item>
     </string-array>
     <string-array name="wear_overlay_backdrop_extra_values" translatable="false">
         <item>transparent</item>
@@ -142,6 +148,12 @@
         <item>ripples</item>
         <item>sand</item>
         <item>wax</item>
+        <item>leather</item>
+        <item>concrete</item>
+        <item>pavement</item>
+        <item>led_wall</item>
+        <item>speaker_cloth</item>
+        <item>pipes</item>
     </string-array>
 
     <string-array name="wear_volume_style_extra_entries">

@@ -68,6 +68,12 @@
         <item>Gợn sóng</item>
         <item>Cát</item>
         <item>Sáp dung nham</item>
+        <item>Da thuộc</item>
+        <item>Bê tông</item>
+        <item>Sóng vỉa hè</item>
+        <item>Tường LED</item>
+        <item>Vải loa</item>
+        <item>Ống đàn organ</item>
     </string-array>
     <string-array name="wear_volume_style_extra_entries">
         <item>Hạt</item>

@@ -68,6 +68,12 @@
         <item>Брижі</item>
         <item>Пісок</item>
         <item>Віск лава-лампи</item>
+        <item>Шкіра</item>
+        <item>Бетон</item>
+        <item>Хвилі набережної</item>
+        <item>LED-стіна</item>
+        <item>Тканина динаміка</item>
+        <item>Органні труби</item>
     </string-array>
     <string-array name="wear_volume_style_extra_entries">
         <item>Намистини</item>

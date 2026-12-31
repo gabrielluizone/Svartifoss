@@ -34,7 +34,8 @@ object OverlayBackdropTextures {
             OverlayBackdrop.HALFTONE, OverlayBackdrop.PINSTRIPE, OverlayBackdrop.HONEYCOMB,
             OverlayBackdrop.CHECKER, OverlayBackdrop.EQUALIZER, OverlayBackdrop.SUNBURST,
             OverlayBackdrop.GROOVES, OverlayBackdrop.BRICKS, OverlayBackdrop.STAINED_GLASS,
-            OverlayBackdrop.RIPPLES, OverlayBackdrop.SAND, OverlayBackdrop.WAX)
+            OverlayBackdrop.RIPPLES, OverlayBackdrop.SAND, OverlayBackdrop.WAX, OverlayBackdrop.LEATHER, OverlayBackdrop.CONCRETE,
+            OverlayBackdrop.PAVEMENT, OverlayBackdrop.LED_WALL, OverlayBackdrop.SPEAKER_CLOTH, OverlayBackdrop.PIPES)
 
     /** The colour under the middle of the panel, where its text sits. */
     fun centreTone(backdrop: OverlayBackdrop, accent: Int): Int = when (backdrop) {
@@ -51,6 +52,12 @@ object OverlayBackdropTextures {
         OverlayBackdrop.RIPPLES -> tone(accent, .10f)
         OverlayBackdrop.SAND -> tone(accent, .14f)
         OverlayBackdrop.WAX -> tone(accent, .14f)
+        OverlayBackdrop.LEATHER -> tone(accent, .13f)
+        OverlayBackdrop.CONCRETE -> tone(accent, .14f)
+        OverlayBackdrop.PAVEMENT -> tone(accent, .12f)
+        OverlayBackdrop.LED_WALL -> tone(accent, .06f)
+        OverlayBackdrop.SPEAKER_CLOTH -> tone(accent, .09f)
+        OverlayBackdrop.PIPES -> tone(accent, .20f)
         else -> Color.BLACK
     }
 
@@ -77,6 +84,12 @@ object OverlayBackdropTextures {
             OverlayBackdrop.RIPPLES -> ripples(canvas, bounds, density, accent, secondary)
             OverlayBackdrop.SAND -> sand(canvas, bounds, density, accent, secondary)
             OverlayBackdrop.WAX -> wax(canvas, bounds, accent, secondary, tertiary)
+            OverlayBackdrop.LEATHER -> leather(canvas, bounds, density, accent, secondary)
+            OverlayBackdrop.CONCRETE -> concrete(canvas, bounds, density, accent)
+            OverlayBackdrop.PAVEMENT -> pavement(canvas, bounds, density, accent, secondary)
+            OverlayBackdrop.LED_WALL -> ledWall(canvas, bounds, density, accent, secondary, tertiary)
+            OverlayBackdrop.SPEAKER_CLOTH -> speakerCloth(canvas, bounds, density, accent, tertiary)
+            OverlayBackdrop.PIPES -> pipes(canvas, bounds, density, accent, secondary)
             else -> Unit
         }
     }
@@ -413,6 +426,175 @@ object OverlayBackdropTextures {
             canvas.drawCircle(cx, cy, radius, blob)
         }
         vignette(canvas, b, 0x50)
+    }
+
+    /*
+     * The grounds of the layouts chosen on 2026-12-31, offered here like those before them:
+     * Saddle's leather, Cypher's wall, Calçadão's promenade, Laser's screen, Stack's grille and
+     * Choir's organ.
+     */
+
+    /** A dark hide with a grain, and a seam sewn round its edge in the second album colour. */
+    private fun leather(canvas: Canvas, b: RectF, density: Float, accent: Int, secondary: Int) {
+        fill(canvas, b, tone(accent, .13f))
+        val grain = Paint(Paint.ANTI_ALIAS_FLAG)
+        val step = 3.4f * density
+        var row = 0
+        var y = b.top
+        while (y < b.bottom) {
+            var column = 0
+            var x = b.left + if (row % 2 == 0) 0f else step / 2f
+            while (x < b.right) {
+                val pick = scatter(row * 97 + column * 7)
+                grain.color = if (pick > .5f) ColorUtils.setAlphaComponent(Color.WHITE, 0x10)
+                        else ColorUtils.setAlphaComponent(Color.BLACK, 0x38)
+                canvas.drawCircle(x, y, (.5f + pick * .6f) * density, grain)
+                x += step
+                column++
+            }
+            y += step
+            row++
+        }
+        val seam = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            style = Paint.Style.STROKE
+            strokeWidth = 1.1f * density
+            strokeCap = Paint.Cap.ROUND
+            color = ColorUtils.setAlphaComponent(tone(secondary, .62f), 0x90)
+            pathEffect = android.graphics.DashPathEffect(floatArrayOf(2.6f * density, 2.2f * density), 0f)
+        }
+        val inset = 5f * density
+        canvas.drawRoundRect(b.left + inset, b.top + inset, b.right - inset, b.bottom - inset,
+                8f * density, 8f * density, seam)
+        vignette(canvas, b, 0x70)
+    }
+
+    /** Concrete: specks of light and dark, and a few cracks that are the same every time. */
+    private fun concrete(canvas: Canvas, b: RectF, density: Float, accent: Int) {
+        fill(canvas, b, tone(accent, .14f))
+        val speck = Paint(Paint.ANTI_ALIAS_FLAG)
+        val count = (b.width() * b.height() / (5f * density * 5f * density)).toInt().coerceIn(0, 1600)
+        for (index in 0 until count) {
+            val pick = scatter(index * 3 + 2)
+            speck.color = if (pick > .5f) ColorUtils.setAlphaComponent(Color.WHITE, 0x14)
+                    else ColorUtils.setAlphaComponent(Color.BLACK, 0x40)
+            canvas.drawCircle(b.left + scatter(index * 3) * b.width(), b.top + scatter(index * 3 + 1) * b.height(),
+                    (.4f + pick * .7f) * density, speck)
+        }
+        val crack = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            style = Paint.Style.STROKE
+            strokeWidth = .8f * density
+            color = ColorUtils.setAlphaComponent(Color.BLACK, 0x70)
+        }
+        val path = Path()
+        for (line in 0 until 3) {
+            var x = b.left + b.width() * scatter(line * 11 + 400)
+            var y = b.top
+            path.rewind()
+            path.moveTo(x, y)
+            var step = 0
+            while (y < b.bottom) {
+                x += (scatter(line * 101 + step) - .5f) * 16f * density
+                y += (6f + 8f * scatter(line * 103 + step)) * density
+                path.lineTo(x, y)
+                step++
+            }
+            canvas.drawPath(path, crack)
+        }
+        vignette(canvas, b, 0x68)
+    }
+
+    /** The promenade: bands of a light stone in the second album colour, swelling across the panel. */
+    private fun pavement(canvas: Canvas, b: RectF, density: Float, accent: Int, secondary: Int) {
+        fill(canvas, b, tone(accent, .08f))
+        val band = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = tone(secondary, .22f) }
+        val wave = 46f * density
+        val tall = 15f * density
+        val swell = 7f * density
+        val path = Path()
+        var y = b.top - tall
+        while (y < b.bottom + tall) {
+            path.rewind()
+            var x = b.left
+            path.moveTo(x, y + sin(0f) * swell)
+            while (x <= b.right) {
+                path.lineTo(x, y + sin((x - b.left) / wave * 2f * PI.toFloat()) * swell)
+                x += 2f * density
+            }
+            x = b.right
+            while (x >= b.left) {
+                path.lineTo(x, y + tall / 2f + sin((x - b.left) / wave * 2f * PI.toFloat()) * swell)
+                x -= 2f * density
+            }
+            path.close()
+            canvas.drawPath(path, band)
+            y += tall
+        }
+        vignette(canvas, b, 0x70)
+    }
+
+    /** Rows of small lights in the three album colours, the ones in the middle the brightest. */
+    private fun ledWall(canvas: Canvas, b: RectF, density: Float, accent: Int, secondary: Int, tertiary: Int) {
+        fill(canvas, b, tone(accent, .05f))
+        val light = Paint(Paint.ANTI_ALIAS_FLAG)
+        val step = 4.2f * density
+        val tones = intArrayOf(accent, secondary, tertiary)
+        val reach = hypot(b.width(), b.height()) / 2f
+        var row = 0
+        var y = b.top + step / 2f
+        while (y < b.bottom) {
+            var column = 0
+            var x = b.left + step / 2f
+            while (x < b.right) {
+                val near = 1f - hypot(x - b.centerX(), y - b.centerY()) / reach
+                light.color = ColorUtils.setAlphaComponent(tone(tones[(row / 3) % 3], .40f),
+                        (0x18 + 0x60 * near * (.5f + .5f * scatter(row * 59 + column))).toInt().coerceIn(0, 255))
+                canvas.drawCircle(x, y, .9f * density, light)
+                x += step
+                column++
+            }
+            y += step
+            row++
+        }
+    }
+
+    /** The woven cloth over a speaker: two sets of threads across each other, in the third colour. */
+    private fun speakerCloth(canvas: Canvas, b: RectF, density: Float, accent: Int, tertiary: Int) {
+        fill(canvas, b, tone(accent, .09f))
+        val thread = Paint(Paint.ANTI_ALIAS_FLAG).apply { strokeWidth = 1f * density }
+        val gold = ColorUtils.setAlphaComponent(tone(tertiary, .45f), 0x30)
+        val dark = ColorUtils.setAlphaComponent(Color.BLACK, 0x50)
+        val step = 2.4f * density
+        val span = b.height()
+        var x = b.left - span
+        var index = 0
+        while (x < b.right + span) {
+            thread.color = if (index % 2 == 1) gold else dark
+            canvas.drawLine(x, b.top, x + span, b.bottom, thread)
+            canvas.drawLine(x, b.bottom, x + span, b.top, thread)
+            x += step
+            index++
+        }
+        vignette(canvas, b, 0x60)
+    }
+
+    /** Organ pipes side by side, each lit down its middle, the tallest in the middle of the panel. */
+    private fun pipes(canvas: Canvas, b: RectF, density: Float, accent: Int, secondary: Int) {
+        fill(canvas, b, tone(accent, .08f))
+        val wide = 9f * density
+        val gap = 2.5f * density
+        val count = ((b.width() + gap) / (wide + gap)).toInt().coerceAtLeast(1)
+        val left = b.centerX() - (count * wide + (count - 1) * gap) / 2f
+        val pipe = Paint(Paint.ANTI_ALIAS_FLAG)
+        for (index in 0 until count) {
+            val x = left + index * (wide + gap)
+            val off = abs(index - (count - 1) / 2f) / max(1f, (count - 1) / 2f)
+            val top = b.top + b.height() * (.12f + .5f * off * off)
+            pipe.shader = android.graphics.LinearGradient(x, 0f, x + wide, 0f,
+                    intArrayOf(tone(secondary, .14f), tone(secondary, .34f), tone(secondary, .12f)),
+                    floatArrayOf(0f, .45f, 1f), Shader.TileMode.CLAMP)
+            canvas.drawRoundRect(x, top, x + wide, b.bottom + wide, wide / 2f, wide / 2f, pipe)
+        }
+        vignette(canvas, b, 0x60)
     }
 
     /** The same scatter for the same [seed], from 0 to 1, so a texture is the same every time. */

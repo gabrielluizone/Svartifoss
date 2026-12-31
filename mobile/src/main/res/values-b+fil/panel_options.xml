@@ -68,6 +68,12 @@
         <item>Mga alon</item>
         <item>Buhangin</item>
         <item>Wax ng lava</item>
+        <item>Katad</item>
+        <item>Kongkreto</item>
+        <item>Mga alon ng pasyalan</item>
+        <item>Pader ng LED</item>
+        <item>Tela ng speaker</item>
+        <item>Mga tubo ng organo</item>
     </string-array>
     <string-array name="wear_volume_style_extra_entries">
         <item>Mga butil</item>

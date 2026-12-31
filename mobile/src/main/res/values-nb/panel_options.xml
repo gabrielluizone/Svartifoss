@@ -68,6 +68,12 @@
         <item>Krusninger</item>
         <item>Sand</item>
         <item>Lavavoks</item>
+        <item>Lær</item>
+        <item>Betong</item>
+        <item>Promenadebølger</item>
+        <item>LED-vegg</item>
+        <item>Høyttalerstoff</item>
+        <item>Orgelpiper</item>
     </string-array>
     <string-array name="wear_volume_style_extra_entries">
         <item>Perler</item>

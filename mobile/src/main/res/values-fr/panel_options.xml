@@ -68,6 +68,12 @@
         <item>Ondulations</item>
         <item>Sable</item>
         <item>Cire de lave</item>
+        <item>Cuir</item>
+        <item>Béton</item>
+        <item>Vagues de la promenade</item>
+        <item>Mur de LED</item>
+        <item>Toile de haut-parleur</item>
+        <item>Tuyaux d’orgue</item>
     </string-array>
     <string-array name="wear_volume_style_extra_entries">
         <item>Perles</item>

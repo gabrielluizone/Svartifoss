@@ -68,6 +68,12 @@
         <item>Vlnky</item>
         <item>Písek</item>
         <item>Lávový vosk</item>
+        <item>Kůže</item>
+        <item>Beton</item>
+        <item>Vlny promenády</item>
+        <item>LED stěna</item>
+        <item>Látka reproduktoru</item>
+        <item>Varhanní píšťaly</item>
     </string-array>
     <string-array name="wear_volume_style_extra_entries">
         <item>Korálky</item>

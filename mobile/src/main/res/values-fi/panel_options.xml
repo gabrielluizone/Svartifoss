@@ -68,6 +68,12 @@
         <item>Väreet</item>
         <item>Hiekka</item>
         <item>Laavavaha</item>
+        <item>Nahka</item>
+        <item>Betoni</item>
+        <item>Rantakadun aallot</item>
+        <item>LED-seinä</item>
+        <item>Kaiutinkangas</item>
+        <item>Urkupillit</item>
     </string-array>
     <string-array name="wear_volume_style_extra_entries">
         <item>Helmet</item>

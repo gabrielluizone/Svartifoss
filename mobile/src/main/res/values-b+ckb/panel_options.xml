@@ -68,6 +68,12 @@
         <item>شەپۆلۆکە</item>
         <item>لم</item>
         <item>مۆمی لاڤا</item>
+        <item>چەرم</item>
+        <item>کۆنکریت</item>
+        <item>شەپۆلی شۆستە</item>
+        <item>دیواری LED</item>
+        <item>پارچەی بڵندگۆ</item>
+        <item>لوولەکانی ئۆرگ</item>
     </string-array>
     <string-array name="wear_volume_style_extra_entries">
         <item>دانەکان</item>

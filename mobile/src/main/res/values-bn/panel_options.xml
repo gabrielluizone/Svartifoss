@@ -68,6 +68,12 @@
         <item>ঢেউ</item>
         <item>বালি</item>
         <item>লাভা মোম</item>
+        <item>চামড়া</item>
+        <item>কংক্রিট</item>
+        <item>সৈকতপথের ঢেউ</item>
+        <item>LED দেয়াল</item>
+        <item>স্পিকারের কাপড়</item>
+        <item>অর্গানের নল</item>
     </string-array>
     <string-array name="wear_volume_style_extra_entries">
         <item>পুঁতি</item>

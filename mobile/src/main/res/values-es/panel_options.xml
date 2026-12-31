@@ -68,6 +68,12 @@
         <item>Ondas</item>
         <item>Arena</item>
         <item>Cera de lava</item>
+        <item>Cuero</item>
+        <item>Hormigón</item>
+        <item>Ondas del paseo</item>
+        <item>Pared LED</item>
+        <item>Tela de altavoz</item>
+        <item>Tubos de órgano</item>
     </string-array>
     <string-array name="wear_volume_style_extra_entries">
         <item>Cuentas</item>

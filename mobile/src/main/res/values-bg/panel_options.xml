@@ -68,6 +68,12 @@
         <item>Вълнички</item>
         <item>Пясък</item>
         <item>Лава восък</item>
+        <item>Кожа</item>
+        <item>Бетон</item>
+        <item>Вълни на крайбрежната</item>
+        <item>LED стена</item>
+        <item>Плат на тонколона</item>
+        <item>Органови тръби</item>
     </string-array>
     <string-array name="wear_volume_style_extra_entries">
         <item>Мъниста</item>

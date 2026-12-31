@@ -68,6 +68,12 @@
         <item>موج‌های ریز</item>
         <item>شن</item>
         <item>موم گدازه</item>
+        <item>چرم</item>
+        <item>بتن</item>
+        <item>موج‌های پیاده‌رو</item>
+        <item>دیوار LED</item>
+        <item>پارچه بلندگو</item>
+        <item>لوله‌های ارگ</item>
     </string-array>
     <string-array name="wear_volume_style_extra_entries">
         <item>مهره‌ها</item>

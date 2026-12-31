@@ -68,6 +68,12 @@
         <item>Fodrozódás</item>
         <item>Homok</item>
         <item>Lávaviasz</item>
+        <item>Bőr</item>
+        <item>Beton</item>
+        <item>Sétány hullámai</item>
+        <item>LED-fal</item>
+        <item>Hangszóróvászon</item>
+        <item>Orgonasípok</item>
     </string-array>
     <string-array name="wear_volume_style_extra_entries">
         <item>Gyöngyök</item>

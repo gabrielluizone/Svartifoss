@@ -68,6 +68,12 @@
         <item>אדוות</item>
         <item>חול</item>
         <item>שעוות לבה</item>
+        <item>עור</item>
+        <item>בטון</item>
+        <item>גלי הטיילת</item>
+        <item>קיר לדים</item>
+        <item>בד רמקול</item>
+        <item>צינורות עוגב</item>
     </string-array>
     <string-array name="wear_volume_style_extra_entries">
         <item>חרוזים</item>

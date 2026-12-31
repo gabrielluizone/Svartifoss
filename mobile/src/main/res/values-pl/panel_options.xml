@@ -68,6 +68,12 @@
         <item>Fale</item>
         <item>Piasek</item>
         <item>Wosk lawy</item>
+        <item>Skóra</item>
+        <item>Beton</item>
+        <item>Fale promenady</item>
+        <item>Ściana LED</item>
+        <item>Tkanina głośnika</item>
+        <item>Piszczałki organowe</item>
     </string-array>
     <string-array name="wear_volume_style_extra_entries">
         <item>Koraliki</item>

@@ -69,6 +69,12 @@
         <item>Ondulações</item>
         <item>Areia</item>
         <item>Cera de lava</item>
+        <item>Couro</item>
+        <item>Concreto</item>
+        <item>Ondas do calçadão</item>
+        <item>Painel de LED</item>
+        <item>Tela de caixa de som</item>
+        <item>Tubos de órgão</item>
     </string-array>
 
     <string-array name="wear_volume_style_extra_entries">

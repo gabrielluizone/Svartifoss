@@ -68,6 +68,12 @@
         <item>Κυματισμοί</item>
         <item>Άμμος</item>
         <item>Κερί λάβας</item>
+        <item>Δέρμα</item>
+        <item>Μπετόν</item>
+        <item>Κύματα πεζόδρομου</item>
+        <item>Τοίχος LED</item>
+        <item>Ύφασμα ηχείου</item>
+        <item>Αυλοί εκκλησιαστικού οργάνου</item>
     </string-array>
     <string-array name="wear_volume_style_extra_entries">
         <item>Χάντρες</item>
