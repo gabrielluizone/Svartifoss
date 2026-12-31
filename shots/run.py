@@ -34,6 +34,8 @@ def tap(pattern,wait=2.5):
     p=find(pattern)
     if not p: say('NOT FOUND',pattern); return False
     say('TAP',p); sh(f'input tap {p[0]} {p[1]}'); time.sleep(wait); return True
+def bell(wait=4): sh('input tap 889 200'); time.sleep(wait); say(top())
+def close(): home(); sh(f'kill -9 $(pidof {PKG})'); time.sleep(1.5); say('PID now', sh(f'pidof {PKG}') or 'none: the app is closed')
 def start(c,wait=5,extra=''): sh(f'am start -W -n {c} {extra}'); time.sleep(wait)
 def home(): sh('input keyevent KEYCODE_HOME'); time.sleep(1.5)
 def top(): return sh("dumpsys activity activities | grep -m1 -E 'ResumedActivity'")
@@ -68,64 +70,34 @@ def setup():
     home()
 
 def access_missing():
-    start(MAIN,10); shot('01_main_access_missing')
-    tap('^Notifications'); say(top()); shot('02_window_access_missing')
-    tap('^Open Settings$',4); say(top()); shot('03_system_settings')
-
+    sh(f'cmd locale set-app-locales {PKG} --user 0 --locales pt-BR'); time.sleep(1)
+    start(MAIN,14); shot('01_main_access_missing'); bell(); shot('02_window_access_missing')
+    tap('^Abrir configurações|^Abrir Configurações',4); say(top()); shot('03_system_settings'); sh('input keyevent KEYCODE_BACK'); time.sleep(2)
+    tap('^Check your setup|^Verificar|onfira',4); say(top()); shot('03b_setup')
 def closed_app_push():
-    home(); sh(f'am kill {PKG}'); time.sleep(2)
-    say('PID before', sh(f'pidof {PKG}') or 'none: the app is closed')
-    push('0:1001%local','Svartifoss 5 is here','A big update, with 21 new layouts for your watch and much more.',ago=3600*26)
+    home(); close()
+    push('0:1001%local','Svartifoss 5 chegou','Uma grande atualização, com 21 layouts novos para o seu relógio e muito mais.',ago=3600*26)
     say('PID after', sh(f'pidof {PKG}')); shown('closed'); history('closed')
-    push('0:1001%local','Svartifoss 5 is here','A big update, with 21 new layouts for your watch and much more.'); history('same message again')
-
-def tap_the_notification():
-    sh('cmd statusbar expand-notifications'); time.sleep(3); shot('04_shade')
-    if not tap('Svartifoss 5 is here',8): sh('cmd statusbar collapse')
-    say(top()); shot('05_opened_from_shade'); shown('after opening')
-    sh('input keyevent KEYCODE_BACK'); time.sleep(3); say(top()); shot('06_back_from_shade')
-
-def granted():
-    sh(f'cmd notification allow_listener {PKG}/{PKG}.NotificationService'); time.sleep(2)
-    home(); start(MAIN,4); shot('07_main_plain_bell')
-
-def foreground_push():
-    push('0:1002%local','New community themes','Ten themes made by other people were added to the store this week.',wait=1.5); shot('08_main_notice')
-    time.sleep(6); shot('09_main_unread'); shown('foreground'); history('foreground')
-
-def pt_br():
-    sh(f'cmd locale set-app-locales {PKG} --user 0 --locales pt-BR'); time.sleep(4)
-    home(); sh(f'am kill {PKG}'); time.sleep(1)
+    close()
     push('0:1003%local','Um recado com imagem e link','Toque no botão para abrir a página. O texto pode ter mais de uma linha e continua alinhado com o título do cartão.',
          url='https://github.com/gabrielluizone/Svartifoss/releases', image='https://raw.githubusercontent.com/gabrielluizone/Svartifoss/master/docs/images/Svartifoss-4-Poster.jpg',wait=8)
-    start(MAIN,7); shot('10_pt_main_unread')
-    tap('^Notificações',7); shot('11_pt_window_history')
-    sh('input swipe 500 1800 500 700 400'); time.sleep(2); shot('12_pt_window_scrolled')
-    sh('input keyevent KEYCODE_BACK'); time.sleep(3); shot('13_pt_main_read')
-
+    history('second, closed too')
+    sh(f'cmd notification allow_listener {PKG}/{PKG}.NotificationService'); time.sleep(2)
+    start(MAIN,12); shot('04_main_unread'); bell(8); shot('05_window_history')
+    sh('input keyevent KEYCODE_BACK'); time.sleep(3); shot('06_main_read'); bell(6); shot('07_window_read')
+def link_from_shade():
+    close()
+    push('0:1005%local','Aviso com link','Um toque abre a página.',url='https://github.com/gabrielluizone/Svartifoss/releases')
+    sh('cmd statusbar expand-notifications'); time.sleep(3); shot('08_shade')
+    tap('^Aviso com link',9); say(top()); shot('09_link_opened')
 def narrow():
-    sh('wm density 480'); time.sleep(5); start(MAIN,6)
-    tap('^Configurações$',4); shot('14_pt_360dp_settings'); tap('^Controles$',3); shot('15_pt_360dp_controls'); sh('wm density reset'); time.sleep(4)
-
+    sh('wm density 480'); time.sleep(3); sh(f'am force-stop {PKG}'); start(MAIN,9); shot('10_360dp_watch')
+    sh('input tap 945 2290'); time.sleep(4); shot('11_360dp_settings'); sh('input tap 405 2290'); time.sleep(3); shot('12_360dp_controls')
+    sh('input tap 945 2290'); time.sleep(3); sh('input tap 135 2290'); time.sleep(3); shot('13_360dp_watch_again'); sh('wm density reset'); time.sleep(3)
 def dark():
-    sh('cmd uimode night yes'); time.sleep(3); start(MAIN,5); 
-    sh(f'cmd notification disallow_listener {PKG}/{PKG}.NotificationService'); time.sleep(1); home(); start(MAIN,4); shot('16_pt_dark_access_missing')
-    tap('^Notificações',4); shot('17_pt_dark_window')
-    sh(f'cmd notification allow_listener {PKG}/{PKG}.NotificationService')
+    sh('cmd uimode night yes'); time.sleep(2); sh(f'am force-stop {PKG}'); start(MAIN,9); bell(6); shot('14_dark_window')
+    sh(f'am force-stop {PKG}; rm -f /data/data/{PKG}/shared_prefs/announcement_history.xml'); start(MAIN,9); bell(4); shot('15_dark_empty')
+    sh('cmd uimode night no'); time.sleep(4); shot('16_empty')
 
-def empty_and_off():
-    sh(f'am force-stop {PKG}; rm -f /data/data/{PKG}/shared_prefs/announcement_history.xml'); start(MAIN,6); tap('^Notificações',4); shot('18_pt_dark_empty')
-    sh('cmd uimode night no'); time.sleep(4); shot('19_pt_empty')
-    sh(f'am force-stop {PKG}'); f=f'/data/data/{PKG}/shared_prefs/{PKG}_preferences.xml'
-    sh(f"grep -c announcements {f}; sed -i '/announcements_enabled/d' {f}; sed -i 's#</map>#<boolean name=\"announcements_enabled\" value=\"false\" /></map>#' {f}; tail -c 200 {f}")
-    start(MAIN,6); sh('cmd notification list'); home()
-    push('0:1004%local','Must not be kept','Announcements are off.'); history('switched off'); shown('switched off')
-    start(WINDOW,4); shot('20_pt_off'); tap('^Ativar$',3); shot('21_pt_turned_on')
-
-def in_app():
-    sh('cmd statusbar collapse'); home()
-    say(sh(f'am instrument -w -e class com.svartifoss.snfell.shots.InAppMessagesTest {PKG}.test/androidx.test.runner.AndroidJUnitRunner',240))
-    adb('pull','/data/local/tmp/svtfs-inapp',OUT); history('after in-app')
-
-for f in [setup,access_missing,closed_app_push,tap_the_notification,granted,foreground_push,pt_br,narrow,dark,empty_and_off,in_app]: step(f)
+for f in [setup,access_missing,closed_app_push,link_from_shade,narrow,dark]: step(f)
 open(f'{OUT}/logcat.txt','w').write(subprocess.run(['adb','logcat','-d','-v','time'],capture_output=True,text=True,errors='replace').stdout[-1500000:])
