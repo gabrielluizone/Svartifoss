@@ -37,19 +37,19 @@
 
         <TextView
             android:id="@+id/text"
-            style="@style/LyraRowText"
+            style="@style/SvtfsRowText"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:textColor="@color/lyra_on_surface"
+            android:textColor="@color/svtfs_on_surface"
             android:textSize="16sp"
             tools:text="@string/action_play" />
 
         <TextView
             android:id="@+id/action_detail"
-            style="@style/LyraRowSummary"
+            style="@style/SvtfsRowSummary"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:textColor="@color/lyra_pref_summary"
+            android:textColor="@color/svtfs_pref_summary"
             android:textSize="13sp"
             android:visibility="gone"
             tools:text="Spotify • Playlist"
@@ -76,7 +76,7 @@
         android:layout_gravity="center_vertical"
         android:padding="8dp"
         android:src="@drawable/ic_drag_handle"
-        android:tint="@color/lyra_text_secondary"
+        android:tint="@color/svtfs_text_secondary"
         tools:ignore="ContentDescription,UseAppTint" />
 
 </LinearLayout>

@@ -10,8 +10,8 @@ import androidx.core.content.ContextCompat
 import androidx.core.view.isVisible
 import com.google.android.material.button.MaterialButton
 import com.svartifoss.snfell.R
-import com.svartifoss.snfell.view.LyraAccent
-import com.svartifoss.snfell.view.applyLyraDialogStyling
+import com.svartifoss.snfell.view.SvtfsAccent
+import com.svartifoss.snfell.view.applySvtfsDialogStyling
 
 /**
  * The two shapes an [OnlineLookup] is offered in: a card that waits beside the thing it would fill
@@ -35,9 +35,9 @@ internal object OnlineLookupOffer {
         card.isVisible = useful && lookup.isOffered(context)
         if (!card.isVisible) return false
 
-        val accent = LyraAccent.contrastSafe(
-                LyraAccent.resolve(context),
-                ContextCompat.getColor(context, R.color.lyra_surface))
+        val accent = SvtfsAccent.contrastSafe(
+                SvtfsAccent.resolve(context),
+                ContextCompat.getColor(context, R.color.svtfs_surface))
         card.findViewById<ImageView>(R.id.online_lookup_icon).imageTintList =
                 ColorStateList.valueOf(accent)
         card.findViewById<TextView>(R.id.online_lookup_title).setText(lookup.titleRes)
@@ -74,7 +74,7 @@ internal object OnlineLookupOffer {
                 .setNegativeButton(R.string.online_lookup_not_now) { _, _ -> lookup.decline(context) }
                 .setOnCancelListener { lookup.decline(context) }
                 .show()
-        dialog.applyLyraDialogStyling()
+        dialog.applySvtfsDialogStyling()
         return dialog
     }
 }

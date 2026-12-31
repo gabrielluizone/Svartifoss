@@ -37,9 +37,9 @@ import com.svartifoss.snfell.support.DrawerSupportSection
 import com.svartifoss.snfell.view.ActivityResultReceiver
 import com.svartifoss.snfell.view.CoverAccent
 import com.svartifoss.snfell.view.FabFragment
-import com.svartifoss.snfell.view.LyraAccent
+import com.svartifoss.snfell.view.SvtfsAccent
 import com.svartifoss.snfell.view.watchface.WatchThemeAccent
-import com.svartifoss.snfell.view.LyraSheet
+import com.svartifoss.snfell.view.SvtfsSheet
 import com.svartifoss.snfell.view.TitledActivity
 import com.svartifoss.snfell.view.actionlist.ActionsFragment
 import com.svartifoss.snfell.view.buttonconfig.ControlsFragment
@@ -164,7 +164,7 @@ class MainActivity : WearCompanionPhoneActivity(),
     private var detailQueueHeader: TextView? = null
     private var queueAdapter: QueueAdapter? = null
     private var isSeeking = false
-    // Holds the currently extracted dynamic accent color (null = use default lyra_accent)
+    // Holds the currently extracted dynamic accent color (null = use default svtfs_accent)
     private var dynamicAccentColor: Int? = null
     private var paletteGeneration = 0
     private var lastPaletteArt: Bitmap? = null
@@ -243,10 +243,10 @@ class MainActivity : WearCompanionPhoneActivity(),
     }
 
     private val preferenceChangeListener = android.content.SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
-        val followsWatch = key == LyraAccent.FOLLOWS_WATCH_PREF ||
+        val followsWatch = key == SvtfsAccent.FOLLOWS_WATCH_PREF ||
                 (WatchThemeAccent.affectedBy(key) &&
                         PreferenceManager.getDefaultSharedPreferences(this)
-                                .getBoolean(LyraAccent.FOLLOWS_WATCH_PREF, false))
+                                .getBoolean(SvtfsAccent.FOLLOWS_WATCH_PREF, false))
         if (key == "dynamic_accent_color" || key == "desaturated_color" || key == "custom_accent_color" ||
                 followsWatch) {
             // Same artwork, a different rule for turning it into a colour: forget the last
@@ -274,7 +274,7 @@ class MainActivity : WearCompanionPhoneActivity(),
         applyAccentColor(color)
     }
 
-    private fun resolveDefaultAccent(): Int = LyraAccent.withoutCover(this)
+    private fun resolveDefaultAccent(): Int = SvtfsAccent.withoutCover(this)
 
     private val playFabRunnable = Runnable {
         // Whether something is actually playing, not the mini player's own visibility - those
@@ -781,15 +781,15 @@ class MainActivity : WearCompanionPhoneActivity(),
 
     /** Black or white for an icon on the accent-filled FAB, whichever reads better on it. */
     private fun contrastIconColor(bgColor: Int): android.content.res.ColorStateList =
-            android.content.res.ColorStateList.valueOf(LyraAccent.foregroundFor(bgColor))
+            android.content.res.ColorStateList.valueOf(SvtfsAccent.foregroundFor(bgColor))
 
     private fun applyAccentColor(color: Int) {
         // Persist the accent actually being displayed so standalone dialog activities
-        // (action picker/editor) can match it via LyraAccent.resolve - the dynamic
+        // (action picker/editor) can match it via SvtfsAccent.resolve - the dynamic
         // album-art color exists nowhere else.
         val prefs = PreferenceManager.getDefaultSharedPreferences(this)
-        if (prefs.getInt(LyraAccent.CURRENT_ACCENT_PREF, 0) != color) {
-            prefs.edit().putInt(LyraAccent.CURRENT_ACCENT_PREF, color).apply()
+        if (prefs.getInt(SvtfsAccent.CURRENT_ACCENT_PREF, 0) != color) {
+            prefs.edit().putInt(SvtfsAccent.CURRENT_ACCENT_PREF, color).apply()
         }
 
         val csl = android.content.res.ColorStateList.valueOf(color)
@@ -812,7 +812,7 @@ class MainActivity : WearCompanionPhoneActivity(),
         )
         val colors = intArrayOf(
             accentTextColor(color),
-            ContextCompat.getColor(this, R.color.lyra_nav_inactive)
+            ContextCompat.getColor(this, R.color.svtfs_nav_inactive)
         )
         val colorStateList = android.content.res.ColorStateList(states, colors)
         binding.bottomNav.itemIconTintList = colorStateList
@@ -909,7 +909,7 @@ class MainActivity : WearCompanionPhoneActivity(),
         }
 
         val generation = ++paletteGeneration
-        if (prefs.getBoolean(LyraAccent.FOLLOWS_WATCH_PREF, false)) {
+        if (prefs.getBoolean(SvtfsAccent.FOLLOWS_WATCH_PREF, false)) {
             // The colour the watch's current theme gives this cover, worked out the way the watch
             // does it (WatchThemeAccent), so the app and the wrist wear the same colour.
             val watchSide = connectedWatchInfo().value?.watchInfo
@@ -1137,7 +1137,7 @@ class MainActivity : WearCompanionPhoneActivity(),
 
         // Before the rest, so that the views are attached to the window. The list inside scrolls, so
         // the sheet itself does not follow the finger.
-        LyraSheet.show(dialog, draggable = false)
+        SvtfsSheet.show(dialog, draggable = false)
 
         // Then populate with current data (views are now ready)
         val metadata = miniPlayerController?.metadata
@@ -1308,7 +1308,7 @@ class MainActivity : WearCompanionPhoneActivity(),
      * A row that is **rebound in place** is not detached, so that callback never fires again - and
      * `PreferenceGroupAdapter.onBindViewHolder` calls `PreferenceViewHolder.resetState()`, which
      * puts every title back to the color it was inflated with. For a category header that is the
-     * static `lyra_accent` (sage green), so the first rebind of "Community themes" or "Updates"
+     * static `svtfs_accent` (sage green), so the first rebind of "Community themes" or "Updates"
      * turned it green for good while a header nothing had rebound stayed on the accent. Any change
      * to the list (a summary arriving, a category shown or hidden) rebinds rows, and a rebind only
      * happens while the list is laid out, so the titles are put back after each layout, before the
@@ -1344,7 +1344,7 @@ class MainActivity : WearCompanionPhoneActivity(),
     }
 
     /** The accent actually on screen right now - the live dynamic (album-art) color when one
-     *  is active, else custom/default. Unlike LyraAccent.resolve this never returns a stale
+     *  is active, else custom/default. Unlike SvtfsAccent.resolve this never returns a stale
      *  persisted value, so in-activity UI (settings dialogs, the accent dot) should prefer it. */
     fun currentAccentColor(): Int = dynamicAccentColor ?: resolveDefaultAccent()
 
@@ -1355,7 +1355,7 @@ class MainActivity : WearCompanionPhoneActivity(),
      */
     fun currentAccentTextColor(): Int = accentTextColor(currentAccentColor())
 
-    private fun accentTextColor(accent: Int): Int = LyraAccent.contrastSafe(
+    private fun accentTextColor(accent: Int): Int = SvtfsAccent.contrastSafe(
             accent, PhoneTheme.background(this), minimumContrast = 4.5)
 
     private fun applyAccentColorToViewTree(view: View, color: Int) {
@@ -1367,7 +1367,7 @@ class MainActivity : WearCompanionPhoneActivity(),
 
         if (view is TabLayout) {
             view.setSelectedTabIndicatorColor(color)
-            val inactive = ContextCompat.getColor(this, R.color.lyra_text_secondary)
+            val inactive = ContextCompat.getColor(this, R.color.svtfs_text_secondary)
             val selected = accentTextColor(color)
             val currentColors = view.tabTextColors
             val currentSelected = currentColors?.getColorForState(
@@ -1387,13 +1387,13 @@ class MainActivity : WearCompanionPhoneActivity(),
             return
         }
 
-        val staticAccent = ContextCompat.getColor(this, R.color.lyra_accent)
+        val staticAccent = ContextCompat.getColor(this, R.color.svtfs_accent)
         val previousAccent = lastAppliedAccentColor
         val csl = android.content.res.ColorStateList.valueOf(color)
         val readableAccent = accentTextColor(color)
         val readableCsl = android.content.res.ColorStateList.valueOf(readableAccent)
         if (view is SwitchCompat) {
-            LyraAccent.applyToSwitch(view, LyraAccent.contrastSafe(this, color))
+            SvtfsAccent.applyToSwitch(view, SvtfsAccent.contrastSafe(this, color))
             view.jumpDrawablesToCurrentState()
         } else if (view is android.widget.CompoundButton) {
             view.buttonTintList = csl
@@ -1405,7 +1405,7 @@ class MainActivity : WearCompanionPhoneActivity(),
         } else if (view is com.google.android.material.button.MaterialButton) {
             // Stroke/background were previously overwritten unconditionally on every
             // MaterialButton, regardless of whether that button's style actually wanted an
-            // accent-colored stroke or fill. That turned e.g. LyraGestureButton's neutral gray
+            // accent-colored stroke or fill. That turned e.g. SvtfsGestureButton's neutral gray
             // divider stroke into a stray pink outline, and silently solidified a TextButton's
             // near-transparent ripple-tint background into an opaque accent-colored block
             // (hiding its own text, since the text got recolored to the same accent). Both are
@@ -1464,9 +1464,9 @@ class MainActivity : WearCompanionPhoneActivity(),
             // Selection UI (highlight, cursor, teardrop handles) and the focused underline all come
             // from the theme's colorControlActivated (static sage), resolved once at inflation, and
             // can never follow a runtime accent - so tint them explicitly. Shared with the
-            // standalone dialog activities via LyraAccent. Handled before the TextView branch below
+            // standalone dialog activities via SvtfsAccent. Handled before the TextView branch below
             // (EditText is a TextView).
-            LyraAccent.applyToEditText(view, color)
+            SvtfsAccent.applyToEditText(view, color)
         } else if (view is android.widget.TextView) {
             if (view.getTag(R.id.tag_uses_accent) == true ||
                 usesAccentTint(view.currentTextColor, staticAccent, previousAccent)) {

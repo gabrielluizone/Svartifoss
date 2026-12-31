@@ -11,7 +11,7 @@
     android:id="@+id/watch_preview_fullscreen_root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="?attr/lyraPageBackground"
+    android:background="?attr/svtfsPageBackground"
     android:clickable="true"
     android:clipChildren="false"
     android:focusable="true">
@@ -48,7 +48,7 @@
         android:importantForAccessibility="no"
         android:includeFontPadding="false"
         android:text="@string/watch_preview_fullscreen_dismiss"
-        android:textColor="@color/lyra_text_secondary"
+        android:textColor="@color/svtfs_text_secondary"
         android:textSize="13sp"
         tools:ignore="TextContrastCheck" />
 

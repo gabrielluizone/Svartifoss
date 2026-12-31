@@ -18,8 +18,8 @@ import androidx.fragment.app.DialogFragment
 import androidx.fragment.app.FragmentContainerView
 import androidx.preference.PreferenceManager
 import com.svartifoss.snfell.R
-import com.svartifoss.snfell.view.applyLyraDialogStyling
-import com.svartifoss.snfell.view.settings.lyraRuntimeAccent
+import com.svartifoss.snfell.view.applySvtfsDialogStyling
+import com.svartifoss.snfell.view.settings.svtfsRuntimeAccent
 import com.svartifoss.snfell.actions.NullAction
 import com.svartifoss.snfell.actions.OpenFacePickerAction
 import com.svartifoss.snfell.actions.OpenPlaylistAction
@@ -178,10 +178,10 @@ class GesturePickerFragment : DialogFragment() {
             ?.applyAccentToView(view)
 
         // The watch in the picture is black in both themes, and the card is not.
-        binding.inputPlace.show(baseButtonInfo, com.svartifoss.snfell.view.LyraAccent.contrastSafe(
-                lyraRuntimeAccent(), android.graphics.Color.BLACK, minimumContrast = 4.5))
-        markAccent = com.svartifoss.snfell.view.LyraAccent.contrastSafe(
-                lyraRuntimeAccent(), ContextCompat.getColor(requireContext(), R.color.lyra_divider),
+        binding.inputPlace.show(baseButtonInfo, com.svartifoss.snfell.view.SvtfsAccent.contrastSafe(
+                svtfsRuntimeAccent(), android.graphics.Color.BLACK, minimumContrast = 4.5))
+        markAccent = com.svartifoss.snfell.view.SvtfsAccent.contrastSafe(
+                svtfsRuntimeAccent(), ContextCompat.getColor(requireContext(), R.color.svtfs_divider),
                 minimumContrast = 3.0)
 
         buttons = arrayOf(
@@ -201,12 +201,12 @@ class GesturePickerFragment : DialogFragment() {
         buttons.forEachIndexed { gesture, set -> updateButton(set, displayedAction(gesture)) }
         showPlayerControls()
 
-        // The button's colour is @color/lyra_accent in the layout, which is the *static* sage
+        // The button's colour is @color/svtfs_accent in the layout, which is the *static* sage
         // rather than whatever accent is on screen. Lifted against the popup's own surface, since a
         // very light album colour needs more of a push there than it does on the page behind it.
-        val chipAccent = com.svartifoss.snfell.view.LyraAccent.contrastSafe(
-                lyraRuntimeAccent(),
-                ContextCompat.getColor(requireContext(), R.color.lyra_surface),
+        val chipAccent = com.svartifoss.snfell.view.SvtfsAccent.contrastSafe(
+                svtfsRuntimeAccent(),
+                ContextCompat.getColor(requireContext(), R.color.svtfs_surface),
                 minimumContrast = 4.5)
         binding.customizeIcon.setTextColor(chipAccent)
         // TextButton defaults can contain theme-state greens that the generic traversal cannot
@@ -289,7 +289,7 @@ class GesturePickerFragment : DialogFragment() {
                 }
                 .setNegativeButton(android.R.string.cancel, null)
                 .show()
-                .applyLyraDialogStyling(accent = lyraRuntimeAccent())
+                .applySvtfsDialogStyling(accent = svtfsRuntimeAccent())
     }
 
     private fun changeAction(gesture: Int) {
@@ -400,8 +400,8 @@ class GesturePickerFragment : DialogFragment() {
         val mutableAction = phoneAction ?: NullAction(requireActivity())
 
         // "Not set" gets a subtle muted look with a + affordance; real actions use their own icon.
-        val primaryColor = ContextCompat.getColor(requireContext(), R.color.lyra_on_surface)
-        val mutedColor = ContextCompat.getColor(requireContext(), R.color.lyra_text_secondary)
+        val primaryColor = ContextCompat.getColor(requireContext(), R.color.svtfs_on_surface)
+        val mutedColor = ContextCompat.getColor(requireContext(), R.color.svtfs_text_secondary)
 
         var icon = if (isNotSet) {
             ContextCompat.getDrawable(requireContext(), R.drawable.ic_plus)!!
@@ -477,7 +477,7 @@ class GesturePickerFragment : DialogFragment() {
     private fun startIconSelection() {
         val accent = (activity as? com.svartifoss.snfell.view.mainactivity.MainActivity)
                 ?.currentAccentColor()
-                ?: com.svartifoss.snfell.view.LyraAccent.resolve(requireContext())
+                ?: com.svartifoss.snfell.view.SvtfsAccent.resolve(requireContext())
 
         com.svartifoss.snfell.view.BuiltInIconPicker.show(
                 requireActivity(),

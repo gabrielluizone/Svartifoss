@@ -22,7 +22,7 @@ import androidx.preference.ListPreference
 import androidx.preference.PreferenceDialogFragmentCompat
 import com.matejdro.wearutils.preferences.compat.PreferenceWithDialog
 import com.svartifoss.snfell.R
-import com.svartifoss.snfell.view.LyraAccent
+import com.svartifoss.snfell.view.SvtfsAccent
 
 /**
  * A [ListPreference] whose modal dialog is a plain, single-line radio list (name only, current
@@ -113,8 +113,8 @@ class DescribedListPreference @JvmOverloads constructor(
             val entries = pref.entries ?: emptyArray()
             val values = pref.entryValues ?: emptyArray()
             val selectedIndex = pref.findIndexOfValue(pref.value)
-            val accent = LyraAccent.contrastSafe(requireContext(), LyraAccent.resolve(requireContext()))
-            val onSurface = ContextCompat.getColor(requireContext(), R.color.lyra_on_surface)
+            val accent = SvtfsAccent.contrastSafe(requireContext(), SvtfsAccent.resolve(requireContext()))
+            val onSurface = ContextCompat.getColor(requireContext(), R.color.svtfs_on_surface)
 
             // The rows on show, as indices into the entries. All of them until a search narrows it.
             var shown = entries.indices.toList()
@@ -190,8 +190,8 @@ class DescribedListPreference @JvmOverloads constructor(
                 hint = context.getString(R.string.font_search_hint)
                 inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS
                 isSingleLine = true
-                setTextColor(ContextCompat.getColor(context, R.color.lyra_on_surface))
-                LyraAccent.applyToEditText(this, accent)
+                setTextColor(ContextCompat.getColor(context, R.color.svtfs_on_surface))
+                SvtfsAccent.applyToEditText(this, accent)
             }
             val list = ListView(context).apply {
                 this.adapter = adapter

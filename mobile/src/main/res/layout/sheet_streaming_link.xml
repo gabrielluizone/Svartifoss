@@ -26,7 +26,7 @@
             android:layout_height="4dp"
             android:layout_gravity="center_horizontal"
             android:layout_marginBottom="16dp"
-            android:background="@color/lyra_divider" />
+            android:background="@color/svtfs_divider" />
 
         <TextView
             android:id="@+id/sheet_title"
@@ -36,7 +36,7 @@
             android:includeFontPadding="false"
             android:lineHeight="25sp"
             android:text="@string/playlist_shortcuts_add"
-            android:textColor="@color/lyra_on_surface"
+            android:textColor="@color/svtfs_on_surface"
             android:textSize="20sp"
             android:textStyle="bold" />
 
@@ -49,7 +49,7 @@
             android:includeFontPadding="false"
             android:lineHeight="18sp"
             android:text="@string/playlist_shortcut_editor_hint"
-            android:textColor="@color/lyra_text_secondary"
+            android:textColor="@color/svtfs_text_secondary"
             android:textSize="12sp" />
 
         <LinearLayout
@@ -66,8 +66,8 @@
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:hint="@string/playlist_source_link"
-                app:boxStrokeColor="@color/lyra_accent"
-                app:hintTextColor="@color/lyra_text_secondary">
+                app:boxStrokeColor="@color/svtfs_accent"
+                app:hintTextColor="@color/svtfs_text_secondary">
 
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/sheet_link_input"
@@ -110,7 +110,7 @@
             android:fontFamily="@font/google_sans"
             android:includeFontPadding="false"
             android:lineHeight="18sp"
-            android:textColor="@color/lyra_text_secondary"
+            android:textColor="@color/svtfs_text_secondary"
             android:textSize="12sp"
             android:visibility="gone"
             tools:text="YouTube Music • Playlist"
@@ -131,8 +131,8 @@
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:hint="@string/playlist_shortcut_name_hint"
-                app:boxStrokeColor="@color/lyra_accent"
-                app:hintTextColor="@color/lyra_text_secondary">
+                app:boxStrokeColor="@color/svtfs_accent"
+                app:hintTextColor="@color/svtfs_text_secondary">
 
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/sheet_name_input"
@@ -181,7 +181,7 @@
                 android:layout_height="24dp"
                 android:importantForAccessibility="no"
                 android:src="@drawable/ic_shuffle"
-                app:tint="@color/lyra_text_secondary" />
+                app:tint="@color/svtfs_text_secondary" />
 
             <com.svartifoss.snfell.view.CenteredLabel
                 android:layout_width="0dp"
@@ -192,7 +192,7 @@
                 android:includeFontPadding="false"
                 android:lineHeight="18sp"
                 android:text="@string/playlist_shortcut_play_choice"
-                android:textColor="@color/lyra_text_secondary"
+                android:textColor="@color/svtfs_text_secondary"
                 android:textSize="12sp" />
         </LinearLayout>
 
@@ -207,19 +207,19 @@
 
         <CheckBox
             android:id="@+id/sheet_place_in_menu"
-            style="@style/LyraRowText"
+            style="@style/SvtfsRowText"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:minHeight="48dp"
             android:paddingStart="8dp"
             android:paddingEnd="8dp"
             android:text="@string/add_menu_title"
-            android:textColor="@color/lyra_on_surface"
+            android:textColor="@color/svtfs_on_surface"
             android:textSize="15sp" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/sheet_add"
-            style="@style/LyraFilledButton"
+            style="@style/SvtfsFilledButton"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:minHeight="52dp"

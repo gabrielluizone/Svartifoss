@@ -6,8 +6,8 @@ import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import com.google.android.material.button.MaterialButton
 import com.svartifoss.snfell.R
-import com.svartifoss.snfell.view.LyraAccent
-import com.svartifoss.snfell.view.applyLyraDialogStyling
+import com.svartifoss.snfell.view.SvtfsAccent
+import com.svartifoss.snfell.view.applySvtfsDialogStyling
 
 /**
  * The amounts, as Play formats them. Choosing one closes this dialog and hands over to Play's own
@@ -46,7 +46,7 @@ internal object TipDialog {
                 .setView(amounts)
                 .setNegativeButton(android.R.string.cancel, null)
                 .show()
-                .also { it.applyLyraDialogStyling(accent = LyraAccent.resolve(activity)) }
+                .also { it.applySvtfsDialogStyling(accent = SvtfsAccent.resolve(activity)) }
     }
 
     private fun AppCompatActivity.dp(value: Float): Int =

@@ -5,7 +5,7 @@
     android:id="@+id/whats_new_root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="?attr/lyraPageBackground"
+    android:background="?attr/svtfsPageBackground"
     android:orientation="vertical">
 
     <!-- The Play build's counterpart of the Updates screen (activity_update.xml), shown once after
@@ -37,7 +37,7 @@
             android:layout_marginTop="2dp"
             android:fontFamily="@font/google_sans"
             android:includeFontPadding="false"
-            android:textColor="@color/lyra_text_secondary"
+            android:textColor="@color/svtfs_text_secondary"
             android:textSize="13sp"
             tools:text="Svartifoss 4.4" />
     </LinearLayout>
@@ -89,7 +89,7 @@
                         android:layout_gravity="center"
                         android:importantForAccessibility="no"
                         android:src="@drawable/ic_check_circle"
-                        tools:tint="@color/lyra_accent" />
+                        tools:tint="@color/svtfs_accent" />
                 </FrameLayout>
 
                 <LinearLayout
@@ -116,7 +116,7 @@
                         android:layout_marginTop="2dp"
                         android:fontFamily="@font/google_sans"
                         android:includeFontPadding="false"
-                        android:textColor="@color/lyra_text_secondary"
+                        android:textColor="@color/svtfs_text_secondary"
                         android:textSize="13sp"
                         tools:text="Running the latest release, 4.4" />
                 </LinearLayout>
@@ -147,7 +147,7 @@
                         android:layout_height="20dp"
                         android:importantForAccessibility="no"
                         android:src="@drawable/ic_phone"
-                        app:tint="@color/lyra_text_secondary" />
+                        app:tint="@color/svtfs_text_secondary" />
 
                     <com.svartifoss.snfell.view.CenteredLabel
                         android:layout_width="0dp"
@@ -166,7 +166,7 @@
                         android:layout_height="wrap_content"
                         android:fontFamily="@font/google_sans"
                         android:includeFontPadding="false"
-                        android:textColor="@color/lyra_text_secondary"
+                        android:textColor="@color/svtfs_text_secondary"
                         android:textSize="14sp"
                         tools:text="4.4" />
                 </LinearLayout>
@@ -176,7 +176,7 @@
                     android:layout_height="1dp"
                     android:layout_marginStart="50dp"
                     android:layout_marginEnd="16dp"
-                    android:background="@color/lyra_divider" />
+                    android:background="@color/svtfs_divider" />
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -193,7 +193,7 @@
                         android:layout_height="20dp"
                         android:importantForAccessibility="no"
                         android:src="@drawable/ic_watch"
-                        app:tint="@color/lyra_text_secondary" />
+                        app:tint="@color/svtfs_text_secondary" />
 
                     <com.svartifoss.snfell.view.CenteredLabel
                         android:layout_width="0dp"
@@ -212,7 +212,7 @@
                         android:layout_height="wrap_content"
                         android:fontFamily="@font/google_sans"
                         android:includeFontPadding="false"
-                        android:textColor="@color/lyra_text_secondary"
+                        android:textColor="@color/svtfs_text_secondary"
                         android:textSize="14sp"
                         tools:text="4.4" />
                 </LinearLayout>
@@ -253,7 +253,7 @@
     <View
         android:layout_width="match_parent"
         android:layout_height="1dp"
-        android:background="@color/lyra_divider" />
+        android:background="@color/svtfs_divider" />
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -266,7 +266,7 @@
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/button_done"
-            style="@style/LyraFilledButton"
+            style="@style/SvtfsFilledButton"
             android:layout_width="match_parent"
             android:layout_height="52dp"
             android:gravity="center"

@@ -14,7 +14,7 @@ import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
 import androidx.core.widget.ImageViewCompat
 import com.google.android.material.switchmaterial.SwitchMaterial
 import com.svartifoss.snfell.R
-import com.svartifoss.snfell.view.LyraAccent
+import com.svartifoss.snfell.view.SvtfsAccent
 
 /**
  * The colours a row tints itself from, resolved once per render by the caller.
@@ -187,7 +187,7 @@ internal fun View.bindEditorSwitch(
         onToggle: (Boolean) -> Unit
 ) {
     toggle.isChecked = checked
-    LyraAccent.applyToSwitch(toggle, accent)
+    SvtfsAccent.applyToSwitch(toggle, accent)
     toggle.jumpDrawablesToCurrentState()
     setOnClickListener {
         // Read from the widget rather than the captured value, so two quick taps before the

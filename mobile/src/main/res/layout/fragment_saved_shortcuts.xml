@@ -8,7 +8,7 @@
     <com.google.android.material.appbar.AppBarLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="?attr/lyraPageBackground"
+        android:background="?attr/svtfsPageBackground"
         app:elevation="0dp">
 
         <LinearLayout
@@ -35,7 +35,7 @@
                     android:minHeight="24dp"
                     android:textSize="11sp"
                     android:textStyle="bold"
-                    style="@style/LyraRowText"
+                    style="@style/SvtfsRowText"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginEnd="8dp"
@@ -43,11 +43,11 @@
 
                 <TextView
                     android:id="@+id/list_summary"
-                    style="@style/LyraRowText"
+                    style="@style/SvtfsRowText"
                     android:layout_width="0dp"
                     android:layout_weight="1"
                     android:layout_height="wrap_content"
-                    android:textColor="@color/lyra_on_surface"
+                    android:textColor="@color/svtfs_on_surface"
                     android:textSize="15sp"
                     android:textStyle="bold"
                     tools:text="3 saved" />
@@ -78,7 +78,7 @@
                     android:contentDescription="@string/playlist_shortcuts_reload_covers"
                     android:padding="12dp"
                     android:src="@drawable/ic_autorenew"
-                    android:tint="@color/lyra_text_secondary"
+                    android:tint="@color/svtfs_text_secondary"
                     tools:ignore="UseAppTint" />
             </LinearLayout>
 
@@ -132,28 +132,28 @@
                     android:contentDescription="@null"
                     android:padding="16dp"
                     android:src="@drawable/ic_playlist_add"
-                    android:tint="@color/lyra_text_secondary"
+                    android:tint="@color/svtfs_text_secondary"
                     tools:ignore="UseAppTint" />
 
                 <TextView
-                    style="@style/LyraRowText"
+                    style="@style/SvtfsRowText"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="16dp"
                     android:gravity="center"
                     android:text="@string/playlist_shortcuts_none"
-                    android:textColor="@color/lyra_on_surface"
+                    android:textColor="@color/svtfs_on_surface"
                     android:textSize="16sp"
                     android:textStyle="bold" />
 
                 <TextView
-                    style="@style/LyraRowText"
+                    style="@style/SvtfsRowText"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="8dp"
                     android:gravity="center"
                     android:text="@string/playlist_shortcuts_empty_hint"
-                    android:textColor="@color/lyra_pref_summary"
+                    android:textColor="@color/svtfs_pref_summary"
                     android:textSize="14sp" />
             </LinearLayout>
         </androidx.core.widget.NestedScrollView>

@@ -28,7 +28,7 @@ import androidx.recyclerview.widget.RecyclerView
 import androidx.viewpager2.widget.ViewPager2
 import com.google.android.material.button.MaterialButton
 import com.svartifoss.snfell.R
-import com.svartifoss.snfell.view.LyraAccent
+import com.svartifoss.snfell.view.SvtfsAccent
 import com.svartifoss.snfell.view.SystemBars
 import com.svartifoss.snfell.view.settings.PhoneTheme
 import com.svartifoss.snfell.view.watchface.home.WatchLookThumbnailer
@@ -101,7 +101,7 @@ internal object VisualChoiceDialog {
             pictureValue: (String) -> String = { it },
             onChosen: (String) -> Unit
     ): Dialog {
-        val dialog = Dialog(activity, R.style.LyraPickerDialog)
+        val dialog = Dialog(activity, R.style.SvtfsPickerDialog)
         // The activity's inflater, so AppCompat still puts its own views in, with the dialog's theme.
         val root = activity.layoutInflater.cloneInContext(dialog.context)
                 .inflate(R.layout.dialog_visual_choice, null)
@@ -118,7 +118,7 @@ internal object VisualChoiceDialog {
         // A container round its label, so it is said to be a button.
         asButton(root.findViewById(R.id.choice_restore))
         root.findViewById<MaterialButton>(R.id.choice_use).apply {
-            val onAccent = ColorStateList.valueOf(LyraAccent.foregroundFor(ringColor))
+            val onAccent = ColorStateList.valueOf(SvtfsAccent.foregroundFor(ringColor))
             backgroundTintList = ColorStateList.valueOf(ringColor)
             setTextColor(onAccent)
             iconTint = onAccent
@@ -304,14 +304,14 @@ internal object VisualChoiceDialog {
                 setColor(ColorUtils.setAlphaComponent(ringColor, HIGHLIGHT_FILL_ALPHA))
                 setStroke(dp(2), ringColor)
             }
-            val ripple = ColorStateList.valueOf(ContextCompat.getColor(context, R.color.lyra_ripple))
+            val ripple = ColorStateList.valueOf(ContextCompat.getColor(context, R.color.svtfs_ripple))
             return RippleDrawable(ripple, ring, mask)
         }
 
         private fun placeholder(): Drawable = GradientDrawable().apply {
             if (element.isDisc) shape = GradientDrawable.OVAL
             else cornerRadius = CELL_CORNER_DP * density
-            setColor(ContextCompat.getColor(context, R.color.lyra_divider))
+            setColor(ContextCompat.getColor(context, R.color.svtfs_divider))
         }
 
         /** The watch with one value, page by page. */

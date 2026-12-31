@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Content of BuiltInIconPicker's dialog. The Lyra rounded shell, the title and the
-     gallery/cancel button row all still come from AlertDialog.Builder (LyraAlertDialogTheme
+<!-- Content of BuiltInIconPicker's dialog. The Svartifoss rounded shell, the title and the
+     gallery/cancel button row all still come from AlertDialog.Builder (SvtfsAlertDialogTheme
      supplies the shell; the title and buttons are set on the builder itself), matching every
-     other hand-built Lyra dialog - this view is only the search box and the icon grid. -->
+     other hand-built Svartifoss dialog - this view is only the search box and the icon grid. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
@@ -25,7 +25,7 @@
         android:background="@null"
         android:drawableStart="@drawable/ic_search"
         android:drawablePadding="10dp"
-        android:drawableTint="@color/lyra_text_secondary"
+        android:drawableTint="@color/svtfs_text_secondary"
         android:fontFamily="@font/google_sans"
         android:gravity="center_vertical"
         android:hint="@string/icon_selection_search_hint"
@@ -33,8 +33,8 @@
         android:importantForAutofill="no"
         android:inputType="text"
         android:maxLines="1"
-        android:textColor="@color/lyra_on_surface"
-        android:textColorHint="@color/lyra_pref_summary"
+        android:textColor="@color/svtfs_on_surface"
+        android:textColorHint="@color/svtfs_pref_summary"
         android:textSize="15sp"
         tools:ignore="UseAppTint,Autofill" />
 
@@ -66,7 +66,7 @@
             android:gravity="center"
             android:padding="24dp"
             android:text="@string/icon_selection_search_empty"
-            android:textColor="@color/lyra_pref_summary"
+            android:textColor="@color/svtfs_pref_summary"
             android:textSize="14sp"
             android:visibility="gone" />
 

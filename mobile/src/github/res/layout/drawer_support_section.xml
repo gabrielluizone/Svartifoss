@@ -20,7 +20,7 @@
         android:textSize="11sp"
         android:letterSpacing="0.08"
         android:textAllCaps="true"
-        android:textColor="@color/lyra_accent"
+        android:textColor="@color/svtfs_accent"
         android:fontFamily="@font/google_sans"
         android:textStyle="bold" />
 
@@ -30,13 +30,13 @@
         android:layout_marginTop="8dp"
         android:text="@string/drawer_support_summary"
         android:textSize="13sp"
-        android:textColor="@color/lyra_text_secondary"
+        android:textColor="@color/svtfs_text_secondary"
         android:lineSpacingMultiplier="1.25"
         android:fontFamily="@font/google_sans" />
 
     <com.google.android.material.button.MaterialButton
         android:id="@+id/drawer_support_button"
-        style="@style/LyraGestureButton"
+        style="@style/SvtfsGestureButton"
         android:layout_width="match_parent"
         android:layout_height="48dp"
         android:layout_marginTop="12dp"
@@ -46,7 +46,7 @@
 
     <com.google.android.material.button.MaterialButton
         android:id="@+id/drawer_kofi_button"
-        style="@style/LyraGestureButton"
+        style="@style/SvtfsGestureButton"
         android:layout_width="match_parent"
         android:layout_height="48dp"
         android:layout_marginTop="8dp"

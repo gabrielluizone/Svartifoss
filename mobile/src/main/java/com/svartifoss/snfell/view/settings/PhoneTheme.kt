@@ -45,7 +45,7 @@ object PhoneTheme : Application.ActivityLifecycleCallbacks {
     override fun onActivityCreated(activity: Activity, savedInstanceState: Bundle?) {
         if (activity is AppCompatActivity && isDark(activity) &&
                 PreferenceManager.getDefaultSharedPreferences(activity).getBoolean(TRUE_BLACK_KEY, false)) {
-            activity.theme.applyStyle(R.style.LyraOled, true)
+            activity.theme.applyStyle(R.style.SvtfsOled, true)
         }
     }
 
@@ -69,7 +69,7 @@ object PhoneTheme : Application.ActivityLifecycleCallbacks {
             Configuration.UI_MODE_NIGHT_MASK == Configuration.UI_MODE_NIGHT_YES
 
     fun background(context: Context): Int = MaterialColors.getColor(
-            context, R.attr.lyraPageBackground, ContextCompat.getColor(context, R.color.lyra_background))
+            context, R.attr.svtfsPageBackground, ContextCompat.getColor(context, R.color.svtfs_background))
 
     override fun onActivityStarted(activity: Activity) = Unit
     override fun onActivityResumed(activity: Activity) = Unit

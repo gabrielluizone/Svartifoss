@@ -9,10 +9,10 @@
     android:clickable="true"
     android:focusable="true"
     android:foreground="?selectableItemBackground"
-    app:cardBackgroundColor="@color/lyra_surface"
+    app:cardBackgroundColor="@color/svtfs_surface"
     app:cardCornerRadius="14dp"
     app:cardElevation="0dp"
-    app:strokeColor="@color/lyra_divider"
+    app:strokeColor="@color/svtfs_divider"
     app:strokeWidth="1dp">
 
     <LinearLayout
@@ -49,7 +49,7 @@
                 android:layout_height="wrap_content"
                 android:fontFamily="@font/google_sans"
                 android:includeFontPadding="false"
-                android:textColor="@color/lyra_on_surface"
+                android:textColor="@color/svtfs_on_surface"
                 android:textSize="14sp"
                 android:textStyle="bold"
                 tools:text="Top button" />
@@ -61,7 +61,7 @@
                 android:layout_marginTop="3dp"
                 android:fontFamily="@font/google_sans"
                 android:includeFontPadding="false"
-                android:textColor="@color/lyra_pref_summary"
+                android:textColor="@color/svtfs_pref_summary"
                 android:textSize="12sp"
                 tools:text="Tap: Play/pause · Hold: Queue" />
 
@@ -74,7 +74,7 @@
             android:importantForAccessibility="no"
             android:padding="8dp"
             android:src="@drawable/ic_chevron_right"
-            android:tint="@color/lyra_text_secondary"
+            android:tint="@color/svtfs_text_secondary"
             tools:ignore="UseAppTint" />
 
     </LinearLayout>

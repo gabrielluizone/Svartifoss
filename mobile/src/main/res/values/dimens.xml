@@ -13,8 +13,8 @@
          iconPadding (12dp). MaterialButton centers the TEXT inside the area left over after
          reserving iconSize+iconPadding at the start, so padding the end by exactly that same
          amount lands the text's center on the button's center - the icon then hangs 12dp to
-         its left. Keep in sync with action_icon_size and LyraGestureButton's iconPadding. -->
-    <dimen name="lyra_icon_button_padding_end">52dp</dimen>
+         its left. Keep in sync with action_icon_size and SvtfsGestureButton's iconPadding. -->
+    <dimen name="svtfs_icon_button_padding_end">52dp</dimen>
     <dimen name="mini_player_height">80dp</dimen>
     <dimen name="bottom_nav_height">56dp</dimen>
     <!-- One row in the Watch tab's contextual editors. The Player page builds its picker rows

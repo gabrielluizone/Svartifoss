@@ -22,7 +22,7 @@
 
     <com.svartifoss.snfell.view.CenteredLabel
         android:id="@+id/watch_area_title"
-        style="@style/LyraRowText"
+        style="@style/SvtfsRowText"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginStart="16dp"
@@ -30,7 +30,7 @@
         android:importantForAccessibility="no"
         android:paddingTop="10dp"
         android:paddingBottom="10dp"
-        android:textColor="@color/lyra_on_surface"
+        android:textColor="@color/svtfs_on_surface"
         android:textSize="15sp"
         tools:text="Player" />
 
@@ -45,14 +45,14 @@
 
         <com.svartifoss.snfell.view.CenteredLabel
             android:id="@+id/watch_area_value"
-            style="@style/LyraRowText"
+            style="@style/SvtfsRowText"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="end"
             android:drawablePadding="7dp"
             android:gravity="end|center_vertical"
             android:importantForAccessibility="no"
-            android:textColor="@color/lyra_text_secondary"
+            android:textColor="@color/svtfs_text_secondary"
             android:textSize="14sp"
             tools:text="KitKat" />
 

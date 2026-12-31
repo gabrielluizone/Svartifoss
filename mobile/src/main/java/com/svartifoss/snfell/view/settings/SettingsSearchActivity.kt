@@ -15,8 +15,8 @@ import androidx.core.widget.doAfterTextChanged
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.svartifoss.snfell.R
-import com.svartifoss.snfell.view.LyraAccent
-import com.svartifoss.snfell.view.LyraActivity
+import com.svartifoss.snfell.view.SvtfsAccent
+import com.svartifoss.snfell.view.SvtfsActivity
 import com.svartifoss.snfell.view.SystemBars
 
 /**
@@ -27,7 +27,7 @@ import com.svartifoss.snfell.view.SystemBars
  * chosen row as an activity result and lets MainActivity do the navigating - the caller already
  * owns the tab switching, and duplicating that here would give two code paths to the same screens.
  */
-class SettingsSearchActivity : LyraActivity() {
+class SettingsSearchActivity : SvtfsActivity() {
 
     companion object {
         const val EXTRA_TARGET_TAB = "targetTab"
@@ -54,10 +54,10 @@ class SettingsSearchActivity : LyraActivity() {
 
         entries = SettingsSearchIndex.build(this)
 
-        val accent = LyraAccent.resolve(this)
+        val accent = SvtfsAccent.resolve(this)
         message = findViewById(R.id.search_message)
         input = findViewById(R.id.search_input)
-        LyraAccent.applyToEditText(input, accent)
+        SvtfsAccent.applyToEditText(input, accent)
         clearButton = findViewById(R.id.button_clear)
 
         val recycler = findViewById<RecyclerView>(R.id.recycler)

@@ -22,7 +22,7 @@ import kotlin.math.roundToInt
  * picker/editor) call [resolve] to match the accent that is actually on screen instead of
  * mixing the static default with the custom preference.
  */
-object LyraAccent {
+object SvtfsAccent {
     const val CURRENT_ACCENT_PREF = "current_accent_color"
 
     /** With the dynamic accent on, take the colour the watch's current theme gives the cover
@@ -54,7 +54,7 @@ object LyraAccent {
     /** The accent when no cover gives one: the system's, the one the user picked, or the app's. */
     fun withoutCover(context: Context): Int {
         if (PhoneTheme.usesSystemColors(context)) {
-            return ContextCompat.getColor(PhoneTheme.dress(context), R.color.lyra_accent)
+            return ContextCompat.getColor(PhoneTheme.dress(context), R.color.svtfs_accent)
         }
         val customHex = PreferenceManager.getDefaultSharedPreferences(context)
                 .getString("custom_accent_color", null)
@@ -64,14 +64,14 @@ object LyraAccent {
             } catch (ignored: IllegalArgumentException) {
             }
         }
-        return ContextCompat.getColor(context, R.color.lyra_accent)
+        return ContextCompat.getColor(context, R.color.svtfs_accent)
     }
 
     /**
      * Tints an [EditText]'s selection UI - text-cursor, teardrop handles, selection highlight and
      * the focused underline - to [color], defaulting to the current runtime accent.
      *
-     * These all come from the theme's `colorControlActivated`, which is the static Lyra sage green
+     * These all come from the theme's `colorControlActivated`, which is the static Svartifoss sage green
      * resolved once at inflation and can never follow a runtime accent - so an EditText that
      * MainActivity's own accent traversal doesn't reach (standalone dialog activities, the theme
      * name box, etc.) keeps showing sage-green handles under any custom accent. Call this for those.
@@ -89,7 +89,7 @@ object LyraAccent {
         }
         // See-through ink and not a grey: a card has the colour of the dividers, and a line in it hid
         // that there was a field at all.
-        val ink = ContextCompat.getColor(editText.context, R.color.lyra_on_surface)
+        val ink = ContextCompat.getColor(editText.context, R.color.svtfs_on_surface)
         editText.backgroundTintList = ColorStateList(
                 arrayOf(intArrayOf(android.R.attr.state_focused), intArrayOf()),
                 intArrayOf(color, ColorUtils.setAlphaComponent(ink, 0x6B)))
@@ -101,11 +101,11 @@ object LyraAccent {
         val active = intArrayOf(android.R.attr.state_enabled, android.R.attr.state_checked)
         toggle.thumbTintList = ColorStateList(
                 arrayOf(active, intArrayOf(-android.R.attr.state_enabled), intArrayOf()),
-                intArrayOf(color, context.getColor(R.color.lyra_switch_thumb_disabled),
-                        context.getColor(R.color.lyra_switch_thumb_off)))
+                intArrayOf(color, context.getColor(R.color.svtfs_switch_thumb_disabled),
+                        context.getColor(R.color.svtfs_switch_thumb_off)))
         toggle.trackTintList = ColorStateList(
                 arrayOf(active, intArrayOf()),
-                intArrayOf(color, context.getColor(R.color.lyra_switch_track_off)))
+                intArrayOf(color, context.getColor(R.color.svtfs_switch_track_off)))
     }
 
     /** Keeps an album-derived mark legible on the app background at the non-text 3:1 threshold. */
@@ -117,21 +117,21 @@ object LyraAccent {
     /**
      * Returns the smallest adjustment of [rawAccent] that reaches [minimumContrast] on an exact
      * background. Small labels must pass their real surface here rather than assuming that every
-     * accent is drawn directly on `lyra_background`.
+     * accent is drawn directly on `svtfs_background`.
      */
     fun contrastSafe(rawAccent: Int, background: Int, minimumContrast: Double = 4.5): Int {
-        return LyraContrast.contrastSafe(rawAccent, background, minimumContrast)
+        return SvtfsContrast.contrastSafe(rawAccent, background, minimumContrast)
     }
 
     /** Chooses the black/white foreground with the stronger WCAG contrast on [background]. */
-    fun foregroundFor(background: Int): Int = LyraContrast.foregroundFor(background)
+    fun foregroundFor(background: Int): Int = SvtfsContrast.foregroundFor(background)
 }
 
 /**
  * Android-free WCAG color math. Keeping this separate makes the light-accent failure range
  * unit-testable on the JVM instead of depending on the mockable android.jar's Color methods.
  */
-internal object LyraContrast {
+internal object SvtfsContrast {
     const val BLACK: Int = -0x1000000
     const val WHITE: Int = -0x1
 

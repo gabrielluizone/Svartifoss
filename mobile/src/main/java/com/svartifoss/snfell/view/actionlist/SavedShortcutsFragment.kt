@@ -61,7 +61,7 @@ import com.svartifoss.snfell.music.ShortcutCovers
 import com.svartifoss.snfell.music.StreamingService
 import com.svartifoss.snfell.music.StreamingShortcutLinks
 import com.svartifoss.snfell.music.StreamingShortcutRoutes
-import com.svartifoss.snfell.view.LyraAccent
+import com.svartifoss.snfell.view.SvtfsAccent
 import com.svartifoss.snfell.view.Notice
 import com.svartifoss.snfell.view.lookup.OnlineLookup
 import com.svartifoss.snfell.view.lookup.OnlineLookupOffer
@@ -140,8 +140,8 @@ class SavedShortcutsFragment : Fragment(R.layout.fragment_saved_shortcuts),
         recycler.addItemDecoration(DividerItemDecoration(requireContext(), DividerItemDecoration.VERTICAL))
         dragDropManager.attachRecyclerView(recycler)
 
-        val accent = LyraAccent.resolve(requireContext())
-        val foreground = LyraAccent.contrastSafe(requireContext(), accent)
+        val accent = SvtfsAccent.resolve(requireContext())
+        val foreground = SvtfsAccent.contrastSafe(requireContext(), accent)
         binding.betaBadge.styleAsBetaBadge()
         binding.buttonReloadCovers.setOnClickListener { onReloadCovers() }
         binding.buttonPaste.apply {
@@ -645,7 +645,7 @@ class SavedShortcutsFragment : Fragment(R.layout.fragment_saved_shortcuts),
                 holder.sourceIcon.imageTintList = ColorStateList.valueOf(
                     ContextCompat.getColor(
                         requireContext(),
-                        R.color.lyra_on_surface
+                        R.color.svtfs_on_surface
                     )
                 )
                 holder.sourceIcon.setImageResource(
@@ -658,7 +658,7 @@ class SavedShortcutsFragment : Fragment(R.layout.fragment_saved_shortcuts),
             holder.inMenu.apply {
                 setImageResource(if (inMenu) R.drawable.ic_playlist_add_check else R.drawable.ic_playlist_add)
                 imageTintList = ColorStateList.valueOf(if (inMenu) holder.accent
-                        else ContextCompat.getColor(context, R.color.lyra_text_secondary))
+                        else ContextCompat.getColor(context, R.color.svtfs_text_secondary))
                 isSelected = inMenu
                 val label = getString(if (inMenu) R.string.add_menu_remove else R.string.add_menu_title)
                 contentDescription = getString(R.string.playlist_subtitle_format, shortcut.name, label)
@@ -709,7 +709,7 @@ class SavedShortcutsFragment : Fragment(R.layout.fragment_saved_shortcuts),
         val sourceIcon: ImageView = itemView.findViewById(R.id.source_icon)
         val inMenu: ImageButton = itemView.findViewById(R.id.shortcut_in_menu)
         val moreOptions: ImageButton = itemView.findViewById(R.id.more_options)
-        val accent = LyraAccent.contrastSafe(itemView.context, LyraAccent.resolve(itemView.context))
+        val accent = SvtfsAccent.contrastSafe(itemView.context, SvtfsAccent.resolve(itemView.context))
 
         init {
             ViewCompat.setAccessibilityDelegate(itemView, object : AccessibilityDelegateCompat() {

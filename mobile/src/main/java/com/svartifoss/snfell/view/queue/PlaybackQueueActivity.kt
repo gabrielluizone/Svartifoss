@@ -45,9 +45,9 @@ import com.svartifoss.snfell.notifications.MediaActionSemantics
 import com.svartifoss.snfell.notifications.MediaNotificationActions
 import com.svartifoss.snfell.notifications.PlayerNotificationButton
 import com.svartifoss.snfell.notifications.inferMediaActionSemantic
-import com.svartifoss.snfell.view.LyraAccent
-import com.svartifoss.snfell.view.LyraActivity
-import com.svartifoss.snfell.view.applyLyraDialogStyling
+import com.svartifoss.snfell.view.SvtfsAccent
+import com.svartifoss.snfell.view.SvtfsActivity
+import com.svartifoss.snfell.view.applySvtfsDialogStyling
 import com.svartifoss.snfell.view.mainactivity.QueueAdapter
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -79,7 +79,7 @@ import kotlinx.coroutines.withContext
  *
  * Not exported: only the notification's PendingIntent starts it.
  */
-class PlaybackQueueActivity : LyraActivity() {
+class PlaybackQueueActivity : SvtfsActivity() {
 
     private var dialog: AlertDialog? = null
     private lateinit var views: Views
@@ -152,7 +152,7 @@ class PlaybackQueueActivity : LyraActivity() {
         views.title.isSelected = true
         // The XML attribute is ignored before Android 12, which left the cover square.
         views.cover.clipToOutline = true
-        accent = LyraAccent.contrastSafe(this, LyraAccent.resolve(this))
+        accent = SvtfsAccent.contrastSafe(this, SvtfsAccent.resolve(this))
 
         adapter = QueueAdapter(lifecycleScope) { item -> jumpTo(item) }
         views.list.layoutManager = LinearLayoutManager(this)
@@ -169,7 +169,7 @@ class PlaybackQueueActivity : LyraActivity() {
         shown.setOnDismissListener { finish() }
         dialog = shown
         shown.show()
-        shown.applyLyraDialogStyling()
+        shown.applySvtfsDialogStyling()
         shown.window?.setBackgroundDrawable(GradientDrawable().apply {
             setColor(Color.BLACK)
             cornerRadius = DIALOG_CORNER_DP * resources.displayMetrics.density
@@ -344,7 +344,7 @@ class PlaybackQueueActivity : LyraActivity() {
                         ?: palette.dominantSwatch)?.rgb
             } ?: return@launch
             coverColor = picked
-            accent = LyraAccent.contrastSafe(this@PlaybackQueueActivity, picked)
+            accent = SvtfsAccent.contrastSafe(this@PlaybackQueueActivity, picked)
             applyAccent()
         }
     }
@@ -402,7 +402,7 @@ class PlaybackQueueActivity : LyraActivity() {
         }
     }
 
-    private fun secondaryText() = ContextCompat.getColor(this, R.color.lyra_text_secondary)
+    private fun secondaryText() = ContextCompat.getColor(this, R.color.svtfs_text_secondary)
 
     private fun setIfChanged(view: TextView, text: CharSequence) {
         if (view.text.toString() != text.toString()) view.text = text
@@ -586,7 +586,7 @@ class PlaybackQueueActivity : LyraActivity() {
             } else {
                 setBackgroundResource(selectableBorderless())
                 imageTintList = ColorStateList.valueOf(
-                        ContextCompat.getColor(this@PlaybackQueueActivity, R.color.lyra_on_surface))
+                        ContextCompat.getColor(this@PlaybackQueueActivity, R.color.svtfs_on_surface))
             }
             setOnClickListener { onPress() }
         }
@@ -856,7 +856,7 @@ class PlaybackQueueActivity : LyraActivity() {
         const val VISIBLE_ALPHA = 12
         const val CONTROL_GAP_DP = 4
 
-        /** dialog_bg_lyra's corner, so the glow is cut where the dialog is. */
+        /** dialog_bg_svtfs's corner, so the glow is cut where the dialog is. */
         const val DIALOG_CORNER_DP = 12
         const val GLOW_CENTER_X = 0.92f
         const val GLOW_CENTER_Y = 0f

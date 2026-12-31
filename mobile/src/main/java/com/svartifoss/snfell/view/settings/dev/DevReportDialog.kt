@@ -10,7 +10,7 @@ import androidx.core.content.ContextCompat
 import androidx.core.widget.NestedScrollView
 import com.svartifoss.snfell.R
 import com.svartifoss.snfell.view.Notice
-import com.svartifoss.snfell.view.applyLyraDialogStyling
+import com.svartifoss.snfell.view.applySvtfsDialogStyling
 
 /**
  * Shows one Developer-section diagnostic report: a scrollable, selectable monospace dump with a
@@ -24,7 +24,7 @@ internal fun showDevReportDialog(context: Context, title: String, body: String) 
         textSize = 12f
         setTextIsSelectable(true)
         typeface = Typeface.MONOSPACE
-        setTextColor(ContextCompat.getColor(context, R.color.lyra_on_surface))
+        setTextColor(ContextCompat.getColor(context, R.color.svtfs_on_surface))
     }
     val view = NestedScrollView(context).apply {
         val padding = (16 * resources.displayMetrics.density).toInt()
@@ -42,5 +42,5 @@ internal fun showDevReportDialog(context: Context, title: String, body: String) 
                 Notice.done(context, R.string.dev_report_copied)
             }
             .show()
-    dialog.applyLyraDialogStyling()
+    dialog.applySvtfsDialogStyling()
 }

@@ -40,7 +40,7 @@ internal fun developerAvatar(context: Context): Drawable? {
  * The "About the developer" row, carrying the photo above in place of a glyph.
  *
  * Two things have to be undone for a photograph to survive the row: `pref_item.xml` tints its
- * icon with `lyra_pref_icon_selector` (right for every other row, and a flat silhouette here),
+ * icon with `svtfs_pref_icon_selector` (right for every other row, and a flat silhouette here),
  * and the tint is applied at inflation, so clearing it belongs in the bind rather than in the
  * XML that every other row shares.
  */

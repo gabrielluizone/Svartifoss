@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <attr name="lyraPageBackground" format="color" />
+    <attr name="svtfsPageBackground" format="color" />
 
     <!-- A single-choice ListPreference whose modal dialog shows a per-option description under
          each name, instead of hiding the descriptions the way a stock ListPreference does. -->

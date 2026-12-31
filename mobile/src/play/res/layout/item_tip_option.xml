@@ -3,7 +3,7 @@
      country and currency, never a number of ours. -->
 <com.google.android.material.button.MaterialButton
     xmlns:android="http://schemas.android.com/apk/res/android"
-    style="@style/LyraGestureButton"
+    style="@style/SvtfsGestureButton"
     android:layout_width="match_parent"
     android:layout_height="48dp"
     android:layout_marginTop="8dp"

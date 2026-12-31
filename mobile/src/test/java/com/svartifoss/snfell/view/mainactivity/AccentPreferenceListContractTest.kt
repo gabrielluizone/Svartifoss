@@ -8,7 +8,7 @@ import org.junit.Test
  * A category header in a settings list stays on the accent, however often the list is rebound.
  *
  * `PreferenceGroupAdapter.onBindViewHolder` calls `PreferenceViewHolder.resetState()`, which puts a
- * row's title back to the color it was inflated with - for a header, the static `lyra_accent`
+ * row's title back to the color it was inflated with - for a header, the static `svtfs_accent`
  * (sage green). The accent used to be applied only when a row was attached to the window, and a row
  * rebound in place is never detached, so the first rebind of "Community themes" or "Updates" made it
  * green for good while a header nothing had rebound ("Appearance") stayed on the accent. It

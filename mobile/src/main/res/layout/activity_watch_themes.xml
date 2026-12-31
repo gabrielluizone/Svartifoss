@@ -4,7 +4,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="?attr/lyraPageBackground"
+    android:background="?attr/svtfsPageBackground"
     android:orientation="vertical"
     android:paddingStart="16dp"
     android:paddingTop="8dp"
@@ -24,7 +24,7 @@
             android:contentDescription="@string/back"
             android:padding="12dp"
             android:src="@drawable/ic_arrow_left"
-            android:tint="@color/lyra_on_surface"
+            android:tint="@color/svtfs_on_surface"
             tools:ignore="UseAppTint" />
 
         <com.svartifoss.snfell.view.CenteredLabel
@@ -35,7 +35,7 @@
             android:fontFamily="@font/google_sans"
             android:includeFontPadding="false"
             android:text="@string/watch_themes_title"
-            android:textColor="@color/lyra_on_surface"
+            android:textColor="@color/svtfs_on_surface"
             android:textSize="20sp"
             android:textStyle="bold" />
 
@@ -45,10 +45,10 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="4dp"
-        app:cardBackgroundColor="@color/lyra_surface"
+        app:cardBackgroundColor="@color/svtfs_surface"
         app:cardCornerRadius="22dp"
         app:cardElevation="0dp"
-        app:strokeColor="@color/lyra_divider"
+        app:strokeColor="@color/svtfs_divider"
         app:strokeWidth="1dp">
 
         <LinearLayout
@@ -80,7 +80,7 @@
                     android:fontFamily="@font/google_sans"
                     android:includeFontPadding="false"
                     android:text="@string/watch_theme_active_label"
-                    android:textColor="@color/lyra_text_secondary"
+                    android:textColor="@color/svtfs_text_secondary"
                     android:textSize="12sp"
                     android:textStyle="bold" />
 
@@ -93,7 +93,7 @@
                     android:fontFamily="@font/google_sans"
                     android:includeFontPadding="false"
                     android:maxLines="2"
-                    android:textColor="@color/lyra_on_surface"
+                    android:textColor="@color/svtfs_on_surface"
                     android:textSize="19sp"
                     android:textStyle="bold"
                     tools:text="Poster" />
@@ -105,7 +105,7 @@
                     android:layout_marginTop="5dp"
                     android:fontFamily="@font/google_sans"
                     android:includeFontPadding="false"
-                    android:textColor="@color/lyra_text_secondary"
+                    android:textColor="@color/svtfs_text_secondary"
                     android:textSize="13sp"
                     tools:text="Layout: Poster" />
 
@@ -117,7 +117,7 @@
 
     <com.google.android.material.button.MaterialButton
         android:id="@+id/button_create_theme"
-        style="@style/LyraFilledButton"
+        style="@style/SvtfsFilledButton"
         android:layout_width="match_parent"
         android:layout_height="52dp"
         android:layout_marginTop="12dp"
@@ -134,10 +134,10 @@
         android:contentDescription="@string/watch_theme_browse_community"
         android:focusable="true"
         android:foreground="?selectableItemBackground"
-        app:cardBackgroundColor="@color/lyra_surface"
+        app:cardBackgroundColor="@color/svtfs_surface"
         app:cardCornerRadius="18dp"
         app:cardElevation="0dp"
-        app:strokeColor="@color/lyra_divider"
+        app:strokeColor="@color/svtfs_divider"
         app:strokeWidth="1dp">
 
         <LinearLayout
@@ -175,7 +175,7 @@
                     android:fontFamily="@font/google_sans"
                     android:includeFontPadding="false"
                     android:text="@string/online_themes_title"
-                    android:textColor="@color/lyra_on_surface"
+                    android:textColor="@color/svtfs_on_surface"
                     android:textSize="16sp"
                     android:textStyle="bold" />
 
@@ -187,7 +187,7 @@
                     android:includeFontPadding="false"
                     android:lineSpacingExtra="1dp"
                     android:text="@string/online_theme_intro"
-                    android:textColor="@color/lyra_text_secondary"
+                    android:textColor="@color/svtfs_text_secondary"
                     android:textSize="13sp" />
 
             </LinearLayout>
@@ -199,7 +199,7 @@
                 android:importantForAccessibility="no"
                 android:padding="9dp"
                 android:src="@drawable/ic_chevron_right"
-                android:tint="@color/lyra_text_secondary"
+                android:tint="@color/svtfs_text_secondary"
                 tools:ignore="UseAppTint" />
 
         </LinearLayout>

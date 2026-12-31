@@ -339,7 +339,7 @@ object BuiltInIconPicker {
             onIconPicked: (Uri, Bitmap) -> Unit,
             onGalleryRequested: () -> Unit
     ) {
-        val iconTint = ContextCompat.getColor(activity, R.color.lyra_on_surface)
+        val iconTint = ContextCompat.getColor(activity, R.color.svtfs_on_surface)
         // Read per call rather than cached: the switch lives in Settings, and this dialog is
         // opened long after the process started. Archived icons go last so turning the switch on
         // never reorders the grid somebody already knows.
@@ -422,8 +422,8 @@ object BuiltInIconPicker {
                 .show()
 
         // Also reaches searchInput's cursor/selection handles, which a setView() dialog's shell
-        // never styles - see LyraDialogStyling's own comment on why that walk is needed.
-        dialog.applyLyraDialogStyling(accent)
+        // never styles - see SvtfsDialogStyling's own comment on why that walk is needed.
+        dialog.applySvtfsDialogStyling(accent)
 
         StreamingAppCatalog.load(activity) { apps ->
             if (apps.isEmpty() || !dialog.isShowing) return@load

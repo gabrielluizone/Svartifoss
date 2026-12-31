@@ -15,11 +15,11 @@ import com.google.android.material.button.MaterialButton
 import com.svartifoss.snfell.R
 import com.svartifoss.snfell.view.Notice
 import com.svartifoss.snfell.view.settings.PhoneTheme
-import com.svartifoss.snfell.view.LyraAccent
-import com.svartifoss.snfell.view.LyraActivity
+import com.svartifoss.snfell.view.SvtfsAccent
+import com.svartifoss.snfell.view.SvtfsActivity
 import com.svartifoss.snfell.view.MusicLoadingBarsView
 import com.svartifoss.snfell.view.SystemBars
-import com.svartifoss.snfell.view.applyLyraDialogStyling
+import com.svartifoss.snfell.view.applySvtfsDialogStyling
 import kotlinx.coroutines.launch
 import timber.log.Timber
 
@@ -36,7 +36,7 @@ import timber.log.Timber
  * the account that could ask for them back. The one thing the app must collect is the decision
  * only the author can make -- whether those published themes stay.
  */
-class CommunityThemeAccountActivity : LyraActivity() {
+class CommunityThemeAccountActivity : SvtfsActivity() {
 
     private lateinit var accountRepository: CommunityThemeAccountRepository
     private lateinit var deletionRepository: CommunityThemeAccountDeletionRepository
@@ -224,7 +224,7 @@ class CommunityThemeAccountActivity : LyraActivity() {
                     Notice.done(this, R.string.community_theme_account_disconnected)
                 }
                 .create()
-        showLyraDialog(dialog)
+        showSvtfsDialog(dialog)
     }
 
     /** Collects the one decision only the author can make, then asks for it a second time. */
@@ -256,7 +256,7 @@ class CommunityThemeAccountActivity : LyraActivity() {
                             })
                 }
                 .create()
-        showLyraDialog(dialog)
+        showSvtfsDialog(dialog)
     }
 
     private fun confirmDeletion(choice: CommunityThemeDeletionChoice) {
@@ -273,7 +273,7 @@ class CommunityThemeAccountActivity : LyraActivity() {
                     requestDeletion(choice)
                 }
                 .create()
-        showLyraDialog(dialog)
+        showSvtfsDialog(dialog)
     }
 
     private fun requestDeletion(choice: CommunityThemeDeletionChoice) {
@@ -307,13 +307,13 @@ class CommunityThemeAccountActivity : LyraActivity() {
         }
     }
 
-    private fun showLyraDialog(dialog: AlertDialog) {
+    private fun showSvtfsDialog(dialog: AlertDialog) {
         dialog.setOnShowListener {
-            val accent = LyraAccent.contrastSafe(
-                    LyraAccent.resolve(this),
-                    getColor(R.color.lyra_surface),
+            val accent = SvtfsAccent.contrastSafe(
+                    SvtfsAccent.resolve(this),
+                    getColor(R.color.svtfs_surface),
                     minimumContrast = 4.5)
-            dialog.applyLyraDialogStyling(accent = accent)
+            dialog.applySvtfsDialogStyling(accent = accent)
         }
         dialog.show()
     }
@@ -339,18 +339,18 @@ class CommunityThemeAccountActivity : LyraActivity() {
 
     private fun applyRuntimeAccent() {
         if (!::signInButton.isInitialized) return
-        val accent = LyraAccent.resolve(this)
-        val accentOnBackground = LyraAccent.contrastSafe(
+        val accent = SvtfsAccent.resolve(this)
+        val accentOnBackground = SvtfsAccent.contrastSafe(
                 accent,
                 PhoneTheme.background(this),
                 minimumContrast = 3.0)
-        val accentOnSurface = LyraAccent.contrastSafe(
+        val accentOnSurface = SvtfsAccent.contrastSafe(
                 accent,
-                getColor(R.color.lyra_surface),
+                getColor(R.color.svtfs_surface),
                 minimumContrast = 4.5)
 
         signInButton.backgroundTintList = ColorStateList.valueOf(accent)
-        signInButton.setTextColor(LyraAccent.foregroundFor(accent))
+        signInButton.setTextColor(SvtfsAccent.foregroundFor(accent))
         signOutButton.setTextColor(accentOnSurface)
         statusIcon.imageTintList = ColorStateList.valueOf(accentOnBackground)
         progress.setBarsColor(accentOnBackground)

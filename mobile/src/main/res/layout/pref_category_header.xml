@@ -10,5 +10,5 @@
     android:textSize="11sp"
     android:textAllCaps="true"
     android:letterSpacing="0.1"
-    android:textColor="@color/lyra_accent"
+    android:textColor="@color/svtfs_accent"
     android:fontFamily="@font/google_sans" />

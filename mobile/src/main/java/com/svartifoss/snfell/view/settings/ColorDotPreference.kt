@@ -8,13 +8,13 @@ import android.widget.ImageView
 import androidx.preference.Preference
 import androidx.preference.PreferenceViewHolder
 import com.svartifoss.snfell.R
-import com.svartifoss.snfell.view.LyraAccent
+import com.svartifoss.snfell.view.SvtfsAccent
 import com.svartifoss.snfell.view.mainactivity.MainActivity
 
 /**
  * Plain preference with a small circle on the right showing the accent color currently in
  * effect - the host activity's *live* accent when available (so a dynamic album-art color
- * shows correctly), falling back to [LyraAccent.resolve]. Used by the "Accent color" setting.
+ * shows correctly), falling back to [SvtfsAccent.resolve]. Used by the "Accent color" setting.
  */
 class ColorDotPreference @JvmOverloads constructor(
         context: Context,
@@ -36,7 +36,7 @@ class ColorDotPreference @JvmOverloads constructor(
             }
             candidate = candidate.baseContext
         }
-        return LyraAccent.resolve(context)
+        return SvtfsAccent.resolve(context)
     }
 
     /** Re-binds the row so the dot picks up a just-changed accent. */

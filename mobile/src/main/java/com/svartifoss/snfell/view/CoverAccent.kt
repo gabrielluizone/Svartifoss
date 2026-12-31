@@ -20,7 +20,7 @@ internal object CoverAccent {
      * stronger one: a pale cover used to give the light theme a more vivid accent than its own.
      */
     fun of(cover: Int, desaturated: Boolean, background: Int): Int {
-        if (!desaturated) return LyraContrast.contrastSafe(cover, background, 3.0)
+        if (!desaturated) return SvtfsContrast.contrastSafe(cover, background, 3.0)
         val color = Hct.fromInt(cover)
         val tones = if (Legibility.prefersDarkInk(background)) TONES_ON_LIGHT else TONES_ON_DARK
         return Hct.from(

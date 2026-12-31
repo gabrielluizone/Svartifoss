@@ -11,10 +11,10 @@
     android:clickable="true"
     android:focusable="true"
     android:foreground="?selectableItemBackground"
-    app:cardBackgroundColor="@color/lyra_surface"
+    app:cardBackgroundColor="@color/svtfs_surface"
     app:cardCornerRadius="18dp"
     app:cardElevation="0dp"
-    app:strokeColor="@color/lyra_divider"
+    app:strokeColor="@color/svtfs_divider"
     app:strokeWidth="1dp">
 
     <LinearLayout
@@ -35,7 +35,7 @@
             android:background="@drawable/circle_icon_bg"
             android:contentDescription="@null"
             android:padding="10dp"
-            android:tint="@color/lyra_accent"
+            android:tint="@color/svtfs_accent"
             tools:ignore="UseAppTint"
             tools:src="@drawable/ic_palette" />
 
@@ -52,7 +52,7 @@
                 android:layout_height="wrap_content"
                 android:fontFamily="@font/google_sans"
                 android:includeFontPadding="false"
-                android:textColor="@color/lyra_on_surface"
+                android:textColor="@color/svtfs_on_surface"
                 android:textSize="16sp"
                 android:textStyle="bold"
                 tools:text="Appearance" />
@@ -65,7 +65,7 @@
                 android:fontFamily="@font/google_sans"
                 android:includeFontPadding="false"
                 android:lineSpacingExtra="1dp"
-                android:textColor="@color/lyra_text_secondary"
+                android:textColor="@color/svtfs_text_secondary"
                 android:textSize="13sp"
                 tools:text="Theme, accent color and display preferences." />
 
@@ -78,7 +78,7 @@
             android:importantForAccessibility="no"
             android:padding="9dp"
             android:src="@drawable/ic_chevron_right"
-            android:tint="@color/lyra_text_secondary"
+            android:tint="@color/svtfs_text_secondary"
             tools:ignore="UseAppTint" />
 
     </LinearLayout>

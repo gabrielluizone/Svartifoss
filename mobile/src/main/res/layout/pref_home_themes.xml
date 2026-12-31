@@ -29,7 +29,7 @@
             android:includeFontPadding="false"
             android:text="@string/watch_themes_title"
             android:textAllCaps="true"
-            android:textColor="@color/lyra_accent"
+            android:textColor="@color/svtfs_accent"
             android:textSize="12sp"
             android:textStyle="bold" />
 
@@ -49,7 +49,7 @@
                 android:fontFamily="@font/google_sans"
                 android:includeFontPadding="false"
                 android:text="@string/watch_theme_manage"
-                android:textColor="@color/lyra_accent"
+                android:textColor="@color/svtfs_accent"
                 android:textSize="14sp" />
 
         </FrameLayout>

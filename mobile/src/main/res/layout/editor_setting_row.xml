@@ -24,20 +24,20 @@
 
         <TextView
             android:id="@+id/editor_row_title"
-            style="@style/LyraRowText"
+            style="@style/SvtfsRowText"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:textColor="@color/lyra_on_surface"
+            android:textColor="@color/svtfs_on_surface"
             android:textSize="14sp"
             tools:text="Reset this layout" />
 
         <TextView
             android:id="@+id/editor_row_description"
-            style="@style/LyraRowSummary"
+            style="@style/SvtfsRowSummary"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:lineSpacingExtra="1dp"
-            android:textColor="@color/lyra_text_secondary"
+            android:textColor="@color/svtfs_text_secondary"
             android:textSize="12sp"
             android:visibility="gone"
             tools:text="Restore this face's appearance to its original defaults"
@@ -47,14 +47,14 @@
 
     <!-- Allow long translated values to wrap without displacing the trailing control. -->
     <com.svartifoss.snfell.view.CenteredLabel
-        style="@style/LyraRowText"
+        style="@style/SvtfsRowText"
         android:id="@+id/editor_row_value"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginStart="12dp"
         android:gravity="end"
         android:maxWidth="140dp"
-        android:textColor="@color/lyra_accent"
+        android:textColor="@color/svtfs_accent"
         android:textSize="13sp"
         android:textStyle="bold"
         tools:text="Bezel edge" />

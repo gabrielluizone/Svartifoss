@@ -9,10 +9,10 @@
     android:clickable="true"
     android:focusable="true"
     android:foreground="?selectableItemBackground"
-    app:cardBackgroundColor="@color/lyra_surface"
+    app:cardBackgroundColor="@color/svtfs_surface"
     app:cardCornerRadius="20dp"
     app:cardElevation="0dp"
-    app:strokeColor="@color/lyra_divider"
+    app:strokeColor="@color/svtfs_divider"
     app:strokeWidth="1dp">
 
     <androidx.constraintlayout.widget.ConstraintLayout
@@ -65,7 +65,7 @@
                 android:importantForAccessibility="no"
                 android:padding="9dp"
                 android:src="@drawable/ic_watch"
-                android:tint="@color/lyra_accent"
+                android:tint="@color/svtfs_accent"
                 tools:ignore="UseAppTint" />
 
             <com.svartifoss.snfell.view.MusicLoadingBarsView
@@ -75,7 +75,7 @@
                 android:layout_gravity="center"
                 android:contentDescription="@null"
                 android:importantForAccessibility="no"
-                app:tint="@color/lyra_accent" />
+                app:tint="@color/svtfs_accent" />
 
             <TextView
                 android:id="@+id/community_theme_status"
@@ -92,7 +92,7 @@
                 android:paddingTop="5dp"
                 android:paddingEnd="8dp"
                 android:paddingBottom="5dp"
-                android:textColor="@color/lyra_on_surface"
+                android:textColor="@color/svtfs_on_surface"
                 android:textSize="11sp"
                 android:textStyle="bold"
                 android:visibility="gone"
@@ -108,7 +108,7 @@
                 android:importantForAccessibility="no"
                 android:padding="8dp"
                 android:src="@drawable/ic_download_for_offline"
-                android:tint="@color/lyra_accent"
+                android:tint="@color/svtfs_accent"
                 android:visibility="gone"
                 tools:ignore="UseAppTint"
                 tools:visibility="visible" />
@@ -126,7 +126,7 @@
             android:fontFamily="@font/google_sans"
             android:includeFontPadding="false"
             android:maxLines="2"
-            android:textColor="@color/lyra_on_surface"
+            android:textColor="@color/svtfs_on_surface"
             android:textSize="16sp"
             android:textStyle="bold"
             app:layout_constraintEnd_toEndOf="parent"
@@ -159,7 +159,7 @@
             android:paddingTop="3dp"
             android:paddingEnd="4dp"
             android:paddingBottom="3dp"
-            android:textColor="@color/lyra_text_secondary"
+            android:textColor="@color/svtfs_text_secondary"
             android:textSize="12sp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
@@ -188,7 +188,7 @@
             android:importantForAccessibility="no"
             android:includeFontPadding="false"
             android:maxLines="1"
-            android:textColor="@color/lyra_text_secondary"
+            android:textColor="@color/svtfs_text_secondary"
             android:textSize="12sp"
             app:drawableStartCompat="@drawable/ic_favorite_border"
             app:layout_constraintBottom_toBottomOf="parent"
@@ -210,7 +210,7 @@
             android:importantForAccessibility="no"
             android:includeFontPadding="false"
             android:maxLines="1"
-            android:textColor="@color/lyra_text_secondary"
+            android:textColor="@color/svtfs_text_secondary"
             android:textSize="12sp"
             app:drawableStartCompat="@drawable/ic_download"
             app:layout_constraintBottom_toBottomOf="@id/community_theme_likes"

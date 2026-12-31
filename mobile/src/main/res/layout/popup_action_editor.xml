@@ -61,7 +61,7 @@
     <!-- Swap action button -->
     <com.google.android.material.button.MaterialButton
         android:id="@+id/swap_button"
-        style="@style/LyraGestureButton"
+        style="@style/SvtfsGestureButton"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginStart="16dp"
@@ -74,7 +74,7 @@
         android:layout_width="match_parent"
         android:layout_height="1dp"
         android:layout_marginTop="12dp"
-        android:background="@color/lyra_divider" />
+        android:background="@color/svtfs_divider" />
 
     <!-- Delete / Cancel / OK row -->
     <LinearLayout
@@ -97,7 +97,7 @@
             android:fontFamily="@font/google_sans"
             android:gravity="start|center_vertical"
             android:text="@string/delete"
-            android:textColor="@color/lyra_accent"
+            android:textColor="@color/svtfs_accent"
             android:textSize="14sp" />
 
         <Button
@@ -107,10 +107,10 @@
             android:layout_height="wrap_content"
             android:fontFamily="@font/google_sans"
             android:text="@android:string/cancel"
-            android:textColor="@color/lyra_text_secondary"
+            android:textColor="@color/svtfs_text_secondary"
             android:textSize="14sp" />
 
-        <!-- Accent applied at runtime (LyraAccent) - the static color here is just the
+        <!-- Accent applied at runtime (SvtfsAccent) - the static color here is just the
              pre-resolve fallback, matching the gesture picker's OK. -->
         <Button
             android:id="@+id/ok_button"
@@ -119,7 +119,7 @@
             android:layout_height="wrap_content"
             android:fontFamily="@font/google_sans"
             android:text="@android:string/ok"
-            android:textColor="@color/lyra_accent"
+            android:textColor="@color/svtfs_accent"
             android:textSize="14sp"
             android:textStyle="bold" />
 

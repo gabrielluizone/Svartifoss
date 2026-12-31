@@ -95,8 +95,8 @@ import com.svartifoss.snfell.common.WatchTypography
 import com.svartifoss.snfell.music.PlaylistShortcutStorage
 import androidx.core.content.ContextCompat
 import androidx.core.content.res.ResourcesCompat
-import com.svartifoss.snfell.view.LyraAccent
-import com.svartifoss.snfell.view.applyLyraDialogStyling
+import com.svartifoss.snfell.view.SvtfsAccent
+import com.svartifoss.snfell.view.applySvtfsDialogStyling
 import com.svartifoss.snfell.view.lookup.OnlineLookup
 import com.svartifoss.snfell.view.settings.ColorTreatmentPreference
 import com.svartifoss.snfell.view.settings.ColorTreatmentCatalog
@@ -104,7 +104,7 @@ import com.svartifoss.snfell.view.settings.TreatmentSwatchDrawable
 import com.svartifoss.snfell.view.settings.FaceScopedPreferenceDataStore
 import com.svartifoss.snfell.view.settings.HexColorDotPreference
 import com.svartifoss.snfell.view.settings.WatchFontCatalog
-import com.svartifoss.snfell.view.settings.lyraRuntimeAccent
+import com.svartifoss.snfell.view.settings.svtfsRuntimeAccent
 import com.svartifoss.snfell.view.watchface.look.LookChange
 import com.svartifoss.snfell.view.watchface.look.LookChangeSheet
 import com.svartifoss.snfell.view.watchface.theme.WatchThemeRepository
@@ -114,9 +114,9 @@ import com.svartifoss.snfell.view.watchface.home.WatchHomeModel
 import com.svartifoss.snfell.view.watchface.home.HomeThemesPreference
 import com.svartifoss.snfell.view.settings.SettingsCatalog
 import com.svartifoss.snfell.view.settings.parseHexOrDefault
-import com.svartifoss.snfell.view.settings.showLyraColorPickerDialog
+import com.svartifoss.snfell.view.settings.showSvtfsColorPickerDialog
 import com.svartifoss.snfell.view.settings.scrollToAndPulsePreference
-import com.svartifoss.snfell.view.settings.tintOpenLyraPreferenceDialog
+import com.svartifoss.snfell.view.settings.tintOpenSvtfsPreferenceDialog
 import com.matejdro.wearutils.preferences.compat.PreferenceFragmentCompatEx
 import com.svartifoss.snfell.view.NEUTRAL_WATCH_ACCENT
 import com.svartifoss.snfell.view.mainactivity.MainActivity
@@ -322,7 +322,7 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
                 rebindScopedValues()
                 refreshMiniButtonEditor()
             }
-            else -> if (LyraAccent.affectsResolvedColor(baseKey)) {
+            else -> if (SvtfsAccent.affectsResolvedColor(baseKey)) {
                 refreshTypographyEditor()
                 refreshColorEditor()
                 refreshPanelEditor()
@@ -1083,14 +1083,14 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
     }
 
     private fun tintTypographyEditor(root: View) {
-        val surface = ContextCompat.getColor(requireContext(), R.color.lyra_surface)
-        val rawAccent = lyraRuntimeAccent()
-        val accent = LyraAccent.contrastSafe(rawAccent, surface, minimumContrast = 3.0)
-        val textAccent = LyraAccent.contrastSafe(rawAccent, surface, minimumContrast = 4.5)
-        val onAccent = LyraAccent.foregroundFor(accent)
-        val onSurface = ContextCompat.getColor(requireContext(), R.color.lyra_on_surface)
-        val secondary = ContextCompat.getColor(requireContext(), R.color.lyra_text_secondary)
-        val divider = ContextCompat.getColor(requireContext(), R.color.lyra_divider)
+        val surface = ContextCompat.getColor(requireContext(), R.color.svtfs_surface)
+        val rawAccent = svtfsRuntimeAccent()
+        val accent = SvtfsAccent.contrastSafe(rawAccent, surface, minimumContrast = 3.0)
+        val textAccent = SvtfsAccent.contrastSafe(rawAccent, surface, minimumContrast = 4.5)
+        val onAccent = SvtfsAccent.foregroundFor(accent)
+        val onSurface = ContextCompat.getColor(requireContext(), R.color.svtfs_on_surface)
+        val secondary = ContextCompat.getColor(requireContext(), R.color.svtfs_text_secondary)
+        val divider = ContextCompat.getColor(requireContext(), R.color.svtfs_divider)
         val checkedStates = arrayOf(
                 intArrayOf(-android.R.attr.state_enabled),
                 intArrayOf(android.R.attr.state_checked),
@@ -1144,7 +1144,7 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
             }
         }
 
-        // LyraGestureButton sets iconTint=@null so the gesture/action pickers can hand-tint their
+        // SvtfsGestureButton sets iconTint=@null so the gesture/action pickers can hand-tint their
         // action icons; these rows never do, so their icon drawables' own flat white fill was
         // showing through unmodified - invisible on the light theme's surface. The colour-swatch
         // rows (bindColorSwatchButton/bindTypographyCustomColor) already set their own iconTint
@@ -1169,7 +1169,7 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
                 root.findViewById<SwitchMaterial>(R.id.typography_all_screens_switch),
                 root.findViewById<SwitchMaterial>(R.id.typography_visibility_switch)
         ).forEach {
-            LyraAccent.applyToSwitch(it, accent)
+            SvtfsAccent.applyToSwitch(it, accent)
             it.jumpDrawablesToCurrentState()
         }
     }
@@ -1231,7 +1231,7 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
      * Runs the colour row's existing click listener rather than reimplementing the picker.
      *
      * [initAccentColorTarget] and [initUnifiedColorTreatment] already wire every hex row to the
-     * shared Lyra picker with that row's own reset/apply/preview behaviour, so going through the
+     * shared Svartifoss picker with that row's own reset/apply/preview behaviour, so going through the
      * listener keeps one implementation instead of a second that would drift on the part which is
      * easy to forget: reset persists "" rather than removing the key, because preference sync does
      * not transmit removals and the watch would keep rendering the old colour forever.
@@ -1438,9 +1438,9 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
                 .setNegativeButton(android.R.string.cancel, null)
                 .create()
         dialog.setOnShowListener {
-            val surface = ContextCompat.getColor(requireContext(), R.color.lyra_surface)
-            val accent = LyraAccent.contrastSafe(lyraRuntimeAccent(), surface, 4.5)
-            dialog.applyLyraDialogStyling(accent = accent)
+            val surface = ContextCompat.getColor(requireContext(), R.color.svtfs_surface)
+            val accent = SvtfsAccent.contrastSafe(svtfsRuntimeAccent(), surface, 4.5)
+            dialog.applySvtfsDialogStyling(accent = accent)
         }
         dialog.show()
     }
@@ -1769,7 +1769,7 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
                         globalTriad.first,
                         globalTriad.second,
                         globalTriad.third,
-                        ContextCompat.getColor(requireContext(), R.color.lyra_divider),
+                        ContextCompat.getColor(requireContext(), R.color.svtfs_divider),
                         resources.displayMetrics.density))
         val treatmentName = choiceLabel(MiscPreferences.WEAR_COLOR_TREATMENT.key, treatment)
         val treatmentDescription = ColorTreatmentCatalog.descriptionFor(treatment)?.let(::getString)
@@ -2044,14 +2044,14 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
     }
 
     private fun tintColorEditor(root: View) {
-        val surface = ContextCompat.getColor(requireContext(), R.color.lyra_surface)
-        val rawAccent = lyraRuntimeAccent()
-        val accent = LyraAccent.contrastSafe(rawAccent, surface, minimumContrast = 3.0)
-        val textAccent = LyraAccent.contrastSafe(rawAccent, surface, minimumContrast = 4.5)
-        val onAccent = LyraAccent.foregroundFor(accent)
-        val onSurface = ContextCompat.getColor(requireContext(), R.color.lyra_on_surface)
-        val secondary = ContextCompat.getColor(requireContext(), R.color.lyra_text_secondary)
-        val divider = ContextCompat.getColor(requireContext(), R.color.lyra_divider)
+        val surface = ContextCompat.getColor(requireContext(), R.color.svtfs_surface)
+        val rawAccent = svtfsRuntimeAccent()
+        val accent = SvtfsAccent.contrastSafe(rawAccent, surface, minimumContrast = 3.0)
+        val textAccent = SvtfsAccent.contrastSafe(rawAccent, surface, minimumContrast = 4.5)
+        val onAccent = SvtfsAccent.foregroundFor(accent)
+        val onSurface = ContextCompat.getColor(requireContext(), R.color.svtfs_on_surface)
+        val secondary = ContextCompat.getColor(requireContext(), R.color.svtfs_text_secondary)
+        val divider = ContextCompat.getColor(requireContext(), R.color.svtfs_divider)
 
         root.findViewById<TextView>(R.id.color_editor_global_heading).setTextColor(textAccent)
 
@@ -2096,7 +2096,7 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
             }
         }
 
-        // Same trap as tintTypographyEditor: LyraGestureButton's iconTint=@null leaves these
+        // Same trap as tintTypographyEditor: SvtfsGestureButton's iconTint=@null leaves these
         // rows' static glyphs at the drawable's own white fill. color_editor_normal_color_button,
         // _mode_button and _custom_color_button are deliberately absent - tintColorButtonIcon
         // already tints their dot to the colour it names.
@@ -2109,7 +2109,7 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
                 root.findViewById<SwitchMaterial>(R.id.color_editor_palette_switch),
                 root.findViewById<SwitchMaterial>(R.id.color_editor_contrast_switch)
         ).forEach {
-            LyraAccent.applyToSwitch(it, accent)
+            SvtfsAccent.applyToSwitch(it, accent)
             it.jumpDrawablesToCurrentState()
         }
     }
@@ -2463,7 +2463,7 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
         val text = SpannableStringBuilder(name)
         text.setSpan(RelativeSizeSpan(0.82f), 0, name.length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
         text.setSpan(
-                ForegroundColorSpan(ContextCompat.getColor(requireContext(), R.color.lyra_text_secondary)),
+                ForegroundColorSpan(ContextCompat.getColor(requireContext(), R.color.svtfs_text_secondary)),
                 0, name.length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
         return text.append('\n').append(value)
     }
@@ -2484,14 +2484,14 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
     }
 
     private fun tintPanelEditor(root: View) {
-        val surface = ContextCompat.getColor(requireContext(), R.color.lyra_surface)
-        val rawAccent = lyraRuntimeAccent()
-        val accent = LyraAccent.contrastSafe(rawAccent, surface, minimumContrast = 3.0)
-        val textAccent = LyraAccent.contrastSafe(rawAccent, surface, minimumContrast = 4.5)
-        val onAccent = LyraAccent.foregroundFor(accent)
-        val onSurface = ContextCompat.getColor(requireContext(), R.color.lyra_on_surface)
-        val secondary = ContextCompat.getColor(requireContext(), R.color.lyra_text_secondary)
-        val divider = ContextCompat.getColor(requireContext(), R.color.lyra_divider)
+        val surface = ContextCompat.getColor(requireContext(), R.color.svtfs_surface)
+        val rawAccent = svtfsRuntimeAccent()
+        val accent = SvtfsAccent.contrastSafe(rawAccent, surface, minimumContrast = 3.0)
+        val textAccent = SvtfsAccent.contrastSafe(rawAccent, surface, minimumContrast = 4.5)
+        val onAccent = SvtfsAccent.foregroundFor(accent)
+        val onSurface = ContextCompat.getColor(requireContext(), R.color.svtfs_on_surface)
+        val secondary = ContextCompat.getColor(requireContext(), R.color.svtfs_text_secondary)
+        val divider = ContextCompat.getColor(requireContext(), R.color.svtfs_divider)
 
         root.findViewById<TextView>(R.id.panel_editor_global_heading).setTextColor(textAccent)
 
@@ -2533,7 +2533,7 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
             strokeColor = neutralStrokes
         }
 
-        // Same trap as tintTypographyEditor: LyraGestureButton's iconTint=@null leaves these
+        // Same trap as tintTypographyEditor: SvtfsGestureButton's iconTint=@null leaves these
         // rows' static glyphs at the drawable's own white fill, invisible on the light theme.
         listOf(
                 R.id.panel_editor_backdrop_button,
@@ -2556,7 +2556,7 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
                 R.id.panel_editor_queue_dim_switch
         ).forEach { id ->
             root.findViewById<SwitchMaterial>(id)?.apply {
-                LyraAccent.applyToSwitch(this, accent)
+                SvtfsAccent.applyToSwitch(this, accent)
                 jumpDrawablesToCurrentState()
             }
         }
@@ -2942,13 +2942,13 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
                 .takeIf { it >= 0 }
                 ?: values.indexOfFirst { it.toString() == default }.coerceAtLeast(0)
         val labels = arrayOf<CharSequence>(getString(R.string.player_cover_hidden)) + entries
-        showLyraChoiceDialog(
+        showSvtfsChoiceDialog(
                 preference.title ?: shapeKey,
                 labels,
                 checkedItem = if (coverHiddenFor(shapeKey)) 0 else shapeIndex + 1) { index ->
             if (index == 0) {
                 commitPlayerBoolean(visibilityKey, false)
-                return@showLyraChoiceDialog
+                return@showSvtfsChoiceDialog
             }
             val value = values[index - 1].toString()
             if (preference.callChangeListener(value)) {
@@ -2994,7 +2994,7 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
 
         tintEditorChipGroup(root.findViewById(R.id.player_editor_detail_chips), palette)
 
-        // Same trap as tintTypographyEditor: LyraGestureButton's iconTint=@null leaves these
+        // Same trap as tintTypographyEditor: SvtfsGestureButton's iconTint=@null leaves these
         // rows' static glyphs at the drawable's own white fill, invisible on the light theme.
         val states = arrayOf(intArrayOf(-android.R.attr.state_enabled), intArrayOf())
         val foregrounds = ColorStateList(states, intArrayOf(palette.secondary, palette.onSurface))
@@ -3214,7 +3214,7 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
         super.onDisplayPreferenceDialog(preference)
         // Preference dialogs inflate with the static theme colors; once the dialog is up,
         // re-tint it with the accent currently on screen.
-        view?.post { tintOpenLyraPreferenceDialog() }
+        view?.post { tintOpenSvtfsPreferenceDialog() }
     }
 
     /**
@@ -3261,8 +3261,8 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
         val watchTab = parentFragment as? WatchFaceFragment ?: return false
         val pictures = watchTab.choicePictures() ?: return false
         val host = activity ?: return false
-        val ringColor = LyraAccent.contrastSafe(
-                lyraRuntimeAccent(), PhoneTheme.background(host), minimumContrast = 3.0)
+        val ringColor = SvtfsAccent.contrastSafe(
+                svtfsRuntimeAccent(), PhoneTheme.background(host), minimumContrast = 3.0)
         choiceDialog?.dismiss()
         val dialog = VisualChoiceDialog.show(
                 activity = host,
@@ -4474,7 +4474,7 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
     /**
      * The colours every contextual editor tints itself from.
      *
-     * Resolved once per render rather than per control: [lyraRuntimeAccent] follows the album art,
+     * Resolved once per render rather than per control: [svtfsRuntimeAccent] follows the album art,
      * so a control tinted from its own lookup could land a frame behind its neighbours.
      */
     internal data class EditorPalette(
@@ -4486,15 +4486,15 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
             val divider: Int)
 
     internal fun editorPalette(): EditorPalette {
-        val surface = ContextCompat.getColor(requireContext(), R.color.lyra_surface)
-        val rawAccent = lyraRuntimeAccent()
+        val surface = ContextCompat.getColor(requireContext(), R.color.svtfs_surface)
+        val rawAccent = svtfsRuntimeAccent()
         return EditorPalette(
                 surface = surface,
-                accent = LyraAccent.contrastSafe(rawAccent, surface, minimumContrast = 3.0),
-                textAccent = LyraAccent.contrastSafe(rawAccent, surface, minimumContrast = 4.5),
-                onSurface = ContextCompat.getColor(requireContext(), R.color.lyra_on_surface),
-                secondary = ContextCompat.getColor(requireContext(), R.color.lyra_text_secondary),
-                divider = ContextCompat.getColor(requireContext(), R.color.lyra_divider))
+                accent = SvtfsAccent.contrastSafe(rawAccent, surface, minimumContrast = 3.0),
+                textAccent = SvtfsAccent.contrastSafe(rawAccent, surface, minimumContrast = 4.5),
+                onSurface = ContextCompat.getColor(requireContext(), R.color.svtfs_on_surface),
+                secondary = ContextCompat.getColor(requireContext(), R.color.svtfs_text_secondary),
+                divider = ContextCompat.getColor(requireContext(), R.color.svtfs_divider))
     }
 
     /** The colours a settings row tints itself from, taken from the palette of the same render. */
@@ -4562,8 +4562,8 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
         valueLayout.boxStrokeColor = palette.accent
         valueLayout.hintTextColor = ColorStateList.valueOf(palette.textAccent)
         valueLayout.defaultHintTextColor = ColorStateList.valueOf(palette.secondary)
-        LyraAccent.applyToEditText(valueInput, palette.accent)
-        dialog.applyLyraDialogStyling(
+        SvtfsAccent.applyToEditText(valueInput, palette.accent)
+        dialog.applySvtfsDialogStyling(
                 accent = palette.accent,
                 positiveColor = palette.textAccent)
     }
@@ -4592,7 +4592,7 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
     private fun tintEditorChipGroup(group: ChipGroup?, palette: EditorPalette) {
         group ?: return
         val selectedContainer = ColorUtils.blendARGB(palette.surface, palette.accent, 0.16f)
-        val selectedContent = LyraAccent.contrastSafe(
+        val selectedContent = SvtfsAccent.contrastSafe(
                 palette.accent, selectedContainer, minimumContrast = 4.5)
         for (index in 0 until group.childCount) {
             val chip = group.getChildAt(index) as? Chip ?: continue
@@ -4603,7 +4603,7 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
                     if (selected) selectedContent else palette.divider)
             chip.setTextColor(if (selected) selectedContent else palette.onSurface)
             chip.rippleColor = ColorStateList.valueOf(
-                    ContextCompat.getColor(requireContext(), R.color.lyra_ripple))
+                    ContextCompat.getColor(requireContext(), R.color.svtfs_ripple))
         }
     }
 
@@ -4617,7 +4617,7 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
     ): Chip = Chip(requireContext()).apply {
         setChipDrawable(
                 ChipDrawable.createFromAttributes(
-                        requireContext(), null, 0, R.style.LyraCommunityGalleryChip))
+                        requireContext(), null, 0, R.style.SvtfsCommunityGalleryChip))
         text = label
         isCheckable = true
         isChecked = checked
@@ -4629,7 +4629,7 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
     }
 
     /**
-     * One generated picker row, matching the rows inflated from `LyraGestureButton`.
+     * One generated picker row, matching the rows inflated from `SvtfsGestureButton`.
      *
      * The attribute belongs to the Material library's R, not the app's - the app's R.attr has no
      * such entry and resolving it against the wrong one is a compile error, not a silently
@@ -4648,12 +4648,12 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
                 maxLines = 1
                 ellipsize = android.text.TextUtils.TruncateAt.END
                 typeface = ResourcesCompat.getFont(requireContext(), R.font.google_sans)
-                // The same google_sans metric fix LyraGestureButton carries, and for the same
+                // The same google_sans metric fix SvtfsGestureButton carries, and for the same
                 // reason: this font's ascent leaves the label riding a few dp high in a
                 // fixed-height row, so a picker row built here sat visibly higher in its box than
                 // the identical-looking rows inflated from that style.
                 includeFontPadding = false
-                // 12sp, and the insets zeroed to match LyraGestureButton. A MaterialButton keeps
+                // 12sp, and the insets zeroed to match SvtfsGestureButton. A MaterialButton keeps
                 // 6dp of inset top and bottom by default, which leaves a 48dp row only 36dp of
                 // content box; a 13sp line plus its font padding overran that, and an overrun is
                 // exactly what makes a button report a scroll range and paint a thumb down its own
@@ -4739,7 +4739,7 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
             }
             // Both are Material Symbols vectors that tint at usage. ic_menu_gallery, which this
             // used first, is a legacy asset with a hardcoded black fill and no `android:tint`, so
-            // it ignored the editor's icon tint and drew solid black against the Lyra surface.
+            // it ignored the editor's icon tint and drew solid black against the Svartifoss surface.
             pictureButton.setIconResource(
                     if (isTree) R.drawable.ic_folder_open else R.drawable.ic_imagesearch_roller)
             pictureButton.contentDescription =
@@ -4934,7 +4934,7 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
         val kinds = BackgroundLayerKind.entries
         val labels = kinds.map<BackgroundLayerKind, CharSequence>(::backgroundLayerKindLabel)
                 .toTypedArray()
-        showLyraChoiceDialog(getString(R.string.background_layer_add_title), labels) { index ->
+        showSvtfsChoiceDialog(getString(R.string.background_layer_add_title), labels) { index ->
             val kind = kinds[index]
             val added = BackgroundLayerStack.add(
                     currentBackgroundLayers(),
@@ -4983,7 +4983,7 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
                     if (style != layer.style) writeBackgroundLayers(withStyle(style))
                 })
         if (shown) return
-        showLyraChoiceDialog(title, labels, checkedItem = offered.indexOf(layer.style)) { chosen ->
+        showSvtfsChoiceDialog(title, labels, checkedItem = offered.indexOf(layer.style)) { chosen ->
             writeBackgroundLayers(withStyle(offered[chosen]))
         }
     }
@@ -5007,7 +5007,7 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
                 writeBackgroundLayers(BackgroundLayerStack.remove(layers, index))
             })
         }
-        showLyraChoiceDialog(
+        showSvtfsChoiceDialog(
                 "${backgroundLayerKindLabel(layer.kind)} · ${backgroundLayerStyleLabel(layer)}",
                 actions.map<Pair<String, () -> Unit>, CharSequence> { it.first }.toTypedArray()
         ) { chosen -> actions[chosen].second() }
@@ -5039,7 +5039,7 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
         }
         val labels = modes.map<BackgroundLayerColor, CharSequence>(::backgroundLayerColorLabel)
                 .toTypedArray()
-        showLyraChoiceDialog(
+        showSvtfsChoiceDialog(
                 getString(R.string.background_layer_color),
                 labels,
                 checkedItem = modes.indexOf(layer.effectiveColor)
@@ -5058,7 +5058,7 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
     private fun showBackgroundLayerCustomColor(index: Int) {
         val layers = currentBackgroundLayers()
         val layer = layers.getOrNull(index) ?: return
-        showLyraColorPickerDialog(
+        showSvtfsColorPickerDialog(
                 initialColor = parseHexOrDefault(layer.customColor.takeIf { it.isNotBlank() }),
                 onReset = {
                     writeBackgroundLayers(layers.toMutableList().also {
@@ -5088,7 +5088,7 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
                     refreshBackgroundEditor()
                 }
                 .show()
-                .tintLyraButtons()
+                .tintSvtfsButtons()
     }
 
     /** [showNumericSlider] for a value that has no Preference of its own to take a title from. */
@@ -5168,8 +5168,8 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
         dialog.show()
     }
 
-    /** One list dialog for the whole editor, styled the way every other Lyra dialog is. */
-    private fun showLyraChoiceDialog(
+    /** One list dialog for the whole editor, styled the way every other Svartifoss dialog is. */
+    private fun showSvtfsChoiceDialog(
             title: CharSequence,
             labels: Array<CharSequence>,
             checkedItem: Int = -1,
@@ -5190,9 +5190,9 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
         }
         val dialog = builder.create()
         dialog.setOnShowListener {
-            val surface = ContextCompat.getColor(requireContext(), R.color.lyra_surface)
-            val accent = LyraAccent.contrastSafe(lyraRuntimeAccent(), surface, 4.5)
-            dialog.applyLyraDialogStyling(accent = accent)
+            val surface = ContextCompat.getColor(requireContext(), R.color.svtfs_surface)
+            val accent = SvtfsAccent.contrastSafe(svtfsRuntimeAccent(), surface, 4.5)
+            dialog.applySvtfsDialogStyling(accent = accent)
         }
         dialog.show()
     }
@@ -5245,13 +5245,13 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
             getString(R.string.background_editor_layers_count, position + 1, total)
 
     private fun tintBackgroundEditor(root: View) {
-        val surface = ContextCompat.getColor(requireContext(), R.color.lyra_surface)
-        val rawAccent = lyraRuntimeAccent()
-        val accent = LyraAccent.contrastSafe(rawAccent, surface, minimumContrast = 3.0)
-        val textAccent = LyraAccent.contrastSafe(rawAccent, surface, minimumContrast = 4.5)
-        val onSurface = ContextCompat.getColor(requireContext(), R.color.lyra_on_surface)
-        val secondary = ContextCompat.getColor(requireContext(), R.color.lyra_text_secondary)
-        val divider = ContextCompat.getColor(requireContext(), R.color.lyra_divider)
+        val surface = ContextCompat.getColor(requireContext(), R.color.svtfs_surface)
+        val rawAccent = svtfsRuntimeAccent()
+        val accent = SvtfsAccent.contrastSafe(rawAccent, surface, minimumContrast = 3.0)
+        val textAccent = SvtfsAccent.contrastSafe(rawAccent, surface, minimumContrast = 4.5)
+        val onSurface = ContextCompat.getColor(requireContext(), R.color.svtfs_on_surface)
+        val secondary = ContextCompat.getColor(requireContext(), R.color.svtfs_text_secondary)
+        val divider = ContextCompat.getColor(requireContext(), R.color.svtfs_divider)
 
         listOf(R.id.background_editor_artwork_heading, R.id.background_editor_layers_heading)
                 .forEach { root.findViewById<TextView>(it)?.setTextColor(textAccent) }
@@ -5309,7 +5309,7 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
 
         root.findViewById<SwitchMaterial>(R.id.background_editor_fade_switch)?.apply {
             setTextColor(onSurface)
-            LyraAccent.applyToSwitch(this, accent)
+            SvtfsAccent.applyToSwitch(this, accent)
         }
     }
 
@@ -5334,7 +5334,7 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
                         .setNeutralButton(R.string.user_font_remove) { _, _ -> removeUserFont() }
                         .setPositiveButton(R.string.user_font_replace) { _, _ -> launchFontPicker() }
                         .show()
-                        .tintLyraButtons()
+                        .tintSvtfsButtons()
             } else {
                 launchFontPicker()
             }
@@ -5602,11 +5602,11 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
     }
 
     /** Recolours a shown confirm dialog's buttons to match the accent currently on screen, the same
-     *  runtime-accent treatment the Lyra preference/colour-picker dialogs get. Without it the buttons
+     *  runtime-accent treatment the Svartifoss preference/colour-picker dialogs get. Without it the buttons
      *  inflate with the static theme green instead of the active (including album-dynamic) accent. */
-    private fun AlertDialog.tintLyraButtons() {
-        val accent = lyraRuntimeAccent()
-        val secondary = ContextCompat.getColor(requireContext(), R.color.lyra_text_secondary)
+    private fun AlertDialog.tintSvtfsButtons() {
+        val accent = svtfsRuntimeAccent()
+        val secondary = ContextCompat.getColor(requireContext(), R.color.svtfs_text_secondary)
         getButton(AlertDialog.BUTTON_POSITIVE)?.setTextColor(accent)
         getButton(AlertDialog.BUTTON_NEGATIVE)?.setTextColor(secondary)
         getButton(AlertDialog.BUTTON_NEUTRAL)?.setTextColor(secondary)
@@ -5891,7 +5891,7 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
         updateAccentColorTargetSummary(colorPref, customColorKey, customColorDescription)
         colorPref?.onPreferenceClickListener = Preference.OnPreferenceClickListener {
             // Read/write through the face-scoped store so each face keeps its own custom color.
-            showLyraColorPickerDialog(
+            showSvtfsColorPickerDialog(
                     initialColor = parseHexOrDefault(store.getString(customColorKey, null)),
                     onReset = {
                         // Persist the empty definition value instead of removing the scoped key.
@@ -5926,7 +5926,7 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
     }
 
     /**
-     * Wires one text-effect hex row to the shared Lyra picker.
+     * Wires one text-effect hex row to the shared Svartifoss picker.
      *
      * The same write path [initAccentColorTarget] uses - through the face-scoped store, and
      * persisting `""` on reset rather than removing the key, because preference sync carries no
@@ -5937,7 +5937,7 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
         val colorPref = findPreference<Preference>(customColorKey) ?: return
         updateTextEffectCustomColorSummary(colorPref, customColorKey)
         colorPref.onPreferenceClickListener = Preference.OnPreferenceClickListener {
-            showLyraColorPickerDialog(
+            showSvtfsColorPickerDialog(
                     initialColor = parseHexOrDefault(store.getString(customColorKey, null)),
                     onReset = {
                         store.putString(customColorKey, "")
@@ -6032,7 +6032,7 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
         updateAccentColorTargetSummary(
                 colorPref, "wear_normal_color", R.string.setting_wear_normal_color_description)
         colorPref?.onPreferenceClickListener = Preference.OnPreferenceClickListener {
-            showLyraColorPickerDialog(
+            showSvtfsColorPickerDialog(
                     initialColor = parseHexOrDefault(store.getString("wear_normal_color", null)),
                     onReset = {
                         // Keep an explicit reset value so the Wear receiver overwrites, rather

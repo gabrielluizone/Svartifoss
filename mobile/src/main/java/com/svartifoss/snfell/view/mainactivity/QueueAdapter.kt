@@ -126,7 +126,7 @@ internal class QueueAdapter(
             positionLabel.isVisible = !row.isPlaying
             bars.isVisible = row.isPlaying
 
-            val onSurface = ContextCompat.getColor(context, R.color.lyra_on_surface)
+            val onSurface = ContextCompat.getColor(context, R.color.svtfs_on_surface)
             if (row.isPlaying) {
                 title.setTextColor(accentColor)
                 bars.setBarsColor(accentColor)
@@ -198,7 +198,7 @@ internal class QueueAdapter(
             cover.scaleType = ImageView.ScaleType.CENTER
             cover.setImageResource(R.drawable.ic_music_note)
             cover.imageTintList = ColorStateList.valueOf(
-                    ContextCompat.getColor(itemView.context, R.color.lyra_text_secondary))
+                    ContextCompat.getColor(itemView.context, R.color.svtfs_text_secondary))
         }
     }
 

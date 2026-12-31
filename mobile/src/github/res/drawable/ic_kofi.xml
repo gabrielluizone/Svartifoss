@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Converted from icons/icons_3/kofi.svg. The paths are kept verbatim, including the SVG's
      group transform, so the drawer shows the branded Ko-fi cup in its own colours (white cup,
-     dark rim, orange heart) rather than a tinted template - LyraGestureButton already sets
+     dark rim, orange heart) rather than a tinted template - SvtfsGestureButton already sets
      iconTint=@null. Deliberately not given a light/dark variant: the multi-colour mark reads on
      either background. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"

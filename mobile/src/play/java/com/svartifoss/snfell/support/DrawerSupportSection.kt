@@ -33,11 +33,11 @@ object DrawerSupportSection {
     fun bind(activity: AppCompatActivity, header: View) {
         val section = header.findViewById<View>(R.id.drawer_support_section) ?: return
 
-        // LyraGestureButton sets iconTint=@null so screens that hand-tint an action icon aren't
+        // SvtfsGestureButton sets iconTint=@null so screens that hand-tint an action icon aren't
         // fought by a style default - this row never tints its own icon, so the plain white fill
         // showed through, invisible on the light theme's surface.
         header.findViewById<MaterialButton>(R.id.drawer_tip_button)?.apply {
-            iconTint = ColorStateList.valueOf(ContextCompat.getColor(context, R.color.lyra_on_surface))
+            iconTint = ColorStateList.valueOf(ContextCompat.getColor(context, R.color.svtfs_on_surface))
             setOnClickListener { TipDialog.show(activity) }
         }
 

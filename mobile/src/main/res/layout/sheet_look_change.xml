@@ -26,7 +26,7 @@
                 android:layout_height="4dp"
                 android:layout_gravity="center_horizontal"
                 android:layout_marginBottom="16dp"
-                android:background="@color/lyra_divider" />
+                android:background="@color/svtfs_divider" />
 
             <TextView
                 android:id="@+id/look_title"
@@ -36,7 +36,7 @@
                 android:fontFamily="@font/google_sans"
                 android:includeFontPadding="false"
                 android:lineHeight="25sp"
-                android:textColor="@color/lyra_on_surface"
+                android:textColor="@color/svtfs_on_surface"
                 android:textSize="20sp"
                 android:textStyle="bold"
                 tools:text="@string/face_reset_migration_title" />
@@ -49,7 +49,7 @@
                 android:fontFamily="@font/google_sans"
                 android:includeFontPadding="false"
                 android:lineHeight="20sp"
-                android:textColor="@color/lyra_text_secondary"
+                android:textColor="@color/svtfs_text_secondary"
                 android:textSize="14sp"
                 tools:text="@string/reset_appearance_confirm_message" />
 
@@ -79,7 +79,7 @@
                         android:fontFamily="@font/google_sans"
                         android:includeFontPadding="false"
                         android:text="@string/look_change_now"
-                        android:textColor="@color/lyra_text_secondary"
+                        android:textColor="@color/svtfs_text_secondary"
                         android:textSize="14sp" />
                 </LinearLayout>
 
@@ -89,7 +89,7 @@
                     android:importantForAccessibility="no"
                     android:scaleType="center"
                     android:src="@drawable/ic_chevron_right"
-                    app:tint="@color/lyra_text_secondary" />
+                    app:tint="@color/svtfs_text_secondary" />
 
                 <LinearLayout
                     android:layout_width="wrap_content"
@@ -110,7 +110,7 @@
                         android:fontFamily="@font/google_sans"
                         android:includeFontPadding="false"
                         android:text="@string/look_change_after"
-                        android:textColor="@color/lyra_on_surface"
+                        android:textColor="@color/svtfs_on_surface"
                         android:textSize="14sp"
                         android:textStyle="bold" />
                 </LinearLayout>
@@ -127,7 +127,7 @@
                 android:includeFontPadding="false"
                 android:text="@string/look_change_title"
                 android:textAllCaps="true"
-                android:textColor="@color/lyra_accent"
+                android:textColor="@color/svtfs_accent"
                 android:textSize="12sp"
                 android:textStyle="bold" />
 
@@ -145,7 +145,7 @@
                 android:fontFamily="@font/google_sans"
                 android:includeFontPadding="false"
                 android:lineHeight="18sp"
-                android:textColor="@color/lyra_text_secondary"
+                android:textColor="@color/svtfs_text_secondary"
                 android:textSize="13sp"
                 tools:text="@string/face_update_note" />
         </LinearLayout>
@@ -162,7 +162,7 @@
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/look_confirm"
-            style="@style/LyraFilledButton"
+            style="@style/SvtfsFilledButton"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:insetTop="0dp"

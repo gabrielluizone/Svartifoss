@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Preference summary text color (pref_item.xml / pref_switch_item.xml). Same fix as
+     svtfs_text_primary_selector - the flat color it used to point to had no disabled variant. -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:color="@color/svtfs_divider" android:state_enabled="false" />
+    <item android:color="@color/svtfs_pref_summary" />
+</selector>

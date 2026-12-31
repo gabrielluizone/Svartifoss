@@ -35,8 +35,8 @@ import com.svartifoss.snfell.music.isPlaying
 import com.svartifoss.snfell.setup.SetupCheck.Status
 import com.svartifoss.snfell.setup.SetupCheck.Step
 import com.svartifoss.snfell.update.UpdateGateway
-import com.svartifoss.snfell.view.LyraAccent
-import com.svartifoss.snfell.view.LyraActivity
+import com.svartifoss.snfell.view.SvtfsAccent
+import com.svartifoss.snfell.view.SvtfsActivity
 import com.svartifoss.snfell.view.Notice
 import com.svartifoss.snfell.view.mainactivity.WatchAppInstallRoute
 import kotlinx.coroutines.CancellationException
@@ -53,7 +53,7 @@ import timber.log.Timber
  * What it finds is decided by [SetupCheck]. This reads the inputs again every two seconds while the
  * screen is in front, because most of them change on another screen or on another device.
  */
-class SetupCheckActivity : LyraActivity() {
+class SetupCheckActivity : SvtfsActivity() {
 
     private lateinit var container: LinearLayout
     private lateinit var done: MaterialButton
@@ -85,7 +85,7 @@ class SetupCheckActivity : LyraActivity() {
         setContentView(R.layout.activity_setup_check)
         accessTried = savedInstanceState?.getBoolean(STATE_ACCESS_TRIED) == true
 
-        accent = LyraAccent.resolve(this)
+        accent = SvtfsAccent.resolve(this)
         container = findViewById(R.id.setup_steps)
         done = findViewById(R.id.button_done)
         paintFilled(done)

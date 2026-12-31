@@ -4,7 +4,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="?attr/lyraPageBackground"
+    android:background="?attr/svtfsPageBackground"
     android:orientation="vertical">
 
     <LinearLayout
@@ -24,17 +24,17 @@
             android:contentDescription="@string/back"
             android:padding="12dp"
             android:src="@drawable/ic_arrow_left"
-            android:tint="@color/lyra_on_surface"
+            android:tint="@color/svtfs_on_surface"
             tools:ignore="UseAppTint" />
 
         <com.svartifoss.snfell.view.CenteredLabel
-            style="@style/LyraRowText"
+            style="@style/SvtfsRowText"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginStart="4dp"
             android:layout_weight="1"
             android:text="@string/add_menu_saved_title"
-            android:textColor="@color/lyra_on_surface"
+            android:textColor="@color/svtfs_on_surface"
             android:textSize="18sp"
             android:textStyle="bold" />
 
@@ -46,7 +46,7 @@
             android:contentDescription="@string/playlist_shortcuts_add"
             android:padding="12dp"
             android:src="@drawable/ic_plus"
-            android:tint="@color/lyra_on_surface"
+            android:tint="@color/svtfs_on_surface"
             tools:ignore="UseAppTint" />
     </LinearLayout>
 

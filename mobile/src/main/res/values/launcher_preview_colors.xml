@@ -8,7 +8,7 @@
          to the watch's icon that forgets the preview fails a test instead of drifting.
 
          The phone's own colours need no copy: the previews read the very resources the phone's
-         launcher icons use (lyra_accent, play_launcher_gradient_*, launcher_cream/charcoal). -->
+         launcher icons use (svtfs_accent, play_launcher_gradient_*, launcher_cream/charcoal). -->
     <color name="launcher_preview_watch_solid">#DEDEDE</color>
     <color name="launcher_preview_watch_gradient_start">#FCFCFC</color>
     <color name="launcher_preview_watch_gradient_end">#646464</color>

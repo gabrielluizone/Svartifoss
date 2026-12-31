@@ -26,7 +26,7 @@
             android:includeFontPadding="false"
             android:inputType="numberSigned"
             android:selectAllOnFocus="true"
-            android:textColor="@color/lyra_on_surface"
+            android:textColor="@color/svtfs_on_surface"
             android:textSize="20sp"
             android:textStyle="bold" />
 
@@ -51,7 +51,7 @@
             android:layout_weight="1"
             android:fontFamily="@font/google_sans"
             android:includeFontPadding="false"
-            android:textColor="@color/lyra_text_secondary"
+            android:textColor="@color/svtfs_text_secondary"
             android:textSize="12sp" />
 
         <TextView
@@ -62,7 +62,7 @@
             android:fontFamily="@font/google_sans"
             android:gravity="end"
             android:includeFontPadding="false"
-            android:textColor="@color/lyra_text_secondary"
+            android:textColor="@color/svtfs_text_secondary"
             android:textSize="12sp" />
 
     </LinearLayout>

@@ -16,8 +16,8 @@ import com.svartifoss.snfell.BuildConfig
 import com.svartifoss.snfell.R
 import com.svartifoss.snfell.common.AdaptiveTextContrast
 import com.svartifoss.snfell.config.reportedWatchVersion
-import com.svartifoss.snfell.view.LyraAccent
-import com.svartifoss.snfell.view.LyraActivity
+import com.svartifoss.snfell.view.SvtfsAccent
+import com.svartifoss.snfell.view.SvtfsActivity
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.launch
@@ -33,7 +33,7 @@ import timber.log.Timber
  * (`update_whats_new`, `update_state_current`, `update_device_*`); the notes themselves are the
  * `whats_new_item_*` strings, listed with their glyphs by [WhatsNewPrompt.items].
  */
-class WhatsNewActivity : LyraActivity() {
+class WhatsNewActivity : SvtfsActivity() {
 
     private lateinit var watchVersionText: TextView
 
@@ -41,7 +41,7 @@ class WhatsNewActivity : LyraActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_whats_new)
 
-        val accent = LyraAccent.resolve(this)
+        val accent = SvtfsAccent.resolve(this)
         // The same soft wash of the runtime accent behind an accent-tinted glyph the Updates screen
         // uses for its status badge.
         val wash = ColorStateList.valueOf((accent and 0x00FFFFFF) or (0x24 shl 24))
@@ -73,7 +73,7 @@ class WhatsNewActivity : LyraActivity() {
     private fun inflateNotes(container: LinearLayout, wash: ColorStateList, ink: ColorStateList) {
         val inflater = LayoutInflater.from(this)
         val density = resources.displayMetrics.density
-        val divider = ContextCompat.getColor(this, R.color.lyra_divider)
+        val divider = ContextCompat.getColor(this, R.color.svtfs_divider)
 
         WhatsNewPrompt.items(this).forEachIndexed { index, item ->
             if (index > 0) {

@@ -55,7 +55,7 @@
                     android:marqueeRepeatLimit="marquee_forever"
                     android:scrollHorizontally="true"
                     android:singleLine="true"
-                    android:textColor="@color/lyra_on_surface"
+                    android:textColor="@color/svtfs_on_surface"
                     android:textSize="17sp"
                     android:textStyle="bold"
                     tools:text="MURI MURI EVOLUTION" />
@@ -69,7 +69,7 @@
                     android:fontFamily="@font/google_sans"
                     android:includeFontPadding="false"
                     android:maxLines="1"
-                    android:textColor="@color/lyra_text_secondary"
+                    android:textColor="@color/svtfs_text_secondary"
                     android:textSize="14sp"
                     tools:text="NANAOAKARI" />
 
@@ -97,7 +97,7 @@
                         android:fontFamily="@font/google_sans"
                         android:includeFontPadding="false"
                         android:maxLines="1"
-                        android:textColor="@color/lyra_text_secondary"
+                        android:textColor="@color/svtfs_text_secondary"
                         android:textSize="12sp"
                         tools:text="YouTube Music" />
 
@@ -116,7 +116,7 @@
             android:max="10000"
             android:paddingStart="22dp"
             android:paddingEnd="22dp"
-            android:progressBackgroundTint="@color/lyra_divider" />
+            android:progressBackgroundTint="@color/svtfs_divider" />
 
         <RelativeLayout
             android:layout_width="match_parent"
@@ -130,7 +130,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:fontFamily="@font/google_sans"
-                android:textColor="@color/lyra_text_secondary"
+                android:textColor="@color/svtfs_text_secondary"
                 android:textSize="11sp"
                 tools:text="1:12" />
 
@@ -140,7 +140,7 @@
                 android:layout_height="wrap_content"
                 android:layout_alignParentEnd="true"
                 android:fontFamily="@font/google_sans"
-                android:textColor="@color/lyra_text_secondary"
+                android:textColor="@color/svtfs_text_secondary"
                 android:textSize="11sp"
                 tools:text="3:14" />
 
@@ -177,7 +177,7 @@
                 android:layout_height="20dp"
                 android:contentDescription="@null"
                 android:src="@drawable/ic_search"
-                app:tint="@color/lyra_text_secondary" />
+                app:tint="@color/svtfs_text_secondary" />
 
             <EditText
                 android:id="@+id/queue_window_search"
@@ -196,8 +196,8 @@
                 android:maxLines="1"
                 android:paddingTop="0dp"
                 android:paddingBottom="0dp"
-                android:textColor="@color/lyra_on_surface"
-                android:textColorHint="@color/lyra_pref_summary"
+                android:textColor="@color/svtfs_on_surface"
+                android:textColorHint="@color/svtfs_pref_summary"
                 android:textSize="14sp" />
 
         </LinearLayout>
@@ -235,14 +235,14 @@
                 android:background="?selectableItemBackground"
                 android:drawableEnd="@drawable/ic_chevron_right"
                 android:drawablePadding="2dp"
-                android:drawableTint="@color/lyra_text_secondary"
+                android:drawableTint="@color/svtfs_text_secondary"
                 android:fontFamily="@font/google_sans"
                 android:gravity="center_vertical"
                 android:includeFontPadding="false"
                 android:minHeight="40dp"
                 android:paddingStart="10dp"
                 android:paddingEnd="6dp"
-                android:textColor="@color/lyra_text_secondary"
+                android:textColor="@color/svtfs_text_secondary"
                 android:textSize="12sp"
                 tools:ignore="UseAppTint"
                 tools:text="Played · 14" />
@@ -269,7 +269,7 @@
             android:paddingStart="22dp"
             android:paddingEnd="22dp"
             android:text="@string/queue_unavailable"
-            android:textColor="@color/lyra_text_secondary"
+            android:textColor="@color/svtfs_text_secondary"
             android:textSize="14sp"
             android:visibility="gone" />
 

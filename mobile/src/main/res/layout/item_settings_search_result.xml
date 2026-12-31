@@ -14,8 +14,8 @@
         android:id="@+id/result_title"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        style="@style/LyraRowText"
-        android:textColor="@color/lyra_on_surface"
+        style="@style/SvtfsRowText"
+        android:textColor="@color/svtfs_on_surface"
         android:textSize="16sp"
         tools:text="Album art style" />
 
@@ -25,8 +25,8 @@
         android:id="@+id/result_path"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        style="@style/LyraRowSummary"
-        android:textColor="@color/lyra_accent"
+        style="@style/SvtfsRowSummary"
+        android:textColor="@color/svtfs_accent"
         android:textSize="12sp"
         tools:text="Watch appearance › Background › Album art" />
 
@@ -35,9 +35,9 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:ellipsize="end"
-        style="@style/LyraRowSummary"
+        style="@style/SvtfsRowSummary"
         android:maxLines="2"
-        android:textColor="@color/lyra_pref_summary"
+        android:textColor="@color/svtfs_pref_summary"
         android:textSize="13sp"
         tools:text="How the album art is treated behind the player." />
 

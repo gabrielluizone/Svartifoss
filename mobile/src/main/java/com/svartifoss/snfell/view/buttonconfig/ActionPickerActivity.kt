@@ -31,8 +31,8 @@ import com.svartifoss.snfell.databinding.ItemPickerRailBinding
 import com.svartifoss.snfell.databinding.PopupActionPickerBinding
 import com.svartifoss.snfell.di.InjectableViewModelFactory
 import com.svartifoss.snfell.view.showRoundCover
-import com.svartifoss.snfell.view.LyraAccent
-import com.svartifoss.snfell.view.LyraActivity
+import com.svartifoss.snfell.view.SvtfsAccent
+import com.svartifoss.snfell.view.SvtfsActivity
 import com.svartifoss.snfell.view.actionlist.StreamingLinkSheet
 import dagger.Provides
 import dagger.android.AndroidInjection
@@ -52,7 +52,7 @@ import javax.inject.Named
  * The keyboard stays down until the search field is tapped: opening this to pick "Next" should not
  * cost half the screen.
  */
-class ActionPickerActivity : LyraActivity() {
+class ActionPickerActivity : SvtfsActivity() {
     companion object {
         const val EXTRA_ACTION_BUNDLE = "Action"
         const val VIEW_MODEL_REQUEST_CODE = 7961
@@ -89,9 +89,9 @@ class ActionPickerActivity : LyraActivity() {
      *  was asked for when the last sections are too short to scroll to the top. */
     private var scrollingToSection = false
 
-    private val accent by lazy { LyraAccent.resolve(this) }
+    private val accent by lazy { SvtfsAccent.resolve(this) }
     private val accentText by lazy {
-        LyraAccent.contrastSafe(accent, getColor(R.color.lyra_surface), minimumContrast = 4.5)
+        SvtfsAccent.contrastSafe(accent, getColor(R.color.svtfs_surface), minimumContrast = 4.5)
     }
 
     @Inject
@@ -240,7 +240,7 @@ class ActionPickerActivity : LyraActivity() {
         litSection = index
         rail.forEachIndexed { position, item ->
             val lit = position == index
-            val color = if (lit) accentText else getColor(R.color.lyra_text_secondary)
+            val color = if (lit) accentText else getColor(R.color.svtfs_text_secondary)
             item.railLabel.setTextColor(color)
             item.railIcon.setColorFilter(color)
             item.root.isSelected = lit
@@ -415,7 +415,7 @@ class ActionPickerActivity : LyraActivity() {
             iconView.scaleType = ImageView.ScaleType.FIT_CENTER
             if (action.iconTintable) {
                 iconView.setColorFilter(ContextCompat.getColor(
-                        this@ActionPickerActivity, R.color.lyra_on_surface))
+                        this@ActionPickerActivity, R.color.svtfs_on_surface))
             } else {
                 iconView.clearColorFilter()
             }
@@ -437,7 +437,7 @@ class ActionPickerActivity : LyraActivity() {
             itemView.isSelected = isCurrent
             currentMark.isVisible = isCurrent
             currentMark.setColorFilter(accentText)
-            textView.setTextColor(if (isCurrent) accentText else getColor(R.color.lyra_on_surface))
+            textView.setTextColor(if (isCurrent) accentText else getColor(R.color.svtfs_on_surface))
         }
 
         private fun showChevron(visible: Boolean, expanded: Boolean) {

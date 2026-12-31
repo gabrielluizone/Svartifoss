@@ -18,10 +18,10 @@
     <com.google.android.material.card.MaterialCardView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        app:cardBackgroundColor="@color/lyra_surface"
+        app:cardBackgroundColor="@color/svtfs_surface"
         app:cardCornerRadius="12dp"
         app:cardElevation="0dp"
-        app:strokeColor="@color/lyra_divider"
+        app:strokeColor="@color/svtfs_divider"
         app:strokeWidth="1dp">
 
         <LinearLayout
@@ -41,13 +41,13 @@
                 android:includeFontPadding="false"
                 android:text="@string/category_wf_panel_shared"
                 android:textAllCaps="true"
-                android:textColor="@color/lyra_accent"
+                android:textColor="@color/svtfs_accent"
                 android:textSize="12sp"
                 android:textStyle="bold" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/panel_editor_backdrop_button"
-                style="@style/LyraGestureButton"
+                style="@style/SvtfsGestureButton"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:minHeight="56dp"
@@ -114,7 +114,7 @@
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/panel_editor_target_volume"
-                style="@style/LyraCommunityDetailSurfaceButton"
+                style="@style/SvtfsCommunityDetailSurfaceButton"
                 android:layout_width="wrap_content"
                 android:layout_height="48dp"
                 android:minWidth="82dp"
@@ -122,7 +122,7 @@
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/panel_editor_target_seek"
-                style="@style/LyraCommunityDetailSurfaceButton"
+                style="@style/SvtfsCommunityDetailSurfaceButton"
                 android:layout_width="wrap_content"
                 android:layout_height="48dp"
                 android:minWidth="82dp"
@@ -130,7 +130,7 @@
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/panel_editor_target_quick"
-                style="@style/LyraCommunityDetailSurfaceButton"
+                style="@style/SvtfsCommunityDetailSurfaceButton"
                 android:layout_width="wrap_content"
                 android:layout_height="48dp"
                 android:minWidth="96dp"
@@ -138,7 +138,7 @@
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/panel_editor_target_queue"
-                style="@style/LyraCommunityDetailSurfaceButton"
+                style="@style/SvtfsCommunityDetailSurfaceButton"
                 android:layout_width="wrap_content"
                 android:layout_height="48dp"
                 android:minWidth="82dp"
@@ -146,7 +146,7 @@
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/panel_editor_target_lyrics"
-                style="@style/LyraCommunityDetailSurfaceButton"
+                style="@style/SvtfsCommunityDetailSurfaceButton"
                 android:layout_width="wrap_content"
                 android:layout_height="48dp"
                 android:minWidth="82dp"
@@ -160,10 +160,10 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="8dp"
-        app:cardBackgroundColor="@color/lyra_surface"
+        app:cardBackgroundColor="@color/svtfs_surface"
         app:cardCornerRadius="12dp"
         app:cardElevation="0dp"
-        app:strokeColor="@color/lyra_divider"
+        app:strokeColor="@color/svtfs_divider"
         app:strokeWidth="1dp">
 
         <LinearLayout
@@ -177,7 +177,7 @@
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/panel_editor_surface_backdrop_button"
-                style="@style/LyraGestureButton"
+                style="@style/SvtfsGestureButton"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:minHeight="56dp"
@@ -192,7 +192,7 @@
                  else on this card is how it looks. Only the Quick actions tab shows it. -->
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/panel_editor_content_button"
-                style="@style/LyraGestureButton"
+                style="@style/SvtfsGestureButton"
                 android:layout_width="match_parent"
                 android:layout_height="48dp"
                 android:ellipsize="end"
@@ -204,7 +204,7 @@
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/panel_editor_style_button"
-                style="@style/LyraGestureButton"
+                style="@style/SvtfsGestureButton"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:minHeight="56dp"
@@ -218,7 +218,7 @@
                  QueueAppearance.rowShapeApplies / coverShapeApplies. -->
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/panel_editor_row_shape_button"
-                style="@style/LyraGestureButton"
+                style="@style/SvtfsGestureButton"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:minHeight="56dp"
@@ -231,7 +231,7 @@
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/panel_editor_cover_shape_button"
-                style="@style/LyraGestureButton"
+                style="@style/SvtfsGestureButton"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:minHeight="56dp"
@@ -244,7 +244,7 @@
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/panel_editor_layout_button"
-                style="@style/LyraGestureButton"
+                style="@style/SvtfsGestureButton"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:minHeight="56dp"
@@ -257,7 +257,7 @@
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/panel_editor_thickness_button"
-                style="@style/LyraGestureButton"
+                style="@style/SvtfsGestureButton"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:minHeight="56dp"
@@ -275,7 +275,7 @@
                 android:fontFamily="@font/google_sans"
                 android:gravity="center_vertical"
                 android:includeFontPadding="false"
-                android:textColor="@color/lyra_on_surface"
+                android:textColor="@color/svtfs_on_surface"
                 android:textSize="14sp"
                 android:visibility="gone"
                 tools:text="Dim played tracks"
@@ -283,7 +283,7 @@
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/panel_editor_row_size_button"
-                style="@style/LyraGestureButton"
+                style="@style/SvtfsGestureButton"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:minHeight="56dp"
@@ -301,7 +301,7 @@
                 android:fontFamily="@font/google_sans"
                 android:gravity="center_vertical"
                 android:includeFontPadding="false"
-                android:textColor="@color/lyra_on_surface"
+                android:textColor="@color/svtfs_on_surface"
                 android:textSize="14sp"
                 android:visibility="gone"
                 tools:text="Show Up next"
@@ -309,7 +309,7 @@
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/panel_editor_up_next_style_button"
-                style="@style/LyraGestureButton"
+                style="@style/SvtfsGestureButton"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:minHeight="56dp"
@@ -322,7 +322,7 @@
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/panel_editor_source_button"
-                style="@style/LyraGestureButton"
+                style="@style/SvtfsGestureButton"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:minHeight="56dp"
@@ -340,7 +340,7 @@
                 android:fontFamily="@font/google_sans"
                 android:gravity="center_vertical"
                 android:includeFontPadding="false"
-                android:textColor="@color/lyra_on_surface"
+                android:textColor="@color/svtfs_on_surface"
                 android:textSize="14sp"
                 android:visibility="gone"
                 tools:text="Shortcut covers"
@@ -353,7 +353,7 @@
                 android:fontFamily="@font/google_sans"
                 android:gravity="center_vertical"
                 android:includeFontPadding="false"
-                android:textColor="@color/lyra_on_surface"
+                android:textColor="@color/svtfs_on_surface"
                 android:textSize="14sp"
                 android:visibility="gone"
                 tools:text="Download queue covers"
@@ -361,7 +361,7 @@
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/panel_editor_shortcuts_button"
-                style="@style/LyraGestureButton"
+                style="@style/SvtfsGestureButton"
                 android:layout_width="match_parent"
                 android:layout_height="48dp"
                 android:ellipsize="end"
@@ -381,7 +381,7 @@
                 android:layout_marginBottom="2dp"
                 android:fontFamily="@font/google_sans"
                 android:includeFontPadding="false"
-                android:textColor="@color/lyra_text_secondary"
+                android:textColor="@color/svtfs_text_secondary"
                 android:textSize="12sp"
                 android:visibility="gone"
                 tools:text="Double-tap the centre of the player to open it."

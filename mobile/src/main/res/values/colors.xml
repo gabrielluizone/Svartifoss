@@ -1,51 +1,51 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Lyra design system — paleta base (luz e sombra compartilhadas) -->
-    <color name="lyra_sage">#87A89F</color>
-    <color name="lyra_sage_dark">#6B9088</color>
+    <!-- Svartifoss design system — paleta base (luz e sombra compartilhadas) -->
+    <color name="svtfs_sage">#87A89F</color>
+    <color name="svtfs_sage_dark">#6B9088</color>
     <!-- Dark enough for small category labels and navigation text on white; dark mode overrides
          this with the lighter sage below, where the background is near-black. -->
-    <color name="lyra_accent">#55776F</color>
-    <color name="lyra_accent_highlight">#204A9488</color>
+    <color name="svtfs_accent">#55776F</color>
+    <color name="svtfs_accent_highlight">#204A9488</color>
     <!-- Press/ripple highlight: deliberately NEUTRAL (not accent-derived). The accent is user
          customizable at runtime, but theme attributes like colorControlHighlight resolve once at
          inflation - an accent-tinted ripple here permanently kept the DEFAULT sage green on
          every pressed row/button no matter what accent the user later picked. Gray never
          clashes. Overridden for dark mode in values-night. -->
-    <color name="lyra_ripple">#1F000000</color>
+    <color name="svtfs_ripple">#1F000000</color>
 
     <!-- Modo claro -->
-    <color name="lyra_white">#FFFFFF</color>
-    <color name="lyra_mist">#F2F2F2</color>
-    <color name="lyra_stone">#E2E2E2</color>
+    <color name="svtfs_white">#FFFFFF</color>
+    <color name="svtfs_mist">#F2F2F2</color>
+    <color name="svtfs_stone">#E2E2E2</color>
     <!-- 5.33:1 on white and 4.76:1 on the light surface (#F2F2F2). -->
-    <color name="lyra_pewter">#6B6B6B</color>
-    <color name="lyra_ink">#1A1A1A</color>
+    <color name="svtfs_pewter">#6B6B6B</color>
+    <color name="svtfs_ink">#1A1A1A</color>
 
     <!-- Modo escuro (OLED) -->
-    <color name="lyra_void">#0A0A0A</color>
-    <color name="lyra_shadow">#141414</color>
-    <color name="lyra_carbon">#1E1E1E</color>
+    <color name="svtfs_void">#0A0A0A</color>
+    <color name="svtfs_shadow">#141414</color>
+    <color name="svtfs_carbon">#1E1E1E</color>
     <!-- 5.01:1 on OLED black and 4.66:1 on the dark surface (#141414). -->
-    <color name="lyra_ash">#808080</color>
-    <color name="lyra_snow">#F0F0F0</color>
+    <color name="svtfs_ash">#808080</color>
+    <color name="svtfs_snow">#F0F0F0</color>
 
     <!-- Cores adaptáveis — sobrescritas em values-night -->
-    <color name="lyra_background">@color/lyra_white</color>
-    <color name="lyra_surface">@color/lyra_mist</color>
-    <color name="lyra_on_surface">@color/lyra_ink</color>
-    <color name="lyra_text_secondary">@color/lyra_pewter</color>
-    <color name="lyra_divider">@color/lyra_stone</color>
-    <color name="lyra_switch_thumb_off">#F1F1F1</color>
-    <color name="lyra_switch_thumb_disabled">#BDBDBD</color>
-    <color name="lyra_switch_track_off">#42000000</color>
-    <color name="lyra_nav_inactive">@color/lyra_pewter</color>
-    <color name="lyra_pref_summary">#767676</color>
+    <color name="svtfs_background">@color/svtfs_white</color>
+    <color name="svtfs_surface">@color/svtfs_mist</color>
+    <color name="svtfs_on_surface">@color/svtfs_ink</color>
+    <color name="svtfs_text_secondary">@color/svtfs_pewter</color>
+    <color name="svtfs_divider">@color/svtfs_stone</color>
+    <color name="svtfs_switch_thumb_off">#F1F1F1</color>
+    <color name="svtfs_switch_thumb_disabled">#BDBDBD</color>
+    <color name="svtfs_switch_track_off">#42000000</color>
+    <color name="svtfs_nav_inactive">@color/svtfs_pewter</color>
+    <color name="svtfs_pref_summary">#767676</color>
 
     <!-- Pending-update badge (toolbar help icon, see MainActivity.refreshHelpIcon). Kept fixed
          (not accent-derived) so it always reads as a status color regardless of the user's
-         chosen accent - same reasoning as lyra_ripple. -->
-    <color name="lyra_update_badge">#4CAF6B</color>
+         chosen accent - same reasoning as svtfs_ripple. -->
+    <color name="svtfs_update_badge">#4CAF6B</color>
 
     <color name="black">#000000</color>
     <color name="white">#FFFFFF</color>
@@ -59,5 +59,5 @@
     <!-- The card of view/Notice. Set apart from the page also in True Black. -->
     <color name="notice_surface">#FFFFFF</color>
     <!-- The edge of what lies flat on the page: a notice, a button that is not the main one. -->
-    <color name="lyra_outline">#DADADA</color>
+    <color name="svtfs_outline">#DADADA</color>
 </resources>

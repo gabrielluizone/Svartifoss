@@ -265,7 +265,7 @@ private fun LinearLayout.addHomeElement(
         setColor(Color.WHITE)
     }
     block.background = RippleDrawable(
-            ColorStateList.valueOf(ContextCompat.getColor(context, R.color.lyra_ripple)), fill, mask)
+            ColorStateList.valueOf(ContextCompat.getColor(context, R.color.svtfs_ripple)), fill, mask)
     block.findViewById<ImageView>(R.id.watch_element_icon).apply {
         val icon = control.iconRes?.let { ContextCompat.getDrawable(context, it) } ?: pref.icon
         setImageDrawable(icon?.constantState?.newDrawable(resources)?.mutate() ?: icon)

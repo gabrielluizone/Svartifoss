@@ -10,6 +10,6 @@
     android:paddingTop="14dp"
     android:paddingEnd="4dp"
     android:paddingBottom="6dp"
-    android:textColor="@color/lyra_on_surface"
+    android:textColor="@color/svtfs_on_surface"
     android:textSize="15sp"
     android:textStyle="bold" />

@@ -3,6 +3,6 @@
      ignored before Android 12). -->
 <shape xmlns:android="http://schemas.android.com/apk/res/android"
     android:shape="rectangle">
-    <solid android:color="@color/lyra_divider" />
+    <solid android:color="@color/svtfs_divider" />
     <corners android:radius="10dp" />
 </shape>

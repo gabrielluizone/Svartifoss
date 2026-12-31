@@ -51,13 +51,13 @@
             android:fontFamily="@font/google_sans"
             android:includeFontPadding="false"
             android:lineSpacingExtra="3dp"
-            android:textColor="@color/lyra_text_secondary"
+            android:textColor="@color/svtfs_text_secondary"
             android:textSize="14sp"
             tools:text="Lets Svartifoss see which app is playing." />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/step_action"
-            style="@style/LyraFilledButton"
+            style="@style/SvtfsFilledButton"
             android:layout_width="wrap_content"
             android:layout_height="48dp"
             android:layout_marginTop="8dp"

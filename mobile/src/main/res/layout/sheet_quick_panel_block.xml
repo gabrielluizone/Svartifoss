@@ -20,7 +20,7 @@
             android:layout_height="4dp"
             android:layout_gravity="center_horizontal"
             android:layout_marginBottom="16dp"
-            android:background="@color/lyra_divider" />
+            android:background="@color/svtfs_divider" />
 
         <TextView
             android:id="@+id/sheet_title"
@@ -29,7 +29,7 @@
             android:fontFamily="@font/google_sans"
             android:includeFontPadding="false"
             android:lineHeight="25sp"
-            android:textColor="@color/lyra_on_surface"
+            android:textColor="@color/svtfs_on_surface"
             android:textSize="20sp"
             android:textStyle="bold" />
 
@@ -41,7 +41,7 @@
             android:fontFamily="@font/google_sans"
             android:includeFontPadding="false"
             android:lineHeight="18sp"
-            android:textColor="@color/lyra_text_secondary"
+            android:textColor="@color/svtfs_text_secondary"
             android:textSize="12sp" />
 
         <LinearLayout
@@ -60,7 +60,7 @@
             android:letterSpacing="0"
             android:text="@string/quick_sheet_remove"
             android:textAllCaps="false"
-            android:textColor="@color/lyra_text_secondary"
+            android:textColor="@color/svtfs_text_secondary"
             android:textSize="14sp" />
 
     </LinearLayout>

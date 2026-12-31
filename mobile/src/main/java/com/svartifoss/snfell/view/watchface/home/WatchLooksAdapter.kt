@@ -163,7 +163,7 @@ internal class WatchLooksAdapter(
                 }
             }
             label.setTextColor(if (tile.applied) accent else
-                ContextCompat.getColor(context, R.color.lyra_on_surface))
+                ContextCompat.getColor(context, R.color.svtfs_on_surface))
             icon.imageTintList = ColorStateList.valueOf(accent)
         }
 

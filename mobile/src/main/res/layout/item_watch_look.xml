@@ -78,7 +78,7 @@
         android:includeFontPadding="false"
         android:lineSpacingExtra="1dp"
         android:maxLines="1"
-        android:textColor="@color/lyra_on_surface"
+        android:textColor="@color/svtfs_on_surface"
         android:textSize="12sp"
         tools:text="Expressive" />
 

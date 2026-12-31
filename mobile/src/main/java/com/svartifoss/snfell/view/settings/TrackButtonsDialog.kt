@@ -10,7 +10,7 @@ import com.svartifoss.snfell.R
 import com.svartifoss.snfell.config.InstalledPlayers
 import com.svartifoss.snfell.music.TrackButtonChoices
 import com.svartifoss.snfell.music.TrackButtonMode
-import com.svartifoss.snfell.view.applyLyraDialogStyling
+import com.svartifoss.snfell.view.applySvtfsDialogStyling
 
 /** Lets the user correct, app by app, what previous and next do on the watch. */
 internal object TrackButtonsDialog {
@@ -42,7 +42,7 @@ internal object TrackButtonsDialog {
                 }
                 .setNegativeButton(android.R.string.cancel, null)
                 .show()
-                .applyLyraDialogStyling()
+                .applySvtfsDialogStyling()
     }
 
     private fun stored(context: Context): Set<String> =

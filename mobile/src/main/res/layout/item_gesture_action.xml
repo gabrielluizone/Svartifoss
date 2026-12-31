@@ -30,7 +30,7 @@
 
         <TextView
             android:id="@+id/action_title"
-            style="@style/LyraRowText"
+            style="@style/SvtfsRowText"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:textSize="16sp"
@@ -38,10 +38,10 @@
 
         <TextView
             android:id="@+id/gesture_name"
-            style="@style/LyraRowSummary"
+            style="@style/SvtfsRowSummary"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:textColor="@color/lyra_pref_summary"
+            android:textColor="@color/svtfs_pref_summary"
             android:textSize="13sp"
             tools:text="@string/gesture_single_press" />
 

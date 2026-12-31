@@ -41,7 +41,7 @@
         android:maxLines="2"
         android:ellipsize="end"
         android:fontFamily="@font/google_sans"
-        android:textColor="@color/lyra_on_surface" />
+        android:textColor="@color/svtfs_on_surface" />
 
     <ImageView
         android:id="@+id/choice_check"

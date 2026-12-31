@@ -43,7 +43,7 @@
                 android:scaleX="-1"
                 android:src="@drawable/ic_chevron_right"
                 android:visibility="gone"
-                app:tint="@color/lyra_text_secondary"
+                app:tint="@color/svtfs_text_secondary"
                 tools:visibility="visible" />
 
             <com.svartifoss.snfell.view.watchface.WatchPreviewView
@@ -64,7 +64,7 @@
                 android:scaleType="fitCenter"
                 android:src="@drawable/ic_chevron_right"
                 android:visibility="gone"
-                app:tint="@color/lyra_text_secondary"
+                app:tint="@color/svtfs_text_secondary"
                 tools:visibility="visible" />
 
         </FrameLayout>
@@ -83,7 +83,7 @@
             android:paddingEnd="12dp"
             android:includeFontPadding="false"
             android:maxLines="1"
-            android:textColor="@color/lyra_on_surface"
+            android:textColor="@color/svtfs_on_surface"
             android:textSize="14sp"
             tools:text="Studio · Volume" />
 
@@ -99,7 +99,7 @@
             android:gravity="center_horizontal"
             android:includeFontPadding="false"
             android:maxLines="1"
-            android:textColor="@color/lyra_text_secondary"
+            android:textColor="@color/svtfs_text_secondary"
             android:textSize="12sp"
             android:visibility="gone"
             tools:text="No watch connected" />
@@ -123,7 +123,7 @@
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="48dp"
-            android:background="?attr/lyraPageBackground"
+            android:background="?attr/svtfsPageBackground"
             android:gravity="center_vertical"
             android:orientation="horizontal">
 
@@ -136,7 +136,7 @@
                 android:background="?selectableItemBackgroundBorderless"
                 android:contentDescription="@string/back"
                 android:src="@drawable/ic_arrow_back"
-                android:tint="@color/lyra_on_surface"
+                android:tint="@color/svtfs_on_surface"
                 tools:ignore="UseAppTint" />
 
             <com.google.android.material.tabs.TabLayout
@@ -144,23 +144,23 @@
                 android:layout_width="0dp"
                 android:layout_height="48dp"
                 android:layout_weight="1"
-                android:background="?attr/lyraPageBackground"
+                android:background="?attr/svtfsPageBackground"
                 app:tabGravity="start"
-                app:tabIndicatorColor="@color/lyra_accent"
+                app:tabIndicatorColor="@color/svtfs_accent"
                 app:tabIndicatorFullWidth="false"
                 app:tabMode="scrollable"
-                app:tabRippleColor="@color/lyra_ripple"
-                app:tabSelectedTextColor="@color/lyra_accent"
-                app:tabSelectedTextAppearance="@style/LyraTabText"
-                app:tabTextAppearance="@style/LyraTabText"
-                app:tabTextColor="@color/lyra_text_secondary" />
+                app:tabRippleColor="@color/svtfs_ripple"
+                app:tabSelectedTextColor="@color/svtfs_accent"
+                app:tabSelectedTextAppearance="@style/SvtfsTabText"
+                app:tabTextAppearance="@style/SvtfsTabText"
+                app:tabTextColor="@color/svtfs_text_secondary" />
 
         </LinearLayout>
 
         <View
             android:layout_width="match_parent"
             android:layout_height="1dp"
-            android:background="@color/lyra_divider" />
+            android:background="@color/svtfs_divider" />
 
         <androidx.viewpager2.widget.ViewPager2
             android:id="@+id/watch_pager"

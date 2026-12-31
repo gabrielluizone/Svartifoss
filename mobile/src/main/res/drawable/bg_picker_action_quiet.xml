@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- A picker action with no fill of its own, with the same pressed shape as "Use this". -->
 <ripple xmlns:android="http://schemas.android.com/apk/res/android"
-    android:color="@color/lyra_ripple">
+    android:color="@color/svtfs_ripple">
     <item android:id="@android:id/mask">
         <shape android:shape="rectangle">
             <corners android:radius="10dp" />

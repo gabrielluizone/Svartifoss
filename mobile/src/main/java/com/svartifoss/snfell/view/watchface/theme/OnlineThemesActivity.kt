@@ -46,13 +46,13 @@ import com.svartifoss.snfell.common.ArchivedFaces
 import com.svartifoss.snfell.common.R as commonR
 import com.svartifoss.snfell.common.ThemeAppearance
 import com.svartifoss.snfell.update.AppVersionComparison
-import com.svartifoss.snfell.view.LyraAccent
+import com.svartifoss.snfell.view.SvtfsAccent
 import com.svartifoss.snfell.view.MusicLoadingBarsView
-import com.svartifoss.snfell.view.applyLyraDialogStyling
+import com.svartifoss.snfell.view.applySvtfsDialogStyling
 import com.google.android.material.imageview.ShapeableImageView
 import com.svartifoss.snfell.common.CommunityThemeScreenshots
 import com.svartifoss.snfell.common.SampledBitmaps
-import com.svartifoss.snfell.view.LyraActivity
+import com.svartifoss.snfell.view.SvtfsActivity
 import com.svartifoss.snfell.view.SystemBars
 import com.svartifoss.snfell.view.watchface.WatchPreviewView
 import kotlinx.coroutines.CancellationException
@@ -112,7 +112,7 @@ private enum class OnlineThemeCompatibility {
  * it opens; searching, filtering and ordering subsequently happen on-device. A card always opens
  * a detail screen first, where adding/applying is a second explicit action.
  */
-class OnlineThemesActivity : LyraActivity() {
+class OnlineThemesActivity : SvtfsActivity() {
 
     private lateinit var themeRepository: WatchThemeRepository
     private lateinit var catalogRepository: OnlineThemesRepository
@@ -199,7 +199,7 @@ class OnlineThemesActivity : LyraActivity() {
     /** MainActivity can keep extracting album accents underneath this standalone Activity. */
     private val accentPreferenceListener =
             SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
-                if (LyraAccent.affectsResolvedColor(key) && ::adapter.isInitialized) {
+                if (SvtfsAccent.affectsResolvedColor(key) && ::adapter.isInitialized) {
                     runOnUiThread { applyRuntimeAccent() }
                 }
             }
@@ -563,7 +563,7 @@ class OnlineThemesActivity : LyraActivity() {
                 .setNegativeButton(android.R.string.cancel, null)
                 .create()
         dialog.setOnShowListener {
-            dialog.applyLyraDialogStyling(accent = LyraAccent.resolve(this))
+            dialog.applySvtfsDialogStyling(accent = SvtfsAccent.resolve(this))
         }
         dialog.show()
     }
@@ -632,7 +632,7 @@ class OnlineThemesActivity : LyraActivity() {
                 .setNegativeButton(android.R.string.cancel, null)
                 .create()
         dialog.setOnShowListener {
-            dialog.applyLyraDialogStyling(accent = LyraAccent.resolve(this))
+            dialog.applySvtfsDialogStyling(accent = SvtfsAccent.resolve(this))
             dialog.getButton(AlertDialog.BUTTON_POSITIVE)?.isEnabled = false
         }
         dialog.show()
@@ -645,7 +645,7 @@ class OnlineThemesActivity : LyraActivity() {
                 .setPositiveButton(android.R.string.ok, null)
                 .create()
         dialog.setOnShowListener {
-            dialog.applyLyraDialogStyling(accent = LyraAccent.resolve(this))
+            dialog.applySvtfsDialogStyling(accent = SvtfsAccent.resolve(this))
         }
         dialog.show()
     }
@@ -685,15 +685,15 @@ class OnlineThemesActivity : LyraActivity() {
     }
 
     private fun styleFilterChip(chip: Chip, selected: Boolean) {
-        val accent = LyraAccent.resolve(this)
-        val surface = getColor(R.color.lyra_surface)
+        val accent = SvtfsAccent.resolve(this)
+        val surface = getColor(R.color.svtfs_surface)
         val selectedContainer = ColorUtils.blendARGB(surface, accent, 0.16f)
-        val selectedContent = LyraAccent.contrastSafe(
+        val selectedContent = SvtfsAccent.contrastSafe(
                 accent,
                 selectedContainer,
                 minimumContrast = 4.5)
-        val neutralContent = getColor(R.color.lyra_on_surface)
-        val outline = getColor(R.color.lyra_divider)
+        val neutralContent = getColor(R.color.svtfs_on_surface)
+        val outline = getColor(R.color.svtfs_divider)
         val content = if (selected) selectedContent else neutralContent
         chip.chipBackgroundColor = ColorStateList.valueOf(
                 if (selected) selectedContainer else surface)
@@ -709,11 +709,11 @@ class OnlineThemesActivity : LyraActivity() {
         clearFiltersChip.isCheckable = false
         clearFiltersChip.isChecked = false
         clearFiltersChip.chipBackgroundColor = ColorStateList.valueOf(
-                getColor(R.color.lyra_surface))
+                getColor(R.color.svtfs_surface))
         clearFiltersChip.chipStrokeColor = ColorStateList.valueOf(
-                getColor(R.color.lyra_divider))
-        clearFiltersChip.setTextColor(getColor(R.color.lyra_on_surface))
-        clearFiltersChip.rippleColor = ColorStateList.valueOf(getColor(R.color.lyra_ripple))
+                getColor(R.color.svtfs_divider))
+        clearFiltersChip.setTextColor(getColor(R.color.svtfs_on_surface))
+        clearFiltersChip.rippleColor = ColorStateList.valueOf(getColor(R.color.svtfs_ripple))
         clearFiltersChip.alpha = if (clearFiltersChip.isEnabled) 1f else 0.45f
     }
 
@@ -738,35 +738,35 @@ class OnlineThemesActivity : LyraActivity() {
 
     private fun applyRuntimeAccent(refreshCards: Boolean = true) {
         if (!::searchInput.isInitialized) return
-        val accent = LyraAccent.resolve(this)
-        val accentIconOnBackground = LyraAccent.contrastSafe(
+        val accent = SvtfsAccent.resolve(this)
+        val accentIconOnBackground = SvtfsAccent.contrastSafe(
                 accent,
                 PhoneTheme.background(this),
                 minimumContrast = 3.0)
-        val accentTextOnBackground = LyraAccent.contrastSafe(
+        val accentTextOnBackground = SvtfsAccent.contrastSafe(
                 accent,
                 PhoneTheme.background(this),
                 minimumContrast = 4.5)
-        val onAccent = LyraAccent.foregroundFor(accent)
+        val onAccent = SvtfsAccent.foregroundFor(accent)
 
         // Discovery is content, not album art. A neutral cursor and subtle neutral selection keep
         // typed text readable even when the current music-derived accent is almost white.
-        val searchContent = getColor(R.color.lyra_on_surface)
-        LyraAccent.applyToEditText(searchInput, searchContent)
+        val searchContent = getColor(R.color.svtfs_on_surface)
+        SvtfsAccent.applyToEditText(searchInput, searchContent)
         // TextInputLayout installs its own filled-box drawable as this EditText's background, so
-        // the focus-dependent background tint LyraAccent applies for bare EditTexts repaints the
+        // the focus-dependent background tint SvtfsAccent applies for bare EditTexts repaints the
         // entire search box the moment it takes focus — a near-black or near-white slab instead of
         // the quiet surface it shows at rest. The box keeps one neutral colour in every state;
         // only the cursor, handles and selection carry a tint.
         searchInput.backgroundTintList = null
         searchInput.highlightColor = ColorUtils.setAlphaComponent(searchContent, 0x24)
         searchInput.setTextColor(searchContent)
-        searchLayout.boxBackgroundColor = getColor(R.color.lyra_surface)
-        val neutralIcon = getColor(R.color.lyra_text_secondary)
+        searchLayout.boxBackgroundColor = getColor(R.color.svtfs_surface)
+        val neutralIcon = getColor(R.color.svtfs_text_secondary)
         searchInput.setHintTextColor(neutralIcon)
         searchLayout.setStartIconTintList(ColorStateList.valueOf(neutralIcon))
         searchLayout.setEndIconTintList(ColorStateList.valueOf(neutralIcon))
-        refreshButton.imageTintList = ColorStateList.valueOf(getColor(R.color.lyra_on_surface))
+        refreshButton.imageTintList = ColorStateList.valueOf(getColor(R.color.svtfs_on_surface))
         stateIcon.imageTintList = ColorStateList.valueOf(accentIconOnBackground)
         stateProgress.setBarsColor(accentIconOnBackground)
 
@@ -865,10 +865,10 @@ class OnlineThemesActivity : LyraActivity() {
         clearFiltersChip.isEnabled = !likedThemesLoading
     }
 
-    private fun accentTextOnSurface(accent: Int = LyraAccent.resolve(this)): Int =
-            LyraAccent.contrastSafe(
+    private fun accentTextOnSurface(accent: Int = SvtfsAccent.resolve(this)): Int =
+            SvtfsAccent.contrastSafe(
                     accent,
-                    getColor(R.color.lyra_surface),
+                    getColor(R.color.svtfs_surface),
                     minimumContrast = 4.5)
 
     private fun displayNameForCatalogFace(face: String): String =
@@ -1504,13 +1504,13 @@ class OnlineThemesActivity : LyraActivity() {
             }
 
             fun bind(summary: OnlineThemeSummary) {
-                val accent = LyraAccent.resolve(this@OnlineThemesActivity)
-                val surface = getColor(R.color.lyra_surface)
-                val secondary = getColor(R.color.lyra_text_secondary)
+                val accent = SvtfsAccent.resolve(this@OnlineThemesActivity)
+                val surface = getColor(R.color.svtfs_surface)
+                val secondary = getColor(R.color.svtfs_text_secondary)
                 val accentOnSurface = accentTextOnSurface(accent)
                 val accentContainer = ColorUtils.blendARGB(surface, accent, 0.16f)
                 val previewContainer = ColorUtils.blendARGB(surface, accent, 0.08f)
-                val accentOnContainer = LyraAccent.contrastSafe(
+                val accentOnContainer = SvtfsAccent.contrastSafe(
                         accent,
                         accentContainer,
                         minimumContrast = 4.5)
@@ -1619,7 +1619,7 @@ class OnlineThemesActivity : LyraActivity() {
                     else -> R.drawable.ic_watch
                 })
                 previewPlaceholder.imageTintList = ColorStateList.valueOf(
-                        LyraAccent.contrastSafe(
+                        SvtfsAccent.contrastSafe(
                                 accent,
                                 previewContainer,
                                 minimumContrast = 3.0))
@@ -1627,7 +1627,7 @@ class OnlineThemesActivity : LyraActivity() {
                 previewPlaceholder.alpha = if (isOpening) 0.3f else 0.82f
                 preview.alpha = if (isOpening) 0.45f else 1f
                 previewLoading.visibility = if (loading || isOpening) View.VISIBLE else View.GONE
-                previewLoading.setBarsColor(LyraAccent.contrastSafe(
+                previewLoading.setBarsColor(SvtfsAccent.contrastSafe(
                         accent,
                         previewContainer,
                         minimumContrast = 3.0))
@@ -1708,7 +1708,7 @@ class OnlineThemesActivity : LyraActivity() {
                         append(statusDescription)
                     }
                 }
-                card.strokeColor = getColor(R.color.lyra_divider)
+                card.strokeColor = getColor(R.color.svtfs_divider)
                 card.isEnabled = canOpenDetails && !isOpening
                 card.isClickable = canOpenDetails && !isOpening
                 card.isFocusable = canOpenDetails && !isOpening

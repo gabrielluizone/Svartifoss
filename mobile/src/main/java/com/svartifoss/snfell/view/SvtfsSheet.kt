@@ -10,7 +10,7 @@ import com.svartifoss.snfell.R
 
 /** How every bottom sheet of the phone app opens: whole, round at the top, and down to the end of
  *  the screen behind the navigation bar. */
-internal object LyraSheet {
+internal object SvtfsSheet {
 
     /**
      * Shows [dialog]. The library keeps what is in the sheet above the navigation bar with a padding

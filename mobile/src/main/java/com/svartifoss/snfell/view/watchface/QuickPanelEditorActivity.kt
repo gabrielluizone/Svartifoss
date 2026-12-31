@@ -59,11 +59,11 @@ import com.svartifoss.snfell.common.buttonconfig.GESTURE_SINGLE_TAP
 import com.svartifoss.snfell.config.ActionConfig
 import com.svartifoss.snfell.config.CustomIconStorage
 import com.svartifoss.snfell.di.GlobalConfig
-import com.svartifoss.snfell.view.LyraAccent
-import com.svartifoss.snfell.view.LyraActivity
-import com.svartifoss.snfell.view.LyraSheet
+import com.svartifoss.snfell.view.SvtfsAccent
+import com.svartifoss.snfell.view.SvtfsActivity
+import com.svartifoss.snfell.view.SvtfsSheet
 import com.svartifoss.snfell.view.Notice
-import com.svartifoss.snfell.view.applyLyraDialogStyling
+import com.svartifoss.snfell.view.applySvtfsDialogStyling
 import com.svartifoss.snfell.view.buttonconfig.ActionPickerActivity
 import com.svartifoss.snfell.view.buttonconfig.ActionPickerSurface
 import dagger.android.AndroidInjection
@@ -88,7 +88,7 @@ import kotlin.math.roundToInt
  * shows the original arrangement, and the first edit starts from exactly that, so adopting blocks
  * is not itself a visible change.
  */
-class QuickPanelEditorActivity : LyraActivity(),
+class QuickPanelEditorActivity : SvtfsActivity(),
         RecyclerViewDragDropManager.OnItemDragEventListener {
 
     @Inject
@@ -133,7 +133,7 @@ class QuickPanelEditorActivity : LyraActivity(),
 
         prefs = PreferenceManager.getDefaultSharedPreferences(this)
         vibrator = getSystemService(Context.VIBRATOR_SERVICE) as Vibrator
-        accent = LyraAccent.resolve(this)
+        accent = SvtfsAccent.resolve(this)
         blocks = QuickPanelStack.editable(
                 Preferences.getString(prefs, MiscPreferences.WEAR_QUICK_PANEL_BLOCKS)).toMutableList()
 
@@ -249,11 +249,11 @@ class QuickPanelEditorActivity : LyraActivity(),
         override fun onBindViewHolder(holder: BlockHolder, position: Int) {
             val block = blocks[position]
             holder.icon.setImageResource(iconOf(block.type))
-            holder.icon.setColorFilter(ContextCompat.getColor(this@QuickPanelEditorActivity, R.color.lyra_on_surface))
+            holder.icon.setColorFilter(ContextCompat.getColor(this@QuickPanelEditorActivity, R.color.svtfs_on_surface))
             holder.title.setText(titleOf(block.type))
             holder.summary.text = summaryOf(block)
             holder.fold.visibility = if (position == foldIndex()) View.VISIBLE else View.GONE
-            holder.fold.setTextColor(LyraAccent.contrastSafe(
+            holder.fold.setTextColor(SvtfsAccent.contrastSafe(
                     this@QuickPanelEditorActivity, accent))
         }
 
@@ -445,7 +445,7 @@ class QuickPanelEditorActivity : LyraActivity(),
             }
         }
         openSheet = sheet
-        LyraSheet.show(sheet)
+        SvtfsSheet.show(sheet)
     }
 
     private fun currentBlock(type: QuickPanelBlockType): QuickPanelBlock? =
@@ -602,7 +602,7 @@ class QuickPanelEditorActivity : LyraActivity(),
                 ContextCompat.getDrawable(this, defaultIcons[index])
             }
             if (assigned?.iconTintable != false) {
-                iconView.setColorFilter(ContextCompat.getColor(this, R.color.lyra_on_surface))
+                iconView.setColorFilter(ContextCompat.getColor(this, R.color.svtfs_on_surface))
             } else {
                 iconView.clearColorFilter()
             }
@@ -668,7 +668,7 @@ class QuickPanelEditorActivity : LyraActivity(),
             val row = layoutInflater.inflate(R.layout.item_quick_panel_block, content, false)
             row.findViewById<ImageView>(R.id.block_icon).apply {
                 setImageResource(iconOf(type))
-                setColorFilter(ContextCompat.getColor(this@QuickPanelEditorActivity, R.color.lyra_on_surface))
+                setColorFilter(ContextCompat.getColor(this@QuickPanelEditorActivity, R.color.svtfs_on_surface))
             }
             row.findViewById<TextView>(R.id.block_title).setText(titleOf(type))
             row.findViewById<TextView>(R.id.block_summary).setText(descriptionOf(type))
@@ -682,7 +682,7 @@ class QuickPanelEditorActivity : LyraActivity(),
             }
             content.addView(row)
         }
-        LyraSheet.show(sheet)
+        SvtfsSheet.show(sheet)
     }
 
     private fun removeBlock(type: QuickPanelBlockType) {
@@ -724,7 +724,7 @@ class QuickPanelEditorActivity : LyraActivity(),
                 }
                 .setNegativeButton(android.R.string.cancel, null)
                 .show()
-                .applyLyraDialogStyling(accent = accent)
+                .applySvtfsDialogStyling(accent = accent)
     }
 
     // --- Sheet building blocks --------------------------------------------------------------
@@ -737,7 +737,7 @@ class QuickPanelEditorActivity : LyraActivity(),
             typeface = ResourcesCompat.getFont(this@QuickPanelEditorActivity, R.font.google_sans)
             textSize = 12f
             includeFontPadding = false
-            setTextColor(LyraAccent.contrastSafe(this@QuickPanelEditorActivity, accent))
+            setTextColor(SvtfsAccent.contrastSafe(this@QuickPanelEditorActivity, accent))
             setPadding(0, dp(18f), 0, dp(8f))
         })
     }
@@ -786,12 +786,12 @@ class QuickPanelEditorActivity : LyraActivity(),
             typeface = ResourcesCompat.getFont(this@QuickPanelEditorActivity, R.font.google_sans)
             textSize = 14f
             includeFontPadding = false
-            setTextColor(ContextCompat.getColor(this@QuickPanelEditorActivity, R.color.lyra_on_surface))
+            setTextColor(ContextCompat.getColor(this@QuickPanelEditorActivity, R.color.svtfs_on_surface))
             minHeight = dp(48f)
             gravity = Gravity.CENTER_VERTICAL
             setPadding(0, dp(8f), 0, 0)
             isChecked = checked
-            LyraAccent.applyToSwitch(this, LyraAccent.contrastSafe(context, accent))
+            SvtfsAccent.applyToSwitch(this, SvtfsAccent.contrastSafe(context, accent))
             setOnCheckedChangeListener { _, isChecked -> onChange(isChecked) }
         })
     }
@@ -803,7 +803,7 @@ class QuickPanelEditorActivity : LyraActivity(),
             textSize = 12f
             includeFontPadding = false
             setLineSpacing(0f, 1.15f)
-            setTextColor(ContextCompat.getColor(this@QuickPanelEditorActivity, R.color.lyra_text_secondary))
+            setTextColor(ContextCompat.getColor(this@QuickPanelEditorActivity, R.color.svtfs_text_secondary))
             setPadding(0, dp(14f), 0, 0)
         })
     }
@@ -811,15 +811,15 @@ class QuickPanelEditorActivity : LyraActivity(),
     /** Neutral until selected, like the community gallery's filters and the action picker's strip. */
     private fun newChip(text: String, selected: Boolean): Chip {
         val chip = layoutInflater.inflate(R.layout.item_picker_chip, null, false) as Chip
-        val surface = getColor(R.color.lyra_surface)
+        val surface = getColor(R.color.svtfs_surface)
         val selectedContainer = ColorUtils.blendARGB(surface, accent, 0.16f)
-        val selectedContent = LyraAccent.contrastSafe(accent, selectedContainer, minimumContrast = 4.5)
+        val selectedContent = SvtfsAccent.contrastSafe(accent, selectedContainer, minimumContrast = 4.5)
         chip.text = text
         chip.isCheckable = false
         chip.chipBackgroundColor = ColorStateList.valueOf(if (selected) selectedContainer else surface)
         chip.chipStrokeColor = ColorStateList.valueOf(
-                if (selected) selectedContent else getColor(R.color.lyra_divider))
-        chip.setTextColor(if (selected) selectedContent else getColor(R.color.lyra_on_surface))
+                if (selected) selectedContent else getColor(R.color.svtfs_divider))
+        chip.setTextColor(if (selected) selectedContent else getColor(R.color.svtfs_on_surface))
         return chip
     }
 

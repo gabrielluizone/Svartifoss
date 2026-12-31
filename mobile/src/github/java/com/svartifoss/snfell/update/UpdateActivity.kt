@@ -18,8 +18,8 @@ import com.svartifoss.snfell.BuildConfig
 import com.svartifoss.snfell.R
 import com.svartifoss.snfell.config.reportedWatchVersion
 import com.svartifoss.snfell.util.SimpleMarkdown
-import com.svartifoss.snfell.view.LyraAccent
-import com.svartifoss.snfell.view.LyraActivity
+import com.svartifoss.snfell.view.SvtfsAccent
+import com.svartifoss.snfell.view.SvtfsActivity
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.TimeoutCancellationException
 import kotlinx.coroutines.currentCoroutineContext
@@ -42,7 +42,7 @@ import java.util.concurrent.TimeUnit
  * (older watch build / nothing paired yet) keeps the button available as long as the release
  * itself is new to the phone.
  */
-class UpdateActivity : LyraActivity() {
+class UpdateActivity : SvtfsActivity() {
 
     private lateinit var stateHeadline: TextView
     private lateinit var stateSub: TextView
@@ -81,7 +81,7 @@ class UpdateActivity : LyraActivity() {
         updateWatchButton = findViewById(R.id.button_update_watch)
         updatePhoneButton = findViewById(R.id.button_update_phone)
 
-        val accent = LyraAccent.resolve(this)
+        val accent = SvtfsAccent.resolve(this)
 
         // Hero badge: a soft wash of the (runtime) accent behind an accent-tinted glyph.
         statusBadge.backgroundTintList =
@@ -94,7 +94,7 @@ class UpdateActivity : LyraActivity() {
 
         // The two "Update ..." buttons are primary actions - filled with the accent, grey when
         // disabled (shared state list so a runtime accent applies to both).
-        val disabledFill = ContextCompat.getColor(this, R.color.lyra_divider)
+        val disabledFill = ContextCompat.getColor(this, R.color.svtfs_divider)
         val filledTint = ColorStateList(
                 arrayOf(
                         intArrayOf(android.R.attr.state_enabled),

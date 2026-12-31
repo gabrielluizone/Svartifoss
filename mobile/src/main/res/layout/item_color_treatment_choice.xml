@@ -38,7 +38,7 @@
             android:fontFamily="@font/google_sans"
             android:includeFontPadding="false"
             android:maxLines="1"
-            android:textColor="@color/lyra_on_surface"
+            android:textColor="@color/svtfs_on_surface"
             android:textSize="16sp"
             tools:text="Material You" />
 
@@ -50,7 +50,7 @@
             android:fontFamily="@font/google_sans"
             android:includeFontPadding="false"
             android:lineSpacingMultiplier="1.1"
-            android:textColor="@color/lyra_text_secondary"
+            android:textColor="@color/svtfs_text_secondary"
             android:textSize="13sp"
             tools:text="The colors of Android's media player" />
 

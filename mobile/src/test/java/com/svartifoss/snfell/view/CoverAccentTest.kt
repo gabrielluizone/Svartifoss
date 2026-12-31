@@ -37,8 +37,8 @@ class CoverAccentTest {
 
     @Test
     fun `both can be read on the page`() = forEachCase { cover, page, where ->
-        val calm = LyraContrast.contrastRatio(CoverAccent.of(cover, true, page), page)
-        val own = LyraContrast.contrastRatio(CoverAccent.of(cover, false, page), page)
+        val calm = SvtfsContrast.contrastRatio(CoverAccent.of(cover, true, page), page)
+        val own = SvtfsContrast.contrastRatio(CoverAccent.of(cover, false, page), page)
         assertTrue("$where desaturated: $calm", calm >= 4.5)
         assertTrue("$where as it is: $own", own >= 3.0)
     }

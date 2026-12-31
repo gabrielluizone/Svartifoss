@@ -19,7 +19,7 @@
         android:layout_height="24dp"
         android:contentDescription="@null"
         android:src="@drawable/ic_transport_controls"
-        app:tint="@color/lyra_accent" />
+        app:tint="@color/svtfs_accent" />
 
     <com.svartifoss.snfell.view.CenteredLabel
         android:layout_width="0dp"
@@ -28,7 +28,7 @@
         android:layout_weight="1"
         android:fontFamily="@font/google_sans"
         android:text="@string/setting_playback_icons"
-        android:textColor="@color/lyra_on_surface"
+        android:textColor="@color/svtfs_on_surface"
         android:textSize="15sp" />
 
     <ImageView
@@ -36,5 +36,5 @@
         android:layout_height="20dp"
         android:contentDescription="@null"
         android:src="@drawable/ic_chevron_right"
-        app:tint="@color/lyra_text_secondary" />
+        app:tint="@color/svtfs_text_secondary" />
 </LinearLayout>

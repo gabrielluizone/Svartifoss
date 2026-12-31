@@ -33,7 +33,7 @@ import com.svartifoss.snfell.common.ColorModifier
 import com.svartifoss.snfell.common.MiscPreferences
 import com.svartifoss.snfell.common.SurfaceColorTreatment
 import com.svartifoss.snfell.common.SurfacePaletteResolver
-import com.svartifoss.snfell.view.LyraAccent
+import com.svartifoss.snfell.view.SvtfsAccent
 import com.svartifoss.snfell.view.NEUTRAL_WATCH_ACCENT
 import kotlin.math.roundToInt
 
@@ -211,7 +211,7 @@ class ColorTreatmentPreference @JvmOverloads constructor(
             val labels = pref.entries ?: emptyArray()
             val values = pref.entryValues?.map(CharSequence::toString) ?: emptyList()
             val renderer = pref.previewRenderer
-            val accent = LyraAccent.contrastSafe(context, LyraAccent.resolve(context))
+            val accent = SvtfsAccent.contrastSafe(context, SvtfsAccent.resolve(context))
 
             val container = LinearLayout(context).apply { orientation = LinearLayout.VERTICAL }
 
@@ -226,7 +226,7 @@ class ColorTreatmentPreference @JvmOverloads constructor(
                     // The empty watch until the first picture lands, so the dialog does not jump.
                     setImageDrawable(GradientDrawable().apply {
                         shape = GradientDrawable.OVAL
-                        setColor(ContextCompat.getColor(context, R.color.lyra_divider))
+                        setColor(ContextCompat.getColor(context, R.color.svtfs_divider))
                     })
                 }
                 frame.addView(picture)
@@ -344,8 +344,8 @@ class ColorTreatmentPreference @JvmOverloads constructor(
                     val density = context.resources.displayMetrics.density
                     val value = values[position]
                     val selected = value == chosen
-                    val onSurface = ContextCompat.getColor(context, R.color.lyra_on_surface)
-                    val divider = ContextCompat.getColor(context, R.color.lyra_divider)
+                    val onSurface = ContextCompat.getColor(context, R.color.svtfs_on_surface)
+                    val divider = ContextCompat.getColor(context, R.color.svtfs_divider)
 
                     title.text = labels[position]
                     title.setTextColor(if (selected) accent else onSurface)

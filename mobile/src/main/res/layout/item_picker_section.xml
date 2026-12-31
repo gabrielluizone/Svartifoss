@@ -19,7 +19,7 @@
         android:accessibilityHeading="true"
         android:fontFamily="@font/google_sans"
         android:includeFontPadding="false"
-        android:textColor="@color/lyra_accent"
+        android:textColor="@color/svtfs_accent"
         android:textSize="13sp"
         android:textStyle="bold"
         tools:text="Playback controls" />

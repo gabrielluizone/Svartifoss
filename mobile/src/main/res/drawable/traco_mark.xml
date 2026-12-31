@@ -10,8 +10,8 @@
         <path
             android:name="right"
             android:fillAlpha="0"
-            android:fillColor="@color/lyra_accent"
-            android:strokeColor="@color/lyra_accent"
+            android:fillColor="@color/svtfs_accent"
+            android:strokeColor="@color/svtfs_accent"
             android:strokeLineCap="round"
             android:strokeLineJoin="round"
             android:strokeWidth="3.4"
@@ -20,8 +20,8 @@
         <path
             android:name="middle"
             android:fillAlpha="0"
-            android:fillColor="@color/lyra_accent"
-            android:strokeColor="@color/lyra_accent"
+            android:fillColor="@color/svtfs_accent"
+            android:strokeColor="@color/svtfs_accent"
             android:strokeLineCap="round"
             android:strokeLineJoin="round"
             android:strokeWidth="3.4"
@@ -30,8 +30,8 @@
         <path
             android:name="note"
             android:fillAlpha="0"
-            android:fillColor="@color/lyra_accent"
-            android:strokeColor="@color/lyra_accent"
+            android:fillColor="@color/svtfs_accent"
+            android:strokeColor="@color/svtfs_accent"
             android:strokeLineCap="round"
             android:strokeLineJoin="round"
             android:strokeWidth="3.4"

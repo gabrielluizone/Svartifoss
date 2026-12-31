@@ -7,13 +7,13 @@
         <item name="android:gravity">start</item>
         <item name="android:textAlignment">viewStart</item>
         <item name="android:textSize">14sp</item>
-        <item name="android:textColor">@color/lyra_text_secondary</item>
+        <item name="android:textColor">@color/svtfs_text_secondary</item>
         <item name="android:lineSpacingExtra">3dp</item>
     </style>
     <style name="PinchSection" parent="PinchBody">
         <item name="android:textSize">15sp</item>
         <item name="android:textStyle">bold</item>
-        <item name="android:textColor">@color/lyra_on_surface</item>
+        <item name="android:textColor">@color/svtfs_on_surface</item>
     </style>
     <style name="PinchButton" parent="Widget.MaterialComponents.Button.OutlinedButton">
         <item name="android:layout_width">match_parent</item>
@@ -35,7 +35,7 @@
         <item name="android:insetBottom">0dp</item>
         <item name="cornerRadius">12dp</item>
         <item name="backgroundTint">@android:color/transparent</item>
-        <item name="rippleColor">@color/lyra_ripple</item>
+        <item name="rippleColor">@color/svtfs_ripple</item>
     </style>
     <style name="PinchRadio" parent="Widget.MaterialComponents.CompoundButton.RadioButton">
         <item name="android:layout_width">match_parent</item>
@@ -46,20 +46,20 @@
         <item name="android:gravity">center_vertical|start</item>
         <item name="android:textAlignment">gravity</item>
         <item name="android:textSize">15sp</item>
-        <item name="android:textColor">@color/lyra_on_surface</item>
+        <item name="android:textColor">@color/svtfs_on_surface</item>
         <item name="android:paddingStart">4dp</item>
         <item name="android:paddingEnd">12dp</item>
         <item name="android:paddingTop">8dp</item>
         <item name="android:paddingBottom">8dp</item>
     </style>
-    <style name="PinchSwitch" parent="LyraSwitch">
+    <style name="PinchSwitch" parent="SvtfsSwitch">
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">wrap_content</item>
         <item name="android:minHeight">48dp</item>
         <item name="android:fontFamily">@font/google_sans</item>
         <item name="android:textSize">15sp</item>
         <item name="android:textStyle">bold</item>
-        <item name="android:textColor">@color/lyra_on_surface</item>
+        <item name="android:textColor">@color/svtfs_on_surface</item>
         <item name="useMaterialThemeColors">false</item>
     </style>
 </resources>

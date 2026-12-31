@@ -2,14 +2,14 @@ package com.svartifoss.snfell.view.mainactivity
 
 import android.os.Bundle
 import com.svartifoss.snfell.R
-import com.svartifoss.snfell.view.LyraActivity
+import com.svartifoss.snfell.view.SvtfsActivity
 
 /**
  * Hosts the usage guide ([TutorialFragment]). The guide used to be a bottom-nav tab; that slot
  * now belongs to the watch face customization screen, so the guide opens from the toolbar's
  * help button instead.
  */
-class HelpActivity : LyraActivity() {
+class HelpActivity : SvtfsActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)

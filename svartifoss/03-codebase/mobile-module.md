@@ -58,7 +58,7 @@ Major UI packages:
 | `view/settings/` | sectioned preferences, search index, app language, shortcuts, backup UI, custom controls |
 | `view/mainactivity/` | shell, tutorial/help, mini-player queue adapter |
 
-Phone UI is primarily Views, fragments, XML preferences, and custom Canvas drawing. The internal visual design name is **Lyra**; `LyraAccent`, `LyraDialogStyling`, and `LyraPreferenceUi` centralize dynamic accent behavior.
+Phone UI is primarily Views, fragments, XML preferences, and custom Canvas drawing. The internal visual design prefix is **svtfs** (short for Svartifoss); `SvtfsAccent`, `SvtfsDialogStyling`, and `SvtfsPreferenceUi` centralize dynamic accent behavior.
 
 ## Actions
 

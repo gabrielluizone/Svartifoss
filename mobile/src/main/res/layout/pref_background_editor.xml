@@ -17,10 +17,10 @@
     <com.google.android.material.card.MaterialCardView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        app:cardBackgroundColor="@color/lyra_surface"
+        app:cardBackgroundColor="@color/svtfs_surface"
         app:cardCornerRadius="12dp"
         app:cardElevation="0dp"
-        app:strokeColor="@color/lyra_divider"
+        app:strokeColor="@color/svtfs_divider"
         app:strokeWidth="1dp">
 
         <LinearLayout
@@ -40,7 +40,7 @@
                 android:includeFontPadding="false"
                 android:text="@string/background_editor_artwork"
                 android:textAllCaps="true"
-                android:textColor="@color/lyra_accent"
+                android:textColor="@color/svtfs_accent"
                 android:textSize="12sp"
                 android:textStyle="bold" />
 
@@ -49,7 +49,7 @@
                  whatever arrived. -->
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/background_editor_source_button"
-                style="@style/LyraGestureButton"
+                style="@style/SvtfsGestureButton"
                 android:layout_width="match_parent"
                 android:layout_height="48dp"
                 android:layout_marginTop="6dp"
@@ -64,7 +64,7 @@
                  keep in step. -->
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/background_editor_picture_button"
-                style="@style/LyraGestureButton"
+                style="@style/SvtfsGestureButton"
                 android:layout_width="match_parent"
                 android:layout_height="48dp"
                 android:layout_marginTop="6dp"
@@ -75,7 +75,7 @@
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/background_editor_artwork_button"
-                style="@style/LyraGestureButton"
+                style="@style/SvtfsGestureButton"
                 android:layout_width="match_parent"
                 android:layout_height="48dp"
                 android:ellipsize="end"
@@ -85,7 +85,7 @@
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/background_editor_filter_button"
-                style="@style/LyraGestureButton"
+                style="@style/SvtfsGestureButton"
                 android:layout_width="match_parent"
                 android:layout_height="48dp"
                 android:ellipsize="end"
@@ -95,7 +95,7 @@
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/background_editor_blur_button"
-                style="@style/LyraGestureButton"
+                style="@style/SvtfsGestureButton"
                 android:layout_width="match_parent"
                 android:layout_height="48dp"
                 android:ellipsize="end"
@@ -110,7 +110,7 @@
                 android:fontFamily="@font/google_sans"
                 android:gravity="center_vertical"
                 android:includeFontPadding="false"
-                android:textColor="@color/lyra_on_surface"
+                android:textColor="@color/svtfs_on_surface"
                 android:textSize="14sp"
                 tools:text="Crossfade artwork" />
 
@@ -122,10 +122,10 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="10dp"
-        app:cardBackgroundColor="@color/lyra_surface"
+        app:cardBackgroundColor="@color/svtfs_surface"
         app:cardCornerRadius="12dp"
         app:cardElevation="0dp"
-        app:strokeColor="@color/lyra_divider"
+        app:strokeColor="@color/svtfs_divider"
         app:strokeWidth="1dp">
 
         <LinearLayout
@@ -153,7 +153,7 @@
                     android:includeFontPadding="false"
                     android:text="@string/background_editor_layers"
                     android:textAllCaps="true"
-                    android:textColor="@color/lyra_accent"
+                    android:textColor="@color/svtfs_accent"
                     android:textSize="12sp"
                     android:textStyle="bold" />
 
@@ -163,7 +163,7 @@
                     android:layout_height="wrap_content"
                     android:fontFamily="@font/google_sans"
                     android:includeFontPadding="false"
-                    android:textColor="@color/lyra_text_secondary"
+                    android:textColor="@color/svtfs_text_secondary"
                     android:textSize="12sp"
                     tools:text="3/8" />
 
@@ -187,7 +187,7 @@
                 android:fontFamily="@font/google_sans"
                 android:includeFontPadding="false"
                 android:text="@string/background_editor_empty"
-                android:textColor="@color/lyra_text_secondary"
+                android:textColor="@color/svtfs_text_secondary"
                 android:textSize="12sp"
                 android:visibility="gone"
                 tools:visibility="visible" />
@@ -243,7 +243,7 @@
                 android:fontFamily="@font/google_sans"
                 android:includeFontPadding="false"
                 android:text="@string/background_editor_note"
-                android:textColor="@color/lyra_text_secondary"
+                android:textColor="@color/svtfs_text_secondary"
                 android:textSize="12sp" />
 
         </LinearLayout>

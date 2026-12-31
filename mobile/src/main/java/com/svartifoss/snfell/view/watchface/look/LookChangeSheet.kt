@@ -12,8 +12,8 @@ import com.svartifoss.snfell.R
 import com.svartifoss.snfell.common.AdaptiveTextContrast
 import com.svartifoss.snfell.databinding.ItemLookChangeAreaBinding
 import com.svartifoss.snfell.databinding.SheetLookChangeBinding
-import com.svartifoss.snfell.view.LyraAccent
-import com.svartifoss.snfell.view.LyraSheet
+import com.svartifoss.snfell.view.SvtfsAccent
+import com.svartifoss.snfell.view.SvtfsSheet
 import com.svartifoss.snfell.view.watchface.home.WatchLookThumbnailer
 
 /**
@@ -46,8 +46,8 @@ internal object LookChangeSheet {
     ): BottomSheetDialog {
         val dialog = BottomSheetDialog(context)
         val sheet = SheetLookChangeBinding.inflate(LayoutInflater.from(context))
-        val accent = LyraAccent.resolve(context)
-        val textAccent = LyraAccent.contrastSafe(accent, ContextCompat.getColor(context, R.color.lyra_surface))
+        val accent = SvtfsAccent.resolve(context)
+        val textAccent = SvtfsAccent.contrastSafe(accent, ContextCompat.getColor(context, R.color.svtfs_surface))
 
         sheet.lookTitle.setText(texts.title)
         sheet.lookMessage.text = texts.message
@@ -91,7 +91,7 @@ internal object LookChangeSheet {
             onAnswer(answer)
         }
         dialog.setContentView(sheet.root)
-        LyraSheet.show(dialog)
+        SvtfsSheet.show(dialog)
         return dialog
     }
 

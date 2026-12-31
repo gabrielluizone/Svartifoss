@@ -34,7 +34,7 @@
                 android:letterSpacing="0.08"
                 android:text="@string/on_screen_buttons"
                 android:textAllCaps="true"
-                android:textColor="@color/lyra_accent"
+                android:textColor="@color/svtfs_accent"
                 android:textSize="11sp" />
 
             <!-- One set of controls for both tabs. It used to be a row of its own with a switch and
@@ -48,7 +48,7 @@
                 android:padding="14dp"
                 android:scaleType="fitCenter"
                 android:src="@drawable/ic_link"
-                app:tint="@color/lyra_text_secondary" />
+                app:tint="@color/svtfs_text_secondary" />
 
         </LinearLayout>
 
@@ -62,7 +62,7 @@
             android:layout_marginEnd="20dp"
             android:fontFamily="@font/google_sans"
             android:text="@string/tap_a_zone_to_configure"
-            android:textColor="@color/lyra_pref_summary"
+            android:textColor="@color/svtfs_pref_summary"
             android:textSize="13sp"
             android:visibility="gone"
             app:layout_constraintEnd_toEndOf="parent"
@@ -189,7 +189,7 @@
             android:layout_height="1dp"
             android:layout_marginHorizontal="20dp"
             android:layout_marginTop="20dp"
-            android:background="@color/lyra_divider"
+            android:background="@color/svtfs_divider"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/playback_icons" />
@@ -206,7 +206,7 @@
             android:letterSpacing="0.08"
             android:text="@string/physical_buttons"
             android:textAllCaps="true"
-            android:textColor="@color/lyra_accent"
+            android:textColor="@color/svtfs_accent"
             android:textSize="11sp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
@@ -221,7 +221,7 @@
             android:layout_marginEnd="20dp"
             android:fontFamily="@font/google_sans"
             android:text="@string/physical_buttons_disconnected"
-            android:textColor="@color/lyra_pref_summary"
+            android:textColor="@color/svtfs_pref_summary"
             android:textSize="13sp"
             android:visibility="gone"
             app:layout_constraintEnd_toEndOf="parent"
@@ -253,7 +253,7 @@
             android:letterSpacing="0.08"
             android:text="@string/swipe_gestures"
             android:textAllCaps="true"
-            android:textColor="@color/lyra_accent"
+            android:textColor="@color/svtfs_accent"
             android:textSize="11sp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
@@ -268,7 +268,7 @@
             android:layout_marginEnd="20dp"
             android:fontFamily="@font/google_sans"
             android:text="@string/tap_a_swipe_to_configure"
-            android:textColor="@color/lyra_pref_summary"
+            android:textColor="@color/svtfs_pref_summary"
             android:textSize="13sp"
             android:visibility="gone"
             app:layout_constraintEnd_toEndOf="parent"
@@ -303,7 +303,7 @@
             android:letterSpacing="0.08"
             android:text="@string/screen_buttons"
             android:textAllCaps="true"
-            android:textColor="@color/lyra_accent"
+            android:textColor="@color/svtfs_accent"
             android:textSize="11sp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
@@ -318,7 +318,7 @@
             android:layout_marginEnd="20dp"
             android:fontFamily="@font/google_sans"
             android:text="@string/tap_a_screen_button_to_configure"
-            android:textColor="@color/lyra_pref_summary"
+            android:textColor="@color/svtfs_pref_summary"
             android:textSize="13sp"
             android:visibility="gone"
             app:layout_constraintEnd_toEndOf="parent"
@@ -355,7 +355,7 @@
             android:letterSpacing="0.08"
             android:text="@string/hand_gestures"
             android:textAllCaps="true"
-            android:textColor="@color/lyra_accent"
+            android:textColor="@color/svtfs_accent"
             android:textSize="11sp"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/screen_button_container" />
@@ -375,7 +375,7 @@
             android:paddingStart="8dp"
             android:paddingEnd="8dp"
             android:text="@string/beta_badge"
-            android:textColor="@color/lyra_accent"
+            android:textColor="@color/svtfs_accent"
             android:textSize="9sp"
             android:textStyle="bold"
             app:layout_constraintBaseline_toBaselineOf="@+id/hand_gestures_caption"
@@ -397,7 +397,7 @@
             android:layout_marginEnd="20dp"
             android:fontFamily="@font/google_sans"
             android:text="@string/hand_gestures_hint"
-            android:textColor="@color/lyra_pref_summary"
+            android:textColor="@color/svtfs_pref_summary"
             android:textSize="13sp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
@@ -450,7 +450,7 @@
                 android:layout_marginEnd="14dp"
                 android:contentDescription="@null"
                 android:src="@drawable/ic_quick_actions"
-                android:tint="@color/lyra_accent" />
+                android:tint="@color/svtfs_accent" />
 
             <LinearLayout
                 android:layout_width="0dp"
@@ -463,7 +463,7 @@
                     android:layout_height="wrap_content"
                     android:fontFamily="@font/google_sans"
                     android:text="@string/quick_panel_row_title"
-                    android:textColor="@color/lyra_on_surface"
+                    android:textColor="@color/svtfs_on_surface"
                     android:textSize="14sp" />
 
                 <TextView
@@ -472,7 +472,7 @@
                     android:layout_marginTop="2dp"
                     android:fontFamily="@font/google_sans"
                     android:text="@string/quick_panel_link_summary"
-                    android:textColor="@color/lyra_pref_summary"
+                    android:textColor="@color/svtfs_pref_summary"
                     android:textSize="12sp" />
             </LinearLayout>
         </LinearLayout>
@@ -493,7 +493,7 @@
             android:minHeight="48dp"
             android:padding="14dp"
             android:text="@string/controls_restore"
-            android:textColor="@color/lyra_on_surface"
+            android:textColor="@color/svtfs_on_surface"
             android:textSize="14sp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"

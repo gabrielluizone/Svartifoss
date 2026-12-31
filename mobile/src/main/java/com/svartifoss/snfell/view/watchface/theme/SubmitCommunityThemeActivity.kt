@@ -32,11 +32,11 @@ import com.svartifoss.snfell.R
 import com.svartifoss.snfell.view.Notice
 import com.svartifoss.snfell.view.settings.PhoneTheme
 import com.svartifoss.snfell.common.CommunityThemeScreenshots
-import com.svartifoss.snfell.view.LyraAccent
-import com.svartifoss.snfell.view.LyraActivity
+import com.svartifoss.snfell.view.SvtfsAccent
+import com.svartifoss.snfell.view.SvtfsActivity
 import com.svartifoss.snfell.view.MusicLoadingBarsView
 import com.svartifoss.snfell.view.SystemBars
-import com.svartifoss.snfell.view.applyLyraDialogStyling
+import com.svartifoss.snfell.view.applySvtfsDialogStyling
 import com.svartifoss.snfell.view.watchface.WatchPreviewView
 import java.io.ByteArrayOutputStream
 import kotlinx.coroutines.Dispatchers
@@ -49,7 +49,7 @@ import timber.log.Timber
  * repository reloads the saved profile and creates a fresh public UUID when the user submits.
  * Browsing the gallery never reaches this activity and never creates an Auth request.
  */
-class SubmitCommunityThemeActivity : LyraActivity() {
+class SubmitCommunityThemeActivity : SvtfsActivity() {
 
     private lateinit var defaultPrefs: SharedPreferences
     private lateinit var themeRepository: WatchThemeRepository
@@ -96,7 +96,7 @@ class SubmitCommunityThemeActivity : LyraActivity() {
     /** MainActivity can keep extracting a new album accent underneath this standalone Activity. */
     private val accentPreferenceListener =
             SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
-                if (LyraAccent.affectsResolvedColor(key) && ::submitButton.isInitialized) {
+                if (SvtfsAccent.affectsResolvedColor(key) && ::submitButton.isInitialized) {
                     runOnUiThread(::applyRuntimeAccent)
                 }
             }
@@ -187,20 +187,20 @@ class SubmitCommunityThemeActivity : LyraActivity() {
         super.onStop()
     }
 
-    /** Applies the live Lyra accent without sacrificing contrast for very light album colours. */
+    /** Applies the live Svartifoss accent without sacrificing contrast for very light album colours. */
     private fun applyRuntimeAccent() {
         if (!::submitButton.isInitialized) return
-        val accent = LyraAccent.resolve(this)
+        val accent = SvtfsAccent.resolve(this)
         val background = PhoneTheme.background(this)
-        val accentOnBackground = LyraAccent.contrastSafe(
+        val accentOnBackground = SvtfsAccent.contrastSafe(
                 accent,
                 background,
                 minimumContrast = 3.0)
-        val accentTextOnBackground = LyraAccent.contrastSafe(
+        val accentTextOnBackground = SvtfsAccent.contrastSafe(
                 accent,
                 background,
                 minimumContrast = 4.5)
-        val onAccent = LyraAccent.foregroundFor(accent)
+        val onAccent = SvtfsAccent.foregroundFor(accent)
 
         submitButton.backgroundTintList = ColorStateList.valueOf(accent)
         submitButton.setTextColor(onAccent)
@@ -214,26 +214,26 @@ class SubmitCommunityThemeActivity : LyraActivity() {
         ).forEach { (layout, input) ->
             // Cursor/handles and Material's focused outline otherwise retain the static sage that
             // colorControlActivated resolved at inflation time.
-            LyraAccent.applyToEditText(input, accentOnBackground)
+            SvtfsAccent.applyToEditText(input, accentOnBackground)
             layout.boxStrokeColor = accentOnBackground
             layout.defaultHintTextColor = ColorStateList.valueOf(accentTextOnBackground)
             layout.setCounterTextColor(ColorStateList.valueOf(accentTextOnBackground))
         }
-        LyraAccent.applyToSwitch(anonymousAuthorSwitch, accentOnBackground)
+        SvtfsAccent.applyToSwitch(anonymousAuthorSwitch, accentOnBackground)
         anonymousAuthorSwitch.jumpDrawablesToCurrentState()
 
         // The two screenshot actions are stock TextButtons, so their labels came from the theme's
-        // colorPrimary - the static Lyra sage, resolved once at inflation and unable to follow a
+        // colorPrimary - the static Svartifoss sage, resolved once at inflation and unable to follow a
         // custom or album-derived accent. They arrived with the author screenshot, after this
         // function was written, and were the last controls on the screen still reading green. It
         // is the same omission the detail card's report row made, for the same reason: a filled
         // button announces its colour and gets tinted, while a text button looks like a label.
         //
-        // Measured against the card rather than the page: these two sit on lyra_surface, and a
+        // Measured against the card rather than the page: these two sit on svtfs_surface, and a
         // very light album accent needs more lifting there than the controls on the background do.
-        val accentTextOnSurface = LyraAccent.contrastSafe(
+        val accentTextOnSurface = SvtfsAccent.contrastSafe(
                 accent,
-                getColor(R.color.lyra_surface),
+                getColor(R.color.svtfs_surface),
                 minimumContrast = 4.5)
         // Choosing a picture disables its own button while the image is normalized, so the colour
         // carries a disabled entry instead of being one flat value the state never reaches.
@@ -246,7 +246,7 @@ class SubmitCommunityThemeActivity : LyraActivity() {
                         accentTextOnSurface))
         // Set alongside the label for the reason the detail card records: the default ripple is
         // drawn from that same static primary.
-        val ripple = ColorStateList.valueOf(getColor(R.color.lyra_ripple))
+        val ripple = ColorStateList.valueOf(getColor(R.color.svtfs_ripple))
         listOf(chooseScreenshotButton, removeScreenshotButton).forEach { button ->
             button.setTextColor(screenshotActionColor)
             button.rippleColor = ripple
@@ -736,11 +736,11 @@ class SubmitCommunityThemeActivity : LyraActivity() {
                 .setCancelable(false)
                 .create()
         dialog.setOnShowListener {
-            val dialogAccent = LyraAccent.contrastSafe(
-                    LyraAccent.resolve(this),
-                    getColor(R.color.lyra_surface),
+            val dialogAccent = SvtfsAccent.contrastSafe(
+                    SvtfsAccent.resolve(this),
+                    getColor(R.color.svtfs_surface),
                     minimumContrast = 4.5)
-            dialog.applyLyraDialogStyling(accent = dialogAccent)
+            dialog.applySvtfsDialogStyling(accent = dialogAccent)
         }
         dialog.show()
     }

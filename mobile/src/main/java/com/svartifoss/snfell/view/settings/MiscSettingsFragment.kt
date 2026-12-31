@@ -58,7 +58,7 @@ import com.svartifoss.snfell.util.WearableAvailability
 import com.svartifoss.snfell.util.launchWithPlayServicesErrorHandling
 import com.svartifoss.snfell.view.Notice
 import com.svartifoss.snfell.view.TitledActivity
-import com.svartifoss.snfell.view.applyLyraDialogStyling
+import com.svartifoss.snfell.view.applySvtfsDialogStyling
 import com.svartifoss.snfell.view.settings.dev.buildAppearanceResolutionReport
 import com.svartifoss.snfell.view.settings.dev.buildDataLayerReport
 import com.svartifoss.snfell.view.settings.dev.buildMediaSessionsReport
@@ -305,7 +305,7 @@ class MiscSettingsFragment : PreferenceFragmentCompatEx() {
         super.onDisplayPreferenceDialog(preference)
         // Preference dialogs (Theme, ...) inflate with the static theme colors; once the
         // dialog is up, re-tint it with the accent currently on screen.
-        view?.post { tintOpenLyraPreferenceDialog() }
+        view?.post { tintOpenSvtfsPreferenceDialog() }
     }
 
     private fun initAppearanceSection() {
@@ -374,7 +374,7 @@ class MiscSettingsFragment : PreferenceFragmentCompatEx() {
     private fun showAccentColorPicker(pref: Preference?) {
         val prefs = preferenceManager.sharedPreferences ?: return
 
-        showLyraColorPickerDialog(
+        showSvtfsColorPickerDialog(
                 initialColor = parseHexOrDefault(prefs.getString("custom_accent_color", null)),
                 onReset = {
                     prefs.edit().remove("custom_accent_color").apply()
@@ -450,7 +450,7 @@ class MiscSettingsFragment : PreferenceFragmentCompatEx() {
                     }
                     .setNegativeButton(android.R.string.cancel, null)
                     .show()
-                    .applyLyraDialogStyling()
+                    .applySvtfsDialogStyling()
         }
     }
 
@@ -868,7 +868,7 @@ class MiscSettingsFragment : PreferenceFragmentCompatEx() {
                 .setCancelable(false)
                 .setPositiveButton(R.string.action_restart_now) { _, _ -> restartApp() }
                 .show()
-                .applyLyraDialogStyling(accent = lyraRuntimeAccent())
+                .applySvtfsDialogStyling(accent = svtfsRuntimeAccent())
         }
     }
 
@@ -962,7 +962,7 @@ class MiscSettingsFragment : PreferenceFragmentCompatEx() {
                         .setMessage(R.string.about_developer_dialog_message)
                         .setPositiveButton(android.R.string.ok, null)
                         .show()
-                        .applyLyraDialogStyling(accent = lyraRuntimeAccent())
+                        .applySvtfsDialogStyling(accent = svtfsRuntimeAccent())
                 true
             }
 

@@ -77,7 +77,7 @@ class WatchTabStructureTest {
 
     @Test
     fun `both tabs use the same list and the On screen control is a single switch target`() {
-        val listStyle = """style="@style/LyraWatchHomeList""""
+        val listStyle = """style="@style/SvtfsWatchHomeList""""
         val quick = res("layout/pref_home_quick.xml").readText()
         assertTrue(res("layout/pref_home_areas.xml").readText().contains(listStyle))
         assertTrue(quick.contains(listStyle))
@@ -120,7 +120,7 @@ class WatchTabStructureTest {
         listOf("editor_setting_row", "pref_item", "pref_switch_item", "item_action",
                 "item_quick_panel_slot", "fragment_action_list").forEach { name ->
             val xml = res("layout/$name.xml").readText()
-            assertTrue("$name opts out of the shared typography", "@style/LyraRowSummary" in xml)
+            assertTrue("$name opts out of the shared typography", "@style/SvtfsRowSummary" in xml)
             assertTrue("$name shifts its text", !negativeMargin.containsMatchIn(xml))
         }
     }

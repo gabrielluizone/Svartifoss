@@ -3,16 +3,16 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="?attr/lyraPageBackground"
+    android:background="?attr/svtfsPageBackground"
     android:orientation="vertical">
 
     <androidx.appcompat.widget.Toolbar
         android:id="@+id/help_toolbar"
         android:layout_width="match_parent"
         android:layout_height="?attr/actionBarSize"
-        android:background="?attr/lyraPageBackground"
-        app:titleTextColor="@color/lyra_on_surface"
-        app:titleTextAppearance="@style/LyraToolbarTitle" />
+        android:background="?attr/svtfsPageBackground"
+        app:titleTextColor="@color/svtfs_on_surface"
+        app:titleTextAppearance="@style/SvtfsToolbarTitle" />
 
     <FrameLayout
         android:id="@+id/help_fragment_container"

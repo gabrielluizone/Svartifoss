@@ -24,7 +24,7 @@
             android:includeFontPadding="false"
             android:lineSpacingExtra="2dp"
             android:text="@string/community_theme_report_intro"
-            android:textColor="@color/lyra_text_secondary"
+            android:textColor="@color/svtfs_text_secondary"
             android:textSize="13sp" />
 
         <RadioGroup
@@ -43,7 +43,7 @@
                 android:includeFontPadding="false"
                 android:minHeight="44dp"
                 android:text="@string/community_theme_report_reason_inappropriate"
-                android:textColor="@color/lyra_on_surface"
+                android:textColor="@color/svtfs_on_surface"
                 android:textSize="14sp" />
 
             <RadioButton
@@ -54,7 +54,7 @@
                 android:includeFontPadding="false"
                 android:minHeight="44dp"
                 android:text="@string/community_theme_report_reason_impersonation"
-                android:textColor="@color/lyra_on_surface"
+                android:textColor="@color/svtfs_on_surface"
                 android:textSize="14sp" />
 
             <RadioButton
@@ -65,7 +65,7 @@
                 android:includeFontPadding="false"
                 android:minHeight="44dp"
                 android:text="@string/community_theme_report_reason_misleading"
-                android:textColor="@color/lyra_on_surface"
+                android:textColor="@color/svtfs_on_surface"
                 android:textSize="14sp" />
 
             <RadioButton
@@ -76,7 +76,7 @@
                 android:includeFontPadding="false"
                 android:minHeight="44dp"
                 android:text="@string/community_theme_report_reason_illegible"
-                android:textColor="@color/lyra_on_surface"
+                android:textColor="@color/svtfs_on_surface"
                 android:textSize="14sp" />
 
             <RadioButton
@@ -87,7 +87,7 @@
                 android:includeFontPadding="false"
                 android:minHeight="44dp"
                 android:text="@string/community_theme_report_reason_spam"
-                android:textColor="@color/lyra_on_surface"
+                android:textColor="@color/svtfs_on_surface"
                 android:textSize="14sp" />
 
             <RadioButton
@@ -98,7 +98,7 @@
                 android:includeFontPadding="false"
                 android:minHeight="44dp"
                 android:text="@string/community_theme_report_reason_other"
-                android:textColor="@color/lyra_on_surface"
+                android:textColor="@color/svtfs_on_surface"
                 android:textSize="14sp" />
 
         </RadioGroup>
@@ -116,8 +116,8 @@
             android:inputType="textMultiLine|textCapSentences"
             android:maxLines="4"
             android:minLines="2"
-            android:textColor="@color/lyra_on_surface"
-            android:textColorHint="@color/lyra_text_secondary"
+            android:textColor="@color/svtfs_on_surface"
+            android:textColorHint="@color/svtfs_text_secondary"
             android:textSize="14sp" />
 
         <TextView
@@ -128,7 +128,7 @@
             android:includeFontPadding="false"
             android:lineSpacingExtra="2dp"
             android:text="@string/community_theme_report_privacy"
-            android:textColor="@color/lyra_text_secondary"
+            android:textColor="@color/svtfs_text_secondary"
             android:textSize="12sp" />
 
     </LinearLayout>

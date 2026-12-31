@@ -24,12 +24,12 @@ object DrawerSupportSection {
     private const val KOFI_URL = "https://ko-fi.com/gabrielsvafoss"
 
     fun bind(activity: AppCompatActivity, header: View) {
-        // LyraGestureButton sets iconTint=@null so screens that hand-tint an action icon (the
+        // SvtfsGestureButton sets iconTint=@null so screens that hand-tint an action icon (the
         // gesture/action pickers) aren't fought by a style default - but this row never tints its
         // own icon, so ic_buy_me_a_coffee's plain white fill was showing through unmodified,
         // invisible on the light theme's surface. Same trap as the Watch tab's contextual editors.
         header.findViewById<MaterialButton>(R.id.drawer_support_button)?.apply {
-            iconTint = ColorStateList.valueOf(ContextCompat.getColor(context, R.color.lyra_on_surface))
+            iconTint = ColorStateList.valueOf(ContextCompat.getColor(context, R.color.svtfs_on_surface))
             setOnClickListener {
                 activity.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(BUY_ME_A_COFFEE_URL)))
             }

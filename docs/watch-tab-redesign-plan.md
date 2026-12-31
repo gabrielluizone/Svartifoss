@@ -414,7 +414,7 @@ These hold in every phase. A change that needs to break one is out of scope: sto
    `WatchThemeRepository.captureActive(prefs)` first. Edits to an active saved theme live in the
    `custom_active` scope until captured; applying another profile over them discards them.
    `WatchThemesActivity` does this in `onCreate` and `onResume`; the Home strip must do it itself.
-8. **House rules still apply.** Dialogs are `AlertDialog.Builder` with `applyLyraDialogStyling`,
+8. **House rules still apply.** Dialogs are `AlertDialog.Builder` with `applySvtfsDialogStyling`,
    never `MaterialAlertDialogBuilder`. An indeterminate wait is `MusicLoadingBarsView`, never a
    stock `ProgressBar`. A surface that tints itself sets `R.id.tag_handles_accent_locally` and
    tints from `editorPalette()`. A bitmap decode goes through `SampledBitmaps`.
@@ -438,7 +438,7 @@ The owner's tree holds commits this plan has not seen.
 3. Re-run the inventory in Appendix A and compare with section 2.1. Then confirm these symbols still
    exist with the roles this plan gives them: `WatchFaceFragment.sections`,
    `WatchFacePrefsFragment.SECTION_*`, `applySectionVisibility`, `openPreferenceDialog`,
-   `onDisplayPreferenceDialog`, `showLyraChoiceDialog`, `TaggedEditorPreference`,
+   `onDisplayPreferenceDialog`, `showSvtfsChoiceDialog`, `TaggedEditorPreference`,
    `EditorSettingRow`, `SettingsCatalog.WATCH_SECTIONS`, `SettingsSearchIndex.sectionTitle`,
    `WatchPreviewView.setThemeProfile`, `showPreference`, `PreviewSurface`,
    `WatchThemeRepository.captureActive`, `applyProfile`, `applyBuiltIn`, `captureSettings`.
@@ -563,7 +563,7 @@ Do this before the quick adjustments: those rows open these pickers, and a "simp
 - `WatchThemesActivity`: replace the generic `theme_icon` with the theme's thumbnail, from its own
   `WatchLookThumbnailer`.
 - Stretch, once the simple keys work: the Background editor's layer style pickers. They call
-  `showLyraChoiceDialog` directly, so they are not reached by the interception. The candidate is the
+  `showSvtfsChoiceDialog` directly, so they are not reached by the interception. The candidate is the
   encoded stack with that one layer's style replaced, rendered through
   `renderChoice(wear_background_layers, encoded)`.
 

@@ -21,7 +21,7 @@ import androidx.interpolator.view.animation.FastOutSlowInInterpolator
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.withResumed
 import com.svartifoss.snfell.R
-import com.svartifoss.snfell.view.LyraAccent
+import com.svartifoss.snfell.view.SvtfsAccent
 import com.svartifoss.snfell.view.settings.PhoneTheme
 import kotlinx.coroutines.launch
 
@@ -47,7 +47,7 @@ internal class OpeningAnimation {
             return loadContent(null)
         }
 
-        val accent = LyraAccent.resolve(activity)
+        val accent = SvtfsAccent.resolve(activity)
         val mark = activity.getDrawable(R.drawable.traco) as AnimatedVectorDrawable
         mark.setTint(accent)
         val overlay = FrameLayout(activity).apply {
@@ -85,7 +85,7 @@ internal class OpeningAnimation {
         activity.splashScreen.setOnExitAnimationListener { splash ->
             remove = { splash.remove() }
             val icon = splash.iconView
-            if (icon == null) dismiss() else finish(splash, icon, LyraAccent.resolve(activity))
+            if (icon == null) dismiss() else finish(splash, icon, SvtfsAccent.resolve(activity))
         }
     }
 

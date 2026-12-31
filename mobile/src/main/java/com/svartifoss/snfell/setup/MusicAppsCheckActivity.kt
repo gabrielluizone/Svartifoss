@@ -18,8 +18,8 @@ import com.svartifoss.snfell.R
 import com.svartifoss.snfell.common.AdaptiveTextContrast
 import com.svartifoss.snfell.config.InstalledPlayers
 import com.svartifoss.snfell.music.MediaBrowserSearch
-import com.svartifoss.snfell.view.LyraAccent
-import com.svartifoss.snfell.view.LyraActivity
+import com.svartifoss.snfell.view.SvtfsAccent
+import com.svartifoss.snfell.view.SvtfsActivity
 import com.svartifoss.snfell.view.Notice
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.joinAll
@@ -59,7 +59,7 @@ internal enum class MusicAppReach {
  * Svartifoss's own name, and plays nothing. Being asked starts the app's process, so this runs only
  * when somebody opens the screen.
  */
-class MusicAppsCheckActivity : LyraActivity() {
+class MusicAppsCheckActivity : SvtfsActivity() {
 
     private class App(val packageName: String, val label: String, val version: String, val icon: Drawable)
 
@@ -71,7 +71,7 @@ class MusicAppsCheckActivity : LyraActivity() {
         findViewById<TextView>(R.id.setup_title).setText(R.string.music_apps_check)
         findViewById<TextView>(R.id.setup_intro).setText(R.string.music_apps_check_intro)
 
-        val accent = LyraAccent.resolve(this)
+        val accent = SvtfsAccent.resolve(this)
         findViewById<MaterialButton>(R.id.button_done).apply {
             setText(R.string.setup_done)
             backgroundTintList = ColorStateList.valueOf(accent)

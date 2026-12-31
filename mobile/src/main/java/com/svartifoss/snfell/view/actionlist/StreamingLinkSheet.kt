@@ -41,8 +41,8 @@ import com.svartifoss.snfell.music.ShortcutArtworkFetcher
 import com.svartifoss.snfell.music.ShortcutArtworkStore
 import com.svartifoss.snfell.music.ShortcutCovers
 import com.svartifoss.snfell.music.StreamingShortcutLinks
-import com.svartifoss.snfell.view.LyraAccent
-import com.svartifoss.snfell.view.LyraSheet
+import com.svartifoss.snfell.view.SvtfsAccent
+import com.svartifoss.snfell.view.SvtfsSheet
 import com.svartifoss.snfell.view.MusicLoadingBarsView
 import com.svartifoss.snfell.view.lookup.OnlineLookup
 import com.svartifoss.snfell.view.lookup.OnlineLookupOffer
@@ -80,7 +80,7 @@ class StreamingLinkSheet(
     private var largeCoverJob: Job? = null
 
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
-    private val accent = LyraAccent.resolve(context)
+    private val accent = SvtfsAccent.resolve(context)
 
     private lateinit var dialog: BottomSheetDialog
     private lateinit var rootView: View
@@ -145,7 +145,7 @@ class StreamingLinkSheet(
         updateAddEnabled()
         setUpCover()
 
-        LyraSheet.show(dialog)
+        SvtfsSheet.show(dialog)
         return dialog
     }
 
@@ -271,10 +271,10 @@ class StreamingLinkSheet(
     /** The sheet is inflated from the static theme, so everything that should follow the accent
      *  the rest of the app is showing (which may be picked or taken from the album) is set here. */
     private fun styleForAccent(view: View) {
-        val secondary = ContextCompat.getColor(context, R.color.lyra_text_secondary)
-        val divider = ContextCompat.getColor(context, R.color.lyra_divider)
-        val accentForeground = LyraAccent.contrastSafe(context, accent)
-        val onAccent = LyraAccent.foregroundFor(accent)
+        val secondary = ContextCompat.getColor(context, R.color.svtfs_text_secondary)
+        val divider = ContextCompat.getColor(context, R.color.svtfs_divider)
+        val accentForeground = SvtfsAccent.contrastSafe(context, accent)
+        val onAccent = SvtfsAccent.foregroundFor(accent)
 
         // A single stroke colour only affects the focused field. Keep the unfocused
         // outlines visible on the dark sheet too.
@@ -283,8 +283,8 @@ class StreamingLinkSheet(
                 intArrayOf(accentForeground, secondary))
         linkLayout.setBoxStrokeColorStateList(outline)
         nameLayout.setBoxStrokeColorStateList(outline)
-        LyraAccent.applyToEditText(linkInput, accent)
-        LyraAccent.applyToEditText(nameInput, accent)
+        SvtfsAccent.applyToEditText(linkInput, accent)
+        SvtfsAccent.applyToEditText(nameInput, accent)
         lookupBars.setBarsColor(accent)
         when (val paste = view.findViewById<View>(R.id.sheet_paste)) {
             is MaterialButton -> paste.setTextColor(accentForeground)
@@ -297,7 +297,7 @@ class StreamingLinkSheet(
         }
         lookupButton.setTextColor(accentForeground)
         when (val control = placeInMenu) {
-            is SwitchCompat -> LyraAccent.applyToSwitch(control, accentForeground)
+            is SwitchCompat -> SvtfsAccent.applyToSwitch(control, accentForeground)
             else -> control.buttonTintList = accentCheckTint(secondary)
         }
         inMenuIcon?.let {

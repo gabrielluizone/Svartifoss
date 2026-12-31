@@ -47,11 +47,11 @@ class SvartifossWaterfallView @JvmOverloads constructor(
 
     private val density = resources.displayMetrics.density
 
-    private val voidColor = ContextCompat.getColor(context, R.color.lyra_void)
-    private val carbonColor = ContextCompat.getColor(context, R.color.lyra_carbon)
-    private val shadowColor = ContextCompat.getColor(context, R.color.lyra_shadow)
-    private val snowColor = ContextCompat.getColor(context, R.color.lyra_snow)
-    private val accentColor = ContextCompat.getColor(context, R.color.lyra_accent)
+    private val voidColor = ContextCompat.getColor(context, R.color.svtfs_void)
+    private val carbonColor = ContextCompat.getColor(context, R.color.svtfs_carbon)
+    private val shadowColor = ContextCompat.getColor(context, R.color.svtfs_shadow)
+    private val snowColor = ContextCompat.getColor(context, R.color.svtfs_snow)
+    private val accentColor = ContextCompat.getColor(context, R.color.svtfs_accent)
 
     private val rockPaint = Paint(Paint.ANTI_ALIAS_FLAG)
     private val striationPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {

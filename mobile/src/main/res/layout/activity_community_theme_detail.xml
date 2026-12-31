@@ -23,7 +23,7 @@
             android:contentDescription="@string/back"
             android:padding="12dp"
             android:src="@drawable/ic_arrow_back"
-            app:tint="@color/lyra_on_surface" />
+            app:tint="@color/svtfs_on_surface" />
 
         <TextView
             android:id="@+id/community_theme_detail_toolbar_title"
@@ -38,7 +38,7 @@
             android:includeFontPadding="false"
             android:maxLines="1"
             android:text="@string/community_theme_detail_title"
-            android:textColor="@color/lyra_on_surface"
+            android:textColor="@color/svtfs_on_surface"
             android:textSize="20sp"
             android:textStyle="bold" />
 
@@ -56,7 +56,7 @@
             android:background="?selectableItemBackgroundBorderless"
             android:padding="12dp"
             android:visibility="gone"
-            app:tint="@color/lyra_on_surface" />
+            app:tint="@color/svtfs_on_surface" />
 
     </FrameLayout>
 
@@ -80,7 +80,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
-                app:cardBackgroundColor="@color/lyra_surface"
+                app:cardBackgroundColor="@color/svtfs_surface"
                 app:cardCornerRadius="20dp"
                 app:cardElevation="0dp"
                 app:strokeWidth="0dp">
@@ -131,7 +131,7 @@
                         android:layout_marginEnd="18dp"
                         android:fontFamily="@font/google_sans"
                         android:includeFontPadding="false"
-                        android:textColor="@color/lyra_on_surface"
+                        android:textColor="@color/svtfs_on_surface"
                         android:textSize="15sp"
                         android:textStyle="bold" />
 
@@ -154,42 +154,42 @@
 
                             <com.google.android.material.button.MaterialButton
                                 android:id="@+id/community_theme_detail_surface_player"
-                                style="@style/LyraCommunityDetailSurfaceButton"
+                                style="@style/SvtfsCommunityDetailSurfaceButton"
                                 android:layout_width="wrap_content"
                                 android:layout_height="48dp"
                                 android:text="@string/community_theme_detail_surface_player" />
 
                             <com.google.android.material.button.MaterialButton
                                 android:id="@+id/community_theme_detail_surface_aod"
-                                style="@style/LyraCommunityDetailSurfaceButton"
+                                style="@style/SvtfsCommunityDetailSurfaceButton"
                                 android:layout_width="wrap_content"
                                 android:layout_height="48dp"
                                 android:text="@string/community_theme_detail_surface_aod" />
 
                             <com.google.android.material.button.MaterialButton
                                 android:id="@+id/community_theme_detail_surface_volume"
-                                style="@style/LyraCommunityDetailSurfaceButton"
+                                style="@style/SvtfsCommunityDetailSurfaceButton"
                                 android:layout_width="wrap_content"
                                 android:layout_height="48dp"
                                 android:text="@string/community_theme_detail_surface_volume" />
 
                             <com.google.android.material.button.MaterialButton
                                 android:id="@+id/community_theme_detail_surface_progress"
-                                style="@style/LyraCommunityDetailSurfaceButton"
+                                style="@style/SvtfsCommunityDetailSurfaceButton"
                                 android:layout_width="wrap_content"
                                 android:layout_height="48dp"
                                 android:text="@string/community_theme_detail_surface_progress" />
 
                             <com.google.android.material.button.MaterialButton
                                 android:id="@+id/community_theme_detail_surface_quick_panel"
-                                style="@style/LyraCommunityDetailSurfaceButton"
+                                style="@style/SvtfsCommunityDetailSurfaceButton"
                                 android:layout_width="wrap_content"
                                 android:layout_height="48dp"
                                 android:text="@string/community_theme_detail_surface_quick_panel" />
 
                             <com.google.android.material.button.MaterialButton
                                 android:id="@+id/community_theme_detail_surface_queue"
-                                style="@style/LyraCommunityDetailSurfaceButton"
+                                style="@style/SvtfsCommunityDetailSurfaceButton"
                                 android:layout_width="wrap_content"
                                 android:layout_height="48dp"
                                 android:text="@string/community_theme_detail_surface_queue" />
@@ -208,7 +208,7 @@
                         android:includeFontPadding="false"
                         android:lineSpacingExtra="2dp"
                         android:text="@string/community_theme_detail_preview_privacy"
-                        android:textColor="@color/lyra_text_secondary"
+                        android:textColor="@color/svtfs_text_secondary"
                         android:textSize="12sp" />
 
                 </LinearLayout>
@@ -219,10 +219,10 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="14dp"
-                app:cardBackgroundColor="@color/lyra_surface"
+                app:cardBackgroundColor="@color/svtfs_surface"
                 app:cardCornerRadius="18dp"
                 app:cardElevation="0dp"
-                app:strokeColor="@color/lyra_divider"
+                app:strokeColor="@color/svtfs_divider"
                 app:strokeWidth="1dp">
 
                 <LinearLayout
@@ -251,7 +251,7 @@
                                 android:fontFamily="@font/google_sans"
                                 android:includeFontPadding="false"
                                 android:maxLines="2"
-                                android:textColor="@color/lyra_on_surface"
+                                android:textColor="@color/svtfs_on_surface"
                                 android:textSize="20sp"
                                 android:textStyle="bold" />
 
@@ -274,14 +274,14 @@
                                 android:gravity="center_vertical"
                                 android:paddingStart="6dp"
                                 android:paddingEnd="6dp"
-                                android:textColor="@color/lyra_text_secondary"
+                                android:textColor="@color/svtfs_text_secondary"
                                 android:textSize="14sp" />
 
                         </LinearLayout>
 
                         <com.google.android.material.button.MaterialButton
                             android:id="@+id/button_like_community_theme"
-                            style="@style/LyraCommunityLikeButton"
+                            style="@style/SvtfsCommunityLikeButton"
                             android:layout_width="wrap_content"
                             android:layout_height="48dp"
                             android:layout_marginStart="12dp"
@@ -294,7 +294,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="1dp"
                         android:layout_marginTop="16dp"
-                        android:background="@color/lyra_divider" />
+                        android:background="@color/svtfs_divider" />
 
                     <TextView
                         android:layout_width="match_parent"
@@ -303,7 +303,7 @@
                         android:fontFamily="@font/google_sans"
                         android:includeFontPadding="false"
                         android:text="@string/community_theme_detail_information"
-                        android:textColor="@color/lyra_on_surface"
+                        android:textColor="@color/svtfs_on_surface"
                         android:textSize="14sp"
                         android:textStyle="bold" />
 
@@ -326,7 +326,7 @@
                             android:fontFamily="@font/google_sans"
                             android:includeFontPadding="false"
                             android:text="@string/community_theme_detail_layout"
-                            android:textColor="@color/lyra_text_secondary"
+                            android:textColor="@color/svtfs_text_secondary"
                             android:textSize="12sp"
                             android:layout_marginEnd="12dp"
                             app:layout_constraintEnd_toStartOf="@id/community_theme_detail_origin_guide"
@@ -340,7 +340,7 @@
                             android:layout_marginTop="3dp"
                             android:fontFamily="@font/google_sans"
                             android:includeFontPadding="false"
-                            android:textColor="@color/lyra_on_surface"
+                            android:textColor="@color/svtfs_on_surface"
                             android:textSize="14sp"
                             android:layout_marginEnd="12dp"
                             app:layout_constraintEnd_toStartOf="@id/community_theme_detail_origin_guide"
@@ -354,7 +354,7 @@
                             android:fontFamily="@font/google_sans"
                             android:includeFontPadding="false"
                             android:text="@string/community_theme_detail_published"
-                            android:textColor="@color/lyra_text_secondary"
+                            android:textColor="@color/svtfs_text_secondary"
                             android:textSize="12sp"
                             android:layout_marginStart="12dp"
                             app:layout_constraintEnd_toEndOf="parent"
@@ -368,7 +368,7 @@
                             android:layout_marginTop="3dp"
                             android:fontFamily="@font/google_sans"
                             android:includeFontPadding="false"
-                            android:textColor="@color/lyra_on_surface"
+                            android:textColor="@color/svtfs_on_surface"
                             android:textSize="14sp"
                             android:layout_marginStart="12dp"
                             app:layout_constraintEnd_toEndOf="parent"
@@ -410,7 +410,7 @@
                             android:fontFamily="@font/google_sans"
                             android:includeFontPadding="false"
                             android:text="@string/community_theme_detail_minimum_version"
-                            android:textColor="@color/lyra_text_secondary"
+                            android:textColor="@color/svtfs_text_secondary"
                             android:textSize="12sp"
                             android:layout_marginEnd="12dp"
                             app:layout_constraintEnd_toStartOf="@id/community_theme_detail_requirements_guide"
@@ -424,7 +424,7 @@
                             android:layout_marginTop="3dp"
                             android:fontFamily="@font/google_sans"
                             android:includeFontPadding="false"
-                            android:textColor="@color/lyra_on_surface"
+                            android:textColor="@color/svtfs_on_surface"
                             android:textSize="14sp"
                             android:layout_marginEnd="12dp"
                             app:layout_constraintEnd_toStartOf="@id/community_theme_detail_requirements_guide"
@@ -438,7 +438,7 @@
                             android:fontFamily="@font/google_sans"
                             android:includeFontPadding="false"
                             android:text="@string/community_theme_detail_visual_settings"
-                            android:textColor="@color/lyra_text_secondary"
+                            android:textColor="@color/svtfs_text_secondary"
                             android:textSize="12sp"
                             android:layout_marginStart="12dp"
                             app:layout_constraintEnd_toEndOf="parent"
@@ -452,7 +452,7 @@
                             android:layout_marginTop="3dp"
                             android:fontFamily="@font/google_sans"
                             android:includeFontPadding="false"
-                            android:textColor="@color/lyra_on_surface"
+                            android:textColor="@color/svtfs_on_surface"
                             android:textSize="14sp"
                             android:layout_marginStart="12dp"
                             app:layout_constraintEnd_toEndOf="parent"
@@ -496,7 +496,7 @@
                             android:fontFamily="@font/google_sans"
                             android:includeFontPadding="false"
                             android:text="@string/community_theme_detail_downloads"
-                            android:textColor="@color/lyra_text_secondary"
+                            android:textColor="@color/svtfs_text_secondary"
                             android:textSize="12sp"
                             android:layout_marginEnd="12dp"
                             app:layout_constraintEnd_toStartOf="@id/community_theme_detail_reach_guide"
@@ -510,7 +510,7 @@
                             android:layout_marginTop="3dp"
                             android:fontFamily="@font/google_sans"
                             android:includeFontPadding="false"
-                            android:textColor="@color/lyra_on_surface"
+                            android:textColor="@color/svtfs_on_surface"
                             android:textSize="14sp"
                             android:layout_marginEnd="12dp"
                             app:layout_constraintEnd_toStartOf="@id/community_theme_detail_reach_guide"
@@ -537,7 +537,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="1dp"
                         android:layout_marginTop="16dp"
-                        android:background="@color/lyra_divider" />
+                        android:background="@color/svtfs_divider" />
 
                     <!-- Text only, deliberately. There is no flag glyph in this project's icon set
                          and inventing one is how a drawing ends up subtly wrong; a labelled row is
@@ -577,7 +577,7 @@
 
     <com.google.android.material.button.MaterialButton
         android:id="@+id/button_add_apply_community_theme"
-        style="@style/LyraFilledButton"
+        style="@style/SvtfsFilledButton"
         android:layout_width="match_parent"
         android:layout_height="52dp"
         android:layout_marginTop="8dp"

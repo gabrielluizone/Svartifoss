@@ -50,7 +50,7 @@ import com.google.android.gms.wearable.PutDataRequest
 import com.google.android.gms.wearable.Wearable
 import com.svartifoss.snfell.NotificationService
 import com.svartifoss.snfell.R
-import com.svartifoss.snfell.view.LyraAccent
+import com.svartifoss.snfell.view.SvtfsAccent
 import com.svartifoss.snfell.actions.ActionHandler
 import com.svartifoss.snfell.actions.DEFAULT_QUEUE_PAGE_SIZE
 import com.svartifoss.snfell.actions.OpenPlaylistAction
@@ -1031,9 +1031,9 @@ class MusicService : LifecycleService(), MessageClient.OnMessageReceivedListener
                 // padding it rendered visibly smaller than other apps' status icons.
                 .setSmallIcon(R.drawable.ic_notification_brand)
                 // Brand accent instead of the system default grey - matches the color used
-                // everywhere else outside MainActivity (LyraAccent is the single source of truth
+                // everywhere else outside MainActivity (SvtfsAccent is the single source of truth
                 // there too), rather than mixing in a separate hardcoded value here.
-                .setColor(LyraAccent.resolve(this))
+                .setColor(SvtfsAccent.resolve(this))
                 // The time it was posted says nothing about a line that is rewritten on each track.
                 .setShowWhen(false)
                 // Every track change updates this notification, and an update must never sound.
@@ -1044,7 +1044,7 @@ class MusicService : LifecycleService(), MessageClient.OnMessageReceivedListener
                 .setPublicVersion(NotificationCompat.Builder(this, KEY_NOTIFICATION_CHANNEL)
                         .setContentTitle(getString(commonR.string.music_control_active))
                         .setSmallIcon(R.drawable.ic_notification_brand)
-                        .setColor(LyraAccent.resolve(this))
+                        .setColor(SvtfsAccent.resolve(this))
                         .build())
 
         if (expandedText.isNotEmpty()) {

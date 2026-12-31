@@ -11,8 +11,8 @@ class SystemColorsContractTest {
 
     /** Greys of controls and of a touch, which stay as they are, and a colour nothing draws. */
     private val leftAlone = setOf(
-            "lyra_ripple", "lyra_switch_thumb_off", "lyra_switch_thumb_disabled", "lyra_switch_track_off",
-            "watch_background", "lyra_accent_highlight")
+            "svtfs_ripple", "svtfs_switch_thumb_off", "svtfs_switch_thumb_disabled", "svtfs_switch_track_off",
+            "watch_background", "svtfs_accent_highlight")
 
     private val color = Regex("<color name=\"(\\w+)\">([^<]+)</color>")
 
@@ -38,9 +38,9 @@ class SystemColorsContractTest {
         fun tone(value: String): Double = 100.0 - value.substringAfterLast('_').toInt() / 10.0
         for (mode in modes) {
             val tones = colorsOf(mode).mapValues { tone(it.value) }
-            for (ink in listOf("lyra_on_surface", "lyra_text_secondary", "lyra_nav_inactive",
-                    "lyra_pref_summary", "lyra_accent")) {
-                for (ground in listOf("lyra_background", "lyra_surface", "notice_surface")) {
+            for (ink in listOf("svtfs_on_surface", "svtfs_text_secondary", "svtfs_nav_inactive",
+                    "svtfs_pref_summary", "svtfs_accent")) {
+                for (ground in listOf("svtfs_background", "svtfs_surface", "notice_surface")) {
                     val ratio = Contrast.ratioOfTones(tones.getValue(ink), tones.getValue(ground))
                     assertTrue("$ink on $ground in $mode: $ratio", ratio >= 4.5)
                 }
@@ -53,7 +53,7 @@ class SystemColorsContractTest {
         val screens = listOf("main", "play", "github").flatMap { set ->
             File("src/$set/java").walkTopDown().filter { it.extension == "kt" }.toList()
         }.filter { Regex("class \\w+ : (AppCompat|WearCompanionPhone)Activity\\(\\)").containsMatchIn(it.readText()) }
-        assertEquals("Extend LyraActivity", setOf("LyraActivity.kt", "MainActivity.kt"),
+        assertEquals("Extend SvtfsActivity", setOf("SvtfsActivity.kt", "MainActivity.kt"),
                 screens.map { it.name }.toSet())
         assertTrue(screens.all { "PhoneTheme.dress(newBase)" in it.readText() })
     }

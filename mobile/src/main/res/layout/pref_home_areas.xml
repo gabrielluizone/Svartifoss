@@ -10,7 +10,7 @@
 
     <LinearLayout
         android:id="@+id/home_area_rows"
-        style="@style/LyraWatchHomeList" />
+        style="@style/SvtfsWatchHomeList" />
 
     <LinearLayout
         android:id="@+id/home_areas_groups"

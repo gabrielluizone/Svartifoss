@@ -4,12 +4,12 @@ import android.content.Intent
 import android.os.Bundle
 import android.view.View
 import com.svartifoss.snfell.R
-import com.svartifoss.snfell.view.LyraActivity
+import com.svartifoss.snfell.view.SvtfsActivity
 import com.svartifoss.snfell.view.SystemBars
 import com.svartifoss.snfell.view.actionlist.SavedShortcutsFragment
 
 /** Entry point for Android shares and watch queue imports. The library and editor live in Actions. */
-class PlaylistShortcutsActivity : LyraActivity() {
+class PlaylistShortcutsActivity : SvtfsActivity() {
     private val shortcuts get() = supportFragmentManager.findFragmentById(
             R.id.shortcuts_container) as SavedShortcutsFragment
     private var pendingImport: Intent? = null

@@ -35,9 +35,9 @@ import com.svartifoss.snfell.common.PinchPreferences
 import com.svartifoss.snfell.common.PinchScope
 import com.svartifoss.snfell.databinding.ItemPinchSliderBinding
 import com.svartifoss.snfell.databinding.PopupPinchSettingsBinding
-import com.svartifoss.snfell.view.LyraAccent
+import com.svartifoss.snfell.view.SvtfsAccent
 import com.svartifoss.snfell.view.styleAsBetaBadge
-import com.svartifoss.snfell.view.settings.lyraRuntimeAccent
+import com.svartifoss.snfell.view.settings.svtfsRuntimeAccent
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
@@ -58,7 +58,7 @@ class PinchSettingsDialog : DialogFragment() {
     private var settings = PinchDetectorSettings()
     private var openRequest: Job? = null
     private val listener = SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
-        if (key == MiscPreferences.WEAR_PINCH_CALIBRATION.key || LyraAccent.affectsResolvedColor(key)) {
+        if (key == MiscPreferences.WEAR_PINCH_CALIBRATION.key || SvtfsAccent.affectsResolvedColor(key)) {
             activity?.runOnUiThread {
                 if (viewBinding != null) {
                     updateProfileState()
@@ -238,16 +238,16 @@ class PinchSettingsDialog : DialogFragment() {
     /** All tints come from the current dialog accent, never the static green theme defaults. */
     private fun updateColors() {
         val ctx = requireContext()
-        val accent = lyraRuntimeAccent()
-        val surface = ContextCompat.getColor(ctx, R.color.lyra_surface)
-        val readable = LyraAccent.contrastSafe(accent, surface, minimumContrast = 4.5)
-        val secondary = ContextCompat.getColor(ctx, R.color.lyra_text_secondary)
-        val divider = ContextCompat.getColor(ctx, R.color.lyra_divider)
+        val accent = svtfsRuntimeAccent()
+        val surface = ContextCompat.getColor(ctx, R.color.svtfs_surface)
+        val readable = SvtfsAccent.contrastSafe(accent, surface, minimumContrast = 4.5)
+        val secondary = ContextCompat.getColor(ctx, R.color.svtfs_text_secondary)
+        val divider = ContextCompat.getColor(ctx, R.color.svtfs_divider)
         val controls = ColorStateList(arrayOf(intArrayOf(-android.R.attr.state_enabled), intArrayOf()),
                 intArrayOf(divider, readable))
         fun button(button: MaterialButton, filled: Boolean = false) {
             button.backgroundTintList = ColorStateList.valueOf(if (filled) readable else Color.TRANSPARENT)
-            val text = if (filled) LyraAccent.foregroundFor(readable) else readable
+            val text = if (filled) SvtfsAccent.foregroundFor(readable) else readable
             button.setTextColor(ColorStateList(arrayOf(intArrayOf(-android.R.attr.state_enabled), intArrayOf()),
                     intArrayOf(secondary, text)))
             button.strokeColor = controls
@@ -273,7 +273,7 @@ class PinchSettingsDialog : DialogFragment() {
                 setColor(if (radio.isChecked) androidx.core.graphics.ColorUtils.setAlphaComponent(accent, 20) else Color.TRANSPARENT)
             }
         }
-        LyraAccent.applyToSwitch(binding.armDown, readable)
+        SvtfsAccent.applyToSwitch(binding.armDown, readable)
         listOf(binding.sensitivity, binding.gap, binding.cooldown).forEach { row ->
             row.slider.thumbTintList = controls
             row.slider.progressTintList = controls

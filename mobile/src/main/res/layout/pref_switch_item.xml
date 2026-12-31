@@ -34,7 +34,7 @@
         tools:ignore="RtlSymmetry">
 
         <TextView
-            style="@style/LyraRowText"
+            style="@style/SvtfsRowText"
             android:id="@android:id/title"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -42,12 +42,12 @@
             android:textColor="?android:attr/textColorPrimary" />
 
         <TextView
-            style="@style/LyraRowSummary"
+            style="@style/SvtfsRowSummary"
             android:id="@android:id/summary"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:textSize="13sp"
-            android:textColor="@color/lyra_pref_summary_selector" />
+            android:textColor="@color/svtfs_pref_summary_selector" />
 
     </com.svartifoss.snfell.view.CenteredTextBlock>
 
@@ -57,7 +57,7 @@
         android:layout_height="22dp"
         android:layout_alignTop="@+id/pref_text_block"
         android:layout_alignParentStart="true"
-        android:tint="@color/lyra_pref_icon_selector"
+        android:tint="@color/svtfs_pref_icon_selector"
         tools:ignore="ContentDescription,UseAppTint"
         tools:src="@drawable/ic_palette" />
 

@@ -47,7 +47,7 @@
             android:fontFamily="@font/google_sans"
             android:labelFor="@id/base_face_spinner"
             android:text="@string/watch_theme_base_layout"
-            android:textColor="@color/lyra_text_secondary"
+            android:textColor="@color/svtfs_text_secondary"
             android:textSize="12sp" />
 
         <androidx.appcompat.widget.AppCompatSpinner

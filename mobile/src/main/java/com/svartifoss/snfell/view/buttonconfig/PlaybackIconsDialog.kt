@@ -31,8 +31,8 @@ import com.svartifoss.snfell.config.buttons.PlayerControls
 import com.svartifoss.snfell.databinding.DialogPlaybackIconsBinding
 import com.svartifoss.snfell.databinding.ItemPlaybackIconBinding
 import com.svartifoss.snfell.view.BuiltInIconPicker
-import com.svartifoss.snfell.view.LyraAccent
-import com.svartifoss.snfell.view.applyLyraDialogStyling
+import com.svartifoss.snfell.view.SvtfsAccent
+import com.svartifoss.snfell.view.applySvtfsDialogStyling
 import com.svartifoss.snfell.view.settings.FaceScopedPreferenceDataStore
 import com.svartifoss.snfell.view.watchface.theme.WatchThemeRepository
 
@@ -41,7 +41,7 @@ class PlaybackIconsDialog : DialogFragment() {
     private val page get() = requireParentFragment() as ButtonConfigFragment
     private val config get() = requireNotNull(page.viewModel.buttonConfig.value)
     private val prefs get() = PreferenceManager.getDefaultSharedPreferences(requireContext())
-    private val accent by lazy { LyraAccent.contrastSafe(requireContext(), LyraAccent.resolve(requireContext())) }
+    private val accent by lazy { SvtfsAccent.contrastSafe(requireContext(), SvtfsAccent.resolve(requireContext())) }
     private lateinit var binding: DialogPlaybackIconsBinding
     private lateinit var appearance: AppearanceContext
     private lateinit var glyphs: PlaybackGlyphs
@@ -75,7 +75,7 @@ class PlaybackIconsDialog : DialogFragment() {
             tap.customIconUri = choice.customUri?.let(Uri::parse)
             glyphs.show(row.icon, code.takeUnless { button.physicalButton }, tap,
                     page.configuresPlaybackActions(), page.playerIcons.value, page.customIconStorage,
-                    ContextCompat.getColor(requireContext(), R.color.lyra_on_surface), choice.android)
+                    ContextCompat.getColor(requireContext(), R.color.svtfs_on_surface), choice.android)
             row.position.text = label
             row.source.setText(when {
                 choice.android -> R.string.playback_icons_android
@@ -83,7 +83,7 @@ class PlaybackIconsDialog : DialogFragment() {
                 else -> R.string.setting_theme
             })
             row.source.setTextColor(if (choice.android) accent else
-                ContextCompat.getColor(requireContext(), R.color.lyra_text_secondary))
+                ContextCompat.getColor(requireContext(), R.color.svtfs_text_secondary))
             row.root.setOnClickListener { chooseSource(this) }
         }
 
@@ -139,7 +139,7 @@ class PlaybackIconsDialog : DialogFragment() {
 
     override fun onStart() {
         super.onStart()
-        (dialog as AlertDialog).applyLyraDialogStyling(accent)
+        (dialog as AlertDialog).applySvtfsDialogStyling(accent)
     }
 
     private fun selection() = PlaybackIconChoice.selection(positions.map { it.choice })
@@ -179,7 +179,7 @@ class PlaybackIconsDialog : DialogFragment() {
                     render()
                 }
                 .setNegativeButton(android.R.string.cancel, null)
-                .show().applyLyraDialogStyling(accent)
+                .show().applySvtfsDialogStyling(accent)
     }
 
     private fun pickCustom(position: Position) {

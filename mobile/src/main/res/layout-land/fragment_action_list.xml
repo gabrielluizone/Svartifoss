@@ -38,7 +38,7 @@
                     android:contentDescription="@null"
                     android:padding="8dp"
                     android:src="@drawable/ic_quick_actions"
-                    android:tint="@color/lyra_text_secondary"
+                    android:tint="@color/svtfs_text_secondary"
                     tools:ignore="UseAppTint" />
 
                 <com.svartifoss.snfell.view.CenteredTextBlock
@@ -49,19 +49,19 @@
                     android:orientation="vertical">
 
                     <TextView
-                        style="@style/LyraRowText"
+                        style="@style/SvtfsRowText"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:text="@string/quick_panel_row_title"
-                        android:textColor="@color/lyra_on_surface"
+                        android:textColor="@color/svtfs_on_surface"
                         android:textSize="16sp" />
 
                     <TextView
-                        style="@style/LyraRowSummary"
+                        style="@style/SvtfsRowSummary"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:text="@string/quick_panel_open_note_description"
-                        android:textColor="@color/lyra_pref_summary"
+                        android:textColor="@color/svtfs_pref_summary"
                         android:textSize="13sp" />
                 </com.svartifoss.snfell.view.CenteredTextBlock>
 
@@ -71,38 +71,38 @@
                     android:layout_marginStart="12dp"
                     android:contentDescription="@null"
                     android:src="@drawable/ic_chevron_right"
-                    android:tint="@color/lyra_text_secondary"
+                    android:tint="@color/svtfs_text_secondary"
                     tools:ignore="UseAppTint" />
             </LinearLayout>
 
             <View
                 android:layout_width="match_parent"
                 android:layout_height="1dp"
-                android:background="@color/lyra_divider" />
+                android:background="@color/svtfs_divider" />
 
             <TextView
                 android:id="@+id/menu_gesture"
-                style="@style/LyraRowText"
+                style="@style/SvtfsRowText"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:paddingStart="16dp"
                 android:paddingTop="14dp"
                 android:paddingEnd="16dp"
-                android:textColor="@color/lyra_accent"
+                android:textColor="@color/svtfs_accent"
                 android:textSize="14sp"
                 android:textStyle="bold"
                 tools:text="Swipe up · Open actions menu" />
 
             <TextView
                 android:id="@+id/action_list_summary"
-                style="@style/LyraRowText"
+                style="@style/SvtfsRowText"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:paddingStart="16dp"
                 android:paddingTop="4dp"
                 android:paddingEnd="16dp"
                 android:paddingBottom="10dp"
-                android:textColor="@color/lyra_pref_summary"
+                android:textColor="@color/svtfs_pref_summary"
                 android:textSize="13sp"
                 tools:text="8 actions · Tap to edit · Hold and drag to reorder" />
         </LinearLayout>
@@ -111,7 +111,7 @@
     <View
         android:layout_width="1dp"
         android:layout_height="match_parent"
-        android:background="@color/lyra_divider" />
+        android:background="@color/svtfs_divider" />
 
     <FrameLayout
         android:layout_width="0dp"
@@ -135,16 +135,16 @@
             android:visibility="gone">
 
             <TextView
-                style="@style/LyraRowText"
+                style="@style/SvtfsRowText"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:drawablePadding="16dp"
                 android:gravity="center"
                 android:padding="32dp"
                 android:text="@string/actions_empty"
-                android:textColor="@color/lyra_pref_summary"
+                android:textColor="@color/svtfs_pref_summary"
                 android:textSize="15sp"
-                app:drawableTint="@color/lyra_text_secondary"
+                app:drawableTint="@color/svtfs_text_secondary"
                 app:drawableTopCompat="@drawable/ic_actions_menu" />
         </androidx.core.widget.NestedScrollView>
     </FrameLayout>

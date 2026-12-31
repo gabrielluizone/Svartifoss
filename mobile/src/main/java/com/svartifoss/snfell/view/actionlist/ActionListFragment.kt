@@ -327,7 +327,7 @@ class ActionListFragment : Fragment(), RecyclerViewDragDropManager.OnItemDragEve
                 // Theme-aware, not Color.BLACK: a hardcoded black icon disappears against
                 // the dark theme's circle background.
                 holder.icon.setColorFilter(
-                        ContextCompat.getColor(requireContext(), R.color.lyra_on_surface))
+                        ContextCompat.getColor(requireContext(), R.color.svtfs_on_surface))
             } else {
                 holder.icon.clearColorFilter()
             }
@@ -356,10 +356,10 @@ class ActionListFragment : Fragment(), RecyclerViewDragDropManager.OnItemDragEve
         private fun bindQuickPin(holder: ListItemHolder, pinned: Boolean) {
             val context = requireContext()
             val tint = if (pinned) {
-                com.svartifoss.snfell.view.LyraAccent.contrastSafe(
-                        context, com.svartifoss.snfell.view.LyraAccent.resolve(context))
+                com.svartifoss.snfell.view.SvtfsAccent.contrastSafe(
+                        context, com.svartifoss.snfell.view.SvtfsAccent.resolve(context))
             } else {
-                ContextCompat.getColor(context, R.color.lyra_text_secondary)
+                ContextCompat.getColor(context, R.color.svtfs_text_secondary)
             }
             holder.quickPin.setColorFilter(tint)
             holder.quickPin.setImageResource(if (pinned) R.drawable.ic_bolt_filled else R.drawable.ic_bolt)

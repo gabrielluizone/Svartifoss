@@ -97,7 +97,7 @@ object WatchPreviewFullScreen {
     }
 
     private fun present(activity: Activity, content: FrameLayout, onDismiss: () -> Unit): Boolean {
-        val dialog = Dialog(activity, R.style.LyraFullScreenPreviewDialog).apply {
+        val dialog = Dialog(activity, R.style.SvtfsFullScreenPreviewDialog).apply {
             setContentView(content, ViewGroup.LayoutParams(
                     ViewGroup.LayoutParams.MATCH_PARENT,
                     ViewGroup.LayoutParams.MATCH_PARENT))

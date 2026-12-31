@@ -11,11 +11,11 @@
 
     <LinearLayout
         android:id="@+id/home_quick_rows"
-        style="@style/LyraWatchHomeList" />
+        style="@style/SvtfsWatchHomeList" />
 
     <TextView
         android:id="@+id/home_quick_screen_heading"
-        style="@style/LyraRowText"
+        style="@style/SvtfsRowText"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:accessibilityHeading="true"
@@ -25,7 +25,7 @@
         android:paddingBottom="6dp"
         android:text="@string/player_section_on_screen"
         android:textAllCaps="true"
-        android:textColor="@color/lyra_accent"
+        android:textColor="@color/svtfs_accent"
         android:textSize="12sp"
         android:textStyle="bold" />
 
@@ -39,12 +39,12 @@
 
     <TextView
         android:id="@+id/home_quick_scope"
-        style="@style/LyraRowText"
+        style="@style/SvtfsRowText"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:gravity="center"
         android:padding="12dp"
-        android:textColor="@color/lyra_text_secondary"
+        android:textColor="@color/svtfs_text_secondary"
         android:textSize="13sp"
         tools:text="Changes are saved to KitKat" />
 

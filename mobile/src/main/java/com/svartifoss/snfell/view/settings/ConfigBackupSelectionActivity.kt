@@ -14,8 +14,8 @@ import com.google.android.material.card.MaterialCardView
 import com.svartifoss.snfell.R
 import com.svartifoss.snfell.config.ConfigBackup
 import com.svartifoss.snfell.config.ConfigBackupSection
-import com.svartifoss.snfell.view.LyraAccent
-import com.svartifoss.snfell.view.LyraActivity
+import com.svartifoss.snfell.view.SvtfsAccent
+import com.svartifoss.snfell.view.SvtfsActivity
 import com.svartifoss.snfell.view.Notice
 import java.io.IOException
 import timber.log.Timber
@@ -26,7 +26,7 @@ import timber.log.Timber
  * This is a separate screen so the list remains readable as the backup grows. Every item is
  * selected initially: choosing Export without changing anything still produces a complete backup.
  */
-class ConfigBackupSelectionActivity : LyraActivity() {
+class ConfigBackupSelectionActivity : SvtfsActivity() {
 
     companion object {
         private const val STATE_SELECTED_SECTIONS = "selectedBackupSections"
@@ -42,7 +42,7 @@ class ConfigBackupSelectionActivity : LyraActivity() {
         restoreSelection(savedInstanceState)
         stylePrimaryButton(findViewById(R.id.button_export))
 
-        val accent = LyraAccent.resolve(this)
+        val accent = SvtfsAccent.resolve(this)
         findViewById<ImageButton>(R.id.button_back).setOnClickListener { finish() }
         findViewById<MaterialButton>(R.id.button_select_all).apply {
             setTextColor(accent)
@@ -68,7 +68,7 @@ class ConfigBackupSelectionActivity : LyraActivity() {
             val checkBox = item.findViewById<CheckBox>(R.id.section_checkbox)
             item.findViewById<TextView>(R.id.section_title).setText(titleFor(section))
             item.findViewById<TextView>(R.id.section_description).setText(descriptionFor(section))
-            checkBox.buttonTintList = ColorStateList.valueOf(LyraAccent.resolve(this))
+            checkBox.buttonTintList = ColorStateList.valueOf(SvtfsAccent.resolve(this))
             checkBox.isChecked = section in selectedSections
             checkBox.setOnCheckedChangeListener { _, checked ->
                 if (checked) selectedSections.add(section) else selectedSections.remove(section)
@@ -132,10 +132,10 @@ class ConfigBackupSelectionActivity : LyraActivity() {
     }
 
     private fun stylePrimaryButton(button: MaterialButton) {
-        val accent = LyraAccent.resolve(this)
+        val accent = SvtfsAccent.resolve(this)
         button.backgroundTintList = ColorStateList.valueOf(accent)
-        button.setTextColor(LyraAccent.foregroundFor(accent))
-        button.iconTint = ColorStateList.valueOf(LyraAccent.foregroundFor(accent))
+        button.setTextColor(SvtfsAccent.foregroundFor(accent))
+        button.iconTint = ColorStateList.valueOf(SvtfsAccent.foregroundFor(accent))
     }
 
     private fun titleFor(section: ConfigBackupSection): Int = when (section) {

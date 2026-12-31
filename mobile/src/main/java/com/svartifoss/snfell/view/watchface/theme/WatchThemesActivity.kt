@@ -31,8 +31,8 @@ import com.google.android.material.textfield.TextInputLayout
 import com.svartifoss.snfell.R
 import com.svartifoss.snfell.common.AppearanceContext
 import com.svartifoss.snfell.common.ThemeAppearance
-import com.svartifoss.snfell.view.LyraAccent
-import com.svartifoss.snfell.view.LyraActivity
+import com.svartifoss.snfell.view.SvtfsAccent
+import com.svartifoss.snfell.view.SvtfsActivity
 import com.svartifoss.snfell.view.SystemBars
 import com.svartifoss.snfell.view.watchface.WatchPreviewView
 import com.svartifoss.snfell.view.watchface.home.WatchLookThumbnailer
@@ -52,7 +52,7 @@ import kotlin.math.roundToInt
  *  their history stay put. */
 typealias ArchivedFaces = com.svartifoss.snfell.common.ArchivedFaces
 
-class WatchThemesActivity : LyraActivity() {
+class WatchThemesActivity : SvtfsActivity() {
 
     private lateinit var repository: WatchThemeRepository
     private lateinit var defaultPrefs: SharedPreferences
@@ -102,7 +102,7 @@ class WatchThemesActivity : LyraActivity() {
         repository = WatchThemeRepository(this)
         defaultPrefs = PreferenceManager.getDefaultSharedPreferences(this)
         repository.captureActive(defaultPrefs)
-        accentColor = LyraAccent.contrastSafe(this, LyraAccent.resolve(this))
+        accentColor = SvtfsAccent.contrastSafe(this, SvtfsAccent.resolve(this))
 
         preview = findViewById(R.id.theme_preview)
         activeName = findViewById(R.id.active_theme_name)
@@ -110,13 +110,13 @@ class WatchThemesActivity : LyraActivity() {
         findViewById<View>(R.id.button_back).setOnClickListener { finish() }
 
         findViewById<MaterialButton>(R.id.button_create_theme).apply {
-            backgroundTintList = ColorStateList.valueOf(LyraAccent.resolve(this@WatchThemesActivity))
-            setTextColor(onAccentColor(LyraAccent.resolve(this@WatchThemesActivity)))
-            iconTint = ColorStateList.valueOf(onAccentColor(LyraAccent.resolve(this@WatchThemesActivity)))
+            backgroundTintList = ColorStateList.valueOf(SvtfsAccent.resolve(this@WatchThemesActivity))
+            setTextColor(onAccentColor(SvtfsAccent.resolve(this@WatchThemesActivity)))
+            iconTint = ColorStateList.valueOf(onAccentColor(SvtfsAccent.resolve(this@WatchThemesActivity)))
             setOnClickListener { showCreateDialog() }
         }
         findViewById<ImageView>(R.id.community_themes_icon).imageTintList =
-                ColorStateList.valueOf(LyraAccent.resolve(this))
+                ColorStateList.valueOf(SvtfsAccent.resolve(this))
         findViewById<MaterialCardView>(R.id.button_browse_community_themes).apply {
             setOnClickListener {
                 onlineThemesLauncher.launch(
@@ -424,7 +424,7 @@ class WatchThemesActivity : LyraActivity() {
         val nameLayout = content.findViewById<TextInputLayout>(R.id.theme_name_layout)
         val nameInput = content.findViewById<TextInputEditText>(R.id.theme_name_input)
         // Cursor/handles/highlight otherwise stay the theme's default sage green, not the accent.
-        LyraAccent.applyToEditText(nameInput, accentColor)
+        SvtfsAccent.applyToEditText(nameInput, accentColor)
         val baseContainer = content.findViewById<LinearLayout>(R.id.base_face_container)
         val spinner = content.findViewById<androidx.appcompat.widget.AppCompatSpinner>(
                 R.id.base_face_spinner)
@@ -436,8 +436,8 @@ class WatchThemesActivity : LyraActivity() {
             showArchived || face !in ArchivedFaces.KEYS || face == initialBaseFace
         }
         val labels = faces.map { WatchThemeRepository.displayNameForFace(this, it) }
-        spinner.adapter = ArrayAdapter(this, R.layout.item_spinner_lyra, labels).apply {
-            // The closed control uses the vertically-centered Lyra item; the expanded list keeps
+        spinner.adapter = ArrayAdapter(this, R.layout.item_spinner_svtfs, labels).apply {
+            // The closed control uses the vertically-centered Svartifoss item; the expanded list keeps
             // the platform dropdown row (checkmark + row height). Passing the dropdown item as the
             // closed view is what left the selected label misaligned against the control.
             setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
@@ -455,7 +455,7 @@ class WatchThemesActivity : LyraActivity() {
                 .create()
         dialog.setOnShowListener {
             // Buttons and the name field's box/label otherwise stay the theme's default sage
-            // green like the EditText cursor did before LyraAccent.applyToEditText above.
+            // green like the EditText cursor did before SvtfsAccent.applyToEditText above.
             dialog.getButton(AlertDialog.BUTTON_POSITIVE).setTextColor(accentColor)
             dialog.getButton(AlertDialog.BUTTON_NEGATIVE).setTextColor(accentColor)
             nameLayout.boxStrokeColor = accentColor
@@ -632,7 +632,7 @@ class WatchThemesActivity : LyraActivity() {
                     icon.setBackgroundResource(R.drawable.circle_icon_bg)
                     icon.setPadding(inset, inset, inset, inset)
                     icon.imageTintList = ColorStateList.valueOf(
-                            if (applied) accentColor else getColor(R.color.lyra_on_surface))
+                            if (applied) accentColor else getColor(R.color.svtfs_on_surface))
                 }
                 if (renderer != null && !renderer.isFresh(key)) renderer.request(key, profile)
             }
@@ -647,7 +647,7 @@ class WatchThemesActivity : LyraActivity() {
                 // Selection is already communicated by the checkmark/status and accent icon.
                 // Keep the card outline neutral so a custom theme row never gains the coloured
                 // frame the user explicitly asked to remove.
-                card.strokeColor = getColor(R.color.lyra_divider)
+                card.strokeColor = getColor(R.color.svtfs_divider)
                 val oneDp = (resources.displayMetrics.density + 0.5f).toInt().coerceAtLeast(1)
                 card.strokeWidth = oneDp
                 card.isSelected = applied

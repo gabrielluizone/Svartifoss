@@ -42,7 +42,7 @@
         android:lineSpacingExtra="1dp"
         android:maxLines="2"
         android:minLines="2"
-        android:textColor="@color/lyra_text_secondary"
+        android:textColor="@color/svtfs_text_secondary"
         android:textSize="10sp"
         tools:text="Skip next" />
 

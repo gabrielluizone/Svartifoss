@@ -36,9 +36,9 @@ import com.svartifoss.snfell.common.CommunityThemeScreenshots
 import com.svartifoss.snfell.common.R as commonR
 import com.svartifoss.snfell.common.SampledBitmaps
 import com.svartifoss.snfell.music.ActiveMediaSessionProvider
-import com.svartifoss.snfell.view.LyraAccent
-import com.svartifoss.snfell.view.LyraActivity
-import com.svartifoss.snfell.view.applyLyraDialogStyling
+import com.svartifoss.snfell.view.SvtfsAccent
+import com.svartifoss.snfell.view.SvtfsActivity
+import com.svartifoss.snfell.view.applySvtfsDialogStyling
 import com.svartifoss.snfell.view.watchface.WatchPreviewFullScreen
 import com.svartifoss.snfell.view.watchface.WatchPreviewView
 import kotlinx.coroutines.CancellationException
@@ -61,7 +61,7 @@ import java.util.Locale
  * the current in-memory album cover on this phone only; no cover, media metadata, or screenshot
  * is sent to Firebase, GitHub, the profile, or the connected watch.
  */
-class CommunityThemeDetailActivity : LyraActivity() {
+class CommunityThemeDetailActivity : SvtfsActivity() {
 
     private enum class PreviewSurface(
             val buttonId: Int,
@@ -195,7 +195,7 @@ class CommunityThemeDetailActivity : LyraActivity() {
     private var reportBusy = false
     private val accentPreferenceListener =
             SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
-                if (LyraAccent.affectsResolvedColor(key) && ::themeActionButton.isInitialized) {
+                if (SvtfsAccent.affectsResolvedColor(key) && ::themeActionButton.isInitialized) {
                     runOnUiThread(::applyCommunityAccent)
                 }
             }
@@ -687,18 +687,18 @@ class CommunityThemeDetailActivity : LyraActivity() {
                 if (!animation.isRunning) animation.start()
             }
         }
-        val accent = LyraAccent.resolve(this)
-        val surface = getColor(R.color.lyra_surface)
+        val accent = SvtfsAccent.resolve(this)
+        val surface = getColor(R.color.svtfs_surface)
         val iconAndText = if (currentUserLiked) {
-            LyraAccent.contrastSafe(accent, surface, minimumContrast = 4.5)
+            SvtfsAccent.contrastSafe(accent, surface, minimumContrast = 4.5)
         } else {
-            getColor(R.color.lyra_on_surface)
+            getColor(R.color.svtfs_on_surface)
         }
         likeButton.iconTint = ColorStateList.valueOf(iconAndText)
         likeButton.setTextColor(iconAndText)
         likeButton.backgroundTintList = ColorStateList.valueOf(Color.TRANSPARENT)
         likeButton.strokeWidth = 0
-        likeButton.rippleColor = ColorStateList.valueOf(getColor(R.color.lyra_ripple))
+        likeButton.rippleColor = ColorStateList.valueOf(getColor(R.color.svtfs_ripple))
         likeButton.alpha = if (parsedProfile != null || likeBusy) 1f else 0.5f
         val likeCountDescription = resources.getQuantityString(
                 R.plurals.online_theme_likes_count,
@@ -718,32 +718,32 @@ class CommunityThemeDetailActivity : LyraActivity() {
     /** The catalogue's aggregated total, moved by whatever this visit actually changed. */
     private fun displayedLikeCount(): Int = (publishedLikes + sessionLikeDelta).coerceAtLeast(0)
 
-    /** Applies the runtime Lyra accent to every control inflated with the static default theme. */
+    /** Applies the runtime Svartifoss accent to every control inflated with the static default theme. */
     private fun applyCommunityAccent() {
         if (!::themeActionButton.isInitialized) return
-        val accent = LyraAccent.resolve(this)
-        val onAccent = LyraAccent.foregroundFor(accent)
-        val surface = getColor(R.color.lyra_surface)
+        val accent = SvtfsAccent.resolve(this)
+        val onAccent = SvtfsAccent.foregroundFor(accent)
+        val surface = getColor(R.color.svtfs_surface)
         val background = PhoneTheme.background(this)
-        val accentText = LyraAccent.contrastSafe(
+        val accentText = SvtfsAccent.contrastSafe(
                 accent,
                 surface,
                 minimumContrast = 4.5)
-        val accentOutlineOnSurface = LyraAccent.contrastSafe(
+        val accentOutlineOnSurface = SvtfsAccent.contrastSafe(
                 accent,
                 surface,
                 minimumContrast = 3.0)
-        val accentOutlineOnBackground = LyraAccent.contrastSafe(
+        val accentOutlineOnBackground = SvtfsAccent.contrastSafe(
                 accent,
                 background,
                 minimumContrast = 3.0)
         val neutralOutline = neutralOutlineOnSurface()
         val removing = installedProfile != null
-        val destructiveContent = LyraAccent.contrastSafe(
+        val destructiveContent = SvtfsAccent.contrastSafe(
                 error.currentTextColor,
                 surface,
                 minimumContrast = 4.5)
-        val destructiveOutline = LyraAccent.contrastSafe(
+        val destructiveOutline = SvtfsAccent.contrastSafe(
                 error.currentTextColor,
                 background,
                 minimumContrast = 3.0)
@@ -763,7 +763,7 @@ class CommunityThemeDetailActivity : LyraActivity() {
             button.backgroundTintList = ColorStateList.valueOf(if (selected) {
                 accent
             } else {
-                getColor(R.color.lyra_surface)
+                getColor(R.color.svtfs_surface)
             })
             button.strokeColor = ColorStateList.valueOf(if (selected) {
                 accentOutlineOnSurface
@@ -775,15 +775,15 @@ class CommunityThemeDetailActivity : LyraActivity() {
         // A tappable name is the accent colour, the same as the gallery card's byline, so the two
         // screens agree about which text in front of you is a link.
         detailAuthor.setTextColor(
-                if (linkedAuthor != null) accentText else getColor(R.color.lyra_text_secondary))
+                if (linkedAuthor != null) accentText else getColor(R.color.svtfs_text_secondary))
         // The report row is a stock TextButton, so its label came from the theme's colorPrimary -
-        // the static Lyra sage, resolved once at inflation and unable to follow the runtime
+        // the static Svartifoss sage, resolved once at inflation and unable to follow the runtime
         // accent. It was the one control on this card still reading green under a custom or
         // album-derived accent. Ripple is set alongside it for the same reason the like button
         // sets one: the default ripple is also drawn from that static primary.
         if (::reportButton.isInitialized) {
             reportButton.setTextColor(accentText)
-            reportButton.rippleColor = ColorStateList.valueOf(getColor(R.color.lyra_ripple))
+            reportButton.rippleColor = ColorStateList.valueOf(getColor(R.color.svtfs_ripple))
         }
         renderLikeAction()
     }
@@ -802,12 +802,12 @@ class CommunityThemeDetailActivity : LyraActivity() {
             NumberFormat.getIntegerInstance(displayLocale()).format(value.coerceAtLeast(0))
 
     private fun neutralOutlineOnSurface(): Int {
-        val surface = getColor(R.color.lyra_surface)
+        val surface = getColor(R.color.svtfs_surface)
         val outlineSeed = ColorUtils.blendARGB(
                 surface,
-                getColor(R.color.lyra_text_secondary),
+                getColor(R.color.svtfs_text_secondary),
                 0.55f)
-        return LyraAccent.contrastSafe(outlineSeed, surface, minimumContrast = 3.0)
+        return SvtfsAccent.contrastSafe(outlineSeed, surface, minimumContrast = 3.0)
     }
 
     @Suppress("DEPRECATION")
@@ -982,9 +982,9 @@ class CommunityThemeDetailActivity : LyraActivity() {
                 }
                 .create()
         dialog.setOnShowListener {
-            dialog.applyLyraDialogStyling(accent = LyraAccent.contrastSafe(
-                    LyraAccent.resolve(this),
-                    getColor(R.color.lyra_surface),
+            dialog.applySvtfsDialogStyling(accent = SvtfsAccent.contrastSafe(
+                    SvtfsAccent.resolve(this),
+                    getColor(R.color.svtfs_surface),
                     minimumContrast = 4.5))
         }
         dialog.show()
@@ -1081,8 +1081,8 @@ class CommunityThemeDetailActivity : LyraActivity() {
                 }
                 .create()
         dialog.setOnShowListener {
-            dialog.applyLyraDialogStyling(
-                    accent = LyraAccent.resolve(this),
+            dialog.applySvtfsDialogStyling(
+                    accent = SvtfsAccent.resolve(this),
                     positiveColor = error.currentTextColor)
         }
         dialog.show()

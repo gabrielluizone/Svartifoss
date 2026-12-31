@@ -21,7 +21,7 @@ import com.svartifoss.snfell.BuildConfig
 import com.svartifoss.snfell.R
 import com.svartifoss.snfell.common.AppIconStyle
 import com.svartifoss.snfell.common.LauncherIconController
-import com.svartifoss.snfell.view.LyraAccent
+import com.svartifoss.snfell.view.SvtfsAccent
 
 /**
  * The "Launcher icon" picker: a [ListPreference] whose dialog shows each choice as the
@@ -76,8 +76,8 @@ class AppIconStylePreference @JvmOverloads constructor(
             val entries = pref.entries ?: emptyArray()
             val values = pref.entryValues ?: emptyArray()
             val selectedIndex = pref.findIndexOfValue(pref.value)
-            val accent = LyraAccent.contrastSafe(requireContext(), LyraAccent.resolve(requireContext()))
-            val onSurface = ContextCompat.getColor(requireContext(), R.color.lyra_on_surface)
+            val accent = SvtfsAccent.contrastSafe(requireContext(), SvtfsAccent.resolve(requireContext()))
+            val onSurface = ContextCompat.getColor(requireContext(), R.color.svtfs_on_surface)
 
             val adapter = object : BaseAdapter() {
                 override fun getCount() = entries.size

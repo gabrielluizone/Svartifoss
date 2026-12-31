@@ -25,7 +25,7 @@
             android:background="?selectableItemBackgroundBorderless"
             android:contentDescription="@string/back"
             android:src="@drawable/ic_arrow_back"
-            android:tint="@color/lyra_on_surface"
+            android:tint="@color/svtfs_on_surface"
             tools:ignore="UseAppTint" />
 
         <com.svartifoss.snfell.view.CenteredLabel
@@ -37,7 +37,7 @@
             android:ellipsize="end"
             android:fontFamily="@font/google_sans"
             android:maxLines="1"
-            android:textColor="@color/lyra_on_surface"
+            android:textColor="@color/svtfs_on_surface"
             android:textSize="18sp"
             android:textStyle="bold"
             tools:text="Mini buttons shape" />
@@ -63,7 +63,7 @@
         android:maxLines="1"
         android:paddingStart="24dp"
         android:paddingEnd="24dp"
-        android:textColor="@color/lyra_on_surface"
+        android:textColor="@color/svtfs_on_surface"
         android:textSize="22sp"
         tools:text="Leaf" />
 
@@ -75,7 +75,7 @@
         android:fontFamily="@font/google_sans"
         android:gravity="center_horizontal"
         android:includeFontPadding="false"
-        android:textColor="@color/lyra_text_secondary"
+        android:textColor="@color/svtfs_text_secondary"
         android:textSize="13sp"
         tools:text="7 of 22" />
 
@@ -110,7 +110,7 @@
             android:layout_height="18dp"
             android:importantForAccessibility="no"
             android:src="@drawable/ic_history"
-            android:tint="@color/lyra_text_secondary"
+            android:tint="@color/svtfs_text_secondary"
             tools:ignore="UseAppTint" />
 
         <com.svartifoss.snfell.view.CenteredLabel
@@ -120,7 +120,7 @@
             android:fontFamily="@font/google_sans"
             android:maxLines="1"
             android:text="@string/visual_choice_restore"
-            android:textColor="@color/lyra_text_secondary"
+            android:textColor="@color/svtfs_text_secondary"
             android:textSize="14sp" />
 
     </LinearLayout>
@@ -128,7 +128,7 @@
     <!-- The same button as "Create theme": full width, filled with the accent (set in code). -->
     <com.google.android.material.button.MaterialButton
         android:id="@+id/choice_use"
-        style="@style/LyraFilledButton"
+        style="@style/SvtfsFilledButton"
         android:layout_width="match_parent"
         android:layout_height="52dp"
         android:layout_marginStart="16dp"

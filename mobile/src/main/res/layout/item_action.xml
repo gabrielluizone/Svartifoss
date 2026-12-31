@@ -31,7 +31,7 @@
         android:orientation="vertical">
 
         <TextView
-            style="@style/LyraRowText"
+            style="@style/SvtfsRowText"
             android:id="@android:id/text1"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -41,12 +41,12 @@
 
         <!-- Only visible for entries that open another chooser (opensMoreOptions) -->
         <TextView
-            style="@style/LyraRowSummary"
+            style="@style/SvtfsRowSummary"
             android:id="@+id/subtitle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="@string/action_opens_more"
-            android:textColor="@color/lyra_text_secondary"
+            android:textColor="@color/svtfs_text_secondary"
             android:textSize="12sp"
             android:visibility="gone"
             tools:visibility="visible" />
@@ -59,7 +59,7 @@
         android:layout_height="20dp"
         android:layout_marginStart="12dp"
         android:src="@drawable/ic_chevron_right"
-        android:tint="@color/lyra_text_secondary"
+        android:tint="@color/svtfs_text_secondary"
         android:visibility="gone"
         tools:ignore="ContentDescription,UseAppTint"
         tools:visibility="visible" />

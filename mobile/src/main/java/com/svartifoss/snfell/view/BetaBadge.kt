@@ -15,8 +15,8 @@ import com.svartifoss.snfell.R
  */
 internal fun TextView.styleAsBetaBadge() {
     val density = resources.displayMetrics.density
-    val accent = LyraAccent.resolve(context)
-    val foreground = LyraAccent.contrastSafe(context, accent)
+    val accent = SvtfsAccent.resolve(context)
+    val foreground = SvtfsAccent.contrastSafe(context, accent)
     setTag(R.id.tag_handles_accent_locally, true)
     setTextColor(foreground)
     background = GradientDrawable().apply {

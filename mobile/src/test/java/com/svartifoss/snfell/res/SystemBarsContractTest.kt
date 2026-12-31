@@ -40,9 +40,9 @@ class SystemBarsContractTest {
     fun `every bottom sheet reaches the end of the screen`() {
         val sheets = sources.filter { " BottomSheetDialog(" in it.readText() }
         assertTrue("No sheets found", sheets.isNotEmpty())
-        val own = sheets.filterNot { "LyraSheet.show(" in it.readText() }
-        assertTrue("Open it with LyraSheet.show: ${own.map { it.name }}", own.isEmpty())
-        assertEquals(listOf("LyraSheet.kt"),
+        val own = sheets.filterNot { "SvtfsSheet.show(" in it.readText() }
+        assertTrue("Open it with SvtfsSheet.show: ${own.map { it.name }}", own.isEmpty())
+        assertEquals(listOf("SvtfsSheet.kt"),
                 sources.filter { "design_bottom_sheet" in it.readText() }.map { it.name })
     }
 }

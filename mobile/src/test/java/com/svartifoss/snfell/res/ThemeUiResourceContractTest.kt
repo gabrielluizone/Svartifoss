@@ -46,25 +46,25 @@ class ThemeUiResourceContractTest {
                 "view/watchface/theme/OnlineThemesActivity.kt").readText()
         val detail = mobileSource(
                 "view/watchface/theme/CommunityThemeDetailActivity.kt").readText()
-        val styling = mobileSource("view/LyraDialogStyling.kt").readText()
+        val styling = mobileSource("view/SvtfsDialogStyling.kt").readText()
         val styles = mobileResource("values/styles.xml").readText()
 
         assertTrue(gallery.contains("AlertDialog.Builder(this)"))
         assertTrue(gallery.contains(".setSingleChoiceItems(labels, selectedIndex)"))
-        assertTrue(gallery.contains("applyLyraDialogStyling"))
+        assertTrue(gallery.contains("applySvtfsDialogStyling"))
         assertFalse(gallery.contains("MaterialAlertDialogBuilder"))
         assertFalse(gallery.contains("R.layout.item_described_choice"))
 
         assertTrue(detail.contains("AlertDialog.Builder(this)"))
         assertTrue(detail.contains("positiveColor = error.currentTextColor"))
-        assertTrue(detail.contains("applyLyraDialogStyling"))
+        assertTrue(detail.contains("applySvtfsDialogStyling"))
         assertFalse(detail.contains("MaterialAlertDialogBuilder"))
 
         assertTrue(styling.contains("CheckedTextView"))
         assertTrue(styling.contains("state_checked"))
-        assertTrue(styles.contains("<style name=\"LyraAlertDialogTheme\""))
+        assertTrue(styles.contains("<style name=\"SvtfsAlertDialogTheme\""))
         assertTrue(styles.contains("<item name=\"alertDialogTheme\">" +
-                "@style/LyraAlertDialogTheme</item>"))
+                "@style/SvtfsAlertDialogTheme</item>"))
     }
 
     @Test
@@ -72,15 +72,15 @@ class ThemeUiResourceContractTest {
         val source = mobileSource(
                 "view/watchface/theme/SubmitCommunityThemeActivity.kt").readText()
 
-        assertTrue(source.contains("LyraAccent.affectsResolvedColor"))
+        assertTrue(source.contains("SvtfsAccent.affectsResolvedColor"))
         assertTrue(source.contains("submitButton.backgroundTintList"))
-        assertTrue(source.contains("LyraAccent.foregroundFor(accent)"))
+        assertTrue(source.contains("SvtfsAccent.foregroundFor(accent)"))
         assertTrue(source.contains("submitButton.iconTint"))
         assertTrue(source.contains("progress.setBarsColor(accentOnBackground)"))
-        assertTrue(source.contains("LyraAccent.applyToEditText(input, accentOnBackground)"))
+        assertTrue(source.contains("SvtfsAccent.applyToEditText(input, accentOnBackground)"))
         assertTrue(source.contains("layout.boxStrokeColor = accentOnBackground"))
         assertTrue(source.contains("layout.setCounterTextColor"))
-        assertTrue(source.contains("dialog.applyLyraDialogStyling"))
+        assertTrue(source.contains("dialog.applySvtfsDialogStyling"))
     }
 
     @Test
@@ -253,7 +253,7 @@ class ThemeUiResourceContractTest {
         assertTrue(source.contains("TypographyEditorModel.searchTargetFor(key)"))
         assertTrue(source.contains("!compactTypography || key == TYPOGRAPHY_EDITOR_CATEGORY"))
         assertTrue(source.contains("root.setTag(R.id.tag_handles_accent_locally, true)"))
-        assertTrue(source.contains("LyraAccent.affectsResolvedColor(baseKey)"))
+        assertTrue(source.contains("SvtfsAccent.affectsResolvedColor(baseKey)"))
         assertTrue(source.contains("typographyEditor?.revealAndPulse("))
         assertTrue(host.contains("view.getTag(R.id.tag_handles_accent_locally) == true"))
     }

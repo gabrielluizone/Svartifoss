@@ -63,7 +63,7 @@ import com.svartifoss.snfell.config.WatchInfoProvider
 import com.svartifoss.snfell.config.buttons.GlobalButtonConfig
 import com.svartifoss.snfell.music.isPlaying
 import com.svartifoss.snfell.notifications.AppGlyphStore
-import com.svartifoss.snfell.view.LyraAccent
+import com.svartifoss.snfell.view.SvtfsAccent
 import com.svartifoss.snfell.view.TitledActivity
 import com.svartifoss.snfell.view.lookup.OnlineLookup
 import com.svartifoss.snfell.view.lookup.OnlineLookupOffer
@@ -898,7 +898,7 @@ class WatchFaceFragment : Fragment() {
             if (start >= 0) {
                 setSpan(
                         ForegroundColorSpan(ContextCompat.getColor(
-                                requireContext(), R.color.lyra_text_secondary)),
+                                requireContext(), R.color.svtfs_text_secondary)),
                         start, start + suffix.length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
             }
         }
@@ -1014,7 +1014,7 @@ class WatchFaceFragment : Fragment() {
         val activity = activity as? MainActivity ?: return
         activity.applyAccentToView(binding.watchTabs)
         binding.watchEditorHome.imageTintList = ColorStateList.valueOf(
-                ContextCompat.getColor(activity, R.color.lyra_on_surface))
+                ContextCompat.getColor(activity, R.color.svtfs_on_surface))
     }
 
     private fun setPreviewNavigationVisible(visible: Boolean) {
@@ -1027,7 +1027,7 @@ class WatchFaceFragment : Fragment() {
             ContextCompat.getDrawable(caption.context, R.drawable.ic_edit)?.mutate()?.apply {
                 val side = (15 * density).roundToInt()
                 setBounds(0, 0, side, side)
-                setTint(ContextCompat.getColor(caption.context, R.color.lyra_text_secondary))
+                setTint(ContextCompat.getColor(caption.context, R.color.svtfs_text_secondary))
             }
         } else null
         caption.setCompoundDrawablesRelative(null, null, pencil, null)

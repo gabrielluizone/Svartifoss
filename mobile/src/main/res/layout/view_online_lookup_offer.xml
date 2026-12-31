@@ -36,7 +36,7 @@
             android:fontFamily="@font/google_sans"
             android:includeFontPadding="false"
             android:lineHeight="20sp"
-            android:textColor="@color/lyra_on_surface"
+            android:textColor="@color/svtfs_on_surface"
             android:textSize="15sp"
             android:textStyle="bold"
             tools:text="@string/online_lookup_shortcuts_title" />
@@ -52,7 +52,7 @@
         android:includeFontPadding="false"
         android:lineHeight="18sp"
         android:paddingEnd="8dp"
-        android:textColor="@color/lyra_text_secondary"
+        android:textColor="@color/svtfs_text_secondary"
         android:textSize="12sp"
         tools:ignore="RtlSymmetry"
         tools:text="@string/online_lookup_shortcuts_message" />
@@ -73,7 +73,7 @@
             android:letterSpacing="0"
             android:text="@string/online_lookup_not_now"
             android:textAllCaps="false"
-            android:textColor="@color/lyra_text_secondary"
+            android:textColor="@color/svtfs_text_secondary"
             android:textSize="14sp" />
 
         <com.google.android.material.button.MaterialButton

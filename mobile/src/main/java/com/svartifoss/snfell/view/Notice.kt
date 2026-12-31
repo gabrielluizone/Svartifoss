@@ -129,7 +129,7 @@ object Notice : Application.ActivityLifecycleCallbacks {
         dismiss(animate = false)
         val card = LayoutInflater.from(activity).inflate(R.layout.view_notice, null) as NoticeCard
         val surface = ContextCompat.getColor(activity, R.color.notice_surface)
-        val accent = LyraAccent.contrastSafe(LyraAccent.resolve(activity), surface, minimumContrast = 3.0)
+        val accent = SvtfsAccent.contrastSafe(SvtfsAccent.resolve(activity), surface, minimumContrast = 3.0)
         val said = message.text(activity)
         card.findViewById<TextView>(R.id.notice_text).text = said
         card.findViewById<TextView>(R.id.notice_detail).apply {
@@ -151,7 +151,7 @@ object Notice : Application.ActivityLifecycleCallbacks {
             if (action != null) {
                 setText(action.label)
                 backgroundTintList = android.content.res.ColorStateList.valueOf(accent)
-                setTextColor(LyraAccent.foregroundFor(accent))
+                setTextColor(SvtfsAccent.foregroundFor(accent))
                 setOnClickListener {
                     dismiss()
                     action.run(activity)

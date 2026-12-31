@@ -18,7 +18,7 @@
         android:importantForAccessibility="no"
         android:includeFontPadding="false"
         android:text="@string/player_controls_icons"
-        android:textColor="@color/lyra_on_surface"
+        android:textColor="@color/svtfs_on_surface"
         android:textSize="14sp" />
 
     <com.google.android.material.checkbox.MaterialCheckBox

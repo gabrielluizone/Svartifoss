@@ -13,11 +13,11 @@ import com.google.android.material.button.MaterialButton
 import com.svartifoss.snfell.R
 import com.svartifoss.snfell.view.Notice
 import com.svartifoss.snfell.view.settings.PhoneTheme
-import com.svartifoss.snfell.view.LyraAccent
-import com.svartifoss.snfell.view.LyraActivity
+import com.svartifoss.snfell.view.SvtfsAccent
+import com.svartifoss.snfell.view.SvtfsActivity
 import com.svartifoss.snfell.view.MusicLoadingBarsView
 import com.svartifoss.snfell.view.SystemBars
-import com.svartifoss.snfell.view.applyLyraDialogStyling
+import com.svartifoss.snfell.view.applySvtfsDialogStyling
 import kotlinx.coroutines.launch
 import timber.log.Timber
 
@@ -34,7 +34,7 @@ import timber.log.Timber
  * not something the moderation flow records yet -- inventing one on this side would be guessing at
  * a verdict rather than reporting it.
  */
-class CommunityThemeSubmissionsActivity : LyraActivity() {
+class CommunityThemeSubmissionsActivity : SvtfsActivity() {
 
     private lateinit var submissions: CommunityThemeSubmissionsRepository
     private lateinit var onlineThemes: OnlineThemesRepository
@@ -53,8 +53,8 @@ class CommunityThemeSubmissionsActivity : LyraActivity() {
         message = findViewById(R.id.submissions_message)
         progress = findViewById(R.id.submissions_progress)
         findViewById<ImageButton>(R.id.button_back).setOnClickListener { finish() }
-        progress.setBarsColor(LyraAccent.contrastSafe(
-                LyraAccent.resolve(this),
+        progress.setBarsColor(SvtfsAccent.contrastSafe(
+                SvtfsAccent.resolve(this),
                 PhoneTheme.background(this),
                 minimumContrast = 3.0))
     }
@@ -170,13 +170,13 @@ class CommunityThemeSubmissionsActivity : LyraActivity() {
 
     private fun statusColor(status: CommunityThemeSubmissionStatus): Int = when (status) {
         CommunityThemeSubmissionStatus.PUBLISHED, CommunityThemeSubmissionStatus.APPROVED ->
-            LyraAccent.contrastSafe(
-                    LyraAccent.resolve(this),
+            SvtfsAccent.contrastSafe(
+                    SvtfsAccent.resolve(this),
                     PhoneTheme.background(this),
                     minimumContrast = 4.5)
         CommunityThemeSubmissionStatus.REJECTED, CommunityThemeSubmissionStatus.WITHDRAWN ->
-            getColor(R.color.lyra_text_secondary)
-        else -> getColor(R.color.lyra_on_surface)
+            getColor(R.color.svtfs_text_secondary)
+        else -> getColor(R.color.svtfs_on_surface)
     }
 
     /**
@@ -198,9 +198,9 @@ class CommunityThemeSubmissionsActivity : LyraActivity() {
                 }
                 .create()
         dialog.setOnShowListener {
-            dialog.applyLyraDialogStyling(accent = LyraAccent.contrastSafe(
-                    LyraAccent.resolve(this),
-                    getColor(R.color.lyra_surface),
+            dialog.applySvtfsDialogStyling(accent = SvtfsAccent.contrastSafe(
+                    SvtfsAccent.resolve(this),
+                    getColor(R.color.svtfs_surface),
                     minimumContrast = 4.5))
         }
         dialog.show()

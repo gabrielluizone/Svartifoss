@@ -27,10 +27,10 @@
     <com.google.android.material.card.MaterialCardView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        app:cardBackgroundColor="@color/lyra_surface"
+        app:cardBackgroundColor="@color/svtfs_surface"
         app:cardCornerRadius="12dp"
         app:cardElevation="0dp"
-        app:strokeColor="@color/lyra_divider"
+        app:strokeColor="@color/svtfs_divider"
         app:strokeWidth="1dp">
 
         <LinearLayout
@@ -50,13 +50,13 @@
                 android:includeFontPadding="false"
                 android:text="@string/category_screen_face"
                 android:textAllCaps="true"
-                android:textColor="@color/lyra_accent"
+                android:textColor="@color/svtfs_accent"
                 android:textSize="12sp"
                 android:textStyle="bold" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/player_editor_face_button"
-                style="@style/LyraGestureButton"
+                style="@style/SvtfsGestureButton"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:minHeight="56dp"
@@ -68,7 +68,7 @@
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/player_editor_screen_theme_button"
-                style="@style/LyraGestureButton"
+                style="@style/SvtfsGestureButton"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:minHeight="56dp"
@@ -96,10 +96,10 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="10dp"
         android:visibility="gone"
-        app:cardBackgroundColor="@color/lyra_surface"
+        app:cardBackgroundColor="@color/svtfs_surface"
         app:cardCornerRadius="12dp"
         app:cardElevation="0dp"
-        app:strokeColor="@color/lyra_divider"
+        app:strokeColor="@color/svtfs_divider"
         app:strokeWidth="1dp"
         tools:visibility="visible">
 
@@ -120,7 +120,7 @@
                 android:includeFontPadding="false"
                 android:text="@string/category_wf_metadata"
                 android:textAllCaps="true"
-                android:textColor="@color/lyra_accent"
+                android:textColor="@color/svtfs_accent"
                 android:textSize="12sp"
                 android:textStyle="bold" />
 
@@ -150,10 +150,10 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="10dp"
-        app:cardBackgroundColor="@color/lyra_surface"
+        app:cardBackgroundColor="@color/svtfs_surface"
         app:cardCornerRadius="12dp"
         app:cardElevation="0dp"
-        app:strokeColor="@color/lyra_divider"
+        app:strokeColor="@color/svtfs_divider"
         app:strokeWidth="1dp">
 
         <LinearLayout
@@ -173,7 +173,7 @@
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/player_editor_reset_button"
-                style="@style/LyraGestureButton"
+                style="@style/SvtfsGestureButton"
                 android:layout_width="match_parent"
                 android:layout_height="48dp"
                 android:layout_marginStart="10dp"

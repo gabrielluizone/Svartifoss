@@ -2,10 +2,10 @@
 <!-- The empty attach slot: a dashed circle, so its shape already says what will land in it. -->
 <shape xmlns:android="http://schemas.android.com/apk/res/android"
     android:shape="oval">
-    <solid android:color="?attr/lyraPageBackground" />
+    <solid android:color="?attr/svtfsPageBackground" />
     <stroke
         android:width="1dp"
-        android:color="@color/lyra_divider"
+        android:color="@color/svtfs_divider"
         android:dashGap="4dp"
         android:dashWidth="6dp" />
 </shape>

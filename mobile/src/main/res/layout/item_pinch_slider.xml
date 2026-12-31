@@ -7,7 +7,7 @@
         app:layout_constraintEnd_toStartOf="@id/value" />
     <TextView android:id="@+id/value" style="@style/PinchBody"
         android:layout_width="wrap_content" android:gravity="end" android:textAlignment="viewEnd"
-        android:textColor="@color/lyra_on_surface"
+        android:textColor="@color/svtfs_on_surface"
         app:layout_constraintEnd_toEndOf="parent" app:layout_constraintBaseline_toBaselineOf="@id/label" />
     <androidx.constraintlayout.widget.Barrier android:id="@+id/heading_bottom"
         android:layout_width="wrap_content" android:layout_height="wrap_content"

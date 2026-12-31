@@ -8,7 +8,7 @@ import org.junit.Test
 import org.w3c.dom.Element
 
 /**
- * A stock text button takes its label colour from the theme's `colorPrimary`, which the Lyra theme
+ * A stock text button takes its label colour from the theme's `colorPrimary`, which the Svartifoss theme
  * resolves once at inflation to the static sage. Every community-theme screen therefore re-tints
  * its controls at runtime, because the accent on screen can be a colour the user picked or one
  * pulled out of the album art - and a control that missed that pass is the only green thing in
@@ -77,7 +77,7 @@ class CommunityThemeAccentCoverageTest {
         if (problems.isNotEmpty()) {
             fail("Community-theme text buttons left on the static theme accent:\n  " +
                     problems.joinToString("\n  ") +
-                    "\nA text button's label comes from colorPrimary, so it stays the static Lyra " +
+                    "\nA text button's label comes from colorPrimary, so it stays the static Svartifoss " +
                     "sage under a custom or album-derived accent. Tint it in the screen's accent " +
                     "function, next to the controls that are already there.")
         }

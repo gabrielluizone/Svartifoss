@@ -9,21 +9,21 @@
         android:id="@+id/actions_tabs"
         android:layout_width="match_parent"
         android:layout_height="48dp"
-        android:background="?attr/lyraPageBackground"
+        android:background="?attr/svtfsPageBackground"
         app:tabGravity="fill"
-        app:tabIndicatorColor="@color/lyra_accent"
+        app:tabIndicatorColor="@color/svtfs_accent"
         app:tabIndicatorFullWidth="false"
         app:tabMode="fixed"
-        app:tabRippleColor="@color/lyra_ripple"
-        app:tabSelectedTextColor="@color/lyra_accent"
-        app:tabSelectedTextAppearance="@style/LyraTabText"
-        app:tabTextAppearance="@style/LyraTabText"
-        app:tabTextColor="@color/lyra_text_secondary" />
+        app:tabRippleColor="@color/svtfs_ripple"
+        app:tabSelectedTextColor="@color/svtfs_accent"
+        app:tabSelectedTextAppearance="@style/SvtfsTabText"
+        app:tabTextAppearance="@style/SvtfsTabText"
+        app:tabTextColor="@color/svtfs_text_secondary" />
 
     <View
         android:layout_width="match_parent"
         android:layout_height="1dp"
-        android:background="@color/lyra_divider" />
+        android:background="@color/svtfs_divider" />
 
     <androidx.viewpager2.widget.ViewPager2
         android:id="@+id/actions_pager"

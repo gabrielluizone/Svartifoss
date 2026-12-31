@@ -15,17 +15,17 @@ import com.svartifoss.snfell.R
 import com.svartifoss.snfell.actions.PhoneAction
 import com.svartifoss.snfell.config.CustomIconStorage
 import com.svartifoss.snfell.databinding.PopupActionEditorBinding
-import com.svartifoss.snfell.view.LyraAccent
-import com.svartifoss.snfell.view.applyLyraDialogStyling
+import com.svartifoss.snfell.view.SvtfsAccent
+import com.svartifoss.snfell.view.applySvtfsDialogStyling
 import com.svartifoss.snfell.view.showRoundCover
 import com.svartifoss.snfell.view.actionconfigs.ActionConfigFragment
 import com.svartifoss.snfell.view.buttonconfig.ActionPickerActivity
 import com.matejdro.wearutils.miscutils.BitmapUtils
-import com.svartifoss.snfell.view.LyraActivity
+import com.svartifoss.snfell.view.SvtfsActivity
 import dagger.android.AndroidInjection
 import javax.inject.Inject
 
-class ActionEditorActivity : LyraActivity() {
+class ActionEditorActivity : SvtfsActivity() {
 
     companion object {
         const val EXTRA_ACTION = "Action"
@@ -82,13 +82,13 @@ class ActionEditorActivity : LyraActivity() {
      *  custom, or default) themselves. OK gets it too: without an explicit color it fell back
      *  to the theme's static colorPrimary green, clashing with the resolved accent on Delete.
      *  The name box's cursor/selection handles and box outline are the same static theme green
-     *  otherwise - LyraAccent.applyToEditText plus boxStrokeColor is the same pairing already
+     *  otherwise - SvtfsAccent.applyToEditText plus boxStrokeColor is the same pairing already
      *  used by the shortcut editor and theme name box. */
     private fun applyCustomAccent() {
-        val color = LyraAccent.resolve(this)
+        val color = SvtfsAccent.resolve(this)
         binding.deleteButton.setTextColor(color)
         binding.okButton.setTextColor(color)
-        LyraAccent.applyToEditText(binding.nameBox, color)
+        SvtfsAccent.applyToEditText(binding.nameBox, color)
         binding.nameBoxLayout.boxStrokeColor = color
     }
 
@@ -152,7 +152,7 @@ class ActionEditorActivity : LyraActivity() {
     private fun swapIcon() {
         com.svartifoss.snfell.view.BuiltInIconPicker.show(
                 this,
-                com.svartifoss.snfell.view.LyraAccent.resolve(this),
+                com.svartifoss.snfell.view.SvtfsAccent.resolve(this),
                 onIconPicked = { uri, bitmap ->
                     val action = currentAction ?: return@show
                     action.customIconUri = uri
@@ -185,7 +185,7 @@ class ActionEditorActivity : LyraActivity() {
                     .setMessage(R.string.icon_selection_no_icon_pack)
                     .setPositiveButton(android.R.string.ok, null)
                     .show()
-                    .applyLyraDialogStyling()
+                    .applySvtfsDialogStyling()
         }
     }
 
@@ -201,7 +201,7 @@ class ActionEditorActivity : LyraActivity() {
                             REQUEST_CODE_PICK_ACTION)
                 }
                 .show()
-                .applyLyraDialogStyling()
+                .applySvtfsDialogStyling()
 
     }
 
@@ -219,7 +219,7 @@ class ActionEditorActivity : LyraActivity() {
             binding.icon.scaleType = ImageView.ScaleType.FIT_CENTER
             if (currentAction.iconTintable) {
                 // Theme-aware, not Color.BLACK - black icons vanish on the dark dialog surface.
-                binding.icon.setColorFilter(ContextCompat.getColor(this, R.color.lyra_on_surface))
+                binding.icon.setColorFilter(ContextCompat.getColor(this, R.color.svtfs_on_surface))
             } else {
                 binding.icon.clearColorFilter()
             }

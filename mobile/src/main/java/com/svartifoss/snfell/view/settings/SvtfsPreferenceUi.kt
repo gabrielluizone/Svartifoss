@@ -26,23 +26,23 @@ import androidx.fragment.app.Fragment
 import androidx.preference.PreferenceFragmentCompat
 import androidx.preference.PreferenceManager
 import com.svartifoss.snfell.R
-import com.svartifoss.snfell.view.LyraAccent
+import com.svartifoss.snfell.view.SvtfsAccent
 import com.svartifoss.snfell.view.Notice
-import com.svartifoss.snfell.view.applyLyraDialogStyling
+import com.svartifoss.snfell.view.applySvtfsDialogStyling
 import com.svartifoss.snfell.view.mainactivity.MainActivity
 import com.matejdro.wearutils.preferences.compat.PreferenceFragmentCompatEx
 import com.svartifoss.snfell.view.NEUTRAL_WATCH_ACCENT
 
 /**
- * Lyra-styled preference UI helpers shared by the settings screens ([MiscSettingsFragment],
+ * Svartifoss-styled preference UI helpers shared by the settings screens ([MiscSettingsFragment],
  * the watch face customization screen) - the HSV color picker dialog and the runtime-accent
  * tinting of preference dialogs.
  */
 
-/** The accent currently on screen (dynamic album-art color included) - LyraAccent.resolve
+/** The accent currently on screen (dynamic album-art color included) - SvtfsAccent.resolve
  *  reads a persisted snapshot that can lag behind what's actually displayed. */
-internal fun Fragment.lyraRuntimeAccent(): Int =
-        (activity as? MainActivity)?.currentAccentColor() ?: LyraAccent.resolve(requireContext())
+internal fun Fragment.svtfsRuntimeAccent(): Int =
+        (activity as? MainActivity)?.currentAccentColor() ?: SvtfsAccent.resolve(requireContext())
 
 internal fun parseHexOrDefault(hex: String?): Int = if (hex != null) {
     try { Color.parseColor(hex) } catch (ignored: Exception) { NEUTRAL_WATCH_ACCENT }
@@ -66,7 +66,7 @@ private fun hexOf(color: Int): String = String.format("#%06X", 0xFFFFFF and colo
  * The whole thing scrolls, because it has grown past the height of a dialog on a short screen or a
  * large font scale. See HSVColorPickerView.onTouchEvent for the half of that which is not free.
  */
-internal fun Fragment.showLyraColorPickerDialog(
+internal fun Fragment.showSvtfsColorPickerDialog(
         initialColor: Int,
         onReset: () -> Unit,
         onApply: (String) -> Unit,
@@ -76,8 +76,8 @@ internal fun Fragment.showLyraColorPickerDialog(
     val ctx = requireContext()
     val dp = ctx.resources.displayMetrics.density
     val prefs = PreferenceManager.getDefaultSharedPreferences(ctx)
-    val secondary = ContextCompat.getColor(ctx, R.color.lyra_text_secondary)
-    val onSurface = ContextCompat.getColor(ctx, R.color.lyra_on_surface)
+    val secondary = ContextCompat.getColor(ctx, R.color.svtfs_text_secondary)
+    val onSurface = ContextCompat.getColor(ctx, R.color.svtfs_on_surface)
 
     val previewSwatch = View(ctx).apply {
         background = GradientDrawable().apply {
@@ -259,8 +259,8 @@ internal fun Fragment.showLyraColorPickerDialog(
     dialog.window?.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_STATE_HIDDEN)
 
     // Same runtime-accent treatment the preference dialogs get in
-    // tintOpenLyraPreferenceDialog - this dialog is built directly, so tint it here.
-    val accent = lyraRuntimeAccent()
+    // tintOpenSvtfsPreferenceDialog - this dialog is built directly, so tint it here.
+    val accent = svtfsRuntimeAccent()
     dialog.getButton(AlertDialog.BUTTON_POSITIVE)?.setTextColor(accent)
     dialog.getButton(AlertDialog.BUTTON_NEGATIVE)?.setTextColor(secondary)
     dialog.getButton(AlertDialog.BUTTON_NEUTRAL)?.setTextColor(secondary)
@@ -271,7 +271,7 @@ internal fun Fragment.showLyraColorPickerDialog(
  * with the accent currently on screen - dialogs inflate with the static theme colors. Call from
  * [PreferenceFragmentCompat.onDisplayPreferenceDialog] via `view?.post { ... }`.
  */
-internal fun PreferenceFragmentCompat.tintOpenLyraPreferenceDialog(attempt: Int = 0) {
+internal fun PreferenceFragmentCompat.tintOpenSvtfsPreferenceDialog(attempt: Int = 0) {
     // The dialog fragment show() is an async commit - force it through so the dialog
     // exists on the very first attempt instead of racing it.
     if (attempt == 0) {
@@ -294,10 +294,10 @@ internal fun PreferenceFragmentCompat.tintOpenLyraPreferenceDialog(attempt: Int 
     // marks included, in the static theme color.
     if (dialog == null || !dialog.isShowing) {
         if (attempt < 20) {
-            view?.postDelayed({ tintOpenLyraPreferenceDialog(attempt + 1) }, 50L)
+            view?.postDelayed({ tintOpenSvtfsPreferenceDialog(attempt + 1) }, 50L)
         }
         return
     }
 
-    dialog.applyLyraDialogStyling(accent = lyraRuntimeAccent())
+    dialog.applySvtfsDialogStyling(accent = svtfsRuntimeAccent())
 }

@@ -16,7 +16,7 @@ import com.google.android.material.button.MaterialButton
 import com.svartifoss.snfell.R
 import com.svartifoss.snfell.common.AdaptiveTextContrast
 import com.svartifoss.snfell.setup.SetupCheckActivity
-import com.svartifoss.snfell.view.LyraAccent
+import com.svartifoss.snfell.view.SvtfsAccent
 import com.svartifoss.snfell.view.TitledActivity
 import com.svartifoss.snfell.common.R as commonR
 import com.svartifoss.snfell.view.SystemBars
@@ -38,10 +38,10 @@ class TutorialFragment : Fragment() {
 
         // This is a standalone Activity, outside MainActivity's live accent traversal, so every
         // accent-coloured element here needs its own one-shot resolve - the layout's own
-        // @color/lyra_accent is the static Lyra default and would stay sage under any other
+        // @color/svtfs_accent is the static Svartifoss default and would stay sage under any other
         // accent. Resolved once and passed down rather than re-read per card: resolve() reads
         // SharedPreferences, and bindCard used to call it twice for each of the twelve cards.
-        val accent = LyraAccent.resolve(requireContext())
+        val accent = SvtfsAccent.resolve(requireContext())
         view.findViewById<TextView>(R.id.tutorial_tip).setTextColor(accent)
         view.findViewById<MaterialButton>(R.id.button_setup_check).apply {
             backgroundTintList = ColorStateList.valueOf(accent)

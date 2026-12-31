@@ -203,7 +203,7 @@ class AppIconStyleContractTest {
         assertEquals("@drawable/traco", items["android:windowSplashScreenAnimatedIcon"])
         val animation = text("mobile/src/main/java/com/svartifoss/snfell/view/mainactivity/OpeningAnimation.kt")
         assertTrue("R.drawable.traco" in animation)
-        assertTrue("The overlay should pick up the current accent", "LyraAccent.resolve(" in animation)
+        assertTrue("The overlay should pick up the current accent", "SvtfsAccent.resolve(" in animation)
         val drawing = xml("mobile/src/main/res/drawable/traco.xml")
         val mark = drawing.documentElement.attr("android:drawable")
         assertEquals("@drawable/traco_mark", mark)

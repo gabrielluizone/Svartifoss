@@ -33,12 +33,12 @@
             android:fontFamily="@font/google_sans"
             android:lineSpacingMultiplier="1.15"
             android:text="@string/tutorial_intro"
-            android:textColor="@color/lyra_pref_summary"
+            android:textColor="@color/svtfs_pref_summary"
             android:textSize="14sp" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/button_setup_check"
-            style="@style/LyraFilledButton"
+            style="@style/SvtfsFilledButton"
             android:layout_width="wrap_content"
             android:layout_height="48dp"
             android:layout_marginStart="20dp"
@@ -55,12 +55,12 @@
             android:layout_marginStart="20dp"
             android:layout_marginTop="18dp"
             android:layout_marginEnd="20dp"
-            android:background="@drawable/dialog_bg_lyra"
+            android:background="@drawable/dialog_bg_svtfs"
             android:fontFamily="@font/google_sans"
             android:lineSpacingMultiplier="1.15"
             android:padding="16dp"
             android:text="@string/tutorial_tip"
-            android:textColor="@color/lyra_accent"
+            android:textColor="@color/svtfs_accent"
             android:textSize="13sp"
             android:textStyle="bold" />
 

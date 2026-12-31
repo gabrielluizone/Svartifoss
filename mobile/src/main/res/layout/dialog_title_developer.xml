@@ -33,7 +33,7 @@
         android:fontFamily="@font/google_sans"
         android:includeFontPadding="false"
         android:text="@string/about_developer_dialog_title"
-        android:textColor="@color/lyra_on_surface"
+        android:textColor="@color/svtfs_on_surface"
         android:textSize="19sp" />
 
 </LinearLayout>

@@ -77,7 +77,7 @@ internal class PlaybackGlyphs(val face: String, private val store: FaceScopedPre
 
     fun bind(body: LinearLayout, accent: Int, onChange: () -> Unit) {
         val context = body.context
-        val ink = ContextCompat.getColor(context, R.color.lyra_on_surface)
+        val ink = ContextCompat.getColor(context, R.color.svtfs_on_surface)
         fun dp(value: Int) = (value * context.resources.displayMetrics.density).roundToInt()
         val names = context.resources.getStringArray(R.array.wear_transport_icon_entries)
 

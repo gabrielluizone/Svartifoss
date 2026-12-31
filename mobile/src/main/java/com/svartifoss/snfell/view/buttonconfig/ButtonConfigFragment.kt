@@ -21,7 +21,7 @@ import androidx.fragment.app.viewModels
 import androidx.lifecycle.Observer
 import androidx.preference.PreferenceManager
 import androidx.appcompat.app.AlertDialog
-import com.svartifoss.snfell.view.applyLyraDialogStyling
+import com.svartifoss.snfell.view.applySvtfsDialogStyling
 import com.svartifoss.snfell.R
 import com.svartifoss.snfell.actions.PhoneAction
 import com.svartifoss.snfell.common.CenterButton
@@ -199,7 +199,7 @@ class ButtonConfigFragment : Fragment(), FourWayTouchLayout.UserActionListener {
                                 viewModel.buttonConfigProvider, viewModel.watchInfoProvider.value?.watchInfo)
                     }
                     .show()
-                    .applyLyraDialogStyling()
+                    .applySvtfsDialogStyling()
         }
     }
 
@@ -224,7 +224,7 @@ class ButtonConfigFragment : Fragment(), FourWayTouchLayout.UserActionListener {
         val link = binding.controlsShared
         link.setTag(R.id.tag_uses_accent, shared)
         link.imageTintList = ContextCompat.getColorStateList(requireContext(),
-                if (shared) R.color.lyra_accent else R.color.lyra_text_secondary)
+                if (shared) R.color.svtfs_accent else R.color.svtfs_text_secondary)
         (activity as? MainActivity)?.applyAccentToView(link)
     }
 
@@ -489,7 +489,7 @@ class ButtonConfigFragment : Fragment(), FourWayTouchLayout.UserActionListener {
             }
 
             // Tint to the theme's on-surface color so icons stay visible in both light and dark mode.
-            icon?.setTint(ContextCompat.getColor(requireContext(), R.color.lyra_on_surface))
+            icon?.setTint(ContextCompat.getColor(requireContext(), R.color.svtfs_on_surface))
 
             val buttonBinding = ItemWatchButtonBinding.inflate(inflater, binding.watchButtonContainer, true)
 
@@ -598,8 +598,8 @@ class ButtonConfigFragment : Fragment(), FourWayTouchLayout.UserActionListener {
         actionSummary: String = phoneAction?.title ?: getString(R.string.no_action)
     ) {
         val isNotSet = phoneAction == null
-        val primaryColor = ContextCompat.getColor(requireContext(), R.color.lyra_on_surface)
-        val mutedColor = ContextCompat.getColor(requireContext(), R.color.lyra_text_secondary)
+        val primaryColor = ContextCompat.getColor(requireContext(), R.color.svtfs_on_surface)
+        val mutedColor = ContextCompat.getColor(requireContext(), R.color.svtfs_text_secondary)
 
         val icon = if (isNotSet) {
             ContextCompat.getDrawable(requireContext(), tile.defaultIconRes)

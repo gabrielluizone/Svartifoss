@@ -1,27 +1,27 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
 
-    <!-- Lyra Control — Material Design 2, day/night adaptive -->
+    <!-- Svartifoss Control — Material Design 2, day/night adaptive -->
     <style name="AppTheme" parent="Theme.MaterialComponents.DayNight.NoActionBar">
-        <item name="colorPrimary">@color/lyra_accent</item>
-        <item name="colorPrimaryDark">@color/lyra_sage_dark</item>
-        <item name="colorAccent">@color/lyra_accent</item>
-        <item name="colorSurface">@color/lyra_surface</item>
-        <item name="colorOnSurface">@color/lyra_on_surface</item>
-        <item name="lyraPageBackground">@color/lyra_background</item>
-        <item name="android:colorBackground">?attr/lyraPageBackground</item>
-        <item name="android:textColorPrimary">@color/lyra_text_primary_selector</item>
-        <item name="android:textColorSecondary">@color/lyra_text_secondary</item>
+        <item name="colorPrimary">@color/svtfs_accent</item>
+        <item name="colorPrimaryDark">@color/svtfs_sage_dark</item>
+        <item name="colorAccent">@color/svtfs_accent</item>
+        <item name="colorSurface">@color/svtfs_surface</item>
+        <item name="colorOnSurface">@color/svtfs_on_surface</item>
+        <item name="svtfsPageBackground">@color/svtfs_background</item>
+        <item name="android:colorBackground">?attr/svtfsPageBackground</item>
+        <item name="android:textColorPrimary">@color/svtfs_text_primary_selector</item>
+        <item name="android:textColorSecondary">@color/svtfs_text_secondary</item>
         <!-- Ripple e controles: Sage em vez de roxo -->
-        <item name="colorControlNormal">@color/lyra_on_surface</item>
-        <item name="colorControlActivated">@color/lyra_accent</item>
-        <item name="colorControlHighlight">@color/lyra_ripple</item>
-        <item name="colorSwitchThumbNormal">@color/lyra_stone</item>
-        <item name="switchStyle">@style/LyraSwitch</item>
-        <item name="buttonBarButtonStyle">@style/LyraDialogButton</item>
-        <item name="alertDialogTheme">@style/LyraAlertDialogTheme</item>
+        <item name="colorControlNormal">@color/svtfs_on_surface</item>
+        <item name="colorControlActivated">@color/svtfs_accent</item>
+        <item name="colorControlHighlight">@color/svtfs_ripple</item>
+        <item name="colorSwitchThumbNormal">@color/svtfs_stone</item>
+        <item name="switchStyle">@style/SvtfsSwitch</item>
+        <item name="buttonBarButtonStyle">@style/SvtfsDialogButton</item>
+        <item name="alertDialogTheme">@style/SvtfsAlertDialogTheme</item>
         <!-- Status bar adaptável ao modo -->
-        <item name="android:statusBarColor">?attr/lyraPageBackground</item>
+        <item name="android:statusBarColor">?attr/svtfsPageBackground</item>
         <item name="android:windowLightStatusBar">@bool/is_light_mode</item>
         <!-- The navigation (gesture) bar follows the app the same way, instead of the platform's
              black strip under the bottom bar; see system_navigation_bar for older Android. -->
@@ -30,41 +30,41 @@
         <!-- Typography -->
         <item name="android:fontFamily">@font/google_sans</item>
         <item name="fontFamily">@font/google_sans</item>
-        <item name="preferenceTheme">@style/LyraPreferenceTheme</item>
+        <item name="preferenceTheme">@style/SvtfsPreferenceTheme</item>
     </style>
 
     <!-- Override page backgrounds only. Dialog windows retain their shape and surface,
          and the transparent queue window can still float over another app. -->
-    <style name="LyraOled">
-        <item name="lyraPageBackground">@color/black</item>
+    <style name="SvtfsOled">
+        <item name="svtfsPageBackground">@color/black</item>
         <item name="android:navigationBarColor">@color/black</item>
     </style>
 
-    <style name="LyraSwitch" parent="Widget.MaterialComponents.CompoundButton.Switch">
-        <item name="track">@drawable/lyra_switch_track</item>
+    <style name="SvtfsSwitch" parent="Widget.MaterialComponents.CompoundButton.Switch">
+        <item name="track">@drawable/svtfs_switch_track</item>
     </style>
 
-    <style name="LyraPreferenceTheme" parent="@style/PreferenceThemeOverlay.v14.Material">
-        <item name="preferenceCategoryStyle">@style/LyraPreferenceCategory</item>
-        <item name="preferenceCategoryTitleTextAppearance">@style/LyraPrefCategoryText</item>
+    <style name="SvtfsPreferenceTheme" parent="@style/PreferenceThemeOverlay.v14.Material">
+        <item name="preferenceCategoryStyle">@style/SvtfsPreferenceCategory</item>
+        <item name="preferenceCategoryTitleTextAppearance">@style/SvtfsPrefCategoryText</item>
     </style>
 
-    <style name="LyraPreferenceCategory" parent="@style/Preference.Category">
+    <style name="SvtfsPreferenceCategory" parent="@style/Preference.Category">
         <item name="android:layout">@layout/pref_category_header</item>
     </style>
 
     <!-- Let the line metrics set the height. Keep the gap on the optional summary so it
          disappears with the summary, including for large type and multiline titles. -->
-    <style name="LyraRowText">
+    <style name="SvtfsRowText">
         <item name="android:fontFamily">@font/google_sans</item>
         <item name="android:includeFontPadding">false</item>
     </style>
 
-    <style name="LyraRowSummary" parent="LyraRowText">
+    <style name="SvtfsRowSummary" parent="SvtfsRowText">
         <item name="android:layout_marginTop">3dp</item>
     </style>
 
-    <style name="LyraWatchHomeList">
+    <style name="SvtfsWatchHomeList">
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">wrap_content</item>
         <item name="android:divider">@drawable/editor_row_divider</item>
@@ -73,12 +73,12 @@
         <item name="android:showDividers">middle</item>
     </style>
 
-    <style name="LyraPrefCategoryText" parent="TextAppearance.AppCompat.Small">
-        <item name="android:textColor">@color/lyra_accent</item>
+    <style name="SvtfsPrefCategoryText" parent="TextAppearance.AppCompat.Small">
+        <item name="android:textColor">@color/svtfs_accent</item>
         <item name="android:textAllCaps">true</item>
     </style>
 
-    <style name="LyraToolbarTitle" parent="TextAppearance.Widget.AppCompat.Toolbar.Title">
+    <style name="SvtfsToolbarTitle" parent="TextAppearance.Widget.AppCompat.Toolbar.Title">
         <item name="android:textStyle">bold</item>
         <item name="android:fontFamily">@font/google_sans</item>
         <item name="android:textSize">18sp</item>
@@ -86,7 +86,7 @@
     </style>
 
     <style name="AppTheme.NoActionBar">
-        <item name="android:statusBarColor">?attr/lyraPageBackground</item>
+        <item name="android:statusBarColor">?attr/svtfsPageBackground</item>
         <item name="android:windowLightStatusBar">@bool/is_light_mode</item>
     </style>
 
@@ -99,7 +99,7 @@
     <!-- The window behind the notification's queue dialog (PlaybackQueueActivity): nothing at all. The
          dialog is the only thing drawn, so it floats over whatever was on screen - the launcher,
          another app - and closing it leaves the user exactly there. The status bar is transparent
-         for the same reason: the opaque Lyra colour AppTheme gives it would be painted over the
+         for the same reason: the opaque Svartifoss colour AppTheme gives it would be painted over the
          app underneath. -->
     <style name="AppTheme.Transparent" parent="AppTheme">
         <item name="android:windowIsTranslucent">true</item>
@@ -126,34 +126,34 @@
          non-floating - desktop/PC modes do exactly that - fell through all three and took
          ActionEditorActivity down on launch. Claiming the no-title branch never reaches that
          question. The title strip it gives up is one neither dialog activity ever set. -->
-    <style name="LyraDialogBase" parent="Theme.MaterialComponents.DayNight.Dialog">
-        <item name="lyraPageBackground">@color/lyra_background</item>
+    <style name="SvtfsDialogBase" parent="Theme.MaterialComponents.DayNight.Dialog">
+        <item name="svtfsPageBackground">@color/svtfs_background</item>
         <item name="windowNoTitle">true</item>
         <item name="android:windowNoTitle">true</item>
-        <item name="colorPrimary">@color/lyra_accent</item>
-        <item name="colorPrimaryDark">@color/lyra_sage_dark</item>
-        <item name="colorAccent">@color/lyra_accent</item>
-        <item name="colorSurface">@color/lyra_surface</item>
-        <item name="colorOnSurface">@color/lyra_on_surface</item>
-        <item name="android:colorBackground">@color/lyra_surface</item>
-        <item name="android:windowBackground">@drawable/dialog_bg_lyra</item>
-        <item name="android:textColorPrimary">@color/lyra_text_primary_selector</item>
-        <item name="android:textColorSecondary">@color/lyra_text_secondary</item>
-        <item name="colorControlNormal">@color/lyra_on_surface</item>
-        <item name="colorControlActivated">@color/lyra_accent</item>
-        <item name="colorControlHighlight">@color/lyra_ripple</item>
-        <item name="switchStyle">@style/LyraSwitch</item>
-        <item name="buttonBarButtonStyle">@style/LyraDialogButton</item>
-        <item name="alertDialogTheme">@style/LyraAlertDialogTheme</item>
+        <item name="colorPrimary">@color/svtfs_accent</item>
+        <item name="colorPrimaryDark">@color/svtfs_sage_dark</item>
+        <item name="colorAccent">@color/svtfs_accent</item>
+        <item name="colorSurface">@color/svtfs_surface</item>
+        <item name="colorOnSurface">@color/svtfs_on_surface</item>
+        <item name="android:colorBackground">@color/svtfs_surface</item>
+        <item name="android:windowBackground">@drawable/dialog_bg_svtfs</item>
+        <item name="android:textColorPrimary">@color/svtfs_text_primary_selector</item>
+        <item name="android:textColorSecondary">@color/svtfs_text_secondary</item>
+        <item name="colorControlNormal">@color/svtfs_on_surface</item>
+        <item name="colorControlActivated">@color/svtfs_accent</item>
+        <item name="colorControlHighlight">@color/svtfs_ripple</item>
+        <item name="switchStyle">@style/SvtfsSwitch</item>
+        <item name="buttonBarButtonStyle">@style/SvtfsDialogButton</item>
+        <item name="alertDialogTheme">@style/SvtfsAlertDialogTheme</item>
         <item name="android:fontFamily">@font/google_sans</item>
         <item name="fontFamily">@font/google_sans</item>
     </style>
 
-    <!-- The enlarged watch miniature. Deliberately not LyraDialogBase: that one paints the
+    <!-- The enlarged watch miniature. Deliberately not SvtfsDialogBase: that one paints the
          rounded 12dp card every ordinary dialog sits in, and here the content *is* the whole
          screen, so the card's corners and inset would frame a face that should be floating on
          the app background. No title bar, no dim scrim over an opaque full-screen background. -->
-    <style name="LyraFullScreenPreviewDialog" parent="Theme.MaterialComponents.DayNight.Dialog">
+    <style name="SvtfsFullScreenPreviewDialog" parent="Theme.MaterialComponents.DayNight.Dialog">
         <item name="android:windowNoTitle">true</item>
         <item name="android:windowBackground">@android:color/transparent</item>
         <item name="android:windowIsFloating">false</item>
@@ -166,23 +166,23 @@
     <!-- The picture picker (VisualChoiceDialog): a full screen over the activity, which keeps the
          activity's theme. It only says what a window of its own needs, and names no page colour, so
          True Black still applies. -->
-    <style name="LyraPickerDialog" parent="">
+    <style name="SvtfsPickerDialog" parent="">
         <item name="android:windowNoTitle">true</item>
         <item name="android:windowIsFloating">false</item>
-        <item name="android:windowBackground">?attr/lyraPageBackground</item>
+        <item name="android:windowBackground">?attr/svtfsPageBackground</item>
         <item name="android:backgroundDimEnabled">false</item>
         <item name="android:windowAnimationStyle">@android:style/Animation.Dialog</item>
     </style>
 
     <!-- AlertDialog.Builder dialogs (playlist add, permission prompts, ...) don't inflate our
-         popup layouts, so the Lyra look has to come from the dialog theme itself: 12dp window
+         popup layouts, so the Svartifoss look has to come from the dialog theme itself: 12dp window
          corners and the metric-fixed bar buttons. Colors that must follow the runtime accent
          are still applied per-dialog after show(). -->
-    <style name="LyraAlertDialogTheme" parent="ThemeOverlay.MaterialComponents.Dialog.Alert">
-        <item name="android:windowBackground">@drawable/dialog_bg_lyra</item>
-        <item name="buttonBarPositiveButtonStyle">@style/LyraDialogButton</item>
-        <item name="buttonBarNegativeButtonStyle">@style/LyraDialogButton</item>
-        <item name="buttonBarNeutralButtonStyle">@style/LyraDialogButton</item>
+    <style name="SvtfsAlertDialogTheme" parent="ThemeOverlay.MaterialComponents.Dialog.Alert">
+        <item name="android:windowBackground">@drawable/dialog_bg_svtfs</item>
+        <item name="buttonBarPositiveButtonStyle">@style/SvtfsDialogButton</item>
+        <item name="buttonBarNegativeButtonStyle">@style/SvtfsDialogButton</item>
+        <item name="buttonBarNeutralButtonStyle">@style/SvtfsDialogButton</item>
         <item name="android:fontFamily">@font/google_sans</item>
         <item name="fontFamily">@font/google_sans</item>
         <!-- A ListPreference's radio-choice dialog (e.g. "Track time display") renders the
@@ -190,25 +190,25 @@
              metrics. Google Sans's extra font padding pushed the label out of line with its
              radio dot; disabling it here (same fix already applied by hand to the app's own
              OutlineTextViews) puts every such dialog's text back on the dot's centerline. -->
-        <item name="android:checkedTextViewStyle">@style/LyraCheckedTextView</item>
+        <item name="android:checkedTextViewStyle">@style/SvtfsCheckedTextView</item>
     </style>
 
-    <style name="LyraCheckedTextView" parent="@android:style/Widget.Material.CheckedTextView">
+    <style name="SvtfsCheckedTextView" parent="@android:style/Widget.Material.CheckedTextView">
         <item name="android:includeFontPadding">false</item>
     </style>
 
-    <style name="AppTheme.Dialog" parent="LyraDialogBase">
+    <style name="AppTheme.Dialog" parent="SvtfsDialogBase">
         <item name="android:windowMinWidthMajor">90%</item>
         <item name="android:windowMinWidthMinor">90%</item>
     </style>
 
-    <style name="AppTheme.Dialog.Short" parent="LyraDialogBase">
+    <style name="AppTheme.Dialog.Short" parent="SvtfsDialogBase">
         <item name="android:windowMinWidthMajor">0%</item>
         <item name="android:windowMinWidthMinor">0%</item>
     </style>
 
     <!-- Bottom nav label: 13sp (um pouquinho maior que o padrão 12sp) -->
-    <style name="LyraBottomNavLabel" parent="TextAppearance.MaterialComponents.Caption">
+    <style name="SvtfsBottomNavLabel" parent="TextAppearance.MaterialComponents.Caption">
         <item name="android:textSize">13sp</item>
         <item name="android:fontFamily">@font/google_sans</item>
         <item name="fontFamily">@font/google_sans</item>
@@ -217,7 +217,7 @@
     <!-- Selected and unselected tabs deliberately share every font metric. Material 1.13 can
          apply a second TextAppearance during selection; if its line box differs even slightly,
          the label visibly jumps before settling in the center. Only the ColorStateList changes. -->
-    <style name="LyraTabText" parent="TextAppearance.MaterialComponents.Button">
+    <style name="SvtfsTabText" parent="TextAppearance.MaterialComponents.Button">
         <item name="android:fontFamily">@font/google_sans</item>
         <item name="fontFamily">@font/google_sans</item>
         <item name="android:textSize">13sp</item>
@@ -236,22 +236,22 @@
          icon is simply pinned at paddingStart, so every row lines up identically.
          iconTint=@null is load-bearing: the OutlinedButton default is colorPrimary (sage) and
          would override the manual PorterDuff tints the fragments apply to action icons. -->
-    <style name="LyraGestureButton" parent="Widget.MaterialComponents.Button.OutlinedButton">
+    <style name="SvtfsGestureButton" parent="Widget.MaterialComponents.Button.OutlinedButton">
         <item name="android:textColor">?android:attr/textColorPrimary</item>
         <item name="android:textAllCaps">false</item>
         <item name="android:fontFamily">@font/google_sans</item>
         <item name="android:gravity">start|center_vertical</item>
         <item name="android:textSize">14sp</item>
         <item name="android:letterSpacing">0</item>
-        <item name="strokeColor">@color/lyra_divider</item>
-        <item name="rippleColor">@color/lyra_ripple</item>
+        <item name="strokeColor">@color/svtfs_divider</item>
+        <item name="rippleColor">@color/svtfs_ripple</item>
         <item name="iconGravity">textStart</item>
         <item name="iconPadding">12dp</item>
         <item name="iconSize">@dimen/action_icon_size</item>
         <item name="iconTint">@null</item>
         <item name="android:insetTop">0dp</item>
         <item name="android:insetBottom">0dp</item>
-        <!-- Same google_sans metric fix as LyraDialogButton: keeps the label vertically
+        <!-- Same google_sans metric fix as SvtfsDialogButton: keeps the label vertically
              centered in the 52dp row instead of riding ~3dp high. -->
         <item name="android:includeFontPadding">false</item>
     </style>
@@ -264,11 +264,11 @@
          font-padding line box floats the visible text ~0.2em above the button's center; without
          it the box is built from real ascent/descent and the text sits centered like the system
          dialogs'. -->
-    <!-- Filled counterpart to LyraGestureButton for a screen's single primary action (e.g. the
-         Updates page's "Update watch"). backgroundTint is set at runtime to the live Lyra accent
+    <!-- Filled counterpart to SvtfsGestureButton for a screen's single primary action (e.g. the
+         Updates page's "Update watch"). backgroundTint is set at runtime to the live Svartifoss accent
          so it follows a user-picked accent; the label/icon are white. Same google_sans metric fix
-         (includeFontPadding=false) as the other Lyra buttons so the label sits centered. -->
-    <style name="LyraFilledButton" parent="Widget.MaterialComponents.Button">
+         (includeFontPadding=false) as the other Svartifoss buttons so the label sits centered. -->
+    <style name="SvtfsFilledButton" parent="Widget.MaterialComponents.Button">
         <item name="android:textColor">@color/white</item>
         <item name="android:textAllCaps">false</item>
         <item name="android:fontFamily">@font/google_sans</item>
@@ -278,7 +278,7 @@
         <item name="iconPadding">8dp</item>
         <item name="iconSize">@dimen/action_icon_size</item>
         <item name="iconTint">@color/white</item>
-        <item name="rippleColor">@color/lyra_ripple</item>
+        <item name="rippleColor">@color/svtfs_ripple</item>
         <item name="cornerRadius">14dp</item>
         <item name="elevation">0dp</item>
         <item name="android:includeFontPadding">false</item>
@@ -286,7 +286,7 @@
 
     <!-- A reaction is deliberately rendered as a borderless icon/count action. Its transparent
          48dp target keeps the row quiet without sacrificing touch accessibility. -->
-    <style name="LyraCommunityLikeButton" parent="Widget.MaterialComponents.Button.TextButton">
+    <style name="SvtfsCommunityLikeButton" parent="Widget.MaterialComponents.Button.TextButton">
         <item name="android:textAllCaps">false</item>
         <item name="android:fontFamily">@font/google_sans</item>
         <item name="android:textSize">13sp</item>
@@ -302,14 +302,14 @@
         <item name="iconPadding">5dp</item>
         <item name="iconSize">20dp</item>
         <item name="strokeWidth">0dp</item>
-        <item name="rippleColor">@color/lyra_ripple</item>
+        <item name="rippleColor">@color/svtfs_ripple</item>
         <item name="android:insetTop">0dp</item>
         <item name="android:insetBottom">0dp</item>
     </style>
 
     <!-- Every preview-surface choice uses identical metrics so short and long labels remain
          optically centred inside the joined toggle group. -->
-    <style name="LyraCommunityDetailSurfaceButton" parent="Widget.MaterialComponents.Button.OutlinedButton">
+    <style name="SvtfsCommunityDetailSurfaceButton" parent="Widget.MaterialComponents.Button.OutlinedButton">
         <item name="android:textAllCaps">false</item>
         <item name="android:fontFamily">@font/google_sans</item>
         <item name="android:textSize">12sp</item>
@@ -323,12 +323,12 @@
         <item name="android:paddingEnd">14dp</item>
         <item name="android:insetTop">0dp</item>
         <item name="android:insetBottom">0dp</item>
-        <item name="rippleColor">@color/lyra_ripple</item>
+        <item name="rippleColor">@color/svtfs_ripple</item>
     </style>
 
     <!-- Compact, intrinsic-width filters for the rebuilt Community gallery. Runtime styling
          supplies the live accent only for active choices and leaves the other chips neutral. -->
-    <style name="LyraCommunityGalleryChip" parent="Widget.MaterialComponents.Chip.Action">
+    <style name="SvtfsCommunityGalleryChip" parent="Widget.MaterialComponents.Chip.Action">
         <item name="android:fontFamily">@font/google_sans</item>
         <item name="android:textSize">13sp</item>
         <item name="android:includeFontPadding">false</item>
@@ -347,11 +347,11 @@
         <item name="chipStrokeWidth">1dp</item>
         <item name="checkedIconVisible">false</item>
         <item name="ensureMinTouchTargetSize">true</item>
-        <item name="rippleColor">@color/lyra_ripple</item>
+        <item name="rippleColor">@color/svtfs_ripple</item>
     </style>
 
-    <style name="LyraDialogButton" parent="Widget.MaterialComponents.Button.TextButton.Dialog">
-        <item name="rippleColor">@color/lyra_ripple</item>
+    <style name="SvtfsDialogButton" parent="Widget.MaterialComponents.Button.TextButton.Dialog">
+        <item name="rippleColor">@color/svtfs_ripple</item>
         <item name="android:includeFontPadding">false</item>
     </style>
 

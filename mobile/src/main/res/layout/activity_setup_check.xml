@@ -4,7 +4,7 @@
     android:id="@+id/setup_root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="?attr/lyraPageBackground"
+    android:background="?attr/svtfsPageBackground"
     android:orientation="vertical">
 
     <!-- Laid out like the What's new page (activity_whats_new.xml), with one card per step. The music
@@ -39,7 +39,7 @@
             android:includeFontPadding="false"
             android:lineSpacingExtra="3dp"
             android:text="@string/setup_intro"
-            android:textColor="@color/lyra_text_secondary"
+            android:textColor="@color/svtfs_text_secondary"
             android:textSize="14sp" />
     </LinearLayout>
 
@@ -62,7 +62,7 @@
     <View
         android:layout_width="match_parent"
         android:layout_height="1dp"
-        android:background="@color/lyra_divider" />
+        android:background="@color/svtfs_divider" />
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -76,7 +76,7 @@
         <!-- Only in the music apps check, and it waits for the last answer. -->
         <com.google.android.material.button.MaterialButton
             android:id="@+id/button_copy"
-            style="@style/LyraFilledButton"
+            style="@style/SvtfsFilledButton"
             android:layout_width="0dp"
             android:layout_height="52dp"
             android:layout_marginEnd="10dp"
@@ -87,12 +87,12 @@
             android:textColor="?android:attr/textColorPrimary"
             android:visibility="gone"
             app:backgroundTint="@android:color/transparent"
-            app:strokeColor="@color/lyra_outline"
+            app:strokeColor="@color/svtfs_outline"
             app:strokeWidth="1dp" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/button_done"
-            style="@style/LyraFilledButton"
+            style="@style/SvtfsFilledButton"
             android:layout_width="0dp"
             android:layout_height="52dp"
             android:layout_weight="1"

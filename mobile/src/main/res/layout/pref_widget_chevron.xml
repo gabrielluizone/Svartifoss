@@ -7,5 +7,5 @@
     android:importantForAccessibility="no"
     android:padding="5dp"
     android:src="@drawable/ic_chevron_right"
-    android:tint="@color/lyra_text_secondary"
+    android:tint="@color/svtfs_text_secondary"
     tools:ignore="UseAppTint" />

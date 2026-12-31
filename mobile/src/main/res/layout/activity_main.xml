@@ -13,23 +13,23 @@
         android:id="@+id/main_content"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:background="?attr/lyraPageBackground">
+        android:background="?attr/svtfsPageBackground">
 
         <com.google.android.material.appbar.AppBarLayout
             android:id="@+id/app_bar_layout"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:background="?attr/lyraPageBackground"
+            android:background="?attr/svtfsPageBackground"
             app:elevation="0dp">
 
             <androidx.appcompat.widget.Toolbar
                 android:id="@+id/toolbar"
                 android:layout_width="match_parent"
                 android:layout_height="?attr/actionBarSize"
-                android:background="?attr/lyraPageBackground"
-                app:titleTextColor="@color/lyra_on_surface"
-                app:subtitleTextColor="@color/lyra_text_secondary"
-                app:titleTextAppearance="@style/LyraToolbarTitle"
+                android:background="?attr/svtfsPageBackground"
+                app:titleTextColor="@color/svtfs_on_surface"
+                app:subtitleTextColor="@color/svtfs_text_secondary"
+                app:titleTextAppearance="@style/SvtfsToolbarTitle"
                 app:titleMarginStart="0dp"
                 app:titleMarginEnd="0dp"
                 app:titleMarginTop="10dp"
@@ -79,17 +79,17 @@
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    style="@style/LyraRowText"
+                    style="@style/SvtfsRowText"
                     android:text="@string/error_service_not_enabled"
-                    android:textColor="@color/lyra_on_surface"
+                    android:textColor="@color/svtfs_on_surface"
                     android:textSize="14sp" />
 
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    style="@style/LyraRowSummary"
+                    style="@style/SvtfsRowSummary"
                     android:text="@string/notification_access_banner_summary"
-                    android:textColor="@color/lyra_pref_summary"
+                    android:textColor="@color/svtfs_pref_summary"
                     android:textSize="12sp" />
             </com.svartifoss.snfell.view.CenteredTextBlock>
         </LinearLayout>
@@ -114,8 +114,8 @@
         android:src="@drawable/ic_plus"
         android:contentDescription="@string/actions_add"
         android:visibility="gone"
-        app:backgroundTint="@color/lyra_accent"
-        app:tint="@color/lyra_white"
+        app:backgroundTint="@color/svtfs_accent"
+        app:tint="@color/svtfs_white"
         app:elevation="6dp"
         app:fabSize="normal" />
 
@@ -130,8 +130,8 @@
         android:src="@drawable/ic_nav_playing"
         android:contentDescription="@string/action_play"
         android:visibility="gone"
-        app:backgroundTint="@color/lyra_accent"
-        app:tint="@color/lyra_white"
+        app:backgroundTint="@color/svtfs_accent"
+        app:tint="@color/svtfs_white"
         app:elevation="6dp"
         app:fabSize="normal" />
 
@@ -141,14 +141,14 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_gravity="bottom"
-        android:background="?attr/lyraPageBackground"
+        android:background="?attr/svtfsPageBackground"
         android:orientation="vertical">
 
         <!-- Thin separator between content and bottom area -->
         <View
             android:layout_width="match_parent"
             android:layout_height="1dp"
-            android:background="@color/lyra_divider" />
+            android:background="@color/svtfs_divider" />
 
         <!-- Mini player — shown when music is active -->
         <LinearLayout
@@ -156,7 +156,7 @@
             android:layout_width="match_parent"
             android:layout_height="@dimen/mini_player_height"
             android:orientation="vertical"
-            android:background="?attr/lyraPageBackground"
+            android:background="?attr/svtfsPageBackground"
             android:visibility="gone">
 
             <!-- Playback progress bar: thin line but draggable -->
@@ -169,8 +169,8 @@
                 android:minHeight="2dp"
                 android:max="1000"
                 android:progress="0"
-                android:progressTint="@color/lyra_accent"
-                android:progressBackgroundTint="@color/lyra_divider"
+                android:progressTint="@color/svtfs_accent"
+                android:progressBackgroundTint="@color/svtfs_divider"
                 android:thumb="@drawable/seekbar_thumb_small"
                 android:splitTrack="false" />
 
@@ -222,7 +222,7 @@
                             android:layout_height="wrap_content"
                             android:textSize="14sp"
                             android:textStyle="bold"
-                            android:textColor="@color/lyra_on_surface"
+                            android:textColor="@color/svtfs_on_surface"
                             android:fontFamily="@font/google_sans"
                             android:singleLine="true"
                             android:ellipsize="marquee"
@@ -238,7 +238,7 @@
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:textSize="12sp"
-                            android:textColor="@color/lyra_text_secondary"
+                            android:textColor="@color/svtfs_text_secondary"
                             android:fontFamily="@font/google_sans"
                             android:singleLine="true"
                             android:ellipsize="marquee"
@@ -261,7 +261,7 @@
                     android:background="?selectableItemBackgroundBorderless"
                     android:padding="12dp"
                     android:contentDescription="@string/action_skip_prev"
-                    app:tint="@color/lyra_text_secondary" />
+                    app:tint="@color/svtfs_text_secondary" />
 
                 <!-- Play / Pause -->
                 <ImageButton
@@ -274,7 +274,7 @@
                     android:layout_marginStart="2dp"
                     android:layout_marginEnd="2dp"
                     android:contentDescription="@string/action_play"
-                    app:tint="@color/lyra_accent" />
+                    app:tint="@color/svtfs_accent" />
 
                 <!-- Next -->
                 <ImageButton
@@ -285,7 +285,7 @@
                     android:background="?selectableItemBackgroundBorderless"
                     android:padding="12dp"
                     android:contentDescription="@string/action_skip_next"
-                    app:tint="@color/lyra_text_secondary" />
+                    app:tint="@color/svtfs_text_secondary" />
 
             </LinearLayout>
 
@@ -295,13 +295,13 @@
             android:id="@+id/bottom_nav"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:background="?attr/lyraPageBackground"
+            android:background="?attr/svtfsPageBackground"
             app:menu="@menu/activity_main_drawer"
             app:itemIconTint="@color/bottom_nav_item"
             app:itemTextColor="@color/bottom_nav_item"
-            app:itemRippleColor="@color/lyra_ripple"
-            app:itemTextAppearanceActive="@style/LyraBottomNavLabel"
-            app:itemTextAppearanceInactive="@style/LyraBottomNavLabel"
+            app:itemRippleColor="@color/svtfs_ripple"
+            app:itemTextAppearanceActive="@style/SvtfsBottomNavLabel"
+            app:itemTextAppearanceInactive="@style/SvtfsBottomNavLabel"
             app:labelVisibilityMode="labeled"
             app:elevation="0dp" />
 
@@ -318,6 +318,6 @@
         app:bottomInsetScrimEnabled="false"
         app:headerLayout="@layout/nav_header_main"
         app:topInsetScrimEnabled="false"
-        android:background="?attr/lyraPageBackground" />
+        android:background="?attr/svtfsPageBackground" />
 
 </androidx.drawerlayout.widget.DrawerLayout>
