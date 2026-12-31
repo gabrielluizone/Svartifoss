@@ -51,7 +51,7 @@ jobs:
           }
           draw after
           rm -rf common/src/main wear/src/main mobile/src/main
-          git checkout -q 5bf7075f6d5d -- common/src/main wear/src/main mobile/src/main || git checkout -q origin/master -- common/src/main wear/src/main mobile/src/main
+          git checkout -q d2a8c279fe34 -- common/src/main wear/src/main mobile/src/main || git checkout -q origin/master -- common/src/main wear/src/main mobile/src/main
           export PRINTS_BEFORE=1
           draw before
       # To a branch of their own, replaced on every run: the pictures are looked at with git.
