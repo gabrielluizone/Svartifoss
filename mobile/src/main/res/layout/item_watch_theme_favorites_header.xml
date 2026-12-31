@@ -39,6 +39,7 @@
             android:layout_height="wrap_content"
             android:layout_marginStart="8dp"
             android:text="@string/watch_theme_favorites_order_manual"
+            android:textAppearance="@style/SvtfsChipText"
             app:chipIcon="@drawable/ic_sort"
             app:chipIconVisible="true" />
 
