@@ -60,10 +60,21 @@ jobs:
         run: cp .github/ci/google-services.placeholder.json mobile/google-services.json
 
       # The log goes with the pictures, so a failed run can be read from the screenshots branch.
+      # Maven Central sometimes answers the large Robolectric jars with 429 Too Many Requests, so a
+      # failed run is tried again; a test that really fails fails all three times.
       - name: Draw the screens
+        shell: bash
         run: |
+          set -o pipefail
           mkdir -p build/screenshots
-          ./gradlew :wear:testGithubDebugUnitTest :mobile:testGithubDebugUnitTest -Pscreenshots --continue --stacktrace 2>&1 | tee build/screenshots/gradle.log
+          for attempt in 1 2 3; do
+            if ./gradlew :wear:testGithubDebugUnitTest :mobile:testGithubDebugUnitTest -Pscreenshots --continue --stacktrace 2>&1 | tee build/screenshots/gradle.log; then
+              exit 0
+            fi
+            echo "::warning::Attempt $attempt failed"
+            sleep 30
+          done
+          exit 1
 
       - name: Keep the pictures
         if: always()
@@ -133,7 +144,9 @@ jobs:
         run: cp .github/ci/google-services.placeholder.json mobile/google-services.json
 
       - name: Build the app and its screenshot tests
+        shell: bash
         run: |
+          set -o pipefail
           mkdir -p build/emulator-screenshots/${{ matrix.name }}
           ./gradlew :${{ matrix.module }}:assembleGithubDebug :${{ matrix.module }}:assembleGithubDebugAndroidTest -Pscreenshots --stacktrace 2>&1 | tee build/emulator-screenshots/${{ matrix.name }}/build.log
 
@@ -155,7 +168,13 @@ jobs:
           force-avd-creation: false
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
           disable-animations: false
+          # A launcher still settling after the boot shows "isn't responding" over every app, so
+          # error dialogs are hidden and the launcher is given time before the pictures.
           script: |
+            adb shell settings put global hide_error_dialogs 1
+            adb shell settings put global anr_show_background 0
+            sleep 20
+            adb shell input keyevent KEYCODE_HOME
             adb shell rm -rf /data/local/tmp/svtfs-screenshots
             ./gradlew :${{ matrix.module }}:connectedGithubDebugAndroidTest -Pscreenshots --stacktrace > build/emulator-screenshots/${{ matrix.name }}/connected.log 2>&1 || echo "::warning::The ${{ matrix.name }} screenshot tests reported a failure; see the pictures and the report."
             mkdir -p build/emulator-screenshots/${{ matrix.name }}

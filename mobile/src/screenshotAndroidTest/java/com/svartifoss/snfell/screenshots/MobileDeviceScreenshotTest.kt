@@ -30,6 +30,9 @@ class MobileDeviceScreenshotTest {
     @Test
     fun screens() {
         DeviceScreenshots.prepare()
+        // With notification access the main screen shows what a set-up phone shows, not the
+        // banner asking for it.
+        shell("cmd notification allow_listener com.svartifoss.snfell/com.svartifoss.snfell.NotificationService")
         for (dark in listOf(false, true)) {
             shell("cmd uimode night ${if (dark) "yes" else "no"}")
             SystemClock.sleep(1_000)
@@ -46,7 +49,7 @@ class MobileDeviceScreenshotTest {
                         .putString(CommunityGalleryView.PREFERENCE_KEY, view.preferenceValue)
                         .commit()
                 shootActivity("community_${view.preferenceValue}$suffix",
-                        intentFor(OnlineThemesActivity::class.java), settleMs = 6_000)
+                        intentFor(OnlineThemesActivity::class.java), settleMs = 9_000)
             }
             shootActivity("welcome$suffix", intentFor(WelcomeActivity::class.java), settleMs = 3_000)
             shootActivity("quick_start$suffix", intentFor(QuickStartActivity::class.java))
