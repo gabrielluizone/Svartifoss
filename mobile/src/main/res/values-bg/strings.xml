@@ -117,12 +117,6 @@
     <string name="tutorial_exit_title">Плъзнете за изход</string>
     <string name="tutorial_exit_desc">Плъзнете от левия край, за да излезете от плейъра. При изход възпроизвеждането може автоматично да се постави на пауза — активирайте това в Настройки.</string>
 
-    <string name="tutorial_tile_title">Tile за бързо управление</string>
-    <string name="tutorial_tile_desc">Плъзнете циферблата настрани до Tile на Svartifoss за незабавно пускане, пауза и прескачане, без да отваряте приложението.</string>
-
-    <string name="tutorial_complication_title">Усложнение на циферблата</string>
-    <string name="tutorial_complication_desc">Добавете усложнението за обложка на албум на Svartifoss към циферблата, за да виждате текущата обложка с един поглед. Докоснете го, за да отворите плейъра.</string>
-
     <string name="tutorial_system_title">Системни контроли за мултимедия</string>
     <string name="tutorial_system_desc">Текущата песен се показва и в собствените медийни контроли и последните приложения на часовника, така че можете да управлявате възпроизвеждането и оттам.</string>
 

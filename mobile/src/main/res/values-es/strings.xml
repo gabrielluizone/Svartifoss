@@ -104,12 +104,6 @@
     <string name="tutorial_exit_title">Deslizar para salir</string>
     <string name="tutorial_exit_desc">Desliza desde el borde izquierdo para salir del reproductor. Puede pausar la reproducción automáticamente al salir — actívalo en Ajustes.</string>
 
-    <string name="tutorial_tile_title">Tile de control rápido</string>
-    <string name="tutorial_tile_desc">Desliza la esfera del reloj hacia el lado hasta el tile de Svartifoss para reproducir, pausar y saltar al instante sin abrir la app.</string>
-
-    <string name="tutorial_complication_title">Complicación de la esfera</string>
-    <string name="tutorial_complication_desc">Añade la complicación de carátula de Svartifoss a tu esfera para ver la portada actual de un vistazo. Tócala para abrir el reproductor.</string>
-
     <string name="tutorial_system_title">Controles multimedia del sistema</string>
     <string name="tutorial_system_desc">La pista actual también aparece en los controles multimedia propios de tu reloj y en las apps recientes, así puedes controlar la reproducción también desde ahí.</string>
 

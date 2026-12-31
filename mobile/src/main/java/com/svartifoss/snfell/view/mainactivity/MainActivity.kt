@@ -33,6 +33,7 @@ import com.svartifoss.snfell.databinding.ActivityMainBinding
 import com.svartifoss.snfell.di.InjectableViewModelFactory
 import com.svartifoss.snfell.music.isPlaying
 import com.svartifoss.snfell.review.ReviewPrompt
+import com.svartifoss.snfell.quickstart.QuickStartPrompt
 import com.svartifoss.snfell.support.DrawerSupportSection
 import com.svartifoss.snfell.view.ActivityResultReceiver
 import com.svartifoss.snfell.view.CoverAccent
@@ -85,10 +86,11 @@ import timber.log.Timber
 
 private const val REQUEST_CODE_SETTINGS_SEARCH = 1003
 
-/** Phone-local UI state: whether the explaining notification-access dialog has been shown once.
- *  Deliberately not in MiscPreferences.EXPORTABLE - it describes this phone's prompt history, so
- *  it neither syncs to the watch nor survives into a config backup as a meaningful setting. */
-private const val NOTIFICATION_ACCESS_PROMPTED_PREF = "notification_access_prompted"
+/** Phone-local UI state: whether the setup check has opened by itself once (here, or from the last
+ *  page of the quick start). Deliberately not in MiscPreferences.EXPORTABLE - it describes this
+ *  phone's prompt history, so it neither syncs to the watch nor survives into a config backup as a
+ *  meaningful setting. */
+internal const val NOTIFICATION_ACCESS_PROMPTED_PREF = "notification_access_prompted"
 
 class MainActivity : WearCompanionPhoneActivity(),
         TitledActivity, ActivityResultReceiver, HasAndroidInjector, SystemBars.Handled {
@@ -323,6 +325,10 @@ class MainActivity : WearCompanionPhoneActivity(),
         // wired here, at start-up, and nowhere a user can press, on purpose: Play advises against
         // a button that raises the card. Inert in the github build.
         ReviewPrompt.attach(this)
+
+        // A new install: a few pages on how the phone app and the watch work, once, before the
+        // setup check (see showNotificationServiceWarning). Updates get the greeting above instead.
+        QuickStartPrompt.attach(this)
 
         opening.show(this, savedInstanceState == null) { behindSplash ->
             createContent(behindSplash)
@@ -1553,6 +1559,8 @@ class MainActivity : WearCompanionPhoneActivity(),
     private fun showNotificationServiceWarning() {
         refreshNotificationAccessBanner()
         if (NotificationService.isEnabled(this)) return
+        // The quick start comes first and ends at the setup check itself; this waits for it.
+        if (QuickStartPrompt.isDue(this)) return
 
         val prefs = PreferenceManager.getDefaultSharedPreferences(this)
         if (prefs.getBoolean(NOTIFICATION_ACCESS_PROMPTED_PREF, false)) return

@@ -124,12 +124,6 @@ comme l’eau à travers la pierre.
     <string name="tutorial_exit_title">Balayer pour quitter</string>
     <string name="tutorial_exit_desc">Balayez depuis le bord gauche pour quitter le lecteur. La lecture peut être mise en pause automatiquement lorsque vous quittez — activez cette option dans Paramètres.</string>
 
-    <string name="tutorial_tile_title">Tile de commande rapide</string>
-    <string name="tutorial_tile_desc">Balayez latéralement depuis le cadran jusqu’au Tile Svartifoss pour lire, mettre en pause ou passer un titre instantanément sans ouvrir l’application.</string>
-
-    <string name="tutorial_complication_title">Complication de cadran</string>
-    <string name="tutorial_complication_desc">Ajoutez la complication de pochette d’album Svartifoss à votre cadran pour voir la pochette actuelle d’un coup d’œil. Touchez-la pour ouvrir le lecteur.</string>
-
     <string name="tutorial_system_title">Commandes multimédias du système</string>
     <string name="tutorial_system_desc">Le titre actuel apparaît également dans les commandes multimédias et les applications récentes de votre montre, afin que vous puissiez aussi contrôler la lecture depuis ces emplacements.</string>
 

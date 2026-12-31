@@ -124,12 +124,6 @@ som vann over stein.
     <string name="tutorial_exit_title">Sveip for å avslutte</string>
     <string name="tutorial_exit_desc">Sveip fra venstre kant for å forlate spilleren. Avspillingen kan pauses automatisk når du avslutter — aktiver dette i Innstillinger.</string>
 
-    <string name="tutorial_tile_title">Hurtigkontroll-flis</string>
-    <string name="tutorial_tile_desc">Sveip sidelengs på urskiven til Svartifoss-flisen for umiddelbar avspilling, pause og hopping uten å åpne appen.</string>
-
-    <string name="tutorial_complication_title">Komplikasjon på urskiven</string>
-    <string name="tutorial_complication_desc">Legg til Svartifoss-komplikasjonen for albumomslag på urskiven for å se gjeldende omslag med et blikk. Trykk på den for å åpne spilleren.</string>
-
     <string name="tutorial_system_title">Systemets mediekontroller</string>
     <string name="tutorial_system_desc">Gjeldende spor vises også i klokkens egne mediekontroller og nylige apper, slik at du kan styre avspillingen derfra også.</string>
 

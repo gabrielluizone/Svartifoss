@@ -113,12 +113,6 @@
     <string name="tutorial_exit_title">Strjúktu til að fara út</string>
     <string name="tutorial_exit_desc">Strjúktu frá vinstri jaðrinum til að fara úr spilaranum. Það getur pásað spilun sjálfkrafa þegar þú ferð út — kveiktu á því í Stillingum.</string>
 
-    <string name="tutorial_tile_title">Flýtistýringarflís</string>
-    <string name="tutorial_tile_desc">Strjúktu úraskífunni til hliðar að Svartifoss-flísinni fyrir samstundis spilun, pásu og að sleppa án þess að opna appið.</string>
-
-    <string name="tutorial_complication_title">Viðbót á úraskífu</string>
-    <string name="tutorial_complication_desc">Bættu Svartifoss plötuumslagsviðbótinni við úraskífuna þína til að sjá núverandi umslag í fljótu bragði. Ýttu á hana til að opna spilarann.</string>
-
     <string name="tutorial_system_title">Miðlunarstýringar kerfisins</string>
     <string name="tutorial_system_desc">Núverandi lag birtist líka í miðlunarstýringum úrsins og nýlegum öppum, svo þú getur stýrt spilun þaðan líka.</string>
 

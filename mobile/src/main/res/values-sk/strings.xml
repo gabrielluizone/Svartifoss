@@ -117,12 +117,6 @@
     <string name="tutorial_exit_title">Potiahnutím ukončíte</string>
     <string name="tutorial_exit_desc">Potiahnutím od ľavého okraja opustíte prehrávač. Pri ukončení môže automaticky pozastaviť prehrávanie — zapnite to v Nastaveniach.</string>
 
-    <string name="tutorial_tile_title">Tile rýchleho ovládania</string>
-    <string name="tutorial_tile_desc">Potiahnite ciferník do strany na Tile Svartifoss a okamžite prehrávajte, pozastavujte či preskakujte bez otvorenia aplikácie.</string>
-
-    <string name="tutorial_complication_title">Komplikácia ciferníka</string>
-    <string name="tutorial_complication_desc">Pridajte komplikáciu obalu albumu Svartifoss na ciferník a uvidíte aktuálny obal na prvý pohľad. Ťuknutím otvoríte prehrávač.</string>
-
     <string name="tutorial_system_title">Systémové ovládanie médií</string>
     <string name="tutorial_system_desc">Aktuálna skladba sa zobrazuje aj vo vlastnom ovládaní médií hodiniek a medzi nedávnymi aplikáciami, takže prehrávanie môžete ovládať aj odtiaľ.</string>
 

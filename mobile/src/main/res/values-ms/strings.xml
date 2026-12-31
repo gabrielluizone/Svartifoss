@@ -117,12 +117,6 @@
     <string name="tutorial_exit_title">Leret untuk keluar</string>
     <string name="tutorial_exit_desc">Leret dari tepi kiri untuk keluar daripada pemain. Ia boleh menjeda main balik secara automatik apabila anda keluar — dayakan dalam Tetapan.</string>
 
-    <string name="tutorial_tile_title">Tile kawalan pantas</string>
-    <string name="tutorial_tile_desc">Leret muka jam tangan ke sisi ke Tile Svartifoss untuk memainkan, menjeda dan melangkau serta-merta tanpa membuka aplikasi.</string>
-
-    <string name="tutorial_complication_title">Komplikasi muka jam</string>
-    <string name="tutorial_complication_desc">Tambahkan komplikasi seni album Svartifoss pada muka jam untuk melihat kulit semasa sepintas lalu. Ketik untuk membuka pemain.</string>
-
     <string name="tutorial_system_title">Kawalan media sistem</string>
     <string name="tutorial_system_desc">Trek semasa juga muncul dalam kawalan media jam tangan dan aplikasi terkini, jadi anda boleh mengawal main balik dari situ juga.</string>
 

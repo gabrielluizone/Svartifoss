@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tutorial_phone_intro">O app do celular é onde você configura tudo: a aparência do relógio, o que cada toque faz e o menu no seu pulso. As mudanças chegam ao relógio sozinhas enquanto ele estiver conectado.</string>
+    <string name="tutorial_watch_tip">Estes são os controles de fábrica. No relógio, Como usar, o último item do menu de ações, mostra o que cada gesto faz nele agora.</string>
+    <string name="tutorial_quick_start">Guia rápido</string>
+    <!-- Not yet translated in strings.xml; the help screen and the quick start show them. -->
+    <string name="setup_check">Verificar a configuração</string>
+    <string name="music_apps_check">Verificar meus apps de música</string>
+
+    <string name="tutorial_section_start">Primeiros passos</string>
+    <string name="tutorial_section_look">A aparência do relógio</string>
+    <string name="tutorial_section_touch">O que cada toque faz</string>
+    <string name="tutorial_section_menu">Menu e atalhos</string>
+    <string name="tutorial_section_settings">Configurações e backups</string>
+    <string name="tutorial_section_player">No player</string>
+    <string name="tutorial_section_hardware">Coroa e botões</string>
+    <string name="tutorial_section_screens">Telas do relógio</string>
+
+    <string name="tutorial_setup_title">Conecte celular e relógio</string>
+    <string name="tutorial_setup_desc">Instale o Svartifoss também no relógio e permita o acesso às notificações no celular: é assim que o Svartifoss vê o que está tocando. Verificar a configuração passa por cada etapa e diz o que ainda falta.</string>
+    <string name="tutorial_music_apps_title">Seus apps de música</string>
+    <string name="tutorial_music_apps_desc">O Svartifoss funciona com o app que estiver tocando, então não há conta para entrar. Verificar meus apps de música mostra quais apps o relógio consegue iniciar sozinho e quais ele só consegue controlar.</string>
+    <string name="tutorial_mini_player_title">Mini player</string>
+    <string name="tutorial_mini_player_desc">Enquanto a música toca, uma barra no fim do app reproduz, pausa e pula faixas. Toque no nome da música para ver a capa, uma barra de progresso e a fila, e toque na capa para vê-la em tela cheia. Você pode desligar a barra nas Configurações.</string>
+    <string name="tutorial_mini_buttons_title">Botões pequenos no player</string>
+    <string name="tutorial_mini_buttons_desc">Três botões pequenos ficam na parte de baixo do player. Eles abrem a fila, a letra e o painel rápido, e seus apps de música quando nada está tocando. Cada um pode ter uma ação para o toque e outra para o toque longo.</string>
+    <string name="tutorial_themes_title">Temas</string>
+    <string name="tutorial_themes_desc">A fileira no topo da aba Relógio guarda os temas. Toque em um para colocá-lo no relógio. Gerenciar temas mostra todos: lá você cria um novo a partir de qualquer layout e renomeia, copia ou apaga os que você fez.</string>
+    <string name="tutorial_customize_title">Personalize cada parte</string>
+    <string name="tutorial_customize_desc">Em Personalizar, cada área muda uma parte da tela: Player, Fundo, Cores, Texto, Sempre ativa, Painéis e Mini botões. A prévia acima acompanha o que você edita e mostra o volume, a fila ou o painel enquanto você muda cada um deles.</string>
+    <string name="tutorial_quick_adjust_title">Ajustes rápidos</string>
+    <string name="tutorial_quick_adjust_desc">Ao lado de Personalizar, Ajustes rápidos tem chaves que mostram ou escondem coisas do player, como o relógio, o título, o anel de progresso ou a próxima faixa.</string>
+    <string name="tutorial_community_title">Temas da comunidade</string>
+    <string name="tutorial_community_desc">Loja, no fim da fileira de temas, e o botão da sacola no topo abrem os temas que outras pessoas fizeram. Busque, filtre por layout, ordene pelos mais recentes ou mais curtidos e veja cada um antes de adicionar. O tema que você adiciona vai para Meus temas e para o relógio.</string>
+    <string name="tutorial_share_theme_title">Compartilhe um tema</string>
+    <string name="tutorial_share_theme_desc">Para publicar um tema seu, abra as opções dele em Gerenciar temas e escolha Enviar para a comunidade. Você entra com o Google uma vez e escolhe um nome público. Cada tema é revisado antes de aparecer, e você pode enviar até 10 por dia.</string>
+    <string name="tutorial_controls_title">Controles</string>
+    <string name="tutorial_controls_desc">Controles tem duas páginas, Música tocando e Sem reprodução, para o relógio fazer uma coisa enquanto a música toca e outra quando ela está parada. Toque em uma borda, um deslize, o centro, um botão pequeno ou um botão do relógio para escolher o que ele faz. A maioria também aceita toque duplo e toque longo.</string>
+    <string name="tutorial_menu_title">Menu no relógio</string>
+    <string name="tutorial_menu_desc">Estas são as ações que o relógio mostra no menu, que de fábrica abre ao deslizar para cima. Adicione mais com o botão + e arraste para deixar na ordem que quiser.</string>
+    <string name="tutorial_settings_title">Cinco páginas de configurações</string>
+    <string name="tutorial_settings_desc">Geral tem o tema do app, a cor de destaque e o idioma. Comportamento cuida da coroa, do toque e da vibração no relógio. Automação decide quando o player abre e fecha sozinho. Apps tem letras, atalhos e acessos do Android, e Dados e suporte tem backups e ajuda.</string>
+    <string name="tutorial_search_title">Buscar configurações</string>
+    <string name="tutorial_search_desc">A lupa no topo das abas Relógio e Configurações encontra qualquer configuração pelo nome e leva você direto até ela.</string>
+    <string name="tutorial_backup_title">Backups</string>
+    <string name="tutorial_backup_desc">Exportar backup salva seus controles, menu, temas e configurações em um arquivo. Importar backup traz de volta as partes que você escolher, neste celular ou em um novo.</string>
+
+    <string name="tutorial_screens_title">Fila, letra, volume e mais</string>
+    <string name="tutorial_screens_desc">De fábrica, a borda de cima abre a fila, a de baixo a letra, deslizar para baixo abre o volume e deslizar para a esquerda abre a tela de progresso, onde você avança ou volta pela música. Deslize para a direita em qualquer uma delas para voltar ao player.</string>
+    <string name="tutorial_lesson_title">Lição e ajuda</string>
+    <string name="tutorial_lesson_desc">Na primeira vez que você abre o Svartifoss no relógio, uma lição curta mostra os gestos principais. Se você pulou, Como usar, o último item do menu de ações, lista cada gesto e o que ele faz agora.</string>
+    <string name="tutorial_tiles_title">Blocos</string>
+    <string name="tutorial_tiles_desc">Deslize para o lado a partir do mostrador para adicionar os blocos do Svartifoss: Tocando agora para reproduzir, pausar e pular, Atalhos para seus atalhos salvos e Tocadas recentemente para tocar de novo uma música recente.</string>
+    <string name="tutorial_complications_title">Complicações do mostrador</string>
+    <string name="tutorial_complications_desc">Adicione Capa da música atual ou Tocar e pausar ao seu mostrador para ver e controlar a música num relance. Toque na capa para abrir o player.</string>
+
+    <string name="quick_start_title">Guia rápido</string>
+    <string name="quick_start_skip">Pular</string>
+    <string name="quick_start_next">Próximo</string>
+    <string name="quick_start_back">Voltar</string>
+    <string name="quick_start_finish">Começar</string>
+    <string name="quick_start_position">Passo %1$d de %2$d</string>
+    <string name="quick_start_welcome_title">Boas-vindas ao Svartifoss</string>
+    <string name="quick_start_welcome_desc">O Svartifoss leva a música que toca no seu celular para o seu relógio. Este guia mostra o básico em menos de um minuto.</string>
+    <string name="quick_start_connect_title">Conecte seu relógio</string>
+    <string name="quick_start_connect_desc">Instale o Svartifoss também no relógio. No celular, permita o acesso às notificações: é assim que o Svartifoss vê o que está tocando. Verificar a configuração avisa se faltar alguma coisa.</string>
+    <string name="quick_start_wrist_title">Controle pelo pulso</string>
+    <string name="quick_start_wrist_desc">Toque no centro do relógio para reproduzir ou pausar, e na borda esquerda ou direita para trocar de faixa. Toque duas vezes no centro para as ações rápidas e deslize para cima para o menu. O relógio mostra uma lição curta na primeira vez que você o abre.</string>
+    <string name="quick_start_yours_title">Deixe do seu jeito</string>
+    <string name="quick_start_yours_desc">Na aba Relógio, escolha um tema ou personalize cada parte da tela. Em Controles, escolha o que cada toque, deslize e botão faz. Ações guarda o menu do relógio e seus atalhos.</string>
+    <string name="quick_start_ready_title">Tudo pronto</string>
+    <string name="quick_start_ready_setup_desc">Falta uma coisa: Verificar a configuração mostra o que ainda precisa ser feito. Para ver este guia de novo, ou o guia completo, toque no ponto de interrogação no topo do app.</string>
+    <string name="quick_start_ready_play_desc">Toque uma música no celular e abra o Svartifoss no relógio. Para ver este guia de novo, ou o guia completo, toque no ponto de interrogação no topo do app.</string>
+</resources>

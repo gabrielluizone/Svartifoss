@@ -117,12 +117,6 @@
     <string name="tutorial_exit_title">Povucite za izlaz</string>
     <string name="tutorial_exit_desc">Povucite od lijevog ruba da biste napustili reproduktor. Pri izlasku može automatski pauzirati reprodukciju — omogućite to u Postavkama.</string>
 
-    <string name="tutorial_tile_title">Tile za brzu kontrolu</string>
-    <string name="tutorial_tile_desc">Povucite brojčanik u stranu do Svartifoss Tilea za trenutačnu reprodukciju, pauzu i preskakanje bez otvaranja aplikacije.</string>
-
-    <string name="tutorial_complication_title">Komplikacija brojčanika</string>
-    <string name="tutorial_complication_desc">Dodajte Svartifoss komplikaciju omota albuma na brojčanik kako biste na prvi pogled vidjeli trenutačni omot. Dodirnite je da biste otvorili reproduktor.</string>
-
     <string name="tutorial_system_title">Sistemske kontrole medija</string>
     <string name="tutorial_system_desc">Trenutačna pjesma prikazuje se i u ugrađenim medijskim kontrolama sata i nedavnim aplikacijama, pa reprodukcijom možete upravljati i odatle.</string>
 

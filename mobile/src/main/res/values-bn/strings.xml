@@ -117,12 +117,6 @@
     <string name="tutorial_exit_title">বের হতে সোয়াইপ করুন</string>
     <string name="tutorial_exit_desc">প্লেয়ার ছাড়তে বাম প্রান্ত থেকে সোয়াইপ করুন। বের হওয়ার সময় এটি স্বয়ংক্রিয়ভাবে প্লেব্যাক পজ করতে পারে—সেটিংসে চালু করুন।</string>
 
-    <string name="tutorial_tile_title">কুইক-কন্ট্রোল Tile</string>
-    <string name="tutorial_tile_desc">ঘড়ির ফেস পাশের দিকে সোয়াইপ করে Svartifoss Tile-এ যান; অ্যাপ না খুলেই সঙ্গে সঙ্গে প্লে, পজ ও স্কিপ করুন।</string>
-
-    <string name="tutorial_complication_title">ঘড়ির ফেস কমপ্লিকেশন</string>
-    <string name="tutorial_complication_desc">বর্তমান কভার এক নজরে দেখতে ঘড়ির ফেসে Svartifoss অ্যালবাম আর্ট কমপ্লিকেশন যোগ করুন। প্লেয়ার খুলতে এটিতে ট্যাপ করুন।</string>
-
     <string name="tutorial_system_title">সিস্টেম মিডিয়া নিয়ন্ত্রণ</string>
     <string name="tutorial_system_desc">বর্তমান ট্র্যাক ঘড়ির নিজস্ব মিডিয়া কন্ট্রোল ও সাম্প্রতিক অ্যাপেও দেখা যায়, তাই সেখান থেকেও প্লেব্যাক নিয়ন্ত্রণ করতে পারবেন।</string>
 

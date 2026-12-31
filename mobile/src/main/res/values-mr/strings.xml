@@ -634,10 +634,6 @@
     <string name="tutorial_yt_music_desc">\"आवडलेली गाणी वाजवा\", \"आवडलेली गाणी शफल करून वाजवा\" किंवा \"माझ्या प्लेलिस्ट्स\" कोणत्याही बटण, जेस्चर किंवा स्वाइपला देऊन फोनला हात न लावता थेट तुमच्या संगीतावर जा. \"शोध इतिहास\" घड्याळावरील अलीकडचे शोध लक्षात ठेवतो — एखादा हटवण्यासाठी तो दाबून धरा.</string>
     <string name="tutorial_exit_title">बाहेर पडण्यासाठी स्वाइप करा</string>
     <string name="tutorial_exit_desc">प्लेअरमधून बाहेर पडण्यासाठी डाव्या कडेकडून स्वाइप करा. बाहेर पडताना प्लेबॅक आपोआप पॉज होऊ शकतो — Settings मध्ये ते सक्षम करा.</string>
-    <string name="tutorial_tile_title">द्रुत-नियंत्रण टाइल</string>
-    <string name="tutorial_tile_desc">अॅप न उघडता त्वरित प्ले, पॉज आणि स्किप करण्यासाठी घड्याळाच्या फेसवर बाजूला स्वाइप करून Svartifoss टाइल उघडा.</string>
-    <string name="tutorial_complication_title">वॉच फेस कॉम्प्लिकेशन</string>
-    <string name="tutorial_complication_desc">सध्याचे कव्हर एका नजरेत पाहण्यासाठी Svartifoss चे अल्बम आर्ट कॉम्प्लिकेशन तुमच्या वॉच फेसवर जोडा. प्लेअर उघडण्यासाठी त्यावर टॅप करा.</string>
     <string name="tutorial_system_title">सिस्टम मीडिया नियंत्रणे</string>
     <string name="tutorial_system_desc">सध्याचा ट्रॅक तुमच्या घड्याळाच्या स्वतःच्या मीडिया नियंत्रणांत आणि अलीकडच्या अॅप्समध्येही दिसतो, त्यामुळे तिथूनही प्लेबॅक नियंत्रित करू शकता.</string>
     <string name="tutorial_tip">टीप: Controls मध्ये दोन्ही स्थिती कॉन्फिगर करा, नंतर Actions मध्ये मेनू व्यवस्थित करा.</string>

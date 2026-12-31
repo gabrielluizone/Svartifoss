@@ -100,30 +100,24 @@
     <string name="tutorial_intro">O Svartifoss transforma seu relógio em um controle remoto para a música tocando no seu celular. Aqui está tudo que você pode fazer direto do pulso.</string>
 
     <string name="tutorial_taps_title">Toque nas zonas da tela</string>
-    <string name="tutorial_taps_desc">A tela do relógio é dividida em quatro zonas — cima, baixo, esquerda e direita. Tocar em uma zona executa a ação atribuída a ela. Por padrão, a zona da esquerda reproduz ou pausa, a da direita pula para a próxima faixa, e as de cima e baixo alteram o volume.</string>
+    <string name="tutorial_taps_desc">A tela do relógio tem quatro zonas: cima, baixo, esquerda e direita. Cada uma executa a ação que você atribuir a ela. De fábrica, esquerda e direita trocam de faixa e um toque duplo nelas pula 10 segundos, a de cima abre a fila e a de baixo abre a letra. Em um podcast, audiolivro ou vídeo longo, esquerda e direita voltam e avançam alguns segundos em vez de trocar de faixa.</string>
 
     <string name="tutorial_gestures_title">Toque simples, duplo e longo</string>
-    <string name="tutorial_gestures_desc">Cada uma das quatro zonas nas bordas aceita ações diferentes para toque simples, toque duplo e toque longo. O toque simples no centro também é configurável; o toque duplo sempre abre as Ações rápidas, enquanto o toque longo abre o seletor de mostrador, a fila ou nada, conforme Configurações → Comportamento.</string>
+    <string name="tutorial_gestures_desc">Cada uma das quatro bordas aceita ações diferentes para toque simples, toque duplo e toque longo. Sem ação no toque longo, segurar uma zona ou um botão que troca de faixa avança ou volta pela música até você soltar. O toque simples no centro também é configurável; o toque duplo abre as Ações rápidas, e o toque longo abre o seletor de layouts, a fila ou nada, conforme Configurações → Comportamento.</string>
 
     <string name="tutorial_buttons_title">Botões físicos</string>
-    <string name="tutorial_buttons_desc">Se o seu relógio tem botões laterais, você também pode atribuir ações de toque simples, duplo e longo a eles. Eles continuam funcionando mesmo com a tela desligada.</string>
+    <string name="tutorial_buttons_desc">Se o seu relógio tem um botão lateral sobrando, ele reproduz e pausa. Com dois, o primeiro pula para a próxima faixa. Dê a cada um ações próprias de toque simples, duplo e longo em Controles. Eles também funcionam na tela sempre ativa.</string>
 
     <string name="tutorial_rotary_title">Coroa giratória</string>
-    <string name="tutorial_rotary_desc">Escolha se a coroa ou o aro giratório ajusta o volume, avança pela faixa ou não faz nada em Configurações → Comportamento → Entrada giratória e ajuste. Em relógios que detectam giros da coroa como botões, faça a atribuição em Controles.</string>
+    <string name="tutorial_rotary_desc">Girar a coroa ou o aro muda o volume. Em vez disso, ele pode avançar pela faixa ou não fazer nada: escolha em Configurações → Comportamento → Coroa giratória / bezel. Se o seu aro gira em passos, você também pode dar a cada direção uma ação própria em Controles.</string>
 
-    <string name="tutorial_swipe_up_title">Deslize para cima, baixo, esquerda e direita</string>
-    <string name="tutorial_swipe_up_desc">Deslizar para cima, baixo ou esquerda na tela de reprodução pode abrir qualquer coisa — o menu de ações, a fila, faixas, playlists e muito mais. Configure cada gesto em Controles, escolhendo Música tocando ou Sem reprodução. Por padrão, deslizar para cima abre o menu de ações e os outros não fazem nada até você atribuí-los. Deslizar para a direita é reservado — esse é o gesto universal do Wear OS para sair do app.</string>
+    <string name="tutorial_swipe_up_title">Deslize para cima, para baixo e para a esquerda</string>
+    <string name="tutorial_swipe_up_desc">No player, deslize para cima para o menu de ações, para baixo para o volume e para a esquerda para a tela de progresso. Cada gesto pode fazer outra coisa: escolha em Controles, em Música tocando ou Sem reprodução. Deslizar para a direita é como se sai de qualquer app no relógio, então esse gesto não muda.</string>
     <string name="tutorial_yt_music_title">Atalhos do YouTube Music</string>
-    <string name="tutorial_yt_music_desc">Atribua \"Tocar músicas curtidas\", \"Tocar músicas curtidas, aleatório\" ou \"Minhas playlists\" a qualquer botão, gesto ou deslize para pular direto para sua música sem tocar no celular. \"Histórico de busca\" guarda suas buscas recentes no relógio — toque e segure uma para excluí-la.</string>
+    <string name="tutorial_yt_music_desc">Atribua \"Músicas curtidas\", \"Músicas curtidas, aleatório\" ou \"Atalhos de streaming\" a qualquer botão, gesto ou deslize para ir direto à sua música sem tocar no celular. \"Histórico de busca\" guarda suas buscas recentes no relógio. Toque e segure uma para apagá-la.</string>
 
     <string name="tutorial_exit_title">Deslize para sair</string>
-    <string name="tutorial_exit_desc">Deslize a partir da borda esquerda para sair do player. Você pode configurar para pausar a reprodução automaticamente ao sair — ative isso nas Configurações.</string>
-
-    <string name="tutorial_tile_title">Tile de controle rápido</string>
-    <string name="tutorial_tile_desc">Deslize a tela do relógio lateralmente até o tile do Svartifoss para tocar, pausar e pular instantaneamente sem abrir o app.</string>
-
-    <string name="tutorial_complication_title">Complicação de mostrador</string>
-    <string name="tutorial_complication_desc">Adicione a complicação de capa de álbum do Svartifoss ao mostrador do seu relógio para ver a capa atual rapidamente. Toque nela para abrir o player.</string>
+    <string name="tutorial_exit_desc">Deslize a partir da borda esquerda para sair do player. A reprodução pode pausar automaticamente quando você sai: ative isso nas Configurações.</string>
 
     <string name="tutorial_system_title">Controles de mídia do sistema</string>
     <string name="tutorial_system_desc">A faixa atual também aparece nos próprios controles de mídia do relógio e nos apps recentes, então você pode controlar a reprodução por lá também.</string>
@@ -1830,9 +1824,9 @@
 
     <!-- Tutorial -->
     <string name="tutorial_quick_panel_title">Painel de ações rápidas</string>
-    <string name="tutorial_quick_panel_desc">Toque duas vezes no centro da tela de reprodução para abrir um painel de quatro espaços — três botões redondos e uma linha larga abaixo deles. Se você não configurar nada, os espaços espelham os botões que o app em reprodução coloca na própria notificação, então você recebe os controles reais de curtir, aleatório e repetir dele. Atribua qualquer ação a um espaço, ou defina-o como \"Nenhuma\" para escondê-lo, em Ações no celular.</string>
+    <string name="tutorial_quick_panel_desc">Toque duas vezes no centro do player para abrir um painel com três botões redondos e uma linha com a próxima faixa. Os botões vêm do app que está tocando, então você tem os controles reais dele de curtir, aleatório e repetir. Para escolher você mesmo, defina Ações rápidas como \"Botões configurados\" em Relógio → Painéis. Lá você também pode adicionar blocos, como volume, pulos, um timer para dormir ou suas ações favoritas.</string>
     <string name="tutorial_shortcuts_title">Atalhos de streaming</string>
-    <string name="tutorial_shortcuts_desc">Salve um link de uma faixa, álbum, mix ou playlist do Spotify, YouTube Music, Apple Music, TIDAL, Deezer, Amazon Music ou SoundCloud, e atribua-o a qualquer botão, gesto ou espaço do painel. O jeito mais rápido é compartilhar o link direto para o Svartifoss a partir do app de streaming; você também pode colar um link copiado ou digitar um. Nenhuma conta ou login é necessário — o relógio pede ao celular para iniciar a reprodução, então o atalho toca a música em vez de só abrir o app.</string>
+    <string name="tutorial_shortcuts_desc">Salve um link de uma faixa, álbum, mix ou playlist do Spotify, YouTube Music, Apple Music, TIDAL, Deezer, Amazon Music ou SoundCloud e atribua-o a qualquer botão, gesto ou espaço do painel. O jeito mais rápido é compartilhar o link direto para o Svartifoss a partir do app de streaming; você também pode colar um link copiado ou digitar um. Nenhuma conta ou login é necessário: o relógio pede ao celular para iniciar a música. A maioria dos apps toca na hora. Alguns, como o Spotify em uma conta gratuita, só abrem o link.</string>
 
     <!-- Watch appearance: Typography subcategories -->
     <string name="category_wf_typography_font">Fonte</string>

@@ -289,6 +289,12 @@
         <!-- .update.UpdateActivity is registered by the `github` flavor only
              (src/github/AndroidManifest.xml). -->
 
+        <!-- Opened once on a new install by QuickStartPrompt, and again from the help screen. -->
+        <activity
+            android:name=".quickstart.QuickStartActivity"
+            android:exported="false"
+            android:label="@string/quick_start_title" />
+
         <activity
             android:name=".view.mainactivity.HelpActivity"
             android:exported="false"

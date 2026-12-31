@@ -124,12 +124,6 @@ jako voda skrz kámen.
     <string name="tutorial_exit_title">Přejetím ukončit</string>
     <string name="tutorial_exit_desc">Přejetím od levého okraje opusťte přehrávač. Při ukončení lze přehrávání automaticky pozastavit — zapněte to v Nastavení.</string>
 
-    <string name="tutorial_tile_title">Tile rychlého ovládání</string>
-    <string name="tutorial_tile_desc">Přejeďte po ciferníku do strany na Tile Svartifoss a okamžitě přehrávejte, pozastavujte a přeskakujte bez otevření aplikace.</string>
-
-    <string name="tutorial_complication_title">Komplikace ciferníku</string>
-    <string name="tutorial_complication_desc">Přidejte na ciferník komplikaci obalu alba Svartifoss, abyste aktuální obal viděli na první pohled. Klepnutím otevřete přehrávač.</string>
-
     <string name="tutorial_system_title">Systémové ovládání médií</string>
     <string name="tutorial_system_desc">Aktuální skladba se zobrazuje také ve vlastním ovládání médií hodinek a v nedávných aplikacích, takže přehrávání můžete ovládat i odtud.</string>
 

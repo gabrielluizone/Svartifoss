@@ -634,10 +634,6 @@
     <string name="tutorial_yt_music_desc">\"ఇష్టపడిన పాటలను ప్లే చేయి\", \"ఇష్టపడిన పాటలను shuffle చేసి ప్లే చేయి\" లేదా \"నా playlists\" ను ఏ బటన్, gesture లేదా swipe కైనా కేటాయించి ఫోన్‌ను తాకకుండా నేరుగా మీ సంగీతానికి వెళ్లండి. \"శోధన చరిత్ర\" గడియారంలోని ఇటీవల శోధనలను గుర్తుంచుకుంటుంది — ఒకదాన్ని తొలగించడానికి నొక్కి పట్టుకోండి.</string>
     <string name="tutorial_exit_title">బయటకు రావడానికి స్వైప్ చేయండి</string>
     <string name="tutorial_exit_desc">ప్లేయర్ నుంచి బయటకు రావడానికి ఎడమ అంచు నుంచి స్వైప్ చేయండి. బయటకు వచ్చినప్పుడు playback స్వయంచాలకంగా pause కావచ్చు — Settings లో దాన్ని ప్రారంభించండి.</string>
-    <string name="tutorial_tile_title">త్వరిత-నియంత్రణ Tile</string>
-    <string name="tutorial_tile_desc">యాప్ తెరవకుండా వెంటనే play, pause, skip చేయడానికి గడియారం ముఖంపై పక్కకు స్వైప్ చేసి Svartifoss Tile ను తెరవండి.</string>
-    <string name="tutorial_complication_title">వాచ్ ఫేస్ complication</string>
-    <string name="tutorial_complication_desc">ప్రస్తుత కవర్‌ను ఒక చూపులో చూడటానికి Svartifoss ఆల్బమ్ ఆర్ట్ complication ను మీ వాచ్ ఫేస్‌కు జోడించండి. ప్లేయర్‌ను తెరవడానికి దాన్ని ట్యాప్ చేయండి.</string>
     <string name="tutorial_system_title">సిస్టమ్ మీడియా నియంత్రణలు</string>
     <string name="tutorial_system_desc">ప్రస్తుత ట్రాక్ మీ గడియారం స్వంత మీడియా నియంత్రణల్లో మరియు ఇటీవలి యాప్‌లలో కూడా కనిపిస్తుంది, కాబట్టి అక్కడి నుంచీ playback ను నియంత్రించవచ్చు.</string>
     <string name="tutorial_tip">చిట్కా: Controls లో రెండు స్థితులనూ కాన్ఫిగర్ చేసి, తర్వాత Actions లో మెనూను అమర్చండి.</string>

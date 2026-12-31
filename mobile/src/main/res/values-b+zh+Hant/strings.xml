@@ -117,12 +117,6 @@
     <string name="tutorial_exit_title">滑動以離開</string>
     <string name="tutorial_exit_desc">從左側邊緣滑動即可離開播放器。離開時也能自動暫停播放——請在「設定」中啟用。</string>
 
-    <string name="tutorial_tile_title">快速控制 Tile</string>
-    <string name="tutorial_tile_desc">在錶面上向側邊滑動至 Svartifoss Tile，不需開啟應用程式即可立即播放、暫停與跳過。</string>
-
-    <string name="tutorial_complication_title">錶面 Complication</string>
-    <string name="tutorial_complication_desc">將 Svartifoss 專輯封面 Complication 加到錶面，即可一眼看到目前封面。輕觸它即可開啟播放器。</string>
-
     <string name="tutorial_system_title">系統媒體控制項</string>
     <string name="tutorial_system_desc">目前曲目也會顯示在手錶內建的媒體控制項與最近使用的應用程式中，因此也能從那裡控制播放。</string>
 

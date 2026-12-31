@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The help screen ("How to use Svartifoss", HelpActivity) has two pages: the phone app and
+         the watch. HelpGuide.kt lists their cards. The watch page describes the factory controls
+         (DefaultControls), so a change there is a change here. -->
+    <string name="tutorial_phone_intro">The phone app is where you set everything up: how the watch looks, what each touch does and the menu on your wrist. Your changes reach the watch by themselves while it is connected.</string>
+    <string name="tutorial_watch_tip">These are the factory controls. On the watch, How to use, the last item of the actions menu, lists what each gesture does there right now.</string>
+    <string name="tutorial_quick_start">Quick start</string>
+
+    <string name="tutorial_section_start">Getting started</string>
+    <string name="tutorial_section_look">How the watch looks</string>
+    <string name="tutorial_section_touch">What each touch does</string>
+    <string name="tutorial_section_menu">Menu and shortcuts</string>
+    <string name="tutorial_section_settings">Settings and backups</string>
+    <string name="tutorial_section_player">On the player</string>
+    <string name="tutorial_section_hardware">Crown and buttons</string>
+    <string name="tutorial_section_screens">Screens on the watch</string>
+
+    <!-- Phone page -->
+    <string name="tutorial_setup_title">Connect phone and watch</string>
+    <string name="tutorial_setup_desc">Install Svartifoss on your watch too, and allow notification access on the phone: it is how Svartifoss sees what is playing. Check your setup goes through each step and says what is still missing.</string>
+    <string name="tutorial_music_apps_title">Your music apps</string>
+    <string name="tutorial_music_apps_desc">Svartifoss works with the app that is playing, so there is no account to sign in to. Check my music apps shows which apps the watch can start by itself and which it can only control.</string>
+    <string name="tutorial_mini_player_title">Mini player</string>
+    <string name="tutorial_mini_player_desc">While music plays, a bar at the bottom of the app plays, pauses and skips. Tap the song\'s name for the cover, a seek bar and the queue, then tap the cover to see it full screen. You can turn the bar off in Settings.</string>
+    <string name="tutorial_themes_title">Themes</string>
+    <string name="tutorial_themes_desc">The row at the top of the Watch tab holds the themes. Tap one to put it on the watch. Manage themes lists them all: start a new one from any layout there, and rename, copy or delete the ones you made.</string>
+    <string name="tutorial_customize_title">Customize each part</string>
+    <string name="tutorial_customize_desc">Under Customize, each area changes one part of the screen: Player, Background, Colors, Text, Always-on, Panels and Mini buttons. The preview above follows what you edit, and shows the volume, the queue or the panel while you change them.</string>
+    <string name="tutorial_quick_adjust_title">Quick adjustments</string>
+    <string name="tutorial_quick_adjust_desc">Next to Customize, Quick adjustments has switches that show or hide single things on the player, such as the clock, the title, the progress ring or the Up Next pill.</string>
+    <string name="tutorial_community_title">Community themes</string>
+    <string name="tutorial_community_desc">Store, at the end of the theme row, and the bag button at the top open the themes other people made. Search them, filter by layout, sort by newest or most liked, and look at each one before you add it. A theme you add goes to My themes and onto the watch.</string>
+    <string name="tutorial_share_theme_title">Share a theme</string>
+    <string name="tutorial_share_theme_desc">To publish one of your themes, open its options in Manage themes and choose Submit to community. You sign in with Google once and pick a public name. Every theme is reviewed before it appears, and you can send up to 10 a day.</string>
+    <string name="tutorial_controls_title">Controls</string>
+    <string name="tutorial_controls_desc">Controls has two pages, Music playing and No playback, so the watch can do one thing while music plays and another when it is stopped. Tap an edge, a swipe, the center, a small button or a button on the watch to choose what it runs. Most of them also take a double tap and a hold.</string>
+    <string name="tutorial_menu_title">Menu on watch</string>
+    <string name="tutorial_menu_desc">These are the actions the watch lists in its menu, which a swipe up opens out of the box. Add more with the + button and drag them into the order you like.</string>
+    <string name="tutorial_settings_title">Five pages of settings</string>
+    <string name="tutorial_settings_desc">General has the app\'s theme, accent and language. Behavior covers the crown, touch and vibration on the watch. Automation decides when the player opens and closes by itself. Apps has lyrics, shortcuts and Android access, and Data &amp; support has backups and help.</string>
+    <string name="tutorial_search_title">Search settings</string>
+    <string name="tutorial_search_desc">The magnifying glass at the top of the Watch and Settings tabs finds any setting by name and takes you straight to it.</string>
+    <string name="tutorial_backup_title">Backups</string>
+    <string name="tutorial_backup_desc">Export backup saves your controls, menu, themes and settings to a file. Import backup brings back the parts you choose, on this phone or on a new one.</string>
+
+    <!-- Watch page -->
+    <string name="tutorial_screens_title">Queue, lyrics, volume and more</string>
+    <string name="tutorial_screens_desc">Out of the box, the top edge opens the queue, the bottom edge the lyrics, a swipe down the volume and a swipe left the progress screen, where you can move through the song. Swipe right on any of them to go back to the player.</string>
+    <string name="tutorial_lesson_title">Lesson and help</string>
+    <string name="tutorial_lesson_desc">The first time you open Svartifoss on the watch, a short lesson shows the main gestures. If you skipped it, How to use, the last item of the actions menu, lists every gesture with what it does now.</string>
+    <string name="tutorial_tiles_title">Tiles</string>
+    <string name="tutorial_tiles_desc">Swipe sideways from the watch face to add Svartifoss tiles: Now playing to play, pause and skip, Shortcuts for your saved shortcuts, and Recently played to start a recent song again.</string>
+    <string name="tutorial_complications_title">Watch face complications</string>
+    <string name="tutorial_complications_desc">Add the Now playing cover or Play and pause to your watch face to see and control the music at a glance. Tap the cover to open the player.</string>
+
+    <!-- Quick start: the short guide a new install opens once (QuickStartActivity), and the help
+         screen opens again. Keep each page to a few short sentences. -->
+    <string name="quick_start_title">Quick start</string>
+    <string name="quick_start_skip">Skip</string>
+    <string name="quick_start_next">Next</string>
+    <string name="quick_start_back">Back</string>
+    <string name="quick_start_finish">Get started</string>
+    <string name="quick_start_position">Step %1$d of %2$d</string>
+    <string name="quick_start_welcome_title">Welcome to Svartifoss</string>
+    <string name="quick_start_welcome_desc">Svartifoss puts the music playing on your phone on your watch. This guide shows the basics in less than a minute.</string>
+    <string name="quick_start_connect_title">Connect your watch</string>
+    <string name="quick_start_connect_desc">Install Svartifoss on the watch as well. On the phone, allow notification access: it is how Svartifoss sees what is playing. Check your setup tells you if anything is missing.</string>
+    <string name="quick_start_wrist_title">Play from your wrist</string>
+    <string name="quick_start_wrist_desc">Tap the center of the watch to play or pause, and the left or right edge to change track. Double-tap the center for quick actions and swipe up for the menu. The watch shows a short lesson the first time you open it.</string>
+    <string name="quick_start_yours_title">Make it yours</string>
+    <string name="quick_start_yours_desc">In the Watch tab, pick a theme or customize each part of the screen. In Controls, choose what every touch, swipe and button does. Actions holds the watch\'s menu and your shortcuts.</string>
+    <string name="quick_start_ready_title">You\'re ready</string>
+    <string name="quick_start_ready_setup_desc">One thing is left: Check your setup takes you through what is still missing. To see this guide again, or the full guide, tap the question mark at the top of the app.</string>
+    <string name="quick_start_ready_play_desc">Play something on your phone and open Svartifoss on the watch. To see this guide again, or the full guide, tap the question mark at the top of the app.</string>
+</resources>

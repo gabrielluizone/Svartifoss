@@ -117,12 +117,6 @@
     <string name="tutorial_exit_title">Stryg for at afslutte</string>
     <string name="tutorial_exit_desc">Stryg fra venstre kant for at forlade afspilleren. Den kan automatisk sætte afspilningen på pause, når du afslutter — aktivér det under Indstillinger.</string>
 
-    <string name="tutorial_tile_title">Tile til hurtig betjening</string>
-    <string name="tutorial_tile_desc">Stryg urskiven sidelæns til Svartifoss-Tile for øjeblikkelig afspilning, pause og spring uden at åbne appen.</string>
-
-    <string name="tutorial_complication_title">Komplikation på urskiven</string>
-    <string name="tutorial_complication_desc">Tilføj Svartifoss\' albumgrafik-komplikation til din urskive for at se det aktuelle cover med et blik. Tryk på den for at åbne afspilleren.</string>
-
     <string name="tutorial_system_title">Systemets mediebetjening</string>
     <string name="tutorial_system_desc">Det aktuelle nummer vises også i urets egne medieknapper og seneste apps, så du også kan styre afspilningen derfra.</string>
 

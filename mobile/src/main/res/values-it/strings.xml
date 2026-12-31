@@ -106,12 +106,6 @@
     <string name="tutorial_exit_title">Scorri per uscire</string>
     <string name="tutorial_exit_desc">Scorri dal bordo sinistro per lasciare il lettore. Può mettere in pausa automaticamente la riproduzione all\'uscita — attivalo nelle Impostazioni.</string>
 
-    <string name="tutorial_tile_title">Tile di controllo rapido</string>
-    <string name="tutorial_tile_desc">Scorri il quadrante lateralmente fino al tile di Svartifoss per riprodurre, mettere in pausa e saltare istantaneamente senza aprire l\'app.</string>
-
-    <string name="tutorial_complication_title">Complicazione del quadrante</string>
-    <string name="tutorial_complication_desc">Aggiungi la complicazione della copertina di Svartifoss al tuo quadrante per vedere la copertina attuale a colpo d\'occhio. Toccala per aprire il lettore.</string>
-
     <string name="tutorial_system_title">Controlli multimediali di sistema</string>
     <string name="tutorial_system_desc">La traccia attuale appare anche nei controlli multimediali dell\'orologio stesso e nelle app recenti, così puoi controllare la riproduzione anche da lì.</string>
 

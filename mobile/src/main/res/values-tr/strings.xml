@@ -124,12 +124,6 @@ aktığını hatırlatır.
     <string name="tutorial_exit_title">Çıkmak için kaydırın</string>
     <string name="tutorial_exit_desc">Oynatıcıdan çıkmak için sol kenardan kaydırın. Çıkarken oynatma otomatik olarak duraklatılabilir — Ayarlar’dan etkinleştirin.</string>
 
-    <string name="tutorial_tile_title">Hızlı kontrol Tile’ı</string>
-    <string name="tutorial_tile_desc">Uygulamayı açmadan anında oynatmak, duraklatmak ve atlamak için saat yüzünde yana kaydırarak Svartifoss Tile’ına geçin.</string>
-
-    <string name="tutorial_complication_title">Saat yüzü komplikasyonu</string>
-    <string name="tutorial_complication_desc">Geçerli kapağı bir bakışta görmek için saat yüzünüze Svartifoss albüm görseli komplikasyonunu ekleyin. Oynatıcıyı açmak için dokunun.</string>
-
     <string name="tutorial_system_title">Sistem medya kontrolleri</string>
     <string name="tutorial_system_desc">Geçerli parça saatin kendi medya kontrollerinde ve son uygulamalarında da görünür; böylece oynatmayı oradan da kontrol edebilirsiniz.</string>
 

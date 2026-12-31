@@ -124,12 +124,6 @@ như nước xuyên qua đá.
     <string name="tutorial_exit_title">Vuốt để thoát</string>
     <string name="tutorial_exit_desc">Vuốt từ cạnh trái để rời trình phát. Ứng dụng có thể tự động tạm dừng khi bạn thoát — bật trong Cài đặt.</string>
 
-    <string name="tutorial_tile_title">Tile điều khiển nhanh</string>
-    <string name="tutorial_tile_desc">Vuốt ngang trên mặt đồng hồ tới Tile Svartifoss để phát, tạm dừng và chuyển bài tức thì mà không cần mở ứng dụng.</string>
-
-    <string name="tutorial_complication_title">Complication mặt đồng hồ</string>
-    <string name="tutorial_complication_desc">Thêm complication ảnh album Svartifoss vào mặt đồng hồ để xem nhanh ảnh bìa hiện tại. Nhấn vào đó để mở trình phát.</string>
-
     <string name="tutorial_system_title">Điều khiển phương tiện hệ thống</string>
     <string name="tutorial_system_desc">Bài hiện tại cũng xuất hiện trong điều khiển phương tiện và ứng dụng gần đây của đồng hồ, nên bạn cũng có thể điều khiển phát từ đó.</string>
 

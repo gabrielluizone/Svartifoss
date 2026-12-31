@@ -117,12 +117,6 @@
     <string name="tutorial_exit_title">Превуците за излаз</string>
     <string name="tutorial_exit_desc">Превуците од леве ивице да бисте напустили плејер. При изласку може аутоматски да паузира репродукцију — омогућите то у Подешавањима.</string>
 
-    <string name="tutorial_tile_title">Tile за брзу контролу</string>
-    <string name="tutorial_tile_desc">Превуците бројчаник у страну до Svartifoss Tile-а за тренутно пуштање, паузу и прескакање без отварања апликације.</string>
-
-    <string name="tutorial_complication_title">Компликација бројчаника</string>
-    <string name="tutorial_complication_desc">Додајте Svartifoss компликацију омота албума на бројчаник да бисте на први поглед видели тренутни омот. Додирните је да отворите плејер.</string>
-
     <string name="tutorial_system_title">Системске контроле медија</string>
     <string name="tutorial_system_desc">Тренутна нумера се приказује и у уграђеним медијским контролама и недавним апликацијама сата, па репродукцијом можете управљати и одатле.</string>
 

@@ -634,10 +634,6 @@
     <string name="tutorial_yt_music_desc">\"گۆرانییە دڵخوازەکان پخش بکە\"، \"گۆرانییە دڵخوازەکان بە shuffle پخش بکە\" یان \"playlist ـەکانم\" بۆ هەر دوگمە، gesture یان swipe دیاری بکە بۆ ئەوەی بێ دەستدان لە مۆبایل ڕاستەوخۆ بچیتە مۆسیقاکەت. \"مێژووی گەڕان\" گەڕانە نوێیەکانت لە کاتژمێر لەبیر دەگرێت — بۆ سڕینەوەی یەکێک درێژ لێی بدە.</string>
     <string name="tutorial_exit_title">بۆ دەرچوون swipe بکە</string>
     <string name="tutorial_exit_desc">بۆ دەرچوون لە player لە لێواری چەپەوە swipe بکە. دەتوانێت لە کاتی دەرچووندا پخش بەخۆکار pause بکات — لە Settings چالاکی بکە.</string>
-    <string name="tutorial_tile_title">Tile ـی کۆنترۆڵی خێرا</string>
-    <string name="tutorial_tile_desc">لەسەر face ـی کاتژمێر بۆ لا swipe بکە بۆ Tile ـی Svartifoss، بۆ play، pause و skip ـی خێرا بێ کردنەوەی ئەپ.</string>
-    <string name="tutorial_complication_title">complication ـی face ـی کاتژمێر</string>
-    <string name="tutorial_complication_desc">complication ـی وێنەی ئەلبومی Svartifoss زیاد بکە بۆ face ـی کاتژمێرەکەت تا کاڤەری ئێستا بە یەک نیگا ببینیت. بۆ کردنەوەی player لێی بدە.</string>
     <string name="tutorial_system_title">کۆنترۆڵەکانی میدیای سیستەم</string>
     <string name="tutorial_system_desc">تراکی ئێستا لە کۆنترۆڵەکانی میدیای خۆی کاتژمێر و ئەپە نوێیەکانیش دەردەکەوێت، بۆیە لەوێش دەتوانیت پخش کۆنترۆڵ بکەیت.</string>
     <string name="tutorial_tip">ئامۆژگاری: هەردوو دۆخ لە Controls ڕێکبخە، پاشان مێنیو لە Actions ڕێکبخە.</string>

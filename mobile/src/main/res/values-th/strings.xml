@@ -117,12 +117,6 @@
     <string name="tutorial_exit_title">ปัดเพื่อออก</string>
     <string name="tutorial_exit_desc">ปัดจากขอบซ้ายเพื่อออกจากเครื่องเล่น สามารถหยุดการเล่นชั่วคราวโดยอัตโนมัติเมื่อออกได้ — เปิดใช้ในส่วนการตั้งค่า</string>
 
-    <string name="tutorial_tile_title">Tile ควบคุมด่วน</string>
-    <string name="tutorial_tile_desc">ปัดหน้าปัดไปด้านข้างเพื่อไปยัง Tile ของ Svartifoss แล้วเล่น หยุดชั่วคราว และข้ามได้ทันทีโดยไม่ต้องเปิดแอป</string>
-
-    <string name="tutorial_complication_title">Complication บนหน้าปัด</string>
-    <string name="tutorial_complication_desc">เพิ่ม Complication ภาพปกอัลบั้มของ Svartifoss ลงบนหน้าปัดเพื่อดูปกปัจจุบันได้ทันที แตะเพื่อเปิดเครื่องเล่น</string>
-
     <string name="tutorial_system_title">การควบคุมสื่อของระบบ</string>
     <string name="tutorial_system_desc">เพลงปัจจุบันจะแสดงในส่วนควบคุมสื่อของนาฬิกาและแอปล่าสุดด้วย คุณจึงควบคุมการเล่นจากตรงนั้นได้เช่นกัน</string>
 

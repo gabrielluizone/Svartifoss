@@ -634,10 +634,6 @@
     <string name="tutorial_yt_music_desc">\"ကြိုက်နှစ်သက်သီချင်းများ ဖွင့်ရန်\"၊ \"ကြိုက်နှစ်သက်သီချင်းများကို ရောနှောဖွင့်ရန်\" သို့မဟုတ် \"ကျွန်ုပ်၏ playlists\" ကို မည်သည့်ခလုတ်၊ gesture သို့မဟုတ် swipe တွင်မဆို သတ်မှတ်ပြီး ဖုန်းကိုမထိဘဲ သင့်ဂီတသို့ တိုက်ရိုက်သွားပါ။ \"ရှာဖွေမှုမှတ်တမ်း\" သည် နာရီပေါ်ရှိ မကြာသေးမီရှာဖွေမှုများကို မှတ်ထားသည် — တစ်ခုကို ဖျက်ရန် ဖိထားပါ။</string>
     <string name="tutorial_exit_title">ထွက်ရန် ပွတ်ဆွဲပါ</string>
     <string name="tutorial_exit_desc">Player မှ ထွက်ရန် ဘယ်ဘက်အစွန်းမှ ပွတ်ဆွဲပါ။ ထွက်ချိန်တွင် playback ကို အလိုအလျောက် pause လုပ်နိုင်သည် — Settings တွင် ဖွင့်ပါ။</string>
-    <string name="tutorial_tile_title">အမြန်ထိန်းချုပ်မှု Tile</string>
-    <string name="tutorial_tile_desc">App ကို မဖွင့်ဘဲ play၊ pause နှင့် skip ချက်ချင်းလုပ်ရန် နာရီမျက်နှာမှ ဘေးသို့ ပွတ်ဆွဲပြီး Svartifoss Tile ကို ဖွင့်ပါ။</string>
-    <string name="tutorial_complication_title">နာရီမျက်နှာ complication</string>
-    <string name="tutorial_complication_desc">လက်ရှိ cover ကို တစ်ချက်ကြည့်ရုံဖြင့် မြင်ရန် Svartifoss album art complication ကို သင့်နာရီမျက်နှာတွင် ထည့်ပါ။ Player ဖွင့်ရန် ၎င်းကို နှိပ်ပါ။</string>
     <string name="tutorial_system_title">စနစ် media ထိန်းချုပ်မှုများ</string>
     <string name="tutorial_system_desc">လက်ရှိ track သည် သင့်နာရီ၏ ကိုယ်ပိုင် media controls နှင့် recent apps တွင်လည်း ပေါ်လာသောကြောင့် ထိုနေရာမှလည်း playback ကို ထိန်းချုပ်နိုင်သည်။</string>
     <string name="tutorial_tip">အကြံပြုချက် - Controls တွင် အခြေအနေနှစ်ခုလုံးကို ပြင်ဆင်ပြီးနောက် Actions တွင် menu ကို စီစဉ်ပါ။</string>

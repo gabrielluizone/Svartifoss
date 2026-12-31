@@ -124,12 +124,6 @@ Svartifoss — Исландиядағы сарқыраманы
     <string name="tutorial_exit_title">Шығу үшін сырғыту</string>
     <string name="tutorial_exit_desc">Ойнатқыштан шығу үшін сол жақ шеттен сырғытыңыз. Шыққанда ойнатуды автоматты түрде кідірте алады — оны Settings ішінде қосыңыз.</string>
 
-    <string name="tutorial_tile_title">Жылдам басқару Tile</string>
-    <string name="tutorial_tile_desc">Қолданбаны ашпай-ақ ойнату, кідірту және өткізу үшін циферблаттан жанға қарай Svartifoss tile бетіне сырғытыңыз.</string>
-
-    <string name="tutorial_complication_title">Сағат циферблатының complication элементі</string>
-    <string name="tutorial_complication_desc">Ағымдағы мұқабаны бір қарағанда көру үшін циферблатқа Svartifoss альбом суреті complication элементін қосыңыз. Ойнатқышты ашу үшін түртіңіз.</string>
-
     <string name="tutorial_system_title">Жүйелік медиа басқарулары</string>
     <string name="tutorial_system_desc">Ағымдағы трек сағатыңыздың жеке медиа басқаруларында және соңғы қолданбаларында да көрінеді, сондықтан ойнатуды сол жерден де басқара аласыз.</string>
 

@@ -106,12 +106,6 @@
     <string name="tutorial_exit_title">Glisați pentru a ieși</string>
     <string name="tutorial_exit_desc">Glisați de la marginea stângă pentru a părăsi playerul. Poate pune automat redarea pe pauză când ieșiți — activați acest lucru din Setări.</string>
 
-    <string name="tutorial_tile_title">Tile de control rapid</string>
-    <string name="tutorial_tile_desc">Glisați cadranul ceasului lateral până la tile-ul Svartifoss pentru redare, pauză și săritură instantanee fără a deschide aplicația.</string>
-
-    <string name="tutorial_complication_title">Complicație pe cadranul ceasului</string>
-    <string name="tutorial_complication_desc">Adăugați complicația cu coperta albumului Svartifoss pe cadranul ceasului pentru a vedea coperta curentă dintr-o privire. Atingeți-o pentru a deschide playerul.</string>
-
     <string name="tutorial_system_title">Comenzi media de sistem</string>
     <string name="tutorial_system_desc">Piesa curentă apare și în comenzile media proprii ale ceasului și în aplicațiile recente, astfel încât puteți controla redarea și de acolo.</string>
 

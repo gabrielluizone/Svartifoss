@@ -117,12 +117,6 @@
     <string name="tutorial_exit_title">החלק כדי לצאת</string>
     <string name="tutorial_exit_desc">החלק מהקצה השמאלי כדי לצאת מהנגן. אפשר להשהות את הניגון אוטומטית בעת היציאה — הפעל זאת בהגדרות.</string>
 
-    <string name="tutorial_tile_title">Tile לשליטה מהירה</string>
-    <string name="tutorial_tile_desc">החלק את פני השעון הצדה אל ה-Tile של Svartifoss כדי לנגן, להשהות ולדלג מיד בלי לפתוח את האפליקציה.</string>
-
-    <string name="tutorial_complication_title">סיבוך בפני השעון</string>
-    <string name="tutorial_complication_desc">הוסף את סיבוך עטיפת האלבום של Svartifoss לפני השעון כדי לראות את העטיפה הנוכחית במבט אחד. הקש עליו כדי לפתוח את הנגן.</string>
-
     <string name="tutorial_system_title">פקדי מדיה של המערכת</string>
     <string name="tutorial_system_desc">הרצועה הנוכחית מופיעה גם בפקדי המדיה המובנים של השעון ובאפליקציות האחרונות, כך שאפשר לשלוט בניגון גם משם.</string>
 

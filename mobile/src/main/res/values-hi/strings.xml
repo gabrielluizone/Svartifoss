@@ -124,12 +124,6 @@ Svartifoss — काले बेसाल्ट के स्तंभ
     <string name="tutorial_exit_title">बाहर निकलने के लिए स्वाइप करें</string>
     <string name="tutorial_exit_desc">प्लेयर छोड़ने के लिए बाएँ किनारे से स्वाइप करें। बाहर निकलते समय यह प्लेबैक अपने-आप पॉज़ कर सकता है — इसे Settings में सक्षम करें।</string>
 
-    <string name="tutorial_tile_title">क्विक-कंट्रोल Tile</string>
-    <string name="tutorial_tile_desc">ऐप खोले बिना तुरंत प्ले, पॉज़ और स्किप करने के लिए वॉच फ़ेस से किनारे की ओर स्वाइप करके Svartifoss tile पर जाएँ।</string>
-
-    <string name="tutorial_complication_title">वॉच फ़ेस complication</string>
-    <string name="tutorial_complication_desc">मौजूदा कवर को एक नज़र में देखने के लिए अपने वॉच फ़ेस में Svartifoss एल्बम आर्ट complication जोड़ें। प्लेयर खोलने के लिए उस पर टैप करें।</string>
-
     <string name="tutorial_system_title">सिस्टम मीडिया कंट्रोल</string>
     <string name="tutorial_system_desc">मौजूदा ट्रैक आपकी घड़ी के अपने मीडिया कंट्रोल और हाल के ऐप में भी दिखाई देता है, इसलिए वहाँ से भी प्लेबैक नियंत्रित कर सकते हैं।</string>
 

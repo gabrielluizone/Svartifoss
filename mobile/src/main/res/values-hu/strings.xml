@@ -124,12 +124,6 @@ mint a víz a köveken.
     <string name="tutorial_exit_title">Húzás a kilépéshez</string>
     <string name="tutorial_exit_desc">Húzzon a bal széltől a lejátszó elhagyásához. Kilépéskor a lejátszás automatikusan szüneteltethető — engedélyezze a Beállításokban.</string>
 
-    <string name="tutorial_tile_title">Gyorsvezérlő csempe</string>
-    <string name="tutorial_tile_desc">Húzza oldalra az óralapot a Svartifoss csempéhez az azonnali lejátszáshoz, szüneteltetéshez és ugráshoz az alkalmazás megnyitása nélkül.</string>
-
-    <string name="tutorial_complication_title">Óralap-komplikáció</string>
-    <string name="tutorial_complication_desc">Adja hozzá a Svartifoss albumborító-komplikációját az óralaphoz, hogy egy pillantással lássa az aktuális borítót. Koppintson rá a lejátszó megnyitásához.</string>
-
     <string name="tutorial_system_title">Rendszer médiavezérlői</string>
     <string name="tutorial_system_desc">Az aktuális szám az óra saját médiavezérlőiben és legutóbbi alkalmazásaiban is megjelenik, így onnan is vezérelheti a lejátszást.</string>
 

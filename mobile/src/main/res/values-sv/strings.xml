@@ -124,12 +124,6 @@ som vatten över sten.
     <string name="tutorial_exit_title">Svep för att avsluta</string>
     <string name="tutorial_exit_desc">Svep från vänsterkanten för att lämna spelaren. Uppspelningen kan pausas automatiskt när du lämnar den — aktivera detta i Inställningar.</string>
 
-    <string name="tutorial_tile_title">Snabbkontrollpanel</string>
-    <string name="tutorial_tile_desc">Svep i sidled på urtavlan till Svartifoss-panelen för att direkt spela upp, pausa och hoppa utan att öppna appen.</string>
-
-    <string name="tutorial_complication_title">Komplikation på urtavlan</string>
-    <string name="tutorial_complication_desc">Lägg till Svartifoss-komplikationen för albumomslag på urtavlan för att se det aktuella omslaget med en blick. Tryck på den för att öppna spelaren.</string>
-
     <string name="tutorial_system_title">Systemets mediekontroller</string>
     <string name="tutorial_system_desc">Det aktuella spåret visas också i klockans egna mediekontroller och senaste appar, så du kan styra uppspelningen därifrån också.</string>
 

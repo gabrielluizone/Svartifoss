@@ -117,12 +117,6 @@
     <string name="tutorial_exit_title">スワイプして終了</string>
     <string name="tutorial_exit_desc">左端からスワイプしてプレーヤーを終了します。終了時に自動で再生を一時停止することもできます。「設定」で有効にしてください。</string>
 
-    <string name="tutorial_tile_title">クイックコントロール Tile</string>
-    <string name="tutorial_tile_desc">ウォッチフェイスを横にスワイプして Svartifoss の Tile を表示すれば、アプリを開かずにすぐ再生、一時停止、スキップできます。</string>
-
-    <string name="tutorial_complication_title">ウォッチフェイスのコンプリケーション</string>
-    <string name="tutorial_complication_desc">Svartifoss のアルバムアートコンプリケーションをウォッチフェイスに追加すると、現在のカバーをひと目で確認できます。タップするとプレーヤーが開きます。</string>
-
     <string name="tutorial_system_title">システムのメディアコントロール</string>
     <string name="tutorial_system_desc">現在の曲はウォッチ標準のメディアコントロールと最近のアプリにも表示されるため、そこから再生を操作することもできます。</string>
 

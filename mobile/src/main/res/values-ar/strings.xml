@@ -124,12 +124,6 @@ Svartifoss — أعمدة بازلت سوداء
     <string name="tutorial_exit_title">السحب للخروج</string>
     <string name="tutorial_exit_desc">اسحب من الحافة اليسرى لمغادرة المشغّل. ويمكنه إيقاف التشغيل مؤقتًا تلقائيًا عند الخروج — فعّل ذلك في الإعدادات.</string>
 
-    <string name="tutorial_tile_title">لوحة تحكم سريعة Tile</string>
-    <string name="tutorial_tile_desc">اسحب واجهة الساعة جانبًا إلى لوحة Svartifoss للوصول الفوري إلى التشغيل والإيقاف المؤقت والتخطي من دون فتح التطبيق.</string>
-
-    <string name="tutorial_complication_title">إضافة مصغّرة لواجهة الساعة</string>
-    <string name="tutorial_complication_desc">أضف إضافة صورة ألبوم Svartifoss إلى واجهة الساعة لترى الغلاف الحالي بنظرة سريعة. انقر عليها لفتح المشغّل.</string>
-
     <string name="tutorial_system_title">عناصر تحكم الوسائط في النظام</string>
     <string name="tutorial_system_desc">يظهر المقطع الحالي أيضًا في عناصر تحكم الوسائط الخاصة بالساعة وفي التطبيقات الحديثة، لذا يمكنك التحكم بالتشغيل من هناك أيضًا.</string>
 

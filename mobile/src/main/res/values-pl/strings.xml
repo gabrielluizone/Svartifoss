@@ -117,12 +117,6 @@
     <string name="tutorial_exit_title">Przesuń, aby wyjść</string>
     <string name="tutorial_exit_desc">Przesuń od lewej krawędzi, aby opuścić odtwarzacz. Przy wyjściu odtwarzanie może zostać automatycznie wstrzymane — włącz tę opcję w Ustawieniach.</string>
 
-    <string name="tutorial_tile_title">Kafelek szybkiego sterowania</string>
-    <string name="tutorial_tile_desc">Przesuń tarczę zegarka w bok do kafelka Svartifoss, aby natychmiast odtwarzać, pauzować i pomijać bez otwierania aplikacji.</string>
-
-    <string name="tutorial_complication_title">Komplikacja tarczy zegarka</string>
-    <string name="tutorial_complication_desc">Dodaj komplikację okładki albumu Svartifoss do tarczy zegarka, aby od razu widzieć bieżącą okładkę. Dotknij jej, aby otworzyć odtwarzacz.</string>
-
     <string name="tutorial_system_title">Systemowe sterowanie multimediami</string>
     <string name="tutorial_system_desc">Bieżący utwór pojawia się też we wbudowanym sterowaniu multimediami zegarka i ostatnich aplikacjach, więc odtwarzaniem możesz sterować również stamtąd.</string>
 

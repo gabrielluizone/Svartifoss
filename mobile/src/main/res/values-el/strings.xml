@@ -106,12 +106,6 @@
     <string name="tutorial_exit_title">Σύρσιμο για έξοδο</string>
     <string name="tutorial_exit_desc">Σύρετε από το αριστερό άκρο για να αφήσετε τον player. Μπορεί να θέσει την αναπαραγωγή σε παύση αυτόματα όταν βγαίνετε — ενεργοποιήστε το στις Ρυθμίσεις.</string>
 
-    <string name="tutorial_tile_title">Πλακίδιο γρήγορου ελέγχου</string>
-    <string name="tutorial_tile_desc">Σύρετε το πρόσωπο του ρολογιού πλαγίως στο πλακίδιο Svartifoss για άμεση αναπαραγωγή, παύση και παράλειψη χωρίς άνοιγμα της εφαρμογής.</string>
-
-    <string name="tutorial_complication_title">Επιπλοκή πρόσωπου ρολογιού</string>
-    <string name="tutorial_complication_desc">Προσθέστε την επιπλοκή εξωφύλλου άλμπουμ του Svartifoss στο πρόσωπο του ρολογιού σας για να βλέπετε το τρέχον εξώφυλλο με μια ματιά. Πατήστε το για να ανοίξετε τον player.</string>
-
     <string name="tutorial_system_title">Χειριστήρια πολυμέσων συστήματος</string>
     <string name="tutorial_system_desc">Το τρέχον κομμάτι εμφανίζεται επίσης στα δικά του χειριστήρια πολυμέσων του ρολογιού και στις πρόσφατες εφαρμογές, ώστε να μπορείτε να ελέγχετε την αναπαραγωγή και από εκεί.</string>
 

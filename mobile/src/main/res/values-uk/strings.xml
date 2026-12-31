@@ -117,12 +117,6 @@
     <string name="tutorial_exit_title">Проведіть, щоб вийти</string>
     <string name="tutorial_exit_desc">Проведіть від лівого краю, щоб вийти з програвача. Під час виходу відтворення може автоматично призупинятися — увімкніть це в налаштуваннях.</string>
 
-    <string name="tutorial_tile_title">Tile швидкого керування</string>
-    <string name="tutorial_tile_desc">Проведіть по циферблату вбік до Tile Svartifoss, щоб одразу відтворювати, призупиняти й пропускати без відкриття застосунку.</string>
-
-    <string name="tutorial_complication_title">Комплікація циферблата</string>
-    <string name="tutorial_complication_desc">Додайте комплікацію обкладинки альбому Svartifoss на циферблат, щоб одразу бачити поточну обкладинку. Торкніться її, щоб відкрити програвач.</string>
-
     <string name="tutorial_system_title">Системне керування медіа</string>
     <string name="tutorial_system_desc">Поточний трек також відображається у власних елементах керування медіа годинника та недавніх застосунках, тож керувати відтворенням можна й звідти.</string>
 

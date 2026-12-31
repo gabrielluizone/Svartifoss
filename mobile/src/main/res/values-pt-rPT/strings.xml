@@ -117,12 +117,6 @@
     <string name="tutorial_exit_title">Deslizar para sair</string>
     <string name="tutorial_exit_desc">Desliza a partir da margem esquerda para sair do leitor. Pode pausar a reprodução automaticamente ao saíres — ativa nas Definições.</string>
 
-    <string name="tutorial_tile_title">Mosaico de controlo rápido</string>
-    <string name="tutorial_tile_desc">Desliza o mostrador do relógio para o lado até ao mosaico do Svartifoss para reproduzir, pausar e saltar instantaneamente sem abrir a aplicação.</string>
-
-    <string name="tutorial_complication_title">Complicação do mostrador</string>
-    <string name="tutorial_complication_desc">Adiciona a complicação de capa do álbum do Svartifoss ao teu mostrador para veres a capa atual num relance. Toca-lhe para abrir o leitor.</string>
-
     <string name="tutorial_system_title">Controlos de multimédia do sistema</string>
     <string name="tutorial_system_desc">A faixa atual também aparece nos controlos de multimédia do próprio relógio e nas aplicações recentes, para poderes controlar a reprodução também a partir daí.</string>
 

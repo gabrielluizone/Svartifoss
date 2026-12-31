@@ -106,12 +106,6 @@
     <string name="tutorial_exit_title">Zum Verlassen wischen</string>
     <string name="tutorial_exit_desc">Wische vom linken Rand, um den Player zu verlassen. Die Wiedergabe kann dabei automatisch pausiert werden — aktiviere das in den Einstellungen.</string>
 
-    <string name="tutorial_tile_title">Schnellsteuerungs-Tile</string>
-    <string name="tutorial_tile_desc">Wische das Zifferblatt seitlich zum Svartifoss-Tile für sofortiges Abspielen, Pausieren und Überspringen, ohne die App zu öffnen.</string>
-
-    <string name="tutorial_complication_title">Zifferblatt-Komplikation</string>
-    <string name="tutorial_complication_desc">Füge deinem Zifferblatt die Svartifoss-Albumcover-Komplikation hinzu, um das aktuelle Cover auf einen Blick zu sehen. Tippe darauf, um den Player zu öffnen.</string>
-
     <string name="tutorial_system_title">System-Mediensteuerung</string>
     <string name="tutorial_system_desc">Der aktuelle Titel erscheint auch in der eigenen Mediensteuerung deiner Uhr und in den zuletzt verwendeten Apps, sodass du die Wiedergabe auch von dort steuern kannst.</string>
 

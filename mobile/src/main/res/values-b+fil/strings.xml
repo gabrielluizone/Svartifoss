@@ -124,12 +124,6 @@ na parang tubig sa pagitan ng bato.
     <string name="tutorial_exit_title">Mag-swipe para lumabas</string>
     <string name="tutorial_exit_desc">Mag-swipe mula sa kaliwang gilid para umalis sa player. Maaari nitong awtomatikong i-pause ang playback kapag lumabas ka — i-enable ito sa Settings.</string>
 
-    <string name="tutorial_tile_title">Tile ng mabilisang control</string>
-    <string name="tutorial_tile_desc">Mag-swipe nang pahalang mula sa watch face papunta sa Svartifoss tile para sa agarang play, pause at skip nang hindi binubuksan ang app.</string>
-
-    <string name="tutorial_complication_title">Complication ng watch face</string>
-    <string name="tutorial_complication_desc">Idagdag ang Svartifoss album art complication sa watch face mo para makita agad ang kasalukuyang cover. I-tap ito para buksan ang player.</string>
-
     <string name="tutorial_system_title">Mga media control ng system</string>
     <string name="tutorial_system_desc">Lumalabas din ang kasalukuyang track sa sariling media controls at recent apps ng relo, kaya makokontrol mo rin ang playback mula roon.</string>
 

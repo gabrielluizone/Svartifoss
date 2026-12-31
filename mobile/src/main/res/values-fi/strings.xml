@@ -117,12 +117,6 @@
     <string name="tutorial_exit_title">Pyyhkäise poistuaksesi</string>
     <string name="tutorial_exit_desc">Pyyhkäise vasemmasta reunasta poistuaksesi soittimesta. Toisto voidaan keskeyttää automaattisesti poistuttaessa — ota toiminto käyttöön Asetuksissa.</string>
 
-    <string name="tutorial_tile_title">Pikaohjaus-Tile</string>
-    <string name="tutorial_tile_desc">Pyyhkäise kellotaulua sivuttain Svartifoss-Tileen ja toista, keskeytä tai ohita heti avaamatta sovellusta.</string>
-
-    <string name="tutorial_complication_title">Kellotaulun komplikaatio</string>
-    <string name="tutorial_complication_desc">Lisää Svartifossin albumikuvan komplikaatio kellotauluun nähdäksesi nykyisen kansikuvan yhdellä silmäyksellä. Avaa soitin napauttamalla sitä.</string>
-
     <string name="tutorial_system_title">Järjestelmän mediaohjaimet</string>
     <string name="tutorial_system_desc">Nykyinen kappale näkyy myös kellon omissa mediaohjaimissa ja viimeaikaisissa sovelluksissa, joten voit ohjata toistoa myös sieltä.</string>
 

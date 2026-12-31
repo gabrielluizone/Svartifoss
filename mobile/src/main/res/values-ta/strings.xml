@@ -634,10 +634,6 @@
     <string name="tutorial_yt_music_desc">\"பிடித்த பாடல்களை இயக்கு\", \"பிடித்த பாடல்களை சீரற்ற முறையில் இயக்கு\" அல்லது \"என் playlists\" என்பதை எந்தப் பொத்தான், gesture அல்லது swipe-க்கும் ஒதுக்கி தொலைபேசியைத் தொடாமல் உங்கள் இசைக்குச் செல்லுங்கள். \"தேடல் வரலாறு\" கடிகாரத்தில் செய்த சமீபத்திய தேடல்களை நினைவில் வைத்திருக்கும் — ஒன்றை நீக்க நீண்ட நேரம் அழுத்தவும்.</string>
     <string name="tutorial_exit_title">வெளியேற ஸ்வைப் செய்</string>
     <string name="tutorial_exit_desc">பிளேயரிலிருந்து வெளியேற இடது விளிம்பிலிருந்து ஸ்வைப் செய்யுங்கள். வெளியேறும் போது playback தானாக pause ஆகலாம் — அதை Settings இல் இயக்குங்கள்.</string>
-    <string name="tutorial_tile_title">விரைவு-கட்டுப்பாட்டு Tile</string>
-    <string name="tutorial_tile_desc">பயன்பாட்டைத் திறக்காமல் உடனடி play, pause மற்றும் skip கட்டுப்பாட்டுக்கு கடிகார முகப்பை பக்கமாக ஸ்வைப் செய்து Svartifoss Tile-ஐத் திறக்கவும்.</string>
-    <string name="tutorial_complication_title">கடிகார முகப்பு complication</string>
-    <string name="tutorial_complication_desc">தற்போதைய அட்டைப்படத்தை ஒரு பார்வையில் காண Svartifoss ஆல்பம் கலை complication-ஐ உங்கள் கடிகார முகப்பில் சேர்க்கவும். பிளேயரைத் திறக்க அதைத் தட்டவும்.</string>
     <string name="tutorial_system_title">கணினி ஊடகக் கட்டுப்பாடுகள்</string>
     <string name="tutorial_system_desc">தற்போதைய பாடல் உங்கள் கடிகாரத்தின் சொந்த ஊடகக் கட்டுப்பாடுகளிலும் சமீபத்திய பயன்பாடுகளிலும் தோன்றும்; எனவே அங்கிருந்தும் playback-ஐ கட்டுப்படுத்தலாம்.</string>
     <string name="tutorial_tip">குறிப்பு: Controls இல் இரு நிலைகளையும் அமைத்து, பின்னர் Actions இல் மெனுவை ஒழுங்குபடுத்துங்கள்.</string>

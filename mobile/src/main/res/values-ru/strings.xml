@@ -106,12 +106,6 @@
     <string name="tutorial_exit_title">Свайп для выхода</string>
     <string name="tutorial_exit_desc">Проведите от левого края, чтобы выйти из плеера. Это может автоматически ставить воспроизведение на паузу при выходе — включите это в Настройках.</string>
 
-    <string name="tutorial_tile_title">Плитка быстрого управления</string>
-    <string name="tutorial_tile_desc">Проведите по циферблату в сторону до плитки Svartifoss для мгновенного воспроизведения, паузы и пропуска без открытия приложения.</string>
-
-    <string name="tutorial_complication_title">Осложнение циферблата</string>
-    <string name="tutorial_complication_desc">Добавьте осложнение обложки альбома Svartifoss на циферблат, чтобы видеть текущую обложку одним взглядом. Коснитесь его, чтобы открыть плеер.</string>
-
     <string name="tutorial_system_title">Системное управление медиа</string>
     <string name="tutorial_system_desc">Текущий трек также отображается в собственном управлении медиа часов и недавних приложениях, так что оттуда тоже можно управлять воспроизведением.</string>
 

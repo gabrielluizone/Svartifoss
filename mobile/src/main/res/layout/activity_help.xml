@@ -14,9 +14,32 @@
         app:titleTextColor="@color/svtfs_on_surface"
         app:titleTextAppearance="@style/SvtfsToolbarTitle" />
 
-    <FrameLayout
-        android:id="@+id/help_fragment_container"
+    <!-- Two pages, the phone app and the watch, tied to the tabs like every other pager here
+         (attachPagerTabs; the Actions tab is the model). -->
+    <com.google.android.material.tabs.TabLayout
+        android:id="@+id/help_tabs"
         android:layout_width="match_parent"
-        android:layout_height="match_parent" />
+        android:layout_height="48dp"
+        android:background="?attr/svtfsPageBackground"
+        app:tabGravity="fill"
+        app:tabIndicatorColor="@color/svtfs_accent"
+        app:tabIndicatorFullWidth="false"
+        app:tabMode="fixed"
+        app:tabRippleColor="@color/svtfs_ripple"
+        app:tabSelectedTextColor="@color/svtfs_accent"
+        app:tabSelectedTextAppearance="@style/SvtfsTabText"
+        app:tabTextAppearance="@style/SvtfsTabText"
+        app:tabTextColor="@color/svtfs_text_secondary" />
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="@color/svtfs_divider" />
+
+    <androidx.viewpager2.widget.ViewPager2
+        android:id="@+id/help_pager"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1" />
 
 </LinearLayout>

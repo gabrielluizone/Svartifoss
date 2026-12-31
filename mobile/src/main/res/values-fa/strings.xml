@@ -106,12 +106,6 @@
     <string name="tutorial_exit_title">کشیدن برای خروج</string>
     <string name="tutorial_exit_desc">برای ترک پخش‌کننده از لبه چپ بکشید. می‌تواند هنگام خروج شما پخش را به‌طور خودکار متوقف کند — این را در تنظیمات فعال کنید.</string>
 
-    <string name="tutorial_tile_title">کاشی کنترل سریع</string>
-    <string name="tutorial_tile_desc">صفحه ساعت را به‌طور جانبی به کاشی Svartifoss بکشید تا بدون باز کردن برنامه، بلافاصله پخش، مکث و رد کنید.</string>
-
-    <string name="tutorial_complication_title">پیچیدگی صفحه ساعت</string>
-    <string name="tutorial_complication_desc">پیچیدگی جلد آلبوم Svartifoss را به صفحه ساعت خود اضافه کنید تا جلد فعلی را در یک نگاه ببینید. برای باز کردن پخش‌کننده روی آن ضربه بزنید.</string>
-
     <string name="tutorial_system_title">کنترل‌های رسانه سیستم</string>
     <string name="tutorial_system_desc">آهنگ فعلی همچنین در کنترل‌های رسانه خود ساعت و برنامه‌های اخیر ظاهر می‌شود، بنابراین می‌توانید پخش را از آنجا نیز کنترل کنید.</string>
 

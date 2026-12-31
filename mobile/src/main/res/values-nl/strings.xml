@@ -106,12 +106,6 @@
     <string name="tutorial_exit_title">Vegen om af te sluiten</string>
     <string name="tutorial_exit_desc">Veeg vanaf de linkerrand om de speler te verlaten. Het kan afspelen automatisch pauzeren wanneer je afsluit — schakel dit in bij Instellingen.</string>
 
-    <string name="tutorial_tile_title">Tile voor snelle bediening</string>
-    <string name="tutorial_tile_desc">Veeg de wijzerplaat opzij naar de Svartifoss-tile voor direct afspelen, pauzeren en overslaan zonder de app te openen.</string>
-
-    <string name="tutorial_complication_title">Complicatie op wijzerplaat</string>
-    <string name="tutorial_complication_desc">Voeg de Svartifoss-albumhoescomplicatie toe aan je wijzerplaat om de huidige hoes in één oogopslag te zien. Tik erop om de speler te openen.</string>
-
     <string name="tutorial_system_title">Systeem-mediabediening</string>
     <string name="tutorial_system_desc">Het huidige nummer verschijnt ook in de eigen mediabediening van je horloge en in recente apps, zodat je de afspeelbediening ook daarvandaan kunt bedienen.</string>
 

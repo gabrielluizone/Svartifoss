@@ -106,12 +106,6 @@
     <string name="tutorial_exit_title">Geser untuk keluar</string>
     <string name="tutorial_exit_desc">Geser dari tepi kiri untuk meninggalkan pemutar. Ini dapat menjeda pemutaran secara otomatis saat Anda keluar — aktifkan di Pengaturan.</string>
 
-    <string name="tutorial_tile_title">Tile kontrol cepat</string>
-    <string name="tutorial_tile_desc">Geser wajah jam ke samping ke tile Svartifoss untuk memutar, menjeda, dan melewati secara instan tanpa membuka aplikasi.</string>
-
-    <string name="tutorial_complication_title">Komplikasi wajah jam</string>
-    <string name="tutorial_complication_desc">Tambahkan komplikasi sampul album Svartifoss ke wajah jam Anda untuk melihat sampul saat ini sekilas. Ketuk untuk membuka pemutar.</string>
-
     <string name="tutorial_system_title">Kontrol media sistem</string>
     <string name="tutorial_system_desc">Trek saat ini juga muncul di kontrol media jam tangan sendiri dan aplikasi terbaru, sehingga Anda dapat mengontrol pemutaran dari sana juga.</string>
 
