@@ -3184,4 +3184,5 @@
     <string name="queue_window_played">Παίχτηκαν · %1$d</string>
     <string name="queue_window_search_hint">Αναζήτηση στην ουρά</string>
     <string name="queue_window_no_matches">Δεν βρέθηκαν κομμάτια</string>
+    <string name="please_wait">Παρακαλώ περιμένετε</string>
 </resources>

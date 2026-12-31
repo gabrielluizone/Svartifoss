@@ -3224,4 +3224,5 @@ Svartifoss कभी भी आपके नोटिफ़िकेशन क�
     <string name="queue_window_played">चलाए गए · %1$d</string>
     <string name="queue_window_search_hint">कतार में खोजें</string>
     <string name="queue_window_no_matches">कोई मिलता-जुलता ट्रैक नहीं</string>
+    <string name="please_wait">कृपया प्रतीक्षा करें</string>
 </resources>

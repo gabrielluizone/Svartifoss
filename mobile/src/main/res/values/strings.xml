@@ -3581,4 +3581,5 @@
     <string name="visual_choice_restore">Restore default</string>
     <string name="visual_choice_position">%1$d of %2$d</string>
     <string name="visual_choice_position_current">%1$d of %2$d · in use</string>
+    <string name="please_wait">Please wait</string>
 </resources>
