@@ -7,9 +7,9 @@ name: Screenshots
 #  - Emulator: the real apps on an Android phone emulator and a small round Wear OS emulator,
 #    opened by instrumented tests that save screenshots on the device.
 #
-# Every run uploads the pictures as short-lived artifacts and also replaces the contents of the
-# `screenshots` branch with them (one commit, force-pushed, no history), so they can be browsed on
-# GitHub or fetched with git. Nothing here signs or publishes an app.
+# Every job uploads its pictures as short-lived artifacts and also puts them in its own folder of
+# the `screenshots` branch (one commit, force-pushed, no history), so they can be browsed on GitHub
+# or fetched with git as soon as that job is done. Nothing here signs or publishes an app.
 
 on:
   push:
@@ -19,7 +19,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: screenshots-${{ github.ref }}
@@ -29,7 +29,7 @@ jobs:
   jvm:
     name: JVM screenshots
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 30
     steps:
       - name: Check out, with wearutils
         uses: actions/checkout@v4
@@ -84,6 +84,40 @@ jobs:
           path: build/screenshots
           retention-days: 3
           if-no-files-found: warn
+
+      # Each job puts its own folder on the screenshots branch as soon as it is done, so a slow
+      # job never holds back the others' pictures. The branch keeps one commit, no history.
+      - name: Publish to the screenshots branch
+        if: always()
+        shell: bash
+        env:
+          FOLDER: jvm
+          SOURCE: build/screenshots
+          SHA: ${{ github.sha }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          set -eu
+          [ -d "$SOURCE" ] || { echo "Nothing to publish"; exit 0; }
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          url="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          for attempt in 1 2 3 4 5; do
+            rm -rf branch
+            if git clone -q --depth 1 -b screenshots "$url" branch; then old=$(git -C branch rev-parse HEAD); else
+              mkdir branch; git -C branch init -q -b screenshots; old=""; fi
+            rm -rf "branch/$FOLDER" branch/screenshots-* branch/README.md; mkdir -p "branch/$FOLDER"
+            cp -r "$SOURCE"/. "branch/$FOLDER/"
+            printf '%s\n' "Taken from $SHA by $RUN_URL" > "branch/$FOLDER/SOURCE.txt"
+            cd branch
+            git checkout -q --orphan fresh
+            git add -A
+            git commit -q -m "Screenshots ($FOLDER) of $SHA"
+            if [ -n "$old" ]; then lease="--force-with-lease=screenshots:$old"; else lease="--force"; fi
+            if git push -q $lease "$url" fresh:screenshots; then exit 0; fi
+            cd ..
+            sleep $((attempt * 5))
+          done
+          exit 1
 
       - name: Keep the reports of a failed run
         if: failure()
@@ -192,41 +226,36 @@ jobs:
           retention-days: 3
           if-no-files-found: warn
 
-  publish:
-    name: Publish to the screenshots branch
-    needs: [jvm, emulator]
-    if: always()
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-    steps:
-      - name: Collect the pictures
-        uses: actions/download-artifact@v4
-        with:
-          pattern: screenshots-*
-          path: pictures
-
-      - name: Replace the screenshots branch
+      # Each job puts its own folder on the screenshots branch as soon as it is done, so a slow
+      # job never holds back the others' pictures. The branch keeps one commit, no history.
+      - name: Publish to the screenshots branch
+        if: always()
+        shell: bash
         env:
+          FOLDER: emulator-${{ matrix.name }}
+          SOURCE: build/emulator-screenshots/${{ matrix.name }}
           SHA: ${{ github.sha }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
           set -eu
-          cd pictures
-          {
-            echo "# Screenshots"
-            echo
-            echo "Taken from \`$SHA\` by $RUN_URL."
-            echo
-            echo "- \`screenshots-jvm/wear\`: every watch face, drawn on the JVM (192dp round)."
-            echo "- \`screenshots-jvm/mobile\`: the phone's screens, drawn on the JVM."
-            echo "- \`screenshots-emulator-phone\`, \`screenshots-emulator-watch\`: the real apps on emulators."
-            echo
-            echo "This branch is replaced on every run; it has no history."
-          } > README.md
-          git init -q -b screenshots
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A
-          git commit -q -m "Screenshots of $SHA"
-          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" screenshots
+          [ -d "$SOURCE" ] || { echo "Nothing to publish"; exit 0; }
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          url="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          for attempt in 1 2 3 4 5; do
+            rm -rf branch
+            if git clone -q --depth 1 -b screenshots "$url" branch; then old=$(git -C branch rev-parse HEAD); else
+              mkdir branch; git -C branch init -q -b screenshots; old=""; fi
+            rm -rf "branch/$FOLDER" branch/screenshots-* branch/README.md; mkdir -p "branch/$FOLDER"
+            cp -r "$SOURCE"/. "branch/$FOLDER/"
+            printf '%s\n' "Taken from $SHA by $RUN_URL" > "branch/$FOLDER/SOURCE.txt"
+            cd branch
+            git checkout -q --orphan fresh
+            git add -A
+            git commit -q -m "Screenshots ($FOLDER) of $SHA"
+            if [ -n "$old" ]; then lease="--force-with-lease=screenshots:$old"; else lease="--force"; fi
+            if git push -q $lease "$url" fresh:screenshots; then exit 0; fi
+            cd ..
+            sleep $((attempt * 5))
+          done
+          exit 1

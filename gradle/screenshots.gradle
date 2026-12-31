@@ -76,4 +76,11 @@ tasks.withType(Test).configureEach {
     // Every run is a fresh set of pictures: a cached task would hand back none.
     outputs.upToDateWhen { false }
     maxHeapSize = '3g'
+    // Name each picture's test as it runs, so a run that stops can be read from its log.
+    testLogging {
+        events 'started', 'passed', 'failed', 'skipped'
+        exceptionFormat 'full'
+    }
+    // A screen that never settles must not hold the runner until the job is killed.
+    timeout = java.time.Duration.ofMinutes(18)
 }
