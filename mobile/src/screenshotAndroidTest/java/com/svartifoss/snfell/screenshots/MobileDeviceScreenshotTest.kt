@@ -51,7 +51,7 @@ class MobileDeviceScreenshotTest {
                 shootActivity("community_${view.preferenceValue}$suffix",
                         intentFor(OnlineThemesActivity::class.java), settleMs = 9_000)
             }
-            shootActivity("welcome$suffix", intentFor(WelcomeActivity::class.java), settleMs = 3_000)
+            shootWelcome(suffix)
             shootActivity("quick_start$suffix", intentFor(QuickStartActivity::class.java))
             shootActivity("whats_new$suffix", intentFor(WhatsNewActivity::class.java))
             shootActivity("settings_search$suffix", intentFor(SettingsSearchActivity::class.java))
@@ -60,5 +60,23 @@ class MobileDeviceScreenshotTest {
         // No check on DeviceScreenshots.failures: a first-run redirect is a picture worth having,
         // not a broken build. The `__failed` pictures show what was on screen instead.
         DeviceScreenshots.failures.forEach { android.util.Log.w("Screenshots", it) }
+    }
+
+    /** The welcome screen's photos change every few seconds; one picture on each of three. */
+    private fun shootWelcome(suffix: String) {
+        try {
+            androidx.test.core.app.ActivityScenario.launch<android.app.Activity>(
+                    intentFor(WelcomeActivity::class.java)).use {
+                SystemClock.sleep(2_500)
+                DeviceScreenshots.capture("welcome$suffix")
+                SystemClock.sleep(7_500)
+                DeviceScreenshots.capture("welcome_photo2$suffix")
+                SystemClock.sleep(7_500)
+                DeviceScreenshots.capture("welcome_photo3$suffix")
+            }
+        } catch (e: Throwable) {
+            DeviceScreenshots.capture("welcome${suffix}__failed")
+            DeviceScreenshots.failures += "welcome$suffix: ${e.javaClass.simpleName}"
+        }
     }
 }
