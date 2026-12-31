@@ -44,6 +44,8 @@ import com.svartifoss.snfell.watch.view.panel.AlbumPaletteCache
 import com.svartifoss.snfell.watch.view.panel.PanelAppearanceResolver
 import com.svartifoss.snfell.watch.view.panel.PanelSurface
 import com.svartifoss.snfell.watch.view.panel.PanelTriad
+import com.svartifoss.snfell.watch.view.panel.PanelBackdropView
+import com.svartifoss.snfell.watch.view.panel.WindowGround
 import com.svartifoss.snfell.watch.view.panel.WindowTheme
 import com.svartifoss.snfell.watch.view.panel.rememberPanelPalette
 import com.svartifoss.snfell.watch.view.panel.rememberWindowTheme
@@ -178,8 +180,48 @@ class WatchWindowsScreenshotTest {
     }
 
     @Composable
-    private fun Windowed(art: Bitmap?, content: @Composable (WindowTheme) -> Unit) =
-            content(rememberWindowTheme(prefs, art))
+    private fun Windowed(art: Bitmap?, content: @Composable (WindowTheme) -> Unit) {
+        val theme = rememberWindowTheme(prefs, art)
+        lastTheme = theme
+        content(theme)
+    }
+
+    private var lastTheme: WindowTheme? = null
+
+    @Test
+    fun grounds() = everyOne {
+        val report = StringBuilder()
+        for (look in looks) {
+            wear(look)
+            attempt("${look.name}_ground") { Windowed(look.cover?.art) { WindowGround(it) } }
+            report.append("${look.name}: ${lastTheme?.ground}\n")
+            val screen = lastTheme?.screen ?: continue
+            val view = PanelBackdropView(ApplicationProvider.getApplicationContext())
+            view.render(screen.overlay, screen.triad, screen.backdrop, screen.albumArt)
+            val exact = android.view.View.MeasureSpec.makeMeasureSpec(384, android.view.View.MeasureSpec.EXACTLY)
+            view.measure(exact, exact)
+            view.layout(0, 0, 384, 384)
+            val big = Bitmap.createBitmap(384, 384, Bitmap.Config.ARGB_8888)
+            view.draw(Canvas(big))
+            File(OUTPUT, "${look.name}_ground_soft.png").outputStream().use {
+                big.compress(Bitmap.CompressFormat.PNG, 100, it)
+            }
+            report.append("   soft: ${view.groundBand()}\n")
+        }
+        File(OUTPUT, "grounds.txt").writeText(report.toString())
+    }
+
+    @Test
+    fun lists() = everyOne {
+        for (look in looks) {
+            wear(look)
+            attempt("${look.name}_help") { Windowed(look.cover?.art) {
+                com.svartifoss.snfell.watch.view.guide.GestureHelpScreen(listOf(
+                        com.svartifoss.snfell.watch.view.guide.GuidePage("The player", emptyList(),
+                                "Hold the middle to pick another face.")), it, {})
+            } }
+        }
+    }
 
     @Composable
     private fun Menu(content: MenuContent, theme: WindowTheme) = MenuScreen(
