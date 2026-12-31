@@ -154,6 +154,9 @@ object SeekPanelPlaces {
     const val STEP_DP = 36f
     const val MAIN_STEP_DP = 48f
 
+    /** What a finger may hit of a smaller one, as much as fits between its neighbours. */
+    const val STEP_TARGET_DP = 42f
+
     /** The speed's pill, at its widest ("1.25x"), and how far above the time it stands. */
     const val SPEED_WIDTH_DP = 40f
     const val SPEED_HEIGHT_DP = 20f

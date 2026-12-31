@@ -140,17 +140,15 @@ fun VolumeScreen(
                 size = if (group) 48.dp else 64.dp)
 
         // Beside an upright meter a full target would lie over the end of the bar, which is dragged.
-        val target = when {
-            skin != null -> MeterShape.VOLUME_STEP_DP.dp
-            layout == VolumeLayout.VERTICAL_LEFT || layout == VolumeLayout.VERTICAL_RIGHT -> 40.dp
-            else -> 48.dp
-        }
+        val upright = layout == VolumeLayout.VERTICAL_LEFT || layout == VolumeLayout.VERTICAL_RIGHT
+        val target = if (skin == null && upright) 40.dp else 48.dp
         PanelControl(
                 icon = if (skin == null) commonR.drawable.volume_icon_up_outline else commonR.drawable.action_volume_up,
                 description = stringResource(R.string.action_name_volume_up),
                 place = louder,
                 glyph = VolumePanelPlaces.GLYPH_DP.dp,
-                size = target,
+                size = MeterShape.VOLUME_STEP_DP.dp,
+                target = target,
                 colors = colors,
                 skin = skin,
                 ink = style.glyphInk,
@@ -160,7 +158,8 @@ fun VolumeScreen(
                 description = stringResource(R.string.action_name_volume_down),
                 place = quieter,
                 glyph = VolumePanelPlaces.GLYPH_DP.dp,
-                size = target,
+                size = MeterShape.VOLUME_STEP_DP.dp,
+                target = target,
                 colors = colors,
                 skin = skin,
                 ink = style.glyphInk,

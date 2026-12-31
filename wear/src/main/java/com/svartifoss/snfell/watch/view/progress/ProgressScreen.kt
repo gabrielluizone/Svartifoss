@@ -260,6 +260,7 @@ fun ProgressScreen(
                         place = step.place(if (forward) controls.forward else controls.back),
                         glyph = if (step.main) MAIN_GLYPH_SIZE else GLYPH_SIZE,
                         size = (if (step.main) SeekPanelPlaces.MAIN_STEP_DP else SeekPanelPlaces.STEP_DP).dp,
+                        target = (if (step.main) SeekPanelPlaces.MAIN_STEP_DP else SeekPanelPlaces.STEP_TARGET_DP).dp,
                         colors = skinColors,
                         skin = skin,
                         onClick = { onSkipBy(step.seconds * (if (forward) 1_000L else -1_000L)) })
