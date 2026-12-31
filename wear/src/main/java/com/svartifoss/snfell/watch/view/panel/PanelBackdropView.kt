@@ -176,10 +176,11 @@ class PanelBackdropView(context: Context) : FrameLayout(context) {
     fun groundBand(): BackdropBand? {
         if (width <= 0 || height <= 0) return null
         val picture = Bitmap.createBitmap(GROUND_PX, GROUND_PX, Bitmap.Config.ARGB_8888)
+        // Not inside an apply on the canvas, whose own width and height would answer there.
+        val canvas = Canvas(picture)
+        canvas.scale(GROUND_PX / width.toFloat(), GROUND_PX / height.toFloat())
         return try {
-            draw(Canvas(picture).apply {
-                scale(GROUND_PX / width.toFloat(), GROUND_PX / height.toFloat())
-            })
+            draw(canvas)
             val samples = FloatArray(BackdropBand.COLUMNS * BackdropBand.ROWS)
             var count = 0
             BackdropBand.forEachSamplePoint(.14f, .86f, .14f, .86f) { x, y ->

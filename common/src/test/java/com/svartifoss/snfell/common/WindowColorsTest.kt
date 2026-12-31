@@ -69,6 +69,18 @@ class WindowColorsTest {
     }
 
     @Test
+    fun `white on a light ground is black, and a colour stays that colour`() {
+        val paper = BackdropBand.uniform(Legibility.luminance(PALE).toFloat())
+        assertEquals(WHITE, WindowColors.onGround(WHITE, WindowColors.BLACK_GROUND))
+        assertEquals(BLACK, WindowColors.onGround(WHITE, paper))
+        assertEquals("a softened white is white", BLACK, WindowColors.onGround(0xB3FFFFFF.toInt(), paper))
+        assertEquals(SAGE, WindowColors.onGround(SAGE, WindowColors.BLACK_GROUND))
+        val sage = WindowColors.onGround(SAGE, paper)
+        assertTrue(Legibility.isLegibleOver(sage, paper, Legibility.TEXT))
+        assertNotEquals(BLACK, sage)
+    }
+
+    @Test
     fun `half a fill leaves half the ground`() {
         val ground = BackdropBand(.5f, .2f, .8f)
         val under = WindowColors.groundUnder(QueueRowFill.Solid(0x80000000.toInt()), ground)
