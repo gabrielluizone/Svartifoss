@@ -85,6 +85,32 @@ class RowSurfaceTest {
         assertTrue("the glass is not clear", (glass ushr 24) < 0xC0)
     }
 
+    @Test
+    fun `an outline or a film on a light ground turns dark and stays as clear`() {
+        val pale = BackdropBand.uniform(.85f)
+        val black = WindowColors.BLACK_GROUND
+        listOf(0xFFFFFFFF.toInt(), 0x66FFFFFF, 0x14FFFFFF, 0xFFE7D8B8.toInt(), 0xB3F2A65A.toInt()).forEach { color ->
+            assertEquals("untouched on a dark one", color, RowSurface.mark(color, black))
+            val marked = RowSurface.mark(color, pale)
+            assertEquals("as clear as it was", color ushr 24, marked ushr 24)
+            assertTrue("%08x is lost on a light ground".format(color),
+                    Legibility.ratioToLuminance(marked, .85) >= Legibility.GLYPH - .05)
+        }
+    }
+
+    @Test
+    fun `a button that is on stands apart from the light ones round it`() {
+        val pale = BackdropBand.uniform(.85f)
+        val accent = 0xFFE7D8B8.toInt()
+        val resting = RowSurface.resting(accent, pale)
+        val on = RowSurface.active(accent, resting, pale)
+        assertTrue(Legibility.ratio(on, resting or 0xFF000000.toInt()) >= 2.5)
+        assertEquals("dark ones leave it as it is", accent,
+                RowSurface.active(accent, RowSurface.resting(accent), WindowColors.BLACK_GROUND))
+        assertEquals("and so do dark ones on a light ground", accent,
+                RowSurface.active(accent, 0xFF262626.toInt(), pale))
+    }
+
     private companion object {
         const val OPAQUE = 0xFF000000.toInt()
 

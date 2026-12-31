@@ -8841,6 +8841,9 @@ class MainActivity : WearCompanionWatchActivity(),
     private fun quickPanelSurface(): Int =
             RowSurface.ofPanel(quickPanelStyle, resolvedQuickPanelAccent(), panelReadingBand)
     private fun lightPanelSurface(): Int = RowSurface.light(resolvedQuickPanelAccent())
+
+    /** An outline or a film straight on the panel's ground, see [RowSurface.mark]. */
+    private fun onPanel(color: Int): Int = RowSurface.mark(color, panelReadingBand)
     private val LIGHT_PANEL_ON = 0xFF111111.toInt()
     private val MONO_PANEL_SURFACE = 0xFF262626.toInt()
     private val MONO_PANEL_ACTIVE = 0xFFE0E0E0.toInt()
@@ -8962,29 +8965,30 @@ class MainActivity : WearCompanionWatchActivity(),
             "glass_white" -> capsule(0xB3FFFFFF.toInt())
             "glass_tonal" -> capsule(ColorUtils.setAlphaComponent(
                     expressiveSurface(resolvedQuickPanelAccent()), 0xB3))
-            "minimal" -> capsule(Color.TRANSPARENT, hairline, 0x66FFFFFF)
+            "minimal" -> capsule(Color.TRANSPARENT, hairline, onPanel(0x66FFFFFF))
             "material" -> capsule(quickPanelSurface())
             "tonal" -> capsule(expressiveSurface(resolvedQuickPanelAccent()))
-            "neon" -> capsule(Color.TRANSPARENT, (2f * resources.displayMetrics.density).toInt(), resolvedQuickPanelAccent())
+            "neon" -> capsule(Color.TRANSPARENT, (2f * resources.displayMetrics.density).toInt(),
+                    onPanel(resolvedQuickPanelAccent()))
             "light" -> capsule(lightPanelSurface())
             "gradient" -> gradientCapsule(tonalSurface(resolvedQuickPanelAccent(), 0.34f), tonalSurface(resolvedQuickPanelSecondaryAccent(), 0.16f))
             "mono" -> capsule(MONO_PANEL_SURFACE)
-            "outline" -> capsule(Color.TRANSPARENT, hairline, Color.WHITE)
+            "outline" -> capsule(Color.TRANSPARENT, hairline, onPanel(Color.WHITE))
             "outline_glass_white" -> capsule(0x80FFFFFF.toInt(), hairline, Color.WHITE)
             "prism" -> prismCapsule()
             "duotone" -> capsule(tonalSurface(resolvedQuickPanelSecondaryAccent()))
             "contrast" -> capsule(Color.BLACK, (2f * resources.displayMetrics.density).toInt(), Color.WHITE)
-            "terminal" -> capsule(Color.TRANSPARENT, hairline, TERMINAL_GREEN, radiusPx = 0f)
-            "frost" -> capsule(0x33FFFFFF)
+            "terminal" -> capsule(Color.TRANSPARENT, hairline, onPanel(TERMINAL_GREEN), radiusPx = 0f)
+            "frost" -> capsule(onPanel(0x33FFFFFF))
             // --- Reduced styles. These drop the container rather than restyling it, so the icon
             // itself becomes the control; the touch target is unchanged in every case.
             "ghost" -> capsule(Color.TRANSPARENT)
-            "mist" -> capsule(0x14FFFFFF)
+            "mist" -> capsule(onPanel(0x14FFFFFF))
             "slab" -> capsule(quickPanelSurface(), radiusPx = SLAB_CORNER_DP * d)
             "ink" -> underlineDrawable(
-                    liftedAccent(resolvedQuickPanelAccent()), (2f * d).roundToInt())
+                    onPanel(liftedAccent(resolvedQuickPanelAccent())), (2f * d).roundToInt())
             "dot" -> markerDrawable(
-                    liftedAccent(resolvedQuickPanelAccent()), (5f * d).roundToInt())
+                    onPanel(liftedAccent(resolvedQuickPanelAccent())), (5f * d).roundToInt())
             "soft" -> capsule(expressiveSurface(resolvedQuickPanelAccent()))
             "chrome" -> chromeCapsule()
             "holo" -> holoCapsule()
@@ -8996,7 +9000,7 @@ class MainActivity : WearCompanionWatchActivity(),
                     radiusPx = 6f * d)
             "sunset" -> sunsetCapsule()
             "outline_album" -> capsule(Color.TRANSPARENT, (2f * d).roundToInt(),
-                    liftedAccent(resolvedQuickPanelAccent()))
+                    onPanel(liftedAccent(resolvedQuickPanelAccent())))
             "glass_dark" -> capsule(0x9905090F.toInt(), hairline, 0x70FFFFFF)
             else -> capsule(quickPanelSurface())
         }
@@ -9135,30 +9139,32 @@ class MainActivity : WearCompanionWatchActivity(),
             "glass_tonal" -> capsule(
                     ColorUtils.setAlphaComponent(expressiveSurface(resolvedQuickPanelAccent()), 0xB3),
                     radiusPx = r)
-            "minimal" -> capsule(Color.TRANSPARENT, hairline, 0x66FFFFFF, radiusPx = r)
+            "minimal" -> capsule(Color.TRANSPARENT, hairline, onPanel(0x66FFFFFF), radiusPx = r)
             "material" -> capsule(quickPanelSurface(), radiusPx = r)
             "tonal" -> capsule(expressiveSurface(resolvedQuickPanelAccent()), radiusPx = r)
-            "neon" -> capsule(Color.TRANSPARENT, (2f * d).toInt(), resolvedQuickPanelAccent(), radiusPx = r)
+            "neon" -> capsule(Color.TRANSPARENT, (2f * d).toInt(),
+                    onPanel(resolvedQuickPanelAccent()), radiusPx = r)
             "light" -> capsule(lightPanelSurface(), radiusPx = r)
             "gradient" -> gradientCapsule(tonalSurface(resolvedQuickPanelAccent(), 0.34f), tonalSurface(resolvedQuickPanelSecondaryAccent(), 0.16f), radiusPx = r)
             "mono" -> capsule(MONO_PANEL_SURFACE, radiusPx = r)
-            "outline" -> capsule(Color.TRANSPARENT, hairline, Color.WHITE, radiusPx = r)
+            "outline" -> capsule(Color.TRANSPARENT, hairline, onPanel(Color.WHITE), radiusPx = r)
             "outline_glass_white" -> capsule(0x80FFFFFF.toInt(), hairline, Color.WHITE, radiusPx = r)
             "duotone" -> capsule(tonalSurface(resolvedQuickPanelSecondaryAccent()), radiusPx = r)
             "contrast" -> capsule(Color.BLACK, (2f * d).toInt(), Color.WHITE, radiusPx = r)
             "prism" -> prismCapsule(radiusPx = r)
-            "terminal" -> capsule(Color.TRANSPARENT, hairline, TERMINAL_GREEN, radiusPx = 0f)
-            "frost" -> capsule(0x33FFFFFF, radiusPx = r)
+            "terminal" -> capsule(Color.TRANSPARENT, hairline, onPanel(TERMINAL_GREEN), radiusPx = 0f)
+            "frost" -> capsule(onPanel(0x33FFFFFF), radiusPx = r)
             // The reduced styles keep a faint surface on the full-width rows even where the round
             // slots have none: a row is a list item, and with zero chrome its tap area would be
             // completely invisible against the backdrop.
-            "ghost" -> capsule(0x0DFFFFFF, radiusPx = r)
-            "mist" -> capsule(0x14FFFFFF, radiusPx = r)
+            "ghost" -> capsule(onPanel(0x0DFFFFFF), radiusPx = r)
+            "mist" -> capsule(onPanel(0x14FFFFFF), radiusPx = r)
             "slab" -> capsule(quickPanelSurface(), radiusPx = r)
-            "ink" -> capsule(0x0DFFFFFF, hairline,
-                    ColorUtils.setAlphaComponent(liftedAccent(resolvedQuickPanelAccent()), 0xB3),
+            "ink" -> capsule(onPanel(0x0DFFFFFF), hairline,
+                    ColorUtils.setAlphaComponent(
+                            onPanel(liftedAccent(resolvedQuickPanelAccent())), 0xB3),
                     radiusPx = r)
-            "dot" -> capsule(0x0DFFFFFF, radiusPx = r)
+            "dot" -> capsule(onPanel(0x0DFFFFFF), radiusPx = r)
             "soft" -> capsule(expressiveSurface(resolvedQuickPanelAccent()), radiusPx = r)
             "chrome" -> chromeCapsule(radiusPx = r)
             "holo" -> holoCapsule(radiusPx = r)
@@ -9171,7 +9177,7 @@ class MainActivity : WearCompanionWatchActivity(),
                     radiusPx = r)
             "sunset" -> sunsetCapsule(radiusPx = r)
             "outline_album" -> capsule(Color.TRANSPARENT, (2f * d).roundToInt(),
-                    liftedAccent(resolvedQuickPanelAccent()), radiusPx = r)
+                    onPanel(liftedAccent(resolvedQuickPanelAccent())), radiusPx = r)
             "glass_dark" -> capsule(0x9905090F.toInt(), hairline, 0x70FFFFFF, radiusPx = r)
             else -> capsule(quickPanelSurface(), radiusPx = r)
         }
@@ -9193,7 +9199,7 @@ class MainActivity : WearCompanionWatchActivity(),
         val d = resources.displayMetrics.density
         if (upNextPillStyle == "outline_album") {
             return capsule(Color.TRANSPARENT, (1.5f * d).roundToInt(),
-                    resolvedQuickPanelAccent(), radiusPx = r)
+                    onPanel(resolvedQuickPanelAccent()), radiusPx = r)
         }
         if (upNextPillStyle == "neon_outline") {
             return capsule(ColorUtils.setAlphaComponent(Color.BLACK, 0x66),
@@ -9305,9 +9311,9 @@ class MainActivity : WearCompanionWatchActivity(),
             "outline_glass_white" -> 0x80FFFFFF.toInt()
             "duotone" -> tonalSurface(resolvedQuickPanelSecondaryAccent())
             "contrast" -> Color.BLACK
-            "frost" -> 0x33FFFFFF
-            "ghost", "ink", "dot" -> 0x0DFFFFFF
-            "mist" -> 0x14FFFFFF
+            "frost" -> onPanel(0x33FFFFFF)
+            "ghost", "ink", "dot" -> onPanel(0x0DFFFFFF)
+            "mist" -> onPanel(0x14FFFFFF)
             "slab" -> quickPanelSurface()
             "bubble" -> expressiveSurface(resolvedQuickPanelSecondaryAccent())
             "rail" -> tonalSurface(accent, .18f)
@@ -9356,10 +9362,12 @@ class MainActivity : WearCompanionWatchActivity(),
     private fun activeQuickFillColor(): Int = PanelSkins.of(quickPanelStyle)
             ?.onFill(quickPanelSkinColors()) ?: when (quickPanelStyle) {
         "contrast" -> Color.WHITE
-        "terminal" -> TERMINAL_GREEN
+        "terminal" -> onPanel(TERMINAL_GREEN)
         "mono" -> MONO_PANEL_ACTIVE
         "soft", "bubble" -> expressiveSurface(resolvedQuickPanelAccent())
-        else -> resolvedQuickPanelAccent()
+        else -> quickPanelRowFill()?.let {
+            RowSurface.active(resolvedQuickPanelAccent(), it, panelReadingBand)
+        } ?: resolvedQuickPanelAccent()
     }
 
     private fun activeQuickButtonBackground(): android.graphics.drawable.Drawable =
