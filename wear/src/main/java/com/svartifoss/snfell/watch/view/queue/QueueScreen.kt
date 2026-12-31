@@ -124,8 +124,9 @@ import com.svartifoss.snfell.watch.view.compose.SuperellipseShape
 import com.svartifoss.snfell.watch.view.compose.CurvedListScaling
 import com.svartifoss.snfell.watch.view.compose.moonShadow
 import com.svartifoss.snfell.watch.view.compose.trackMarquee
-import com.svartifoss.snfell.watch.view.panel.PanelBackdropLayer
+import com.svartifoss.snfell.watch.view.panel.MeasuredBackdrop
 import com.svartifoss.snfell.watch.view.panel.ScreenBackdrop
+import com.svartifoss.snfell.watch.view.panel.groundInk
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.collectLatest
@@ -761,28 +762,29 @@ fun QueueScreen(
             // viewport. Clip the entire surface to the same circle as the round backdrop.
             Box(Modifier.fillMaxSize().then(screenClip).background(Color.Black)) {
                 // Under the rows and above the black ground, exactly where the panels put it.
-                screenBackdrop?.let { PanelBackdropLayer(it) }
-                QueueList(
-                        items,
-                        accentColor,
-                        secondaryAccentColor,
-                        tertiaryAccentColor,
-                        nowPlayingTitle,
-                        nowPlayingArtist,
-                        musicPlaying,
-                        queuePosition,
-                        onItemClick,
-                        onItemLongClick,
-                        style,
-                        appearance,
-                        effectiveRowSize,
-                        dimPlayed,
-                        canLoadMore,
-                        loadingMore,
-                        isHistoryFallback,
-                        onLoadMore,
-                        lateCovers
-                )
+                MeasuredBackdrop(screenBackdrop) {
+                    QueueList(
+                            items,
+                            accentColor,
+                            secondaryAccentColor,
+                            tertiaryAccentColor,
+                            nowPlayingTitle,
+                            nowPlayingArtist,
+                            musicPlaying,
+                            queuePosition,
+                            onItemClick,
+                            onItemLongClick,
+                            style,
+                            appearance,
+                            effectiveRowSize,
+                            dimPlayed,
+                            canLoadMore,
+                            loadingMore,
+                            isHistoryFallback,
+                            onLoadMore,
+                            lateCovers
+                    )
+                }
             }
         }
     }
@@ -996,7 +998,7 @@ private fun QueueHeader(
         if (!title.isNullOrBlank()) {
             Text(
                     text = title,
-                    color = Color.White,
+                    color = groundInk(),
                     style = LocalWatchTrackTextStyles.current.title,
                     fontSize = QueueRowLayout.HEADER_TITLE_SP.sp,
                     textAlign = TextAlign.Center,
@@ -1011,7 +1013,7 @@ private fun QueueHeader(
         if (!artist.isNullOrBlank()) {
             Text(
                     text = artist,
-                    color = Color.White.copy(alpha = QueueRowLayout.HEADER_ARTIST_ALPHA),
+                    color = groundInk().copy(alpha = QueueRowLayout.HEADER_ARTIST_ALPHA),
                     style = LocalWatchTrackTextStyles.current.artist,
                     fontSize = QueueRowLayout.HEADER_ARTIST_SP.sp,
                     textAlign = TextAlign.Center,
@@ -1514,7 +1516,7 @@ private fun QueueHistoryCaption(accentColor: Color) {
         )
         Text(
                 text = stringResource(R.string.queue_history_fallback_reason),
-                color = Color.White.copy(alpha = 0.55f),
+                color = groundInk().copy(alpha = 0.55f),
                 fontFamily = LocalWatchUiFontFamily.current,
                 fontSize = 11.sp,
                 textAlign = TextAlign.Center,
@@ -1592,13 +1594,13 @@ private fun QueueEmptyMessage() {
         Icon(
                 painter = painterResource(R.drawable.ic_queue_music),
                 contentDescription = null,
-                tint = Color.White.copy(alpha = 0.4f),
+                tint = groundInk().copy(alpha = 0.4f),
                 modifier = Modifier.size(26.dp)
         )
         Spacer(Modifier.height(8.dp))
         Text(
                 text = stringResource(R.string.queue_empty),
-                color = Color.White.copy(alpha = 0.65f),
+                color = groundInk().copy(alpha = 0.65f),
                 fontFamily = LocalWatchUiFontFamily.current,
                 fontSize = 13.sp,
                 textAlign = TextAlign.Center

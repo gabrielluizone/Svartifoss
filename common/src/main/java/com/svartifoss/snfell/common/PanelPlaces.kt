@@ -30,6 +30,11 @@ object VolumePanelPlaces {
     private const val POLE_DP = 24f
     private const val SIDE_DP = 20f
 
+    /** The same beside a flat meter: closer to the glass level with the middle, where the bar is
+     *  long, and further from it above and below, where the glass is closing in. */
+    private const val METER_SIDE_DP = 18f
+    private const val HIGH_METER_SIDE_DP = 25f
+
     /** Beside an upright meter, where the glass is curving away: a share of the watch's half, so
      *  that a wider one does not push the glyph over its rim. */
     private const val CORNER = .625f
@@ -70,10 +75,10 @@ object VolumePanelPlaces {
             "meter" -> if (centered) {
                 PanelPlace(size * MeterShape.METER_STEP_X, size * MeterShape.METER_STEP_Y)
             } else {
-                PanelPlace(halfWidth - SIDE_DP, METER_DP)
+                PanelPlace(halfWidth - METER_SIDE_DP, METER_DP)
             }
-            "meter_top" -> PanelPlace(halfWidth - SIDE_DP, METER_TOP_DP)
-            "meter_bottom" -> PanelPlace(halfWidth - SIDE_DP, METER_BOTTOM_DP)
+            "meter_top" -> PanelPlace(halfWidth - HIGH_METER_SIDE_DP, METER_TOP_DP)
+            "meter_bottom" -> PanelPlace(halfWidth - HIGH_METER_SIDE_DP, METER_BOTTOM_DP)
             "edge_top", "edge_bottom" -> PanelPlace(halfWidth - SIDE_DP, 0f)
             "basalt" -> PanelPlace(halfWidth - SIDE_DP, BASALT_DP)
             // The arc runs over the top, where the glyph would lie across it.
@@ -220,8 +225,8 @@ object SeekPanelPlaces {
             "vertical_left", "vertical_right" -> {
                 val side = if (layout == "vertical_left") 60f else -60f
                 Controls(
-                        Steps(at(-21f, -70f), at(side, 26f), at(-21f, 70f)),
-                        Steps(at(21f, -70f), at(side, -26f), at(21f, 70f)),
+                        Steps(at(-21f, -71f), at(side, 26f), at(-21f, 71f)),
+                        Steps(at(21f, -71f), at(side, -26f), at(21f, 71f)),
                         overTime)
             }
             else -> pairs(at(55f, -46f), at(64f, 0f), at(55f, 46f))

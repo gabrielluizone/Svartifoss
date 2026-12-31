@@ -23,6 +23,7 @@ import androidx.annotation.DrawableRes
 import androidx.appcompat.content.res.AppCompatResources
 import androidx.core.graphics.ColorUtils
 import com.svartifoss.snfell.R
+import com.svartifoss.snfell.common.color.BackdropBand
 import com.svartifoss.snfell.common.color.Legibility
 import com.svartifoss.snfell.common.PaletteTransforms
 import com.svartifoss.snfell.common.PhoneAudioBlock
@@ -464,6 +465,29 @@ object PanelReadout {
                 text.background = null
                 text.setPadding(0, 0, 0, 0)
                 text.text = content
+            }
+        }
+    }
+
+    /**
+     * Darkens a readout with no plate of its own where the theme painted the ground light: those
+     * styles write in white or in the cover's colour straight on it.
+     */
+    fun applyGround(text: TextView, ground: BackdropBand) {
+        if (text.background != null || text.paint.shader != null) return
+        fun legible(color: Int) = ColorUtils.setAlphaComponent(
+                Legibility.over(color, ground, Legibility.TEXT), Color.alpha(color))
+        text.setTextColor(legible(text.currentTextColor))
+        val content = text.text as? Spanned ?: return
+        val spans = content.getSpans(0, content.length, ForegroundColorSpan::class.java)
+        if (spans.isEmpty()) return
+        text.text = SpannableString(content).apply {
+            spans.forEach {
+                val from = content.getSpanStart(it)
+                val to = content.getSpanEnd(it)
+                removeSpan(it)
+                setSpan(ForegroundColorSpan(legible(it.foregroundColor)), from, to,
+                        Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
             }
         }
     }
