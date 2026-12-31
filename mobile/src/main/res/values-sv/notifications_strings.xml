@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notifications_title">Aviseringar</string>
+    <string name="announcement_new">Nytt meddelande</string>
+    <string name="notifications_empty_title">Inga meddelanden än</string>
+    <string name="notifications_empty_text">Nyheter från utvecklaren, till exempel en ny version, visas här och finns kvar här.</string>
+    <string name="announcement_open_link">Öppna länk</string>
+    <string name="announcement_view">Visa</string>
+    <string name="announcements_off">Meddelanden är avstängda</string>
+    <string name="announcements_off_text">Slå på dem för att få veta om nya versioner och andra nyheter från utvecklaren.</string>
+    <string name="announcements_turn_on">Slå på</string>
+</resources>

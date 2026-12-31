@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notifications_title">Уведомления</string>
+    <string name="announcement_new">Новый анонс</string>
+    <string name="notifications_empty_title">Анонсов пока нет</string>
+    <string name="notifications_empty_text">Новости от разработчика, например о новой версии, будут появляться и храниться здесь.</string>
+    <string name="announcement_open_link">Открыть ссылку</string>
+    <string name="announcement_view">Посмотреть</string>
+    <string name="announcements_off">Анонсы отключены</string>
+    <string name="announcements_off_text">Включите их, чтобы узнавать о новых версиях и других новостях от разработчика.</string>
+    <string name="announcements_turn_on">Включить</string>
+</resources>

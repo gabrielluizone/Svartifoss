@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notifications_title">அறிவிப்புகள்</string>
+    <string name="announcement_new">புதிய அறிவிப்பு</string>
+    <string name="notifications_empty_title">இன்னும் அறிவிப்புகள் இல்லை</string>
+    <string name="notifications_empty_text">புதிய பதிப்பு போன்ற டெவலப்பரின் செய்திகள் இங்கே தோன்றி இங்கேயே இருக்கும்.</string>
+    <string name="announcement_open_link">இணைப்பைத் திற</string>
+    <string name="announcement_view">காண்க</string>
+    <string name="announcements_off">அறிவிப்புகள் முடக்கப்பட்டுள்ளன</string>
+    <string name="announcements_off_text">புதிய பதிப்புகள் மற்றும் டெவலப்பரின் பிற செய்திகளை அறிய அவற்றை இயக்கவும்.</string>
+    <string name="announcements_turn_on">இயக்கு</string>
+</resources>

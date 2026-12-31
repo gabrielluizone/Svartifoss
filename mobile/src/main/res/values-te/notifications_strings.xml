@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notifications_title">నోటిఫికేషన్లు</string>
+    <string name="announcement_new">కొత్త ప్రకటన</string>
+    <string name="notifications_empty_title">ఇంకా ప్రకటనలు లేవు</string>
+    <string name="notifications_empty_text">కొత్త వెర్షన్ వంటి డెవలపర్ వార్తలు ఇక్కడ కనిపిస్తాయి, ఇక్కడే ఉంటాయి.</string>
+    <string name="announcement_open_link">లింక్ తెరవండి</string>
+    <string name="announcement_view">చూడండి</string>
+    <string name="announcements_off">ప్రకటనలు ఆఫ్‌లో ఉన్నాయి</string>
+    <string name="announcements_off_text">కొత్త వెర్షన్లు, డెవలపర్ ఇతర వార్తలు తెలుసుకోవడానికి వాటిని ఆన్ చేయండి.</string>
+    <string name="announcements_turn_on">ఆన్ చేయండి</string>
+</resources>

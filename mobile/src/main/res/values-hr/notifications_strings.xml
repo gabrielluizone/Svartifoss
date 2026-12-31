@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notifications_title">Obavijesti</string>
+    <string name="announcement_new">Nova najava</string>
+    <string name="notifications_empty_title">Još nema najava</string>
+    <string name="notifications_empty_text">Novosti od razvojnog programera, poput nove verzije, pojavit će se ovdje i ovdje ostati.</string>
+    <string name="announcement_open_link">Otvori poveznicu</string>
+    <string name="announcement_view">Prikaži</string>
+    <string name="announcements_off">Najave su isključene</string>
+    <string name="announcements_off_text">Uključite ih kako biste saznali za nove verzije i druge novosti od razvojnog programera.</string>
+    <string name="announcements_turn_on">Uključi</string>
+</resources>

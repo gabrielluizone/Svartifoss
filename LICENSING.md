@@ -26,9 +26,9 @@ client libraries:
   re-implementation, and removing it removes the app's reason to exist.
 - **Firebase** — Crashlytics (user-optional; opt out in *Settings → Data &
   support → Privacy*), Analytics (Firebase's standard automatic events, with no
-  account, name, email or content attached), Cloud Messaging (occasional
-  developer announcements; opt out in the same place), and Auth + Firestore
-  (used only when you submit or react to a Community theme).
+  account, name, email or content attached), Cloud Messaging and In-App
+  Messaging (occasional developer announcements; opt out in the same place), and
+  Auth + Firestore (used only when you submit or react to a Community theme).
 
 These libraries are proprietary and their terms are not compatible with the GNU
 GPL in the strict sense. Two facts reduce, but do not by themselves remove, the

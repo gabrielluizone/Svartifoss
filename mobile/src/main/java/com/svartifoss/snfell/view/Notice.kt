@@ -84,8 +84,9 @@ object Notice : Application.ActivityLifecycleCallbacks {
     fun done(context: Context, @StringRes text: Int) = give(context, Kind.DONE, text)
 
     /** Something worth knowing, with nothing done and nothing wrong. */
-    fun info(context: Context, text: CharSequence, picture: Drawable? = null, action: Action? = null) =
-            give(context, Message(Kind.INFO, { text }, null, picture, action))
+    fun info(context: Context, text: CharSequence, picture: Drawable? = null, action: Action? = null,
+             detail: CharSequence? = null) =
+            give(context, Message(Kind.INFO, { text }, detail, picture, action))
 
     fun info(context: Context, @StringRes text: Int) = give(context, Kind.INFO, text)
 

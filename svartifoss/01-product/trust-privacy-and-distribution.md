@@ -28,7 +28,8 @@ Network behavior is concentrated on the phone. Depending on settings and explici
 | Firebase Authentication and Firestore | community reactions, submissions, reports, moderation-facing account actions | explicit community action; reactions can use silent anonymous identity |
 | Firebase Crashlytics | optional crash diagnostics | governed by the privacy preference |
 | Firebase Analytics | anonymous usage diagnostics | documented in the maintained privacy policy |
-| Firebase Cloud Messaging | occasional developer announcements | topic subscription, independently toggleable |
+| Firebase Cloud Messaging | occasional developer announcements | topic subscription, independently toggleable; the history stays on the phone |
+| Firebase In-App Messaging | developer messages shown inside the app | follows the announcement switch; drawn by the app, not by Google's display library |
 | Streaming-service oEmbed endpoints | optional shortcut thumbnails | off by default |
 | Remote artwork URLs published by a media app | queue row covers | enabled by default because many streaming queues have no local art source |
 | LRCLIB | lyrics matched from track metadata | on-demand when a lyrics surface needs it; feature enabled by default |

@@ -16,7 +16,7 @@ summary: The main end-to-end experiences across phone and watch.
 4. The watch reports its display geometry, physical buttons, app version, and supported hand-gesture state.
 5. The phone publishes action configurations, settings, theme availability, and the current media state.
 
-The phone shows the notification-access explanation once as a dialog and keeps a recoverable banner visible until access is granted.
+The phone shows the notification-access explanation once as a dialog and keeps a mark on the toolbar's bell until access is granted; the window behind the bell leads to the system setting.
 
 ## 2. Everyday playback control
 

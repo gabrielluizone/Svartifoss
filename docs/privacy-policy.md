@@ -1,6 +1,6 @@
 # Privacy Policy for Svartifoss
 
-**Last updated: 27-12-2026**
+**Last updated: 31-12-2026**
 
 Svartifoss ("the app", "we", "our") is a Wear OS companion app that lets a
 paired watch control music playback on your phone. This policy explains what
@@ -19,8 +19,8 @@ installing one, and reporting one need no Google account at all — they use a
 silent, anonymous Firebase identity — and Google Cloud Firestore keeps the
 corresponding private record in each case. The phone app also includes
 Google Firebase Crashlytics and
-Analytics for diagnostics, plus Firebase Cloud Messaging for occasional
-developer announcements. Crash reporting and announcement notifications are
+Analytics for diagnostics, plus Firebase Cloud Messaging and Firebase In-App
+Messaging for occasional developer announcements. Crash reporting and announcement notifications are
 both enabled by default and can each be disabled at any time — see [Crash
 reports](#crash-reports) and [Announcement
 notifications](#announcement-notifications) below. A separate,
@@ -140,11 +140,27 @@ not use this channel for advertising, and does not send anything through it
 based on your listening activity, location, or any other on-device data —
 whatever gets sent is written by the developer at the time it's sent.
 
+The phone app keeps the announcements it receives, up to the latest 50, so you
+can read them again behind the bell at the top of the app. That list, and which
+ones you have already seen, stay on the phone: they are not sent to us, to the
+watch or into a settings export, and they go away when you uninstall the app or
+clear its data. If an announcement has a picture, the phone downloads it from
+the address the developer gave it.
+
+Some messages appear inside the app instead of in your notifications. They come
+through **Firebase In-App Messaging** (also a Google service). To know whether
+there is one for you, the app asks Google for the current messages, and that
+request carries an identifier of this installation, the version of the app and
+of Android, your language, your time zone and which messages you have already
+seen. When one is shown, tapped or closed, the app reports that to Google, and
+we see only the totals.
+
 Announcement notifications are **enabled by default**. You can disable them
 under **Settings → Data & support → Privacy → Announcement notifications**.
-Disabling unsubscribes this installation from the topic; a message sent while
-you're unsubscribed will not reach this device. Android's own notification
-permission still applies on top of this setting.
+Disabling unsubscribes this installation from the topic, stops the app from
+asking for in-app messages, and an announcement that still arrives is neither
+shown nor kept. Android's own notification permission still applies on top of
+this setting.
 
 This uses Google's Firebase infrastructure, governed by
 [Google's Privacy Policy](https://policies.google.com/privacy) and

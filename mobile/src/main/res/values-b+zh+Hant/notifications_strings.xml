@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notifications_title">通知</string>
+    <string name="announcement_new">新公告</string>
+    <string name="notifications_empty_title">目前沒有公告</string>
+    <string name="notifications_empty_text">開發者的消息（例如新版本）會顯示並保留在這裡。</string>
+    <string name="announcement_open_link">開啟連結</string>
+    <string name="announcement_view">檢視</string>
+    <string name="announcements_off">公告已關閉</string>
+    <string name="announcements_off_text">開啟後可得知新版本和開發者的其他消息。</string>
+    <string name="announcements_turn_on">開啟</string>
+</resources>

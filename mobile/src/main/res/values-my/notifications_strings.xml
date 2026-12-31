@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notifications_title">အသိပေးချက်များ</string>
+    <string name="announcement_new">ကြေညာချက်အသစ်</string>
+    <string name="notifications_empty_title">ကြေညာချက် မရှိသေးပါ</string>
+    <string name="notifications_empty_text">ဗားရှင်းအသစ်ကဲ့သို့ developer ၏ သတင်းများသည် ဤနေရာတွင် ပေါ်လာပြီး ဤနေရာတွင်ပင် ရှိနေပါမည်။</string>
+    <string name="announcement_open_link">လင့်ခ်ဖွင့်ရန်</string>
+    <string name="announcement_view">ကြည့်ရန်</string>
+    <string name="announcements_off">ကြေညာချက်များ ပိတ်ထားသည်</string>
+    <string name="announcements_off_text">ဗားရှင်းအသစ်များနှင့် developer ၏ အခြားသတင်းများကို သိရှိရန် ဖွင့်ပါ။</string>
+    <string name="announcements_turn_on">ဖွင့်ရန်</string>
+</resources>

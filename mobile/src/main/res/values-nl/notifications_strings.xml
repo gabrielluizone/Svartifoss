@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notifications_title">Meldingen</string>
+    <string name="announcement_new">Nieuwe aankondiging</string>
+    <string name="notifications_empty_title">Nog geen aankondigingen</string>
+    <string name="notifications_empty_text">Nieuws van de ontwikkelaar, zoals een nieuwe versie, verschijnt hier en blijft hier staan.</string>
+    <string name="announcement_open_link">Link openen</string>
+    <string name="announcement_view">Bekijken</string>
+    <string name="announcements_off">Aankondigingen staan uit</string>
+    <string name="announcements_off_text">Zet ze aan om te horen over nieuwe versies en ander nieuws van de ontwikkelaar.</string>
+    <string name="announcements_turn_on">Inschakelen</string>
+</resources>

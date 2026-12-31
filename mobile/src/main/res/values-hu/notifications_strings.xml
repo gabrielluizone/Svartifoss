@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notifications_title">Értesítések</string>
+    <string name="announcement_new">Új bejelentés</string>
+    <string name="notifications_empty_title">Még nincsenek bejelentések</string>
+    <string name="notifications_empty_text">A fejlesztő hírei, például egy új verzió, itt jelennek meg, és itt is maradnak.</string>
+    <string name="announcement_open_link">Hivatkozás megnyitása</string>
+    <string name="announcement_view">Megtekintés</string>
+    <string name="announcements_off">A bejelentések ki vannak kapcsolva</string>
+    <string name="announcements_off_text">Kapcsolja be őket, hogy értesüljön az új verziókról és a fejlesztő más híreiről.</string>
+    <string name="announcements_turn_on">Bekapcsolás</string>
+</resources>

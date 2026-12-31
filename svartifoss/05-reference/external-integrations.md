@@ -80,7 +80,8 @@ The phone uses Firebase products for distinct purposes:
 
 - Crashlytics for optional crash reports;
 - Analytics for documented anonymous diagnostics;
-- Cloud Messaging for opt-out developer announcements through a topic;
+- Cloud Messaging for opt-out developer announcements through a topic, kept in a history on the phone;
+- In-App Messaging for developer messages shown inside the app, under the same switch and drawn by the app itself;
 - Authentication for anonymous community reactions and Google-linked authors;
 - Firestore for theme intake, reviews, quotas, private reaction/install/report ledgers, and account-erasure requests.
 

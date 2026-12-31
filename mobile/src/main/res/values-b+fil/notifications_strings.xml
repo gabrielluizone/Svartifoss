@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notifications_title">Mga notification</string>
+    <string name="announcement_new">Bagong anunsyo</string>
+    <string name="notifications_empty_title">Wala pang anunsyo</string>
+    <string name="notifications_empty_text">Lalabas at mananatili rito ang mga balita mula sa developer, tulad ng bagong bersyon.</string>
+    <string name="announcement_open_link">Buksan ang link</string>
+    <string name="announcement_view">Tingnan</string>
+    <string name="announcements_off">Naka-off ang mga anunsyo</string>
+    <string name="announcements_off_text">I-on ang mga ito para malaman ang mga bagong bersyon at iba pang balita mula sa developer.</string>
+    <string name="announcements_turn_on">I-on</string>
+</resources>

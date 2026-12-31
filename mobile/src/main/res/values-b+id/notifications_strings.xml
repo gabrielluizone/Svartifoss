@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notifications_title">Notifikasi</string>
+    <string name="announcement_new">Pengumuman baru</string>
+    <string name="notifications_empty_title">Belum ada pengumuman</string>
+    <string name="notifications_empty_text">Kabar dari pengembang, seperti versi baru, akan muncul dan tersimpan di sini.</string>
+    <string name="announcement_open_link">Buka tautan</string>
+    <string name="announcement_view">Lihat</string>
+    <string name="announcements_off">Pengumuman nonaktif</string>
+    <string name="announcements_off_text">Aktifkan untuk mengetahui versi baru dan kabar lain dari pengembang.</string>
+    <string name="announcements_turn_on">Aktifkan</string>
+</resources>

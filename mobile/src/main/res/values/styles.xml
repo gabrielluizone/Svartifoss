@@ -400,6 +400,12 @@
         <item name="cornerSize">50%</item>
     </style>
 
+    <!-- The picture of an announcement: the corners of the card it stands in, less its margin. -->
+    <style name="ShapeAppearance.Svartifoss.Picture" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">12dp</item>
+    </style>
+
     <style name="NoticeAnimation">
         <item name="android:windowEnterAnimation">@anim/notice_in</item>
         <item name="android:windowExitAnimation">@anim/notice_out</item>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notifications_title">सूचना</string>
+    <string name="announcement_new">नवीन घोषणा</string>
+    <string name="notifications_empty_title">अद्याप कोणतीही घोषणा नाही</string>
+    <string name="notifications_empty_text">डेव्हलपरच्या बातम्या, जसे की नवीन आवृत्ती, येथे दिसतील आणि येथेच राहतील.</string>
+    <string name="announcement_open_link">लिंक उघडा</string>
+    <string name="announcement_view">पहा</string>
+    <string name="announcements_off">घोषणा बंद आहेत</string>
+    <string name="announcements_off_text">नवीन आवृत्त्या आणि डेव्हलपरच्या इतर बातम्या जाणून घेण्यासाठी त्या सुरू करा.</string>
+    <string name="announcements_turn_on">सुरू करा</string>
+</resources>

@@ -32,6 +32,14 @@
         android:title="@string/online_themes_title"
         app:showAsAction="always" />
 
+    <!-- What the app needs from the user and the developer's announcements. MainActivity draws the
+         mark on it (showBellMark). -->
+    <item
+        android:id="@+id/menu_notifications"
+        android:icon="@drawable/ic_notifications"
+        android:title="@string/notifications_title"
+        app:showAsAction="always" />
+
     <!-- The usage guide, formerly the "Guide" bottom-nav tab - its slot now hosts the watch
          face customization screen, so the guide moved up here as a help action. -->
     <item

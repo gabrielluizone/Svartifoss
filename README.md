@@ -252,7 +252,7 @@ Svartifoss uses the media capabilities Android apps make available. The same wat
 
 Playback control and configuration travel between your paired devices through the Wearable Data Layer. Core use does not require a Svartifoss account.
 
-Online features include the community catalogue, lyrics, optional metadata and artwork lookups, GitHub update checks, and Firebase services for community interactions, diagnostics and announcements. Crash reporting and developer announcements are enabled by default and can be disabled in Settings. MusicBrainz enrichment and shortcut-cover fetching are off by default; lyrics lookup is enabled but requests a track only when a lyrics screen or Verse needs it.
+Online features include the community catalogue, lyrics, optional metadata and artwork lookups, GitHub update checks, and Firebase services for community interactions, diagnostics and announcements, which stay readable behind the bell in the toolbar. Crash reporting and developer announcements are enabled by default and can be disabled in Settings. MusicBrainz enrichment and shortcut-cover fetching are off by default; lyrics lookup is enabled but requests a track only when a lyrics screen or Verse needs it.
 
 The app asks for notification access to read and control the active media session. It does not use that permission to read your messages or emails. [Read the complete privacy policy.](docs/privacy-policy.md)
 

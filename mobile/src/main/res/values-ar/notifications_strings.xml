@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notifications_title">الإشعارات</string>
+    <string name="announcement_new">إعلان جديد</string>
+    <string name="notifications_empty_title">لا توجد إعلانات بعد</string>
+    <string name="notifications_empty_text">ستظهر أخبار المطوّر، مثل إصدار جديد، هنا وستبقى هنا.</string>
+    <string name="announcement_open_link">فتح الرابط</string>
+    <string name="announcement_view">عرض</string>
+    <string name="announcements_off">الإعلانات متوقفة</string>
+    <string name="announcements_off_text">فعّلها لمعرفة الإصدارات الجديدة وغيرها من أخبار المطوّر.</string>
+    <string name="announcements_turn_on">تفعيل</string>
+</resources>

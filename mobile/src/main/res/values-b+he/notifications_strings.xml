@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notifications_title">התראות</string>
+    <string name="announcement_new">הכרזה חדשה</string>
+    <string name="notifications_empty_title">אין עדיין הכרזות</string>
+    <string name="notifications_empty_text">חדשות מהמפתח, כמו גרסה חדשה, יופיעו כאן ויישארו כאן.</string>
+    <string name="announcement_open_link">פתיחת הקישור</string>
+    <string name="announcement_view">הצגה</string>
+    <string name="announcements_off">ההכרזות כבויות</string>
+    <string name="announcements_off_text">הפעל אותן כדי לשמוע על גרסאות חדשות ועל חדשות אחרות מהמפתח.</string>
+    <string name="announcements_turn_on">הפעלה</string>
+</resources>

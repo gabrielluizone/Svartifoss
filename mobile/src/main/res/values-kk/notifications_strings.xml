@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notifications_title">Хабарландырулар</string>
+    <string name="announcement_new">Жаңа хабар</string>
+    <string name="notifications_empty_title">Әзірге хабарлар жоқ</string>
+    <string name="notifications_empty_text">Әзірлеушінің жаңалықтары, мысалы жаңа нұсқа туралы, осында шығып, осында сақталады.</string>
+    <string name="announcement_open_link">Сілтемені ашу</string>
+    <string name="announcement_view">Көру</string>
+    <string name="announcements_off">Хабарлар өшірулі</string>
+    <string name="announcements_off_text">Жаңа нұсқалар мен әзірлеушінің басқа жаңалықтарын білу үшін оларды қосыңыз.</string>
+    <string name="announcements_turn_on">Қосу</string>
+</resources>
