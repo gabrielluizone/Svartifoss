@@ -91,6 +91,10 @@ class MeterInk private constructor(
         private const val DARK_ENOUGH = .035
         private const val LIGHT_ENOUGH = .8
 
+        /** And the strip it gets on any other, black or white but for a little of the ground. */
+        private const val STRIP_DARK = .01
+        private const val STRIP_LIGHT = .9
+
         private const val MAX_STEPS = 12
         private const val SLACK = .05
 
@@ -133,8 +137,9 @@ class MeterInk private constructor(
         }
 
         private fun plain(ground: BackdropBand): Int {
-            val darker = GroundVeil.darken(ground, DARK_ENOUGH)
-            val lighter = GroundVeil.lighten(ground, LIGHT_ENOUGH)
+            if (ground.lightest <= DARK_ENOUGH || ground.darkest >= LIGHT_ENOUGH) return 0
+            val darker = GroundVeil.darken(ground, STRIP_DARK)
+            val lighter = GroundVeil.lighten(ground, STRIP_LIGHT)
             return if (darker ushr 24 <= lighter ushr 24) darker else lighter
         }
 

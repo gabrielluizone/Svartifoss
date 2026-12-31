@@ -34,6 +34,7 @@ import com.svartifoss.snfell.common.AppearanceContext
 import com.svartifoss.snfell.common.FaceScopedPreferences
 import com.svartifoss.snfell.common.MiscPreferences
 import com.svartifoss.snfell.common.PaletteTransforms
+import com.svartifoss.snfell.common.RowSurface
 import com.svartifoss.snfell.common.QueueAppearance
 import com.svartifoss.snfell.common.QueueRowAppearance
 import com.svartifoss.snfell.common.QueueRowFill
@@ -109,21 +110,22 @@ data class WindowTheme(
     val accentOnBlack: Color = Color(
             Legibility.on(triad?.primary ?: WatchTheme.COLOR_WHITE, Legibility.BLACK, Legibility.TEXT))
 
-    /** A soft disc of that colour behind a heading's glyph, and the glyph on it. */
-    val badge: Color = accent.copy(alpha = .26f)
-    val onBadge: Color = Color(Legibility.overFill(
-            accent.toArgb(), badge.toArgb(), ground, Legibility.GLYPH))
-
     /** Its second colour, for the same places. */
     val secondary: Color = label(triad?.secondary)
 
     private val surfaceArgb: Int = flatFill(row)
-            ?: PaletteTransforms.tonalSurface(triad?.primary ?: look.themeAccent, .2f)
+            ?: (RowSurface.resting(triad?.primary ?: look.themeAccent, ground) or OPAQUE)
 
     /** A flat surface for a control that is not a row, where [row] may paint no fill at all. */
     val surface: Color = Color(surfaceArgb)
 
     val onSurface: Color = Color(Legibility.ink(surfaceArgb))
+
+    /** The disc behind a heading's glyph is a small pill, and the glyph on it wears the theme's
+     *  colour. */
+    val badge: Color = surface
+    val onBadge: Color = triad?.let { Color(Legibility.on(it.primary, surfaceArgb, Legibility.GLYPH)) }
+            ?: onSurface
 
     /** The flat colour of the button the screen is about, and the ink on it. */
     private val primaryArgb: Int = flatFill(markedRow)
@@ -154,12 +156,14 @@ data class WindowTheme(
     /** [skin]'s fill when it is one opaque colour that nothing is drawn over. */
     private fun flatFill(skin: QueueRowSkin): Int? = (skin.fill as? QueueRowFill.Solid)?.color
             ?.takeIf { skin.panel == null && (it ushr 24) >= NEARLY_OPAQUE }
-            ?.let { it or 0xFF000000.toInt() }
+            ?.let { it or OPAQUE }
 
     private fun label(color: Int?): Color = if (color == null) ink else Color(
             Legibility.over(color, ground, Legibility.TEXT))
 
     private companion object {
+        const val OPAQUE = 0xFF000000.toInt()
+
         /** From here on a fill counts as a colour of its own and not as a tint of the ground. */
         const val NEARLY_OPAQUE = 0xC0
 
