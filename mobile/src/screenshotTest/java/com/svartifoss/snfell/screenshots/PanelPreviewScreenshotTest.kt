@@ -116,4 +116,40 @@ class PanelPreviewScreenshotTest {
                     sheet.compress(Bitmap.CompressFormat.PNG, 100, it)
                 }
     }
+
+    /** The quick panel in every style, on black and on a pale cover. */
+    @Test
+    fun quickPanels() {
+        val app = ApplicationProvider.getApplicationContext<Application>()
+        val styles = listOf("glass", "material", "slab", "light", "minimal", "outline", "neon", "outline_album",
+                "ink", "dot", "ghost", "mist", "frost", "terminal", "tonal", "mono")
+        val size = 260
+        val sheet = Bitmap.createBitmap(size * 8, (size + 20) * 4, Bitmap.Config.ARGB_8888)
+        val canvas = Canvas(sheet).apply { drawColor(0xFF7A7A7E.toInt()) }
+        val name = Paint().apply { color = -1; textSize = 15f }
+        listOf(cover(0xFF2B1B4A, 0xFFC4566B, 0xFFF2A65A) to mapOf<String, Any?>(),
+                cover(0xFFF6F1E7, 0xFFDCE7EE) to mapOf<String, Any?>(
+                        "wear_overlay_backdrop_style" to "transparent", "album_art_dim_strength" to 0,
+                        "wear_color_treatment" to "album")).forEachIndexed { half, (art, theme) ->
+            val preview = WatchPreviewView(ContextThemeWrapper(app, R.style.AppTheme)).apply {
+                setModerationPreviewMode(true)
+                val exactly = View.MeasureSpec.makeMeasureSpec(size, View.MeasureSpec.EXACTLY)
+                measure(exactly, exactly)
+                layout(0, 0, size, size)
+                setNowPlaying(art, "Harbour Lights", "The Long Weekend")
+            }
+            styles.forEachIndexed { index, style ->
+                preview.showPreference("wear_quick_panel_style", style, theme)
+                canvas.save()
+                canvas.translate(index % 8 * size.toFloat(), (half * 2 + index / 8) * (size + 20f))
+                preview.draw(canvas)
+                canvas.drawText(style, 6f, size + 14f, name)
+                canvas.restore()
+            }
+        }
+        File(System.getProperty("screenshots.dir") ?: "build/screenshots/mobile", "quick_sheet.png")
+                .apply { parentFile?.mkdirs() }.outputStream().use {
+                    sheet.compress(Bitmap.CompressFormat.PNG, 100, it)
+                }
+    }
 }
