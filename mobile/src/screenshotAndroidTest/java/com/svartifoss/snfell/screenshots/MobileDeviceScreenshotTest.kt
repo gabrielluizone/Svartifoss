@@ -102,15 +102,24 @@ class MobileDeviceScreenshotTest {
         }
     }
 
-    /** The welcome screen's photos change every 7.4 seconds (a 6 s hold and a 1.4 s fade); one
-     *  picture in the middle of each hold, for the first [photos] of them. */
+    /** The welcome screen moves to its next photo every six seconds or so (a 6 s hold, plus the
+     *  time to decode the next one) and fades for 1.4 s. One picture of each of the first [photos]:
+     *  the test waits until the screen shows that photo, read from the activity itself, then lets
+     *  the fade finish, so neither a slow decode nor the time a picture takes skips one. */
     private fun shootWelcome(suffix: String, photos: Int) {
         try {
-            androidx.test.core.app.ActivityScenario.launch<android.app.Activity>(
-                    intentFor(WelcomeActivity::class.java)).use {
-                SystemClock.sleep(3_000)
+            androidx.test.core.app.ActivityScenario.launch<WelcomeActivity>(
+                    intentFor(WelcomeActivity::class.java)).use { scenario ->
+                val index = WelcomeActivity::class.java.getDeclaredField("index").apply { isAccessible = true }
                 for (photo in 1..photos) {
-                    if (photo > 1) SystemClock.sleep(7_400)
+                    val deadline = SystemClock.uptimeMillis() + 15_000L
+                    var showing = -1
+                    while (SystemClock.uptimeMillis() < deadline) {
+                        scenario.onActivity { showing = index.getInt(it) }
+                        if (showing == photo - 1) break
+                        SystemClock.sleep(200)
+                    }
+                    SystemClock.sleep(2_500)
                     DeviceScreenshots.capture("welcome_photo$photo$suffix")
                 }
             }
