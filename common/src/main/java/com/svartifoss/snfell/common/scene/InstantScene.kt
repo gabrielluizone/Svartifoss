@@ -117,7 +117,7 @@ internal object InstantScene : Scene() {
     override fun speed(now: SceneMoment): Float = when {
         !now.playing || now.isMessage -> 0f
         // Fast while the photo develops, then as slow as the sway needs.
-        now.positionMs < DEVELOPING_MS -> 12f
+        now.positionMs < DEVELOPING_MS -> if (now.decorated) 12f else 4f
         now.decorated -> maxOf(1f, now.pace(PHOTO))
         else -> now.pace(PHOTO)
     }
