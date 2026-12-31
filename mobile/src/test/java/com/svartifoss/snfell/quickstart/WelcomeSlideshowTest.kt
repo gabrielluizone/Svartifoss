@@ -37,6 +37,14 @@ class WelcomeSlideshowTest {
     }
 
     @Test
+    fun `the buttons stand side by side only while both labels fit in half`() {
+        // 320 wide with a gap of 10 leaves 155 for each.
+        assertTrue(WelcomeSlideshow.sideBySide(listOf(120f, 155f), available = 320, gap = 10))
+        assertFalse(WelcomeSlideshow.sideBySide(listOf(120f, 156f), available = 320, gap = 10))
+        assertTrue(WelcomeSlideshow.sideBySide(emptyList(), available = 320, gap = 10))
+    }
+
+    @Test
     fun `the peak opens and every photo is listed once`() {
         assertEquals("peak", WelcomeSlideshow.photos.first().key)
         assertEquals(WelcomeSlideshow.photos.size, WelcomeSlideshow.photos.map { it.key }.toSet().size)

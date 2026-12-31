@@ -17,7 +17,6 @@ import android.view.View
 import android.view.animation.LinearInterpolator
 import android.widget.ImageView
 import android.widget.LinearLayout
-import android.widget.TextView
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AlertDialog
 import androidx.core.app.ActivityOptionsCompat
@@ -50,16 +49,17 @@ import kotlin.math.roundToInt
  * The first screen of a new install, before the quick start: a photo from edge to edge, the logo
  * above and the ways in below, as the opening screens of banking apps do. Get started goes on to the
  * quick start ([QuickStartActivity]); Restore a backup is for somebody who had Svartifoss before;
- * Skip the introduction goes straight to the app, which then opens the setup check by itself when
+ * Skip goes straight to the app, which then opens the setup check by itself when
  * notification access is missing.
  *
  * [QuickStartPrompt] opens it once, in place of the quick start; the help screen still opens the
- * quick start alone. The photos come from Unsplash ([WelcomeSlideshow.photos], credited under the
- * buttons and in `licenses/unsplash/`) and change slowly while the screen is up, unless the system's
- * animations are off. It is always dark, whatever the app's theme, because it stands on a photo.
+ * quick start alone. The photos come from Unsplash ([WelcomeSlideshow.photos], credited in the
+ * app's Credits screen and in `licenses/unsplash/`) and change slowly while the screen is up, unless
+ * the system's animations are off. It is always dark, whatever the app's theme, because it stands on a photo.
  *
- * The buttons carry no colour of the app: each is a pane of frosted glass over the photo
- * ([WelcomeGlass]), the stronger one for Get started.
+ * The buttons carry no colour of the app: they sit side by side ([WelcomeButtonRow]), each on the
+ * same pane of frosted glass over the photo ([WelcomeGlass]). Skip is at the top, where the quick
+ * start keeps its own.
  */
 class WelcomeActivity : SvtfsActivity(), SystemBars.Handled {
 
@@ -79,7 +79,6 @@ class WelcomeActivity : SvtfsActivity(), SystemBars.Handled {
     private lateinit var body: View
     private lateinit var back: ImageView
     private lateinit var front: ImageView
-    private lateinit var credit: TextView
     private var accent = 0
     private var animate = true
 
@@ -107,18 +106,18 @@ class WelcomeActivity : SvtfsActivity(), SystemBars.Handled {
         body = findViewById(R.id.welcome_body)
         back = findViewById(R.id.welcome_photo_back)
         front = findViewById(R.id.welcome_photo_front)
-        credit = findViewById(R.id.welcome_credit)
         animate = animationsEnabled()
         index = savedInstanceState?.getInt(STATE_INDEX, 0)?.coerceIn(0, max(photos.lastIndex, 0)) ?: 0
 
         layOutAroundBars()
 
         accent = SvtfsAccent.resolve(this)
-        // Glass rather than a colour: the buttons take the photo's own colours, blurred.
+        // Glass rather than a colour: the buttons take the photo's own colours, blurred, and both
+        // the same pane, side by side.
         val density = resources.displayMetrics.density
         glasses = listOf(
-                glass(R.id.welcome_start_glass, veil = 0x33FFFFFF, edge = 0x59FFFFFF, density = density),
-                glass(R.id.welcome_restore_glass, veil = 0x14FFFFFF, edge = 0x3DFFFFFF, density = density))
+                glass(R.id.welcome_start_glass, density),
+                glass(R.id.welcome_restore_glass, density))
         findViewById<MaterialButton>(R.id.welcome_start).setOnClickListener { openQuickStart() }
         findViewById<MaterialButton>(R.id.welcome_restore).setOnClickListener {
             restoreLauncher.launch(arrayOf("application/json", "*/*"))
@@ -234,7 +233,6 @@ class WelcomeActivity : SvtfsActivity(), SystemBars.Handled {
         shown = incoming
         refreshGlass()
         startDrift(incoming)
-        showCredit(photo, animated = animate && !first)
         if (first) reveal()
         else if (outgoing != null && outgoing !== incoming) outgoing.postDelayed({
             // The photo that left keeps no bitmap it no longer shows.
@@ -256,19 +254,6 @@ class WelcomeActivity : SvtfsActivity(), SystemBars.Handled {
             addUpdateListener { refreshGlass() }
             start()
         }
-    }
-
-    private fun showCredit(photo: WelcomePhoto, animated: Boolean) {
-        val text = getString(R.string.welcome_photo_credit, photo.photographer)
-        if (!animated) {
-            credit.text = text
-            return
-        }
-        credit.animate().cancel()
-        credit.animate().alpha(0f).setDuration(CREDIT_FADE_MS).withEndAction {
-            credit.text = text
-            credit.animate().alpha(1f).setDuration(CREDIT_FADE_MS).start()
-        }.start()
     }
 
     /** The logo and then the column rise into place once the first photo is up. */
@@ -330,10 +315,10 @@ class WelcomeActivity : SvtfsActivity(), SystemBars.Handled {
         null
     }
 
-    private fun glass(id: Int, veil: Int, edge: Int, density: Float): View =
+    private fun glass(id: Int, density: Float): View =
             findViewById<View>(id).also { frame ->
                 frame.background = WelcomeGlass(frame, root, { listOfNotNull(glassLayers[back], glassLayers[front]) },
-                        cornerRadius = 16 * density, veil = veil, edge = edge, edgeWidth = density)
+                        cornerRadius = 16 * density, veil = GLASS_VEIL, edge = GLASS_EDGE, edgeWidth = density)
             }
 
     private fun refreshGlass() = glasses.forEach(View::invalidate)
@@ -378,7 +363,10 @@ class WelcomeActivity : SvtfsActivity(), SystemBars.Handled {
         private const val MAX_COLUMN_DP = 460
 
         private const val FIRST_FADE_MS = 900L
-        private const val CREDIT_FADE_MS = 300L
+
+        /** The white veil and edge of both panes of glass. */
+        private const val GLASS_VEIL = 0x24FFFFFF
+        private const val GLASS_EDGE = 0x4DFFFFFF
         private const val REVEAL_DELAY_MS = 250L
         private const val REVEAL_STAGGER_MS = 120L
         private const val REVEAL_MS = 650L

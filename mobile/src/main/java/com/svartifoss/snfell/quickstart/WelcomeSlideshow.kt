@@ -2,7 +2,7 @@ package com.svartifoss.snfell.quickstart
 
 /**
  * One photo behind the welcome screen. [key] names its file, `res/drawable-nodpi/welcome_photo_<key>.webp`,
- * and [photographer] and [unsplashId] are its credit, shown under the buttons and kept in
+ * and [photographer] and [unsplashId] are its credit, shown in the Credits screen and kept in
  * `licenses/unsplash/README.md` (`WelcomePhotosTest` holds the three together).
  */
 internal data class WelcomePhoto(val key: String, val photographer: String, val unsplashId: String)
@@ -43,6 +43,17 @@ internal object WelcomeSlideshow {
     /** Whether the photos change at all. With the system's animations off they hold still, and one
      *  photo has nothing to change to. */
     fun rotates(count: Int, animationsEnabled: Boolean): Boolean = animationsEnabled && count > 1
+
+    /**
+     * Whether the welcome screen's buttons fit side by side: each label, at the [needed] width it
+     * takes with its padding, has to fit in its half of [available] once the [gap] between them is
+     * taken out. Otherwise, on a narrow screen or with large text, they are stacked.
+     */
+    fun sideBySide(needed: List<Float>, available: Int, gap: Int): Boolean {
+        if (needed.isEmpty() || available <= 0) return true
+        val half = (available - gap * (needed.size - 1)) / needed.size.toFloat()
+        return needed.all { it <= half }
+    }
 
     /**
      * The largest power of two a [photoWidth]×[photoHeight] photo can be divided by while still

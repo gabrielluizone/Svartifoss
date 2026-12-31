@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- 20dp padding + 36dp icon frame = text at 56dp, matching pref_category_header's indent.
-     RelativeLayout so the icon can anchor to the *top* of the text block (visually next to the
-     title) instead of floating centered between title and summary, while the block itself
-     stays vertically centered in the row. widget_frame hosts optional per-preference widgets
+     IconRowLayout (a RelativeLayout) places the icon level with the title's first line, whether
+     or not a summary follows, instead of floating centered between title and summary, while the
+     block itself stays vertically centered in the row. widget_frame hosts optional per-preference widgets
      (e.g. the accent color dot - see ColorDotPreference). -->
-<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<com.svartifoss.snfell.view.IconRowLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
@@ -59,4 +59,4 @@
         tools:ignore="ContentDescription,UseAppTint"
         tools:src="@drawable/ic_palette" />
 
-</RelativeLayout>
+</com.svartifoss.snfell.view.IconRowLayout>
