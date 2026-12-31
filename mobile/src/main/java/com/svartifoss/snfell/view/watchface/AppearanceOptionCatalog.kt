@@ -51,14 +51,16 @@ internal object AppearanceOptionCatalog {
         }
         // These name themselves, for both apps, so no array and no translation of one lists them.
         preferenceFor("wear_screen_face")?.let { layouts ->
-            append(layouts, SceneFaces.ALL.map { it.key to resources.getString(it.label) })
+            append(layouts, SceneFaces.ALL.map { it.key to resources.getString(it.label) }, first = true)
         }
     }
 
     private fun append(
-            preference: ListPreference, more: List<Pair<String, String>>, after: String? = null
+            preference: ListPreference, more: List<Pair<String, String>>, after: String? = null,
+            first: Boolean = false
     ) {
         val choices = linkedMapOf<String, CharSequence>()
+        if (first) choices.putAll(more)
         preference.entryValues.orEmpty().forEachIndexed { index, value ->
             preference.entries?.getOrNull(index)?.let { choices.putIfAbsent(value.toString(), it) }
             if (value.toString() == after) more.forEach { choices.putIfAbsent(it.first, it.second) }

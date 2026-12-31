@@ -10,7 +10,7 @@
 | 4 | Transit, Wheel, Bento | done, compared with the drawings in every state in the phone app, and seen in the watch app with a song playing, both on the emulator. Pending: the real watch, and the owner's look |
 | 5 | Text as picture, first half: Swell, Side A, Countdown, Ticket | done, compared with the drawings in every state and in six languages in the phone app, and seen in the watch app with a song playing, both on the emulator. Pending: the real watch, and the owner's look |
 | 6 | Text as picture, second half: Cutout, Encore, Departures, 8-bit | done, compared with the drawings in every state and in six languages in the phone app, and seen in the watch app with a song playing and with a message, both on the emulator. Pending: the real watch, and the owner's look |
-| 7 | Community gallery, order in the pickers, documentation, battery and memory of all 20 | the profile script and `CLAUDE.md` are done. The gallery and the public counts wait for the release of 5.0, the order in the pickers for the owner, battery for the real watch |
+| 7 | Community gallery, order in the pickers, documentation, battery and memory of all 20 | the profile script and `CLAUDE.md` are done. The new layouts come first in every list. The gallery and the public counts wait for the release of 5.0, battery for the real watch |
 
 ## 0. How to use this document
 
@@ -51,7 +51,7 @@
 
 The rates come from how fast each drawing moves in a song of 3:20, on a screen with 2 pixels per dp: one redraw for each pixel of movement. They are arithmetic, not measurements.
 
-**Cookie (`cookie`) is not one of the 20.** The owner asked for it on 2026-12-27, after the YouTube Music widget on their phone: a cover cut to a round shape with twelve soft points, a play button at the lower left and a pill with previous and next at the upper right. It is the first scene with buttons and the first that lies on the ordinary background. It redraws about 23 times a second while playing. Whether the edge turns, the cover with it, or the lines the widget has without a cover is the owner's choice, and is open.
+**Cookie (`cookie`) is not one of the 20.** The owner asked for it on 2026-12-27, after the YouTube Music widget on their phone: a cover cut to a round shape with twelve soft points, a play button at the lower left and a pill with previous and next at the upper right. It is the first scene with buttons and the first that lies on the ordinary background. It redraws about 23 times a second while playing. Only the edge turns. The owner decided that on 2026-12-27, against a cover that turns with it and against the lines the widget has without a cover.
 
 ## 2. Decisions
 
@@ -188,7 +188,7 @@ The second half. Adds the width axis as a way to fit, moving strips, flaps, and 
 ### Stage 7. Finishing
 
 1. **Gallery.** Take the keys out of `COMMUNITY_GALLERY_EXCLUDED` and into the constraints asset (`originalityApplicableFaces`), the shared defaults fixture, `firestore.rules`, the publisher's `schema.mjs` and `docs/admin/`. The publisher needs a minimum app version per layout, because today it looks only at settings and their values. Run the Firestore suite: the longer list spends part of the 1000 expressions of a submission.
-2. **Pickers.** 37 layouts are visible then, against 17 now. Decide with the owner how they are grouped or ordered in the layout grid, on Home and on the watch.
+2. **Pickers.** Done. The new layouts come first, in the order of `SceneFaces.ALL`, by the owner's decision of 2026-12-27. `ThemeAppearance.ALLOWED_BASE_FACES` is the order of Home, of the Watch themes screen and of the watch's own list, where the layouts used last still come before all others. `AppearanceOptionCatalog` puts them first under Base layout.
 3. **Documentation.** The section on layouts in `CLAUDE.md` is written. The counts and lists of layouts in `README.md` and `docs/index.html` describe the released app, so they change with the release of 5.0, and so does the gallery above.
 4. **Baseline Profile.** Done in `tools/baseline-profile/make-rules.py`, which lists whole packages by name. The two files that ship get `common/scene` with the next recording, before the release.
 5. **All 20 together.** Measured on 2026-12-27 with the debug builds:

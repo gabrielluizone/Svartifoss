@@ -37,6 +37,12 @@ class SceneFacesTest {
     }
 
     @Test
+    fun `they come first in the lists of layouts`() {
+        assertEquals(SceneFaces.KEYS.toList(),
+                ThemeAppearance.ALLOWED_BASE_FACES.take(SceneFaces.KEYS.size))
+    }
+
+    @Test
     fun `the registries say what each one draws`() {
         SceneFaces.ALL.forEach { face ->
             val key = face.key
