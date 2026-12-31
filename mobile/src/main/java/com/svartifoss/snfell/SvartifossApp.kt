@@ -32,6 +32,7 @@ import com.svartifoss.snfell.view.settings.AppLanguage
 import com.svartifoss.snfell.view.Notice
 import com.svartifoss.snfell.view.SystemBars
 import com.svartifoss.snfell.view.settings.PhoneTheme
+import com.svartifoss.snfell.view.accent.AccentResources
 import com.svartifoss.snfell.view.settings.UserFontStore
 import pl.tajchert.exceptionwear.ExceptionDataListenerService
 import timber.log.Timber
@@ -132,6 +133,7 @@ class SvartifossApp : Application(), HasAndroidInjector {
             Timber.w(e, "Could not publish the imported font to the watch")
         }
         PhoneTheme.install(this)
+        AccentResources.install(this)
         SystemBars.install(this)
         Notice.install(this)
         // Before any activity is created, so the first screen is already in the chosen language.

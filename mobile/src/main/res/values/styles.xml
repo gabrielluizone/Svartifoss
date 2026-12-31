@@ -31,6 +31,22 @@
         <item name="android:fontFamily">@font/google_sans</item>
         <item name="fontFamily">@font/google_sans</item>
         <item name="preferenceTheme">@style/SvtfsPreferenceTheme</item>
+        <item name="editTextStyle">@style/SvtfsEditText</item>
+        <item name="android:editTextStyle">@style/SvtfsPlatformEditText</item>
+    </style>
+
+    <!-- Every text field, the ones a dialog builds in code included, lays its line out on the
+         ascent and descent rather than with font padding. Google Sans's padded box is 2.25 em
+         tall (its bounding box reaches far below the line for a few Telugu forms), so with it the
+         cursor and the selection highlight stood a whole em taller than the text, and a field of
+         fixed height too short for that box lost its centring and showed its text low. Both
+         lines are centred on the capitals (licenses/google-sans/MODIFICATIONS.txt). -->
+    <style name="SvtfsEditText" parent="Widget.AppCompat.EditText">
+        <item name="android:includeFontPadding">false</item>
+    </style>
+
+    <style name="SvtfsPlatformEditText" parent="@android:style/Widget.Material.EditText">
+        <item name="android:includeFontPadding">false</item>
     </style>
 
     <!-- Override page backgrounds only. Dialog windows retain their shape and surface,
@@ -147,6 +163,8 @@
         <item name="alertDialogTheme">@style/SvtfsAlertDialogTheme</item>
         <item name="android:fontFamily">@font/google_sans</item>
         <item name="fontFamily">@font/google_sans</item>
+        <item name="editTextStyle">@style/SvtfsEditText</item>
+        <item name="android:editTextStyle">@style/SvtfsPlatformEditText</item>
     </style>
 
     <!-- The enlarged watch miniature. Deliberately not SvtfsDialogBase: that one paints the

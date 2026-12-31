@@ -51,7 +51,8 @@ class SvartifossWaterfallView @JvmOverloads constructor(
     private val carbonColor = ContextCompat.getColor(context, R.color.svtfs_carbon)
     private val shadowColor = ContextCompat.getColor(context, R.color.svtfs_shadow)
     private val snowColor = ContextCompat.getColor(context, R.color.svtfs_snow)
-    private val accentColor = ContextCompat.getColor(context, R.color.svtfs_accent)
+    // The green of the brand, never the accent: the waterfall is the app's own picture.
+    private val accentColor = ContextCompat.getColor(context, R.color.svtfs_brand)
 
     private val rockPaint = Paint(Paint.ANTI_ALIAS_FLAG)
     private val striationPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {

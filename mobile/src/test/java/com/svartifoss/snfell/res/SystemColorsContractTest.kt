@@ -9,10 +9,11 @@ import org.junit.Test
 /** "Colors from your wallpaper" answers every colour of the app from one resource folder per mode. */
 class SystemColorsContractTest {
 
-    /** Greys of controls and of a touch, which stay as they are, and a colour nothing draws. */
+    /** Greys of controls and of a touch, which stay as they are, a colour nothing draws, and the
+     *  Svartifoss green, which the icon and the waterfall keep with any colours. */
     private val leftAlone = setOf(
             "svtfs_ripple", "svtfs_switch_thumb_off", "svtfs_switch_thumb_disabled", "svtfs_switch_track_off",
-            "watch_background", "svtfs_accent_highlight")
+            "watch_background", "svtfs_accent_highlight", "svtfs_brand")
 
     private val color = Regex("<color name=\"(\\w+)\">([^<]+)</color>")
 

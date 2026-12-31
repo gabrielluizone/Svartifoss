@@ -221,7 +221,7 @@ class LyricsActivity : ComponentActivity() {
         }
 
         val accentSource = PanelAppearanceResolver.accentSource(preferences, appearance)
-        val themeAccent = getColor(R.color.theme_accent)
+        val themeAccent = PanelAppearanceResolver.staticAccent(this, preferences)
 
         setContent {
             val state by viewModel.state.observeAsState(LyricsUiState.Loading)

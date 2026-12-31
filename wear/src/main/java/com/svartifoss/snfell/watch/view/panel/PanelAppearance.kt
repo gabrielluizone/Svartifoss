@@ -163,6 +163,16 @@ object PanelAppearanceResolver {
     fun albumToneFallback(color: Int, lightness: Float): Int =
             PaletteTransforms.sameHueTone(color, lightness)
 
+    /**
+     * The colour a screen falls back on when no cover gives one: the phone app's own accent when it
+     * sent one, as the player does, else the sage. Reading `theme_accent` alone kept the queue,
+     * lyrics, progress, volume and pinch screens green with no music under a phone accent of
+     * another colour, while the player beside them showed that colour.
+     */
+    fun staticAccent(context: android.content.Context, prefs: SharedPreferences): Int =
+            parseHexColorOrNull(Preferences.getString(prefs, MiscPreferences.WEAR_PHONE_ACCENT_COLOR))
+                    ?: context.getColor(com.svartifoss.snfell.R.color.theme_accent)
+
     /** parseColor throws StringIndexOutOfBounds (not IllegalArgument) on an empty string - and
      *  empty is every custom-color preference's "not picked yet" default. */
     fun parseHexColorOrNull(hex: String): Int? = if (hex.isBlank()) null else try {

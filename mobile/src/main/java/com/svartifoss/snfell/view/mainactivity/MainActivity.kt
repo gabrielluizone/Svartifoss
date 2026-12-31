@@ -39,6 +39,7 @@ import com.svartifoss.snfell.view.ActivityResultReceiver
 import com.svartifoss.snfell.view.CoverAccent
 import com.svartifoss.snfell.view.FabFragment
 import com.svartifoss.snfell.view.SvtfsAccent
+import com.svartifoss.snfell.view.accent.AccentResources
 import com.svartifoss.snfell.view.watchface.WatchThemeAccent
 import com.svartifoss.snfell.view.SvtfsSheet
 import com.svartifoss.snfell.view.TitledActivity
@@ -1423,7 +1424,9 @@ class MainActivity : WearCompanionPhoneActivity(),
             return
         }
 
-        val staticAccent = ContextCompat.getColor(this, R.color.svtfs_accent)
+        // Every colour svtfs_accent has had here: the app's green, and each accent AccentResources
+        // has since put in its place, any of which a view may have been inflated with.
+        val staticAccent = AccentResources.staticAccentValues(this)
         val previousAccent = lastAppliedAccentColor
         val csl = android.content.res.ColorStateList.valueOf(color)
         val readableAccent = accentTextColor(color)
@@ -1540,9 +1543,9 @@ class MainActivity : WearCompanionPhoneActivity(),
         }
     }
 
-    private fun usesAccentTint(color: Int?, staticAccent: Int, previousAccent: Int?): Boolean {
+    private fun usesAccentTint(color: Int?, staticAccent: Set<Int>, previousAccent: Int?): Boolean {
         if (color == null) return false
-        return color == staticAccent || color == previousAccent
+        return color in staticAccent || color == previousAccent
     }
 
     /**

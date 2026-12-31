@@ -100,7 +100,7 @@ class QueueActivity : ComponentActivity() {
                 prefs, MiscPreferences.WEAR_QUEUE_STYLE, appearanceContext)
         val queueStyle = QueueStyle.fromPref(queueStylePreference)
         val accentSource = PanelAppearanceResolver.accentSource(prefs, appearanceContext)
-        val themeAccent = getColor(R.color.theme_accent)
+        val themeAccent = PanelAppearanceResolver.staticAccent(this, prefs)
         val rowSize = QueueRowSize.fromPref(FaceScopedPreferences.getString(
                 prefs,
                 MiscPreferences.WEAR_LIST_ROW_SIZE,

@@ -3,9 +3,15 @@
     <!-- Svartifoss design system — paleta base (luz e sombra compartilhadas) -->
     <color name="svtfs_sage">#87A89F</color>
     <color name="svtfs_sage_dark">#6B9088</color>
-    <!-- Dark enough for small category labels and navigation text on white; dark mode overrides
-         this with the lighter sage below, where the background is near-black. -->
-    <color name="svtfs_accent">#55776F</color>
+    <!-- The Svartifoss green. Dark enough for small category labels and navigation text on white;
+         dark mode overrides it with the lighter sage, where the background is near-black.
+         Named directly only by what stays green whatever the accent: the launcher icon and its
+         previews and the waterfall. -->
+    <color name="svtfs_brand">#55776F</color>
+    <!-- The accent. Its value is the green, but view/accent/AccentResources puts the accent the
+         user sees in its place at run time (Android 11+), so everything that names it, and the
+         theme's colorAccent, colorPrimary and colorControlActivated, follows the accent. -->
+    <color name="svtfs_accent">@color/svtfs_brand</color>
     <color name="svtfs_accent_highlight">#204A9488</color>
     <!-- Press/ripple highlight: deliberately NEUTRAL (not accent-derived). The accent is user
          customizable at runtime, but theme attributes like colorControlHighlight resolve once at

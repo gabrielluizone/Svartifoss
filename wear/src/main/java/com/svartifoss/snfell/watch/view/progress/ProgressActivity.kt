@@ -177,7 +177,7 @@ class ProgressActivity : ComponentActivity() {
         // See VolumeActivity for why the panel settings are read through the resolved appearance
         // context rather than as flat preferences.
         val appearanceContext = PanelAppearanceResolver.appearanceContext(prefs)
-        val themeAccent = getColor(R.color.theme_accent)
+        val themeAccent = PanelAppearanceResolver.staticAccent(this, prefs)
         val accentSource = PanelAppearanceResolver.accentSource(prefs, appearanceContext)
         // See VolumeActivity: the elapsed/total readout is a View and needs the Typeface twin of
         // the Compose chrome's font family.

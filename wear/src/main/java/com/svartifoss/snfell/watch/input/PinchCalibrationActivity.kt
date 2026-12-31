@@ -339,7 +339,7 @@ class PinchCalibrationActivity : AppCompatActivity(), MessageClient.OnMessageRec
         val prefs = PreferenceManager.getDefaultSharedPreferences(this)
         val appearance = PanelAppearanceResolver.appearanceContext(prefs)
         val source = PanelAppearanceResolver.accentSource(prefs, appearance)
-        val themeAccent = getColor(R.color.theme_accent)
+        val themeAccent = PanelAppearanceResolver.staticAccent(this, prefs)
         val art = phoneConnection.albumArt.value
         fun apply(triad: PanelTriad) {
             colors = CalibrationColors.from(triad.primary, triad.secondary)

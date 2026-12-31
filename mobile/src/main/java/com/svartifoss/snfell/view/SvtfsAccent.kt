@@ -64,7 +64,9 @@ object SvtfsAccent {
             } catch (ignored: IllegalArgumentException) {
             }
         }
-        return ContextCompat.getColor(context, R.color.svtfs_accent)
+        // The app's own green, read under its own name: in an activity `svtfs_accent` holds the
+        // accent on screen (AccentResources), which may be the cover's this is the fallback for.
+        return ContextCompat.getColor(context, R.color.svtfs_brand)
     }
 
     /**

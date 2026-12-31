@@ -105,7 +105,7 @@ class VolumeActivity : ComponentActivity() {
         // context the player resolves - a saved custom theme's volume panel has to reach this
         // screen too, or opening it would silently drop back to the base face's styling.
         val appearanceContext = PanelAppearanceResolver.appearanceContext(prefs)
-        val themeAccent = getColor(R.color.theme_accent)
+        val themeAccent = PanelAppearanceResolver.staticAccent(this, prefs)
         val accentSource = PanelAppearanceResolver.accentSource(prefs, appearanceContext)
         // The percentage is a View, so it needs the Typeface twin of the font family the Compose
         // chrome around it uses - otherwise the title and the number render in two different faces.

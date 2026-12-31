@@ -12,7 +12,8 @@
     <color name="svtfs_nav_inactive">@color/svtfs_ash</color>
     <color name="svtfs_pref_summary">#b3b3b3</color>
     <!-- Sage suave no OLED, sem forçar contraste -->
-    <color name="svtfs_accent">@color/svtfs_sage</color>
+    <color name="svtfs_brand">@color/svtfs_sage</color>
+    <color name="svtfs_accent">@color/svtfs_brand</color>
     <color name="svtfs_accent_highlight">#2087A89F</color>
     <color name="svtfs_ripple">#29FFFFFF</color>
     <color name="watch_background">#202124</color>
