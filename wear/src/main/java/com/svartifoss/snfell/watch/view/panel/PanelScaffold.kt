@@ -133,7 +133,7 @@ fun PanelReadoutText(
                 PanelReadout.apply(
                         view, style, content, accentColor, secondaryColor, themeAccentColor,
                         screenFace, view.resources.displayMetrics.density, typeface)
-                PanelReadout.applyGround(view, ground)
+                PanelReadout.applyGround(view, style, ground)
                 afterStyle(view)
             })
 }

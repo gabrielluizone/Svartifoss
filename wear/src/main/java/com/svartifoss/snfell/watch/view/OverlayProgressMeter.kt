@@ -9,12 +9,14 @@ import android.graphics.RectF
 import android.util.AttributeSet
 import android.view.View
 import androidx.core.graphics.ColorUtils
+import com.svartifoss.snfell.common.GroundPicture
 import com.svartifoss.snfell.common.MeterTrack
 import com.svartifoss.snfell.common.WavyProgress
 import com.svartifoss.snfell.common.panel.PanelColors
 import com.svartifoss.snfell.common.panel.PanelSkin
 import com.svartifoss.snfell.common.panel.SeekSkinMeter
 import com.svartifoss.snfell.common.panel.SkinPen
+import com.svartifoss.snfell.watch.view.panel.MeterGround
 import kotlin.math.cos
 import kotlin.math.min
 import kotlin.math.sin
@@ -60,6 +62,10 @@ class OverlayProgressMeter @JvmOverloads constructor(
             }
         }
     private val skinPen by lazy { SkinPen(resources.displayMetrics.density) }
+
+    /** The colours of the drawing in progress, made to be seen on its ground. */
+    private var shownAccent = Color.WHITE
+    private var shownSecondary = Color.WHITE
 
     private val paint = Paint(Paint.ANTI_ALIAS_FLAG)
     private val bounds = RectF()
@@ -108,8 +114,59 @@ class OverlayProgressMeter @JvmOverloads constructor(
             invalidate()
         }
 
+    private val meterGround = MeterGround()
+
+    /** What the meter lies on - see [CircularVolumeBar.ground]. */
+    var ground: GroundPicture?
+        get() = meterGround.picture
+        set(value) {
+            if (meterGround.lieOn(value)) invalidate()
+        }
+
+    /** Where [mode] draws its meters, which is where the ground is read. */
+    private fun tracks(): List<MeterTrack> {
+        val density = resources.displayMetrics.density
+        fun across(y: Float, half: Float = min(width * .34f, 66f * density)) =
+                MeterTrack.Line(width / 2f - half, y, width / 2f + half, y)
+        fun upright(x: Float): MeterTrack {
+            val half = min(height * .275f, 59f * density)
+            return MeterTrack.Line(x, height / 2f + half, x, height / 2f - half)
+        }
+        return when (mode) {
+            Mode.TIMELINE, Mode.SEGMENTS, Mode.WAVE -> listOf(across(height / 2f + 25f * density))
+            Mode.TIMELINE_TOP, Mode.SEGMENTS_TOP -> listOf(across(height * .27f))
+            Mode.TIMELINE_BOTTOM, Mode.SEGMENTS_BOTTOM -> listOf(across(height * .73f))
+            Mode.CENTER_STACK -> listOf(-15f, 15f).map {
+                across(height / 2f + it * density, min(width * .26f, 52f * density))
+            }
+            Mode.VERTICAL_LEFT -> listOf(upright(width * .22f))
+            Mode.VERTICAL_RIGHT -> listOf(upright(width * .78f))
+            Mode.DIAL -> listOf(MeterTrack.Arc(
+                    width / 2f, height / 2f + 22f * density, min(width, height) * .20f, 135f, 270f))
+            Mode.TWIN -> listOf(across(height * .32f), across(height * .68f))
+        }
+    }
+
     override fun onDraw(canvas: Canvas) {
         super.onDraw(canvas)
+        meterGround.draw(canvas, width, height, 7f * resources.displayMetrics.density, mode, ::tracks) { ink ->
+            // A layout's own meter keeps the colours it was made for, unless it is turned over.
+            if (ink == null || (skin != null && mode != Mode.WAVE && !ink.mirrored)) {
+                drawMeter(canvas)
+            } else {
+                drawMeter(canvas, ink.lit(accentColor), ink.lit(secondaryColor), ink.lit(tertiaryColor))
+            }
+        }
+    }
+
+    private fun drawMeter(
+            canvas: Canvas,
+            accentColor: Int = this.accentColor,
+            secondaryColor: Int = this.secondaryColor,
+            tertiaryColor: Int = this.tertiaryColor
+    ) {
+        shownAccent = accentColor
+        shownSecondary = secondaryColor
         val density = resources.displayMetrics.density
         skin?.takeIf { mode != Mode.WAVE }?.let { chosen ->
             SeekSkinMeter.panel(
@@ -163,7 +220,7 @@ class OverlayProgressMeter @JvmOverloads constructor(
                 bounds.right - stroke / 2f, bounds.centerY())
         WavyProgress.draw(
                 canvas, track, progress, stroke, density,
-                0x38FFFFFF, accentColor, paint, wavePath, wave.height, wave.phase)
+                0x38FFFFFF, shownAccent, paint, wavePath, wave.height, wave.phase)
         paint.style = Paint.Style.FILL
     }
 
@@ -185,7 +242,7 @@ class OverlayProgressMeter @JvmOverloads constructor(
         if (progress > 0f) {
             val fill = RectF(bounds.left, bounds.top,
                     bounds.left + bounds.width() * progress, bounds.bottom)
-            paint.color = accentColor
+            paint.color = shownAccent
             canvas.drawRoundRect(fill, radius, radius, paint)
         }
         val thumbX = bounds.left + bounds.width() * progress
@@ -193,7 +250,7 @@ class OverlayProgressMeter @JvmOverloads constructor(
         canvas.drawCircle(thumbX, bounds.centerY(), 4.5f * density, paint)
         paint.style = Paint.Style.STROKE
         paint.strokeWidth = density
-        paint.color = ColorUtils.setAlphaComponent(accentColor, 0xD8)
+        paint.color = ColorUtils.setAlphaComponent(shownAccent, 0xD8)
         canvas.drawCircle(thumbX, bounds.centerY(), 6f * density, paint)
         paint.style = Paint.Style.FILL
     }
@@ -206,7 +263,7 @@ class OverlayProgressMeter @JvmOverloads constructor(
             val left = bounds.left + index * (segmentWidth + gap)
             val segment = RectF(left, bounds.top, left + segmentWidth, bounds.bottom)
             paint.color = if ((index + 1f) / count <= progress + .001f) {
-                accentColor
+                shownAccent
             } else {
                 0x32FFFFFF
             }
@@ -229,7 +286,7 @@ class OverlayProgressMeter @JvmOverloads constructor(
         canvas.drawRoundRect(bounds, radius, radius, paint)
         val fillTop = bounds.bottom - bounds.height() * progress
         if (progress > 0f) {
-            paint.color = accentColor
+            paint.color = shownAccent
             canvas.drawRoundRect(
                     RectF(bounds.left, fillTop, bounds.right, bounds.bottom),
                     radius, radius, paint)
@@ -248,7 +305,7 @@ class OverlayProgressMeter @JvmOverloads constructor(
         paint.strokeWidth = 7f * density
         paint.color = 0x38FFFFFF
         canvas.drawArc(bounds, 135f, 270f, false, paint)
-        paint.color = accentColor
+        paint.color = shownAccent
         canvas.drawArc(bounds, 135f, 270f * progress, false, paint)
         val angle = Math.toRadians((135f + 270f * progress).toDouble())
         val thumbX = cx + cos(angle).toFloat() * radius
@@ -282,7 +339,7 @@ class OverlayProgressMeter @JvmOverloads constructor(
                 } else {
                     RectF(right - meterWidth * fraction, bounds.top, right, bounds.bottom)
                 }
-                paint.color = if (index == 0) accentColor else secondaryColor
+                paint.color = if (index == 0) shownAccent else shownSecondary
                 canvas.drawRoundRect(fill, radius, radius, paint)
             }
         }
@@ -301,7 +358,7 @@ class OverlayProgressMeter @JvmOverloads constructor(
                     canvas.drawRoundRect(bounds, radius, radius, paint)
                     val fraction = if (index == 0) progress else progress * .72f
                     if (fraction > 0f) {
-                        paint.color = if (index == 0) accentColor else secondaryColor
+                        paint.color = if (index == 0) shownAccent else shownSecondary
                         canvas.drawRoundRect(RectF(bounds.left, bounds.top,
                                 bounds.left + bounds.width() * fraction, bounds.bottom),
                                 radius, radius, paint)

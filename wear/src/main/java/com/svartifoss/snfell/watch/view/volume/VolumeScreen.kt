@@ -24,6 +24,7 @@ import com.svartifoss.snfell.common.R as commonR
 import com.svartifoss.snfell.watch.view.CircularVolumeBar
 import com.svartifoss.snfell.watch.view.VolumeLayout
 import com.svartifoss.snfell.watch.view.VolumeStyle
+import com.svartifoss.snfell.watch.view.panel.LocalGroundPicture
 import com.svartifoss.snfell.watch.view.panel.PanelAppearance
 import com.svartifoss.snfell.watch.view.panel.PanelBackdrop
 import com.svartifoss.snfell.watch.view.panel.PanelCenterPlayPauseTarget
@@ -100,6 +101,7 @@ fun VolumeScreen(
             }
         }
 
+        val ground = LocalGroundPicture.current
         AndroidView(
                 modifier = Modifier.fillMaxSize(),
                 factory = { CircularVolumeBar(it) },
@@ -112,6 +114,7 @@ fun VolumeScreen(
                     bar.progressColor = appearance.triad.primary
                     bar.secondaryColor = appearance.triad.secondary
                     bar.tertiaryColor = appearance.triad.tertiary
+                    bar.ground = ground
                     // Assigned before the callback so the first frame's write cannot be reported
                     // back to the phone as if the user had made it.
                     bar.volume = volume

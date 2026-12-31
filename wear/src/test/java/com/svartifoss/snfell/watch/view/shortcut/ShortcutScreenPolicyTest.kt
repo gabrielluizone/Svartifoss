@@ -26,7 +26,7 @@ class ShortcutScreenPolicyTest {
                 enabled = false, listId = CustomLists.PLAYLIST_SHORTCUTS, entryId = link,
                 phoneKnowsPlayModes = true, shuffleable = true))
         assertFalse(ShortcutScreenPolicy.opensForMenuAction(
-                enabled = false, remoteUri = link, shortcutSubtitle = "YouTube Music • Playlist",
+                enabled = false, remoteUri = link, shortcutSubtitle = "YT Music",
                 shortcutShuffleable = true))
     }
 
@@ -47,7 +47,7 @@ class ShortcutScreenPolicyTest {
                 enabled = true, listId = CustomLists.PLAYLIST_SHORTCUTS, entryId = link,
                 phoneKnowsPlayModes = true, shuffleable = false))
         assertFalse(ShortcutScreenPolicy.opensForMenuAction(
-                enabled = true, remoteUri = link, shortcutSubtitle = "YouTube Music • Track",
+                enabled = true, remoteUri = link, shortcutSubtitle = "YT Music",
                 shortcutShuffleable = false))
     }
 
@@ -71,17 +71,17 @@ class ShortcutScreenPolicyTest {
     @Test
     fun `a menu entry needs both its description and a link to play`() {
         assertTrue(ShortcutScreenPolicy.opensForMenuAction(
-                enabled = true, remoteUri = link, shortcutSubtitle = "YouTube Music • Playlist",
+                enabled = true, remoteUri = link, shortcutSubtitle = "YT Music",
                 shortcutShuffleable = true))
         // An empty subtitle is still a description: a link whose service and kind the phone could
         // not name is still a shortcut.
         assertTrue(ShortcutScreenPolicy.opensForMenuAction(
                 enabled = true, remoteUri = link, shortcutSubtitle = "", shortcutShuffleable = true))
         assertFalse(ShortcutScreenPolicy.opensForMenuAction(
-                enabled = true, remoteUri = null, shortcutSubtitle = "YouTube Music • Playlist",
+                enabled = true, remoteUri = null, shortcutSubtitle = "YT Music",
                 shortcutShuffleable = true))
         assertFalse(ShortcutScreenPolicy.opensForMenuAction(
-                enabled = true, remoteUri = "  ", shortcutSubtitle = "YouTube Music • Playlist",
+                enabled = true, remoteUri = "  ", shortcutSubtitle = "YT Music",
                 shortcutShuffleable = true))
     }
 }

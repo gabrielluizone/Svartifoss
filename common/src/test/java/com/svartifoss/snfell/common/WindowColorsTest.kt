@@ -81,12 +81,17 @@ class WindowColorsTest {
     }
 
     @Test
-    fun `half a fill leaves half the ground`() {
-        val ground = BackdropBand(.5f, .2f, .8f)
-        val under = WindowColors.groundUnder(QueueRowFill.Solid(0x80000000.toInt()), ground)
-        assertEquals(.5f * (1f - 0x80 / 255f), under.mean, .001f)
-        assertEquals(.2f * (1f - 0x80 / 255f), under.darkest, .001f)
-        assertEquals(.8f * (1f - 0x80 / 255f), under.lightest, .001f)
+    fun `a clear fill leaves the ground it is mixed with, as the canvas mixes it`() {
+        val ground = BackdropBand(
+                Legibility.luminance(0xFF808080.toInt()).toFloat(),
+                Legibility.luminance(BLACK).toFloat(),
+                Legibility.luminance(WHITE).toFloat())
+        val clear = 0x80000000.toInt()
+        val under = WindowColors.groundUnder(QueueRowFill.Solid(clear), ground)
+        fun mixed(color: Int) = Legibility.luminance(Legibility.composite(clear, color)).toFloat()
+        assertEquals(mixed(0xFF808080.toInt()), under.mean, .004f)
+        assertEquals(mixed(BLACK), under.darkest, .004f)
+        assertEquals(mixed(WHITE), under.lightest, .004f)
     }
 
     private companion object {

@@ -24,12 +24,21 @@ object WindowColors {
      * album's colour, though, lifted and saturated ([lit], `PaletteTransforms.surfaceAccent`) so
      * that it shines among tracks. In a window that is a colour nothing else on the screen has: the
      * sage of a watch with no music came out as a bright mint. Here the row takes the theme's
-     * [accent] as it is, moved only as far as it needs to stand apart from the rows round it.
+     * [accent] as it is, moved only as far as it needs to stand apart from the rows round it on
+     * [ground].
      */
-    fun marked(playing: QueueRowSkin, idle: QueueRowSkin, accent: Int, lit: Int): QueueRowSkin {
+    fun marked(
+            playing: QueueRowSkin,
+            idle: QueueRowSkin,
+            accent: Int,
+            lit: Int,
+            ground: BackdropBand = BLACK_GROUND
+    ): QueueRowSkin {
+        // On a light ground the row in use is already the theme's colour, deep instead of shining.
+        if (RowSurface.isLight(ground)) return playing
         if (playing.panel != null || playing.fill != QueueRowFill.Solid(lit)) return playing
         val fill = Legibility.over(
-                accent or OPAQUE, groundUnder(idle.fill, BLACK_GROUND), Legibility.GLYPH)
+                accent or OPAQUE, groundUnder(idle.fill, ground), Legibility.GLYPH)
         return playing.copy(fill = QueueRowFill.Solid(fill), onColor = Legibility.ink(fill))
     }
 
@@ -52,12 +61,12 @@ object WindowColors {
     /**
      * [color] as text straight on [ground], opaque. White gives way to black where the ground is
      * light, instead of stopping at the first grey that can be read; a colour keeps its hue and
-     * moves in tone only as far as it has to.
+     * moves in tone only as far as it has to for [ratio].
      */
-    fun onGround(color: Int, ground: BackdropBand): Int {
+    fun onGround(color: Int, ground: BackdropBand, ratio: Double = Legibility.TEXT): Int {
         val solid = color or OPAQUE
         return if (solid == Legibility.WHITE) Legibility.inkOver(ground)
-                else Legibility.over(solid, ground, Legibility.TEXT)
+                else Legibility.over(solid, ground, ratio)
     }
 
     /** What is behind the text of a row filled with [fill] that lies on [ground]. */
@@ -67,12 +76,7 @@ object WindowColors {
             is QueueRowFill.Gradient -> fill.colors
         }
         if (stops.isEmpty()) return ground
-        val bands = stops.map { stop ->
-            val alpha = ((stop ushr 24) and 0xFF) / 255f
-            val own = Legibility.luminance(stop).toFloat()
-            fun through(under: Float) = own * alpha + under * (1f - alpha)
-            BackdropBand(through(ground.mean), through(ground.darkest), through(ground.lightest))
-        }
+        val bands = stops.map { GroundVeil.under(it, ground) }
         return BackdropBand(
                 bands.map { it.mean }.average().toFloat(),
                 bands.minOf { it.darkest },

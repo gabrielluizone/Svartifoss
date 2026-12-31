@@ -21,11 +21,11 @@ import com.matejdro.wearutils.preferences.definition.PreferenceDefinition
 import com.svartifoss.snfell.common.AlbumAccentSource
 import com.svartifoss.snfell.common.AppearanceContext
 import com.svartifoss.snfell.common.FaceScopedPreferences
+import com.svartifoss.snfell.common.GroundPicture
 import com.svartifoss.snfell.common.MiscPreferences
 import com.svartifoss.snfell.common.OverlayBackdrop
 import com.svartifoss.snfell.common.OverlayBackdropResolver
 import com.svartifoss.snfell.common.WindowColors
-import com.svartifoss.snfell.common.color.BackdropBand
 import com.svartifoss.snfell.common.color.Legibility
 
 /**
@@ -55,6 +55,9 @@ data class ScreenBackdrop(
  */
 val LocalGround = compositionLocalOf { WindowColors.BLACK_GROUND }
 
+/** The same ground part by part, for a meter that lies on the rim of it. Null until it is known. */
+val LocalGroundPicture = compositionLocalOf<GroundPicture?> { null }
+
 /** White, or black where the theme painted the ground light. */
 @Composable
 @ReadOnlyComposable
@@ -69,10 +72,12 @@ internal fun onGround(color: Color): Color =
 /** [screen] painted under [content], which finds in [LocalGround] how light it came out. */
 @Composable
 fun MeasuredBackdrop(screen: ScreenBackdrop?, content: @Composable () -> Unit) {
-    var ground by remember { mutableStateOf(WindowColors.BLACK_GROUND) }
-    if (screen != null) PanelBackdropLayer(screen, onGround = { ground = it })
+    var picture by remember { mutableStateOf<GroundPicture?>(null) }
+    if (screen != null) PanelBackdropLayer(screen, onGround = { picture = it })
+    val ground = picture.takeIf { screen != null }
     CompositionLocalProvider(
-            LocalGround provides if (screen == null) WindowColors.BLACK_GROUND else ground,
+            LocalGround provides (ground?.reading ?: WindowColors.BLACK_GROUND),
+            LocalGroundPicture provides ground,
             content = content)
 }
 
@@ -87,8 +92,8 @@ fun MeasuredBackdrop(screen: ScreenBackdrop?, content: @Composable () -> Unit) {
 fun PanelBackdropLayer(
         screen: ScreenBackdrop,
         modifier: Modifier = Modifier,
-        /** Told how light the ground came out, for a window whose text lies straight on it. */
-        onGround: ((BackdropBand) -> Unit)? = null
+        /** Told what the ground came out as, for a window that writes and draws straight on it. */
+        onGround: (GroundPicture) -> Unit = {}
 ) {
     // The update runs again on every recomposition of the screen above it, and a render builds new
     // drawables and starts the blur over. Only a ground that changed is painted again.
@@ -100,9 +105,7 @@ fun PanelBackdropLayer(
                 if (painted[0] != screen) {
                     painted[0] = screen
                     it.render(screen.overlay, screen.triad, screen.backdrop, screen.albumArt)
-                    if (onGround != null) {
-                        it.doOnLayout { _ -> it.groundBand()?.let(onGround) }
-                    }
+                    it.doOnLayout { _ -> it.settleGround()?.let(onGround) }
                 }
             })
 }

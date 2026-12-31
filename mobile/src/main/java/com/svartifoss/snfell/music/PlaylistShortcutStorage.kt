@@ -27,8 +27,8 @@ data class PlaylistShortcut(
 )
 
 /**
- * What the watch's shortcut screen says about a destination beyond its name: the service and kind
- * line, and whether Shuffle sits beside Play. See [PlaylistShortcutStorage.describeForWatch].
+ * What the watch's shortcut screen says about a destination beyond its name: the app it opens in,
+ * and whether Shuffle sits beside Play. See [PlaylistShortcutStorage.describeForWatch].
  */
 data class StreamingShortcutDescription(
         val subtitle: String,
@@ -71,19 +71,13 @@ object PlaylistShortcutStorage {
     }
 
     /**
-     * Human-readable description of a shortcut (source app + kind) - the secondary line on both
-     * the phone list and the watch menu. Never exposes the raw link.
+     * Human-readable description of a shortcut (source app + kind) - the secondary line of the
+     * phone's list. Never exposes the raw link. A YouTube Music link saved with its shuffle flag
+     * says so, since that is how such a link plays from a button it is assigned to.
      *
-     * [includeShuffleBadge] marks a YouTube Music link saved with its shuffle flag, which is still
-     * how such a link plays from a button it is assigned to. The watch's list leaves it out: there
-     * a shortcut opens with Play and Shuffle side by side, so a badge claiming it always shuffles
-     * would describe something the next tap does not do.
+     * The watch says less, see [watchSourceName].
      */
-    fun describe(
-            context: Context,
-            shortcut: PlaylistShortcut,
-            includeShuffleBadge: Boolean = true
-    ): String {
+    fun describe(context: Context, shortcut: PlaylistShortcut): String {
         val service = StreamingShortcutLinks.detect(shortcut.link)
         val source = sourceName(context, shortcut.link)
         val type = contentTypeName(
@@ -93,7 +87,7 @@ object PlaylistShortcutStorage {
         return buildList {
             add(source)
             type?.let(::add)
-            if (includeShuffleBadge && service == StreamingService.YOUTUBE_MUSIC &&
+            if (service == StreamingService.YOUTUBE_MUSIC &&
                     StreamingShortcutLinks.hasShuffle(shortcut.link)) {
                 add(context.getString(R.string.playlist_badge_shuffle))
             }
@@ -122,6 +116,16 @@ object PlaylistShortcutStorage {
     }
 
     /**
+     * The app of [link] in as few letters as it is known by. A pill on the watch has one line for
+     * it: with the kind beside it the line broke in two, and the name above already says what the
+     * shortcut is.
+     */
+    fun watchSourceName(context: Context, link: String): String =
+            if (StreamingShortcutLinks.detect(link) == StreamingService.YOUTUBE_MUSIC) {
+                context.getString(R.string.playlist_source_yt_music_short)
+            } else sourceName(context, link)
+
+    /**
      * The watch-side description of [link], shared by the shortcut list and by actions in the
      * actions menu that start one destination, so the two cannot describe the same playlist
      * differently - or disagree about whether it can be shuffled.
@@ -132,7 +136,7 @@ object PlaylistShortcutStorage {
         // panel row gains the details on its next config sync without changing its action bundle.
         val metadata = load(context).firstOrNull { it.link == link }?.publicMetadata
         return StreamingShortcutDescription(
-                subtitle = describe(context, PlaylistShortcut(name, link), includeShuffleBadge = false),
+                subtitle = watchSourceName(context, link),
                 shuffleable = StreamingShortcutLinks.detectContentType(link).offersShuffle,
                 creator = metadata?.creator,
                 description = metadata?.description)

@@ -95,7 +95,8 @@ data class WindowTheme(
                 playing = skin(triad, active = true),
                 idle = row,
                 accent = triad.primary,
-                lit = PaletteTransforms.surfaceAccent(triad.primary))
+                lit = PaletteTransforms.surfaceAccent(triad.primary),
+                ground = ground)
     }
 
     /** Text straight on the ground. */
@@ -136,6 +137,9 @@ data class WindowTheme(
 
     fun inkOn(skin: QueueRowSkin): Color = Color(WindowColors.rowInk(skin, ground))
 
+    /** Text over a cover that fills its row, which is darkened for it whatever the ground is. */
+    val inkOnCover: Color get() = Color(Legibility.WHITE)
+
     /** Where a row's cover starts and how its text is inset, at the height these windows use. */
     val coverStart: Dp get() = look.layout.coverStartDp.dp
     val textInset: Dp get() = look.layout.textInsetDp.dp
@@ -145,17 +149,21 @@ data class WindowTheme(
     internal fun groundMeasured(band: BackdropBand) = onGround(band)
 
     private fun skin(triad: PanelTriad, active: Boolean) = QueueRowSkins.resolve(
-            look.rowToken, active, triad.primary, triad.secondary, triad.tertiary)
+            look.rowToken, active, triad.primary, triad.secondary, triad.tertiary, ground)
 
     /** [skin]'s fill when it is one opaque colour that nothing is drawn over. */
     private fun flatFill(skin: QueueRowSkin): Int? = (skin.fill as? QueueRowFill.Solid)?.color
-            ?.takeIf { skin.panel == null && (it ushr 24) == 0xFF }
+            ?.takeIf { skin.panel == null && (it ushr 24) >= NEARLY_OPAQUE }
+            ?.let { it or 0xFF000000.toInt() }
 
     private fun label(color: Int?): Color = if (color == null) ink else Color(
             Legibility.over(color, ground, Legibility.TEXT))
 
     private companion object {
-        /** Rows before the theme's colours are known: the default style's grey, which has none. */
+        /** From here on a fill counts as a colour of its own and not as a tint of the ground. */
+        const val NEARLY_OPAQUE = 0xC0
+
+        /** Rows before the theme's colours are known: a grey, which promises none. */
         val NEUTRAL_ROW = QueueRowSkin(
                 fill = QueueRowFill.Solid(WatchTheme.SURFACE_DARK), onColor = WatchTheme.COLOR_WHITE)
 
@@ -339,7 +347,7 @@ fun WindowSurface(
 @Composable
 fun WindowGround(theme: WindowTheme) {
     Box(Modifier.fillMaxSize().background(Color.Black)) {
-        theme.screen?.let { PanelBackdropLayer(it, onGround = theme::groundMeasured) }
+        theme.screen?.let { PanelBackdropLayer(it, onGround = { theme.groundMeasured(it.reading) }) }
     }
 }
 

@@ -3,6 +3,7 @@ package com.svartifoss.snfell.common
 import android.graphics.Path
 import android.graphics.RectF
 import androidx.core.graphics.ColorUtils
+import com.svartifoss.snfell.common.color.BackdropBand
 import com.svartifoss.snfell.common.color.Legibility
 import com.svartifoss.snfell.common.panel.PanelColors
 import com.svartifoss.snfell.common.panel.PanelSkin
@@ -112,23 +113,13 @@ data class QueueRouteColors(
  */
 object QueueRowSkins {
 
-    private const val IDLE_SURFACE = 0xFF1E1E20.toInt()
-    private const val MATERIAL_SURFACE = 0xFF2A2A2A.toInt()
-    private const val LIGHT_SURFACE = 0xFFECECEC.toInt()
     private const val LIGHT_ON = 0xFF111111.toInt()
     private const val MONO_IDLE = 0xFF262626.toInt()
     private const val MONO_ACTIVE = 0xFFE0E0E0.toInt()
-    private const val SLAB_SURFACE = 0xFF1E1E20.toInt()
     private const val TERMINAL_GREEN = 0xFF33FF66.toInt()
-    private const val BASALT_STONE_TOP = 0xFF2C2F33.toInt()
-    private const val BASALT_STONE_BOTTOM = 0xFF212326.toInt()
-    private const val STRATA_GROUND = 0xFF1D1E21.toInt()
     private const val WHITE = 0xFFFFFFFF.toInt()
     private const val BLACK = 0xFF000000.toInt()
     private const val TRANSPARENT = 0
-
-    /** What a transparent row shows through to: the queue screen's black. */
-    private const val QUEUE_GROUND = BLACK
 
     /** How far the rows of a layout's queue that are not playing sit back: a dark surface takes
      *  more than a paper one before it reads as set apart rather than switched off. */
@@ -151,16 +142,30 @@ object QueueRowSkins {
 
     /**
      * The skin of one row of style [token], for the playing entry or any other ([isPlaying]),
-     * from the queue's resolved [accent] and its two companions.
+     * from the queue's resolved [accent] and its two companions, lying on [ground].
+     *
+     * The ground decides two things. A style with no colour of its own for a row at rest gets it
+     * from [RowSurface], one step off that ground; and whatever a clear row writes or draws, which
+     * is on the ground itself, is made to read there.
      */
     fun resolve(
             token: String?,
             isPlaying: Boolean,
             accent: Int,
             secondary: Int,
-            tertiary: Int
+            tertiary: Int,
+            ground: BackdropBand = WindowColors.BLACK_GROUND
     ): QueueRowSkin {
-        val lit = PaletteTransforms.surfaceAccent(accent)
+        val resting = RowSurface.resting(accent, ground)
+        val raised = RowSurface.resting(accent, ground, RowSurface.RAISED)
+        // The playing row shines among dark ones. Among light ones it has to be deep instead.
+        val shining = PaletteTransforms.surfaceAccent(accent)
+        val lit = if (RowSurface.isLight(ground)) {
+            Legibility.over(shining, WindowColors.groundUnder(QueueRowFill.Solid(resting), ground),
+                    Legibility.GLYPH)
+        } else {
+            shining
+        }
         val style = QueueStyles.spec(token)
         val layoutSkin = if (style.skinned) PanelSkins.of(style.token) else null
         if (layoutSkin != null) {
@@ -172,18 +177,18 @@ object QueueRowSkins {
             // indistinguishable from the plain style. The playing row carries no mark of its own:
             // the equalizer bars say it, and both a straight bar (crooked against a rounded end)
             // and a ring (noise over the cover) were tried and rejected.
-            return QueueRowSkin(
-                    fill = QueueRowFill.Solid(IDLE_SURFACE),
-                    onColor = WHITE)
+            return seenOn(ground, QueueRowSkin(
+                    fill = QueueRowFill.Solid(resting),
+                    onColor = WHITE))
         }
-        val onLit = if (isPlaying) BLACK else WHITE
+        val onLit = if (isPlaying) Legibility.ink(lit) else WHITE
         val designed = when (style.token) {
             "minimal" -> QueueRowSkin(
                     fill = QueueRowFill.Solid(TRANSPARENT),
                     onColor = if (isPlaying) accent else WHITE,
                     keyline = if (isPlaying) QueueRowKeyline(accent) else null)
             "material" -> QueueRowSkin(
-                    fill = QueueRowFill.Solid(MATERIAL_SURFACE),
+                    fill = QueueRowFill.Solid(raised),
                     onColor = if (isPlaying) accent else WHITE,
                     keyline = if (isPlaying) QueueRowKeyline(accent) else null)
             "tonal" -> QueueRowSkin(
@@ -198,8 +203,8 @@ object QueueRowSkins {
                         QueueRowStroke(1f, withAlpha(accent, .5f))
                     })
             "light" -> QueueRowSkin(
-                    fill = QueueRowFill.Solid(if (isPlaying) lit else LIGHT_SURFACE),
-                    onColor = if (isPlaying) BLACK else LIGHT_ON)
+                    fill = QueueRowFill.Solid(if (isPlaying) lit else RowSurface.light(accent)),
+                    onColor = if (isPlaying) onLit else LIGHT_ON)
             "gradient" -> QueueRowSkin(
                     fill = vertical(
                             if (isPlaying) {
@@ -245,7 +250,8 @@ object QueueRowSkins {
                     border = QueueRowStroke(if (isPlaying) 2f else 1f, TERMINAL_GREEN))
             "frost" -> QueueRowSkin(
                     fill = QueueRowFill.Solid(
-                            if (isPlaying) withAlpha(accent, .5f) else withAlpha(WHITE, .16f)),
+                            if (isPlaying) withAlpha(accent, .5f)
+                            else withAlpha(Legibility.inkOver(ground), .16f)),
                     onColor = WHITE)
             "soft" -> QueueRowSkin(
                     fill = horizontal(
@@ -258,7 +264,7 @@ object QueueRowSkins {
                     border = QueueRowStroke(1f, withAlpha(WHITE, if (isPlaying) .42f else .16f)))
             "slab" -> QueueRowSkin(
                     fill = QueueRowFill.Solid(
-                            if (isPlaying) tonal(secondary, .34f) else SLAB_SURFACE),
+                            if (isPlaying) tonal(secondary, .34f) else resting),
                     onColor = WHITE,
                     keyline = if (isPlaying) QueueRowKeyline(lit, 4f, .12f) else null)
             "ink" -> QueueRowSkin(
@@ -338,14 +344,14 @@ object QueueRowSkins {
                             }),
                     onColor = onLit,
                     border = QueueRowStroke(1f, withAlpha(WHITE, if (isPlaying) .60f else .28f)))
-            // Slate cut as a column; the playing entry is cut from the lightened accent instead.
+            // The theme's stone cut as a column; the playing entry is cut from the lightened accent instead.
             // The outline carries the idea on its own - seams drawn across the row ran straight
             // through the title and artist.
             "basalt" -> QueueRowSkin(
                     fill = if (isPlaying) {
                         QueueRowFill.Solid(lit)
                     } else {
-                        vertical(listOf(BASALT_STONE_TOP, BASALT_STONE_BOTTOM))
+                        vertical(listOf(raised, resting))
                     },
                     onColor = onLit)
             // The palette's three colours laid down as layers, brightest on top. Idle rows keep
@@ -354,7 +360,7 @@ object QueueRowSkins {
                     fill = if (isPlaying) {
                         vertical(listOf(tonal(accent, .30f), tonal(accent, .17f)))
                     } else {
-                        QueueRowFill.Solid(STRATA_GROUND)
+                        QueueRowFill.Solid(resting)
                     },
                     onColor = WHITE,
                     strata = listOf(tertiary, secondary, accent).map {
@@ -368,11 +374,31 @@ object QueueRowSkins {
                     onColor = WHITE,
                     border = if (isPlaying) QueueRowStroke(1f, withAlpha(lit, .55f)) else null)
             else -> QueueRowSkin(
-                    fill = QueueRowFill.Solid(if (isPlaying) lit else IDLE_SURFACE),
+                    fill = QueueRowFill.Solid(if (isPlaying) lit else resting),
                     onColor = onLit)
         }
-        return designed.copy(onColor = legibleOnColor(designed))
+        return seenOn(ground, designed)
     }
+
+    /**
+     * [designed] with its text and its marks legible on [ground].
+     *
+     * A row that is clear, or nearly, has nothing but the ground behind what it draws. The styles
+     * were made on the queue's black, so on a pale cover Outline drew white borders nobody saw.
+     */
+    private fun seenOn(ground: BackdropBand, designed: QueueRowSkin): QueueRowSkin {
+        val under = WindowColors.groundUnder(designed.fill, ground)
+        val seen = designed.copy(onColor = legibleOnColor(designed, ground))
+        if (!RowSurface.isLight(under)) return seen
+        fun mark(color: Int) = withAlphaOf(color, WindowColors.onGround(color, under, Legibility.GLYPH))
+        return seen.copy(
+                border = seen.border?.let { it.copy(color = mark(it.color)) },
+                keyline = seen.keyline?.let { it.copy(color = mark(it.color)) },
+                underline = seen.underline?.let { it.copy(color = mark(it.color)) })
+    }
+
+    private fun withAlphaOf(source: Int, color: Int): Int =
+            (color and 0x00FFFFFF) or (source and 0xFF000000.toInt())
 
     /**
      * The row's text colour, kept legible on the fill it actually sits on.
@@ -380,17 +406,12 @@ object QueueRowSkins {
      * Every style picks its ink for the fill it expects, and most of them are right. The ones that
      * write in the album's colour cannot know which colour that will be: under Album palette a dark
      * cover gives a dark accent, and Minimal, Material, Neon and Outline then set the playing
-     * title in it on a black row. A transparent or translucent fill is measured over the queue's
-     * own black ground, and a gradient end to end ([Legibility.onGradient]). A colour that already
-     * reads is returned exactly, so no style's look moves where it was legible.
+     * title in it on a black row. A transparent or translucent fill is measured over [ground],
+     * and a gradient end to end. A colour that already reads is returned exactly, so no style's
+     * look moves where it was legible.
      */
-    private fun legibleOnColor(skin: QueueRowSkin): Int {
-        val grounds = when (val fill = skin.fill) {
-            is QueueRowFill.Solid -> listOf(Legibility.composite(fill.color, QUEUE_GROUND))
-            is QueueRowFill.Gradient -> fill.colors.map { Legibility.composite(it, QUEUE_GROUND) }
-        }
-        return Legibility.onGradient(skin.onColor, grounds, Legibility.TEXT)
-    }
+    private fun legibleOnColor(skin: QueueRowSkin, ground: BackdropBand): Int =
+            WindowColors.onGround(skin.onColor, WindowColors.groundUnder(skin.fill, ground))
 
     /**
      * The legibility scrim over a cover-filled row, as horizontal (position, colour) stops.
@@ -413,17 +434,22 @@ object QueueRowSkins {
             .55f to withAlpha(tint, .46f),
             1f to withAlpha(tint, .22f))
 
-    /** The Route style's line and stations, from the queue's [accent]. */
-    fun routeColors(accent: Int): QueueRouteColors {
-        val lit = PaletteTransforms.surfaceAccent(accent)
+    /** The Route style's line and stations, from the queue's [accent], drawn straight on [ground]. */
+    fun routeColors(
+            accent: Int,
+            ground: BackdropBand = WindowColors.BLACK_GROUND
+    ): QueueRouteColors {
+        val lit = WindowColors.onGround(
+                PaletteTransforms.surfaceAccent(accent), ground, Legibility.GLYPH)
+        val ink = Legibility.inkOver(ground)
         return QueueRouteColors(
                 lit = lit,
                 travelled = withAlpha(lit, .55f),
-                ahead = withAlpha(WHITE, .24f),
+                ahead = withAlpha(ink, .24f),
                 halo = withAlpha(lit, .28f),
                 past = withAlpha(lit, .7f),
-                upcomingRing = withAlpha(WHITE, .75f),
-                upcomingCore = withAlpha(BLACK, .85f))
+                upcomingRing = withAlpha(ink, .75f),
+                upcomingCore = withAlpha(if (ink == WHITE) BLACK else WHITE, .85f))
     }
 
     /** A dark, accent-tinted surface - the queue's tonal idle rows. */

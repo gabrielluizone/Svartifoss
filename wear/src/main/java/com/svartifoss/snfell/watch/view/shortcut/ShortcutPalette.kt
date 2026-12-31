@@ -53,7 +53,7 @@ internal object ShortcutPalette {
 
     /** The colours the screen draws with. */
     data class Colors(
-            /** The service line ("YouTube Music • Playlist"). */
+            /** The service line ("YT Music"). */
             val subtitle: Int,
             /** The Play button's fill and its glyph. */
             val playContainer: Int,

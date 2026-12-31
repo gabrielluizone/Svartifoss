@@ -37,7 +37,7 @@ class PhoneNoticeLayout @JvmOverloads constructor(
         val ground = PanelBackdropView(context)
         addView(ground, 0, LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.MATCH_PARENT))
         ground.render(screen.overlay, screen.triad, screen.backdrop, screen.albumArt)
-        ground.doOnLayout { ground.groundBand()?.let { band -> dress(theme.copy(ground = band)) } }
+        ground.doOnLayout { ground.settleGround()?.let { dress(theme.copy(ground = it.reading)) } }
     }
 
     private fun dress(theme: WindowTheme) {

@@ -16,6 +16,8 @@ import android.view.View
 import android.view.animation.LinearInterpolator
 import android.graphics.Path
 import com.svartifoss.snfell.common.ColorHarmony
+import com.svartifoss.snfell.common.GroundPicture
+import com.svartifoss.snfell.common.MeterTrack
 import com.svartifoss.snfell.common.ProgressFx
 import com.svartifoss.snfell.common.ProgressScale
 import com.svartifoss.snfell.common.ProgressShape
@@ -23,6 +25,7 @@ import com.svartifoss.snfell.common.SeekMarkerVisibility
 import com.svartifoss.snfell.common.WavyProgress
 import com.svartifoss.snfell.R
 import com.svartifoss.snfell.watch.util.WatchMotion
+import com.svartifoss.snfell.watch.view.panel.MeterGround
 import com.svartifoss.snfell.watch.view.panel.PanelReadout
 import kotlin.math.atan2
 import kotlin.math.cos
@@ -727,6 +730,41 @@ class CircularProgressSeekBar : View {
         }
 
         val baseWidth = effectiveStrokeWidth()
+        meterGround.draw(canvas, width, height, baseWidth,
+                listOf(ringLayout, edgeStrokeScale, weightScale), ::tracks) { ink ->
+            // A layout's own meter keeps the colours it was made for, unless it is turned over.
+            if (ink == null || (panelSkin != null && panelStyle == null && !ink.mirrored)) {
+                drawRing(canvas, baseWidth, gestureVisible)
+                return@draw
+            }
+            val primary = foregroundPaint.color
+            val secondary = secondaryColorInt
+            val tertiary = tertiaryColorInt
+            foregroundPaint.color = ink.lit(primary)
+            if (secondary != 0) secondaryColorInt = ink.lit(secondary)
+            if (tertiary != 0) tertiaryColorInt = ink.lit(tertiary)
+            drawRing(canvas, baseWidth, gestureVisible)
+            foregroundPaint.color = primary
+            secondaryColorInt = secondary
+            tertiaryColorInt = tertiary
+        }
+    }
+
+    private val meterGround = MeterGround()
+
+    /** What the ring lies on while a seek panel is up - see [CircularVolumeBar.ground]. Null on the
+     *  player, whose own ring is coloured by the face. */
+    var ground: GroundPicture?
+        get() = meterGround.picture
+        set(value) {
+            if (meterGround.lieOn(value)) invalidate()
+        }
+
+    private fun tracks(): List<MeterTrack> = listOf(MeterTrack.Arc(
+            circleBounds.centerX(), circleBounds.centerY(), circleBounds.width() / 2f,
+            ringLayout.startAngle, ringLayout.sweepAngle))
+
+    private fun drawRing(canvas: Canvas, baseWidth: Float, gestureVisible: Boolean) {
         // A wave is the layout's shape asked for by name, so it stays a wave under any style.
         val skin = panelSkin.takeIf { panelStyle == null }
         if (skin != null) {

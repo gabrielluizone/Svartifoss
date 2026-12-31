@@ -112,6 +112,7 @@ import androidx.compose.ui.unit.sp
 import com.svartifoss.snfell.common.AlbumArtMotion
 import com.svartifoss.snfell.common.AmbientGeometry
 import com.svartifoss.snfell.common.BitmapBlur
+import com.svartifoss.snfell.common.GlassEdge
 import com.svartifoss.snfell.common.CoverMotion
 import com.svartifoss.snfell.common.OverlayBackdropPatterns
 import com.svartifoss.snfell.common.WatchTextSize
@@ -323,10 +324,14 @@ internal data class BackgroundWashPalette(
         /** Raw, untuned - the shading treatments tone it differently from the washes. */
         val secondaryAccent: Int,
         val materialSurface: Int,
-        val materialSoftened: Boolean
+        val materialSoftened: Boolean,
+        /** Whether the glass is round, for a wash that draws a line along its edge. */
+        val roundGlass: Boolean = true
 )
 
+@Composable
 internal fun backgroundWashPalette(state: NowPlayingFaceState) = BackgroundWashPalette(
+        roundGlass = LocalConfiguration.current.isScreenRound,
         primary = Color(PaletteTransforms.tunedFaceColor(state.accentColor, .62f, .74f)),
         secondary = Color(PaletteTransforms.tunedFaceColor(
                 state.secondaryAccentColor, .58f, .70f)),
@@ -721,11 +726,15 @@ private fun DrawScope.drawBackgroundWash(
                 drawRect(brush = Brush.verticalGradient(
                         0f to Color.Transparent, .64f to Color.Transparent,
                         1f to Color.Black.copy(alpha = authoredOpacity(.62f))))
-                drawRect(Color.White.copy(alpha = opacity(.44f)),
-                        topLeft = Offset(size.minDimension * .065f, size.minDimension * .065f),
-                        size = androidx.compose.ui.geometry.Size(
-                                size.width - size.minDimension * .13f,
-                                size.height - size.minDimension * .13f), style = Stroke(size.minDimension * .009f))
+                drawIntoCanvas {
+                    GlassEdge.draw(it.nativeCanvas, patternBounds(),
+                            inset = size.minDimension * .065f, corner = 0f, palette.roundGlass,
+                            android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG).apply {
+                                this.style = android.graphics.Paint.Style.STROKE
+                                strokeWidth = size.minDimension * .009f
+                                color = Color.White.copy(alpha = opacity(.44f)).toArgb()
+                            })
+                }
             }
 
             PlayerBackgroundStyle.LANTERN -> {

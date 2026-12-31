@@ -2,16 +2,15 @@ package com.svartifoss.snfell.watch.view.panel
 
 import android.content.Context
 import android.graphics.Bitmap
-import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.drawable.ColorDrawable
 import android.view.View
 import android.widget.FrameLayout
 import android.widget.ImageView
 import androidx.core.view.doOnLayout
-import com.svartifoss.snfell.common.AdaptiveTextContrast
+import com.svartifoss.snfell.common.GroundPicture
+import com.svartifoss.snfell.common.GroundVeil
 import com.svartifoss.snfell.common.OverlayBackdrop
-import com.svartifoss.snfell.common.color.BackdropBand
 import com.svartifoss.snfell.watch.view.OverlayBackdropDrawables
 import com.svartifoss.snfell.watch.view.PlayerBackgroundDrawable
 
@@ -65,6 +64,11 @@ class PanelBackdropView(context: Context) : FrameLayout(context) {
         layoutParams = LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.MATCH_PARENT)
     }
 
+    /** What makes a ground with no ink of its own readable - see [GroundVeil]. */
+    private val veil = View(context).apply {
+        layoutParams = LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.MATCH_PARENT)
+    }
+
     init {
         setBackgroundColor(Color.BLACK)
         squareInset.clipToOutline = true
@@ -76,6 +80,7 @@ class PanelBackdropView(context: Context) : FrameLayout(context) {
         addView(shading)
         addView(overlayBlur)
         addView(overlayDim)
+        addView(veil)
     }
 
     fun render(appearance: PanelAppearance, backdrop: PanelBackdrop, albumArt: Bitmap?) =
@@ -96,6 +101,7 @@ class PanelBackdropView(context: Context) : FrameLayout(context) {
             albumArt: Bitmap?
     ) {
         val source = backdrop.frostedArtwork(albumArt)
+        veil.background = null
 
         PlayerBackdropRenderer.applyArtwork(
                 artwork,
@@ -131,7 +137,8 @@ class PanelBackdropView(context: Context) : FrameLayout(context) {
                 tertiary = backdrop.globalTriad.tertiary,
                 materialSurface = backdrop.globalTriad.primary,
                 materialSurfaceSoftened = backdrop.materialSurfaceSoftened,
-                density = resources.displayMetrics.density)
+                density = resources.displayMetrics.density,
+                round = resources.configuration.isScreenRound)
 
         shading.background = null
 
@@ -166,34 +173,21 @@ class PanelBackdropView(context: Context) : FrameLayout(context) {
     }
 
     /**
-     * How light this ground is where a window writes on it, or null while there is nothing to read.
+     * What this ground came out as, for whatever a window draws straight on it, or null while there
+     * is nothing to read. A ground that no one ink can be read all over gets its [GroundVeil] here,
+     * and the picture is of the ground with it.
      *
      * Read off the view itself, drawn small, so that whatever the theme puts here (a bright cover
-     * with no panel background over it, sand, a wall of lights) is what the window's text is
-     * measured against. Drawn that small the picture is as soft as its blur, which the drawing
-     * leaves out.
+     * with no panel background over it, sand, a wall of lights) is what the window is measured
+     * against.
      */
-    fun groundBand(): BackdropBand? {
-        if (width <= 0 || height <= 0) return null
-        val picture = Bitmap.createBitmap(GROUND_PX, GROUND_PX, Bitmap.Config.ARGB_8888)
-        // Not inside an apply on the canvas, whose own width and height would answer there.
-        val canvas = Canvas(picture)
-        canvas.scale(GROUND_PX / width.toFloat(), GROUND_PX / height.toFloat())
-        return try {
-            draw(canvas)
-            val samples = FloatArray(BackdropBand.COLUMNS * BackdropBand.ROWS)
-            var count = 0
-            BackdropBand.forEachSamplePoint(.14f, .86f, .14f, .86f) { x, y ->
-                samples[count++] = AdaptiveTextContrast.relativeLuminance(
-                        picture.getPixel((x * GROUND_PX).toInt(), (y * GROUND_PX).toInt()))
-            }
-            BackdropBand.of(samples, count)
-        } catch (_: RuntimeException) {
-            // A cover the platform keeps on the graphics chip cannot be drawn here.
-            null
-        } finally {
-            picture.recycle()
-        }
+    fun settleGround(): GroundPicture? {
+        veil.background = null
+        val picture = GroundReader.read(width, height) { draw(it) } ?: return null
+        val cover = GroundVeil.of(picture.reading)
+        if (cover == 0) return picture
+        veil.setBackgroundColor(cover)
+        return picture.under(cover)
     }
 
     /** Deferred to the next layout pass when the view has not been measured yet, which is the
@@ -206,10 +200,5 @@ class PanelBackdropView(context: Context) : FrameLayout(context) {
         val bounds = PlayerBackdropRenderer.squareInsetBounds(squareInset) ?: return
         squareInset.imageMatrix = PlayerBackdropRenderer.squareInsetFitMatrix(bounds, source)
         squareInset.invalidateOutline()
-    }
-
-    private companion object {
-        /** The side of the picture [groundBand] reads: a few dozen points are read off it. */
-        const val GROUND_PX = 48
     }
 }

@@ -14,6 +14,8 @@ import android.view.MotionEvent
 import androidx.core.graphics.ColorUtils
 import android.graphics.Path
 import com.svartifoss.snfell.R
+import com.svartifoss.snfell.common.GroundPicture
+import com.svartifoss.snfell.common.MeterInk
 import com.svartifoss.snfell.common.MeterShape
 import com.svartifoss.snfell.common.MeterTrack
 import com.svartifoss.snfell.common.VolumeFx
@@ -22,6 +24,7 @@ import com.svartifoss.snfell.common.panel.PanelColors
 import com.svartifoss.snfell.common.panel.PanelSkin
 import com.svartifoss.snfell.common.panel.SkinPen
 import com.svartifoss.snfell.common.WavyProgress
+import com.svartifoss.snfell.watch.view.panel.MeterGround
 import kotlin.math.atan2
 import kotlin.math.cos
 import kotlin.math.hypot
@@ -90,8 +93,8 @@ enum class VolumeStyle {
     RULER;
 
     /**
-     * The glyphs beside the panel. White on every style, the percentage's own colour: the light one
-     * turned both dark, over grounds that are never light, and they could not be seen.
+     * The glyphs beside the panel, on a dark ground: white on every style, the percentage's own
+     * colour. Whoever draws them turns both dark where the ground is light.
      */
     val glyphInk: Int get() = if (this == TERMINAL) TERMINAL_GREEN else Color.WHITE
 
@@ -461,7 +464,53 @@ class CircularVolumeBar : android.view.View {
         // It travels whether or not music plays: the panel is only up while somebody turns the
         // volume.
         if (barStyle == VolumeStyle.WAVE) wave.next(playing = true)
-        drawVolume(canvas)
+        meterGround.draw(canvas, width, height, baseStroke, listOf(barLayout, centeredMeter, thickness),
+                ::meterTracks) { ink ->
+            // A layout's own meter keeps the colours it was made for, unless it is turned over.
+            if (ink == null || (skin != null && !ink.mirrored)) {
+                drawVolume(canvas)
+                return@draw
+            }
+            val own = intArrayOf(accentColorInt, secondaryColorInt, tertiaryColorInt)
+            shownInk = ink
+            accentColorInt = ink.lit(own[0])
+            secondaryColorInt = ink.lit(own[1])
+            tertiaryColorInt = ink.lit(own[2])
+            drawVolume(canvas)
+            shownInk = null
+            accentColorInt = own[0]
+            secondaryColorInt = own[1]
+            tertiaryColorInt = own[2]
+        }
+    }
+
+    private val meterGround = MeterGround()
+
+    /** What the bar lies on: every style was drawn for a dark ground, and this is what makes it
+     *  seen on another. Null draws it as designed. */
+    var ground: GroundPicture?
+        get() = meterGround.picture
+        set(value) {
+            if (meterGround.lieOn(value)) invalidate()
+        }
+
+    /** The ink of the drawing in progress. */
+    private var shownInk: MeterInk? = null
+
+    /** A colour of the style's own that says the level, made to be seen like the album's. */
+    private fun lit(color: Int): Int = shownInk?.lit(color) ?: color
+
+    private fun lit(vararg colors: Int): IntArray = IntArray(colors.size) { lit(colors[it]) }
+
+    private fun meterTracks(): List<MeterTrack> = when (barLayout) {
+        VolumeLayout.METER,
+        VolumeLayout.METER_TOP,
+        VolumeLayout.METER_BOTTOM,
+        VolumeLayout.BASALT -> listOf(lineTrack(activeHorizontalMeterBounds(), vertical = false))
+        VolumeLayout.VERTICAL_LEFT,
+        VolumeLayout.VERTICAL_RIGHT,
+        VolumeLayout.PILLAR -> listOf(lineTrack(activeVerticalMeterBounds(), vertical = true))
+        else -> activeArcGeometries().map(::arcTrack)
     }
 
     /** Fading a view in does not draw it again, and the wave stood still while it was out. */
@@ -517,7 +566,7 @@ class CircularVolumeBar : android.view.View {
             }
             VolumeStyle.TONAL ->
                 drawArc(canvas, baseStroke * 1.7f, Paint.Cap.ROUND,
-                        tonal(accentColorInt, 0.22f), tonal(accentColorInt, 0.72f))
+                        tonal(accentColorInt, 0.22f), lit(tonal(accentColorInt, 0.72f)))
             VolumeStyle.NEON ->
                 drawArc(canvas, baseStroke * 0.8f, Paint.Cap.ROUND,
                         ColorUtils.setAlphaComponent(accentColorInt, 0x40), accentColorInt)
@@ -541,7 +590,7 @@ class CircularVolumeBar : android.view.View {
             VolumeStyle.CONTRAST ->
                 drawArc(canvas, baseStroke * 1.3f, Paint.Cap.BUTT, 0x55FFFFFF, 0xFFFFFFFF.toInt())
             VolumeStyle.TERMINAL ->
-                drawArc(canvas, baseStroke * 0.9f, Paint.Cap.BUTT, ColorUtils.setAlphaComponent(TERMINAL_GREEN, 0x40), TERMINAL_GREEN)
+                drawArc(canvas, baseStroke * 0.9f, Paint.Cap.BUTT, ColorUtils.setAlphaComponent(TERMINAL_GREEN, 0x40), lit(TERMINAL_GREEN))
             VolumeStyle.FROST ->
                 drawArc(canvas, baseStroke, Paint.Cap.ROUND, 0x44FFFFFF, accentColorInt)
             VolumeStyle.SEGMENTS -> {
@@ -590,7 +639,7 @@ class CircularVolumeBar : android.view.View {
                         0x24FFFFFF, 0, fillShader = LinearGradient(
                                 activeArcBounds().left, activeArcBounds().bottom,
                                 activeArcBounds().right, activeArcBounds().top,
-                                intArrayOf(0xFFFF4F9A.toInt(), 0xFFFFC857.toInt(), 0xFF65D6FF.toInt()),
+                                lit(0xFFFF4F9A.toInt(), 0xFFFFC857.toInt(), 0xFF65D6FF.toInt()),
                                 null, Shader.TileMode.CLAMP))
             VolumeStyle.GHOST ->
                 drawArc(canvas, baseStroke * .42f, Paint.Cap.ROUND,
@@ -659,7 +708,7 @@ class CircularVolumeBar : android.view.View {
         val bounds = activeArcBounds()
         return LinearGradient(
                 bounds.left, bounds.top, bounds.left, bounds.bottom,
-                intArrayOf(
+                lit(
                         tonal(tertiaryColorInt, 0.60f),
                         tonal(accentColorInt, 0.60f),
                         tonal(secondaryColorInt, 0.60f)
@@ -674,7 +723,7 @@ class CircularVolumeBar : android.view.View {
         val bounds = activeArcBounds()
         return LinearGradient(
                 bounds.left, bounds.top, bounds.left, bounds.bottom,
-                tonal(accentColorInt, 0.62f), tonal(secondaryColorInt, 0.30f),
+                lit(tonal(accentColorInt, 0.62f)), lit(tonal(secondaryColorInt, 0.30f)),
                 Shader.TileMode.CLAMP)
     }
 
@@ -685,7 +734,7 @@ class CircularVolumeBar : android.view.View {
         return SweepGradient(
                 bounds.centerX(),
                 bounds.centerY(),
-                intArrayOf(
+                lit(
                         tonal(tertiaryColorInt, .38f),
                         tonal(accentColorInt, .62f),
                         tonal(secondaryColorInt, .48f),
@@ -719,7 +768,7 @@ class CircularVolumeBar : android.view.View {
         return SweepGradient(
                 bounds.centerX(),
                 bounds.centerY(),
-                intArrayOf(
+                lit(
                         0xFFFF3B30.toInt(),
                         0xFFFFCC00.toInt(),
                         0xFF34C759.toInt(),
@@ -1007,8 +1056,8 @@ class CircularVolumeBar : android.view.View {
     private fun meterFillColor(): Int = when (barStyle) {
         VolumeStyle.MONO -> 0xFFE0E0E0.toInt()
         VolumeStyle.CONTRAST -> 0xFFFFFFFF.toInt()
-        VolumeStyle.TERMINAL -> TERMINAL_GREEN
-        VolumeStyle.TONAL -> tonal(accentColorInt, .72f)
+        VolumeStyle.TERMINAL -> lit(TERMINAL_GREEN)
+        VolumeStyle.TONAL -> lit(tonal(accentColorInt, .72f))
         VolumeStyle.GHOST -> 0xD9FFFFFF.toInt()
         else -> accentColorInt
     }
@@ -1155,7 +1204,7 @@ class CircularVolumeBar : android.view.View {
             }
         }
         VolumeStyle.SPECTRUM -> {
-            val colors = intArrayOf(
+            val colors = lit(
                     0xFFFF3B30.toInt(), 0xFFFFCC00.toInt(), 0xFF34C759.toInt(),
                     0xFF32ADE6.toInt(), 0xFF5856D6.toInt(), 0xFFAF52DE.toInt())
             if (vertical) {
@@ -1170,11 +1219,11 @@ class CircularVolumeBar : android.view.View {
         }
         VolumeStyle.CANDY -> if (vertical) {
             LinearGradient(bounds.centerX(), bounds.bottom, bounds.centerX(), bounds.top,
-                    intArrayOf(0xFFFF4F9A.toInt(), 0xFFFFC857.toInt(), 0xFF65D6FF.toInt()),
+                    lit(0xFFFF4F9A.toInt(), 0xFFFFC857.toInt(), 0xFF65D6FF.toInt()),
                     null, Shader.TileMode.CLAMP)
         } else {
             LinearGradient(bounds.left, bounds.centerY(), bounds.right, bounds.centerY(),
-                    intArrayOf(0xFFFF4F9A.toInt(), 0xFFFFC857.toInt(), 0xFF65D6FF.toInt()),
+                    lit(0xFFFF4F9A.toInt(), 0xFFFFC857.toInt(), 0xFF65D6FF.toInt()),
                     null, Shader.TileMode.CLAMP)
         }
         else -> null

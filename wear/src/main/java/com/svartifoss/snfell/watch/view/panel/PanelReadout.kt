@@ -2,6 +2,7 @@ package com.svartifoss.snfell.watch.view.panel
 
 import android.graphics.Canvas
 import android.graphics.Color
+import android.graphics.ColorMatrixColorFilter
 import android.graphics.Paint
 import android.graphics.Typeface
 import android.graphics.drawable.ColorDrawable
@@ -25,9 +26,11 @@ import androidx.core.graphics.ColorUtils
 import com.svartifoss.snfell.R
 import com.svartifoss.snfell.common.color.BackdropBand
 import com.svartifoss.snfell.common.color.Legibility
+import com.svartifoss.snfell.common.MeterInk
 import com.svartifoss.snfell.common.PaletteTransforms
 import com.svartifoss.snfell.common.PhoneAudioBlock
 import com.svartifoss.snfell.common.R as commonR
+import com.svartifoss.snfell.common.ReadoutPlates
 import com.svartifoss.snfell.common.WindowColors
 import com.svartifoss.snfell.watch.view.volume.phoneAudioBlockText
 import kotlin.math.max
@@ -471,13 +474,23 @@ object PanelReadout {
     }
 
     /**
-     * Darkens a readout with no plate of its own where the theme painted the ground light: those
-     * styles write in white or in the cover's colour straight on it.
+     * Darkens the readout [style] where the theme painted the ground light and the style leaves the
+     * ground to be seen, see [ReadoutPlates]. A clear plate is turned over with its text.
      */
-    fun applyGround(text: TextView, ground: BackdropBand) {
-        if (text.background != null || text.paint.shader != null) return
+    fun applyGround(text: TextView, style: String, ground: BackdropBand) {
+        val plate = text.background
+        // The same drawable can come back for the same style, still turned.
+        plate?.colorFilter = null
+        if (text.paint.shader != null || !ReadoutPlates.showsGround(style)) return
+        if (plate != null && Legibility.inkOver(ground) == Legibility.BLACK) {
+            plate.mutate().colorFilter = ColorMatrixColorFilter(MeterInk.MIRROR)
+        }
         fun legible(color: Int) = ColorUtils.setAlphaComponent(
                 WindowColors.onGround(color, ground), Color.alpha(color))
+        if (style == "shadow" && Legibility.inkOver(ground) == Legibility.BLACK) {
+            val density = text.resources.displayMetrics.density
+            text.setShadowLayer(6f * density, 0f, 1.5f * density, 0xCCFFFFFF.toInt())
+        }
         text.setTextColor(legible(text.currentTextColor))
         val content = text.text as? Spanned ?: return
         val spans = content.getSpans(0, content.length, ForegroundColorSpan::class.java)
