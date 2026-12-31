@@ -1,7 +1,5 @@
 package com.svartifoss.snfell.watch.view
 
-import android.annotation.TargetApi
-import android.os.Build
 import android.view.KeyEvent
 import android.view.ViewConfiguration
 import com.svartifoss.snfell.common.buttonconfig.GESTURE_DOUBLE_TAP
@@ -14,11 +12,8 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
-private const val MESSAGE_PRESS_BUTTON = 1
-private const val MESSAGE_HOLD_BUTTON = 2
 private const val AMBIENT_REPEAT_HACK_MAX_DIFF_FROM_LAST_UP = 15
 
-@TargetApi(Build.VERSION_CODES.N)
 class StemButtonsManager(
         stemButtons: List<Int>,
         listener: (buttonKeyCode: Int, gesture: Int) -> Boolean,
@@ -45,7 +40,6 @@ class StemButtonsManager(
         )
     }
 
-    @TargetApi(Build.VERSION_CODES.N)
     fun onKeyDown(keyCode: Int, event: KeyEvent): Boolean {
         if (event.repeatCount != 0) {
             return false
@@ -54,7 +48,6 @@ class StemButtonsManager(
         return buttonHandlers[keyCode]?.onKeyDown() ?: false
     }
 
-    @TargetApi(Build.VERSION_CODES.N)
     fun onKeyUp(keyCode: Int): Boolean {
         return buttonHandlers[keyCode]?.onKeyUp() ?: false
     }
@@ -103,7 +96,6 @@ private class SingleButtonHandler(private val buttonKeyCode: Int,
     private var ignoreSecondClick = false
 
 
-    @TargetApi(Build.VERSION_CODES.N)
     fun onKeyDown(): Boolean {
         val now = systemClock.elapsedRealtime()
         if (lastStemUpEvent > 0 && now - lastStemUpEvent < AMBIENT_REPEAT_HACK_MAX_DIFF_FROM_LAST_UP) {
@@ -187,7 +179,6 @@ private class SingleButtonHandler(private val buttonKeyCode: Int,
         return anythingExecuted
     }
 
-    @TargetApi(Build.VERSION_CODES.N)
     fun onKeyUp(): Boolean {
         lastStemUpEvent = systemClock.elapsedRealtime()
 

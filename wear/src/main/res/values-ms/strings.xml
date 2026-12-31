@@ -2,17 +2,13 @@
     <string name="app_name_short" translatable="false">Svartifoss</string>
 
     <!-- Quick-control Tile -->
-    <string name="tile_label" translatable="false">Svartifoss</string>
     <string name="tile_description">Sedang dimainkan dan kawalan media</string>
     <string name="complication_album_art_label">Kulit sedang dimainkan</string>
     <string name="complication_no_music">Tiada apa-apa sedang dimainkan</string>
     <string name="tile_nothing_playing">Tiada apa-apa sedang dimainkan</string>
     <string name="tile_open_app">Buka Svartifoss</string>
-    <string name="tile_rewind_10">Undur 10 saat</string>
-    <string name="tile_forward_10">Langkau 10 saat</string>
 
     <!-- Streaming-shortcuts Tile -->
-    <string name="shortcuts_tile_label" translatable="false">Svartifoss</string>
     <string name="shortcuts_tile_description">Pintasan penstriman anda, hanya satu ketikan</string>
     <string name="shortcuts_tile_title">Pintasan</string>
     <string name="shortcuts_tile_empty">Belum ada pintasan</string>
@@ -25,16 +21,6 @@
          the moment the idle screen grew its own resume button. Reusing the key would have left
          every non-English watch telling users to go and pick up their phone. -->
     <string name="idle_hint">Mainkan sesuatu pada telefon anda</string>
-    <string name="idle_hint_resume">Ketik untuk sambung aplikasi terakhir</string>
-    <string name="idle_hint_shortcuts">Ketik untuk pintasan anda</string>
-    <string name="idle_hint_menu">Ketik untuk buka menu</string>
-    <string name="idle_hint_search">Ketik untuk cari</string>
-    <string name="idle_hint_queue">Ketik untuk yang dimainkan baru-baru ini</string>
-    <string name="idle_resume">Sambung main</string>
-    <string name="idle_action_shortcuts">Buka pintasan</string>
-    <string name="idle_action_menu">Buka menu</string>
-    <string name="idle_action_search">Cari</string>
-    <string name="idle_action_queue">Buka yang dimainkan baru-baru ini</string>
 
     <string name="no_phone">Telefon tidak disambungkan</string>
     <string name="phone_unavailable">Buka kunci telefon untuk mengawal main balik</string>
@@ -218,7 +204,6 @@
     <string name="quick_tool_faces">Muka jam</string>
     <string name="quick_tool_search">Cari</string>
     <string name="quick_tool_menu">Menu</string>
-    <string name="quick_volume_percent">%1$d%%</string>
     <string name="quick_volume_description">Kelantangan %1$d%%</string>
     <string name="quick_seek_back_description">Kembali %1$d saat</string>
     <string name="quick_seek_forward_description">Hadapan %1$d saat</string>

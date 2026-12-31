@@ -1,16 +1,12 @@
 <resources>
     <string name="app_name_short" translatable="false">Svartifoss</string>
-    <string name="tile_label" translatable="false">Svartifoss</string>
     <string name="tile_description">Воспроизведение и управление медиа</string>
     <string name="complication_album_art_label">Обложка текущего трека</string>
     <string name="complication_no_music">Ничего не воспроизводится</string>
     <string name="tile_nothing_playing">Ничего не воспроизводится</string>
     <string name="tile_open_app">Открыть Svartifoss</string>
-    <string name="tile_rewind_10">Назад на 10 секунд</string>
-    <string name="tile_forward_10">Вперёд на 10 секунд</string>
 
     <!-- Streaming-shortcuts Tile -->
-    <string name="shortcuts_tile_label" translatable="false">Svartifoss</string>
 
     <string name="shortcuts_tile_description">Ваши ярлыки стриминга в одно касание</string>
     <string name="shortcuts_tile_title">Ярлыки</string>
@@ -19,16 +15,6 @@
 
     <string name="idle_nothing_playing">Ничего не воспроизводится</string>
     <string name="idle_hint">Включите что-нибудь на телефоне</string>
-    <string name="idle_hint_resume">Нажмите, чтобы возобновить последнее приложение</string>
-    <string name="idle_hint_shortcuts">Нажмите для ваших ярлыков</string>
-    <string name="idle_hint_menu">Нажмите, чтобы открыть меню</string>
-    <string name="idle_hint_search">Нажмите для поиска</string>
-    <string name="idle_hint_queue">Нажмите для недавно воспроизведённого</string>
-    <string name="idle_resume">Возобновить воспроизведение</string>
-    <string name="idle_action_shortcuts">Открыть ярлыки</string>
-    <string name="idle_action_menu">Открыть меню</string>
-    <string name="idle_action_search">Поиск</string>
-    <string name="idle_action_queue">Открыть недавно воспроизведённое</string>
 
     <string name="no_phone">Телефон не подключён</string>
     <string name="phone_unavailable">Разблокируйте телефон, чтобы управлять воспроизведением</string>
@@ -198,7 +184,6 @@
     <string name="quick_tool_faces">Циферблаты</string>
     <string name="quick_tool_search">Поиск</string>
     <string name="quick_tool_menu">Меню</string>
-    <string name="quick_volume_percent">%1$d%%</string>
     <string name="quick_volume_description">Громкость %1$d%%</string>
     <string name="quick_seek_back_description">Назад %1$d секунд</string>
     <string name="quick_seek_forward_description">Вперед %1$d секунд</string>

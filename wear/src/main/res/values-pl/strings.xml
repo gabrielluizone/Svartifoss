@@ -2,17 +2,13 @@
     <string name="app_name_short" translatable="false">Svartifoss</string>
 
     <!-- Quick-control Tile -->
-    <string name="tile_label" translatable="false">Svartifoss</string>
     <string name="tile_description">Teraz odtwarzane i sterowanie multimediami</string>
     <string name="complication_album_art_label">Okładka teraz odtwarzanego utworu</string>
     <string name="complication_no_music">Nic nie jest odtwarzane</string>
     <string name="tile_nothing_playing">Nic nie jest odtwarzane</string>
     <string name="tile_open_app">Otwórz Svartifoss</string>
-    <string name="tile_rewind_10">Cofnij o 10 sekund</string>
-    <string name="tile_forward_10">Pomiń 10 sekund</string>
 
     <!-- Streaming-shortcuts Tile -->
-    <string name="shortcuts_tile_label" translatable="false">Svartifoss</string>
     <string name="shortcuts_tile_description">Twoje skróty streamingowe na jedno dotknięcie</string>
     <string name="shortcuts_tile_title">Skróty</string>
     <string name="shortcuts_tile_empty">Brak skrótów</string>
@@ -25,16 +21,6 @@
          the moment the idle screen grew its own resume button. Reusing the key would have left
          every non-English watch telling users to go and pick up their phone. -->
     <string name="idle_hint">Odtwórz coś na telefonie</string>
-    <string name="idle_hint_resume">Dotknij, aby wznowić ostatnią aplikację</string>
-    <string name="idle_hint_shortcuts">Dotknij, aby otworzyć skróty</string>
-    <string name="idle_hint_menu">Dotknij, aby otworzyć menu</string>
-    <string name="idle_hint_search">Dotknij, aby wyszukać</string>
-    <string name="idle_hint_queue">Dotknij, aby otworzyć ostatnio odtwarzane</string>
-    <string name="idle_resume">Wznów odtwarzanie</string>
-    <string name="idle_action_shortcuts">Otwórz skróty</string>
-    <string name="idle_action_menu">Otwórz menu</string>
-    <string name="idle_action_search">Szukaj</string>
-    <string name="idle_action_queue">Otwórz ostatnio odtwarzane</string>
 
     <string name="no_phone">Telefon nie jest połączony</string>
     <string name="phone_unavailable">Odblokuj telefon, aby sterować odtwarzaniem</string>
@@ -218,7 +204,6 @@
     <string name="quick_tool_faces">Tarcze zegarka</string>
     <string name="quick_tool_search">Szukaj</string>
     <string name="quick_tool_menu">Menu</string>
-    <string name="quick_volume_percent">%1$d%%</string>
     <string name="quick_volume_description">Głośność %1$d%%</string>
     <string name="quick_seek_back_description">Powrót %1$d sekundy</string>
     <string name="quick_seek_forward_description">Do przodu %1$d sekundy</string>

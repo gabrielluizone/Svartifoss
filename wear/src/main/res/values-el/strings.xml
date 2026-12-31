@@ -2,17 +2,13 @@
     <string name="app_name_short" translatable="false">Svartifoss</string>
 
     <!-- Quick-control Tile -->
-    <string name="tile_label" translatable="false">Svartifoss</string>
     <string name="tile_description">Αναπαραγωγή και στοιχεία ελέγχου πολυμέσων</string>
     <string name="complication_album_art_label">Εξώφυλλο τρέχοντος κομματιού</string>
     <string name="complication_no_music">Δεν παίζει τίποτα</string>
     <string name="tile_nothing_playing">Δεν παίζει τίποτα</string>
     <string name="tile_open_app">Άνοιγμα Svartifoss</string>
-    <string name="tile_rewind_10">Πίσω 10 δευτερόλεπτα</string>
-    <string name="tile_forward_10">Μπροστά 10 δευτερόλεπτα</string>
 
     <!-- Streaming-shortcuts Tile -->
-    <string name="shortcuts_tile_label" translatable="false">Svartifoss</string>
     <string name="shortcuts_tile_description">Οι συντομεύσεις streaming σου, με ένα άγγιγμα</string>
     <string name="shortcuts_tile_title">Συντομεύσεις</string>
     <string name="shortcuts_tile_empty">Δεν υπάρχουν συντομεύσεις ακόμη</string>
@@ -25,16 +21,6 @@
          the moment the idle screen grew its own resume button. Reusing the key would have left
          every non-English watch telling users to go and pick up their phone. -->
     <string name="idle_hint">Παίξε κάτι στο τηλέφωνό σου</string>
-    <string name="idle_hint_resume">Άγγιξε για συνέχιση της τελευταίας εφαρμογής</string>
-    <string name="idle_hint_shortcuts">Άγγιξε για τις συντομεύσεις σου</string>
-    <string name="idle_hint_menu">Άγγιξε για άνοιγμα του μενού</string>
-    <string name="idle_hint_search">Άγγιξε για αναζήτηση</string>
-    <string name="idle_hint_queue">Άγγιξε για ό,τι έπαιξε πρόσφατα</string>
-    <string name="idle_resume">Συνέχιση αναπαραγωγής</string>
-    <string name="idle_action_shortcuts">Άνοιγμα συντομεύσεων</string>
-    <string name="idle_action_menu">Άνοιγμα μενού</string>
-    <string name="idle_action_search">Αναζήτηση</string>
-    <string name="idle_action_queue">Άνοιγμα πρόσφατης αναπαραγωγής</string>
 
     <string name="no_phone">Δεν έχει συνδεθεί τηλέφωνο</string>
     <string name="phone_unavailable">Ξεκλειδώστε το τηλέφωνο για έλεγχο της αναπαραγωγής</string>
@@ -218,7 +204,6 @@
     <string name="quick_tool_faces">Καντράν</string>
     <string name="quick_tool_search">Αναζήτηση</string>
     <string name="quick_tool_menu">Μενού</string>
-    <string name="quick_volume_percent">%1$d%%</string>
     <string name="quick_volume_description">Ένταση %1$d%%</string>
     <string name="quick_seek_back_description">Πίσω %1$d δευτερόλεπτα</string>
     <string name="quick_seek_forward_description">Εμπρός %1$d δευτερόλεπτα</string>

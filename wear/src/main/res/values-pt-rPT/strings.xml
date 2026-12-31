@@ -1,16 +1,12 @@
 <resources>
     <string name="app_name_short" translatable="false">Svartifoss</string>
-    <string name="tile_label" translatable="false">Svartifoss</string>
     <string name="tile_description">Reprodução e controlos de multimédia</string>
     <string name="complication_album_art_label">Capa em reprodução</string>
     <string name="complication_no_music">Nada em reprodução</string>
     <string name="tile_nothing_playing">Nada em reprodução</string>
     <string name="tile_open_app">Abrir o Svartifoss</string>
-    <string name="tile_rewind_10">Recuar 10 segundos</string>
-    <string name="tile_forward_10">Avançar 10 segundos</string>
 
     <!-- Streaming-shortcuts Tile -->
-    <string name="shortcuts_tile_label" translatable="false">Svartifoss</string>
 
     <string name="shortcuts_tile_description">Os teus atalhos de streaming, a um toque</string>
     <string name="shortcuts_tile_title">Atalhos</string>
@@ -19,16 +15,6 @@
 
     <string name="idle_nothing_playing">Nada em reprodução</string>
     <string name="idle_hint">Reproduz algo no telemóvel</string>
-    <string name="idle_hint_resume">Toque para retomar a última app</string>
-    <string name="idle_hint_shortcuts">Toque para os teus atalhos</string>
-    <string name="idle_hint_menu">Toque para abrir o menu</string>
-    <string name="idle_hint_search">Toque para pesquisar</string>
-    <string name="idle_hint_queue">Toque para reproduzidas recentemente</string>
-    <string name="idle_resume">Retomar reprodução</string>
-    <string name="idle_action_shortcuts">Abrir atalhos</string>
-    <string name="idle_action_menu">Abrir menu</string>
-    <string name="idle_action_search">Pesquisar</string>
-    <string name="idle_action_queue">Abrir reproduzidas recentemente</string>
 
     <string name="no_phone">Nenhum telemóvel ligado</string>
     <string name="phone_unavailable">Desbloqueie o telemóvel para controlar a reprodução</string>
@@ -59,7 +45,6 @@
     <string name="quick_tool_faces">Mostradores</string>
     <string name="quick_tool_search">Pesquisar</string>
     <string name="quick_tool_menu">Menu</string>
-    <string name="quick_volume_percent">%1$d%%</string>
     <string name="quick_volume_description">Volume %1$d%%</string>
     <string name="quick_seek_back_description">Recuar %1$d segundos</string>
     <string name="quick_seek_forward_description">Avançar %1$d segundos</string>

@@ -2,17 +2,13 @@
     <string name="app_name_short" translatable="false">Svartifoss</string>
 
     <!-- Quick-control Tile -->
-    <string name="tile_label" translatable="false">Svartifoss</string>
     <string name="tile_description">Nyt soi ja mediaohjaimet</string>
     <string name="complication_album_art_label">Nyt soi -kansi</string>
     <string name="complication_no_music">Mitään ei toisteta</string>
     <string name="tile_nothing_playing">Mitään ei toisteta</string>
     <string name="tile_open_app">Avaa Svartifoss</string>
-    <string name="tile_rewind_10">Kelaa 10 sekuntia taaksepäin</string>
-    <string name="tile_forward_10">Siirry 10 sekuntia eteenpäin</string>
 
     <!-- Streaming-shortcuts Tile -->
-    <string name="shortcuts_tile_label" translatable="false">Svartifoss</string>
     <string name="shortcuts_tile_description">Suoratoiston pikakuvakkeesi yhden napautuksen päässä</string>
     <string name="shortcuts_tile_title">Pikakuvakkeet</string>
     <string name="shortcuts_tile_empty">Ei pikakuvakkeita vielä</string>
@@ -25,16 +21,6 @@
          the moment the idle screen grew its own resume button. Reusing the key would have left
          every non-English watch telling users to go and pick up their phone. -->
     <string name="idle_hint">Toista jotain puhelimellasi</string>
-    <string name="idle_hint_resume">Jatka viimeisimmässä sovelluksessa napauttamalla</string>
-    <string name="idle_hint_shortcuts">Avaa pikakuvakkeet napauttamalla</string>
-    <string name="idle_hint_menu">Avaa valikko napauttamalla</string>
-    <string name="idle_hint_search">Hae napauttamalla</string>
-    <string name="idle_hint_queue">Avaa viimeksi toistetut napauttamalla</string>
-    <string name="idle_resume">Jatka toistoa</string>
-    <string name="idle_action_shortcuts">Avaa pikakuvakkeet</string>
-    <string name="idle_action_menu">Avaa valikko</string>
-    <string name="idle_action_search">Haku</string>
-    <string name="idle_action_queue">Avaa viimeksi toistetut</string>
 
     <string name="no_phone">Puhelinta ei ole yhdistetty</string>
     <string name="phone_unavailable">Avaa puhelimen lukitus hallitaksesi toistoa</string>
@@ -218,7 +204,6 @@
     <string name="quick_tool_faces">Kellotaulut</string>
     <string name="quick_tool_search">Haku</string>
     <string name="quick_tool_menu">Valikko</string>
-    <string name="quick_volume_percent">%1$d%%</string>
     <string name="quick_volume_description">Äänenvoimakkuus %1$d%%</string>
     <string name="quick_seek_back_description">Takaisin %1$d sekuntia</string>
     <string name="quick_seek_forward_description">Eteenpäin %1$d sekuntia</string>

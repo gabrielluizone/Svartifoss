@@ -2,17 +2,13 @@
     <string name="app_name_short" translatable="false">Svartifoss</string>
 
     <!-- Quick-control Tile -->
-    <string name="tile_label" translatable="false">Svartifoss</string>
     <string name="tile_description">Lecture en cours et commandes multimédias</string>
     <string name="complication_album_art_label">Pochette en cours de lecture</string>
     <string name="complication_no_music">Aucune lecture en cours</string>
     <string name="tile_nothing_playing">Aucune lecture en cours</string>
     <string name="tile_open_app">Ouvrir Svartifoss</string>
-    <string name="tile_rewind_10">Reculer de 10 secondes</string>
-    <string name="tile_forward_10">Avancer de 10 secondes</string>
 
     <!-- Streaming-shortcuts Tile -->
-    <string name="shortcuts_tile_label" translatable="false">Svartifoss</string>
     <string name="shortcuts_tile_description">Vos raccourcis de streaming, à portée de doigt</string>
     <string name="shortcuts_tile_title">Raccourcis</string>
     <string name="shortcuts_tile_empty">Aucun raccourci pour l’instant</string>
@@ -25,16 +21,6 @@
          the moment the idle screen grew its own resume button. Reusing the key would have left
          every non-English watch telling users to go and pick up their phone. -->
     <string name="idle_hint">Lancez la lecture de quelque chose sur votre téléphone</string>
-    <string name="idle_hint_resume">Touchez pour reprendre la dernière appli</string>
-    <string name="idle_hint_shortcuts">Touchez pour vos raccourcis</string>
-    <string name="idle_hint_menu">Touchez pour ouvrir le menu</string>
-    <string name="idle_hint_search">Touchez pour rechercher</string>
-    <string name="idle_hint_queue">Touchez pour les titres récents</string>
-    <string name="idle_resume">Reprendre la lecture</string>
-    <string name="idle_action_shortcuts">Ouvrir les raccourcis</string>
-    <string name="idle_action_menu">Ouvrir le menu</string>
-    <string name="idle_action_search">Rechercher</string>
-    <string name="idle_action_queue">Ouvrir les titres récents</string>
 
     <string name="no_phone">Aucun téléphone connecté</string>
     <string name="phone_unavailable">Déverrouillez votre téléphone pour contrôler la lecture</string>
@@ -218,7 +204,6 @@
     <string name="quick_tool_faces">Cadrans</string>
     <string name="quick_tool_search">Rechercher</string>
     <string name="quick_tool_menu">Menu</string>
-    <string name="quick_volume_percent">%1$d%%</string>
     <string name="quick_volume_description">Volume %1$d%%</string>
     <string name="quick_seek_back_description">Retour %1$d secondes</string>
     <string name="quick_seek_forward_description">Avancer %1$d secondes</string>

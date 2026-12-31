@@ -1,16 +1,12 @@
 <resources>
     <string name="app_name_short" translatable="false">Svartifoss</string>
-    <string name="tile_label" translatable="false">Svartifoss</string>
     <string name="tile_description">正在播放和媒体控制</string>
     <string name="complication_album_art_label">正在播放的封面</string>
     <string name="complication_no_music">没有正在播放</string>
     <string name="tile_nothing_playing">没有正在播放</string>
     <string name="tile_open_app">打开 Svartifoss</string>
-    <string name="tile_rewind_10">后退 10 秒</string>
-    <string name="tile_forward_10">快进 10 秒</string>
 
     <!-- Streaming-shortcuts Tile -->
-    <string name="shortcuts_tile_label" translatable="false">Svartifoss</string>
 
     <string name="shortcuts_tile_description">你的流媒体快捷方式，一触即达</string>
     <string name="shortcuts_tile_title">快捷方式</string>
@@ -19,16 +15,6 @@
 
     <string name="idle_nothing_playing">没有正在播放</string>
     <string name="idle_hint">在手机上播放一些内容</string>
-    <string name="idle_hint_resume">点按以继续上次的应用</string>
-    <string name="idle_hint_shortcuts">点按查看你的快捷方式</string>
-    <string name="idle_hint_menu">点按打开菜单</string>
-    <string name="idle_hint_search">点按搜索</string>
-    <string name="idle_hint_queue">点按查看最近播放</string>
-    <string name="idle_resume">继续播放</string>
-    <string name="idle_action_shortcuts">打开快捷方式</string>
-    <string name="idle_action_menu">打开菜单</string>
-    <string name="idle_action_search">搜索</string>
-    <string name="idle_action_queue">打开最近播放</string>
 
     <string name="no_phone">未连接手机</string>
     <string name="phone_unavailable">请解锁手机以控制播放</string>
@@ -197,7 +183,6 @@
     <string name="quick_tool_faces">表盘</string>
     <string name="quick_tool_search">搜索</string>
     <string name="quick_tool_menu">菜单</string>
-    <string name="quick_volume_percent">%1$d%%</string>
     <string name="quick_volume_description">音量 %1$d%%</string>
     <string name="quick_seek_back_description">返回 %1$d 秒</string>
     <string name="quick_seek_forward_description">前进 %1$d 秒</string>

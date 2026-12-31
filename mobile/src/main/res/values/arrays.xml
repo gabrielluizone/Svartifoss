@@ -46,14 +46,6 @@
         <item>60</item>
         <item>always</item>
     </string-array>
-    <string-array name="wear_idle_button_action_values" translatable="false">
-        <item>resume</item>
-        <item>shortcuts</item>
-        <item>menu</item>
-        <item>search</item>
-        <item>queue</item>
-        <item>none</item>
-    </string-array>
     <!-- Deliberately excludes "resume": auto-starting playback merely because the app was opened
          would be a surprise. See IdleScreenAction.AUTO_OPEN_CHOICES. -->
     <string-array name="wear_idle_auto_open_values" translatable="false">

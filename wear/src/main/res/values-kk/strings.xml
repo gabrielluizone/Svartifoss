@@ -2,17 +2,13 @@
     <string name="app_name_short" translatable="false">Svartifoss</string>
 
     <!-- Quick-control Tile -->
-    <string name="tile_label" translatable="false">Svartifoss</string>
     <string name="tile_description">Қазір ойнатылып жатқан медиа және басқару элементтері</string>
     <string name="complication_album_art_label">Қазір ойнатылып жатқан медиа мұқабасы</string>
     <string name="complication_no_music">Ештеңе ойнатылып жатқан жоқ</string>
     <string name="tile_nothing_playing">Ештеңе ойнатылып жатқан жоқ</string>
     <string name="tile_open_app">Svartifoss қолданбасын ашу</string>
-    <string name="tile_rewind_10">10 секунд артқа айналдыру</string>
-    <string name="tile_forward_10">10 секунд алға өткізу</string>
 
     <!-- Streaming-shortcuts Tile -->
-    <string name="shortcuts_tile_label" translatable="false">Svartifoss</string>
     <string name="shortcuts_tile_description">Стриминг жарлықтарыңыз — бір түртім жерде</string>
     <string name="shortcuts_tile_title">Жарлықтар</string>
     <string name="shortcuts_tile_empty">Әзірге жарлық жоқ</string>
@@ -25,16 +21,6 @@
          the moment the idle screen grew its own resume button. Reusing the key would have left
          every non-English watch telling users to go and pick up their phone. -->
     <string name="idle_hint">Телефоныңызда бірдеңе ойнатыңыз</string>
-    <string name="idle_hint_resume">Соңғы қолданбаны жалғастыру үшін түртіңіз</string>
-    <string name="idle_hint_shortcuts">Жарлықтарыңыз үшін түртіңіз</string>
-    <string name="idle_hint_menu">Мәзірді ашу үшін түртіңіз</string>
-    <string name="idle_hint_search">Іздеу үшін түртіңіз</string>
-    <string name="idle_hint_queue">Жуырда ойнатылғандарды көру үшін түртіңіз</string>
-    <string name="idle_resume">Ойнатуды жалғастыру</string>
-    <string name="idle_action_shortcuts">Жарлықтарды ашу</string>
-    <string name="idle_action_menu">Мәзірді ашу</string>
-    <string name="idle_action_search">Іздеу</string>
-    <string name="idle_action_queue">Жуырда ойнатылғандарды ашу</string>
 
     <string name="no_phone">Телефон қосылмаған</string>
     <string name="phone_unavailable">Ойнатуды басқару үшін телефонды құлыптан шығарыңыз</string>
@@ -218,7 +204,6 @@
     <string name="quick_tool_faces">Сағат беттері</string>
     <string name="quick_tool_search">Іздеу</string>
     <string name="quick_tool_menu">мәзірі</string>
-    <string name="quick_volume_percent">%1$d%%</string>
     <string name="quick_volume_description">Дыбыс деңгейі %1$d%%</string>
     <string name="quick_seek_back_description">Артқа %1$d секунд</string>
     <string name="quick_seek_forward_description">Алға %1$d секунд</string>

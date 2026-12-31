@@ -2,17 +2,13 @@
     <string name="app_name_short" translatable="false">Svartifoss</string>
 
     <!-- Quick-control Tile -->
-    <string name="tile_label" translatable="false">Svartifoss</string>
     <string name="tile_description">Spelas nu och mediekontroller</string>
     <string name="complication_album_art_label">Omslag för det som spelas nu</string>
     <string name="complication_no_music">Inget spelas</string>
     <string name="tile_nothing_playing">Inget spelas</string>
     <string name="tile_open_app">Öppna Svartifoss</string>
-    <string name="tile_rewind_10">Spola tillbaka 10 sekunder</string>
-    <string name="tile_forward_10">Hoppa fram 10 sekunder</string>
 
     <!-- Streaming-shortcuts Tile -->
-    <string name="shortcuts_tile_label" translatable="false">Svartifoss</string>
     <string name="shortcuts_tile_description">Dina streaminggenvägar, ett tryck bort</string>
     <string name="shortcuts_tile_title">Genvägar</string>
     <string name="shortcuts_tile_empty">Inga genvägar ännu</string>
@@ -25,16 +21,6 @@
          the moment the idle screen grew its own resume button. Reusing the key would have left
          every non-English watch telling users to go and pick up their phone. -->
     <string name="idle_hint">Spela något på telefonen</string>
-    <string name="idle_hint_resume">Tryck för att återuppta senaste appen</string>
-    <string name="idle_hint_shortcuts">Tryck för dina genvägar</string>
-    <string name="idle_hint_menu">Tryck för att öppna menyn</string>
-    <string name="idle_hint_search">Tryck för att söka</string>
-    <string name="idle_hint_queue">Tryck för nyligen spelat</string>
-    <string name="idle_resume">Återuppta uppspelning</string>
-    <string name="idle_action_shortcuts">Öppna genvägar</string>
-    <string name="idle_action_menu">Öppna menyn</string>
-    <string name="idle_action_search">Sök</string>
-    <string name="idle_action_queue">Öppna nyligen spelat</string>
 
     <string name="no_phone">Ingen telefon ansluten</string>
     <string name="phone_unavailable">Lås upp telefonen för att styra uppspelningen</string>
@@ -218,7 +204,6 @@
     <string name="quick_tool_faces">Urtavlor</string>
     <string name="quick_tool_search">Sök</string>
     <string name="quick_tool_menu">Meny</string>
-    <string name="quick_volume_percent">%1$d%%</string>
     <string name="quick_volume_description">Ljudstyrka %1$d%%</string>
     <string name="quick_seek_back_description">Tillbaka %1$d sekunder</string>
     <string name="quick_seek_forward_description">Framåt %1$d sekunder</string>

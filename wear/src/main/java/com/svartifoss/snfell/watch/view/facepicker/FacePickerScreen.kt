@@ -2,6 +2,7 @@ package com.svartifoss.snfell.watch.view.facepicker
 
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.ui.graphics.compositeOver
 import com.svartifoss.snfell.watch.view.compose.CurvedListScaling
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -252,10 +253,12 @@ private fun FaceRow(
     val shape = RoundedCornerShape(26.dp)
     // The active face is the accent pill; the rest are the near-black idle surface the queue and
     // menu use, so the picker looks like part of the app rather than a system dialog.
-    val background = if (selected && accentColor != null) {
-        Color(WatchTheme.accentForSurface(accentColor.toArgb()))
-    } else {
-        Color(WatchTheme.SURFACE_DARK)
+    // Until the cover's colour is known the selected row still has to stand out, or the picker
+    // opens on a face nobody can tell is the one in use: a lighter neutral pill, with the dot.
+    val background = when {
+        selected && accentColor != null -> Color(WatchTheme.accentForSurface(accentColor.toArgb()))
+        selected -> Color.White.copy(alpha = .18f).compositeOver(Color(WatchTheme.SURFACE_DARK))
+        else -> Color(WatchTheme.SURFACE_DARK)
     }
     val onSurface = if (selected && accentColor != null) Color.Black else Color.White
     Row(
@@ -308,13 +311,14 @@ private fun FaceRow(
                 )
             }
         }
-        if (selected && accentColor != null) {
+        if (selected) {
             Spacer(Modifier.width(6.dp))
             Box(
                     modifier = Modifier
                             .size(8.dp)
                             .clip(CircleShape)
-                            .background(Color.Black.copy(alpha = .55f))
+                            .background(if (accentColor != null) Color.Black.copy(alpha = .55f)
+                                    else Color.White.copy(alpha = .8f))
             )
         }
     }

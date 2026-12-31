@@ -1352,7 +1352,6 @@ Pokud se s tím setkáváte, můžete touto možností dvojité stisknutí v amb
     <string name="wear_paused_hold_60">1 hodina</string>
     <string name="wear_paused_hold_always">Do ukončení přehrávání</string>
 
-    <string name="setting_wear_idle_button_action">Tlačítko při nečinnosti</string>
     <string name="setting_wear_idle_auto_open">Otevřít, když se nic nepřehrává</string>
     <string name="setting_wear_idle_auto_open_description">Při otevření aplikace v hodinkách bez přehrávané hudby přejde rovnou na tuto obrazovku.</string>
     <string name="wear_idle_action_resume">Pokračovat v poslední aplikaci</string>
@@ -1370,14 +1369,6 @@ Pokud se s tím setkáváte, můžete touto možností dvojité stisknutí v amb
         <item>@string/wear_paused_hold_30</item>
         <item>@string/wear_paused_hold_60</item>
         <item>@string/wear_paused_hold_always</item>
-    </string-array>
-    <string-array name="wear_idle_button_action_entries">
-        <item>@string/wear_idle_action_resume</item>
-        <item>@string/wear_idle_action_shortcuts</item>
-        <item>@string/wear_idle_action_menu</item>
-        <item>@string/wear_idle_action_search</item>
-        <item>@string/wear_idle_action_queue</item>
-        <item>@string/wear_idle_action_none</item>
     </string-array>
     <string-array name="wear_idle_auto_open_entries">
         <item>@string/wear_idle_auto_open_none</item>

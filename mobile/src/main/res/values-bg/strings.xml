@@ -1329,7 +1329,6 @@
     <string name="wear_paused_hold_60">1 час</string>
     <string name="wear_paused_hold_always">Докато възпроизвеждането приключи</string>
 
-    <string name="setting_wear_idle_button_action">Бутон, когато нищо не се възпроизвежда</string>
     <string name="setting_wear_idle_auto_open">Отваряне, когато нищо не се възпроизвежда</string>
     <string name="setting_wear_idle_auto_open_description">Преминава направо към този екран, когато отворите приложението за часовник без възпроизвеждана музика.</string>
     <string name="wear_idle_action_resume">Възобновяване на последното приложение</string>
@@ -1347,14 +1346,6 @@
         <item>@string/wear_paused_hold_30</item>
         <item>@string/wear_paused_hold_60</item>
         <item>@string/wear_paused_hold_always</item>
-    </string-array>
-    <string-array name="wear_idle_button_action_entries">
-        <item>@string/wear_idle_action_resume</item>
-        <item>@string/wear_idle_action_shortcuts</item>
-        <item>@string/wear_idle_action_menu</item>
-        <item>@string/wear_idle_action_search</item>
-        <item>@string/wear_idle_action_queue</item>
-        <item>@string/wear_idle_action_none</item>
     </string-array>
     <string-array name="wear_idle_auto_open_entries">
         <item>@string/wear_idle_auto_open_none</item>

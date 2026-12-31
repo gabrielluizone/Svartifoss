@@ -1,16 +1,12 @@
 <resources>
     <string name="app_name_short" translatable="false">Svartifoss</string>
-    <string name="tile_label" translatable="false">Svartifoss</string>
     <string name="tile_description">پخش و کنترل‌های رسانه</string>
     <string name="complication_album_art_label">کاور در حال پخش</string>
     <string name="complication_no_music">چیزی در حال پخش نیست</string>
     <string name="tile_nothing_playing">چیزی در حال پخش نیست</string>
     <string name="tile_open_app">باز کردن Svartifoss</string>
-    <string name="tile_rewind_10">۱۰ ثانیه به عقب</string>
-    <string name="tile_forward_10">۱۰ ثانیه به جلو</string>
 
     <!-- Streaming-shortcuts Tile -->
-    <string name="shortcuts_tile_label" translatable="false">Svartifoss</string>
 
     <string name="shortcuts_tile_description">میان‌برهای پخش شما، تنها با یک لمس</string>
     <string name="shortcuts_tile_title">میان‌برها</string>
@@ -19,16 +15,6 @@
 
     <string name="idle_nothing_playing">چیزی در حال پخش نیست</string>
     <string name="idle_hint">چیزی روی گوشی خود پخش کنید</string>
-    <string name="idle_hint_resume">برای ادامهٔ آخرین برنامه لمس کنید</string>
-    <string name="idle_hint_shortcuts">برای میان‌برهای خود لمس کنید</string>
-    <string name="idle_hint_menu">برای باز کردن منو لمس کنید</string>
-    <string name="idle_hint_search">برای جستجو لمس کنید</string>
-    <string name="idle_hint_queue">برای پخش‌شده‌های اخیر لمس کنید</string>
-    <string name="idle_resume">ادامهٔ پخش</string>
-    <string name="idle_action_shortcuts">باز کردن میان‌برها</string>
-    <string name="idle_action_menu">باز کردن منو</string>
-    <string name="idle_action_search">جستجو</string>
-    <string name="idle_action_queue">باز کردن پخش‌شده‌های اخیر</string>
 
     <string name="no_phone">هیچ گوشی‌ای متصل نیست</string>
     <string name="phone_unavailable">برای کنترل پخش، قفل گوشی را باز کنید</string>
@@ -198,7 +184,6 @@
     <string name="quick_tool_faces">صفحه‌های ساعت</string>
     <string name="quick_tool_search">جستجوی</string>
     <string name="quick_tool_menu">منو</string>
-    <string name="quick_volume_percent">%1$d%%</string>
     <string name="quick_volume_description">حجم صدا %1$d%%</string>
     <string name="quick_seek_back_description">برگشت %1$d ثانیه</string>
     <string name="quick_seek_forward_description">جلو %1$d ثانیه</string>

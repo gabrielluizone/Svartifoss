@@ -1,16 +1,12 @@
 <resources>
     <string name="app_name_short" translatable="false">Svartifoss</string>
-    <string name="tile_label" translatable="false">Svartifoss</string>
     <string name="tile_description">Pemutaran dan kontrol media</string>
     <string name="complication_album_art_label">Sampul yang sedang diputar</string>
     <string name="complication_no_music">Tidak ada yang diputar</string>
     <string name="tile_nothing_playing">Tidak ada yang diputar</string>
     <string name="tile_open_app">Buka Svartifoss</string>
-    <string name="tile_rewind_10">Mundur 10 detik</string>
-    <string name="tile_forward_10">Maju 10 detik</string>
 
     <!-- Streaming-shortcuts Tile -->
-    <string name="shortcuts_tile_label" translatable="false">Svartifoss</string>
 
     <string name="shortcuts_tile_description">Pintasan streaming Anda, cukup satu ketukan</string>
     <string name="shortcuts_tile_title">Pintasan</string>
@@ -19,16 +15,6 @@
 
     <string name="idle_nothing_playing">Tidak ada yang diputar</string>
     <string name="idle_hint">Putar sesuatu di ponsel Anda</string>
-    <string name="idle_hint_resume">Ketuk untuk melanjutkan aplikasi terakhir</string>
-    <string name="idle_hint_shortcuts">Ketuk untuk pintasan Anda</string>
-    <string name="idle_hint_menu">Ketuk untuk membuka menu</string>
-    <string name="idle_hint_search">Ketuk untuk mencari</string>
-    <string name="idle_hint_queue">Ketuk untuk yang baru diputar</string>
-    <string name="idle_resume">Lanjutkan pemutaran</string>
-    <string name="idle_action_shortcuts">Buka pintasan</string>
-    <string name="idle_action_menu">Buka menu</string>
-    <string name="idle_action_search">Cari</string>
-    <string name="idle_action_queue">Buka yang baru diputar</string>
 
     <string name="no_phone">Tidak ada ponsel terhubung</string>
     <string name="phone_unavailable">Buka kunci ponsel untuk mengontrol pemutaran</string>
@@ -197,7 +183,6 @@
     <string name="quick_tool_faces">Tampilan jam</string>
     <string name="quick_tool_search">Telusuri</string>
     <string name="quick_tool_menu">Menu</string>
-    <string name="quick_volume_percent">%1$d%%</string>
     <string name="quick_volume_description">Volume %1$d%%</string>
     <string name="quick_seek_back_description">Kembali %1$d detik</string>
     <string name="quick_seek_forward_description">Maju %1$d detik</string>

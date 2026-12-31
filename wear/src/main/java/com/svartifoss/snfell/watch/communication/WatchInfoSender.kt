@@ -146,10 +146,6 @@ class WatchInfoSender(private val context: Context, private val urgent: Boolean)
         } ?: context.getString(R.string.button)
 
         fun getAvailableButtonsOnWatch(context: Context): List<Int> {
-            if (Build.VERSION.SDK_INT < Build.VERSION_CODES.N) {
-                return emptyList()
-            }
-
             return buildList {
                 addAll(
                         WearableInputDevice.getAvailableButtonKeyCodes(context)

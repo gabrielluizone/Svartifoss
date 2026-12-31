@@ -2,17 +2,13 @@
     <string name="app_name_short" translatable="false">Svartifoss</string>
 
     <!-- Quick-control Tile -->
-    <string name="tile_label" translatable="false">Svartifoss</string>
     <string name="tile_description">กำลังเล่นและการควบคุมสื่อ</string>
     <string name="complication_album_art_label">ปกที่กำลังเล่น</string>
     <string name="complication_no_music">ไม่มีสิ่งใดกำลังเล่น</string>
     <string name="tile_nothing_playing">ไม่มีสิ่งใดกำลังเล่น</string>
     <string name="tile_open_app">เปิด Svartifoss</string>
-    <string name="tile_rewind_10">ย้อนกลับ 10 วินาที</string>
-    <string name="tile_forward_10">ข้าม 10 วินาที</string>
 
     <!-- Streaming-shortcuts Tile -->
-    <string name="shortcuts_tile_label" translatable="false">Svartifoss</string>
     <string name="shortcuts_tile_description">ทางลัดสตรีมมิงของคุณ แตะครั้งเดียวก็ถึง</string>
     <string name="shortcuts_tile_title">ทางลัด</string>
     <string name="shortcuts_tile_empty">ยังไม่มีทางลัด</string>
@@ -25,16 +21,6 @@
          the moment the idle screen grew its own resume button. Reusing the key would have left
          every non-English watch telling users to go and pick up their phone. -->
     <string name="idle_hint">เล่นบางอย่างบนโทรศัพท์ของคุณ</string>
-    <string name="idle_hint_resume">แตะเพื่อเล่นต่อจากแอปล่าสุด</string>
-    <string name="idle_hint_shortcuts">แตะเพื่อเปิดทางลัด</string>
-    <string name="idle_hint_menu">แตะเพื่อเปิดเมนู</string>
-    <string name="idle_hint_search">แตะเพื่อค้นหา</string>
-    <string name="idle_hint_queue">แตะเพื่อดูรายการที่เล่นล่าสุด</string>
-    <string name="idle_resume">เล่นต่อ</string>
-    <string name="idle_action_shortcuts">เปิดทางลัด</string>
-    <string name="idle_action_menu">เปิดเมนู</string>
-    <string name="idle_action_search">ค้นหา</string>
-    <string name="idle_action_queue">เปิดรายการที่เล่นล่าสุด</string>
 
     <string name="no_phone">ไม่ได้เชื่อมต่อโทรศัพท์</string>
     <string name="phone_unavailable">ปลดล็อกโทรศัพท์เพื่อควบคุมการเล่น</string>
@@ -218,7 +204,6 @@
     <string name="quick_tool_faces">หน้าปัด</string>
     <string name="quick_tool_search">ค้นหา</string>
     <string name="quick_tool_menu">เมนู</string>
-    <string name="quick_volume_percent">%1$d%%</string>
     <string name="quick_volume_description">ระดับเสียง %1$d%%</string>
     <string name="quick_seek_back_description">กลับ %1$d วินาที</string>
     <string name="quick_seek_forward_description">ไปข้างหน้า %1$d วินาที</string>

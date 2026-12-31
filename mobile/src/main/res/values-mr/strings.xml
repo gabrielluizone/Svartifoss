@@ -1494,7 +1494,6 @@
     <string name="wear_paused_hold_30">30 मिनिटे</string>
     <string name="wear_paused_hold_60">1 तास</string>
     <string name="wear_paused_hold_always">प्लेबॅक संपेपर्यंत</string>
-    <string name="setting_wear_idle_button_action">काहीही वाजत नसताना बटण</string>
     <string name="setting_wear_idle_auto_open">काहीही वाजत नसताना उघडा</string>
     <string name="setting_wear_idle_auto_open_description">संगीत वाजत नसताना watch app उघडल्यावर थेट या स्क्रीनवर जाते.</string>
     <string name="wear_idle_action_resume">शेवटचे अॅप पुन्हा सुरू करा</string>
@@ -1511,14 +1510,6 @@
         <item>@string/wear_paused_hold_30</item>
         <item>@string/wear_paused_hold_60</item>
         <item>@string/wear_paused_hold_always</item>
-    </string-array>
-    <string-array name="wear_idle_button_action_entries">
-        <item>@string/wear_idle_action_resume</item>
-        <item>@string/wear_idle_action_shortcuts</item>
-        <item>@string/wear_idle_action_menu</item>
-        <item>@string/wear_idle_action_search</item>
-        <item>@string/wear_idle_action_queue</item>
-        <item>@string/wear_idle_action_none</item>
     </string-array>
     <string-array name="wear_idle_auto_open_entries">
         <item>@string/wear_idle_auto_open_none</item>

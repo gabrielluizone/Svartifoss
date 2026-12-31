@@ -516,8 +516,6 @@ class MainActivity : WearCompanionWatchActivity(),
          *  [sameAspectRatio]. Wide enough to absorb a rounding difference of a pixel or two, far
          *  narrower than any real shape mismatch. */
         private const val ALBUM_ART_ASPECT_TOLERANCE = 0.01f
-        /** Consistent readable ink for every light pill surface. */
-        private const val PILL_ON_LIGHT = 0xFF202124.toInt()
 
         /** The Up Next pill's padding while it shows a glyph and text rather than a cover; see
          *  [applyUpNextTextPadding]. Matches activity_main.xml's own start/end values. */
@@ -5323,9 +5321,6 @@ class MainActivity : WearCompanionWatchActivity(),
     private fun faceInt(def: com.matejdro.wearutils.preferences.definition.PreferenceDefinition<Int>): Int =
             FaceScopedPreferences.getInt(preferences, def, appearanceContext)
 
-    private fun hasFacePreference(baseKey: String): Boolean =
-            FaceScopedPreferences.containsExplicitValue(preferences, baseKey, appearanceContext)
-
     /** Runtime migration for a watch paired to an older phone or a config restored before the
      * rewritten Colors page has been opened. */
     private fun resolveColorTreatmentPreference(): String =
@@ -6237,6 +6232,10 @@ class MainActivity : WearCompanionWatchActivity(),
 
         notificationPopup.title.text = it.title
         notificationPopup.body.text = it.description
+        // The tap target covers the text, so it carries the words TalkBack would otherwise skip.
+        notificationPopup.clickableFrame.contentDescription =
+                listOfNotNull(it.title, it.description).filter { text -> text.isNotBlank() }
+                        .joinToString(". ")
         notificationPopup.backgroundImage.setImageBitmap(it.background)
 
         showNotification(it)
@@ -7521,8 +7520,6 @@ class MainActivity : WearCompanionWatchActivity(),
                     // always-visible ambientClock above already covers "what time is it".
                     binding.textPlaybackTime.visibility = View.GONE
 
-                    viewModel.setContinuousPositionTicking(false)
-
                     // AVDs don't animate in ambient; also a live equalizer would defeat the
                     // low-power mode. setIdleStateVisible restarts it on ambient exit.
                     (binding.idleStateIcon.drawable as? Animatable)?.stop()
@@ -7613,11 +7610,6 @@ class MainActivity : WearCompanionWatchActivity(),
                     binding.textVolumePercent.visibility = View.GONE
                     binding.textSeekTime.visibility = View.GONE
                     binding.seekOverlayMeter.visibility = View.GONE
-
-                    binding.textArtist.setMarqueePaused(false)
-                    binding.textTitle.setMarqueePaused(false)
-
-                    viewModel.setContinuousPositionTicking(true)
 
                     // Root deliberately keeps its opaque black layout background (never null, so
                     // wherever no album art covers the screen it is black rather than whatever

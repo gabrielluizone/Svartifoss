@@ -1,16 +1,12 @@
 <resources>
     <string name="app_name_short" translatable="false">Svartifoss</string>
-    <string name="tile_label" translatable="false">Svartifoss</string>
     <string name="tile_description">Afspelen en mediabediening</string>
     <string name="complication_album_art_label">Hoes van huidig nummer</string>
     <string name="complication_no_music">Niets speelt af</string>
     <string name="tile_nothing_playing">Niets speelt af</string>
     <string name="tile_open_app">Svartifoss openen</string>
-    <string name="tile_rewind_10">10 seconden terug</string>
-    <string name="tile_forward_10">10 seconden vooruit</string>
 
     <!-- Streaming-shortcuts Tile -->
-    <string name="shortcuts_tile_label" translatable="false">Svartifoss</string>
 
     <string name="shortcuts_tile_description">Je streaming-snelkoppelingen, met één tik</string>
     <string name="shortcuts_tile_title">Snelkoppelingen</string>
@@ -19,16 +15,6 @@
 
     <string name="idle_nothing_playing">Niets speelt af</string>
     <string name="idle_hint">Speel iets af op je telefoon</string>
-    <string name="idle_hint_resume">Tik om de laatste app te hervatten</string>
-    <string name="idle_hint_shortcuts">Tik voor je snelkoppelingen</string>
-    <string name="idle_hint_menu">Tik om het menu te openen</string>
-    <string name="idle_hint_search">Tik om te zoeken</string>
-    <string name="idle_hint_queue">Tik voor recent afgespeeld</string>
-    <string name="idle_resume">Afspelen hervatten</string>
-    <string name="idle_action_shortcuts">Snelkoppelingen openen</string>
-    <string name="idle_action_menu">Menu openen</string>
-    <string name="idle_action_search">Zoeken</string>
-    <string name="idle_action_queue">Recent afgespeeld openen</string>
 
     <string name="no_phone">Geen telefoon verbonden</string>
     <string name="phone_unavailable">Ontgrendel je telefoon om afspelen te bedienen</string>
@@ -197,7 +183,6 @@
     <string name="quick_tool_faces">Wijzerplaten</string>
     <string name="quick_tool_search">Zoek</string>
     <string name="quick_tool_menu">Menu</string>
-    <string name="quick_volume_percent">%1$d%%</string>
     <string name="quick_volume_description">Volume %1$d%%</string>
     <string name="quick_seek_back_description">Terug %1$d seconden</string>
     <string name="quick_seek_forward_description">Vooruit %1$d seconden</string>

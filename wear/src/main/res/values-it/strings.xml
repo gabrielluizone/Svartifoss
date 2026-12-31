@@ -1,16 +1,12 @@
 <resources>
     <string name="app_name_short" translatable="false">Svartifoss</string>
-    <string name="tile_label" translatable="false">Svartifoss</string>
     <string name="tile_description">Riproduzione e controlli multimediali</string>
     <string name="complication_album_art_label">Copertina in riproduzione</string>
     <string name="complication_no_music">Niente in riproduzione</string>
     <string name="tile_nothing_playing">Niente in riproduzione</string>
     <string name="tile_open_app">Apri Svartifoss</string>
-    <string name="tile_rewind_10">Indietro di 10 secondi</string>
-    <string name="tile_forward_10">Avanti di 10 secondi</string>
 
     <!-- Streaming-shortcuts Tile -->
-    <string name="shortcuts_tile_label" translatable="false">Svartifoss</string>
 
     <string name="shortcuts_tile_description">Le tue scorciatoie di streaming, a portata di tocco</string>
     <string name="shortcuts_tile_title">Scorciatoie</string>
@@ -19,16 +15,6 @@
 
     <string name="idle_nothing_playing">Niente in riproduzione</string>
     <string name="idle_hint">Riproduci qualcosa sul telefono</string>
-    <string name="idle_hint_resume">Tocca per riprendere l\'ultima app</string>
-    <string name="idle_hint_shortcuts">Tocca per le tue scorciatoie</string>
-    <string name="idle_hint_menu">Tocca per aprire il menu</string>
-    <string name="idle_hint_search">Tocca per cercare</string>
-    <string name="idle_hint_queue">Tocca per i riprodotti di recente</string>
-    <string name="idle_resume">Riprendi riproduzione</string>
-    <string name="idle_action_shortcuts">Apri scorciatoie</string>
-    <string name="idle_action_menu">Apri menu</string>
-    <string name="idle_action_search">Cerca</string>
-    <string name="idle_action_queue">Apri riprodotti di recente</string>
 
     <string name="no_phone">Nessun telefono connesso</string>
     <string name="phone_unavailable">Sblocca il telefono per controllare la riproduzione</string>
@@ -198,7 +184,6 @@
     <string name="quick_tool_faces">Quadranti</string>
     <string name="quick_tool_search">Cerca</string>
     <string name="quick_tool_menu">Menù</string>
-    <string name="quick_volume_percent">%1$d%%</string>
     <string name="quick_volume_description">Volume %1$d%%</string>
     <string name="quick_seek_back_description">Indietro %1$d secondi</string>
     <string name="quick_seek_forward_description">Avanti %1$d secondi</string>

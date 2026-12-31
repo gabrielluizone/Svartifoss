@@ -219,6 +219,8 @@ private const val ACTION_GAP_FRACTION = FaceGeometry.Chat.ACTION_GAP_FRACTION
  *  stops being reliably hittable on a wrist, which is the point at which shrinking to fit stops
  *  being the right answer. */
 private val MIN_ACTION_DIAMETER = FaceGeometry.Chat.ACTION_MIN_DIAMETER_DP.dp
+/** The smallest touch area a control on this face answers to, whatever size it is drawn at. */
+private val MIN_TOUCH_TARGET = 48.dp
 
 private const val INCOMING_LIGHTNESS = FaceGeometry.Chat.INCOMING_LIGHTNESS
 private const val OUTGOING_LIGHTNESS = FaceGeometry.Chat.OUTGOING_LIGHTNESS
@@ -608,6 +610,11 @@ private fun ChatActionRow(
                     FaceGeometry.Chat.ACTION_MAX_DESIGNED_DIAMETER_DP.dp),
             (available - gap * (count - 1)) / count
     ).coerceAtLeast(MIN_ACTION_DIAMETER)
+    // The circle can shrink below a comfortable finger, but what it answers to cannot: the touch
+    // area keeps 48 dp and takes the extra out of the gap, so the circles sit where they did.
+    val touch = maxOf(diameter, MIN_TOUCH_TARGET)
+    val inset = (touch - diameter) / 2f
+    val touchGap = maxOf(0.dp, gap - (touch - diameter))
     // Worked out against the button's own fill rather than assumed dark. The buttons are painted in
     // the album accent, which arrives anywhere from near-black to near-white, so a fixed dark glyph
     // disappeared entirely on dark covers - which is exactly what happened.
@@ -630,35 +637,38 @@ private fun ChatActionRow(
     ) {
         if (buttons.isEmpty()) {
             FaceTapTarget(
-                    width = diameter,
-                    height = diameter,
+                    width = touch,
+                    height = touch,
                     shape = CircleShape,
                     background = accent,
                     label = stringResource(R.string.quick_action_up_next),
-                    onClick = listener::onQueueTap
+                    onClick = listener::onQueueTap,
+                    visualInset = inset
             ) {
                 ActionGlyph(commonR.drawable.ic_face_queue_music, onAccent, diameter * GLYPH_FRACTION)
             }
-            Spacer(Modifier.width(gap))
+            Spacer(Modifier.width(touchGap))
             FaceTapTarget(
-                    width = diameter,
-                    height = diameter,
+                    width = touch,
+                    height = touch,
                     shape = CircleShape,
                     background = accent,
                     label = stringResource(R.string.action_name_skip_next),
-                    onClick = listener::onSkipNextTap
+                    onClick = listener::onSkipNextTap,
+                    visualInset = inset
             ) {
                 ActionGlyph(commonR.drawable.ic_face_skip_next, onAccent, diameter * GLYPH_FRACTION)
             }
         } else {
             buttons.forEachIndexed { index, button ->
-                if (index > 0) Spacer(Modifier.width(gap))
+                if (index > 0) Spacer(Modifier.width(touchGap))
                 MiniButtonCircle(
                         button = button,
                         surface = state.miniButtonSurface,
                         faceAccent = accent,
                         onFaceAccent = onAccent,
                         diameter = diameter,
+                        touch = touch,
                         behind = state.glassBehind,
                         listener = listener)
             }
@@ -686,6 +696,7 @@ private fun MiniButtonCircle(
         faceAccent: Color,
         onFaceAccent: Color,
         diameter: Dp,
+        touch: Dp,
         behind: GlassBehind?,
         listener: NowPlayingFaceListener
 ) {
@@ -701,9 +712,12 @@ private fun MiniButtonCircle(
         surface.forceIconTint || button.iconTintable -> Color(styleTint)
         else -> null
     }
+    // The glass is drawn on the touch area, so its circle sits in that area's middle.
+    val centre = touch.value / 2f
     FaceTapTarget(
-            width = diameter,
-            height = diameter,
+            width = touch,
+            height = touch,
+            visualInset = (touch - diameter) / 2f,
             shape = CircleShape,
             background = when {
                 followsFace -> faceAccent
@@ -711,7 +725,7 @@ private fun MiniButtonCircle(
                 else -> Color(surface.fillArgb)
             },
             skin = if (glass == null || styleTint == null) Modifier else Modifier.glass(behind, glass,
-                    GlassShape.circle(radius, radius, radius), { GlassTint(surface.fillArgb, styleTint) }),
+                    GlassShape.circle(centre, centre, radius), { GlassTint(surface.fillArgb, styleTint) }),
             borderColor = if (followsFace) Color.Transparent else Color(surface.strokeArgb),
             borderWidth = if (followsFace) 0.dp else surface.strokeWidthDp.dp,
             label = button.description.orEmpty(),
@@ -808,5 +822,3 @@ private fun ChatAmbient(state: NowPlayingFaceState) {
         }
     }
 }
-
-private const val CHAT_ANIM_MS = 260

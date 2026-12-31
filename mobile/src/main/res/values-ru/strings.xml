@@ -1652,7 +1652,6 @@
     <string name="wear_paused_hold_30">30 минут</string>
     <string name="wear_paused_hold_60">1 час</string>
     <string name="wear_paused_hold_always">До конца воспроизведения</string>
-    <string name="setting_wear_idle_button_action">Кнопка при отсутствии воспроизведения</string>
     <string name="setting_wear_idle_auto_open">Открывать при отсутствии воспроизведения</string>
     <string name="setting_wear_idle_auto_open_description">Сразу переходит на этот экран, когда вы открываете приложение часов без воспроизведения музыки.</string>
     <string name="wear_idle_action_resume">Возобновить последнее приложение</string>
@@ -1769,14 +1768,6 @@
         <item>@string/wear_paused_hold_30</item>
         <item>@string/wear_paused_hold_60</item>
         <item>@string/wear_paused_hold_always</item>
-    </string-array>
-    <string-array name="wear_idle_button_action_entries">
-        <item>@string/wear_idle_action_resume</item>
-        <item>@string/wear_idle_action_shortcuts</item>
-        <item>@string/wear_idle_action_menu</item>
-        <item>@string/wear_idle_action_search</item>
-        <item>@string/wear_idle_action_queue</item>
-        <item>@string/wear_idle_action_none</item>
     </string-array>
     <string-array name="wear_idle_auto_open_entries">
         <item>@string/wear_idle_auto_open_none</item>

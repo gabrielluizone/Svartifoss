@@ -190,7 +190,11 @@ object MiscPreferences {
             SimplePreferenceDefinition("lyrics_enabled", true)
 
     /**
-     * What the idle screen's main button does - see [IdleScreenAction].
+     * What the idle screen's main button did - see [IdleScreenAction].
+     *
+     * Nothing reads it any more: the watch's idle button was removed (the faces draw their own
+     * idle composition), so the phone no longer offers the setting. The definition stays so old
+     * backups and the bundled defaults that still carry the key keep importing as before.
      *
      * Defaults to [IdleScreenAction.NONE]: the idle screen then follows the applied face's own
      * design instead of planting a button over it. The button is opt-in because "resume the last

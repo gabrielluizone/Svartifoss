@@ -118,7 +118,4 @@ object WatchFaceCatalog {
     } catch (_: org.json.JSONException) {
         emptyList()
     }
-
-    fun optionsFor(activeFace: String, customThemesJson: String): List<WatchFaceOption> =
-            builtInOptions(activeFace) + customOptions(customThemesJson)
 }

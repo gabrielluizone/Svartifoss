@@ -2,17 +2,13 @@
     <string name="app_name_short" translatable="false">Svartifoss</string>
 
     <!-- Quick-control Tile -->
-    <string name="tile_label" translatable="false">Svartifoss</string>
     <string name="tile_description">Kasalukuyang tumutugtog at mga media control</string>
     <string name="complication_album_art_label">Cover ng kasalukuyang tumutugtog</string>
     <string name="complication_no_music">Walang tumutugtog</string>
     <string name="tile_nothing_playing">Walang tumutugtog</string>
     <string name="tile_open_app">Buksan ang Svartifoss</string>
-    <string name="tile_rewind_10">I-rewind nang 10 segundo</string>
-    <string name="tile_forward_10">Lumaktaw nang 10 segundo</string>
 
     <!-- Streaming-shortcuts Tile -->
-    <string name="shortcuts_tile_label" translatable="false">Svartifoss</string>
     <string name="shortcuts_tile_description">Mga streaming shortcut mo, isang tap lang</string>
     <string name="shortcuts_tile_title">Mga shortcut</string>
     <string name="shortcuts_tile_empty">Wala pang shortcut</string>
@@ -25,16 +21,6 @@
          the moment the idle screen grew its own resume button. Reusing the key would have left
          every non-English watch telling users to go and pick up their phone. -->
     <string name="idle_hint">Magpatugtog ng kahit ano sa phone mo</string>
-    <string name="idle_hint_resume">I-tap para ipagpatuloy ang huling app</string>
-    <string name="idle_hint_shortcuts">I-tap para sa mga shortcut mo</string>
-    <string name="idle_hint_menu">I-tap para buksan ang menu</string>
-    <string name="idle_hint_search">I-tap para maghanap</string>
-    <string name="idle_hint_queue">I-tap para sa mga pinatugtog kamakailan</string>
-    <string name="idle_resume">Ipagpatuloy ang playback</string>
-    <string name="idle_action_shortcuts">Buksan ang mga shortcut</string>
-    <string name="idle_action_menu">Buksan ang menu</string>
-    <string name="idle_action_search">Maghanap</string>
-    <string name="idle_action_queue">Buksan ang mga pinatugtog kamakailan</string>
 
     <string name="no_phone">Walang nakakonektang phone</string>
     <string name="phone_unavailable">I-unlock ang iyong phone para makontrol ang pag-playback</string>
@@ -218,7 +204,6 @@
     <string name="quick_tool_faces">Mga mukha ng relo</string>
     <string name="quick_tool_search">Maghanap</string>
     <string name="quick_tool_menu">Menu</string>
-    <string name="quick_volume_percent">%1$d%%</string>
     <string name="quick_volume_description">Lakas ng tunog %1$d%%</string>
     <string name="quick_seek_back_description">Bumalik %1$d segundo</string>
     <string name="quick_seek_forward_description">Pasulong %1$d segundo</string>

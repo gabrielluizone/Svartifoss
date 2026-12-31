@@ -2,17 +2,13 @@
     <string name="app_name_short" translatable="false">Svartifoss</string>
 
     <!-- Quick-control Tile -->
-    <string name="tile_label" translatable="false">Svartifoss</string>
     <string name="tile_description">Đang phát và các nút điều khiển</string>
     <string name="complication_album_art_label">Ảnh bìa bài đang phát</string>
     <string name="complication_no_music">Không có gì đang phát</string>
     <string name="tile_nothing_playing">Không có gì đang phát</string>
     <string name="tile_open_app">Mở Svartifoss</string>
-    <string name="tile_rewind_10">Tua lại 10 giây</string>
-    <string name="tile_forward_10">Tua tới 10 giây</string>
 
     <!-- Streaming-shortcuts Tile -->
-    <string name="shortcuts_tile_label" translatable="false">Svartifoss</string>
     <string name="shortcuts_tile_description">Lối tắt phát nhạc trực tuyến của bạn, chỉ cách một chạm</string>
     <string name="shortcuts_tile_title">Lối tắt</string>
     <string name="shortcuts_tile_empty">Chưa có lối tắt nào</string>
@@ -25,16 +21,6 @@
          the moment the idle screen grew its own resume button. Reusing the key would have left
          every non-English watch telling users to go and pick up their phone. -->
     <string name="idle_hint">Hãy phát nhạc gì đó trên điện thoại của bạn</string>
-    <string name="idle_hint_resume">Nhấn để tiếp tục ứng dụng gần nhất</string>
-    <string name="idle_hint_shortcuts">Nhấn để xem lối tắt của bạn</string>
-    <string name="idle_hint_menu">Nhấn để mở menu</string>
-    <string name="idle_hint_search">Nhấn để tìm kiếm</string>
-    <string name="idle_hint_queue">Nhấn để xem danh sách vừa phát</string>
-    <string name="idle_resume">Tiếp tục phát</string>
-    <string name="idle_action_shortcuts">Mở lối tắt</string>
-    <string name="idle_action_menu">Mở menu</string>
-    <string name="idle_action_search">Tìm kiếm</string>
-    <string name="idle_action_queue">Mở danh sách vừa phát</string>
 
     <string name="no_phone">Chưa kết nối điện thoại</string>
     <string name="phone_unavailable">Mở khóa điện thoại để điều khiển phát nhạc</string>
@@ -218,7 +204,6 @@
     <string name="quick_tool_faces">Mặt đồng hồ</string>
     <string name="quick_tool_search">Tìm kiếm</string>
     <string name="quick_tool_menu">Thực đơn</string>
-    <string name="quick_volume_percent">%1$d%%</string>
     <string name="quick_volume_description">Âm lượng %1$d%%</string>
     <string name="quick_seek_back_description">Quay lại %1$d giây</string>
     <string name="quick_seek_forward_description">Chuyển tiếp %1$d giây</string>

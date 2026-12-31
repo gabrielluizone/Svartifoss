@@ -212,8 +212,7 @@ private data class CuratedPalette(
         val secondary: Color,
         val tertiary: Color,
         val deep: Color,
-        val surface: Color,
-        val onLight: Color = Color(0xFF202124.toInt())
+        val surface: Color
 ) {
     companion object {
         fun from(primary: Int, secondary: Int, tertiary: Int): CuratedPalette {

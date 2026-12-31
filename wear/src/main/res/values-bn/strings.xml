@@ -2,17 +2,13 @@
     <string name="app_name_short" translatable="false">Svartifoss</string>
 
     <!-- Quick-control Tile -->
-    <string name="tile_label" translatable="false">Svartifoss</string>
     <string name="tile_description">এখন চলছে ও মিডিয়া নিয়ন্ত্রণ</string>
     <string name="complication_album_art_label">এখন চলার কভার</string>
     <string name="complication_no_music">কিছু চলছে না</string>
     <string name="tile_nothing_playing">কিছু চলছে না</string>
     <string name="tile_open_app">Svartifoss খুলুন</string>
-    <string name="tile_rewind_10">১০ সেকেন্ড পেছনে</string>
-    <string name="tile_forward_10">১০ সেকেন্ড এগিয়ে</string>
 
     <!-- Streaming-shortcuts Tile -->
-    <string name="shortcuts_tile_label" translatable="false">Svartifoss</string>
     <string name="shortcuts_tile_description">আপনার স্ট্রিমিং শর্টকাট, এক ট্যাপ দূরে</string>
     <string name="shortcuts_tile_title">শর্টকাট</string>
     <string name="shortcuts_tile_empty">এখনও কোনো শর্টকাট নেই</string>
@@ -25,16 +21,6 @@
          the moment the idle screen grew its own resume button. Reusing the key would have left
          every non-English watch telling users to go and pick up their phone. -->
     <string name="idle_hint">ফোনে কিছু চালান</string>
-    <string name="idle_hint_resume">শেষ অ্যাপ চালু করতে ট্যাপ করুন</string>
-    <string name="idle_hint_shortcuts">শর্টকাট খুলতে ট্যাপ করুন</string>
-    <string name="idle_hint_menu">মেনু খুলতে ট্যাপ করুন</string>
-    <string name="idle_hint_search">সার্চ করতে ট্যাপ করুন</string>
-    <string name="idle_hint_queue">সম্প্রতি চালানো দেখতে ট্যাপ করুন</string>
-    <string name="idle_resume">প্লেব্যাক চালিয়ে যান</string>
-    <string name="idle_action_shortcuts">শর্টকাট খুলুন</string>
-    <string name="idle_action_menu">মেনু খুলুন</string>
-    <string name="idle_action_search">অনুসন্ধান</string>
-    <string name="idle_action_queue">সম্প্রতি চালানো খুলুন</string>
 
     <string name="no_phone">ফোন সংযুক্ত নেই</string>
     <string name="phone_unavailable">প্লেব্যাক নিয়ন্ত্রণ করতে ফোন আনলক করুন</string>
@@ -218,7 +204,6 @@
     <string name="quick_tool_faces">ঘড়ির ডায়াল</string>
     <string name="quick_tool_search">অনুসন্ধান করুন</string>
     <string name="quick_tool_menu">মেনু</string>
-    <string name="quick_volume_percent">%1$d%%</string>
     <string name="quick_volume_description">ভলিউম %1$d%%</string>
     <string name="quick_seek_back_description">পিছনে %1$d সেকেন্ড</string>
     <string name="quick_seek_forward_description">সামনে %1$d সেকেন্ড</string>

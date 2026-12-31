@@ -1292,7 +1292,6 @@
     <string name="wear_paused_hold_60">1 klukkustund</string>
     <string name="wear_paused_hold_always">Þar til spilun lýkur</string>
 
-    <string name="setting_wear_idle_button_action">Hnappur þegar ekkert er í spilun</string>
     <string name="setting_wear_idle_auto_open">Opna þegar ekkert er í spilun</string>
     <string name="setting_wear_idle_auto_open_description">Fer beint á þennan skjá þegar þú opnar úraforritið án þess að tónlist sé í spilun.</string>
     <string name="wear_idle_action_resume">Halda áfram með síðasta app</string>
@@ -1310,14 +1309,6 @@
         <item>@string/wear_paused_hold_30</item>
         <item>@string/wear_paused_hold_60</item>
         <item>@string/wear_paused_hold_always</item>
-    </string-array>
-    <string-array name="wear_idle_button_action_entries">
-        <item>@string/wear_idle_action_resume</item>
-        <item>@string/wear_idle_action_shortcuts</item>
-        <item>@string/wear_idle_action_menu</item>
-        <item>@string/wear_idle_action_search</item>
-        <item>@string/wear_idle_action_queue</item>
-        <item>@string/wear_idle_action_none</item>
     </string-array>
     <string-array name="wear_idle_auto_open_entries">
         <item>@string/wear_idle_auto_open_none</item>

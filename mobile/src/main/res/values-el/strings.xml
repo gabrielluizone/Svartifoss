@@ -1644,7 +1644,6 @@
     <string name="wear_paused_hold_30">30 λεπτά</string>
     <string name="wear_paused_hold_60">1 ώρα</string>
     <string name="wear_paused_hold_always">Μέχρι να τελειώσει η αναπαραγωγή</string>
-    <string name="setting_wear_idle_button_action">Κουμπί όταν δεν παίζει τίποτα</string>
     <string name="setting_wear_idle_auto_open">Άνοιγμα όταν δεν παίζει τίποτα</string>
     <string name="setting_wear_idle_auto_open_description">Μεταβαίνει απευθείας σε αυτή την οθόνη όταν ανοίγετε την εφαρμογή ρολογιού χωρίς μουσική να παίζει.</string>
     <string name="wear_idle_action_resume">Συνέχιση τελευταίας εφαρμογής</string>
@@ -1761,14 +1760,6 @@
         <item>@string/wear_paused_hold_30</item>
         <item>@string/wear_paused_hold_60</item>
         <item>@string/wear_paused_hold_always</item>
-    </string-array>
-    <string-array name="wear_idle_button_action_entries">
-        <item>@string/wear_idle_action_resume</item>
-        <item>@string/wear_idle_action_shortcuts</item>
-        <item>@string/wear_idle_action_menu</item>
-        <item>@string/wear_idle_action_search</item>
-        <item>@string/wear_idle_action_queue</item>
-        <item>@string/wear_idle_action_none</item>
     </string-array>
     <string-array name="wear_idle_auto_open_entries">
         <item>@string/wear_idle_auto_open_none</item>

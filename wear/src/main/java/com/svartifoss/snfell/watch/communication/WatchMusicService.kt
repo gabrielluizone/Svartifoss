@@ -1,13 +1,11 @@
 package com.svartifoss.snfell.watch.communication
 
-import android.annotation.TargetApi
 import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
 import android.content.pm.ServiceInfo
-import android.os.Build
 import android.os.IBinder
 import android.os.SystemClock
 import androidx.core.app.NotificationCompat
@@ -367,7 +365,7 @@ class WatchMusicService : LifecycleService() {
         ongoingActivityBuilder.build().apply(this)
 
         // ServiceCompat passes the FGS type on API 29+ (required on API 34+) and is a no-op
-        // arg on older versions, so this stays correct across the minSdk 25..34 range.
+        // arg on older versions, so this stays correct from minSdk 26 up.
         //
         // This can run while the app is fully backgrounded (e.g. the combine flow flips to active
         // because the phone resumed playback while the UI is closed). On API 31+ starting a
@@ -423,12 +421,7 @@ class WatchMusicService : LifecycleService() {
         return Binder(this)
     }
 
-    @TargetApi(Build.VERSION_CODES.O)
     private fun createNotificationChannel() {
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) {
-            return
-        }
-
         val notificationManager = getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
 
 

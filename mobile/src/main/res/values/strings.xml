@@ -1775,7 +1775,6 @@
     <string name="wear_paused_hold_60">1 hour</string>
     <string name="wear_paused_hold_always">Until the player closes the session</string>
 
-    <string name="setting_wear_idle_button_action">Nothing playing button</string>
     <string name="setting_wear_idle_auto_open">Open when nothing is playing</string>
     <string name="setting_wear_idle_auto_open_description">Jumps straight to this screen when you open the watch app with no music playing.</string>
     <string name="wear_idle_action_resume">Resume last app</string>
@@ -1793,14 +1792,6 @@
         <item>@string/wear_paused_hold_30</item>
         <item>@string/wear_paused_hold_60</item>
         <item>@string/wear_paused_hold_always</item>
-    </string-array>
-    <string-array name="wear_idle_button_action_entries">
-        <item>@string/wear_idle_action_resume</item>
-        <item>@string/wear_idle_action_shortcuts</item>
-        <item>@string/wear_idle_action_menu</item>
-        <item>@string/wear_idle_action_search</item>
-        <item>@string/wear_idle_action_queue</item>
-        <item>@string/wear_idle_action_none</item>
     </string-array>
     <string-array name="wear_idle_auto_open_entries">
         <item>@string/wear_idle_auto_open_none</item>

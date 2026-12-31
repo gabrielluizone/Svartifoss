@@ -1494,7 +1494,6 @@
     <string name="wear_paused_hold_30">30 నిమిషాలు</string>
     <string name="wear_paused_hold_60">1 గంట</string>
     <string name="wear_paused_hold_always">Playback ముగిసే వరకు</string>
-    <string name="setting_wear_idle_button_action">ఏదీ ప్లే కానప్పుడు బటన్</string>
     <string name="setting_wear_idle_auto_open">ఏదీ ప్లే కానప్పుడు తెరువు</string>
     <string name="setting_wear_idle_auto_open_description">సంగీతం ప్లే కానప్పుడు watch app తెరిస్తే నేరుగా ఈ స్క్రీన్‌కు వెళ్తుంది.</string>
     <string name="wear_idle_action_resume">చివరి యాప్‌ను resume చేయి</string>
@@ -1511,14 +1510,6 @@
         <item>@string/wear_paused_hold_30</item>
         <item>@string/wear_paused_hold_60</item>
         <item>@string/wear_paused_hold_always</item>
-    </string-array>
-    <string-array name="wear_idle_button_action_entries">
-        <item>@string/wear_idle_action_resume</item>
-        <item>@string/wear_idle_action_shortcuts</item>
-        <item>@string/wear_idle_action_menu</item>
-        <item>@string/wear_idle_action_search</item>
-        <item>@string/wear_idle_action_queue</item>
-        <item>@string/wear_idle_action_none</item>
     </string-array>
     <string-array name="wear_idle_auto_open_entries">
         <item>@string/wear_idle_auto_open_none</item>

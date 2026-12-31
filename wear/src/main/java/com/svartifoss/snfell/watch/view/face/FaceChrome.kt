@@ -1328,33 +1328,6 @@ internal fun FaceTapTarget(
     }
 }
 
-/** Translucent glass pill, same look as the expressive face's bottom trio. */
-@Composable
-internal fun FaceGlassPill(
-        width: Dp,
-        height: Dp,
-        label: String,
-        onClick: () -> Unit,
-        modifier: Modifier = Modifier,
-        background: Color = Color.White.copy(alpha = 0.16f),
-        visualInset: Dp = 0.dp,
-        borderColor: Color = Color.Transparent,
-        borderWidth: Dp = 0.dp,
-        content: @Composable () -> Unit
-) = FaceTapTarget(
-        width = width,
-        height = height,
-        shape = RoundedCornerShape(50),
-        background = background,
-        label = label,
-        onClick = onClick,
-        modifier = modifier,
-        visualInset = visualInset,
-        borderColor = borderColor,
-        borderWidth = borderWidth,
-        content = content
-)
-
 /** How far the awake Up Next pill rests above the bottom of the screen. The always-on one has a
  *  size and a place of its own, in [AmbientGeometry]. */
 internal const val UP_NEXT_PILL_BOTTOM = .09f
@@ -1613,18 +1586,6 @@ internal fun CoverShape.toComposeShape(size: Dp): Shape = when {
             topRight = size * topRight,
             bottomRight = size * bottomRight,
             bottomLeft = size * bottomLeft)
-}
-
-/** The "⋮" overflow glyph, drawn directly so no icon resource is needed. */
-@Composable
-internal fun FaceOverflowDots(color: Color = Color.White, scale: Float = 1f) {
-    Canvas(Modifier.size(18.dp * scale)) {
-        val r = (1.8f * scale).dp.toPx()
-        val gap = (5.5f * scale).dp.toPx()
-        for (i in -1..1) {
-            drawCircle(color, radius = r, center = Offset(center.x, center.y + i * gap))
-        }
-    }
 }
 
 /**

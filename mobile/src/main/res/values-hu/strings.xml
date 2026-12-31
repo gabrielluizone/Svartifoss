@@ -1350,7 +1350,6 @@ Ha ezt tapasztalja, bekapcsolhatja ezt az opciót, hogy ambient módban teljesen
     <string name="wear_paused_hold_60">1 óra</string>
     <string name="wear_paused_hold_always">A lejátszás végéig</string>
 
-    <string name="setting_wear_idle_button_action">Gomb, amikor semmi sem szól</string>
     <string name="setting_wear_idle_auto_open">Megnyitás, amikor semmi sem szól</string>
     <string name="setting_wear_idle_auto_open_description">Közvetlenül erre a képernyőre ugrik, amikor zenelejátszás nélkül nyitja meg az óraalkalmazást.</string>
     <string name="wear_idle_action_resume">Utolsó alkalmazás folytatása</string>
@@ -1368,14 +1367,6 @@ Ha ezt tapasztalja, bekapcsolhatja ezt az opciót, hogy ambient módban teljesen
         <item>@string/wear_paused_hold_30</item>
         <item>@string/wear_paused_hold_60</item>
         <item>@string/wear_paused_hold_always</item>
-    </string-array>
-    <string-array name="wear_idle_button_action_entries">
-        <item>@string/wear_idle_action_resume</item>
-        <item>@string/wear_idle_action_shortcuts</item>
-        <item>@string/wear_idle_action_menu</item>
-        <item>@string/wear_idle_action_search</item>
-        <item>@string/wear_idle_action_queue</item>
-        <item>@string/wear_idle_action_none</item>
     </string-array>
     <string-array name="wear_idle_auto_open_entries">
         <item>@string/wear_idle_auto_open_none</item>

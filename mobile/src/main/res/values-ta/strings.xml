@@ -1494,7 +1494,6 @@
     <string name="wear_paused_hold_30">30 நிமிடங்கள்</string>
     <string name="wear_paused_hold_60">1 மணி நேரம்</string>
     <string name="wear_paused_hold_always">Playback முடியும் வரை</string>
-    <string name="setting_wear_idle_button_action">எதுவும் இயங்காதபோது பொத்தான்</string>
     <string name="setting_wear_idle_auto_open">எதுவும் இயங்காதபோது திற</string>
     <string name="setting_wear_idle_auto_open_description">இசை இயங்காதபோது watch app-ஐத் திறந்தால் நேராக இந்தத் திரைக்கு செல்கிறது.</string>
     <string name="wear_idle_action_resume">கடைசி app-ஐ மீண்டும் தொடங்கு</string>
@@ -1511,14 +1510,6 @@
         <item>@string/wear_paused_hold_30</item>
         <item>@string/wear_paused_hold_60</item>
         <item>@string/wear_paused_hold_always</item>
-    </string-array>
-    <string-array name="wear_idle_button_action_entries">
-        <item>@string/wear_idle_action_resume</item>
-        <item>@string/wear_idle_action_shortcuts</item>
-        <item>@string/wear_idle_action_menu</item>
-        <item>@string/wear_idle_action_search</item>
-        <item>@string/wear_idle_action_queue</item>
-        <item>@string/wear_idle_action_none</item>
     </string-array>
     <string-array name="wear_idle_auto_open_entries">
         <item>@string/wear_idle_auto_open_none</item>

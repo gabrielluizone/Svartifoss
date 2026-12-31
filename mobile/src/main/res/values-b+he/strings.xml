@@ -1330,7 +1330,6 @@
     <string name="wear_paused_hold_60">שעה אחת</string>
     <string name="wear_paused_hold_always">עד שההשמעה מסתיימת</string>
 
-    <string name="setting_wear_idle_button_action">כפתור כששום דבר לא מתנגן</string>
     <string name="setting_wear_idle_auto_open">פתח כששום דבר לא מתנגן</string>
     <string name="setting_wear_idle_auto_open_description">עובר ישר למסך הזה כשפותחים את אפליקציית השעון בלי מוזיקה שמתנגנת.</string>
     <string name="wear_idle_action_resume">המשך את האפליקציה האחרונה</string>
@@ -1348,14 +1347,6 @@
         <item>@string/wear_paused_hold_30</item>
         <item>@string/wear_paused_hold_60</item>
         <item>@string/wear_paused_hold_always</item>
-    </string-array>
-    <string-array name="wear_idle_button_action_entries">
-        <item>@string/wear_idle_action_resume</item>
-        <item>@string/wear_idle_action_shortcuts</item>
-        <item>@string/wear_idle_action_menu</item>
-        <item>@string/wear_idle_action_search</item>
-        <item>@string/wear_idle_action_queue</item>
-        <item>@string/wear_idle_action_none</item>
     </string-array>
     <string-array name="wear_idle_auto_open_entries">
         <item>@string/wear_idle_auto_open_none</item>

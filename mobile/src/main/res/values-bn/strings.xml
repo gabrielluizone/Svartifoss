@@ -1329,7 +1329,6 @@
     <string name="wear_paused_hold_60">১ ঘণ্টা</string>
     <string name="wear_paused_hold_always">প্লেব্যাক শেষ হওয়া পর্যন্ত</string>
 
-    <string name="setting_wear_idle_button_action">কিছু না চললে বোতাম</string>
     <string name="setting_wear_idle_auto_open">কিছু না চললে খুলুন</string>
     <string name="setting_wear_idle_auto_open_description">কোনো গান না চললে ঘড়ির অ্যাপ খুলে সরাসরি এই স্ক্রিনে যায়।</string>
     <string name="wear_idle_action_resume">শেষ অ্যাপ আবার চালান</string>
@@ -1347,14 +1346,6 @@
         <item>@string/wear_paused_hold_30</item>
         <item>@string/wear_paused_hold_60</item>
         <item>@string/wear_paused_hold_always</item>
-    </string-array>
-    <string-array name="wear_idle_button_action_entries">
-        <item>@string/wear_idle_action_resume</item>
-        <item>@string/wear_idle_action_shortcuts</item>
-        <item>@string/wear_idle_action_menu</item>
-        <item>@string/wear_idle_action_search</item>
-        <item>@string/wear_idle_action_queue</item>
-        <item>@string/wear_idle_action_none</item>
     </string-array>
     <string-array name="wear_idle_auto_open_entries">
         <item>@string/wear_idle_auto_open_none</item>

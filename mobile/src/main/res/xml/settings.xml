@@ -616,16 +616,6 @@
 
         <ListPreference
             android:defaultValue="none"
-            android:key="wear_idle_button_action"
-            android:icon="@drawable/action_play"
-            android:title="@string/setting_wear_idle_button_action"
-            android:summary="%s"
-            android:entries="@array/wear_idle_button_action_entries"
-            android:entryValues="@array/wear_idle_button_action_values"
-            android:layout="@layout/pref_item" />
-
-        <ListPreference
-            android:defaultValue="none"
             android:key="wear_idle_auto_open"
             android:icon="@drawable/ic_playlist_play"
             android:title="@string/setting_wear_idle_auto_open"

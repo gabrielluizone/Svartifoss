@@ -2,17 +2,13 @@
     <string name="app_name_short" translatable="false">Svartifoss</string>
 
     <!-- Quick-control Tile -->
-    <string name="tile_label" translatable="false">Svartifoss</string>
     <string name="tile_description">अभी चल रहा मीडिया और मीडिया कंट्रोल</string>
     <string name="complication_album_art_label">अभी चल रहे मीडिया का कवर</string>
     <string name="complication_no_music">कुछ भी नहीं चल रहा</string>
     <string name="tile_nothing_playing">कुछ भी नहीं चल रहा</string>
     <string name="tile_open_app">Svartifoss खोलें</string>
-    <string name="tile_rewind_10">10 सेकंड पीछे जाएँ</string>
-    <string name="tile_forward_10">10 सेकंड आगे जाएँ</string>
 
     <!-- Streaming-shortcuts Tile -->
-    <string name="shortcuts_tile_label" translatable="false">Svartifoss</string>
     <string name="shortcuts_tile_description">आपके स्ट्रीमिंग शॉर्टकट, बस एक टैप दूर</string>
     <string name="shortcuts_tile_title">शॉर्टकट</string>
     <string name="shortcuts_tile_empty">अभी कोई शॉर्टकट नहीं</string>
@@ -25,16 +21,6 @@
          the moment the idle screen grew its own resume button. Reusing the key would have left
          every non-English watch telling users to go and pick up their phone. -->
     <string name="idle_hint">अपने फ़ोन पर कुछ चलाएँ</string>
-    <string name="idle_hint_resume">पिछला ऐप फिर से शुरू करने के लिए टैप करें</string>
-    <string name="idle_hint_shortcuts">अपने शॉर्टकट के लिए टैप करें</string>
-    <string name="idle_hint_menu">मेन्यू खोलने के लिए टैप करें</string>
-    <string name="idle_hint_search">खोजने के लिए टैप करें</string>
-    <string name="idle_hint_queue">हाल में चलाए गए आइटम के लिए टैप करें</string>
-    <string name="idle_resume">प्लेबैक फिर शुरू करें</string>
-    <string name="idle_action_shortcuts">शॉर्टकट खोलें</string>
-    <string name="idle_action_menu">मेन्यू खोलें</string>
-    <string name="idle_action_search">खोजें</string>
-    <string name="idle_action_queue">हाल में चलाए गए आइटम खोलें</string>
 
     <string name="no_phone">कोई फ़ोन कनेक्ट नहीं है</string>
     <string name="phone_unavailable">प्लेबैक नियंत्रित करने के लिए फ़ोन अनलॉक करें</string>
@@ -218,7 +204,6 @@
     <string name="quick_tool_faces">वॉच फ़ेस</string>
     <string name="quick_tool_search">खोजें</string>
     <string name="quick_tool_menu">मेनू</string>
-    <string name="quick_volume_percent">%1$d%%</string>
     <string name="quick_volume_description">वॉल्यूम %1$d%%</string>
     <string name="quick_seek_back_description">पीछे %1$d सेकंड</string>
     <string name="quick_seek_forward_description">आगे बढ़ें %1$d सेकंड</string>

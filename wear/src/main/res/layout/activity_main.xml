@@ -211,15 +211,10 @@
             android:focusable="true"
             tools:ignore="KeyboardInaccessibleWidget" />
 
-        <!-- Idle ("nothing playing") state. Deliberately ordered after center_tap_zone, unlike
-             every other classic-face view: the resume button below is a real touch target, and
-             behind the gesture layers it could never receive a tap. The rest of the group stays
-             non-clickable, so quadrant/swipe gestures from the stopped config keep working
-             everywhere around the button.
-
-             The resume button that briefly lived here is gone: a control that does nothing when
-             nothing has ever played read as broken, and the faces now draw their own idle
-             composition anyway (see applyIdleFaceVisibility). -->
+        <!-- Idle ("nothing playing") state. The group is non-clickable, so quadrant and swipe
+             gestures from the stopped config keep working over it. The resume button that once
+             lived here is gone: a control that does nothing when nothing has ever played read as
+             broken, and the faces now draw their own idle composition anyway. -->
         <LinearLayout
             android:id="@+id/idle_state_group"
             android:layout_width="wrap_content"

@@ -1349,7 +1349,6 @@ Bunu yaşıyorsanız ortam modunda çift tıklamaları tamamen devre dışı bı
     <string name="wear_paused_hold_60">1 saat</string>
     <string name="wear_paused_hold_always">Oynatma bitene kadar</string>
 
-    <string name="setting_wear_idle_button_action">Hiçbir şey çalmıyor düğmesi</string>
     <string name="setting_wear_idle_auto_open">Hiçbir şey çalmıyorken aç</string>
     <string name="setting_wear_idle_auto_open_description">Müzik çalmıyorken saat uygulamasını açtığınızda doğrudan bu ekrana gider.</string>
     <string name="wear_idle_action_resume">Son uygulamaya devam et</string>
@@ -1367,14 +1366,6 @@ Bunu yaşıyorsanız ortam modunda çift tıklamaları tamamen devre dışı bı
         <item>@string/wear_paused_hold_30</item>
         <item>@string/wear_paused_hold_60</item>
         <item>@string/wear_paused_hold_always</item>
-    </string-array>
-    <string-array name="wear_idle_button_action_entries">
-        <item>@string/wear_idle_action_resume</item>
-        <item>@string/wear_idle_action_shortcuts</item>
-        <item>@string/wear_idle_action_menu</item>
-        <item>@string/wear_idle_action_search</item>
-        <item>@string/wear_idle_action_queue</item>
-        <item>@string/wear_idle_action_none</item>
     </string-array>
     <string-array name="wear_idle_auto_open_entries">
         <item>@string/wear_idle_auto_open_none</item>

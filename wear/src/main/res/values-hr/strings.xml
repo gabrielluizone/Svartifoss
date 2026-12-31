@@ -2,17 +2,13 @@
     <string name="app_name_short" translatable="false">Svartifoss</string>
 
     <!-- Quick-control Tile -->
-    <string name="tile_label" translatable="false">Svartifoss</string>
     <string name="tile_description">Trenutačna reprodukcija i medijske kontrole</string>
     <string name="complication_album_art_label">Naslovnica trenutačne reprodukcije</string>
     <string name="complication_no_music">Ništa se ne reproducira</string>
     <string name="tile_nothing_playing">Ništa se ne reproducira</string>
     <string name="tile_open_app">Otvori Svartifoss</string>
-    <string name="tile_rewind_10">Premotaj 10 sekundi unatrag</string>
-    <string name="tile_forward_10">Preskoči 10 sekundi</string>
 
     <!-- Streaming-shortcuts Tile -->
-    <string name="shortcuts_tile_label" translatable="false">Svartifoss</string>
     <string name="shortcuts_tile_description">Vaši prečaci za streaming, jedan dodir daleko</string>
     <string name="shortcuts_tile_title">Prečaci</string>
     <string name="shortcuts_tile_empty">Još nema prečaca</string>
@@ -25,16 +21,6 @@
          the moment the idle screen grew its own resume button. Reusing the key would have left
          every non-English watch telling users to go and pick up their phone. -->
     <string name="idle_hint">Pokrenite nešto na telefonu</string>
-    <string name="idle_hint_resume">Dodirnite za nastavak u posljednjoj aplikaciji</string>
-    <string name="idle_hint_shortcuts">Dodirnite za prečace</string>
-    <string name="idle_hint_menu">Dodirnite za otvaranje izbornika</string>
-    <string name="idle_hint_search">Dodirnite za pretraživanje</string>
-    <string name="idle_hint_queue">Dodirnite za nedavno reproducirano</string>
-    <string name="idle_resume">Nastavi reprodukciju</string>
-    <string name="idle_action_shortcuts">Otvori prečace</string>
-    <string name="idle_action_menu">Otvori izbornik</string>
-    <string name="idle_action_search">Pretraži</string>
-    <string name="idle_action_queue">Otvori nedavno reproducirano</string>
 
     <string name="no_phone">Telefon nije povezan</string>
     <string name="phone_unavailable">Otključajte telefon za upravljanje reprodukcijom</string>
@@ -218,7 +204,6 @@
     <string name="quick_tool_faces">Brojčanici</string>
     <string name="quick_tool_search">Traži</string>
     <string name="quick_tool_menu">Izbornik</string>
-    <string name="quick_volume_percent">%1$d%%</string>
     <string name="quick_volume_description">Glasnoća %1$d%%</string>
     <string name="quick_seek_back_description">Natrag %1$d sekundi</string>
     <string name="quick_seek_forward_description">naprijed %1$d sekundi</string>

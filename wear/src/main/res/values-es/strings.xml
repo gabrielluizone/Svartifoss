@@ -2,17 +2,13 @@
     <string name="app_name_short" translatable="false">Svartifoss</string>
 
     <!-- Quick-control Tile -->
-    <string name="tile_label" translatable="false">Svartifoss</string>
     <string name="tile_description">Reproducción y controles multimedia</string>
     <string name="complication_album_art_label">Carátula en reproducción</string>
     <string name="complication_no_music">No se reproduce nada</string>
     <string name="tile_nothing_playing">No se reproduce nada</string>
     <string name="tile_open_app">Abrir Svartifoss</string>
-    <string name="tile_rewind_10">Retroceder 10 segundos</string>
-    <string name="tile_forward_10">Avanzar 10 segundos</string>
 
     <!-- Streaming-shortcuts Tile -->
-    <string name="shortcuts_tile_label" translatable="false">Svartifoss</string>
     <string name="shortcuts_tile_description">Tus accesos directos de streaming, a un toque</string>
     <string name="shortcuts_tile_title">Accesos directos</string>
     <string name="shortcuts_tile_empty">Aún no hay accesos directos</string>
@@ -20,16 +16,6 @@
 
     <string name="idle_nothing_playing">No se reproduce nada</string>
     <string name="idle_hint">Reproduce algo en tu teléfono</string>
-    <string name="idle_hint_resume">Toca para reanudar la última app</string>
-    <string name="idle_hint_shortcuts">Toca para tus accesos directos</string>
-    <string name="idle_hint_menu">Toca para abrir el menú</string>
-    <string name="idle_hint_search">Toca para buscar</string>
-    <string name="idle_hint_queue">Toca para lo reproducido recientemente</string>
-    <string name="idle_resume">Reanudar reproducción</string>
-    <string name="idle_action_shortcuts">Abrir accesos directos</string>
-    <string name="idle_action_menu">Abrir menú</string>
-    <string name="idle_action_search">Buscar</string>
-    <string name="idle_action_queue">Abrir lo reproducido recientemente</string>
 
     <string name="no_phone">No hay teléfono conectado</string>
     <string name="phone_unavailable">Desbloquea el teléfono para controlar la reproducción</string>
@@ -200,7 +186,6 @@
     <string name="quick_tool_faces">Esferas</string>
     <string name="quick_tool_search">Buscar</string>
     <string name="quick_tool_menu">Menú</string>
-    <string name="quick_volume_percent">%1$d%%</string>
     <string name="quick_volume_description">Volumen %1$d%%</string>
     <string name="quick_seek_back_description">Atrás %1$d segundos</string>
     <string name="quick_seek_forward_description">Adelante %1$d segundos</string>

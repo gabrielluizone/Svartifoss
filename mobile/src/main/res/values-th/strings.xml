@@ -1328,7 +1328,6 @@
     <string name="wear_paused_hold_60">1 ชั่วโมง</string>
     <string name="wear_paused_hold_always">จนกว่าการเล่นจะสิ้นสุด</string>
 
-    <string name="setting_wear_idle_button_action">ปุ่มเมื่อไม่มีอะไรเล่น</string>
     <string name="setting_wear_idle_auto_open">เปิดเมื่อไม่มีอะไรเล่น</string>
     <string name="setting_wear_idle_auto_open_description">ไปยังหน้าจอนี้โดยตรงเมื่อเปิดแอปนาฬิกาขณะที่ไม่มีเพลงเล่น</string>
     <string name="wear_idle_action_resume">เล่นต่อจากแอปล่าสุด</string>
@@ -1346,14 +1345,6 @@
         <item>@string/wear_paused_hold_30</item>
         <item>@string/wear_paused_hold_60</item>
         <item>@string/wear_paused_hold_always</item>
-    </string-array>
-    <string-array name="wear_idle_button_action_entries">
-        <item>@string/wear_idle_action_resume</item>
-        <item>@string/wear_idle_action_shortcuts</item>
-        <item>@string/wear_idle_action_menu</item>
-        <item>@string/wear_idle_action_search</item>
-        <item>@string/wear_idle_action_queue</item>
-        <item>@string/wear_idle_action_none</item>
     </string-array>
     <string-array name="wear_idle_auto_open_entries">
         <item>@string/wear_idle_auto_open_none</item>

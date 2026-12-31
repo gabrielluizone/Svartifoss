@@ -1350,7 +1350,6 @@ Svartifoss कभी भी आपके नोटिफ़िकेशन क�
     <string name="wear_paused_hold_60">1 घंटा</string>
     <string name="wear_paused_hold_always">प्लेबैक खत्म होने तक</string>
 
-    <string name="setting_wear_idle_button_action">कुछ नहीं चल रहा बटन</string>
     <string name="setting_wear_idle_auto_open">कुछ नहीं चलने पर खोलें</string>
     <string name="setting_wear_idle_auto_open_description">जब कोई संगीत नहीं चल रहा हो और आप वॉच ऐप खोलें तो सीधे इस स्क्रीन पर जाए।</string>
     <string name="wear_idle_action_resume">पिछला ऐप फिर शुरू करें</string>
@@ -1368,14 +1367,6 @@ Svartifoss कभी भी आपके नोटिफ़िकेशन क�
         <item>@string/wear_paused_hold_30</item>
         <item>@string/wear_paused_hold_60</item>
         <item>@string/wear_paused_hold_always</item>
-    </string-array>
-    <string-array name="wear_idle_button_action_entries">
-        <item>@string/wear_idle_action_resume</item>
-        <item>@string/wear_idle_action_shortcuts</item>
-        <item>@string/wear_idle_action_menu</item>
-        <item>@string/wear_idle_action_search</item>
-        <item>@string/wear_idle_action_queue</item>
-        <item>@string/wear_idle_action_none</item>
     </string-array>
     <string-array name="wear_idle_auto_open_entries">
         <item>@string/wear_idle_auto_open_none</item>

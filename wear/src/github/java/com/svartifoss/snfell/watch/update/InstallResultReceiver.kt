@@ -7,7 +7,6 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageInstaller
-import android.os.Build
 import androidx.core.app.NotificationCompat
 import androidx.core.content.IntentCompat
 import com.svartifoss.snfell.R
@@ -110,13 +109,11 @@ class InstallResultReceiver : BroadcastReceiver() {
     private fun baseNotification(rawContext: Context): NotificationCompat.Builder {
         val context = WatchLanguage.localized(rawContext)
         val manager = notificationManager(context)
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            manager.createNotificationChannel(NotificationChannel(
-                    CHANNEL_ID,
-                    context.getString(R.string.update_notification_channel),
-                    NotificationManager.IMPORTANCE_HIGH
-            ))
-        }
+        manager.createNotificationChannel(NotificationChannel(
+                CHANNEL_ID,
+                context.getString(R.string.update_notification_channel),
+                NotificationManager.IMPORTANCE_HIGH
+        ))
         return NotificationCompat.Builder(context, CHANNEL_ID)
                 .setSmallIcon(R.drawable.ic_notification_bars)
     }

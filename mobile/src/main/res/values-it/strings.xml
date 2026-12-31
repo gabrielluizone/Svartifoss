@@ -1644,7 +1644,6 @@
     <string name="wear_paused_hold_30">30 minuti</string>
     <string name="wear_paused_hold_60">1 ora</string>
     <string name="wear_paused_hold_always">Finché la riproduzione non termina</string>
-    <string name="setting_wear_idle_button_action">Pulsante quando non c\'è riproduzione</string>
     <string name="setting_wear_idle_auto_open">Apri quando non c\'è riproduzione</string>
     <string name="setting_wear_idle_auto_open_description">Passa direttamente a questa schermata quando apri l\'app orologio senza musica in riproduzione.</string>
     <string name="wear_idle_action_resume">Riprendi ultima app</string>
@@ -1761,14 +1760,6 @@
         <item>@string/wear_paused_hold_30</item>
         <item>@string/wear_paused_hold_60</item>
         <item>@string/wear_paused_hold_always</item>
-    </string-array>
-    <string-array name="wear_idle_button_action_entries">
-        <item>@string/wear_idle_action_resume</item>
-        <item>@string/wear_idle_action_shortcuts</item>
-        <item>@string/wear_idle_action_menu</item>
-        <item>@string/wear_idle_action_search</item>
-        <item>@string/wear_idle_action_queue</item>
-        <item>@string/wear_idle_action_none</item>
     </string-array>
     <string-array name="wear_idle_auto_open_entries">
         <item>@string/wear_idle_auto_open_none</item>

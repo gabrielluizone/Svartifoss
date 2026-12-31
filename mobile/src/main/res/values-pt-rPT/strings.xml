@@ -1800,7 +1800,6 @@
     <string name="setting_wear_font_flex_width_description">Alongamento horizontal, de condensado a expandido (25–151). 100 é a largura normal do tipo de letra.</string>
     <string name="setting_wear_idle_auto_open">Abrir quando nada está a tocar</string>
     <string name="setting_wear_idle_auto_open_description">Salta diretamente para este ecrã quando abres a aplicação do relógio sem música a tocar.</string>
-    <string name="setting_wear_idle_button_action">Botão de nada a tocar</string>
     <string name="setting_wear_paused_hold">Atalho no relógio após a pausa</string>
     <string name="setting_wear_paused_hold_description">Escolhe quanto tempo o atalho fica no mostrador.</string>
     <string name="setting_wear_progress_gradient">Misturar a paleta no anel</string>
@@ -2408,14 +2407,6 @@
         <item>@string/wear_idle_action_menu</item>
         <item>@string/wear_idle_action_search</item>
         <item>@string/wear_idle_action_queue</item>
-    </string-array>
-    <string-array name="wear_idle_button_action_entries">
-        <item>@string/wear_idle_action_resume</item>
-        <item>@string/wear_idle_action_shortcuts</item>
-        <item>@string/wear_idle_action_menu</item>
-        <item>@string/wear_idle_action_search</item>
-        <item>@string/wear_idle_action_queue</item>
-        <item>@string/wear_idle_action_none</item>
     </string-array>
     <string-array name="wear_paused_hold_entries">
         <item>@string/wear_paused_hold_off</item>

@@ -2,17 +2,13 @@
     <string name="app_name_short" translatable="false">Svartifoss</string>
 
     <!-- Quick-control Tile -->
-    <string name="tile_label" translatable="false">Svartifoss</string>
     <string name="tile_description">Сега се възпроизвежда и медийни контроли</string>
     <string name="complication_album_art_label">Обложка на текущото възпроизвеждане</string>
     <string name="complication_no_music">Нищо не се възпроизвежда</string>
     <string name="tile_nothing_playing">Нищо не се възпроизвежда</string>
     <string name="tile_open_app">Отваряне на Svartifoss</string>
-    <string name="tile_rewind_10">Назад с 10 секунди</string>
-    <string name="tile_forward_10">Напред с 10 секунди</string>
 
     <!-- Streaming-shortcuts Tile -->
-    <string name="shortcuts_tile_label" translatable="false">Svartifoss</string>
     <string name="shortcuts_tile_description">Вашите преки пъти за стрийминг на едно докосване</string>
     <string name="shortcuts_tile_title">Преки пъти</string>
     <string name="shortcuts_tile_empty">Все още няма преки пътища</string>
@@ -25,16 +21,6 @@
          the moment the idle screen grew its own resume button. Reusing the key would have left
          every non-English watch telling users to go and pick up their phone. -->
     <string name="idle_hint">Пуснете нещо на телефона си</string>
-    <string name="idle_hint_resume">Докоснете, за да продължите последното приложение</string>
-    <string name="idle_hint_shortcuts">Докоснете за преките си пътища</string>
-    <string name="idle_hint_menu">Докоснете, за да отворите менюто</string>
-    <string name="idle_hint_search">Докоснете за търсене</string>
-    <string name="idle_hint_queue">Докоснете за наскоро възпроизвежданите</string>
-    <string name="idle_resume">Продължаване на възпроизвеждането</string>
-    <string name="idle_action_shortcuts">Отваряне на преки пътища</string>
-    <string name="idle_action_menu">Отваряне на менюто</string>
-    <string name="idle_action_search">Търсене</string>
-    <string name="idle_action_queue">Отваряне на наскоро възпроизвежданите</string>
 
     <string name="no_phone">Телефонът не е свързан</string>
     <string name="phone_unavailable">Отключете телефона, за да управлявате възпроизвеждането</string>
@@ -218,7 +204,6 @@
     <string name="quick_tool_faces">Циферблати</string>
     <string name="quick_tool_search">Търсене</string>
     <string name="quick_tool_menu">Меню</string>
-    <string name="quick_volume_percent">%1$d%%</string>
     <string name="quick_volume_description">Сила на звука %1$d%%</string>
     <string name="quick_seek_back_description">Назад %1$d секунди</string>
     <string name="quick_seek_forward_description">Напред %1$d секунди</string>

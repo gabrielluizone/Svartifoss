@@ -1331,7 +1331,6 @@
     <string name="wear_paused_hold_60">1 година</string>
     <string name="wear_paused_hold_always">До завершення відтворення</string>
 
-    <string name="setting_wear_idle_button_action">Кнопка, коли нічого не відтворюється</string>
     <string name="setting_wear_idle_auto_open">Відкривати, коли нічого не відтворюється</string>
     <string name="setting_wear_idle_auto_open_description">Одразу переходить на цей екран, коли ви відкриваєте програму годинника без відтворення музики.</string>
     <string name="wear_idle_action_resume">Відновити останню програму</string>
@@ -1349,14 +1348,6 @@
         <item>@string/wear_paused_hold_30</item>
         <item>@string/wear_paused_hold_60</item>
         <item>@string/wear_paused_hold_always</item>
-    </string-array>
-    <string-array name="wear_idle_button_action_entries">
-        <item>@string/wear_idle_action_resume</item>
-        <item>@string/wear_idle_action_shortcuts</item>
-        <item>@string/wear_idle_action_menu</item>
-        <item>@string/wear_idle_action_search</item>
-        <item>@string/wear_idle_action_queue</item>
-        <item>@string/wear_idle_action_none</item>
     </string-array>
     <string-array name="wear_idle_auto_open_entries">
         <item>@string/wear_idle_auto_open_none</item>

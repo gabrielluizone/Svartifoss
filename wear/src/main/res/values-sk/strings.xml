@@ -2,17 +2,13 @@
     <string name="app_name_short" translatable="false">Svartifoss</string>
 
     <!-- Quick-control Tile -->
-    <string name="tile_label" translatable="false">Svartifoss</string>
     <string name="tile_description">Práve sa prehráva a ovládanie médií</string>
     <string name="complication_album_art_label">Obal práve prehrávaného</string>
     <string name="complication_no_music">Nič sa neprehráva</string>
     <string name="tile_nothing_playing">Nič sa neprehráva</string>
     <string name="tile_open_app">Otvoriť Svartifoss</string>
-    <string name="tile_rewind_10">Pretočiť o 10 sekúnd späť</string>
-    <string name="tile_forward_10">Preskočiť o 10 sekúnd</string>
 
     <!-- Streaming-shortcuts Tile -->
-    <string name="shortcuts_tile_label" translatable="false">Svartifoss</string>
     <string name="shortcuts_tile_description">Vaše streamovacie skratky na jedno ťuknutie</string>
     <string name="shortcuts_tile_title">Skratky</string>
     <string name="shortcuts_tile_empty">Zatiaľ žiadne skratky</string>
@@ -25,16 +21,6 @@
          the moment the idle screen grew its own resume button. Reusing the key would have left
          every non-English watch telling users to go and pick up their phone. -->
     <string name="idle_hint">Prehrajte niečo v telefóne</string>
-    <string name="idle_hint_resume">Ťuknutím pokračujte v poslednej aplikácii</string>
-    <string name="idle_hint_shortcuts">Ťuknutím otvoríte skratky</string>
-    <string name="idle_hint_menu">Ťuknutím otvoríte ponuku</string>
-    <string name="idle_hint_search">Ťuknutím vyhľadáte</string>
-    <string name="idle_hint_queue">Ťuknutím otvoríte nedávno prehrávané</string>
-    <string name="idle_resume">Pokračovať v prehrávaní</string>
-    <string name="idle_action_shortcuts">Otvoriť skratky</string>
-    <string name="idle_action_menu">Otvoriť ponuku</string>
-    <string name="idle_action_search">Hľadať</string>
-    <string name="idle_action_queue">Otvoriť nedávno prehrávané</string>
 
     <string name="no_phone">Telefón nie je pripojený</string>
     <string name="phone_unavailable">Odomknite telefón na ovládanie prehrávania</string>
@@ -218,7 +204,6 @@
     <string name="quick_tool_faces">Ciferníky</string>
     <string name="quick_tool_search">Hľadať</string>
     <string name="quick_tool_menu">Menu</string>
-    <string name="quick_volume_percent">%1$d%%</string>
     <string name="quick_volume_description">Hlasitosť %1$d%%</string>
     <string name="quick_seek_back_description">Späť %1$d sekúnd</string>
     <string name="quick_seek_forward_description">Vpred %1$d sekúnd</string>

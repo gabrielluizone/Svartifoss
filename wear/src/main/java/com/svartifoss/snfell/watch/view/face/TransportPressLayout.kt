@@ -53,10 +53,6 @@ internal object TransportPressLayout {
      */
     const val MIN_WIDTH_FRACTION = .72f
 
-    /** What [slot] gains at full press. */
-    fun expansionOf(slot: Int): Float =
-            if (slot == CENTRE) CENTRE_EXPANSION_DP else SIDE_EXPANSION_DP
-
     /**
      * The dp each slot gains (positive) or gives up (negative) right now.
      *

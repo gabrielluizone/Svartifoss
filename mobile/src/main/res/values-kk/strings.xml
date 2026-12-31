@@ -1349,7 +1349,6 @@ Svartifoss хабарландыруларыңыздың мазмұнын ешқ�
     <string name="wear_paused_hold_60">1 сағат</string>
     <string name="wear_paused_hold_always">Ойнату аяқталғанша</string>
 
-    <string name="setting_wear_idle_button_action">Ештеңе ойнатылмай тұрғандағы түйме</string>
     <string name="setting_wear_idle_auto_open">Ештеңе ойнатылмағанда ашу</string>
     <string name="setting_wear_idle_auto_open_description">Музыка ойнатылмай тұрғанда сағат қолданбасын ашсаңыз, бірден осы экранға өтеді.</string>
     <string name="wear_idle_action_resume">Соңғы қолданбаны жалғастыру</string>
@@ -1367,14 +1366,6 @@ Svartifoss хабарландыруларыңыздың мазмұнын ешқ�
         <item>@string/wear_paused_hold_30</item>
         <item>@string/wear_paused_hold_60</item>
         <item>@string/wear_paused_hold_always</item>
-    </string-array>
-    <string-array name="wear_idle_button_action_entries">
-        <item>@string/wear_idle_action_resume</item>
-        <item>@string/wear_idle_action_shortcuts</item>
-        <item>@string/wear_idle_action_menu</item>
-        <item>@string/wear_idle_action_search</item>
-        <item>@string/wear_idle_action_queue</item>
-        <item>@string/wear_idle_action_none</item>
     </string-array>
     <string-array name="wear_idle_auto_open_entries">
         <item>@string/wear_idle_auto_open_none</item>

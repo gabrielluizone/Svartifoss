@@ -2,17 +2,13 @@
     <string name="app_name_short" translatable="false">Svartifoss</string>
 
     <!-- Quick-control Tile -->
-    <string name="tile_label" translatable="false">Svartifoss</string>
     <string name="tile_description">Зараз відтворюється та керування медіа</string>
     <string name="complication_album_art_label">Обкладинка поточного треку</string>
     <string name="complication_no_music">Нічого не відтворюється</string>
     <string name="tile_nothing_playing">Нічого не відтворюється</string>
     <string name="tile_open_app">Відкрити Svartifoss</string>
-    <string name="tile_rewind_10">Назад на 10 секунд</string>
-    <string name="tile_forward_10">Вперед на 10 секунд</string>
 
     <!-- Streaming-shortcuts Tile -->
-    <string name="shortcuts_tile_label" translatable="false">Svartifoss</string>
     <string name="shortcuts_tile_description">Ваші стримінгові ярлики одним дотиком</string>
     <string name="shortcuts_tile_title">Ярлики</string>
     <string name="shortcuts_tile_empty">Ярликів ще немає</string>
@@ -25,16 +21,6 @@
          the moment the idle screen grew its own resume button. Reusing the key would have left
          every non-English watch telling users to go and pick up their phone. -->
     <string name="idle_hint">Запустіть щось на телефоні</string>
-    <string name="idle_hint_resume">Торкніться, щоб продовжити в останньому застосунку</string>
-    <string name="idle_hint_shortcuts">Торкніться, щоб відкрити ярлики</string>
-    <string name="idle_hint_menu">Торкніться, щоб відкрити меню</string>
-    <string name="idle_hint_search">Торкніться, щоб шукати</string>
-    <string name="idle_hint_queue">Торкніться, щоб відкрити нещодавно відтворене</string>
-    <string name="idle_resume">Продовжити відтворення</string>
-    <string name="idle_action_shortcuts">Відкрити ярлики</string>
-    <string name="idle_action_menu">Відкрити меню</string>
-    <string name="idle_action_search">Пошук</string>
-    <string name="idle_action_queue">Відкрити нещодавно відтворене</string>
 
     <string name="no_phone">Телефон не підключено</string>
     <string name="phone_unavailable">Розблокуйте телефон, щоб керувати відтворенням</string>
@@ -218,7 +204,6 @@
     <string name="quick_tool_faces">Циферблати</string>
     <string name="quick_tool_search">Пошук</string>
     <string name="quick_tool_menu">Меню</string>
-    <string name="quick_volume_percent">%1$d%%</string>
     <string name="quick_volume_description">Гучність %1$d%%</string>
     <string name="quick_seek_back_description">Назад %1$d секунд</string>
     <string name="quick_seek_forward_description">вперед %1$d секунд</string>

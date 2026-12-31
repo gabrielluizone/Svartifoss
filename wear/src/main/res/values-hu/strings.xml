@@ -2,17 +2,13 @@
     <string name="app_name_short" translatable="false">Svartifoss</string>
 
     <!-- Quick-control Tile -->
-    <string name="tile_label" translatable="false">Svartifoss</string>
     <string name="tile_description">Most játszott és médiavezérlők</string>
     <string name="complication_album_art_label">Most játszott borító</string>
     <string name="complication_no_music">Nincs lejátszás</string>
     <string name="tile_nothing_playing">Nincs lejátszás</string>
     <string name="tile_open_app">Svartifoss megnyitása</string>
-    <string name="tile_rewind_10">Visszatekerés 10 másodperccel</string>
-    <string name="tile_forward_10">Ugrás előre 10 másodperccel</string>
 
     <!-- Streaming-shortcuts Tile -->
-    <string name="shortcuts_tile_label" translatable="false">Svartifoss</string>
     <string name="shortcuts_tile_description">Streaming parancsikonjai egy érintésre</string>
     <string name="shortcuts_tile_title">Parancsikonok</string>
     <string name="shortcuts_tile_empty">Még nincsenek parancsikonok</string>
@@ -25,16 +21,6 @@
          the moment the idle screen grew its own resume button. Reusing the key would have left
          every non-English watch telling users to go and pick up their phone. -->
     <string name="idle_hint">Indítson el valamit a telefonján</string>
-    <string name="idle_hint_resume">Koppintson az utolsó alkalmazás folytatásához</string>
-    <string name="idle_hint_shortcuts">Koppintson a parancsikonjaihoz</string>
-    <string name="idle_hint_menu">Koppintson a menü megnyitásához</string>
-    <string name="idle_hint_search">Koppintson a kereséshez</string>
-    <string name="idle_hint_queue">Koppintson a legutóbb lejátszottakhoz</string>
-    <string name="idle_resume">Lejátszás folytatása</string>
-    <string name="idle_action_shortcuts">Parancsikonok megnyitása</string>
-    <string name="idle_action_menu">Menü megnyitása</string>
-    <string name="idle_action_search">Keresés</string>
-    <string name="idle_action_queue">Legutóbb lejátszottak megnyitása</string>
 
     <string name="no_phone">Nincs csatlakoztatott telefon</string>
     <string name="phone_unavailable">Oldd fel a telefont a lejátszás vezérléséhez</string>
@@ -218,7 +204,6 @@
     <string name="quick_tool_faces">Óralapok</string>
     <string name="quick_tool_search">Keresés</string>
     <string name="quick_tool_menu">menü</string>
-    <string name="quick_volume_percent">%1$d%%</string>
     <string name="quick_volume_description">Hangerő %1$d%%</string>
     <string name="quick_seek_back_description">Vissza %1$d másodperc</string>
     <string name="quick_seek_forward_description">Előre %1$d másodperc</string>

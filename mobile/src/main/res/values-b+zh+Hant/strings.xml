@@ -1328,7 +1328,6 @@
     <string name="wear_paused_hold_60">1 小時</string>
     <string name="wear_paused_hold_always">直到播放結束</string>
 
-    <string name="setting_wear_idle_button_action">沒有播放內容時的按鈕</string>
     <string name="setting_wear_idle_auto_open">沒有播放內容時開啟</string>
     <string name="setting_wear_idle_auto_open_description">沒有播放音樂時開啟手錶應用程式，會直接跳到此畫面。</string>
     <string name="wear_idle_action_resume">繼續上一個應用程式</string>
@@ -1346,14 +1345,6 @@
         <item>@string/wear_paused_hold_30</item>
         <item>@string/wear_paused_hold_60</item>
         <item>@string/wear_paused_hold_always</item>
-    </string-array>
-    <string-array name="wear_idle_button_action_entries">
-        <item>@string/wear_idle_action_resume</item>
-        <item>@string/wear_idle_action_shortcuts</item>
-        <item>@string/wear_idle_action_menu</item>
-        <item>@string/wear_idle_action_search</item>
-        <item>@string/wear_idle_action_queue</item>
-        <item>@string/wear_idle_action_none</item>
     </string-array>
     <string-array name="wear_idle_auto_open_entries">
         <item>@string/wear_idle_auto_open_none</item>

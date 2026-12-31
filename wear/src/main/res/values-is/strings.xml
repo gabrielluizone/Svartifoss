@@ -1,16 +1,12 @@
 <resources>
     <string name="app_name_short" translatable="false">Svartifoss</string>
-    <string name="tile_label" translatable="false">Svartifoss</string>
     <string name="tile_description">Það sem er í spilun og spilunarstýringar</string>
     <string name="complication_album_art_label">Plötuumslag í spilun</string>
     <string name="complication_no_music">Ekkert í spilun</string>
     <string name="tile_nothing_playing">Ekkert í spilun</string>
     <string name="tile_open_app">Opna Svartifoss</string>
-    <string name="tile_rewind_10">Spóla til baka um 10 sekúndur</string>
-    <string name="tile_forward_10">Spóla áfram um 10 sekúndur</string>
 
     <!-- Streaming-shortcuts Tile -->
-    <string name="shortcuts_tile_label" translatable="false">Svartifoss</string>
 
     <string name="shortcuts_tile_description">Streymisflýtileiðirnar þínar, einn smell í burtu</string>
     <string name="shortcuts_tile_title">Flýtileiðir</string>
@@ -19,16 +15,6 @@
 
     <string name="idle_nothing_playing">Ekkert í spilun</string>
     <string name="idle_hint">Spilaðu eitthvað í símanum þínum</string>
-    <string name="idle_hint_resume">Ýttu til að halda áfram með síðasta app</string>
-    <string name="idle_hint_shortcuts">Ýttu fyrir flýtileiðirnar þínar</string>
-    <string name="idle_hint_menu">Ýttu til að opna valmyndina</string>
-    <string name="idle_hint_search">Ýttu til að leita</string>
-    <string name="idle_hint_queue">Ýttu fyrir nýlega spilað</string>
-    <string name="idle_resume">Halda áfram spilun</string>
-    <string name="idle_action_shortcuts">Opna flýtileiðir</string>
-    <string name="idle_action_menu">Opna valmynd</string>
-    <string name="idle_action_search">Leita</string>
-    <string name="idle_action_queue">Opna nýlega spilað</string>
 
     <string name="no_phone">Enginn sími tengdur</string>
     <string name="phone_unavailable">Taktu símann úr lás til að stjórna spilun</string>
@@ -198,7 +184,6 @@
     <string name="quick_tool_faces">Úrskífur</string>
     <string name="quick_tool_search">Leita í</string>
     <string name="quick_tool_menu">Valmynd</string>
-    <string name="quick_volume_percent">%1$d%%</string>
     <string name="quick_volume_description">Hljóðstyrkur %1$d%%</string>
     <string name="quick_seek_back_description">Til baka %1$d sekúndur</string>
     <string name="quick_seek_forward_description">Áfram %1$d sekúndur</string>

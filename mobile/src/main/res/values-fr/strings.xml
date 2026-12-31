@@ -1350,7 +1350,6 @@ Si cela vous arrive, vous pouvez activer cette option pour désactiver complète
     <string name="wear_paused_hold_60">1 heure</string>
     <string name="wear_paused_hold_always">Jusqu’à la fin de la lecture</string>
 
-    <string name="setting_wear_idle_button_action">Bouton lorsqu’aucune musique n’est lue</string>
     <string name="setting_wear_idle_auto_open">Ouvrir lorsqu’aucune musique n’est lue</string>
     <string name="setting_wear_idle_auto_open_description">Accède directement à cet écran lorsque vous ouvrez l’application de montre sans musique en cours.</string>
     <string name="wear_idle_action_resume">Reprendre la dernière application</string>
@@ -1368,14 +1367,6 @@ Si cela vous arrive, vous pouvez activer cette option pour désactiver complète
         <item>@string/wear_paused_hold_30</item>
         <item>@string/wear_paused_hold_60</item>
         <item>@string/wear_paused_hold_always</item>
-    </string-array>
-    <string-array name="wear_idle_button_action_entries">
-        <item>@string/wear_idle_action_resume</item>
-        <item>@string/wear_idle_action_shortcuts</item>
-        <item>@string/wear_idle_action_menu</item>
-        <item>@string/wear_idle_action_search</item>
-        <item>@string/wear_idle_action_queue</item>
-        <item>@string/wear_idle_action_none</item>
     </string-array>
     <string-array name="wear_idle_auto_open_entries">
         <item>@string/wear_idle_auto_open_none</item>

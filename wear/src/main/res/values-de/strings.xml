@@ -1,16 +1,12 @@
 <resources>
     <string name="app_name_short" translatable="false">Svartifoss</string>
-    <string name="tile_label" translatable="false">Svartifoss</string>
     <string name="tile_description">Wiedergabe und Mediensteuerung</string>
     <string name="complication_album_art_label">Cover der Wiedergabe</string>
     <string name="complication_no_music">Nichts wird abgespielt</string>
     <string name="tile_nothing_playing">Nichts wird abgespielt</string>
     <string name="tile_open_app">Svartifoss öffnen</string>
-    <string name="tile_rewind_10">10 Sekunden zurück</string>
-    <string name="tile_forward_10">10 Sekunden vor</string>
 
     <!-- Streaming-shortcuts Tile -->
-    <string name="shortcuts_tile_label" translatable="false">Svartifoss</string>
 
     <string name="shortcuts_tile_description">Deine Streaming-Verknüpfungen, nur einen Tipp entfernt</string>
     <string name="shortcuts_tile_title">Verknüpfungen</string>
@@ -135,16 +131,6 @@
     <string name="metadata_about">Info</string>
     <string name="metadata_source">Wird abgespielt in</string>
 
-    <string name="idle_hint_resume">Tippen, um die letzte App fortzusetzen</string>
-    <string name="idle_hint_shortcuts">Tippen für deine Verknüpfungen</string>
-    <string name="idle_hint_menu">Tippen, um das Menü zu öffnen</string>
-    <string name="idle_hint_search">Tippen zum Suchen</string>
-    <string name="idle_hint_queue">Tippen für zuletzt gespielt</string>
-    <string name="idle_resume">Wiedergabe fortsetzen</string>
-    <string name="idle_action_shortcuts">Verknüpfungen öffnen</string>
-    <string name="idle_action_menu">Menü öffnen</string>
-    <string name="idle_action_search">Suchen</string>
-    <string name="idle_action_queue">Zuletzt gespielt öffnen</string>
     <string name="chat_face_today">Heute</string>
     <string name="face_picker_title">Zifferblatt</string>
     <string name="face_picker_offline">Kein Telefon verbunden — dieses Face wird auf der Uhr übernommen, aber die Einstellung bleibt beim Telefon gespeichert</string>
@@ -198,7 +184,6 @@
     <string name="quick_tool_faces">Zifferblätter</string>
     <string name="quick_tool_search">Suche</string>
     <string name="quick_tool_menu">Menü</string>
-    <string name="quick_volume_percent">%1$d%%</string>
     <string name="quick_volume_description">Lautstärke %1$d%%</string>
     <string name="quick_seek_back_description">Zurück %1$d Sekunden</string>
     <string name="quick_seek_forward_description">Vorwärts %1$d Sekunden</string>

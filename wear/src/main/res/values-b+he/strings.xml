@@ -2,17 +2,13 @@
     <string name="app_name_short" translatable="false">Svartifoss</string>
 
     <!-- Quick-control Tile -->
-    <string name="tile_label" translatable="false">Svartifoss</string>
     <string name="tile_description">מתנגן כעת ופקדי מדיה</string>
     <string name="complication_album_art_label">עטיפת המתנגן כעת</string>
     <string name="complication_no_music">לא מתנגן דבר</string>
     <string name="tile_nothing_playing">לא מתנגן דבר</string>
     <string name="tile_open_app">פתיחת Svartifoss</string>
-    <string name="tile_rewind_10">חזרה 10 שניות</string>
-    <string name="tile_forward_10">דילוג 10 שניות</string>
 
     <!-- Streaming-shortcuts Tile -->
-    <string name="shortcuts_tile_label" translatable="false">Svartifoss</string>
     <string name="shortcuts_tile_description">קיצורי הסטרימינג שלך, במרחק הקשה אחת</string>
     <string name="shortcuts_tile_title">קיצורי דרך</string>
     <string name="shortcuts_tile_empty">אין עדיין קיצורי דרך</string>
@@ -25,16 +21,6 @@
          the moment the idle screen grew its own resume button. Reusing the key would have left
          every non-English watch telling users to go and pick up their phone. -->
     <string name="idle_hint">הפעל משהו בטלפון</string>
-    <string name="idle_hint_resume">הקש כדי להמשיך באפליקציה האחרונה</string>
-    <string name="idle_hint_shortcuts">הקש לפתיחת קיצורי הדרך</string>
-    <string name="idle_hint_menu">הקש לפתיחת התפריט</string>
-    <string name="idle_hint_search">הקש לחיפוש</string>
-    <string name="idle_hint_queue">הקש לפריטים שהושמעו לאחרונה</string>
-    <string name="idle_resume">המשך הפעלה</string>
-    <string name="idle_action_shortcuts">פתיחת קיצורי דרך</string>
-    <string name="idle_action_menu">פתיחת תפריט</string>
-    <string name="idle_action_search">חיפוש</string>
-    <string name="idle_action_queue">פתיחת פריטים שהושמעו לאחרונה</string>
 
     <string name="no_phone">הטלפון לא מחובר</string>
     <string name="phone_unavailable">בטל את נעילת הטלפון כדי לשלוט בהשמעה</string>
@@ -218,7 +204,6 @@
     <string name="quick_tool_faces">לוחות שעון</string>
     <string name="quick_tool_search">חפש</string>
     <string name="quick_tool_menu">תַפרִיט</string>
-    <string name="quick_volume_percent">%1$d%%</string>
     <string name="quick_volume_description">עוצמת קול %1$d%%</string>
     <string name="quick_seek_back_description">חזרה %1$d שניות</string>
     <string name="quick_seek_forward_description">קדימה %1$d שניות</string>

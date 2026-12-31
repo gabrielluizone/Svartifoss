@@ -1328,7 +1328,6 @@
     <string name="wear_paused_hold_60">1시간</string>
     <string name="wear_paused_hold_always">재생이 끝날 때까지</string>
 
-    <string name="setting_wear_idle_button_action">재생 중인 항목이 없을 때의 버튼</string>
     <string name="setting_wear_idle_auto_open">재생 중인 항목이 없을 때 열기</string>
     <string name="setting_wear_idle_auto_open_description">음악이 재생되지 않을 때 워치 앱을 열면 이 화면으로 바로 이동합니다.</string>
     <string name="wear_idle_action_resume">마지막 앱 다시 시작</string>
@@ -1346,14 +1345,6 @@
         <item>@string/wear_paused_hold_30</item>
         <item>@string/wear_paused_hold_60</item>
         <item>@string/wear_paused_hold_always</item>
-    </string-array>
-    <string-array name="wear_idle_button_action_entries">
-        <item>@string/wear_idle_action_resume</item>
-        <item>@string/wear_idle_action_shortcuts</item>
-        <item>@string/wear_idle_action_menu</item>
-        <item>@string/wear_idle_action_search</item>
-        <item>@string/wear_idle_action_queue</item>
-        <item>@string/wear_idle_action_none</item>
     </string-array>
     <string-array name="wear_idle_auto_open_entries">
         <item>@string/wear_idle_auto_open_none</item>
