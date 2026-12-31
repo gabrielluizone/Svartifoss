@@ -27,6 +27,7 @@ import com.svartifoss.snfell.common.TransportColors
 import com.svartifoss.snfell.common.TransportRow
 import com.svartifoss.snfell.common.glass.GlassRowTints
 import com.svartifoss.snfell.common.glass.GlassShape
+import com.svartifoss.snfell.common.glass.GlassSheet
 import com.svartifoss.snfell.common.scene.SceneButtons
 import com.svartifoss.snfell.common.scene.SceneMath
 import com.svartifoss.snfell.watch.view.glass.glass
@@ -51,6 +52,7 @@ internal fun SceneControls(
     val scale = screen.value / SceneMath.SIZE
     val shown = state.showsButtons
     val look = TransportRow.glass(face, state.transportStyle)?.takeIf { shown }
+    val sheet = TransportRow.sheet(face, state.transportStyle)?.takeIf { shown }
     val tints = remember(look, state.accentColor) {
         look?.let { GlassRowTints(it.tone, state.accentColor) }
     }
@@ -60,6 +62,9 @@ internal fun SceneControls(
     Box(Modifier.size(screen), contentAlignment = AbsoluteAlignment.TopLeft) {
         val pill = buttons.steps
         val sides = tints?.at(0f)?.first()
+        if (sheet != null) {
+            TransportSheet(sheet, remember(buttons, scale) { GlassSheet.scene(buttons, scale) }, screen, state)
+        }
         Box(Modifier.lies(pill, scale).then(when {
             look != null && sides != null -> Modifier.glass(state.glassBehind, look.style,
                     pill.atItsCorner(scale), { sides })

@@ -12,6 +12,21 @@ import kotlin.math.sqrt
 
 /** Where the coordinates of a cut start on the screen, in dp, and how far they are turned. */
 data class GlassPlace(val x: Float, val y: Float, val degrees: Float = 0f) {
+
+    /** The place of a cut that is turned by [more] degrees around a point of it. */
+    fun turned(more: Float, aroundX: Float, aroundY: Float): GlassPlace {
+        if (more == 0f) return this
+        fun corner(turn: Float): Pair<Float, Float> {
+            val angle = Math.toRadians(turn.toDouble())
+            val c = cos(angle).toFloat()
+            val s = sin(angle).toFloat()
+            return c * aroundX - s * aroundY to s * aroundX + c * aroundY
+        }
+        val (fromX, fromY) = corner(degrees)
+        val (toX, toY) = corner(degrees + more)
+        return GlassPlace(x + fromX - toX, y + fromY - toY, degrees + more)
+    }
+
     companion object {
         /** The cut is given in the coordinates of the screen itself. */
         val SCREEN = GlassPlace(0f, 0f)
@@ -108,6 +123,7 @@ class GlassBaker {
     private var turnSin = 0f
 
     private val samples = LongArray(SAMPLES * SAMPLES)
+    private val slope = FloatArray(2)
 
     fun bake(order: GlassOrder, picture: GlassBehind) {
         val cut = order.cut
@@ -266,6 +282,10 @@ class GlassBaker {
     private fun fillDistances(
             shape: GlassShape, y: Float, first: Int, last: Int, start: Float, step: Float, into: FloatArray
     ) {
+        if (shape.lobes != null) {
+            for (column in first until last) into[column] = shape.distance(start + step * column, y)
+            return
+        }
         val below = y >= shape.centerY
         val middle = ceil((shape.centerX - start) / step).toInt().coerceIn(first, last)
         val aboveY = abs(y - shape.centerY) - shape.height / 2f
@@ -364,6 +384,14 @@ class GlassBaker {
     private fun fillSlopes(
             shape: GlassShape, y: Float, first: Int, last: Int, xs: FloatArray, ys: FloatArray
     ) {
+        if (shape.lobes != null) {
+            for (column in first until last) {
+                shape.slope(left + column + .5f, y, slope)
+                xs[column] = slope[0]
+                ys[column] = slope[1]
+            }
+            return
+        }
         val below = y >= shape.centerY
         val outY = if (below) 1f else -1f
         val aboveY = abs(y - shape.centerY) - shape.height / 2f
@@ -619,8 +647,8 @@ class GlassBaker {
     private fun enough(color: Int, ink: Int, darkest: Int, lightest: Int, least: Float): Float {
         val inkLuminance = luminance(ink)
         fun reads(thickness: Float): Boolean =
-                contrast(luminance(GlassTint.mix(darkest, color, thickness)), inkLuminance) >= GlassRecipe.ICON_CONTRAST &&
-                        contrast(luminance(GlassTint.mix(lightest, color, thickness)), inkLuminance) >= GlassRecipe.ICON_CONTRAST
+                contrast(luminance(GlassTint.mix(darkest, color, thickness)), inkLuminance) >= recipe.contrast &&
+                        contrast(luminance(GlassTint.mix(lightest, color, thickness)), inkLuminance) >= recipe.contrast
         if (reads(least)) return least
         if (!reads(GlassRecipe.THICKEST)) return GlassRecipe.THICKEST
         var low = least

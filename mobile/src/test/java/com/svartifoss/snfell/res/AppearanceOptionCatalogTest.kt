@@ -1,6 +1,7 @@
 package com.svartifoss.snfell.res
 
 import com.svartifoss.snfell.common.CoverShape
+import com.svartifoss.snfell.common.MiniButtonForms
 import com.svartifoss.snfell.common.glass.GlassLook
 import com.svartifoss.snfell.common.glass.GlassTone
 import java.io.File
@@ -107,7 +108,8 @@ class AppearanceOptionCatalogTest {
 
     /**
      * The playback buttons offer every glass there is. A mini button is one piece, so it has to be
-     * light or dark, and the picker leaves out the two looks that are both.
+     * light or dark, and the picker leaves out the looks that are both and those that are one sheet
+     * for three buttons.
      */
     @Test
     fun `both pickers of a glass offer the looks they can draw`() {
@@ -118,7 +120,7 @@ class AppearanceOptionCatalogTest {
         assertEquals(playback.size, arrayItems(controls, "wear_transport_style_entries").size)
 
         val mini = arrayItems(controls, "screen_buttons_bg_glass_values")
-        assertEquals(GlassLook.entries.filter { it.tone != GlassTone.BOTH }.map { it.value }, mini)
+        assertEquals(GlassLook.entries.filter { it.tone != GlassTone.BOTH && !it.sheet }.map { it.value }, mini)
         assertEquals(mini.size, arrayItems(controls, "screen_buttons_bg_glass_entries").size)
         // The same word for the same glass in both.
         fun names(array: String, values: List<String>) = values.zip(arrayItems(controls, array)).toMap()
@@ -131,6 +133,20 @@ class AppearanceOptionCatalogTest {
         val accepted = JSONObject(repoFile("common/src/main/assets/community-theme-constraints.json").readText())
                 .getJSONObject("valueSets").getJSONArray("buttonBackground")
         assertTrue((0 until accepted.length()).map(accepted::getString).containsAll(mini))
+    }
+
+    /** Every form the watch can draw has a name in the list, and the public themes know it. */
+    @Test
+    fun `mini button forms are offered and may be published`() {
+        val controls = resource("values/player_controls.xml")
+        val values = arrayItems(controls, "screen_buttons_form_values")
+        assertEquals(MiniButtonForms.values, values)
+        assertEquals(values.size, arrayItems(controls, "screen_buttons_form_entries").size)
+        assertTrue(repoFile("mobile/src/main/java/com/svartifoss/snfell/view/watchface/AppearanceOptionCatalog.kt")
+                .readText().contains("R.array.screen_buttons_form_values"))
+        val accepted = JSONObject(repoFile("common/src/main/assets/community-theme-constraints.json").readText())
+                .getJSONObject("valueSets").getJSONArray("buttonShape")
+        assertTrue((0 until accepted.length()).map(accepted::getString).containsAll(values))
     }
 
     private fun resource(relative: String): File =

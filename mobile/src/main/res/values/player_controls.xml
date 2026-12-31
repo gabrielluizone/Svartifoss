@@ -29,6 +29,9 @@
     <string name="glass_look_frosted">Frosted glass</string>
     <string name="glass_look_frosted_light">Light frosted glass</string>
     <string name="glass_look_frosted_dark">Dark frosted glass</string>
+    <!-- One sheet of glass under all three buttons, with a solid play button on it. -->
+    <string name="glass_look_pill_light">Light glass pill</string>
+    <string name="glass_look_pill_dark">Dark glass pill</string>
 
     <string-array name="wear_transport_style_entries">
         <item>@string/transport_filled</item>
@@ -49,6 +52,8 @@
         <item>@string/glass_look_frosted</item>
         <item>@string/glass_look_frosted_light</item>
         <item>@string/glass_look_frosted_dark</item>
+        <item>@string/glass_look_pill_light</item>
+        <item>@string/glass_look_pill_dark</item>
     </string-array>
     <string-array name="wear_transport_style_values" translatable="false">
         <item>filled</item>
@@ -69,6 +74,8 @@
         <item>frosted_glass</item>
         <item>frosted_glass_light</item>
         <item>frosted_glass_dark</item>
+        <item>glass_pill_light</item>
+        <item>glass_pill_dark</item>
     </string-array>
 
     <!-- What the mini buttons' background gains. A button of its own is light or dark, never both. -->
@@ -83,6 +90,24 @@
         <item>clear_glass_dark</item>
         <item>frosted_glass_light</item>
         <item>frosted_glass_dark</item>
+    </string-array>
+
+    <!-- Mini buttons that are no rectangle. Mixed shapes gives each button of the row another one. -->
+    <string name="button_form_mixed">Mixed shapes</string>
+    <string name="button_form_cookie">Cookie</string>
+    <string name="button_form_clover">Clover</string>
+    <string name="button_form_tilted_pill">Tilted pill</string>
+    <string-array name="screen_buttons_form_entries">
+        <item>@string/button_form_mixed</item>
+        <item>@string/button_form_cookie</item>
+        <item>@string/button_form_clover</item>
+        <item>@string/button_form_tilted_pill</item>
+    </string-array>
+    <string-array name="screen_buttons_form_values" translatable="false">
+        <item>mixed_shapes</item>
+        <item>cookie</item>
+        <item>clover</item>
+        <item>tilted_pill</item>
     </string-array>
     <string name="playback_icons_android" translatable="false">Android</string>
     <string name="playback_icons_custom">Custom</string>

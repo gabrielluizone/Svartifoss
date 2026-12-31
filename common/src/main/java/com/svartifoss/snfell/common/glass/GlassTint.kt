@@ -32,6 +32,14 @@ data class GlassTint(
         /** Dark glass and the white icon on it. */
         fun dark(accent: Int) = GlassTint(Legibility.withTone(accent, 40.0), WHITE_INK)
 
+        /** What a sheet that all the buttons lie on is coloured with, and the icons that are nothing
+         *  but icons there. It is nearer to white or black than a button, as play lies on it. */
+        fun sheet(tone: GlassTone, accent: Int): GlassTint = if (tone == GlassTone.LIGHT) {
+            GlassTint(Legibility.withTone(accent, 94.0), Legibility.withTone(accent, 20.0))
+        } else {
+            GlassTint(Legibility.withTone(accent, 12.0), Legibility.withTone(accent, 90.0))
+        }
+
         /** What a shortcut in this [tone] is coloured with. */
         fun of(tone: GlassTone, accent: Int): GlassTint =
                 if (tone == GlassTone.LIGHT) light(accent) else dark(accent)

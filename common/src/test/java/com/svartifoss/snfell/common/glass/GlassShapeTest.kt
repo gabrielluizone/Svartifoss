@@ -5,6 +5,8 @@ import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import kotlin.math.cos
+import kotlin.math.sin
 import kotlin.math.sqrt
 
 class GlassShapeTest {
@@ -47,6 +49,26 @@ class GlassShapeTest {
         val (x, y) = slope(14f, 24f)
         assertTrue(x < 0f && y < 0f)
         assertEquals(1f, sqrt(x * x + y * y), .001f)
+    }
+
+    @Test
+    fun aShapeWithLobesIsMeasuredFromItsOwnEdge() {
+        val clover = GlassShape.lobed(30f, 30f, 25f, GlassLobes(4, .2f, .5f))
+        val out = FloatArray(2)
+        for (degrees in 0 until 360 step 7) {
+            val angle = Math.toRadians(degrees.toDouble()).toFloat()
+            fun at(reach: Float) = 30f + reach * sin(angle) to 30f - reach * cos(angle)
+            val reach = clover.reachAt(angle)
+            assertTrue(reach in 19.99f..25.01f)
+            val (x, y) = at(reach)
+            assertEquals("$degrees", 0f, clover.distance(x, y), .001f)
+            assertTrue(at(reach - 4f).let { clover.distance(it.first, it.second) } in -4.01f..-3f)
+            // One step straight out has to lead away from the edge by as much as it is long.
+            clover.slope(x, y, out)
+            assertEquals(1f, sqrt(out[0] * out[0] + out[1] * out[1]), .001f)
+            assertEquals("$degrees", .5f, clover.distance(x + out[0] / 2f, y + out[1] / 2f), .04f)
+        }
+        assertEquals(25f, clover.reachAt(.5f), .001f)
     }
 
     @Test

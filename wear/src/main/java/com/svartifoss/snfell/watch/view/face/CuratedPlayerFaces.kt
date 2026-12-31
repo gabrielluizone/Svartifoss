@@ -89,6 +89,7 @@ import com.svartifoss.snfell.common.glass.GlassBehind
 import com.svartifoss.snfell.common.glass.GlassLook
 import com.svartifoss.snfell.common.glass.GlassRowTints
 import com.svartifoss.snfell.common.glass.GlassShape
+import com.svartifoss.snfell.common.glass.GlassSheet
 import com.svartifoss.snfell.common.glass.GlassTint
 import com.svartifoss.snfell.watch.view.glass.glass
 import androidx.compose.foundation.layout.heightIn
@@ -1985,10 +1986,14 @@ private fun BoxScope.MaterialComposition(
             titleScale = text.titleTypography.scale,
             artistRowDp = if (artistShown) FaceGeometry.CuratedText.MATERIAL_ARTIST_ROW_DP else 0f,
             artistScale = text.artistTypography.scale)
+    val shown = state.showControls && state.screenTheme.tokens.iconAlpha > 0f
+    val sheet = TransportRow.sheet(TransportRow.MATERIAL, state.transportStyle)?.takeIf { shown }
+    // A sheet comes nearer to the text than the ring does.
+    val textTop = FaceGeometry.CuratedText.MATERIAL_TOP_FRACTION - if (sheet == null) 0f else GlassSheet.LIFT
     val insets = state.blockLineInsets(
             screen,
             BlockAnchor.TOP,
-            FaceGeometry.CuratedText.MATERIAL_TOP_FRACTION,
+            textTop,
             listOf(
                     if (state.showTitle) (FaceGeometry.CuratedText.MATERIAL_TITLE_LINE_DP *
                             text.titleTypography.scale * titleLines).dp else 0.dp,
@@ -2006,9 +2011,7 @@ private fun BoxScope.MaterialComposition(
                     .align(state.blockPlacement(Alignment.TopCenter))
                     .padding(horizontal = insets.outer)
                     .padding(vertical = state.blockSafeVerticalInset(screen))
-                    .padding(
-                            top = state.blockDesignedTopPadding(
-                                    screen * FaceGeometry.CuratedText.MATERIAL_TOP_FRACTION))
+                    .padding(top = state.blockDesignedTopPadding(screen * textTop))
                     // The inset already includes the designed margin. Fill what remains instead
                     // of subtracting the chord from a column that has its own side margins.
                     .fillMaxWidth()
@@ -2055,13 +2058,15 @@ private fun BoxScope.MaterialComposition(
 
     val discSize = screen * FaceGeometry.Material.DISC
     val colors = state.transportColors(TransportRow.MATERIAL)
-    val own = state.transportStyle !in TransportColors.styles
-    val shown = state.showControls && state.screenTheme.tokens.iconAlpha > 0f
+    val own = sheet == null && state.transportStyle !in TransportColors.styles
     val glass = TransportRow.glass(TransportRow.MATERIAL, state.transportStyle)?.takeIf { shown }
     val glassTints = remember(glass, state.accentColor) {
         glass?.let { GlassRowTints(it.tone, state.accentColor) }
     }
     val sideTint = glassTints?.at(0f)?.first()
+    if (sheet != null) {
+        TransportSheet(sheet, remember(screen) { GlassSheet.material(screen.value) }, screen, state)
+    }
     Row(
             modifier = Modifier
                     .align(Alignment.Center)
@@ -2109,7 +2114,7 @@ private fun BoxScope.MaterialComposition(
                 // ring on Expressive, so it remains present independently of the optional extra
                 // progress indicators used by the other curated layouts.
                 drawArc(
-                        color = Color.White.copy(alpha = 0.18f),
+                        color = if (sheet == null) Color.White.copy(alpha = 0.18f) else Color(colors.ringRest),
                         startAngle = -90f,
                         sweepAngle = 360f,
                         useCenter = false,
@@ -2118,7 +2123,7 @@ private fun BoxScope.MaterialComposition(
                         style = Stroke(width = stroke)
                 )
                 drawArc(
-                        color = Color(state.progressColor),
+                        color = Color(if (sheet == null) state.progressColor else colors.ring),
                         startAngle = -90f,
                         sweepAngle = progress() * 360f,
                         useCenter = false,

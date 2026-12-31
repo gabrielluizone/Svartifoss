@@ -5,6 +5,7 @@ import android.graphics.ColorFilter
 import android.graphics.PixelFormat
 import android.graphics.drawable.Drawable
 import android.view.View
+import com.svartifoss.snfell.common.MiniButtonForm
 import com.svartifoss.snfell.common.glass.GlassBehind
 import com.svartifoss.snfell.common.glass.GlassCut
 import com.svartifoss.snfell.common.glass.GlassOrder
@@ -36,11 +37,14 @@ internal class GlassButtonDrawable(private val button: View) : Drawable() {
             invalidateSelf()
         }
 
-    private data class Look(val style: GlassStyle, val tint: GlassTint, val corners: List<Float>)
+    private data class Look(
+            val style: GlassStyle, val tint: GlassTint, val corners: List<Float>, val form: MiniButtonForm?
+    )
 
-    /** [corners] are the radii in dp, clockwise from the top left. */
-    fun show(style: GlassStyle, tint: GlassTint, corners: List<Float>) {
-        val next = Look(style, tint, corners)
+    /** [corners] are the radii in dp, clockwise from the top left. A button that is no rectangle has a
+     *  [form] instead. */
+    fun show(style: GlassStyle, tint: GlassTint, corners: List<Float>, form: MiniButtonForm?) {
+        val next = Look(style, tint, corners, form)
         if (next == look) return
         look = next
         invalidateSelf()
@@ -72,12 +76,15 @@ internal class GlassButtonDrawable(private val button: View) : Drawable() {
         val place = place()
         drawnAt = place
         val (topLeft, topRight, bottomRight, bottomLeft) = look.corners
-        val shape = GlassShape(0f, 0f, bounds.width() / density, bounds.height() / density,
+        val shape = look.form?.shape ?: GlassShape(0f, 0f, bounds.width() / density, bounds.height() / density,
                 topLeft, topRight, bottomRight, bottomLeft)
-        pane.prepare(GlassOrder(look.style, GlassCut(shape), listOf(look.tint), place), behind)
+        val turn = look.form?.degrees ?: 0f
+        pane.prepare(GlassOrder(look.style, GlassCut(shape), listOf(look.tint),
+                place.turned(turn, shape.centerX, shape.centerY)), behind)
         canvas.save()
         canvas.translate(bounds.left.toFloat(), bounds.top.toFloat())
         canvas.scale(density, density)
+        canvas.rotate(turn, shape.centerX, shape.centerY)
         pane.draw(canvas, strength / 255f)
         canvas.restore()
     }

@@ -50,7 +50,12 @@ object TransportRow {
     val allFaces = faces + setOf(EXPRESSIVE, MATERIAL) + SceneFaces.WITH_BUTTONS
 
     /** The glass that the buttons of [face] are made of, or null when they are painted. */
-    fun glass(face: String, style: String?): GlassLook? = GlassLook.of(style).takeIf { face in allFaces }
+    fun glass(face: String, style: String?): GlassLook? =
+            GlassLook.ofButton(style)?.takeIf { face in allFaces }
+
+    /** The glass that the buttons of [face] lie on, painted themselves, or null when there is none. */
+    fun sheet(face: String, style: String?): GlassLook? =
+            GlassLook.of(style)?.takeIf { face in allFaces && it.sheet }
 
     // Scale the Tile's typography and buttons on small round screens.
     fun tileScale(screenDp: Float) = minOf(1f, screenDp / 208f)
@@ -95,7 +100,7 @@ object TransportRow {
         val bezel = radius - 5f
         val curved = round && placement.followsCurve
         val spread = placement == MiniButtonPlacement.SPREAD
-        val capsule = shape == "circle" || shape.startsWith("pill")
+        val capsule = shape == "circle" || shape.startsWith("pill") || shape in MiniButtonForms.values
         val gap = if (count == 3) minOf(11f, screenDp * .055f) else minOf(18f, screenDp * .09f)
         val preferredTop = when (count) {
             1 -> .79f

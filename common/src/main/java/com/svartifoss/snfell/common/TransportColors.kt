@@ -3,20 +3,26 @@ package com.svartifoss.snfell.common
 import com.svartifoss.snfell.common.color.AlbumColorScheme
 import com.svartifoss.snfell.common.color.Hct
 import com.svartifoss.snfell.common.color.Legibility
+import com.svartifoss.snfell.common.glass.GlassLook
+import com.svartifoss.snfell.common.glass.GlassTint
+import com.svartifoss.snfell.common.glass.GlassTone
 import com.svartifoss.snfell.common.scene.SceneFaces
 import kotlin.math.abs
 
 /**
  * What previous, play and next are painted with, for the watch and the phone's picture of it. The
  * layouts with such buttons share the styles, and each has a look of its own that it was drawn with.
- * Glass is not painted, see `GlassLook`.
+ * Buttons of glass are not painted, see [GlassLook], but those that lie on a sheet of it are.
  *
  * A colour of 0 paints nothing.
  */
 data class TransportColors(
         val fill: Int, val ink: Int, val sideFill: Int, val sideInk: Int,
         /** A line around play, and one around previous and next. */
-        val line: Int = 0, val sideLine: Int = 0
+        val line: Int = 0, val sideLine: Int = 0,
+        /** The part of the ring around play that is played, and the rest of it. 0 is the layout's own
+         *  colour, which is made for the cover and not for glass. */
+        val ring: Int = 0, val ringRest: Int = 0
 ) {
     companion object {
         /** The look of the layout itself. Any value that is not known counts as this one. */
@@ -57,6 +63,13 @@ data class TransportColors(
         private const val SHADE = 0xB8101012.toInt()
         private const val SHADE_OVER_WHITE = .086
 
+        /** How dark a light sheet of glass gets and how light a dark one, as a luminance. */
+        private const val LIGHT_SHEET = .36
+        private const val DARK_SHEET = .13
+
+        /** How strong the part of the ring is that is not played yet. */
+        private const val RING_REST = 0x38
+
         /** How much [FULL_COLOR] strengthens the colour of a dull cover, and how far it goes. */
         private const val STRONGER = 3.0
         private const val STRONG_CHROMA = 64.0
@@ -82,8 +95,21 @@ data class TransportColors(
                 OUTLINE -> lines(face, PURE_WHITE)
                 ACCENT_OUTLINE -> lines(face, progress)
                 ICONS_ONLY -> all(0, PURE_WHITE)
-                else -> own(face, accent, others)
+                else -> TransportRow.sheet(face, style)?.let { onSheet(it, accent, progress) }
+                        ?: own(face, accent, others)
             }
+        }
+
+        /** Play in the colour of the cover, on glass that is lighter or darker than it. */
+        private fun onSheet(look: GlassLook, accent: Int, progress: Int): TransportColors {
+            val light = look.tone == GlassTone.LIGHT
+            val ink = GlassTint.sheet(look.tone, accent).ink
+            return TransportColors(
+                    Legibility.withTone(accent, if (light) 58.0 else 80.0), Legibility.withTone(accent, 8.0),
+                    0, ink,
+                    ring = Legibility.onLuminance(progress,
+                            if (light) LIGHT_SHEET else DARK_SHEET, Legibility.GLYPH),
+                    ringRest = ink and 0xFFFFFF or (RING_REST shl 24))
         }
 
         private fun all(fill: Int, ink: Int) = TransportColors(fill, ink, fill, ink)

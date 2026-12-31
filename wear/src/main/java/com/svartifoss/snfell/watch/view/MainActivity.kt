@@ -129,6 +129,8 @@ import com.svartifoss.snfell.common.FaceGeometry
 import com.svartifoss.snfell.common.BitmapBlur
 import com.svartifoss.snfell.common.ActivityVisibility
 import com.svartifoss.snfell.common.MiniButtonCorners
+import com.svartifoss.snfell.common.MiniButtonForm
+import com.svartifoss.snfell.common.MiniButtonForms
 import com.svartifoss.snfell.common.MiniButtonPlacement
 import com.svartifoss.snfell.common.MiniButtonSurfaces
 import com.svartifoss.snfell.common.MiscPreferences
@@ -5244,18 +5246,21 @@ class MainActivity : WearCompanionWatchActivity(),
         val heightPx = paramsHeight?.toFloat()
                 ?: if (button.height > 0) button.height.toFloat()
                 else (if (screenFace in composeFaces) 38f else 42f) * density
+        val form = miniButtonForm(button, heightPx / density)
         val glass = surface.glass
         button.background = when {
             glass != null -> (button.background as? GlassButtonDrawable ?: GlassButtonDrawable(button))
                     .apply {
                         show(glass, GlassTint(surface.fillArgb, surface.iconTintArgb ?: Color.WHITE),
-                                MiniButtonCorners.of(screenButtonsShape, heightPx / density))
+                                MiniButtonCorners.of(screenButtonsShape, heightPx / density), form)
                         behind = glassBackdrop.pictureFor(glass)
                     }
-            surface.followsFaceNeutral -> neutralMiniButtonBackground()
+            surface.followsFaceNeutral -> neutralMiniButtonBackground(form)
             // Neither a fill nor a stroke: an icon on its own, with no shape to paint at all.
             // Distinct from a transparent fill, which still carries the button's outline.
             surface.fillArgb == 0 && surface.strokeArgb == 0 -> null
+            form != null -> MiniButtonFormDrawable(form, density, surface.fillArgb, surface.strokeArgb,
+                    surface.strokeWidthDp)
             else -> GradientDrawable().apply {
                 shape = GradientDrawable.RECTANGLE
                 setColor(surface.fillArgb)
@@ -5275,6 +5280,14 @@ class MainActivity : WearCompanionWatchActivity(),
 
         (button.background as? GradientDrawable)?.let { applyButtonShape(it, heightPx, density) }
     }
+
+    /** The form of a mini button [size] dp large that is no rectangle, by its place among the ones
+     *  that are shown, or null. */
+    private fun miniButtonForm(button: ImageView, size: Float): MiniButtonForm? = MiniButtonForms.of(
+            screenButtonsShape,
+            screenButtonViews().map { it.second }.filter { it.visibility == View.VISIBLE }
+                    .indexOf(button).coerceAtLeast(0),
+            size)
 
     private fun applyButtonShape(drawable: GradientDrawable, heightPx: Float, density: Float) {
         drawable.shape = GradientDrawable.RECTANGLE
@@ -5304,8 +5317,14 @@ class MainActivity : WearCompanionWatchActivity(),
      *  now-playing face - the appearance is the user's own choice, not something the layout
      *  dictates (a face used to force e.g. square Studio pills). It still adapts to the explicit
      *  ScreenTheme choice (minimal/amoled/contrast) since that is a separate user setting. */
-    private fun neutralMiniButtonBackground(): android.graphics.drawable.Drawable {
+    private fun neutralMiniButtonBackground(form: MiniButtonForm?): android.graphics.drawable.Drawable {
         val density = resources.displayMetrics.density
+        if (form != null) return when (screenTheme) {
+            ScreenTheme.MINIMAL, ScreenTheme.AMOLED ->
+                MiniButtonFormDrawable(form, density, Color.TRANSPARENT, 0x66FFFFFF, 1f)
+            ScreenTheme.CONTRAST -> MiniButtonFormDrawable(form, density, Color.BLACK, Color.WHITE, 2f)
+            else -> MiniButtonFormDrawable(form, density, getColor(R.color.glass_surface_fill))
+        }
         return when (screenTheme) {
             ScreenTheme.MINIMAL, ScreenTheme.AMOLED -> capsule(
                     Color.TRANSPARENT,
@@ -6038,11 +6057,12 @@ class MainActivity : WearCompanionWatchActivity(),
         GlassBackdrop(lifecycleScope, onReady = ::publishGlass)
     }
 
-    /** The glass that this layout's playback buttons are made of, if they are. */
-    private fun playbackGlass(): GlassStyle? =
-            TransportRow.glass(screenFace, faceState.value.transportStyle)?.style
+    /** The glass that this layout's playback buttons are made of or lie on, if there is any. */
+    private fun playbackGlass(): GlassStyle? = faceState.value.transportStyle.let {
+        TransportRow.glass(screenFace, it) ?: TransportRow.sheet(screenFace, it)
+    }?.style
 
-    private fun miniButtonGlass(): GlassStyle? = GlassLook.of(screenButtonsBgStyle)?.style
+    private fun miniButtonGlass(): GlassStyle? = GlassLook.ofButton(screenButtonsBgStyle)?.style
 
     /**
      * Has the picture behind the glass controls made again. It is called with the background,
@@ -9638,7 +9658,10 @@ class MainActivity : WearCompanionWatchActivity(),
         val heightPx = (button.layoutParams?.height ?: 0).takeIf { it > 0 }?.toFloat()
                 ?: if (button.height > 0) button.height.toFloat()
                 else (if (screenFace in composeFaces) 38f else 42f) * density
-        button.background = GradientDrawable().apply {
+        val form = miniButtonForm(button, heightPx / density)
+        button.background = if (form != null) {
+            MiniButtonFormDrawable(form, density, pressed, surface.strokeArgb, surface.strokeWidthDp)
+        } else GradientDrawable().apply {
             setColor(pressed)
             if (surface.strokeArgb != 0 && surface.strokeWidthDp > 0f) {
                 setStroke((surface.strokeWidthDp * density).roundToInt(), surface.strokeArgb)

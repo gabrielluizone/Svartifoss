@@ -63,6 +63,11 @@ class MiniButtonSurfacesTest {
         assertEquals(MiniButtonSurfaces.resolve("clear_glass_dark", palette),
                 MiniButtonSurfaces.resolve("clear_glass", palette))
         assertNull(MiniButtonSurfaces.resolve("glass", palette).glass)
+        // A sheet for the playback buttons is no look of a single button either.
+        for (sheet in listOf("glass_pill_light", "glass_pill_dark")) {
+            assertNull(MiniButtonSurfaces.resolve(sheet, palette).glass)
+            assertTrue(MiniButtonSurfaces.resolve(sheet, palette).followsFaceNeutral)
+        }
     }
 
     @Test

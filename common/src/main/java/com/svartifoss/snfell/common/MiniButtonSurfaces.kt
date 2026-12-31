@@ -143,7 +143,7 @@ object MiniButtonSurfaces {
         "solid_exp_album" ->
             solidSurface(palette.expressiveAlbum, SOLID_EXPRESSIVE_ALPHA, force = true)
 
-        else -> GlassLook.of(style)?.let { glassSurface(it, palette.albumAccent) }
+        else -> GlassLook.ofButton(style)?.let { glassSurface(it, palette.albumAccent) }
                 ?: Surface(followsFaceNeutral = true)
     }
 

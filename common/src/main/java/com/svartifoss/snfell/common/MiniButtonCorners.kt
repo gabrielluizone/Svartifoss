@@ -1,7 +1,8 @@
 package com.svartifoss.snfell.common
 
 /** How round a mini button is, for every value of `screen_buttons_shape`. The watch and the phone's
- *  picture of it both ask here, and so does the glass, which has to know its own outline. */
+ *  picture of it both ask here, and so does the glass, which has to know its own outline. A button that
+ *  is no rectangle is in [MiniButtonForms]. */
 object MiniButtonCorners {
 
     /** More than half of any button: the ends of a pill are half circles, whatever it measures. */
@@ -44,7 +45,7 @@ object MiniButtonCorners {
             "circle", "square", "rounded_square_soft", "rounded_square_medium", "drop", "squircle",
             "leaf", "leaf_reverse", "drop_reverse", "pebble", "arch", "shield", "arch_reverse",
             "shield_reverse", "cushion", "pebble_reverse", "bullet", "bullet_right", "tab", "banner",
-            "teardrop")
+            "teardrop") + MiniButtonForms.values
 
     private fun all(radius: Float) = List(4) { radius }
 }

@@ -107,8 +107,8 @@ class GlassPane {
         edges.clear()
         lines.clear()
         shapes.forEach {
-            add(edges.next(), it, 0f)
-            add(lines.next(), it, GlassRecipe.RIM_WIDTH / 2f)
+            edges.next().addOutline(it)
+            lines.next().addOutline(it, GlassRecipe.RIM_WIDTH / 2f)
         }
     }
 
@@ -147,12 +147,13 @@ class GlassPane {
     }
 
     private fun drawPlain(canvas: Canvas, order: GlassOrder, strength: Int, edge: Path?) {
-        order.cut.pieces.forEachIndexed { i, piece ->
+        // While it parts, the pieces it will be are the nearest that a plain shape comes to it.
+        (order.cut.shapes ?: order.cut.pieces).forEachIndexed { i, piece ->
             plainPaint.color = order.tints[i].shownColor
             plainPaint.alpha = (strength * PLAIN).roundToInt()
             if (edge == null) {
                 piecePath.rewind()
-                add(piecePath, piece, 0f)
+                piecePath.addOutline(piece)
             }
             canvas.drawPath(edge ?: piecePath, plainPaint)
         }
@@ -162,14 +163,6 @@ class GlassPane {
             BitmapShader(bitmap, Shader.TileMode.CLAMP, Shader.TileMode.CLAMP).apply {
                 setLocalMatrix(matrix)
             }
-
-    private fun add(path: Path, shape: GlassShape, inset: Float) {
-        to.set(shape.left + inset, shape.top + inset, shape.right - inset, shape.bottom - inset)
-        val most = shape.half
-        fun corner(radius: Float) = (minOf(radius, most) - inset).coerceAtLeast(0f)
-        val corners = floatArrayOf(shape.topLeft, shape.topRight, shape.bottomRight, shape.bottomLeft)
-        path.addRoundRect(to, FloatArray(8) { corner(corners[it / 2]) }, Path.Direction.CW)
-    }
 
     companion object {
         /** How wide the line of light is, for a caller that gives [draw] a path of its own. */

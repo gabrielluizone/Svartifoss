@@ -74,6 +74,10 @@ object GlassRow {
         return GlassCut(pieces, whole, open)
     }
 
+    /** The corners of a play button that is a circle while the music is paused and a square while it
+     *  plays, as a part of its size. */
+    fun cornerAt(open: Float): Float = .5f + (CORNER - .5f) * open
+
     /**
      * The buttons of a layout with a row of its own ([TransportRow.faces]), on a screen [screen] dp
      * large, in the room of the opaque ones.
@@ -99,7 +103,7 @@ object GlassRow {
         val after = step(true, next)
         val half = height * (1f + MIDDLE_RISES * middle) / 2f
         val play = GlassShape(screen / 2f - half, y - half, screen / 2f + half, y + half,
-                height * (.5f + (CORNER - .5f) * open))
+                height * cornerAt(open))
         return GlassButtons(before, play, after, listOf(GlassCut(listOf(before, after)), GlassCut(play)))
     }
 

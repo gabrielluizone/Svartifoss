@@ -6,6 +6,8 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import kotlin.math.abs
+import kotlin.math.cos
+import kotlin.math.sin
 
 class GlassBakerTest {
     private val baker = GlassBaker()
@@ -63,6 +65,58 @@ class GlassBakerTest {
                 }
             }
         }
+    }
+
+    /** Previous and next on a sheet have nothing around them to be found by. */
+    @Test
+    fun theIconsOnASheetCanBeReadOverEveryPicture() {
+        val style = GlassStyle.SOFT
+        for ((name, raw) in pictures) {
+            val picture = raw.softenedFor(style)
+            for (accent in accents) for (tone in listOf(GlassTone.LIGHT, GlassTone.DARK)) {
+                val cut = GlassSheet.expressive(side.toFloat())
+                val tint = GlassTint.sheet(tone, accent)
+                baker.bake(GlassOrder(style, cut, listOf(tint, tint)), picture)
+                for (piece in cut.pieces) {
+                    val seen = ArrayList<Float>()
+                    for (dy in -10..10 step 2) for (dx in -10..10 step 2) seen += contrast(luminance(tint.ink),
+                            luminance(colorAt((piece.centerX + dx).toInt(), (piece.centerY + dy).toInt())))
+                    seen.sort()
+                    assertTrue("$tone over $name, accent ${Integer.toHexString(accent)}: ${seen[6]}",
+                            seen[6] >= 4f)
+                }
+            }
+        }
+    }
+
+    @Test
+    fun glassWithLobesFillsThemAndNothingElse() {
+        val shape = GlassShape.lobed(60f, 60f, 22f, GlassLobes(4, .2f))
+        baker.bake(GlassOrder(GlassStyle.CLEAR, GlassCut(shape), listOf(GlassTint.dark(accents[0]))),
+                pictures.getValue("checks"))
+        for (y in baker.top until baker.top + baker.height) for (x in baker.left until baker.left + baker.width) {
+            val distance = shape.distance(x + .5f, y + .5f)
+            if (distance < 1.4f) assertTrue("$x $y", colorAt(x, y) != 0)
+            // Between two lobes a row can leave the glass and come back to it.
+            if (distance > 8f) assertEquals("$x $y", 0, colorAt(x, y))
+        }
+    }
+
+    /** A button that is turned shows what is behind it, and not what is beside it. */
+    @Test
+    fun aPlaceTurnsAroundAnyPointOfTheCut() {
+        val place = GlassPlace(100f, 40f, 15f)
+        assertEquals(place, place.turned(0f, 20f, 20f))
+        val turned = place.turned(-40f, 20f, 20f)
+        fun GlassPlace.shows(x: Float, y: Float): Pair<Float, Float> {
+            val angle = Math.toRadians(degrees.toDouble())
+            return this.x + (cos(angle) * x - sin(angle) * y).toFloat() to
+                    this.y + (sin(angle) * x + cos(angle) * y).toFloat()
+        }
+        assertEquals(-25f, turned.degrees, 0f)
+        val (x, y) = place.shows(20f, 20f)
+        assertEquals(x, turned.shows(20f, 20f).first, .001f)
+        assertEquals(y, turned.shows(20f, 20f).second, .001f)
     }
 
     /** It is worked out while the screen is drawn, where a mistake would close the app. */

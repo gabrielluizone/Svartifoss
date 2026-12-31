@@ -44,13 +44,18 @@ class PlayerControlsTest {
     @Test
     fun glassIsForTheLayoutsWithARowOfButtonsAndNothingElseIsGlass() {
         for (face in listOf("now_playing", "kitkat", "expressive", "material")) {
-            for (look in GlassLook.entries) assertEquals(look, TransportRow.glass(face, look.value))
+            for (look in GlassLook.entries) {
+                assertEquals(look.takeIf { !it.sheet }, TransportRow.glass(face, look.value))
+                assertEquals(look.takeIf { it.sheet }, TransportRow.sheet(face, look.value))
+            }
             for (opaque in TransportColors.styles + listOf(TransportColors.OWN, "", null)) {
                 assertNull(face, TransportRow.glass(face, opaque))
+                assertNull(face, TransportRow.sheet(face, opaque))
             }
         }
         for (face in listOf("classic", "poster", "chat")) {
             assertNull(face, TransportRow.glass(face, GlassLook.CLEAR.value))
+            assertNull(face, TransportRow.sheet(face, GlassLook.PILL_DARK.value))
         }
     }
 

@@ -3,6 +3,7 @@ package com.svartifoss.snfell.common
 import com.svartifoss.snfell.common.color.Hct
 import com.svartifoss.snfell.common.color.Legibility
 import com.svartifoss.snfell.common.glass.GlassLook
+import com.svartifoss.snfell.common.glass.GlassTint
 import com.svartifoss.snfell.common.scene.SceneFaces
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotEquals
@@ -85,6 +86,26 @@ class TransportColorsTest {
                     }
                 }
             }
+        }
+    }
+
+    /** On a sheet of glass play is the one button that is solid, and the ring has to be seen too. */
+    @Test
+    fun aSheetOfGlassCarriesASolidPlayAndTwoIcons() {
+        val sheets = GlassLook.entries.filter { it.sheet }
+        for (cover in covers) for (face in TransportRow.allFaces) for (look in sheets) {
+            val colors = of(look.value, cover, listOf(blue, gray), face)
+            val glass = GlassTint.sheet(look.tone, cover)
+            val said = "$face ${look.value} on ${cover.toUInt().toString(16)}"
+            assertEquals(said, 0, colors.sideFill)
+            assertEquals(said, glass.ink, colors.sideInk)
+            assertTrue(said, Legibility.ratio(colors.fill, colors.ink) >= Legibility.TEXT)
+            assertTrue(said, Legibility.ratio(glass.color, colors.fill) >= 2.0)
+            assertTrue(said, Legibility.ratio(glass.color, colors.ring) >= Legibility.GLYPH - .01)
+            assertTrue(said, colors.ringRest ushr 24 in 1..0x60)
+        }
+        for (style in TransportColors.styles + TransportColors.OWN) for (face in faces) {
+            assertEquals(0, of(style, face = face).ring)
         }
     }
 

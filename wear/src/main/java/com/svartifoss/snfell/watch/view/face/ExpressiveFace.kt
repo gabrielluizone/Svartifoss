@@ -78,6 +78,7 @@ import com.svartifoss.snfell.common.glass.GlassLook
 import com.svartifoss.snfell.common.glass.GlassPane
 import com.svartifoss.snfell.common.glass.GlassRowTints
 import com.svartifoss.snfell.common.glass.GlassShape
+import com.svartifoss.snfell.common.glass.GlassSheet
 import com.svartifoss.snfell.common.glass.GlassStyle
 import com.svartifoss.snfell.common.glass.GlassTint
 import androidx.wear.compose.material3.Icon
@@ -158,6 +159,10 @@ fun ExpressiveFace(state: NowPlayingFaceState, listener: NowPlayingFaceListener)
         val glassTints = remember(glass, surfaceAccent) {
             glass?.let { GlassRowTints(it.tone, surfaceAccent) }
         }
+        val sheet = TransportRow.sheet(TransportRow.EXPRESSIVE, state.transportStyle)
+                ?.takeIf { state.showControls }
+        // A sheet comes nearer to the text than the ring does.
+        val textTop = EXPRESSIVE_TEXT_TOP_FRACTION - if (sheet == null) 0f else GlassSheet.LIFT
 
         // Keep metadata in the same band as the ambient composition: visually centered between
         // the clock and the transport row instead of crowding the clock at the bezel.
@@ -183,7 +188,7 @@ fun ExpressiveFace(state: NowPlayingFaceState, listener: NowPlayingFaceListener)
             val insets = state.blockLineInsets(
                     screen,
                     BlockAnchor.TOP,
-                    EXPRESSIVE_TEXT_TOP_FRACTION,
+                    textTop,
                     listOf(EXPRESSIVE_TITLE_LINE_DP.dp, EXPRESSIVE_ARTIST_ROW_DP.dp),
                     floor = titleHorizontalPadding)
             Column(
@@ -192,8 +197,7 @@ fun ExpressiveFace(state: NowPlayingFaceState, listener: NowPlayingFaceListener)
                             .padding(horizontal = insets.outer)
                             .padding(vertical = state.blockSafeVerticalInset(screen))
                             .padding(
-                                    top = state.blockDesignedTopPadding(
-                                            screen * EXPRESSIVE_TEXT_TOP_FRACTION))
+                                    top = state.blockDesignedTopPadding(screen * textTop))
                             // Bound the title block to the top section (17% top margin down to the
                             // ring top) and clip. Without this, a two-line "wrap" title plus artist
                             // spills past the ring top and paints over the transport row; clipping a
@@ -251,6 +255,9 @@ fun ExpressiveFace(state: NowPlayingFaceState, listener: NowPlayingFaceListener)
             }
         }
 
+        if (sheet != null) {
+            TransportSheet(sheet, remember(screen) { GlassSheet.expressive(screen.value) }, screen, state)
+        }
         Row(
                 modifier = Modifier.align(Alignment.Center),
                 verticalAlignment = Alignment.CenterVertically,
@@ -283,6 +290,8 @@ fun ExpressiveFace(state: NowPlayingFaceState, listener: NowPlayingFaceListener)
                     cookieSize = metrics.cookie,
                     ringStroke = metrics.ringStroke,
                     colors = colors,
+                    ringColor = Color(if (sheet == null) state.progressColor else colors.ring),
+                    ringRest = if (sheet == null) Color.White.copy(alpha = 0.30f) else Color(colors.ringRest),
                     iconAlpha = expressiveIconAlpha,
                     iconScale = themeTokens.iconScale,
                     glass = glass,
@@ -697,19 +706,18 @@ private data class ExpressiveMetrics(
         val side: Dp, val sideHeight: Dp, val cookieBox: Dp, val cookie: Dp, val spacing: Dp,
         val ringStroke: Dp)
 
-private fun expressiveMetrics(screen: Dp): ExpressiveMetrics {
-    val large = screen >= 225.dp
-    return ExpressiveMetrics(
-            side = if (large) 48.dp else 42.dp,
+private fun expressiveMetrics(screen: Dp): ExpressiveMetrics = FaceGeometry.Expressive.run {
+    ExpressiveMetrics(
+            side = sideDp(screen.value).dp,
             // TALLER than wide: the sides read as vertically-oriented capsules (CircleShape on a
             // non-square box rounds the top and bottom into semicircles), hugging the round bezel
             // like the Wear OS media reference's prev/next buttons - not full circles, and squeezed
             // top-to-bottom rather than side-to-side.
-            sideHeight = if (large) 58.dp else 50.dp,
-            cookieBox = if (large) 78.dp else 62.dp,
+            sideHeight = sideHeightDp(screen.value).dp,
+            cookieBox = ringBoxDp(screen.value).dp,
             cookie = CenterTouchSize.cookieDp(screen.value).dp,
-            spacing = 4.dp,
-            ringStroke = if (large) 4.dp else 3.dp
+            spacing = SPACING_DP.dp,
+            ringStroke = ringStrokeDp(screen.value).dp
     )
 }
 
@@ -813,6 +821,8 @@ private fun CookiePlayButton(
         cookieSize: Dp,
         ringStroke: Dp,
         colors: TransportColors,
+        ringColor: Color,
+        ringRest: Color,
         listener: NowPlayingFaceListener,
         group: TransportPressGroup,
         scrubFraction: Float?,
@@ -926,7 +936,7 @@ private fun CookiePlayButton(
                 val phase = spin.value % 360f
                 if (trackFrom < 360f) {
                     drawContourStroke(center, baseRadius, ringModulation, trackFrom, 360f,
-                            Color.White.copy(alpha = 0.30f), stroke, phaseDeg = phase)
+                            ringRest, stroke, phaseDeg = phase)
                 }
 
                 // Played portion: 12 o'clock to just before the playhead, in the progress colour.
@@ -934,7 +944,7 @@ private fun CookiePlayButton(
                 // scrub still works via the sweep + time readout).
                 if (sweep > halfGap) {
                     drawContourStroke(center, baseRadius, ringModulation, 0f, sweep - halfGap,
-                            Color(state.progressColor), stroke, phaseDeg = phase)
+                            ringColor, stroke, phaseDeg = phase)
                 }
             }
 

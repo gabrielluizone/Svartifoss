@@ -610,7 +610,9 @@ test("a theme with one of the new button styles asks for the app version that ca
         ["wear_transport_style", "clear_glass"],
         ["wear_transport_style", "frosted_glass_dark"],
         ["wear_transport_style", "two_colors"],
+        ["wear_transport_style", "glass_pill_light"],
         ["screen_buttons_bg_style", "clear_glass_light"],
+        ["screen_buttons_shape", "mixed_shapes"],
     ]) {
         const document = approvedDocument({ baseFace: "expressive" });
         const profile = JSON.parse(document.data.profileJson);

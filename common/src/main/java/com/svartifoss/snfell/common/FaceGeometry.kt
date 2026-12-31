@@ -892,6 +892,18 @@ object FaceGeometry {
         const val RING_MODULATION = 0.03f
         const val RING_GAP_DEGREES = 7f
 
+        /** The row in dp: previous, play in the box of its ring, and next. A watch of 225 dp or more
+         *  has larger ones. The two at the sides are higher than wide. */
+        fun sideDp(screenDp: Float): Float = if (screenDp >= 225f) 48f else 42f
+        fun sideHeightDp(screenDp: Float): Float = if (screenDp >= 225f) 58f else 50f
+        fun ringBoxDp(screenDp: Float): Float = if (screenDp >= 225f) 78f else 62f
+        fun ringStrokeDp(screenDp: Float): Float = if (screenDp >= 225f) 4f else 3f
+        const val SPACING_DP = 4f
+
+        /** How far the middle of previous and next is from the middle of the screen. */
+        fun sideOffsetDp(screenDp: Float): Float =
+                ringBoxDp(screenDp) / 2f + SPACING_DP + sideDp(screenDp) / 2f
+
         /** Where the track text hangs from, as a fraction of the screen. */
         const val TEXT_TOP_FRACTION = .17f
 

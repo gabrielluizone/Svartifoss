@@ -25,6 +25,8 @@ internal object AppearanceOptionCatalog {
                     R.array.player_shading_style_extra_values),
             Extension("screen_buttons_shape", R.array.screen_buttons_shape_extra_entries,
                     R.array.screen_buttons_shape_extra_values),
+            Extension("screen_buttons_shape", R.array.screen_buttons_form_entries,
+                    R.array.screen_buttons_form_values, after = "pill"),
             Extension("screen_buttons_bg_style", R.array.screen_buttons_bg_glass_entries,
                     R.array.screen_buttons_bg_glass_values, after = MiniButtonSurfaces.FOLLOW_FACE),
             Extension("wear_accent_floor", R.array.wear_accent_floor_extra_entries,

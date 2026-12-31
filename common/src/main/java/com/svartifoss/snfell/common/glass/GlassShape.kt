@@ -1,11 +1,21 @@
 package com.svartifoss.snfell.common.glass
 
 import kotlin.math.abs
+import kotlin.math.atan2
+import kotlin.math.cos
 import kotlin.math.max
 import kotlin.math.min
+import kotlin.math.sin
 import kotlin.math.sqrt
 
-/** A rectangle in dp with a radius of its own at each corner. */
+/**
+ * An edge that goes in and out around the middle, as the one of a cookie or of a clover: [count]
+ * lobes, [depth] of the radius deep between them. The first is [turn] radians past the top.
+ */
+data class GlassLobes(val count: Int, val depth: Float, val turn: Float = 0f)
+
+/** A rectangle in dp with a radius of its own at each corner or, with [lobes], a round shape whose
+ *  edge is not a circle. */
 data class GlassShape(
         val left: Float,
         val top: Float,
@@ -14,7 +24,8 @@ data class GlassShape(
         val topLeft: Float,
         val topRight: Float = topLeft,
         val bottomRight: Float = topLeft,
-        val bottomLeft: Float = topLeft
+        val bottomLeft: Float = topLeft,
+        val lobes: GlassLobes? = null
 ) {
     val width = right - left
     val height = bottom - top
@@ -32,6 +43,11 @@ data class GlassShape(
     fun distance(x: Float, y: Float): Float {
         val fromX = x - centerX
         val fromY = y - centerY
+        if (lobes != null) {
+            val reach = reach(fromX, fromY)
+            val steep = steepness(fromX, fromY) / reach
+            return (sqrt(fromX * fromX + fromY * fromY) - reach) / sqrt(1f + steep * steep)
+        }
         val corner = cornerAt(fromX, fromY)
         val overX = abs(fromX) - halfWidth + corner
         val overY = abs(fromY) - halfHeight + corner
@@ -43,6 +59,16 @@ data class GlassShape(
     internal fun slope(x: Float, y: Float, into: FloatArray) {
         val fromX = x - centerX
         val fromY = y - centerY
+        if (lobes != null) {
+            // Straight out from the middle, less what the edge leans to one side.
+            val lean = steepness(fromX, fromY) / reach(fromX, fromY)
+            val awayX = fromX + lean * fromY
+            val awayY = fromY - lean * fromX
+            val length = max(.001f, sqrt(awayX * awayX + awayY * awayY))
+            into[0] = awayX / length
+            into[1] = awayY / length
+            return
+        }
         val corner = cornerAt(fromX, fromY)
         val overX = abs(fromX) - halfWidth + corner
         val overY = abs(fromY) - halfHeight + corner
@@ -57,6 +83,22 @@ data class GlassShape(
         into[1] = if (fromY < 0f) -outY else outY
     }
 
+    /** How far the edge is from the middle in the direction of a point, for a shape with [lobes]. */
+    private fun reach(fromX: Float, fromY: Float): Float = reachAt(atan2(fromX, -fromY))
+
+    /** The same for [angle], in radians clockwise from the top. */
+    fun reachAt(angle: Float): Float {
+        val lobes = lobes ?: return half
+        return half * (1f - lobes.depth * (1f - cos(lobes.count * (angle - lobes.turn))) / 2f)
+    }
+
+    /** How fast [reach] changes with the direction. */
+    private fun steepness(fromX: Float, fromY: Float): Float {
+        val lobes = lobes ?: return 0f
+        return -half * lobes.depth * lobes.count / 2f *
+                sin(lobes.count * (atan2(fromX, -fromY) - lobes.turn))
+    }
+
     private fun cornerAt(fromX: Float, fromY: Float): Float = min(half,
             if (fromX < 0f) (if (fromY < 0f) topLeft else bottomLeft)
             else if (fromY < 0f) topRight else bottomRight)
@@ -64,6 +106,10 @@ data class GlassShape(
     companion object {
         fun circle(centerX: Float, centerY: Float, radius: Float) = GlassShape(centerX - radius,
                 centerY - radius, centerX + radius, centerY + radius, radius)
+
+        /** A round shape with [lobes], [radius] dp from its middle to the end of a lobe. */
+        fun lobed(centerX: Float, centerY: Float, radius: Float, lobes: GlassLobes) =
+                circle(centerX, centerY, radius).copy(lobes = lobes)
     }
 }
 

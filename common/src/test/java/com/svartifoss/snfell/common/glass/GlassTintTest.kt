@@ -24,6 +24,16 @@ class GlassTintTest {
         }
     }
 
+    /** Previous and next are nothing but icons on a sheet, so they have to be read from further away. */
+    @Test
+    fun aSheetIsNearlyWhiteOrNearlyBlack() {
+        for (accent in accents) for (tone in listOf(GlassTone.LIGHT, GlassTone.DARK)) {
+            val sheet = GlassTint.sheet(tone, accent)
+            assertTrue(contrast(luminance(sheet.color), luminance(sheet.ink)) >= 9f)
+            assertEquals(tone == GlassTone.LIGHT, luminance(sheet.color) > .5f)
+        }
+    }
+
     @Test
     fun aTintOnItsWayIsBetweenTheTwo() {
         val from = GlassTint(0xFF000000.toInt(), 0xFFFFFFFF.toInt())
@@ -49,12 +59,16 @@ class GlassTintTest {
     @Test
     fun theStoredValuesNeverChange() {
         assertEquals(listOf("clear_glass", "clear_glass_light", "clear_glass_dark",
-                "frosted_glass", "frosted_glass_light", "frosted_glass_dark"), GlassLook.entries.map { it.value })
+                "frosted_glass", "frosted_glass_light", "frosted_glass_dark",
+                "glass_pill_light", "glass_pill_dark"), GlassLook.entries.map { it.value })
         // The names of older, plain looks that have the word in them.
         for (other in listOf("glass", "uniform_glass", "uniform_glass_light", "filled", "", null)) {
             assertNull(GlassLook.of(other))
         }
         assertEquals(GlassTone.DARK, GlassLook.of("frosted_glass_dark")!!.tone)
         assertEquals(GlassStyle.CLEAR, GlassLook.of("clear_glass_light")!!.style)
+        for (look in GlassLook.entries) {
+            assertEquals(look.takeIf { !it.sheet }, GlassLook.ofButton(look.value))
+        }
     }
 }

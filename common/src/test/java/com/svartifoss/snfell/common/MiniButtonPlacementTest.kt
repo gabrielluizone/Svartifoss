@@ -166,8 +166,9 @@ class MiniButtonPlacementTest {
     }
 
     @Test
-    fun everyEqualAspectShapeHasItsOwnCorners() {
+    fun everyEqualAspectShapeHasAnOutlineOrItsOwnCorners() {
         MiniButtonCorners.EQUAL_ASPECT.forEach { shape ->
+            if (MiniButtonForms.of(shape, 0, 42f) != null) return@forEach
             val corners = MiniButtonCorners.of(shape, 42f)
             assertEquals(shape, 4, corners.size)
             assertTrue(shape, corners.none { it == MiniButtonCorners.PILL })

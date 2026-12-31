@@ -20,7 +20,7 @@
     }
   },
   "valueSets": {
-    "transportStyle": ["filled", "light", "dark", "dark_sides", "dark_center", "two_colors", "full_color", "white", "translucent", "outline", "accent_outline", "icons_only", "clear_glass", "clear_glass_light", "clear_glass_dark", "frosted_glass", "frosted_glass_light", "frosted_glass_dark"],
+    "transportStyle": ["filled", "light", "dark", "dark_sides", "dark_center", "two_colors", "full_color", "white", "translucent", "outline", "accent_outline", "icons_only", "clear_glass", "clear_glass_light", "clear_glass_dark", "frosted_glass", "frosted_glass_light", "frosted_glass_dark", "glass_pill_light", "glass_pill_dark"],
     "skipGlyph": ["follow", "a", "b", "c", "d"],
     "activityVisibility": ["always", "playing", "paused", "never"],
     "accentFloor": ["off", "whisper", "soft", "standard", "bold", "radiant", "glimmer", "flood", "deep", "hint", "gentle", "rich", "blaze", "horizon", "tide", "ember"],
@@ -36,7 +36,7 @@
     "aodStyle": ["follow", "classic", "expressive", "material", "eclipse", "chrono", "poster", "studio", "immersive", "carousel", "chat", "split", "note", "verse", "artist", "ribbon", "frame", "minute_ring", "hex_frame"],
     "buttonBackground": ["glass", "uniform_glass", "uniform_glass_light", "translucent_album", "translucent_album_exp", "glow_album", "glow_exp", "solid_album", "solid_exp_album", "outline", "outline_exp_album", "transparent", "icon_exp", "clear_glass_light", "clear_glass_dark", "frosted_glass_light", "frosted_glass_dark"],
     "buttonCurve": ["flat", "arc", "curved_gentle", "curved_soft", "curved_medium", "curved", "curved_extreme", "spread", "side_left", "side_right", "side_split", "arc_low", "arc_high", "curved_subtle", "curved_strong"],
-    "buttonShape": ["pill", "circle", "square", "rounded_square_soft", "rounded_square_medium", "squircle", "leaf", "drop", "leaf_reverse", "drop_reverse", "pebble", "arch", "shield", "arch_reverse", "shield_reverse", "pill_wide_small", "pill_wide_medium", "rounded_rect_small", "cushion", "pebble_reverse", "bullet", "bullet_right", "tab", "banner", "teardrop"],
+    "buttonShape": ["pill", "circle", "square", "rounded_square_soft", "rounded_square_medium", "squircle", "leaf", "drop", "leaf_reverse", "drop_reverse", "pebble", "arch", "shield", "arch_reverse", "shield_reverse", "pill_wide_small", "pill_wide_medium", "rounded_rect_small", "cushion", "pebble_reverse", "bullet", "bullet_right", "tab", "banner", "teardrop", "mixed_shapes", "cookie", "clover", "tilted_pill"],
     "coverShape": ["rounded", "square", "squircle", "circle", "superellipse", "leaf", "drop", "arch", "pebble", "shield", "cookie", "moon", "soft", "rounder", "cushion", "leaf_mirrored", "drop_top_right", "drop_bottom_right", "drop_bottom_left", "bullet", "bullet_right", "tab", "banner", "pebble_mirrored"],
     "clockColorMode": ["white", "dynamic", "album", "custom", "black", "grey", "warm_white", "cool_white", "gold", "amber", "rose", "mint", "sky", "lavender"],
     "colorModifier": ["none", "vibrant", "pastel", "warm", "cool", "muted", "deep", "bright", "neon", "greyscale", "earthy", "icy", "sunset", "golden", "rosy", "violet", "verdant", "oceanic"],
