@@ -83,4 +83,37 @@ class PanelPreviewScreenshotTest {
                     sheet.compress(Bitmap.CompressFormat.PNG, 100, it)
                 }
     }
+
+    /** Every scene as the miniature draws it, to look for frames made for a square screen. */
+    @Test
+    fun scenes() {
+        val app = ApplicationProvider.getApplicationContext<Application>()
+        val art = cover(0xFF2B1B4A, 0xFFC4566B, 0xFFF2A65A)
+        val size = 260
+        val across = 8
+        val keys = com.svartifoss.snfell.common.scene.SceneFaces.KEYS.sorted()
+        val sheet = Bitmap.createBitmap(size * across, (size + 20) * ((keys.size + across - 1) / across),
+                Bitmap.Config.ARGB_8888)
+        val canvas = Canvas(sheet).apply { drawColor(0xFF7A7A7E.toInt()) }
+        val name = Paint().apply { color = -1; textSize = 15f }
+        keys.forEachIndexed { index, key ->
+            val preview = WatchPreviewView(ContextThemeWrapper(app, R.style.AppTheme)).apply {
+                setModerationPreviewMode(true)
+                val exactly = View.MeasureSpec.makeMeasureSpec(size, View.MeasureSpec.EXACTLY)
+                measure(exactly, exactly)
+                layout(0, 0, size, size)
+                setNowPlaying(art, "Harbour Lights", "The Long Weekend")
+                showPreference("wear_screen_face", key)
+            }
+            canvas.save()
+            canvas.translate(index % across * size.toFloat(), index / across * (size + 20f))
+            preview.draw(canvas)
+            canvas.drawText(key, 6f, size + 14f, name)
+            canvas.restore()
+        }
+        File(System.getProperty("screenshots.dir") ?: "build/screenshots/mobile", "scenes_sheet.png")
+                .apply { parentFile?.mkdirs() }.outputStream().use {
+                    sheet.compress(Bitmap.CompressFormat.PNG, 100, it)
+                }
+    }
 }
