@@ -496,8 +496,9 @@ class ButtonConfigFragment : Fragment(), FourWayTouchLayout.UserActionListener {
             buttonBinding.buttonTitle.text = buttonTitle
             buttonBinding.buttonIcon.setImageDrawable(icon)
             buttonBinding.root.setOnClickListener {
-                val buttonName = "$buttonTitle button"
-                configureButton(true, buttonCode, buttonName, buttonInfo.supportsLongPress)
+                // The button's own label: an English "<name> button" was the picker's title, and
+                // TalkBack's, in every language.
+                configureButton(true, buttonCode, buttonTitle, buttonInfo.supportsLongPress)
             }
             physicalButtonRows[buttonCode] = PhysicalButtonRow(
                     buttonBinding, buttonTitle, buttonInfo.supportsLongPress)
@@ -622,8 +623,14 @@ class ButtonConfigFragment : Fragment(), FourWayTouchLayout.UserActionListener {
     }
 
     override fun onSingleTap(quadrant: Int) {
-        val quadrantName = ScreenQuadrant.QUADRANT_NAMES[quadrant]
-        val buttonName = "$quadrantName touch"
+        // The translated zone name, as the zone itself is labelled; the picker's title used to be
+        // the English "Left touch" in every language.
+        val buttonName = getString(when (quadrant) {
+            ScreenQuadrant.LEFT -> R.string.touch_zone_left
+            ScreenQuadrant.TOP -> R.string.touch_zone_top
+            ScreenQuadrant.RIGHT -> R.string.touch_zone_right
+            else -> R.string.touch_zone_bottom
+        })
 
         configureButton(false, quadrant, buttonName, true)
     }

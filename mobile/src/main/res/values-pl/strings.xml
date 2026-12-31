@@ -149,7 +149,6 @@
     <string name="action_search">Szukaj muzyki</string>
     <string name="action_open_lyrics">Tekst utworu</string>
     <string name="group_playback_controls">Sterowanie odtwarzaniem</string>
-    <string name="group_streaming_shortcuts">Utwory, albumy i playlisty</string>
     <string name="pick_action">Wybierz akcję</string>
     <string name="action_search_hint">Przeszukaj tę listę</string>
     <string name="action_search_empty">Brak akcji pasujących do wyszukiwania.</string>
@@ -165,7 +164,6 @@
     <string name="actions_intro">Przesuń w górę w odtwarzaczu na zegarku, by otworzyć to menu.</string>
     <string name="actions_favorites_hint">Dodaj blok Ulubione, aby zobaczyć te czynności w szybkim panelu.</string>
     <string name="shortcut_already_saved">Już zapisano jako „%1$s”</string>
-    <string name="actions_quick_panel_section">Szybki panel</string>
     <string name="actions_watch_menu_section">Menu na zegarku</string>
     <plurals name="actions_list_summary">
         <item quantity="one">%1$d akcja · Dotknij, aby edytować · Przytrzymaj i przeciągnij, aby zmienić kolejność</item>
@@ -180,8 +178,6 @@
     <string name="actions_empty">Brak akcji. Użyj przycisku dodawania, aby utworzyć pierwszą.</string>
     <string name="actions_add">Dodaj akcję</string>
     <string name="add_menu_title">Dodaj do menu zegarka</string>
-    <string name="add_menu_subtitle">Wybierz akcję lub wklej link do playlisty, albumu lub utworu.</string>
-    <string name="add_menu_link_hint">Link (Spotify, YouTube Music, Deezer…)</string>
     <string name="add_menu_paste">Wklej</string>
     <string name="add_menu_get_name">Pobierz nazwę z linku</string>
     <string name="add_menu_looking_up">Wyszukiwanie nazwy…</string>
@@ -190,9 +186,6 @@
     <string name="add_menu_add">Dodaj do menu</string>
     <string name="add_menu_already">„%1$s” jest już w menu</string>
     <string name="add_menu_saved_title">Zapisane skróty</string>
-    <string name="add_menu_actions_title">Wybierz akcję</string>
-    <string name="add_menu_actions_desc">Odtwarzanie, głośność, ekrany zegarka, aplikacje, Tasker…</string>
-    <string name="add_menu_or_link">Lub dodaj link</string>
     <string name="add_link_title">Dodaj link</string>
     <string name="add_link_subtitle">Wklej link do playlisty, albumu lub utworu. Zostanie zapisany wśród skrótów strumieniowych i od razu użyty.</string>
     <string name="add_link_use">Użyj tego linku</string>
@@ -203,7 +196,6 @@
     <string name="physical_buttons_unavailable">Ten zegarek nie zgłosił żadnych konfigurowalnych przycisków fizycznych.</string>
     <string name="control_assignment_tap">Dotknięcie: %1$s</string>
     <string name="control_assignment_hold">Przytrzymanie: %1$s</string>
-    <string name="control_assignment_both">Dotknięcie: %1$s · Przytrzymanie: %2$s</string>
     <string name="tap_a_zone_to_configure">Dotknij strefy na zegarku, aby przypisać akcję</string>
     <string name="touch_zone_top">Górna strefa</string>
     <string name="touch_zone_bottom">Dolna strefa</string>
@@ -211,7 +203,6 @@
     <string name="touch_zone_right">Prawa strefa</string>
     <string name="touch_zone_center">Dotknięcie środka</string>
     <string name="touch_zone_action">%1$s: %2$s. Dotknij, aby skonfigurować.</string>
-    <string name="control_assignment_label">%1$s\n%2$s</string>
 
     <string name="swipe_gestures">GESTY PRZESUNIĘCIA</string>
     <string name="tap_a_swipe_to_configure">Dotknij kierunku, aby wybrać, co otwiera</string>
@@ -2153,8 +2144,6 @@
 
     <string name="drawer_version_format">Wersja %1$s</string>
     <string name="drawer_tagline">Aplikacja towarzysząca dla Wear OS</string>
-    <string name="drawer_about_heading">O aplikacji</string>
-    <string name="drawer_about_summary">Svartifoss pozwala sterować muzyką w telefonie z zegarka Wear OS — za pomocą w pełni konfigurowalnego pilota dopasowanego do urządzenia.</string>
     <string name="drawer_name_heading">Nazwa</string>
     <string name="drawer_name_meaning">Svartifoss po islandzku znaczy „Czarny Wodospad” — nazwa pochodzi od wodospadu w Parku Narodowym Vatnajökull, gdzie ciemne kolumny bazaltowe otaczają wąską kaskadę. Jak woda po kamieniu, muzyka przepływa przez aplikację.</string>
     <string name="drawer_support_heading">Wsparcie</string>
@@ -2178,7 +2167,6 @@
     <string name="picker_play_with_app">Odtwórz w aplikacji</string>
     <string name="picker_add_link">Dodaj link</string>
     <string name="picker_add_link_desc">Wklej playlistę, album lub utwór</string>
-    <string name="playlist_shortcuts_empty">Brak skrótów strumieniowania — dodaj je w ustawieniach aplikacji telefonu</string>
     <string name="setting_playlist_shortcuts">Skróty strumieniowe</string>
     <string name="setting_playlist_shortcuts_description">Otwieraj udostępnione linki z zegarka w YouTube Music, Spotify i innych aplikacjach strumieniowych</string>
     <string name="setting_shortcut_artwork">Pobieraj grafikę skrótów online</string>
@@ -2236,11 +2224,8 @@
     <string name="setting_announcements_description">Sporadyczne powiadomienia od dewelopera — nowe wydania i ważne komunikaty. Wysyłane przez Firebase Cloud Messaging; nie ma konta ani listy użytkowników. Domyślnie włączone; możesz wyłączyć w dowolnym momencie.</string>
     <string name="announcement_notification_channel">Ogłoszenia</string>
     <string name="announcement_notification_fallback_title">Svartifoss</string>
-    <string name="playlist_shortcuts_help">Udostępnij playlistę, album lub utwór bezpośrednio do Svartifoss, wklej skopiowany link albo dodaj go ręcznie. Zegarek prosi telefon o otwarcie linku; logowanie do usługi nie jest wymagane.</string>
     <string name="back">Wstecz</string>
     <string name="playlist_shortcuts_beta_badge">BETA</string>
-    <string name="playlist_shortcuts_intro_title">Twoja muzyka, jedno dotknięcie stąd</string>
-    <string name="playlist_shortcuts_yours">Twoje skróty</string>
     <string name="playlist_shortcuts_empty_hint">Dodaj udostępniony link do utworu, albumu lub playlisty, aby był dostępny na zegarku.</string>
     <string name="playlist_shortcuts_add">Dodaj skrót</string>
     <string name="playlist_shortcuts_paste">Wklej link</string>
@@ -2250,11 +2235,7 @@
     <string name="playlist_shortcuts_edit">Edytuj skrót</string>
     <string name="playlist_shortcut_save">Zapisz skrót</string>
     <string name="playlist_shortcut_editor_hint">Wklej jeden link. Svartifoss automatycznie rozpozna aplikację i typ treści.</string>
-    <string name="playlist_shortcut_detection_waiting">Oczekiwanie na link strumieniowy</string>
-    <string name="playlist_shortcut_detection_waiting_hint">Obsługiwane są Spotify, YouTube Music, Apple Music, TIDAL, Deezer i inne.</string>
-    <string name="playlist_shortcut_detected_format">Wykryto: %1$s • %2$s</string>
     <string name="playlist_shortcut_name_hint">Nazwa</string>
-    <string name="playlist_shortcut_link_hint">Link udostępniania lub URI aplikacji</string>
     <string name="playlist_shortcut_play_choice">Za każdym razem wybierasz na zegarku Odtwórz lub Losowo.</string>
     <string name="playlist_source_yt_music">YouTube Music</string>
     <string name="playlist_source_spotify">Spotify</string>
@@ -2295,9 +2276,6 @@
     <string name="playlist_shortcut_clipboard_invalid">Schowek nie zawiera prawidłowego linku strumieniowego</string>
     <string name="playlist_shortcut_name_required">Wpisz nazwę skrótu</string>
     <string name="playlist_shortcut_link_invalid">Wpisz prawidłowy link internetowy lub URI aplikacji</string>
-    <string name="playlist_shortcut_service_invalid">Wklej prawidłowy link, aby wykryć usługę</string>
-    <string name="playlist_shortcut_service_generic">Zgodny link · Android wybierze aplikację</string>
-    <string name="playlist_shortcut_service_installed">%1$s zainstalowany · Gotowy do otwarcia w aplikacji</string>
     <string name="playlist_shortcut_service_not_installed">%1$s niezainstalowany · Można użyć przeglądarki lub zgodnej aplikacji</string>
     <string name="playlist_shortcut_copy_name">Kopia %1$s</string>
     <string name="playlist_shortcut_copy_name_numbered">Kopia %1$s %2$d</string>
@@ -2324,14 +2302,8 @@
     <string name="update_available_title">Dostępny jest Svartifoss %1$s</string>
     <string name="update_notification_text">Dotknij, aby zaktualizować</string>
     <string name="update_available_action">Dostępna aktualizacja</string>
-    <string name="update_installed_phone">Telefon: %1$s</string>
-    <string name="update_installed_versions">Telefon: %1$s · Zegarek: %2$s</string>
     <string name="update_watch_version_unknown">nieznana</string>
-    <string name="update_checking">Sprawdzanie aktualizacji…</string>
-    <string name="update_check_failed">Nie udało się sprawdzić aktualizacji. Sprawdź połączenie i spróbuj ponownie.</string>
-    <string name="update_available_line">Nowa wersja: %1$s (%2$s)</string>
     <string name="update_prerelease_marker">(wersja wstępna)</string>
-    <string name="update_up_to_date">Masz najnowszą wersję (%1$s)</string>
     <string name="update_downloading">Pobieranie… %1$d%%</string>
     <string name="update_connecting_watch">Łączenie z zegarkiem…</string>
     <string name="update_transferring">Wysyłanie do zegarka… %1$d%%</string>
@@ -2353,7 +2325,6 @@
     <string name="update_state_failed_sub">Sprawdź połączenie i spróbuj ponownie</string>
     <string name="update_device_phone">Telefon</string>
     <string name="update_device_watch">Zegarek</string>
-    <string name="update_versions_header">Zainstalowana</string>
     <string name="update_whats_new">Co nowego</string>
     <string name="update_phone_button">Aktualizuj telefon</string>
     <string name="update_installing">Otwieranie instalatora…</string>

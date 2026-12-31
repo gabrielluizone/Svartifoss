@@ -60,6 +60,12 @@ class GesturePickerFragment : DialogFragment() {
     companion object {
         const val REQUEST_CODE_SAVE_NOTIFICATION = 1578
 
+        private const val STATE_SAVED = "gesture_picker_saved"
+        private const val STATE_ACTION = "gesture_picker_action_"
+        private const val STATE_REPLACED = "gesture_picker_replaced"
+        private const val STATE_CENTER_HOLD = "gesture_picker_center_hold"
+        private const val STATE_CHANGED = "gesture_picker_changed"
+
         private const val PARAM_SETS_PLAYBACK_ACTIONS = "SetsPlaybackActions"
         private const val PARAM_BUTTON_INFO = "ButtonInfo"
         private const val PARAM_BUTTON_NAME = "ButtonName"
@@ -158,6 +164,32 @@ class GesturePickerFragment : DialogFragment() {
             // This gesture has one owner across both playback states, shared with Settings.
             actions[GESTURE_LONG_TAP] = null
         }
+
+        // Picks not yet saved survive a rotation, or a return from the action picker after one:
+        // reloaded from the saved config, they were silently dropped.
+        if (savedInstanceState != null && savedInstanceState.getBoolean(STATE_SAVED)) {
+            for (gesture in actions.indices) {
+                if (isCenter && gesture == GESTURE_LONG_TAP) continue
+                actions[gesture] = PhoneAction.deserialize(requireContext(),
+                        savedInstanceState.getParcelable<PersistableBundle>(STATE_ACTION + gesture))
+            }
+            replacedAction = PhoneAction.deserialize(requireContext(),
+                    savedInstanceState.getParcelable<PersistableBundle>(STATE_REPLACED))
+            pendingCenterHold = savedInstanceState.getString(STATE_CENTER_HOLD)
+            anyActionChanged = savedInstanceState.getBoolean(STATE_CHANGED)
+        }
+    }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        if (!::actions.isInitialized) return
+        outState.putBoolean(STATE_SAVED, true)
+        actions.forEachIndexed { gesture, action ->
+            outState.putParcelable(STATE_ACTION + gesture, action?.serialize())
+        }
+        outState.putParcelable(STATE_REPLACED, replacedAction?.serialize())
+        outState.putString(STATE_CENTER_HOLD, pendingCenterHold)
+        outState.putBoolean(STATE_CHANGED, anyActionChanged)
     }
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {

@@ -152,6 +152,7 @@ class MainActivity : WearCompanionPhoneActivity(),
     private val progressRunnable = Runnable { updateMiniPlayerProgress() }
 
     private var mediaDetailsDialog: BottomSheetDialog? = null
+    private var fullScreenArtDialog: android.app.Dialog? = null
     private var detailSeekBar: SeekBar? = null
     private var detailTimeElapsed: TextView? = null
     private var detailTimeTotal: TextView? = null
@@ -606,6 +607,11 @@ class MainActivity : WearCompanionPhoneActivity(),
     }
 
     override fun onDestroy() {
+        // Neither window outlives the activity: left open over a rotation they leaked.
+        mediaDetailsDialog?.dismiss()
+        mediaDetailsDialog = null
+        fullScreenArtDialog?.dismiss()
+        fullScreenArtDialog = null
         miniPlayerController?.unregisterCallback(miniPlayerCallback)
         stopProgressUpdates()
         PreferenceManager.getDefaultSharedPreferences(this)
@@ -619,7 +625,7 @@ class MainActivity : WearCompanionPhoneActivity(),
         val visible = tabsShown && miniPlayerController != null && miniPlayerPreferenceEnabled()
         binding.miniPlayer.isVisible = visible
         layOutBottom()
-        updatePlayFabVisibility(null)
+        updatePlayFabVisibility()
 
         if (visible) startProgressUpdates() else stopProgressUpdates()
     }
@@ -770,13 +776,9 @@ class MainActivity : WearCompanionPhoneActivity(),
         LATE_ARTWORK_CHECKS_MS.forEach { progressHandler.postDelayed(lateArtworkCheck, it) }
     }
 
-    private fun updatePlayFabVisibility(state: PlaybackState?) {
+    private fun updatePlayFabVisibility() {
         progressHandler.removeCallbacks(playFabRunnable)
         progressHandler.postDelayed(playFabRunnable, 250)
-    }
-
-    private fun showPlayFab(show: Boolean) {
-        // Obsolete: Handled by playFabRunnable debounce
     }
 
     /** Black or white for an icon on the accent-filled FAB, whichever reads better on it. */
@@ -974,7 +976,7 @@ class MainActivity : WearCompanionPhoneActivity(),
         val label = getString(if (playing) R.string.action_pause else R.string.action_play)
         binding.miniPlayPause.setImageResource(icon)
         binding.miniPlayPause.contentDescription = label
-        updatePlayFabVisibility(state)
+        updatePlayFabVisibility()
 
         // Update dialog play/pause button if showing
         if (mediaDetailsDialog?.isShowing == true) {
@@ -1174,6 +1176,7 @@ class MainActivity : WearCompanionPhoneActivity(),
 
     private fun showAlbumArtFullscreen(bitmap: android.graphics.Bitmap) {
         val dialog = android.app.Dialog(this, android.R.style.Theme_Black_NoTitleBar_Fullscreen)
+        fullScreenArtDialog = dialog
         val imageView = android.widget.ImageView(this).apply {
             setImageBitmap(bitmap)
             scaleType = android.widget.ImageView.ScaleType.FIT_CENTER
@@ -1205,47 +1208,76 @@ class MainActivity : WearCompanionPhoneActivity(),
         dialog.show()
     }
 
+    /** The cover waiting for the storage permission that Android 9 and older need to save it. */
+    private var pendingAlbumArtSave: android.graphics.Bitmap? = null
+    private val storagePermissionLauncher = registerForActivityResult(
+            ActivityResultContracts.RequestPermission()) { granted ->
+        val bitmap = pendingAlbumArtSave
+        pendingAlbumArtSave = null
+        if (bitmap == null) return@registerForActivityResult
+        if (granted) saveAlbumArtToGallery(bitmap) else Notice.error(this, R.string.album_art_save_error)
+    }
+
     private fun saveAlbumArtToGallery(bitmap: android.graphics.Bitmap) {
         val title = miniPlayerController?.metadata?.getString(MediaMetadata.METADATA_KEY_TITLE)
             ?.replace(Regex("[^a-zA-Z0-9_\\-]"), "_") ?: "album_art"
         val filename = "${title}_${System.currentTimeMillis()}.jpg"
 
-        try {
-            if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.Q) {
-                val values = android.content.ContentValues().apply {
-                    put(android.provider.MediaStore.Images.Media.DISPLAY_NAME, filename)
-                    put(android.provider.MediaStore.Images.Media.MIME_TYPE, "image/jpeg")
-                    put(android.provider.MediaStore.Images.Media.RELATIVE_PATH,
-                        android.os.Environment.DIRECTORY_PICTURES + "/Svartifoss")
-                }
-                val uri = contentResolver.insert(
-                    android.provider.MediaStore.Images.Media.EXTERNAL_CONTENT_URI, values)
-                if (uri != null) {
-                    contentResolver.openOutputStream(uri)?.use { out ->
-                        bitmap.compress(android.graphics.Bitmap.CompressFormat.JPEG, 95, out)
-                    }
-                    Notice.done(this, R.string.album_art_saved)
-                }
-            } else {
+        if (android.os.Build.VERSION.SDK_INT < android.os.Build.VERSION_CODES.Q &&
+                ContextCompat.checkSelfPermission(this,
+                        android.Manifest.permission.WRITE_EXTERNAL_STORAGE) !=
+                android.content.pm.PackageManager.PERMISSION_GRANTED) {
+            // Declared in the manifest but never asked for, so on Android 6 to 9 every save failed.
+            pendingAlbumArtSave = bitmap
+            storagePermissionLauncher.launch(android.Manifest.permission.WRITE_EXTERNAL_STORAGE)
+            return
+        }
+
+        if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.Q) {
+            val images = android.provider.MediaStore.Images.Media.EXTERNAL_CONTENT_URI
+            val values = android.content.ContentValues().apply {
+                put(android.provider.MediaStore.Images.Media.DISPLAY_NAME, filename)
+                put(android.provider.MediaStore.Images.Media.MIME_TYPE, "image/jpeg")
+                put(android.provider.MediaStore.Images.Media.RELATIVE_PATH,
+                    android.os.Environment.DIRECTORY_PICTURES + "/Svartifoss")
+                // Hidden from the gallery until the picture is whole.
+                put(android.provider.MediaStore.Images.Media.IS_PENDING, 1)
+            }
+            var uri: android.net.Uri? = null
+            try {
+                uri = contentResolver.insert(images, values)
+                        ?: throw java.io.IOException("MediaStore refused the picture")
+                val written = contentResolver.openOutputStream(uri)?.use { out ->
+                    bitmap.compress(android.graphics.Bitmap.CompressFormat.JPEG, 95, out)
+                } ?: false
+                if (!written) throw java.io.IOException("Could not write the picture")
+                contentResolver.update(uri, android.content.ContentValues().apply {
+                    put(android.provider.MediaStore.Images.Media.IS_PENDING, 0)
+                }, null, null)
+                Notice.done(this, R.string.album_art_saved)
+            } catch (e: Exception) {
+                // No empty entry left behind in the gallery.
+                uri?.let { runCatching { contentResolver.delete(it, null, null) } }
+                Notice.error(this, R.string.album_art_save_error)
+            }
+        } else {
+            try {
                 @Suppress("DEPRECATION")
                 val path = android.provider.MediaStore.Images.Media.insertImage(
                     contentResolver, bitmap, title, null)
                 if (path != null) {
                     Notice.done(this, R.string.album_art_saved)
+                } else {
+                    Notice.error(this, R.string.album_art_save_error)
                 }
+            } catch (e: Exception) {
+                Notice.error(this, R.string.album_art_save_error)
             }
-        } catch (e: Exception) {
-            Notice.error(this, R.string.album_art_save_error)
         }
     }
 
     private fun setupNavDrawerHeader() {
         val header = binding.navView.getHeaderView(0)
-        val versionName = try {
-            packageManager.getPackageInfo(packageName, 0).versionName
-        } catch (_: Exception) {
-            "?"
-        }
         header.findViewById<TextView>(R.id.drawer_version_text)?.let { versionText ->
             versionText.text = getString(R.string.drawer_version_format,
                     com.svartifoss.snfell.util.VersionLabel.phone)
@@ -1281,7 +1313,7 @@ class MainActivity : WearCompanionPhoneActivity(),
         }
 
         // Keep play FAB visibility updated based on fragment changes
-        updatePlayFabVisibility(miniPlayerController?.playbackState)
+        updatePlayFabVisibility()
         // Accent color is applied via FragmentLifecycleCallbacks.onFragmentViewCreated
     }
 
@@ -1353,8 +1385,6 @@ class MainActivity : WearCompanionPhoneActivity(),
      * yield almost any color; using it unmodified for selected tab/navigation text made some
      * combinations unreadable even though the decorative indicator itself still looked fine.
      */
-    fun currentAccentTextColor(): Int = accentTextColor(currentAccentColor())
-
     private fun accentTextColor(accent: Int): Int = SvtfsAccent.contrastSafe(
             accent, PhoneTheme.background(this), minimumContrast = 4.5)
 

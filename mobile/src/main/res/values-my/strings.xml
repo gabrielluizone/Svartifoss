@@ -661,7 +661,6 @@
     <string name="action_search">တေးဂီတ ရှာရန်</string>
     <string name="action_open_lyrics">သီချင်းစာသား</string>
     <string name="group_playback_controls">Playback ထိန်းချုပ်မှုများ</string>
-    <string name="group_streaming_shortcuts">Track၊ album &amp; playlist များ</string>
     <string name="pick_action">လုပ်ဆောင်ချက် ရွေးရန်</string>
     <string name="action_search_hint">လုပ်ဆောင်ချက်အားလုံး ရှာရန်</string>
     <string name="action_search_empty">ဤရှာဖွေမှုနှင့် ကိုက်ညီသော လုပ်ဆောင်ချက် မရှိပါ။</string>
@@ -677,7 +676,6 @@
     <string name="actions_intro">ဤမီနူးကိုဖွင့်ရန် နာရီ၏ ပလေယာတွင် အပေါ်သို့ ပွတ်ဆွဲပါ။</string>
     <string name="actions_favorites_hint">ဤလုပ်ဆောင်ချက်များကို အမြန်အကန့်တွင် မြင်ရန် အကြိုက်ဆုံးများ ဘလောက်ကို ထည့်ပါ။</string>
     <string name="shortcut_already_saved">“%1$s” အဖြစ် သိမ်းထားပြီးပါပြီ</string>
-    <string name="actions_quick_panel_section">အမြန်ထိန်းချုပ်မှုများ</string>
     <string name="actions_watch_menu_section">နာရီပေါ် menu</string>
     <plurals name="actions_list_summary">
         <item quantity="one">%1$d လုပ်ဆောင်ချက် · ပြင်ရန် နှိပ်ပါ · အစီအစဉ်ပြောင်းရန် ဖိဆွဲပါ</item>
@@ -690,8 +688,6 @@
     <string name="actions_empty">လုပ်ဆောင်ချက် မရှိသေးပါ။ ပထမတစ်ခု ဖန်တီးရန် add ခလုတ်ကို သုံးပါ။</string>
     <string name="actions_add">လုပ်ဆောင်ချက် ထည့်ရန်</string>
     <string name="add_menu_title">နာရီ menu သို့ ထည့်ရန်</string>
-    <string name="add_menu_subtitle">လုပ်ဆောင်ချက်တစ်ခု ရွေးပါ၊ သို့မဟုတ် playlist၊ album သို့မဟုတ် track link ကို paste လုပ်ပါ။</string>
-    <string name="add_menu_link_hint">Link (Spotify, YouTube Music, Deezer…)</string>
     <string name="add_menu_paste">Paste</string>
     <string name="add_menu_get_name">Link မှ အမည်ရယူရန်</string>
     <string name="add_menu_looking_up">အမည်ကို ရှာနေသည်…</string>
@@ -700,9 +696,6 @@
     <string name="add_menu_add">Menu သို့ ထည့်ရန်</string>
     <string name="add_menu_already">“%1$s” သည် menu တွင် ရှိပြီးသားဖြစ်သည်</string>
     <string name="add_menu_saved_title">သိမ်းထားသော shortcut များ</string>
-    <string name="add_menu_actions_title">လုပ်ဆောင်ချက်တစ်ခု ရွေးပါ</string>
-    <string name="add_menu_actions_desc">Playback၊ အသံ၊ နာရီ screen များ၊ app များ၊ Tasker…</string>
-    <string name="add_menu_or_link">သို့မဟုတ် link တစ်ခု ထည့်ပါ</string>
     <string name="add_link_title">Link ထည့်ရန်</string>
     <string name="add_link_subtitle">playlist၊ album သို့မဟုတ် track link ကို paste လုပ်ပါ။ ၎င်းကို streaming shortcut များတွင် သိမ်းဆည်းပြီး ချက်ချင်း အသုံးပြုမည်။</string>
     <string name="add_link_use">ဤ link ကို သုံးရန်</string>
@@ -713,7 +706,6 @@
     <string name="physical_buttons_unavailable">ဤနာရီက ပြင်ဆင်နိုင်သော ရုပ်ပိုင်းဆိုင်ရာ ခလုတ်များ မည်သည့်အရာကိုမျှ မဖော်ပြပါ။</string>
     <string name="control_assignment_tap">နှိပ်: %1$s</string>
     <string name="control_assignment_hold">ဖိထား: %1$s</string>
-    <string name="control_assignment_both">နှိပ်: %1$s · ဖိထား: %2$s</string>
     <string name="tap_a_zone_to_configure">လုပ်ဆောင်ချက် သတ်မှတ်ရန် နာရီပေါ်ရှိ ဧရိယာတစ်ခုကို နှိပ်ပါ</string>
     <string name="touch_zone_top">အပေါ်ဧရိယာ</string>
     <string name="touch_zone_bottom">အောက်ဧရိယာ</string>
@@ -721,7 +713,6 @@
     <string name="touch_zone_right">ညာဧရိယာ</string>
     <string name="touch_zone_center">အလယ်နှိပ်</string>
     <string name="touch_zone_action">%1$s: %2$s။ ပြင်ဆင်ရန် နှိပ်ပါ။</string>
-    <string name="control_assignment_label">%1$s\n%2$s</string>
     <string name="swipe_gestures">Swipe gesture များ</string>
     <string name="tap_a_swipe_to_configure">ဘာဖွင့်မည်ကို ရွေးရန် ဦးတည်ချက်တစ်ခု နှိပ်ပါ</string>
     <string name="swipe_gesture_up">အပေါ်သို့ ပွတ်ဆွဲ</string>
@@ -2180,8 +2171,6 @@
     <string name="color_picker_current">လက်ရှိ: %s</string>
     <string name="drawer_version_format">Version %1$s</string>
     <string name="drawer_tagline">Wear OS အတွက် Companion App</string>
-    <string name="drawer_about_heading">အကြောင်း</string>
-    <string name="drawer_about_summary">Svartifoss က Wear OS နာရီမှ ဖုန်းပေါ်ရှိ သီချင်းကို ထိန်းချုပ်နိုင်စေသည် — သင့် device အတွက် အပြည့်အဝ စိတ်ကြိုက်ပြင်နိုင်သော remote နှင့်အတူ။</string>
     <string name="drawer_name_heading">အမည်</string>
     <string name="drawer_name_meaning">Icelandic ဘာသာတွင် Svartifoss သည် “Black Falls” ဟု အဓိပ္ပာယ်ရသည် — Vatnajökull National Park ရှိ အနက်ရောင် basalt တိုင်များက ကျဉ်းမြောင်းသော ရေတံခွန်ကို ဝန်းရံထားသည့် ရေတံခွန်အမည်မှ ယူထားသည်။ ကျောက်ပေါ်စီးသော ရေကဲ့သို့ သီချင်းသည် app မှတစ်ဆင့် စီးဆင်းသည်။</string>
     <string name="drawer_support_heading">ပံ့ပိုးမှု</string>
@@ -2204,7 +2193,6 @@
     <string name="picker_play_with_app">App တစ်ခုဖြင့် ဖွင့်ရန်</string>
     <string name="picker_add_link">Link ထည့်ရန်</string>
     <string name="picker_add_link_desc">playlist၊ album သို့မဟုတ် track ကို paste လုပ်ပါ</string>
-    <string name="playlist_shortcuts_empty">Streaming shortcut မရှိသေးပါ — phone app settings တွင် ထည့်ပါ</string>
     <string name="setting_playlist_shortcuts">Streaming shortcut များ</string>
     <string name="setting_playlist_shortcuts_description">နာရီမှ share link များကို YouTube Music, Spotify နှင့် အခြား streaming apps တွင် ဖွင့်ပါ</string>
     <string name="setting_shortcut_artwork">Shortcut artwork ကို online မှရယူပါ</string>
@@ -2258,11 +2246,8 @@
     <string name="setting_announcements_description">Developer ထံမှ အခါအားလျော်စွာ notifications — releases အသစ်များ၊ အရေးကြီးသောအသိပေးချက်များ။ Firebase Cloud Messaging ဖြင့်ပို့ပြီး account သို့မဟုတ် user list မရှိပါ။ ပုံသေဖွင့်ထားပြီး အချိန်မရွေးပိတ်နိုင်သည်။</string>
     <string name="announcement_notification_channel">Announcements</string>
     <string name="announcement_notification_fallback_title">Svartifoss</string>
-    <string name="playlist_shortcuts_help">Playlist, album သို့မဟုတ် track ကို Svartifoss သို့ တိုက်ရိုက် share လုပ်ပါ၊ copy လုပ်ထားသော link ကို paste လုပ်ပါ သို့မဟုတ် ကိုယ်တိုင်ထည့်ပါ။ Watch က ဖုန်းကိုဖွင့်ရန် တောင်းမည်၊ service login မလိုပါ။</string>
     <string name="back">နောက်သို့</string>
     <string name="playlist_shortcuts_beta_badge">BETA</string>
-    <string name="playlist_shortcuts_intro_title">သင့်သီချင်း၊ တစ်ချက်နှိပ်ရုံ</string>
-    <string name="playlist_shortcuts_yours">သင့် shortcuts</string>
     <string name="playlist_shortcuts_empty_hint">Share လုပ်ထားသော track, album သို့မဟုတ် playlist link ကိုထည့်ပြီး နာရီပေါ်တွင် ရရှိစေပါ။</string>
     <string name="playlist_shortcuts_add">Shortcut ထည့်ပါ</string>
     <string name="playlist_shortcuts_paste">Link ကို paste လုပ်ပါ</string>
@@ -2272,11 +2257,7 @@
     <string name="playlist_shortcuts_edit">Shortcut ပြင်ပါ</string>
     <string name="playlist_shortcut_save">Shortcut သိမ်းပါ</string>
     <string name="playlist_shortcut_editor_hint">Link တစ်ခု paste လုပ်ပါ။ Svartifoss က ၎င်း၏ app နှင့် content type ကို အလိုအလျောက် ခွဲခြားမည်။</string>
-    <string name="playlist_shortcut_detection_waiting">Streaming link ကို စောင့်နေသည်</string>
-    <string name="playlist_shortcut_detection_waiting_hint">Spotify, YouTube Music, Apple Music, TIDAL, Deezer နှင့် အခြားများကို support လုပ်သည်။</string>
-    <string name="playlist_shortcut_detected_format">တွေ့ရှိသည်: %1$s • %2$s</string>
     <string name="playlist_shortcut_name_hint">အမည်</string>
-    <string name="playlist_shortcut_link_hint">Share link သို့မဟုတ် app URI</string>
     <string name="playlist_shortcut_play_choice">စတင်တိုင်း နာရီပေါ်တွင် ဖွင့်ရန် သို့မဟုတ် ရောနှောရန်ကို ရွေးပါ။</string>
     <string name="playlist_source_yt_music">YouTube Music</string>
     <string name="playlist_source_spotify">Spotify</string>
@@ -2315,9 +2296,6 @@
     <string name="playlist_shortcut_clipboard_invalid">Clipboard တွင် မှန်ကန်သော streaming link မရှိပါ</string>
     <string name="playlist_shortcut_name_required">Shortcut အမည်ထည့်ပါ</string>
     <string name="playlist_shortcut_link_invalid">မှန်ကန်သော web link သို့မဟုတ် app URI ထည့်ပါ</string>
-    <string name="playlist_shortcut_service_invalid">Service ကိုသိရှိရန် မှန်ကန်သော link ကို paste လုပ်ပါ</string>
-    <string name="playlist_shortcut_service_generic">Compatible link · Android က app ရွေးမည်</string>
-    <string name="playlist_shortcut_service_installed">%1$s install လုပ်ထားသည် · ၎င်း၏ app တွင်ဖွင့်ရန်အသင့်</string>
     <string name="playlist_shortcut_service_not_installed">%1$s install မလုပ်ထားပါ · browser သို့မဟုတ် compatible app သုံးနိုင်သည်</string>
     <string name="playlist_shortcut_copy_name">%1$s copy</string>
     <string name="playlist_shortcut_copy_name_numbered">%1$s copy %2$d</string>
@@ -2341,14 +2319,8 @@
     <string name="update_available_title">Svartifoss %1$s ရနိုင်ပါပြီ</string>
     <string name="update_notification_text">Update လုပ်ရန် နှိပ်ပါ</string>
     <string name="update_available_action">Update ရနိုင်သည်</string>
-    <string name="update_installed_phone">ဖုန်း: %1$s</string>
-    <string name="update_installed_versions">ဖုန်း: %1$s \u00b7 နာရီ: %2$s</string>
     <string name="update_watch_version_unknown">မသိ</string>
-    <string name="update_checking">Updates စစ်နေသည်\u2026</string>
-    <string name="update_check_failed">Updates စစ်မရပါ။ Connection စစ်ပြီး ထပ်ကြိုးစားပါ။</string>
-    <string name="update_available_line">Version အသစ်: %1$s (%2$s)</string>
     <string name="update_prerelease_marker">(ကြိုတင်ထုတ်ဝေမှု)</string>
-    <string name="update_up_to_date">သင်သည် နောက်ဆုံး version (%1$s) ကိုသုံးနေသည်</string>
     <string name="update_downloading">Download လုပ်နေသည်\u2026 %1$d%%</string>
     <string name="update_connecting_watch">နာရီနှင့် ချိတ်ဆက်နေသည်\u2026</string>
     <string name="update_transferring">နာရီသို့ ပို့နေသည်\u2026 %1$d%%</string>
@@ -2368,7 +2340,6 @@
     <string name="update_state_failed_sub">Connection စစ်ပြီး ထပ်ကြိုးစားပါ</string>
     <string name="update_device_phone">ဖုန်း</string>
     <string name="update_device_watch">နာရီ</string>
-    <string name="update_versions_header">Install လုပ်ထားသည်</string>
     <string name="update_whats_new">ဘာတွေ အသစ်လဲ</string>
     <string name="update_phone_button">ဖုန်းကို update လုပ်ပါ</string>
     <string name="update_installing">Installer ဖွင့်နေသည်\u2026</string>

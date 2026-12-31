@@ -138,7 +138,6 @@
     <string name="action_search">Αναζήτηση μουσικής</string>
     <string name="action_open_lyrics">Στίχοι</string>
     <string name="group_playback_controls">Χειριστήρια αναπαραγωγής</string>
-    <string name="group_streaming_shortcuts">Κομμάτια, άλμπουμ &amp; λίστες αναπαραγωγής</string>
     <string name="pick_action">Επιλογή ενέργειας</string>
     <string name="action_opens_more">Πολλαπλές επιλογές</string>
     <string name="action_volume_up">Αύξηση έντασης</string>
@@ -152,7 +151,6 @@
     <string name="actions_intro">Σύρετε προς τα πάνω στο πρόγραμμα αναπαραγωγής του ρολογιού για να ανοίξετε αυτό το μενού.</string>
     <string name="actions_favorites_hint">Προσθέστε το μπλοκ Αγαπημένα για να βλέπετε αυτές τις ενέργειες στον γρήγορο πίνακα.</string>
     <string name="shortcut_already_saved">Έχει ήδη αποθηκευτεί ως «%1$s»</string>
-    <string name="actions_quick_panel_section">Γρήγορο πάνελ</string>
     <string name="actions_watch_menu_section">Μενού στο ρολόι</string>
     <plurals name="actions_list_summary">
         <item quantity="one">%1$d ενέργεια · Πατήστε για επεξεργασία · Κρατήστε πατημένο και σύρετε για αναδιάταξη</item>
@@ -165,8 +163,6 @@
     <string name="actions_empty">Δεν υπάρχουν ενέργειες ακόμη. Χρησιμοποιήστε το κουμπί προσθήκης για να δημιουργήσετε την πρώτη.</string>
     <string name="actions_add">Προσθήκη ενέργειας</string>
     <string name="add_menu_title">Προσθήκη στο μενού του ρολογιού</string>
-    <string name="add_menu_subtitle">Επιλέξτε μια ενέργεια ή επικολλήστε έναν σύνδεσμο λίστας αναπαραγωγής, άλμπουμ ή κομματιού.</string>
-    <string name="add_menu_link_hint">Σύνδεσμος (Spotify, YouTube Music, Deezer…)</string>
     <string name="add_menu_paste">Επικόλληση</string>
     <string name="add_menu_get_name">Λήψη ονόματος από τον σύνδεσμο</string>
     <string name="add_menu_looking_up">Αναζήτηση ονόματος…</string>
@@ -175,9 +171,6 @@
     <string name="add_menu_add">Προσθήκη στο μενού</string>
     <string name="add_menu_already">Το «%1$s» υπάρχει ήδη στο μενού</string>
     <string name="add_menu_saved_title">Αποθηκευμένες συντομεύσεις</string>
-    <string name="add_menu_actions_title">Επιλέξτε μια ενέργεια</string>
-    <string name="add_menu_actions_desc">Αναπαραγωγή, ένταση ήχου, οθόνες ρολογιού, εφαρμογές, Tasker…</string>
-    <string name="add_menu_or_link">Ή προσθέστε έναν σύνδεσμο</string>
     <string name="add_link_title">Προσθήκη συνδέσμου</string>
     <string name="add_link_subtitle">Επικολλήστε έναν σύνδεσμο λίστας αναπαραγωγής, άλμπουμ ή κομματιού. Αποθηκεύεται στις συντομεύσεις streaming και χρησιμοποιείται αμέσως.</string>
     <string name="add_link_use">Χρήση αυτού του συνδέσμου</string>
@@ -193,7 +186,6 @@
     <string name="touch_zone_right">Δεξιά ζώνη</string>
     <string name="touch_zone_center">Κεντρικό πάτημα</string>
     <string name="touch_zone_action">%1$s: %2$s. Πατήστε για διαμόρφωση.</string>
-    <string name="control_assignment_label">%1$s\n%2$s</string>
 
     <string name="swipe_gestures">ΧΕΙΡΟΝΟΜΙΕΣ ΣΥΡΣΙΜΑΤΟΣ</string>
     <string name="tap_a_swipe_to_configure">Πατήστε μια κατεύθυνση για να επιλέξετε τι ανοίγει</string>
@@ -1396,8 +1388,6 @@
 
     <string name="drawer_version_format">Έκδοση %1$s</string>
     <string name="drawer_tagline">Συνοδευτική εφαρμογή για Wear OS</string>
-    <string name="drawer_about_heading">Σχετικά</string>
-    <string name="drawer_about_summary">Το Svartifoss σάς επιτρέπει να ελέγχετε τη μουσική στο τηλέφωνό σας από το ρολόι Wear OS — με ένα πλήρως προσαρμόσιμο τηλεχειριστήριο προσαρμοσμένο στη συσκευή σας.</string>
     <string name="drawer_name_heading">Το όνομα</string>
     <string name="drawer_name_meaning">Το Svartifoss σημαίνει «Μαύρος Καταρράκτης» στα ισλανδικά — ονομάστηκε από τον καταρράκτη στο Εθνικό Πάρκο Vatnajökull, όπου σκούρες βασαλτικές κολόνες πλαισιώνουν έναν στενό καταρράκτη. Όπως το νερό πάνω από την πέτρα, η μουσική ρέει μέσα από την εφαρμογή.</string>
     <string name="drawer_support_heading">Υποστήριξη</string>
@@ -1421,7 +1411,6 @@
     <string name="picker_play_with_app">Αναπαραγωγή με εφαρμογή</string>
     <string name="picker_add_link">Προσθήκη συνδέσμου</string>
     <string name="picker_add_link_desc">Επικολλήστε λίστα αναπαραγωγής, άλμπουμ ή κομμάτι</string>
-    <string name="playlist_shortcuts_empty">Δεν υπάρχουν συντομεύσεις streaming ακόμη — προσθέστε τις στις ρυθμίσεις της εφαρμογής τηλεφώνου</string>
     <string name="setting_playlist_shortcuts">Συντομεύσεις streaming</string>
     <string name="setting_playlist_shortcuts_description">Άνοιγμα συνδέσμων κοινοποίησης από το ρολόι στο YouTube Music, Spotify και άλλες εφαρμογές streaming</string>
     <string name="setting_shortcut_artwork">Λήψη εξωφύλλων συντόμευσης διαδικτυακά</string>
@@ -1457,11 +1446,8 @@
     <string name="setting_announcements_description">Περιστασιακές ειδοποιήσεις από τον προγραμματιστή — νέες εκδόσεις, σημαντικές ειδοποιήσεις. Αποστέλλονται μέσω Firebase Cloud Messaging· δεν εμπλέκεται λογαριασμός ή λίστα χρηστών. Ενεργοποιημένο από προεπιλογή· απενεργοποιήστε το οποτεδήποτε.</string>
     <string name="announcement_notification_channel">Ανακοινώσεις</string>
     <string name="announcement_notification_fallback_title">Svartifoss</string>
-    <string name="playlist_shortcuts_help">Κοινοποιήστε μια λίστα αναπαραγωγής, άλμπουμ ή κομμάτι απευθείας στο Svartifoss, επικολλήστε έναν αντιγραμμένο σύνδεσμο, ή προσθέστε έναν χειροκίνητα. Το ρολόι ζητά από το τηλέφωνο να τον ανοίξει· δεν απαιτείται σύνδεση υπηρεσίας.</string>
     <string name="back">Πίσω</string>
     <string name="playlist_shortcuts_beta_badge">BETA</string>
-    <string name="playlist_shortcuts_intro_title">Η μουσική σας, ένα πάτημα μακριά</string>
-    <string name="playlist_shortcuts_yours">Οι συντομεύσεις σας</string>
     <string name="playlist_shortcuts_empty_hint">Προσθέστε έναν κοινοποιημένο σύνδεσμο κομματιού, άλμπουμ ή λίστας αναπαραγωγής για να τον κάνετε διαθέσιμο στο ρολόι σας.</string>
     <string name="playlist_shortcuts_add">Προσθήκη συντόμευσης</string>
     <string name="playlist_shortcuts_paste">Επικόλληση συνδέσμου</string>
@@ -1471,11 +1457,7 @@
     <string name="playlist_shortcuts_edit">Επεξεργασία συντόμευσης</string>
     <string name="playlist_shortcut_save">Αποθήκευση συντόμευσης</string>
     <string name="playlist_shortcut_editor_hint">Επικολλήστε έναν σύνδεσμο. Το Svartifoss αναγνωρίζει αυτόματα την εφαρμογή και τον τύπο περιεχομένου του.</string>
-    <string name="playlist_shortcut_detection_waiting">Αναμονή για σύνδεσμο streaming</string>
-    <string name="playlist_shortcut_detection_waiting_hint">Υποστηρίζονται Spotify, YouTube Music, Apple Music, TIDAL, Deezer και άλλα.</string>
-    <string name="playlist_shortcut_detected_format">Εντοπίστηκε: %1$s • %2$s</string>
     <string name="playlist_shortcut_name_hint">Όνομα</string>
-    <string name="playlist_shortcut_link_hint">Σύνδεσμος κοινοποίησης ή URI εφαρμογής</string>
     <string name="playlist_shortcut_play_choice">Επιλέγετε Αναπαραγωγή ή Τυχαία σειρά στο ρολόι κάθε φορά που τον ξεκινάτε.</string>
     <string name="playlist_source_yt_music">YouTube Music</string>
     <string name="playlist_source_spotify">Spotify</string>
@@ -1514,9 +1496,6 @@
     <string name="playlist_shortcut_clipboard_invalid">Το πρόχειρο δεν περιέχει έγκυρο σύνδεσμο streaming</string>
     <string name="playlist_shortcut_name_required">Εισάγετε ένα όνομα συντόμευσης</string>
     <string name="playlist_shortcut_link_invalid">Εισάγετε έναν έγκυρο σύνδεσμο ιστού ή URI εφαρμογής</string>
-    <string name="playlist_shortcut_service_invalid">Επικολλήστε έναν έγκυρο σύνδεσμο για να εντοπιστεί η υπηρεσία του</string>
-    <string name="playlist_shortcut_service_generic">Συμβατός σύνδεσμος · Το Android θα επιλέξει μια εφαρμογή</string>
-    <string name="playlist_shortcut_service_installed">%1$s εγκατεστημένο · Έτοιμο να ανοίξει στην εφαρμογή του</string>
     <string name="playlist_shortcut_service_not_installed">%1$s δεν είναι εγκατεστημένο · Μπορεί να χρησιμοποιηθεί πρόγραμμα περιήγησης ή συμβατή εφαρμογή</string>
     <string name="playlist_shortcut_copy_name">Αντίγραφο %1$s</string>
     <string name="playlist_shortcut_copy_name_numbered">Αντίγραφο %1$s %2$d</string>
@@ -1543,14 +1522,8 @@
     <string name="update_available_title">Το Svartifoss %1$s είναι διαθέσιμο</string>
     <string name="update_notification_text">Πατήστε για ενημέρωση</string>
     <string name="update_available_action">Διαθέσιμη ενημέρωση</string>
-    <string name="update_installed_phone">Τηλέφωνο: %1$s</string>
-    <string name="update_installed_versions">Τηλέφωνο: %1$s · Ρολόι: %2$s</string>
     <string name="update_watch_version_unknown">άγνωστη</string>
-    <string name="update_checking">Έλεγχος για ενημερώσεις…</string>
-    <string name="update_check_failed">Δεν ήταν δυνατός ο έλεγχος για ενημερώσεις. Ελέγξτε τη σύνδεσή σας και δοκιμάστε ξανά.</string>
-    <string name="update_available_line">Νέα έκδοση: %1$s (%2$s)</string>
     <string name="update_prerelease_marker">(προ-έκδοση)</string>
-    <string name="update_up_to_date">Έχετε την τελευταία έκδοση (%1$s)</string>
     <string name="update_downloading">Λήψη… %1$d%%</string>
     <string name="update_connecting_watch">Σύνδεση με το ρολόι…</string>
     <string name="update_transferring">Αποστολή στο ρολόι… %1$d%%</string>
@@ -1572,7 +1545,6 @@
     <string name="update_state_failed_sub">Ελέγξτε τη σύνδεσή σας και δοκιμάστε ξανά</string>
     <string name="update_device_phone">Τηλέφωνο</string>
     <string name="update_device_watch">Ρολόι</string>
-    <string name="update_versions_header">Εγκατεστημένη</string>
     <string name="update_whats_new">Τι νέο υπάρχει</string>
     <string name="update_phone_button">Ενημέρωση τηλεφώνου</string>
     <string name="update_installing">Άνοιγμα του προγράμματος εγκατάστασης…</string>
@@ -2367,7 +2339,6 @@
     <string name="action_search_empty">Καμία ενέργεια δεν ταιριάζει με αυτή την αναζήτηση.</string>
     <string name="control_assignment_tap">Πάτημα: %1$s</string>
     <string name="control_assignment_hold">Παρατεταμένο πάτημα: %1$s</string>
-    <string name="control_assignment_both">Πάτημα: %1$s · Παρατεταμένο: %2$s</string>
     <string name="category_wf_screen_behavior">Συμπεριφορά οθόνης</string>
     <string name="category_wf_player_progress">Πρόοδος, μετακίνηση &amp; χρόνος</string>
     <string name="category_wf_metadata">Περιεχόμενο πρόσοψης Μεταδεδομένων</string>

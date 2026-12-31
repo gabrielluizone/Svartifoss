@@ -149,7 +149,6 @@
     <string name="action_search">Pretraži glazbu</string>
     <string name="action_open_lyrics">Tekst pjesme</string>
     <string name="group_playback_controls">Kontrole reprodukcije</string>
-    <string name="group_streaming_shortcuts">Pjesme, albumi i popisi za reprodukciju</string>
     <string name="pick_action">Odaberi radnju</string>
     <string name="action_search_hint">Pretraži ovaj popis</string>
     <string name="action_search_empty">Nema radnji koje odgovaraju ovom pretraživanju.</string>
@@ -165,7 +164,6 @@
     <string name="actions_intro">Prijeđite prstom prema gore u reproduktoru na satu za otvaranje ovog izbornika.</string>
     <string name="actions_favorites_hint">Dodajte blok Favoriti kako biste vidjeli ove radnje na brzoj ploči.</string>
     <string name="shortcut_already_saved">Već spremljeno kao „%1$s”</string>
-    <string name="actions_quick_panel_section">Brzi panel</string>
     <string name="actions_watch_menu_section">Izbornik na satu</string>
     <plurals name="actions_list_summary">
         <item quantity="one">%1$d radnja · Dodirnite za uređivanje · Držite i povucite za promjenu redoslijeda</item>
@@ -179,8 +177,6 @@
     <string name="actions_empty">Još nema radnji. Gumbom za dodavanje izradite prvu.</string>
     <string name="actions_add">Dodaj radnju</string>
     <string name="add_menu_title">Dodaj u izbornik sata</string>
-    <string name="add_menu_subtitle">Odaberite radnju ili zalijepite vezu na popis za reprodukciju, album ili pjesmu.</string>
-    <string name="add_menu_link_hint">Veza (Spotify, YouTube Music, Deezer…)</string>
     <string name="add_menu_paste">Zalijepi</string>
     <string name="add_menu_get_name">Dohvati naziv iz veze</string>
     <string name="add_menu_looking_up">Traženje naziva…</string>
@@ -189,9 +185,6 @@
     <string name="add_menu_add">Dodaj u izbornik</string>
     <string name="add_menu_already">„%1$s” je već u izborniku</string>
     <string name="add_menu_saved_title">Spremljeni prečaci</string>
-    <string name="add_menu_actions_title">Odaberite radnju</string>
-    <string name="add_menu_actions_desc">Reprodukcija, glasnoća, zasloni sata, aplikacije, Tasker…</string>
-    <string name="add_menu_or_link">Ili dodajte vezu</string>
     <string name="add_link_title">Dodaj vezu</string>
     <string name="add_link_subtitle">Zalijepite vezu na popis za reprodukciju, album ili pjesmu. Sprema se među prečace za streaming i odmah se koristi.</string>
     <string name="add_link_use">Koristi ovu vezu</string>
@@ -202,7 +195,6 @@
     <string name="physical_buttons_unavailable">Ovaj sat nije prijavio fizičke gumbe koji se mogu postaviti.</string>
     <string name="control_assignment_tap">Dodir: %1$s</string>
     <string name="control_assignment_hold">Držanje: %1$s</string>
-    <string name="control_assignment_both">Dodir: %1$s · Držanje: %2$s</string>
     <string name="tap_a_zone_to_configure">Dodirnite zonu na satu da biste dodijelili radnju</string>
     <string name="touch_zone_top">Gornja zona</string>
     <string name="touch_zone_bottom">Donja zona</string>
@@ -210,7 +202,6 @@
     <string name="touch_zone_right">Desna zona</string>
     <string name="touch_zone_center">Dodir središta</string>
     <string name="touch_zone_action">%1$s: %2$s. Dodirnite za postavljanje.</string>
-    <string name="control_assignment_label">%1$s\n%2$s</string>
 
     <string name="swipe_gestures">GESTE POVLAČENJA</string>
     <string name="tap_a_swipe_to_configure">Dodirnite smjer da biste odabrali što otvara</string>
@@ -2152,8 +2143,6 @@
 
     <string name="drawer_version_format">Verzija %1$s</string>
     <string name="drawer_tagline">Prateća aplikacija za Wear OS</string>
-    <string name="drawer_about_heading">O aplikaciji</string>
-    <string name="drawer_about_summary">Svartifoss vam omogućuje upravljanje glazbom na telefonu s Wear OS sata — potpuno prilagodljivim daljinskim upravljačem prilagođenim vašem uređaju.</string>
     <string name="drawer_name_heading">Naziv</string>
     <string name="drawer_name_meaning">Svartifoss na islandskom znači „Crni slap“ — nazvan po slapu u Nacionalnom parku Vatnajökull, gdje tamni bazaltni stupovi uokviruju usku kaskadu. Poput vode preko kamena, glazba teče kroz aplikaciju.</string>
     <string name="drawer_support_heading">Podrška</string>
@@ -2177,7 +2166,6 @@
     <string name="picker_play_with_app">Reproduciraj aplikacijom</string>
     <string name="picker_add_link">Dodaj vezu</string>
     <string name="picker_add_link_desc">Zalijepi popis za reprodukciju, album ili pjesmu</string>
-    <string name="playlist_shortcuts_empty">Još nema prečaca za streaming — dodajte ih u postavkama aplikacije na telefonu</string>
     <string name="setting_playlist_shortcuts">Prečaci za streaming</string>
     <string name="setting_playlist_shortcuts_description">Otvaraj dijeljene veze sa sata u YouTube Musicu, Spotifyju i drugim aplikacijama za streaming</string>
     <string name="setting_shortcut_artwork">Dohvati slike prečaca online</string>
@@ -2233,11 +2221,8 @@
     <string name="setting_announcements_description">Povremene obavijesti od razvojnog programera — nova izdanja i važne obavijesti. Šalju se putem Firebase Cloud Messaginga; nema računa ni popisa korisnika. Zadano uključeno; može se isključiti u bilo kojem trenutku.</string>
     <string name="announcement_notification_channel">Najave</string>
     <string name="announcement_notification_fallback_title">Svartifoss</string>
-    <string name="playlist_shortcuts_help">Podijelite popis za reprodukciju, album ili pjesmu izravno sa Svartifossom, zalijepite kopiranu poveznicu ili je dodajte ručno. Sat samo traži od telefona da je otvori; prijava na uslugu nije potrebna.</string>
     <string name="back">Natrag</string>
     <string name="playlist_shortcuts_beta_badge">BETA</string>
-    <string name="playlist_shortcuts_intro_title">Vaša glazba na jedan dodir</string>
-    <string name="playlist_shortcuts_yours">Vaši prečaci</string>
     <string name="playlist_shortcuts_empty_hint">Dodajte dijeljenu poveznicu na pjesmu, album ili popis za reprodukciju kako bi bila dostupna na satu.</string>
     <string name="playlist_shortcuts_add">Dodaj prečac</string>
     <string name="playlist_shortcuts_paste">Zalijepi poveznicu</string>
@@ -2247,11 +2232,7 @@
     <string name="playlist_shortcuts_edit">Uredi prečac</string>
     <string name="playlist_shortcut_save">Spremi prečac</string>
     <string name="playlist_shortcut_editor_hint">Zalijepite jednu poveznicu. Svartifoss automatski prepoznaje aplikaciju i vrstu sadržaja.</string>
-    <string name="playlist_shortcut_detection_waiting">Čeka se poveznica za streaming</string>
-    <string name="playlist_shortcut_detection_waiting_hint">Podržani su Spotify, YouTube Music, Apple Music, TIDAL, Deezer i drugi.</string>
-    <string name="playlist_shortcut_detected_format">Otkriveno: %1$s • %2$s</string>
     <string name="playlist_shortcut_name_hint">Naziv</string>
-    <string name="playlist_shortcut_link_hint">Poveznica za dijeljenje ili URI aplikacije</string>
     <string name="playlist_shortcut_play_choice">Svaki put kad je pokrenete, na satu birate Reproduciraj ili Nasumično.</string>
     <string name="playlist_source_yt_music">YouTube Music</string>
     <string name="playlist_source_spotify">Spotify</string>
@@ -2291,9 +2272,6 @@
     <string name="playlist_shortcut_clipboard_invalid">Međuspremnik ne sadrži valjanu poveznicu za streaming</string>
     <string name="playlist_shortcut_name_required">Unesite naziv prečaca</string>
     <string name="playlist_shortcut_link_invalid">Unesite valjanu web-poveznicu ili URI aplikacije</string>
-    <string name="playlist_shortcut_service_invalid">Zalijepite valjanu poveznicu za otkrivanje usluge</string>
-    <string name="playlist_shortcut_service_generic">Kompatibilna poveznica · Android će odabrati aplikaciju</string>
-    <string name="playlist_shortcut_service_installed">%1$s je instaliran · Spremno za otvaranje u aplikaciji</string>
     <string name="playlist_shortcut_service_not_installed">%1$s nije instaliran · Može se koristiti preglednik ili kompatibilna aplikacija</string>
     <string name="playlist_shortcut_copy_name">Kopija %1$s</string>
     <string name="playlist_shortcut_copy_name_numbered">Kopija %1$s %2$d</string>
@@ -2320,14 +2298,8 @@
     <string name="update_available_title">Dostupan je Svartifoss %1$s</string>
     <string name="update_notification_text">Dodirnite za ažuriranje</string>
     <string name="update_available_action">Dostupno ažuriranje</string>
-    <string name="update_installed_phone">Telefon: %1$s</string>
-    <string name="update_installed_versions">Telefon: %1$s · Sat: %2$s</string>
     <string name="update_watch_version_unknown">nepoznato</string>
-    <string name="update_checking">Provjera ažuriranja…</string>
-    <string name="update_check_failed">Nije moguće provjeriti ažuriranja. Provjerite vezu i pokušajte ponovno.</string>
-    <string name="update_available_line">Nova verzija: %1$s (%2$s)</string>
     <string name="update_prerelease_marker">(predizdanje)</string>
-    <string name="update_up_to_date">Koristite najnoviju verziju (%1$s)</string>
     <string name="update_downloading">Preuzimanje… %1$d%%</string>
     <string name="update_connecting_watch">Povezivanje sa satom…</string>
     <string name="update_transferring">Slanje na sat… %1$d%%</string>
@@ -2349,7 +2321,6 @@
     <string name="update_state_failed_sub">Provjerite vezu i pokušajte ponovno</string>
     <string name="update_device_phone">Telefon</string>
     <string name="update_device_watch">Sat</string>
-    <string name="update_versions_header">Instalirano</string>
     <string name="update_whats_new">Što je novo</string>
     <string name="update_phone_button">Ažuriraj telefon</string>
     <string name="update_installing">Otvaranje instalacijskog programa…</string>

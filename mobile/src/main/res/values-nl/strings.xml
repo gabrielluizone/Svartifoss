@@ -138,7 +138,6 @@
     <string name="action_search">Muziek zoeken</string>
     <string name="action_open_lyrics">Songtekst</string>
     <string name="group_playback_controls">Afspeelbediening</string>
-    <string name="group_streaming_shortcuts">Nummers, albums en afspeellijsten</string>
     <string name="pick_action">Actie kiezen</string>
     <string name="action_opens_more">Meerdere opties</string>
     <string name="action_volume_up">Volume verhogen</string>
@@ -152,7 +151,6 @@
     <string name="actions_intro">Veeg omhoog in de speler op je horloge om dit menu te openen.</string>
     <string name="actions_favorites_hint">Voeg het blok Favorieten toe om deze acties in het snelpaneel te zien.</string>
     <string name="shortcut_already_saved">Al opgeslagen als ‘%1$s’</string>
-    <string name="actions_quick_panel_section">Snelpaneel</string>
     <string name="actions_watch_menu_section">Menu op horloge</string>
     <plurals name="actions_list_summary">
         <item quantity="one">%1$d actie · Tik om te bewerken · Houd vast en sleep om te herschikken</item>
@@ -165,8 +163,6 @@
     <string name="actions_empty">Nog geen acties. Gebruik de toevoegknop om de eerste te maken.</string>
     <string name="actions_add">Actie toevoegen</string>
     <string name="add_menu_title">Toevoegen aan horlogemenu</string>
-    <string name="add_menu_subtitle">Kies een actie of plak een link naar een afspeellijst, album of nummer.</string>
-    <string name="add_menu_link_hint">Link (Spotify, YouTube Music, Deezer…)</string>
     <string name="add_menu_paste">Plakken</string>
     <string name="add_menu_get_name">Naam ophalen uit link</string>
     <string name="add_menu_looking_up">Naam opzoeken…</string>
@@ -175,9 +171,6 @@
     <string name="add_menu_add">Toevoegen aan menu</string>
     <string name="add_menu_already">“%1$s” staat al in het menu</string>
     <string name="add_menu_saved_title">Opgeslagen snelkoppelingen</string>
-    <string name="add_menu_actions_title">Kies een actie</string>
-    <string name="add_menu_actions_desc">Afspelen, volume, horlogeschermen, apps, Tasker…</string>
-    <string name="add_menu_or_link">Of voeg een link toe</string>
     <string name="add_link_title">Link toevoegen</string>
     <string name="add_link_subtitle">Plak een link naar een afspeellijst, album of nummer. Deze wordt opgeslagen bij streamingsnelkoppelingen en meteen gebruikt.</string>
     <string name="add_link_use">Deze link gebruiken</string>
@@ -193,7 +186,6 @@
     <string name="touch_zone_right">Rechterzone</string>
     <string name="touch_zone_center">Tik in het midden</string>
     <string name="touch_zone_action">%1$s: %2$s. Tik om te configureren.</string>
-    <string name="control_assignment_label">%1$s\n%2$s</string>
 
     <string name="swipe_gestures">VEEGGEBAREN</string>
     <string name="tap_a_swipe_to_configure">Tik op een richting om te kiezen wat het opent</string>
@@ -1401,8 +1393,6 @@
 
     <string name="drawer_version_format">Versie %1$s</string>
     <string name="drawer_tagline">Companion-app voor Wear OS</string>
-    <string name="drawer_about_heading">Over</string>
-    <string name="drawer_about_summary">Svartifoss laat je muziek op je telefoon bedienen vanaf je Wear OS-horloge — met een volledig aanpasbare afstandsbediening op maat van je apparaat.</string>
     <string name="drawer_name_heading">De naam</string>
     <string name="drawer_name_meaning">Svartifoss betekent \"Zwarte Waterval\" in het IJslands — genoemd naar de waterval in Vatnajökull National Park, waar donkere basaltzuilen een smalle waterval omlijsten. Zoals water over steen, stroomt muziek door de app.</string>
     <string name="drawer_support_heading">Ondersteuning</string>
@@ -1426,7 +1416,6 @@
     <string name="picker_play_with_app">Afspelen met een app</string>
     <string name="picker_add_link">Link toevoegen</string>
     <string name="picker_add_link_desc">Plak een afspeellijst, album of nummer</string>
-    <string name="playlist_shortcuts_empty">Nog geen streamingsnelkoppelingen — voeg ze toe in de instellingen van de telefoon-app</string>
     <string name="setting_playlist_shortcuts">Streamingsnelkoppelingen</string>
     <string name="setting_playlist_shortcuts_description">Open gedeelde links vanaf het horloge in YouTube Music, Spotify en andere streaming-apps</string>
     <string name="setting_shortcut_artwork">Snelkoppelingshoezen online ophalen</string>
@@ -1462,11 +1451,8 @@
     <string name="setting_announcements_description">Af en toe meldingen van de ontwikkelaar — nieuwe releases, belangrijke berichten. Verzonden via Firebase Cloud Messaging; er is geen account of gebruikerslijst bij betrokken. Standaard ingeschakeld; schakel op elk moment uit.</string>
     <string name="announcement_notification_channel">Aankondigingen</string>
     <string name="announcement_notification_fallback_title">Svartifoss</string>
-    <string name="playlist_shortcuts_help">Deel een afspeellijst, album of nummer direct naar Svartifoss, plak een gekopieerde link, of voeg er handmatig een toe. Het horloge vraagt de telefoon om het te openen; er is geen dienstinlog vereist.</string>
     <string name="back">Terug</string>
     <string name="playlist_shortcuts_beta_badge">BETA</string>
-    <string name="playlist_shortcuts_intro_title">Jouw muziek, één tik verwijderd</string>
-    <string name="playlist_shortcuts_yours">Jouw snelkoppelingen</string>
     <string name="playlist_shortcuts_empty_hint">Voeg een gedeelde nummer-, album- of afspeellijstlink toe om hem beschikbaar te maken op je horloge.</string>
     <string name="playlist_shortcuts_add">Snelkoppeling toevoegen</string>
     <string name="playlist_shortcuts_paste">Link plakken</string>
@@ -1476,11 +1462,7 @@
     <string name="playlist_shortcuts_edit">Snelkoppeling bewerken</string>
     <string name="playlist_shortcut_save">Snelkoppeling opslaan</string>
     <string name="playlist_shortcut_editor_hint">Plak een link. Svartifoss identificeert automatisch de app en het inhoudstype.</string>
-    <string name="playlist_shortcut_detection_waiting">Wachten op een streaminglink</string>
-    <string name="playlist_shortcut_detection_waiting_hint">Spotify, YouTube Music, Apple Music, TIDAL, Deezer en meer worden ondersteund.</string>
-    <string name="playlist_shortcut_detected_format">Gedetecteerd: %1$s • %2$s</string>
     <string name="playlist_shortcut_name_hint">Naam</string>
-    <string name="playlist_shortcut_link_hint">Deellink of app-URI</string>
     <string name="playlist_shortcut_play_choice">Je kiest elke keer dat je start Afspelen of Shuffle op het horloge.</string>
     <string name="playlist_source_yt_music">YouTube Music</string>
     <string name="playlist_source_spotify">Spotify</string>
@@ -1519,9 +1501,6 @@
     <string name="playlist_shortcut_clipboard_invalid">Het klembord bevat geen geldige streaminglink</string>
     <string name="playlist_shortcut_name_required">Voer een naam voor de snelkoppeling in</string>
     <string name="playlist_shortcut_link_invalid">Voer een geldige weblink of app-URI in</string>
-    <string name="playlist_shortcut_service_invalid">Plak een geldige link om de dienst te detecteren</string>
-    <string name="playlist_shortcut_service_generic">Compatibele link · Android kiest een app</string>
-    <string name="playlist_shortcut_service_installed">%1$s geïnstalleerd · Klaar om te openen in de eigen app</string>
     <string name="playlist_shortcut_service_not_installed">%1$s niet geïnstalleerd · Een browser of compatibele app kan worden gebruikt</string>
     <string name="playlist_shortcut_copy_name">%1$s kopie</string>
     <string name="playlist_shortcut_copy_name_numbered">%1$s kopie %2$d</string>
@@ -1548,14 +1527,8 @@
     <string name="update_available_title">Svartifoss %1$s is beschikbaar</string>
     <string name="update_notification_text">Tik om bij te werken</string>
     <string name="update_available_action">Update beschikbaar</string>
-    <string name="update_installed_phone">Telefoon: %1$s</string>
-    <string name="update_installed_versions">Telefoon: %1$s · Horloge: %2$s</string>
     <string name="update_watch_version_unknown">onbekend</string>
-    <string name="update_checking">Zoeken naar updates…</string>
-    <string name="update_check_failed">Kon niet controleren op updates. Controleer je verbinding en probeer opnieuw.</string>
-    <string name="update_available_line">Nieuwe versie: %1$s (%2$s)</string>
     <string name="update_prerelease_marker">(voorafgaande release)</string>
-    <string name="update_up_to_date">Je hebt de nieuwste versie (%1$s)</string>
     <string name="update_downloading">Downloaden… %1$d%%</string>
     <string name="update_connecting_watch">Verbinden met het horloge…</string>
     <string name="update_transferring">Versturen naar het horloge… %1$d%%</string>
@@ -1577,7 +1550,6 @@
     <string name="update_state_failed_sub">Controleer je verbinding en probeer opnieuw</string>
     <string name="update_device_phone">Telefoon</string>
     <string name="update_device_watch">Horloge</string>
-    <string name="update_versions_header">Geïnstalleerd</string>
     <string name="update_whats_new">Wat is er nieuw</string>
     <string name="update_phone_button">Telefoon bijwerken</string>
     <string name="update_installing">Installatieprogramma openen…</string>
@@ -2372,7 +2344,6 @@
     <string name="action_search_empty">Geen acties komen overeen met deze zoekopdracht.</string>
     <string name="control_assignment_tap">Tikken: %1$s</string>
     <string name="control_assignment_hold">Ingedrukt houden: %1$s</string>
-    <string name="control_assignment_both">Tikken: %1$s · Vasthouden: %2$s</string>
     <string name="category_wf_screen_behavior">Schermgedrag</string>
     <string name="category_wf_player_progress">Voortgang, zoeken en tijd</string>
     <string name="category_wf_metadata">Inhoud van Metadata-wijzerplaat</string>

@@ -149,7 +149,6 @@
     <string name="action_search">Пошук музики</string>
     <string name="action_open_lyrics">Текст пісні</string>
     <string name="group_playback_controls">Керування відтворенням</string>
-    <string name="group_streaming_shortcuts">Треки, альбоми та списки відтворення</string>
     <string name="pick_action">Вибрати дію</string>
     <string name="action_search_hint">Пошук у цьому списку</string>
     <string name="action_search_empty">Немає дій, що відповідають цьому пошуку.</string>
@@ -165,7 +164,6 @@
     <string name="actions_intro">Проведіть угору в програвачі на годиннику, щоб відкрити це меню.</string>
     <string name="actions_favorites_hint">Додайте блок «Вибране», щоб бачити ці дії на панелі швидкого доступу.</string>
     <string name="shortcut_already_saved">Уже збережено як «%1$s»</string>
-    <string name="actions_quick_panel_section">Швидка панель</string>
     <string name="actions_watch_menu_section">Меню на годиннику</string>
     <plurals name="actions_list_summary">
         <item quantity="one">%1$d дія · Торкніться, щоб редагувати · Утримуйте й перетягуйте, щоб змінити порядок</item>
@@ -180,8 +178,6 @@
     <string name="actions_empty">Дій ще немає. Скористайтеся кнопкою додавання, щоб створити першу.</string>
     <string name="actions_add">Додати дію</string>
     <string name="add_menu_title">Додати до меню годинника</string>
-    <string name="add_menu_subtitle">Виберіть дію або вставте посилання на список відтворення, альбом чи трек.</string>
-    <string name="add_menu_link_hint">Посилання (Spotify, YouTube Music, Deezer…)</string>
     <string name="add_menu_paste">Вставити</string>
     <string name="add_menu_get_name">Отримати назву з посилання</string>
     <string name="add_menu_looking_up">Пошук назви…</string>
@@ -190,9 +186,6 @@
     <string name="add_menu_add">Додати до меню</string>
     <string name="add_menu_already">«%1$s» вже в меню</string>
     <string name="add_menu_saved_title">Збережені ярлики</string>
-    <string name="add_menu_actions_title">Виберіть дію</string>
-    <string name="add_menu_actions_desc">Відтворення, гучність, екрани годинника, застосунки, Tasker…</string>
-    <string name="add_menu_or_link">Або додайте посилання</string>
     <string name="add_link_title">Додати посилання</string>
     <string name="add_link_subtitle">Вставте посилання на список відтворення, альбом чи трек. Воно збережеться серед стрімінгових ярликів і одразу використається.</string>
     <string name="add_link_use">Використати це посилання</string>
@@ -203,7 +196,6 @@
     <string name="physical_buttons_unavailable">Цей годинник не повідомив про фізичні кнопки, які можна налаштувати.</string>
     <string name="control_assignment_tap">Дотик: %1$s</string>
     <string name="control_assignment_hold">Утримання: %1$s</string>
-    <string name="control_assignment_both">Дотик: %1$s · Утримання: %2$s</string>
     <string name="tap_a_zone_to_configure">Торкніться зони на годиннику, щоб призначити дію</string>
     <string name="touch_zone_top">Верхня зона</string>
     <string name="touch_zone_bottom">Нижня зона</string>
@@ -211,7 +203,6 @@
     <string name="touch_zone_right">Права зона</string>
     <string name="touch_zone_center">Дотик у центрі</string>
     <string name="touch_zone_action">%1$s: %2$s. Торкніться, щоб налаштувати.</string>
-    <string name="control_assignment_label">%1$s\n%2$s</string>
 
     <string name="swipe_gestures">ЖЕСТИ ПРОВЕДЕННЯ</string>
     <string name="tap_a_swipe_to_configure">Торкніться напрямку, щоб вибрати, що він відкриває</string>
@@ -2153,8 +2144,6 @@
 
     <string name="drawer_version_format">Версія %1$s</string>
     <string name="drawer_tagline">Супутня програма для Wear OS</string>
-    <string name="drawer_about_heading">Про програму</string>
-    <string name="drawer_about_summary">Svartifoss дає змогу керувати музикою на телефоні з годинника Wear OS — за допомогою повністю налаштовуваного пульта, адаптованого до вашого пристрою.</string>
     <string name="drawer_name_heading">Назва</string>
     <string name="drawer_name_meaning">Svartifoss ісландською означає «Чорний водоспад» — названий на честь водоспаду в Національному парку Ватнайокутль, де темні базальтові колони обрамляють вузький каскад. Як вода тече по каменю, так музика тече крізь програму.</string>
     <string name="drawer_support_heading">Підтримка</string>
@@ -2178,7 +2167,6 @@
     <string name="picker_play_with_app">Відтворити в застосунку</string>
     <string name="picker_add_link">Додати посилання</string>
     <string name="picker_add_link_desc">Вставте список відтворення, альбом чи трек</string>
-    <string name="playlist_shortcuts_empty">Ще немає ярликів стримінгу — додайте їх у налаштуваннях програми на телефоні</string>
     <string name="setting_playlist_shortcuts">Потокові ярлики</string>
     <string name="setting_playlist_shortcuts_description">Відкривати посилання з годинника в YouTube Music, Spotify та інших стримінгових програмах</string>
     <string name="setting_shortcut_artwork">Завантажувати зображення ярликів онлайн</string>
@@ -2236,11 +2224,8 @@
     <string name="setting_announcements_description">Час від часу сповіщення від розробника — нові випуски та важливі повідомлення. Надсилаються через Firebase Cloud Messaging; облікових записів чи списків користувачів немає. Типово ввімкнено; можна вимкнути будь-коли.</string>
     <string name="announcement_notification_channel">Оголошення</string>
     <string name="announcement_notification_fallback_title">Svartifoss</string>
-    <string name="playlist_shortcuts_help">Поділіться плейлистом, альбомом або треком безпосередньо зі Svartifoss, вставте скопійоване посилання або додайте його вручну. Годинник лише просить телефон відкрити його; вхід у сервіс не потрібен.</string>
     <string name="back">Назад</string>
     <string name="playlist_shortcuts_beta_badge">БЕТА</string>
-    <string name="playlist_shortcuts_intro_title">Ваша музика в один дотик</string>
-    <string name="playlist_shortcuts_yours">Ваші ярлики</string>
     <string name="playlist_shortcuts_empty_hint">Додайте спільне посилання на трек, альбом або плейлист, щоб воно було доступне на годиннику.</string>
     <string name="playlist_shortcuts_add">Додати ярлик</string>
     <string name="playlist_shortcuts_paste">Вставити посилання</string>
@@ -2250,11 +2235,7 @@
     <string name="playlist_shortcuts_edit">Редагувати ярлик</string>
     <string name="playlist_shortcut_save">Зберегти ярлик</string>
     <string name="playlist_shortcut_editor_hint">Вставте одне посилання. Svartifoss автоматично визначить програму й тип вмісту.</string>
-    <string name="playlist_shortcut_detection_waiting">Очікування стримінгового посилання</string>
-    <string name="playlist_shortcut_detection_waiting_hint">Підтримуються Spotify, YouTube Music, Apple Music, TIDAL, Deezer та інші.</string>
-    <string name="playlist_shortcut_detected_format">Виявлено: %1$s • %2$s</string>
     <string name="playlist_shortcut_name_hint">Назва</string>
-    <string name="playlist_shortcut_link_hint">Посилання для поширення або URI програми</string>
     <string name="playlist_shortcut_play_choice">Щоразу під час запуску ви обираєте на годиннику «Відтворити» або «Перемішати».</string>
     <string name="playlist_source_yt_music">YouTube Music</string>
     <string name="playlist_source_spotify">Spotify</string>
@@ -2295,9 +2276,6 @@
     <string name="playlist_shortcut_clipboard_invalid">У буфері обміну немає дійсного стримінгового посилання</string>
     <string name="playlist_shortcut_name_required">Введіть назву ярлика</string>
     <string name="playlist_shortcut_link_invalid">Введіть дійсне вебпосилання або URI програми</string>
-    <string name="playlist_shortcut_service_invalid">Вставте дійсне посилання, щоб визначити сервіс</string>
-    <string name="playlist_shortcut_service_generic">Сумісне посилання · Android вибере програму</string>
-    <string name="playlist_shortcut_service_installed">%1$s встановлено · Готово до відкриття в програмі</string>
     <string name="playlist_shortcut_service_not_installed">%1$s не встановлено · Можна використати браузер або сумісну програму</string>
     <string name="playlist_shortcut_copy_name">Копія %1$s</string>
     <string name="playlist_shortcut_copy_name_numbered">Копія %1$s %2$d</string>
@@ -2324,14 +2302,8 @@
     <string name="update_available_title">Доступний Svartifoss %1$s</string>
     <string name="update_notification_text">Торкніться, щоб оновити</string>
     <string name="update_available_action">Доступне оновлення</string>
-    <string name="update_installed_phone">Телефон: %1$s</string>
-    <string name="update_installed_versions">Телефон: %1$s · Годинник: %2$s</string>
     <string name="update_watch_version_unknown">невідомо</string>
-    <string name="update_checking">Перевірка оновлень…</string>
-    <string name="update_check_failed">Не вдалося перевірити оновлення. Перевірте з’єднання та повторіть спробу.</string>
-    <string name="update_available_line">Нова версія: %1$s (%2$s)</string>
     <string name="update_prerelease_marker">(попередній випуск)</string>
-    <string name="update_up_to_date">У вас найновіша версія (%1$s)</string>
     <string name="update_downloading">Завантаження… %1$d%%</string>
     <string name="update_connecting_watch">Підключення до годинника…</string>
     <string name="update_transferring">Надсилання на годинник… %1$d%%</string>
@@ -2353,7 +2325,6 @@
     <string name="update_state_failed_sub">Перевірте з’єднання та повторіть спробу</string>
     <string name="update_device_phone">Телефон</string>
     <string name="update_device_watch">Годинник</string>
-    <string name="update_versions_header">Установлено</string>
     <string name="update_whats_new">Що нового</string>
     <string name="update_phone_button">Оновити телефон</string>
     <string name="update_installing">Відкриття інсталятора…</string>

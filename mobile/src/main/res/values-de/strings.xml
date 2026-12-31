@@ -138,7 +138,6 @@
     <string name="action_search">Musik suchen</string>
     <string name="action_open_lyrics">Songtext</string>
     <string name="group_playback_controls">Wiedergabesteuerung</string>
-    <string name="group_streaming_shortcuts">Titel, Alben &amp; Playlists</string>
     <string name="pick_action">Aktion wählen</string>
     <string name="action_opens_more">Mehrere Optionen</string>
     <string name="action_volume_up">Lauter</string>
@@ -152,7 +151,6 @@
     <string name="actions_intro">Wische im Player der Uhr nach oben, um dieses Menü zu öffnen.</string>
     <string name="actions_favorites_hint">Füge den Block „Favoriten“ hinzu, um diese Aktionen im Schnellzugriff zu sehen.</string>
     <string name="shortcut_already_saved">Bereits als „%1$s“ gespeichert</string>
-    <string name="actions_quick_panel_section">Schnellpanel</string>
     <string name="actions_watch_menu_section">Menü auf der Uhr</string>
     <plurals name="actions_list_summary">
         <item quantity="one">%1$d Aktion · Zum Bearbeiten tippen · Zum Umsortieren halten und ziehen</item>
@@ -165,8 +163,6 @@
     <string name="actions_empty">Noch keine Aktionen. Nutze die Hinzufügen-Taste, um die erste zu erstellen.</string>
     <string name="actions_add">Aktion hinzufügen</string>
     <string name="add_menu_title">Zum Menü der Uhr hinzufügen</string>
-    <string name="add_menu_subtitle">Wähle eine Aktion oder füge einen Link zu einer Playlist, einem Album oder einem Titel ein.</string>
-    <string name="add_menu_link_hint">Link (Spotify, YouTube Music, Deezer …)</string>
     <string name="add_menu_paste">Einfügen</string>
     <string name="add_menu_get_name">Namen aus Link abrufen</string>
     <string name="add_menu_looking_up">Name wird gesucht …</string>
@@ -175,9 +171,6 @@
     <string name="add_menu_add">Zum Menü hinzufügen</string>
     <string name="add_menu_already">„%1$s“ ist bereits im Menü</string>
     <string name="add_menu_saved_title">Gespeicherte Verknüpfungen</string>
-    <string name="add_menu_actions_title">Aktion wählen</string>
-    <string name="add_menu_actions_desc">Wiedergabe, Lautstärke, Uhr-Bildschirme, Apps, Tasker …</string>
-    <string name="add_menu_or_link">Oder Link hinzufügen</string>
     <string name="add_link_title">Link hinzufügen</string>
     <string name="add_link_subtitle">Füge einen Link zu einer Playlist, einem Album oder einem Titel ein. Er wird in den Gespeicherte Verknüpfungen gespeichert und sofort verwendet.</string>
     <string name="add_link_use">Diesen Link verwenden</string>
@@ -193,7 +186,6 @@
     <string name="touch_zone_right">Rechte Zone</string>
     <string name="touch_zone_center">Tippen in der Mitte</string>
     <string name="touch_zone_action">%1$s: %2$s. Zum Konfigurieren tippen.</string>
-    <string name="control_assignment_label">%1$s\n%2$s</string>
 
     <string name="swipe_gestures">WISCHGESTEN</string>
     <string name="tap_a_swipe_to_configure">Tippe auf eine Richtung, um zu wählen, was sie öffnet</string>
@@ -1397,8 +1389,6 @@
 
     <string name="drawer_version_format">Version %1$s</string>
     <string name="drawer_tagline">Companion-App für Wear OS</string>
-    <string name="drawer_about_heading">Über</string>
-    <string name="drawer_about_summary">Svartifoss lässt dich die Musik auf deinem Telefon von deiner Wear-OS-Uhr aus steuern — mit einer voll anpassbaren, auf dein Gerät zugeschnittenen Fernbedienung.</string>
     <string name="drawer_name_heading">Der Name</string>
     <string name="drawer_name_meaning">Svartifoss bedeutet auf Isländisch „Schwarzer Wasserfall“ — benannt nach dem Wasserfall im Vatnajökull-Nationalpark, wo dunkle Basaltsäulen eine schmale Kaskade einrahmen. Wie Wasser über Stein fließt Musik durch die App.</string>
     <string name="drawer_support_heading">Unterstützung</string>
@@ -1422,7 +1412,6 @@
     <string name="picker_play_with_app">Mit einer App abspielen</string>
     <string name="picker_add_link">Link hinzufügen</string>
     <string name="picker_add_link_desc">Playlist, Album oder Titel einfügen</string>
-    <string name="playlist_shortcuts_empty">Noch keine Streaming-Verknüpfungen — füge sie in den Einstellungen der Telefon-App hinzu</string>
     <string name="setting_playlist_shortcuts">Streaming-Verknüpfungen</string>
     <string name="setting_playlist_shortcuts_description">Öffne Freigabelinks von der Uhr in YouTube Music, Spotify und anderen Streaming-Apps</string>
     <string name="setting_shortcut_artwork">Verknüpfungs-Artwork online holen</string>
@@ -1458,11 +1447,8 @@
     <string name="setting_announcements_description">Gelegentliche Benachrichtigungen des Entwicklers — neue Releases, wichtige Hinweise. Gesendet über Firebase Cloud Messaging; kein Konto oder keine Nutzerliste ist beteiligt. Standardmäßig aktiviert; jederzeit deaktivierbar.</string>
     <string name="announcement_notification_channel">Ankündigungen</string>
     <string name="announcement_notification_fallback_title">Svartifoss</string>
-    <string name="playlist_shortcuts_help">Teile eine Playlist, ein Album oder einen Titel direkt mit Svartifoss, füge einen kopierten Link ein oder ergänze einen manuell. Die Uhr bittet das Telefon, ihn zu öffnen; keine Dienstanmeldung nötig.</string>
     <string name="back">Zurück</string>
     <string name="playlist_shortcuts_beta_badge">BETA</string>
-    <string name="playlist_shortcuts_intro_title">Deine Musik, nur einen Tipp entfernt</string>
-    <string name="playlist_shortcuts_yours">Deine Verknüpfungen</string>
     <string name="playlist_shortcuts_empty_hint">Füge einen geteilten Titel-, Album- oder Playlist-Link hinzu, um ihn auf deiner Uhr verfügbar zu machen.</string>
     <string name="playlist_shortcuts_add">Verknüpfung hinzufügen</string>
     <string name="playlist_shortcuts_paste">Link einfügen</string>
@@ -1472,11 +1458,7 @@
     <string name="playlist_shortcuts_edit">Verknüpfung bearbeiten</string>
     <string name="playlist_shortcut_save">Verknüpfung speichern</string>
     <string name="playlist_shortcut_editor_hint">Füge einen Link ein. Svartifoss erkennt App und Inhaltstyp automatisch.</string>
-    <string name="playlist_shortcut_detection_waiting">Warte auf einen Streaming-Link</string>
-    <string name="playlist_shortcut_detection_waiting_hint">Spotify, YouTube Music, Apple Music, TIDAL, Deezer und mehr werden unterstützt.</string>
-    <string name="playlist_shortcut_detected_format">Erkannt: %1$s • %2$s</string>
     <string name="playlist_shortcut_name_hint">Name</string>
-    <string name="playlist_shortcut_link_hint">Freigabelink oder App-URI</string>
     <string name="playlist_shortcut_play_choice">Du wählst auf der Uhr jedes Mal Wiedergabe oder Zufallswiedergabe, wenn du ihn startest.</string>
     <string name="playlist_source_yt_music">YouTube Music</string>
     <string name="playlist_source_spotify">Spotify</string>
@@ -1515,9 +1497,6 @@
     <string name="playlist_shortcut_clipboard_invalid">Die Zwischenablage enthält keinen gültigen Streaming-Link</string>
     <string name="playlist_shortcut_name_required">Gib einen Verknüpfungsnamen ein</string>
     <string name="playlist_shortcut_link_invalid">Gib einen gültigen Weblink oder eine App-URI ein</string>
-    <string name="playlist_shortcut_service_invalid">Füge einen gültigen Link ein, um seinen Dienst zu erkennen</string>
-    <string name="playlist_shortcut_service_generic">Kompatibler Link · Android wählt eine App</string>
-    <string name="playlist_shortcut_service_installed">%1$s installiert · Bereit zum Öffnen in seiner App</string>
     <string name="playlist_shortcut_service_not_installed">%1$s nicht installiert · Ein Browser oder eine kompatible App kann genutzt werden</string>
     <string name="playlist_shortcut_copy_name">%1$s Kopie</string>
     <string name="playlist_shortcut_copy_name_numbered">%1$s Kopie %2$d</string>
@@ -1544,14 +1523,8 @@
     <string name="update_available_title">Svartifoss %1$s ist verfügbar</string>
     <string name="update_notification_text">Zum Aktualisieren tippen</string>
     <string name="update_available_action">Update verfügbar</string>
-    <string name="update_installed_phone">Telefon: %1$s</string>
-    <string name="update_installed_versions">Telefon: %1$s · Uhr: %2$s</string>
     <string name="update_watch_version_unknown">unbekannt</string>
-    <string name="update_checking">Suche nach Updates…</string>
-    <string name="update_check_failed">Nach Updates konnte nicht gesucht werden. Prüfe deine Verbindung und versuche es erneut.</string>
-    <string name="update_available_line">Neue Version: %1$s (%2$s)</string>
     <string name="update_prerelease_marker">(Vorabversion)</string>
-    <string name="update_up_to_date">Du hast die neueste Version (%1$s)</string>
     <string name="update_downloading">Wird heruntergeladen… %1$d%%</string>
     <string name="update_connecting_watch">Verbinde mit der Uhr…</string>
     <string name="update_transferring">Sende an die Uhr… %1$d%%</string>
@@ -1573,7 +1546,6 @@
     <string name="update_state_failed_sub">Prüfe deine Verbindung und versuche es erneut</string>
     <string name="update_device_phone">Telefon</string>
     <string name="update_device_watch">Uhr</string>
-    <string name="update_versions_header">Installiert</string>
     <string name="update_whats_new">Neuigkeiten</string>
     <string name="update_phone_button">Telefon aktualisieren</string>
     <string name="update_installing">Öffne den Installer…</string>
@@ -2368,7 +2340,6 @@
     <string name="action_search_empty">Keine Aktion entspricht dieser Suche.</string>
     <string name="control_assignment_tap">Tippen: %1$s</string>
     <string name="control_assignment_hold">Halten: %1$s</string>
-    <string name="control_assignment_both">Tippen: %1$s · Halten: %2$s</string>
     <string name="category_wf_screen_behavior">Bildschirmverhalten</string>
     <string name="category_wf_player_progress">Fortschritt, Spulen &amp; Zeit</string>
     <string name="category_wf_metadata">Inhalt des Metadaten-Zifferblatts</string>

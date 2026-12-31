@@ -661,7 +661,6 @@
     <string name="action_search">संगीत शोधा</string>
     <string name="action_open_lyrics">गीतांचे शब्द</string>
     <string name="group_playback_controls">प्लेबॅक नियंत्रणे</string>
-    <string name="group_streaming_shortcuts">ट्रॅक, अल्बम आणि प्लेलिस्ट्स</string>
     <string name="pick_action">क्रिया निवडा</string>
     <string name="action_search_hint">सर्व क्रियांमध्ये शोधा</string>
     <string name="action_search_empty">या शोधाशी जुळणाऱ्या क्रिया नाहीत.</string>
@@ -677,7 +676,6 @@
     <string name="actions_intro">हा मेनू उघडण्यासाठी घड्याळाच्या प्लेअरवर वर स्वाइप करा.</string>
     <string name="actions_favorites_hint">या क्रिया झटपट पॅनेलमध्ये पाहण्यासाठी आवडते ब्लॉक जोडा.</string>
     <string name="shortcut_already_saved">“%1$s” म्हणून आधीच सेव्ह केले आहे</string>
-    <string name="actions_quick_panel_section">द्रुत पॅनेल</string>
     <string name="actions_watch_menu_section">घड्याळावरील मेनू</string>
     <plurals name="actions_list_summary">
         <item quantity="one">%1$d क्रिया · संपादित करण्यासाठी टॅप करा · क्रम बदलण्यासाठी दाबून ओढा</item>
@@ -690,8 +688,6 @@
     <string name="actions_empty">अजून कोणत्याही क्रिया नाहीत. पहिली तयार करण्यासाठी जोडा बटण वापरा.</string>
     <string name="actions_add">क्रिया जोडा</string>
     <string name="add_menu_title">घड्याळाच्या मेनूमध्ये जोडा</string>
-    <string name="add_menu_subtitle">एखादी क्रिया निवडा, किंवा प्लेलिस्ट, अल्बम किंवा ट्रॅकची लिंक पेस्ट करा.</string>
-    <string name="add_menu_link_hint">लिंक (Spotify, YouTube Music, Deezer…)</string>
     <string name="add_menu_paste">पेस्ट करा</string>
     <string name="add_menu_get_name">लिंकवरून नाव मिळवा</string>
     <string name="add_menu_looking_up">नाव शोधत आहे…</string>
@@ -700,9 +696,6 @@
     <string name="add_menu_add">मेनूमध्ये जोडा</string>
     <string name="add_menu_already">“%1$s” आधीच मेनूमध्ये आहे</string>
     <string name="add_menu_saved_title">जतन केलेले शॉर्टकट</string>
-    <string name="add_menu_actions_title">एखादी क्रिया निवडा</string>
-    <string name="add_menu_actions_desc">प्लेबॅक, आवाज, घड्याळाचे स्क्रीन, अॅप्स, Tasker…</string>
-    <string name="add_menu_or_link">किंवा लिंक जोडा</string>
     <string name="add_link_title">लिंक जोडा</string>
     <string name="add_link_subtitle">प्लेलिस्ट, अल्बम किंवा ट्रॅकची लिंक पेस्ट करा. ती स्ट्रीमिंग शॉर्टकटमध्ये जतन होऊन लगेच वापरली जाते.</string>
     <string name="add_link_use">ही लिंक वापरा</string>
@@ -713,7 +706,6 @@
     <string name="physical_buttons_unavailable">या घड्याळाने कॉन्फिगर करता येतील अशी कोणतीही भौतिक बटणे नोंदवली नाहीत.</string>
     <string name="control_assignment_tap">टॅप: %1$s</string>
     <string name="control_assignment_hold">दाबून धरा: %1$s</string>
-    <string name="control_assignment_both">टॅप: %1$s · दाबून धरा: %2$s</string>
     <string name="tap_a_zone_to_configure">क्रिया नेमण्यासाठी घड्याळावरील एखादे क्षेत्र टॅप करा</string>
     <string name="touch_zone_top">वरचे क्षेत्र</string>
     <string name="touch_zone_bottom">खालचे क्षेत्र</string>
@@ -721,7 +713,6 @@
     <string name="touch_zone_right">उजवे क्षेत्र</string>
     <string name="touch_zone_center">मध्यभागी टॅप</string>
     <string name="touch_zone_action">%1$s: %2$s. कॉन्फिगर करण्यासाठी टॅप करा.</string>
-    <string name="control_assignment_label">%1$s\n%2$s</string>
     <string name="swipe_gestures">स्वाइप जेस्चर्स</string>
     <string name="tap_a_swipe_to_configure">काय उघडावे ते निवडण्यासाठी एखादी दिशा टॅप करा</string>
     <string name="swipe_gesture_up">वर स्वाइप</string>
@@ -2180,8 +2171,6 @@
     <string name="color_picker_current">सध्याचा: %s</string>
     <string name="drawer_version_format">आवृत्ती %1$s</string>
     <string name="drawer_tagline">Wear OS साठी Companion App</string>
-    <string name="drawer_about_heading">विषयी</string>
-    <string name="drawer_about_summary">Svartifoss तुम्हाला तुमच्या Wear OS घड्याळावरून फोनवरील संगीत नियंत्रित करू देते — तुमच्या डिव्हाइससाठी पूर्णपणे सानुकूल करता येणाऱ्या रिमोटसह.</string>
     <string name="drawer_name_heading">नाव</string>
     <string name="drawer_name_meaning">Svartifoss चा अर्थ Icelandic मध्ये “Black Falls” असा होतो — Vatnajökull National Park मधील त्या धबधब्यावरून हे नाव आले, जिथे काळे basalt स्तंभ एका अरुंद धारेभोवती उभे आहेत. दगडावरून वाहणाऱ्या पाण्यासारखे संगीत या अॅपमधून वाहते.</string>
     <string name="drawer_support_heading">समर्थन</string>
@@ -2204,7 +2193,6 @@
     <string name="picker_play_with_app">अॅपने प्ले करा</string>
     <string name="picker_add_link">लिंक जोडा</string>
     <string name="picker_add_link_desc">प्लेलिस्ट, अल्बम किंवा ट्रॅक पेस्ट करा</string>
-    <string name="playlist_shortcuts_empty">अजून streaming shortcuts नाहीत — फोन अॅपच्या सेटिंग्जमध्ये जोडा</string>
     <string name="setting_playlist_shortcuts">स्ट्रीमिंग शॉर्टकट्स</string>
     <string name="setting_playlist_shortcuts_description">घड्याळावरून share links YouTube Music, Spotify आणि इतर streaming apps मध्ये उघडा</string>
     <string name="setting_shortcut_artwork">शॉर्टकट artwork ऑनलाइन मिळवा</string>
@@ -2258,11 +2246,8 @@
     <string name="setting_announcements_description">डेव्हलपरकडून अधूनमधून सूचना — नवीन आवृत्त्या, महत्त्वाच्या घोषणा. Firebase Cloud Messaging द्वारे पाठवल्या जातात; खाते किंवा वापरकर्त्यांची यादी नाही. डीफॉल्टने चालू; कधीही बंद करू शकता.</string>
     <string name="announcement_notification_channel">घोषणा</string>
     <string name="announcement_notification_fallback_title">Svartifoss</string>
-    <string name="playlist_shortcuts_help">प्लेलिस्ट, अल्बम किंवा ट्रॅक थेट Svartifoss ला share करा, कॉपी केलेली link paste करा किंवा स्वतः जोडा. घड्याळ फोनला ती उघडायला सांगते; service login आवश्यक नाही.</string>
     <string name="back">मागे</string>
     <string name="playlist_shortcuts_beta_badge">BETA</string>
-    <string name="playlist_shortcuts_intro_title">तुमचे संगीत, एका टॅपवर</string>
-    <string name="playlist_shortcuts_yours">तुमचे शॉर्टकट</string>
     <string name="playlist_shortcuts_empty_hint">share केलेल्या ट्रॅक, अल्बम किंवा प्लेलिस्टची link जोडा जेणेकरून ती घड्याळावर उपलब्ध होईल.</string>
     <string name="playlist_shortcuts_add">शॉर्टकट जोडा</string>
     <string name="playlist_shortcuts_paste">link paste करा</string>
@@ -2272,11 +2257,7 @@
     <string name="playlist_shortcuts_edit">शॉर्टकट संपादित करा</string>
     <string name="playlist_shortcut_save">शॉर्टकट जतन करा</string>
     <string name="playlist_shortcut_editor_hint">एक link paste करा. Svartifoss त्याचे app आणि content type आपोआप ओळखते.</string>
-    <string name="playlist_shortcut_detection_waiting">स्ट्रीमिंग link ची प्रतीक्षा आहे</string>
-    <string name="playlist_shortcut_detection_waiting_hint">Spotify, YouTube Music, Apple Music, TIDAL, Deezer आणि इतरांना समर्थन आहे.</string>
-    <string name="playlist_shortcut_detected_format">आढळले: %1$s • %2$s</string>
     <string name="playlist_shortcut_name_hint">नाव</string>
-    <string name="playlist_shortcut_link_hint">Share link किंवा app URI</string>
     <string name="playlist_shortcut_play_choice">प्रत्येक वेळी सुरू करताना तुम्ही घड्याळावर वाजवा किंवा शफल निवडता.</string>
     <string name="playlist_source_yt_music">YouTube Music</string>
     <string name="playlist_source_spotify">Spotify</string>
@@ -2315,9 +2296,6 @@
     <string name="playlist_shortcut_clipboard_invalid">clipboard मध्ये वैध streaming link नाही</string>
     <string name="playlist_shortcut_name_required">शॉर्टकटचे नाव टाका</string>
     <string name="playlist_shortcut_link_invalid">वैध web link किंवा app URI टाका</string>
-    <string name="playlist_shortcut_service_invalid">सेवा ओळखण्यासाठी वैध link paste करा</string>
-    <string name="playlist_shortcut_service_generic">सुसंगत link · Android अॅप निवडेल</string>
-    <string name="playlist_shortcut_service_installed">%1$s स्थापित · त्याच्या अॅपमध्ये उघडण्यासाठी तयार</string>
     <string name="playlist_shortcut_service_not_installed">%1$s स्थापित नाही · browser किंवा सुसंगत अॅप वापरता येईल</string>
     <string name="playlist_shortcut_copy_name">%1$s प्रत</string>
     <string name="playlist_shortcut_copy_name_numbered">%1$s प्रत %2$d</string>
@@ -2341,14 +2319,8 @@
     <string name="update_available_title">Svartifoss %1$s उपलब्ध आहे</string>
     <string name="update_notification_text">अपडेट करण्यासाठी टॅप करा</string>
     <string name="update_available_action">अपडेट उपलब्ध</string>
-    <string name="update_installed_phone">फोन: %1$s</string>
-    <string name="update_installed_versions">फोन: %1$s \u00b7 घड्याळ: %2$s</string>
     <string name="update_watch_version_unknown">अज्ञात</string>
-    <string name="update_checking">अपडेट्स तपासत आहे\u2026</string>
-    <string name="update_check_failed">अपडेट्स तपासता आले नाहीत. कनेक्शन तपासा आणि पुन्हा प्रयत्न करा.</string>
-    <string name="update_available_line">नवीन आवृत्ती: %1$s (%2$s)</string>
     <string name="update_prerelease_marker">(पूर्वप्रकाशन)</string>
-    <string name="update_up_to_date">तुमच्याकडे नवीनतम आवृत्ती आहे (%1$s)</string>
     <string name="update_downloading">डाउनलोड होत आहे\u2026 %1$d%%</string>
     <string name="update_connecting_watch">घड्याळाशी कनेक्ट होत आहे\u2026</string>
     <string name="update_transferring">घड्याळाकडे पाठवत आहे\u2026 %1$d%%</string>
@@ -2368,7 +2340,6 @@
     <string name="update_state_failed_sub">तुमचे कनेक्शन तपासा आणि पुन्हा प्रयत्न करा</string>
     <string name="update_device_phone">फोन</string>
     <string name="update_device_watch">घड्याळ</string>
-    <string name="update_versions_header">स्थापित</string>
     <string name="update_whats_new">नवीन काय आहे</string>
     <string name="update_phone_button">फोन अपडेट करा</string>
     <string name="update_installing">installer उघडत आहे\u2026</string>

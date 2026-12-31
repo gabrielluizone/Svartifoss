@@ -62,8 +62,10 @@ class ActionEditorActivity : SvtfsActivity() {
         }
 
 
+        // Only on a first start: recreated with the picker already open on top (a rotation, or
+        // the process restored), this used to launch a second picker over the first.
         if (currentAction == null) {
-            swapAction()
+            if (savedInstanceState == null) swapAction()
         } else {
             populateFields()
         }
@@ -126,7 +128,10 @@ class ActionEditorActivity : SvtfsActivity() {
         }
 
         val customTitle = binding.nameBox.text.toString()
-        if (customTitle.isNotBlank() && customTitle != currentAction.title) {
+        if (customTitle.isBlank()) {
+            // A cleared box is the way back to the action's own name.
+            currentAction.customTitle = null
+        } else if (customTitle != currentAction.title) {
             currentAction.customTitle = customTitle
         }
 
@@ -274,7 +279,9 @@ class ActionEditorActivity : SvtfsActivity() {
         } else if (requestCode == REQUEST_CODE_PICK_ICON && data != null) {
             val currentAction = currentAction ?: return
 
-            val iconUri = data.data!!
+            // Some pickers answer with only a ClipData and no data URI.
+            val iconUri = data.data ?: data.clipData?.takeIf { it.itemCount > 0 }?.getItemAt(0)?.uri
+                    ?: return
             val bitmap = BitmapUtils.getBitmap(BitmapUtils.getDrawableFromUri(this, iconUri)) ?: return
 
             currentAction.customIconUri = iconUri

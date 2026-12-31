@@ -149,7 +149,6 @@
     <string name="action_search">সঙ্গীত খুঁজুন</string>
     <string name="action_open_lyrics">লিরিক্স</string>
     <string name="group_playback_controls">প্লেব্যাক নিয়ন্ত্রণ</string>
-    <string name="group_streaming_shortcuts">ট্র্যাক, অ্যালবাম ও প্লেলিস্ট</string>
     <string name="pick_action">অ্যাকশন বেছে নিন</string>
     <string name="action_search_hint">এই তালিকা খুঁজুন</string>
     <string name="action_search_empty">এই সার্চের সঙ্গে কোনো অ্যাকশন মেলেনি।</string>
@@ -165,7 +164,6 @@
     <string name="actions_intro">এই মেনু খুলতে ঘড়ির প্লেয়ারে উপরে সোয়াইপ করুন।</string>
     <string name="actions_favorites_hint">দ্রুত প্যানেলে এই কাজগুলি দেখতে পছন্দের ব্লক যোগ করুন।</string>
     <string name="shortcut_already_saved">আগেই “%1$s” নামে সেভ করা হয়েছে</string>
-    <string name="actions_quick_panel_section">কুইক প্যানেল</string>
     <string name="actions_watch_menu_section">ঘড়ির মেনু</string>
     <plurals name="actions_list_summary">
         <item quantity="one">%1$dটি অ্যাকশন · সম্পাদনা করতে ট্যাপ করুন · পুনর্বিন্যাস করতে ধরে টেনে আনুন</item>
@@ -178,8 +176,6 @@
     <string name="actions_empty">এখনও কোনো অ্যাকশন নেই। প্রথমটি তৈরি করতে যোগ বাটন ব্যবহার করুন।</string>
     <string name="actions_add">অ্যাকশন যোগ করুন</string>
     <string name="add_menu_title">ঘড়ির মেনুতে যোগ করুন</string>
-    <string name="add_menu_subtitle">একটি অ্যাকশন বেছে নিন, অথবা প্লেলিস্ট, অ্যালবাম বা ট্র্যাকের লিংক পেস্ট করুন।</string>
-    <string name="add_menu_link_hint">লিংক (Spotify, YouTube Music, Deezer…)</string>
     <string name="add_menu_paste">পেস্ট করুন</string>
     <string name="add_menu_get_name">লিংক থেকে নাম আনুন</string>
     <string name="add_menu_looking_up">নাম খোঁজা হচ্ছে…</string>
@@ -188,9 +184,6 @@
     <string name="add_menu_add">মেনুতে যোগ করুন</string>
     <string name="add_menu_already">“%1$s” ইতিমধ্যে মেনুতে আছে</string>
     <string name="add_menu_saved_title">সংরক্ষিত শর্টকাট</string>
-    <string name="add_menu_actions_title">একটি অ্যাকশন বেছে নিন</string>
-    <string name="add_menu_actions_desc">প্লেব্যাক, ভলিউম, ঘড়ির স্ক্রিন, অ্যাপ, Tasker…</string>
-    <string name="add_menu_or_link">অথবা একটি লিংক যোগ করুন</string>
     <string name="add_link_title">লিংক যোগ করুন</string>
     <string name="add_link_subtitle">প্লেলিস্ট, অ্যালবাম বা ট্র্যাকের লিংক পেস্ট করুন। এটি সংরক্ষিত শর্টকাটে সংরক্ষিত হয়ে সঙ্গে সঙ্গে ব্যবহার হয়।</string>
     <string name="add_link_use">এই লিংকটি ব্যবহার করুন</string>
@@ -201,7 +194,6 @@
     <string name="physical_buttons_unavailable">এই ঘড়ি কোনো কনফিগারযোগ্য ফিজিক্যাল বাটন জানায়নি।</string>
     <string name="control_assignment_tap">ট্যাপ: %1$s</string>
     <string name="control_assignment_hold">চেপে ধরা: %1$s</string>
-    <string name="control_assignment_both">ট্যাপ: %1$s · চেপে ধরা: %2$s</string>
     <string name="tap_a_zone_to_configure">অ্যাকশন নির্ধারণ করতে ঘড়ির কোনো অঞ্চল ট্যাপ করুন</string>
     <string name="touch_zone_top">উপরের অঞ্চল</string>
     <string name="touch_zone_bottom">নিচের অঞ্চল</string>
@@ -209,7 +201,6 @@
     <string name="touch_zone_right">ডান অঞ্চল</string>
     <string name="touch_zone_center">মাঝখানে ট্যাপ</string>
     <string name="touch_zone_action">%1$s: %2$s। কনফিগার করতে ট্যাপ করুন।</string>
-    <string name="control_assignment_label">%1$s\n%2$s</string>
 
     <string name="swipe_gestures">সোয়াইপ জেসচার</string>
     <string name="tap_a_swipe_to_configure">কী খুলবে তা বেছে নিতে একটি দিক ট্যাপ করুন</string>
@@ -2151,8 +2142,6 @@
 
     <string name="drawer_version_format">ভার্সন %1$s</string>
     <string name="drawer_tagline">Wear OS-এর কম্প্যানিয়ন অ্যাপ</string>
-    <string name="drawer_about_heading">সম্পর্কে</string>
-    <string name="drawer_about_summary">Svartifoss দিয়ে Wear OS ঘড়ি থেকে ফোনের গান নিয়ন্ত্রণ করতে পারেন — আপনার ডিভাইস অনুযায়ী সম্পূর্ণ কাস্টমাইজযোগ্য রিমোটসহ।</string>
     <string name="drawer_name_heading">নাম</string>
     <string name="drawer_name_meaning">Svartifoss আইসল্যান্ডীয় ভাষায় “কালো জলপ্রপাত” — Vatnajökull জাতীয় উদ্যানের সেই জলপ্রপাতের নাম থেকে নেওয়া, যেখানে গাঢ় ব্যাসাল্ট স্তম্ভ সরু জলধারাকে ঘিরে রেখেছে। পাথরের ওপর দিয়ে জলের মতোই, সঙ্গীত অ্যাপের মধ্য দিয়ে প্রবাহিত হয়।</string>
     <string name="drawer_support_heading">সহায়তা</string>
@@ -2176,7 +2165,6 @@
     <string name="picker_play_with_app">কোনো অ্যাপ দিয়ে চালান</string>
     <string name="picker_add_link">লিংক যোগ করুন</string>
     <string name="picker_add_link_desc">প্লেলিস্ট, অ্যালবাম বা ট্র্যাক পেস্ট করুন</string>
-    <string name="playlist_shortcuts_empty">এখনও কোনো স্ট্রিমিং শর্টকাট নেই — ফোন অ্যাপের সেটিংসে যোগ করুন</string>
     <string name="setting_playlist_shortcuts">স্ট্রিমিং শর্টকাট</string>
     <string name="setting_playlist_shortcuts_description">ঘড়ি থেকে শেয়ার করা লিংক YouTube Music, Spotify ও অন্যান্য স্ট্রিমিং অ্যাপে খুলুন</string>
     <string name="setting_shortcut_artwork">শর্টকাট আর্টওয়ার্ক অনলাইনে আনুন</string>
@@ -2230,11 +2218,8 @@
     <string name="setting_announcements_description">ডেভেলপারের মাঝে মাঝে নোটিফিকেশন — নতুন রিলিজ ও গুরুত্বপূর্ণ ঘোষণা। Firebase Cloud Messaging দিয়ে পাঠানো হয়; কোনো অ্যাকাউন্ট বা ব্যবহারকারী তালিকা নেই। ডিফল্টভাবে চালু; যেকোনো সময় বন্ধ করা যায়।</string>
     <string name="announcement_notification_channel">ঘোষণা</string>
     <string name="announcement_notification_fallback_title">Svartifoss</string>
-    <string name="playlist_shortcuts_help">প্লেলিস্ট, অ্যালবাম বা ট্র্যাক সরাসরি Svartifoss-এ শেয়ার করুন, কপি করা লিংক পেস্ট করুন বা হাতে যোগ করুন। ঘড়ি শুধু ফোনকে লিংক খুলতে বলে; সার্ভিসে লগইন প্রয়োজন নেই।</string>
     <string name="back">পেছনে</string>
     <string name="playlist_shortcuts_beta_badge">বেটা</string>
-    <string name="playlist_shortcuts_intro_title">আপনার গান, এক ট্যাপ দূরে</string>
-    <string name="playlist_shortcuts_yours">আপনার শর্টকাট</string>
     <string name="playlist_shortcuts_empty_hint">শেয়ার করা ট্র্যাক, অ্যালবাম বা প্লেলিস্ট লিংক যোগ করুন যাতে ঘড়িতে পাওয়া যায়।</string>
     <string name="playlist_shortcuts_add">শর্টকাট যোগ করুন</string>
     <string name="playlist_shortcuts_paste">লিংক পেস্ট করুন</string>
@@ -2244,11 +2229,7 @@
     <string name="playlist_shortcuts_edit">শর্টকাট সম্পাদনা করুন</string>
     <string name="playlist_shortcut_save">শর্টকাট সংরক্ষণ করুন</string>
     <string name="playlist_shortcut_editor_hint">একটি লিংক পেস্ট করুন। Svartifoss স্বয়ংক্রিয়ভাবে অ্যাপ ও কনটেন্টের ধরন শনাক্ত করবে।</string>
-    <string name="playlist_shortcut_detection_waiting">স্ট্রিমিং লিংকের অপেক্ষায়</string>
-    <string name="playlist_shortcut_detection_waiting_hint">Spotify, YouTube Music, Apple Music, TIDAL, Deezer এবং আরও অনেক কিছু সমর্থিত।</string>
-    <string name="playlist_shortcut_detected_format">শনাক্ত: %1$s • %2$s</string>
     <string name="playlist_shortcut_name_hint">নাম</string>
-    <string name="playlist_shortcut_link_hint">শেয়ার লিংক বা অ্যাপ URI</string>
     <string name="playlist_shortcut_play_choice">প্রতিবার শুরু করার সময় আপনি ঘড়িতে প্লে বা শাফল বেছে নেন।</string>
     <string name="playlist_source_yt_music">YouTube Music</string>
     <string name="playlist_source_spotify">Spotify</string>
@@ -2287,9 +2268,6 @@
     <string name="playlist_shortcut_clipboard_invalid">ক্লিপবোর্ডে বৈধ স্ট্রিমিং লিংক নেই</string>
     <string name="playlist_shortcut_name_required">শর্টকাটের নাম লিখুন</string>
     <string name="playlist_shortcut_link_invalid">বৈধ ওয়েব লিংক বা অ্যাপ URI লিখুন</string>
-    <string name="playlist_shortcut_service_invalid">সার্ভিস শনাক্ত করতে বৈধ লিংক পেস্ট করুন</string>
-    <string name="playlist_shortcut_service_generic">সামঞ্জস্যপূর্ণ লিংক · Android একটি অ্যাপ বেছে নেবে</string>
-    <string name="playlist_shortcut_service_installed">%1$s ইনস্টল করা · অ্যাপে খুলতে প্রস্তুত</string>
     <string name="playlist_shortcut_service_not_installed">%1$s ইনস্টল নেই · ব্রাউজার বা সামঞ্জস্যপূর্ণ অ্যাপ ব্যবহার করা যেতে পারে</string>
     <string name="playlist_shortcut_copy_name">%1$s কপি</string>
     <string name="playlist_shortcut_copy_name_numbered">%1$s কপি %2$d</string>
@@ -2316,14 +2294,8 @@
     <string name="update_available_title">Svartifoss %1$s উপলভ্য</string>
     <string name="update_notification_text">আপডেট করতে ট্যাপ করুন</string>
     <string name="update_available_action">আপডেট উপলভ্য</string>
-    <string name="update_installed_phone">ফোন: %1$s</string>
-    <string name="update_installed_versions">ফোন: %1$s · ঘড়ি: %2$s</string>
     <string name="update_watch_version_unknown">অজানা</string>
-    <string name="update_checking">আপডেট পরীক্ষা করা হচ্ছে…</string>
-    <string name="update_check_failed">আপডেট পরীক্ষা করা যায়নি। সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।</string>
-    <string name="update_available_line">নতুন সংস্করণ: %1$s (%2$s)</string>
     <string name="update_prerelease_marker">(প্রাক-রিলিজ)</string>
-    <string name="update_up_to_date">আপনি সর্বশেষ সংস্করণ (%1$s) ব্যবহার করছেন</string>
     <string name="update_downloading">ডাউনলোড হচ্ছে… %1$d%%</string>
     <string name="update_connecting_watch">ঘড়ির সাথে সংযোগ করা হচ্ছে…</string>
     <string name="update_transferring">ঘড়িতে পাঠানো হচ্ছে… %1$d%%</string>
@@ -2345,7 +2317,6 @@
     <string name="update_state_failed_sub">সংযোগ পরীক্ষা করে আবার চেষ্টা করুন</string>
     <string name="update_device_phone">ফোন</string>
     <string name="update_device_watch">ঘড়ি</string>
-    <string name="update_versions_header">ইনস্টল করা</string>
     <string name="update_whats_new">নতুন কী</string>
     <string name="update_phone_button">ফোন আপডেট করুন</string>
     <string name="update_installing">ইনস্টলার খোলা হচ্ছে…</string>

@@ -156,7 +156,6 @@ aktığını hatırlatır.
     <string name="action_search">Müzik ara</string>
     <string name="action_open_lyrics">Şarkı sözleri</string>
     <string name="group_playback_controls">Oynatma kontrolleri</string>
-    <string name="group_streaming_shortcuts">Parçalar, albümler ve çalma listeleri</string>
     <string name="pick_action">Eylem seç</string>
     <string name="action_search_hint">Bu listede ara</string>
     <string name="action_search_empty">Bu aramayla eşleşen eylem yok.</string>
@@ -172,7 +171,6 @@ aktığını hatırlatır.
     <string name="actions_intro">Bu menüyü açmak için saatin oynatıcısında yukarı kaydırın.</string>
     <string name="actions_favorites_hint">Bu işlemleri hızlı panelde görmek için Favoriler bloğunu ekleyin.</string>
     <string name="shortcut_already_saved">“%1$s” olarak zaten kaydedildi</string>
-    <string name="actions_quick_panel_section">Hızlı panel</string>
     <string name="actions_watch_menu_section">Saatteki menü</string>
     <plurals name="actions_list_summary">
         <item quantity="other">%1$d eylem · Düzenlemek için dokunun · Yeniden sıralamak için basılı tutup sürükleyin</item>
@@ -184,8 +182,6 @@ aktığını hatırlatır.
     <string name="actions_empty">Henüz eylem yok. İlkini oluşturmak için ekle düğmesini kullanın.</string>
     <string name="actions_add">Eylem ekle</string>
     <string name="add_menu_title">Saat menüsüne ekle</string>
-    <string name="add_menu_subtitle">Bir eylem seçin veya bir çalma listesi, albüm ya da parça bağlantısı yapıştırın.</string>
-    <string name="add_menu_link_hint">Bağlantı (Spotify, YouTube Music, Deezer…)</string>
     <string name="add_menu_paste">Yapıştır</string>
     <string name="add_menu_get_name">Bağlantıdan ad al</string>
     <string name="add_menu_looking_up">Ad aranıyor…</string>
@@ -194,9 +190,6 @@ aktığını hatırlatır.
     <string name="add_menu_add">Menüye ekle</string>
     <string name="add_menu_already">“%1$s” zaten menüde</string>
     <string name="add_menu_saved_title">Kaydedilmiş kısayollar</string>
-    <string name="add_menu_actions_title">Bir eylem seçin</string>
-    <string name="add_menu_actions_desc">Oynatma, ses düzeyi, saat ekranları, uygulamalar, Tasker…</string>
-    <string name="add_menu_or_link">Veya bir bağlantı ekleyin</string>
     <string name="add_link_title">Bağlantı ekle</string>
     <string name="add_link_subtitle">Bir çalma listesi, albüm ya da parça bağlantısı yapıştırın. Kaydedilmiş kısayollarna kaydedilir ve hemen kullanılır.</string>
     <string name="add_link_use">Bu bağlantıyı kullan</string>
@@ -207,7 +200,6 @@ aktığını hatırlatır.
     <string name="physical_buttons_unavailable">Bu saat yapılandırılabilir fiziksel düğme bildirmedi.</string>
     <string name="control_assignment_tap">Dokunma: %1$s</string>
     <string name="control_assignment_hold">Basılı tutma: %1$s</string>
-    <string name="control_assignment_both">Dokunma: %1$s · Basılı tutma: %2$s</string>
     <string name="tap_a_zone_to_configure">Bir eylem atamak için saatte bir bölgeye dokunun</string>
     <string name="touch_zone_top">Üst bölge</string>
     <string name="touch_zone_bottom">Alt bölge</string>
@@ -215,7 +207,6 @@ aktığını hatırlatır.
     <string name="touch_zone_right">Sağ bölge</string>
     <string name="touch_zone_center">Merkeze dokunma</string>
     <string name="touch_zone_action">%1$s: %2$s. Yapılandırmak için dokunun.</string>
-    <string name="control_assignment_label">%1$s\n%2$s</string>
 
     <string name="swipe_gestures">KAYDIRMA HAREKETLERİ</string>
     <string name="tap_a_swipe_to_configure">Ne açacağını seçmek için bir yöne dokunun</string>
@@ -2173,8 +2164,6 @@ Vibration Center saati titrettiğinde Svartifoss bildirim metnini bir açılır 
 
     <string name="drawer_version_format">Sürüm %1$s</string>
     <string name="drawer_tagline">Wear OS için yardımcı uygulama</string>
-    <string name="drawer_about_heading">Hakkında</string>
-    <string name="drawer_about_summary">Svartifoss, telefonunuzdaki müziği Wear OS saatinizden kontrol etmenizi sağlar — cihazınıza göre tamamen özelleştirilebilir bir uzaktan kumandayla.</string>
     <string name="drawer_name_heading">Adı</string>
     <string name="drawer_name_meaning">Svartifoss İzlandaca “Kara Şelale” anlamına gelir — adını Vatnajökull Millî Parkı’ndaki, koyu bazalt sütunların dar bir şelaleyi çerçevelediği şelaleden alır. Taşın üzerinden akan su gibi, müzik de uygulamanın içinden akar.</string>
     <string name="drawer_support_heading">Destek</string>
@@ -2198,7 +2187,6 @@ Vibration Center saati titrettiğinde Svartifoss bildirim metnini bir açılır 
     <string name="picker_play_with_app">Bir uygulamayla oynat</string>
     <string name="picker_add_link">Bağlantı ekle</string>
     <string name="picker_add_link_desc">Çalma listesi, albüm veya parça yapıştır</string>
-    <string name="playlist_shortcuts_empty">Henüz yayın kısayolu yok — telefon uygulamasının ayarlarından ekleyin</string>
     <string name="setting_playlist_shortcuts">Yayın kısayolları</string>
     <string name="setting_playlist_shortcuts_description">Saatten paylaşım bağlantılarını YouTube Music, Spotify ve diğer yayın uygulamalarında aç</string>
     <string name="setting_shortcut_artwork">Kısayol görselini çevrimiçi getir</string>
@@ -2250,11 +2238,8 @@ Vibration Center saati titrettiğinde Svartifoss bildirim metnini bir açılır 
     <string name="setting_announcements_description">Geliştiriciden ara sıra gelen bildirimler — yeni sürümler, önemli duyurular. Firebase Cloud Messaging aracılığıyla gönderilir; hesap veya kullanıcı listesi kullanılmaz. Varsayılan olarak etkindir; istediğiniz zaman kapatabilirsiniz.</string>
     <string name="announcement_notification_channel">Duyurular</string>
     <string name="announcement_notification_fallback_title">Svartifoss</string>
-    <string name="playlist_shortcuts_help">Bir çalma listesini, albümü veya parçayı doğrudan Svartifoss ile paylaşın, kopyalanmış bir bağlantıyı yapıştırın ya da elle ekleyin. Saat telefondan açmasını ister; hizmete giriş gerekmez.</string>
     <string name="back">Geri</string>
     <string name="playlist_shortcuts_beta_badge">BETA</string>
-    <string name="playlist_shortcuts_intro_title">Müziğiniz tek dokunuş uzağınızda</string>
-    <string name="playlist_shortcuts_yours">Kısayollarınız</string>
     <string name="playlist_shortcuts_empty_hint">Saatinizde kullanılabilir hâle getirmek için paylaşılan bir parça, albüm veya çalma listesi bağlantısı ekleyin.</string>
     <string name="playlist_shortcuts_add">Kısayol ekle</string>
     <string name="playlist_shortcuts_paste">Bağlantıyı yapıştır</string>
@@ -2264,11 +2249,7 @@ Vibration Center saati titrettiğinde Svartifoss bildirim metnini bir açılır 
     <string name="playlist_shortcuts_edit">Kısayolu düzenle</string>
     <string name="playlist_shortcut_save">Kısayolu kaydet</string>
     <string name="playlist_shortcut_editor_hint">Tek bir bağlantı yapıştırın. Svartifoss uygulamayı ve içerik türünü otomatik belirler.</string>
-    <string name="playlist_shortcut_detection_waiting">Yayın bağlantısı bekleniyor</string>
-    <string name="playlist_shortcut_detection_waiting_hint">Spotify, YouTube Music, Apple Music, TIDAL, Deezer ve daha fazlası desteklenir.</string>
-    <string name="playlist_shortcut_detected_format">Algılandı: %1$s • %2$s</string>
     <string name="playlist_shortcut_name_hint">Ad</string>
-    <string name="playlist_shortcut_link_hint">Paylaşım bağlantısı veya uygulama URI’si</string>
     <string name="playlist_shortcut_play_choice">Her başlattığında saatte Oynat veya Karıştır’ı seçersin.</string>
     <string name="playlist_source_yt_music">YouTube Music</string>
     <string name="playlist_source_spotify">Spotify</string>
@@ -2306,9 +2287,6 @@ Vibration Center saati titrettiğinde Svartifoss bildirim metnini bir açılır 
     <string name="playlist_shortcut_clipboard_invalid">Panoda geçerli bir yayın bağlantısı yok</string>
     <string name="playlist_shortcut_name_required">Bir kısayol adı girin</string>
     <string name="playlist_shortcut_link_invalid">Geçerli bir web bağlantısı veya uygulama URI’si girin</string>
-    <string name="playlist_shortcut_service_invalid">Hizmeti algılamak için geçerli bir bağlantı yapıştırın</string>
-    <string name="playlist_shortcut_service_generic">Uyumlu bağlantı · Android bir uygulama seçecek</string>
-    <string name="playlist_shortcut_service_installed">%1$s yüklü · Uygulamasında açılmaya hazır</string>
     <string name="playlist_shortcut_service_not_installed">%1$s yüklü değil · Tarayıcı veya uyumlu uygulama kullanılabilir</string>
     <string name="playlist_shortcut_copy_name">%1$s kopyası</string>
     <string name="playlist_shortcut_copy_name_numbered">%1$s kopyası %2$d</string>
@@ -2335,14 +2313,8 @@ Vibration Center saati titrettiğinde Svartifoss bildirim metnini bir açılır 
     <string name="update_available_title">Svartifoss %1$s kullanıma hazır</string>
     <string name="update_notification_text">Güncellemek için dokunun</string>
     <string name="update_available_action">Güncelleme mevcut</string>
-    <string name="update_installed_phone">Telefon: %1$s</string>
-    <string name="update_installed_versions">Telefon: %1$s · Saat: %2$s</string>
     <string name="update_watch_version_unknown">bilinmiyor</string>
-    <string name="update_checking">Güncellemeler denetleniyor…</string>
-    <string name="update_check_failed">Güncellemeler denetlenemedi. Bağlantınızı kontrol edip yeniden deneyin.</string>
-    <string name="update_available_line">Yeni sürüm: %1$s (%2$s)</string>
     <string name="update_prerelease_marker">(ön sürüm)</string>
-    <string name="update_up_to_date">En son sürümdesiniz (%1$s)</string>
     <string name="update_downloading">İndiriliyor… %1$d%%</string>
     <string name="update_connecting_watch">Saate bağlanılıyor…</string>
     <string name="update_transferring">Saate gönderiliyor… %1$d%%</string>
@@ -2364,7 +2336,6 @@ Vibration Center saati titrettiğinde Svartifoss bildirim metnini bir açılır 
     <string name="update_state_failed_sub">Bağlantınızı kontrol edip yeniden deneyin</string>
     <string name="update_device_phone">Telefon</string>
     <string name="update_device_watch">Saat</string>
-    <string name="update_versions_header">Yüklü</string>
     <string name="update_whats_new">Yenilikler</string>
     <string name="update_phone_button">Telefonu güncelle</string>
     <string name="update_installing">Yükleyici açılıyor…</string>

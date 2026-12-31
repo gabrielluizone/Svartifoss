@@ -149,7 +149,6 @@
     <string name="action_search">Cari muzik</string>
     <string name="action_open_lyrics">Lirik</string>
     <string name="group_playback_controls">Kawalan main balik</string>
-    <string name="group_streaming_shortcuts">Trek, album &amp; senarai main</string>
     <string name="pick_action">Pilih tindakan</string>
     <string name="action_search_hint">Cari senarai ini</string>
     <string name="action_search_empty">Tiada tindakan sepadan dengan carian ini.</string>
@@ -165,7 +164,6 @@
     <string name="actions_intro">Leret ke atas pada pemain jam untuk membuka menu ini.</string>
     <string name="actions_favorites_hint">Tambahkan blok Kegemaran untuk melihat tindakan ini dalam panel pantas.</string>
     <string name="shortcut_already_saved">Sudah disimpan sebagai “%1$s”</string>
-    <string name="actions_quick_panel_section">Panel pantas</string>
     <string name="actions_watch_menu_section">Menu pada jam tangan</string>
     <plurals name="actions_list_summary">
         <item quantity="other">%1$d tindakan · Ketik untuk edit · Tekan lama dan seret untuk susun semula</item>
@@ -177,8 +175,6 @@
     <string name="actions_empty">Belum ada tindakan. Gunakan butang tambah untuk mencipta yang pertama.</string>
     <string name="actions_add">Tambah tindakan</string>
     <string name="add_menu_title">Tambah ke menu jam tangan</string>
-    <string name="add_menu_subtitle">Pilih tindakan, atau tampal pautan senarai main, album atau trek.</string>
-    <string name="add_menu_link_hint">Pautan (Spotify, YouTube Music, Deezer…)</string>
     <string name="add_menu_paste">Tampal</string>
     <string name="add_menu_get_name">Dapatkan nama daripada pautan</string>
     <string name="add_menu_looking_up">Mencari nama…</string>
@@ -187,9 +183,6 @@
     <string name="add_menu_add">Tambah ke menu</string>
     <string name="add_menu_already">“%1$s” sudah ada dalam menu</string>
     <string name="add_menu_saved_title">Pintasan disimpan</string>
-    <string name="add_menu_actions_title">Pilih tindakan</string>
-    <string name="add_menu_actions_desc">Main balik, kelantangan, skrin jam tangan, aplikasi, Tasker…</string>
-    <string name="add_menu_or_link">Atau tambah pautan</string>
     <string name="add_link_title">Tambah pautan</string>
     <string name="add_link_subtitle">Tampal pautan senarai main, album atau trek. Ia disimpan dalam pintasan penstriman dan digunakan serta-merta.</string>
     <string name="add_link_use">Guna pautan ini</string>
@@ -200,7 +193,6 @@
     <string name="physical_buttons_unavailable">Jam tangan ini tidak melaporkan sebarang butang fizikal yang boleh dikonfigurasikan.</string>
     <string name="control_assignment_tap">Ketik: %1$s</string>
     <string name="control_assignment_hold">Tahan: %1$s</string>
-    <string name="control_assignment_both">Ketik: %1$s · Tahan: %2$s</string>
     <string name="tap_a_zone_to_configure">Ketik zon pada jam tangan untuk menetapkan tindakan</string>
     <string name="touch_zone_top">Zon atas</string>
     <string name="touch_zone_bottom">Zon bawah</string>
@@ -208,7 +200,6 @@
     <string name="touch_zone_right">Zon kanan</string>
     <string name="touch_zone_center">Ketik tengah</string>
     <string name="touch_zone_action">%1$s: %2$s. Ketik untuk konfigurasi.</string>
-    <string name="control_assignment_label">%1$s\n%2$s</string>
 
     <string name="swipe_gestures">GERAK ISYARAT LERET</string>
     <string name="tap_a_swipe_to_configure">Ketik arah untuk memilih perkara yang dibuka</string>
@@ -2150,8 +2141,6 @@
 
     <string name="drawer_version_format">Versi %1$s</string>
     <string name="drawer_tagline">Aplikasi pendamping untuk Wear OS</string>
-    <string name="drawer_about_heading">Perihal</string>
-    <string name="drawer_about_summary">Svartifoss membolehkan anda mengawal muzik pada telefon dari jam Wear OS — dengan alat kawalan jauh yang boleh disesuaikan sepenuhnya untuk peranti anda.</string>
     <string name="drawer_name_heading">Nama</string>
     <string name="drawer_name_meaning">Svartifoss bermaksud “Air Terjun Hitam” dalam bahasa Iceland — dinamakan sempena air terjun di Taman Negara Vatnajökull, tempat tiang basalt gelap membingkai aliran air terjun yang sempit. Seperti air mengalir di atas batu, muzik mengalir melalui aplikasi.</string>
     <string name="drawer_support_heading">Sokongan</string>
@@ -2175,7 +2164,6 @@
     <string name="picker_play_with_app">Main dengan aplikasi</string>
     <string name="picker_add_link">Tambah pautan</string>
     <string name="picker_add_link_desc">Tampal senarai main, album atau trek</string>
-    <string name="playlist_shortcuts_empty">Belum ada pintasan penstriman — tambahkannya dalam tetapan aplikasi telefon</string>
     <string name="setting_playlist_shortcuts">Pintasan penstriman</string>
     <string name="setting_playlist_shortcuts_description">Buka pautan kongsi dari jam dalam YouTube Music, Spotify dan aplikasi penstriman lain</string>
     <string name="setting_shortcut_artwork">Dapatkan karya seni pintasan dalam talian</string>
@@ -2227,11 +2215,8 @@
     <string name="setting_announcements_description">Pemberitahuan sekali-sekala daripada pembangun — keluaran baharu dan notis penting. Dihantar melalui Firebase Cloud Messaging; tiada akaun atau senarai pengguna terlibat. Dihidupkan secara lalai; boleh dimatikan pada bila-bila masa.</string>
     <string name="announcement_notification_channel">Pengumuman</string>
     <string name="announcement_notification_fallback_title">Svartifoss</string>
-    <string name="playlist_shortcuts_help">Kongsi senarai main, album atau trek terus ke Svartifoss, tampal pautan yang disalin atau tambah secara manual. Jam hanya meminta telefon membukanya; log masuk perkhidmatan tidak diperlukan.</string>
     <string name="back">Kembali</string>
     <string name="playlist_shortcuts_beta_badge">BETA</string>
-    <string name="playlist_shortcuts_intro_title">Muzik anda, satu ketikan sahaja</string>
-    <string name="playlist_shortcuts_yours">Pintasan anda</string>
     <string name="playlist_shortcuts_empty_hint">Tambah pautan trek, album atau senarai main yang dikongsi supaya tersedia pada jam anda.</string>
     <string name="playlist_shortcuts_add">Tambah pintasan</string>
     <string name="playlist_shortcuts_paste">Tampal pautan</string>
@@ -2241,11 +2226,7 @@
     <string name="playlist_shortcuts_edit">Edit pintasan</string>
     <string name="playlist_shortcut_save">Simpan pintasan</string>
     <string name="playlist_shortcut_editor_hint">Tampal satu pautan. Svartifoss mengenal pasti aplikasi dan jenis kandungannya secara automatik.</string>
-    <string name="playlist_shortcut_detection_waiting">Menunggu pautan penstriman</string>
-    <string name="playlist_shortcut_detection_waiting_hint">Spotify, YouTube Music, Apple Music, TIDAL, Deezer dan banyak lagi disokong.</string>
-    <string name="playlist_shortcut_detected_format">Dikesan: %1$s • %2$s</string>
     <string name="playlist_shortcut_name_hint">Nama</string>
-    <string name="playlist_shortcut_link_hint">Pautan kongsi atau URI aplikasi</string>
     <string name="playlist_shortcut_play_choice">Anda memilih Main atau Rawak pada jam setiap kali memulakannya.</string>
     <string name="playlist_source_yt_music">YouTube Music</string>
     <string name="playlist_source_spotify">Spotify</string>
@@ -2283,9 +2264,6 @@
     <string name="playlist_shortcut_clipboard_invalid">Papan klip tidak mengandungi pautan penstriman yang sah</string>
     <string name="playlist_shortcut_name_required">Masukkan nama pintasan</string>
     <string name="playlist_shortcut_link_invalid">Masukkan pautan web atau URI aplikasi yang sah</string>
-    <string name="playlist_shortcut_service_invalid">Tampal pautan yang sah untuk mengesan perkhidmatannya</string>
-    <string name="playlist_shortcut_service_generic">Pautan serasi · Android akan memilih aplikasi</string>
-    <string name="playlist_shortcut_service_installed">%1$s dipasang · Sedia dibuka dalam aplikasinya</string>
     <string name="playlist_shortcut_service_not_installed">%1$s tidak dipasang · Pelayar atau aplikasi serasi boleh digunakan</string>
     <string name="playlist_shortcut_copy_name">Salinan %1$s</string>
     <string name="playlist_shortcut_copy_name_numbered">Salinan %1$s %2$d</string>
@@ -2312,14 +2290,8 @@
     <string name="update_available_title">Svartifoss %1$s tersedia</string>
     <string name="update_notification_text">Ketik untuk kemas kini</string>
     <string name="update_available_action">Kemas kini tersedia</string>
-    <string name="update_installed_phone">Telefon: %1$s</string>
-    <string name="update_installed_versions">Telefon: %1$s · Jam: %2$s</string>
     <string name="update_watch_version_unknown">tidak diketahui</string>
-    <string name="update_checking">Sedang menyemak kemas kini…</string>
-    <string name="update_check_failed">Tidak dapat menyemak kemas kini. Semak sambungan anda dan cuba lagi.</string>
-    <string name="update_available_line">Versi baharu: %1$s (%2$s)</string>
     <string name="update_prerelease_marker">(prakeluaran)</string>
-    <string name="update_up_to_date">Anda menggunakan versi terkini (%1$s)</string>
     <string name="update_downloading">Memuat turun… %1$d%%</string>
     <string name="update_connecting_watch">Menyambung ke jam…</string>
     <string name="update_transferring">Menghantar ke jam… %1$d%%</string>
@@ -2341,7 +2313,6 @@
     <string name="update_state_failed_sub">Semak sambungan anda dan cuba lagi</string>
     <string name="update_device_phone">Telefon</string>
     <string name="update_device_watch">Jam tangan</string>
-    <string name="update_versions_header">Dipasang</string>
     <string name="update_whats_new">Apa yang baharu</string>
     <string name="update_phone_button">Kemas kini telefon</string>
     <string name="update_installing">Membuka pemasang…</string>

@@ -661,7 +661,6 @@
     <string name="action_search">இசையைத் தேடு</string>
     <string name="action_open_lyrics">பாடல்வரிகள்</string>
     <string name="group_playback_controls">இயக்கக் கட்டுப்பாடுகள்</string>
-    <string name="group_streaming_shortcuts">பாடல்கள், ஆல்பங்கள் &amp; playlists</string>
     <string name="pick_action">செயலைத் தேர்ந்தெடு</string>
     <string name="action_search_hint">அனைத்து செயல்களையும் தேடு</string>
     <string name="action_search_empty">இந்தத் தேடலுக்கு பொருந்தும் செயல்கள் இல்லை.</string>
@@ -677,7 +676,6 @@
     <string name="actions_intro">இந்த மெனுவைத் திறக்க கடிகாரத்தின் பிளேயரில் மேலே ஸ்வைப் செய்யவும்.</string>
     <string name="actions_favorites_hint">இந்தச் செயல்களை விரைவுப் பேனலில் காண பிடித்தவை தொகுதியைச் சேர்க்கவும்.</string>
     <string name="shortcut_already_saved">ஏற்கனவே “%1$s” எனச் சேமிக்கப்பட்டது</string>
-    <string name="actions_quick_panel_section">விரைவு பேனல்</string>
     <string name="actions_watch_menu_section">கடிகார மெனு</string>
     <plurals name="actions_list_summary">
         <item quantity="one">%1$d செயல் · திருத்த தட்டவும் · வரிசை மாற்ற நீண்ட அழுத்தி இழுக்கவும்</item>
@@ -690,8 +688,6 @@
     <string name="actions_empty">இன்னும் செயல்கள் இல்லை. முதல் செயலை உருவாக்க சேர்க்கும் பொத்தானைப் பயன்படுத்தவும்.</string>
     <string name="actions_add">செயலைச் சேர்</string>
     <string name="add_menu_title">கடிகார மெனுவில் சேர்</string>
-    <string name="add_menu_subtitle">ஒரு செயலைத் தேர்ந்தெடுக்கவும், அல்லது playlist, ஆல்பம் அல்லது track இணைப்பை ஒட்டவும்.</string>
-    <string name="add_menu_link_hint">இணைப்பு (Spotify, YouTube Music, Deezer…)</string>
     <string name="add_menu_paste">ஒட்டு</string>
     <string name="add_menu_get_name">இணைப்பிலிருந்து பெயரைப் பெறு</string>
     <string name="add_menu_looking_up">பெயரைத் தேடுகிறது…</string>
@@ -700,9 +696,6 @@
     <string name="add_menu_add">மெனுவில் சேர்</string>
     <string name="add_menu_already">“%1$s” ஏற்கெனவே மெனுவில் உள்ளது</string>
     <string name="add_menu_saved_title">சேமித்த shortcut-கள்</string>
-    <string name="add_menu_actions_title">ஒரு செயலைத் தேர்ந்தெடுக்கவும்</string>
-    <string name="add_menu_actions_desc">playback, ஒலியளவு, கடிகார திரைகள், apps, Tasker…</string>
-    <string name="add_menu_or_link">அல்லது ஒரு இணைப்பைச் சேர்க்கவும்</string>
     <string name="add_link_title">இணைப்பைச் சேர்</string>
     <string name="add_link_subtitle">playlist, ஆல்பம் அல்லது track இணைப்பை ஒட்டவும். அது streaming shortcuts-இல் சேமிக்கப்பட்டு உடனடியாகப் பயன்படுத்தப்படும்.</string>
     <string name="add_link_use">இந்த இணைப்பைப் பயன்படுத்து</string>
@@ -713,7 +706,6 @@
     <string name="physical_buttons_unavailable">இந்தக் கடிகாரம் அமைக்கக்கூடிய எந்தப் பொதுப் பொத்தான்களையும் அறிவிக்கவில்லை.</string>
     <string name="control_assignment_tap">தட்டு: %1$s</string>
     <string name="control_assignment_hold">நீண்ட அழுத்தம்: %1$s</string>
-    <string name="control_assignment_both">தட்டு: %1$s · நீண்ட அழுத்தம்: %2$s</string>
     <string name="tap_a_zone_to_configure">ஒரு செயலை ஒதுக்க கடிகாரத்தில் ஒரு பகுதியைத் தட்டவும்</string>
     <string name="touch_zone_top">மேல் பகுதி</string>
     <string name="touch_zone_bottom">கீழ் பகுதி</string>
@@ -721,7 +713,6 @@
     <string name="touch_zone_right">வலது பகுதி</string>
     <string name="touch_zone_center">நடுவில் தட்டு</string>
     <string name="touch_zone_action">%1$s: %2$s. அமைக்கத் தட்டவும்.</string>
-    <string name="control_assignment_label">%1$s\n%2$s</string>
     <string name="swipe_gestures">ஸ்வைப் சைகைகள்</string>
     <string name="tap_a_swipe_to_configure">எதைத் திறக்க வேண்டும் என்பதைத் தேர்வு செய்ய ஒரு திசையைத் தட்டவும்</string>
     <string name="swipe_gesture_up">மேலே ஸ்வைப்</string>
@@ -2180,8 +2171,6 @@
     <string name="color_picker_current">தற்போதையது: %s</string>
     <string name="drawer_version_format">பதிப்பு %1$s</string>
     <string name="drawer_tagline">Wear OS-க்கான Companion App</string>
-    <string name="drawer_about_heading">பற்றி</string>
-    <string name="drawer_about_summary">உங்கள் Wear OS கடிகாரத்திலிருந்து தொலைபேசியில் உள்ள இசையை கட்டுப்படுத்த Svartifoss உதவுகிறது — உங்கள் சாதனத்துக்கேற்ப முழுமையாக தனிப்பயனாக்கக்கூடிய remote உடன்.</string>
     <string name="drawer_name_heading">பெயர்</string>
     <string name="drawer_name_meaning">Icelandic மொழியில் Svartifoss என்பது “Black Falls” என்று பொருள் — Vatnajökull National Park-இல் கருமையான basalt தூண்கள் குறுகிய அருவியைச் சுற்றி நிற்கும் அந்த நீர்வீழ்ச்சியின் பெயர். கல்லின் மேல் ஓடும் நீரைப் போல இசை app வழியாக ஓடுகிறது.</string>
     <string name="drawer_support_heading">ஆதரவு</string>
@@ -2204,7 +2193,6 @@
     <string name="picker_play_with_app">ஒரு app மூலம் பிளே செய்</string>
     <string name="picker_add_link">இணைப்பைச் சேர்</string>
     <string name="picker_add_link_desc">playlist, ஆல்பம் அல்லது track ஒட்டவும்</string>
-    <string name="playlist_shortcuts_empty">இன்னும் streaming shortcut இல்லை — phone app settings-இல் சேர்க்கவும்</string>
     <string name="setting_playlist_shortcuts">Streaming குறுக்குவழிகள்</string>
     <string name="setting_playlist_shortcuts_description">கடிகாரத்திலிருந்து share link-களை YouTube Music, Spotify மற்றும் பிற streaming apps-இல் திறக்கவும்</string>
     <string name="setting_shortcut_artwork">Shortcut artwork-ஐ online-இல் பெறு</string>
@@ -2258,11 +2246,8 @@
     <string name="setting_announcements_description">Developer-இலிருந்து அவ்வப்போது notifications — புதிய releases, முக்கிய அறிவிப்புகள். Firebase Cloud Messaging வழியாக அனுப்பப்படும்; account அல்லது user list எதுவும் இல்லை. இயல்பாக இயக்கப்பட்டுள்ளது; எப்போது வேண்டுமானாலும் முடக்கலாம்.</string>
     <string name="announcement_notification_channel">அறிவிப்புகள்</string>
     <string name="announcement_notification_fallback_title">Svartifoss</string>
-    <string name="playlist_shortcuts_help">Playlist, album அல்லது track-ஐ நேரடியாக Svartifoss-க்கு share செய்யவும், copy செய்த link-ஐ paste செய்யவும் அல்லது கைமுறையாகச் சேர்க்கவும். Watch அதைத் திறக்க phone-ஐக் கேட்கும்; service login தேவையில்லை.</string>
     <string name="back">பின்</string>
     <string name="playlist_shortcuts_beta_badge">BETA</string>
-    <string name="playlist_shortcuts_intro_title">உங்கள் இசை, ஒரு தட்டலில்</string>
-    <string name="playlist_shortcuts_yours">உங்கள் shortcut-கள்</string>
     <string name="playlist_shortcuts_empty_hint">Share செய்த track, album அல்லது playlist link-ஐ சேர்த்து watch-இல் கிடைக்கச் செய்யுங்கள்.</string>
     <string name="playlist_shortcuts_add">Shortcut-ஐச் சேர்</string>
     <string name="playlist_shortcuts_paste">Link-ஐ paste செய்</string>
@@ -2272,11 +2257,7 @@
     <string name="playlist_shortcuts_edit">Shortcut-ஐத் திருத்து</string>
     <string name="playlist_shortcut_save">Shortcut-ஐச் சேமி</string>
     <string name="playlist_shortcut_editor_hint">ஒரு link-ஐ paste செய்யவும். Svartifoss அதன் app மற்றும் content type-ஐ தானாக கண்டறியும்.</string>
-    <string name="playlist_shortcut_detection_waiting">Streaming link-க்காக காத்திருக்கிறது</string>
-    <string name="playlist_shortcut_detection_waiting_hint">Spotify, YouTube Music, Apple Music, TIDAL, Deezer மற்றும் பல ஆதரிக்கப்படுகின்றன.</string>
-    <string name="playlist_shortcut_detected_format">கண்டறியப்பட்டது: %1$s • %2$s</string>
     <string name="playlist_shortcut_name_hint">பெயர்</string>
-    <string name="playlist_shortcut_link_hint">Share link அல்லது app URI</string>
     <string name="playlist_shortcut_play_choice">ஒவ்வொரு முறை தொடங்கும்போதும் watch-இல் இயக்கு அல்லது கலக்கு என்பதைத் தேர்ந்தெடுக்கிறீர்கள்.</string>
     <string name="playlist_source_yt_music">YouTube Music</string>
     <string name="playlist_source_spotify">Spotify</string>
@@ -2315,9 +2296,6 @@
     <string name="playlist_shortcut_clipboard_invalid">Clipboard-இல் செல்லுபடியாகும் streaming link இல்லை</string>
     <string name="playlist_shortcut_name_required">Shortcut பெயரை உள்ளிடவும்</string>
     <string name="playlist_shortcut_link_invalid">செல்லுபடியாகும் web link அல்லது app URI-ஐ உள்ளிடவும்</string>
-    <string name="playlist_shortcut_service_invalid">சேவையை கண்டறிய செல்லுபடியாகும் link-ஐ paste செய்யவும்</string>
-    <string name="playlist_shortcut_service_generic">இணக்கமான link · Android app-ஐத் தேர்ந்தெடுக்கும்</string>
-    <string name="playlist_shortcut_service_installed">%1$s நிறுவப்பட்டுள்ளது · அதன் app-இல் திறக்க தயாராக உள்ளது</string>
     <string name="playlist_shortcut_service_not_installed">%1$s நிறுவப்படவில்லை · browser அல்லது compatible app பயன்படுத்தலாம்</string>
     <string name="playlist_shortcut_copy_name">%1$s நகல்</string>
     <string name="playlist_shortcut_copy_name_numbered">%1$s நகல் %2$d</string>
@@ -2341,14 +2319,8 @@
     <string name="update_available_title">Svartifoss %1$s கிடைக்கிறது</string>
     <string name="update_notification_text">Update செய்ய தட்டவும்</string>
     <string name="update_available_action">Update கிடைக்கிறது</string>
-    <string name="update_installed_phone">தொலைபேசி: %1$s</string>
-    <string name="update_installed_versions">தொலைபேசி: %1$s \u00b7 கடிகாரம்: %2$s</string>
     <string name="update_watch_version_unknown">தெரியவில்லை</string>
-    <string name="update_checking">Updates சரிபார்க்கப்படுகின்றன\u2026</string>
-    <string name="update_check_failed">Updates-ஐச் சரிபார்க்க முடியவில்லை. இணைப்பைச் சரிபார்த்து மீண்டும் முயற்சிக்கவும்.</string>
-    <string name="update_available_line">புதிய பதிப்பு: %1$s (%2$s)</string>
     <string name="update_prerelease_marker">(முன்வெளியீடு)</string>
-    <string name="update_up_to_date">நீங்கள் சமீபத்திய பதிப்பில் உள்ளீர்கள் (%1$s)</string>
     <string name="update_downloading">பதிவிறக்கப்படுகிறது\u2026 %1$d%%</string>
     <string name="update_connecting_watch">கடிகாரத்துடன் இணைக்கப்படுகிறது\u2026</string>
     <string name="update_transferring">கடிகாரத்துக்கு அனுப்பப்படுகிறது\u2026 %1$d%%</string>
@@ -2368,7 +2340,6 @@
     <string name="update_state_failed_sub">உங்கள் இணைப்பைச் சரிபார்த்து மீண்டும் முயற்சிக்கவும்</string>
     <string name="update_device_phone">தொலைபேசி</string>
     <string name="update_device_watch">கடிகாரம்</string>
-    <string name="update_versions_header">நிறுவப்பட்டது</string>
     <string name="update_whats_new">புதிதாக என்ன</string>
     <string name="update_phone_button">தொலைபேசியை update செய்</string>
     <string name="update_installing">Installer திறக்கப்படுகிறது\u2026</string>

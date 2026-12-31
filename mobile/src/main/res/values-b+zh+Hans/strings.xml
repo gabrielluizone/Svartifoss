@@ -138,7 +138,6 @@
     <string name="action_search">搜索音乐</string>
     <string name="action_open_lyrics">歌词</string>
     <string name="group_playback_controls">播放控制</string>
-    <string name="group_streaming_shortcuts">曲目、专辑和播放列表</string>
     <string name="pick_action">选择操作</string>
     <string name="action_opens_more">多个选项</string>
     <string name="action_volume_up">调高音量</string>
@@ -152,7 +151,6 @@
     <string name="actions_intro">在手表播放器上向上滑动即可打开此菜单。</string>
     <string name="actions_favorites_hint">添加“收藏”区块，即可在快捷面板中查看这些操作。</string>
     <string name="shortcut_already_saved">已保存为“%1$s”</string>
-    <string name="actions_quick_panel_section">快捷面板</string>
     <string name="actions_watch_menu_section">手表上的菜单</string>
     <plurals name="actions_list_summary">
         <item quantity="other">%1$d 项操作 · 点按以编辑 · 按住并拖动以重新排序</item>
@@ -164,8 +162,6 @@
     <string name="actions_empty">还没有操作。使用添加按钮创建第一项。</string>
     <string name="actions_add">添加操作</string>
     <string name="add_menu_title">添加到手表菜单</string>
-    <string name="add_menu_subtitle">选择一个操作，或粘贴播放列表、专辑或曲目的链接。</string>
-    <string name="add_menu_link_hint">链接(Spotify、YouTube Music、Deezer…)</string>
     <string name="add_menu_paste">粘贴</string>
     <string name="add_menu_get_name">从链接获取名称</string>
     <string name="add_menu_looking_up">正在查找名称…</string>
@@ -174,9 +170,6 @@
     <string name="add_menu_add">添加到菜单</string>
     <string name="add_menu_already">“%1$s”已在菜单中</string>
     <string name="add_menu_saved_title">已保存的快捷方式</string>
-    <string name="add_menu_actions_title">选择一个操作</string>
-    <string name="add_menu_actions_desc">播放、音量、手表屏幕、应用、Tasker…</string>
-    <string name="add_menu_or_link">或添加链接</string>
     <string name="add_link_title">添加链接</string>
     <string name="add_link_subtitle">粘贴播放列表、专辑或曲目的链接。它会保存到已保存的快捷方式中并立即使用。</string>
     <string name="add_link_use">使用此链接</string>
@@ -192,7 +185,6 @@
     <string name="touch_zone_right">右侧区域</string>
     <string name="touch_zone_center">中央点按</string>
     <string name="touch_zone_action">%1$s：%2$s。点按以配置。</string>
-    <string name="control_assignment_label">%1$s\n%2$s</string>
 
     <string name="swipe_gestures">滑动手势</string>
     <string name="tap_a_swipe_to_configure">点按一个方向以选择它打开的内容</string>
@@ -1395,8 +1387,6 @@
 
     <string name="drawer_version_format">版本 %1$s</string>
     <string name="drawer_tagline">Wear OS 配套应用</string>
-    <string name="drawer_about_heading">关于</string>
-    <string name="drawer_about_summary">Svartifoss 让你可以从 Wear OS 手表控制手机上的音乐——提供一个完全可自定义、专为你的设备量身打造的遥控器。</string>
     <string name="drawer_name_heading">名称含义</string>
     <string name="drawer_name_meaning">Svartifoss 在冰岛语中意为「黑色瀑布」——得名于瓦特纳冰川国家公园中的一处瀑布，那里深色玄武岩柱环绕着一道狭窄的瀑流。就像水流过岩石一样，音乐在这个应用中流淌。</string>
     <string name="drawer_support_heading">支持</string>
@@ -1420,7 +1410,6 @@
     <string name="picker_play_with_app">用应用播放</string>
     <string name="picker_add_link">添加链接</string>
     <string name="picker_add_link_desc">粘贴播放列表、专辑或曲目</string>
-    <string name="playlist_shortcuts_empty">尚无流媒体快捷方式——请在手机应用设置中添加</string>
     <string name="setting_playlist_shortcuts">流媒体快捷方式</string>
     <string name="setting_playlist_shortcuts_description">在 YouTube Music、Spotify 和其他流媒体应用中打开来自手表的分享链接</string>
     <string name="setting_shortcut_artwork">在线获取快捷方式封面</string>
@@ -1454,11 +1443,8 @@
     <string name="setting_announcements_description">来自开发者的偶发通知——新版本发布、重要通知。通过 Firebase Cloud Messaging 发送；不涉及任何账户或用户列表。默认启用；可随时关闭。</string>
     <string name="announcement_notification_channel">公告</string>
     <string name="announcement_notification_fallback_title">Svartifoss</string>
-    <string name="playlist_shortcuts_help">将播放列表、专辑或曲目直接分享到 Svartifoss，粘贴复制的链接，或手动添加一个。手表会请求手机打开该链接；无需服务登录。</string>
     <string name="back">返回</string>
     <string name="playlist_shortcuts_beta_badge">测试版</string>
-    <string name="playlist_shortcuts_intro_title">你的音乐，触手可及</string>
-    <string name="playlist_shortcuts_yours">你的快捷方式</string>
     <string name="playlist_shortcuts_empty_hint">添加一个分享的曲目、专辑或播放列表链接，使其在手表上可用。</string>
     <string name="playlist_shortcuts_add">添加快捷方式</string>
     <string name="playlist_shortcuts_paste">粘贴链接</string>
@@ -1468,11 +1454,7 @@
     <string name="playlist_shortcuts_edit">编辑快捷方式</string>
     <string name="playlist_shortcut_save">保存快捷方式</string>
     <string name="playlist_shortcut_editor_hint">粘贴一个链接。Svartifoss 会自动识别其应用和内容类型。</string>
-    <string name="playlist_shortcut_detection_waiting">正在等待流媒体链接</string>
-    <string name="playlist_shortcut_detection_waiting_hint">支持 Spotify、YouTube Music、Apple Music、TIDAL、Deezer 等。</string>
-    <string name="playlist_shortcut_detected_format">已检测到：%1$s • %2$s</string>
     <string name="playlist_shortcut_name_hint">名称</string>
-    <string name="playlist_shortcut_link_hint">分享链接或应用 URI</string>
     <string name="playlist_shortcut_play_choice">每次开始播放时，都在手表上选择“播放”或“随机播放”。</string>
     <string name="playlist_source_yt_music">YouTube Music</string>
     <string name="playlist_source_spotify">Spotify</string>
@@ -1510,9 +1492,6 @@
     <string name="playlist_shortcut_clipboard_invalid">剪贴板不包含有效的流媒体链接</string>
     <string name="playlist_shortcut_name_required">请输入快捷方式名称</string>
     <string name="playlist_shortcut_link_invalid">请输入有效的网页链接或应用 URI</string>
-    <string name="playlist_shortcut_service_invalid">粘贴有效链接以检测其服务</string>
-    <string name="playlist_shortcut_service_generic">兼容链接 · Android 将自行选择应用</string>
-    <string name="playlist_shortcut_service_installed">%1$s 已安装 · 可在其应用中打开</string>
     <string name="playlist_shortcut_service_not_installed">%1$s 未安装 · 可使用浏览器或兼容应用</string>
     <string name="playlist_shortcut_copy_name">%1$s 副本</string>
     <string name="playlist_shortcut_copy_name_numbered">%1$s 副本 %2$d</string>
@@ -1539,14 +1518,8 @@
     <string name="update_available_title">Svartifoss %1$s 已可用</string>
     <string name="update_notification_text">点按以更新</string>
     <string name="update_available_action">有可用更新</string>
-    <string name="update_installed_phone">手机：%1$s</string>
-    <string name="update_installed_versions">手机：%1$s · 手表：%2$s</string>
     <string name="update_watch_version_unknown">未知</string>
-    <string name="update_checking">正在检查更新…</string>
-    <string name="update_check_failed">无法检查更新。请检查你的网络连接后重试。</string>
-    <string name="update_available_line">新版本：%1$s（%2$s）</string>
     <string name="update_prerelease_marker">（预发布版本）</string>
-    <string name="update_up_to_date">你已是最新版本（%1$s）</string>
     <string name="update_downloading">正在下载… %1$d%%</string>
     <string name="update_connecting_watch">正在连接手表…</string>
     <string name="update_transferring">正在发送到手表… %1$d%%</string>
@@ -1568,7 +1541,6 @@
     <string name="update_state_failed_sub">请检查你的网络连接后重试</string>
     <string name="update_device_phone">手机</string>
     <string name="update_device_watch">手表</string>
-    <string name="update_versions_header">已安装</string>
     <string name="update_whats_new">新版本内容</string>
     <string name="update_phone_button">更新手机</string>
     <string name="update_installing">正在打开安装程序…</string>
@@ -2363,7 +2335,6 @@
     <string name="action_search_empty">没有与此搜索匹配的操作。</string>
     <string name="control_assignment_tap">轻触：%1$s</string>
     <string name="control_assignment_hold">长按：%1$s</string>
-    <string name="control_assignment_both">轻触：%1$s · 长按：%2$s</string>
     <string name="category_wf_screen_behavior">屏幕行为</string>
     <string name="category_wf_player_progress">进度、定位与时间</string>
     <string name="category_wf_metadata">元数据表盘内容</string>

@@ -149,7 +149,6 @@
     <string name="action_search">音楽を検索</string>
     <string name="action_open_lyrics">歌詞</string>
     <string name="group_playback_controls">再生コントロール</string>
-    <string name="group_streaming_shortcuts">曲、アルバム &amp; プレイリスト</string>
     <string name="pick_action">アクションを選択</string>
     <string name="action_search_hint">このリストを検索</string>
     <string name="action_search_empty">この検索に一致するアクションはありません。</string>
@@ -165,7 +164,6 @@
     <string name="actions_intro">時計のプレーヤーを上にスワイプすると、このメニューが開きます。</string>
     <string name="actions_favorites_hint">クイックパネルにこれらの操作を表示するには「お気に入り」ブロックを追加してください。</string>
     <string name="shortcut_already_saved">「%1$s」として保存済みです</string>
-    <string name="actions_quick_panel_section">クイックパネル</string>
     <string name="actions_watch_menu_section">ウォッチのメニュー</string>
     <plurals name="actions_list_summary">
         <item quantity="other">%1$d 件のアクション · タップして編集 · 長押ししてドラッグで並べ替え</item>
@@ -177,8 +175,6 @@
     <string name="actions_empty">まだアクションがありません。追加ボタンで最初のアクションを作成してください。</string>
     <string name="actions_add">アクションを追加</string>
     <string name="add_menu_title">ウォッチのメニューに追加</string>
-    <string name="add_menu_subtitle">アクションを選択するか、プレイリスト、アルバム、曲のリンクを貼り付けてください。</string>
-    <string name="add_menu_link_hint">リンク(Spotify、YouTube Music、Deezerなど…)</string>
     <string name="add_menu_paste">貼り付け</string>
     <string name="add_menu_get_name">リンクから名前を取得</string>
     <string name="add_menu_looking_up">名前を検索中…</string>
@@ -187,9 +183,6 @@
     <string name="add_menu_add">メニューに追加</string>
     <string name="add_menu_already">「%1$s」はすでにメニューにあります</string>
     <string name="add_menu_saved_title">保存済みショートカット</string>
-    <string name="add_menu_actions_title">アクションを選択</string>
-    <string name="add_menu_actions_desc">再生、音量、ウォッチの画面、アプリ、Taskerなど…</string>
-    <string name="add_menu_or_link">またはリンクを追加</string>
     <string name="add_link_title">リンクを追加</string>
     <string name="add_link_subtitle">プレイリスト、アルバム、曲のリンクを貼り付けてください。ストリーミングのショートカットに保存され、すぐに使用されます。</string>
     <string name="add_link_use">このリンクを使う</string>
@@ -200,7 +193,6 @@
     <string name="physical_buttons_unavailable">このウォッチから設定可能な物理ボタンは報告されませんでした。</string>
     <string name="control_assignment_tap">タップ: %1$s</string>
     <string name="control_assignment_hold">長押し: %1$s</string>
-    <string name="control_assignment_both">タップ: %1$s · 長押し: %2$s</string>
     <string name="tap_a_zone_to_configure">アクションを割り当てるにはウォッチのゾーンをタップ</string>
     <string name="touch_zone_top">上ゾーン</string>
     <string name="touch_zone_bottom">下ゾーン</string>
@@ -208,7 +200,6 @@
     <string name="touch_zone_right">右ゾーン</string>
     <string name="touch_zone_center">中央タップ</string>
     <string name="touch_zone_action">%1$s: %2$s。タップして設定。</string>
-    <string name="control_assignment_label">%1$s\n%2$s</string>
 
     <string name="swipe_gestures">スワイプジェスチャー</string>
     <string name="tap_a_swipe_to_configure">方向をタップして開く内容を選択</string>
@@ -2150,8 +2141,6 @@
 
     <string name="drawer_version_format">バージョン %1$s</string>
     <string name="drawer_tagline">Wear OS 用コンパニオンアプリ</string>
-    <string name="drawer_about_heading">情報</string>
-    <string name="drawer_about_summary">Svartifoss を使えば、Wear OS ウォッチからスマートフォンの音楽を操作できます。デバイスに合わせて完全にカスタマイズできるリモコンです。</string>
     <string name="drawer_name_heading">名前について</string>
     <string name="drawer_name_meaning">Svartifoss はアイスランド語で「黒い滝」を意味します。ヴァトナヨークトル国立公園にある滝にちなんだ名前で、暗い玄武岩の柱が細い水流を囲んでいます。石の上を流れる水のように、音楽がアプリを流れます。</string>
     <string name="drawer_support_heading">サポート</string>
@@ -2175,7 +2164,6 @@
     <string name="picker_play_with_app">アプリで再生</string>
     <string name="picker_add_link">リンクを追加</string>
     <string name="picker_add_link_desc">プレイリスト、アルバム、曲を貼り付け</string>
-    <string name="playlist_shortcuts_empty">ストリーミングショートカットはまだありません。スマートフォンアプリの設定から追加してください</string>
     <string name="setting_playlist_shortcuts">ストリーミングショートカット</string>
     <string name="setting_playlist_shortcuts_description">ウォッチの共有リンクを YouTube Music、Spotify、その他のストリーミングアプリで開きます</string>
     <string name="setting_shortcut_artwork">ショートカットのアートワークをオンラインで取得</string>
@@ -2227,11 +2215,8 @@
     <string name="setting_announcements_description">開発者からの時折のお知らせ — 新しいリリースや重要な通知です。Firebase Cloud Messaging 経由で送信され、アカウントやユーザー一覧は使用しません。既定で有効ですが、いつでもオフにできます。</string>
     <string name="announcement_notification_channel">お知らせ</string>
     <string name="announcement_notification_fallback_title">Svartifoss</string>
-    <string name="playlist_shortcuts_help">プレイリスト、アルバム、トラックを Svartifoss に直接共有するか、コピーしたリンクを貼り付けるか、手動で追加できます。ウォッチはスマートフォンにリンクを開くよう依頼するだけで、サービスへのログインは不要です。</string>
     <string name="back">戻る</string>
     <string name="playlist_shortcuts_beta_badge">ベータ</string>
-    <string name="playlist_shortcuts_intro_title">あなたの音楽へ、ワンタップで</string>
-    <string name="playlist_shortcuts_yours">あなたのショートカット</string>
     <string name="playlist_shortcuts_empty_hint">共有された曲、アルバム、プレイリストのリンクを追加して、ウォッチで利用できるようにします。</string>
     <string name="playlist_shortcuts_add">ショートカットを追加</string>
     <string name="playlist_shortcuts_paste">リンクを貼り付け</string>
@@ -2241,11 +2226,7 @@
     <string name="playlist_shortcuts_edit">ショートカットを編集</string>
     <string name="playlist_shortcut_save">ショートカットを保存</string>
     <string name="playlist_shortcut_editor_hint">リンクを1つ貼り付けます。Svartifoss がアプリとコンテンツの種類を自動的に識別します。</string>
-    <string name="playlist_shortcut_detection_waiting">ストリーミングリンクを待機中</string>
-    <string name="playlist_shortcut_detection_waiting_hint">Spotify、YouTube Music、Apple Music、TIDAL、Deezer などに対応しています。</string>
-    <string name="playlist_shortcut_detected_format">検出: %1$s • %2$s</string>
     <string name="playlist_shortcut_name_hint">名前</string>
-    <string name="playlist_shortcut_link_hint">共有リンクまたはアプリ URI</string>
     <string name="playlist_shortcut_play_choice">再生を始めるたびに、ウォッチで「再生」か「シャッフル」を選びます。</string>
     <string name="playlist_source_yt_music">YouTube Music</string>
     <string name="playlist_source_spotify">Spotify</string>
@@ -2283,9 +2264,6 @@
     <string name="playlist_shortcut_clipboard_invalid">クリップボードに有効なストリーミングリンクがありません</string>
     <string name="playlist_shortcut_name_required">ショートカット名を入力してください</string>
     <string name="playlist_shortcut_link_invalid">有効なウェブリンクまたはアプリ URI を入力してください</string>
-    <string name="playlist_shortcut_service_invalid">サービスを検出するには有効なリンクを貼り付けてください</string>
-    <string name="playlist_shortcut_service_generic">互換リンク · Android がアプリを選択します</string>
-    <string name="playlist_shortcut_service_installed">%1$s インストール済み · アプリで開く準備完了</string>
     <string name="playlist_shortcut_service_not_installed">%1$s は未インストール · ブラウザまたは互換アプリを使用できます</string>
     <string name="playlist_shortcut_copy_name">%1$s のコピー</string>
     <string name="playlist_shortcut_copy_name_numbered">%1$s のコピー %2$d</string>
@@ -2312,14 +2290,8 @@
     <string name="update_available_title">Svartifoss %1$s が利用可能です</string>
     <string name="update_notification_text">タップしてアップデート</string>
     <string name="update_available_action">アップデートがあります</string>
-    <string name="update_installed_phone">スマートフォン: %1$s</string>
-    <string name="update_installed_versions">スマートフォン: %1$s · ウォッチ: %2$s</string>
     <string name="update_watch_version_unknown">不明</string>
-    <string name="update_checking">アップデートを確認しています…</string>
-    <string name="update_check_failed">アップデートを確認できませんでした。接続を確認して、もう一度お試しください。</string>
-    <string name="update_available_line">新しいバージョン: %1$s (%2$s)</string>
     <string name="update_prerelease_marker">（プレリリース）</string>
-    <string name="update_up_to_date">最新バージョン (%1$s) を使用しています</string>
     <string name="update_downloading">ダウンロード中… %1$d%%</string>
     <string name="update_connecting_watch">ウォッチに接続しています…</string>
     <string name="update_transferring">ウォッチに送信中… %1$d%%</string>
@@ -2341,7 +2313,6 @@
     <string name="update_state_failed_sub">接続を確認して、もう一度お試しください</string>
     <string name="update_device_phone">スマートフォン</string>
     <string name="update_device_watch">ウォッチ</string>
-    <string name="update_versions_header">インストール済み</string>
     <string name="update_whats_new">新機能</string>
     <string name="update_phone_button">スマートフォンをアップデート</string>
     <string name="update_installing">インストーラーを開いています…</string>

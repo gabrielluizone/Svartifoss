@@ -130,7 +130,7 @@ class SceneMoment {
     var previousTitle = ""
 
     /** The icons of the four touch zones, by [ScreenQuadrant]. One that does nothing has none. */
-    val zones = arrayOfNulls<SceneIcon>(ScreenQuadrant.QUADRANT_NAMES.size)
+    val zones = arrayOfNulls<SceneIcon>(ScreenQuadrant.COUNT)
 
     /** The user's own drawings of play and pause, for a scene that shows them. */
     var marks: TransportMorph? = null

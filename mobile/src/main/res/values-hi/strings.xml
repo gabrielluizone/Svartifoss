@@ -156,7 +156,6 @@ Svartifoss — काले बेसाल्ट के स्तंभ
     <string name="action_search">संगीत खोजें</string>
     <string name="action_open_lyrics">बोल</string>
     <string name="group_playback_controls">प्लेबैक कंट्रोल</string>
-    <string name="group_streaming_shortcuts">ट्रैक, एल्बम और प्लेलिस्ट</string>
     <string name="pick_action">ऐक्शन चुनें</string>
     <string name="action_search_hint">इस सूची में खोजें</string>
     <string name="action_search_empty">इस खोज से कोई ऐक्शन मेल नहीं खाता।</string>
@@ -172,7 +171,6 @@ Svartifoss — काले बेसाल्ट के स्तंभ
     <string name="actions_intro">यह मेन्यू खोलने के लिए घड़ी के प्लेयर पर ऊपर स्वाइप करें।</string>
     <string name="actions_favorites_hint">इन कार्रवाइयों को क्विक पैनल में देखने के लिए पसंदीदा ब्लॉक जोड़ें।</string>
     <string name="shortcut_already_saved">“%1$s” के नाम से पहले ही सेव है</string>
-    <string name="actions_quick_panel_section">क्विक पैनल</string>
     <string name="actions_watch_menu_section">घड़ी पर मेन्यू</string>
     <plurals name="actions_list_summary">
         <item quantity="one">%1$d ऐक्शन · संपादित करने के लिए टैप करें · क्रम बदलने के लिए दबाकर खींचें</item>
@@ -185,8 +183,6 @@ Svartifoss — काले बेसाल्ट के स्तंभ
     <string name="actions_empty">अभी कोई ऐक्शन नहीं। पहला बनाने के लिए जोड़ें बटन इस्तेमाल करें।</string>
     <string name="actions_add">ऐक्शन जोड़ें</string>
     <string name="add_menu_title">घड़ी के मेन्यू में जोड़ें</string>
-    <string name="add_menu_subtitle">कोई ऐक्शन चुनें, या प्लेलिस्ट, एल्बम या ट्रैक का लिंक पेस्ट करें।</string>
-    <string name="add_menu_link_hint">लिंक (Spotify, YouTube Music, Deezer…)</string>
     <string name="add_menu_paste">पेस्ट करें</string>
     <string name="add_menu_get_name">लिंक से नाम पाएँ</string>
     <string name="add_menu_looking_up">नाम खोजा जा रहा है…</string>
@@ -195,9 +191,6 @@ Svartifoss — काले बेसाल्ट के स्तंभ
     <string name="add_menu_add">मेन्यू में जोड़ें</string>
     <string name="add_menu_already">“%1$s” पहले से मेन्यू में है</string>
     <string name="add_menu_saved_title">सहेजे गए शॉर्टकट</string>
-    <string name="add_menu_actions_title">कोई ऐक्शन चुनें</string>
-    <string name="add_menu_actions_desc">प्लेबैक, वॉल्यूम, घड़ी की स्क्रीनें, ऐप, Tasker…</string>
-    <string name="add_menu_or_link">या एक लिंक जोड़ें</string>
     <string name="add_link_title">लिंक जोड़ें</string>
     <string name="add_link_subtitle">प्लेलिस्ट, एल्बम या ट्रैक का लिंक पेस्ट करें। यह सहेजे गए शॉर्टकट में सेव होकर तुरंत इस्तेमाल हो जाता है।</string>
     <string name="add_link_use">यह लिंक इस्तेमाल करें</string>
@@ -208,7 +201,6 @@ Svartifoss — काले बेसाल्ट के स्तंभ
     <string name="physical_buttons_unavailable">इस घड़ी ने कोई कॉन्फ़िगर किए जा सकने वाले फ़िज़िकल बटन रिपोर्ट नहीं किए।</string>
     <string name="control_assignment_tap">टैप: %1$s</string>
     <string name="control_assignment_hold">दबाकर रखें: %1$s</string>
-    <string name="control_assignment_both">टैप: %1$s · दबाकर रखें: %2$s</string>
     <string name="tap_a_zone_to_configure">ऐक्शन असाइन करने के लिए घड़ी पर किसी ज़ोन को टैप करें</string>
     <string name="touch_zone_top">ऊपरी ज़ोन</string>
     <string name="touch_zone_bottom">निचला ज़ोन</string>
@@ -216,7 +208,6 @@ Svartifoss — काले बेसाल्ट के स्तंभ
     <string name="touch_zone_right">दायाँ ज़ोन</string>
     <string name="touch_zone_center">बीच का टैप</string>
     <string name="touch_zone_action">%1$s: %2$s. कॉन्फ़िगर करने के लिए टैप करें.</string>
-    <string name="control_assignment_label">%1$s\n%2$s</string>
 
     <string name="swipe_gestures">स्वाइप जेस्चर</string>
     <string name="tap_a_swipe_to_configure">क्या खुले, यह चुनने के लिए किसी दिशा को टैप करें</string>
@@ -2174,8 +2165,6 @@ Svartifoss कभी भी आपके नोटिफ़िकेशन क�
 
     <string name="drawer_version_format">संस्करण %1$s</string>
     <string name="drawer_tagline">Wear OS के लिए साथी ऐप</string>
-    <string name="drawer_about_heading">इसके बारे में</string>
-    <string name="drawer_about_summary">Svartifoss आपको अपनी Wear OS घड़ी से फ़ोन का संगीत नियंत्रित करने देता है — आपके डिवाइस के अनुसार पूरी तरह कस्टमाइज़ होने वाले रिमोट के साथ।</string>
     <string name="drawer_name_heading">नाम</string>
     <string name="drawer_name_meaning">Svartifoss का अर्थ आइसलैंडिक में “Black Falls” है — इसका नाम Vatnajökull National Park के उस झरने पर रखा गया है जहाँ गहरे बेसाल्ट स्तंभ एक संकरी जलधारा को घेरे हैं। पत्थर पर बहते पानी की तरह संगीत ऐप के भीतर बहता है।</string>
     <string name="drawer_support_heading">सहायता</string>
@@ -2199,7 +2188,6 @@ Svartifoss कभी भी आपके नोटिफ़िकेशन क�
     <string name="picker_play_with_app">किसी ऐप से चलाएँ</string>
     <string name="picker_add_link">लिंक जोड़ें</string>
     <string name="picker_add_link_desc">प्लेलिस्ट, एल्बम या ट्रैक पेस्ट करें</string>
-    <string name="playlist_shortcuts_empty">अभी कोई स्ट्रीमिंग शॉर्टकट नहीं — फ़ोन ऐप सेटिंग में जोड़ें</string>
     <string name="setting_playlist_shortcuts">स्ट्रीमिंग शॉर्टकट</string>
     <string name="setting_playlist_shortcuts_description">घड़ी से YouTube Music, Spotify और अन्य स्ट्रीमिंग ऐप में शेयर लिंक खोलें</string>
     <string name="setting_shortcut_artwork">शॉर्टकट आर्टवर्क ऑनलाइन लाएँ</string>
@@ -2253,11 +2241,8 @@ Svartifoss कभी भी आपके नोटिफ़िकेशन क�
     <string name="setting_announcements_description">डेवलपर से कभी-कभार नोटिफ़िकेशन — नई रिलीज़, महत्वपूर्ण सूचनाएँ। Firebase Cloud Messaging से भेजे जाते हैं; इसमें कोई अकाउंट या उपयोगकर्ता सूची नहीं है। डिफ़ॉल्ट रूप से सक्षम; कभी भी बंद कर सकते हैं।</string>
     <string name="announcement_notification_channel">घोषणाएँ</string>
     <string name="announcement_notification_fallback_title">Svartifoss</string>
-    <string name="playlist_shortcuts_help">प्लेलिस्ट, एल्बम या ट्रैक सीधे Svartifoss को शेयर करें, कॉपी किया लिंक पेस्ट करें या मैन्युअल रूप से जोड़ें। घड़ी फ़ोन से उसे खोलने को कहती है; सेवा लॉगिन की ज़रूरत नहीं।</string>
     <string name="back">वापस</string>
     <string name="playlist_shortcuts_beta_badge">बीटा</string>
-    <string name="playlist_shortcuts_intro_title">आपका संगीत, बस एक टैप दूर</string>
-    <string name="playlist_shortcuts_yours">आपके शॉर्टकट</string>
     <string name="playlist_shortcuts_empty_hint">शेयर किया ट्रैक, एल्बम या प्लेलिस्ट लिंक जोड़ें ताकि वह आपकी घड़ी पर उपलब्ध हो।</string>
     <string name="playlist_shortcuts_add">शॉर्टकट जोड़ें</string>
     <string name="playlist_shortcuts_paste">लिंक पेस्ट करें</string>
@@ -2267,11 +2252,7 @@ Svartifoss कभी भी आपके नोटिफ़िकेशन क�
     <string name="playlist_shortcuts_edit">शॉर्टकट संपादित करें</string>
     <string name="playlist_shortcut_save">शॉर्टकट सहेजें</string>
     <string name="playlist_shortcut_editor_hint">एक लिंक पेस्ट करें। Svartifoss उसका ऐप और सामग्री प्रकार अपने-आप पहचानता है।</string>
-    <string name="playlist_shortcut_detection_waiting">स्ट्रीमिंग लिंक की प्रतीक्षा है</string>
-    <string name="playlist_shortcut_detection_waiting_hint">Spotify, YouTube Music, Apple Music, TIDAL, Deezer और अन्य समर्थित हैं।</string>
-    <string name="playlist_shortcut_detected_format">मिला: %1$s • %2$s</string>
     <string name="playlist_shortcut_name_hint">नाम</string>
-    <string name="playlist_shortcut_link_hint">शेयर लिंक या ऐप URI</string>
     <string name="playlist_shortcut_play_choice">हर बार शुरू करते समय आप घड़ी पर चलाएँ या शफ़ल चुनते हैं।</string>
     <string name="playlist_source_yt_music">YouTube Music</string>
     <string name="playlist_source_spotify">Spotify</string>
@@ -2310,9 +2291,6 @@ Svartifoss कभी भी आपके नोटिफ़िकेशन क�
     <string name="playlist_shortcut_clipboard_invalid">क्लिपबोर्ड में मान्य स्ट्रीमिंग लिंक नहीं है</string>
     <string name="playlist_shortcut_name_required">शॉर्टकट का नाम दर्ज करें</string>
     <string name="playlist_shortcut_link_invalid">मान्य वेब लिंक या ऐप URI दर्ज करें</string>
-    <string name="playlist_shortcut_service_invalid">सेवा पहचानने के लिए मान्य लिंक पेस्ट करें</string>
-    <string name="playlist_shortcut_service_generic">संगत लिंक · Android ऐप चुनेगा</string>
-    <string name="playlist_shortcut_service_installed">%1$s इंस्टॉल है · इसके ऐप में खोलने के लिए तैयार</string>
     <string name="playlist_shortcut_service_not_installed">%1$s इंस्टॉल नहीं है · ब्राउज़र या संगत ऐप इस्तेमाल किया जा सकता है</string>
     <string name="playlist_shortcut_copy_name">%1$s की कॉपी</string>
     <string name="playlist_shortcut_copy_name_numbered">%1$s कॉपी %2$d</string>
@@ -2339,14 +2317,8 @@ Svartifoss कभी भी आपके नोटिफ़िकेशन क�
     <string name="update_available_title">Svartifoss %1$s उपलब्ध है</string>
     <string name="update_notification_text">अपडेट करने के लिए टैप करें</string>
     <string name="update_available_action">अपडेट उपलब्ध</string>
-    <string name="update_installed_phone">फ़ोन: %1$s</string>
-    <string name="update_installed_versions">फ़ोन: %1$s · वॉच: %2$s</string>
     <string name="update_watch_version_unknown">अज्ञात</string>
-    <string name="update_checking">अपडेट जाँचे जा रहे हैं…</string>
-    <string name="update_check_failed">अपडेट नहीं जाँचे जा सके। कनेक्शन जाँचें और फिर कोशिश करें।</string>
-    <string name="update_available_line">नया संस्करण: %1$s (%2$s)</string>
     <string name="update_prerelease_marker">(प्री-रिलीज़)</string>
-    <string name="update_up_to_date">आप नवीनतम संस्करण (%1$s) पर हैं</string>
     <string name="update_downloading">डाउनलोड हो रहा है… %1$d%%</string>
     <string name="update_connecting_watch">घड़ी से कनेक्ट हो रहा है…</string>
     <string name="update_transferring">घड़ी को भेजा जा रहा है… %1$d%%</string>
@@ -2368,7 +2340,6 @@ Svartifoss कभी भी आपके नोटिफ़िकेशन क�
     <string name="update_state_failed_sub">कनेक्शन जाँचें और फिर कोशिश करें</string>
     <string name="update_device_phone">फ़ोन</string>
     <string name="update_device_watch">वॉच</string>
-    <string name="update_versions_header">इंस्टॉल किया गया</string>
     <string name="update_whats_new">नया क्या है</string>
     <string name="update_phone_button">फ़ोन अपडेट करें</string>
     <string name="update_installing">इंस्टॉलर खुल रहा है…</string>

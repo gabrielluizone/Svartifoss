@@ -207,7 +207,6 @@
     <string name="group_find_music">Find &amp; play</string>
     <string name="action_open_face_picker">Open face picker</string>
     <string name="action_close_watch_app">Close watch app</string>
-    <string name="group_streaming_shortcuts">Tracks, albums &amp; playlists</string>
     <string name="group_symfonium">Symfonium</string>
     <string name="action_symfonium_sync">Sync Symfonium provider</string>
     <string name="action_symfonium_start">Start media in Symfonium</string>
@@ -237,7 +236,6 @@
     <string name="actions_intro">Swipe up on the watch player to open the menu.</string>
     <string name="actions_favorites_hint">Add the Favorites block to see these actions in the quick panel.</string>
     <string name="shortcut_already_saved">Already saved as “%1$s”</string>
-    <string name="actions_quick_panel_section">Quick panel</string>
     <string name="actions_watch_menu_section">Menu on watch</string>
     <string name="actions_quick_pin_add">Show in quick panel</string>
     <string name="actions_quick_pin_remove">Remove from quick panel</string>
@@ -252,8 +250,6 @@
     <string name="actions_empty">Nothing here yet. Tap + to add a playlist, album or track by its link, or any other action.</string>
     <string name="actions_add">Add to menu</string>
     <string name="add_menu_title">Add to watch menu</string>
-    <string name="add_menu_subtitle">Choose an action, or paste a playlist, album or track link.</string>
-    <string name="add_menu_link_hint">Link (Spotify, YouTube Music, Deezer…)</string>
     <string name="add_menu_paste">Paste</string>
     <string name="add_menu_get_name">Get name from link</string>
     <string name="add_menu_looking_up">Looking up the name…</string>
@@ -262,9 +258,6 @@
     <string name="add_menu_add">Add to menu</string>
     <string name="add_menu_already">“%1$s” is already in the menu</string>
     <string name="add_menu_saved_title">Saved shortcuts</string>
-    <string name="add_menu_actions_title">Choose an action</string>
-    <string name="add_menu_actions_desc">Playback, volume, watch screens, apps, Tasker…</string>
-    <string name="add_menu_or_link">Or add a link</string>
     <string name="add_link_title">Add a link</string>
     <string name="add_link_subtitle">Paste a playlist, album or track link. You can use it now and find it later in Saved shortcuts.</string>
     <string name="add_link_use">Use this link</string>
@@ -286,7 +279,6 @@
     <string name="physical_buttons_unavailable">No configurable physical buttons were reported by this watch.</string>
     <string name="control_assignment_tap">Tap: %1$s</string>
     <string name="control_assignment_hold">Hold: %1$s</string>
-    <string name="control_assignment_both">Tap: %1$s · Hold: %2$s</string>
     <string name="tap_a_zone_to_configure">Tap a zone on the watch to assign an action</string>
     <string name="touch_zone_top">Top zone</string>
     <string name="touch_zone_bottom">Bottom zone</string>
@@ -294,7 +286,6 @@
     <string name="touch_zone_right">Right zone</string>
     <string name="touch_zone_center">Center tap</string>
     <string name="touch_zone_action">%1$s: %2$s. Tap to configure.</string>
-    <string name="control_assignment_label">%1$s\n%2$s</string>
 
     <string name="swipe_gestures">SWIPE GESTURES</string>
     <string name="tap_a_swipe_to_configure">Tap a direction to choose what it opens</string>
@@ -3155,8 +3146,6 @@
 
     <string name="drawer_version_format">Version %1$s</string>
     <string name="drawer_tagline">Companion App for Wear OS</string>
-    <string name="drawer_about_heading">About</string>
-    <string name="drawer_about_summary">Svartifoss lets you control music on your phone from your Wear OS watch — with a fully customizable remote tailored to your device.</string>
     <string name="drawer_name_heading">The name</string>
     <string name="drawer_name_meaning">Svartifoss means “Black Falls” in Icelandic — named after the waterfall in Vatnajökull National Park, where dark basalt columns frame a narrow cascade. Like water over stone, music flows through the app.</string>
     <string name="drawer_support_heading">Support</string>
@@ -3180,7 +3169,6 @@
     <string name="picker_play_with_app">Play with an app</string>
     <string name="picker_add_link">Add a link</string>
     <string name="picker_add_link_desc">Paste a playlist, album or track</string>
-    <string name="playlist_shortcuts_empty">No streaming shortcuts yet — add them in the phone app settings</string>
     <string name="setting_playlist_shortcuts">Streaming shortcuts</string>
     <string name="setting_playlist_shortcuts_description">Open share links from the watch in YouTube Music, Spotify and other streaming apps</string>
     <!-- The question each online lookup that ships switched off is offered with, in the place where
@@ -3251,14 +3239,11 @@
     <string name="setting_announcements_description">Occasional news from the developer, such as a new release. Sent through Firebase Cloud Messaging, without an account.</string>
     <string name="announcement_notification_channel">Announcements</string>
     <string name="announcement_notification_fallback_title">Svartifoss</string>
-    <string name="playlist_shortcuts_help">Share a playlist, album or track directly to Svartifoss, paste a copied link, or add one manually. The watch asks the phone to open it; no service login is required.</string>
     <string name="back">Back</string>
     <string name="playlist_shortcuts_beta_badge">BETA</string>
     <!-- The same pill wherever a feature is marked unfinished; an alias so every locale keeps the
          translation it already has. -->
     <string name="beta_badge" translatable="false">@string/playlist_shortcuts_beta_badge</string>
-    <string name="playlist_shortcuts_intro_title">Your music, one tap away</string>
-    <string name="playlist_shortcuts_yours">Your shortcuts</string>
     <string name="playlist_shortcuts_empty_hint">Add a shared track, album or playlist link to make it available on your watch.</string>
     <string name="playlist_shortcuts_add">Add shortcut</string>
     <string name="playlist_shortcuts_paste">Paste link</string>
@@ -3268,11 +3253,7 @@
     <string name="playlist_shortcuts_edit">Edit shortcut</string>
     <string name="playlist_shortcut_save">Save shortcut</string>
     <string name="playlist_shortcut_editor_hint">Paste one link. Svartifoss identifies its app and content type automatically.</string>
-    <string name="playlist_shortcut_detection_waiting">Waiting for a streaming link</string>
-    <string name="playlist_shortcut_detection_waiting_hint">Spotify, YouTube Music, Apple Music, TIDAL, Deezer and more are supported.</string>
-    <string name="playlist_shortcut_detected_format">Detected: %1$s • %2$s</string>
     <string name="playlist_shortcut_name_hint">Name</string>
-    <string name="playlist_shortcut_link_hint">Share link or app URI</string>
     <string name="playlist_shortcut_play_choice">You pick Play or Shuffle on the watch each time you start it.</string>
     <string name="playlist_source_yt_music">YouTube Music</string>
     <string name="playlist_source_spotify">Spotify</string>
@@ -3317,9 +3298,6 @@
     <string name="playlist_shortcut_name_required">Enter a shortcut name</string>
     <string name="playlist_shortcut_link_invalid">Enter a valid web link or app URI</string>
     <string name="playlist_shortcut_queue_link_unavailable">This player did not publish a shareable link for this track</string>
-    <string name="playlist_shortcut_service_invalid">Paste a valid link to detect its service</string>
-    <string name="playlist_shortcut_service_generic">Compatible link · Android will choose an app</string>
-    <string name="playlist_shortcut_service_installed">%1$s installed · Ready to open in its app</string>
     <string name="playlist_shortcut_service_not_installed">%1$s not installed · A browser or compatible app can be used</string>
     <string name="playlist_shortcut_copy_name">%1$s copy</string>
     <string name="playlist_shortcut_copy_name_numbered">%1$s copy %2$d</string>
@@ -3346,14 +3324,8 @@
     <string name="update_available_title">Svartifoss %1$s is available</string>
     <string name="update_notification_text">Tap to update</string>
     <string name="update_available_action">Update available</string>
-    <string name="update_installed_phone">Phone: %1$s</string>
-    <string name="update_installed_versions">Phone: %1$s \u00b7 Watch: %2$s</string>
     <string name="update_watch_version_unknown">unknown</string>
-    <string name="update_checking">Checking for updates\u2026</string>
-    <string name="update_check_failed">Could not check for updates. Check your connection and try again.</string>
-    <string name="update_available_line">New version: %1$s (%2$s)</string>
     <string name="update_prerelease_marker">(pre-release)</string>
-    <string name="update_up_to_date">You are on the latest version (%1$s)</string>
     <string name="update_downloading">Downloading\u2026 %1$d%%</string>
     <string name="update_connecting_watch">Connecting to the watch\u2026</string>
     <string name="update_transferring">Sending to the watch\u2026 %1$d%%</string>
@@ -3375,7 +3347,6 @@
     <string name="update_state_failed_sub">Check your connection and try again</string>
     <string name="update_device_phone">Phone</string>
     <string name="update_device_watch">Watch</string>
-    <string name="update_versions_header">Installed</string>
     <string name="update_whats_new">What\u2019s new</string>
     <string name="update_phone_button">Update phone</string>
     <string name="update_installing">Opening the installer\u2026</string>

@@ -130,7 +130,7 @@ class PlaybackQueueActivity : SvtfsActivity() {
         override fun run() {
             if (!started) return
             refreshProgress()
-            if (playing?.playbackState?.state == PlaybackState.STATE_PLAYING) {
+            if (sampledState?.state == PlaybackState.STATE_PLAYING) {
                 views.seek.postOnAnimation(this)
             }
         }
@@ -259,6 +259,10 @@ class PlaybackQueueActivity : SvtfsActivity() {
 
     private fun refresh() {
         val controller = playing
+        // Read once per change, not once per frame: each read is a binder call, and a metadata
+        // read unparcels the cover as well. The frame loop works from these copies.
+        sampledState = controller?.playbackState
+        sampledDurationMs = controller?.metadata?.getLong(MediaMetadata.METADATA_KEY_DURATION) ?: 0L
         refreshNowPlaying(controller)
         refreshSource(controller)
         refreshControls(controller)
@@ -279,7 +283,12 @@ class PlaybackQueueActivity : SvtfsActivity() {
         views.artist.visibility = if (artist.isNullOrBlank()) View.GONE else View.VISIBLE
 
         val cover = sessions.artworkFor(controller, metadata)
-        if (cover !== shownCover) {
+        // Compared by content: every metadata read hands back a fresh copy of the same picture, so
+        // a reference check re-ran the colour extraction and rebuilt every player button on each
+        // pause, like or position update.
+        val sameCover = cover === shownCover ||
+                (cover != null && shownCover?.let { cover.sameAs(it) } == true)
+        if (!sameCover) {
             shownCover = cover
             if (cover != null) {
                 views.cover.scaleType = ImageView.ScaleType.CENTER_CROP
@@ -651,12 +660,16 @@ class PlaybackQueueActivity : SvtfsActivity() {
 
     // --- Progress ---------------------------------------------------------------------------
 
-    private fun durationMs(controller: MediaController): Long =
-            controller.metadata?.getLong(MediaMetadata.METADATA_KEY_DURATION) ?: 0L
+    /** The playing session's last state and duration, as [refresh] last read them. */
+    private var sampledState: PlaybackState? = null
+    private var sampledDurationMs = 0L
+
+    @Suppress("UNUSED_PARAMETER")
+    private fun durationMs(controller: MediaController): Long = sampledDurationMs
 
     /** The position now, extrapolated from the session's last sample the way the watch does. */
     private fun livePositionMs(controller: MediaController): Long {
-        val state = controller.playbackState ?: return 0L
+        val state = sampledState ?: return 0L
         var position = state.position
         if (state.state == PlaybackState.STATE_PLAYING && state.lastPositionUpdateTime > 0) {
             position += ((SystemClock.elapsedRealtime() - state.lastPositionUpdateTime) *

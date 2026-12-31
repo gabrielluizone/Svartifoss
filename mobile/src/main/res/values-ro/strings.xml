@@ -138,7 +138,6 @@
     <string name="action_search">Caută muzică</string>
     <string name="action_open_lyrics">Versuri</string>
     <string name="group_playback_controls">Comenzi de redare</string>
-    <string name="group_streaming_shortcuts">Piese, albume și liste de redare</string>
     <string name="pick_action">Alege acțiunea</string>
     <string name="action_opens_more">Mai multe opțiuni</string>
     <string name="action_volume_up">Mărește volumul</string>
@@ -152,7 +151,6 @@
     <string name="actions_intro">Glisează în sus în playerul ceasului pentru a deschide acest meniu.</string>
     <string name="actions_favorites_hint">Adaugă blocul Favorite pentru a vedea aceste acțiuni în panoul rapid.</string>
     <string name="shortcut_already_saved">Deja salvat ca „%1$s”</string>
-    <string name="actions_quick_panel_section">Panou rapid</string>
     <string name="actions_watch_menu_section">Meniu pe ceas</string>
     <plurals name="actions_list_summary">
         <item quantity="one">%1$d acțiune · Atingeți pentru a edita · Țineți apăsat și trageți pentru a reordona</item>
@@ -166,8 +164,6 @@
     <string name="actions_empty">Nicio acțiune încă. Folosiți butonul de adăugare pentru a crea prima.</string>
     <string name="actions_add">Adaugă acțiune</string>
     <string name="add_menu_title">Adaugă în meniul ceasului</string>
-    <string name="add_menu_subtitle">Alegeți o acțiune sau lipiți un link către o listă de redare, un album sau o piesă.</string>
-    <string name="add_menu_link_hint">Link (Spotify, YouTube Music, Deezer…)</string>
     <string name="add_menu_paste">Lipește</string>
     <string name="add_menu_get_name">Obține numele din link</string>
     <string name="add_menu_looking_up">Se caută numele…</string>
@@ -176,9 +172,6 @@
     <string name="add_menu_add">Adaugă în meniu</string>
     <string name="add_menu_already">„%1$s” este deja în meniu</string>
     <string name="add_menu_saved_title">Scurtături salvate</string>
-    <string name="add_menu_actions_title">Alegeți o acțiune</string>
-    <string name="add_menu_actions_desc">Redare, volum, ecrane ale ceasului, aplicații, Tasker…</string>
-    <string name="add_menu_or_link">Sau adăugați un link</string>
     <string name="add_link_title">Adaugă un link</string>
     <string name="add_link_subtitle">Lipiți un link către o listă de redare, un album sau o piesă. Este salvat printre scurtăturile de streaming și folosit imediat.</string>
     <string name="add_link_use">Folosește acest link</string>
@@ -194,7 +187,6 @@
     <string name="touch_zone_right">Zona din dreapta</string>
     <string name="touch_zone_center">Atingere centrală</string>
     <string name="touch_zone_action">%1$s: %2$s. Atingeți pentru a configura.</string>
-    <string name="control_assignment_label">%1$s\n%2$s</string>
 
     <string name="swipe_gestures">GESTURI DE GLISARE</string>
     <string name="tap_a_swipe_to_configure">Atingeți o direcție pentru a alege ce deschide</string>
@@ -1397,8 +1389,6 @@
 
     <string name="drawer_version_format">Versiunea %1$s</string>
     <string name="drawer_tagline">Aplicație însoțitoare pentru Wear OS</string>
-    <string name="drawer_about_heading">Despre</string>
-    <string name="drawer_about_summary">Svartifoss vă permite să controlați muzica de pe telefon de la ceasul Wear OS — cu o telecomandă complet personalizabilă, adaptată dispozitivului dvs.</string>
     <string name="drawer_name_heading">Numele</string>
     <string name="drawer_name_meaning">Svartifoss înseamnă „Cascada Neagră” în islandeză — numit după cascada din Parcul Național Vatnajökull, unde coloane de bazalt întunecat încadrează o cascadă îngustă. Ca apa peste piatră, muzica curge prin aplicație.</string>
     <string name="drawer_support_heading">Susținere</string>
@@ -1422,7 +1412,6 @@
     <string name="picker_play_with_app">Redă cu o aplicație</string>
     <string name="picker_add_link">Adaugă un link</string>
     <string name="picker_add_link_desc">Lipește o listă de redare, un album sau o piesă</string>
-    <string name="playlist_shortcuts_empty">Nicio scurtătură de streaming încă — adăugați-le în setările aplicației de pe telefon</string>
     <string name="setting_playlist_shortcuts">Scurtături de streaming</string>
     <string name="setting_playlist_shortcuts_description">Deschideți linkuri partajate de pe ceas în YouTube Music, Spotify și alte aplicații de streaming</string>
     <string name="setting_shortcut_artwork">Preia coperte de scurtături online</string>
@@ -1460,11 +1449,8 @@
     <string name="setting_announcements_description">Notificări ocazionale de la dezvoltator — lansări noi, anunțuri importante. Trimise prin Firebase Cloud Messaging; nu este implicat niciun cont sau listă de utilizatori. Activat implicit; dezactivați oricând.</string>
     <string name="announcement_notification_channel">Anunțuri</string>
     <string name="announcement_notification_fallback_title">Svartifoss</string>
-    <string name="playlist_shortcuts_help">Partajați o listă de redare, un album sau o piesă direct către Svartifoss, lipiți un link copiat sau adăugați unul manual. Ceasul cere telefonului să-l deschidă; nu este necesară nicio autentificare la serviciu.</string>
     <string name="back">Înapoi</string>
     <string name="playlist_shortcuts_beta_badge">BETA</string>
-    <string name="playlist_shortcuts_intro_title">Muzica dvs., la o atingere distanță</string>
-    <string name="playlist_shortcuts_yours">Scurtăturile dvs.</string>
     <string name="playlist_shortcuts_empty_hint">Adăugați un link partajat de piesă, album sau listă de redare pentru a-l face disponibil pe ceasul dvs.</string>
     <string name="playlist_shortcuts_add">Adaugă scurtătură</string>
     <string name="playlist_shortcuts_paste">Lipește linkul</string>
@@ -1474,11 +1460,7 @@
     <string name="playlist_shortcuts_edit">Editează scurtătura</string>
     <string name="playlist_shortcut_save">Salvează scurtătura</string>
     <string name="playlist_shortcut_editor_hint">Lipiți un link. Svartifoss identifică automat aplicația și tipul de conținut.</string>
-    <string name="playlist_shortcut_detection_waiting">Se așteaptă un link de streaming</string>
-    <string name="playlist_shortcut_detection_waiting_hint">Sunt acceptate Spotify, YouTube Music, Apple Music, TIDAL, Deezer și altele.</string>
-    <string name="playlist_shortcut_detected_format">Detectat: %1$s • %2$s</string>
     <string name="playlist_shortcut_name_hint">Nume</string>
-    <string name="playlist_shortcut_link_hint">Link de partajare sau URI de aplicație</string>
     <string name="playlist_shortcut_play_choice">Alegi Redare sau Aleatoriu pe ceas de fiecare dată când îl pornești.</string>
     <string name="playlist_source_yt_music">YouTube Music</string>
     <string name="playlist_source_spotify">Spotify</string>
@@ -1518,9 +1500,6 @@
     <string name="playlist_shortcut_clipboard_invalid">Clipboardul nu conține un link de streaming valid</string>
     <string name="playlist_shortcut_name_required">Introduceți un nume pentru scurtătură</string>
     <string name="playlist_shortcut_link_invalid">Introduceți un link web sau un URI de aplicație valid</string>
-    <string name="playlist_shortcut_service_invalid">Lipiți un link valid pentru a detecta serviciul acestuia</string>
-    <string name="playlist_shortcut_service_generic">Link compatibil · Android va alege o aplicație</string>
-    <string name="playlist_shortcut_service_installed">%1$s instalat · Gata pentru a deschide în aplicația proprie</string>
     <string name="playlist_shortcut_service_not_installed">%1$s neinstalat · Poate fi folosit un browser sau o aplicație compatibilă</string>
     <string name="playlist_shortcut_copy_name">Copie %1$s</string>
     <string name="playlist_shortcut_copy_name_numbered">Copie %1$s %2$d</string>
@@ -1547,14 +1526,8 @@
     <string name="update_available_title">Svartifoss %1$s este disponibil</string>
     <string name="update_notification_text">Atingeți pentru a actualiza</string>
     <string name="update_available_action">Actualizare disponibilă</string>
-    <string name="update_installed_phone">Telefon: %1$s</string>
-    <string name="update_installed_versions">Telefon: %1$s · Ceas: %2$s</string>
     <string name="update_watch_version_unknown">necunoscută</string>
-    <string name="update_checking">Se verifică actualizările…</string>
-    <string name="update_check_failed">Nu s-au putut verifica actualizările. Verificați conexiunea și încercați din nou.</string>
-    <string name="update_available_line">Versiune nouă: %1$s (%2$s)</string>
     <string name="update_prerelease_marker">(pre-lansare)</string>
-    <string name="update_up_to_date">Aveți cea mai recentă versiune (%1$s)</string>
     <string name="update_downloading">Se descarcă… %1$d%%</string>
     <string name="update_connecting_watch">Se conectează la ceas…</string>
     <string name="update_transferring">Se trimite la ceas… %1$d%%</string>
@@ -1576,7 +1549,6 @@
     <string name="update_state_failed_sub">Verificați conexiunea și încercați din nou</string>
     <string name="update_device_phone">Telefon</string>
     <string name="update_device_watch">Ceas</string>
-    <string name="update_versions_header">Instalat</string>
     <string name="update_whats_new">Ce este nou</string>
     <string name="update_phone_button">Actualizează telefonul</string>
     <string name="update_installing">Se deschide programul de instalare…</string>
@@ -2371,7 +2343,6 @@
     <string name="action_search_empty">Nicio acțiune nu corespunde acestei căutări.</string>
     <string name="control_assignment_tap">Atingere: %1$s</string>
     <string name="control_assignment_hold">Menținere: %1$s</string>
-    <string name="control_assignment_both">Atingere: %1$s · Menținere: %2$s</string>
     <string name="category_wf_screen_behavior">Comportamentul ecranului</string>
     <string name="category_wf_player_progress">Progres, derulare și timp</string>
     <string name="category_wf_metadata">Conținutul cadranului Metadate</string>

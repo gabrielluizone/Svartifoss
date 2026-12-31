@@ -17,7 +17,6 @@ import com.svartifoss.snfell.R
 import com.svartifoss.snfell.common.AdaptiveTextContrast
 import com.svartifoss.snfell.setup.SetupCheckActivity
 import com.svartifoss.snfell.view.SvtfsAccent
-import com.svartifoss.snfell.view.TitledActivity
 import com.svartifoss.snfell.common.R as commonR
 import com.svartifoss.snfell.view.SystemBars
 
@@ -88,13 +87,6 @@ class TutorialFragment : Fragment() {
             R.string.tutorial_complication_title, R.string.tutorial_complication_desc, accent)
         bindCard(view, R.id.card_system, R.drawable.ic_nav_playing,
             R.string.tutorial_system_title, R.string.tutorial_system_desc, accent)
-    }
-
-    override fun onStart() {
-        super.onStart()
-        if (parentFragmentManager.findFragmentById(R.id.fragment_container) !== this) return
-
-        (activity as? TitledActivity)?.updateActivityTitle(getString(R.string.tutorial_header))
     }
 
     private fun bindCard(

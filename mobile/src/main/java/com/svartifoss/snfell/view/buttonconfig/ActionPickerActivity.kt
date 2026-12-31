@@ -258,10 +258,21 @@ class ActionPickerActivity : SvtfsActivity() {
 
     // endregion
 
+    /** Kept so it closes with this screen: forgotten, a rotation leaked its window and left its
+     *  name lookup running, since the sheet only cancels that when it is dismissed. */
+    private var linkSheet: com.google.android.material.bottomsheet.BottomSheetDialog? = null
+
     private fun showAddLinkSheet() {
-        StreamingLinkSheet(this, picking = true) { shortcut, _, _ ->
+        linkSheet?.dismiss()
+        linkSheet = StreamingLinkSheet(this, picking = true) { shortcut, _, _ ->
             viewModel.selectedAction.value = PlayPlaylistShortcutAction(this, shortcut.name, shortcut.link)
         }.show()
+    }
+
+    override fun onDestroy() {
+        linkSheet?.dismiss()
+        linkSheet = null
+        super.onDestroy()
     }
 
     private val pickObserver = androidx.lifecycle.Observer<PhoneAction?> {
@@ -388,6 +399,9 @@ class ActionPickerActivity : SvtfsActivity() {
         fun bindAddLink(add: PickerRow.AddLink) {
             row = add
             setIndent(false)
+            // Rows are recycled: undo what a cover row did to the view.
+            iconView.background = null
+            iconView.scaleType = ImageView.ScaleType.FIT_CENTER
             iconView.setImageResource(R.drawable.ic_add_link)
             iconView.setColorFilter(accent)
             textView.setText(R.string.picker_add_link)

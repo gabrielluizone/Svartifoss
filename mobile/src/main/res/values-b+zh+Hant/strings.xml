@@ -149,7 +149,6 @@
     <string name="action_search">搜尋音樂</string>
     <string name="action_open_lyrics">歌詞</string>
     <string name="group_playback_controls">播放控制項</string>
-    <string name="group_streaming_shortcuts">曲目、專輯與播放清單</string>
     <string name="pick_action">選擇動作</string>
     <string name="action_search_hint">搜尋此清單</string>
     <string name="action_search_empty">沒有符合此搜尋的動作。</string>
@@ -165,7 +164,6 @@
     <string name="actions_intro">在手錶播放器上向上滑動即可開啟此選單。</string>
     <string name="actions_favorites_hint">加入「我的最愛」區塊，即可在快捷面板中查看這些動作。</string>
     <string name="shortcut_already_saved">已儲存為「%1$s」</string>
-    <string name="actions_quick_panel_section">快速面板</string>
     <string name="actions_watch_menu_section">手錶選單</string>
     <plurals name="actions_list_summary">
         <item quantity="other">%1$d 個動作 · 輕觸以編輯 · 長按並拖曳以重新排序</item>
@@ -177,8 +175,6 @@
     <string name="actions_empty">尚無動作。使用新增按鈕建立第一個動作。</string>
     <string name="actions_add">新增動作</string>
     <string name="add_menu_title">新增至手錶選單</string>
-    <string name="add_menu_subtitle">選擇一個動作，或貼上播放清單、專輯或曲目的連結。</string>
-    <string name="add_menu_link_hint">連結(Spotify、YouTube Music、Deezer…)</string>
     <string name="add_menu_paste">貼上</string>
     <string name="add_menu_get_name">從連結取得名稱</string>
     <string name="add_menu_looking_up">正在查詢名稱…</string>
@@ -187,9 +183,6 @@
     <string name="add_menu_add">新增至選單</string>
     <string name="add_menu_already">「%1$s」已在選單中</string>
     <string name="add_menu_saved_title">已儲存的捷徑</string>
-    <string name="add_menu_actions_title">選擇一個動作</string>
-    <string name="add_menu_actions_desc">播放、音量、手錶畫面、應用程式、Tasker…</string>
-    <string name="add_menu_or_link">或新增連結</string>
     <string name="add_link_title">新增連結</string>
     <string name="add_link_subtitle">貼上播放清單、專輯或曲目的連結。會儲存到已儲存的捷徑中並立即使用。</string>
     <string name="add_link_use">使用此連結</string>
@@ -200,7 +193,6 @@
     <string name="physical_buttons_unavailable">此手錶未回報任何可設定的實體按鈕。</string>
     <string name="control_assignment_tap">輕觸：%1$s</string>
     <string name="control_assignment_hold">長按：%1$s</string>
-    <string name="control_assignment_both">輕觸：%1$s · 長按：%2$s</string>
     <string name="tap_a_zone_to_configure">輕觸手錶上的區域以指派動作</string>
     <string name="touch_zone_top">上方區域</string>
     <string name="touch_zone_bottom">下方區域</string>
@@ -208,7 +200,6 @@
     <string name="touch_zone_right">右側區域</string>
     <string name="touch_zone_center">中央輕觸</string>
     <string name="touch_zone_action">%1$s：%2$s。輕觸以設定。</string>
-    <string name="control_assignment_label">%1$s\n%2$s</string>
 
     <string name="swipe_gestures">滑動手勢</string>
     <string name="tap_a_swipe_to_configure">輕觸方向以選擇要開啟的內容</string>
@@ -2150,8 +2141,6 @@
 
     <string name="drawer_version_format">版本 %1$s</string>
     <string name="drawer_tagline">Wear OS 伴隨應用程式</string>
-    <string name="drawer_about_heading">關於</string>
-    <string name="drawer_about_summary">Svartifoss 讓你從 Wear OS 手錶控制手機上的音樂 — 提供可完全自訂、配合你裝置的遙控介面。</string>
     <string name="drawer_name_heading">名稱由來</string>
     <string name="drawer_name_meaning">Svartifoss 在冰島語中意為「黑色瀑布」— 名稱取自瓦特納冰川國家公園的瀑布，深色玄武岩柱環繞著狹窄水瀑。就像水流過岩石，音樂也流過這個應用程式。</string>
     <string name="drawer_support_heading">支援</string>
@@ -2175,7 +2164,6 @@
     <string name="picker_play_with_app">用應用程式播放</string>
     <string name="picker_add_link">新增連結</string>
     <string name="picker_add_link_desc">貼上播放清單、專輯或曲目</string>
-    <string name="playlist_shortcuts_empty">尚無串流捷徑 — 請在手機應用程式設定中新增</string>
     <string name="setting_playlist_shortcuts">串流捷徑</string>
     <string name="setting_playlist_shortcuts_description">將手錶上的分享連結開啟於 YouTube Music、Spotify 與其他串流應用程式</string>
     <string name="setting_shortcut_artwork">在線取得捷徑圖片</string>
@@ -2227,11 +2215,8 @@
     <string name="setting_announcements_description">開發者偶爾傳送的通知 — 新版本與重要公告。透過 Firebase Cloud Messaging 傳送，不涉及帳號或使用者清單。預設開啟；可隨時關閉。</string>
     <string name="announcement_notification_channel">公告</string>
     <string name="announcement_notification_fallback_title">Svartifoss</string>
-    <string name="playlist_shortcuts_help">可將播放清單、專輯或曲目直接分享到 Svartifoss、貼上已複製的連結，或手動新增。手錶只會要求手機開啟連結；不需要登入服務。</string>
     <string name="back">返回</string>
     <string name="playlist_shortcuts_beta_badge">測試版</string>
-    <string name="playlist_shortcuts_intro_title">你的音樂，一點即達</string>
-    <string name="playlist_shortcuts_yours">你的捷徑</string>
     <string name="playlist_shortcuts_empty_hint">新增分享的曲目、專輯或播放清單連結，讓它可在手錶上使用。</string>
     <string name="playlist_shortcuts_add">新增捷徑</string>
     <string name="playlist_shortcuts_paste">貼上連結</string>
@@ -2241,11 +2226,7 @@
     <string name="playlist_shortcuts_edit">編輯捷徑</string>
     <string name="playlist_shortcut_save">儲存捷徑</string>
     <string name="playlist_shortcut_editor_hint">貼上一個連結。Svartifoss 會自動識別其應用程式與內容類型。</string>
-    <string name="playlist_shortcut_detection_waiting">正在等待串流連結</string>
-    <string name="playlist_shortcut_detection_waiting_hint">支援 Spotify、YouTube Music、Apple Music、TIDAL、Deezer 等服務。</string>
-    <string name="playlist_shortcut_detected_format">已偵測：%1$s • %2$s</string>
     <string name="playlist_shortcut_name_hint">名稱</string>
-    <string name="playlist_shortcut_link_hint">分享連結或應用程式 URI</string>
     <string name="playlist_shortcut_play_choice">每次開始播放時，都在手錶上選擇「播放」或「隨機播放」。</string>
     <string name="playlist_source_yt_music">YouTube Music</string>
     <string name="playlist_source_spotify">Spotify</string>
@@ -2283,9 +2264,6 @@
     <string name="playlist_shortcut_clipboard_invalid">剪貼簿不包含有效的串流連結</string>
     <string name="playlist_shortcut_name_required">輸入捷徑名稱</string>
     <string name="playlist_shortcut_link_invalid">輸入有效的網頁連結或應用程式 URI</string>
-    <string name="playlist_shortcut_service_invalid">貼上有效連結以偵測服務</string>
-    <string name="playlist_shortcut_service_generic">相容連結 · Android 將選擇應用程式</string>
-    <string name="playlist_shortcut_service_installed">已安裝 %1$s · 可直接在其應用程式中開啟</string>
     <string name="playlist_shortcut_service_not_installed">未安裝 %1$s · 可使用瀏覽器或相容應用程式</string>
     <string name="playlist_shortcut_copy_name">%1$s 副本</string>
     <string name="playlist_shortcut_copy_name_numbered">%1$s 副本 %2$d</string>
@@ -2312,14 +2290,8 @@
     <string name="update_available_title">Svartifoss %1$s 已推出</string>
     <string name="update_notification_text">輕觸以更新</string>
     <string name="update_available_action">有可用更新</string>
-    <string name="update_installed_phone">手機：%1$s</string>
-    <string name="update_installed_versions">手機：%1$s · 手錶：%2$s</string>
     <string name="update_watch_version_unknown">未知</string>
-    <string name="update_checking">正在檢查更新…</string>
-    <string name="update_check_failed">無法檢查更新。請檢查連線後再試一次。</string>
-    <string name="update_available_line">新版本：%1$s (%2$s)</string>
     <string name="update_prerelease_marker">（預發行版）</string>
-    <string name="update_up_to_date">您目前使用的是最新版本 (%1$s)</string>
     <string name="update_downloading">正在下載… %1$d%%</string>
     <string name="update_connecting_watch">正在連線至手錶…</string>
     <string name="update_transferring">正在傳送至手錶… %1$d%%</string>
@@ -2341,7 +2313,6 @@
     <string name="update_state_failed_sub">請檢查連線後再試一次</string>
     <string name="update_device_phone">手機</string>
     <string name="update_device_watch">手錶</string>
-    <string name="update_versions_header">已安裝</string>
     <string name="update_whats_new">最新內容</string>
     <string name="update_phone_button">更新手機</string>
     <string name="update_installing">正在開啟安裝程式…</string>

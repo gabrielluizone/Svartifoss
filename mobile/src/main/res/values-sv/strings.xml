@@ -156,7 +156,6 @@ som vatten över sten.
     <string name="action_search">Sök musik</string>
     <string name="action_open_lyrics">Låttexter</string>
     <string name="group_playback_controls">Uppspelningskontroller</string>
-    <string name="group_streaming_shortcuts">Spår, album &amp; spellistor</string>
     <string name="pick_action">Välj åtgärd</string>
     <string name="action_search_hint">Sök i den här listan</string>
     <string name="action_search_empty">Inga åtgärder matchar sökningen.</string>
@@ -172,7 +171,6 @@ som vatten över sten.
     <string name="actions_intro">Svep uppåt i klockans spelare för att öppna den här menyn.</string>
     <string name="actions_favorites_hint">Lägg till blocket Favoriter för att se de här åtgärderna i snabbpanelen.</string>
     <string name="shortcut_already_saved">Redan sparad som ”%1$s”</string>
-    <string name="actions_quick_panel_section">Snabbpanel</string>
     <string name="actions_watch_menu_section">Meny på klockan</string>
     <plurals name="actions_list_summary">
         <item quantity="one">%1$d åtgärd · Tryck för att redigera · Håll och dra för att ändra ordning</item>
@@ -185,8 +183,6 @@ som vatten över sten.
     <string name="actions_empty">Inga åtgärder ännu. Använd lägg till-knappen för att skapa den första.</string>
     <string name="actions_add">Lägg till åtgärd</string>
     <string name="add_menu_title">Lägg till i klockmenyn</string>
-    <string name="add_menu_subtitle">Välj en åtgärd, eller klistra in en länk till en spellista, ett album eller en låt.</string>
-    <string name="add_menu_link_hint">Länk (Spotify, YouTube Music, Deezer…)</string>
     <string name="add_menu_paste">Klistra in</string>
     <string name="add_menu_get_name">Hämta namn från länk</string>
     <string name="add_menu_looking_up">Söker efter namnet…</string>
@@ -195,9 +191,6 @@ som vatten över sten.
     <string name="add_menu_add">Lägg till i menyn</string>
     <string name="add_menu_already">”%1$s” finns redan i menyn</string>
     <string name="add_menu_saved_title">Sparade genvägar</string>
-    <string name="add_menu_actions_title">Välj en åtgärd</string>
-    <string name="add_menu_actions_desc">Uppspelning, volym, klockskärmar, appar, Tasker…</string>
-    <string name="add_menu_or_link">Eller lägg till en länk</string>
     <string name="add_link_title">Lägg till en länk</string>
     <string name="add_link_subtitle">Klistra in en länk till en spellista, ett album eller en låt. Den sparas bland streaminggenvägarna och används direkt.</string>
     <string name="add_link_use">Använd den här länken</string>
@@ -208,7 +201,6 @@ som vatten över sten.
     <string name="physical_buttons_unavailable">Den här klockan rapporterade inga konfigurerbara fysiska knappar.</string>
     <string name="control_assignment_tap">Tryck: %1$s</string>
     <string name="control_assignment_hold">Håll: %1$s</string>
-    <string name="control_assignment_both">Tryck: %1$s · Håll: %2$s</string>
     <string name="tap_a_zone_to_configure">Tryck på en zon på klockan för att tilldela en åtgärd</string>
     <string name="touch_zone_top">Övre zon</string>
     <string name="touch_zone_bottom">Nedre zon</string>
@@ -216,7 +208,6 @@ som vatten över sten.
     <string name="touch_zone_right">Höger zon</string>
     <string name="touch_zone_center">Tryck i mitten</string>
     <string name="touch_zone_action">%1$s: %2$s. Tryck för att konfigurera.</string>
-    <string name="control_assignment_label">%1$s\n%2$s</string>
 
     <string name="swipe_gestures">SVEPGESTER</string>
     <string name="tap_a_swipe_to_configure">Tryck på en riktning för att välja vad den öppnar</string>
@@ -2174,8 +2165,6 @@ När Vibration Center får klockan att vibrera visar Svartifoss en popup med avi
 
     <string name="drawer_version_format">Version %1$s</string>
     <string name="drawer_tagline">Kompanjonapp för Wear OS</string>
-    <string name="drawer_about_heading">Om</string>
-    <string name="drawer_about_summary">Med Svartifoss kan du styra musiken på telefonen från din Wear OS-klocka — med en fullt anpassningsbar fjärrkontroll utformad för din enhet.</string>
     <string name="drawer_name_heading">Namnet</string>
     <string name="drawer_name_meaning">Svartifoss betyder ”Svarta fallet” på isländska — uppkallad efter vattenfallet i Vatnajökulls nationalpark, där mörka basaltpelare ramar in en smal kaskad. Som vatten över sten flödar musiken genom appen.</string>
     <string name="drawer_support_heading">Support</string>
@@ -2199,7 +2188,6 @@ När Vibration Center får klockan att vibrera visar Svartifoss en popup med avi
     <string name="picker_play_with_app">Spela med en app</string>
     <string name="picker_add_link">Lägg till en länk</string>
     <string name="picker_add_link_desc">Klistra in en spellista, ett album eller en låt</string>
-    <string name="playlist_shortcuts_empty">Inga streaminggenvägar ännu — lägg till dem i telefonappens inställningar</string>
     <string name="setting_playlist_shortcuts">Streaminggenvägar</string>
     <string name="setting_playlist_shortcuts_description">Öppna delningslänkar från klockan i YouTube Music, Spotify och andra streamingappar</string>
     <string name="setting_shortcut_artwork">Hämta genvägsbilder online</string>
@@ -2253,11 +2241,8 @@ När Vibration Center får klockan att vibrera visar Svartifoss en popup med avi
     <string name="setting_announcements_description">Enstaka aviseringar från utvecklaren — nya utgåvor, viktiga meddelanden. Skickas via Firebase Cloud Messaging; inget konto eller någon användarlista används. Aktiverat som standard; stäng av när som helst.</string>
     <string name="announcement_notification_channel">Meddelanden</string>
     <string name="announcement_notification_fallback_title">Svartifoss</string>
-    <string name="playlist_shortcuts_help">Dela en spellista, ett album eller spår direkt till Svartifoss, klistra in en kopierad länk eller lägg till en manuellt. Klockan ber telefonen att öppna den; ingen inloggning i tjänsten krävs.</string>
     <string name="back">Tillbaka</string>
     <string name="playlist_shortcuts_beta_badge">BETA</string>
-    <string name="playlist_shortcuts_intro_title">Din musik, ett tryck bort</string>
-    <string name="playlist_shortcuts_yours">Dina genvägar</string>
     <string name="playlist_shortcuts_empty_hint">Lägg till en delad länk till ett spår, album eller en spellista för att göra den tillgänglig på klockan.</string>
     <string name="playlist_shortcuts_add">Lägg till genväg</string>
     <string name="playlist_shortcuts_paste">Klistra in länk</string>
@@ -2267,11 +2252,7 @@ När Vibration Center får klockan att vibrera visar Svartifoss en popup med avi
     <string name="playlist_shortcuts_edit">Redigera genväg</string>
     <string name="playlist_shortcut_save">Spara genväg</string>
     <string name="playlist_shortcut_editor_hint">Klistra in en länk. Svartifoss identifierar app och innehållstyp automatiskt.</string>
-    <string name="playlist_shortcut_detection_waiting">Väntar på en streaminglänk</string>
-    <string name="playlist_shortcut_detection_waiting_hint">Spotify, YouTube Music, Apple Music, TIDAL, Deezer med flera stöds.</string>
-    <string name="playlist_shortcut_detected_format">Upptäckt: %1$s • %2$s</string>
     <string name="playlist_shortcut_name_hint">Namn</string>
-    <string name="playlist_shortcut_link_hint">Delningslänk eller app-URI</string>
     <string name="playlist_shortcut_play_choice">Du väljer Spela upp eller Blanda på klockan varje gång du startar.</string>
     <string name="playlist_source_yt_music">YouTube Music</string>
     <string name="playlist_source_spotify">Spotify</string>
@@ -2310,9 +2291,6 @@ När Vibration Center får klockan att vibrera visar Svartifoss en popup med avi
     <string name="playlist_shortcut_clipboard_invalid">Urklipp innehåller ingen giltig streaminglänk</string>
     <string name="playlist_shortcut_name_required">Ange ett namn på genvägen</string>
     <string name="playlist_shortcut_link_invalid">Ange en giltig webblänk eller app-URI</string>
-    <string name="playlist_shortcut_service_invalid">Klistra in en giltig länk för att identifiera dess tjänst</string>
-    <string name="playlist_shortcut_service_generic">Kompatibel länk · Android väljer en app</string>
-    <string name="playlist_shortcut_service_installed">%1$s installerad · Redo att öppnas i appen</string>
     <string name="playlist_shortcut_service_not_installed">%1$s inte installerad · En webbläsare eller kompatibel app kan användas</string>
     <string name="playlist_shortcut_copy_name">%1$s-kopia</string>
     <string name="playlist_shortcut_copy_name_numbered">%1$s-kopia %2$d</string>
@@ -2339,14 +2317,8 @@ När Vibration Center får klockan att vibrera visar Svartifoss en popup med avi
     <string name="update_available_title">Svartifoss %1$s är tillgänglig</string>
     <string name="update_notification_text">Tryck för att uppdatera</string>
     <string name="update_available_action">Uppdatering tillgänglig</string>
-    <string name="update_installed_phone">Telefon: %1$s</string>
-    <string name="update_installed_versions">Telefon: %1$s · Klocka: %2$s</string>
     <string name="update_watch_version_unknown">okänd</string>
-    <string name="update_checking">Söker efter uppdateringar…</string>
-    <string name="update_check_failed">Det gick inte att söka efter uppdateringar. Kontrollera anslutningen och försök igen.</string>
-    <string name="update_available_line">Ny version: %1$s (%2$s)</string>
     <string name="update_prerelease_marker">(förhandsutgåva)</string>
-    <string name="update_up_to_date">Du använder den senaste versionen (%1$s)</string>
     <string name="update_downloading">Hämtar… %1$d%%</string>
     <string name="update_connecting_watch">Ansluter till klockan…</string>
     <string name="update_transferring">Skickar till klockan… %1$d%%</string>
@@ -2368,7 +2340,6 @@ När Vibration Center får klockan att vibrera visar Svartifoss en popup med avi
     <string name="update_state_failed_sub">Kontrollera anslutningen och försök igen</string>
     <string name="update_device_phone">Telefon</string>
     <string name="update_device_watch">Klocka</string>
-    <string name="update_versions_header">Installerad</string>
     <string name="update_whats_new">Nyheter</string>
     <string name="update_phone_button">Uppdatera telefonen</string>
     <string name="update_installing">Öppnar installationsprogrammet…</string>

@@ -149,7 +149,6 @@
     <string name="action_search">Søg efter musik</string>
     <string name="action_open_lyrics">Sangtekst</string>
     <string name="group_playback_controls">Afspilningskontroller</string>
-    <string name="group_streaming_shortcuts">Numre, album &amp; playlister</string>
     <string name="pick_action">Vælg handling</string>
     <string name="action_search_hint">Søg i denne liste</string>
     <string name="action_search_empty">Ingen handlinger matcher denne søgning.</string>
@@ -165,7 +164,6 @@
     <string name="actions_intro">Stryg op i afspilleren på uret for at åbne denne menu.</string>
     <string name="actions_favorites_hint">Tilføj blokken Favoritter for at se disse handlinger i hurtigpanelet.</string>
     <string name="shortcut_already_saved">Allerede gemt som “%1$s”</string>
-    <string name="actions_quick_panel_section">Hurtigpanel</string>
     <string name="actions_watch_menu_section">Menu på uret</string>
     <plurals name="actions_list_summary">
         <item quantity="one">%1$d handling · Tryk for at redigere · Hold og træk for at omarrangere</item>
@@ -178,8 +176,6 @@
     <string name="actions_empty">Ingen handlinger endnu. Brug tilføj-knappen til at oprette den første.</string>
     <string name="actions_add">Tilføj handling</string>
     <string name="add_menu_title">Føj til urets menu</string>
-    <string name="add_menu_subtitle">Vælg en handling, eller indsæt et link til en playliste, et album eller et nummer.</string>
-    <string name="add_menu_link_hint">Link (Spotify, YouTube Music, Deezer…)</string>
     <string name="add_menu_paste">Indsæt</string>
     <string name="add_menu_get_name">Hent navn fra link</string>
     <string name="add_menu_looking_up">Søger efter navnet…</string>
@@ -188,9 +184,6 @@
     <string name="add_menu_add">Føj til menu</string>
     <string name="add_menu_already">“%1$s” er allerede i menuen</string>
     <string name="add_menu_saved_title">Gemte genveje</string>
-    <string name="add_menu_actions_title">Vælg en handling</string>
-    <string name="add_menu_actions_desc">Afspilning, lydstyrke, urskærme, apps, Tasker…</string>
-    <string name="add_menu_or_link">Eller tilføj et link</string>
     <string name="add_link_title">Tilføj et link</string>
     <string name="add_link_subtitle">Indsæt et link til en playliste, et album eller et nummer. Det gemmes blandt streaminggenvejene og bruges med det samme.</string>
     <string name="add_link_use">Brug dette link</string>
@@ -201,7 +194,6 @@
     <string name="physical_buttons_unavailable">Dette ur rapporterede ingen fysiske knapper, der kan konfigureres.</string>
     <string name="control_assignment_tap">Tryk: %1$s</string>
     <string name="control_assignment_hold">Hold: %1$s</string>
-    <string name="control_assignment_both">Tryk: %1$s · Hold: %2$s</string>
     <string name="tap_a_zone_to_configure">Tryk på en zone på uret for at tildele en handling</string>
     <string name="touch_zone_top">Øverste zone</string>
     <string name="touch_zone_bottom">Nederste zone</string>
@@ -209,7 +201,6 @@
     <string name="touch_zone_right">Højre zone</string>
     <string name="touch_zone_center">Tryk i midten</string>
     <string name="touch_zone_action">%1$s: %2$s. Tryk for at konfigurere.</string>
-    <string name="control_assignment_label">%1$s\n%2$s</string>
 
     <string name="swipe_gestures">STRYGEGESTUS</string>
     <string name="tap_a_swipe_to_configure">Tryk på en retning for at vælge, hvad den åbner</string>
@@ -2151,8 +2142,6 @@
 
     <string name="drawer_version_format">Version %1$s</string>
     <string name="drawer_tagline">Ledsagerapp til Wear OS</string>
-    <string name="drawer_about_heading">Om</string>
-    <string name="drawer_about_summary">Svartifoss lader dig styre musik på din telefon fra dit Wear OS-ur — med en fuldt tilpasselig fjernbetjening skræddersyet til din enhed.</string>
     <string name="drawer_name_heading">Navnet</string>
     <string name="drawer_name_meaning">Svartifoss betyder \"Sort vandfald\" på islandsk — opkaldt efter vandfaldet i Vatnajökull Nationalpark, hvor mørke basaltsøjler indrammer en smal kaskade. Som vand over sten flyder musikken gennem appen.</string>
     <string name="drawer_support_heading">Support</string>
@@ -2176,7 +2165,6 @@
     <string name="picker_play_with_app">Afspil med en app</string>
     <string name="picker_add_link">Tilføj et link</string>
     <string name="picker_add_link_desc">Indsæt en playliste, et album eller et nummer</string>
-    <string name="playlist_shortcuts_empty">Ingen streaminggenveje endnu — tilføj dem i telefonappens indstillinger</string>
     <string name="setting_playlist_shortcuts">Streaminggenveje</string>
     <string name="setting_playlist_shortcuts_description">Åbn delingslinks fra uret i YouTube Music, Spotify og andre streamingapps</string>
     <string name="setting_shortcut_artwork">Hent genvejsbilleder online</string>
@@ -2230,11 +2218,8 @@
     <string name="setting_announcements_description">Lejlighedsvise notifikationer fra udvikleren — nye udgivelser og vigtige meddelelser. Sendes via Firebase Cloud Messaging; der er ingen konto eller brugerliste involveret. Aktiveret som standard; kan slås fra når som helst.</string>
     <string name="announcement_notification_channel">Meddelelser</string>
     <string name="announcement_notification_fallback_title">Svartifoss</string>
-    <string name="playlist_shortcuts_help">Del en playliste, et album eller et nummer direkte til Svartifoss, indsæt et kopieret link eller tilføj et manuelt. Uret beder blot telefonen om at åbne det; der kræves ingen tjenestelogin.</string>
     <string name="back">Tilbage</string>
     <string name="playlist_shortcuts_beta_badge">BETA</string>
-    <string name="playlist_shortcuts_intro_title">Din musik, ét tryk væk</string>
-    <string name="playlist_shortcuts_yours">Dine genveje</string>
     <string name="playlist_shortcuts_empty_hint">Tilføj et delt link til et nummer, album eller en playliste for at gøre det tilgængeligt på dit ur.</string>
     <string name="playlist_shortcuts_add">Tilføj genvej</string>
     <string name="playlist_shortcuts_paste">Indsæt link</string>
@@ -2244,11 +2229,7 @@
     <string name="playlist_shortcuts_edit">Rediger genvej</string>
     <string name="playlist_shortcut_save">Gem genvej</string>
     <string name="playlist_shortcut_editor_hint">Indsæt ét link. Svartifoss identificerer automatisk appen og indholdstypen.</string>
-    <string name="playlist_shortcut_detection_waiting">Venter på streaminglink</string>
-    <string name="playlist_shortcut_detection_waiting_hint">Spotify, YouTube Music, Apple Music, TIDAL, Deezer og flere understøttes.</string>
-    <string name="playlist_shortcut_detected_format">Fundet: %1$s • %2$s</string>
     <string name="playlist_shortcut_name_hint">Navn</string>
-    <string name="playlist_shortcut_link_hint">Delingslink eller app-URI</string>
     <string name="playlist_shortcut_play_choice">Du vælger Afspil eller Bland på uret, hver gang du starter det.</string>
     <string name="playlist_source_yt_music">YouTube Music</string>
     <string name="playlist_source_spotify">Spotify</string>
@@ -2287,9 +2268,6 @@
     <string name="playlist_shortcut_clipboard_invalid">Udklipsholderen indeholder ikke et gyldigt streaminglink</string>
     <string name="playlist_shortcut_name_required">Indtast et genvejsnavn</string>
     <string name="playlist_shortcut_link_invalid">Indtast et gyldigt weblink eller app-URI</string>
-    <string name="playlist_shortcut_service_invalid">Indsæt et gyldigt link for at finde tjenesten</string>
-    <string name="playlist_shortcut_service_generic">Kompatibelt link · Android vælger en app</string>
-    <string name="playlist_shortcut_service_installed">%1$s installeret · Klar til at åbne i appen</string>
     <string name="playlist_shortcut_service_not_installed">%1$s ikke installeret · En browser eller kompatibel app kan bruges</string>
     <string name="playlist_shortcut_copy_name">%1$s-kopi</string>
     <string name="playlist_shortcut_copy_name_numbered">%1$s-kopi %2$d</string>
@@ -2316,14 +2294,8 @@
     <string name="update_available_title">Svartifoss %1$s er tilgængelig</string>
     <string name="update_notification_text">Tryk for at opdatere</string>
     <string name="update_available_action">Opdatering tilgængelig</string>
-    <string name="update_installed_phone">Telefon: %1$s</string>
-    <string name="update_installed_versions">Telefon: %1$s · Ur: %2$s</string>
     <string name="update_watch_version_unknown">ukendt</string>
-    <string name="update_checking">Søger efter opdateringer…</string>
-    <string name="update_check_failed">Kunne ikke søge efter opdateringer. Kontrollér forbindelsen, og prøv igen.</string>
-    <string name="update_available_line">Ny version: %1$s (%2$s)</string>
     <string name="update_prerelease_marker">(forhåndsudgivelse)</string>
-    <string name="update_up_to_date">Du bruger den nyeste version (%1$s)</string>
     <string name="update_downloading">Downloader… %1$d%%</string>
     <string name="update_connecting_watch">Opretter forbindelse til uret…</string>
     <string name="update_transferring">Sender til uret… %1$d%%</string>
@@ -2345,7 +2317,6 @@
     <string name="update_state_failed_sub">Kontrollér forbindelsen, og prøv igen</string>
     <string name="update_device_phone">Telefon</string>
     <string name="update_device_watch">Ur</string>
-    <string name="update_versions_header">Installeret</string>
     <string name="update_whats_new">Nyheder</string>
     <string name="update_phone_button">Opdater telefon</string>
     <string name="update_installing">Åbner installationsprogrammet…</string>

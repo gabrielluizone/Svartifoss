@@ -156,7 +156,6 @@ Svartifoss — Исландиядағы сарқыраманы
     <string name="action_search">Музыка іздеу</string>
     <string name="action_open_lyrics">Ән мәтіні</string>
     <string name="group_playback_controls">Ойнатуды басқару</string>
-    <string name="group_streaming_shortcuts">Тректер, альбомдар және ойнату тізімдері</string>
     <string name="pick_action">Әрекетті таңдау</string>
     <string name="action_search_hint">Осы тізімнен іздеу</string>
     <string name="action_search_empty">Бұл іздеуге сәйкес әрекет жоқ.</string>
@@ -172,7 +171,6 @@ Svartifoss — Исландиядағы сарқыраманы
     <string name="actions_intro">Осы мәзірді ашу үшін сағат ойнатқышында жоғары қарай сырғытыңыз.</string>
     <string name="actions_favorites_hint">Бұл әрекеттерді жылдам тақтада көру үшін Таңдаулылар блогын қосыңыз.</string>
     <string name="shortcut_already_saved">«%1$s» деп сақталған</string>
-    <string name="actions_quick_panel_section">Жылдам панель</string>
     <string name="actions_watch_menu_section">Сағаттағы мәзір</string>
     <plurals name="actions_list_summary">
         <item quantity="other">%1$d әрекет · Өңдеу үшін түртіңіз · Ретін өзгерту үшін басып тұрып сүйреңіз</item>
@@ -184,8 +182,6 @@ Svartifoss — Исландиядағы сарқыраманы
     <string name="actions_empty">Әзірге әрекет жоқ. Біріншісін жасау үшін қосу түймесін пайдаланыңыз.</string>
     <string name="actions_add">Әрекет қосу</string>
     <string name="add_menu_title">Сағат мәзіріне қосу</string>
-    <string name="add_menu_subtitle">Әрекетті таңдаңыз немесе ойнату тізімі, альбом не трек сілтемесін қойыңыз.</string>
-    <string name="add_menu_link_hint">Сілтеме (Spotify, YouTube Music, Deezer…)</string>
     <string name="add_menu_paste">Қою</string>
     <string name="add_menu_get_name">Атауды сілтемеден алу</string>
     <string name="add_menu_looking_up">Атау ізделуде…</string>
@@ -194,9 +190,6 @@ Svartifoss — Исландиядағы сарқыраманы
     <string name="add_menu_add">Мәзірге қосу</string>
     <string name="add_menu_already">«%1$s» мәзірде бұрыннан бар</string>
     <string name="add_menu_saved_title">Сақталған жарлықтар</string>
-    <string name="add_menu_actions_title">Әрекетті таңдаңыз</string>
-    <string name="add_menu_actions_desc">Ойнату, дыбыс деңгейі, сағат экрандары, қолданбалар, Tasker…</string>
-    <string name="add_menu_or_link">Немесе сілтеме қосыңыз</string>
     <string name="add_link_title">Сілтеме қосу</string>
     <string name="add_link_subtitle">Ойнату тізімі, альбом не трек сілтемесін қойыңыз. Ол стриминг жарлықтарында сақталып, бірден қолданылады.</string>
     <string name="add_link_use">Осы сілтемені пайдалану</string>
@@ -207,7 +200,6 @@ Svartifoss — Исландиядағы сарқыраманы
     <string name="physical_buttons_unavailable">Бұл сағат баптауға болатын физикалық түймелер туралы хабарламады.</string>
     <string name="control_assignment_tap">Түрту: %1$s</string>
     <string name="control_assignment_hold">Ұстап тұру: %1$s</string>
-    <string name="control_assignment_both">Түрту: %1$s · Ұстап тұру: %2$s</string>
     <string name="tap_a_zone_to_configure">Әрекет тағайындау үшін сағаттағы аймақты түртіңіз</string>
     <string name="touch_zone_top">Жоғарғы аймақ</string>
     <string name="touch_zone_bottom">Төменгі аймақ</string>
@@ -215,7 +207,6 @@ Svartifoss — Исландиядағы сарқыраманы
     <string name="touch_zone_right">Оң жақ аймақ</string>
     <string name="touch_zone_center">Ортаны түрту</string>
     <string name="touch_zone_action">%1$s: %2$s. Баптау үшін түртіңіз.</string>
-    <string name="control_assignment_label">%1$s\n%2$s</string>
 
     <string name="swipe_gestures">СЫРҒЫТУ ҚИМЫЛДАРЫ</string>
     <string name="tap_a_swipe_to_configure">Нені ашатынын таңдау үшін бағытты түртіңіз</string>
@@ -2173,8 +2164,6 @@ Vibration Center сағатты дірілдеткен сайын, Svartifoss х
 
     <string name="drawer_version_format">Нұсқа %1$s</string>
     <string name="drawer_tagline">Wear OS үшін серіктес қолданба</string>
-    <string name="drawer_about_heading">Ақпарат</string>
-    <string name="drawer_about_summary">Svartifoss Wear OS сағатыңыздан телефоныңыздағы музыканы басқаруға мүмкіндік береді — құрылғыңызға бейімделген толық бапталатын қашықтан басқару арқылы.</string>
     <string name="drawer_name_heading">Атауы</string>
     <string name="drawer_name_meaning">Svartifoss исланд тілінде “Black Falls” дегенді білдіреді — атауы Vatnajökull ұлттық паркіндегі қара базальт бағандары тар сарқыраманы қоршаған жерден алынған. Тас үстімен аққан судай, музыка қолданба арқылы ағады.</string>
     <string name="drawer_support_heading">Қолдау</string>
@@ -2198,7 +2187,6 @@ Vibration Center сағатты дірілдеткен сайын, Svartifoss х
     <string name="picker_play_with_app">Қолданбамен ойнату</string>
     <string name="picker_add_link">Сілтеме қосу</string>
     <string name="picker_add_link_desc">Ойнату тізімін, альбомды не текті қойыңыз</string>
-    <string name="playlist_shortcuts_empty">Әзірге стриминг жарлығы жоқ — оларды телефон қолданбасының баптауларында қосыңыз</string>
     <string name="setting_playlist_shortcuts">Стриминг жарлықтары</string>
     <string name="setting_playlist_shortcuts_description">Сағаттан YouTube Music, Spotify және басқа стриминг қолданбаларындағы бөлісу сілтемелерін ашу</string>
     <string name="setting_shortcut_artwork">Жарлық суретін интернеттен алу</string>
@@ -2250,11 +2238,8 @@ Vibration Center сағатты дірілдеткен сайын, Svartifoss х
     <string name="setting_announcements_description">Әзірлеушіден анда-санда келетін хабарландырулар — жаңа релиздер, маңызды ескертулер. Firebase Cloud Messaging арқылы жіберіледі; тіркелгі не пайдаланушылар тізімі жоқ. Әдепкіде қосулы; кез келген уақытта өшіруге болады.</string>
     <string name="announcement_notification_channel">Хабарлар</string>
     <string name="announcement_notification_fallback_title">Svartifoss</string>
-    <string name="playlist_shortcuts_help">Ойнату тізімін, альбомды немесе тректі тікелей Svartifoss-қа бөлісіңіз, көшірілген сілтемені қойыңыз не қолмен қосыңыз. Сағат телефоннан оны ашуды сұрайды; қызметке кіру қажет емес.</string>
     <string name="back">Артқа</string>
     <string name="playlist_shortcuts_beta_badge">БЕТА</string>
-    <string name="playlist_shortcuts_intro_title">Музыкаңыз — бір түртім жерде</string>
-    <string name="playlist_shortcuts_yours">Жарлықтарыңыз</string>
     <string name="playlist_shortcuts_empty_hint">Сағатыңызда қолжетімді ету үшін бөлісілген трек, альбом немесе ойнату тізімі сілтемесін қосыңыз.</string>
     <string name="playlist_shortcuts_add">Жарлық қосу</string>
     <string name="playlist_shortcuts_paste">Сілтемені қою</string>
@@ -2264,11 +2249,7 @@ Vibration Center сағатты дірілдеткен сайын, Svartifoss х
     <string name="playlist_shortcuts_edit">Жарлықты өңдеу</string>
     <string name="playlist_shortcut_save">Жарлықты сақтау</string>
     <string name="playlist_shortcut_editor_hint">Бір сілтемені қойыңыз. Svartifoss оның қолданбасы мен мазмұн түрін автоматты анықтайды.</string>
-    <string name="playlist_shortcut_detection_waiting">Стриминг сілтемесі күтілуде</string>
-    <string name="playlist_shortcut_detection_waiting_hint">Spotify, YouTube Music, Apple Music, TIDAL, Deezer және басқалары қолдау көрсетіледі.</string>
-    <string name="playlist_shortcut_detected_format">Анықталды: %1$s • %2$s</string>
     <string name="playlist_shortcut_name_hint">Атауы</string>
-    <string name="playlist_shortcut_link_hint">Бөлісу сілтемесі немесе қолданба URI</string>
     <string name="playlist_shortcut_play_choice">Әр бастаған сайын сағатта «Ойнату» не «Араластырып ойнату» таңдайсыз.</string>
     <string name="playlist_source_yt_music">YouTube Music</string>
     <string name="playlist_source_spotify">Spotify</string>
@@ -2306,9 +2287,6 @@ Vibration Center сағатты дірілдеткен сайын, Svartifoss х
     <string name="playlist_shortcut_clipboard_invalid">Алмасу буферінде жарамды стриминг сілтемесі жоқ</string>
     <string name="playlist_shortcut_name_required">Жарлық атауын енгізіңіз</string>
     <string name="playlist_shortcut_link_invalid">Жарамды веб-сілтеме немесе қолданба URI енгізіңіз</string>
-    <string name="playlist_shortcut_service_invalid">Қызметін анықтау үшін жарамды сілтемені қойыңыз</string>
-    <string name="playlist_shortcut_service_generic">Үйлесімді сілтеме · Android қолданбаны таңдайды</string>
-    <string name="playlist_shortcut_service_installed">%1$s орнатылған · Өз қолданбасында ашуға дайын</string>
     <string name="playlist_shortcut_service_not_installed">%1$s орнатылмаған · Браузер немесе үйлесімді қолданба пайдалануға болады</string>
     <string name="playlist_shortcut_copy_name">%1$s көшірмесі</string>
     <string name="playlist_shortcut_copy_name_numbered">%1$s көшірмесі %2$d</string>
@@ -2335,14 +2313,8 @@ Vibration Center сағатты дірілдеткен сайын, Svartifoss х
     <string name="update_available_title">Svartifoss %1$s қолжетімді</string>
     <string name="update_notification_text">Жаңарту үшін түртіңіз</string>
     <string name="update_available_action">Жаңарту қолжетімді</string>
-    <string name="update_installed_phone">Телефон: %1$s</string>
-    <string name="update_installed_versions">Телефон: %1$s · Сағат: %2$s</string>
     <string name="update_watch_version_unknown">белгісіз</string>
-    <string name="update_checking">Жаңартулар тексерілуде…</string>
-    <string name="update_check_failed">Жаңартуларды тексеру мүмкін болмады. Байланысты тексеріп, қайталап көріңіз.</string>
-    <string name="update_available_line">Жаңа нұсқа: %1$s (%2$s)</string>
     <string name="update_prerelease_marker">(алдын ала релиз)</string>
-    <string name="update_up_to_date">Сізде соңғы нұсқа орнатылған (%1$s)</string>
     <string name="update_downloading">Жүктелуде… %1$d%%</string>
     <string name="update_connecting_watch">Сағатқа қосылуда…</string>
     <string name="update_transferring">Сағатқа жіберілуде… %1$d%%</string>
@@ -2364,7 +2336,6 @@ Vibration Center сағатты дірілдеткен сайын, Svartifoss х
     <string name="update_state_failed_sub">Байланысты тексеріп, қайталап көріңіз</string>
     <string name="update_device_phone">Телефон</string>
     <string name="update_device_watch">Сағат</string>
-    <string name="update_versions_header">Орнатылған</string>
     <string name="update_whats_new">Жаңалықтар</string>
     <string name="update_phone_button">Телефонды жаңарту</string>
     <string name="update_installing">Орнатушы ашылуда…</string>

@@ -3682,7 +3682,7 @@ class MainActivity : WearCompanionWatchActivity(),
                     style, action.key, next = zone == ScreenQuadrant.RIGHT) ?: return action.icon
             return AppCompatResources.getDrawable(this, glyph)
         }
-        val icons = ScreenQuadrant.QUADRANT_NAMES.indices.map(::icon)
+        val icons = (0 until ScreenQuadrant.COUNT).map(::icon)
         binding.iconTop.setImageDrawable(icons[ScreenQuadrant.TOP])
         binding.iconBottom.setImageDrawable(icons[ScreenQuadrant.BOTTOM])
         binding.iconLeft.setImageDrawable(icons[ScreenQuadrant.LEFT])

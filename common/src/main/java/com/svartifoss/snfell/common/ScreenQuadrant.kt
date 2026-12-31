@@ -4,7 +4,8 @@ class ScreenQuadrant {
 
     companion object {
 
-        val QUADRANT_NAMES = arrayOf("Left", "Top", "Right", "Bottom")
+        /** How many touch zones there are. Their names are string resources, never these keys. */
+        const val COUNT = 4
 
         const val LEFT = 0
         const val TOP = 1

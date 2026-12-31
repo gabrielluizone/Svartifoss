@@ -138,7 +138,6 @@
     <string name="action_search">جست‌وجوی موسیقی</string>
     <string name="action_open_lyrics">متن ترانه</string>
     <string name="group_playback_controls">کنترل‌های پخش</string>
-    <string name="group_streaming_shortcuts">آهنگ‌ها، آلبوم‌ها و لیست‌های پخش</string>
     <string name="pick_action">انتخاب اقدام</string>
     <string name="action_opens_more">چند گزینه</string>
     <string name="action_volume_up">افزایش صدا</string>
@@ -152,7 +151,6 @@
     <string name="actions_intro">برای باز کردن این منو، در پخش‌کنندهٔ ساعت به بالا بکشید.</string>
     <string name="actions_favorites_hint">برای دیدن این کنش‌ها در پنل سریع، بخش علاقه‌مندی‌ها را اضافه کنید.</string>
     <string name="shortcut_already_saved">قبلاً با نام «%1$s» ذخیره شده است</string>
-    <string name="actions_quick_panel_section">پنل سریع</string>
     <string name="actions_watch_menu_section">منو روی ساعت</string>
     <plurals name="actions_list_summary">
         <item quantity="one">%1$d اقدام · برای ویرایش ضربه بزنید · برای مرتب‌سازی مجدد نگه دارید و بکشید</item>
@@ -165,8 +163,6 @@
     <string name="actions_empty">هنوز هیچ اقدامی وجود ندارد. برای ایجاد اولین مورد از دکمه افزودن استفاده کنید.</string>
     <string name="actions_add">افزودن اقدام</string>
     <string name="add_menu_title">افزودن به منوی ساعت</string>
-    <string name="add_menu_subtitle">یک اقدام انتخاب کنید یا پیوند یک لیست پخش، آلبوم یا آهنگ را جای‌گذاری کنید.</string>
-    <string name="add_menu_link_hint">پیوند (Spotify، YouTube Music، Deezer…)</string>
     <string name="add_menu_paste">جای‌گذاری</string>
     <string name="add_menu_get_name">دریافت نام از پیوند</string>
     <string name="add_menu_looking_up">در حال جستجوی نام…</string>
@@ -175,9 +171,6 @@
     <string name="add_menu_add">افزودن به منو</string>
     <string name="add_menu_already">«%1$s» از قبل در منو موجود است</string>
     <string name="add_menu_saved_title">میان‌برهای ذخیره‌شده</string>
-    <string name="add_menu_actions_title">یک اقدام انتخاب کنید</string>
-    <string name="add_menu_actions_desc">پخش، صدا، صفحه‌های ساعت، برنامه‌ها، Tasker…</string>
-    <string name="add_menu_or_link">یا یک پیوند اضافه کنید</string>
     <string name="add_link_title">افزودن پیوند</string>
     <string name="add_link_subtitle">پیوند یک لیست پخش، آلبوم یا آهنگ را جای‌گذاری کنید. این در میان‌برهای ذخیره‌شده ذخیره شده و بی‌درنگ استفاده می‌شود.</string>
     <string name="add_link_use">استفاده از این پیوند</string>
@@ -193,7 +186,6 @@
     <string name="touch_zone_right">ناحیه راست</string>
     <string name="touch_zone_center">ضربه مرکزی</string>
     <string name="touch_zone_action">%1$s: %2$s. برای پیکربندی ضربه بزنید.</string>
-    <string name="control_assignment_label">%1$s\n%2$s</string>
 
     <string name="swipe_gestures">حرکات کشیدن</string>
     <string name="tap_a_swipe_to_configure">برای انتخاب اینکه چه چیزی باز شود، روی یک جهت ضربه بزنید</string>
@@ -1396,8 +1388,6 @@
 
     <string name="drawer_version_format">نسخه %1$s</string>
     <string name="drawer_tagline">برنامه همراه برای Wear OS</string>
-    <string name="drawer_about_heading">درباره</string>
-    <string name="drawer_about_summary">Svartifoss به شما امکان می‌دهد موسیقی روی گوشی خود را از ساعت Wear OS خود کنترل کنید — با یک ریموت کاملاً قابل‌شخصی‌سازی متناسب با دستگاه شما.</string>
     <string name="drawer_name_heading">نام</string>
     <string name="drawer_name_meaning">Svartifoss در ایسلندی به معنای «آبشار سیاه» است — نام‌گذاری‌شده به افتخار آبشاری در پارک ملی واتنایوکول، جایی که ستون‌های بازالت تیره یک آبشار باریک را قاب می‌گیرند. مانند آب روی سنگ، موسیقی از میان برنامه جاری می‌شود.</string>
     <string name="drawer_support_heading">پشتیبانی</string>
@@ -1421,7 +1411,6 @@
     <string name="picker_play_with_app">پخش با یک برنامه</string>
     <string name="picker_add_link">افزودن پیوند</string>
     <string name="picker_add_link_desc">لیست پخش، آلبوم یا آهنگ را جای‌گذاری کنید</string>
-    <string name="playlist_shortcuts_empty">هنوز هیچ میان‌بر پخشی نیست — آن‌ها را در تنظیمات برنامه گوشی اضافه کنید</string>
     <string name="setting_playlist_shortcuts">میان‌برهای پخش</string>
     <string name="setting_playlist_shortcuts_description">پیوندهای اشتراک‌گذاری‌شده از ساعت را در YouTube Music، Spotify و سایر برنامه‌های پخش باز کنید</string>
     <string name="setting_shortcut_artwork">دریافت جلد میان‌برها به‌صورت آنلاین</string>
@@ -1457,11 +1446,8 @@
     <string name="setting_announcements_description">اعلان‌های گاه‌به‌گاه از توسعه‌دهنده — انتشارات جدید، اطلاعیه‌های مهم. از طریق Firebase Cloud Messaging ارسال می‌شود؛ هیچ حساب یا فهرست کاربری در آن دخیل نیست. به‌طور پیش‌فرض فعال است؛ هر زمان خواستید آن را خاموش کنید.</string>
     <string name="announcement_notification_channel">اطلاعیه‌ها</string>
     <string name="announcement_notification_fallback_title">Svartifoss</string>
-    <string name="playlist_shortcuts_help">یک لیست پخش، آلبوم یا آهنگ را مستقیماً با Svartifoss به اشتراک بگذارید، یک پیوند کپی‌شده را جای‌گذاری کنید، یا یکی را به‌صورت دستی اضافه کنید. ساعت از گوشی می‌خواهد آن را باز کند؛ نیازی به ورود به سرویس نیست.</string>
     <string name="back">بازگشت</string>
     <string name="playlist_shortcuts_beta_badge">بتا</string>
-    <string name="playlist_shortcuts_intro_title">موسیقی شما، یک ضربه دورتر</string>
-    <string name="playlist_shortcuts_yours">میان‌برهای شما</string>
     <string name="playlist_shortcuts_empty_hint">یک پیوند اشتراک‌گذاری‌شده آهنگ، آلبوم یا لیست پخش اضافه کنید تا روی ساعت شما در دسترس باشد.</string>
     <string name="playlist_shortcuts_add">افزودن میان‌بر</string>
     <string name="playlist_shortcuts_paste">جای‌گذاری پیوند</string>
@@ -1471,11 +1457,7 @@
     <string name="playlist_shortcuts_edit">ویرایش میان‌بر</string>
     <string name="playlist_shortcut_save">ذخیره میان‌بر</string>
     <string name="playlist_shortcut_editor_hint">یک پیوند جای‌گذاری کنید. Svartifoss برنامه و نوع محتوای آن را به‌طور خودکار شناسایی می‌کند.</string>
-    <string name="playlist_shortcut_detection_waiting">در انتظار یک پیوند پخش</string>
-    <string name="playlist_shortcut_detection_waiting_hint">Spotify، YouTube Music، Apple Music، TIDAL، Deezer و موارد دیگر پشتیبانی می‌شوند.</string>
-    <string name="playlist_shortcut_detected_format">شناسایی شد: %1$s • %2$s</string>
     <string name="playlist_shortcut_name_hint">نام</string>
-    <string name="playlist_shortcut_link_hint">پیوند اشتراک‌گذاری یا URI برنامه</string>
     <string name="playlist_shortcut_play_choice">هر بار که آن را شروع می‌کنید، روی ساعت «پخش» یا «پخش تصادفی» را انتخاب می‌کنید.</string>
     <string name="playlist_source_yt_music">YouTube Music</string>
     <string name="playlist_source_spotify">Spotify</string>
@@ -1514,9 +1496,6 @@
     <string name="playlist_shortcut_clipboard_invalid">کلیپ‌بورد حاوی یک پیوند پخش معتبر نیست</string>
     <string name="playlist_shortcut_name_required">یک نام میان‌بر وارد کنید</string>
     <string name="playlist_shortcut_link_invalid">یک پیوند وب یا URI برنامه معتبر وارد کنید</string>
-    <string name="playlist_shortcut_service_invalid">یک پیوند معتبر جای‌گذاری کنید تا سرویس آن شناسایی شود</string>
-    <string name="playlist_shortcut_service_generic">پیوند سازگار · اندروید یک برنامه انتخاب خواهد کرد</string>
-    <string name="playlist_shortcut_service_installed">%1$s نصب شده · آماده باز شدن در برنامه خودش</string>
     <string name="playlist_shortcut_service_not_installed">%1$s نصب نشده · می‌توان از مرورگر یا برنامه سازگاری استفاده کرد</string>
     <string name="playlist_shortcut_copy_name">کپی %1$s</string>
     <string name="playlist_shortcut_copy_name_numbered">کپی %1$s %2$d</string>
@@ -1543,14 +1522,8 @@
     <string name="update_available_title">Svartifoss %1$s در دسترس است</string>
     <string name="update_notification_text">برای به‌روزرسانی ضربه بزنید</string>
     <string name="update_available_action">به‌روزرسانی در دسترس است</string>
-    <string name="update_installed_phone">گوشی: %1$s</string>
-    <string name="update_installed_versions">گوشی: %1$s · ساعت: %2$s</string>
     <string name="update_watch_version_unknown">نامشخص</string>
-    <string name="update_checking">در حال بررسی به‌روزرسانی‌ها…</string>
-    <string name="update_check_failed">بررسی به‌روزرسانی‌ها ممکن نشد. اتصال خود را بررسی کنید و دوباره امتحان کنید.</string>
-    <string name="update_available_line">نسخه جدید: %1$s (%2$s)</string>
     <string name="update_prerelease_marker">(پیش‌انتشار)</string>
-    <string name="update_up_to_date">شما در جدیدترین نسخه هستید (%1$s)</string>
     <string name="update_downloading">در حال دانلود… %1$d٪</string>
     <string name="update_connecting_watch">در حال اتصال به ساعت…</string>
     <string name="update_transferring">در حال ارسال به ساعت… %1$d٪</string>
@@ -1572,7 +1545,6 @@
     <string name="update_state_failed_sub">اتصال خود را بررسی کنید و دوباره امتحان کنید</string>
     <string name="update_device_phone">گوشی</string>
     <string name="update_device_watch">ساعت</string>
-    <string name="update_versions_header">نصب‌شده</string>
     <string name="update_whats_new">تازه‌ها</string>
     <string name="update_phone_button">به‌روزرسانی گوشی</string>
     <string name="update_installing">در حال باز کردن نصب‌کننده…</string>
@@ -2367,7 +2339,6 @@
     <string name="action_search_empty">هیچ کنشی با این جست‌وجو مطابقت ندارد.</string>
     <string name="control_assignment_tap">ضربه: %1$s</string>
     <string name="control_assignment_hold">نگه‌داشتن: %1$s</string>
-    <string name="control_assignment_both">ضربه: %1$s · نگه‌داشتن: %2$s</string>
     <string name="category_wf_screen_behavior">رفتار صفحه</string>
     <string name="category_wf_player_progress">پیشرفت، جابه‌جایی و زمان</string>
     <string name="category_wf_metadata">محتوای واچ‌فیس فراداده</string>

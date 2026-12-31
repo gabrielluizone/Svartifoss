@@ -156,7 +156,6 @@ na parang tubig sa pagitan ng bato.
     <string name="action_search">Maghanap ng musika</string>
     <string name="action_open_lyrics">Lyrics</string>
     <string name="group_playback_controls">Mga playback control</string>
-    <string name="group_streaming_shortcuts">Mga track, album at playlist</string>
     <string name="pick_action">Pumili ng action</string>
     <string name="action_search_hint">Hanapin sa listahang ito</string>
     <string name="action_search_empty">Walang action na tumutugma sa search na ito.</string>
@@ -172,7 +171,6 @@ na parang tubig sa pagitan ng bato.
     <string name="actions_intro">Mag-swipe pataas sa player ng relo para buksan ang menu na ito.</string>
     <string name="actions_favorites_hint">Idagdag ang Mga Paborito para makita ang mga pagkilos na ito sa mabilisang panel.</string>
     <string name="shortcut_already_saved">Naka-save na bilang “%1$s”</string>
-    <string name="actions_quick_panel_section">Mabilisang panel</string>
     <string name="actions_watch_menu_section">Menu sa relo</string>
     <plurals name="actions_list_summary">
         <item quantity="one">%1$d action · I-tap para i-edit · Pindutin at i-drag para baguhin ang ayos</item>
@@ -185,8 +183,6 @@ na parang tubig sa pagitan ng bato.
     <string name="actions_empty">Wala pang action. Gamitin ang add button para gawin ang una.</string>
     <string name="actions_add">Magdagdag ng action</string>
     <string name="add_menu_title">Idagdag sa menu ng relo</string>
-    <string name="add_menu_subtitle">Pumili ng action, o i-paste ang link ng playlist, album, o track.</string>
-    <string name="add_menu_link_hint">Link (Spotify, YouTube Music, Deezer…)</string>
     <string name="add_menu_paste">I-paste</string>
     <string name="add_menu_get_name">Kunin ang pangalan mula sa link</string>
     <string name="add_menu_looking_up">Hinahanap ang pangalan…</string>
@@ -195,9 +191,6 @@ na parang tubig sa pagitan ng bato.
     <string name="add_menu_add">Idagdag sa menu</string>
     <string name="add_menu_already">Nasa menu na ang “%1$s”</string>
     <string name="add_menu_saved_title">Mga naka-save na shortcut</string>
-    <string name="add_menu_actions_title">Pumili ng action</string>
-    <string name="add_menu_actions_desc">Playback, volume, mga screen ng relo, apps, Tasker…</string>
-    <string name="add_menu_or_link">O magdagdag ng link</string>
     <string name="add_link_title">Magdagdag ng link</string>
     <string name="add_link_subtitle">I-paste ang link ng playlist, album, o track. Ise-save ito sa streaming shortcuts at gagamitin agad.</string>
     <string name="add_link_use">Gamitin ang link na ito</string>
@@ -208,7 +201,6 @@ na parang tubig sa pagitan ng bato.
     <string name="physical_buttons_unavailable">Walang naiulat na nako-configure na pisikal na button ang relong ito.</string>
     <string name="control_assignment_tap">I-tap: %1$s</string>
     <string name="control_assignment_hold">Pindutin nang matagal: %1$s</string>
-    <string name="control_assignment_both">I-tap: %1$s · Pindutin nang matagal: %2$s</string>
     <string name="tap_a_zone_to_configure">I-tap ang zone sa relo para magtalaga ng action</string>
     <string name="touch_zone_top">Itaas na zone</string>
     <string name="touch_zone_bottom">Ibabang zone</string>
@@ -216,7 +208,6 @@ na parang tubig sa pagitan ng bato.
     <string name="touch_zone_right">Kanang zone</string>
     <string name="touch_zone_center">Tap sa gitna</string>
     <string name="touch_zone_action">%1$s: %2$s. I-tap para i-configure.</string>
-    <string name="control_assignment_label">%1$s\n%2$s</string>
 
     <string name="swipe_gestures">MGA SWIPE GESTURE</string>
     <string name="tap_a_swipe_to_configure">I-tap ang direksyon para piliin kung ano ang bubuksan nito</string>
@@ -2174,8 +2165,6 @@ Tuwing pina-vibrate ng Vibration Center ang relo, magpapakita ang Svartifoss ng 
 
     <string name="drawer_version_format">Bersyon %1$s</string>
     <string name="drawer_tagline">Companion App para sa Wear OS</string>
-    <string name="drawer_about_heading">Tungkol dito</string>
-    <string name="drawer_about_summary">Hinahayaan ka ng Svartifoss na kontrolin ang musika sa phone mula sa Wear OS watch mo — gamit ang ganap na nako-customize na remote na iniangkop sa device mo.</string>
     <string name="drawer_name_heading">Ang pangalan</string>
     <string name="drawer_name_meaning">Ang Svartifoss ay nangangahulugang “Black Falls” sa Icelandic — ipinangalan ito sa talon sa Vatnajökull National Park, kung saan ang madidilim na basalt column ay pumapalibot sa makitid na bagsak ng tubig. Tulad ng tubig sa bato, dumadaloy ang musika sa app.</string>
     <string name="drawer_support_heading">Suporta</string>
@@ -2199,7 +2188,6 @@ Tuwing pina-vibrate ng Vibration Center ang relo, magpapakita ang Svartifoss ng 
     <string name="picker_play_with_app">I-play gamit ang isang app</string>
     <string name="picker_add_link">Magdagdag ng link</string>
     <string name="picker_add_link_desc">I-paste ang playlist, album, o track</string>
-    <string name="playlist_shortcuts_empty">Wala pang streaming shortcut — idagdag ang mga ito sa settings ng phone app</string>
     <string name="setting_playlist_shortcuts">Mga streaming shortcut</string>
     <string name="setting_playlist_shortcuts_description">Buksan mula sa relo ang share links sa YouTube Music, Spotify at iba pang streaming apps</string>
     <string name="setting_shortcut_artwork">Kunin online ang artwork ng shortcut</string>
@@ -2253,11 +2241,8 @@ Tuwing pina-vibrate ng Vibration Center ang relo, magpapakita ang Svartifoss ng 
     <string name="setting_announcements_description">Paminsan-minsang notifications mula sa developer — bagong releases, mahahalagang abiso. Ipinapadala sa Firebase Cloud Messaging; walang account o user list na kasama. Enabled bilang default; i-off anumang oras.</string>
     <string name="announcement_notification_channel">Mga anunsyo</string>
     <string name="announcement_notification_fallback_title">Svartifoss</string>
-    <string name="playlist_shortcuts_help">I-share ang playlist, album o track direkta sa Svartifoss, mag-paste ng kinopyang link, o magdagdag nang manu-mano. Inuutusan ng relo ang phone na buksan ito; walang kailangang service login.</string>
     <string name="back">Bumalik</string>
     <string name="playlist_shortcuts_beta_badge">BETA</string>
-    <string name="playlist_shortcuts_intro_title">Musika mo, isang tap lang</string>
-    <string name="playlist_shortcuts_yours">Mga shortcut mo</string>
     <string name="playlist_shortcuts_empty_hint">Magdagdag ng shared track, album o playlist link para maging available ito sa relo mo.</string>
     <string name="playlist_shortcuts_add">Magdagdag ng shortcut</string>
     <string name="playlist_shortcuts_paste">I-paste ang link</string>
@@ -2267,11 +2252,7 @@ Tuwing pina-vibrate ng Vibration Center ang relo, magpapakita ang Svartifoss ng 
     <string name="playlist_shortcuts_edit">I-edit ang shortcut</string>
     <string name="playlist_shortcut_save">I-save ang shortcut</string>
     <string name="playlist_shortcut_editor_hint">Mag-paste ng isang link. Awtomatikong tinutukoy ng Svartifoss ang app at content type nito.</string>
-    <string name="playlist_shortcut_detection_waiting">Naghihintay ng streaming link</string>
-    <string name="playlist_shortcut_detection_waiting_hint">Suportado ang Spotify, YouTube Music, Apple Music, TIDAL, Deezer at iba pa.</string>
-    <string name="playlist_shortcut_detected_format">Natukoy: %1$s • %2$s</string>
     <string name="playlist_shortcut_name_hint">Pangalan</string>
-    <string name="playlist_shortcut_link_hint">Share link o app URI</string>
     <string name="playlist_shortcut_play_choice">Pipili ka ng I-play o Shuffle sa relo tuwing sisimulan mo ito.</string>
     <string name="playlist_source_yt_music">YouTube Music</string>
     <string name="playlist_source_spotify">Spotify</string>
@@ -2310,9 +2291,6 @@ Tuwing pina-vibrate ng Vibration Center ang relo, magpapakita ang Svartifoss ng 
     <string name="playlist_shortcut_clipboard_invalid">Walang valid na streaming link ang clipboard</string>
     <string name="playlist_shortcut_name_required">Maglagay ng pangalan ng shortcut</string>
     <string name="playlist_shortcut_link_invalid">Maglagay ng valid na web link o app URI</string>
-    <string name="playlist_shortcut_service_invalid">Mag-paste ng valid na link para matukoy ang service nito</string>
-    <string name="playlist_shortcut_service_generic">Compatible link · Android ang pipili ng app</string>
-    <string name="playlist_shortcut_service_installed">Naka-install ang %1$s · Handa nang buksan sa app nito</string>
     <string name="playlist_shortcut_service_not_installed">Hindi naka-install ang %1$s · Maaaring gumamit ng browser o compatible na app</string>
     <string name="playlist_shortcut_copy_name">Kopya ng %1$s</string>
     <string name="playlist_shortcut_copy_name_numbered">Kopya %2$d ng %1$s</string>
@@ -2339,14 +2317,8 @@ Tuwing pina-vibrate ng Vibration Center ang relo, magpapakita ang Svartifoss ng 
     <string name="update_available_title">Available ang Svartifoss %1$s</string>
     <string name="update_notification_text">I-tap para mag-update</string>
     <string name="update_available_action">Available ang update</string>
-    <string name="update_installed_phone">Phone: %1$s</string>
-    <string name="update_installed_versions">Phone: %1$s · Watch: %2$s</string>
     <string name="update_watch_version_unknown">hindi alam</string>
-    <string name="update_checking">Tinitingnan ang updates…</string>
-    <string name="update_check_failed">Hindi matingnan ang updates. Tingnan ang koneksyon at subukan ulit.</string>
-    <string name="update_available_line">Bagong bersyon: %1$s (%2$s)</string>
     <string name="update_prerelease_marker">(paunang bersyon)</string>
-    <string name="update_up_to_date">Nasa pinakabagong bersyon ka (%1$s)</string>
     <string name="update_downloading">Nagda-download… %1$d%%</string>
     <string name="update_connecting_watch">Kumokonekta sa relo…</string>
     <string name="update_transferring">Ipinapadala sa relo… %1$d%%</string>
@@ -2368,7 +2340,6 @@ Tuwing pina-vibrate ng Vibration Center ang relo, magpapakita ang Svartifoss ng 
     <string name="update_state_failed_sub">Tingnan ang koneksyon at subukan ulit</string>
     <string name="update_device_phone">Phone</string>
     <string name="update_device_watch">Relo</string>
-    <string name="update_versions_header">Naka-install</string>
     <string name="update_whats_new">Ano ang bago</string>
     <string name="update_phone_button">I-update ang phone</string>
     <string name="update_installing">Binubuksan ang installer…</string>

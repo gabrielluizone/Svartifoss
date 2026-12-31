@@ -149,7 +149,6 @@
     <string name="action_search">음악 검색</string>
     <string name="action_open_lyrics">가사</string>
     <string name="group_playback_controls">재생 컨트롤</string>
-    <string name="group_streaming_shortcuts">트랙, 앨범 &amp; 재생목록</string>
     <string name="pick_action">동작 선택</string>
     <string name="action_search_hint">이 목록 검색</string>
     <string name="action_search_empty">검색과 일치하는 동작이 없습니다.</string>
@@ -165,7 +164,6 @@
     <string name="actions_intro">시계 플레이어에서 위로 스와이프하면 이 메뉴가 열립니다.</string>
     <string name="actions_favorites_hint">빠른 패널에 이 동작을 표시하려면 즐겨찾기 블록을 추가하세요.</string>
     <string name="shortcut_already_saved">이미 ‘%1$s’ 이름으로 저장되어 있습니다</string>
-    <string name="actions_quick_panel_section">빠른 패널</string>
     <string name="actions_watch_menu_section">시계 메뉴</string>
     <plurals name="actions_list_summary">
         <item quantity="other">%1$d개 작업 · 탭하여 편집 · 길게 눌러 드래그해 순서 변경</item>
@@ -177,8 +175,6 @@
     <string name="actions_empty">아직 동작이 없습니다. 추가 버튼을 사용하여 첫 동작을 만드세요.</string>
     <string name="actions_add">동작 추가</string>
     <string name="add_menu_title">시계 메뉴에 추가</string>
-    <string name="add_menu_subtitle">동작을 선택하거나 재생목록, 앨범 또는 트랙 링크를 붙여넣으세요.</string>
-    <string name="add_menu_link_hint">링크(Spotify, YouTube Music, Deezer 등…)</string>
     <string name="add_menu_paste">붙여넣기</string>
     <string name="add_menu_get_name">링크에서 이름 가져오기</string>
     <string name="add_menu_looking_up">이름을 찾는 중…</string>
@@ -187,9 +183,6 @@
     <string name="add_menu_add">메뉴에 추가</string>
     <string name="add_menu_already">“%1$s”은(는) 이미 메뉴에 있습니다</string>
     <string name="add_menu_saved_title">저장된 바로가기</string>
-    <string name="add_menu_actions_title">동작 선택</string>
-    <string name="add_menu_actions_desc">재생, 볼륨, 시계 화면, 앱, Tasker 등…</string>
-    <string name="add_menu_or_link">또는 링크 추가</string>
     <string name="add_link_title">링크 추가</string>
     <string name="add_link_subtitle">재생목록, 앨범 또는 트랙 링크를 붙여넣으세요. 저장된 바로가기에 저장되어 바로 사용됩니다.</string>
     <string name="add_link_use">이 링크 사용</string>
@@ -200,7 +193,6 @@
     <string name="physical_buttons_unavailable">이 시계에서 설정 가능한 물리 버튼이 보고되지 않았습니다.</string>
     <string name="control_assignment_tap">탭: %1$s</string>
     <string name="control_assignment_hold">길게 누르기: %1$s</string>
-    <string name="control_assignment_both">탭: %1$s · 길게 누르기: %2$s</string>
     <string name="tap_a_zone_to_configure">동작을 지정하려면 시계의 영역을 탭하세요</string>
     <string name="touch_zone_top">위쪽 영역</string>
     <string name="touch_zone_bottom">아래쪽 영역</string>
@@ -208,7 +200,6 @@
     <string name="touch_zone_right">오른쪽 영역</string>
     <string name="touch_zone_center">가운데 탭</string>
     <string name="touch_zone_action">%1$s: %2$s. 탭하여 설정하세요.</string>
-    <string name="control_assignment_label">%1$s\n%2$s</string>
 
     <string name="swipe_gestures">스와이프 제스처</string>
     <string name="tap_a_swipe_to_configure">방향을 탭하여 열 항목을 선택하세요</string>
@@ -2150,8 +2141,6 @@
 
     <string name="drawer_version_format">버전 %1$s</string>
     <string name="drawer_tagline">Wear OS용 컴패니언 앱</string>
-    <string name="drawer_about_heading">정보</string>
-    <string name="drawer_about_summary">Svartifoss를 사용하면 Wear OS 워치에서 휴대전화의 음악을 제어할 수 있습니다. 기기에 맞게 완전히 사용자 지정 가능한 리모컨입니다.</string>
     <string name="drawer_name_heading">이름</string>
     <string name="drawer_name_meaning">Svartifoss는 아이슬란드어로 \"검은 폭포\"를 뜻합니다. 바트나요쿨 국립공원의 폭포에서 이름을 따왔으며, 어두운 현무암 기둥이 좁은 폭포수를 둘러싸고 있습니다. 돌 위로 흐르는 물처럼 음악이 앱을 흐릅니다.</string>
     <string name="drawer_support_heading">지원</string>
@@ -2175,7 +2164,6 @@
     <string name="picker_play_with_app">앱으로 재생</string>
     <string name="picker_add_link">링크 추가</string>
     <string name="picker_add_link_desc">재생목록, 앨범 또는 트랙 붙여넣기</string>
-    <string name="playlist_shortcuts_empty">아직 스트리밍 바로가기가 없습니다. 휴대전화 앱 설정에서 추가하세요</string>
     <string name="setting_playlist_shortcuts">스트리밍 바로가기</string>
     <string name="setting_playlist_shortcuts_description">워치의 공유 링크를 YouTube Music, Spotify 및 기타 스트리밍 앱에서 엽니다</string>
     <string name="setting_shortcut_artwork">바로가기 아트워크 온라인 가져오기</string>
@@ -2227,11 +2215,8 @@
     <string name="setting_announcements_description">개발자가 가끔 보내는 알림 — 새 릴리스 및 중요한 공지입니다. Firebase Cloud Messaging을 통해 전송되며 계정이나 사용자 목록은 사용하지 않습니다. 기본적으로 활성화되어 있으며 언제든지 끌 수 있습니다.</string>
     <string name="announcement_notification_channel">공지</string>
     <string name="announcement_notification_fallback_title">Svartifoss</string>
-    <string name="playlist_shortcuts_help">재생목록, 앨범 또는 트랙을 Svartifoss에 직접 공유하거나 복사한 링크를 붙여넣거나 수동으로 추가할 수 있습니다. 워치는 휴대전화에 링크를 열도록 요청할 뿐이며 서비스 로그인은 필요하지 않습니다.</string>
     <string name="back">뒤로</string>
     <string name="playlist_shortcuts_beta_badge">베타</string>
-    <string name="playlist_shortcuts_intro_title">한 번의 탭으로 음악에</string>
-    <string name="playlist_shortcuts_yours">내 바로가기</string>
     <string name="playlist_shortcuts_empty_hint">공유된 트랙, 앨범 또는 재생목록 링크를 추가하여 워치에서 사용할 수 있게 합니다.</string>
     <string name="playlist_shortcuts_add">바로가기 추가</string>
     <string name="playlist_shortcuts_paste">링크 붙여넣기</string>
@@ -2241,11 +2226,7 @@
     <string name="playlist_shortcuts_edit">바로가기 편집</string>
     <string name="playlist_shortcut_save">바로가기 저장</string>
     <string name="playlist_shortcut_editor_hint">링크 하나를 붙여넣으세요. Svartifoss가 앱과 콘텐츠 유형을 자동으로 식별합니다.</string>
-    <string name="playlist_shortcut_detection_waiting">스트리밍 링크 대기 중</string>
-    <string name="playlist_shortcut_detection_waiting_hint">Spotify, YouTube Music, Apple Music, TIDAL, Deezer 등을 지원합니다.</string>
-    <string name="playlist_shortcut_detected_format">감지됨: %1$s • %2$s</string>
     <string name="playlist_shortcut_name_hint">이름</string>
-    <string name="playlist_shortcut_link_hint">공유 링크 또는 앱 URI</string>
     <string name="playlist_shortcut_play_choice">시작할 때마다 시계에서 재생 또는 셔플을 선택합니다.</string>
     <string name="playlist_source_yt_music">YouTube Music</string>
     <string name="playlist_source_spotify">Spotify</string>
@@ -2283,9 +2264,6 @@
     <string name="playlist_shortcut_clipboard_invalid">클립보드에 유효한 스트리밍 링크가 없습니다</string>
     <string name="playlist_shortcut_name_required">바로가기 이름을 입력하세요</string>
     <string name="playlist_shortcut_link_invalid">유효한 웹 링크 또는 앱 URI를 입력하세요</string>
-    <string name="playlist_shortcut_service_invalid">서비스를 감지하려면 유효한 링크를 붙여넣으세요</string>
-    <string name="playlist_shortcut_service_generic">호환 링크 · Android가 앱을 선택합니다</string>
-    <string name="playlist_shortcut_service_installed">%1$s 설치됨 · 앱에서 열 준비 완료</string>
     <string name="playlist_shortcut_service_not_installed">%1$s 설치되지 않음 · 브라우저 또는 호환 앱을 사용할 수 있습니다</string>
     <string name="playlist_shortcut_copy_name">%1$s 복사본</string>
     <string name="playlist_shortcut_copy_name_numbered">%1$s 복사본 %2$d</string>
@@ -2312,14 +2290,8 @@
     <string name="update_available_title">Svartifoss %1$s 버전을 사용할 수 있습니다</string>
     <string name="update_notification_text">탭하여 업데이트</string>
     <string name="update_available_action">업데이트 있음</string>
-    <string name="update_installed_phone">휴대전화: %1$s</string>
-    <string name="update_installed_versions">휴대전화: %1$s · 시계: %2$s</string>
     <string name="update_watch_version_unknown">알 수 없음</string>
-    <string name="update_checking">업데이트 확인 중…</string>
-    <string name="update_check_failed">업데이트를 확인할 수 없습니다. 연결 상태를 확인하고 다시 시도하세요.</string>
-    <string name="update_available_line">새 버전: %1$s (%2$s)</string>
     <string name="update_prerelease_marker">(사전 출시)</string>
-    <string name="update_up_to_date">최신 버전(%1$s)을 사용 중입니다</string>
     <string name="update_downloading">다운로드 중… %1$d%%</string>
     <string name="update_connecting_watch">시계에 연결 중…</string>
     <string name="update_transferring">시계로 전송 중… %1$d%%</string>
@@ -2341,7 +2313,6 @@
     <string name="update_state_failed_sub">연결 상태를 확인하고 다시 시도하세요</string>
     <string name="update_device_phone">휴대전화</string>
     <string name="update_device_watch">시계</string>
-    <string name="update_versions_header">설치됨</string>
     <string name="update_whats_new">새로운 기능</string>
     <string name="update_phone_button">휴대전화 업데이트</string>
     <string name="update_installing">설치 프로그램 여는 중…</string>

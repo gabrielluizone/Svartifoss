@@ -80,7 +80,7 @@ internal class ScenePreview(private val context: Context, redraw: () -> Unit) {
                 ?: TransportMorph(play, pause).also { marks = it; marked = chosen }
     }
 
-    private val icons = arrayOfNulls<SceneIcon>(ScreenQuadrant.QUADRANT_NAMES.size)
+    private val icons = arrayOfNulls<SceneIcon>(ScreenQuadrant.COUNT)
 
     /** The icon the user has on a touch [zone]. */
     fun iconOf(zone: Int, picture: Bitmap, tinted: Boolean): SceneIcon =

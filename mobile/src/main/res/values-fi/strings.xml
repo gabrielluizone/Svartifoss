@@ -149,7 +149,6 @@
     <string name="action_search">Hae musiikkia</string>
     <string name="action_open_lyrics">Sanoitukset</string>
     <string name="group_playback_controls">Toiston ohjaimet</string>
-    <string name="group_streaming_shortcuts">Kappaleet, albumit &amp; soittolistat</string>
     <string name="pick_action">Valitse toiminto</string>
     <string name="action_search_hint">Hae tästä luettelosta</string>
     <string name="action_search_empty">Hakua vastaavia toimintoja ei ole.</string>
@@ -165,7 +164,6 @@
     <string name="actions_intro">Avaa tämä valikko pyyhkäisemällä kellon soittimessa ylöspäin.</string>
     <string name="actions_favorites_hint">Lisää Suosikit-osio, niin näet nämä toiminnot pikapaneelissa.</string>
     <string name="shortcut_already_saved">Tallennettu jo nimellä ”%1$s”</string>
-    <string name="actions_quick_panel_section">Pikapaneeli</string>
     <string name="actions_watch_menu_section">Valikko kellossa</string>
     <plurals name="actions_list_summary">
         <item quantity="one">%1$d toiminto · Muokkaa napauttamalla · Järjestä uudelleen pitämällä ja vetämällä</item>
@@ -178,8 +176,6 @@
     <string name="actions_empty">Ei vielä toimintoja. Luo ensimmäinen lisäyspainikkeella.</string>
     <string name="actions_add">Lisää toiminto</string>
     <string name="add_menu_title">Lisää kellon valikkoon</string>
-    <string name="add_menu_subtitle">Valitse toiminto tai liitä soittolistan, albumin tai kappaleen linkki.</string>
-    <string name="add_menu_link_hint">Linkki (Spotify, YouTube Music, Deezer…)</string>
     <string name="add_menu_paste">Liitä</string>
     <string name="add_menu_get_name">Hae nimi linkistä</string>
     <string name="add_menu_looking_up">Haetaan nimeä…</string>
@@ -188,9 +184,6 @@
     <string name="add_menu_add">Lisää valikkoon</string>
     <string name="add_menu_already">”%1$s” on jo valikossa</string>
     <string name="add_menu_saved_title">Tallennetut pikavalinnat</string>
-    <string name="add_menu_actions_title">Valitse toiminto</string>
-    <string name="add_menu_actions_desc">Toisto, äänenvoimakkuus, kellon näytöt, sovellukset, Tasker…</string>
-    <string name="add_menu_or_link">Tai lisää linkki</string>
     <string name="add_link_title">Lisää linkki</string>
     <string name="add_link_subtitle">Liitä soittolistan, albumin tai kappaleen linkki. Se tallennetaan suoratoiston pikavalintoihin ja otetaan heti käyttöön.</string>
     <string name="add_link_use">Käytä tätä linkkiä</string>
@@ -201,7 +194,6 @@
     <string name="physical_buttons_unavailable">Tämä kello ei ilmoittanut määritettävissä olevista fyysisistä painikkeista.</string>
     <string name="control_assignment_tap">Napautus: %1$s</string>
     <string name="control_assignment_hold">Pitkä painallus: %1$s</string>
-    <string name="control_assignment_both">Napautus: %1$s · Pitkä painallus: %2$s</string>
     <string name="tap_a_zone_to_configure">Määritä toiminto napauttamalla kellon aluetta</string>
     <string name="touch_zone_top">Yläalue</string>
     <string name="touch_zone_bottom">Ala-alue</string>
@@ -209,7 +201,6 @@
     <string name="touch_zone_right">Oikea alue</string>
     <string name="touch_zone_center">Keskikohdan napautus</string>
     <string name="touch_zone_action">%1$s: %2$s. Määritä napauttamalla.</string>
-    <string name="control_assignment_label">%1$s\n%2$s</string>
 
     <string name="swipe_gestures">PYYHKÄISYELEET</string>
     <string name="tap_a_swipe_to_configure">Valitse avattava kohde napauttamalla suuntaa</string>
@@ -2151,8 +2142,6 @@
 
     <string name="drawer_version_format">Versio %1$s</string>
     <string name="drawer_tagline">Kumppanisovellus Wear OS:lle</string>
-    <string name="drawer_about_heading">Tietoja</string>
-    <string name="drawer_about_summary">Svartifossilla voit hallita puhelimen musiikkia Wear OS -kellosta täysin muokattavalla, laitteellesi sovitetulla kauko-ohjaimella.</string>
     <string name="drawer_name_heading">Nimi</string>
     <string name="drawer_name_meaning">Svartifoss tarkoittaa islanniksi \"mustaa putousta\" — nimi tulee Vatnajökullin kansallispuiston vesiputouksesta, jossa tummat basalttipylväät kehystävät kapeaa putousta. Kuten vesi virtaa kiven yli, musiikki virtaa sovelluksen läpi.</string>
     <string name="drawer_support_heading">Tuki</string>
@@ -2176,7 +2165,6 @@
     <string name="picker_play_with_app">Toista sovelluksella</string>
     <string name="picker_add_link">Lisää linkki</string>
     <string name="picker_add_link_desc">Liitä soittolista, albumi tai kappale</string>
-    <string name="playlist_shortcuts_empty">Suoratoiston pikavalintoja ei vielä ole — lisää ne puhelinsovelluksen asetuksissa</string>
     <string name="setting_playlist_shortcuts">Suoratoiston pikavalinnat</string>
     <string name="setting_playlist_shortcuts_description">Avaa kellon jakolinkit YouTube Musicissa, Spotifyssa ja muissa suoratoistosovelluksissa</string>
     <string name="setting_shortcut_artwork">Hae pikavalintojen kuvat verkosta</string>
@@ -2230,11 +2218,8 @@
     <string name="setting_announcements_description">Satunnaisia ilmoituksia kehittäjältä — uusia julkaisuja ja tärkeitä tiedotteita. Lähetetään Firebase Cloud Messagingin kautta; tiliä tai käyttäjäluetteloa ei ole. Oletuksena käytössä; voit poistaa käytöstä milloin tahansa.</string>
     <string name="announcement_notification_channel">Tiedotteet</string>
     <string name="announcement_notification_fallback_title">Svartifoss</string>
-    <string name="playlist_shortcuts_help">Jaa soittolista, albumi tai kappale suoraan Svartifossille, liitä kopioitu linkki tai lisää se käsin. Kello vain pyytää puhelinta avaamaan linkin; palveluun kirjautumista ei tarvita.</string>
     <string name="back">Takaisin</string>
     <string name="playlist_shortcuts_beta_badge">BETA</string>
-    <string name="playlist_shortcuts_intro_title">Musiikkisi yhden napautuksen päässä</string>
-    <string name="playlist_shortcuts_yours">Pikavalintasi</string>
     <string name="playlist_shortcuts_empty_hint">Lisää jaettu kappale-, albumi- tai soittolistalinkki, jotta se on käytettävissä kellossa.</string>
     <string name="playlist_shortcuts_add">Lisää pikavalinta</string>
     <string name="playlist_shortcuts_paste">Liitä linkki</string>
@@ -2244,11 +2229,7 @@
     <string name="playlist_shortcuts_edit">Muokkaa pikavalintaa</string>
     <string name="playlist_shortcut_save">Tallenna pikavalinta</string>
     <string name="playlist_shortcut_editor_hint">Liitä yksi linkki. Svartifoss tunnistaa sovelluksen ja sisältötyypin automaattisesti.</string>
-    <string name="playlist_shortcut_detection_waiting">Odotetaan suoratoistolinkkiä</string>
-    <string name="playlist_shortcut_detection_waiting_hint">Spotify, YouTube Music, Apple Music, TIDAL, Deezer ja muut ovat tuettuja.</string>
-    <string name="playlist_shortcut_detected_format">Tunnistettu: %1$s • %2$s</string>
     <string name="playlist_shortcut_name_hint">Nimi</string>
-    <string name="playlist_shortcut_link_hint">Jakolinkki tai sovelluksen URI</string>
     <string name="playlist_shortcut_play_choice">Valitset kellossa Toista tai Sekoita joka kerta, kun aloitat sen.</string>
     <string name="playlist_source_yt_music">YouTube Music</string>
     <string name="playlist_source_spotify">Spotify</string>
@@ -2287,9 +2268,6 @@
     <string name="playlist_shortcut_clipboard_invalid">Leikepöytä ei sisällä kelvollista suoratoistolinkkiä</string>
     <string name="playlist_shortcut_name_required">Anna pikavalinnalle nimi</string>
     <string name="playlist_shortcut_link_invalid">Anna kelvollinen verkkolinkki tai sovelluksen URI</string>
-    <string name="playlist_shortcut_service_invalid">Liitä kelvollinen linkki palvelun tunnistamiseksi</string>
-    <string name="playlist_shortcut_service_generic">Yhteensopiva linkki · Android valitsee sovelluksen</string>
-    <string name="playlist_shortcut_service_installed">%1$s asennettu · Valmis avattavaksi sovelluksessa</string>
     <string name="playlist_shortcut_service_not_installed">%1$s ei ole asennettu · Selainta tai yhteensopivaa sovellusta voidaan käyttää</string>
     <string name="playlist_shortcut_copy_name">%1$s-kopio</string>
     <string name="playlist_shortcut_copy_name_numbered">%1$s-kopio %2$d</string>
@@ -2316,14 +2294,8 @@
     <string name="update_available_title">Svartifoss %1$s on saatavilla</string>
     <string name="update_notification_text">Päivitä napauttamalla</string>
     <string name="update_available_action">Päivitys saatavilla</string>
-    <string name="update_installed_phone">Puhelin: %1$s</string>
-    <string name="update_installed_versions">Puhelin: %1$s · Kello: %2$s</string>
     <string name="update_watch_version_unknown">tuntematon</string>
-    <string name="update_checking">Tarkistetaan päivityksiä…</string>
-    <string name="update_check_failed">Päivityksiä ei voitu tarkistaa. Tarkista yhteys ja yritä uudelleen.</string>
-    <string name="update_available_line">Uusi versio: %1$s (%2$s)</string>
     <string name="update_prerelease_marker">(esijulkaisu)</string>
-    <string name="update_up_to_date">Käytössäsi on uusin versio (%1$s)</string>
     <string name="update_downloading">Ladataan… %1$d%%</string>
     <string name="update_connecting_watch">Yhdistetään kelloon…</string>
     <string name="update_transferring">Lähetetään kelloon… %1$d%%</string>
@@ -2345,7 +2317,6 @@
     <string name="update_state_failed_sub">Tarkista yhteys ja yritä uudelleen</string>
     <string name="update_device_phone">Puhelin</string>
     <string name="update_device_watch">Kello</string>
-    <string name="update_versions_header">Asennettu</string>
     <string name="update_whats_new">Uutta</string>
     <string name="update_phone_button">Päivitä puhelin</string>
     <string name="update_installing">Avataan asennusohjelmaa…</string>

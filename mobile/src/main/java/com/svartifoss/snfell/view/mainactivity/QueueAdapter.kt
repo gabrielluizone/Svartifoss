@@ -63,12 +63,12 @@ internal class QueueAdapter(
      * this every scroll back over a row would decode it again. Bounded, because the whole point of
      * moving to a RecyclerView was to stop holding an unbounded number of bitmaps.
      */
-    private val covers = object : LruCache<Long, Bitmap>(COVER_CACHE_ENTRIES) {}
+    private val covers = object : LruCache<String, Bitmap>(COVER_CACHE_ENTRIES) {}
 
     /** Entries whose resolution already finished and found nothing, so it is not retried on
      *  every rebind - a queue of local tracks with no art would otherwise re-run the whole chain,
      *  MediaStore lookup included, each time the row scrolled back into view. */
-    private val resolvedEmpty = mutableSetOf<Long>()
+    private val resolvedEmpty = mutableSetOf<String>()
 
     private var allowRemoteArtwork = true
 
@@ -157,7 +157,7 @@ internal class QueueAdapter(
 
         private fun bindCover(row: Row) {
             cancelPendingCover()
-            val id = row.item.queueId
+            val id = coverKey(row)
             val cached = covers.get(id)
             if (cached != null) {
                 showCover(cached)
@@ -182,10 +182,21 @@ internal class QueueAdapter(
                 // entry happens to occupy the recycled row - the classic way an image list ends up
                 // showing the wrong art for a second.
                 if (bindingAdapterPosition != RecyclerView.NO_POSITION &&
-                        getItem(bindingAdapterPosition).item.queueId == id) {
+                        coverKey(getItem(bindingAdapterPosition)) == id) {
                     showCover(bitmap)
                 }
             }
+        }
+
+        /**
+         * What a cover is remembered by. The queue id alone is not enough: many players number
+         * their queue from 0, so after a new playlist started its rows showed the previous
+         * playlist's covers, and rows whose old id had found nothing stayed blank.
+         */
+        private fun coverKey(row: Row): String {
+            val description = row.item.description
+            return "${row.item.queueId}|" + (description.mediaId ?: description.iconUri?.toString()
+                    ?: description.title?.toString().orEmpty())
         }
 
         private fun showCover(bitmap: Bitmap) {

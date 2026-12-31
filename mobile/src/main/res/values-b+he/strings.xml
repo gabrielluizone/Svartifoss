@@ -149,7 +149,6 @@
     <string name="action_search">חפש מוזיקה</string>
     <string name="action_open_lyrics">מילים</string>
     <string name="group_playback_controls">פקדי ניגון</string>
-    <string name="group_streaming_shortcuts">רצועות, אלבומים ורשימות השמעה</string>
     <string name="pick_action">בחר פעולה</string>
     <string name="action_search_hint">חפש ברשימה זו</string>
     <string name="action_search_empty">אין פעולות התואמות לחיפוש הזה.</string>
@@ -165,7 +164,6 @@
     <string name="actions_intro">כדי לפתוח את התפריט הזה, מחליקים למעלה בנגן שבשעון.</string>
     <string name="actions_favorites_hint">כדי לראות את הפעולות האלה בלוח המהיר, יש להוסיף את המקטע מועדפים.</string>
     <string name="shortcut_already_saved">כבר נשמר בשם ״%1$s״</string>
-    <string name="actions_quick_panel_section">חלונית מהירה</string>
     <string name="actions_watch_menu_section">תפריט בשעון</string>
     <plurals name="actions_list_summary">
         <item quantity="one">%1$d פעולה · הקש לעריכה · לחץ לחיצה ארוכה וגרור לשינוי הסדר</item>
@@ -179,8 +177,6 @@
     <string name="actions_empty">אין עדיין פעולות. השתמש בכפתור ההוספה כדי ליצור את הראשונה.</string>
     <string name="actions_add">הוסף פעולה</string>
     <string name="add_menu_title">הוספה לתפריט השעון</string>
-    <string name="add_menu_subtitle">בחר פעולה, או הדבק קישור לרשימת השמעה, אלבום או רצועה.</string>
-    <string name="add_menu_link_hint">קישור (Spotify,‏ YouTube Music,‏ Deezer…)</string>
     <string name="add_menu_paste">הדבקה</string>
     <string name="add_menu_get_name">קבלת שם מהקישור</string>
     <string name="add_menu_looking_up">מחפש את השם…</string>
@@ -189,9 +185,6 @@
     <string name="add_menu_add">הוספה לתפריט</string>
     <string name="add_menu_already">“%1$s” כבר נמצא בתפריט</string>
     <string name="add_menu_saved_title">קיצורי דרך שמורים</string>
-    <string name="add_menu_actions_title">בחר פעולה</string>
-    <string name="add_menu_actions_desc">ניגון, עוצמת קול, מסכי השעון, אפליקציות, Tasker…</string>
-    <string name="add_menu_or_link">או הוסף קישור</string>
     <string name="add_link_title">הוספת קישור</string>
     <string name="add_link_subtitle">הדבק קישור לרשימת השמעה, אלבום או רצועה. הוא נשמר בקיצורי הדרך לסטרימינג ומשמש מייד.</string>
     <string name="add_link_use">השתמש בקישור הזה</string>
@@ -202,7 +195,6 @@
     <string name="physical_buttons_unavailable">השעון הזה לא דיווח על כפתורים פיזיים שניתנים להגדרה.</string>
     <string name="control_assignment_tap">הקשה: %1$s</string>
     <string name="control_assignment_hold">לחיצה ארוכה: %1$s</string>
-    <string name="control_assignment_both">הקשה: %1$s · לחיצה ארוכה: %2$s</string>
     <string name="tap_a_zone_to_configure">הקש על אזור בשעון כדי להקצות פעולה</string>
     <string name="touch_zone_top">אזור עליון</string>
     <string name="touch_zone_bottom">אזור תחתון</string>
@@ -210,7 +202,6 @@
     <string name="touch_zone_right">אזור ימני</string>
     <string name="touch_zone_center">הקשה במרכז</string>
     <string name="touch_zone_action">%1$s: %2$s. הקש להגדרה.</string>
-    <string name="control_assignment_label">%1$s\n%2$s</string>
 
     <string name="swipe_gestures">מחוות החלקה</string>
     <string name="tap_a_swipe_to_configure">הקש על כיוון כדי לבחור מה הוא יפתח</string>
@@ -2152,8 +2143,6 @@
 
     <string name="drawer_version_format">גרסה %1$s</string>
     <string name="drawer_tagline">אפליקציה נלווית ל-Wear OS</string>
-    <string name="drawer_about_heading">אודות</string>
-    <string name="drawer_about_summary">Svartifoss מאפשרת לשלוט במוזיקה בטלפון משעון Wear OS — באמצעות שלט שניתן להתאים אישית לחלוטין למכשיר שלך.</string>
     <string name="drawer_name_heading">השם</string>
     <string name="drawer_name_meaning">Svartifoss פירושו \"המפלים השחורים\" באיסלנדית — על שם המפל בפארק הלאומי Vatnajökull, שבו עמודי בזלת כהים ממסגרים מפל צר. כמו מים על אבן, המוזיקה זורמת דרך האפליקציה.</string>
     <string name="drawer_support_heading">תמיכה</string>
@@ -2177,7 +2166,6 @@
     <string name="picker_play_with_app">ניגון באמצעות אפליקציה</string>
     <string name="picker_add_link">הוספת קישור</string>
     <string name="picker_add_link_desc">הדבק רשימת השמעה, אלבום או רצועה</string>
-    <string name="playlist_shortcuts_empty">עדיין אין קיצורי דרך לסטרימינג — הוסף אותם בהגדרות האפליקציה בטלפון</string>
     <string name="setting_playlist_shortcuts">קיצורי דרך לסטרימינג</string>
     <string name="setting_playlist_shortcuts_description">פתח קישורי שיתוף מהשעון ב-YouTube Music, Spotify ובאפליקציות סטרימינג אחרות</string>
     <string name="setting_shortcut_artwork">שלוף תמונת קיצור דרך באינטרנט</string>
@@ -2233,11 +2221,8 @@
     <string name="setting_announcements_description">התראות מזדמנות מהמפתח — גרסאות חדשות והודעות חשובות. נשלחות דרך Firebase Cloud Messaging; אין חשבון או רשימת משתמשים. מופעל כברירת מחדל; ניתן לכבות בכל עת.</string>
     <string name="announcement_notification_channel">הכרזות</string>
     <string name="announcement_notification_fallback_title">Svartifoss</string>
-    <string name="playlist_shortcuts_help">שתף רשימת השמעה, אלבום או רצועה ישירות ל-Svartifoss, הדבק קישור שהועתק או הוסף ידנית. השעון רק מבקש מהטלפון לפתוח אותו; אין צורך להתחבר לשירות.</string>
     <string name="back">חזרה</string>
     <string name="playlist_shortcuts_beta_badge">בטא</string>
-    <string name="playlist_shortcuts_intro_title">המוזיקה שלך, בהקשה אחת</string>
-    <string name="playlist_shortcuts_yours">קיצורי הדרך שלך</string>
     <string name="playlist_shortcuts_empty_hint">הוסף קישור משותף לרצועה, אלבום או רשימת השמעה כדי שיהיה זמין בשעון.</string>
     <string name="playlist_shortcuts_add">הוסף קיצור דרך</string>
     <string name="playlist_shortcuts_paste">הדבק קישור</string>
@@ -2247,11 +2232,7 @@
     <string name="playlist_shortcuts_edit">ערוך קיצור דרך</string>
     <string name="playlist_shortcut_save">שמור קיצור דרך</string>
     <string name="playlist_shortcut_editor_hint">הדבק קישור אחד. Svartifoss מזהה אוטומטית את האפליקציה ואת סוג התוכן.</string>
-    <string name="playlist_shortcut_detection_waiting">ממתין לקישור סטרימינג</string>
-    <string name="playlist_shortcut_detection_waiting_hint">יש תמיכה ב-Spotify, YouTube Music, Apple Music, TIDAL, Deezer ועוד.</string>
-    <string name="playlist_shortcut_detected_format">זוהה: %1$s • %2$s</string>
     <string name="playlist_shortcut_name_hint">שם</string>
-    <string name="playlist_shortcut_link_hint">קישור שיתוף או URI של אפליקציה</string>
     <string name="playlist_shortcut_play_choice">בכל פעם שמתחילים, בוחרים בשעון בין ״נגן״ ל״ערבוב״.</string>
     <string name="playlist_source_yt_music">YouTube Music</string>
     <string name="playlist_source_spotify">Spotify</string>
@@ -2291,9 +2272,6 @@
     <string name="playlist_shortcut_clipboard_invalid">לוח העריכה אינו מכיל קישור סטרימינג תקין</string>
     <string name="playlist_shortcut_name_required">הזן שם לקיצור הדרך</string>
     <string name="playlist_shortcut_link_invalid">הזן קישור אינטרנט או URI תקין של אפליקציה</string>
-    <string name="playlist_shortcut_service_invalid">הדבק קישור תקין כדי לזהות את השירות</string>
-    <string name="playlist_shortcut_service_generic">קישור תואם · Android יבחר אפליקציה</string>
-    <string name="playlist_shortcut_service_installed">%1$s מותקן · מוכן לפתיחה באפליקציה שלו</string>
     <string name="playlist_shortcut_service_not_installed">%1$s אינו מותקן · ניתן להשתמש בדפדפן או באפליקציה תואמת</string>
     <string name="playlist_shortcut_copy_name">עותק של %1$s</string>
     <string name="playlist_shortcut_copy_name_numbered">עותק %1$s %2$d</string>
@@ -2320,14 +2298,8 @@
     <string name="update_available_title">Svartifoss %1$s זמין</string>
     <string name="update_notification_text">הקש לעדכון</string>
     <string name="update_available_action">יש עדכון זמין</string>
-    <string name="update_installed_phone">טלפון: %1$s</string>
-    <string name="update_installed_versions">טלפון: %1$s · שעון: %2$s</string>
     <string name="update_watch_version_unknown">לא ידוע</string>
-    <string name="update_checking">בודק עדכונים…</string>
-    <string name="update_check_failed">לא ניתן לבדוק עדכונים. בדוק את החיבור ונסה שוב.</string>
-    <string name="update_available_line">גרסה חדשה: %1$s (%2$s)</string>
     <string name="update_prerelease_marker">(גרסה מוקדמת)</string>
-    <string name="update_up_to_date">מותקנת אצלך הגרסה העדכנית (%1$s)</string>
     <string name="update_downloading">מוריד… %1$d%%</string>
     <string name="update_connecting_watch">מתחבר לשעון…</string>
     <string name="update_transferring">שולח לשעון… %1$d%%</string>
@@ -2349,7 +2321,6 @@
     <string name="update_state_failed_sub">בדוק את החיבור ונסה שוב</string>
     <string name="update_device_phone">טלפון</string>
     <string name="update_device_watch">שעון</string>
-    <string name="update_versions_header">מותקן</string>
     <string name="update_whats_new">מה חדש</string>
     <string name="update_phone_button">עדכן את הטלפון</string>
     <string name="update_installing">פותח את תוכנית ההתקנה…</string>

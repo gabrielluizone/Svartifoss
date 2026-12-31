@@ -156,7 +156,6 @@ như nước xuyên qua đá.
     <string name="action_search">Tìm nhạc</string>
     <string name="action_open_lyrics">Lời bài hát</string>
     <string name="group_playback_controls">Điều khiển phát</string>
-    <string name="group_streaming_shortcuts">Bài hát, album &amp; danh sách phát</string>
     <string name="pick_action">Chọn hành động</string>
     <string name="action_search_hint">Tìm trong danh sách này</string>
     <string name="action_search_empty">Không có hành động nào khớp với tìm kiếm này.</string>
@@ -172,7 +171,6 @@ như nước xuyên qua đá.
     <string name="actions_intro">Vuốt lên trên trình phát của đồng hồ để mở trình đơn này.</string>
     <string name="actions_favorites_hint">Thêm khối Yêu thích để xem các thao tác này trong bảng điều khiển nhanh.</string>
     <string name="shortcut_already_saved">Đã lưu với tên “%1$s”</string>
-    <string name="actions_quick_panel_section">Bảng nhanh</string>
     <string name="actions_watch_menu_section">Menu trên đồng hồ</string>
     <plurals name="actions_list_summary">
         <item quantity="other">%1$d hành động · Nhấn để sửa · Giữ và kéo để sắp xếp lại</item>
@@ -184,8 +182,6 @@ như nước xuyên qua đá.
     <string name="actions_empty">Chưa có hành động nào. Dùng nút thêm để tạo hành động đầu tiên.</string>
     <string name="actions_add">Thêm hành động</string>
     <string name="add_menu_title">Thêm vào menu đồng hồ</string>
-    <string name="add_menu_subtitle">Chọn một hành động, hoặc dán liên kết danh sách phát, album hay bài hát.</string>
-    <string name="add_menu_link_hint">Liên kết (Spotify, YouTube Music, Deezer…)</string>
     <string name="add_menu_paste">Dán</string>
     <string name="add_menu_get_name">Lấy tên từ liên kết</string>
     <string name="add_menu_looking_up">Đang tìm tên…</string>
@@ -194,9 +190,6 @@ như nước xuyên qua đá.
     <string name="add_menu_add">Thêm vào menu</string>
     <string name="add_menu_already">“%1$s” đã có trong menu</string>
     <string name="add_menu_saved_title">Phím tắt đã lưu</string>
-    <string name="add_menu_actions_title">Chọn một hành động</string>
-    <string name="add_menu_actions_desc">Phát, âm lượng, màn hình đồng hồ, ứng dụng, Tasker…</string>
-    <string name="add_menu_or_link">Hoặc thêm một liên kết</string>
     <string name="add_link_title">Thêm liên kết</string>
     <string name="add_link_subtitle">Dán liên kết danh sách phát, album hay bài hát. Liên kết được lưu vào phím tắt phát trực tuyến và dùng ngay.</string>
     <string name="add_link_use">Dùng liên kết này</string>
@@ -207,7 +200,6 @@ như nước xuyên qua đá.
     <string name="physical_buttons_unavailable">Đồng hồ này không báo có nút vật lý nào có thể cấu hình.</string>
     <string name="control_assignment_tap">Chạm: %1$s</string>
     <string name="control_assignment_hold">Giữ: %1$s</string>
-    <string name="control_assignment_both">Chạm: %1$s · Giữ: %2$s</string>
     <string name="tap_a_zone_to_configure">Chạm một vùng trên đồng hồ để gán hành động</string>
     <string name="touch_zone_top">Vùng trên</string>
     <string name="touch_zone_bottom">Vùng dưới</string>
@@ -215,7 +207,6 @@ như nước xuyên qua đá.
     <string name="touch_zone_right">Vùng phải</string>
     <string name="touch_zone_center">Chạm giữa</string>
     <string name="touch_zone_action">%1$s: %2$s. Nhấn để cấu hình.</string>
-    <string name="control_assignment_label">%1$s\n%2$s</string>
 
     <string name="swipe_gestures">CỬ CHỈ VUỐT</string>
     <string name="tap_a_swipe_to_configure">Chạm một hướng để chọn nội dung sẽ mở</string>
@@ -2173,8 +2164,6 @@ Mỗi khi Vibration Center làm đồng hồ rung, Svartifoss sẽ hiển thị 
 
     <string name="drawer_version_format">Phiên bản %1$s</string>
     <string name="drawer_tagline">Ứng dụng đồng hành cho Wear OS</string>
-    <string name="drawer_about_heading">Giới thiệu</string>
-    <string name="drawer_about_summary">Svartifoss cho phép bạn điều khiển nhạc trên điện thoại từ đồng hồ Wear OS — với điều khiển từ xa có thể tùy chỉnh hoàn toàn theo thiết bị.</string>
     <string name="drawer_name_heading">Tên gọi</string>
     <string name="drawer_name_meaning">Svartifoss có nghĩa là “Thác Đen” trong tiếng Iceland — được đặt theo thác nước ở Vườn quốc gia Vatnajökull, nơi các cột bazan tối màu bao quanh một dòng thác hẹp. Như nước chảy qua đá, âm nhạc chảy qua ứng dụng.</string>
     <string name="drawer_support_heading">Hỗ trợ</string>
@@ -2198,7 +2187,6 @@ Mỗi khi Vibration Center làm đồng hồ rung, Svartifoss sẽ hiển thị 
     <string name="picker_play_with_app">Phát bằng ứng dụng</string>
     <string name="picker_add_link">Thêm liên kết</string>
     <string name="picker_add_link_desc">Dán danh sách phát, album hay bài hát</string>
-    <string name="playlist_shortcuts_empty">Chưa có phím tắt phát trực tuyến — thêm trong cài đặt ứng dụng điện thoại</string>
     <string name="setting_playlist_shortcuts">Phím tắt phát trực tuyến</string>
     <string name="setting_playlist_shortcuts_description">Mở liên kết chia sẻ từ đồng hồ trong YouTube Music, Spotify và các ứng dụng phát trực tuyến khác</string>
     <string name="setting_shortcut_artwork">Tải hình ảnh phím tắt trực tuyến</string>
@@ -2250,11 +2238,8 @@ Mỗi khi Vibration Center làm đồng hồ rung, Svartifoss sẽ hiển thị 
     <string name="setting_announcements_description">Thông báo thỉnh thoảng từ nhà phát triển — bản phát hành mới, thông báo quan trọng. Gửi qua Firebase Cloud Messaging; không liên quan tới tài khoản hay danh sách người dùng. Bật theo mặc định; bạn có thể tắt bất kỳ lúc nào.</string>
     <string name="announcement_notification_channel">Thông báo</string>
     <string name="announcement_notification_fallback_title">Svartifoss</string>
-    <string name="playlist_shortcuts_help">Chia sẻ trực tiếp danh sách phát, album hoặc bài hát tới Svartifoss, dán liên kết đã sao chép hoặc thêm thủ công. Đồng hồ yêu cầu điện thoại mở liên kết; không cần đăng nhập dịch vụ.</string>
     <string name="back">Quay lại</string>
     <string name="playlist_shortcuts_beta_badge">BETA</string>
-    <string name="playlist_shortcuts_intro_title">Âm nhạc của bạn, chỉ cách một lần chạm</string>
-    <string name="playlist_shortcuts_yours">Phím tắt của bạn</string>
     <string name="playlist_shortcuts_empty_hint">Thêm liên kết bài hát, album hoặc danh sách phát được chia sẻ để dùng trên đồng hồ.</string>
     <string name="playlist_shortcuts_add">Thêm phím tắt</string>
     <string name="playlist_shortcuts_paste">Dán liên kết</string>
@@ -2264,11 +2249,7 @@ Mỗi khi Vibration Center làm đồng hồ rung, Svartifoss sẽ hiển thị 
     <string name="playlist_shortcuts_edit">Chỉnh sửa phím tắt</string>
     <string name="playlist_shortcut_save">Lưu phím tắt</string>
     <string name="playlist_shortcut_editor_hint">Dán một liên kết. Svartifoss tự động nhận diện ứng dụng và loại nội dung.</string>
-    <string name="playlist_shortcut_detection_waiting">Đang chờ liên kết phát trực tuyến</string>
-    <string name="playlist_shortcut_detection_waiting_hint">Hỗ trợ Spotify, YouTube Music, Apple Music, TIDAL, Deezer và nhiều dịch vụ khác.</string>
-    <string name="playlist_shortcut_detected_format">Đã nhận diện: %1$s • %2$s</string>
     <string name="playlist_shortcut_name_hint">Tên</string>
-    <string name="playlist_shortcut_link_hint">Liên kết chia sẻ hoặc URI ứng dụng</string>
     <string name="playlist_shortcut_play_choice">Mỗi lần bắt đầu, bạn chọn Phát hoặc Phát ngẫu nhiên trên đồng hồ.</string>
     <string name="playlist_source_yt_music">YouTube Music</string>
     <string name="playlist_source_spotify">Spotify</string>
@@ -2306,9 +2287,6 @@ Mỗi khi Vibration Center làm đồng hồ rung, Svartifoss sẽ hiển thị 
     <string name="playlist_shortcut_clipboard_invalid">Bảng nhớ tạm không chứa liên kết phát trực tuyến hợp lệ</string>
     <string name="playlist_shortcut_name_required">Nhập tên phím tắt</string>
     <string name="playlist_shortcut_link_invalid">Nhập liên kết web hoặc URI ứng dụng hợp lệ</string>
-    <string name="playlist_shortcut_service_invalid">Dán liên kết hợp lệ để nhận diện dịch vụ</string>
-    <string name="playlist_shortcut_service_generic">Liên kết tương thích · Android sẽ chọn ứng dụng</string>
-    <string name="playlist_shortcut_service_installed">Đã cài %1$s · Sẵn sàng mở trong ứng dụng</string>
     <string name="playlist_shortcut_service_not_installed">Chưa cài %1$s · Có thể dùng trình duyệt hoặc ứng dụng tương thích</string>
     <string name="playlist_shortcut_copy_name">Bản sao của %1$s</string>
     <string name="playlist_shortcut_copy_name_numbered">Bản sao %2$d của %1$s</string>
@@ -2335,14 +2313,8 @@ Mỗi khi Vibration Center làm đồng hồ rung, Svartifoss sẽ hiển thị 
     <string name="update_available_title">Svartifoss %1$s đã có</string>
     <string name="update_notification_text">Nhấn để cập nhật</string>
     <string name="update_available_action">Có bản cập nhật</string>
-    <string name="update_installed_phone">Điện thoại: %1$s</string>
-    <string name="update_installed_versions">Điện thoại: %1$s · Đồng hồ: %2$s</string>
     <string name="update_watch_version_unknown">không rõ</string>
-    <string name="update_checking">Đang kiểm tra cập nhật…</string>
-    <string name="update_check_failed">Không thể kiểm tra cập nhật. Kiểm tra kết nối rồi thử lại.</string>
-    <string name="update_available_line">Phiên bản mới: %1$s (%2$s)</string>
     <string name="update_prerelease_marker">(bản phát hành trước)</string>
-    <string name="update_up_to_date">Bạn đang dùng phiên bản mới nhất (%1$s)</string>
     <string name="update_downloading">Đang tải xuống… %1$d%%</string>
     <string name="update_connecting_watch">Đang kết nối với đồng hồ…</string>
     <string name="update_transferring">Đang gửi tới đồng hồ… %1$d%%</string>
@@ -2364,7 +2336,6 @@ Mỗi khi Vibration Center làm đồng hồ rung, Svartifoss sẽ hiển thị 
     <string name="update_state_failed_sub">Kiểm tra kết nối rồi thử lại</string>
     <string name="update_device_phone">Điện thoại</string>
     <string name="update_device_watch">Đồng hồ</string>
-    <string name="update_versions_header">Đã cài</string>
     <string name="update_whats_new">Có gì mới</string>
     <string name="update_phone_button">Cập nhật điện thoại</string>
     <string name="update_installing">Đang mở trình cài đặt…</string>

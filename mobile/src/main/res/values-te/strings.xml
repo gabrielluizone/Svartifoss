@@ -661,7 +661,6 @@
     <string name="action_search">సంగీతాన్ని శోధించు</string>
     <string name="action_open_lyrics">సాహిత్యం</string>
     <string name="group_playback_controls">ప్లేబ్యాక్ నియంత్రణలు</string>
-    <string name="group_streaming_shortcuts">ట్రాక్‌లు, ఆల్బమ్‌లు &amp; playlists</string>
     <string name="pick_action">చర్యను ఎంచుకోండి</string>
     <string name="action_search_hint">అన్ని చర్యలను శోధించండి</string>
     <string name="action_search_empty">ఈ శోధనకు సరిపోలే చర్యలు లేవు.</string>
@@ -677,7 +676,6 @@
     <string name="actions_intro">ఈ మెనూను తెరవడానికి వాచ్ ప్లేయర్‌లో పైకి స్వైప్ చేయండి.</string>
     <string name="actions_favorites_hint">ఈ చర్యలను త్వరిత ప్యానెల్‌లో చూడటానికి ఇష్టమైనవి బ్లాక్‌ను జోడించండి.</string>
     <string name="shortcut_already_saved">ఇప్పటికే “%1$s”గా సేవ్ అయింది</string>
-    <string name="actions_quick_panel_section">క్విక్ ప్యానెల్</string>
     <string name="actions_watch_menu_section">గడియారంలోని మెనూ</string>
     <plurals name="actions_list_summary">
         <item quantity="one">%1$d చర్య · సవరించడానికి ట్యాప్ చేయండి · క్రమం మార్చడానికి నొక్కి లాగండి</item>
@@ -690,8 +688,6 @@
     <string name="actions_empty">ఇంకా చర్యలు లేవు. మొదటిదాన్ని సృష్టించడానికి జోడించు బటన్‌ను ఉపయోగించండి.</string>
     <string name="actions_add">చర్యను జోడించు</string>
     <string name="add_menu_title">గడియారం మెనూకి జోడించు</string>
-    <string name="add_menu_subtitle">ఒక చర్యను ఎంచుకోండి, లేదా playlist, ఆల్బమ్ లేదా track లింక్‌ను పేస్ట్ చేయండి.</string>
-    <string name="add_menu_link_hint">లింక్ (Spotify, YouTube Music, Deezer…)</string>
     <string name="add_menu_paste">పేస్ట్ చేయండి</string>
     <string name="add_menu_get_name">లింక్ నుండి పేరును పొందండి</string>
     <string name="add_menu_looking_up">పేరు కోసం వెతుకుతోంది…</string>
@@ -700,9 +696,6 @@
     <string name="add_menu_add">మెనూకి జోడించు</string>
     <string name="add_menu_already">“%1$s” ఇప్పటికే మెనూలో ఉంది</string>
     <string name="add_menu_saved_title">సేవ్ చేసిన shortcuts</string>
-    <string name="add_menu_actions_title">ఒక చర్యను ఎంచుకోండి</string>
-    <string name="add_menu_actions_desc">playback, వాల్యూమ్, గడియారం స్క్రీన్‌లు, apps, Tasker…</string>
-    <string name="add_menu_or_link">లేదా ఒక లింక్‌ను జోడించండి</string>
     <string name="add_link_title">లింక్‌ను జోడించు</string>
     <string name="add_link_subtitle">playlist, ఆల్బమ్ లేదా track లింక్‌ను పేస్ట్ చేయండి. ఇది streaming shortcuts‌లో సేవ్ అయి వెంటనే ఉపయోగించబడుతుంది.</string>
     <string name="add_link_use">ఈ లింక్‌ను ఉపయోగించు</string>
@@ -713,7 +706,6 @@
     <string name="physical_buttons_unavailable">ఈ గడియారం కాన్ఫిగర్ చేయగల భౌతిక బటన్‌లను ఏవీ నివేదించలేదు.</string>
     <string name="control_assignment_tap">ట్యాప్: %1$s</string>
     <string name="control_assignment_hold">నొక్కిపట్టు: %1$s</string>
-    <string name="control_assignment_both">ట్యాప్: %1$s · నొక్కిపట్టు: %2$s</string>
     <string name="tap_a_zone_to_configure">చర్యను కేటాయించడానికి గడియారంలోని జోన్‌ను ట్యాప్ చేయండి</string>
     <string name="touch_zone_top">పై జోన్</string>
     <string name="touch_zone_bottom">కింది జోన్</string>
@@ -721,7 +713,6 @@
     <string name="touch_zone_right">కుడి జోన్</string>
     <string name="touch_zone_center">మధ్య ట్యాప్</string>
     <string name="touch_zone_action">%1$s: %2$s. కాన్ఫిగర్ చేయడానికి ట్యాప్ చేయండి.</string>
-    <string name="control_assignment_label">%1$s\n%2$s</string>
     <string name="swipe_gestures">స్వైప్ జెస్చర్‌లు</string>
     <string name="tap_a_swipe_to_configure">ఏది తెరవాలో ఎంచుకోవడానికి ఒక దిశను ట్యాప్ చేయండి</string>
     <string name="swipe_gesture_up">పైకి స్వైప్</string>
@@ -2180,8 +2171,6 @@
     <string name="color_picker_current">ప్రస్తుతం: %s</string>
     <string name="drawer_version_format">వెర్షన్ %1$s</string>
     <string name="drawer_tagline">Wear OS కోసం Companion App</string>
-    <string name="drawer_about_heading">గురించి</string>
-    <string name="drawer_about_summary">మీ Wear OS వాచ్ నుండి ఫోన్‌లోని సంగీతాన్ని నియంత్రించడానికి Svartifoss అనుమతిస్తుంది — మీ పరికరానికి సరిపోయే పూర్తిగా అనుకూలీకరించగల remote‌తో.</string>
     <string name="drawer_name_heading">పేరు</string>
     <string name="drawer_name_meaning">Icelandic‌లో Svartifoss అంటే “Black Falls” — Vatnajökull National Park‌లో ముదురు basalt స్తంభాలు సన్నని జలపాతాన్ని చుట్టుముట్టే ఆ జలపాతం పేరుతో పిలవబడింది. రాతిపై ప్రవహించే నీటిలా సంగీతం యాప్ ద్వారా ప్రవహిస్తుంది.</string>
     <string name="drawer_support_heading">మద్దతు</string>
@@ -2204,7 +2193,6 @@
     <string name="picker_play_with_app">ఒక app‌తో ప్లే చేయి</string>
     <string name="picker_add_link">లింక్‌ను జోడించు</string>
     <string name="picker_add_link_desc">playlist, ఆల్బమ్ లేదా track పేస్ట్ చేయండి</string>
-    <string name="playlist_shortcuts_empty">ఇంకా streaming shortcuts లేవు — ఫోన్ యాప్ సెట్టింగ్స్‌లో జోడించండి</string>
     <string name="setting_playlist_shortcuts">స్ట్రీమింగ్ షార్ట్‌కట్‌లు</string>
     <string name="setting_playlist_shortcuts_description">వాచ్ నుండి share links‌ను YouTube Music, Spotify మరియు ఇతర streaming apps‌లో తెరవండి</string>
     <string name="setting_shortcut_artwork">షార్ట్‌కట్ artwork‌ను ఆన్‌లైన్‌లో పొందండి</string>
@@ -2258,11 +2246,8 @@
     <string name="setting_announcements_description">డెవలపర్ నుండి అప్పుడప్పుడు నోటిఫికేషన్లు — కొత్త releases, ముఖ్యమైన ప్రకటనలు. Firebase Cloud Messaging ద్వారా పంపబడతాయి; account లేదా user list ఏదీ లేదు. డిఫాల్ట్‌గా ఆన్; ఎప్పుడైనా ఆఫ్ చేయవచ్చు.</string>
     <string name="announcement_notification_channel">ప్రకటనలు</string>
     <string name="announcement_notification_fallback_title">Svartifoss</string>
-    <string name="playlist_shortcuts_help">ప్లేలిస్ట్, ఆల్బమ్ లేదా ట్రాక్‌ను నేరుగా Svartifoss‌కు share చేయండి, కాపీ చేసిన link‌ను paste చేయండి లేదా మాన్యువల్‌గా జోడించండి. వాచ్ దాన్ని తెరవమని ఫోన్‌ను అడుగుతుంది; service login అవసరం లేదు.</string>
     <string name="back">వెనుకకు</string>
     <string name="playlist_shortcuts_beta_badge">BETA</string>
-    <string name="playlist_shortcuts_intro_title">మీ సంగీతం, ఒక్క ట్యాప్ దూరంలో</string>
-    <string name="playlist_shortcuts_yours">మీ షార్ట్‌కట్‌లు</string>
     <string name="playlist_shortcuts_empty_hint">Share చేసిన ట్రాక్, ఆల్బమ్ లేదా ప్లేలిస్ట్ link‌ను జోడించి వాచ్‌లో అందుబాటులో ఉంచండి.</string>
     <string name="playlist_shortcuts_add">షార్ట్‌కట్ జోడించండి</string>
     <string name="playlist_shortcuts_paste">Link‌ను paste చేయండి</string>
@@ -2272,11 +2257,7 @@
     <string name="playlist_shortcuts_edit">షార్ట్‌కట్ సవరించండి</string>
     <string name="playlist_shortcut_save">షార్ట్‌కట్ సేవ్ చేయండి</string>
     <string name="playlist_shortcut_editor_hint">ఒక link‌ను paste చేయండి. Svartifoss దాని app మరియు content type‌ను స్వయంచాలకంగా గుర్తిస్తుంది.</string>
-    <string name="playlist_shortcut_detection_waiting">స్ట్రీమింగ్ link కోసం వేచి ఉంది</string>
-    <string name="playlist_shortcut_detection_waiting_hint">Spotify, YouTube Music, Apple Music, TIDAL, Deezer మరియు మరిన్ని మద్దతు పొందుతాయి.</string>
-    <string name="playlist_shortcut_detected_format">గుర్తించబడింది: %1$s • %2$s</string>
     <string name="playlist_shortcut_name_hint">పేరు</string>
-    <string name="playlist_shortcut_link_hint">Share link లేదా app URI</string>
     <string name="playlist_shortcut_play_choice">ప్రతిసారి ప్రారంభించేటప్పుడు మీరు వాచ్‌లో ప్లే లేదా షఫుల్ ఎంచుకుంటారు.</string>
     <string name="playlist_source_yt_music">YouTube Music</string>
     <string name="playlist_source_spotify">Spotify</string>
@@ -2315,9 +2296,6 @@
     <string name="playlist_shortcut_clipboard_invalid">Clipboard‌లో చెల్లుబాటు అయ్యే streaming link లేదు</string>
     <string name="playlist_shortcut_name_required">షార్ట్‌కట్ పేరు నమోదు చేయండి</string>
     <string name="playlist_shortcut_link_invalid">చెల్లుబాటు అయ్యే web link లేదా app URI నమోదు చేయండి</string>
-    <string name="playlist_shortcut_service_invalid">సర్వీస్‌ను గుర్తించడానికి చెల్లుబాటు అయ్యే link‌ను paste చేయండి</string>
-    <string name="playlist_shortcut_service_generic">అనుకూల link · Android యాప్‌ను ఎంచుకుంటుంది</string>
-    <string name="playlist_shortcut_service_installed">%1$s ఇన్‌స్టాల్ అయింది · దాని యాప్‌లో తెరవడానికి సిద్ధంగా ఉంది</string>
     <string name="playlist_shortcut_service_not_installed">%1$s ఇన్‌స్టాల్ కాలేదు · browser లేదా compatible app ఉపయోగించవచ్చు</string>
     <string name="playlist_shortcut_copy_name">%1$s కాపీ</string>
     <string name="playlist_shortcut_copy_name_numbered">%1$s కాపీ %2$d</string>
@@ -2341,14 +2319,8 @@
     <string name="update_available_title">Svartifoss %1$s అందుబాటులో ఉంది</string>
     <string name="update_notification_text">అప్‌డేట్ చేయడానికి ట్యాప్ చేయండి</string>
     <string name="update_available_action">అప్‌డేట్ అందుబాటులో ఉంది</string>
-    <string name="update_installed_phone">ఫోన్: %1$s</string>
-    <string name="update_installed_versions">ఫోన్: %1$s \u00b7 వాచ్: %2$s</string>
     <string name="update_watch_version_unknown">తెలియదు</string>
-    <string name="update_checking">అప్‌డేట్లను తనిఖీ చేస్తోంది\u2026</string>
-    <string name="update_check_failed">అప్‌డేట్లను తనిఖీ చేయలేకపోయాం. కనెక్షన్‌ను తనిఖీ చేసి మళ్లీ ప్రయత్నించండి.</string>
-    <string name="update_available_line">కొత్త వెర్షన్: %1$s (%2$s)</string>
     <string name="update_prerelease_marker">(ముందస్తు విడుదల)</string>
-    <string name="update_up_to_date">మీరు తాజా వెర్షన్‌లో ఉన్నారు (%1$s)</string>
     <string name="update_downloading">డౌన్‌లోడ్ అవుతోంది\u2026 %1$d%%</string>
     <string name="update_connecting_watch">వాచ్‌కు కనెక్ట్ అవుతోంది\u2026</string>
     <string name="update_transferring">వాచ్‌కు పంపుతోంది\u2026 %1$d%%</string>
@@ -2368,7 +2340,6 @@
     <string name="update_state_failed_sub">మీ కనెక్షన్‌ను తనిఖీ చేసి మళ్లీ ప్రయత్నించండి</string>
     <string name="update_device_phone">ఫోన్</string>
     <string name="update_device_watch">గడియారం</string>
-    <string name="update_versions_header">ఇన్‌స్టాల్ చేయப்பட்டது</string>
     <string name="update_whats_new">కొత్తది ఏమిటి</string>
     <string name="update_phone_button">ఫోన్‌ను అప్‌డేట్ చేయండి</string>
     <string name="update_installing">Installer తెరుస్తోంది\u2026</string>

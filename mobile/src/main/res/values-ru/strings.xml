@@ -138,7 +138,6 @@
     <string name="action_search">Поиск музыки</string>
     <string name="action_open_lyrics">Текст песни</string>
     <string name="group_playback_controls">Управление воспроизведением</string>
-    <string name="group_streaming_shortcuts">Треки, альбомы и плейлисты</string>
     <string name="pick_action">Выбрать действие</string>
     <string name="action_opens_more">Несколько вариантов</string>
     <string name="action_volume_up">Увеличить громкость</string>
@@ -152,7 +151,6 @@
     <string name="actions_intro">Смахните вверх в плеере на часах, чтобы открыть это меню.</string>
     <string name="actions_favorites_hint">Добавьте блок «Избранное», чтобы видеть эти действия на панели быстрого доступа.</string>
     <string name="shortcut_already_saved">Уже сохранено как «%1$s»</string>
-    <string name="actions_quick_panel_section">Быстрая панель</string>
     <string name="actions_watch_menu_section">Меню на часах</string>
     <plurals name="actions_list_summary">
         <item quantity="one">%1$d действие · Нажмите для редактирования · Удерживайте и перетаскивайте для изменения порядка</item>
@@ -167,8 +165,6 @@
     <string name="actions_empty">Действий пока нет. Используйте кнопку добавления, чтобы создать первое.</string>
     <string name="actions_add">Добавить действие</string>
     <string name="add_menu_title">Добавить в меню часов</string>
-    <string name="add_menu_subtitle">Выберите действие или вставьте ссылку на плейлист, альбом или трек.</string>
-    <string name="add_menu_link_hint">Ссылка (Spotify, YouTube Music, Deezer…)</string>
     <string name="add_menu_paste">Вставить</string>
     <string name="add_menu_get_name">Получить название по ссылке</string>
     <string name="add_menu_looking_up">Поиск названия…</string>
@@ -177,9 +173,6 @@
     <string name="add_menu_add">Добавить в меню</string>
     <string name="add_menu_already">«%1$s» уже в меню</string>
     <string name="add_menu_saved_title">Сохранённые ярлыки</string>
-    <string name="add_menu_actions_title">Выберите действие</string>
-    <string name="add_menu_actions_desc">Воспроизведение, громкость, экраны часов, приложения, Tasker…</string>
-    <string name="add_menu_or_link">Или добавьте ссылку</string>
     <string name="add_link_title">Добавить ссылку</string>
     <string name="add_link_subtitle">Вставьте ссылку на плейлист, альбом или трек. Она сохранится в ярлыках стриминга и будет использована сразу.</string>
     <string name="add_link_use">Использовать эту ссылку</string>
@@ -195,7 +188,6 @@
     <string name="touch_zone_right">Правая зона</string>
     <string name="touch_zone_center">Касание в центре</string>
     <string name="touch_zone_action">%1$s: %2$s. Нажмите для настройки.</string>
-    <string name="control_assignment_label">%1$s\n%2$s</string>
 
     <string name="swipe_gestures">ЖЕСТЫ СВАЙПОВ</string>
     <string name="tap_a_swipe_to_configure">Коснитесь направления, чтобы выбрать, что оно открывает</string>
@@ -1398,8 +1390,6 @@
 
     <string name="drawer_version_format">Версия %1$s</string>
     <string name="drawer_tagline">Приложение-компаньон для Wear OS</string>
-    <string name="drawer_about_heading">О приложении</string>
-    <string name="drawer_about_summary">Svartifoss позволяет управлять музыкой на телефоне с ваших часов Wear OS — с полностью настраиваемым пультом, адаптированным под ваше устройство.</string>
     <string name="drawer_name_heading">Название</string>
     <string name="drawer_name_meaning">Svartifoss означает «Чёрный водопад» на исландском языке — назван в честь водопада в национальном парке Ватнайёкюдль, где тёмные базальтовые колонны обрамляют узкий каскад. Как вода по камню, музыка течёт через приложение.</string>
     <string name="drawer_support_heading">Поддержка</string>
@@ -1423,7 +1413,6 @@
     <string name="picker_play_with_app">Воспроизвести в приложении</string>
     <string name="picker_add_link">Добавить ссылку</string>
     <string name="picker_add_link_desc">Вставьте плейлист, альбом или трек</string>
-    <string name="playlist_shortcuts_empty">Пока нет ярлыков стриминга — добавьте их в настройках приложения на телефоне</string>
     <string name="setting_playlist_shortcuts">Ярлыки стриминга</string>
     <string name="setting_playlist_shortcuts_description">Открывать ссылки, отправленные с часов, в YouTube Music, Spotify и других стриминговых приложениях</string>
     <string name="setting_shortcut_artwork">Получать обложки ярлыков онлайн</string>
@@ -1463,11 +1452,8 @@
     <string name="setting_announcements_description">Периодические уведомления от разработчика — новые релизы, важные объявления. Отправляются через Firebase Cloud Messaging; аккаунт или список пользователей не используются. Включено по умолчанию; отключите в любое время.</string>
     <string name="announcement_notification_channel">Анонсы</string>
     <string name="announcement_notification_fallback_title">Svartifoss</string>
-    <string name="playlist_shortcuts_help">Поделитесь плейлистом, альбомом или треком напрямую в Svartifoss, вставьте скопированную ссылку или добавьте её вручную. Часы просят телефон открыть её; вход в сервис не требуется.</string>
     <string name="back">Назад</string>
     <string name="playlist_shortcuts_beta_badge">БЕТА</string>
-    <string name="playlist_shortcuts_intro_title">Ваша музыка в одно касание</string>
-    <string name="playlist_shortcuts_yours">Ваши ярлыки</string>
     <string name="playlist_shortcuts_empty_hint">Добавьте ссылку на общий трек, альбом или плейлист, чтобы сделать её доступной на ваших часах.</string>
     <string name="playlist_shortcuts_add">Добавить ярлык</string>
     <string name="playlist_shortcuts_paste">Вставить ссылку</string>
@@ -1477,11 +1463,7 @@
     <string name="playlist_shortcuts_edit">Изменить ярлык</string>
     <string name="playlist_shortcut_save">Сохранить ярлык</string>
     <string name="playlist_shortcut_editor_hint">Вставьте ссылку. Svartifoss автоматически определяет приложение и тип контента.</string>
-    <string name="playlist_shortcut_detection_waiting">Ожидание ссылки стриминга</string>
-    <string name="playlist_shortcut_detection_waiting_hint">Поддерживаются Spotify, YouTube Music, Apple Music, TIDAL, Deezer и другие.</string>
-    <string name="playlist_shortcut_detected_format">Обнаружено: %1$s • %2$s</string>
     <string name="playlist_shortcut_name_hint">Название</string>
-    <string name="playlist_shortcut_link_hint">Ссылка или URI приложения</string>
     <string name="playlist_shortcut_play_choice">Каждый раз при запуске вы выбираете на часах «Воспроизвести» или «Перемешать».</string>
     <string name="playlist_source_yt_music">YouTube Music</string>
     <string name="playlist_source_spotify">Spotify</string>
@@ -1522,9 +1504,6 @@
     <string name="playlist_shortcut_clipboard_invalid">Буфер обмена не содержит действительную ссылку стриминга</string>
     <string name="playlist_shortcut_name_required">Введите название ярлыка</string>
     <string name="playlist_shortcut_link_invalid">Введите действительную веб-ссылку или URI приложения</string>
-    <string name="playlist_shortcut_service_invalid">Вставьте действительную ссылку, чтобы определить её сервис</string>
-    <string name="playlist_shortcut_service_generic">Совместимая ссылка · Android выберет приложение</string>
-    <string name="playlist_shortcut_service_installed">%1$s установлено · Готово к открытию в своём приложении</string>
     <string name="playlist_shortcut_service_not_installed">%1$s не установлено · Можно использовать браузер или совместимое приложение</string>
     <string name="playlist_shortcut_copy_name">%1$s копия</string>
     <string name="playlist_shortcut_copy_name_numbered">%1$s копия %2$d</string>
@@ -1551,14 +1530,8 @@
     <string name="update_available_title">Доступна версия Svartifoss %1$s</string>
     <string name="update_notification_text">Нажмите для обновления</string>
     <string name="update_available_action">Доступно обновление</string>
-    <string name="update_installed_phone">Телефон: %1$s</string>
-    <string name="update_installed_versions">Телефон: %1$s · Часы: %2$s</string>
     <string name="update_watch_version_unknown">неизвестно</string>
-    <string name="update_checking">Проверка обновлений…</string>
-    <string name="update_check_failed">Не удалось проверить обновления. Проверьте соединение и попробуйте снова.</string>
-    <string name="update_available_line">Новая версия: %1$s (%2$s)</string>
     <string name="update_prerelease_marker">(предварительная версия)</string>
-    <string name="update_up_to_date">У вас последняя версия (%1$s)</string>
     <string name="update_downloading">Скачивание… %1$d%%</string>
     <string name="update_connecting_watch">Подключение к часам…</string>
     <string name="update_transferring">Отправка на часы… %1$d%%</string>
@@ -1580,7 +1553,6 @@
     <string name="update_state_failed_sub">Проверьте соединение и попробуйте снова</string>
     <string name="update_device_phone">Телефон</string>
     <string name="update_device_watch">Часы</string>
-    <string name="update_versions_header">Установлено</string>
     <string name="update_whats_new">Что нового</string>
     <string name="update_phone_button">Обновить телефон</string>
     <string name="update_installing">Открытие установщика…</string>
@@ -2375,7 +2347,6 @@
     <string name="action_search_empty">Нет действий, соответствующих поиску.</string>
     <string name="control_assignment_tap">Нажатие: %1$s</string>
     <string name="control_assignment_hold">Удержание: %1$s</string>
-    <string name="control_assignment_both">Нажатие: %1$s · Удержание: %2$s</string>
     <string name="category_wf_screen_behavior">Поведение экрана</string>
     <string name="category_wf_player_progress">Прогресс, перемотка и время</string>
     <string name="category_wf_metadata">Содержимое циферблата «Метаданные»</string>

@@ -145,7 +145,6 @@
     <string name="action_search">Leita að tónlist</string>
     <string name="action_open_lyrics">Textar</string>
     <string name="group_playback_controls">Spilunarstýringar</string>
-    <string name="group_streaming_shortcuts">Lög, plötur og lagalistar</string>
     <string name="pick_action">Veldu aðgerð</string>
     <string name="action_opens_more">Margir valkostir</string>
     <string name="action_volume_up">Hækka hljóðstyrk</string>
@@ -159,7 +158,6 @@
     <string name="actions_intro">Strjúktu upp í spilaranum á úrinu til að opna þessa valmynd.</string>
     <string name="actions_favorites_hint">Bættu við Eftirlæti til að sjá þessar aðgerðir á flýtispjaldinu.</string>
     <string name="shortcut_already_saved">Þegar vistað sem „%1$s“</string>
-    <string name="actions_quick_panel_section">Flýtispjald</string>
     <string name="actions_watch_menu_section">Valmynd á úri</string>
     <plurals name="actions_list_summary">
         <item quantity="one">%1$d aðgerð · Ýttu til að breyta · Haltu inni og dragðu til að endurraða</item>
@@ -172,8 +170,6 @@
     <string name="actions_empty">Engar aðgerðir ennþá. Notaðu bæta við-hnappinn til að búa til þá fyrstu.</string>
     <string name="actions_add">Bæta við aðgerð</string>
     <string name="add_menu_title">Bæta við valmynd úrsins</string>
-    <string name="add_menu_subtitle">Veldu aðgerð, eða límdu tengil á lagalista, plötu eða lag.</string>
-    <string name="add_menu_link_hint">Tengill (Spotify, YouTube Music, Deezer …)</string>
     <string name="add_menu_paste">Líma</string>
     <string name="add_menu_get_name">Sækja nafn úr tengli</string>
     <string name="add_menu_looking_up">Leita að nafni …</string>
@@ -182,9 +178,6 @@
     <string name="add_menu_add">Bæta við valmynd</string>
     <string name="add_menu_already">„%1$s“ er þegar í valmyndinni</string>
     <string name="add_menu_saved_title">Vistaðar flýtileiðir</string>
-    <string name="add_menu_actions_title">Veldu aðgerð</string>
-    <string name="add_menu_actions_desc">Afspilun, hljóðstyrkur, úrskjáir, öpp, Tasker …</string>
-    <string name="add_menu_or_link">Eða bættu við tengli</string>
     <string name="add_link_title">Bæta við tengli</string>
     <string name="add_link_subtitle">Límdu tengil á lagalista, plötu eða lag. Hann er vistaður í streymisflýtileiðum og notaður strax.</string>
     <string name="add_link_use">Nota þennan tengil</string>
@@ -200,7 +193,6 @@
     <string name="touch_zone_right">Hægra svæði</string>
     <string name="touch_zone_center">Miðjuýti</string>
     <string name="touch_zone_action">%1$s: %2$s. Ýttu til að stilla.</string>
-    <string name="control_assignment_label">%1$s\n%2$s</string>
 
     <string name="swipe_gestures">STROKHREYFINGAR</string>
     <string name="tap_a_swipe_to_configure">Ýttu á átt til að velja hvað hún opnar</string>
@@ -2110,8 +2102,6 @@
 
     <string name="drawer_version_format">Útgáfa %1$s</string>
     <string name="drawer_tagline">Fylgiforrit fyrir Wear OS</string>
-    <string name="drawer_about_heading">Um</string>
-    <string name="drawer_about_summary">Svartifoss gerir þér kleift að stýra tónlist í símanum þínum frá Wear OS-úrinu þínu — með fullkomlega sérsniðinni fjarstýringu löguð að tækinu þínu.</string>
     <string name="drawer_name_heading">Nafnið</string>
     <string name="drawer_name_meaning">Svartifoss þýðir bókstaflega „svarti fossinn“ á íslensku — nefndur eftir fossinum í Vatnajökulsþjóðgarði, þar sem dökkir stuðlabergsdrangar umgirða mjóa flúð. Líkt og vatn yfir stein flæðir tónlist í gegnum appið.</string>
     <string name="drawer_support_heading">Stuðningur</string>
@@ -2135,7 +2125,6 @@
     <string name="picker_play_with_app">Spila með appi</string>
     <string name="picker_add_link">Bæta við tengli</string>
     <string name="picker_add_link_desc">Límdu lagalista, plötu eða lag</string>
-    <string name="playlist_shortcuts_empty">Engar streymisflýtileiðir ennþá — bættu þeim við í stillingum símaappsins</string>
     <string name="setting_playlist_shortcuts">Streymisflýtileiðir</string>
     <string name="setting_playlist_shortcuts_description">Opna deilda tengla frá úrinu í YouTube Music, Spotify og öðrum streymisöppum</string>
     <string name="setting_shortcut_artwork">Sækja myndverk flýtileiða á netinu</string>
@@ -2183,11 +2172,8 @@
     <string name="setting_announcements_description">Stöku tilkynningar frá forritaranum — nýjar útgáfur, mikilvægar tilkynningar. Sendar með Firebase Cloud Messaging; enginn reikningur eða notendalisti kemur við sögu. Virkt sjálfgefið; slökktu á því hvenær sem er.</string>
     <string name="announcement_notification_channel">Tilkynningar</string>
     <string name="announcement_notification_fallback_title">Svartifoss</string>
-    <string name="playlist_shortcuts_help">Deildu lagalista, plötu eða lagi beint til Svartifoss, límdu afritaðan tengil, eða bættu einum við handvirkt. Úrið biður símann um að opna hann; engin innskráning hjá þjónustu er nauðsynleg.</string>
     <string name="back">Til baka</string>
     <string name="playlist_shortcuts_beta_badge">BETA</string>
-    <string name="playlist_shortcuts_intro_title">Tónlistin þín, eitt ýti í burtu</string>
-    <string name="playlist_shortcuts_yours">Flýtileiðirnar þínar</string>
     <string name="playlist_shortcuts_empty_hint">Bættu við deildum tengli á lag, plötu eða lagalista til að gera hann tiltækan á úrinu þínu.</string>
     <string name="playlist_shortcuts_add">Bæta við flýtileið</string>
     <string name="playlist_shortcuts_paste">Líma tengil</string>
@@ -2197,11 +2183,7 @@
     <string name="playlist_shortcuts_edit">Breyta flýtileið</string>
     <string name="playlist_shortcut_save">Vista flýtileið</string>
     <string name="playlist_shortcut_editor_hint">Límdu einn tengil. Svartifoss auðkennir appið og efnistegundina sjálfkrafa.</string>
-    <string name="playlist_shortcut_detection_waiting">Bíður eftir streymistengli</string>
-    <string name="playlist_shortcut_detection_waiting_hint">Spotify, YouTube Music, Apple Music, TIDAL, Deezer og fleira er stutt.</string>
-    <string name="playlist_shortcut_detected_format">Greint: %1$s • %2$s</string>
     <string name="playlist_shortcut_name_hint">Nafn</string>
-    <string name="playlist_shortcut_link_hint">Deilingartengill eða app-vistfang</string>
     <string name="playlist_shortcut_play_choice">Þú velur Spila eða Stokka á úrinu í hvert sinn sem þú byrjar.</string>
     <string name="playlist_source_yt_music">YouTube Music</string>
     <string name="playlist_source_spotify">Spotify</string>
@@ -2240,9 +2222,6 @@
     <string name="playlist_shortcut_clipboard_invalid">Klippiborðið inniheldur ekki gildan streymistengil</string>
     <string name="playlist_shortcut_name_required">Sláðu inn nafn flýtileiðar</string>
     <string name="playlist_shortcut_link_invalid">Sláðu inn gildan vefslóð eða app-vistfang</string>
-    <string name="playlist_shortcut_service_invalid">Límdu gildan tengil til að greina þjónustu hans</string>
-    <string name="playlist_shortcut_service_generic">Samhæfur tengill · Android velur app</string>
-    <string name="playlist_shortcut_service_installed">%1$s uppsett · Tilbúið til að opna í sínu appi</string>
     <string name="playlist_shortcut_service_not_installed">%1$s ekki uppsett · Hægt er að nota vafra eða samhæft app</string>
     <string name="playlist_shortcut_copy_name">%1$s afrit</string>
     <string name="playlist_shortcut_copy_name_numbered">%1$s afrit %2$d</string>
@@ -2269,14 +2248,8 @@
     <string name="update_available_title">Svartifoss %1$s er tiltækt</string>
     <string name="update_notification_text">Ýttu til að uppfæra</string>
     <string name="update_available_action">Uppfærsla tiltæk</string>
-    <string name="update_installed_phone">Sími: %1$s</string>
-    <string name="update_installed_versions">Sími: %1$s · Úr: %2$s</string>
     <string name="update_watch_version_unknown">óþekkt</string>
-    <string name="update_checking">Athuga hvort uppfærslur séu til…</string>
-    <string name="update_check_failed">Ekki tókst að athuga hvort uppfærslur væru til. Athugaðu tenginguna þína og reyndu aftur.</string>
-    <string name="update_available_line">Ný útgáfa: %1$s (%2$s)</string>
     <string name="update_prerelease_marker">(forútgáfa)</string>
-    <string name="update_up_to_date">Þú ert með nýjustu útgáfuna (%1$s)</string>
     <string name="update_downloading">Sæki… %1$d%%</string>
     <string name="update_connecting_watch">Tengist úrinu…</string>
     <string name="update_transferring">Sendi á úrið… %1$d%%</string>
@@ -2298,7 +2271,6 @@
     <string name="update_state_failed_sub">Athugaðu tenginguna þína og reyndu aftur</string>
     <string name="update_device_phone">Sími</string>
     <string name="update_device_watch">Úr</string>
-    <string name="update_versions_header">Uppsett</string>
     <string name="update_whats_new">Nýjungar</string>
     <string name="update_phone_button">Uppfæra síma</string>
     <string name="update_installing">Opna uppsetningarforritið…</string>
@@ -2378,7 +2350,6 @@
     <string name="action_search_empty">Engin aðgerð samsvarar leitinni.</string>
     <string name="control_assignment_tap">Ýta: %1$s</string>
     <string name="control_assignment_hold">Halda: %1$s</string>
-    <string name="control_assignment_both">Ýta: %1$s · Halda: %2$s</string>
     <string name="category_wf_screen_behavior">Hegðun skjás</string>
     <string name="category_wf_player_progress">Framvinda, leit &amp; tími</string>
     <string name="category_wf_metadata">Innihald Metadata-úrskífu</string>

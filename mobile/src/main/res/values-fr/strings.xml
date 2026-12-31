@@ -156,7 +156,6 @@ comme l’eau à travers la pierre.
     <string name="action_search">Rechercher de la musique</string>
     <string name="action_open_lyrics">Paroles</string>
     <string name="group_playback_controls">Commandes de lecture</string>
-    <string name="group_streaming_shortcuts">Titres, albums et playlists</string>
     <string name="pick_action">Choisir une action</string>
     <string name="action_search_hint">Rechercher dans cette liste</string>
     <string name="action_search_empty">Aucune action ne correspond à cette recherche.</string>
@@ -172,7 +171,6 @@ comme l’eau à travers la pierre.
     <string name="actions_intro">Balayez le lecteur de la montre vers le haut pour ouvrir ce menu.</string>
     <string name="actions_favorites_hint">Ajoutez le bloc Favoris pour voir ces actions dans le panneau rapide.</string>
     <string name="shortcut_already_saved">Déjà enregistré sous « %1$s »</string>
-    <string name="actions_quick_panel_section">Panneau rapide</string>
     <string name="actions_watch_menu_section">Menu sur la montre</string>
     <plurals name="actions_list_summary">
         <item quantity="one">%1$d action · Touchez pour modifier · Maintenez et faites glisser pour réordonner</item>
@@ -185,8 +183,6 @@ comme l’eau à travers la pierre.
     <string name="actions_empty">Aucune action pour le moment. Utilisez le bouton d’ajout pour créer la première.</string>
     <string name="actions_add">Ajouter une action</string>
     <string name="add_menu_title">Ajouter au menu de la montre</string>
-    <string name="add_menu_subtitle">Choisissez une action, ou collez un lien de playlist, d’album ou de titre.</string>
-    <string name="add_menu_link_hint">Lien (Spotify, YouTube Music, Deezer…)</string>
     <string name="add_menu_paste">Coller</string>
     <string name="add_menu_get_name">Obtenir le nom depuis le lien</string>
     <string name="add_menu_looking_up">Recherche du nom…</string>
@@ -195,9 +191,6 @@ comme l’eau à travers la pierre.
     <string name="add_menu_add">Ajouter au menu</string>
     <string name="add_menu_already">« %1$s » est déjà dans le menu</string>
     <string name="add_menu_saved_title">Raccourcis enregistrés</string>
-    <string name="add_menu_actions_title">Choisir une action</string>
-    <string name="add_menu_actions_desc">Lecture, volume, écrans de la montre, applications, Tasker…</string>
-    <string name="add_menu_or_link">Ou ajouter un lien</string>
     <string name="add_link_title">Ajouter un lien</string>
     <string name="add_link_subtitle">Collez un lien de playlist, d’album ou de titre. Il est enregistré dans les raccourcis de streaming et utilisé immédiatement.</string>
     <string name="add_link_use">Utiliser ce lien</string>
@@ -208,7 +201,6 @@ comme l’eau à travers la pierre.
     <string name="physical_buttons_unavailable">Cette montre n’a signalé aucun bouton physique configurable.</string>
     <string name="control_assignment_tap">Appui : %1$s</string>
     <string name="control_assignment_hold">Maintien : %1$s</string>
-    <string name="control_assignment_both">Appui : %1$s · Maintien : %2$s</string>
     <string name="tap_a_zone_to_configure">Touchez une zone de la montre pour lui attribuer une action</string>
     <string name="touch_zone_top">Zone supérieure</string>
     <string name="touch_zone_bottom">Zone inférieure</string>
@@ -216,7 +208,6 @@ comme l’eau à travers la pierre.
     <string name="touch_zone_right">Zone droite</string>
     <string name="touch_zone_center">Appui au centre</string>
     <string name="touch_zone_action">%1$s : %2$s. Touchez pour configurer.</string>
-    <string name="control_assignment_label">%1$s\n%2$s</string>
 
     <string name="swipe_gestures">GESTES DE BALAYAGE</string>
     <string name="tap_a_swipe_to_configure">Touchez une direction pour choisir ce qu’elle ouvre</string>
@@ -2174,8 +2165,6 @@ Chaque fois que Vibration Center fait vibrer la montre, Svartifoss affiche une f
 
     <string name="drawer_version_format">Version %1$s</string>
     <string name="drawer_tagline">Application compagnon pour Wear OS</string>
-    <string name="drawer_about_heading">À propos</string>
-    <string name="drawer_about_summary">Svartifoss vous permet de contrôler la musique de votre téléphone depuis votre montre Wear OS — avec une télécommande entièrement personnalisable adaptée à votre appareil.</string>
     <string name="drawer_name_heading">Le nom</string>
     <string name="drawer_name_meaning">Svartifoss signifie « Chutes noires » en islandais — le nom vient de la cascade du parc national du Vatnajökull, où des colonnes de basalte sombre encadrent une étroite chute d’eau. Comme l’eau sur la pierre, la musique s’écoule à travers l’application.</string>
     <string name="drawer_support_heading">Assistance</string>
@@ -2199,7 +2188,6 @@ Chaque fois que Vibration Center fait vibrer la montre, Svartifoss affiche une f
     <string name="picker_play_with_app">Lire avec une application</string>
     <string name="picker_add_link">Ajouter un lien</string>
     <string name="picker_add_link_desc">Coller une playlist, un album ou un titre</string>
-    <string name="playlist_shortcuts_empty">Aucun raccourci de streaming pour le moment — ajoutez-en dans les paramètres de l’application du téléphone</string>
     <string name="setting_playlist_shortcuts">Raccourcis de streaming</string>
     <string name="setting_playlist_shortcuts_description">Ouvrir depuis la montre les liens partagés dans YouTube Music, Spotify et d’autres applications de streaming</string>
     <string name="setting_shortcut_artwork">Récupérer en ligne l’illustration des raccourcis</string>
@@ -2253,11 +2241,8 @@ Chaque fois que Vibration Center fait vibrer la montre, Svartifoss affiche une f
     <string name="setting_announcements_description">Notifications occasionnelles du développeur — nouvelles versions, avis importants. Envoyées via Firebase Cloud Messaging ; aucun compte ni liste d’utilisateurs n’est impliqué. Activé par défaut ; vous pouvez les désactiver à tout moment.</string>
     <string name="announcement_notification_channel">Annonces</string>
     <string name="announcement_notification_fallback_title">Svartifoss</string>
-    <string name="playlist_shortcuts_help">Partagez directement une playlist, un album ou un titre avec Svartifoss, collez un lien copié ou ajoutez-en un manuellement. La montre demande au téléphone de l’ouvrir ; aucune connexion au service n’est nécessaire.</string>
     <string name="back">Retour</string>
     <string name="playlist_shortcuts_beta_badge">BÊTA</string>
-    <string name="playlist_shortcuts_intro_title">Votre musique à portée d’un toucher</string>
-    <string name="playlist_shortcuts_yours">Vos raccourcis</string>
     <string name="playlist_shortcuts_empty_hint">Ajoutez le lien partagé d’un titre, d’un album ou d’une playlist pour le rendre disponible sur votre montre.</string>
     <string name="playlist_shortcuts_add">Ajouter un raccourci</string>
     <string name="playlist_shortcuts_paste">Coller le lien</string>
@@ -2267,11 +2252,7 @@ Chaque fois que Vibration Center fait vibrer la montre, Svartifoss affiche une f
     <string name="playlist_shortcuts_edit">Modifier le raccourci</string>
     <string name="playlist_shortcut_save">Enregistrer le raccourci</string>
     <string name="playlist_shortcut_editor_hint">Collez un seul lien. Svartifoss identifie automatiquement son application et son type de contenu.</string>
-    <string name="playlist_shortcut_detection_waiting">En attente d’un lien de streaming</string>
-    <string name="playlist_shortcut_detection_waiting_hint">Spotify, YouTube Music, Apple Music, TIDAL, Deezer et d’autres services sont pris en charge.</string>
-    <string name="playlist_shortcut_detected_format">Détecté : %1$s • %2$s</string>
     <string name="playlist_shortcut_name_hint">Nom</string>
-    <string name="playlist_shortcut_link_hint">Lien de partage ou URI de l’application</string>
     <string name="playlist_shortcut_play_choice">Vous choisissez Lecture ou Aléatoire sur la montre à chaque lancement.</string>
     <string name="playlist_source_yt_music">YouTube Music</string>
     <string name="playlist_source_spotify">Spotify</string>
@@ -2310,9 +2291,6 @@ Chaque fois que Vibration Center fait vibrer la montre, Svartifoss affiche une f
     <string name="playlist_shortcut_clipboard_invalid">Le presse-papiers ne contient aucun lien de streaming valide</string>
     <string name="playlist_shortcut_name_required">Saisissez un nom de raccourci</string>
     <string name="playlist_shortcut_link_invalid">Saisissez un lien Web ou une URI d’application valide</string>
-    <string name="playlist_shortcut_service_invalid">Collez un lien valide pour détecter son service</string>
-    <string name="playlist_shortcut_service_generic">Lien compatible · Android choisira une application</string>
-    <string name="playlist_shortcut_service_installed">%1$s installé · Prêt à s’ouvrir dans son application</string>
     <string name="playlist_shortcut_service_not_installed">%1$s non installé · Un navigateur ou une application compatible peut être utilisé</string>
     <string name="playlist_shortcut_copy_name">Copie de %1$s</string>
     <string name="playlist_shortcut_copy_name_numbered">Copie %2$d de %1$s</string>
@@ -2339,14 +2317,8 @@ Chaque fois que Vibration Center fait vibrer la montre, Svartifoss affiche une f
     <string name="update_available_title">Svartifoss %1$s est disponible</string>
     <string name="update_notification_text">Touchez pour mettre à jour</string>
     <string name="update_available_action">Mise à jour disponible</string>
-    <string name="update_installed_phone">Téléphone : %1$s</string>
-    <string name="update_installed_versions">Téléphone : %1$s · Montre : %2$s</string>
     <string name="update_watch_version_unknown">inconnue</string>
-    <string name="update_checking">Recherche de mises à jour…</string>
-    <string name="update_check_failed">Impossible de rechercher les mises à jour. Vérifiez votre connexion et réessayez.</string>
-    <string name="update_available_line">Nouvelle version : %1$s (%2$s)</string>
     <string name="update_prerelease_marker">(préversion)</string>
-    <string name="update_up_to_date">Vous utilisez la dernière version (%1$s)</string>
     <string name="update_downloading">Téléchargement… %1$d%%</string>
     <string name="update_connecting_watch">Connexion à la montre…</string>
     <string name="update_transferring">Envoi vers la montre… %1$d%%</string>
@@ -2368,7 +2340,6 @@ Chaque fois que Vibration Center fait vibrer la montre, Svartifoss affiche une f
     <string name="update_state_failed_sub">Vérifiez votre connexion et réessayez</string>
     <string name="update_device_phone">Téléphone</string>
     <string name="update_device_watch">Montre</string>
-    <string name="update_versions_header">Installée</string>
     <string name="update_whats_new">Nouveautés</string>
     <string name="update_phone_button">Mettre à jour le téléphone</string>
     <string name="update_installing">Ouverture du programme d’installation…</string>

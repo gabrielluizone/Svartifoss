@@ -31,14 +31,22 @@ object DrawerSupportSection {
         header.findViewById<MaterialButton>(R.id.drawer_support_button)?.apply {
             iconTint = ColorStateList.valueOf(ContextCompat.getColor(context, R.color.svtfs_on_surface))
             setOnClickListener {
-                activity.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(BUY_ME_A_COFFEE_URL)))
+                openLink(activity, BUY_ME_A_COFFEE_URL)
             }
         }
 
         // ic_kofi is deliberately left untinted - it's a real, multi-colour brand mark (see its
         // own comment), not a template glyph.
         header.findViewById<View>(R.id.drawer_kofi_button)?.setOnClickListener {
-            activity.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(KOFI_URL)))
+            openLink(activity, KOFI_URL)
+        }
+    }
+
+    /** A phone with no browser has nothing to open the page with; that must not crash the drawer. */
+    private fun openLink(activity: android.app.Activity, url: String) {
+        try {
+            activity.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
+        } catch (_: android.content.ActivityNotFoundException) {
         }
     }
 }

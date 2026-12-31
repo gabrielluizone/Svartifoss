@@ -661,7 +661,6 @@
     <string name="action_search">بەدوای مۆسیقادا بگەڕێ</string>
     <string name="action_open_lyrics">دەقی گۆرانی</string>
     <string name="group_playback_controls">کۆنترۆڵەکانی پخش</string>
-    <string name="group_streaming_shortcuts">تراک، ئەلبوم و playlist ـەکان</string>
     <string name="pick_action">کردار هەڵبژێرە</string>
     <string name="action_search_hint">لە هەموو کردارەکان بگەڕێ</string>
     <string name="action_search_empty">هیچ کردارێک لەگەڵ ئەم گەڕانە ناگونجێت.</string>
@@ -677,7 +676,6 @@
     <string name="actions_intro">بۆ کردنەوەی ئەم پێڕستە لە لێدەری کاتژمێرەکەدا بۆ سەرەوە ڕابکێشە.</string>
     <string name="actions_favorites_hint">بەشی دڵخوازەکان زیاد بکە بۆ بینینی ئەم کردارانە لە پانێڵی خێرا.</string>
     <string name="shortcut_already_saved">پێشتر بە ناوی «%1$s» پاشەکەوت کراوە</string>
-    <string name="actions_quick_panel_section">quick panel</string>
     <string name="actions_watch_menu_section">مێنیو لەسەر کاتژمێر</string>
     <plurals name="actions_list_summary">
         <item quantity="one">%1$d کردار · بۆ دەستکاریکردن بدە · بۆ ڕیزکردنەوە درێژ لێبدە و ڕابکێشە</item>
@@ -690,8 +688,6 @@
     <string name="actions_empty">هێشتا هیچ کردارێک نییە. بۆ دروستکردنی یەکەم، دوگمەی زیادکردن بەکاربهێنە.</string>
     <string name="actions_add">کردار زیاد بکە</string>
     <string name="add_menu_title">زیادکردن بۆ مێنیوی کاتژمێر</string>
-    <string name="add_menu_subtitle">کردارێک هەڵبژێرە، یان لینکی playlist، ئەلبوم یان track بلکێنە.</string>
-    <string name="add_menu_link_hint">لینک (Spotify، YouTube Music، Deezer…)</string>
     <string name="add_menu_paste">لکاندن</string>
     <string name="add_menu_get_name">ناو لە لینکەوە وەربگرە</string>
     <string name="add_menu_looking_up">بەدوای ناودا دەگەڕێت…</string>
@@ -700,9 +696,6 @@
     <string name="add_menu_add">زیادکردن بۆ مێنیو</string>
     <string name="add_menu_already">“%1$s” پێشتر لە مێنیودایە</string>
     <string name="add_menu_saved_title">shortcut ـە پاشەکەوتکراوەکان</string>
-    <string name="add_menu_actions_title">کردارێک هەڵبژێرە</string>
-    <string name="add_menu_actions_desc">پخش، دەنگ، شاشەکانی کاتژمێر، ئەپەکان، Tasker…</string>
-    <string name="add_menu_or_link">یان لینکێک زیاد بکە</string>
     <string name="add_link_title">زیادکردنی لینک</string>
     <string name="add_link_subtitle">لینکی playlist، ئەلبوم یان track بلکێنە. لە streaming shortcut ـەکاندا پاشەکەوت دەکرێت و دەستبەجێ بەکاردێت.</string>
     <string name="add_link_use">ئەم لینکە بەکاربهێنە</string>
@@ -713,7 +706,6 @@
     <string name="physical_buttons_unavailable">ئەم کاتژمێرە هیچ دوگمەی فیزیکیی ڕێکخراوی ڕاپۆرت نەکردووە.</string>
     <string name="control_assignment_tap">دان: %1$s</string>
     <string name="control_assignment_hold">درێژ دان: %1$s</string>
-    <string name="control_assignment_both">دان: %1$s · درێژ دان: %2$s</string>
     <string name="tap_a_zone_to_configure">بۆ دیاریکردنی کردار، لە ناوچەیەک لەسەر کاتژمێر بدە</string>
     <string name="touch_zone_top">ناوچەی سەرەوە</string>
     <string name="touch_zone_bottom">ناوچەی خوارەوە</string>
@@ -721,7 +713,6 @@
     <string name="touch_zone_right">ناوچەی ڕاست</string>
     <string name="touch_zone_center">دان لە ناوەڕاست</string>
     <string name="touch_zone_action">%1$s: %2$s. بۆ ڕێکخستن بدە.</string>
-    <string name="control_assignment_label">%1$s\n%2$s</string>
     <string name="swipe_gestures">Gesture ـەکانی swipe</string>
     <string name="tap_a_swipe_to_configure">ئاراستەیەک بدە بۆ هەڵبژاردنی ئەوەی چی بکاتەوە</string>
     <string name="swipe_gesture_up">Swipe بۆ سەرەوە</string>
@@ -2180,8 +2171,6 @@
     <string name="color_picker_current">ئێستا: %s</string>
     <string name="drawer_version_format">وەشان %1$s</string>
     <string name="drawer_tagline">Companion App بۆ Wear OS</string>
-    <string name="drawer_about_heading">دەربارە</string>
-    <string name="drawer_about_summary">Svartifoss ڕێگەت پێدەدات مۆسیقای ناو مۆبایلەکەت لە کاتژمێری Wear OS کۆنترۆڵ بکەیت — بە remote ـێکی تەواو سازکراو بۆ ئامێرەکەت.</string>
     <string name="drawer_name_heading">ناو</string>
     <string name="drawer_name_meaning">Svartifoss بە زمانی Icelandic واتای “Black Falls” دەدات — ناوی ئەو ئاوشارەیە لە Vatnajökull National Park، کە ستوونە تاریکەکانی basalt لە دەوری ئاوشارێکی باریکن. وەک ئاوی سەر بەرد، مۆسیقا بەناو ئەپەکەدا دەڕوات.</string>
     <string name="drawer_support_heading">پشتگیری</string>
@@ -2204,7 +2193,6 @@
     <string name="picker_play_with_app">بە ئەپێک لێبدە</string>
     <string name="picker_add_link">زیادکردنی لینک</string>
     <string name="picker_add_link_desc">playlist، ئەلبوم یان track بلکێنە</string>
-    <string name="playlist_shortcuts_empty">هێشتا streaming shortcut نییە — لە ڕێکخستنەکانی phone app زیاد بکە</string>
     <string name="setting_playlist_shortcuts">Shortcut ـەکانی streaming</string>
     <string name="setting_playlist_shortcuts_description">share link ـەکان لە کاتژمێرەوە لە YouTube Music و Spotify و streaming app ـەکانی تر بکەرەوە</string>
     <string name="setting_shortcut_artwork">artwork ـی shortcut لە online وەربگرە</string>
@@ -2258,11 +2246,8 @@
     <string name="setting_announcements_description">ئاگادارکردنەوەی هەندێک جار لەلایەن گەشەپێدەرەوە — release ـی نوێ و ئاگاداری گرنگ. بە Firebase Cloud Messaging نێردرێن؛ هیچ account یان user list ـێک لە ئارادا نییە. بە بنەڕەت چالاکە؛ هەر کاتێک دەتوانیت ناچالاکی بکەیت.</string>
     <string name="announcement_notification_channel">ڕاگەیاندنەکان</string>
     <string name="announcement_notification_fallback_title">Svartifoss</string>
-    <string name="playlist_shortcuts_help">playlist یان album یان track ڕاستەوخۆ بۆ Svartifoss share بکە، link ـی کۆپیکراو paste بکە یان بەدەستی زیاد بکە. کاتژمێر داوا لە مۆبایل دەکات بیکاتەوە؛ service login پێویست نییە.</string>
     <string name="back">گەڕانەوە</string>
     <string name="playlist_shortcuts_beta_badge">BETA</string>
-    <string name="playlist_shortcuts_intro_title">مۆسیقاکەت، بە یەک لێدان</string>
-    <string name="playlist_shortcuts_yours">shortcut ـەکانت</string>
     <string name="playlist_shortcuts_empty_hint">link ـی track یان album یان playlist ـی share کراو زیاد بکە تا لە کاتژمێر بەردەست بێت.</string>
     <string name="playlist_shortcuts_add">shortcut زیاد بکە</string>
     <string name="playlist_shortcuts_paste">link paste بکە</string>
@@ -2272,11 +2257,7 @@
     <string name="playlist_shortcuts_edit">shortcut دەستکاری بکە</string>
     <string name="playlist_shortcut_save">shortcut پاشەکەوت بکە</string>
     <string name="playlist_shortcut_editor_hint">یەک link paste بکە. Svartifoss ئەپ و جۆری content ـەکەی خۆکارانە دەناسێتەوە.</string>
-    <string name="playlist_shortcut_detection_waiting">چاوەڕێی streaming link ـە</string>
-    <string name="playlist_shortcut_detection_waiting_hint">Spotify و YouTube Music و Apple Music و TIDAL و Deezer و زیاتر پشتگیریکراون.</string>
-    <string name="playlist_shortcut_detected_format">دۆزرایەوە: %1$s • %2$s</string>
     <string name="playlist_shortcut_name_hint">ناو</string>
-    <string name="playlist_shortcut_link_hint">Share link یان app URI</string>
     <string name="playlist_shortcut_play_choice">هەر جارێک دەستی پێدەکەیت، لەسەر کاتژمێر «پخش بکە» یان «Shuffle» هەڵدەبژێریت.</string>
     <string name="playlist_source_yt_music">YouTube Music</string>
     <string name="playlist_source_spotify">Spotify</string>
@@ -2315,9 +2296,6 @@
     <string name="playlist_shortcut_clipboard_invalid">clipboard streaming link ـێکی دروستی تێدا نییە</string>
     <string name="playlist_shortcut_name_required">ناوی shortcut بنووسە</string>
     <string name="playlist_shortcut_link_invalid">web link یان app URI ـێکی دروست بنووسە</string>
-    <string name="playlist_shortcut_service_invalid">link ـێکی دروست paste بکە بۆ ناسینەوەی خزمەتگوزاری</string>
-    <string name="playlist_shortcut_service_generic">link ـی گونجاو · Android ئەپێک هەڵدەبژێرێت</string>
-    <string name="playlist_shortcut_service_installed">%1$s دامەزراوە · ئامادەیە لە ئەپەکەی بکرێتەوە</string>
     <string name="playlist_shortcut_service_not_installed">%1$s دانەمەزراوە · browser یان ئەپێکی گونجاو دەتوانرێت بەکاربهێنرێت</string>
     <string name="playlist_shortcut_copy_name">کۆپی %1$s</string>
     <string name="playlist_shortcut_copy_name_numbered">کۆپی %1$s %2$d</string>
@@ -2341,14 +2319,8 @@
     <string name="update_available_title">Svartifoss %1$s بەردەستە</string>
     <string name="update_notification_text">بۆ نوێکردنەوە لێبدە</string>
     <string name="update_available_action">نوێکردنەوە بەردەستە</string>
-    <string name="update_installed_phone">مۆبایل: %1$s</string>
-    <string name="update_installed_versions">مۆبایل: %1$s \u00b7 کاتژمێر: %2$s</string>
     <string name="update_watch_version_unknown">نەزانراو</string>
-    <string name="update_checking">نوێکردنەوە دەپشکنرێت\u2026</string>
-    <string name="update_check_failed">نەتوانرا نوێکردنەوە بپشکنرێت. پەیوەندییەکەت بپشکنە و دووبارە هەوڵ بدە.</string>
-    <string name="update_available_line">وەشانی نوێ: %1$s (%2$s)</string>
     <string name="update_prerelease_marker">(پێش‌وەشان)</string>
-    <string name="update_up_to_date">لە نوێترین وەشانیت (%1$s)</string>
     <string name="update_downloading">دابەزاندن\u2026 %1$d%%</string>
     <string name="update_connecting_watch">پەیوەندی بە کاتژمێرەوە\u2026</string>
     <string name="update_transferring">ناردن بۆ کاتژمێر\u2026 %1$d%%</string>
@@ -2368,7 +2340,6 @@
     <string name="update_state_failed_sub">پەیوەندییەکەت بپشکنە و دووبارە هەوڵ بدە</string>
     <string name="update_device_phone">مۆبایل</string>
     <string name="update_device_watch">کاتژمێر</string>
-    <string name="update_versions_header">دامەزراو</string>
     <string name="update_whats_new">چی نوێیە</string>
     <string name="update_phone_button">مۆبایل نوێ بکەرەوە</string>
     <string name="update_installing">installer دەکرێتەوە\u2026</string>
