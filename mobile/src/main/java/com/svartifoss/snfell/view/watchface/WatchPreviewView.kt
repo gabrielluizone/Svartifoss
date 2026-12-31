@@ -129,6 +129,8 @@ import com.svartifoss.snfell.common.SeekGlyphs
 import com.svartifoss.snfell.common.SeekMarkerVisibility
 import com.svartifoss.snfell.common.TextBackdropSpec
 import com.svartifoss.snfell.common.VolumeFx
+import com.svartifoss.snfell.common.VolumePanelPlaces
+import com.svartifoss.snfell.common.SeekPanelPlaces
 import com.svartifoss.snfell.common.WaveClock
 import com.svartifoss.snfell.common.WavyProgress
 import com.svartifoss.snfell.common.TextBackdropStyle
@@ -7800,84 +7802,21 @@ class WatchPreviewView @JvmOverloads constructor(
         // composition here so the phone preview is faithful.
         drawPanelBackdrop(canvas, geometry, PreviewSurface.VOLUME)
         drawVolumeArc(canvas, geometry, dp)
-        val chromeColor = when (volumeStyle) {
-            "light" -> 0xFF111111.toInt()
-            "terminal" -> TERMINAL_GREEN
-            else -> Color.WHITE
-        }
-        val horizontalMeter = volumeLayout in setOf("meter", "meter_top", "meter_bottom")
-        val centeredMeter = face in TransportRow.faces && volumeLayout == "meter"
-        when {
-            volumeLayout == "basalt" -> {
-                // The watch puts the pair at the screen's sides, level with its middle.
-                drawIcon(canvas, commonR.drawable.action_volume_down,
-                        geometry.bounds.left + dp(18f), geometry.cy, dp(18f), chromeColor)
-                drawIcon(canvas, commonR.drawable.action_volume_up,
-                        geometry.bounds.right - dp(18f), geometry.cy, dp(18f), chromeColor)
-            }
-            horizontalMeter -> {
-                val diameter = geometry.radius * 2f
-                val iconY = geometry.cy + when {
-                    centeredMeter -> diameter * MeterShape.METER_STEP_Y
-                    volumeLayout == "meter_top" -> -dp(42f)
-                    volumeLayout == "meter_bottom" -> dp(42f)
-                    else -> dp(29f)
-                }
-                val offset = if (centeredMeter) diameter * MeterShape.METER_STEP_X else dp(72f)
-                drawIcon(canvas, commonR.drawable.action_volume_down,
-                        geometry.cx - offset, iconY, dp(20f), chromeColor)
-                drawIcon(canvas, commonR.drawable.action_volume_up,
-                        geometry.cx + offset, iconY, dp(20f), chromeColor)
-            }
-            volumeLayout in setOf("vertical_left", "vertical_right") -> {
-                val iconX = if (volumeLayout == "vertical_left") {
-                    geometry.bounds.left + dp(28f)
-                } else {
-                    geometry.bounds.right - dp(28f)
-                }
-                drawIcon(canvas, commonR.drawable.action_volume_up,
-                        iconX, geometry.cy - dp(66f), dp(18f), chromeColor)
-                drawIcon(canvas, commonR.drawable.action_volume_down,
-                        iconX, geometry.cy + dp(66f), dp(18f), chromeColor)
-            }
-            volumeLayout in setOf("edge_top", "edge_bottom") -> {
-                // The runtime rotates these short edge controls into a horizontal pair.
-                val iconY = if (volumeLayout == "edge_top") {
-                    geometry.bounds.top + dp(23f)
-                } else {
-                    geometry.bounds.bottom - dp(23f)
-                }
-                drawIcon(canvas, commonR.drawable.action_volume_down,
-                        geometry.cx - dp(54f), iconY, dp(18f), chromeColor)
-                drawIcon(canvas, commonR.drawable.action_volume_up,
-                        geometry.cx + dp(54f), iconY, dp(18f), chromeColor)
-            }
-            volumeLayout == "double_edge" -> {
-                drawIcon(canvas, commonR.drawable.action_volume_down,
-                        geometry.bounds.left + dp(23f), geometry.cy, dp(18f), chromeColor)
-                drawIcon(canvas, commonR.drawable.action_volume_up,
-                        geometry.bounds.right - dp(23f), geometry.cy, dp(18f), chromeColor)
-            }
-            else -> {
-                drawIcon(canvas, commonR.drawable.action_volume_up, geometry.cx,
-                        geometry.bounds.top + dp(21f), dp(20f), chromeColor)
-                drawIcon(canvas, commonR.drawable.action_volume_down, geometry.cx,
-                        geometry.bounds.bottom - dp(21f), dp(20f), chromeColor)
-            }
-        }
-        val readoutShiftY = when (volumeLayout) {
-            "meter" -> if (centeredMeter) geometry.radius * 2f * MeterShape.METER_READOUT_Y else -dp(16f)
-            "meter_top" -> dp(18f)
-            "meter_bottom" -> -dp(18f)
-            "basalt" -> dp(MeterShape.BASALT_READOUT_SHIFT_Y_DP)
-            else -> 0f
-        }
-        // The pillar stands where the readout would, so the readout steps aside to its right.
-        val readoutShiftX = if (volumeLayout == "pillar") {
-            dp(MeterShape.PILLAR_READOUT_SHIFT_X_DP)
-        } else {
-            0f
-        }
+        val chromeColor = if (volumeStyle == "terminal") TERMINAL_GREEN else Color.WHITE
+        // The glyphs and the percentage stand where the watch keeps them.
+        val centeredMeter = face in TransportRow.faces
+        val width = geometry.bounds.width() / dp(1f)
+        val height = geometry.bounds.height() / dp(1f)
+        val louder = VolumePanelPlaces.louder(volumeLayout, centeredMeter, width, height)
+        val quieter = VolumePanelPlaces.quieter(volumeLayout, centeredMeter, width, height)
+        val glyph = dp(VolumePanelPlaces.GLYPH_DP)
+        drawIcon(canvas, commonR.drawable.volume_icon_up_outline,
+                geometry.cx + dp(louder.x), geometry.cy + dp(louder.y), glyph, chromeColor)
+        drawIcon(canvas, commonR.drawable.volume_icon_down_outline,
+                geometry.cx + dp(quieter.x), geometry.cy + dp(quieter.y), glyph, chromeColor)
+        val readout = VolumePanelPlaces.readout(volumeLayout, centeredMeter, width, height)
+        val readoutShiftX = dp(readout.x)
+        val readoutShiftY = dp(readout.y)
         if (readoutShiftY != 0f || readoutShiftX != 0f) {
             canvas.save()
             canvas.translate(readoutShiftX, readoutShiftY)
@@ -7919,12 +7858,8 @@ class WatchPreviewView @JvmOverloads constructor(
         drawPanelBackdrop(canvas, geometry, PreviewSurface.SEEK)
         // Mirrors applySeekPanelLayout on the watch: the edge family keeps the bezel ring and only
         // scales its stroke, while the remaining layouts author their own meter geometry.
-        val edgeRing = seekLayout in setOf("edge", "edge_thin", "edge_thick", "edge_wave")
-        val strokeScale = when (seekLayout) {
-            "edge_thin" -> 0.5f
-            "edge_thick" -> 1.8f
-            else -> 1f
-        }
+        val edgeRing = seekLayout in SeekPanelPlaces.EDGE_LAYOUTS
+        val strokeScale = SeekPanelPlaces.edgeStroke(seekLayout)
         // A layout's seek style draws its own meter and plate, as on the watch.
         val skin = PanelSkins.of(seekStyle)
         val skinColors = PanelColors(progressAccent,
@@ -7976,13 +7911,7 @@ class WatchPreviewView @JvmOverloads constructor(
                 else -> drawPreviewSeekTimeline(canvas, geometry, dp, segmented = false)
             }
         }
-        val readoutShift = when (seekLayout) {
-            "timeline", "segments", "wave_timeline" -> -dp(18f)
-            "timeline_top", "segments_top" -> dp(20f)
-            "timeline_bottom", "segments_bottom" -> -dp(18f)
-            "dial" -> -dp(42f)
-            else -> 0f
-        }
+        val readoutShift = dp(SeekPanelPlaces.readoutY(seekLayout))
         if (readoutShift != 0f) {
             canvas.save()
             canvas.translate(0f, readoutShift)
@@ -8458,8 +8387,9 @@ class WatchPreviewView @JvmOverloads constructor(
         // default - the same rule CircularVolumeBar uses, so thin does not shift the arc inwards.
         val maxStroke = dp(6f) * 1.7f * MeterShape.reservedScale(volumeThickness)
         val inset = maxStroke / 2f
+        val watchSize = geometry.radius * 2f / dp(1f)
         val diameter = when (volumeLayout) {
-            "halo", "halo_top", "halo_bottom" -> min(geometry.radius * 1.44f, dp(138f))
+            "halo", "halo_top", "halo_bottom" -> dp(VolumePanelPlaces.haloRadius(watchSize) * 2f)
             "dial" -> min(geometry.bounds.width() - dp(76f), dp(104f))
                     .coerceAtLeast(dp(68f))
             else -> geometry.radius * 2f - inset * 2f
@@ -8489,8 +8419,8 @@ class WatchPreviewView @JvmOverloads constructor(
             else -> 100f
         }
         val haloOffset = when (volumeLayout) {
-            "halo_top" -> -dp(34f)
-            "halo_bottom" -> dp(34f)
+            "halo_top" -> -dp(VolumePanelPlaces.haloShift(watchSize))
+            "halo_bottom" -> dp(VolumePanelPlaces.haloShift(watchSize))
             else -> 0f
         }
         val bounds = RectF(

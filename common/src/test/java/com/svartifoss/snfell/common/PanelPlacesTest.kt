@@ -31,6 +31,9 @@ class PanelPlacesTest {
         const val TIME_HALF_WIDTH = 37f
         const val TIME_HALF_HEIGHT = 11f
 
+        /** Half the room of "65%", the usual percentage. */
+        const val PERCENT_HALF_WIDTH = 31f
+
         /** Discs may touch by a hair where a corner of the time meets a round button. */
         const val TOUCH = 1.5f
     }
@@ -159,35 +162,94 @@ class PanelPlacesTest {
         }
     }
 
-    @Test
-    fun `louder is up or right, quieter across from it, both on the glass`() {
+    private fun everyVolumePanel(check: (name: String, layout: String, d: Float, centered: Boolean) -> Unit) {
         WATCHES.forEach { d ->
             VOLUME_LAYOUTS.forEach { layout ->
-                listOf(false, true).forEach { centered ->
-                    val name = "$layout at $d, centered $centered"
-                    val louder = VolumePanelPlaces.louder(layout, centered, d, d)
-                    val quieter = VolumePanelPlaces.quieter(layout, centered, d, d)
-                    if (VolumePanelPlaces.sideways(layout)) {
-                        assertTrue(name, louder.x > 0f && quieter.x == -louder.x && quieter.y == louder.y)
-                    } else {
-                        assertTrue(name, louder.y < 0f && quieter.y == -louder.y && quieter.x == louder.x)
-                    }
-                    // A glyph keeps inside its box, so its middle and a little round it have to fit.
-                    assertTrue(name, hypot(louder.x, louder.y) + 8f <= d / 2f)
-                }
+                listOf(false, true).forEach { check("$layout at $d, centered $it", layout, d, it) }
             }
         }
     }
 
+    /** The straight meters as `CircularVolumeBar` lays them out. */
+    private fun volumeBar(layout: String, d: Float, centered: Boolean): Box? {
+        val long = min(d * .68f, 132f) / 2f
+        val short = min(d * .58f, 116f) / 2f
+        return when (layout) {
+            "meter" -> (if (centered) d * MeterShape.METER_TRACK_Y else 29f).let {
+                Box(-long, it - 5.5f, long, it + 5.5f)
+            }
+            "meter_top" -> Box(-short, -50.5f, short, -39.5f)
+            "meter_bottom" -> Box(-short, 39.5f, short, 50.5f)
+            "vertical_left", "vertical_right" -> {
+                val x = (d / 2f - 22f) * if (layout == "vertical_left") -1f else 1f
+                val tall = min(d * .54f, 112f) / 2f
+                Box(x - 5.5f, -tall, x + 5.5f, tall)
+            }
+            "pillar" -> min(d * MeterShape.PILLAR_HEIGHT_FRACTION, MeterShape.PILLAR_HEIGHT_DP).div(2f).let {
+                Box(MeterShape.PILLAR_OFFSET_X_DP - 9f, -it, MeterShape.PILLAR_OFFSET_X_DP + 9f, it)
+            }
+            "basalt" -> min(d * MeterShape.BASALT_WIDTH_FRACTION, MeterShape.BASALT_WIDTH_DP).div(2f).let {
+                Box(-it, MeterShape.BASALT_BOTTOM_OFFSET_DP - MeterShape.BASALT_HEIGHT_DP,
+                        it, MeterShape.BASALT_BOTTOM_OFFSET_DP)
+            }
+            else -> null
+        }
+    }
+
     @Test
-    fun `the percentage leaves the flat meters room`() {
-        WATCHES.forEach { d ->
-            mapOf("meter" to 29f, "meter_top" to -45f, "meter_bottom" to 45f).forEach { (layout, bar) ->
-                val readout = VolumePanelPlaces.readout(layout, false, d, d)
-                assertTrue(layout, kotlin.math.abs(bar - readout.y) > TIME_HALF_HEIGHT + 10f)
+    fun `louder is up or right, quieter across from it, both on the glass`() =
+            everyVolumePanel { name, layout, d, centered ->
+        listOf(
+                VolumePanelPlaces.louder(layout, centered, d, d) to
+                        VolumePanelPlaces.quieter(layout, centered, d, d),
+                VolumePanelPlaces.louderButton(layout, centered, d, d) to
+                        VolumePanelPlaces.quieterButton(layout, centered, d, d)
+        ).forEach { (louder, quieter) ->
+            if (VolumePanelPlaces.sideways(layout)) {
+                assertTrue(name, louder.x > 0f && quieter.x == -louder.x && quieter.y == louder.y)
+            } else {
+                assertTrue(name, louder.y < 0f && quieter.y == -louder.y && quieter.x == louder.x)
             }
         }
-        assertEquals(PanelPlace.MIDDLE, VolumePanelPlaces.readout("edge", false, 192f, 192f))
+        // A glyph keeps inside its box, so its middle and a little round it have to fit.
+        VolumePanelPlaces.louder(layout, centered, d, d).let {
+            assertTrue(name, hypot(it.x, it.y) + 8f <= d / 2f)
+        }
+        VolumePanelPlaces.louderButton(layout, centered, d, d).let {
+            assertTrue(name, hypot(it.x, it.y) + MeterShape.VOLUME_STEP_DP / 2f <= d / 2f - 2.9f)
+        }
+    }
+
+    @Test
+    fun `the volume meters run clear of the glyphs, the buttons and the percentage`() =
+            everyVolumePanel { name, layout, d, centered ->
+        val bar = volumeBar(layout, d, centered) ?: return@everyVolumePanel
+        val glyph = VolumePanelPlaces.louder(layout, centered, d, d)
+        assertTrue("$name: the glyph", gap(glyph, 8f, bar) >= -TOUCH)
+        val button = VolumePanelPlaces.louderButton(layout, centered, d, d)
+        assertTrue("$name: the button", gap(button, MeterShape.VOLUME_STEP_DP / 2f, bar) >= -TOUCH)
+        val readout = VolumePanelPlaces.readout(layout, centered, d, d)
+        assertTrue("$name: the percentage",
+                !overlap(box(readout, PERCENT_HALF_WIDTH, TIME_HALF_HEIGHT), bar))
+    }
+
+    @Test
+    fun `the halo is whole, with its glyphs off the line`() = WATCHES.forEach { d ->
+        val radius = VolumePanelPlaces.haloRadius(d)
+        val shift = VolumePanelPlaces.haloShift(d)
+        assertTrue("$d", shift in 10f..34f && radius + shift + 5f <= d / 2f)
+        mapOf("halo" to 0f, "halo_top" to -shift, "halo_bottom" to shift).forEach { (layout, middle) ->
+            val louder = VolumePanelPlaces.louder(layout, false, d, d)
+            val onLine = kotlin.math.abs(kotlin.math.abs(louder.y - middle) - radius)
+            assertTrue("$layout at $d", onLine >= 12f + 3f)
+        }
+    }
+
+    @Test
+    fun `a panel with nothing in its middle keeps the percentage there`() {
+        listOf("edge", "ring", "halo", "dial", "double_edge", "edge_top").forEach {
+            assertEquals(it, PanelPlace.MIDDLE, VolumePanelPlaces.readout(it, false, 192f, 192f))
+        }
         assertEquals(MeterShape.PILLAR_READOUT_SHIFT_X_DP,
                 VolumePanelPlaces.readout("pillar", false, 192f, 192f).x, 0f)
     }

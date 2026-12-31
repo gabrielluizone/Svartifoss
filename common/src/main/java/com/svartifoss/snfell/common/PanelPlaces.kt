@@ -1,5 +1,6 @@
 package com.svartifoss.snfell.common
 
+import kotlin.math.hypot
 import kotlin.math.min
 
 /** A place on the glass, in dp from the middle of the screen: right and down are positive. */
@@ -25,16 +26,32 @@ object VolumePanelPlaces {
     /** The side of one glyph. */
     const val GLYPH_DP = 24f
 
-    /** From the glass to a glyph's middle: above and below, at the sides, and beside an upright
-     *  meter, where the glass is already curving away. */
+    /** From the glass to a glyph's middle: above and below, and at the sides. */
     private const val POLE_DP = 24f
     private const val SIDE_DP = 20f
-    private const val CORNER_DP = 36f
+
+    /** Beside an upright meter, where the glass is curving away: a share of the watch's half, so
+     *  that a wider one does not push the glyph over its rim. */
+    private const val CORNER = .625f
 
     /** How far the flat meters push their glyphs, level with the bar or clear of it. */
     private const val METER_TOP_DP = -42f
     private const val METER_BOTTOM_DP = 42f
     private const val METER_DP = 29f
+
+    /** Above the tallest of the basalt columns, which reaches the side. */
+    private const val BASALT_DP = -14f
+
+    /** From the halo's line to a glyph inside it. */
+    private const val INSIDE_HALO_DP = 23f
+
+    /** The halo's own circle, smaller on a small watch. */
+    fun haloRadius(size: Float): Float = min(size - 52f, 138f).coerceAtLeast(80f) / 2f
+
+    /** How far the raised and the lowered halo leave the middle: as far as they always did, or as
+     *  far as the glass lets them. */
+    fun haloShift(size: Float): Float =
+            min(34f, size / 2f - haloRadius(size) - 8f).coerceAtLeast(0f)
 
     /**
      * The middle of the glyph that means louder.
@@ -46,9 +63,10 @@ object VolumePanelPlaces {
         val size = min(width, height)
         val halfWidth = width / 2f
         val halfHeight = height / 2f
+        val corner = size / 2f * CORNER
         return when (layout) {
-            "vertical_left" -> PanelPlace(CORNER_DP - halfWidth, CORNER_DP - halfHeight)
-            "vertical_right" -> PanelPlace(halfWidth - CORNER_DP, CORNER_DP - halfHeight)
+            "vertical_left" -> PanelPlace(-corner, -corner)
+            "vertical_right" -> PanelPlace(corner, -corner)
             "meter" -> if (centered) {
                 PanelPlace(size * MeterShape.METER_STEP_X, size * MeterShape.METER_STEP_Y)
             } else {
@@ -56,18 +74,26 @@ object VolumePanelPlaces {
             }
             "meter_top" -> PanelPlace(halfWidth - SIDE_DP, METER_TOP_DP)
             "meter_bottom" -> PanelPlace(halfWidth - SIDE_DP, METER_BOTTOM_DP)
-            "edge_top", "edge_bottom", "basalt" -> PanelPlace(halfWidth - SIDE_DP, 0f)
+            "edge_top", "edge_bottom" -> PanelPlace(halfWidth - SIDE_DP, 0f)
+            "basalt" -> PanelPlace(halfWidth - SIDE_DP, BASALT_DP)
+            // The arc runs over the top, where the glyph would lie across it.
+            "halo" -> PanelPlace(0f, INSIDE_HALO_DP - haloRadius(size))
+            "halo_top" -> PanelPlace(0f, INSIDE_HALO_DP - haloRadius(size) - haloShift(size))
             else -> PanelPlace(0f, POLE_DP - halfHeight)
         }
     }
 
     /** The middle of the glyph that means quieter: across from [louder] on the panel's own axis. */
-    fun quieter(layout: String, centered: Boolean, width: Float, height: Float): PanelPlace {
-        val louder = louder(layout, centered, width, height)
-        return if (sideways(layout)) louder.mirrored() else PanelPlace(louder.x, -louder.y)
-    }
+    fun quieter(layout: String, centered: Boolean, width: Float, height: Float): PanelPlace =
+            across(layout, louder(layout, centered, width, height))
 
-    /** Whether the panel fills from left to right, and so asks for its pair at the sides. */
+    private fun across(layout: String, louder: PanelPlace) =
+            if (sideways(layout)) louder.mirrored() else PanelPlace(louder.x, -louder.y)
+
+    /**
+     * Whether the panel fills from left to right, and so asks for its pair at the sides: louder is
+     * always pressed in the direction the fill travels.
+     */
     fun sideways(layout: String): Boolean = layout in
             setOf("meter", "meter_top", "meter_bottom", "edge_top", "edge_bottom", "basalt")
 
@@ -85,6 +111,30 @@ object VolumePanelPlaces {
                 "pillar" -> PanelPlace(MeterShape.PILLAR_READOUT_SHIFT_X_DP, 0f)
                 else -> PanelPlace.MIDDLE
             }
+
+    /**
+     * The middle of louder for a style that draws its own buttons on the volume screen, a disc of
+     * [MeterShape.VOLUME_STEP_DP]: where the glyph is when a disc fits there, else the nearest place
+     * that leaves the meter clear.
+     */
+    fun louderButton(layout: String, centered: Boolean, width: Float, height: Float): PanelPlace {
+        val glyph = louder(layout, centered, width, height)
+        val place = when (layout) {
+            "vertical_left", "vertical_right" -> PanelPlace(0f, POLE_DP - height / 2f)
+            "meter" -> if (centered) glyph else besideReadout(layout, width, height)
+            "meter_top", "meter_bottom", "basalt" -> besideReadout(layout, width, height)
+            else -> glyph
+        }
+        val far = hypot(place.x, place.y)
+        val reach = min(width, height) / 2f - MeterShape.VOLUME_STEP_DP / 2f - 3f
+        return if (far <= reach) place else PanelPlace(place.x * reach / far, place.y * reach / far)
+    }
+
+    fun quieterButton(layout: String, centered: Boolean, width: Float, height: Float): PanelPlace =
+            across(layout, louderButton(layout, centered, width, height))
+
+    private fun besideReadout(layout: String, width: Float, height: Float) =
+            PanelPlace(width / 2f - SIDE_DP, readout(layout, false, width, height).y)
 }
 
 /**
@@ -96,6 +146,9 @@ object VolumePanelPlaces {
  * their bar under the buttons.
  */
 object SeekPanelPlaces {
+
+    /** The layouts whose meter is the ring round the glass. Every other draws one of its own. */
+    val EDGE_LAYOUTS = setOf("edge", "edge_thin", "edge_thick", "edge_wave")
 
     /** The side of a skip button's room: the ten seconds in the middle size, the others smaller. */
     const val STEP_DP = 36f

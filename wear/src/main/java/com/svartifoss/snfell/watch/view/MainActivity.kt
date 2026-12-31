@@ -48,7 +48,6 @@ import android.os.IBinder
 import android.os.Looper
 import android.os.Message
 import android.os.SystemClock
-import android.view.HapticFeedbackConstants
 import android.os.Vibrator
 import android.view.GestureDetector
 import android.view.Gravity
@@ -137,6 +136,7 @@ import com.svartifoss.snfell.common.MiscPreferences
 import com.svartifoss.snfell.common.OverlayBackdrop
 import com.svartifoss.snfell.common.OverlayBackdropResolver
 import com.svartifoss.snfell.common.PaletteTransforms
+import com.svartifoss.snfell.common.PanelPlace
 import com.svartifoss.snfell.common.QuickPanelInk
 import com.svartifoss.snfell.common.PlaybackSpeeds
 import com.svartifoss.snfell.common.PlayerBackgroundStyle
@@ -152,6 +152,8 @@ import com.svartifoss.snfell.common.TextOutlineStyle
 import com.svartifoss.snfell.common.TextShadowSpec
 import com.svartifoss.snfell.common.TitleBand
 import com.svartifoss.snfell.common.SeekMarkerVisibility
+import com.svartifoss.snfell.common.SeekPanelPlaces
+import com.svartifoss.snfell.common.VolumePanelPlaces
 import com.svartifoss.snfell.common.ScreenSwipeDirection
 import com.svartifoss.snfell.common.ScreenSwipeResolver
 import com.svartifoss.snfell.common.FavoritesMode
@@ -168,9 +170,7 @@ import com.svartifoss.snfell.common.RotaryAction
 import com.svartifoss.snfell.common.ScreenButtons
 import com.svartifoss.snfell.common.AccentFloorStyle
 import com.svartifoss.snfell.common.AppearanceNumericRanges
-import com.svartifoss.snfell.common.MeterShape
 import com.svartifoss.snfell.common.ProgressShape
-import com.svartifoss.snfell.common.VolumeHaptics
 import com.svartifoss.snfell.common.BackgroundLayer
 import com.svartifoss.snfell.common.BackgroundLayerColor
 import com.svartifoss.snfell.common.BackgroundLayerStack
@@ -225,6 +225,7 @@ import com.svartifoss.snfell.watch.communication.WatchInfoSender
 import com.svartifoss.snfell.watch.communication.WatchMusicService
 import com.svartifoss.snfell.watch.input.PinchGestures
 import com.svartifoss.snfell.watch.input.PinchPlayer
+import com.svartifoss.snfell.watch.input.VolumeCrownFeedback
 import com.svartifoss.snfell.watch.view.menu.DisplayedMenuList
 import com.svartifoss.snfell.watch.view.menu.MenuActivity
 import com.svartifoss.snfell.watch.view.shortcut.ShortcutDetailActivity
@@ -5584,8 +5585,6 @@ class MainActivity : WearCompanionWatchActivity(),
         binding.volumeBar.thickness = AppearanceNumericRanges.clamp(
                 MiscPreferences.WEAR_VOLUME_THICKNESS.key,
                 Preferences.getInt(preferences, MiscPreferences.WEAR_VOLUME_THICKNESS))
-        volumeHaptics = VolumeHaptics.fromPref(
-                Preferences.getString(preferences, MiscPreferences.WEAR_VOLUME_HAPTICS))
         val progressRingStyle = faceString(MiscPreferences.WEAR_PROGRESS_STYLE)
         binding.seekBar.ringStyle = RingStyle.fromPref(progressRingStyle)
         binding.seekBar.ringLayout = ProgressRingLayout.fromPref(
@@ -7804,7 +7803,7 @@ class MainActivity : WearCompanionWatchActivity(),
             binding.volumeBar.incrementVolume(volumeChange)
             viewModel.updateVolume(binding.volumeBar.volume)
             showVolumeBar()
-            volumeCrownFeedback(volumeBefore, binding.volumeBar.volume, volumeChange)
+            volumeCrownFeedback.turned(volumeBefore, binding.volumeBar.volume, volumeChange)
 
 
             return true
@@ -9706,11 +9705,7 @@ class MainActivity : WearCompanionWatchActivity(),
         binding.textVolumePercent.visibility = View.VISIBLE
         applyVolumeOverlayStyle()
         applyVolumePanelLayout()
-        val volumeChromeTint = when (binding.volumeBar.barStyle) {
-            VolumeStyle.LIGHT -> LIGHT_PANEL_ON
-            VolumeStyle.TERMINAL -> TERMINAL_GREEN
-            else -> Color.WHITE
-        }
+        val volumeChromeTint = binding.volumeBar.barStyle.glyphInk
         binding.volumeIconTop.setColorFilter(volumeChromeTint)
         binding.volumeIconBottom.setColorFilter(volumeChromeTint)
         binding.volumeIconTop.visibility = View.VISIBLE
@@ -9851,10 +9846,6 @@ class MainActivity : WearCompanionWatchActivity(),
         val percentText = getString(R.string.volume_percent_format, percent)
         applyPillReadoutStyle(
                 binding.textVolumePercent, seekOverlayStyle, percentText, resolvedVolumeAccent())
-        PanelReadout.applyLightArcContrast(
-                binding.textVolumePercent,
-                seekOverlayStyle,
-                binding.volumeBar.barStyle == VolumeStyle.LIGHT)
         binding.volumeBar.skin?.let { skin ->
             PanelReadout.applySkinPlate(binding.textVolumePercent, skin, PanelColors(
                     resolvedVolumeAccent(), resolvedVolumeSecondaryAccent(), resolvedVolumeTertiaryAccent()))
@@ -9867,114 +9858,25 @@ class MainActivity : WearCompanionWatchActivity(),
                 percent)
     }
 
+    /** Stands the glyphs and the percentage where the layout keeps them: [VolumePanelPlaces], which
+     *  the volume screen draws from too. */
     private fun applyVolumePanelLayout() {
         val density = resources.displayMetrics.density
         val centeredMeter = screenFace in TransportRow.faces
         binding.volumeBar.centeredMeter = centeredMeter
-        val top = binding.volumeIconTop.layoutParams as FrameLayout.LayoutParams
-        val bottom = binding.volumeIconBottom.layoutParams as FrameLayout.LayoutParams
-        top.marginStart = 0
-        top.marginEnd = 0
-        top.topMargin = resources.getDimensionPixelSize(R.dimen.volume_icon_edge_offset)
-        top.bottomMargin = 0
-        bottom.marginStart = 0
-        bottom.marginEnd = 0
-        bottom.topMargin = 0
-        bottom.bottomMargin = resources.getDimensionPixelSize(R.dimen.volume_icon_edge_offset)
-        binding.volumeIconTop.translationX = 0f
-        binding.volumeIconBottom.translationX = 0f
-        binding.volumeIconTop.translationY = 0f
-        binding.volumeIconBottom.translationY = 0f
-        binding.textVolumePercent.translationY = 0f
-        binding.textVolumePercent.translationX = 0f
+        val layout = binding.volumeBar.barLayout.token
+        val frame = binding.contentFrame
+        val metrics = resources.displayMetrics
+        val width = (frame.width.takeIf { it > 0 } ?: metrics.widthPixels) / density
+        val height = (frame.height.takeIf { it > 0 } ?: metrics.heightPixels) / density
 
-        // Which axis the glyphs sit on is [VolumeControlAxis], not a list repeated here: the
-        // dedicated volume screen places its own step buttons and the two had already drifted,
-        // leaving that screen's controls side by side under an arc that fills upwards. Only the
-        // per-layout detail - which side, what offset - stays local to this View hierarchy.
-        val layout = binding.volumeBar.barLayout
-        when (VolumeControlAxis.forLayout(layout)) {
-            VolumeControlAxis.VERTICAL -> when (layout) {
-                // The upright meters are not arcs, so their glyphs hug the meter's own side rather
-                // than the screen's centre line, but still read bottom-to-top.
-                VolumeLayout.VERTICAL_LEFT,
-                VolumeLayout.VERTICAL_RIGHT -> {
-                    val side = (24f * density).roundToInt()
-                    val gravitySide = if (layout == VolumeLayout.VERTICAL_LEFT) {
-                        Gravity.START
-                    } else {
-                        Gravity.END
-                    }
-                    top.gravity = gravitySide or Gravity.TOP
-                    bottom.gravity = gravitySide or Gravity.BOTTOM
-                    top.topMargin = (24f * density).roundToInt()
-                    bottom.bottomMargin = (24f * density).roundToInt()
-                    if (gravitySide == Gravity.START) {
-                        top.marginStart = side
-                        bottom.marginStart = side
-                    } else {
-                        top.marginEnd = side
-                        bottom.marginEnd = side
-                    }
-                }
-                else -> {
-                    top.gravity = Gravity.TOP or Gravity.CENTER_HORIZONTAL
-                    bottom.gravity = Gravity.BOTTOM or Gravity.CENTER_HORIZONTAL
-                    // The pillar stands where the readout would, so the readout steps aside.
-                    if (layout == VolumeLayout.PILLAR) {
-                        binding.textVolumePercent.translationX =
-                                MeterShape.PILLAR_READOUT_SHIFT_X_DP * density
-                    }
-                }
-            }
-            // The glyphs sit at mid-height rather than beside the bar's ends: near the top or
-            // bottom of a round screen there is no width left to place them without clipping.
-            VolumeControlAxis.HORIZONTAL -> {
-                val side = (8f * density).roundToInt()
-                top.gravity = Gravity.END or Gravity.CENTER_VERTICAL
-                top.marginEnd = side
-                top.topMargin = 0
-                bottom.gravity = Gravity.START or Gravity.CENTER_VERTICAL
-                bottom.marginStart = side
-                bottom.bottomMargin = 0
-                bottom.topMargin = 0
-
-                // The linear meters also move the glyphs and the readout clear of the bar itself,
-                // which the top/bottom bezel arcs do not need.
-                val meterOffset = when (layout) {
-                    VolumeLayout.METER_TOP -> -42f * density
-                    VolumeLayout.METER_BOTTOM -> 42f * density
-                    VolumeLayout.METER -> 29f * density
-                    else -> 0f
-                }
-                binding.volumeIconTop.translationY = meterOffset
-                binding.volumeIconBottom.translationY = meterOffset
-                binding.textVolumePercent.translationY = when (layout) {
-                    VolumeLayout.METER_TOP -> 18f * density
-                    VolumeLayout.METER_BOTTOM -> -18f * density
-                    VolumeLayout.METER -> -16f * density
-                    VolumeLayout.BASALT -> MeterShape.BASALT_READOUT_SHIFT_Y_DP * density
-                    else -> 0f
-                }
-                if (centeredMeter && layout == VolumeLayout.METER) {
-                    val frame = binding.contentFrame
-                    val metrics = resources.displayMetrics
-                    val size = minOf(frame.width.takeIf { it > 0 } ?: metrics.widthPixels,
-                            frame.height.takeIf { it > 0 } ?: metrics.heightPixels)
-                    top.gravity = Gravity.CENTER
-                    bottom.gravity = Gravity.CENTER
-                    top.marginEnd = 0
-                    bottom.marginStart = 0
-                    binding.volumeIconTop.translationX = size * MeterShape.METER_STEP_X
-                    binding.volumeIconBottom.translationX = -size * MeterShape.METER_STEP_X
-                    binding.volumeIconTop.translationY = size * MeterShape.METER_STEP_Y
-                    binding.volumeIconBottom.translationY = size * MeterShape.METER_STEP_Y
-                    binding.textVolumePercent.translationY = size * MeterShape.METER_READOUT_Y
-                }
-            }
+        fun View.standAt(place: PanelPlace) {
+            translationX = place.x * density
+            translationY = place.y * density
         }
-        binding.volumeIconTop.layoutParams = top
-        binding.volumeIconBottom.layoutParams = bottom
+        binding.volumeIconTop.standAt(VolumePanelPlaces.louder(layout, centeredMeter, width, height))
+        binding.volumeIconBottom.standAt(VolumePanelPlaces.quieter(layout, centeredMeter, width, height))
+        binding.textVolumePercent.standAt(VolumePanelPlaces.readout(layout, centeredMeter, width, height))
     }
 
     /** Re-says the phone's audio state while the volume readout is up: a Do Not Disturb or mute
@@ -9995,46 +9897,21 @@ class MainActivity : WearCompanionWatchActivity(),
         // The edge family keeps the bezel ring and only varies its weight; everything else swaps
         // the ring out for the meter. Thickness is orthogonal to WEAR_PROGRESS_STYLE, so each
         // variant works with every ring appearance.
-        val edgeStrokeScale = when (seekPanelLayout) {
-            "edge_thin" -> 0.5f
-            "edge_thick" -> 1.8f
-            else -> 1f
-        }
-        val customMeter =
-                seekPanelLayout !in setOf("edge", "edge_thin", "edge_thick", "edge_wave")
-        binding.seekBar.edgeStrokeScale = edgeStrokeScale
+        val customMeter = seekPanelLayout !in SeekPanelPlaces.EDGE_LAYOUTS
+        binding.seekBar.edgeStrokeScale = SeekPanelPlaces.edgeStroke(seekPanelLayout)
         binding.seekBar.panelStyle = RingStyle.WAVE.takeIf { seekPanelLayout == "edge_wave" }
         val skin = PanelSkins.of(seekOverlayStyle)
         binding.seekBar.panelSkin = skin.takeIf { SeekSkinMeter.drawsRing(seekPanelLayout) }
         binding.seekBar.animate().cancel()
         binding.seekBar.alpha = if (customMeter) 0f else 1f
-        binding.textSeekTime.translationY = when (seekPanelLayout) {
-            "timeline", "segments", "timeline_bottom", "segments_bottom", "wave_timeline" ->
-                    -18f * density
-            "timeline_top", "segments_top" -> 20f * density
-            "dial" -> -42f * density
-            else -> 0f
-        }
+        binding.textSeekTime.translationY = SeekPanelPlaces.readoutY(seekPanelLayout) * density
         binding.seekOverlayMeter.apply {
             progress = fraction
             accentColor = binding.seekBar.progressColor
             secondaryColor = resolvedProgressSecondaryAccent()
             tertiaryColor = resolvedProgressTertiaryAccent()
             this.skin = skin
-            mode = when (seekPanelLayout) {
-                "segments" -> OverlayProgressMeter.Mode.SEGMENTS
-                "timeline_top" -> OverlayProgressMeter.Mode.TIMELINE_TOP
-                "timeline_bottom" -> OverlayProgressMeter.Mode.TIMELINE_BOTTOM
-                "segments_top" -> OverlayProgressMeter.Mode.SEGMENTS_TOP
-                "segments_bottom" -> OverlayProgressMeter.Mode.SEGMENTS_BOTTOM
-                "center_stack" -> OverlayProgressMeter.Mode.CENTER_STACK
-                "vertical_left" -> OverlayProgressMeter.Mode.VERTICAL_LEFT
-                "vertical_right" -> OverlayProgressMeter.Mode.VERTICAL_RIGHT
-                "dial" -> OverlayProgressMeter.Mode.DIAL
-                "twin" -> OverlayProgressMeter.Mode.TWIN
-                "wave_timeline" -> OverlayProgressMeter.Mode.WAVE
-                else -> OverlayProgressMeter.Mode.TIMELINE
-            }
+            mode = OverlayProgressMeter.Mode.of(seekPanelLayout)
             playing = isMusicPlaying
             visibility = if (customMeter) View.VISIBLE else View.GONE
         }
@@ -10352,34 +10229,8 @@ class MainActivity : WearCompanionWatchActivity(),
         VibratorCompat.vibrate(vibrator, 50)
     }
 
-    private var volumeHaptics: VolumeHaptics = VolumeHaptics.OFF
-    private var lastVolumeLimitBuzzUptime = 0L
-
-    /**
-     * Ticks while the crown moves the volume, per [MiscPreferences.WEAR_VOLUME_HAPTICS].
-     *
-     * Goes through the view's haptic channel first: the platform's CLOCK_TICK is tuned by the
-     * device vendor to feel like a detent, which a raw vibration of the same length never does. The
-     * motor is the fallback for a watch whose haptics are switched off at the system level.
-     */
-    private fun volumeCrownFeedback(before: Float, after: Float, requested: Float) {
-        if (volumeHaptics == VolumeHaptics.OFF) return
-        if (!Preferences.getBoolean(preferences, MiscPreferences.HAPTIC_FEEDBACK)) return
-
-        if (volumeHaptics.ticksBetween(before, after)) {
-            if (!binding.root.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK)) {
-                VibratorCompat.vibrate(vibrator, 12)
-            }
-            return
-        }
-        if (volumeHaptics.hitsLimit(before, after, requested)) {
-            val now = SystemClock.uptimeMillis()
-            if (now - lastVolumeLimitBuzzUptime >= VolumeHaptics.LIMIT_REPEAT_MS) {
-                lastVolumeLimitBuzzUptime = now
-                VibratorCompat.vibrate(vibrator, 35)
-            }
-        }
-    }
+    /** Ticks under the crown while it moves the volume. */
+    private val volumeCrownFeedback by lazy { VolumeCrownFeedback(binding.root, preferences) }
 
     /**
      * The finger landed in the middle, on the face's own control or on center_tap_zone around it.

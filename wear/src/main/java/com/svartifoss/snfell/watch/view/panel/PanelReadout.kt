@@ -48,7 +48,6 @@ import kotlin.math.roundToInt
 object PanelReadout {
 
     private const val PILL_ON_LIGHT = 0xFF202124.toInt()
-    private val LIGHT_PANEL_ON = 0xFF111111.toInt()
     private val MONO_PANEL_SURFACE = 0xFF262626.toInt()
     private val TERMINAL_GREEN = 0xFF33FF66.toInt()
 
@@ -469,14 +468,8 @@ object PanelReadout {
         }
     }
 
-    /**
-     * Chromeless readouts draw white numerals straight onto the backdrop, which the LIGHT arc style
-     * makes pale; they get flipped to dark text. Styles carrying their own filled container already
-     * guarantee their own contrast and are left alone.
-     *
-     * Shared so the transient volume overlay and the dedicated volume screen make the same call -
-     * the screen would otherwise show white-on-pale for exactly the arc style the rule exists for.
-     */
+    /** The plate of a style that draws its own panels, with the text in the ink it is made for.
+     *  [maxWidth] is the room it has, where a control stands beside it. */
     fun applySkinPlate(text: TextView, skin: PanelSkin, colors: PanelColors, maxWidth: Int = 0) {
         val density = text.resources.displayMetrics.density
         text.paint.shader = null
@@ -497,12 +490,6 @@ object PanelReadout {
         }
     }
 
-    fun applyLightArcContrast(text: TextView, readoutStyle: String, volumeStyleIsLight: Boolean) {
-        if (volumeStyleIsLight && readoutStyle !in STYLES_WITH_OWN_CONTAINER) {
-            text.setTextColor(LIGHT_PANEL_ON)
-        }
-    }
-
     /**
      * Says in the volume readout itself why the phone may not be heard - see [PhoneAudioBlock].
      *
@@ -515,8 +502,7 @@ object PanelReadout {
      * inside the same readout, where it cannot collide with the screen's own controls. The words
      * stay as what the readout announces to a screen reader.
      *
-     * Call after [apply] and [applyLightArcContrast], which set the text and the colour the glyph
-     * takes. Shared by the player's volume overlay and the dedicated volume screen.
+     * Call after [apply] and [applySkinPlate], which set the text and the colour the glyph takes. Shared by the player's volume overlay and the dedicated volume screen.
      */
     fun applyAudioBlock(text: TextView, block: PhoneAudioBlock, levelPercent: Int) {
         val context = text.context
@@ -610,12 +596,6 @@ object PanelReadout {
             canvas.restore()
         }
     }
-
-    private val STYLES_WITH_OWN_CONTAINER = setOf(
-            "pill", "expressive", "material", "white", "glass_white", "translucent_album",
-            "glow_album", "outline", "solid_theme", "solid_album", "mono", "tonal_dark",
-            "terminal", "compact_pill", "square_album", "stacked_pill", "badge", "glass_bar",
-            "lcd", "outline_square", "ribbon")
 
     /** Light, saturated tint of the album accent - the "expressive" pill style's fill. Lightness
      *  is high enough that dark text stays legible regardless of the accent's own hue. */

@@ -17,6 +17,7 @@ import com.svartifoss.snfell.common.MiscPreferences
 import com.svartifoss.snfell.watch.input.CrownSensitivity
 import com.svartifoss.snfell.watch.view.panel.PanelAppearanceResolver
 import com.svartifoss.snfell.watch.view.panel.PanelSurface
+import com.svartifoss.snfell.watch.view.panel.playerArtwork
 import com.svartifoss.snfell.watch.view.panel.rememberPanelPalette
 import com.google.android.wearable.input.RotaryEncoderHelper
 import com.svartifoss.snfell.R
@@ -24,6 +25,7 @@ import com.svartifoss.snfell.common.PhoneAudioBlock
 import com.svartifoss.snfell.watch.communication.UiOpenServiceConnection
 import com.svartifoss.snfell.watch.communication.WatchMusicService
 import com.svartifoss.snfell.watch.input.PinchGestures
+import com.svartifoss.snfell.watch.input.VolumeCrownFeedback
 import com.svartifoss.snfell.watch.theme.LocalWatchUiFontFamily
 import com.svartifoss.snfell.watch.theme.watchUiFontFamily
 import com.svartifoss.snfell.watch.theme.watchUiTypeface
@@ -53,6 +55,11 @@ class VolumeActivity : ComponentActivity() {
     }
 
     private val viewModel: VolumeViewModel by viewModels()
+
+    /** The ticks the player gives while its crown moves the volume. */
+    private val crownFeedback by lazy {
+        VolumeCrownFeedback(window.decorView, PreferenceManager.getDefaultSharedPreferences(this))
+    }
     @Volatile private var finishCalled = false
 
     // This window is opaque, so MainActivity underneath is stopped and unbinds the service -
@@ -85,7 +92,11 @@ class VolumeActivity : ComponentActivity() {
                     RotaryEncoderHelper.getScaledScrollFactor(this)
             // The player's own mapping: the user's sensitivity and deadzone included.
             val change = CrownSensitivity.scaled(delta, PreferenceManager.getDefaultSharedPreferences(this))
-            if (change != 0f) viewModel.step(change)
+            if (change != 0f) {
+                val before = viewModel.volume.value ?: 0f
+                viewModel.step(change)
+                crownFeedback.turned(before, viewModel.volume.value ?: before, change)
+            }
             return true
         }
         return super.onGenericMotionEvent(ev)
@@ -114,7 +125,11 @@ class VolumeActivity : ComponentActivity() {
         setContent {
             val volume by viewModel.volume.observeAsState(0f)
             val audioBlock by viewModel.audioBlock.observeAsState(PhoneAudioBlock.NONE)
-            val albumArt by viewModel.albumArt.observeAsState()
+            val sleeve by viewModel.albumArt.observeAsState()
+            val backdropArt by viewModel.backdropArt.observeAsState()
+            // The picture the player shows, which a theme can take from the artist and not the
+            // record: this screen used to put the sleeve back.
+            val albumArt = playerArtwork(prefs, sleeve, backdropArt)
 
             // Seeded from AlbumPaletteCache, so a cover the player has already extracted
             // is painted in the album's colours on the first frame - this screen used to

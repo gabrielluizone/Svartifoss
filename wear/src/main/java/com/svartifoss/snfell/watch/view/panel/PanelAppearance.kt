@@ -82,7 +82,9 @@ data class PanelAppearance(
         /** Readout treatment - `MiscPreferences.WEAR_SEEK_STYLE`. */
         val readoutStyle: String,
         /** Meter geometry - `MiscPreferences.WEAR_SEEK_LAYOUT`. */
-        val seekLayout: String
+        val seekLayout: String,
+        /** When the ring draws its position tick - `MiscPreferences.WEAR_SEEK_MARKER`. */
+        val seekMarker: String
 ) {
     /** True while the backdrop composition includes the blurred cover; the caller supplies it. */
     val usesAlbumBlur: Boolean get() = backdrop.usesAlbumBlur
@@ -543,6 +545,7 @@ object PanelAppearanceResolver {
                 progressWeight =
                         Preferences.getString(prefs, MiscPreferences.WEAR_PROGRESS_WEIGHT),
                 readoutStyle = readoutStyle,
-                seekLayout = faceString(prefs, context, MiscPreferences.WEAR_SEEK_LAYOUT))
+                seekLayout = faceString(prefs, context, MiscPreferences.WEAR_SEEK_LAYOUT),
+                seekMarker = faceString(prefs, context, MiscPreferences.WEAR_SEEK_MARKER))
     }
 }

@@ -40,13 +40,15 @@ import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.wear.compose.material3.Icon
 import androidx.wear.compose.material3.Text
 import com.svartifoss.snfell.R
+import com.svartifoss.snfell.common.PanelPlace
+import com.svartifoss.snfell.common.SeekMarkerVisibility
+import com.svartifoss.snfell.common.SeekPanelPlaces
 import com.svartifoss.snfell.common.ProgressShape
 import com.svartifoss.snfell.common.R as commonR
 import com.svartifoss.snfell.common.TrackTimeFormat
@@ -61,16 +63,14 @@ import com.svartifoss.snfell.watch.view.RingStyle
 import com.svartifoss.snfell.watch.view.panel.PanelAppearance
 import com.svartifoss.snfell.watch.view.panel.PanelBackdrop
 import com.svartifoss.snfell.watch.view.panel.PanelCenterPlayPauseTarget
+import com.svartifoss.snfell.watch.view.panel.PanelControl
 import com.svartifoss.snfell.watch.view.panel.PanelReadout
 import com.svartifoss.snfell.watch.view.panel.PanelReadoutText
 import com.svartifoss.snfell.watch.view.panel.PanelScaffold
 import com.svartifoss.snfell.watch.view.panel.skinButton
 import com.svartifoss.snfell.watch.view.panel.skinRow
 import java.util.Locale
-
-/** Seek layouts drawn by [OverlayProgressMeter] instead of by the edge ring - the same split
- *  `MainActivity.applySeekPanelLayout` makes, and from the same preference. */
-private val EDGE_SEEK_LAYOUTS = setOf("edge", "edge_thin", "edge_thick", "edge_wave")
+import kotlin.math.min
 
 /**
  * The dedicated progress screen: the user's *configured* seek panel plus focused relative-seek
@@ -119,7 +119,7 @@ fun ProgressScreen(
     PanelScaffold(appearance, backdrop, albumArt, showBackdrop, onDismiss) {
         val configuration = LocalConfiguration.current
         val screenWidth = configuration.screenWidthDp.dp
-        val screenHeight = configuration.screenHeightDp.dp
+        val diameter = min(configuration.screenWidthDp, configuration.screenHeightDp).toFloat()
 
         fun fractionOf(positionMs: Long) = if (state.durationMs > 0L) {
             (positionMs.toFloat() / state.durationMs).coerceIn(0f, 1f)
@@ -127,11 +127,14 @@ fun ProgressScreen(
 
         val fraction = fractionOf(livePositionMs)
         val ringFraction = fractionOf(ringPositionMs)
-        val customMeter = appearance.seekLayout !in EDGE_SEEK_LAYOUTS
+        val customMeter = appearance.seekLayout !in SeekPanelPlaces.EDGE_LAYOUTS
         // A layout's seek style draws the meter, the time's plate and every control here.
         val skin = PanelSkins.of(appearance.readoutStyle)
         val skinColors = PanelColors(appearance.triad.primary, appearance.triad.secondary,
                 appearance.triad.tertiary)
+        // Where the player's panel keeps the time, with this screen's controls round the meter.
+        val readoutY = SeekPanelPlaces.readoutY(appearance.seekLayout).dp
+        val controls = SeekPanelPlaces.controls(appearance.seekLayout, diameter, plated = skin != null)
         val plateWidth = with(LocalDensity.current) { (screenWidth * PLATE_WIDTH_FRACTION).roundToPx() }
 
         AndroidView(
@@ -153,11 +156,9 @@ fun ProgressScreen(
                             appearance.triad.primary,
                             appearance.triad.secondary,
                             appearance.triad.tertiary)
-                    ring.edgeStrokeScale = when (appearance.seekLayout) {
-                        "edge_thin" -> 0.6f
-                        "edge_thick" -> 1.8f
-                        else -> 1f
-                    }
+                    ring.markerVisibility =
+                            SeekMarkerVisibility.fromPreference(appearance.seekMarker)
+                    ring.edgeStrokeScale = SeekPanelPlaces.edgeStroke(appearance.seekLayout)
                     // Offered whatever the session claims: an ignored seek is a harmless no-op the
                     // clock's next check undoes, while withholding it on a bit that is routinely
                     // under-reported loses the control entirely - the rule the queue tap and the
@@ -191,39 +192,11 @@ fun ProgressScreen(
                         meter.secondaryColor = appearance.triad.secondary
                         meter.tertiaryColor = appearance.triad.tertiary
                         meter.skin = skin
-                        meter.mode = when (appearance.seekLayout) {
-                            "segments" -> OverlayProgressMeter.Mode.SEGMENTS
-                            "timeline_top" -> OverlayProgressMeter.Mode.TIMELINE_TOP
-                            "timeline_bottom" -> OverlayProgressMeter.Mode.TIMELINE_BOTTOM
-                            "segments_top" -> OverlayProgressMeter.Mode.SEGMENTS_TOP
-                            "segments_bottom" -> OverlayProgressMeter.Mode.SEGMENTS_BOTTOM
-                            "center_stack" -> OverlayProgressMeter.Mode.CENTER_STACK
-                            "vertical_left" -> OverlayProgressMeter.Mode.VERTICAL_LEFT
-                            "vertical_right" -> OverlayProgressMeter.Mode.VERTICAL_RIGHT
-                            "dial" -> OverlayProgressMeter.Mode.DIAL
-                            "twin" -> OverlayProgressMeter.Mode.TWIN
-                            "wave_timeline" -> OverlayProgressMeter.Mode.WAVE
-                            else -> OverlayProgressMeter.Mode.TIMELINE
-                        }
+                        meter.mode = OverlayProgressMeter.Mode.of(appearance.seekLayout)
                         meter.playing = state.playing
                     })
         }
 
-        SpeedChip(
-                speed = shownSpeed,
-                appearance = appearance,
-                modifier = Modifier
-                        .align(Alignment.Center)
-                        // A layout's plate is taller than the plain time, so the pill moves up.
-                        .offset(y = screenHeight * -(if (skin == null) {
-                            SPEED_VERTICAL_OFFSET_FRACTION
-                        } else {
-                            SPEED_OVER_PLATE_OFFSET_FRACTION
-                        })),
-                skin = skin,
-                skinColors = skinColors,
-                onClick = onCycleSpeed,
-                onLongClick = onOpenFineSpeed)
         // "split"/"stacked_pill" stack the target over the total; every other style is the single
         // position, matching applySeekOverlayStyle.
         val readout = when (appearance.readoutStyle) {
@@ -235,7 +208,7 @@ fun ProgressScreen(
         // would keep advertising a destination the release is about to discard. Same swap the
         // player makes - see `MainActivity.showSeekCancelAffordance`.
         Box(
-                modifier = Modifier.align(Alignment.Center),
+                modifier = Modifier.align(Alignment.Center).offset(y = readoutY),
                 contentAlignment = Alignment.Center
         ) {
             AnimatedVisibility(visible = !cancelArmed, enter = fadeIn(), exit = fadeOut()) {
@@ -268,48 +241,42 @@ fun ProgressScreen(
 
         // Drawn after the readout so the otherwise passive TextView cannot swallow the centre tap.
         // It is intentionally invisible; the time itself remains the only centre affordance.
-        PanelCenterPlayPauseTarget(onClick = onTogglePlayPause)
+        PanelCenterPlayPauseTarget(
+                onClick = onTogglePlayPause,
+                modifier = Modifier.align(Alignment.Center).offset(y = readoutY))
 
-        // Track navigation stays on the primary player. Relative seeking stands vertically at the
-        // two sides: rewind on the left, forward on the right. The 10-second action is deliberately
-        // larger because it is the useful default between fine and coarse.
-        SkipColumn(
-                modifier = Modifier
-                        .align(Alignment.CenterStart)
-                        .padding(start = screenWidth * SKIP_COLUMN_SIDE_INSET_FRACTION),
+        // Track navigation stays on the primary player. Relative seeking is at the two sides, back
+        // on the left and forward on the right, clear of the meter: SeekPanelPlaces has a place for
+        // each layout. Ten seconds is the largest, the useful default between fine and coarse.
+        for (step in SKIPS) {
+            for (forward in listOf(false, true)) {
+                PanelControl(
+                        icon = if (forward) step.forwardIcon else step.backIcon,
+                        description = stringResource(if (forward) {
+                            R.string.progress_screen_skip_forward
+                        } else {
+                            R.string.progress_screen_skip_back
+                        }, step.seconds),
+                        place = step.place(if (forward) controls.forward else controls.back),
+                        glyph = if (step.main) MAIN_GLYPH_SIZE else GLYPH_SIZE,
+                        size = (if (step.main) SeekPanelPlaces.MAIN_STEP_DP else SeekPanelPlaces.STEP_DP).dp,
+                        colors = skinColors,
+                        skin = skin,
+                        onClick = { onSkipBy(step.seconds * (if (forward) 1_000L else -1_000L)) })
+            }
+        }
+
+        // After the centre's tap, which would take the lower edge of it.
+        SpeedChip(
+                speed = shownSpeed,
                 appearance = appearance,
+                modifier = Modifier
+                        .align(Alignment.Center)
+                        .offset(controls.speed.x.dp, controls.speed.y.dp),
                 skin = skin,
                 skinColors = skinColors,
-                fiveIcon = commonR.drawable.action_replay_5,
-                tenIcon = commonR.drawable.action_replay_10,
-                thirtyIcon = commonR.drawable.action_reverse_30_seconds,
-                fiveDescription = stringResource(R.string.progress_screen_skip_back, 5),
-                tenDescription = stringResource(R.string.progress_screen_skip_back, 10),
-                thirtyDescription = stringResource(R.string.progress_screen_skip_back, 30),
-                edgeButtonInwardOffset =
-                        screenWidth * SKIP_EDGE_BUTTON_INWARD_FRACTION,
-                onFive = { onSkipBy(-SKIP_FIVE_MS) },
-                onTen = { onSkipBy(-SKIP_TEN_MS) },
-                onThirty = { onSkipBy(-SKIP_THIRTY_MS) })
-
-        SkipColumn(
-                modifier = Modifier
-                        .align(Alignment.CenterEnd)
-                        .padding(end = screenWidth * SKIP_COLUMN_SIDE_INSET_FRACTION),
-                appearance = appearance,
-                skin = skin,
-                skinColors = skinColors,
-                fiveIcon = commonR.drawable.action_forward_5,
-                tenIcon = commonR.drawable.action_forward_10,
-                thirtyIcon = commonR.drawable.action_skip_30_seconds,
-                fiveDescription = stringResource(R.string.progress_screen_skip_forward, 5),
-                tenDescription = stringResource(R.string.progress_screen_skip_forward, 10),
-                thirtyDescription = stringResource(R.string.progress_screen_skip_forward, 30),
-                edgeButtonInwardOffset =
-                        screenWidth * -SKIP_EDGE_BUTTON_INWARD_FRACTION,
-                onFive = { onSkipBy(SKIP_FIVE_MS) },
-                onTen = { onSkipBy(SKIP_TEN_MS) },
-                onThirty = { onSkipBy(SKIP_THIRTY_MS) })
+                onClick = onCycleSpeed,
+                onLongClick = onOpenFineSpeed)
 
         // Last, so it sits over every control on the screen and takes their taps while open.
         AnimatedVisibility(
@@ -330,30 +297,31 @@ fun ProgressScreen(
     }
 }
 
-/**
- * The time readout owns the physical centre. The symmetric side columns follow the natural
- * orientation of rewind/forward and keep their controls away from the top and bottom bezel.
- */
-/** Centres the speed pill in the free space immediately above the centred time readout. */
-private const val SPEED_VERTICAL_OFFSET_FRACTION = 0.20f
-private const val SPEED_OVER_PLATE_OFFSET_FRACTION = 0.225f
-// Pulls each three-button group slightly toward the centre without entering the 64dp centre tap
-// zone. A fixed gap keeps 5/10/30 equally close on small and large watches without touching.
-private const val SKIP_COLUMN_SIDE_INSET_FRACTION = 0.045f
-/** Top/bottom buttons sit where the round glass is narrower, so they step toward the centre. */
-private const val SKIP_EDGE_BUTTON_INWARD_FRACTION = 0.045f
-/** A layout's plate behind the time keeps to the room between the two columns. */
+/** A layout's plate behind the time keeps to the room between the two sides. */
 private const val PLATE_WIDTH_FRACTION = 0.42f
-
-private const val SKIP_FIVE_MS = 5_000L
-private const val SKIP_TEN_MS = 10_000L
-private const val SKIP_THIRTY_MS = 30_000L
 
 private val CANCEL_GLYPH_SIZE = 40.dp
 private const val CANCEL_GLYPH_ENTER_SCALE = 0.7f
-private val SKIP_BUTTON_SIZE = 36.dp
-private val FEATURED_SKIP_BUTTON_SIZE = 48.dp
-private val SKIP_BUTTON_GAP = 4.dp
+
+/** The skips' glyphs, with the seconds written in them. */
+private val GLYPH_SIZE = 26.dp
+private val MAIN_GLYPH_SIZE = 34.dp
+
+/** One length of skip, with the pair of glyphs that stand for it. */
+private class Skip(
+        val seconds: Int,
+        val backIcon: Int,
+        val forwardIcon: Int,
+        val main: Boolean = false,
+        val place: (SeekPanelPlaces.Steps) -> PanelPlace
+)
+
+private val SKIPS = listOf(
+        Skip(5, commonR.drawable.action_replay_5, commonR.drawable.action_forward_5) { it.five },
+        Skip(10, commonR.drawable.action_replay_10, commonR.drawable.action_forward_10,
+                main = true) { it.ten },
+        Skip(30, commonR.drawable.action_reverse_30_seconds,
+                commonR.drawable.action_skip_30_seconds) { it.thirty })
 
 /**
  * The speed pill. A tap steps the shared ladder ([PlaybackSpeeds.next]); a long press opens the
@@ -420,7 +388,8 @@ private fun FineSpeedPanel(
     Box(
             modifier = Modifier
                     .fillMaxSize()
-                    .background(Color.Black.copy(alpha = FINE_SPEED_SCRIM_ALPHA))
+                    .background(Color(PanelReadout.tonalSurface(appearance.triad.primary, FINE_SPEED_SCRIM_TONE))
+                            .copy(alpha = FINE_SPEED_SCRIM_ALPHA))
                     .clickable(
                             interactionSource = remember { MutableInteractionSource() },
                             indication = null,
@@ -523,92 +492,11 @@ private fun FineSpeedButton(
     }
 }
 
-/** Dark enough that the time readout underneath does not show through the speed. */
-private const val FINE_SPEED_SCRIM_ALPHA = 0.93f
+/** Dark enough that the time readout underneath does not show through the speed, in the darkest
+ *  tone of the panel's own colour. */
+private const val FINE_SPEED_SCRIM_TONE = .07f
+private const val FINE_SPEED_SCRIM_ALPHA = 0.94f
 private val FINE_SPEED_BUTTON_SIZE = 40.dp
 private val FINE_SPEED_VALUE_WIDTH = 76.dp
 
 private fun formatDuration(ms: Long): String = TrackTimeFormat.format(ms, Locale.US)
-
-@Composable
-private fun SkipColumn(
-        modifier: Modifier,
-        appearance: PanelAppearance,
-        skin: PanelSkin?,
-        skinColors: PanelColors,
-        fiveIcon: Int,
-        tenIcon: Int,
-        thirtyIcon: Int,
-        fiveDescription: String,
-        tenDescription: String,
-        thirtyDescription: String,
-        edgeButtonInwardOffset: Dp,
-        onFive: () -> Unit,
-        onTen: () -> Unit,
-        onThirty: () -> Unit
-) {
-    Column(
-            modifier = modifier,
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(SKIP_BUTTON_GAP)
-    ) {
-        IconStepButton(
-                icon = fiveIcon,
-                description = fiveDescription,
-                size = SKIP_BUTTON_SIZE,
-                appearance = appearance,
-                skin = skin,
-                skinColors = skinColors,
-                modifier = Modifier.offset(x = edgeButtonInwardOffset),
-                onClick = onFive)
-        IconStepButton(
-                icon = tenIcon,
-                description = tenDescription,
-                size = FEATURED_SKIP_BUTTON_SIZE,
-                appearance = appearance,
-                skin = skin,
-                skinColors = skinColors,
-                onClick = onTen)
-        IconStepButton(
-                icon = thirtyIcon,
-                description = thirtyDescription,
-                size = SKIP_BUTTON_SIZE,
-                appearance = appearance,
-                skin = skin,
-                skinColors = skinColors,
-                modifier = Modifier.offset(x = edgeButtonInwardOffset),
-                onClick = onThirty)
-    }
-}
-
-@Composable
-private fun IconStepButton(
-        icon: Int,
-        description: String,
-        size: Dp,
-        appearance: PanelAppearance,
-        skin: PanelSkin?,
-        skinColors: PanelColors,
-        modifier: Modifier = Modifier,
-        onClick: () -> Unit
-) {
-    val fill = PanelReadout.tonalSurface(appearance.triad.primary, .34f)
-    val surface = if (skin == null) {
-        Modifier.clip(CircleShape).background(Color(fill))
-    } else {
-        Modifier.skinButton(skin, skinColors).clip(CircleShape)
-    }
-    Box(
-            modifier = modifier
-                    .size(size)
-                    .then(surface)
-                    .clickable(onClick = onClick),
-            contentAlignment = Alignment.Center
-    ) {
-        Icon(
-                painter = painterResource(icon),
-                contentDescription = description,
-                tint = Color(skin?.buttonInk(skinColors) ?: PanelReadout.contrastingIconColor(fill)),
-                modifier = Modifier.size(size * .55f))
-    }
-}
