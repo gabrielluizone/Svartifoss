@@ -267,6 +267,7 @@ class WindowContrastScreenshotTest {
             meters.forEach { (mode, skin) ->
                 drawn("seek ${mode.name} ${skin?.key.orEmpty()} on $ground", picture) { value ->
                     OverlayProgressMeter(context).apply {
+                        setSong("Track", "Artist", 228_000L)
                         this.mode = mode
                         this.skin = skin
                         accentColor = ACCENT
