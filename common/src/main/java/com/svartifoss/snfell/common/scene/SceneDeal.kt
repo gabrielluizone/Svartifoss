@@ -10,8 +10,8 @@ import kotlin.math.sin
  *
  * When the song changes, the card on top is pulled away and the one that lay under it stays where it
  * was, as the new top. Going back to the song that left last brings its card back, and the card it
- * covers lies under it from then on. No card is put down the way the one before it lay: two songs in
- * a row are always turned at least [APART] degrees from each other.
+ * covers lies under it from then on. No card is put down the way the one before it lay: it
+ * leans to the other side, and two songs in a row are at least [APART] degrees from each other.
  *
  * Nothing here draws. The app asks [lay] how a card lies, for the card and for what is written on it.
  * All of it is used from the main thread.
@@ -290,10 +290,13 @@ class SceneDeal {
     private fun seedOf(title: String, artist: String) = SongRandom.seedOf(title, artist) + deals * 7919
 
     companion object {
-        /** The furthest a card is turned, the least, and the least between two that follow each other. */
+        /**
+         * The furthest a card is turned, the least, and the least between two that follow each other.
+         * The last is enough for a corner of the next card to show, and turns each one the other way.
+         */
         const val MOST = 8f
         const val LEAST = 2.5f
-        const val APART = 4.5f
+        const val APART = 8f
 
         const val FLIGHT_MS = 560f
         private const val FAN_MS = 320f
@@ -312,13 +315,13 @@ class SceneDeal {
         fun turnOf(title: String, artist: String): Float = pick(SongRandom.of(title, artist), null)
 
         internal fun pick(random: SongRandom, apartFrom: Float?): Float {
-            repeat(TRIES) {
-                val turn = SceneMath.lerp(-MOST, MOST, random.next())
-                if (abs(turn) >= LEAST && (apartFrom == null || abs(turn - apartFrom) >= APART)) return turn
+            if (apartFrom == null) {
+                val turn = SceneMath.lerp(LEAST - MOST, MOST - LEAST, random.next())
+                return if (turn < 0f) turn - LEAST else turn + LEAST
             }
-            return if ((apartFrom ?: 1f) > 0f) -MOST / 2f else MOST / 2f
+            // Nothing so far away is left on the side the last one leans to.
+            val turn = SceneMath.lerp(maxOf(LEAST, APART - abs(apartFrom)), MOST, random.next())
+            return if (apartFrom > 0f) -turn else turn
         }
-
-        private const val TRIES = 24
     }
 }
