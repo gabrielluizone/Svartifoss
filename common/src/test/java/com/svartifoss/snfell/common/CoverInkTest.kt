@@ -114,8 +114,11 @@ class CoverInkTest {
         assertEquals(quiet ushr 24, CoverInk.letters(quiet, middle, CoverInk.Size.FAINT).ink ushr 24)
         // The clock's opacity is the user's, so a faint one stays faint.
         val clock = CoverInk.letters(Legibility.WHITE, middle, small)
-        assertEquals(.9f, (clock.at(.6f) ushr 24) / 255f, .01f)
-        assertEquals(.3f, (clock.at(.2f) ushr 24) / 255f, .01f)
+        assertEquals(.6f, (clock.at(.6f) ushr 24) / 255f, .01f)
+        assertEquals(.2f, (clock.at(.2f) ushr 24) / 255f, .01f)
+        // Small letters are drawn three times over their shadow, and large ones stand on the first.
+        assertEquals(3, CoverInk.shadowPasses(15f))
+        assertEquals(1, CoverInk.shadowPasses(39f))
         assertEquals(.6f, (CoverInk.Letters(Legibility.WHITE).at(.6f) ushr 24) / 255f, .01f)
     }
 

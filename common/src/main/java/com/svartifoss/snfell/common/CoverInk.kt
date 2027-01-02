@@ -42,10 +42,9 @@ object CoverInk {
 
     /** The [ink] of some letters, and whether they need the soft shadow as well. */
     data class Letters(val ink: Int, val shadowed: Boolean = false) {
-        /** The ink at the [opacity] the user gave the line, which is a little more where the cover
-         *  takes some of it away. */
-        fun at(opacity: Float): Int = (ink and 0x00FFFFFF) or
-                (((if (shadowed) opacity * 1.5f else opacity).coerceIn(0f, 1f) * 255f).roundToInt() shl 24)
+        /** The ink at the [opacity] the user gave the line. Over a cover that takes some of it away it
+         *  comes out as a little more, by the [shadowPasses]. */
+        fun at(opacity: Float): Int = (ink and 0x00FFFFFF) or ((opacity.coerceIn(0f, 1f) * 255f).roundToInt() shl 24)
     }
 
     /**
@@ -208,6 +207,15 @@ object CoverInk {
     /** The soft shadow of [letters]: its colour and how far it runs, in dp. */
     const val SHADOW: Int = 0xF2000000.toInt()
     const val SHADOW_BLUR_DP = 2.5f
+
+    /**
+     * How often letters of [sizeDp] with that shadow are drawn, one time over the other. Once, the blur
+     * of a thin stroke leaves next to nothing under small ones, and they are as hard to read as they
+     * were without it. Large ones stand on the first.
+     */
+    fun shadowPasses(sizeDp: Float): Int = if (sizeDp < LARGE_LETTERS_DP) 3 else 1
+
+    private const val LARGE_LETTERS_DP = 30f
 
     /** What letters with that shadow lie on, as far as their colour is concerned, and the least they
      *  are made visible: what shines through them is the cover that they are held against. */

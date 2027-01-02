@@ -254,7 +254,7 @@ private fun MetadataTable(state: NowPlayingFaceState) {
                 fontFamily = state.artistFont,
                 fontSize = 11.sp,
                 textAlign = TextAlign.Center,
-                modifier = Modifier.fillMaxWidth().then(line.modifier))
+                modifier = Modifier.fillMaxWidth().then(line.modifier).shaded(held.shadow, 11.sp))
         return
     }
 
@@ -321,7 +321,8 @@ private fun MetadataRow(entry: MetadataEntry, state: NowPlayingFaceState, isTime
                 maxLines = entry.lines,
                 overflow = TextOverflow.Ellipsis,
                 textAlign = TextAlign.Center,
-                modifier = Modifier.fillMaxWidth().padding(vertical = FaceGeometry.Metadata.ROW_PADDING_DP.dp).then(line.modifier))
+                modifier = Modifier.fillMaxWidth().padding(vertical = FaceGeometry.Metadata.ROW_PADDING_DP.dp).then(line.modifier)
+                        .shaded(value.shadow, valueSize))
         return
     }
 
@@ -339,7 +340,8 @@ private fun MetadataRow(entry: MetadataEntry, state: NowPlayingFaceState, isTime
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
                 textAlign = TextAlign.End,
-                modifier = Modifier.width(FaceGeometry.Metadata.LABEL_WIDTH_DP.dp))
+                modifier = Modifier.width(FaceGeometry.Metadata.LABEL_WIDTH_DP.dp)
+                        .shaded(label.shadow, FaceGeometry.Metadata.LABEL_SP.sp))
         Box(Modifier.width(FaceGeometry.Metadata.LABEL_GAP_DP.dp))
         Text(
                 text = entry.value,
@@ -353,7 +355,7 @@ private fun MetadataRow(entry: MetadataEntry, state: NowPlayingFaceState, isTime
                 maxLines = entry.lines,
                 overflow = TextOverflow.Ellipsis,
                 textAlign = TextAlign.Start,
-                modifier = Modifier.weight(1f))
+                modifier = Modifier.weight(1f).shaded(value.shadow, valueSize))
     }
 }
 

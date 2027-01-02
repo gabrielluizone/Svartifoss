@@ -56,6 +56,7 @@ import com.svartifoss.snfell.watch.theme.GoogleSansFamily
 import com.svartifoss.snfell.watch.theme.LocalWatchUiFontFamily
 import com.svartifoss.snfell.watch.util.WatchMotion
 import com.svartifoss.snfell.watch.util.WindowPieces
+import com.svartifoss.snfell.watch.view.face.shaded
 import com.svartifoss.snfell.watch.view.panel.groundInk
 import kotlinx.coroutines.delay
 import java.text.SimpleDateFormat
@@ -215,6 +216,7 @@ internal fun FaceClock(
                 modifier = Modifier
                         .align(Alignment.TopCenter)
                         .padding(top = FaceGeometry.Classic.CLOCK_TOP_PADDING_DP.dp)
+                        .shaded(shadow, typography.scaled(FACE_CLOCK_SP).sp)
         )
     }
 }
