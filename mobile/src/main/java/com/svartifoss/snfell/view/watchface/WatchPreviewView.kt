@@ -3879,8 +3879,10 @@ class WatchPreviewView @JvmOverloads constructor(
      * tint and the queue accent also use - only the artist line has a measured background band.
      */
     private fun artistTextColor(): Int {
-        val base = accentForText(
-                resolveTint(artistMode, artistCustom, artistDesaturated, artistColorModifier))
+        val base = PaletteTransforms.wordsAccent(
+                resolveTint(artistMode, artistCustom, artistDesaturated, artistColorModifier),
+                picked = SurfaceColorTreatment.fromPreference(artistMode).isPicked,
+                adapts = artistAdaptiveContrast)
         if (!artistAdaptiveContrast) return base
         // Mirrors the watch: Split's panel, not the shared backdrop, is under its artist line, and a
         // layout that writes on the cover settles the colour where the line lies (see onCover).
@@ -3899,8 +3901,10 @@ class WatchPreviewView @JvmOverloads constructor(
      */
     private fun resolvedTitleColor(): Int? {
         if (titleColorMode == MiscPreferences.TITLE_COLOR_FACE_DEFAULT) return null
-        val base = accentForText(
-                resolveTint(titleColorMode, titleCustomColor, false, titleColorModifier))
+        val base = PaletteTransforms.wordsAccent(
+                resolveTint(titleColorMode, titleCustomColor, false, titleColorModifier),
+                picked = SurfaceColorTreatment.fromPreference(titleColorMode).isPicked,
+                adapts = titleAdaptiveContrast)
         if (!titleAdaptiveContrast) return base
         if (face in BackgroundLayerStack.SELF_BACKDROP_FACES || face == "chat") return base
         val cover = sampleBackdropBand(TextAreas.title(face))
