@@ -50,11 +50,11 @@ def own_look():
 
 def record(name, seconds, during, tap_icon=True, own=False):
     sh(f"am force-stop {PKG}"); sh(f"pm clear {PKG}"); time.sleep(1)
-    if own: own_look()
     at = icon() if tap_icon else None
     print(name, "icon", at)
     if at is None:
         sh("input keyevent KEYCODE_HOME"); time.sleep(2)
+    if own: time.sleep(2); sh(f"am force-stop {PKG}"); own_look(); sh(f"am force-stop {PKG}")
     sh("logcat -c")
     rec = subprocess.Popen(["adb", "shell", "screenrecord", "--bit-rate", "16000000", "--time-limit", str(seconds), f"/sdcard/{name}.mp4"])
     time.sleep(1.5)
@@ -67,6 +67,7 @@ def record(name, seconds, during, tap_icon=True, own=False):
     subprocess.run(["adb", "pull", f"/sdcard/{name}.mp4", str(OUT / f"{name}.mp4")])
     sh(f"rm -f /sdcard/{name}.mp4")
     (OUT / f"{name}.png").write_bytes(subprocess.run(["adb", "exec-out", "screencap", "-p"], capture_output=True).stdout)
+    if own: print(sh(f"run-as {PKG} cat shared_prefs/{PKG}_preferences.xml | grep -e app_theme -e accent 2>&1"))
     (OUT / f"{name}.log").write_text(sh("logcat -d -v time -s AndroidRuntime:E WelcomeIntro:V ActivityTaskManager:I Choreographer:I OpenGLRenderer:I"))
 
 def night(on): sh(f"cmd uimode night {'yes' if on else 'no'}"); time.sleep(1.5)

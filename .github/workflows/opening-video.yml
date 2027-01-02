@@ -42,6 +42,14 @@ jobs:
       fail-fast: false
       matrix:
         include:
+          - api: 29
+            target: google_apis
+            part: o
+            cases: own_slow
+          - api: 34
+            target: google_apis
+            part: o
+            cases: own_slow
           - api: 34
             target: google_apis
             part: r
