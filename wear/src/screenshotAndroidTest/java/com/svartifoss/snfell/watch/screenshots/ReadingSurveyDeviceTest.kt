@@ -35,6 +35,13 @@ class ReadingSurveyDeviceTest {
         }
     }
 
+    @Test fun picked() {
+        picked = true
+        survey("picked", listOf("classic", "expressive", "material", "poster", "studio", "ribbon", "now_playing", "kitkat"),
+                listOf("white", "paper", "citrus"), bare = true)
+    }
+
+    private var picked = false
     private var wash: String? = null
 
     @Test fun scenes() = survey("scene", listOf("swell", "side_a", "cassette", "satellite"), listOf("white", "citrus", "stairs"), bare = true)
@@ -73,6 +80,11 @@ class ReadingSurveyDeviceTest {
             }
             putString("wear_screen_face", face)
             putBoolean("always_show_time@$face", true)
+            if (picked) for (at in listOf("", "@$face")) {
+                putString("wear_progress_color_mode$at", "custom")
+                putString("wear_progress_custom_color$at", "#FFC928")
+                if (face == "kitkat") putString("wear_transport_style$at", "accent_outline")
+            }
             wash?.let { putString("wear_background_layers@$face", "1|w.$it|f.bold.100.album") }
             if (bare) {
                 putString("album_art_style@$face", "cover")
@@ -105,7 +117,7 @@ class ReadingSurveyDeviceTest {
                 SimulatedSongReceiver().onReceive(context, Intent()
                         .putExtra("title", title).putExtra("artist", artist)
                         .putExtra("position", 83_000L).putExtra("duration", 236_000L)
-                        .putExtra("playing", playing).putExtra("buttons", !zones).putExtra("zones", zones)
+                        .putExtra("playing", playing).putExtra("buttons", !zones && !picked).putExtra("zones", zones)
                         .putExtra("cover", file.path))
             }
             SystemClock.sleep(2_000)

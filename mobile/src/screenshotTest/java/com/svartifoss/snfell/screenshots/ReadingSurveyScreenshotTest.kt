@@ -45,6 +45,20 @@ class ReadingSurveyScreenshotTest {
 
     @Test fun paused() = sheet("paused", FACES, covers.take(4), playing = false) { face -> shipped(); bare(face) }
 
+    @Test fun pickedProgress() = sheet("picked", FACES, covers.take(4)) { face ->
+        shipped(); bare(face); edit("wear_progress_color_mode@$face" to "custom", "wear_progress_custom_color@$face" to "#FFC928",
+                "wear_progress_color_mode" to "custom", "wear_progress_custom_color" to "#FFC928",
+                "wear_transport_style@$face" to if (face in listOf("kitkat", "material")) "accent_outline" else "filled")
+    }
+
+    @Test fun pickedAll() = sheet("picked_all", FACES, covers.take(4)) { face ->
+        shipped(); bare(face); edit("wear_color_treatment" to "normal", "wear_color_treatment@$face" to "normal",
+                "wear_normal_color" to "#FFC928", "wear_normal_color@$face" to "#FFC928")
+    }
+
+    private fun edit(vararg values: Pair<String, String>) = PreferenceManager.getDefaultSharedPreferences(context).edit()
+            .apply { values.forEach { putString(it.first, it.second) } }.commit().let { }
+
     @Test fun scenes() {
         SceneFaces.KEYS.toList().chunked(18).forEachIndexed { index, faces ->
             sheet("scenes$index", faces, covers.take(5)) { shipped() }
