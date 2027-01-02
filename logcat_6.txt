@@ -1,0 +1,8 @@
+--------- beginning of main
+01-02 10:38:19.450  3247  3292 W Screenshots: carousel starts
+01-02 10:40:09.307  3247  3292 W Screenshots: now_playing starts
+01-02 10:41:56.896  3247  3292 W Screenshots: cutout starts
+01-02 10:43:42.990  3247  3292 W Screenshots: eight_bit starts
+01-02 10:45:29.193  3247  3292 W Screenshots: console starts
+01-02 10:47:16.759  3247  3292 W Screenshots: cypher starts
+01-02 10:49:02.525  3247  3292 W Screenshots: laser starts

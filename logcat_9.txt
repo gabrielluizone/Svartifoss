@@ -1,0 +1,8 @@
+--------- beginning of main
+01-02 10:38:20.430  3207  3260 W Screenshots: note starts
+01-02 10:40:11.736  3207  3260 W Screenshots: satellite starts
+01-02 10:41:59.291  3207  3260 W Screenshots: ticket starts
+01-02 10:43:44.300  3207  3260 W Screenshots: geysir starts
+01-02 10:45:32.234  3207  3260 W Screenshots: herbarium starts
+01-02 10:47:19.702  3207  3260 W Screenshots: keys starts
+01-02 10:49:07.241  3207  3260 W Screenshots: vinyl starts

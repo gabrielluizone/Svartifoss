@@ -1,0 +1,24 @@
+--------- beginning of main
+01-02 10:38:25.141  3283  3327 W Screenshots: chat starts
+01-02 10:39:27.430  3283  3327 W Screenshots: pieces of chat
+01-02 10:39:27.430  3283  3327 W Screenshots: java.lang.IllegalArgumentException: Window doesn't have a backing surface!
+01-02 10:39:27.430  3283  3327 W Screenshots: 	at android.view.PixelCopy.request(PixelCopy.java:278)
+01-02 10:39:27.430  3283  3327 W Screenshots: 	at android.view.PixelCopy.request(PixelCopy.java:223)
+01-02 10:39:27.430  3283  3327 W Screenshots: 	at com.svartifoss.snfell.watch.screenshots.LayoutPiecesDeviceTest.screen(LayoutPiecesDeviceTest.kt:195)
+01-02 10:39:27.430  3283  3327 W Screenshots: 	at com.svartifoss.snfell.watch.screenshots.LayoutPiecesDeviceTest.settled(LayoutPiecesDeviceTest.kt:182)
+01-02 10:39:27.430  3283  3327 W Screenshots: 	at com.svartifoss.snfell.watch.screenshots.LayoutPiecesDeviceTest.picture(LayoutPiecesDeviceTest.kt:173)
+01-02 10:39:27.430  3283  3327 W Screenshots: 	at com.svartifoss.snfell.watch.screenshots.LayoutPiecesDeviceTest.survey$lambda$0$shoot(LayoutPiecesDeviceTest.kt:125)
+01-02 10:39:27.430  3283  3327 W Screenshots: 	at com.svartifoss.snfell.watch.screenshots.LayoutPiecesDeviceTest.survey(LayoutPiecesDeviceTest.kt:127)
+01-02 10:39:27.430  3283  3327 W Screenshots: 	at com.svartifoss.snfell.watch.screenshots.LayoutPiecesDeviceTest.sweep$lambda$0$1$0$0(LayoutPiecesDeviceTest.kt:77)
+01-02 10:39:27.430  3283  3327 W Screenshots: 	at com.svartifoss.snfell.watch.screenshots.LayoutPiecesDeviceTest.$r8$lambda$pp7X2Wtg3Gz53VKgf6GbqPej2c8(Unknown Source:0)
+01-02 10:39:27.430  3283  3327 W Screenshots: 	at com.svartifoss.snfell.watch.screenshots.LayoutPiecesDeviceTest$$ExternalSyntheticLambda13.invoke(D8$$SyntheticClass:0)
+01-02 10:39:27.430  3283  3327 W Screenshots: 	at com.svartifoss.snfell.watch.screenshots.Patience.within$lambda$0(Patience.kt:17)
+01-02 10:39:27.430  3283  3327 W Screenshots: 	at com.svartifoss.snfell.watch.screenshots.Patience.$r8$lambda$fW6qS90GNL1VyQcSe4T6F2ssB9Y(Unknown Source:0)
+01-02 10:39:27.430  3283  3327 W Screenshots: 	at com.svartifoss.snfell.watch.screenshots.Patience$$ExternalSyntheticLambda1.run(D8$$SyntheticClass:0)
+01-02 10:39:27.430  3283  3327 W Screenshots: 	at java.lang.Thread.run(Thread.java:1012)
+01-02 10:39:27.451  3283  3327 W Screenshots: kitkat starts
+01-02 10:41:15.200  3283  3327 W Screenshots: tuner starts
+01-02 10:43:01.857  3283  3327 W Screenshots: kaleido starts
+01-02 10:44:49.033  3283  3327 W Screenshots: contour starts
+01-02 10:46:35.200  3283  3327 W Screenshots: eight_oh_eight starts
+01-02 10:48:22.478  3283  3327 W Screenshots: photocard starts

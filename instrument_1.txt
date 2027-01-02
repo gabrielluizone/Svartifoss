@@ -1,0 +1,8 @@
+
+com.svartifoss.snfell.watch.screenshots.LayoutPiecesDeviceTest:.
+
+Time: 1,115.726
+
+OK (1 test)
+
+

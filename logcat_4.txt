@@ -1,0 +1,9 @@
+--------- beginning of main
+01-02 10:38:15.399  3246  3318 W Screenshots: material starts
+01-02 10:40:02.198  3246  3318 W Screenshots: frame starts
+01-02 10:41:47.439  3246  3318 W Screenshots: lunar starts
+01-02 10:43:34.338  3246  3318 W Screenshots: encore starts
+01-02 10:45:21.339  3246  3318 W Screenshots: lava starts
+01-02 10:47:10.847  3246  3318 W Screenshots: lumen starts
+01-02 10:48:56.222  3246  3318 W Screenshots: paredao starts
+01-02 10:50:43.130  3246  3318 W Screenshots: depth starts

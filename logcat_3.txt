@@ -1,0 +1,9 @@
+--------- beginning of main
+01-02 10:38:17.121  2993  3048 W Screenshots: studio starts
+01-02 10:40:09.251  2993  3048 W Screenshots: ribbon starts
+01-02 10:41:55.950  2993  3048 W Screenshots: acoustic starts
+01-02 10:43:44.736  2993  3048 W Screenshots: stars starts
+01-02 10:45:32.505  2993  3048 W Screenshots: rose_window starts
+01-02 10:47:19.970  2993  3048 W Screenshots: choir starts
+01-02 10:49:07.385  2993  3048 W Screenshots: porteira starts
+01-02 10:50:53.091  2993  3048 W Screenshots: spectrum starts

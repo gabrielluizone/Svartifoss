@@ -1,0 +1,51 @@
+--------- beginning of main
+01-02 10:38:03.831  3121  3142 W Screenshots: expressive starts
+01-02 10:44:08.848  3121  3142 W Screenshots: pieces of expressive
+01-02 10:44:08.848  3121  3142 W Screenshots: java.lang.IllegalStateException: stuck at java.lang.Object.wait(Native Method) < java.lang.Object.wait(Object.java:442) < java.lang.Object.wait(Object.java:568) < android.app.Instrumentation.startActivitySync(Instrumentation.java:556) < androidx.test.core.app.InstrumentationActivityInvoker.startActivity(InstrumentationActivityInvoker.java:422) < androidx.test.core.app.InstrumentationActivityInvoker.startActivity(InstrumentationActivityInvoker.java:428) < androidx.test.core.app.ActivityScenario.launchInternal(ActivityScenario.java:367) < androidx.test.core.app.ActivityScenario.launch(ActivityScenario.java:237) < com.svartifoss.snfell.watch.screenshots.LayoutPiecesDeviceTest.survey(LayoutPiecesDeviceTest.kt:111) < com.svartifoss.snfell.watch.screenshots.LayoutPiecesDeviceTest.sweep$lambda$0$1$0$0(LayoutPiecesDeviceTest.kt:77) < com.svartifoss.snfell.watch.screenshots.LayoutPiecesDeviceTest.$r8$lambda$pp7X2Wtg3Gz53VKgf6GbqPej2c8(Unknown Source:0) < com.svartifoss.snfell.watch.screenshots.LayoutPiecesDeviceTest$$ExternalSyntheticLambda13.invoke(D8$$SyntheticClass:0)
+01-02 10:44:08.848  3121  3142 W Screenshots: 	at com.svartifoss.snfell.watch.screenshots.Patience.within(Patience.kt:21)
+01-02 10:44:08.848  3121  3142 W Screenshots: 	at com.svartifoss.snfell.watch.screenshots.LayoutPiecesDeviceTest.sweep$lambda$0(LayoutPiecesDeviceTest.kt:77)
+01-02 10:44:08.848  3121  3142 W Screenshots: 	at com.svartifoss.snfell.watch.screenshots.LayoutPiecesDeviceTest.$r8$lambda$9ESf4VS33-pgir_Qjg07ZVSTTV8(Unknown Source:0)
+01-02 10:44:08.848  3121  3142 W Screenshots: 	at com.svartifoss.snfell.watch.screenshots.LayoutPiecesDeviceTest$$ExternalSyntheticLambda0.invoke(D8$$SyntheticClass:0)
+01-02 10:44:08.848  3121  3142 W Screenshots: 	at com.svartifoss.snfell.watch.screenshots.LayoutPiecesDeviceTest.onDevice(LayoutPiecesDeviceTest.kt:101)
+01-02 10:44:08.848  3121  3142 W Screenshots: 	at com.svartifoss.snfell.watch.screenshots.LayoutPiecesDeviceTest.sweep(LayoutPiecesDeviceTest.kt:72)
+01-02 10:44:08.848  3121  3142 W Screenshots: 	at com.svartifoss.snfell.watch.screenshots.LayoutPiecesDeviceTest.part1(LayoutPiecesDeviceTest.kt:62)
+01-02 10:44:08.848  3121  3142 W Screenshots: 	at java.lang.reflect.Method.invoke(Native Method)
+01-02 10:44:08.848  3121  3142 W Screenshots: 	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+01-02 10:44:08.848  3121  3142 W Screenshots: 	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+01-02 10:44:08.848  3121  3142 W Screenshots: 	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
+01-02 10:44:08.848  3121  3142 W Screenshots: 	at org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)
+01-02 10:44:08.848  3121  3142 W Screenshots: 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+01-02 10:44:08.848  3121  3142 W Screenshots: 	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
+01-02 10:44:08.848  3121  3142 W Screenshots: 	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+01-02 10:44:08.848  3121  3142 W Screenshots: 	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
+01-02 10:44:08.848  3121  3142 W Screenshots: 	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:63)
+01-02 10:44:08.848  3121  3142 W Screenshots: 	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+01-02 10:44:08.848  3121  3142 W Screenshots: 	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+01-02 10:44:08.848  3121  3142 W Screenshots: 	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+01-02 10:44:08.848  3121  3142 W Screenshots: 	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+01-02 10:44:08.848  3121  3142 W Screenshots: 	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+01-02 10:44:08.848  3121  3142 W Screenshots: 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+01-02 10:44:08.848  3121  3142 W Screenshots: 	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+01-02 10:44:08.848  3121  3142 W Screenshots: 	at androidx.test.ext.junit.runners.AndroidJUnit4.run(AndroidJUnit4.java:162)
+01-02 10:44:08.848  3121  3142 W Screenshots: 	at org.junit.runners.Suite.runChild(Suite.java:128)
+01-02 10:44:08.848  3121  3142 W Screenshots: 	at org.junit.runners.Suite.runChild(Suite.java:27)
+01-02 10:44:08.848  3121  3142 W Screenshots: 	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+01-02 10:44:08.848  3121  3142 W Screenshots: 	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+01-02 10:44:08.848  3121  3142 W Screenshots: 	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+01-02 10:44:08.848  3121  3142 W Screenshots: 	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+01-02 10:44:08.848  3121  3142 W Screenshots: 	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+01-02 10:44:08.848  3121  3142 W Screenshots: 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+01-02 10:44:08.848  3121  3142 W Screenshots: 	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+01-02 10:44:08.848  3121  3142 W Screenshots: 	at org.junit.runner.JUnitCore.run(JUnitCore.java:137)
+01-02 10:44:08.848  3121  3142 W Screenshots: 	at org.junit.runner.JUnitCore.run(JUnitCore.java:115)
+01-02 10:44:08.848  3121  3142 W Screenshots: 	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:68)
+01-02 10:44:08.849  3121  3142 W Screenshots: 	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:59)
+01-02 10:44:08.849  3121  3142 W Screenshots: 	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:467)
+01-02 10:44:08.849  3121  3142 W Screenshots: 	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2322)
+01-02 10:44:08.859  3121  3142 W Screenshots: metadata starts
+01-02 10:45:58.965  3121  3142 W Screenshots: swell starts
+01-02 10:47:44.299  3121  3142 W Screenshots: side_a starts
+01-02 10:49:30.085  3121  3142 W Screenshots: sonar starts
+01-02 10:51:17.903  3121  3142 W Screenshots: stack starts
+01-02 10:53:05.457  3121  3142 W Screenshots: penzance starts
+01-02 10:54:51.270  3121  3142 W Screenshots: aurora starts

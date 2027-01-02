@@ -1,0 +1,9 @@
+--------- beginning of main
+01-02 10:38:40.285  3192  3266 W Screenshots: classic starts
+01-02 10:40:32.423  3192  3266 W Screenshots: verse starts
+01-02 10:42:18.759  3192  3266 W Screenshots: movement starts
+01-02 10:44:08.276  3192  3266 W Screenshots: transit starts
+01-02 10:45:54.814  3192  3266 W Screenshots: hourglass starts
+01-02 10:47:43.110  3192  3266 W Screenshots: saddle starts
+01-02 10:49:30.466  3192  3266 W Screenshots: hoarfrost starts
+01-02 10:51:17.936  3192  3266 W Screenshots: halo starts

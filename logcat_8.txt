@@ -1,0 +1,8 @@
+--------- beginning of main
+01-02 10:38:18.577  3073  3113 W Screenshots: split starts
+01-02 10:40:13.172  3073  3113 W Screenshots: basalt starts
+01-02 10:42:00.253  3073  3113 W Screenshots: countdown starts
+01-02 10:43:45.004  3073  3113 W Screenshots: cookie starts
+01-02 10:45:35.556  3073  3113 W Screenshots: enso starts
+01-02 10:47:22.943  3073  3113 W Screenshots: overture starts
+01-02 10:49:10.602  3073  3113 W Screenshots: lamplight starts
