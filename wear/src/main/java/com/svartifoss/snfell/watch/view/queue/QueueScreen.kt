@@ -132,6 +132,7 @@ import com.svartifoss.snfell.watch.view.panel.onGround
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import kotlin.math.max
 import kotlin.math.min
@@ -454,9 +455,18 @@ internal fun Modifier.coverFill(image: ImageBitmap, shape: Shape, scrim: Brush):
  * Several full-size bitmap passes, so it is not free: a list row reaches it through
  * [rememberCoverImage], which runs it off the main thread.
  */
-internal fun blurredCover(source: Bitmap): Bitmap =
-        blurredCovers.get(source)
-                ?: BitmapBlur.blur(source, COVER_BLUR_RADIUS_PX).also { blurredCovers.put(source, it) }
+internal suspend fun blurredCover(source: Bitmap): Bitmap =
+        cachedBlurredCover(source) ?: withContext(Dispatchers.Default) {
+            // A small watch can show several new rows at once. Limit simultaneous blur buffers.
+            coverBlurLock.withLock {
+                cachedBlurredCover(source) ?: BitmapBlur.blur(source, COVER_BLUR_RADIUS_PX)
+                        .also { blurredCovers.put(source, it) }
+            }
+        }
+
+private val coverBlurLock = kotlinx.coroutines.sync.Mutex()
+
+internal fun cachedBlurredCover(source: Bitmap): Bitmap? = blurredCovers.get(source)
 
 /**
  * The image a cover-style row paints behind its text: the cover itself, or its blur for
@@ -476,12 +486,14 @@ internal fun rememberCoverImage(cover: Bitmap?, style: QueueStyle): ImageBitmap?
     if (cover == null) return null
     if (style != QueueStyle.COVER_BLUR) return remember(cover) { cover.asImageBitmap() }
     // Looked up during composition, so a row scrolled back to draws its blur on its first frame.
-    val made = remember(cover) { blurredCovers.get(cover)?.asImageBitmap() }
+    val made = remember(cover) { cachedBlurredCover(cover)?.asImageBitmap() }
     if (made != null) return made
-    val blurred by produceState<ImageBitmap?>(null, cover) {
-        value = withContext(Dispatchers.Default) { blurredCover(cover) }.asImageBitmap()
+    return androidx.compose.runtime.key(cover) {
+        val blurred by produceState<ImageBitmap?>(null, cover) {
+            value = blurredCover(cover).asImageBitmap()
+        }
+        blurred
     }
-    return blurred
 }
 
 /**
@@ -491,7 +503,9 @@ internal fun rememberCoverImage(cover: Bitmap?, style: QueueStyle): ImageBitmap?
  * source's size: a Cover-style queue thumbnail is 320 px, several hundred kilobytes each.
  */
 private val blurredCovers = object : LruCache<Bitmap, Bitmap>(BLURRED_COVER_CACHE_BYTES) {
-    override fun sizeOf(key: Bitmap, value: Bitmap): Int = value.allocationByteCount
+    // The bitmap key retains the source even after the queue drops the row.
+    override fun sizeOf(key: Bitmap, value: Bitmap): Int =
+            value.allocationByteCount + if (key === value) 0 else key.allocationByteCount
 }
 
 /** Lets go of the blurred covers, and of the covers they were made from. */

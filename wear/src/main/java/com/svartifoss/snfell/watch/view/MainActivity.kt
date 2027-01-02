@@ -34,6 +34,7 @@ import com.svartifoss.snfell.watch.view.queue.QueueRowSize
 import com.svartifoss.snfell.watch.view.queue.listRowArtworkSize
 import com.svartifoss.snfell.watch.view.queue.QueueStyle
 import com.svartifoss.snfell.watch.view.queue.blurredCover
+import com.svartifoss.snfell.watch.view.queue.cachedBlurredCover
 import android.graphics.drawable.BitmapDrawable
 import android.graphics.drawable.ColorDrawable
 import android.graphics.drawable.Drawable
@@ -1399,7 +1400,7 @@ class MainActivity : WearCompanionWatchActivity(),
         binding.quickActionShuffle.setOnTouchListener(quickActionPressFeedback)
         binding.quickActionRepeat.setOnTouchListener(quickActionPressFeedback)
 
-        quickPanelViews().forEachIndexed { index, panelButton ->
+        quickPanelViews.forEachIndexed { index, panelButton ->
             panelButton.setOnClickListener { onQuickPanelButtonClicked(index) }
         }
         binding.quickActionUpNext.setOnClickListener {
@@ -1889,14 +1890,19 @@ class MainActivity : WearCompanionWatchActivity(),
         // flag.
         binding.seekBar.playing = isMusicPlaying
         binding.seekOverlayMeter.playing = isMusicPlaying
-        sessionQuickActions = if (it.status == Resource.Status.SUCCESS) {
+        val incomingActions = if (it.status == Resource.Status.SUCCESS) {
             it.data?.mediaActionsList.orEmpty()
         } else {
             emptyList()
         }
-        sessionQuickIconBitmaps.keys.retainAll(sessionQuickActions.mapTo(HashSet()) { action -> action.id })
-        if (isQuickActionsPanelShowing()) {
-            configureQuickPanelButtons()
+        // Position and volume updates usually carry the same controls. Their icons and layout
+        // only need rebinding when the session actions change. Toggle states update below.
+        if (sessionQuickActions != incomingActions) {
+            sessionQuickActions = incomingActions
+            sessionQuickIconBitmaps.keys.removeAll { id -> incomingActions.none { it.id == id } }
+            if (quickPanelSource == "session" && isQuickActionsPanelShowing()) {
+                configureQuickPanelButtons()
+            }
         }
         relayoutPanelBlocksIfNeeded()
         updatePlaybackTimeVisibility()
@@ -1943,10 +1949,15 @@ class MainActivity : WearCompanionWatchActivity(),
             setClassicTitle(it.data?.title)
             updateRecentsLabel((it.data as MusicState).title)
 
-            shuffleEnabled = it.data?.shuffleEnabled == true
-            updateFaceState { state -> state.copy(shuffled = shuffleEnabled) }
-            repeatMode = it.data?.repeatMode ?: 0
-            updateQuickActionButtonStates()
+            val shuffled = it.data?.shuffleEnabled == true
+            val repeat = it.data?.repeatMode ?: 0
+            val togglesChanged = shuffleEnabled != shuffled || repeatMode != repeat
+            shuffleEnabled = shuffled
+            repeatMode = repeat
+            if (faceState.value.shuffled != shuffled) {
+                updateFaceState { state -> state.copy(shuffled = shuffled) }
+            }
+            if (togglesChanged && isQuickActionsPanelShowing()) updateQuickActionButtonStates()
         } else if (it.status == Resource.Status.ERROR) {
             titleLineIsStatus = true
             setStatusMessageOnArtistLine(getString(R.string.error))
@@ -2516,6 +2527,17 @@ class MainActivity : WearCompanionWatchActivity(),
             ambient: Boolean = ambientObserver.isAmbient
     ) {
         val previous = latestAlbumArt
+        if (previous !== bitmap) {
+            // A hidden, ambient or artless face might never request a replacement. Drop both
+            // treatments now. The outgoing animation can still reference the old bitmaps.
+            cachedCoverSource = null
+            cachedPreparedArt = null
+            cachedFilteredArt = null
+            cachedFaceArtSource = null
+            cachedFaceArt = null
+            cachedAmbientSource = null
+            cachedAmbientArt = null
+        }
         latestAlbumArt = bitmap
         // Play/pause re-syncs re-deliver the same art as a fresh Bitmap instance - compare
         // pixels so those don't re-trigger the transition (the art used to blink on every
@@ -3548,8 +3570,11 @@ class MainActivity : WearCompanionWatchActivity(),
      * state the whole answer, and FOLLOW resolves to the interactive filter here, once.
      */
     private fun ambientArtworkForFace(source: Bitmap?, filter: AlbumArtFilter): Bitmap? {
-        if (source == null) return null
-        if (filter == AlbumArtFilter.NONE) return source
+        if (source == null || filter == AlbumArtFilter.NONE) {
+            cachedAmbientSource = null
+            cachedAmbientArt = null
+            return source
+        }
         if (cachedAmbientSource === source && cachedAmbientStyle == filter) {
             cachedAmbientArt?.takeIf { !it.isRecycled }?.let { return it }
         }
@@ -3841,11 +3866,9 @@ class MainActivity : WearCompanionWatchActivity(),
         updateLesson()
     }
 
-    private fun quickPanelViews() = listOf(
-            binding.quickActionLike,
-            binding.quickActionShuffle,
-            binding.quickActionRepeat
-    )
+    private val quickPanelViews by lazy(LazyThreadSafetyMode.NONE) {
+        listOf(binding.quickActionLike, binding.quickActionShuffle, binding.quickActionRepeat)
+    }
 
     /** Resolves each quick-panel position's [QuickSlotMode] from the synced slot config and
      *  applies visibility + icon. See [quickSlotModes]'s kdoc for the slot semantics. */
@@ -3867,7 +3890,7 @@ class MainActivity : WearCompanionWatchActivity(),
         clearQuickUpNextArtwork()
 
         val defaultModes = arrayOf(QuickSlotMode.LIKE, QuickSlotMode.SHUFFLE, QuickSlotMode.REPEAT)
-        for ((index, panelButton) in quickPanelViews().withIndex()) {
+        for ((index, panelButton) in quickPanelViews.withIndex()) {
             setQuickActionIconPadding(panelButton, remoteTemplate = false)
             val assigned = quickPanelSlots[index]
             val key = assigned?.key.orEmpty()
@@ -3962,12 +3985,12 @@ class MainActivity : WearCompanionWatchActivity(),
                 .filterNot { it.semantic == "dislike" }
                 .distinctBy { it.id }
                 .sortedBy { quickActionDisplayRank(it.semantic) }
-                .take(quickPanelViews().size)
+                .take(quickPanelViews.size)
         displayedSessionQuickActions = actions
         val (roundW, roundH, margin) =
-                fittedRoundQuickSizes(actions.size.coerceIn(1, quickPanelViews().size))
+                fittedRoundQuickSizes(actions.size.coerceIn(1, quickPanelViews.size))
 
-        for ((index, panelButton) in quickPanelViews().withIndex()) {
+        for ((index, panelButton) in quickPanelViews.withIndex()) {
             sizeRoundQuickButton(panelButton, roundW, roundH, margin, first = index == 0)
             val action = actions.getOrNull(index)
             if (action == null) {
@@ -4071,8 +4094,8 @@ class MainActivity : WearCompanionWatchActivity(),
      *  see [fittedRoundQuickSizes]) and removes any session-mode dynamic buttons. */
     private fun resetFixedQuickButtonSizes() {
         displayedSessionQuickActions = emptyList()
-        val (w, h, margin) = fittedRoundQuickSizes(quickPanelViews().size)
-        quickPanelViews().forEachIndexed { index, button ->
+        val (w, h, margin) = fittedRoundQuickSizes(quickPanelViews.size)
+        quickPanelViews.forEachIndexed { index, button ->
             sizeRoundQuickButton(button, w, h, margin, first = index == 0)
         }
     }
@@ -4084,7 +4107,7 @@ class MainActivity : WearCompanionWatchActivity(),
      */
     private fun configureUnavailableSessionQuickPanel() {
         displayedSessionQuickActions = emptyList()
-        quickPanelViews().forEachIndexed { index, panelButton ->
+        quickPanelViews.forEachIndexed { index, panelButton ->
             quickSlotModes[index] = QuickSlotMode.HIDDEN
             panelButton.setImageDrawable(null)
             panelButton.visibility = View.GONE
@@ -4300,7 +4323,7 @@ class MainActivity : WearCompanionWatchActivity(),
             quickPanelLayout == "stacked" && quickPanelBlocks == null
 
     private fun onQuickPanelButtonClicked(index: Int) {
-        val pressed = quickPanelViews()[index]
+        val pressed = quickPanelViews[index]
         if (quickSlotModes[index] == QuickSlotMode.LIKE ||
                 quickSlotModes[index] == QuickSlotMode.SESSION &&
                 displayedSessionQuickActions.getOrNull(index)?.semantic == "like" && like.possible) {
@@ -8786,7 +8809,7 @@ class MainActivity : WearCompanionWatchActivity(),
         val viewportHeight = panelRoot.height.takeIf { it > 0 } ?: metrics.heightPixels
         val viewportWidth = panelRoot.width.takeIf { it > 0 } ?: metrics.widthPixels
         val diameter = minOf(viewportWidth, viewportHeight)
-        val visible = quickPanelViews().filter { it.visibility == View.VISIBLE }
+        val visible = quickPanelViews.filter { it.visibility == View.VISIBLE }
         val stack = if (usesTransportQuickStack()) {
             QuickPanelGeometry.transportStack(diameter / density, visible.size,
                     title.visibility == View.VISIBLE, artist.visibility == View.VISIBLE,
@@ -9197,7 +9220,6 @@ class MainActivity : WearCompanionWatchActivity(),
      *  render the same variations through QueueScreen. */
     private fun applyCoverPill(view: View, artwork: Bitmap) {
         val style = coverPillStyle
-        val bitmap = if (style == QueueStyle.COVER_BLUR) blurredCover(artwork) else artwork
         val corner = if (style == QueueStyle.COVER_SQUARE) {
             10f * resources.displayMetrics.density
         } else {
@@ -9208,12 +9230,23 @@ class MainActivity : WearCompanionWatchActivity(),
         } else {
             Color.BLACK
         }
-        view.background = CoverPillDrawable(
-                bitmap,
-                corner,
-                scrimTint = scrimTint,
-                softScrim = style == QueueStyle.COVER_BLUR
-        )
+        val blur = style == QueueStyle.COVER_BLUR
+        val ready = if (blur) cachedBlurredCover(artwork) else artwork
+        if (ready != null) {
+            view.background = CoverPillDrawable(ready, corner, scrimTint = scrimTint, softScrim = blur)
+            return
+        }
+        // Like Queue, keep a plain pill while the blur is pending to avoid flashing sharp art.
+        val initial = capsule(quickPanelSurface(), radiusPx = corner)
+        view.background = initial
+        lifecycleScope.launch {
+            val blurred = blurredCover(artwork)
+            // The next song or a new panel style may have replaced this row meanwhile.
+            if (view.background === initial) {
+                view.background = CoverPillDrawable(blurred, corner, scrimTint = scrimTint,
+                        softScrim = true)
+            }
+        }
     }
 
     /** Corner radius the quick-panel pills are drawn with, in px - shared by the flat backgrounds
@@ -9536,7 +9569,7 @@ class MainActivity : WearCompanionWatchActivity(),
      *  generic cross-app API for it - see LikeAction.isCurrentlyLiked(). Custom-action slots
      *  have no state and stay in the inactive glass look. */
     private fun updateQuickActionButtonStates() {
-        for ((index, panelButton) in quickPanelViews().withIndex()) {
+        for ((index, panelButton) in quickPanelViews.withIndex()) {
             val tintable = !quickSlotUsesRealIcon[index]
             when (quickSlotModes[index]) {
                 QuickSlotMode.LIKE -> {
@@ -9667,7 +9700,7 @@ class MainActivity : WearCompanionWatchActivity(),
                 // touch smaller - so a layout's skin or a capsule style keeps its shape and its
                 // colours under the finger. It used to turn into an accent pill on every style.
                 imageView.background = activeQuickButtonBackground()
-                val quickIndex = quickPanelViews().indexOf(imageView)
+                val quickIndex = quickPanelViews.indexOf(imageView)
                 val tintable = quickIndex < 0 || !quickSlotUsesRealIcon[quickIndex]
                 if (tintable) imageView.setColorFilter(activeQuickTint()) else imageView.clearColorFilter()
                 imageView.animate().scaleX(PRESS_SCALE).scaleY(PRESS_SCALE).setDuration(PRESS_MS)
