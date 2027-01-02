@@ -90,7 +90,7 @@ jobs:
           [ -d film ] || exit 0
           ls film | wc -l
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
-          ffmpeg -loglevel error -y -framerate 62.5 -i film/%05d.png -vf "scale=840:840:flags=lanczos,pad=900:900:30:30:color=0x17171b,fps=60,format=yuv420p" -c:v libx264 -crf 15 -preset slow -movflags +faststart film.mp4
+          ffmpeg -loglevel error -y -framerate 62.5 -i film/%05d.png -vf "scale=840:840:flags=lanczos,pad=900:900:30:30:color=0x16161a,fps=60,format=yuv420p" -c:v libx264 -crf 15 -preset slow -movflags +faststart film.mp4
           mkdir -p sheet; for i in $(seq 0 1 2000); do n=$(printf %05d $i); [ -f film/$n.png ] && [ $((i % 4)) = 0 ] && cp film/$n.png sheet/ || true; done
           rm -rf film
 

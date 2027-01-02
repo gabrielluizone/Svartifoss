@@ -19,6 +19,8 @@ import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onRoot
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.github.takahirom.roborazzi.captureRoboImage
+import com.svartifoss.snfell.common.TextCase
+import com.svartifoss.snfell.common.WatchTypography
 import com.svartifoss.snfell.common.scene.SceneFaces
 import com.svartifoss.snfell.watch.view.face.FaceSong
 import com.svartifoss.snfell.watch.view.face.NowPlayingFaceListener
@@ -121,8 +123,8 @@ class DealFilmScreenshotTest {
             started = true
             compose.mainClock.autoAdvance = false
             compose.setContent {
-                Box(Modifier.fillMaxSize().clip(CircleShape).background(Color.Black)) {
-                    ScenePlayerFace(face, state, NoOpListener)
+                Box(Modifier.fillMaxSize().background(Color(0xFF16161A)).clip(CircleShape).background(Color.Black)) {
+                    ScenePlayerFace(face, state.dressed(), NoOpListener)
                 }
             }
         }
@@ -131,6 +133,15 @@ class DealFilmScreenshotTest {
         run(192)
         if (!with.ambient) made(with.song?.title.orEmpty())
         run(3_000)
+    }
+
+    /** The fonts and the case each layout comes with. */
+    private fun NowPlayingFaceState.dressed(): NowPlayingFaceState = when (face) {
+        "instant" -> copy(fontKey = "shadows_into_light", clockFontKey = "dm_sans")
+        "lamplight" -> copy(fontKey = "indie_flower", clockFontKey = "nunito", trackTimeFontKey = "nunito")
+        else -> copy(fontKey = "bebas_neue",
+                titleTypography = WatchTypography.IDENTITY_TEXT.copy(case = TextCase.UPPERCASE),
+                artistTypography = WatchTypography.IDENTITY_TEXT.copy(case = TextCase.UPPERCASE))
     }
 
     private fun give(with: NowPlayingFaceState) = compose.runOnIdle {
