@@ -15,7 +15,6 @@ Nada aqui começa sem a resposta dele.
 - **Seis melhorias do always-on**, com imagens já mostradas a ele: botões de tocar em todos os estilos; título mais claro nos layouts desenhados (50% para 65%); trilho na barra de progresso dos que mostram só o trecho ouvido; Verse com título e artista no lugar do verso, que lá muda uma vez por minuto; sinal de música pausada; data e bateria junto da hora.
 - **Mini buttons sobre o texto com a tela acesa**, duas propostas com imagens simuladas, nenhuma na master: nos layouts desenhados (neles os mini buttons vêm desligados) a cena inteira fica menor, como já fica no always-on; no Expressive com os botões na lateral, título, artista e tempo ficam no espaço que sobra ao lado deles, e o Próxima continua embaixo do botão do meio. Ficaram para ele porque uma mudança parecida foi desfeita em setembro ([player-chrome-layout-plan.md](player-chrome-layout-plan.md)).
 - **Material dos blocos do Bento** (cinza liso, translúcido, vidro ou fundo desfocado), etapa 3 de [shared-pieces-handoff.md](shared-pieces-handoff.md). Primeiro uma imagem com as opções numeradas.
-- **Quatro propostas do guia do Google** para Expressive, Material e a tela de volume, em [guia-google-wear.md](guia-google-wear.md). As imagens foram para a conversa.
 - **Opções que a prévia não consegue mostrar**, em [preview-honesty](preview-honesty/README.md): esconder, explicar ou deixar como estão. A principal: Show Up Next pill não faz nada enquanto os mini botões aparecem.
 
 ## 2. Conferir nos aparelhos
@@ -27,7 +26,8 @@ Passou nos testes e, quando dava, foi olhado em imagem, mas ninguém viu em um a
 - [ ] no Pixel 3 (Android 10): Audio output abre a lista no relógio, com a saída em uso marcada, e escolher outra abre o seletor do celular;
 - [ ] com um fone Bluetooth conectado: o nome e o ícone certos;
 - [ ] Pair new device abre o Bluetooth no celular;
-- [ ] num Android 15 com o acesso ligado: escolher já muda o som, sem tocar no celular.
+- [ ] num Android 15 com o acesso ligado: escolher já muda o som, sem tocar no celular;
+- [ ] painel rápido com o bloco Audio output: o nome do fone em uso aparece em um segundo, muda ao trocar de fone e reabrir o painel, e o toque abre a lista.
 
 **Celular bloqueado** (Android 12 ou mais novo)
 
@@ -53,6 +53,7 @@ Passou nos testes e, quando dava, foi olhado em imagem, mas ninguém viu em um a
 - [ ] tela de progresso: tocar perto da velocidade troca a velocidade, e não pausa; os saltos de 5 e 30 segundos pegam o toque na primeira;
 - [ ] tela de volume com a barra em pé: aumentar e diminuir com o dedo, sem arrastar a barra;
 - [ ] Expressive e Material sobre uma capa quase branca sem escurecimento: título e tempo em preto;
+- [ ] Poster, Studio, Classic, Matejdro, Ribbon, Note e Verse sobre uma capa clara: título, artista, tempo, ícones e progresso legíveis, sem piscar na troca de música, e de volta ao branco na capa escura seguinte;
 - [ ] transição das cores ao trocar de música;
 - [ ] Instant, ao trocar de música: a foto de cima sai inteira e sem engasgo, a de baixo fica, voltar traz a foto de volta, e várias trocas seguidas não deixam foto parada;
 - [ ] tela de um atalho (playlist): pílulas, botões e profundidade;

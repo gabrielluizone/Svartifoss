@@ -12,6 +12,9 @@
     <string name="quick_block_lyric">Lyrics</string>
     <string name="quick_block_lyric_description">The line being sung and the next one, from the synced lyrics. Tapping it on the watch opens the full lyrics.</string>
     <string name="quick_summary_lyric">Current line and the next</string>
+    <string name="quick_block_output">Audio output</string>
+    <string name="quick_block_output_description">The headphones or speaker in use. Tapping it on the watch opens the list of outputs.</string>
+    <string name="quick_summary_output">The device in use</string>
     <string name="setting_wear_aod_night_dim">Night dimming</string>
     <string name="aod_control_night_dim">Night dimming</string>
     <string name="setting_wear_aod_shift">Burn-in shift</string>

@@ -121,7 +121,7 @@ object WindowColors {
      * it takes to be read there. A subtitle at two thirds of white is quiet on black and gone on a
      * mid tone, where white itself has little to spare.
      */
-    fun quietAlpha(ink: Int, alpha: Float, under: BackdropBand): Float {
+    fun quietAlpha(ink: Int, alpha: Float, under: BackdropBand, ratio: Double = Legibility.TEXT): Float {
         val solid = ink or OPAQUE
         // The part of the ground that the ink has least to stand out from.
         val beside = if (Legibility.luminance(solid) >= under.mean) under.lightest else under.darkest
@@ -129,7 +129,7 @@ object WindowColors {
         while (visible < 1f) {
             val veil = (ink and 0x00FFFFFF) or ((visible * 255f).roundToInt() shl 24)
             val seen = GroundVeil.under(veil, BackdropBand.uniform(beside)).mean
-            if (Contrast.ratioOfYs(seen * 100.0, beside * 100.0) >= Legibility.TEXT) return visible
+            if (Contrast.ratioOfYs(seen * 100.0, beside * 100.0) >= ratio) return visible
             visible += QUIET_STEP
         }
         return 1f

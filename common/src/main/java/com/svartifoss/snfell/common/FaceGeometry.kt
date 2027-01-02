@@ -37,12 +37,6 @@ object FaceGeometry {
         const val CLOCK_TOP_PADDING_DP = 5f
         const val TRACK_TIME_SP = 13f
 
-        /** The strip the artist, title and time sit on, measured for the ink they are drawn in. */
-        const val TEXT_BAND_LEFT = .10f
-        const val TEXT_BAND_RIGHT = .90f
-        const val TEXT_BAND_TOP = .32f
-        const val TEXT_BAND_BOTTOM = .70f
-
         /** `BoxInsetLayout.FACTOR`: the inset on each boxed edge of a round display. */
         const val ROUND_BOX_INSET_FRACTION = .146447f
 

@@ -14,8 +14,10 @@ Comparação de 02/01/2027 com o guia de design do Google para Wear OS (layout a
 | Contraste de 4,5 para 1 em texto pequeno | Artista no Material: 3,5 com capa escura e 3,9 sem capa | Perde transparência até chegar a 4,5 |
 | O mesmo | No Expressive, no Material, no Glance e no KitKat, a cor do artista era medida na parte de baixo da capa, e o texto fica em cima | Medida onde o texto está |
 | O mesmo | Título, tempo e botões brancos sobre capa quase branca sem escurecimento | Pretos só nesse caso |
+| O mesmo | Em todos os layouts que escrevem sobre a capa: título, artista, tempo, ícones, progresso e mini buttons somem numa capa clara, e as linhas fracas também num tom médio | Uma regra só (`CoverInk`): cada linha medida onde está. O que se lê não muda, o que está fraco fica mais forte, o que some fica escuro, e onde a capa é clara de um lado e escura do outro a letra ganha uma sombra suave. Tamanhos e desenhos iguais |
+| O mesmo | Hora do alto da tela em White sobre uma capa dessas, em todos os layouts com essa hora | Preta só nesse caso, ou com a sombra suave onde a capa mistura claro e escuro |
 
-O relógio no alto da tela fica na cor que cada tema escolheu. Em White ele some numa capa dessas, e Dynamic resolve.
+Uma cor de relógio escolhida pelo usuário, como Gold ou Custom, fica como foi escolhida. As cenas desenham a própria hora sobre o próprio fundo e não mudam.
 
 ## O que já estava certo
 
@@ -30,16 +32,15 @@ O relógio no alto da tela fica na cor que cada tema escolheu. Em White ele some
 | Fonte que não corta com a letra do sistema aumentada | Conferido em 1,24 |
 | Fila, menu e listas usando a largura toda | Conferido em 227 dp |
 
-## O que é escolha do Snafell
+## O que o Snafell decidiu (02/01/2027)
 
-Mudam um visual aprovado, então só entram com a escolha dele. As imagens estão na conversa.
+Propostas que mudavam um visual aprovado. Não propor de novo as recusadas.
 
-1. **Letras maiores no Expressive.** Título de 16 para 18 e artista de 11 para 13, como no Material. O guia pede 18 e 15.
-2. **Play maior no Expressive.** De 48 para 54 em relógio pequeno e de 62 para 69 em grande, dentro de um anel quase igual. O guia pede 54 e 70.
-3. **Controles maiores no Material em tela grande.** Anel de 70 para 80 e ícones 20% maiores, a partir de 225 dp. O guia pede 80.
-4. **Saída de áudio na tela de volume.** O nome do fone ou da caixa embaixo da porcentagem, com um toque para trocar.
-
-As três primeiras mudam o desenho do layout para todo mundo, inclusive em temas salvos, a não ser que entrem como uma opção a mais. A recomendação é entrar como opção, com o desenho de hoje de fábrica.
+- **Play maior no Expressive: recusado.** O guia pede 54 e 70, e o app fica com 48 e 62.
+- **Controles maiores no Material em tela grande: recusado.** O guia pede um anel de 80, e o app fica com 70.
+- **Regra dele para tudo:** o tamanho dos botões não muda. Uma correção de toque aumenta só a área que o dedo acerta, nunca o desenho.
+- **Letras maiores no Expressive: não escolhido.** O guia pede 18 e 15, e o app fica com 16 e 11.
+- **Saída de áudio na tela de volume: recusado ali**, porque estraga o desenho da tela. Ela entrou no painel rápido, como um bloco opcional que não vem em nenhum painel de fábrica.
 
 ## O que não seguir, e por quê
 

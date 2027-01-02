@@ -319,6 +319,9 @@ enum class QuickPanelBlockType(val token: String) {
      */
     LYRIC("lyric"),
 
+    /** Where the sound comes out, by name. Tapping it opens the list of outputs. */
+    OUTPUT("output"),
+
     /**
      * The whole actions menu: repeated as rows in the panel - what it has always listed - or kept
      * out of the way behind one pill that opens it ([ActionsMode]). One block with a choice rather

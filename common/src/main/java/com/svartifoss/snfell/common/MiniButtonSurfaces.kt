@@ -87,6 +87,10 @@ object MiniButtonSurfaces {
             /** Set when the button is a piece of glass, in the colour of [fillArgb]. */
             val glass: GlassStyle? = null
     ) {
+        /** This surface on the cover itself, its outline turned over where [behind] leaves none of it. */
+        fun on(behind: BackdropBand?): Surface = if (behind == null) this
+                else copy(strokeArgb = CoverInk.of(strokeArgb, behind, CoverInk.Size.FAINT))
+
         /**
          * What the icon of a button with this surface is drawn in, or null to leave it as it is.
          *
@@ -94,22 +98,24 @@ object MiniButtonSurfaces {
          * with a colour of its own ([ink]) wears that in every style. [neutral] is the ink of the
          * skin that the caller paints where the style [followsFaceNeutral], and [neutralGround] is
          * that skin. [behind] is what lies under the button, which a thin fill lets through: over a
-         * cover that is pale all over, white turns black.
+         * pale cover white turns black, and a colour of the cover turns as dark as it has to be.
          */
         fun iconColor(tintable: Boolean, ink: IconInk?, neutral: Int? = null, neutralGround: Int? = null,
                 behind: BackdropBand? = null): Int? {
             val designed = if (followsFaceNeutral) neutral else iconTintArgb
             if (!tintable) return iconTintArgb.takeIf { forceIconTint }
-            if (ink == null) return Legibility.BLACK.takeIf { whiteIsLost(behind) } ?: designed
+            if (ink == null) return heldOver(behind) ?: designed
             val ground = if (followsFaceNeutral) neutralGround else fillArgb.takeIf { it ushr 24 == 0xFF }
             return ink.over(designed ?: WHITE, ground.takeIf { glass == null })
         }
 
-        /** A glyph that is left as it is, is white. */
-        private fun whiteIsLost(behind: BackdropBand?): Boolean =
-                behind != null && glass == null && !followsFaceNeutral &&
-                        (iconTintArgb == null || iconTintArgb == WHITE) &&
-                        AdaptiveTextContrast.designedWhite(GroundVeil.under(fillArgb, behind)) == Legibility.BLACK
+        /** What a glyph that would be lost over [behind] is drawn in instead, or null. */
+        private fun heldOver(behind: BackdropBand?): Int? {
+            if (behind == null || glass != null || followsFaceNeutral) return null
+            // A glyph that is left as it is, is white.
+            val ink = iconTintArgb ?: WHITE
+            return CoverInk.of(ink, GroundVeil.under(fillArgb, behind)).takeIf { it != ink }
+        }
     }
 
     fun paletteFor(albumAccent: Int, themeAccent: Int): Palette {
