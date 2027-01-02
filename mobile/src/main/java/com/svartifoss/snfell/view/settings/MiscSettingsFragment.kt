@@ -17,6 +17,8 @@ import android.view.LayoutInflater
 import android.view.View
 import android.widget.ImageView
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.annotation.RequiresApi
+import androidx.annotation.StringRes
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.Observer
@@ -30,6 +32,7 @@ import com.svartifoss.snfell.NotificationService
 import android.content.pm.ApplicationInfo
 import com.svartifoss.snfell.BuildConfig
 import com.svartifoss.snfell.R
+import com.svartifoss.snfell.music.CompanionLink
 import com.svartifoss.snfell.music.WatchAudioAccess
 import com.svartifoss.snfell.setup.MusicAppsCheckActivity
 import com.svartifoss.snfell.setup.SetupCheckActivity
@@ -450,68 +453,100 @@ class MiscSettingsFragment : PreferenceFragmentCompatEx() {
                 })
     }
 
-    private fun refreshWatchAudioOutput() {
+    private fun refreshWatchLinks() {
         val context = context ?: return
         findPreference<Preference>("watch_audio_output")?.setSummary(
                 if (WatchAudioAccess.isOn(context)) R.string.setting_watch_audio_output_on
                 else R.string.setting_watch_audio_output_off)
+        findPreference<Preference>("watch_commands_link")?.apply {
+            isVisible = CompanionLink.commandsNeedOne(context)
+            setSummary(if (CompanionLink.COMMANDS.exists(context)) R.string.setting_watch_commands_link_on
+                    else R.string.setting_watch_commands_link_off)
+        }
     }
 
-    private val watchLinkLauncher = registerForActivityResult(
-            ActivityResultContracts.StartIntentSenderForResult()) { refreshWatchAudioOutput() }
+    /** Asks for one [CompanionLink]. Two of them, so an answer finds its question again after the
+     *  page was recreated under the system's window. */
+    private inner class LinkRequest(private val link: CompanionLink,
+            @StringRes private val given: Int, @StringRes private val refused: Int) {
+        private val window = registerForActivityResult(
+                ActivityResultContracts.StartIntentSenderForResult()) {
+            refreshWatchLinks()
+            if (Build.VERSION.SDK_INT < 33) view?.postDelayed({
+                context?.let { tell(link.exists(it)) }
+            }, ACCESS_SETTLE_MS)
+        }
+
+        /** Without the permission Android's own window still finds a watch that is not paired yet. */
+        private val permission = registerForActivityResult(
+                ActivityResultContracts.RequestPermission()) {
+            val activity = activity ?: return@registerForActivityResult
+            val paired = CompanionLink.paired(activity)
+            if (paired.size <= 1) {
+                open(paired.firstOrNull()?.address)
+            } else {
+                AlertDialog.Builder(activity)
+                        .setTitle(R.string.setting_watch_audio_output_which)
+                        .setItems(paired.map { it.name }.toTypedArray()) { _, which ->
+                            open(paired[which].address)
+                        }
+                        .setNegativeButton(android.R.string.cancel, null)
+                        .show()
+                        .applySvtfsDialogStyling()
+            }
+        }
+
+        @RequiresApi(Build.VERSION_CODES.S)
+        fun ask() = permission.launch(CompanionLink.PERMISSION)
+
+        private fun open(address: String?) {
+            if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S) return
+            link.ask(activity ?: return, address,
+                    launch = { window.launch(IntentSenderRequest.Builder(it).build()) },
+                    onDone = { linked -> view?.postDelayed({ tell(linked) }, ACCESS_SETTLE_MS) })
+        }
+
+        private fun tell(linked: Boolean) {
+            val context = context ?: return
+            refreshWatchLinks()
+            if (linked) Notice.done(context, given) else Notice.info(context, refused)
+        }
+    }
+
+    private val audioOutputLink = LinkRequest(CompanionLink.AUDIO_OUTPUT,
+            R.string.setting_watch_audio_output_given, R.string.setting_watch_audio_output_refused)
+    private val commandsLink = LinkRequest(CompanionLink.COMMANDS,
+            R.string.setting_watch_commands_link_given, R.string.setting_watch_audio_output_refused)
 
     private fun changeWatchAudioOutput() {
         if (Build.VERSION.SDK_INT < 35) return
         val activity = activity ?: return
         when {
             WatchAudioAccess.isOn(activity) -> {
-                WatchAudioAccess.giveBack(activity)
+                CompanionLink.AUDIO_OUTPUT.remove(activity)
                 Notice.info(activity, R.string.setting_watch_audio_output_removed)
-                refreshWatchAudioOutput()
+                refreshWatchLinks()
             }
             // Linked, with the access itself switched off in the system's settings.
-            WatchAudioAccess.linked(activity) -> try {
+            CompanionLink.AUDIO_OUTPUT.exists(activity) -> try {
                 startActivity(WatchAudioAccess.settings(activity))
             } catch (_: ActivityNotFoundException) {
                 Notice.error(activity, R.string.setting_notification_access_unavailable)
             }
-            else -> pairedDevicesLauncher.launch(WatchAudioAccess.PERMISSION)
+            else -> audioOutputLink.ask()
         }
     }
 
-    /** Without the permission Android's own window still finds a watch that is not paired yet. */
-    private val pairedDevicesLauncher = registerForActivityResult(
-            ActivityResultContracts.RequestPermission()) {
-        val activity = activity ?: return@registerForActivityResult
-        val paired = WatchAudioAccess.paired(activity)
-        if (paired.size <= 1) {
-            linkWatch(paired.firstOrNull()?.address)
-        } else {
-            AlertDialog.Builder(activity)
-                    .setTitle(R.string.setting_watch_audio_output_which)
-                    .setItems(paired.map { it.name }.toTypedArray()) { _, which ->
-                        linkWatch(paired[which].address)
-                    }
-                    .setNegativeButton(android.R.string.cancel, null)
-                    .show()
-                    .applySvtfsDialogStyling()
-        }
-    }
-
-    private fun linkWatch(address: String?) {
-        if (Build.VERSION.SDK_INT < 35) return
+    private fun changeWatchCommandsLink() {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S) return
         val activity = activity ?: return
-        WatchAudioAccess.ask(activity, address,
-                    launch = { watchLinkLauncher.launch(IntentSenderRequest.Builder(it).build()) },
-                    onDone = { given ->
-                        view?.postDelayed({
-                            refreshWatchAudioOutput()
-                            context?.let {
-                                if (given) Notice.done(it, R.string.setting_watch_audio_output_given)
-                                else Notice.info(it, R.string.setting_watch_audio_output_refused)
-                            }
-                        }, ACCESS_SETTLE_MS)
-                    })
+        if (CompanionLink.COMMANDS.exists(activity)) {
+            CompanionLink.COMMANDS.remove(activity)
+            Notice.info(activity, R.string.setting_watch_commands_link_removed)
+            refreshWatchLinks()
+        } else {
+            commandsLink.ask()
+        }
     }
 
     private fun openAppDetailsSettings() {
@@ -557,6 +592,11 @@ class MiscSettingsFragment : PreferenceFragmentCompatEx() {
         findPreference<Preference>("watch_audio_output")?.let { row ->
             row.isVisible = WatchAudioAccess.offered(requireContext())
             row.setOnPreferenceClickListener { changeWatchAudioOutput(); true }
+        }
+
+        findPreference<Preference>("watch_commands_link")?.setOnPreferenceClickListener {
+            changeWatchCommandsLink()
+            true
         }
 
         findPreference<Preference>("notification_access")?.onPreferenceClickListener =
@@ -1237,7 +1277,7 @@ class MiscSettingsFragment : PreferenceFragmentCompatEx() {
         when (section) {
             SECTION_APPS -> {
                 refreshAppsSection()
-                refreshWatchAudioOutput()
+                refreshWatchLinks()
             }
             SECTION_GENERAL -> refreshCommunityThemeAccountSummary()
         }

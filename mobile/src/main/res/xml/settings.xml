@@ -618,6 +618,16 @@
             android:summary="@string/setting_close_controls_after_pause_description"
             android:layout="@layout/pref_switch_item" />
 
+        <!-- Hidden below Android 12, and while the link for the audio output does the same
+             (CompanionLink). -->
+        <Preference
+            android:key="watch_commands_link"
+            android:icon="@drawable/ic_link"
+            android:title="@string/setting_watch_commands_link"
+            android:summary="@string/setting_watch_commands_link_off"
+            android:layout="@layout/pref_item"
+            android:widgetLayout="@layout/pref_widget_chevron" />
+
         <!-- Hidden below Android 15 (WatchAudioAccess.offered). -->
         <Preference
             android:key="watch_audio_output"

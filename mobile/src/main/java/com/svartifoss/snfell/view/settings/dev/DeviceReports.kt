@@ -22,6 +22,7 @@ import com.svartifoss.snfell.music.RemoteArtworkCache
 import com.svartifoss.snfell.music.ShortcutArtworkStore
 import com.svartifoss.snfell.music.ShortcutTrackCache
 import com.svartifoss.snfell.music.StreamingShortcutLinks
+import com.svartifoss.snfell.music.CompanionLink
 import com.svartifoss.snfell.music.WatchAudioAccess
 import com.svartifoss.snfell.view.SvtfsAccent
 import com.svartifoss.snfell.view.SvtfsContrast
@@ -43,6 +44,9 @@ internal fun buildPhoneReport(context: Context): String = with(context) {
         flag(R.string.dev_access_listener, NotificationService.isEnabled(context))
         flag(R.string.dev_access_notifications, NotificationManagerCompat.from(context).areNotificationsEnabled())
         flag(R.string.dev_access_media, QueueArtworkResolver.hasMediaPermission(context))
+        if (CompanionLink.COMMANDS.offered(context)) {
+            flag(R.string.dev_access_commands, CompanionLink.entries.any { it.exists(context) })
+        }
         if (WatchAudioAccess.offered(context)) flag(R.string.dev_access_output, WatchAudioAccess.isOn(context))
         appendLine()
         flag(R.string.dev_power_saving, power.isPowerSaveMode)

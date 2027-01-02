@@ -13,4 +13,11 @@
     <string name="setting_watch_audio_output_given">The watch can change the audio output now.</string>
     <string name="setting_watch_audio_output_refused">No watch was chosen, so nothing changed.</string>
     <string name="setting_watch_audio_output_removed">The watch still lists the outputs. Picking one opens the switcher on the phone again.</string>
+
+    <!-- The link that lets the watch reach a locked phone, without the audio output above. -->
+    <string name="setting_watch_commands_link">Commands with the phone locked</string>
+    <string name="setting_watch_commands_link_off">When the phone has been locked for a while, Android may not let Svartifoss start for the watch. Choose your watch once and it will.</string>
+    <string name="setting_watch_commands_link_on">On. Your watch can start Svartifoss with the phone locked. Tap to turn it off.</string>
+    <string name="setting_watch_commands_link_given">The watch can start Svartifoss with the phone locked now.</string>
+    <string name="setting_watch_commands_link_removed">Turned off. Play, pause, skip and volume still work with the phone locked.</string>
 </resources>

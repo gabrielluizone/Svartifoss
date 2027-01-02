@@ -6,6 +6,7 @@ import androidx.annotation.XmlRes
 import androidx.preference.PreferenceDataStore
 import androidx.preference.PreferenceManager
 import com.svartifoss.snfell.R
+import com.svartifoss.snfell.music.CompanionLink
 import com.svartifoss.snfell.music.WatchAudioAccess
 import com.svartifoss.snfell.update.UpdateGateway
 import com.svartifoss.snfell.view.watchface.WatchFacePrefsFragment
@@ -131,6 +132,7 @@ object SettingsSearchIndex {
                                     ?.let { SettingsCatalog.sectionForCategory(sections, it) }
                             categoryDepth = parser.depth
                         } else if (key == "watch_audio_output" && !WatchAudioAccess.offered(context) ||
+                                key == "watch_commands_link" && !CompanionLink.commandsNeedOne(context) ||
                                 key == "dev_open_update_screen" && !UpdateGateway.SUPPORTS_SELF_UPDATE ||
                                 key == "dev_show_rating_card" && !MiscSettingsFragment.SUPPORTS_RATING_CARD ||
                                 key == PhoneTheme.SYSTEM_COLORS_KEY && !PhoneTheme.offersSystemColors) {

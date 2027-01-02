@@ -62,6 +62,7 @@
     <string name="dev_access_listener">Notification access</string>
     <string name="dev_access_notifications">App notifications allowed</string>
     <string name="dev_access_media">Local audio access</string>
+    <string name="dev_access_commands">Commands with the phone locked</string>
     <string name="dev_access_output">Watch audio routing</string>
     <string name="dev_power_saving">Battery saver</string>
     <string name="dev_power_exempt">Exempt from battery optimization</string>

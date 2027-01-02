@@ -25,11 +25,11 @@ class AudioOutputTest {
 
     @Test
     fun onlyWatchesAreOfferedUnlessNoneSaysItIsOne() {
-        val buds = WatchAudioAccess.PairedDevice("Buds", "1", isWatch = false)
-        val car = WatchAudioAccess.PairedDevice("Car", "2", isWatch = false)
-        val watch = WatchAudioAccess.PairedDevice("Watch", "3", isWatch = true)
+        val buds = CompanionLink.PairedDevice("Buds", "1", isWatch = false)
+        val car = CompanionLink.PairedDevice("Car", "2", isWatch = false)
+        val watch = CompanionLink.PairedDevice("Watch", "3", isWatch = true)
 
-        assertEquals(listOf(watch), WatchAudioAccess.watchesOf(listOf(buds, watch, car)))
-        assertEquals(listOf(buds, car), WatchAudioAccess.watchesOf(listOf(buds, car)))
+        assertEquals(listOf(watch), CompanionLink.watchesOf(listOf(buds, watch, car)))
+        assertEquals(listOf(buds, car), CompanionLink.watchesOf(listOf(buds, car)))
     }
 }
