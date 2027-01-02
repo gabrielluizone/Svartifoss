@@ -5,7 +5,7 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: opening-video-legacy
+  group: opening-video-own
   cancel-in-progress: true
 jobs:
   build:
@@ -44,24 +44,12 @@ jobs:
         include:
           - api: 29
             target: google_apis
-            part: a
-            cases: light_slow light_real_1 light_real_2
-          - api: 29
+            part: p
+            cases: preview_own
+          - api: 34
             target: google_apis
-            part: o
-            cases: own_slow
-          - api: 30
-            target: google_apis
-            part: a
-            cases: light_slow dark_slow light_real_1
-          - api: 28
-            target: google_apis
-            part: a
-            cases: light_slow light_real_1
-          - api: 29
-            target: google_apis
-            part: b
-            cases: turn leave_and_return no_animations
+            part: p
+            cases: preview_own
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4

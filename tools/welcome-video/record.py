@@ -106,13 +106,21 @@ def landscape():
 def own_slow():
     scales(20); record("own_slow", 64, nothing, tap_icon=False, own=True)
 @case
-def preview():
+def preview_own():
+    """Developer, Show welcome screen, for somebody with the dark theme and an accent of their own."""
     subprocess.run(["adb", "root"]); time.sleep(6); subprocess.run(["adb", "wait-for-device"])
-    def go():
-        time.sleep(22)
-        scales(20); time.sleep(1)
-        print(sh(f"am start -n {PKG}/.quickstart.WelcomeActivity --ez welcome_preview true 2>&1"))
-    scales(1); record("preview", 100, go, tap_icon=False, own=True)
+    sh(f"am force-stop {PKG}"); sh(f"pm clear {PKG}"); time.sleep(1); scales(1)
+    sh(f"am start -n {PKG}/.view.mainactivity.MainActivity"); time.sleep(25)
+    sh(f"am force-stop {PKG}"); time.sleep(1)
+    at = f"/data/data/{PKG}/shared_prefs/{PKG}_preferences.xml"
+    sh(f"""sed -i -e 's|name="app_theme">[a-z]*<|name="app_theme">dark<|' -e '/custom_accent_color"/d' -e 's|</map>|<string name="custom_accent_color">#E8799A</string></map>|' {at}""")
+    print(sh(f"ls -lZ {at}; grep -e app_theme -e custom_accent_color {at}"))
+    sh(f"am start -n {PKG}/.view.mainactivity.MainActivity"); time.sleep(15)
+    scales(20); time.sleep(1)
+    rec = subprocess.Popen(["adb", "shell", "screenrecord", "--bit-rate", "16000000", "--time-limit", "64", "/sdcard/p.mp4"])
+    time.sleep(2); sh(f"am start -n {PKG}/.quickstart.WelcomeActivity --ez welcome_preview true")
+    rec.wait(95); time.sleep(1)
+    subprocess.run(["adb", "pull", "/sdcard/p.mp4", str(OUT / "preview_own.mp4")])
 @case
 def tablet():
     sh("wm size 800x1280"); sh("wm density 160"); time.sleep(4); scales(20)
