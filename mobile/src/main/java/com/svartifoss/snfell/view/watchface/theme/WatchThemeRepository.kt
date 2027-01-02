@@ -16,6 +16,7 @@ import com.svartifoss.snfell.common.ArchivedFaces
 import com.svartifoss.snfell.common.DeviceLocalAppearance
 import com.svartifoss.snfell.common.FaceScopedPreferences
 import com.svartifoss.snfell.common.MiscPreferences
+import com.svartifoss.snfell.common.OwnProgressMigration
 import com.svartifoss.snfell.common.ThemeAppearance
 import com.svartifoss.snfell.common.ThemeKey
 import com.svartifoss.snfell.common.scene.SceneFaces
@@ -1230,6 +1231,22 @@ class WatchThemeRepository(context: Context) {
         } catch (_: JSONException) {
             LibraryState(emptyList(), null)
         }
+    }
+
+    /** What [OwnProgressMigration] does for the settings in use, for the saved themes. */
+    @Synchronized
+    fun keepOwnProgress() {
+        val key = MiscPreferences.WEAR_INTERNAL_PROGRESS_VISIBLE.key
+        val off = WatchThemeValue.Flag(false)
+        val state = loadState()
+        val kept = state.profiles.map { profile ->
+            if (profile.baseFace in OwnProgressMigration.KEYS && profile.settings[key] == off) {
+                profile.copy(settings = profile.settings + (key to WatchThemeValue.Flag(true)))
+            } else {
+                profile
+            }
+        }
+        if (kept != state.profiles) saveState(state.copy(profiles = kept))
     }
 
     private fun saveState(state: LibraryState): Boolean {

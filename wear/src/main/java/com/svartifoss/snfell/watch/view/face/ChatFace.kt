@@ -427,12 +427,11 @@ private fun VoiceBubble(
             ) {
                 // The waveform *is* this face's progress indicator, so it takes the resolved
                 // progress colour rather than the raw accent - the progress colour treatment
-                // reached every other face and was dropped here. It stays drawn regardless of
-                // showInternalProgress for the reason Expressive's cookie ring does: it is
-                // structural, not an optional overlay. Without it the voice bubble is a blank
-                // capsule and the composition stops reading as a message at all.
+                // reached every other face and was dropped here. Without it the voice bubble would
+                // be a blank capsule, so where it does not show how far the song is, it is a
+                // message that was heard to its end.
                 Waveform(
-                        progress = state.progress,
+                        progress = if (state.showInternalProgress) state.progress else 1f,
                         playing = state.playing,
                         played = Color(state.progressColor),
                         remaining = Color.White.copy(alpha = .35f))

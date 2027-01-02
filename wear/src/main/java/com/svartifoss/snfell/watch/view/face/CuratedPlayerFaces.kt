@@ -1154,9 +1154,8 @@ private fun BoxScope.MaterialComposition(
                 val arcSize = Size(size.width - stroke, size.height - stroke)
                 val topLeft = Offset(inset, inset)
 
-                // This ring is the Material center control's defining outline, like the contour
-                // ring on Expressive, so it remains present independently of the optional extra
-                // progress indicators used by the other curated layouts.
+                // The outline of the button in the middle, like the contour ring on Expressive. It
+                // stays where it does not show how far the song is.
                 drawArc(
                         color = if (sheet != null) Color(colors.ringRest)
                                 else Color(ground.ringRest(.18f)),
@@ -1167,7 +1166,7 @@ private fun BoxScope.MaterialComposition(
                         size = arcSize,
                         style = Stroke(width = stroke)
                 )
-                drawArc(
+                if (state.showInternalProgress) drawArc(
                         color = Color(if (sheet == null) ground.ring(state.progressColor) else colors.ring),
                         startAngle = -90f,
                         sweepAngle = progress() * 360f,
