@@ -232,10 +232,10 @@ internal object DepthScene : Scene() {
             canvas.drawPath(walked, pen.stroke(now.ink(.72f), 1.8f, round = true))
         }
         now.clock?.let {
-            pen.text(it, CENTER, MIDDLE[3] + 11f, Lettering(SceneFont(now.clockFamily, 400), 33f), now.ink(.9f))
+            pen.clock(it, CENTER, MIDDLE[3] + 11f, Lettering(SceneFont(now.clockFamily, 400), 33f), now.ink(.9f))
         }
         if (now.showTitle) {
-            pen.line(now.title, CENTER, 182f, Lettering(SceneFont(now.titleFamily), 13f), now.ink(.62f), 128f,
+            pen.line(now.title, CENTER, 182f, Lettering(SceneFont(now.titleFamily), 13f), now.titleInk, 128f,
                     min = 12f)
         }
     }

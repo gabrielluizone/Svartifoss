@@ -11,8 +11,6 @@ Para compilar no notebook: uma compilação por vez, com as outras sessões e co
 Nada aqui começa sem a resposta dele.
 
 - **Cabeçalho de Notifications e da busca dos Ajustes**, encontrado na revisão de 01/01. O de Watch themes já ficou alinhado com o de Community themes.
-- **Deslocar a imagem do always-on contra marcas na tela.** O sistema já faz isso nos relógios que precisam, e o Google pede que os apps não façam. O app ainda desloca a sua. Recomendação: deixar para o sistema.
-- **Seis melhorias do always-on**, com imagens já mostradas a ele: botões de tocar em todos os estilos; título mais claro nos layouts desenhados (50% para 65%); trilho na barra de progresso dos que mostram só o trecho ouvido; Verse com título e artista no lugar do verso, que lá muda uma vez por minuto; sinal de música pausada; data e bateria junto da hora.
 - **Mini buttons sobre o texto com a tela acesa**, duas propostas com imagens simuladas, nenhuma na master: nos layouts desenhados (neles os mini buttons vêm desligados) a cena inteira fica menor, como já fica no always-on; no Expressive com os botões na lateral, título, artista e tempo ficam no espaço que sobra ao lado deles, e o Próxima continua embaixo do botão do meio. Ficaram para ele porque uma mudança parecida foi desfeita em setembro ([player-chrome-layout-plan.md](player-chrome-layout-plan.md)).
 - **Material dos blocos do Bento** (cinza liso, translúcido, vidro ou fundo desfocado), etapa 3 de [shared-pieces-handoff.md](shared-pieces-handoff.md). Primeiro uma imagem com as opções numeradas.
 - **Opções que a prévia não consegue mostrar**, em [preview-honesty](preview-honesty/README.md): esconder, explicar ou deixar como estão. A principal: Show Up Next pill não faz nada enquanto os mini botões aparecem.
@@ -41,7 +39,8 @@ Passou nos testes e, quando dava, foi olhado em imagem, mas ninguém viu em um a
 - [ ] Wear OS 5 e 5.1: no Automatic o toque só acende; com Works the buttons, o mesmo toque também aperta o botão;
 - [ ] Wear OS 4 ou mais antigo: Tap on the dimmed screen aparece apagado e diz que precisa do Wear OS 5;
 - [ ] qualquer versão: os mini botões aparecem em contorno, não pulam de lugar quando o pulso sobe ou desce e cabem na tela, no Expressive, no Classic, no Chat e num layout desenhado;
-- [ ] qualquer versão: um tema com o always-on de outro layout, e um com o de Verse, que pede a letra só para essa tela;
+- [ ] qualquer versão: um tema com o always-on de outro layout, com os botões de tocar embaixo, e a data e a bateria ligadas;
+- [ ] qualquer versão: pausar com a tela escurecida mostra as duas barrinhas junto da hora num layout desenhado;
 - [ ] qualquer versão: bateria de uma noite com e sem os mini botões.
 
 **Relógio**

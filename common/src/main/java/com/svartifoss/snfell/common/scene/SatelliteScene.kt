@@ -175,7 +175,7 @@ internal object SatelliteScene : Scene() {
         }
         if (now.showTitle) {
             pen.line(now.title, CENTER, CENTER + 26f, Lettering(SceneFont(now.titleFamily), 12.5f),
-                    now.ink(.6f), 112f)
+                    now.titleInk, 112f)
         }
     }
 }

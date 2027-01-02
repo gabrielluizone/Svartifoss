@@ -42,7 +42,10 @@
         <item>Small hours, darkest · 01:00–06:00</item>
         <item>All day</item>
     </string-array>
+    <!-- The first of the choices below: the app adds no movement to the one the watch makes. -->
+    <string name="aod_shift_system">Only the watch\'s own</string>
     <string-array name="wear_aod_shift_entries">
+        <item>@string/aod_shift_system</item>
         <item>Gentle</item>
         <item>Standard</item>
         <item>Wide</item>
@@ -73,6 +76,7 @@
         <item>all_day</item>
     </string-array>
     <string-array name="wear_aod_shift_values" translatable="false">
+        <item>system</item>
         <item>gentle</item>
         <item>standard</item>
         <item>wide</item>

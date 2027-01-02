@@ -1,5 +1,6 @@
 package com.svartifoss.snfell.common.scene
 
+import com.svartifoss.snfell.common.AodClockNotes
 import com.svartifoss.snfell.common.CoverShape
 import com.svartifoss.snfell.common.MoonPhase
 import com.svartifoss.snfell.common.TrackTimeFormat
@@ -47,6 +48,10 @@ abstract class Scene {
      * shows no pictures.
      */
     abstract fun drawAlwaysOn(pen: ScenePen, now: SceneMoment)
+
+    /** The playback buttons in that drawing, for one that has its own. The others have them at the foot
+     *  of the screen, see `AodTransportRow`. */
+    open val alwaysOnButtons: List<SceneButton> get() = emptyList()
 
     /**
      * How fast the drawing moves, in dp a second, which decides how often it is drawn. A song and a
@@ -113,6 +118,9 @@ data class SceneSong(
         /** The chosen shape of the window a scene shows the cover in, or null for its own. */
         val coverShape: CoverShape? = null
 )
+
+/** One of previous, play and next, by its place in `AodTransportRow`, [width] by [height] around [x], [y]. */
+class SceneButton(val index: Int, val x: Float, val y: Float, val width: Float, val height: Float)
 
 /**
  * What a frame shows. One object is used for all of them, so a frame makes no garbage.
@@ -200,6 +208,16 @@ class SceneMoment {
 
     fun ink(alpha: Float): Int = SceneColors.faded(ink, alpha * brightness)
 
+    /** What the title is written in there. It was half as bright as it could be, which at a glance is
+     *  not enough for the one thing somebody looks for. */
+    val titleInk: Int get() = ink(TITLE)
+
+    /** What stands by the time there. */
+    var clockNotes = AodClockNotes.NONE
+
+    /** Whether the playback buttons are wanted there, see [Scene.alwaysOnButtons]. */
+    var showButtons = false
+
     /**
      * The time as written: how much was heard where [drawnUp] or the user says so, how much is left
      * otherwise, with the length after it or without the minus where the user chose that. A stream
@@ -228,6 +246,8 @@ class SceneMoment {
             else minOf(length * 1000f / durationMs, 4f)
 
     companion object {
+        private const val TITLE = .7f
+
         /** Read from the text, so that hands and digits always agree, in any digits it is written in. */
         internal fun minuteOfDay(clock: String): Int {
             var hours = -1

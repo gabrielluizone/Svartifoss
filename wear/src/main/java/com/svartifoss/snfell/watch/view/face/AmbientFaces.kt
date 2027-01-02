@@ -148,6 +148,7 @@ private fun BoxScope.AmbientTrackBlock(
             horizontalAlignment = state.blockAlignment(Alignment.CenterHorizontally)
     ) {
         if (showClock) {
+            AmbientNotesOverClock(state)
             Text(
                     text = state.clockText,
                     color = tint.copy(alpha = .92f * intensity),
@@ -170,7 +171,7 @@ private fun BoxScope.AmbientTrackBlock(
                     modifier = Modifier.padding(top = 4.dp)
             )
         }
-        if (showTrackInfo && state.showArtist && state.artist.isNotBlank()) {
+        if (showTrackInfo && state.showArtist && state.ambientArtist.isNotBlank()) {
             Row(
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = state.blockArrangement(Arrangement.Center),
@@ -178,7 +179,7 @@ private fun BoxScope.AmbientTrackBlock(
             ) {
                 AmbientSourceIconGlyph(state, 10.dp, tint.copy(alpha = .55f * intensity))
                 Text(
-                        text = state.artist,
+                        text = state.ambientArtist,
                         color = tint.copy(alpha = .55f * intensity),
                         fontSize = 10.sp,
                         fontFamily = state.artistFont,

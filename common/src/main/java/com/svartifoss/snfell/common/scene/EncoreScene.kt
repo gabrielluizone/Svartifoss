@@ -173,12 +173,14 @@ internal object EncoreScene : Scene() {
         if (!now.showTitle || now.isMessage) {
             now.clock?.let { pen.clock(it, CENTER, CENTER + 18f, Lettering(SceneFont(now.clockFamily), 54f), now.ink(.9f)) }
             if (now.showTitle) {
-                pen.line(now.title, CENTER, CENTER + 46f, Lettering(SceneFont(now.titleFamily), 16f), now.ink(.66f),
+                pen.line(now.title, CENTER, CENTER + 46f, Lettering(SceneFont(now.titleFamily), 16f), now.titleInk,
                         160f, SceneMath.LEAST_TITLE)
             }
             return
         }
-        now.clock?.let { pen.clock(it, CENTER, 46f, Lettering(SceneFont(now.clockFamily), 27f), now.ink(.9f)) }
+        now.clock?.let {
+            pen.clock(it, CENTER, 46f, Lettering(SceneFont(now.clockFamily), 27f), now.ink(.9f), place = ScenePen.Notes.BESIDE)
+        }
         val title = now.title.uppercase()
         val wide = lineOf(title, pen, WIDTHS[0], LARGEST, SceneType(family = now.titleFamily))
         // What is longer runs out of the glass at both sides, and need not be drawn there.
@@ -194,6 +196,7 @@ internal object EncoreScene : Scene() {
             canvas.restore()
         }
         canvas.restore()
+        pen.reaches(86f + (LINES - 1) * 28f)
     }
 
     private const val LINES = 4

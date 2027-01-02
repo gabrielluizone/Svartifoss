@@ -152,11 +152,13 @@ internal object LavaScene : Scene() {
         val canvas = pen.canvas
         canvas.drawPath(lamp, pen.stroke(now.ink(.3f), 1f))
         if (now.showProgress && !now.isMessage) {
-            canvas.drawLine(CENTER - band / 2f, BAND_Y + 2f, CENTER - band / 2f + band * now.heard.coerceIn(0f, 1f),
-                    BAND_Y + 2f, pen.stroke(now.ink(.7f), 1.4f, round = true))
+            pen.heardLine(CENTER - band / 2f, CENTER + band / 2f, BAND_Y + 2f, now.heard, now.ink(.7f), 1.4f)
         }
         now.clock?.let {
-            pen.clock(it, CENTER, 198f, Lettering(SceneFont(now.clockFamily), 26f), now.ink(.88f))
+            pen.clock(it, CENTER, 198f, Lettering(SceneFont(now.clockFamily), 26f), now.ink(.88f),
+                    place = ScenePen.Notes.ELSEWHERE)
+            // The song is right over the digits.
+            pen.notes(CENTER, 22f)
         }
     }
 }

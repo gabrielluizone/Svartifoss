@@ -18,6 +18,7 @@ import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.runtime.Composable
@@ -27,6 +28,7 @@ import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -469,7 +471,8 @@ private fun SceneAmbient(face: SceneFace, state: NowPlayingFaceState) {
     val pen = remember { ScenePen(watchSceneFonts(context)) }
     val now = remember { SceneMoment() }
     val colors = rememberSceneColors(state)
-    Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+    var scale by remember { mutableFloatStateOf(1f) }
+    BoxWithConstraints(Modifier.fillMaxSize()) {
         Canvas(Modifier.fillMaxSize()) {
             now.take(face, state, colors)
             now.deal = SceneStudio.deal
@@ -477,6 +480,8 @@ private fun SceneAmbient(face: SceneFace, state: NowPlayingFaceState) {
             now.seconds = 0f
             now.decorated = false
             now.clock = state.clockText.takeIf { state.ambientShowClock && it.isNotBlank() }
+            now.clockNotes = state.ambientClockNotes
+            now.showButtons = state.ambientShowTransport
             now.showTitle = now.showTitle && state.ambientShowTrackInfo
             now.showArtist = now.showArtist && state.ambientShowTrackInfo
             now.showProgress = state.ambientShowProgress
@@ -487,7 +492,19 @@ private fun SceneAmbient(face: SceneFace, state: NowPlayingFaceState) {
             now.clockFamily = face.aodClockFamily(
                     WatchTypography.clockFontKey(state.clockFontKey, state.fontKey) ?: AppSceneFonts.GOOGLE_SANS)
             drawIntoCanvas {
-                SceneAlwaysOn.draw(face.scene, pen, it.nativeCanvas, size.minDimension, now, state.ambientRowTop)
+                scale = SceneAlwaysOn.draw(
+                        face.scene, pen, it.nativeCanvas, size.minDimension, now, state.ambientRowTop)
+            }
+        }
+        if (state.ambientShowTransport && state.song != null) {
+            val screen = minOf(maxWidth, maxHeight)
+            val one = screen * scale / SceneMath.SIZE
+            for (button in face.scene.alwaysOnButtons) {
+                Box(Modifier
+                        .offset(screen * (1f - scale) / 2f + one * (button.x - button.width / 2f),
+                                one * (button.y - button.height / 2f))
+                        .ambientControl(AmbientControl.transport(button.index))
+                        .size(one * button.width, one * button.height))
             }
         }
     }
