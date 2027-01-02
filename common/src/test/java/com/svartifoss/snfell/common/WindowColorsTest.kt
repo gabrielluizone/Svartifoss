@@ -94,6 +94,19 @@ class WindowColorsTest {
         assertEquals(mixed(WHITE), under.lightest, .004f)
     }
 
+    @Test
+    fun `a control by itself is seen on every ground, and what it says can be read`() {
+        listOf(0f, .05f, .18f, .4f, .7f, 1f).map(BackdropBand::uniform).forEach { ground ->
+            ACCENTS.forEach { accent ->
+                val fill = WindowColors.control(accent, MINT, ground)
+                val name = "%08x on a ground of %s".format(accent, ground.mean)
+                assertTrue("$name is lost", Legibility.isLegibleOver(fill, ground, Legibility.GLYPH))
+                assertTrue("$name cannot be read",
+                        Legibility.meets(WindowColors.onControl(fill), fill, Legibility.TEXT))
+            }
+        }
+    }
+
     private companion object {
         const val WHITE = 0xFFFFFFFF.toInt()
         const val BLACK = 0xFF000000.toInt()

@@ -1649,6 +1649,19 @@ object MiscPreferences {
     val WEAR_QUEUE_DIM_PLAYED: PreferenceDefinition<Boolean> =
             SimplePreferenceDefinition("wear_queue_dim_played", false)
 
+    /** The newest look of Wear OS for the watch's lists and windows, beside the app's own. The
+     *  parts below count only while it is on - read them through [ExpressiveWindows]. */
+    val WEAR_WINDOWS_EXPRESSIVE: PreferenceDefinition<Boolean> =
+            SimplePreferenceDefinition("wear_windows_expressive", false)
+    val WEAR_WINDOWS_SCROLL_BAR: PreferenceDefinition<Boolean> =
+            SimplePreferenceDefinition("wear_windows_scroll_bar", true)
+    val WEAR_WINDOWS_CLOCK: PreferenceDefinition<Boolean> =
+            SimplePreferenceDefinition("wear_windows_clock", true)
+    val WEAR_WINDOWS_EDGE_BUTTON: PreferenceDefinition<Boolean> =
+            SimplePreferenceDefinition("wear_windows_edge_button", true)
+    val WEAR_WINDOWS_BACK_TO_TOP: PreferenceDefinition<Boolean> =
+            SimplePreferenceDefinition("wear_windows_back_to_top", true)
+
     /** Visual style of the quick-actions panel opened by double-tapping the screen centre. */
     val WEAR_QUICK_PANEL_STYLE: PreferenceDefinition<String> =
             SimplePreferenceDefinition("wear_quick_panel_style", "glass")
@@ -1901,6 +1914,8 @@ object MiscPreferences {
             WEAR_SHOW_UP_NEXT_PILL,
             WEAR_QUICK_PANEL_SOURCE, WEAR_QUICK_PANEL_BLOCKS, WEAR_QUEUE_STYLE,
             WEAR_QUEUE_ROW_SHAPE, WEAR_QUEUE_COVER_SHAPE, WEAR_QUEUE_DIM_PLAYED, WEAR_COVER_SHAPE,
+            WEAR_WINDOWS_EXPRESSIVE, WEAR_WINDOWS_SCROLL_BAR, WEAR_WINDOWS_CLOCK,
+            WEAR_WINDOWS_EDGE_BUTTON, WEAR_WINDOWS_BACK_TO_TOP,
             WEAR_QUICK_PANEL_SHORTCUT_COVER,
             WEAR_LIST_ROW_SIZE,
             WEAR_PROGRESS_STYLE, WEAR_PROGRESS_LAYOUT, WEAR_PROGRESS_WEIGHT, WEAR_SEEK_STYLE,

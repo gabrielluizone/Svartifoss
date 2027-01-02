@@ -69,6 +69,19 @@ object WindowColors {
                 else Legibility.over(solid, ground, ratio)
     }
 
+    /**
+     * A filled control that stands by itself on [ground], in the theme's colour: [lit]
+     * (`PaletteTransforms.surfaceAccent`), which shines as the playing row does, or the deep
+     * [accent] where the ground is light.
+     */
+    fun control(accent: Int, lit: Int, ground: BackdropBand): Int = Legibility.over(
+            (if (RowSurface.isLight(ground)) accent else lit) or OPAQUE, ground, Legibility.GLYPH)
+
+    /** What is written on a control of [fill]: its own hue, in a tone that can be read there. */
+    fun onControl(fill: Int): Int = Legibility.on(
+            Legibility.withTone(fill, if (Legibility.prefersDarkInk(fill)) 12.0 else 97.0),
+            fill, Legibility.TEXT)
+
     /** What is behind the text of a row filled with [fill] that lies on [ground]. */
     fun groundUnder(fill: QueueRowFill, ground: BackdropBand): BackdropBand {
         val stops = when (fill) {
