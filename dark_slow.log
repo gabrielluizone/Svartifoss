@@ -1,0 +1,11 @@
+--------- beginning of main
+--------- beginning of system
+01-02 06:18:04.243 I/ActivityTaskManager(  527): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=com.svartifoss.snfell/.LauncherIconOriginal bnds=[420,472][520,636]} from uid 10153
+--------- beginning of kernel
+01-02 06:18:08.516 I/Choreographer( 8225): Skipped 175 frames!  The application may be doing too much work on its main thread.
+01-02 06:18:08.717 I/OpenGLRenderer( 8225): Davey! duration=3125ms; Flags=1, IntendedVsync=165144393456, Vsync=168061060006, OldestInputEvent=9223372036854775807, NewestInputEvent=0, HandleInputStart=168069615912, AnimationStart=168069618697, PerformTraversalsStart=168069709076, DrawStart=168191378862, SyncQueued=168191993698, SyncStart=168193210751, IssueDrawCommandsStart=168193294547, SwapBuffers=168194586236, FrameCompleted=168271193601, DequeueBufferDuration=504781, QueueBufferDuration=617682, GpuCompleted=0, 
+01-02 06:18:08.728 I/ActivityTaskManager(  527): Displayed com.svartifoss.snfell/.LauncherIconOriginal: +4s477ms
+01-02 06:18:08.865 I/ActivityTaskManager(  527): START u0 {flg=0x10000 cmp=com.svartifoss.snfell/.quickstart.WelcomeActivity} from uid 10167
+01-02 06:18:08.916 W/ActivityTaskManager(  527): Tried to set launchTime (0) < mLastActivityLaunchTime (164019)
+01-02 06:18:10.382 I/ActivityTaskManager(  527): Displayed com.svartifoss.snfell/.quickstart.WelcomeActivity: +1s498ms
+01-02 06:18:11.038 I/OpenGLRenderer( 8225): Davey! duration=1094ms; Flags=0, IntendedVsync=169493952926, Vsync=169910619576, OldestInputEvent=9223372036854775807, NewestInputEvent=0, HandleInputStart=169917056076, AnimationStart=169917058591, PerformTraversalsStart=169924764482, DrawStart=169924880288, SyncQueued=169925006764, SyncStart=169928355706, IssueDrawCommandsStart=169928408876, SwapBuffers=170561167814, FrameCompleted=170591633467, DequeueBufferDuration=27722, QueueBufferDuration=91109, GpuCompleted=0, 
