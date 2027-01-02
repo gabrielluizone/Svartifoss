@@ -167,6 +167,14 @@ class MobileDeviceScreenshotTest {
             ActivityScenario.launch<WelcomeActivity>(
                     intentFor(WelcomeActivity::class.java)).use { scenario ->
                 val index = WelcomeActivity::class.java.getDeclaredField("index").apply { isAccessible = true }
+                // The introduction comes first, and the photos only start to change after it.
+                val intro = WelcomeActivity::class.java.getDeclaredField("intro").apply { isAccessible = true }
+                val ready = SystemClock.uptimeMillis() + 20_000L
+                var introducing = true
+                while (introducing && SystemClock.uptimeMillis() < ready) {
+                    SystemClock.sleep(200)
+                    scenario.onActivity { introducing = intro.get(it) != null }
+                }
                 for (photo in 1..photos) {
                     val deadline = SystemClock.uptimeMillis() + 15_000L
                     var showing = -1
