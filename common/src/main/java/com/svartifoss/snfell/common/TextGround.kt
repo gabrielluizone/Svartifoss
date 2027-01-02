@@ -76,7 +76,10 @@ object TextAreas {
     fun clock(face: String, designed: Int, cover: () -> BackdropBand?): CoverInk.Letters =
             if (SceneFaces.of(face) != null) CoverInk.Letters(designed)
             else cover().let {
-                CoverInk.letters(CoverInk.lifted(designed, it, CoverInk.Size.SMALL), it, CoverInk.Size.SMALL)
+                // White turns black, as the title does, and not to the grey that would read as well.
+                val start = if (designed == Legibility.WHITE) designed
+                else CoverInk.startOf(designed, it, CoverInk.Size.SMALL)
+                CoverInk.letters(start, it, CoverInk.Size.SMALL)
             }
 }
 

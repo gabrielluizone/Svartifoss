@@ -2766,12 +2766,12 @@ class MainActivity : WearCompanionWatchActivity(),
         if (screenFace in BackgroundLayerStack.SELF_BACKDROP_FACES || screenFace == "chat") return base
         return when (screenFace) {
             !in composeFaces ->
-                CoverInk.letters(CoverInk.lifted(base, sampleBackdropBand(TextAreas.artist(screenFace)),
+                CoverInk.letters(CoverInk.startOf(base, sampleBackdropBand(TextAreas.artist(screenFace)),
                         CoverInk.Size.SMALL), playerGround().band(classicArea(binding.textArtist)),
                         CoverInk.Size.SMALL).ink
             // The line settles its own colour, where it lies.
             in CoverInk.LAYOUTS ->
-                CoverInk.lifted(base, sampleBackdropBand(TextAreas.artist(screenFace)), CoverInk.Size.SMALL)
+                CoverInk.startOf(base, sampleBackdropBand(TextAreas.artist(screenFace)), CoverInk.Size.SMALL)
             else -> sampleBackdropBand(TextAreas.artist(screenFace))
                     ?.let { AdaptiveTextContrast.adapt(base, it, Legibility.TEXT) } ?: base
         }
@@ -2792,7 +2792,7 @@ class MainActivity : WearCompanionWatchActivity(),
         return when (screenFace) {
             !in composeFaces -> CoverInk.letters(lifted, playerGround().band(classicArea(binding.textTitle))).ink
             in CoverInk.LAYOUTS ->
-                CoverInk.lifted(lifted, sampleBackdropBand(TextAreas.title(screenFace)), CoverInk.Size.LARGE)
+                CoverInk.startOf(lifted, sampleBackdropBand(TextAreas.title(screenFace)), CoverInk.Size.LARGE)
             // Large text: WCAG asks 3:1 of a title set this size, where the artist needs 4.5:1.
             else -> sampleBackdropBand(TextAreas.title(screenFace))
                     ?.let { AdaptiveTextContrast.adapt(lifted, it, Legibility.GLYPH) } ?: lifted

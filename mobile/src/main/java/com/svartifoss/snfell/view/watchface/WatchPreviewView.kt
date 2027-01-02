@@ -3835,7 +3835,7 @@ class WatchPreviewView @JvmOverloads constructor(
         // layout that writes on the cover settles the colour where the line lies (see onCover).
         if (face in BackgroundLayerStack.SELF_BACKDROP_FACES || face == "chat") return base
         val cover = sampleBackdropBand(TextAreas.artist(face))
-        if (face in CoverInk.LAYOUTS) return CoverInk.lifted(base, cover, CoverInk.Size.SMALL)
+        if (face in CoverInk.LAYOUTS) return CoverInk.startOf(base, cover, CoverInk.Size.SMALL)
         return cover?.let { AdaptiveTextContrast.adapt(base, it, Legibility.TEXT) } ?: base
     }
 
@@ -3853,7 +3853,7 @@ class WatchPreviewView @JvmOverloads constructor(
         if (!titleAdaptiveContrast) return base
         if (face in BackgroundLayerStack.SELF_BACKDROP_FACES || face == "chat") return base
         val cover = sampleBackdropBand(TextAreas.title(face))
-        if (face in CoverInk.LAYOUTS) return CoverInk.lifted(base, cover, CoverInk.Size.LARGE)
+        if (face in CoverInk.LAYOUTS) return CoverInk.startOf(base, cover, CoverInk.Size.LARGE)
         // Large text: 3:1, as on the watch's resolvedTitleTextColor.
         return cover?.let { AdaptiveTextContrast.adapt(base, it, Legibility.GLYPH) } ?: base
     }
