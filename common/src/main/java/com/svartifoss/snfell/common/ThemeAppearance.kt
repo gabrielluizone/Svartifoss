@@ -53,7 +53,7 @@ object ArchivedFaces {
      *
      * The layouts of version 5 stay out until all of them are done. Then their keys go into the
      * gallery's own lists together (stage 7 of `docs/new-layouts-plan.md`). Vinyl, Halo, Aurora,
-     * Eclipse and Spectrum could be shared before they were drawn again; nobody had.
+     * Eclipse and Spectrum could be shared before they were drawn again, and wait with the others.
      */
     val COMMUNITY_GALLERY_EXCLUDED: Set<String> = SceneFaces.KEYS
 }
