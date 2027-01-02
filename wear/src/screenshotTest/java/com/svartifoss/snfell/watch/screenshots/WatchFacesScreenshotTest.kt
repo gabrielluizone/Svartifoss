@@ -39,6 +39,7 @@ import com.svartifoss.snfell.common.AppearanceContext
 import com.svartifoss.snfell.common.CoverShape
 import com.svartifoss.snfell.common.FaceScopedPreferences
 import com.svartifoss.snfell.common.MiscPreferences
+import com.svartifoss.snfell.common.RemadeFacesMigration
 import com.svartifoss.snfell.common.ThemeAppearance
 import com.svartifoss.snfell.common.TitleBand
 import com.svartifoss.snfell.common.scene.SceneFaces
@@ -118,8 +119,8 @@ class WatchFacesScreenshotTest {
 
     @Test
     fun nothingPlaying() {
-        for (face in listOf("expressive", "poster", "studio", "material")) {
-            shoot("idle_$face") {
+        for (face in listOf("expressive", "poster", "studio", "material") + RemadeFacesMigration.KEYS) {
+            shoot("idle_$face", face) {
                 Face(face, NowPlayingFaceState(idle = true, idleMessage = "Nothing playing"))
             }
         }

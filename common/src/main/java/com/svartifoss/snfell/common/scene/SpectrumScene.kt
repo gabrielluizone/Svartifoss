@@ -73,7 +73,8 @@ internal object SpectrumScene : Scene() {
         private val ground = ground(song, pen)
         private val lit = field(song, pen)
         private val unlit = pen.paint(song.scale, WIDE, TALL) {
-            eachSegment { x, y -> canvas.drawRoundRect(x, y, x + BAR, y + SEGMENT, .9f, .9f, fill(faded(song.colors.m[80], .09f))) }
+            eachSegment { x, y -> canvas.drawRoundRect(x, y, x + BAR, y + SEGMENT, .9f, .9f,
+                    fill(faded(song.colors.m[80], .09f))) }
         }
         private val cap = mix(song.colors.m[90], WHITE, .45f)
         private val line = song.colors.m[80]
@@ -116,7 +117,8 @@ internal object SpectrumScene : Scene() {
                 canvas.restore()
             }
             if (now.isMessage) return
-            canvas.drawLine(LEFT, FLOOR + .6f, LEFT + WIDE, FLOOR + .6f, pen.stroke(faded(line, .25f), .9f, round = true))
+            canvas.drawLine(LEFT, FLOOR + .6f, LEFT + WIDE, FLOOR + .6f,
+                    pen.stroke(faded(line, .25f), .9f, round = true))
             canvas.drawLine(LEFT, FLOOR + .6f, end, FLOOR + .6f, pen.stroke(line, 1.3f, round = true))
             if (now.details) pen.glow(end, FLOOR + .6f, 8f, line, .7f)
             canvas.drawCircle(end, FLOOR + .6f, 2.1f, pen.fill(cap))
@@ -169,15 +171,19 @@ internal object SpectrumScene : Scene() {
     /** The smoked glass of the front panel, with its lines and a light along the floor. */
     private fun ground(song: SceneSong, pen: ScenePen): Bitmap = pen.paint(song.scale) {
         canvas.drawRect(0f, 0f, SIZE, SIZE, shade(LinearGradient(0f, 0f, 0f, SIZE,
-                intArrayOf(mix(0xFF15171C.toInt(), song.colors.m[20], .4f), mix(0xFF08090C.toInt(), song.colors.m[8], .4f),
-                        mix(0xFF0B0C10.toInt(), song.colors.m[14], .4f)), floatArrayOf(0f, .5f, 1f), Shader.TileMode.CLAMP)))
+                intArrayOf(mix(0xFF15171C.toInt(), song.colors.m[20], .4f),
+                        mix(0xFF08090C.toInt(), song.colors.m[8], .4f),
+                        mix(0xFF0B0C10.toInt(), song.colors.m[14], .4f)),
+                        floatArrayOf(0f, .5f, 1f), Shader.TileMode.CLAMP)))
         for (row in 0..SEGMENTS step 4) {
             val y = FLOOR - row * PITCH + .6f
             val half = SceneMath.halfWidth(y, 7f)
-            canvas.drawLine(CENTER - half, y, CENTER + half, y, stroke(faded(song.colors.m[80], if (row == 0) .2f else .08f), .6f))
+            canvas.drawLine(CENTER - half, y, CENTER + half, y,
+                    stroke(faded(song.colors.m[80], if (row == 0) .2f else .08f), .6f))
         }
         glow(CENTER, FLOOR + 6f, 104f, song.colors.m[60], .2f)
-        canvas.drawPath(polygon(0f, 0f, 118f, 0f, 40f, SIZE, 0f, SIZE), shade(LinearGradient(0f, 0f, SIZE * .5f, SIZE * .6f,
+        canvas.drawPath(polygon(0f, 0f, 118f, 0f, 40f, SIZE, 0f, SIZE),
+                shade(LinearGradient(0f, 0f, SIZE * .5f, SIZE * .6f,
                 faded(WHITE, .06f), faded(WHITE, 0f), Shader.TileMode.CLAMP)))
         canvas.drawRect(0f, FLOOR + 27f, SIZE, SIZE, fill(faded(BLACK, .18f)))
     }
@@ -212,7 +218,8 @@ internal object SpectrumScene : Scene() {
             pen.text(it, CENTER, 96f, Lettering(SceneFont(now.clockFamily, 400), 42f), now.ink(.9f))
         }
         if (now.showTitle) {
-            pen.line(now.title, CENTER, 170f, Lettering(SceneFont(now.titleFamily), 13f), now.ink(.62f), 148f, min = 12f)
+            pen.line(now.title, CENTER, 170f, Lettering(SceneFont(now.titleFamily), 13f), now.ink(.62f), 148f,
+                    min = 12f)
         }
     }
 }

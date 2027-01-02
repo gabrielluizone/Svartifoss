@@ -80,7 +80,8 @@ internal object AuroraScene : Scene() {
                 SUMMITS -> SIZE + 16f
                 else -> (x[at - 1] + x[at + 1]) / 2f + off(apart * .1f)
             }
-            high[at] = if (pass == 0 || pass == SUMMITS) 6f else minOf(high[at - 1], high[at + 1]) * (.3f + random.next() * .25f)
+            high[at] = if (pass == 0 || pass == SUMMITS) 6f else minOf(high[at - 1],
+                    high[at + 1]) * (.3f + random.next() * .25f)
         }
         // Crags between them, as rough as the slope is long.
         val xs = FloatArray((x.size - 1) * CRAGS + 1)
@@ -192,7 +193,8 @@ internal object AuroraScene : Scene() {
             val along = ray / (RAYS - 1f)
             val column = ((if (which == 0) along else 1f - along) * (across - 1)).toInt()
             val wide = along * (broad.size - 1)
-            val body = lerp(broad[wide.toInt()], broad[minOf(wide.toInt() + 1, broad.size - 1)], smooth(0f, 1f, wide - wide.toInt()))
+            val body = lerp(broad[wide.toInt()], broad[minOf(wide.toInt() + 1, broad.size - 1)],
+                    smooth(0f, 1f, wide - wide.toInt()))
             val strong = (.35f + .65f * body) * (.62f + .38f * fine[ray])
             val reach = .55f + .45f * (.6f * body + .4f * fine[ray])
             for (row in 0 until TALL) {
@@ -202,7 +204,8 @@ internal object AuroraScene : Scene() {
                 val lack = smooth(.55f, .12f, lightOf(from))
                 val drawn = mix(from, mix(foot, top, smooth(.15f, .8f, up)), .3f + .6f * lack)
                 val fade = (1f - smooth(0f, reach, up)).pow(1.25f) * smooth(0f, .05f, up)
-                pixels[row * RAYS + ray] = faded(mix(drawn, WHITE, .22f * smooth(.2f, .04f, up)), (strong * fade).coerceIn(0f, 1f))
+                pixels[row * RAYS + ray] = faded(mix(drawn, WHITE, .22f * smooth(.2f, .04f, up)),
+                        (strong * fade).coerceIn(0f, 1f))
             }
         }
         return Bitmap.createBitmap(pixels, RAYS, TALL, Bitmap.Config.ARGB_8888)
@@ -210,8 +213,10 @@ internal object AuroraScene : Scene() {
 
     private fun sky(song: SceneSong, pen: ScenePen): Bitmap = pen.paint(song.scale) {
         canvas.drawRect(0f, 0f, SIZE, SIZE, shade(LinearGradient(0f, 0f, 0f, SHORE,
-                intArrayOf(mix(0xFF03060D.toInt(), song.colors.m[6], .3f), mix(0xFF0A1420.toInt(), song.colors.s[12], .4f),
-                        mix(0xFF16283A.toInt(), song.colors.m[25], .45f)), floatArrayOf(0f, .55f, 1f), Shader.TileMode.CLAMP)))
+                intArrayOf(mix(0xFF03060D.toInt(), song.colors.m[6], .3f),
+                        mix(0xFF0A1420.toInt(), song.colors.s[12], .4f),
+                        mix(0xFF16283A.toInt(), song.colors.m[25], .45f)),
+                        floatArrayOf(0f, .55f, 1f), Shader.TileMode.CLAMP)))
         val random = SongRandom(83)
         repeat(STARS) {
             canvas.drawCircle(random.next() * SIZE, random.next() * 120f, .35f + random.next() * .6f,
@@ -246,16 +251,19 @@ internal object AuroraScene : Scene() {
                     close()
                 }
                 canvas.drawPath(side, shade(LinearGradient(0f, y, 0f, SHORE,
-                        mix(rock, snow, if (lit) .5f else .14f), mix(rock, snow, if (lit) .12f else 0f), Shader.TileMode.CLAMP)))
+                        mix(rock, snow, if (lit) .5f else .14f), mix(rock, snow,
+                                if (lit) .12f else 0f), Shader.TileMode.CLAMP)))
             }
         }
         canvas.drawRect(0f, SHORE, SIZE, SIZE, shade(LinearGradient(0f, SHORE, 0f, SIZE,
-                intArrayOf(faded(rock, .35f), faded(rock, .74f), faded(rock, .94f)), floatArrayOf(0f, .24f, 1f), Shader.TileMode.CLAMP)))
+                intArrayOf(faded(rock, .35f), faded(rock, .74f), faded(rock, .94f)), floatArrayOf(0f, .24f, 1f),
+                Shader.TileMode.CLAMP)))
         repeat(15) {
             val y = SHORE + 1.5f + it * 1.5f + random.next() * 2f
             val x = random.next() * SIZE
             val long = 10f + random.next() * 34f
-            canvas.drawLine(x - long, y, x + long, y, stroke(faded(mix(song.colors.m[80], WHITE, .3f), .16f - it * .008f), .7f, round = true))
+            canvas.drawLine(x - long, y, x + long, y, stroke(faded(mix(song.colors.m[80], WHITE, .3f),
+                    .16f - it * .008f), .7f, round = true))
         }
         canvas.drawLine(0f, SHORE, SIZE, SHORE, stroke(faded(song.colors.m[70], .25f), .7f))
     }
@@ -283,7 +291,8 @@ internal object AuroraScene : Scene() {
             val along = ray / 22f
             val x = lerp(24f, SIZE - 24f, along)
             val low = 56f + sin(along * 5.2f) * 9f + sin(along * 12.5f) * 3f
-            canvas.drawLine(x, low, x + 1.6f, low - 12f - 15f * scatter(ray + 7), pen.stroke(now.ink(.1f + .16f * scatter(ray + 31)), 1f, round = true))
+            canvas.drawLine(x, low, x + 1.6f, low - 12f - 15f * scatter(ray + 7),
+                    pen.stroke(now.ink(.1f + .16f * scatter(ray + 31)), 1f, round = true))
         }
         val ridge = ridgeOf(now.title, now.artist)
         // The ends of the ridge stay off the edge of the glass, and its summits under the clock.

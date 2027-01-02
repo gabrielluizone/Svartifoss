@@ -41,7 +41,8 @@ internal object EclipseScene : Scene() {
         private val rays = rays(song, pen)
         private val fire = mix(song.colors.m[70], WHITE, .15f)
         private val core = mix(song.colors.m[90], WHITE, .75f)
-        private val flare = LinearGradient(-24f, 0f, 24f, 0f, intArrayOf(faded(core, 0f), faded(core, .85f), faded(core, 0f)),
+        private val flare = LinearGradient(-24f, 0f, 24f, 0f,
+                intArrayOf(faded(core, 0f), faded(core, .85f), faded(core, 0f)),
                 null, Shader.TileMode.CLAMP)
         private val spark = Path()
         private val tempo = tempoOf(song, 66f, 100f)
@@ -129,7 +130,8 @@ internal object EclipseScene : Scene() {
             if (from < -4f) 0 else {
                 val angle = atan2(dy, dx)
                 val out = maxOf(0f, from)
-                val stream = .5f + .28f * sin(angle * 2f + turn) + .16f * sin(angle * 3f + second) + .12f * sin(angle * 5f + third)
+                val stream = .5f + .28f * sin(angle * 2f + turn) + .16f * sin(angle * 3f + second) +
+                        .12f * sin(angle * 5f + third)
                 val strength = .8f * exp(-out / 7f) + .62f * exp(-out / (7f + 24f * stream))
                 faded(mix(colorAt(colors, angle), WHITE, .7f * exp(-out / 4.5f)), strength.coerceAtMost(1f))
             }
@@ -159,8 +161,10 @@ internal object EclipseScene : Scene() {
     /** The sky of a day gone dark, with the sunset that lies all around the horizon then. */
     private fun ground(song: SceneSong, pen: ScenePen): Bitmap = pen.paint(song.scale) {
         canvas.drawRect(0f, 0f, SIZE, SIZE, shade(RadialGradient(CENTER, CENTER, RADIUS,
-                intArrayOf(mix(0xFF05070D.toInt(), song.colors.s[8], .35f), mix(0xFF0A0E18.toInt(), song.colors.s[14], .4f),
-                        mix(0xFF2A2230.toInt(), song.colors.t[30], .55f)), floatArrayOf(.55f, .8f, 1f), Shader.TileMode.CLAMP)))
+                intArrayOf(mix(0xFF05070D.toInt(), song.colors.s[8], .35f),
+                        mix(0xFF0A0E18.toInt(), song.colors.s[14], .4f),
+                        mix(0xFF2A2230.toInt(), song.colors.t[30], .55f)),
+                        floatArrayOf(.55f, .8f, 1f), Shader.TileMode.CLAMP)))
         val random = SongRandom(97)
         repeat(STARS) {
             val angle = random.next() * AROUND
@@ -193,12 +197,14 @@ internal object EclipseScene : Scene() {
             canvas.save()
             canvas.rotate(ray * 5f, CENTER, CENTER)
             val long = 2.5f + 9f * scatter(ray + 11) * scatter(ray + 51)
-            canvas.drawLine(CENTER, CENTER - MOON - 15f, CENTER, CENTER - MOON - 15f - long, pen.stroke(now.ink(.22f), .9f, round = true))
+            canvas.drawLine(CENTER, CENTER - MOON - 15f, CENTER, CENTER - MOON - 15f - long,
+                    pen.stroke(now.ink(.22f), .9f, round = true))
             canvas.restore()
         }
         if (now.showProgress && !now.isMessage) {
             val radius = MOON + 12f
-            canvas.drawArc(CENTER - radius, CENTER - radius, CENTER + radius, CENTER + radius, -90f, beadAt(now.heard), false,
+            canvas.drawArc(CENTER - radius, CENTER - radius, CENTER + radius, CENTER + radius, -90f, beadAt(now.heard),
+                    false,
                     pen.stroke(now.ink(.66f), 1.8f, round = true))
             canvas.save()
             canvas.rotate(beadAt(now.heard), CENTER, CENTER)
@@ -209,7 +215,8 @@ internal object EclipseScene : Scene() {
             pen.text(it, CENTER, CENTER + 8f, Lettering(SceneFont(now.clockFamily, 300), 42f), now.ink(.9f))
         }
         if (now.showTitle) {
-            pen.line(now.title, CENTER, CENTER + 33f, Lettering(SceneFont(now.titleFamily), 13f), now.ink(.62f), 118f, min = 12f)
+            pen.line(now.title, CENTER, CENTER + 33f, Lettering(SceneFont(now.titleFamily), 13f), now.ink(.62f), 118f,
+                    min = 12f)
         }
     }
 }

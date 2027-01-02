@@ -175,10 +175,12 @@ internal object DepthScene : Scene() {
             addPath(edges[sheet])
         }
         val near = mix(song.colors.m[14], 0xFF101218.toInt(), .15f)
-        val tones = intArrayOf(near, song.colors.m[25], mix(song.colors.m[40], song.colors.s[40], .5f), song.colors.s[50], song.colors.t[60])
+        val tones = intArrayOf(near, song.colors.m[25], mix(song.colors.m[40], song.colors.s[40], .5f),
+                song.colors.s[50], song.colors.t[60])
         val color = tones[sheet]
         canvas.drawPath(paper, shade(LinearGradient(0f, MIDDLE[0] - OPENING[0], 0f, SIZE,
-                mix(color, WHITE, .07f + .05f * depth), mix(color, BLACK, if (sheet == 0) .35f else .12f), Shader.TileMode.CLAMP)))
+                mix(color, WHITE, .07f + .05f * depth), mix(color, BLACK,
+                        if (sheet == 0) .35f else .12f), Shader.TileMode.CLAMP)))
         // Paper has a grain, and the thickness of a cut catches the light on the side away from the lamp.
         canvas.save()
         canvas.clipPath(paper)
@@ -190,7 +192,8 @@ internal object DepthScene : Scene() {
         canvas.restore()
         if (sheet > 0) canvas.restore()
         if (sheet == SHEETS - 1) {
-            canvas.drawCircle(CENTER, MIDDLE[sheet], OPENING[sheet], shade(RadialGradient(CENTER, MIDDLE[sheet], OPENING[sheet] * 1.1f,
+            canvas.drawCircle(CENTER, MIDDLE[sheet], OPENING[sheet],
+                    shade(RadialGradient(CENTER, MIDDLE[sheet], OPENING[sheet] * 1.1f,
                     intArrayOf(0, faded(BLACK, .32f)), floatArrayOf(.72f, 1f), Shader.TileMode.CLAMP)))
         }
     }
@@ -227,7 +230,8 @@ internal object DepthScene : Scene() {
             pen.text(it, CENTER, MIDDLE[3] + 11f, Lettering(SceneFont(now.clockFamily, 400), 33f), now.ink(.9f))
         }
         if (now.showTitle) {
-            pen.line(now.title, CENTER, 182f, Lettering(SceneFont(now.titleFamily), 13f), now.ink(.62f), 128f, min = 12f)
+            pen.line(now.title, CENTER, 182f, Lettering(SceneFont(now.titleFamily), 13f), now.ink(.62f), 128f,
+                    min = 12f)
         }
     }
 }

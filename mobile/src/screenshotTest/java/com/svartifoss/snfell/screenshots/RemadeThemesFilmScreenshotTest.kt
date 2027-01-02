@@ -27,7 +27,7 @@ import org.robolectric.shadows.ShadowSystemClock
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(sdk = [35], application = Application::class, qualifiers = "w393dp-h852dp-xhdpi")
-class RemadeThemesFilmTest {
+class RemadeThemesFilmScreenshotTest {
     @Test
     fun films() {
         listOf("vinyl" to SampleSong.FERN, "halo" to SampleSong.BLOOM, "aurora" to SampleSong.FERN,

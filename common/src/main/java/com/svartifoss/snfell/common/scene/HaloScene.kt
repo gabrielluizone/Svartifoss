@@ -126,7 +126,8 @@ internal object HaloScene : Scene() {
                 if (flash <= 0f) {
                     canvas.drawCircle(x, y, .45f, pen.fill(faded(core, .25f)))
                 } else {
-                    canvas.drawPath(sparklePath(glint, x, y, size * (1f + 1.6f * flash)), pen.fill(faded(core, .25f + .7f * flash)))
+                    canvas.drawPath(sparklePath(glint, x, y, size * (1f + 1.6f * flash)),
+                            pen.fill(faded(core, .25f + .7f * flash)))
                 }
             }
         }
@@ -146,10 +147,12 @@ internal object HaloScene : Scene() {
             val rise = smooth(-4.5f, 0f, from)
             val aside = abs(x - CENTER)
             val above = SUN_Y - RING - aside * aside / 190f - y
-            val arc = if (!crowned) 0f else .7f * exp(-aside / 20f) * smooth(-3f, 0f, above) * exp(-maxOf(0f, above) / 5f)
+            val arc = if (!crowned) 0f else
+                .7f * exp(-aside / 20f) * smooth(-3f, 0f, above) * exp(-maxOf(0f, above) / 5f)
             val strength = maxOf(rise * exp(-maxOf(0f, from) / 7.5f), arc) * smooth(HORIZON + 1f, HORIZON - 9f, y)
             if (strength < .004f) 0 else {
-                val color = if (from < 2f) mix(inner, middle, smooth(-3f, 2f, from)) else mix(middle, outer, smooth(2f, 11f, from))
+                val color = if (from < 2f) mix(inner, middle, smooth(-3f, 2f, from))
+                        else mix(middle, outer, smooth(2f, 11f, from))
                 faded(color, strength)
             }
         }
@@ -158,8 +161,10 @@ internal object HaloScene : Scene() {
     /** A clear cold evening, darker inside the ring, and snow that holds the last light. */
     private fun ground(song: SceneSong, pen: ScenePen): Bitmap = pen.paint(song.scale) {
         canvas.drawRect(0f, 0f, SIZE, HORIZON + 4f, shade(LinearGradient(0f, 0f, 0f, HORIZON,
-                intArrayOf(mix(song.colors.s[8], 0xFF0A101C.toInt(), .5f), mix(song.colors.s[20], 0xFF1B2A40.toInt(), .45f),
-                        mix(song.colors.m[40], 0xFF5A6C86.toInt(), .4f)), floatArrayOf(0f, .6f, 1f), Shader.TileMode.CLAMP)))
+                intArrayOf(mix(song.colors.s[8], 0xFF0A101C.toInt(), .5f),
+                        mix(song.colors.s[20], 0xFF1B2A40.toInt(), .45f),
+                        mix(song.colors.m[40], 0xFF5A6C86.toInt(), .4f)),
+                        floatArrayOf(0f, .6f, 1f), Shader.TileMode.CLAMP)))
         glow(CENTER, HORIZON - 6f, 120f, song.colors.m[70], .34f)
         canvas.drawCircle(CENTER, SUN_Y, RING - 3f, fill(faded(BLACK, .16f)))
         glow(CENTER, SUN_Y, 62f, song.colors.m[80], .35f)
@@ -181,8 +186,10 @@ internal object HaloScene : Scene() {
             lineTo(0f, SIZE)
             close()
         }, shade(LinearGradient(0f, HORIZON, 0f, SIZE,
-                intArrayOf(mix(song.colors.m[60], 0xFFB9C7DA.toInt(), .5f), mix(song.colors.s[30], 0xFF35445E.toInt(), .5f),
-                        mix(song.colors.s[12], 0xFF111A2A.toInt(), .5f)), floatArrayOf(0f, .2f, 1f), Shader.TileMode.CLAMP)))
+                intArrayOf(mix(song.colors.m[60], 0xFFB9C7DA.toInt(), .5f),
+                        mix(song.colors.s[30], 0xFF35445E.toInt(), .5f),
+                        mix(song.colors.s[12], 0xFF111A2A.toInt(), .5f)),
+                        floatArrayOf(0f, .2f, 1f), Shader.TileMode.CLAMP)))
         glow(CENTER, HORIZON + 6f, 46f, mix(song.colors.m[90], WHITE, .4f), .5f)
         val random = SongRandom(61)
         repeat(7) {
@@ -218,7 +225,8 @@ internal object HaloScene : Scene() {
                 pen.stroke(now.ink(.2f), 1f))
         canvas.drawLine(CENTER - 88f, HORIZON, CENTER + 88f, HORIZON, pen.stroke(now.ink(.16f), .8f))
         if (now.showProgress && !now.isMessage) {
-            canvas.drawArc(CENTER - RING, SUN_Y - RING, CENTER + RING, SUN_Y + RING, from, degrees(sweep) * now.heard, false,
+            canvas.drawArc(CENTER - RING, SUN_Y - RING, CENTER + RING, SUN_Y + RING, from, degrees(sweep) * now.heard,
+                    false,
                     pen.stroke(now.ink(.62f), 1.6f, round = true))
             val at = dogAt(now.heard)
             canvas.drawCircle(CENTER + RING * cos(at), SUN_Y + RING * sin(at), 3f, pen.fill(now.ink(.9f)))

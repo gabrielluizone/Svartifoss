@@ -76,7 +76,8 @@ internal object VinylScene : Scene() {
         private val shine = song.colors.m[70]
         private val groove = mix(song.colors.m[80], WHITE, .25f)
         private val steel = LinearGradient(0f, -2.6f, 0f, 2.6f,
-                intArrayOf(mix(0xFFF4F5F7.toInt(), song.colors.m[90], .2f), mix(0xFF8E939B.toInt(), song.colors.m[60], .15f)),
+                intArrayOf(mix(0xFFF4F5F7.toInt(), song.colors.m[90], .2f),
+                        mix(0xFF8E939B.toInt(), song.colors.m[60], .15f)),
                 null, Shader.TileMode.CLAMP)
         // The groove comes into light on its way to the needle, and is dark again behind it: a whole
         // ring would run through the clock and the names.
@@ -116,7 +117,8 @@ internal object VinylScene : Scene() {
             disc.draw(pen, cover, 0f, 0f, heard = now.moonHeard)
             canvas.restore()
             pen.pausedMark(DISC_X, DISC_Y, 14f, shown = if (now.isMessage) 0f else 1f - now.flow)
-            canvas.drawCircle(DISC_X, DISC_Y, 2.1f, pen.fill(if (now.flow < .5f && !now.isMessage) 0 else 0xFFD9DCE0.toInt()))
+            canvas.drawCircle(DISC_X, DISC_Y, 2.1f,
+                    pen.fill(if (now.flow < .5f && !now.isMessage) 0 else 0xFFD9DCE0.toInt()))
             arm(pen, arm)
         }
 
@@ -152,7 +154,8 @@ internal object VinylScene : Scene() {
     /** The plinth, and the platter with the dots a turntable shows its speed by. */
     private fun ground(song: SceneSong, pen: ScenePen): Bitmap = pen.paint(song.scale) {
         canvas.drawRect(0f, 0f, SIZE, SIZE, shade(LinearGradient(0f, 0f, SIZE, SIZE,
-                mix(0xFF34363C.toInt(), song.colors.m[30], .3f), mix(0xFF0E0F12.toInt(), song.colors.m[10], .3f), Shader.TileMode.CLAMP)))
+                mix(0xFF34363C.toInt(), song.colors.m[30], .3f), mix(0xFF0E0F12.toInt(), song.colors.m[10], .3f),
+                Shader.TileMode.CLAMP)))
         val random = SongRandom(33)
         repeat(260) {
             val y = random.next() * SIZE
@@ -160,12 +163,14 @@ internal object VinylScene : Scene() {
         }
         canvas.drawCircle(DISC_X + 2f, DISC_Y + 4f, PLATTER + 3f, soft(faded(BLACK, .6f), 12f))
         canvas.drawCircle(DISC_X, DISC_Y, PLATTER + 1f, shade(LinearGradient(0f, DISC_Y - PLATTER, 0f, DISC_Y + PLATTER,
-                mix(0xFFB9BDC4.toInt(), song.colors.m[80], .2f), mix(0xFF4B4E55.toInt(), song.colors.m[40], .2f), Shader.TileMode.CLAMP)))
+                mix(0xFFB9BDC4.toInt(), song.colors.m[80], .2f), mix(0xFF4B4E55.toInt(), song.colors.m[40], .2f),
+                Shader.TileMode.CLAMP)))
         canvas.drawCircle(DISC_X, DISC_Y, PLATTER - .4f, fill(0xFF121316.toInt()))
         for (dot in 0 until 90) {
             canvas.save()
             canvas.rotate(dot * 4f, DISC_X, DISC_Y)
-            canvas.drawCircle(DISC_X, DISC_Y - PLATTER + 2.9f, 1.15f, fill(mix(0xFFE4E6EA.toInt(), song.colors.m[90], .3f)))
+            canvas.drawCircle(DISC_X, DISC_Y - PLATTER + 2.9f, 1.15f,
+                    fill(mix(0xFFE4E6EA.toInt(), song.colors.m[90], .3f)))
             canvas.restore()
         }
     }
@@ -173,13 +178,15 @@ internal object VinylScene : Scene() {
     /** The record: coloured where light falls through it, grooved, with the gaps between its songs. */
     private fun record(song: SceneSong, pen: ScenePen): Bitmap = pen.paint(song.scale) {
         canvas.drawCircle(DISC_X, DISC_Y, DISC, shade(RadialGradient(DISC_X, DISC_Y, DISC,
-                intArrayOf(song.colors.m[25], song.colors.m[14], mix(song.colors.m[12], BLACK, .25f), song.colors.m[25]),
+                intArrayOf(song.colors.m[25], song.colors.m[14], mix(song.colors.m[12], BLACK, .25f),
+                        song.colors.m[25]),
                 floatArrayOf(.38f, .62f, .95f, 1f), Shader.TileMode.CLAMP)))
         val random = SongRandom.of(song.title, song.artist)
         var radius = LABEL + 7f
         while (radius < DISC - 3f) {
             canvas.drawCircle(DISC_X, DISC_Y, radius, stroke(faded(BLACK, .16f + random.next() * .2f), .55f))
-            canvas.drawCircle(DISC_X, DISC_Y, radius + .55f, stroke(faded(song.colors.m[60], .05f + random.next() * .09f), .45f))
+            canvas.drawCircle(DISC_X, DISC_Y, radius + .55f,
+                    stroke(faded(song.colors.m[60], .05f + random.next() * .09f), .45f))
             radius += 1.35f
         }
         for (gap in 1..GAPS) {
@@ -197,16 +204,19 @@ internal object VinylScene : Scene() {
     }
 
     override fun lines(now: SceneMoment): List<SceneLine> = listOf(
-            SceneLine(SceneLine.Part.CLOCK, x = DISC_X, y = 47f, size = 12.5f, color = faded(WHITE, .85f), width = 66f, top = 33f),
+            SceneLine(SceneLine.Part.CLOCK, x = DISC_X, y = 47f, size = 12.5f, color = faded(WHITE, .85f), width = 66f,
+                    top = 33f),
             SceneLine(SceneLine.Part.TITLE, x = DISC_X, y = 174f, size = 17f, color = WHITE,
                     width = room(174f, 17f, 12f), top = 159f, min = 12f),
-            SceneLine(SceneLine.Part.ARTIST, x = DISC_X, y = 188.5f, size = 11.5f, color = mix(now.colors.m[80], WHITE, .25f),
+            SceneLine(SceneLine.Part.ARTIST, x = DISC_X, y = 188.5f, size = 11.5f,
+                    color = mix(now.colors.m[80], WHITE, .25f),
                     width = room(188.5f, 11.5f, 13f), top = 178f),
             SceneLine(SceneLine.Part.TIME, now.time(drawnUp = false), x = DISC_X, y = 201.5f, size = 10.5f,
                     color = faded(WHITE, .72f), width = room(201.5f, 10.5f, 12f), top = 191f))
 
     /** The widest a line around the record's axis may be, as [SceneMath.lineWidth] is around the glass's. */
-    private fun room(y: Float, size: Float, margin: Float) = SceneMath.lineWidth(y, size, margin) - 2f * (CENTER - DISC_X)
+    private fun room(y: Float, size: Float, margin: Float) = SceneMath.lineWidth(y, size,
+            margin) - 2f * (CENTER - DISC_X)
 
     override fun speed(now: SceneMoment): Float = when {
         !now.playing || now.isMessage -> 0f

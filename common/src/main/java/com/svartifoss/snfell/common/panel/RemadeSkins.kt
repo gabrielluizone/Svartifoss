@@ -34,7 +34,8 @@ object VinylSkin : PanelSkin("vinyl") {
         }
         // The light a record throws back, in two wedges.
         pen.clipped(shape) {
-            pen.fillShader(pen.linear(r.left, r.top, r.right, r.bottom, intArrayOf(white(0f), white(0f), white(.1f), white(0f),
+            pen.fillShader(pen.linear(r.left, r.top, r.right, r.bottom,
+                    intArrayOf(white(0f), white(0f), white(.1f), white(0f),
                     white(0f), white(.06f), white(0f))), shape)
         }
     }
@@ -48,7 +49,8 @@ object VinylSkin : PanelSkin("vinyl") {
         for (i in 1..3) {
             pen.ring(cx, cy, radius * (1f - .11f * i), if (on) black(.16f) else white(.09f), pen.dp(.7f))
         }
-        pen.fillShader(pen.sweep(cx, cy, intArrayOf(white(.18f), white(0f), white(0f), white(.1f), white(.18f), white(0f),
+        pen.fillShader(pen.sweep(cx, cy, intArrayOf(white(.18f), white(0f), white(0f), white(.1f), white(.18f),
+                white(0f),
                 white(0f), white(.1f), white(.18f))), pen.circlePath(cx, cy, radius))
     }
 
@@ -60,7 +62,8 @@ object VinylSkin : PanelSkin("vinyl") {
             pen.strokePath(white(.1f), pen.dp(.8f), pen.trackLine(track, 0f, 1f, towardX, towardY, inward))
             // The sound is a wave in the groove.
             if (level > .005f) pen.strokePath(if (groove == 0) colors.lit else faded(colors.lit, .5f), pen.dp(1.2f),
-                    pen.trackLine(track, 0f, level, towardX, towardY, inward, amplitude = band * .06f, wavelength = pen.dp(6f + 2f * groove)))
+                    pen.trackLine(track, 0f, level, towardX, towardY, inward, amplitude = band * .06f,
+                            wavelength = pen.dp(6f + 2f * groove)))
         }
         if (level > .005f) pen.at(track, level, towardX, towardY) {
             val half = band * .2f
@@ -69,7 +72,8 @@ object VinylSkin : PanelSkin("vinyl") {
         }
     }
 
-    override fun coverFrame(pen: SkinPen, box: RectF, outline: Path, colors: PanelColors, surface: Int, playing: Boolean) {
+    override fun coverFrame(pen: SkinPen, box: RectF, outline: Path, colors: PanelColors, surface: Int,
+            playing: Boolean) {
         val ring = if (playing) colors.lit else white(.16f)
         pen.strokePath(ring, pen.dp(1f), pen.inset(outline, box, -pen.dp(1.6f)))
         if (playing) pen.strokePath(faded(ring, .45f), pen.dp(.8f), pen.inset(outline, box, -pen.dp(3.2f)))
@@ -87,7 +91,8 @@ object HaloSkin : PanelSkin("halo") {
         val corner = r.height() / 2f
         val shape = pen.roundPath(r, corner, Path())
         val low = mix(fill(colors), colors.litSecond, .2f)
-        pen.fillShader(pen.linear(r.left, r.top, r.left, r.bottom, intArrayOf(mix(fill(colors), BLACK, .25f), low)), shape)
+        pen.fillShader(pen.linear(r.left, r.top, r.left, r.bottom, intArrayOf(mix(fill(colors), BLACK, .25f), low)),
+                shape)
         if (!quiet) pen.clipped(shape) {
             // The ring comes up over the lower edge, with a sun dog at each side.
             val reach = r.height() * 1.25f
@@ -116,16 +121,20 @@ object HaloSkin : PanelSkin("halo") {
         pen.strokePath(faded(onFill(colors), .16f), band * .5f, pen.trackLine(track, 0f, 1f, towardX, towardY))
         if (level <= .005f) return
         // Red at the inner edge and blue at the outer one, as in the sky, in the cover's colours.
-        pen.strokePath(faded(colors.litSecond, .75f), band * .22f, pen.trackLine(track, 0f, level, towardX, towardY, band * .2f))
-        pen.strokePath(faded(colors.litThird, .6f), band * .2f, pen.trackLine(track, 0f, level, towardX, towardY, -band * .18f))
+        pen.strokePath(faded(colors.litSecond, .75f), band * .22f,
+                pen.trackLine(track, 0f, level, towardX, towardY, band * .2f))
+        pen.strokePath(faded(colors.litThird, .6f), band * .2f,
+                pen.trackLine(track, 0f, level, towardX, towardY, -band * .18f))
         pen.strokePath(onFill(colors), band * .24f, pen.trackLine(track, 0f, level, towardX, towardY))
         pen.at(track, level, towardX, towardY) {
-            pen.fillShader(pen.radial(0f, 0f, band * .75f, faded(WHITE, .7f), faded(onFill(colors), 0f)), pen.circlePath(0f, 0f, band * .75f))
+            pen.fillShader(pen.radial(0f, 0f, band * .75f, faded(WHITE, .7f), faded(onFill(colors), 0f)),
+                    pen.circlePath(0f, 0f, band * .75f))
             pen.disc(0f, 0f, band * .3f, WHITE)
         }
     }
 
-    override fun coverFrame(pen: SkinPen, box: RectF, outline: Path, colors: PanelColors, surface: Int, playing: Boolean) {
+    override fun coverFrame(pen: SkinPen, box: RectF, outline: Path, colors: PanelColors, surface: Int,
+            playing: Boolean) {
         if (!playing) return
         val halo = onFill(colors)
         pen.strokePath(faded(halo, .8f), pen.dp(1f), pen.inset(outline, box, -pen.dp(2.4f)))
@@ -147,7 +156,8 @@ object NorthernLightsSkin : PanelSkin("northern_lights") {
     private fun fold(pen: SkinPen, index: Int) = .45f + .55f * pen.noise(index * 7 + 3)
 
     private fun hue(colors: PanelColors, x: Float): Int =
-            if (x < .5f) mix(colors.lit, colors.litSecond, x * 2f) else mix(colors.litSecond, colors.litThird, x * 2f - 1f)
+            if (x < .5f) mix(colors.lit, colors.litSecond, x * 2f) else mix(colors.litSecond, colors.litThird,
+                    x * 2f - 1f)
 
     private fun curtain(pen: SkinPen, r: RectF, shape: Path, colors: PanelColors, strength: Float) {
         val step = pen.dp(2.2f)
@@ -157,8 +167,10 @@ object NorthernLightsSkin : PanelSkin("northern_lights") {
                 val x = r.left + (i + .5f) * r.width() / folds
                 val tall = r.height() * .62f * fold(pen, i)
                 val color = hue(colors, (i + .5f) / folds)
-                pen.fillShader(pen.linear(x, r.bottom - tall, x, r.bottom, intArrayOf(faded(color, 0f), faded(color, strength))),
-                        Path().apply { addRect(x - step * .42f, r.bottom - tall, x + step * .42f, r.bottom, Path.Direction.CW) })
+                pen.fillShader(pen.linear(x, r.bottom - tall, x, r.bottom,
+                        intArrayOf(faded(color, 0f), faded(color, strength))),
+                        Path().apply { addRect(x - step * .42f, r.bottom - tall, x + step * .42f, r.bottom,
+                                Path.Direction.CW) })
             }
         }
     }
@@ -196,14 +208,17 @@ object NorthernLightsSkin : PanelSkin("northern_lights") {
             val lit = t <= level
             val color = hue(colors, t)
             pen.at(track, t, towardX, towardY) {
-                pen.line(0f, -band * .4f, 0f, -band * .4f + tall, faded(color, if (lit) 1f else .18f), pen.piece(track, rays) * .55f)
+                pen.line(0f, -band * .4f, 0f, -band * .4f + tall, faded(color, if (lit) 1f else .18f),
+                        pen.piece(track, rays) * .55f)
             }
         }
     }
 
-    override fun coverFrame(pen: SkinPen, box: RectF, outline: Path, colors: PanelColors, surface: Int, playing: Boolean) {
+    override fun coverFrame(pen: SkinPen, box: RectF, outline: Path, colors: PanelColors, surface: Int,
+            playing: Boolean) {
         if (playing) pen.strokeShader(pen.linear(box.left, box.top, box.right, box.bottom,
-                intArrayOf(colors.lit, colors.litSecond, colors.litThird)), pen.dp(1.6f), pen.inset(outline, box, -pen.dp(1.5f)))
+                intArrayOf(colors.lit, colors.litSecond, colors.litThird)),
+                pen.dp(1.6f), pen.inset(outline, box, -pen.dp(1.5f)))
     }
 }
 
@@ -231,7 +246,8 @@ object EclipseSkin : PanelSkin("eclipse") {
         val cx = r.centerX()
         val cy = r.centerY()
         if (on) {
-            pen.fillShader(pen.radial(cx, cy, radius, mix(onFill(colors), WHITE, .35f), onFill(colors)), pen.circlePath(cx, cy, radius))
+            pen.fillShader(pen.radial(cx, cy, radius, mix(onFill(colors), WHITE, .35f), onFill(colors)),
+                    pen.circlePath(cx, cy, radius))
             pen.ring(cx, cy, radius - pen.dp(.6f), WHITE, pen.dp(1.2f))
         } else {
             pen.disc(cx, cy, radius, fill(colors))
@@ -257,14 +273,17 @@ object EclipseSkin : PanelSkin("eclipse") {
         pen.strokePath(faded(colors.lit, .35f), pen.dp(4f), pen.trackLine(track, 0f, level, towardX, towardY))
         pen.strokePath(onFill(colors), pen.dp(1.8f), pen.trackLine(track, 0f, level, towardX, towardY))
         pen.at(track, level, towardX, towardY) {
-            pen.fillShader(pen.radial(0f, 0f, band * .8f, faded(WHITE, .8f), faded(colors.lit, 0f)), pen.circlePath(0f, 0f, band * .8f))
+            pen.fillShader(pen.radial(0f, 0f, band * .8f, faded(WHITE, .8f), faded(colors.lit, 0f)),
+                    pen.circlePath(0f, 0f, band * .8f))
             pen.disc(0f, 0f, band * .24f, WHITE)
         }
     }
 
-    override fun coverFrame(pen: SkinPen, box: RectF, outline: Path, colors: PanelColors, surface: Int, playing: Boolean) {
+    override fun coverFrame(pen: SkinPen, box: RectF, outline: Path, colors: PanelColors, surface: Int,
+            playing: Boolean) {
         if (!playing) return
-        pen.strokeShader(pen.linear(box.left, box.bottom, box.right, box.top, intArrayOf(faded(colors.lit, .2f), onFill(colors))),
+        pen.strokeShader(pen.linear(box.left, box.bottom, box.right, box.top,
+                intArrayOf(faded(colors.lit, .2f), onFill(colors))),
                 pen.dp(1.4f), pen.inset(outline, box, -pen.dp(1.6f)))
     }
 }
@@ -280,10 +299,12 @@ object AnalyzerSkin : PanelSkin("analyzer") {
     override fun onFill(colors: PanelColors) = colors.lit
 
     private fun hue(colors: PanelColors, t: Float): Int =
-            if (t < .6f) mix(colors.lit, colors.litSecond, t / .6f) else mix(colors.litSecond, colors.litThird, (t - .6f) / .4f)
+            if (t < .6f) mix(colors.lit, colors.litSecond, t / .6f) else mix(colors.litSecond, colors.litThird,
+                    (t - .6f) / .4f)
 
     /** A few bars of segments standing on [floor] between [left] and [right]. */
-    private fun bars(pen: SkinPen, left: Float, right: Float, floor: Float, tall: Float, colors: PanelColors, alpha: Float) {
+    private fun bars(pen: SkinPen, left: Float, right: Float, floor: Float, tall: Float, colors: PanelColors,
+            alpha: Float) {
         val wide = pen.dp(3f)
         val gap = pen.dp(1.2f)
         val pitch = pen.dp(2.4f)
@@ -293,7 +314,8 @@ object AnalyzerSkin : PanelSkin("analyzer") {
             for (segment in 0 until segments) {
                 val x = left + bar * (wide + gap)
                 val y = floor - (segment + 1) * pitch
-                pen.rect(x, y, x + wide, y + pen.dp(1.6f), faded(hue(colors, segment * pitch / tall), alpha), pen.dp(.4f))
+                pen.rect(x, y, x + wide, y + pen.dp(1.6f), faded(hue(colors, segment * pitch / tall), alpha),
+                        pen.dp(.4f))
             }
         }
     }
@@ -305,7 +327,8 @@ object AnalyzerSkin : PanelSkin("analyzer") {
         pen.fillShader(pen.linear(r.left, r.top, r.left, r.centerY(), intArrayOf(white(.07f), white(0f))), shape)
         if (!quiet) pen.clipped(shape) {
             val wide = min(pen.dp(15f), r.width() * .16f)
-            bars(pen, r.right - wide - pen.dp(6f), r.right - pen.dp(5f), r.bottom - pen.dp(4f), r.height() * .55f, colors, .5f)
+            bars(pen, r.right - wide - pen.dp(6f), r.right - pen.dp(5f), r.bottom - pen.dp(4f), r.height() * .55f,
+                    colors, .5f)
         }
         pen.frame(r, white(.1f), pen.dp(.9f), corner)
     }
@@ -315,7 +338,8 @@ object AnalyzerSkin : PanelSkin("analyzer") {
         val corner = min(pen.dp(6f), box.height() / 2f)
         pen.rect(box, if (on) onFill(colors) else fill(colors), corner)
         if (on) {
-            pen.fillShader(pen.linear(box.left, box.top, box.left, box.bottom, intArrayOf(white(.22f), white(0f))), pen.roundPath(box, corner, Path()))
+            pen.fillShader(pen.linear(box.left, box.top, box.left, box.bottom, intArrayOf(white(.22f), white(0f))),
+                    pen.roundPath(box, corner, Path()))
         } else {
             pen.frame(box, white(.14f), pen.dp(.9f), corner)
         }
@@ -338,18 +362,21 @@ object AnalyzerSkin : PanelSkin("analyzer") {
             val color = hue(colors, t)
             pen.at(track, t, towardX, towardY) {
                 pen.rect(-piece * .36f, -band * .42f, piece * .36f, band * .42f,
-                        if (i == cap && level > .005f) mix(color, WHITE, .65f) else faded(color, if (t <= level) 1f else .16f), pen.dp(.8f))
+                        if (i == cap && level > .005f) mix(color, WHITE, .65f) else faded(color,
+                                if (t <= level) 1f else .16f), pen.dp(.8f))
             }
         }
     }
 
-    override fun coverFrame(pen: SkinPen, box: RectF, outline: Path, colors: PanelColors, surface: Int, playing: Boolean) {
+    override fun coverFrame(pen: SkinPen, box: RectF, outline: Path, colors: PanelColors, surface: Int,
+            playing: Boolean) {
         if (!playing) return
         // Beside the cover, where a meter of one channel stands.
         val pitch = box.height() / 7f
         for (i in 0 until 7) {
             val y = box.bottom - (i + .84f) * pitch
-            pen.rect(box.left - pen.dp(4f), y, box.left - pen.dp(1.8f), y + pitch * .68f, hue(colors, i / 6f), pen.dp(.4f))
+            pen.rect(box.left - pen.dp(4f), y, box.left - pen.dp(1.8f), y + pitch * .68f, hue(colors, i / 6f),
+                    pen.dp(.4f))
         }
     }
 }
@@ -386,11 +413,13 @@ object DepthSkin : PanelSkin("depth") {
         if (on) {
             pen.disc(cx, cy, radius, mix(card, colors.lit, .3f))
             pen.disc(cx, cy, radius * .9f, mix(card, colors.lit, .6f))
-            pen.fillShader(pen.radial(cx, cy, radius * .8f, mix(onFill(colors), WHITE, .35f), onFill(colors)), pen.circlePath(cx, cy, radius * .8f))
+            pen.fillShader(pen.radial(cx, cy, radius * .8f, mix(onFill(colors), WHITE, .35f), onFill(colors)),
+                    pen.circlePath(cx, cy, radius * .8f))
         } else {
             // A hole: its shadow falls in from above.
             pen.disc(cx, cy, radius, card)
-            pen.fillShader(pen.linear(cx, cy - radius, cx, cy + radius, intArrayOf(black(.45f), black(.1f), black(0f))), pen.circlePath(cx, cy, radius * .9f))
+            pen.fillShader(pen.linear(cx, cy - radius, cx, cy + radius,
+                    intArrayOf(black(.45f), black(.1f), black(0f))), pen.circlePath(cx, cy, radius * .9f))
             pen.ring(cx, cy, radius * .9f, black(.25f), pen.dp(.8f))
             pen.arc(cx, cy, radius * .93f, radius * .93f, 20f, 140f, white(.22f), pen.dp(.9f))
         }
@@ -407,7 +436,8 @@ object DepthSkin : PanelSkin("depth") {
         pen.at(track, level, towardX, towardY) { pen.disc(0f, 0f, band * .3f, mix(onFill(colors), WHITE, .6f)) }
     }
 
-    override fun coverFrame(pen: SkinPen, box: RectF, outline: Path, colors: PanelColors, surface: Int, playing: Boolean) {
+    override fun coverFrame(pen: SkinPen, box: RectF, outline: Path, colors: PanelColors, surface: Int,
+            playing: Boolean) {
         pen.strokePath(black(.3f), pen.dp(1.6f), pen.inset(outline, box, -pen.dp(.8f)))
         if (playing) pen.strokePath(onFill(colors), pen.dp(1.4f), pen.inset(outline, box, -pen.dp(2.2f)))
     }
