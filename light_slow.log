@@ -1,0 +1,48 @@
+--------- beginning of main
+--------- beginning of system
+01-02 06:14:25.758 I/ActivityTaskManager( 1959): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=com.svartifoss.snfell/.LauncherIconOriginal bnds=[320,594][420,744]} from uid 10108
+01-02 06:14:26.158 I/ActivityTaskManager( 1959): Config changes=20000400 {1.0 310mcc260mnc [en_US] ldltr sw360dp w360dp h728dp 240dpi nrml long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 540, 1200) mAppBounds=Rect(0, 0 - 540, 1128) mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.105}
+01-02 06:14:26.204 E/ActivityTaskManager( 1959): Failed to schedule configuration change
+01-02 06:14:26.204 E/ActivityTaskManager( 1959): android.os.DeadObjectException
+01-02 06:14:26.204 E/ActivityTaskManager( 1959): 	at android.os.BinderProxy.transactNative(Native Method)
+01-02 06:14:26.204 E/ActivityTaskManager( 1959): 	at android.os.BinderProxy.transact(BinderProxy.java:510)
+01-02 06:14:26.204 E/ActivityTaskManager( 1959): 	at android.app.IApplicationThread$Stub$Proxy.scheduleTransaction(IApplicationThread.java:2448)
+01-02 06:14:26.204 E/ActivityTaskManager( 1959): 	at android.app.servertransaction.ClientTransaction.schedule(ClientTransaction.java:135)
+01-02 06:14:26.204 E/ActivityTaskManager( 1959): 	at com.android.server.wm.ClientLifecycleManager.scheduleTransaction(ClientLifecycleManager.java:47)
+01-02 06:14:26.204 E/ActivityTaskManager( 1959): 	at com.android.server.wm.ClientLifecycleManager.scheduleTransaction(ClientLifecycleManager.java:100)
+01-02 06:14:26.204 E/ActivityTaskManager( 1959): 	at com.android.server.wm.WindowProcessController.updateConfiguration(WindowProcessController.java:963)
+01-02 06:14:26.204 E/ActivityTaskManager( 1959): 	at com.android.server.wm.WindowProcessController.onConfigurationChanged(WindowProcessController.java:938)
+01-02 06:14:26.204 E/ActivityTaskManager( 1959): 	at com.android.server.wm.ActivityTaskManagerService.updateGlobalConfigurationLocked(ActivityTaskManagerService.java:5285)
+01-02 06:14:26.204 E/ActivityTaskManager( 1959): 	at com.android.server.wm.ActivityTaskManagerService.updateDisplayOverrideConfigurationLocked(ActivityTaskManagerService.java:5326)
+01-02 06:14:26.204 E/ActivityTaskManager( 1959): 	at com.android.server.wm.ActivityTaskManagerService.updateDisplayOverrideConfigurationLocked(ActivityTaskManagerService.java:5303)
+01-02 06:14:26.204 E/ActivityTaskManager( 1959): 	at com.android.server.wm.DisplayContent.onDescendantOrientationChanged(DisplayContent.java:1236)
+01-02 06:14:26.204 E/ActivityTaskManager( 1959): 	at com.android.server.wm.WindowContainer.onDescendantOrientationChanged(WindowContainer.java:726)
+01-02 06:14:26.204 E/ActivityTaskManager( 1959): 	at com.android.server.wm.WindowContainer.onDescendantOrientationChanged(WindowContainer.java:726)
+01-02 06:14:26.204 E/ActivityTaskManager( 1959): 	at com.android.server.wm.WindowContainer.onDescendantOrientationChanged(WindowContainer.java:726)
+01-02 06:14:26.204 E/ActivityTaskManager( 1959): 	at com.android.server.wm.Task.onDescendantOrientationChanged(Task.java:327)
+01-02 06:14:26.204 E/ActivityTaskManager( 1959): 	at com.android.server.wm.WindowContainer.onDescendantOrientationChanged(WindowContainer.java:726)
+01-02 06:14:26.204 E/ActivityTaskManager( 1959): 	at com.android.server.wm.AppWindowToken.reportDescendantOrientationChangeIfNeeded(AppWindowToken.java:763)
+01-02 06:14:26.204 E/ActivityTaskManager( 1959): 	at com.android.server.wm.AppWindowToken.setVisibility(AppWindowToken.java:589)
+01-02 06:14:26.204 E/ActivityTaskManager( 1959): 	at com.android.server.wm.ActivityRecord.setVisibility(ActivityRecord.java:1842)
+01-02 06:14:26.204 E/ActivityTaskManager( 1959): 	at com.android.server.wm.ActivityRecord.setVisible(ActivityRecord.java:1850)
+01-02 06:14:26.204 E/ActivityTaskManager( 1959): 	at com.android.server.wm.ActivityStack.makeVisibleAndRestartIfNeeded(ActivityStack.java:2381)
+01-02 06:14:26.204 E/ActivityTaskManager( 1959): 	at com.android.server.wm.ActivityStack.ensureActivitiesVisibleLocked(ActivityStack.java:2182)
+01-02 06:14:26.204 E/ActivityTaskManager( 1959): 	at com.android.server.wm.ActivityDisplay.ensureActivitiesVisible(ActivityDisplay.java:1315)
+01-02 06:14:26.204 E/ActivityTaskManager( 1959): 	at com.android.server.wm.RootActivityContainer.ensureActivitiesVisible(RootActivityContainer.java:821)
+01-02 06:14:26.204 E/ActivityTaskManager( 1959): 	at com.android.server.wm.RootActivityContainer.ensureActivitiesVisible(RootActivityContainer.java:808)
+01-02 06:14:26.204 E/ActivityTaskManager( 1959): 	at com.android.server.wm.ActivityStack.completePauseLocked(ActivityStack.java:1879)
+01-02 06:14:26.204 E/ActivityTaskManager( 1959): 	at com.android.server.wm.ActivityStack.activityPausedLocked(ActivityStack.java:1766)
+01-02 06:14:26.204 E/ActivityTaskManager( 1959): 	at com.android.server.wm.ActivityTaskManagerService.activityPaused(ActivityTaskManagerService.java:1699)
+01-02 06:14:26.204 E/ActivityTaskManager( 1959): 	at android.app.IActivityTaskManager$Stub.onTransact(IActivityTaskManager.java:1981)
+01-02 06:14:26.204 E/ActivityTaskManager( 1959): 	at android.os.Binder.execTransactInternal(Binder.java:1021)
+01-02 06:14:26.204 E/ActivityTaskManager( 1959): 	at android.os.Binder.execTransact(Binder.java:994)
+01-02 06:14:26.235 I/ActivityTaskManager( 1959): Override config changes=20000400 {1.0 310mcc260mnc [en_US] ldltr sw360dp w360dp h728dp 240dpi nrml long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 540, 1200) mAppBounds=Rect(0, 0 - 540, 1128) mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.105} for displayId=0
+01-02 06:14:29.704 I/Choreographer( 5298): Skipped 84 frames!  The application may be doing too much work on its main thread.
+01-02 06:14:30.015 I/OpenGLRenderer( 5298): Davey! duration=1725ms; Flags=1, IntendedVsync=77230990349, Vsync=78630990293, OldestInputEvent=9223372036854775807, NewestInputEvent=0, HandleInputStart=78646959420, AnimationStart=78647015600, PerformTraversalsStart=78647381430, DrawStart=78858836050, SyncQueued=78859379520, SyncStart=78860409980, IssueDrawCommandsStart=78860476670, SwapBuffers=78860835620, FrameCompleted=78957044980, DequeueBufferDuration=1006000, QueueBufferDuration=413000, 
+01-02 06:14:30.236 I/ActivityTaskManager( 1959): START u0 {flg=0x10000 cmp=com.svartifoss.snfell/.quickstart.WelcomeActivity} from uid 10146
+01-02 06:14:30.804 I/ActivityTaskManager( 1959): Displayed com.svartifoss.snfell/.quickstart.WelcomeActivity: +4s894ms
+01-02 06:14:31.523 I/OpenGLRenderer( 5298): Davey! duration=840ms; Flags=1, IntendedVsync=79614150490, Vsync=80030817140, OldestInputEvent=9223372036854775807, NewestInputEvent=0, HandleInputStart=80038898620, AnimationStart=80038961680, PerformTraversalsStart=80039023010, DrawStart=80148818350, SyncQueued=80217095550, SyncStart=80227537610, IssueDrawCommandsStart=80227640200, SwapBuffers=80401849960, FrameCompleted=80465340030, DequeueBufferDuration=240000, QueueBufferDuration=330000, 
+01-02 06:14:31.773 I/Choreographer( 5298): Skipped 39 frames!  The application may be doing too much work on its main thread.
+01-02 06:14:32.075 I/OpenGLRenderer( 5298): Davey! duration=953ms; Flags=0, IntendedVsync=80064328902, Vsync=80714328876, OldestInputEvent=9223372036854775807, NewestInputEvent=0, HandleInputStart=80715252070, AnimationStart=80715315130, PerformTraversalsStart=80808709560, DrawStart=80808865330, SyncQueued=80809024730, SyncStart=80809173930, IssueDrawCommandsStart=80809231520, SwapBuffers=80981234200, FrameCompleted=81018006300, DequeueBufferDuration=3958000, QueueBufferDuration=26310000, 
+01-02 06:15:21.241 I/Choreographer( 2113): Skipped 102 frames!  The application may be doing too much work on its main thread.
+01-02 06:15:21.259 I/OpenGLRenderer( 2113): Davey! duration=1718ms; Flags=0, IntendedVsync=128480236206, Vsync=130180236138, OldestInputEvent=9223372036854775807, NewestInputEvent=0, HandleInputStart=130183268050, AnimationStart=130183308190, PerformTraversalsStart=130187818780, DrawStart=130187879230, SyncQueued=130187924160, SyncStart=130188033990, IssueDrawCommandsStart=130188084190, SwapBuffers=130197202150, FrameCompleted=130198502230, DequeueBufferDuration=58000, QueueBufferDuration=397000, 
