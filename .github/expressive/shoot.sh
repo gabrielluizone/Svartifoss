@@ -39,7 +39,7 @@ demo -e command notifications -e visible false
 adb shell input keyevent KEYCODE_HOME
 adb shell rm -rf /data/local/tmp/svtfs-screenshots
 # A screen that never settles must not hold back the pictures taken before it.
-timeout "${LIMIT:-16m}" ./gradlew :mobile:connectedGithubDebugAndroidTest -Pscreenshots --stacktrace "${arguments[@]}" \
+timeout "${LIMIT:-25m}" ./gradlew :mobile:connectedGithubDebugAndroidTest -Pscreenshots --stacktrace "${arguments[@]}" \
     > "$out/connected.log" 2>&1 || echo "::warning::The screenshot test reported a failure"
 adb shell screencap -p /data/local/tmp/svtfs-screenshots/zz_last.png || true
 timeout 120 adb pull /data/local/tmp/svtfs-screenshots/. "$out/" || true

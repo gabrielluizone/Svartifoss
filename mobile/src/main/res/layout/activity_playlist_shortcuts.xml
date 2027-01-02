@@ -35,7 +35,7 @@
             android:layout_weight="1"
             android:text="@string/add_menu_saved_title"
             android:textColor="@color/svtfs_on_surface"
-            android:textSize="18sp"
+            android:textSize="@dimen/window_screen_title"
             android:textStyle="bold" />
 
         <ImageButton

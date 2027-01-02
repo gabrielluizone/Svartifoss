@@ -1,6 +1,7 @@
 package com.svartifoss.snfell.screenshots
 
 import android.content.Intent
+import android.content.pm.ActivityInfo
 import android.os.SystemClock
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.FragmentManager
@@ -85,6 +86,7 @@ class TwoDesignsDeviceScreenshotTest {
             shootTab("${name}_actions$suffix", R.id.actions_menu)
             shootTab("${name}_controls$suffix", R.id.controls)
             shootActivity("${name}_picker$suffix", intentFor(ActionPickerActivity::class.java), settleMs = 3_500)
+            if (!dark) shootOnSide(name)
         }
     }
 
@@ -100,12 +102,22 @@ class TwoDesignsDeviceScreenshotTest {
         shootActivity("${name}_picker_large", intentFor(ActionPickerActivity::class.java), settleMs = 3_500)
         shell("wm density reset")
         shell("settings put system font_scale 1.0")
-        shell("wm user-rotation lock 1")
-        SystemClock.sleep(3_000)
-        shootActivity("${name}_watch_land", intentFor(MainActivity::class.java), settleMs = 6_500)
-        shootTab("${name}_actions_land", R.id.actions_menu)
-        shell("wm user-rotation lock 0")
         SystemClock.sleep(2_000)
+    }
+
+    /** A phone on its side. The activity asks for it itself: turning the emulator's screen from the
+     *  shell leaves the app upright. */
+    private fun shootOnSide(name: String) {
+        for ((tab, id) in listOf("watch" to R.id.watch_face, "controls" to R.id.controls,
+                "actions" to R.id.actions_menu, "settings" to R.id.settings)) {
+            inMain("${name}_${tab}_land") { scenario ->
+                scenario.onActivity { it.requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE }
+                SystemClock.sleep(4_000)
+                scenario.onActivity { it.findViewById<BottomNavigationView>(R.id.bottom_nav).selectedItemId = id }
+                SystemClock.sleep(3_500)
+                DeviceScreenshots.capture("${name}_${tab}_land")
+            }
+        }
     }
 
     private fun shootWatch(name: String, suffix: String, all: Boolean) = inMain("${name}_watch$suffix") { scenario ->

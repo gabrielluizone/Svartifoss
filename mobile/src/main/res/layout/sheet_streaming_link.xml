@@ -37,7 +37,7 @@
             android:lineHeight="25sp"
             android:text="@string/playlist_shortcuts_add"
             android:textColor="@color/svtfs_on_surface"
-            android:textSize="20sp"
+            android:textSize="@dimen/screen_title"
             android:textStyle="bold" />
 
         <TextView

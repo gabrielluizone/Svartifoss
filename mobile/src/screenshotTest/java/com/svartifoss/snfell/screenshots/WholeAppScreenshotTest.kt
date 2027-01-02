@@ -7,6 +7,7 @@ import android.content.Context
 import android.content.Intent
 import android.graphics.Color
 import android.os.Bundle
+import android.os.Looper
 import android.widget.FrameLayout
 import android.widget.LinearLayout
 import android.widget.ScrollView
@@ -75,11 +76,14 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.Robolectric
 import org.robolectric.RuntimeEnvironment
+import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 import org.robolectric.shadows.ShadowDialog
 import org.robolectric.shadows.ShadowLooper
+import org.robolectric.shadows.ShadowSystemClock
 import java.io.File
+import java.time.Duration
 import java.util.concurrent.TimeUnit
 
 /**
@@ -311,6 +315,7 @@ class WholeAppScreenshotTest {
             name: String, type: Class<A>, intent: () -> Intent = { Intent(context, type) },
             before: () -> Unit = {}, then: (A) -> Dialog? = { null }) {
         HostActivity.next = null
+        File(folder, "progress.txt").appendText("$name ${System.currentTimeMillis() / 1000}\n")
         // Google Play services has no device here, and its thread gives up. Crashlytics, which the
         // first screen starts, would end the whole run for that.
         Thread.setDefaultUncaughtExceptionHandler { thread, e ->
@@ -339,11 +344,14 @@ class WholeAppScreenshotTest {
 
     /** Lets the screen's loads finish: work on other threads, then what it posts back. */
     private fun settle() {
+        val looper = shadowOf(Looper.getMainLooper())
         repeat(3) {
-            ShadowLooper.idleMainLooper(50, TimeUnit.MILLISECONDS)
-            Thread.sleep(100)
+            // One at a time and not too many: an animation that never ends would hold this for ever.
+            repeat(300) { if (!looper.isIdle) looper.runOneTask() }
+            ShadowSystemClock.advanceBy(Duration.ofMillis(60))
+            Thread.sleep(80)
         }
-        ShadowLooper.idleMainLooper()
+        repeat(300) { if (!looper.isIdle) looper.runOneTask() }
     }
 
     @Before

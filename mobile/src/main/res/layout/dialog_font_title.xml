@@ -15,7 +15,7 @@
         android:layout_weight="1"
         android:fontFamily="@font/google_sans"
         android:textColor="@color/svtfs_on_surface"
-        android:textSize="20sp"
+        android:textSize="@dimen/screen_title"
         android:textStyle="bold" />
 
     <ImageButton

@@ -41,7 +41,7 @@
             android:fontFamily="@font/google_sans"
             android:gravity="center"
             android:textColor="?android:attr/textColorPrimary"
-            android:textSize="24sp"
+            android:textSize="@dimen/page_title"
             android:textStyle="bold"
             tools:text="@string/quick_start_welcome_title" />
 

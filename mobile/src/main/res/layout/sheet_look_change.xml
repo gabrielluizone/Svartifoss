@@ -37,7 +37,7 @@
                 android:includeFontPadding="false"
                 android:lineHeight="25sp"
                 android:textColor="@color/svtfs_on_surface"
-                android:textSize="20sp"
+                android:textSize="@dimen/screen_title"
                 android:textStyle="bold"
                 tools:text="@string/face_reset_migration_title" />
 

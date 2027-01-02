@@ -41,9 +41,9 @@ jobs:
           echo "versions=[$versions]" >> "$GITHUB_OUTPUT"
           whole=""
           part() { whole="$whole${whole:+,}{\"version\":\"$1\",\"design\":\"$2\",\"variants\":\"$3\",\"name\":\"$1-$2-${3//,/-}\"}"; }
-          case "$MESSAGE" in *"[whole]"*) part new expressive light,dark; part new expressive land,large; part new expressive layouts;; esac
+          case "$MESSAGE" in *"[whole]"*) for variant in light dark land large layouts; do part new expressive $variant; done;; esac
           case "$MESSAGE" in *"[whole-base]"*)
-            for version in new base; do part $version material light,dark; part $version material land,layouts; done;; esac
+            for version in new base; do for variant in light dark land layouts; do part $version material $variant; done; done;; esac
           echo "whole=[$whole]" >> "$GITHUB_OUTPUT"
 
   emulator:
