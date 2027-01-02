@@ -1,0 +1,10 @@
+--------- beginning of main
+--------- beginning of system
+01-02 07:37:34.433 I/ActivityTaskManager( 1956): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000100 cmp=com.google.android.apps.nexuslauncher/.NexusLauncherActivity (has extras)} from uid 0
+01-02 07:37:38.002 I/ActivityTaskManager( 1956): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 cmp=com.svartifoss.snfell/.view.mainactivity.MainActivity} from uid 2000
+01-02 07:37:39.051 I/ActivityTaskManager( 1956): Displayed com.svartifoss.snfell/.view.mainactivity.MainActivity: +972ms
+01-02 07:37:39.287 I/ActivityTaskManager( 1956): START u0 {flg=0x10000 cmp=com.svartifoss.snfell/.quickstart.WelcomeActivity} from uid 10147
+01-02 07:37:40.352 I/OpenGLRenderer( 7616): Davey! duration=728ms; Flags=1, IntendedVsync=112219950980, Vsync=112219950980, OldestInputEvent=9223372036854775807, NewestInputEvent=0, HandleInputStart=112233080250, AnimationStart=112234096040, PerformTraversalsStart=112234148660, DrawStart=112286335270, SyncQueued=112318959510, SyncStart=112320233410, IssueDrawCommandsStart=112335425600, SwapBuffers=112937048830, FrameCompleted=112950137040, DequeueBufferDuration=170000, QueueBufferDuration=2304000, 
+01-02 07:37:40.365 I/Choreographer( 7616): Skipped 43 frames!  The application may be doing too much work on its main thread.
+01-02 07:37:40.622 I/OpenGLRenderer( 7616): Davey! duration=973ms; Flags=0, IntendedVsync=112253297294, Vsync=112969963932, OldestInputEvent=9223372036854775807, NewestInputEvent=0, HandleInputStart=112975290380, AnimationStart=112975347260, PerformTraversalsStart=112977507870, DrawStart=112977642590, SyncQueued=112977785990, SyncStart=112983296990, IssueDrawCommandsStart=112983385100, SwapBuffers=113155486460, FrameCompleted=113232379990, DequeueBufferDuration=7663000, QueueBufferDuration=3885000, 
+01-02 07:37:45.467 I/Choreographer( 7616): Skipped 49 frames!  The application may be doing too much work on its main thread.
