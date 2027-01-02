@@ -690,7 +690,7 @@ class OutlineTextView : AppCompatTextView {
         if (lines == null) {
             paint.style = if (displayTextOutline) Paint.Style.STROKE else Paint.Style.FILL
             if (displayTextOutline) paint.strokeWidth = outlineWidth
-            super.onDraw(canvas)
+            repeat(if (displayTextOutline) 1 else shadowPasses) { super.onDraw(canvas) }
             return
         }
         // Where TextView puts its own.
@@ -736,6 +736,11 @@ class OutlineTextView : AppCompatTextView {
                 }
     }
 
+    /** How often letters go over the shadow that holds them over a cover, which none of the user's is as dark as. */
+    private val shadowPasses: Int
+        get() = if (shadowColor != CoverInk.SHADOW) 1
+                else CoverInk.shadowPasses(textSize / resources.displayMetrics.density)
+
     /**
      * Runs [draw] once per pass the text needs: a stroke alone for [displayTextOutline], a stroke
      * under a fill when [strokeOutlineWidthFraction] is set, otherwise just the fill. Shared by the
@@ -762,9 +767,6 @@ class OutlineTextView : AppCompatTextView {
         paint.style = Paint.Style.FILL
         paint.color = currentTextColor
         if (displayTextOutline) return
-        // The shadow that holds letters over a cover, which none of the user's is as dark as.
-        val passes = if (strokeWidth > 0f || shadowColor != CoverInk.SHADOW) 1
-                else CoverInk.shadowPasses(textSize / resources.displayMetrics.density)
-        repeat(passes) { draw() }
+        repeat(if (strokeWidth > 0f) 1 else shadowPasses) { draw() }
     }
 }

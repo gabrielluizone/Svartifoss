@@ -735,7 +735,8 @@ private fun SceneText(
             val held = lain.letters(Color(line.clockIn(state.clockColor)), CoverInk.Size.SMALL)
             WithPausedMark(line, now, spec.scaled(fitted), place) {
                 Text(text = text, color = held.color, fontSize = spec.scaled(fitted).sp,
-                        fontFamily = family, maxLines = 1, modifier = lain.modifier,
+                        fontFamily = family, maxLines = 1,
+                        modifier = lain.modifier.shaded(held.shadow, spec.scaled(fitted).sp),
                         style = LocalTextStyle.current.held(held),
                         letterSpacing = if (spec.trackingEm == 0f) TextUnit.Unspecified else spec.trackingEm.em)
             }
