@@ -230,4 +230,21 @@ class TitleBandTest {
         assertTrue(high < TitleBand.widthWithin(.48f, .20f, .08f))
         assertEquals(0f, TitleBand.widthWithin(.40f, .05f, .02f), 0f)
     }
+
+    @Test
+    fun `a title taller than its room gets smaller, down to its floor`() {
+        assertEquals(18f, TitleBand.heldSize(18f, 13f, lineHeight = 22.9f, room = 23f), 0f)
+        assertEquals("half a pixel is rounding", 18f, TitleBand.heldSize(18f, 13f, 23.4f, 23f), 0f)
+        assertEquals(14f, TitleBand.heldSize(18f, 13f, 22.9f, 18.5f), 0f)
+        assertEquals(13f, TitleBand.heldSize(18f, 13f, 22.9f, 6f), 0f)
+    }
+
+    @Test
+    fun `a block over the controls moves up before it gets smaller`() {
+        val clock = TitleBand.underClock(1f)
+        assertEquals("with room it stays", 32.6f, TitleBand.raisedTop(32.6f, 67.2f, 30f, clock), 0f)
+        assertEquals("ends at the controls", 27.2f, TitleBand.raisedTop(32.6f, 67.2f, 40f, clock), 1e-3f)
+        assertEquals("never on the clock", clock, TitleBand.raisedTop(32.6f, 67.2f, 60f, clock), 0f)
+        assertEquals(0f, TitleBand.underClock(null), 0f)
+    }
 }

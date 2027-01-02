@@ -162,6 +162,7 @@
 ### Fixed
 
 - **Vinyl, Halo and Eclipse show their titles whole.** With the mini buttons on, a second line of the title went behind the record, Halo's cover hid half of the artist, and the time ran across the progress ring. The text now keeps clear of the middle, the time sits on a dark pill where it has to lie over the cover, and the play mark stays visible on a pale one.
+- **Expressive and Material show the whole title on small watches.** With a title that scrolls, the feet of the letters were cut above the play button. The text now moves up a little under the clock, and Ribbon and Split make a short title smaller instead of writing “Harbo…”.
 - **No more cut times.** On small watches Frame cut the song's length in half beside a long artist name, Chat lost its second check mark at the edge, and Sonar dropped the last digit of the time with a large font.
 - **The preview looks the same on every phone.** Without a paired watch, or enlarged to the whole screen, the texts of the preview were measured by the phone's screen, so lines broke in other places and moved away from the ring.
 - **Drawn layouts on every watch size.** On some screens, 384 and 432 pixels among them, Choir closed the watch app, and other drawn layouts could do the same or stay empty. A rounding step put the cover a hair past its own edge.

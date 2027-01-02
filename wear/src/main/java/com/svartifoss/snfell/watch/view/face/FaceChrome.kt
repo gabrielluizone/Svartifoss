@@ -85,6 +85,7 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.layout.findRootCoordinates
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.positionInRoot
 import androidx.compose.ui.layout.ContentScale
@@ -1861,53 +1862,88 @@ internal fun AdaptiveTitleText(
             if (typography.trackingEm == 0f) letterSpacing else typography.trackingEm.em
     val color = if (typography.alpha == 1f) color else color.copy(alpha = color.alpha * typography.alpha)
 
-    val wrapLines = TitleTextMode.wrapLines(mode)?.let {
-        if (maxLines == null) it else minOf(it, maxLines)
-    }
+    val askedLines = TitleTextMode.wrapLines(mode)
+    val wrapLines = askedLines?.let { if (maxLines == null) it else minOf(it, maxLines) }
     when {
-        wrapLines != null -> Text(
-                text = text,
-                color = color,
-                fontSize = fontSize,
-                fontWeight = fontWeight,
-                fontStyle = fontStyle,
-                fontFamily = fontFamily,
-                letterSpacing = letterSpacing,
-                lineHeight = lineHeight,
-                textAlign = textAlign,
-                maxLines = wrapLines,
-                overflow = TextOverflow.Ellipsis,
-                modifier = modifier,
-                onTextLayout = { onLineCount?.invoke(it.lineCount) }
+        // The user asked for the title on several lines and the face has room for one. Its size
+        // gives way then, or "Harbour Lights" was "Harbo..." on Ribbon and Split.
+        mode == "smart" || (wrapLines == 1 && askedLines > 1) -> SmartTitleText(
+                text, fontSize, minFontSize, color, fontWeight, fontStyle, fontFamily,
+                letterSpacing, lineHeight, textAlign, modifier, maxLines, onLineCount
+        )
+        wrapLines != null -> HeldTitleText(
+                text, fontSize, minFontSize, color, fontWeight, fontStyle, fontFamily,
+                letterSpacing, lineHeight, textAlign, maxLines = wrapLines, modifier = modifier,
+                onLineCount = onLineCount
         )
         mode == "shrink" -> ShrinkToFitTitleText(
                 text, fontSize, minFontSize, color, fontWeight, fontStyle, fontFamily,
                 letterSpacing, textAlign, modifier, onLineCount
         )
-        mode == "smart" -> SmartTitleText(
+        // "marquee", and the fallback for any value this build doesn't know yet. Scrolls only when
+        // the line is longer than its room, forever (a title that stopped after three passes -
+        // `basicMarquee`'s default - looked broken from the wrist), and dissolves its ends only
+        // while it moves: at rest every glyph is sharp. See trackMarquee.
+        else -> HeldTitleText(
                 text, fontSize, minFontSize, color, fontWeight, fontStyle, fontFamily,
-                letterSpacing, lineHeight, textAlign, modifier, maxLines, onLineCount
-        )
-        // "marquee", and the fallback for any value this build doesn't know yet.
-        else -> Text(
-                text = text,
-                color = color,
-                fontSize = fontSize,
-                fontWeight = fontWeight,
-                fontStyle = fontStyle,
-                fontFamily = fontFamily,
-                letterSpacing = letterSpacing,
-                textAlign = textAlign,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-                // Scrolls only when the line is longer than its room, forever (a title that
-                // stopped after three passes - `basicMarquee`'s default - looked broken from the
-                // wrist), and dissolves its ends only while it moves: at rest every glyph is
-                // sharp. See trackMarquee.
-                modifier = modifier.trackMarquee(),
-                onTextLayout = { onLineCount?.invoke(1) }
+                letterSpacing, lineHeight = TextUnit.Unspecified, textAlign = textAlign,
+                maxLines = 1, modifier = modifier, scrolls = true, onLineCount = onLineCount
         )
     }
+}
+
+/**
+ * A title whose mode leaves its size alone, in a face whose title has a room of fixed height: where
+ * not even one line fits that height, the size gives way by what is missing, down to [minFontSize].
+ *
+ * Expressive and Material keep about one line above their ring. On a watch of 192dp that is less
+ * than the line of a font with tall metrics, and the foot of every letter was cut.
+ */
+@Composable
+private fun HeldTitleText(
+        text: AnnotatedString,
+        maxFontSize: TextUnit,
+        minFontSize: TextUnit,
+        color: Color,
+        fontWeight: FontWeight?,
+        fontStyle: FontStyle?,
+        fontFamily: FontFamily?,
+        letterSpacing: TextUnit,
+        lineHeight: TextUnit,
+        textAlign: TextAlign,
+        maxLines: Int,
+        modifier: Modifier,
+        scrolls: Boolean = false,
+        onLineCount: ((Int) -> Unit)? = null
+) {
+    var fontSize by remember(text, maxFontSize) { mutableStateOf(maxFontSize) }
+    var ready by remember(text, maxFontSize) { mutableStateOf(false) }
+    val drawn = modifier.graphicsLayer { alpha = if (ready) 1f else 0f }
+    Text(
+            text = text,
+            color = color,
+            fontSize = fontSize,
+            fontWeight = fontWeight,
+            fontStyle = fontStyle,
+            fontFamily = fontFamily,
+            letterSpacing = letterSpacing,
+            lineHeight = lineHeight,
+            textAlign = textAlign,
+            maxLines = maxLines,
+            overflow = TextOverflow.Ellipsis,
+            modifier = if (scrolls) drawn.trackMarquee() else drawn,
+            onTextLayout = { result ->
+                val held = TitleBand.heldSize(
+                        fontSize.value, minFontSize.value, result.getLineBottom(0),
+                        result.size.height.toFloat())
+                if (held < fontSize.value) {
+                    fontSize = held.sp
+                } else {
+                    ready = true
+                    onLineCount?.invoke(if (scrolls) 1 else result.lineCount)
+                }
+            }
+    )
 }
 
 /** Single line, font size stepped down until it fits - no wrap, no scroll. */
@@ -2362,6 +2398,23 @@ internal fun NowPlayingFaceState.withTextFit(
 /** Keep a face's authored offset only while its placement still follows that face. */
 internal fun NowPlayingFaceState.blockDesignedTopPadding(designed: Dp): Dp =
         if (textBlockPosition == TextBlockPosition.FOLLOW) designed else 0.dp
+
+/**
+ * For a block that hangs from [designedTop] and ends at [end], where the face's controls begin. It
+ * may be as tall as the room under the clock, and moves up when it is taller than the room it was
+ * designed in - see [TitleBand.raisedTop].
+ */
+internal fun Modifier.hangsOver(designedTop: Dp, end: Dp, state: NowPlayingFaceState): Modifier {
+    val highest = TitleBand.underClock(state.clockTypography.scale.takeIf { state.showClock }).dp
+    return layout { measurable, constraints ->
+        val room = (end - highest).roundToPx().coerceAtLeast(0)
+        val block = measurable.measure(constraints.copy(
+                minHeight = 0, maxHeight = minOf(room, constraints.maxHeight)))
+        val top = TitleBand.raisedTop(
+                designedTop.toPx(), end.toPx(), block.height.toFloat(), highest.toPx())
+        layout(block.width, (top + block.height).roundToInt()) { block.place(0, top.roundToInt()) }
+    }.clipToBounds()
+}
 
 /** Keep a face's authored bottom offset only while its placement still follows that face. */
 internal fun NowPlayingFaceState.blockDesignedBottomPadding(designed: Dp): Dp =

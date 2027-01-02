@@ -3357,6 +3357,9 @@ class WatchPreviewView @JvmOverloads constructor(
         val wrapLines = TitleTextMode.wrapLines(titleTextMode)
         return when {
             titleTextMode == "marquee" -> TitlePlan(maxSize, listOf(text), marquee = true)
+            // One line for a title that asked for more: the size gives way, as on the watch.
+            wrapLines != null && wrapLines > 1 && maxLines == 1 -> linesPlan(
+                    findFittingTextSize(text, availWidth, maxSize, floorSize) ?: floorSize, 1)
             wrapLines != null -> linesPlan(maxSize, capped(wrapLines))
             titleTextMode == "shrink" -> {
                 // OutlineTextView's shrink mode accepts a word-safe wrapped block before it
@@ -14209,15 +14212,40 @@ class WatchPreviewView @JvmOverloads constructor(
         val screenTop = cy - geometry.radius
         val clockBottom = if (alwaysShowTime || clockPreviewForced()) {
             drawFaceClock(canvas, cx, screenTop, dp)
-            CLASSIC_CLOCK_TOP_PADDING_DP + naturalLineHeight() / geometry.dpScale
+            TitleBand.underClock(clockTypographySpec.scale) - 2f
         } else 0f
 
-        val screen = min(deviceWidthDp, deviceHeightDp)
-        val layout = ExpressivePreviewText(screen, geometry.round,
-                TransportRow.sheet(TransportRow.EXPRESSIVE, transportStyle) != null, clockBottom)
+        drawTextOverControls(canvas, geometry, dp,
+                ExpressivePreviewText(min(deviceWidthDp, deviceHeightDp), geometry.round,
+                        TransportRow.sheet(TransportRow.EXPRESSIVE, transportStyle) != null, clockBottom),
+                titleSp = 16f, titleFloorSp = 12f, titleLineDp = FaceGeometry.Expressive.TITLE_LINE_DP,
+                artistSp = 11f, artistRowDp = FaceGeometry.Expressive.ARTIST_ROW_DP,
+                glyphDp = FaceGeometry.Expressive.ARTIST_ROW_DP, artistAlpha = 0xFF)
+
+        drawExpressiveTransport(canvas, cx, cy, dp)
+        if (trackTimeVisible()) drawTransportTime(canvas, geometry, dp)
+        drawBottomChrome(canvas, cx, cy, geometry.radius, dp, "expressive")
+    }
+
+    /** The title over the artist, between the clock and the controls of Expressive and Material. */
+    private fun drawTextOverControls(
+            canvas: Canvas,
+            geometry: PreviewGeometry,
+            dp: (Float) -> Float,
+            layout: HangingPreviewText,
+            titleSp: Float,
+            titleFloorSp: Float,
+            titleLineDp: Float,
+            artistSp: Float,
+            artistRowDp: Float,
+            glyphDp: Float,
+            artistAlpha: Int
+    ) {
+        val cx = geometry.cx
+        val screenTop = geometry.cy - geometry.radius
         val artistShown = !isPlayingShown() || showTrackArtist
-        val titleLine = if (showTrackTitle) FaceGeometry.Expressive.TITLE_LINE_DP else 0f
-        val artistLine = if (artistShown) FaceGeometry.Expressive.ARTIST_ROW_DP else 0f
+        val titleLine = if (showTrackTitle) titleLineDp else 0f
+        val artistLine = if (artistShown) artistRowDp else 0f
         val fit = TitleBand.fitScale(layout.band, titleLine, titleTypographySpec.scale,
                 artistLine, artistTypographySpec.scale)
         val iconScale = if (showSourceIcon && sourceGlyph != null) sourceIconTypographySpec.scale else 0f
@@ -14227,10 +14255,10 @@ class WatchPreviewView @JvmOverloads constructor(
             // Compose reserves the artist row first. Measure the actual font before placing the
             // block so the two baselines follow the watch size, including when a row is hidden.
             val width = dp(layout.width)
-            val artistHeight = if (artistShown) maxOf(artistLineHeight(dp(11f)),
-                    if (iconScale > 0f) dp(artistLine) * sourceIconTypographySpec.scale else 0f) else 0f
+            val artistHeight = if (artistShown) maxOf(artistLineHeight(dp(artistSp)),
+                    if (iconScale > 0f) dp(glyphDp) * sourceIconTypographySpec.scale else 0f) else 0f
             val gap = if (showTrackTitle && artistShown) dp(2f) else 0f
-            val title = if (!showTrackTitle) null else planTitle(width, dp(16f), dp(12f),
+            val title = if (!showTrackTitle) null else planTitle(width, dp(titleSp), dp(titleFloorSp),
                     maxLines = if (artistShown) 1 else TitleBand.lineCeiling(layout.band,
                             titleLine - 2f, titleTypographySpec.scale))
             val titleHeight = if (title == null) 0f else {
@@ -14244,18 +14272,15 @@ class WatchPreviewView @JvmOverloads constructor(
                 drawTitlePlan(canvas, title, cx, baselineUnder(top), width, titleAlpha(Color.WHITE))
             }
             if (artistShown) {
-                artistLineHeight(dp(11f))
+                artistLineHeight(dp(artistSp))
                 drawArtistLine(canvas,
                         if (isPlayingShown()) displayArtist() else context.getString(R.string.preview_playback_stopped),
                         cx, baselineUnder(top + titleHeight + gap, artistHeight), width,
-                        if (isPlayingShown()) artistTextColor() else Color.WHITE, dp(11f),
-                        sourceGlyph = true, glyphSize = dp(artistLine))
+                        ColorUtils.setAlphaComponent(
+                                if (isPlayingShown()) artistTextColor() else Color.WHITE, artistAlpha),
+                        dp(artistSp), sourceGlyph = true, glyphSize = dp(glyphDp))
             }
         }
-
-        drawExpressiveTransport(canvas, cx, cy, dp)
-        if (trackTimeVisible()) drawTransportTime(canvas, geometry, dp)
-        drawBottomChrome(canvas, cx, cy, geometry.radius, dp, "expressive")
     }
 
     /** Expressive's previous, play in its ring and next, around the middle at [cx], [cy]. They are its
@@ -16508,7 +16533,7 @@ class WatchPreviewView @JvmOverloads constructor(
         val showCompactHeader = metadataVisible
 
         fillPaint.shader = null
-        fun headerText(topY: Float, compact: Boolean, showArtist: Boolean) {
+        fun header(topY: Float, compact: Boolean = false, showArtist: Boolean = true) {
             val titleSize = dp(when (kind) {
                 "vinyl" -> 12f
                 "halo" -> 13f
@@ -16532,20 +16557,7 @@ class WatchPreviewView @JvmOverloads constructor(
                 // shrink/wrap/scroll cascade applies here too - this used to be a fixed
                 // fits-or-scrolls pair that made the Title text behaviour setting inert on ten
                 // faces at once.
-                // Material's band ends at its disc; the watch caps the title there (TitleBand).
-                val ceiling = if (kind == "material") {
-                    TitleBand.lineCeiling(
-                            bandDp = min(deviceWidthDp, deviceHeightDp) *
-                                    (TitleBand.MATERIAL_FLOOR - TitleBand.MATERIAL_TOP),
-                            titleLineDp = FaceGeometry.CuratedText.MATERIAL_TITLE_LINE_DP,
-                            titleScale = titleTypographySpec.scale,
-                            artistRowDp = if (showArtist && artistVisible) {
-                                FaceGeometry.CuratedText.MATERIAL_ARTIST_ROW_DP
-                            } else 0f,
-                            artistScale = artistTypographySpec.scale)
-                } else null
-                val plan = planTitle(titleWidth, titleSize, titleFloor(titleSize), title,
-                        maxLines = ceiling)
+                val plan = planTitle(titleWidth, titleSize, titleFloor(titleSize), title)
                 val blockHeight = drawTitlePlan(
                         canvas,
                         plan,
@@ -16568,27 +16580,11 @@ class WatchPreviewView @JvmOverloads constructor(
                         if (style.uppercase) label.uppercase() else label,
                         cx, artistBaseline, radius * 1.35f,
                         ColorUtils.setAlphaComponent(artistColor, style.alpha),
-                        dp(if (kind == "material") 11f else FaceGeometry.CuratedText.CAPTION_SP),
+                        dp(FaceGeometry.CuratedText.CAPTION_SP),
                         designedTracking = style.trackingEm,
                         sourceGlyph = true,
-                        glyphSize = dp(if (kind == "material") 13f else 10f))
+                        glyphSize = dp(10f))
             }
-        }
-        fun header(topY: Float, compact: Boolean = false, showArtist: Boolean = true) {
-            // Material's band ends at its disc: past the sizes it holds the title and the artist
-            // shrink together, as MaterialComposition's TitleBand.fitScale does on the watch.
-            val fit = if (kind == "material") TitleBand.fitScale(
-                    bandDp = min(deviceWidthDp, deviceHeightDp) *
-                            (TitleBand.MATERIAL_FLOOR - TitleBand.MATERIAL_TOP),
-                    titleLineDp = if (titleVisible) {
-                        FaceGeometry.CuratedText.MATERIAL_TITLE_LINE_DP
-                    } else 0f,
-                    titleScale = titleTypographySpec.scale,
-                    artistRowDp = if (showArtist && artistVisible) {
-                        FaceGeometry.CuratedText.MATERIAL_ARTIST_ROW_DP
-                    } else 0f,
-                    artistScale = artistTypographySpec.scale) else 1f
-            withTextFit(fit) { headerText(topY, compact, showArtist) }
         }
 
         /** The watch's `rememberHungText`: the text over the disc, the cover or the core of [kind]. */
@@ -17283,9 +17279,16 @@ class WatchPreviewView @JvmOverloads constructor(
             }
             "material" -> {
                 // A sheet of glass comes nearer to the text than the ring does.
-                val lift = if (TransportRow.sheet(TransportRow.MATERIAL, transportStyle) == null) 0f
-                        else screenDiameter * GlassSheet.LIFT
-                header(cy - radius + dp(51f) - lift, compact = false, showArtist = true)
+                drawTextOverControls(canvas, geometry, dp,
+                        MaterialPreviewText(min(deviceWidthDp, deviceHeightDp),
+                                TransportRow.sheet(TransportRow.MATERIAL, transportStyle) != null,
+                                clockBottom = if (!alwaysShowTime && !clockPreviewForced()) 0f else {
+                                    TitleBand.underClock(clockTypographySpec.scale) - 2f
+                                }),
+                        titleSp = 18f, titleFloorSp = 13f,
+                        titleLineDp = FaceGeometry.CuratedText.MATERIAL_TITLE_LINE_DP,
+                        artistSp = 13f, artistRowDp = FaceGeometry.CuratedText.MATERIAL_ARTIST_ROW_DP,
+                        glyphDp = 13f, artistAlpha = curatedArtistStyle(kind).alpha)
 
                 drawMaterialTransport(canvas, cx, cy, radius, dp)
 

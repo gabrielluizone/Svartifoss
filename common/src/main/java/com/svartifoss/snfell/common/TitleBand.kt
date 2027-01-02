@@ -71,6 +71,32 @@ object TitleBand {
     }
 
     /**
+     * Where a block [height] tall begins, for a face whose text hangs from [designed] and has to
+     * end at [end], over its controls. A font with tall lines moves the block up on a small watch,
+     * as far as [highest], before anything of it gets smaller. All four in one unit.
+     */
+    fun raisedTop(designed: Float, end: Float, height: Float, highest: Float): Float =
+            minOf(designed, end - height).coerceAtLeast(highest)
+
+    /** Where a text may begin under the clock, in dp: [clockScale] is the clock's size, or null
+     *  when it is hidden. */
+    fun underClock(clockScale: Float?): Float = if (clockScale == null) 0f else
+            FaceGeometry.Classic.CLOCK_TOP_PADDING_DP + 2f +
+                    FaceGeometry.Classic.CLOCK_SP * CLOCK_LEADING * clockScale
+
+    private const val CLOCK_LEADING = 1.2f
+
+    /**
+     * The size, in whole sp, at which a line [lineHeight] tall at [size] fits a room [room] tall,
+     * both in one unit: [size] itself where it fits, and never less than [floor].
+     */
+    fun heldSize(size: Float, floor: Float, lineHeight: Float, room: Float): Float {
+        // Half a pixel is what rounding a height to whole ones costs.
+        if (lineHeight <= room + .5f || lineHeight <= 0f || size <= floor) return size
+        return floor(size * room / lineHeight).coerceIn(floor, size)
+    }
+
+    /**
      * The room of a text that hangs from the top of the screen over a subject in its middle: the
      * disc of Vinyl, the cover of Halo and the core of Eclipse. In fractions of the screen.
      *

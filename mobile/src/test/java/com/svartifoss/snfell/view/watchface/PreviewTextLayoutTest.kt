@@ -36,4 +36,16 @@ class PreviewTextLayoutTest {
         assertEquals(233f * .17f, large.top(34f), .001f)
         assertEquals(1f, large.fit(21f, 13f), .001f)
     }
+
+    @Test fun materialTextMovesUpOnASmallWatchAndKeepsItsSize() {
+        // A title of 18 sp, an artist of 13 sp and the gap between them, in a font with tall lines.
+        val height = 41.4f
+        for (screen in listOf(192f, 208f, 225f, 240f)) {
+            val text = MaterialPreviewText(screen, sheet = false, clockBottom = 23f)
+            assertEquals(1f, text.fit(21f, 15f), .001f)
+            assertTrue(text.top(height) >= 25f)
+            assertTrue("$screen", text.top(height) + height <= screen * .35f + .5f)
+        }
+        assertEquals(240f * .17f, MaterialPreviewText(240f, false, 23f).top(40f), .001f)
+    }
 }

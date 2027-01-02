@@ -17,7 +17,6 @@ import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.ui.platform.LocalConfiguration
@@ -36,7 +35,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
@@ -198,23 +196,22 @@ fun ExpressiveFace(state: NowPlayingFaceState, listener: NowPlayingFaceListener)
                             .align(state.blockPlacement(Alignment.TopCenter))
                             .padding(horizontal = insets.outer)
                             .padding(vertical = state.blockSafeVerticalInset(screen))
-                            .padding(
-                                    top = state.blockDesignedTopPadding(screen * textTop))
-                            // Bound the title block to the top section (17% top margin down to the
-                            // ring top) and clip. Without this, a two-line "wrap" title plus artist
-                            // spills past the ring top and paints over the transport row; clipping a
-                            // rare overflowing second line is far better than overlapping the
-                            // controls. Ring top from screen top = center (0.5) minus half the ring.
+                            // The block ends where the ring begins, and is clipped there: a
+                            // rare overflowing second line is far better cut than painted over
+                            // the transport row. On a small watch it moves up under the clock
+                            // before its size gives way, as the phone's preview draws it.
                             //
-                            // The cap describes the band *above the ring*, which is where the block
+                            // That describes the band *above the ring*, which is where the block
                             // always is now: this face no longer offers a position (see
                             // TextBlockPlacementSupport.POSITION_FACES), and lining the block up on
                             // a side keeps it in the same band. It used to be lifted for any
                             // override, alignment included, so "align left" alone let a wrapped
                             // title run into the transport row.
-                            .then(if (!bandCapped) Modifier else Modifier
-                                    .heightIn(max = band)
-                                    .clipToBounds()),
+                            .then(if (!bandCapped) Modifier else Modifier.hangsOver(
+                                    designedTop = screen * textTop,
+                                    end = if (sheet == null) (screen - metrics.cookieBox) / 2f
+                                            else GlassSheet.expressive(screen.value).top.dp,
+                                    state = state)),
                     horizontalAlignment = state.blockAlignment(Alignment.CenterHorizontally)
             ) {
                 if (state.showTitle) {
@@ -229,6 +226,10 @@ fun ExpressiveFace(state: NowPlayingFaceState, listener: NowPlayingFaceListener)
                             fontFamily = state.titleFont,
                             textAlign = TextAlign.Center,
                             minFontSize = 12.sp,
+                            // One line beside the artist, whatever room moving up would make: the
+                            // glass is too narrow for a second one up there.
+                            maxLines = if (artistShown) 1 else TitleBand.lineCeiling(
+                                    band.value, EXPRESSIVE_TITLE_LINE_DP - 2f, text.titleTypography.scale),
                             // The title takes what the artist row leaves, never the reverse. The
                             // band above the ring holds about one title line and the artist row;
                             // with the cap on the column alone, any title that wrapped to two

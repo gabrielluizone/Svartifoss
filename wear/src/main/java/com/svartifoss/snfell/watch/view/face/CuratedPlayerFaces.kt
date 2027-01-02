@@ -2096,13 +2096,19 @@ private fun BoxScope.MaterialComposition(
                     .align(state.blockPlacement(Alignment.TopCenter))
                     .padding(horizontal = insets.outer)
                     .padding(vertical = state.blockSafeVerticalInset(screen))
-                    .padding(top = state.blockDesignedTopPadding(screen * textTop))
                     // The inset already includes the designed margin. Fill what remains instead
                     // of subtracting the chord from a column that has its own side margins.
                     .fillMaxWidth()
                     // The band ends at the disc's top. A two-line title in the default mode used
-                    // to carry the artist line straight across the disc's progress ring.
-                    .heightIn(max = band.dp),
+                    // to carry the artist line straight across the disc's progress ring. On a
+                    // small watch the block moves up under the clock to keep its size.
+                    .then(if (state.textBlockPosition != TextBlockPosition.FOLLOW) {
+                        Modifier.heightIn(max = band.dp)
+                    } else Modifier.hangsOver(
+                            designedTop = screen * textTop,
+                            end = if (sheet == null) screen * TitleBand.MATERIAL_FLOOR
+                                    else GlassSheet.material(screen.value).top.dp,
+                            state = state)),
             horizontalAlignment = state.blockAlignment(Alignment.CenterHorizontally)
     ) {
         if (state.showTitle) {
