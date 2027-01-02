@@ -1,0 +1,9 @@
+--------- beginning of system
+--------- beginning of main
+01-02 06:47:32.775 I/ActivityTaskManager( 1962): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=com.svartifoss.snfell/.LauncherIconOriginal bnds=[320,594][420,744]} from uid 10108
+01-02 06:47:33.161 I/ActivityTaskManager( 1962): Config changes=20000400 {1.0 310mcc260mnc [en_US] ldltr sw360dp w360dp h728dp 240dpi nrml long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 540, 1200) mAppBounds=Rect(0, 0 - 540, 1128) mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.104}
+01-02 06:47:33.209 I/ActivityTaskManager( 1962): Override config changes=20000400 {1.0 310mcc260mnc [en_US] ldltr sw360dp w360dp h728dp 240dpi nrml long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 540, 1200) mAppBounds=Rect(0, 0 - 540, 1128) mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.104} for displayId=0
+01-02 06:47:37.038 I/Choreographer( 5269): Skipped 96 frames!  The application may be doing too much work on its main thread.
+01-02 06:47:37.300 I/OpenGLRenderer( 5269): Davey! duration=1867ms; Flags=1, IntendedVsync=73424661319, Vsync=75024661255, OldestInputEvent=9223372036854775807, NewestInputEvent=0, HandleInputStart=75031740340, AnimationStart=75031785580, PerformTraversalsStart=75032173440, DrawStart=75192245690, SyncQueued=75195844370, SyncStart=75197534320, IssueDrawCommandsStart=75197557780, SwapBuffers=75198909360, FrameCompleted=75293660550, DequeueBufferDuration=178000, QueueBufferDuration=513000, 
+01-02 06:47:37.608 I/ActivityTaskManager( 1962): START u0 {flg=0x10000 cmp=com.svartifoss.snfell/.quickstart.WelcomeActivity} from uid 10147
+01-02 06:47:38.395 I/ActivityTaskManager( 1962): Displayed com.svartifoss.snfell/.LauncherIconOriginal: +4s685ms

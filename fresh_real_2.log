@@ -1,0 +1,10 @@
+--------- beginning of system
+--------- beginning of main
+01-02 06:49:47.345 I/ActivityTaskManager( 1962): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000100 cmp=com.google.android.apps.nexuslauncher/.NexusLauncherActivity (has extras)} from uid 0
+01-02 06:49:50.889 I/ActivityTaskManager( 1962): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 cmp=com.svartifoss.snfell/.view.mainactivity.MainActivity} from uid 2000
+01-02 06:49:52.551 I/Choreographer( 9428): Skipped 41 frames!  The application may be doing too much work on its main thread.
+01-02 06:49:52.781 I/OpenGLRenderer( 9428): Davey! duration=915ms; Flags=1, IntendedVsync=209857565023, Vsync=210540898329, OldestInputEvent=9223372036854775807, NewestInputEvent=0, HandleInputStart=210544715910, AnimationStart=210544759210, PerformTraversalsStart=210545150650, DrawStart=210693489970, SyncQueued=210693981200, SyncStart=210695610710, IssueDrawCommandsStart=210695671700, SwapBuffers=210696881700, FrameCompleted=210774812420, DequeueBufferDuration=39000, QueueBufferDuration=368000, 
+01-02 06:49:52.888 I/ActivityTaskManager( 1962): Displayed com.svartifoss.snfell/.view.mainactivity.MainActivity: +1s919ms
+01-02 06:49:53.433 I/Choreographer( 9428): Skipped 52 frames!  The application may be doing too much work on its main thread.
+01-02 06:49:53.497 I/ActivityTaskManager( 1962): START u0 {flg=0x10000 cmp=com.svartifoss.snfell/.quickstart.WelcomeActivity} from uid 10148
+01-02 06:49:57.193 I/OpenGLRenderer( 9428): Davey! duration=776ms; Flags=0, IntendedVsync=214340907253, Vsync=214690907239, OldestInputEvent=9223372036854775807, NewestInputEvent=0, HandleInputStart=214701672150, AnimationStart=214701715870, PerformTraversalsStart=214702401690, DrawStart=214702509310, SyncQueued=214715371470, SyncStart=214784897090, IssueDrawCommandsStart=214786186850, SwapBuffers=215175237030, FrameCompleted=215187161190, DequeueBufferDuration=1439000, QueueBufferDuration=1241000, 

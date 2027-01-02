@@ -1,0 +1,8 @@
+--------- beginning of system
+--------- beginning of main
+01-02 06:50:18.751 I/ActivityTaskManager( 1962): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=com.svartifoss.snfell/.LauncherIconOriginal bnds=[20,636][120,800]} from uid 10108
+01-02 06:50:20.665 I/Choreographer( 9872): Skipped 38 frames!  The application may be doing too much work on its main thread.
+01-02 06:50:20.956 I/OpenGLRenderer( 9872): Davey! duration=923ms; Flags=1, IntendedVsync=238024523521, Vsync=238657856829, OldestInputEvent=9223372036854775807, NewestInputEvent=0, HandleInputStart=238658816910, AnimationStart=238658883210, PerformTraversalsStart=238659345210, DrawStart=238854157190, SyncQueued=238854749950, SyncStart=238856236790, IssueDrawCommandsStart=238856292530, SwapBuffers=238856989710, FrameCompleted=238949620640, DequeueBufferDuration=51000, QueueBufferDuration=1045000, 
+01-02 06:50:20.980 I/ActivityTaskManager( 1962): Displayed com.svartifoss.snfell/.LauncherIconOriginal: +2s210ms
+01-02 06:50:21.390 I/ActivityTaskManager( 1962): START u0 {flg=0x10000 cmp=com.svartifoss.snfell/.quickstart.WelcomeActivity} from uid 10149
+01-02 06:50:25.051 I/OpenGLRenderer( 9872): Davey! duration=727ms; Flags=0, IntendedVsync=242257503763, Vsync=242640837081, OldestInputEvent=9223372036854775807, NewestInputEvent=0, HandleInputStart=242644070780, AnimationStart=242644122970, PerformTraversalsStart=242644759500, DrawStart=242644882380, SyncQueued=242645412410, SyncStart=242705309160, IssueDrawCommandsStart=242713876760, SwapBuffers=243041452200, FrameCompleted=243044970860, DequeueBufferDuration=59000, QueueBufferDuration=279000, 
