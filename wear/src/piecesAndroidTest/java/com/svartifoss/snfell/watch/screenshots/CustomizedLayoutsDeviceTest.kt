@@ -59,7 +59,7 @@ class CustomizedLayoutsDeviceTest {
     /** The layouts that are not drawn by a scene, as [LayoutKits] have them. */
     @Test fun customized() = onDevice {
         LayoutPieces.facesOf(ThemeAppearance.ALLOWED_BASE_FACES).filterNot { it in SceneFaces.KEYS }.forEach { face ->
-            runCatching {
+            runCatching { Patience.within(minutes = 2, face) {
                 seen.clear()
                 song = null
                 wear(face, emptyMap())
@@ -80,14 +80,14 @@ class CustomizedLayoutsDeviceTest {
                         file.outputStream().use { strip.compress(Bitmap.CompressFormat.PNG, 100, it) }
                     }
                 }
-            }.onFailure { android.util.Log.w("Screenshots", "customized $face", it) }
+            } }.onFailure { android.util.Log.w("Screenshots", "customized $face", it) }
         }
     }
 
     /** The published themes, in the player: with a short title, with a long one and dimmed. */
     @Test fun published() = onDevice {
         instrumentation.context.assets.list("")!!.filter { it.length == 41 && it.endsWith(".json") }.sorted().forEach { file ->
-            withinAMinute("theme $file") {
+            runCatching { Patience.within(minutes = 1, "theme $file") {
                 val theme = JSONObject(instrumentation.context.assets.open(file).bufferedReader().use { it.readText() })
                 val settings = theme.getJSONObject("settings")
                 seen.clear()
@@ -127,23 +127,7 @@ class CustomizedLayoutsDeviceTest {
                         out.outputStream().use { strip.compress(Bitmap.CompressFormat.PNG, 100, it) }
                     }
                 }
-            }
-        }
-    }
-
-    /** A theme that never stands still can keep the main thread from being idle, which tests wait for. */
-    private fun withinAMinute(name: String, work: () -> Unit) {
-        android.util.Log.w("Screenshots", "$name starts")
-        val worker = Thread {
-            runCatching(work).onFailure { android.util.Log.w("Screenshots", name, it) }
-        }
-        worker.start()
-        worker.join(60_000)
-        if (worker.isAlive) {
-            android.util.Log.w("Screenshots", "$name is stuck: " + worker.stackTrace.take(12).joinToString(" < "))
-            DeviceScreenshots.shell("input keyevent KEYCODE_HOME")
-            worker.interrupt()
-            worker.join(5_000)
+            } }.onFailure { android.util.Log.w("Screenshots", "theme $file", it) }
         }
     }
 
@@ -182,7 +166,7 @@ class CustomizedLayoutsDeviceTest {
         play(long)
         wear(face, settings)
         PreferencesBus.postValue(prefs)
-        instrumentation.waitForIdleSync()
+        Patience.idle(instrumentation)
         if (dim) {
             SystemClock.sleep(150)
             ambient(player, true)

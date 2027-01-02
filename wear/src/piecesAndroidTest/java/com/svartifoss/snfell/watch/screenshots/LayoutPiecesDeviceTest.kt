@@ -74,7 +74,7 @@ class LayoutPiecesDeviceTest {
                 .filterIndexed { index, _ -> index % PARTS == part }
                 .forEach { face ->
                     val report = StringBuilder()
-                    runCatching { survey(face, report) }.onFailure {
+                    runCatching { Patience.within(minutes = 6, face) { survey(face, report) } }.onFailure {
                         android.util.Log.w("Screenshots", "pieces of $face", it)
                         report.append("$face\t-\tfailed\t${it.javaClass.simpleName}\n")
                     }
@@ -164,7 +164,7 @@ class LayoutPiecesDeviceTest {
         play(long, paused)
         wear(face, settings)
         PreferencesBus.postValue(prefs)
-        instrumentation.waitForIdleSync()
+        Patience.idle(instrumentation)
         if (dim) {
             SystemClock.sleep(150)
             ambient(player, true)
