@@ -93,11 +93,9 @@ object HaloSkin : PanelSkin("halo") {
         val low = mix(fill(colors), colors.litSecond, .2f)
         pen.fillShader(pen.linear(r.left, r.top, r.left, r.bottom, intArrayOf(mix(fill(colors), BLACK, .25f), low)),
                 shape)
-        if (!quiet) pen.clipped(shape) {
-            // The ring comes up over the lower edge, with a sun dog at each side.
-            val reach = r.height() * 1.25f
-            pen.ring(r.centerX(), r.bottom + reach * .42f, reach, faded(onFill(colors), .2f), pen.dp(1.6f))
-        }
+        // A low sun at the far end. A ring there ran through the names.
+        if (!quiet) pen.fillShader(pen.radial(r.right - corner * 1.4f, r.bottom, r.height() * 1.5f,
+                faded(onFill(colors), .34f), faded(onFill(colors), 0f)), shape)
         pen.frame(r, faded(onFill(colors), .16f), pen.dp(.9f), corner)
     }
 
@@ -238,7 +236,11 @@ object EclipseSkin : PanelSkin("eclipse") {
         pen.strokeShader(pen.linear(r.left, r.bottom, r.right, r.top,
                 intArrayOf(faded(colors.litSecond, .12f), faded(colors.lit, .3f), onFill(colors))), pen.dp(1.2f),
                 pen.roundPath(rim, rim.height() / 2f, Path()))
-        if (!quiet) pen.disc(r.right - corner * .62f, r.top + corner * .36f, pen.dp(1.4f), WHITE)
+        if (quiet) return
+        // The bead sits on the rim, where the light is brightest.
+        val out = (corner - pen.dp(.9f)) * .707f
+        pen.disc(r.right - corner + out, r.centerY() - out, pen.dp(3f), faded(colors.lit, .35f))
+        pen.disc(r.right - corner + out, r.centerY() - out, pen.dp(1.5f), WHITE)
     }
 
     override fun button(pen: SkinPen, r: RectF, on: Boolean, colors: PanelColors) {
@@ -302,21 +304,17 @@ object AnalyzerSkin : PanelSkin("analyzer") {
             if (t < .6f) mix(colors.lit, colors.litSecond, t / .6f) else mix(colors.litSecond, colors.litThird,
                     (t - .6f) / .4f)
 
-    /** A few bars of segments standing on [floor] between [left] and [right]. */
-    private fun bars(pen: SkinPen, left: Float, right: Float, floor: Float, tall: Float, colors: PanelColors,
-            alpha: Float) {
-        val wide = pen.dp(3f)
-        val gap = pen.dp(1.2f)
-        val pitch = pen.dp(2.4f)
-        val count = max(1, ((right - left + gap) / (wide + gap)).toInt())
-        for (bar in 0 until count) {
-            val segments = (1 + pen.noise(bar * 3 + 2) * (tall / pitch - 1f)).toInt()
-            for (segment in 0 until segments) {
-                val x = left + bar * (wide + gap)
-                val y = floor - (segment + 1) * pitch
-                pen.rect(x, y, x + wide, y + pen.dp(1.6f), faded(hue(colors, segment * pitch / tall), alpha),
-                        pen.dp(.4f))
-            }
+    /** A meter that lies along the foot of [r], under the text, and goes out towards the end. */
+    private fun strip(pen: SkinPen, r: RectF, colors: PanelColors) {
+        val pitch = pen.dp(4.6f)
+        val piece = pen.dp(3.4f)
+        val count = ((r.width() - pen.dp(12f)) / pitch).toInt()
+        val left = r.centerX() - (count * pitch - (pitch - piece)) / 2f
+        for (i in 0 until count) {
+            val t = (i + .5f) / count
+            val x = left + i * pitch
+            pen.rect(x, r.bottom - pen.dp(3.4f), x + piece, r.bottom - pen.dp(2f),
+                    faded(hue(colors, t), .85f - .7f * t), pen.dp(.4f))
         }
     }
 
@@ -325,12 +323,8 @@ object AnalyzerSkin : PanelSkin("analyzer") {
         val shape = pen.roundPath(r, corner, Path())
         pen.fillPath(fill(colors), shape)
         pen.fillShader(pen.linear(r.left, r.top, r.left, r.centerY(), intArrayOf(white(.07f), white(0f))), shape)
-        if (!quiet) pen.clipped(shape) {
-            val wide = min(pen.dp(15f), r.width() * .16f)
-            bars(pen, r.right - wide - pen.dp(6f), r.right - pen.dp(5f), r.bottom - pen.dp(4f), r.height() * .55f,
-                    colors, .5f)
-        }
         pen.frame(r, white(.1f), pen.dp(.9f), corner)
+        if (!quiet) strip(pen, r, colors)
     }
 
     override fun button(pen: SkinPen, r: RectF, on: Boolean, colors: PanelColors) {
