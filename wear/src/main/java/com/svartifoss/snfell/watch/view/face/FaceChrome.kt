@@ -2095,8 +2095,14 @@ internal fun titleTextColor(state: NowPlayingFaceState, designed: Color): Color 
 internal fun NowPlayingFaceState.rowColors(face: String): TransportColors {
     val colors = transportColors(face)
     val glazed = TransportRow.sheet(face, transportStyle) ?: TransportRow.glass(face, transportStyle)
-    return if (glazed != null) colors else rowGround.row(colors)
+    // The outlines are in the colour of the progress, and a picked one stays as it is.
+    val picked = progressPicked && transportStyle == TransportColors.ACCENT_OUTLINE
+    return if (glazed != null || picked) colors else rowGround.row(colors)
 }
+
+/** The played part of the ring round the play button, as it can be seen here. */
+internal fun NowPlayingFaceState.ringColor(): Color =
+        Color(if (progressPicked) progressColor else rowGround.ring(progressColor))
 
 /**
  * Where this face's block of track text should line up, given what the face itself composed.

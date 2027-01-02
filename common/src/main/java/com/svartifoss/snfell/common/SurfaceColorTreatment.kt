@@ -84,6 +84,11 @@ enum class SurfaceColorTreatment {
      */
     HIGHLIGHT;
 
+    /** True for one colour that the user picked. What is drawn over the cover in it is never given
+     *  another one to be read: see [CoverInk.picked]. */
+    val isPicked: Boolean
+        get() = this == NORMAL
+
     /** True when this treatment builds its palette from the album art rather than a fixed color. */
     val isAlbumDerived: Boolean
         get() = this != NORMAL && this != FOLLOW

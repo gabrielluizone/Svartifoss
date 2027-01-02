@@ -95,6 +95,29 @@ class MeterInkTest {
         }
     }
 
+    /** A ring in a colour the user picked, on a cover that is pale all round. */
+    @Test
+    fun `where a picked colour is kept only the clear part turns dark`() {
+        fun drawn(color: Int): List<Double> {
+            val argb = listOf(16, 8, 0, 24).map { (color ushr it) and 0xFF }
+            return (0..2).map { row ->
+                (0..3).sumOf { MeterInk.MIRROR_REST[row * 5 + it].toDouble() * argb[it] } +
+                        MeterInk.MIRROR_REST[row * 5 + 4]
+            }.map { it.coerceIn(0.0, 255.0) }
+        }
+        (ACCENTS + Legibility.WHITE + Legibility.BLACK).forEach { color ->
+            val solid = color or 0xFF000000.toInt()
+            listOf(16, 8, 0).forEachIndexed { index, shift ->
+                assertEquals("%08x".format(solid), ((solid shr shift) and 0xFF).toDouble(), drawn(solid)[index], .01)
+            }
+        }
+        listOf(0x33FFFFFF, 0x24FFFFFF, 0x35FFFFFF).forEach { track ->
+            assertTrue("%08x".format(track), drawn(track).all { it <= 3.0 })
+        }
+        // How much of it is let through is left alone.
+        assertEquals(listOf(0f, 0f, 0f, 1f, 0f), MeterInk.MIRROR_REST.drop(15))
+    }
+
     @Test
     fun `a meter over dark and light alike gets a strip to lie on`() {
         val both = BackdropBand(.5f, .02f, .9f)
