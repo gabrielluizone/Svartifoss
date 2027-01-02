@@ -1,6 +1,7 @@
 package com.svartifoss.snfell.watch.screenshots
 
 import android.app.Instrumentation
+import android.os.Looper
 import android.util.Log
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.TimeUnit
@@ -19,6 +20,12 @@ internal object Patience {
         worker.join(minutes * 60_000L)
         if (worker.isAlive) {
             failure = IllegalStateException("stuck at " + worker.stackTrace.take(12).joinToString(" < "))
+            Log.w("Screenshots", "$name is stuck at " + worker.stackTrace.take(25).joinToString(" < "))
+            repeat(4) {
+                Log.w("Screenshots", "$name, the main thread is at " +
+                        Looper.getMainLooper().thread.stackTrace.take(40).joinToString(" < "))
+                Thread.sleep(300)
+            }
             DeviceScreenshots.shell("input keyevent KEYCODE_HOME")
             worker.interrupt()
             worker.join(5_000)

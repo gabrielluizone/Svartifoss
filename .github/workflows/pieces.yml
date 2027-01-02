@@ -92,7 +92,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        part: ${{ fromJSON(contains(github.event.head_commit.message, '[published]') && '["published"]' || contains(github.event.head_commit.message, '[custom watch]') && '["customized", "published"]' || '[0, 1, 2, 3, 4, 5, 6, 7, 8, 9]') }}
+        part: ${{ fromJSON(contains(github.event.head_commit.message, '[part 5]') && '[5]' || contains(github.event.head_commit.message, '[published]') && '["published"]' || contains(github.event.head_commit.message, '[custom watch]') && '["customized", "published"]' || '[0, 1, 2, 3, 4, 5, 6, 7, 8, 9]') }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
