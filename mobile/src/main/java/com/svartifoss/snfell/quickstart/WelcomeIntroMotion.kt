@@ -67,13 +67,24 @@ internal object WelcomeIntroMotion {
             fill = ease(part(ms, CLOSE_MS, FILL_MS - CLOSE_MS), 0.4f, 0f, 0.2f, 1f),
             // Slow to leave and slow to land, so the eye can hold on to the logo the whole way.
             rise = ease(part(ms, LEAVE_MS, 760), 0.45f, 0f, 0.12f, 1f),
-            aside = ease(part(ms, LEAVE_MS + 300, 480), 0.4f, 0f, 0.1f, 1f),
+            aside = ease(part(ms, LEAVE_MS + 270, 460), 0.4f, 0f, 0.1f, 1f),
             curtain = 1f - ease(part(ms, LEAVE_MS + 40, 500), 0.3f, 0f, 0.6f, 1f),
             settle = ease(part(ms, LEAVE_MS + 40, 1_050), 0.2f, 0.2f, 0.2f, 1f),
-            name = ease(part(ms, LEAVE_MS + 420, 360), 0.2f, 0f, 0.2f, 1f),
+            // Once the logo has left the middle, or the two would cross.
+            name = ease(part(ms, LEAVE_MS + 470, 360), 0.2f, 0f, 0.2f, 1f),
             headline = arrive(ms, LEAVE_MS + 500),
             lede = arrive(ms, LEAVE_MS + 570),
             actions = arrive(ms, LEAVE_MS + 640))
+
+    /**
+     * How white the logo is, from the accent (0) to the white it has on the photo (1), for what is
+     * left of the background. Over a dark one it turns as the photo appears. Over a [light] one it
+     * has to go from darker than what is behind it to lighter, and would be lost halfway, so it goes
+     * quickly, while the background is still light enough for the accent and already dark enough for
+     * white.
+     */
+    fun white(curtain: Float, light: Boolean): Float =
+            if (light) ((0.76f - curtain) / 0.18f).coerceIn(0f, 1f) else 1f - curtain
 
     private fun arrive(ms: Float, from: Long): Float = ease(part(ms, from, 440), 0.2f, 0.3f, 0.1f, 1f)
 

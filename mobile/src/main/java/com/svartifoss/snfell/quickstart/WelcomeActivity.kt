@@ -495,7 +495,7 @@ class WelcomeActivity : SvtfsActivity(), SystemBars.Handled {
 
         /** How far below its place each part of the screen starts, and how far the name does beside it. */
         private const val RISE_DP = 24
-        private const val NAME_SHIFT_DP = 14
+        private const val NAME_SHIFT_DP = 8
 
         /** Only a developer preview is presented over an existing screen. */
         fun preview(activity: Activity) {
