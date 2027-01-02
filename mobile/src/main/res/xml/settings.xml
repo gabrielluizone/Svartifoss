@@ -220,17 +220,15 @@
             android:layout="@layout/pref_item"
             android:widgetLayout="@layout/pref_widget_chevron" />
 
-        <!-- Replaces the wear_center_long_press_queue switch, which is still read as the fallback
-             for anyone who had turned it on - see CenterLongPressAction.resolve. -->
-        <ListPreference
-            android:defaultValue="faces"
+        <!-- Opens the same list of actions as the centre in Controls, for both playback states at
+             once. The summary names what holding it does (MiscSettingsFragment). -->
+        <Preference
             android:key="wear_center_long_press"
             android:icon="@drawable/ic_playlist_play"
+            android:persistent="false"
             android:title="@string/setting_wear_center_long_press"
-            android:summary="%s"
-            android:entries="@array/wear_center_long_press_entries"
-            android:entryValues="@array/wear_center_long_press_values"
-            android:layout="@layout/pref_item" />
+            android:layout="@layout/pref_item"
+            android:widgetLayout="@layout/pref_widget_chevron" />
 
         <Preference
             android:key="track_buttons_by_app"

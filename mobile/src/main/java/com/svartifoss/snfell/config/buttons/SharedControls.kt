@@ -3,6 +3,7 @@ package com.svartifoss.snfell.config.buttons
 import android.content.Context
 import com.svartifoss.snfell.actions.PhoneAction
 import com.svartifoss.snfell.actions.playback.PlayPauseToggleAction
+import com.svartifoss.snfell.common.CenterButton
 import com.svartifoss.snfell.common.actions.StandardActions
 import com.svartifoss.snfell.common.buttonconfig.ButtonInfo
 import com.svartifoss.snfell.config.ActionConfig
@@ -23,6 +24,10 @@ class SharedControls(private val context: Context, private val config: ActionCon
     fun share(fromPlaying: Boolean) {
         if (isOn(context)) return
         val replaced = configOf(!fromPlaying)
+        // The setting it may have left this to follows the shared controls from here on.
+        if (replaced.getScreenAction(CenterButton.hold()) == null) {
+            replaced.saveButtonAction(CenterButton.hold(), CenterHold(context, config).unassigned())
+        }
         // Nothing is replaced unless it was set aside first.
         if (!storage(!fromPlaying).saveButtons(replaced.getAllActions())) return
         val kept = configOf(fromPlaying)

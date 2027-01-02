@@ -89,7 +89,6 @@
     <string name="tutorial_taps_desc">صفحه ساعت به چهار ناحیه تقسیم می‌شود — بالا، پایین، چپ و راست. ضربه زدن روی یک ناحیه اقدامی را که به آن اختصاص داده‌اید اجرا می‌کند. به‌طور پیش‌فرض، ناحیه چپ پخش یا مکث می‌کند، ناحیه راست به آهنگ بعدی می‌پرد و بالا و پایین صدا را تغییر می‌دهند.</string>
 
     <string name="tutorial_gestures_title">فشار تک، دوتایی و طولانی</string>
-    <string name="tutorial_gestures_desc">هر یک از چهار ناحیهٔ کناری از کنش‌های جداگانه برای یک ضربه، دو ضربه و نگه‌داشتن پشتیبانی می‌کند. یک ضربه روی مرکز نیز قابل تنظیم است؛ دو ضربه همیشه «کنش‌های سریع» را باز می‌کند و نگه‌داشتن، بر اساس «تنظیمات ← رفتار»، انتخاب‌گر واچ‌فیس، صف یا هیچ‌چیز را باز می‌کند.</string>
 
     <string name="tutorial_buttons_title">دکمه‌های فیزیکی</string>
     <string name="tutorial_buttons_desc">اگر ساعت شما دکمه‌های کناری دارد، می‌توانید به آن‌ها هم اقدامات فشار تک، دوتایی و طولانی اختصاص دهید. حتی هنگام خاموش بودن صفحه هم کار می‌کنند.</string>
@@ -1611,20 +1610,6 @@
     <string name="update_install_notification_tap">برای نصب نسخهٔ جدید ضربه بزنید</string>
     <string name="update_install_notification_failed">نصب ناموفق بود. نصب از Svartifoss را در تنظیمات مجاز کنید و دوباره تلاش کنید.</string>
 
-    <string-array name="wear_center_long_press_entries">
-        <item>تغییر صفحهٔ ساعت</item>
-        <item>باز کردن صف</item>
-        <item>@string/action_restart</item>
-        <item>@string/action_like</item>
-        <item>هیچ‌کدام</item>
-    </string-array>
-    <string-array name="wear_center_long_press_values" translatable="false">
-        <item>faces</item>
-        <item>queue</item>
-        <item>restart</item>
-        <item>like</item>
-        <item>none</item>
-    </string-array>
     <string-array name="wear_color_modifier_entries">
         <item>هیچ‌کدام</item>
         <item>پررنگ</item>

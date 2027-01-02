@@ -89,7 +89,6 @@
     <string name="tutorial_taps_desc">Ecranul ceasului este împărțit în patru zone — sus, jos, stânga și dreapta. Atingerea unei zone execută acțiunea pe care i-ați asignat-o. Implicit, zona din stânga redă sau pune pauză, cea din dreapta sare la piesa următoare, iar sus și jos modifică volumul.</string>
 
     <string name="tutorial_gestures_title">Apăsare simplă, dublă și lungă</string>
-    <string name="tutorial_gestures_desc">Fiecare dintre cele patru zone de pe margini acceptă acțiuni separate pentru o atingere, o atingere dublă și o apăsare lungă. Atingerea centrului este și ea configurabilă; atingerea dublă deschide întotdeauna Acțiuni rapide, iar apăsarea lungă deschide selectorul cadranului, coada sau nimic, conform Setări → Comportament.</string>
 
     <string name="tutorial_buttons_title">Butoane fizice</string>
     <string name="tutorial_buttons_desc">Dacă ceasul dvs. are butoane laterale, le puteți asigna și acestora acțiuni de apăsare simplă, dublă și lungă. Continuă să funcționeze chiar și cu ecranul stins.</string>
@@ -1615,20 +1614,6 @@
     <string name="update_install_notification_tap">Atingeți pentru a instala noua versiune</string>
     <string name="update_install_notification_failed">Instalarea a eșuat. Permiteți instalările din Svartifoss în Setări și încercați din nou.</string>
 
-    <string-array name="wear_center_long_press_entries">
-        <item>Schimbă cadranul ceasului</item>
-        <item>Deschide coada</item>
-        <item>@string/action_restart</item>
-        <item>@string/action_like</item>
-        <item>Nimic</item>
-    </string-array>
-    <string-array name="wear_center_long_press_values" translatable="false">
-        <item>faces</item>
-        <item>queue</item>
-        <item>restart</item>
-        <item>like</item>
-        <item>none</item>
-    </string-array>
     <string-array name="wear_color_modifier_entries">
         <item>Niciuna</item>
         <item>Vie</item>

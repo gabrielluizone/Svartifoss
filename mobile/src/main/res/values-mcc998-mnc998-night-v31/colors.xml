@@ -35,4 +35,7 @@
 
     <!-- What the watch stands on, on the Watch tab. -->
     <color name="svtfs_stage">@color/m3_sys_color_dynamic_dark_primary_container</color>
+
+    <color name="controls_watch_glass">@color/m3_sys_color_dynamic_dark_primary_container</color>
+    <color name="controls_watch_ink">@color/m3_sys_color_dynamic_dark_on_primary_container</color>
 </resources>

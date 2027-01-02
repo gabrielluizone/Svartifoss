@@ -89,7 +89,6 @@
     <string name="tutorial_taps_desc">Η οθόνη του ρολογιού χωρίζεται σε τέσσερις ζώνες — πάνω, κάτω, αριστερά και δεξιά. Το πάτημα μιας ζώνης εκτελεί την ενέργεια που της αναθέσατε. Από προεπιλογή, η αριστερή ζώνη αναπαράγει ή θέτει σε παύση, η δεξιά μεταβαίνει στο επόμενο κομμάτι, και η πάνω και κάτω αλλάζουν την ένταση.</string>
 
     <string name="tutorial_gestures_title">Απλό, διπλό &amp; παρατεταμένο πάτημα</string>
-    <string name="tutorial_gestures_desc">Καθεμία από τις τέσσερις ζώνες στις άκρες υποστηρίζει ξεχωριστές ενέργειες για απλό, διπλό και παρατεταμένο πάτημα. Το απλό πάτημα στο κέντρο διαμορφώνεται επίσης· το διπλό πάτημα ανοίγει πάντα τις Γρήγορες ενέργειες, ενώ το παρατεταμένο πάτημα ανοίγει την επιλογή πρόσοψης, την ουρά ή τίποτα, σύμφωνα με τις Ρυθμίσεις → Συμπεριφορά.</string>
 
     <string name="tutorial_buttons_title">Φυσικά κουμπιά</string>
     <string name="tutorial_buttons_desc">Αν το ρολόι σας έχει πλαϊνά κουμπιά, μπορείτε να αναθέσετε ενέργειες απλού, διπλού και παρατεταμένου πατήματος και σε αυτά. Συνεχίζουν να λειτουργούν ακόμη και όταν η οθόνη είναι σβηστή.</string>
@@ -1611,20 +1610,6 @@
     <string name="update_install_notification_tap">Πατήστε για εγκατάσταση της νέας έκδοσης</string>
     <string name="update_install_notification_failed">Η εγκατάσταση απέτυχε. Επιτρέψτε εγκαταστάσεις από το Svartifoss στις Ρυθμίσεις και δοκιμάστε ξανά.</string>
 
-    <string-array name="wear_center_long_press_entries">
-        <item>Αλλαγή όψης ρολογιού</item>
-        <item>Άνοιγμα ουράς</item>
-        <item>@string/action_restart</item>
-        <item>@string/action_like</item>
-        <item>Τίποτα</item>
-    </string-array>
-    <string-array name="wear_center_long_press_values" translatable="false">
-        <item>faces</item>
-        <item>queue</item>
-        <item>restart</item>
-        <item>like</item>
-        <item>none</item>
-    </string-array>
     <string-array name="wear_color_modifier_entries">
         <item>Καμία</item>
         <item>Ζωντανό</item>

@@ -37,4 +37,8 @@
 
     <!-- What the watch stands on, on the Watch tab. -->
     <color name="svtfs_stage">@color/m3_sys_color_dynamic_light_primary_container</color>
+
+    <!-- The watch that Controls is set up on: as the ground of the watch on the Watch tab. -->
+    <color name="controls_watch_glass">@color/m3_sys_color_dynamic_light_primary_container</color>
+    <color name="controls_watch_ink">@color/m3_sys_color_dynamic_light_on_primary_container</color>
 </resources>

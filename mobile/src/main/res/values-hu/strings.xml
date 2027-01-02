@@ -101,7 +101,6 @@ mint a víz a köveken.
     <string name="tutorial_quick_panel_title">Gyorsműveletek panel</string>
     <string name="tutorial_quick_panel_desc">Koppintson duplán a Most játszott képernyő közepére egy négyelemes panel megnyitásához — három kerek gomb és alattuk egy széles sor. Ha nem módosítja őket, a helyek a lejátszó alkalmazás saját értesítésének gombjait tükrözik, így annak valódi kedvelés, véletlen sorrend és ismétlés vezérlőit kapja. Bármely műveletet hozzárendelhet egy helyhez, vagy a telefon Műveletek részében \"Nincs\" értékre állíthatja az elrejtéséhez.</string>
     <string name="tutorial_gestures_title">Egyszeres, dupla &amp; hosszú nyomás</string>
-    <string name="tutorial_gestures_desc">A négy szélső zóna külön egyszeres, dupla és hosszú nyomási műveletet támogat. A középső egyszeres koppintás is konfigurálható; a dupla koppintás mindig a Gyorsműveleteket nyitja meg, a hosszú nyomás pedig a Beállítások → Viselkedés alapján az óralapválasztót, a lejátszási sort vagy semmit.</string>
 
     <string name="tutorial_buttons_title">Fizikai gombok</string>
     <string name="tutorial_buttons_desc">Ha az órán vannak oldalsó gombok, azokhoz is hozzárendelhet egyszeres, dupla és hosszú nyomási műveleteket. Akkor is működnek, amikor a képernyő ki van kapcsolva.</string>
@@ -462,20 +461,6 @@ Ha ezt tapasztalja, bekapcsolhatja ezt az opciót, hogy ambient módban teljesen
     <string name="quick_panel_default_repeat">Ismétlés</string>
     <string name="quick_panel_default_up_next">Következik</string>
     <string name="setting_wear_center_long_press">Hosszú nyomás középen</string>
-    <string-array name="wear_center_long_press_entries">
-        <item>Óralap váltása</item>
-        <item>Lejátszási sor megnyitása</item>
-        <item>@string/action_restart</item>
-        <item>@string/action_like</item>
-        <item>Semmi</item>
-    </string-array>
-    <string-array name="wear_center_long_press_values" translatable="false">
-        <item>faces</item>
-        <item>queue</item>
-        <item>restart</item>
-        <item>like</item>
-        <item>none</item>
-    </string-array>
     <string name="setting_wear_screen_face">Alapelrendezés</string>
     <string name="setting_wear_screen_face_description">Válassza ki a téma által használt szerkezetet. A mentett témák ezt az elrendezést saját betűtípussal, színekkel, elmosással, árnyékolással, AOD-dal és panelekkel kombinálhatják.</string>
     <string name="setting_wear_show_track_title">Dalcím megjelenítése</string>

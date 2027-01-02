@@ -105,7 +105,7 @@ object HelpGuide {
                     HelpCard(R.drawable.ic_nav_actions, R.string.tutorial_taps_title,
                             R.string.tutorial_taps_desc, controlsPath),
                     HelpCard(R.drawable.ic_nav_tutorial, R.string.tutorial_gestures_title,
-                            R.string.tutorial_gestures_desc, controlsPath),
+                            R.string.tutorial_presses_desc, controlsPath),
                     HelpCard(R.drawable.ic_quick_actions, R.string.tutorial_quick_panel_title,
                             R.string.tutorial_quick_panel_desc,
                             listOf(WATCH_TAB, listOf(R.string.watch_section_panels))),

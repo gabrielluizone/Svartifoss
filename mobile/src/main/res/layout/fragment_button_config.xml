@@ -65,7 +65,7 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/on_screen_buttons_row" />
 
-        <!-- Watch face: fixed-size dark preview, centered. Margem superior aumentada para mais teto -->
+        <!-- Watch face: fixed-size preview in the colours of the theme, centered. Margem superior aumentada para mais teto -->
         <ImageView
             android:id="@+id/watch_display_background"
             android:layout_width="220dp"
@@ -109,7 +109,7 @@
             app:layout_constraintTop_toTopOf="@+id/watch_display_background"
             tools:ignore="ContentDescription"
             tools:src="@drawable/action_volume_up"
-            tools:tint="#FFFFFF" />
+            tools:tint="@color/controls_watch_ink" />
 
         <!-- Bottom zone icon -->
         <ImageView
@@ -123,7 +123,7 @@
             app:layout_constraintStart_toStartOf="@+id/watch_display_background"
             tools:ignore="ContentDescription"
             tools:src="@drawable/action_volume_down"
-            tools:tint="#FFFFFF" />
+            tools:tint="@color/controls_watch_ink" />
 
         <!-- Left zone icon -->
         <ImageView
@@ -137,7 +137,7 @@
             app:layout_constraintTop_toTopOf="@+id/watch_display_background"
             tools:ignore="ContentDescription"
             tools:src="@drawable/action_skip_prev"
-            tools:tint="#FFFFFF" />
+            tools:tint="@color/controls_watch_ink" />
 
         <!-- Right zone icon -->
         <ImageView
@@ -151,7 +151,7 @@
             app:layout_constraintTop_toTopOf="@+id/watch_display_background"
             tools:ignore="ContentDescription"
             tools:src="@drawable/action_skip_next"
-            tools:tint="#FFFFFF" />
+            tools:tint="@color/controls_watch_ink" />
 
         <!-- Center tap, double tap and long press. -->
         <ImageView
@@ -166,7 +166,7 @@
             app:layout_constraintTop_toTopOf="@+id/watch_display_background"
             tools:ignore="ContentDescription"
             tools:src="@drawable/action_play_pause"
-            tools:tint="#FFFFFF" />
+            tools:tint="@color/controls_watch_ink" />
 
         <include
             android:id="@+id/playback_icons"

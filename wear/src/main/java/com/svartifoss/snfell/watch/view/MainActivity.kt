@@ -699,8 +699,8 @@ class MainActivity : WearCompanionWatchActivity(),
 
     private var centerLongPressQueueEnabled = false
 
-    /** Resolved from the three-way preference, falling back to the legacy boolean above - see
-     *  [CenterLongPressAction]. Re-read alongside it in the preference pass. */
+    /** What the centre does when held while it has no action of its own - see
+     *  [CenterLongPressAction]. Re-read in the preference pass. */
     private var centerLongPressAction = CenterLongPressAction.FACES
 
     /**
@@ -710,6 +710,7 @@ class MainActivity : WearCompanionWatchActivity(),
      * behind when the behaviour grows a third case.
      */
     private fun performCenterLongPress() {
+        if (runControl(CenterButton.hold())) return
         val target = when (centerLongPressAction) {
             CenterLongPressAction.NONE -> return
             CenterLongPressAction.RESTART -> return restartTrack(viewModel::restartTrack)

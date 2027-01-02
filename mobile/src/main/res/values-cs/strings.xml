@@ -101,7 +101,6 @@ jako voda skrz kámen.
     <string name="tutorial_quick_panel_title">Panel rychlých akcí</string>
     <string name="tutorial_quick_panel_desc">Dvojitým klepnutím doprostřed obrazovky přehrávání otevřete panel se čtyřmi pozicemi — třemi kulatými tlačítky a jedním širokým řádkem pod nimi. Pokud je neupravíte, pozice zrcadlí tlačítka, která přehrávající aplikace přidává do svého oznámení, takže získáte její skutečné ovládání To se mi líbí, náhodného přehrávání a opakování. Přiřaďte pozici libovolnou akci nebo ji v části Akce na telefonu nastavte na „Žádná“, chcete-li ji skrýt.</string>
     <string name="tutorial_gestures_title">Jedno, dvojité a dlouhé stisknutí</string>
-    <string name="tutorial_gestures_desc">Každá ze čtyř okrajových zón podporuje samostatné akce pro jedno, dvojité a dlouhé stisknutí. Jedno klepnutí uprostřed lze také nastavit; dvojité vždy otevře Rychlé akce a dlouhé otevře výběr ciferníku, frontu nebo nic podle Nastavení → Chování.</string>
 
     <string name="tutorial_buttons_title">Fyzická tlačítka</string>
     <string name="tutorial_buttons_desc">Pokud mají hodinky boční tlačítka, můžete jim také přiřadit akce pro jedno, dvojité a dlouhé stisknutí. Fungují i při vypnuté obrazovce.</string>
@@ -464,20 +463,6 @@ Pokud se s tím setkáváte, můžete touto možností dvojité stisknutí v amb
     <string name="quick_panel_default_repeat">Opakovat</string>
     <string name="quick_panel_default_up_next">Další na řadě</string>
     <string name="setting_wear_center_long_press">Dlouhé stisknutí středu</string>
-    <string-array name="wear_center_long_press_entries">
-        <item>Změnit ciferník</item>
-        <item>Otevřít frontu</item>
-        <item>@string/action_restart</item>
-        <item>@string/action_like</item>
-        <item>Nic</item>
-    </string-array>
-    <string-array name="wear_center_long_press_values" translatable="false">
-        <item>faces</item>
-        <item>queue</item>
-        <item>restart</item>
-        <item>like</item>
-        <item>none</item>
-    </string-array>
     <string name="setting_wear_screen_face">Základní rozložení</string>
     <string name="setting_wear_screen_face_description">Zvolte strukturu používanou tímto motivem. Uložené motivy mohou toto rozložení kombinovat s vlastním písmem, barvami, rozostřením, stínováním, AOD a panely.</string>
     <string name="setting_wear_show_track_title">Zobrazit název skladby</string>

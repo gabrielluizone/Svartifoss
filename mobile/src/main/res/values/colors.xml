@@ -81,4 +81,9 @@
     <color name="svtfs_group">@color/svtfs_divider</color>
     <color name="svtfs_group_rule">@color/svtfs_outline</color>
     <color name="svtfs_stage">@color/svtfs_surface</color>
+
+    <!-- The watch that Controls is set up on, and what is drawn on it: the icons, and at a part of
+         their strength the lines between the zones and the edge (color/controls_watch_rim). -->
+    <color name="controls_watch_glass">@color/svtfs_surface</color>
+    <color name="controls_watch_ink">@color/svtfs_on_surface</color>
 </resources>

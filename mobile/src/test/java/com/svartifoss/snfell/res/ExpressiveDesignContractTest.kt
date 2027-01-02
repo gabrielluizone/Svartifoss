@@ -65,11 +65,11 @@ class ExpressiveDesignContractTest {
 
     /** How light each role of Material's colours is, whatever the wallpaper (0 is black, 100 white). */
     private val tones = mapOf(
-            "light" to mapOf("primary" to 40, "on_primary" to 100, "primary_container" to 90,
+            "light" to mapOf("primary" to 40, "on_primary" to 100, "primary_container" to 90, "on_primary_container" to 30,
                     "secondary_container" to 90, "on_secondary_container" to 30, "surface_container_lowest" to 100,
                     "surface_bright" to 98, "surface_container" to 94, "surface_container_high" to 92,
                     "surface_container_highest" to 90, "on_surface" to 10, "on_surface_variant" to 30),
-            "dark" to mapOf("primary" to 80, "on_primary" to 20, "primary_container" to 30,
+            "dark" to mapOf("primary" to 80, "on_primary" to 20, "primary_container" to 30, "on_primary_container" to 90,
                     "secondary_container" to 30, "on_secondary_container" to 90, "surface" to 6,
                     "surface_container" to 12, "surface_container_high" to 17, "surface_container_highest" to 22,
                     "on_surface" to 90, "on_surface_variant" to 80))
@@ -80,7 +80,8 @@ class ExpressiveDesignContractTest {
         val grounds = listOf("svtfs_background", "svtfs_surface", "svtfs_row_block", "svtfs_window",
                 "svtfs_window_row_block", "svtfs_bar", "svtfs_tonal", "svtfs_tab_rest")
         val pairs = inks.flatMap { ink -> grounds.map { ink to it } } + listOf(
-                "svtfs_on_tonal" to "svtfs_tonal", "svtfs_on_strong" to "svtfs_strong", "svtfs_on_fab" to "svtfs_fab")
+                "svtfs_on_tonal" to "svtfs_tonal", "svtfs_on_strong" to "svtfs_strong", "svtfs_on_fab" to "svtfs_fab",
+                "controls_watch_ink" to "controls_watch_glass", "controls_watch_ink" to "svtfs_background")
         for ((mode, folder) in listOf("light" to "values-mcc998-mnc998-v31", "dark" to "values-mcc998-mnc998-night-v31")) {
             val roles = Regex("<color name=\"(\\w+)\">@color/m3_sys_color_dynamic_${mode}_(\\w+)</color>")
                     .findAll(File(res, "$folder/colors.xml").readText())
