@@ -14,7 +14,6 @@ Nada aqui começa sem a resposta dele.
 - **Deslocar a imagem do always-on contra marcas na tela.** O sistema já faz isso nos relógios que precisam, e o Google pede que os apps não façam. O app ainda desloca a sua. Recomendação: deixar para o sistema.
 - **Seis melhorias do always-on**, com imagens já mostradas a ele: botões de tocar em todos os estilos; título mais claro nos layouts desenhados (50% para 65%); trilho na barra de progresso dos que mostram só o trecho ouvido; Verse com título e artista no lugar do verso, que lá muda uma vez por minuto; sinal de música pausada; data e bateria junto da hora.
 - **Material dos blocos do Bento** (cinza liso, translúcido, vidro ou fundo desfocado), etapa 3 de [shared-pieces-handoff.md](shared-pieces-handoff.md). Primeiro uma imagem com as opções numeradas.
-- **Quatro propostas do guia do Google** para Expressive, Material e a tela de volume, em [guia-google-wear.md](guia-google-wear.md). As imagens foram para a conversa.
 - **Opções que a prévia não consegue mostrar**, em [preview-honesty](preview-honesty/README.md): esconder, explicar ou deixar como estão. A principal: Show Up Next pill não faz nada enquanto os mini botões aparecem.
 
 ## 2. Conferir nos aparelhos
@@ -26,7 +25,8 @@ Passou nos testes e, quando dava, foi olhado em imagem, mas ninguém viu em um a
 - [ ] no Pixel 3 (Android 10): Audio output abre a lista no relógio, com a saída em uso marcada, e escolher outra abre o seletor do celular;
 - [ ] com um fone Bluetooth conectado: o nome e o ícone certos;
 - [ ] Pair new device abre o Bluetooth no celular;
-- [ ] num Android 15 com o acesso ligado: escolher já muda o som, sem tocar no celular.
+- [ ] num Android 15 com o acesso ligado: escolher já muda o som, sem tocar no celular;
+- [ ] painel rápido com o bloco Audio output: o nome do fone em uso aparece em um segundo, muda ao trocar de fone e reabrir o painel, e o toque abre a lista.
 
 **Celular bloqueado** (Android 12 ou mais novo)
 
@@ -52,6 +52,7 @@ Passou nos testes e, quando dava, foi olhado em imagem, mas ninguém viu em um a
 - [ ] tela de progresso: tocar perto da velocidade troca a velocidade, e não pausa; os saltos de 5 e 30 segundos pegam o toque na primeira;
 - [ ] tela de volume com a barra em pé: aumentar e diminuir com o dedo, sem arrastar a barra;
 - [ ] Expressive e Material sobre uma capa quase branca sem escurecimento: título e tempo em preto;
+- [ ] Classic e Matejdro sobre uma capa clara: título, artista e ícones das bordas legíveis, e de volta ao branco na música seguinte;
 - [ ] transição das cores ao trocar de música;
 - [ ] tela de um atalho (playlist): pílulas, botões e profundidade;
 - [ ] imagens do painel rápido com capa quadrada, redonda e outras formas;
