@@ -105,7 +105,7 @@
 
 - **Every layout can be changed down to its last piece.** Each of the 75 layouts was asked for every setting, one by one, and in 313 places a setting did nothing: a background that stayed, a font that was ignored, a progress line that could not be hidden. They work now, on the watch and in the preview, and no layout looks different until you change something. What a layout truly cannot do is no longer offered there.
 - **Any font, color and effect on the drawn layouts.** Weight, width, slant, size, spacing, letter case, opacity, shadow, outline, box and color reach every title, artist, clock and time, also where the letters are the picture, as in Cutout, Encore, Countdown, 8-bit and Side A.
-- **Your background shows on every layout.** Picking a cover style or a background layer on a layout with a ground of its own now takes that ground out of the way, and a color picked for a shading is drawn as you picked it, so a background can be white, cream or any plain color. Themes saved with such a color keep the dark tone they had.
+- **Your background shows on every layout.** Picking a cover style or a background layer on a layout with a ground of its own now takes that ground out of the way, and a color picked for a shading is drawn as you picked it, so a background can be white, cream or any plain color. The words, the time and the icons turn dark on it by themselves. Themes saved with such a color keep the dark tone they had.
 - **The song's progress can go, or take your color, on every layout.** That includes the drawn ones and the button of Expressive, the play button of Material and the voice message of Chat.
 - **Hourglass and Lava lamp can name the song on the always-on screen**, off by default, and the position line of Metadata takes the size, spacing and opacity of the track time.
 - **The photos of Instant change hands with the song.** The photo on top slides away with the name on it, and the next one, which was lying under it, is now on top. Going back brings the photo back, already developed. No two songs in a row lie at the same angle, on the watch and in the phone's preview. With the cover animation off, one photo simply takes the place of the other.
@@ -186,7 +186,7 @@
 
 ### Fixed
 
-- **Large and wide letters stay in their room.** With a large size or a wide font, titles ran into the buttons or past the glass on Classic, Matejdro, Verse, Note and Immersive, the time left its plate on some drawn layouts, and a long word could be broken in two. The text now gets smaller first.
+- **Large and wide letters stay in their room.** With a large size or a wide font, titles ran into the buttons or past the glass on Classic, Matejdro, Verse, Note and Immersive, the time left its plate on some drawn layouts, and a long word could be broken in two. The text now gets smaller first. On the watch, the last line of a long name in spaced letters lost its beginning, and only the first line of an outlined title had its outline.
 - **The weight of a font is the same on the watch as in the preview.** A heavy or a light title was drawn in the font's usual weight on most layouts of the watch.
 - **A text color is the one you picked.** A dark title or artist was always made lighter, and on a theme with a tone, such as Note's Pastel, black came out light grey. Turn off the contrast switch below the color to have it drawn exactly as it is over any cover.
 - **Frame keeps the track time at every size.** Beside a long artist name a larger time disappeared. It now takes the largest size that fits.
