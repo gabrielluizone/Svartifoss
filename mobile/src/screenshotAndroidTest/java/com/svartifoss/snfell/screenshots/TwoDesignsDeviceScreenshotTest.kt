@@ -53,8 +53,12 @@ class TwoDesignsDeviceScreenshotTest {
             } else palettes.forEachIndexed { at, color ->
                 paint(color)
                 shoot("${design}_${at + 1}", all = at == 0)
-                if (at == 0) shootTight("${design}_${at + 1}")
             }
+        }
+        // Last, because it turns the phone and changes its density.
+        if (palettes.isNotEmpty()) {
+            paint(palettes.first())
+            shootTight("expressive_1")
         }
         shell("cmd uimode night no")
         DeviceScreenshots.failures.forEach { android.util.Log.w("Screenshots", it) }
@@ -156,6 +160,9 @@ class TwoDesignsDeviceScreenshotTest {
             listOf(this) + (if (isAdded) childFragmentManager.fragments.flatMap { it.withChildren() } else emptyList())
 
     private fun inMain(name: String, use: (ActivityScenario<MainActivity>) -> Unit) {
+        // The workflow sets the clock back when it sees this, for the time on the watch.
+        shell("touch /data/local/tmp/svtfs-clock")
+        SystemClock.sleep(700)
         try {
             ActivityScenario.launch<MainActivity>(intentFor(MainActivity::class.java)).use { scenario ->
                 SystemClock.sleep(2_500)

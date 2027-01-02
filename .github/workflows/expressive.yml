@@ -100,7 +100,7 @@ jobs:
           disable-animations: false
           script: .github/expressive/shoot.sh build/pictures ${{ matrix.version == 'base' && 'material' || matrix.version == 'all' && 'all' || 'material,expressive' }} ${{ matrix.version == 'new' && '2E6B4F,3A6EA5,B3541E' || '' }}
 
-      - name: Publish to the screenshots branch
+      - name: Publish the pictures
         if: always()
         shell: bash
         env:
@@ -116,8 +116,9 @@ jobs:
           url="https://x-access-token:$TOKEN@github.com/$GITHUB_REPOSITORY.git"
           for attempt in 1 2 3 4 5; do
             rm -rf branch
-            git clone -q --depth 1 -b screenshots "$url" branch
-            old=$(git -C branch rev-parse HEAD)
+            # A branch of its own: `screenshots` changes too often while other branches are at work.
+            if git clone -q --depth 1 -b expressive-shots "$url" branch; then old=$(git -C branch rev-parse HEAD); else
+              mkdir branch; git -C branch init -q; old=""; fi
             rm -rf "branch/$FOLDER"; mkdir -p "branch/$FOLDER"
             cp -r "$SOURCE"/. "branch/$FOLDER/"
             printf '%s\n' "Taken from $GITHUB_SHA by $RUN_URL" > "branch/$FOLDER/SOURCE.txt"
@@ -125,7 +126,7 @@ jobs:
             git checkout -q --orphan fresh
             git add -A
             git commit -q -m "Screenshots ($FOLDER) of $GITHUB_SHA"
-            if git push -q --force-with-lease=screenshots:$old "$url" fresh:screenshots; then exit 0; fi
+            if git push -q "--force-with-lease=expressive-shots:$old" "$url" fresh:expressive-shots; then exit 0; fi
             cd ..
             sleep $((attempt * 5))
           done
@@ -167,7 +168,7 @@ jobs:
             sleep 30
           done
           exit 1
-      - name: Publish to the screenshots branch
+      - name: Publish the pictures
         if: always()
         shell: bash
         env:
@@ -213,7 +214,7 @@ jobs:
             stat -c '%s %n' "$apk"
             unzip -lv "$apk" | awk '/\.dex$/ {d+=$3} /resources.arsc$/ {a+=$3} / res\// {r+=$3} END {print "dex", d, "arsc", a, "res", r}'
           done | tee build/size/size.txt
-      - name: Publish to the screenshots branch
+      - name: Publish the pictures
         if: always()
         shell: bash
         env:
