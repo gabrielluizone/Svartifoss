@@ -705,7 +705,6 @@
     <string name="setting_wear_aod_intensity">Яркость всегда-включён</string>
     <string name="setting_wear_aod_intensity_description">Насколько ярко отображается экран всегда-включён (20–100%%). Ниже — тусклее и меньше расход батареи. Сейчас <![CDATA[<b>%1$s%%</b>]]>.</string>
     <string name="setting_wear_aod_show_transport">Кнопки управления на экране всегда-включён</string>
-    <string name="setting_wear_aod_show_transport_description">Показывать контурные кнопки предыдущий/воспроизведение/следующий в поддерживаемых визуальных стилях всегда-включён. Их нельзя нажать, пока экран приглушён, но касание разбудит часы с кнопкой уже под вашим пальцем.</string>
     <string name="setting_wear_aod_show_progress">Кольцо прогресса на экране всегда-включён</string>
     <string name="setting_wear_aod_show_progress_description">Показывать кольцо прогресса вокруг кнопки воспроизведения в спящем режиме — там позиция обновляется примерно раз в минуту</string>
     <string name="setting_wear_aod_show_pills">«Далее» на экране всегда-включён</string>

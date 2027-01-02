@@ -136,16 +136,14 @@ internal object DatamoshScene : Scene() {
     }
 
     override fun drawAlwaysOn(pen: ScenePen, now: SceneMoment) {
-        val canvas = pen.canvas
         now.clock?.let {
-            pen.text(it, CENTER, 100f, Lettering(SceneFont(now.clockFamily), 28f), now.ink(.85f))
+            pen.clock(it, CENTER, 100f, Lettering(SceneFont(now.clockFamily), 28f), now.ink(.85f))
         }
         if (now.showTitle) {
             pen.line(now.title, CENTER, 150f, Lettering(SceneFont(now.titleFamily), 12f), now.ink(.5f), 150f, min = 12f)
         }
         if (now.showProgress && !now.isMessage) {
-            canvas.drawLine(CENTER - 60f, 170f, CENTER - 60f + 120f * now.heard.coerceIn(0f, 1f), 170f,
-                    pen.stroke(now.ink(.6f), 1.6f, round = true))
+            pen.heardLine(CENTER - 60f, CENTER + 60f, 170f, now.heard, now.ink(.6f), 1.6f)
         }
     }
 }

@@ -5,8 +5,12 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.graphics.TransformOrigin
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.boundsInRoot
 import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.unit.Dp
+import com.svartifoss.snfell.common.AmbientRoom
 import com.svartifoss.snfell.watch.view.TouchTargets
 
 /** A button that the always-on screen draws. */
@@ -68,4 +72,19 @@ internal fun Modifier.ambientControl(control: AmbientControl): Modifier {
     }
     return if (controls == null) this
     else onGloballyPositioned { controls.put(control, it.boundsInRoot()) }
+}
+
+/**
+ * Keeps an always-on screen clear of the mini buttons below it, see [AmbientRoom]. For the whole of
+ * the screen after its own black, or for a part of it, and then [screen] says how large that is.
+ */
+internal fun Modifier.ambientRoom(state: NowPlayingFaceState, style: String, screen: Dp? = null): Modifier {
+    val place = AmbientRoom.of(style, state.ambientRowTop, state.textBlockPosition)
+    if (place == AmbientRoom.WHOLE) return this
+    return graphicsLayer {
+        transformOrigin = TransformOrigin(.5f, 0f)
+        scaleX = place.scale
+        scaleY = place.scale
+        translationY = place.shift * (screen?.toPx() ?: size.height)
+    }
 }

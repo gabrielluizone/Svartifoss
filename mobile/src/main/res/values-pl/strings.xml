@@ -783,7 +783,6 @@
     <string name="setting_wear_aod_intensity">Jasność zawsze włączonego ekranu</string>
     <string name="setting_wear_aod_intensity_description">Określa jasność zawsze włączonego ekranu (20–100%%). Niższa wartość oznacza ciemniejszy ekran i mniejsze zużycie baterii. Obecnie <![CDATA[<b>%1$s%%</b>]]>.</string>
     <string name="setting_wear_aod_show_transport">Przyciski sterowania na ekranie zawsze włączonym</string>
-    <string name="setting_wear_aod_show_transport_description">Pokaż obrysowane przyciski poprzedni/odtwarzaj/następny w obsługiwanych wizualnych stylach zawsze włączonego ekranu. Nie można ich nacisnąć przy przyciemnionym ekranie, ale dotknięcie budzi zegarek z przyciskiem już pod palcem.</string>
     <string name="setting_wear_aod_show_progress">Pierścień postępu na ekranie zawsze włączonym</string>
     <string name="setting_wear_aod_show_progress_description">Pokaż pierścień postępu wokół przycisku odtwarzania w trybie otoczenia — pozycja odświeża się tam tylko mniej więcej raz na minutę</string>
     <string name="setting_wear_aod_show_pills">Następny na ekranie zawsze włączonym</string>

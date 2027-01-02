@@ -49,6 +49,45 @@ object AmbientGeometry {
     /** Clear space on each side between a line of text and the ring around it. */
     private const val RING_TO_TEXT_GAP_FRACTION = .03f
 
+    /** Where the two lines of the layouts that have them above the middle begin. */
+    private const val TOP_TEXT_FRACTION = .20f
+
+    /** Material's ring around play. */
+    const val MATERIAL_RING_FRACTION = .30f
+
+    /** The height of those two lines, and of the small clock above them. */
+    private const val TOP_TEXT_DP = 37f
+    private const val CLOCK_END_DP = 23f
+    private const val TEXT_TO_RING_GAP_DP = 3f
+
+    /**
+     * Where the title begins, in dp from the top. Material's lines end above its ring: placed by a
+     * part of the screen alone, the artist ran through the ring on a small watch.
+     *
+     * @param aboveRing whether that ring is there.
+     */
+    fun topTextDp(screenDp: Float, aboveRing: Boolean): Float {
+        val designed = screenDp * TOP_TEXT_FRACTION
+        if (!aboveRing) return designed
+        val ring = screenDp * (1f - MATERIAL_RING_FRACTION) / 2f
+        return min(designed, ring - TEXT_TO_RING_GAP_DP - TOP_TEXT_DP).coerceAtLeast(CLOCK_END_DP)
+    }
+
+    /**
+     * How far a block [heightDp] tall goes up from the middle of the screen to end above the pill or
+     * the mini buttons, in dp. Two lines of title are enough to reach them on a small watch.
+     */
+    fun centredLiftDp(screenDp: Float, heightDp: Float, pillShown: Boolean, rowTop: Float = 1f): Float {
+        val limit = screenDp * lowerChromeTop(screenDp, pillShown, rowTop) - RING_TO_PILL_GAP_DP
+        return max(0f, (screenDp + heightDp) / 2f - limit)
+    }
+
+    /** Where the pill or the mini buttons begin, as a part of the height, or 1 without any. */
+    private fun lowerChromeTop(screenDp: Float, pillShown: Boolean, rowTop: Float): Float {
+        val pillTop = if (pillShown) 1f - PILL_BOTTOM_FRACTION - pillHeightDp(screenDp) / screenDp else 1f
+        return min(pillTop, rowTop)
+    }
+
     fun pillHeightDp(screenDp: Float): Float =
             (screenDp * PILL_HEIGHT_FRACTION).coerceIn(PILL_MIN_HEIGHT_DP, PILL_MAX_HEIGHT_DP)
 
@@ -79,8 +118,7 @@ object AmbientGeometry {
     private fun ringOpening(screenDp: Float, pillShown: Boolean, rowTop: Float): Float {
         if (!pillShown && rowTop >= 1f) return RING_OPENING_DEGREES
         val radius = screenDp * (.5f - RING_INSET_FRACTION)
-        val pillTop = if (pillShown) 1f - PILL_BOTTOM_FRACTION - pillHeightDp(screenDp) / screenDp else 1f
-        val lowest = screenDp * (min(pillTop, rowTop) - .5f) - RING_TO_PILL_GAP_DP
+        val lowest = screenDp * (lowerChromeTop(screenDp, pillShown, rowTop) - .5f) - RING_TO_PILL_GAP_DP
         val below = Math.toDegrees(asin((lowest / radius).coerceIn(0f, 1f)).toDouble()).toFloat()
         return max(RING_OPENING_DEGREES, 90f - below)
     }

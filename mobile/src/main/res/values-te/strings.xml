@@ -1130,7 +1130,6 @@
     <string name="setting_wear_aod_intensity">ఎల్లప్పుడూ-ఆన్ ప్రకాశం</string>
     <string name="setting_wear_aod_intensity_description">ఎల్లప్పుడూ-ఆన్ డిస్ప్లే ఎంత ప్రకాశంగా render అవుతుంది (20–100%%). తక్కువ అంటే మరింత మసకగా, తక్కువ బ్యాటరీ వినియోగం. ప్రస్తుతం &lt;b>%1$s%%&lt;/b>.</string>
     <string name="setting_wear_aod_show_transport">ఎల్లప్పుడూ-ఆన్ డిస్ప్లేపై transport బటన్‌లు</string>
-    <string name="setting_wear_aod_show_transport_description">మద్దతు ఉన్న visual always-on శైలుల్లో outline చేసిన previous/play/next బటన్‌లను చూపండి. స్క్రీన్ మసకగా ఉన్నప్పుడు వాటిని ట్యాప్ చేయలేరు, కానీ ట్యాప్ గడియారాన్ని మేల్కొలిపి బటన్‌ను ఇప్పటికే మీ వేలి కింద ఉంచుతుంది.</string>
     <string name="setting_wear_aod_show_progress">ఎల్లప్పుడూ-ఆన్ డిస్ప్లేపై ప్రగతి రింగ్</string>
     <string name="setting_wear_aod_show_progress_description">ambient mode లో play button చుట్టూ ప్రగతి రింగ్‌ను చూపండి — అక్కడ స్థానం సుమారు నిమిషానికి ఒకసారి మాత్రమే నవీకరించబడుతుంది</string>
     <string name="setting_wear_aod_show_pills">ఎల్లప్పుడూ-ఆన్ డిస్ప్లేపై తదుపరి ట్రాక్</string>

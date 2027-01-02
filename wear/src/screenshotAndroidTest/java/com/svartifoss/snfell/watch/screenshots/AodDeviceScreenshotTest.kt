@@ -1,5 +1,7 @@
 package com.svartifoss.snfell.watch.screenshots
 
+import android.app.Activity
+import android.app.Instrumentation
 import android.content.Context
 import android.content.Intent
 import android.graphics.Bitmap
@@ -14,9 +16,12 @@ import androidx.test.core.app.ActivityScenario
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import androidx.wear.ambient.AmbientLifecycleObserver
+import com.matejdro.wearutils.companionnotice.PhoneAppNoticeActivity
 import com.svartifoss.snfell.watch.debug.SimulatedSongReceiver
 import com.svartifoss.snfell.watch.view.MainActivity
+import com.svartifoss.snfell.watch.view.face.NowPlayingFaceListener
 import java.io.File
+import java.lang.reflect.Proxy
 import org.junit.Test
 import org.junit.runner.RunWith
 
@@ -25,8 +30,9 @@ import org.junit.runner.RunWith
  * the row of mini buttons are Views of the activity around the face.
  *
  * The first test tells the player that the watch has dimmed, as the system would. The second one has
- * the system dim the watch, and then taps the buttons. What a watch does with a finger there differs
- * with its version, so that one writes down what came of it (`aod_touch.txt`).
+ * the system dim the watch, taps play and writes down what came of it (`aod_touch.txt`). An emulator
+ * turns its touch panel off while it is dimmed, whatever its version, so the finger goes to the
+ * player itself there. That a watch hands it over from Wear OS 5 on can only be seen on a watch.
  */
 @RunWith(AndroidJUnit4::class)
 class AodDeviceScreenshotTest {
@@ -50,8 +56,12 @@ class AodDeviceScreenshotTest {
                 "material" to look("material"),
                 "chat" to look("chat"),
                 "basalt" to look("basalt"),
-                "other_layout" to look("expressive", "wear_aod_style" to "cassette"),
-                "other_chat" to look("expressive", "wear_aod_style" to "chat"))
+                "other_chat" to look("expressive", "wear_aod_style" to "chat")) +
+                // Always-on screens that were drawn with nothing below them.
+                listOf("cassette", "lunar", "side_a", "carousel", "split", "artist", "ribbon", "frame",
+                        "chrono", "minute_ring").associate {
+                    "other_$it" to look("expressive", "wear_aod_style" to it)
+                }
         looks.forEach { (name, settings) ->
             settings.write()
             player { activity ->
@@ -59,6 +69,7 @@ class AodDeviceScreenshotTest {
                 dim(activity)
                 SystemClock.sleep(900)
                 DeviceScreenshots.capture("aod_buttons_$name")
+                !activity.isFinishing
             }
         }
     }
@@ -69,29 +80,28 @@ class AodDeviceScreenshotTest {
         DeviceScreenshots.shell("settings put secure doze_always_on 1")
         DeviceScreenshots.shell("settings put global ambient_enabled 1")
         DeviceScreenshots.shell("settings put global ambient_tilt_to_wake 0")
-        val report = StringBuilder("Android ${android.os.Build.VERSION.SDK_INT}\n")
+        val report = linkedMapOf("" to "Android ${android.os.Build.VERSION.SDK_INT}")
         for (does in listOf("auto", "wake", "buttons")) {
             look("expressive", "wear_aod_tap" to does).write()
             player { activity ->
-                val was = activity.read("isMusicPlaying")
+                val done = activity.recordControls()
                 DeviceScreenshots.shell("input keyevent KEYCODE_SLEEP")
                 SystemClock.sleep(1_200)
-                report.append("$does: dimmed ${activity.read("inAmbient")}, ${wakefulness()}\n")
-                DeviceScreenshots.capture("aod_touch_${does}_before")
-                val middle = context.resources.displayMetrics.widthPixels / 2f
-                tap(middle, middle)
-                SystemClock.sleep(500)
-                report.append("$does: playing $was, after the tap ${activity.read("isMusicPlaying")}, " +
-                        "dimmed ${activity.read("inAmbient")}, ${wakefulness()}\n")
-                DeviceScreenshots.capture("aod_touch_${does}_after")
+                tapPlay(activity)
+                SystemClock.sleep(300)
+                val button = activity.read("ambientTarget")
+                report[does] = "$does: a tap on $button did $done, " +
+                        "dimmed ${activity.read("inAmbient")}, ${wakefulness()}"
+                DeviceScreenshots.capture("aod_touch_$does")
                 DeviceScreenshots.shell("input keyevent KEYCODE_WAKEUP")
                 SystemClock.sleep(400)
+                button != null
             }
         }
         val file = File(context.getExternalFilesDir(null), "aod_touch.txt")
-        file.writeText(report.toString())
+        file.writeText(report.values.joinToString("\n", postfix = "\n"))
         DeviceScreenshots.shell("cp ${file.path} ${DeviceScreenshots.DIR}/aod_touch.txt")
-        report.lines().forEach { android.util.Log.w("Screenshots", it) }
+        report.values.forEach { android.util.Log.w("Screenshots", it) }
     }
 
     private class Look(val face: String, val settings: Map<String, Any>)
@@ -125,15 +135,24 @@ class AodDeviceScreenshotTest {
         }
     }
 
-    /** The player with a song and three mini buttons. The notice about the missing phone closes it
-     *  after some five seconds, so each picture has a player of its own. */
-    private fun player(shoot: (MainActivity) -> Unit) {
+    /** The player with a song and three mini buttons. Without a phone it closes after some five
+     *  seconds to show a notice, which is kept from opening. So each picture has a player of its own,
+     *  and when [shoot] answers that it came too late, as on a slow emulator, it is taken again. */
+    private fun player(shoot: (MainActivity) -> Boolean) {
+        repeat(TRIES) { if (shot(shoot)) return }
+    }
+
+    private fun shot(shoot: (MainActivity) -> Boolean): Boolean {
+        var inTime = false
         context.getSharedPreferences("local_ui_state", Context.MODE_PRIVATE).edit()
                 .putInt("gesture_guide_version", 99).commit()
         runCatching {
             automation.grantRuntimePermission(
                     context.packageName, "android.permission.POST_NOTIFICATIONS")
         }
+        val instrumentation = InstrumentationRegistry.getInstrumentation()
+        val notice = instrumentation.addMonitor(PhoneAppNoticeActivity::class.java.name,
+                Instrumentation.ActivityResult(Activity.RESULT_CANCELED, null), true)
         try {
             ActivityScenario.launch<MainActivity>(
                     DeviceScreenshots.intentFor(MainActivity::class.java)).use { scenario ->
@@ -148,11 +167,14 @@ class AodDeviceScreenshotTest {
                             .putExtra("buttons", true))
                 }
                 SystemClock.sleep(1_800)
-                shoot(activity!!)
+                inTime = shoot(activity!!)
             }
         } catch (e: Throwable) {
             android.util.Log.w("Screenshots", "The always-on screen", e)
+        } finally {
+            instrumentation.removeMonitor(notice)
         }
+        return inTime
     }
 
     /** What the system tells the player when the watch dims. */
@@ -166,19 +188,42 @@ class AodDeviceScreenshotTest {
     private fun MainActivity.read(field: String): Any? =
             MainActivity::class.java.getDeclaredField(field).apply { isAccessible = true }.get(this)
 
+    /** What the player is asked to do from here on. A command without a phone changes nothing that
+     *  could be read off the screen in time. */
+    private fun MainActivity.recordControls(): List<String> {
+        val done = mutableListOf<String>()
+        val listener = MainActivity::class.java.getDeclaredField("expressiveFaceListener")
+                .apply { isAccessible = true }
+        val real = listener.get(this)
+        listener.set(this, Proxy.newProxyInstance(MainActivity::class.java.classLoader,
+                arrayOf(NowPlayingFaceListener::class.java)) { _, method, arguments ->
+            done += method.name
+            method.invoke(real, *(arguments ?: emptyArray()))
+        })
+        return done
+    }
+
     private fun onMain(block: () -> Unit) =
             InstrumentationRegistry.getInstrumentation().runOnMainSync(block)
 
     private fun wakefulness(): String = DeviceScreenshots.shell("dumpsys power").lineSequence()
             .firstOrNull { it.contains("mWakefulness=") }?.trim().orEmpty()
 
-    private fun tap(x: Float, y: Float) {
+    private fun tapPlay(activity: MainActivity) {
+        val middle = context.resources.displayMetrics.widthPixels / 2f
         val down = SystemClock.uptimeMillis()
         for (action in listOf(MotionEvent.ACTION_DOWN, MotionEvent.ACTION_UP)) {
-            val event = MotionEvent.obtain(down, SystemClock.uptimeMillis(), action, x, y, 0)
-            event.source = android.view.InputDevice.SOURCE_TOUCHSCREEN
-            automation.injectInputEvent(event, true)
+            onMain {
+                val event = MotionEvent.obtain(
+                        down, SystemClock.uptimeMillis(), action, middle, middle, 0)
+                activity.dispatchTouchEvent(event)
+                event.recycle()
+            }
             SystemClock.sleep(40)
         }
+    }
+
+    private companion object {
+        const val TRIES = 3
     }
 }

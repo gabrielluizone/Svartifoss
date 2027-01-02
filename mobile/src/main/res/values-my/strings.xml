@@ -1130,7 +1130,6 @@
     <string name="setting_wear_aod_intensity">Always-on အလင်း</string>
     <string name="setting_wear_aod_intensity_description">Always-on display မည်မျှတောက်ပစွာ render မည် (20–100%%)။ နည်းလေ ပိုမှိန်ပြီး battery ပိုသက်သာလေဖြစ်သည်။ လက်ရှိ &lt;b>%1$s%%&lt;/b>။</string>
     <string name="setting_wear_aod_show_transport">Always-on display ပေါ် transport ခလုတ်များ</string>
-    <string name="setting_wear_aod_show_transport_description">ပံ့ပိုးထားသော visual always-on ပုံစံများတွင် outline previous/play/next ခလုတ်များကို ပြပါ။ မျက်နှာပြင်မှိန်နေချိန် နှိပ်၍မရသော်လည်း နှိပ်လိုက်ခြင်းက နာရီကို နိုးစေပြီး ခလုတ်က လက်ချောင်းအောက်တွင် ရှိနေပြီးသားဖြစ်သည်။</string>
     <string name="setting_wear_aod_show_progress">Always-on display ပေါ် progress ring</string>
     <string name="setting_wear_aod_show_progress_description">ambient mode တွင် play button ပတ်လည် progress ring ကို ပြပါ — ထိုနေရာတွင် position သည် တစ်မိနစ်ခန့်တစ်ကြိမ်သာ update ဖြစ်သည်</string>
     <string name="setting_wear_aod_show_pills">Always-on display ပေါ် နောက်တစ်ပုဒ်</string>

@@ -106,7 +106,7 @@ internal object BentoScene : Scene() {
                     pen.stroke(now.ink(.9f), 1.6f))
         }
         now.clock?.let {
-            pen.text(it, CENTER, CENTER + 8f, Lettering(SceneFont(now.clockFamily), 54f), now.ink(.9f))
+            pen.clock(it, CENTER, CENTER + 8f, Lettering(SceneFont(now.clockFamily), 54f), now.ink(.9f))
         }
         if (now.showTitle) {
             pen.line(now.title, CENTER, 176f, Lettering(SceneFont(now.titleFamily), 16f), now.ink(.66f), 160f,

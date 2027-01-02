@@ -704,7 +704,6 @@
     <string name="setting_wear_aod_intensity">Luminozitate mereu activ</string>
     <string name="setting_wear_aod_intensity_description">Cât de luminos redă ecranul mereu activ (20–100%%). Mai jos este mai estompat și folosește mai puțină baterie. Setat momentan la <![CDATA[<b>%1$s%%</b>]]>.</string>
     <string name="setting_wear_aod_show_transport">Butoane de transport pe ecranul mereu activ</string>
-    <string name="setting_wear_aod_show_transport_description">Afișează butoanele conturate anterior/redare/următor în stilurile vizuale mereu active acceptate. Nu pot fi atinse cât timp ecranul este estompat, dar o atingere trezește ceasul cu butonul deja sub deget.</string>
     <string name="setting_wear_aod_show_progress">Inel de progres pe ecranul mereu activ</string>
     <string name="setting_wear_aod_show_progress_description">Afișează inelul de progres din jurul butonului de redare în modul ambiental — poziția se actualizează acolo doar cam o dată pe minut</string>
     <string name="setting_wear_aod_show_pills">Urmează pe ecranul mereu activ</string>

@@ -1171,7 +1171,7 @@
     <string name="setting_wear_aod_intensity">Always-on brightness</string>
     <string name="setting_wear_aod_intensity_description">How bright the always-on display renders (20–100%%). Lower is dimmer and uses less battery. Currently <![CDATA[<b>%1$s%%</b>]]>.</string>
     <string name="setting_wear_aod_show_transport">Transport buttons on always-on display</string>
-    <string name="setting_wear_aod_show_transport_description">Show the outlined previous, play and next buttons in the always-on styles that have them. \"Tap on the dimmed screen\" says whether they work before the watch lights up.</string>
+    <string name="setting_wear_aod_show_transport_about">Show the outlined previous, play and next buttons in the always-on styles that have them. \"Tap on the dimmed screen\" says whether they work before the watch lights up.</string>
     <string name="setting_wear_aod_show_progress">Progress ring on always-on display</string>
     <string name="setting_wear_aod_show_progress_description">Show the progress ring around the play button in ambient mode — the position only refreshes about once a minute there</string>
     <string name="setting_wear_aod_show_pills">Up Next on always-on display</string>

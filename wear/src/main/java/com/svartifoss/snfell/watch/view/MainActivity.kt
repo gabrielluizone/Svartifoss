@@ -7842,7 +7842,11 @@ class MainActivity : WearCompanionWatchActivity(),
                     // The system only calls onUpdateAmbient roughly once a minute, so a
                     // playback position display would just look frozen/stale here. The
                     // always-visible ambientClock above already covers "what time is it".
-                    binding.textPlaybackTime.visibility = View.GONE
+                    // Over the mini buttons the line keeps its room, or the title would sink onto them.
+                    binding.textPlaybackTime.visibility =
+                            if (ambientBottomRow() &&
+                                    binding.textPlaybackTime.visibility == View.VISIBLE) View.INVISIBLE
+                            else View.GONE
 
                     // AVDs don't animate in ambient; also a live equalizer would defeat the
                     // low-power mode. setIdleStateVisible restarts it on ambient exit.

@@ -782,7 +782,6 @@
     <string name="setting_wear_aod_intensity">בהירות תצוגה פעילה תמיד</string>
     <string name="setting_wear_aod_intensity_description">קובע את בהירות התצוגה הפעילה תמיד (20–100%%). ערך נמוך יותר כהה יותר וצורך פחות סוללה. כרגע <![CDATA[<b>%1$s%%</b>]]>.</string>
     <string name="setting_wear_aod_show_transport">כפתורי תחבורה בתצוגה פעילה תמיד</string>
-    <string name="setting_wear_aod_show_transport_description">הצג את כפתורי הקודם/הפעלה/הבא עם קווי מתאר בסגנונות חזותיים נתמכים של תצוגה פעילה תמיד. אי אפשר להקיש עליהם כשהמסך מעומעם, אך הקשה מעירה את השעון כשהכפתור כבר נמצא מתחת לאצבע.</string>
     <string name="setting_wear_aod_show_progress">טבעת התקדמות בתצוגה פעילה תמיד</string>
     <string name="setting_wear_aod_show_progress_description">הצג את טבעת ההתקדמות סביב כפתור ההפעלה במצב סביבה — המיקום מתרענן שם רק בערך פעם בדקה</string>
     <string name="setting_wear_aod_show_pills">הבא בתור בתצוגה פעילה תמיד</string>

@@ -132,7 +132,7 @@ internal object LaserScene : Scene() {
             for (light in 0 until lit) canvas.drawCircle(rowLeft + light * step, ROW_Y, 1.4f, pen.fill(now.ink(.5f)))
         }
         now.clock?.let {
-            pen.text(it, CENTER, COVER_Y + 11f, Lettering(SceneFont(now.clockFamily), 30f), now.ink(.85f))
+            pen.clock(it, CENTER, COVER_Y + 11f, Lettering(SceneFont(now.clockFamily), 30f), now.ink(.85f))
         }
         if (now.showTitle) {
             pen.line(now.title, CENTER, 162f, Lettering(SceneFont(now.titleFamily), 12f, tracking = 1.5f), now.ink(.5f), 150f, min = 12f)

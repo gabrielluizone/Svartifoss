@@ -782,7 +782,6 @@
     <string name="setting_wear_aod_intensity">Осветљеност увек укљученог екрана</string>
     <string name="setting_wear_aod_intensity_description">Одређује осветљеност увек укљученог екрана (20–100%%). Нижа вредност је тамнија и троши мање батерије. Тренутно <![CDATA[<b>%1$s%%</b>]]>.</string>
     <string name="setting_wear_aod_show_transport">Дугмад за репродукцију на увек укљученом екрану</string>
-    <string name="setting_wear_aod_show_transport_description">Прикажи контурна дугмад претходно/репродукција/следеће у подржаним визуелним стиловима увек укљученог екрана. Не могу се додирнути док је екран затамњен, али додир буди сат са дугметом већ испод прста.</string>
     <string name="setting_wear_aod_show_progress">Прстен напретка на увек укљученом екрану</string>
     <string name="setting_wear_aod_show_progress_description">Прикажи прстен напретка око дугмета за репродукцију у амбијенталном режиму — положај се тамо освежава само отприлике једном у минуту</string>
     <string name="setting_wear_aod_show_pills">Следеће на увек укљученом екрану</string>

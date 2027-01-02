@@ -783,7 +783,6 @@
     <string name="setting_wear_aod_intensity">Яскравість постійно ввімкненого екрана</string>
     <string name="setting_wear_aod_intensity_description">Визначає яскравість постійно ввімкненого екрана (20–100%%). Менше значення означає темніший екран і менше споживання батареї. Зараз <![CDATA[<b>%1$s%%</b>]]>.</string>
     <string name="setting_wear_aod_show_transport">Кнопки керування на постійно ввімкненому екрані</string>
-    <string name="setting_wear_aod_show_transport_description">Показувати контурні кнопки попередній/відтворення/наступний у підтримуваних візуальних стилях постійно ввімкненого екрана. Поки екран приглушений, їх не можна натиснути, але дотик будить годинник, і кнопка вже залишається під пальцем.</string>
     <string name="setting_wear_aod_show_progress">Кільце прогресу на постійно ввімкненому екрані</string>
     <string name="setting_wear_aod_show_progress_description">Показувати кільце прогресу навколо кнопки відтворення в режимі очікування — позиція там оновлюється лише приблизно раз на хвилину</string>
     <string name="setting_wear_aod_show_pills">«Далі» на постійно ввімкненому екрані</string>

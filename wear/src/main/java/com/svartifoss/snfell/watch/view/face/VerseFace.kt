@@ -510,7 +510,7 @@ private fun VerseAmbient(state: NowPlayingFaceState) {
                 modifier = Modifier.padding(horizontal = screen * inset),
                 horizontalAlignment = state.blockAlignment(Alignment.CenterHorizontally)
         ) {
-            if (state.ambientShowTrackInfo && state.title.isNotEmpty()) {
+            if (state.ambientShowTrackInfo && state.showTitle && state.title.isNotEmpty()) {
                 Text(
                         text = state.title.uppercase(),
                         color = tint.copy(alpha = geo.TITLE_ALPHA * state.ambientIntensity),
@@ -524,9 +524,11 @@ private fun VerseAmbient(state: NowPlayingFaceState) {
             }
 
             val ambientColor = tint.copy(alpha = geo.LINE_ALPHA * state.ambientIntensity)
+            // What a song without words has in their place.
+            val artist = state.artist.takeIf { state.ambientShowTrackInfo && state.showArtist }.orEmpty()
             Text(
                     text = rememberLyricText(
-                            line?.text?.ifBlank { INSTRUMENTAL_MARKER } ?: state.artist),
+                            line?.text?.ifBlank { INSTRUMENTAL_MARKER } ?: artist),
                     color = ambientColor,
                     fontFamily = state.lyricFont,
                     inlineContent = svartifossNoteContent(ambientColor),

@@ -802,7 +802,6 @@ Svartifoss कभी भी आपके नोटिफ़िकेशन क�
     <string name="setting_wear_aod_intensity">ऑलवेज़-ऑन चमक</string>
     <string name="setting_wear_aod_intensity_description">ऑलवेज़-ऑन डिस्प्ले कितनी चमक से रेंडर हो (20–100%%)। कम मान अधिक मंद और कम बैटरी खर्च करते हैं। अभी <![CDATA[<b>%1$s%%</b>]]>।</string>
     <string name="setting_wear_aod_show_transport">ऑलवेज़-ऑन डिस्प्ले पर ट्रांसपोर्ट बटन</string>
-    <string name="setting_wear_aod_show_transport_description">समर्थित दृश्य ऑलवेज़-ऑन शैलियों में आउटलाइन वाले पिछला/प्ले/अगला बटन दिखाएँ। स्क्रीन मंद होने पर इन्हें टैप नहीं किया जा सकता, लेकिन एक टैप घड़ी को जगा देता है और बटन पहले से आपकी उँगली के नीचे रहता है।</string>
     <string name="setting_wear_aod_show_progress">ऑलवेज़-ऑन डिस्प्ले पर प्रगति रिंग</string>
     <string name="setting_wear_aod_show_progress_description">एम्बिएंट मोड में प्ले बटन के चारों ओर प्रगति रिंग दिखाएँ — वहाँ स्थिति लगभग हर मिनट ही अपडेट होती है</string>
     <string name="setting_wear_aod_show_pills">ऑलवेज़-ऑन डिस्प्ले पर अगला ट्रैक</string>

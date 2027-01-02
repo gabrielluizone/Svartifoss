@@ -802,7 +802,6 @@ Om du upplever detta kan du aktivera alternativet för att helt inaktivera dubbe
     <string name="setting_wear_aod_intensity">Ljusstyrka för alltid på-skärm</string>
     <string name="setting_wear_aod_intensity_description">Hur ljust alltid på-skärmen renderas (20–100%%). Lägre är mörkare och använder mindre batteri. Aktuellt <![CDATA[<b>%1$s%%</b>]]>.</string>
     <string name="setting_wear_aod_show_transport">Transportknappar på alltid på-skärmen</string>
-    <string name="setting_wear_aod_show_transport_description">Visa konturerade föregående-/spela-/nästa-knappar i visuella alltid på-stilar som stöds. De går inte att trycka på medan skärmen är nedtonad, men ett tryck väcker klockan med knappen redan under fingret.</string>
     <string name="setting_wear_aod_show_progress">Förloppsring på alltid på-skärmen</string>
     <string name="setting_wear_aod_show_progress_description">Visa förloppsringen runt uppspelningsknappen i ambientläge — positionen uppdateras där bara ungefär en gång per minut</string>
     <string name="setting_wear_aod_show_pills">Härnäst på alltid på-skärmen</string>
