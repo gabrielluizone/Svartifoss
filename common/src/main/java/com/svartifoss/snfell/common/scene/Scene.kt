@@ -325,6 +325,12 @@ data class SceneLine(
     }
 
     /**
+     * What is left of its size for a clock or a time that is [written] dp wide on the screen, which
+     * has no other way to stay in the [width] of this line. The title and the artist have theirs.
+     */
+    fun fit(written: Float, scale: Float): Float = if (written <= width * scale) 1f else width * scale / written
+
+    /**
      * This line with its time as [family], a key of the font picker, can write it. A line with a
      * letter its font lacks is drawn whole in Google Sans, so a family without a minus sign gets a
      * hyphen.

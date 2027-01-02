@@ -77,15 +77,12 @@ internal object SatelliteScene : Scene() {
             val length = min(angle, LONGEST)
             if (length <= 0f) return
             val canvas = pen.canvas
-            if (ink != null) {
-                canvas.drawArc(CENTER - ORBIT, CENTER - ORBIT, CENTER + ORBIT, CENTER + ORBIT,
-                        (angle - length) * DEGREES - 90f, length * DEGREES, false, pen.stroke(ink, 2f * HALF))
-                return
-            }
             if (length != bentTo) bend(length)
             canvas.save()
             canvas.rotate(angle * DEGREES, CENTER, CENTER)
+            pen.through(ink)
             canvas.drawBitmapMesh(ribbon, BENDS, 1, bent, 0, null, 0, pen.fill(BLACK))
+            pen.through(null)
             canvas.restore()
         }
 
