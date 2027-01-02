@@ -135,7 +135,7 @@ internal object LumenScene : Scene() {
             canvas.drawLine(CENTER - reach, LINE_Y, CENTER + reach, LINE_Y, pen.stroke(now.ink(.6f), 1.2f, round = true))
         }
         now.clock?.let {
-            pen.text(it, CENTER, 104f, Lettering(SceneFont(now.clockFamily, weight = 300), 34f), now.ink(.85f))
+            pen.clock(it, CENTER, 104f, Lettering(SceneFont(now.clockFamily, weight = 300), 34f), now.ink(.85f))
         }
         if (now.showTitle) {
             pen.line(now.title, CENTER, 172f, Lettering(SceneFont(now.titleFamily), 13f), now.ink(.55f), 150f, min = 12f)

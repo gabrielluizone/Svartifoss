@@ -156,11 +156,10 @@ internal object PhotocardScene : Scene() {
         canvas.drawRoundRect(CENTER - CARD_WIDE / 2f, CARD_Y - CARD_TALL / 2f, CENTER + CARD_WIDE / 2f, CARD_Y + CARD_TALL / 2f,
                 6f, 6f, pen.stroke(now.ink(.16f), 1f))
         if (now.showProgress && !now.isMessage) {
-            canvas.drawLine(barLeft, BAR_Y, lerp(barLeft, barRight, now.heard.coerceIn(0f, 1f)), BAR_Y,
-                    pen.stroke(now.ink(.5f), 2f, round = true))
+            pen.heardLine(barLeft, barRight, BAR_Y, now.heard, now.ink(.5f), 2f)
         }
         now.clock?.let {
-            pen.text(it, CENTER, CARD_Y + 11f, Lettering(SceneFont(now.clockFamily), 30f), now.ink(.85f))
+            pen.clock(it, CENTER, CARD_Y + 11f, Lettering(SceneFont(now.clockFamily), 30f), now.ink(.85f))
         }
         if (now.showTitle) {
             pen.line(now.title, CENTER, 172f, Lettering(SceneFont(now.titleFamily), 12f), now.ink(.5f), 150f, min = 12f)

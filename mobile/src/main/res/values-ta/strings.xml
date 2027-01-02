@@ -1130,7 +1130,6 @@
     <string name="setting_wear_aod_intensity">எப்போதும் இயக்க பிரகாசம்</string>
     <string name="setting_wear_aod_intensity_description">எப்போதும் இயக்க திரை எவ்வளவு பிரகாசமாக render ஆகும் (20–100%%). குறைவானது மங்கியதாகவும் குறைந்த battery பயன்படுத்துவதாகவும் இருக்கும். தற்போது &lt;b>%1$s%%&lt;/b>.</string>
     <string name="setting_wear_aod_show_transport">எப்போதும் இயக்க திரையில் transport பொத்தான்கள்</string>
-    <string name="setting_wear_aod_show_transport_description">ஆதரிக்கப்படும் visual always-on பாணிகளில் outline செய்யப்பட்ட previous/play/next பொத்தான்களை காட்டு. திரை மங்கியிருக்கும்போது அவற்றைத் தட்ட முடியாது; ஆனால் ஒரு தட்டு, பொத்தான் ஏற்கனவே விரலுக்குக் கீழே இருக்கும் நிலையில் கடிகாரத்தை எழுப்பும்.</string>
     <string name="setting_wear_aod_show_progress">எப்போதும் இயக்க திரையில் முன்னேற்ற வளையம்</string>
     <string name="setting_wear_aod_show_progress_description">ambient mode-இல் play button சுற்றிய முன்னேற்ற வளையத்தை காட்டு — அதன் நிலை சுமார் ஒரு நிமிடத்திற்கு ஒருமுறை மட்டுமே புதுப்பிக்கும்</string>
     <string name="setting_wear_aod_show_pills">எப்போதும் இயக்க திரையில் அடுத்த பாடல்</string>

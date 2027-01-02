@@ -3,9 +3,13 @@ package com.svartifoss.snfell.screenshots
 import android.app.Activity
 import android.app.Application
 import android.content.Context
+import android.graphics.Bitmap
 import android.os.Bundle
 import android.view.View
 import android.widget.FrameLayout
+import androidx.appcompat.content.res.AppCompatResources
+import androidx.core.graphics.drawable.toBitmap
+import androidx.core.view.drawToBitmap
 import androidx.preference.PreferenceManager
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -13,6 +17,8 @@ import com.github.takahirom.roborazzi.captureRoboImage
 import com.svartifoss.snfell.R
 import com.svartifoss.snfell.common.AodLayouts
 import com.svartifoss.snfell.view.SvtfsActivity
+import com.svartifoss.snfell.view.watchface.PreviewActionIcon
+import com.svartifoss.snfell.view.watchface.PreviewButtonIcons
 import com.svartifoss.snfell.view.watchface.WatchFacePrefsFragment
 import com.svartifoss.snfell.view.watchface.WatchPreviewView
 import org.junit.Before
@@ -24,6 +30,7 @@ import org.robolectric.annotation.GraphicsMode
 import org.robolectric.shadows.ShadowDialog
 import org.robolectric.shadows.ShadowLooper
 import java.io.File
+import com.svartifoss.snfell.common.R as commonR
 
 /** The always-on screen as the phone's preview draws it, and the page with its settings. */
 @RunWith(AndroidJUnit4::class)
@@ -60,6 +67,12 @@ class AodPreviewScreenshotTest {
     fun miniButtons() {
         val shown = "wear_aod_show_mini_buttons" to true
         val always = "wear_mini_buttons_mode" to "always"
+        // The always-on screens of other layouts, which were drawn with nothing below them.
+        for (style in listOf("split", "artist", "ribbon", "frame", "carousel", "chrono", "minute_ring",
+                "cassette", "lunar", "side_a", "zine", "cypher", "calcadao", "lamplight")) {
+            set("expressive", always, shown, "wear_aod_style" to style)
+            shootPreview("aod_preview_buttons_other_$style")
+        }
         for (face in listOf("expressive", "material", "classic", "chat", "basalt")) {
             set(face, always)
             shootPreview("aod_preview_buttons_${face}_without")
@@ -86,7 +99,12 @@ class AodPreviewScreenshotTest {
             capture(activity.window.decorView, "aod_settings")
             activity.findViewById<View>(R.id.aod_editor_style_button)?.performClick()
             settle()
-            ShadowDialog.getLatestDialog()?.window?.decorView?.let { capture(it, "aod_settings_styles") }
+            // Drawn by hand, since the window of a dialog is not one Roborazzi looks in.
+            ShadowDialog.getLatestDialog()?.window?.decorView?.takeIf { it.width > 0 }?.let { window ->
+                File(OUTPUT, "aod_settings_styles.png").outputStream().use {
+                    window.drawToBitmap().compress(Bitmap.CompressFormat.PNG, 100, it)
+                }
+            }
         }
     }
 
@@ -123,6 +141,10 @@ class AodPreviewScreenshotTest {
             setContentView(FrameLayout(this).apply {
                 addView(WatchPreviewView(context).apply {
                     id = PREVIEW
+                    setButtonIcons(PreviewButtonIcons(MINI_BUTTONS.map { icon ->
+                        PreviewActionIcon(AppCompatResources.getDrawable(context, icon)!!.toBitmap(96, 96),
+                                tintable = true)
+                    }, emptyMap(), emptyMap()))
                     showPreviewSurface(WatchPreviewView.PreviewSurface.AOD)
                 }, side, side)
             })
@@ -130,6 +152,8 @@ class AodPreviewScreenshotTest {
 
         companion object {
             const val PREVIEW = 0x5c2f1
+            private val MINI_BUTTONS = listOf(commonR.drawable.action_shuffle,
+                    commonR.drawable.action_open_playlist, commonR.drawable.action_open_menu)
         }
     }
 

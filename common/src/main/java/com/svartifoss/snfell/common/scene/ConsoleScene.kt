@@ -121,7 +121,7 @@ internal object ConsoleScene : Scene() {
 
     override fun drawAlwaysOn(pen: ScenePen, now: SceneMoment) {
         now.clock?.let {
-            pen.text(it, CENTER, 118f, Lettering(SceneFont(now.clockFamily), 52f), now.ink(.85f))
+            pen.clock(it, CENTER, 118f, Lettering(SceneFont(now.clockFamily), 52f), now.ink(.85f))
         }
         if (now.showTitle) {
             pen.line("> " + now.title, CENTER, 146f, Lettering(SceneFont(now.titleFamily), 16f), now.ink(.5f), 160f, min = 12f)

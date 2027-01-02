@@ -159,7 +159,7 @@ internal object WheelScene : Scene() {
                     pen.stroke(now.ink(.9f), 1.6f, round = true))
         }
         now.clock?.let {
-            pen.text(it, CENTER, CENTER + 6f, Lettering(SceneFont(now.clockFamily), 42f), now.ink(.9f))
+            pen.clock(it, CENTER, CENTER + 6f, Lettering(SceneFont(now.clockFamily), 42f), now.ink(.9f))
         }
         if (now.showTitle) {
             pen.line(now.title, CENTER, CENTER + 30f, Lettering(SceneFont(now.titleFamily), 14.1f), now.ink(.65f),

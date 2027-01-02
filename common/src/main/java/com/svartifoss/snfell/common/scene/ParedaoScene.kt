@@ -175,7 +175,7 @@ internal object ParedaoScene : Scene() {
                     pen.stroke(now.ink(.5f), 3f))
         }
         now.clock?.let {
-            pen.text(it, CENTER, LOW_ROW - 14f, Lettering(SceneFont(now.clockFamily), 30f), now.ink(.85f))
+            pen.clock(it, CENTER, LOW_ROW - 14f, Lettering(SceneFont(now.clockFamily), 30f), now.ink(.85f))
         }
         if (now.showTitle) {
             pen.line(now.title, CENTER, 178f, Lettering(SceneFont(now.titleFamily), 12f), now.ink(.5f), 150f, min = 12f)

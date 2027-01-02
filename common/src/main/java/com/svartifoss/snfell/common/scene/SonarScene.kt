@@ -149,7 +149,7 @@ internal object SonarScene : Scene() {
                     360f * now.heard.coerceIn(.01f, 1f), false, pen.stroke(now.ink(.6f), 1.4f))
         }
         now.clock?.let {
-            pen.text(it, CENTER, CENTER + 12f, Lettering(SceneFont(now.clockFamily), 36f), now.ink(.88f))
+            pen.clock(it, CENTER, CENTER + 12f, Lettering(SceneFont(now.clockFamily), 36f), now.ink(.88f))
         }
         if (now.showTitle) {
             pen.line(now.title, CENTER, CENTER + 34f, Lettering(SceneFont(now.titleFamily), 12f), now.ink(.5f), 130f, min = 12f)

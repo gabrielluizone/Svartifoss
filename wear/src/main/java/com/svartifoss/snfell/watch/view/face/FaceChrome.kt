@@ -2,6 +2,8 @@ package com.svartifoss.snfell.watch.view.face
 
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.foundation.shape.GenericShape
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.rememberTextMeasurer
 import com.svartifoss.snfell.common.CoverFrame
 import com.svartifoss.snfell.common.panel.SkinPen
 import androidx.compose.ui.draw.drawBehind
@@ -1503,6 +1505,23 @@ internal fun AwakeUpNextPill(
     }
 }
 
+/** The size at which one line of [text] has [room], from [designed] down to [least], in sp. */
+@Composable
+internal fun fittingSp(
+        text: String, family: FontFamily, weight: FontWeight, designed: Float, least: Float, room: Dp
+): Float {
+    val measurer = rememberTextMeasurer()
+    val density = LocalDensity.current
+    return remember(text, family, weight, designed, least, room, density) {
+        val width = measurer.measure(text,
+                TextStyle(fontFamily = family, fontWeight = weight, fontSize = designed.sp),
+                maxLines = 1, softWrap = false).size.width
+        // A rounded pixel less, or the text would be cut at the size that was found for it.
+        val share = with(density) { room.toPx() - 1f } / width.coerceAtLeast(1)
+        (designed * share.coerceAtMost(1f)).coerceAtLeast(least)
+    }
+}
+
 /**
  * The "Chrono" always-on face: a large clock as the hero, with a small track title, the artist
  * (prefixed by the app glyph) beneath it, on pure black. Outline-/dim-only and animation-free like
@@ -1513,7 +1532,7 @@ internal fun AwakeUpNextPill(
 internal fun ChronoAmbientFace(state: NowPlayingFaceState) {
     val intensity = state.ambientIntensity.coerceIn(.2f, 1f)
     val tint = Color(state.ambientTint)
-    BoxWithConstraints(Modifier.fillMaxSize()) {
+    BoxWithConstraints(Modifier.fillMaxSize().ambientRoom(state, "chrono")) {
         val screen = maxWidth
         Column(
                 modifier = Modifier
