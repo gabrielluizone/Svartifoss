@@ -13,53 +13,62 @@ concurrency:
 
 jobs:
   pictures:
+    strategy:
+      fail-fast: false
+      matrix:
+        kind: [look, before, film]
+    name: ${{ matrix.kind }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    env:
+      WANTED: ${{ matrix.kind == 'look' || contains(github.event.head_commit.message, format('[{0}]', matrix.kind)) }}
     steps:
       - uses: actions/checkout@v4
+        if: env.WANTED == 'true'
         with:
           submodules: recursive
           fetch-depth: 0
       - name: The layouts as they were
-        if: contains(github.event.head_commit.message, '[before]')
+        if: env.WANTED == 'true' && matrix.kind == 'before'
         run: |
           T=mobile/src/screenshotTest/java/com/svartifoss/snfell/screenshots/RemadeThemesScreenshotTest.kt
           cp "$T" /tmp/t.kt
           git checkout -q --recurse-submodules origin/master
           sed '/check(face in SceneFaces.KEYS)/d; /import .*SceneFaces$/d' /tmp/t.kt > "$T"
       - uses: actions/setup-java@v4
+        if: env.WANTED == 'true'
         with:
           distribution: temurin
           java-version: 21
       - uses: gradle/actions/setup-gradle@v4
+        if: env.WANTED == 'true'
         with:
           cache-read-only: true
-      - run: |
+      - name: Draw
+        if: env.WANTED == 'true'
+        shell: bash
+        run: |
+          set -o pipefail
           sdkmanager="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
           yes | "$sdkmanager" --licenses > /dev/null || true
           "$sdkmanager" "platforms;android-36" "platforms;android-36.1" "build-tools;35.0.0"
-      - run: cp .github/ci/google-services.placeholder.json mobile/google-services.json
-      - name: Draw
-        shell: bash
-        env:
-          MESSAGE: ${{ github.event.head_commit.message }}
-        run: |
-          set -o pipefail
+          cp .github/ci/google-services.placeholder.json mobile/google-services.json
           mkdir -p build/screenshots
           tests='*RemadeThemesScreenshot*'
-          if grep -qF '[film]' <<< "$MESSAGE"; then tests='*RemadeThemesFilm*'; fi
+          if [ "${{ matrix.kind }}" = film ]; then tests='*RemadeThemesFilm*'; fi
           for attempt in 1 2 3; do
             if ./gradlew :mobile:testGithubDebugUnitTest -Pscreenshots --tests "$tests" --stacktrace 2>&1 | tee build/screenshots/gradle.log; then exit 0; fi
-            grep -q "^e: \|FAILED" build/screenshots/gradle.log && exit 1
+            grep -q "^e: \|FAILED$" build/screenshots/gradle.log && exit 1
             sleep 20
           done
           exit 1
       - name: Publish
-        if: always()
+        if: always() && env.WANTED == 'true'
         shell: bash
         run: |
           set -eu
           git config --global user.name "github-actions[bot]"
           git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
           url="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
-          cd build/screenshots && git init -q -b shots && git add -A && git commit -q -m "${{ github.sha }}" && git push -q --force "$url" shots:claude/archived-themes-shots
+          cd build/screenshots && git init -q -b shots && git add -A && git commit -q -m "${{ github.sha }}"
+          git push -q --force "$url" shots:refs/archived-themes/${{ matrix.kind }}
