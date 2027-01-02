@@ -6,6 +6,10 @@
     <dimen name="actions_list_end_inset">0dp</dimen>
     <dimen name="actions_list_bottom_inset">88dp</dimen>
     <dimen name="action_icon_size">24dp</dimen>
+    <!-- The disc that leads a list row, as tall as a title with one line under it, so it starts and
+         ends with the text like the portraits of the Credits. The inset leaves its glyph 18dp. -->
+    <dimen name="list_disc_size">32dp</dimen>
+    <dimen name="list_disc_inset">7dp</dimen>
     <dimen name="mini_player_height">80dp</dimen>
     <dimen name="bottom_nav_height">56dp</dimen>
 </resources>

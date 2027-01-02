@@ -1,11 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Keep photos untinted, starting at the top of the title's letters. -->
+<!-- pref_item for a photo: bigger, round and untinted. -->
 <com.svartifoss.snfell.view.IconRowLayout xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    app:alignIconToTitleTop="true"
     android:minHeight="64dp"
     android:background="?selectableItemBackground"
     android:paddingStart="16dp"
