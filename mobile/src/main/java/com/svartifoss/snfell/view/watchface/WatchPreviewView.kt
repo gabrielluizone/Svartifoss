@@ -14797,7 +14797,8 @@ class WatchPreviewView @JvmOverloads constructor(
                 titleInk = resolvedTitleColor(), artistInk = if (artistColorChosen()) artistTextColor() else null,
                 showTitle = now.showTitle, showArtist = now.showArtist, type = sceneTypes(),
                 fontRevision = UserFontStore.revision, coverShape = windowShape(key),
-                titleHeld = titleHeld, artistHeld = artistHeld, page = now.page)
+                titleHeld = titleHeld, artistHeld = artistHeld, page = now.page,
+                heardInk = now.heardInk)
         val left = geometry.cx - geometry.radius
         val top = geometry.cy - geometry.radius
         now.deal = scenes.deal

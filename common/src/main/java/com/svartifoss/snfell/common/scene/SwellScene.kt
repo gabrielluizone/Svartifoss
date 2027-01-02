@@ -8,6 +8,7 @@ import android.graphics.Path
 import android.graphics.Shader
 import com.svartifoss.snfell.common.WavyProgress
 import com.svartifoss.snfell.common.TrackTimeFormat
+import com.svartifoss.snfell.common.color.Legibility
 import com.svartifoss.snfell.common.scene.SceneColors.Companion.faded
 import com.svartifoss.snfell.common.scene.SceneColors.Companion.mix
 import com.svartifoss.snfell.common.scene.SceneMath.CENTER
@@ -38,8 +39,13 @@ internal object SwellScene : Scene() {
     /** The room the shadow of the words needs around them. */
     private const val SHADOW = 8f
 
+    /** How much is left of a colour chosen for the water, seen through the cover and its depth. */
+    private const val WATER = .65f
+
     private val TITLE = Lettering(SceneFont("urbanist", 800), 35f)
     private val ARTIST = Lettering(SceneFont("urbanist", 600), 15f)
+
+    override val writesOnHeard: Boolean get() = true
 
     override fun prepare(song: SceneSong, pen: ScenePen): Prepared = Sea(song, pen)
 
@@ -60,8 +66,13 @@ internal object SwellScene : Scene() {
                 song.type.title.ink(song.titleInk ?: song.open(song.colors.m[80])),
                 song.type.artist.ink(song.artistInk ?: faded(song.open(song.colors.m[80]), .72f)), wet = false)
         private val wet = words?.let {
-            val picture = it.picture(song, pen, song.type.title.ink(song.titleInk ?: WHITE),
-                    song.type.artist.ink(song.artistInk ?: faded(WHITE, .86f)), wet = true)
+            // Where a colour is chosen for the water, what is written in it has to read on that.
+            val water = song.heardInk?.let { mix(BLACK, it, WATER) }
+            val title = if (water == null) song.titleInk ?: WHITE else song.titleOn(water) ?: Legibility.on(WHITE, water)
+            val artist = if (water == null) song.artistInk ?: faded(WHITE, .86f)
+                    else song.artistOn(water) ?: Legibility.on(WHITE, water)
+            val picture = it.picture(song, pen, song.type.title.ink(title), song.type.artist.ink(artist),
+                    wet = water == null || Legibility.luminance(if (song.showTitle) title else artist) > .2f)
             BitmapShader(picture, Shader.TileMode.CLAMP, Shader.TileMode.CLAMP).apply {
                 setLocalMatrix(Matrix().apply {
                     setScale(1f / song.scale, 1f / song.scale)
@@ -133,6 +144,7 @@ internal object SwellScene : Scene() {
         val top = first - (if (title.lines.isEmpty()) under.size else title.size * 1.1f) - SHADOW
         val height = last + under.size * .4f + SHADOW - top
 
+        /** In the water light letters have a shadow under them. */
         fun picture(song: SceneSong, pen: ScenePen, ink: Int, under: Int, wet: Boolean): Bitmap =
                 pen.paint(song.scale, SIZE, height) {
                     canvas.translate(0f, -top)
