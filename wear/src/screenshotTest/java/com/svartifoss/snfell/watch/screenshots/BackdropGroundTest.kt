@@ -55,7 +55,7 @@ class BackdropGroundTest {
     /** The cover of Citrus: black dots on yellow, and the small picture had landed on the dots. */
     @Test
     fun aBlurredCoverIsMeasuredByItsAverage() {
-        for (side in listOf(480, 300, 1000, 97)) {
+        for (side in listOf(480, 300, 1000, 720, 97)) {
             val art = Bitmap.createBitmap(side, side, Bitmap.Config.ARGB_8888).apply { eraseColor(Color.WHITE) }
             val ink = Paint().apply { color = Color.BLACK }
             val step = side / 16f
@@ -65,7 +65,7 @@ class BackdropGroundTest {
             val small = averagedArt(art, Rect(0, 0, side, side), 8, Paint(Paint.FILTER_BITMAP_FLAG))
             assertEquals(8, small.width)
             // Dots of .3 cover 28 % of it.
-            for (x in 1..6) for (y in 1..6) assertEquals("$side $x $y", 184.0, Color.red(small.getPixel(x, y)).toDouble(), 26.0)
+            for (x in 1..6) for (y in 1..6) assertEquals("$side $x $y", 184.0, Color.red(small.getPixel(x, y)).toDouble(), 12.0)
         }
     }
 
