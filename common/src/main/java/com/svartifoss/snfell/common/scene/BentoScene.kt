@@ -4,6 +4,7 @@ import android.graphics.RectF
 import android.graphics.LinearGradient
 import android.graphics.Shader
 import com.svartifoss.snfell.common.TrackTimeFormat
+import com.svartifoss.snfell.common.color.Legibility
 import com.svartifoss.snfell.common.scene.SceneColors.Companion.faded
 import com.svartifoss.snfell.common.scene.SceneColors.Companion.mix
 import com.svartifoss.snfell.common.scene.SceneMath.CENTER
