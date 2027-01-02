@@ -7818,7 +7818,6 @@ class MainActivity : WearCompanionWatchActivity(),
             view.strokeOutlineWidthFraction =
                     if (outline.isNone) 0f else outline.style.widthFraction
             view.strokeOutlineMinWidthPx = TextOutlineStyle.MIN_WIDTH_DP * density
-            view.textBackdropColor = 0
             if (!outline.isNone) {
                 view.strokeOutlineColor = TextOutlineSpec.resolveColor(
                         outline.colorMode,

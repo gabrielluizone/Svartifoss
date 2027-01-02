@@ -707,7 +707,7 @@ data class NowPlayingFaceState(
                             flexAxes
                         })
             } else {
-                watchFontFamily(resolved)
+                watchFontFamily(resolved, titleTypography)
             }
         }
 
@@ -731,7 +731,7 @@ data class NowPlayingFaceState(
                             flexAxes
                         })
             } else {
-                watchFontFamily(resolved)
+                watchFontFamily(resolved, artistTypography)
             }
         }
 
@@ -766,7 +766,7 @@ data class NowPlayingFaceState(
             return if (WatchTypography.isFlexFont(resolved)) {
                 flexFontFamily(trackTimeTypography, trackTimeFlexAxes)
             } else {
-                watchFontFamily(resolved)
+                watchFontFamily(resolved, trackTimeTypography)
             }
         }
 
@@ -816,7 +816,7 @@ data class NowPlayingFaceState(
                             flexAxes
                         })
             } else {
-                watchFontFamily(resolved)
+                watchFontFamily(resolved, clockTypography)
             }
         }
 
